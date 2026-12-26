@@ -63,7 +63,7 @@
       list.append(row);
     }
     index.append(summary, list);
-    body.querySelector("h1")?.after(index);
+    (body.querySelector(".library-link") || body.querySelector("h1"))?.after(index);
   }
 
   for (const p of body.querySelectorAll(".mod-doc p")) {
@@ -84,6 +84,22 @@
   }
   const target = headings.find(h => h.textContent.trim().startsWith(chapter + ". "));
   if (target && !location.hash) requestAnimationFrame(() => target.scrollIntoView());
+})();
+
+// Verso sets a document base. Standalone chapters use relative links so they
+// also work on mirrors, and supply the publication root on the body.
+(() => {
+  const chapter = document.querySelector("body.reading[data-root] article[data-book]");
+  const article = chapter || document.querySelector(".code-content");
+  if (!article || typeof HTMLDialogElement === "undefined") return;
+  const root = new URL(document.body.dataset.root || ".", document.baseURI);
+  const first = article.querySelector(chapter ? "a.pdf-link" : 'a[href^="books/"][href*=".pdf#page="]');
+  if (!first) return;
+  const source = first.href.split("#")[0];
+  const sources = [...article.querySelectorAll('a[href*=".pdf#page="]')].filter(a =>
+    a.href.split("#")[0] === source && /^#page=\d+$/.test(a.hash) && !a.hasAttribute("download")
+  );
+  if (!sources.length) return;
 
   const modal = document.createElement("dialog");
   modal.className = "book-viewer";
@@ -108,18 +124,30 @@
   const sheet = find(".sheet");
   const area = find(".sheet-area");
   const status = find("[role=status]");
-  const source = sources[0].href.split("#")[0];
-  const base = new URL("pdfjs/", document.baseURI).href;
+  const base = new URL("pdfjs/", root).href;
   const pageOf = a => Number(a.hash.slice(6));
 
-  for (const a of [...sources].sort((a, b) => pageOf(a) - pageOf(b))) {
+  const titles = new Map();
+  if (chapter) {
+    titles.set(1, "Cover");
+    for (const link of document.querySelectorAll(".chapters a[data-page]")) {
+      const number = link.querySelector("span");
+      const label = number ? link.textContent.slice(number.textContent.length).trim() : link.textContent.trim();
+      titles.set(Number(link.dataset.page), number ? Number(number.textContent) + ". " + label : label);
+    }
+  }
+  for (const a of sources) {
+    if (titles.has(pageOf(a))) continue;
+    const heading = a.closest(".mod-doc")?.querySelector("h2") || chapter?.querySelector("h1");
+    titles.set(pageOf(a), (!a.closest("li") && heading ? heading : a).textContent.trim());
+  }
+  const bookmarks = [...titles.keys()].sort((a, b) => a - b);
+  for (const page of bookmarks) {
     const option = document.createElement("option");
-    option.value = pageOf(a);
-    const heading = a.closest(".mod-doc")?.querySelector("h2");
-    option.textContent = (!a.closest("li") && heading ? heading : a).textContent.trim();
+    option.value = page;
+    option.textContent = titles.get(page);
     section.add(option);
   }
-  const bookmarks = [...section.options].map(opt => Number(opt.value));
   let book, pdfjs, loading, current = 1, zoom = 1, generation = 0, render;
 
   async function load() {

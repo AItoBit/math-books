@@ -1,0 +1,230 @@
+"""Original vector bookplates. Each construction uses the same 400 by 320 drawing area."""
+
+from html import escape
+from math import cos, exp, pi, sin, sqrt
+from random import Random
+
+# Ink, light ink and foil are shared across the series.
+CREAM, FOIL = "#fdf4d7", "#ffd887"
+COLORS = ("214d58", "91422d", "233f6b", "396051", "773645",
+          "624271", "22625e", "9a5134", "283e54", "536438",
+          "285379", "714052", "785531", "27515e", "933f35",
+          "3d566d", "374378", "276052", "924234", "674463",
+          "80522f", "314f72", "604a70", "286267", "8a3c4a",
+          "2a4867", "705334", "254f53", "793946", "614378",
+          "81432f", "295768", "3e5b3e", "3f467b")
+
+
+def illustration(module):
+    art = []
+    rng = Random(module)
+
+    def line(points, color=CREAM, width=1.5, opacity=.84, fill="none"):
+        pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+        art.append(f'<polyline points="{pts}" stroke="{color}" stroke-width="{width}" '
+                   f'opacity="{opacity}" fill="{fill}"/>')
+
+    def dot(p, r=5, color=FOIL, opacity=1):
+        art.append(f'<circle cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="{r}" fill="{color}" opacity="{opacity}"/>')
+
+    def curve(fn, n=96, **kw):
+        line((fn(i/n) for i in range(n+1)), **kw)
+
+    def polar(theta, radius, x=200, y=160):
+        return x+radius*cos(theta), y+radius*sin(theta)
+
+    def grid(n, transform, accent=True):
+        for i in range(-n, n+1):
+            t = i/n
+            for swap in [False, True]:
+                curve(lambda s: transform(t, 2*s-1) if swap else transform(2*s-1, t),
+                      36, color=FOIL if i == 0 and accent else CREAM,
+                      width=2.8 if i == 0 else 1.3, opacity=1 if i == 0 else .7)
+
+    if module in {"Discrete", "AlgebraicTopology", "LinearOptimization"}:
+        n = {"Discrete": 12, "AlgebraicTopology": 9, "LinearOptimization": 8}[module]
+        pts = [polar(2*pi*i/n-pi/2, 139) for i in range(n)]
+        for i, p in enumerate(pts):
+            for j in range(i):
+                if module == "Discrete" or (i-j) % n in (1, 3, n-1, n-3):
+                    line([p, pts[j]], CREAM, 1.4, .58)
+        step = 5 if module == "Discrete" else 3
+        line([pts[(step*i) % n] for i in range(n+1)], FOIL, 2.3)
+        for i, p in enumerate(pts):
+            dot(p, 7 if i % 3 == 0 else 5, FOIL if i % 3 == 0 else CREAM)
+
+    elif module in {"LinearAlgebra", "Operators", "FunctionalAnalysis"}:
+        skew = module == "Operators"
+        def xyz(i, j, k):
+            return 199+95*i-69*j+(18 if skew else 0)*k, 160+39*i+35*j-74*k
+        for sign in (-1, 1):
+            for edge in range(3):
+                for i in range(9):
+                    p = (i-4)/4
+                    if edge == 0:
+                        pair = [xyz(s, p, sign) for s in (-1, 1)]
+                    elif edge == 1:
+                        pair = [xyz(sign, s, p) for s in (-1, 1)]
+                    else:
+                        pair = [xyz(p, sign, s) for s in (-1, 1)]
+                    line(pair, CREAM, 1.3, .7 if sign == 1 else .36)
+        if module == "FunctionalAnalysis":
+            for i in range(6):
+                curve(lambda t: xyz(cos(2*pi*t), sin(2*pi*t), (i-2)/4), color=FOIL)
+        else:
+            points = [xyz(-1, -1, -1), xyz(1, -1, -1), xyz(1, 1, -1), xyz(1, 1, 1)]
+            if skew:
+                points = [xyz(1, -1, 0), xyz(0, 1, 1), xyz(-1, 0, -1)]
+            line(points + points[:1], FOIL, 3.1)
+            for p in points:
+                dot(p, 6)
+
+    elif module in {"RealAnalysis", "Fourier", "StochasticProcesses", "Numerical"}:
+        for i in range(11):
+            a = (i-5)/5
+            w = [rng.gauss(0, 5) for _ in range(120)]
+            def wave(t):
+                x = 2*pi*t
+                if module == "Fourier":
+                    y = sum(sin(k*x)/k for k in range(1, 2*i+2, 2))*77 + 62*a
+                elif module == "StochasticProcesses":
+                    y = sum(w[:int(t*120)]) + 106*t*a
+                elif module == "Numerical":
+                    y = 110*(2*t-1)**3 + a*58*sin(pi*t)
+                else:
+                    y = (80+36*a)*sin(1.25*x+.65*a) + 32*sin(2.5*x+a)
+                return 22+t*356, 160-y
+            curve(wave, 120, color=FOIL if i == 5 else CREAM,
+                  opacity=1 if i == 5 else .6, width=3 if i == 5 else 1.5)
+            if i == 5:
+                for t in (0, .4, .8, 1):
+                    dot(wave(t), 5)
+
+    elif module in {"Statistics", "Probability", "Inference"}:
+        line([(21, 278), (383, 278)], CREAM)
+        for j in range(27):
+            x = 26+13*j
+            y = 278-224*exp(-((j-13)/6.7)**2)
+            line([(x, 278), (x, y)], FOIL if 9 <= j <= 17 else CREAM, 8, .75)
+        for i in range(4):
+            curve(lambda t: (22+356*t, 278-(250-35*i)*exp(-((t-.5)/(.19+i*.04))**2)),
+                  width=2.3, color=FOIL if i == 0 else CREAM)
+        if module != "Statistics":
+            line([(200, 17), (200, 291)], CREAM, 1.6)
+            dot((200, 28), 6)
+        if module == "Inference":
+            for x in (132, 268):
+                line([(x, 70), (x, 289)], FOIL, 2.6)
+
+    elif module in {"StatisticsPractice", "SamplingTechniques", "FiniteProbability"}:
+        for j in range(10):
+            for i in range(12):
+                h = ((i+j*5) % 7 == 0 if module == "SamplingTechniques" else
+                     (i+j < 9 if module == "FiniteProbability" else abs(8-j-0.64*i)<1.2))
+                dot((46+i*28, 34+j*28), 7.7 if h else 5, FOIL if h else CREAM, .99 if h else .53)
+        if module == "StatisticsPractice":
+            line([(24, 277), (377, 51)], FOIL, 2.8)
+
+    elif module in {"Calculus", "Manifolds", "SmoothManifolds", "Curves"}:
+        def sheet(u, v):
+            if module == "Curves":
+                return 200+126*cos(pi*u)*(.58+.42*v*v), 160+108*v+32*sin(pi*u)*(.58+.42*v*v)
+            if module == "SmoothManifolds":
+                h = 70*sin(2*u)*cos(2*v)
+            elif module == "Manifolds":
+                h = 65*(u*u-v*v)
+            else:
+                h = 113*exp(-2.2*(u*u+v*v))-37
+            return 200+95*u-80*v, 160+39*u+44*v-h
+        grid(9, sheet)
+        dot(sheet(0, 0), 5.2)
+
+    elif module in {"ComplexAnalysis", "ComplexPlane", "NumericalLinearAlgebra", "CalculusPractice"}:
+        def plane(u, v):
+            if module == "ComplexPlane":
+                return 104+91*exp(u)*cos(1.48*v), 160+52*exp(u)*sin(1.48*v)
+            if module == "ComplexAnalysis":
+                return 200+138*(u+.23*(u*u-v*v)), 160+97*(v+.46*u*v)
+            if module == "CalculusPractice":
+                return 200+139*u, 160+99*v-42*sin(pi*u)
+            return 200+119*u-47*v, 160+34*u+106*v
+        grid(7, plane)
+        if module == "NumericalLinearAlgebra":
+            curve(lambda t: plane(cos(2*pi*t), sin(2*pi*t)), color=FOIL, width=3)
+        dot(plane(0, 0), 5.2)
+
+    elif module in {"AbstractAlgebra", "TopologySeminar", "Physics", "Loops"}:
+        n = {"AbstractAlgebra": 10, "TopologySeminar": 5, "Physics": 3, "Loops": 2}[module]
+        for j in range(12):
+            def orbit(t):
+                a = t*2*pi
+                r = 99+40*cos(n*a+j*.14)
+                return polar(a+j*.06, r)
+            curve(orbit, 280, color=FOIL if j in (0, 11) else CREAM, width=2 if j in (0,11) else 1.25)
+        dot((200, 160), 6)
+
+    elif module in {"Geometry", "Topology", "NonlinearDynamics", "Equations"}:
+        n = 23 if module == "Geometry" else 13
+        for i in range(n):
+            angle = pi*i/n
+            if module == "Geometry":
+                curve(lambda t: polar(2*pi*t, 73, *polar(2*angle, 69)),
+                      color=FOIL if i % 6 == 0 else CREAM, opacity=.7)
+            elif module == "Topology":
+                curve(lambda t: polar(2*pi*t, 4*i+58, 110+i*13, 135+35*cos(angle*2)),
+                      color=FOIL if i % 6 == 0 else CREAM)
+            elif module == "Equations":
+                curve(lambda t: polar(2*pi*t, 140*exp(-2.2*t), 200, 160) if i == 0 else
+                      polar(2*pi*t+2*angle, 140*exp(-2.2*t)), color=FOIL if i % 4 == 0 else CREAM)
+            else:
+                curve(lambda t: (200+149*sin(t*2*pi), 160+(95+i*4)*sin(4*pi*t+angle*.6)),
+                      color=FOIL if i % 4 == 0 else CREAM)
+    elif module in {"Operations", "MeasureIntegration"}:
+        for i in range(15):
+            x = 47+20*i
+            h = 55+156*(.5+.5*cos(i*.4)) if module == "MeasureIntegration" else min(53+21*i, 372-20*i)
+            line([(x, 277), (x, 277-h), (x+20, 277-h), (x+20, 277)], CREAM, 1.7)
+            if i % 2:
+                line([(x+10, 277), (x+10, 277-h)], CREAM, 17, .15)
+        line([(33, 277), (363, 277)], FOIL, 2)
+        if module == "MeasureIntegration":
+            curve(lambda t: (47+300*t, 144-78*cos(6*t)), color=FOIL, width=3)
+        else:
+            line([(47, 224), (203, 61), (356, 212)], FOIL, 3)
+            dot((203, 61), 7)
+    else:
+        raise ValueError(f"Missing illustration for {module}")
+    return "".join(art)
+
+
+def cover(book, position):
+    """Make a standalone, resizable front cover for both HTML and EPUB."""
+    title = book["short"]
+    color = "#" + COLORS[(position-1) % len(COLORS)]
+    lines = []
+    for word in title.split():
+        if not lines or len(lines[-1]) + len(word) >= 19:
+            lines.append(word)
+        else:
+            lines[-1] += " " + word
+    size = min(45, 136/len(lines), 740/max(map(len, lines)))
+    label = "".join(
+        f'<text x="43" y="{464+i*size*1.07:.1f}" font-size="{size:.1f}">{escape(s)}</text>'
+        for i,s in enumerate(lines))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="480" height="672" viewBox="0 0 480 672">
+<title>{escape(title)}</title>
+<defs><linearGradient id="wash" x1="0" x2="0.85" y1="0" y2="1">
+<stop stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-opacity=".16"/>
+</linearGradient></defs>
+<rect width="480" height="672" fill="{color}"/>
+<rect width="480" height="672" fill="url(#wash)"/>
+<g fill="{CREAM}" font-family="Georgia, serif">
+<g font-family="Arial, sans-serif" font-weight="bold" letter-spacing="3.1">
+<text x="44" y="58" font-size="16">MATH BOOKS</text>
+<text x="438" y="58" font-size="19" text-anchor="end" fill="{FOIL}">{position:02}</text>
+</g>
+<path d="M44 79 H436 M44 597 H436" stroke="{CREAM}" opacity=".57"/>
+<g transform="translate(40 85)" stroke-linejoin="round" stroke-linecap="round">{illustration(book["module"])}</g>
+<g font-weight="bold">{label}</g>
+<text x="44" y="637" font-size="16" letter-spacing="2.8" font-family="Arial, sans-serif">YEAR {book['year']}   /   SEMESTER {book['semester']}</text>
+</g></svg>'''

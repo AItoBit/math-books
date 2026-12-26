@@ -3,26 +3,36 @@
 from pathlib import Path
 import re
 
+from library import slug
+
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = "https://aitobit.github.io/math-books/MathBooks/"
+SITE = "https://aitobit.github.io/math-books/"
+PAGES = SITE + "MathBooks/"
+READER = SITE + "read/"
 
 
 def catalog():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     rows = ["# Chapter index", "",
-            "Select a chapter to open it in Verso, or jump to its first line in Lean. "
-            "Use the PDF link for a printable copy.", ""]
+            f"[Browse the library]({READER}) · [All books in Verso]({SITE})", "",
+            "Read a chapter online, open it in Verso or jump to its first line in Lean. "
+            "Each book also has PDF and EPUB downloads. For the full Year 1 chapters, use the PDFs.", ""]
     covered = []
-    for title, module, pdf in re.findall(
+    for title, module, pdf, links in re.findall(
             r"- \*\*\[([^\]]+)\]\(" + re.escape(PAGES) +
-            r"(\w+)/\)\*\* \(\[PDF\]\(([^)]+)\)", readme):
+            r"(\w+)/\)\*\* \(\[PDF\]\(([^)]+)\)(.*)", readme):
         path = ROOT / "MathBooks" / f"{module}.lean"
         if not path.is_file():
             raise ValueError(f"Unknown course {module}")
+        reader = f"{READER}{slug(module)}/"
+        epub = reader + module + ".epub"
+        if f"[Read]({reader})" not in links or f"[EPUB]({epub})" not in links:
+            raise ValueError(f"Check the README reader and EPUB links for {module}")
         covered.append(module)
         rows.extend([f"## {title}", "",
-                     f"[Verso book]({PAGES}{module}/) · [PDF]({pdf}) · [Lean source](MathBooks/{module}.lean)",
-                     "", "| Chapter | Read | Proofs |", "| --- | --- | --- |"])
+                     f"[Contents]({reader}) · [Verso book]({PAGES}{module}/) · "
+                     f"[PDF]({pdf}) · [EPUB]({epub}) · [Lean source](MathBooks/{module}.lean)",
+                     "", "| Chapter | Reader | Verso | Proofs |", "| --- | --- | --- | --- |"])
         count = 0
         for line_num, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             m = re.match(r"## (\d+)\. (.*)", line)
@@ -32,7 +42,8 @@ def catalog():
             if int(m[1]) != count:
                 raise ValueError(f"Unexpected chapter number in {module}: {line}")
             name = m[2].replace("|", r"\|")
-            rows.append(f"| {count}. {name} | [Verso page]({PAGES}{module}/?chapter={count}) "
+            rows.append(f"| {count}. {name} | [Read chapter]({reader}{count}/) "
+                        f"| [Verso page]({PAGES}{module}/?chapter={count}) "
                         f"| [Lean source](MathBooks/{module}.lean#L{line_num}) |")
         if not count:
             raise ValueError(f"No chapters found in {module}")

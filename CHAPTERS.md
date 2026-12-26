@@ -202,6 +202,137 @@ Select a chapter to open it in Verso, or jump to its first line in Lean. Use the
 | 7. Quantum and nuclear models | [Verso page](https://aitobit.github.io/math-books/MathBooks/Physics/?chapter=7) | [Lean source](MathBooks/Physics.lean#L181) |
 | 8. Calculus investigations | [Verso page](https://aitobit.github.io/math-books/MathBooks/Physics/?chapter=8) | [Lean source](MathBooks/Physics.lean#L205) |
 
+## Analysis on Manifolds
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/Manifolds/) · [PDF](Year%202/Semester%201/Manifolds.pdf) · [Lean source](MathBooks/Manifolds.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Changing coordinates | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=1) | [Lean source](MathBooks/Manifolds.lean#L30) |
+| 2. Transporting open sets | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=2) | [Lean source](MathBooks/Manifolds.lean#L94) |
+| 3. A derivative from a continuous slope | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=3) | [Lean source](MathBooks/Manifolds.lean#L164) |
+| 4. Recovering a tangent from two coordinates | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=4) | [Lean source](MathBooks/Manifolds.lean#L244) |
+| 5. Straightening a level set | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=5) | [Lean source](MathBooks/Manifolds.lean#L314) |
+| 6. Oriented area and linear substitution | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=6) | [Lean source](MathBooks/Manifolds.lean#L383) |
+| 7. Covectors and the wedge product | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=7) | [Lean source](MathBooks/Manifolds.lean#L445) |
+| 8. Edge integrals and exterior differences | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=8) | [Lean source](MathBooks/Manifolds.lean#L508) |
+| 9. Stokes on a fan of triangles | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=9) | [Lean source](MathBooks/Manifolds.lean#L568) |
+| 10. Detecting a potential | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=10) | [Lean source](MathBooks/Manifolds.lean#L647) |
+| 11. Partitions of arbitrarily small mesh | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=11) | [Lean source](MathBooks/Manifolds.lean#L727) |
+| 12. Defining the integral by tagged sums | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=12) | [Lean source](MathBooks/Manifolds.lean#L813) |
+| 13. Integrating a nonconstant derivative | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=13) | [Lean source](MathBooks/Manifolds.lean#L895) |
+| 14. Comparing two limits of sums | [Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=14) | [Lean source](MathBooks/Manifolds.lean#L971) |
+
+## Abstract Algebra
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/) · [PDF](Year%202/Semester%201/AbstractAlgebra.pdf) · [Lean source](MathBooks/AbstractAlgebra.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Undoing a product | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=1) | [Lean source](MathBooks/AbstractAlgebra.lean#L21) |
+| 2. Inverses and order | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=2) | [Lean source](MathBooks/AbstractAlgebra.lean#L80) |
+| 3. Recognizing subgroups | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=3) | [Lean source](MathBooks/AbstractAlgebra.lean#L126) |
+| 4. Homomorphisms and kernels | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=4) | [Lean source](MathBooks/AbstractAlgebra.lean#L192) |
+| 5. Fibres and cosets | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=5) | [Lean source](MathBooks/AbstractAlgebra.lean#L250) |
+| 6. Descending to a quotient | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=6) | [Lean source](MathBooks/AbstractAlgebra.lean#L315) |
+| 7. Actions and stabilizers | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=7) | [Lean source](MathBooks/AbstractAlgebra.lean#L381) |
+| 8. Integer ideals | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=8) | [Lean source](MathBooks/AbstractAlgebra.lean#L451) |
+| 9. Coprimality certificates | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=9) | [Lean source](MathBooks/AbstractAlgebra.lean#L519) |
+| 10. Polynomial evaluation | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=10) | [Lean source](MathBooks/AbstractAlgebra.lean#L588) |
+| 11. Arithmetic in a quadratic extension | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=11) | [Lean source](MathBooks/AbstractAlgebra.lean#L656) |
+| 12. Fixed points and symmetry | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=12) | [Lean source](MathBooks/AbstractAlgebra.lean#L722) |
+| 13. Splitting a linear projection | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=13) | [Lean source](MathBooks/AbstractAlgebra.lean#L775) |
+| 14. Exactness from a projection | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=14) | [Lean source](MathBooks/AbstractAlgebra.lean#L846) |
+| 15. Crossed homomorphisms | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=15) | [Lean source](MathBooks/AbstractAlgebra.lean#L914) |
+| 16. A vanishing argument | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=16) | [Lean source](MathBooks/AbstractAlgebra.lean#L999) |
+| 17. Characters of plane representations | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=17) | [Lean source](MathBooks/AbstractAlgebra.lean#L1072) |
+| 18. Reading the determinant from the character | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=18) | [Lean source](MathBooks/AbstractAlgebra.lean#L1159) |
+
+## Probability
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/) · [PDF](Year%202/Semester%201/FiniteProbability.pdf) · [Lean source](MathBooks/FiniteProbability.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Adding weighted observations | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=1) | [Lean source](MathBooks/FiniteProbability.lean#L26) |
+| 2. Turning weights into a law | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=2) | [Lean source](MathBooks/FiniteProbability.lean#L106) |
+| 3. Counting an overlap once | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=3) | [Lean source](MathBooks/FiniteProbability.lean#L194) |
+| 4. Conditioning and reversed evidence | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=4) | [Lean source](MathBooks/FiniteProbability.lean#L257) |
+| 5. Independence | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=5) | [Lean source](MathBooks/FiniteProbability.lean#L324) |
+| 6. Random variables and their distributions | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=6) | [Lean source](MathBooks/FiniteProbability.lean#L398) |
+| 7. Means and squared error | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=7) | [Lean source](MathBooks/FiniteProbability.lean#L466) |
+| 8. Two observations at once | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=8) | [Lean source](MathBooks/FiniteProbability.lean#L541) |
+| 9. Conditional means | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=9) | [Lean source](MathBooks/FiniteProbability.lean#L615) |
+| 10. Large values and rare events | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=10) | [Lean source](MathBooks/FiniteProbability.lean#L680) |
+| 11. From variance to concentration | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=11) | [Lean source](MathBooks/FiniteProbability.lean#L742) |
+| 12. Repeated measurements | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=12) | [Lean source](MathBooks/FiniteProbability.lean#L812) |
+| 13. Waiting for the first success | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=13) | [Lean source](MathBooks/FiniteProbability.lean#L895) |
+| 14. Two-state Markov chains | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=14) | [Lean source](MathBooks/FiniteProbability.lean#L969) |
+| 15. Designing a sampling rule | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=15) | [Lean source](MathBooks/FiniteProbability.lean#L1038) |
+
+## Complex Analysis
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/) · [PDF](Year%202/Semester%202/ComplexPlane.pdf) · [Lean source](MathBooks/ComplexPlane.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Conjugation and length | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=1) | [Lean source](MathBooks/ComplexPlane.lean#L30) |
+| 2. Rotations and similarities | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=2) | [Lean source](MathBooks/ComplexPlane.lean#L93) |
+| 3. The Cauchy–Riemann equations | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=3) | [Lean source](MathBooks/ComplexPlane.lean#L154) |
+| 4. A complex derivative | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=4) | [Lean source](MathBooks/ComplexPlane.lean#L221) |
+| 5. Two approaches to a point | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=5) | [Lean source](MathBooks/ComplexPlane.lean#L304) |
+| 6. A primitive on polygonal contours | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=6) | [Lean source](MathBooks/ComplexPlane.lean#L379) |
+| 7. A residue obstructs integration | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=7) | [Lean source](MathBooks/ComplexPlane.lean#L449) |
+| 8. Four samples of a Fourier transform | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=8) | [Lean source](MathBooks/ComplexPlane.lean#L527) |
+| 9. Fractional linear maps | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=9) | [Lean source](MathBooks/ComplexPlane.lean#L590) |
+| 10. From the upper half-plane to the disc | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=10) | [Lean source](MathBooks/ComplexPlane.lean#L662) |
+| 11. Periods and translations | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=11) | [Lean source](MathBooks/ComplexPlane.lean#L741) |
+| 12. Dividing by a complex number | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=12) | [Lean source](MathBooks/ComplexPlane.lean#L807) |
+| 13. Uniform decay of powers | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=13) | [Lean source](MathBooks/ComplexPlane.lean#L887) |
+| 14. Summing a complex geometric series | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=14) | [Lean source](MathBooks/ComplexPlane.lean#L979) |
+
+## Numerical Linear Algebra
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/) · [PDF](Year%202/Semester%202/NumericalLinearAlgebra.pdf) · [Lean source](MathBooks/NumericalLinearAlgebra.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Measuring alignment | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=1) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L22) |
+| 2. Changing orthonormal coordinates | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=2) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L88) |
+| 3. Least squares on a line | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=3) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L161) |
+| 4. Householder reflection | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=4) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L236) |
+| 5. A QR factorization | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=5) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L295) |
+| 6. Singular directions and gain | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=6) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L356) |
+| 7. A small residual can mislead | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=7) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L428) |
+| 8. Two rounding steps | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=8) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L486) |
+| 9. Elimination and back substitution | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=9) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L553) |
+| 10. Spectral separation | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=10) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L619) |
+| 11. The power method | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=11) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L684) |
+| 12. Richardson iteration | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=12) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L765) |
+| 13. Persistent perturbations | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=13) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L838) |
+| 14. Exact line search | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=14) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L907) |
+| 15. Conjugate directions | [Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/?chapter=15) | [Lean source](MathBooks/NumericalLinearAlgebra.lean#L969) |
+
+## Linear Optimization
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/) · [PDF](Year%202/Semester%202/LinearOptimization.pdf) · [Lean source](MathBooks/LinearOptimization.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Choosing a production plan | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=1) | [Lean source](MathBooks/LinearOptimization.lean#L23) |
+| 2. Turning a fitting problem into inequalities | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=2) | [Lean source](MathBooks/LinearOptimization.lean#L82) |
+| 3. Projecting away a variable | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=3) | [Lean source](MathBooks/LinearOptimization.lean#L142) |
+| 4. Half-planes and convex combinations | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=4) | [Lean source](MathBooks/LinearOptimization.lean#L202) |
+| 5. Tight constraints and vertices | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=5) | [Lean source](MathBooks/LinearOptimization.lean#L276) |
+| 6. Recession and unbounded profit | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=6) | [Lean source](MathBooks/LinearOptimization.lean#L334) |
+| 7. Adding inequalities and pricing resources | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=7) | [Lean source](MathBooks/LinearOptimization.lean#L421) |
+| 8. Certificates of inconsistency | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=8) | [Lean source](MathBooks/LinearOptimization.lean#L502) |
+| 9. Complementary slackness | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=9) | [Lean source](MathBooks/LinearOptimization.lean#L566) |
+| 10. Two simplex pivots | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=10) | [Lean source](MathBooks/LinearOptimization.lean#L643) |
+| 11. The value of another hour | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=11) | [Lean source](MathBooks/LinearOptimization.lean#L703) |
+| 12. Protecting a plan against uncertainty | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=12) | [Lean source](MathBooks/LinearOptimization.lean#L777) |
+| 13. A zero-sum game | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=13) | [Lean source](MathBooks/LinearOptimization.lean#L842) |
+
 ## Algebraic Topology
 
 [Verso book](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/) · [PDF](Year%204/Semester%202/AlgebraicTopology_Lean4.pdf) · [Lean source](MathBooks/AlgebraicTopology.lean)

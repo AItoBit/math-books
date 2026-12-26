@@ -37,7 +37,8 @@ def catalog():
         if not count:
             raise ValueError(f"No chapters found in {module}")
         rows.append("")
-    if sorted(covered) != sorted(f.stem for f in (ROOT / "MathBooks").glob("*.lean")):
+    if sorted(covered) != sorted(f.stem for f in (ROOT / "MathBooks").glob("*.lean")
+                                 if f.stem != "Verification"):
         raise ValueError("Check that every Verso book has one row in the main README")
     return "\n".join(rows)
 

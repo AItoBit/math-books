@@ -133,3 +133,14 @@
   .code-content { padding: 1rem; }
   .code-box { padding: .8rem; }
 }
+
+.lesson-index ul { list-style: none; padding: 0; columns: 2 17rem; column-gap: 1.4rem; }
+.lesson-index li { break-inside: avoid; padding-block: .2rem; }
+.mod-doc [data-role="Scope"] { font: .94rem/1.5 system-ui, sans-serif; color: var(--ink); }
+.mod-doc :is([data-role="Exercise"], [data-role="Workshop"]) {
+  border-inline-start: .22rem solid var(--verso-link-color);
+  background: var(--paper);
+  padding: .8rem 1rem;
+}
+.mod-doc .hint summary { color: var(--verso-link-color); cursor: pointer; font-weight: 600; }
+.mod-doc .hint p { margin: .45rem 0 1rem 1rem; }

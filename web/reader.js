@@ -38,45 +38,49 @@
     }[moduleName];
     figure.className = "course-plate";
     figure.append(diagram);
-    const guide = document.createElement("details");
-    guide.className = "readings";
-    const summary = document.createElement("summary");
-    summary.textContent = "Course index · " + headings.length + " chapters";
-    const list = document.createElement("ol");
-    for (const [i, h] of headings.entries()) {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = "MathBooks/" + moduleName + "/?chapter=" + (i + 1);
-      link.textContent = h.textContent.trim().replace(/^\d+\.\s+/, "");
-      item.append(link);
-      list.append(item);
-    }
-    guide.append(summary, list);
-    (sources[0].closest("p") || sources[0]).after(guide, figure);
+    (sources[0].closest("p") || sources[0]).after(figure);
     const audit = document.createElement("a");
     audit.href = "year4-axioms.json";
     audit.textContent = "Axiom report (JSON)";
     sources.at(-1).after(" · ", audit);
-    for (const p of body.querySelectorAll(".mod-doc p")) {
-      const node = p.firstChild;
-      if (node?.nodeType !== Node.TEXT_NODE) continue;
-      const label = node.data.match(/^(Lemma|Theorem|Proof|Example|Exercise|Workshop|Hint|Solution|Scope|Definition)\./);
-      if (!label) continue;
-      const strong = document.createElement("strong");
-      strong.textContent = label[0];
-      node.deleteData(0, label[0].length);
-      p.prepend(strong);
-      if (label[1] === "Scope") p.classList.add("scope-note");
-      if (["Hint", "Solution"].includes(label[1])) {
-        const reveal = document.createElement("details");
-        const prompt = document.createElement("summary");
-        prompt.textContent = label[1];
-        strong.remove();
-        reveal.className = "readings";
-        p.replaceWith(reveal);
-        reveal.append(prompt, p);
-      }
+  }
+  // Generate links from the headings so the chapter URLs also work when shared.
+  const numbered = headings.filter(h => /^\d+\. /.test(h.textContent.trim()));
+  if (numbered.length) {
+    const index = document.createElement("details");
+    index.className = "readings lesson-index";
+    const summary = document.createElement("summary");
+    summary.textContent = "Contents · " + numbered.length + " chapters";
+    const list = document.createElement("ul");
+    for (const h of numbered) {
+      const row = document.createElement("li");
+      const a = document.createElement("a");
+      const url = new URL(location.pathname, location.origin);
+      url.searchParams.set("chapter", parseInt(h.textContent, 10));
+      a.href = url.href;
+      a.textContent = h.textContent;
+      row.append(a);
+      list.append(row);
     }
+    index.append(summary, list);
+    body.querySelector("h1")?.after(index);
+  }
+
+  for (const p of body.querySelectorAll(".mod-doc p")) {
+    const match = /^(Exercise|Workshop|Example|Lemma|Theorem|Scope|Hint|Proof|Solution)\. /.exec(p.textContent);
+    if (!match) continue;
+    p.dataset.role = match[1];
+    if (match[1] !== "Hint") continue;
+    // Leave solutions and proof states searchable. A hint is optional on a first attempt.
+    const tip = document.createElement("details");
+    const prompt = document.createElement("summary");
+    prompt.textContent = "Show hint";
+    tip.className = "hint";
+    p.replaceWith(tip);
+    tip.append(prompt, p);
+    tip.addEventListener("toggle", () => {
+      prompt.textContent = tip.open ? "Hide hint" : "Show hint";
+    });
   }
   const target = headings.find(h => h.textContent.trim().startsWith(chapter + ". "));
   if (target && !location.hash) requestAnimationFrame(() => target.scrollIntoView());

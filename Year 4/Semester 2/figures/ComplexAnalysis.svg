@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Squaring doubles the angle and squares the radius. The two opposite inputs shown here have the same image, even though each has its own local inverse branch.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<circle cx="110" cy="102" r="80" stroke="#C4D7DC" stroke-width="1.2" fill="#F3F7F6"/>
+<path d="M19.00 102.00L201.00 102.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M110.00 190.00L110.00 14.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M110.00 102.00L167.16 69.00" stroke="#006D68" stroke-width="2.4"/>
+<circle cx="167.15767664977295" cy="69.0" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="167.15767664977295" y="58.0" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">z</text>
+<path d="M110.00 102.00L52.84 135.00" stroke="#B6432C" stroke-width="2.4"/>
+<circle cx="52.84232335022705" cy="135.0" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="52.84232335022705" y="124.0" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">−z</text>
+<circle cx="360" cy="102" r="80" stroke="#C4D7DC" stroke-width="1.2" fill="#F3F7F6"/>
+<path d="M269.00 102.00L451.00 102.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M360.00 190.00L360.00 14.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M360.00 102.00L387.00 55.23" stroke="#B6432C" stroke-width="2.4"/>
+<circle cx="387.0" cy="55.23462819564031" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="387.0" y="44.23462819564031" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">z²</text>
+<text x="235" y="91" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">square</text>
+<path d="M207.00 105.00L263.00 105.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M254.00 111.00L263.00 105.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M254.00 99.00L263.00 105.00" stroke="#162F43" stroke-width="1.2"/>
+</svg>

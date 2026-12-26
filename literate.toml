@@ -21,6 +21,11 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.Geometry",
   "MathBooks.Operators",
   "MathBooks.Physics",
+  "MathBooks.AlgebraicTopology",
+  "MathBooks.ComplexAnalysis",
+  "MathBooks.MeasureIntegration",
+  "MathBooks.SmoothManifolds",
+  "MathBooks.StochasticProcesses",
 ]
 
 [modules."MathBooks"]
@@ -55,3 +60,18 @@ title = "Vector Spaces and Tensors"
 
 [modules."MathBooks.Physics"]
 title = "Physics"
+
+[modules."MathBooks.AlgebraicTopology"]
+title = "Algebraic Topology"
+
+[modules."MathBooks.ComplexAnalysis"]
+title = "Complex Analysis"
+
+[modules."MathBooks.MeasureIntegration"]
+title = "Measure and Integration"
+
+[modules."MathBooks.SmoothManifolds"]
+title = "Smooth Manifolds"
+
+[modules."MathBooks.StochasticProcesses"]
+title = "Stochastic Processes"

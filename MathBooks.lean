@@ -8,6 +8,11 @@ import MathBooks.CalculusPractice
 import MathBooks.Geometry
 import MathBooks.Operators
 import MathBooks.Physics
+import MathBooks.AlgebraicTopology
+import MathBooks.ComplexAnalysis
+import MathBooks.MeasureIntegration
+import MathBooks.SmoothManifolds
+import MathBooks.StochasticProcesses
 
 /-!
 # Math Books
@@ -35,5 +40,16 @@ in the source books are separate from the code checked in this edition.
  * [Geometry](MathBooks/Geometry/) — Constructions, incidence and symmetry
  * [Vector Spaces and Tensors](MathBooks/Operators/) — From linear maps to multilinear algebra
  * [Physics](MathBooks/Physics/) — From measurement to matter
+
+## Year 4 · Semester 2
+
+Follow a reading route or open a chapter to work through its proofs. Each PDF includes
+a declaration index. The scope notes give the hypotheses and limits of each formalization.
+
+ * [Algebraic Topology](MathBooks/AlgebraicTopology/) — Deformations, chains and higher homotopy
+ * [Complex Analysis](MathBooks/ComplexAnalysis/) — Holomorphic functions, integration and continuation
+ * [Measure and Integration](MathBooks/MeasureIntegration/) — From tagged sums to probability
+ * [Smooth Manifolds](MathBooks/SmoothManifolds/) — Coordinates, flows and differential forms
+ * [Stochastic Processes](MathBooks/StochasticProcesses/) — Counting, Markov chains and martingales
 
 -/

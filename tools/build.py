@@ -1,4 +1,4 @@
-"""Build the Verso edition and stage the same ten PDFs for offline reading."""
+"""Build the Verso edition, audit the fourth-year modules and stage the PDFs."""
 
 from base64 import b64decode
 from hashlib import sha512
@@ -12,6 +12,7 @@ import subprocess
 import tarfile
 from urllib.request import urlopen
 from urllib.parse import urlsplit
+import year4
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / ".lake/build/literate-html"
@@ -63,8 +64,11 @@ def stage_sources():
     books = OUT / "books"
     books.mkdir(parents=True, exist_ok=True)
     for module, (filename, _, _) in BOOKS.items():
-        source, = ROOT.glob(f"Year 1/Semester */{filename}")
+        source, = ROOT.glob(f"Year */Semester */{filename}")
         shutil.copyfile(source, books / f"{module}.pdf")
+        if module in year4.COURSES:
+            shutil.copyfile(year4.SEMESTER / "figures" / f"{module}.svg", books / f"{module}.svg")
+    shutil.copyfile(ROOT / ".lake/build/year4-axioms.json", OUT / "year4-axioms.json")
     # Refresh the theme even on versions of Lake that cache extra static files.
     for name in ("books.css", "reader.js"):
         shutil.copyfile(ROOT / "web" / name, OUT / name)
@@ -109,7 +113,10 @@ def verify():
 
 
 if __name__ == "__main__":
+    BOOKS.update(year4.books())
+    subprocess.run(["lake", "exe", "cache", "get", *year4.dependencies()], cwd=ROOT, check=True)
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+    year4.audit()
     if os.name == "nt":
         # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro
         # needs LEAN_EXPORTING for its two functions to appear in the DLL.

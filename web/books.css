@@ -58,6 +58,11 @@
 }
 .readings summary { cursor: pointer; font-weight: 500; }
 .readings ul { margin-top: .6rem; }
+.course-plate { margin: 1.4rem 0; }
+.course-plate img { width: 100%; max-width: 38rem; height: auto; display: block; margin: auto; }
+.scope-note { border-top: 1px solid var(--rule); padding-top: .7rem; font-size: .94rem; }
+.readings ol { padding-left: 1.7rem; }
+.readings ol li { margin-block: .3rem; }
 .book-viewer {
   margin: auto;
   padding: 0;

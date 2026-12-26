@@ -22,6 +22,62 @@
   }
   const chapter = Number(new URLSearchParams(location.search).get("chapter"));
   const headings = [...body.querySelectorAll(".mod-doc h2")];
+  const moduleName = sources[0].getAttribute("href").match(/^books\/(\w+)\.pdf/)?.[1];
+  if (sources.some(a => a.textContent.trim() === "Check the declaration index")) {
+    const figure = document.createElement("figure");
+    const diagram = document.createElement("img");
+    diagram.src = "books/" + moduleName + ".svg";
+    diagram.width = 472;
+    diagram.height = 210;
+    diagram.alt = {
+      AlgebraicTopology: "Two squares with the unit in opposite corners illustrate interchange.",
+      ComplexAnalysis: "Two antipodal inputs have the same square.",
+      MeasureIntegration: "Eight left rectangles lie beneath the graph of x squared.",
+      SmoothManifolds: "The parabola and its tangent at (1, 1) have the same slope there.",
+      StochasticProcesses: "A counting path has three arrivals in the interval (2, 6]."
+    }[moduleName];
+    figure.className = "course-plate";
+    figure.append(diagram);
+    const guide = document.createElement("details");
+    guide.className = "readings";
+    const summary = document.createElement("summary");
+    summary.textContent = "Course index · " + headings.length + " chapters";
+    const list = document.createElement("ol");
+    for (const [i, h] of headings.entries()) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = "MathBooks/" + moduleName + "/?chapter=" + (i + 1);
+      link.textContent = h.textContent.trim().replace(/^\d+\.\s+/, "");
+      item.append(link);
+      list.append(item);
+    }
+    guide.append(summary, list);
+    (sources[0].closest("p") || sources[0]).after(guide, figure);
+    const audit = document.createElement("a");
+    audit.href = "year4-axioms.json";
+    audit.textContent = "Axiom report (JSON)";
+    sources.at(-1).after(" · ", audit);
+    for (const p of body.querySelectorAll(".mod-doc p")) {
+      const node = p.firstChild;
+      if (node?.nodeType !== Node.TEXT_NODE) continue;
+      const label = node.data.match(/^(Lemma|Theorem|Proof|Example|Exercise|Workshop|Hint|Solution|Scope|Definition)\./);
+      if (!label) continue;
+      const strong = document.createElement("strong");
+      strong.textContent = label[0];
+      node.deleteData(0, label[0].length);
+      p.prepend(strong);
+      if (label[1] === "Scope") p.classList.add("scope-note");
+      if (["Hint", "Solution"].includes(label[1])) {
+        const reveal = document.createElement("details");
+        const prompt = document.createElement("summary");
+        prompt.textContent = label[1];
+        strong.remove();
+        reveal.className = "readings";
+        p.replaceWith(reveal);
+        reveal.append(prompt, p);
+      }
+    }
+  }
   const target = headings.find(h => h.textContent.trim().startsWith(chapter + ". "));
   if (target && !location.hash) requestAnimationFrame(() => target.scrollIntoView());
 

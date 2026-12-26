@@ -1,0 +1,130 @@
+/* Keep Verso's code colors, proof popovers and sidebar. */
+:root {
+  --verso-link-color: #11635c;
+  --verso-link-visited-color: #355977;
+  --verso-current-bg: #12594f;
+  --verso-link-hover-bg: #e6f4f1;
+  --verso-prose-max-width: 72ch;
+  --paper: #fcfbf7;
+  --ink: #172f32;
+  --rule: #d3e2dd;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --verso-link-color: #85d9c9;
+    --verso-link-visited-color: #b6d4ff;
+    --verso-link-hover-bg: #223f46;
+    --paper: #182332;
+    --ink: #f2f4f6;
+    --rule: #2e4851;
+  }
+}
+.module-tree .nav-title.current a { color: var(--verso-current-fg); }
+.code-content > .mod-doc { color: var(--ink); }
+.code-content > .mod-doc :is(h1,h2) {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.18;
+  scroll-margin-top: 1rem;
+}
+.code-content > .mod-doc.verso-text h1 { font-size: clamp(1.95rem,3.3vw,2.35rem); }
+.code-content > .mod-doc.verso-text h2 { font-size: 1.8rem; }
+.code-content .mod-doc a { text-underline-offset: .2em; }
+.library .mod-doc.verso-text ul { padding: 0; }
+.library .mod-doc.verso-text li {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+  padding: .6rem 0;
+  font-size: .94rem;
+}
+.library .mod-doc li a { font-weight: 650; }
+.open-pages {
+  display: inline-block;
+  background: var(--verso-link-hover-bg);
+  padding: .2rem .65rem;
+  border-radius: .3rem;
+  font-size: .87rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.open-pages:hover { text-decoration: underline; }
+.readings {
+  background: var(--paper);
+  border-left: 3px solid var(--rule);
+  padding: .5rem 1rem;
+  margin: .65rem 0 1.1rem;
+  font-size: .92rem;
+}
+.readings summary { cursor: pointer; font-weight: 500; }
+.readings ul { margin-top: .6rem; }
+.book-viewer {
+  margin: auto;
+  padding: 0;
+  width: min(96vw, 1060px);
+  height: 94dvh;
+  max-width: 96vw;
+  max-height: 96dvh;
+  border: 0;
+  border-radius: 10px;
+  background: var(--verso-surface-color);
+  color: var(--verso-text-color);
+  font-family: var(--verso-structure-font-family);
+}
+.book-viewer[open] { display: flex; flex-direction: column; }
+.book-viewer::backdrop { background: rgb(9 22 32 / .66); }
+.book-tools {
+  display: flex;
+  gap: .45rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: .65rem .85rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: .9rem;
+}
+.book-tools :is(select,input,button) {
+  background: var(--verso-background-color);
+  color: inherit;
+  border: 1px solid var(--verso-border-color);
+  border-radius: 5px;
+  font: inherit;
+  padding: .35rem;
+  min-height: 2rem;
+}
+.book-tools select { flex: 1; min-width: 0; }
+.book-tools input { width: 4.1rem; text-align: center; }
+.book-tools button { min-width: 2rem; cursor: pointer; }
+.book-tools button:disabled { opacity: .4; }
+.book-tools button:hover { background: var(--verso-link-hover-bg); }
+.book-tools a { margin: 0 .4rem; }
+.sheet-area { flex: 1; overflow: auto; padding: 12px; }
+.sheet-area [role=status]:not(:empty) { text-align: center; padding: .8rem; }
+.sheet { position: relative; margin: auto; box-shadow: 0 3px 14px #0001; }
+.sheet canvas { display: block; width: 100%; }
+.page-text {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-size-adjust: none;
+  --min-font-size: 1;
+}
+.page-text :is(span,br) {
+  position: absolute;
+  white-space: pre;
+  color: transparent;
+  cursor: text;
+  transform-origin: 0 0;
+  font-size: calc(var(--total-scale-factor) * var(--min-font-size) * var(--font-height));
+  transform: rotate(var(--rotate,0deg)) scaleX(var(--scale-x,1)) scale(calc(1 / var(--min-font-size)));
+}
+.page-text ::selection { background: rgb(15 145 179 / .26); }
+@media (max-width: 680px) {
+  .book-tools { padding: .5rem; gap: .3rem; justify-content: space-between; font-size: .8rem; }
+  .book-tools select { flex-basis: 100%; }
+  .book-tools a { margin: 0; }
+  .book-tools button { min-width: 1.75rem; }
+  .book-tools input { width: 3rem; }
+  .code-content { padding: 1rem; }
+  .code-box { padding: .8rem; }
+}

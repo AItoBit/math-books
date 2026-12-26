@@ -1,0 +1,57 @@
+landing_page = "MathBooks"
+docstrings_as_text = true
+show_imports = false
+hide_commands = ["namespace", "end", "open", "set_option"]
+extra_css = ["web/books.css"]
+extra_js = ["web/reader.js"]
+
+[metadata]
+title = "Math Books"
+description = "Worked mathematics in Lean 4, with linked readings and practice problems."
+
+[order_children]
+"MathBooks" = [
+  "MathBooks.Discrete",
+  "MathBooks.LinearAlgebra",
+  "MathBooks.RealAnalysis",
+  "MathBooks.Statistics",
+  "MathBooks.StatisticsPractice",
+  "MathBooks.Calculus",
+  "MathBooks.CalculusPractice",
+  "MathBooks.Geometry",
+  "MathBooks.Operators",
+  "MathBooks.Physics",
+]
+
+[modules."MathBooks"]
+title = "Math Books"
+
+[modules."MathBooks.Discrete"]
+title = "Discrete Mathematics"
+
+[modules."MathBooks.LinearAlgebra"]
+title = "Linear Algebra"
+
+[modules."MathBooks.RealAnalysis"]
+title = "Real Analysis"
+
+[modules."MathBooks.Statistics"]
+title = "Statistics"
+
+[modules."MathBooks.StatisticsPractice"]
+title = "Statistics Practice"
+
+[modules."MathBooks.Calculus"]
+title = "Calculus II"
+
+[modules."MathBooks.CalculusPractice"]
+title = "Calculus II Practice"
+
+[modules."MathBooks.Geometry"]
+title = "Geometry"
+
+[modules."MathBooks.Operators"]
+title = "Vector Spaces and Tensors"
+
+[modules."MathBooks.Physics"]
+title = "Physics"

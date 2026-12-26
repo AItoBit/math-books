@@ -1,0 +1,314 @@
+"""Build the English bookshelf and its standalone HTML and EPUB editions."""
+
+from html import escape
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import shutil
+from urllib.parse import urlsplit, unquote
+from zipfile import ZipFile
+
+from reader_art import cover
+from reader_catalog import catalogue
+from reader_epub import write_epub
+from reader_text import sections
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = "https://github.com/AItoBit/math-books"
+SRC = REPO + "/blob/main/MathBooks/"
+ICON = '''<svg viewBox="0 0 36 32" width="36" height="32" fill="none" stroke="currentColor"
+ stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+<path d="M18 10Q11 4 2 5v21q9-1 16 4 7-5 16-4V5q-9-1-16 5v20"/>
+<path d="M6 9q5 0 9 3m-9 2q5 0 9 3m-9 2q5 0 9 3M22 22l7-12m-7 0 7 12m-6-4h5"/>
+</svg>'''
+ARROW = '<span aria-hidden="true"> →</span>'
+
+
+def slug(module):
+    return re.sub(r"(?<!^)(?=[A-Z])", "-", module).lower()
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text.rstrip() + "\n", encoding="utf-8", newline="\n")
+
+
+def page(title, text, body, kind, trail="", depth=0, math=False):
+    home = "../"*depth or "./"
+    root = home + "../"
+    assets = home + "assets/"
+    viewer = ""
+    if kind == "reading":
+        viewer = f'<link rel="stylesheet" href="{root}books.css"><script defer src="{root}reader.js"></script>'
+    equations = ""
+    if math:
+        equations = f'''<link rel="stylesheet" href="{root}katex/katex.css">
+<script defer src="{root}katex/katex.js"></script><script defer src="{root}katex/math.js"></script>'''
+    return f'''<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)} · Math Books</title>
+<meta name="description" content="{escape(text)}">
+<link rel="icon" href="{assets}mark.svg" type="image/svg+xml">
+<link rel="preload" href="{assets}source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+{viewer}
+<link rel="stylesheet" href="{assets}library.css">
+<script>try{{document.documentElement.dataset.theme=localStorage.getItem('math-books:theme')||''}}catch{{}}</script>
+{equations}
+<script defer src="{assets}library.js"></script>
+</head>
+<body class="{kind}" data-root="{root}">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap head">
+<a class="brand" href="{home}">{ICON}Math Books</a>
+{trail}
+<div class="tools"><a href="{root}">Verso</a><a href="{REPO}">GitHub<span aria-hidden="true"> ↗</span></a>
+<button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden><span class="disc" aria-hidden="true"></span><span>Dark</span></button></div>
+</div></header>
+<main id="content" class="wrap" tabindex="-1">
+{body}
+</main>
+<footer class="wrap"><a href="{home}">Math Books</a> <span>Mathematics degree · Lean 4</span>
+<a href="#content">Back to top ↑</a></footer>
+</body></html>'''
+
+
+def breadcrumbs(book, chapter=None):
+    if chapter is None:
+        return '<nav class="crumbs" aria-label="Breadcrumb"><a href="../">Library</a><span>Contents</span></nav>'
+    return (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Library</a>'
+            f'<a href="../">{escape(book["short"])}</a><span>Chapter {chapter}</span></nav>')
+
+
+def metadata(b):
+    return f'Year {b["year"]} <span>·</span> Semester {b["semester"]}'
+
+
+def jacket(b, prefix=""):
+    return (f'<span class="jacket"><img src="{prefix}cover.svg" width="480" height="672" '
+            f'alt="{escape(b["short"])} cover"></span>')
+
+
+def shelf(books):
+    cards = []
+    total = sum(len(b["chapters"]) for b in books)
+    years = sorted({b['year'] for b in books})
+    filters = ''.join(f'<button type="button" data-year="{y}" aria-pressed="false">Year {y}</button>'
+                      for y in years)
+    for book in books:
+        m = book["module"]
+        to = slug(m) + "/"
+        title = escape(book["title"])
+        n = len(book["chapters"])
+        results = "".join(f'<li><a href="{to}{i}/">{i}. {escape(name)}</a></li>'
+                          for i, name in enumerate(book["chapters"], 1))
+        cards.append(f'''<li class="volume" data-year="{book['year']}" data-book="{m}">
+<a class="front" href="{to}" aria-hidden="true" tabindex="-1">{jacket(book, to)}</a>
+<div class="byline">{metadata(book)}</div>
+<h2><a href="{to}">{title}</a></h2>
+<p class="count">{n} chapters · {book['length']} pages</p>
+<div class="links"><a class="read" href="{to}1/">Read{ARROW}</a>
+<a href="../books/{m}.pdf">PDF</a><a href="{to}{m}.epub" download>EPUB</a>
+<a href="../MathBooks/{m}/">Verso</a></div>
+<details class="matches" hidden><summary></summary><ul>{results}</ul></details>
+</li>''')
+    return page("Mathematics library", f"Read {len(books)} mathematics books in English with Lean 4 proofs.",
+                f'''<div class="shelf-heading">
+<div><h1>Mathematics library</h1>
+<p id="stats" role="status">{len(books)} books · {total} chapters · {len(years)} years</p></div>
+<a id="resume" hidden>Continue reading</a></div>
+<div class="filters" hidden>
+<div class="tabs" role="group" aria-label="Filter by year">
+<button type="button" data-year="" aria-pressed="true">All books</button>{filters}</div>
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+ width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+<input type="search" aria-label="Search books or chapters" placeholder="Search books or chapters" autocomplete="off"></label>
+</div>
+<p class="empty" hidden>No matches in this selection. <button type="button">Show all books</button></p>
+<ul class="shelf">{"".join(cards)}</ul>''', "library")
+
+
+def contents(b, current=0):
+    prefix = "../" if current else ""
+    rows = []
+    for i, name in enumerate(b["chapters"], 1):
+        active = ' aria-current="page"' if i == current else ""
+        pg = b["pages"][i-1]
+        rows.append(f'<li><a href="{prefix}{i}/" data-page="{pg}"{active}><span>{i:02}</span>{escape(name)}</a></li>')
+    return '<ol class="chapters">' + "".join(rows) + '</ol>'
+
+
+def resources(b, chapter=0):
+    m = b['module']
+    root = "../../" if not chapter else "../../../"
+    query = f'?chapter={chapter}' if chapter else ""
+    source = f'#L{b["lines"][chapter-1]}' if chapter else ""
+    links = [f'<a href="{root}MathBooks/{m}/{query}">Verso</a>',
+             f'<a href="{SRC}{m}.lean{source}">Lean source</a>']
+    if b["year"] == 2:
+        links.append(f'<a href="{root}MathBooks/Verification/">Verification</a>')
+    elif b["year"] == 3:
+        anchor = f"{m}-{chapter}" if chapter else m
+        links.extend([f'<a href="{root}study/Year3/#{m}/{chapter}">Study mode</a>',
+                      f'<a href="{root}verification/#{anchor}">Proof index</a>'])
+    elif m in {"NonlinearDynamics", "AlgebraicTopology", "FunctionalAnalysis", "SamplingTechniques"}:
+        pg = b['pages'][chapter-1] if chapter else b['pages'][0]
+        links.append(f'<a href="{root}study/{m}/?page={pg}">Study mode</a>')
+    return "\n".join(links)
+
+
+def relative(body, prefix):
+    def link(match):
+        typ, url = match.groups()
+        if url.startswith(("#", "/")) or urlsplit(url).scheme:
+            return match[0]
+        return f'{typ}="{prefix}{url}"'
+    return re.sub(r'(href|src)="([^"]+)"', link, body)
+
+
+def guide(b, intro):
+    m = b["module"]
+    title = escape(b["title"])
+    text = escape(b["description"])
+    notes = ""
+    if intro.strip():
+        notes = (f'<details class="preface"><summary>Reading guide</summary>'
+                 f'<div class="prose">{relative(intro, "../../")}</div></details>')
+    body = f'''<div class="book-info" data-book="{m}">
+<div class="large">{jacket(b)}</div>
+<div class="book-main">
+<div class="byline">{metadata(b)}</div>
+<h1>{title}</h1>
+<p class="blurb">{text}</p>
+<p class="count">{len(b['chapters'])} chapters · {b['length']} pages</p>
+<div class="links actions"><a class="primary" href="1/">Start reading{ARROW}</a>
+<a href="../../books/{m}.pdf">PDF</a><a href="{m}.epub" download>EPUB</a></div>
+<nav class="links references" aria-label="Other editions">{resources(b)}</nav>
+{notes}
+<h2 id="chapters">Contents</h2>{contents(b)}
+</div></div>'''
+    return page(b["title"], b["description"], body, "book", breadcrumbs(b), 1,
+                'class="math ' in intro)
+
+
+def read_chapter(b, i, fragment):
+    m = b["module"]
+    title = escape(b["chapters"][i-1])
+    number = len(b["chapters"])
+    pg = b["pages"][i-1]
+    target = f"../../../books/{m}.pdf#page={pg}"
+    link = f'<a class="pdf-link" href="{target}">PDF · p. {pg}</a>'
+    earlier = (f'<a rel="prev" href="../{i-1}/">← {escape(b["chapters"][i-2])}</a>' if i > 1
+               else '<a href="../">← Contents</a>')
+    later = (f'<a rel="next" href="../{i+1}/">{escape(b["chapters"][i])} →</a>' if i < number
+             else '<a href="../../">Return to library →</a>')
+    prose = relative(fragment, "../../../")
+    # Keep one page control in the toolbar. Preserve topic and study links in the text.
+    prose = re.sub(r'^<p><a href="\.\./\.\./\.\./books/'+re.escape(m)+
+                   r'\.pdf#page=\d+">[^<]+</a>(?:\s*·\s*|</p>)',
+                   lambda ma: "" if ma[0].endswith("</p>") else "<p>", prose, count=1)
+    if b["year"] == 4:
+        prose = prose.removeprefix(
+            f'<p><a href="../../../study/{m}/?page={pg}">Study this chapter</a></p>')
+
+    def page_list(match):
+        links = match[0].count(".pdf#page=")
+        if not links:
+            return match[0]
+        return (f'<details class="page-list"><summary>PDF contents · {links} '
+                f'{"entry" if links == 1 else "entries"}</summary>{match[0]}</details>')
+
+    prose = re.sub(r"<ul>.*?</ul>", page_list, prose, flags=re.S)
+    if b["year"] == 1:
+        prose = (f'<p class="companion">This web companion covers selected arguments. '
+                 f'<a href="{target}">Read the full chapter in the PDF{ARROW}</a></p>' + prose)
+    if b["year"] == 4 and m in {"TopologySeminar", "ComplexAnalysis", "MeasureIntegration",
+                                 "SmoothManifolds", "StochasticProcesses"} and i == 1:
+        prose = f'<figure><img src="../../../books/{m}.svg" alt="{escape(b["short"])} diagram"></figure>'+prose
+    body = f'''<div class="chapter-layout">
+<aside><a class="book-name" href="../">{escape(b["title"])}</a>
+<details class="toc" open><summary>Contents</summary>
+<nav aria-label="Chapters">{contents(b, i)}</nav></details></aside>
+<article data-book="{m}" data-number="{i}">
+<div class="byline">Chapter {i} of {number}</div>
+<h1>{title}</h1>
+<nav class="links chapter-tools" aria-label="Chapter resources">{link}{resources(b, i)}</nav>
+<div class="prose">{prose}</div>
+<nav class="pager" aria-label="Reading order">{earlier}{later}</nav>
+</article></div>'''
+    return page(b["chapters"][i-1]+" · "+b["short"], b["description"], body, "reading",
+                breadcrumbs(b, i), 2, 'class="math ' in fragment)
+
+
+def edition_link(path, href, text):
+    html = path.read_text(encoding="utf-8")
+    html = re.sub(r'<p class="library-link">.*?</p>', '', html)
+    item = f'<p class="library-link"><a href="{href}">{text} →</a></p>'
+    html, count = re.subn('</h1>', lambda _: '</h1>'+item, html, count=1)
+    if count != 1:
+        raise ValueError(f"No rendered title in {path}")
+    write(path, html)
+
+
+class LinkCheck(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+        self.feed(path.read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in ("a", "img", "link", "script"):
+            return
+        dest = dict(attrs).get("href") or dict(attrs).get("src")
+        if not dest:
+            return
+        url = urlsplit(dest)
+        if url.scheme or not url.path:
+            return
+        target = self.path.parent / unquote(url.path)
+        if url.path.endswith("/"):
+            target = target / "index.html"
+        if not target.is_file():
+            raise ValueError(f"Broken reference {dest} from {self.path}")
+
+
+def build(out: Path, books: dict):
+    """Use only the staged Verso outputs, so the two editions stay in sync."""
+    volumes = catalogue(ROOT)
+    shelf_dir = out / "read"
+    if {b["module"] for b in volumes} != books.keys():
+        raise ValueError("Book catalogue and build disagree")
+    assets = shelf_dir / "assets"
+    shutil.copytree(ROOT / "web/library", assets, dirs_exist_ok=True)
+    write(assets / "mark.svg", ICON.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" color="#a34c31" '))
+    pages = []
+    for pos, b in enumerate(volumes, 1):
+        module = b["module"]
+        _, b["length"], count = books[module]
+        here = shelf_dir / slug(module)
+        origin = out / "MathBooks" / module / "index.html"
+        intro, *chapters = sections(origin)
+        if len(chapters) != count or len(b["chapters"]) != count or b["pages"][-1] > b["length"]:
+            raise ValueError(f"Check chapter counts in {module}")
+        image = cover(b, pos)
+        write(here / "cover.svg", image)
+        write(here / "index.html", guide(b, intro))
+        pages.append(here / "index.html")
+        for i, section in enumerate(chapters, 1):
+            if not section.strip():
+                raise ValueError(f"Empty chapter {module} {i}")
+            target = here / str(i) / "index.html"
+            write(target, read_chapter(b, i, section))
+            pages.append(target)
+        dest = here / (module + ".epub")
+        write_epub(dest, out, module, b["title"], intro, list(zip(b["chapters"], chapters)), image)
+        with ZipFile(dest) as z:
+            if z.testzip() or z.read("mimetype") != b"application/epub+zip":
+                raise ValueError(f"Unreadable EPUB for {module}")
+        edition_link(origin, f"read/{slug(module)}/", "Read by chapter")
+    write(shelf_dir / "index.html", shelf(volumes))
+    edition_link(out / "index.html", "read/", "Browse the illustrated library")
+    for path in [shelf_dir / "index.html", *pages]:
+        LinkCheck(path)
+    print(f"Checked HTML, covers and EPUBs for {len(volumes)} books and {len(pages)-len(volumes)} chapters.")

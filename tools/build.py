@@ -15,6 +15,7 @@ from urllib.request import urlopen
 from urllib.parse import urlsplit
 import year4
 import catalog
+import library
 
 import year2
 import third_year
@@ -204,5 +205,6 @@ if __name__ == "__main__":
         route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
         BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))
     stage_reader()
+    library.build(OUT, BOOKS)
     verify()
     print(f"Serve {OUT} over HTTP to read the books.")

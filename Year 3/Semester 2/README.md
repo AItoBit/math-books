@@ -5,7 +5,7 @@
 | Volume | Chapters | Results | PDF | Lean | Practice |
 | --- | ---: | ---: | --- | --- | --- |
 | [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 13 | 106 | [52 pages](Curves.pdf) | [Source](../../MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
-| [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 15 | 101 | [51 pages](Fourier.pdf) | [Source](../../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
+| [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 15 | 101 | [52 pages](Fourier.pdf) | [Source](../../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
 | [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 11 | 117 | [53 pages](Numerical.pdf) | [Source](../../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
 | [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 14 | 86 | [41 pages](Operations.pdf) | [Source](../../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
 | [Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/) | 12 | 60 | [40 pages](Inference.pdf) | [Source](../../MathBooks/Inference.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0) |
@@ -41,8 +41,8 @@
 11. [Rapid decay and the inverse transform](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=11) · [PDF p. 31](Fourier.pdf#page=31) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-11)
 12. [Frequencies on a finite abelian group](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=12) · [PDF p. 33](Fourier.pdf#page=33) · [16 results](https://aitobit.github.io/math-books/verification/#Fourier-12)
 13. [The overtones of a plucked string](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=13) · [PDF p. 39](Fourier.pdf#page=39) · [10 results](https://aitobit.github.io/math-books/verification/#Fourier-13)
-14. [Euclidean waves and rotation of the data](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=14) · [PDF p. 44](Fourier.pdf#page=44) · [6 results](https://aitobit.github.io/math-books/verification/#Fourier-14)
-15. [Gaussian scale and a series identity](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=15) · [PDF p. 47](Fourier.pdf#page=47) · [4 results](https://aitobit.github.io/math-books/verification/#Fourier-15)
+14. [Euclidean waves and rotation of the data](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=14) · [PDF p. 45](Fourier.pdf#page=45) · [6 results](https://aitobit.github.io/math-books/verification/#Fourier-14)
+15. [Gaussian scale and a series identity](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=15) · [PDF p. 48](Fourier.pdf#page=48) · [4 results](https://aitobit.github.io/math-books/verification/#Fourier-15)
 
 ## Numerical Analysis
 

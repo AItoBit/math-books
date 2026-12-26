@@ -1,5 +1,5 @@
 """The same vector figures are used by the printed and web editions."""
-from math import cos, sin, pi
+from math import cos, sin, pi, exp
 from html import escape
 
 INK, SEA, RUST, GRID = "#153744", "#08736e", "#ae4229", "#c5d8d7"
@@ -13,6 +13,18 @@ FIGURES = {
     "Numerical": (1, "Keeping a sign change", "The function x² − 2 is negative at 1 and positive at 1.5. Bisection keeps the left half of the interval from 1 to 2."),
     "Inference": (12, "Residuals at three design points", "For the responses 0, 4 and 2, the fitted line has intercept 2 and slope 1. The residuals −1, 2 and −1 sum to zero and balance about the center."),
     "Operations": (2, "Two scarce resources", "The shaded region contains the feasible production plans. The two capacity lines meet at the unique maximizing plan."),
+}
+
+
+EXTRA = {
+    "Probability": (12, "A moving pulse", "Read a column for pointwise convergence. Every row still contains one error of size one. Counting measure gives that single point mass one."),
+    "Topology": (9, "Two witnesses in a single fiber", "For the map x ↦ 3x² + 2, the inputs at −1 and 1 map to 5. Restricting the input to the right half gives the same range on this interval."),
+    "Loops": (11, "Two winding numbers", "Identify opposite sides of the square. A lift of the same path in the plane crosses two horizontal units and one vertical unit. Its displacement is (2,1)."),
+    "Equations": (12, "The sign of the rate", "The left slope field is 3 − 2y and the right field is 2y − 3. Three trajectories in each panel start on opposite sides of the equilibrium or on it."),
+    "Curves": (9, "A parameter cell and its image", "The differential sends the unit square to the parallelogram spanned by its columns. Its area is the length of the base times the perpendicular height."),
+    "Fourier": (13, "Plucking at one third of the length", "The third sine mode has a node at the plucking point. The height profile has a corner there. Its coefficient at this frequency vanishes."),
+    "Numerical": (9, "Keeping a dyadic bracket", "For the square root of two, the first three decisions retain [1, 3/2], [5/4, 3/2] and [11/8, 3/2]. Each endpoint comparison uses integers."),
+    "Operations": (11, "An inequality with slack everywhere", "The middle resource line stays above the shaded polygon. The other lines meet at (18/11, 16/11), so they alone determine the upper boundary."),
 }
 
 
@@ -30,7 +42,123 @@ def drawing(module):
     def arc(x, y, radius):
         line([(x + radius*cos(j*pi/64), y + radius*sin(j*pi/64)) for j in range(129)], SEA)
 
-    if module == "Probability":
+    if module == "ProbabilityPanel":
+        label(18, 19, "Stage")
+        label(379, 19, "Point")
+        for i in range(7):
+            label(95+44*i, 19, str(i))
+        for n in range(5):
+            y = 35+22*n
+            label(18, y+4, "n = "+str(n))
+            line([(82,y), (374,y)], GRID, .7)
+            for i in range(7):
+                dot(98+44*i, y, RUST if i == n else SEA, 5 if i == n else 3,
+                    RUST if i == n else "#ffffff")
+        label(388, 62, "1", RUST)
+        dot(380, 58, RUST, 5)
+        label(388, 90, "0", SEA)
+        dot(380, 86, SEA, 3, "#ffffff")
+    elif module == "TopologyPanel":
+        line([(44,117), (409,117)], GRID)
+        line([(223,130), (223,9)], GRID)
+        line([(75,28), (371,28)], RUST, 1)
+        line([(223+148*x/80, 103-75*(x/80)**2) for x in range(-80,81)], SEA, 2)
+        for x,t in ((75, "−1"),(371,"1")):
+            line([(x,28), (x,117)], GRID, .9)
+            dot(x,28)
+            label(x-5,133,t)
+        label(230,19,"5")
+        label(230,102,"2")
+        dot(223,103,SEA)
+        label(416,121,"x")
+    elif module == "LoopsPanel":
+        def segment(x, y, X, Y):
+            line([(x,y),(X,Y)], RUST, 2.2)
+            dot(x,y,RUST,2.4)
+            dot(X,Y,RUST,2.4)
+        line([(40,120),(136,120),(136,24),(40,24),(40,120)],SEA,1.3,"#e1f4ef")
+        segment(40,120,136,72)
+        segment(40,72,136,24)
+        for i in range(3):
+            line([(211+96*i,120),(211+96*i,24)], GRID)
+        for j in (24,120):
+            line([(211,j),(403,j)], GRID)
+        segment(211,120,403,24)
+        label(45,14,"On the torus")
+        label(216,14,"Lift to the plane")
+        label(205,137,"(0,0)")
+        label(404,20,"(2,1)")
+    elif module == "EquationsPanel":
+        for x0,a in ((20,-2),(247,2)):
+            line([(x0,20),(x0,126),(x0+180,126)],INK,1)
+            for j in range(10):
+                for i in range(-3,4):
+                    x,y = x0+9+18*j,73-15*i
+                    dy = -a*15*i*5/155
+                    line([(x-5,y-dy),(x+5,y+dy)],GRID,.9)
+            for d in (-1,0,1):
+                line([(x0+j,73-d*(42 if a<0 else 4)*exp(a*j/155)) for j in range(181)],
+                     SEA if d else RUST, 1.8)
+            label(x0+4,13,"Attraction" if a<0 else "Repulsion",SEA)
+            label(x0+183,77,"1.5",RUST)
+            label(x0+171,139,"t")
+    elif module == "CurvesPanel":
+        line([(34,118),(124,118),(124,28),(34,28),(34,118)], SEA,1.6,"#e1f4ef")
+        label(58,135,"Unit cell")
+        line([(149,73),(205,73)],INK)
+        line([(197,68),(205,73),(197,78)],INK)
+        label(164,62,"Dφ")
+        line([(232,118),(364,118),(414,32),(282,32),(232,118)],SEA,1.6,"#e1f4ef")
+        line([(282,32),(282,118)],RUST,1.1)
+        line([(282,108),(292,108),(292,118)],RUST,1)
+        label(294,134,"u")
+        label(241,70,"v")
+        label(290,78,"height",RUST)
+    elif module == "FourierPanel":
+        line([(36,88),(414,88)],GRID)
+        line([(162,16),(162,129)],GRID)
+        line([(36,88),(162,24),(414,88)],SEA,2)
+        line([(36+378*i/160,88-28*sin(3*pi*i/160)) for i in range(161)],RUST,1.5)
+        dot(162,24,SEA)
+        dot(162,88)
+        label(172,23,"h",SEA)
+        label(26,104,"0")
+        label(149,141,"π/3")
+        label(416,103,"π")
+        label(283,20,"Initial profile",SEA)
+        label(283,36,"Third sine mode",RUST)
+    elif module == "NumericalPanel":
+        for n,(a,b,tag) in enumerate([(0,8,"1  to  2"),(0,4,"1  to  3/2"),
+                                      (2,4,"5/4  to  3/2"),(3,4,"11/8  to  3/2")]):
+            y = 25+n*30
+            line([(46,y),(318,y)],GRID)
+            label(6,y+4,"n = "+str(n))
+            for j in range(9):
+                line([(46+34*j,y-4),(46+34*j,y+4)],GRID,.7)
+            line([(46+34*a,y),(46+34*b,y)],SEA,3)
+            dot(46+34*a,y,SEA)
+            dot(46+34*b,y,SEA)
+            label(333,y+4,tag)
+        pos = 46+272*(2**.5-1)
+        line([(pos,7),(pos,128)],RUST,.9)
+        label(pos-8,141,"√2",RUST)
+    elif module == "OperationsPanel":
+        def xy(x,y):
+            return 31+85*x,125-27*y
+        line([xy(0,4.35),xy(0,0),xy(3.12,0)],INK,1)
+        line([xy(0,0),xy(2,0),xy(18/11,16/11),xy(0,2),xy(0,0)],SEA,1,"#e1f4ef")
+        line([xy(0,2),xy(3,1)],SEA,1.5)
+        line([xy(1,4),xy(2,0)],INK,1.5)
+        line([xy(0,4),xy(3,0)],RUST,1.5)
+        dot(*xy(18/11,16/11),INK)
+        label(17,21,"4")
+        label(17,75,"2")
+        label(198,140,"2")
+        label(283,140,"3")
+        label(317,41,"x + 3y = 6",SEA)
+        label(317,63,"4x + y = 8")
+        label(317,85,"4x + 3y = 12",RUST)
+    elif module == "Probability":
         line([(25, 117), (425, 117)], GRID)
         for i in range(10):
             x, y = 33 + 38*i, 117 - 92*(0.72**i)
@@ -130,7 +258,7 @@ def drawing(module):
 
 
 def svg(module):
-    _, title, desc = FIGURES[module]
+    _, title, desc = (EXTRA if module.endswith("Panel") else FIGURES)[module.removesuffix("Panel")]
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 146" role="img">',
            f'<title>{escape(title)}</title><desc>{escape(desc)}</desc>',
            '<rect width="450" height="146" fill="#ffffff"/>']

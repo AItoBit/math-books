@@ -16,7 +16,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics, ttfonts
 from reportlab.pdfbase.ttfonts import TTFont
 from third_year import ROOT, inventory
-from third_year_figures import FIGURES, drawing, SEA, RUST, INK, GRID
+from third_year_figures import EXTRA, FIGURES, drawing, SEA, RUST, INK, GRID
 
 W, H = 612, 864
 LEFT, RIGHT = 55, 557
@@ -158,11 +158,11 @@ class Book:
                 self.y += 12
             self.y += 17
 
-    def figure(self):
-        _,title,caption = FIGURES[self.module]
+    def figure(self, extra=False):
+        _,title,caption = (EXTRA if extra else FIGURES)[self.module]
         self.need(225)
-        self.text(LEFT,self.y,"FIGURE  1     /     "+title.upper(),BOLD,10,SEA)
-        self.emit("figure",self.y+8)
+        self.text(LEFT,self.y,f"FIGURE  {2 if extra else 1}     /     "+title.upper(),BOLD,10,SEA)
+        self.emit("figure",self.y+8,extra)
         self.y += 169
         for line in wrap(caption,SANS,10.6,WIDTH-10):
             self.text(LEFT,self.y,line,SANS,10.6,DIM)
@@ -197,6 +197,8 @@ class Book:
                     self.y += 8
                     if FIGURES[self.module][0] == self.ch:
                         self.figure()
+                    if self.module in EXTRA and EXTRA[self.module][0] == self.ch:
+                        self.figure(True)
                 else:
                     self.para(part)
         assert len(self.starts)==len(self.scope)==len(self.chapters)
@@ -269,8 +271,8 @@ class Book:
             pdf.rect(x,H-y-h,w,h,fill=1,stroke=0)
         def link(x,y,w,h,pg):
             pdf.linkRect("",f"p{pg}",(x,H-y-h,x+w,H-y),thickness=0)
-        def figure(y):
-            for kind,*args in drawing(self.module):
+        def figure(y,extra=False):
+            for kind,*args in drawing(self.module+("Panel" if extra else "")):
                 if kind=="text":
                     a,b,color,t=args
                     txt(81+a,y+b,t,BOLD,11,color)

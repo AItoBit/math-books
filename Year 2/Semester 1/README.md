@@ -1,0 +1,73 @@
+# Year 2 · Semester 1
+
+[All books](../../README.md) · [Read online](https://aitobit.github.io/math-books/)
+
+## [Analysis on Manifolds](https://aitobit.github.io/math-books/MathBooks/Manifolds/)
+
+[24 pages](Manifolds.pdf) · [Lean source](../../MathBooks/Manifolds.lean)
+
+| Chapter | Verso | PDF | Lean |
+| --- | --- | --- | --- |
+| 1. Changing coordinates | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=1) | [p. 3](Manifolds.pdf#page=3) | [Source](../../MathBooks/Manifolds.lean#L30) |
+| 2. Transporting open sets | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=2) | [p. 4](Manifolds.pdf#page=4) | [Source](../../MathBooks/Manifolds.lean#L94) |
+| 3. A derivative from a continuous slope | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=3) | [p. 5](Manifolds.pdf#page=5) | [Source](../../MathBooks/Manifolds.lean#L164) |
+| 4. Recovering a tangent from two coordinates | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=4) | [p. 7](Manifolds.pdf#page=7) | [Source](../../MathBooks/Manifolds.lean#L244) |
+| 5. Straightening a level set | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=5) | [p. 8](Manifolds.pdf#page=8) | [Source](../../MathBooks/Manifolds.lean#L314) |
+| 6. Oriented area and linear substitution | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=6) | [p. 9](Manifolds.pdf#page=9) | [Source](../../MathBooks/Manifolds.lean#L383) |
+| 7. Covectors and the wedge product | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=7) | [p. 10](Manifolds.pdf#page=10) | [Source](../../MathBooks/Manifolds.lean#L445) |
+| 8. Edge integrals and exterior differences | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=8) | [p. 11](Manifolds.pdf#page=11) | [Source](../../MathBooks/Manifolds.lean#L508) |
+| 9. Stokes on a fan of triangles | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=9) | [p. 12](Manifolds.pdf#page=12) | [Source](../../MathBooks/Manifolds.lean#L568) |
+| 10. Detecting a potential | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=10) | [p. 14](Manifolds.pdf#page=14) | [Source](../../MathBooks/Manifolds.lean#L647) |
+| 11. Partitions of arbitrarily small mesh | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=11) | [p. 16](Manifolds.pdf#page=16) | [Source](../../MathBooks/Manifolds.lean#L727) |
+| 12. Defining the integral by tagged sums | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=12) | [p. 18](Manifolds.pdf#page=18) | [Source](../../MathBooks/Manifolds.lean#L813) |
+| 13. Integrating a nonconstant derivative | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=13) | [p. 20](Manifolds.pdf#page=20) | [Source](../../MathBooks/Manifolds.lean#L895) |
+| 14. Comparing two limits of sums | [Read](https://aitobit.github.io/math-books/MathBooks/Manifolds/?chapter=14) | [p. 22](Manifolds.pdf#page=22) | [Source](../../MathBooks/Manifolds.lean#L971) |
+
+## [Abstract Algebra](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/)
+
+[23 pages](AbstractAlgebra.pdf) · [Lean source](../../MathBooks/AbstractAlgebra.lean)
+
+| Chapter | Verso | PDF | Lean |
+| --- | --- | --- | --- |
+| 1. Undoing a product | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=1) | [p. 3](AbstractAlgebra.pdf#page=3) | [Source](../../MathBooks/AbstractAlgebra.lean#L21) |
+| 2. Inverses and order | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=2) | [p. 4](AbstractAlgebra.pdf#page=4) | [Source](../../MathBooks/AbstractAlgebra.lean#L80) |
+| 3. Recognizing subgroups | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=3) | [p. 5](AbstractAlgebra.pdf#page=5) | [Source](../../MathBooks/AbstractAlgebra.lean#L126) |
+| 4. Homomorphisms and kernels | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=4) | [p. 6](AbstractAlgebra.pdf#page=6) | [Source](../../MathBooks/AbstractAlgebra.lean#L192) |
+| 5. Fibres and cosets | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=5) | [p. 7](AbstractAlgebra.pdf#page=7) | [Source](../../MathBooks/AbstractAlgebra.lean#L250) |
+| 6. Descending to a quotient | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=6) | [p. 8](AbstractAlgebra.pdf#page=8) | [Source](../../MathBooks/AbstractAlgebra.lean#L315) |
+| 7. Actions and stabilizers | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=7) | [p. 9](AbstractAlgebra.pdf#page=9) | [Source](../../MathBooks/AbstractAlgebra.lean#L381) |
+| 8. Integer ideals | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=8) | [p. 10](AbstractAlgebra.pdf#page=10) | [Source](../../MathBooks/AbstractAlgebra.lean#L451) |
+| 9. Coprimality certificates | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=9) | [p. 11](AbstractAlgebra.pdf#page=11) | [Source](../../MathBooks/AbstractAlgebra.lean#L519) |
+| 10. Polynomial evaluation | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=10) | [p. 12](AbstractAlgebra.pdf#page=12) | [Source](../../MathBooks/AbstractAlgebra.lean#L588) |
+| 11. Arithmetic in a quadratic extension | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=11) | [p. 13](AbstractAlgebra.pdf#page=13) | [Source](../../MathBooks/AbstractAlgebra.lean#L656) |
+| 12. Fixed points and symmetry | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=12) | [p. 14](AbstractAlgebra.pdf#page=14) | [Source](../../MathBooks/AbstractAlgebra.lean#L722) |
+| 13. Splitting a linear projection | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=13) | [p. 15](AbstractAlgebra.pdf#page=15) | [Source](../../MathBooks/AbstractAlgebra.lean#L775) |
+| 14. Exactness from a projection | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=14) | [p. 16](AbstractAlgebra.pdf#page=16) | [Source](../../MathBooks/AbstractAlgebra.lean#L846) |
+| 15. Crossed homomorphisms | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=15) | [p. 17](AbstractAlgebra.pdf#page=17) | [Source](../../MathBooks/AbstractAlgebra.lean#L914) |
+| 16. A vanishing argument | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=16) | [p. 19](AbstractAlgebra.pdf#page=19) | [Source](../../MathBooks/AbstractAlgebra.lean#L999) |
+| 17. Characters of plane representations | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=17) | [p. 20](AbstractAlgebra.pdf#page=20) | [Source](../../MathBooks/AbstractAlgebra.lean#L1072) |
+| 18. Reading the determinant from the character | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=18) | [p. 22](AbstractAlgebra.pdf#page=22) | [Source](../../MathBooks/AbstractAlgebra.lean#L1159) |
+
+## [Probability](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/)
+
+[22 pages](FiniteProbability.pdf) · [Lean source](../../MathBooks/FiniteProbability.lean)
+
+| Chapter | Verso | PDF | Lean |
+| --- | --- | --- | --- |
+| 1. Adding weighted observations | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=1) | [p. 3](FiniteProbability.pdf#page=3) | [Source](../../MathBooks/FiniteProbability.lean#L26) |
+| 2. Turning weights into a law | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=2) | [p. 5](FiniteProbability.pdf#page=5) | [Source](../../MathBooks/FiniteProbability.lean#L106) |
+| 3. Counting an overlap once | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=3) | [p. 7](FiniteProbability.pdf#page=7) | [Source](../../MathBooks/FiniteProbability.lean#L194) |
+| 4. Conditioning and reversed evidence | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=4) | [p. 8](FiniteProbability.pdf#page=8) | [Source](../../MathBooks/FiniteProbability.lean#L257) |
+| 5. Independence | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=5) | [p. 9](FiniteProbability.pdf#page=9) | [Source](../../MathBooks/FiniteProbability.lean#L324) |
+| 6. Random variables and their distributions | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=6) | [p. 10](FiniteProbability.pdf#page=10) | [Source](../../MathBooks/FiniteProbability.lean#L398) |
+| 7. Means and squared error | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=7) | [p. 11](FiniteProbability.pdf#page=11) | [Source](../../MathBooks/FiniteProbability.lean#L466) |
+| 8. Two observations at once | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=8) | [p. 12](FiniteProbability.pdf#page=12) | [Source](../../MathBooks/FiniteProbability.lean#L541) |
+| 9. Conditional means | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=9) | [p. 13](FiniteProbability.pdf#page=13) | [Source](../../MathBooks/FiniteProbability.lean#L615) |
+| 10. Large values and rare events | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=10) | [p. 14](FiniteProbability.pdf#page=14) | [Source](../../MathBooks/FiniteProbability.lean#L680) |
+| 11. From variance to concentration | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=11) | [p. 15](FiniteProbability.pdf#page=15) | [Source](../../MathBooks/FiniteProbability.lean#L742) |
+| 12. Repeated measurements | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=12) | [p. 16](FiniteProbability.pdf#page=16) | [Source](../../MathBooks/FiniteProbability.lean#L812) |
+| 13. Waiting for the first success | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=13) | [p. 18](FiniteProbability.pdf#page=18) | [Source](../../MathBooks/FiniteProbability.lean#L895) |
+| 14. Two-state Markov chains | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=14) | [p. 19](FiniteProbability.pdf#page=19) | [Source](../../MathBooks/FiniteProbability.lean#L969) |
+| 15. Designing a sampling rule | [Read](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=15) | [p. 20](FiniteProbability.pdf#page=20) | [Source](../../MathBooks/FiniteProbability.lean#L1038) |
+
+[Proof index and axiom checks](../../Verification.md)

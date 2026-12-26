@@ -29,6 +29,10 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.Fourier",
   "MathBooks.Numerical",
   "MathBooks.Operations",
+  "MathBooks.AlgebraicTopology",
+  "MathBooks.FunctionalAnalysis",
+  "MathBooks.NonlinearDynamics",
+  "MathBooks.SamplingTechniques",
 ]
 
 [modules."MathBooks"]
@@ -87,3 +91,15 @@ title = "Numerical Analysis"
 
 [modules."MathBooks.Operations"]
 title = "Operations Research"
+
+[modules."MathBooks.AlgebraicTopology"]
+title = "Algebraic Topology"
+
+[modules."MathBooks.FunctionalAnalysis"]
+title = "Functional Analysis"
+
+[modules."MathBooks.NonlinearDynamics"]
+title = "Nonlinear Dynamics and Chaos"
+
+[modules."MathBooks.SamplingTechniques"]
+title = "Sampling Techniques"

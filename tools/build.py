@@ -13,6 +13,8 @@ import tarfile
 from urllib.request import urlopen
 from urllib.parse import urlsplit
 import year4
+import archives
+import catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / ".lake/build/literate-html"
@@ -113,6 +115,8 @@ def verify():
 
 
 if __name__ == "__main__":
+    if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
+        raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
     subprocess.run(["lake", "exe", "cache", "get", *year4.dependencies()], cwd=ROOT, check=True)
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
@@ -125,6 +129,7 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    archives.stage(OUT)
     stage_reader()
     verify()
     print(f"Serve {OUT} over HTTP to read the books.")

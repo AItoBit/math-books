@@ -52,4 +52,13 @@ a declaration index. The scope notes give the hypotheses and limits of each form
  * [Smooth Manifolds](MathBooks/SmoothManifolds/) — Coordinates, flows and differential forms
  * [Stochastic Processes](MathBooks/StochasticProcesses/) — Counting, Markov chains and martingales
 
+## Year 4 · Independent study editions
+
+These four books use a separate Lean toolchain. Their readers include a practice mode.
+
+ * [Algebraic Topology · extended edition](Study/AlgebraicTopology/)
+ * [Functional Analysis](Study/FunctionalAnalysis/)
+ * [Nonlinear Dynamics and Chaos](Study/NonlinearDynamics/)
+ * [Sampling Techniques](Study/SamplingTechniques/)
+
 -/

@@ -1,22 +1,27 @@
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.SymplecticGroup
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Algebra.Module.Alternating.Basic
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.MetricSpace.HausdorffDimension
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.SymplecticGroup
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.Algebra.Module.Alternating.Basic
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+
+@[expose] public section
 
 namespace MathBooks.SmoothManifolds
 
@@ -222,8 +227,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem compact_manifold_embedding :
     ∃ (n : ℕ) (e : M → EuclideanSpace ℝ (Fin n)),
-      ContMDiff I (𝓡 n) ∞ e ∧ IsClosedEmbedding e ∧
-        ∀ x : M, Injective (mfderiv I (𝓡 n) e x) :=
+      ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e ∧ Topology.IsClosedEmbedding e ∧
+        ∀ x : M, Injective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) e x) :=
   exists_embedding_euclidean_of_compact (I := I)
 
 end CompactEmbedding
@@ -303,14 +308,14 @@ variable {E F : Type*}
 
 theorem dense_complement_of_smooth_range {f : E → F} (hf : ContDiff ℝ 1 f)
     (hd : finrank ℝ E < finrank ℝ F) : Dense (range f)ᶜ :=
-  (hf.differentiable le_rfl).dense_compl_range_of_finrank_lt_finrank hd
+  (hf.differentiable (by simp)).dense_compl_range_of_finrank_lt_finrank hd
 
 omit [FiniteDimensional ℝ F] in
 theorem hausdorffMeasure_range_eq_zero [MeasurableSpace F] [BorelSpace F] {f : E → F}
     (hf : ContDiff ℝ 1 f) (hd : finrank ℝ E < finrank ℝ F) :
     μH[(finrank ℝ F : ℝ≥0)] (range f) = 0 :=
   hausdorffMeasure_of_dimH_lt
-    ((hf.differentiable le_rfl).dimH_range_le.trans_lt (by exact_mod_cast hd))
+    ((hf.differentiable (by simp)).dimH_range_le.trans_lt (by exact_mod_cast hd))
 
 theorem volume_range_eq_zero {m n : ℕ} (hd : m < n)
     {f : (Fin m → ℝ) → (Fin n → ℝ)} (hf : ContDiff ℝ 1 f) :
@@ -487,8 +492,8 @@ theorem shearFlow_hasDerivAt (t : ℝ) (p : ℝ × ℝ) :
   have hfirst := (hasDerivAt_const t p.1).add ((hasDerivAt_id t).mul_const p.2)
   have hsquare := ((hasDerivAt_id t).pow 2).div_const 2
   have hsecond := (hasDerivAt_const t p.2).add (hasDerivAt_id t)
-  convert (hfirst.add hsquare).prodMk hsecond using 1;
-    simp [shearFlow, id]
+  convert (hfirst.add hsquare).prodMk hsecond using 1 <;>
+    simp [shearFlow, id] <;> ring
 
 /-!
 ## 10. Changing frames in a vector bundle
@@ -570,29 +575,30 @@ abbrev CovectorField (I : ModelWithCorners ℝ E H) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M] :=
   (x : M) → TangentSpace I x →L[ℝ] ℝ
 
-noncomputable def pullCovector (f : M → N) (ω : CovectorField J N) : CovectorField I M :=
-  fun x ↦ (ω (f x)).comp (mfderiv I J f x)
+noncomputable def pullCovector (f : M → N) (φ : CovectorField J N) : CovectorField I M :=
+  fun x ↦ (φ (f x)).comp (mfderiv I J f x)
 
 theorem pullCovector_differential {f : M → N} {u : N → ℝ}
     (hf : MDifferentiable I J f) (hu : MDifferentiable J 𝓘(ℝ, ℝ) u) :
-    pullCovector f (mfderiv J 𝓘(ℝ, ℝ) u) = mfderiv I 𝓘(ℝ, ℝ) (u ∘ f) := by
+    pullCovector (I := I) (J := J) f (mvfderiv J u) = mvfderiv I (u ∘ f) := by
   funext x
-  exact (mfderiv_comp x (hu (f x)) (hf x)).symm
+  exact (mvfderiv_comp x (hu (f x)) (hf x)).symm
 
 theorem pullCovector_comp {f : M → N} {g : N → P}
     (hf : MDifferentiable I J f) (hg : MDifferentiable J K g)
-    (ω : CovectorField K P) :
-    pullCovector (I := I) (g ∘ f) ω = pullCovector (I := I) f (pullCovector g ω : CovectorField J N) := by
+    (φ : CovectorField K P) :
+    pullCovector (I := I) (J := K) (g ∘ f) φ =
+      pullCovector (I := I) (J := J) f (pullCovector (I := J) (J := K) g φ) := by
   funext x
   ext v
-  change ω (g (f x)) (mfderiv I K (g ∘ f) x v) =
-    ω (g (f x)) (mfderiv J K g (f x) (mfderiv I J f x v))
+  change φ (g (f x)) (mfderiv I K (g ∘ f) x v) =
+    φ (g (f x)) (mfderiv J K g (f x) (mfderiv I J f x v))
   rw [mfderiv_comp_apply x (hg (f x)) (hf x)]
 
 theorem dual_comp {A B C : Type*} [AddCommGroup A] [Module ℝ A]
     [AddCommGroup B] [Module ℝ B] [AddCommGroup C] [Module ℝ C]
-    (f : A →ₗ[ℝ] B) (g : B →ₗ[ℝ] C) (ω : C →ₗ[ℝ] ℝ) :
-    ω.comp (g.comp f) = (ω.comp g).comp f := rfl
+    (f : A →ₗ[ℝ] B) (g : B →ₗ[ℝ] C) (φ : C →ₗ[ℝ] ℝ) :
+    φ.comp (g.comp f) = (φ.comp g).comp f := rfl
 
 end Chapter11
 
@@ -770,33 +776,34 @@ abbrev FormField (I : ModelWithCorners ℝ E H) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M] (k : ℕ) :=
   (x : M) → ContinuousAlternatingMap ℝ (TangentSpace I x) ℝ (Fin k)
 
-noncomputable def pullForm (f : M → N) (ω : FormField J N k) : FormField I M k :=
-  fun x ↦ (ω (f x)).compContinuousLinearMap (mfderiv I J f x)
+noncomputable def pullForm (f : M → N) (φ : FormField J N k) : FormField I M k :=
+  fun x ↦ (φ (f x)).compContinuousLinearMap (mfderiv I J f x)
 
-theorem pullForm_id (ω : FormField I M k) :
-    pullForm id ω = ω := by
+theorem pullForm_id (φ : FormField I M k) :
+    pullForm (I := I) (J := I) id φ = φ := by
   funext x
   ext v
   simp [pullForm, ContinuousAlternatingMap.compContinuousLinearMap_apply]
 
 theorem pullForm_comp {f : M → N} {g : N → P}
     (hf : MDifferentiable I J f) (hg : MDifferentiable J Q g)
-    (ω : FormField Q P k) :
-    pullForm (I := I) (g ∘ f) ω = pullForm f (pullForm g ω : FormField J N k) := by
+    (φ : FormField Q P k) :
+    pullForm (I := I) (J := Q) (g ∘ f) φ =
+      pullForm (I := I) (J := J) f (pullForm (I := J) (J := Q) g φ) := by
   funext x
   ext v
-  simp only [pullForm, ContinuousAlternatingMap.compContinuousLinearMap_apply, comp_apply]
-  rw [mfderiv_comp x (hg (f x)) (hf x)]
-  rfl
+  change φ (g (f x)) (fun i ↦ mfderiv I Q (g ∘ f) x (v i)) =
+    φ (g (f x)) (fun i ↦ mfderiv J Q g (f x) (mfderiv I J f x (v i)))
+  exact congrArg (φ (g (f x))) (funext fun i ↦ mfderiv_comp_apply x (hg (f x)) (hf x) (v i))
 
 noncomputable def pullFormLinear (f : M → N) :
     FormField J N k →ₗ[ℝ] FormField I M k where
-  toFun := pullForm f
-  map_add' ω η := by
+  toFun := pullForm (I := I) (J := J) f
+  map_add' φ η := by
     funext x
     ext v
     rfl
-  map_smul' c ω := by
+  map_smul' c φ := by
     funext x
     ext v
     rfl
@@ -804,13 +811,15 @@ noncomputable def pullFormLinear (f : M → N) :
 theorem pullForm_injective {f : M → N} (hf : Surjective f)
     (hd : ∀ x, Surjective (mfderiv I J f x)) :
     Injective (pullForm (I := I) (J := J) (k := k) f) := by
-  intro ω η h
+  intro φ η h
   funext y
   obtain ⟨x, rfl⟩ := hf y
   ext v
-  choose w hw using fun i ↦ hd x (v i)
+  let w := fun i ↦ Classical.choose (hd x (v i))
+  have hw : ∀ i, mfderiv I J f x (w i) = v i := fun i ↦ Classical.choose_spec (hd x (v i))
   have hval := congrArg (fun a : FormField I M k ↦ a x w) h
-  simpa [pullForm, ContinuousAlternatingMap.compContinuousLinearMap_apply, Function.comp_def, hw] using hval
+  change φ (f x) (fun i ↦ mfderiv I J f x (w i)) = η (f x) (fun i ↦ mfderiv I J f x (w i)) at hval
+  rwa [show (fun i ↦ mfderiv I J f x (w i)) = v from funext hw] at hval
 
 end Chapter14
 
@@ -890,23 +899,29 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H}
 
+noncomputable def unitVelocity (t : ℝ) : TangentSpace 𝓘(ℝ, ℝ) t :=
+  (NormedSpace.fromTangentSpace (𝕜 := ℝ) t).symm 1
+
 theorem integral_exact_covector {γ : ℝ → M} {u : M → ℝ} (a b : ℝ)
     (hγ : MDifferentiable 𝓘(ℝ, ℝ) I γ) (hu : MDifferentiable I 𝓘(ℝ, ℝ) u)
     (hint : IntervalIntegrable
-      (fun t ↦ pullCovector (I := 𝓘(ℝ, ℝ)) γ (mfderiv I 𝓘(ℝ, ℝ) u) t (1 : ℝ)) volume a b) :
-    (∫ t in a..b, pullCovector (I := 𝓘(ℝ, ℝ)) γ (mfderiv I 𝓘(ℝ, ℝ) u) t (1 : ℝ)) = u (γ b) - u (γ a) := by
+      (fun t ↦ pullCovector (I := 𝓘(ℝ, ℝ)) (J := I) γ (mvfderiv I u) t (unitVelocity t)) volume a b) :
+    (∫ t in a..b, pullCovector (I := 𝓘(ℝ, ℝ)) (J := I) γ (mvfderiv I u) t (unitVelocity t)) = u (γ b) - u (γ a) := by
   rw [pullCovector_differential hγ hu] at hint ⊢
   refine intervalIntegral.integral_eq_sub_of_hasDerivAt (f := u ∘ γ) (fun t _ ↦ ?_) hint
-  rw [mfderiv_eq_fderiv]
-  exact ((hu (γ t)).comp t (hγ t)).differentiableAt.hasDerivAt
+  rw [mvfderiv_eq_fderiv, ContinuousLinearMap.comp_apply]
+  change HasDerivAt (u ∘ γ)
+    (fderiv ℝ (u ∘ γ) t (NormedSpace.fromTangentSpace (𝕜 := ℝ) t (unitVelocity t))) t
+  rw [unitVelocity, ContinuousLinearEquiv.apply_symm_apply]
+  exact ((hu (γ t)).comp t (hγ t)).differentiableAt.hasFDerivAt.hasDerivAt
 
 theorem exact_loop_integral {γ : ℝ → M} {u : M → ℝ} (a b : ℝ)
     (hγ : MDifferentiable 𝓘(ℝ, ℝ) I γ) (hu : MDifferentiable I 𝓘(ℝ, ℝ) u)
     (hint : IntervalIntegrable
-      (fun t ↦ pullCovector (I := 𝓘(ℝ, ℝ)) γ (mfderiv I 𝓘(ℝ, ℝ) u) t (1 : ℝ))
+      (fun t ↦ pullCovector (I := 𝓘(ℝ, ℝ)) (J := I) γ (mvfderiv I u) t (unitVelocity t))
       volume a b) (loop : γ b = γ a) :
-    (∫ t in a..b, pullCovector (I := 𝓘(ℝ, ℝ)) γ
-      (mfderiv I 𝓘(ℝ, ℝ) u) t (1 : ℝ)) = 0 := by
+    (∫ t in a..b, pullCovector (I := 𝓘(ℝ, ℝ)) (J := I) γ
+      (mvfderiv I u) t (unitVelocity t)) = 0 := by
   rw [integral_exact_covector a b hγ hu hint, loop, sub_self]
 
 end Integrals
@@ -1037,20 +1052,20 @@ end IntegrationPairing
 theorem class_eq_zero_iff_periods_eq_zero {H K ι : Type*}
     [AddCommGroup H] [Module ℝ H] [AddCommGroup K] [Module ℝ K]
     (compare : K ≃ₗ[ℝ] (H →ₗ[ℝ] ℝ)) (cycles : ι → H)
-    (hspan : Submodule.span ℝ (Set.range cycles) = ⊤) (ω : K) :
-    ω = 0 ↔ ∀ i, compare ω (cycles i) = 0 := by
+    (hspan : Submodule.span ℝ (Set.range cycles) = ⊤) (φ : K) :
+    φ = 0 ↔ ∀ i, compare φ (cycles i) = 0 := by
   constructor
   · rintro rfl i
     simp
   · intro h
-    have hker : Submodule.span ℝ (Set.range cycles) ≤ LinearMap.ker (compare ω) := by
+    have hker : Submodule.span ℝ (Set.range cycles) ≤ LinearMap.ker (compare φ) := by
       apply Submodule.span_le.mpr
       rintro _ ⟨i, rfl⟩
       exact h i
     apply compare.injective
     rw [map_zero]
     ext z
-    exact hker (by rw [hspan]; trivial)
+    exact hker (show z ∈ Submodule.span ℝ (Set.range cycles) by rw [hspan]; trivial)
 
 end Chapter18
 
@@ -1274,18 +1289,18 @@ section Linear
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V]
   [AddCommGroup W] [Module ℝ W]
 
-theorem isotropic_iff_restriction_zero (ω : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+theorem isotropic_iff_restriction_zero (φ : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
     (S : Submodule ℝ V) :
-    (∀ u ∈ S, ∀ v ∈ S, ω u v = 0) ↔
-      ∀ u v : S, ω u.val v.val = 0 := by
+    (∀ u ∈ S, ∀ v ∈ S, φ u v = 0) ↔
+      ∀ u v : S, φ u.val v.val = 0 := by
   constructor
   · intro h u v
     exact h u u.property v v.property
   · intro h u hu v hv
     exact h ⟨u, hu⟩ ⟨v, hv⟩
 
-theorem injective_of_nondegenerate_pullback (A : V →ₗ[ℝ] W) (ω : W →ₗ[ℝ] W →ₗ[ℝ] ℝ)
-    (h : ∀ v : V, (∀ w : V, ω (A v) (A w) = 0) → v = 0) :
+theorem injective_of_nondegenerate_pullback (A : V →ₗ[ℝ] W) (φ : W →ₗ[ℝ] W →ₗ[ℝ] ℝ)
+    (h : ∀ v : V, (∀ w : V, φ (A v) (A w) = 0) → v = 0) :
     Injective A := by
   apply (LinearMap.ker_eq_bot (f := A)).mp
   rw [Submodule.eq_bot_iff]
@@ -1309,12 +1324,12 @@ variable {E F H K M N : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F K}
 
 theorem manifold_differential_injective (f : M → N)
-    (ω : (y : N) → TangentSpace J y →ₗ[ℝ] TangentSpace J y →ₗ[ℝ] ℝ)
+    (φ : (y : N) → TangentSpace J y →ₗ[ℝ] TangentSpace J y →ₗ[ℝ] ℝ)
     (h : ∀ x (v : TangentSpace I x),
-      (∀ w : TangentSpace I x, ω (f x) (mfderiv I J f x v) (mfderiv I J f x w) = 0) →
+      (∀ w : TangentSpace I x, φ (f x) (mfderiv I J f x v) (mfderiv I J f x w) = 0) →
         v = 0) :
     ∀ x, Injective (mfderiv I J f x) :=
-  fun x ↦ injective_of_nondegenerate_pullback (mfderiv I J f x).toLinearMap (ω (f x)) (h x)
+  fun x ↦ injective_of_nondegenerate_pullback (mfderiv I J f x).toLinearMap (φ (f x)) (h x)
 
 end Manifold
 

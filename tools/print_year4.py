@@ -88,7 +88,7 @@ def parse(text):
                 yield "text", para
         else:
             code = re.sub(r"/--.*?-/", "", part, flags=re.S)
-            code = re.sub(r"^(?:--.*|import .*|namespace .*|end MathBooks\..*|set_option doc\.verso .*)$", "", code, flags=re.M)
+            code = re.sub(r"^(?:--.*|module|(?:public )?import .*|@\[expose\] public section|namespace .*|end MathBooks\..*|set_option doc\.verso .*)$", "", code, flags=re.M)
             for block in re.split(r"\n(?=(?:noncomputable |protected |private )*(?:def|theorem|lemma|abbrev|structure|instance|section|end|open|variable|universe)\b)", code):
                 if block.strip():
                     yield "code", block.strip()

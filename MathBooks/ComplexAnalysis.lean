@@ -1,28 +1,32 @@
 -- Adapted and extended Lean proofs from AItoBit/mathematics, 4th year/Complex Analysis.
 -- Source revision 18864285e68a6fa27bd9a294659cf79518f14324 (Apache-2.0).
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Complex.Conformal
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Analysis.Complex.Periodic
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.NumberTheory.LSeries.RiemannZeta
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Complex.Conformal
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Complex.Periodic
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace MathBooks.ComplexAnalysis
 
@@ -253,19 +257,19 @@ theorem sine_components (x y : ℝ) :
     (Complex.sin (x + y * Complex.I)).im = Real.cos x * Real.sinh y := by
   rw [Complex.sin_add_mul_I, ← Complex.ofReal_sin, ← Complex.ofReal_cosh,
     ← Complex.ofReal_cos, ← Complex.ofReal_sinh, ← Complex.ofReal_mul, ← Complex.ofReal_mul]
-  simp [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, ← Complex.ofReal_sin, ← Complex.ofReal_cos, ← Complex.ofReal_sinh]
+  simp [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
 
 theorem cosine_components (x y : ℝ) :
     (Complex.cos (x + y * Complex.I)).re = Real.cos x * Real.cosh y ∧
     (Complex.cos (x + y * Complex.I)).im = -(Real.sin x * Real.sinh y) := by
   rw [Complex.cos_add_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_cosh,
     ← Complex.ofReal_sin, ← Complex.ofReal_sinh, ← Complex.ofReal_mul, ← Complex.ofReal_mul]
-  simp [Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im, ← Complex.ofReal_sin, ← Complex.ofReal_cos, ← Complex.ofReal_sinh]
+  simp [Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im]
 
 /-!
 ## 3. Conformal maps and the cross ratio
 
-[Read chapter 3](books/ComplexAnalysis.pdf#page=9)
+[Read chapter 3](books/ComplexAnalysis.pdf#page=8)
 
 A connected set is nonempty and cannot be separated into two relatively open nonempty
 pieces. Compactness means every open cover has a finite subcover. A Hausdorff space
@@ -327,7 +331,8 @@ theorem mobius_sub {a b c d x y : ℂ}
     mobius a b c d x - mobius a b c d y =
       (a * d - b * c) * (x - y) / ((c * x + d) * (c * y + d)) := by
   unfold mobius
-  field_simp
+  rw [div_sub_div _ _ hx hy]
+  congr 1
   ring
 
 theorem crossRatio_mobius {a b c d x y z w : ℂ}
@@ -340,7 +345,6 @@ theorem crossRatio_mobius {a b c d x y z w : ℂ}
   unfold crossRatio
   rw [mobius_sub hx hz, mobius_sub hy hw, mobius_sub hx hw, mobius_sub hy hz]
   field_simp [hdet, hx, hy, hz, hw, sub_ne_zero.mpr hxw, sub_ne_zero.mpr hyz]
-  all_goals ring
 
 /-!
 Workshop. Find a fractional linear map taking 0, i and −i to 1, −1 and 0 respectively.
@@ -368,11 +372,9 @@ theorem normalize_three_points :
     norm_num [Complex.mul_im, Complex.sub_im] at hi
   · have hp : 3 * Complex.I * Complex.I + 1 = -2 := by
       rw [mul_assoc, h]; norm_num
-    have hm : 3 * Complex.I * -Complex.I + 1 = 4 := by
-      rw [mul_neg, mul_assoc, h]; norm_num
-    have hm' : -(3 * Complex.I * Complex.I) + 1 = 4 := by
+    have hm : -(3 * Complex.I * Complex.I) + 1 = 4 := by
       rw [mul_assoc, h]; norm_num
-    simp [mobius, hp, hm, hm', h]; norm_num
+    simp [mobius, hp, hm, h]; norm_num
 
 open Metric
 open scoped Real
@@ -384,7 +386,7 @@ open Complex
 /-!
 ## 4. What a circular contour detects
 
-[Read chapter 4](books/ComplexAnalysis.pdf#page=12)
+[Read chapter 4](books/ComplexAnalysis.pdf#page=11)
 
 Parametrize the positively oriented circle by c + R exp(it), with t from 0 to 2π and R
 positive. A contour integral is the ordinary integral of the function along this path
@@ -494,7 +496,7 @@ end Contours
 /-!
 ## 5. Infinite products and locally uniform limits
 
-[Read chapter 5](books/ComplexAnalysis.pdf#page=15)
+[Read chapter 5](books/ComplexAnalysis.pdf#page=14)
 
 Uniform convergence on a set means that one tail bound works at every point. Locally
 uniform convergence gives such control on a neighbourhood of each point. On a compact
@@ -545,7 +547,7 @@ theorem binary_product_limit {z : ℂ} (hz : ‖z‖ < 1) :
     rw [← he, norm_one] at hz
     exact (lt_irrefl (1 : ℝ)) hz
   have hpow : Tendsto (fun n : ℕ ↦ (2 : ℕ) ^ n) atTop atTop := by
-    exact Nat.tendsto_pow_atTop_atTop_of_one_lt (by decide : (1 : ℕ) < 2)
+    exact tendsto_pow_atTop_atTop_of_one_lt (by decide : (1 : ℕ) < 2)
   have hzero := (powers_converge_inside_unit_disc hz).comp hpow
   have heq (n : ℕ) :
       (∏ k ∈ Finset.range n, (1 + z ^ (2 ^ k))) =
@@ -603,7 +605,7 @@ theorem zeta_residue :
 /-!
 ## 6. Disc maps and the submean inequality
 
-[Read chapter 6](books/ComplexAnalysis.pdf#page=18)
+[Read chapter 6](books/ComplexAnalysis.pdf#page=17)
 
 Example. The Cayley map sends the right half-plane into the unit disc. For z = x+iy compare
 the squared lengths of z+1 and z−1. Their difference is 4x, strictly positive by
@@ -732,7 +734,7 @@ theorem submean_uniform_limit {U : Set ℂ} {v : ℂ → ℝ} {F : ℕ → ℂ �
         intro θ _
         have ht : circleMap z r θ ∈ closedBall z r := by
           apply sphere_subset_closedBall
-          simp [circleMap_mem_sphere', abs_of_pos hr]
+          simp [abs_of_pos hr]
         have hθ := abs_sub_lt_iff.mp (by simpa [Real.dist_eq] using (hn _ (hU ht)) : |v (circleMap z r θ) - F n (circleMap z r θ)| < ε)
         change F n (circleMap z r θ) ≤ v (circleMap z r θ) + ε
         linarith [hθ.2]
@@ -755,7 +757,7 @@ open scoped Matrix
 /-!
 ## 7. Periods, lattices and compactness
 
-[Read chapter 7](books/ComplexAnalysis.pdf#page=22)
+[Read chapter 7](books/ComplexAnalysis.pdf#page=21)
 
 A period ω of f satisfies f(z+ω) = f(z) for every z. The periods form an additive subgroup.
 Two real-linearly independent periods generate a lattice, the set of their integer
@@ -849,7 +851,7 @@ end Periods
 /-!
 ## 8. Analytic uniqueness and a formal differential equation
 
-[Read chapter 8](books/ComplexAnalysis.pdf#page=24)
+[Read chapter 8](books/ComplexAnalysis.pdf#page=23)
 
 Theorem. Suppose f and g are analytic in a neighbourhood of every point of a connected set
 U. If they agree arbitrarily close to a point of U at points distinct from that point, then
@@ -924,7 +926,7 @@ theorem airy_coefficients_unique {a : ℕ → ℂ} (ha : AiryRecurrence a) :
     a = airyCoefficients (a 0) (a 1) := by
   funext n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     match n with
     | 0 => rfl
     | 1 => rfl
@@ -942,7 +944,7 @@ theorem airy_standard_independent (c d : ℂ)
   exact ⟨by simpa [airyCoefficients] using h 0, by simpa [airyCoefficients] using h 1⟩
 
 /-!
-[Check the declaration index](books/ComplexAnalysis.pdf#page=26)
+[Check the declaration index](books/ComplexAnalysis.pdf#page=25)
 
 -/
 

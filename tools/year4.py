@@ -43,7 +43,7 @@ def chapters(module):
 
 def dependencies():
     return sorted({m for module in COURSES
-                   for m in re.findall(r"^import (Mathlib[\w.]*)", source(module).read_text(encoding="utf-8"), re.M)})
+                   for m in re.findall(r"^(?:public )?import (Mathlib[\w.]*)", source(module).read_text(encoding="utf-8"), re.M)})
 
 
 def check(module):

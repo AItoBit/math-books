@@ -1,16 +1,20 @@
 -- Adapted and extended Lean proofs from AItoBit/mathematics, 4th year/Algebraic Topology.
 -- Source revision 18864285e68a6fa27bd9a294659cf79518f14324 (Apache-2.0).
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.AlgebraicTopology.SingularHomology.Basic
-import Mathlib.Algebra.Homology.Homotopy
-import Mathlib.Algebra.Group.Hom.Basic
-import Mathlib.Algebra.Group.Prod
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.Abel
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Topology.Homotopy.HomotopyGroup
+module
+
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.AlgebraicTopology.SingularHomology.Basic
+public import Mathlib.Algebra.Homology.Homotopy
+public import Mathlib.Algebra.Group.Hom.Basic
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.Abel
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+
+@[expose] public section
 
 namespace MathBooks.AlgebraicTopology
 

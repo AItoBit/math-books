@@ -1,31 +1,35 @@
 -- Adapted from AItoBit/mathematics (Apache 2.0). Changes include the exposition,
 -- scoped chapter declarations and additional consequences of the earlier proofs.
-import Mathlib.Analysis.BoxIntegral.Integrability
-import Mathlib.Analysis.Fourier.AddCircle
-import Mathlib.Analysis.Fourier.Inversion
-import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.MeasureTheory.Covering.Differentiation
-import Mathlib.MeasureTheory.Function.Egorov
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
-import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym
-import Mathlib.Probability.StrongLaw
-import Mathlib.Probability.Moments.Variance
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.BoxIntegral.Integrability
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Analysis.Fourier.Inversion
+public import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.MeasureTheory.Covering.Differentiation
+public import Mathlib.MeasureTheory.Function.Egorov
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym
+public import Mathlib.Probability.StrongLaw
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace MathBooks.MeasureIntegration
 
@@ -246,7 +250,7 @@ theorem infinite_measure_continuity_counterexample :
   · intro i j hij
     exact Ioi_subset_Ioi (Nat.cast_le.mpr hij)
   · have h : (⋂ n : ℕ, Ioi (n : ℝ)) = ∅ := by
-      apply eq_empty_iff_forall_not_mem.mpr
+      apply Set.eq_empty_of_forall_notMem
       intro x hx
       obtain ⟨n, hn⟩ := exists_nat_gt x
       exact (not_lt_of_ge hn.le) (mem_iInter.mp hx n)
@@ -413,7 +417,7 @@ theorem moving_singleton :
     simp [ne_of_lt hn]
   · intro n
     rw [lintegral_count]
-    exact tsum_eq_single n (fun m hm ↦ if_neg hm) |>.trans (if_pos rfl)
+    exact tsum_eq_single n (fun m hm ↦ ite_eq_right hm) |>.trans (ite_eq_left rfl)
 
 /-!
 Scope. The nonnegative inequalities allow infinite values. Dominated convergence here concerns
@@ -1415,6 +1419,7 @@ independence and both centered means are zero. The two remaining expectations ar
 the individual variances.
 -/
 
+omit [IsProbabilityMeasure μ] in
 theorem variance_sum_independent {X Y : Ω → ℝ} (hX : MemLp X 2 μ)
     (hY : MemLp Y 2 μ) (hi : IndepFun X Y μ) :
     variance (X + Y) μ = variance X μ + variance Y μ :=

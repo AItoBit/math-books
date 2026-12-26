@@ -1,18 +1,22 @@
 -- Adapted from AItoBit/mathematics (Apache 2.0). Changes include the exposition,
 -- scoped chapter declarations and additional consequences of the earlier proofs.
-import Mathlib.Data.Matrix.Mul
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.Probability.ConditionalProbability
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Probability.Distributions.Poisson.Basic
-import Mathlib.Probability.Martingale.Convergence
-import Mathlib.Probability.Martingale.OptionalStopping
-import Mathlib.Probability.StrongLaw
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.Probability.ConditionalProbability
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Probability.Distributions.Poisson.Basic
+public import Mathlib.Probability.Martingale.Convergence
+public import Mathlib.Probability.Martingale.OptionalStopping
+public import Mathlib.Probability.StrongLaw
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace MathBooks.StochasticProcesses
 
@@ -316,7 +320,7 @@ theorem poisson_product (a b : ℝ≥0) {n k : ℕ} (hk : k ≤ n) :
   simp only [poissonPMFReal, neg_add, Real.exp_add]
   rw [← h]
   have hc : (n.choose k : ℝ) ≠ 0 := by exact_mod_cast (Nat.choose_pos hk).ne'
-  field_simp <;> ring
+  field_simp
 
 /-!
 Theorem. The convolution of two Poisson mass functions has mean parameter equal to the sum of
@@ -361,7 +365,7 @@ theorem poisson_conditioned_count (a b : ℝ≥0) (h : 0 < a + b) {n k : ℕ} (h
       ((a : ℝ) + (b : ℝ)) ^ k * ((a : ℝ) + (b : ℝ)) ^ (n - k) := by
     rw [← pow_add, Nat.add_sub_of_le hk]
   rw [hp]
-  field_simp [show (a : ℝ) + (b : ℝ) ≠ 0 by exact hn, Real.exp_ne_zero]; ring
+  field_simp [show (a : ℝ) + (b : ℝ) ≠ 0 by exact hn, Real.exp_ne_zero]
 
 /-!
 Theorem. The generating function obtained by weighting the nth mass by the nth power of z sums
@@ -613,7 +617,7 @@ theorem stochastic_pow [DecidableEq S] {P : Matrix S S ℝ} (hP : RowStochastic 
     classical
     refine ⟨?_, fun i => by simp [Matrix.one_apply]⟩
     intro i j
-    by_cases h : i = j <;> simp [Matrix.one_apply, h]
+    by_cases h : i = j <;> simp [h]
   | succ n ih => simpa only [pow_succ] using stochastic_mul ih hP
 
 /-!
@@ -758,7 +762,7 @@ theorem uniformized_stochastic [DecidableEq S] {Q : Matrix S S ℝ} (hQ : IsGene
   · intro i j
     by_cases h : i = j
     · subst j
-      simp only [uniformized, if_pos rfl, if_true]
+      simp only [uniformized, ite_true]
       have hh := (le_div_iff₀ hν).2 (show (-1 : ℝ) * ν ≤ Q i i by linarith [hd i])
       linarith
     · simp [uniformized, h, div_nonneg (hQ.1 i j h) hν.le]
@@ -794,7 +798,7 @@ theorem uniformized_balance_iff [DecidableEq S] (Q : Matrix S S ℝ) {ν : ℝ} 
     (π : S → ℝ) (j : S) :
     (∑ i, π i * uniformized Q ν i j) = π j ↔ (∑ i, π i * Q i j) = 0 := by
   simp only [uniformized, mul_add, Finset.sum_add_distrib, mul_ite, mul_one, mul_zero,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true, ← mul_div_assoc, ← Finset.sum_div]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true, ← mul_div_assoc, ← Finset.sum_div]
   rw [add_eq_left, div_eq_zero_iff]
   simp [hν]
 
@@ -979,7 +983,6 @@ theorem branching_normalized_step (m x y : ℝ) (hm : m ≠ 0) (n : ℕ)
     (h : y = m * x) : y / m ^ (n + 1) = x / m ^ n := by
   rw [h, pow_succ]
   field_simp
-  ring
 
 /-!
 Workshop. For a nearest-neighbor walk with nonzero probabilities p and q summing to one, check
@@ -1227,7 +1230,7 @@ theorem inverted_marginal (t : ℝ≥0) (ht : t ≠ 0) :
   · ring
   · apply NNReal.coe_injective
     change (t : ℝ) ^ 2 * (t : ℝ)⁻¹ = t
-    field_simp [show (t : ℝ) ≠ 0 by exact_mod_cast ht]; ring
+    field_simp [show (t : ℝ) ≠ 0 by exact_mod_cast ht]
 
 /-!
 Lemma. The covariance formula for the time-inverted process reduces to the original minimum of
@@ -1523,7 +1526,6 @@ theorem poisson_size_bias_mass (r : ℝ≥0) (n : ℕ) :
   have hn : (n : ℝ) + 1 ≠ 0 := by positivity
   have hf : (n.factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero n
   field_simp
-  ring
 
 /-!
 Theorem. If the shifted weighted test series is summable, the expectation of the Poisson count

@@ -32,6 +32,15 @@ Choose *Verso page* to read a book online, *PDF* for the original pages, or *Lea
 - **Smooth Manifolds** ([Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/)) ([PDF](Year%204/Semester%202/SmoothManifolds.pdf)) ([Lean source](MathBooks/SmoothManifolds.lean))
 - **Stochastic Processes** ([Verso page](https://aitobit.github.io/math-books/MathBooks/StochasticProcesses/)) ([PDF](Year%204/Semester%202/StochasticProcesses.pdf)) ([Lean source](MathBooks/StochasticProcesses.lean))
 
+### Additional study editions
+
+These four projects use Lean 4.28.0. Their interactive readers include practice mode and a searchable index. The extended Algebraic Topology book has 23 chapters. The five-chapter course above uses the shared Lean 4.36.0 project.
+
+- **Algebraic Topology · extended edition** ([Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/)) ([PDF](Year%204/Semester%202/AlgebraicTopology_Lean4.pdf)) ([Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html)) ([Project](Year%204/Semester%202/AlgebraicTopology_Project.zip))
+- **Functional Analysis** ([Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/)) ([PDF](Year%204/Semester%202/FunctionalAnalysis_Lean4.pdf)) ([Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html)) ([Project](Year%204/Semester%202/FunctionalAnalysis_Project.zip))
+- **Nonlinear Dynamics and Chaos** ([Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/)) ([PDF](Year%204/Semester%202/NonlinearDynamics_Lean4.pdf)) ([Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html)) ([Project](Year%204/Semester%202/NonlinearDynamics_Project.zip))
+- **Sampling Techniques** ([Study page](https://aitobit.github.io/math-books/Study/SamplingTechniques/)) ([PDF](Year%204/Semester%202/SamplingTechniques_Lean4.pdf)) ([Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html)) ([Project](Year%204/Semester%202/SamplingTechniques_Project.zip))
+
 ## Other semesters
 
 - **Year 2** · [Semester 1](Year%202/Semester%201) · [Semester 2](Year%202/Semester%202)

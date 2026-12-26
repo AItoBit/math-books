@@ -5,7 +5,7 @@
 | Volume | Chapters | Results | PDF | Lean | Practice |
 | --- | ---: | ---: | --- | --- | --- |
 | [Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/) | 14 | 120 | [58 pages](Probability.pdf) | [Source](../../MathBooks/Probability.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0) |
-| [General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/) | 11 | 97 | [49 pages](Topology.pdf) | [Source](../../MathBooks/Topology.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0) |
+| [General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/) | 15 | 155 | [69 pages](Topology.pdf) | [Source](../../MathBooks/Topology.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0) |
 | [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/MathBooks/Loops/) | 12 | 85 | [47 pages](Loops.pdf) | [Source](../../MathBooks/Loops.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Loops/0) |
 | [Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/) | 16 | 97 | [47 pages](Equations.pdf) | [Source](../../MathBooks/Equations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0) |
 
@@ -39,6 +39,10 @@
 9. [Calculus of images and inverse images](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=9) · [PDF p. 29](Topology.pdf#page=29) · [16 results](https://aitobit.github.io/math-books/verification/#Topology-9)
 10. [Detecting boundaries and separating points](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=10) · [PDF p. 36](Topology.pdf#page=36) · [13 results](https://aitobit.github.io/math-books/verification/#Topology-10)
 11. [Assembling continuous maps](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=11) · [PDF p. 41](Topology.pdf#page=41) · [18 results](https://aitobit.github.io/math-books/verification/#Topology-11)
+12. [Recognizing separations](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=12) · [PDF p. 47](Topology.pdf#page=47) · [16 results](https://aitobit.github.io/math-books/verification/#Topology-12)
+13. [Products, fibers and components](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=13) · [PDF p. 53](Topology.pdf#page=53) · [9 results](https://aitobit.github.io/math-books/verification/#Topology-13)
+14. [Intermediate values and paths](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=14) · [PDF p. 57](Topology.pdf#page=57) · [13 results](https://aitobit.github.io/math-books/verification/#Topology-14)
+15. [Components and their neighborhoods](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=15) · [PDF p. 61](Topology.pdf#page=61) · [20 results](https://aitobit.github.io/math-books/verification/#Topology-15)
 
 ## Loops, Surfaces and Coverings
 

@@ -13,7 +13,7 @@ import textwrap
 
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
-from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase import pdfmetrics, ttfonts
 from reportlab.pdfbase.ttfonts import TTFont
 from third_year import ROOT, inventory
 from third_year_figures import FIGURES, drawing, SEA, RUST, INK, GRID
@@ -24,6 +24,18 @@ WIDTH = RIGHT - LEFT
 BODY, SANS, BOLD, TITLE, MONO = "Body", "Sans", "Bold", "Title", "Mono"
 LIGHT = "#eef5f4"
 DIM = "#496470"
+
+def unicode_cmap(original):
+    """Emit UTF-16BE surrogate pairs when ReportLab writes raw non-BMP codepoints."""
+    def corrected(fontname, subset):
+        cmap = original(fontname, subset)
+        for i, cp in enumerate(subset):
+            if cp > 0xFFFF:
+                pair = chr(cp).encode("utf-16-be").hex().upper()
+                cmap = cmap.replace(f"<{i:02X}> <{cp:04X}>", f"<{i:02X}> <{pair}>")
+        return cmap
+    return corrected
+
 
 def fonts(folder):
     for key, file in [(BODY,"SourceSerif4-Regular"), (TITLE,"SourceSerif4-Semibold"),
@@ -330,6 +342,7 @@ class Book:
 
 
 if __name__=="__main__":
+    ttfonts.makeToUnicodeCMap = unicode_cmap(ttfonts.makeToUnicodeCMap)
     fonts(Path(sys.argv[1]))
     for name,book in inventory().items():
         if len(sys.argv)>2 and name not in sys.argv[2:]:

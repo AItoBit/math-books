@@ -4,9 +4,9 @@
 
 | Volume | Chapters | Results | PDF | Lean | Practice |
 | --- | ---: | ---: | --- | --- | --- |
-| [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 10 | 80 | [41 pages](Curves.pdf) | [Source](../../MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
-| [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 12 | 81 | [41 pages](Fourier.pdf) | [Source](../../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
-| [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 9 | 80 | [44 pages](Numerical.pdf) | [Source](../../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
+| [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 13 | 106 | [52 pages](Curves.pdf) | [Source](../../MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
+| [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 15 | 101 | [51 pages](Fourier.pdf) | [Source](../../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
+| [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 11 | 117 | [53 pages](Numerical.pdf) | [Source](../../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
 | [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 14 | 86 | [41 pages](Operations.pdf) | [Source](../../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
 | [Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/) | 12 | 60 | [40 pages](Inference.pdf) | [Source](../../MathBooks/Inference.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0) |
 
@@ -22,6 +22,9 @@
 8. [When a defining equation hides a smooth surface](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=8) · [PDF p. 28](Curves.pdf#page=28) · [11 results](https://aitobit.github.io/math-books/verification/#Curves-8)
 9. [Area and the spherical grid](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=9) · [PDF p. 32](Curves.pdf#page=32) · [11 results](https://aitobit.github.io/math-books/verification/#Curves-9)
 10. [Four quadrics and a polar plane](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=10) · [PDF p. 36](Curves.pdf#page=36) · [6 results](https://aitobit.github.io/math-books/verification/#Curves-10)
+11. [Two measurements of curvature](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=11) · [PDF p. 39](Curves.pdf#page=39) · [10 results](https://aitobit.github.io/math-books/verification/#Curves-11)
+12. [The plane in moving coordinates](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=12) · [PDF p. 43](Curves.pdf#page=43) · [10 results](https://aitobit.github.io/math-books/verification/#Curves-12)
+13. [Turning every kernel vector into a velocity](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=13) · [PDF p. 47](Curves.pdf#page=47) · [6 results](https://aitobit.github.io/math-books/verification/#Curves-13)
 
 ## Fourier Analysis
 
@@ -37,6 +40,9 @@
 10. [The price of changing a coefficient](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=10) · [PDF p. 27](Fourier.pdf#page=27) · [8 results](https://aitobit.github.io/math-books/verification/#Fourier-10)
 11. [Rapid decay and the inverse transform](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=11) · [PDF p. 31](Fourier.pdf#page=31) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-11)
 12. [Frequencies on a finite abelian group](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=12) · [PDF p. 33](Fourier.pdf#page=33) · [16 results](https://aitobit.github.io/math-books/verification/#Fourier-12)
+13. [The overtones of a plucked string](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=13) · [PDF p. 39](Fourier.pdf#page=39) · [10 results](https://aitobit.github.io/math-books/verification/#Fourier-13)
+14. [Euclidean waves and rotation of the data](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=14) · [PDF p. 44](Fourier.pdf#page=44) · [6 results](https://aitobit.github.io/math-books/verification/#Fourier-14)
+15. [Gaussian scale and a series identity](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=15) · [PDF p. 47](Fourier.pdf#page=47) · [4 results](https://aitobit.github.io/math-books/verification/#Fourier-15)
 
 ## Numerical Analysis
 
@@ -49,6 +55,8 @@
 7. [Certificates from endpoint data](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=7) · [PDF p. 26](Numerical.pdf#page=26) · [13 results](https://aitobit.github.io/math-books/verification/#Numerical-7)
 8. [Polynomial algorithms and cancellation](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=8) · [PDF p. 31](Numerical.pdf#page=31) · [13 results](https://aitobit.github.io/math-books/verification/#Numerical-8)
 9. [Comparing root algorithms with exact fractions](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=9) · [PDF p. 36](Numerical.pdf#page=36) · [15 results](https://aitobit.github.io/math-books/verification/#Numerical-9)
+10. [A global convergence proof for square roots](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=10) · [PDF p. 42](Numerical.pdf#page=42) · [20 results](https://aitobit.github.io/math-books/verification/#Numerical-10)
+11. [Error ratios and stopping indices](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=11) · [PDF p. 47](Numerical.pdf#page=47) · [17 results](https://aitobit.github.io/math-books/verification/#Numerical-11)
 
 ## Operations Research
 

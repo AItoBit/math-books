@@ -11,10 +11,13 @@
     24,
     27,
     31,
-    33
+    33,
+    39,
+    44,
+    47
   ],
-  "index": 39,
-  "pages": 41,
-  "source": "145027d25c553b9b70e282c052acb8219745e78a427cabf06842ecabd2bb13bf",
-  "pdf": "1728661ad7f37db453fdf7dbe2a814c763bf85a2af1ec6481f03e04ee4217284"
+  "index": 49,
+  "pages": 51,
+  "source": "83ed75b9a5f48bf62f99ad05b00a961e3b1f6b140a2ba126b57011ddebc6689c",
+  "pdf": "ac8e3929d067a87fedf85ab6dedd5f317cc0350ff5e2fe34a0561b3bbe5a4269"
 }

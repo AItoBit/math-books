@@ -21,6 +21,13 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.Geometry",
   "MathBooks.Operators",
   "MathBooks.Physics",
+  "MathBooks.Manifolds",
+  "MathBooks.AbstractAlgebra",
+  "MathBooks.FiniteProbability",
+  "MathBooks.ComplexPlane",
+  "MathBooks.NumericalLinearAlgebra",
+  "MathBooks.LinearOptimization",
+  "MathBooks.Verification",
   "MathBooks.AlgebraicTopology",
   "MathBooks.FunctionalAnalysis",
   "MathBooks.NonlinearDynamics",
@@ -71,3 +78,24 @@ title = "Nonlinear Dynamics and Chaos"
 
 [modules."MathBooks.SamplingTechniques"]
 title = "Sampling Techniques"
+
+[modules."MathBooks.Manifolds"]
+title = "Analysis on Manifolds"
+
+[modules."MathBooks.AbstractAlgebra"]
+title = "Abstract Algebra"
+
+[modules."MathBooks.FiniteProbability"]
+title = "Probability"
+
+[modules."MathBooks.ComplexPlane"]
+title = "Complex Analysis"
+
+[modules."MathBooks.NumericalLinearAlgebra"]
+title = "Numerical Linear Algebra"
+
+[modules."MathBooks.LinearOptimization"]
+title = "Linear Optimization"
+
+[modules."MathBooks.Verification"]
+title = "Year 2 verification"

@@ -1,6 +1,6 @@
 # Year 4 · Semester 2
 
-[Year 4](../README.md) · [Verso library](https://aitobit.github.io/math-books/)
+[Year 4](../README.md) · [Earlier courses](Prerequisites.md) · [Verso library](https://aitobit.github.io/math-books/)
 
 Each English textbook pairs the mathematical argument with an executable Lean 4 proof. Start at the study routes on page 5 or choose a chapter from the linked contents. Page 6 explains what the verification covers.
 

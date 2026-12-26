@@ -1,6 +1,6 @@
 # Math Books
 
-**[Read all fourteen books in Verso](https://aitobit.github.io/math-books/)**
+**[Read all twenty books in Verso](https://aitobit.github.io/math-books/)**
 
 Select a **book title** to open its Verso page. Choose a semester for individual chapter links. Each book also has a PDF and Lean source. Year 4 includes a searchable study mode with hints, full solutions and downloadable proofs.
 
@@ -22,9 +22,24 @@ Select a **book title** to open its Verso page. Choose a semester for individual
 - **[Linear Algebra — From Vector Spaces to Tensors](https://aitobit.github.io/math-books/MathBooks/Operators/)** ([PDF](Year%201/Semester%202/Linear_Algebra_with_Lean4.pdf)) ([Lean source](MathBooks/Operators.lean))
 - **[Physics in Lean 4](https://aitobit.github.io/math-books/MathBooks/Physics/)** ([PDF](Year%201/Semester%202/Physics_in_Lean.pdf)) ([Lean source](MathBooks/Physics.lean))
 
-## Years 2 and 3
+## [Year 2](Year%202)
 
-- **Year 2** · [Semester 1](Year%202/Semester%201) · [Semester 2](Year%202/Semester%202)
+The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
+
+### [Semester 1](Year%202/Semester%201)
+
+- **[Analysis on Manifolds](https://aitobit.github.io/math-books/MathBooks/Manifolds/)** ([PDF](Year%202/Semester%201/Manifolds.pdf)) ([Lean source](MathBooks/Manifolds.lean))
+- **[Abstract Algebra](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/)** ([PDF](Year%202/Semester%201/AbstractAlgebra.pdf)) ([Lean source](MathBooks/AbstractAlgebra.lean))
+- **[Probability](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/)** ([PDF](Year%202/Semester%201/FiniteProbability.pdf)) ([Lean source](MathBooks/FiniteProbability.lean))
+
+### [Semester 2](Year%202/Semester%202)
+
+- **[Complex Analysis](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/)** ([PDF](Year%202/Semester%202/ComplexPlane.pdf)) ([Lean source](MathBooks/ComplexPlane.lean))
+- **[Numerical Linear Algebra](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/)** ([PDF](Year%202/Semester%202/NumericalLinearAlgebra.pdf)) ([Lean source](MathBooks/NumericalLinearAlgebra.lean))
+- **[Linear Optimization](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/)** ([PDF](Year%202/Semester%202/LinearOptimization.pdf)) ([Lean source](MathBooks/LinearOptimization.lean))
+
+## Year 3
+
 - **Year 3** · [Semester 1](Year%203/Semester%201) · [Semester 2](Year%203/Semester%202)
 
 ## [Year 4](Year%204)
@@ -40,7 +55,7 @@ Select a **book title** to open its Verso page. Choose a semester for individual
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 14 books and practice volumes, with 196 chapters and parts across 2,217 PDF pages. The ten Year 1 companions formalize selected examples. The four Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 20 books and practice volumes, with 285 chapters, lessons and parts across 2,348 PDF pages. The ten Year 1 companions formalize selected examples. The four Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 ## Build the web edition
 
@@ -54,3 +69,15 @@ python -m http.server 8000 --bind 127.0.0.1 --directory .lake/build/literate-htm
 Open [the local edition](http://127.0.0.1:8000/). The first build fetches the pinned Lean and Verso dependencies and a checksum-verified copy of Mozilla PDF.js. After that, the site can be served offline. For static hosting, copy the contents of `.lake/build/literate-html/` together.
 
 The root build checks the live standard-library proofs with Lean 4.36 and renders the Year 4 listings. Each Year 4 project includes its own executable Lean 4.28 source, Mathlib dependency and axiom audit. Run the verification commands in the extracted course directory to recheck those proofs. The [build script](tools/build.py) invokes `lake build :literateHtml`, adds the PDFs and reader assets, and checks the links. The structure follows [Terence Tao’s Analysis project](https://github.com/teorth/analysis) and uses [Verso literate programming](https://github.com/leanprover/verso/blob/v4.36.0/doc/UsersGuide/Literate.lean).
+
+### Rebuild the Year 2 PDFs
+
+Install ReportLab 4.4.9 and put the regular and semibold TTFs of Source Sans 3 and Source Serif 4, plus JuliaMono Regular, in a font directory. The filenames are listed in [the typesetter](tools/print_year2.py). Then run
+
+~~~sh
+python tools/print_year2.py --fonts /path/to/fonts
+python tools/year2.py --update
+python tools/build.py
+~~~
+
+Review the page links and the proof index after a change. The ordinary web build uses the committed PDFs and does not require fonts or ReportLab.

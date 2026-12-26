@@ -28,6 +28,10 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.NumericalLinearAlgebra",
   "MathBooks.LinearOptimization",
   "MathBooks.Verification",
+  "MathBooks.AlgebraicTopology",
+  "MathBooks.FunctionalAnalysis",
+  "MathBooks.NonlinearDynamics",
+  "MathBooks.SamplingTechniques",
 ]
 
 [modules."MathBooks"]
@@ -62,6 +66,18 @@ title = "Vector Spaces and Tensors"
 
 [modules."MathBooks.Physics"]
 title = "Physics"
+
+[modules."MathBooks.AlgebraicTopology"]
+title = "Algebraic Topology"
+
+[modules."MathBooks.FunctionalAnalysis"]
+title = "Functional Analysis"
+
+[modules."MathBooks.NonlinearDynamics"]
+title = "Nonlinear Dynamics and Chaos"
+
+[modules."MathBooks.SamplingTechniques"]
+title = "Sampling Techniques"
 
 [modules."MathBooks.Manifolds"]
 title = "Analysis on Manifolds"

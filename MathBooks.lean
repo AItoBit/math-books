@@ -1,3 +1,7 @@
+import MathBooks.AlgebraicTopology
+import MathBooks.FunctionalAnalysis
+import MathBooks.NonlinearDynamics
+import MathBooks.SamplingTechniques
 import MathBooks.Discrete
 import MathBooks.LinearAlgebra
 import MathBooks.RealAnalysis
@@ -19,13 +23,12 @@ import MathBooks.Verification
 /-!
 # Math Books
 
-Choose a book and a chapter. Each section pairs a short mathematical argument
-with Lean code. Hover over a tactic to inspect its proof state, or select a
-page to read the original argument and diagrams.
+Choose a title to open its Verso edition. The chapter links open the
+corresponding pages of each book. Hover over a live tactic for its proof state.
 
-The first-year companions cover selected results. Some use exact rational numbers or
-finite examples to isolate one step of a larger argument. The printed proofs
-in the source books are separate from the code checked in this edition.
+The Year 1 companions formalize selected arguments. The Year 4 books include
+the complete English arguments and Lean listings for every numbered result.
+Choose Study mode to open the exercises, hints, solutions and downloadable source.
 
 ## Year 1 · Semester 1
 
@@ -65,11 +68,9 @@ hypotheses and number systems the proof uses.
 
 ## Year 4 · Semester 2
 
-These study pages come from independent Lean projects. Each includes its own proof reader.
-
- * [Algebraic Topology](Study/AlgebraicTopology/)
- * [Functional Analysis](Study/FunctionalAnalysis/)
- * [Nonlinear Dynamics and Chaos](Study/NonlinearDynamics/)
- * [Sampling Techniques](Study/SamplingTechniques/)
+ * [Algebraic Topology](MathBooks/AlgebraicTopology/) — From paths and cycles to higher homotopy
+ * [Functional Analysis](MathBooks/FunctionalAnalysis/) — Approximation, Hilbert spaces and operators
+ * [Nonlinear Dynamics and Chaos](MathBooks/NonlinearDynamics/) — Flows, bifurcations and discrete systems
+ * [Sampling Techniques](MathBooks/SamplingTechniques/) — Finite populations, estimators and survey design
 
 -/

@@ -1,7 +1,8 @@
-"""Build the Verso edition and stage the course PDFs for offline reading."""
+"""Build the Verso edition and stage the course PDFs and study readers for offline reading."""
 
 from base64 import b64decode
-from hashlib import sha512
+from hashlib import sha256, sha512
+from zipfile import ZipFile
 from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
@@ -12,7 +13,6 @@ import subprocess
 import tarfile
 from urllib.request import urlopen
 from urllib.parse import urlsplit
-from zipfile import ZipFile
 
 import year2
 
@@ -40,7 +40,20 @@ BOOKS = {
     "ComplexPlane": ("ComplexPlane.pdf", 23, 14),
     "NumericalLinearAlgebra": ("NumericalLinearAlgebra.pdf", 20, 15),
     "LinearOptimization": ("LinearOptimization.pdf", 19, 13),
+    "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 222, 23),
+    "FunctionalAnalysis": ("FunctionalAnalysis_Lean4.pdf", 151, 16),
+    "NonlinearDynamics": ("NonlinearDynamics_Lean4.pdf", 146, 15),
+    "SamplingTechniques": ("SamplingTechniques_Lean4.pdf", 113, 12),
 }
+
+# Only stage the reviewed reader and its matching source from each pinned archive.
+STUDY = {
+    "AlgebraicTopology": "0931137c56ca95550cb91b589b8afa1b4e8c19568459a633627ee9a26027673e",
+    "FunctionalAnalysis": "f1aed39b92c18108cee1182f423211690abac3168bb51d3cc703e171f4590498",
+    "NonlinearDynamics": "4a0b7e5c521c1ac1897d672bdf20ffc10608b3a98401bcbb165672e47f3ff344",
+    "SamplingTechniques": "f0583b3d4c0288e5a97ab7507750f26666aac304fde70aef1e2ab42df5a53bb6",
+}
+
 
 
 def stage_reader():
@@ -68,26 +81,32 @@ def stage_reader():
             target.write_bytes(archive.extractfile(entry).read())
 
 
-STUDY = ("AlgebraicTopology", "FunctionalAnalysis", "NonlinearDynamics", "SamplingTechniques")
-
-
-def stage_study_pages():
-    """Keep the supplied study readers independent of the site's Lean toolchain."""
-    for module in STUDY:
-        source = ROOT / "Year 4/Semester 2" / f"{module}_Project.zip"
-        destination = OUT / "Study" / module
-        destination.mkdir(parents=True, exist_ok=True)
-        with ZipFile(source) as archive:
-            page = archive.read(f"{module}/{module}_Study.html")
-        (destination / "index.html").write_bytes(page)
-
-
 def stage_sources():
     books = OUT / "books"
     books.mkdir(parents=True, exist_ok=True)
     for module, (filename, _, _) in BOOKS.items():
-        source, = ROOT.glob(f"Year */Semester */{filename}")
+        year = 2 if module in year2.SEMESTERS else (4 if module in STUDY else 1)
+        source, = ROOT.glob(f"Year {year}/Semester */{filename}")
         shutil.copyfile(source, books / f"{module}.pdf")
+        if module in STUDY:
+            archive = source.with_name(f"{module}_Project.zip")
+            if sha256(archive.read_bytes()).hexdigest() != STUDY[module]:
+                raise ValueError(f"Check the updated course package for {module}")
+            target = OUT / "study" / module
+            target.mkdir(parents=True, exist_ok=True)
+            with ZipFile(archive) as project:
+                lean = project.read(f"{module}/{module}.lean")
+                html = project.read(f"{module}/{module}_Study.html").decode("utf-8")
+            # A chapter or exercise can open at its corresponding PDF page.
+            start = "present(8,false);"
+            if html.count(start) != 1:
+                raise ValueError(f"Unexpected study entry point for {module}")
+            html = html.replace(start, (
+                "const requestedPage=Number(new URLSearchParams(location.search).get('page'));"
+                "present(byPage(requestedPage)?requestedPage:8,false);"
+            ))
+            (target / "index.html").write_text(html, encoding="utf-8")
+            (target / f"{module}.lean").write_bytes(lean)
     # Refresh the theme even on versions of Lake that cache extra static files.
     for name in ("books.css", "reader.js"):
         shutil.copyfile(ROOT / "web" / name, OUT / name)
@@ -109,12 +128,6 @@ def verify():
     if "MathBooks/Verification/" not in home.links or not (OUT / "MathBooks/Verification/index.html").is_file():
         raise ValueError("Missing second-year verification page")
     catalog = (ROOT / "README.md").read_text(encoding="utf-8")
-    for module in STUDY:
-        url = f"Study/{module}/"
-        if url not in home.links or not (OUT / url / "index.html").is_file():
-            raise ValueError(f"Missing study page for {module}")
-        if f"](https://aitobit.github.io/math-books/{url})" not in catalog:
-            raise ValueError(f"Missing catalog link for {module}")
     for module, (_, pages, count) in BOOKS.items():
         url = f"MathBooks/{module}/"
         if f"](https://aitobit.github.io/math-books/{url})" not in catalog:
@@ -129,6 +142,15 @@ def verify():
                 if path != f"books/{module}.pdf" or not re.fullmatch(r"page=[0-9]+", anchor):
                     raise ValueError(href)
                 page_links.append(int(anchor[5:]))
+            if href.startswith("study/"):
+                ref = urlsplit(href)
+                resource = OUT / ref.path
+                if ref.path.endswith("/"):
+                    resource = resource / "index.html"
+                if not resource.is_file():
+                    raise FileNotFoundError(resource)
+                if ref.query and not 1 <= int(ref.query.split("=")[1]) <= pages:
+                    raise ValueError(href)
             if "?chapter=" in href:
                 ref = urlsplit(href)
                 destination = ref.path.split("/")[1]
@@ -156,7 +178,6 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
-    stage_study_pages()
     stage_reader()
     verify()
     print(f"Serve {OUT} over HTTP to read the books.")

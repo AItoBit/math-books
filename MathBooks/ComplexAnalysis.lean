@@ -257,19 +257,21 @@ theorem sine_components (x y : ℝ) :
     (Complex.sin (x + y * Complex.I)).im = Real.cos x * Real.sinh y := by
   rw [Complex.sin_add_mul_I, ← Complex.ofReal_sin, ← Complex.ofReal_cosh,
     ← Complex.ofReal_cos, ← Complex.ofReal_sinh, ← Complex.ofReal_mul, ← Complex.ofReal_mul]
-  simp [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im]
+  simp [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
+    -Complex.ofReal_sin, -Complex.ofReal_cos, -Complex.ofReal_sinh]
 
 theorem cosine_components (x y : ℝ) :
     (Complex.cos (x + y * Complex.I)).re = Real.cos x * Real.cosh y ∧
     (Complex.cos (x + y * Complex.I)).im = -(Real.sin x * Real.sinh y) := by
   rw [Complex.cos_add_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_cosh,
     ← Complex.ofReal_sin, ← Complex.ofReal_sinh, ← Complex.ofReal_mul, ← Complex.ofReal_mul]
-  simp [Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im]
+  simp [Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im,
+    -Complex.ofReal_sin, -Complex.ofReal_cos, -Complex.ofReal_sinh]
 
 /-!
 ## 3. Conformal maps and the cross ratio
 
-[Read chapter 3](books/ComplexAnalysis.pdf#page=8)
+[Read chapter 3](books/ComplexAnalysis.pdf#page=9)
 
 A connected set is nonempty and cannot be separated into two relatively open nonempty
 pieces. Compactness means every open cover has a finite subcover. A Hausdorff space
@@ -386,7 +388,7 @@ open Complex
 /-!
 ## 4. What a circular contour detects
 
-[Read chapter 4](books/ComplexAnalysis.pdf#page=11)
+[Read chapter 4](books/ComplexAnalysis.pdf#page=12)
 
 Parametrize the positively oriented circle by c + R exp(it), with t from 0 to 2π and R
 positive. A contour integral is the ordinary integral of the function along this path
@@ -496,7 +498,7 @@ end Contours
 /-!
 ## 5. Infinite products and locally uniform limits
 
-[Read chapter 5](books/ComplexAnalysis.pdf#page=14)
+[Read chapter 5](books/ComplexAnalysis.pdf#page=15)
 
 Uniform convergence on a set means that one tail bound works at every point. Locally
 uniform convergence gives such control on a neighbourhood of each point. On a compact
@@ -605,7 +607,7 @@ theorem zeta_residue :
 /-!
 ## 6. Disc maps and the submean inequality
 
-[Read chapter 6](books/ComplexAnalysis.pdf#page=17)
+[Read chapter 6](books/ComplexAnalysis.pdf#page=18)
 
 Example. The Cayley map sends the right half-plane into the unit disc. For z = x+iy compare
 the squared lengths of z+1 and z−1. Their difference is 4x, strictly positive by
@@ -757,7 +759,7 @@ open scoped Matrix
 /-!
 ## 7. Periods, lattices and compactness
 
-[Read chapter 7](books/ComplexAnalysis.pdf#page=21)
+[Read chapter 7](books/ComplexAnalysis.pdf#page=22)
 
 A period ω of f satisfies f(z+ω) = f(z) for every z. The periods form an additive subgroup.
 Two real-linearly independent periods generate a lattice, the set of their integer
@@ -851,7 +853,7 @@ end Periods
 /-!
 ## 8. Analytic uniqueness and a formal differential equation
 
-[Read chapter 8](books/ComplexAnalysis.pdf#page=23)
+[Read chapter 8](books/ComplexAnalysis.pdf#page=24)
 
 Theorem. Suppose f and g are analytic in a neighbourhood of every point of a connected set
 U. If they agree arbitrarily close to a point of U at points distinct from that point, then
@@ -944,7 +946,7 @@ theorem airy_standard_independent (c d : ℂ)
   exact ⟨by simpa [airyCoefficients] using h 0, by simpa [airyCoefficients] using h 1⟩
 
 /-!
-[Check the declaration index](books/ComplexAnalysis.pdf#page=25)
+[Check the declaration index](books/ComplexAnalysis.pdf#page=26)
 
 -/
 

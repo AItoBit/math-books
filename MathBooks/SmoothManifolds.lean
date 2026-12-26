@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
@@ -306,6 +307,7 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
+omit [FiniteDimensional ℝ F] in
 theorem dense_complement_of_smooth_range {f : E → F} (hf : ContDiff ℝ 1 f)
     (hd : finrank ℝ E < finrank ℝ F) : Dense (range f)ᶜ :=
   (hf.differentiable (by simp)).dense_compl_range_of_finrank_lt_finrank hd
@@ -492,8 +494,10 @@ theorem shearFlow_hasDerivAt (t : ℝ) (p : ℝ × ℝ) :
   have hfirst := (hasDerivAt_const t p.1).add ((hasDerivAt_id t).mul_const p.2)
   have hsquare := ((hasDerivAt_id t).pow 2).div_const 2
   have hsecond := (hasDerivAt_const t p.2).add (hasDerivAt_id t)
-  convert (hfirst.add hsquare).prodMk hsecond using 1 <;>
-    simp [shearFlow, id] <;> ring
+  have h := HasDerivAt.prodMk (hfirst.add hsquare) hsecond
+  convert h using 1
+  · rfl
+  · apply Prod.ext <;> simp [shearFlow, id]
 
 /-!
 ## 10. Changing frames in a vector bundle

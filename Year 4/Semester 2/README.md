@@ -38,7 +38,7 @@ The print tool rewrites the PDF links in each Lean file and records page destina
 
 The five modules adapt selected proofs from [AItoBit/mathematics at 1886428](https://github.com/AItoBit/mathematics/tree/18864285e68a6fa27bd9a294659cf79518f14324/4th%20year), distributed under the [Apache License 2.0](Apache-2.0.txt). This edition changes namespaces and APIs, adds proofs, and integrates English exposition, illustrations and exercises.
 
-### Additional study editions
+## Additional study editions
 
 These four projects use Lean 4.28.0. Their interactive readers include practice mode and a searchable index. The extended Algebraic Topology book has 23 chapters. The five-chapter course above uses the shared Lean 4.36.0 project.
 
@@ -58,11 +58,11 @@ Each English textbook pairs the mathematical argument with an executable Lean 4 
 
 The 518 results include 67 worked examples, 132 exercises and 66 workshops. Each exercise and workshop has a hint and a full solution. Scope notes distinguish general results from computations in a specific model.
 
-## Read and explore
+### Read and explore
 
 Extract a project and open the file ending in `_Study.html` in a browser. Use the chapter selector or search for a topic or Lean name. Practice mode keeps hints, solutions and code collapsed until you choose to see them.
 
-## Check the proofs
+### Check the proofs
 
 Each archive is an independent project with its own Lean 4.28.0 toolchain and pinned Mathlib dependency. The main Lean module interleaves native Verso documentation with definitions and proofs. Open the extracted project as a separate workspace. Run these commands there.
 

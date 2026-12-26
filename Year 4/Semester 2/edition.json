@@ -13,20 +13,20 @@
     "pdf": "0cecd6f3af89208a70b9c11b8489b49a03df09fed4c25da6cbb6f599d0e9db75"
   },
   "ComplexAnalysis": {
-    "pages": 26,
+    "pages": 27,
     "chapters": [
       3,
       6,
-      8,
-      11,
-      14,
-      17,
-      21,
-      23
+      9,
+      12,
+      15,
+      18,
+      22,
+      24
     ],
-    "verification": 25,
-    "source": "fc7465dca0196ea70e752246949d9e33ce65729a825f3ce70df3c88f6e451585",
-    "pdf": "4dbd13eaa5b65681a5a269701f6a3e3e2236e834d249fd7ab7f5272be2bb5b22"
+    "verification": 26,
+    "source": "fc0f96050e0a526112bf4192d92ca2c11343ad05416a82b51aa07a382a1b8c51",
+    "pdf": "87f1ba09ff49e0054300b55693b8ec00fb925b5a427beff92524f62a340d08b6"
   },
   "MeasureIntegration": {
     "pages": 40,
@@ -75,8 +75,8 @@
       37
     ],
     "verification": 39,
-    "source": "452916cd694a5e215e0933470a1232edf8bedbbcbf32467fee88b82b87cfd2c8",
-    "pdf": "aff3dd553738b32bf33d98a5a3c4b817747fbe3a78b3969663fcb1538a4b1418"
+    "source": "142c818bba2af77488bae542d949a42a1761518c192eee2c00c1cd4914801db2",
+    "pdf": "71cabc448a1e38b6a3b5382cc08649fb20fb6c4ba73c910f29909036473a5aa8"
   },
   "StochasticProcesses": {
     "pages": 39,

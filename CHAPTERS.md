@@ -222,12 +222,12 @@ Select a chapter to open it in Verso, or jump to its first line in Lean. Use the
 | --- | --- | --- |
 | 1. Squared distance and conjugation | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=1) | [Lean source](MathBooks/ComplexAnalysis.lean#L55) |
 | 2. Analytic functions and geometric decay | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=2) | [Lean source](MathBooks/ComplexAnalysis.lean#L169) |
-| 3. Conformal maps and the cross ratio | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=3) | [Lean source](MathBooks/ComplexAnalysis.lean#L270) |
-| 4. What a circular contour detects | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=4) | [Lean source](MathBooks/ComplexAnalysis.lean#L387) |
-| 5. Infinite products and locally uniform limits | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=5) | [Lean source](MathBooks/ComplexAnalysis.lean#L497) |
-| 6. Disc maps and the submean inequality | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=6) | [Lean source](MathBooks/ComplexAnalysis.lean#L606) |
-| 7. Periods, lattices and compactness | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=7) | [Lean source](MathBooks/ComplexAnalysis.lean#L758) |
-| 8. Analytic uniqueness and a formal differential equation | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=8) | [Lean source](MathBooks/ComplexAnalysis.lean#L852) |
+| 3. Conformal maps and the cross ratio | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=3) | [Lean source](MathBooks/ComplexAnalysis.lean#L272) |
+| 4. What a circular contour detects | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=4) | [Lean source](MathBooks/ComplexAnalysis.lean#L389) |
+| 5. Infinite products and locally uniform limits | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=5) | [Lean source](MathBooks/ComplexAnalysis.lean#L499) |
+| 6. Disc maps and the submean inequality | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=6) | [Lean source](MathBooks/ComplexAnalysis.lean#L608) |
+| 7. Periods, lattices and compactness | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=7) | [Lean source](MathBooks/ComplexAnalysis.lean#L760) |
+| 8. Analytic uniqueness and a formal differential equation | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=8) | [Lean source](MathBooks/ComplexAnalysis.lean#L854) |
 
 ## Measure and Integration
 
@@ -254,28 +254,28 @@ Select a chapter to open it in Verso, or jump to its first line in Lean. Use the
 
 | Chapter | Read | Proofs |
 | --- | --- | --- |
-| 1. Coordinates that agree on overlaps | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=1) | [Lean source](MathBooks/SmoothManifolds.lean#L51) |
-| 2. Smooth maps and observations | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=2) | [Lean source](MathBooks/SmoothManifolds.lean#L93) |
-| 3. Tangent vectors and the chain rule | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=3) | [Lean source](MathBooks/SmoothManifolds.lean#L138) |
-| 4. Immersions, submersions and split differentials | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=4) | [Lean source](MathBooks/SmoothManifolds.lean#L178) |
-| 5. Straightening a graph | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=5) | [Lean source](MathBooks/SmoothManifolds.lean#L237) |
-| 6. Why a smooth curve misses most of space | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=6) | [Lean source](MathBooks/SmoothManifolds.lean#L269) |
-| 7. Translation in a Lie group | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=7) | [Lean source](MathBooks/SmoothManifolds.lean#L335) |
-| 8. Vector fields as derivations | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=8) | [Lean source](MathBooks/SmoothManifolds.lean#L372) |
-| 9. A flow with curved orbits | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=9) | [Lean source](MathBooks/SmoothManifolds.lean#L422) |
-| 10. Changing frames in a vector bundle | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=10) | [Lean source](MathBooks/SmoothManifolds.lean#L499) |
-| 11. Pulling back a covector | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=11) | [Lean source](MathBooks/SmoothManifolds.lean#L536) |
-| 12. Recovering a symmetric tensor from diagonal data | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=12) | [Lean source](MathBooks/SmoothManifolds.lean#L606) |
-| 13. Positive metrics and steepest ascent | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=13) | [Lean source](MathBooks/SmoothManifolds.lean#L648) |
-| 14. Differential forms and loss of information | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=14) | [Lean source](MathBooks/SmoothManifolds.lean#L737) |
-| 15. Orientation and signed area | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=15) | [Lean source](MathBooks/SmoothManifolds.lean#L827) |
-| 16. Integrating an exact one-form | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=16) | [Lean source](MathBooks/SmoothManifolds.lean#L872) |
-| 17. Closed forms modulo exact forms | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=17) | [Lean source](MathBooks/SmoothManifolds.lean#L930) |
-| 18. Periods and the comparison map | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=18) | [Lean source](MathBooks/SmoothManifolds.lean#L999) |
-| 19. A foliation by trajectories | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=19) | [Lean source](MathBooks/SmoothManifolds.lean#L1073) |
-| 20. The exponential map and a missing matrix | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=20) | [Lean source](MathBooks/SmoothManifolds.lean#L1131) |
-| 21. Orbit spaces and discrete symmetry | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=21) | [Lean source](MathBooks/SmoothManifolds.lean#L1201) |
-| 22. Nondegeneracy and symplectic geometry | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=22) | [Lean source](MathBooks/SmoothManifolds.lean#L1255) |
+| 1. Coordinates that agree on overlaps | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=1) | [Lean source](MathBooks/SmoothManifolds.lean#L52) |
+| 2. Smooth maps and observations | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=2) | [Lean source](MathBooks/SmoothManifolds.lean#L94) |
+| 3. Tangent vectors and the chain rule | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=3) | [Lean source](MathBooks/SmoothManifolds.lean#L139) |
+| 4. Immersions, submersions and split differentials | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=4) | [Lean source](MathBooks/SmoothManifolds.lean#L179) |
+| 5. Straightening a graph | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=5) | [Lean source](MathBooks/SmoothManifolds.lean#L238) |
+| 6. Why a smooth curve misses most of space | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=6) | [Lean source](MathBooks/SmoothManifolds.lean#L270) |
+| 7. Translation in a Lie group | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=7) | [Lean source](MathBooks/SmoothManifolds.lean#L337) |
+| 8. Vector fields as derivations | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=8) | [Lean source](MathBooks/SmoothManifolds.lean#L374) |
+| 9. A flow with curved orbits | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=9) | [Lean source](MathBooks/SmoothManifolds.lean#L424) |
+| 10. Changing frames in a vector bundle | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=10) | [Lean source](MathBooks/SmoothManifolds.lean#L503) |
+| 11. Pulling back a covector | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=11) | [Lean source](MathBooks/SmoothManifolds.lean#L540) |
+| 12. Recovering a symmetric tensor from diagonal data | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=12) | [Lean source](MathBooks/SmoothManifolds.lean#L610) |
+| 13. Positive metrics and steepest ascent | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=13) | [Lean source](MathBooks/SmoothManifolds.lean#L652) |
+| 14. Differential forms and loss of information | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=14) | [Lean source](MathBooks/SmoothManifolds.lean#L741) |
+| 15. Orientation and signed area | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=15) | [Lean source](MathBooks/SmoothManifolds.lean#L831) |
+| 16. Integrating an exact one-form | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=16) | [Lean source](MathBooks/SmoothManifolds.lean#L876) |
+| 17. Closed forms modulo exact forms | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=17) | [Lean source](MathBooks/SmoothManifolds.lean#L934) |
+| 18. Periods and the comparison map | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=18) | [Lean source](MathBooks/SmoothManifolds.lean#L1003) |
+| 19. A foliation by trajectories | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=19) | [Lean source](MathBooks/SmoothManifolds.lean#L1077) |
+| 20. The exponential map and a missing matrix | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=20) | [Lean source](MathBooks/SmoothManifolds.lean#L1135) |
+| 21. Orbit spaces and discrete symmetry | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=21) | [Lean source](MathBooks/SmoothManifolds.lean#L1205) |
+| 22. Nondegeneracy and symplectic geometry | [Verso page](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/?chapter=22) | [Lean source](MathBooks/SmoothManifolds.lean#L1259) |
 
 ## Stochastic Processes
 

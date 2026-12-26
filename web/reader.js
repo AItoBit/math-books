@@ -21,6 +21,17 @@
     if (!link.closest("li")) link.classList.add("open-pages");
   }
   const chapter = Number(new URLSearchParams(location.search).get("chapter"));
+  for (const p of body.querySelectorAll(".mod-doc p")) {
+    const text = p.textContent.trim();
+    const kind = ["Hint", "Solution"].find(s => text.startsWith(s + ". "));
+    if (!kind || !body.querySelector(".study-nav")) continue;
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = kind === "Hint" ? "Show a hint" : "Read the solution";
+    details.className = "readings";
+    p.replaceWith(details);
+    details.append(summary, p);
+  }
   const headings = [...body.querySelectorAll(".mod-doc h2")];
   const target = headings.find(h => h.textContent.trim().startsWith(chapter + ". "));
   if (target && !location.hash) requestAnimationFrame(() => target.scrollIntoView());

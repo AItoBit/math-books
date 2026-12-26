@@ -53,7 +53,7 @@ def audit():
     if len(set(names)) != len(names):
         raise ValueError("Duplicate declaration")
     src = "\n".join([f"import MathBooks.{m}" for m in books] +
-                    ["set_option pp.width 1000"] + [f"#print axioms {n}" for n in names])
+                    [f"#print axioms {n}" for n in names])
     proc = subprocess.run(["lake", "env", "lean", "--stdin"], input=src + "\n",
                           capture_output=True, encoding="utf-8", cwd=ROOT)
     if proc.returncode:

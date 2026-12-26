@@ -1,4 +1,23 @@
 /* Keep Verso's code colors, proof popovers and sidebar. */
+.study-nav { display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center;
+  margin:.6rem 0 1.1rem; font: 600 .9rem/1.5 system-ui,sans-serif; }
+.study-figure { margin:1rem 0 1.5rem; border-block:1px solid var(--rule); padding:1rem 0; }
+.study-figure img { width:100%; display:block; }
+.study-figure figcaption { margin-top:.7rem; font-size:.94rem; }
+.proof-index { max-width:52rem; margin:2rem auto; padding:1rem;
+  color:var(--ink); font:1rem/1.65 system-ui,sans-serif; overflow-wrap:anywhere; }
+body:has(.proof-index) { background:var(--paper); }
+.proof-index :is(h1,h2) { font-family:Georgia,serif; font-weight:500; line-height:1.15; }
+.proof-index h1 { font-size:2.6rem; }
+.proof-index h2 { margin-top:2.4rem; font-size:2rem; }
+.proof-index a { color:var(--verso-link-color); text-underline-offset:.2em; }
+.proof-index dl { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.proof-index :is(dt,dd) { border-top:1px solid var(--rule); padding:.45rem 0; margin:0; }
+.proof-index dd { font-size:.86rem; }
+@media (max-width:640px) {
+  .proof-index dl { display:block; }
+  .proof-index dd { border:0; padding:0 0 .45rem; }
+}
 :root {
   --verso-link-color: #11635c;
   --verso-link-visited-color: #355977;

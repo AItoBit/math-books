@@ -1,6 +1,7 @@
-"""Build the Verso edition and stage the same ten PDFs for offline reading."""
+"""Build the Verso edition, verify the courses and stage their print editions."""
 
 from third_year import audit
+from study_site import stage_courses
 from base64 import b64decode
 from hashlib import sha512
 from html.parser import HTMLParser
@@ -111,7 +112,7 @@ def verify():
 
 if __name__ == "__main__":
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
-    audit()
+    report = audit()
     if os.name == "nt":
         # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro
         # needs LEAN_EXPORTING for its two functions to appear in the DLL.
@@ -120,6 +121,7 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    stage_courses(OUT, report)
     stage_reader()
     verify()
     print(f"Serve {OUT} over HTTP to read the books.")

@@ -20,6 +20,15 @@ import MathBooks.NumericalLinearAlgebra
 import MathBooks.LinearOptimization
 import MathBooks.Verification
 
+import MathBooks.Probability
+import MathBooks.Topology
+import MathBooks.Loops
+import MathBooks.Equations
+import MathBooks.Curves
+import MathBooks.Fourier
+import MathBooks.Numerical
+import MathBooks.Operations
+import MathBooks.Inference
 import MathBooks.TopologySeminar
 import MathBooks.ComplexAnalysis
 import MathBooks.MeasureIntegration
@@ -35,6 +44,9 @@ corresponding pages of each book. Hover over a live tactic for its proof state.
 The Year 1 companions formalize selected arguments. The Year 4 books include
 the complete English arguments and Lean listings for every numbered result.
 Choose Study mode to open the exercises, hints, solutions and downloadable source.
+
+The third-year courses pair each result with an English argument and a named Lean
+proof. Try a workshop and check its assumptions in the [proof index](verification/).
 
 ## Year 1 · Semester 1
 
@@ -71,6 +83,21 @@ has a hint, a written solution and a Lean proof. Read the scope note to see whic
 hypotheses and number systems the proof uses.
 
  * [Verification and proof index](MathBooks/Verification/)
+
+## Year 3 · Semester 1
+
+ * [Probability and Measure](MathBooks/Probability/) — 14 chapters
+ * [General Topology](MathBooks/Topology/) — 15 chapters
+ * [Loops, Surfaces and Coverings](MathBooks/Loops/) — 12 chapters
+ * [Differential Equations and Boundary Data](MathBooks/Equations/) — 16 chapters
+
+## Year 3 · Semester 2
+
+ * [Differential Geometry of Curves and Surfaces](MathBooks/Curves/) — 13 chapters
+ * [Fourier Analysis](MathBooks/Fourier/) — 15 chapters
+ * [Numerical Analysis](MathBooks/Numerical/) — 11 chapters
+ * [Operations Research](MathBooks/Operations/) — 14 chapters
+ * [Statistical Inference](MathBooks/Inference/) — 12 chapters
 
 ## Year 4 · Semester 2
 

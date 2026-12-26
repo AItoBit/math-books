@@ -1,8 +1,8 @@
 # Math Books
 
-**[Read all twenty-five books in Verso](https://aitobit.github.io/math-books/)**
+**[Read all 34 books in Verso](https://aitobit.github.io/math-books/)**
 
-Select a **book title** to open its Verso page. Choose a semester or browse the [complete chapter index](CHAPTERS.md). Each book also has a PDF and Lean source. Year 4 includes a searchable study mode with hints, full solutions and downloadable proofs.
+Select a **book title** to open its Verso page. Choose a semester or browse the [complete chapter index](CHAPTERS.md). Each book also has a PDF and Lean source. Years 3 and 4 include a searchable study mode with hints, full solutions and downloadable proofs.
 
 ## [Year 1](Year%201)
 
@@ -38,9 +38,24 @@ The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each les
 - **[Numerical Linear Algebra](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/)** ([PDF](Year%202/Semester%202/NumericalLinearAlgebra.pdf)) ([Lean source](MathBooks/NumericalLinearAlgebra.lean))
 - **[Linear Optimization](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/)** ([PDF](Year%202/Semester%202/LinearOptimization.pdf)) ([Lean source](MathBooks/LinearOptimization.lean))
 
-## Year 3
+## [Year 3](Year%203)
 
-- **Year 3** · [Semester 1](Year%203/Semester%201) · [Semester 2](Year%203/Semester%202)
+These nine English volumes cover **122 chapters and 927 named Lean proofs**. Each of the 170 exercises and 108 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
+
+### [Semester 1](Year%203/Semester%201)
+
+- **[Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/)** ([PDF](Year%203/Semester%201/Probability.pdf)) ([Lean source](MathBooks/Probability.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0))
+- **[General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/)** ([PDF](Year%203/Semester%201/Topology.pdf)) ([Lean source](MathBooks/Topology.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0))
+- **[Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/MathBooks/Loops/)** ([PDF](Year%203/Semester%201/Loops.pdf)) ([Lean source](MathBooks/Loops.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Loops/0))
+- **[Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/)** ([PDF](Year%203/Semester%201/Equations.pdf)) ([Lean source](MathBooks/Equations.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0))
+
+### [Semester 2](Year%203/Semester%202)
+
+- **[Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/)** ([PDF](Year%203/Semester%202/Curves.pdf)) ([Lean source](MathBooks/Curves.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0))
+- **[Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/)** ([PDF](Year%203/Semester%202/Fourier.pdf)) ([Lean source](MathBooks/Fourier.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0))
+- **[Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/)** ([PDF](Year%203/Semester%202/Numerical.pdf)) ([Lean source](MathBooks/Numerical.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0))
+- **[Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/)** ([PDF](Year%203/Semester%202/Operations.pdf)) ([Lean source](MathBooks/Operations.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0))
+- **[Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/)** ([PDF](Year%203/Semester%202/Inference.pdf)) ([Lean source](MathBooks/Inference.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0))
 
 ## [Year 4](Year%204)
 
@@ -63,7 +78,7 @@ The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each les
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 25 books and practice volumes, with 342 chapters, lessons and parts across 2,515 PDF pages. The ten Year 1 companions formalize selected examples. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 464 chapters, lessons and parts across 2,974 PDF pages. The ten Year 1 companions formalize selected examples. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 

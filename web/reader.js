@@ -112,7 +112,7 @@
   const base = new URL("pdfjs/", document.baseURI).href;
   const pageOf = a => Number(a.hash.slice(6));
 
-  for (const a of sources) {
+  for (const a of [...sources].sort((a, b) => pageOf(a) - pageOf(b))) {
     const option = document.createElement("option");
     option.value = pageOf(a);
     const heading = a.closest(".mod-doc")?.querySelector("h2");

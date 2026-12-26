@@ -333,6 +333,191 @@ Select a chapter to open it in Verso, or jump to its first line in Lean. Use the
 | 12. Protecting a plan against uncertainty | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=12) | [Lean source](MathBooks/LinearOptimization.lean#L777) |
 | 13. A zero-sum game | [Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=13) | [Lean source](MathBooks/LinearOptimization.lean#L842) |
 
+## Probability and Measure
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/Probability/) · [PDF](Year%203/Semester%201/Probability.pdf) · [Lean source](MathBooks/Probability.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Events and repeated trials | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=1) | [Lean source](MathBooks/Probability.lean#L66) |
+| 2. Measuring an observation | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=2) | [Lean source](MathBooks/Probability.lean#L194) |
+| 3. Integrals and limits | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=3) | [Lean source](MathBooks/Probability.lean#L335) |
+| 4. Expectations and concentration | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=4) | [Lean source](MathBooks/Probability.lean#L529) |
+| 5. Convergence of laws | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=5) | [Lean source](MathBooks/Probability.lean#L690) |
+| 6. Densities and conditional information | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=6) | [Lean source](MathBooks/Probability.lean#L892) |
+| 7. Processes and sample paths | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=7) | [Lean source](MathBooks/Probability.lean#L1077) |
+| 8. Event algebra and countable evidence | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=8) | [Lean source](MathBooks/Probability.lean#L1261) |
+| 9. Removing the finite mass assumption | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=9) | [Lean source](MathBooks/Probability.lean#L1416) |
+| 10. Building measurable observations | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=10) | [Lean source](MathBooks/Probability.lean#L1579) |
+| 11. Measuring the set where a limit exists | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=11) | [Lean source](MathBooks/Probability.lean#L1779) |
+| 12. Uniform accuracy and countable dependence | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=12) | [Lean source](MathBooks/Probability.lean#L1937) |
+| 13. When can an integral detect a difference? | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=13) | [Lean source](MathBooks/Probability.lean#L2013) |
+| 14. Sums, partitions and changing the space | [Verso page](https://aitobit.github.io/math-books/MathBooks/Probability/?chapter=14) | [Lean source](MathBooks/Probability.lean#L2139) |
+
+## General Topology
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/Topology/) · [PDF](Year%203/Semester%201/Topology.pdf) · [Lean source](MathBooks/Topology.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Sets, witnesses and diagonal arguments | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=1) | [Lean source](MathBooks/Topology.lean#L51) |
+| 2. Open sets, closure and continuity | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=2) | [Lean source](MathBooks/Topology.lean#L186) |
+| 3. Connected sets and compact sets | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=3) | [Lean source](MathBooks/Topology.lean#L310) |
+| 4. Countability and separation | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=4) | [Lean source](MathBooks/Topology.lean#L446) |
+| 5. Compactness in arbitrary products | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=5) | [Lean source](MathBooks/Topology.lean#L579) |
+| 6. Metrization and locally finite covers | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=6) | [Lean source](MathBooks/Topology.lean#L728) |
+| 7. Completeness and spaces of functions | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=7) | [Lean source](MathBooks/Topology.lean#L892) |
+| 8. Baire category and dimension zero | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=8) | [Lean source](MathBooks/Topology.lean#L1054) |
+| 9. Calculus of images and inverse images | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=9) | [Lean source](MathBooks/Topology.lean#L1219) |
+| 10. Detecting boundaries and separating points | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=10) | [Lean source](MathBooks/Topology.lean#L1525) |
+| 11. Assembling continuous maps | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=11) | [Lean source](MathBooks/Topology.lean#L1755) |
+| 12. Recognizing separations | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=12) | [Lean source](MathBooks/Topology.lean#L2031) |
+| 13. Products, fibers and components | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=13) | [Lean source](MathBooks/Topology.lean#L2315) |
+| 14. Intermediate values and paths | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=14) | [Lean source](MathBooks/Topology.lean#L2510) |
+| 15. Components and their neighborhoods | [Verso page](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=15) | [Lean source](MathBooks/Topology.lean#L2716) |
+
+## Loops, Surfaces and Coverings
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/Loops/) · [PDF](Year%203/Semester%201/Loops.pdf) · [Lean source](MathBooks/Loops.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Counting full turns | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=1) | [Lean source](MathBooks/Loops.lean#L43) |
+| 2. Two sides of a round circle | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=2) | [Lean source](MathBooks/Loops.lean#L156) |
+| 3. Gluing groups along a common part | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=3) | [Lean source](MathBooks/Loops.lean#L275) |
+| 4. A square with paired edges | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=4) | [Lean source](MathBooks/Loops.lean#L373) |
+| 5. Which coverings are the same? | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=5) | [Lean source](MathBooks/Loops.lean#L483) |
+| 6. Trees and the count of independent loops | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=6) | [Lean source](MathBooks/Loops.lean#L643) |
+| 7. Deforming an entire family of maps | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=7) | [Lean source](MathBooks/Loops.lean#L758) |
+| 8. Changing the base point and the space | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=8) | [Lean source](MathBooks/Loops.lean#L910) |
+| 9. From local sheets to lifted paths | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=9) | [Lean source](MathBooks/Loops.lean#L1077) |
+| 10. Detecting holes and comparing covers | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=10) | [Lean source](MathBooks/Loops.lean#L1267) |
+| 11. The disk and the torus | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=11) | [Lean source](MathBooks/Loops.lean#L1474) |
+| 12. Free groups and the index of a subgroup | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=12) | [Lean source](MathBooks/Loops.lean#L1603) |
+
+## Differential Equations and Boundary Data
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/Equations/) · [PDF](Year%203/Semester%201/Equations.pdf) · [Lean source](MathBooks/Equations.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. A slope field with one equilibrium | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=1) | [Lean source](MathBooks/Equations.lean#L49) |
+| 2. Integrating factors and population thresholds | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=2) | [Lean source](MathBooks/Equations.lean#L159) |
+| 3. Linear oscillators and their forcing | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=3) | [Lean source](MathBooks/Equations.lean#L211) |
+| 4. A derivative list of arbitrary order | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=4) | [Lean source](MathBooks/Equations.lean#L273) |
+| 5. Series without a convergence assumption | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=5) | [Lean source](MathBooks/Equations.lean#L354) |
+| 6. A transform on the half-line | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=6) | [Lean source](MathBooks/Equations.lean#L405) |
+| 7. Systems and eigenvectors | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=7) | [Lean source](MathBooks/Equations.lean#L468) |
+| 8. One step or a thousand | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=8) | [Lean source](MathBooks/Equations.lean#L533) |
+| 9. Energy estimates and nonlinear motion | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=9) | [Lean source](MathBooks/Equations.lean#L623) |
+| 10. The heat equation on a wire | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=10) | [Lean source](MathBooks/Equations.lean#L695) |
+| 11. Flux and orthogonality | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=11) | [Lean source](MathBooks/Equations.lean#L790) |
+| 12. What a direction field predicts | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=12) | [Lean source](MathBooks/Equations.lean#L897) |
+| 13. Inferring times from observations | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=13) | [Lean source](MathBooks/Equations.lean#L1070) |
+| 14. Checking proposed solutions | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=14) | [Lean source](MathBooks/Equations.lean#L1219) |
+| 15. Finding every admissible rate | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=15) | [Lean source](MathBooks/Equations.lean#L1351) |
+| 16. Heat, waves and mechanical balance | [Verso page](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=16) | [Lean source](MathBooks/Equations.lean#L1464) |
+
+## Differential Geometry of Curves and Surfaces
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/Curves/) · [PDF](Year%203/Semester%202/Curves.pdf) · [Lean source](MathBooks/Curves.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Speed and bending | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=1) | [Lean source](MathBooks/Curves.lean#L53) |
+| 2. Measuring a surface patch | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=2) | [Lean source](MathBooks/Curves.lean#L169) |
+| 3. Reading curvature from the normal | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=3) | [Lean source](MathBooks/Curves.lean#L263) |
+| 4. Geometry measured within the surface | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=4) | [Lean source](MathBooks/Curves.lean#L373) |
+| 5. Focusing in the scalar Jacobi equation | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=5) | [Lean source](MathBooks/Curves.lean#L485) |
+| 6. A point on a rolling rim | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=6) | [Lean source](MathBooks/Curves.lean#L636) |
+| 7. A normal vector with a chosen sign | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=7) | [Lean source](MathBooks/Curves.lean#L851) |
+| 8. When a defining equation hides a smooth surface | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=8) | [Lean source](MathBooks/Curves.lean#L1058) |
+| 9. Area and the spherical grid | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=9) | [Lean source](MathBooks/Curves.lean#L1228) |
+| 10. Four quadrics and a polar plane | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=10) | [Lean source](MathBooks/Curves.lean#L1391) |
+| 11. Two measurements of curvature | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=11) | [Lean source](MathBooks/Curves.lean#L1531) |
+| 12. The plane in moving coordinates | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=12) | [Lean source](MathBooks/Curves.lean#L1688) |
+| 13. Turning every kernel vector into a velocity | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=13) | [Lean source](MathBooks/Curves.lean#L1857) |
+
+## Fourier Analysis
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/Fourier/) · [PDF](Year%203/Semester%202/Fourier.pdf) · [Lean source](MathBooks/Fourier.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Waves and reflection | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=1) | [Lean source](MathBooks/Fourier.lean#L60) |
+| 2. Periodic signals and kernels | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=2) | [Lean source](MathBooks/Fourier.lean#L200) |
+| 3. Reconstruction in mean square | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=3) | [Lean source](MathBooks/Fourier.lean#L331) |
+| 4. Irrational rotations | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=4) | [Lean source](MathBooks/Fourier.lean#L451) |
+| 5. From a line to a circle | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=5) | [Lean source](MathBooks/Fourier.lean#L536) |
+| 6. Directions and rotations | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=6) | [Lean source](MathBooks/Fourier.lean#L640) |
+| 7. A finite record | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=7) | [Lean source](MathBooks/Fourier.lean#L729) |
+| 8. Characters and arithmetic progressions | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=8) | [Lean source](MathBooks/Fourier.lean#L818) |
+| 9. Complex amplitudes and phase | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=9) | [Lean source](MathBooks/Fourier.lean#L918) |
+| 10. The price of changing a coefficient | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=10) | [Lean source](MathBooks/Fourier.lean#L1063) |
+| 11. Rapid decay and the inverse transform | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=11) | [Lean source](MathBooks/Fourier.lean#L1252) |
+| 12. Frequencies on a finite abelian group | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=12) | [Lean source](MathBooks/Fourier.lean#L1339) |
+| 13. The overtones of a plucked string | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=13) | [Lean source](MathBooks/Fourier.lean#L1632) |
+| 14. Euclidean waves and rotation of the data | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=14) | [Lean source](MathBooks/Fourier.lean#L1863) |
+| 15. Gaussian scale and a series identity | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=15) | [Lean source](MathBooks/Fourier.lean#L1993) |
+
+## Numerical Analysis
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/Numerical/) · [PDF](Year%203/Semester%202/Numerical.pdf) · [Lean source](MathBooks/Numerical.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Error budgets and scalar equations | [Verso page](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=1) | [Lean source](MathBooks/Numerical.lean#L43) |
+| 2. Interpolation, differences and quadrature | [Verso page](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=2) | [Lean source](MathBooks/Numerical.lean#L208) |
+| 3. Time steps and perturbations | [Verso page](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=3) | [Lean source](MathBooks/Numerical.lean#L380) |
+| 4. Linear solves, iteration and fitting | [Verso page](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=4) | [Lean source](MathBooks/Numerical.lean#L524) |
+| 5. Spectral estimates and nonlinear updates | [Verso page](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=5) | [Lean source](MathBooks/Numerical.lean#L736) |
+| 6. Boundary data and grid equations | [Verso page](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=6) | [Lean source](MathBooks/Numerical.lean#L886) |
+| 7. Certificates from endpoint data | [Verso page](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=7) | [Lean source](MathBooks/Numerical.lean#L1047) |
+| 8. Polynomial algorithms and cancellation | [Verso page](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=8) | [Lean source](MathBooks/Numerical.lean#L1268) |
+| 9. Comparing root algorithms with exact fractions | [Verso page](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=9) | [Lean source](MathBooks/Numerical.lean#L1527) |
+| 10. A global convergence proof for square roots | [Verso page](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=10) | [Lean source](MathBooks/Numerical.lean#L1797) |
+| 11. Error ratios and stopping indices | [Verso page](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=11) | [Lean source](MathBooks/Numerical.lean#L2022) |
+
+## Operations Research
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/Operations/) · [PDF](Year%203/Semester%202/Operations.pdf) · [Lean source](MathBooks/Operations.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Decisions under measurement error | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=1) | [Lean source](MathBooks/Operations.lean#L34) |
+| 2. A production bound and its price | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=2) | [Lean source](MathBooks/Operations.lean#L73) |
+| 3. Following an edge | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=3) | [Lean source](MathBooks/Operations.lean#L139) |
+| 4. Shipments and networks | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=4) | [Lean source](MathBooks/Operations.lean#L216) |
+| 5. Decisions in stages | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=5) | [Lean source](MathBooks/Operations.lean#L283) |
+| 6. Switches, exclusions and search | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=6) | [Lean source](MathBooks/Operations.lean#L340) |
+| 7. Games and the price of information | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=7) | [Lean source](MathBooks/Operations.lean#L412) |
+| 8. Repeated decisions and state probabilities | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=8) | [Lean source](MathBooks/Operations.lean#L466) |
+| 9. Inventory and nonlinear costs | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=9) | [Lean source](MathBooks/Operations.lean#L526) |
+| 10. Simulating a single server | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=10) | [Lean source](MathBooks/Operations.lean#L597) |
+| 11. Reading a feasible polygon | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=11) | [Lean source](MathBooks/Operations.lean#L662) |
+| 12. Turning capacities into decisions | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=12) | [Lean source](MathBooks/Operations.lean#L818) |
+| 13. Reading prices from an optimal basis | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=13) | [Lean source](MathBooks/Operations.lean#L1024) |
+| 14. A finite test for an entire set of optima | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=14) | [Lean source](MathBooks/Operations.lean#L1188) |
+
+## Statistical Inference
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/Inference/) · [PDF](Year%203/Semester%202/Inference.pdf) · [Lean source](MathBooks/Inference.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. From events to a diagnostic test | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=1) | [Lean source](MathBooks/Inference.lean#L33) |
+| 2. Expectation and squared loss | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=2) | [Lean source](MathBooks/Inference.lean#L149) |
+| 3. Bernoulli and binomial families | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=3) | [Lean source](MathBooks/Inference.lean#L261) |
+| 4. Joint laws and independence | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=4) | [Lean source](MathBooks/Inference.lean#L395) |
+| 5. Sampling in pairs | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=5) | [Lean source](MathBooks/Inference.lean#L524) |
+| 6. How much data must we retain? | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=6) | [Lean source](MathBooks/Inference.lean#L646) |
+| 7. Point estimates and squared loss | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=7) | [Lean source](MathBooks/Inference.lean#L753) |
+| 8. Testing with a size constraint | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=8) | [Lean source](MathBooks/Inference.lean#L872) |
+| 9. Confidence from a single trial | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=9) | [Lean source](MathBooks/Inference.lean#L998) |
+| 10. From mean square error to consistency | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=10) | [Lean source](MathBooks/Inference.lean#L1079) |
+| 11. Variation within and between groups | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=11) | [Lean source](MathBooks/Inference.lean#L1190) |
+| 12. Fitting a line at three design points | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=12) | [Lean source](MathBooks/Inference.lean#L1305) |
+
 ## Algebraic Topology
 
 [Verso book](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/) · [PDF](Year%204/Semester%202/AlgebraicTopology_Lean4.pdf) · [Lean source](MathBooks/AlgebraicTopology.lean)

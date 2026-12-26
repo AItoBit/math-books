@@ -28,6 +28,15 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.NumericalLinearAlgebra",
   "MathBooks.LinearOptimization",
   "MathBooks.Verification",
+  "MathBooks.Probability",
+  "MathBooks.Topology",
+  "MathBooks.Loops",
+  "MathBooks.Equations",
+  "MathBooks.Curves",
+  "MathBooks.Fourier",
+  "MathBooks.Numerical",
+  "MathBooks.Operations",
+  "MathBooks.Inference",
   "MathBooks.AlgebraicTopology",
   "MathBooks.FunctionalAnalysis",
   "MathBooks.NonlinearDynamics",
@@ -119,3 +128,30 @@ title = "Linear Optimization"
 
 [modules."MathBooks.Verification"]
 title = "Year 2 verification"
+
+[modules."MathBooks.Probability"]
+title = "Probability and Measure"
+
+[modules."MathBooks.Topology"]
+title = "General Topology"
+
+[modules."MathBooks.Loops"]
+title = "Loops, Surfaces and Coverings"
+
+[modules."MathBooks.Equations"]
+title = "Differential Equations and Boundary Data"
+
+[modules."MathBooks.Curves"]
+title = "Differential Geometry of Curves and Surfaces"
+
+[modules."MathBooks.Fourier"]
+title = "Fourier Analysis"
+
+[modules."MathBooks.Numerical"]
+title = "Numerical Analysis"
+
+[modules."MathBooks.Operations"]
+title = "Operations Research"
+
+[modules."MathBooks.Inference"]
+title = "Statistical Inference"

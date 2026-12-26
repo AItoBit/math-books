@@ -17,6 +17,9 @@ import year4
 import catalog
 
 import year2
+import third_year
+from study_site import stage_courses
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / ".lake/build/literate-html"
@@ -163,6 +166,12 @@ def verify():
                     raise ValueError(href)
         if len(page_links) <= count or min(page_links) != 1 or max(page_links) > pages:
             raise ValueError(f"Missing or invalid book links in {module}")
+        if module in third_year.VOLUMES:
+            route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
+            if sorted(page_links) != [1, *route["chapters"], route["index"], pages]:
+                raise ValueError(f"Incomplete chapter links in {module}")
+            if f"study/Year3/#{module}/0" not in doc.links or f"verification/#{module}" not in doc.links:
+                raise ValueError(f"Missing study or verification link in {module}")
         if module in year2.SEMESTERS and (len(page_links) != count + 3 or
                                           sorted(set(page_links)) != page_links or page_links[-1] != pages):
             raise ValueError(f"Incomplete lesson links in {module}")
@@ -176,9 +185,11 @@ if __name__ == "__main__":
     if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
-    subprocess.run(["lake", "exe", "cache", "get", *year4.dependencies()], cwd=ROOT, check=True)
+    modules = sorted(set(year4.dependencies()) | set(third_year.dependencies()))
+    subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
     year2.check()
+    report = third_year.audit()
     year4.audit()
     if os.name == "nt":
         # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro
@@ -188,6 +199,10 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    stage_courses(OUT, report)
+    for module, volume in report["books"].items():
+        route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
+        BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))
     stage_reader()
     verify()
     print(f"Serve {OUT} over HTTP to read the books.")

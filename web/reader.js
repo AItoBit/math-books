@@ -22,6 +22,28 @@
   }
   const chapter = Number(new URLSearchParams(location.search).get("chapter"));
   const headings = [...body.querySelectorAll(".mod-doc h2")];
+  const moduleName = sources[0].getAttribute("href").match(/^books\/(\w+)\.pdf/)?.[1];
+  if (sources.some(a => a.textContent.trim() === "Check the declaration index")) {
+    const figure = document.createElement("figure");
+    const diagram = document.createElement("img");
+    diagram.src = "books/" + moduleName + ".svg";
+    diagram.width = 472;
+    diagram.height = 210;
+    diagram.alt = {
+      TopologySeminar: "Two squares with the unit in opposite corners illustrate interchange.",
+      ComplexAnalysis: "Two antipodal inputs have the same square.",
+      MeasureIntegration: "Eight left rectangles lie beneath the graph of x squared.",
+      SmoothManifolds: "The parabola and its tangent at (1, 1) have the same slope there.",
+      StochasticProcesses: "A counting path has three arrivals in the interval (2, 6]."
+    }[moduleName];
+    figure.className = "course-plate";
+    figure.append(diagram);
+    (sources[0].closest("p") || sources[0]).after(figure);
+    const audit = document.createElement("a");
+    audit.href = "year4-axioms.json";
+    audit.textContent = "Axiom report (JSON)";
+    sources.at(-1).after(" · ", audit);
+  }
   // Generate links from the headings so the chapter URLs also work when shared.
   const numbered = headings.filter(h => /^\d+\. /.test(h.textContent.trim()));
   if (numbered.length) {

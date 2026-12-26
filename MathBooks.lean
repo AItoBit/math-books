@@ -20,6 +20,12 @@ import MathBooks.NumericalLinearAlgebra
 import MathBooks.LinearOptimization
 import MathBooks.Verification
 
+import MathBooks.TopologySeminar
+import MathBooks.ComplexAnalysis
+import MathBooks.MeasureIntegration
+import MathBooks.SmoothManifolds
+import MathBooks.StochasticProcesses
+
 /-!
 # Math Books
 
@@ -72,5 +78,16 @@ hypotheses and number systems the proof uses.
  * [Functional Analysis](MathBooks/FunctionalAnalysis/) — Approximation, Hilbert spaces and operators
  * [Nonlinear Dynamics and Chaos](MathBooks/NonlinearDynamics/) — Flows, bifurcations and discrete systems
  * [Sampling Techniques](MathBooks/SamplingTechniques/) — Finite populations, estimators and survey design
+
+## Year 4 · Semester 2 · Live Mathlib proofs
+
+Follow a reading route or open a chapter to work through its proofs. Each PDF includes
+a declaration index. The scope notes give the hypotheses and limits of each formalization.
+
+ * [Algebraic Topology · proof seminar](MathBooks/TopologySeminar/) — Deformations, chains and higher homotopy
+ * [Complex Analysis](MathBooks/ComplexAnalysis/) — Holomorphic functions, integration and continuation
+ * [Measure and Integration](MathBooks/MeasureIntegration/) — From tagged sums to probability
+ * [Smooth Manifolds](MathBooks/SmoothManifolds/) — Coordinates, flows and differential forms
+ * [Stochastic Processes](MathBooks/StochasticProcesses/) — Counting, Markov chains and martingales
 
 -/

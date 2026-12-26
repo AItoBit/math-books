@@ -1,0 +1,99 @@
+{
+  "TopologySeminar": {
+    "pages": 20,
+    "chapters": [
+      3,
+      6,
+      9,
+      13,
+      16
+    ],
+    "verification": 19,
+    "source": "ea8e90931b54c0a8ce64d0d63f6b3e1300f1411fe5952cbdac3cacef4645cac2",
+    "pdf": "dd4e01dcab8ea366d454254de1803d6a97c7101ebad0fe453390a7a87b1d4e2c"
+  },
+  "ComplexAnalysis": {
+    "pages": 27,
+    "chapters": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      22,
+      24
+    ],
+    "verification": 26,
+    "source": "fc0f96050e0a526112bf4192d92ca2c11343ad05416a82b51aa07a382a1b8c51",
+    "pdf": "87f1ba09ff49e0054300b55693b8ec00fb925b5a427beff92524f62a340d08b6"
+  },
+  "MeasureIntegration": {
+    "pages": 40,
+    "chapters": [
+      4,
+      7,
+      10,
+      13,
+      15,
+      18,
+      21,
+      23,
+      26,
+      29,
+      32,
+      35
+    ],
+    "verification": 38,
+    "source": "387dfe08f19c4ca6fc74e768f870e172066aa8fe42a748db4b4ed3ea97756529",
+    "pdf": "1ea87ca668da469e2c1dcd40014b83c973d4985fa16369512c582ad0819a556a"
+  },
+  "SmoothManifolds": {
+    "pages": 41,
+    "chapters": [
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24,
+      25,
+      27,
+      29,
+      31,
+      33,
+      35,
+      37
+    ],
+    "verification": 39,
+    "source": "142c818bba2af77488bae542d949a42a1761518c192eee2c00c1cd4914801db2",
+    "pdf": "71cabc448a1e38b6a3b5382cc08649fb20fb6c4ba73c910f29909036473a5aa8"
+  },
+  "StochasticProcesses": {
+    "pages": 39,
+    "chapters": [
+      3,
+      7,
+      11,
+      14,
+      17,
+      20,
+      23,
+      26,
+      30,
+      34
+    ],
+    "verification": 37,
+    "source": "061fa88725cdd6a8eb1b6c7e89cfdf420f07b27bb0c972630e8c5120b4ce2201",
+    "pdf": "79c83c686c466ed9b8f5b9c37d5264f85bf4a677d783fa76499e950698dc116c"
+  }
+}

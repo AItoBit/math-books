@@ -1,8 +1,8 @@
 # Math Books
 
-**[Read all twenty books in Verso](https://aitobit.github.io/math-books/)**
+**[Read all twenty-five books in Verso](https://aitobit.github.io/math-books/)**
 
-Select a **book title** to open its Verso page. Choose a semester for individual chapter links. Each book also has a PDF and Lean source. Year 4 includes a searchable study mode with hints, full solutions and downloadable proofs.
+Select a **book title** to open its Verso page. Choose a semester or browse the [complete chapter index](CHAPTERS.md). Each book also has a PDF and Lean source. Year 4 includes a searchable study mode with hints, full solutions and downloadable proofs.
 
 ## [Year 1](Year%201)
 
@@ -53,9 +53,19 @@ The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each les
 - **[Nonlinear Dynamics and Chaos](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/)** ([PDF](Year%204/Semester%202/NonlinearDynamics_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean)) ([Study mode](https://aitobit.github.io/math-books/study/NonlinearDynamics/)) ([Project](Year%204/Semester%202/NonlinearDynamics_Project.zip))
 - **[Sampling Techniques](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/)** ([PDF](Year%204/Semester%202/SamplingTechniques_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean)) ([Study mode](https://aitobit.github.io/math-books/study/SamplingTechniques/)) ([Project](Year%204/Semester%202/SamplingTechniques_Project.zip))
 
+### Semester 2 · Live Mathlib proofs
+
+- **[Algebraic Topology · proof seminar](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/)** ([PDF](Year%204/Semester%202/TopologySeminar.pdf)) ([Lean source](MathBooks/TopologySeminar.lean))
+- **[Complex Analysis](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/)** ([PDF](Year%204/Semester%202/ComplexAnalysis.pdf)) ([Lean source](MathBooks/ComplexAnalysis.lean))
+- **[Measure and Integration](https://aitobit.github.io/math-books/MathBooks/MeasureIntegration/)** ([PDF](Year%204/Semester%202/MeasureIntegration.pdf)) ([Lean source](MathBooks/MeasureIntegration.lean))
+- **[Smooth Manifolds](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/)** ([PDF](Year%204/Semester%202/SmoothManifolds.pdf)) ([Lean source](MathBooks/SmoothManifolds.lean))
+- **[Stochastic Processes](https://aitobit.github.io/math-books/MathBooks/StochasticProcesses/)** ([PDF](Year%204/Semester%202/StochasticProcesses.pdf)) ([Lean source](MathBooks/StochasticProcesses.lean))
+
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 20 books and practice volumes, with 285 chapters, lessons and parts across 2,348 PDF pages. The ten Year 1 companions formalize selected examples. The four Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 25 books and practice volumes, with 342 chapters, lessons and parts across 2,515 PDF pages. The ten Year 1 companions formalize selected examples. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+
+The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
 ## Build the web edition
 
@@ -68,7 +78,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory .lake/build/literate-htm
 
 Open [the local edition](http://127.0.0.1:8000/). The first build fetches the pinned Lean and Verso dependencies and a checksum-verified copy of Mozilla PDF.js. After that, the site can be served offline. For static hosting, copy the contents of `.lake/build/literate-html/` together.
 
-The root build checks the live standard-library proofs with Lean 4.36 and renders the Year 4 listings. Each Year 4 project includes its own executable Lean 4.28 source, Mathlib dependency and axiom audit. Run the verification commands in the extracted course directory to recheck those proofs. The [build script](tools/build.py) invokes `lake build :literateHtml`, adds the PDFs and reader assets, and checks the links. The structure follows [Terence Tao’s Analysis project](https://github.com/teorth/analysis) and uses [Verso literate programming](https://github.com/leanprover/verso/blob/v4.36.0/doc/UsersGuide/Literate.lean).
+The root build checks live proofs with Lean 4.36 and Mathlib and renders the independent listings. Each downloadable Year 4 archive includes its own executable Lean 4.28 source, Mathlib dependency and axiom audit. Run the verification commands in the extracted course directory to recheck those proofs. The [build script](tools/build.py) invokes `lake build :literateHtml`, adds the PDFs and reader assets, and checks the links. The structure follows [Terence Tao’s Analysis project](https://github.com/teorth/analysis) and uses [Verso literate programming](https://github.com/leanprover/verso/blob/v4.36.0/doc/UsersGuide/Literate.lean).
 
 ### Rebuild the Year 2 PDFs
 

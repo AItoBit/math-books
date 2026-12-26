@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>One counting path. A filled dot includes the arrival at its time. From time 2 to time 6, the increment counts arrivals strictly after 2 and up to and including 6.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<rect x="138" y="21" width="184" height="159" fill="#DDEDEB"/>
+<path d="M46.00 180.00L46.00 20.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M46.00 180.00L450.00 180.00" stroke="#162F43" stroke-width="1.2"/>
+<text x="46" y="197" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<text x="92" y="197" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<text x="138" y="197" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">2</text>
+<text x="184" y="197" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">3</text>
+<text x="230" y="197" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">4</text>
+<text x="276" y="197" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">5</text>
+<text x="322" y="197" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">6</text>
+<text x="368" y="197" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">7</text>
+<text x="414" y="197" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">8</text>
+<text x="31" y="184" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<path d="M46.00 180.00L92.00 180.00" stroke="#006D68" stroke-width="2.4"/>
+<circle cx="46" cy="180" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="92" cy="180" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<text x="31" y="156" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<path d="M92.00 152.00L138.00 152.00" stroke="#006D68" stroke-width="2.4"/>
+<circle cx="92" cy="152" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="138" cy="152" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<text x="31" y="128" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">2</text>
+<path d="M138.00 124.00L230.00 124.00" stroke="#006D68" stroke-width="2.4"/>
+<circle cx="138" cy="124" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="230" cy="124" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<text x="31" y="100" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">3</text>
+<path d="M230.00 96.00L276.00 96.00" stroke="#006D68" stroke-width="2.4"/>
+<circle cx="230" cy="96" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="276" cy="96" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<text x="31" y="72" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">4</text>
+<path d="M276.00 68.00L322.00 68.00" stroke="#006D68" stroke-width="2.4"/>
+<circle cx="276" cy="68" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="322" cy="68" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<text x="31" y="44" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">5</text>
+<path d="M322.00 40.00L441.60 40.00" stroke="#006D68" stroke-width="2.4"/>
+<circle cx="322" cy="40" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="227" y="42" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">N(6) − N(2) = 3</text>
+</svg>

@@ -13,6 +13,8 @@ import subprocess
 import tarfile
 from urllib.request import urlopen
 from urllib.parse import urlsplit
+import year4
+import catalog
 
 import year2
 
@@ -85,7 +87,7 @@ def stage_sources():
     books = OUT / "books"
     books.mkdir(parents=True, exist_ok=True)
     for module, (filename, _, _) in BOOKS.items():
-        year = 2 if module in year2.SEMESTERS else (4 if module in STUDY else 1)
+        year = 2 if module in year2.SEMESTERS else (4 if module in STUDY or module in year4.COURSES else 1)
         source, = ROOT.glob(f"Year {year}/Semester */{filename}")
         shutil.copyfile(source, books / f"{module}.pdf")
         if module in STUDY:
@@ -107,6 +109,9 @@ def stage_sources():
             ))
             (target / "index.html").write_text(html, encoding="utf-8")
             (target / f"{module}.lean").write_bytes(lean)
+        if module in year4.COURSES:
+            shutil.copyfile(year4.SEMESTER / "figures" / f"{module}.svg", books / f"{module}.svg")
+    shutil.copyfile(ROOT / ".lake/build/year4-axioms.json", OUT / "year4-axioms.json")
     # Refresh the theme even on versions of Lake that cache extra static files.
     for name in ("books.css", "reader.js"):
         shutil.copyfile(ROOT / "web" / name, OUT / name)
@@ -168,8 +173,13 @@ def verify():
 
 
 if __name__ == "__main__":
+    if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
+        raise ValueError("Refresh the chapter index with python tools/catalog.py")
+    BOOKS.update(year4.books())
+    subprocess.run(["lake", "exe", "cache", "get", *year4.dependencies()], cwd=ROOT, check=True)
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
     year2.check()
+    year4.audit()
     if os.name == "nt":
         # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro
         # needs LEAN_EXPORTING for its two functions to appear in the DLL.

@@ -1,0 +1,323 @@
+"""Typeset the same prose and complete proof blocks used by the Verso reader.
+
+Requires ReportLab 4.4.9 and a directory with JuliaMono-Regular, SourceSerif4-Regular,
+SourceSans3-Regular and SourceSans3-Semibold (TrueType, SIL Open Font License).
+"""
+
+import argparse
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+import textwrap
+
+from reportlab.lib.colors import HexColor
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen.canvas import Canvas
+
+from figures import CAPTIONS, INK, LIGHT, PAPER, RUST, TEAL, Plate
+from year4 import COURSES, DECL, HEADER, SEMESTER, digest, source
+
+W, H, L, R = 580, 820, 54, 526
+MUTED = "#456170"
+BOOK_LINK = re.compile(r"^\[(?:Read|Open|Check) [^\]]*\]\(books/[^)]+\)\n\n", re.M)
+KEYS = ("Lemma", "Theorem", "Proof", "Example", "Exercise", "Solution", "Hint",
+        "Workshop", "Definition", "Problem", "Construction", "Counterexample",
+        "Reading routes", "Conventions", "Scope")
+TITLES = {
+    "TopologySeminar": "Which information survives a deformation?",
+    "SmoothManifolds": "How does velocity change with coordinates?",
+    "ComplexAnalysis": "What does one complex derivative determine?",
+    "MeasureIntegration": "When does the integral commute with a limit?",
+    "StochasticProcesses": "What can the past tell us about the next jump?",
+}
+
+
+def fonts(directory):
+    for tag, name in {"Mono": "JuliaMono-Regular", "Body": "SourceSerif4-Regular",
+                      "Sans": "SourceSans3-Regular", "SansB": "SourceSans3-Semibold"}.items():
+        pdfmetrics.registerFont(TTFont(tag, str(directory / (name + ".ttf"))))
+
+
+def runs(s, font, size):
+    last, buf = None, ""
+    face = pdfmetrics.getFont(font).face
+    for ch in s:
+        tag = font if ord(ch) in face.charWidths else "Mono"
+        if ord(ch) not in pdfmetrics.getFont(tag).face.charWidths:
+            raise ValueError(f"No glyph for {ch!r} in {s}")
+        if last and last != tag:
+            yield last, buf, size
+            buf = ""
+        last, buf = tag, buf + ch
+    if buf:
+        yield last, buf, size
+
+
+def width(s, font="Body", size=11.6):
+    return sum(pdfmetrics.stringWidth(b, f, z) for f, b, z in runs(s, font, size))
+
+
+def flow(s, w, font="Body", size=11.6):
+    lines, line = [], ""
+    for word in s.split():
+        trial = (line + " " + word).lstrip()
+        if line and width(trial, font, size) > w:
+            lines.append(line)
+            line = word
+        else:
+            line = trial
+    return lines + [line] if line else lines
+
+
+def parse(text):
+    """Keep declarations together, even across blank lines in tactic proofs."""
+    for part in re.split(r"(/-!.*?-/)", text, flags=re.S):
+        if part.startswith("/-!"):
+            for para in re.split(r"\n\s*\n", part[3:-2].strip()):
+                if para.startswith("# "):
+                    continue
+                m = HEADER.match(para)
+                if m:
+                    yield "chapter", (int(m[1]), m[2])
+                    para = para[m.end():].strip()
+                if not para:
+                    continue
+                para = " ".join(para.split()).replace(r"\_", "_").replace("1\\.", "1.")
+                yield "text", para
+        else:
+            code = re.sub(r"/--.*?-/", "", part, flags=re.S)
+            code = re.sub(r"^(?:--.*|module|(?:public )?import .*|@\[expose\] public section|namespace .*|end MathBooks\..*|set_option doc\.verso .*)$", "", code, flags=re.M)
+            for block in re.split(r"\n(?=(?:noncomputable |protected |private )*(?:def|theorem|lemma|abbrev|structure|instance|section|end|open|variable|universe)\b)", code):
+                if block.strip():
+                    yield "code", block.strip()
+
+
+class Edition:
+    def __init__(self, module, text, dest, first=None):
+        self.module = module
+        self.title = COURSES[module][0]
+        self.items = list(parse(text))
+        self.c = Canvas(dest, pagesize=(W, H), pageCompression=1, invariant=True)
+        self.c.setTitle(self.title + " · Mathematics in Lean 4")
+        self.c.setAuthor("AItoBit")
+        self.p = 0
+        self.ref = first or {}
+        self.chapters = []
+        self.index = []
+        self.heading = ""
+        self.scopes = {}
+        for k, v in self.items:
+            if k == "chapter":
+                n = v[0]
+            if k == "text" and v.startswith("Scope"):
+                self.scopes[n] = re.sub(r"^Scope[. ]*", "", v)
+        self.n = 0
+
+    def put(self, x, y, s, font="Body", size=11.6, color=INK, right=False):
+        if right:
+            x -= width(s, font, size)
+        self.c.setFillColor(HexColor(color))
+        for f, b, z in runs(s, font, size):
+            self.c.setFont(f, z)
+            self.c.drawString(x, y, b)
+            x += pdfmetrics.stringWidth(b, f, z)
+        if x > R + 1 or y < 15:
+            raise ValueError((self.module, self.p, s, x, y))
+
+    def bar(self, y):
+        self.c.setStrokeColor(HexColor(LIGHT))
+        self.c.setLineWidth(.6)
+        self.c.line(L, y, R, y)
+
+    def anchor(self, key, title):
+        self.c.bookmarkPage(key)
+        self.c.addOutlineEntry(title, key, level=0)
+
+    def page(self, heading="", n=0):
+        if self.p:
+            self.c.showPage()
+        self.p += 1
+        self.n, self.heading = n, heading
+        self.y, self.floor = 731, 78
+        if self.p == 1:
+            return
+        self.put(L, 778, self.title.upper(), "SansB", 10, TEAL)
+        self.put(R, 778, heading, "Sans", 10, MUTED, True)
+        self.bar(765)
+        self.bar(56)
+        self.put(L, 33, "Contents", "SansB", 10, TEAL)
+        self.c.linkRect("", "contents", (L, 24, 110, 50), relative=0, thickness=0)
+        self.put(L + 70, 33, "Lean index", "SansB", 10, TEAL)
+        self.c.linkRect("", "verify", (L + 65, 24, 195, 50), relative=0, thickness=0)
+        self.put(R, 33, f"{self.p:02}", "SansB", 12, INK, True)
+        if n:
+            lines = flow("Scope  /  " + self.scopes[n], R - L, "Sans", 9.5)
+            for i, line in enumerate(reversed(lines)):
+                self.put(L, 71 + 12 * i, line, "Sans", 9.5, MUTED)
+            self.floor = 83 + len(lines) * 12
+
+    def need(self, h):
+        if self.y - h < self.floor:
+            self.page(self.heading, self.n)
+
+    def title_line(self, s):
+        for line in flow(s, R - L, "Body", 24):
+            self.put(L, self.y, line, "Body", 24)
+            self.y -= 30
+        self.y -= 6
+
+    def cover(self):
+        self.page()
+        self.anchor("front", self.title)
+        self.put(L, 750, "MATHEMATICS     /     YEAR 4                                     SEMESTER 2", "SansB", 12, TEAL)
+        self.bar(732)
+        sz = min(43, 42 * (R - L) / width(self.title, "Body", 42))
+        self.put(L, 636, self.title, "Body", sz)
+        self.put(L, 591, TITLES[self.module], "Sans", 18, MUTED)
+        self.c.saveState()
+        self.c.translate(L, 305)
+        Plate(self.c, self.module).draw(SEMESTER / "figures" / (self.module + ".svg"))
+        self.c.restoreState()
+        for i, line in enumerate(flow(CAPTIONS[self.module], R - L, "Sans", 12)):
+            self.put(L, 280 - 16 * i, line, "Sans", 12, MUTED)
+        self.bar(120)
+        self.put(L, 86, "Lean 4   /   Verso", "SansB", 14, TEAL)
+        self.put(R, 86, "Study guide, proofs and solved problems", "Sans", 13, INK, True)
+
+    def contents(self):
+        self.page("Reading routes")
+        self.anchor("contents", "Contents")
+        self.title_line("Contents")
+        for kind, data in self.items:
+            if kind != "chapter":
+                continue
+            n, title = data
+            self.put(L, self.y, f"{n:02}", "SansB", 11.5, RUST)
+            self.put(L + 37, self.y, title, "Sans", 12)
+            self.put(R, self.y, str(self.ref.get(n, "")), "SansB", 11.5, TEAL, True)
+            self.c.linkRect("", f"ch{n}", (L, self.y - 6, R, self.y + 13), thickness=0)
+            self.y -= 22
+        self.put(L + 37, self.y, "Verification and declaration index", "SansB", 12, TEAL)
+        self.put(R, self.y, str(self.ref.get("verify", "")), "SansB", 11.5, TEAL, True)
+        self.c.linkRect("", "verify", (L, self.y - 6, R, self.y + 13), thickness=0)
+        self.y -= 23
+        self.bar(self.y)
+        self.y -= 29
+        if self.y < 330:
+            self.page("Reading routes")
+        self.title_line("How to read this book")
+
+    def prose(self, v):
+        if v.startswith("Scope"):
+            return
+        v = v.replace(chr(96), "")
+        label = next((k for k in KEYS if v.startswith(k + ". ")), "")
+        lines = flow(v, R - L)
+        self.need(17 * len(lines) + (35 if label in ("Lemma", "Theorem", "Exercise", "Hint") else 0))
+        color = RUST if label in ("Exercise", "Workshop", "Problem") else TEAL
+        for i, line in enumerate(lines):
+            x = L
+            if label and not i:
+                self.put(x, self.y, label + ".", "SansB", 12.2, color)
+                x += width(label + ". ", "SansB", 12.2)
+                line = line[len(label) + 2:]
+            self.put(x, self.y, line)
+            self.y -= 16.2
+        self.y -= 8
+
+    def code(self, v):
+        lines = []
+        for line in v.splitlines():
+            if len(line) > 90:
+                indent = min(20, len(line) - len(line.lstrip()) + 4)
+                lines.extend(textwrap.wrap(line, width=90, subsequent_indent=" " * indent, break_on_hyphens=False))
+            else:
+                lines.append(line)
+        if not lines:
+            return
+        self.need(min(len(lines), 43) * 11.5 + 21)
+        for k, name in DECL.findall(v):
+            self.index.append((self.n, k, name, self.p))
+        while lines:
+            avail = int((self.y - self.floor - 14) / 11.5)
+            if avail < 1:
+                self.page(self.heading, self.n)
+                continue
+            batch, lines = lines[:avail], lines[avail:]
+            h = len(batch) * 11.5 + 11
+            self.c.setFillColor(HexColor(PAPER))
+            self.c.rect(L, self.y - h + 8, R - L, h, fill=1, stroke=0)
+            self.y -= 5
+            for line in batch:
+                self.put(L + 10, self.y, line, "Mono", 8.3, TEAL if DECL.match(line) else INK)
+                self.y -= 11.5
+            self.y -= 12
+
+    def verification(self):
+        self.page("Verification")
+        self.verify = self.p
+        self.anchor("verify", "Verification and declaration index")
+        self.title_line("Verification")
+        proofs = sum(k in ("theorem", "lemma") for _, k, _, _ in self.index)
+        self.prose(f"The index covers {proofs} named proofs and {len(self.index)-proofs} supporting declarations in MathBooks.{self.module}. Each entry points to the first line of its Lean block. Definitions specify objects and constructions. Only entries marked theorem or lemma count as proofs.")
+        self.prose("From the repository root, run the following commands with the pinned Lean toolchain. The audit asks Lean for the type and transitive axiom dependencies of each declaration across all five courses.")
+        self.code("lake build MathBooks." + self.module + "\npython tools/year4.py")
+        self.prose("The audit accepts propext, Classical.choice and Quot.sound. It checks the formal statements. Diagrams, motivation and the correspondence between a statement and its explanation require mathematical reading. Consult the scope note at the foot of each chapter page.")
+        for n, k, name, p in self.index:
+            self.need(17)
+            self.put(L, self.y, f"{n:02}", "SansB", 10, TEAL)
+            self.put(L + 27, self.y, k, "Sans", 10, MUTED)
+            self.put(L + 83, self.y, name, "Mono", 8.8)
+            self.put(R, self.y, str(p), "SansB", 10, TEAL, True)
+            self.c.linkRect("", f"p{p}", (L, self.y - 4, R, self.y + 10), thickness=0)
+            self.y -= 16
+
+    def render(self):
+        self.cover()
+        self.contents()
+        for kind, v in self.items:
+            if kind == "chapter":
+                n, title = v
+                self.page(f"Chapter {n:02}", n)
+                self.chapters.append(self.p)
+                self.anchor(f"ch{n}", f"{n}. {title}")
+                self.title_line(title)
+            elif kind == "text":
+                self.prose(v)
+            else:
+                self.code(v)
+            self.c.bookmarkPage(f"p{self.p}")
+        self.verification()
+        self.c.save()
+        return dict(enumerate(self.chapters, 1)) | {"verify": self.verify}
+
+
+def publish(module):
+    path = source(module)
+    text = BOOK_LINK.sub("", path.read_text(encoding="utf-8"))
+    pdf = SEMESTER / (module + ".pdf")
+    ref = Edition(module, text, BytesIO()).render()
+    vol = Edition(module, text, str(pdf), ref)
+    assert vol.render() == ref
+    url = f"books/{module}.pdf#page="
+    text = re.sub(r"^(# [^\n]+\n\n)", rf"\g<1>[Open the book]({url}1)\n\n", text, count=1, flags=re.M)
+    text = HEADER.sub(lambda m: m[0] + f"\n\n[Read chapter {m[1]}]({url}{ref[int(m[1])]})", text)
+    end = f"end MathBooks.{module}"
+    link = f"/-!\n[Check the declaration index]({url}{vol.verify})\n\n-/\n\n"
+    text = text.replace("/-!\n\n-/\n\n", "").replace("/-!\n-/\n\n", "")
+    text = text.replace(end, link + end)
+    path.write_text(text, encoding="utf-8", newline="\n")
+    return {"pages": vol.p, "chapters": vol.chapters, "verification": vol.verify,
+            "source": digest(path), "pdf": digest(pdf)}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("font_directory", type=Path)
+    args = parser.parse_args()
+    fonts(args.font_directory)
+    (SEMESTER / "figures").mkdir(exist_ok=True)
+    records = {m: publish(m) for m in COURSES}
+    (SEMESTER / "edition.json").write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")

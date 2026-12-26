@@ -8,3 +8,11 @@
 - **[Functional Analysis](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/)** ([PDF](Semester%202/FunctionalAnalysis_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean)) ([Study mode](https://aitobit.github.io/math-books/study/FunctionalAnalysis/)) ([Project](Semester%202/FunctionalAnalysis_Project.zip))
 - **[Nonlinear Dynamics and Chaos](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/)** ([PDF](Semester%202/NonlinearDynamics_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean)) ([Study mode](https://aitobit.github.io/math-books/study/NonlinearDynamics/)) ([Project](Semester%202/NonlinearDynamics_Project.zip))
 - **[Sampling Techniques](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/)** ([PDF](Semester%202/SamplingTechniques_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean)) ([Study mode](https://aitobit.github.io/math-books/study/SamplingTechniques/)) ([Project](Semester%202/SamplingTechniques_Project.zip))
+
+## Semester 2 · Live Mathlib proofs
+
+- **[Algebraic Topology · proof seminar](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/)** ([PDF](Semester%202/TopologySeminar.pdf)) ([Lean source](../MathBooks/TopologySeminar.lean))
+- **[Complex Analysis](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/)** ([PDF](Semester%202/ComplexAnalysis.pdf)) ([Lean source](../MathBooks/ComplexAnalysis.lean))
+- **[Measure and Integration](https://aitobit.github.io/math-books/MathBooks/MeasureIntegration/)** ([PDF](Semester%202/MeasureIntegration.pdf)) ([Lean source](../MathBooks/MeasureIntegration.lean))
+- **[Smooth Manifolds](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/)** ([PDF](Semester%202/SmoothManifolds.pdf)) ([Lean source](../MathBooks/SmoothManifolds.lean))
+- **[Stochastic Processes](https://aitobit.github.io/math-books/MathBooks/StochasticProcesses/)** ([PDF](Semester%202/StochasticProcesses.pdf)) ([Lean source](../MathBooks/StochasticProcesses.lean))

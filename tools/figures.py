@@ -33,7 +33,7 @@ def drawing(module):
         line([(25, 117), (425, 117)], GRID)
         for i in range(10):
             x, y = 33 + 38*i, 117 - 92*(0.72**i)
-            line([(x, 117), (x, y), (x+24, y), (x+24, 117)], SEA, 1, "#bde3da" if i >= 3 else "#fff")
+            line([(x, 117), (x, y), (x+24, y), (x+24, 117)], SEA, 1, "#bde3da" if i >= 3 else "#ffffff")
             label(x+8, 131, str(i+1))
         label(32, 16, "Failure probability")
         label(231, 43, "Tail from trial 4", SEA)
@@ -61,7 +61,7 @@ def drawing(module):
         line([(66,22),(366,114)], SEA, 2.5)
         line([(366,114),(408,127)], RUST, 2.5)
         for x,y in [(66,22),(366,114)]:
-            dot(x,y,SEA,3.8,"#fff")
+            dot(x,y,SEA,3.8,"#ffffff")
         label(45,26,"1")
         label(41,118,"−1")
         label(56,138,"0")
@@ -132,4 +132,3 @@ def svg(module):
             x,y,c,r,fill = args
             out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{c}" stroke-width="1.5"/>')
     return "\n".join(out+["</svg>"])
-

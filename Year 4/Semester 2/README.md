@@ -1,6 +1,6 @@
 # Year 4 · Semester 2
 
-[Year 4](../README.md) · [Verso library](https://aitobit.github.io/math-books/)
+[Year 4](../README.md) · [Earlier courses](Prerequisites.md) · [Verso library](https://aitobit.github.io/math-books/)
 
 Each English textbook pairs the mathematical argument with an executable Lean 4 proof. Start at the study routes on page 5 or choose a chapter from the linked contents. Page 6 explains what the verification covers.
 
@@ -115,3 +115,20 @@ The register in `verification/register.csv` connects PDF pages to Lean names, so
 - [10. Two-stage sampling](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=10) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=85) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1668)
 - [11. Nonresponse and bias](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=11) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=94) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1874)
 - [12. Calibration and unequal inclusion](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=12) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=102) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L2034)
+
+## Third-year study collection
+
+[Download the third-year Lean project and offline reader](Year3_Study_Project.zip) · [Reading routes and proof index](../../Year%203/README.md)
+
+Open **Year3_Study.html** after extracting the archive. This companion collection uses Lean 4.36.0 and includes eight volumes across both third-year semesters. The four fourth-year projects above keep their own toolchains.
+
+| Volume | Chapters | Results | PDF | Lean | Practice |
+| --- | ---: | ---: | --- | --- | --- |
+| [Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/) | 7 | 53 | [32 pages](../../Year%203/Semester%201/Probability.pdf) | [Source](../../MathBooks/Probability.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0) |
+| [General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/) | 8 | 50 | [30 pages](../../Year%203/Semester%201/Topology.pdf) | [Source](../../MathBooks/Topology.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0) |
+| [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/MathBooks/Loops/) | 6 | 33 | [23 pages](../../Year%203/Semester%201/Loops.pdf) | [Source](../../MathBooks/Loops.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Loops/0) |
+| [Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/) | 11 | 45 | [30 pages](../../Year%203/Semester%201/Equations.pdf) | [Source](../../MathBooks/Equations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0) |
+| [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 5 | 26 | [19 pages](../../Year%203/Semester%202/Curves.pdf) | [Source](../../MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
+| [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 8 | 40 | [25 pages](../../Year%203/Semester%202/Fourier.pdf) | [Source](../../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
+| [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 6 | 39 | [27 pages](../../Year%203/Semester%202/Numerical.pdf) | [Source](../../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
+| [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 10 | 33 | [24 pages](../../Year%203/Semester%202/Operations.pdf) | [Source](../../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |

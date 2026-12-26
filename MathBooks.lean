@@ -1,11 +1,3 @@
-import MathBooks.Probability
-import MathBooks.Topology
-import MathBooks.Loops
-import MathBooks.Equations
-import MathBooks.Curves
-import MathBooks.Fourier
-import MathBooks.Numerical
-import MathBooks.Operations
 import MathBooks.AlgebraicTopology
 import MathBooks.FunctionalAnalysis
 import MathBooks.NonlinearDynamics
@@ -20,7 +12,22 @@ import MathBooks.CalculusPractice
 import MathBooks.Geometry
 import MathBooks.Operators
 import MathBooks.Physics
+import MathBooks.Manifolds
+import MathBooks.AbstractAlgebra
+import MathBooks.FiniteProbability
+import MathBooks.ComplexPlane
+import MathBooks.NumericalLinearAlgebra
+import MathBooks.LinearOptimization
+import MathBooks.Verification
 
+import MathBooks.Probability
+import MathBooks.Topology
+import MathBooks.Loops
+import MathBooks.Equations
+import MathBooks.Curves
+import MathBooks.Fourier
+import MathBooks.Numerical
+import MathBooks.Operations
 /-!
 # Math Books
 
@@ -31,8 +38,8 @@ The Year 1 companions formalize selected arguments. The Year 4 books include
 the complete English arguments and Lean listings for every numbered result.
 Choose Study mode to open the exercises, hints, solutions and downloadable source.
 
-The third-year courses pair each theorem with an English argument and a named
-Lean proof. Start at the reading routes or try a workshop before reading its solution.
+The third-year courses pair each result with an English argument and a named Lean
+proof. Try a workshop and check its assumptions in the [proof index](verification/).
 
 ## Year 1 · Semester 1
 
@@ -49,6 +56,26 @@ Lean proof. Start at the reading routes or try a workshop before reading its sol
  * [Geometry](MathBooks/Geometry/) — Constructions, incidence and symmetry
  * [Vector Spaces and Tensors](MathBooks/Operators/) — From linear maps to multilinear algebra
  * [Physics](MathBooks/Physics/) — From measurement to matter
+
+## Year 2 · Semester 1
+
+ * [Analysis on Manifolds](MathBooks/Manifolds/) — Charts, derivatives, oriented area and integration
+ * [Abstract Algebra](MathBooks/AbstractAlgebra/) — Groups, quotients, polynomial arithmetic and symmetry
+ * [Probability](MathBooks/FiniteProbability/) — Finite laws, expectation, concentration and Markov chains
+
+## Year 2 · Semester 2
+
+ * [Complex Analysis](MathBooks/ComplexPlane/) — Complex slopes, residues, Fourier samples and transformations
+ * [Numerical Linear Algebra](MathBooks/NumericalLinearAlgebra/) — Orthogonal methods, error bounds and iteration
+ * [Linear Optimization](MathBooks/LinearOptimization/) — Feasible sets, duality, sensitivity and optimality certificates
+
+## Verification
+
+The six second-year courses contain 274 named proofs in 89 lessons. Each exercise
+has a hint, a written solution and a Lean proof. Read the scope note to see which
+hypotheses and number systems the proof uses.
+
+ * [Verification and proof index](MathBooks/Verification/)
 
 ## Year 3 · Semester 1
 

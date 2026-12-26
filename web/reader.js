@@ -21,18 +21,45 @@
     if (!link.closest("li")) link.classList.add("open-pages");
   }
   const chapter = Number(new URLSearchParams(location.search).get("chapter"));
-  for (const p of body.querySelectorAll(".mod-doc p")) {
-    const text = p.textContent.trim();
-    const kind = ["Hint", "Solution"].find(s => text.startsWith(s + ". "));
-    if (!kind || !body.querySelector(".study-nav")) continue;
-    const details = document.createElement("details");
-    const summary = document.createElement("summary");
-    summary.textContent = kind === "Hint" ? "Show a hint" : "Read the solution";
-    details.className = "readings";
-    p.replaceWith(details);
-    details.append(summary, p);
-  }
   const headings = [...body.querySelectorAll(".mod-doc h2")];
+  // Generate links from the headings so the chapter URLs also work when shared.
+  const numbered = headings.filter(h => /^\d+\. /.test(h.textContent.trim()));
+  if (numbered.length) {
+    const index = document.createElement("details");
+    index.className = "readings lesson-index";
+    const summary = document.createElement("summary");
+    summary.textContent = "Contents · " + numbered.length + " chapters";
+    const list = document.createElement("ul");
+    for (const h of numbered) {
+      const row = document.createElement("li");
+      const a = document.createElement("a");
+      const url = new URL(location.pathname, location.origin);
+      url.searchParams.set("chapter", parseInt(h.textContent, 10));
+      a.href = url.href;
+      a.textContent = h.textContent;
+      row.append(a);
+      list.append(row);
+    }
+    index.append(summary, list);
+    body.querySelector("h1")?.after(index);
+  }
+
+  for (const p of body.querySelectorAll(".mod-doc p")) {
+    const match = /^(Exercise|Workshop|Example|Lemma|Theorem|Scope|Hint|Proof|Solution)\. /.exec(p.textContent);
+    if (!match) continue;
+    p.dataset.role = match[1];
+    if (match[1] !== "Hint") continue;
+    // Leave solutions and proof states searchable. A hint is optional on a first attempt.
+    const tip = document.createElement("details");
+    const prompt = document.createElement("summary");
+    prompt.textContent = "Show hint";
+    tip.className = "hint";
+    p.replaceWith(tip);
+    tip.append(prompt, p);
+    tip.addEventListener("toggle", () => {
+      prompt.textContent = tip.open ? "Hide hint" : "Show hint";
+    });
+  }
   const target = headings.find(h => h.textContent.trim().startsWith(chapter + ". "));
   if (target && !location.hash) requestAnimationFrame(() => target.scrollIntoView());
 

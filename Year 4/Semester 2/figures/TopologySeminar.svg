@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Joining rows or columns first gives the same square. Move the two nonconstant cubes from the diagonal to the opposite corners to see the commutativity argument.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<rect x="47" y="26" width="69" height="69" fill="#006D68"/>
+<text x="81" y="68" font-family="sans-serif" font-size="22" fill="#FFFFFF" font-weight="600" text-anchor="middle">a</text>
+<rect x="119" y="26" width="69" height="69" fill="#DDE9E9"/>
+<text x="153" y="68" font-family="sans-serif" font-size="22" fill="#162F43" font-weight="600" text-anchor="middle">e</text>
+<rect x="47" y="98" width="69" height="69" fill="#DDE9E9"/>
+<text x="81" y="140" font-family="sans-serif" font-size="22" fill="#162F43" font-weight="600" text-anchor="middle">e</text>
+<rect x="119" y="98" width="69" height="69" fill="#B6432C"/>
+<text x="153" y="140" font-family="sans-serif" font-size="22" fill="#FFFFFF" font-weight="600" text-anchor="middle">b</text>
+<text x="118" y="192" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">Same product</text>
+<rect x="281" y="26" width="69" height="69" fill="#DDE9E9"/>
+<text x="315" y="68" font-family="sans-serif" font-size="22" fill="#162F43" font-weight="600" text-anchor="middle">e</text>
+<rect x="353" y="26" width="69" height="69" fill="#006D68"/>
+<text x="387" y="68" font-family="sans-serif" font-size="22" fill="#FFFFFF" font-weight="600" text-anchor="middle">a</text>
+<rect x="281" y="98" width="69" height="69" fill="#B6432C"/>
+<text x="315" y="140" font-family="sans-serif" font-size="22" fill="#FFFFFF" font-weight="600" text-anchor="middle">b</text>
+<rect x="353" y="98" width="69" height="69" fill="#DDE9E9"/>
+<text x="387" y="140" font-family="sans-serif" font-size="22" fill="#162F43" font-weight="600" text-anchor="middle">e</text>
+<text x="352" y="192" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">Reverse order</text>
+<path d="M212.00 95.00L255.00 95.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M246.00 101.00L255.00 95.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M246.00 89.00L255.00 95.00" stroke="#162F43" stroke-width="1.2"/>
+</svg>

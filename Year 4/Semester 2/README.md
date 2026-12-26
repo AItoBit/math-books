@@ -1,5 +1,7 @@
 # Year 4 · Semester 2
 
+[Live Mathlib courses](#live-mathlib-courses) · [Complete chapter index](../../CHAPTERS.md)
+
 [Year 4](../README.md) · [Earlier courses](Prerequisites.md) · [Verso library](https://aitobit.github.io/math-books/)
 
 Each English textbook pairs the mathematical argument with an executable Lean 4 proof. Start at the study routes on page 5 or choose a chapter from the linked contents. Page 6 explains what the verification covers.
@@ -116,19 +118,38 @@ The register in `verification/register.csv` connects PDF pages to Lean names, so
 - [11. Nonresponse and bias](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=11) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=94) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1874)
 - [12. Calibration and unequal inclusion](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=12) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=102) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L2034)
 
-## Third-year study collection
+## Live Mathlib courses
 
-[Download the third-year Lean project and offline reader](Year3_Study_Project.zip) · [Reading routes and proof index](../../Year%203/README.md)
+- **[Algebraic Topology · proof seminar](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/)** ([PDF](TopologySeminar.pdf)) ([Lean source](../../MathBooks/TopologySeminar.lean))
+- **[Complex Analysis](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/)** ([PDF](ComplexAnalysis.pdf)) ([Lean source](../../MathBooks/ComplexAnalysis.lean))
+- **[Measure and Integration](https://aitobit.github.io/math-books/MathBooks/MeasureIntegration/)** ([PDF](MeasureIntegration.pdf)) ([Lean source](../../MathBooks/MeasureIntegration.lean))
+- **[Smooth Manifolds](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/)** ([PDF](SmoothManifolds.pdf)) ([Lean source](../../MathBooks/SmoothManifolds.lean))
+- **[Stochastic Processes](https://aitobit.github.io/math-books/MathBooks/StochasticProcesses/)** ([PDF](StochasticProcesses.pdf)) ([Lean source](../../MathBooks/StochasticProcesses.lean))
 
-Open **Year3_Study.html** after extracting the archive. This companion collection uses Lean 4.36.0 and includes eight volumes across both third-year semesters. The four fourth-year projects above keep their own toolchains.
+## Study routes for the five Lean 4.36 courses
 
-| Volume | Chapters | Results | PDF | Lean | Practice |
-| --- | ---: | ---: | --- | --- | --- |
-| [Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/) | 7 | 53 | [32 pages](../../Year%203/Semester%201/Probability.pdf) | [Source](../../MathBooks/Probability.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0) |
-| [General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/) | 8 | 50 | [30 pages](../../Year%203/Semester%201/Topology.pdf) | [Source](../../MathBooks/Topology.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0) |
-| [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/MathBooks/Loops/) | 6 | 33 | [23 pages](../../Year%203/Semester%201/Loops.pdf) | [Source](../../MathBooks/Loops.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Loops/0) |
-| [Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/) | 11 | 45 | [30 pages](../../Year%203/Semester%201/Equations.pdf) | [Source](../../MathBooks/Equations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0) |
-| [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 5 | 26 | [19 pages](../../Year%203/Semester%202/Curves.pdf) | [Source](../../MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
-| [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 8 | 40 | [25 pages](../../Year%203/Semester%202/Fourier.pdf) | [Source](../../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
-| [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 6 | 39 | [27 pages](../../Year%203/Semester%202/Numerical.pdf) | [Source](../../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
-| [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 10 | 33 | [24 pages](../../Year%203/Semester%202/Operations.pdf) | [Source](../../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
+- **From mass to random paths.** Read Measure and Integration 2–5 and 12, then Stochastic Processes 1–4 and 6. Distinguish the distribution of a random variable from the probability measure on sample paths.
+- **From coordinates to invariants.** Start with Smooth Manifolds 1–3. Study maps and retracts in Algebraic Topology 1–2, then compare the cochain arguments in chapter 4 with Smooth Manifolds 14–18.
+- **From local to global.** Read Complex Analysis 1–4, then 5 and 8. Track where each argument uses an open set, a connected domain, control on a boundary or a convergence hypothesis.
+
+## What the shared project checks
+
+Each chapter identifies the precise result, model or reduction being proved. These courses cover selected results across 57 chapters. The scope notes distinguish special cases, hypotheses imported from Mathlib and arguments that require additional theory. Diagrams and informal explanations support the proofs.
+
+From the repository root, run `python tools/build.py` to build the reader. Run `python tools/year4.py` for the fourth-year proof audit alone. The audit imports the compiled modules, checks declaration names and inspects the transitive axiom dependencies of each theorem, lemma and construction. Its machine-readable output is `.lake/build/year4-axioms.json`.
+
+## Maintaining both editions
+
+Edit the Lean modules first. To regenerate the print files, use Python 3.10 or later, ReportLab 4.4.9 and a directory containing [Source Serif 4 Regular](https://github.com/adobe-fonts/source-serif/tree/release/TTF), [Source Sans 3 Regular and Semibold](https://github.com/adobe-fonts/source-sans/tree/release/TTF) and [JuliaMono Regular](https://github.com/cormullion/juliamono) in TrueType format. The fonts use the SIL Open Font License.
+
+```sh
+python tools/print_year4.py /path/to/fonts
+python tools/catalog.py
+python tools/build.py
+```
+
+The print tool rewrites the PDF links in each Lean file and records page destinations and file digests in [edition.json](edition.json). The build fails if the recorded files change. The chapter catalog comes from the numbered headings in all the books.
+
+## Code provenance
+
+The five modules adapt selected proofs from [AItoBit/mathematics at 1886428](https://github.com/AItoBit/mathematics/tree/18864285e68a6fa27bd9a294659cf79518f14324/4th%20year), distributed under the [Apache License 2.0](Apache-2.0.txt). This edition changes namespaces and APIs, adds proofs, and integrates English exposition, illustrations and exercises.

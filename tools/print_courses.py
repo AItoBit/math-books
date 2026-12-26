@@ -16,7 +16,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from third_year import ROOT, inventory
-from figures import FIGURES, drawing, SEA, RUST, INK, GRID
+from third_year_figures import FIGURES, drawing, SEA, RUST, INK, GRID
 
 W, H = 612, 864
 LEFT, RIGHT = 55, 557
@@ -191,12 +191,17 @@ class Book:
         assert set(self.results) == {n for c in self.chapters for n in c["names"]}
         self.ch = 0
         self.sec = "Declaration index"
-        self.new()
-        self.idx = len(self.pages)
-        self.text(LEFT,94,"Declaration index",TITLE,25)
-        self.text(LEFT,123,"Look up the proof by its Lean name. Select a row to jump to the declaration.",SANS,11,DIM)
-        for j,(n,p) in enumerate(sorted(self.results.items(),key=lambda t:t[0].lower())):
-            x,y = LEFT+256*(j//34),154+18*(j%34)
+        self.idx = len(self.pages)+1
+        sheets = (len(self.results)+67)//68
+        rows = (len(self.results)+2*sheets-1)//(2*sheets)
+        for i,(n,p) in enumerate(sorted(self.results.items(),key=lambda t:t[0].lower())):
+            j = i % (rows * 2)
+            if j == 0:
+                self.new()
+                self.text(LEFT,94,"Declaration index",TITLE,25)
+                self.text(LEFT,123,"Select a Lean name to jump to its statement and proof.",SANS,11,DIM)
+                self.text(RIGHT-55,94,f"{i//(rows*2)+1} / {sheets}",BOLD,12,SEA)
+            x,y = LEFT+256*(j//rows),154+18*(j%rows)
             z=min(8.7,210/width(n,MONO,1))
             self.text(x,y,n,MONO,z,SEA)
             self.text(x+221,y,str(p),BOLD,10)
@@ -226,10 +231,10 @@ class Book:
         rows=[("","Reading routes",3)]+[(f"{n:02}",self.chapters[n-1]["heading"],p) for n,p in self.starts.items()]
         rows.extend([("","Declaration index",self.idx),("","Verification",self.ver)])
         for i,(label,title,page) in enumerate(rows):
-            y=185+i*39
+            y=185+i*min(39, 585 // (len(rows)-1))
             self.emit("box",LEFT,y-22,WIDTH,.7,GRID)
             self.text(LEFT,y,label,BOLD,12,RUST)
-            self.text(LEFT+38,y,title,BODY,13)
+            self.text(LEFT+38,y,title,BODY,min(13,425/width(title,BODY,1)))
             self.text(RIGHT-20,y,str(page),BOLD,12,SEA)
             self.emit("link",LEFT,y-18,WIDTH,30,page)
         self.pages+=rest
@@ -306,7 +311,7 @@ class Book:
                 box(LEFT,808,WIDTH,.7,GRID)
                 for x,s,p in [(LEFT,"Contents",2),(116,"Index",self.idx),(157,"Verification",self.ver)]:
                     txt(x,829,s,BOLD,10,SEA)
-                    link(x,813,52,21,p)
+                    link(x,813,36 if s == "Index" else 56,21,p)
                 if ch:
                     txt(246,829,f"Chapter scope   /   p. {self.scope[ch]}",SANS,10,DIM)
                     link(245,813,120,21,self.scope[ch])

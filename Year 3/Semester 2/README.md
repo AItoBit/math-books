@@ -1,13 +1,14 @@
 # Year 3 · Semester 2
 
-[Reading routes](../README.md) · [Study project](../../Year%204/Semester%202/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
+[Reading routes](../README.md) · [Study project](../Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
 
 | Volume | Chapters | Results | PDF | Lean | Practice |
 | --- | ---: | ---: | --- | --- | --- |
-| [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 5 | 26 | [19 pages](Curves.pdf) | [Source](../../MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
-| [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 8 | 40 | [25 pages](Fourier.pdf) | [Source](../../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
-| [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 6 | 39 | [27 pages](Numerical.pdf) | [Source](../../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
-| [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 10 | 33 | [24 pages](Operations.pdf) | [Source](../../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
+| [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 10 | 80 | [41 pages](Curves.pdf) | [Source](../../MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
+| [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 12 | 81 | [41 pages](Fourier.pdf) | [Source](../../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
+| [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 9 | 80 | [44 pages](Numerical.pdf) | [Source](../../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
+| [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 14 | 86 | [41 pages](Operations.pdf) | [Source](../../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
+| [Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/) | 12 | 60 | [40 pages](Inference.pdf) | [Source](../../MathBooks/Inference.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0) |
 
 ## Differential Geometry of Curves and Surfaces
 
@@ -16,6 +17,11 @@
 3. [Reading curvature from the normal](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=3) · [PDF p. 9](Curves.pdf#page=9) · [5 results](https://aitobit.github.io/math-books/verification/#Curves-3)
 4. [Geometry measured within the surface](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=4) · [PDF p. 12](Curves.pdf#page=12) · [5 results](https://aitobit.github.io/math-books/verification/#Curves-4)
 5. [Focusing in the scalar Jacobi equation](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=5) · [PDF p. 15](Curves.pdf#page=15) · [6 results](https://aitobit.github.io/math-books/verification/#Curves-5)
+6. [A point on a rolling rim](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=6) · [PDF p. 18](Curves.pdf#page=18) · [12 results](https://aitobit.github.io/math-books/verification/#Curves-6)
+7. [A normal vector with a chosen sign](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=7) · [PDF p. 23](Curves.pdf#page=23) · [14 results](https://aitobit.github.io/math-books/verification/#Curves-7)
+8. [When a defining equation hides a smooth surface](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=8) · [PDF p. 28](Curves.pdf#page=28) · [11 results](https://aitobit.github.io/math-books/verification/#Curves-8)
+9. [Area and the spherical grid](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=9) · [PDF p. 32](Curves.pdf#page=32) · [11 results](https://aitobit.github.io/math-books/verification/#Curves-9)
+10. [Four quadrics and a polar plane](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=10) · [PDF p. 36](Curves.pdf#page=36) · [6 results](https://aitobit.github.io/math-books/verification/#Curves-10)
 
 ## Fourier Analysis
 
@@ -27,6 +33,10 @@
 6. [Directions and rotations](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=6) · [PDF p. 18](Fourier.pdf#page=18) · [4 results](https://aitobit.github.io/math-books/verification/#Fourier-6)
 7. [A finite record](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=7) · [PDF p. 20](Fourier.pdf#page=20) · [4 results](https://aitobit.github.io/math-books/verification/#Fourier-7)
 8. [Characters and arithmetic progressions](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=8) · [PDF p. 22](Fourier.pdf#page=22) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-8)
+9. [Complex amplitudes and phase](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=9) · [PDF p. 24](Fourier.pdf#page=24) · [12 results](https://aitobit.github.io/math-books/verification/#Fourier-9)
+10. [The price of changing a coefficient](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=10) · [PDF p. 27](Fourier.pdf#page=27) · [8 results](https://aitobit.github.io/math-books/verification/#Fourier-10)
+11. [Rapid decay and the inverse transform](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=11) · [PDF p. 31](Fourier.pdf#page=31) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-11)
+12. [Frequencies on a finite abelian group](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=12) · [PDF p. 33](Fourier.pdf#page=33) · [16 results](https://aitobit.github.io/math-books/verification/#Fourier-12)
 
 ## Numerical Analysis
 
@@ -36,6 +46,9 @@
 4. [Linear solves, iteration and fitting](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=4) · [PDF p. 15](Numerical.pdf#page=15) · [8 results](https://aitobit.github.io/math-books/verification/#Numerical-4)
 5. [Spectral estimates and nonlinear updates](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=5) · [PDF p. 20](Numerical.pdf#page=20) · [6 results](https://aitobit.github.io/math-books/verification/#Numerical-5)
 6. [Boundary data and grid equations](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=6) · [PDF p. 23](Numerical.pdf#page=23) · [6 results](https://aitobit.github.io/math-books/verification/#Numerical-6)
+7. [Certificates from endpoint data](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=7) · [PDF p. 26](Numerical.pdf#page=26) · [13 results](https://aitobit.github.io/math-books/verification/#Numerical-7)
+8. [Polynomial algorithms and cancellation](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=8) · [PDF p. 31](Numerical.pdf#page=31) · [13 results](https://aitobit.github.io/math-books/verification/#Numerical-8)
+9. [Comparing root algorithms with exact fractions](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=9) · [PDF p. 36](Numerical.pdf#page=36) · [15 results](https://aitobit.github.io/math-books/verification/#Numerical-9)
 
 ## Operations Research
 
@@ -49,3 +62,22 @@
 8. [Repeated decisions and state probabilities](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=8) · [PDF p. 17](Operations.pdf#page=17) · [4 results](https://aitobit.github.io/math-books/verification/#Operations-8)
 9. [Inventory and nonlinear costs](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=9) · [PDF p. 19](Operations.pdf#page=19) · [2 results](https://aitobit.github.io/math-books/verification/#Operations-9)
 10. [Simulating a single server](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=10) · [PDF p. 21](Operations.pdf#page=21) · [4 results](https://aitobit.github.io/math-books/verification/#Operations-10)
+11. [Reading a feasible polygon](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=11) · [PDF p. 23](Operations.pdf#page=23) · [14 results](https://aitobit.github.io/math-books/verification/#Operations-11)
+12. [Turning capacities into decisions](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=12) · [PDF p. 27](Operations.pdf#page=27) · [21 results](https://aitobit.github.io/math-books/verification/#Operations-12)
+13. [Reading prices from an optimal basis](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=13) · [PDF p. 32](Operations.pdf#page=32) · [10 results](https://aitobit.github.io/math-books/verification/#Operations-13)
+14. [A finite test for an entire set of optima](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=14) · [PDF p. 36](Operations.pdf#page=36) · [8 results](https://aitobit.github.io/math-books/verification/#Operations-14)
+
+## Statistical Inference
+
+1. [From events to a diagnostic test](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=1) · [PDF p. 4](Inference.pdf#page=4) · [6 results](https://aitobit.github.io/math-books/verification/#Inference-1)
+2. [Expectation and squared loss](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=2) · [PDF p. 7](Inference.pdf#page=7) · [6 results](https://aitobit.github.io/math-books/verification/#Inference-2)
+3. [Bernoulli and binomial families](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=3) · [PDF p. 10](Inference.pdf#page=10) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-3)
+4. [Joint laws and independence](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=4) · [PDF p. 13](Inference.pdf#page=13) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-4)
+5. [Sampling in pairs](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=5) · [PDF p. 16](Inference.pdf#page=16) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-5)
+6. [How much data must we retain?](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=6) · [PDF p. 19](Inference.pdf#page=19) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-6)
+7. [Point estimates and squared loss](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=7) · [PDF p. 22](Inference.pdf#page=22) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-7)
+8. [Testing with a size constraint](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=8) · [PDF p. 25](Inference.pdf#page=25) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-8)
+9. [Confidence from a single trial](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=9) · [PDF p. 28](Inference.pdf#page=28) · [4 results](https://aitobit.github.io/math-books/verification/#Inference-9)
+10. [From mean square error to consistency](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=10) · [PDF p. 30](Inference.pdf#page=30) · [4 results](https://aitobit.github.io/math-books/verification/#Inference-10)
+11. [Variation within and between groups](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=11) · [PDF p. 33](Inference.pdf#page=33) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-11)
+12. [Fitting a line at three design points](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=12) · [PDF p. 36](Inference.pdf#page=36) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-12)

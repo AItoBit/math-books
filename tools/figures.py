@@ -1,134 +1,136 @@
-"""The same vector figures are used by the printed and web editions."""
-from math import cos, sin, pi
-from html import escape
+"""Small vector diagrams, shared by the reader and the print edition."""
 
-INK, SEA, RUST, GRID = "#153744", "#08736e", "#ae4229", "#c5d8d7"
-FIGURES = {
-    "Probability": (1, "The tail of a series", "The shaded bars start at trial 4. A tail sum bounds the chance of any failure from that trial onward."),
-    "Topology": (4, "Separating two points", "Disjoint open neighborhoods of two points in the plane. The boundary circles are excluded."),
-    "Loops": (1, "One turn and two turns", "Both paths end at the same point on the circle. Their lifted angles, measured in turns, have different endpoints."),
-    "Equations": (8, "The forward Euler multiplier", "For a = −4 the multiplier is 1 − 4h. Its magnitude stays below one precisely between the two open endpoints."),
-    "Curves": (1, "Motion at constant speed", "On a unit circle traversed at unit speed, velocity is tangent and acceleration points toward the center."),
-    "Fourier": (1, "Reflection at a fixed end", "An odd extension changes sign across the origin. At the join the two traces have value zero."),
-    "Numerical": (1, "Keeping a sign change", "The function x² − 2 is negative at 1 and positive at 1.5. Bisection keeps the left half of the interval from 1 to 2."),
-    "Operations": (2, "Two scarce resources", "The shaded region contains the feasible production plans. The two capacity lines meet at the unique maximizing plan."),
+import math
+from html import escape
+from pathlib import Path
+from reportlab.lib.colors import HexColor
+
+INK = "#162F43"
+TEAL = "#006D68"
+RUST = "#B6432C"
+LIGHT = "#C4D7DC"
+PAPER = "#F3F7F6"
+
+CAPTIONS = {
+    "TopologySeminar": "Joining rows or columns first gives the same square. Move the two nonconstant cubes from the diagonal to the opposite corners to see the commutativity argument.",
+    "ComplexAnalysis": "Squaring doubles the angle and squares the radius. The two opposite inputs shown here have the same image, even though each has its own local inverse branch.",
+    "MeasureIntegration": "Eight left rectangles for the increasing function x squared on the unit interval. The uncovered strips measure the difference between the lower sum and the integral.",
+    "SmoothManifolds": "The curve t ↦ (t, t²) and its tangent at t = 1. Its velocity at that point is (1, 2). The vertical gap from the tangent is the square of the horizontal displacement.",
+    "StochasticProcesses": "One counting path. A filled dot includes the arrival at its time. From time 2 to time 6, the increment counts arrivals strictly after 2 and up to and including 6.",
 }
 
 
-def drawing(module):
-    shapes = []
-    def line(points, color=INK, width=1.6, fill="none"):
-        shapes.append(("line", points, color, width, fill))
+class Plate:
+    """Draw in PDF coordinates and record the same primitives in a portable SVG."""
 
-    def dot(x, y, color=RUST, radius=3, fill=None):
-        shapes.append(("dot", x, y, color, radius, fill or color))
+    def __init__(self, pdf, module):
+        self.c = pdf
+        self.module = module
+        self.svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">',
+                    f"<title>{escape(CAPTIONS[module])}</title>"]
+        self.rect(0, 0, 472, 210, PAPER)
 
-    def label(x, y, s, color=INK):
-        shapes.append(("text", x, y, color, s))
+    def rect(self, x, y, w, h, color):
+        self.c.setFillColor(HexColor(color))
+        self.c.rect(x, y, w, h, fill=1, stroke=0)
+        self.svg.append(f'<rect x="{x}" y="{210-y-h}" width="{w}" height="{h}" fill="{color}"/>')
 
-    def arc(x, y, radius):
-        line([(x + radius*cos(j*pi/64), y + radius*sin(j*pi/64)) for j in range(129)], SEA)
+    def line(self, a, b, color=INK, width=1.2):
+        x, y = a
+        u, v = b
+        self.c.setStrokeColor(HexColor(color))
+        self.c.setLineWidth(width)
+        self.c.line(x, y, u, v)
+        self.svg.append(f'<path d="M{x:.2f} {210-y:.2f}L{u:.2f} {210-v:.2f}" stroke="{color}" stroke-width="{width}"/>')
 
-    if module == "Probability":
-        line([(25, 117), (425, 117)], GRID)
-        for i in range(10):
-            x, y = 33 + 38*i, 117 - 92*(0.72**i)
-            line([(x, 117), (x, y), (x+24, y), (x+24, 117)], SEA, 1, "#bde3da" if i >= 3 else "#ffffff")
-            label(x+8, 131, str(i+1))
-        label(32, 16, "Failure probability")
-        label(231, 43, "Tail from trial 4", SEA)
-        line([(148, 57), (148, 48), (399, 48), (399, 57)], SEA, 1)
-    elif module == "Topology":
-        for x, name, point in [(139, "U", "x"), (305, "V", "y")]:
-            arc(x, 73, 55)
-            dot(x, 73)
-            label(x+9, 76, point)
-            label(x-7, 45, name, SEA)
-    elif module == "Loops":
-        line([(78, 13), (78, 117), (390, 117)], GRID)
-        for n in (1, 2):
-            line([(78, 117-48*n), (368, 117-48*n)], GRID, 0.6)
-            line([(78,117), (368,117-48*n)], SEA if n == 1 else RUST, 2.4)
-            dot(368,117-48*n, SEA if n == 1 else RUST)
-            label(57,121-48*n,str(n))
-        label(63,132,"0")
-        label(345,132,"time 1")
-        label(103,21,"Lifted angle")
-    elif module == "Equations":
-        for y in (22, 68, 114):
-            line([(46,y),(414,y)],GRID)
-        line([(66,10),(66,124)], GRID)
-        line([(66,22),(366,114)], SEA, 2.5)
-        line([(366,114),(408,127)], RUST, 2.5)
-        for x,y in [(66,22),(366,114)]:
-            dot(x,y,SEA,3.8,"#ffffff")
-        label(45,26,"1")
-        label(41,118,"−1")
-        label(56,138,"0")
-        label(350,138,"1/2")
-        label(206,84,"1/4")
-        label(408,61,"h")
-        label(269,35,"|1 − 4h| < 1",SEA)
-    elif module == "Curves":
-        arc(154,75,55)
-        line([(209,75),(209,20)],SEA,2.4)
-        line([(203,29),(209,20),(215,29)],SEA)
-        line([(209,75),(154,75)],RUST,2.4)
-        line([(164,69),(154,75),(164,81)],RUST)
-        line([(199,75),(199,65),(209,65)],INK,0.8)
-        dot(209,75,INK)
-        label(224,26,"velocity",SEA)
-        label(135,96,"acceleration",RUST)
-        label(222,79,"position")
-    elif module == "Fourier":
-        line([(33,72),(407,72)],GRID)
-        line([(220,10),(220,133)],GRID)
-        for k in (-1,1):
-            line([(220+k*i*1.7,72-k*47*sin(i*pi/100)) for i in range(101)],SEA if k==1 else RUST,2.3)
-        dot(220,72,INK)
-        label(81,50,"reflected",RUST)
-        label(301,103,"original",SEA)
-        label(232,87,"0")
-    elif module == "Numerical":
-        line([(36,80),(417,80)],GRID)
-        line([(55,80),(235,80)],SEA,4)
-        line([(55+3.6*i,80-30*((1+i/100)**2-2)) for i in range(101)],INK,2)
-        for x,y,t in [(55,110,"1"),(235,72.5,"1.5"),(415,20,"2")]:
-            line([(x,y),(x,80)],GRID)
-            dot(x,y)
-            label(x-6,130 if x==55 else 99,t)
-        label(72,39,"Retained interval",SEA)
-    else:
-        def xy(x,y):
-            return 65+37*x,120-13*y
-        line([xy(0,0),xy(4,0),xy(3,2),xy(0,3.5),xy(0,0)], SEA,1,"#bde3da")
-        line([xy(0,8.5),xy(0,0),xy(7.5,0)],INK,1)
-        line([xy(0,8),xy(4,0)],SEA,1.8)
-        line([xy(0,3.5),xy(7,0)],RUST,1.8)
-        dot(*xy(3,2))
-        label(184,85,"(3, 2)")
-        label(222,24,"2x + y = 8",SEA)
-        label(222,42,"x + 2y = 7",RUST)
-        label(346,124,"x")
-        label(49,16,"y")
-        label(54,133,"0")
-    return shapes
+    def dot(self, pt, color=RUST, radius=3.5, fill=True):
+        x, y = pt
+        face = color if fill else PAPER
+        self.c.setStrokeColor(HexColor(color))
+        self.c.setLineWidth(1.2)
+        self.c.setFillColor(HexColor(face))
+        self.c.circle(x, y, radius, stroke=1, fill=1)
+        self.svg.append(f'<circle cx="{x}" cy="{210-y}" r="{radius}" stroke="{color}" stroke-width="1.2" fill="{face}"/>')
 
+    def label(self, pt, s, color=INK, size=12):
+        x, y = pt
+        self.c.setFillColor(HexColor(color))
+        self.c.setFont("SansB", size)
+        self.c.drawCentredString(x, y, s)
+        self.svg.append(f'<text x="{x}" y="{210-y}" font-family="sans-serif" font-size="{size}" fill="{color}" font-weight="600" text-anchor="middle">{escape(s)}</text>')
 
-def svg(module):
-    _, title, desc = FIGURES[module]
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 146" role="img">',
-           f'<title>{escape(title)}</title><desc>{escape(desc)}</desc>',
-           '<rect width="450" height="146" fill="#ffffff"/>']
-    for kind, *args in drawing(module):
-        if kind == "text":
-            x,y,c,t = args
-            out.append(f'<text x="{x}" y="{y}" fill="{c}" font-family="sans-serif" font-size="11">{escape(t)}</text>')
-        elif kind == "line":
-            pts,c,w,fill = args
-            coords = " ".join(f"{x:.2f},{y:.2f}" for x,y in pts)
-            out.append(f'<polyline points="{coords}" stroke="{c}" fill="{fill}" stroke-width="{w}"/>')
-        else:
-            x,y,c,r,fill = args
-            out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{c}" stroke-width="1.5"/>')
-    return "\n".join(out+["</svg>"])
+    def draw(self, output: Path):
+        getattr(self, self.module)()
+        output.write_text("\n".join(self.svg + ["</svg>"]) + "\n", encoding="utf-8")
+
+    def TopologySeminar(self):
+        for x, letters, caption in [(47, "aeeb", "Same product"), (281, "eabe", "Reverse order")]:
+            for i, t in enumerate(letters):
+                u, v = x + 72 * (i % 2), 43 + 72 * (1 - i // 2)
+                self.rect(u, v, 69, 69, {"a": TEAL, "b": RUST, "e": "#DDE9E9"}[t])
+                self.label((u + 34, v + 27), t, INK if t == "e" else "#FFFFFF", 22)
+            self.label((x + 71, 18), caption)
+        self.line((212, 115), (255, 115))
+        for d in (-6, 6):
+            self.line((246, 115 + d), (255, 115))
+
+    def ComplexAnalysis(self):
+        for cx, angle, r in [(110, math.pi / 6, 66), (360, math.pi / 3, 54)]:
+            self.dot((cx, 108), LIGHT, 80, False)
+            self.line((cx - 91, 108), (cx + 91, 108), LIGHT)
+            self.line((cx, 20), (cx, 196), LIGHT)
+            for sign in ([1, -1] if cx == 110 else [1]):
+                pt = (cx + sign * r * math.cos(angle), 108 + sign * r * math.sin(angle))
+                col = RUST if cx == 360 or sign == -1 else TEAL
+                self.line((cx, 108), pt, col, 2.4)
+                self.dot(pt, col)
+                self.label((pt[0], pt[1] + 11), "z²" if cx == 360 else "z" if sign == 1 else "−z", col, 14)
+        self.label((235, 119), "square")
+        self.line((207, 105), (263, 105))
+        for d in (-6, 6):
+            self.line((254, 105 + d), (263, 105))
+
+    def MeasureIntegration(self):
+        f = lambda i: (48 + 376 * i, 29 + 151 * i * i)
+        for k in range(8):
+            x, y = f(k / 8)
+            self.rect(x, 29, 47, y - 29, "#A7DCD1")
+            self.line((x, 29), (x, y), TEAL, .7)
+            self.line((x, y), (x + 47, y), TEAL, 1.6)
+            self.dot((x, y), TEAL, 2)
+        self.line((48, 29), (445, 29))
+        self.line((48, 29), (48, 188))
+        for k in range(80):
+            self.line(f(k / 80), f((k + 1) / 80), RUST, 2)
+        self.label((38, 14), "0")
+        self.label((424, 14), "1")
+        self.label((360, 165), "y = x²", RUST, 15)
+        self.label((139, 128), "Lower sum", TEAL, 13)
+
+    def SmoothManifolds(self):
+        f = lambda t: (191 + 122 * t, 45 + 40 * t * t)
+        self.line((23, 45), (451, 45), LIGHT)
+        self.line((191, 23), (191, 187), LIGHT)
+        for k in range(-27, 37):
+            self.line(f(k / 20), f((k + 1) / 20), TEAL, 2.1)
+        self.line((215.4, 21), (447.2, 173), RUST, 1.8)
+        self.dot(f(1))
+        self.label((309, 104), "(1, 1)", INK)
+        self.label((113, 115), "y = x²", TEAL, 15)
+        self.label((400, 91), "y = 2x − 1", RUST, 14)
+
+    def StochasticProcesses(self):
+        self.rect(138, 30, 184, 159, "#DDEDEB")
+        self.line((46, 30), (46, 190))
+        self.line((46, 30), (450, 30))
+        for k in range(9):
+            self.label((46 + 46 * k, 13), str(k))
+        times = [0, 1, 2, 4, 5, 6, 8.6]
+        for i, (t, u) in enumerate(zip(times, times[1:])):
+            x, y, end = 46 + 46 * t, 30 + 28 * i, 46 + 46 * u
+            self.label((31, y - 4), str(i))
+            self.line((x, y), (end, y), TEAL, 2.4)
+            self.dot((x, y), TEAL)
+            if i < 5:
+                self.dot((end, y), TEAL, 3.5, False)
+        self.label((227, 168), "N(6) − N(2) = 3", RUST, 14)

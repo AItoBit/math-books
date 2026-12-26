@@ -13,10 +13,13 @@ import subprocess
 import tarfile
 from urllib.request import urlopen
 from urllib.parse import urlsplit
+import year4
+import catalog
 
 import year2
-from third_year import audit
+import third_year
 from study_site import stage_courses
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / ".lake/build/literate-html"
@@ -87,7 +90,7 @@ def stage_sources():
     books = OUT / "books"
     books.mkdir(parents=True, exist_ok=True)
     for module, (filename, _, _) in BOOKS.items():
-        year = 2 if module in year2.SEMESTERS else (4 if module in STUDY else 1)
+        year = 2 if module in year2.SEMESTERS else (4 if module in STUDY or module in year4.COURSES else 1)
         source, = ROOT.glob(f"Year {year}/Semester */{filename}")
         shutil.copyfile(source, books / f"{module}.pdf")
         if module in STUDY:
@@ -109,6 +112,9 @@ def stage_sources():
             ))
             (target / "index.html").write_text(html, encoding="utf-8")
             (target / f"{module}.lean").write_bytes(lean)
+        if module in year4.COURSES:
+            shutil.copyfile(year4.SEMESTER / "figures" / f"{module}.svg", books / f"{module}.svg")
+    shutil.copyfile(ROOT / ".lake/build/year4-axioms.json", OUT / "year4-axioms.json")
     # Refresh the theme even on versions of Lake that cache extra static files.
     for name in ("books.css", "reader.js"):
         shutil.copyfile(ROOT / "web" / name, OUT / name)
@@ -160,6 +166,12 @@ def verify():
                     raise ValueError(href)
         if len(page_links) <= count or min(page_links) != 1 or max(page_links) > pages:
             raise ValueError(f"Missing or invalid book links in {module}")
+        if module in third_year.VOLUMES:
+            route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
+            if sorted(page_links) != [1, *route["chapters"], route["index"], pages]:
+                raise ValueError(f"Incomplete chapter links in {module}")
+            if f"study/Year3/#{module}/0" not in doc.links or f"verification/#{module}" not in doc.links:
+                raise ValueError(f"Missing study or verification link in {module}")
         if module in year2.SEMESTERS and (len(page_links) != count + 3 or
                                           sorted(set(page_links)) != page_links or page_links[-1] != pages):
             raise ValueError(f"Incomplete lesson links in {module}")
@@ -170,9 +182,15 @@ def verify():
 
 
 if __name__ == "__main__":
+    if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
+        raise ValueError("Refresh the chapter index with python tools/catalog.py")
+    BOOKS.update(year4.books())
+    modules = sorted(set(year4.dependencies()) | set(third_year.dependencies()))
+    subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
     year2.check()
-    report = audit()
+    report = third_year.audit()
+    year4.audit()
     if os.name == "nt":
         # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro
         # needs LEAN_EXPORTING for its two functions to appear in the DLL.
@@ -182,6 +200,9 @@ if __name__ == "__main__":
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
     stage_courses(OUT, report)
+    for module, volume in report["books"].items():
+        route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
+        BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))
     stage_reader()
     verify()
     print(f"Serve {OUT} over HTTP to read the books.")

@@ -1,8 +1,8 @@
 # Math Books
 
-**[Read all 28 books in Verso](https://aitobit.github.io/math-books/)**
+**[Read all 34 books in Verso](https://aitobit.github.io/math-books/)**
 
-Select a **book title** to open its Verso page. Choose a semester for individual chapter links. Each book also has a PDF and Lean source. Year 4 includes a searchable study mode with hints, full solutions and downloadable proofs.
+Select a **book title** to open its Verso page. Choose a semester or browse the [complete chapter index](CHAPTERS.md). Each book also has a PDF and Lean source. Years 3 and 4 include a searchable study mode with hints, full solutions and downloadable proofs.
 
 ## [Year 1](Year%201)
 
@@ -40,20 +40,22 @@ The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each les
 
 ## [Year 3](Year%203)
 
-[Semester 1](Year%203/Semester%201) · [Semester 2](Year%203/Semester%202) · [Offline study project](Year%204/Semester%202/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
+These nine English volumes cover **110 chapters and 786 named Lean proofs**. Each of the 148 exercises and 96 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
 
-Eight English volumes pair 319 named Lean results with worked arguments, 54 exercises and 47 workshops.
+### [Semester 1](Year%203/Semester%201)
 
-| Volume | Chapters | Results | PDF | Lean | Practice |
-| --- | ---: | ---: | --- | --- | --- |
-| [Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/) | 7 | 53 | [32 pages](Year%203/Semester%201/Probability.pdf) | [Source](MathBooks/Probability.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0) |
-| [General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/) | 8 | 50 | [30 pages](Year%203/Semester%201/Topology.pdf) | [Source](MathBooks/Topology.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0) |
-| [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/MathBooks/Loops/) | 6 | 33 | [23 pages](Year%203/Semester%201/Loops.pdf) | [Source](MathBooks/Loops.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Loops/0) |
-| [Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/) | 11 | 45 | [30 pages](Year%203/Semester%201/Equations.pdf) | [Source](MathBooks/Equations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0) |
-| [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 5 | 26 | [19 pages](Year%203/Semester%202/Curves.pdf) | [Source](MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
-| [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 8 | 40 | [25 pages](Year%203/Semester%202/Fourier.pdf) | [Source](MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
-| [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 6 | 39 | [27 pages](Year%203/Semester%202/Numerical.pdf) | [Source](MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
-| [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 10 | 33 | [24 pages](Year%203/Semester%202/Operations.pdf) | [Source](MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
+- **[Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/)** ([PDF](Year%203/Semester%201/Probability.pdf)) ([Lean source](MathBooks/Probability.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0))
+- **[General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/)** ([PDF](Year%203/Semester%201/Topology.pdf)) ([Lean source](MathBooks/Topology.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0))
+- **[Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/MathBooks/Loops/)** ([PDF](Year%203/Semester%201/Loops.pdf)) ([Lean source](MathBooks/Loops.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Loops/0))
+- **[Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/)** ([PDF](Year%203/Semester%201/Equations.pdf)) ([Lean source](MathBooks/Equations.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0))
+
+### [Semester 2](Year%203/Semester%202)
+
+- **[Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/)** ([PDF](Year%203/Semester%202/Curves.pdf)) ([Lean source](MathBooks/Curves.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0))
+- **[Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/)** ([PDF](Year%203/Semester%202/Fourier.pdf)) ([Lean source](MathBooks/Fourier.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0))
+- **[Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/)** ([PDF](Year%203/Semester%202/Numerical.pdf)) ([Lean source](MathBooks/Numerical.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0))
+- **[Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/)** ([PDF](Year%203/Semester%202/Operations.pdf)) ([Lean source](MathBooks/Operations.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0))
+- **[Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/)** ([PDF](Year%203/Semester%202/Inference.pdf)) ([Lean source](MathBooks/Inference.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0))
 
 ## [Year 4](Year%204)
 
@@ -66,23 +68,32 @@ Eight English volumes pair 319 named Lean results with worked arguments, 54 exer
 - **[Nonlinear Dynamics and Chaos](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/)** ([PDF](Year%204/Semester%202/NonlinearDynamics_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean)) ([Study mode](https://aitobit.github.io/math-books/study/NonlinearDynamics/)) ([Project](Year%204/Semester%202/NonlinearDynamics_Project.zip))
 - **[Sampling Techniques](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/)** ([PDF](Year%204/Semester%202/SamplingTechniques_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean)) ([Study mode](https://aitobit.github.io/math-books/study/SamplingTechniques/)) ([Project](Year%204/Semester%202/SamplingTechniques_Project.zip))
 
+### Semester 2 · Live Mathlib proofs
+
+- **[Algebraic Topology · proof seminar](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/)** ([PDF](Year%204/Semester%202/TopologySeminar.pdf)) ([Lean source](MathBooks/TopologySeminar.lean))
+- **[Complex Analysis](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/)** ([PDF](Year%204/Semester%202/ComplexAnalysis.pdf)) ([Lean source](MathBooks/ComplexAnalysis.lean))
+- **[Measure and Integration](https://aitobit.github.io/math-books/MathBooks/MeasureIntegration/)** ([PDF](Year%204/Semester%202/MeasureIntegration.pdf)) ([Lean source](MathBooks/MeasureIntegration.lean))
+- **[Smooth Manifolds](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/)** ([PDF](Year%204/Semester%202/SmoothManifolds.pdf)) ([Lean source](MathBooks/SmoothManifolds.lean))
+- **[Stochastic Processes](https://aitobit.github.io/math-books/MathBooks/StochasticProcesses/)** ([PDF](Year%204/Semester%202/StochasticProcesses.pdf)) ([Lean source](MathBooks/StochasticProcesses.lean))
+
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 28 books and practice volumes, with 346 chapters, lessons and parts across 2,558 PDF pages. The ten Year 1 companions formalize selected examples. The four Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 452 chapters, lessons and parts across 2,923 PDF pages. The ten Year 1 companions formalize selected examples. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+
+The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
 ## Build the web edition
 
 Install [Lean and Lake](https://lean-lang.org/install/) and Python 3.10 or newer. From the repository root, run
 
 ```sh
-lake exe cache get
 python tools/build.py
 python -m http.server 8000 --bind 127.0.0.1 --directory .lake/build/literate-html
 ```
 
 Open [the local edition](http://127.0.0.1:8000/). The first build fetches the pinned Lean and Verso dependencies and a checksum-verified copy of Mozilla PDF.js. After that, the site can be served offline. For static hosting, copy the contents of `.lake/build/literate-html/` together.
 
-The root build checks the live proofs with Lean 4.36 and Mathlib and renders the Year 4 listings. Each Year 4 project includes its own executable Lean 4.28 source, Mathlib dependency and axiom audit. Run the verification commands in the extracted course directory to recheck those proofs. The [build script](tools/build.py) invokes `lake build :literateHtml`, adds the PDFs and reader assets, and checks the links. The structure follows [Terence Tao’s Analysis project](https://github.com/teorth/analysis) and uses [Verso literate programming](https://github.com/leanprover/verso/blob/v4.36.0/doc/UsersGuide/Literate.lean).
+The root build checks live proofs with Lean 4.36 and Mathlib and renders the independent listings. Each downloadable Year 4 archive includes its own executable Lean 4.28 source, Mathlib dependency and axiom audit. Run the verification commands in the extracted course directory to recheck those proofs. The [build script](tools/build.py) invokes `lake build :literateHtml`, adds the PDFs and reader assets, and checks the links. The structure follows [Terence Tao’s Analysis project](https://github.com/teorth/analysis) and uses [Verso literate programming](https://github.com/leanprover/verso/blob/v4.36.0/doc/UsersGuide/Literate.lean).
 
 ### Rebuild the Year 2 PDFs
 

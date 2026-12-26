@@ -3,9 +3,9 @@
 module
 
 public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.TopologySeminar.FundamentalGroupoid.FundamentalGroup
-public import Mathlib.TopologySeminar.FundamentalGroupoid.SimplyConnected
-public import Mathlib.TopologySeminar.SingularHomology.Basic
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.Algebra.Group.Hom.Basic
 public import Mathlib.Algebra.Group.Prod
@@ -483,11 +483,11 @@ theorem chain_homotopy_induces_equal {V : Type*} [Category V] [Preadditive V]
 theorem singular_retract_split {V : Type*} [Category V] [Preadditive V]
     [Limits.HasCoproducts.{0} V] [CategoryWithHomology V] (R : V) (n : ℕ)
     {A X : TopCat.{0}} (i : A ⟶ X) (r : X ⟶ A) (hr : i ≫ r = 𝟙 A) :
-    let H := (_root_.TopologySeminar.singularHomologyFunctor V n).obj R
+    let H := (_root_.AlgebraicTopology.singularHomologyFunctor V n).obj R
     H.map i ≫ H.map r = 𝟙 (H.obj A) := by
   dsimp only
   rw [← Functor.map_comp, hr]
-  exact ((_root_.TopologySeminar.singularHomologyFunctor V n).obj R).map_id A
+  exact ((_root_.AlgebraicTopology.singularHomologyFunctor V n).obj R).map_id A
 
 end Homology
 

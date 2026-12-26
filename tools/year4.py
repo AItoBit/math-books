@@ -9,7 +9,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 SEMESTER = ROOT / "Year 4" / "Semester 2"
 COURSES = {
-    "AlgebraicTopology": ("Algebraic Topology", 5),
+    "TopologySeminar": ("Algebraic Topology · proof seminar", 5),
     "ComplexAnalysis": ("Complex Analysis", 8),
     "MeasureIntegration": ("Measure and Integration", 12),
     "SmoothManifolds": ("Smooth Manifolds", 22),

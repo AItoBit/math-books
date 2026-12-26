@@ -1,5 +1,5 @@
 {
-  "AlgebraicTopology": {
+  "TopologySeminar": {
     "pages": 20,
     "chapters": [
       3,
@@ -9,8 +9,8 @@
       16
     ],
     "verification": 19,
-    "source": "6e014e1bd763251f9411830e5d4313d2dd8b610989c0a435ae12f108269f9771",
-    "pdf": "0cecd6f3af89208a70b9c11b8489b49a03df09fed4c25da6cbb6f599d0e9db75"
+    "source": "4f811d477da31d6f9fc121aaba6ea04c300a4109dcde9ab65ad6b0b586a78da5",
+    "pdf": "d8d9fe2dd394bbcd3fa8308a78ef68f06a5f9c1d77b3ea43b5f4fb0952a715eb"
   },
   "ComplexAnalysis": {
     "pages": 27,

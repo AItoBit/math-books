@@ -204,15 +204,109 @@ Select a chapter to open it in Verso, or jump to its first line in Lean. Use the
 
 ## Algebraic Topology
 
-[Verso book](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/) · [PDF](Year%204/Semester%202/AlgebraicTopology.pdf) · [Lean source](MathBooks/AlgebraicTopology.lean)
+[Verso book](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/) · [PDF](Year%204/Semester%202/AlgebraicTopology_Lean4.pdf) · [Lean source](MathBooks/AlgebraicTopology.lean)
 
 | Chapter | Read | Proofs |
 | --- | --- | --- |
-| 1. Deformations and retracts | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=1) | [Lean source](MathBooks/AlgebraicTopology.lean#L43) |
-| 2. Path classes and the fundamental group | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=2) | [Lean source](MathBooks/AlgebraicTopology.lean#L192) |
-| 3. Boundaries, cycles and exact sequences | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=3) | [Lean source](MathBooks/AlgebraicTopology.lean#L315) |
-| 4. Testing chains with cochains | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=4) | [Lean source](MathBooks/AlgebraicTopology.lean#L500) |
-| 5. Two ways to join a cube | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=5) | [Lean source](MathBooks/AlgebraicTopology.lean#L639) |
+| 1. Spaces and continuous maps | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=1) | [Lean source](MathBooks/AlgebraicTopology.lean#L27) |
+| 2. Paths and components | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=2) | [Lean source](MathBooks/AlgebraicTopology.lean#L265) |
+| 3. Homotopies of maps and paths | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=3) | [Lean source](MathBooks/AlgebraicTopology.lean#L491) |
+| 4. Inverses up to homotopy | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=4) | [Lean source](MathBooks/AlgebraicTopology.lean#L725) |
+| 5. Retractions and contractions | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=5) | [Lean source](MathBooks/AlgebraicTopology.lean#L965) |
+| 6. The groupoid of paths | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=6) | [Lean source](MathBooks/AlgebraicTopology.lean#L1250) |
+| 7. The fundamental group | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=7) | [Lean source](MathBooks/AlgebraicTopology.lean#L1415) |
+| 8. Simple connectivity | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=8) | [Lean source](MathBooks/AlgebraicTopology.lean#L1574) |
+| 9. Lifts and winding on a cycle | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=9) | [Lean source](MathBooks/AlgebraicTopology.lean#L1730) |
+| 10. Oriented chains | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=10) | [Lean source](MathBooks/AlgebraicTopology.lean#L1882) |
+| 11. Cycles and boundaries | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=11) | [Lean source](MathBooks/AlgebraicTopology.lean#L2124) |
+| 12. A triangle with one vertex | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=12) | [Lean source](MathBooks/AlgebraicTopology.lean#L2348) |
+| 13. Exact sequences | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=13) | [Lean source](MathBooks/AlgebraicTopology.lean#L2587) |
+| 14. Maps on homology | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=14) | [Lean source](MathBooks/AlgebraicTopology.lean#L2830) |
+| 15. Singular homology and retractions | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=15) | [Lean source](MathBooks/AlgebraicTopology.lean#L3112) |
+| 16. Dual maps and cochains | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=16) | [Lean source](MathBooks/AlgebraicTopology.lean#L3284) |
+| 17. Potentials and path integrals | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=17) | [Lean source](MathBooks/AlgebraicTopology.lean#L3514) |
+| 18. Splitting a coefficient sequence | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=18) | [Lean source](MathBooks/AlgebraicTopology.lean#L3748) |
+| 19. A periodic resolution | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=19) | [Lean source](MathBooks/AlgebraicTopology.lean#L4033) |
+| 20. Cup products on ordered simplices | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=20) | [Lean source](MathBooks/AlgebraicTopology.lean#L4286) |
+| 21. Cubes as iterated loops | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=21) | [Lean source](MathBooks/AlgebraicTopology.lean#L4599) |
+| 22. Why higher groups commute | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=22) | [Lean source](MathBooks/AlgebraicTopology.lean#L4760) |
+| 23. Maps between homotopy classes | [Verso page](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=23) | [Lean source](MathBooks/AlgebraicTopology.lean#L4932) |
+
+## Functional Analysis
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/) · [PDF](Year%204/Semester%202/FunctionalAnalysis_Lean4.pdf) · [Lean source](MathBooks/FunctionalAnalysis.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Metrics and balls | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=1) | [Lean source](MathBooks/FunctionalAnalysis.lean#L27) |
+| 2. Cauchy sequences and completeness | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=2) | [Lean source](MathBooks/FunctionalAnalysis.lean#L234) |
+| 3. Contractions and fixed points | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=3) | [Lean source](MathBooks/FunctionalAnalysis.lean#L434) |
+| 4. Normed spaces | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=4) | [Lean source](MathBooks/FunctionalAnalysis.lean#L658) |
+| 5. The operator norm | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=5) | [Lean source](MathBooks/FunctionalAnalysis.lean#L860) |
+| 6. Extending functionals | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=6) | [Lean source](MathBooks/FunctionalAnalysis.lean#L1065) |
+| 7. Baire and uniform boundedness | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=7) | [Lean source](MathBooks/FunctionalAnalysis.lean#L1272) |
+| 8. Open maps and closed graphs | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=8) | [Lean source](MathBooks/FunctionalAnalysis.lean#L1543) |
+| 9. Real inner products | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=9) | [Lean source](MathBooks/FunctionalAnalysis.lean#L1793) |
+| 10. Orthogonal projection | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=10) | [Lean source](MathBooks/FunctionalAnalysis.lean#L2009) |
+| 11. Riesz representation and adjoints | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=11) | [Lean source](MathBooks/FunctionalAnalysis.lean#L2249) |
+| 12. Self-adjoint operators and eigenvectors | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=12) | [Lean source](MathBooks/FunctionalAnalysis.lean#L2498) |
+| 13. Spectrum and resolvent | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=13) | [Lean source](MathBooks/FunctionalAnalysis.lean#L2726) |
+| 14. Compact operators | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=14) | [Lean source](MathBooks/FunctionalAnalysis.lean#L2872) |
+| 15. Unbounded diagonal operators | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=15) | [Lean source](MathBooks/FunctionalAnalysis.lean#L3028) |
+| 16. Two observables in the plane | [Verso page](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=16) | [Lean source](MathBooks/FunctionalAnalysis.lean#L3272) |
+
+## Nonlinear Dynamics and Chaos
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/) · [PDF](Year%204/Semester%202/NonlinearDynamics_Lean4.pdf) · [Lean source](MathBooks/NonlinearDynamics.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Autonomous flows and trajectories | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=1) | [Lean source](MathBooks/NonlinearDynamics.lean#L27) |
+| 2. Exponential stability | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=2) | [Lean source](MathBooks/NonlinearDynamics.lean#L256) |
+| 3. Logistic growth | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=3) | [Lean source](MathBooks/NonlinearDynamics.lean#L496) |
+| 4. The saddle-node bifurcation | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=4) | [Lean source](MathBooks/NonlinearDynamics.lean#L721) |
+| 5. Symmetry and the pitchfork | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=5) | [Lean source](MathBooks/NonlinearDynamics.lean#L927) |
+| 6. The overdamped pendulum | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=6) | [Lean source](MathBooks/NonlinearDynamics.lean#L1142) |
+| 7. Planar linear systems | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=7) | [Lean source](MathBooks/NonlinearDynamics.lean#L1358) |
+| 8. Mechanical energy in the phase plane | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=8) | [Lean source](MathBooks/NonlinearDynamics.lean#L1555) |
+| 9. Periodic orbits and limit cycles | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=9) | [Lean source](MathBooks/NonlinearDynamics.lean#L1763) |
+| 10. The Hopf normal form | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=10) | [Lean source](MathBooks/NonlinearDynamics.lean#L1979) |
+| 11. The Lorenz system | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=11) | [Lean source](MathBooks/NonlinearDynamics.lean#L2220) |
+| 12. The logistic map | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=12) | [Lean source](MathBooks/NonlinearDynamics.lean#L2469) |
+| 13. Chaos in the binary shift | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=13) | [Lean source](MathBooks/NonlinearDynamics.lean#L2742) |
+| 14. The Cantor set and fractal scaling | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=14) | [Lean source](MathBooks/NonlinearDynamics.lean#L2931) |
+| 15. The Hénon map | [Verso page](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=15) | [Lean source](MathBooks/NonlinearDynamics.lean#L3222) |
+
+## Sampling Techniques
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/) · [PDF](Year%204/Semester%202/SamplingTechniques_Lean4.pdf) · [Lean source](MathBooks/SamplingTechniques.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Design averages | [Verso page](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=1) | [Lean source](MathBooks/SamplingTechniques.lean#L27) |
+| 2. Simple random samples | [Verso page](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=2) | [Lean source](MathBooks/SamplingTechniques.lean#L232) |
+| 3. Variance without replacement | [Verso page](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=3) | [Lean source](MathBooks/SamplingTechniques.lean#L448) |
+| 4. Proportions and sample size | [Verso page](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=4) | [Lean source](MathBooks/SamplingTechniques.lean#L702) |
+| 5. Stratified allocation | [Verso page](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=5) | [Lean source](MathBooks/SamplingTechniques.lean#L910) |
+| 6. Ratio estimation | [Verso page](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=6) | [Lean source](MathBooks/SamplingTechniques.lean#L1108) |
+| 7. Difference and regression estimation | [Verso page](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=7) | [Lean source](MathBooks/SamplingTechniques.lean#L1336) |
+| 8. Systematic sampling | [Verso page](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=8) | [Lean source](MathBooks/SamplingTechniques.lean#L1569) |
+| 9. Clusters of unequal sizes | [Verso page](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=9) | [Lean source](MathBooks/SamplingTechniques.lean#L1807) |
+| 10. Two-stage sampling | [Verso page](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=10) | [Lean source](MathBooks/SamplingTechniques.lean#L2032) |
+| 11. Nonresponse and bias | [Verso page](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=11) | [Lean source](MathBooks/SamplingTechniques.lean#L2281) |
+| 12. Calibration and unequal inclusion | [Verso page](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=12) | [Lean source](MathBooks/SamplingTechniques.lean#L2489) |
+
+## Algebraic Topology · proof seminar
+
+[Verso book](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/) · [PDF](Year%204/Semester%202/TopologySeminar.pdf) · [Lean source](MathBooks/TopologySeminar.lean)
+
+| Chapter | Read | Proofs |
+| --- | --- | --- |
+| 1. Deformations and retracts | [Verso page](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/?chapter=1) | [Lean source](MathBooks/TopologySeminar.lean#L43) |
+| 2. Path classes and the fundamental group | [Verso page](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/?chapter=2) | [Lean source](MathBooks/TopologySeminar.lean#L192) |
+| 3. Boundaries, cycles and exact sequences | [Verso page](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/?chapter=3) | [Lean source](MathBooks/TopologySeminar.lean#L315) |
+| 4. Testing chains with cochains | [Verso page](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/?chapter=4) | [Lean source](MathBooks/TopologySeminar.lean#L500) |
+| 5. Two ways to join a cube | [Verso page](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/?chapter=5) | [Lean source](MathBooks/TopologySeminar.lean#L639) |
 
 ## Complex Analysis
 
@@ -293,97 +387,3 @@ Select a chapter to open it in Verso, or jump to its first line in Lean. Use the
 | 8. Brownian scaling and bridges | [Verso page](https://aitobit.github.io/math-books/MathBooks/StochasticProcesses/?chapter=8) | [Lean source](MathBooks/StochasticProcesses.lean#L1169) |
 | 9. Ordering distributions by their tails | [Verso page](https://aitobit.github.io/math-books/MathBooks/StochasticProcesses/?chapter=9) | [Lean source](MathBooks/StochasticProcesses.lean#L1335) |
 | 10. How accurate is a rare-event approximation? | [Verso page](https://aitobit.github.io/math-books/MathBooks/StochasticProcesses/?chapter=10) | [Lean source](MathBooks/StochasticProcesses.lean#L1501) |
-
-## Algebraic Topology · extended edition
-
-[Study edition](https://aitobit.github.io/math-books/Study/AlgebraicTopology/) · [PDF](Year%204/Semester%202/AlgebraicTopology_Lean4.pdf) · [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html)
-
-| Chapter | Read | Proofs |
-| --- | --- | --- |
-| 1. Spaces and continuous maps | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=1) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L35) |
-| 2. Paths and components | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=2) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L217) |
-| 3. Homotopies of maps and paths | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=3) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L395) |
-| 4. Inverses up to homotopy | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=4) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L581) |
-| 5. Retractions and contractions | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=5) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L773) |
-| 6. The groupoid of paths | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=6) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L995) |
-| 7. The fundamental group | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=7) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L1122) |
-| 8. Simple connectivity | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=8) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L1243) |
-| 9. Lifts and winding on a cycle | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=9) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L1361) |
-| 10. Oriented chains | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=10) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L1475) |
-| 11. Cycles and boundaries | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=11) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L1674) |
-| 12. A triangle with one vertex | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=12) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L1855) |
-| 13. Exact sequences | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=13) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L2051) |
-| 14. Maps on homology | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=14) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L2251) |
-| 15. Singular homology and retractions | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=15) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L2485) |
-| 16. Dual maps and cochains | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=16) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L2619) |
-| 17. Potentials and path integrals | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=17) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L2806) |
-| 18. Splitting a coefficient sequence | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=18) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L2997) |
-| 19. A periodic resolution | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=19) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L3234) |
-| 20. Cup products on ordered simplices | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=20) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L3439) |
-| 21. Cubes as iterated loops | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=21) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L3699) |
-| 22. Why higher groups commute | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=22) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L3822) |
-| 23. Maps between homotopy classes | [Study page](https://aitobit.github.io/math-books/Study/AlgebraicTopology/?chapter=23) | [Lean source](https://aitobit.github.io/math-books/Study/AlgebraicTopology/source.html#L3940) |
-
-## Functional Analysis
-
-[Study edition](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/) · [PDF](Year%204/Semester%202/FunctionalAnalysis_Lean4.pdf) · [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html)
-
-| Chapter | Read | Proofs |
-| --- | --- | --- |
-| 1. Metrics and balls | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=1) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L30) |
-| 2. Cauchy sequences and completeness | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=2) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L199) |
-| 3. Contractions and fixed points | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=3) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L361) |
-| 4. Normed spaces | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=4) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L538) |
-| 5. The operator norm | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=5) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L702) |
-| 6. Extending functionals | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=6) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L869) |
-| 7. Baire and uniform boundedness | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=7) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L1038) |
-| 8. Open maps and closed graphs | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=8) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L1261) |
-| 9. Real inner products | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=9) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L1452) |
-| 10. Orthogonal projection | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=10) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L1625) |
-| 11. Riesz representation and adjoints | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=11) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L1807) |
-| 12. Self-adjoint operators and eigenvectors | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=12) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L2008) |
-| 13. Spectrum and resolvent | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=13) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L2193) |
-| 14. Compact operators | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=14) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L2301) |
-| 15. Unbounded diagonal operators | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=15) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L2419) |
-| 16. Two observables in the plane | [Study page](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/?chapter=16) | [Lean source](https://aitobit.github.io/math-books/Study/FunctionalAnalysis/source.html#L2620) |
-
-## Nonlinear Dynamics and Chaos
-
-[Study edition](https://aitobit.github.io/math-books/Study/NonlinearDynamics/) · [PDF](Year%204/Semester%202/NonlinearDynamics_Lean4.pdf) · [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html)
-
-| Chapter | Read | Proofs |
-| --- | --- | --- |
-| 1. Autonomous flows and trajectories | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=1) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L31) |
-| 2. Exponential stability | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=2) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L206) |
-| 3. Logistic growth | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=3) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L403) |
-| 4. The saddle-node bifurcation | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=4) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L585) |
-| 5. Symmetry and the pitchfork | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=5) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L748) |
-| 6. The overdamped pendulum | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=6) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L920) |
-| 7. Planar linear systems | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=7) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L1093) |
-| 8. Mechanical energy in the phase plane | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=8) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L1252) |
-| 9. Periodic orbits and limit cycles | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=9) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L1422) |
-| 10. The Hopf normal form | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=10) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L1600) |
-| 11. The Lorenz system | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=11) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L1798) |
-| 12. The logistic map | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=12) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L2004) |
-| 13. Chaos in the binary shift | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=13) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L2229) |
-| 14. The Cantor set and fractal scaling | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=14) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L2363) |
-| 15. The Hénon map | [Study page](https://aitobit.github.io/math-books/Study/NonlinearDynamics/?chapter=15) | [Lean source](https://aitobit.github.io/math-books/Study/NonlinearDynamics/source.html#L2606) |
-
-## Sampling Techniques
-
-[Study edition](https://aitobit.github.io/math-books/Study/SamplingTechniques/) · [PDF](Year%204/Semester%202/SamplingTechniques_Lean4.pdf) · [Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html)
-
-| Chapter | Read | Proofs |
-| --- | --- | --- |
-| 1. Design averages | [Study page](https://aitobit.github.io/math-books/Study/SamplingTechniques/?chapter=1) | [Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html#L25) |
-| 2. Simple random samples | [Study page](https://aitobit.github.io/math-books/Study/SamplingTechniques/?chapter=2) | [Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html#L192) |
-| 3. Variance without replacement | [Study page](https://aitobit.github.io/math-books/Study/SamplingTechniques/?chapter=3) | [Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html#L360) |
-| 4. Proportions and sample size | [Study page](https://aitobit.github.io/math-books/Study/SamplingTechniques/?chapter=4) | [Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html#L571) |
-| 5. Stratified allocation | [Study page](https://aitobit.github.io/math-books/Study/SamplingTechniques/?chapter=5) | [Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html#L741) |
-| 6. Ratio estimation | [Study page](https://aitobit.github.io/math-books/Study/SamplingTechniques/?chapter=6) | [Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html#L901) |
-| 7. Difference and regression estimation | [Study page](https://aitobit.github.io/math-books/Study/SamplingTechniques/?chapter=7) | [Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html#L1086) |
-| 8. Systematic sampling | [Study page](https://aitobit.github.io/math-books/Study/SamplingTechniques/?chapter=8) | [Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html#L1276) |
-| 9. Clusters of unequal sizes | [Study page](https://aitobit.github.io/math-books/Study/SamplingTechniques/?chapter=9) | [Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html#L1461) |
-| 10. Two-stage sampling | [Study page](https://aitobit.github.io/math-books/Study/SamplingTechniques/?chapter=10) | [Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html#L1643) |
-| 11. Nonresponse and bias | [Study page](https://aitobit.github.io/math-books/Study/SamplingTechniques/?chapter=11) | [Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html#L1849) |
-| 12. Calibration and unequal inclusion | [Study page](https://aitobit.github.io/math-books/Study/SamplingTechniques/?chapter=12) | [Lean source](https://aitobit.github.io/math-books/Study/SamplingTechniques/source.html#L2009) |

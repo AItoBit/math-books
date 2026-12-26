@@ -22,6 +22,10 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.Operators",
   "MathBooks.Physics",
   "MathBooks.AlgebraicTopology",
+  "MathBooks.FunctionalAnalysis",
+  "MathBooks.NonlinearDynamics",
+  "MathBooks.SamplingTechniques",
+  "MathBooks.TopologySeminar",
   "MathBooks.ComplexAnalysis",
   "MathBooks.MeasureIntegration",
   "MathBooks.SmoothManifolds",
@@ -63,6 +67,18 @@ title = "Physics"
 
 [modules."MathBooks.AlgebraicTopology"]
 title = "Algebraic Topology"
+
+[modules."MathBooks.FunctionalAnalysis"]
+title = "Functional Analysis"
+
+[modules."MathBooks.NonlinearDynamics"]
+title = "Nonlinear Dynamics and Chaos"
+
+[modules."MathBooks.SamplingTechniques"]
+title = "Sampling Techniques"
+
+[modules."MathBooks.TopologySeminar"]
+title = "Algebraic Topology · proof seminar"
 
 [modules."MathBooks.ComplexAnalysis"]
 title = "Complex Analysis"

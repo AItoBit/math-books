@@ -2,7 +2,6 @@
 
 from pathlib import Path
 import re
-import archives
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = "https://aitobit.github.io/math-books/MathBooks/"
@@ -15,8 +14,8 @@ def catalog():
             "Use the PDF link for a printable copy.", ""]
     covered = []
     for title, module, pdf in re.findall(
-            r"- \*\*(.+?)\*\* \(\[Verso page\]\(" + re.escape(PAGES) +
-            r"(\w+)/\)\) \(\[PDF\]\(([^)]+)\)", readme):
+            r"- \*\*\[([^\]]+)\]\(" + re.escape(PAGES) +
+            r"(\w+)/\)\*\* \(\[PDF\]\(([^)]+)\)", readme):
         path = ROOT / "MathBooks" / f"{module}.lean"
         if not path.is_file():
             raise ValueError(f"Unknown course {module}")
@@ -40,18 +39,6 @@ def catalog():
         rows.append("")
     if sorted(covered) != sorted(f.stem for f in (ROOT / "MathBooks").glob("*.lean")):
         raise ValueError("Check that every Verso book has one row in the main README")
-    for module, (title, _, _) in archives.ARCHIVES.items():
-        base = f"https://aitobit.github.io/math-books/Study/{module}/"
-        _, _, headings = archives.read(module)
-        rows.extend([f"## {title}", "",
-                     f"[Study edition]({base}) · [PDF](Year%204/Semester%202/{module}_Lean4.pdf) · "
-                     f"[Lean source]({base}source.html)", "",
-                     "| Chapter | Read | Proofs |", "| --- | --- | --- |"])
-        for n, (line, heading) in enumerate(headings, 1):
-            name = heading[3:].replace("|", r"\|")
-            rows.append(f"| {name} | [Study page]({base}?chapter={n}) "
-                        f"| [Lean source]({base}source.html#L{line}) |")
-        rows.append("")
     return "\n".join(rows)
 
 

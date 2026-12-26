@@ -12,7 +12,7 @@ LIGHT = "#C4D7DC"
 PAPER = "#F3F7F6"
 
 CAPTIONS = {
-    "AlgebraicTopology": "Joining rows or columns first gives the same square. Move the two nonconstant cubes from the diagonal to the opposite corners to see the commutativity argument.",
+    "TopologySeminar": "Joining rows or columns first gives the same square. Move the two nonconstant cubes from the diagonal to the opposite corners to see the commutativity argument.",
     "ComplexAnalysis": "Squaring doubles the angle and squares the radius. The two opposite inputs shown here have the same image, even though each has its own local inverse branch.",
     "MeasureIntegration": "Eight left rectangles for the increasing function x squared on the unit interval. The uncovered strips measure the difference between the lower sum and the integral.",
     "SmoothManifolds": "The curve t ↦ (t, t²) and its tangent at t = 1. Its velocity at that point is (1, 2). The vertical gap from the tangent is the square of the horizontal displacement.",
@@ -63,7 +63,7 @@ class Plate:
         getattr(self, self.module)()
         output.write_text("\n".join(self.svg + ["</svg>"]) + "\n", encoding="utf-8")
 
-    def AlgebraicTopology(self):
+    def TopologySeminar(self):
         for x, letters, caption in [(47, "aeeb", "Same product"), (281, "eabe", "Reverse order")]:
             for i, t in enumerate(letters):
                 u, v = x + 72 * (i % 2), 43 + 72 * (1 - i // 2)

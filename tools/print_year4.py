@@ -26,7 +26,7 @@ KEYS = ("Lemma", "Theorem", "Proof", "Example", "Exercise", "Solution", "Hint",
         "Workshop", "Definition", "Problem", "Construction", "Counterexample",
         "Reading routes", "Conventions", "Scope")
 TITLES = {
-    "AlgebraicTopology": "Which information survives a deformation?",
+    "TopologySeminar": "Which information survives a deformation?",
     "SmoothManifolds": "How does velocity change with coordinates?",
     "ComplexAnalysis": "What does one complex derivative determine?",
     "MeasureIntegration": "When does the integral commute with a limit?",

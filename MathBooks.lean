@@ -1,3 +1,7 @@
+import MathBooks.AlgebraicTopology
+import MathBooks.FunctionalAnalysis
+import MathBooks.NonlinearDynamics
+import MathBooks.SamplingTechniques
 import MathBooks.Discrete
 import MathBooks.LinearAlgebra
 import MathBooks.RealAnalysis
@@ -8,7 +12,8 @@ import MathBooks.CalculusPractice
 import MathBooks.Geometry
 import MathBooks.Operators
 import MathBooks.Physics
-import MathBooks.AlgebraicTopology
+
+import MathBooks.TopologySeminar
 import MathBooks.ComplexAnalysis
 import MathBooks.MeasureIntegration
 import MathBooks.SmoothManifolds
@@ -17,13 +22,12 @@ import MathBooks.StochasticProcesses
 /-!
 # Math Books
 
-Choose a book and a chapter. Each section pairs a short mathematical argument
-with Lean code. Hover over a tactic to inspect its proof state, or select a
-page to read the original argument and diagrams.
+Choose a title to open its Verso edition. The chapter links open the
+corresponding pages of each book. Hover over a live tactic for its proof state.
 
-The proofs here cover selected results. Some use exact rational numbers or
-finite examples to isolate one step of a larger argument. The printed proofs
-in the source books are separate from the code checked in this edition.
+The Year 1 companions formalize selected arguments. The Year 4 books include
+the complete English arguments and Lean listings for every numbered result.
+Choose Study mode to open the exercises, hints, solutions and downloadable source.
 
 ## Year 1 · Semester 1
 
@@ -43,22 +47,20 @@ in the source books are separate from the code checked in this edition.
 
 ## Year 4 · Semester 2
 
+ * [Algebraic Topology](MathBooks/AlgebraicTopology/) — From paths and cycles to higher homotopy
+ * [Functional Analysis](MathBooks/FunctionalAnalysis/) — Approximation, Hilbert spaces and operators
+ * [Nonlinear Dynamics and Chaos](MathBooks/NonlinearDynamics/) — Flows, bifurcations and discrete systems
+ * [Sampling Techniques](MathBooks/SamplingTechniques/) — Finite populations, estimators and survey design
+
+## Year 4 · Semester 2 · Live Mathlib proofs
+
 Follow a reading route or open a chapter to work through its proofs. Each PDF includes
 a declaration index. The scope notes give the hypotheses and limits of each formalization.
 
- * [Algebraic Topology](MathBooks/AlgebraicTopology/) — Deformations, chains and higher homotopy
+ * [Algebraic Topology · proof seminar](MathBooks/TopologySeminar/) — Deformations, chains and higher homotopy
  * [Complex Analysis](MathBooks/ComplexAnalysis/) — Holomorphic functions, integration and continuation
  * [Measure and Integration](MathBooks/MeasureIntegration/) — From tagged sums to probability
  * [Smooth Manifolds](MathBooks/SmoothManifolds/) — Coordinates, flows and differential forms
  * [Stochastic Processes](MathBooks/StochasticProcesses/) — Counting, Markov chains and martingales
-
-## Year 4 · Independent study editions
-
-These four books use a separate Lean toolchain. Their readers include a practice mode.
-
- * [Algebraic Topology · extended edition](Study/AlgebraicTopology/)
- * [Functional Analysis](Study/FunctionalAnalysis/)
- * [Nonlinear Dynamics and Chaos](Study/NonlinearDynamics/)
- * [Sampling Techniques](Study/SamplingTechniques/)
 
 -/

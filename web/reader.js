@@ -30,7 +30,7 @@
     diagram.width = 472;
     diagram.height = 210;
     diagram.alt = {
-      AlgebraicTopology: "Two squares with the unit in opposite corners illustrate interchange.",
+      TopologySeminar: "Two squares with the unit in opposite corners illustrate interchange.",
       ComplexAnalysis: "Two antipodal inputs have the same square.",
       MeasureIntegration: "Eight left rectangles lie beneath the graph of x squared.",
       SmoothManifolds: "The parabola and its tangent at (1, 1) have the same slope there.",

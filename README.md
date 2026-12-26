@@ -1,38 +1,46 @@
 # Math Books
 
-**[Read all ten books in Verso](https://aitobit.github.io/math-books/)**
+**[Read all fourteen books in Verso](https://aitobit.github.io/math-books/)**
 
-Choose *Verso page* to read a book online, *PDF* for the original pages, or *Lean source* for the proofs. In Verso, hover over a tactic to see the proof state. Select a semester below for links to individual chapters.
+Select a **book title** to open its Verso page. Choose a semester for individual chapter links. Each book also has a PDF and Lean source. Year 4 includes a searchable study mode with hints, full solutions and downloadable proofs.
 
 ## [Year 1](Year%201)
 
 ### [Semester 1](Year%201/Semester%201)
 
-- **Discrete Mathematics with Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/)) ([PDF](Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf)) ([Lean source](MathBooks/Discrete.lean))
-- **Linear Algebra** ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/)) ([PDF](Year%201/Semester%201/Linear_Algebra%281%29.pdf)) ([Lean source](MathBooks/LinearAlgebra.lean))
-- **Real Analysis — Functions of One Real Variable** ([Verso page](https://aitobit.github.io/math-books/MathBooks/RealAnalysis/)) ([PDF](Year%201/Semester%201/One_Variable_Real_Analysis.pdf)) ([Lean source](MathBooks/RealAnalysis.lean))
-- **Statistics with Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/)) ([PDF](Year%201/Semester%201/Statistics_with_Lean_4.pdf)) ([Lean source](MathBooks/Statistics.lean))
-- **Statistics practice booklet** ([Verso page](https://aitobit.github.io/math-books/MathBooks/StatisticsPractice/)) ([PDF](Year%201/Semester%201/Statistics_Practice.pdf)) ([Lean source](MathBooks/StatisticsPractice.lean))
+- **[Discrete Mathematics with Lean 4](https://aitobit.github.io/math-books/MathBooks/Discrete/)** ([PDF](Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf)) ([Lean source](MathBooks/Discrete.lean))
+- **[Linear Algebra](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/)** ([PDF](Year%201/Semester%201/Linear_Algebra%281%29.pdf)) ([Lean source](MathBooks/LinearAlgebra.lean))
+- **[Real Analysis — Functions of One Real Variable](https://aitobit.github.io/math-books/MathBooks/RealAnalysis/)** ([PDF](Year%201/Semester%201/One_Variable_Real_Analysis.pdf)) ([Lean source](MathBooks/RealAnalysis.lean))
+- **[Statistics with Lean 4](https://aitobit.github.io/math-books/MathBooks/Statistics/)** ([PDF](Year%201/Semester%201/Statistics_with_Lean_4.pdf)) ([Lean source](MathBooks/Statistics.lean))
+- **[Statistics practice booklet](https://aitobit.github.io/math-books/MathBooks/StatisticsPractice/)** ([PDF](Year%201/Semester%201/Statistics_Practice.pdf)) ([Lean source](MathBooks/StatisticsPractice.lean))
 
 ### [Semester 2](Year%201/Semester%202)
 
-- **Calculus II — Linear Algebra and Multivariable Calculus** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/)) ([PDF](Year%201/Semester%202/Calculus_II_Lean4.pdf)) ([Lean source](MathBooks/Calculus.lean))
-- **Calculus II practice booklet** ([Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/)) ([PDF](Year%201/Semester%202/Calculus_II_Practice.pdf)) ([Lean source](MathBooks/CalculusPractice.lean))
-- **Geometry in Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Geometry/)) ([PDF](Year%201/Semester%202/Geometry_in_Lean_4.pdf)) ([Lean source](MathBooks/Geometry.lean))
-- **Linear Algebra — From Vector Spaces to Tensors** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/)) ([PDF](Year%201/Semester%202/Linear_Algebra_with_Lean4.pdf)) ([Lean source](MathBooks/Operators.lean))
-- **Physics in Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Physics/)) ([PDF](Year%201/Semester%202/Physics_in_Lean.pdf)) ([Lean source](MathBooks/Physics.lean))
+- **[Calculus II — Linear Algebra and Multivariable Calculus](https://aitobit.github.io/math-books/MathBooks/Calculus/)** ([PDF](Year%201/Semester%202/Calculus_II_Lean4.pdf)) ([Lean source](MathBooks/Calculus.lean))
+- **[Calculus II practice booklet](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/)** ([PDF](Year%201/Semester%202/Calculus_II_Practice.pdf)) ([Lean source](MathBooks/CalculusPractice.lean))
+- **[Geometry in Lean 4](https://aitobit.github.io/math-books/MathBooks/Geometry/)** ([PDF](Year%201/Semester%202/Geometry_in_Lean_4.pdf)) ([Lean source](MathBooks/Geometry.lean))
+- **[Linear Algebra — From Vector Spaces to Tensors](https://aitobit.github.io/math-books/MathBooks/Operators/)** ([PDF](Year%201/Semester%202/Linear_Algebra_with_Lean4.pdf)) ([Lean source](MathBooks/Operators.lean))
+- **[Physics in Lean 4](https://aitobit.github.io/math-books/MathBooks/Physics/)** ([PDF](Year%201/Semester%202/Physics_in_Lean.pdf)) ([Lean source](MathBooks/Physics.lean))
 
-## Years 2–4
-
-These semesters have no books yet.
+## Years 2 and 3
 
 - **Year 2** · [Semester 1](Year%202/Semester%201) · [Semester 2](Year%202/Semester%202)
 - **Year 3** · [Semester 1](Year%203/Semester%201) · [Semester 2](Year%203/Semester%202)
-- **Year 4** · [Semester 1](Year%204/Semester%201) · [Semester 2](Year%204/Semester%202)
+
+## [Year 4](Year%204)
+
+[Semester 1](Year%204/Semester%201)
+
+### [Semester 2](Year%204/Semester%202)
+
+- **[Algebraic Topology](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/)** ([PDF](Year%204/Semester%202/AlgebraicTopology_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean)) ([Study mode](https://aitobit.github.io/math-books/study/AlgebraicTopology/)) ([Project](Year%204/Semester%202/AlgebraicTopology_Project.zip))
+- **[Functional Analysis](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/)** ([PDF](Year%204/Semester%202/FunctionalAnalysis_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean)) ([Study mode](https://aitobit.github.io/math-books/study/FunctionalAnalysis/)) ([Project](Year%204/Semester%202/FunctionalAnalysis_Project.zip))
+- **[Nonlinear Dynamics and Chaos](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/)** ([PDF](Year%204/Semester%202/NonlinearDynamics_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean)) ([Study mode](https://aitobit.github.io/math-books/study/NonlinearDynamics/)) ([Project](Year%204/Semester%202/NonlinearDynamics_Project.zip))
+- **[Sampling Techniques](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/)** ([PDF](Year%204/Semester%202/SamplingTechniques_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean)) ([Study mode](https://aitobit.github.io/math-books/study/SamplingTechniques/)) ([Project](Year%204/Semester%202/SamplingTechniques_Project.zip))
 
 ## About the edition
 
-The [Lean 4 edition](MathBooks.lean) uses [Verso](https://verso.lean-lang.org/) to present worked proofs across 130 chapters and parts. The ten companions contain 159 checked theorems. Some prove a special case or isolate one step using rational numbers. The reader also includes all 1,585 original pages, with diagrams and printed proofs beyond the scope of these formalizations.
+The [Verso library](MathBooks.lean) contains 14 books and practice volumes, with 196 chapters and parts across 2,217 PDF pages. The ten Year 1 companions formalize selected examples. The four Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 ## Build the web edition
 
@@ -45,4 +53,4 @@ python -m http.server 8000 --bind 127.0.0.1 --directory .lake/build/literate-htm
 
 Open [the local edition](http://127.0.0.1:8000/). The first build fetches the pinned Lean and Verso dependencies and a checksum-verified copy of Mozilla PDF.js. After that, the site can be served offline. For static hosting, copy the contents of `.lake/build/literate-html/` together.
 
-Run `lake build` to check the Lean proofs alone. The book sources use Lean's standard library. The [build script](tools/build.py) invokes `lake build :literateHtml`, adds the PDFs and reader assets, and checks the links. The structure follows [Terence Tao’s Analysis project](https://github.com/teorth/analysis) and uses [Verso literate programming](https://github.com/leanprover/verso/blob/v4.36.0/doc/UsersGuide/Literate.lean).
+The root build checks the live standard-library proofs with Lean 4.36 and renders the Year 4 listings. Each Year 4 project includes its own executable Lean 4.28 source, Mathlib dependency and axiom audit. Run the verification commands in the extracted course directory to recheck those proofs. The [build script](tools/build.py) invokes `lake build :literateHtml`, adds the PDFs and reader assets, and checks the links. The structure follows [Terence Tao’s Analysis project](https://github.com/teorth/analysis) and uses [Verso literate programming](https://github.com/leanprover/verso/blob/v4.36.0/doc/UsersGuide/Literate.lean).

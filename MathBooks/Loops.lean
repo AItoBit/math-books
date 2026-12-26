@@ -137,7 +137,7 @@ theorem unique_affine_representative (p : ℝ) [Fact (0 < p)] (u : ℝ)
     (γ : Path (u : AddCircle p) u) :
     ∃! n : ℤ, γ.Homotopic (AddCircle.zsmulLoop p u n) := by
   refine ⟨AddCircle.windingNumber (FundamentalGroup.fromPath (.mk γ)), ?_, ?_⟩
-  · rw [turns_classify, affine_turns]
+  · exact (turns_classify _ _).mpr (affine_turns p u _).symm
   · intro n hn
     rw [turns_classify, affine_turns] at hn
     exact hn.symm
@@ -188,7 +188,7 @@ theorem inside_component (hr : 0 < r) {a : ℂ} (ha : ‖a‖ < r) :
     exact radius_barrier isPreconnected_connectedComponentIn
       (connectedComponentIn_subset _ _) (mem_connectedComponentIn ha.ne) hb ha
   · have h : IsConnected {z : ℂ | ‖z‖ < r} := by
-      simpa only [Metric.ball, dist_zero_right] using (isConnected_ball (x := (0 : ℂ)) hr)
+      simpa only [Metric.ball, dist_zero_right] using (Metric.isConnected_ball (x := (0 : ℂ)) hr)
     exact h.isPreconnected.subset_connectedComponentIn ha (fun _ hz ↦ LT.lt.ne hz)
 
 /-!
@@ -204,7 +204,7 @@ strictly positive norm is a unit direction.
 theorem outside_paths (hr : 0 ≤ r) : IsPathConnected {z : ℂ | r < ‖z‖} := by
   let F : Circle × ℝ → ℂ := fun v ↦ (v.2 : ℂ) * (v.1 : ℂ)
   have hF : Continuous F :=
-    (Complex.continuous_ofReal.comp continuous_snd).mul (continuous_subtypeVal.comp continuous_fst)
+    (Complex.continuous_ofReal.comp continuous_snd).mul (continuous_subtype_val.comp continuous_fst)
   have hS : IsPathConnected ((univ : Set Circle) ×ˢ Ioi r) :=
     isPathConnected_univ.prod ((convex_Ioi r).isPathConnected nonempty_Ioi)
   have he : F '' ((univ : Set Circle) ×ˢ Ioi r) = {z : ℂ | r < ‖z‖} := by
@@ -456,6 +456,8 @@ general polygons and invariants distinguishing the resulting forms.
 
 theorem square_surface_properties : CompactSpace GluedSquare ∧ PathConnectedSpace GluedSquare := by
   have hq : IsQuotientMap sew := isQuotientMap_quot_mk
+  letI : PathConnectedSpace I := isPathConnected_iff_pathConnectedSpace.mp
+    ((convex_Icc (0 : ℝ) 1).isPathConnected ⟨0, by simp⟩)
   exact ⟨hq.surjective.compactSpace hq.continuous,
     hq.surjective.pathConnectedSpace hq.continuous⟩
 
@@ -603,10 +605,10 @@ theorem pointed_classification [PathConnectedSpace E] [LocallyPathConnectedSpace
   constructor
   · rintro ⟨h, hab, hqf⟩
     refine le_antisymm
-      (subgroup_inclusion ⟨p, hp.continuous⟩ ⟨q, hq.continuous⟩ ha hb h.toContinuousMap hab
+      (subgroup_inclusion ⟨p, hp.continuous⟩ ⟨q, hq.continuous⟩ ha hb ⟨h, h.continuous⟩ hab
         (DFunLike.coe_injective hqf)) ?_
     refine subgroup_inclusion ⟨q, hq.continuous⟩ ⟨p, hp.continuous⟩ hb ha
-      h.symm.toContinuousMap (h.symm_apply_eq.mpr hab.symm) ?_
+      ⟨h.symm, h.symm.continuous⟩ (h.symm_apply_eq.mpr hab.symm) ?_
     ext y
     simpa using (congrFun hqf (h.symm y)).symm
   · intro h

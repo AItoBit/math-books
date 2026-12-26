@@ -6,8 +6,8 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Real
 
 open scoped BigOperators Matrix
 

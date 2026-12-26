@@ -1,6 +1,9 @@
 -- Adapted and extended Lean proofs from AItoBit/mathematics, third year.
 -- Source revision 18864285e68a6fa27bd9a294659cf79518f14324 (Apache-2.0).
 import Mathlib.Tactic.NormNum
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Topology.Algebra.Module.Cardinality
+import Mathlib.Analysis.Real.Cardinality
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.MeasureTheory.Integral.Prod
@@ -250,7 +253,8 @@ theorem law_of_processing [MeasurableSpace E] [MeasurableSpace G]
     (μ.map X).map g = μ.map (g ∘ X) := by
   ext B hB
   rw [pushforward_on_events _ hg hB, pushforward_on_events _ hX (hg hB),
-    pushforward_on_events _ (composition_measurable hX hg) hB] <;> rfl
+    pushforward_on_events _ (composition_measurable hX hg) hB]
+  rfl
 
 /-!
 Exercise. Express the mass up to and including threshold b under the law of a
@@ -286,7 +290,7 @@ theorem equal_on_tests {μ ν : Measure Ω} [IsFiniteMeasure μ]
     {C : Set (Set Ω)} (hg : ‹MeasurableSpace Ω› = generateFrom C) (hp : IsPiSystem C)
     (hu : univ ∈ C) (h : ∀ A ∈ C, μ A = ν A) : μ = ν := by
   exact Measure.ext_of_generateFrom_of_iUnion C (fun _ : ℕ ↦ univ) hg hp
-    (by simp) (fun _ ↦ hu) (fun _ ↦ measure_ne_top _ _) h
+    (Set.iUnion_const univ) (fun _ ↦ hu) (fun _ ↦ measure_ne_top _ _) h
 
 /-!
 Workshop. Two measurable sensors on one probability space have equal
@@ -305,7 +309,7 @@ theorem identify_laws [MeasurableSpace E] {μ : Measure Ω} [IsProbabilityMeasur
     {X Y : Ω → E} (hX : Measurable X) (hY : Measurable Y)
     {C : Set (Set E)} (hg : ‹MeasurableSpace E› = generateFrom C) (hp : IsPiSystem C)
     (hu : univ ∈ C) (h : ∀ A ∈ C, μ (X ⁻¹' A) = μ (Y ⁻¹' A)) : μ.map X = μ.map Y := by
-  haveI : IsProbabilityMeasure (μ.map X) :=
+  have : IsProbabilityMeasure (μ.map X) :=
     (Measure.isProbabilityMeasure_map_iff hX.aemeasurable).2 inferInstance
   apply equal_on_tests hg hp hu
   intro A hA
@@ -1029,10 +1033,12 @@ for the first observer.
 theorem tower {m₁ m₂ : MeasurableSpace Ω} (hle : m₁ ≤ m₂) (hm₂ : m₂ ≤ mΩ)
     {X : Ω → ℝ} (hX : Integrable X P) :
     P[P[X | m₂] | m₁] =ᵐ[P] P[X | m₁] := by
-  apply cond_exp_unique (hle.trans hm₂) hX integrable_condExp stronglyMeasurable_condExp
+  letI : MeasurableSpace Ω := mΩ
+  refine cond_exp_unique (mΩ := mΩ) (hle.trans hm₂) hX
+    integrable_condExp stronglyMeasurable_condExp ?_
   intro A hA
-  rw [cond_exp_integral_identity (hle.trans hm₂) integrable_condExp hA,
-    cond_exp_integral_identity hm₂ hX (hle A hA)]
+  exact (setIntegral_condExp (hle.trans hm₂) integrable_condExp hA).trans
+    (setIntegral_condExp hm₂ hX (hle A hA))
 
 /-!
 Workshop. Average an observer's conditional probability over all outcomes.
@@ -1048,9 +1054,8 @@ recovers the unconditional probability.
 
 theorem recover_probability (hm : m ≤ mΩ) {A : Set Ω} (hA : MeasurableSet[mΩ] A) :
     (∫ x, P[A.indicator (1 : Ω → ℝ) | m] x ∂P) = P.real A := by
-  have hi : Integrable (A.indicator (1 : Ω → ℝ)) P := (integrable_const 1).indicator hA
-  have h := cond_exp_integral_identity hm hi (MeasurableSet.univ : MeasurableSet[m] univ)
-  simpa only [setIntegral_univ, expectation_indicator hA] using h
+  letI : MeasurableSpace Ω := mΩ
+  rw [integral_condExp hm, integral_indicator_one hA]
 
 end Information
 

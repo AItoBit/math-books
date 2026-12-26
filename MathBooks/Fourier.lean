@@ -131,7 +131,7 @@ theorem traveling_time_derivative (F G : ℝ → ℝ) (x t a b : ℝ)
   have hplus := (hasDerivAt_id t).const_add x
   have hminus := (hasDerivAt_id t).const_sub x
   have h := (hF.comp t hplus).add (hG.comp t hminus)
-  simpa [Function.comp_def, id, sub_eq_add_neg] using h
+  simpa [Function.comp_def, id, sub_eq_add_neg] using! h
 
 /-!
 Lemma. The position derivative of the same sum is the sum of the two
@@ -147,7 +147,7 @@ theorem traveling_space_derivative (F G : ℝ → ℝ) (x t a b : ℝ)
   have hplus := (hasDerivAt_id x).add_const t
   have hminus := (hasDerivAt_id x).sub_const t
   have h := (hF.comp x hplus).add (hG.comp x hminus)
-  simpa [Function.comp_def, id] using h
+  simpa [Function.comp_def, id] using! h
 
 /-!
 Workshop. Show that the second time derivative equals the second space
@@ -180,7 +180,7 @@ theorem traveling_wave_equation (F G F₁ G₁ F₂ G₂ : ℝ → ℝ)
   have hm := (hG₁ (x - t)).comp t ((hasDerivAt_id t).const_sub x)
   have htime : HasDerivAt (fun s => F₁ (x + s) - G₁ (x - s))
       (F₂ (x + t) + G₂ (x - t)) t := by
-    simpa [Function.comp_def, id, sub_eq_add_neg] using hp.sub hm
+    simpa [Function.comp_def, id, sub_eq_add_neg] using! hp.sub hm
   rw [ht, hx, htime.deriv,
     (traveling_space_derivative F₁ G₁ x t _ _ (hF₁ _) (hG₁ _)).deriv]
 
@@ -480,7 +480,7 @@ theorem phase_ne_one {k : ℤ} (hk : k ≠ 0) {γ : ℝ} (hγ : Irrational γ) :
     exact mul_ne_zero (mul_ne_zero (by norm_num) (by exact_mod_cast Real.pi_ne_zero)) Complex.I_ne_zero
   have he : (k : ℂ) * (γ : ℂ) = (m : ℂ) := mul_right_cancel₀ hπ hm
   have hr : (k : ℝ) * γ = (m : ℝ) := by exact_mod_cast he
-  apply (irrational_iff_ne_rational γ).mp hγ m k
+  apply (irrational_iff_ne_rational γ).mp hγ m k hk
   exact (eq_div_iff (by exact_mod_cast hk : (k : ℝ) ≠ 0)).mpr ((mul_comm _ _).trans hr)
 
 /-!
@@ -777,7 +777,7 @@ theorem cyclic_inversion (f : ZMod N → ℂ) (x : ZMod N) :
     (∑ k : ZMod N, ZMod.stdAddChar (x * k) * cyclicCoeff f k) = f x := by
   have h := congrFun ((ZMod.dft (N := N) (E := ℂ)).symm_apply_apply f) x
   rw [ZMod.invDFT_apply] at h
-  simp only [cyclicCoeff, smul_eq_mul, mul_left_comm (ZMod.stdAddChar _), ← mul_sum]
+  simp only [cyclicCoeff, mul_left_comm (ZMod.stdAddChar _), ← mul_sum]
   simpa only [smul_eq_mul, mul_comm x] using h
 
 /-!

@@ -1,5 +1,6 @@
 """Build the Verso edition and stage the same ten PDFs for offline reading."""
 
+from third_year import audit
 from base64 import b64decode
 from hashlib import sha512
 from html.parser import HTMLParser
@@ -110,6 +111,7 @@ def verify():
 
 if __name__ == "__main__":
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+    audit()
     if os.name == "nt":
         # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro
         # needs LEAN_EXPORTING for its two functions to appear in the DLL.

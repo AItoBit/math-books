@@ -21,6 +21,14 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.Geometry",
   "MathBooks.Operators",
   "MathBooks.Physics",
+  "MathBooks.Probability",
+  "MathBooks.Topology",
+  "MathBooks.Loops",
+  "MathBooks.Equations",
+  "MathBooks.Curves",
+  "MathBooks.Fourier",
+  "MathBooks.Numerical",
+  "MathBooks.Operations",
 ]
 
 [modules."MathBooks"]
@@ -55,3 +63,27 @@ title = "Vector Spaces and Tensors"
 
 [modules."MathBooks.Physics"]
 title = "Physics"
+
+[modules."MathBooks.Probability"]
+title = "Probability and Measure"
+
+[modules."MathBooks.Topology"]
+title = "General Topology"
+
+[modules."MathBooks.Loops"]
+title = "Loops, Surfaces and Coverings"
+
+[modules."MathBooks.Equations"]
+title = "Differential Equations and Boundary Data"
+
+[modules."MathBooks.Curves"]
+title = "Differential Geometry of Curves and Surfaces"
+
+[modules."MathBooks.Fourier"]
+title = "Fourier Analysis"
+
+[modules."MathBooks.Numerical"]
+title = "Numerical Analysis"
+
+[modules."MathBooks.Operations"]
+title = "Operations Research"

@@ -1,4 +1,4 @@
-name: Check Lean and build Verso
+name: Check Lean and publish Verso
 
 on:
   push:
@@ -25,3 +25,26 @@ jobs:
           name: math-books-verso
           path: .lake/build/literate-html/
           if-no-files-found: error
+      - name: Prepare the Pages site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .lake/build/literate-html/
+
+  deploy:
+    needs: books
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: Publish the Verso edition
+        id: deployment
+        uses: actions/deploy-pages@v5

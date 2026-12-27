@@ -21,12 +21,15 @@ def stage(out, report):
     shutil.copyfile(AUDIT, dest / "verification.json")
     results = report["declarations"]
     titles = {n: title for n, title, _ in chapters(MODULE, COUNT)}
+    counts = report["items"]
     page = ['<!doctype html><html lang="en"><meta charset="utf-8">',
             '<meta name="viewport" content="width=device-width,initial-scale=1">',
             '<title>Proof index · Linear Algebra</title><link rel="stylesheet" href="../../books.css">',
             '<main class="proof-index"><a href="../../read/linear-algebra/">← Linear Algebra</a>',
             '<h1>Proof index</h1>',
-            f'<p>Lean checked {len(results):,} named declarations. Each entry links to the exact '
+            f'<p>Lean checked {len(results):,} named declarations for {counts["Theorem"]} theorems, '
+            f'{counts["Lemma"]} lemmas, {counts["Example"]} examples and {counts["Exercise"]} exercises. '
+            'Each entry links to the exact '
             'statement in the Lean source and the page where the listing begins. The dependencies '
             'come from <code>#print axioms</code>. Scope notes in the book identify special cases '
             'and hypotheses. Lean checks the formal statements. The interpretation of a model '
@@ -42,7 +45,7 @@ def stage(out, report):
         for name, row in results.items():
             if row["chapter"] == n:
                 page.append(f'<dt><a href="{source}#L{row["line"]}"><code>{escape(name)}</code></a></dt>'
-                            f'<dd><a href="../../books/LinearAlgebra.pdf#page={row["page"]}">'
+                            f'<dd>{row["role"]} · <a href="../../books/LinearAlgebra.pdf#page={row["page"]}">'
                             f'p. {row["page"]}</a> · {", ".join(row["axioms"]) or "No axioms"}</dd>')
         page.append('</dl>')
     (dest / "index.html").write_text("\n".join(page + ["</main></html>"]), encoding="utf-8")

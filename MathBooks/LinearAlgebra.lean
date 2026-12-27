@@ -151,8 +151,12 @@ as ‘there exists’. An implication P ⇒ Q rules out P true with Q false. Its
 ¬Q ⇒ ¬P, rules out precisely the same case.
 
 Example. Over the reals, 3x = 3y forces equality. At a = 0 every pair satisfies the
-equation.
+equation. Divide by the nonzero scalar 3. Multiplication by zero would send both sides to
+zero whatever x and y were.
 -/
+
+theorem f01Real (x y : ℝ) (h : 3*x = 3*y) : x = y := by
+  linarith
 
 /-!
 Theorem. In a field, ax = ay and a ≠ 0 imply x = y.
@@ -193,9 +197,6 @@ uniqueness.
 theorem f01Residue (x : Fin 5) : 3 * x = 1 ↔ x = 2 := by
   revert x
   decide
-
-theorem f01Real (x y : ℝ) (h : 3*x = 3*y) : x = y := by
-  linarith
 
 /-!
 Exercise. Can zero distinguish 1 from 0 by multiplication in a field?
@@ -357,8 +358,15 @@ under addition with scalar action satisfying 1v = v, (ab)v = a(bv), a(u+v) = au+
 tuples. A linear combination is a finite sum of scalar multiples. In ℝ² the opposite corner
 of the parallelogram on u,v is u+v because the paths u then v and v then u agree.
 
-Example. For v = (1,−2), adding 3v and −v gives (2,−4) = 2v.
+Example. For v = (1,−2), adding 3v and −v gives (2,−4) = 2v. In the first coordinate add 3
+and −1. In the second add −6 and 2. The two sums are exactly twice the entries of v.
 -/
+
+theorem f02Twice (v : ℝ × ℝ) : (3 : ℝ) • v + -v = (2 : ℝ) • v := by
+  module
+
+theorem f02Point : (2 : ℝ) • ((1, -2) : ℝ × ℝ) = (2, -4) := by
+  ext <;> norm_num
 
 /-!
 Theorem. For any vector v over K, av + bv = (a + b)v.
@@ -400,12 +408,6 @@ Solution. The two coordinates require a + b = 7 and a − b = 1. Adding gives a 
 theorem f02Weights (a b : ℝ) :
     (a + b = 7 ∧ a - b = 1) ↔ (a = 4 ∧ b = 3) := by
   constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith
-
-theorem f02Twice (v : ℝ × ℝ) : (3 : ℝ) • v + -v = (2 : ℝ) • v := by
-  module
-
-theorem f02Point : (2 : ℝ) • ((1, -2) : ℝ × ℝ) = (2, -4) := by
-  ext <;> norm_num
 
 /-!
 Exercise. In the binary plane, add (1,1) and (1,0).
@@ -746,7 +748,14 @@ three-space is ax+by+cz=d with at least one coefficient nonzero. Substituting a 
 this equation gives a single scalar equation.
 
 Example. The midpoint of (0,2) and (4,0) is (2,1). Shifting both by (1,1) moves it to (3,2).
+Average the two x coordinates and the two y coordinates separately. A common shift is added
+twice in the numerator and divided by two.
 -/
+
+theorem f03Shift :
+    (((0+4)/2, (2+0)/2) : ℝ × ℝ) = (2,1) ∧
+    (((0+1+(4+1))/2, (2+1+(0+1))/2) : ℝ × ℝ) = (3,2) := by
+  norm_num
 
 /-!
 Theorem. Translating both endpoints by z translates (1−t)x + ty by z.
@@ -789,10 +798,9 @@ theorem f03Meet (t : ℝ) :
     (1 + 2*t) + (2 - t) + 3*t = 7 ↔ t = 1 := by
   constructor <;> intro h <;> linarith
 
-theorem f03Shift :
-    ((2, 1) : ℝ × ℝ) + (1, 1) = (3, 2) ∧
+theorem f03Point :
     ((1 + 2*1, 2 - 1, 3*1) : ℝ × ℝ × ℝ) = (3, 1, 3) := by
-  norm_num [Prod.ext_iff]
+  norm_num
 
 /-!
 Exercise. Find the midpoint of (0,2) and (4,0).
@@ -848,7 +856,13 @@ reversed by adding −c times the unchanged row. Forward elimination clears entr
 successive leading coefficients, leaving equations to solve from the bottom upward.
 
 Example. In x + y = 3 and 2x + 3y = 7, subtract twice the first row. Then y = 1 and x = 2.
+The new second equation has coefficients 2−2=0 and 3−2=1. Its right side is 7−6=1.
+Substitution back into the original two equations checks the pair.
 -/
+
+theorem f04Intersection (x y : ℝ) :
+    (x+y = 3 ∧ 2*x+3*y = 7) ↔ (x = 2 ∧ y = 1) := by
+  constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith
 
 /-!
 Theorem. For residuals r and s in K, r = s = 0 iff r = 0 and s + cr = 0.
@@ -888,10 +902,6 @@ Solution. Subtract three times row one from row two to get 4y = 0. Thus y = 0 an
 
 theorem f04Solve (x y : ℝ) :
     (2*x-y = 4 ∧ 6*x+y = 12) ↔ (x = 2 ∧ y = 0) := by
-  constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith
-
-theorem f04Intersection (x y : ℝ) :
-    (x+y = 3 ∧ 2*x+3*y = 7) ↔ (x = 2 ∧ y = 1) := by
   constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith
 
 /-!
@@ -948,11 +958,34 @@ column, so the procedure terminates. Nonpivot coefficient columns correspond to 
 variables.
 
 Example. For x + 2y = 5, put y = t. The solutions are (5−2t,t), a whole line over the reals.
+Subtract twice the second coordinate to determine x. Conversely, adding 2t to 5−2t always
+recovers 5.
 -/
+
+theorem f05Line (x y : ℝ) : x + 2*y = 5 ↔ x = 5 - 2*y := by
+  rw [eq_sub_iff_add_eq]
 
 /-!
 Theorem. Over K, x + ay = b iff x = b − ay.
 
+Proof. Subtract ay from both sides to obtain x=b−ay. Adding ay back recovers the original
+equation. These operations are inverses in the additive group of K.
+-/
+
+section
+variable {K : Type} [Field K]
+
+theorem freeVariable (x a y b : K) : x + a*y = b ↔ x = b - a*y := by
+  exact eq_sub_iff_add_eq.symm
+
+end
+
+/-!
+Theorem. Reduced echelon matrices with the same row space have the same nonzero rows. With
+the rows in increasing pivot order the lists agree.
+-/
+
+/-!
 Proof. RREF is unique. Reversible operations preserve the set of all linear combinations of
 rows. In reduced form, the first nonzero entry of any nonzero combination occurs at the
 earliest pivot whose row has nonzero weight. Thus the possible leading positions determine
@@ -966,42 +999,6 @@ weights x at those pivots. It then identifies its first nonzero position and mat
 reduced row to a row of any other reduced form with the same span. Applying this in both
 directions gives identical nonzero rows, whose order is fixed by their pivots.
 -/
-
-section
-variable {K : Type} [Field K]
-
-theorem freeVariable (x a y b : K) : x + a*y = b ↔ x = b - a*y := by
-  exact eq_sub_iff_add_eq.symm
-
-end
-
-/-!
-Scope. The free coordinate can take every field value. This covers one pivot equation. A
-zero row of coefficients causes a contradiction only if its augmented entry is nonzero.
-
-### Problems
--/
-
-/-!
-Exercise. Solve x + 2z = 3 and y − z = 4, then add a row 0 = 1.
-
-Hint. A zero row of coefficients causes a contradiction only if its augmented entry is
-nonzero.
-
-Solution. With z = t, the solutions are (3−2t,4+t,t). The added row fails for every t,
-leaving the empty set.
--/
-
-theorem f05Family (x y z : ℝ) :
-    (x + 2*z = 3 ∧ y - z = 4) ↔ (x = 3 - 2*z ∧ y = 4 + z) := by
-  constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith
-
-theorem f05Line (x y : ℝ) : x + 2*y = 5 ↔ x = 5 - 2*y := by
-  rw [eq_sub_iff_add_eq]
-
-theorem f05Impossible (x y z : ℝ) :
-    ¬ (x + 2*z = 3 ∧ y - z = 4 ∧ (0 : ℝ) = 1) := by
-  simp
 
 theorem f05Rebuild {F : Type} [Field F] {m n : ℕ}
     (A : Fin m → Fin n → F) (p : Fin m → Fin n)
@@ -1073,6 +1070,31 @@ theorem f05ReducedRows {F : Type} [Field F] {m n r : ℕ}
   simp [w, ite_mul]
 
 /-!
+Scope. The free coordinate can take every field value. The row comparison ignores zero rows. A
+zero row of coefficients causes a contradiction only if its augmented entry is nonzero.
+
+### Problems
+-/
+
+/-!
+Exercise. Solve x + 2z = 3 and y − z = 4, then add a row 0 = 1.
+
+Hint. A zero row of coefficients causes a contradiction only if its augmented entry is
+nonzero.
+
+Solution. With z = t, the solutions are (3−2t,4+t,t). The added row fails for every t,
+leaving the empty set.
+-/
+
+theorem f05Family (x y z : ℝ) :
+    (x + 2*z = 3 ∧ y - z = 4) ↔ (x = 3 - 2*z ∧ y = 4 + z) := by
+  constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith
+
+theorem f05Impossible (x y z : ℝ) :
+    ¬ (x + 2*z = 3 ∧ y - z = 4 ∧ (0 : ℝ) = 1) := by
+  simp
+
+/-!
 Exercise. When does the zero row 0x+0y=c hold?
 
 Hint. Evaluate its left side.
@@ -1120,7 +1142,7 @@ theorem f05Reduced {F : Type} [Field F] (a b c d : F)
 /-!
 ## 6. Matrices as actions
 
-[Read chapter 6](books/LinearAlgebra.pdf#page=28)
+[Read chapter 6](books/LinearAlgebra.pdf#page=31)
 
 Prerequisites. 2 · Vectors and combinations • 5 · Pivots and free parameters.
 
@@ -1132,8 +1154,15 @@ and fixes every input. Composition reads from right to left. The swap has rows (
 and doubling the first coordinate uses rows (2,0),(0,1).
 
 Example. If B swaps coordinates and A doubles the first, AB sends (3,5) to (10,3). BA sends
-it to (5,6).
+it to (5,6). In the first order the swap puts 5 in the first position before doubling. In
+the other order it moves the doubled 3 into the second position.
 -/
+
+theorem f06Order :
+    let A := fun x : ℝ × ℝ => (2*x.1, x.2)
+    let B := fun x : ℝ × ℝ => (x.2, x.1)
+    A (B (3, 5)) = (10, 3) ∧ B (A (3, 5)) = (5, 6) := by
+  norm_num
 
 /-!
 Theorem. For compatible matrices A, B and vector x over K, A(Bx) = (AB)x.
@@ -1179,12 +1208,6 @@ theorem f06Sizes (A : Matrix (Fin 2) (Fin 3) ℝ)
       Fintype.card (Fin 4) ≠ Fintype.card (Fin 2) := by
   exact ⟨⟨A * B, rfl⟩, by simp⟩
 
-theorem f06Order :
-    let A := fun x : ℝ × ℝ => (2*x.1, x.2)
-    let B := fun x : ℝ × ℝ => (x.2, x.1)
-    A (B (3, 5)) = (10, 3) ∧ B (A (3, 5)) = (5, 6) := by
-  norm_num
-
 /-!
 Exercise. What does the identity matrix do to an arbitrary column?
 
@@ -1229,7 +1252,7 @@ theorem f06Linear {I J : Type} [Fintype J]
 /-!
 ## 7. Products and transposes
 
-[Read chapter 7](books/LinearAlgebra.pdf#page=30)
+[Read chapter 7](books/LinearAlgebra.pdf#page=33)
 
 Prerequisites. 6 · Matrices as actions.
 
@@ -1240,8 +1263,12 @@ Partitioning the shared index into groups lets us multiply matrices in blocks, b
 sum over that index splits into sums over the groups. The transpose exchanges rows with
 columns, so (Aᵀ)ᵢⱼ=Aⱼᵢ.
 
-Example. For A = \[1 2\] and B = \[3 4\]ᵀ the scalar AB is 11, as is BᵀAᵀ.
+Example. For A = \[1 2\] and B = \[3 4\]ᵀ the scalar AB is 11, as is BᵀAᵀ. Multiply
+corresponding entries and add. Reversing the scalar factors preserves the two products.
 -/
+
+theorem f07Scalar : (1 : ℝ)*3 + 2*4 = 11 ∧ 3*1 + (4 : ℝ)*2 = 11 := by
+  norm_num
 
 /-!
 Theorem. Over a field, the transpose of AB is BᵀAᵀ.
@@ -1285,9 +1312,6 @@ theorem f07Outer :
     Matrix.vecMulVec ![(3 : ℝ), -1] ![1, 2] = !![3, 6; -1, -2] := by
   constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
     norm_num [Matrix.vecMulVec_apply]
-
-theorem f07Scalar : (1 : ℝ)*3 + 2*4 = 11 ∧ 3*1 + (4 : ℝ)*2 = 11 := by
-  norm_num
 
 /-!
 Exercise. Show that transposing twice recovers a matrix.
@@ -1448,7 +1472,7 @@ second. Lean writes matrix multiplication as ∗ and matrix action on a column a
 /-!
 ## 8. One-sided inverses
 
-[Read chapter 8](books/LinearAlgebra.pdf#page=33)
+[Read chapter 8](books/LinearAlgebra.pdf#page=36)
 
 Prerequisites. 6 · Matrices as actions.
 
@@ -1460,8 +1484,14 @@ preimage Ry for every y and thus implies surjectivity. In reduced form injectivi
 n pivot columns, forcing n ≤ m. Surjectivity requires m pivots, forcing m ≤ n.
 
 Example. Embedding x as (x,0) has the first-coordinate projection as a left inverse. This
-explains why the embedding can be cancelled.
+explains why the embedding can be cancelled. Projecting (x,0) recovers x. Equal embedded
+pairs therefore give equal original inputs on taking the first coordinate.
 -/
+
+theorem f08Embedding :
+    let J := fun x : ℝ => (x, (0 : ℝ))
+    Function.LeftInverse Prod.fst J ∧ Function.Injective J := by
+  exact ⟨fun _ => rfl, fun _ _ h => congrArg Prod.fst h⟩
 
 /-!
 Theorem. If LA = I and AB = AC over K, then B = C, even for rectangular A.
@@ -1659,7 +1689,7 @@ finite dimension.
 /-!
 ## 9. Triangular systems and LU
 
-[Read chapter 9](books/LinearAlgebra.pdf#page=36)
+[Read chapter 9](books/LinearAlgebra.pdf#page=39)
 
 Prerequisites. 4 · Elimination as an equivalence • 7 · Products and transposes.
 
@@ -1672,8 +1702,13 @@ largest absolute value in the current column. A zero maximum means there is no p
 The record PA=LU lets us solve Ly=Pb and then Ux=y for many right sides b.
 
 Example. For rows (2,1) and (6,5), the multiplier is 3 and the second pivot is 2. Their
-pivot product is 4.
+pivot product is 4. The ratio of first entries is 6/2. Subtracting three copies of the first
+row leaves (0,5−3) in the second row.
 -/
+
+theorem f09Pivot :
+    (6 : ℝ)/2 = 3 ∧ (5 : ℝ) - 3*1 = 2 ∧ (2 : ℝ)*2 = 4 := by
+  norm_num
 
 /-!
 Theorem. For a ≠ 0 in K, the second pivot d − (c/a)b satisfies a(d − (c/a)b) = ad − bc.
@@ -1716,10 +1751,6 @@ The second row of LU is (2,5).
 theorem f09Numeric :
     !![(1 : ℝ), 0; 1/2, 1] * !![4, 2; 0, 4] = !![4, 2; 2, 5] := by
   rw [Matrix.mul_fin_two]
-  norm_num
-
-theorem f09Pivot :
-    (6 : ℝ)/2 = 3 ∧ (5 : ℝ) - 3*1 = 2 ∧ (2 : ℝ)*2 = 4 := by
   norm_num
 
 /-!
@@ -1767,7 +1798,7 @@ theorem f09Permuted :
 /-!
 ## 10. Block systems and complements
 
-[Read chapter 10](books/LinearAlgebra.pdf#page=38)
+[Read chapter 10](books/LinearAlgebra.pdf#page=41)
 
 Prerequisites. 8 · One-sided inverses • 9 · Triangular systems and LU.
 
@@ -1778,8 +1809,13 @@ formula. A saddle system has blocks A,B,Bᵀ,0 and arises when the second equati
 constraint. Its reduced block is −BᵀEB. No assumption on D alone ensures S is invertible.
 
 Example. For rows (2,1) and (3,4) with right side (5,10), elimination gives 5y = 5, so y = 1
-and x = 2.
+and x = 2. Double the second equation and subtract three copies of the first. The x terms
+cancel, leaving (8−3)y=20−15. Substitution checks both equations.
 -/
+
+theorem f10Solve (x y : ℝ) :
+    (2*x+y = 5 ∧ 3*x+4*y = 10) ↔ (x = 2 ∧ y = 1) := by
+  constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith
 
 /-!
 Theorem. If ax + by = r and cx + dy = s over K, then (ad−cb)y = as−cr.
@@ -1824,10 +1860,6 @@ solution.
 theorem f10Many (t : ℝ) :
     (2-t) + t = 2 ∧ 2*(2-t) + 2*t = 4 := by
   constructor <;> ring
-
-theorem f10Solve (x y : ℝ) :
-    (2*x+y = 5 ∧ 3*x+4*y = 10) ↔ (x = 2 ∧ y = 1) := by
-  constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith
 
 /-!
 Exercise. Test consistency of x+y=2, 2x+2y=5.
@@ -1880,7 +1912,7 @@ theorem f10Blocks {I J : Type} [Fintype I] [Fintype J]
 /-!
 ## 11. Spaces and subspaces
 
-[Read chapter 11](books/LinearAlgebra.pdf#page=40)
+[Read chapter 11](books/LinearAlgebra.pdf#page=43)
 
 Part 2 · Vector spaces and linear maps. The differences of solutions to Ax=b solve Ax=0.
 That observation separates the shape of the solution set from its location. We now study
@@ -1898,7 +1930,18 @@ passes through zero and is closed under sums and scaling. Its translate y=x+1 ex
 even though its direction is unchanged.
 
 Example. Real triples with x + y + z = 0 form a plane containing (1,−1,0) and (0,1,−1).
+Every combination with coefficients a,b is (a,−a+b,−b), whose sum is zero. Conversely, take
+a=x and b=−z. The middle entry then equals y by the given equation. The first and last
+entries determine a,b uniquely.
 -/
+
+theorem f11Plane (x y z : ℝ) :
+    x + y + z = 0 ↔ ∃ a b : ℝ, x = a ∧ y = -a+b ∧ z = -b := by
+  constructor
+  · intro h
+    exact ⟨x, -z, rfl, by linarith, by ring⟩
+  · rintro ⟨a, b, rfl, rfl, rfl⟩
+    ring
 
 /-!
 Theorem. A subspace containing x and y contains ax + by for every a,b in K.
@@ -1947,14 +1990,6 @@ theorem f11Polynomial :
   rintro ⟨S, h⟩
   have e := (h 0).mp S.zero_mem
   simp at e
-
-theorem f11Plane (x y z : ℝ) :
-    x + y + z = 0 ↔ ∃ a b : ℝ, x = a ∧ y = -a+b ∧ z = -b := by
-  constructor
-  · intro h
-    exact ⟨x, -z, rfl, by linarith, by ring⟩
-  · rintro ⟨a, b, rfl, rfl, rfl⟩
-    ring
 
 /-!
 Exercise. Why is the translated line y=x+1 excluded from the subspaces of the real plane?
@@ -2123,7 +2158,7 @@ obligations.
 /-!
 ## 12. Generating sets and span
 
-[Read chapter 12](books/LinearAlgebra.pdf#page=44)
+[Read chapter 12](books/LinearAlgebra.pdf#page=47)
 
 Prerequisites. 11 · Spaces and subspaces.
 
@@ -2136,8 +2171,19 @@ generators, each combination finite. Reapplying T shifts the list by one place a
 inside the span.
 
 Example. The span of (1,1) and (2,2) is the line of equal coordinates. The second generator
-adds no direction.
+adds no direction. Any combination is (a+2b,a+2b). For the converse use the first generator
+with coefficient x and the second with coefficient zero.
 -/
+
+theorem f12Line (x y : ℝ) :
+    (x, y) ∈ Submodule.span ℝ ({(1, 1), (2, 2)} : Set (ℝ × ℝ)) ↔ x = y := by
+  rw [Submodule.mem_span_pair]
+  constructor
+  · rintro ⟨a, b, h⟩
+    simp [Prod.ext_iff] at h
+    exact h.1.symm.trans h.2
+  · rintro rfl
+    exact ⟨x, 0, by simp⟩
 
 /-!
 Theorem. The span of a set s lies in a subspace U iff every member of s lies in U.
@@ -2186,16 +2232,6 @@ theorem f12Outside :
   rintro ⟨a, b, h⟩
   simp [Prod.ext_iff] at h
   linarith [h.1, h.2.1, h.2.2]
-
-theorem f12Line (x y : ℝ) :
-    (x, y) ∈ Submodule.span ℝ ({(1, 1), (2, 2)} : Set (ℝ × ℝ)) ↔ x = y := by
-  rw [Submodule.mem_span_pair]
-  constructor
-  · rintro ⟨a, b, h⟩
-    simp [Prod.ext_iff] at h
-    exact h.1.symm.trans h.2
-  · rintro rfl
-    exact ⟨x, 0, by simp⟩
 
 /-!
 Exercise. What is the span of the empty subset of V?
@@ -2350,7 +2386,7 @@ subspace U to its underlying set, so the two sides of the comparison have matchi
 /-!
 ## 13. Independence and exchange
 
-[Read chapter 13](books/LinearAlgebra.pdf#page=47)
+[Read chapter 13](books/LinearAlgebra.pdf#page=51)
 
 Prerequisites. 12 · Generating sets and span.
 
@@ -2362,8 +2398,13 @@ and deleting until no such relation exists gives a basis, including the empty ba
 zero space. A space admitting a finite generating list is finite-dimensional.
 
 Example. Three vectors in a plane are dependent even if no two are parallel. Take e₁, e₂ and
-e₁ + e₂.
+e₁ + e₂. The coefficients 1, 1 and −1 give a zero combination. Neither coordinate axis
+contains the vector (1,1).
 -/
+
+theorem f13Three (x y : ℝ × ℝ) :
+    x + y + (-1 : ℝ) • (x+y) = 0 := by
+  rw [neg_one_smul, add_neg_cancel]
 
 /-!
 Theorem. In finite-dimensional V over K, an independent family indexed by a finite type n
@@ -2416,10 +2457,6 @@ theorem f13Polynomials (v : Fin 4 → Polynomial.degreeLT ℝ 3) :
   have e := h.fintype_card_le_finrank
   rw [Module.finrank_eq_card_basis (Polynomial.degreeLT.basis ℝ 3)] at e
   simp at e
-
-theorem f13Three (x y : ℝ × ℝ) :
-    x + y + (-1 : ℝ) • (x+y) = 0 := by
-  rw [neg_one_smul, add_neg_cancel]
 
 /-!
 Exercise. Can a family containing zero be independent?
@@ -2686,7 +2723,7 @@ tests independence of the vectors of S indexed by themselves.
 /-!
 ## 14. Bases and coordinate maps
 
-[Read chapter 14](books/LinearAlgebra.pdf#page=52)
+[Read chapter 14](books/LinearAlgebra.pdf#page=56)
 
 Prerequisites. 13 · Independence and exchange.
 
@@ -2698,8 +2735,13 @@ making the coordinate map a linear isomorphism, meaning a reversible linear map.
 from B to another basis D, use the columns \[bᵢ\] in D. Multiplication then reconstructs
 \[x\] in D with the same weights. This passive change alters the description while fixing x.
 
-Example. In the ordered basis (1,1),(1,−1), the vector (1,1) has coordinates (1,0).
+Example. In the ordered basis (1,1),(1,−1), the vector (1,1) has coordinates (1,0). The
+equations are a+b=1 and a−b=1. Their sum gives a=1, and then b=0.
 -/
+
+theorem f14First (a b : ℝ) :
+    (a+b = 1 ∧ a-b = 1) ↔ (a = 1 ∧ b = 0) := by
+  constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith
 
 /-!
 Theorem. The coordinates of basis vector bᵢ in its own basis are 1 at i and 0 elsewhere.
@@ -2746,10 +2788,6 @@ theorem f14Order (a b : ℝ) :
     ((a+b = 3 ∧ a-b = 1) ↔ (a = 2 ∧ b = 1)) ∧
     ((a+b = 3 ∧ -a+b = 1) ↔ (a = 1 ∧ b = 2)) := by
   constructor <;> constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith
-
-theorem f14First (a b : ℝ) :
-    (a+b = 1 ∧ a-b = 1) ↔ (a = 1 ∧ b = 0) := by
-  constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith
 
 /-!
 Exercise. What standard coordinates correspond to weights 3 and −2 on u and v?
@@ -3000,7 +3038,7 @@ indices, so simp can evaluate the cardinality of an explicitly sized family.
 /-!
 ## 15. Sums and direct decompositions
 
-[Read chapter 15](books/LinearAlgebra.pdf#page=57)
+[Read chapter 15](books/LinearAlgebra.pdf#page=61)
 
 Prerequisites. 11 · Spaces and subspaces • 14 · Bases and coordinate maps.
 
@@ -3013,7 +3051,26 @@ different components. In a direct sum the two component projections are linear b
 uniqueness, add to the identity and kill one another’s images.
 
 Example. Two distinct planes through 0 in three-space meet in a line, giving 3 + 1 = 2 + 2.
+Their sum has dimension at least three since one plane contains a direction outside the
+other. It fills the ambient space. The dimension formula below then leaves one dimension in
+common.
 -/
+
+theorem f15Planes {E : Type} [AddCommGroup E] [Module ℝ E]
+    [FiniteDimensional ℝ E] (S T : Submodule ℝ E)
+    (he : Module.finrank ℝ E = 3) (hs : Module.finrank ℝ S = 2)
+    (ht : Module.finrank ℝ T = 2) (h : S ≠ T) :
+    Module.finrank ℝ ↥(S ⊓ T) = 1 := by
+  have g := S.finrank_sup_add_finrank_inf_eq T
+  have u := (S ⊔ T).finrank_le
+  have l : Module.finrank ℝ ↥(S ⊓ T) < 2 := by
+    by_contra! e
+    have s : S ⊓ T = S :=
+      Submodule.eq_of_le_of_finrank_le inf_le_left (hs.le.trans e)
+    have t : S ⊓ T = T :=
+      Submodule.eq_of_le_of_finrank_le inf_le_right (ht.le.trans e)
+    exact h (s.symm.trans t)
+  omega
 
 /-!
 Theorem. For finite-dimensional subspaces S,T, dim(S+T) + dim(S∩T) = dim S + dim T.
@@ -3068,22 +3125,6 @@ theorem f15Overlap {E : Type} [AddCommGroup E] [Module ℝ E]
   refine ⟨k, ?_⟩
   intro h
   have z : Module.finrank ℝ ↥(S ⊓ T) = 0 := Submodule.finrank_eq_zero.mpr h
-  omega
-
-theorem f15Planes {E : Type} [AddCommGroup E] [Module ℝ E]
-    [FiniteDimensional ℝ E] (S T : Submodule ℝ E)
-    (he : Module.finrank ℝ E = 3) (hs : Module.finrank ℝ S = 2)
-    (ht : Module.finrank ℝ T = 2) (h : S ≠ T) :
-    Module.finrank ℝ ↥(S ⊓ T) = 1 := by
-  have g := S.finrank_sup_add_finrank_inf_eq T
-  have u := (S ⊔ T).finrank_le
-  have l : Module.finrank ℝ ↥(S ⊓ T) < 2 := by
-    by_contra! e
-    have s : S ⊓ T = S :=
-      Submodule.eq_of_le_of_finrank_le inf_le_left (hs.le.trans e)
-    have t : S ⊓ T = T :=
-      Submodule.eq_of_le_of_finrank_le inf_le_right (ht.le.trans e)
-    exact h (s.symm.trans t)
   omega
 
 /-!
@@ -3358,7 +3399,7 @@ This permits finrank K S and finrank K V in one dimension calculation.
 /-!
 ## 16. Linear maps and fibers
 
-[Read chapter 16](books/LinearAlgebra.pdf#page=62)
+[Read chapter 16](books/LinearAlgebra.pdf#page=66)
 
 Prerequisites. 11 · Spaces and subspaces • 12 · Generating sets and span.
 
@@ -3369,8 +3410,14 @@ images on a basis defines a unique linear map by expansion. A composition of lin
 preserves combinations, since each map passes the weights through unchanged. Evaluation p ↦
 p(t) at a fixed scalar t is linear because polynomial sums and multiples evaluate pointwise.
 
-Example. For f(x,y) = x + y, points (3,0) and (1,2) differ by the kernel vector (2,−2).
+Example. For f(x,y) = x + y, points (3,0) and (1,2) differ by the kernel vector (2,−2). Both
+points give the same reading 3. Subtract coordinates separately and observe that 2+(−2)=0.
 -/
+
+theorem f16Two :
+    (3 : ℝ) + 0 = 1 + 2 ∧ ((3, 0) : ℝ × ℝ) - (1, 2) = (2, -2) ∧
+      (2 : ℝ) + -2 = 0 := by
+  norm_num [Prod.ext_iff]
 
 /-!
 Theorem. For a linear map f, f(x) = f(y) iff x − y belongs to its kernel.
@@ -3395,6 +3442,24 @@ theorem equalImages (f : V →ₗ[K] W) (x y : V) :
 end
 
 /-!
+Lemma. A point y is in the fiber of f(x) exactly when y=x+k for some k in the kernel of f.
+-/
+
+/-!
+Proof. When f(y)=f(x), take k=y−x. Linearity gives f(k)=0 and x+k=y. Conversely, if f(k)=0
+then f(x+k)=f(x)+0=f(x).
+-/
+
+theorem f16Fiber {F E G : Type} [Field F] [AddCommGroup E] [Module F E]
+    [AddCommGroup G] [Module F G] (f : E →ₗ[F] G) (x y : E) :
+    f y = f x ↔ ∃ k ∈ LinearMap.ker f, y = x + k := by
+  constructor
+  · intro h
+    exact ⟨y - x, by rw [LinearMap.mem_ker, map_sub, h, sub_self], by abel⟩
+  · rintro ⟨k, hk, rfl⟩
+    rw [map_add, LinearMap.mem_ker.mp hk, add_zero]
+
+/-!
 Scope. Taking a difference describes a fiber over any attained value, without choosing
 coordinates. The fiber over zero is a subspace. A nonempty fiber over a nonzero value is a
 translate that misses zero.
@@ -3415,20 +3480,6 @@ span of t and t².
 theorem f16Constant (c a b : ℝ) :
     c + a*0 + b*0^2 = 4 ↔ c = 4 := by
   simp
-
-theorem f16Two :
-    (3 : ℝ) + 0 = 1 + 2 ∧ ((3, 0) : ℝ × ℝ) - (1, 2) = (2, -2) ∧
-      (2 : ℝ) + -2 = 0 := by
-  norm_num [Prod.ext_iff]
-
-theorem f16Fiber {F E G : Type} [Field F] [AddCommGroup E] [Module F E]
-    [AddCommGroup G] [Module F G] (f : E →ₗ[F] G) (x y : E) :
-    f y = f x ↔ ∃ k ∈ LinearMap.ker f, y = x + k := by
-  constructor
-  · intro h
-    exact ⟨y - x, by rw [LinearMap.mem_ker, map_sub, h, sub_self], by abel⟩
-  · rintro ⟨k, hk, rfl⟩
-    rw [map_add, LinearMap.mem_ker.mp hk, add_zero]
 
 /-!
 Exercise. Parameterize the fiber x+y=3 over ℝ.
@@ -3885,7 +3936,7 @@ on submodules denotes their intersection, whereas × builds pairs of elements.
 /-!
 ## 17. Rank and nullity
 
-[Read chapter 17](books/LinearAlgebra.pdf#page=70)
+[Read chapter 17](books/LinearAlgebra.pdf#page=74)
 
 Prerequisites. 13 · Independence and exchange • 16 · Linear maps and fibers.
 
@@ -3898,8 +3949,22 @@ isomorphism. Its inverse respects combinations since the unique preimage of af(x
 ax+by.
 
 Example. The map (x,y,z) ↦ (x+y,z) is onto and has kernel spanned by (1,−1,0). Thus 2 + 1 =
-3.
+3. The pair (a,b) has preimage (a,0,b). An input maps to zero precisely when y=−x and z=0.
+Taking x as the parameter gives the stated generator.
 -/
+
+theorem f17Onto : Function.Surjective
+    (fun p : ℝ × ℝ × ℝ => (p.1+p.2.1, p.2.2)) := by
+  rintro ⟨x, y⟩
+  exact ⟨(x, 0, y), by simp⟩
+
+theorem f17Kernel (x y z : ℝ) :
+    (x+y = 0 ∧ z = 0) ↔ ∃ t : ℝ, x = t ∧ y = -t ∧ z = 0 := by
+  constructor
+  · rintro ⟨h, rfl⟩
+    exact ⟨x, rfl, by linarith, rfl⟩
+  · rintro ⟨t, rfl, rfl, rfl⟩
+    simp
 
 /-!
 Theorem. For linear f from finite-dimensional V over K, dim(im f) + dim(ker f) = dim V.
@@ -3952,19 +4017,6 @@ theorem f17FiveByEight {F : Type} [Field F]
   have e := T.finrank_range_add_finrank_ker
   rw [h, Module.finrank_pi, Fintype.card_fin] at e
   omega
-
-theorem f17Onto : Function.Surjective
-    (fun p : ℝ × ℝ × ℝ => (p.1+p.2.1, p.2.2)) := by
-  rintro ⟨x, y⟩
-  exact ⟨(x, 0, y), by simp⟩
-
-theorem f17Kernel (x y z : ℝ) :
-    (x+y = 0 ∧ z = 0) ↔ ∃ t : ℝ, x = t ∧ y = -t ∧ z = 0 := by
-  constructor
-  · rintro ⟨h, rfl⟩
-    exact ⟨x, rfl, by linarith, rfl⟩
-  · rintro ⟨t, rfl, rfl, rfl⟩
-    simp
 
 /-!
 Exercise. A map from ℝ⁷ to ℝ⁵ has nullity 3. Find its rank.
@@ -4127,7 +4179,7 @@ invisible directions. Mathlib requires finite dimension of the domain for this i
 /-!
 ## 18. Four subspaces and products
 
-[Read chapter 18](books/LinearAlgebra.pdf#page=73)
+[Read chapter 18](books/LinearAlgebra.pdf#page=78)
 
 Prerequisites. 7 · Products and transposes • 17 · Rank and nullity.
 
@@ -4140,8 +4192,26 @@ ranks both equal the pivot count. A rank factorization A=CR uses independent col
 a basis matrix C and records the coordinates of every column in R.
 
 Example. On the plane let A and B be orthogonal projections onto the first and second axes,
-respectively. Both have rank one, yet AB has rank zero.
+respectively. Both have rank one, yet AB has rank zero. Each projection keeps one coordinate
+and kills the other. Whatever survives B lies on the second axis, which A kills.
 -/
+
+theorem f18Axes :
+    let A : Matrix (Fin 2) (Fin 2) ℝ := !![1, 0; 0, 0]
+    let B : Matrix (Fin 2) (Fin 2) ℝ := !![0, 0; 0, 1]
+    (A*B).rank = 0 := by
+  intro A B
+  have h : A * B = 0 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [A, B, Matrix.mul_fin_two]
+  rw [h, Matrix.rank_zero]
+
+theorem f18AxisRank (i : Fin 2) :
+    (Matrix.diagonal (fun j : Fin 2 => if j = i then (1 : ℝ) else 0)).rank =
+      1 := by
+  classical
+  rw [Matrix.rank_diagonal]
+  simp
 
 /-!
 Theorem. For compatible finite matrices over K, rank(AB) ≤ min(rank A, rank B).
@@ -4187,23 +4257,6 @@ theorem f18Left {I J L : Type} [Fintype I] [Fintype J] [Fintype L]
     (P : Matrix J I ℝ) (h : P * B = 1) : (B*A).rank = A.rank := by
   apply le_antisymm (Matrix.rank_mul_le_right B A)
   simpa [← Matrix.mul_assoc, h] using Matrix.rank_mul_le_right P (B*A)
-
-theorem f18Axes :
-    let A : Matrix (Fin 2) (Fin 2) ℝ := !![1, 0; 0, 0]
-    let B : Matrix (Fin 2) (Fin 2) ℝ := !![0, 0; 0, 1]
-    (A*B).rank = 0 := by
-  intro A B
-  have h : A * B = 0 := by
-    ext i j
-    fin_cases i <;> fin_cases j <;> norm_num [A, B, Matrix.mul_fin_two]
-  rw [h, Matrix.rank_zero]
-
-theorem f18AxisRank (i : Fin 2) :
-    (Matrix.diagonal (fun j : Fin 2 => if j = i then (1 : ℝ) else 0)).rank =
-      1 := by
-  classical
-  rw [Matrix.rank_diagonal]
-  simp
 
 /-!
 Exercise. How does transposition change the rank?
@@ -4363,7 +4416,7 @@ indexed families, and Set.range turns each family into the set whose span is mea
 /-!
 ## 19. Quotients and exactness
 
-[Read chapter 19](books/LinearAlgebra.pdf#page=76)
+[Read chapter 19](books/LinearAlgebra.pdf#page=82)
 
 Prerequisites. 15 · Sums and direct decompositions • 16 · Linear maps and fibers.
 
@@ -4375,12 +4428,22 @@ t in S changes the outputs by s+t and as, still in S. Hence the operations are w
 and inherit the vector laws. The projection x ↦ \[x\] is linear, onto and has kernel S.
 
 Example. Modulo the horizontal axis, (7,2) and (−1,2) agree because (8,0) lies on that axis.
+Subtracting the coordinates gives 7−(−1)=8 and 2−2=0. Only the vertical coordinate survives
+in the quotient.
 -/
+
+theorem f19Difference :
+    ((7, 2) : ℝ × ℝ) - (-1, 2) = (8, 0) := by
+  norm_num [Prod.ext_iff]
 
 /-!
 Theorem. Two vectors give the same class modulo S iff their difference lies in S.
 
-Proof. Factorization. If f kills S then \[x\] ↦ f(x) is well-defined because equal classes
+Proof. The class of x is the coset x+S. If the classes coincide, x belongs to y+S, so x−y
+belongs to S. Conversely, adding or subtracting an element of S preserves S. If x−y belongs
+to S, this shows both inclusions between x+S and y+S.
+
+Factorization. If f kills S then \[x\] ↦ f(x) is well-defined because equal classes
 have difference in S. It is linear by the quotient operations and uniquely determined
 because every class has a representative. For S=ker f this induced map is injective, since
 f(x)=f(y) forces x−y in the kernel, and it is onto im f by definition. Thus V/ker f is
@@ -4441,10 +4504,6 @@ theorem f19Triples :
   · rintro ⟨t, e⟩
     simp [Prod.ext_iff] at e
     rw [e.1, e.2.1, e.2.2, sub_self]
-
-theorem f19Difference :
-    ((7, 2) : ℝ × ℝ) - (-1, 2) = (8, 0) := by
-  norm_num [Prod.ext_iff]
 
 /-!
 Exercise. Show that shifting a vector by an element of S preserves its class.
@@ -4604,7 +4663,7 @@ of membership.
 /-!
 ## 20. Duality and annihilators
 
-[Read chapter 20](books/LinearAlgebra.pdf#page=79)
+[Read chapter 20](books/LinearAlgebra.pdf#page=85)
 
 Prerequisites. 14 · Bases and coordinate maps • 16 · Linear maps and fibers • 19 · Quotients
 and exactness.
@@ -4617,8 +4676,13 @@ dual basis. The annihilator of a subspace S consists of all φ vanishing on S. I
 dimension, extending a basis of S to one of V shows that precisely the dual vectors for the
 added basis positions span the annihilator.
 
-Example. For f(x,y) = x−y and φ(t) = 3t, the pullback is the row (3,−3).
+Example. For f(x,y) = x−y and φ(t) = 3t, the pullback is the row (3,−3). Evaluate the
+composite on (x,y). Distributing 3 over the difference gives the coefficients of x and y in
+order.
 -/
+
+theorem f20Row (x y : ℝ) : 3*(x-y) = 3*x + (-3)*y := by
+  ring
 
 /-!
 Theorem. Dualizing g after f gives the dual of f after the dual of g.
@@ -4670,9 +4734,6 @@ theorem f20Annihilate (a b : ℝ) :
     exact ⟨a, fun x y => by rw [e]; ring⟩
   · rintro ⟨c, h⟩ t
     rw [h, sub_self, mul_zero]
-
-theorem f20Row (x y : ℝ) : 3*(x-y) = 3*x + (-3)*y := by
-  ring
 
 /-!
 Exercise. Evaluate the pullback of φ(t)=2t along f(x,y)=x+3y.
@@ -4936,7 +4997,7 @@ the range spells out rank and keeps the source and target of each map visible.
 /-!
 ## 21. Determinants and orientation
 
-[Read chapter 21](books/LinearAlgebra.pdf#page=84)
+[Read chapter 21](books/LinearAlgebra.pdf#page=90)
 
 Part 3 · Determinants and spectra. The determinant assigns a signed scaling factor to a
 square matrix. Its vanishing detects a lost dimension. Applying the same test to tI−A
@@ -5244,7 +5305,7 @@ Fintype.card n, the number of row indices. It is not the index type n itself.
 /-!
 ## 22. Volume and invertibility
 
-[Read chapter 22](books/LinearAlgebra.pdf#page=89)
+[Read chapter 22](books/LinearAlgebra.pdf#page=95)
 
 Prerequisites. 8 · One-sided inverses • 21 · Determinants and orientation.
 
@@ -5462,7 +5523,7 @@ field the equivalent condition IsUnit A.det becomes the familiar nonzero test.
 /-!
 ## 23. Minors and the adjugate
 
-[Read chapter 23](books/LinearAlgebra.pdf#page=92)
+[Read chapter 23](books/LinearAlgebra.pdf#page=98)
 
 Prerequisites. 21 · Determinants and orientation • 22 · Volume and invertibility.
 
@@ -5581,7 +5642,7 @@ theorem s23LeftIdentity {K n : Type} [Field K] [Fintype n] [DecidableEq n]
 /-!
 ## 24. Trace and cyclic symmetry
 
-[Read chapter 24](books/LinearAlgebra.pdf#page=94)
+[Read chapter 24](books/LinearAlgebra.pdf#page=100)
 
 Prerequisites. 7 · Products and transposes • 14 · Bases and coordinate maps.
 
@@ -5893,7 +5954,7 @@ invertibility assumption.
 /-!
 ## 25. Eigenvectors and invariant lines
 
-[Read chapter 25](books/LinearAlgebra.pdf#page=99)
+[Read chapter 25](books/LinearAlgebra.pdf#page=105)
 
 Prerequisites. 16 · Linear maps and fibers • 17 · Rank and nullity.
 
@@ -6518,7 +6579,7 @@ type and an injective list of eigenvalues.
 /-!
 ## 26. Similarity and characteristic roots
 
-[Read chapter 26](books/LinearAlgebra.pdf#page=108)
+[Read chapter 26](books/LinearAlgebra.pdf#page=114)
 
 Prerequisites. 14 · Bases and coordinate maps • 22 · Volume and invertibility • 25 ·
 Eigenvectors and invariant lines.
@@ -6847,7 +6908,7 @@ T.
 /-!
 ## 27. Diagonalization and powers
 
-[Read chapter 27](books/LinearAlgebra.pdf#page=113)
+[Read chapter 27](books/LinearAlgebra.pdf#page=119)
 
 Prerequisites. 25 · Eigenvectors and invariant lines • 26 · Similarity and characteristic
 roots.
@@ -7329,7 +7390,7 @@ coordinates.
 /-!
 ## 28. Cayley–Hamilton and polynomials
 
-[Read chapter 28](books/LinearAlgebra.pdf#page=120)
+[Read chapter 28](books/LinearAlgebra.pdf#page=126)
 
 Prerequisites. 23 · Minors and the adjugate • 26 · Similarity and characteristic roots.
 
@@ -7671,7 +7732,7 @@ dimensionality to ensure a monic annihilator exists.
 /-!
 ## 29. Nilpotence and Jordan chains
 
-[Read chapter 29](books/LinearAlgebra.pdf#page=125)
+[Read chapter 29](books/LinearAlgebra.pdf#page=131)
 
 Prerequisites. 17 · Rank and nullity • 28 · Cayley–Hamilton and polynomials.
 
@@ -7694,7 +7755,7 @@ theorem s29Example (x y : ℝ) :
 /-!
 Theorem. If T(v) = u, T(u) = 0 and u ≠ 0, any relation au + bv = 0 forces a = b = 0.
 
-Proof. Apply N to au+bv=0 when Nu=0 and Nv=u ≠ 0. This gives bu=0, forcing b=0. Substitution
+Proof. Write N for T on this chain. Apply N to au+bv=0 when Nu=0 and Nv=u ≠ 0. This gives bu=0, forcing b=0. Substitution
 gives au=0 and then a=0. For a longer chain apply N^\{j−1\} to a relation whose last nonzero
 coefficient is in position j. Only that coefficient times v₁ survives, a contradiction. To
 build a chain basis for any nilpotent operator in finite dimension, start with a basis of
@@ -8096,7 +8157,7 @@ explicit cast records how repeated addition is represented in that field.
 /-!
 ## 30. Primary decomposition and projectors
 
-[Read chapter 30](books/LinearAlgebra.pdf#page=131)
+[Read chapter 30](books/LinearAlgebra.pdf#page=137)
 
 Prerequisites. 15 · Sums and direct decompositions • 28 · Cayley–Hamilton and polynomials •
 29 · Nilpotence and Jordan chains.
@@ -8116,7 +8177,10 @@ theorem s30Example (x y : ℝ) : (x, (0:ℝ)) + (0,y) = (x,y) := by
 /-!
 Theorem. For a square idempotent P over K, P(I−P) = 0 and (I−P)² = I−P.
 
-Proof. Suppose f and g are coprime polynomials and f(T)g(T)=0. Repeated polynomial division
+Proof. Expand P(I−P)=P−P²=0. Expand (I−P)²=I−P−P+P² and replace P² by P. This leaves I−P. In
+particular any vector x is the sum Px+(I−P)x of one vector in the image and one killed by P.
+
+Polynomial projectors. Suppose f and g are coprime polynomials and f(T)g(T)=0. Repeated polynomial division
 ends in a nonzero constant, because each remainder step preserves the common divisors and
 the degrees decrease. Substituting these identities backwards and dividing by the constant
 gives Bézout’s identity uf+vg=1. Evaluate it at T. Every x is v(T)g(T)x+u(T)f(T)x. The first
@@ -8757,7 +8821,7 @@ direction. The lemma isolates the only entry for which square root choices inter
 /-!
 ## 31. Inner products and inequalities
 
-[Read chapter 31](books/LinearAlgebra.pdf#page=141)
+[Read chapter 31](books/LinearAlgebra.pdf#page=147)
 
 Part 4 · Geometry and approximation. An inner product turns algebraic questions into
 questions of distance. Projecting a point onto a line gives a residual perpendicular to that
@@ -9074,7 +9138,7 @@ around a vector denote its norm. Both sides of the comparison have type ℝ.
 /-!
 ## 32. Orthogonality and distance
 
-[Read chapter 32](books/LinearAlgebra.pdf#page=146)
+[Read chapter 32](books/LinearAlgebra.pdf#page=152)
 
 Prerequisites. 31 · Inner products and inequalities.
 
@@ -9178,7 +9242,7 @@ theorem s32Polarization {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ
 /-!
 ## 33. Projection and best approximation
 
-[Read chapter 33](books/LinearAlgebra.pdf#page=148)
+[Read chapter 33](books/LinearAlgebra.pdf#page=154)
 
 Prerequisites. 30 · Primary decomposition and projectors • 32 · Orthogonality and distance.
 
@@ -9395,7 +9459,7 @@ subtracted from x directly. The notation Sᗮ names the orthogonal complement in
 /-!
 ## 34. Gram–Schmidt and QR
 
-[Read chapter 34](books/LinearAlgebra.pdf#page=151)
+[Read chapter 34](books/LinearAlgebra.pdf#page=157)
 
 Prerequisites. 13 · Independence and exchange • 33 · Projection and best approximation.
 
@@ -9852,7 +9916,7 @@ coordinate of v i along the later basis vector b j vanishes when i < j.
 /-!
 ## 35. Least squares and normal equations
 
-[Read chapter 35](books/LinearAlgebra.pdf#page=158)
+[Read chapter 35](books/LinearAlgebra.pdf#page=164)
 
 Prerequisites. 18 · Four subspaces and products • 33 · Projection and best approximation •
 34 · Gram–Schmidt and QR.
@@ -10075,7 +10139,7 @@ there as well.
 /-!
 ## 36. Adjoints and unitary maps
 
-[Read chapter 36](books/LinearAlgebra.pdf#page=161)
+[Read chapter 36](books/LinearAlgebra.pdf#page=167)
 
 Prerequisites. 20 · Duality and annihilators • 31 · Inner products and inequalities.
 
@@ -10388,7 +10452,7 @@ when it preserves lengths.
 /-!
 ## 37. The finite spectral theorem
 
-[Read chapter 37](books/LinearAlgebra.pdf#page=165)
+[Read chapter 37](books/LinearAlgebra.pdf#page=171)
 
 Prerequisites. 25 · Eigenvectors and invariant lines • 34 · Gram–Schmidt and QR • 36 ·
 Adjoints and unitary maps.
@@ -10845,7 +10909,7 @@ embeds a real eigenvalue into the scalar field of the eigenvector before multipl
 /-!
 ## 38. Quadratic forms and positivity
 
-[Read chapter 38](books/LinearAlgebra.pdf#page=172)
+[Read chapter 38](books/LinearAlgebra.pdf#page=178)
 
 Prerequisites. 35 · Least squares and normal equations • 37 · The finite spectral theorem.
 
@@ -11171,7 +11235,7 @@ Basis.ext proves equality of two linear maps by testing only those basis vectors
 /-!
 ## 39. Singular values and low rank
 
-[Read chapter 39](books/LinearAlgebra.pdf#page=177)
+[Read chapter 39](books/LinearAlgebra.pdf#page=183)
 
 Prerequisites. 35 · Least squares and normal equations • 37 · The finite spectral theorem •
 38 · Quadratic forms and positivity.
@@ -11734,7 +11798,7 @@ diagonal determinant.
 /-!
 ## 40. Pseudoinverses and inverse problems
 
-[Read chapter 40](books/LinearAlgebra.pdf#page=186)
+[Read chapter 40](books/LinearAlgebra.pdf#page=192)
 
 Prerequisites. 30 · Primary decomposition and projectors • 35 · Least squares and normal
 equations • 39 · Singular values and low rank.
@@ -11863,7 +11927,7 @@ theorem s40Filter (s b x t l : ℝ) (hl : 0 < l) (h : (s^2+l)*t=s*b) :
 /-!
 ## 41. Modules and torsion
 
-[Read chapter 41](books/LinearAlgebra.pdf#page=188)
+[Read chapter 41](books/LinearAlgebra.pdf#page=194)
 
 Part 5 · Algebraic structures. Changing the scalar system changes the proof. In a ring,
 cancellation can fail. A pairing takes two inputs, and a tensor product collects its
@@ -11988,7 +12052,7 @@ theorem lab41Inverse (t y : ℝ) :
 /-!
 ## 42. Smith normal form
 
-[Read chapter 42](books/LinearAlgebra.pdf#page=190)
+[Read chapter 42](books/LinearAlgebra.pdf#page=196)
 
 Prerequisites. 22 · Volume and invertibility • 41 · Modules and torsion.
 
@@ -12117,7 +12181,7 @@ theorem lab42Recover (t : ℝ) :
 /-!
 ## 43. Cyclic modules and rational form
 
-[Read chapter 43](books/LinearAlgebra.pdf#page=192)
+[Read chapter 43](books/LinearAlgebra.pdf#page=198)
 
 Prerequisites. 28 · Cayley–Hamilton and polynomials • 30 · Primary decomposition and
 projectors • 42 · Smith normal form.
@@ -12240,7 +12304,7 @@ theorem lab43Recover (t : ℝ) :
 /-!
 ## 44. Bilinear and quadratic forms
 
-[Read chapter 44](books/LinearAlgebra.pdf#page=194)
+[Read chapter 44](books/LinearAlgebra.pdf#page=200)
 
 Prerequisites. 20 · Duality and annihilators • 38 · Quadratic forms and positivity.
 
@@ -12558,7 +12622,7 @@ expression needs so little.
 /-!
 ## 45. Symplectic vector spaces
 
-[Read chapter 45](books/LinearAlgebra.pdf#page=199)
+[Read chapter 45](books/LinearAlgebra.pdf#page=205)
 
 Prerequisites. 44 · Bilinear and quadratic forms.
 
@@ -12683,7 +12747,7 @@ theorem lab45Recover (t : ℝ) :
 /-!
 ## 46. Multilinear maps and tensors
 
-[Read chapter 46](books/LinearAlgebra.pdf#page=201)
+[Read chapter 46](books/LinearAlgebra.pdf#page=207)
 
 Prerequisites. 14 · Bases and coordinate maps • 20 · Duality and annihilators.
 
@@ -13012,7 +13076,7 @@ arbitrary fields and ordinary vector spaces.
 /-!
 ## 47. Alternating maps and exterior powers
 
-[Read chapter 47](books/LinearAlgebra.pdf#page=206)
+[Read chapter 47](books/LinearAlgebra.pdf#page=212)
 
 Prerequisites. 21 · Determinants and orientation • 46 · Multilinear maps and tensors.
 
@@ -13233,7 +13297,7 @@ Function.update alters one coordinate while keeping all other coordinates fixed.
 /-!
 ## 48. Projective spaces and Grassmannians
 
-[Read chapter 48](books/LinearAlgebra.pdf#page=209)
+[Read chapter 48](books/LinearAlgebra.pdf#page=215)
 
 Prerequisites. 47 · Alternating maps and exterior powers.
 
@@ -13367,7 +13431,7 @@ theorem lab48Recover (t : ℝ) :
 /-!
 ## 49. Representations and intertwiners
 
-[Read chapter 49](books/LinearAlgebra.pdf#page=211)
+[Read chapter 49](books/LinearAlgebra.pdf#page=217)
 
 Prerequisites. 16 · Linear maps and fibers • 20 · Duality and annihilators • 25 ·
 Eigenvectors and invariant lines.
@@ -13509,7 +13573,7 @@ theorem lab49Inverse (t y : ℝ) :
 /-!
 ## 50. Matrix groups and Lie algebras
 
-[Read chapter 50](books/LinearAlgebra.pdf#page=213)
+[Read chapter 50](books/LinearAlgebra.pdf#page=219)
 
 Prerequisites. 7 · Products and transposes • 24 · Trace and cyclic symmetry • 49 ·
 Representations and intertwiners.
@@ -13637,7 +13701,7 @@ theorem lab50Recover (t : ℝ) :
 /-!
 ## 51. Induced norms and duality
 
-[Read chapter 51](books/LinearAlgebra.pdf#page=215)
+[Read chapter 51](books/LinearAlgebra.pdf#page=221)
 
 Part 6 · Matrix and operator analysis. The absolute value on scalars is replaced by a norm
 on vectors. A norm vanishes only at zero, scales by the absolute value of a scalar, and
@@ -13757,7 +13821,7 @@ theorem lab51Obstruction :
 /-!
 ## 52. Positive cones and order
 
-[Read chapter 52](books/LinearAlgebra.pdf#page=217)
+[Read chapter 52](books/LinearAlgebra.pdf#page=223)
 
 Prerequisites. 38 · Quadratic forms and positivity • 44 · Bilinear and quadratic forms.
 
@@ -13877,7 +13941,7 @@ theorem lab52Recover (t : ℝ) :
 /-!
 ## 53. Spectral bounds and localization
 
-[Read chapter 53](books/LinearAlgebra.pdf#page=219)
+[Read chapter 53](books/LinearAlgebra.pdf#page=225)
 
 Prerequisites. 37 · The finite spectral theorem • 51 · Induced norms and duality.
 
@@ -14110,7 +14174,7 @@ values in row k.
 /-!
 ## 54. Majorization and mixing
 
-[Read chapter 54](books/LinearAlgebra.pdf#page=222)
+[Read chapter 54](books/LinearAlgebra.pdf#page=228)
 
 Prerequisites. 52 · Positive cones and order • 53 · Spectral bounds and localization.
 
@@ -14237,7 +14301,7 @@ theorem lab54Recover (t : ℝ) :
 /-!
 ## 55. Perturbations and residuals
 
-[Read chapter 55](books/LinearAlgebra.pdf#page=224)
+[Read chapter 55](books/LinearAlgebra.pdf#page=230)
 
 Prerequisites. 51 · Induced norms and duality • 53 · Spectral bounds and localization.
 
@@ -14357,7 +14421,7 @@ theorem lab55Recover (t : ℝ) :
 /-!
 ## 56. Resolvents and pseudospectra
 
-[Read chapter 56](books/LinearAlgebra.pdf#page=226)
+[Read chapter 56](books/LinearAlgebra.pdf#page=232)
 
 Prerequisites. 8 · One-sided inverses • 55 · Perturbations and residuals.
 
@@ -14482,7 +14546,7 @@ theorem lab56Recover (t : ℝ) :
 /-!
 ## 57. Matrix functions and approximation
 
-[Read chapter 57](books/LinearAlgebra.pdf#page=228)
+[Read chapter 57](books/LinearAlgebra.pdf#page=234)
 
 Prerequisites. 43 · Cyclic modules and rational form • 56 · Resolvents and pseudospectra.
 
@@ -14610,7 +14674,7 @@ theorem lab57Recover (t : ℝ) :
 /-!
 ## 58. Hilbert spaces and adjoints
 
-[Read chapter 58](books/LinearAlgebra.pdf#page=230)
+[Read chapter 58](books/LinearAlgebra.pdf#page=236)
 
 Prerequisites. 33 · Projection and best approximation • 36 · Adjoints and unitary maps • 51
 · Induced norms and duality.
@@ -14733,7 +14797,7 @@ theorem lab58Recover (t : ℝ) :
 /-!
 ## 59. Compactness and Fredholm theory
 
-[Read chapter 59](books/LinearAlgebra.pdf#page=232)
+[Read chapter 59](books/LinearAlgebra.pdf#page=238)
 
 Prerequisites. 58 · Hilbert spaces and adjoints.
 
@@ -14861,7 +14925,7 @@ theorem lab59Recover (t : ℝ) :
 /-!
 ## 60. Trace ideals and energy
 
-[Read chapter 60](books/LinearAlgebra.pdf#page=234)
+[Read chapter 60](books/LinearAlgebra.pdf#page=240)
 
 Prerequisites. 24 · Trace and cyclic symmetry • 39 · Singular values and low rank • 59 ·
 Compactness and Fredholm theory.
@@ -14982,7 +15046,7 @@ theorem lab60Recover (t : ℝ) :
 /-!
 ## 61. Conditioning and sensitivity
 
-[Read chapter 61](books/LinearAlgebra.pdf#page=236)
+[Read chapter 61](books/LinearAlgebra.pdf#page=242)
 
 Part 7 · Numerical linear algebra. Distinguish a small change in the equations from a small
 change in their solution. A residual measures the first. An inverse bound connects it to the
@@ -15108,7 +15172,7 @@ theorem lab61Recover (t : ℝ) :
 /-!
 ## 62. Residuals and backward error
 
-[Read chapter 62](books/LinearAlgebra.pdf#page=238)
+[Read chapter 62](books/LinearAlgebra.pdf#page=244)
 
 Prerequisites. 61 · Conditioning and sensitivity.
 
@@ -15220,7 +15284,7 @@ theorem lab62Inverse (t y : ℝ) :
 /-!
 ## 63. Orthogonal transformations
 
-[Read chapter 63](books/LinearAlgebra.pdf#page=240)
+[Read chapter 63](books/LinearAlgebra.pdf#page=246)
 
 Prerequisites. 9 · Triangular systems and LU • 33 · Projection and best approximation • 34 ·
 Gram–Schmidt and QR.
@@ -15350,7 +15414,7 @@ theorem lab63Recover (t : ℝ) :
 /-!
 ## 64. Computing eigenvalues
 
-[Read chapter 64](books/LinearAlgebra.pdf#page=242)
+[Read chapter 64](books/LinearAlgebra.pdf#page=248)
 
 Prerequisites. 26 · Similarity and characteristic roots • 34 · Gram–Schmidt and QR • 63 ·
 Orthogonal transformations.
@@ -15470,7 +15534,7 @@ theorem lab64Recover (t : ℝ) :
 /-!
 ## 65. Sparse direct solvers
 
-[Read chapter 65](books/LinearAlgebra.pdf#page=244)
+[Read chapter 65](books/LinearAlgebra.pdf#page=250)
 
 Prerequisites. 10 · Block systems and complements.
 
@@ -15588,7 +15652,7 @@ theorem lab65Recover (t : ℝ) :
 /-!
 ## 66. Krylov spaces and shifts
 
-[Read chapter 66](books/LinearAlgebra.pdf#page=246)
+[Read chapter 66](books/LinearAlgebra.pdf#page=252)
 
 Prerequisites. 12 · Generating sets and span • 28 · Cayley–Hamilton and polynomials.
 
@@ -15717,7 +15781,7 @@ theorem lab66Recover (t : ℝ) :
 /-!
 ## 67. Conjugate gradients
 
-[Read chapter 67](books/LinearAlgebra.pdf#page=248)
+[Read chapter 67](books/LinearAlgebra.pdf#page=254)
 
 Prerequisites. 32 · Orthogonality and distance • 38 · Quadratic forms and positivity • 66 ·
 Krylov spaces and shifts.
@@ -15838,7 +15902,7 @@ theorem lab67Inverse (t y : ℝ) :
 /-!
 ## 68. Minimum residual methods
 
-[Read chapter 68](books/LinearAlgebra.pdf#page=250)
+[Read chapter 68](books/LinearAlgebra.pdf#page=256)
 
 Prerequisites. 33 · Projection and best approximation • 35 · Least squares and normal
 equations • 66 · Krylov spaces and shifts.
@@ -15965,7 +16029,7 @@ theorem lab68Recover (t : ℝ) :
 /-!
 ## 69. Preconditioning
 
-[Read chapter 69](books/LinearAlgebra.pdf#page=252)
+[Read chapter 69](books/LinearAlgebra.pdf#page=258)
 
 Prerequisites. 17 · Rank and nullity • 65 · Sparse direct solvers • 67 · Conjugate
 gradients.
@@ -16079,7 +16143,7 @@ theorem lab69Inverse (t y : ℝ) :
 /-!
 ## 70. Iterative refinement
 
-[Read chapter 70](books/LinearAlgebra.pdf#page=254)
+[Read chapter 70](books/LinearAlgebra.pdf#page=260)
 
 Prerequisites. 62 · Residuals and backward error • 69 · Preconditioning.
 
@@ -16198,7 +16262,7 @@ theorem lab70Recover (t : ℝ) :
 /-!
 ## 71. Spectral graph theory
 
-[Read chapter 71](books/LinearAlgebra.pdf#page=256)
+[Read chapter 71](books/LinearAlgebra.pdf#page=262)
 
 Part 8 · Models and applications. A matrix can store an edge difference, one step of an
 evolution, or a measurement. Decide what its coordinates mean before multiplying. For a
@@ -16331,7 +16395,7 @@ theorem lab71Recover (t : ℝ) :
 /-!
 ## 72. Markov chains and mixing
 
-[Read chapter 72](books/LinearAlgebra.pdf#page=258)
+[Read chapter 72](books/LinearAlgebra.pdf#page=264)
 
 Prerequisites. 6 · Matrices as actions • 26 · Similarity and characteristic roots • 71 ·
 Spectral graph theory.
@@ -16469,7 +16533,7 @@ theorem lab72Recover (t : ℝ) :
 /-!
 ## 73. Fourier methods and convolution
 
-[Read chapter 73](books/LinearAlgebra.pdf#page=260)
+[Read chapter 73](books/LinearAlgebra.pdf#page=266)
 
 Prerequisites. 7 · Products and transposes • 36 · Adjoints and unitary maps.
 
@@ -16582,7 +16646,7 @@ theorem lab73Recover (t : ℝ) :
 /-!
 ## 74. Linear dynamics and time stepping
 
-[Read chapter 74](books/LinearAlgebra.pdf#page=262)
+[Read chapter 74](books/LinearAlgebra.pdf#page=268)
 
 Prerequisites. 26 · Similarity and characteristic roots • 61 · Conditioning and sensitivity.
 
@@ -16698,7 +16762,7 @@ theorem lab74Recover (t : ℝ) :
 /-!
 ## 75. Control and observability
 
-[Read chapter 75](books/LinearAlgebra.pdf#page=264)
+[Read chapter 75](books/LinearAlgebra.pdf#page=270)
 
 Prerequisites. 20 · Duality and annihilators • 74 · Linear dynamics and time stepping.
 
@@ -16821,7 +16885,7 @@ theorem lab75Inverse (t y : ℝ) :
 /-!
 ## 76. Discretizing differential equations
 
-[Read chapter 76](books/LinearAlgebra.pdf#page=266)
+[Read chapter 76](books/LinearAlgebra.pdf#page=272)
 
 Prerequisites. 65 · Sparse direct solvers • 71 · Spectral graph theory • 74 · Linear
 dynamics and time stepping.
@@ -16935,7 +16999,7 @@ theorem lab76Inverse (t y : ℝ) :
 /-!
 ## 77. Regression and principal components
 
-[Read chapter 77](books/LinearAlgebra.pdf#page=268)
+[Read chapter 77](books/LinearAlgebra.pdf#page=274)
 
 Prerequisites. 35 · Least squares and normal equations • 39 · Singular values and low rank.
 
@@ -17061,7 +17125,7 @@ theorem lab77Recover (t : ℝ) :
 /-!
 ## 78. Convex and semidefinite programs
 
-[Read chapter 78](books/LinearAlgebra.pdf#page=270)
+[Read chapter 78](books/LinearAlgebra.pdf#page=276)
 
 Prerequisites. 24 · Trace and cyclic symmetry • 38 · Quadratic forms and positivity.
 
@@ -17188,7 +17252,7 @@ theorem lab78Recover (t : ℝ) :
 /-!
 ## 79. Quantum states and channels
 
-[Read chapter 79](books/LinearAlgebra.pdf#page=272)
+[Read chapter 79](books/LinearAlgebra.pdf#page=278)
 
 Prerequisites. 24 · Trace and cyclic symmetry • 36 · Adjoints and unitary maps • 38 ·
 Quadratic forms and positivity.
@@ -17311,7 +17375,7 @@ theorem lab79Recover (t : ℝ) :
 /-!
 ## 80. Learning and reverse differentiation
 
-[Read chapter 80](books/LinearAlgebra.pdf#page=274)
+[Read chapter 80](books/LinearAlgebra.pdf#page=280)
 
 Prerequisites. 20 · Duality and annihilators • 36 · Adjoints and unitary maps • 77 ·
 Regression and principal components.
@@ -17431,7 +17495,7 @@ theorem lab80Inverse (t y : ℝ) :
 /-!
 ## 81. Finite fields and linear codes
 
-[Read chapter 81](books/LinearAlgebra.pdf#page=276)
+[Read chapter 81](books/LinearAlgebra.pdf#page=282)
 
 Part 9 · Discrete and exact methods. Exact computation depends on the permitted scalars. A
 field permits division by nonzero pivots. A ring may instead require a divisibility
@@ -17556,7 +17620,7 @@ theorem lab81Inverse (t y : ℝ) :
 /-!
 ## 82. Representable matroids
 
-[Read chapter 82](books/LinearAlgebra.pdf#page=278)
+[Read chapter 82](books/LinearAlgebra.pdf#page=284)
 
 Prerequisites. 13 · Independence and exchange • 15 · Sums and direct decompositions.
 
@@ -17690,7 +17754,7 @@ theorem lab82Recover (t : ℝ) :
 /-!
 ## 83. Fraction-free exact elimination
 
-[Read chapter 83](books/LinearAlgebra.pdf#page=280)
+[Read chapter 83](books/LinearAlgebra.pdf#page=286)
 
 Prerequisites. 9 · Triangular systems and LU • 23 · Minors and the adjugate • 42 · Smith
 normal form.
@@ -17810,7 +17874,7 @@ theorem lab83Inverse (t y : ℝ) :
 /-!
 ## 84. Chain complexes and homology
 
-[Read chapter 84](books/LinearAlgebra.pdf#page=282)
+[Read chapter 84](books/LinearAlgebra.pdf#page=288)
 
 Prerequisites. 17 · Rank and nullity • 19 · Quotients and exactness.
 
@@ -17940,7 +18004,7 @@ theorem lab84Inverse (t y : ℝ) :
 /-!
 ## 85. Hodge Laplacians
 
-[Read chapter 85](books/LinearAlgebra.pdf#page=284)
+[Read chapter 85](books/LinearAlgebra.pdf#page=290)
 
 Prerequisites. 58 · Hilbert spaces and adjoints • 71 · Spectral graph theory • 84 · Chain
 complexes and homology.
@@ -18075,7 +18139,7 @@ theorem lab85Recover (t : ℝ) :
 /-!
 ## 86. Quivers and persistence modules
 
-[Read chapter 86](books/LinearAlgebra.pdf#page=286)
+[Read chapter 86](books/LinearAlgebra.pdf#page=292)
 
 Prerequisites. 18 · Four subspaces and products • 49 · Representations and intertwiners.
 
@@ -18206,7 +18270,7 @@ theorem lab86Recover (t : ℝ) :
 /-!
 ## 87. Universal properties in vector spaces
 
-[Read chapter 87](books/LinearAlgebra.pdf#page=288)
+[Read chapter 87](books/LinearAlgebra.pdf#page=294)
 
 Prerequisites. 15 · Sums and direct decompositions • 19 · Quotients and exactness • 46 ·
 Multilinear maps and tensors.
@@ -18331,7 +18395,7 @@ theorem lab87Inverse (t y : ℝ) :
 /-!
 ## 88. Matrix pencils and polynomial systems
 
-[Read chapter 88](books/LinearAlgebra.pdf#page=290)
+[Read chapter 88](books/LinearAlgebra.pdf#page=296)
 
 Prerequisites. 22 · Volume and invertibility • 43 · Cyclic modules and rational form • 86 ·
 Quivers and persistence modules.
@@ -18454,7 +18518,7 @@ theorem lab88Inverse (t y : ℝ) :
 /-!
 ## 89. Tropical matrix products
 
-[Read chapter 89](books/LinearAlgebra.pdf#page=292)
+[Read chapter 89](books/LinearAlgebra.pdf#page=298)
 
 Prerequisites. 6 · Matrices as actions • 71 · Spectral graph theory.
 
@@ -18570,7 +18634,7 @@ theorem lab89Inverse (t y : ℝ) :
 /-!
 ## 90. Bilinear complexity of multiplication
 
-[Read chapter 90](books/LinearAlgebra.pdf#page=294)
+[Read chapter 90](books/LinearAlgebra.pdf#page=300)
 
 Prerequisites. 7 · Products and transposes • 46 · Multilinear maps and tensors.
 
@@ -18700,7 +18764,7 @@ theorem lab90Inverse (t y : ℝ) :
 /-!
 ## 91. Transporting generalized eigenvectors
 
-[Read chapter 91](books/LinearAlgebra.pdf#page=296)
+[Read chapter 91](books/LinearAlgebra.pdf#page=302)
 
 Part 10 · Scientific computing. Large equations often have a small hidden variable. A
 boundary value can determine the interiors of several regions, and a low-dimensional update
@@ -18835,7 +18899,7 @@ theorem lab91Recover (t : ℝ) :
 /-!
 ## 92. Sylvester and Lyapunov equations
 
-[Read chapter 92](books/LinearAlgebra.pdf#page=298)
+[Read chapter 92](books/LinearAlgebra.pdf#page=304)
 
 Prerequisites. 25 · Eigenvectors and invariant lines • 56 · Resolvents and pseudospectra •
 75 · Control and observability.
@@ -18953,7 +19017,7 @@ theorem lab92Inverse (t y : ℝ) :
 /-!
 ## 93. Toeplitz matrices and displacement rank
 
-[Read chapter 93](books/LinearAlgebra.pdf#page=300)
+[Read chapter 93](books/LinearAlgebra.pdf#page=306)
 
 Prerequisites. 18 · Four subspaces and products • 73 · Fourier methods and convolution • 92
 · Sylvester and Lyapunov equations.
@@ -19092,7 +19156,7 @@ theorem lab93Recover (t : ℝ) :
 /-!
 ## 94. Low-rank inverse updates
 
-[Read chapter 94](books/LinearAlgebra.pdf#page=302)
+[Read chapter 94](books/LinearAlgebra.pdf#page=308)
 
 Prerequisites. 8 · One-sided inverses • 10 · Block systems and complements • 18 · Four
 subspaces and products.
@@ -19209,7 +19273,7 @@ theorem lab94Inverse (t y : ℝ) :
 /-!
 ## 95. Domain decomposition and interfaces
 
-[Read chapter 95](books/LinearAlgebra.pdf#page=304)
+[Read chapter 95](books/LinearAlgebra.pdf#page=310)
 
 Prerequisites. 10 · Block systems and complements • 65 · Sparse direct solvers • 76 ·
 Discretizing differential equations.
@@ -19323,7 +19387,7 @@ theorem lab95Inverse (t y : ℝ) :
 /-!
 ## 96. Multigrid and coarse corrections
 
-[Read chapter 96](books/LinearAlgebra.pdf#page=306)
+[Read chapter 96](books/LinearAlgebra.pdf#page=312)
 
 Prerequisites. 69 · Preconditioning • 76 · Discretizing differential equations • 95 · Domain
 decomposition and interfaces.
@@ -19439,7 +19503,7 @@ theorem lab96Inverse (t y : ℝ) :
 /-!
 ## 97. Inverse problems and regularization
 
-[Read chapter 97](books/LinearAlgebra.pdf#page=308)
+[Read chapter 97](books/LinearAlgebra.pdf#page=314)
 
 Prerequisites. 40 · Pseudoinverses and inverse problems • 61 · Conditioning and sensitivity
 • 77 · Regression and principal components.
@@ -19571,7 +19635,7 @@ theorem lab97Recover (t : ℝ) :
 /-!
 ## 98. Matrix completion and factor models
 
-[Read chapter 98](books/LinearAlgebra.pdf#page=310)
+[Read chapter 98](books/LinearAlgebra.pdf#page=316)
 
 Prerequisites. 18 · Four subspaces and products • 39 · Singular values and low rank • 78 ·
 Convex and semidefinite programs.
@@ -19710,7 +19774,7 @@ theorem lab98Inverse (t y : ℝ) :
 /-!
 ## 99. Polynomial eigenvalue problems
 
-[Read chapter 99](books/LinearAlgebra.pdf#page=312)
+[Read chapter 99](books/LinearAlgebra.pdf#page=318)
 
 Prerequisites. 28 · Cayley–Hamilton and polynomials • 64 · Computing eigenvalues • 91 ·
 Transporting generalized eigenvectors.
@@ -19838,7 +19902,7 @@ theorem lab99Recover (t : ℝ) :
 /-!
 ## 100. Projection and model reduction
 
-[Read chapter 100](books/LinearAlgebra.pdf#page=314)
+[Read chapter 100](books/LinearAlgebra.pdf#page=320)
 
 Prerequisites. 49 · Representations and intertwiners • 66 · Krylov spaces and shifts • 75 ·
 Control and observability.
@@ -19968,7 +20032,7 @@ theorem lab100Recover (t : ℝ) :
 /-!
 ## 101. Random spectra and moments
 
-[Read chapter 101](books/LinearAlgebra.pdf#page=316)
+[Read chapter 101](books/LinearAlgebra.pdf#page=322)
 
 Part 11 · Randomness, tensors and operators. A random variable assigns a number to each
 outcome. Two finite experiments are independent if each joint outcome has probability equal
@@ -20115,7 +20179,7 @@ theorem lab101Recover (t : ℝ) :
 /-!
 ## 102. Covariance in high dimensions
 
-[Read chapter 102](books/LinearAlgebra.pdf#page=318)
+[Read chapter 102](books/LinearAlgebra.pdf#page=324)
 
 Prerequisites. 35 · Least squares and normal equations • 77 · Regression and principal
 components • 101 · Random spectra and moments.
@@ -20239,7 +20303,7 @@ theorem lab102Recover (t : ℝ) :
 /-!
 ## 103. Matrix concentration
 
-[Read chapter 103](books/LinearAlgebra.pdf#page=320)
+[Read chapter 103](books/LinearAlgebra.pdf#page=326)
 
 Prerequisites. 38 · Quadratic forms and positivity • 52 · Positive cones and order • 101 ·
 Random spectra and moments.
@@ -20358,7 +20422,7 @@ theorem lab103Recover (t : ℝ) :
 /-!
 ## 104. Random embeddings and sketches
 
-[Read chapter 104](books/LinearAlgebra.pdf#page=322)
+[Read chapter 104](books/LinearAlgebra.pdf#page=328)
 
 Prerequisites. 17 · Rank and nullity • 31 · Inner products and inequalities • 103 · Matrix
 concentration.
@@ -20490,7 +20554,7 @@ theorem lab104Recover (t : ℝ) :
 /-!
 ## 105. Randomized range finding
 
-[Read chapter 105](books/LinearAlgebra.pdf#page=324)
+[Read chapter 105](books/LinearAlgebra.pdf#page=330)
 
 Prerequisites. 33 · Projection and best approximation • 39 · Singular values and low rank •
 104 · Random embeddings and sketches.
@@ -20611,7 +20675,7 @@ theorem lab105Recover (t : ℝ) :
 /-!
 ## 106. Tensor networks and contractions
 
-[Read chapter 106](books/LinearAlgebra.pdf#page=326)
+[Read chapter 106](books/LinearAlgebra.pdf#page=332)
 
 Prerequisites. 46 · Multilinear maps and tensors • 60 · Trace ideals and energy.
 
@@ -20729,7 +20793,7 @@ theorem lab106Inverse (t y : ℝ) :
 /-!
 ## 107. Tensor rank and degeneration
 
-[Read chapter 107](books/LinearAlgebra.pdf#page=328)
+[Read chapter 107](books/LinearAlgebra.pdf#page=334)
 
 Prerequisites. 48 · Projective spaces and Grassmannians • 106 · Tensor networks and
 contractions.
@@ -20854,7 +20918,7 @@ theorem lab107Recover (t : ℝ) :
 /-!
 ## 108. Geometry of low-rank models
 
-[Read chapter 108](books/LinearAlgebra.pdf#page=330)
+[Read chapter 108](books/LinearAlgebra.pdf#page=336)
 
 Prerequisites. 39 · Singular values and low rank • 48 · Projective spaces and Grassmannians
 • 78 · Convex and semidefinite programs.
@@ -20976,7 +21040,7 @@ theorem lab108Recover (t : ℝ) :
 /-!
 ## 109. Completely positive maps
 
-[Read chapter 109](books/LinearAlgebra.pdf#page=332)
+[Read chapter 109](books/LinearAlgebra.pdf#page=338)
 
 Prerequisites. 36 · Adjoints and unitary maps • 79 · Quantum states and channels • 106 ·
 Tensor networks and contractions.
@@ -21104,7 +21168,7 @@ theorem lab109Recover (t : ℝ) :
 /-!
 ## 110. Operator algebras and symmetry
 
-[Read chapter 110](books/LinearAlgebra.pdf#page=334)
+[Read chapter 110](books/LinearAlgebra.pdf#page=340)
 
 Prerequisites. 49 · Representations and intertwiners • 50 · Matrix groups and Lie algebras •
 58 · Hilbert spaces and adjoints.
@@ -21233,7 +21297,7 @@ theorem lab110Inverse (t y : ℝ) :
 /-!
 ## 111. Stochastic trace estimation
 
-[Read chapter 111](books/LinearAlgebra.pdf#page=336)
+[Read chapter 111](books/LinearAlgebra.pdf#page=342)
 
 Part 12 · Research workshops. Begin an investigation with a claim that could fail. Specify
 the dimensions, permitted inputs and error being measured. First solve a case small enough
@@ -21353,7 +21417,7 @@ theorem lab111Recover (t : ℝ) :
 /-!
 ## 112. Block Krylov approximation
 
-[Read chapter 112](books/LinearAlgebra.pdf#page=338)
+[Read chapter 112](books/LinearAlgebra.pdf#page=344)
 
 Prerequisites. 66 · Krylov spaces and shifts • 105 · Randomized range finding.
 
@@ -21471,7 +21535,7 @@ theorem lab112Recover (t : ℝ) :
 /-!
 ## 113. Mixed-precision convergence
 
-[Read chapter 113](books/LinearAlgebra.pdf#page=340)
+[Read chapter 113](books/LinearAlgebra.pdf#page=346)
 
 Prerequisites. 61 · Conditioning and sensitivity • 70 · Iterative refinement.
 
@@ -21586,7 +21650,7 @@ theorem lab113Inverse (t y : ℝ) :
 /-!
 ## 114. Spectral graph sparsification
 
-[Read chapter 114](books/LinearAlgebra.pdf#page=342)
+[Read chapter 114](books/LinearAlgebra.pdf#page=348)
 
 Prerequisites. 52 · Positive cones and order • 71 · Spectral graph theory • 103 · Matrix
 concentration.
@@ -21705,7 +21769,7 @@ theorem lab114Recover (t : ℝ) :
 /-!
 ## 115. Tensor network conditioning
 
-[Read chapter 115](books/LinearAlgebra.pdf#page=344)
+[Read chapter 115](books/LinearAlgebra.pdf#page=350)
 
 Prerequisites. 51 · Induced norms and duality • 106 · Tensor networks and contractions • 108
 · Geometry of low-rank models.
@@ -21838,7 +21902,7 @@ theorem lab115Inverse (t y : ℝ) :
 /-!
 ## 116. Adapters and effective rank
 
-[Read chapter 116](books/LinearAlgebra.pdf#page=346)
+[Read chapter 116](books/LinearAlgebra.pdf#page=352)
 
 Prerequisites. 18 · Four subspaces and products • 80 · Learning and reverse differentiation
 • 108 · Geometry of low-rank models.
@@ -21960,7 +22024,7 @@ theorem lab116Inverse (t y : ℝ) :
 /-!
 ## 117. Streaming attention
 
-[Read chapter 117](books/LinearAlgebra.pdf#page=348)
+[Read chapter 117](books/LinearAlgebra.pdf#page=354)
 
 Prerequisites. 73 · Fourier methods and convolution • 80 · Learning and reverse
 differentiation.
@@ -22077,7 +22141,7 @@ theorem lab117Inverse (t y : ℝ) :
 /-!
 ## 118. Quantized matrix products
 
-[Read chapter 118](books/LinearAlgebra.pdf#page=350)
+[Read chapter 118](books/LinearAlgebra.pdf#page=356)
 
 Prerequisites. 51 · Induced norms and duality • 61 · Conditioning and sensitivity • 80 ·
 Learning and reverse differentiation.
@@ -22212,7 +22276,7 @@ theorem lab118Recover (t : ℝ) :
 /-!
 ## 119. GPU tiling and kernel fusion
 
-[Read chapter 119](books/LinearAlgebra.pdf#page=352)
+[Read chapter 119](books/LinearAlgebra.pdf#page=358)
 
 Prerequisites. 7 · Products and transposes • 90 · Bilinear complexity of multiplication •
 118 · Quantized matrix products.
@@ -22326,7 +22390,7 @@ theorem lab119Inverse (t y : ℝ) :
 /-!
 ## 120. Certified numerical linear algebra
 
-[Read chapter 120](books/LinearAlgebra.pdf#page=354)
+[Read chapter 120](books/LinearAlgebra.pdf#page=360)
 
 Prerequisites. 51 · Induced norms and duality • 61 · Conditioning and sensitivity • 113 ·
 Mixed-precision convergence.

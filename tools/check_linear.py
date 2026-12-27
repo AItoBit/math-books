@@ -33,21 +33,31 @@ def check(update=False):
     if lines.keys() != EDITION["declarations"].keys():
         raise ValueError("The PDF proof index and Lean source disagree")
     by_name = {}
-    exercises = 0
+    counts = dict.fromkeys(["Theorem", "Lemma", "Example", "Exercise"], 0)
+    item = re.compile(r"^(Theorem|Lemma|Example|Exercise)\. ", re.M)
     for n, title, section in chapters(MODULE, COUNT):
-        if not all(label in section for label in ["Prerequisites.", "Example.", "Theorem.", "Proof.", "Scope."]):
+        if not all(label in section for label in ["Prerequisites.", "Example.", "Theorem.", "Scope."]):
             raise ValueError(f"Incomplete chapter {n}")
-        problems = re.split(r"^Exercise\. ", section, flags=re.M)[1:]
-        if len(problems) < 4:
+        starts = list(item.finditer(section))
+        if sum(m[1] == "Exercise" for m in starts) < 4:
             raise ValueError(f"Too few problems in {title}")
-        for problem in problems:
-            if not re.match(r".*?^Hint\. .*?^Solution\. .*?^-/\s+theorem ", problem, re.S | re.M):
-                raise ValueError(f"Missing hint, solution or Lean proof in {title}")
-        exercises += len(problems)
-        for _, name in DECL.findall(re.sub(r"/-.*?-/|--[^\n]*", "", "/-!"+section, flags=re.S)):
-            by_name[name] = dict(chapter=n, line=lines[name], page=EDITION["declarations"][name])
-    if exercises != EDITION["exercises"]:
-        raise ValueError("Check exercise count")
+        for i, match in enumerate(starts):
+            role = match[1]
+            counts[role] += 1
+            stop = starts[i + 1].start() if i + 1 < len(starts) else len(section)
+            fragment = section[match.end():stop]
+            if role in {"Lemma", "Theorem"} and not re.search(r"^Proof\. ", fragment, re.M):
+                raise ValueError(f"Missing English proof in {title}")
+            if role == "Exercise" and not re.search(r"^Hint\. .*?^Solution\. ", fragment, re.M | re.S):
+                raise ValueError(f"Missing hint or solution in {title}")
+            proofs = DECL.findall(re.sub(r"/-.*?-/|--[^\n]*", "", "/-!"+fragment, flags=re.S))
+            if not proofs:
+                raise ValueError(f"Missing Lean proof for {role} in {title}")
+            for _, name in proofs:
+                by_name[name] = dict(chapter=n, role=role, line=lines[name],
+                                     page=EDITION["declarations"][name])
+    if counts["Exercise"] != EDITION["exercises"] or by_name.keys() != lines.keys():
+        raise ValueError("Check exercises and proof locations")
     results = check_declarations(MODULE, COUNT)
     for name, axioms in results.items():
         by_name[name]["axioms"] = axioms
@@ -56,7 +66,7 @@ def check(update=False):
                   revisions={p["name"]: p["rev"] for p in manifest["packages"]
                              if p["name"] in ("mathlib", "verso")},
                   sha256={path.name: digest(path) for path in (SOURCE, PDF, DIR / "edition.json")},
-                  declarations=by_name)
+                  items=counts, declarations=by_name)
     if update:
         AUDIT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     elif report != json.loads(AUDIT.read_text(encoding="utf-8")):

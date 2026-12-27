@@ -6,8 +6,8 @@
   },
   "sha256": {
     "LinearAlgebra.lean": "9ea27121b6faea21e8320242a9fc464e0eeaf55db9fc79939667e8c28baab292",
-    "Linear_Algebra.pdf": "65b606c1a6356847e383059fbb59a999810c768e2e8cae8b410b00300a44425d",
-    "edition.json": "25ad16b4563a243436441df1b6a1b37690dd4094d9014ba01704c2ae64ce10d6"
+    "Linear_Algebra.pdf": "38b5db6aa08e45b005f8670af7344c8e914cb7e373c36c298ffb8cb54b6430f0",
+    "edition.json": "e2cfa66328ee52897c160ee87e473db0707ba32e7cfb60ed988f3420069b4058"
   },
   "items": {
     "Theorem": 229,
@@ -3221,7 +3221,7 @@
       "group": "Core",
       "auxiliary": false,
       "line": 5032,
-      "page": 440,
+      "page": 441,
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -391,7 +391,16 @@ class Linear(Edition):
     def solutions(self):
         self.tag="Solutions and formal proofs"
         for n,entries in self.answers.items():
-            if n==1 or self.y-self.floor<310:
+            def layout(parts):
+                assert [v[0] for v in parts[:3]]==["para","para","code"],(n,parts)
+                hint=parts[0][1].removeprefix("Hint. ")
+                reply=parts[1][1].removeprefix("Solution. ")
+                cost=49+15*(len(list(lines(hint,10.6,"Sans")))+len(list(lines(reply,11))))
+                cost+=sum(24+11.5*len(s.splitlines()) for k,s in parts[2:])
+                return hint,reply,min(425,cost)
+
+            heading=12+21*len(list(lines(f"{n}   {self.titles[n]}",17,"SansB")))
+            if n==1 or self.y-self.floor<max(310,heading+layout(entries[0][1])[2]):
                 self.page("Exercises",n)
             self.n=n
             if n==1:
@@ -401,12 +410,10 @@ class Linear(Edition):
             self.c.linkRect("",f"ch{n}",(L,self.y-24,R,self.y+14),thickness=0)
             self.topic(f"{n}   {self.titles[n]}")
             for i,parts in entries:
-                assert [v[0] for v in parts[:3]]==["para","para","code"],(n,i,parts)
-                hint=parts[0][1].removeprefix("Hint. ")
-                reply=parts[1][1].removeprefix("Solution. ")
-                cost=49+15*(len(list(lines(hint,10.6,"Sans")))+len(list(lines(reply,11))))
-                cost+=sum(24+11.5*len(s.splitlines()) for k,s in parts[2:])
-                self.need(min(425,cost))
+                hint,reply,cost=layout(parts)
+                self.need(cost)
+                if i==1:
+                    assert self.p==self.found[f"ans{n}"], f"Orphan solution heading {n}"
                 self.put(L,self.y,f"SOLUTION   {n}.{i}","SansB",10,RUST)
                 self.put(R,self.y,"Chapter "+str(n)+"  →","SansB",9.5,TEAL,True)
                 self.c.linkRect("",f"ch{n}",(R-94,self.y-4,R,self.y+11),thickness=0)

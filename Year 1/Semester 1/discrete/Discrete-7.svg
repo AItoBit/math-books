@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>On two independent fair dice the eleven highlighted outcomes have at least one six. The corner belongs to both events.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<rect x="155.0" y="161.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="155.0" y="134.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="155.0" y="107.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="155.0" y="80.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="155.0" y="53.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="155.0" y="26.0" width="25.0" height="25.0" fill="#006D68"/>
+<rect x="182.0" y="161.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="182.0" y="134.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="182.0" y="107.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="182.0" y="80.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="182.0" y="53.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="182.0" y="26.0" width="25.0" height="25.0" fill="#006D68"/>
+<rect x="209.0" y="161.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="209.0" y="134.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="209.0" y="107.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="209.0" y="80.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="209.0" y="53.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="209.0" y="26.0" width="25.0" height="25.0" fill="#006D68"/>
+<rect x="236.0" y="161.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="236.0" y="134.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="236.0" y="107.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="236.0" y="80.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="236.0" y="53.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="236.0" y="26.0" width="25.0" height="25.0" fill="#006D68"/>
+<rect x="263.0" y="161.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="263.0" y="134.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="263.0" y="107.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="263.0" y="80.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="263.0" y="53.0" width="25.0" height="25.0" fill="#C4D7DC"/>
+<rect x="263.0" y="26.0" width="25.0" height="25.0" fill="#006D68"/>
+<rect x="290.0" y="161.0" width="25.0" height="25.0" fill="#006D68"/>
+<rect x="290.0" y="134.0" width="25.0" height="25.0" fill="#006D68"/>
+<rect x="290.0" y="107.0" width="25.0" height="25.0" fill="#006D68"/>
+<rect x="290.0" y="80.0" width="25.0" height="25.0" fill="#006D68"/>
+<rect x="290.0" y="53.0" width="25.0" height="25.0" fill="#006D68"/>
+<rect x="290.0" y="26.0" width="25.0" height="25.0" fill="#B6432C"/>
+<text x="86" y="110" font-family="sans-serif" font-size="16" fill="#162F43" font-weight="600" text-anchor="middle">25 misses</text>
+<text x="384" y="110" font-family="sans-serif" font-size="16" fill="#006D68" font-weight="600" text-anchor="middle">11 hits</text>
+</svg>

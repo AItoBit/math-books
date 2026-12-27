@@ -1,6 +1,7 @@
 """Build the English bookshelf and its standalone HTML and EPUB editions."""
 
 from html import escape
+import discrete_site
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -156,12 +157,16 @@ def resources(b, chapter=0):
     source = f'#L{b["lines"][chapter-1]}' if chapter else ""
     links = [f'<a href="{root}MathBooks/{m}/{query}">Verso</a>',
              f'<a href="{SRC}{m}.lean{source}">Lean source</a>']
-    if m == "LinearAlgebra":
+    if m in {"LinearAlgebra", "Physics"}:
         if chapter:
-            links.append(f'<a href="Chapter.lean" download="LinearAlgebra{chapter}.lean">Download chapter .lean</a>')
+            links.append(f'<a href="Chapter.lean" download="{m}{chapter}.lean">Download chapter .lean</a>')
         anchor = f"#chapter-{chapter}" if chapter else ""
-        links.append(f'<a href="{root}verification/LinearAlgebra/{anchor}">Proof index</a>')
+        links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
     elif m in {"Discrete", "Statistics", "Operators"}:
+        if m == "Discrete":
+            if chapter:
+                links.append(f'<a href="Chapter.lean" download="Discrete{chapter}.lean">Download chapter .lean</a>')
+            links.append(f'<a href="{root}verification/Discrete/Discrete.zip">Complete Lean project</a>')
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
@@ -253,7 +258,7 @@ def read_chapter(b, i, fragment):
                 f'{"entry" if links == 1 else "entries"}</summary>{match[0]}</details>')
 
     prose = re.sub(r"<ul>.*?</ul>", page_list, prose, flags=re.S)
-    if b["year"] == 1 and m not in {"LinearAlgebra", "Discrete", "Statistics", "Operators"}:
+    if b["year"] == 1 and m not in {"LinearAlgebra", "Physics", "Discrete", "Statistics", "Operators"}:
         prose = (f'<p class="companion">This web companion covers selected arguments. '
                  f'<a href="{target}">Read the full chapter in the PDF{ARROW}</a></p>' + prose)
     if b["year"] == 4 and m in {"TopologySeminar", "ComplexAnalysis", "MeasureIntegration",
@@ -325,7 +330,13 @@ def build(out: Path, books: dict):
         _, b["length"], count = books[module]
         here = shelf_dir / slug(module)
         origin = out / "MathBooks" / module / "index.html"
-        intro, *chapters = sections(origin)
+        if module == "Discrete":
+            intro, *chapters = discrete_site.reader_sections(here)
+        else:
+            intro, *chapters = sections(origin)
+        if module == "Physics":
+            from physics import check_reader
+            check_reader(chapters)
         if module == "LinearAlgebra":
             intro, chapters = reader_sections(here, intro, chapters)
         elif module == "Operators":

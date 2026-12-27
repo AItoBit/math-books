@@ -5015,6 +5015,67 @@ theorem flatSensor (a b x y z : ℝ) :
 end
 
 /-!
+Lemma 17.3. For every linear map T and every input p, there is a bijection from the fiber
+over T(p) to the kernel of T.
+
+Proof. Send x to x−p. Since T(x)=T(p), linearity gives T(x−p)=0. In the reverse direction send
+a kernel vector z to z+p. Its image is 0+T(p), the required reading. Subtracting and adding
+the same p in either order restores the input. The maps are inverses even if the kernel
+consists only of zero.
+-/
+
+theorem nonemptyFiberKernel {K V W : Type} [Field K]
+    [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+    (T : V →ₗ[K] W) (p : V) :
+    Nonempty ({x : V // T x = T p} ≃ T.ker) := by
+  refine ⟨{
+    toFun := fun x => ⟨x.val - p, ?_⟩
+    invFun := fun z => ⟨z.val + p, ?_⟩
+    left_inv := fun x => Subtype.ext (sub_add_cancel x.val p)
+    right_inv := fun z => Subtype.ext (add_sub_cancel_right z.val p) }⟩
+  · rw [LinearMap.mem_ker, map_sub, x.property, sub_self]
+  · rw [map_add, LinearMap.mem_ker.mp z.property, zero_add]
+
+/-!
+Theorem 17.5. Let K have q elements and let T map Kⁿ linearly into Kᵐ with rank r. Each
+attainable reading comes from exactly q^(n−r) inputs.
+
+Proof. By Lemma 17.3 it suffices to count vectors in the kernel. By Theorem 17.1,
+its dimension is n−r. Choose a basis. For each of its n−r vectors the coefficient can be any of the
+q scalars, independently. Uniqueness of coordinates prevents double counting. If n=r the
+empty coefficient list gives exactly one solution, as q⁰=1 predicts.
+-/
+
+theorem finiteFiberCount {K : Type} [Field K] [Fintype K] {n m : ℕ}
+    (T : (Fin n → K) →ₗ[K] (Fin m → K)) (p : Fin n → K) :
+    Nat.card {x // T x = T p} =
+      Fintype.card K ^ (n - finrank K T.range) := by
+  classical
+  obtain ⟨e⟩ := nonemptyFiberKernel T p
+  have h := T.finrank_range_add_finrank_ker
+  rw [Module.finrank_pi, Fintype.card_fin] at h
+  rw [Nat.card_congr e, Nat.card_eq_fintype_card,
+    Module.card_eq_pow_finrank (K := K),
+    show n - finrank K T.range = finrank K T.ker by omega]
+
+/-!
+Example 17.4. A binary instrument has eight input bits and five output bits. Its linear
+map has rank four. How many different inputs give one fixed attainable reading?
+
+Calculation. Each free coordinate has two choices. Counting from the input side,
+Theorem 17.5 gives 2^(8−4)=16 inputs. Five output bits can display 32 patterns,
+but the rank limits which patterns occur. The multiplicity formula applies only to
+readings known to occur.
+-/
+
+theorem binaryFiberCount {K : Type} [Field K] [Fintype K]
+    (T : (Fin 8 → K) →ₗ[K] (Fin 5 → K)) (p : Fin 8 → K)
+    (h : finrank K T.range = 4) (q : Fintype.card K = 2) :
+    Nat.card {x // T x = T p} = 16 := by
+  rw [finiteFiberCount T p, h, q]
+  norm_num
+
+/-!
 Reading note. The expressions finrank K T.range and finrank K T.ker count the output and
 invisible directions. Mathlib requires finite dimension of the domain for this identity.
 -/
@@ -5030,7 +5091,7 @@ consistency and finiteness of the field.
 /-!
 ## 18. Four subspaces and products
 
-[Read chapter 18](books/LinearAlgebra.pdf#page=93)
+[Read chapter 18](books/LinearAlgebra.pdf#page=94)
 
 Prerequisites. 7 · Products and transposes • 17 · Rank and nullity.
 
@@ -5343,7 +5404,7 @@ multiplier. Exercise 18.1 instead supplies an explicit left inverse.
 /-!
 ## 19. Quotients and exactness
 
-[Read chapter 19](books/LinearAlgebra.pdf#page=98)
+[Read chapter 19](books/LinearAlgebra.pdf#page=99)
 
 Prerequisites. 15 · Sums and direct decompositions • 16 · Linear maps and fibers.
 
@@ -5609,7 +5670,7 @@ differ.
 /-!
 ## 20. Duality and annihilators
 
-[Read chapter 20](books/LinearAlgebra.pdf#page=102)
+[Read chapter 20](books/LinearAlgebra.pdf#page=103)
 
 Prerequisites. 14 · Bases and coordinate maps • 16 · Linear maps and fibers • 19 · Quotients
 and exactness.
@@ -5964,7 +6025,7 @@ construction.
 /-!
 ## 21. Determinants and orientation
 
-[Read chapter 21](books/LinearAlgebra.pdf#page=108)
+[Read chapter 21](books/LinearAlgebra.pdf#page=109)
 
 Part 3 · Determinants and spectra. The determinant assigns a signed scaling factor to a
 square matrix. Its vanishing detects a lost dimension. Applying the same test to tI−A
@@ -6280,7 +6341,7 @@ real coordinates.
 /-!
 ## 22. Volume and invertibility
 
-[Read chapter 22](books/LinearAlgebra.pdf#page=113)
+[Read chapter 22](books/LinearAlgebra.pdf#page=114)
 
 Prerequisites. 8 · One-sided inverses • 21 · Determinants and orientation.
 
@@ -6519,7 +6580,7 @@ the same size.
 /-!
 ## 23. Minors and the adjugate
 
-[Read chapter 23](books/LinearAlgebra.pdf#page=117)
+[Read chapter 23](books/LinearAlgebra.pdf#page=118)
 
 Prerequisites. 21 · Determinants and orientation • 22 · Volume and invertibility.
 
@@ -6691,7 +6752,7 @@ then fail.
 /-!
 ## 24. Trace and cyclic symmetry
 
-[Read chapter 24](books/LinearAlgebra.pdf#page=120)
+[Read chapter 24](books/LinearAlgebra.pdf#page=121)
 
 Prerequisites. 7 · Products and transposes • 14 · Bases and coordinate maps.
 
@@ -7041,7 +7102,7 @@ Scope. The two traces can have different matrix sizes. Both index sets must be f
 /-!
 ## 25. Eigenvectors and invariant lines
 
-[Read chapter 25](books/LinearAlgebra.pdf#page=126)
+[Read chapter 25](books/LinearAlgebra.pdf#page=127)
 
 Prerequisites. 16 · Linear maps and fibers • 17 · Rank and nullity.
 
@@ -7689,7 +7750,7 @@ at scalar zero.
 /-!
 ## 26. Similarity and characteristic roots
 
-[Read chapter 26](books/LinearAlgebra.pdf#page=136)
+[Read chapter 26](books/LinearAlgebra.pdf#page=137)
 
 Prerequisites. 14 · Bases and coordinate maps • 22 · Volume and invertibility • 25 ·
 Eigenvectors and invariant lines.
@@ -8046,7 +8107,7 @@ suffice for square matrices.
 /-!
 ## 27. Diagonalization and powers
 
-[Read chapter 27](books/LinearAlgebra.pdf#page=142)
+[Read chapter 27](books/LinearAlgebra.pdf#page=143)
 
 Prerequisites. 25 · Eigenvectors and invariant lines • 26 · Similarity and characteristic
 roots.
@@ -8537,7 +8598,7 @@ computing the middle power.
 /-!
 ## 28. Cayley–Hamilton and polynomials
 
-[Read chapter 28](books/LinearAlgebra.pdf#page=149)
+[Read chapter 28](books/LinearAlgebra.pdf#page=150)
 
 Prerequisites. 23 · Minors and the adjugate • 26 · Similarity and characteristic roots.
 
@@ -8901,7 +8962,7 @@ method.
 /-!
 ## 29. Nilpotence and Jordan chains
 
-[Read chapter 29](books/LinearAlgebra.pdf#page=155)
+[Read chapter 29](books/LinearAlgebra.pdf#page=156)
 
 Prerequisites. 17 · Rank and nullity • 28 · Cayley–Hamilton and polynomials.
 
@@ -9367,7 +9428,7 @@ increments once the chain decomposition is given.
 /-!
 ## 30. Primary decomposition and projectors
 
-[Read chapter 30](books/LinearAlgebra.pdf#page=163)
+[Read chapter 30](books/LinearAlgebra.pdf#page=164)
 
 Prerequisites. 15 · Sums and direct decompositions • 28 · Cayley–Hamilton and polynomials •
 29 · Nilpotence and Jordan chains.
@@ -10069,7 +10130,7 @@ vanishes.
 /-!
 ## 31. Inner products and inequalities
 
-[Read chapter 31](books/LinearAlgebra.pdf#page=173)
+[Read chapter 31](books/LinearAlgebra.pdf#page=174)
 
 Part 4 · Geometry and approximation. An inner product turns algebraic questions into
 questions of distance. Projecting a point onto a line gives a residual perpendicular to that
@@ -10391,7 +10452,7 @@ bound.
 /-!
 ## 32. Orthogonality and distance
 
-[Read chapter 32](books/LinearAlgebra.pdf#page=178)
+[Read chapter 32](books/LinearAlgebra.pdf#page=179)
 
 Prerequisites. 31 · Inner products and inequalities.
 
@@ -10532,7 +10593,7 @@ Scope. The squared-norm identity assumes real orthogonality and permits zero vec
 /-!
 ## 33. Projection and best approximation
 
-[Read chapter 33](books/LinearAlgebra.pdf#page=181)
+[Read chapter 33](books/LinearAlgebra.pdf#page=182)
 
 Prerequisites. 30 · Primary decomposition and projectors • 32 · Orthogonality and distance.
 
@@ -10756,7 +10817,7 @@ for every competitor.
 /-!
 ## 34. Gram–Schmidt and QR
 
-[Read chapter 34](books/LinearAlgebra.pdf#page=185)
+[Read chapter 34](books/LinearAlgebra.pdf#page=186)
 
 Prerequisites. 13 · Independence and exchange • 33 · Projection and best approximation.
 
@@ -11216,7 +11277,7 @@ requires a nonzero residual.
 /-!
 ## 35. Least squares and normal equations
 
-[Read chapter 35](books/LinearAlgebra.pdf#page=192)
+[Read chapter 35](books/LinearAlgebra.pdf#page=193)
 
 Prerequisites. 18 · Four subspaces and products • 33 · Projection and best approximation •
 34 · Gram–Schmidt and QR.
@@ -11468,7 +11529,7 @@ adjoint.
 /-!
 ## 36. Adjoints and unitary maps
 
-[Read chapter 36](books/LinearAlgebra.pdf#page=196)
+[Read chapter 36](books/LinearAlgebra.pdf#page=197)
 
 Prerequisites. 20 · Duality and annihilators • 31 · Inner products and inequalities.
 
@@ -11786,7 +11847,7 @@ Scope. Conjugation is essential over complex scalars. The shared summation index
 /-!
 ## 37. The finite spectral theorem
 
-[Read chapter 37](books/LinearAlgebra.pdf#page=201)
+[Read chapter 37](books/LinearAlgebra.pdf#page=202)
 
 Prerequisites. 25 · Eigenvectors and invariant lines • 34 · Gram–Schmidt and QR • 36 ·
 Adjoints and unitary maps.
@@ -12243,7 +12304,7 @@ repeated eigenvalues.
 /-!
 ## 38. Quadratic forms and positivity
 
-[Read chapter 38](books/LinearAlgebra.pdf#page=207)
+[Read chapter 38](books/LinearAlgebra.pdf#page=208)
 
 Prerequisites. 35 · Least squares and normal equations • 37 · The finite spectral theorem.
 
@@ -12612,7 +12673,7 @@ the factor.
 /-!
 ## 39. Singular values and low rank
 
-[Read chapter 39](books/LinearAlgebra.pdf#page=212)
+[Read chapter 39](books/LinearAlgebra.pdf#page=213)
 
 Prerequisites. 35 · Least squares and normal equations • 37 · The finite spectral theorem •
 38 · Quadratic forms and positivity.
@@ -13340,7 +13401,7 @@ summing the resulting bounds for the Frobenius norm are separate steps in the pr
 /-!
 ## 40. Pseudoinverses and inverse problems
 
-[Read chapter 40](books/LinearAlgebra.pdf#page=223)
+[Read chapter 40](books/LinearAlgebra.pdf#page=224)
 
 Prerequisites. 30 · Primary decomposition and projectors • 35 · Least squares and normal
 equations • 39 · Singular values and low rank.
@@ -13560,7 +13621,7 @@ reciprocal diagonal array and the minimum-norm interpretation appear in the pros
 /-!
 ## 41. Torsion in integer modules
 
-[Read chapter 41](books/LinearAlgebra.pdf#page=226)
+[Read chapter 41](books/LinearAlgebra.pdf#page=227)
 
 Part 5 · Algebraic structures. Changing the scalar system changes the proof. In a ring,
 cancellation can fail. A pairing takes two inputs, and a tensor product collects its
@@ -13720,7 +13781,7 @@ Scope. In a commutative ring a product annihilator can vanish or fail to have mi
 /-!
 ## 42. Integer row operations and Smith factors
 
-[Read chapter 42](books/LinearAlgebra.pdf#page=229)
+[Read chapter 42](books/LinearAlgebra.pdf#page=230)
 
 Prerequisites. 22 · Volume and invertibility • 41 · Torsion in integer modules.
 
@@ -13884,7 +13945,7 @@ invariant of Smith reduction.
 /-!
 ## 43. Cyclic vectors and companion matrices
 
-[Read chapter 43](books/LinearAlgebra.pdf#page=232)
+[Read chapter 43](books/LinearAlgebra.pdf#page=233)
 
 Prerequisites. 28 · Cayley–Hamilton and polynomials • 30 · Primary decomposition and
 projectors • 42 · Integer row operations and Smith factors.
@@ -14035,7 +14096,7 @@ minimality.
 /-!
 ## 44. Bilinear forms, congruence and polarization
 
-[Read chapter 44](books/LinearAlgebra.pdf#page=235)
+[Read chapter 44](books/LinearAlgebra.pdf#page=236)
 
 Prerequisites. 20 · Duality and annihilators • 38 · Quadratic forms and positivity.
 
@@ -14363,7 +14424,7 @@ Scope. The identity includes characteristic two, where division by two is unavai
 /-!
 ## 45. Symplectic bases in the plane
 
-[Read chapter 45](books/LinearAlgebra.pdf#page=240)
+[Read chapter 45](books/LinearAlgebra.pdf#page=241)
 
 Prerequisites. 44 · Bilinear forms, congruence and polarization.
 
@@ -14530,7 +14591,7 @@ field parameter.
 /-!
 ## 46. Tensor products, dimension and contraction
 
-[Read chapter 46](books/LinearAlgebra.pdf#page=243)
+[Read chapter 46](books/LinearAlgebra.pdf#page=244)
 
 Prerequisites. 14 · Bases and coordinate maps • 20 · Duality and annihilators.
 
@@ -14886,7 +14947,7 @@ bilinear map.
 /-!
 ## 47. Exterior powers and signed volume
 
-[Read chapter 47](books/LinearAlgebra.pdf#page=249)
+[Read chapter 47](books/LinearAlgebra.pdf#page=250)
 
 Prerequisites. 21 · Determinants and orientation • 46 · Tensor products, dimension and
 contraction.
@@ -15129,7 +15190,7 @@ effect.
 /-!
 ## 48. Homogeneous coordinates and a Grassmannian chart
 
-[Read chapter 48](books/LinearAlgebra.pdf#page=253)
+[Read chapter 48](books/LinearAlgebra.pdf#page=254)
 
 Prerequisites. 47 · Exterior powers and signed volume.
 
@@ -15275,7 +15336,7 @@ Scope. This relation is a necessary test on six minors of four plane vectors.
 /-!
 ## 49. Cyclic representations and intertwiners
 
-[Read chapter 49](books/LinearAlgebra.pdf#page=255)
+[Read chapter 49](books/LinearAlgebra.pdf#page=256)
 
 Prerequisites. 16 · Linear maps and fibers • 20 · Duality and annihilators • 25 ·
 Eigenvectors and invariant lines.
@@ -15458,7 +15519,7 @@ family.
 /-!
 ## 50. Commutators and the Lie algebra sl₂
 
-[Read chapter 50](books/LinearAlgebra.pdf#page=258)
+[Read chapter 50](books/LinearAlgebra.pdf#page=259)
 
 Prerequisites. 7 · Products and transposes • 24 · Trace and cyclic symmetry • 49 · Cyclic
 representations and intertwiners.
@@ -15615,7 +15676,7 @@ is unnecessary.
 /-!
 ## 51. Induced norms and duality
 
-[Read chapter 51](books/LinearAlgebra.pdf#page=261)
+[Read chapter 51](books/LinearAlgebra.pdf#page=262)
 
 Part 6 · Matrix and operator analysis. The absolute value on scalars is replaced by a norm
 on vectors. A norm vanishes only at zero, scales by the absolute value of a scalar, and
@@ -15787,7 +15848,7 @@ space.
 /-!
 ## 52. Positive cones and order
 
-[Read chapter 52](books/LinearAlgebra.pdf#page=264)
+[Read chapter 52](books/LinearAlgebra.pdf#page=265)
 
 Prerequisites. 38 · Quadratic forms and positivity • 44 · Bilinear forms, congruence and
 polarization.
@@ -15915,7 +15976,7 @@ maps.
 /-!
 ## 53. Rayleigh bounds and Gershgorin disks
 
-[Read chapter 53](books/LinearAlgebra.pdf#page=266)
+[Read chapter 53](books/LinearAlgebra.pdf#page=267)
 
 Prerequisites. 37 · The finite spectral theorem • 51 · Induced norms and duality.
 
@@ -16167,7 +16228,7 @@ Scope. The norm bound applies to each real eigenvalue witnessed by a unit vector
 /-!
 ## 54. Majorization in two coordinates
 
-[Read chapter 54](books/LinearAlgebra.pdf#page=270)
+[Read chapter 54](books/LinearAlgebra.pdf#page=271)
 
 Prerequisites. 52 · Positive cones and order • 53 · Rayleigh bounds and Gershgorin disks.
 
@@ -16304,7 +16365,7 @@ can decrease.
 /-!
 ## 55. Residuals and eigenvalue sensitivity
 
-[Read chapter 55](books/LinearAlgebra.pdf#page=272)
+[Read chapter 55](books/LinearAlgebra.pdf#page=273)
 
 Prerequisites. 51 · Induced norms and duality • 53 · Rayleigh bounds and Gershgorin disks.
 
@@ -16448,7 +16509,7 @@ operator.
 /-!
 ## 56. Resolvents and pseudospectral tests
 
-[Read chapter 56](books/LinearAlgebra.pdf#page=275)
+[Read chapter 56](books/LinearAlgebra.pdf#page=276)
 
 Prerequisites. 8 · One-sided inverses • 55 · Residuals and eigenvalue sensitivity.
 
@@ -16615,7 +16676,7 @@ spectral estimates.
 /-!
 ## 57. Operator polynomials and a terminating exponential
 
-[Read chapter 57](books/LinearAlgebra.pdf#page=278)
+[Read chapter 57](books/LinearAlgebra.pdf#page=279)
 
 Prerequisites. 43 · Cyclic vectors and companion matrices • 56 · Resolvents and
 pseudospectral tests.
@@ -16769,7 +16830,7 @@ endomorphism algebra.
 /-!
 ## 58. Hilbert spaces, adjoints and representation
 
-[Read chapter 58](books/LinearAlgebra.pdf#page=281)
+[Read chapter 58](books/LinearAlgebra.pdf#page=282)
 
 Prerequisites. 33 · Projection and best approximation • 36 · Adjoints and unitary maps • 51
 · Induced norms and duality.
@@ -16941,7 +17002,7 @@ Scope. Completeness provides the bounded adjoint on the real Hilbert space.
 /-!
 ## 59. Compactness and the unit ball
 
-[Read chapter 59](books/LinearAlgebra.pdf#page=284)
+[Read chapter 59](books/LinearAlgebra.pdf#page=285)
 
 Prerequisites. 58 · Hilbert spaces, adjoints and representation.
 
@@ -17094,7 +17155,7 @@ dimension.
 /-!
 ## 60. Trace and Hilbert–Schmidt energy
 
-[Read chapter 60](books/LinearAlgebra.pdf#page=286)
+[Read chapter 60](books/LinearAlgebra.pdf#page=287)
 
 Prerequisites. 24 · Trace and cyclic symmetry • 39 · Singular values and low rank • 59 ·
 Compactness and the unit ball.
@@ -17237,7 +17298,7 @@ Scope. Both finite sums give the square of the real Frobenius norm.
 /-!
 ## 61. Conditioning and sensitivity
 
-[Read chapter 61](books/LinearAlgebra.pdf#page=289)
+[Read chapter 61](books/LinearAlgebra.pdf#page=290)
 
 Part 7 · Numerical linear algebra. Distinguish a small change in the equations from a small
 change in their solution. A residual measures the first. An inverse bound connects it to the
@@ -17394,7 +17455,7 @@ Scope. This is an absolute sensitivity bound assuming a bounded left inverse.
 /-!
 ## 62. Residuals and backward error
 
-[Read chapter 62](books/LinearAlgebra.pdf#page=292)
+[Read chapter 62](books/LinearAlgebra.pdf#page=293)
 
 Prerequisites. 61 · Conditioning and sensitivity.
 
@@ -17544,7 +17605,7 @@ residual.
 /-!
 ## 63. Householder reflections and Givens rotations
 
-[Read chapter 63](books/LinearAlgebra.pdf#page=295)
+[Read chapter 63](books/LinearAlgebra.pdf#page=296)
 
 Prerequisites. 9 · Triangular systems and LU • 33 · Projection and best approximation • 34 ·
 Gram–Schmidt and QR.
@@ -17701,7 +17762,7 @@ self-adjoint projection.
 /-!
 ## 64. Power iteration and a QR step
 
-[Read chapter 64](books/LinearAlgebra.pdf#page=298)
+[Read chapter 64](books/LinearAlgebra.pdf#page=299)
 
 Prerequisites. 26 · Similarity and characteristic roots • 34 · Gram–Schmidt and QR • 63 ·
 Householder reflections and Givens rotations.
@@ -17844,7 +17905,7 @@ for singular factors.
 /-!
 ## 65. Sparse elimination and fill
 
-[Read chapter 65](books/LinearAlgebra.pdf#page=301)
+[Read chapter 65](books/LinearAlgebra.pdf#page=302)
 
 Prerequisites. 10 · Block systems and complements.
 
@@ -17971,7 +18032,7 @@ Scope. This single fill entry starts at zero and has nonzero couplings and pivot
 /-!
 ## 66. Krylov spaces and Arnoldi breakdown
 
-[Read chapter 66](books/LinearAlgebra.pdf#page=304)
+[Read chapter 66](books/LinearAlgebra.pdf#page=305)
 
 Prerequisites. 12 · Generating sets and span • 28 · Cayley–Hamilton and polynomials.
 
@@ -18147,7 +18208,7 @@ shift.
 /-!
 ## 67. Two steps of conjugate gradients
 
-[Read chapter 67](books/LinearAlgebra.pdf#page=307)
+[Read chapter 67](books/LinearAlgebra.pdf#page=308)
 
 Prerequisites. 32 · Orthogonality and distance • 38 · Quadratic forms and positivity • 66 ·
 Krylov spaces and Arnoldi breakdown.
@@ -18314,7 +18375,7 @@ exact arithmetic.
 /-!
 ## 68. GMRES and the residual geometry of Krylov spaces
 
-[Read chapter 68](books/LinearAlgebra.pdf#page=310)
+[Read chapter 68](books/LinearAlgebra.pdf#page=311)
 
 Prerequisites. 33 · Projection and best approximation • 35 · Least squares and normal
 equations • 66 · Krylov spaces and Arnoldi breakdown.
@@ -18480,7 +18541,7 @@ inner product space.
 /-!
 ## 69. Jacobi scaling and preconditioned systems
 
-[Read chapter 69](books/LinearAlgebra.pdf#page=313)
+[Read chapter 69](books/LinearAlgebra.pdf#page=314)
 
 Prerequisites. 17 · Rank and nullity • 65 · Sparse elimination and fill • 67 · Two steps of
 conjugate gradients.
@@ -18606,7 +18667,7 @@ Dropping injectivity may create spurious transformed solutions.
 /-!
 ## 70. Error propagation in iterative refinement
 
-[Read chapter 70](books/LinearAlgebra.pdf#page=315)
+[Read chapter 70](books/LinearAlgebra.pdf#page=316)
 
 Prerequisites. 62 · Residuals and backward error • 69 · Jacobi scaling and preconditioned
 systems.
@@ -18723,7 +18784,7 @@ Scope. This is the exact error after a correction.
 /-!
 ## 71. Graph Laplacians, cuts and resistance on a path
 
-[Read chapter 71](books/LinearAlgebra.pdf#page=317)
+[Read chapter 71](books/LinearAlgebra.pdf#page=318)
 
 Part 8 · Models and applications. A matrix can store an edge difference, one step of an
 evolution, or a measurement. Decide what its coordinates mean before multiplying. For a
@@ -18882,7 +18943,7 @@ Scope. One nonnegative edge weight contributes nonnegative energy.
 /-!
 ## 72. Stationarity, periodicity and mixing on two states
 
-[Read chapter 72](books/LinearAlgebra.pdf#page=320)
+[Read chapter 72](books/LinearAlgebra.pdf#page=321)
 
 Prerequisites. 6 · Matrices as actions • 26 · Similarity and characteristic roots • 71 ·
 Graph Laplacians, cuts and resistance on a path.
@@ -19080,7 +19141,7 @@ finite-state averaging argument is given in prose.
 /-!
 ## 73. Fourier transforms, convolution and butterflies
 
-[Read chapter 73](books/LinearAlgebra.pdf#page=323)
+[Read chapter 73](books/LinearAlgebra.pdf#page=324)
 
 Prerequisites. 7 · Products and transposes • 36 · Adjoints and unitary maps.
 
@@ -19234,7 +19295,7 @@ Scope. The factor of two comes from the unnormalized real two-point transform.
 /-!
 ## 74. Euler stability on an eigenline
 
-[Read chapter 74](books/LinearAlgebra.pdf#page=326)
+[Read chapter 74](books/LinearAlgebra.pdf#page=327)
 
 Prerequisites. 26 · Similarity and characteristic roots • 61 · Conditioning and sensitivity.
 
@@ -19377,7 +19438,7 @@ uniform bound on transient growth for a general matrix.
 /-!
 ## 75. Reachability, observability and the Kalman rank test
 
-[Read chapter 75](books/LinearAlgebra.pdf#page=329)
+[Read chapter 75](books/LinearAlgebra.pdf#page=330)
 
 Prerequisites. 20 · Duality and annihilators • 74 · Euler stability on an eigenline.
 
@@ -19514,7 +19575,7 @@ independently.
 /-!
 ## 76. Explicit heat steps with boundary data
 
-[Read chapter 76](books/LinearAlgebra.pdf#page=331)
+[Read chapter 76](books/LinearAlgebra.pdf#page=332)
 
 Prerequisites. 65 · Sparse elimination and fill • 71 · Graph Laplacians, cuts and resistance
 on a path • 74 · Euler stability on an eigenline.
@@ -19659,7 +19720,7 @@ Scope. The three nonnegative weights sum to one in the stated time-step range.
 /-!
 ## 77. Covariance, principal directions and ridge regression
 
-[Read chapter 77](books/LinearAlgebra.pdf#page=334)
+[Read chapter 77](books/LinearAlgebra.pdf#page=335)
 
 Prerequisites. 35 · Least squares and normal equations • 39 · Singular values and low rank.
 
@@ -19817,7 +19878,7 @@ center.
 /-!
 ## 78. Dual bounds in linear and semidefinite optimization
 
-[Read chapter 78](books/LinearAlgebra.pdf#page=337)
+[Read chapter 78](books/LinearAlgebra.pdf#page=338)
 
 Prerequisites. 24 · Trace and cyclic symmetry • 38 · Quadratic forms and positivity.
 
@@ -19965,7 +20026,7 @@ congruence.
 /-!
 ## 79. Qubit density matrices and the partial trace
 
-[Read chapter 79](books/LinearAlgebra.pdf#page=340)
+[Read chapter 79](books/LinearAlgebra.pdf#page=341)
 
 Prerequisites. 24 · Trace and cyclic symmetry • 36 · Adjoints and unitary maps • 38 ·
 Quadratic forms and positivity.
@@ -20117,7 +20178,7 @@ positivity.
 /-!
 ## 80. Reverse differentiation of layers and scalar losses
 
-[Read chapter 80](books/LinearAlgebra.pdf#page=343)
+[Read chapter 80](books/LinearAlgebra.pdf#page=344)
 
 Prerequisites. 20 · Duality and annihilators • 36 · Adjoints and unitary maps • 77 ·
 Covariance, principal directions and ridge regression.
@@ -20252,7 +20313,7 @@ order.
 /-!
 ## 81. Finite fields and decoding a parity code
 
-[Read chapter 81](books/LinearAlgebra.pdf#page=346)
+[Read chapter 81](books/LinearAlgebra.pdf#page=347)
 
 Part 9 · Discrete and exact methods. Exact computation depends on the permitted scalars. A
 field permits division by nonzero pivots. A ring may instead require a divisibility
@@ -20417,7 +20478,7 @@ Scope. The cardinality formula needs a finite field and a finite vector space ov
 /-!
 ## 82. Matroid exchange, circuits and representability
 
-[Read chapter 82](books/LinearAlgebra.pdf#page=349)
+[Read chapter 82](books/LinearAlgebra.pdf#page=350)
 
 Prerequisites. 13 · Independence and exchange • 15 · Sums and direct decompositions.
 
@@ -20572,7 +20633,7 @@ Scope. The rank of a set means the dimension of its span.
 /-!
 ## 83. Bareiss elimination and exact division
 
-[Read chapter 83](books/LinearAlgebra.pdf#page=351)
+[Read chapter 83](books/LinearAlgebra.pdf#page=352)
 
 Prerequisites. 9 · Triangular systems and LU • 23 · Minors and the adjugate • 42 · Integer
 row operations and Smith factors.
@@ -20715,7 +20776,7 @@ zero pivot.
 /-!
 ## 84. Exactness, chain complexes and homology
 
-[Read chapter 84](books/LinearAlgebra.pdf#page=353)
+[Read chapter 84](books/LinearAlgebra.pdf#page=354)
 
 Prerequisites. 17 · Rank and nullity • 19 · Quotients and exactness.
 
@@ -20881,7 +20942,7 @@ Scope. A vanishing composite gives a rank bound.
 /-!
 ## 85. Harmonic representatives in finite chain complexes
 
-[Read chapter 85](books/LinearAlgebra.pdf#page=356)
+[Read chapter 85](books/LinearAlgebra.pdf#page=357)
 
 Prerequisites. 58 · Hilbert spaces, adjoints and representation • 71 · Graph Laplacians,
 cuts and resistance on a path • 84 · Exactness, chain complexes and homology.
@@ -21053,7 +21114,7 @@ then gives uniqueness by the norm identity of Theorem 32.1.
 /-!
 ## 86. Quivers and interval decompositions of finite chains
 
-[Read chapter 86](books/LinearAlgebra.pdf#page=359)
+[Read chapter 86](books/LinearAlgebra.pdf#page=360)
 
 Prerequisites. 18 · Four subspaces and products • 49 · Cyclic representations and
 intertwiners.
@@ -21229,7 +21290,7 @@ assumption.
 /-!
 ## 87. Product, coproduct and linear pairing
 
-[Read chapter 87](books/LinearAlgebra.pdf#page=362)
+[Read chapter 87](books/LinearAlgebra.pdf#page=363)
 
 Prerequisites. 15 · Sums and direct decompositions • 19 · Quotients and exactness • 46 ·
 Tensor products, dimension and contraction.
@@ -21380,7 +21441,7 @@ Scope. Both coordinate projections are prescribed.
 /-!
 ## 88. Regular pencils and the point at infinity
 
-[Read chapter 88](books/LinearAlgebra.pdf#page=364)
+[Read chapter 88](books/LinearAlgebra.pdf#page=365)
 
 Prerequisites. 22 · Volume and invertibility • 43 · Cyclic vectors and companion matrices •
 86 · Quivers and interval decompositions of finite chains.
@@ -21522,7 +21583,7 @@ Scope. The determinant identity allows singular multipliers.
 /-!
 ## 89. Tropical matrix products and path costs
 
-[Read chapter 89](books/LinearAlgebra.pdf#page=366)
+[Read chapter 89](books/LinearAlgebra.pdf#page=367)
 
 Prerequisites. 6 · Matrices as actions • 71 · Graph Laplacians, cuts and resistance on a
 path.
@@ -21649,7 +21710,7 @@ Scope. The two min-plus evaluation orders range over the same four path costs.
 /-!
 ## 90. Strassen block multiplication and operation counts
 
-[Read chapter 90](books/LinearAlgebra.pdf#page=368)
+[Read chapter 90](books/LinearAlgebra.pdf#page=369)
 
 Prerequisites. 7 · Products and transposes • 46 · Tensor products, dimension and
 contraction.
@@ -21803,7 +21864,7 @@ Scope. The four reconstructed entries are exact ring identities.
 /-!
 ## 91. Finite and infinite eigenvectors under changes of coordinates
 
-[Read chapter 91](books/LinearAlgebra.pdf#page=370)
+[Read chapter 91](books/LinearAlgebra.pdf#page=371)
 
 Part 10 · Scientific computing. Large equations often have a small hidden variable. A
 boundary value can determine the interiors of several regions, and a low-dimensional update
@@ -21951,7 +22012,7 @@ Scope. Cancellation uses injectivity on the left.
 /-!
 ## 92. Sylvester equations and Lyapunov stability
 
-[Read chapter 92](books/LinearAlgebra.pdf#page=372)
+[Read chapter 92](books/LinearAlgebra.pdf#page=373)
 
 Prerequisites. 25 · Eigenvectors and invariant lines • 30 · Primary decomposition and
 projectors • 56 · Resolvents and pseudospectral tests • 75 · Reachability, observability
@@ -22186,7 +22247,7 @@ positivity are outside the formal proof of the Sylvester theorem.
 /-!
 ## 93. Toeplitz matrices and displacement rank
 
-[Read chapter 93](books/LinearAlgebra.pdf#page=375)
+[Read chapter 93](books/LinearAlgebra.pdf#page=376)
 
 Prerequisites. 18 · Four subspaces and products • 73 · Fourier transforms, convolution and
 butterflies • 92 · Sylvester equations and Lyapunov stability.
@@ -22395,7 +22456,7 @@ uses the same down shift on both sides and constant diagonals. It does not bound
 /-!
 ## 94. Low-rank inverse updates and Woodbury’s formula
 
-[Read chapter 94](books/LinearAlgebra.pdf#page=378)
+[Read chapter 94](books/LinearAlgebra.pdf#page=379)
 
 Prerequisites. 8 · One-sided inverses • 10 · Block systems and complements • 18 · Four
 subspaces and products.
@@ -22563,7 +22624,7 @@ Match the size of the small inverse to GF.
 /-!
 ## 95. Elimination across a shared interface
 
-[Read chapter 95](books/LinearAlgebra.pdf#page=381)
+[Read chapter 95](books/LinearAlgebra.pdf#page=382)
 
 Prerequisites. 10 · Block systems and complements • 65 · Sparse elimination and fill • 76 ·
 Explicit heat steps with boundary data.
@@ -22685,7 +22746,7 @@ has already been supplied.
 /-!
 ## 96. A two-grid error operator
 
-[Read chapter 96](books/LinearAlgebra.pdf#page=383)
+[Read chapter 96](books/LinearAlgebra.pdf#page=384)
 
 Prerequisites. 69 · Jacobi scaling and preconditioned systems • 76 · Explicit heat steps
 with boundary data • 95 · Elimination across a shared interface.
@@ -22822,7 +22883,7 @@ Scope. A left inverse on the coarse space removes every error in the prolongatio
 /-!
 ## 97. Tikhonov regularization and penalty weights
 
-[Read chapter 97](books/LinearAlgebra.pdf#page=385)
+[Read chapter 97](books/LinearAlgebra.pdf#page=386)
 
 Prerequisites. 40 · Pseudoinverses and inverse problems • 61 · Conditioning and sensitivity
 • 77 · Covariance, principal directions and ridge regression.
@@ -22969,7 +23030,7 @@ give those comparisons.
 /-!
 ## 98. Rank-one completion and missing pivots
 
-[Read chapter 98](books/LinearAlgebra.pdf#page=387)
+[Read chapter 98](books/LinearAlgebra.pdf#page=388)
 
 Prerequisites. 18 · Four subspaces and products • 39 · Singular values and low rank • 78 ·
 Dual bounds in linear and semidefinite optimization.
@@ -23129,7 +23190,7 @@ one and rules out division by zero.
 /-!
 ## 99. Linearizing quadratic eigenvalue problems
 
-[Read chapter 99](books/LinearAlgebra.pdf#page=389)
+[Read chapter 99](books/LinearAlgebra.pdf#page=390)
 
 Prerequisites. 28 · Cayley–Hamilton and polynomials • 64 · Power iteration and a QR step •
 91 · Finite and infinite eigenvectors under changes of coordinates.
@@ -23268,7 +23329,7 @@ component vector.
 /-!
 ## 100. Model reduction on invariant subspaces
 
-[Read chapter 100](books/LinearAlgebra.pdf#page=391)
+[Read chapter 100](books/LinearAlgebra.pdf#page=392)
 
 Prerequisites. 49 · Cyclic representations and intertwiners • 66 · Krylov spaces and Arnoldi
 breakdown • 75 · Reachability, observability and the Kalman rank test.
@@ -23409,7 +23470,7 @@ Scope. Exact intertwining propagates to all natural powers, including the zeroth
 /-!
 ## 101. Moments of a finite random spectrum
 
-[Read chapter 101](books/LinearAlgebra.pdf#page=393)
+[Read chapter 101](books/LinearAlgebra.pdf#page=394)
 
 Part 11 · Randomness, tensors and operators. A random variable assigns a number to each
 outcome. Two finite experiments are independent if each joint outcome has probability equal
@@ -23579,7 +23640,7 @@ requires probabilistic hypotheses.
 /-!
 ## 102. Centering and sample covariance
 
-[Read chapter 102](books/LinearAlgebra.pdf#page=395)
+[Read chapter 102](books/LinearAlgebra.pdf#page=396)
 
 Prerequisites. 35 · Least squares and normal equations • 77 · Covariance, principal
 directions and ridge regression • 101 · Moments of a finite random spectrum.
@@ -23770,7 +23831,7 @@ Scope. The row count bounds Gram rank. Centering can lower this upper bound furt
 /-!
 ## 103. Variance of signed matrix sums
 
-[Read chapter 103](books/LinearAlgebra.pdf#page=398)
+[Read chapter 103](books/LinearAlgebra.pdf#page=399)
 
 Prerequisites. 38 · Quadratic forms and positivity • 52 · Positive cones and order • 101 ·
 Moments of a finite random spectrum.
@@ -23910,7 +23971,7 @@ Scope. Opposite signs cancel both mixed products before taking norms or expectat
 /-!
 ## 104. Distance tests for finite sketches
 
-[Read chapter 104](books/LinearAlgebra.pdf#page=400)
+[Read chapter 104](books/LinearAlgebra.pdf#page=401)
 
 Prerequisites. 17 · Rank and nullity • 31 · Inner products and inequalities • 103 · Variance
 of signed matrix sums.
@@ -24060,7 +24121,7 @@ is a separate question.
 /-!
 ## 105. Randomized range finding
 
-[Read chapter 105](books/LinearAlgebra.pdf#page=402)
+[Read chapter 105](books/LinearAlgebra.pdf#page=403)
 
 Prerequisites. 33 · Projection and best approximation • 39 · Singular values and low rank •
 104 · Distance tests for finite sketches.
@@ -24201,7 +24262,7 @@ error.
 /-!
 ## 106. Tensor networks and index contraction
 
-[Read chapter 106](books/LinearAlgebra.pdf#page=404)
+[Read chapter 106](books/LinearAlgebra.pdf#page=405)
 
 Prerequisites. 46 · Tensor products, dimension and contraction • 60 · Trace and
 Hilbert–Schmidt energy.
@@ -24346,7 +24407,7 @@ Scope. The trace factors for the Kronecker product of two finite square matrices
 /-!
 ## 107. Tensor rank and a two-term degeneration
 
-[Read chapter 107](books/LinearAlgebra.pdf#page=407)
+[Read chapter 107](books/LinearAlgebra.pdf#page=408)
 
 Prerequisites. 48 · Homogeneous coordinates and a Grassmannian chart • 106 · Tensor networks
 and index contraction.
@@ -24502,7 +24563,7 @@ Scope. The scalar cubic expansion represents one coordinate of a tensor perturba
 /-!
 ## 108. Tangent directions in a rank-one model
 
-[Read chapter 108](books/LinearAlgebra.pdf#page=410)
+[Read chapter 108](books/LinearAlgebra.pdf#page=411)
 
 Prerequisites. 39 · Singular values and low rank • 48 · Homogeneous coordinates and a
 Grassmannian chart • 78 · Dual bounds in linear and semidefinite optimization.
@@ -24646,7 +24707,7 @@ Scope. The exact change includes the quadratic cross term as well as both first-
 /-!
 ## 109. Kraus maps and the dephasing channel
 
-[Read chapter 109](books/LinearAlgebra.pdf#page=413)
+[Read chapter 109](books/LinearAlgebra.pdf#page=414)
 
 Prerequisites. 36 · Adjoints and unitary maps • 79 · Qubit density matrices and the partial
 trace • 106 · Tensor networks and index contraction.
@@ -24818,7 +24879,7 @@ Scope. The Kraus normalization gives trace preservation for every compatible inp
 /-!
 ## 110. Commutants of diagonal operators
 
-[Read chapter 110](books/LinearAlgebra.pdf#page=415)
+[Read chapter 110](books/LinearAlgebra.pdf#page=416)
 
 Prerequisites. 49 · Cyclic representations and intertwiners • 50 · Commutators and the Lie
 algebra sl₂ • 58 · Hilbert spaces, adjoints and representation.
@@ -24982,7 +25043,7 @@ do not commute.
 /-!
 ## 111. Variance in stochastic trace estimation
 
-[Read chapter 111](books/LinearAlgebra.pdf#page=417)
+[Read chapter 111](books/LinearAlgebra.pdf#page=418)
 
 Part 12 · Research introductions. Begin an investigation with a claim that could fail.
 Specify the dimensions, permitted inputs and error being measured. First solve a case small
@@ -25132,7 +25193,7 @@ Scope. Averaging both sign patterns yields the exact trace in dimension two.
 /-!
 ## 112. Filtering and restarting a Krylov block
 
-[Read chapter 112](books/LinearAlgebra.pdf#page=420)
+[Read chapter 112](books/LinearAlgebra.pdf#page=421)
 
 Prerequisites. 66 · Krylov spaces and Arnoldi breakdown • 105 · Randomized range finding.
 
@@ -25270,7 +25331,7 @@ leave leakage.
 /-!
 ## 113. Mixed-precision refinement and error bounds
 
-[Read chapter 113](books/LinearAlgebra.pdf#page=422)
+[Read chapter 113](books/LinearAlgebra.pdf#page=423)
 
 Prerequisites. 61 · Conditioning and sensitivity • 70 · Error propagation in iterative
 refinement.
@@ -25404,7 +25465,7 @@ nonnegative multiplier.
 /-!
 ## 114. Edge sampling and bridge failures
 
-[Read chapter 114](books/LinearAlgebra.pdf#page=424)
+[Read chapter 114](books/LinearAlgebra.pdf#page=425)
 
 Prerequisites. 52 · Positive cones and order • 71 · Graph Laplacians, cuts and resistance on
 a path • 103 · Variance of signed matrix sums.
@@ -25547,7 +25608,7 @@ requires additional estimates.
 /-!
 ## 115. Gauge changes and tensor conditioning
 
-[Read chapter 115](books/LinearAlgebra.pdf#page=427)
+[Read chapter 115](books/LinearAlgebra.pdf#page=428)
 
 Prerequisites. 51 · Induced norms and duality • 106 · Tensor networks and index contraction
 • 108 · Tangent directions in a rank-one model.
@@ -25696,7 +25757,7 @@ large.
 /-!
 ## 116. Algebraic and numerical rank of adapters
 
-[Read chapter 116](books/LinearAlgebra.pdf#page=429)
+[Read chapter 116](books/LinearAlgebra.pdf#page=430)
 
 Prerequisites. 18 · Four subspaces and products • 39 · Singular values and low rank •
 80 · Reverse differentiation of layers and scalar losses • 108 · Tangent directions in a
@@ -25904,7 +25965,7 @@ the accuracy of a trained model.
 /-!
 ## 117. Merging attention blocks on a common scale
 
-[Read chapter 117](books/LinearAlgebra.pdf#page=432)
+[Read chapter 117](books/LinearAlgebra.pdf#page=433)
 
 Prerequisites. 73 · Fourier transforms, convolution and butterflies • 80 · Reverse
 differentiation of layers and scalar losses.
@@ -26143,7 +26204,7 @@ independent of the identities proved here.
 /-!
 ## 118. Quantization and accumulation error
 
-[Read chapter 118](books/LinearAlgebra.pdf#page=437)
+[Read chapter 118](books/LinearAlgebra.pdf#page=438)
 
 Prerequisites. 51 · Induced norms and duality • 61 · Conditioning and sensitivity • 80 ·
 Reverse differentiation of layers and scalar losses.
@@ -26370,7 +26431,7 @@ accumulation needs a separate model.
 /-!
 ## 119. Tiled evaluation and rounding order
 
-[Read chapter 119](books/LinearAlgebra.pdf#page=441)
+[Read chapter 119](books/LinearAlgebra.pdf#page=442)
 
 Prerequisites. 7 · Products and transposes • 90 · Strassen block multiplication and
 operation counts • 118 · Quantization and accumulation error.
@@ -26533,7 +26594,7 @@ different reduction path.
 /-!
 ## 120. Rational witnesses for residual certificates
 
-[Read chapter 120](books/LinearAlgebra.pdf#page=444)
+[Read chapter 120](books/LinearAlgebra.pdf#page=445)
 
 Prerequisites. 51 · Induced norms and duality • 61 · Conditioning and sensitivity • 113 ·
 Mixed-precision refinement and error bounds.
@@ -26733,7 +26794,7 @@ square case for the operator norm.
 -/
 
 /-!
-[Proof index and verification](books/LinearAlgebra.pdf#page=673)
+[Proof index and verification](books/LinearAlgebra.pdf#page=675)
 -/
 
 end MathBooks.LinearAlgebra

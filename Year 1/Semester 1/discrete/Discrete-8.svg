@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>A strip of length four has five tilings by units and dominoes. Three begin with a unit and two begin with a domino.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<rect x="84" y="22" width="73" height="26" fill="#006D68"/>
+<rect x="160" y="22" width="73" height="26" fill="#006D68"/>
+<rect x="236" y="22" width="73" height="26" fill="#006D68"/>
+<rect x="312" y="22" width="73" height="26" fill="#006D68"/>
+<rect x="84" y="57" width="73" height="26" fill="#006D68"/>
+<rect x="160" y="57" width="73" height="26" fill="#006D68"/>
+<rect x="236" y="57" width="149" height="26" fill="#B6432C"/>
+<rect x="84" y="92" width="73" height="26" fill="#006D68"/>
+<rect x="160" y="92" width="149" height="26" fill="#B6432C"/>
+<rect x="312" y="92" width="73" height="26" fill="#006D68"/>
+<rect x="84" y="127" width="149" height="26" fill="#B6432C"/>
+<rect x="236" y="127" width="73" height="26" fill="#006D68"/>
+<rect x="312" y="127" width="73" height="26" fill="#006D68"/>
+<rect x="84" y="162" width="149" height="26" fill="#B6432C"/>
+<rect x="236" y="162" width="149" height="26" fill="#B6432C"/>
+</svg>

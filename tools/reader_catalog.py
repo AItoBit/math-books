@@ -10,15 +10,15 @@ import re
 _COVERS = {
     "Discrete": (
         "Discrete Mathematics",
-        "What does a telescope shutter tell us about implication? Begin "
-        "with its safety rule. Work through 94 lessons and 188 solved exercises on logic, induction, "
-        "counting, graph theory and models of computation.",
+        "Can five possible answers always be distinguished by two yes-or-no questions? "
+        "Explore logic, algorithms, counting, graphs and machines in 94 lessons. "
+        "All 188 exercises have hints, worked solutions and Lean proofs.",
     ),
     "LinearAlgebra": (
         "Linear Algebra",
         "How many unknowns can five equations determine? Start with row operations, "
         "then use kernels and rank to explain the answer. Follow seven reading routes "
-        "through 120 chapters, 72 workshops, 80 practice labs and 628 exercises with hints, solutions "
+        "through 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints, solutions "
         "and Lean 4 proofs.",
     ),
     "RealAnalysis": (
@@ -30,7 +30,7 @@ _COVERS = {
     "Statistics": (
         "Statistics",
         "A study starts with a choice about what to measure and whom to observe. "
-        "Follow 256 numbered results, including 142 solved exercises, from sampling variation "
+        "Follow 265 numbered results, including 142 solved exercises, from sampling variation "
         "to regression, resampling methods and the monitoring of a process.",
     ),
     "StatisticsPractice": (
@@ -65,9 +65,9 @@ _COVERS = {
     ),
     "Physics": (
         "Physics",
-        "Follow a moving body, balance the forces and account for the work done along "
-        "its path. This companion examines selected mathematical steps in models of motion, "
-        "waves, electrical circuits, optics and relativity.",
+        "Can two light gates replace a broken clock? Explore what a measurement can establish "
+        "in 48 chapters on motion, heat, fields, light and matter. Try 96 exercises and eight "
+        "workshops with hints, worked solutions and executable Lean proofs.",
     ),
     "Manifolds": (
         "Analysis on Manifolds",

@@ -1,5 +1,4 @@
 """Small worked diagrams for the first-semester discrete course."""
-from figures import TEAL, INK, RUST, LIGHT
 
 CAP = {
     1: "A false premise never breaks the promise. In the highlighted row the premise holds and the conclusion fails.",
@@ -21,6 +20,7 @@ CAP = {
 
 
 def paint(p, n):
+    from figures import TEAL, INK, RUST, LIGHT
     def row(y, words, col=TEAL, w=45):
         for j, word in enumerate(words):
             x = 236 + (j - (len(words)-1)/2)*w

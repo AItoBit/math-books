@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Only the approach reading changes. The recession reading stays fixed as the inferred speed shifts.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="57" y="77" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">original</text>
+<path d="M109.00 73.00L425.00 73.00" stroke="#C4D7DC" stroke-width="1.8"/>
+<circle cx="121" cy="73" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="121" y="62" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">450 Hz</text>
+<circle cx="335.0" cy="73" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="335.0" y="62" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">550 Hz</text>
+<text x="57" y="150" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">observed</text>
+<path d="M109.00 146.00L425.00 146.00" stroke="#C4D7DC" stroke-width="1.8"/>
+<circle cx="121" cy="146" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="121" y="135" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">450 Hz</text>
+<circle cx="377.8" cy="146" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="377.8" y="135" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">570 Hz</text>
+<text x="121" y="189" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">recession</text>
+<text x="364" y="189" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">approach</text>
+<text x="238" y="29" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">approach error = +20 Hz</text>
+</svg>

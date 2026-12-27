@@ -4,7 +4,7 @@
 
 ## [Semester 1](Semester%201)
 
-- **Discrete Mathematics with Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/)) ([PDF](Semester%201/Discrete_Mathematics_with_Lean_4.pdf)) ([Lean source](../MathBooks/Discrete.lean))
+- **Discrete Mathematics with Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/)) ([PDF](Semester%201/Discrete_Mathematics_with_Lean_4.pdf)) ([Lean source](../MathBooks/Discrete.lean)) ([Read](https://aitobit.github.io/math-books/read/discrete/)) ([EPUB](https://aitobit.github.io/math-books/read/discrete/Discrete.epub)) ([Proof index](https://aitobit.github.io/math-books/verification/Discrete/)) ([Lean project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip))
 - **Linear Algebra** ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/)) ([PDF](Semester%201/Linear_Algebra.pdf)) ([Lean source](../MathBooks/LinearAlgebra.lean)) ([Read](https://aitobit.github.io/math-books/read/linear-algebra/)) ([EPUB](https://aitobit.github.io/math-books/read/linear-algebra/LinearAlgebra.epub)) ([Proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/))
 - **Real Analysis — Functions of One Real Variable** ([Verso page](https://aitobit.github.io/math-books/MathBooks/RealAnalysis/)) ([PDF](Semester%201/One_Variable_Real_Analysis.pdf)) ([Lean source](../MathBooks/RealAnalysis.lean))
 - **Statistics with Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/)) ([PDF](Semester%201/Statistics_with_Lean_4.pdf)) ([Lean source](../MathBooks/Statistics.lean))
@@ -16,4 +16,4 @@
 - **Calculus II practice booklet** ([Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/)) ([PDF](Semester%202/Calculus_II_Practice.pdf)) ([Lean source](../MathBooks/CalculusPractice.lean))
 - **Geometry in Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Geometry/)) ([PDF](Semester%202/Geometry_in_Lean_4.pdf)) ([Lean source](../MathBooks/Geometry.lean))
 - **Linear Algebra — From Vector Spaces to Tensors** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/)) ([PDF](Semester%202/Linear_Algebra_with_Lean4.pdf)) ([Lean source](../MathBooks/Operators.lean))
-- **Physics in Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Physics/)) ([PDF](Semester%202/Physics_in_Lean.pdf)) ([Lean source](../MathBooks/Physics.lean))
+- **Physics in Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Physics/)) ([PDF](Semester%202/Physics_in_Lean.pdf)) ([Lean source](../MathBooks/Physics.lean)) ([Read](https://aitobit.github.io/math-books/read/physics/)) ([Proof index](https://aitobit.github.io/math-books/verification/Physics/))

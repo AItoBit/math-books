@@ -1,6 +1,6 @@
 # Year 2
 
-The six courses contain **99 lessons, 309 named proofs and 150 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises.
+The six courses contain **106 lessons, 374 named proofs and 190 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises.
 
 [All books](../README.md) · [How to verify](https://aitobit.github.io/math-books/MathBooks/Verification/) · [Proof index](../Verification.md)
 
@@ -8,7 +8,7 @@ The six courses contain **99 lessons, 309 named proofs and 150 pages**. Each les
 
 - **Analysis on Manifolds** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/)) ([PDF](Semester%201/Manifolds.pdf)) ([Lean source](../MathBooks/Manifolds.lean))
 - **Abstract Algebra** ([Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/)) ([PDF](Semester%201/AbstractAlgebra.pdf)) ([Lean source](../MathBooks/AbstractAlgebra.lean))
-- **Probability** ([Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/)) ([PDF](Semester%201/FiniteProbability.pdf)) ([Lean source](../MathBooks/FiniteProbability.lean))
+- **Finite Probability** ([Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/)) ([PDF](Semester%201/FiniteProbability.pdf)) ([Lean source](../MathBooks/FiniteProbability.lean))
 
 ### [Semester 2](Semester%202)
 

@@ -160,6 +160,10 @@ def resources(b, chapter=0):
             links.append(f'<a href="Chapter.lean" download="LinearAlgebra{chapter}.lean">Download chapter .lean</a>')
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/LinearAlgebra/{anchor}">Proof index</a>')
+    elif m in {"Discrete", "Statistics"}:
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
+        links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
     elif b["year"] == 2:
         links.append(f'<a href="{root}MathBooks/Verification/">Verification</a>')
     elif b["year"] == 3:
@@ -248,7 +252,7 @@ def read_chapter(b, i, fragment):
                 f'{"entry" if links == 1 else "entries"}</summary>{match[0]}</details>')
 
     prose = re.sub(r"<ul>.*?</ul>", page_list, prose, flags=re.S)
-    if b["year"] == 1 and m != "LinearAlgebra":
+    if b["year"] == 1 and m not in {"LinearAlgebra", "Discrete", "Statistics"}:
         prose = (f'<p class="companion">This web companion covers selected arguments. '
                  f'<a href="{target}">Read the full chapter in the PDF{ARROW}</a></p>' + prose)
     if b["year"] == 4 and m in {"TopologySeminar", "ComplexAnalysis", "MeasureIntegration",

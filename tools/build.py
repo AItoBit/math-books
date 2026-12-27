@@ -28,6 +28,7 @@ import catalog
 import library
 
 import year2
+import complex_site
 import third_year
 from study_site import stage_courses
 import json
@@ -53,7 +54,7 @@ BOOKS = {
     "Manifolds": ("Manifolds.pdf", 24, 14),
     "AbstractAlgebra": ("AbstractAlgebra.pdf", 23, 18),
     "FiniteProbability": ("FiniteProbability.pdf", 22, 15),
-    "ComplexPlane": ("ComplexPlane.pdf", 38, 24),
+    "ComplexPlane": ("ComplexPlane.pdf", 42, 24),
     "NumericalLinearAlgebra": ("NumericalLinearAlgebra.pdf", 20, 15),
     "LinearOptimization": ("LinearOptimization.pdf", 19, 13),
     "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 222, 23),
@@ -212,7 +213,7 @@ if __name__ == "__main__":
     workshops = first_year.check_workshops()
     linear_report = check_linear.check()
     physics_report = physics.check()
-    year2.check()
+    second_year = year2.check()
     report = third_year.audit()
     year4.audit()
     if os.name == "nt":
@@ -223,6 +224,7 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    complex_site.stage(OUT, second_year)
     stage_courses(OUT, report)
     linear_site.stage(OUT, linear_report)
     first_site.stage(OUT, "Geometry")

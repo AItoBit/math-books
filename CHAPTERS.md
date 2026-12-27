@@ -422,7 +422,7 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 | 14. Two-state Markov chains | [Read chapter](https://aitobit.github.io/math-books/read/finite-probability/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=14) | [Lean source](MathBooks/FiniteProbability.lean#L969) |
 | 15. Designing a sampling rule | [Read chapter](https://aitobit.github.io/math-books/read/finite-probability/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/?chapter=15) | [Lean source](MathBooks/FiniteProbability.lean#L1038) |
 
-## Complex Analysis
+## The Complex Plane
 
 [Contents](https://aitobit.github.io/math-books/read/complex-plane/) · [Verso book](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/) · [PDF](Year%202/Semester%202/ComplexPlane.pdf) · [EPUB](https://aitobit.github.io/math-books/read/complex-plane/ComplexPlane.epub) · [Lean source](MathBooks/ComplexPlane.lean)
 

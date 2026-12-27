@@ -16,6 +16,8 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 [Calculus II](https://aitobit.github.io/math-books/read/calculus/) pairs [194 formal results](https://aitobit.github.io/math-books/verification/Calculus/) with English arguments. The [practice booklet](https://aitobit.github.io/math-books/read/calculus-practice/) links all 73 exercises to their solutions.
 
+[The second-edition review](reviews/Discrete-213.md) covers all 213 pages of Discrete Mathematics and identifies corrections, missing figures and suggested extensions.
+
 [Editorial reviews](reviews/README.md) cover all 428 pages of the two preceding editions of Discrete Mathematics and Calculus II.
 
 [Physics in Lean 4](https://aitobit.github.io/math-books/read/physics/) has 48 chapters, 96 exercises and eight workshops. Its [proof index](https://aitobit.github.io/math-books/verification/Physics/) links all 248 statements to the source, print listings and axiom reports. The [second-semester Linear Algebra course](https://aitobit.github.io/math-books/read/operators/) also includes all 369 numbered results online. Other Year 1 companions cover selected arguments from their PDFs.
@@ -44,7 +46,9 @@ The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](rev
 
 ## [Year 2](Year%202)
 
-The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
+[Browse the proofs in The Complex Plane](https://aitobit.github.io/math-books/verification/ComplexPlane/). The first fourteen lessons work with Gaussian rationals and formal coefficients. The remaining lessons use the full complex field, from polar coordinates and the principal logarithm to the circle integral and Liouville’s theorem.
+
+The six courses contain **99 lessons, 309 named proofs and 150 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
 
 ### [Semester 1](Year%202/Semester%201)
 
@@ -54,7 +58,7 @@ The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each les
 
 ### [Semester 2](Year%202/Semester%202)
 
-- **[Complex Analysis](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/)** ([PDF](Year%202/Semester%202/ComplexPlane.pdf)) ([Lean source](MathBooks/ComplexPlane.lean)) ([Read](https://aitobit.github.io/math-books/read/complex-plane/)) ([EPUB](https://aitobit.github.io/math-books/read/complex-plane/ComplexPlane.epub))
+- **[The Complex Plane](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/)** ([PDF](Year%202/Semester%202/ComplexPlane.pdf)) ([Lean source](MathBooks/ComplexPlane.lean)) ([Read](https://aitobit.github.io/math-books/read/complex-plane/)) ([EPUB](https://aitobit.github.io/math-books/read/complex-plane/ComplexPlane.epub))
 - **[Numerical Linear Algebra](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/)** ([PDF](Year%202/Semester%202/NumericalLinearAlgebra.pdf)) ([Lean source](MathBooks/NumericalLinearAlgebra.lean)) ([Read](https://aitobit.github.io/math-books/read/numerical-linear-algebra/)) ([EPUB](https://aitobit.github.io/math-books/read/numerical-linear-algebra/NumericalLinearAlgebra.epub))
 - **[Linear Optimization](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/)** ([PDF](Year%202/Semester%202/LinearOptimization.pdf)) ([Lean source](MathBooks/LinearOptimization.lean)) ([Read](https://aitobit.github.io/math-books/read/linear-optimization/)) ([EPUB](https://aitobit.github.io/math-books/read/linear-optimization/LinearOptimization.epub))
 

@@ -18,7 +18,7 @@ namespace MathBooks.ComplexPlane
 [Open book](books/ComplexPlane.pdf#page=1) · [Reading routes](books/ComplexPlane.pdf#page=2)
 
 Why can we integrate `2z` around any polygon and get zero on returning
-home, while `1/z` records a whole turn? We start with pairs of rational
+home, while `1/z` has a nonzero integral around the unit circle? We start with pairs of rational
 numbers and end with integrals on the full complex plane.
 
 Reading routes. For geometry follow 1–3, 9–10, 15–16 and 19. For
@@ -480,7 +480,7 @@ theorem closedIntegral (z : C) (ws : List C) (h : endpoint z ws = z) :
 /-!
 ## 7. A residue obstructs integration
 
-[Page 11](books/ComplexPlane.pdf#page=11)
+[Page 12](books/ComplexPlane.pdf#page=12)
 
 Scope. Laurent coefficients here are rational and indexed by all integers.
 The computations are formal and make no convergence assumption. The
@@ -562,7 +562,7 @@ theorem simplePole :
 /-!
 ## 8. Four samples of a Fourier transform
 
-[Page 13](books/ComplexPlane.pdf#page=13)
+[Page 14](books/ComplexPlane.pdf#page=14)
 
 Scope. This is the unnormalized discrete Fourier transform of four real
 rational samples `a,b,c,d`. The output is complex. No limiting integral
@@ -631,7 +631,7 @@ theorem shiftFour (a b c d : Rat) :
 /-!
 ## 9. Fractional linear maps
 
-[Page 14](books/ComplexPlane.pdf#page=14)
+[Page 15](books/ComplexPlane.pdf#page=15)
 
 Scope. We work with real rational coefficients and homogeneous coordinates.
 A numerator and denominator are kept separate so that the pole can be
@@ -703,7 +703,7 @@ theorem realPole (c d : Rat) (hc : c ≠ 0) (z : C) (h : row c d z = (0,0)) :
 /-!
 ## 10. From the upper half-plane to the disc
 
-[Page 15](books/ComplexPlane.pdf#page=15)
+[Page 16](books/ComplexPlane.pdf#page=16)
 
 Scope. We describe the Cayley transform by the equation `(z+i)w = z−i`.
 The disc criterion below is for pairs satisfying this equation with a
@@ -787,7 +787,7 @@ theorem cayleyCenter (z : C) : cayley z (0,0) ↔ z = (0,1) := by
 /-!
 ## 11. Periods and translations
 
-[Page 17](books/ComplexPlane.pdf#page=17)
+[Page 18](books/ComplexPlane.pdf#page=18)
 
 Scope. A period is a translation that fixes every value of a function on
 the Gaussian rational plane. The target type is arbitrary. No regularity
@@ -857,7 +857,7 @@ theorem allPeriods {T : Type} (f : C → T) (h : ∀ p, Period f p) (z : C) :
 /-!
 ## 12. Dividing by a complex number
 
-[Page 18](books/ComplexPlane.pdf#page=18)
+[Page 19](books/ComplexPlane.pdf#page=19)
 
 Scope. We construct a reciprocal explicitly for every input of positive
 squared length. The estimates will apply on the smaller disc
@@ -941,7 +941,7 @@ theorem denominatorPositive (z : C) (h : 2 * normSq z ≤ 1) :
 /-!
 ## 13. Uniform decay of powers
 
-[Page 20](books/ComplexPlane.pdf#page=20)
+[Page 21](books/ComplexPlane.pdf#page=21)
 
 Scope. Convergence is measured by squared length. Uniform decay means
 that a single exponent threshold works for all points of the chosen
@@ -1037,7 +1037,7 @@ theorem uniformDecay (ε : Rat) (he : 0 < ε) :
 /-!
 ## 14. Summing a complex geometric series
 
-[Page 22](books/ComplexPlane.pdf#page=22)
+[Page 23](books/ComplexPlane.pdf#page=23)
 
 Scope. We establish convergence to an explicit Gaussian rational value
 at each point of the disc `2 N(z) ≤ 1`. The convergence test uses every
@@ -1129,7 +1129,7 @@ theorem geometricLimit (z : C) (hz : 2 * normSq z ≤ 1) :
 /-!
 ## 15. From rational pairs to the complex plane
 
-[Page 24](books/ComplexPlane.pdf#page=24)
+[Page 25](books/ComplexPlane.pdf#page=25)
 
 Scope. From here on, `ℂ` denotes all pairs of real numbers. We prove that
 the old arithmetic agrees with the new one on rational inputs. Limits in
@@ -1162,7 +1162,7 @@ coordinates is equality of the complex numbers.
 
 theorem embedAdd (z w : C) :
     embed (plus z w) = embed z + embed w := by
-  ext <;> simp [embed, plus]
+  apply Complex.ext <;> simp [embed, plus]
 
 /-!
 Theorem. Embedding also preserves multiplication.
@@ -1176,7 +1176,7 @@ Rational inclusion preserves each product, sum and difference.
 
 theorem embedMul (z w : C) :
     embed (times z w) = embed z * embed w := by
-  ext <;> simp [embed, times]
+  apply Complex.ext <;> simp [embed, times]
 
 /-!
 Example. For every rational pair the square of the new norm equals its
@@ -1216,7 +1216,7 @@ theorem embedInjective : Function.Injective embed := by
 /-!
 ## 16. Polar form and roots of unity
 
-[Page 26](books/ComplexPlane.pdf#page=26)
+[Page 27](books/ComplexPlane.pdf#page=27)
 
 Scope. Angles are in radians. A nonzero point has a unique principal
 argument in `(−π, π]`. We set the argument of zero to zero by convention.
@@ -1297,7 +1297,7 @@ theorem fourthRoots (z : ℂ) :
 /-!
 ## 17. Derivatives in every direction
 
-[Page 27](books/ComplexPlane.pdf#page=27)
+[Page 29](books/ComplexPlane.pdf#page=29)
 
 Scope. The increment now ranges over all nonzero complex numbers tending
 to zero. A function is holomorphic on an open set if it has a complex
@@ -1321,7 +1321,7 @@ as they shrink.
 
 theorem complexSquare (z : ℂ) :
     HasDerivAt (fun w : ℂ => w ^ 2) (2 * z) z := by
-  simpa using (hasDerivAt_id' z).pow 2
+  simpa using hasDerivAt_pow 2 z
 
 /-!
 Theorem. The complex exponential is its own derivative.
@@ -1358,7 +1358,7 @@ in a case where blindly cancelling the inner increment could lose points.
 theorem squareExponential (z : ℂ) :
     HasDerivAt (fun w : ℂ => Complex.exp (w ^ 2))
       (Complex.exp (z ^ 2) * (2 * z)) z :=
-  (exponentialSlope (z ^ 2)).comp z (complexSquare z)
+  (complexSquare z).cexp
 
 /-!
 Example. The derivative of `exp(z²)` at zero vanishes.
@@ -1375,7 +1375,7 @@ theorem originFlat :
 /-!
 ## 18. Choosing a logarithm
 
-[Page 28](books/ComplexPlane.pdf#page=28)
+[Page 30](books/ComplexPlane.pdf#page=30)
 
 Scope. The principal logarithm uses arguments in `(−π, π]`. We differentiate
 only on the slit plane, obtained by removing zero and the negative real ray.
@@ -1450,7 +1450,7 @@ theorem logProductFailure :
 /-!
 ## 19. The Cayley map in both directions
 
-[Page 29](books/ComplexPlane.pdf#page=29)
+[Page 32](books/ComplexPlane.pdf#page=32)
 
 Scope. We now use division in the full complex field. The forward
 formula excludes `−i` and the inverse formula excludes `1`.
@@ -1460,8 +1460,8 @@ distances. The input should be closer to `i` than to `−i`. The real axis
 is their perpendicular bisector. We also want to know whether any part
 of the open disc is missed.
 
-Lemma. For every complex `z` the squared distance to `−i` exceeds the
-squared distance to `i` by the signed quantity `4 Im z`.
+Lemma. For every complex `z` the squared distance to `−i` minus the
+squared distance to `i` equals `4 Im z`.
 
 Proof. Write `z = x + iy`. Subtract `x² + (y − 1)²` from
 `x² + (y + 1)²`. The copies of `x²` cancel and the difference of the
@@ -1531,7 +1531,7 @@ theorem cayleyOnto (w : ℂ) (hw : ‖w‖ < 1) :
 /-!
 ## 20. The exact disc of convergence
 
-[Page 31](books/ComplexPlane.pdf#page=31)
+[Page 34](books/ComplexPlane.pdf#page=34)
 
 Scope. The ratio is an arbitrary complex number. We decide convergence
 at each point, including every point of the boundary. The result asserts
@@ -1605,7 +1605,7 @@ is `(4 + 2i)/5`.
 theorem imaginaryRatio :
     HasSum (fun n : ℕ => (Complex.I / 2) ^ n) ((4 + 2 * Complex.I) / 5) := by
   have upper : ‖Complex.I / 2‖ < 1 := by
-    rw [norm_div, Complex.norm_I, norm_ofNat]
+    rw [norm_div, Complex.norm_I, Complex.norm_two]
     norm_num
   have value : (1 - Complex.I / 2)⁻¹ = (4 + 2 * Complex.I) / 5 := by
     apply inv_eq_of_mul_eq_one_right
@@ -1618,7 +1618,7 @@ theorem imaginaryRatio :
 /-!
 ## 21. Integrating Laurent monomials
 
-[Page 33](books/ComplexPlane.pdf#page=33)
+[Page 36](books/ComplexPlane.pdf#page=36)
 
 Scope. All circles have positive radius and are traversed once anticlockwise.
 We integrate individual integer powers with complex coefficients. Passing
@@ -1690,7 +1690,7 @@ theorem noPolePrimitive (c : ℂ) {R : ℝ} (hR : 0 < R) :
 /-!
 ## 22. Cauchy’s integral formula
 
-[Page 34](books/ComplexPlane.pdf#page=34)
+[Page 38](books/ComplexPlane.pdf#page=38)
 
 Scope. The open disc `Metric.ball c R` consists of points with `|z−c| < R`.
 The hypothesis `DiffContOnCl` means complex differentiability on this disc
@@ -1778,7 +1778,7 @@ theorem shiftedExample :
 /-!
 ## 23. Circle averages and derivative bounds
 
-[Page 36](books/ComplexPlane.pdf#page=36)
+[Page 40](books/ComplexPlane.pdf#page=40)
 
 Scope. The hypotheses on the disc are those of lesson 22. The average
 uses uniform angle. The derivative estimate uses only a boundary bound.
@@ -1846,7 +1846,7 @@ theorem derivativeBound {f : ℂ → ℂ} {c : ℂ} {R M : ℝ} (hR : 0 < R)
 /-!
 ## 24. Liouville’s theorem and dense images
 
-[Page 37](books/ComplexPlane.pdf#page=37)
+[Page 41](books/ComplexPlane.pdf#page=41)
 
 Scope. An entire function is holomorphic on all of `ℂ`. A global bound
 uses one constant everywhere. A separate bound for each disc would not
@@ -1912,7 +1912,7 @@ theorem denseEntireImage {f : ℂ → ℂ} (hf : Differentiable ℂ f)
   exact hne (sub_left_inj.mp (inv_injective (liouville hg hb x y)))
 
 /-!
-[Verification and proof index](books/ComplexPlane.pdf#page=38)
+[Verification and proof index](books/ComplexPlane.pdf#page=42)
 -/
 
 end MathBooks.ComplexPlane

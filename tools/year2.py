@@ -131,6 +131,7 @@ def check(update=False):
             fromfile="Verification.md", tofile="Lean output", lineterm="")))
         raise ValueError("Stale proof index. Run python tools/year2.py --update and review the diff.")
     print(f"Checked {len(deps)} declarations. Axioms: {sorted(set().union(*deps.values()))}")
+    return deps
 
 
 if __name__ == "__main__":

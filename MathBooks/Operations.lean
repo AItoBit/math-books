@@ -2,6 +2,7 @@
 -- at 18864285e68a6fa27bd9a294659cf79518f14324, Apache-2.0.
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -15,8 +16,16 @@ namespace MathBooks.Operations
 # Operations Research
 
 A depot has a candidate shipping plan and a rival bids one dollar less. Can we tell
-which proposal is optimal without enumerating every possible shipment? This course
-builds short, independently checkable arguments about decisions.
+which proposal is optimal without enumerating every possible shipment?
+In Chapter 4 the depot ships ten units. One route costs five dollars per
+unit, but avoiding that route saves just four. The difference comes from
+the other three shipments that must change to keep the orders balanced.
+We shall use that dependence to rule out every bid below 27 dollars.
+
+For a minimum, look for a floor on the cost of every rival. For a maximum,
+look for a ceiling on the reward. A feasible plan meeting that bound is
+an optimality certificate together with the argument proving the bound.
+Uniqueness requires one more question. What does a tie force?
 
 Reading routes. For optimization follow Chapters 1 through 6. For uncertainty take
 1, 7, 8, 9 and 10. For a workshop on certificates compare the equality tests in
@@ -33,11 +42,25 @@ rewards and minimize costs. Keep this direction in view when reading the inequal
 
 ## 1. Decisions under measurement error
 
-A model consists here of a predicate F deciding feasibility and a score assigned to
-each decision. Its score can differ from the actual reward. Suppose both scores
-differ by at most ε at each feasible decision and the model has a maximizer x.
+Two bids can be close for two different reasons. Our instruments may
+blur their rewards, or we may have stopped searching too soon. We start
+with exact optimization of an imperfect forecast.
 
-Theorem. No feasible rival earns more than the true reward of x plus twice ε.
+A decision is an element of a set D. Write F(y) for the claim that y
+satisfies all constraints. Write m(y) for its forecast reward and r(y)
+for its true reward. A model maximizer x must satisfy F(x) and beat or
+tie every feasible y on the forecast. We need an error guarantee at
+every such y, including the selected x. The inequality |r(y) − m(y)| ≤ ε
+means that r(y) lies between m(y) − ε and m(y) + ε, inclusive.
+
+In the formal statements, a colon assigns a type. The arrow D → ℝ
+describes a real score and D → Prop describes a condition on decisions.
+Read ∀ y, F y → ... as an instruction to choose any feasible rival.
+A conjunction joins obligations. An equivalence requires both directions.
+
+Theorem. If x maximizes the forecast and every feasible decision has
+absolute forecast error at most ε, no feasible rival earns more than
+the true reward of x plus twice ε.
 
 Proof. For any feasible y increase its model score by ε to bound its true reward
 above. Optimality lets us replace the model score at y by the one at x. Finally
@@ -55,13 +78,10 @@ theorem reward_error {D : Type*} (F : D → Prop) (model actual : D → ℝ)
 Exercise. Verify both error bounds, the model tie and the reward gap of twice ε
 for two actual rewards −ε and ε with both model scores zero and ε nonnegative.
 
-Hint. Give two feasible decisions identical model scores.
+Hint. Put the true rewards at opposite ends of one forecast interval.
 
 Solution. Both scores are zero. Award one decision −ε and the other ε.
 Both errors have magnitude ε. Picking the first decision loses exactly twice ε.
-
-Scope. This bound requires a common feasible set. A mistaken feasibility test can
-exclude the actual winner altogether.
 -/
 
 theorem error_attained {ε : ℝ} (h : 0 ≤ ε) :
@@ -70,11 +90,65 @@ theorem error_attained {ε : ℝ} (h : 0 ≤ ε) :
   ring
 
 /-!
+Theorem. Suppose every feasible forecast exceeds the selected
+forecast by at most δ, meaning m(y) ≤ m(x) + δ. Under the same error
+guarantee the true loss against any rival is at most δ + 2ε.
+
+Proof. Follow the three comparisons in order. The true rival reward
+is at most m(y) + ε, then at most m(x) + δ + ε, and finally at most
+r(x) + ε + δ + ε. The search allowance enters once.
+-/
+
+theorem inexact_reward_bound {D : Type*} (F : D → Prop)
+    (m r : D → ℝ) (ε δ : ℝ) (err : ∀ y, F y → |r y - m y| ≤ ε)
+    (x : D) (hx : F x) (near : ∀ y, F y → m y ≤ m x + δ) :
+    ∀ y, F y → r y ≤ r x + δ + 2 * ε := by
+  intro y hy
+  linarith only [(abs_le.mp (err y hy)).2, (abs_le.mp (err x hx)).1, near y hy]
+
+/-!
+Workshop. A contract requires a strict preference between two feasible
+bids. Each forecast has absolute error at most ε. Prove that a forecast
+lead strictly larger than 2ε guarantees the same strict ranking.
+
+Hint. Compare the lower endpoint of the leader with the upper endpoint
+of the rival. Decide what happens if the endpoints touch.
+
+Solution. Write a and b for the forecasts with a ahead. The true leader
+earns at least a − ε, strictly above b + ε, the largest possible rival
+reward. At equality the two rewards can coincide. For forecasts 2 and
+0 with tolerance 1, both true rewards may equal 1.
+
+Scope. All comparisons require a common feasible set and deterministic
+error limits. The pairwise test permits ties in the true scores at the
+threshold. It says nothing about a decision omitted from the model.
+-/
+
+theorem robust_ranking {a b x y ε : ℝ} (hx : |x - a| ≤ ε)
+    (hy : |y - b| ≤ ε) (lead : 2 * ε < a - b) : y < x := by
+  linarith only [(abs_le.mp hx).1, (abs_le.mp hy).2, lead]
+
+theorem touching_intervals :
+    |(1 : ℝ) - 2| ≤ 1 ∧ |(1 : ℝ) - 0| ≤ 1 ∧ (2 : ℝ) - 0 = 2 * 1 := by
+  norm_num
+
+/-!
 ## 2. A production bound and its price
 
-A workshop makes x small kits and y large ones. The two capacity constraints are
-2x + y ≤ 8 and x + 2y ≤ 7. Revenue is 5x + 4y. A dual certificate assigns nonnegative
-prices to capacities so their combined use covers the revenue of every product.
+A workshop makes x small kits and y large ones. Treat these quantities
+as nonnegative rates. One small kit uses two hours of cutting and one of
+assembly. One large kit reverses the requirements. Eight hours of cutting
+and seven of assembly give the constraints 2x + y ≤ 8 and x + 2y ≤ 7.
+Revenue is 5x + 4y.
+
+Suppose we price an hour of cutting at u and an hour of assembly at v.
+If both prices are nonnegative, the available hours are worth at most
+8u + 7v when used. If 2u + v ≥ 5 and u + 2v ≥ 4, every kit consumes
+resources worth at least its revenue. We can then bound revenue by the
+price of all available time. To make both comparisons exact, try solving
+the two price inequalities as equalities. Subtract the second from the
+first to get u − v = 1. Substitution gives v = 1, hence u = 2.
+These two prices will play the role of a dual certificate.
 
 Lemma. The unused capacity, or slack, is exactly the nonnegative amount that turns
 an inequality into an equality.
@@ -92,7 +166,7 @@ theorem slack_equivalence (a b : ℝ) :
 
 /-!
 Theorem. The revenue is at most 23 even if negative production were allowed.
-Among nonnegative plans only (3,2) attains 23.
+Only (3,2) attains 23, and this plan has nonnegative outputs.
 
 Proof. Twice the first constraint plus the second gives 5x + 4y ≤ 23. Equality
 forces both slacks to vanish because their prices are positive. Subtract the
@@ -121,8 +195,8 @@ Solution. The intersection moves to (3 + 2δ/3, 2 − δ/3), nonnegative for δ 
 −9/2 and 6. Revenue there is 23 + 2δ. The old weighted sum gives this very upper
 bound for all rivals, so the first resource is worth two per extra unit on this interval.
 
-Scope. We certify optimality throughout the stated interval. Prices beyond it need
-a new feasibility check.
+At either endpoint one output becomes zero. Beyond it the intersection
+leaves the first quadrant, so the same reasoning cannot prove attainment.
 -/
 
 theorem kit_price (δ : ℝ) (lo : -(9/2) ≤ δ) (hi : δ ≤ 6) :
@@ -136,10 +210,79 @@ theorem kit_price (δ : ℝ) (lo : -(9/2) ≤ δ) (hi : δ ≤ 6) :
   linarith
 
 /-!
+A linear program has a linear score and linear constraints. Let R be
+the finite set of resources and P the finite set of products. For one
+unit of product j, write Aᵢⱼ for the use of resource i and cⱼ for revenue.
+Let bᵢ be its capacity and pᵢ its price. The production plan x is called
+primal feasible when each xⱼ is nonnegative and total use fits each
+capacity. A price list is dual feasible when each pᵢ is nonnegative and
+the priced inputs cover each product's revenue. Minimizing the priced
+capacity over these price lists is the dual problem.
+
+Theorem. Weak duality holds for any finite numbers of resources and
+products. Every primal feasible revenue is at most the cost of every
+dual feasible price list.
+
+Proof. Multiply the price test for product j by xⱼ and sum over products.
+The middle expression assigns pᵢ Aᵢⱼ xⱼ to each pair of indices. Sum this
+rectangle by resource instead. The total for resource i is pᵢ times its
+use, which is at most pᵢ bᵢ. Summing those bounds completes the proof.
+Both sign conditions matter when multiplying an inequality.
+-/
+
+theorem finite_weak_duality {R P : Type*} [Fintype R] [Fintype P]
+    (A : R → P → ℝ) (b p : R → ℝ) (c x : P → ℝ)
+    (hx : ∀ j, 0 ≤ x j) (hp : ∀ i, 0 ≤ p i)
+    (cap : ∀ i, (∑ j, A i j * x j) ≤ b i)
+    (cover : ∀ j, c j ≤ ∑ i, p i * A i j) :
+    (∑ j, c j * x j) ≤ ∑ i, p i * b i := by
+  calc
+    _ ≤ ∑ j, (∑ i, p i * A i j) * x j :=
+      Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right (cover j) (hx j)
+    _ = ∑ i, p i * (∑ j, A i j * x j) := by
+      simp only [Finset.sum_mul, Finset.mul_sum, mul_assoc]
+      rw [Finset.sum_comm]
+    _ ≤ _ := Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (cap i) (hp i)
+
+/-!
+Exercise. For the kits, identify precisely how each unused hour reduces
+revenue. Does any feasible plan leave cutting time unused and still earn 23?
+
+Hint. Subtract the weighted consumption from the weighted capacity.
+
+Solution. The revenue shortfall is twice the unused cutting time plus
+the unused assembly time. Positive cutting slack alone gives a strictly
+positive shortfall. In particular a zero shortfall forces both slacks
+to be zero, the equality test used earlier.
+
+Scope. Weak duality proves a bound for any feasible pair of plans and
+prices. It does not construct an optimal pair. The exact two-price
+sensitivity formula applies only on the stated capacity interval.
+-/
+
+theorem kit_gap (x y : ℝ) :
+    23 - (5*x + 4*y) = 2*(8 - (2*x + y)) + (7 - (x + 2*y)) := by ring
+
+theorem unused_cutting {x y : ℝ} (a : 2*x + y < 8) (b : x + 2*y ≤ 7) :
+    5*x + 4*y < 23 := by
+  linarith [kit_gap x y]
+
+/-!
 ## 3. Following an edge
 
-In a simplex dictionary increasing one variable by t changes the basic variables
-to bᵢ − aᵢt. Each must stay nonnegative. At t = 0 all bᵢ are nonnegative.
+Start the kit workshop at zero production. The slack variables have
+values 8 and 7. Increasing small kits to t while holding large kits at
+zero leaves 8 − 2t and 7 − t hours. The first resource runs out at
+t = 4, before the second runs out at t = 7.
+
+A simplex dictionary writes certain variables, called basic, and the
+objective in terms of the other variables, called nonbasic. Set all
+nonbasic variables to zero to obtain a starting plan. When just one
+nonbasic variable grows to t, the basic variables become bᵢ − aᵢt.
+Feasibility requires these values to remain nonnegative. Assume the
+initial bᵢ are nonnegative. A reduced cost is the coefficient of a
+nonbasic variable in the rewritten objective. A positive reduced cost
+promises an improvement in a maximization if a positive step is possible.
 
 Theorem. If row r has the smallest ratio bᵣ/aᵣ among positive aᵢ, that ratio gives
 a feasible step. Row r reaches zero and no larger step is feasible.
@@ -191,7 +334,8 @@ At a minimizing row the new slack is zero. The other negative rows stay nonnegat
 by the ratio comparison, while the remaining rows cannot decrease. The minimizing
 row bounds every feasible step above.
 
-Scope. These are local pivot tests. They allow ties and zero steps.
+A tie in the minimum ratio can bring several rows to zero at once.
+A minimum of zero prevents any positive step in this direction.
 -/
 
 theorem dual_simplex_ratio_step (a c : I → ℝ) (r : I)
@@ -213,11 +357,70 @@ theorem dual_simplex_ratio_step (a c : I → ℝ) (r : I)
     exact (le_div_iff₀ hr).mpr (by linarith only [ht r])
 
 /-!
+Example. Pivot in the kit problem. At four small kits the cutting slack
+vanishes, leaving three assembly hours. Exchange the roles of the small
+kit variable and the cutting slack. If the cutting slack is s and the
+number of large kits is y, the new objective is 20 + 3y/2 − 5s/2 and
+the assembly slack is 3 + s/2 − 3y/2. With s fixed at zero the largest
+feasible y is two. The resulting plan earns 23.
+
+Proof. Solve 2x + y + s = 8 for x. Substitute x = 4 − (y + s)/2 in
+the revenue and in 7 − x − 2y. At s = 0, assembly requires y ≤ 2
+and x remains nonnegative through that step. Chapter 2 proves the
+global bound that ends this search.
+-/
+
+theorem kit_dictionary {x y s : ℝ} (eq : 2*x + y + s = 8) :
+    x = 4 - (y+s)/2 ∧ 5*x+4*y = 20 + 3*y/2 - 5*s/2 ∧
+    7-x-2*y = 3 + s/2 - 3*y/2 := by
+  refine ⟨?_, ?_, ?_⟩ <;> linarith
+
+theorem kit_second_step (y : ℝ) :
+    (0 ≤ y ∧ 0 ≤ 4-y/2 ∧ 0 ≤ 3-3*y/2) ↔ 0 ≤ y ∧ y ≤ 2 := by
+  constructor
+  · rintro ⟨a, _, b⟩
+    exact ⟨a, by linarith⟩
+  · rintro ⟨a, b⟩
+    exact ⟨a, by linarith, by linarith⟩
+
+/-!
+Workshop. Suppose every aᵢ is nonpositive and the reduced cost d is
+strictly positive. Show that any target M can be exceeded from an
+initial score z without violating a row.
+
+Hint. Choose the step after fixing the target. Allow for M below z.
+
+Solution. Take t to be the larger of zero and (M − z)/d + 1. This is
+strictly above (M − z)/d. Multiplying by d gives z + dt > M. Each
+aᵢt is nonpositive, so the new row values are at least the old ones.
+
+Scope. These are local tests on one exact dictionary. Unboundedness
+uses the assumption that the displayed rows include every restriction
+on this step. No assertion about termination of a pivot rule is needed.
+-/
+
+theorem improving_ray (a b : I → ℝ) (ha : ∀ i, a i ≤ 0)
+    (hb : ∀ i, 0 ≤ b i) (z d : ℝ) (hd : 0 < d) (M : ℝ) :
+    ∃ t : ℝ, 0 ≤ t ∧ (∀ i, 0 ≤ b i - a i * t) ∧ M < z + d*t := by
+  let t := max 0 ((M-z)/d + 1)
+  have ht : 0 ≤ t := le_max_left _ _
+  refine ⟨t, ht, ?_, ?_⟩
+  · intro i
+    exact sub_nonneg.mpr ((mul_nonpos_of_nonpos_of_nonneg (ha i) ht).trans (hb i))
+  · have hs : (M-z)/d + 1 ≤ t := le_max_right _ _
+    have hl : (M-z)/d < t := by linarith
+    linarith only [(div_lt_iff₀ hd).mp hl]
+
+/-!
 ## 4. Shipments and networks
 
 Consider two sources and two destinations. Shipping one unit on each of the
 four routes costs 2, 5, 4 and 3 respectively in row order. Let the shipments be
 a, b, c and d. Row totals are 4 and 6, column totals are 5 and 5.
+Every shipment must be nonnegative. The equations count the same ten
+units twice. After imposing both rows and the first column, the second
+column necessarily receives 4 + 6 − 5 = 5. This is why only three
+balance equations appear in the cost identity.
 
 Lemma. Under these balances total cost is 27 + 4b.
 
@@ -250,6 +453,13 @@ theorem transport_optimum :
   linarith
 
 /-!
+What changes if parcels pass through intermediate depots? Represent a
+depot by a vertex and an allowed transfer by a directed edge. A walk is
+a sequence of transfers, possibly visiting the same vertex twice. Its
+cost is the sum of the transfer charges. A potential p assigns one
+number to each vertex. Think of p(v) as a proposed lower bound on what
+it costs to get from a fixed starting depot to v, with starting value zero.
+
 Theorem. Give each vertex a potential. If each edge cost is at least the potential
 increase along it, the cost of a path is at least the difference of endpoint potentials.
 
@@ -257,7 +467,10 @@ Proof. Encode a path by a list of subsequent vertices starting at u. The empty
 path costs zero and ends at u. For the first edge add its bound to the inductive
 bound for the suffix. The intermediate potential cancels.
 
-Scope. Costs may be negative. The inequality is required on the traversed edges only.
+In Lean the initial vertex is supplied separately. The empty list means
+no transfer. The endpoint operation returns the last listed vertex or,
+for the empty list, the initial vertex. The predicate valid records the
+price inequalities along the walk.
 -/
 
 variable {V : Type*}
@@ -280,8 +493,67 @@ theorem path_bound (c : V → V → ℝ) (p : V → ℝ) (u : V) (vs : List V)
     linarith [h.1, ih v h.2]
 
 /-!
+Lemma. Under the edge inequalities a closed walk has nonnegative cost.
+
+Proof. Its final and initial potentials coincide. Their difference in
+the path bound is zero. In particular a negative cycle prevents any
+potential from passing all the tests on that cycle.
+-/
+
+theorem closed_walk_bound (c : V → V → ℝ) (p : V → ℝ) (u : V) (vs : List V)
+    (h : valid c p u vs) (closed : vs.getLastD u = u) : 0 ≤ pathCost c u vs := by
+  have b := path_bound c p u vs h
+  rw [closed, sub_self] at b
+  exact b
+
+/-!
+Workshop. A courier's route attains the potential difference from the
+depot to the destination. Compare it with any route ending at the same
+destination and satisfying the edge inequalities.
+
+Hint. The proposed route supplies an equality. Use the inequalities
+on the rival.
+
+Solution. Replace the proposed cost by the potential difference.
+The common endpoint makes this the very difference bounded by the
+rival's cost. Thus no tested rival is cheaper.
+
+Scope. Costs may be negative. For a global shortest walk certificate
+one needs a feasible proposed walk and the inequalities on every edge
+available to a rival. The formal comparison assumes only the endpoint
+equality, the stated cost identity and validity along the rival.
+-/
+
+theorem path_comparison (c : V → V → ℝ) (p : V → ℝ) (u : V)
+    (chosen rival : List V) (same : chosen.getLastD u = rival.getLastD u)
+    (tight : pathCost c u chosen = p (chosen.getLastD u) - p u)
+    (h : valid c p u rival) : pathCost c u chosen ≤ pathCost c u rival := by
+  rw [tight, same]
+  exact path_bound c p u rival h
+
+/-!
 ## 5. Decisions in stages
 
+A route with a deadline has two coordinates of interest, the depot and
+the number of remaining moves. Visiting a depot on the last move leaves
+different options from visiting it on the first. Dynamic programming
+stores the best remaining cost by that smaller description of the past.
+
+Example. A courier must make two moves. The first route costs one now
+and seven on the remaining leg. The second costs three now and two on
+the remaining leg. Which route minimizes total cost?
+
+Proof. The first move alone favors the first route since 1 < 3.
+Working backwards, attach the remaining cost to each possible move.
+The first total is 1 + 7 = 8. The second is 3 + 2 = 5. Their minimum
+is five, attained only by the route with the more expensive first leg.
+-/
+
+theorem two_route_minimum :
+    (1 : ℕ) < 3 ∧ (1 : ℕ)+7 = 8 ∧ (3 : ℕ)+2 = 5 ∧
+    (3 : ℕ)+2 < 1+7 ∧ min ((1 : ℕ)+7) (3+2) = 5 := by decide
+
+/-!
 A state s stores all information needed for future choices. Write step n s t c
 when a move from s to t costs c and leaves n further decisions. A trajectory either
 stops at zero cost when no decisions remain or takes one move and pays for the tail.
@@ -321,8 +593,8 @@ Hint. Induct on the number of moves with the current state left arbitrary.
 Solution. At zero moves stop. Otherwise take a tight move. Apply induction at
 its destination and prepend the chosen move. Its equality gives the desired cost.
 
-Scope. The two tests together establish optimality for finite horizons and natural
-costs. Attainment alone gives only a feasible trajectory.
+A local equality selects a move. A local inequality rules out a cheaper
+alternative. It is essential to check both.
 -/
 
 theorem bellman_attainment {S : Type*} {step : ℕ → S → S → ℕ → Prop}
@@ -337,9 +609,75 @@ theorem bellman_attainment {S : Type*} {step : ℕ → S → S → ℕ → Prop}
     exact .advance edge (ih t)
 
 /-!
+Theorem. Any two proposed tables satisfying the terminal, lower bound
+and tight move tests assign the same value to every state and horizon.
+
+Proof. Call the tables v and w. Construct a trajectory attaining w.
+The lower bound for v implies v ≤ w. Interchange the tables to get
+w ≤ v. The choices along the two trajectories need not agree.
+-/
+
+theorem bellman_unique {S : Type*} {step : ℕ → S → S → ℕ → Prop}
+    (v w : ℕ → S → ℕ)
+    (vz : ∀ s, v 0 s = 0) (wz : ∀ s, w 0 s = 0)
+    (vl : ∀ n s t c, step n s t c → v (n+1) s ≤ c + v n t)
+    (wl : ∀ n s t c, step n s t c → w (n+1) s ≤ c + w n t)
+    (vt : ∀ n s, ∃ t c, step n s t c ∧ v (n+1) s = c + v n t)
+    (wt : ∀ n s, ∃ t c, step n s t c ∧ w (n+1) s = c + w n t)
+    (n : ℕ) (s : S) : v n s = w n s := by
+  exact le_antisymm
+    (bellman_lower_bound v vz vl (bellman_attainment w wz wt n s))
+    (bellman_lower_bound w wz wl (bellman_attainment v vz vt n s))
+
+/-!
+Exercise. Each day a rented machine costs either two or five credits,
+with all choices available on all days. Determine the minimum cost of n
+days, including the case of no rental days.
+
+Hint. Use a single state. Verify a daily inequality and display one tight
+choice for every remaining horizon.
+
+Solution. The proposed value 2n starts at zero. Both daily charges are
+at least two, so adding either to 2n covers 2(n + 1). Choosing two
+makes this exact and therefore constructs a schedule costing 2n.
+The trajectory bound excludes every cheaper schedule.
+
+Scope. The example uses a one-element state type called Unit. The
+general tests apply to finite horizons and natural costs. They allow
+many different states and multiple optimal decisions at a state.
+-/
+
+def rentalStep (_ : ℕ) (_ _ : Unit) (c : ℕ) : Prop := c = 2 ∨ c = 5
+
+theorem rental_minimum (n : ℕ) (s : Unit) :
+    Trajectory rentalStep n s (2*n) ∧
+    ∀ cost, Trajectory rentalStep n s cost → 2*n ≤ cost := by
+  let v : ℕ → Unit → ℕ := fun k _ => 2*k
+  have vz : ∀ u, v 0 u = 0 := by intro u; rfl
+  have vl : ∀ k u t c, rentalStep k u t c → v (k+1) u ≤ c + v k t := by
+    intro k u t c h
+    change 2*(k+1) ≤ c + 2*k
+    unfold rentalStep at h
+    rcases h with h | h <;> linarith
+  have vt : ∀ k u, ∃ t c, rentalStep k u t c ∧ v (k+1) u = c + v k t := by
+    intro k u
+    refine ⟨u, 2, Or.inl rfl, ?_⟩
+    change 2*(k+1) = 2 + 2*k
+    ring
+  exact ⟨bellman_attainment v vz vt n s, fun _ path => bellman_lower_bound v vz vl path⟩
+
+/-!
 ## 6. Switches, exclusions and search
 
-Represent a decision by a Boolean. Its bit is one for true and zero for false.
+A linear inequality can encode a logical rule once the variables are
+restricted to two possible values. A depot may buy a truck only if it
+also obtains a permit. The combination truck without permit must be
+forbidden, while a permit without a truck remains possible. An entirely
+different rule forbids buying both a truck and an exclusive rail contract.
+
+Represent each decision by a Boolean. Its bit is one for true and zero
+for false. In a system with continuous variables the bit restriction
+must be imposed separately. A value of one half has no such meaning.
 
 Lemma. Requiring a to imply b is equivalent to ordering their bits. Mutual
 exclusion is equivalent to the sum of the bits being at most one.
@@ -362,6 +700,8 @@ theorem mutually_exclusive_iff (a b : Bool) :
 /-!
 Exercise. Encode a choice between two rational inequalities using one switch.
 Suppose adding M to either right side makes its inequality true.
+This is the big M construction. For a model with many possible inputs
+the same relaxation must work at all the intended inputs.
 
 Hint. Let the switch and its complement multiply M in opposite rows.
 
@@ -393,7 +733,9 @@ Proof. Run through the original list first. Folding the final one-element
 list takes a single minimum with the new cost. This is bounded by the previous
 best even when the new trial is worse.
 
-Scope. Monotone improvement does not imply a globally optimal search result.
+The running best feasible cost is called the incumbent. An untried
+branch of a search can be ruled out if a lower bound for all its costs
+is already at least the incumbent.
 -/
 
 def bestSoFar (initial : ℕ) (trials : List ℕ) : ℕ :=
@@ -409,11 +751,62 @@ theorem bestSoFar_never_worsens (initial next : ℕ) (trials : List ℕ) :
   exact min_le_left _ _
 
 /-!
+Theorem. If L is a lower bound on both the initial cost and all the
+trial costs, it remains a lower bound on the final incumbent.
+
+Proof. Induct on the list. With no trials the incumbent is the initial
+cost. Otherwise both the incumbent and the first trial are at least L,
+so their minimum is also at least L. Use that minimum as the new initial
+cost and apply the induction hypothesis to the remaining trials.
+-/
+
+theorem search_floor (L initial : ℕ) (trials : List ℕ)
+    (hi : L ≤ initial) (ht : ∀ t ∈ trials, L ≤ t) :
+    L ≤ bestSoFar initial trials := by
+  induction trials generalizing initial with
+  | nil => exact hi
+  | cons a rest ih =>
+    change L ≤ bestSoFar (min initial a) rest
+    apply ih
+    · exact le_min hi (ht a (by simp))
+    · intro t h
+      exact ht t (by simp [h])
+
+/-!
+Workshop. A search has a feasible incumbent k. Every cost in an
+unexplored list is at least k. Show that scanning this list cannot
+alter the best cost.
+
+Hint. Determine the minimum of k and the first entry.
+
+Solution. The minimum equals k because the entry is at least k.
+Repeating the argument by induction discards the entire list, leaving
+k. For an empty list this is the definition of the update.
+
+Scope. Pruning preserves the best value here. It can discard alternative
+plans that tie at that value. A decreasing list of trial costs alone
+does not certify global optimality.
+-/
+
+theorem prune_branch (k : ℕ) (trials : List ℕ)
+    (ht : ∀ t ∈ trials, k ≤ t) : bestSoFar k trials = k := by
+  induction trials with
+  | nil => rfl
+  | cons a rest ih =>
+    change bestSoFar (min k a) rest = k
+    rw [min_eq_left (ht a (by simp))]
+    exact ih fun t h => ht t (by simp [h])
+
+/-!
 ## 7. Games and the price of information
 
 A row player wins one unit on matching actions and loses one on a mismatch.
 The players act independently. Write p and q for their respective probabilities
-of the first action. Weight the four payoffs by their joint probabilities.
+of the first action. Both lie between zero and one. For example, the
+probability of a first action against a second action is p(1 − q).
+The expectation is the sum of each payoff times its probability. This
+game is zero sum, so the column player seeks a smaller row payoff.
+An equilibrium means neither player benefits by changing alone.
 
 Theorem. The expected reward factors as (2p − 1)(2q − 1). Either player can
 force expectation zero by using a fair coin. Thus the fair pair is an equilibrium.
@@ -448,7 +841,9 @@ p ≥ 2/5. Perfect information pays 6p. This dominates zero since p is nonnegati
 and dominates 10p − 4 since p ≤ 1. Its advantage is at most 12/5. Below the
 threshold use 6p ≤ 12/5, and above it use 4 − 4p ≤ 12/5.
 
-Scope. These are one-period, risk-neutral decisions.
+The value of information compares the best decision after a forecast
+with the best decision before learning the outcome. It is the most that
+an investor maximizing expected reward would pay for a perfect forecast.
 -/
 
 theorem invest_threshold (p : ℝ) :
@@ -461,6 +856,43 @@ theorem information_value (p : ℝ) (hp : 0 ≤ p) (hu : p ≤ 1) :
     constructor <;> linarith
   · rw [max_eq_left h]
     constructor <;> linarith
+
+/-!
+Exercise. Can a biased row strategy guarantee a nonnegative expected
+gain against both pure column actions? When is perfect weather
+information worth the full 12/5?
+
+Hint. For the game, substitute q = 0 and q = 1. For the project, find
+the peak of the two straight pieces of the value function.
+
+Solution. The two game payoffs are 1 − 2p and 2p − 1. Both can be
+nonnegative only if p = 1/2, which works against every q. For weather
+information, the increasing piece is 6p and the decreasing piece is
+4 − 4p. Either equals 12/5 exactly at p = 2/5, the point where the
+investor is indifferent without a forecast.
+
+Scope. The algebraic identities also make sense for real arguments
+outside the probability interval. Expected gains refer to independent
+random choices in the game and a one-period risk-neutral investor in
+the project. The two models have different decision makers.
+-/
+
+theorem unbiased_security (p : ℝ) :
+    (0 ≤ gain p 0 ∧ 0 ≤ gain p 1) ↔ p = 1/2 := by
+  rw [gain_factor, gain_factor]
+  constructor
+  · rintro ⟨h, k⟩
+    linarith
+  · intro h
+    constructor <;> linarith
+
+theorem information_peak (p : ℝ) :
+    6*p - max 0 (10*p - 4) = 12/5 ↔ p = 2/5 := by
+  rcases le_total 0 (10*p-4) with h | h
+  · rw [max_eq_right h]
+    constructor <;> intro k <;> linarith
+  · rw [max_eq_left h]
+    constructor <;> intro k <;> linarith
 
 /-!
 ## 8. Repeated decisions and state probabilities
@@ -513,8 +945,8 @@ Solution. Multiply the second bound by the nonnegative discount and add the
 first reward. The combined expression is r₀ + βr₁ + β²w₂. The first
 inequality bounds it by v. Only nonnegativity of β is used.
 
-Scope. This is a finite policy bound along a given path. No infinite-horizon
-limit is taken.
+The symbol β² accounts for crossing two time intervals. In particular
+the terminal estimate must be multiplied twice before addition.
 -/
 
 theorem two_stage_bound {β r₀ r₁ v w₁ w₂ : ℝ} (hβ : 0 ≤ β)
@@ -523,13 +955,47 @@ theorem two_stage_bound {β r₀ r₁ v w₁ w₂ : ℝ} (hβ : 0 ≤ β)
   linarith only [a, mul_le_mul_of_nonneg_left b hβ]
 
 /-!
+Exercise. Two workshops use identical machines, one initially running
+and one initially down. Derive a formula for the difference between
+any two initial forecasts after n updates. How much does the initial
+state matter after three periods in these two workshops?
+
+Hint. Write the two deviations from stationarity on separate lines.
+
+Solution. Subtract the second deviation from the first. The common
+stationary term cancels, leaving the initial difference multiplied
+by (1/5)ⁿ. Here the initial difference is one. After three periods
+the gap is 1/125, or 0.8 percentage points.
+
+Scope. These results concern a fixed transition rule. The policy
+inequality is a separate finite calculation with any nonnegative β.
+It gives no conclusion about an infinite stream of rewards.
+-/
+
+theorem running_gap (p q : ℝ) (n : ℕ) :
+    running^[n] p - running^[n] q = (1/5 : ℝ)^n * (p-q) := by
+  linear_combination mixing p n - mixing q n
+
+theorem third_period_gap : running^[3] 1 - running^[3] 0 = 1/125 := by
+  rw [running_gap]
+  norm_num
+
+/-!
 ## 9. Inventory and nonlinear costs
 
 Demand is d units per time, each order costs K to place, the purchase price
 is c per unit and holding costs h per unit per time. With batch size Q and
 instant replenishment, d/Q orders are needed per unit time. Stock falls
 linearly from Q to zero, with average Q/2. Define q as the positive square
-root of 2dK/h.
+root of 2dK/h. This is the economic order quantity. To see where it
+comes from, compare the cost of placing orders with the cost of
+carrying stock. One shrinks as Q grows while the other increases.
+Equating them gives dK/Q = hQ/2. Clearing the positive denominator
+gives the candidate q. We must still show that no other batch costs less.
+
+The units help check the model. Multiplying d/Q orders per unit time
+by K gives a cost rate. Multiplying the average inventory by h gives
+another rate, and the purchase rate dc is independent of the batch.
 -/
 
 noncomputable def eoqCost (d K c h Q : ℝ) : ℝ :=
@@ -572,7 +1038,8 @@ and the square is nonnegative, so the gap
 is nonnegative. It vanishes exactly when Q − q is zero because h is positive.
 Substituting Q = q also gives equality immediately.
 
-Scope. This calculation assumes a continuous batch size and no backorders.
+The gap formula gives a second use for the optimum. It measures the
+penalty for a supplier's choice of package size.
 -/
 
 theorem eoq_unique_optimum {d K h Q : ℝ} (hd : 0 < d) (hK : 0 < K)
@@ -594,15 +1061,51 @@ theorem eoq_unique_optimum {d K h Q : ℝ} (hd : 0 < d) (hK : 0 < K)
       rw [he]
 
 /-!
+Workshop. A supplier permits exactly twice or half the preferred batch.
+Which restriction costs more? Express both penalties in terms of h and q.
+
+Hint. Evaluate the gap at Q = 2q and at Q = q/2. Retain the Q in the
+denominator when comparing the squared deviations.
+
+Solution. For the larger order the squared deviation is q² and the
+denominator is 4q. For the smaller order they are q²/4 and q. Both
+penalties equal hq/4. The larger order doubles the holding component
+and halves the ordering component, while the smaller reverses these
+changes.
+
+Scope. The symmetry relies on positive demand, setup and holding costs,
+a continuous batch size, immediate replenishment and no backorders.
+There is no quantity discount in the purchase price.
+-/
+
+theorem reciprocal_batches {d K h : ℝ} (hd : 0 < d) (hK : 0 < K)
+    (hh : 0 < h) (c : ℝ) :
+    let q := eoq d K h
+    eoqCost d K c h (2*q) - eoqCost d K c h q = h*q/4 ∧
+    eoqCost d K c h (q/2) - eoqCost d K c h q = h*q/4 := by
+  have hq : 0 < eoq d K h := Real.sqrt_pos.2 (by positivity : 0 < 2 * d * K / h)
+  dsimp only
+  constructor
+  · rw [eoq_cost_gap hd hK hh (by positivity : 0 < 2 * eoq d K h) c]
+    field_simp
+    <;> ring
+  · rw [eoq_cost_gap hd hK hh (by positivity : 0 < eoq d K h / 2) c]
+    field_simp
+    <;> ring
+
+/-!
 ## 10. Simulating a single server
 
 A discrete simulation can represent the xth of m equal subintervals of the
-unit interval by its midpoint (x + 1/2)/m. We use exact rational timestamps.
+unit interval by its midpoint (x + 1/2)/m. The cells are numbered from
+zero. A midpoint avoids ambiguous endpoints when the simulator assigns
+an observation to a cell. Having selected arrivals and service durations,
+we will trace the queue with exact rational timestamps.
 
 Lemma. For a natural index x below m the midpoint lies strictly between
 the cell boundaries and strictly below one.
 
-Proof. Since x is nonnegative, m is positive. Divide x < x + 1/2 < x + 1 by
+Proof. Since 0 ≤ x < m, m is positive. Divide x < x + 1/2 < x + 1 by
 m. The upper endpoint is at most one because x + 1 ≤ m.
 -/
 
@@ -620,6 +1123,10 @@ theorem interval_midpoint_bounds {m x : ℕ} (hx : x < m) :
   linarith
 
 /-!
+Service follows arrival order. Once started, a job occupies the only
+server until it finishes. If a job is waiting when the server becomes
+free, it starts immediately.
+
 Exercise. A customer arrives at time a and the server becomes available at
 time b. Check the first-come, first-served start and derive the waiting time.
 
@@ -649,7 +1156,8 @@ Starting empty at time zero they finish at 3, 4 and 7, with total waiting time 2
 Proof. The first starts immediately. The second waits from 1 to 3, and the third
 finds an idle server at 5. Add each service time to its start and sum the waits.
 
-Scope. This verifies a deterministic trace. It estimates no stationary waiting-time law.
+The server works continuously through time 4, then idles for a single unit
+before the last arrival.
 -/
 
 theorem server_trace :
@@ -659,12 +1167,65 @@ theorem server_trace :
     a+3 = 3 ∧ b+1 = 4 ∧ c+2 = 7 ∧ a + (b-1) + (c-5) = 2 := by norm_num
 
 /-!
+Theorem. Suppose the present arrival time is a, the present waiting
+time is w, the service time is s, and the next arrival comes g units
+later. The next wait is max(0, w + s − g). This is Lindley's recursion.
+
+Proof. The present job finishes at a + w + s. The next customer arrives
+at a + g. Apply the waiting identity to these times, then cancel a.
+-/
+
+theorem lindley_step (a w s g : ℚ) :
+    max (a+g) (a+w+s) - (a+g) = max 0 (w+s-g) := by
+  rw [fcfs_wait_identity]
+  have h : a+w+s-(a+g) = w+s-g := by ring
+  rw [h]
+
+/-!
+Workshop. Compare two queues with the same service and arrival gaps.
+If the second currently waits between zero and D units longer than the
+first, can this difference grow after the next arrival?
+
+Hint. Subtract the same gap from both workloads, then examine the
+effect of replacing negative workloads by zero.
+
+Solution. Write u and v for the two workloads before truncation.
+Then u ≤ v ≤ u + D. Taking positive parts preserves their order.
+For the upper bound both zero and v are at most max(0,u) + D.
+Their maximum satisfies the same bound, proving that the difference
+cannot increase. The argument includes either server becoming idle.
+
+Scope. Physical arrivals are ordered and durations are nonnegative.
+The underlying algebra holds for all rational timestamps. This is a
+deterministic comparison of two traces, without a distributional claim
+about stationary waiting times.
+-/
+
+theorem wait_stability (w v s g D : ℚ) (lo : w ≤ v) (hi : v ≤ w+D) :
+    max 0 (w+s-g) ≤ max 0 (v+s-g) ∧
+    max 0 (v+s-g) ≤ max 0 (w+s-g) + D := by
+  have a : (0 : ℚ) ≤ max 0 (w+s-g) := le_max_left _ _
+  have b : w+s-g ≤ max 0 (w+s-g) := le_max_right _ _
+  constructor
+  · exact max_le (le_max_left _ _) (le_trans (by linarith : w+s-g ≤ v+s-g)
+      (le_max_right _ _))
+  · exact max_le (by linarith) (by linarith)
+
+/-!
 ## 11. Reading a feasible polygon
 
 A point (x,y) represents two nonnegative production amounts. To plot a resource
 inequality, draw its equality line through its two intercepts and test which
-side contains the origin. A constraint is redundant if removing it leaves the
-feasible set unchanged.
+side contains the origin when the right side is positive. A line through
+the origin needs another test point off that line. A constraint is
+redundant if removing it leaves the feasible set unchanged. The roof
+at a given horizontal position is the largest permitted height.
+
+A straight segment between feasible points stays feasible because each
+linear inequality holds at a weighted average of its endpoints. This
+property is called convexity. A corner is a point that cannot be
+strictly between two distinct feasible points. We first construct the
+roof, then use weighted inequalities to locate a profitable corner.
 
 Exercise. Combine x + 3y ≤ 6, 4x + 3y ≤ 12 and 4x + y ≤ 8 in the first
 quadrant. Which lines actually form the roof of the feasible region?
@@ -794,7 +1355,9 @@ inequality by 10/3 and the second by 40/3. Their sum gives exactly the
 objective on the left and 210 on the right. Both must be tight in a tie,
 fixing x and y. The rising edge really does determine the answer.
 
-Scope. All points are real. With integer decisions these two certificates still work because both winning points are integral.
+The optimal points in these last two problems both happen to have
+integer coordinates. This is worth checking before using a solution
+on a shop floor.
 -/
 
 def risingEdgeRegion (x y : ℝ) : Prop :=
@@ -815,7 +1378,46 @@ theorem risingEdge_optimum (x y : ℝ) :
   best_iff risingEdge_candidate risingEdge_certificate x y
 
 /-!
+Exercise. Maximize the earlier score 2x + 3y under the two effective
+roof constraints. Can the redundant row alter the maximizing plan?
+
+Hint. Find positive weights on x + 3y and 4x + y that reproduce the
+coefficients of the objective.
+
+Solution. Take weights 10/11 and 3/11. They bound the score by 84/11.
+Both must be tight in a tie, forcing the crossing (18/11,16/11).
+The crossing is nonnegative, earns 84/11 and passes the redundant
+row because its middle usage is 120/11. Thus the same plan wins with
+or without that row.
+
+Scope. These certificates optimize over real points. The bound also
+applies to integral points, but the crossing cannot be implemented as
+a pair of integers. Chapter 12 shows how to repair such a gap.
+-/
+
+theorem roof_score {x y : ℝ} (a : x + 3*y ≤ 6) (b : 4*x + y ≤ 8) :
+    2*x + 3*y ≤ 84/11 ∧ (2*x + 3*y = 84/11 ↔ x = 18/11 ∧ y = 16/11) := by
+  refine ⟨by linarith, ?_, ?_⟩
+  · intro h
+    exact ⟨by linarith, by linarith⟩
+  · rintro ⟨rfl, rfl⟩
+    norm_num
+
+theorem roof_witness :
+    let x := (18/11 : ℝ)
+    let y := (16/11 : ℝ)
+    0 ≤ x ∧ 0 ≤ y ∧ x+3*y = 6 ∧ 4*x+3*y < 12 ∧ 4*x+y = 8 ∧
+    2*x+3*y = 84/11 := by norm_num
+
+/-!
 ## 12. Turning capacities into decisions
+
+To build a model, choose the time period first. List one decision per
+activity and one constraint per limited resource. A column records all
+the inputs required to increase one activity by one unit. A row computes
+the use of one resource by all activities. Every term in one row must
+have the same physical units. Check the resulting plan twice, first
+against the capacities and then against a bound on the profit.
 
 Exercise. Plan daily production of wood and metal windows. The frame
 shops allow six wood and four metal frames. The shared glass shop supplies
@@ -961,6 +1563,7 @@ Exercise. Two insurance quotas earn 5 and 2 per unit. The first
 uses three underwriting and two claims hours. The second uses two
 underwriting hours and one administration hour. The capacities are
 2400 for underwriting, 1200 for claims and 800 for administration.
+Find the unique revenue-maximizing pair of nonnegative quotas.
 
 Hint. Price each hour of underwriting and claims at one unit.
 
@@ -1000,7 +1603,9 @@ profit is at most 15 times 12000 plus 35 times 3200 cents. Filling the
 meat limit and using all minutes gives 3200 sausages and 1200 rolls.
 These use only 120 pounds of flour. This unique plan earns 2920 dollars.
 
-Scope. The variables are divisible activity levels. Fractional window production can represent a long-run average. An integer daily schedule needs an additional restriction.
+The last two examples end at whole amounts. The first window solution
+calls for one and a half metal frames. A literal daily schedule changes
+the feasible set.
 -/
 
 def bakeryRegion (x y : ℝ) : Prop :=
@@ -1021,7 +1626,46 @@ theorem bakery_optimum (x y : ℝ) :
   best_iff bakery_candidate bakery_certificate x y
 
 /-!
+Workshop. Return to the original window margins. Require both daily
+outputs to be whole numbers and find the unique best plan. Quantify
+the cost of this restriction.
+
+Hint. Divide profit by 90. The scaled score is an integer. A bound of
+13.5 then leaves only scores of 13 or less.
+
+Solution. The continuous bound of 1215 becomes 13.5 after scaling.
+For a direct proof, multiply the glass constraint by one and the wood
+limit by ten. This gives 16x + 8y ≤ 108, hence 2x + y ≤ 13 for
+integers. In a tie substitute y = 13 − 2x into the glass constraint.
+It forces 10x ≥ 56. Integrality and x ≤ 6 give x = 6 and y = 1.
+The plan uses 44 square feet of glass and earns 1170 dollars, a loss
+of 45 dollars compared with the continuous optimum.
+
+Scope. The earlier problems use divisible activity levels, which may
+describe average production. Here natural numbers enforce daily
+integrality. Rounding down one coordinate happens to work in this
+model. The bound and the feasible witness justify the choice.
+-/
+
+theorem integer_frames (x y : ℕ) (wood : x ≤ 6) (_metal : y ≤ 4)
+    (glass : 6*x+8*y ≤ 48) :
+    180*x+90*y ≤ 1170 ∧ (180*x+90*y = 1170 ↔ x = 6 ∧ y = 1) := by
+  omega
+
+theorem integer_frames_witness :
+    (6 : ℕ) ≤ 6 ∧ (1 : ℕ) ≤ 4 ∧ (6 : ℕ)*6+8*1 = 44 ∧ (44 : ℕ) ≤ 48 ∧
+    (180 : ℕ)*6+90*1 = 1170 ∧ (1215 : ℕ)-1170 = 45 := by decide
+
+/-!
 ## 13. Reading prices from an optimal basis
+
+Chapters 2 and 3 supply two views of a resource price. One assigns
+a weight to a capacity inequality. The other rewrites profit in terms
+of unused capacities. To pass from one to the other, solve the active
+equations for the product levels in terms of their slacks. An active
+constraint holds with equality. Choosing enough independent equations
+to determine the basic variables gives a basis. Before interpreting its
+prices, check the remaining inequalities at the proposed plan.
 
 Exercise. Allocate three product quantities x, y and z. A mill has 500 hours
 and requires 9, 3 and 5 hours per unit. A lathe has 350 hours and requires
@@ -1158,8 +1802,9 @@ For x ≤ 2 use y ≤ 3. For x above 2 the price of increasing x is
 a loss of at least (x − 2)/2 in y, by the rotating constraint. Thus
 the score never exceeds 8. Equality at the threshold is allowed.
 
-Scope. Optimality here includes ties. The coefficient is constrained
-to be nonnegative and all capacities remain fixed except the rotating row.
+The threshold answers the question for one point. At the threshold
+the objective line coincides with the rotating line, which suggests
+that more points may be optimal.
 -/
 
 def rotating (k x y : ℝ) : Prop :=
@@ -1185,7 +1830,50 @@ theorem tilt_criterion {k : ℝ} (hk : 0 ≤ k) :
     · linarith [mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr e)]
 
 /-!
+Exercise. At k = 1/2 identify all points tying with (2,3). Parametrize
+the resulting set by x alone.
+
+Hint. On the score line of height 8, write y in terms of x and test
+every remaining inequality.
+
+Solution. Substituting y = 4 − x/2 into y ≤ 3 gives x ≥ 2. Requiring
+y ≥ 0 gives x ≤ 8. Throughout this interval the inequality −x + y ≤ 2
+holds because −x + y = 4 − 3x/2 ≤ 1. The rotating row is tight, so
+the entire segment from (2,3) to (8,0) attains 8. Every other feasible
+point scores less, since the rotating row bounds every score by 8.
+
+Scope. Each sensitivity test varies the specified parameter and holds
+the rest of its model fixed. A price at the boundary can be compatible
+with several different optimal outputs.
+-/
+
+theorem tilt_segment (x y : ℝ) :
+    BestPair (rotating (1/2)) 1 2 x y ↔ 2 ≤ x ∧ x ≤ 8 ∧ y = 4-x/2 := by
+  constructor
+  · rintro ⟨h, best⟩
+    have e := best 2 3 (by norm_num [rotating])
+    obtain ⟨_, a, _, b, c⟩ := h
+    exact ⟨by linarith, by linarith, by linarith⟩
+  · rintro ⟨a, b, d⟩
+    constructor
+    · unfold rotating
+      refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+    · rintro u v ⟨_, _, _, _, h⟩
+      linarith
+
+/-!
 ## 14. A finite test for an entire set of optima
+
+A linear score need not distinguish two different plans. If two plans
+are tied at the optimum, every feasible mixture scores just as much.
+The example below turns a list of four numbers into a description of
+all winners, even if they fill an entire edge.
+
+A convex combination assigns nonnegative weights summing to one.
+Its coordinates are the corresponding weighted sums. To reconstruct
+a point of a triangle from its vertices, find two weights by matching
+the two coordinates. For a triangle with a vertex at the origin, the
+remaining weight simply makes the sum one.
 
 Exercise. Determine all maximizers of ax + by over nonnegative pairs
 satisfying 2x + y ≤ 11 and −x + 2y ≤ 2, for arbitrary real a and b.
@@ -1282,7 +1970,9 @@ Adding yields 9(x + y) ≤ 12, hence profit is at most 6000.
 Equality needs both rows tight, so subtraction gives equal shares
 and substitution gives 2/3 each. Both fractions are allowed.
 
-Scope. All objectives here are linear. With fixed participation fees or indivisible shares the last model would need different constraints.
+Each of the two constraints has positive weight in the upper bound.
+The need to satisfy both as equalities explains why the optimum is
+unique even though the two partnerships pay the same full-share reward.
 -/
 
 def partnersRegion (x y : ℝ) : Prop :=
@@ -1301,5 +1991,35 @@ theorem partners_certificate (x y : ℝ) (h : partnersRegion x y) :
 theorem partners_optimum (x y : ℝ) :
     BestPair partnersRegion (4500) (4500) x y ↔ x = 2/3 ∧ y = 2/3 :=
   best_iff partners_candidate partners_certificate x y
+
+/-!
+Workshop. Suppose instead that each partnership must be purchased in
+full or declined. Determine every optimal choice and the difference
+between the best fractional and indivisible profits.
+
+Hint. Retain the scaled budget and time rows. Use the two bits from
+Chapter 6 to express the choices.
+
+Solution. Buying neither earns zero. Either single choice fits both
+limits and earns 4500. Buying both costs 9000 and needs 900 hours,
+violating both limits. Thus a pair is feasible exactly when its bit
+sum is at most one. A feasible pair attains 4500 exactly when its bit
+sum is one. The restriction costs 1500 compared with the fractional
+optimum of 6000.
+
+Scope. The binary calculation exhausts four decisions. The polygon
+argument covers a continuum of decisions using linearity. In both
+cases the certificate must refer to the same feasible set as the
+proposed plan. That is the assumption with which Chapter 1 began.
+-/
+
+theorem whole_partnerships (x y : Bool) :
+    let a := bit x
+    let b := bit y
+    ((5*a+4*b ≤ 6 ∧ 4*a+5*b ≤ 6) ↔ a+b ≤ 1) ∧
+    (a+b ≤ 1 → 4500*a+4500*b ≤ 4500) ∧
+    (4500*a+4500*b = 4500 ↔ a+b = 1) ∧
+    (6000 : ℕ)-4500 = 1500 := by
+  cases x <;> cases y <;> decide
 
 end MathBooks.Operations

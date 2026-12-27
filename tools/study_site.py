@@ -11,6 +11,14 @@ from year3_download import package as build_download
 from third_year import ROOT
 
 
+def declaration_lines(source):
+    """Match third_year.inventory, keeping physical line numbers for GitHub links."""
+    code = re.sub(r"/-.*?-/", lambda h: "\n" * h[0].count("\n"), source, flags=re.S)
+    code = re.sub(r"--.*", "", code)
+    return {h[1]: i for i, line in enumerate(code.splitlines(), 1)
+            if (h := re.match(r"^(?:theorem|lemma)\s+([^\s(:{]+)", line))}
+
+
 def stage_courses(out, data):
     books = data["books"]
     study = out / "study/Year3"
@@ -64,8 +72,7 @@ def stage_courses(out, data):
         diagrams = plates(m)
         for key, _, _ in diagrams.values():
             (out / "books" / (key + ".svg")).write_text(svg(key), encoding="utf-8")
-        lines = {h[1]: i for i,line in enumerate(source.splitlines(),1)
-                 if (h:=re.match(r"^(?:theorem|lemma)\s+([^\s(:{]+)",line))}
+        lines = declaration_lines(source)
         if "declarations" in route and set(route["declarations"]) != set(lines):
             raise ValueError(f"Refresh the print index for {m}")
         page.append(f'<h2 id="{m}">{escape(book["title"])}</h2>')

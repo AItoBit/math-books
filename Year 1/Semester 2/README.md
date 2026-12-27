@@ -21,8 +21,8 @@ Choose a chapter to open its Verso page or jump to its first line in the Lean so
 - Chapter 11 · Multiple integrals and area ([Read](https://aitobit.github.io/math-books/read/calculus/11/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=11)) ([Lean source](../../MathBooks/Calculus.lean#L2793))
 - Chapter 12 · Surface area, flux and orientation ([Read](https://aitobit.github.io/math-books/read/calculus/12/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=12)) ([Lean source](../../MathBooks/Calculus.lean#L3061))
 - Chapter 13 · Events and probability ([Read](https://aitobit.github.io/math-books/read/calculus/13/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=13)) ([Lean source](../../MathBooks/Calculus.lean#L3350))
-- Chapter 14 · Distributions and variability ([Read](https://aitobit.github.io/math-books/read/calculus/14/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=14)) ([Lean source](../../MathBooks/Calculus.lean#L3652))
-- Chapter 15 · Interpolation and quadrature ([Read](https://aitobit.github.io/math-books/read/calculus/15/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=15)) ([Lean source](../../MathBooks/Calculus.lean#L3948))
+- Chapter 14 · Distributions and variability ([Read](https://aitobit.github.io/math-books/read/calculus/14/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=14)) ([Lean source](../../MathBooks/Calculus.lean#L3656))
+- Chapter 15 · Interpolation and quadrature ([Read](https://aitobit.github.io/math-books/read/calculus/15/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=15)) ([Lean source](../../MathBooks/Calculus.lean#L3956))
 
 ## Calculus II practice booklet
 

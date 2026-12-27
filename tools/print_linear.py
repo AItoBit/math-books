@@ -101,6 +101,9 @@ class Linear(Edition):
                     self.tally[role] += 1
                 elif kind == "code":
                     self.items[body.split()[1]] = (role, number)
+        self.proofs = defaultdict(list)
+        for name, (role, number) in self.items.items():
+            self.proofs[role+" "+number].append(name)
         self.supplement = []
         for i, (kind, body) in enumerate(self.blocks[0]):
             if body.startswith("Appendix A"):
@@ -132,13 +135,9 @@ class Linear(Edition):
         self.put(R,779,heading,"Sans",10,MUTED,True)
         self.bar(765)
         self.bar(50)
-        for offset, label, key in [(0, "Contents", "contents"), (73, "Proof index", "verify")]:
-            self.put(L+offset,28,label,"SansB",10,TEAL)
-            self.c.linkRect("",key,(L+offset,21,L+offset+61,40),thickness=0)
+        self.put(L,28,"LINEAR ALGEBRA     /     AITOBIT","SansB",8.6,MUTED)
         self.put(R,28,str(self.p),"SansB",11,INK,True)
         if n and self.tag.startswith("Part "):
-            self.put(L+157,28,"Scope  /  "+str(self.ref.get(f"scope{n}","")), "SansB",10,TEAL)
-            self.c.linkRect("",f"scope{n}",(L+152,21,L+242,40),thickness=0)
             self.put(R-42,28,"Solutions  /  "+str(self.ref.get(f"ans{n}","")), "SansB",10,TEAL,True)
             self.c.linkRect("", f"ans{n}", (R-160,21,R-35,40), thickness=0)
 
@@ -169,13 +168,18 @@ class Linear(Edition):
             self.need(20+16*min(len(list(lines(s,11.65))),10)+reserved)
             if label.startswith(("Theorem ", "Lemma ", "Example ", "Exercise ")):
                 self.mark(label)
-            if label == "Scope":
-                self.mark(f"scope{self.n}")
-            if label.startswith("Exercise "):
-                key = "answer-" + label.split()[1]
-                self.put(R,self.y,"Hint and solution   ·   "+str(self.ref.get(key,""))+"  →",
-                         "SansB",9.5,TEAL,True)
-                self.c.linkRect("",key,(R-140,self.y-4,R,self.y+11),thickness=0)
+                if label.startswith("Exercise "):
+                    anchor = "sol-" + label.split()[1]
+                    link = "Hint and solution   /   " + str(self.ref.get(anchor, "")) + "  →"
+                    self.put(R, self.y, link, "SansB", 9.5, TEAL, True)
+                    self.c.linkRect("", anchor, (R-135,self.y-4,R,self.y+11), thickness=0)
+                else:
+                    names = self.proofs[label]
+                    if names:
+                        name = names[0]
+                        suffix = f"   +{len(names)-1}" if len(names)>1 else ""
+                        self.put(R, self.y, name+suffix, "Mono", 9, MUTED, True)
+                        self.c.linkRect("", "decl-"+name, (R-265,self.y-4,R,self.y+11), thickness=0)
             self.put(L,self.y,label.upper(),"SansB",9.8,RUST if label.startswith(("Exercise","Workshop","Hint")) else TEAL)
             self.y -= 16
         size=11.65
@@ -201,6 +205,16 @@ class Linear(Edition):
         self.put(R,self.y,str(self.ref.get(key,"")),"SansB",11,TEAL,True)
         self.c.linkRect("",key,(L,self.y-4,R,self.y+12),thickness=0)
         self.y-=height
+
+    def code(self, v):
+        # Bookmark the start of the actual listing, after any page break.
+        if v.startswith("theorem "):
+            lengths = [1 if len(line) <= 90 else len(textwrap.wrap(
+                line, width=90, subsequent_indent=" " * min(20, len(line)-len(line.lstrip())+4),
+                break_on_hyphens=False)) for line in v.splitlines()]
+            self.need(min(sum(lengths),43)*11.5+21)
+            self.mark("decl-"+v.split()[1])
+        super().code(v)
 
     def front(self):
         self.page()
@@ -274,6 +288,9 @@ class Linear(Edition):
         for i,(title,required,stops) in enumerate(ROUTES):
             if i%2==0:
                 self.page("Study routes")
+                self.put(L,self.y,"Chapters 1–40 form the core course. Chapters 41–120 are short introductions.",
+                         "Sans",10.9,MUTED)
+                self.y-=26
                 if not i:
                     self.mark("routes","Seven study routes")
             self.topic(title)
@@ -314,6 +331,28 @@ class Linear(Edition):
                 (self.title_line if s.startswith("Chapter") else self.topic)(s)
             else:
                 self.para(s)
+        self.need(320)
+        self.topic("Symbols at a glance")
+        for math,lean,description in (
+            ("Kⁿ","Fin n → K","Columns indexed from zero"),
+            ("T : V → W","T : V →ₗ[K] W","A K-linear map"),
+            ("ker T","T.ker","Inputs mapped to zero"),
+            ("im T","T.range","Attainable outputs"),
+            ("dim V","finrank K V","Dimension in finite dimension"),
+            ("S + T","S ⊔ T","The span of two subspaces"),
+            ("S ∩ T","S ⊓ T","Common vectors"),
+            ("V/S","V ⧸ S","Cosets modulo a subspace"),
+            ("Ax","A *ᵥ x","Matrix acting on a column"),
+            ("Aᴴ","Aᴴ","Conjugate transpose"),
+            ("tr A","Matrix.trace A","Sum along the main diagonal"),
+            ("χ(t)","A.charpoly","Determinant of tI−A"),
+        ):
+            self.put(L,self.y,math,"Body",11.7,TEAL)
+            self.put(L+95,self.y,lean,"Mono",10)
+            self.put(L+252,self.y,description,"Sans",11)
+            self.y-=20
+        self.y-=8
+        self.need(204)
         self.topic("A complete first file")
         self.para("A section limits the scope of its variables. A field supplies multiplication, inverses of nonzero elements and cancellation. The following file illustrates all three. The complete chapter source uses narrower imports for faster builds.")
         self.code("import Mathlib\n\nsection\nvariable {K : Type} [Field K]\nexample (a x y : K) (ha : a ≠ 0) (h : a*x = a*y) : x = y := by\n  exact mul_left_cancel₀ ha h\nend")
@@ -425,11 +464,11 @@ class Linear(Edition):
                 self.need(cost)
                 if i==1:
                     assert self.p==self.found[f"ans{n}"], f"Orphan solution heading {n}"
-                self.mark(f"answer-{n}.{i}")
+                self.mark(f"sol-{n}.{i}")
                 self.put(L,self.y,f"SOLUTION   {n}.{i}","SansB",10,RUST)
-                key=f"Exercise {n}.{i}"
-                self.put(R,self.y,f"Back to {key}   ·   {self.found[key]}  →","SansB",9.5,TEAL,True)
-                self.c.linkRect("",key,(R-150,self.y-4,R,self.y+11),thickness=0)
+                prompt = f"Exercise {n}.{i}"
+                self.put(R,self.y,f"←  {prompt}    /    {self.ref.get(prompt,'')}","SansB",9.5,TEAL,True)
+                self.c.linkRect("",prompt,(R-140,self.y-4,R,self.y+11),thickness=0)
                 self.y-=16
                 for text,face,size,color in [("Hint. "+hint,"Sans",10.6,TEAL),(reply,"Body",11,INK)]:
                     for line in lines(text,size,face):
@@ -444,12 +483,13 @@ class Linear(Edition):
         self.page("Formal listings")
         self.mark("formal","Appendix D · Extended Lean proofs")
         self.title_line("Extended Lean proofs")
-        self.para("Follow a numbered heading back to its statement. The signatures use the local hypotheses in the corresponding chapter source. Appendix C explains the symbols and inferred arguments.")
+        self.para("Follow the numbered heading back to the exact statement. The listed signatures use the local hypotheses in the corresponding chapter source. Appendix C explains the symbols and inferred arguments.")
         for n,name,s in self.listings:
             self.n=n
             self.need(min(560,54+11.5*sum(max(1,(len(line)+89)//90) for line in s.splitlines())))
             self.mark("lean-"+name)
             self.put(L,self.y,"  ".join(self.items[name])+"    /    "+name,"SansB",10.4,TEAL)
+            self.put(R,self.y,"←  Statement","SansB",9.5,TEAL,True)
             self.c.linkRect(""," ".join(self.items[name]),(L,self.y-3,R,self.y+13),thickness=0)
             self.y-=17
             self.code(s)
@@ -535,7 +575,9 @@ class Linear(Edition):
             "ch0":["Characteristic of a field","Finite field","Induction","Polynomial ring"],
             "appA":["Compactness","Continuity","Heine–Borel","Norm","Rayleigh quotient, variation"],
             "appB":["Expectation","Independence of events","Rademacher variable","Variance"],
-            "appC":["Lean 4","Mathlib","Tactics","ring","linarith","simp","rw","exact"],
+            "appC":["Lean 4","Mathlib","Tactics","ring","linarith","simp","rw","exact",
+                    "field_simp","noncomm_ring","linear_combination","omega","positivity","ext",
+                    "funext","norm_num","fin_cases","congrArg","obtain","refine","nlinarith"],
             "verify":["Axiom dependencies","Verso","Verification"],
             "refs":["Ky Fan norms, further reading"],
         }.items():
@@ -562,7 +604,8 @@ class Linear(Edition):
             x=L+col*243
             self.put(x,self.y,str(n),"SansB",8.6 if proofs else 9.3,RUST)
             self.put(x+228,self.y,str(p),"SansB",9.3,TEAL,True)
-            self.c.linkRect("",f"p{p}",(x,self.y-4,x+228,self.y+10),thickness=0)
+            key = "decl-"+name if proofs else f"p{p}"
+            self.c.linkRect("",key,(x,self.y-4,x+228,self.y+10),thickness=0)
             for s in rows:
                 self.put(x+(31 if proofs else 24),self.y,s,face,sz)
                 self.y-=13.8 if proofs else 14.5
@@ -579,6 +622,10 @@ class Linear(Edition):
 
 
 ALIASES = {"Adjugate":23, "Annihilator":20, "Basis":14, "Barycentric coordinates":3,
+           "Consistency":4, "Free parameters":5, "Affine fiber":17, "Pivot column":5,
+           "Normal equations":35, "Stationary distribution":72, "Stable rank":116,
+           "Forward error":62, "Backward error":62, "Lyapunov function":92,
+           "Penrose equations":40, "Variance of trace probes":111, "Loewner order":52,
            "Cauchy–Schwarz":31, "Cayley–Hamilton theorem":28, "Column space":18,
            "Complex numbers":1, "Conjugate transpose":36, "Determinant":21,
            "Direct sum":15, "Eigenvalue":25, "Eigenspace":25, "Elimination":4,
@@ -597,8 +644,6 @@ ALIASES = {"Adjugate":23, "Annihilator":20, "Basis":14, "Barycentric coordinates
            "Bernstein inequality, context":103, "Johnson–Lindenstrauss, context":104,
            "Hutch++":111, "LoRA":116, "Effective rank":116, "Softmax":117, "FlashAttention":117,
            "Interval arithmetic":120, "Moore–Penrose inverse":40, "Bessel’s inequality":32,
-           "Stable rank":116, "Fiber cardinality":17, "Disjoint spectra":92,
-           "Steinitz exchange":13, "Displacement rank":93, "Rank loss":18,
            "Sylvester’s rank inequality":18, "Cramer’s rule":23, "Cauchy–Binet, two rows":23}
 
 REFERENCES = [
@@ -659,6 +704,7 @@ def publish(path):
     volume = Linear(str(PDF),src,ref)
     assert volume.render()==ref
     for _,_,name,page in volume.index:
+        assert ref["decl-"+name] == page, name
         if "lean-"+name in ref:
             assert ref["lean-"+name] == page, name
     for i in volume.titles:
@@ -672,11 +718,10 @@ def publish(path):
                   verification=ref["verify"], exercises=volume.questions, workshops=len(volume.workshops),
                   labs=len(volume.labs),
                   solutions=[ref[f"ans{n}"] for n in volume.titles],
-                  scopes=[ref[f"scope{n}"] for n in volume.titles],
-                  statements={f"{kind} {number}":ref[f"{kind} {number}"]
-                              for kind,number in volume.items.values()},
-                  answers={number:ref[f"answer-{number}"]
-                           for kind,number in volume.items.values() if kind=="Exercise"},
+                  problems={key.split()[1]: {"question": page, "solution": ref["sol-"+key.split()[1]]}
+                            for key,page in ref.items() if key.startswith("Exercise ")},
+                  statements={key: page for key,page in ref.items()
+                              if key.startswith(("Example ","Lemma ","Theorem ","Exercise "))},
                   declarations={name:p for _,_,name,p in volume.index})
     (DIR/"edition.json").write_text(json.dumps(record,indent=2)+"\n",encoding="utf-8")
     print(volume.p,len(volume.index),volume.questions,len(volume.workshops))

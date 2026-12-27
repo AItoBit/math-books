@@ -29,8 +29,8 @@ def stage(out, report):
             '<h1>Proof index</h1>',
             f'<p>Lean checked {len(results):,} named declarations for {counts["Theorem"]} theorems, '
             f'{counts["Lemma"]} lemmas, {counts["Example"]} examples and {counts["Exercise"]} exercises. '
-            'Each entry links to the Lean source, the statement in English and the formal proof. '
-            'Exercises also link to their hints and worked solutions. The dependencies '
+            'Each entry links to the exact '
+            'statement in the Lean source and the page where the listing begins. The dependencies '
             'come from <code>#print axioms</code>. Scope notes in the book identify special cases '
             'and hypotheses. Lean checks the formal statements. The interpretation of a model '
             'and its relation to the prose require separate review.</p>',
@@ -38,6 +38,8 @@ def stage(out, report):
             '<a href="../../books/LinearAlgebra.pdf#page='+str(EDITION["verification"])+'">'
             'How to reproduce the checks</a></p>']
     page.extend([
+        '<p><a href="workshop.html">Further problems on rank and linear maps</a> · '
+        '17 supplementary declarations, listed separately.</p>',
         '<h2>Reproduce the check</h2>',
         f'<p>{escape(report["toolchain"])} · Mathlib <code>{report["revisions"]["mathlib"]}</code>. '
         'Verso renders the source. Lean checks the declarations in that source.</p>',
@@ -54,26 +56,24 @@ def stage(out, report):
                 'Parts 5–12 introduce selected results. The audit covers the exact formal statements '
                 'listed below. A mention of a broader result does not certify it.</p>')
     source = "https://github.com/AItoBit/math-books/blob/main/MathBooks/LinearAlgebra.lean"
-    pdf = "../../books/LinearAlgebra.pdf#page="
     figures = EDITION["figures"]
     for n, title in titles.items():
-        scope = EDITION["scopes"][n - 1]
         page.append(f'<h2 id="chapter-{n}"><a href="../../read/linear-algebra/{n}/">'
-                    f'{n}. {escape(title)}</a></h2>'
-                    f'<p><a href="{pdf}{scope}">Chapter scope · p. {scope}</a></p><dl>')
+                    f'{n}. {escape(title)}</a></h2><dl>')
         for name, row in results.items():
             if row["chapter"] == n:
-                label = f'{row["role"]} {row["item"]}'
-                statement = EDITION["statements"][label]
-                solution = ""
-                if row["role"] == "Exercise":
-                    answer = EDITION["answers"][row["item"]]
-                    solution = f'<a href="{pdf}{answer}">Hint and solution · p. {answer}</a> · '
-                page.append(f'<dt><a href="{source}#L{row["line"]}"><code>{escape(name)}</code></a></dt>'
-                            f'<dd><a href="{pdf}{statement}">{label} · p. {statement}</a> · '
-                            f'{row["group"]} · {solution}<a href="{pdf}{row["page"]}">'
-                            f'{"Supporting proof" if row["auxiliary"] else "Lean proof"} · '
-                            f'p. {row["page"]}</a> · {", ".join(row["axioms"]) or "No axioms"}</dd>')
+                role, item = row["role"], row["item"]
+                anchor = f"{role.lower()}-{item}"
+                where = EDITION["statements"][f"{role} {item}"]
+                answer = ""
+                if role == "Exercise":
+                    solution = EDITION["problems"][item]["solution"]
+                    answer = f'<a href="../../books/LinearAlgebra.pdf#page={solution}">Solution p. {solution}</a> · '
+                page.append(f'<dt id="decl-{name}"><a href="{source}#L{row["line"]}"><code>{escape(name)}</code></a></dt>'
+                            f'<dd><a href="../../read/linear-algebra/{n}/#{anchor}">{role} {item}</a> · {row["group"]} · '
+                            f'<a href="../../books/LinearAlgebra.pdf#page={where}">Statement p. {where}</a> · {answer}'
+                            f'{"Supporting proof · " if row["auxiliary"] else ""}<a href="../../books/LinearAlgebra.pdf#page={row["page"]}">'
+                            f'Lean p. {row["page"]}</a> · {", ".join(row["axioms"]) or "No axioms"}</dd>')
         page.append('</dl>')
     (dest / "index.html").write_text("\n".join(page + ["</main></html>"]), encoding="utf-8")
     verso = out / "MathBooks" / MODULE / "index.html"
@@ -96,6 +96,10 @@ def stage(out, report):
         tools = (f'<nav class="study-nav" aria-label="Chapter {n}">'
                  f'<a href="verification/LinearAlgebra/#chapter-{n}">Proof index</a>'
                  f'<a href="read/linear-algebra/{n}/">Practice with hints</a></nav>')
+        parts = {"13": 1, "17": 2, "18": 7, "84": 10, "92": 11, "93": 12, "116": 13}
+        if n in parts:
+            tools += (f'<p><a href="verification/LinearAlgebra/workshop.html#part-{parts[n]}">'
+                      'Further problems on rank and linear maps · English solutions and Lean proofs</a></p>')
         if n in figures:
             file = f"linear-{n}.svg"
             shutil.copyfile(DIR / f"figure-{n}.svg", out / "books" / file)
@@ -141,6 +145,7 @@ def reader_sections(folder, intro, parts):
     # These workshops use earlier results. Carry their original proofs into
     # the file so that students need only the pinned Mathlib environment.
     earlier = {
+        17: ["dimensionOfPair", "coordinateDimension"],
         30: ["eigMembership", "opEigenvalueExists"],
         35: ["expandNormSum", "projectionRange"],
         39: ["orthogonalCoordinates", "realSpectralBasis"],
@@ -186,3 +191,32 @@ def reader_sections(folder, intro, parts):
     if sum(p.count('class="lean"') for p in enriched) != len(EDITION["declarations"]):
         raise ValueError("Check the number of online proofs")
     return intro, enriched
+
+def reading_links(prose, chapter):
+    """Keep the paperback, checked declaration and reader on the same numbered item."""
+    from check_linear import EDITION
+    seen = set()
+
+    def annotate(match):
+        role, number = match.groups()
+        key = f"{role} {number}"
+        if key in seen or key not in EDITION["statements"]:
+            raise ValueError(f"Unknown or repeated statement {key}")
+        seen.add(key)
+        page = EDITION["statements"][key]
+        link = f'<a href="../../../books/LinearAlgebra.pdf#page={page}">p. {page}</a>'
+        if role == "Exercise":
+            answer = EDITION["problems"][number]["solution"]
+            link += f' · <a href="../../../books/LinearAlgebra.pdf#page={answer}">Solution p. {answer}</a>'
+        slug = f"{role.lower()}-{number}"
+        head = match[0].replace("<p ", f'<p id="{slug}" ', 1)
+        return head + f'<span class="print-links">{link}</span>'
+
+    prose = re.sub(r'<p class="[a-z]+"><strong>(Theorem|Lemma|Example|Exercise) (\d+\.\d+)\.</strong>',
+                   annotate, prose)
+    expected = {key for key in EDITION["statements"] if key.split()[1].startswith(f"{chapter}.")}
+    if seen != expected:
+        raise ValueError(f"Missing reader anchors in chapter {chapter}: {expected ^ seen}")
+    return re.sub(r'<summary>Lean 4 · (\w+)</summary>',
+                  r'<summary>Lean 4 · \1</summary><a class="proof-record" '
+                  r'href="../../../verification/LinearAlgebra/#decl-\1">View proof record</a>', prose)

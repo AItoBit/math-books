@@ -1,42 +1,35 @@
 # Linear Algebra · Reading and checking a proof
 
-[Book](../Linear_Algebra.pdf) · [Chapter reader](https://aitobit.github.io/math-books/read/linear-algebra/) · [Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/) · [Proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) · [Manuscript](../../../MathBooks/LinearAlgebra.lean)
+[Book](../Linear_Algebra.pdf) · [Chapter reader](https://aitobit.github.io/math-books/read/linear-algebra/) · [Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/) · [Proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/)
 
-Start with Chapters 1–40 for a first course. Each of Chapters 41–120 introduces a more specialized subject. Read the prerequisites first. The **Scope** link on each chapter page leads to a single note explaining the hypotheses and limits of the results. **Hint and solution** opens the matching worked answer. Its return link goes straight back to the question. In Appendix D, select a heading to return to the statement.
+Chapters 1–40 form a first course. Each of Chapters 41–120 introduces a more specialized subject. Read the prerequisites first, try an exercise, then follow the link to its hint and solution. The return link leads back to the question. The scope notes identify the assumptions and limits of each chapter.
 
-## A route through seven proofs
+## How many solutions can five equations have?
 
-The following checkpoints connect the English argument to its Lean statement. Page numbers refer to the 644-page edition.
+A real system of five equations in eight unknowns can be inconsistent. If it has a solution, its kernel has dimension at least three, and translating the kernel by that solution gives all the others. Over the binary field, a consistent system of rank four has exactly sixteen solutions. Count the four free binary coordinates. Then ask how many of the thirty-two possible right-hand sides can actually occur.
 
-| Question | English text | Lean declaration and printed page |
-| --- | --- | --- |
-| Can three vectors be dependent when every pair is independent? | Example 13.1 on p. 59 gives a relation. Exercise 13.2 on p. 60 tests independence by a coordinate. | `f13Three`, p. 590, proves dependence for the whole triple. `independentAxisPair`, p. 430, treats a pair over any field. |
-| How many solutions can five equations in eight unknowns have? | Lemma 17.1 and Theorem 17.2 on p. 84 give a parametrization and a finite-field count. Exercises 17.5–17.6 on p. 85 distinguish inconsistent systems and consistent real systems. | `fiberParameters`, `fiberCount`, `binaryTargetCounts`, `binaryFiberCount`, p. 593. See also `impossibleFiber`, p. 440, and `fiveByEightInfinite`, p. 441. |
-| When does a composition preserve rank? | Lemma 18.2 on p. 88 measures the lost dimension. Exercises 18.5–18.6 on p. 89 give the exact criterion and a full-column-rank test. | `rankLostInProduct`, p. 594. `rankKeptInProduct` and `rankAfterFullColumn`, p. 442. |
-| How do two boundary maps determine homology dimension? | Theorem 84.2 on p. 325 identifies the incoming image with its copy inside the cycle space. | `homologyDimensionOfPair`, p. 612, uses the hypothesis that the composite vanishes. |
-| Why does a Sylvester equation have a unique solution for disjoint complex spectra? | Theorem 92.3 on p. 344 uses generalized eigenspaces and finite-dimensional injectivity. | `sylvesterDisjoint`, p. 615. The Lyapunov integral is discussed separately in prose. |
-| Why does the Toeplitz displacement have rank at most two? | Theorem 93.2 on p. 347 computes the shifted entries, then factors the boundary through two coordinates. | `toeplitzBoundaryRank`, p. 615, and `toeplitzDisplacementRank`, p. 616. The latter constructs the shift itself. |
-| How does stable rank differ from a threshold count? | Theorem 116.2 and Example 116.2 on p. 397 use the positive singular values, including repetitions. | `stableRankBounds`, p. 621, accepts a finite list of positive singular values and an index attaining their maximum. `stableRankDiagonal`, p. 397, checks the arithmetic. |
+The [extra workshop](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.html) develops this comparison and six related questions. It includes three diagrams, English arguments and [downloadable Lean code](../../workshops/LinearMaps.lean). Each link below opens the relevant argument. Page numbers locate the start of the corresponding chapter in the 656-page book.
 
-## What the checks cover
+| Chapter | Page | Question |
+| --- | ---: | --- |
+| [13](https://aitobit.github.io/math-books/read/linear-algebra/13/) | 61 | [Does changing the first coordinate affect independence?](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.html#part-1) |
+| [17](https://aitobit.github.io/math-books/read/linear-algebra/17/) | 84 | [How do we count solutions over a finite field?](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.html#part-2) |
+| [18](https://aitobit.github.io/math-books/read/linear-algebra/18/) | 88 | [Which directions disappear under composition?](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.html#part-7) |
+| [84](https://aitobit.github.io/math-books/read/linear-algebra/84/) | 330 | [How do two consecutive maps determine homology dimension?](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.html#part-10) |
+| [92](https://aitobit.github.io/math-books/read/linear-algebra/92/) | 348 | [Why does separation of eigenvalues give a unique solution?](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.html#part-11) |
+| [93](https://aitobit.github.io/math-books/read/linear-algebra/93/) | 351 | [Why is the Toeplitz displacement rank at most two?](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.html#part-12) |
+| [116](https://aitobit.github.io/math-books/read/linear-algebra/116/) | 402 | [How can a matrix have three different measures of rank?](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.html#part-13) |
 
-The [page map](edition.json) records chapter starts, scope notes, statements, solutions and displayed Lean proofs. The [verification report](verification.json) identifies the source line, statement number, printed listing, axiom dependencies and file checksums. The 1,162 numbered items have 1,171 named declarations, including nine supporting proofs. A declaration certifies its precise type. Assess the surrounding explanation and any broader interpretation separately.
+## What has been checked?
 
-Run these commands at the repository root with its pinned Lean toolchain. The last command requires PyMuPDF and checks the rendered pages in addition to the Lean audit.
+The [page map](edition.json) records the chapter starts, problems, solutions, statements and displayed proofs. The [verification report](verification.json) identifies the source line, statement number, printed listing, axiom dependencies and file checksums. The 1,186 numbered items have 1,192 named declarations, including six supporting proofs. The workshop has its own [record of 17 declarations](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.json). Two supporting lemmas also occur in the main course.
 
-```sh
-lake exe cache get
+## Reproduce the checks
+
+Run these commands from the repository root with the pinned Lean and Mathlib versions. The PDF inspection requires PyMuPDF.
+
+~~~sh
 lake build MathBooks.LinearAlgebra
-python3 tools/check_linear.py
 python3 tools/check_linear.py --pdf
-```
-
-To revise the manuscript, use the four TrueType fonts named in `tools/print_year4.py` and ReportLab. After editing, regenerate the book and its indexes in this order.
-
-```sh
-python3 tools/print_linear.py /path/to/fonts
-python3 tools/catalog.py
-lake build MathBooks.LinearAlgebra
-python3 tools/check_linear.py --pdf --update
-python3 tools/build.py
-```
+lake env lean "Year 1/workshops/LinearMaps.lean"
+~~~

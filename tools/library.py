@@ -135,7 +135,16 @@ def contents(b, current=0):
     for i, name in enumerate(b["chapters"], 1):
         active = ' aria-current="page"' if i == current else ""
         pg = b["pages"][i-1]
-        rows.append(f'<li><a href="{prefix}{i}/" data-page="{pg}"{active}><span>{i:02}</span>{escape(name)}</a></li>')
+        editions = ""
+        if not current:
+            m = b["module"]
+            editions = (
+                f'<nav class="chapter-editions" aria-label="Chapter {i} editions">'
+                f'<a href="../../MathBooks/{m}/?chapter={i}">Verso</a>'
+                f'<a href="{SRC}{m}.lean#L{b["lines"][i-1]}">Lean</a>'
+                f'<a href="../../books/{m}.pdf#page={pg}">PDF · {pg}</a></nav>')
+        rows.append(f'<li><a href="{prefix}{i}/" data-page="{pg}"{active}>'
+                    f'<span>{i:02}</span>{escape(name)}</a>{editions}</li>')
     return '<ol class="chapters">' + "".join(rows) + '</ol>'
 
 
@@ -151,10 +160,10 @@ def resources(b, chapter=0):
             links.append(f'<a href="Chapter.lean" download="LinearAlgebra{chapter}.lean">Download chapter .lean</a>')
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/LinearAlgebra/{anchor}">Proof index</a>')
-    elif m in {"Discrete", "Calculus", "CalculusPractice"}:
+    elif m in {"Discrete", "Statistics", "Calculus", "CalculusPractice"}:
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
-        links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download .lean</a>')
+        links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
     elif b["year"] == 2:
         links.append(f'<a href="{root}MathBooks/Verification/">Verification</a>')
     elif b["year"] == 3:
@@ -184,6 +193,20 @@ def guide(b, intro):
     if intro.strip():
         notes = (f'<details class="preface"><summary>Reading guide</summary>'
                  f'<div class="prose">{relative(intro, "../../")}</div></details>')
+    if m == "LinearAlgebra":
+        from linear_site import ROUTES
+        routes = []
+        for label, background, stops in ROUTES:
+            links = []
+            for n in map(int, stops.split()):
+                href = f"{n}/" if n else "#foundations"
+                caption = escape(b["chapters"][n-1]) if n else "Logic, sets and notation"
+                links.append(f'<li><a href="{href}">{n}. {caption}</a></li>')
+            routes.append(f'<details><summary>{escape(label)}</summary>'
+                          f'<p>Preparation · {escape(background)}</p><ol>{"".join(links)}</ol></details>')
+        notes += ('<section class="study-paths"><h2>Seven study routes</h2>'
+                  '<p>Chapters 1–40 form a first course. Chapters 41–120 introduce individual topics.</p>'
+                  + "".join(routes) + "</section>")
     body = f'''<div class="book-info" data-book="{m}">
 <div class="large">{jacket(b)}</div>
 <div class="book-main">
@@ -229,12 +252,15 @@ def read_chapter(b, i, fragment):
                 f'{"entry" if links == 1 else "entries"}</summary>{match[0]}</details>')
 
     prose = re.sub(r"<ul>.*?</ul>", page_list, prose, flags=re.S)
-    if b["year"] == 1 and m not in {"LinearAlgebra", "Discrete", "Calculus", "CalculusPractice"}:
+    if b["year"] == 1 and m not in {"LinearAlgebra", "Discrete", "Statistics", "Calculus", "CalculusPractice"}:
         prose = (f'<p class="companion">This web companion covers selected arguments. '
                  f'<a href="{target}">Read the full chapter in the PDF{ARROW}</a></p>' + prose)
     if b["year"] == 4 and m in {"TopologySeminar", "ComplexAnalysis", "MeasureIntegration",
                                  "SmoothManifolds", "StochasticProcesses"} and i == 1:
         prose = f'<figure><img src="../../../books/{m}.svg" alt="{escape(b["short"])} diagram"></figure>'+prose
+    if m == "LinearAlgebra":
+        from linear_site import reading_links
+        prose = reading_links(prose, i)
     body = f'''<div class="chapter-layout">
 <aside><a class="book-name" href="../">{escape(b["title"])}</a>
 <details class="toc" open><summary>Contents</summary>

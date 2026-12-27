@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 import year4
 import check_linear
 import first_year
+import statistics_site
 import linear_site
 import catalog
 import library
@@ -194,10 +195,12 @@ if __name__ == "__main__":
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
     modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
-                     | set(check_linear.dependencies()) | set(first_year.dependencies()))
+                     | set(check_linear.dependencies()) | set(first_year.dependencies())
+                     | set(statistics_site.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
     year_one = first_year.audit()
+    workshops = first_year.check_workshops()
     linear_report = check_linear.check()
     year2.check()
     report = third_year.audit()
@@ -212,7 +215,8 @@ if __name__ == "__main__":
     stage_sources()
     stage_courses(OUT, report)
     linear_site.stage(OUT, linear_report)
-    first_year.stage(OUT, year_one)
+    first_year.stage(OUT, year_one, workshops)
+    statistics_site.publish(OUT)
     for module, volume in report["books"].items():
         route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
         BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))

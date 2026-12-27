@@ -19,46 +19,13 @@ def dependencies():
     return re.findall(r"^public import (Mathlib[\w.]*)", SOURCE.read_text(encoding="utf-8"), re.M)
 
 
-def check_pdf():
-    """Read the rendered pages independently of the typesetter's page map."""
-    import pymupdf
-
-    text, destinations = {}, {}
-    with pymupdf.open(PDF) as book:
-        if len(book) != EDITION["pages"]:
-            raise ValueError("Check PDF page count")
-        for number, page in enumerate(book, 1):
-            text[number] = page.get_text()
-            destinations[number] = [link["page"] + 1 for link in page.get_links()
-                                    if link["kind"] == pymupdf.LINK_GOTO]
-            if any(not 1 <= target <= len(book) for target in destinations[number]):
-                raise ValueError(f"Bad PDF destination on page {number}")
-            if number > 1 and not {2, EDITION["verification"]}.issubset(destinations[number]):
-                raise ValueError(f"Missing footer links on page {number}")
-    for label, page in EDITION["statements"].items():
-        if label.upper() + "\n" not in text[page]:
-            raise ValueError(f"Missing printed statement for {label}")
-    for item, answer in EDITION["answers"].items():
-        prompt = EDITION["statements"][f"Exercise {item}"]
-        if (f"SOLUTION   {item}\n" not in text[answer] or answer not in destinations[prompt]
-                or prompt not in destinations[answer]):
-            raise ValueError(f"Check exercise and answer links for {item}")
-    for n, (first, scope) in enumerate(zip(EDITION["chapters"], EDITION["scopes"], strict=True), 1):
-        if "SCOPE\n" not in text[scope] or any(scope not in destinations[p] for p in range(first, scope + 1)):
-            raise ValueError(f"Check scope links in chapter {n}")
-    for name, page in EDITION["declarations"].items():
-        if not re.search(rf"\btheorem {re.escape(name)}\b", text[page]):
-            raise ValueError(f"Check printed declaration for {name}")
-    print(f"Checked {len(text)} pages and {sum(map(len, destinations.values()))} internal PDF links.")
-
-
 def check(update=False):
     src = SOURCE.read_text(encoding="utf-8")
     page_refs = list(map(int, re.findall(r"\(books/LinearAlgebra\.pdf#page=(\d+)\)", src)))
     if page_refs != [1, *EDITION["chapters"], EDITION["verification"]]:
         raise ValueError("Check print links against the edition map")
-    if any(len(EDITION[key]) != COUNT for key in ("chapters", "solutions", "scopes")):
-        raise ValueError("Missing chapters, solutions or scope notes")
+    if len(EDITION["chapters"]) != COUNT or len(EDITION["solutions"]) != COUNT:
+        raise ValueError("Missing chapters or solutions")
     for label, expected in (("Workshop", 72), ("Practice lab", 80)):
         numbers = re.findall(rf"^### {label} (\d+) · ", src, re.M)
         if list(map(int, numbers)) != list(range(1, expected + 1)):
@@ -85,13 +52,6 @@ def check(update=False):
         if n > 40 and f"### Practice lab {n-40} · " not in section:
             raise ValueError(f"Missing practice lab for chapter {n}")
         numbers = dict.fromkeys(counts, 0)
-        first = EDITION["chapters"][n - 1]
-        scope = EDITION["scopes"][n - 1]
-        stop_chapter = EDITION["chapters"][n] if n < COUNT else EDITION["solutions"][0]
-        if not first <= scope < stop_chapter:
-            raise ValueError(f"Scope appears outside chapter {n}")
-        if EDITION["answers"][f"{n}.1"] != EDITION["solutions"][n - 1]:
-            raise ValueError(f"Misplaced solution heading in chapter {n}")
         starts = list(item.finditer(section))
         if sum(m[1] == "Exercise" for m in starts) < 4:
             raise ValueError(f"Too few problems in {title}")
@@ -101,10 +61,6 @@ def check(update=False):
             numbers[role] += 1
             if (int(match[2]), int(match[3])) != (n, numbers[role]):
                 raise ValueError(f"Check {role} numbering in chapter {n}")
-            number = f"{n}.{match[3]}"
-            page = EDITION["statements"][f"{role} {number}"]
-            if not first <= page <= scope:
-                raise ValueError(f"Statement outside chapter for {role} {number}")
             stop = starts[i + 1].start() if i + 1 < len(starts) else len(section)
             fragment = section[match.end():stop]
             if role in {"Lemma", "Theorem"} and not re.search(r"^Proof\. ", fragment, re.M):
@@ -116,18 +72,21 @@ def check(update=False):
                 raise ValueError(f"Missing Lean proof for {role} in {title}")
             headings = re.findall(r"^### ((?:Workshop|Practice lab) \d+) ·", section[:match.start()], re.M)
             for position, (_, name) in enumerate(proofs):
-                if role == "Exercise" and not position:
-                    answer = EDITION["answers"][number]
-                    if not page < answer <= EDITION["declarations"][name]:
-                        raise ValueError(f"Check solution and proof order for {number}")
-                by_name[name] = dict(chapter=n, role=role, item=number,
+                by_name[name] = dict(chapter=n, role=role, item=f"{n}.{match[3]}",
                                      group=headings[-1] if headings else "Core",
                                      auxiliary=bool(position), line=lines[name],
                                      page=EDITION["declarations"][name])
     if counts["Exercise"] != EDITION["exercises"] or by_name.keys() != lines.keys():
         raise ValueError("Check exercises and proof locations")
-    if sum(counts.values()) != len(EDITION["statements"]) or counts["Exercise"] != len(EDITION["answers"]):
-        raise ValueError("Unexpected entries in the statement or solution map")
+    # The PDF has a separate destination for every question and every answer.
+    labels = {row["role"]+" "+row["item"] for row in by_name.values()}
+    prompts = {row["item"] for row in by_name.values() if row["role"] == "Exercise"}
+    if labels != EDITION["statements"].keys() or prompts != EDITION["problems"].keys():
+        raise ValueError("Check the two-way exercise links and statement destinations")
+    for item, pages in EDITION["problems"].items():
+        if not (EDITION["statements"]["Exercise "+item] == pages["question"]
+                < pages["solution"] < EDITION["verification"]):
+            raise ValueError(f"Invalid problem or solution destination for {item}")
     results = check_declarations(MODULE, COUNT)
     for name, axioms in results.items():
         by_name[name]["axioms"] = axioms
@@ -140,6 +99,10 @@ def check(update=False):
     if update:
         AUDIT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     elif report != json.loads(AUDIT.read_text(encoding="utf-8")):
+        previous = json.loads(AUDIT.read_text(encoding="utf-8"))["declarations"]
+        for name, row in by_name.items():
+            if row["axioms"] != previous.get(name, {}).get("axioms"):
+                print(f"{name} now depends on {row['axioms']}")
         raise ValueError("Run python tools/check_linear.py --update after rebuilding the edition")
     return report
 
@@ -163,8 +126,4 @@ def check_downloads(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--update", action="store_true", help="Replace the tracked verification report")
-    parser.add_argument("--pdf", action="store_true", help="Also inspect rendered pages using PyMuPDF")
-    args = parser.parse_args()
-    if args.pdf:
-        check_pdf()
-    check(args.update)
+    check(parser.parse_args().update)

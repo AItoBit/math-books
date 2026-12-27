@@ -28,8 +28,11 @@ def stage_courses(out, data):
     with ZipFile(package) as archive:
         (study / "index.html").write_bytes(archive.read("Year3/Year3_Study.html"))
         recorded = json.loads(archive.read("Year3/axioms.json"))
-        if {"MathBooks." + n: a for n, a in recorded.items()} != data["axioms"]:
-            raise ValueError("The study reader has stale axiom reports")
+        expected = {"MathBooks." + n: a for n, a in recorded.items()}
+        if expected != data["axioms"]:
+            different = {k: data["axioms"].get(k) for k in sorted(expected.keys() | data["axioms"].keys())
+                         if expected.get(k) != data["axioms"].get(k)}
+            raise ValueError(f"The study reader has stale axiom reports. Lean returned {different}")
         for m in books:
             file = "MathBooks/" + m + ".lean"
             raw = archive.read("Year3/" + file)

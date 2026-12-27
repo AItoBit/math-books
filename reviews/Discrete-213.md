@@ -17,6 +17,8 @@ The extracted text contains **188 distinct exercise identifiers**, each matched 
 3. **Name what Lean proves.** On p. 17 a proof of evenness and a computation of the specific multiplier answer different questions. On pp. 108–110 the recurrence measures a budget. A full cost bound for a working merge sort requires a link to its implementation. On pp. 145–147 the derivation is about count triples. Include a separate geometric argument before asserting coverage of all plane embeddings.
 4. **Give each page its own scope.** The same chapter-wide sentence appears on many pages even when the objects differ. For example, p. 159 needs the assumptions on ranks and parent edges, while p. 165 needs the full-branching code-tree hypothesis. Keep the short local warning and place chapter-wide conventions at the opening.
 
+5. **Repair the return links.** The [exercise navigation table](discrete/edition-2-audit.md) lists 32 links to answers and eight links back to questions that reach a different page from the numbered item. Exercise 1.1.2 on p. 6 is an immediate test. Its solution begins on p. 7. Use the complete exercise identifier in each destination.
+
 ## A fuller undergraduate course
 
 **First priority for depth.** Develop one running graph example across traversal, connected components, breadth-first search, shortest paths and spanning trees. On pp. 139–145 a path or a potential can certify an answer. Add an algorithm that produces the answer and prove its invariant, termination and cost. Extend the triangle example on p. 161 to a cut lemma and a general exchange proof for a minimum spanning tree.

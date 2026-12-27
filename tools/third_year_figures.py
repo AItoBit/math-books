@@ -1,6 +1,7 @@
 """The same vector figures are used by the printed and web editions."""
 from math import cos, sin, pi, exp
 from html import escape
+from fourier_figures import PANELS, panel
 
 INK, SEA, RUST, GRID = "#153744", "#08736e", "#ae4229", "#c5d8d7"
 FIGURES = {
@@ -50,6 +51,9 @@ def plates(module):
     result = {FIGURES[module][0]: (module, *FIGURES[module][1:])}
     if module in EXTRA:
         result[EXTRA[module][0]] = (module + 'Panel', *EXTRA[module][1:])
+    if module == "Fourier":
+        for chapter, desc in PANELS.items():
+            result[chapter] = (f"FourierCh{chapter}", *desc)
     for (m, chapter), desc in PLATES.items():
         if m == module:
             result[chapter] = (m + str(chapter), *desc)
@@ -70,7 +74,9 @@ def drawing(module):
     def arc(x, y, radius):
         line([(x + radius*cos(j*pi/64), y + radius*sin(j*pi/64)) for j in range(129)], SEA)
 
-    if module == "Numerical2":
+    if module.startswith("FourierCh"):
+        panel(int(module[9:]), line, dot, label, (INK, SEA, RUST, GRID))
+    elif module == "Numerical2":
         def xy(x,y):
             return 50+125*x,125-27*y
         line([xy(0,4.3),xy(0,0),xy(2.2,0)],GRID)
@@ -447,7 +453,9 @@ def drawing(module):
 def svg(module):
     import re
     match = re.fullmatch(r"([A-Za-z]+)([0-9]+)",module)
-    if match:
+    if module.startswith("FourierCh"):
+        title, desc = PANELS[int(module[9:])]
+    elif match:
         title, desc = PLATES[match[1],int(match[2])]
     else:
         _, title, desc = (EXTRA if module.endswith("Panel") else FIGURES)[module.removesuffix("Panel")]

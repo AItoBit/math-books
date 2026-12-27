@@ -659,18 +659,18 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 
 | Chapter | Reader | Verso | Proofs |
 | --- | --- | --- | --- |
-| 1. From events to a diagnostic test | [Read chapter](https://aitobit.github.io/math-books/read/inference/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=1) | [Lean source](MathBooks/Inference.lean#L33) |
-| 2. Expectation and squared loss | [Read chapter](https://aitobit.github.io/math-books/read/inference/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=2) | [Lean source](MathBooks/Inference.lean#L149) |
-| 3. Bernoulli and binomial families | [Read chapter](https://aitobit.github.io/math-books/read/inference/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=3) | [Lean source](MathBooks/Inference.lean#L261) |
-| 4. Joint laws and independence | [Read chapter](https://aitobit.github.io/math-books/read/inference/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=4) | [Lean source](MathBooks/Inference.lean#L395) |
-| 5. Sampling in pairs | [Read chapter](https://aitobit.github.io/math-books/read/inference/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=5) | [Lean source](MathBooks/Inference.lean#L524) |
-| 6. How much data must we retain? | [Read chapter](https://aitobit.github.io/math-books/read/inference/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=6) | [Lean source](MathBooks/Inference.lean#L646) |
-| 7. Point estimates and squared loss | [Read chapter](https://aitobit.github.io/math-books/read/inference/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=7) | [Lean source](MathBooks/Inference.lean#L753) |
-| 8. Testing with a size constraint | [Read chapter](https://aitobit.github.io/math-books/read/inference/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=8) | [Lean source](MathBooks/Inference.lean#L872) |
-| 9. Confidence from a single trial | [Read chapter](https://aitobit.github.io/math-books/read/inference/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=9) | [Lean source](MathBooks/Inference.lean#L998) |
-| 10. From mean square error to consistency | [Read chapter](https://aitobit.github.io/math-books/read/inference/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=10) | [Lean source](MathBooks/Inference.lean#L1079) |
-| 11. Variation within and between groups | [Read chapter](https://aitobit.github.io/math-books/read/inference/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=11) | [Lean source](MathBooks/Inference.lean#L1190) |
-| 12. Fitting a line at three design points | [Read chapter](https://aitobit.github.io/math-books/read/inference/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=12) | [Lean source](MathBooks/Inference.lean#L1305) |
+| 1. From events to a diagnostic test | [Read chapter](https://aitobit.github.io/math-books/read/inference/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=1) | [Lean source](MathBooks/Inference.lean#L52) |
+| 2. Expectation and squared loss | [Read chapter](https://aitobit.github.io/math-books/read/inference/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=2) | [Lean source](MathBooks/Inference.lean#L205) |
+| 3. Bernoulli and binomial families | [Read chapter](https://aitobit.github.io/math-books/read/inference/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=3) | [Lean source](MathBooks/Inference.lean#L361) |
+| 4. Joint laws and independence | [Read chapter](https://aitobit.github.io/math-books/read/inference/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=4) | [Lean source](MathBooks/Inference.lean#L568) |
+| 5. Sampling in pairs | [Read chapter](https://aitobit.github.io/math-books/read/inference/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=5) | [Lean source](MathBooks/Inference.lean#L722) |
+| 6. How much data must we retain? | [Read chapter](https://aitobit.github.io/math-books/read/inference/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=6) | [Lean source](MathBooks/Inference.lean#L892) |
+| 7. Point estimates and squared loss | [Read chapter](https://aitobit.github.io/math-books/read/inference/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=7) | [Lean source](MathBooks/Inference.lean#L1078) |
+| 8. Testing with a size constraint | [Read chapter](https://aitobit.github.io/math-books/read/inference/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=8) | [Lean source](MathBooks/Inference.lean#L1291) |
+| 9. Confidence from a single trial | [Read chapter](https://aitobit.github.io/math-books/read/inference/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=9) | [Lean source](MathBooks/Inference.lean#L1469) |
+| 10. From mean square error to consistency | [Read chapter](https://aitobit.github.io/math-books/read/inference/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=10) | [Lean source](MathBooks/Inference.lean#L1585) |
+| 11. Variation within and between groups | [Read chapter](https://aitobit.github.io/math-books/read/inference/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=11) | [Lean source](MathBooks/Inference.lean#L1877) |
+| 12. Fitting a line at three design points | [Read chapter](https://aitobit.github.io/math-books/read/inference/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=12) | [Lean source](MathBooks/Inference.lean#L2031) |
 
 ## Algebraic Topology
 

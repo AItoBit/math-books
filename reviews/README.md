@@ -1,5 +1,7 @@
 # First-year mathematics reviews
 
+[Second edition of Discrete Mathematics](discrete/edition-2-audit.md) covers 213 pages at fd23d63. It includes a list of 40 incorrect question or solution destinations, worked revisions and a [page register](discrete/edition-2-pages.json).
+
 The page references in these two reports identify the [edition reviewed](https://github.com/AItoBit/math-books/tree/3423ef3c82db3797e6fd0526381cb4e44d1a6f6c). Each row describes an addition, a cut or relocation, and a revision or check. The reports preserve the original pagination. Use the section headings to find the corresponding passages after reflow.
 
 | Review | Pages reviewed | Revised text | Formal evidence |

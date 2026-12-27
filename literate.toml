@@ -115,7 +115,7 @@ title = "Analysis on Manifolds"
 title = "Abstract Algebra"
 
 [modules."MathBooks.FiniteProbability"]
-title = "Probability"
+title = "Finite Probability"
 
 [modules."MathBooks.ComplexPlane"]
 title = "Complex Analysis"

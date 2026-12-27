@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The ordered pair of basis vectors bounds unit area. Exchanging the axes keeps the square and reverses the order of its two sides.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<rect x="48" y="49" width="110" height="110" fill="#DCECE9"/>
+<path d="M48.00 49.00L158.00 49.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M158.00 159.00L158.00 49.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M48.00 159.00L158.00 159.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M158.00 159.00L150.90 155.31" stroke="#006D68" stroke-width="1.8"/>
+<path d="M158.00 159.00L150.90 162.69" stroke="#006D68" stroke-width="1.8"/>
+<path d="M48.00 159.00L48.00 49.00" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M48.00 49.00L44.31 56.10" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M48.00 49.00L51.69 56.10" stroke="#B6432C" stroke-width="1.8"/>
+<text x="102" y="181" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">first</text>
+<text x="48" y="36" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">second</text>
+<text x="103" y="112" font-family="sans-serif" font-size="20" fill="#162F43" font-weight="600" text-anchor="middle">+1</text>
+<rect x="310" y="49" width="110" height="110" fill="#DCECE9"/>
+<path d="M310.00 49.00L420.00 49.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M420.00 159.00L420.00 49.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M310.00 159.00L420.00 159.00" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M420.00 159.00L412.90 155.31" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M420.00 159.00L412.90 162.69" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M310.00 159.00L310.00 49.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M310.00 49.00L306.31 56.10" stroke="#006D68" stroke-width="1.8"/>
+<path d="M310.00 49.00L313.69 56.10" stroke="#006D68" stroke-width="1.8"/>
+<text x="364" y="181" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">second</text>
+<text x="310" y="36" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">first</text>
+<text x="365" y="112" font-family="sans-serif" font-size="20" fill="#162F43" font-weight="600" text-anchor="middle">−1</text>
+<text x="236" y="87" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">swap</text>
+<path d="M200.00 106.00L271.00 106.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M271.00 106.00L263.90 102.31" stroke="#162F43" stroke-width="1.8"/>
+<path d="M271.00 106.00L263.90 109.69" stroke="#162F43" stroke-width="1.8"/>
+</svg>

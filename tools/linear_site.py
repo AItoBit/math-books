@@ -164,6 +164,8 @@ def reader_sections(folder, intro, parts):
                 if not found:
                     raise ValueError(f"Missing prerequisite {name}")
                 text += with_context(name, found[0]) + "\n\n"
+        # Standalone downloads need their own root heading for doc.verso.
+        text += f"/-!\n# Linear Algebra · Chapter {n}\n-/\n\n"
         text += block.replace("](books/", "](https://aitobit.github.io/math-books/books/")
         target.write_text(text + f"\n\nend {chapter}\nend\n", encoding="utf-8")
         seen = []

@@ -16,7 +16,11 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 [Calculus II](https://aitobit.github.io/math-books/read/calculus/) pairs [194 formal results](https://aitobit.github.io/math-books/verification/Calculus/) with English arguments. The [practice booklet](https://aitobit.github.io/math-books/read/calculus-practice/) links all 73 exercises to their solutions.
 
-[Editorial reviews](reviews/README.md) cover all 428 pages of the two preceding editions of Discrete Mathematics and Calculus II. The other Year 1 companions cover selected arguments.
+[Editorial reviews](reviews/README.md) cover all 428 pages of the two preceding editions of Discrete Mathematics and Calculus II.
+
+[Physics in Lean 4](https://aitobit.github.io/math-books/read/physics/) has 48 chapters, 96 exercises and eight workshops. Its [proof index](https://aitobit.github.io/math-books/verification/Physics/) links all 248 statements to the source, print listings and axiom reports. The [second-semester Linear Algebra course](https://aitobit.github.io/math-books/read/operators/) also includes all 369 numbered results online. Other Year 1 companions cover selected arguments from their PDFs.
+
+The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](reviews/Discrete-Mathematics.md) use the original page numbers and link to the exact editions reviewed.
 
 ### [Semester 1](Year%201/Semester%201)
 
@@ -92,7 +96,7 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 574 chapters, lessons and parts across 3,491 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 614 chapters, lessons and parts across 3,552 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
@@ -171,6 +175,20 @@ python tools/build.py
 ~~~
 
 The audit checks the printed Lean listings against the executable module and requests the dependencies of each declaration. The web build also checks that all examples and exercises reached the reader. Review the English hypotheses separately. The [Linear Algebra review](audits/Operators.md) and [Discrete Mathematics review](audits/Discrete.md) refer to the original PDFs.
+
+### Rebuild Physics in Lean 4
+
+Edit [the manuscript](MathBooks/Physics.lean). Each numbered unit includes a model, scope note, English arguments and Lean proofs. Chapters 45–48 are the four calculus investigations. The typesetter uses the same fonts as Linear Algebra.
+
+~~~sh
+python tools/print_physics.py /path/to/fonts
+python tools/catalog.py
+lake build MathBooks.Physics
+python tools/physics.py --update
+python tools/build.py
+~~~
+
+[The declaration report](Year%201/Semester%202/physics/verification.json) records the source lines, printed listings and axiom dependencies. Running the check without `--update` compares the working edition against that report.
 
 ### Rebuild the Year 2 PDFs
 

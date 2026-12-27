@@ -103,7 +103,7 @@ def workshop_source(stem):
 
 
 def check_workshops():
-    """Compile the two standalone mathematical models and inspect their assumptions."""
+    """Compile the three supplementary workshops and inspect their assumptions."""
     reports = {}
     for module, (stem, _, _) in WORKSHOPS.items():
         path = workshop_source(stem)

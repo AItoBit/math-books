@@ -30,7 +30,7 @@ _COVERS = {
     "Statistics": (
         "Statistics",
         "A study starts with a choice about what to measure and whom to observe. "
-        "Follow 256 numbered results, including 142 solved exercises, from sampling variation "
+        "Follow 259 numbered results, including 142 solved exercises, from sampling variation "
         "to regression, resampling methods and the monitoring of a process.",
     ),
     "StatisticsPractice": (
@@ -65,9 +65,9 @@ _COVERS = {
     ),
     "Physics": (
         "Physics",
-        "Follow a moving body, balance the forces and account for the work done along "
-        "its path. This companion examines selected mathematical steps in models of motion, "
-        "waves, electrical circuits, optics and relativity.",
+        "Can two light gates replace a broken clock? Explore what a measurement can establish "
+        "in 48 chapters on motion, heat, fields, light and matter. Try 96 exercises and eight "
+        "workshops with hints, worked solutions and executable Lean proofs.",
     ),
     "Manifolds": (
         "Analysis on Manifolds",

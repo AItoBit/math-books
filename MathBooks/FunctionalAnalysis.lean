@@ -1,26 +1,41 @@
-import Std
+import Mathlib.Analysis.Normed.Operator.Compact.Basic
+import Mathlib.Analysis.Normed.Algebra.Spectrum
+import Mathlib.Topology.MetricSpace.Contracting
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Analysis.Normed.Operator.Banach
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.InnerProductSpace.Spectrum
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.Normed.Module.RieszLemma
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+noncomputable section
 namespace MathBooks.FunctionalAnalysis
 
 /-!
 # Functional Analysis
 
-Year 4 · Semester 2 · 151 pages · [Open book](books/FunctionalAnalysis.pdf#page=1)
+Year 4 · Semester 2 · [Open the book](books/FunctionalAnalysis.pdf#page=1) · [Proof index](verification/FunctionalAnalysis/) · [Study mode](study/FunctionalAnalysis/)
 
-[Study mode](study/FunctionalAnalysis/) · [Executable Lean file](study/FunctionalAnalysis/FunctionalAnalysis.lean) · [Source and verification](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean)
+An iteration barely moves. How far could its limit still be? Start with this question and follow it from distances to the stability of operators. Each of the 130 numbered results pairs an English argument with executable Lean in this module.
 
-The 123 numbered entries below include their English arguments and Lean listings.
-The complete source was checked with Lean 4.28 and Mathlib. The additional
-live proofs use the standard library of this web edition. Choose study mode
-for the illustrated reader with collapsible solutions.
+*Prerequisites.* Real numbers, least upper bounds, elementary linear algebra and limits of real sequences. A point of an open ball must satisfy a strict inequality. A bound on a family must use the same constant throughout that family. Watch the order in which the proofs make these choices.
+
+*Reading routes.* Follow Chapters 1–5 for iteration, 1–2 and 4–8 for Banach spaces, or 4–6 and 9–12 for approximation. For spectra use Chapters 5, 7–15, then the plane model in 16. Chapter 17 tests these ideas on noisy measurements and finite truncations.
 
  * [Contents](books/FunctionalAnalysis.pdf#page=3)
  * [Study routes](books/FunctionalAnalysis.pdf#page=5)
  * [Verification record](books/FunctionalAnalysis.pdf#page=6)
- * [Reading guide](books/FunctionalAnalysis.pdf#page=7)
+ * [Notation](books/FunctionalAnalysis.pdf#page=7)
+ * [Workshop directory](books/FunctionalAnalysis.pdf#page=155)
+ * [Subject index](books/FunctionalAnalysis.pdf#page=156)
 -/
 
 /-!
@@ -35,18 +50,12 @@ A metric on a set $`X` is a function $`d:X\times X\to\mathbb R` with $`d(x,y)\ge
 The open ball $`B(x,r)` consists of points $`y` with $`d(y,x)<r`. A set is open if each of its points is the centre of some positive radius ball contained in the set. We will see why every open ball meets this definition.
 
 *Scope.* Arbitrary metric spaces. The interval calculation uses the usual real metric.
-
- * [Lemma 1.1 · Moving one endpoint](books/FunctionalAnalysis.pdf#page=9)
- * [Theorem 1.2 · Room for a smaller ball](books/FunctionalAnalysis.pdf#page=10)
- * [Theorem 1.3 · Openness of a ball](books/FunctionalAnalysis.pdf#page=11)
- * [Example 1.4 · Balls on the line](books/FunctionalAnalysis.pdf#page=12)
- * [Exercise 1.5 · Comparing two points in one ball](books/FunctionalAnalysis.pdf#page=13)
- * [Exercise 1.6 · When two balls cannot meet](books/FunctionalAnalysis.pdf#page=14)
- * [Workshop 1.7 · Two uncertain sensors](books/FunctionalAnalysis.pdf#page=15)
 -/
 
 /-!
 ### Lemma 1.1 — Moving one endpoint
+
+[Page 9](books/FunctionalAnalysis.pdf#page=9) · [Practice](study/FunctionalAnalysis/?page=9)
 
 For three points $`x,y,z` in a metric space prove
 
@@ -57,10 +66,8 @@ $$`|d(x,z)-d(y,z)|\le d(x,y).`
 Now reverse the roles of the two starting points. The resulting inequality is $`d(y,z)-d(x,z)\le d(y,x)`. Symmetry identifies its right side with $`d(x,y)`. Together the bounds control both signs of the same difference, which is exactly the asserted absolute value estimate.
 
 *Reading note.* Distance from a fixed landmark changes by at most the amount moved. This property is called being Lipschitz with constant one.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=9) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L55)
-
-```
 section
 variable {X : Type*} [MetricSpace X]
 
@@ -72,11 +79,11 @@ lemma distanceChange (x y z : X) :
     rw [dist_comm y x] at h
     linarith
   · linarith [dist_triangle x y z]
-```
--/
 
 /-!
 ### Theorem 1.2 — Room for a smaller ball
+
+[Page 10](books/FunctionalAnalysis.pdf#page=10) · [Practice](study/FunctionalAnalysis/?page=10)
 
 Suppose $`y\in B(x,r)`. Prove that $`s=r-d(y,x)` is positive and $`B(y,s)\subseteq B(x,r)`.
 
@@ -87,10 +94,8 @@ $$`d(z,x)\le d(z,y)+d(y,x)<s+d(y,x)=r.`
 Thus $`z` is in the original ball. Since the only condition on $`z` was membership in $`B(y,s)`, this proves inclusion.
 
 *Reading note.* The available radius shrinks as $`y` approaches the distance threshold. We need some positive radius at each point, and it may vary from point to point.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=10) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L81)
-
-```
 theorem innerBall {x y : X} {r : ℝ} (h : y ∈ Metric.ball x r) :
     0 < r - dist y x ∧
     Metric.ball y (r - dist y x) ⊆ Metric.ball x r := by
@@ -99,11 +104,11 @@ theorem innerBall {x y : X} {r : ℝ} (h : y ∈ Metric.ball x r) :
   intro z hz
   rw [Metric.mem_ball] at hz ⊢
   linarith [dist_triangle z y x]
-```
--/
 
 /-!
 ### Theorem 1.3 — Openness of a ball
+
+[Page 11](books/FunctionalAnalysis.pdf#page=11) · [Practice](study/FunctionalAnalysis/?page=11)
 
 For every centre $`x` and real radius $`r`, the set $`B(x,r)` is open.
 
@@ -112,19 +117,17 @@ For every centre $`x` and real radius $`r`, the set $`B(x,r)` is open.
 The argument begins with an arbitrary member of the ball. If $`r\le0`, no such member exists since distances are nonnegative. The defining condition for openness then holds vacuously.
 
 *Reading note.* This is a useful way to prove openness in other problems. Turn a strict inequality at a point into an explicit tolerance for perturbing it.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=11) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L102)
-
-```
 theorem ballOpenness (x : X) (r : ℝ) : IsOpen (Metric.ball x r) := by
   apply Metric.isOpen_iff.mpr
   intro y hy
   exact ⟨_, innerBall hy⟩
-```
--/
 
 /-!
 ### Example 1.4 — Balls on the line
+
+[Page 12](books/FunctionalAnalysis.pdf#page=12) · [Practice](study/FunctionalAnalysis/?page=12)
 
 In $`\mathbb R` with its usual metric, determine exactly which $`y` belong to $`B(x,r)` for any real $`r`.
 
@@ -135,19 +138,17 @@ $$`x-r<y<x+r.`
 Reversing the calculation shows that every point in this interval belongs to the ball. This also covers $`r=0` and negative $`r`, since then the two strict inequalities cannot hold simultaneously.
 
 *Reading note.* For $`r>0` the two endpoints have distance exactly $`r`. Replacing the strict condition by a weak one includes them.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=12) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L121)
-
-```
 theorem intervalBall (x r y : ℝ) :
     y ∈ Metric.ball x r ↔ x - r < y ∧ y < x + r := by
   rw [Metric.mem_ball, Real.dist_eq, abs_lt]
   constructor <;> rintro ⟨h,k⟩ <;> constructor <;> linarith
-```
--/
 
 /-!
 ### Exercise 1.5 — Comparing two points in one ball
+
+[Page 13](books/FunctionalAnalysis.pdf#page=13) · [Practice](study/FunctionalAnalysis/?page=13)
 
 Let $`y,z\in B(x,r)`. Show $`d(y,z)<2r`.
 
@@ -160,21 +161,19 @@ $$`d(y,z)\le d(y,x)+d(x,z)<r+r=2r.`
 Both legs use the same upper bound, so the estimate makes no assumptions about how far apart the two points lie in any particular direction.
 
 *Reading note.* The supremum over all such distances can still equal $`2r`. On the real line one may approach both endpoints of the interval from inside.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=13) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L142)
-
-```
 theorem ballDiameter {x y z : X} {r : ℝ}
     (hy : y ∈ Metric.ball x r) (hz : z ∈ Metric.ball x r) :
     dist y z < 2 * r := by
   rw [Metric.mem_ball] at hy hz
   rw [dist_comm z x] at hz
   linarith [dist_triangle y x z]
-```
--/
 
 /-!
 ### Exercise 1.6 — When two balls cannot meet
+
+[Page 14](books/FunctionalAnalysis.pdf#page=14) · [Practice](study/FunctionalAnalysis/?page=14)
 
 Assume $`r+s\le d(x,y)`. Show that the open balls $`B(x,r)` and $`B(y,s)` are disjoint.
 
@@ -187,10 +186,8 @@ $$`d(x,y)\le d(z,x)+d(z,y)<r+s.`
 This contradicts the hypothesis. Thus no point belongs to both balls, which is the meaning of disjointness.
 
 *Reading note.* The equality case matters. On the real line the open balls of radius one about zero and two omit their shared endpoint one. Their closed counterparts both contain it.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=14) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L165)
-
-```
 theorem separateBalls (x y : X) (r s : ℝ)
     (h : r + s ≤ dist x y) :
     Disjoint (Metric.ball x r) (Metric.ball y s) := by
@@ -198,11 +195,11 @@ theorem separateBalls (x y : X) (r s : ℝ)
   intro z hx hy
   rw [Metric.mem_ball] at hx hy
   linarith [dist_triangle_left x y z]
-```
--/
 
 /-!
 ### Workshop 1.7 — Two uncertain sensors
+
+[Page 15](books/FunctionalAnalysis.pdf#page=15) · [Practice](study/FunctionalAnalysis/?page=15)
 
 Locations $`x,y` are reported as $`a,b`. Bound the error of the reported distance by proving
 
@@ -215,10 +212,8 @@ $$`|d(x,y)-d(a,b)|\le d(x,a)+d(y,b).`
 Add the upper estimates for the changes and separately add their lower estimates. The intermediate term $`d(a,y)` cancels in each sum. The two resulting bounds combine into the desired absolute value estimate.
 
 *Reading note.* For location error limits three and five metres, the reported distance is accurate to within eight metres. No independence assumption on the errors is needed.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=15) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L189)
-
-```
 theorem twoSensorError (x y a b : X) :
     |dist x y - dist a b| ≤ dist x a + dist y b := by
   have h := abs_le.mp (distanceChange x a y)
@@ -227,8 +222,6 @@ theorem twoSensorError (x y a b : X) :
   apply abs_le.mpr
   constructor <;> linarith
 end
-```
--/
 
 /-!
 ## 2. Cauchy sequences and completeness
@@ -242,18 +235,12 @@ A sequence in a metric space converges to $`x` if for each $`\varepsilon>0` ther
 The sequence is Cauchy if for each $`\varepsilon>0` some $`N` satisfies $`d(u_m,u_n)<\varepsilon` for every $`m,n\ge N`. A metric space is complete if all its Cauchy sequences converge in that space. The real line is complete. A closed subset contains all limits of convergent sequences of its points.
 
 *Scope.* Sequences indexed by natural numbers. Completeness is stated when needed.
-
- * [Lemma 2.1 · Uniqueness of a limit](books/FunctionalAnalysis.pdf#page=17)
- * [Theorem 2.2 · Convergence controls the whole tail](books/FunctionalAnalysis.pdf#page=18)
- * [Example 2.3 · Vanishing reciprocals](books/FunctionalAnalysis.pdf#page=19)
- * [Exercise 2.4 · Comparing against one late term](books/FunctionalAnalysis.pdf#page=20)
- * [Exercise 2.5 · A convergent subsequence suffices](books/FunctionalAnalysis.pdf#page=21)
- * [Theorem 2.6 · Staying inside a closed constraint](books/FunctionalAnalysis.pdf#page=22)
- * [Workshop 2.7 · Geometrically shrinking updates](books/FunctionalAnalysis.pdf#page=23)
 -/
 
 /-!
 ### Lemma 2.1 — Uniqueness of a limit
+
+[Page 17](books/FunctionalAnalysis.pdf#page=17) · [Practice](study/FunctionalAnalysis/?page=17)
 
 A sequence $`(u_n)` in a metric space converges to both $`x` and $`y`. Prove $`x=y`.
 
@@ -266,10 +253,8 @@ $$`d(x,y)\le d(u_k,x)+d(u_k,y)<2r=d(x,y).`
 This strict inequality is impossible, so the proposed limits coincide.
 
 *Reading note.* Taking the larger threshold is a general way to enforce two eventual conditions on a single term.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=17) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L226)
-
-```
 section
 open Filter Topology
 variable {X : Type*} [MetricSpace X] {u : ℕ → X} {x y : X}
@@ -282,11 +267,11 @@ lemma oneLimit (hx : Tendsto u atTop (𝓝 x))
   obtain ⟨n,hn⟩ := Metric.tendsto_atTop.mp hy _ (half_pos p)
   linarith [hm (max m n) (le_max_left _ _),
     hn (max m n) (le_max_right _ _), dist_triangle_left x y (u (max m n))]
-```
--/
 
 /-!
 ### Theorem 2.2 — Convergence controls the whole tail
+
+[Page 18](books/FunctionalAnalysis.pdf#page=18) · [Practice](study/FunctionalAnalysis/?page=18)
 
 Every sequence converging in a metric space is Cauchy.
 
@@ -297,10 +282,8 @@ $$`d(u_m,u_n)\le d(u_m,x)+d(x,u_n)<\varepsilon.`
 The final step uses symmetry of distance and the two half tolerances. We have found the required threshold without assuming anything about the order of $`m` and $`n` relative to each other.
 
 *Reading note.* The converse is precisely where completeness becomes important. An ambient limit could be missing from the space being studied.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=18) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L253)
-
-```
 theorem limitTail (hx : Tendsto u atTop (𝓝 x)) : CauchySeq u := by
   apply Metric.cauchySeq_iff.mpr
   intro ε hp
@@ -309,11 +292,11 @@ theorem limitTail (hx : Tendsto u atTop (𝓝 x)) : CauchySeq u := by
   have k := h n hn
   rw [dist_comm] at k
   linarith [h m hm, dist_triangle (u m) x (u n)]
-```
--/
 
 /-!
 ### Example 2.3 — Vanishing reciprocals
+
+[Page 19](books/FunctionalAnalysis.pdf#page=19) · [Practice](study/FunctionalAnalysis/?page=19)
 
 Show that the real sequence $`u_n=1/(n+1)`, starting at $`n=0`, is Cauchy.
 
@@ -322,17 +305,15 @@ Show that the real sequence $`u_n=1/(n+1)`, starting at $`n=0`, is Cauchy.
 This proves $`u_n\to0`, a real limit fact already available in Lean. Applying the theorem that every convergent sequence is Cauchy gives the desired uniform comparison of late terms.
 
 *Reading note.* The shift by one makes every denominator positive, even at the initial index. The Cauchy condition itself only depends on the tail.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=19) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L274)
-
-```
 theorem reciprocalTail : CauchySeq (fun n : ℕ => 1 / ((n : ℝ) + 1)) :=
   limitTail tendsto_one_div_add_atTop_nhds_zero_nat
-```
--/
 
 /-!
 ### Exercise 2.4 — Comparing against one late term
+
+[Page 20](books/FunctionalAnalysis.pdf#page=20) · [Practice](study/FunctionalAnalysis/?page=20)
 
 Suppose that for each $`\varepsilon>0` there is an $`N` with $`d(u_n,u_N)<\varepsilon` for all $`n\ge N`. Prove $`(u_n)` is Cauchy.
 
@@ -343,18 +324,16 @@ Suppose that for each $`\varepsilon>0` there is an $`N` with $`d(u_n,u_N)<\varep
 The triangle inequality through $`u_N` bounds $`d(u_m,u_n)` by their sum, which is strictly below $`\eta`. This is the Cauchy condition. Lean packages the argument as an equivalent metric criterion.
 
 *Reading note.* The anchor may depend on the requested tolerance. There is no requirement that it be a limit.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=20) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L291)
-
-```
 theorem oneAnchor (h : ∀ ε : ℝ, 0 < ε →
     ∃ N : ℕ, ∀ n ≥ N, dist (u n) (u N) < ε) : CauchySeq u :=
   Metric.cauchySeq_iff'.mpr h
-```
--/
 
 /-!
 ### Exercise 2.5 — A convergent subsequence suffices
+
+[Page 21](books/FunctionalAnalysis.pdf#page=21) · [Practice](study/FunctionalAnalysis/?page=21)
 
 Suppose $`(u_n)` is Cauchy and $`u_{k(j)}\to x` for strictly increasing $`k:\mathbb N\to\mathbb N`. Prove $`u_n\to x`.
 
@@ -369,19 +348,17 @@ $$`d(u_n,x)\le d(u_n,u_{k(j)})+d(u_{k(j)},x)<\varepsilon.`
 Thus the whole sequence has the same limit as the subsequence.
 
 *Reading note.* No ambient completeness is required. The subsequence already supplies a point of the space to use as the target.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=21) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L313)
-
-```
 theorem recoverLimit (hu : CauchySeq u) {k : ℕ → ℕ}
     (hk : StrictMono k) (hx : Tendsto (u ∘ k) atTop (𝓝 x)) :
     Tendsto u atTop (𝓝 x) :=
   tendsto_nhds_of_cauchySeq_of_subseq hu hk.tendsto_atTop hx
-```
--/
 
 /-!
 ### Theorem 2.6 — Staying inside a closed constraint
+
+[Page 22](books/FunctionalAnalysis.pdf#page=22) · [Practice](study/FunctionalAnalysis/?page=22)
 
 Let $`S` be a closed subset of a complete metric space $`X`. If a Cauchy sequence $`(u_n)` in $`X` satisfies $`u_n\in S` for every $`n`, then it converges to a point of $`S`.
 
@@ -390,20 +367,18 @@ Let $`S` be a closed subset of a complete metric space $`X`. If a Cauchy sequenc
 Convergence would then place all sufficiently late terms in that ball, contrary to membership in $`S`. Thus $`a\in S`, and we have the desired limit together with its constraint.
 
 *Reading note.* The argument only uses eventual membership in $`S`. Any finite collection of initial exceptions can be ignored.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=22) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L330)
-
-```
 theorem closedTail [CompleteSpace X] (hu : CauchySeq u)
     {s : Set X} (hs : IsClosed s) (h : ∀ n, u n ∈ s) :
     ∃ x ∈ s, Tendsto u atTop (𝓝 x) := by
   obtain ⟨a,ha⟩ := cauchySeq_tendsto_of_complete hu
   exact ⟨a, hs.mem_of_tendsto ha (Eventually.of_forall h), ha⟩
-```
--/
 
 /-!
 ### Workshop 2.7 — Geometrically shrinking updates
+
+[Page 23](books/FunctionalAnalysis.pdf#page=23) · [Practice](study/FunctionalAnalysis/?page=23)
 
 In a complete metric space suppose $`d(u_n,u_{n+1})\le Cq^n` for every $`n` with real $`q<1`. Prove that the sequence has a unique limit.
 
@@ -416,10 +391,8 @@ $$`d(u_n,u_m)\le C\sum_{j=n}^{m-1}q^j\le \frac{Cq^n}{1-q}.`
 The last expression tends to zero independently of $`m`. Symmetry covers $`m<n` and equal indices give zero distance. Hence the sequence is Cauchy. Completeness supplies its limit and the uniqueness lemma excludes a second one.
 
 *Reading note.* A bound on the sum controls accumulated error. Individual steps tending to zero alone would give no such control.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=23) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L352)
-
-```
 theorem geometricUpdates [CompleteSpace X] (C q : ℝ) (hq : q < 1)
     (h : ∀ n, dist (u n) (u (n+1)) ≤ C * q ^ n) :
     ∃! a, Tendsto u atTop (𝓝 a) := by
@@ -427,8 +400,6 @@ theorem geometricUpdates [CompleteSpace X] (C q : ℝ) (hq : q < 1)
   obtain ⟨a,ha⟩ := cauchySeq_tendsto_of_complete hu
   exact ⟨a,ha,fun b hb => oneLimit hb ha⟩
 end
-```
--/
 
 /-!
 ## 3. Contractions and fixed points
@@ -442,27 +413,12 @@ A self-map $`T:X\to X` on a metric space is a contraction with factor $`q` if $`
 In Lean the factor is a nonnegative real number. The contraction hypothesis supplies both its strict upper bound and the distance estimate. We separate existence from uniqueness so we can identify the exact role of completeness.
 
 *Scope.* Contractions on metric spaces. The existence theorem requires completeness.
-
- * [Lemma 3.1 · Repeated shrinkage](books/FunctionalAnalysis.pdf#page=25)
- * [Theorem 3.2 · The residual bounds the error](books/FunctionalAnalysis.pdf#page=26)
- * [Exercise 3.3 · Uniqueness before existence](books/FunctionalAnalysis.pdf#page=27)
- * [Theorem 3.4 · The contraction principle](books/FunctionalAnalysis.pdf#page=28)
- * [Example 3.5 · An affine iteration](books/FunctionalAnalysis.pdf#page=29)
- * [Exercise 3.6 · Stability under perturbations](books/FunctionalAnalysis.pdf#page=30)
- * [Workshop 3.7 · Certifying a stopping rule](books/FunctionalAnalysis.pdf#page=31)
 -/
-
-/-!
-### Live proof 3
-
-Suppose a nonnegative integer records the distance between two fixed points and a contraction at least halves the distance. Twice the distance is at most the distance itself. Only zero survives.
--/
-
-theorem halvingFixedDistance (d : Nat) (h : 2 * d ≤ d) : d = 0 := by
-  omega
 
 /-!
 ### Lemma 3.1 — Repeated shrinkage
+
+[Page 25](books/FunctionalAnalysis.pdf#page=25) · [Practice](study/FunctionalAnalysis/?page=25)
 
 For a contraction $`T` of factor $`q`, points $`x,y`, and every natural number $`n`, prove
 
@@ -475,10 +431,8 @@ $$`d(T^{n+1}x,T^{n+1}y)\le q\,d(T^nx,T^ny).`
 Since $`q` is nonnegative, the induction hypothesis bounds the last expression by $`q q^n d(x,y)=q^{n+1}d(x,y)`. This proves the next step.
 
 *Reading note.* Choosing $`y=Tx` turns this comparison of two starting points into an estimate of successive steps of a single iteration.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=25) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L388)
-
-```
 section
 open Filter Topology
 variable {X : Type*} [MetricSpace X] {T : X → X} {q : NNReal}
@@ -492,11 +446,11 @@ lemma iteratedShrink (h : ContractingWith q T) (x y : X) (n : ℕ) :
     refine (h.dist_le_mul _ _).trans ?_
     rw [pow_succ', mul_assoc]
     exact mul_le_mul_of_nonneg_left ih q.property
-```
--/
 
 /-!
 ### Theorem 3.2 — The residual bounds the error
+
+[Page 26](books/FunctionalAnalysis.pdf#page=26) · [Practice](study/FunctionalAnalysis/?page=26)
 
 Suppose $`Tp=p` for a contraction of factor $`q`. For any $`x` prove
 
@@ -509,19 +463,17 @@ $$`d(x,p)\le d(x,Tx)+d(Tx,Tp)\le d(x,Tx)+qd(x,p).`
 Subtract $`qd(x,p)` from both sides. The coefficient $`1-q` left on the unknown error is positive, so dividing preserves the inequality. Lean uses the metric residual estimate for a fixed point.
 
 *Reading note.* The numerator can be measured by one extra evaluation of $`T`. When $`q` is close to one, a small residual may still allow significant error.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=26) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L418)
-
-```
 theorem fixedResidual (h : ContractingWith q T)
     (x p : X) (hp : T p = p) :
     dist x p ≤ dist x (T x) / (1 - (q : ℝ)) :=
   h.dist_le_of_fixedPoint x hp
-```
--/
 
 /-!
 ### Exercise 3.3 — Uniqueness before existence
+
+[Page 27](books/FunctionalAnalysis.pdf#page=27) · [Practice](study/FunctionalAnalysis/?page=27)
 
 A contraction $`T` has two fixed points $`x` and $`y`. Prove $`x=y` without assuming the space is complete.
 
@@ -532,20 +484,18 @@ A contraction $`T` has two fixed points $`x` and $`y`. Prove $`x=y` without assu
 Nonnegativity of distance now forces $`d(x,y)=0`, which implies equality of the two points in a metric space. Every step involved points already known to belong to the space.
 
 *Reading note.* Completeness will enter when we have to construct a point from an infinite sequence. It is unnecessary for comparing existing solutions.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=27) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L437)
-
-```
 theorem fixedAgreement (h : ContractingWith q T)
     (x y : X) (hx : T x = x) (hy : T y = y) : x = y := by
   have k := fixedResidual h x y hy
   rw [hx, dist_self, zero_div] at k
   exact dist_eq_zero.mp (le_antisymm k dist_nonneg)
-```
--/
 
 /-!
 ### Theorem 3.4 — The contraction principle
+
+[Page 28](books/FunctionalAnalysis.pdf#page=28) · [Practice](study/FunctionalAnalysis/?page=28)
 
 Let $`X` be complete and $`T:X\to X` a contraction. For every $`x\in X`, the iterates $`T^nx` converge to a fixed point $`p` of $`T`, and every fixed point equals $`p`.
 
@@ -554,21 +504,19 @@ Let $`X` be complete and $`T:X\to X` a contraction. For every $`x\in X`, the ite
 Now $`d(Tu_n,Tp)\le qd(u_n,p)` tends to zero. But $`Tu_n=u_{n+1}` also converges to $`p`, since removing the first term does not affect a limit. Uniqueness of limits gives $`Tp=p`. Uniqueness of fixed points finishes the proof.
 
 *Reading note.* Lean uses the contraction principle from the library. The starting value supplies the required evidence that $`X` is nonempty.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=28) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L455)
-
-```
 theorem picardLimit [CompleteSpace X] (h : ContractingWith q T) (x : X) :
     ∃ p, T p = p ∧ Tendsto (fun n => T^[n] x) atTop (𝓝 p) ∧
     ∀ y, T y = y → y = p := by
   letI : Nonempty X := ⟨x⟩
   exact ⟨h.fixedPoint T, h.fixedPoint_isFixedPt,
     h.tendsto_iterate_fixedPoint x, fun _ hy => h.fixedPoint_unique hy⟩
-```
--/
 
 /-!
 ### Example 3.5 — An affine iteration
+
+[Page 29](books/FunctionalAnalysis.pdf#page=29) · [Practice](study/FunctionalAnalysis/?page=29)
 
 For $`T(x)=x/2+1` on $`\mathbb R`, prove $`T^nx\to2` for every real starting value $`x`.
 
@@ -579,10 +527,8 @@ $$`|T(a)-T(b)|=|a/2-b/2|=\tfrac12|a-b|.`
 Hence $`T` is a contraction with factor $`1/2`. The real line is complete, so its iterates converge to the unique fixed point. Direct substitution gives $`T(2)=2/2+1=2`. Uniqueness identifies the limit with two for every initial value.
 
 *Reading note.* The calculation checks the fixed point and convergence separately. Merely solving the equation for a possible limit would leave convergence unproved.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=29) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L476)
-
-```
 def halfShift (x : ℝ) := x / 2 + 1
 
 theorem halfShiftLimit (x : ℝ) :
@@ -595,11 +541,11 @@ theorem halfShiftLimit (x : ℝ) :
     linarith
   obtain ⟨p,_,hp,hu⟩ := picardLimit h x
   rwa [hu 2 (by norm_num [halfShift])]
-```
--/
 
 /-!
 ### Exercise 3.6 — Stability under perturbations
+
+[Page 30](books/FunctionalAnalysis.pdf#page=30) · [Practice](study/FunctionalAnalysis/?page=30)
 
 Suppose $`T` is a contraction with factor $`q` and $`Tp=p`. Another map $`S` satisfies $`Sr=r` and $`d(Sr,Tr)\le\delta`. Prove $`d(r,p)\le\delta/(1-q)`.
 
@@ -612,10 +558,8 @@ $$`d(r,p)\le\frac{d(r,Tr)}{1-q}\le\frac{\delta}{1-q}.`
 The last comparison uses positivity of $`1-q`. The argument uses information about $`S` only at $`r`, so it needs neither a contraction estimate nor a uniqueness result for $`S`.
 
 *Reading note.* If a uniform error estimate holds at every point, it automatically applies at the possibly unknown $`r`.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=30) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L505)
-
-```
 theorem perturbedFixed (h : ContractingWith q T) (S : X → X)
     (p r : X) (hp : T p = p) (hr : S r = r)
     (δ : ℝ) (he : dist (S r) (T r) ≤ δ) :
@@ -623,11 +567,11 @@ theorem perturbedFixed (h : ContractingWith q T) (S : X → X)
   rw [hr] at he
   exact (fixedResidual h r p hp).trans
     (div_le_div_of_nonneg_right he h.one_sub_K_pos.le)
-```
--/
 
 /-!
 ### Workshop 3.7 — Certifying a stopping rule
+
+[Page 31](books/FunctionalAnalysis.pdf#page=31) · [Practice](study/FunctionalAnalysis/?page=31)
 
 A computation uses a contraction of factor $`1/2` with known existence of a fixed point $`p`. Prove that $`d(x,Tx)\le\varepsilon/2` certifies $`d(x,p)\le\varepsilon`.
 
@@ -640,10 +584,8 @@ $$`d(x,p)\le2d(x,Tx)\le2(\varepsilon/2)=\varepsilon.`
 The first inequality uses the contraction factor and the existence of $`p`. The second is exactly the stopping condition. Thus the current approximation is already accurate enough whenever the test passes.
 
 *Reading note.* For a tolerance of $`10^{-4}` one may stop when the step is at most $`5\cdot10^{-5}`. Numerical roundoff would need its own allowance.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=31) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L529)
-
-```
 theorem stopAtHalf (h : ContractingWith (1/2) T)
     (x p : X) (hp : T p = p) (ε : ℝ)
     (hstep : dist x (T x) ≤ ε / 2) : dist x p ≤ ε := by
@@ -651,8 +593,6 @@ theorem stopAtHalf (h : ContractingWith (1/2) T)
   norm_num at k
   linarith
 end
-```
--/
 
 /-!
 ## 4. Normed spaces
@@ -666,18 +606,12 @@ A norm on a real vector space $`E` assigns each $`x` a number $`\|x\|\ge0` that 
 A closed ball of radius $`r` about zero is the set $`\{x:\|x\|\le r\}`. The geometry of that ball depends on the chosen norm. We will examine a square ball and then prove that every norm ball about zero contains all line segments between its points.
 
 *Scope.* Real normed spaces. No completeness or finite dimension is assumed.
-
- * [Lemma 4.1 · Translation leaves distance unchanged](books/FunctionalAnalysis.pdf#page=33)
- * [Theorem 4.2 · Rescaling distances](books/FunctionalAnalysis.pdf#page=34)
- * [Example 4.3 · A square unit ball](books/FunctionalAnalysis.pdf#page=35)
- * [Exercise 4.4 · Perturbing a vector](books/FunctionalAnalysis.pdf#page=36)
- * [Exercise 4.5 · Extracting a unit direction](books/FunctionalAnalysis.pdf#page=37)
- * [Theorem 4.6 · Norm of a mixture](books/FunctionalAnalysis.pdf#page=38)
- * [Workshop 4.7 · Keeping mixtures inside a ball](books/FunctionalAnalysis.pdf#page=39)
 -/
 
 /-!
 ### Lemma 4.1 — Translation leaves distance unchanged
+
+[Page 33](books/FunctionalAnalysis.pdf#page=33) · [Practice](study/FunctionalAnalysis/?page=33)
 
 For $`x,y,z` in a normed space, prove $`d(x+z,y+z)=\|x-y\|`.
 
@@ -688,10 +622,8 @@ $$`(x+z)-(y+z)=x+z-y-z=x-y.`
 We used commutativity of vector addition to cancel the two copies of the translation vector. Taking norms gives the required identity. Since $`\|x-y\|` equals $`d(x,y)`, a common translation preserves every pairwise distance.
 
 *Reading note.* The identity lets us study distances by moving one point to zero. It also explains why the centre of a ball can often be removed from a calculation.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=33) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L563)
-
-```
 section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -699,11 +631,11 @@ omit [NormedSpace ℝ E] in
 lemma normMetricShift (x y z : E) :
     dist (x + z) (y + z) = ‖x - y‖ := by
   rw [dist_add_right, dist_eq_norm]
-```
--/
 
 /-!
 ### Theorem 4.2 — Rescaling distances
+
+[Page 34](books/FunctionalAnalysis.pdf#page=34) · [Practice](study/FunctionalAnalysis/?page=34)
 
 For a real scalar $`a` and vectors $`x,y`, show that $`d(ax,ay)=|a|d(x,y)`.
 
@@ -714,18 +646,16 @@ $$`d(ax,ay)=\|ax-ay\|=\|a(x-y)\|=|a|\|x-y\|.`
 The remaining norm is $`d(x,y)`. This reasoning includes $`a=0`, when both points become zero and both sides vanish. Negative scalars give the same distance multiplier as their positive opposites.
 
 *Reading note.* For $`|a|<1` this operation is a contraction. The zero vector is its fixed point, regardless of completeness.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=34) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L585)
-
-```
 theorem normMetricScale (a : ℝ) (x y : E) :
     dist (a • x) (a • y) = |a| * dist x y := by
   rw [dist_eq_norm, ← smul_sub, norm_smul, Real.norm_eq_abs, dist_eq_norm]
-```
--/
 
 /-!
 ### Example 4.3 — A square unit ball
+
+[Page 35](books/FunctionalAnalysis.pdf#page=35) · [Practice](study/FunctionalAnalysis/?page=35)
 
 Give $`\mathbb R^2` the maximum norm $`\|(x,y)\|=\max(|x|,|y|)`. Show that its closed unit ball about zero is precisely the square $`[-1,1]^2`.
 
@@ -736,20 +666,18 @@ $$`\max(|x|,|y|)\le1.`
 A maximum is bounded above by one if and only if both arguments are bounded above by one. These two inequalities say exactly that each coordinate belongs to $`[-1,1]`. Lean equips a product of two normed spaces with this maximum norm.
 
 *Reading note.* The corners $`(1,1)` and $`(-1,1)` and their midpoint $`(0,1)` all have norm one. The unit sphere can contain a whole segment.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=35) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L603)
-
-```
 theorem squareBall (x y : ℝ) :
     (x,y) ∈ Metric.closedBall (0 : ℝ × ℝ) 1 ↔ |x| ≤ 1 ∧ |y| ≤ 1 := by
   rw [Metric.mem_closedBall, dist_eq_norm, sub_zero,
     Prod.norm_def, max_le_iff]
   simp [Real.norm_eq_abs]
-```
--/
 
 /-!
 ### Exercise 4.4 — Perturbing a vector
+
+[Page 36](books/FunctionalAnalysis.pdf#page=36) · [Practice](study/FunctionalAnalysis/?page=36)
 
 Prove that adding an error vector $`e` changes the norm of $`x` by at most $`\|e\|` in absolute value.
 
@@ -764,19 +692,17 @@ $$`\big|\|x+e\|-\|x\|\big|\le\|e\|.`
 Equivalently, the reverse triangle inequality applied directly to $`x+e` and $`x` leaves the norm of their difference on the right.
 
 *Reading note.* The vector $`e` may point in any direction. The estimate needs only its size.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=36) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L627)
-
-```
 omit [NormedSpace ℝ E] in
 theorem normPerturbation (x e : E) :
     |‖x + e‖ - ‖x‖| ≤ ‖e‖ := by
   simpa using abs_norm_sub_norm_le (x + e) x
-```
--/
 
 /-!
 ### Exercise 4.5 — Extracting a unit direction
+
+[Page 37](books/FunctionalAnalysis.pdf#page=37) · [Practice](study/FunctionalAnalysis/?page=37)
 
 Given a nonzero vector $`x`, prove that $`\|x\|^{-1}x` has norm one.
 
@@ -789,20 +715,18 @@ $$`\big\|\|x\|^{-1}x\big\|=\big|\|x\|^{-1}\big|\|x\|=\|x\|^{-1}\|x\|=1.`
 The final cancellation uses exactly the fact that $`\|x\|` is nonzero. We have produced a unit vector on the positive ray through $`x`.
 
 *Reading note.* The zero vector has no unit direction. Multiplying it by any scalar always returns zero.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=37) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L648)
-
-```
 theorem unitDirection (x : E) (hx : x ≠ 0) :
     ‖‖x‖⁻¹ • x‖ = 1 := by
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg
     (inv_nonneg.mpr (norm_nonneg x)),
     inv_mul_cancel₀ (norm_ne_zero_iff.mpr hx)]
-```
--/
 
 /-!
 ### Theorem 4.6 — Norm of a mixture
+
+[Page 38](books/FunctionalAnalysis.pdf#page=38) · [Practice](study/FunctionalAnalysis/?page=38)
 
 For $`x,y\in E` and $`0\le a\le1`, establish
 
@@ -815,20 +739,18 @@ $$`|a|\|x\|+|1-a|\|y\|.`
 The lower bound on $`a` makes the first coefficient nonnegative. The upper bound on $`a` does the same for $`1-a`. We may therefore remove both absolute values to obtain the desired estimate.
 
 *Reading note.* The expression $`ax+(1-a)y` is called a convex combination. As $`a` runs from zero to one it traces the segment from $`y` to $`x`.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=38) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L670)
-
-```
 theorem normMixture (x y : E) (a : ℝ) (ha : 0 ≤ a) (hb : a ≤ 1) :
     ‖a • x + (1 - a) • y‖ ≤ a * ‖x‖ + (1 - a) * ‖y‖ := by
   refine (norm_add_le _ _).trans ?_
   rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_of_nonneg ha, abs_of_nonneg (sub_nonneg.mpr hb)]
-```
--/
 
 /-!
 ### Workshop 4.7 — Keeping mixtures inside a ball
+
+[Page 39](books/FunctionalAnalysis.pdf#page=39) · [Practice](study/FunctionalAnalysis/?page=39)
 
 A system permits inputs with norm at most $`r`. If $`\|x\|,\|y\|\le r` and $`0\le a\le1`, prove that the blended input $`ax+(1-a)y` is permitted.
 
@@ -841,10 +763,8 @@ $$`\|ax+(1-a)y\|\le a\|x\|+(1-a)\|y\|\le ar+(1-a)r=r.`
 This proves the requirement for every mixing parameter. In geometric terms the closed ball about zero is convex, meaning that the whole segment between any two of its points stays inside.
 
 *Reading note.* At $`a=1/2` the result certifies the midpoint. Values outside $`[0,1]` extrapolate beyond a segment and can exceed the prescribed radius.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=39) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L692)
-
-```
 theorem safeBlend (x y : E) (a r : ℝ) (ha : 0 ≤ a) (hb : a ≤ 1)
     (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ r) :
     ‖a • x + (1 - a) • y‖ ≤ r := by
@@ -853,8 +773,6 @@ theorem safeBlend (x y : E) (a r : ℝ) (ha : 0 ≤ a) (hb : a ≤ 1)
   have k := mul_le_mul_of_nonneg_left hy (sub_nonneg.mpr hb)
   linarith
 end
-```
--/
 
 /-!
 ## 5. The operator norm
@@ -868,18 +786,12 @@ Let $`E,F` be real normed spaces. A linear map $`T:E\to F` preserves addition an
 Lean distinguishes linear maps from linear maps equipped with continuity. We first explain how a bound supplies continuity and then use the operator norm to control the effects of composition and measurement errors.
 
 *Scope.* Bounded real linear maps. Neither input nor output space must be complete.
-
- * [Theorem 5.1 · A bound gives continuity](books/FunctionalAnalysis.pdf#page=41)
- * [Theorem 5.2 · The least possible bound](books/FunctionalAnalysis.pdf#page=42)
- * [Exercise 5.3 · Comparing outputs](books/FunctionalAnalysis.pdf#page=43)
- * [Example 5.4 · Multiplication by three](books/FunctionalAnalysis.pdf#page=44)
- * [Theorem 5.5 · Cascading two operators](books/FunctionalAnalysis.pdf#page=45)
- * [Exercise 5.6 · A unit probe](books/FunctionalAnalysis.pdf#page=46)
- * [Workshop 5.7 · Two sources of error](books/FunctionalAnalysis.pdf#page=47)
 -/
 
 /-!
 ### Theorem 5.1 — A bound gives continuity
+
+[Page 41](books/FunctionalAnalysis.pdf#page=41) · [Practice](study/FunctionalAnalysis/?page=41)
 
 Let $`T:E\to F` be linear. If a real $`C` satisfies $`\|Tx\|\le C\|x\|` for every $`x`, prove $`T` is continuous.
 
@@ -890,10 +802,8 @@ $$`\|Tx-Ty\|=\|T(x-y)\|\le M\|x-y\|.`
 For $`\varepsilon>0` take $`\delta=\varepsilon/M`. Whenever $`\|x-y\|<\delta`, the displayed estimate makes $`\|Tx-Ty\|<\varepsilon`. Thus $`T` is continuous at every point.
 
 *Reading note.* Lean packages a bounded linear map into a continuous linear map using the chosen bound. Choosing $`M` strictly positive in the argument also handles the zero map.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=41) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L727)
-
-```
 section
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -902,11 +812,11 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem boundedLinearContinuous (T : E →ₗ[ℝ] F) (C : ℝ)
     (h : ∀ x, ‖T x‖ ≤ C * ‖x‖) : Continuous T :=
   (T.mkContinuous C h).continuous
-```
--/
 
 /-!
 ### Theorem 5.2 — The least possible bound
+
+[Page 42](books/FunctionalAnalysis.pdf#page=42) · [Practice](study/FunctionalAnalysis/?page=42)
 
 For a continuous linear map $`T:E\to F` and $`C\ge0`, prove that $`\|T\|\le C` if and only if $`\|Tx\|\le C\|x\|` for every $`x`.
 
@@ -917,19 +827,17 @@ For $`x\ne0` the ratio $`\|Tx\|/\|x\|` is a lower bound for all admissible const
 Conversely any nonnegative $`C` satisfying that estimate belongs to the defining set, so its infimum is at most $`C`.
 
 *Reading note.* The restriction $`C\ge0` includes the case where the domain consists of zero alone.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=42) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L750)
-
-```
 theorem operatorCriterion (T : E →L[ℝ] F) (C : ℝ) (hc : 0 ≤ C) :
     ‖T‖ ≤ C ↔ ∀ x, ‖T x‖ ≤ C * ‖x‖ :=
   ⟨fun h x => (T.le_opNorm x).trans
     (mul_le_mul_of_nonneg_right h (norm_nonneg x)), T.opNorm_le_bound hc⟩
-```
--/
 
 /-!
 ### Exercise 5.3 — Comparing outputs
+
+[Page 43](books/FunctionalAnalysis.pdf#page=43) · [Practice](study/FunctionalAnalysis/?page=43)
 
 Prove that a continuous linear operator $`T` satisfies $`d(Tx,Ty)\le\|T\|d(x,y)` for all $`x,y`.
 
@@ -942,19 +850,17 @@ $$`d(Tx,Ty)=\|T(x-y)\|\le\|T\|\|x-y\|=\|T\|d(x,y).`
 This estimate is uniform over the domain. The same factor works no matter where the pair of inputs lies.
 
 *Reading note.* For a self-map with operator norm below one the estimate is the contraction inequality. The zero vector is then its unique fixed point.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=43) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L771)
-
-```
 theorem operatorDistance (T : E →L[ℝ] F) (x y : E) :
     dist (T x) (T y) ≤ ‖T‖ * dist x y := by
   rw [dist_eq_norm, dist_eq_norm, ← map_sub]
   exact T.le_opNorm _
-```
--/
 
 /-!
 ### Example 5.4 — Multiplication by three
+
+[Page 44](books/FunctionalAnalysis.pdf#page=44) · [Practice](study/FunctionalAnalysis/?page=44)
 
 Let $`T:\mathbb R\to\mathbb R` be $`T(x)=3x`. Compute its operator norm.
 
@@ -965,10 +871,8 @@ $$`3=|T(1)|\le\|T\|\cdot|1|=\|T\|.`
 These comparisons in opposite directions give $`\|T\|=3`. The code represents this map by scaling the identity operator.
 
 *Reading note.* The upper bound must hold on every input. A single input suffices to rule out any smaller proposed bound when the estimate is attained there.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=44) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L790)
-
-```
 theorem tripleNorm :
     ‖(3 : ℝ) • ContinuousLinearMap.id ℝ ℝ‖ = 3 := by
   let T := (3 : ℝ) • ContinuousLinearMap.id ℝ ℝ
@@ -979,11 +883,11 @@ theorem tripleNorm :
   · have h := T.le_opNorm 1
     norm_num [T] at h
     exact h
-```
--/
 
 /-!
 ### Theorem 5.5 — Cascading two operators
+
+[Page 45](books/FunctionalAnalysis.pdf#page=45) · [Practice](study/FunctionalAnalysis/?page=45)
 
 For continuous linear maps $`T:E\to F` and $`S:F\to G`, prove $`\|S\circ T\|\le\|S\|\|T\|`.
 
@@ -994,10 +898,8 @@ $$`\|S(Tx)\|\le\|S\|\|Tx\|\le\|S\|\|T\|\|x\|.`
 The second comparison preserves order because $`\|S\|\ge0`. The product of the two norms is nonnegative, so it is an admissible bound on the composite. The least possible bound is therefore at most this product.
 
 *Reading note.* Equality can fail if $`T` sends its outputs into directions on which $`S` has little effect.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=45) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L815)
-
-```
 theorem operatorProduct (S : F →L[ℝ] G) (T : E →L[ℝ] F) :
     ‖S.comp T‖ ≤ ‖S‖ * ‖T‖ := by
   apply (operatorCriterion _ _ (mul_nonneg (norm_nonneg S)
@@ -1006,11 +908,11 @@ theorem operatorProduct (S : F →L[ℝ] G) (T : E →L[ℝ] F) :
   rw [mul_assoc]
   exact (S.le_opNorm (T x)).trans
     (mul_le_mul_of_nonneg_left (T.le_opNorm x) (norm_nonneg S))
-```
--/
 
 /-!
 ### Exercise 5.6 — A unit probe
+
+[Page 46](books/FunctionalAnalysis.pdf#page=46) · [Practice](study/FunctionalAnalysis/?page=46)
 
 Given a continuous linear map $`T:E\to F` and a vector $`x` with $`\|x\|=1`, prove $`\|Tx\|\le\|T\|`.
 
@@ -1021,18 +923,16 @@ Given a continuous linear map $`T:E\to F` and a vector $`x` with $`\|x\|=1`, pro
 When searching for such a bound, any nonzero vector can be made into a unit probe by dividing it by its norm. This explains the role of normalization in estimates of amplification.
 
 *Reading note.* A small response to one probe says little about the largest possible response on other inputs.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=46) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L838)
-
-```
 theorem testVector (T : E →L[ℝ] F) (x : E) (hx : ‖x‖ = 1) :
     ‖T x‖ ≤ ‖T‖ := by
   simpa only [hx, mul_one] using T.le_opNorm x
-```
--/
 
 /-!
 ### Workshop 5.7 — Two sources of error
+
+[Page 47](books/FunctionalAnalysis.pdf#page=47) · [Practice](study/FunctionalAnalysis/?page=47)
 
 A model uses operator $`T` at input $`y` while the actual system uses $`S` at $`x`. For continuous linear maps $`S,T:E\to F` prove
 
@@ -1045,10 +945,8 @@ $$`\|Sx-Ty\|\le\|S\|\|x-y\|+\|S-T\|\|y\|.`
 The second is $`\|(S-T)y\|`, bounded by $`\|S-T\|\|y\|`. Adding proves the estimate.
 
 *Reading note.* The input magnitude in the second term matters. An error in the operator has a larger possible effect on larger inputs.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=47) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L858)
-
-```
 theorem twoSourceError (S T : E →L[ℝ] F) (x y : E) :
     ‖S x - T y‖ ≤ ‖S‖ * ‖x - y‖ + ‖S - T‖ * ‖y‖ := by
   have h := S.le_opNorm (x - y)
@@ -1058,8 +956,6 @@ theorem twoSourceError (S T : E →L[ℝ] F) (x y : E) :
     _ = ‖(S x - S y) + (S y - T y)‖ := by rw [sub_add_sub_cancel]
     _ ≤ _ := (norm_add_le _ _).trans (add_le_add h k)
 end
-```
--/
 
 /-!
 ## 6. Extending functionals
@@ -1073,18 +969,12 @@ Let $`E` be a real normed space. A continuous linear functional is a continuous 
 A functional of norm one is norming for $`x` if $`f(x)=\|x\|`. We will use the Hahn–Banach extension theorem to find such functionals and to describe a norm entirely through scalar readings.
 
 *Scope.* Real Hahn–Banach. No closedness of the subspace or completeness is needed.
-
- * [Lemma 6.1 · A calibrated reading](books/FunctionalAnalysis.pdf#page=49)
- * [Theorem 6.2 · Extension with unchanged norm](books/FunctionalAnalysis.pdf#page=50)
- * [Theorem 6.3 · A functional attaining the norm](books/FunctionalAnalysis.pdf#page=51)
- * [Example 6.4 · Norming a negative number](books/FunctionalAnalysis.pdf#page=52)
- * [Exercise 6.5 · Separating two vectors](books/FunctionalAnalysis.pdf#page=53)
- * [Exercise 6.6 · Recovering a ball from scalar tests](books/FunctionalAnalysis.pdf#page=54)
- * [Workshop 6.7 · A linear lower estimate](books/FunctionalAnalysis.pdf#page=55)
 -/
 
 /-!
 ### Lemma 6.1 — A calibrated reading
+
+[Page 49](books/FunctionalAnalysis.pdf#page=49) · [Practice](study/FunctionalAnalysis/?page=49)
 
 Let $`f:E\to\mathbb R` be a continuous linear functional with $`\|f\|\le1`. Prove $`|f(x)|\le\|x\|` for every $`x`.
 
@@ -1095,10 +985,8 @@ $$`|f(x)|\le\|x\|.`
 This applies equally to negative and positive readings. For a fixed $`x`, the entire unit ball of the dual therefore gives readings inside the interval $`[-\|x\|,\|x\|]`.
 
 *Reading note.* We next ask whether a functional can attain the upper endpoint of this interval for a prescribed nonzero vector.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=49) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L894)
-
-```
 section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -1106,11 +994,11 @@ lemma functionalReading (f : E →L[ℝ] ℝ) (hf : ‖f‖ ≤ 1) (x : E) :
     |f x| ≤ ‖x‖ := by
   have h := (operatorCriterion f 1 zero_le_one).mp hf x
   simpa only [Real.norm_eq_abs, one_mul] using h
-```
--/
 
 /-!
 ### Theorem 6.2 — Extension with unchanged norm
+
+[Page 50](books/FunctionalAnalysis.pdf#page=50) · [Practice](study/FunctionalAnalysis/?page=50)
 
 For a subspace $`M\subseteq E` and $`f\in M^*` there exists $`g\in E^*` with $`g|_M=f` and $`\|g\|=\|f\|`.
 
@@ -1120,19 +1008,19 @@ $$`h(u)-p(u-v)\le c\le p(w+v)-h(w).`
 
 Each lower bound is at most every upper bound since $`h(u+w)\le p(u+w)\le p(u-v)+p(w+v)`. Take the supremum of the lower bounds. Use $`u=-z/t` if $`t<0` and $`w=z/t` if $`t>0`. Rescaling yields $`h(z)+tc\le p(z+tv)`. Negating both inputs gives the opposite bound. Thus $`z+tv\mapsto h(z)+tc` extends the rule.
 
-A chain of compatible extensions has its union as an upper bound. Zorn's lemma gives a maximal extension, necessarily defined on all $`E`. Domination gives $`\|g\|\le\|f\|` and restriction gives the reverse inequality. Lean invokes this library theorem.
+Order dominated extensions by restriction. Every chain has an upper bound. Its union is well defined by compatibility, and any two inputs lie together in one domain, so the union is linear and dominated. For the empty chain use $`f`. Zorn's lemma says that a partially ordered set with this property has a maximal element. Its domain must be $`E`, since otherwise the preceding construction enlarges it. Domination gives $`\|g\|\le\|f\|` and restriction gives the reverse inequality. Lean invokes this library theorem.
 
-[Study the solution](study/FunctionalAnalysis/?page=50) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L916)
+*Reading note.* If $`z+tv=z_1+t_1 v` with different coefficients, then $`v` lies in the old domain. Thus the representation, and hence the new rule, is unambiguous.
+-/
 
-```
 theorem extendReading (M : Submodule ℝ E) (f : M →L[ℝ] ℝ) :
     ∃ g : E →L[ℝ] ℝ, (∀ x : M, g x = f x) ∧ ‖g‖ = ‖f‖ :=
-  Real.exists_extension_norm_eq M f
-```
--/
+  exists_extension_norm_eq M f
 
 /-!
 ### Theorem 6.3 — A functional attaining the norm
+
+[Page 51](books/FunctionalAnalysis.pdf#page=51) · [Practice](study/FunctionalAnalysis/?page=51)
 
 For each nonzero $`x\in E` there is $`f\in E^*` with $`\|f\|=1` and $`f(x)=\|x\|`.
 
@@ -1143,18 +1031,16 @@ $$`|h(tx)|=|t|\|x\|=\|tx\|.`
 Therefore $`\|h\|\le1`. Evaluation at $`x` forces $`\|h\|\ge1` because $`\|x\|>0`. By Hahn–Banach, $`h` extends with its norm unchanged. The extension $`f` retains the prescribed value at $`x`.
 
 *Reading note.* The functional can depend on the vector. One linear rule cannot equal the norm on both $`x` and $`-x` when $`x` is nonzero.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=51) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L934)
-
-```
 theorem normingReading (x : E) (hx : x ≠ 0) :
     ∃ f : E →L[ℝ] ℝ, ‖f‖ = 1 ∧ f x = ‖x‖ := by
   simpa using exists_dual_vector ℝ x (norm_ne_zero_iff.mpr hx)
-```
--/
 
 /-!
 ### Example 6.4 — Norming a negative number
+
+[Page 52](books/FunctionalAnalysis.pdf#page=52) · [Practice](study/FunctionalAnalysis/?page=52)
 
 For $`x<0` on the real line, show that $`f(t)=-t` has norm one and satisfies $`f(x)=|x|`.
 
@@ -1163,10 +1049,8 @@ For $`x<0` on the real line, show that $`f(t)=-t` has norm one and satisfies $`f
 We now use the sign of the prescribed point. Since $`x<0`, we have $`|x|=-x=f(x)`, as required.
 
 *Reading note.* The identity functional also has norm one. At negative inputs it attains the lower endpoint of the allowed interval, while its negative attains the upper endpoint.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=52) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L950)
-
-```
 theorem normingReal (x : ℝ) (hx : x < 0) :
     let f := -(ContinuousLinearMap.id ℝ ℝ)
     ‖f‖ = 1 ∧ f x = ‖x‖ := by
@@ -1178,11 +1062,11 @@ theorem normingReal (x : ℝ) (hx : x < 0) :
   · have h := testVector f 1 norm_one
     simpa [f] using h
   · simp [Real.norm_eq_abs, abs_of_neg hx]
-```
--/
 
 /-!
 ### Exercise 6.5 — Separating two vectors
+
+[Page 53](books/FunctionalAnalysis.pdf#page=53) · [Practice](study/FunctionalAnalysis/?page=53)
 
 Given distinct $`x,y\in E`, prove that some $`f\in E^*` satisfies $`\|f\|=1` and $`f(y)<f(x)`.
 
@@ -1195,20 +1079,18 @@ $$`f(x)-f(y)=f(x-y)=\|x-y\|>0.`
 The first equality is linearity, the second is the prescribed value, and positivity follows from definiteness. The strict comparison is exactly $`f(y)<f(x)`.
 
 *Reading note.* In particular, if every continuous linear functional takes equal values at two points, the points must coincide.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=53) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L978)
-
-```
 theorem separateVectors (x y : E) (h : x ≠ y) :
     ∃ f : E →L[ℝ] ℝ, ‖f‖ = 1 ∧ f y < f x := by
   obtain ⟨f,hf,k⟩ := normingReading (x-y) (sub_ne_zero.mpr h)
   rw [map_sub] at k
   exact ⟨f,hf,sub_pos.mp (k.symm ▸ norm_pos_iff.mpr (sub_ne_zero.mpr h))⟩
-```
--/
 
 /-!
 ### Exercise 6.6 — Recovering a ball from scalar tests
+
+[Page 54](books/FunctionalAnalysis.pdf#page=54) · [Practice](study/FunctionalAnalysis/?page=54)
 
 For $`r\ge0`, show $`\|x\|\le r` exactly when $`|f(x)|\le r` for every $`f\in E^*` with $`\|f\|\le1`.
 
@@ -1221,10 +1103,8 @@ Conversely, suppose all scalar tests pass. For $`x=0` the required inequality fo
 $$`\|x\|=\big|\|x\|\big|=|f(x)|\le r.`
 
 *Reading note.* The universal quantifier is essential. Any one reading may miss a component lying in its kernel.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=54) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1000)
-
-```
 theorem recoverNorm (x : E) (r : ℝ) (hr : 0 ≤ r) :
     ‖x‖ ≤ r ↔ ∀ f : E →L[ℝ] ℝ, ‖f‖ ≤ 1 → |f x| ≤ r := by
   constructor
@@ -1234,13 +1114,13 @@ theorem recoverNorm (x : E) (r : ℝ) (hr : 0 ≤ r) :
     · simpa [hx] using hr
     obtain ⟨f,hf,k⟩ := normingReading x hx
     simpa only [k, abs_of_nonneg (norm_nonneg x)] using h f hf.le
-```
--/
 
 /-!
 ### Workshop 6.7 — A linear lower estimate
 
-Given $`x\ne0` and a perturbation $`y`, find a functional $`f` with $`\|f\|=1`, $`f(x)=\|x\|` and
+[Page 55](books/FunctionalAnalysis.pdf#page=55) · [Practice](study/FunctionalAnalysis/?page=55)
+
+Given $`x\ne0`, choose a single functional $`f` of norm one with $`f(x)=\|x\|` such that for every perturbation $`y`,
 
 $$`\|x+y\|\ge\|x\|+f(y).`
 
@@ -1253,20 +1133,17 @@ $$`\|x\|+f(y)=f(x)+f(y)=f(x+y)\le\|x+y\|.`
 This single functional works for every perturbation $`y`, since its choice depended only on $`x`. At $`y=0` the estimate is an equality.
 
 *Reading note.* At a unit vector $`x` the level set $`f=1` touches the closed unit ball. The entire ball lies in the half-space $`f\le1`.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=55) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1028)
-
-```
-theorem supportEstimate (x y : E) (hx : x ≠ 0) :
+theorem supportEstimate (x : E) (hx : x ≠ 0) :
     ∃ f : E →L[ℝ] ℝ, ‖f‖ = 1 ∧ f x = ‖x‖ ∧
-      ‖x‖ + f y ≤ ‖x + y‖ := by
+      ∀ y : E, ‖x‖ + f y ≤ ‖x + y‖ := by
   obtain ⟨f,hf,k⟩ := normingReading x hx
   refine ⟨f,hf,k,?_⟩
+  intro y
   have h := (le_abs_self _).trans (functionalReading f hf.le (x+y))
   rwa [map_add, k] at h
 end
-```
--/
 
 /-!
 ## 7. Baire and uniform boundedness
@@ -1280,20 +1157,12 @@ Let $`E` be a real normed space, complete where specified, and $`F` another real
 Write $`B(a,r)=\{z:\|z-a\|<r\}`. A set has nonempty interior when it contains such a ball with $`r>0`.
 
 *Scope.* Real normed spaces. Completeness is needed on the input side.
-
- * [Theorem 7.1 · A closed cover contains a ball](books/FunctionalAnalysis.pdf#page=57)
- * [Lemma 7.2 · Closed sets of safe inputs](books/FunctionalAnalysis.pdf#page=58)
- * [Lemma 7.3 · Countably many thresholds suffice](books/FunctionalAnalysis.pdf#page=59)
- * [Lemma 7.4 · Moving the ball to zero](books/FunctionalAnalysis.pdf#page=60)
- * [Theorem 7.5 · Uniform boundedness](books/FunctionalAnalysis.pdf#page=61)
- * [Example 7.6 · A shrinking gain](books/FunctionalAnalysis.pdf#page=62)
- * [Exercise 7.7 · One input defeats all bounds](books/FunctionalAnalysis.pdf#page=63)
- * [Exercise 7.8 · Convergent readings](books/FunctionalAnalysis.pdf#page=64)
- * [Workshop 7.9 · Stability of a pointwise limit](books/FunctionalAnalysis.pdf#page=65)
 -/
 
 /-!
 ### Theorem 7.1 — A closed cover contains a ball
+
+[Page 57](books/FunctionalAnalysis.pdf#page=57) · [Practice](study/FunctionalAnalysis/?page=57)
 
 If a Banach space $`E` is covered by closed sets $`S_0,S_1,\ldots`, some $`S_n` contains $`B(a,r)` with $`r>0`.
 
@@ -1302,10 +1171,8 @@ If a Banach space $`E` is covered by closed sets $`S_0,S_1,\ldots`, some $`S_n` 
 Start inside $`B(0,1)` and repeat in the interior of the previous closed ball. Require the radius at step $`n` to be at most $`2^{-n}`. The centers form a Cauchy sequence since all subsequent centers lie in the same shrinking ball. By completeness they converge. Each closed ball contains the limit, which therefore avoids every $`S_n`, contradicting the cover.
 
 *Reading note.* Lean uses the closed-cover form of Baire's theorem and extracts a metric ball from the interior point.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=57) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1061)
-
-```
 section
 variable {E F ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -1318,11 +1185,11 @@ theorem closedCoverBall [CompleteSpace E] (S : ℕ → Set E)
   obtain ⟨r, hr, h⟩ := Metric.mem_nhds_iff.mp
     (mem_interior_iff_mem_nhds.mp ha)
   exact ⟨n, a, r, hr, h⟩
-```
--/
 
 /-!
 ### Lemma 7.2 — Closed sets of safe inputs
+
+[Page 58](books/FunctionalAnalysis.pdf#page=58) · [Practice](study/FunctionalAnalysis/?page=58)
 
 For $`n\in\mathbb N`, define $`S_n=\{x:\|T_i x\|\le n\text{ for every }i\}`. Prove $`S_n` is closed.
 
@@ -1331,10 +1198,8 @@ For $`n\in\mathbb N`, define $`S_n=\{x:\|T_i x\|\le n\text{ for every }i\}`. Pro
 An input lies in $`S_n` exactly when it passes every one of these tests. This expresses $`S_n` as an intersection of closed sets. Its complement is a union of open sets and hence open, regardless of the size of $`I`.
 
 *Reading note.* Keeping the endpoint $`n` is useful. A strict inequality would give open conditions and arbitrary intersections of open sets need not be open.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=58) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1086)
-
-```
 def commonLevel (T : ι → E →L[ℝ] F) (n : ℕ) : Set E :=
   {x | ∀ i, ‖T i x‖ ≤ (n : ℝ)}
 
@@ -1344,11 +1209,11 @@ lemma commonClosed (T : ι → E →L[ℝ] F) (n : ℕ) :
   rw [Set.setOf_forall]
   exact isClosed_iInter fun i =>
     isClosed_le (T i).continuous.norm continuous_const
-```
--/
 
 /-!
 ### Lemma 7.3 — Countably many thresholds suffice
+
+[Page 59](books/FunctionalAnalysis.pdf#page=59) · [Practice](study/FunctionalAnalysis/?page=59)
 
 Suppose each $`x` has some real bound $`M_x` with $`\|T_i x\|\le M_x` for every $`i`. Then the sets $`S_n` cover $`E`.
 
@@ -1357,10 +1222,8 @@ Suppose each $`x` has some real bound $`M_x` with $`\|T_i x\|\le M_x` for every 
 The choice of $`n` is allowed to depend on $`x`. The available thresholds are the same countable list for every input, so the closed-cover theorem applies once the domain is complete.
 
 *Reading note.* The countability condition in Baire's theorem concerns the thresholds. Even an uncountable family of operators gives just one closed set for each threshold.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=59) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1108)
-
-```
 lemma commonCover (T : ι → E →L[ℝ] F)
     (h : ∀ x, ∃ M : ℝ, ∀ i, ‖T i x‖ ≤ M) :
     ⋃ n, commonLevel T n = Set.univ := by
@@ -1369,11 +1232,11 @@ lemma commonCover (T : ι → E →L[ℝ] F)
   obtain ⟨M, hM⟩ := h x
   obtain ⟨n, hn⟩ := exists_nat_gt M
   exact Set.mem_iUnion.mpr ⟨n, fun i => (hM i).trans hn.le⟩
-```
--/
 
 /-!
 ### Lemma 7.4 — Moving the ball to zero
+
+[Page 60](books/FunctionalAnalysis.pdf#page=60) · [Practice](study/FunctionalAnalysis/?page=60)
 
 Assume $`B(a,r)\subseteq S_n`. For $`\|z\|<r` prove $`\|T_i z\|\le 2n` for every $`i`.
 
@@ -1384,10 +1247,8 @@ $$`\|T_i z\|=\|T_i(a+z)-T_i a\|\le\|T_i(a+z)\|+\|T_i a\|\le 2n.`
 The equality uses additivity and the inequality uses the triangle inequality. The new estimate holds on a ball centered where scalar multiplication can now be used directly.
 
 *Reading note.* Bounding the readings separately costs a factor of two. We only need a finite common estimate.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=60) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1131)
-
-```
 lemma centerBounds (T : ι → E →L[ℝ] F) {n : ℕ} {a : E} {r : ℝ}
     (h : Metric.ball a r ⊆ commonLevel T n)
     (z : E) (hz : ‖z‖ < r) (i : ι) : ‖T i z‖ ≤ 2 * n := by
@@ -1398,11 +1259,11 @@ lemma centerBounds (T : ι → E →L[ℝ] F) {n : ℕ} {a : E} {r : ℝ}
   have e : T i z = T i (a + z) - T i a := by simp
   rw [e]
   exact (norm_sub_le _ _).trans (by linarith)
-```
--/
 
 /-!
 ### Theorem 7.5 — Uniform boundedness
+
+[Page 61](books/FunctionalAnalysis.pdf#page=61) · [Practice](study/FunctionalAnalysis/?page=61)
 
 On a real Banach space $`E`, a pointwise bounded family of continuous linear maps into $`F` satisfies $`\|T_i\|\le C` for a common finite constant $`C`.
 
@@ -1412,9 +1273,9 @@ $$`(r/2)\|T_i x\|\le 2n.`
 
 Divide by $`r/2`. This gives the common bound $`C=4n/r` on the unit sphere. For every nonzero input apply the bound to its normalization. The zero input maps to zero. This proves the operator norm bound even when $`E` has no unit vectors.
 
-[Study the solution](study/FunctionalAnalysis/?page=61) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1154)
+*Reading note.* Pointwise bounds choose a constant after seeing the vector. The conclusion chooses one constant before seeing either the index or the unit vector. Exercise 17.4 uses precisely this order.
+-/
 
-```
 theorem uniformOperators [CompleteSpace E] (T : ι → E →L[ℝ] F)
     (h : ∀ x, ∃ M : ℝ, ∀ i, ‖T i x‖ ≤ M) :
     ∃ C : ℝ, ∀ i, ‖T i‖ ≤ C := by
@@ -1429,11 +1290,11 @@ theorem uniformOperators [CompleteSpace E] (T : ι → E →L[ℝ] F)
   have e := centerBounds T hb _ hz i
   rw [map_smul, norm_smul, Real.norm_of_nonneg (by positivity)] at e
   exact (le_div_iff₀ (by positivity)).mpr (by rwa [mul_comm])
-```
--/
 
 /-!
 ### Example 7.6 — A shrinking gain
+
+[Page 62](books/FunctionalAnalysis.pdf#page=62) · [Practice](study/FunctionalAnalysis/?page=62)
 
 For the real linear readings $`T_n x=x/(n+1)` show directly that $`\|T_n x\|\le\|x\|` for every real $`x` and natural $`n`.
 
@@ -1442,20 +1303,18 @@ For the real linear readings $`T_n x=x/(n+1)` show directly that $`\|T_n x\|\le\
 This supplies a pointwise bound $`M_x=\|x\|`. It also happens to be exactly the form of an operator estimate with constant one. At $`n=0` the reading reproduces the input, so the common gain cannot be reduced below one.
 
 *Reading note.* A direct estimate can deliver a sharp constant. The existence argument through Baire's theorem has no reason to choose the largest possible ball.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=62) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1181)
-
-```
 theorem shrinkingFamily (x : ℝ) (n : ℕ) :
     ‖x / ((n : ℝ) + 1)‖ ≤ ‖x‖ := by
   rw [norm_div, Real.norm_of_nonneg (show 0 ≤ (n : ℝ) + 1 by positivity)]
   apply div_le_self (norm_nonneg x)
   exact le_add_of_nonneg_left (Nat.cast_nonneg n)
-```
--/
 
 /-!
 ### Exercise 7.7 — One input defeats all bounds
+
+[Page 63](books/FunctionalAnalysis.pdf#page=63) · [Practice](study/FunctionalAnalysis/?page=63)
 
 On a Banach space $`E`, suppose that for every $`C` some $`i` has $`\|T_i\|>C`. Find a single $`x` for which every real $`M` is exceeded by some $`\|T_i x\|`.
 
@@ -1466,10 +1325,8 @@ On a Banach space $`E`, suppose that for every $`C` some $`i` has $`\|T_i\|>C`. 
 Now use the hypothesis at that particular $`C`. Its index satisfies both a strict lower bound and the opposite weak upper bound, a contradiction.
 
 *Reading note.* A separate large reading at a different input for each index would give much less information. The witness $`x` here stays fixed.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=63) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1201)
-
-```
 theorem badInput [CompleteSpace E] (T : ι → E →L[ℝ] F)
     (h : ∀ C : ℝ, ∃ i, C < ‖T i‖) :
     ∃ x, ∀ M : ℝ, ∃ i, M < ‖T i x‖ := by
@@ -1477,11 +1334,11 @@ theorem badInput [CompleteSpace E] (T : ι → E →L[ℝ] F)
   obtain ⟨C, hC⟩ := uniformOperators T h'
   obtain ⟨i, hi⟩ := h C
   exact (hC i).not_gt hi
-```
--/
 
 /-!
 ### Exercise 7.8 — Convergent readings
+
+[Page 64](books/FunctionalAnalysis.pdf#page=64) · [Practice](study/FunctionalAnalysis/?page=64)
 
 Let $`E` be Banach. Suppose $`T_n x\to f(x)` in $`F` for every $`x\in E`. Prove that the operator norms $`\|T_n\|` are bounded.
 
@@ -1492,10 +1349,8 @@ Let $`E` be Banach. Suppose $`T_n x\to f(x)` in $`F` for every $`x\in E`. Prove 
 Since the argument applies to each input, the family is pointwise bounded. Apply uniform boundedness to obtain a bound on the operator norms.
 
 *Reading note.* Convergence can have a different starting index on each input. There is no need to make these indices agree.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=64) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1223)
-
-```
 theorem strongBound [CompleteSpace E] (T : ℕ → E →L[ℝ] F) (f : E → F)
     (h : ∀ x, Filter.Tendsto (fun n => T n x) Filter.atTop (nhds (f x))) :
     ∃ C : ℝ, ∀ n, ‖T n‖ ≤ C := by
@@ -1503,11 +1358,11 @@ theorem strongBound [CompleteSpace E] (T : ℕ → E →L[ℝ] F) (f : E → F)
   intro x
   obtain ⟨M, hM⟩ := (h x).norm.bddAbove_range
   exact ⟨M, fun n => hM (Set.mem_range_self n)⟩
-```
--/
 
 /-!
 ### Workshop 7.9 — Stability of a pointwise limit
+
+[Page 65](books/FunctionalAnalysis.pdf#page=65) · [Practice](study/FunctionalAnalysis/?page=65)
 
 Assume $`E` is Banach and $`T_n x\to f(x)` for every $`x`. Prove that some $`C` satisfies $`\|f(x)-f(y)\|\le C\|x-y\|` simultaneously for all $`x,y`.
 
@@ -1520,10 +1375,8 @@ $$`\|T_n x-T_n y\|=\|T_n(x-y)\|\le C\|x-y\|.`
 The left side tends to $`\|f(x)-f(y)\|` by continuity of subtraction and norm. The closed ray ending at the fixed right side contains every term and hence the limit. The choice of $`C` preceded both inputs.
 
 *Reading note.* This controls measurement errors in the limiting device without a rate of convergence.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=65) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1247)
-
-```
 theorem limitStability [CompleteSpace E] (T : ℕ → E →L[ℝ] F) (f : E → F)
     (h : ∀ x, Filter.Tendsto (fun n => T n x) Filter.atTop (nhds (f x))) :
     ∃ C : ℝ, ∀ x y, ‖f x - f y‖ ≤ C * ‖x - y‖ := by
@@ -1536,8 +1389,6 @@ theorem limitStability [CompleteSpace E] (T : ℕ → E →L[ℝ] F) (f : E → 
   rw [← map_sub]
   exact (T n).le_of_opNorm_le_of_le (hC n) le_rfl
 end
-```
--/
 
 /-!
 ## 8. Open maps and closed graphs
@@ -1551,43 +1402,22 @@ Throughout, $`E,F` are real Banach spaces unless a weaker condition is specified
 For a linear rule $`S` whose continuity is in question, examine its graph $`\{(x,Sx):x\in E\}` in the product space with norm $`\|(x,y)\|=\max(\|x\|,\|y\|)`.
 
 *Scope.* Real Banach spaces and everywhere-defined linear maps.
-
- * [Lemma 8.1 · Cutting a residual in half](books/FunctionalAnalysis.pdf#page=67)
- * [Theorem 8.2 · From approximate to exact solutions](books/FunctionalAnalysis.pdf#page=68)
- * [Theorem 8.3 · Open mapping](books/FunctionalAnalysis.pdf#page=69)
- * [Corollary 8.4 · Bounded inverse](books/FunctionalAnalysis.pdf#page=70)
- * [Theorem 8.5 · Recognizing continuity from the graph](books/FunctionalAnalysis.pdf#page=71)
- * [Example 8.6 · A sharp lifting constant](books/FunctionalAnalysis.pdf#page=72)
- * [Exercise 8.7 · Comparing two solutions](books/FunctionalAnalysis.pdf#page=73)
- * [Exercise 8.8 · Pulling back a dense set](books/FunctionalAnalysis.pdf#page=74)
- * [Workshop 8.9 · An implicitly defined solver](books/FunctionalAnalysis.pdf#page=75)
 -/
-
-/-!
-### Live proof 8
-
-A left and a right inverse must agree. Insert the right inverse equation into the argument of the left inverse, then cancel the resulting composite.
--/
-
-theorem inverseAgreement {E F : Type} (T : E → F) (L R : F → E)
-    (hl : ∀ x, L (T x) = x) (hr : ∀ y, T (R y) = y) (y : F) :
-    L y = R y := by
-  exact (congrArg L (hr y)).symm.trans (hl (R y))
 
 /-!
 ### Lemma 8.1 — Cutting a residual in half
 
-Suppose $`T:E\to F` is surjective and $`F` is complete. There exists $`C\ge0` such that each $`y` admits $`x` with $`\|Tx-y\|\le\|y\|/2` and $`\|x\|\le C\|y\|`.
+[Page 67](books/FunctionalAnalysis.pdf#page=67) · [Practice](study/FunctionalAnalysis/?page=67)
+
+Let $`T:E\to F` be a surjective bounded linear map of real normed spaces. Assume $`F` is complete. There exists $`C\ge0` such that each $`y` admits $`x` with $`\|Tx-y\|\le\|y\|/2` and $`\|x\|\le C\|y\|`.
 
 *Proof.* The closed sets $`\overline{T(B(0,n))}` cover $`F` by surjectivity. Baire gives a ball $`B(a,r)` in one of them. For $`\|z\|<r`, approximate $`a+z` and $`a` separately by images of inputs of norm below $`n`. Subtraction places $`z` in $`\overline{T(B(0,2n))}`.
 
 For $`y\ne0` take $`z=ry/(2\|y\|)`. Choose $`u` of norm below $`2n` with $`\|Tu-z\|<r/4`. Scaling $`u` by $`2\|y\|/r` gives the required $`x` with $`C=4n/r`. Use $`x=0` at zero.
 
 *Reading note.* The domain need not be complete for this step.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=67) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1284)
-
-```
 section
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -1598,31 +1428,29 @@ theorem halfResidual (T : E →L[ℝ] F) (h : Function.Surjective T) :
     ∃ C ≥ (0 : ℝ), ∀ y, ∃ x,
       dist (T x) y ≤ 1 / 2 * ‖y‖ ∧ ‖x‖ ≤ C * ‖y‖ :=
   T.exists_approx_preimage_norm_le h
-```
--/
 
 /-!
 ### Theorem 8.2 — From approximate to exact solutions
 
-If $`T:E\to F` is surjective, some $`C>0` works for every $`y` in the conclusion $`Tx=y` and $`\|x\|\le C\|y\|` for at least one $`x`.
+[Page 68](books/FunctionalAnalysis.pdf#page=68) · [Practice](study/FunctionalAnalysis/?page=68)
+
+For a surjective bounded linear map $`T:E\to F` between real Banach spaces, some $`C>0` works for every $`y` in the conclusion $`Tx=y` and $`\|x\|\le C\|y\|` for at least one $`x`.
 
 *Proof.* Begin with $`r_0=y`. Use the previous lemma with constant $`K` repeatedly. Choose $`x_j` with $`\|x_j\|\le K\|r_j\|` and put $`r_{j+1}=r_j-Tx_j`, so $`\|r_{j+1}\|\le\|r_j\|/2`. By induction $`\|r_j\|\le 2^{-j}\|y\|`.
 
 Thus the sum of input norms is at most $`2K\|y\|`. The partial sums are Cauchy and completeness of $`E` supplies their limit $`x`. Applying $`T` to the sum through $`x_j` gives $`y-r_{j+1}` by cancellation. Continuity gives $`Tx=y` and the norm estimate passes to the limit. Take $`C=2K+1`.
 
 *Reading note.* This proof chooses one small solution. Others can differ by arbitrary kernel elements.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=68) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1307)
-
-```
 theorem controlledLift (T : E →L[ℝ] F) (h : Function.Surjective T) :
     ∃ C > (0 : ℝ), ∀ y, ∃ x, T x = y ∧ ‖x‖ ≤ C * ‖y‖ :=
   T.exists_preimage_norm_le h
-```
--/
 
 /-!
 ### Theorem 8.3 — Open mapping
+
+[Page 69](books/FunctionalAnalysis.pdf#page=69) · [Practice](study/FunctionalAnalysis/?page=69)
 
 A surjective continuous linear map between Banach spaces sends every open set $`U` to an open set.
 
@@ -1631,18 +1459,16 @@ A surjective continuous linear map between Banach spaces sends every open set $`
 For a point $`w` with $`\|w-y\|<r/C`, solve $`Tv=w-y` with $`\|v\|\le C\|w-y\|<r`. Then $`x+v\in U` and $`T(x+v)=w`. We have put a ball of positive radius around $`y` inside $`T(U)`. This proves openness.
 
 *Reading note.* The preimage estimate is applied to a difference of data. Applying it directly to $`w` would give no control of the distance from the original solution $`x`.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=69) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1323)
-
-```
 theorem openBanach (T : E →L[ℝ] F) (h : Function.Surjective T)
     {U : Set E} (hu : IsOpen U) : IsOpen (T '' U) :=
   T.isOpenMap h U hu
-```
--/
 
 /-!
 ### Corollary 8.4 — Bounded inverse
+
+[Page 70](books/FunctionalAnalysis.pdf#page=70) · [Practice](study/FunctionalAnalysis/?page=70)
 
 If a linear bijection $`T:E\to F` is continuous, then the inverse linear map $`T^{-1}:F\to E` is continuous.
 
@@ -1651,18 +1477,16 @@ If a linear bijection $`T:E\to F` is continuous, then the inverse linear map $`T
 The preimage of $`U` under the inverse is therefore $`T(U)`. By open mapping this is open in $`F`, and we have verified continuity. Since the inverse is linear, continuity is equivalent to boundedness.
 
 *Reading note.* Lean starts with a linear equivalence, which carries the inverse and the two inverse identities. Continuity of the forward map is still a separate hypothesis.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=70) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1339)
-
-```
 theorem inverseBanach (T : E ≃ₗ[ℝ] F) (h : Continuous T) :
     Continuous T.symm :=
   T.continuous_symm h
-```
--/
 
 /-!
 ### Theorem 8.5 — Recognizing continuity from the graph
+
+[Page 71](books/FunctionalAnalysis.pdf#page=71) · [Practice](study/FunctionalAnalysis/?page=71)
 
 An everywhere-defined linear map $`S:E\to F` is continuous exactly when its graph $`G` is closed in $`E\times F`.
 
@@ -1671,10 +1495,8 @@ An everywhere-defined linear map $`S:E\to F` is continuous exactly when its grap
 Conversely a closed $`G` is a Banach space, being a closed subspace of a complete product. The first projection $`G\to E` is linear, continuous and bijective, since each $`x` has precisely one partner $`Sx`. Its inverse $`x\mapsto(x,Sx)` is continuous by bounded inverse. Composing with second projection proves continuity of $`S`.
 
 *Reading note.* The assumption that $`S` is defined on all of $`E` ensures the projection is onto the given Banach space.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=71) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1355)
-
-```
 theorem graphTest (T : E →ₗ[ℝ] F) :
     Continuous T ↔ IsClosed (T.graph : Set (E × F)) := by
   constructor
@@ -1682,11 +1504,11 @@ theorem graphTest (T : E →ₗ[ℝ] F) :
     change IsClosed {p : E × F | p.2 = T p.1}
     exact isClosed_eq continuous_snd (h.comp continuous_fst)
   · exact T.continuous_of_isClosed_graph
-```
--/
 
 /-!
 ### Example 8.6 — A sharp lifting constant
+
+[Page 72](books/FunctionalAnalysis.pdf#page=72) · [Practice](study/FunctionalAnalysis/?page=72)
 
 For $`T:\mathbb R\to\mathbb R` given by $`Tx=3x`, solve $`Tx=y` and verify that the solution has norm $`\|y\|/3`.
 
@@ -1697,19 +1519,17 @@ $$`\|x\|=|y/3|=|y|/|3|=\|y\|/3.`
 Here every nonzero datum achieves the same ratio of input norm to output norm. For instance $`y=3` gives $`x=1` and rules out any constant smaller than $`1/3` in the estimate.
 
 *Reading note.* The open unit interval maps to $`(-3,3)`. The factor controlling inverse lengths is the reciprocal of the factor by which the image expands.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=72) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1377)
-
-```
 theorem tripleLift (y : ℝ) :
     ∃ x : ℝ, 3 * x = y ∧ ‖x‖ = ‖y‖ / 3 := by
   refine ⟨y / 3, by ring, ?_⟩
   norm_num [norm_div]
-```
--/
 
 /-!
 ### Exercise 8.7 — Comparing two solutions
+
+[Page 73](books/FunctionalAnalysis.pdf#page=73) · [Practice](study/FunctionalAnalysis/?page=73)
 
 Suppose $`T` is bijective. Prove that some $`C>0` satisfies $`\|x-z\|\le C\|Tx-Tz\|` for all $`x,z`.
 
@@ -1718,10 +1538,8 @@ Suppose $`T` is bijective. Prove that some $`C>0` satisfies $`\|x-z\|\le C\|Tx-T
 *Solution.* Surjectivity supplies $`C`. For arbitrary $`x,z` use the theorem to obtain $`u` with $`Tu=T(x-z)` and $`\|u\|\le C\|T(x-z)\|`. Injectivity forces $`u=x-z`. Replacing $`u` by this value and expanding $`T(x-z)` gives the estimate.
 
 *Reading note.* Both assumptions matter to the argument. Surjectivity gives a choice of small solution and injectivity identifies that choice with the difference we want to bound.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=73) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1394)
-
-```
 theorem stableInverse (T : E →L[ℝ] F) (h : Function.Bijective T) :
     ∃ C > (0 : ℝ), ∀ x z, ‖x - z‖ ≤ C * ‖T x - T z‖ := by
   obtain ⟨C, hC, H⟩ := controlledLift T h.2
@@ -1729,11 +1547,11 @@ theorem stableInverse (T : E →L[ℝ] F) (h : Function.Bijective T) :
   rw [← map_sub]
   obtain ⟨u, hu, hb⟩ := H (T (x - z))
   rwa [h.1 hu] at hb
-```
--/
 
 /-!
 ### Exercise 8.8 — Pulling back a dense set
+
+[Page 74](books/FunctionalAnalysis.pdf#page=74) · [Practice](study/FunctionalAnalysis/?page=74)
 
 If $`T` is surjective and $`S\subseteq F` is dense, show that $`T^{-1}(S)` is dense in $`E`.
 
@@ -1744,19 +1562,17 @@ If $`T` is surjective and $`S\subseteq F` is dense, show that $`T^{-1}(S)` is de
 This works for every such $`U`. Equivalently, the closure of the preimage is all of $`E`. Lean uses the identity $`\overline{T^{-1}(S)}=T^{-1}(\overline S)` for this continuous open map.
 
 *Reading note.* A dense collection of data therefore has solutions arbitrarily near every input.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=74) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1416)
-
-```
 theorem densePreimage (T : E →L[ℝ] F) (h : Function.Surjective T)
     {S : Set F} (hs : Dense S) : Dense (T ⁻¹' S) := by
   rw [dense_iff_closure_eq, T.closure_preimage h, hs.closure_eq]
   exact Set.preimage_univ
-```
--/
 
 /-!
 ### Workshop 8.9 — An implicitly defined solver
+
+[Page 75](books/FunctionalAnalysis.pdf#page=75) · [Practice](study/FunctionalAnalysis/?page=75)
 
 Let $`A:F\to E` and $`B:E\to E` be continuous linear maps with $`A` injective. A linear solver $`S:E\to F` satisfies $`A(Sx)=Bx` at every input. Prove $`S` is continuous.
 
@@ -1769,10 +1585,8 @@ $$`G=\{(x,y):Ay=Bx\}.`
 Both sides of the test depend continuously on the pair, so the equality set is closed. The closed graph theorem now gives continuity of the solver.
 
 *Reading note.* The argument requires no inverse of $`A` defined on the whole data space. The hypothesis on $`S` already places the data $`Bx` in the range of $`A`.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=75) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1437)
-
-```
 theorem implicitSolution (A : F →L[ℝ] E) (ha : Function.Injective A)
     (B : E →L[ℝ] E) (T : E →ₗ[ℝ] F) (h : ∀ x, A (T x) = B x) :
     Continuous T := by
@@ -1786,8 +1600,6 @@ theorem implicitSolution (A : F →L[ℝ] E) (ha : Function.Injective A)
   exact isClosed_eq (A.continuous.comp continuous_snd)
     (B.continuous.comp continuous_fst)
 end
-```
--/
 
 /-!
 ## 9. Real inner products
@@ -1801,19 +1613,12 @@ A real inner product on a vector space $`H` assigns a scalar $`\langle x,y\rangl
 Two vectors are orthogonal when their inner product vanishes. A unit vector has norm one. A family of unit vectors is orthonormal if distinct members are orthogonal. We work directly from these rules. The identities hold even when Cauchy sequences in $`H` can fail to converge.
 
 *Scope.* Real inner products. No assumption of completeness or finite dimension.
-
- * [Lemma 9.1 · Squaring a sum](books/FunctionalAnalysis.pdf#page=77)
- * [Theorem 9.2 · Polarization](books/FunctionalAnalysis.pdf#page=78)
- * [Theorem 9.3 · The parallelogram law](books/FunctionalAnalysis.pdf#page=79)
- * [Theorem 9.4 · The squared Cauchy--Schwarz inequality](books/FunctionalAnalysis.pdf#page=80)
- * [Example 9.5 · Reading a pair of diagonals](books/FunctionalAnalysis.pdf#page=81)
- * [Exercise 9.6 · Detecting a right angle](books/FunctionalAnalysis.pdf#page=82)
- * [Exercise 9.7 · A test for equal sides](books/FunctionalAnalysis.pdf#page=83)
- * [Workshop 9.8 · Two orthogonal measurements](books/FunctionalAnalysis.pdf#page=84)
 -/
 
 /-!
 ### Lemma 9.1 — Squaring a sum
+
+[Page 77](books/FunctionalAnalysis.pdf#page=77) · [Practice](study/FunctionalAnalysis/?page=77)
 
 Show that $`\|x+y\|^2=\|x\|^2+2\langle x,y\rangle+\|y\|^2` for all $`x,y\in H`.
 
@@ -1824,10 +1629,8 @@ $$`\langle x,x\rangle+\langle x,y\rangle+\langle y,x\rangle+\langle y,y\rangle.`
 The outside terms are squared norms. The two middle terms coincide by symmetry and hence sum to twice the same scalar.
 
 *Reading note.* The familiar square expansion remains valid when ordinary multiplication of two vectors is replaced by an inner product. The output of that pairing is always a scalar.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=77) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1477)
-
-```
 section
 open scoped RealInnerProductSpace
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -1838,11 +1641,11 @@ lemma squareSum (x y : H) :
     inner_add_right, inner_add_right, real_inner_comm y x,
     real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
   ring
-```
--/
 
 /-!
 ### Theorem 9.2 — Polarization
+
+[Page 78](books/FunctionalAnalysis.pdf#page=78) · [Practice](study/FunctionalAnalysis/?page=78)
 
 Recover the real inner product using only norms by proving
 
@@ -1851,19 +1654,17 @@ $$`\langle x,y\rangle=\frac{\|x+y\|^2-\|x-y\|^2}{4}.`
 *Proof.* Apply the square expansion once to $`x,y` and once to $`x,-y`. Negating $`y` leaves its squared norm unchanged and negates its inner product with $`x`. Subtract the second expansion from the first. The two individual squared lengths disappear. The remaining cross terms contribute $`2\langle x,y\rangle-(-2\langle x,y\rangle)=4\langle x,y\rangle`. Divide by four.
 
 *Reading note.* Consequently two real inner products inducing the same norm must agree on every pair. The sign of the recovered number records which diagonal is longer.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=78) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1500)
-
-```
 theorem recoverInner (x y : H) :
     ⟪x, y⟫ = (‖x + y‖ ^ 2 - ‖x - y‖ ^ 2) / 4 := by
   rw [squareSum, norm_sub_sq_real]
   ring
-```
--/
 
 /-!
 ### Theorem 9.3 — The parallelogram law
+
+[Page 79](books/FunctionalAnalysis.pdf#page=79) · [Practice](study/FunctionalAnalysis/?page=79)
 
 Prove that for every $`x,y` the sum of the squared diagonal lengths in their parallelogram equals the sum of the four squared side lengths.
 
@@ -1872,19 +1673,17 @@ $$`\|x+y\|^2+\|x-y\|^2=2(\|x\|^2+\|y\|^2).`
 *Proof.* At the vertex where the sides $`x` and $`y` meet, the opposite vertex is $`x+y`. The other diagonal joins $`y` to $`x`, so its displacement is $`x-y`. Expand both squared lengths. Adding cancels the opposite terms $`2\langle x,y\rangle` and $`-2\langle x,y\rangle`. Each side length squared occurs twice, giving the identity.
 
 *Reading note.* This supplies a necessary test for a proposed norm to come from an inner product. One pair violating the identity is enough to rule it out.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=79) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1517)
-
-```
 theorem diagonalSquares (x y : H) :
     ‖x + y‖ ^ 2 + ‖x - y‖ ^ 2 = 2 * (‖x‖ ^ 2 + ‖y‖ ^ 2) := by
   rw [squareSum, norm_sub_sq_real]
   ring
-```
--/
 
 /-!
 ### Theorem 9.4 — The squared Cauchy–Schwarz inequality
+
+[Page 80](books/FunctionalAnalysis.pdf#page=80) · [Practice](study/FunctionalAnalysis/?page=80)
 
 For all $`x,y` prove $`\langle x,y\rangle^2\le\|x\|^2\|y\|^2`.
 
@@ -1895,19 +1694,17 @@ $$`0\le \|x-cy\|^2=\|x\|^2-2c\langle x,y\rangle+c^2\|y\|^2.`
 Substitute the definition of $`c`. The last two terms combine to $`-\langle x,y\rangle^2/\|y\|^2`. Multiply by the positive denominator and rearrange to obtain the claim.
 
 *Reading note.* The coefficient $`c` makes the residual orthogonal to $`y`. Lean uses the inner-product inequality and rewrites both self-pairings as squared norms.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=80) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1536)
-
-```
 theorem innerBound (x y : H) :
     ⟪x, y⟫ ^ 2 ≤ ‖x‖ ^ 2 * ‖y‖ ^ 2 := by
   simpa only [pow_two, real_inner_self_eq_norm_mul_norm] using
     real_inner_mul_inner_self_le x y
-```
--/
 
 /-!
 ### Example 9.5 — Reading a pair of diagonals
+
+[Page 81](books/FunctionalAnalysis.pdf#page=81) · [Practice](study/FunctionalAnalysis/?page=81)
 
 The diagonals satisfy $`\|x+y\|=5` and $`\|x-y\|=3`. Compute the inner product of the sides.
 
@@ -1918,19 +1715,17 @@ $$`\langle x,y\rangle=(5^2-3^2)/4=(25-9)/4=4.`
 Notice why the labels on the lengths matter. Reversing the direction of $`y` interchanges the lengths of the sum and difference, and reverses the sign of the inner product. The two lengths without their labels would determine only the absolute value.
 
 *Reading note.* The numbers are consistent even on a line. As real vectors $`4` and $`1` have sum $`5` and difference $`3`.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=81) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1555)
-
-```
 theorem readDiagonals (x y : H) (ha : ‖x + y‖ = 5)
     (hb : ‖x - y‖ = 3) : ⟪x, y⟫ = 4 := by
   rw [recoverInner, ha, hb]
   norm_num
-```
--/
 
 /-!
 ### Exercise 9.6 — Detecting a right angle
+
+[Page 82](books/FunctionalAnalysis.pdf#page=82) · [Practice](study/FunctionalAnalysis/?page=82)
 
 Prove that $`\|x-y\|^2=\|x\|^2+\|y\|^2` holds exactly when $`\langle x,y\rangle=0`.
 
@@ -1939,19 +1734,17 @@ Prove that $`\|x-y\|^2=\|x\|^2+\|y\|^2` holds exactly when $`\langle x,y\rangle=
 *Solution.* The squared difference is $`\|x\|^2+\|y\|^2-2\langle x,y\rangle`. If the proposed length equality holds, subtracting the individual squared lengths leaves $`-2\langle x,y\rangle=0`. Division by $`-2` gives orthogonality. Conversely, a zero inner product makes the cross term vanish, yielding the length equality.
 
 *Reading note.* The statement includes the case of a zero side. Orthogonality is defined algebraically and therefore remains meaningful when a geometric angle is undefined.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=82) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1572)
-
-```
 theorem rightAngle (x y : H) :
     ‖x - y‖ ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2 ↔ ⟪x, y⟫ = 0 := by
   rw [norm_sub_sq_real]
   constructor <;> intro h <;> linarith
-```
--/
 
 /-!
 ### Exercise 9.7 — A test for equal sides
+
+[Page 83](books/FunctionalAnalysis.pdf#page=83) · [Practice](study/FunctionalAnalysis/?page=83)
 
 Prove that $`x+y` and $`x-y` are orthogonal exactly when $`\|x\|=\|y\|`.
 
@@ -1964,18 +1757,16 @@ $$`\langle x+y,x-y\rangle=\|x\|^2-\langle x,y\rangle+\langle y,x\rangle-\|y\|^2.
 The mixed terms cancel by symmetry. Thus the inner product vanishes exactly when the two squared lengths coincide. The lengths themselves are nonnegative, so equality of their squares is equivalent to equality of the lengths.
 
 *Reading note.* An orthogonality test on the diagonals has become an equality test on the sides. No independence assumption on the two sides is needed.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=83) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1593)
-
-```
 theorem rhombusTest (x y : H) :
     ⟪x + y, x - y⟫ = 0 ↔ ‖x‖ = ‖y‖ :=
   real_inner_add_sub_eq_zero_iff x y
-```
--/
 
 /-!
 ### Workshop 9.8 — Two orthogonal measurements
+
+[Page 84](books/FunctionalAnalysis.pdf#page=84) · [Practice](study/FunctionalAnalysis/?page=84)
 
 For orthonormal $`u,v` and any $`x`, prove $`\langle x,u\rangle^2+\langle x,v\rangle^2\le\|x\|^2`.
 
@@ -1987,9 +1778,9 @@ $$`0\le\|x-au-bv\|^2=\|x\|^2-a^2-b^2,`
 
 which gives the estimate. The gap is exactly the squared length left after the two measurements.
 
-[Study the solution](study/FunctionalAnalysis/?page=84) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1611)
+*Reading note.* Equality means the residual is zero. Thus equality occurs exactly when the two measurements reconstruct the vector. No infinite series or completeness is needed.
+-/
 
-```
 theorem twoReadings (x u v : H) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
     (h : ⟪u, v⟫ = 0) :
     ⟪x, u⟫ ^ 2 + ⟪x, v⟫ ^ 2 ≤ ‖x‖ ^ 2 := by
@@ -2002,8 +1793,6 @@ theorem twoReadings (x u v : H) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
     at E
   linarith
 end
-```
--/
 
 /-!
 ## 10. Orthogonal projection
@@ -2017,34 +1806,12 @@ Let $`H` be a real inner product space and $`M` a linear subspace complete in th
 Completeness enters the existence argument. Uniqueness follows by subtracting two candidate fits. Their difference would belong to $`M` and be orthogonal to itself, forcing it to vanish.
 
 *Scope.* Complete linear subspaces of real inner product spaces.
-
- * [Theorem 10.1 · Finding the perpendicular foot](books/FunctionalAnalysis.pdf#page=86)
- * [Theorem 10.2 · The extra cost of a competing fit](books/FunctionalAnalysis.pdf#page=87)
- * [Corollary 10.3 · Uniqueness of the nearest point](books/FunctionalAnalysis.pdf#page=88)
- * [Example 10.4 · A fit displaced by four units](books/FunctionalAnalysis.pdf#page=89)
- * [Exercise 10.5 · Fitting a second time](books/FunctionalAnalysis.pdf#page=90)
- * [Exercise 10.6 · Noise cannot grow under projection](books/FunctionalAnalysis.pdf#page=91)
- * [Lemma 10.7 · Shifting the model component](books/FunctionalAnalysis.pdf#page=92)
- * [Workshop 10.8 · Fitting through a larger model](books/FunctionalAnalysis.pdf#page=93)
 -/
-
-/-!
-### Live proof 10
-
-For an idempotent projection, a vector is fixed precisely when it is an output. A fixed vector supplies its own preimage. Any output is fixed by idempotence.
--/
-
-theorem projectionRange {E : Type} (P : E → E)
-    (h : ∀ x, P (P x) = P x) (y : E) :
-    P y = y ↔ ∃ x, P x = y := by
-  constructor
-  · intro hy
-    exact ⟨y, hy⟩
-  · rintro ⟨x, rfl⟩
-    exact h x
 
 /-!
 ### Theorem 10.1 — Finding the perpendicular foot
+
+[Page 86](books/FunctionalAnalysis.pdf#page=86) · [Practice](study/FunctionalAnalysis/?page=86)
 
 For every $`x` the projection $`p=P_M x` belongs to $`M` and satisfies $`\langle x-p,z\rangle=0` for every $`z\in M`.
 
@@ -2055,10 +1822,8 @@ $$`\|y_n-y_m\|^2\le2\|x-y_n\|^2+2\|x-y_m\|^2-4d^2.`
 The right side tends to zero. Completeness gives $`y_n\to p\in M`, with $`\|x-p\|=d`. For $`z\in M` minimize $`\|x-p-tz\|^2` over real $`t`. Its minimum occurs at zero, so its linear coefficient $`-2\langle x-p,z\rangle` must vanish.
 
 *Reading note.* Lean uses the projection supplied by completeness. Uniqueness identifies it with this minimizing vector.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=86) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1650)
-
-```
 section
 open scoped RealInnerProductSpace
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -2068,11 +1833,11 @@ theorem perpendicularFoot (x : H) :
     M.starProjection x ∈ M ∧
     ∀ z ∈ M, ⟪x - M.starProjection x, z⟫ = 0 :=
   ⟨M.starProjection_apply_mem x, M.starProjection_inner_eq_zero x⟩
-```
--/
 
 /-!
 ### Theorem 10.2 — The extra cost of a competing fit
+
+[Page 87](books/FunctionalAnalysis.pdf#page=87) · [Practice](study/FunctionalAnalysis/?page=87)
 
 For every $`y\in M` and $`p=P_M x`, prove
 
@@ -2083,10 +1848,8 @@ $$`\|x-y\|^2=\|x-p\|^2+\|p-y\|^2.`
 Apply the square expansion for an orthogonal pair and substitute back the original displacement. The second term is always nonnegative and measures the exact extra cost of using $`y`.
 
 *Reading note.* The residual is perpendicular to the difference of the fits. A test against just one chosen vector in $`M` would usually be insufficient.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=87) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1674)
-
-```
 theorem errorDecomposition (x y : H) (hy : y ∈ M) :
     ‖x - y‖ ^ 2 = ‖x - M.starProjection x‖ ^ 2 +
       ‖M.starProjection x - y‖ ^ 2 := by
@@ -2094,11 +1857,11 @@ theorem errorDecomposition (x y : H) (hy : y ∈ M) :
   have e := norm_add_sq_eq_norm_sq_add_norm_sq_real
     (h _ (M.sub_mem hp hy))
   simpa only [sub_add_sub_cancel, pow_two] using e
-```
--/
 
 /-!
 ### Corollary 10.3 — Uniqueness of the nearest point
+
+[Page 88](books/FunctionalAnalysis.pdf#page=88) · [Practice](study/FunctionalAnalysis/?page=88)
 
 For $`y\in M`, prove $`\|x-y\|\le\|x-P_M x\|` if and only if $`y=P_M x`.
 
@@ -2109,10 +1872,8 @@ $$`\|x-p\|^2+\|p-y\|^2\le\|x-p\|^2.`
 The second square is therefore nonpositive. Being also nonnegative it vanishes. A vector has norm zero only when it is zero, so $`p-y=0` and $`y=p`. In the reverse direction, substituting $`y=p` gives equality of the two errors.
 
 *Reading note.* Two different vectors in the model space cannot tie for the minimum. Completeness guarantees that this minimum is attained.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=88) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1696)
-
-```
 theorem uniqueFit (x y : H) (hy : y ∈ M) :
     ‖x - y‖ ≤ ‖x - M.starProjection x‖ ↔ y = M.starProjection x := by
   constructor
@@ -2123,11 +1884,11 @@ theorem uniqueFit (x y : H) (hy : y ∈ M) :
     exact (sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp e))).symm
   · rintro rfl
     exact le_rfl
-```
--/
 
 /-!
 ### Example 10.4 — A fit displaced by four units
+
+[Page 89](books/FunctionalAnalysis.pdf#page=89) · [Practice](study/FunctionalAnalysis/?page=89)
 
 Suppose $`\|x-P_M x\|=3`. A competing fit $`y\in M` lies four units from $`P_M x`. Find $`\|x-y\|`.
 
@@ -2138,21 +1899,19 @@ $$`\|x-y\|^2=3^2+4^2=25.`
 A norm is nonnegative, so the positive root gives $`\|x-y\|=5`. The increase in the norm itself is $`5-3=2`, whereas the squared error increases by $`25-9=16`.
 
 *Reading note.* A bound obtained by adding lengths would only say the error is at most seven. Orthogonality gives an exact value and distinguishes the two loss scales.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=89) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1721)
-
-```
 theorem errorFive (x y : H) (hy : y ∈ M)
     (h : ‖x - M.starProjection x‖ = 3)
     (k : ‖M.starProjection x - y‖ = 4) : ‖x - y‖ = 5 := by
   have e := errorDecomposition M x y hy
   rw [h, k] at e
   nlinarith [norm_nonneg (x - y)]
-```
--/
 
 /-!
 ### Exercise 10.5 — Fitting a second time
+
+[Page 90](books/FunctionalAnalysis.pdf#page=90) · [Practice](study/FunctionalAnalysis/?page=90)
 
 Show that $`P_M(P_M x)=P_M x` for all $`x`.
 
@@ -2163,18 +1922,16 @@ Show that $`P_M(P_M x)=P_M x` for all $`x`.
 The proof can also be read from the perpendicularity test. The residual $`p-p=0` is orthogonal to every vector, so $`p` meets the two defining conditions for the projection of $`p`.
 
 *Reading note.* An operator whose square equals itself is called idempotent.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=90) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1742)
-
-```
 theorem secondFit (x : H) :
     M.starProjection (M.starProjection x) = M.starProjection x :=
   M.starProjection_eq_self_iff.mpr (M.starProjection_apply_mem x)
-```
--/
 
 /-!
 ### Exercise 10.6 — Noise cannot grow under projection
+
+[Page 91](books/FunctionalAnalysis.pdf#page=91) · [Practice](study/FunctionalAnalysis/?page=91)
 
 Prove that $`\|P_M x-P_M y\|\le\|x-y\|` for all $`x,y`.
 
@@ -2185,19 +1942,17 @@ Prove that $`\|P_M x-P_M y\|\le\|x-y\|` for all $`x,y`.
 The difference $`P_Mx-P_My` belongs to $`M`, and its residual for the input $`x-y` is $`(x-P_Mx)-(y-P_My)`. Both terms are orthogonal to $`M`. By uniqueness, $`P_Mx-P_My=P_M(x-y)`. Apply the single-input bound with $`w=x-y`.
 
 *Reading note.* The argument for differences also works for arbitrary linear combinations, giving linearity of the projection used by Lean.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=91) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1760)
-
-```
 theorem stableFit (x y : H) :
     ‖M.starProjection x - M.starProjection y‖ ≤ ‖x - y‖ := by
   rw [← map_sub]
   exact M.norm_starProjection_apply_le (x - y)
-```
--/
 
 /-!
 ### Lemma 10.7 — Shifting the model component
+
+[Page 92](books/FunctionalAnalysis.pdf#page=92) · [Practice](study/FunctionalAnalysis/?page=92)
 
 Given $`y\in M`, prove $`P_M(x+y)=P_Mx+y`.
 
@@ -2206,18 +1961,16 @@ Given $`y\in M`, prove $`P_M(x+y)=P_Mx+y`.
 Geometrically, translating the input and candidate together by $`y` leaves the residual unchanged. Because both the old candidate and $`y` belong to $`M`, the translated candidate still belongs to $`M`. Its residual remains perpendicular to $`M`, confirming that this is the new projection.
 
 *Reading note.* For a shift outside $`M` only its projected component is retained. The hypothesis on $`y` is what lets us keep the whole shift.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=92) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1777)
-
-```
 theorem shiftFit (x y : H) (hy : y ∈ M) :
     M.starProjection (x + y) = M.starProjection x + y := by
   rw [map_add, M.starProjection_eq_self_iff.mpr hy]
-```
--/
 
 /-!
 ### Workshop 10.8 — Fitting through a larger model
+
+[Page 93](books/FunctionalAnalysis.pdf#page=93) · [Practice](study/FunctionalAnalysis/?page=93)
 
 Suppose $`M\subseteq N` are complete subspaces. Show that $`P_M(P_Nx)=P_Mx`.
 
@@ -2228,10 +1981,8 @@ Suppose $`M\subseteq N` are complete subspaces. Show that $`P_M(P_Nx)=P_Mx`.
 Subtract these equations. The $`x` terms disappear and the result is $`\langle q-p,w\rangle=0`. Thus $`p` satisfies the defining conditions for the projection of $`q` onto $`M` and uniqueness identifies the two fits.
 
 *Reading note.* The component discarded at the first stage was already perpendicular to the smaller model.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=93) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1795)
-
-```
 theorem nestedFit (N : Submodule ℝ H) [CompleteSpace N] (h : M ≤ N)
     (x : H) : M.starProjection (N.starProjection x) = M.starProjection x := by
   apply M.eq_starProjection_of_mem_of_inner_eq_zero
@@ -2242,8 +1993,6 @@ theorem nestedFit (N : Submodule ℝ H) [CompleteSpace N] (h : M ≤ N)
   rw [inner_sub_left] at hn hm ⊢
   linarith
 end
-```
--/
 
 /-!
 ## 11. Riesz representation and adjoints
@@ -2257,20 +2006,12 @@ Let $`H,K` be real Hilbert spaces, with inner products written $`\langle\ ,\ \ra
 Denote the representing vector of $`f` by $`r_f`. For a bounded linear operator $`A:H\to K`, the adjoint $`A^*:K\to H` moves the action of $`A` across an inner product. The order of the spaces in its type is crucial. A final application turns a vanishing adjoint measurement into a certificate for least squares.
 
 *Scope.* Real Hilbert spaces. All functionals and operators here are continuous.
-
- * [Theorem 11.1 · A vector for each functional](books/FunctionalAnalysis.pdf#page=95)
- * [Lemma 11.2 · Uniqueness by testing a difference](books/FunctionalAnalysis.pdf#page=96)
- * [Theorem 11.3 · The length of a sensor vector](books/FunctionalAnalysis.pdf#page=97)
- * [Example 11.4 · A sensor on the line](books/FunctionalAnalysis.pdf#page=98)
- * [Theorem 11.5 · Moving an operator across a pairing](books/FunctionalAnalysis.pdf#page=99)
- * [Exercise 11.6 · Taking the adjoint twice](books/FunctionalAnalysis.pdf#page=100)
- * [Exercise 11.7 · Reversing two stages](books/FunctionalAnalysis.pdf#page=101)
- * [Lemma 11.8 · Measuring the square of an output](books/FunctionalAnalysis.pdf#page=102)
- * [Workshop 11.9 · Certifying a least-squares fit](books/FunctionalAnalysis.pdf#page=103)
 -/
 
 /-!
 ### Theorem 11.1 — A vector for each functional
+
+[Page 95](books/FunctionalAnalysis.pdf#page=95) · [Practice](study/FunctionalAnalysis/?page=95)
 
 Every continuous linear functional $`f` on $`H` has a vector $`r_f` with $`\langle r_f,x\rangle=f(x)` for every $`x`.
 
@@ -2283,10 +2024,8 @@ $$`0=\langle v,x-f(x)v\rangle=\langle v,x\rangle-f(x)\|v\|^2.`
 Taking $`r_f=v/\|v\|^2` proves the formula.
 
 *Reading note.* Lean obtains the vector by applying the inverse of the Riesz isometry from the Hilbert space to its continuous dual.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=95) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1834)
-
-```
 section
 open scoped RealInnerProductSpace
 open ContinuousLinearMap
@@ -2299,11 +2038,11 @@ def represent (f : H →L[ℝ] ℝ) : H := (InnerProductSpace.toDual ℝ H).symm
 theorem rieszValue (f : H →L[ℝ] ℝ) (x : H) :
     ⟪represent f, x⟫ = f x :=
   InnerProductSpace.toDual_symm_apply
-```
--/
 
 /-!
 ### Lemma 11.2 — Uniqueness by testing a difference
+
+[Page 96](books/FunctionalAnalysis.pdf#page=96) · [Practice](study/FunctionalAnalysis/?page=96)
 
 Suppose $`z` satisfies $`\langle z,x\rangle=f(x)` for all $`x`. Then $`z=r_f`.
 
@@ -2312,20 +2051,18 @@ Suppose $`z` satisfies $`\langle z,x\rangle=f(x)` for all $`x`. Then $`z=r_f`.
 This test also explains why an equality of scalar pairings can be promoted to equality of two vectors. One must have the equality for all test vectors, including their difference.
 
 *Reading note.* The Lean proof invokes this separation property and uses the two readings of $`f` to discharge its hypothesis.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=96) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1859)
-
-```
 theorem rieszUnique (f : H →L[ℝ] ℝ) (z : H)
     (h : ∀ x, ⟪z, x⟫ = f x) : z = represent f := by
   apply ext_inner_right ℝ
   intro x
   rw [h, rieszValue]
-```
--/
 
 /-!
 ### Theorem 11.3 — The length of a sensor vector
+
+[Page 97](books/FunctionalAnalysis.pdf#page=97) · [Practice](study/FunctionalAnalysis/?page=97)
 
 The norm of the representing vector equals the operator norm of the functional, $`\|r_f\|=\|f\|`.
 
@@ -2334,17 +2071,15 @@ The norm of the representing vector equals the operator norm of the functional, 
 If $`r_f=0`, this already proves equality by nonnegativity. Otherwise use the unit input $`x=r_f/\|r_f\|`. Its reading is $`\langle r_f,r_f\rangle/\|r_f\|=\|r_f\|`. The operator norm bounds the absolute reading on every unit vector, giving the reverse inequality.
 
 *Reading note.* A nonzero functional attains its norm on a unit vector pointing along its representative. Lean uses norm preservation of the inverse Riesz map.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=97) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1877)
-
-```
 theorem rieszNorm (f : H →L[ℝ] ℝ) : ‖represent f‖ = ‖f‖ :=
   (InnerProductSpace.toDual ℝ H).symm.norm_map f
-```
--/
 
 /-!
 ### Example 11.4 — A sensor on the line
+
+[Page 98](books/FunctionalAnalysis.pdf#page=98) · [Practice](study/FunctionalAnalysis/?page=98)
 
 Find the representing vector of the functional $`f:\mathbb R\to\mathbb R` given by $`f(x)=3x`.
 
@@ -2353,21 +2088,19 @@ Find the representing vector of the functional $`f:\mathbb R\to\mathbb R` given 
 To verify that this candidate works, take an arbitrary $`x` again. Then $`\langle 3,x\rangle=3x=f(x)`. By uniqueness the vector selected by the representation theorem equals three.
 
 *Reading note.* Testing a single input suggested a candidate. The verification with arbitrary $`x` justifies its use as a representing vector.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=98) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1892)
-
-```
 theorem tripleFunctional :
     represent ((3 : ℝ) • ContinuousLinearMap.id ℝ ℝ) = 3 := by
   symm
   apply rieszUnique
   intro x
   simp [mul_comm]
-```
--/
 
 /-!
 ### Theorem 11.5 — Moving an operator across a pairing
+
+[Page 99](books/FunctionalAnalysis.pdf#page=99) · [Practice](study/FunctionalAnalysis/?page=99)
 
 Every bounded linear operator $`A:H\to K` has an adjoint satisfying $`\langle Ax,y\rangle=\langle x,A^*y\rangle`.
 
@@ -2376,18 +2109,16 @@ Every bounded linear operator $`A:H\to K` has an adjoint satisfying $`\langle Ax
 Linearity of $`f_y` in the parameter $`y` and uniqueness of representatives show that the assignment $`y\mapsto A^*y` respects every linear combination. Moreover $`\|A^*y\|=\|f_y\|\le\|A\|\|y\|`, proving continuity. Uniqueness follows by testing the identity against every $`x`.
 
 *Reading note.* Lean denotes this bounded operator by the word adjoint. The input $`y` belongs to the output space of $`A`.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=99) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1911)
-
-```
 theorem adjointValue (A : H →L[ℝ] K) (x : H) (y : K) :
     ⟪A x, y⟫ = ⟪x, adjoint A y⟫ :=
   (A.adjoint_inner_right x y).symm
-```
--/
 
 /-!
 ### Exercise 11.6 — Taking the adjoint twice
+
+[Page 100](books/FunctionalAnalysis.pdf#page=100) · [Practice](study/FunctionalAnalysis/?page=100)
 
 Prove that $`(A^*)^*=A` for each bounded operator $`A:H\to K`.
 
@@ -2400,20 +2131,18 @@ $$`\langle (A^*)^*x,y\rangle=\langle x,A^*y\rangle=\langle Ax,y\rangle.`
 The second equality uses the adjoint of $`A`. Since this holds for every $`y`, separation in $`K` identifies $`(A^*)^*x` with $`Ax`. As $`x` was arbitrary the operators are equal.
 
 *Reading note.* The second application of the adjoint returns the map to its original domain and codomain.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=100) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1931)
-
-```
 theorem twiceAdjoint (A : H →L[ℝ] K) : adjoint (adjoint A) = A := by
   ext x
   apply ext_inner_right ℝ
   intro y
   rw [adjoint_inner_left, adjoint_inner_right]
-```
--/
 
 /-!
 ### Exercise 11.7 — Reversing two stages
+
+[Page 101](books/FunctionalAnalysis.pdf#page=101) · [Practice](study/FunctionalAnalysis/?page=101)
 
 If $`A:H\to K` and $`B:K\to H` are bounded linear maps, prove $`(BA)^*=A^*B^*`.
 
@@ -2428,10 +2157,8 @@ $$`{}=\langle Ay,B^*x\rangle=\langle y,A^*(B^*x)\rangle.`
 Equality for every $`y` gives equality of the paired vectors and then equality of operators as $`x` varies.
 
 *Reading note.* Check the spaces along the return trip. Starting at $`x\in H`, applying $`B^*` gives a vector of $`K`. Only then can we feed that vector to $`A^*`.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=101) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1955)
-
-```
 theorem reverseAdjoints (A : H →L[ℝ] K) (B : K →L[ℝ] H) :
     adjoint (B.comp A) = (adjoint A).comp (adjoint B) := by
   ext x
@@ -2439,11 +2166,11 @@ theorem reverseAdjoints (A : H →L[ℝ] K) (B : K →L[ℝ] H) :
   intro y
   rw [adjoint_inner_right, comp_apply, comp_apply,
     adjoint_inner_right, adjoint_inner_right]
-```
--/
 
 /-!
 ### Lemma 11.8 — Measuring the square of an output
+
+[Page 102](books/FunctionalAnalysis.pdf#page=102) · [Practice](study/FunctionalAnalysis/?page=102)
 
 For $`A:H\to K` prove $`\langle x,A^*Ax\rangle=\|Ax\|^2` for every $`x`.
 
@@ -2454,18 +2181,16 @@ $$`\langle x,A^*(Ax)\rangle=\langle Ax,Ax\rangle.`
 The final expression is the squared norm of $`Ax` by the inner product rule.
 
 *Reading note.* Thus this quadratic expression is always nonnegative and vanishes precisely when $`Ax=0`. Such a test is useful even if the two spaces have different dimensions.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=102) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1977)
-
-```
 theorem gramSquare (A : H →L[ℝ] K) (x : H) :
     ⟪x, adjoint A (A x)⟫ = ‖A x‖ ^ 2 := by
   rw [adjoint_inner_right, real_inner_self_eq_norm_sq]
-```
--/
 
 /-!
 ### Workshop 11.9 — Certifying a least-squares fit
+
+[Page 103](books/FunctionalAnalysis.pdf#page=103) · [Practice](study/FunctionalAnalysis/?page=103)
 
 Given data $`b\in K`, suppose $`x\in H` solves $`A^*(b-Ax)=0`. Prove for every $`z\in H` that
 
@@ -2476,10 +2201,8 @@ $$`\|b-Az\|^2=\|b-Ax\|^2+\|A(x-z)\|^2.`
 *Solution.* Write $`r=b-Ax`. Then $`\langle A(x-z),r\rangle=\langle x-z,A^*r\rangle=0`. The residual at $`z` equals $`r+A(x-z)` by linearity. These two summands are perpendicular, so their squared lengths add. This gives the identity.
 
 *Reading note.* Every candidate $`z` incurs at least the squared error of $`x`. The argument certifies a proposed solution whenever the normal equation has one.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=103) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1995)
-
-```
 theorem normalResidual (A : H →L[ℝ] K) (b : K) (x : H)
     (h : adjoint A (b - A x) = 0) (z : H) :
     ‖b - A z‖ ^ 2 = ‖b - A x‖ ^ 2 + ‖A (x - z)‖ ^ 2 := by
@@ -2491,8 +2214,6 @@ theorem normalResidual (A : H →L[ℝ] K) (b : K) (x : H)
   rw [map_sub]
   linarith
 end
-```
--/
 
 /-!
 ## 12. Self-adjoint operators and eigenvectors
@@ -2506,19 +2227,12 @@ Let $`A:H\to H` be a bounded linear operator on a real Hilbert space. Call it se
 The quadratic form $`x\mapsto\langle Ax,x\rangle` measures the component of the output along a unit input. We call $`A` positive semidefinite here when it is self-adjoint and the form is nonnegative everywhere. The last problem investigates how a shift of the eigenvalues affects the size of a solution.
 
 *Scope.* Real Hilbert spaces. The eigenbasis theorem assumes finite dimension.
-
- * [Lemma 12.1 · A symmetry in the pairing](books/FunctionalAnalysis.pdf#page=105)
- * [Theorem 12.2 · Distinct modes are orthogonal](books/FunctionalAnalysis.pdf#page=106)
- * [Lemma 12.3 · Preserving the perpendicular space](books/FunctionalAnalysis.pdf#page=107)
- * [Example 12.4 · Two successive reversals](books/FunctionalAnalysis.pdf#page=108)
- * [Exercise 12.5 · Reading an eigenvalue](books/FunctionalAnalysis.pdf#page=109)
- * [Exercise 12.6 · A sign restriction](books/FunctionalAnalysis.pdf#page=110)
- * [Theorem 12.7 · An orthonormal eigenbasis](books/FunctionalAnalysis.pdf#page=111)
- * [Workshop 12.8 · Solving a shifted equation](books/FunctionalAnalysis.pdf#page=112)
 -/
 
 /-!
 ### Lemma 12.1 — A symmetry in the pairing
+
+[Page 105](books/FunctionalAnalysis.pdf#page=105) · [Practice](study/FunctionalAnalysis/?page=105)
 
 If $`A` is self-adjoint, then $`\langle Ax,y\rangle=\langle x,Ay\rangle` for all $`x,y`.
 
@@ -2529,10 +2243,8 @@ $$`\langle Ax,y\rangle=\langle x,A^*y\rangle.`
 Self-adjointness says $`A^*y=Ay` at each input. Substitution proves the desired equality.
 
 *Reading note.* This identity offers two ways to evaluate the same scalar. Taking $`x` and $`y` from different eigenspaces will expose two different multipliers of the same inner product.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=105) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2033)
-
-```
 section
 open scoped RealInnerProductSpace
 open ContinuousLinearMap
@@ -2542,11 +2254,11 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 theorem swapAction (h : IsSelfAdjoint A) (x y : H) :
     ⟪A x, y⟫ = ⟪x, A y⟫ := by
   rw [adjointValue, isSelfAdjoint_iff'.mp h]
-```
--/
 
 /-!
 ### Theorem 12.2 — Distinct modes are orthogonal
+
+[Page 106](books/FunctionalAnalysis.pdf#page=106) · [Practice](study/FunctionalAnalysis/?page=106)
 
 Suppose $`A` is self-adjoint, $`Ax=ax`, $`Ay=by` and $`a\ne b`. Prove $`\langle x,y\rangle=0`.
 
@@ -2557,10 +2269,8 @@ $$`a\langle x,y\rangle=\langle Ax,y\rangle=\langle x,Ay\rangle=b\langle x,y\rang
 Subtract the last expression from the first and factor to obtain $`(a-b)\langle x,y\rangle=0`. Since the first factor is nonzero, the second factor vanishes.
 
 *Reading note.* Equal eigenvalues would remove the decisive nonzero factor. For example, the identity operator has every nonzero vector as an eigenvector, including pairs with a nonzero inner product.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=106) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2057)
-
-```
 theorem orthogonalModes (h : IsSelfAdjoint A) {x y : H} {a b : ℝ}
     (hx : A x = a • x) (hy : A y = b • y) (hab : a ≠ b) :
     ⟪x, y⟫ = 0 := by
@@ -2568,11 +2278,11 @@ theorem orthogonalModes (h : IsSelfAdjoint A) {x y : H} {a b : ℝ}
   rw [hx, hy, real_inner_smul_left, real_inner_smul_right] at e
   exact (mul_eq_zero.mp (show (a - b) * ⟪x, y⟫ = 0 by
     rw [sub_mul, e, sub_self])).resolve_left (sub_ne_zero.mpr hab)
-```
--/
 
 /-!
 ### Lemma 12.3 — Preserving the perpendicular space
+
+[Page 107](books/FunctionalAnalysis.pdf#page=107) · [Practice](study/FunctionalAnalysis/?page=107)
 
 Suppose $`A` is self-adjoint and $`Ax=ax`. Show that $`\langle x,y\rangle=0` implies $`\langle x,Ay\rangle=0`.
 
@@ -2583,19 +2293,17 @@ $$`\langle x,Ay\rangle=\langle Ax,y\rangle=a\langle x,y\rangle=0.`
 Thus the subspace $`x^\perp` of all vectors perpendicular to $`x` is invariant, meaning its image under $`A` lies inside the same subspace. This conclusion requires no eigenvector equation for $`y`.
 
 *Reading note.* After finding one eigenvector we can restrict the operator to its perpendicular space. The same pairing identity continues to hold there, so the restricted operator remains symmetric.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=107) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2079)
-
-```
 theorem invariantPlane (h : IsSelfAdjoint A) {x : H} {a : ℝ}
     (hx : A x = a • x) {y : H} (hy : ⟪x, y⟫ = 0) :
     ⟪x, A y⟫ = 0 := by
   rw [← swapAction A h, hx, real_inner_smul_left, hy, mul_zero]
-```
--/
 
 /-!
 ### Example 12.4 — Two successive reversals
+
+[Page 108](books/FunctionalAnalysis.pdf#page=108) · [Practice](study/FunctionalAnalysis/?page=108)
 
 If $`Ax=-2x`, compute $`A(Ax)`.
 
@@ -2606,20 +2314,18 @@ $$`A(Ax)=(-2)(-2)x=4x.`
 Thus if $`x` is nonzero, a single application reverses its direction and doubles its length. Applying the operator again reverses the direction a second time and multiplies the original length by four.
 
 *Reading note.* This calculation uses linearity alone. No orthogonality or completeness enters the argument, so the result remains valid even when the operator is asymmetric.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=108) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2098)
-
-```
 omit [CompleteSpace H] in
 theorem reflectedMode {x : H} (hx : A x = (-2 : ℝ) • x) :
     A (A x) = (4 : ℝ) • x := by
   rw [hx, map_smul, hx, smul_smul]
   norm_num
-```
--/
 
 /-!
 ### Exercise 12.5 — Reading an eigenvalue
+
+[Page 109](books/FunctionalAnalysis.pdf#page=109) · [Practice](study/FunctionalAnalysis/?page=109)
 
 For a unit vector $`x` with $`Ax=ax`, prove that $`\langle Ax,x\rangle=a`.
 
@@ -2630,20 +2336,18 @@ For a unit vector $`x` with $`Ax=ax`, prove that $`\langle Ax,x\rangle=a`.
 This also explains the role of normalization. With an arbitrary nonzero eigenvector the same computation yields $`a\|x\|^2`. The quotient of the quadratic form by the squared norm recovers $`a` independently of the size of the eigenvector.
 
 *Reading note.* One scalar measurement suffices once the eigenvector equation is known. A quadratic measurement alone cannot certify that equation.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=109) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2118)
-
-```
 omit [CompleteSpace H] in
 theorem energyReading {x : H} {a : ℝ} (hx : A x = a • x)
     (hu : ‖x‖ = 1) : ⟪A x, x⟫ = a := by
   rw [hx, real_inner_smul_left, real_inner_self_eq_norm_sq, hu]
   ring
-```
--/
 
 /-!
 ### Exercise 12.6 — A sign restriction
+
+[Page 110](books/FunctionalAnalysis.pdf#page=110) · [Practice](study/FunctionalAnalysis/?page=110)
 
 Suppose $`\langle Az,z\rangle\ge0` for every $`z`. If a unit vector $`x` satisfies $`Ax=ax`, show $`a\ge0`.
 
@@ -2654,34 +2358,30 @@ Suppose $`\langle Az,z\rangle\ge0` for every $`z`. If a unit vector $`x` satisfi
 In particular a proposed negative eigenvalue with a unit eigenvector would immediately contradict the assumed inequality. Any nonzero eigenvector may be divided by its norm before applying this test, since scaling preserves its eigenvector equation.
 
 *Reading note.* The sign test uses only the quadratic form hypothesis. Self-adjointness enters elsewhere to guarantee an orthonormal eigenbasis in finite dimension.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=110) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2138)
-
-```
 omit [CompleteSpace H] in
 theorem positiveMode {x : H} {a : ℝ} (hx : A x = a • x)
     (hu : ‖x‖ = 1) (hp : ∀ z, 0 ≤ ⟪A z, z⟫) : 0 ≤ a := by
   rw [← energyReading A hx hu]
   exact hp x
-```
--/
 
 /-!
 ### Theorem 12.7 — An orthonormal eigenbasis
 
+[Page 111](books/FunctionalAnalysis.pdf#page=111) · [Practice](study/FunctionalAnalysis/?page=111)
+
 If $`H` has dimension $`n` and $`A` is self-adjoint, then an orthonormal basis $`e_1,\ldots,e_n` and real numbers $`d_i` exist with $`Ae_i=d_i e_i` for every $`i`.
 
-*Proof.* Induct on $`n`, starting with the empty basis. In positive dimension the unit sphere is compact. The continuous function $`\langle Ax,x\rangle` attains a maximum $`d` there at $`u`. For $`v\perp u`, apply maximality to the normalization of $`u+tv`. After expansion this gives
+*Proof.* Induct on $`n`, starting with the empty basis. In positive dimension orthonormal coordinates identify the sphere with a closed bounded subset of Euclidean space, compact by Heine–Borel. The continuous function $`\langle Ax,x\rangle` attains a maximum $`d` there at $`u`. For $`v\perp u`, apply maximality to the normalization of $`u+tv`. After expansion this gives
 
 $$`2t\langle Au,v\rangle+t^2(\langle Av,v\rangle-d\|v\|^2)\le0`
 
-for every real $`t`. Small $`t` of both signs force $`\langle Au,v\rangle=0`. Taking $`v=Au-du`, which is perpendicular to $`u`, yields $`\|v\|^2=0`. Hence $`Au=du`. The invariant subspace $`u^\perp` has dimension $`n-1`. Apply induction there and adjoin $`u`.
+for every real $`t`. Divide by $`t>0` and let $`t` decrease to zero to get $`\langle Au,v\rangle\le0`. Replacing $`v` by $`-v` gives the reverse bound. Taking $`v=Au-du`, which is perpendicular to $`u`, yields $`\|v\|^2=0`. Hence $`Au=du`. The invariant subspace $`u^\perp` has dimension $`n-1`. Apply induction there and adjoin $`u`.
 
 *Reading note.* Lean obtains the basis and its list of eigenvalues from the finite-dimensional spectral theorem.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=111) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2158)
-
-```
 theorem spectralFrame [FiniteDimensional ℝ H] (h : IsSelfAdjoint A)
     {n : ℕ} (hn : Module.finrank ℝ H = n) :
     ∃ (e : OrthonormalBasis (Fin n) ℝ H) (d : Fin n → ℝ),
@@ -2689,11 +2389,11 @@ theorem spectralFrame [FiniteDimensional ℝ H] (h : IsSelfAdjoint A)
   have hs := isSelfAdjoint_iff_isSymmetric.mp h
   refine ⟨hs.eigenvectorBasis hn, hs.eigenvalues hn, fun i => ?_⟩
   exact hs.apply_eigenvectorBasis hn i
-```
--/
 
 /-!
 ### Workshop 12.8 — Solving a shifted equation
+
+[Page 112](books/FunctionalAnalysis.pdf#page=112) · [Practice](study/FunctionalAnalysis/?page=112)
 
 Given $`Ax=ax` and a real shift $`t\ne a`, find $`z` with $`Az-tz=x`.
 
@@ -2706,10 +2406,8 @@ $$`Az-tz=(a-t)^{-1}(a-t)x=x.`
 Cancellation is legal precisely because $`a-t` is nonzero. This calculation supplies a solution along the chosen direction regardless of the action on the other directions.
 
 *Reading note.* A shift near $`a` produces a large factor $`1/|a-t|`. Invertibility on the whole space would require information about other directions too.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=112) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2182)
-
-```
 omit [CompleteSpace H] in
 theorem shiftedMode {x : H} {a t : ℝ} (hx : A x = a • x)
     (ht : a ≠ t) :
@@ -2719,8 +2417,6 @@ theorem shiftedMode {x : H} {a t : ℝ} (hx : A x = a • x)
   rw [map_smul, hx, smul_smul, smul_smul, ← sub_smul,
     mul_comm t, ← mul_sub, inv_mul_cancel₀ (sub_ne_zero.mpr ht), one_smul]
 end
-```
--/
 
 /-!
 ## 13. Spectrum and resolvent
@@ -2732,52 +2428,46 @@ Solving $`(\lambda I-T)x=y` uniformly for every $`y` calls for a bounded inverse
 A unit is an element with a two-sided multiplicative inverse. The real resolvent set $`\rho(a)` consists of scalars $`t` for which $`t1-a` is a unit. Its complement $`\sigma(a)` is the real spectrum. Whenever a norm estimate below assumes a normalized unit, this means $`\|1\|=1`. Compactness does not guarantee that the real spectrum is nonempty.
 
 *Scope.* Real spectrum in a unital Banach algebra. Normalization is stated when used.
-
- * [Lemma 13.1 · Testing zero](books/FunctionalAnalysis.pdf#page=114)
- * [Example 13.2 · A scalar multiple of the identity](books/FunctionalAnalysis.pdf#page=115)
- * [Theorem 13.3 · Stability of inversion](books/FunctionalAnalysis.pdf#page=116)
- * [Exercise 13.4 · Limits of bad shifts](books/FunctionalAnalysis.pdf#page=117)
- * [Theorem 13.5 · A forbidden exterior region](books/FunctionalAnalysis.pdf#page=118)
- * [Exercise 13.6 · Compactness of the spectral set](books/FunctionalAnalysis.pdf#page=119)
- * [Workshop 13.7 · Rejecting a reported spectral value](books/FunctionalAnalysis.pdf#page=120)
 -/
 
 /-!
 ### Lemma 13.1 — Testing zero
 
+[Page 114](books/FunctionalAnalysis.pdf#page=114) · [Practice](study/FunctionalAnalysis/?page=114)
+
 Prove that $`0\in\sigma(a)` exactly when $`a` is not invertible.
 
 *Proof.* Substituting zero into $`t1-a` gives $`-a`. If $`b` is a two-sided inverse of $`a`, then $`-b` inverts $`-a` since both signs cancel. Repeating the argument with $`-a` gives the converse. Taking the negation of the unit condition proves the test.
 
-[Study the solution](study/FunctionalAnalysis/?page=114) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2210)
+*Reading note.* The inverse must work on both sides. A one-sided test alone would change the definition of the spectrum.
+-/
 
-```
 section
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
 lemma zeroTest (a : A) : (0 : ℝ) ∈ spectrum ℝ a ↔ ¬ IsUnit a :=
   spectrum.zero_mem_iff ℝ
-```
--/
 
 /-!
 ### Example 13.2 — A scalar multiple of the identity
+
+[Page 115](books/FunctionalAnalysis.pdf#page=115) · [Practice](study/FunctionalAnalysis/?page=115)
 
 In a nontrivial algebra compute the spectrum of the scalar element $`s1`.
 
 *Solution.* The shifted element is $`(t-s)1`. If $`t\ne s`, multiplication by $`(t-s)^{-1}1` gives the identity on either side. At $`t=s` the shifted element vanishes. Zero cannot have an inverse since multiplication by anything would still give zero, different from one. The spectrum is the singleton $`\{s\}`.
 
-[Study the solution](study/FunctionalAnalysis/?page=115) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2224)
+*Reading note.* The nontriviality assumption enters only when excluding an inverse for zero. In the zero algebra, zero itself is the identity.
+-/
 
-```
 theorem scalarSpectrum [Nontrivial A] (s : ℝ) :
     spectrum ℝ (algebraMap ℝ A s) = {s} :=
   spectrum.scalar_eq s
-```
--/
 
 /-!
 ### Theorem 13.3 — Stability of inversion
+
+[Page 116](books/FunctionalAnalysis.pdf#page=116) · [Practice](study/FunctionalAnalysis/?page=116)
 
 Show that $`\rho(a)` is open in the real line.
 
@@ -2785,18 +2475,18 @@ Show that $`\rho(a)` is open in the real line.
 
 The series $`\sum_{j\geq0}(-hb)^j` converges by comparison of its positive-degree terms with a geometric series and completeness. Multiplication on either side by $`1+hb` telescopes the partial sums, with remainder tending to zero. This supplies a two-sided inverse. The new shift is therefore a product of units throughout a neighborhood of $`t`.
 
-[Study the solution](study/FunctionalAnalysis/?page=116) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2238)
+*Reading note.* For instance $`|h|<1/(1+\|b\|)` suffices. This radius stays meaningful even if the algebra is trivial.
+-/
 
-```
 variable [CompleteSpace A]
 
 theorem openResolvent (a : A) : IsOpen (resolventSet ℝ a) :=
   spectrum.isOpen_resolventSet a
-```
--/
 
 /-!
 ### Exercise 13.4 — Limits of bad shifts
+
+[Page 117](books/FunctionalAnalysis.pdf#page=117) · [Practice](study/FunctionalAnalysis/?page=117)
 
 Show that $`\sigma(a)` is closed.
 
@@ -2804,16 +2494,16 @@ Show that $`\sigma(a)` is closed.
 
 *Solution.* A number fails to be spectral exactly when its shift has a two-sided inverse. The nonspectral numbers are therefore the open resolvent set. A subset of the line is closed precisely when its complement is open. In particular every convergent sequence of real spectral values has a spectral limit.
 
-[Study the solution](study/FunctionalAnalysis/?page=117) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2253)
+*Reading note.* The complement is taken in the scalar field. Here it is the real line. Closedness by itself gives no upper bound on the size of the set.
+-/
 
-```
 theorem closedSpectrum (a : A) : IsClosed (spectrum ℝ a) :=
   spectrum.isClosed a
-```
--/
 
 /-!
 ### Theorem 13.5 — A forbidden exterior region
+
+[Page 118](books/FunctionalAnalysis.pdf#page=118) · [Practice](study/FunctionalAnalysis/?page=118)
 
 Assume the unit is normalized. If $`\|a\|<|t|`, show $`t\in\rho(a)`.
 
@@ -2821,17 +2511,17 @@ Assume the unit is normalized. If $`\|a\|<|t|`, show $`t\in\rho(a)`.
 
 Multiplying that inverse by $`t^{-1}` gives the inverse of the original shift. This proof works in a noncommutative algebra since we only multiply powers of one element and scalars.
 
-[Study the solution](study/FunctionalAnalysis/?page=118) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2266)
+*Reading note.* At equality the ratio need not decay. Taking the element and the shift both equal to the identity and one, respectively, makes the shifted element zero.
+-/
 
-```
 theorem outsideSpectrum [NormOneClass A] (a : A) {t : ℝ}
     (h : ‖a‖ < ‖t‖) : t ∈ resolventSet ℝ a :=
   spectrum.mem_resolventSet_of_norm_lt h
-```
--/
 
 /-!
 ### Exercise 13.6 — Compactness of the spectral set
+
+[Page 119](books/FunctionalAnalysis.pdf#page=119) · [Practice](study/FunctionalAnalysis/?page=119)
 
 Prove that the real spectrum of $`a` is compact, allowing an arbitrary norm of the unit.
 
@@ -2839,16 +2529,16 @@ Prove that the real spectrum of $`a` is compact, allowing an arbitrary norm of t
 
 *Solution.* The spectrum is closed. For $`|t|>\|a\|\|1\|`, the geometric series argument applies in a nontrivial algebra since submultiplicativity gives $`\|1\|\geq1` there. Thus the spectrum lies in a bounded interval. A trivial algebra has empty spectrum since its sole element is also its unit. In either case closedness and boundedness in the real line imply compactness.
 
-[Study the solution](study/FunctionalAnalysis/?page=119) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2280)
+*Reading note.* For a nonzero unit, $`\|1\|\le\|1\|^2` allows division by $`\|1\|`. Compactness permits the empty set, so this conclusion promises no real spectral value.
+-/
 
-```
 theorem compactSpectrum (a : A) : IsCompact (spectrum ℝ a) :=
   spectrum.isCompact a
-```
--/
 
 /-!
 ### Workshop 13.7 — Rejecting a reported spectral value
+
+[Page 120](books/FunctionalAnalysis.pdf#page=120) · [Practice](study/FunctionalAnalysis/?page=120)
 
 In an algebra with $`\|1\|=1`, an element $`a` has norm at most $`3`. Can a spectral value have absolute value at least $`4`?
 
@@ -2856,17 +2546,15 @@ In an algebra with $`\|1\|=1`, an element $`a` has norm at most $`3`. Can a spec
 
 *Solution.* Every spectral value has absolute value at most the norm. Otherwise the exterior region theorem would put it in the resolvent set. Chaining the bounds for the reported value gives $`4\leq |t|\leq\|a\|\leq3`, an impossibility. The test only excludes candidates outside the bound.
 
-[Study the solution](study/FunctionalAnalysis/?page=120) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2293)
+*Reading note.* The data do not determine what happens at three. The scalar element three in the real numbers meets the norm bound and has three in its spectrum.
+-/
 
-```
 theorem rejectShift [NormOneClass A] (a : A) (ha : ‖a‖ ≤ 3) (t : ℝ)
     (ht : 4 ≤ ‖t‖) : t ∉ spectrum ℝ a := by
   intro h
   have b := spectrum.norm_le_norm_of_mem h
   linarith
 end
-```
--/
 
 /-!
 ## 14. Compact operators
@@ -2878,26 +2566,20 @@ In finite dimensions the closure of a bounded set is compact. In infinite dimens
 For real normed spaces $`E,F` we call a map compact near zero if it sends some neighborhood of zero into a compact subset of $`F`. A compact operator is a linear map with this property. By rescaling, each bounded set then has image contained in a compact set. A set is totally bounded if finitely many balls of any prescribed positive radius cover it. In a complete metric space this is equivalent to compactness of the closure. We use this criterion in the final workshop.
 
 *Scope.* Real normed spaces. Completeness of the target enters the norm limit theorem.
-
- * [Example 14.1 · The zero map](books/FunctionalAnalysis.pdf#page=122)
- * [Theorem 14.2 · Why compactness gives continuity](books/FunctionalAnalysis.pdf#page=123)
- * [Lemma 14.3 · Adding compact operators](books/FunctionalAnalysis.pdf#page=124)
- * [Exercise 14.4 · A bounded map before a compact one](books/FunctionalAnalysis.pdf#page=125)
- * [Exercise 14.5 · A bounded map after a compact one](books/FunctionalAnalysis.pdf#page=126)
- * [Theorem 14.6 · A unit vector far from a model](books/FunctionalAnalysis.pdf#page=127)
- * [Workshop 14.7 · Certifying a limit of approximations](books/FunctionalAnalysis.pdf#page=128)
 -/
 
 /-!
 ### Example 14.1 — The zero map
 
+[Page 122](books/FunctionalAnalysis.pdf#page=122) · [Practice](study/FunctionalAnalysis/?page=122)
+
 Prove the zero map $`E\to F` is compact.
 
 *Solution.* Its image is contained in the singleton $`\{0\}`. Every open cover of that singleton has a member containing zero and thus a finite subcover. Take the whole domain as the neighborhood of zero. It maps into the chosen compact set, proving the claim.
 
-[Study the solution](study/FunctionalAnalysis/?page=122) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2318)
+*Reading note.* The image is tiny even when the domain has no compact unit ball. Compare the zero eigenspace in Exercise 17.6.
+-/
 
-```
 section
 open Filter
 open scoped Topology
@@ -2909,11 +2591,11 @@ variable [NormedAddCommGroup G] [NormedSpace ℝ G]
 omit [NormedSpace ℝ E] [NormedSpace ℝ F] in
 theorem zeroCompact : IsCompactOperator (0 : E → F) :=
   isCompactOperator_zero
-```
--/
 
 /-!
 ### Theorem 14.2 — Why compactness gives continuity
+
+[Page 123](books/FunctionalAnalysis.pdf#page=123) · [Practice](study/FunctionalAnalysis/?page=123)
 
 Let $`T:E\to F` be linear and compact. Prove it is continuous.
 
@@ -2921,34 +2603,34 @@ Let $`T:E\to F` be linear and compact. Prove it is continuous.
 
 The same estimate holds at zero. Apply it to a difference of two inputs to obtain a global Lipschitz bound and therefore continuity.
 
-[Study the solution](study/FunctionalAnalysis/?page=123) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2340)
+*Reading note.* Boundedness of the compact set follows by covering it with balls about zero of increasing integer radius and taking the largest radius in a finite subcover.
+-/
 
-```
 theorem compactContinuous (T : E →ₗ[ℝ] F) (h : IsCompactOperator T) :
     Continuous T :=
   h.continuous
-```
--/
 
 /-!
 ### Lemma 14.3 — Adding compact operators
+
+[Page 124](books/FunctionalAnalysis.pdf#page=124) · [Practice](study/FunctionalAnalysis/?page=124)
 
 If $`S,T:E\to F` are compact linear maps, prove their pointwise sum is compact.
 
 *Proof.* Take neighborhoods $`U,V` sent into compact sets $`K,L` by $`S,T` respectively. On the intersection $`U\cap V` both conditions hold. Hence the sum takes its values in $`\{k+l:k\in K,l\in L\}`. This set is compact because it is the image of the compact product $`K\times L` under continuous addition. The intersection is a neighborhood of zero.
 
-[Study the solution](study/FunctionalAnalysis/?page=124) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2352)
+*Reading note.* By 14.2 both maps are continuous. This is why the Lean types already carry continuity here and in the two composition exercises.
+-/
 
-```
 theorem compactPairSum (S T : E →L[ℝ] F) (hs : IsCompactOperator S)
     (ht : IsCompactOperator T) :
     IsCompactOperator (fun x => S x + T x) :=
   hs.add ht
-```
--/
 
 /-!
 ### Exercise 14.4 — A bounded map before a compact one
+
+[Page 125](books/FunctionalAnalysis.pdf#page=125) · [Practice](study/FunctionalAnalysis/?page=125)
 
 Let $`S:E\to F` be bounded linear and $`T:F\to G` compact linear. Show $`T\circ S` is compact.
 
@@ -2956,17 +2638,17 @@ Let $`S:E\to F` be bounded linear and $`T:F\to G` compact linear. Show $`T\circ 
 
 *Solution.* Choose a neighborhood $`U` of zero in $`F` with $`T(U)` contained in a compact $`K`. Since $`S` is continuous at zero and $`S(0)=0`, its preimage of $`U` is a neighborhood of zero in $`E`. Each point in that preimage is carried by $`T\circ S` into $`K`.
 
-[Study the solution](study/FunctionalAnalysis/?page=125) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2367)
+*Reading note.* The first map brings a neighborhood back to the input space. Boundedness alone for a nonlinear function would not give this continuity at zero.
+-/
 
-```
 theorem compactAfter (S : E →L[ℝ] F) (T : F →L[ℝ] G)
     (ht : IsCompactOperator T) : IsCompactOperator (T ∘ S) :=
   ht.comp_clm S
-```
--/
 
 /-!
 ### Exercise 14.5 — A bounded map after a compact one
+
+[Page 126](books/FunctionalAnalysis.pdf#page=126) · [Practice](study/FunctionalAnalysis/?page=126)
 
 Suppose $`S:E\to F` is compact linear and $`T:F\to G` bounded linear. Prove $`T\circ S` is compact.
 
@@ -2974,17 +2656,17 @@ Suppose $`S:E\to F` is compact linear and $`T:F\to G` bounded linear. Prove $`T\
 
 *Solution.* For some neighborhood $`U` of zero, $`S(U)` is contained in a compact set $`K`. The continuous image $`T(K)` is compact, since pulling back any open cover of it gives an open cover of $`K` and a finite subcover pushes forward. Now $`(T\circ S)(U)` is contained in $`T(K)`, as required.
 
-[Study the solution](study/FunctionalAnalysis/?page=126) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2381)
+*Reading note.* Here it is the compact set that moves. Compare the direction of the preimage in 14.4 with the direction of this image.
+-/
 
-```
 theorem compactBefore (S : E →L[ℝ] F) (T : F →L[ℝ] G)
     (hs : IsCompactOperator S) : IsCompactOperator (T ∘ S) :=
   hs.clm_comp T
-```
--/
 
 /-!
 ### Theorem 14.6 — A unit vector far from a model
+
+[Page 127](books/FunctionalAnalysis.pdf#page=127) · [Practice](study/FunctionalAnalysis/?page=127)
 
 For a closed proper subspace $`M` of $`E` and $`r<1`, find a unit vector outside $`M` whose distance from every $`y\in M` is at least $`r`.
 
@@ -2992,18 +2674,18 @@ For a closed proper subspace $`M` of $`E` and $`r<1`, find a unit vector outside
 
 Put $`u=(z-m)/\|z-m\|`. It has norm one and cannot belong to $`M` since that would put $`z` in $`M`. For $`y\in M`, the point $`m+\|z-m\|y` belongs to $`M`. Consequently $`\|u-y\|\geq d/\|z-m\|>s>r`.
 
-[Study the solution](study/FunctionalAnalysis/?page=127) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2395)
+*Reading note.* The strict threshold allows a near minimizer. An actual nearest point need not be available in a general normed space.
+-/
 
-```
 theorem distantVector (M : Submodule ℝ E) (hc : IsClosed (M : Set E))
     (hp : ∃ z : E, z ∉ M) {r : ℝ} (hr : r < 1) :
     ∃ x ∉ M, ‖x‖ = 1 ∧ ∀ y ∈ M, r ≤ ‖x-y‖ :=
   riesz_lemma_of_lt_one hc hp hr
-```
--/
 
 /-!
 ### Workshop 14.7 — Certifying a limit of approximations
+
+[Page 128](books/FunctionalAnalysis.pdf#page=128) · [Practice](study/FunctionalAnalysis/?page=128)
 
 Let $`F` be complete. Suppose compact operators $`T_n:E\to F` converge in operator norm to $`T`. Prove $`T` is compact.
 
@@ -3011,18 +2693,16 @@ Let $`F` be complete. Suppose compact operators $`T_n:E\to F` converge in operat
 
 *Solution.* Fix $`\varepsilon>0`. Choose $`n` with $`\|T_n-T\|<\varepsilon/2`. Compactness and scaling put the image of the unit ball under $`T_n` inside a compact set. Cover that set by finitely many balls of radius $`\varepsilon/2`.
 
-For every input in the unit ball, the two outputs differ by less than $`\varepsilon/2`. The same centers with radius $`\varepsilon` thus cover the image under $`T`. This image is totally bounded. Its closure in the complete target is compact, as desired.
+For every input in the unit ball, the two outputs differ by less than $`\varepsilon/2`. The same centers with radius $`\varepsilon` thus cover the image under $`T`. This image is totally bounded. Its closure remains totally bounded by doubling cover radii. From any sequence there, retain infinitely many terms in one ball of radius $`1/2`, then among these infinitely many in a ball of radius $`1/4`, and continue. Choosing increasing indices along the nested subsequences gives a Cauchy subsequence. It converges in the closed subset of the complete target. If an open cover had no uniform ball radius, points whose balls of radius $`1/n` fit no member would have a convergent subsequence. A cover member containing its limit would eventually contain these balls, a contradiction. A finite net at half that uniform radius now gives a finite subcover.
 
-[Study the solution](study/FunctionalAnalysis/?page=128) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2412)
+*Reading note.* The same index must approximate the operator on the whole unit ball. Pointwise convergence alone lets the index depend on the input.
+-/
 
-```
 theorem approximationLimit [CompleteSpace F] (T : E →L[ℝ] F)
     (U : ℕ → E →L[ℝ] F) (hu : ∀ n, IsCompactOperator (U n))
     (h : Tendsto U atTop (𝓝 T)) : IsCompactOperator T :=
   isCompactOperator_of_tendsto h (Eventually.of_forall hu)
 end
-```
--/
 
 /-!
 ## 15. Unbounded diagonal operators
@@ -3036,19 +2716,12 @@ Work in $`c_0`, the space of real sequences $`x=(x_n)_{n\ge0}` tending to zero. 
 A domain is dense if every vector can be approximated arbitrarily closely by vectors from the domain. An operator is closed when its graph is closed in the product of the ambient spaces. We express both properties directly through sequence coordinates, making explicit where uniform estimates and pointwise limits enter.
 
 *Scope.* Real null sequences. Density and closedness are verified through coordinates.
-
- * [Lemma 15.1 · Combining two inputs](books/FunctionalAnalysis.pdf#page=130)
- * [Theorem 15.2 · Combining admissible inputs](books/FunctionalAnalysis.pdf#page=131)
- * [Lemma 15.3 · Cutting off a tail](books/FunctionalAnalysis.pdf#page=132)
- * [Theorem 15.4 · A dense domain](books/FunctionalAnalysis.pdf#page=133)
- * [Example 15.5 · A missing input](books/FunctionalAnalysis.pdf#page=134)
- * [Exercise 15.6 · Single-coordinate probes](books/FunctionalAnalysis.pdf#page=135)
- * [Exercise 15.7 · No bounded gain](books/FunctionalAnalysis.pdf#page=136)
- * [Workshop 15.8 · A closed graph despite unbounded gain](books/FunctionalAnalysis.pdf#page=137)
 -/
 
 /-!
 ### Lemma 15.1 — Combining two inputs
+
+[Page 130](books/FunctionalAnalysis.pdf#page=130) · [Practice](study/FunctionalAnalysis/?page=130)
 
 For arbitrary real sequences $`x,y` and scalar $`a`, prove $`D(ax+y)=aDx+Dy` as sequences.
 
@@ -3059,10 +2732,8 @@ $$`(n+1)(ax_n+y_n)=a(n+1)x_n+(n+1)y_n.`
 These are exactly the two terms in the $`n`th entry of $`aDx+Dy`. Since the calculation holds for each $`n`, the sequences agree.
 
 *Reading note.* So far the formula makes sense even when the image grows without bound. Using it as an operator with outputs in $`c_0` requires the extra limit conditions in the domain.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=130) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2444)
-
-```
 section
 open Filter
 
@@ -3076,11 +2747,11 @@ lemma diagLinear (x y : ℕ → ℝ) (a : ℝ) :
   funext n
   simp only [diagScale, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   ring
-```
--/
 
 /-!
 ### Theorem 15.2 — Combining admissible inputs
+
+[Page 131](books/FunctionalAnalysis.pdf#page=131) · [Practice](study/FunctionalAnalysis/?page=131)
 
 If $`x,y\in\mathcal D` and $`a\in\mathbb R`, then $`ax+y\in\mathcal D`.
 
@@ -3089,10 +2760,8 @@ If $`x,y\in\mathcal D` and $`a\in\mathbb R`, then $`ax+y\in\mathcal D`.
 By linearity, the output on this combination is $`aDx+Dy`. The same two limit laws applied to the two output sequences show it also tends to zero. Thus both conditions for membership in $`\mathcal D` hold.
 
 *Reading note.* The zero sequence belongs to the domain since every coordinate remains zero. Closure under the displayed combinations therefore makes this a vector subspace.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=131) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2470)
-
-```
 theorem diagDomainLinear (x y : ℕ → ℝ) (a : ℝ)
     (hx : inDomain x) (hy : inDomain y) :
     inDomain (a • x + y) := by
@@ -3101,11 +2770,11 @@ theorem diagDomainLinear (x y : ℕ → ℝ) (a : ℝ)
   constructor
   · simpa using (hx.1.const_smul a).add hy.1
   · simpa using (hx.2.const_smul a).add hy.2
-```
--/
 
 /-!
 ### Lemma 15.3 — Cutting off a tail
+
+[Page 132](books/FunctionalAnalysis.pdf#page=132) · [Practice](study/FunctionalAnalysis/?page=132)
 
 For any real sequence $`x` and natural number $`k`, let $`x^{(k)}` retain the coordinates with $`n<k` and vanish at all $`n\ge k`. Then $`x^{(k)}\in\mathcal D`.
 
@@ -3114,10 +2783,8 @@ For any real sequence $`x` and natural number $`k`, let $`x^{(k)}` retain the co
 At each index $`n\ge k` the output entry is $`(n+1)\cdot0=0`. Thus the output is eventually zero as well, and both sequences meet the two limit requirements. The argument includes $`k=0`, when even the first input entry is discarded.
 
 *Reading note.* Eventual equality with a convergent sequence preserves its limit. In Lean this rule is used once for the input and once for the output.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=132) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2491)
-
-```
 def cutTail (x : ℕ → ℝ) (k n : ℕ) := if n < k then x n else 0
 
 lemma cutDomain (x : ℕ → ℝ) (k : ℕ) : inDomain (cutTail x k) := by
@@ -3128,11 +2795,11 @@ lemma cutDomain (x : ℕ → ℝ) (k : ℕ) : inDomain (cutTail x k) := by
   · apply tendsto_const_nhds.congr'
     filter_upwards [eventually_ge_atTop k] with n hn
     simp [diagScale, cutTail, not_lt.mpr hn]
-```
--/
 
 /-!
 ### Theorem 15.4 — A dense domain
+
+[Page 133](books/FunctionalAnalysis.pdf#page=133) · [Practice](study/FunctionalAnalysis/?page=133)
 
 For every $`x\in c_0` and $`\varepsilon>0` find $`z\in\mathcal D` such that $`|x_n-z_n|\le\varepsilon/2` for all $`n`.
 
@@ -3140,11 +2807,9 @@ For every $`x\in c_0` and $`\varepsilon>0` find $`z\in\mathcal D` such that $`|x
 
 This common bound for every $`n` gives $`\|x-z\|_\infty\le\varepsilon/2<\varepsilon`. Thus every positive-radius ball in $`c_0` around any input contains a domain vector.
 
-*Reading note.* Choosing half the tolerance leaves room for taking a supremum. A strict bound on individual entries alone might become equality at the supremum.
+*Reading note.* Half the tolerance gives a strict norm bound directly. For bounded sequences in general, $`n/(n+1)<1` has supremum one. In $`c_0` a positive supremum of absolute values is attained, since only finitely many terms exceed half that supremum.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=133) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2514)
-
-```
 theorem denseDiagonal (x : ℕ → ℝ) (hx : Tendsto x atTop (nhds 0))
     {ε : ℝ} (he : 0 < ε) :
     ∃ z, inDomain z ∧ ∀ n, |x n - z n| ≤ ε / 2 := by
@@ -3154,11 +2819,11 @@ theorem denseDiagonal (x : ℕ → ℝ) (hx : Tendsto x atTop (nhds 0))
   by_cases hn : n < k
   · simpa [cutTail, hn] using (half_pos he).le
   · simpa [cutTail, hn, Real.dist_eq] using (hk n (le_of_not_gt hn)).le
-```
--/
 
 /-!
 ### Example 15.5 — A missing input
+
+[Page 134](books/FunctionalAnalysis.pdf#page=134) · [Practice](study/FunctionalAnalysis/?page=134)
 
 Show that $`x_n=1/(n+1)` belongs to $`c_0` but lies outside $`\mathcal D`.
 
@@ -3166,11 +2831,9 @@ Show that $`x_n=1/(n+1)` belongs to $`c_0` but lies outside $`\mathcal D`.
 
 On the output side, every entry is $`(n+1)/(n+1)=1`. This constant sequence converges to one and cannot converge to zero by uniqueness of limits. The second requirement for domain membership therefore fails.
 
-*Reading note.* The preceding density result applies even to this missing input. Its finite truncations converge to it in supremum norm while their images fail to converge in that norm.
+*Reading note.* The preceding density result applies even to this missing input. Its finite truncations converge to it in supremum norm while their images fail to converge in that norm. For $`m>k` the images differ by one at index $`k`. See Workshop 17.7.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=134) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2536)
-
-```
 theorem reciprocalOutside :
     let x := fun n : ℕ => 1 / ((n : ℝ) + 1)
     Tendsto x atTop (nhds 0) ∧ ¬inDomain x := by
@@ -3182,11 +2845,11 @@ theorem reciprocalOutside :
     field_simp
   rw [e] at H
   exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds H)
-```
--/
 
 /-!
 ### Exercise 15.6 — Single-coordinate probes
+
+[Page 135](books/FunctionalAnalysis.pdf#page=135) · [Practice](study/FunctionalAnalysis/?page=135)
 
 Let $`e_k` have value one at index $`k` and zero elsewhere. Prove $`e_k\in\mathcal D` for every $`k`.
 
@@ -3197,10 +2860,8 @@ Let $`e_k` have value one at index $`k` and zero elsewhere. Prove $`e_k\in\mathc
 Every finite truncation belongs to the domain. Apply that result to the displayed equality to conclude that the probe is admissible.
 
 *Reading note.* The cutoff $`k` itself would discard the entry of interest. The index convention starts at zero while the diagonal gains start at one.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=135) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2562)
-
-```
 def spikeAt (k n : ℕ) : ℝ := if n = k then 1 else 0
 
 theorem spikeDomain (k : ℕ) : inDomain (spikeAt k) := by
@@ -3211,11 +2872,11 @@ theorem spikeDomain (k : ℕ) : inDomain (spikeAt k) := by
     · simp [cutTail, spikeAt, h]
   rw [← e]
   exact cutDomain _ _
-```
--/
 
 /-!
 ### Exercise 15.7 — No bounded gain
+
+[Page 136](books/FunctionalAnalysis.pdf#page=136) · [Practice](study/FunctionalAnalysis/?page=136)
 
 For any proposed real bound $`C`, find $`x\in\mathcal D` with $`|x_n|\le1` at every index and $`|(Dx)_k|>C` at some index $`k`.
 
@@ -3226,10 +2887,8 @@ For any proposed real bound $`C`, find $`x\in\mathcal D` with $`|x_n|\le1` at ev
 In supremum norm the input has norm one and the output has norm at least this large entry. Since the construction defeats every proposed bound, the diagonal operator is unbounded on its domain.
 
 *Reading note.* Each probe has finite support. The failure of boundedness already occurs on that smaller subspace.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=136) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2587)
-
-```
 theorem diagonalUnbounded (C : ℝ) :
     ∃ x, inDomain x ∧ (∀ n, |x n| ≤ 1) ∧ ∃ k, C < |diagScale x k| := by
   obtain ⟨k, hk⟩ := exists_nat_gt C
@@ -3238,11 +2897,11 @@ theorem diagonalUnbounded (C : ℝ) :
     by_cases h : n = k <;> simp [spikeAt, h]
   · rw [diagScale, spikeAt, if_pos rfl, mul_one]
     exact lt_of_lt_of_le (by linarith : C < (k : ℝ) + 1) (le_abs_self _)
-```
--/
 
 /-!
 ### Workshop 15.8 — A closed graph despite unbounded gain
+
+[Page 137](books/FunctionalAnalysis.pdf#page=137) · [Practice](study/FunctionalAnalysis/?page=137)
 
 Let $`x,y\in c_0`. Suppose $`u^{(j)}_n\to x_n` and $`(Du^{(j)})_n\to y_n` as $`j\to\infty` for each fixed $`n`. Prove $`x\in\mathcal D` and $`Dx=y`.
 
@@ -3251,10 +2910,8 @@ Let $`x,y\in c_0`. Suppose $`u^{(j)}_n\to x_n` and $`(Du^{(j)})_n\to y_n` as $`j
 *Solution.* For fixed $`n`, continuity of multiplication gives $`(n+1)u^{(j)}_n\to(n+1)x_n`. The same sequence converges to $`y_n`. Uniqueness gives $`(Dx)_n=y_n`. This holds at every index, so $`Dx=y`. The prescribed limits of $`x_n,y_n` now give domain membership.
 
 *Reading note.* Convergence in supremum norm implies each coordinate limit. Thus graph limits in $`c_0\times c_0` stay on the graph. The closed graph theorem for everywhere-defined operators does not apply to this proper domain.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=137) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2608)
-
-```
 theorem diagonalGraph (u : ℕ → ℕ → ℝ) (x y : ℕ → ℝ)
     (hx : Tendsto x atTop (nhds 0)) (hy : Tendsto y atTop (nhds 0))
     (h : ∀ n, Tendsto (fun j => u j n) atTop (nhds (x n)))
@@ -3265,8 +2922,6 @@ theorem diagonalGraph (u : ℕ → ℕ → ℝ) (x y : ℕ → ℝ)
     exact tendsto_nhds_unique ((h n).const_mul ((n : ℝ) + 1)) (g n)
   exact ⟨⟨hx, e.symm ▸ hy⟩, e⟩
 end
-```
--/
 
 /-!
 ## 16. Two observables in the plane
@@ -3280,19 +2935,12 @@ A state is a unit vector $`u=(a,b)` in the Euclidean plane, so $`a^2+b^2=1`. Wri
 We compare $`Z(a,b)=(a,-b)` and $`X(a,b)=(b,a)`. The formulas use just real pairs. They describe a particular pair of two-state observables and illustrate how geometry imposes an uncertainty bound on their possible readings.
 
 *Scope.* A real two-state model with the Euclidean dot product and symmetric observables.
-
- * [Lemma 16.1 · Two symmetric reflections](books/FunctionalAnalysis.pdf#page=139)
- * [Theorem 16.2 · Reversing the order of the reflections](books/FunctionalAnalysis.pdf#page=140)
- * [Theorem 16.3 · A circle of mean readings](books/FunctionalAnalysis.pdf#page=141)
- * [Lemma 16.4 · Computing a variance from its mean](books/FunctionalAnalysis.pdf#page=142)
- * [Example 16.5 · A perfectly predictable axis](books/FunctionalAnalysis.pdf#page=143)
- * [Exercise 16.6 · A fixed total uncertainty](books/FunctionalAnalysis.pdf#page=144)
- * [Exercise 16.7 · At least one large variance](books/FunctionalAnalysis.pdf#page=145)
- * [Workshop 16.8 · A covariance inequality](books/FunctionalAnalysis.pdf#page=146)
 -/
 
 /-!
 ### Lemma 16.1 — Two symmetric reflections
+
+[Page 139](books/FunctionalAnalysis.pdf#page=139) · [Practice](study/FunctionalAnalysis/?page=139)
 
 Prove that $`Zu\cdot v=u\cdot Zv` and $`Xu\cdot v=u\cdot Xv` for all real pairs $`u,v`.
 
@@ -3301,10 +2949,8 @@ Prove that $`Zu\cdot v=u\cdot Zv` and $`Xu\cdot v=u\cdot Xv` for all real pairs 
 For the second reflection, exchanging the coordinates of $`u` gives $`Xu\cdot v=bc+ad`. Exchanging the coordinates of $`v` gives $`u\cdot Xv=ad+bc`. The results agree by commutativity of addition. These are exactly the symmetry identities for the two real matrices.
 
 *Reading note.* The fixed line of $`Z` is the horizontal axis. The fixed line of $`X` is the diagonal $`a=b`. Each formula is linear in the input coordinates.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=139) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2643)
-
-```
 section
 
 def planeDot (u v : ℝ × ℝ) := u.1 * v.1 + u.2 * v.2
@@ -3318,11 +2964,11 @@ theorem symmetricAxes (u v : ℝ × ℝ) :
     planeDot (axisX u) v = planeDot u (axisX v) := by
   simp only [axisZ, axisX, planeDot]
   constructor <;> ring
-```
--/
 
 /-!
 ### Theorem 16.2 — Reversing the order of the reflections
+
+[Page 140](books/FunctionalAnalysis.pdf#page=140) · [Practice](study/FunctionalAnalysis/?page=140)
 
 Show that the two maps anticommute, meaning $`Z(Xu)=-X(Zu)` for every $`u`.
 
@@ -3331,18 +2977,16 @@ Show that the two maps anticommute, meaning $`Z(Xu)=-X(Zu)` for every $`u`.
 These two outputs are negatives of each other coordinate by coordinate. Thus the two compositions differ by an overall factor of minus one.
 
 *Reading note.* The compositions rotate the plane by a quarter turn in opposite directions. The identity concerns the linear maps before any measurement interpretation is assigned to their outputs.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=140) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2669)
-
-```
 theorem incompatibleAxes (u : ℝ × ℝ) :
     axisZ (axisX u) = -axisX (axisZ u) := by
   ext <;> simp [axisZ, axisX]
-```
--/
 
 /-!
 ### Theorem 16.3 — A circle of mean readings
+
+[Page 141](books/FunctionalAnalysis.pdf#page=141) · [Practice](study/FunctionalAnalysis/?page=141)
 
 For every unit state $`u`, show that $`\mu_Z^2+\mu_X^2=1`.
 
@@ -3353,10 +2997,8 @@ $$`(a^2-b^2)^2+(2ab)^2=a^4+2a^2b^2+b^4=(a^2+b^2)^2.`
 The right side equals one by normalization. Thus the ordered pair of mean readings lies on a unit circle. A mean of absolute value one for either reflection forces the other mean to vanish.
 
 *Reading note.* The polynomial identity itself holds for every pair. The assumption of a unit state enters only when assigning radius one to the circle.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=141) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2687)
-
-```
 def obsMean (A : ℝ × ℝ → ℝ × ℝ) (u : ℝ × ℝ) := planeDot u (A u)
 
 theorem meanCircle (u : ℝ × ℝ) (h : planeDot u u = 1) :
@@ -3366,11 +3008,11 @@ theorem meanCircle (u : ℝ × ℝ) (h : planeDot u u = 1) :
       unfold obsMean planeDot axisZ axisX
       ring
     _ = 1 := by rw [h, one_pow]
-```
--/
 
 /-!
 ### Lemma 16.4 — Computing a variance from its mean
+
+[Page 142](books/FunctionalAnalysis.pdf#page=142) · [Practice](study/FunctionalAnalysis/?page=142)
 
 Suppose $`u\cdot u=1` and $`Au\cdot Au=1`. Prove $`V_A=1-\mu_A^2`.
 
@@ -3381,10 +3023,8 @@ $$`V_A=Au\cdot Au-2\mu_A(u\cdot Au)+\mu_A^2(u\cdot u).`
 The middle pairing is the mean itself. Both self-pairings are one, so this simplifies to $`1-2\mu_A^2+\mu_A^2=1-\mu_A^2`.
 
 *Reading note.* Only the lengths of this input and its output are needed in the calculation. Both of our reflections preserve length at every input.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=142) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2711)
-
-```
 def fluctuation (A : ℝ × ℝ → ℝ × ℝ) (u : ℝ × ℝ) :=
   A u - obsMean A u • u
 
@@ -3401,11 +3041,11 @@ lemma varianceReading (A : ℝ × ℝ → ℝ × ℝ) (u : ℝ × ℝ)
         Prod.snd_sub, Prod.fst_sub, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
       ring
     _ = _ := by rw [hu, ha]; ring
-```
--/
 
 /-!
 ### Example 16.5 — A perfectly predictable axis
+
+[Page 143](books/FunctionalAnalysis.pdf#page=143) · [Practice](study/FunctionalAnalysis/?page=143)
 
 Find $`V_Z` and $`V_X` at the state $`u=(1,0)`.
 
@@ -3416,18 +3056,16 @@ The second reflection sends $`u` to $`(0,1)`, perpendicular to $`u`. Consequentl
 $$`V_Z=0,\qquad V_X=1.`
 
 *Reading note.* This state exhibits the extreme split between the two variances. It also shows why a strictly positive lower bound on their product could not hold for all states in this model.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=143) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2742)
-
-```
 theorem axisState :
     obsVar axisZ (1, 0) = 0 ∧ obsVar axisX (1, 0) = 1 := by
   norm_num [obsVar, fluctuation, obsMean, planeDot, axisZ, axisX]
-```
--/
 
 /-!
 ### Exercise 16.6 — A fixed total uncertainty
+
+[Page 144](books/FunctionalAnalysis.pdf#page=144) · [Practice](study/FunctionalAnalysis/?page=144)
 
 Prove that $`V_Z+V_X=1` for every unit state.
 
@@ -3440,10 +3078,8 @@ $$`V_Z+V_X=(1-\mu_Z^2)+(1-\mu_X^2)=2-(\mu_Z^2+\mu_X^2).`
 The circle identity makes the parenthesized sum one. The total variance is therefore one for every unit input, including the two coordinate directions and the diagonals.
 
 *Reading note.* Decreasing either variance by a given amount forces an equal increase in the other.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=144) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2762)
-
-```
 theorem totalUncertainty (u : ℝ × ℝ) (h : planeDot u u = 1) :
     obsVar axisZ u + obsVar axisX u = 1 := by
   have hz : planeDot (axisZ u) (axisZ u) = 1 := by
@@ -3452,11 +3088,11 @@ theorem totalUncertainty (u : ℝ × ℝ) (h : planeDot u u = 1) :
     simpa [planeDot, axisX, add_comm] using h
   rw [varianceReading _ _ h hz, varianceReading _ _ h hx]
   linarith [meanCircle u h]
-```
--/
 
 /-!
 ### Exercise 16.7 — At least one large variance
+
+[Page 145](books/FunctionalAnalysis.pdf#page=145) · [Practice](study/FunctionalAnalysis/?page=145)
 
 Show that every unit state obeys $`V_Z\ge1/2` or $`V_X\ge1/2`.
 
@@ -3467,19 +3103,17 @@ Show that every unit state obeys $`V_Z\ge1/2` or $`V_X\ge1/2`.
 This proves the claimed alternative. It allows equality on the boundary. If one variance is exactly one half, the fixed sum forces the other to equal one half as well.
 
 *Reading note.* The conclusion applies to every unit direction, even though no single one of the two variances has a positive lower bound by itself.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=145) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2785)
-
-```
 theorem varianceThreshold (u : ℝ × ℝ) (h : planeDot u u = 1) :
     1 / 2 ≤ obsVar axisZ u ∨ 1 / 2 ≤ obsVar axisX u := by
   by_contra! h'
   linarith [totalUncertainty u h]
-```
--/
 
 /-!
 ### Workshop 16.8 — A covariance inequality
+
+[Page 146](books/FunctionalAnalysis.pdf#page=146) · [Practice](study/FunctionalAnalysis/?page=146)
 
 For any two observables $`A,B` in this model define their covariance at $`u` by $`v_A\cdot v_B`. Prove $`(v_A\cdot v_B)^2\le V_A V_B`.
 
@@ -3492,10 +3126,8 @@ $$`(a^2+b^2)(c^2+d^2)-(ac+bd)^2=(ad-bc)^2.`
 The right side is a real square and hence nonnegative. Substituting the definitions of the variances and covariance gives the inequality.
 
 *Reading note.* Lean proves the coordinate identity for the fluctuations of arbitrary maps. Its interpretation as a covariance bound uses the stated observable model.
+-/
 
-[Study the solution](study/FunctionalAnalysis/?page=146) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2806)
-
-```
 theorem covarianceBound (A B : ℝ × ℝ → ℝ × ℝ) (u : ℝ × ℝ) :
     planeDot (fluctuation A u) (fluctuation B u) ^ 2 ≤
       obsVar A u * obsVar B u := by
@@ -3505,7 +3137,181 @@ theorem covarianceBound (A B : ℝ × ℝ → ℝ × ℝ) (u : ℝ × ℝ) :
   unfold planeDot
   linarith [sq_nonneg (v.1 * w.2 - v.2 * w.1)]
 end
-```
+
+/-!
+## 17. When approximations survive
+
+[Open page 147](books/FunctionalAnalysis.pdf#page=147) · [Study this chapter](study/FunctionalAnalysis/?page=147)
+
+What can a computer safely replace by a finite approximation? First vary the data while keeping the model fixed. Next allow the operator itself to move. Finally test what can break when the operator loses its norm bound.
+
+Write $`P` for the orthogonal projection onto a complete subspace. An error budget is an upper bound obtained before we know the exact answer. The first four results turn measured errors into such budgets. The last three explore the limits of finite models.
+
+*Scope.* Real normed spaces, with Hilbert geometry in the projection and eigenvalue problems. Review Chapters 5, 7, 10, 12, 14 and 15.
 -/
+
+/-!
+### Lemma 17.1 — A fit with noisy data
+
+[Page 148](books/FunctionalAnalysis.pdf#page=148) · [Practice](study/FunctionalAnalysis/?page=148)
+
+Let $`P` be the orthogonal projection onto a complete subspace $`M` of a real inner product space. An unknown signal $`y` belongs to $`M`. Show that the fitted observation $`Px` satisfies
+
+$$`\|Px-y\|\le\|x-y\|.`
+
+*Proof.* The fit of any point of the model is that point itself. Indeed its distance from the model is zero, attained only there. Thus $`Py=y`. Apply the stability estimate of 10.6 to $`x` and $`y` and substitute this equality on the left.
+
+*Reading note.* If the true signal lies outside the model, take the observation equal to the signal. The input error is zero but the fit changes it. This explains the membership hypothesis.
+-/
+
+section
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+lemma noiseFit (M : Submodule ℝ H) [CompleteSpace M]
+    (x y : H) (hy : y ∈ M) :
+    ‖M.starProjection x - y‖ ≤ ‖x - y‖ := by
+  have h := stableFit M x y
+  rwa [M.starProjection_eq_self_iff.mpr hy] at h
+end
+
+/-!
+### Theorem 17.2 — Two errors, one budget
+
+[Page 149](books/FunctionalAnalysis.pdf#page=149) · [Practice](study/FunctionalAnalysis/?page=149)
+
+For bounded linear maps $`S,T:E\to F`, suppose $`\|S\|\le C`, $`\|S-T\|\le d`, $`\|x-y\|\le e` and $`\|y\|\le B`. Prove
+
+$$`\|Sx-Ty\|\le Ce+dB.`
+
+*Proof.* Insert $`Sy` between the two outputs. The cost of changing the input is at most $`\|S\|\|x-y\|`. The cost of changing the map at the reference input is at most $`\|S-T\|\|y\|`. Workshop 5.7 combines these estimates. In each product the factors are nonnegative, so replacing both by their upper bounds preserves the inequality. Add the two bounds.
+
+*Reading note.* The coefficient of the model error depends on the size of the reference input. Without such a constraint even a small error in the slope of a line can matter arbitrarily far from the origin.
+-/
+
+section
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem errorBudget (S T : E →L[ℝ] F) (x y : E) {C d e B : ℝ}
+    (hc : ‖S‖ ≤ C) (hd : ‖S - T‖ ≤ d)
+    (he : ‖x - y‖ ≤ e) (hb : ‖y‖ ≤ B) :
+    ‖S x - T y‖ ≤ C * e + d * B := by
+  apply (twoSourceError S T x y).trans
+  exact add_le_add
+    (mul_le_mul hc he (norm_nonneg _) ((norm_nonneg _).trans hc))
+    (mul_le_mul hd hb (norm_nonneg _) ((norm_nonneg _).trans hd))
+
+/-!
+### Example 17.3 — Can the instrument resolve five hundredths?
+
+[Page 150](books/FunctionalAnalysis.pdf#page=150) · [Practice](study/FunctionalAnalysis/?page=150)
+
+A calibration guarantees $`\|S\|\le 2` and $`\|S-T\|\le 1/100`. Observations differ by at most $`1/200` and the reference input has norm at most $`3`. Is the output error strictly below $`1/20`?
+
+*Solution.* The input contributes at most $`2/200=1/100`. The map contributes at most $`3/100`. Their sum is $`4/100`, strictly below $`5/100`. The calculation certifies the required accuracy even if both errors reinforce each other.
+
+*Reading note.* The conclusion is a guarantee for every admissible observation and pair of maps. The actual error may be zero.
+-/
+
+theorem calibratedBudget (S T : E →L[ℝ] F) (x y : E)
+    (hc : ‖S‖ ≤ 2) (hd : ‖S - T‖ ≤ 1 / 100)
+    (he : ‖x - y‖ ≤ 1 / 200) (hb : ‖y‖ ≤ 3) :
+    ‖S x - T y‖ < 1 / 20 := by
+  exact lt_of_le_of_lt (errorBudget S T x y hc hd he hb) (by norm_num)
+
+/-!
+### Exercise 17.4 — A whole family of instruments
+
+[Page 151](books/FunctionalAnalysis.pdf#page=151) · [Practice](study/FunctionalAnalysis/?page=151)
+
+Let $`E` be Banach. A family of bounded linear maps $`T_i:E\to F` has bounded readings at each fixed input. Find a single nonnegative $`C` such that
+
+$$`\|T_i x-T_i y\|\le C\|x-y\|`
+
+for every index and every pair of inputs.
+
+*Hint.* Apply Theorem 7.5 before choosing either input. What if the index set is empty?
+
+*Solution.* Uniform boundedness supplies a real upper bound $`K` on all the operator norms. Replace it by $`C=\max(K,0)`, so even an empty family has a nonnegative bound. Fix an index and apply the operator estimate to the difference of the inputs. Linearity identifies the output with the difference of the readings. Increasing the coefficient to $`C` is valid because the norm is nonnegative.
+
+*Reading note.* The hypothesis allows the initial bound to vary with the input. The final Lipschitz constant is chosen before the input and the instrument.
+-/
+
+theorem familyStability [CompleteSpace E] {ι : Type*}
+    (T : ι → E →L[ℝ] F)
+    (h : ∀ x, ∃ M : ℝ, ∀ i, ‖T i x‖ ≤ M) :
+    ∃ C ≥ (0 : ℝ), ∀ i x y, ‖T i x - T i y‖ ≤ C * ‖x - y‖ := by
+  obtain ⟨K, hK⟩ := uniformOperators T h
+  refine ⟨max K 0, le_max_right _ _, fun i x y => ?_⟩
+  rw [← map_sub]
+  exact ((T i).le_opNorm _).trans
+    (mul_le_mul_of_nonneg_right ((hK i).trans (le_max_left _ _))
+      (norm_nonneg _))
+end
+
+/-!
+### Theorem 17.5 — Finite multiplicity away from zero
+
+[Page 152](books/FunctionalAnalysis.pdf#page=152) · [Practice](study/FunctionalAnalysis/?page=152)
+
+Let $`T` be a compact linear operator on a real Hilbert space. For each nonzero real $`a`, prove that the eigenspace $`M=\{x:Tx=ax\}` is finite dimensional.
+
+*Proof.* Suppose it were infinite dimensional. Start with the zero subspace. At each stage the span of the finitely many vectors chosen so far is closed and proper in $`M`. To see closedness, take an orthonormal basis of the span. For a convergent sequence in the span, every coefficient converges by continuity of the inner product. The limit is the finite sum with these limiting coefficients.
+
+Apply 14.6 inside $`M` to choose a unit vector at distance at least $`1/2` from the span. Any two selected vectors are therefore separated by at least $`1/2`. Their images under $`T` are separated by at least $`|a|/2`. But compactness and scaling put all the images in one compact set. A finite cover by balls of radius $`|a|/5` can contain at most one image per ball. This contradicts the infinite selection.
+
+*Reading note.* No symmetry assumption enters the argument. If $`a` is absent from the list of eigenvalues, its eigenspace is the zero subspace and the conclusion still holds.
+-/
+
+section
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+theorem compactModeFinite [CompleteSpace H] (T : H →L[ℝ] H)
+    (hT : IsCompactOperator T) (a : ℝ) (ha : a ≠ 0) :
+    FiniteDimensional ℝ (Module.End.eigenspace T.toLinearMap a) :=
+  ContinuousLinearMap.finite_dimensional_eigenspace hT a ha
+
+/-!
+### Exercise 17.6 — Why zero is exceptional
+
+[Page 153](books/FunctionalAnalysis.pdf#page=153) · [Practice](study/FunctionalAnalysis/?page=153)
+
+Show that the zero eigenspace of the zero operator on $`H` is all of $`H`.
+
+*Hint.* Test the eigenvector equation for an arbitrary vector, including zero.
+
+*Solution.* The operator sends each vector to zero, and multiplication by the scalar zero does exactly the same. Hence every vector belongs to the eigenspace. Conversely, every member is already a vector of $`H`. This proves equality of the two subspaces.
+
+*Reading note.* The zero operator is compact by 14.1. On an infinite dimensional Hilbert space this example explains why Theorem 17.5 excludes zero. The zero vector belongs to an eigenspace even though it is never an eigenvector.
+-/
+
+theorem allZeroModes :
+    Module.End.eigenspace (0 : Module.End ℝ H) 0 = ⊤ := by
+  ext x
+  simp [Module.End.mem_eigenspace_iff]
+end
+
+/-!
+### Workshop 17.7 — Truncation before diagonal scaling
+
+[Page 154](books/FunctionalAnalysis.pdf#page=154) · [Practice](study/FunctionalAnalysis/?page=154)
+
+Return to the diagonal map $`D` of Chapter 15 and the sequence $`x_n=1/(n+1)`. Write $`x^{(k)}` for the truncation retaining indices below $`k`. For every $`m>k` prove
+
+$$`(D x^{(m)})_k-(D x^{(k)})_k=1.`
+
+*Hint.* The first discarded coordinate of the shorter vector is still present in the longer one.
+
+*Solution.* Both truncations are in the domain by 15.3. At index $`k` the longer one has value $`1/(k+1)`, while the shorter has value zero. Multiplying their difference by $`k+1` gives one since $`k+1` is positive.
+
+*Reading note.* The input tails tend uniformly to zero, yet successive outputs are at least one unit apart in supremum norm. The formal identity isolates the coordinate that witnesses this failure. The closed graph theorem requires a full domain, which 15.5 rules out here.
+-/
+
+theorem truncationGap (k m : ℕ) (h : k < m) :
+    let x := fun n : ℕ => 1 / ((n : ℝ) + 1)
+    diagScale (cutTail x m) k - diagScale (cutTail x k) k = 1 := by
+  dsimp [diagScale, cutTail]
+  rw [if_pos h, if_neg (lt_irrefl k)]
+  field_simp
 
 end MathBooks.FunctionalAnalysis

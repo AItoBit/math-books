@@ -14,6 +14,7 @@ import tarfile
 from urllib.request import urlopen
 from urllib.parse import urlsplit
 import year4
+import functional_analysis
 import check_linear
 import first_courses
 import first_site
@@ -200,6 +201,13 @@ if __name__ == "__main__":
     if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
+    # Check the migrated course and expose the elaborated types to reviewers.
+    subprocess.run(["lake", "exe", "cache", "get", *functional_analysis.dependencies()], cwd=ROOT, check=True)
+    subprocess.run(["lake", "build", "MathBooks.FunctionalAnalysis"], cwd=ROOT, check=True)
+    targets = re.findall(r"^(?:theorem|lemma) (\w+)", functional_analysis.SOURCE.read_text(), re.M)
+    commands = "import MathBooks.FunctionalAnalysis\n" + "".join(
+        f"#check @MathBooks.FunctionalAnalysis.{n}\n#print axioms MathBooks.FunctionalAnalysis.{n}\n" for n in targets)
+    subprocess.run(["lake", "env", "lean", "--stdin"], input=commands, text=True, cwd=ROOT, check=True)
     modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))

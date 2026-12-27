@@ -11453,7 +11453,8 @@ third fixed. Does it expose a nonzero second pivot?
 Hint. Retain the decimal places in the unrounded dot product. For the modified
 coefficient first remove the projection of c on q₁. Compare with Chapter 63.
 
-Solution. The squared length of a is one. The dot product 1.0008 rounds to 1.00,
+Solution. The squared length of a is one. The dot product 1.0008 lies between the
+rounding midpoints 0.9995 and 1.005, so it rounds to 1.00,
 leaving b−a=(0,0.001,0). Its unit direction q₂=(0,1,0) has dot product 0.8 with
 q₁. Classical Gram–Schmidt reads 0.8 from c. Modified Gram–Schmidt measures
 c−a=(0,0,0.001) and obtains zero. Neither calculation repairs the earlier pair.
@@ -11468,6 +11469,7 @@ theorem roundingInQR :
     let y : ℚ := 4/5
     let z : ℚ := 801/1000
     x*x+y*y=1 ∧ x*x+y*z=1251/1250 ∧
+    1999/2000 < x*x+y*z ∧ x*x+y*z < 201/200 ∧
     x-1*x=0 ∧ z-1*y=1/1000 ∧ y*1=4/5 ∧
     y-(x*x+y*y)*y=0 ∧ y*x-x*y=0 ∧ y*x-x*z= -3/5000 := by
   norm_num
@@ -13665,7 +13667,7 @@ the same nearest output AGb and hence equals Gb+z with z in ker A. Its squared l
 Reading note. Small positive singular values produce large reciprocals. Truncated
 inversion discards directions below a threshold. Tikhonov regularization minimizes
 ‖Ax−b‖²+λ‖x‖² for λ>0. In each singular coordinate it replaces 1/σ by σ/(σ²+λ), as the
-square completion in Exercise 40.6 shows.
+square completion in Exercise 40.5 shows.
 -/
 
 section
@@ -13845,7 +13847,7 @@ theorem transfer40 (b t : ℝ) :
 /-!
 Scope. Theorem 40.1 assumes just AGA=A over a field. Lemma 40.1 transports all four real
 equations from the coordinate arrays to A and G. Theorem 40.2 proves uniqueness from
-all four equations. Exercise 40.5 isolates the final step. The construction of the
+all four equations. Exercise 40.4 isolates the final step. The construction of the
 reciprocal diagonal array and the minimum-norm interpretation appear in the prose.
 -/
 
@@ -16820,13 +16822,13 @@ squared length.
 
 Hint. Subtract twice the identity form.
 
-Solution. The surplus is 2(x−y)². This gives the lower edge of the two identical row
+Solution. The surplus is 2(x+y)². This gives the lower edge of the two identical row
 disks.
 -/
 
 theorem transfer53 (x y : ℝ) :
     2*(x^2+y^2) ≤ 4*x^2+4*x*y+4*y^2 := by
-  nlinarith [sq_nonneg (x-y)]
+  nlinarith [sq_nonneg (x+y)]
 
 /-!
 Scope. The norm bound applies to each real eigenvalue witnessed by a unit vector.
@@ -17151,7 +17153,7 @@ Reading note. For a symmetric matrix, suppose every eigenvalue other than the ta
 -/
 
 /-!
-Exercise 55.6. Transfer. Minimize the squared residual for this fixed v by completing
+Exercise 55.6. Transfer. Minimize the squared residual for v=(1,1) and A=diag(2,5) by completing
 the square in t. Identify the minimum and its location.
 
 Hint. Center t at the midpoint of 2 and 5.
@@ -17359,7 +17361,7 @@ nonzero by assumption.
 
 theorem transfer56 (s t a : ℝ) (h : s-a ≠ 0) (k : t-a ≠ 0) :
     1/(s-a)-1/(t-a)=(t-s)/((s-a)*(t-a)) := by
-  field_simp <;> ring
+  field_simp; ring
 
 /-!
 Scope. The two specified inverse equations suffice for the difference identity, without
@@ -17918,7 +17920,7 @@ Reading note. A rank-one projection gives a concrete case of the Fredholm altern
 -/
 
 /-!
-Exercise 59.6. Transfer. Can a ball of radius 1/2 contain both directions? Derive a
+Exercise 59.6. Transfer. Can a ball of radius 1/2 contain two orthogonal unit vectors? Derive a
 contradiction from the triangle inequality d≤r+s and d²=2.
 
 Hint. Bound the sum of the two distances.
@@ -17927,10 +17929,10 @@ Solution. The triangle inequality gives d≤1. Since d is nonnegative its square
 most one, contrary to d²=2.
 -/
 
-theorem transfer59 (d r s : ℝ) (hd : 0 ≤ d) (h : d^2=2) (k : d ≤ r+s) (u : r ≤ 1/2) (v : s ≤ 1/2) : False := by
-  have w : d ≤ 1 := by
-  linarith
-  nlinarith
+theorem transfer59 (d r s : ℝ) (hd : 0 ≤ d) (h : d^2=2) (k : d ≤ r+s)
+    (u : r ≤ 1/2) (v : s ≤ 1/2) : False := by
+  have w : d ≤ 1 := by linarith
+  nlinarith [mul_nonneg hd (sub_nonneg.mpr w)]
 
 /-!
 Scope. Continuity of a linear map on a finite-dimensional real space gives compactness of
@@ -18653,7 +18655,7 @@ The difference now lies on the first axis with the same squared length 1/1000000
 
 theorem transfer63 (x y : ℚ) :
     (x-(x-y),y+(x-y))=(y,x) ∧ ((1/1000)^2+(1-1)^2:ℚ)=1/1000000 := by
-  refine ⟨Prod.ext ?_ ?_, ?_⟩ <;> norm_num <;> ring
+  refine ⟨Prod.ext ?_ ?_, ?_⟩ <;> norm_num
 
 /-!
 Scope. Idempotence gives an involution. An orthogonal reflection additionally requires a
@@ -19369,7 +19371,7 @@ Reading note. The orthogonality equation alone does not distinguish an energy mi
 -/
 
 /-!
-Exercise 67.6. Transfer. For this matrix, find the condition that (u,v) be conjugate to
+Exercise 67.6. Transfer. For diag(1,3), find the condition that (u,v) be conjugate to
 (1,1).
 
 Hint. Use the matrix-weighted product.
@@ -21330,7 +21332,7 @@ Reading note. Complementary slackness has a geometric meaning. Write X = RRᵀ a
 -/
 
 /-!
-Exercise 78.6. Transfer. Determine the only feasible equality case for this bound.
+Exercise 78.6. Transfer. Determine the only feasible equality case for 2x+y≤10 under x+y≤5 and y≥0.
 
 Hint. Separate the gap into two nonnegative pieces.
 
@@ -22631,7 +22633,7 @@ agree.
 -/
 
 theorem transfer85 (x y u : ℝ) (h : x*1+y*0=0) (k : u*1+y*0=0) : (x,y)=(u,y) := by
-  apply Prod.ext <;> dsimp <;> linarith
+  exact Prod.ext (by dsimp; linarith) rfl
 
 /-!
 Scope. The kernel test uses adjoints and squared norms. The decomposition uses B
@@ -22828,19 +22830,34 @@ Reading note. The complementary chain needs special attention at the two ends of
 -/
 
 /-!
-Exercise 86.6. Transfer. For the same chain, change only the middle basis to
-(1,t),(0,1). Compute the new middle coordinates of the first arrow and verify that the
-composite survives.
+Exercise 86.6. Transfer. Take the chain from the real line to the plane and back,
+with arrows x ↦ (x,0) and (u,v) ↦ u. Split it into intervals. In the middle basis
+(1,t),(0,1), find the coordinates of the first image. Show that every middle vector
+has unique coordinates and that the composite remains the identity.
 
-Hint. Solve a(1,t)+b(0,1)=(x,0).
+Hint. Solve a(1,t)+b(0,1)=(u,v) before setting (u,v)=(x,0).
 
-Solution. Take a=x and b=−tx. Reconstruction gives (x,0) and projection gives x. Thus
-the same through interval survives and the kernel line supplies the middle-only
-interval.
+Solution. The first coordinate forces a=u. The second then forces b=v−tu.
+Substitution reconstructs (u,v), proving existence as well as uniqueness. The image
+of x has coordinates (x,−tx). Projecting the reconstructed pair gives x for every t.
+The original horizontal line therefore carries one interval through all three
+vertices. The vertical line maps to zero and supplies a middle-only interval.
+In the new coordinates the through line is spanned by (1,−t), while the kernel line
+is still spanned by (0,1). Their unique decomposition explains why the counts persist.
 -/
 
 theorem transfer86 (x t : ℝ) :
-    (x,t*x+(-t*x))=(x,0) ∧ (x,t*x+(-t*x)).1=x := by simp
+    (∀ u v a b : ℝ, (a,t*a+b)=(u,v) ↔ a=u ∧ b=v-t*u) ∧
+    (x,t*x+(-(t*x)))=(x,0) ∧
+    (fun p : ℝ × ℝ => p.1) (x,t*x+(-(t*x)))=x := by
+  refine ⟨?_, by simp, rfl⟩
+  intro u v a b
+  rw [Prod.mk.injEq]
+  constructor
+  · rintro ⟨rfl,h⟩
+    exact ⟨rfl, by linarith⟩
+  · rintro ⟨rfl,rfl⟩
+    exact ⟨rfl, by ring⟩
 
 /-!
 Scope. The two factorizations imply opposite rank inequalities, with no invertibility
@@ -24406,7 +24423,7 @@ Solution. The numerator a−(a+t) equals −t. The two nonzero pivots justify ca
 
 theorem transfer94 (a t : ℝ) (h : a ≠ 0) (k : a+t ≠ 0) :
     1/(a+t)-1/a= -t/(a*(a+t)) := by
-  field_simp <;> ring
+  field_simp; ring
 
 /-!
 Scope. The identity transfers a right inverse across the product in a normalized update.
@@ -28391,7 +28408,7 @@ nonzero.
 
 theorem transfer116 (c s t : ℝ) (hc : 0<c) (hs : 0<s) :
     ((c*s)^2+(c*t)^2)/(c*s)^2=(s^2+t^2)/s^2 := by
-  field_simp <;> ring
+  field_simp
 
 /-!
 Scope. The factor width bounds algebraic rank. The stable-rank proof takes the list of
@@ -28486,7 +28503,7 @@ theorem softmaxChangeOfScale (s m b M : ℝ) :
   constructor
   · rw [← Real.exp_add, show m-M+(s-m) = s-M by ring]
   · rw [← Real.exp_add, ← Real.exp_add]
-    congr 1 <;> ring
+    congr 1; ring
 
 /-!
 Theorem 117.3. On a common scale, merging three blocks of positive masses a,b,c and means

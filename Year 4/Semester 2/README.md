@@ -123,7 +123,7 @@ The register in `verification/register.csv` connects PDF pages to Lean names, so
 - **[Algebraic Topology · proof seminar](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/)** ([PDF](TopologySeminar.pdf)) ([Lean source](../../MathBooks/TopologySeminar.lean))
 - **[Complex Analysis](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/)** ([PDF](ComplexAnalysis.pdf)) ([Lean source](../../MathBooks/ComplexAnalysis.lean))
 - **[Measure and Integration](https://aitobit.github.io/math-books/MathBooks/MeasureIntegration/)** ([57-page PDF](MeasureIntegration.pdf)) ([Lean source](../../MathBooks/MeasureIntegration.lean)) ([Read](https://aitobit.github.io/math-books/read/measure-integration/)) ([Proof index](https://aitobit.github.io/math-books/verification/MeasureIntegration/)) ([EPUB](https://aitobit.github.io/math-books/read/measure-integration/MeasureIntegration.epub))
-- **[Smooth Manifolds](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/)** ([PDF](SmoothManifolds.pdf)) ([Lean source](../../MathBooks/SmoothManifolds.lean))
+- **[Smooth Manifolds](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/)** ([PDF](SmoothManifolds.pdf)) ([Lean source](../../MathBooks/SmoothManifolds.lean)) ([Read by chapter](https://aitobit.github.io/math-books/read/smooth-manifolds/)) ([Proof index](https://aitobit.github.io/math-books/verification/SmoothManifolds/))
 - **[Stochastic Processes](https://aitobit.github.io/math-books/MathBooks/StochasticProcesses/)** ([PDF](StochasticProcesses.pdf)) ([Lean source](../../MathBooks/StochasticProcesses.lean))
 
 ### Measure and Integration

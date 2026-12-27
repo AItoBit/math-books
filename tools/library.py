@@ -163,7 +163,7 @@ def resources(b, chapter=0):
             links.append(f'<a href="Chapter.lean" download="{m}{chapter}.lean">Download chapter .lean</a>')
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
-    elif m in {"Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice", "Manifolds"}:
+    elif m in {"Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice", "Manifolds", "SmoothManifolds"}:
         if m == "Manifolds":
             links.append(f'<a href="{root}verification/Manifolds/Manifolds.zip">Complete Lean project</a>')
         if m == "Discrete":
@@ -369,6 +369,10 @@ def build(out: Path, books: dict):
         _, b["length"], count = books[module]
         here = shelf_dir / slug(module)
         origin = out / "MathBooks" / module / "index.html"
+        if module == "SmoothManifolds":
+            import smooth
+            smooth.annotate(out, origin)
+            smooth.stage(out)
         if module == "Discrete":
             intro, *chapters = discrete_site.reader_sections(here)
         else:

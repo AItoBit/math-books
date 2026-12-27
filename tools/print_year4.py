@@ -16,6 +16,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
+import smooth
 from figures import CAPTIONS, INK, LIGHT, PAPER, RUST, TEAL, Plate
 from year4 import COURSES, DECL, HEADER, SEMESTER, digest, source
 
@@ -99,6 +100,17 @@ class Edition:
         self.module = module
         self.title = COURSES[module][0]
         self.items = list(parse(text))
+        if module == smooth.MODULE:
+            # Merge closing commands into the preceding listing so that they
+            # never occupy a page on their own.
+            merged = []
+            for kind, body in self.items:
+                if (kind == "code" and body.startswith("end ") and merged
+                        and merged[-1][0] == "code"):
+                    merged[-1] = ("code", merged[-1][1] + "\n" + body)
+                else:
+                    merged.append((kind, body))
+            self.items = merged
         self.c = Canvas(dest, pagesize=(W, H), pageCompression=1, invariant=True)
         self.c.setTitle(self.title + " · Mathematics in Lean 4")
         self.c.setAuthor("AItoBit")
@@ -203,10 +215,19 @@ class Edition:
         self.put(R, self.y, str(self.ref.get("verify", "")), "SansB", 11.5, TEAL, True)
         self.c.linkRect("", "verify", (L, self.y - 6, R, self.y + 13), thickness=0)
         self.y -= 23
+        if self.module == smooth.MODULE:
+            for title, key in [("Study routes and notation", "routes"), ("Subject index", "subjects")]:
+                self.put(L + 37, self.y, title, "SansB", 12, TEAL)
+                self.put(R, self.y, str(self.ref.get(key, "")), "SansB", 11.5, TEAL, True)
+                self.c.linkRect("", key, (L, self.y - 6, R, self.y + 13), thickness=0)
+                self.y -= 21
         self.bar(self.y)
         self.y -= 29
         if self.y < 330:
             self.page("Reading routes")
+        self.routes = self.p
+        if self.module == smooth.MODULE:
+            self.anchor("routes", "Study routes and notation")
         self.title_line("How to read this book")
 
     def prose(self, v):
@@ -284,14 +305,40 @@ class Edition:
                 self.chapters.append(self.p)
                 self.anchor(f"ch{n}", f"{n}. {title}")
                 self.title_line(title)
+                if self.module == smooth.MODULE and n in smooth.CAPTIONS:
+                    smooth.diagram(self, flow)
             elif kind == "text":
-                self.prose(v)
+                if self.module == smooth.MODULE:
+                    # Keep each closing question near its proof, including section closers.
+                    if v.startswith(("Workshop. Could a continuously", "Workshop. Move from p",
+                                     "Workshop. Two frames", "Workshop. Suppose a velocity",
+                                     "Exercise. Give a test on just", "Exercise. Complete the planar")):
+                        self.need(510)
+                    for part in re.split(r" (?=(?:Proof|Hint|Solution)\. )", v):
+                        self.prose(part)
+                else:
+                    self.prose(v)
             else:
                 self.code(v)
             self.c.bookmarkPage(f"p{self.p}")
         self.verification()
+        ref = dict(enumerate(self.chapters, 1)) | {"verify": self.verify}
+        if self.module == smooth.MODULE:
+            self.page("Reference")
+            self.anchor("subjects", "Subject index")
+            ref.update(routes=self.routes, subjects=self.p)
+            self.title_line("Subject index")
+            self.prose("Each entry opens the relevant chapter. Use the Lean index to find a particular proof by its declaration name.")
+            for term, ns in smooth.SUBJECTS:
+                self.need(18)
+                self.put(L, self.y, term, "Sans", 11.5)
+                for j, n in enumerate(reversed(ns)):
+                    x = R - 36*j
+                    self.put(x, self.y, str(self.chapters[n-1]), "SansB", 11.5, TEAL, True)
+                    self.c.linkRect("", f"ch{n}", (x-28, self.y-4, x+1, self.y+12), thickness=0)
+                self.y -= 18
         self.c.save()
-        return dict(enumerate(self.chapters, 1)) | {"verify": self.verify}
+        return ref
 
 
 def publish(module):
@@ -304,7 +351,15 @@ def publish(module):
         edition = MeasureEdition
     ref = edition(module, text, BytesIO()).render()
     vol = edition(module, text, str(pdf), ref)
-    assert vol.render() == ref
+    if module == smooth.MODULE:
+        from reportlab.pdfbase import ttfonts
+        from unittest.mock import patch
+        with patch.object(ttfonts, "makeToUnicodeCMap", smooth.unicode_cmap(ttfonts.makeToUnicodeCMap)):
+            rendered = vol.render()
+    else:
+        rendered = vol.render()
+    if rendered != ref:
+        raise ValueError(f"Unstable pagination in {module}")
     if module == "MeasureIntegration":
         rows = [json.dumps(row, ensure_ascii=False) for row in vol.index]
         (SEMESTER / "measure-index.json").write_text(
@@ -317,15 +372,23 @@ def publish(module):
     text = text.replace("/-!\n\n-/\n\n", "").replace("/-!\n-/\n\n", "")
     text = text.replace(end, link + end)
     path.write_text(text, encoding="utf-8", newline="\n")
-    return {"pages": vol.p, "chapters": vol.chapters, "verification": vol.verify,
-            "source": digest(path), "pdf": digest(pdf)}
+    record = {"pages": vol.p, "chapters": vol.chapters, "verification": vol.verify,
+              "source": digest(path), "pdf": digest(pdf)}
+    if module == smooth.MODULE:
+        record["declarations"] = {name: pg for _, _, name, pg in vol.index}
+    return record
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("font_directory", type=Path)
+    parser.add_argument("--only", choices=COURSES)
     args = parser.parse_args()
     fonts(args.font_directory)
     (SEMESTER / "figures").mkdir(exist_ok=True)
-    records = {m: publish(m) for m in COURSES}
+    if args.only:
+        records = json.loads((SEMESTER / "edition.json").read_text(encoding="utf-8"))
+        records[args.only] = publish(args.only)
+    else:
+        records = {m: publish(m) for m in COURSES}
     (SEMESTER / "edition.json").write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")

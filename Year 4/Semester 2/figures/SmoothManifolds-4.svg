@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The vector (3, 5) splits into its horizontal projection (3, 0) and the vertical remainder (0, 5). Projection kills precisely the vertical direction.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M67.00 176.00L379.00 176.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M88.00 191.00L88.00 20.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M88.00 176.00L264.00 176.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M264.00 176.00L256.90 172.31" stroke="#006D68" stroke-width="1.8"/>
+<path d="M264.00 176.00L256.90 179.69" stroke="#006D68" stroke-width="1.8"/>
+<path d="M264.00 176.00L264.00 48.00" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M264.00 48.00L260.31 55.10" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M264.00 48.00L267.69 55.10" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M88.00 176.00L264.00 48.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M264.00 48.00L256.09 49.19" stroke="#162F43" stroke-width="1.8"/>
+<path d="M264.00 48.00L260.43 55.16" stroke="#162F43" stroke-width="1.8"/>
+<text x="176" y="195" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">A(B(w)) = (3, 0)</text>
+<text x="334" y="113" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">k = (0, 5)</text>
+<text x="264" y="32" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">w = (3, 5)</text>
+<text x="75" y="189" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+</svg>

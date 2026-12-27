@@ -2,6 +2,7 @@
 
 from html import escape
 import discrete_site
+import complex_analysis_site
 import first_site
 from html.parser import HTMLParser
 from pathlib import Path
@@ -163,8 +164,7 @@ def resources(b, chapter=0):
             links.append(f'<a href="Chapter.lean" download="{m}{chapter}.lean">Download chapter .lean</a>')
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
-    elif m in {"Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice", "Manifolds", "SmoothManifolds",
-               "StochasticProcesses"}:
+    elif m in {"Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice", "Manifolds", "SmoothManifolds", "ComplexAnalysis"}:
         if m == "Manifolds":
             links.append(f'<a href="{root}verification/Manifolds/Manifolds.zip">Complete Lean project</a>')
         if m == "Discrete":
@@ -185,7 +185,7 @@ def resources(b, chapter=0):
         if chapter:
             links.append(f'<a href="Chapter.lean" download="Lesson{chapter}.lean">Lean through lesson {chapter}</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.zip">Lean project</a>')
-    elif m in {"ComplexPlane", "MeasureIntegration", "TopologySeminar"}:
+    elif m in {"ComplexPlane", "MeasureIntegration", "TopologySeminar", "StochasticProcesses"}:
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
@@ -208,6 +208,11 @@ def resources(b, chapter=0):
     elif m in {"NonlinearDynamics", "AlgebraicTopology", "FunctionalAnalysis", "SamplingTechniques"}:
         pg = b['pages'][chapter-1] if chapter else b['pages'][0]
         links.append(f'<a href="{root}study/{m}/?page={pg}">Study mode</a>')
+    if m == "NonlinearDynamics":
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        links.extend([f'<a href="{root}verification/{m}/{anchor}">Proof index</a>',
+                      f'<a href="{root}verification/{m}/Reading.lean" download>Native Verso file</a>',
+                      f'<a href="{root}verification/{m}/{m}_Project.zip" download>Full project</a>'])
     return "\n".join(links)
 
 
@@ -228,6 +233,8 @@ def guide(b, intro):
     if intro.strip():
         notes = (f'<details class="preface"><summary>Reading guide</summary>'
                  f'<div class="prose">{relative(intro, "../../")}</div></details>')
+    if m == "ComplexAnalysis":
+        notes += complex_analysis_site.routes(b["chapters"])
     if m == "Curves":
         from curves_figures import ROUTES
         notes += '<section class="study-paths"><h2>Reading routes</h2>'
@@ -301,7 +308,7 @@ def read_chapter(b, i, fragment):
     if b["year"] == 1 and m not in {"LinearAlgebra", "Physics", "Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice"}:
         prose = (f'<p class="companion">This web companion covers selected arguments. '
                  f'<a href="{target}">Read the full chapter in the PDF{ARROW}</a></p>' + prose)
-    if b["year"] == 4 and m in {"ComplexAnalysis",
+    if b["year"] == 4 and m in {
                                  "SmoothManifolds", "StochasticProcesses"} and i == 1:
         prose = f'<figure><img src="../../../books/{m}.svg" alt="{escape(b["short"])} diagram"></figure>'+prose
     if m == "StochasticProcesses":
@@ -381,6 +388,8 @@ def build(out: Path, books: dict):
             intro, *chapters = discrete_site.reader_sections(here)
         else:
             intro, *chapters = sections(origin)
+        if module == "ComplexAnalysis":
+            chapters = complex_analysis_site.illustrate(out, chapters)
         if module == "ComplexPlane":
             import complex_site
             complex_site.check(chapters)
@@ -401,6 +410,9 @@ def build(out: Path, books: dict):
         if module == "TopologySeminar":
             import seminar_site
             chapters = seminar_site.stage(out, chapters)
+        if module == "NonlinearDynamics":
+            import dynamics
+            chapters = dynamics.stage(out, chapters)
         image = cover(b, pos)
         if module == "MeasureIntegration":
             import measure_reader

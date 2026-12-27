@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The inequality compares the centre to an integral around the whole circle. A finite sample illustrates the parameter.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<circle cx="110" cy="102" r="77" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<path d="M110.00 102.00L187.00 102.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M110.00 102.00L148.50 35.32" stroke="#B6432C" stroke-width="1.2"/>
+<circle cx="187.0" cy="102.0" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="176.6839560914018" cy="63.5" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="148.5" cy="35.31604390859823" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<circle cx="110.0" cy="25.0" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="71.50000000000001" cy="35.3160439085982" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="43.31604390859822" cy="63.5" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="33.0" cy="101.99999999999999" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="43.31604390859822" cy="140.49999999999997" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="71.49999999999997" cy="168.68395609140174" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="109.99999999999999" cy="179.0" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="148.5" cy="168.68395609140177" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="176.68395609140174" cy="140.50000000000003" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="110" cy="102" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="110" y="127" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">centre</text>
+<text x="335" y="65" font-family="sans-serif" font-size="15" fill="#006D68" font-weight="600" text-anchor="middle">One test disc</text>
+<text x="335" y="96" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">Compare the centre value</text>
+<text x="335" y="117" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">with the angular average.</text>
+<text x="335" y="159" font-family="sans-serif" font-size="11" fill="#B6432C" font-weight="600" text-anchor="middle">The dots show equal angular steps.</text>
+</svg>

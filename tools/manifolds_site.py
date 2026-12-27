@@ -66,4 +66,3 @@ div{overflow:auto}td:nth-child(2){min-width:16em}code{overflow-wrap:anywhere}nav
         html.extend(chapters[i])
         html.append('</tbody></table></div></section>')
     (index / "index.html").write_text("\n".join(html) + "</main></html>\n", encoding="utf-8")
-

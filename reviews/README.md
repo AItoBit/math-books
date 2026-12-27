@@ -1,5 +1,7 @@
 # First-year mathematics reviews
 
+[Discrete Mathematics · second edition · 213 pages](Discrete-213.md) gives additions, cuts and revisions for each page at commit fd23d63. Use the linked source for the original pagination.
+
 The page references in these two reports identify the [edition reviewed](https://github.com/AItoBit/math-books/tree/3423ef3c82db3797e6fd0526381cb4e44d1a6f6c). Each row describes an addition, a cut or relocation, and a revision or check. The reports preserve the original pagination. Use the section headings to find the corresponding passages after reflow.
 
 | Review | Pages reviewed | Revised text | Formal evidence |

@@ -85,7 +85,6 @@ def inspect(module, source):
 def audit(courses):
     names = [qualified(m, e) for m, items in courses.items() for e in items]
     query = "".join(f"import MathBooks.{m}\n" for m in courses)
-    query += "set_option pp.width 1000\n"
     query += "".join(f"#print axioms {n}\n" for n in names)
     proc = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT, input=query,
                           encoding="utf-8", stdout=subprocess.PIPE, stderr=subprocess.STDOUT)

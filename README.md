@@ -79,6 +79,8 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## [Year 4](Year%204)
 
+[Stochastic Processes](https://aitobit.github.io/math-books/read/stochastic-processes/) follows arrivals, service and waiting through ten chapters. The [proof index](https://aitobit.github.io/math-books/verification/StochasticProcesses/) links 96 named results and 13 definitions to their source lines and axiom dependencies. See the page reviews of [Stochastic Processes](reviews/Stochastic-Processes-39.md) and [Discrete Mathematics](reviews/Discrete-Mathematics-213.md) for the editions reviewed and their original pagination.
+
 [Semester 1](Year%204/Semester%201)
 
 ### [Semester 2](Year%204/Semester%202)
@@ -98,9 +100,9 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 614 chapters, lessons and parts across 3,578 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 614 chapters, lessons and parts across 3,592 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
-The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
+The five additional Year 4 courses include 306 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
 ## Build the web edition
 

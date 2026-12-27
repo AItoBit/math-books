@@ -10,6 +10,9 @@ import json
 from pathlib import Path
 import re
 import textwrap
+from unittest.mock import patch
+
+from reportlab.pdfbase import ttfonts
 
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
@@ -92,6 +95,20 @@ def parse(text):
             for block in re.split(r"\n(?=(?:noncomputable |protected |private )*(?:def|theorem|lemma|abbrev|structure|instance|section|end|open|variable|universe)\b)", code):
                 if block.strip():
                     yield "code", block.strip()
+
+
+def unicode_map(fontname, subset):
+    # ReportLab 4.4 emits a five-digit code point for non-BMP glyphs. PDF
+    # readers expect the destination to be UTF-16BE, including surrogate pairs.
+    cmap = original_map(fontname, subset)
+    for cp in subset:
+        if cp > 0xFFFF:
+            encoded = chr(cp).encode("utf-16-be").hex().upper()
+            cmap = cmap.replace(f"<{cp:04X}>", f"<{encoded}>")
+    return cmap
+
+
+original_map = ttfonts.makeToUnicodeCMap
 
 
 class Edition:
@@ -236,6 +253,11 @@ class Edition:
     def prose(self, v):
         if v.startswith("Scope"):
             return
+        if v == "Four questions to ask of a theorem":
+            self.need(50)
+            self.put(L, self.y, v, "SansB", 13, TEAL)
+            self.y -= 24
+            return
         v = v.replace(chr(96), "")
         label = next((k for k in KEYS if v.startswith(k + ". ")), "")
         lines = flow(v, R - L)
@@ -287,7 +309,7 @@ class Edition:
         proofs = sum(k in ("theorem", "lemma") for _, k, _, _ in self.index)
         self.prose(f"The index covers {proofs} named proofs and {len(self.index)-proofs} supporting declarations in MathBooks.{self.module}. Each entry points to the first line of its Lean block. Definitions specify objects and constructions. Only entries marked theorem or lemma count as proofs.")
         if self.module == "StochasticProcesses":
-            self.prose("The printed blocks omit section delimiters, open commands and shared variables. The executable chapter context is in the complete module. Select the link below to read or download it.")
+            self.prose("Use Lean 4.36.0 and the pinned Mathlib. The printed blocks omit section delimiters, open commands and shared variables. The executable chapter context is in the complete module. Select the link below to read or download it.")
             self.put(L, self.y, "Open the complete Lean source →", "SansB", 11.5, TEAL)
             self.c.linkURL("https://github.com/AItoBit/math-books/blob/main/MathBooks/StochasticProcesses.lean",
                            (L, self.y - 4, L + 190, self.y + 12), thickness=0)
@@ -295,7 +317,14 @@ class Edition:
         self.prose("From the repository root, run the following commands with the pinned Lean toolchain. The audit asks Lean for the type and transitive axiom dependencies of each declaration across all five courses.")
         self.code("lake build MathBooks." + self.module + "\npython tools/year4.py")
         self.prose("The audit accepts propext, Classical.choice and Quot.sound. It checks the formal statements. Diagrams, motivation and the correspondence between a statement and its explanation require mathematical reading. Consult the scope note at the foot of each chapter page.")
-        for n, k, name, p in self.index:
+        for pos, (n, k, name, p) in enumerate(self.index):
+            if self.module == "StochasticProcesses" and (pos == 0 or self.y - 17 < self.floor):
+                self.need(40)
+                self.put(L, self.y, "Ch.", "SansB", 9, MUTED)
+                self.put(L + 27, self.y, "Kind", "SansB", 9, MUTED)
+                self.put(L + 83, self.y, "Declaration", "SansB", 9, MUTED)
+                self.put(R, self.y, "Page", "SansB", 9, MUTED, True)
+                self.y -= 19
             self.need(17)
             self.put(L, self.y, f"{n:02}", "SansB", 10, TEAL)
             self.put(L + 27, self.y, k, "Sans", 10, MUTED)
@@ -360,7 +389,11 @@ class Edition:
                 self.put(R, self.y, str(p), "SansB", 11, TEAL, True)
                 self.c.linkRect("", f"p{p}", (L, self.y - 6, R, self.y + 12), thickness=0)
                 self.y -= 25
-        self.c.save()
+        if self.module == "StochasticProcesses":
+            with patch.object(ttfonts, "makeToUnicodeCMap", unicode_map):
+                self.c.save()
+        else:
+            self.c.save()
         destinations = dict(enumerate(self.chapters, 1)) | {"verify": self.verify}
         if self.module == "StochasticProcesses":
             destinations["subjects"] = self.p

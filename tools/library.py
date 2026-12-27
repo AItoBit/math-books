@@ -163,7 +163,8 @@ def resources(b, chapter=0):
             links.append(f'<a href="Chapter.lean" download="{m}{chapter}.lean">Download chapter .lean</a>')
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
-    elif m in {"Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice"}:
+    elif m in {"Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice",
+               "StochasticProcesses"}:
         if m == "Discrete":
             if chapter:
                 links.append(f'<a href="Chapter.lean" download="Discrete{chapter}.lean">Download chapter .lean</a>')
@@ -341,6 +342,9 @@ def build(out: Path, books: dict):
             intro, *chapters = discrete_site.reader_sections(here)
         else:
             intro, *chapters = sections(origin)
+        if module == "StochasticProcesses":
+            from stochastic_site import stage
+            proof_index = stage(out, b)
         if module == "Physics":
             from physics import check_reader
             check_reader(chapters)
@@ -362,6 +366,8 @@ def build(out: Path, books: dict):
             target = here / str(i) / "index.html"
             write(target, read_chapter(b, i, section))
             pages.append(target)
+        if module == "StochasticProcesses":
+            LinkCheck(proof_index)
         dest = here / (module + ".epub")
         write_epub(dest, out, module, b["title"], intro, list(zip(b["chapters"], chapters)), image)
         with ZipFile(dest) as z:

@@ -43,10 +43,45 @@ Almost surely means except on an event of probability zero. A process is a famil
 variables indexed by time. Fixing an outcome gives a path.
 
 Reading the proofs. Read each question and hint with the solution covered. Check the boundary
-case before opening the proof. In a Lean statement, the arguments in parentheses supply the
+case before opening the proof. In a Lean statement, the arguments in parentheses, braces or brackets supply the
 data and assumptions. The expression after the last binder gives the goal. The notation
 ∀ᵐ means almost everywhere, and 𝓝 m denotes the neighborhoods of m. The final index links
 the names in the proofs to their pages.
+
+A first pass through the notation. We write Ω for the set of possible outcomes and μ
+for the probability measure. The symbol ω stands for one outcome. Think of X as a table
+with one row for each outcome and one column for each time. Reading a column gives a
+random variable. Reading across a row gives a path. Xₙ(ω) is a single entry.
+
+An indicator of an event takes value one inside the event and zero outside it. Thus an
+expectation of an indicator reads off the probability of the event. In a finite table,
+conditional expectation given a partition replaces each entry by the weighted average
+within its cell, provided that cell has positive mass. These two observations explain the
+tests used to define conditional expectation in Chapter 6.
+
+Four questions to ask of a theorem
+
+Which quantities are fixed? The duration of an observation window may be specified
+before any experiment. The number of arrivals in it is random.
+
+Which data are available? A rule using only observations so far can choose when to
+stop. Choosing the time of the last arrival of the day generally requires looking ahead.
+
+Which type of conclusion do we need? A comparison on every path survives any choice
+of probabilities. Equality of two distributions leaves open how the variables are coupled.
+The difference drives the examples in Chapters 7 and 9.
+
+Where does the proof use a limit? A probability statement at each fixed time may
+require an additional argument before it holds simultaneously at every time. In Chapter
+8 we calculate Gaussian laws at specified times and algebraic identities for covariance
+kernels. Continuity of whole paths is a separate question.
+
+Background. We use sequences, series, finite matrices and integration. In the proofs
+below an integrable variable has finite mean absolute value. An integral over a product
+of spaces may be taken in either order for a nonnegative measurable integrand by
+Tonelli's theorem. For limits of dominated functions we use dominated convergence,
+which permits passage under the integral when a single integrable function bounds
+the absolute values and convergence holds almost everywhere.
 -/
 
 /-!
@@ -232,16 +267,32 @@ Theorem. For pairwise independent, identically distributed real variables with f
 first moment, the sample averages converge to the mean almost surely.
 
 Proof. For nonnegative variables truncate each at its own index, setting higher values to
-zero. The tail integral gives a finite sum of alteration probabilities, so almost surely only
-finitely many alterations occur. On geometrically growing sample sizes Chebyshev and pairwise
+zero. Number the observations from one. The sum of the probabilities that X exceeds
+its index is bounded by the integral of the decreasing tail. The probability of any
+alteration after index n is at most the tail of this series by the union bound. It tends
+to zero, so almost surely only finitely many alterations occur. On geometrically growing sample sizes Chebyshev and pairwise
 independence bound the sum of centered deviation probabilities by a constant times the sum
 over positive i of the truncated second moment divided by i². For each value x the
 corresponding bound is x² times the tail sum of reciprocal squares starting at the first
 positive integer at least x, bounded by a constant times x. Integrate to obtain finiteness.
-Along these sizes the centered averages therefore tend to zero almost surely. The means of the
-truncated variables converge to the original mean. Trap intermediate partial sums between
-neighboring ones and take a countable sequence of growth ratios decreasing to one. Apply the
-result separately to the positive and negative parts.
+For clarity, fix a ratio b greater than one and use sample sizes equal to the integer
+parts of successive powers of b. Each centered average has variance bounded by the
+sum of the truncated second moments up to that size divided by the size squared,
+because distinct centered terms have zero cross moment. The reciprocal squares of
+the sample sizes at least i have a geometric tail bounded by a constant depending on b
+times 1/i². This gives the preceding sum after exchanging nonnegative terms.
+
+For each positive rational tolerance, the sum of the deviation probabilities is finite.
+The union-bound argument just used eliminates infinitely many deviations. Take the
+countable intersection over tolerances. The expectations of the truncated variables
+tend to the original mean by dominated convergence, hence their averages do too.
+The finitely many alterations vanish after division by the increasing sample size.
+
+Between consecutive sample sizes, nonnegativity puts the partial sum between its
+two neighboring values. Dividing by the opposite endpoints bounds the lower and upper
+limits by the mean divided and multiplied by b, respectively. Take a countable sequence
+of ratios decreasing to one. Finally apply the result separately to the positive and
+negative parts and subtract their limits. Lean uses Mathlib's strong law in this form.
 -/
 
 theorem strong_law (μ : Measure Ω) (X : ℕ → Ω → ℝ)
@@ -357,7 +408,8 @@ theorem no_arrival_add (r : ℝ≥0) (s t : ℝ≥0) :
 
 /-!
 Lemma. For nonnegative rate r and times s and t, conditional on still waiting at time s,
-the chance of waiting another t is exp(−rt). The ratio identity holds for all real inputs.
+the chance of waiting another t is exp(−rt). A zero rate means no arrival at any finite
+time. The ratio identity holds for all real inputs.
 
 Proof. Divide the survival probability over the total interval by the positive survival
 probability up to s. The common exponential factor cancels.
@@ -468,7 +520,7 @@ theorem independent_counts {Ω : Type*} [MeasurableSpace Ω] {P : MeasureTheory.
   hi.hasLaw_add_poissonMeasure hx hy
 
 /-!
-Example. Two counters have means two and one. Given a total of three, what is the
+Example. Two independent Poisson counters have means two and one. Given a total of three, what is the
 conditional mass for exactly two arrivals at the first counter?
 
 Proof. Three choices locate the single arrival at the second counter. Each choice
@@ -497,7 +549,7 @@ theorem zero_rate_mass (n : ℕ) :
 /-!
 Theorem. For independent Poisson variables X and Y, with rates a and b of positive sum,
 condition on X + Y = n. For k ≤ n the chance of X = k is the binomial mass with n
-trials and success parameter a divided by a + b. Assume X measurable.
+trials and success probability a/(a + b). Assume X measurable.
 
 Proof. The conditioning set intersected with X = k is exactly the intersection of
 X = k and Y = n − k. Apply independence to these two singleton tests. Transfer all three
@@ -531,8 +583,8 @@ theorem conditioned_poisson_events {Ω : Type*} [MeasurableSpace Ω] {P : Measur
   exact poisson_conditioned_count a b h hk
 
 /-!
-Scope. Independence gives the law of the sum. The splitting formula evaluates a ratio
-of masses with positive total rate. The zero-rate case is checked separately.
+Scope. The conditional law uses independent Poisson variables, measurable X and positive
+total rate. The zero-rate case is a separate mass calculation.
 -/
 
 end
@@ -695,8 +747,8 @@ theorem renewal_rate_from_epoch_limit (S : ℕ → ℝ) (N : ℝ → ℕ) {m : �
   simpa only [one_div, inv_div] using hmid.inv₀ hm.ne'
 
 /-!
-Theorem. Suppose the epoch averages converge to a positive m, the counts grow without
-bound and they bracket each nonnegative time. If C(n) is the cumulative reward at the
+Theorem. Suppose the epoch averages converge to a positive m, N(t) tends to infinity as t tends to
+infinity and the counts bracket each nonnegative time. If C(n) is the cumulative reward at the
 nth epoch and C(n)/n tends to r, then C(N(t))/t tends to r/m.
 
 Proof. Eventually N(t) is positive. Multiply the average reward C(N(t))/N(t) by the
@@ -2086,6 +2138,16 @@ theorem independent_zero_count_error {Ω ι : Type*} [MeasurableSpace Ω]
   refine ⟨measureReal_nonneg, ?_⟩
   simpa only [probReal_univ] using
     (measureReal_mono (μ := μ) (Set.subset_univ (A i)))
+
+/-!
+Return to the counter. Counts alone give no service times, so even an exact Poisson law
+for arrivals cannot tell us the delay of the next customer. With a homogeneous Poisson
+model the chance of no arrival during the next t units of time is exp(−rt), independently
+of counts on earlier disjoint intervals. To predict waiting for service we must also
+model the work brought by each arrival. Chapter 7 shows how the resulting net inputs
+determine a workload path. The observation, the model and the prediction play different
+roles in this answer.
+-/
 
 /-!
 Scope. The bound concerns zero successes under mutual independence. The shift identity

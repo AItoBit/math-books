@@ -92,6 +92,10 @@ def check(update=False):
     if update:
         AUDIT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     elif report != json.loads(AUDIT.read_text(encoding="utf-8")):
+        expected = json.loads(AUDIT.read_text(encoding="utf-8"))["declarations"]
+        for name, row in by_name.items():
+            if row != expected.get(name):
+                print(f"Compiled entry differs for {name}: {row}", flush=True)
         raise ValueError("Run python tools/check_linear.py --update after rebuilding the edition")
     return report
 

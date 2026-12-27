@@ -4,6 +4,8 @@
 
 Page numbers throughout refer to the original PDF. This document records findings and proposed edits. Later editions may already implement some of them.
 
+**Revised edition.** The [new manuscript](../MathBooks/Physics.lean) and [163-page book](../Year%201/Semester%202/Physics_in_Lean.pdf) restore the original 240 Lean statements, add eight workshops and separate hints from solutions. Chapters 45–48 correspond to investigations A–D. The [verification report](../Year%201/Semester%202/physics/verification.json) locates every Lean declaration. The recommendations below include further work on experimental design, uncertainty and course coverage.
+
 ## Editorial judgment
 
 The strongest lesson in this book is on page 53. At the centre of a charged ball, the flux equation says only that zero equals zero. The field vanishes by symmetry. A student who can tell those two arguments apart has learnt something important about both physics and proof. Make that distinction visible from the first experiment onward.

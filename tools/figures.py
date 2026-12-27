@@ -12,8 +12,8 @@ LIGHT = "#C4D7DC"
 PAPER = "#F3F7F6"
 
 CAPTIONS = {
-    "TopologySeminar": "Joining rows or columns first gives the same square. Move the two nonconstant cubes from the diagonal to the opposite corners to see the commutativity argument.",
-    "ComplexAnalysis": "Squaring doubles the angle and squares the radius. The two opposite inputs shown here have the same image, even though each has its own local inverse branch.",
+    "TopologySeminar": "Let e be the common unit. Combine rows with H and stack them with V. Reading each square in both orders first identifies the products and then proves commutativity.",
+    "ComplexAnalysis": "The points z and −z have the same square. The distance from the origin to their common image is the square of the original distance.",
     "MeasureIntegration": "Eight left rectangles for the increasing function x squared on the unit interval. The uncovered strips measure the difference between the lower sum and the integral.",
     "SmoothManifolds": "The curve t ↦ (t, t²) and its tangent at t = 1. Its velocity at that point is (1, 2). The vertical gap from the tangent is the square of the horizontal displacement.",
     "StochasticProcesses": "One counting path. A filled dot includes the arrival at its time. From time 2 to time 6, the increment counts arrivals strictly after 2 and up to and including 6.",
@@ -75,7 +75,7 @@ class Plate:
             self.line((246, 115 + d), (255, 115))
 
     def ComplexAnalysis(self):
-        for cx, angle, r in [(110, math.pi / 6, 66), (360, math.pi / 3, 54)]:
+        for cx, angle, r in [(110, math.pi / 6, 66), (360, math.pi / 3, 66**2 / 80)]:
             self.dot((cx, 108), LIGHT, 80, False)
             self.line((cx - 91, 108), (cx + 91, 108), LIGHT)
             self.line((cx, 20), (cx, 196), LIGHT)

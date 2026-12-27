@@ -113,9 +113,9 @@ _COVERS = {
     ),
     "Topology": (
         "General Topology",
-        "Starting with open sets and closure, investigate which features of a space "
-        "survive continuous maps and arbitrary products. Separation, compactness and countability "
-        "help explain when a topology admits a metric.",
+        "When does a continuous bijection have a continuous inverse? Follow "
+        "the argument from open sets to compactness, quotient maps and the "
+        "uniform estimates that make one radius work everywhere.",
     ),
     "Loops": (
         "Loops and Coverings",
@@ -173,9 +173,9 @@ _COVERS = {
     ),
     "NonlinearDynamics": (
         "Nonlinear Dynamics",
-        "A small change in a parameter can create an equilibrium or destroy its "
-        "stability. Phase portraits and discrete iterations trace these changes "
-        "through bifurcations, periodic orbits and the binary shift.",
+        "When can two different histories produce the same observation? Follow one "
+        "guided calculation in each of 15 illustrated chapters. Try 30 exercises and "
+        "15 workshops with hints, full solutions and links to all 119 Lean proofs.",
     ),
     "SamplingTechniques": (
         "Sampling Techniques",
@@ -185,15 +185,15 @@ _COVERS = {
     ),
     "TopologySeminar": (
         "Topology Proof Seminar",
-        "Two ways of joining cubes explain why higher homotopy groups commute. "
-        "This five-part seminar builds toward that argument through deformations, "
-        "path classes, exact sequences and the evaluation of cochains on chains.",
+        "When does a round trip count as standing still? "
+        "Cancel paths, normalize a triangle and prove that higher loops commute. "
+        "Work through fourteen exercises and five workshops with complete Lean proofs.",
     ),
     "ComplexAnalysis": (
         "Complex Analysis",
-        "What information about an analytic function can a circular contour recover? "
-        "Conformal maps, locally uniform convergence and the submean inequality "
-        "connect that question to the behavior of functions on discs and periodic lattices.",
+        "Can values on a circle determine every derivative inside? Follow Cauchy’s "
+        "formula from geometric series to residues. Then use the maximum principle "
+        "to prove uniqueness from boundary data, then study open images and polynomial roots.",
     ),
     "MeasureIntegration": (
         "Measure and Integration",

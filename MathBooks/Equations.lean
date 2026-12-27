@@ -1,6 +1,7 @@
 -- Adapted and expanded from the third-year Lean formalizations in AItoBit/mathematics
 -- at 18864285e68a6fa27bd9a294659cf79518f14324, Apache-2.0.
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -42,11 +43,31 @@ Conventions. Time, position and scalar coefficients are real. A solution must ha
 derivatives stated in its equation. In Lean, HasDerivAt y v t asserts that y has derivative
 v at t. An initial value fixes one point on a solution curve. We assume single-variable
 calculus, including the product and chain rules, the mean value theorem and the fundamental
-theorem of calculus. Each chapter specifies what else it uses.
+theorem of calculus. A prime always differentiates the indicated function of one
+variable. At a boundary we say explicitly which variable is fixed.
+
+For a first course, study 1–3, 5, 8, 9 and the workshop in 14 before 17–19. The last three chapters
+ask how much of a trajectory can be recovered from measurements. Chapter 17
+treats a time-dependent input, 18 reconstructs an oscillation from two photographs,
+and 19 tests whether a local solution can survive for all time.
+
+Notation. Read ∀ as “for every”, ∃ as “there exists”, ∧ as “and” and ↔ as “if and
+only if”. A function ℝ → ℝ takes a real input to a real output. In y t the space
+denotes evaluation. A proof beginning with intro t fixes an arbitrary time. A proof
+using funext reduces equality of functions to equality at each possible input.
+
+Read the statement first. Cover the solution and predict which hypothesis permits
+division or a limiting step. Then compare your calculation with the English proof.
+The shaded listings record the exact proposition and the steps Lean checks. Use
+the scope note to decide which part of the argument survives a change of data.
 -/
 
 /-!
 ## 1. A slope field with one equilibrium
+
+A slope field assigns a tangent slope to each point (t,y). A solution curve
+has that prescribed slope wherever it is defined. Existence asks for one such
+curve through the data. Uniqueness asks whether any two such curves agree.
 
 We prescribe the slope at height y to be a y − b. A horizontal solution is called
 an equilibrium. For nonzero a, put c = b / a. The candidate through the point
@@ -83,6 +104,8 @@ theorem affine_equilibrium (a b y : ℝ) (ha : a ≠ 0) :
 
 /-!
 Theorem. The candidate takes its initial value, and for nonzero a it solves the equation.
+Lean gives b / 0 the value zero, so the first test alone can be made for every a.
+When a = 0 the differential equation must be checked separately.
 
 Proof. At the initial time the exponent vanishes. At any time, differentiating the
 exponential multiplies the displacement from c by a. The slope identity gives the result.
@@ -158,7 +181,12 @@ theorem constant_slope_ivp (b t₀ y₀ : ℝ) :
 /-!
 ## 2. Integrating factors and population thresholds
 
-Lemma. If y′ + py = q and A′ = p at t, then the derivative of exp(A)y at t is exp(A)q.
+A first-order linear equation y′ + p(t)y = q(t) describes a rate proportional
+to the unknown together with an external input. To find a useful multiplier μ,
+compare (μy)′ = μy′ + μ′y with μ(y′ + py). The coefficients match when μ′ = pμ.
+This suggests exponentiating a primitive of p. Chapter 17 constructs one.
+
+Lemma. If both y′ + py = q and A′ = p hold at t, then the derivative of exp(A)y at t is exp(A)q.
 
 Proof. The chain rule gives p exp(A) from the first factor. The product rule contributes
 a second term exp(A)(q − py). Their sum cancels the two terms containing p.
@@ -208,6 +236,46 @@ theorem logistic_negative_above {r K p : ℝ} (hr : 0 < r) (hK : 0 < K) (hp : K 
     (sub_neg.mpr ((one_lt_div hK).mpr hp))
 
 /-!
+Example. For K positive and c nonnegative, the logistic profile
+K / (1 + c exp(−rt)) starts at K/(1 + c) and satisfies the population
+equation at every time. For r positive it converges to K.
+
+Proof. Write D = 1 + c exp(−rt). The exponential is positive, hence D ≥ 1.
+The quotient rule gives Krc exp(−rt)/D². In the logistic expression the
+factor 1 − P/K is (D − 1)/D, giving exactly the same derivative. At zero
+the exponential is one. As t increases without bound and r is positive,
+the exponential tends to zero, so D tends to one. The restriction on c
+keeps this example on or below the carrying capacity.
+-/
+
+def logisticCurve (r K c t : ℝ) := K / (1 + c * Real.exp (-r*t))
+
+theorem logistic_curve {K c : ℝ} (hK : 0 < K) (hc : 0 ≤ c) (r : ℝ) :
+    logisticCurve r K c 0 = K / (1+c) ∧ ∀ t,
+      HasDerivAt (logisticCurve r K c)
+        (r * logisticCurve r K c t * (1 - logisticCurve r K c t / K)) t := by
+  refine ⟨by simp [logisticCurve], fun t ↦ ?_⟩
+  have hn : 0 < 1 + c * Real.exp (-r*t) :=
+    add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg hc (Real.exp_pos _).le)
+  have hd := ((((hasDerivAt_id' t).const_mul (-r)).exp.const_mul c).const_add 1)
+  have h := (hasDerivAt_const t K).div hd hn.ne'
+  change HasDerivAt (logisticCurve r K c) _ t at h
+  convert h using 1
+  unfold logisticCurve
+  field_simp
+  ring
+
+theorem logistic_limit {r : ℝ} (hr : 0 < r) (K c : ℝ) :
+    Tendsto (logisticCurve r K c) atTop (𝓝 K) := by
+  have h : Tendsto (fun t : ℝ ↦ -r*t) atTop atBot :=
+    tendsto_id.const_mul_atTop_of_neg (neg_lt_zero.mpr hr)
+  have he : Tendsto (fun t ↦ Real.exp (-r*t)) atTop (𝓝 0) := by
+    exact Real.tendsto_exp_atBot.comp h
+  have hd : Tendsto (fun t ↦ 1 + c * Real.exp (-r*t)) atTop (𝓝 1) := by
+    simpa using (he.const_mul c).const_add 1
+  simpa [logisticCurve] using (tendsto_const_nhds (x := K)).div hd one_ne_zero
+
+/-!
 ## 3. Linear oscillators and their forcing
 
 We record both displacement y and velocity v. The two derivative equations read
@@ -235,7 +303,7 @@ theorem superposition {p q g₁ g₂ y₁ v₁ y₂ v₂ : ℝ → ℝ}
   ring
 
 /-!
-Exercise. Take two solutions with identical forcing. Which equation describes their error?
+Exercise. Take two solutions with identical p, q and forcing g. Which equation describes their error?
 
 Hint. Subtract the two acceleration equations first.
 
@@ -272,10 +340,15 @@ theorem characteristic_root_solution {p q r : ℝ} (hr : r^2 + p*r + q = 0) :
 /-!
 ## 4. A derivative list of arbitrary order
 
-Write Y k for the kth derivative of a function. A jet here is a list of functions
+A second-order equation needs a displacement, its velocity and its acceleration.
+For higher order we index the same pattern by natural numbers. The index set
+Fin n consists of 0 through n − 1. For n = 0 it is empty.
+
+Write Y k for the kth derivative of a function. A jet here is a sequence of functions
 whose adjacent entries up to order n satisfy the derivative rule. The operator adds
 Y n to the sum of pᵢ Y i over i from 0 to n − 1. Its value must equal the forcing g.
-For the exponential jet take Y k at time t to be r to the power k times exp(rt).
+Only the first n + 1 entries matter. At order zero the lower sum is empty,
+so the equation simply prescribes Y 0. For the exponential jet take Y k at time t to be r to the power k times exp(rt).
 -/
 
 abbrev Coefficients (n : ℕ) := Fin n → ℝ → ℝ
@@ -354,7 +427,9 @@ theorem exponential_forcing {n : ℕ} (a : Fin n → ℝ) (r b : ℝ)
 ## 5. Series without a convergence assumption
 
 A formal power series is its sequence of coefficients, with multiplication by
-convolution. Equality means equality in every degree. Formal differentiation replaces
+convolution. In degree n the product of two series has coefficient
+a₀bₙ + a₁bₙ₋₁ + ⋯ + aₙb₀. Only finitely many products enter this sum.
+Equality means equality in every degree. Formal differentiation replaces
 the monomial of degree k by k times the monomial of degree k − 1 and kills constants.
 
 Lemma. The coefficient of degree n after one derivative is (n + 1)aₙ₊₁.
@@ -385,7 +460,7 @@ Hint. Read the equation in degree n, and check the converse as well.
 
 Solution. The two summands contribute (n + 2)(n + 1)aₙ₊₂ and aₙ. Their sum must
 vanish in every degree. Conversely these equations make every coefficient zero, so
-the entire series vanishes.
+the residual series y″ + y vanishes.
 
 Scope. This equivalence is coefficientwise. Analytic convergence requires a separate estimate.
 -/
@@ -400,6 +475,28 @@ theorem harmonic_series_iff (a : ℕ → ℝ) :
   · intro h
     ext n
     simpa only [map_add, map_zero, formal_second_derivative_coeff, coeff_mk] using h n
+
+/-!
+Exercise. Suppose a formal harmonic solution has a₀ = 1 and a₁ = 0.
+Determine a₂, a₃ and a₄ without referring to a trigonometric series.
+
+Hint. Write out the recurrence at n = 0, 1 and 2. Keep the two chains
+of even and odd indices separate.
+
+Solution. The equations are 2a₂ + 1 = 0, 6a₃ + 0 = 0 and 12a₄ + a₂ = 0.
+Thus a₂ = −1/2, a₃ = 0 and a₄ = 1/24. This uses only three coefficients
+of the residual and requires no evaluation at a nonzero argument.
+-/
+
+theorem harmonic_prefix (a : ℕ → ℝ) (h₀ : a 0 = 1) (h₁ : a 1 = 0)
+    (h : derivative (derivative (mk a)) + mk a = 0) :
+    a 2 = -1/2 ∧ a 3 = 0 ∧ a 4 = 1/24 := by
+  have he := (harmonic_series_iff a).mp h
+  have u := he 0
+  have v := he 1
+  have w := he 2
+  norm_num [h₀, h₁] at u v w
+  exact ⟨by linarith, by linarith, by linarith⟩
 
 /-!
 ## 6. A transform on the half-line
@@ -465,6 +562,26 @@ theorem laplace_exponential {a s : ℝ} (hs : a < s) :
   simpa only [mul_one] using h.trans (laplace_one (sub_pos.mpr hs))
 
 /-!
+Lemma. The constant signal is transformable for s positive, and exp(at)
+is transformable for s greater than a.
+
+Proof. For a negative exponent coefficient d the integral of exp(dt) over
+the positive half-line is finite. Integrate first to T to obtain
+(exp(dT) − 1)/d and let T tend to infinity. The integrand is positive, so
+this also bounds its absolute integral. The coefficients in our two cases
+are −s and a − s. Both are negative under the stated assumptions.
+-/
+
+theorem laplace_one_integrable {s : ℝ} (hs : 0 < s) :
+    LaplaceIntegrable (fun _ ↦ 1) s := by
+  simpa only [LaplaceIntegrable, mul_one] using integrableOn_exp_mul_Ioi (neg_lt_zero.mpr hs) 0
+
+theorem laplace_exponential_integrable {a s : ℝ} (hs : a < s) :
+    LaplaceIntegrable (fun t ↦ Real.exp (a*t)) s := by
+  simp only [LaplaceIntegrable, ← Real.exp_add, ← add_mul]
+  exact integrableOn_exp_mul_Ioi (by linarith) 0
+
+/-!
 ## 7. Systems and eigenvectors
 
 A finite system packages scalar unknowns into a vector x indexed by a finite type.
@@ -514,7 +631,8 @@ Solution. Use exp(rt)v. At zero its value is v since exp(0) = 1.
 Differentiation gives r exp(rt)v. Moving the scalar out
 of the matrix product and substituting Av = rv gives the same vector.
 
-Scope. The verification even allows v = 0. No diagonalizability hypothesis is needed.
+Scope. The vector identity also allows v = 0, yielding the zero solution.
+We reserve the term eigenvector for a nonzero vector. No diagonalizability hypothesis is needed.
 -/
 
 theorem real_eigenmode {A : Matrix ι ι ℝ} {r : ℝ} {v : ι → ℝ}
@@ -620,6 +738,23 @@ theorem alternating_steps (t y : ℝ) (n : ℕ) :
   norm_num
 
 /-!
+Workshop. For the backward step let ha = 1. Which starting values allow a
+next value? When it exists, is the next value determined?
+
+Hint. Keep the equation in the form (1 − ha) times the next value equals y.
+
+Solution. The left side becomes zero for every proposed next value. If y is
+nonzero the equation is inconsistent. If y is zero every real value works.
+This explains the missing parameter in the quotient formula.
+-/
+
+theorem backward_singular {a h : ℝ} (hs : h*a = 1) (t y z : ℝ) :
+    backwardEuler (fun _ x : ℝ ↦ a*x) h t y z ↔ y = 0 := by
+  change z = y + h * (a * z) ↔ y = 0
+  rw [← mul_assoc, hs, one_mul]
+  constructor <;> intro he <;> linarith
+
+/-!
 ## 9. Energy estimates and nonlinear motion
 
 A Lyapunov function is a scalar quantity used to control a trajectory. Write V for
@@ -647,10 +782,12 @@ theorem lyapunov_quadratic_bound {V D R : ℝ → ℝ} {m M : ℝ}
 
 /-!
 Example. A damped pendulum with x′ = v and v′ = −k sin x − dv has energy
-v²/2 + k(1 − cos x). Its derivative is −dv².
+v²/2 + k(1 − cos x). Its derivative is −dv². The derivative formula is
+pointwise for any real k and d. Nonnegative damping makes the energy nonincreasing.
 
 Proof. Differentiate the two terms. The potential contributes k sin(x)v and the
 kinetic part contributes −kv sin(x) − dv². The restoring terms cancel.
+For d ≥ 0 the remaining term is nonpositive, so apply the preceding theorem.
 -/
 
 theorem pendulum_energy_derivative {x v : ℝ → ℝ} {k d t : ℝ}
@@ -668,7 +805,8 @@ find a trajectory on the unit circle.
 
 Hint. The cross terms cancel. Try a clockwise rotation.
 
-Solution. Expansion gives R − R². Substitute x = cos t and y = −sin t. Since
+Solution. Expansion gives R − R². This dot product is half of R′, because
+each square contributes twice its coordinate times its velocity. Substitute x = cos t and y = −sin t. Since
 R = 1 the velocities reduce to y and −x, precisely the derivatives of the chosen functions.
 
 Scope. A trajectory is exhibited. Attraction to the circle is a different question.
@@ -692,11 +830,31 @@ theorem unit_circle_trajectory (t : ℝ) :
     ring
 
 /-!
+Corollary. Along any pendulum motion with nonnegative damping the energy
+at a later time is at most its value at an earlier time.
+
+Proof. Apply the derivative formula at every time. The square of the velocity
+is nonnegative. Its product with −d is therefore nonpositive. The first
+Lyapunov lemma turns these pointwise inequalities into a comparison of times.
+-/
+
+theorem pendulum_dissipation {x v : ℝ → ℝ} {k d : ℝ} (hd : 0 ≤ d)
+    (hx : ∀ t, HasDerivAt x (v t) t)
+    (hv : ∀ t, HasDerivAt v (-k*Real.sin (x t)-d*v t) t) :
+    Antitone (fun s ↦ v s^2/2 + k*(1-Real.cos (x s))) :=
+  lyapunov_nonincrease (fun t ↦ pendulum_energy_derivative (hx t) (hv t))
+    (fun t ↦ mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hd) (sq_nonneg _))
+
+/-!
 ## 10. The heat equation on a wire
 
 Let u(t,x) denote temperature. The heat equation requires the time derivative
 to be κ times the second spatial derivative. Zero Dirichlet conditions prescribe
-temperature zero at both endpoints. Choose frequency k = nπ/L for integer n ≥ 0.
+temperature zero at both endpoints. In the physical model L and κ are positive.
+Choose frequency k = nπ/L for integer n ≥ 0. The value n = 0 gives the zero
+profile. The analytic calculation of endpoint values requires only L ≠ 0.
+The equation in SolvesHeat is checked on all real times and positions. The
+boundary and initial requirements will appear as separate conditions.
 -/
 
 noncomputable def frequency (L : ℝ) (n : ℕ) : ℝ := n * Real.pi / L
@@ -793,6 +951,12 @@ Let U = pu′ be the flux. We impose U′ = qu − λru − f. With f zero, a no
 solution satisfying the boundary conditions is an eigenfunction for λ. A Robin
 condition is αu + βU = 0 with coefficients not both zero. The oriented integral
 from a to b changes sign if the endpoints are exchanged.
+
+Notation. The predicate Robin records just the linear equation. We state
+nondegeneracy separately at each end. The interval uIcc a b includes its
+endpoints in either order. SolvesOn asks for ordinary two-sided derivatives
+even there, so the functions are defined beyond the interval. The letters
+U and V denote fluxes paired with u and v respectively.
 -/
 
 def Robin (α β y flux : ℝ) : Prop := α*y + β*flux = 0
@@ -897,8 +1061,8 @@ theorem robin_eigenfunctions_orthogonal {p q r u U v V : ℝ → ℝ}
 ## 12. What a direction field predicts
 
 A direction field attaches a slope to each point of the time and height plane.
-For an autonomous equation the slope depends only on height. The plane splits
-into horizontal bands on which a solution climbs or descends.
+For an autonomous equation the slope depends only on height. For the affine fields studied here, zero-slope rows
+separate bands on which all arrows point up or all point down.
 
 Exercise. Reduce y′ = ay − b to a homogeneous equation by shifting height.
 Can one recover every solution by adding a constant to a homogeneous one?
@@ -908,7 +1072,7 @@ Hint. A shift does not change a derivative. Equate the two right sides.
 
 Solution. Write y = z + c. The condition for z′ = az is ac = b, so for
 nonzero a use c = b/a. Conversely the difference y − c has derivative
-ay − ac = a(y − c). A solution with initial displacement d must therefore be
+ay − ac = a(y − c). A solution with displacement d at time zero must therefore be
 c + d exp(at), by the uniqueness argument in Chapter 1. Reversing both signs
 preserves the equilibrium and reverses the exponent. If a is zero a constant
 shift works only for zero forcing, and Chapter 1 gives the general line.
@@ -1079,7 +1243,8 @@ Solution. The trajectory is 900 + (u − 900) exp(t/2). Its zero occurs
 exactly when exp(t/2) = 900/(900 − u). This ratio exceeds one, so the
 unique extinction time is positive. It is twice the logarithm of that
 ratio, or 2 log 18 months for 850. At twelve months solve the same
-equation for u to obtain 900(1 − exp(−6)).
+equation for u to obtain 900(1 − exp(−6)). Since exp(−6) is strictly
+between zero and one, the recovered start lies in the prescribed interval.
 -/
 
 theorem population_law (u : ℝ) :
@@ -1198,7 +1363,8 @@ and slope. Subtraction reduces uniqueness to Chapter 1. It tends to c.
 For v different from c the half-contrast condition is kt = log 2.
 For v = c every time meets the equality, so it selects no unique time.
 
-Scope. Population is a continuous quantity only up to the first zero.
+Scope. The formula continues smoothly through zero. We stop interpreting it
+as a population at the first zero.
 The material and temperature models use constant rates over each experiment.
 -/
 
@@ -1214,6 +1380,18 @@ theorem cooling_half (k v c t : ℝ) :
   by_cases e : v = c
   · simp [track,e]
   · rw [half_contrast (sub_ne_zero.mpr e), or_iff_right e]
+
+/-!
+Lemma. The one-year starting population lies strictly between zero and 900.
+
+Proof. The exponential is positive and strictly increasing. At −6 its
+value is below exp(0) = 1. Subtract from one and multiply by 900.
+-/
+
+theorem annual_start_range :
+    0 < 900 * (1 - Real.exp (-6)) ∧ 900 * (1 - Real.exp (-6)) < 900 := by
+  have h : Real.exp (-6) < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
+  constructor <;> linarith [Real.exp_pos (-6)]
 
 /-!
 ## 14. Checking proposed solutions
@@ -1324,8 +1502,8 @@ theorem of calculus gives I′(t) = exp(−t²). The product rule contributes
 2ty from the first factor and exp(t²)exp(−t²) = 1 from the second.
 Moving the first term to the left gives the required identity.
 
-Scope. All candidates except the logarithmic ones are tested on the real
-line. A substitution establishes existence for the candidate. Uniqueness
+Scope. Both 1/t² and log(t)/t² are tested only for positive t.
+The other candidates are tested on the real line. A substitution establishes existence for the candidate. Uniqueness
 would require separate data and an argument such as that in Chapter 1.
 -/
 
@@ -1481,6 +1659,11 @@ theorem heat_trials (α k : ℝ) :
   simpa using heat_separated_sine (α^2) 1
 
 /-!
+Notation. We now put position first in u(x,t), reversing the order used
+in the heat equation. TwiceAt records a first derivative function on the
+entire line and its derivative at the specified point. WaveAt compares these
+second derivatives on the spatial and temporal slices.
+
 Exercise. Verify the wave equation uₜₜ = a²uₓₓ for the standing wave
 sin(kx) sin(kat) and the travelling wave sin(x − at).
 
@@ -1536,15 +1719,16 @@ equation of motion by tangential balance, torque and conservation of energy.
 Identify the extra condition needed by the last argument.
 
 Hint. Draw the position vector (L sin θ, −L cos θ) and the unit tangent
-(cos θ, sin θ). The force of the rod points toward the pivot.
+(cos θ, sin θ). The rod’s reaction lies along the rod.
+Use a signed magnitude τ, positive for a pull toward the pivot.
 
-Solution. The dot product of the tension with the tangent vanishes. The
+Solution. The dot product of the rod’s reaction with the tangent vanishes. The
 downward force contributes −mg sin θ, so mLθ″ = −mg sin θ. Dividing by
 mL gives θ″ = −(g/L) sin θ. Alternatively the moment of the weight is
 −mgL sin θ and angular momentum is mL²θ′. Its derivative gives the same
 equation after division by mL².
 
-The speed along the arc is L times angular speed v and the elevation above
+The signed tangential velocity is L times angular velocity v and the elevation above
 the lowest point is L(1 − cos θ). Thus energy is mL²v²/2 + mgL(1 − cos θ).
 With acceleration b its derivative factors as mLv(Lb + g sin θ).
 If v is nonzero, setting this derivative to zero gives the same equation.
@@ -1595,6 +1779,454 @@ theorem resting_counterexample {L g : ℝ} (hL : 0 < L) (hg : 0 < g) (m : ℝ) :
   rw [Real.sin_pi_div_two,mul_one]
   exact ⟨by ring, by simpa using (neg_lt_zero.mpr (div_pos hg hL)).ne'⟩
 
-end
+/-!
+Example. A clamp keeps the pendulum fixed at angle π/2. Its angular velocity
+and acceleration vanish at every time and its energy is constant. With positive
+gravity and length the free equation fails at every time.
 
+Proof. Both functions are constant, hence have derivative zero. Substitution
+gives potential energy mgL and zero kinetic energy. The free acceleration
+would be −g/L since sin(π/2) = 1. It is strictly negative.
+-/
+
+theorem clamped_motion {L g : ℝ} (hL : 0 < L) (hg : 0 < g) (m : ℝ) :
+    let θ : ℝ → ℝ := fun _ ↦ Real.pi/2
+    let v : ℝ → ℝ := fun _ ↦ 0
+    ∀ t, HasDerivAt θ (v t) t ∧ HasDerivAt v 0 t ∧
+      m*L^2*v t^2/2 + m*g*L*(1-Real.cos (θ t)) = m*g*L ∧
+      (0 : ℝ) ≠ -(g/L)*Real.sin (θ t) := by
+  dsimp only
+  intro t
+  exact ⟨hasDerivAt_const t _, hasDerivAt_const t _, by simp,
+    (resting_counterexample hL hg m).2⟩
+
+/-!
+## 17. Recovering a trajectory from a forcing term
+
+An infusion enters a tank at a measured rate q(t). At time t a fraction p(t)
+of the contents is removed per unit time. The amount y satisfies y′ + py = q.
+Measurements need not give a closed formula for either rate. Can we recover y
+using only definite integrals and an initial reading?
+
+Definition. Write P(t) for the integral of p from a to t. The orientation matters
+when t precedes a. For t before a, integrate from t to a and reverse the sign.
+We assume p and q continuous on the real line. This suffices even if p changes sign.
+-/
+
+def accumulation (p : ℝ → ℝ) (a t : ℝ) := ∫ s in a..t, p s
+
+def response (p q : ℝ → ℝ) (a b t : ℝ) :=
+  Real.exp (-accumulation p a t) *
+    (b + accumulation (fun s ↦ Real.exp (accumulation p a s) * q s) a t)
+
+/-!
+Lemma. The accumulation of a continuous rate has that rate as its derivative.
+The accumulated rate is zero at the starting time.
+
+Proof. The difference P(t+h) − P(t) integrates p over the short interval
+from t to t+h. After division by h the error from p(t) is bounded by the
+largest deviation of p from p(t) on that interval. Continuity makes this
+bound tend to zero. This is the fundamental theorem of calculus. The integral
+over an interval with equal endpoints is zero.
+-/
+
+theorem accumulation_derivative {p : ℝ → ℝ} (hp : Continuous p) (a t : ℝ) :
+    HasDerivAt (accumulation p a) (p t) t :=
+  intervalIntegral.integral_hasDerivAt_right (hp.intervalIntegrable _ _)
+    hp.stronglyMeasurable.stronglyMeasurableAtFilter hp.continuousAt
+
+theorem accumulation_start (p : ℝ → ℝ) (a : ℝ) : accumulation p a a = 0 := by
+  simp [accumulation]
+
+/-!
+Theorem. For continuous p and q the response with initial reading b at a is
+exp(−P(t)) times the sum of b and the integral of exp(P(s))q(s) from a to t.
+It satisfies both y(a) = b and y′ = q − py everywhere.
+
+Proof. Multiplying the equation by exp(P) turns its left side into the
+derivative of exp(P)y by Chapter 2. Integrating suggests the displayed formula.
+To verify it, call the expression in parentheses B(t). Its integrand is continuous,
+so B′ = exp(P)q. At a both integrals vanish. For the derivative use the product
+rule. Differentiating the first factor gives −py, while differentiating B gives
+exp(−P)exp(P)q = q. This calculation establishes existence directly.
+-/
+
+theorem response_start (p q : ℝ → ℝ) (a b : ℝ) : response p q a b a = b := by
+  simp [response, accumulation_start]
+
+theorem response_derivative {p q : ℝ → ℝ} (hp : Continuous p) (hq : Continuous q)
+    (a b t : ℝ) :
+    HasDerivAt (response p q a b) (q t - p t * response p q a b t) t := by
+  have hc : Continuous (accumulation p a) :=
+    continuous_iff_continuousAt.mpr fun s ↦ (accumulation_derivative hp a s).continuousAt
+  have hqf : Continuous (fun s ↦ Real.exp (accumulation p a s) * q s) := hc.exp.mul hq
+  have h := (accumulation_derivative hp a t).neg.exp.mul
+    ((accumulation_derivative hqf a t).const_add b)
+  change HasDerivAt (response p q a b) _ t at h
+  convert h using 1
+  unfold response
+  rw [← mul_assoc (Real.exp _) (Real.exp _) (q t), ← Real.exp_add, neg_add_cancel,
+    Real.exp_zero]
+  ring
+
+/-!
+Lemma. Two solutions for the same p and q agreeing at a are equal everywhere.
+For this step only p must be continuous.
+
+Proof. Their difference z satisfies z′ = −pz. Hence exp(P)z has derivative
+zero. Between a and any other point the mean value theorem makes the two
+product values equal. The value at a is zero. Since exp(P) is positive we
+can divide at each point, giving z = 0. Continuity of q played no role
+because subtraction eliminated it before integration.
+-/
+
+theorem linear_unique {p q y z : ℝ → ℝ} {a : ℝ} (hp : Continuous p)
+    (hy : ∀ t, HasDerivAt y (q t - p t * y t) t)
+    (hz : ∀ t, HasDerivAt z (q t - p t * z t) t) (ha : y a = z a) : y = z := by
+  let w := fun t ↦ Real.exp (accumulation p a t) * (y t - z t)
+  have hw (t : ℝ) : HasDerivAt w 0 t := by
+    have h := (accumulation_derivative hp a t).exp.mul ((hy t).sub (hz t))
+    change HasDerivAt w _ t at h
+    convert h using 1
+    simp only [Pi.sub_apply]
+    ring
+  funext t
+  have h := is_const_of_deriv_eq_zero (fun s ↦ (hw s).differentiableAt)
+    (fun s ↦ (hw s).deriv) t a
+  have he : Real.exp (accumulation p a t) * (y t - z t) = 0 := by simpa [w, ha] using h
+  exact sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_left (Real.exp_ne_zero _))
+
+/-!
+Corollary. For continuous rates, every pair of real data a and b selects
+exactly one solution on the whole real line.
+
+Proof. The response supplies a witness. Any competitor agrees with it at a,
+so the lemma identifies the two functions. In Lean the symbol ∃! packages
+both the witness and this comparison with every competitor.
+-/
+
+theorem linear_ivp {p q : ℝ → ℝ} (hp : Continuous p) (hq : Continuous q) (a b : ℝ) :
+    ∃! y : ℝ → ℝ, y a = b ∧ ∀ t, HasDerivAt y (q t - p t * y t) t :=
+  ⟨response p q a b, ⟨response_start p q a b, response_derivative hp hq a b⟩,
+    fun _ hy ↦ linear_unique hp hy.2 (response_derivative hp hq a b)
+      (hy.1.trans (response_start p q a b).symm)⟩
+
+/-!
+Workshop. Return to the Gaussian integral in Chapter 14. Determine every
+solution of y′ − 2ty = 1 with y(0) = 1. Can a second solution share these data?
+
+Hint. Use p(t) = −2t. Check the initial value before invoking uniqueness.
+
+Solution. The candidate exp(t²)(1 + ∫₀ᵗ exp(−s²) ds) has value one at zero.
+Chapter 14 computed its derivative as 2ty + 1. Both the candidate and any
+competitor therefore satisfy the equation with the same continuous coefficient
+−2t and constant forcing one. The lemma makes them identical.
+
+Scope. These are global real solutions with continuous coefficients. An equation
+with a pole in a coefficient requires a new choice of interval.
+-/
+
+theorem gaussian_classification {y : ℝ → ℝ} (h₀ : y 0 = 1)
+    (hy : ∀ t, HasDerivAt y (2*t*y t + 1) t) :
+    y = fun t ↦ Real.exp (t^2) * (gaussPrimitive t + 1) := by
+  apply linear_unique (a := 0) (p := fun t ↦ -2*t) (q := fun _ ↦ 1)
+    (continuous_const.mul continuous_id)
+  · intro t
+    convert hy t using 1
+    ring
+  · intro t
+    convert forced_gaussian t using 1
+    ring
+  · simp [h₀, gaussPrimitive]
+
+/-!
+## 18. Two endpoint readings and resonance
+
+A spring moves without friction. We choose time units so that its displacement y
+and velocity v satisfy y′ = v and v′ = −y. A camera sees y(0) = 0 and later
+y(L) = b. Can we recover the launch velocity from the two photographs?
+
+Definition. A motion consists of two differentiable functions obeying these
+equations at every real time. An admissible path is its displacement with
+the two specified readings. Different initial velocitys can lead to the same
+second reading, so the velocity is an unknown in the boundary problem.
+-/
+
+def Motion (y v : ℝ → ℝ) : Prop :=
+  (∀ t, HasDerivAt y (v t) t) ∧ (∀ t, HasDerivAt v (-y t) t)
+
+def Pinned (L b : ℝ) (y : ℝ → ℝ) : Prop :=
+  y 0 = 0 ∧ y L = b ∧ ∃ v, Motion y v
+
+/-!
+Lemma. For each initial velocity c the pair c sin t and c cos t is a motion
+starting from zero with speed c.
+
+Proof. The derivatives of sine and cosine are cosine and negative sine.
+A constant multiple passes through the derivative. At zero the two
+trigonometric values are zero and one in that order.
+-/
+
+theorem launch (c : ℝ) :
+    Motion (fun t ↦ c * Real.sin t) (fun t ↦ c * Real.cos t) ∧
+    c * Real.sin 0 = 0 ∧ c * Real.cos 0 = c := by
+  refine ⟨⟨fun t ↦ (Real.hasDerivAt_sin t).const_mul c, fun t ↦ ?_⟩, by simp, by simp⟩
+  simpa only [mul_neg] using (Real.hasDerivAt_cos t).const_mul c
+
+/-!
+Theorem. Any two motions have constant squared distance in the plane of
+displacement and velocity. In particular equal initial positions and velocities
+force identical motions.
+
+Proof. Let u be the position difference and w the velocity difference.
+Then u′ = w and w′ = −u. Differentiating u² + w² yields 2uw − 2wu = 0.
+The mean value theorem gives the same squared distance at any time and
+at zero. If it starts at zero, each nonnegative square must vanish separately.
+-/
+
+theorem motion_distance {y v z w : ℝ → ℝ} (h : Motion y v) (k : Motion z w) (t : ℝ) :
+    (y t - z t)^2 + (v t - w t)^2 = (y 0 - z 0)^2 + (v 0 - w 0)^2 := by
+  let D := fun s ↦ (y s - z s)^2 + (v s - w s)^2
+  have hd (s : ℝ) : HasDerivAt D 0 s := by
+    have d := (((h.1 s).sub (k.1 s)).pow 2).add (((h.2 s).sub (k.2 s)).pow 2)
+    change HasDerivAt D _ s at d
+    convert d using 1
+    norm_num [Pi.sub_apply] <;> ring
+  exact is_const_of_deriv_eq_zero (fun s ↦ (hd s).differentiableAt)
+    (fun s ↦ (hd s).deriv) t 0
+
+theorem motion_unique {y v z w : ℝ → ℝ} (h : Motion y v) (k : Motion z w)
+    (hy : y 0 = z 0) (hv : v 0 = w 0) : y = z ∧ v = w := by
+  have he (t : ℝ) := motion_distance h k t
+  simp only [hy, hv, sub_self, zero_pow (by decide : 2 ≠ 0), add_zero] at he
+  constructor
+  · funext t
+    apply sub_eq_zero.mp
+    apply sq_eq_zero_iff.mp
+    linarith [he t, sq_nonneg (v t - w t), sq_nonneg (y t - z t)]
+  · funext t
+    apply sub_eq_zero.mp
+    apply sq_eq_zero_iff.mp
+    linarith [he t, sq_nonneg (v t - w t), sq_nonneg (y t - z t)]
+
+/-!
+Theorem. The paths with the two prescribed readings are exactly the functions
+y(t) = c sin t for which c sin L = b.
+
+Proof. Given a path, choose its velocity and put c = v(0). Compare with the
+launch in the lemma. The initial data coincide, so uniqueness gives equality
+of the entire functions. The second reading now says c sin L = b. Conversely
+a scalar satisfying that equation gives the required readings and a velocity
+c cos t by the lemma. This second direction supplies actual paths.
+-/
+
+theorem pinned_iff (L b : ℝ) (y : ℝ → ℝ) :
+    Pinned L b y ↔ ∃ c : ℝ, c * Real.sin L = b ∧ y = fun t ↦ c * Real.sin t := by
+  constructor
+  · rintro ⟨hy, hb, v, h⟩
+    obtain ⟨k, h₀, hv⟩ := launch (v 0)
+    have he := (motion_unique h k (hy.trans h₀.symm) hv.symm).1
+    exact ⟨v 0, (congrFun he L).symm.trans hb, he⟩
+  · rintro ⟨c, hb, rfl⟩
+    exact ⟨(launch c).2.1, hb, _, (launch c).1⟩
+
+/-!
+Exercise. Recover the entire path when sin L is nonzero. Prove uniqueness
+among all admissible paths, including those given without a formula.
+
+Hint. Solve a single equation in the initial velocity and use both directions
+of the characterization.
+
+Solution. The second reading gives c = b / sin L. This velocity works because
+multiplication by the nonzero sine recovers b. Every other path has a launch
+speed satisfying the same scalar equation, hence the same velocity and formula.
+-/
+
+theorem pinned_regular {L : ℝ} (hL : Real.sin L ≠ 0) (b : ℝ) :
+    ∃! y, Pinned L b y := by
+  refine ⟨fun t ↦ b / Real.sin L * Real.sin t,
+    (pinned_iff _ _ _).mpr ⟨_, div_mul_cancel₀ _ hL, rfl⟩, ?_⟩
+  intro z hz
+  obtain ⟨c, hc, rfl⟩ := (pinned_iff _ _ _).mp hz
+  rw [(eq_div_iff hL).mpr hc]
+
+/-!
+Workshop. The camera takes its second photograph at a zero of sine.
+Which readings are possible? At time π, exhibit two distinct paths for
+the compatible reading, and decide whether the camera could record y(π) = 1.
+
+Hint. Separate a zero coefficient from a zero right side. To show that two
+functions differ it suffices to find one time when their values disagree.
+
+Solution. The equation reduces to 0 = b. For b = 0 every real initial velocity works.
+For b different from zero no path exists. At π take initial velocities zero and one.
+Both paths return to zero, yet at π/2 their positions are zero and one.
+A reading of one at π is therefore impossible under this model.
+
+Scope. The endpoint test is exhaustive for the unit oscillator with zero first
+reading. Usually L is positive. The formulas also cover L = 0, when the
+two photographs refer to the same instant.
+-/
+
+theorem pinned_resonance {L : ℝ} (hL : Real.sin L = 0) (b : ℝ) (y : ℝ → ℝ) :
+    Pinned L b y ↔ b = 0 ∧ ∃ c : ℝ, y = fun t ↦ c * Real.sin t := by
+  rw [pinned_iff]
+  constructor
+  · rintro ⟨c, hc, hy⟩
+    exact ⟨by simpa [hL] using hc.symm, c, hy⟩
+  · rintro ⟨rfl, c, hy⟩
+    exact ⟨c, by simp [hL], hy⟩
+
+theorem half_turn :
+    (∃ y z, Pinned Real.pi 0 y ∧ Pinned Real.pi 0 z ∧ y ≠ z) ∧
+    ¬ ∃ y, Pinned Real.pi 1 y := by
+  constructor
+  · refine ⟨fun t ↦ 0 * Real.sin t, fun t ↦ 1 * Real.sin t,
+      (pinned_resonance Real.sin_pi _ _).mpr ⟨rfl, 0, rfl⟩,
+      (pinned_resonance Real.sin_pi _ _).mpr ⟨rfl, 1, rfl⟩, ?_⟩
+    intro h
+    have hc := congrFun h (Real.pi / 2)
+    simp at hc
+  · rintro ⟨y, hy⟩
+    exact one_ne_zero ((pinned_resonance Real.sin_pi _ _).mp hy).1
+
+/-!
+## 19. How long does a solution last?
+
+For a differentiable function y, the equation y′ = F(y) gives a slope at
+each height. A well-defined slope at every point does not tell us how
+long the curve survives. We separate existence near an initial point,
+uniqueness near that point and existence for all time.
+
+Definition. A local solution through (a,b) takes the value b at a and
+satisfies the differential equation on some open interval around a.
+Lean represents such a curve by a function on all real times and restricts
+the derivative condition. Two representatives describe the same local
+solution when they agree throughout some neighborhood of a. The notation
+∀ᶠ t in 𝓝 a means that a property holds on a neighborhood of a.
+-/
+
+def LocalPath (F : ℝ → ℝ) (a b : ℝ) (y : ℝ → ℝ) : Prop :=
+  y a = b ∧ ∀ᶠ t in 𝓝 a, HasDerivAt y (F (y t)) t
+
+/-!
+Theorem. Suppose F is continuously differentiable in a neighborhood of b.
+There is a local solution through (a,b). Every other local solution through
+the same point agrees with it on a possibly smaller neighborhood of a.
+
+Proof. Here is the local existence argument behind the Picard–Lindelöf theorem.
+Take a closed interval of radius R greater than zero about b on which F
+and its derivative are bounded in magnitude by positive M and K respectively.
+The mean value theorem gives the Lipschitz bound |F(u) − F(v)| ≤ K|u − v|
+there. Take h positive with Mh ≤ R and Kh less than one.
+
+Starting with the constant curve b, replace each curve u by the curve
+b + ∫ₐᵗ F(u(s)) ds on the interval from a − h to a + h. Each replacement
+stays within R of b. The largest distance between two curves after replacement
+is at most Kh times the previous distance. Consequently successive changes
+are bounded by Mh times successive powers of Kh. The geometric tail tends to
+zero uniformly. Completeness of the reals gives a limit at each time and the
+same tail bound gives uniform convergence. The limit is continuous, since it
+can be approximated uniformly by one continuous iterate to any accuracy.
+
+The Lipschitz bound lets the limit pass through the integral. The resulting
+integral equation gives the initial value and, by differentiation, the required
+derivative. Any competing solution stays in the same height interval for a
+short enough time by continuity. Both are fixed by the replacement on this
+smaller interval. Their maximum distance D satisfies D ≤ KhD, hence D = 0.
+The formal proof invokes the local existence and uniqueness results in Mathlib
+and checks that both curves remain where the Lipschitz estimate applies.
+-/
+
+theorem local_flow {F : ℝ → ℝ} {b : ℝ} (hf : ContDiffAt ℝ 1 F b) (a : ℝ) :
+    ∃ y, LocalPath F a b y ∧ ∀ z, LocalPath F a b z → y =ᶠ[𝓝 a] z := by
+  obtain ⟨y, hy, ε, hε, hd⟩ :=
+    hf.exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ a
+  have he : ∀ᶠ t in 𝓝 a, HasDerivAt y (F (y t)) t :=
+    Filter.eventually_of_mem (Ioo_mem_nhds (sub_lt_self a hε) (lt_add_of_pos_right a hε)) hd
+  refine ⟨y, ⟨hy, he⟩, ?_⟩
+  rintro z ⟨hz, hz'⟩
+  obtain ⟨K, s, hs, hl⟩ := hf.exists_lipschitzOnWith
+  have hys : ∀ᶠ t in 𝓝 a, y t ∈ s :=
+    he.self_of_nhds.continuousAt.eventually_mem (show s ∈ 𝓝 (y a) by rwa [hy])
+  have hzs : ∀ᶠ t in 𝓝 a, z t ∈ s :=
+    hz'.self_of_nhds.continuousAt.eventually_mem (show s ∈ 𝓝 (z a) by rwa [hz])
+  exact ODE_solution_unique_of_eventually (v := fun _ ↦ F) (s := fun _ ↦ s)
+    (Eventually.of_forall fun _ ↦ hl) (he.and hys) (hz'.and hzs) (hy.trans hz.symm)
+
+/-!
+Example. Consider y′ = y² with y(0) = 1. The curve 1/(1 − t) solves the
+equation at every time other than one, and in particular on the whole
+interval t less than one containing the initial time.
+
+Proof. Substitution gives one at zero. The derivative of the denominator
+is −1. The reciprocal rule therefore gives 1/(1 − t)², the square of the
+curve. The rule requires a nonzero denominator. The branch after one
+does not extend the initial trajectory through that time.
+-/
+
+theorem reciprocal_branch :
+    (1 : ℝ) / (1 - 0) = 1 ∧ ∀ t : ℝ, t ≠ 1 →
+      HasDerivAt (fun s : ℝ ↦ 1 / (1 - s)) ((1 / (1 - t))^2) t := by
+  refine ⟨by norm_num, fun t ht ↦ ?_⟩
+  have hn := sub_ne_zero.mpr (Ne.symm ht)
+  simpa [one_div, inv_pow] using ((hasDerivAt_id' t).const_sub 1).inv hn
+
+/-!
+Exercise. A failed trial formula might leave room for a different global
+solution. Suppose y is any global solution with the given data. Show that
+w(t) = (1 − t)y(t) − 1 has derivative y(t)w(t) and starts at zero.
+
+Hint. Differentiate without dividing by the unknown y.
+
+Solution. The product rule gives −y + (1 − t)y². Factoring out y leaves
+precisely w. At zero the expression is 1 times 1 minus 1. The computation
+uses no information about the sign of y.
+-/
+
+def defect (y : ℝ → ℝ) (t : ℝ) := (1-t) * y t - 1
+
+theorem defect_law {y : ℝ → ℝ} (h₀ : y 0 = 1) (hy : ∀ t, HasDerivAt y (y t ^ 2) t) :
+    defect y 0 = 0 ∧ ∀ t, HasDerivAt (defect y) (y t * defect y t) t := by
+  refine ⟨by simp [defect, h₀], fun t ↦ ?_⟩
+  have h := (((hasDerivAt_id' t).const_sub 1).mul (hy t)).sub_const 1
+  change HasDerivAt (defect y) _ t at h
+  convert h using 1
+  unfold defect
+  ring
+
+/-!
+Workshop. Decide whether a different global solution can get past time one.
+
+Hint. Regard y as a known continuous coefficient in the equation for w.
+What does the zero solution tell you about w(1)?
+
+Solution. A hypothetical global y is continuous by differentiability.
+The defect and the zero function solve the same linear equation with
+coefficient −y and forcing zero. They agree initially. Chapter 17 forces
+them to agree everywhere. But w(1) = 0 times y(1) minus one, or −1.
+This contradiction rules out every global solution through the given point.
+
+Scope. Local uniqueness concerns agreement near the initial time. The
+counterexample rules out a global real trajectory even though the field
+is a polynomial. Lean assigns a value to division by zero. No derivative
+claim for the reciprocal branch uses that assigned value.
+-/
+
+theorem no_global_square :
+    ¬ ∃ y : ℝ → ℝ, y 0 = 1 ∧ ∀ t, HasDerivAt y (y t ^ 2) t := by
+  rintro ⟨y, h₀, hy⟩
+  obtain ⟨hw, hd⟩ := defect_law h₀ hy
+  have hc : Continuous y :=
+    continuous_iff_continuousAt.mpr fun t ↦ (hy t).continuousAt
+  have h : defect y = fun _ ↦ 0 := by
+    apply linear_unique (a := 0) (p := fun s ↦ - y s) (q := fun _ ↦ 0) hc.neg _ _ hw
+    · intro t
+      simpa using hd t
+    · intro t
+      simpa using (hasDerivAt_const t (0 : ℝ))
+  have h₁ := congrFun h 1
+  norm_num [defect] at h₁
+
+end
 end MathBooks.Equations

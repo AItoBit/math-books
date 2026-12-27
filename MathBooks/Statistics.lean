@@ -2123,6 +2123,7 @@ Proof. Put Wᵢ = (Xᵢ − m)/d. Finite second moment implies integrability. Li
 The normalized sum of the Wᵢ converges in distribution to a standard Gaussian by the centered, unit-variance central limit theorem in Mathlib. Its characteristic-function argument uses the expansion at zero with quadratic term −t²/2. Independence raises the characteristic function at t/√n to the nth power, whose limit is exp(−t²/2). The continuity theorem identifies the limiting law. Summing the centered observations and applying Lemma 5.14 gives exactly the statistic in our claim.
 -/
 
+set_option maxHeartbeats 800000 in
 theorem sampleMeanCLT {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ}
     (h₂ : MemLp (X 0) 2 P) (hv : 0 < Var[X 0; P])
@@ -2166,6 +2167,7 @@ Under the hypotheses of Theorem 5.15, for every fixed real z the probability tha
 Proof. The boundary of this half-line consists of the single point z. The standard Gaussian has a density, so the boundary has probability zero. The continuity-set implication of the portmanteau theorem now converts weak convergence into convergence of the probabilities. Evaluating a pushforward on the half-line gives precisely the event stated in the theorem. No continuity of the finite-sample distributions is required.
 -/
 
+set_option maxHeartbeats 800000 in
 theorem centralLimitTheorem {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ}
     (h₂ : MemLp (X 0) 2 P) (hv : 0 < Var[X 0; P])

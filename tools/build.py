@@ -28,6 +28,7 @@ import catalog
 import library
 
 import year2
+import finite_site
 import third_year
 from study_site import stage_courses
 import json
@@ -52,7 +53,7 @@ BOOKS = {
     "Physics": ("Physics_in_Lean.pdf", physics.PAGES, 48),
     "Manifolds": ("Manifolds.pdf", 24, 14),
     "AbstractAlgebra": ("AbstractAlgebra.pdf", 23, 18),
-    "FiniteProbability": ("FiniteProbability.pdf", 22, 15),
+    "FiniteProbability": ("FiniteProbability.pdf", finite_site.EDITION["pages"], len(finite_site.EDITION["chapters"])),
     "ComplexPlane": ("ComplexPlane.pdf", 23, 14),
     "NumericalLinearAlgebra": ("NumericalLinearAlgebra.pdf", 20, 15),
     "LinearOptimization": ("LinearOptimization.pdf", 19, 13),
@@ -199,6 +200,7 @@ def verify():
 if __name__ == "__main__":
     if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
+    finite_checks = finite_site.preflight()
     BOOKS.update(year4.books())
     modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
@@ -234,6 +236,7 @@ if __name__ == "__main__":
         route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
         BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))
     stage_reader()
+    finite_site.stage(OUT, finite_checks)
     library.build(OUT, BOOKS)
     check_linear.check_downloads(OUT)
     verify()

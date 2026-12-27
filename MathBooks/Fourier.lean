@@ -1,6 +1,7 @@
 -- Adapted and extended Lean proofs from AItoBit/mathematics, third year.
 -- Source revision 18864285e68a6fa27bd9a294659cf79518f14324 (Apache-2.0).
 import Mathlib.Analysis.Fourier.AddCircle
+import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import Mathlib.Analysis.Fourier.PoissonSummation
 import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 import Mathlib.Analysis.Fourier.ZMod
@@ -35,25 +36,33 @@ at finitely many times. Which frequencies can explain the signal, and what
 does it mean to reconstruct it? Our answers depend on the domain and on
 whether error is measured pointwise, uniformly or in mean square.
 
-Reading routes. For vibrations and periodic signals, follow Chapters 1 to 4.
-For continuous spectra, read Chapters 2, 3, 5 and 6. For finite observations
-and arithmetic, read Chapters 2, 4, 7 and 8. Try each workshop before revealing
-the hint and solution. Chapter 9 develops the complex arithmetic used in
-the opening examples. Chapters 10, 11 and 12 extend the periodic, continuous
-and finite routes respectively. Chapters 13 to 15 apply these tools
-to the plucked string, wave energy and Gaussian sampling.
+Reading routes. To predict which overtones disappear from a plucked
+string, read Chapters 1–3, 10 and 13. For inversion and Gaussian sampling,
+follow Chapters 2, 3, 5, 6, 11, 14 and 15. For finite records and arithmetic,
+read Chapters 2, 4, 7, 12 and 8. Chapter 9 develops the complex arithmetic
+needed throughout. Read it first if phase or absolute convergence is
+unfamiliar. For error estimates and averaging, continue from Chapters 3
+and 10 to Chapters 16 and 17. To recover a noisy recording, go from
+Chapters 7 and 12 to Chapters 18–20. Each workshop has a hint and a
+solution. Try solving it on paper before opening either one.
 
-Prerequisites. We assume differential and integral calculus, complex arithmetic,
-linear algebra and the basic convergence theorems for integrals. We write i
-for the imaginary unit. A complex exponential exp(iθ) has modulus one and
-multiplies by adding angles, with period 2π in θ. The complex norm is modulus.
-An integral of a complex function integrates its two real components.
+Prerequisites. We assume calculus, linear algebra and the basic convergence
+theorems for integrals. We write i for the imaginary unit. The number
+exp(iθ) has modulus one and angle θ in radians. A full turn adds 2π to θ.
+Multiplication adds angles. An integral of a complex function integrates
+its real and imaginary parts separately.
 
-Conventions. Frequency is measured in cycles. Analysis uses the negative phase
-and synthesis the positive phase. A positive integer frequency describes that
-many cycles per period. Lean writes scalar multiplication as •, the set of
-natural numbers as ℕ starting at zero, and the set of integers as ℤ. Every
-chapter states which normalizations and background results its proofs use.
+Conventions. Frequency is measured in cycles. Analysis uses the negative
+phase and synthesis the positive phase. A positive integer frequency
+describes that many cycles per period. Lean writes scalar multiplication
+as •, the natural numbers starting at zero as ℕ and the integers as ℤ.
+
+Notation. For an infinite family, HasSum means that sums over finite
+subsets approach the stated value as more indices are included. Summable
+asserts that such a value exists. The symbol ∑' denotes it when it exists
+and defaults to zero otherwise. We justify convergence before using a
+series as an ordinary sum. Tendsto expresses a limit and atTop on natural
+numbers means that the index grows without bound.
 -/
 
 /-!
@@ -62,7 +71,11 @@ chapter states which normalizations and background results its proofs use.
 Imagine reflecting a string across each fixed endpoint. To study a candidate
 displacement, define u at position x and time t as the average of f at x + t
 and x − t, plus half the difference of G at these two points. This is
-d'Alembert's expression for unit speed.
+d'Alembert's expression for unit speed. The profiles are (f + G)/2
+traveling left and (f − G)/2 traveling right. To see the direction
+of the first one, keep x + t constant as t increases. The function f is
+the initial shape. Chapter 13 checks why we choose G as a primitive
+of the prescribed velocity.
 
 Scope. We check the initial displacement and the boundary conditions directly.
 We then prove the differential equation for a general sum of twice
@@ -97,12 +110,13 @@ theorem odd_periodic_reflection (f : ℝ → ℝ) (L t : ℝ)
   rw [show L + t = -(L - t) + 2 * L by ring, hp, ho]
 
 /-!
-Exercise. Determine the analogous reflection rule for an even function G.
+Exercise. Suppose G is even and G(x + 2L) = G(x) for all real x.
+How are the values at L + t and L − t related?
 
 Hint. Write L + t using the negative of L − t.
 
-Solution. The same reflection followed by the same shift preserves the value
-in both steps. Thus G agrees at the two points.
+Solution. Since L + t = −(L − t) + 2L, shift invariance gives
+G(L + t) = G(−(L − t)). Evenness changes the right side to G(L − t).
 -/
 
 theorem even_periodic_reflection (G : ℝ → ℝ) (L t : ℝ)
@@ -130,8 +144,9 @@ theorem fixed_endpoints (f G : ℝ → ℝ) (L t : ℝ)
     ring
 
 /-!
-Lemma. For the sum F(x + t) + G(x − t) the time derivative is the
-difference of the two profile derivatives evaluated at their respective arguments.
+Lemma. Now F and G denote arbitrary traveling profiles. Suppose they
+have derivatives a at x + t and b at x − t, respectively. Then the time
+derivative of F(x + t) + G(x − t) is a − b.
 
 Proof. Hold position fixed. The inner maps have derivatives one and negative
 one. Apply the chain rule to each term and add.
@@ -146,8 +161,8 @@ theorem traveling_time_derivative (F G : ℝ → ℝ) (x t a b : ℝ)
   simpa [Function.comp_def, id, sub_eq_add_neg] using! h
 
 /-!
-Lemma. The position derivative of the same sum is the sum of the two
-profile derivatives.
+Lemma. Under the same differentiability assumptions the position
+derivative of F(x + t) + G(x − t) is a + b.
 
 Proof. Hold time fixed. Now both inner maps have derivative one. The chain
 rule contributes the same sign to both terms.
@@ -170,8 +185,8 @@ Hint. Keep both signs from differentiating G with respect to time.
 Solution. The first time derivative contains the negative of the derivative
 of G. On differentiating in time again the inner map gives a second minus,
 so the two second derivatives add. Two differentiations in space also give
-their sum, evaluated at the same two arguments. This is the unit-speed
-wave equation.
+the same quantity F″(x + t) + G″(x − t). Both second derivatives
+of the displacement therefore agree, which is the unit-speed wave equation.
 -/
 
 theorem traveling_wave_equation (F G F₁ G₁ F₂ G₂ : ℝ → ℝ)
@@ -204,7 +219,9 @@ multiple of T. Integrals on it use normalized length, ordinary integration
 over one period divided by T. The mode eₙ at x is exp(2πinx/T).
 The coefficient at n of a continuous signal f is the integral of f times e₋ₙ.
 A finite synthesis adds the chosen modes multiplied by these coefficients.
-Its kernel is the sum of the same modes with coefficients one.
+Its kernel is the sum of the same modes with coefficients one. Think of
+each coefficient as the mean after multiplying by the reverse phase.
+A matching mode becomes constant, while a different one still oscillates.
 
 Scope. We first use finite sums and continuous functions on a positive-period
 circle. The centered sum is also studied as an algebraic expression. Division
@@ -217,7 +234,8 @@ noncomputable def finiteKernel {T : ℝ} (s : Finset ℤ) (x : AddCircle T) : �
 
 /-!
 Theorem. Finite synthesis at x equals the integral of f at y times the
-kernel at x − y. This averaging operation is convolution.
+kernel at x − y, using the normalized measure. This operation is
+convolution. The kernel can change sign or take complex values.
 
 Proof. The integrands are continuous on a compact circle, so integrate the
 finite sum term by term. The mode at x − y factors into eₙ at x times e₋ₙ
@@ -248,10 +266,11 @@ theorem finite_partial_sum_convolution {T : ℝ} [Fact (0 < T)]
   ring
 
 /-!
-For a nonzero complex phase z the sum from frequency −N to N is the
-ordinary geometric sum from zero to 2N divided by z raised to N. Call
-this the centered Dirichlet expression. The next algebraic identities hold
-over any field with the stated conventions.
+Take all modes from −N through N. With z = exp(2πix/T), multiply
+the kernel by z raised to N. The lowest exponent becomes zero and the
+highest becomes 2N, giving an ordinary geometric sum. Dividing back
+gives the centered Dirichlet expression. For N = 1 the three terms
+are 1/z, 1 and z. We study this expression over an arbitrary field.
 -/
 
 def dirichletLaurent {K : Type*} [Field K] (N : ℕ) (z : K) : K :=
@@ -285,9 +304,12 @@ theorem dirichlet_value_at_one {K : Type*} [Field K] (N : ℕ) :
   simp [dirichletLaurent]
 
 /-!
-A second kernel used in averaging is the Fejér kernel. For N positive
-and sin(x/2) nonzero its sine formula divides sin²(Nx/2) by N sin²(x/2).
-We study that quotient directly, leaving its removable singularities aside.
+Averaging the first N centered kernels, starting with the constant
+one, gives the Fejér kernel. Here x denotes an angle in radians. Away
+from multiples of 2π its sine formula is sin²(Nx/2) divided by N sin²(x/2).
+The next two calculations concern the quotient alone. At x = 0 and
+N positive, the actual average of the first N odd numbers is N. The
+raw quotient at zero uses Lean's division convention and has value zero.
 -/
 
 noncomputable def fejerClosed (N : ℕ) (x : ℝ) : ℝ :=
@@ -330,14 +352,19 @@ theorem fejer_closed_bound {N : ℕ} {x c : ℝ} (hN : 0 < N) (hc : 0 < c)
 /-!
 ## 3. Reconstruction in mean square
 
-L² on our circle consists of square-integrable complex functions identified
-when equal almost everywhere. Its inner product integrates the conjugate of
+A single changed sample can matter in a digital record. In an integral
+a single point carries zero length. Accordingly, L² on our circle consists
+of square-integrable complex functions identified when equal almost
+everywhere, that is, outside a set of measure zero. Its inner product integrates the conjugate of
 the first function times the second. Its squared norm is the integral of
 squared modulus. Thus small norm of the error means small mean square error.
 
-Scope. We use Mathlib's Hilbert basis theorem for the circle. It supplies
-orthonormality of the integer modes and density of their finite linear
-combinations in L². Our sums are symmetric in frequency. Convergence in this
+Scope. We use Mathlib's theorem that the integer modes form a Hilbert
+basis on a circle of positive period. Each has norm one and distinct
+modes are orthogonal, since their inner product averages a nonconstant
+mode over complete turns. Completeness of this system means that for
+any signal and any positive error tolerance there is a finite linear
+combination within that tolerance in L². Our sums are symmetric in frequency. Convergence in this
 chapter concerns L² classes and gives no pointwise error guarantee.
 -/
 
@@ -387,10 +414,13 @@ theorem inner_fourier (f : CircleL2 T) (n : ℤ) :
 Example. For any finite choice of modes the sum of their squared coefficient
 magnitudes is at most the squared norm of f.
 
-Proof. The finite synthesis is orthogonal to its residual by the coefficient
-identity and orthonormality. Pythagoras splits the squared norm into the
-squared norms of the synthesis and residual. The former is the sum in the
-claim, and the latter is nonnegative.
+Proof. Let S be the synthesis on the chosen set. Pairing S with
+a retained mode in the first slot picks out exactly the corresponding
+coefficient of f. Thus f − S is orthogonal to every retained mode
+and hence to S. Expanding the squared norm of S + (f − S) now gives
+‖f‖² = ‖S‖² + ‖f − S‖². Orthogonality eliminates the mixed terms in
+‖S‖² as well, leaving the sum of squared coefficient lengths. Dropping
+the nonnegative error proves Bessel's inequality.
 -/
 
 theorem bessel (f : CircleL2 T) (s : Finset ℤ) :
@@ -404,8 +434,9 @@ Theorem. Symmetric Fourier sums converge to f in L².
 Proof. By density choose a finite combination approximating f within any
 positive tolerance. Every sufficiently large window contains its frequencies.
 The residual of the orthogonal projection is perpendicular to every
-combination in that window. Pythagoras therefore makes its norm no greater
-than the error of our chosen approximation. This proves convergence.
+combination in that window. If p is the approximation and S the
+projection, then f − p = (f − S) + (S − p) is an orthogonal sum.
+Pythagoras gives ‖f − S‖ ≤ ‖f − p‖, below the chosen tolerance.
 -/
 
 theorem partialSum_tendsto (f : CircleL2 T) :
@@ -436,8 +467,11 @@ Hint. The finite energy identity in the example has a residual term.
 Solution. In each symmetric window the coefficient energy equals total
 energy minus squared error. The latter tends to zero. As every finite
 frequency set eventually lies in these windows and every summand is
-nonnegative, the window limit is the full sum. It equals the integral
-of squared modulus, Parseval's identity.
+nonnegative, every finite subsum is bounded by the window limit.
+The reverse inequality follows because the windows are themselves
+finite. Their limit is therefore the supremum of all finite subsums,
+so the series converges and equals the integral of squared modulus.
+This is Parseval's identity.
 -/
 
 theorem parseval (f : CircleL2 T) :
@@ -452,12 +486,17 @@ end Reconstruction
 
 Advance a point on the unit circle by γ turns at each step. The kth mode
 is multiplied at each step by the phase exp(2πikγ). Starting at zero, the
-mode readings are the successive powers of this phase.
+mode readings are the successive powers of this phase. A step of
+half a turn illustrates the danger. For k = 2 every reading is one,
+even though the mode has zero average on the full circle. We ask when
+the orbit avoids this persistent alignment.
 
 Scope. We prove cancellation of each nonconstant mode for an irrational step.
 A real number is irrational if it differs from every ratio of two integers
 with nonzero denominator. We average the first N readings, beginning at
-exponent zero. The initial N = 0 convention cannot affect a limit at infinity.
+exponent zero. The initial N = 0 convention cannot affect a limit at
+infinity. The frequency is held fixed as N grows. Passing from one mode
+to arbitrary continuous signals would require an approximation argument.
 -/
 
 noncomputable def phase (k : ℤ) (γ : ℝ) : ℂ :=
@@ -499,10 +538,11 @@ theorem phase_ne_one {k : ℤ} (hk : k ≠ 0) {γ : ℝ} (hγ : Irrational γ) :
 Theorem. For a complex number of modulus one different from one, the
 averages of successive powers tend to zero.
 
-Proof. The geometric formula bounds the norm of the sum by two divided by
-the distance of the phase from one, since every power has modulus one.
-Divide by N for positive N. The resulting bound tends to zero, so the
-nonnegative norm tends to zero by squeezing.
+Proof. Multiplying the sum by z − 1 cancels all intermediate terms,
+leaving the Nth power of z minus one. Its modulus is at most two by
+the triangle inequality. Divide by N‖z − 1‖ for N positive. The bound
+2/(N‖z − 1‖) tends to zero because z is fixed and distinct from one.
+The nonnegative norm therefore tends to zero by squeezing.
 -/
 
 theorem geometric_average_tendsto_zero {z : ℂ} (hz : z ≠ 1) (hn : ‖z‖ = 1) :
@@ -535,14 +575,19 @@ theorem irrational_rotation_mode_average {k : ℤ} (hk : k ≠ 0) {γ : ℝ}
 /-!
 ## 5. From a line to a circle
 
-For an integrable signal f on the line its Fourier transform at ξ is the
-integral of f times exp(−2πixξ) against ordinary length. The inverse uses a
+On the line there is no preferred period and ξ may be any real
+frequency. For an integrable signal f its Fourier transform at ξ is
+the integral of f times exp(−2πixξ) against ordinary length. The inverse uses a
 positive phase. A Schwartz function is smooth and every derivative, multiplied
 by any nonnegative integer power of the argument, remains bounded. In
 particular its tails decay faster than any fixed inverse power.
 
-Scope. We use Mathlib's results that Fourier transformation preserves
-Schwartz functions and that the real Gaussian exp(−πx²) has integral one.
+Scope. We use the preservation of Schwartz functions under the
+transform, explained in Chapter 11. We also use the Gaussian integral.
+To see the normalization, square the integral of exp(−πx²), use Tonelli
+to integrate on the plane and pass to polar coordinates. The radial
+integrand 2πr exp(−πr²) integrates from zero to infinity to one by the
+substitution u = πr². The original integral is positive, hence one.
 Lean uses zero for a nonintegrable integral. The formula giving the
 transform's definition still holds with that convention.
 -/
@@ -603,11 +648,13 @@ samples of the Fourier transform.
 Hint. Identify the Fourier coefficients first. Integrate over one period
 and translate each piece to the real line.
 
-Solution. On the unit interval the absolute tails are bounded by a constant
-times an inverse-square series, so summation is uniform and the sum continuous.
-Integrate term by term against an integer mode. Shifting by an integer
-preserves the mode, so the pieces of the integral tile the whole line and
-give the transform at that integer. The transform is Schwartz, so its sampled
+Solution. For 0 ≤ x ≤ 1 and |n| ≥ 2 we have |x + n| ≥ |n|/2.
+A bound C on |t²f(t)| gives |f(x + n)| ≤ 4C/n². The series therefore
+converges uniformly on this interval. Reindexing by one shows that the
+endpoint values match and the continuous sum is periodic. Integrate
+term by term against the negative mode of integer frequency k.
+With t = x + n, the phase picks up exp(2πikn) = 1. The intervals from
+n to n + 1 tile the real line, giving the transform at k. The transform is Schwartz, so its sampled
 values are absolutely summable. Their synthesis converges uniformly by the
 unit modulus bound. It agrees in mean square with the periodized function by
 Chapter 3. Two continuous functions equal almost everywhere here agree
@@ -642,7 +689,9 @@ end Line
 Let V be a finite-dimensional real inner product space with Euclidean volume.
 Replace the product xξ in the one-dimensional transform by the inner product
 of x and ξ. A linear isometry here is an invertible linear map preserving
-lengths, hence inner products by polarization.
+lengths, hence inner products by polarization. In particular, twice
+the inner product of x and ξ equals ‖x + ξ‖² − ‖x‖² − ‖ξ‖². This
+formula lets us move a change of coordinates through the phase.
 
 Scope. We study modulation and coordinate changes, including reflections.
 As on the line, identities of integrals use Lean's zero convention when a
@@ -696,8 +745,9 @@ with A at the frequency ξ.
 Hint. Substitute y = Ax and move the inverse isometry across the inner product.
 
 Solution. The substitution preserves volume since an orthogonal matrix
-has determinant of modulus one. The inner product of the inverse image of
-y with ξ equals that of y with Aξ. Thus the result is the transform of f
+has determinant of modulus one. In the pairing of the inverse image
+of y with ξ, apply A to both inputs. This leaves the value unchanged
+and produces the pairing of y with Aξ. Thus the result is the transform of f
 at Aξ. The same change of variables preserves nonintegrability as well.
 -/
 
@@ -732,7 +782,10 @@ A record of N complex samples is a function on the integers modulo N, written
 ZMod N. We require N positive. The basic character sends j to exp(2πij/N).
 Its value depends only on the residue because adding N changes the angle by
 one full turn. Our coefficient at k is the average of the samples multiplied
-by the basic character at −jk.
+by the basic character at −jk. In a two-sample record with entries
+u and v, the weights for k = 0 are both one, while k = 1 uses one
+and minus one. The two coefficients are (u + v)/2 and (u − v)/2.
+Their sum recovers u and their difference recovers v.
 
 Scope. Mathlib's discrete Fourier transform uses an unnormalized sum on the
 forward pass. We divide by N in the coefficient definition and therefore
@@ -794,7 +847,9 @@ theorem cyclic_inversion (f : ZMod N → ℂ) (x : ZMod N) :
 
 /-!
 Workshop. Suppose two finite recordings give identical coefficients at every
-frequency. Can the two sample lists differ?
+frequency. Can the two sample lists differ? The conclusion should
+concern the recorded samples alone. Different continuous waves may
+have produced them.
 
 Hint. Compare their reconstructions at one sample index.
 
@@ -821,14 +876,19 @@ The invertible residues modulo a positive integer q form a finite group
 under multiplication. A Dirichlet character is a multiplicative homomorphism
 on this group into the nonzero complex numbers, extended by zero to other
 residues. Its value at one is one. The principal character is one on units.
-The number of units is Euler's totient φ(q).
+The number of units is Euler's totient φ(q). Compare the additive
+characters of Chapter 7. There, translating the input multiplies
+a mode by a fixed phase. Here, multiplication by a unit plays the
+role of translation. Averaging over characters will isolate exactly
+one invertible residue.
 
 Scope. We use finite character duality, including that the characters
 separate distinct units and number φ(q). For the prime application we use
-Mathlib's theorem on infinitely many primes in a unit class. Its analytic
-input is the divergence of the sum of log(p)/p over primes in that class.
-We explain the implication below. Lean uses the infinitude result directly,
-translates it to congruences and deduces the existence of arbitrarily large primes.
+Mathlib's theorem on infinitely many primes in a unit class. The
+analytic input, taken as given, is divergence of the sum of log(p)/p
+over primes in that class. Character orthogonality isolates the class.
+The divergence requires additional analysis. Lean invokes the infinitude
+theorem, translates it to congruences and obtains arbitrarily large primes.
 -/
 
 section Arithmetic
@@ -857,7 +917,9 @@ Proof. For a nonunit b each summand vanishes. At b = a each product is
 one. Otherwise b is a distinct unit. Choose a character separating the
 two units. Multiplying the character index by this character permutes all
 indices and multiplies the sum by the ratio of two distinct nonzero values.
-As in the lemma the sum must vanish.
+As in the lemma the sum must vanish. Thus dividing the sum by φ(q)
+gives the indicator of the residue a, the arithmetic counterpart of
+the multiplier in cyclic inversion.
 -/
 
 theorem character_orthogonality {a : ZMod q} (ha : IsUnit a) (b : ZMod q) :
@@ -903,7 +965,7 @@ Hint. Use the first prime as the next cutoff.
 Solution. One and three are both coprime to four. Apply the preceding
 exercise first to the class of one above the given cutoff and then to the
 class of three above the first prime. This ensures strict order without
-imposing a gap size.
+imposing a gap size. The primes need not be consecutive.
 -/
 
 theorem successive_classes (B : ℕ) :
@@ -925,22 +987,15 @@ direction specifies how far to shift the cosine.
 Scope. We work with complex scalars, then complex sequences indexed
 from zero. We treat zero amplitude separately when taking ratios.
 
-Exercise. Interpret the modulus geometrically, identify its zeros and
-compute how real scaling affects it. Establish the product and triangle
-laws for two complex numbers and find the modulus of a reciprocal.
+Exercise. Find the modulus of z = x + iy in terms of its real
+coordinates and interpret the answer as a distance.
 
-Hint. Write each squared length as the sum of two coordinate squares.
+Hint. Join the origin to the point (x,y) and drop a perpendicular
+to the real axis.
 
-Solution. The Pythagorean formula gives the distance to the origin and
-both squares must vanish for this distance to be zero. A real dilation
-multiplies each square by the square of its factor, giving the absolute
-value after taking the square root. In a product the coordinates are
-xu − yv and xv + yu. Squaring and adding cancels the mixed terms, leaving
-the product of squared lengths. For a sum the mixed contribution is
-twice the dot product, bounded above by twice the product of lengths
-by Cauchy–Schwarz. This gives the square of the desired upper bound.
-Finally a nonzero number times its reciprocal has modulus one, so the
-reciprocal length is one divided by the original length.
+Solution. The two legs of the resulting right triangle have lengths
+|x| and |y|. Pythagoras gives √(x² + y²) for the hypotenuse. This
+is the modulus of z and its Euclidean distance from zero.
 -/
 
 open scoped ComplexConjugate
@@ -949,37 +1004,82 @@ theorem modulus_distance (z : ℂ) :
     ‖z‖ = Real.sqrt (z.re ^ 2 + z.im ^ 2) ∧ ‖z‖ = dist z 0 :=
   ⟨Complex.norm_eq_sqrt_sq_add_sq z, (dist_zero_right z).symm⟩
 
+/-!
+Lemma. A complex number has modulus zero exactly when it is zero.
+
+Proof. The squares x² and y² are nonnegative. Their sum vanishes if
+and only if both vanish, or equivalently x = y = 0.
+-/
+
 theorem modulus_zero (z : ℂ) : ‖z‖ = 0 ↔ z = 0 := norm_eq_zero
+
+/-!
+Lemma. Multiplication by a real number a multiplies the modulus by |a|.
+
+Proof. The new coordinates are ax and ay. Their squared lengths add to
+a²(x² + y²). Taking the nonnegative square root gives |a| times the old
+length, including when a is negative.
+-/
 
 theorem modulus_dilation (a : ℝ) (z : ℂ) : ‖(a : ℂ) * z‖ = |a| * ‖z‖ := by
   rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+
+/-!
+Theorem. The modulus of a product is the product of the moduli.
+The modulus of a sum is at most the sum of the moduli.
+
+Proof. For z = x + iy and w = u + iv, the product has coordinates
+xu − yv and xv + yu. Squaring and adding cancels the mixed terms,
+leaving (x² + y²)(u² + v²). In the sum, the mixed contribution is
+2(xu + yv), at most 2‖z‖‖w‖ by Cauchy–Schwarz. Thus the squared
+length of the sum is at most (‖z‖ + ‖w‖)². Take square roots in
+both calculations.
+-/
 
 theorem modulus_product_sum (z w : ℂ) :
     ‖z * w‖ = ‖z‖ * ‖w‖ ∧ ‖z + w‖ ≤ ‖z‖ + ‖w‖ :=
   ⟨norm_mul _ _, norm_add_le _ _⟩
 
+/-!
+Lemma. The modulus of 1/z equals 1/‖z‖ under Lean's convention
+for division by zero.
+
+Proof. For z nonzero apply the product law to z times 1/z. Its modulus
+is one, and division by the positive modulus of z gives the result.
+For z = 0 both quotients have value zero by convention.
+-/
+
 theorem modulus_reciprocal (z : ℂ) : ‖1 / z‖ = 1 / ‖z‖ := by
   rw [norm_div, norm_one]
 
 /-!
-Exercise. Describe conjugation as a motion of the plane. Find the
-product of a number with its conjugate and invert a point on the unit
-circle.
+Exercise. Describe conjugation as a motion of the plane.
 
-Hint. Use the difference of two squares and the square of the imaginary
-unit.
+Hint. Compare x + iy with x − iy.
 
-Solution. Conjugation keeps the horizontal coordinate and negates the
-vertical one. It is reflection in the horizontal axis. Multiplication by
-the reflected point gives x² − (iy)² = x² + y², the squared modulus. On
-the unit circle the product is one, which identifies the inverse.
+Solution. Conjugation keeps the horizontal coordinate x and negates
+the vertical coordinate y. This is reflection in the real axis.
 -/
 
 theorem conjugate_reflects (z : ℂ) :
     (conj z).re = z.re ∧ (conj z).im = -z.im := by simp
 
+/-!
+Lemma. Multiplying z by its conjugate gives the real number ‖z‖².
+
+Proof. The product (x + iy)(x − iy) is x² − (iy)² = x² + y²,
+which equals the squared modulus by the distance formula.
+-/
+
 theorem conjugate_product (z : ℂ) : z * conj z = (‖z‖ : ℂ) ^ 2 :=
   Complex.mul_conj' z
+
+/-!
+Corollary. On the unit circle the reciprocal equals the conjugate.
+
+Proof. If ‖z‖ = 1, the preceding product is one. Thus the conjugate
+is the multiplicative inverse of z.
+-/
 
 theorem unit_circle_inverse (z : ℂ) (h : ‖z‖ = 1) : 1 / z = conj z := by
   rw [one_div]
@@ -989,28 +1089,30 @@ theorem unit_circle_inverse (z : ℂ) (h : ‖z‖ = 1) : 1 / z = conj z := by
 
 /-!
 Workshop. A complex sequence converges to w when its distances from
-w tend to zero. A Cauchy sequence has all pairs of sufficiently late
-terms arbitrarily close. Prove uniqueness of a limit and equivalence
-of convergence with the Cauchy property. Then prove convergence of a
-series whose term lengths have a summable real majorant.
+w tend to zero. Can one sequence converge to two different points?
 
-Hint. Bound both coordinate differences by the length of the difference.
-For a series compare tails.
+Hint. Use the same late term for both distance estimates.
 
-Solution. Two proposed limits lie within twice any positive tolerance
-of one another by comparing both to the same late term. Hence they
-coincide. Comparing two late terms to a common limit proves the Cauchy
-condition in the same way. Conversely each coordinate of a Cauchy
-sequence is real Cauchy and therefore converges. The Euclidean length
-formula combines their limits. For the series, any finite tail has
-length at most the sum of the corresponding majorant terms by the
-triangle inequality. These bounds become arbitrarily small. Completeness
-gives the limit, even when finite sums are taken in arbitrary order.
+Solution. If limits a and b are at a positive distance d, take a term
+lying within d/3 of both. The triangle inequality gives d < 2d/3,
+a contradiction. The limits coincide.
 -/
 
 theorem complex_limit_unique {u : ℕ → ℂ} {a b : ℂ}
     (ha : Tendsto u atTop (𝓝 a)) (hb : Tendsto u atTop (𝓝 b)) : a = b :=
   tendsto_nhds_unique ha hb
+
+/-!
+Theorem. A complex sequence converges if and only if it is Cauchy,
+meaning all pairs of sufficiently late terms are arbitrarily close.
+
+Proof. If the sequence converges, take a tail whose terms are within
+ε/2 of the limit. They are within ε of each other by the triangle
+inequality. Conversely, each coordinate difference is bounded by the
+complex distance. Both coordinates of a Cauchy sequence are therefore
+real Cauchy sequences and converge by completeness of the real line.
+The distance formula combines their limits into a complex limit.
+-/
 
 theorem complex_cauchy (u : ℕ → ℂ) :
     (∃ z, Tendsto u atTop (𝓝 z)) ↔ CauchySeq u := by
@@ -1018,6 +1120,17 @@ theorem complex_cauchy (u : ℕ → ℂ) :
   · rintro ⟨z, hz⟩
     exact hz.cauchySeq
   · exact cauchySeq_tendsto_of_complete
+
+/-!
+Theorem. If a summable family of real numbers bounds the moduli
+of the terms of a complex series, the complex series is summable.
+
+Proof. For ε positive choose a finite set outside which the majorant
+has sum below ε. Compare any two finite sums containing this set.
+Cancel the common terms. The modulus of what remains is bounded by the
+majorant on the unused indices, hence is below ε. These finite sums
+are Cauchy. Completeness gives their limit independently of order.
+-/
 
 theorem complex_series_comparison {z : ℕ → ℂ} {a : ℕ → ℝ}
     (ha : Summable a) (hz : ∀ n, ‖z n‖ ≤ a n) : Summable z :=
@@ -1062,12 +1175,20 @@ theorem amplitude_phase (a b c : ℝ) :
 /-!
 ## 10. The price of changing a coefficient
 
-Scope. Use the circle of period T with total measure one. We return to
+Which choice of coefficients gives the least error when the recording
+can store only finitely many modes? First we need to distinguish a
+uniform guarantee from the mean square guarantee of Chapter 3.
+
+Scope. Use the circle of positive period T with total measure one. We return to
 the notation of Chapter 3. Elements of L² are classes of functions equal
 almost everywhere. Only the continuous statements make pointwise claims.
 
 Theorem. A continuous function with absolutely summable coefficients is
-the uniform sum of its Fourier series.
+the uniform sum of its Fourier series. Here uniform means that one
+finite set of frequencies suffices to make the error small at every
+point, even if further terms are included. For complex coefficients
+indexed by ℤ, Lean's Summable denotes unordered summability, equivalent
+to absolute summability in this finite-dimensional scalar space.
 
 Proof. Each character has length one, so the supremum norm of any finite
 tail is bounded by the sum of the coefficient lengths in that tail.
@@ -1108,8 +1229,10 @@ of p is the squared error of S plus the squared distance between S and p.
 
 Proof. The inner product of each retained mode with f − S vanishes.
 Indeed the coefficient contribution from f is canceled by that from S
-because distinct modes are orthogonal. By linearity every polynomial
-in the band is orthogonal to the residual. In particular S − p is.
+because distinct modes are orthogonal. In the first slot a scalar
+comes out conjugated. It still multiplies zero, so every trigonometric
+polynomial in the band is orthogonal to the residual. In particular
+S − p is.
 Now expand f − p as the sum of f − S and S − p. The two cross terms
 vanish in the squared norm.
 -/
@@ -1140,18 +1263,14 @@ theorem best_approximation_identity (f : CircleL2 T) (N : ℕ) (c : ℤ → ℂ)
   simpa only [pow_two] using hp
 
 /-!
-Workshop. Among all polynomials on that band find the minimum error
-and characterize every list of coefficients that realizes it.
+Workshop. Among all trigonometric polynomials on that band find
+the smallest possible L² error.
 
-Hint. After comparing squared errors, test equality against one retained
-mode at a time.
+Hint. Look for a nonnegative term that can be made zero.
 
-Solution. The second squared norm in the identity is nonnegative, so
-taking square roots shows S minimizes the error. Equality forces the
-second norm to vanish and hence p = S in L². Taking inner products with
-each retained mode recovers the corresponding coefficient. Conversely
-agreement on these indices gives identical finite sums. Values assigned
-to coefficients outside the band have no effect.
+Solution. The identity gives ‖f − p‖² ≥ ‖f − S‖² because the extra
+term ‖S − p‖² is nonnegative. Taking square roots preserves the order.
+The choice p = S attains the bound, so the minimum is ‖f − S‖.
 -/
 
 theorem best_approximation (f : CircleL2 T) (N : ℕ) (c : ℤ → ℂ) :
@@ -1161,6 +1280,16 @@ theorem best_approximation (f : CircleL2 T) (N : ℕ) (c : ℤ → ℂ) :
   dsimp only at h
   nlinarith [sq_nonneg ‖partialSum f N - ∑ n ∈ frequencies N, c n • fourierLp 2 n‖,
     norm_nonneg (f - ∑ n ∈ frequencies N, c n • fourierLp 2 n)]
+
+/-!
+Theorem. A coefficient list minimizes the error if and only if it
+agrees with the Fourier coefficients on the retained band.
+
+Proof. Equality of errors forces ‖S − p‖² = 0 by the identity. Thus
+p = S in L². Taking inner products with each retained mode recovers
+the corresponding coefficient. Conversely, agreement on these indices
+gives identical finite sums. Values outside the band have no effect.
+-/
 
 theorem best_approximation_eq_iff (f : CircleL2 T) (N : ℕ) (c : ℤ → ℂ) :
     ‖f - partialSum f N‖ =
@@ -1228,8 +1357,12 @@ theorem mixed_parseval (f g : CircleL2 T) :
 end Approximation
 
 /-!
-Exercise. Show that every Cauchy sequence of square summable complex
-records indexed by the integers has a limit in that space.
+Definition. A record b indexed by ℤ belongs to ℓ² if the sum of
+‖b(n)‖² is finite. Its norm is the square root of that sum. This is
+the space in which the Fourier coefficients of Chapter 3 live.
+
+Exercise. Show that every Cauchy sequence of records in ℓ² has a limit
+in that space.
 
 Hint. First pass to a limit on each fixed finite set of indices.
 
@@ -1294,10 +1427,13 @@ theorem transform_transfer (f g : SchwartzMap ℝ ℂ) :
 Theorem. Applying the inverse transform to the transformed signal
 recovers it everywhere.
 
-Proof. Multiply the inverse integrand by a Gaussian exp(−πδξ²) with
-δ positive. By Fubini and the Gaussian identity of Chapter 5 the result
-is the average of f at x − (√δ)t, with t integrated against the
-density exp(−πt²).
+Proof. Multiply the inverse integrand by exp(−πδξ²) for δ positive.
+Expand the forward transform. The absolute double integral is finite
+since it separates into integrals of |f| and the Gaussian. Fubini
+lets us integrate in ξ first. At a spatial sample y, substituting
+u = √δ ξ and applying Chapter 5 gives exp(−π(x − y)²/δ)/√δ.
+Now set y = x − √δ t. The answer is the average of f(x − √δ t)
+against the density exp(−πt²).
 This density integrates to one. The integrand tends pointwise to the
 constant value f(x) times the density and is bounded by the supremum
 norm of f times the density. Dominated convergence therefore gives f(x).
@@ -1311,25 +1447,35 @@ theorem schwartz_inversion (f : SchwartzMap ℝ ℂ) :
   f.continuous.fourierInv_fourier_eq f.integrable (𝓕 f).integrable
 
 /-!
-Workshop. Prove that the transform gives a bijection on Schwartz
-functions and preserves the integral of the squared modulus.
+Workshop. Prove that the Fourier transform is a bijection from
+the Schwartz space onto itself.
 
-Hint. Reflecting the argument reverses the sign of the kernel. Apply
-the transfer identity with a conjugated transform as the second input.
+Hint. Reflecting the argument reverses the sign of the kernel.
 
-Solution. Reflection preserves the Schwartz bounds and commutes with
-the transform by changing variables. The inverse is the forward transform
-followed by reflection, so the two operations commute. The preceding
-left inverse is consequently a right inverse too. Next the transform of
-the conjugated transform equals the conjugate of the original function
-by conjugation under the integral and inversion. The transfer identity
-therefore equates the integrated products of each signal with its own
-conjugate. These products are exactly the squared magnitudes.
+Solution. Write F for the forward transform and R for reflection,
+so that (Rf)(x) = f(−x). Reflection preserves the Schwartz bounds.
+Changing variables from x to −x shows FR = RF. The inverse integral
+defines RF, which therefore commutes with F. Inversion gives (RF)F
+equal to the identity, so F(RF) is the identity as well. A two-sided
+inverse proves bijectivity.
 -/
 
 theorem schwartz_bijection :
     Function.Bijective (fun f : SchwartzMap ℝ ℂ ↦ 𝓕 f) :=
   (FourierTransform.fourierEquiv ℂ (SchwartzMap ℝ ℂ)).bijective
+
+/-!
+Theorem. For a Schwartz function the Fourier transform preserves
+the integral of the squared modulus.
+
+Proof. Apply the transfer identity with the conjugate of the transform
+as the second input. This is Schwartz because conjugation preserves the
+defining bounds. Its transform is the conjugate of the inverse integral
+of the original transform, hence the conjugate of f by inversion.
+Both integrated products are now a number times its conjugate.
+Taking real parts yields the equality of squared magnitudes integrated
+over frequency and position.
+-/
 
 theorem schwartz_energy (f : SchwartzMap ℝ ℂ) :
     (∫ ξ, ‖𝓕 f ξ‖ ^ 2) = ∫ x, ‖f x‖ ^ 2 :=
@@ -1346,8 +1492,11 @@ negative element gives the complex conjugate. We average over the
 group and sum over its characters without a normalizing factor.
 
 Definition. The coefficient at a character χ is the average of the
-signal times the conjugate of χ. The inner product in this chapter
-conjugates the second input.
+signal times the conjugate of χ. Write the pairing as the mean of
+f times the conjugate of g. This places conjugation on the second
+input, reversing the convention in Chapter 3. In Lean, AddChar uses
+additive notation for pointwise multiplication of characters, so zero
+denotes the character whose value is always one.
 -/
 
 section FiniteSignals
@@ -1374,20 +1523,13 @@ theorem additive_character_sum {χ : AddChar G ℂ} (h : χ ≠ 0) :
   AddChar.sum_eq_zero_iff_ne_zero.mpr h
 
 /-!
-Theorem. The characters form an orthonormal basis for all complex
-signals on G.
+Lemma. The mean of χ times the conjugate of ψ is one for equal
+characters and zero for distinct characters.
 
-Proof. The inner product of two characters averages their quotient.
-For distinct characters the quotient is nonconstant, so its sum is
-zero. For equal characters every summand is one. This proves orthonormality
-and hence linear independence. To see spanning, translate signals by
-each group element. These operators commute and are unitary because
-they permute the samples. They have a joint eigenbasis by diagonalizing
-one operator at a time on the invariant eigenspaces of the earlier ones.
-For a joint eigenvector v, evaluation at zero gives v(x) = λ(x)v(0),
-where λ(x) is its eigenvalue for translation by x. Thus v(0) is nonzero.
-Composition of translations shows λ is a character. This puts every
-joint eigenvector in the span of the characters.
+Proof. The integrand is their quotient, since ψ has modulus one.
+For equal characters every summand is one. For distinct characters
+the quotient is a nonconstant character and the preceding lemma
+gives zero. This proves orthonormality.
 -/
 
 theorem additive_orthogonality (χ ψ : AddChar G ℂ) :
@@ -1395,6 +1537,22 @@ theorem additive_orthogonality (χ ψ : AddChar G ℂ) :
   classical
   have h := AddChar.expect_eq_ite (χ - ψ)
   simpa [Fintype.expect_eq_sum_div_card, div_eq_mul_inv, mul_comm ((Fintype.card G : ℂ)⁻¹), smul_eq_mul, AddChar.sub_apply, sub_eq_zero] using h
+
+/-!
+Theorem. The characters form a basis for all complex signals on G.
+
+Proof. Orthogonality gives linear independence. To see spanning, let
+translation by x take a signal v to the signal y ↦ v(y + x). These
+operators are unitary permutations of the samples and commute. By
+the finite-dimensional spectral theorem we can diagonalize them in
+turn. Each later translation and its inverse preserve the earlier
+eigenspaces, so their restrictions are still unitary. This produces a
+joint eigenbasis. For a joint eigenvector v, evaluation at zero gives
+v(x) = λ(x)v(0), where λ(x) is its eigenvalue for translation by x.
+Thus v(0) is nonzero. Composing translations shows that λ is a
+character. Every vector of the joint eigenbasis is therefore a scalar
+multiple of a character.
+-/
 
 theorem characters_basis :
     ∃ B : Basis (AddChar G ℂ) ℂ (G → ℂ), ∀ χ x, B χ x = χ x :=
@@ -1446,14 +1604,13 @@ theorem abelian_inversion (f : G → ℂ) (x : G) :
 
 /-!
 Theorem. The average product of one signal with the conjugate of
-a second is the sum of the analogous coefficient products. Thus the
-sum of squared coefficient lengths is the mean squared signal length.
+a second is the sum of the analogous coefficient products.
 
 Proof. Expand only the first coefficient in each product. Interchange
 the character and sample sums. At a fixed sample the character sum left
 beside the first signal is the conjugate of the reconstruction of the
 second. Inversion identifies it with the conjugated second signal.
-Setting the two inputs equal gives the energy identity.
+The remaining average is precisely the claimed pairing.
 -/
 
 theorem abelian_parseval (f g : G → ℂ) :
@@ -1475,6 +1632,15 @@ theorem abelian_parseval (f g : G → ℂ) :
   rw [← mul_sum, sum_comm]
   simp_rw [← mul_sum, h]
 
+/-!
+Corollary. The sum of squared coefficient lengths equals the mean
+squared signal length.
+
+Proof. Take both inputs equal in the preceding identity. Every product
+becomes a complex number times its conjugate, hence a real square.
+Taking real parts gives the asserted equality.
+-/
+
 theorem abelian_plancherel (f : G → ℂ) :
     (∑ χ : AddChar G ℂ, ‖coefficient f χ‖ ^ 2) =
       (Fintype.card G : ℝ)⁻¹ * ∑ x, ‖f x‖ ^ 2 := by
@@ -1484,21 +1650,15 @@ theorem abelian_plancherel (f : G → ℂ) :
 
 /-!
 Workshop. Define the convolution at x by averaging f(y)g(x − y)
-over y. Compute its coefficients, locate the support of the sum D of
-the characters, and express synthesis as convolution with D. Determine
-its normalized mass and verify recovery of every input.
+over y. Compute its coefficient at a given character χ.
 
-Hint. For fixed y the change of variable x = t + y permutes G. Then
-apply the character rule for sums and the formula for D.
+Hint. For fixed y the change of variable x = t + y permutes G.
 
-Solution. In the coefficient of a convolution, exchange the averages
-over x and y. After substitution the conjugated character splits into
-factors at t and y. This separates the averages into the product of
-the two coefficients. The preceding character sum lemma gives D zero
-away from the identity and the group size there, so its average is
-one. Convolution with D retains only the term y = x with weight one.
-Expanding D inside that convolution and collecting each character at x
-gives exactly the synthesis sum of the inversion formula.
+Solution. Exchange the averages over x and y. After substitution the
+integrand becomes f(y)χ(−y) times g(t)χ(−t), because the character
+takes a sum to a product. The two independent averages give exactly
+the product of the coefficients at χ. Both normalization factors
+are needed, one for each average.
 -/
 
 noncomputable def convolution (f g : G → ℂ) (x : G) : ℂ :=
@@ -1526,11 +1686,27 @@ theorem coefficient_convolution (f g : G → ℂ) (χ : AddChar G ℂ) :
       ring
     _ = _ := by simp only [mul_sum, mul_assoc]
 
+/-!
+Lemma. The average of the character kernel D is one.
+
+Proof. The character kernel vanishes away from zero. At zero its value
+is the size of G. Dividing this one contribution by the group size
+gives one, including for the trivial group.
+-/
+
 theorem character_kernel_mass :
     ((Fintype.card G : ℂ)⁻¹ * ∑ x : G, ∑ χ : AddChar G ℂ, χ x) = 1 := by
   classical
   have hc : (Fintype.card G : ℂ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   simp [character_kernel, hc]
+
+/-!
+Lemma. Convolving a signal f with D reproduces f at every point.
+
+Proof. In the average of f(y)D(x − y), every summand vanishes except
+possibly the one at y = x. There the factor D(0) cancels the averaging
+factor and leaves f(x).
+-/
 
 theorem delta_convolution (f : G → ℂ) (x : G) :
     (Fintype.card G : ℂ)⁻¹ * ∑ y : G, f y * (∑ χ : AddChar G ℂ, χ (x - y)) = f x := by
@@ -1544,24 +1720,29 @@ theorem delta_convolution (f : G → ℂ) (x : G) :
     simp [Ne.symm hy]
   · simp
 
+/-!
+Theorem. Synthesis using all characters equals convolution with D.
+
+Proof. Inversion identifies the synthesis sum at x with f(x).
+The preceding lemma identifies the convolution with that same value.
+This is the finite group version of the kernel formula in Chapter 2.
+-/
+
 theorem synthesis_as_convolution (f : G → ℂ) (x : G) :
     (∑ χ : AddChar G ℂ, coefficient f χ * χ x) =
       convolution f (fun y ↦ ∑ χ : AddChar G ℂ, χ y) x :=
   (abelian_inversion f x).trans (delta_convolution f x).symm
 
 /-!
-Exercise. For N positive, classify all characters on the residues
-modulo N and identify the character group with the same residue group.
+Exercise. For N positive, find the value at x of the cyclic
+character with frequency k modulo N.
 
 Hint. Start with the value at the residue of one.
 
-Solution. That value raised to the power N equals one. It is uniquely
-exp(2πik/N) with k a residue modulo N. Repeated addition forces the
-value at x to be exp(2πikx/N). Conversely this expression is well defined
-on residues, takes zero to one and turns sums into products. Multiplying
-two such characters adds the parameters. The resulting additive equivalence
-in Lean supplies a character for each parameter and its inverse recovers
-the parameter.
+Solution. Set the value at one to exp(2πik/N). Repeated addition
+forces the value at x to be exp(2πikx/N), the basic character at kx.
+Changing either representative by N leaves the exponential unchanged.
+Multiplying two such characters adds the frequency parameters.
 -/
 
 variable {N : ℕ} [NeZero N]
@@ -1571,19 +1752,30 @@ noncomputable def cyclicDual : ZMod N ≃+ AddChar (ZMod N) ℂ := AddChar.zmodA
 theorem cyclicDual_apply (k x : ZMod N) :
     cyclicDual k x = ZMod.stdAddChar (k * x) := rfl
 
+/-!
+Theorem. Every character on the residues modulo N has a unique
+frequency parameter k modulo N.
+
+Proof. Its value at one raised to the Nth power is one, since adding
+one N times gives zero. The N distinct numbers exp(2πik/N) with
+0 ≤ k < N exhaust the roots of this degree N equation. The value at
+one thus determines k uniquely. The preceding calculation then fixes
+the character at every residue. Lean uses the additive equivalence
+cyclicDual to recover k by its inverse.
+-/
+
 theorem cyclic_character_unique (χ : AddChar (ZMod N) ℂ) :
     ∃! k : ZMod N, (cyclicDual (N := N)) k = χ :=
   ⟨cyclicDual.symm χ, cyclicDual.apply_symm_apply χ,
     fun _ hk => cyclicDual.injective (hk.trans (cyclicDual.apply_symm_apply χ).symm)⟩
 
 /-!
-Example. For a record of length N, Chapter 7 gives the reconstruction.
-The sum of squared coefficient lengths equals the mean sample energy.
+Example. For a record of length N the coefficient of Chapter 7 at k
+is the group coefficient at the corresponding cyclic character.
 
-Proof. The negative phase in the discrete transform is the value of the
-character at the negative residue. The normalization is the reciprocal
-of the number of samples. Thus both definitions of a coefficient agree.
-Reindex the general energy identity by the additive equivalence above.
+Proof. In both formulas the normalization is 1/N. The negative phase
+of the discrete transform at x is the value of the character of
+frequency k at −x, since k(−x) = −(xk). Thus all summands agree.
 -/
 
 theorem cyclicCoeff_eq_coefficient (f : ZMod N → ℂ) (k : ZMod N) :
@@ -1594,6 +1786,15 @@ theorem cyclicCoeff_eq_coefficient (f : ZMod N → ℂ) (k : ZMod N) :
   intro x _
   rw [mul_comm (f x), mul_neg, mul_comm k x]
 
+/-!
+Corollary. The sum of squared cyclic coefficient lengths equals
+the mean sample energy.
+
+Proof. Reindex the group energy identity by the bijection between
+frequencies and characters. Substitute the coefficient equality above
+and use that the residue group has exactly N members.
+-/
+
 theorem cyclic_plancherel (f : ZMod N → ℂ) :
     (∑ k : ZMod N, ‖cyclicCoeff f k‖ ^ 2) = (N : ℝ)⁻¹ * ∑ x, ‖f x‖ ^ 2 := by
   classical
@@ -1603,8 +1804,8 @@ theorem cyclic_plancherel (f : ZMod N → ℂ) :
     (fun χ => ‖coefficient f χ‖ ^ 2) (fun _ => rfl), abelian_plancherel, ZMod.card]
 
 /-!
-Exercise. Decide exactly when a finite abelian group is isomorphic
-to a residue group.
+Exercise. Decide exactly when a finite additive group is isomorphic
+to the additive group of residues modulo some natural number.
 
 Hint. Track the image of the residue of one under an isomorphism.
 
@@ -1612,7 +1813,9 @@ Solution. Any such image generates the entire group because every
 residue is an integer multiple of one. Conversely, for a generator g
 send an integer k to kg. This surjection has kernel the multiples of
 the order of g, which equals the size of the group. Passing to residues
-therefore gives an additive bijection.
+therefore gives an additive bijection. Lean permits modulus zero
+in the existential quantifier. This gives the integers, which cannot
+be isomorphic to a finite group.
 -/
 
 end FiniteSignals
@@ -1633,8 +1836,9 @@ theorem cyclic_iff_zmod (G : Type*) [AddGroup G] [Finite G] :
 
 Scope. A string of length π is lifted to height h at p, with 0 < p < π,
 and released from rest. We determine its initial sine coefficients. The
-corner in the profile prevents twice differentiability there. The last
-calculation on initial velocity concerns smooth data in Chapter 1.
+profile has unequal one-sided slopes at p when h is nonzero. When
+h = 0 it is identically zero. The last calculation on initial velocity
+applies at differentiability points of the data in Chapter 1.
 
 Definition. The displacement rises linearly from zero to h and then
 returns linearly to zero. The normalized sine coefficient of a profile
@@ -1649,13 +1853,11 @@ noncomputable def sineCoefficient (f : ℝ → ℝ) (m : ℕ) : ℝ :=
   2 / π * ∫ x in (0 : ℝ)..π, f x * Real.sin ((m : ℝ) * x)
 
 /-!
-Lemma. The two formulas coincide at p. The profile is continuous,
-has height h at p and vanishes at both ends.
+Lemma. The two affine formulas agree at the plucking point p.
 
-Proof. The first slope is h/p and the second is −h/(π − p). Substituting
-p into the first gives h. The second gives h(π − p)/(π − p) with the
-same value. Each piece is continuous, and substituting the corresponding
-endpoint into each piece gives zero.
+Proof. The slopes are h/p and −h/(π − p). Substituting p in the first
+formula gives h. The second gives h(π − p)/(π − p) with the same value.
+Both divisions are valid since p and π − p are positive.
 -/
 
 theorem tent_join (h p : ℝ) (hp : 0 < p) (hq : p < π) :
@@ -1664,6 +1866,14 @@ theorem tent_join (h p : ℝ) (hp : 0 < p) (hq : p < π) :
   have h₂ := (sub_pos.mpr hq).ne'
   field_simp
   ring
+
+/-!
+Lemma. The piecewise affine profile is continuous on the real line.
+
+Proof. Each affine expression is continuous. The one-sided limits at
+p are therefore their respective values there. These agree by the
+preceding computation and equal the assigned value.
+-/
 
 theorem tent_continuous (h p : ℝ) (hp : 0 < p) (hq : p < π) :
     Continuous (tent h p) := by
@@ -1675,6 +1885,14 @@ theorem tent_continuous (h p : ℝ) (hp : 0 < p) (hq : p < π) :
     change x = p at hx
     subst x
     exact tent_join h p hp hq
+
+/-!
+Lemma. The profile has height h at p and vanishes at both ends.
+
+Proof. On the first branch set x = 0 and x = p to obtain 0 and h.
+On the second branch set x = π. The terms −hπ/(π − p) and hπ/(π − p)
+cancel.
+-/
 
 theorem tent_values (h p : ℝ) (hp : 0 < p) (hq : p < π) :
     tent h p 0 = 0 ∧ tent h p p = h ∧ tent h p π = 0 := by
@@ -1712,26 +1930,18 @@ theorem affine_sine_integral (a b w l r : ℝ) (hw : w ≠ 0) :
   · exact Continuous.intervalIntegrable (by fun_prop) l r
 
 /-!
-Workshop. Compute the sine coefficients exactly. Which positive
-frequencies disappear for a nonzero lift? Find all positions suppressing
-the even frequencies and all positions suppressing multiples of three.
+Workshop. Compute the sine coefficient of the tent at each
+positive integer frequency m.
 
 Hint. Split the integral at the corner. Keep the two endpoint terms
-involving cos(mp) together. For the last two questions the first
-frequency of each family already restricts the possible positions.
+involving cos(mp) together.
 
 Solution. The outer endpoints yield zero because the profile vanishes
 and sin(mπ) = sin(0) = 0. At p the two terms in cos(mp) cancel since
 the height agrees. The remaining difference equals the drop in slope,
-h/p + h/(π − p), multiplied by sin(mp)/m². Multiplication by 2/π gives
-2h sin(mp) divided by m²p(π − p).
-
-For a nonzero lift vanishing requires exactly that mp be an integer
-multiple of π. For m = 2 only the integer one is strictly between zero
-and two, giving p = π/2. For m = 3 either one or two is possible, giving
-p = π/3 or 2π/3. Conversely multiplying an integer phase by any positive
-integer still gives an integer phase, so the entire corresponding family
-is missing. At zero lift all frequencies vanish.
+h/p + h/(π − p), multiplied by sin(mp)/m². Combining the fractions
+gives hπ divided by p(π − p) for the slope drop. Multiplication by
+2/π gives the coefficient 2h sin(mp) divided by m²p(π − p).
 -/
 
 noncomputable def pluckedCoefficient (h p : ℝ) (m : ℕ) : ℝ :=
@@ -1768,6 +1978,17 @@ theorem tent_spectrum (h p : ℝ) (hp : 0 < p) (hq : p < π)
   field_simp
   ring
 
+/-!
+Theorem. For a nonzero lift a positive mode m is missing exactly
+when p = jπ/m for some integer j with 0 < j < m.
+
+Proof. The denominator of the coefficient is positive and 2h is
+nonzero. Thus the coefficient vanishes precisely when sin(mp) = 0.
+The zeros of sine are the integer multiples jπ of π. Since
+0 < mp < mπ, division by π gives the required bounds on j.
+Conversely any such position makes the sine vanish.
+-/
+
 theorem missing_mode_iff {h p : ℝ} (hh : h ≠ 0) (hp : 0 < p) (hq : p < π)
     (m : ℕ) (hm : 0 < m) :
     pluckedCoefficient h p m = 0 ↔
@@ -1787,6 +2008,16 @@ theorem missing_mode_iff {h p : ℝ} (hh : h ≠ 0) (hp : 0 < p) (hq : p < π)
   · rintro ⟨j, _, _, hj⟩
     exact ⟨j, hj⟩
 
+/-!
+Lemma. If mp = jπ for an integer j, the coefficient formula
+vanishes at mk for every natural k.
+
+Proof. Multiplying by k gives (mk)p = (kj)π. The sine vanishes
+because kj is an integer. This calculation uses no restriction on
+the lift. It includes k = 0 under Lean's division convention, although
+our integral calculation used only positive modes.
+-/
+
 theorem missing_multiples (h p : ℝ) (m : ℕ) (j : ℤ)
     (he : (j : ℝ) * π = (m : ℝ) * p) (k : ℕ) :
     pluckedCoefficient h p (m * k) = 0 := by
@@ -1797,6 +2028,15 @@ theorem missing_multiples (h p : ℝ) (m : ℕ) (j : ℤ)
     rw [mul_assoc, he]
     ring
   rw [pluckedCoefficient, hz, mul_zero, zero_div]
+
+/-!
+Theorem. For a nonzero lift all even modes are suppressed if and
+only if the string is plucked at its midpoint.
+
+Proof. Test mode 2. The only integer strictly between zero and two
+is one, so 2p = π. In the other direction, at p = π/2 the lemma on
+multiples suppresses every frequency 2k.
+-/
 
 theorem even_suppression {h p : ℝ} (hh : h ≠ 0) (hp : 0 < p) (hq : p < π) :
     (∀ k : ℕ, pluckedCoefficient h p (2 * k) = 0) ↔ p = π / 2 := by
@@ -1810,6 +2050,15 @@ theorem even_suppression {h p : ℝ} (hh : h ≠ 0) (hp : 0 < p) (hq : p < π) :
     linarith
   · intro he
     exact missing_multiples h p 2 1 (by norm_num; linarith)
+
+/-!
+Theorem. For a nonzero lift all multiples of three disappear exactly
+at the two trisection points.
+
+Proof. Mode 3 must vanish, so 3p is either π or 2π. Both positions
+p = π/3 and p = 2π/3 lie inside the string. At either one, multiplying
+the phase by any natural k proves that every mode 3k disappears.
+-/
 
 theorem thirds_suppression {h p : ℝ} (hh : h ≠ 0) (hp : 0 < p) (hq : p < π) :
     (∀ k : ℕ, pluckedCoefficient h p (3 * k) = 0) ↔ p = π / 3 ∨ p = 2 * π / 3 := by
@@ -1836,11 +2085,10 @@ velocity at x is the derivative of G there.
 
 Hint. Group the terms of the displacement by direction of travel.
 
-Solution. The right argument contributes half the sum of the two
-derivatives. The left argument travels with speed minus one, so it
-contributes minus half their difference. The derivatives of f cancel.
-The remaining two halves of the derivative of G add up to the prescribed
-initial velocity.
+Solution. Write the displacement as (f + G)/2 at x + t plus
+(f − G)/2 at x − t. At t = 0 both arguments equal x. If the derivatives
+of f and G there are a and g, the chain rule gives (a + g)/2 for
+the first term and −(a − g)/2 for the second. Their sum is g.
 -/
 
 theorem initial_velocity (f G : ℝ → ℝ) (x df g : ℝ)
@@ -1937,20 +2185,19 @@ theorem euclidean_schwartz_image (f : SchwartzMap V ℂ) :
   ⟨𝓕 f, rfl⟩
 
 /-!
-Theorem. An inverse integral with the positive phase reconstructs
-each Schwartz function at every point. The transform preserves the
-integral of its squared modulus.
+Theorem. The inverse integral with the positive phase reconstructs
+each Euclidean Schwartz function at every point.
 
-Proof. Insert a Gaussian cutoff exp(−πδ‖ξ‖²) into the inverse integral.
-The transformed Gaussian calculation and a change of variables give
+Proof. In dimension d, insert the cutoff exp(−πδ‖ξ‖²) with δ positive
+and expand the forward transform. Fubini applies since both f and the
+cutoff are integrable. Rescale frequency by √δ and use the Gaussian
+identity. The kernel at x − z is exp(−π‖x − z‖²/δ) divided by the dth
+power of √δ. Substituting z = x − √δ y cancels that factor. We obtain
 the integral of f(x − √δ y) against the unit Gaussian density in y.
-Continuity and boundedness of f give the limit f(x) by dominated
-convergence. Integrability of the transformed function lets us remove
-the cutoff on the frequency side. For the second assertion, transfer
-the transform between factors in the product of the transform with its
-conjugate. The conjugate reverses the phase and the inner integral is
-therefore the conjugate of f by inversion. Fubini applies since both
-the signal and its transform are integrable.
+As δ decreases to zero, continuity and boundedness of f give the limit
+f(x) by dominated convergence. On the frequency side the integrable
+modulus of the transform dominates the integrand, so removing the
+cutoff gives the desired inverse integral.
 -/
 
 theorem euclidean_inversion (f : SchwartzMap V ℂ) (x : V) :
@@ -1958,6 +2205,19 @@ theorem euclidean_inversion (f : SchwartzMap V ℂ) (x : V) :
   have he : 𝓕⁻ (𝓕 (f : V → ℂ)) = (f : V → ℂ) :=
     f.continuous.fourierInv_fourier_eq f.integrable (𝓕 f).integrable
   simpa only [Real.fourierInv_eq', smul_eq_mul] using (congrFun he x).symm
+
+/-!
+Theorem. The Euclidean transform of a Schwartz function preserves
+the integral of its squared modulus.
+
+Proof. Write the squared modulus of the transform as the product of
+the transform and its conjugate. Expand the first factor and exchange
+the integrations. Fubini applies because the absolute integrand is
+the product of the integrable magnitudes of f and its transform.
+The frequency integral is the conjugate of the positive-phase inverse
+integral, hence the conjugate of f by inversion. Multiplication by f
+and taking real parts gives the asserted equality.
+-/
 
 theorem euclidean_plancherel (f : SchwartzMap V ℂ) :
     (∫ ξ : V, ‖𝓕 (f : V → ℂ) ξ‖ ^ 2) = ∫ x : V, ‖f x‖ ^ 2 :=
@@ -2005,19 +2265,27 @@ noncomputable def gaussianKernel (δ x : ℝ) : ℝ :=
   (Real.sqrt δ)⁻¹ * Real.exp (-(π / δ) * x ^ 2)
 
 /-!
-Exercise. Show that Kδ is strictly positive and has integral one.
+Exercise. Show that Kδ is strictly positive for every real x when
+δ is positive.
 
-Hint. Rescale by √δ.
+Hint. Check the two factors separately.
 
-Solution. Both the exponential and reciprocal square root are positive.
-The substitution x = √δ y cancels the normalizing denominator. The
-remaining integral of exp(−πy²) is one by evaluating the fixed Gaussian
-transform at zero.
+Solution. A positive δ has a positive square root and hence a positive
+reciprocal square root. The exponential of any real number is positive.
+Their product is strictly positive.
 -/
 
 theorem gaussianKernel_pos {δ : ℝ} (hδ : 0 < δ) (x : ℝ) :
     0 < gaussianKernel δ x :=
   mul_pos (inv_pos.mpr (Real.sqrt_pos.2 hδ)) (Real.exp_pos _)
+
+/-!
+Lemma. The integral of Kδ over the line is one for every δ > 0.
+
+Proof. Substitute x = √δ y. The factor √δ from the differential cancels
+the normalizing denominator. The remaining integral of exp(−πy²) is
+one by the Gaussian integral in Chapter 5.
+-/
 
 theorem gaussianKernel_mass {δ : ℝ} (hδ : 0 < δ) :
     (∫ x : ℝ, gaussianKernel δ x) = 1 := by
@@ -2033,8 +2301,10 @@ Proof. For positive real b substitute y = √b x and apply the fixed
 Gaussian identity to the frequency ξ/√b. Both expressions are analytic
 in b on the right half-plane. Indeed on a compact subset the integrands
 and their parameter derivatives are dominated by a polynomial times a
-Gaussian with fixed positive decay rate. The identity theorem extends
-the formula from the positive real axis throughout the half-plane.
+Gaussian with fixed positive decay rate. The principal square root
+is analytic on this half-plane as well. The two analytic functions
+agree on a set with a limit point inside their connected domain, for
+instance at b = 1. The identity theorem extends equality throughout it.
 -/
 
 theorem gaussian_transform {b : ℂ} (hb : 0 < b.re) :
@@ -2052,13 +2322,621 @@ frequencies, then use Poisson summation.
 Solution. A Gaussian and every derivative decay faster than every power,
 so Poisson summation identifies the two sampled sums. The frequency side
 contributes a common factor 1/√s and the terms exp(−πn²/s). Both series
-converge absolutely by comparison with geometric tails. Thus multiplication
-by 1/√s turns the sum at the reciprocal scale into the sum at s.
+converge absolutely because n² ≥ |n| for integers n, so the positive
+and negative tails are each bounded by geometric series. Thus multiplying
+the sum at the reciprocal scale by 1/√s gives the sum at s.
 -/
 
 theorem theta_transformation {s : ℝ} (hs : 0 < s) :
     (∑' n : ℤ, Real.exp (-π * s * (n : ℝ) ^ 2)) =
       1 / s ^ (1 / 2 : ℝ) * (∑' n : ℤ, Real.exp (-π / s * (n : ℝ) ^ 2)) :=
   Real.tsum_exp_neg_mul_int_sq hs
+
+/-!
+## 16. What changes when the band grows?
+
+A receiver keeps frequencies from −M to M. A second receiver keeps
+everything up to N, with M ≤ N. Is the difference between their outputs
+useful information or a new source of error? We can account for every
+unit of squared error without knowing the coefficients outside the larger
+window.
+
+Scope. We return to the probability measure on the circle of period T > 0.
+Write Sₙ for the symmetric partial sum from Chapter 3. Equalities of
+signals are in L², so a change at a single point cannot be detected here.
+Window zero keeps the constant mode.
+-/
+
+section NestedBands
+
+variable {T : ℝ} [Fact (0 < T)]
+
+/-!
+Lemma. For M ≤ N, every integer in the smaller window lies in the larger.
+
+Proof. From −M ≤ k ≤ M and M ≤ N we obtain −N ≤ −M ≤ k ≤ M ≤ N.
+The two outer inequalities are exactly membership in the new window.
+-/
+
+theorem band_inclusion {M N : ℕ} (h : M ≤ N) : frequencies M ⊆ frequencies N := by
+  intro k hk
+  simp only [frequencies, Finset.mem_Icc] at hk ⊢
+  omega
+
+/-!
+Theorem. The coefficient of Sₙ f at any retained frequency k is the
+original coefficient of f at k.
+
+Proof. Take the inner product with the kth mode in the first slot.
+Distribute it over the finite expansion. Orthogonality kills each term
+except k. The surviving mode has squared norm one, leaving its multiplier.
+-/
+
+theorem retained_coefficient (f : CircleL2 T) {N : ℕ} {k : ℤ}
+    (hk : k ∈ frequencies N) :
+    fourierCoeff (partialSum f N) k = fourierCoeff f k := by
+  rw [← inner_fourier, partialSum, (orthonormal_fourier (T := T)).inner_right_sum _ hk]
+
+/-!
+Exercise. Test the residual f − Sₙ f against a mode inside the window.
+
+Hint. Keep the test mode in the first slot of the inner product.
+
+Solution. Subtract the coefficient of Sₙ f from that of f. They agree by
+the theorem, so this inner product is zero. The test only sees coordinates
+already fitted.
+-/
+
+theorem residual_orthogonal (f : CircleL2 T) {N : ℕ} {k : ℤ}
+    (hk : k ∈ frequencies N) :
+    @inner ℂ _ _ (fourierLp 2 k) (f - partialSum f N) = 0 := by
+  rw [inner_sub_right, inner_fourier, inner_fourier, retained_coefficient f hk, sub_self]
+
+/-!
+Theorem. Keeping a large window first and then a smaller one gives exactly
+the smaller reconstruction of the original signal.
+
+Proof. Expand the outer partial sum. Every index it uses was retained in
+the first pass by band inclusion. Replace each coefficient by its original
+value. The resulting finite sum is Sₘ f.
+-/
+
+theorem nested_projection (f : CircleL2 T) {M N : ℕ} (h : M ≤ N) :
+    partialSum (partialSum f N) M = partialSum f M := by
+  unfold partialSum
+  apply Finset.sum_congr rfl
+  intro k hk
+  exact congrArg (fun z : ℂ => z • (fourierLp (T := T) 2 k))
+    (retained_coefficient f (band_inclusion h hk))
+
+/-!
+Example. A second pass with the same cutoff leaves the output unchanged.
+
+Proof. Choose M = N in the nested projection theorem. The inclusion needed
+there becomes reflexivity. This property is called idempotence.
+-/
+
+theorem repeat_projection (f : CircleL2 T) (N : ℕ) :
+    partialSum (partialSum f N) N = partialSum f N :=
+  nested_projection f le_rfl
+
+/-!
+Workshop. Prove that the decrease in squared error on enlarging the window
+is exactly the squared norm of the change in output.
+
+Hint. Represent the smaller sum in the larger window by inserting zeros.
+Then use the best approximation identity of Chapter 10.
+
+Solution. Assign the original coefficient to each index of the small band
+and zero to each remaining index. The larger sum with these weights is
+Sₘ f, since every additional term is zero. Apply the identity with this
+competitor. It splits f − Sₘ f into the orthogonal vectors f − Sₙ f and
+Sₙ f − Sₘ f. Thus measuring the difference of the two reconstructions
+already tells us how much squared error was removed.
+-/
+
+theorem band_error_identity (f : CircleL2 T) {M N : ℕ} (h : M ≤ N) :
+    ‖f - partialSum f M‖ ^ 2 =
+      ‖f - partialSum f N‖ ^ 2 + ‖partialSum f N - partialSum f M‖ ^ 2 := by
+  let c : ℤ → ℂ := fun k => if k ∈ frequencies M then fourierCoeff f k else 0
+  have hp : (∑ k ∈ frequencies N, c k • fourierLp (T := T) 2 k) = partialSum f M := by
+    calc
+      _ = ∑ k ∈ frequencies M, c k • fourierLp (T := T) 2 k := by
+        symm
+        apply Finset.sum_subset (band_inclusion h)
+        intro k _ hk
+        simp [c, hk]
+      _ = partialSum f M := by
+        unfold partialSum
+        apply Finset.sum_congr rfl
+        intro k hk
+        simp [c, hk]
+  have hid := best_approximation_identity f N c
+  dsimp only at hid
+  rw [hp] at hid
+  exact hid
+
+/-!
+Exercise. Characterize exactly when a larger window gives no improvement
+in squared error.
+
+Hint. Isolate the last square in the workshop.
+
+Solution. Equality holds precisely when that square is zero. A real square
+vanishes only at zero, and zero norm means equality of the L² vectors.
+Conversely identical reconstructions have identical errors.
+-/
+
+theorem band_plateau_iff (f : CircleL2 T) {M N : ℕ} (h : M ≤ N) :
+    ‖f - partialSum f M‖ ^ 2 = ‖f - partialSum f N‖ ^ 2 ↔
+      partialSum f N = partialSum f M := by
+  rw [band_error_identity f h, add_eq_left, sq_eq_zero_iff, norm_eq_zero, sub_eq_zero]
+
+end NestedBands
+
+/-!
+## 17. Averaging the reconstructions
+
+A sharp cutoff changes abruptly when a new mode enters the window. An
+alternative is to store every partial sum from S₀ through Sₙ₋₁ and take
+their arithmetic mean. This gives early modes a greater weight because
+they occur more often. We will also see how to update the mean without
+storing the earlier sums.
+
+Scope. These are Cesàro means of L² vectors. Their convergence below
+comes from norm convergence of the partial sums. It supplies neither a
+pointwise convergence theorem nor a claim about uniform convergence for
+arbitrary continuous inputs. We define the empty mean to be zero.
+-/
+
+section MeanReconstruction
+
+variable {T : ℝ} [Fact (0 < T)]
+
+noncomputable def spectralMean (f : CircleL2 T) (N : ℕ) : CircleL2 T :=
+  (N : ℝ)⁻¹ • ∑ j ∈ Finset.range N, partialSum f j
+
+/-!
+Example. The first nonempty mean keeps the constant mode alone.
+
+Proof. The range below one contains only zero. The scalar is one and
+the single summand is S₀ f, whose frequency window runs from zero to zero.
+-/
+
+theorem spectralMean_one (f : CircleL2 T) : spectralMean f 1 = partialSum f 0 := by
+  simp [spectralMean]
+
+/-!
+Lemma. Multiplying the Nth mean by N recovers the sum of its inputs,
+including for N = 0.
+
+Proof. When N is positive, multiply N by its reciprocal to get one.
+For N = 0 the left side is zero by scalar multiplication and the right
+side is the sum over the empty set.
+-/
+
+theorem mean_total (f : CircleL2 T) (N : ℕ) :
+    (N : ℝ) • spectralMean f N = ∑ j ∈ Finset.range N, partialSum f j := by
+  by_cases h : N = 0
+  · simp [h]
+  · have hn : (N : ℝ) ≠ 0 := by exact_mod_cast h
+    rw [spectralMean, smul_smul, mul_inv_cancel₀ hn, one_smul]
+
+/-!
+Exercise. Express the next mean using just the current mean, its count
+and the incoming partial sum.
+
+Hint. Recover the old total before appending the new vector.
+
+Solution. The total through Sₙ is the total through Sₙ₋₁ plus Sₙ.
+Replace the earlier total by N times the current mean and divide the
+result by N + 1. This also starts the recursion from the empty mean.
+-/
+
+theorem mean_update (f : CircleL2 T) (N : ℕ) :
+    spectralMean f (N + 1) =
+      ((N : ℝ) + 1)⁻¹ • ((N : ℝ) • spectralMean f N + partialSum f N) := by
+  rw [mean_total, spectralMean, Nat.cast_add, Nat.cast_one, Finset.sum_range_succ]
+
+/-!
+Theorem. The means converge to the original signal in L².
+
+Proof. Fix ε > 0. Take J so that every partial sum from J onward is
+within ε/2 of f. In the average of the differences, the triangle
+inequality bounds the contribution from those late terms by ε/2.
+The finitely many earlier norms have a fixed sum C, contributing C/N.
+For N larger than both J and 2C/ε their combined contribution is below
+ε. This is the normed-space Cesàro lemma applied to Chapter 3.
+-/
+
+theorem spectralMean_tendsto (f : CircleL2 T) :
+    Tendsto (spectralMean f) atTop (𝓝 f) :=
+  (partialSum_tendsto f).cesaro_smul
+
+/-!
+Workshop. Given a tolerance ε > 0, find a single threshold beyond which
+both the sharp cutoff and the averaged reconstruction have norm error
+below ε.
+
+Hint. Each convergence statement supplies a whole tail of good indices.
+
+Solution. Obtain one threshold from each limit. Taking their maximum
+gives a tail contained in both good tails. In the metric on L² the
+distance between vectors is the norm of their difference. Symmetry of
+distance lets us put f first in each subtraction.
+-/
+
+theorem common_cutoff (f : CircleL2 T) {ε : ℝ} (hε : 0 < ε) :
+    ∃ J : ℕ, ∀ N ≥ J, ‖f - partialSum f N‖ < ε ∧ ‖f - spectralMean f N‖ < ε := by
+  apply eventually_atTop.1
+  filter_upwards [Metric.tendsto_nhds.mp (partialSum_tendsto f) ε hε,
+    Metric.tendsto_nhds.mp (spectralMean_tendsto f) ε hε] with N hp hm
+  rw [← dist_eq_norm, ← dist_eq_norm, dist_comm f, dist_comm f (spectralMean f N)]
+  exact ⟨hp, hm⟩
+
+end MeanReconstruction
+
+/-!
+## 18. Can a filter be undone?
+
+Suppose a recording has been blurred by convolution with a known kernel.
+Two engineers suggest different ways to repair the recording. First we
+must decide whether the data even determine the original signal. A lost
+frequency would make this impossible.
+
+Scope. Work on a finite abelian group G as in Chapter 12. Convolution
+averages over G. A response means a coefficient of the convolution
+kernel. All divisions below are exact complex arithmetic. Uniqueness
+alone gives no guarantee of stability in the presence of rounding errors.
+-/
+
+section FilterRecovery
+
+open scoped Classical
+
+variable {G : Type*} [AddCommGroup G] [Fintype G]
+
+/-!
+Lemma. Two signals are equal if every character gives the same coefficient
+for both.
+
+Proof. Fix a sample x and write both inversion formulas. The summands
+match character by character, so the two sums and hence the samples agree.
+Function extensionality turns these pointwise equalities into equality.
+-/
+
+theorem coefficients_determine {f g : G → ℂ}
+    (h : ∀ χ, coefficient f χ = coefficient g χ) : f = g := by
+  funext x
+  calc
+    f x = ∑ χ : AddChar G ℂ, coefficient f χ * χ x := (abelian_inversion f x).symm
+    _ = ∑ χ : AddChar G ℂ, coefficient g χ * χ x := by simp_rw [h]
+    _ = g x := abelian_inversion g x
+
+/-!
+Exercise. Does swapping the signal and kernel change their convolution?
+
+Hint. Test the two outputs against a single character.
+
+Solution. The convolution theorem converts the two coefficients to the
+same pair of factors in opposite orders. Multiplication in ℂ commutes.
+The lemma now gives equality of the entire signals.
+-/
+
+theorem convolution_swap (f g : G → ℂ) : convolution f g = convolution g f := by
+  apply coefficients_determine
+  intro χ
+  rw [coefficient_convolution, coefficient_convolution, mul_comm]
+
+/-!
+Theorem. Two successive filters may be combined by convolving their
+kernels first.
+
+Proof. At each character the two procedures multiply the input coefficient
+by the two responses. The only difference is the grouping of the three
+factors. Associativity and the preceding uniqueness lemma finish the proof.
+-/
+
+theorem convolution_cascade (f g h : G → ℂ) :
+    convolution (convolution f g) h = convolution f (convolution g h) := by
+  apply coefficients_determine
+  intro χ
+  simp only [coefficient_convolution, mul_assoc]
+
+/-!
+Example. At a character with nonzero response, recover the original
+coefficient by dividing the observed coefficient by that response.
+
+Proof. The observation is the product of the unknown coefficient and
+the response. Cancellation is legal precisely because this response is
+nonzero. No condition on other characters is needed for this step.
+-/
+
+theorem undo_one_mode (f h : G → ℂ) (χ : AddChar G ℂ) (hh : coefficient h χ ≠ 0) :
+    coefficient (convolution f h) χ / coefficient h χ = coefficient f χ := by
+  rw [coefficient_convolution, mul_div_cancel_right₀ _ hh]
+
+/-!
+Lemma. Filtering a pure character multiplies it by its response.
+
+Proof. Swap the factors so the character is evaluated at x − y.
+Its value there is the value at −y times the value at x. The latter is
+constant in the averaging variable and can be pulled out. The remaining
+average is exactly the coefficient of the kernel.
+-/
+
+theorem character_response (χ : AddChar G ℂ) (h : G → ℂ) (x : G) :
+    convolution (fun y => χ y) h x = coefficient h χ * χ x := by
+  rw [convolution_swap]
+  simp only [convolution, coefficient, sub_eq_neg_add, AddChar.map_add_eq_mul,
+    mul_assoc, Finset.sum_mul]
+
+/-!
+Workshop. Prove that convolution by h is injective exactly when none of
+its responses vanish.
+
+Hint. For necessity compare a character at a missing frequency with
+the zero signal. At which sample can you distinguish these inputs?
+
+Solution. If a response vanishes, the character lemma makes its output
+identically zero, as is the output for the zero input. Yet the character
+takes value one at the identity. This contradicts injectivity. Conversely
+equal outputs yield equal observed coefficients. Divide at each frequency
+and use the uniqueness lemma to recover equality of the inputs.
+-/
+
+theorem filter_injective_iff (h : G → ℂ) :
+    Function.Injective (fun f : G → ℂ => convolution f h) ↔
+      ∀ χ : AddChar G ℂ, coefficient h χ ≠ 0 := by
+  constructor
+  · intro hinj χ hz
+    have same : convolution (fun y => χ y) h = convolution (fun _ => 0) h := by
+      funext x
+      rw [character_response, hz, zero_mul]
+      simp [convolution]
+    have atZero := congrFun (hinj same) 0
+    simp at atZero
+  · intro hh f g he
+    change convolution f h = convolution g h at he
+    apply coefficients_determine
+    intro χ
+    exact (undo_one_mode f h χ (hh χ)).symm.trans
+      ((congrArg (fun u => coefficient u χ / coefficient h χ) he).trans
+        (undo_one_mode g h χ (hh χ)))
+
+end FilterRecovery
+
+/-!
+## 19. What the samples cannot tell us
+
+Imagine observing one period at four equally spaced times. A tone making
+one turn and a tone making five turns differ by one extra full turn
+between successive observations. They therefore produce exactly the same
+record. We now determine all such coincidences.
+
+Scope. N is a positive sample count. A pure complex tone of frequency a
+has unit amplitude, initial phase zero and a whole number of turns per
+period. At the jth sample its value is exp(2πiaj/N). Choosing nonnegative
+frequencies gives a convenient set of representatives. This is a finite
+aliasing problem, with no interpolation assumption between sample times.
+-/
+
+section Sampling
+
+variable {N : ℕ} [NeZero N]
+
+noncomputable def sampledTone (N : ℕ) [NeZero N] (a : ℕ) : ZMod N → ℂ :=
+  fun x => cyclicDual (a : ZMod N) x
+
+/-!
+Lemma. Two sampled tones are equal if and only if their frequencies are
+congruent modulo N.
+
+Proof. Equality at every sample is equality of the two characters.
+The character parametrization from Chapter 12 is injective, so their
+residue parameters agree. Equality in the residue ring means congruence.
+Conversely congruent parameters define the very same character.
+-/
+
+theorem tone_alias_iff (a b : ℕ) :
+    sampledTone N a = sampledTone N b ↔ a ≡ b [MOD N] := by
+  rw [← ZMod.natCast_eq_natCast_iff]
+  constructor
+  · intro h
+    apply (cyclicDual (N := N)).injective
+    apply AddChar.ext
+    intro x
+    exact congrFun h x
+  · intro h
+    unfold sampledTone
+    rw [h]
+
+/-!
+Example. With four samples the tones at one and five turns are identical.
+
+Proof. Division by four leaves remainder one for both numbers. Apply the
+aliasing criterion. These distinct frequencies give a concrete failure
+of uniqueness when the admissible frequency range is unrestricted.
+-/
+
+theorem four_sample_collision : sampledTone 4 1 = sampledTone 4 5 :=
+  (tone_alias_iff (N := 4) 1 5).2 (by decide)
+
+/-!
+Exercise. Show that the ambiguity persists for any positive sample count
+by adding N turns to any input frequency.
+
+Hint. Work in the residue ring before evaluating the character.
+
+Solution. The residue of N is zero. Adding it leaves the parameter
+unchanged, and thus preserves every value in the record.
+-/
+
+theorem tone_alias_shift (a : ℕ) :
+    sampledTone N (a + N) = sampledTone N a := by
+  unfold sampledTone
+  rw [Nat.cast_add, ZMod.natCast_self, add_zero]
+
+/-!
+Theorem. On the frequency range from zero through N − 1 the samples
+uniquely determine a single tone's frequency.
+
+Proof. The criterion makes the two remainders equal. Each number is
+strictly below N, so taking the remainder leaves it unchanged. The strict
+upper bound excludes the collision between zero and N.
+-/
+
+theorem tone_unique_below {a b : ℕ} (ha : a < N) (hb : b < N)
+    (h : sampledTone N a = sampledTone N b) : a = b := by
+  have he : a % N = b % N := (tone_alias_iff a b).1 h
+  simpa only [Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb] using he
+
+/-!
+Workshop. Compute the entire discrete spectrum of a sampled tone, even
+when its physical frequency exceeds the number of samples.
+
+Hint. Express the normalized discrete coefficient as an average against
+a character. Which character is being tested?
+
+Solution. The tone is the character with parameter a reduced modulo N.
+At bin k the transform averages its product with the conjugate of the
+character of parameter k. Character orthogonality gives one if the
+parameters match and zero otherwise. Injectivity of the parametrization
+translates this back into equality of residues. Thus the spectrum displays
+a single bin, however many full turns the sampler missed.
+-/
+
+theorem tone_spectrum (a : ℕ) (k : ZMod N) :
+    cyclicCoeff (sampledTone N a) k = if (a : ZMod N) = k then 1 else 0 := by
+  classical
+  rw [cyclicCoeff_eq_coefficient]
+  simpa only [sampledTone, coefficient, EmbeddingLike.apply_eq_iff_eq] using
+    (additive_orthogonality (cyclicDual (a : ZMod N)) (cyclicDual k))
+
+end Sampling
+
+/-!
+## 20. Recovering a noisy signal
+
+Chapter 18 decided uniqueness. A more practical question remains. If the
+instrument records a slightly perturbed signal, how much can the recovered
+spectrum change? We will build a reconstruction formula and track the size
+of a perturbation using a positive lower bound for all response magnitudes.
+
+Scope. Use the same finite group and normalization as in Chapter 18.
+The input to the reconstruction is an observed signal. The bound is
+deterministic and applies to an additive error with arbitrary phase.
+We measure its energy by the group average of squared moduli.
+-/
+
+section Stability
+
+open scoped Classical
+
+variable {G : Type*} [AddCommGroup G] [Fintype G]
+
+/-!
+Definition. Divide each observed coefficient by its corresponding kernel
+response, then synthesize using all the characters. We use this operator
+for recovery only when every response is nonzero.
+-/
+
+noncomputable def restoreSignal (h y : G → ℂ) (x : G) : ℂ :=
+  ∑ χ : AddChar G ℂ, (coefficient y χ / coefficient h χ) * χ x
+
+/-!
+Theorem. For a kernel with no missing frequency, applying this formula
+to the exact observation recovers the input.
+
+Proof. At a fixed x replace every quotient by the original coefficient
+using the cancellation in Chapter 18. The resulting sum is exactly the
+inversion formula of Chapter 12. It holds at every x.
+-/
+
+theorem restore_exact (f h : G → ℂ) (hh : ∀ χ, coefficient h χ ≠ 0) :
+    restoreSignal h (convolution f h) = f := by
+  funext x
+  unfold restoreSignal
+  simp_rw [fun χ => undo_one_mode f h χ (hh χ)]
+  exact abelian_inversion f x
+
+/-!
+Exercise. Show that the coefficient of a sum of two records is the sum
+of their coefficients.
+
+Hint. Keep the character fixed as you distribute the summand.
+
+Solution. At each sample the same character value multiplies the two
+amplitudes. Distribute this factor, split the finite sum and distribute
+the common factor given by the reciprocal group size.
+-/
+
+theorem coefficient_addition (f g : G → ℂ) (χ : AddChar G ℂ) :
+    coefficient (f + g) χ = coefficient f χ + coefficient g χ := by
+  simp only [coefficient, Pi.add_apply, add_mul, Finset.sum_add_distrib, mul_add]
+
+/-!
+Lemma. Suppose the observation is the exact filtered signal plus an
+error e. After division at a frequency with nonzero response, the
+coefficient error is the error coefficient divided by the response.
+
+Proof. Split the coefficient of the observation into two terms and
+distribute division. The exact quotient recovers the original amplitude.
+Subtracting this amplitude leaves the error quotient alone.
+-/
+
+theorem restored_error (f h e : G → ℂ) (χ : AddChar G ℂ)
+    (hh : coefficient h χ ≠ 0) :
+    coefficient (convolution f h + e) χ / coefficient h χ - coefficient f χ =
+      coefficient e χ / coefficient h χ := by
+  rw [coefficient_addition, add_div, undo_one_mode f h χ hh]
+  abel
+
+/-!
+Example. A response of modulus one preserves the size of the error in
+the divided coefficient.
+
+Proof. The modulus of the quotient is the quotient of moduli. With
+denominator one its value is the modulus of the numerator. The phase
+may still change.
+-/
+
+theorem unit_response_noise (h e : G → ℂ) (χ : AddChar G ℂ)
+    (hh : ‖coefficient h χ‖ = 1) :
+    ‖coefficient e χ / coefficient h χ‖ = ‖coefficient e χ‖ := by
+  rw [norm_div, hh, div_one]
+
+/-!
+Workshop. Suppose every response has modulus at least δ > 0. Bound
+the sum of the squared errors in all divided coefficients by the mean
+sample energy of the noise divided by δ².
+
+Hint. Estimate the modulus before squaring. Keep the denominator δ²
+outside the sum and apply the finite energy identity to the noise.
+
+Solution. Each response is nonzero because its modulus is positive.
+The lemma identifies the difference at every bin. The magnitude of
+this quotient is at most the magnitude of the noise coefficient divided
+by δ. Both sides are nonnegative, so squaring preserves the inequality.
+Sum over the characters and factor out the common divisor δ². Plancherel
+converts the numerator into the mean squared noise in the samples.
+Small positive responses allow a large error even when exact inversion
+is possible.
+-/
+
+theorem spectral_noise_bound (f h e : G → ℂ) {δ : ℝ} (hd : 0 < δ)
+    (hh : ∀ χ, δ ≤ ‖coefficient h χ‖) :
+    (∑ χ : AddChar G ℂ,
+      ‖coefficient (convolution f h + e) χ / coefficient h χ - coefficient f χ‖ ^ 2)
+      ≤ ((Fintype.card G : ℝ)⁻¹ * ∑ x, ‖e x‖ ^ 2) / δ ^ 2 := by
+  rw [← abelian_plancherel e, Finset.sum_div]
+  apply Finset.sum_le_sum
+  intro χ _
+  have hn := norm_pos_iff.mp (hd.trans_le (hh χ))
+  rw [restored_error f h e χ hn, norm_div, ← div_pow]
+  exact pow_le_pow_left₀ (by positivity)
+    (div_le_div_of_nonneg_left (norm_nonneg _) hd (hh χ)) 2
+
+end Stability
 
 end MathBooks.Fourier

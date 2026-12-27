@@ -261,6 +261,6 @@ Local solutions agree near the initial time. The reciprocal example rules out a 
 
 The [build guide](../README.md#rebuilding-differential-equations) explains how to regenerate the printed and offline editions. The full project runs Lean with Verso enabled. The Year 3 audit checks the transitive axiom dependencies of each declaration. It also rejects anonymous results and unfinished proofs.
 
-Source SHA-256   `6f361b7782970dcf719648b6451cd05dbb0ca3abc6b0bc9e092ca498c1320b5b`
+Source SHA-256   `9498ca44a6e25184732943935e087b9c84c5650a564ae3cefa0db6cf3c7d6d9c`
 
-PDF SHA-256   `49dbb387f4d78a927fdab40f3db312b0a4060d9ed6677b484b0baf1109b802d0`
+PDF SHA-256   `e503f7e45cbb2b9e73fe9c4ae9edb0a93da71a7311cd2c40f996b3152c708997`

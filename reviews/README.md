@@ -1,8 +1,20 @@
 # First-year mathematics reviews
 
-The [213-page Discrete Mathematics audit](discrete/Second-edition.md) covers the second edition at `fd23d63`. The [printable review](discrete/Second-edition.pdf) links each recommendation to its source page.
+## Discrete Mathematics · December 2026
 
-The page references in the following two earlier reports identify the [edition reviewed](https://github.com/AItoBit/math-books/tree/3423ef3c82db3797e6fd0526381cb4e44d1a6f6c). Each row describes an addition, a cut or relocation, and a revision or check. The reports preserve the original pagination. Use the section headings to find the corresponding passages after reflow.
+[Read the page-by-page report](Discrete-213.md) · [Open the annotated PDF](Discrete-213.pdf)
+
+[Additional teaching notes](Discrete-213-teaching-notes.md) give a classroom intervention for every page, with replacement hints, counterexamples and five suggested extensions.
+
+Each of the 213 pages has a proposed addition, cut and revision. The annotated copy keeps the original page numbers and pairs the printed text with the recommendations. Use the coloured buttons to inspect the six priority pages.
+
+[Second edition of Discrete Mathematics](discrete/edition-2-audit.md) covers 213 pages at fd23d63. It includes a list of 40 incorrect question or solution destinations, worked revisions and a [page register](discrete/edition-2-pages.json).
+
+[Second-edition checklist](discrete/Second-edition.md) · [Print the 73-page checklist](discrete/Second-edition.pdf). All 213 pages have separate recommendations for additions, cuts and revisions, including 44 pages to review first.
+
+## Earlier editions
+
+The page references in these two reports identify the [edition reviewed](https://github.com/AItoBit/math-books/tree/3423ef3c82db3797e6fd0526381cb4e44d1a6f6c). Each row describes an addition, a cut or relocation, and a revision or check. The reports preserve the original pagination. Use the section headings to find the corresponding passages after reflow.
 
 | Review | Pages reviewed | Revised text | Formal evidence |
 | --- | ---: | --- | --- |

@@ -2178,7 +2178,7 @@ theorem reciprocal_branch :
   have h := (hasDerivAt_const t (1 : ℝ)).fun_div ((hasDerivAt_id' t).const_sub 1) hn
   change HasDerivAt (fun s : ℝ ↦ 1 / (1 - s)) _ t at h
   convert h using 1
-  simp [div_pow]
+  simp
 
 /-!
 Exercise. A failed trial formula might leave room for a different global

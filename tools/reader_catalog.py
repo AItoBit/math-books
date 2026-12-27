@@ -83,15 +83,15 @@ _COVERS = {
     ),
     "FiniteProbability": (
         "Finite Probability",
-        "Assign weights to finitely many observations and ask how new evidence changes "
-        "the resulting law. Conditional means and variance bounds lead to repeated "
-        "measurements, waiting times and the evolution of a two-state chain.",
+        "Eight of ten defective parts trigger an alarm. How often does an alarm mean a defect? "
+        "Work through conditional probability, squared error, binomial trials, the weak law "
+        "and the long-run behavior of a two-state chain. Each lesson download includes the earlier proofs.",
     ),
     "ComplexPlane": (
         "The Complex Plane",
-        "Multiplication by a complex number combines a rotation and a change of scale. "
-        "Starting from this geometry, compare directional derivatives, integrate along "
-        "polygonal paths and map the upper half-plane onto the disc.",
+        "Why does a trip around a circle detect a pole? Begin with rotations and "
+        "rational pairs. Work through logarithms, the Cayley map and geometric series "
+        "to recover a holomorphic function from its boundary values.",
     ),
     "NumericalLinearAlgebra": (
         "Numerical Linear Algebra",
@@ -137,9 +137,9 @@ _COVERS = {
     ),
     "Fourier": (
         "Fourier Analysis",
-        "A plucked string produces many frequencies at once. Follow the amplitudes "
-        "and phases of its overtones into mean square reconstruction, then compare "
-        "Fourier analysis on a circle, a line and a finite group.",
+        "Which overtones disappear when a string is plucked a third of the way along? "
+        "Compare sharp cutoffs with Cesàro means, identify tones that give identical "
+        "samples and prove when a noisy filtered signal can be recovered reliably.",
     ),
     "Numerical": (
         "Numerical Analysis",

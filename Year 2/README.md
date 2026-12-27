@@ -1,6 +1,6 @@
 # Year 2
 
-The six courses contain **96 lessons, 339 named proofs and 171 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises.
+The six courses contain **106 lessons, 429 named proofs and 220 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises.
 
 [All books](../README.md) · [How to verify](https://aitobit.github.io/math-books/MathBooks/Verification/) · [Proof index](../Verification.md)
 
@@ -12,6 +12,6 @@ The six courses contain **96 lessons, 339 named proofs and 171 pages**. Each les
 
 ### [Semester 2](Semester%202)
 
-- **Complex Analysis** ([Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/)) ([PDF](Semester%202/ComplexPlane.pdf)) ([Lean source](../MathBooks/ComplexPlane.lean))
+- **The Complex Plane** ([Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/)) ([PDF](Semester%202/ComplexPlane.pdf)) ([Lean source](../MathBooks/ComplexPlane.lean))
 - **Numerical Linear Algebra** ([Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/)) ([PDF](Semester%202/NumericalLinearAlgebra.pdf)) ([Lean source](../MathBooks/NumericalLinearAlgebra.lean))
 - **Linear Optimization** ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/)) ([PDF](Semester%202/LinearOptimization.pdf)) ([Lean source](../MathBooks/LinearOptimization.lean))

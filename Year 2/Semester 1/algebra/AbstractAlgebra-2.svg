@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Changing the order of the swaps changes the destination of position 1.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="56" y="76" font-family="sans-serif" font-size="20" fill="#006D68" font-weight="600" text-anchor="middle">1</text>
+<text x="236" y="76" font-family="sans-serif" font-size="20" fill="#006D68" font-weight="600" text-anchor="middle">1</text>
+<text x="416" y="76" font-family="sans-serif" font-size="20" fill="#006D68" font-weight="600" text-anchor="middle">2</text>
+<path d="M78.00 70.00L214.00 70.00" stroke="#006D68" stroke-width="2"/>
+<path d="M206.00 66.00L214.00 70.00" stroke="#006D68" stroke-width="2"/>
+<path d="M206.00 74.00L214.00 70.00" stroke="#006D68" stroke-width="2"/>
+<text x="146" y="57" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">swap 2 and 3</text>
+<path d="M258.00 70.00L394.00 70.00" stroke="#006D68" stroke-width="2"/>
+<path d="M386.00 66.00L394.00 70.00" stroke="#006D68" stroke-width="2"/>
+<path d="M386.00 74.00L394.00 70.00" stroke="#006D68" stroke-width="2"/>
+<text x="326" y="57" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">swap 1 and 2</text>
+<text x="56" y="168" font-family="sans-serif" font-size="20" fill="#B6432C" font-weight="600" text-anchor="middle">1</text>
+<text x="236" y="168" font-family="sans-serif" font-size="20" fill="#B6432C" font-weight="600" text-anchor="middle">2</text>
+<text x="416" y="168" font-family="sans-serif" font-size="20" fill="#B6432C" font-weight="600" text-anchor="middle">3</text>
+<path d="M78.00 162.00L214.00 162.00" stroke="#B6432C" stroke-width="2"/>
+<path d="M206.00 158.00L214.00 162.00" stroke="#B6432C" stroke-width="2"/>
+<path d="M206.00 166.00L214.00 162.00" stroke="#B6432C" stroke-width="2"/>
+<text x="146" y="149" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">swap 1 and 2</text>
+<path d="M258.00 162.00L394.00 162.00" stroke="#B6432C" stroke-width="2"/>
+<path d="M386.00 158.00L394.00 162.00" stroke="#B6432C" stroke-width="2"/>
+<path d="M386.00 166.00L394.00 162.00" stroke="#B6432C" stroke-width="2"/>
+<text x="326" y="149" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">swap 2 and 3</text>
+</svg>

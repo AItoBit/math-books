@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Transport from position 1 to position 2, fix it, then return to position 1.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="56" y="80" font-family="sans-serif" font-size="17" fill="#B6432C" font-weight="600" text-anchor="middle">1</text>
+<text x="56" y="125" font-family="sans-serif" font-size="17" fill="#162F43" font-weight="600" text-anchor="middle">2</text>
+<text x="56" y="170" font-family="sans-serif" font-size="17" fill="#162F43" font-weight="600" text-anchor="middle">3</text>
+<text x="176" y="80" font-family="sans-serif" font-size="17" fill="#B6432C" font-weight="600" text-anchor="middle">2</text>
+<text x="176" y="125" font-family="sans-serif" font-size="17" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<text x="176" y="170" font-family="sans-serif" font-size="17" fill="#162F43" font-weight="600" text-anchor="middle">3</text>
+<text x="116" y="41" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">left</text>
+<path d="M84.00 74.00L148.00 74.00" stroke="#B6432C" stroke-width="2"/>
+<path d="M140.00 70.00L148.00 74.00" stroke="#B6432C" stroke-width="2"/>
+<path d="M140.00 78.00L148.00 74.00" stroke="#B6432C" stroke-width="2"/>
+<path d="M84.00 119.00L148.00 119.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M140.00 115.00L148.00 119.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M140.00 123.00L148.00 119.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M84.00 164.00L148.00 164.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M140.00 160.00L148.00 164.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M140.00 168.00L148.00 164.00" stroke="#C4D7DC" stroke-width="2"/>
+<text x="296" y="80" font-family="sans-serif" font-size="17" fill="#B6432C" font-weight="600" text-anchor="middle">2</text>
+<text x="296" y="125" font-family="sans-serif" font-size="17" fill="#162F43" font-weight="600" text-anchor="middle">3</text>
+<text x="296" y="170" font-family="sans-serif" font-size="17" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<text x="236" y="41" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">outer</text>
+<path d="M204.00 74.00L268.00 74.00" stroke="#B6432C" stroke-width="2"/>
+<path d="M260.00 70.00L268.00 74.00" stroke="#B6432C" stroke-width="2"/>
+<path d="M260.00 78.00L268.00 74.00" stroke="#B6432C" stroke-width="2"/>
+<path d="M204.00 119.00L268.00 119.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M260.00 115.00L268.00 119.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M260.00 123.00L268.00 119.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M204.00 164.00L268.00 164.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M260.00 160.00L268.00 164.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M260.00 168.00L268.00 164.00" stroke="#C4D7DC" stroke-width="2"/>
+<text x="416" y="80" font-family="sans-serif" font-size="17" fill="#B6432C" font-weight="600" text-anchor="middle">1</text>
+<text x="416" y="125" font-family="sans-serif" font-size="17" fill="#162F43" font-weight="600" text-anchor="middle">3</text>
+<text x="416" y="170" font-family="sans-serif" font-size="17" fill="#162F43" font-weight="600" text-anchor="middle">2</text>
+<text x="356" y="41" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">left</text>
+<path d="M324.00 74.00L388.00 74.00" stroke="#B6432C" stroke-width="2"/>
+<path d="M380.00 70.00L388.00 74.00" stroke="#B6432C" stroke-width="2"/>
+<path d="M380.00 78.00L388.00 74.00" stroke="#B6432C" stroke-width="2"/>
+<path d="M324.00 119.00L388.00 119.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M380.00 115.00L388.00 119.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M380.00 123.00L388.00 119.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M324.00 164.00L388.00 164.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M380.00 160.00L388.00 164.00" stroke="#C4D7DC" stroke-width="2"/>
+<path d="M380.00 168.00L388.00 164.00" stroke="#C4D7DC" stroke-width="2"/>
+</svg>

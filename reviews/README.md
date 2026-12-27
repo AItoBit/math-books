@@ -6,10 +6,19 @@ The reviews use the original pagination at commit [fd23d63](https://github.com/A
 
 | Page review | Original pages | Revised text | Formal source |
 | --- | ---: | --- | --- |
-| [Discrete Mathematics](Discrete-213.md) | 213 | [Third edition](../Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf) | [Lean and Verso](../MathBooks/Discrete.lean) |
+| [Discrete Mathematics](discrete/third-edition-plan.md) | 213 | [Third edition](../Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf) | [Lean and Verso](../MathBooks/Discrete.lean) |
 | [Smooth Manifolds](Smooth-Manifolds.md) | 41 | [Revised edition](../Year%204/Semester%202/SmoothManifolds.pdf) | [Lean and Verso](../MathBooks/SmoothManifolds.lean) |
 
-## Earlier first-year mathematics reviews
+
+## Discrete Mathematics · December 2026
+
+[Read the page-by-page report](Discrete-213.md) · [Open the annotated PDF](Discrete-213.pdf)
+
+Each of the 213 pages has a proposed addition, cut and revision. The annotated copy keeps the original page numbers and pairs the printed text with the recommendations. Use the coloured buttons to inspect the six priority pages.
+
+[Second edition of Discrete Mathematics](discrete/edition-2-audit.md) covers 213 pages at fd23d63. It includes a list of 40 incorrect question or solution destinations, worked revisions and a [page register](discrete/edition-2-pages.json).
+
+## Earlier editions
 
 The page references in these two reports identify the [edition reviewed](https://github.com/AItoBit/math-books/tree/3423ef3c82db3797e6fd0526381cb4e44d1a6f6c). Each row describes an addition, a cut or relocation, and a revision or check. The reports preserve the original pagination. Use the section headings to find the corresponding passages after reflow.
 

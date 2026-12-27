@@ -20,6 +20,8 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 [Physics in Lean 4](https://aitobit.github.io/math-books/read/physics/) has 48 chapters, 96 exercises and eight workshops. Its [proof index](https://aitobit.github.io/math-books/verification/Physics/) links all 248 statements to the source, print listings and axiom reports. The [second-semester Linear Algebra course](https://aitobit.github.io/math-books/read/operators/) also includes all 369 numbered results online. Other Year 1 companions cover selected arguments from their PDFs.
 
+The [December review of Discrete Mathematics](reviews/Discrete-213.md) includes an [annotated copy of all 213 pages](reviews/Discrete-213.pdf).
+
 The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](reviews/Discrete-Mathematics.md) use the original page numbers and link to the exact editions reviewed.
 
 [Geometry](https://aitobit.github.io/math-books/read/geometry/) includes 47 sections, eight illustrated workshops, 51 solved exercises and [177 named proofs](https://aitobit.github.io/math-books/verification/Geometry/). See the [117 Geometry pages](reviews/Geometry.md) and [212 Discrete Mathematics pages](reviews/Discrete.md) for editorial recommendations on the original editions.
@@ -44,13 +46,15 @@ The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](rev
 
 ## [Year 2](Year%202)
 
-The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
+The six courses contain **96 lessons, 339 named proofs and 171 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
+
+[Finite Probability · course guide](Year%202/Semester%201/README.md#finite-probability) includes 62 pages, 22 lessons and 114 named proofs. Browse the [proof index](https://aitobit.github.io/math-books/verification/FiniteProbability/) or [download the standalone Lean project](https://aitobit.github.io/math-books/verification/FiniteProbability/FiniteProbability.zip).
 
 ### [Semester 1](Year%202/Semester%201)
 
 - **[Analysis on Manifolds](https://aitobit.github.io/math-books/MathBooks/Manifolds/)** ([PDF](Year%202/Semester%201/Manifolds.pdf)) ([Lean source](MathBooks/Manifolds.lean)) ([Read](https://aitobit.github.io/math-books/read/manifolds/)) ([EPUB](https://aitobit.github.io/math-books/read/manifolds/Manifolds.epub))
 - **[Abstract Algebra](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/)** ([PDF](Year%202/Semester%201/AbstractAlgebra.pdf)) ([Lean source](MathBooks/AbstractAlgebra.lean)) ([Read](https://aitobit.github.io/math-books/read/abstract-algebra/)) ([EPUB](https://aitobit.github.io/math-books/read/abstract-algebra/AbstractAlgebra.epub))
-- **[Probability](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/)** ([PDF](Year%202/Semester%201/FiniteProbability.pdf)) ([Lean source](MathBooks/FiniteProbability.lean)) ([Read](https://aitobit.github.io/math-books/read/finite-probability/)) ([EPUB](https://aitobit.github.io/math-books/read/finite-probability/FiniteProbability.epub))
+- **[Finite Probability](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/)** ([PDF](Year%202/Semester%201/FiniteProbability.pdf)) ([Lean source](MathBooks/FiniteProbability.lean)) ([Read](https://aitobit.github.io/math-books/read/finite-probability/)) ([EPUB](https://aitobit.github.io/math-books/read/finite-probability/FiniteProbability.epub))
 
 ### [Semester 2](Year%202/Semester%202)
 
@@ -60,7 +64,7 @@ The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each les
 
 ## [Year 3](Year%203)
 
-These nine English volumes cover **122 chapters and 927 named Lean proofs**. Each of the 170 exercises and 108 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
+These nine English volumes cover **127 chapters and 1038 named Lean proofs**. Each of the 193 exercises and 121 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
 
 ### [Semester 1](Year%203/Semester%201)
 
@@ -70,6 +74,8 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 - **[Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/)** ([PDF](Year%203/Semester%201/Equations.pdf)) ([Lean source](MathBooks/Equations.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0)) ([Read](https://aitobit.github.io/math-books/read/equations/)) ([EPUB](https://aitobit.github.io/math-books/read/equations/Equations.epub))
 
 ### [Semester 2](Year%203/Semester%202)
+
+In [Numerical Analysis](https://aitobit.github.io/math-books/read/numerical/), follow a sign change through six cuts to a guaranteed error bound. In [Operations Research](https://aitobit.github.io/math-books/read/operations/), use prices to rule out a better production plan. Both volumes link the question, solution and declaration pages and give a scope note on every lesson page.
 
 - **[Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/)** ([PDF](Year%203/Semester%202/Curves.pdf)) ([Lean source](MathBooks/Curves.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0)) ([Read](https://aitobit.github.io/math-books/read/curves/)) ([EPUB](https://aitobit.github.io/math-books/read/curves/Curves.epub))
 - **[Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/)** ([PDF](Year%203/Semester%202/Fourier.pdf)) ([Lean source](MathBooks/Fourier.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0)) ([Read](https://aitobit.github.io/math-books/read/fourier/)) ([EPUB](https://aitobit.github.io/math-books/read/fourier/Fourier.epub))
@@ -100,7 +106,7 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 614 chapters, lessons and parts across 3,643 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 626 chapters, lessons and parts across 3,757 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 339 named proofs and 53 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 

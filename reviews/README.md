@@ -1,5 +1,9 @@
 # First-year mathematics reviews
 
+[Read the 213-page Discrete Mathematics audit](Discrete-213-fd23d63.md) for the edition at `fd23d63`. It includes three editing actions per page and two worked revisions.
+
+## Previous editions
+
 The page references in these two reports identify the [edition reviewed](https://github.com/AItoBit/math-books/tree/3423ef3c82db3797e6fd0526381cb4e44d1a6f6c). Each row describes an addition, a cut or relocation, and a revision or check. The reports preserve the original pagination. Use the section headings to find the corresponding passages after reflow.
 
 | Review | Pages reviewed | Revised text | Formal evidence |

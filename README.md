@@ -207,14 +207,16 @@ python tools/build.py
 
 [The declaration report](Year%201/Semester%202/physics/verification.json) records the source lines, printed listings and axiom dependencies. Running the check without `--update` compares the working edition against that report.
 
-### Rebuild the Year 2 PDFs
+### Rebuild Linear Optimization on its own
 
-Install ReportLab 4.4.9 and put the regular and semibold TTFs of Source Sans 3 and Source Serif 4, plus JuliaMono Regular, in a font directory. The filenames are listed in [the typesetter](tools/print_year2.py). Then run
+Use the [Verso manuscript](MathBooks/LinearOptimization.lean) for the English lessons and the checked proofs. The print tool needs the Year 2 fonts listed above. Generate the PDF and page map first, then refresh both linked indexes.
 
 ~~~sh
-python tools/print_year2.py --fonts /path/to/fonts
-python tools/year2.py --update
-python tools/build.py
+python3 tools/print_year2.py --fonts /path/to/fonts LinearOptimization
+python3 tools/catalog.py
+python3 tools/year2.py --update
+python3 tools/optimization_site.py
+python3 tools/build.py
 ~~~
 
-Review the page links and the proof index after a change. The ordinary web build uses the committed PDFs and does not require fonts or ReportLab.
+For a quick check with the pinned Lean release, run `lean -Ddoc.verso=true MathBooks/LinearOptimization.lean`. The online lesson downloads include all earlier lessons so that every file has the definitions and proofs it uses.

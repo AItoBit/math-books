@@ -1,6 +1,6 @@
 # Year 2 proof index
 
-Lean checks **274 named statements** in these six courses. Select a declaration to read its exact hypotheses and proof. Each lesson states the domain of the result. A finite calculation or a result over rational numbers has only the scope specified there.
+Lean checks **309 named statements** in these six courses. Select a declaration to read its exact hypotheses and proof. Each lesson states the domain of the result. A finite calculation or a result over rational numbers has only the scope specified there.
 
 Run `python tools/year2.py` from the project root. This builds the modules, checks the statement and solution labels, queries `#print axioms` and compares this index with the sources. The table records the transitive foundational dependencies reported by Lean. The check does not assess the English prose or any other collection of exercises.
 
@@ -278,46 +278,81 @@ Toolchain · `leanprover/lean4:v4.36.0`
 
 ## Linear Optimization
 
-39 proofs · SHA-256 of UTF-8 source with LF endings `c683e50e7454dbf336b863e008a5bc5489c21b1948ee11ff7d7b790dfc7f2bc0`
+74 proofs · SHA-256 of UTF-8 source with LF endings `f005dc18e6cc0d4f3e62e778d9a25c2c2bf8b16bf6a6f10959dc35723e1dc159`
 
 | Lesson | Kind | Declaration | Axioms |
 | ---: | --- | --- | --- |
-| 1 | Example | [`plantCandidate`](MathBooks/LinearOptimization.lean#L48) | Classical.choice, Quot.sound, propext |
-| 1 | Theorem | [`plantBound`](MathBooks/LinearOptimization.lean#L60) | Classical.choice, Quot.sound, propext |
-| 1 | Exercise | [`plantUnique`](MathBooks/LinearOptimization.lean#L75) | Classical.choice, Quot.sound, propext |
-| 2 | Lemma | [`radiusBound`](MathBooks/LinearOptimization.lean#L104) | Classical.choice, Quot.sound, propext |
-| 2 | Theorem | [`midpointOptimal`](MathBooks/LinearOptimization.lean#L116) | Classical.choice, Quot.sound, propext |
-| 2 | Workshop | [`midpointUnique`](MathBooks/LinearOptimization.lean#L136) | Classical.choice, Quot.sound, propext |
-| 3 | Lemma | [`crossBounds`](MathBooks/LinearOptimization.lean#L162) | Classical.choice, Quot.sound, propext |
-| 3 | Theorem | [`eliminate`](MathBooks/LinearOptimization.lean#L174) | Classical.choice, Quot.sound, propext |
-| 3 | Exercise | [`projectedInterval`](MathBooks/LinearOptimization.lean#L196) | Classical.choice, Quot.sound, propext |
-| 4 | Lemma | [`mixedLoad`](MathBooks/LinearOptimization.lean#L235) | Classical.choice, Quot.sound, propext |
-| 4 | Theorem | [`feasibleSegment`](MathBooks/LinearOptimization.lean#L249) | Classical.choice, Quot.sound, propext |
-| 4 | Workshop | [`extrapolationFails`](MathBooks/LinearOptimization.lean#L269) | Classical.choice, Quot.sound, propext |
-| 5 | Lemma | [`tightAverage`](MathBooks/LinearOptimization.lean#L295) | Classical.choice, Quot.sound, propext |
-| 5 | Theorem | [`faceEndpoints`](MathBooks/LinearOptimization.lean#L308) | Classical.choice, Quot.sound, propext |
-| 5 | Exercise | [`plantVertex`](MathBooks/LinearOptimization.lean#L327) | Classical.choice, Quot.sound, propext |
-| 6 | Lemma | [`feasibleRay`](MathBooks/LinearOptimization.lean#L358) | Classical.choice, Quot.sound, propext |
-| 6 | Theorem | [`unboundedProfit`](MathBooks/LinearOptimization.lean#L377) | Classical.choice, Quot.sound, propext |
-| 6 | Workshop | [`missingCap`](MathBooks/LinearOptimization.lean#L407) | Classical.choice, Quot.sound, propext |
-| 7 | Lemma | [`columnTotals`](MathBooks/LinearOptimization.lean#L450) | Classical.choice, Quot.sound, propext |
-| 7 | Theorem | [`weightedBound`](MathBooks/LinearOptimization.lean#L470) | Classical.choice, Quot.sound, propext |
-| 7 | Exercise | [`weakDuality`](MathBooks/LinearOptimization.lean#L493) | Classical.choice, Quot.sound, propext |
-| 8 | Theorem | [`farkasExclusion`](MathBooks/LinearOptimization.lean#L523) | Classical.choice, Quot.sound, propext |
-| 8 | Lemma | [`feasibleExclusion`](MathBooks/LinearOptimization.lean#L539) | Classical.choice, Quot.sound, propext |
-| 8 | Workshop | [`impossibleContract`](MathBooks/LinearOptimization.lean#L557) | Classical.choice, Quot.sound, propext |
-| 9 | Lemma | [`rowEquality`](MathBooks/LinearOptimization.lean#L589) | Classical.choice, Quot.sound, propext |
-| 9 | Theorem | [`complementary`](MathBooks/LinearOptimization.lean#L605) | Classical.choice, Quot.sound, propext |
-| 9 | Exercise | [`certifyOptimal`](MathBooks/LinearOptimization.lean#L631) | Classical.choice, Quot.sound, propext |
-| 10 | Lemma | [`firstPivot`](MathBooks/LinearOptimization.lean#L665) | Classical.choice, Quot.sound, propext |
-| 10 | Theorem | [`secondPivot`](MathBooks/LinearOptimization.lean#L679) | Classical.choice, Quot.sound, propext |
-| 10 | Workshop | [`finalDictionary`](MathBooks/LinearOptimization.lean#L695) | Classical.choice, Quot.sound, propext |
-| 11 | Example | [`scarce`](MathBooks/LinearOptimization.lean#L730) | Classical.choice, Quot.sound, propext |
-| 11 | Theorem | [`intermediate`](MathBooks/LinearOptimization.lean#L748) | Classical.choice, Quot.sound, propext |
-| 11 | Exercise | [`saturated`](MathBooks/LinearOptimization.lean#L767) | Classical.choice, Quot.sound, propext |
-| 12 | Lemma | [`protectLong`](MathBooks/LinearOptimization.lean#L799) | Classical.choice, Quot.sound, propext |
-| 12 | Theorem | [`endpointTest`](MathBooks/LinearOptimization.lean#L815) | Classical.choice, Quot.sound, propext |
-| 12 | Workshop | [`nominalFails`](MathBooks/LinearOptimization.lean#L837) | Classical.choice, Quot.sound, propext |
-| 13 | Lemma | [`biasProduct`](MathBooks/LinearOptimization.lean#L867) | Classical.choice, Quot.sound, propext |
-| 13 | Theorem | [`fairSaddle`](MathBooks/LinearOptimization.lean#L880) | Classical.choice, Quot.sound, propext |
-| 13 | Exercise | [`uniqueGuarantee`](MathBooks/LinearOptimization.lean#L894) | Classical.choice, Quot.sound, propext |
+| 1 | Example | [`plantCandidate`](MathBooks/LinearOptimization.lean#L53) | Classical.choice, Quot.sound, propext |
+| 1 | Theorem | [`plantBound`](MathBooks/LinearOptimization.lean#L65) | Classical.choice, Quot.sound, propext |
+| 1 | Exercise | [`plantUnique`](MathBooks/LinearOptimization.lean#L80) | Classical.choice, Quot.sound, propext |
+| 2 | Lemma | [`radiusBound`](MathBooks/LinearOptimization.lean#L114) | Classical.choice, Quot.sound, propext |
+| 2 | Theorem | [`midpointOptimal`](MathBooks/LinearOptimization.lean#L126) | Classical.choice, Quot.sound, propext |
+| 2 | Workshop | [`midpointUnique`](MathBooks/LinearOptimization.lean#L146) | Classical.choice, Quot.sound, propext |
+| 3 | Lemma | [`crossBounds`](MathBooks/LinearOptimization.lean#L172) | Classical.choice, Quot.sound, propext |
+| 3 | Theorem | [`eliminate`](MathBooks/LinearOptimization.lean#L184) | Classical.choice, Quot.sound, propext |
+| 3 | Exercise | [`projectedInterval`](MathBooks/LinearOptimization.lean#L206) | Classical.choice, Quot.sound, propext |
+| 4 | Lemma | [`mixedLoad`](MathBooks/LinearOptimization.lean#L250) | Classical.choice, Quot.sound, propext |
+| 4 | Theorem | [`feasibleSegment`](MathBooks/LinearOptimization.lean#L264) | Classical.choice, Quot.sound, propext |
+| 4 | Workshop | [`extrapolationFails`](MathBooks/LinearOptimization.lean#L284) | Classical.choice, Quot.sound, propext |
+| 5 | Lemma | [`tightAverage`](MathBooks/LinearOptimization.lean#L310) | Classical.choice, Quot.sound, propext |
+| 5 | Theorem | [`faceEndpoints`](MathBooks/LinearOptimization.lean#L323) | Classical.choice, Quot.sound, propext |
+| 5 | Exercise | [`plantVertex`](MathBooks/LinearOptimization.lean#L342) | Classical.choice, Quot.sound, propext |
+| 6 | Lemma | [`feasibleRay`](MathBooks/LinearOptimization.lean#L373) | Classical.choice, Quot.sound, propext |
+| 6 | Theorem | [`unboundedProfit`](MathBooks/LinearOptimization.lean#L392) | Classical.choice, Quot.sound, propext |
+| 6 | Workshop | [`missingCap`](MathBooks/LinearOptimization.lean#L422) | Classical.choice, Quot.sound, propext |
+| 7 | Lemma | [`columnTotals`](MathBooks/LinearOptimization.lean#L470) | Classical.choice, Quot.sound, propext |
+| 7 | Theorem | [`weightedBound`](MathBooks/LinearOptimization.lean#L490) | Classical.choice, Quot.sound, propext |
+| 7 | Exercise | [`weakDuality`](MathBooks/LinearOptimization.lean#L513) | Classical.choice, Quot.sound, propext |
+| 8 | Theorem | [`farkasExclusion`](MathBooks/LinearOptimization.lean#L543) | Classical.choice, Quot.sound, propext |
+| 8 | Lemma | [`feasibleExclusion`](MathBooks/LinearOptimization.lean#L559) | Classical.choice, Quot.sound, propext |
+| 8 | Workshop | [`impossibleContract`](MathBooks/LinearOptimization.lean#L577) | Classical.choice, Quot.sound, propext |
+| 9 | Lemma | [`rowEquality`](MathBooks/LinearOptimization.lean#L609) | Classical.choice, Quot.sound, propext |
+| 9 | Theorem | [`complementary`](MathBooks/LinearOptimization.lean#L625) | Classical.choice, Quot.sound, propext |
+| 9 | Exercise | [`certifyOptimal`](MathBooks/LinearOptimization.lean#L651) | Classical.choice, Quot.sound, propext |
+| 10 | Lemma | [`firstPivot`](MathBooks/LinearOptimization.lean#L690) | Classical.choice, Quot.sound, propext |
+| 10 | Theorem | [`secondPivot`](MathBooks/LinearOptimization.lean#L704) | Classical.choice, Quot.sound, propext |
+| 10 | Workshop | [`finalDictionary`](MathBooks/LinearOptimization.lean#L720) | Classical.choice, Quot.sound, propext |
+| 11 | Example | [`scarce`](MathBooks/LinearOptimization.lean#L755) | Classical.choice, Quot.sound, propext |
+| 11 | Theorem | [`intermediate`](MathBooks/LinearOptimization.lean#L773) | Classical.choice, Quot.sound, propext |
+| 11 | Exercise | [`saturated`](MathBooks/LinearOptimization.lean#L793) | Classical.choice, Quot.sound, propext |
+| 12 | Lemma | [`protectLong`](MathBooks/LinearOptimization.lean#L825) | Classical.choice, Quot.sound, propext |
+| 12 | Theorem | [`endpointTest`](MathBooks/LinearOptimization.lean#L841) | Classical.choice, Quot.sound, propext |
+| 12 | Workshop | [`nominalFails`](MathBooks/LinearOptimization.lean#L863) | Classical.choice, Quot.sound, propext |
+| 13 | Lemma | [`biasProduct`](MathBooks/LinearOptimization.lean#L893) | Classical.choice, Quot.sound, propext |
+| 13 | Theorem | [`fairSaddle`](MathBooks/LinearOptimization.lean#L906) | Classical.choice, Quot.sound, propext |
+| 13 | Exercise | [`uniqueGuarantee`](MathBooks/LinearOptimization.lean#L920) | Classical.choice, Quot.sound, propext |
+| 14 | Lemma | [`largest`](MathBooks/LinearOptimization.lean#L959) | Classical.choice, Quot.sound, propext |
+| 14 | Exercise | [`smallest`](MathBooks/LinearOptimization.lean#L989) | Classical.choice, Quot.sound, propext |
+| 15 | Theorem | [`projectWindow`](MathBooks/LinearOptimization.lean#L1025) | Classical.choice, Quot.sound, propext |
+| 15 | Corollary | [`conflict`](MathBooks/LinearOptimization.lean#L1054) | Classical.choice, Quot.sound, propext |
+| 15 | Workshop | [`missedShift`](MathBooks/LinearOptimization.lean#L1071) | Classical.choice, Quot.sound, propext |
+| 16 | Theorem | [`windowDuality`](MathBooks/LinearOptimization.lean#L1106) | Classical.choice, Quot.sound, propext |
+| 16 | Exercise | [`noDeadline`](MathBooks/LinearOptimization.lean#L1124) | Classical.choice, Quot.sound, propext |
+| 16 | Example | [`latestShift`](MathBooks/LinearOptimization.lean#L1140) | Classical.choice, Quot.sound, propext |
+| 17 | Lemma | [`sumPair`](MathBooks/LinearOptimization.lean#L1179) | Classical.choice, Quot.sound, propext |
+| 17 | Exercise | [`sumScale`](MathBooks/LinearOptimization.lean#L1196) | Classical.choice, Quot.sound, propext |
+| 17 | Theorem | [`exchange`](MathBooks/LinearOptimization.lean#L1214) | Classical.choice, Quot.sound, propext |
+| 18 | Lemma | [`accounting`](MathBooks/LinearOptimization.lean#L1272) | Classical.choice, Quot.sound, propext |
+| 18 | Exercise | [`dotBound`](MathBooks/LinearOptimization.lean#L1300) | Classical.choice, Quot.sound, propext |
+| 18 | Theorem | [`matrixWeakDuality`](MathBooks/LinearOptimization.lean#L1323) | Classical.choice, Quot.sound, propext |
+| 19 | Lemma | [`dotTight`](MathBooks/LinearOptimization.lean#L1357) | Classical.choice, Quot.sound, propext |
+| 19 | Theorem | [`matrixSlackness`](MathBooks/LinearOptimization.lean#L1383) | Classical.choice, Quot.sound, propext |
+| 19 | Workshop | [`bothOptimal`](MathBooks/LinearOptimization.lean#L1408) | Classical.choice, Quot.sound, propext |
+| 20 | Lemma | [`matchTest`](MathBooks/LinearOptimization.lean#L1467) | Classical.choice, Quot.sound, propext |
+| 20 | Theorem | [`factoryDuality`](MathBooks/LinearOptimization.lean#L1488) | Classical.choice, Quot.sound, propext |
+| 20 | Workshop | [`kinkPrices`](MathBooks/LinearOptimization.lean#L1509) | Classical.choice, Quot.sound, propext |
+| 21 | Lemma | [`lossIdentity`](MathBooks/LinearOptimization.lean#L1540) | Classical.choice, Quot.sound, propext |
+| 21 | Theorem | [`priceRange`](MathBooks/LinearOptimization.lean#L1555) | Classical.choice, Quot.sound, propext |
+| 21 | Exercise | [`winningEdge`](MathBooks/LinearOptimization.lean#L1581) | Classical.choice, Quot.sound, propext |
+| 22 | Lemma | [`shipmentLine`](MathBooks/LinearOptimization.lean#L1619) | Classical.choice, Quot.sound, propext |
+| 22 | Theorem | [`shippingOptimum`](MathBooks/LinearOptimization.lean#L1634) | Classical.choice, Quot.sound, propext |
+| 22 | Workshop | [`transportGap`](MathBooks/LinearOptimization.lean#L1655) | Classical.choice, Quot.sound, propext |
+| 23 | Lemma | [`fourCuts`](MathBooks/LinearOptimization.lean#L1700) | Classical.choice, Quot.sound, propext |
+| 23 | Example | [`fullFlow`](MathBooks/LinearOptimization.lean#L1715) | Classical.choice, Quot.sound, propext |
+| 23 | Workshop | [`optimalFlows`](MathBooks/LinearOptimization.lean#L1732) | Classical.choice, Quot.sound, propext |
+| 24 | Example | [`ratioTie`](MathBooks/LinearOptimization.lean#L1774) | Classical.choice, Quot.sound, propext |
+| 24 | Theorem | [`zeroStep`](MathBooks/LinearOptimization.lean#L1790) | Classical.choice, Quot.sound, propext |
+| 24 | Exercise | [`zeroReducedCost`](MathBooks/LinearOptimization.lean#L1808) | Classical.choice, Quot.sound, propext |
+| 25 | Lemma | [`relaxCrates`](MathBooks/LinearOptimization.lean#L1843) | Classical.choice, Quot.sound, propext |
+| 25 | Theorem | [`fractionalBest`](MathBooks/LinearOptimization.lean#L1860) | Classical.choice, Quot.sound, propext |
+| 25 | Workshop | [`wholeBest`](MathBooks/LinearOptimization.lean#L1879) | Quot.sound, propext |

@@ -1,6 +1,6 @@
 # Year 2 proof index
 
-Lean checks **274 named statements** in these six courses. Select a declaration to read its exact hypotheses and proof. Each lesson states the domain of the result. A finite calculation or a result over rational numbers has only the scope specified there.
+Lean checks **329 named statements** in these six courses. Select a declaration to read its exact hypotheses and proof. Each lesson states the domain of the result. A finite calculation or a result over rational numbers has only the scope specified there.
 
 Run `python tools/year2.py` from the project root. This builds the modules, checks the statement and solution labels, queries `#print axioms` and compares this index with the sources. The table records the transitive foundational dependencies reported by Lean. The check does not assess the English prose or any other collection of exercises.
 
@@ -58,64 +58,119 @@ Toolchain · `leanprover/lean4:v4.36.0`
 
 ## Abstract Algebra
 
-54 proofs · SHA-256 of UTF-8 source with LF endings `d0d59e479f681dae22f73bf10562454a8c9447652155a80b6ab04fac688b9a8a`
+109 proofs · SHA-256 of UTF-8 source with LF endings `e8086e966f4911f480d6d504bdc2dbae57e0ea735b2ea837adaa6b238b927a1b`
 
 | Lesson | Kind | Declaration | Axioms |
 | ---: | --- | --- | --- |
-| 1 | Lemma | [`undo`](MathBooks/AbstractAlgebra.lean#L49) | none |
-| 1 | Theorem | [`cancelL`](MathBooks/AbstractAlgebra.lean#L59) | none |
-| 1 | Exercise | [`idempotent`](MathBooks/AbstractAlgebra.lean#L72) | none |
-| 2 | Lemma | [`inverseUnique`](MathBooks/AbstractAlgebra.lean#L93) | none |
-| 2 | Theorem | [`reverseProduct`](MathBooks/AbstractAlgebra.lean#L104) | none |
-| 2 | Workshop | [`involutionsCommute`](MathBooks/AbstractAlgebra.lean#L119) | none |
-| 3 | Lemma | [`inverseTwice`](MathBooks/AbstractAlgebra.lean#L150) | none |
-| 3 | Theorem | [`subgroupTest`](MathBooks/AbstractAlgebra.lean#L161) | none |
-| 3 | Exercise | [`intersection`](MathBooks/AbstractAlgebra.lean#L185) | none |
-| 4 | Lemma | [`mapUnit`](MathBooks/AbstractAlgebra.lean#L215) | none |
-| 4 | Theorem | [`mapInverse`](MathBooks/AbstractAlgebra.lean#L226) | none |
-| 4 | Exercise | [`kernel`](MathBooks/AbstractAlgebra.lean#L241) | none |
-| 5 | Theorem | [`fibre`](MathBooks/AbstractAlgebra.lean#L267) | none |
-| 5 | Theorem | [`coset`](MathBooks/AbstractAlgebra.lean#L286) | none |
-| 5 | Workshop | [`injectivity`](MathBooks/AbstractAlgebra.lean#L306) | none |
-| 6 | Lemma | [`evaluation`](MathBooks/AbstractAlgebra.lean#L342) | none |
-| 6 | Theorem | [`faithful`](MathBooks/AbstractAlgebra.lean#L352) | Quot.sound |
-| 6 | Exercise | [`uniqueClass`](MathBooks/AbstractAlgebra.lean#L370) | Quot.sound |
-| 7 | Lemma | [`undoMove`](MathBooks/AbstractAlgebra.lean#L406) | none |
-| 7 | Theorem | [`stabilizer`](MathBooks/AbstractAlgebra.lean#L417) | none |
-| 7 | Workshop | [`transport`](MathBooks/AbstractAlgebra.lean#L440) | none |
-| 8 | Example | [`principal`](MathBooks/AbstractAlgebra.lean#L478) | Classical.choice, Quot.sound, propext |
-| 8 | Theorem | [`containment`](MathBooks/AbstractAlgebra.lean#L495) | Classical.choice, Quot.sound, propext |
-| 8 | Exercise | [`combination`](MathBooks/AbstractAlgebra.lean#L512) | Classical.choice, Quot.sound, propext |
-| 9 | Example | [`consecutive`](MathBooks/AbstractAlgebra.lean#L540) | Classical.choice, Quot.sound, propext |
-| 9 | Theorem | [`removeCoprime`](MathBooks/AbstractAlgebra.lean#L552) | Classical.choice, Quot.sound, propext |
-| 9 | Workshop | [`simultaneous`](MathBooks/AbstractAlgebra.lean#L575) | Classical.choice, Quot.sound, propext |
-| 10 | Example | [`twoRoots`](MathBooks/AbstractAlgebra.lean#L612) | none |
-| 10 | Theorem | [`differenceFactor`](MathBooks/AbstractAlgebra.lean#L626) | Classical.choice, Quot.sound, propext |
-| 10 | Exercise | [`rootTest`](MathBooks/AbstractAlgebra.lean#L648) | Classical.choice, Quot.sound, propext |
-| 11 | Lemma | [`conjugateProduct`](MathBooks/AbstractAlgebra.lean#L686) | Classical.choice, Quot.sound, propext |
-| 11 | Theorem | [`normProduct`](MathBooks/AbstractAlgebra.lean#L697) | Classical.choice, Quot.sound, propext |
-| 11 | Workshop | [`rightInverse`](MathBooks/AbstractAlgebra.lean#L712) | Classical.choice, Quot.sound, propext |
-| 12 | Lemma | [`involution`](MathBooks/AbstractAlgebra.lean#L740) | Classical.choice, Quot.sound, propext |
-| 12 | Theorem | [`conjugateTimes`](MathBooks/AbstractAlgebra.lean#L751) | Classical.choice, Quot.sound, propext |
-| 12 | Exercise | [`fixedPoints`](MathBooks/AbstractAlgebra.lean#L766) | Classical.choice, Quot.sound, propext |
-| 13 | Lemma | [`imageTest`](MathBooks/AbstractAlgebra.lean#L805) | Classical.choice, Quot.sound, propext |
-| 13 | Theorem | [`split`](MathBooks/AbstractAlgebra.lean#L820) | Classical.choice, Quot.sound, propext |
-| 13 | Workshop | [`recover`](MathBooks/AbstractAlgebra.lean#L838) | Classical.choice, Quot.sound, propext |
-| 14 | Lemma | [`projectedRemainder`](MathBooks/AbstractAlgebra.lean#L868) | Classical.choice, Quot.sound, propext |
-| 14 | Theorem | [`exactAtProjection`](MathBooks/AbstractAlgebra.lean#L880) | Classical.choice, Quot.sound, propext |
-| 14 | Exercise | [`exactAtRemainder`](MathBooks/AbstractAlgebra.lean#L900) | Classical.choice, Quot.sound, propext |
-| 15 | Lemma | [`crossedUnit`](MathBooks/AbstractAlgebra.lean#L947) | Classical.choice, Quot.sound, propext |
-| 15 | Theorem | [`affineAction`](MathBooks/AbstractAlgebra.lean#L962) | Classical.choice, Quot.sound, propext |
-| 15 | Workshop | [`centred`](MathBooks/AbstractAlgebra.lean#L986) | Classical.choice, Quot.sound, propext |
-| 16 | Lemma | [`compareTranslations`](MathBooks/AbstractAlgebra.lean#L1023) | Classical.choice, Quot.sound, propext |
-| 16 | Theorem | [`vanishing`](MathBooks/AbstractAlgebra.lean#L1040) | Classical.choice, Quot.sound, propext |
-| 16 | Exercise | [`uniqueCentre`](MathBooks/AbstractAlgebra.lean#L1065) | Classical.choice, Quot.sound, propext |
-| 17 | Lemma | [`traceSwap`](MathBooks/AbstractAlgebra.lean#L1116) | Classical.choice, Quot.sound, propext |
-| 17 | Theorem | [`classFunction`](MathBooks/AbstractAlgebra.lean#L1130) | Classical.choice, Quot.sound, propext |
-| 17 | Exercise | [`kernelTest`](MathBooks/AbstractAlgebra.lean#L1147) | Classical.choice, Quot.sound, propext |
-| 18 | Lemma | [`detProduct`](MathBooks/AbstractAlgebra.lean#L1182) | Classical.choice, Quot.sound, propext |
-| 18 | Theorem | [`determinantLaw`](MathBooks/AbstractAlgebra.lean#L1195) | Classical.choice, Quot.sound, propext |
-| 18 | Workshop | [`recoverDeterminant`](MathBooks/AbstractAlgebra.lean#L1217) | Classical.choice, Quot.sound, propext |
+| 1 | Lemma | [`undo`](MathBooks/AbstractAlgebra.lean#L56) | none |
+| 1 | Theorem | [`cancelL`](MathBooks/AbstractAlgebra.lean#L66) | none |
+| 1 | Exercise | [`idempotent`](MathBooks/AbstractAlgebra.lean#L79) | none |
+| 1 | Example | [`flipTwice`](MathBooks/AbstractAlgebra.lean#L113) | none |
+| 1 | Exercise | [`solveLeft`](MathBooks/AbstractAlgebra.lean#L125) | none |
+| 2 | Lemma | [`inverseUnique`](MathBooks/AbstractAlgebra.lean#L146) | none |
+| 2 | Theorem | [`reverseProduct`](MathBooks/AbstractAlgebra.lean#L157) | none |
+| 2 | Workshop | [`involutionsCommute`](MathBooks/AbstractAlgebra.lean#L172) | none |
+| 2 | Example | [`switchCommutes`](MathBooks/AbstractAlgebra.lean#L186) | none |
+| 2 | Exercise | [`cancelR`](MathBooks/AbstractAlgebra.lean#L199) | none |
+| 2 | Example | [`swapOrder`](MathBooks/AbstractAlgebra.lean#L234) | none |
+| 3 | Lemma | [`inverseTwice`](MathBooks/AbstractAlgebra.lean#L270) | none |
+| 3 | Theorem | [`subgroupTest`](MathBooks/AbstractAlgebra.lean#L281) | none |
+| 3 | Exercise | [`intersection`](MathBooks/AbstractAlgebra.lean#L305) | none |
+| 3 | Example | [`emptyTest`](MathBooks/AbstractAlgebra.lean#L320) | none |
+| 3 | Exercise | [`testConverse`](MathBooks/AbstractAlgebra.lean#L335) | none |
+| 4 | Lemma | [`mapUnit`](MathBooks/AbstractAlgebra.lean#L364) | none |
+| 4 | Theorem | [`mapInverse`](MathBooks/AbstractAlgebra.lean#L375) | none |
+| 4 | Exercise | [`kernel`](MathBooks/AbstractAlgebra.lean#L390) | none |
+| 4 | Theorem | [`kernelNormal`](MathBooks/AbstractAlgebra.lean#L410) | none |
+| 4 | Example | [`darkCircuit`](MathBooks/AbstractAlgebra.lean#L424) | none |
+| 4 | Example | [`clockReduction`](MathBooks/AbstractAlgebra.lean#L447) | Classical.choice, Quot.sound, propext |
+| 4 | Exercise | [`invisibleFactor`](MathBooks/AbstractAlgebra.lean#L464) | none |
+| 5 | Theorem | [`fibre`](MathBooks/AbstractAlgebra.lean#L487) | none |
+| 5 | Theorem | [`coset`](MathBooks/AbstractAlgebra.lean#L506) | none |
+| 5 | Workshop | [`injectivity`](MathBooks/AbstractAlgebra.lean#L526) | none |
+| 5 | Exercise | [`commonFibre`](MathBooks/AbstractAlgebra.lean#L546) | none |
+| 5 | Example | [`highlightedFibre`](MathBooks/AbstractAlgebra.lean#L559) | Classical.choice, Quot.sound, propext |
+| 6 | Lemma | [`evaluation`](MathBooks/AbstractAlgebra.lean#L596) | none |
+| 6 | Theorem | [`faithful`](MathBooks/AbstractAlgebra.lean#L606) | Quot.sound |
+| 6 | Exercise | [`uniqueClass`](MathBooks/AbstractAlgebra.lean#L624) | Quot.sound |
+| 6 | Lemma | [`descendOne`](MathBooks/AbstractAlgebra.lean#L681) | none |
+| 6 | Lemma | [`descendMul`](MathBooks/AbstractAlgebra.lean#L690) | Quot.sound |
+| 6 | Lemma | [`descendInv`](MathBooks/AbstractAlgebra.lean#L704) | Quot.sound |
+| 6 | Lemma | [`imageSubgroup`](MathBooks/AbstractAlgebra.lean#L751) | none |
+| 6 | Theorem | [`firstIsomorphism`](MathBooks/AbstractAlgebra.lean#L770) | Quot.sound, propext |
+| 6 | Workshop | [`changeBoth`](MathBooks/AbstractAlgebra.lean#L793) | Quot.sound |
+| 7 | Lemma | [`undoMove`](MathBooks/AbstractAlgebra.lean#L824) | none |
+| 7 | Theorem | [`stabilizer`](MathBooks/AbstractAlgebra.lean#L835) | none |
+| 7 | Workshop | [`transport`](MathBooks/AbstractAlgebra.lean#L858) | none |
+| 7 | Theorem | [`orbitFibre`](MathBooks/AbstractAlgebra.lean#L881) | none |
+| 7 | Exercise | [`transportedSwap`](MathBooks/AbstractAlgebra.lean#L909) | none |
+| 8 | Example | [`principal`](MathBooks/AbstractAlgebra.lean#L943) | Classical.choice, Quot.sound, propext |
+| 8 | Theorem | [`containment`](MathBooks/AbstractAlgebra.lean#L960) | Classical.choice, Quot.sound, propext |
+| 8 | Exercise | [`combination`](MathBooks/AbstractAlgebra.lean#L977) | Classical.choice, Quot.sound, propext |
+| 8 | Example | [`strictSix`](MathBooks/AbstractAlgebra.lean#L991) | Classical.choice, Quot.sound, propext |
+| 8 | Exercise | [`extremeIdeals`](MathBooks/AbstractAlgebra.lean#L1007) | Classical.choice, Quot.sound, propext |
+| 8 | Lemma | [`leastWitness`](MathBooks/AbstractAlgebra.lean#L1029) | Classical.choice, Quot.sound, propext |
+| 8 | Lemma | [`leastDivides`](MathBooks/AbstractAlgebra.lean#L1050) | Quot.sound, propext |
+| 8 | Theorem | [`everyIdeal`](MathBooks/AbstractAlgebra.lean#L1078) | Classical.choice, Quot.sound, propext |
+| 9 | Example | [`consecutive`](MathBooks/AbstractAlgebra.lean#L1130) | Classical.choice, Quot.sound, propext |
+| 9 | Theorem | [`removeCoprime`](MathBooks/AbstractAlgebra.lean#L1142) | Classical.choice, Quot.sound, propext |
+| 9 | Workshop | [`simultaneous`](MathBooks/AbstractAlgebra.lean#L1165) | Classical.choice, Quot.sound, propext |
+| 9 | Example | [`residueFourteen`](MathBooks/AbstractAlgebra.lean#L1185) | none |
+| 9 | Theorem | [`simultaneousUnique`](MathBooks/AbstractAlgebra.lean#L1201) | Classical.choice, Quot.sound, propext |
+| 9 | Exercise | [`repeatedModulus`](MathBooks/AbstractAlgebra.lean#L1224) | Quot.sound, propext |
+| 10 | Example | [`twoRoots`](MathBooks/AbstractAlgebra.lean#L1254) | none |
+| 10 | Theorem | [`differenceFactor`](MathBooks/AbstractAlgebra.lean#L1268) | Classical.choice, Quot.sound, propext |
+| 10 | Exercise | [`rootTest`](MathBooks/AbstractAlgebra.lean#L1290) | Classical.choice, Quot.sound, propext |
+| 10 | Example | [`factored`](MathBooks/AbstractAlgebra.lean#L1306) | Classical.choice, Quot.sound, propext |
+| 10 | Exercise | [`atZero`](MathBooks/AbstractAlgebra.lean#L1320) | Classical.choice, Quot.sound, propext |
+| 11 | Lemma | [`conjugateProduct`](MathBooks/AbstractAlgebra.lean#L1357) | Classical.choice, Quot.sound, propext |
+| 11 | Theorem | [`normProduct`](MathBooks/AbstractAlgebra.lean#L1368) | Classical.choice, Quot.sound, propext |
+| 11 | Workshop | [`rightInverse`](MathBooks/AbstractAlgebra.lean#L1383) | Classical.choice, Quot.sound, propext |
+| 11 | Lemma | [`squareBound`](MathBooks/AbstractAlgebra.lean#L1400) | Classical.choice, Quot.sound, propext |
+| 11 | Theorem | [`normZero`](MathBooks/AbstractAlgebra.lean#L1415) | Classical.choice, Quot.sound, propext |
+| 11 | Theorem | [`pairInverse`](MathBooks/AbstractAlgebra.lean#L1436) | Classical.choice, Quot.sound, propext |
+| 11 | Example | [`fifths`](MathBooks/AbstractAlgebra.lean#L1451) | Classical.choice, Quot.sound, propext |
+| 11 | Exercise | [`noZeroProducts`](MathBooks/AbstractAlgebra.lean#L1466) | Classical.choice, Quot.sound, propext |
+| 12 | Lemma | [`involution`](MathBooks/AbstractAlgebra.lean#L1491) | Classical.choice, Quot.sound, propext |
+| 12 | Theorem | [`conjugateTimes`](MathBooks/AbstractAlgebra.lean#L1502) | Classical.choice, Quot.sound, propext |
+| 12 | Exercise | [`fixedPoints`](MathBooks/AbstractAlgebra.lean#L1517) | Classical.choice, Quot.sound, propext |
+| 12 | Example | [`mirror`](MathBooks/AbstractAlgebra.lean#L1534) | Classical.choice, Quot.sound, propext |
+| 12 | Exercise | [`mirrorInverse`](MathBooks/AbstractAlgebra.lean#L1548) | Classical.choice, Quot.sound, propext |
+| 13 | Lemma | [`imageTest`](MathBooks/AbstractAlgebra.lean#L1588) | Classical.choice, Quot.sound, propext |
+| 13 | Theorem | [`split`](MathBooks/AbstractAlgebra.lean#L1603) | Classical.choice, Quot.sound, propext |
+| 13 | Workshop | [`recover`](MathBooks/AbstractAlgebra.lean#L1621) | Classical.choice, Quot.sound, propext |
+| 13 | Example | [`slantSplit`](MathBooks/AbstractAlgebra.lean#L1645) | Classical.choice, Quot.sound, propext |
+| 13 | Exercise | [`commonVector`](MathBooks/AbstractAlgebra.lean#L1660) | Classical.choice, Quot.sound, propext |
+| 14 | Lemma | [`projectedRemainder`](MathBooks/AbstractAlgebra.lean#L1693) | Classical.choice, Quot.sound, propext |
+| 14 | Theorem | [`exactAtProjection`](MathBooks/AbstractAlgebra.lean#L1705) | Classical.choice, Quot.sound, propext |
+| 14 | Exercise | [`exactAtRemainder`](MathBooks/AbstractAlgebra.lean#L1725) | Classical.choice, Quot.sound, propext |
+| 14 | Example | [`slantLine`](MathBooks/AbstractAlgebra.lean#L1746) | Classical.choice, Quot.sound, propext |
+| 14 | Workshop | [`zeroComposite`](MathBooks/AbstractAlgebra.lean#L1766) | Quot.sound, propext |
+| 15 | Lemma | [`crossedUnit`](MathBooks/AbstractAlgebra.lean#L1810) | Classical.choice, Quot.sound, propext |
+| 15 | Theorem | [`affineAction`](MathBooks/AbstractAlgebra.lean#L1825) | Classical.choice, Quot.sound, propext |
+| 15 | Workshop | [`centred`](MathBooks/AbstractAlgebra.lean#L1849) | Classical.choice, Quot.sound, propext |
+| 15 | Lemma | [`multiplierNonzero`](MathBooks/AbstractAlgebra.lean#L1868) | Classical.choice, Quot.sound, propext |
+| 15 | Example | [`flipLine`](MathBooks/AbstractAlgebra.lean#L1904) | Classical.choice, Quot.sound, propext |
+| 15 | Exercise | [`reflectionCentre`](MathBooks/AbstractAlgebra.lean#L1922) | Classical.choice, Quot.sound, propext |
+| 16 | Lemma | [`compareTranslations`](MathBooks/AbstractAlgebra.lean#L1951) | Classical.choice, Quot.sound, propext |
+| 16 | Theorem | [`vanishing`](MathBooks/AbstractAlgebra.lean#L1968) | Classical.choice, Quot.sound, propext |
+| 16 | Exercise | [`uniqueCentre`](MathBooks/AbstractAlgebra.lean#L1993) | Classical.choice, Quot.sound, propext |
+| 16 | Lemma | [`sameClassLaws`](MathBooks/AbstractAlgebra.lean#L2023) | Classical.choice, Quot.sound, propext |
+| 16 | Theorem | [`singleClass`](MathBooks/AbstractAlgebra.lean#L2044) | Classical.choice, Quot.sound, propext |
+| 16 | Workshop | [`movingOrigin`](MathBooks/AbstractAlgebra.lean#L2090) | Classical.choice, Quot.sound, propext |
+| 17 | Lemma | [`traceSwap`](MathBooks/AbstractAlgebra.lean#L2151) | Classical.choice, Quot.sound, propext |
+| 17 | Theorem | [`classFunction`](MathBooks/AbstractAlgebra.lean#L2165) | Classical.choice, Quot.sound, propext |
+| 17 | Exercise | [`kernelTest`](MathBooks/AbstractAlgebra.lean#L2182) | Classical.choice, Quot.sound, propext |
+| 17 | Lemma | [`matrixInverse`](MathBooks/AbstractAlgebra.lean#L2202) | Classical.choice, Quot.sound, propext |
+| 17 | Lemma | [`matrixAssoc`](MathBooks/AbstractAlgebra.lean#L2218) | Classical.choice, Quot.sound, propext |
+| 17 | Theorem | [`traceCoordinates`](MathBooks/AbstractAlgebra.lean#L2238) | Classical.choice, Quot.sound, propext |
+| 17 | Workshop | [`traceTwoOutsideKernel`](MathBooks/AbstractAlgebra.lean#L2266) | Classical.choice, Quot.sound, propext |
+| 18 | Lemma | [`detProduct`](MathBooks/AbstractAlgebra.lean#L2300) | Classical.choice, Quot.sound, propext |
+| 18 | Theorem | [`determinantLaw`](MathBooks/AbstractAlgebra.lean#L2313) | Classical.choice, Quot.sound, propext |
+| 18 | Workshop | [`recoverDeterminant`](MathBooks/AbstractAlgebra.lean#L2335) | Classical.choice, Quot.sound, propext |
+| 18 | Example | [`turnCheck`](MathBooks/AbstractAlgebra.lean#L2354) | Classical.choice, Quot.sound, propext |
+| 18 | Exercise | [`determinantNonzero`](MathBooks/AbstractAlgebra.lean#L2368) | Classical.choice, Quot.sound, propext |
+| 18 | Workshop | [`sameMeasurements`](MathBooks/AbstractAlgebra.lean#L2387) | Classical.choice, Quot.sound, propext |
 
 ## Probability
 

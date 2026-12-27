@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from year2 import ROOT, HEADING, inspect, read
@@ -85,11 +87,28 @@ def package(folder, data):
             archive.writestr(ZipInfo(f"AbstractAlgebra/{name}"), body.encode(), compress_type=ZIP_DEFLATED)
 
 
+def check_download(folder: Path):
+    """Build and replay the actual download without the parent project or Mathlib."""
+    with TemporaryDirectory() as work:
+        with ZipFile(folder / "AbstractAlgebra.zip") as archive:
+            archive.extractall(work)
+        cwd = Path(work) / MODULE
+        subprocess.run(["lake", "build"], cwd=cwd, check=True)
+        checks = subprocess.run(["lake", "env", "lean", "Audit.lean"], cwd=cwd,
+                                encoding="utf-8", stdout=subprocess.PIPE, check=True)
+        names = re.findall(r"^'MathBooks\.AbstractAlgebra\.(\w+)' ", checks.stdout, re.M)
+        if sorted(names) != sorted(EDITION["proofs"]):
+            raise ValueError("Missing or repeated proof in the standalone audit")
+        subprocess.run(["lake", "env", "leanchecker", "-v", MODULE], cwd=cwd, check=True)
+        print(f"Abstract Algebra · {len(names)} standalone declarations checked and replayed")
+
+
 def stage(out: Path, deps):
     titles, data = verify(deps)
     folder = out / "verification" / MODULE
     folder.mkdir(exist_ok=True, parents=True)
     package(folder, data)
+    check_download(folder)
     reader = "../../read/abstract-algebra/"
     page = ['<!doctype html><html lang="en"><meta charset="utf-8">',
             '<meta name="viewport" content="width=device-width, initial-scale=1">',

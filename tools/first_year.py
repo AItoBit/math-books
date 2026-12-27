@@ -8,7 +8,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 # Number of main chapters, mathematical results and solved exercises.
-BOOKS = {"Statistics": (17, 256, 142)}
+BOOKS = {"Statistics": (17, 259, 142)}
 ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
 
 

@@ -14,6 +14,7 @@ from reader_catalog import catalogue
 from reader_epub import write_epub
 from reader_text import sections
 from linear_site import reader_sections
+import operators
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/AItoBit/math-books"
@@ -161,7 +162,7 @@ def resources(b, chapter=0):
             links.append(f'<a href="Chapter.lean" download="LinearAlgebra{chapter}.lean">Download chapter .lean</a>')
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/LinearAlgebra/{anchor}">Proof index</a>')
-    elif m in {"Discrete", "Geometry", "Statistics"}:
+    elif m in {"Discrete", "Geometry", "Statistics", "Operators"}:
         anchor = f"#chapter-{chapter}" if chapter else ""
         links += [f'<a href="{root}verification/{m}/{anchor}">Proof index</a>',
                   f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>']
@@ -256,7 +257,7 @@ def read_chapter(b, i, fragment):
                 f'{"entry" if links == 1 else "entries"}</summary>{match[0]}</details>')
 
     prose = re.sub(r"<ul>.*?</ul>", page_list, prose, flags=re.S)
-    if b["year"] == 1 and m not in {"LinearAlgebra", "Discrete", "Geometry", "Statistics"}:
+    if b["year"] == 1 and m not in {"LinearAlgebra", "Discrete", "Geometry", "Statistics", "Operators"}:
         prose = (f'<p class="companion">This web companion covers selected arguments. '
                  f'<a href="{target}">Read the full chapter in the PDF{ARROW}</a></p>' + prose)
     if b["year"] == 4 and m in {"TopologySeminar", "ComplexAnalysis", "MeasureIntegration",
@@ -333,6 +334,8 @@ def build(out: Path, books: dict):
             intro, chapters = reader_sections(here, intro, chapters)
         elif module in {"Discrete", "Geometry"}:
             first_site.check_reader(module, chapters)
+        elif module == "Operators":
+            operators.check_reader(chapters)
         if len(chapters) != count or len(b["chapters"]) != count or b["pages"][-1] > b["length"]:
             raise ValueError(f"Check chapter counts in {module}")
         image = cover(b, pos)

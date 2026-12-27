@@ -19,6 +19,7 @@ import first_courses
 import first_site
 import first_year
 import linear_site
+import operators
 import catalog
 import library
 
@@ -43,7 +44,7 @@ BOOKS = {
     "Calculus": ("Calculus_II_Lean4.pdf", 216, 15),
     "CalculusPractice": ("Calculus_II_Practice.pdf", 18, 15),
     "Geometry": ("Geometry_in_Lean_4.pdf", first_courses.info("Geometry")["pages"], 8),
-    "Operators": ("Linear_Algebra_with_Lean4.pdf", 247, 9),
+    "Operators": ("Linear_Algebra_with_Lean4.pdf", 260, 9),
     "Physics": ("Physics_in_Lean.pdf", 110, 8),
     "Manifolds": ("Manifolds.pdf", 24, 14),
     "AbstractAlgebra": ("AbstractAlgebra.pdf", 23, 18),
@@ -197,6 +198,7 @@ if __name__ == "__main__":
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
     linear_report = check_linear.check()
+    operator_report = operators.audit()
     for module in first_courses.COURSES:
         first_courses.audit(module)
     year2.check()
@@ -215,6 +217,7 @@ if __name__ == "__main__":
     for module in first_courses.COURSES:
         first_site.stage(OUT, module)
     first_year.publish(OUT)
+    operators.stage(OUT, operator_report)
     for module, volume in report["books"].items():
         route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
         BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))

@@ -8,7 +8,7 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 ## [Year 1](Year%201)
 
-[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. [Geometry](https://aitobit.github.io/math-books/read/geometry/) and [Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) include the full English chapters, exercises and proofs in Verso, PDF and EPUB. Each proof index records the precise hypotheses of the Lean listings through links to source lines. The [Statistics proof index](https://aitobit.github.io/math-books/verification/Statistics/) covers 256 numbered results, including 142 solved exercises. The other Year 1 companions cover selected arguments from their PDFs.
+[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. [Geometry](https://aitobit.github.io/math-books/read/geometry/) and [Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) include the full English chapters, exercises and proofs in Verso, PDF and EPUB. Each proof index records the precise hypotheses of the Lean listings through links to source lines. The [Statistics proof index](https://aitobit.github.io/math-books/verification/Statistics/) covers 259 numbered results, including 142 solved exercises. The other Year 1 companions cover selected arguments from their PDFs.
 
 The page reviews refer to the editions at `3423ef3`. Browse the [117 Geometry pages](reviews/Geometry.md) or the [212 Discrete Mathematics pages](reviews/Discrete.md) to compare the original lessons with the proposed changes.
 
@@ -21,6 +21,8 @@ The page reviews refer to the editions at `3423ef3`. Browse the [117 Geometry pa
 - **[Statistics practice booklet](https://aitobit.github.io/math-books/MathBooks/StatisticsPractice/)** ([PDF](Year%201/Semester%201/Statistics_Practice.pdf)) ([Lean source](MathBooks/StatisticsPractice.lean)) ([Read](https://aitobit.github.io/math-books/read/statistics-practice/)) ([EPUB](https://aitobit.github.io/math-books/read/statistics-practice/StatisticsPractice.epub))
 
 ### [Semester 2](Year%201/Semester%202)
+
+[From Vector Spaces to Tensors](https://aitobit.github.io/math-books/read/operators/) pairs 72 lemmas, 72 theorems, 72 examples and 153 solved exercises with named Lean proofs. Follow a [study route](https://aitobit.github.io/math-books/books/Operators.pdf#page=3), try one of the [nine workshops](https://aitobit.github.io/math-books/books/Operators.pdf#page=246), or inspect each declaration and its assumptions in the [proof index](https://aitobit.github.io/math-books/verification/Operators/).
 
 - **[Calculus II — Linear Algebra and Multivariable Calculus](https://aitobit.github.io/math-books/MathBooks/Calculus/)** ([PDF](Year%201/Semester%202/Calculus_II_Lean4.pdf)) ([Lean source](MathBooks/Calculus.lean)) ([Read](https://aitobit.github.io/math-books/read/calculus/)) ([EPUB](https://aitobit.github.io/math-books/read/calculus/Calculus.epub))
 - **[Calculus II practice booklet](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/)** ([PDF](Year%201/Semester%202/Calculus_II_Practice.pdf)) ([Lean source](MathBooks/CalculusPractice.lean)) ([Read](https://aitobit.github.io/math-books/read/calculus-practice/)) ([EPUB](https://aitobit.github.io/math-books/read/calculus-practice/CalculusPractice.epub))
@@ -119,7 +121,7 @@ The indexes cover each numbered proof, including examples and exercises. Definit
 
 ### Check Statistics
 
-The live Statistics edition uses the repository toolchain. The original print listings use Lean 4.28.0. In particular, the number of declarations measures coverage of the numbered targets. The central limit theorem, the reference sampling laws and the interpretation of real data require separate arguments.
+The live Statistics edition uses the repository toolchain. The original print listings use Lean 4.28.0. In particular, the number of declarations measures coverage of the numbered targets. The web edition adds a derivation of the central limit theorem for the standardized sample mean, including its threshold probabilities. Interpreting real data still requires a separate argument.
 
 ~~~sh
 lake build MathBooks.Statistics
@@ -127,6 +129,22 @@ python tools/first_year.py
 ~~~
 
 The site build also checks every result, publishes the proof indexes and supplies the source for each book on its reading page.
+
+### Rebuild From Vector Spaces to Tensors
+
+The [Verso manuscript](MathBooks/Operators.lean) contains all 369 proofs. The [print source](Year%201/Semester%202/Linear_Algebra_with_Lean4.tex) is standalone. Compile twice with XeLaTeX in its directory using the fonts listed at the top. Pages 248–256 are the workshops. Pages 257–260 develop the prerequisites for basis extension, extrema, determinants and adjoints.
+
+From the repository root, run the following commands after updating both sources.
+
+~~~sh
+python tools/catalog.py
+lake exe cache get
+lake build MathBooks.Operators
+python tools/operators.py
+python tools/build.py
+~~~
+
+The audit checks the printed Lean listings against the executable module and requests the dependencies of each declaration. The web build also checks that all examples and exercises reached the reader. Review the English hypotheses separately. The [Linear Algebra review](audits/Operators.md) and [Discrete Mathematics review](audits/Discrete.md) refer to the original PDFs.
 
 ### Rebuild Linear Algebra
 

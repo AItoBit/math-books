@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
-<title>Level sets of x+y are parallel. The points (1,2) and (3,0) differ by the kernel vector (2,−2).</title>
+<title>The lines x+y=3 and x+y=0 are parallel. The points (1,2) and (3,0) differ by the kernel vector (2,−2).</title>
 <rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
 <path d="M35.14 195.00L35.14 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
 <path d="M56.29 195.00L56.29 15.00" stroke="#C4D7DC" stroke-width="0.5"/>

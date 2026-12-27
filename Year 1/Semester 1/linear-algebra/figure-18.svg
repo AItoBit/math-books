@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>For a real m by n matrix of rank r, the two spaces on each side are orthogonal complements. A maps the row space bijectively onto the column space.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="104" y="23" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">Domain   Rⁿ</text>
+<rect x="25" y="41" width="158" height="53" fill="#DDEEEA"/>
+<text x="104" y="64" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">im Aᵀ</text>
+<text x="104" y="84" font-family="sans-serif" font-size="11" fill="#162F43" font-weight="600" text-anchor="middle">dimension r</text>
+<rect x="25" y="132" width="158" height="53" fill="#FAE8DF"/>
+<text x="104" y="155" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">ker A</text>
+<text x="104" y="175" font-family="sans-serif" font-size="11" fill="#162F43" font-weight="600" text-anchor="middle">dimension n − r</text>
+<text x="104" y="119" font-family="sans-serif" font-size="11" fill="#4A697A" font-weight="600" text-anchor="middle">orthogonal</text>
+<text x="368" y="23" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">Codomain   Rᵐ</text>
+<rect x="289" y="41" width="158" height="53" fill="#DDEEEA"/>
+<text x="368" y="64" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">im A</text>
+<text x="368" y="84" font-family="sans-serif" font-size="11" fill="#162F43" font-weight="600" text-anchor="middle">dimension r</text>
+<rect x="289" y="132" width="158" height="53" fill="#FAE8DF"/>
+<text x="368" y="155" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">ker Aᵀ</text>
+<text x="368" y="175" font-family="sans-serif" font-size="11" fill="#162F43" font-weight="600" text-anchor="middle">dimension m − r</text>
+<text x="368" y="119" font-family="sans-serif" font-size="11" fill="#4A697A" font-weight="600" text-anchor="middle">orthogonal</text>
+<path d="M189.00 68.00L283.00 68.00" stroke="#006D68" stroke-width="2"/>
+<path d="M277.00 65.12L283.00 68.00" stroke="#006D68" stroke-width="2"/>
+<path d="M277.00 70.88L283.00 68.00" stroke="#006D68" stroke-width="2"/>
+<text x="236" y="57" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">A</text>
+<text x="236" y="88" font-family="sans-serif" font-size="11" fill="#162F43" font-weight="600" text-anchor="middle">bijection</text>
+<text x="236" y="159" font-family="sans-serif" font-size="10" fill="#B6432C" font-weight="600" text-anchor="middle">A(ker A) = 0</text>
+</svg>

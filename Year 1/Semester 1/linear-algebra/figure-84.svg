@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The composite is zero. At the middle space every cycle has z = 0 and adding a boundary changes only x, leaving y as the homology coordinate.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="236" y="33" font-family="sans-serif" font-size="16" fill="#162F43" font-weight="600" text-anchor="middle">Chain maps</text>
+<rect x="25.0" y="68.0" width="58" height="32" fill="#006D68"/>
+<text x="54" y="88.76" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">t</text>
+<rect x="176.0" y="68.0" width="120" height="32" fill="#006D68"/>
+<text x="236" y="88.76" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">(x, y, z)</text>
+<rect x="389.0" y="68.0" width="58" height="32" fill="#006D68"/>
+<text x="418" y="88.76" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">z</text>
+<path d="M85.00 84.00L173.00 84.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M165.00 88.00L173.00 84.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M165.00 80.00L173.00 84.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M298.00 84.00L386.00 84.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M378.00 88.00L386.00 84.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M378.00 80.00L386.00 84.00" stroke="#162F43" stroke-width="1.6"/>
+<text x="129" y="71" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">f</text>
+<text x="342" y="71" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">g</text>
+<text x="129" y="116" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">f(t) = (t, 0, 0)</text>
+<text x="342" y="116" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">g(f(t)) = 0</text>
+<path d="M39.00 135.00L433.00 135.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<text x="130" y="165" font-family="sans-serif" font-size="15" fill="#006D68" font-weight="600" text-anchor="middle">cycle  (x, y, 0)</text>
+<path d="M198.00 160.00L272.00 160.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M264.00 164.00L272.00 160.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M264.00 156.00L272.00 160.00" stroke="#B6432C" stroke-width="1.6"/>
+<text x="344" y="165" font-family="sans-serif" font-size="15" fill="#B6432C" font-weight="600" text-anchor="middle">class  y</text>
+<text x="236" y="191" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">quotient by the x-axis</text>
+</svg>

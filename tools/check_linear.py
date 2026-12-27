@@ -26,7 +26,18 @@ def check(update=False):
         raise ValueError("Check print links against the edition map")
     if len(EDITION["chapters"]) != COUNT or len(EDITION["solutions"]) != COUNT:
         raise ValueError("Missing chapters or solutions")
-    if len(re.findall(r"^### Workshop \d+ ", src, re.M)) != EDITION["workshops"]:
+    for label, expected in (("Workshop", 72), ("Practice lab", 80)):
+        numbers = re.findall(rf"^### {label} (\d+) · ", src, re.M)
+        if list(map(int, numbers)) != list(range(1, expected + 1)):
+            raise ValueError(f"Check sequence of {label} headings")
+    if re.search(r"^Workshop\. |physical range|\bLesson \d+|^Exercise\. |^Theorem\. ", src, re.M):
+        raise ValueError("Check old lab prose, references and statement numbers")
+    for prefix in (r"Exercise \d+\.\d+", "Hint"):
+        paragraphs = re.findall(rf"^{prefix}\. (.*?)(?=\n\n)", src, re.M | re.S)
+        unique = {" ".join(text.split()) for text in paragraphs}
+        if len(unique) != EDITION["exercises"] or len(paragraphs) != len(unique):
+            raise ValueError(f"Check missing or repeated prompts in {prefix}")
+    if EDITION["labs"] != 80 or EDITION["workshops"] != 72:
         raise ValueError("Check workshop count")
     code = re.sub(r"/-.*?-/|--[^\n]*", lambda m: "\n" * m[0].count("\n"), src, flags=re.S)
     lines = {m[2]: code.count("\n", 0, m.start()) + 1 for m in DECL.finditer(code)}
@@ -34,16 +45,22 @@ def check(update=False):
         raise ValueError("The PDF proof index and Lean source disagree")
     by_name = {}
     counts = dict.fromkeys(["Theorem", "Lemma", "Example", "Exercise"], 0)
-    item = re.compile(r"^(Theorem|Lemma|Example|Exercise)\. ", re.M)
+    item = re.compile(r"^(Theorem|Lemma|Example|Exercise) (\d+)\.(\d+)\. ", re.M)
     for n, title, section in chapters(MODULE, COUNT):
-        if not all(label in section for label in ["Prerequisites.", "Example.", "Theorem.", "Scope."]):
+        if not all(label in section for label in ["Prerequisites.", f"Example {n}.", f"Theorem {n}."]) or section.count("Scope. ") != 1:
             raise ValueError(f"Incomplete chapter {n}")
+        if n > 40 and f"### Practice lab {n-40} · " not in section:
+            raise ValueError(f"Missing practice lab for chapter {n}")
+        numbers = dict.fromkeys(counts, 0)
         starts = list(item.finditer(section))
         if sum(m[1] == "Exercise" for m in starts) < 4:
             raise ValueError(f"Too few problems in {title}")
         for i, match in enumerate(starts):
             role = match[1]
             counts[role] += 1
+            numbers[role] += 1
+            if (int(match[2]), int(match[3])) != (n, numbers[role]):
+                raise ValueError(f"Check {role} numbering in chapter {n}")
             stop = starts[i + 1].start() if i + 1 < len(starts) else len(section)
             fragment = section[match.end():stop]
             if role in {"Lemma", "Theorem"} and not re.search(r"^Proof\. ", fragment, re.M):
@@ -53,8 +70,11 @@ def check(update=False):
             proofs = DECL.findall(re.sub(r"/-.*?-/|--[^\n]*", "", "/-!"+fragment, flags=re.S))
             if not proofs:
                 raise ValueError(f"Missing Lean proof for {role} in {title}")
-            for _, name in proofs:
-                by_name[name] = dict(chapter=n, role=role, line=lines[name],
+            headings = re.findall(r"^### ((?:Workshop|Practice lab) \d+) ·", section[:match.start()], re.M)
+            for position, (_, name) in enumerate(proofs):
+                by_name[name] = dict(chapter=n, role=role, item=f"{n}.{match[3]}",
+                                     group=headings[-1] if headings else "Core",
+                                     auxiliary=bool(position), line=lines[name],
                                      page=EDITION["declarations"][name])
     if counts["Exercise"] != EDITION["exercises"] or by_name.keys() != lines.keys():
         raise ValueError("Check exercises and proof locations")

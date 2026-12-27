@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>A low-rank adapter adds BAx to the frozen output Wx. Only the update branch must pass through dimension r.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="217" y="30" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">Frozen layer</text>
+<circle cx="36" cy="99" r="15" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="36" y="104" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">x</text>
+<circle cx="364" cy="99" r="15" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="364" y="104" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">+</text>
+<path d="M50.00 99.00L74.00 65.00" stroke="#162F43" stroke-width="1.7"/>
+<path d="M324.00 65.00L349.00 99.00" stroke="#162F43" stroke-width="1.7"/>
+<path d="M50.00 99.00L74.00 143.00" stroke="#006D68" stroke-width="1.7"/>
+<path d="M324.00 143.00L349.00 99.00" stroke="#006D68" stroke-width="1.7"/>
+<path d="M74.00 65.00L160.00 65.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M152.00 69.00L160.00 65.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M152.00 61.00L160.00 65.00" stroke="#162F43" stroke-width="1.6"/>
+<rect x="161.5" y="49.0" width="111" height="32" fill="#162F43"/>
+<text x="217" y="69.75999999999999" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">W   m × n</text>
+<path d="M272.00 65.00L324.00 65.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M316.00 69.00L324.00 65.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M316.00 61.00L324.00 65.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M74.00 143.00L99.00 143.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M91.00 147.00L99.00 143.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M91.00 139.00L99.00 143.00" stroke="#006D68" stroke-width="1.6"/>
+<rect x="99.0" y="127.0" width="78" height="32" fill="#006D68"/>
+<text x="138" y="147.76" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">A   r × n</text>
+<path d="M178.00 143.00L231.00 143.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M223.00 147.00L231.00 143.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M223.00 139.00L231.00 143.00" stroke="#006D68" stroke-width="1.6"/>
+<text x="204" y="131" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">r</text>
+<rect x="232.0" y="127.0" width="78" height="32" fill="#006D68"/>
+<text x="271" y="147.76" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">B   m × r</text>
+<path d="M310.00 143.00L324.00 143.00" stroke="#006D68" stroke-width="1.7"/>
+<text x="207" y="188" font-family="sans-serif" font-size="15" fill="#006D68" font-weight="600" text-anchor="middle">Trainable update   BA</text>
+<path d="M380.00 99.00L438.00 99.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M430.00 103.00L438.00 99.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M430.00 95.00L438.00 99.00" stroke="#B6432C" stroke-width="1.6"/>
+<text x="410" y="82" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">Wx + BAx</text>
+</svg>

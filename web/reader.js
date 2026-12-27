@@ -67,7 +67,7 @@
   }
 
   for (const p of body.querySelectorAll(".mod-doc p")) {
-    const match = /^(Exercise|Workshop|Example|Lemma|Theorem|Scope|Hint|Proof|Solution)\. /.exec(p.textContent);
+    const match = /^(Exercise|Workshop|Example|Lemma|Theorem|Scope|Hint|Proof|Solution|Calculation)(?: \d+\.\d+)?\. /.exec(p.textContent);
     if (!match) continue;
     p.dataset.role = match[1];
     if (match[1] !== "Hint") continue;

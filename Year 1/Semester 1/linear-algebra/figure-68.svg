@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>For A = diag(1,2) and b = (1,1), GMRES minimizes the distance to the origin along the residual line b − cAb. The foot of the perpendicular occurs at c = 3/5.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M29.00 129.00L252.00 129.00" stroke="#C4D7DC" stroke-width="1"/>
+<path d="M246.00 126.12L252.00 129.00" stroke="#C4D7DC" stroke-width="1"/>
+<path d="M246.00 131.88L252.00 129.00" stroke="#C4D7DC" stroke-width="1"/>
+<path d="M107.00 194.00L107.00 16.00" stroke="#C4D7DC" stroke-width="1"/>
+<path d="M104.12 22.00L107.00 16.00" stroke="#C4D7DC" stroke-width="1"/>
+<path d="M109.88 22.00L107.00 16.00" stroke="#C4D7DC" stroke-width="1"/>
+<path d="M123.00 187.00L208.00 17.00" stroke="#006D68" stroke-width="2"/>
+<path d="M107.00 129.00L197.00 39.00" stroke="#4A697A" stroke-width="1.6"/>
+<path d="M190.72 41.21L197.00 39.00" stroke="#4A697A" stroke-width="1.6"/>
+<path d="M194.79 45.28L197.00 39.00" stroke="#4A697A" stroke-width="1.6"/>
+<path d="M107.00 129.00L143.00 147.00" stroke="#B6432C" stroke-width="2.5"/>
+<path d="M138.92 141.74L143.00 147.00" stroke="#B6432C" stroke-width="2.5"/>
+<path d="M136.35 146.89L143.00 147.00" stroke="#B6432C" stroke-width="2.5"/>
+<path d="M135.00 143.00L139.00 135.00" stroke="#162F43" stroke-width="1"/>
+<path d="M139.00 135.00L147.00 139.00" stroke="#162F43" stroke-width="1"/>
+<circle cx="107" cy="129" r="2.5" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<circle cx="143" cy="147" r="3" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<circle cx="197" cy="39" r="3" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="95" y="147" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<text x="214" y="48" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">b</text>
+<text x="180" y="158" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">r(3/5)</text>
+<text x="348" y="52" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">Residual space</text>
+<text x="348" y="78" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">r(c) = b − cAb</text>
+<text x="348" y="104" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">r(3/5) = (2/5, −1/5)</text>
+<text x="348" y="130" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">Ab = (1,2)</text>
+<text x="348" y="156" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">r(3/5) · Ab = 0</text>
+</svg>

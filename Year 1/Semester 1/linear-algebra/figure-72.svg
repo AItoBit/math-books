@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>A two-state chain stays with probability 3/4. The equal distribution is stationary and the excess over one half shrinks by a factor of two per step.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M97.51 119.21L94.65 121.80" stroke="#006D68" stroke-width="1.8"/>
+<path d="M94.65 121.80L91.50 123.98" stroke="#006D68" stroke-width="1.8"/>
+<path d="M91.50 123.98L88.10 125.72" stroke="#006D68" stroke-width="1.8"/>
+<path d="M88.10 125.72L84.51 126.98" stroke="#006D68" stroke-width="1.8"/>
+<path d="M84.51 126.98L80.79 127.74" stroke="#006D68" stroke-width="1.8"/>
+<path d="M80.79 127.74L77.00 128.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M77.00 128.00L73.21 127.74" stroke="#006D68" stroke-width="1.8"/>
+<path d="M73.21 127.74L69.49 126.98" stroke="#006D68" stroke-width="1.8"/>
+<path d="M69.49 126.98L65.90 125.72" stroke="#006D68" stroke-width="1.8"/>
+<path d="M65.90 125.72L62.50 123.98" stroke="#006D68" stroke-width="1.8"/>
+<path d="M62.50 123.98L59.35 121.80" stroke="#006D68" stroke-width="1.8"/>
+<path d="M59.35 121.80L56.49 119.21" stroke="#006D68" stroke-width="1.8"/>
+<path d="M56.49 119.21L53.99 116.26" stroke="#006D68" stroke-width="1.8"/>
+<path d="M53.99 116.26L51.89 113.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M51.89 113.00L50.21 109.48" stroke="#006D68" stroke-width="1.8"/>
+<path d="M50.21 109.48L48.99 105.76" stroke="#006D68" stroke-width="1.8"/>
+<path d="M48.99 105.76L48.25 101.92" stroke="#006D68" stroke-width="1.8"/>
+<path d="M48.25 101.92L48.00 98.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M48.00 98.00L48.25 94.08" stroke="#006D68" stroke-width="1.8"/>
+<path d="M48.25 94.08L48.99 90.24" stroke="#006D68" stroke-width="1.8"/>
+<path d="M48.99 90.24L50.21 86.52" stroke="#006D68" stroke-width="1.8"/>
+<path d="M50.21 86.52L51.89 83.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M51.89 83.00L53.99 79.74" stroke="#006D68" stroke-width="1.8"/>
+<path d="M53.99 79.74L56.49 76.79" stroke="#006D68" stroke-width="1.8"/>
+<path d="M56.49 76.79L59.35 74.20" stroke="#006D68" stroke-width="1.8"/>
+<path d="M59.35 74.20L62.50 72.02" stroke="#006D68" stroke-width="1.8"/>
+<path d="M62.50 72.02L65.90 70.28" stroke="#006D68" stroke-width="1.8"/>
+<path d="M65.90 70.28L69.49 69.02" stroke="#006D68" stroke-width="1.8"/>
+<path d="M69.49 69.02L73.21 68.26" stroke="#006D68" stroke-width="1.8"/>
+<path d="M73.21 68.26L77.00 68.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M77.00 68.00L80.79 68.26" stroke="#006D68" stroke-width="1.8"/>
+<path d="M80.79 68.26L84.51 69.02" stroke="#006D68" stroke-width="1.8"/>
+<path d="M84.51 69.02L88.10 70.28" stroke="#006D68" stroke-width="1.8"/>
+<path d="M88.10 70.28L91.50 72.02" stroke="#006D68" stroke-width="1.8"/>
+<path d="M91.50 72.02L94.65 74.20" stroke="#006D68" stroke-width="1.8"/>
+<path d="M94.65 74.20L97.51 76.79" stroke="#006D68" stroke-width="1.8"/>
+<path d="M91.50 72.02L97.51 76.79" stroke="#006D68" stroke-width="1.6"/>
+<path d="M88.75 74.95L97.51 76.79" stroke="#006D68" stroke-width="1.6"/>
+<path d="M93.73 68.68L97.51 76.79" stroke="#006D68" stroke-width="1.6"/>
+<text x="60" y="56" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">3/4</text>
+<circle cx="108" cy="98" r="23" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="108" y="103" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">A</text>
+<path d="M374.49 119.21L377.35 121.80" stroke="#006D68" stroke-width="1.8"/>
+<path d="M377.35 121.80L380.50 123.98" stroke="#006D68" stroke-width="1.8"/>
+<path d="M380.50 123.98L383.90 125.72" stroke="#006D68" stroke-width="1.8"/>
+<path d="M383.90 125.72L387.49 126.98" stroke="#006D68" stroke-width="1.8"/>
+<path d="M387.49 126.98L391.21 127.74" stroke="#006D68" stroke-width="1.8"/>
+<path d="M391.21 127.74L395.00 128.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M395.00 128.00L398.79 127.74" stroke="#006D68" stroke-width="1.8"/>
+<path d="M398.79 127.74L402.51 126.98" stroke="#006D68" stroke-width="1.8"/>
+<path d="M402.51 126.98L406.10 125.72" stroke="#006D68" stroke-width="1.8"/>
+<path d="M406.10 125.72L409.50 123.98" stroke="#006D68" stroke-width="1.8"/>
+<path d="M409.50 123.98L412.65 121.80" stroke="#006D68" stroke-width="1.8"/>
+<path d="M412.65 121.80L415.51 119.21" stroke="#006D68" stroke-width="1.8"/>
+<path d="M415.51 119.21L418.01 116.26" stroke="#006D68" stroke-width="1.8"/>
+<path d="M418.01 116.26L420.11 113.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M420.11 113.00L421.79 109.48" stroke="#006D68" stroke-width="1.8"/>
+<path d="M421.79 109.48L423.01 105.76" stroke="#006D68" stroke-width="1.8"/>
+<path d="M423.01 105.76L423.75 101.92" stroke="#006D68" stroke-width="1.8"/>
+<path d="M423.75 101.92L424.00 98.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M424.00 98.00L423.75 94.08" stroke="#006D68" stroke-width="1.8"/>
+<path d="M423.75 94.08L423.01 90.24" stroke="#006D68" stroke-width="1.8"/>
+<path d="M423.01 90.24L421.79 86.52" stroke="#006D68" stroke-width="1.8"/>
+<path d="M421.79 86.52L420.11 83.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M420.11 83.00L418.01 79.74" stroke="#006D68" stroke-width="1.8"/>
+<path d="M418.01 79.74L415.51 76.79" stroke="#006D68" stroke-width="1.8"/>
+<path d="M415.51 76.79L412.65 74.20" stroke="#006D68" stroke-width="1.8"/>
+<path d="M412.65 74.20L409.50 72.02" stroke="#006D68" stroke-width="1.8"/>
+<path d="M409.50 72.02L406.10 70.28" stroke="#006D68" stroke-width="1.8"/>
+<path d="M406.10 70.28L402.51 69.02" stroke="#006D68" stroke-width="1.8"/>
+<path d="M402.51 69.02L398.79 68.26" stroke="#006D68" stroke-width="1.8"/>
+<path d="M398.79 68.26L395.00 68.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M395.00 68.00L391.21 68.26" stroke="#006D68" stroke-width="1.8"/>
+<path d="M391.21 68.26L387.49 69.02" stroke="#006D68" stroke-width="1.8"/>
+<path d="M387.49 69.02L383.90 70.28" stroke="#006D68" stroke-width="1.8"/>
+<path d="M383.90 70.28L380.50 72.02" stroke="#006D68" stroke-width="1.8"/>
+<path d="M380.50 72.02L377.35 74.20" stroke="#006D68" stroke-width="1.8"/>
+<path d="M377.35 74.20L374.49 76.79" stroke="#006D68" stroke-width="1.8"/>
+<path d="M380.50 72.02L374.49 76.79" stroke="#006D68" stroke-width="1.6"/>
+<path d="M378.27 68.68L374.49 76.79" stroke="#006D68" stroke-width="1.6"/>
+<path d="M383.25 74.95L374.49 76.79" stroke="#006D68" stroke-width="1.6"/>
+<text x="412" y="56" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">3/4</text>
+<circle cx="364" cy="98" r="23" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="364" y="103" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">B</text>
+<path d="M130.00 86.00L342.00 86.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M334.00 90.00L342.00 86.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M334.00 82.00L342.00 86.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M342.00 110.00L130.00 110.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M138.00 106.00L130.00 110.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M138.00 114.00L130.00 110.00" stroke="#B6432C" stroke-width="1.6"/>
+<text x="236" y="75" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">1/4</text>
+<text x="236" y="132" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">1/4</text>
+<text x="236" y="179" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">Excess at A after one step   (p − 1/2) / 2</text>
+</svg>

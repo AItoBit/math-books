@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>A unit path and two equally likely samples. On a signal constant on either side of the bridge, the mean energy is correct but each sample fails the relative test for every tolerance below one.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="175" y="28" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">Bridge weight</text>
+<text x="382" y="28" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">Energy</text>
+<path d="M55.00 64.00L127.00 64.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M223.00 64.00L295.00 64.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M127.00 64.00L223.00 64.00" stroke="#162F43" stroke-width="2"/>
+<text x="175" y="55" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<circle cx="55" cy="64" r="12" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="55" y="69" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">a</text>
+<circle cx="127" cy="64" r="12" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="127" y="69" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">a</text>
+<circle cx="223" cy="64" r="12" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="223" y="69" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">b</text>
+<circle cx="295" cy="64" r="12" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="295" y="69" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">b</text>
+<text x="382" y="69" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">(a − b)²</text>
+<path d="M55.00 119.00L127.00 119.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M223.00 119.00L295.00 119.00" stroke="#162F43" stroke-width="1.8"/>
+<text x="175" y="110" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">0</text>
+<circle cx="55" cy="119" r="12" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="55" y="124" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">a</text>
+<circle cx="127" cy="119" r="12" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="127" y="124" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">a</text>
+<circle cx="223" cy="119" r="12" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="223" y="124" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">b</text>
+<circle cx="295" cy="119" r="12" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="295" y="124" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">b</text>
+<text x="382" y="124" font-family="sans-serif" font-size="15" fill="#B6432C" font-weight="600" text-anchor="middle">0</text>
+<path d="M55.00 174.00L127.00 174.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M223.00 174.00L295.00 174.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M127.00 174.00L223.00 174.00" stroke="#006D68" stroke-width="4"/>
+<text x="175" y="165" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">2</text>
+<circle cx="55" cy="174" r="12" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="55" y="179" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">a</text>
+<circle cx="127" cy="174" r="12" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="127" y="179" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">a</text>
+<circle cx="223" cy="174" r="12" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="223" y="179" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">b</text>
+<circle cx="295" cy="174" r="12" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="295" y="179" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">b</text>
+<text x="382" y="179" font-family="sans-serif" font-size="15" fill="#006D68" font-weight="600" text-anchor="middle">2(a − b)²</text>
+</svg>

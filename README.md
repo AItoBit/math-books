@@ -44,9 +44,11 @@ The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](rev
 
 ## [Year 2](Year%202)
 
-The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
+The six courses contain **101 lessons, 463 named proofs and 273 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
 
 ### [Semester 1](Year%202/Semester%201)
+
+[Analysis on Manifolds](https://aitobit.github.io/math-books/read/manifolds/) connects 14 introductory models to 44 units of real and complex analysis. The [proof index](https://aitobit.github.io/math-books/verification/Manifolds/) links each of the 232 results to the printed page, Lean source and dependencies. See the [print guide](Year%202/Semester%201/manifolds/README.md).
 
 - **[Analysis on Manifolds](https://aitobit.github.io/math-books/MathBooks/Manifolds/)** ([PDF](Year%202/Semester%201/Manifolds.pdf)) ([Lean source](MathBooks/Manifolds.lean)) ([Read](https://aitobit.github.io/math-books/read/manifolds/)) ([EPUB](https://aitobit.github.io/math-books/read/manifolds/Manifolds.epub))
 - **[Abstract Algebra](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/)** ([PDF](Year%202/Semester%201/AbstractAlgebra.pdf)) ([Lean source](MathBooks/AbstractAlgebra.lean)) ([Read](https://aitobit.github.io/math-books/read/abstract-algebra/)) ([EPUB](https://aitobit.github.io/math-books/read/abstract-algebra/AbstractAlgebra.epub))
@@ -163,7 +165,7 @@ The [report](Year%201/Semester%201/linear-algebra/verification.json) maps every 
 
 ### Rebuild the Year 2 PDFs
 
-Install ReportLab 4.4.9 and put the regular and semibold TTFs of Source Sans 3 and Source Serif 4, plus JuliaMono Regular, in a font directory. The filenames are listed in [the typesetter](tools/print_year2.py). Then run
+For Analysis on Manifolds, follow the [XeLaTeX build](Year%202/Semester%201/manifolds/README.md). For the other five courses install ReportLab 4.4.9 and put the regular and semibold TTFs of Source Sans 3 and Source Serif 4, plus JuliaMono Regular, in a font directory. The filenames are listed in [the typesetter](tools/print_year2.py). Then run
 
 ~~~sh
 python tools/print_year2.py --fonts /path/to/fonts
@@ -205,7 +207,7 @@ python tools/build.py
 
 ### Rebuild the Year 2 PDFs
 
-Install ReportLab 4.4.9 and put the regular and semibold TTFs of Source Sans 3 and Source Serif 4, plus JuliaMono Regular, in a font directory. The filenames are listed in [the typesetter](tools/print_year2.py). Then run
+For Analysis on Manifolds, follow the [XeLaTeX build](Year%202/Semester%201/manifolds/README.md). For the other five courses install ReportLab 4.4.9 and put the regular and semibold TTFs of Source Sans 3 and Source Serif 4, plus JuliaMono Regular, in a font directory. The filenames are listed in [the typesetter](tools/print_year2.py). Then run
 
 ~~~sh
 python tools/print_year2.py --fonts /path/to/fonts

@@ -28,6 +28,7 @@ import catalog
 import library
 
 import year2
+import manifolds_site
 import third_year
 from study_site import stage_courses
 import json
@@ -50,7 +51,7 @@ BOOKS = {
     "Geometry": ("Geometry_in_Lean_4.pdf", first_courses.info("Geometry")["pages"], 8),
     "Operators": ("Linear_Algebra_with_Lean4.pdf", 260, 9),
     "Physics": ("Physics_in_Lean.pdf", physics.PAGES, 48),
-    "Manifolds": ("Manifolds.pdf", 199, 26),
+    "Manifolds": ("Manifolds.pdf", json.loads(manifolds_site.MAP.read_text(encoding="utf-8"))["pages"], 26),
     "AbstractAlgebra": ("AbstractAlgebra.pdf", 23, 18),
     "FiniteProbability": ("FiniteProbability.pdf", 22, 15),
     "ComplexPlane": ("ComplexPlane.pdf", 23, 14),
@@ -211,7 +212,7 @@ if __name__ == "__main__":
     workshops = first_year.check_workshops()
     linear_report = check_linear.check()
     physics_report = physics.check()
-    year2.check()
+    second_year = year2.check()
     report = third_year.audit()
     year4.audit()
     if os.name == "nt":
@@ -222,6 +223,7 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    manifolds_site.stage(OUT, second_year)
     stage_courses(OUT, report)
     linear_site.stage(OUT, linear_report)
     first_site.stage(OUT, "Geometry")

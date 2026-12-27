@@ -189,6 +189,8 @@ def bookmark(c, key, heading):
 
 
 def print_book(module, preview=False):
+    if module == "Manifolds":
+        raise ValueError("Run book.py in Year 2/Semester 1/manifolds for the combined course")
     semester = SEMESTERS[module]
     src = read(module)
     entries = inspect(module, src)
@@ -314,5 +316,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     for name, font in FONTS.items():
         fm.registerFont(TTFont(name, str(args.fonts / (font + ".ttf"))))
-    for module in args.modules or SEMESTERS:
+    for module in args.modules or [m for m in SEMESTERS if m != "Manifolds"]:
         print_book(module, args.preview)

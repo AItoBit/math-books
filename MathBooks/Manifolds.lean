@@ -59,7 +59,7 @@ A chart on a patch uses the points of that patch as its source.
 /-!
 ## 1. Changing coordinates
 
-[Page 3](books/Manifolds.pdf#page=3)
+[Page 8](books/Manifolds.pdf#page=8)
 
 Three charts describe the same patch. Can a detour through the middle chart change the final coordinate?
 
@@ -129,7 +129,7 @@ The inverse laws recover points. To track a whole neighborhood, we need to know 
 /-!
 ## 2. Transporting open sets
 
-[Page 4](books/Manifolds.pdf#page=4)
+[Page 10](books/Manifolds.pdf#page=10)
 
 If a target coordinate lies in an open set, which starting coordinates land there after the change of chart?
 
@@ -205,7 +205,7 @@ We pulled a set back through a map. For a slope, the target set will be a short 
 /-!
 ## 3. A derivative from a continuous slope
 
-[Page 5](books/Manifolds.pdf#page=5)
+[Page 12](books/Manifolds.pdf#page=12)
 
 The difference quotient for the square function is undefined at zero increment. What value fills the gap continuously?
 
@@ -333,7 +333,7 @@ Now let both coordinates move. Restricting the level function to a line brings u
 /-!
 ## 4. Recovering a tangent from two coordinates
 
-[Page 7](books/Manifolds.pdf#page=7)
+[Page 15](books/Manifolds.pdf#page=15)
 
 A line through a point of the parabola may leave the curve immediately. How can its first-order departure still vanish?
 
@@ -436,7 +436,7 @@ The level function measures vertical displacement from the graph. Use that displ
 /-!
 ## 5. Straightening a level set
 
-[Page 8](books/Manifolds.pdf#page=8)
+[Page 18](books/Manifolds.pdf#page=18)
 
 Can one change of coordinates turn the entire parabola into an axis and still let us recover every point of the plane?
 
@@ -511,7 +511,7 @@ The graph chart changes heights by a square. To isolate the effect of a change o
 /-!
 ## 6. Oriented area and linear substitution
 
-[Page 9](books/Manifolds.pdf#page=9)
+[Page 20](books/Manifolds.pdf#page=20)
 
 A shear turns a rectangle into a slanted parallelogram. Why does its signed area stay the same?
 
@@ -579,7 +579,7 @@ So far the matrix has acted on vectors. We can also move the matrix onto the rul
 /-!
 ## 7. Covectors and the wedge product
 
-[Page 10](books/Manifolds.pdf#page=10)
+[Page 22](books/Manifolds.pdf#page=22)
 
 Can we leave the input vectors in place and change the measuring covectors instead?
 
@@ -648,7 +648,7 @@ The wedge compares two pairings by subtraction. On a triangle we will compare tw
 /-!
 ## 8. Edge integrals and exterior differences
 
-[Page 11](books/Manifolds.pdf#page=11)
+[Page 24](books/Manifolds.pdf#page=24)
 
 If an edge records a change in height, can a detour through a third vertex alter the total change?
 
@@ -729,7 +729,7 @@ Place two triangles side by side. Look for the same spoke with opposite coeffici
 /-!
 ## 9. Stokes on a fan of triangles
 
-[Page 12](books/Manifolds.pdf#page=12)
+[Page 26](books/Manifolds.pdf#page=26)
 
 When we add the contributions of a whole fan of triangles, which spokes survive?
 
@@ -815,7 +815,7 @@ Potential differences give endpoint formulas for every path. We now reverse the 
 /-!
 ## 10. Detecting a potential
 
-[Page 14](books/Manifolds.pdf#page=14)
+[Page 28](books/Manifolds.pdf#page=28)
 
 If we know the values on every edge from one base point, how can we check whether they determine a potential?
 
@@ -901,7 +901,7 @@ A potential gives an exact increment on each edge. To approximate increments by 
 /-!
 ## 11. Partitions of arbitrarily small mesh
 
-[Page 16](books/Manifolds.pdf#page=16)
+[Page 30](books/Manifolds.pdf#page=30)
 
 Could a proposed integral pass every fine-partition test simply because there are no partitions fine enough?
 
@@ -993,7 +993,7 @@ Every positive scale now has a witness. We can ask how the sums behave for all c
 /-!
 ## 12. Defining the integral by tagged sums
 
-[Page 18](books/Manifolds.pdf#page=18)
+[Page 32](books/Manifolds.pdf#page=32)
 
 For a constant function, what changes in the sum when we move a tag from one end of its cell to the other?
 
@@ -1081,7 +1081,7 @@ For the function twice the input, moving a tag changes the rectangle height. Com
 /-!
 ## 13. Integrating a nonconstant derivative
 
-[Page 20](books/Manifolds.pdf#page=20)
+[Page 34](books/Manifolds.pdf#page=34)
 
 How can the total error stay small when a partition may contain arbitrarily many rectangles?
 
@@ -1186,7 +1186,7 @@ We have found one integral value. To exclude a second candidate, we must make bo
 /-!
 ## 14. Comparing two limits of sums
 
-[Page 22](books/Manifolds.pdf#page=22)
+[Page 36](books/Manifolds.pdf#page=36)
 
 Two proposed limits come with different mesh requirements. How can one partition test them both?
 
@@ -1278,7 +1278,7 @@ end MathBooks.Manifolds
 /-!
 ## 15. Linear maps and topology
 
-[Page 61](books/Manifolds.pdf#page=61)
+[Page 41](books/Manifolds.pdf#page=41)
 
 ### What does a projection forget?
 
@@ -1598,7 +1598,7 @@ end
 /-!
 ## 16. Differentiation
 
-[Page 62](books/Manifolds.pdf#page=62)
+[Page 51](books/Manifolds.pdf#page=51)
 
 ### When does a tangent predict a map?
 
@@ -1867,8 +1867,8 @@ theorem squareBranch :
     ∃ g : ℝ → ℝ, (∀ᶠ x in 𝓝 (2 : ℝ), g (x^2) = x) ∧
       HasStrictDerivAt g (4 : ℝ)⁻¹ 4 := by
   have h : HasStrictDerivAt (fun x : ℝ => x^2) 4 2 := by
-    convert! (hasStrictDerivAt_id (2 : ℝ)).pow 2 using 1 <;>
-      norm_num [id, Pi.pow_def]
+    convert! (hasStrictDerivAt_id (2 : ℝ)).pow 2 using 1
+    norm_num [id, Pi.pow_def]
   have nz : (4 : ℝ) ≠ 0 := by norm_num
   refine ⟨h.localInverse _ _ _ nz, h.eventually_left_inverse nz, ?_⟩
   convert h.to_localInverse nz using 1
@@ -2535,7 +2535,7 @@ end
 /-!
 ## 18. Changing coordinates
 
-[Page 64](books/Manifolds.pdf#page=64)
+[Page 77](books/Manifolds.pdf#page=77)
 
 ### Why does area acquire a factor?
 
@@ -2993,7 +2993,7 @@ end
 /-!
 ## 19. Curves and manifolds
 
-[Page 65](books/Manifolds.pdf#page=65)
+[Page 89](books/Manifolds.pdf#page=89)
 
 ### How can a curved graph look flat?
 
@@ -3398,7 +3398,7 @@ end
 /-!
 ## 20. Differential forms
 
-[Page 66](books/Manifolds.pdf#page=66)
+[Page 101](books/Manifolds.pdf#page=101)
 
 ### What can see the order of two vectors?
 
@@ -3592,8 +3592,8 @@ theorem wedgeTransform (p q : E →L[ℝ] ℝ) (u v : E)
     (a b c d : ℝ) :
     wedge (a • p + b • q) (c • p + d • q) u v =
       (a*d - b*c) * wedge p q u v := by
-  simp only [wedge, add_apply,
-    smul_apply, smul_eq_mul]
+  simp only [wedge, _root_.add_apply,
+    _root_.smul_apply, smul_eq_mul]
   ring
 
 /-!
@@ -3608,7 +3608,7 @@ Scope. The equality of signed values still holds when both areas vanish.
 
 theorem sumDifference (p q : E →L[ℝ] ℝ) (u v : E) :
     wedge (p + q) (p - q) u v = -2 * wedge p q u v := by
-  simp only [wedge, sub_apply, add_apply]
+  simp only [wedge, _root_.sub_apply, _root_.add_apply]
   ring
 
 /-!
@@ -3970,7 +3970,7 @@ end
 /-!
 ## 21. Orientation and Stokes
 
-[Page 67](books/Manifolds.pdf#page=67)
+[Page 117](books/Manifolds.pdf#page=117)
 
 ### Which pieces of a boundary survive?
 
@@ -4471,7 +4471,7 @@ end
 /-!
 ## 22. Potentials and periods
 
-[Page 68](books/Manifolds.pdf#page=68)
+[Page 131](books/Manifolds.pdf#page=131)
 
 ### Can local primitives be joined?
 
@@ -4705,7 +4705,7 @@ end
 /-!
 ## 23. Calculus in charts
 
-[Page 69](books/Manifolds.pdf#page=69)
+[Page 137](books/Manifolds.pdf#page=137)
 
 ### What does a coordinate change preserve?
 
@@ -4819,7 +4819,7 @@ end
 /-!
 ## 24. A period on a quotient space
 
-[Page 70](books/Manifolds.pdf#page=70)
+[Page 141](books/Manifolds.pdf#page=141)
 
 ### From local formulas to global information
 
@@ -4969,7 +4969,7 @@ end
 /-!
 ## 25. Measuring a curve with a varying metric
 
-[Page 71](books/Manifolds.pdf#page=71)
+[Page 145](books/Manifolds.pdf#page=145)
 
 -/
 
@@ -5108,7 +5108,7 @@ end
 /-!
 ## 26. Stokes on a parametrized patch
 
-[Page 72](books/Manifolds.pdf#page=72)
+[Page 148](books/Manifolds.pdf#page=148)
 
 -/
 
@@ -5229,5 +5229,5 @@ end Atlas.C12
 end
 
 /-!
-[Verification and proof index](books/Manifolds.pdf#page=199)
+[Verification and proof index](books/Manifolds.pdf#page=166)
 -/

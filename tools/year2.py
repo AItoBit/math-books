@@ -139,6 +139,9 @@ def check(update=False):
     if update:
         index.write_text(report, encoding="utf-8", newline="\n")
     elif report != index.read_text(encoding="utf-8"):
+        from difflib import unified_diff
+        print("\n".join(unified_diff(index.read_text(encoding="utf-8").splitlines(),
+                                     report.splitlines(), n=1)))
         raise ValueError("Stale proof index. Run python tools/year2.py --update and review the diff.")
     print(f"Checked {len(deps)} declarations. Axioms: {sorted(set().union(*deps.values()))}")
     return courses, deps

@@ -628,19 +628,23 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 
 | Chapter | Reader | Verso | Proofs |
 | --- | --- | --- | --- |
-| 1. Speed and bending | [Read chapter](https://aitobit.github.io/math-books/read/curves/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=1) | [Lean source](MathBooks/Curves.lean#L53) |
-| 2. Measuring a surface patch | [Read chapter](https://aitobit.github.io/math-books/read/curves/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=2) | [Lean source](MathBooks/Curves.lean#L169) |
-| 3. Reading curvature from the normal | [Read chapter](https://aitobit.github.io/math-books/read/curves/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=3) | [Lean source](MathBooks/Curves.lean#L263) |
-| 4. Geometry measured within the surface | [Read chapter](https://aitobit.github.io/math-books/read/curves/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=4) | [Lean source](MathBooks/Curves.lean#L373) |
-| 5. Focusing in the scalar Jacobi equation | [Read chapter](https://aitobit.github.io/math-books/read/curves/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=5) | [Lean source](MathBooks/Curves.lean#L485) |
-| 6. A point on a rolling rim | [Read chapter](https://aitobit.github.io/math-books/read/curves/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=6) | [Lean source](MathBooks/Curves.lean#L636) |
-| 7. A normal vector with a chosen sign | [Read chapter](https://aitobit.github.io/math-books/read/curves/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=7) | [Lean source](MathBooks/Curves.lean#L851) |
-| 8. When a defining equation hides a smooth surface | [Read chapter](https://aitobit.github.io/math-books/read/curves/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=8) | [Lean source](MathBooks/Curves.lean#L1058) |
-| 9. Area and the spherical grid | [Read chapter](https://aitobit.github.io/math-books/read/curves/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=9) | [Lean source](MathBooks/Curves.lean#L1228) |
-| 10. Four quadrics and a polar plane | [Read chapter](https://aitobit.github.io/math-books/read/curves/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=10) | [Lean source](MathBooks/Curves.lean#L1391) |
-| 11. Two measurements of curvature | [Read chapter](https://aitobit.github.io/math-books/read/curves/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=11) | [Lean source](MathBooks/Curves.lean#L1531) |
-| 12. The plane in moving coordinates | [Read chapter](https://aitobit.github.io/math-books/read/curves/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=12) | [Lean source](MathBooks/Curves.lean#L1688) |
-| 13. Turning every kernel vector into a velocity | [Read chapter](https://aitobit.github.io/math-books/read/curves/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=13) | [Lean source](MathBooks/Curves.lean#L1857) |
+| 1. Speed and bending | [Read chapter](https://aitobit.github.io/math-books/read/curves/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=1) | [Lean source](MathBooks/Curves.lean#L78) |
+| 2. Measuring a surface patch | [Read chapter](https://aitobit.github.io/math-books/read/curves/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=2) | [Lean source](MathBooks/Curves.lean#L219) |
+| 3. Reading curvature from the normal | [Read chapter](https://aitobit.github.io/math-books/read/curves/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=3) | [Lean source](MathBooks/Curves.lean#L334) |
+| 4. Geometry measured within the surface | [Read chapter](https://aitobit.github.io/math-books/read/curves/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=4) | [Lean source](MathBooks/Curves.lean#L460) |
+| 5. Focusing in the scalar Jacobi equation | [Read chapter](https://aitobit.github.io/math-books/read/curves/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=5) | [Lean source](MathBooks/Curves.lean#L584) |
+| 6. A point on a rolling rim | [Read chapter](https://aitobit.github.io/math-books/read/curves/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=6) | [Lean source](MathBooks/Curves.lean#L746) |
+| 7. A normal vector with a chosen sign | [Read chapter](https://aitobit.github.io/math-books/read/curves/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=7) | [Lean source](MathBooks/Curves.lean#L990) |
+| 8. When a defining equation hides a smooth surface | [Read chapter](https://aitobit.github.io/math-books/read/curves/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=8) | [Lean source](MathBooks/Curves.lean#L1225) |
+| 9. Area and the spherical grid | [Read chapter](https://aitobit.github.io/math-books/read/curves/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=9) | [Lean source](MathBooks/Curves.lean#L1418) |
+| 10. Four quadrics and a polar plane | [Read chapter](https://aitobit.github.io/math-books/read/curves/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=10) | [Lean source](MathBooks/Curves.lean#L1594) |
+| 11. Two measurements of curvature | [Read chapter](https://aitobit.github.io/math-books/read/curves/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=11) | [Lean source](MathBooks/Curves.lean#L1750) |
+| 12. The plane in moving coordinates | [Read chapter](https://aitobit.github.io/math-books/read/curves/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=12) | [Lean source](MathBooks/Curves.lean#L1932) |
+| 13. Turning every kernel vector into a velocity | [Read chapter](https://aitobit.github.io/math-books/read/curves/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=13) | [Lean source](MathBooks/Curves.lean#L2132) |
+| 14. Distance as a parameter | [Read chapter](https://aitobit.github.io/math-books/read/curves/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=14) | [Lean source](MathBooks/Curves.lean#L2299) |
+| 15. The turning of a plane curve | [Read chapter](https://aitobit.github.io/math-books/read/curves/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=15) | [Lean source](MathBooks/Curves.lean#L2492) |
+| 16. How close can a geodesic come to the axis? | [Read chapter](https://aitobit.github.io/math-books/read/curves/16/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=16) | [Lean source](MathBooks/Curves.lean#L2726) |
+| 17. Total curvature on a sphere and a ring torus | [Read chapter](https://aitobit.github.io/math-books/read/curves/17/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=17) | [Lean source](MathBooks/Curves.lean#L2893) |
 
 ## Fourier Analysis
 

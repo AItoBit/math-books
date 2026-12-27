@@ -66,7 +66,9 @@ The six courses contain **106 lessons, 429 named proofs and 220 pages**. Each le
 
 ## [Year 3](Year%203)
 
-These nine English volumes cover **162 chapters and 1325 named Lean proofs**. Each of the 263 exercises and 157 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
+[Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/read/curves/) now has 17 chapters, 144 results and ten figures. The [proof and page guide](Year%203/Semester%202/Curves-guide.md) links each declaration to the PDF and the Lean manuscript.
+
+These nine English volumes cover **166 chapters and 1363 named Lean proofs**. Each of the 268 exercises and 161 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
 
 ### [Semester 1](Year%203/Semester%201)
 
@@ -106,7 +108,7 @@ In [Numerical Analysis](https://aitobit.github.io/math-books/read/numerical/), f
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 671 chapters, lessons and parts across 3,983 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes. The [chapter index](CHAPTERS.md) links each chapter to its reader and Lean source. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 

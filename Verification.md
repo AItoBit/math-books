@@ -1,6 +1,6 @@
 # Year 2 proof index
 
-Lean checks **274 named statements** in these six courses. Select a declaration to read its exact hypotheses and proof. Each lesson states the domain of the result. A finite calculation or a result over rational numbers has only the scope specified there.
+Lean checks **339 named statements** in these six courses. Select a declaration to read its exact hypotheses and proof. Each lesson states the domain of the result. A finite calculation or a result over rational numbers has only the scope specified there.
 
 Run `python tools/year2.py` from the project root. This builds the modules, checks the statement and solution labels, queries `#print axioms` and compares this index with the sources. The table records the transitive foundational dependencies reported by Lean. The check does not assess the English prose or any other collection of exercises.
 
@@ -117,61 +117,126 @@ Toolchain · `leanprover/lean4:v4.36.0`
 | 18 | Theorem | [`determinantLaw`](MathBooks/AbstractAlgebra.lean#L1195) | Classical.choice, Quot.sound, propext |
 | 18 | Workshop | [`recoverDeterminant`](MathBooks/AbstractAlgebra.lean#L1217) | Classical.choice, Quot.sound, propext |
 
-## Probability
+## Finite Probability
 
-49 proofs · SHA-256 of UTF-8 source with LF endings `84ec029f6d02c50b2c022fae97b496ace176fec24b585d0f09ab74b198380e2f`
+114 proofs · SHA-256 of UTF-8 source with LF endings `86721ce1d6c971d7f16c5b9a6ea4c64b3259ae86f6e1bbfaf6b8cda8b3c0cbc0`
 
 | Lesson | Kind | Declaration | Axioms |
 | ---: | --- | --- | --- |
-| 1 | Lemma | [`totalAdd`](MathBooks/FiniteProbability.lean#L56) | Classical.choice, Quot.sound, propext |
-| 1 | Lemma | [`totalScale`](MathBooks/FiniteProbability.lean#L74) | Classical.choice, Quot.sound, propext |
-| 1 | Exercise | [`totalMono`](MathBooks/FiniteProbability.lean#L95) | Classical.choice, Quot.sound, propext |
-| 2 | Lemma | [`meanConstant`](MathBooks/FiniteProbability.lean#L139) | Classical.choice, Quot.sound, propext |
-| 2 | Theorem | [`bounds`](MathBooks/FiniteProbability.lean#L152) | Classical.choice, Quot.sound, propext |
-| 2 | Example | [`switchMass`](MathBooks/FiniteProbability.lean#L173) | Classical.choice, Quot.sound, propext |
-| 2 | Exercise | [`switchPayoff`](MathBooks/FiniteProbability.lean#L190) | Classical.choice, Quot.sound, propext |
-| 3 | Lemma | [`complement`](MathBooks/FiniteProbability.lean#L215) | Classical.choice, Quot.sound, propext |
-| 3 | Theorem | [`inclusionExclusion`](MathBooks/FiniteProbability.lean#L232) | Classical.choice, Quot.sound, propext |
-| 3 | Exercise | [`unionBound`](MathBooks/FiniteProbability.lean#L250) | Classical.choice, Quot.sound, propext |
-| 4 | Lemma | [`productRule`](MathBooks/FiniteProbability.lean#L280) | Classical.choice, Quot.sound, propext |
-| 4 | Theorem | [`bayes`](MathBooks/FiniteProbability.lean#L294) | Classical.choice, Quot.sound, propext |
-| 4 | Workshop | [`totalProbability`](MathBooks/FiniteProbability.lean#L312) | Classical.choice, Quot.sound, propext |
-| 5 | Lemma | [`symmetry`](MathBooks/FiniteProbability.lean#L346) | Classical.choice, Quot.sound, propext |
-| 5 | Theorem | [`unchanged`](MathBooks/FiniteProbability.lean#L362) | Classical.choice, Quot.sound, propext |
-| 5 | Exercise | [`independentSelf`](MathBooks/FiniteProbability.lean#L384) | Classical.choice, Quot.sound, propext |
-| 6 | Lemma | [`transfer`](MathBooks/FiniteProbability.lean#L425) | Classical.choice, Quot.sound, propext |
-| 6 | Theorem | [`pushMass`](MathBooks/FiniteProbability.lean#L442) | Classical.choice, Quot.sound, propext |
-| 6 | Exercise | [`preimage`](MathBooks/FiniteProbability.lean#L461) | Classical.choice, Quot.sound, propext |
-| 7 | Lemma | [`expandCost`](MathBooks/FiniteProbability.lean#L491) | Classical.choice, Quot.sound, propext |
-| 7 | Theorem | [`varianceFormula`](MathBooks/FiniteProbability.lean#L512) | Classical.choice, Quot.sound, propext |
-| 7 | Workshop | [`bestPrediction`](MathBooks/FiniteProbability.lean#L530) | Classical.choice, Quot.sound, propext |
-| 8 | Lemma | [`covarianceSymm`](MathBooks/FiniteProbability.lean#L563) | Classical.choice, Quot.sound, propext |
-| 8 | Theorem | [`varianceSum`](MathBooks/FiniteProbability.lean#L579) | Classical.choice, Quot.sound, propext |
-| 8 | Exercise | [`independentCount`](MathBooks/FiniteProbability.lean#L602) | Classical.choice, Quot.sound, propext |
-| 9 | Lemma | [`block`](MathBooks/FiniteProbability.lean#L638) | Classical.choice, Quot.sound, propext |
-| 9 | Theorem | [`tower`](MathBooks/FiniteProbability.lean#L651) | Classical.choice, Quot.sound, propext |
-| 9 | Workshop | [`equalBlocks`](MathBooks/FiniteProbability.lean#L672) | Classical.choice, Quot.sound, propext |
-| 10 | Lemma | [`indicatorBound`](MathBooks/FiniteProbability.lean#L700) | Classical.choice, Quot.sound, propext |
-| 10 | Theorem | [`markov`](MathBooks/FiniteProbability.lean#L717) | Classical.choice, Quot.sound, propext |
-| 10 | Exercise | [`sharpBound`](MathBooks/FiniteProbability.lean#L736) | Classical.choice, Quot.sound, propext |
-| 11 | Lemma | [`squareNonnegative`](MathBooks/FiniteProbability.lean#L764) | Classical.choice, Quot.sound, propext |
-| 11 | Theorem | [`chebyshev`](MathBooks/FiniteProbability.lean#L780) | Classical.choice, Quot.sound, propext |
-| 11 | Workshop | [`zeroSpread`](MathBooks/FiniteProbability.lean#L798) | Classical.choice, Quot.sound, propext |
-| 12 | Lemma | [`sumMean`](MathBooks/FiniteProbability.lean#L837) | Classical.choice, Quot.sound, propext |
-| 12 | Theorem | [`sumVariance`](MathBooks/FiniteProbability.lean#L859) | Classical.choice, Quot.sound, propext |
-| 12 | Exercise | [`sampleBound`](MathBooks/FiniteProbability.lean#L884) | Classical.choice, Quot.sound, propext |
-| 13 | Lemma | [`dropMass`](MathBooks/FiniteProbability.lean#L928) | Classical.choice, Quot.sound, propext |
-| 13 | Theorem | [`finiteWaiting`](MathBooks/FiniteProbability.lean#L942) | Classical.choice, Quot.sound, propext |
-| 13 | Workshop | [`memoryless`](MathBooks/FiniteProbability.lean#L961) | Classical.choice, Quot.sound, propext |
-| 14 | Lemma | [`validStep`](MathBooks/FiniteProbability.lean#L995) | Classical.choice, Quot.sound, propext |
-| 14 | Theorem | [`balance`](MathBooks/FiniteProbability.lean#L1017) | Classical.choice, Quot.sound, propext |
-| 14 | Exercise | [`stepDifference`](MathBooks/FiniteProbability.lean#L1032) | Classical.choice, Quot.sound, propext |
-| 15 | Lemma | [`validRatio`](MathBooks/FiniteProbability.lean#L1062) | Classical.choice, Quot.sound, propext |
-| 15 | Theorem | [`targetStationary`](MathBooks/FiniteProbability.lean#L1086) | Classical.choice, Quot.sound, propext |
-| 15 | Exercise | [`uniqueStationary`](MathBooks/FiniteProbability.lean#L1104) | Classical.choice, Quot.sound, propext |
-| 15 | Example | [`alternating`](MathBooks/FiniteProbability.lean#L1121) | Classical.choice, Quot.sound, propext |
-| 15 | Lemma | [`evenOddMass`](MathBooks/FiniteProbability.lean#L1143) | Classical.choice, Quot.sound, propext |
-| 15 | Workshop | [`flipHasNoLimit`](MathBooks/FiniteProbability.lean#L1169) | Classical.choice, Quot.sound, propext |
+| 1 | Lemma | [`totalAdd`](MathBooks/FiniteProbability.lean#L76) | Classical.choice, Quot.sound, propext |
+| 1 | Lemma | [`totalScale`](MathBooks/FiniteProbability.lean#L94) | Classical.choice, Quot.sound, propext |
+| 1 | Exercise | [`totalMono`](MathBooks/FiniteProbability.lean#L115) | Classical.choice, Quot.sound, propext |
+| 1 | Example | [`shipments`](MathBooks/FiniteProbability.lean#L136) | Classical.choice, Quot.sound, propext |
+| 1 | Workshop | [`mergeRows`](MathBooks/FiniteProbability.lean#L152) | Classical.choice, Quot.sound, propext |
+| 2 | Lemma | [`meanConstant`](MathBooks/FiniteProbability.lean#L195) | Classical.choice, Quot.sound, propext |
+| 2 | Theorem | [`bounds`](MathBooks/FiniteProbability.lean#L208) | Classical.choice, Quot.sound, propext |
+| 2 | Example | [`switchMass`](MathBooks/FiniteProbability.lean#L229) | Classical.choice, Quot.sound, propext |
+| 2 | Exercise | [`switchPayoff`](MathBooks/FiniteProbability.lean#L246) | Classical.choice, Quot.sound, propext |
+| 2 | Theorem | [`eventMono`](MathBooks/FiniteProbability.lean#L258) | Classical.choice, Quot.sound, propext |
+| 2 | Exercise | [`endpoints`](MathBooks/FiniteProbability.lean#L276) | Classical.choice, Quot.sound, propext |
+| 3 | Lemma | [`complement`](MathBooks/FiniteProbability.lean#L301) | Classical.choice, Quot.sound, propext |
+| 3 | Theorem | [`inclusionExclusion`](MathBooks/FiniteProbability.lean#L318) | Classical.choice, Quot.sound, propext |
+| 3 | Exercise | [`unionBound`](MathBooks/FiniteProbability.lean#L336) | Classical.choice, Quot.sound, propext |
+| 3 | Corollary | [`disjointAdd`](MathBooks/FiniteProbability.lean#L349) | Classical.choice, Quot.sound, propext |
+| 3 | Example | [`inspectionMass`](MathBooks/FiniteProbability.lean#L367) | Classical.choice, Quot.sound, propext |
+| 3 | Workshop | [`defectiveOrFlagged`](MathBooks/FiniteProbability.lean#L387) | Classical.choice, Quot.sound, propext |
+| 4 | Lemma | [`productRule`](MathBooks/FiniteProbability.lean#L414) | Classical.choice, Quot.sound, propext |
+| 4 | Theorem | [`bayes`](MathBooks/FiniteProbability.lean#L428) | Classical.choice, Quot.sound, propext |
+| 4 | Workshop | [`totalProbability`](MathBooks/FiniteProbability.lean#L446) | Classical.choice, Quot.sound, propext |
+| 4 | Example | [`alarmPosterior`](MathBooks/FiniteProbability.lean#L467) | Classical.choice, Quot.sound, propext |
+| 4 | Exercise | [`quietPosterior`](MathBooks/FiniteProbability.lean#L484) | Classical.choice, Quot.sound, propext |
+| 5 | Lemma | [`symmetry`](MathBooks/FiniteProbability.lean#L509) | Classical.choice, Quot.sound, propext |
+| 5 | Theorem | [`unchanged`](MathBooks/FiniteProbability.lean#L525) | Classical.choice, Quot.sound, propext |
+| 5 | Exercise | [`independentSelf`](MathBooks/FiniteProbability.lean#L547) | Classical.choice, Quot.sound, propext |
+| 5 | Example | [`bitsMass`](MathBooks/FiniteProbability.lean#L568) | Classical.choice, Quot.sound, propext |
+| 5 | Workshop | [`parityTrap`](MathBooks/FiniteProbability.lean#L592) | Classical.choice, Quot.sound, propext |
+| 6 | Lemma | [`transfer`](MathBooks/FiniteProbability.lean#L628) | Classical.choice, Quot.sound, propext |
+| 6 | Theorem | [`pushMass`](MathBooks/FiniteProbability.lean#L645) | Classical.choice, Quot.sound, propext |
+| 6 | Exercise | [`preimage`](MathBooks/FiniteProbability.lean#L664) | Classical.choice, Quot.sound, propext |
+| 6 | Example | [`hitsLaw`](MathBooks/FiniteProbability.lean#L679) | Classical.choice, Quot.sound, propext |
+| 6 | Theorem | [`recode`](MathBooks/FiniteProbability.lean#L695) | Classical.choice, Quot.sound, propext |
+| 7 | Lemma | [`expandCost`](MathBooks/FiniteProbability.lean#L725) | Classical.choice, Quot.sound, propext |
+| 7 | Theorem | [`varianceFormula`](MathBooks/FiniteProbability.lean#L746) | Classical.choice, Quot.sound, propext |
+| 7 | Workshop | [`bestPrediction`](MathBooks/FiniteProbability.lean#L763) | Classical.choice, Quot.sound, propext |
+| 7 | Corollary | [`optimalIff`](MathBooks/FiniteProbability.lean#L782) | Classical.choice, Quot.sound, propext |
+| 7 | Example | [`switchRisk`](MathBooks/FiniteProbability.lean#L803) | Classical.choice, Quot.sound, propext |
+| 8 | Lemma | [`covarianceSymm`](MathBooks/FiniteProbability.lean#L830) | Classical.choice, Quot.sound, propext |
+| 8 | Theorem | [`varianceSum`](MathBooks/FiniteProbability.lean#L846) | Classical.choice, Quot.sound, propext |
+| 8 | Exercise | [`independentCount`](MathBooks/FiniteProbability.lean#L869) | Classical.choice, Quot.sound, propext |
+| 8 | Example | [`cancellation`](MathBooks/FiniteProbability.lean#L896) | Classical.choice, Quot.sound, propext |
+| 8 | Theorem | [`covSelf`](MathBooks/FiniteProbability.lean#L910) | Classical.choice, Quot.sound, propext |
+| 9 | Lemma | [`block`](MathBooks/FiniteProbability.lean#L937) | Classical.choice, Quot.sound, propext |
+| 9 | Theorem | [`tower`](MathBooks/FiniteProbability.lean#L950) | Classical.choice, Quot.sound, propext |
+| 9 | Workshop | [`equalBlocks`](MathBooks/FiniteProbability.lean#L971) | Classical.choice, Quot.sound, propext |
+| 9 | Example | [`inspectionMeans`](MathBooks/FiniteProbability.lean#L989) | Classical.choice, Quot.sound, propext |
+| 10 | Lemma | [`indicatorBound`](MathBooks/FiniteProbability.lean#L1016) | Classical.choice, Quot.sound, propext |
+| 10 | Theorem | [`markov`](MathBooks/FiniteProbability.lean#L1033) | Classical.choice, Quot.sound, propext |
+| 10 | Exercise | [`sharpBound`](MathBooks/FiniteProbability.lean#L1052) | Classical.choice, Quot.sound, propext |
+| 10 | Workshop | [`signedCounterexample`](MathBooks/FiniteProbability.lean#L1069) | Classical.choice, Quot.sound, propext |
+| 11 | Lemma | [`squareNonnegative`](MathBooks/FiniteProbability.lean#L1096) | Classical.choice, Quot.sound, propext |
+| 11 | Theorem | [`chebyshev`](MathBooks/FiniteProbability.lean#L1112) | Classical.choice, Quot.sound, propext |
+| 11 | Workshop | [`zeroSpread`](MathBooks/FiniteProbability.lean#L1130) | Classical.choice, Quot.sound, propext |
+| 11 | Example | [`tightChebyshev`](MathBooks/FiniteProbability.lean#L1152) | Classical.choice, Quot.sound, propext |
+| 12 | Lemma | [`sumMean`](MathBooks/FiniteProbability.lean#L1182) | Classical.choice, Quot.sound, propext |
+| 12 | Theorem | [`sumVariance`](MathBooks/FiniteProbability.lean#L1204) | Classical.choice, Quot.sound, propext |
+| 12 | Exercise | [`sampleBound`](MathBooks/FiniteProbability.lean#L1232) | Classical.choice, Quot.sound, propext |
+| 12 | Workshop | [`twoReadingTest`](MathBooks/FiniteProbability.lean#L1264) | Classical.choice, Quot.sound, propext |
+| 13 | Lemma | [`dropMass`](MathBooks/FiniteProbability.lean#L1311) | Classical.choice, Quot.sound, propext |
+| 13 | Theorem | [`finiteWaiting`](MathBooks/FiniteProbability.lean#L1325) | Classical.choice, Quot.sound, propext |
+| 13 | Workshop | [`memoryless`](MathBooks/FiniteProbability.lean#L1344) | Classical.choice, Quot.sound, propext |
+| 13 | Corollary | [`residualSurvival`](MathBooks/FiniteProbability.lean#L1361) | Classical.choice, Quot.sound, propext |
+| 13 | Example | [`threeTrials`](MathBooks/FiniteProbability.lean#L1376) | Classical.choice, Quot.sound, propext |
+| 14 | Lemma | [`validStep`](MathBooks/FiniteProbability.lean#L1406) | Classical.choice, Quot.sound, propext |
+| 14 | Theorem | [`balance`](MathBooks/FiniteProbability.lean#L1428) | Classical.choice, Quot.sound, propext |
+| 14 | Exercise | [`stepDifference`](MathBooks/FiniteProbability.lean#L1443) | Classical.choice, Quot.sound, propext |
+| 14 | Theorem | [`stationaryFormula`](MathBooks/FiniteProbability.lean#L1457) | Classical.choice, Quot.sound, propext |
+| 14 | Example | [`balanceCases`](MathBooks/FiniteProbability.lean#L1477) | Classical.choice, Quot.sound, propext |
+| 15 | Lemma | [`validRatio`](MathBooks/FiniteProbability.lean#L1506) | Classical.choice, Quot.sound, propext |
+| 15 | Theorem | [`targetStationary`](MathBooks/FiniteProbability.lean#L1530) | Classical.choice, Quot.sound, propext |
+| 15 | Exercise | [`uniqueStationary`](MathBooks/FiniteProbability.lean#L1548) | Classical.choice, Quot.sound, propext |
+| 15 | Example | [`alternating`](MathBooks/FiniteProbability.lean#L1565) | Classical.choice, Quot.sound, propext |
+| 15 | Lemma | [`evenOddMass`](MathBooks/FiniteProbability.lean#L1587) | Classical.choice, Quot.sound, propext |
+| 15 | Workshop | [`flipHasNoLimit`](MathBooks/FiniteProbability.lean#L1613) | Classical.choice, Quot.sound, propext |
+| 15 | Exercise | [`samplerThird`](MathBooks/FiniteProbability.lean#L1636) | Classical.choice, Quot.sound, propext |
+| 16 | Lemma | [`expandLocalCost`](MathBooks/FiniteProbability.lean#L1679) | Classical.choice, Quot.sound, propext |
+| 16 | Theorem | [`localPenalty`](MathBooks/FiniteProbability.lean#L1717) | Classical.choice, Quot.sound, propext |
+| 16 | Example | [`delayMass`](MathBooks/FiniteProbability.lean#L1735) | Classical.choice, Quot.sound, propext |
+| 16 | Example | [`alarmPrediction`](MathBooks/FiniteProbability.lean#L1755) | Classical.choice, Quot.sound, propext |
+| 16 | Exercise | [`uniqueLocalForecast`](MathBooks/FiniteProbability.lean#L1774) | Classical.choice, Quot.sound, propext |
+| 17 | Lemma | [`gapIdentity`](MathBooks/FiniteProbability.lean#L1811) | Classical.choice, Quot.sound, propext |
+| 17 | Theorem | [`totalVariance`](MathBooks/FiniteProbability.lean#L1832) | Classical.choice, Quot.sound, propext |
+| 17 | Example | [`delayVariance`](MathBooks/FiniteProbability.lean#L1860) | Classical.choice, Quot.sound, propext |
+| 17 | Workshop | [`withinBound`](MathBooks/FiniteProbability.lean#L1878) | Classical.choice, Quot.sound, propext |
+| 18 | Lemma | [`splitTotal`](MathBooks/FiniteProbability.lean#L1925) | Classical.choice, Quot.sound, propext |
+| 18 | Theorem | [`splitMass`](MathBooks/FiniteProbability.lean#L1944) | Classical.choice, Quot.sound, propext |
+| 18 | Theorem | [`freshTrial`](MathBooks/FiniteProbability.lean#L1964) | Classical.choice, Quot.sound, propext |
+| 18 | Example | [`switchAndTrial`](MathBooks/FiniteProbability.lean#L1992) | Classical.choice, Quot.sound, propext |
+| 18 | Exercise | [`splitLength`](MathBooks/FiniteProbability.lean#L2006) | Classical.choice, Quot.sound, propext |
+| 19 | Lemma | [`nextMean`](MathBooks/FiniteProbability.lean#L2048) | Classical.choice, Quot.sound, propext |
+| 19 | Theorem | [`pascalMass`](MathBooks/FiniteProbability.lean#L2067) | Classical.choice, Quot.sound, propext |
+| 19 | Exercise | [`noSuccess`](MathBooks/FiniteProbability.lean#L2088) | Classical.choice, Quot.sound, propext |
+| 19 | Lemma | [`impossibleCount`](MathBooks/FiniteProbability.lean#L2111) | Classical.choice, Quot.sound, propext |
+| 19 | Theorem | [`binomialMass`](MathBooks/FiniteProbability.lean#L2149) | Classical.choice, Quot.sound, propext |
+| 19 | Example | [`twoOfThree`](MathBooks/FiniteProbability.lean#L2180) | Classical.choice, Quot.sound, propext |
+| 20 | Lemma | [`countMean`](MathBooks/FiniteProbability.lean#L2211) | Classical.choice, Quot.sound, propext |
+| 20 | Lemma | [`shiftedSquare`](MathBooks/FiniteProbability.lean#L2233) | Classical.choice, Quot.sound, propext |
+| 20 | Theorem | [`countVariance`](MathBooks/FiniteProbability.lean#L2255) | Classical.choice, Quot.sound, propext |
+| 20 | Theorem | [`frequencyRisk`](MathBooks/FiniteProbability.lean#L2278) | Classical.choice, Quot.sound, propext |
+| 20 | Example | [`fairRisk`](MathBooks/FiniteProbability.lean#L2299) | Classical.choice, Quot.sound, propext |
+| 20 | Workshop | [`uniformRisk`](MathBooks/FiniteProbability.lean#L2319) | Classical.choice, Quot.sound, propext |
+| 20 | Lemma | [`largeEnough`](MathBooks/FiniteProbability.lean#L2338) | Classical.choice, Quot.sound, propext |
+| 20 | Theorem | [`bernoulliWeakLaw`](MathBooks/FiniteProbability.lean#L2364) | Classical.choice, Quot.sound, propext |
+| 21 | Lemma | [`affineMean`](MathBooks/FiniteProbability.lean#L2405) | Classical.choice, Quot.sound, propext |
+| 21 | Theorem | [`affineVariance`](MathBooks/FiniteProbability.lean#L2421) | Classical.choice, Quot.sound, propext |
+| 21 | Theorem | [`walkMoments`](MathBooks/FiniteProbability.lean#L2444) | Classical.choice, Quot.sound, propext |
+| 21 | Example | [`eightSteps`](MathBooks/FiniteProbability.lean#L2460) | Classical.choice, Quot.sound, propext |
+| 21 | Workshop | [`returnMass`](MathBooks/FiniteProbability.lean#L2480) | Classical.choice, Quot.sound, propext |
+| 22 | Lemma | [`validTrajectory`](MathBooks/FiniteProbability.lean#L2523) | Classical.choice, Quot.sound, propext |
+| 22 | Theorem | [`equilibrium`](MathBooks/FiniteProbability.lean#L2540) | Classical.choice, Quot.sound, propext |
+| 22 | Lemma | [`decayEstimate`](MathBooks/FiniteProbability.lean#L2570) | Classical.choice, Quot.sound, propext |
+| 22 | Theorem | [`twoStateMixing`](MathBooks/FiniteProbability.lean#L2602) | Classical.choice, Quot.sound, propext |
+| 22 | Example | [`oscillatingApproach`](MathBooks/FiniteProbability.lean#L2647) | Classical.choice, Quot.sound, propext |
+| 22 | Exercise | [`frozenChain`](MathBooks/FiniteProbability.lean#L2664) | Classical.choice, Quot.sound, propext |
 
 ## Complex Analysis
 

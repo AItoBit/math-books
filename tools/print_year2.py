@@ -16,6 +16,8 @@ from reportlab.lib.colors import HexColor
 
 from year2 import DOC, HEADING, LINK, ROOT, SEMESTERS, THEOREM, inspect, read
 from year2_figures import diagram
+import complex_figures
+import complex_index
 
 W, H, L, R = 600, 840, 50, 550
 INK, MUTED, RULE, MIST = "#142D3A", "#405968", "#D6E1E3", "#F2F6F7"
@@ -101,6 +103,9 @@ def codebox(c, top, text, scale, accent):
 
 def draw_group(c, y, group, scale, accent):
     for kind, body in group:
+        if kind == "figure":
+            y = complex_figures.print_figure(c, y, body, paragraph, label)
+            continue
         if kind == "code":
             y = codebox(c, y, body, scale, accent)
             continue
@@ -228,6 +233,8 @@ def print_book(module, preview=False):
     c.showPage()
     pages, first, at = [], [], {}
     for i, (heading, scope, groups) in enumerate(lessons, 1):
+        if module == "ComplexPlane" and i in complex_figures.NOTES:
+            groups.insert(0, [("figure", i)])
         first.append(3 + len(pages))
         for j, (blocks, factor) in enumerate(paginate(scope, groups, accent)):
             for block in blocks:
@@ -237,16 +244,19 @@ def print_book(module, preview=False):
                             at[name] = 3 + len(pages)
             pages.append((i, j, heading, scope, blocks, factor))
     assert set(at) == {e.name for e in entries}
-    end = 3 + len(pages)
+    end = 3 + len(pages) + int(module == "ComplexPlane")
     bookmark(c, "contents", "Contents and reading routes")
     nav(c, title, 2, accent)
     label(c, L, 742, "Contents and reading routes", "title", 26)
+    if module == "ComplexPlane":
+        label(c, R, 744, "Subject index  ›", "bold", 11, accent, "right")
+        c.linkRect("", "topics", (R-97, 736, R, 762), thickness=0)
     y = 714
     for p in intro.split("\n\n"):
         y = paragraph(c, L, y, p, "text", 11.6, R-L, 15.6) - 7
     y -= 18
     step = min(31, (y-67) / (len(lessons)+1))
-    if step < 20:
+    if step < (17 if module == "ComplexPlane" else 20):
         raise ValueError(f"{module}: shorten the introduction")
     for i, ((heading, _, _), pg) in enumerate(zip(lessons + [("Verification and proof index", "", [])],
                                                   first + [end]), 1):
@@ -271,6 +281,11 @@ def print_book(module, preview=False):
         for group in blocks:
             y = draw_group(c, y, group, factor, accent)
         c.showPage()
+    if module == "ComplexPlane":
+        bookmark(c, "topics", "Subject index and notation")
+        nav(c, title, end - 1, accent)
+        complex_index.print_topics(c, at, label, paragraph, accent)
+        c.showPage()
     bookmark(c, "index", "Verification and proof index")
     nav(c, title, end, accent)
     label(c, L, 745, "Verification and proof index", "title", 26)
@@ -286,7 +301,7 @@ def print_book(module, preview=False):
     y -= 30
     rows = (len(entries) + 1) // 2
     step = min((y-69)/rows, 23)
-    assert step > 14
+    assert step > (12 if module == "ComplexPlane" else 14)
     for n, (name, pg) in enumerate(sorted(at.items(), key=lambda item: item[0].lower())):
         x = L + (n//rows) * 261
         top = y - step * (n % rows)

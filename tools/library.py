@@ -177,7 +177,7 @@ def resources(b, chapter=0):
         if chapter:
             links.append(f'<a href="Chapter.lean" download="Lesson{chapter}.lean">Lean through lesson {chapter}</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.zip">Lean project</a>')
-    elif m == "TopologySeminar":
+    elif m in {"ComplexPlane", "TopologySeminar"}:
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
@@ -347,9 +347,9 @@ def build(out: Path, books: dict):
             intro, *chapters = discrete_site.reader_sections(here)
         else:
             intro, *chapters = sections(origin)
-        if module == "TopologySeminar":
-            import seminar_site
-            chapters = seminar_site.stage(out, chapters)
+        if module == "ComplexPlane":
+            import complex_site
+            complex_site.check(chapters)
         if module == "Physics":
             from physics import check_reader
             check_reader(chapters)
@@ -361,6 +361,9 @@ def build(out: Path, books: dict):
             first_site.check_reader(module, chapters)
         if len(chapters) != count or len(b["chapters"]) != count or b["pages"][-1] > b["length"]:
             raise ValueError(f"Check chapter counts in {module}")
+        if module == "TopologySeminar":
+            import seminar_site
+            chapters = seminar_site.stage(out, chapters)
         image = cover(b, pos)
         write(here / "cover.svg", image)
         write(here / "index.html", guide(b, intro))

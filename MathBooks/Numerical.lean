@@ -30,21 +30,47 @@ Reading routes. For approximation, follow Chapters 1, 2 and 4 from a
 single unknown to a fit to many observations. For dynamics, take Chapters
 1, 3 and 6 and compare error propagation at each step. For linear algebra,
 begin with Chapter 4 and apply its residual estimates to Chapter 5.
+For a complete study of root finding, take Chapters 1, 7, 8, 9, 10
+and 11 in order. Keep a record of what is actually known after each
+step. A sign, a small residual and a small change in the iterate answer
+three different questions.
+
+How to read the proofs. A universal statement must survive every
+admissible input. For an implication, assume its hypotheses and derive
+the conclusion. For an equivalence, check both implications. For a
+recurrence, verify the starting state and show that the property at
+step n gives it at step n + 1. This last technique is induction. The
+property that survives each step is called an invariant.
+
+Notation. The natural numbers ℕ include zero. Integers ℤ allow negative
+values, rationals ℚ allow fractions and the real numbers ℝ allow limits.
+An arrow from one type to another specifies a function. Read f x as
+f evaluated at x. Read ∀ as for every, ∃ as there exists, ∧ as and,
+∨ as or, and ↔ as if and only if. A pair stores two values, with
+projections .1 and .2 in that order. In a proof of a conjunction these
+same projections select the first and second claims.
 
 Conventions. The data are exact real or rational numbers unless a result
 specifies a more general algebraic structure. A field permits division by
 any nonzero element. A ring permits addition, subtraction and multiplication.
 A semiring permits addition and multiplication. All have zero and one here.
 Theorems using a quotient state the nonvanishing assumptions needed for
-cancellation. None of the error estimates includes machine rounding.
+cancellation. We model some perturbations explicitly. We do not assume
+a particular machine format or a rounding policy.
 -/
 
 /-!
 ## 1. Error budgets and scalar equations
 
+Suppose a sensor reports 32.5 and the reference value is 32. Would
+you accept that reading at a tolerance of one part in 64? Before doing
+arithmetic, decide whether the specification permits equality.
+
 The absolute error of q as an approximation to p is the distance between
 them. The relative error divides it by the magnitude of the nonzero target.
-The order of the two arguments matters.
+The order of the two arguments matters. Magnitude means absolute value,
+the number itself when nonnegative and its opposite otherwise. Near
+zero, a specification in absolute units can be more informative.
 -/
 
 noncomputable def relativeError (exactValue approximate : ℝ) : ℝ :=
@@ -80,8 +106,28 @@ theorem halfUnitBudget (q : ℝ) :
   norm_num
 
 /-!
+Example. The reading 32.5 fails the strict test and passes the weak
+one. At target zero, the formal expression returns zero for every
+reading, even an arbitrarily bad one.
+
+Proof. The difference in magnitude is one half. Dividing by 32
+gives exactly 1/64. At zero the denominator vanishes. Lean defines
+division by zero to return zero, so the expression loses all
+information about the reading. We exclude that target when using
+relative error as a measure of accuracy.
+-/
+
+theorem relativeBoundary (q : ℝ) :
+    relativeError 32 (65 / 2) = 1 / 64 ∧ relativeError 0 q = 0 := by
+  constructor
+  · norm_num [relativeError]
+  · simp [relativeError]
+
+/-!
 When an unknown root lies in a closed interval, the width of the interval
-also provides an error budget.
+also provides an error budget. A root of f is a number r with f(r) = 0.
+The closed interval from a to b consists of the x with a ≤ x ≤ b.
+Lean writes this set as Set.Icc a b.
 
 Lemma. The midpoint is at distance at most half the width from any point
 of the interval.
@@ -105,6 +151,22 @@ becomes the new left endpoint. Otherwise it becomes the new right endpoint.
 noncomputable def bisect (f : ℝ → ℝ) (a b : ℝ) : ℝ × ℝ :=
   let m := (a + b) / 2
   if f m ≤ 0 then (m, b) else (a, m)
+
+/-!
+Example. To locate the positive square root of two, use the residual
+f(x) = x² − 2 on the interval from one to two. The first two cuts
+leave the interval from 5/4 to 3/2.
+
+Proof. The endpoint residuals are −1 and 2. At 3/2 the residual
+is 1/4, so keep the left half. Its midpoint 5/4 gives −7/16,
+so keep the right half of that smaller interval.
+-/
+
+theorem twoSquareRootCuts :
+    let f := fun x : ℝ ↦ x ^ 2 - 2
+    f 1 = -1 ∧ f 2 = 2 ∧ f (3 / 2) = 1 / 4 ∧ f (5 / 4) = -7 / 16 ∧
+      bisect f 1 2 = (1, 3 / 2) ∧ bisect f 1 (3 / 2) = (5 / 4, 3 / 2) := by
+  norm_num [bisect]
 
 /-!
 Theorem. One bisection step preserves the ordering and weak signs of
@@ -135,7 +197,8 @@ positive output tolerance some positive input tolerance works for all
 nearby inputs in the interval.
 
 Hint. On the new bracket take the supremum of the points where f is
-nonpositive.
+nonpositive. The supremum is the least upper bound. We use completeness
+of ℝ, meaning that every nonempty set of reals bounded above has one.
 
 Solution. The bracket lemma lets us restrict continuity to a smaller
 closed interval with the same weak signs. The set in the hint contains
@@ -156,8 +219,77 @@ theorem bisect_contains_zero (f : ℝ → ℝ) {a b : ℝ}
   exact intermediate_value_Icc horder (hf.mono (Set.Icc_subset_Icc hleft hright)) ⟨hneg, hpos⟩
 
 /-!
+One cut is a local decision. To predict the cost of a tolerance test
+we need the size of the interval after an arbitrary number of cuts.
+Let the initial pair have index zero, then use each pair as the two
+endpoints for the next cut.
+-/
+
+noncomputable def bracketAt (f : ℝ → ℝ) (a b : ℝ) : ℕ → ℝ × ℝ
+  | 0 => (a, b)
+  | n + 1 =>
+    let p := bracketAt f a b n
+    bisect f p.1 p.2
+
+/-!
+Theorem. After n cuts the bracket is contained in the original one,
+its endpoints are ordered with the required weak signs, and its
+width is the original width divided by 2ⁿ.
+
+Proof. At zero cuts all claims hold by the hypotheses and 2⁰ = 1.
+Suppose they hold at n. The one-step theorem keeps the new endpoints
+inside the current bracket and preserves their signs. Transitivity
+puts them inside the initial bracket. The new width is the current
+one divided by two. Multiplying its denominator by two changes
+2ⁿ to 2ⁿ⁺¹. Continuity has played no part in this calculation.
+-/
+
+theorem iteratedBracket (f : ℝ → ℝ) {a b : ℝ}
+    (hab : a ≤ b) (ha : f a ≤ 0) (hb : 0 ≤ f b) (n : ℕ) :
+    let p := bracketAt f a b n
+    a ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ b ∧ f p.1 ≤ 0 ∧
+      0 ≤ f p.2 ∧ p.2 - p.1 = (b - a) / 2 ^ n := by
+  induction n with
+  | zero => exact ⟨le_rfl, hab, le_rfl, ha, hb, by simp [bracketAt]⟩
+  | succ n ih =>
+    obtain ⟨hl, ho, hr, hn, hp, hw⟩ := ih
+    obtain ⟨hl', ho', hr', hn', hp', hw'⟩ := bisect_preserves_bracket f ho hn hp
+    refine ⟨hl.trans hl', ho', hr'.trans hr, hn', hp', ?_⟩
+    exact hw'.trans (by rw [hw, pow_succ]; field_simp <;> ring)
+
+/-!
+Exercise. Under continuity, how close is the midpoint after n cuts
+to a zero in the retained bracket?
+
+Hint. Choose the zero only after identifying the retained bracket.
+
+Solution. Continuity restricts to that closed interval. Its endpoint
+signs enclose zero, so the intermediate value theorem supplies a root
+there. The midpoint is at distance at most half the retained width,
+giving the original width divided by 2ⁿ⁺¹. With several roots the
+particular root in this statement may depend on n.
+-/
+
+theorem midpointAfterCuts (f : ℝ → ℝ) {a b : ℝ}
+    (hab : a ≤ b) (ha : f a ≤ 0) (hb : 0 ≤ f b)
+    (hf : ContinuousOn f (Set.Icc a b)) (n : ℕ) :
+    let p := bracketAt f a b n
+    ∃ r ∈ Set.Icc p.1 p.2, f r = 0 ∧
+      |(p.1 + p.2) / 2 - r| ≤ (b - a) / 2 ^ (n + 1) := by
+  obtain ⟨hl, ho, hr, hn, hp, hw⟩ := iteratedBracket f hab ha hb n
+  obtain ⟨r, hrange, hz⟩ :=
+    intermediate_value_Icc ho (hf.mono (Set.Icc_subset_Icc hl hr))
+      (show (0 : ℝ) ∈ Set.Icc _ _ from ⟨hn, hp⟩)
+  refine ⟨r, hrange, hz, (midpoint_error_bound hrange.1 hrange.2).trans_eq ?_⟩
+  rw [hw, pow_succ]
+  field_simp <;> ring
+
+/-!
 A Newton step takes the zero of the affine model with value f(x) and
-slope given by the derivative at x. This means solving f(x) plus the
+slope given by the derivative at x. A derivative is the limit of
+the change in value divided by the input change as the latter tends
+to zero through nonzero values. An affine model is a straight line.
+The Newton construction means solving f(x) plus the
 slope times the change in x equal to zero. The following calculations
 supply the slope as data.
 -/
@@ -207,6 +339,11 @@ theorem newton_double_root {x r : ℝ} (hx : x ≠ r) :
 /-!
 ## 2. Interpolation, differences and quadrature
 
+Three experiments can use the same samples. We can predict a missing
+height, estimate a slope or estimate an area. Testing each rule on a
+polynomial tells us exactly which terms the rule reproduces and which
+terms survive as errors.
+
 Interpolation prescribes values at nodes. For two distinct nodes a and
 b the straight-line rule weights the value on the right by the fraction
 of the interval already traversed, and the left value by the remainder.
@@ -231,11 +368,37 @@ theorem neville_endpoints {K : Type*} [Field K] {a b left right : K} (h : a ≠ 
   constructor <;> unfold neville <;> field_simp <;> ring
 
 /-!
+Exercise. Join the samples of the square function at distinct real
+nodes a and b. Find the signed error of the interpolating line at
+any t. How large is the error at the midpoint?
+
+Hint. The line minus the parabola vanishes at both nodes. Look for
+a product with those two zeros and leading coefficient −1.
+
+Solution. The numerator of the interpolant is
+(b − a) times ((a + b)t − ab). Cancel b − a and subtract t².
+The result factors as (t − a)(b − t). At the midpoint each factor
+is half the width. The excess is therefore the width squared divided
+by four. Exact agreement at the nodes can coexist with a visible
+error halfway between them.
+-/
+
+theorem quadraticChord {a b : ℝ} (h : a ≠ b) (t : ℝ) :
+    neville a b (a ^ 2) (b ^ 2) t - t ^ 2 = (t - a) * (b - t) ∧
+    neville a b (a ^ 2) (b ^ 2) ((a + b) / 2) - ((a + b) / 2) ^ 2 =
+      (b - a) ^ 2 / 4 := by
+  have hz : b - a ≠ 0 := sub_ne_zero.mpr h.symm
+  constructor <;> unfold neville <;> field_simp <;> ring
+
+/-!
 For a finite set of nodes, the Lagrange basis function at index i
 multiplies the factors formed by dividing the distance in signed
 coordinates from node j by the corresponding difference of nodes i
 and j, over all j other than i. The interpolant adds the resulting
 functions weighted by the given data.
+In the code, erasing i from the finite index set removes precisely
+the forbidden self-comparison. Injectivity on that set means that
+two indices in it with equal coordinates are equal.
 -/
 
 def lagrangeBasis {I K : Type*} [DecidableEq I] [Field K]
@@ -315,6 +478,24 @@ theorem correctedCubic (x h : ℝ) (hh : h ≠ 0) :
   ring
 
 /-!
+Theorem. Suppose the right and left samples change by u and v.
+For nonzero step h, the centered slope changes by (u − v)/(2h).
+Opposite errors δ and −δ therefore shift the slope by δ/h.
+
+Proof. Subtract the original estimate, using the common denominator
+2h. Both original heights cancel. The opposite errors leave 2δ in
+the numerator, and the factor two cancels. Halving h cuts the cubic
+discretization error by four but doubles this particular disturbance.
+-/
+
+theorem slopePerturbation (right left u v h δ : ℝ) (hh : h ≠ 0) :
+    ((right + u) - (left + v)) / (2 * h) - (right - left) / (2 * h) =
+      (u - v) / (2 * h) ∧
+    ((right + δ) - (left - δ)) / (2 * h) - (right - left) / (2 * h) =
+      δ / h := by
+  constructor <;> field_simp <;> ring
+
+/-!
 For estimates with leading error smaller by a known factor on the fine
 grid, Richardson extrapolation multiplies the fine estimate by the factor,
 subtracts the coarse estimate and divides by the factor minus one.
@@ -353,6 +534,22 @@ def simpson {K : Type*} [Field K] (f : K → K) (a b : K) : K :=
   (b - a) * (f a + 4 * f ((a + b) / 2) + f b) / 6
 
 /-!
+Example. On a panel from zero to h, Simpson's rule gives h⁴/4 for
+t³. For t⁴ it exceeds the benchmark h⁵/5 by h⁵/120 when h is positive.
+
+Proof. The midpoint powers are h³/8 and h⁴/16. Their fourfold
+contributions join the right endpoint power. Multiply by h/6 to get
+h⁴/4 and 5h⁵/24. Subtracting h⁵/5 in the second calculation gives
+h⁵/120. The comparison uses explicit polynomial benchmarks, so the
+formal statement is meaningful even for reversed panels.
+-/
+
+theorem simpsonPowers (h : ℝ) :
+    simpson (fun t ↦ t ^ 3) 0 h = h ^ 4 / 4 ∧
+    simpson (fun t ↦ t ^ 4) 0 h - h ^ 5 / 5 = h ^ 5 / 120 := by
+  constructor <;> unfold simpson <;> ring
+
+/-!
 Workshop. Recover Simpson's rule by extrapolating one trapezoid and
 the sum of two half-width trapezoids with factor four.
 
@@ -378,6 +575,10 @@ theorem romberg_one_panel (f : ℝ → ℝ) (a b : ℝ) :
 
 /-!
 ## 3. Time steps and perturbations
+
+Imagine taking temperature readings half an hour apart. At each
+observation the rate describes the immediate change. To extrapolate
+over the next half hour we must decide how much that rate might change.
 
 An initial value problem gives the rate of change f(t,y) of the state y
 at time t together with an initial state. For a step of size h, Euler's
@@ -464,9 +665,60 @@ theorem perturbation_iterated (u v : ℕ → ℝ) (factor : ℝ) (hf : 0 ≤ fac
       _ = _ := by rw [pow_succ]; ring
 
 /-!
+Exercise. At each step a distance estimate D grows to at most
+q times its current value plus δ, with 0 ≤ q < 1 and δ ≥ 0.
+Find a bound preserved by this recurrence. Can the bound be attained?
+
+Hint. Solve the equation B = qB + δ before trying induction.
+
+Solution. The fixed budget B is δ/(1 − q). Its denominator is positive.
+If the current distance is at most B, multiplication by q preserves
+that comparison, and adding δ gives at most qB + δ = B. Induction
+works whenever the initial distance fits the budget. The constant
+sequence B satisfies equality throughout. Repeated local disturbances
+can therefore prevent the error from tending to zero.
+-/
+
+theorem persistentBudget (D : ℕ → ℝ) {q δ : ℝ}
+    (hq : 0 ≤ q) (hl : q < 1) (hd : 0 ≤ δ)
+    (h₀ : D 0 ≤ δ / (1 - q)) (hs : ∀ n, D (n + 1) ≤ q * D n + δ) :
+    0 ≤ δ / (1 - q) ∧ q * (δ / (1 - q)) + δ = δ / (1 - q) ∧
+    ∀ n, D n ≤ δ / (1 - q) := by
+  have hp := sub_pos.mpr hl
+  have he : q * (δ / (1 - q)) + δ = δ / (1 - q) := by
+    have hn := hp.ne'
+    field_simp <;> ring
+  refine ⟨div_nonneg hd hp.le, he, ?_⟩
+  intro n
+  induction n with
+  | zero => exact h₀
+  | succ n ih =>
+    linarith [hs n, mul_le_mul_of_nonneg_left ih hq]
+
+/-!
 For the linear test problem the rate is λ times the state. The
 amplification factor tells how much of a state survives a time step.
 
+Theorem. For Euler on this problem the output is y times 1 + hλ.
+For real z = hλ, the magnitude of the multiplier is at most one
+exactly on the interval from −2 to zero.
+
+Proof. Substitute λy into the Euler formula and factor out y.
+The two inequalities −1 ≤ 1 + z and 1 + z ≤ 1 reduce to −2 ≤ z
+and z ≤ 0. This test permits a sign reversal. At the left endpoint
+the multiplier is −1, so a nonzero state changes sign without decay.
+-/
+
+theorem eulerStability (lam t y h : ℝ) :
+    euler (fun _ w ↦ lam * w) t y h = y * (1 + h * lam) ∧
+      (|1 + h * lam| ≤ 1 ↔ -2 ≤ h * lam ∧ h * lam ≤ 0) := by
+  constructor
+  · unfold euler
+    ring
+  · rw [abs_le]
+    constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith
+
+/-!
 Lemma. Heun's factor on this problem is one plus z plus half of z
 squared, where z is h times λ.
 
@@ -522,6 +774,11 @@ theorem rk4_linear_test (lam t y h : ℝ) :
 
 /-!
 ## 4. Linear solves, iteration and fitting
+
+When an observed system has no exact solution, returning a vector
+with a small residual may be the right goal. When the data are exact,
+the same residual may hide a large error in a component. This chapter
+explains how to tell those two questions apart.
 
 An equation describes the set of inputs at which two expressions agree.
 Elimination replaces a system by an equivalent one while removing an
@@ -654,6 +911,36 @@ theorem residualBound {I : Type*} [Fintype I] [DecidableEq I]
   exact row_sum_bound B _ δ hr i
 
 /-!
+Exercise. Choose any tolerance ε > 0. Construct a nonsingular scalar
+equation whose residual at zero is smaller than ε in magnitude, while
+the distance to its solution is one.
+
+Hint. Rescale both sides of the equation x = 1 by the same small
+number. What happens to the inverse multiplier?
+
+Solution. Take a = ε/2 and solve ax = a. Since a is positive,
+cancellation gives x = 1. Substituting zero leaves residual a,
+strictly below ε, even though the error is one. The inverse multiplier
+is 2/ε, exactly large enough to undo our rescaling. This is why a
+test expressed in raw residual units depends on the units of the row.
+-/
+
+theorem smallResidualLargeError {ε : ℝ} (h : 0 < ε) :
+    ∃ a : ℝ, 0 < a ∧ (∀ x : ℝ, a * x = a ↔ x = 1) ∧
+      |a - a * 0| < ε ∧ |(1 : ℝ) - 0| = 1 ∧ 2 / ε * a = 1 := by
+  have hp := half_pos h
+  refine ⟨ε / 2, hp, ?_, ?_, by norm_num, ?_⟩
+  · intro x
+    constructor
+    · intro hx
+      exact mul_left_cancel₀ hp.ne' (hx.trans (mul_one _).symm)
+    · rintro rfl
+      exact mul_one _
+  · rw [mul_zero, sub_zero, abs_of_pos hp]
+    linarith
+  · field_simp <;> ring
+
+/-!
 Theorem. Suppose each error vector is obtained by multiplying the
 previous one by a fixed matrix T. If each absolute row sum is at most
 a nonnegative q and the initial coordinates have magnitude at most a
@@ -690,6 +977,29 @@ a + bx.
 
 def leastSquaresError {I : Type*} [Fintype I] (x y : I → ℝ) (a b : ℝ) : ℝ :=
   ∑ i, (y i - (a + b * x i)) ^ 2
+
+/-!
+Example. Fit a line to the three measurements (−1, 0), (0, 0) and
+(1, 3). The line of intercept 1 and slope 3/2 minimizes the sum of
+squared residuals, with minimum value 3/2.
+
+Proof. The errors at the three inputs for a general line are
+b − a, −a and 3 − a − b. Their squared sum expands to
+3a² + 2b² − 6a − 6b + 9. Complete the squares separately in a and b.
+The result is 3/2 plus 3(a − 1)² and 2(b − 3/2)². Both extra terms
+are nonnegative and both vanish at the proposed line. The mixed
+term disappeared because the inputs were symmetric about zero.
+-/
+
+noncomputable def threePointCost (a b : ℝ) : ℝ :=
+  (b - a) ^ 2 + (-a) ^ 2 + (3 - a - b) ^ 2
+
+theorem threePointFit (a b : ℝ) :
+    threePointCost a b = 3 / 2 + 3 * (a - 1) ^ 2 + 2 * (b - 3 / 2) ^ 2 ∧
+    threePointCost 1 (3 / 2) = 3 / 2 ∧ threePointCost 1 (3 / 2) ≤ threePointCost a b := by
+  unfold threePointCost
+  refine ⟨by ring, by norm_num, ?_⟩
+  nlinarith [sq_nonneg (a - 1), sq_nonneg (b - 3 / 2)]
 
 /-!
 Workshop. Suppose the residuals of a candidate line sum to zero and
@@ -734,6 +1044,10 @@ theorem normal_equations_minimize {I : Type*} [Fintype I]
 
 /-!
 ## 5. Spectral estimates and nonlinear updates
+
+In Chapter 4 a row sum controlled every possible error. Often an
+experiment excites only a few directions. A single direction can be
+easier to understand, and it can also rule out a proposed bound.
 
 An eigenvector of A for a scalar e is a nonzero vector v for which
 Av equals e times v. This turns the effect of iteration along a single
@@ -792,6 +1106,27 @@ theorem gershgorin_at_max {I : Type*} [Fintype I] [DecidableEq I]
   exact le_of_mul_le_mul_right hbound (abs_pos.mpr hi)
 
 /-!
+Exercise. Suppose we want a positive lower bound L for a real
+eigenvalue. In a row where the eigenvector has maximal magnitude,
+assume the diagonal entry exceeds the sum of the off-diagonal
+magnitudes by at least L. Is the information in this one row enough?
+
+Hint. Keep only the lower inequality in the absolute value estimate.
+
+Solution. Write d for the diagonal entry and R for the off-diagonal
+sum. The row estimate gives −R ≤ e − d, so e ≥ d − R ≥ L.
+We allow arbitrary real L in the result. To use it without knowing
+the maximizing row in advance, establish the margin in every row.
+-/
+
+theorem spectralMargin {I : Type*} [Fintype I] [DecidableEq I]
+    (A : Matrix I I ℝ) (v : I → ℝ) (e L : ℝ) (i : I)
+    (hi : v i ≠ 0) (hmax : ∀ j, |v j| ≤ |v i|) (hv : A *ᵥ v = e • v)
+    (hrow : L + (∑ j ∈ Finset.univ.erase i, |A i j|) ≤ A i i) : L ≤ e := by
+  have h := (abs_le.mp (gershgorin_at_max A v e i hi hmax hv)).1
+  linarith
+
+/-!
 Exercise. Suppose B is a left inverse of A minus a scalar shift times
 the identity. Determine how B acts on an eigenvector of A if the shift
 differs from its eigenvalue.
@@ -816,6 +1151,29 @@ theorem shifted_inverse_eigenvector {I K : Type*} [Fintype I] [DecidableEq I] [F
     B *ᵥ v = (e - shift)⁻¹ • ((e - shift) • (B *ᵥ v)) := by
       rw [smul_smul, inv_mul_cancel₀ he, one_smul]
     _ = _ := by rw [h]
+
+/-!
+Example. An operator has real eigenvalues two and five with vectors
+u and v. Apply the inverse of the shifted operator A − (7/4)I to
+each vector, where I denotes the identity matrix. The
+multipliers become 4 and 4/13 respectively. The smaller original
+eigenvalue now has the larger multiplier.
+
+Proof. The shift leaves the eigenvectors in place and subtracts
+7/4 from their eigenvalues, giving 1/4 and 13/4. Both are nonzero.
+The preceding inverse calculation takes their reciprocals. The
+identities only need the two vector equations and a left inverse.
+-/
+
+theorem shiftedPair {I : Type*} [Fintype I] [DecidableEq I]
+    (A B : Matrix I I ℝ) (u v : I → ℝ) (hinv : B * (A - (7 / 4 : ℝ) • 1) = 1)
+    (hu : A *ᵥ u = (2 : ℝ) • u) (hv : A *ᵥ v = (5 : ℝ) • v) :
+    B *ᵥ u = (4 : ℝ) • u ∧ B *ᵥ v = (4 / 13 : ℝ) • v := by
+  constructor
+  · rw [shifted_inverse_eigenvector A B u 2 (7 / 4) hinv hu (by norm_num)]
+    rw [show ((2 : ℝ) - 7 / 4)⁻¹ = 4 by norm_num]
+  · rw [shifted_inverse_eigenvector A B v 5 (7 / 4) hinv hv (by norm_num)]
+    rw [show ((5 : ℝ) - 7 / 4)⁻¹ = 4 / 13 by norm_num]
 
 /-!
 In solving a nonlinear equation, a Newton step replaces the residual
@@ -884,6 +1242,11 @@ theorem untouchedDirection {I : Type*} [Fintype I] (B : Matrix I I ℝ)
 
 /-!
 ## 6. Boundary data and grid equations
+
+Consider a rod whose endpoint temperatures are prescribed. One model
+guesses the initial slope and adjusts it to fit the far end. Another
+puts unknowns at evenly spaced positions and relates neighboring
+values. Both approaches need a test that survives a change of input.
 
 A boundary problem prescribes values at both ends of an interval.
 In a shooting method one varies an initial parameter to hit the second
@@ -1022,6 +1385,52 @@ theorem explicit_heat_bounds (lam left center right lo hi : ℝ)
     mul_le_mul_of_nonneg_left hr.1 h₀, mul_le_mul_of_nonneg_left hr.2 h₀]
 
 /-!
+Theorem. On an infinite row of sites indexed by integers, suppose all
+temperatures initially lie in a fixed interval. At every step update
+each site simultaneously using the two old neighbors and the old
+center with 0 ≤ λ ≤ 1/2. Every later temperature stays in the interval.
+
+Proof. Prove a single assertion about all sites at a given time.
+The initial assertion is given. At the next time pick any site i.
+The previous assertion applies at i − 1, i and i + 1. The local
+bound now applies to the update at i. This closes the induction for
+all sites. Induction at a single fixed site would lose the information
+needed at the neighboring sites.
+-/
+
+theorem heatBoundsAllTimes (u : ℕ → ℤ → ℝ) (lam lo hi : ℝ)
+    (h₀ : 0 ≤ lam) (h₁ : lam ≤ 1 / 2) (init : ∀ i, lo ≤ u 0 i ∧ u 0 i ≤ hi)
+    (step : ∀ n i, u (n + 1) i = heatStep lam (u n (i - 1)) (u n i) (u n (i + 1)))
+    (n : ℕ) (i : ℤ) : lo ≤ u n i ∧ u n i ≤ hi := by
+  induction n generalizing i with
+  | zero => exact init i
+  | succ n ih =>
+    rw [step]
+    exact explicit_heat_bounds lam _ _ _ lo hi h₀ h₁ (ih (i - 1)) (ih i) (ih (i + 1))
+
+/-!
+Exercise. Two simulations use the same coefficient in that range.
+If their inputs differ by at most δ at each of three sites, how
+far apart can the updated centers be?
+
+Hint. Subtract the two updates before estimating any magnitude.
+
+Solution. The difference is the update applied to the three input
+differences. Each difference belongs to the interval from −δ to δ.
+The local bound keeps the updated difference in the same interval.
+The absolute output error is therefore at most δ.
+-/
+
+theorem heatPerturbation (lam l c r l' c' r' δ : ℝ)
+    (h₀ : 0 ≤ lam) (h₁ : lam ≤ 1 / 2)
+    (hl : |l - l'| ≤ δ) (hc : |c - c'| ≤ δ) (hr : |r - r'| ≤ δ) :
+    |heatStep lam l c r - heatStep lam l' c' r'| ≤ δ := by
+  rw [show heatStep lam l c r - heatStep lam l' c' r' =
+      heatStep lam (l - l') (c - c') (r - r') by unfold heatStep; ring]
+  exact abs_le.mpr (explicit_heat_bounds lam _ _ _ (-δ) δ h₀ h₁
+    (abs_le.mp hl) (abs_le.mp hc) (abs_le.mp hr))
+
+/-!
 Workshop. Is the upper restriction on λ necessary for preservation of
 every interval? Construct a counterexample for each larger λ.
 
@@ -1033,7 +1442,8 @@ result is one minus twice λ, strictly negative when λ exceeds one half.
 Thus even the lower bound zero fails on this input.
 
 Scope. The shooting results certify the boundary equations of a given
-family. The grid results are local identities and bounds. They make no
+family. The grid results include all times on an integer lattice with
+simultaneous updates and a fixed coefficient. They make no
 assumption that a discretization converges to a prescribed continuous
 solution as the mesh is refined.
 -/
@@ -1049,6 +1459,12 @@ theorem sharpHeatThreshold {lam : ℝ} (h : 1 / 2 < lam) :
 A sign change can establish a root, while a derivative test can rule
 out a second one. In applications the same principles turn averages
 into function values and strict tolerances into intervals.
+
+We will separate three questions. Does a root exist? Can another
+one coexist with it? If a trial value has a small residual, how
+close must it be to a root? The last question requires a quantitative
+estimate. A uniqueness argument sometimes contains exactly that
+extra information.
 
 Lemma. A continuous real function with negative left value and
 positive right value has a zero in the closed interval.
@@ -1100,6 +1516,43 @@ theorem cubic_unique_zero (k : ℝ) : ∃! x : ℝ, x ^ 3 + 2 * x + k = 0 := by
   exact sub_eq_zero.mp ((mul_eq_zero.mp hfactor).resolve_right hpos.ne')
 
 /-!
+Theorem. For the cubic just studied, the distance from any trial x
+to its root r is at most half the magnitude of the residual at x.
+
+Proof. Subtract the zero residual at r. The difference is
+(x − r)(x² + xr + r² + 2). The second factor is at least two by
+the sum of squares argument above. Taking magnitudes therefore
+gives at least twice the distance from x to r. Divide by two.
+The constant in this estimate works for every value of k.
+-/
+
+theorem cubicResidualBound (k x r : ℝ) (hr : r ^ 3 + 2 * r + k = 0) :
+    |x - r| ≤ |x ^ 3 + 2 * x + k| / 2 := by
+  have hl : 2 ≤ x ^ 2 + x * r + r ^ 2 + 2 := by
+    nlinarith [sq_nonneg (x + r), sq_nonneg x, sq_nonneg r]
+  have he : x ^ 3 + 2 * x + k = (x - r) * (x ^ 2 + x * r + r ^ 2 + 2) := by
+    linear_combination hr
+  rw [he, abs_mul, abs_of_nonneg (show 0 ≤ x ^ 2 + x * r + r ^ 2 + 2 by linarith)]
+  linarith [mul_le_mul_of_nonneg_left hl (abs_nonneg (x - r))]
+
+/-!
+Example. For k = −3, suppose the reported root is 101/100.
+The residual is 50301/1000000. The estimate certifies an error
+at most 50301/2000000, while the actual error is 1/100.
+
+Proof. Substituting one gives zero, and the uniqueness proof rules
+out any other root. Cubing the proposed value and adding twice that
+value minus three gives the stated residual. Half its magnitude is
+the certificate. Direct subtraction from one gives the actual error.
+-/
+
+theorem cubicResidualSample :
+    (1 : ℝ) ^ 3 + 2 * 1 - 3 = 0 ∧
+    (101 / 100 : ℝ) ^ 3 + 2 * (101 / 100) - 3 = 50301 / 1000000 ∧
+    |(101 / 100 : ℝ) - 1| = 1 / 100 ∧ |(101 / 100 : ℝ) - 1| ≤ 50301 / 2000000 := by
+  norm_num
+
+/-!
 Exercise. A real function is continuous on a closed interval and has
 a nonzero derivative throughout its interior. Show that any two zeros
 in the closed interval must agree.
@@ -1114,6 +1567,12 @@ nonconstant one extreme occurs in the interior, where the one-sided
 difference quotients force derivative zero. For a constant function
 any interior point works. Either case contradicts the hypothesis.
 Interchanging the zeros rules out the reverse ordering too.
+Here we use the extreme value property of a closed bounded real
+interval. To see the derivative test at an interior maximum, the
+difference quotient is nonpositive to the right and nonnegative
+to the left. A common limit must be zero. At a minimum both
+inequalities reverse. Lean assigns derivative zero at a point of
+nondifferentiability, so the nonzero hypothesis excludes that case.
 -/
 
 theorem uniqueWhenSlopeNonzero {a b p q : ℝ} {f : ℝ → ℝ}
@@ -1136,6 +1595,13 @@ Proof. For positive x, the mean value theorem between zero and x writes
 sin x as x times the cosine of an intermediate angle. The absolute value
 of that cosine is at most one. For negative x apply the same bound to
 its opposite and use oddness. At zero both sides vanish.
+
+The mean value step follows from Rolle's argument by subtracting
+the line through the two endpoint observations. The new function is
+zero at both endpoints, so its derivative vanishes somewhere between
+them. At that point the original derivative equals the slope of the
+line. We measure angles in radians and use the standard derivative
+of sine and the unit circle bound on cosine.
 -/
 
 theorem sineSize (x : ℝ) : |Real.sin x| ≤ |x| :=
@@ -1267,6 +1733,11 @@ theorem relative_error_90 (q : ℝ) :
 /-!
 ## 8. Polynomial algorithms and cancellation
 
+Which algebraic expression would you give a machine? The order of
+operations matters for the cost of a polynomial evaluation. When
+the input data have already been perturbed, the size of the terms
+being combined also matters. We begin with the exact identities.
+
 A coefficient list starts with the constant term. Nested evaluation
 peels off the first coefficient, evaluates the remaining list and
 multiplies that value by x before adding the first coefficient. The
@@ -1345,6 +1816,43 @@ theorem nodalProductCorrect {K : Type*} [Field K] [DecidableEq K]
     by_cases h : x = a
     · simp [nodalProduct, h]
     · simp [nodalProduct, h, ih]
+
+/-!
+Theorem. Suppose a and b are unequal and their measured values are
+a + u and b + v. The relative error of the measured difference is
+the magnitude of u − v divided by the magnitude of a − b.
+
+Proof. Subtract the measured difference from the exact difference.
+The terms a and b cancel, leaving v − u. Negating the latter does
+not change its magnitude. Divide by the nonzero magnitude of the
+exact difference. A common offset cancels, but errors of opposite
+signs can combine.
+-/
+
+theorem subtractionSensitivity (a b u v : ℝ) (h : a ≠ b) :
+    0 < |a - b| ∧ relativeError (a - b) ((a + u) - (b + v)) =
+      |u - v| / |a - b| := by
+  refine ⟨abs_pos.mpr (sub_ne_zero.mpr h), ?_⟩
+  unfold relativeError
+  rw [show a - b - (a + u - (b + v)) = -(u - v) by ring, abs_neg]
+
+/-!
+Exercise. Two readings are 10001 and 10000. Both are stored as
+10000. Compare the relative errors of the inputs with that of
+their difference.
+
+Hint. Calculate the exact and stored differences separately.
+
+Solution. The first reading loses one unit in 10001. The second
+is unchanged. The true difference is one, while the stored inputs
+give zero, losing the entire difference. Even exact subtraction of
+the stored inputs cannot recover the missing information.
+-/
+
+theorem lostDifference :
+    relativeError 10001 10000 = 1 / 10001 ∧ relativeError 10000 10000 = 0 ∧
+    relativeError (10001 - 10000) (10000 - 10000) = 1 := by
+  norm_num [relativeError]
 
 /-!
 The quadratic equation illustrates why equivalent formulas can have
@@ -1483,8 +1991,8 @@ writing the positive quantity −d as the denominator reverses the signs
 of both numerators. No cancellation of close magnitudes is needed in d.
 
 Scope. The complex branch uses pairs of real coordinates. The formulas
-are verified in exact arithmetic. Their motivation concerns cancellation,
-but no rounding model is assumed.
+are verified in exact arithmetic. The input perturbations are explicit.
+No rounding model or accuracy guarantee for computing D is assumed.
 -/
 
 noncomputable def signedRadical (b D : ℝ) : ℝ :=
@@ -1525,6 +2033,12 @@ theorem stableQuadratic {a b c : ℝ} (ha : a ≠ 0) (hd : 0 < discriminant a b 
 
 /-!
 ## 9. Comparing root algorithms with exact fractions
+
+The number printed by a calculator hides two separate questions.
+Which approximation did the algorithm produce? Which decimal did
+the display choose for that approximation? If the true answer lies
+near a rounding boundary, the display can differ from the correct
+rounding even when the absolute error is small.
 
 For a positive integer exponent d, locate a positive dth root of N
 in a unit interval starting at the natural number a. After n decisions
@@ -1583,15 +2097,19 @@ theorem integerBracket (d N a : ℕ) (hl : a ^ d ≤ N) (hr : N ≤ (a + 1) ^ d)
 
 /-!
 Exercise. Starting between one and two, compute the fourteenth
-midpoint for the square root of three and justify four decimal places.
+midpoint for the square root of three. Round both that midpoint
+and the exact root to four decimal places.
 
 Hint. The first midpoint uses zero previous decisions.
+To certify nearest rounding, place a value strictly between the
+two half-unit cutoffs around the reported decimal. These examples
+avoid ties, so a tie-breaking convention is unnecessary.
 
 Solution. After thirteen choices the left numerator is 14188.
 The next midpoint is 28377/16384. Squaring the two endpoints
-28377/16384 and 28378/16384 brackets three. Both endpoints lie
-within one ten-thousandth of 1.7320. The midpoint rounds to
-1.7320. To check the exact root separately, the squares of 1.73205
+28377/16384 and 28378/16384 brackets three. Cross multiplication
+puts the midpoint strictly between 1.73195 and 1.73205. It rounds
+to 1.7320. To check the exact root separately, the squares of 1.73205
 and 1.73215 lie on opposite sides of three. Thus the exact root
 rounds to 1.7321, just above the cutoff.
 -/
@@ -1767,6 +2285,35 @@ theorem fixed_point_geometric_error (g : ℝ → ℝ) (initial p k : ℝ)
       _ = k ^ (n + 1) * |initial - p| := by rw [pow_succ]; ring
 
 /-!
+Exercise. The preceding geometric bound involves an unknown initial
+error. Suppose a contraction factor k in the interval from zero
+inclusive to one exclusive is known. Can the observed change from
+x to g(x) certify the distance to a fixed point p?
+
+Hint. Take the route from x to p through g(x), bounding the second
+distance by a multiple of the unknown error.
+
+Solution. The triangle inequality bounds the error by the observed
+change plus k times the error. Subtract the latter term and divide
+by the positive number 1 − k. The current error is at most the
+change divided by 1 − k. The next error has the same bound multiplied
+by k. This calculation needs the comparison only at the two points
+x and p. Proving a usable value of k is a separate task.
+-/
+
+theorem observedStepBound (g : ℝ → ℝ) (x p k : ℝ) (hk : 0 ≤ k) (hl : k < 1)
+    (hp : g p = p) (h : |g x - g p| ≤ k * |x - p|) :
+    |x - p| ≤ |x - g x| / (1 - k) ∧
+      |g x - p| ≤ k * (|x - g x| / (1 - k)) := by
+  rw [hp] at h
+  have ht := abs_add_le (x - g x) (g x - p)
+  rw [show x - g x + (g x - p) = x - p by ring] at ht
+  have he : |x - p| ≤ |x - g x| / (1 - k) := by
+    rw [le_div_iff₀ (sub_pos.mpr hl)]
+    linarith
+  exact ⟨he, h.trans (mul_le_mul_of_nonneg_left he hk)⟩
+
+/-!
 Workshop. Starting at one, iterate the average of x and 3/x four
 times. Determine the exact fourth iterate and its five-place rounding.
 
@@ -1795,6 +2342,12 @@ theorem averageIterations :
 
 /-!
 ## 10. A global convergence proof for square roots
+
+The fourth iterate in Chapter 9 gave five correct decimal places.
+It did not explain whether a different starting value would do as
+well, or why the process should continue improving. A convergence
+proof must control every sufficiently late step, even for an initial
+guess very far from the desired root.
 
 To compute a positive root r of A, replace an estimate x by
 the average of x and A/x. This is the Newton step for x² − A.
@@ -1867,6 +2420,80 @@ theorem improveOverestimate {A r x : ℝ} (hr : r ^ 2 = A) (hp : 0 < r) (hx : r 
   linarith [halveExcess hr hp hx.le]
 
 /-!
+Theorem. Once x is at least the positive root r, the error after
+the next step is at most the old error squared divided by 2r.
+For x strictly greater than r the ratio of the new error to the
+old error squared is exactly 1/(2x).
+
+Proof. Replace 2x in the error identity by the smaller positive
+denominator 2r. The numerator is nonnegative, so this gives an
+upper bound. For the ratio keep the exact denominator and cancel
+the positive square of the old error. This gives a quadratic error
+bound alongside the earlier halving guarantee.
+-/
+
+theorem quadraticRootBound {A r x : ℝ} (hr : r ^ 2 = A) (hp : 0 < r) (hx : r ≤ x) :
+    rootAverage A x - r ≤ (x - r) ^ 2 / (2 * r) ∧
+    (r < x → (rootAverage A x - r) / (x - r) ^ 2 = 1 / (2 * x)) := by
+  have hpos := hp.trans_le hx
+  rw [averageError hr hpos.ne']
+  constructor
+  · exact div_le_div_of_nonneg_left (sq_nonneg _) (by linarith) (by linarith)
+  · intro h
+    have hn := (sub_pos.mpr h).ne'
+    field_simp <;> ring
+
+/-!
+Exercise. A supplier promises a tolerance ε for the square root
+of A. You have a positive approximation x and a certified lower
+bound L > 0 on the positive root. Give a test involving only A,
+x, L and ε that suffices to accept the result.
+
+Hint. The residual x² − A is a difference of squares. Its second
+factor is positive even if x underestimates the root.
+
+Solution. Accept when the magnitude of the residual is at most
+ε times (x + L). Indeed the residual magnitude is the absolute
+error times (x + r). Replacing r by L gives a lower bound. Combining
+both comparisons and cancelling the positive factor x + L gives
+an error at most ε. This test is valid for any positive candidate,
+regardless of the procedure that produced it.
+-/
+
+theorem squareRootAcceptance {A r x L ε : ℝ} (hr : r ^ 2 = A)
+    (hx : 0 < x) (hL : 0 < L) (hl : L ≤ r)
+    (ht : |x ^ 2 - A| ≤ ε * (x + L)) : |x - r| ≤ ε := by
+  have he : x ^ 2 - A = (x - r) * (x + r) := by rw [← hr]; ring
+  rw [he, abs_mul, abs_of_pos (show 0 < x + r by linarith)] at ht
+  apply le_of_mul_le_mul_right _ (add_pos hx hL)
+  exact (mul_le_mul_of_nonneg_left (show x + L ≤ x + r by linarith)
+    (abs_nonneg (x - r))).trans ht
+
+/-!
+Example. The fourth iterate 18817/10864 from Chapter 9 has absolute
+error at most 10⁻⁸ as an approximation to the square root of three.
+
+Proof. The residual, the square of the estimate minus three, is
+1/10864². The root
+is at least one because it is nonnegative and its square is three.
+The acceptance test with L = 1 now reduces to comparing two positive
+fractions by cross multiplication. This proves an error guarantee
+without using a previously rounded value of the root.
+-/
+
+theorem fourthIterateAccuracy :
+    |18817 / 10864 - Real.sqrt 3| ≤ 1 / 10 ^ 8 := by
+  have hr := Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
+  have hn := Real.sqrt_nonneg 3
+  have hl : 1 ≤ Real.sqrt 3 := by
+    by_contra! h
+    have hu := pow_le_pow_left₀ hn h.le 2
+    rw [hr] at hu
+    norm_num at hu
+  exact squareRootAcceptance hr (by norm_num) (by norm_num : (0 : ℝ) < 1)
+    hl (by norm_num)
+
+/-!
 Exercise. Start strictly above the positive square root of two.
 Show that all subsequent estimates stay above the root and
 strictly decrease. What happens when the initial value is that
@@ -1905,6 +2532,11 @@ theorem sqrtTwoDescent {x : ℝ} (hx : Real.sqrt 2 < x) (n : ℕ) :
   decreasingRootSequence (Real.sq_sqrt (by norm_num)) (Real.sqrt_pos.mpr (by norm_num)) hx n
 
 /-!
+Definition. A sequence converges to r if, for every positive tolerance,
+there is an index N after which the absolute error stays below that
+tolerance for all n ≥ N. Lean's Tendsto with atTop as the source and
+the neighborhood filter of r as the target expresses this requirement.
+
 Theorem. For x positive, after n additional updates beyond the
 first, the error is between zero and the first error times
 (1/2)ⁿ. Every positive initial value therefore converges to the
@@ -1952,6 +2584,11 @@ Example. For A = 2 the average is x/2 + 1/x. A start between
 zero and the root overshoots on the first step, then descends.
 The exact start is stationary, and a larger start descends
 immediately. All three converge to the same value.
+
+Proof. Cancel the two in 2/(2x). For a positive start below the
+root, the numerator in the error formula is positive, so the first
+update is strictly above the root. The descent and fixed point results
+handle the other cases, and the convergence theorem applies to each.
 -/
 
 theorem averageTwo (x : ℝ) : rootAverage 2 x = x / 2 + 1 / x := by
@@ -2022,10 +2659,17 @@ theorem negativeRootLimit {A x : ℝ} (ha : 0 < A) (hx : x < 0) :
 ## 11. Error ratios and stopping indices
 
 If the error magnitude is eₙ, the ratio eₙ₊₁/eₙ describes the
-fraction of the error left after another step. A limiting ratio
-strictly between zero and one indicates linear convergence. A
+fraction of the error left after another step when eₙ is positive.
+A limiting ratio strictly between zero and one indicates linear
+convergence to zero. A
 limit of one can occur even for a sequence converging to zero,
 so one should also inspect explicit stopping bounds.
+
+For order k greater than one, examine the next error divided by the
+kth power of the current error. A finite, strictly positive limit
+for this normalized ratio, with errors tending to zero and eventually
+positive, is the convention used here. If an algorithm hits the
+answer exactly and stays there, record finite termination separately.
 
 Exercise. For the errors 1/n and 1/n² with n positive, compute
 the limiting ratios and the first indices at which the error is
@@ -2112,6 +2756,57 @@ theorem halvingRatioLimit {L : ℝ} (hl : 0 < L) :
     Tendsto (fun n : ℕ ↦ (L / 2 ^ (n + 1)) / (L / 2 ^ n)) atTop (𝓝 (1 / 2)) := by
   simp_rw [halvingRatio hl]
   exact tendsto_const_nhds
+
+/-!
+Exercise. Start with a bracket of width one and require a midpoint
+error strictly below 1/100. How many cuts make the guarantee from
+Chapter 1 sufficient? Count cuts before taking the final midpoint.
+
+Hint. The midpoint gains a factor of two in addition to the cuts.
+Compare consecutive powers of two with 100.
+
+Solution. The bound after n cuts is 1/2ⁿ⁺¹. It is below 1/100
+exactly when 2ⁿ⁺¹ exceeds 100. At five cuts the denominator is 64,
+and at six it is 128. Powers of two increase with the exponent, so
+the first sufficient index is six. An individual problem can still
+succeed earlier.
+-/
+
+theorem unitBracketThreshold (n : ℕ) :
+    1 / (2 : ℝ) ^ (n + 1) < 1 / 100 ↔ 6 ≤ n := by
+  rw [div_lt_div_iff₀ (by positivity : (0 : ℝ) < 2 ^ (n + 1))
+    (by norm_num : (0 : ℝ) < 100), one_mul, one_mul]
+  constructor
+  · intro h
+    by_contra hn
+    have hu : (2 : ℝ) ^ (n + 1) ≤ 2 ^ 6 :=
+      pow_le_pow_right₀ (by norm_num) (by omega)
+    norm_num at hu
+    linarith
+  · intro hn
+    have hl : (2 : ℝ) ^ 7 ≤ 2 ^ (n + 1) :=
+      pow_le_pow_right₀ (by norm_num) (by omega)
+    norm_num at hl
+    linarith
+
+/-!
+Theorem. With the endpoint signs and continuity from Chapter 1,
+every bracket of width one gives a midpoint within 1/100 of a
+retained zero after six cuts.
+
+Proof. Take the zero provided by the repeated bisection estimate.
+Its distance from the midpoint is at most the initial width divided
+by 128. Substitute width one and apply the threshold calculation.
+-/
+
+theorem sixCutCertificate (f : ℝ → ℝ) {a b : ℝ}
+    (hw : b - a = 1) (ha : f a ≤ 0) (hb : 0 ≤ f b)
+    (hf : ContinuousOn f (Set.Icc a b)) :
+    let p := bracketAt f a b 6
+    ∃ r ∈ Set.Icc p.1 p.2, f r = 0 ∧ |(p.1 + p.2) / 2 - r| < 1 / 100 := by
+  obtain ⟨r, hr, hz, he⟩ := midpointAfterCuts f (show a ≤ b by linarith) ha hb hf 6
+  rw [hw] at he
+  exact ⟨r, hr, hz, he.trans_lt ((unitBracketThreshold 6).mpr le_rfl)⟩
 
 /-!
 Example. Construct errors of cubic convergence, and then of

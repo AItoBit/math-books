@@ -10,9 +10,9 @@ import re
 _COVERS = {
     "Discrete": (
         "Discrete Mathematics",
-        "When does a failed check rule out an exposure? Begin with implications and witnesses. "
-        "Follow 94 lessons through counting, graphs, algorithms and finite machines, "
-        "with 188 exercises, hints, worked solutions and Lean proofs.",
+        "Can five possible answers always be distinguished by two yes-or-no questions? "
+        "Explore logic, algorithms, counting, graphs and machines in 94 lessons. "
+        "All 188 exercises have hints, worked solutions and Lean proofs.",
     ),
     "LinearAlgebra": (
         "Linear Algebra",

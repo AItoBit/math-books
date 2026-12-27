@@ -1,6 +1,8 @@
 """Build the English bookshelf and its standalone HTML and EPUB editions."""
 
 from html import escape
+import discrete_site
+import first_site
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -8,7 +10,6 @@ import shutil
 from urllib.parse import urlsplit, unquote
 from zipfile import ZipFile
 
-import first_site
 from reader_art import cover
 from reader_catalog import catalogue
 from reader_epub import write_epub
@@ -163,9 +164,13 @@ def resources(b, chapter=0):
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/LinearAlgebra/{anchor}">Proof index</a>')
     elif m in {"Discrete", "Geometry", "Statistics", "Operators"}:
+        if m == "Discrete":
+            if chapter:
+                links.append(f'<a href="Chapter.lean" download="Discrete{chapter}.lean">Download chapter .lean</a>')
+            links.append(f'<a href="{root}verification/Discrete/Discrete.zip">Complete Lean project</a>')
         anchor = f"#chapter-{chapter}" if chapter else ""
-        links += [f'<a href="{root}verification/{m}/{anchor}">Proof index</a>',
-                  f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>']
+        links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
+        links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
     elif b["year"] == 2:
         links.append(f'<a href="{root}MathBooks/Verification/">Verification</a>')
     elif b["year"] == 3:
@@ -242,8 +247,7 @@ def read_chapter(b, i, fragment):
     prose = re.sub(r'^<p><a href="\.\./\.\./\.\./books/'+re.escape(m)+
                    r'\.pdf#page=\d+">[^<]+</a>(?:\s*·\s*|</p>)',
                    lambda ma: "" if ma[0].endswith("</p>") else "<p>", prose, count=1)
-    if m in {"Geometry", "Discrete"}:
-        # The chapter illustration precedes the print link in these courses.
+    if m == "Geometry":
         prose = prose.replace(f'<p><a href="{target}">Read chapter {i}</a></p>', "", 1)
     if b["year"] == 4:
         prose = prose.removeprefix(
@@ -329,13 +333,16 @@ def build(out: Path, books: dict):
         _, b["length"], count = books[module]
         here = shelf_dir / slug(module)
         origin = out / "MathBooks" / module / "index.html"
-        intro, *chapters = sections(origin)
+        if module == "Discrete":
+            intro, *chapters = discrete_site.reader_sections(here)
+        else:
+            intro, *chapters = sections(origin)
         if module == "LinearAlgebra":
             intro, chapters = reader_sections(here, intro, chapters)
-        elif module in {"Discrete", "Geometry"}:
-            first_site.check_reader(module, chapters)
         elif module == "Operators":
             operators.check_reader(chapters)
+        elif module == "Geometry":
+            first_site.check_reader(module, chapters)
         if len(chapters) != count or len(b["chapters"]) != count or b["pages"][-1] > b["length"]:
             raise ValueError(f"Check chapter counts in {module}")
         image = cover(b, pos)

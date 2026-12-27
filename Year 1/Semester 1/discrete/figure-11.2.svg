@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 50" role="img">
+<title>A binary interview of depth four cannot distinguish twenty outcomes.</title>
+<rect width="514" height="50" fill="#edf5f2"/>
+<path d="M135 10L75 35" stroke="#143449" stroke-width="1.6"/>
+<circle cx="135" cy="10" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<path d="M135 10L195 35" stroke="#143449" stroke-width="1.6"/>
+<circle cx="135" cy="10" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<path d="M75 35L45 62" stroke="#143449" stroke-width="1.6"/>
+<circle cx="75" cy="35" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<path d="M75 35L105 62" stroke="#143449" stroke-width="1.6"/>
+<circle cx="75" cy="35" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<path d="M195 35L165 62" stroke="#143449" stroke-width="1.6"/>
+<circle cx="195" cy="35" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<path d="M195 35L225 62" stroke="#143449" stroke-width="1.6"/>
+<circle cx="195" cy="35" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<circle cx="45" cy="62" r="9" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="45" y="66" text-anchor="middle" fill="#ffffff" font-size="10" font-family="sans-serif" font-weight="600">00</text>
+<circle cx="105" cy="62" r="9" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="105" y="66" text-anchor="middle" fill="#ffffff" font-size="10" font-family="sans-serif" font-weight="600">01</text>
+<circle cx="165" cy="62" r="9" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="165" y="66" text-anchor="middle" fill="#ffffff" font-size="10" font-family="sans-serif" font-weight="600">10</text>
+<circle cx="225" cy="62" r="9" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="225" y="66" text-anchor="middle" fill="#ffffff" font-size="10" font-family="sans-serif" font-weight="600">11</text>
+<text x="377" y="31" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">Two questions give four leaves.</text>
+<text x="377" y="51" text-anchor="middle" fill="#9d432e" font-size="12" font-family="sans-serif" font-weight="600">A fifth outcome needs more depth.</text>
+</svg>

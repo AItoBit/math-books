@@ -1,4 +1,4 @@
-"""Index the statistics results in the live Verso course."""
+"""Index Statistics. The project-backed Discrete Mathematics index lives in discrete_site."""
 from hashlib import sha256
 from html import escape
 import json
@@ -103,7 +103,7 @@ def publish(out):
                 'A proof of a numerical identity leaves the model assumptions to the reader.</p>',
                 f'<p><a href="{module}.lean" download>Download the complete Lean source</a> · '
                 '<a href="verification.json">Checksums and dependencies</a></p>',
-                f'<pre>lake build MathBooks.Statistics\npython3 tools/first_year.py</pre>']
+                f'<pre>lake build MathBooks.Discrete MathBooks.Statistics\npython3 tools/first_year.py</pre>']
         for n, label in headings.items():
             page.append(f'<h2 id="chapter-{n}"><a href="{reader}{n}/">{n}. {escape(label)}</a></h2><dl>')
             for name, row in rows.items():
@@ -117,5 +117,7 @@ def publish(out):
 
 
 if __name__ == "__main__":
+    import check_discrete
+    check_discrete.verify()
     for module in BOOKS:
         verify(module, inspect(module)[1])

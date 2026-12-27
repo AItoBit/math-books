@@ -7,7 +7,6 @@ import subprocess
 from year4 import ALLOWED, ROOT, digest, source
 
 COURSES = {
-    "Discrete": (1, "Discrete_Mathematics_with_Lean_4.pdf", 15, 94, 188),
     "Geometry": (2, "Geometry_in_Lean_4.pdf", 8, 47, 51),
 }
 ITEM = re.compile(r'^(Theorem|Exercise|Example|Lemma|Definition) ([\d.]+)\. (.+)')

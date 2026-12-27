@@ -12,7 +12,6 @@ import textwrap
 
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
-import discrete_figures
 import geometry_figures
 from first_courses import COURSES, DIR, manuscript, pdf, source
 from print_year4 import (Edition, fonts, flow, W, H, L, R, width,
@@ -24,8 +23,8 @@ SITE = 'https://aitobit.github.io/math-books/'
 class First(Edition):
     def __init__(self, module, dest, refs):
         self.module = module
-        self.title = 'Geometry' if module == 'Geometry' else 'Discrete Mathematics'
-        self.plates = geometry_figures if module=='Geometry' else discrete_figures
+        self.title = 'Geometry'
+        self.plates = geometry_figures
         self.book, self.data = manuscript(module)
         self.scopes = {i:c['scope'] for i,c in enumerate(self.book) if i}
         self.c = Canvas(dest, pagesize=(W,H), pageCompression=1, invariant=True)
@@ -93,7 +92,7 @@ class First(Edition):
         self.put(L,633,self.title,'Body',45)
         self.put(L,587,'with Lean 4','Sans',24,MUTED)
         self.y=503
-        self.plate(1 if self.module=='Geometry' else 10)
+        self.plate(1)
         self.bar(134)
         count=sum(d['category']=='theorem' for d in self.data.values())
         self.put(L,97,f"{len(self.book)-1} chapters   /   {count} proofs   /   {COURSES[self.module][-1]} solved exercises",'SansB',14,TEAL)

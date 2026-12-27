@@ -2118,11 +2118,12 @@ Theorem 5.15. Central limit theorem for the standardized sample mean
 
 Let the observations be independent and identically distributed real random variables with finite second moment and positive variance. Write m for their expectation and d for their standard deviation. The law of √n times the difference between the sample mean and m, divided by d, converges weakly to the standard Gaussian law.
 
-Proof. Let Z be standard Gaussian and put d = √Var(X₀). Multiplying Z by d gives a centered Gaussian of variance d². The central limit theorem for centered sums in Mathlib gives convergence of (∑ᵢ Xᵢ − nm)/√n to dZ in distribution.
+Proof. Put Wᵢ = (Xᵢ − m)/d. Finite second moment implies integrability. Linearity of integration gives E W₀ = 0. Integrating the square gives Var(X₀)/d² = 1. Applying the same measurable function to each observation preserves independence and equality of laws.
 
-Since d is positive, division by d is continuous. The continuous mapping theorem therefore gives the limit dZ/d = Z. Lemma 5.14 turns the scaled sum into the standardized sample mean. Only positive sample sizes matter for this limit.
+The normalized sum of the Wᵢ converges in distribution to a standard Gaussian by the centered, unit-variance central limit theorem in Mathlib. Its characteristic-function argument uses the expansion at zero with quadratic term −t²/2. Independence raises the characteristic function at t/√n to the nth power, whose limit is exp(−t²/2). The continuity theorem identifies the limiting law. Summing the centered observations and applying Lemma 5.14 gives exactly the statistic in our claim.
 -/
-set_option maxHeartbeats 800000 in
+
+set_option maxHeartbeats 500000 in
 theorem sampleMeanCLT {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ}
     (h₂ : MemLp (X 0) 2 P) (hv : 0 < Var[X 0; P])
@@ -2131,32 +2132,35 @@ theorem sampleMeanCLT {Ω : Type*} [MeasurableSpace Ω]
       (fun (n : ℕ) ω ↦ √(n : ℝ) *
         ((∑ k ∈ Finset.range n, X k ω) / n - P[X 0]) / √Var[X 0; P])
       atTop (id : ℝ → ℝ) (fun _ ↦ P) (gaussianReal 0 1) := by
-  let d : ℝ := √Var[X 0; P]
-  have hd : d ≠ 0 := (Real.sqrt_pos.2 hv).ne'
-  have hVar : NNReal.mk (d ^ 2) (sq_nonneg d) = Var[X 0; P].toNNReal := by
-    apply Subtype.ext
-    change d ^ 2 = (Var[X 0; P].toNNReal : ℝ)
-    rw [Real.coe_toNNReal _ hv.le]
-    exact Real.sq_sqrt hv.le
+  generalize hd : √Var[X 0; P] = d
+  generalize hm : P[X 0] = m
+  let W : ℕ → Ω → ℝ := fun k ω ↦ (X k ω - m) / d
+  have hInt : Integrable (X 0) P :=
+    memLp_one_iff_integrable.mp (h₂.mono_exponent (by simp))
+  have hZero : P[W 0] = 0 := by
+    dsimp [W]
+    rw [← hm]
+    rw [integral_div, integral_sub hInt (by simp)]
+    simp
+  have hOne : P[W 0 ^ 2] = 1 := by
+    simp only [W, Pi.pow_apply, div_pow]
+    rw [← hd, ← hm, integral_div, ← variance_eq_integral (he 0).aemeasurable_fst,
+      Real.sq_sqrt hv.le, div_self hv.ne']
+  have hInd : iIndepFun W P :=
+    hi.comp (fun _ x ↦ (x - m) / d) (by fun_prop)
+  have hLaw (k : ℕ) : IdentDistrib (W k) (W 0) P P :=
+    (he k).comp (u := fun x ↦ (x - m) / d) (by fun_prop)
   have hG : HasLaw (id : ℝ → ℝ) (gaussianReal 0 1) (gaussianReal 0 1) :=
     HasLaw.id
-  have hY : HasLaw (fun x : ℝ ↦ d * x) (gaussianReal 0 Var[X 0; P].toNNReal)
-      (gaussianReal 0 1) := by
-    rw [← hVar]
-    simpa only [id_eq, mul_zero, mul_one] using gaussianReal_const_mul hG d
-  have hSum := tendstoInDistribution_inv_sqrt_mul_sum_sub (X := X) hY h₂ hi he
-  -- Divide both random variables by the same nonzero constant.
-  have hScale := hSum.continuous_comp (g := fun x : ℝ ↦ x / d)
-    (continuous_id.div_const d)
-  refine hScale.congr ?_ ?_
-  · intro n
-    refine Filter.Eventually.of_forall fun ω ↦ ?_
-    simp only [Function.comp_apply]
-    rw [normalizeMean (n : ℝ) _ _ _ (by positivity)]
-    exact mul_div_assoc _ _ _
-  · refine Filter.Eventually.of_forall fun x ↦ ?_
-    simp only [Function.comp_apply, id_eq]
-    rw [mul_comm d x, mul_div_cancel_right₀ _ hd]
+  have hEq : (fun (n : ℕ) ω ↦ √(n : ℝ) *
+        ((∑ k ∈ Finset.range n, X k ω) / n - m) / d) =
+      (fun (n : ℕ) ω ↦ (√(n : ℝ))⁻¹ * ∑ k ∈ Finset.range n, W k ω) := by
+    funext n ω
+    simp only [W, ← Finset.sum_div, Finset.sum_sub_distrib,
+      Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+    exact normalizeMean _ _ _ _ (by positivity)
+  rw [hEq]
+  exact tendstoInDistribution_inv_sqrt_mul_sum (X := W) hG hZero hOne hInd hLaw
 
 /-!
 Theorem 5.16. Central limit theorem at every real threshold
@@ -2165,7 +2169,8 @@ Under the hypotheses of Theorem 5.15, for every fixed real z the probability tha
 
 Proof. The boundary of this half-line consists of the single point z. The standard Gaussian has a density, so the boundary has probability zero. The continuity-set implication of the portmanteau theorem now converts weak convergence into convergence of the probabilities. Evaluating a pushforward on the half-line gives precisely the event stated in the theorem. No continuity of the finite-sample distributions is required.
 -/
-set_option maxHeartbeats 800000 in
+
+set_option maxHeartbeats 500000 in
 theorem centralLimitTheorem {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ}
     (h₂ : MemLp (X 0) 2 P) (hv : 0 < Var[X 0; P])

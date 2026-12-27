@@ -42,7 +42,9 @@ Choose a title to open its Verso edition. The chapter links open the
 corresponding pages of each book. Hover over a live tactic for its proof state.
 
 Linear Algebra includes seven reading routes, 629 solved exercises and a
-[proof index](verification/LinearAlgebra/). Geometry and Discrete Mathematics pair every numbered result with a proof. Explore the [geometry index](verification/Geometry/) and [discrete index](verification/Discrete/). The [Statistics index](verification/Statistics/) covers 259 results and 142 exercises.
+[proof index](verification/LinearAlgebra/). [Statistics](verification/Statistics/) and
+[Discrete Mathematics](verification/Discrete/) include the English arguments,
+solved exercises and checked declarations for 259 and 395 results respectively. The [Geometry proof index](verification/Geometry/) covers 177 results across 47 sections.
 
 The second-semester [course on vector spaces and tensors](read/operators/)
 includes 72 lessons, nine workshops and a [proof index](verification/Operators/)

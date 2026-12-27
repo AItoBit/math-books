@@ -44,8 +44,10 @@ corresponding pages of each book. Hover over a live tactic for its proof state.
 Linear Algebra includes seven reading routes, 628 solved exercises and a
 [proof index](verification/LinearAlgebra/). Discrete Mathematics includes [376 proofs](verification/Discrete/).
 Calculus II pairs [194 statements and proofs](verification/Calculus/) with 73 practice problems.
-Statistics has [256 numbered results](verification/Statistics/), including 142 solved exercises.
-The remaining Year 1 companions cover selected arguments. The Year 4 books include
+Statistics has [259 numbered results](verification/Statistics/), including 142 solved exercises.
+The second-semester [course on vector spaces and tensors](read/operators/)
+includes 72 lessons, nine workshops and a [proof index](verification/Operators/)
+for all 369 results. The remaining Year 1 companions cover selected arguments. The Year 4 books include
 the complete English arguments and Lean listings for every numbered result.
 Choose Study mode to open the exercises, hints, solutions and downloadable source.
 

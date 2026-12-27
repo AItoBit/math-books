@@ -171,6 +171,11 @@ def resources(b, chapter=0):
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
+    elif m == "AbstractAlgebra":
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
+        links.append(f'<a href="{root}verification/{m}/{m}.zip">Lean project</a>')
+        links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
     elif m == "FiniteProbability":
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
@@ -190,6 +195,13 @@ def resources(b, chapter=0):
         anchor = f"{m}-{chapter}" if chapter else m
         links.extend([f'<a href="{root}study/Year3/#{m}/{chapter}">Study mode</a>',
                       f'<a href="{root}verification/#{anchor}">Proof index</a>'])
+        if m == "Equations":
+            links.extend([
+                f'<a href="{root}study/Year3/MathBooks/Equations.lean" download>Download book .lean</a>',
+                f'<a href="{root}study/Year3/Year3_Study_Project.zip">Offline project</a>',
+                '<a href="https://github.com/AItoBit/math-books/blob/main/Year%203/Semester%201/'
+                'Equations.md">Statements and proofs</a>',
+            ])
     elif m in {"NonlinearDynamics", "AlgebraicTopology", "FunctionalAnalysis", "SamplingTechniques"}:
         pg = b['pages'][chapter-1] if chapter else b['pages'][0]
         links.append(f'<a href="{root}study/{m}/?page={pg}">Study mode</a>')
@@ -369,6 +381,9 @@ def build(out: Path, books: dict):
             intro, chapters = reader_sections(here, intro, chapters)
         elif module == "Operators":
             operators.check_reader(chapters)
+        elif module == "AbstractAlgebra":
+            from algebra_site import check_reader
+            check_reader(chapters)
         elif module == "Geometry":
             first_site.check_reader(module, chapters)
         if len(chapters) != count or len(b["chapters"]) != count or b["pages"][-1] > b["length"]:

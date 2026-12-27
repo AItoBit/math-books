@@ -1,4 +1,13 @@
-# First-year mathematics reviews
+# Mathematics textbook reviews
+
+## Abstract Algebra and Discrete Mathematics
+
+The following page numbers use the [reviewed edition](https://github.com/AItoBit/math-books/tree/fd23d6388ad2efb88bce896b50d4818b75527a36). The reviews distinguish mathematical gaps, teaching suggestions and verified statements.
+
+| Volume | Pages reviewed | Reading edition |
+| --- | ---: | --- |
+| [Abstract Algebra](AbstractAlgebra.md) | 23 | [Revised course](../Year%202/Semester%201/algebra/README.md) |
+| [Discrete Mathematics](Discrete-213-proof-review.md) | 213 | [Reader](https://aitobit.github.io/math-books/read/discrete/) |
 
 ## Discrete Mathematics · December 2026
 
@@ -11,6 +20,8 @@
 Each of the 213 pages has a proposed addition, cut and revision. The annotated copy keeps the original page numbers and pairs the printed text with the recommendations. Use the coloured buttons to inspect the six priority pages.
 
 [Second edition of Discrete Mathematics](discrete/edition-2-audit.md) covers 213 pages at fd23d63. It includes a list of 40 incorrect question or solution destinations, worked revisions and a [page register](discrete/edition-2-pages.json).
+
+[Second-edition checklist](discrete/Second-edition.md) · [Print the 73-page checklist](discrete/Second-edition.pdf). All 213 pages have separate recommendations for additions, cuts and revisions, including 44 pages to review first.
 
 ## Earlier editions
 

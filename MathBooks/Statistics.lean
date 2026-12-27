@@ -2122,7 +2122,7 @@ Proof. Put Wᵢ = (Xᵢ − m)/d. Finite second moment implies integrability. Li
 
 The normalized sum of the Wᵢ converges in distribution to a standard Gaussian by the centered, unit-variance central limit theorem in Mathlib. Its characteristic-function argument uses the expansion at zero with quadratic term −t²/2. Independence raises the characteristic function at t/√n to the nth power, whose limit is exp(−t²/2). The continuity theorem identifies the limiting law. Summing the centered observations and applying Lemma 5.14 gives exactly the statistic in our claim.
 -/
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 500000
 theorem sampleMeanCLT {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ}
     (h₂ : MemLp (X 0) 2 P) (hv : 0 < Var[X 0; P])
@@ -2147,7 +2147,7 @@ theorem sampleMeanCLT {Ω : Type*} [MeasurableSpace Ω]
   have hLaw (k : ℕ) : IdentDistrib (W k) (W 0) P P :=
     (he k).comp (u := fun x ↦ (x - P[X 0]) / √Var[X 0; P]) (by fun_prop)
   have hG : HasLaw (id : ℝ → ℝ) (gaussianReal 0 1) (gaussianReal 0 1) :=
-    ⟨aemeasurable_id, Measure.map_id⟩
+    HasLaw.id
   have hEq : (fun (n : ℕ) ω ↦ √(n : ℝ) *
         ((∑ k ∈ Finset.range n, X k ω) / n - P[X 0]) / √Var[X 0; P]) =
       (fun (n : ℕ) ω ↦ (√(n : ℝ))⁻¹ * ∑ k ∈ Finset.range n, W k ω) := by
@@ -2156,7 +2156,7 @@ theorem sampleMeanCLT {Ω : Type*} [MeasurableSpace Ω]
       Finset.sum_const, Finset.card_range, nsmul_eq_mul]
     exact normalizeMean _ _ _ _ (by positivity)
   rw [hEq]
-  exact tendstoInDistribution_inv_sqrt_mul_sum hG hZero hOne hInd hLaw
+  exact tendstoInDistribution_inv_sqrt_mul_sum (X := W) hG hZero hOne hInd hLaw
 set_option maxHeartbeats 200000
 /-!
 Theorem 5.16. Central limit theorem at every real threshold

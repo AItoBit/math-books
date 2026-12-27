@@ -534,18 +534,18 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 
 | Chapter | Reader | Verso | Proofs |
 | --- | --- | --- | --- |
-| 1. Counting full turns | [Read chapter](https://aitobit.github.io/math-books/read/loops/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=1) | [Lean source](MathBooks/Loops.lean#L43) |
-| 2. Two sides of a round circle | [Read chapter](https://aitobit.github.io/math-books/read/loops/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=2) | [Lean source](MathBooks/Loops.lean#L156) |
-| 3. Gluing groups along a common part | [Read chapter](https://aitobit.github.io/math-books/read/loops/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=3) | [Lean source](MathBooks/Loops.lean#L275) |
-| 4. A square with paired edges | [Read chapter](https://aitobit.github.io/math-books/read/loops/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=4) | [Lean source](MathBooks/Loops.lean#L373) |
-| 5. Which coverings are the same? | [Read chapter](https://aitobit.github.io/math-books/read/loops/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=5) | [Lean source](MathBooks/Loops.lean#L483) |
-| 6. Trees and the count of independent loops | [Read chapter](https://aitobit.github.io/math-books/read/loops/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=6) | [Lean source](MathBooks/Loops.lean#L643) |
-| 7. Deforming an entire family of maps | [Read chapter](https://aitobit.github.io/math-books/read/loops/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=7) | [Lean source](MathBooks/Loops.lean#L758) |
-| 8. Changing the base point and the space | [Read chapter](https://aitobit.github.io/math-books/read/loops/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=8) | [Lean source](MathBooks/Loops.lean#L910) |
-| 9. From local sheets to lifted paths | [Read chapter](https://aitobit.github.io/math-books/read/loops/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=9) | [Lean source](MathBooks/Loops.lean#L1077) |
-| 10. Detecting holes and comparing covers | [Read chapter](https://aitobit.github.io/math-books/read/loops/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=10) | [Lean source](MathBooks/Loops.lean#L1267) |
-| 11. The disk and the torus | [Read chapter](https://aitobit.github.io/math-books/read/loops/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=11) | [Lean source](MathBooks/Loops.lean#L1474) |
-| 12. Free groups and the index of a subgroup | [Read chapter](https://aitobit.github.io/math-books/read/loops/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=12) | [Lean source](MathBooks/Loops.lean#L1603) |
+| 1. Counting full turns | [Read chapter](https://aitobit.github.io/math-books/read/loops/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=1) | [Lean source](MathBooks/Loops.lean#L64) |
+| 2. Two sides of a round circle | [Read chapter](https://aitobit.github.io/math-books/read/loops/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=2) | [Lean source](MathBooks/Loops.lean#L239) |
+| 3. Gluing groups along a common part | [Read chapter](https://aitobit.github.io/math-books/read/loops/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=3) | [Lean source](MathBooks/Loops.lean#L431) |
+| 4. A square with paired edges | [Read chapter](https://aitobit.github.io/math-books/read/loops/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=4) | [Lean source](MathBooks/Loops.lean#L586) |
+| 5. Which coverings are the same? | [Read chapter](https://aitobit.github.io/math-books/read/loops/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=5) | [Lean source](MathBooks/Loops.lean#L786) |
+| 6. Trees and the count of independent loops | [Read chapter](https://aitobit.github.io/math-books/read/loops/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=6) | [Lean source](MathBooks/Loops.lean#L998) |
+| 7. Deforming an entire family of maps | [Read chapter](https://aitobit.github.io/math-books/read/loops/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=7) | [Lean source](MathBooks/Loops.lean#L1194) |
+| 8. Changing the base point and the space | [Read chapter](https://aitobit.github.io/math-books/read/loops/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=8) | [Lean source](MathBooks/Loops.lean#L1432) |
+| 9. From local sheets to lifted paths | [Read chapter](https://aitobit.github.io/math-books/read/loops/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=9) | [Lean source](MathBooks/Loops.lean#L1675) |
+| 10. Detecting holes and comparing covers | [Read chapter](https://aitobit.github.io/math-books/read/loops/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=10) | [Lean source](MathBooks/Loops.lean#L1986) |
+| 11. The disk and the torus | [Read chapter](https://aitobit.github.io/math-books/read/loops/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=11) | [Lean source](MathBooks/Loops.lean#L2287) |
+| 12. Free groups and the index of a subgroup | [Read chapter](https://aitobit.github.io/math-books/read/loops/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=12) | [Lean source](MathBooks/Loops.lean#L2530) |
 
 ## Differential Equations and Boundary Data
 

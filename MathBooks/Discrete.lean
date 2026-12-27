@@ -3865,12 +3865,34 @@ theorem uniqueMasks (n : Nat) : (masks n).Nodup := by
       obtain ⟨y, _, rfl⟩ := List.mem_map.mp hb
       simp
 
+/-!
+Lemma · A two-branch list has no duplicate outputs
+
+Let x and y be distinct labels. Prefix the lists in one duplicate-free family by x and those in another duplicate-free family by y. Their concatenation has no repeated list.
+
+Proof. Within either block, equality would force the tails to be equal, contradicting distinctness of the original entries. Across blocks, equal lists would have equal heads. This would give x = y, contrary to the hypothesis. Either family may be empty.
+-/
+
+theorem distinctBlocks {A : Type} (x y : A) (hne : x ≠ y)
+    (u v : List (List A)) (hu : u.Nodup) (hv : v.Nodup) :
+    (u.map (List.cons x) ++ v.map (List.cons y)).Nodup := by
+  apply List.nodup_append.mpr
+  refine ⟨?_, ?_, ?_⟩
+  · apply List.pairwise_map.mpr
+    exact List.Pairwise.imp (fun a e => a (List.cons.inj e).2) hu
+  · apply List.pairwise_map.mpr
+    exact List.Pairwise.imp (fun a e => a (List.cons.inj e).2) hv
+  · intro l hl r hr e
+    obtain ⟨_, _, rfl⟩ := List.mem_map.mp hl
+    obtain ⟨_, _, rfl⟩ := List.mem_map.mp hr
+    exact hne (List.cons.inj e).1
+
 end MathBooks.Discrete.S6_6
 
 /-!
 ### 6.R · Counting competing pairs
 
-[Lesson in print](books/Discrete.pdf#page=86)
+[Lesson in print](books/Discrete.pdf#page=87)
 -/
 
 namespace MathBooks.Discrete.S6_R
@@ -3958,7 +3980,7 @@ end MathBooks.Discrete.S6_R
 /-!
 ## 7. Discrete probability
 
-[Read in the PDF](books/Discrete.pdf#page=89)
+[Read in the PDF](books/Discrete.pdf#page=90)
 
 Prerequisites. Use the product rule and complementary counting from Chapter 6. Rat denotes exact rational numbers.
 
@@ -3972,7 +3994,7 @@ Scope. Probabilities have nonnegative weights of total one. A rational identity 
 /-!
 ### 7.1 · From counts to probability
 
-[Lesson in print](books/Discrete.pdf#page=89)
+[Lesson in print](books/Discrete.pdf#page=90)
 -/
 
 namespace MathBooks.Discrete.S7_1
@@ -4106,7 +4128,7 @@ end MathBooks.Discrete.S7_1
 /-!
 ### 7.2 · Conditioning and independence
 
-[Lesson in print](books/Discrete.pdf#page=92)
+[Lesson in print](books/Discrete.pdf#page=93)
 -/
 
 namespace MathBooks.Discrete.S7_2
@@ -4211,7 +4233,7 @@ end MathBooks.Discrete.S7_2
 /-!
 ### 7.3 · Bayes’ rule and base rates
 
-[Lesson in print](books/Discrete.pdf#page=94)
+[Lesson in print](books/Discrete.pdf#page=95)
 -/
 
 namespace MathBooks.Discrete.S7_3
@@ -4318,7 +4340,7 @@ end MathBooks.Discrete.S7_3
 /-!
 ### 7.4 · Expectation and spread
 
-[Lesson in print](books/Discrete.pdf#page=96)
+[Lesson in print](books/Discrete.pdf#page=97)
 -/
 
 namespace MathBooks.Discrete.S7_4
@@ -4410,7 +4432,7 @@ end MathBooks.Discrete.S7_4
 /-!
 ### 7.R · Dependence in a pair of trials
 
-[Lesson in print](books/Discrete.pdf#page=98)
+[Lesson in print](books/Discrete.pdf#page=99)
 -/
 
 namespace MathBooks.Discrete.S7_R
@@ -4499,7 +4521,7 @@ end MathBooks.Discrete.S7_R
 /-!
 ## 8. Advanced counting techniques
 
-[Read in the PDF](books/Discrete.pdf#page=101)
+[Read in the PDF](books/Discrete.pdf#page=102)
 
 Prerequisites. Use 5.2, 6.4 and 6.6. Read Appendix B before the merge budget.
 
@@ -4513,7 +4535,7 @@ Scope. Series are coefficient sequences. No analytic convergence is assumed. The
 /-!
 ### 8.1 · A recurrence from the first tile
 
-[Lesson in print](books/Discrete.pdf#page=101)
+[Lesson in print](books/Discrete.pdf#page=102)
 -/
 
 namespace MathBooks.Discrete.S8_1
@@ -4673,7 +4695,7 @@ end MathBooks.Discrete.S8_1
 /-!
 ### 8.2 · Finding and certifying a closed form
 
-[Lesson in print](books/Discrete.pdf#page=105)
+[Lesson in print](books/Discrete.pdf#page=106)
 -/
 
 namespace MathBooks.Discrete.S8_2
@@ -4767,7 +4789,7 @@ end MathBooks.Discrete.S8_2
 /-!
 ### 8.3 · The cost of merging equal halves
 
-[Lesson in print](books/Discrete.pdf#page=107)
+[Lesson in print](books/Discrete.pdf#page=108)
 -/
 
 namespace MathBooks.Discrete.S8_3
@@ -4860,7 +4882,7 @@ end MathBooks.Discrete.S8_3
 /-!
 ### 8.4 · Generating functions as coefficient rules
 
-[Lesson in print](books/Discrete.pdf#page=109)
+[Lesson in print](books/Discrete.pdf#page=110)
 -/
 
 namespace MathBooks.Discrete.S8_4
@@ -4960,7 +4982,7 @@ end MathBooks.Discrete.S8_4
 /-!
 ### 8.5 · Correcting a double count
 
-[Lesson in print](books/Discrete.pdf#page=111)
+[Lesson in print](books/Discrete.pdf#page=112)
 -/
 
 namespace MathBooks.Discrete.S8_5
@@ -5053,7 +5075,7 @@ end MathBooks.Discrete.S8_5
 /-!
 ### 8.6 · A sieve for periodic schedules
 
-[Lesson in print](books/Discrete.pdf#page=113)
+[Lesson in print](books/Discrete.pdf#page=114)
 -/
 
 namespace MathBooks.Discrete.S8_6
@@ -5150,7 +5172,7 @@ end MathBooks.Discrete.S8_6
 /-!
 ### 8.R · A generating function for tilings
 
-[Lesson in print](books/Discrete.pdf#page=115)
+[Lesson in print](books/Discrete.pdf#page=116)
 -/
 
 namespace MathBooks.Discrete.S8_R
@@ -5263,12 +5285,28 @@ theorem cut (m : Nat) : ∀ n, t (m+n+2) =
 Takeaway. A formula discovered by cutting objects can be checked by solving a recurrence. For a fixed left length, both expressions as functions of the right length obey the same second-order rule.
 -/
 
+/-!
+Theorem · The generating series counts the same strips
+
+For every index n, the integer coefficient in §8.R equals the natural count from §8.1 after conversion to integers.
+
+Proof. The first two values are one for both definitions. At every later index each value is the sum of its two predecessors. Replace both integer terms by the induction hypotheses and use preservation of addition under the natural-to-integer conversion.
+-/
+
+theorem coefficientCount : ∀ n : Nat, t n = (MathBooks.Discrete.S8_1.count n : Int)
+  | 0 => rfl
+  | 1 => rfl
+  | n+2 => by
+    rw [t, MathBooks.Discrete.S8_1.count,
+        coefficientCount (n+1), coefficientCount n]
+    simp
+
 end MathBooks.Discrete.S8_R
 
 /-!
 ## 9. Relations
 
-[Read in the PDF](books/Discrete.pdf#page=118)
+[Read in the PDF](books/Discrete.pdf#page=120)
 
 Prerequisites. Use 2.1, 2.2 and the proof by cases from Chapter 1.
 
@@ -5282,7 +5320,7 @@ Scope. Relations are predicates. The component comparison is an order on actual 
 /-!
 ### 9.1 · How far does symmetry take us?
 
-[Lesson in print](books/Discrete.pdf#page=118)
+[Lesson in print](books/Discrete.pdf#page=120)
 -/
 
 namespace MathBooks.Discrete.S9_1
@@ -5370,7 +5408,7 @@ end MathBooks.Discrete.S9_1
 /-!
 ### 9.2 · Projecting and rejoining a table
 
-[Lesson in print](books/Discrete.pdf#page=120)
+[Lesson in print](books/Discrete.pdf#page=122)
 -/
 
 namespace MathBooks.Discrete.S9_2
@@ -5465,7 +5503,7 @@ end MathBooks.Discrete.S9_2
 /-!
 ### 9.3 · Matrices of possible moves
 
-[Lesson in print](books/Discrete.pdf#page=122)
+[Lesson in print](books/Discrete.pdf#page=124)
 -/
 
 namespace MathBooks.Discrete.S9_3
@@ -5553,7 +5591,7 @@ end MathBooks.Discrete.S9_3
 /-!
 ### 9.4 · Closing a relation under walks
 
-[Lesson in print](books/Discrete.pdf#page=123)
+[Lesson in print](books/Discrete.pdf#page=125)
 -/
 
 namespace MathBooks.Discrete.S9_4
@@ -5642,7 +5680,7 @@ end MathBooks.Discrete.S9_4
 /-!
 ### 9.5 · Classifying by a shared label
 
-[Lesson in print](books/Discrete.pdf#page=125)
+[Lesson in print](books/Discrete.pdf#page=127)
 -/
 
 namespace MathBooks.Discrete.S9_5
@@ -5730,7 +5768,7 @@ end MathBooks.Discrete.S9_5
 /-!
 ### 9.6 · Ordering resource requests
 
-[Lesson in print](books/Discrete.pdf#page=127)
+[Lesson in print](books/Discrete.pdf#page=129)
 -/
 
 namespace MathBooks.Discrete.S9_6
@@ -5827,7 +5865,7 @@ end MathBooks.Discrete.S9_6
 /-!
 ### 9.R · From round trips to an order
 
-[Lesson in print](books/Discrete.pdf#page=129)
+[Lesson in print](books/Discrete.pdf#page=131)
 -/
 
 namespace MathBooks.Discrete.S9_R
@@ -5967,7 +6005,7 @@ end MathBooks.Discrete.S9_R
 /-!
 ## 10. Graphs
 
-[Read in the PDF](books/Discrete.pdf#page=132)
+[Read in the PDF](books/Discrete.pdf#page=134)
 
 Prerequisites. Start with relations and walks from Chapter 9. Use 6.1 for endpoint counts.
 
@@ -5981,7 +6019,7 @@ Scope. Planarity calculations assume the stated counting moves. The Euler and Ha
 /-!
 ### 10.1 · Turning reports into edges
 
-[Lesson in print](books/Discrete.pdf#page=132)
+[Lesson in print](books/Discrete.pdf#page=134)
 -/
 
 namespace MathBooks.Discrete.S10_1
@@ -6070,7 +6108,7 @@ end MathBooks.Discrete.S10_1
 /-!
 ### 10.2 · Bipartite graphs and forbidden triangles
 
-[Lesson in print](books/Discrete.pdf#page=134)
+[Lesson in print](books/Discrete.pdf#page=136)
 -/
 
 namespace MathBooks.Discrete.S10_2
@@ -6177,7 +6215,7 @@ end MathBooks.Discrete.S10_2
 /-!
 ### 10.3 · Relabeling an adjacency matrix
 
-[Lesson in print](books/Discrete.pdf#page=136)
+[Lesson in print](books/Discrete.pdf#page=138)
 -/
 
 namespace MathBooks.Discrete.S10_3
@@ -6273,7 +6311,7 @@ end MathBooks.Discrete.S10_3
 /-!
 ### 10.4 · Cuts that rule out a route
 
-[Lesson in print](books/Discrete.pdf#page=137)
+[Lesson in print](books/Discrete.pdf#page=139)
 -/
 
 namespace MathBooks.Discrete.S10_4
@@ -6367,7 +6405,7 @@ end MathBooks.Discrete.S10_4
 /-!
 ### 10.5 · Comparing trails and paths on four arrows
 
-[Lesson in print](books/Discrete.pdf#page=139)
+[Lesson in print](books/Discrete.pdf#page=141)
 -/
 
 namespace MathBooks.Discrete.S10_5
@@ -6462,7 +6500,7 @@ end MathBooks.Discrete.S10_5
 /-!
 ### 10.6 · Lower bounds for shortest paths
 
-[Lesson in print](books/Discrete.pdf#page=141)
+[Lesson in print](books/Discrete.pdf#page=143)
 -/
 
 namespace MathBooks.Discrete.S10_6
@@ -6558,7 +6596,7 @@ end MathBooks.Discrete.S10_6
 /-!
 ### 10.7 · Euler counts under two plane moves
 
-[Lesson in print](books/Discrete.pdf#page=143)
+[Lesson in print](books/Discrete.pdf#page=145)
 -/
 
 namespace MathBooks.Discrete.S10_7
@@ -6655,7 +6693,7 @@ end MathBooks.Discrete.S10_7
 /-!
 ### 10.8 · Coloring a conflict graph
 
-[Lesson in print](books/Discrete.pdf#page=145)
+[Lesson in print](books/Discrete.pdf#page=147)
 -/
 
 namespace MathBooks.Discrete.S10_8
@@ -6747,7 +6785,7 @@ end MathBooks.Discrete.S10_8
 /-!
 ### 10.R · Counting every handshake twice
 
-[Lesson in print](books/Discrete.pdf#page=147)
+[Lesson in print](books/Discrete.pdf#page=149)
 -/
 
 namespace MathBooks.Discrete.S10_R
@@ -6860,7 +6898,7 @@ end MathBooks.Discrete.S10_R
 /-!
 ## 11. Trees
 
-[Read in the PDF](books/Discrete.pdf#page=150)
+[Read in the PDF](books/Discrete.pdf#page=152)
 
 Prerequisites. Use structural induction from 5.3, graph terminology from Chapter 10 and powers from Appendix B.
 
@@ -6874,7 +6912,7 @@ Scope. The parent argument proves termination. Edge membership is a separate req
 /-!
 ### 11.1 · How many leaves can a tree have?
 
-[Lesson in print](books/Discrete.pdf#page=150)
+[Lesson in print](books/Discrete.pdf#page=152)
 -/
 
 namespace MathBooks.Discrete.S11_1
@@ -6985,7 +7023,7 @@ end MathBooks.Discrete.S11_1
 /-!
 ### 11.2 · What can binary questions distinguish?
 
-[Lesson in print](books/Discrete.pdf#page=152)
+[Lesson in print](books/Discrete.pdf#page=154)
 -/
 
 namespace MathBooks.Discrete.S11_2
@@ -7097,7 +7135,7 @@ end MathBooks.Discrete.S11_2
 /-!
 ### 11.3 · Traversal and reflection
 
-[Lesson in print](books/Discrete.pdf#page=154)
+[Lesson in print](books/Discrete.pdf#page=156)
 -/
 
 namespace MathBooks.Discrete.S11_3
@@ -7198,7 +7236,7 @@ end MathBooks.Discrete.S11_3
 /-!
 ### 11.4 · Why parent chains reach the root
 
-[Lesson in print](books/Discrete.pdf#page=156)
+[Lesson in print](books/Discrete.pdf#page=158)
 -/
 
 namespace MathBooks.Discrete.S11_4
@@ -7303,7 +7341,7 @@ end MathBooks.Discrete.S11_4
 /-!
 ### 11.5 · Optimizing a three-station network
 
-[Lesson in print](books/Discrete.pdf#page=159)
+[Lesson in print](books/Discrete.pdf#page=161)
 -/
 
 namespace MathBooks.Discrete.S11_5
@@ -7403,7 +7441,7 @@ end MathBooks.Discrete.S11_5
 /-!
 ### 11.R · A capacity law for binary codes
 
-[Lesson in print](books/Discrete.pdf#page=161)
+[Lesson in print](books/Discrete.pdf#page=163)
 -/
 
 namespace MathBooks.Discrete.S11_R
@@ -7507,7 +7545,7 @@ end MathBooks.Discrete.S11_R
 /-!
 ## 12. Boolean algebra
 
-[Read in the PDF](books/Discrete.pdf#page=164)
+[Read in the PDF](books/Discrete.pdf#page=166)
 
 Prerequisites. Review the four truth assignments in 1.1 and low-first words in 4.2.
 
@@ -7521,7 +7559,7 @@ Scope. The evaluator returns the final carry. Equal truth functions need not hav
 /-!
 ### 12.1 · Functions on bits
 
-[Lesson in print](books/Discrete.pdf#page=164)
+[Lesson in print](books/Discrete.pdf#page=166)
 -/
 
 namespace MathBooks.Discrete.S12_1
@@ -7612,7 +7650,7 @@ end MathBooks.Discrete.S12_1
 /-!
 ### 12.2 · From a table to a formula
 
-[Lesson in print](books/Discrete.pdf#page=166)
+[Lesson in print](books/Discrete.pdf#page=168)
 -/
 
 namespace MathBooks.Discrete.S12_2
@@ -7696,7 +7734,7 @@ end MathBooks.Discrete.S12_2
 /-!
 ### 12.3 · A universal gate and a half adder
 
-[Lesson in print](books/Discrete.pdf#page=168)
+[Lesson in print](books/Discrete.pdf#page=170)
 -/
 
 namespace MathBooks.Discrete.S12_3
@@ -7783,7 +7821,7 @@ end MathBooks.Discrete.S12_3
 /-!
 ### 12.4 · Removing redundant gates
 
-[Lesson in print](books/Discrete.pdf#page=170)
+[Lesson in print](books/Discrete.pdf#page=172)
 -/
 
 namespace MathBooks.Discrete.S12_4
@@ -7869,7 +7907,7 @@ end MathBooks.Discrete.S12_4
 /-!
 ### 12.R · A verified ripple-carry adder
 
-[Lesson in print](books/Discrete.pdf#page=172)
+[Lesson in print](books/Discrete.pdf#page=174)
 -/
 
 namespace MathBooks.Discrete.S12_R
@@ -7972,7 +8010,7 @@ end MathBooks.Discrete.S12_R
 /-!
 ## 13. Models of computation
 
-[Read in the PDF](books/Discrete.pdf#page=175)
+[Read in the PDF](books/Discrete.pdf#page=177)
 
 Prerequisites. Read 5.R, 6.2 and 9.4. For the finite bound continue to E.4 and E.6.
 
@@ -7986,7 +8024,7 @@ Scope. The tape model verifies local updates only. The finite-state argument tre
 /-!
 ### 13.1 · Words, grammars and derivations
 
-[Lesson in print](books/Discrete.pdf#page=175)
+[Lesson in print](books/Discrete.pdf#page=177)
 -/
 
 namespace MathBooks.Discrete.S13_1
@@ -8079,7 +8117,7 @@ end MathBooks.Discrete.S13_1
 /-!
 ### 13.2 · A transducer that remembers one bit
 
-[Lesson in print](books/Discrete.pdf#page=177)
+[Lesson in print](books/Discrete.pdf#page=179)
 -/
 
 namespace MathBooks.Discrete.S13_2
@@ -8174,7 +8212,7 @@ end MathBooks.Discrete.S13_2
 /-!
 ### 13.3 · Recognizers and concatenation
 
-[Lesson in print](books/Discrete.pdf#page=179)
+[Lesson in print](books/Discrete.pdf#page=181)
 -/
 
 namespace MathBooks.Discrete.S13_3
@@ -8256,7 +8294,7 @@ end MathBooks.Discrete.S13_3
 /-!
 ### 13.4 · Combining language recognizers
 
-[Lesson in print](books/Discrete.pdf#page=181)
+[Lesson in print](books/Discrete.pdf#page=183)
 -/
 
 namespace MathBooks.Discrete.S13_4
@@ -8347,7 +8385,7 @@ end MathBooks.Discrete.S13_4
 /-!
 ### 13.5 · A local update on a tape
 
-[Lesson in print](books/Discrete.pdf#page=182)
+[Lesson in print](books/Discrete.pdf#page=184)
 -/
 
 namespace MathBooks.Discrete.S13_5
@@ -8440,7 +8478,7 @@ end MathBooks.Discrete.S13_5
 /-!
 ### 13.R · Why a fixed memory cannot count unboundedly
 
-[Lesson in print](books/Discrete.pdf#page=184)
+[Lesson in print](books/Discrete.pdf#page=186)
 -/
 
 namespace MathBooks.Discrete.S13_R
@@ -8536,7 +8574,7 @@ end MathBooks.Discrete.S13_R
 /-!
 ## 14. Mathematical toolkit
 
-[Read in the PDF](books/Discrete.pdf#page=187)
+[Read in the PDF](books/Discrete.pdf#page=189)
 
 Prerequisites. Read each entry where it is first needed. A accompanies 1.7, B accompanies 3.R and C accompanies 4.2.
 
@@ -8550,7 +8588,7 @@ Scope. The logarithm interval concerns positive naturals. The register reads the
 /-!
 ### A · Order, arithmetic and assumptions
 
-[Lesson in print](books/Discrete.pdf#page=187)
+[Lesson in print](books/Discrete.pdf#page=189)
 -/
 
 namespace MathBooks.Discrete.SA
@@ -8648,7 +8686,7 @@ end MathBooks.Discrete.SA
 /-!
 ### B · Powers and integer logarithms
 
-[Lesson in print](books/Discrete.pdf#page=189)
+[Lesson in print](books/Discrete.pdf#page=191)
 -/
 
 namespace MathBooks.Discrete.SB
@@ -8739,7 +8777,7 @@ end MathBooks.Discrete.SB
 /-!
 ### C · From pseudocode to recursion
 
-[Lesson in print](books/Discrete.pdf#page=191)
+[Lesson in print](books/Discrete.pdf#page=193)
 -/
 
 namespace MathBooks.Discrete.SC
@@ -8826,7 +8864,7 @@ end MathBooks.Discrete.SC
 /-!
 ## 15. Further proofs
 
-[Read in the PDF](books/Discrete.pdf#page=193)
+[Read in the PDF](books/Discrete.pdf#page=195)
 
 Prerequisites. For E.1 to E.3 use Chapters 4, 6 and 8. For E.4 to E.6 use Chapters 4, 5 and 13 and Appendix C.
 
@@ -8840,7 +8878,7 @@ Scope. For n states a starting state presupposes n positive. The short counterex
 /-!
 ### E.1 · A prime beyond every bound
 
-[Lesson in print](books/Discrete.pdf#page=193)
+[Lesson in print](books/Discrete.pdf#page=195)
 -/
 
 namespace MathBooks.Discrete.SE_1
@@ -8954,7 +8992,7 @@ end MathBooks.Discrete.SE_1
 /-!
 ### E.2 · The binomial theorem in two variables
 
-[Lesson in print](books/Discrete.pdf#page=196)
+[Lesson in print](books/Discrete.pdf#page=198)
 -/
 
 namespace MathBooks.Discrete.SE_2
@@ -9060,7 +9098,7 @@ end MathBooks.Discrete.SE_2
 /-!
 ### E.3 · Fibonacci addition and square sums
 
-[Lesson in print](books/Discrete.pdf#page=198)
+[Lesson in print](books/Discrete.pdf#page=200)
 -/
 
 namespace MathBooks.Discrete.SE_3
@@ -9157,12 +9195,27 @@ theorem squareSum (n : Nat) : squares n = fib n * fib (n+1) := by
 Takeaway. The addition law and the rectangle formula use different induction patterns. Adding indices needs two previous values. The rectangle argument stores the required pair in its single induction hypothesis.
 -/
 
+/-!
+Theorem · Shifting the Fibonacci index
+
+The number of tilings of a strip of length n in §8.1 equals the Fibonacci number F(n+1) of §E.3 for every natural n.
+
+Proof. The empty strip counts once, as does a single square. These are F(1) and F(2). The recurrence for a strip of length n + 2 now gives F(n + 2) + F(n + 1), which is F(n + 3).
+-/
+
+theorem fibonacciCount : ∀ n : Nat, MathBooks.Discrete.S8_1.count n = fib (n+1)
+  | 0 => rfl
+  | 1 => rfl
+  | n+2 => by
+    rw [MathBooks.Discrete.S8_1.count, fibonacciCount (n+1), fibonacciCount n]
+    rfl
+
 end MathBooks.Discrete.SE_3
 
 /-!
 ### E.4 · Pigeonholes for finite state spaces
 
-[Lesson in print](books/Discrete.pdf#page=200)
+[Lesson in print](books/Discrete.pdf#page=202)
 -/
 
 namespace MathBooks.Discrete.SE_4
@@ -9264,7 +9317,7 @@ end MathBooks.Discrete.SE_4
 /-!
 ### E.5 · Three readings of one binary word
 
-[Lesson in print](books/Discrete.pdf#page=202)
+[Lesson in print](books/Discrete.pdf#page=205)
 -/
 
 namespace MathBooks.Discrete.SE_5
@@ -9350,7 +9403,7 @@ end MathBooks.Discrete.SE_5
 /-!
 ### E.6 · Every finite recognizer fails on some short input
 
-[Lesson in print](books/Discrete.pdf#page=204)
+[Lesson in print](books/Discrete.pdf#page=207)
 -/
 
 namespace MathBooks.Discrete.SE_6
@@ -9453,7 +9506,7 @@ end MathBooks.Discrete.SE_6
 /-!
 ### Verification and further study
 
-[Verification in print](books/Discrete.pdf#page=207)
+[Verification in print](books/Discrete.pdf#page=210)
 
 Download the complete project from the proof index. It uses Lean 4.36.0 and Std. Run lake build, lake env lean Audit.lean and lake env leanchecker -v Discrete in the project directory. The report pairs each printed declaration with its source line and axiom dependencies.
 

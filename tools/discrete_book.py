@@ -80,5 +80,5 @@ def chapters():
 
 def chapter_file(i):
     blocks = chapters()
-    indices = [4, 5, 13, 14, 15] if i == 15 else [i]
+    indices = [4, 5, 8, 13, 14, 15] if i == 15 else [i]
     return "import Std\n\n" + "".join(blocks[k-1] for k in indices)

@@ -1,0 +1,3117 @@
+{
+  "pages": 131,
+  "chapters": [
+    6,
+    15,
+    23,
+    31,
+    37,
+    45,
+    54,
+    67
+  ],
+  "verification": 84,
+  "sections": [
+    [
+      "§1 · Reading a triangle through its squares",
+      7
+    ],
+    [
+      "§2 · The two intersections of a compass construction",
+      8
+    ],
+    [
+      "§3 · What the diagram leaves unsaid",
+      10
+    ],
+    [
+      "§4 · The golden cut and a five-step turn",
+      11
+    ],
+    [
+      "§5 · The centers of a triangle",
+      13
+    ],
+    [
+      "§6 · How much does incidence force?",
+      16
+    ],
+    [
+      "§7 · Crossing a line",
+      17
+    ],
+    [
+      "§8 · Congruence and the transport of lengths",
+      18
+    ],
+    [
+      "§9 · How angles interact with lengths",
+      19
+    ],
+    [
+      "§10 · A triangle read in reverse",
+      20
+    ],
+    [
+      "§11 · Circles and a horizontal line",
+      21
+    ],
+    [
+      "§12 · Playfair’s axiom as a transitivity law",
+      21
+    ],
+    [
+      "§13 · Three altitudes, two equations",
+      24
+    ],
+    [
+      "§14 · Incidence over an arbitrary field",
+      25
+    ],
+    [
+      "§15 · Order and crossings",
+      26
+    ],
+    [
+      "§16 · Can a segment be laid on an axis?",
+      27
+    ],
+    [
+      "§17 · Rotations and the third side",
+      28
+    ],
+    [
+      "§18 · Beyond every finite scale",
+      29
+    ],
+    [
+      "§19 · A unit segment and a product",
+      32
+    ],
+    [
+      "§20 · Similarity and the power of a point",
+      33
+    ],
+    [
+      "§21 · Coordinates and the radical center",
+      34
+    ],
+    [
+      "§22 · Cutting a triangle and sliding its vertex",
+      38
+    ],
+    [
+      "§23 · Measuring triangles",
+      39
+    ],
+    [
+      "§24 · A finite calculus of dissection",
+      40
+    ],
+    [
+      "§25 · Polygon bounds for the circle",
+      41
+    ],
+    [
+      "§26 · A pyramid and the method of exhaustion",
+      42
+    ],
+    [
+      "§27 · An angle that obstructs dissection",
+      43
+    ],
+    [
+      "§28 · Why a cubic blocks a construction",
+      46
+    ],
+    [
+      "§29 · Quadratic equations for seventeen vertices",
+      48
+    ],
+    [
+      "§30 · What a marked ruler measures",
+      49
+    ],
+    [
+      "§31 · Cubics and the quartic resolvent",
+      51
+    ],
+    [
+      "§32 · Field degrees as a construction test",
+      52
+    ],
+    [
+      "§33 · What a parallel postulate changes",
+      55
+    ],
+    [
+      "§34 · Equal legs and equal summits",
+      55
+    ],
+    [
+      "§35 · Repeated subdivision",
+      56
+    ],
+    [
+      "§36 · Defect as an area quantity",
+      57
+    ],
+    [
+      "§37 · Inversion in the unit circle",
+      58
+    ],
+    [
+      "§38 · Three points determine a circle",
+      59
+    ],
+    [
+      "§39 · Parallel arcs in the Poincaré disk",
+      60
+    ],
+    [
+      "§40 · Ideal endpoints and multiplicative length",
+      61
+    ],
+    [
+      "§41 · Arithmetic on a boundary line",
+      62
+    ],
+    [
+      "§42 · Hyperbolic Pythagorean triples",
+      63
+    ],
+    [
+      "§43 · Changing the model on one geodesic",
+      65
+    ],
+    [
+      "§44 · Why five regular types survive",
+      68
+    ],
+    [
+      "§45 · Counting corners, edges and sign changes",
+      69
+    ],
+    [
+      "§46 · How many faces can meet?",
+      70
+    ],
+    [
+      "§47 · The poles of a finite rotation group",
+      71
+    ]
+  ],
+  "figures": {
+    "1": "On the directed unit base AB, the two equilateral apices have opposite signed heights. The perpendicular bisector meets each circle at exactly these two points.",
+    "2": "The line y = 0 crosses AB and AC halfway along each side. The entire segment BC stays below the line because its endpoints both have height −2.",
+    "3": "Swing the diagonal of the unit square onto the horizontal axis about O. The new endpoint has coordinate √2, although all four original vertices have rational coordinates.",
+    "4": "Three circles of radius 2 with centers on one line intersect in pairs. Each common chord lies on a different vertical line, so the three radical axes have no common point.",
+    "5": "The cut AP gives two triangles of height 3. Their bases have lengths 2 and 4, so their areas are 3 and 6. The altitude meets the base at F, one unit from B.",
+    "6": "Each label k denotes the vertex zᵏ, where z turns the unit radius through 2π/17. The eight filled teal vertices form the first period in §29.",
+    "7": "Both disk lines pass through P = (1/2, 0) and avoid the vertical diameter. The upper endpoint of the t = 1 arc lies on the excluded boundary.",
+    "8": "Three dashed edges meet at the hidden vertex of this cube. Counting each edge at both ends gives 3V = 2E. Counting it from its two faces gives 4F = 2E."
+  },
+  "declarations": {
+    "Geo.Pt": {
+      "chapter": 1,
+      "line": 45,
+      "category": "abbrev",
+      "role": "Definition",
+      "item": "",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 7,
+      "listing": 90
+    },
+    "Geo.d2": {
+      "chapter": 1,
+      "line": 46,
+      "category": "def",
+      "role": "Definition",
+      "item": "",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 7,
+      "listing": 90
+    },
+    "Geo.dot": {
+      "chapter": 1,
+      "line": 47,
+      "category": "def",
+      "role": "Definition",
+      "item": "",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 7,
+      "listing": 90
+    },
+    "Geo.det": {
+      "chapter": 1,
+      "line": 48,
+      "category": "def",
+      "role": "Definition",
+      "item": "",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 7,
+      "listing": 90
+    },
+    "Geo.mid": {
+      "chapter": 1,
+      "line": 49,
+      "category": "def",
+      "role": "Definition",
+      "item": "",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 7,
+      "listing": 90
+    },
+    "Geo.area2": {
+      "chapter": 1,
+      "line": 50,
+      "category": "def",
+      "role": "Definition",
+      "item": "",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 7,
+      "listing": 90
+    },
+    "Geo.C01.cross_term": {
+      "chapter": 1,
+      "line": 65,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "1.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 7,
+      "listing": 90
+    },
+    "Geo.C01.pythagoras": {
+      "chapter": 1,
+      "line": 76,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "1.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 8,
+      "listing": 90
+    },
+    "Geo.C01.slanted_corner": {
+      "chapter": 1,
+      "line": 87,
+      "category": "theorem",
+      "role": "Example",
+      "item": "1.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 8,
+      "listing": 90
+    },
+    "Geo.C01.equal_tangents": {
+      "chapter": 1,
+      "line": 99,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "1.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 8,
+      "listing": 91
+    },
+    "Geo.C01.apex": {
+      "chapter": 1,
+      "line": 116,
+      "category": "def",
+      "role": "Definition",
+      "item": "2.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 9,
+      "listing": 91
+    },
+    "Geo.C01.apex_lengths": {
+      "chapter": 1,
+      "line": 125,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "2.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 9,
+      "listing": 91
+    },
+    "Geo.C01.equilateral": {
+      "chapter": 1,
+      "line": 136,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "2.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 9,
+      "listing": 91
+    },
+    "Geo.C01.apex_area": {
+      "chapter": 1,
+      "line": 152,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "2.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 9,
+      "listing": 91
+    },
+    "Geo.C01.distinct_apices": {
+      "chapter": 1,
+      "line": 165,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "2.5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 9,
+      "listing": 91
+    },
+    "Geo.C01.bisector_parameter": {
+      "chapter": 1,
+      "line": 178,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "2.6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 10,
+      "listing": 92
+    },
+    "Geo.C01.all_apices": {
+      "chapter": 1,
+      "line": 198,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "2.7",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 10,
+      "listing": 92
+    },
+    "Geo.C01.base_difference": {
+      "chapter": 1,
+      "line": 232,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "3.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 10,
+      "listing": 92
+    },
+    "Geo.C01.same_side": {
+      "chapter": 1,
+      "line": 243,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "3.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 11,
+      "listing": 93
+    },
+    "Geo.C01.mirror_pair": {
+      "chapter": 1,
+      "line": 257,
+      "category": "theorem",
+      "role": "Example",
+      "item": "3.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 11,
+      "listing": 93
+    },
+    "Geo.C01.altitude_product": {
+      "chapter": 1,
+      "line": 270,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "3.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 11,
+      "listing": 93
+    },
+    "Geo.C01.gold": {
+      "chapter": 1,
+      "line": 286,
+      "category": "def",
+      "role": "Definition",
+      "item": "4.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 11,
+      "listing": 93
+    },
+    "Geo.C01.cut": {
+      "chapter": 1,
+      "line": 294,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "4.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 12,
+      "listing": 93
+    },
+    "Geo.C01.cut_unique": {
+      "chapter": 1,
+      "line": 310,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "4.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 12,
+      "listing": 93
+    },
+    "Geo.C01.step": {
+      "chapter": 1,
+      "line": 322,
+      "category": "def",
+      "role": "Definition",
+      "item": "4.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 12,
+      "listing": 93
+    },
+    "Geo.C01.step_square": {
+      "chapter": 1,
+      "line": 330,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "4.5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 12,
+      "listing": 94
+    },
+    "Geo.C01.closes": {
+      "chapter": 1,
+      "line": 342,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "4.6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 12,
+      "listing": 94
+    },
+    "Geo.C01.mid_segment": {
+      "chapter": 1,
+      "line": 367,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "5.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 13,
+      "listing": 94
+    },
+    "Geo.C01.centroid": {
+      "chapter": 1,
+      "line": 378,
+      "category": "def",
+      "role": "Definition",
+      "item": "5.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 13,
+      "listing": 94
+    },
+    "Geo.C01.medians": {
+      "chapter": 1,
+      "line": 387,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "5.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 13,
+      "listing": 94
+    },
+    "Geo.C01.altitudes": {
+      "chapter": 1,
+      "line": 403,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "5.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 14,
+      "listing": 95
+    },
+    "Geo.C01.euler_line": {
+      "chapter": 1,
+      "line": 419,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "5.5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 14,
+      "listing": 95
+    },
+    "Geo.C02.Joins": {
+      "chapter": 2,
+      "line": 454,
+      "category": "def",
+      "role": "Definition",
+      "item": "6.1",
+      "axioms": [],
+      "page": 16,
+      "listing": 95
+    },
+    "Geo.C02.one_intersection": {
+      "chapter": 2,
+      "line": 463,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "6.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 16,
+      "listing": 95
+    },
+    "Geo.C02.three_joins": {
+      "chapter": 2,
+      "line": 475,
+      "category": "theorem",
+      "role": "Example",
+      "item": "6.3",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 16,
+      "listing": 95
+    },
+    "Geo.C02.three_model": {
+      "chapter": 2,
+      "line": 488,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "6.4",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 16,
+      "listing": 95
+    },
+    "Geo.C02.crossing": {
+      "chapter": 2,
+      "line": 503,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "7.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 17,
+      "listing": 96
+    },
+    "Geo.C02.same_half": {
+      "chapter": 2,
+      "line": 520,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "7.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 17,
+      "listing": 96
+    },
+    "Geo.C02.pasch_sign": {
+      "chapter": 2,
+      "line": 532,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "7.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 17,
+      "listing": 96
+    },
+    "Geo.C02.common_first": {
+      "chapter": 2,
+      "line": 548,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "8.1",
+      "axioms": [],
+      "page": 18,
+      "listing": 96
+    },
+    "Geo.C02.lay_off": {
+      "chapter": 2,
+      "line": 560,
+      "category": "theorem",
+      "role": "Example",
+      "item": "8.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 18,
+      "listing": 96
+    },
+    "Geo.C02.add_pieces": {
+      "chapter": 2,
+      "line": 575,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "8.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 18,
+      "listing": 96
+    },
+    "Geo.C02.unit_direction": {
+      "chapter": 2,
+      "line": 592,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "9.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 19,
+      "listing": 97
+    },
+    "Geo.C02.side_from_data": {
+      "chapter": 2,
+      "line": 607,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "9.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 19,
+      "listing": 97
+    },
+    "Geo.C02.taxi": {
+      "chapter": 2,
+      "line": 620,
+      "category": "def",
+      "role": "Definition",
+      "item": "9.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 19,
+      "listing": 97
+    },
+    "Geo.C02.taxi_failure": {
+      "chapter": 2,
+      "line": 630,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "9.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 19,
+      "listing": 97
+    },
+    "Geo.C02.base_angles": {
+      "chapter": 2,
+      "line": 646,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "10.1",
+      "axioms": [],
+      "page": 20,
+      "listing": 97
+    },
+    "Geo.C02.polar": {
+      "chapter": 2,
+      "line": 659,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "10.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 20,
+      "listing": 97
+    },
+    "Geo.C02.sss_product": {
+      "chapter": 2,
+      "line": 672,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "10.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 20,
+      "listing": 98
+    },
+    "Geo.C02.hit": {
+      "chapter": 2,
+      "line": 687,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "11.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 21,
+      "listing": 98
+    },
+    "Geo.C02.just_touches": {
+      "chapter": 2,
+      "line": 700,
+      "category": "theorem",
+      "role": "Example",
+      "item": "11.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 21,
+      "listing": 98
+    },
+    "Geo.C02.secant": {
+      "chapter": 2,
+      "line": 714,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "11.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 21,
+      "listing": 98
+    },
+    "Geo.C02.Par": {
+      "chapter": 2,
+      "line": 732,
+      "category": "def",
+      "role": "Definition",
+      "item": "12.1",
+      "axioms": [],
+      "page": 22,
+      "listing": 98
+    },
+    "Geo.C02.par_symm": {
+      "chapter": 2,
+      "line": 741,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "12.2",
+      "axioms": [],
+      "page": 22,
+      "listing": 98
+    },
+    "Geo.C02.playfair": {
+      "chapter": 2,
+      "line": 753,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "12.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 22,
+      "listing": 99
+    },
+    "Geo.C02.circumcenter": {
+      "chapter": 2,
+      "line": 772,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "12.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 22,
+      "listing": 99
+    },
+    "Geo.C03.solve": {
+      "chapter": 3,
+      "line": 809,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "13.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 24,
+      "listing": 99
+    },
+    "Geo.C03.altitude_sum": {
+      "chapter": 3,
+      "line": 831,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "13.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 24,
+      "listing": 99
+    },
+    "Geo.C03.orthocenter": {
+      "chapter": 3,
+      "line": 842,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "13.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 24,
+      "listing": 100
+    },
+    "Geo.C03.outside": {
+      "chapter": 3,
+      "line": 868,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "13.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 25,
+      "listing": 100
+    },
+    "Geo.C03.graph_line": {
+      "chapter": 3,
+      "line": 889,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "14.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 25,
+      "listing": 100
+    },
+    "Geo.C03.vertical": {
+      "chapter": 3,
+      "line": 911,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "14.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 25,
+      "listing": 101
+    },
+    "Geo.C03.meet_graphs": {
+      "chapter": 3,
+      "line": 924,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "14.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 25,
+      "listing": 101
+    },
+    "Geo.C03.pappus_parallel": {
+      "chapter": 3,
+      "line": 942,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "14.4",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 26,
+      "listing": 101
+    },
+    "Geo.C03.edge_parameter": {
+      "chapter": 3,
+      "line": 963,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "15.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 26,
+      "listing": 101
+    },
+    "Geo.C03.pasch_sign": {
+      "chapter": 3,
+      "line": 979,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "15.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 26,
+      "listing": 102
+    },
+    "Geo.C03.reciprocal": {
+      "chapter": 3,
+      "line": 995,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "15.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 26,
+      "listing": 102
+    },
+    "Geo.C03.both_roots": {
+      "chapter": 3,
+      "line": 1007,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "15.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 27,
+      "listing": 102
+    },
+    "Geo.C03.Pythagorean": {
+      "chapter": 3,
+      "line": 1028,
+      "category": "def",
+      "role": "Definition",
+      "item": "16.1",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 27,
+      "listing": 102
+    },
+    "Geo.C03.square_sum_iff": {
+      "chapter": 3,
+      "line": 1037,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "16.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 27,
+      "listing": 102
+    },
+    "Geo.C03.real_pythagorean": {
+      "chapter": 3,
+      "line": 1056,
+      "category": "theorem",
+      "role": "Example",
+      "item": "16.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 27,
+      "listing": 103
+    },
+    "Geo.C03.rational_failure": {
+      "chapter": 3,
+      "line": 1068,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "16.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 28,
+      "listing": 103
+    },
+    "Geo.C03.spin": {
+      "chapter": 3,
+      "line": 1086,
+      "category": "def",
+      "role": "Definition",
+      "item": "17.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 28,
+      "listing": 103
+    },
+    "Geo.C03.spin_scale": {
+      "chapter": 3,
+      "line": 1095,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "17.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 28,
+      "listing": 103
+    },
+    "Geo.C03.spin_isometry": {
+      "chapter": 3,
+      "line": 1106,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "17.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 28,
+      "listing": 103
+    },
+    "Geo.C03.sas_dot": {
+      "chapter": 3,
+      "line": 1129,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "17.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 29,
+      "listing": 103
+    },
+    "Geo.C03.Tiny": {
+      "chapter": 3,
+      "line": 1145,
+      "category": "def",
+      "role": "Definition",
+      "item": "18.1",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 29,
+      "listing": 104
+    },
+    "Geo.C03.nonarch_iff": {
+      "chapter": 3,
+      "line": 1154,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "18.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 29,
+      "listing": 104
+    },
+    "Geo.C03.no_tiny_real": {
+      "chapter": 3,
+      "line": 1176,
+      "category": "theorem",
+      "role": "Example",
+      "item": "18.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 30,
+      "listing": 104
+    },
+    "Geo.C03.lost_intersection": {
+      "chapter": 3,
+      "line": 1188,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "18.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 30,
+      "listing": 104
+    },
+    "Geo.C04.intercept": {
+      "chapter": 4,
+      "line": 1225,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "19.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 32,
+      "listing": 104
+    },
+    "Geo.C04.add_intercepts": {
+      "chapter": 4,
+      "line": 1236,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "19.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 32,
+      "listing": 105
+    },
+    "Geo.C04.fractional_intercept": {
+      "chapter": 4,
+      "line": 1248,
+      "category": "theorem",
+      "role": "Example",
+      "item": "19.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 32,
+      "listing": 105
+    },
+    "Geo.C04.change_unit": {
+      "chapter": 4,
+      "line": 1261,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "19.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 32,
+      "listing": 105
+    },
+    "Geo.C04.dil": {
+      "chapter": 4,
+      "line": 1277,
+      "category": "def",
+      "role": "Definition",
+      "item": "20.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 33,
+      "listing": 105
+    },
+    "Geo.C04.scale_side": {
+      "chapter": 4,
+      "line": 1285,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "20.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 33,
+      "listing": 105
+    },
+    "Geo.C04.along_line": {
+      "chapter": 4,
+      "line": 1297,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "20.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 33,
+      "listing": 105
+    },
+    "Geo.C04.root_product": {
+      "chapter": 4,
+      "line": 1310,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "20.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 33,
+      "listing": 105
+    },
+    "Geo.C04.secant": {
+      "chapter": 4,
+      "line": 1321,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "20.5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 34,
+      "listing": 106
+    },
+    "Geo.C04.two_secants": {
+      "chapter": 4,
+      "line": 1341,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "20.6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 34,
+      "listing": 106
+    },
+    "Geo.C04.obs": {
+      "chapter": 4,
+      "line": 1358,
+      "category": "def",
+      "role": "Definition",
+      "item": "21.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 34,
+      "listing": 106
+    },
+    "Geo.C04.axis": {
+      "chapter": 4,
+      "line": 1366,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "21.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 34,
+      "listing": 106
+    },
+    "Geo.C04.recover": {
+      "chapter": 4,
+      "line": 1378,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "21.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 35,
+      "listing": 107
+    },
+    "Geo.C04.radical_centre": {
+      "chapter": 4,
+      "line": 1401,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "21.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 35,
+      "listing": 107
+    },
+    "Geo.C04.crossTwice": {
+      "chapter": 4,
+      "line": 1413,
+      "category": "def",
+      "role": "Definition",
+      "item": "21.5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 35,
+      "listing": 107
+    },
+    "Geo.C04.two_points": {
+      "chapter": 4,
+      "line": 1423,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "21.6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 35,
+      "listing": 107
+    },
+    "Geo.C04.crossing_bound": {
+      "chapter": 4,
+      "line": 1440,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "21.7",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 36,
+      "listing": 108
+    },
+    "Geo.C04.parallel_axes": {
+      "chapter": 4,
+      "line": 1461,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "21.8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 36,
+      "listing": 108
+    },
+    "Geo.C05.slide": {
+      "chapter": 5,
+      "line": 1499,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "22.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 38,
+      "listing": 108
+    },
+    "Geo.C05.median": {
+      "chapter": 5,
+      "line": 1511,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "22.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 38,
+      "listing": 108
+    },
+    "Geo.C05.squareSide": {
+      "chapter": 5,
+      "line": 1525,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "22.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 38,
+      "listing": 108
+    },
+    "Geo.C05.halves": {
+      "chapter": 5,
+      "line": 1539,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "22.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 38,
+      "listing": 109
+    },
+    "Geo.C05.tri": {
+      "chapter": 5,
+      "line": 1553,
+      "category": "def",
+      "role": "Definition",
+      "item": "23.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 39,
+      "listing": 109
+    },
+    "Geo.C05.heron": {
+      "chapter": 5,
+      "line": 1561,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "23.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 39,
+      "listing": 109
+    },
+    "Geo.C05.sssArea": {
+      "chapter": 5,
+      "line": 1573,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "23.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 39,
+      "listing": 109
+    },
+    "Geo.C05.cut": {
+      "chapter": 5,
+      "line": 1588,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "23.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 40,
+      "listing": 109
+    },
+    "Geo.C05.overshoot": {
+      "chapter": 5,
+      "line": 1609,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "23.5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 40,
+      "listing": 109
+    },
+    "Geo.C05.cycleArea": {
+      "chapter": 5,
+      "line": 1624,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "24.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 40,
+      "listing": 110
+    },
+    "Geo.C05.Cuts": {
+      "chapter": 5,
+      "line": 1637,
+      "category": "inductive",
+      "role": "Definition",
+      "item": "24.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 40,
+      "listing": 110
+    },
+    "Geo.C05.conserved": {
+      "chapter": 5,
+      "line": 1653,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "24.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 41,
+      "listing": 110
+    },
+    "Geo.C05.matched": {
+      "chapter": 5,
+      "line": 1670,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "24.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 41,
+      "listing": 110
+    },
+    "Geo.C05.thirds": {
+      "chapter": 5,
+      "line": 1682,
+      "category": "theorem",
+      "role": "Example",
+      "item": "24.5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 41,
+      "listing": 110
+    },
+    "Geo.C05.halfBound": {
+      "chapter": 5,
+      "line": 1699,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "25.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 41,
+      "listing": 111
+    },
+    "Geo.C05.smallCos": {
+      "chapter": 5,
+      "line": 1717,
+      "category": "theorem",
+      "role": "Example",
+      "item": "25.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 42,
+      "listing": 111
+    },
+    "Geo.C05.polygonBounds": {
+      "chapter": 5,
+      "line": 1747,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "25.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 42,
+      "listing": 112
+    },
+    "Geo.C05.archimedes": {
+      "chapter": 5,
+      "line": 1774,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "25.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 42,
+      "listing": 112
+    },
+    "Geo.C05.box": {
+      "chapter": 5,
+      "line": 1792,
+      "category": "def",
+      "role": "Definition",
+      "item": "26.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 42,
+      "listing": 112
+    },
+    "Geo.C05.pyramid": {
+      "chapter": 5,
+      "line": 1801,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "26.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 43,
+      "listing": 112
+    },
+    "Geo.C05.sameVolume": {
+      "chapter": 5,
+      "line": 1814,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "26.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 43,
+      "listing": 113
+    },
+    "Geo.C05.exhaustion": {
+      "chapter": 5,
+      "line": 1830,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "26.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 43,
+      "listing": 113
+    },
+    "Geo.C05.angleRec": {
+      "chapter": 5,
+      "line": 1856,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "27.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 44,
+      "listing": 113
+    },
+    "Geo.C05.scaledCos": {
+      "chapter": 5,
+      "line": 1873,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "27.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 44,
+      "listing": 114
+    },
+    "Geo.C05.tetraAngle": {
+      "chapter": 5,
+      "line": 1892,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "27.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 44,
+      "listing": 114
+    },
+    "Geo.C05.cubeZero": {
+      "chapter": 5,
+      "line": 1912,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "27.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 44,
+      "listing": 114
+    },
+    "Geo.C06.no_rat_cube": {
+      "chapter": 6,
+      "line": 1954,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "28.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 46,
+      "listing": 115
+    },
+    "Geo.C06.cube_irred": {
+      "chapter": 6,
+      "line": 1977,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "28.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 47,
+      "listing": 115
+    },
+    "Geo.C06.degree_cube": {
+      "chapter": 6,
+      "line": 1987,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "28.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 47,
+      "listing": 115
+    },
+    "Geo.C06.degree_dvd": {
+      "chapter": 6,
+      "line": 2002,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "28.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 47,
+      "listing": 115
+    },
+    "Geo.C06.cube_impossible": {
+      "chapter": 6,
+      "line": 2016,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "28.5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 47,
+      "listing": 116
+    },
+    "Geo.C06.parabola": {
+      "chapter": 6,
+      "line": 2032,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "28.6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 48,
+      "listing": 116
+    },
+    "Geo.C06.sum17": {
+      "chapter": 6,
+      "line": 2052,
+      "category": "def",
+      "role": "Definition",
+      "item": "29.1",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 48,
+      "listing": 116
+    },
+    "Geo.C06.sum17_zero": {
+      "chapter": 6,
+      "line": 2062,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "29.2",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 48,
+      "listing": 116
+    },
+    "Geo.C06.first_period": {
+      "chapter": 6,
+      "line": 2075,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "29.3",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 49,
+      "listing": 116
+    },
+    "Geo.C06.middle_periods": {
+      "chapter": 6,
+      "line": 2092,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "29.4",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 49,
+      "listing": 117
+    },
+    "Geo.C06.final_period": {
+      "chapter": 6,
+      "line": 2114,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "29.5",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 49,
+      "listing": 117
+    },
+    "Geo.C06.conchoid": {
+      "chapter": 6,
+      "line": 2137,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "30.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 50,
+      "listing": 117
+    },
+    "Geo.C06.conchoid_origin": {
+      "chapter": 6,
+      "line": 2150,
+      "category": "theorem",
+      "role": "Example",
+      "item": "30.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 50,
+      "listing": 117
+    },
+    "Geo.C06.ruler_cube": {
+      "chapter": 6,
+      "line": 2161,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "30.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 50,
+      "listing": 118
+    },
+    "Geo.C06.quarter_cube": {
+      "chapter": 6,
+      "line": 2175,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "30.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 50,
+      "listing": 118
+    },
+    "Geo.C06.trisect_cubic": {
+      "chapter": 6,
+      "line": 2190,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "31.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 51,
+      "listing": 118
+    },
+    "Geo.C06.depress": {
+      "chapter": 6,
+      "line": 2202,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "31.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 51,
+      "listing": 118
+    },
+    "Geo.C06.cardano": {
+      "chapter": 6,
+      "line": 2213,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "31.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 51,
+      "listing": 118
+    },
+    "Geo.C06.quartic": {
+      "chapter": 6,
+      "line": 2228,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "31.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 52,
+      "listing": 119
+    },
+    "Geo.C06.four_roots": {
+      "chapter": 6,
+      "line": 2249,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "31.5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 52,
+      "listing": 119
+    },
+    "Geo.C06.quadratic_step": {
+      "chapter": 6,
+      "line": 2265,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "32.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 52,
+      "listing": 119
+    },
+    "Geo.C06.intermediate_degree": {
+      "chapter": 6,
+      "line": 2278,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "32.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 52,
+      "listing": 119
+    },
+    "Geo.C06.no_five": {
+      "chapter": 6,
+      "line": 2294,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "32.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 53,
+      "listing": 120
+    },
+    "Geo.C07.crossing": {
+      "chapter": 7,
+      "line": 2334,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "33.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 55,
+      "listing": 120
+    },
+    "Geo.C07.avoids": {
+      "chapter": 7,
+      "line": 2348,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "33.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 55,
+      "listing": 120
+    },
+    "Geo.C07.strip": {
+      "chapter": 7,
+      "line": 2366,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "33.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 55,
+      "listing": 120
+    },
+    "Geo.C07.equal_pairs": {
+      "chapter": 7,
+      "line": 2383,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "34.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 56,
+      "listing": 121
+    },
+    "Geo.C07.mirror": {
+      "chapter": 7,
+      "line": 2397,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "34.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 56,
+      "listing": 121
+    },
+    "Geo.C07.trapezoid": {
+      "chapter": 7,
+      "line": 2410,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "34.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 56,
+      "listing": 121
+    },
+    "Geo.C07.walk": {
+      "chapter": 7,
+      "line": 2427,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "35.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 56,
+      "listing": 121
+    },
+    "Geo.C07.no_excess": {
+      "chapter": 7,
+      "line": 2443,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "35.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 57,
+      "listing": 121
+    },
+    "Geo.C07.fine_parts": {
+      "chapter": 7,
+      "line": 2457,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "35.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 57,
+      "listing": 122
+    },
+    "Geo.C07.defect": {
+      "chapter": 7,
+      "line": 2473,
+      "category": "def",
+      "role": "Definition",
+      "item": "36.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 57,
+      "listing": 122
+    },
+    "Geo.C07.cut": {
+      "chapter": 7,
+      "line": 2481,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "36.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 57,
+      "listing": 122
+    },
+    "Geo.C07.equal_angles": {
+      "chapter": 7,
+      "line": 2492,
+      "category": "theorem",
+      "role": "Example",
+      "item": "36.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 58,
+      "listing": 122
+    },
+    "Geo.C07.diagonal": {
+      "chapter": 7,
+      "line": 2503,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "36.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 58,
+      "listing": 122
+    },
+    "Geo.C07.invPt": {
+      "chapter": 7,
+      "line": 2518,
+      "category": "def",
+      "role": "Definition",
+      "item": "37.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 58,
+      "listing": 122
+    },
+    "Geo.C07.inv_norm": {
+      "chapter": 7,
+      "line": 2526,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "37.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 58,
+      "listing": 122
+    },
+    "Geo.C07.inv_twice": {
+      "chapter": 7,
+      "line": 2540,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "37.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 59,
+      "listing": 123
+    },
+    "Geo.C07.inside_out": {
+      "chapter": 7,
+      "line": 2555,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "37.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 59,
+      "listing": 123
+    },
+    "Geo.C07.circumcentre": {
+      "chapter": 7,
+      "line": 2570,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "38.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 59,
+      "listing": 123
+    },
+    "Geo.C07.six_eight": {
+      "chapter": 7,
+      "line": 2580,
+      "category": "theorem",
+      "role": "Example",
+      "item": "38.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 59,
+      "listing": 123
+    },
+    "Geo.C07.collinear": {
+      "chapter": 7,
+      "line": 2592,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "38.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 60,
+      "listing": 123
+    },
+    "Geo.C07.arc": {
+      "chapter": 7,
+      "line": 2609,
+      "category": "def",
+      "role": "Definition",
+      "item": "39.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 60,
+      "listing": 123
+    },
+    "Geo.C07.common": {
+      "chapter": 7,
+      "line": 2618,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "39.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 60,
+      "listing": 123
+    },
+    "Geo.C07.misses": {
+      "chapter": 7,
+      "line": 2630,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "39.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 60,
+      "listing": 124
+    },
+    "Geo.C07.different": {
+      "chapter": 7,
+      "line": 2648,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "39.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 61,
+      "listing": 124
+    },
+    "Geo.C07.M": {
+      "chapter": 7,
+      "line": 2662,
+      "category": "def",
+      "role": "Definition",
+      "item": "40.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 61,
+      "listing": 124
+    },
+    "Geo.C07.coord_pos": {
+      "chapter": 7,
+      "line": 2670,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "40.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 61,
+      "listing": 124
+    },
+    "Geo.C07.concatenate": {
+      "chapter": 7,
+      "line": 2679,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "40.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 61,
+      "listing": 124
+    },
+    "Geo.C07.reversal": {
+      "chapter": 7,
+      "line": 2692,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "40.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 62,
+      "listing": 124
+    },
+    "Geo.C07.T": {
+      "chapter": 7,
+      "line": 2705,
+      "category": "def",
+      "role": "Definition",
+      "item": "41.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 62,
+      "listing": 124
+    },
+    "Geo.C07.compose": {
+      "chapter": 7,
+      "line": 2713,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "41.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 62,
+      "listing": 124
+    },
+    "Geo.C07.conjugate": {
+      "chapter": 7,
+      "line": 2725,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "41.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 62,
+      "listing": 125
+    },
+    "Geo.C07.order_matters": {
+      "chapter": 7,
+      "line": 2737,
+      "category": "theorem",
+      "role": "Example",
+      "item": "41.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 63,
+      "listing": 125
+    },
+    "Geo.C07.F": {
+      "chapter": 7,
+      "line": 2750,
+      "category": "def",
+      "role": "Definition",
+      "item": "42.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 63,
+      "listing": 125
+    },
+    "Geo.C07.clear_eq": {
+      "chapter": 7,
+      "line": 2758,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "42.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 63,
+      "listing": 125
+    },
+    "Geo.C07.reference_triple": {
+      "chapter": 7,
+      "line": 2770,
+      "category": "theorem",
+      "role": "Example",
+      "item": "42.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 63,
+      "listing": 125
+    },
+    "Geo.C07.four_more": {
+      "chapter": 7,
+      "line": 2781,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "42.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 64,
+      "listing": 125
+    },
+    "Geo.C07.integer_test": {
+      "chapter": 7,
+      "line": 2794,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "42.5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 64,
+      "listing": 125
+    },
+    "Geo.C07.product_bound": {
+      "chapter": 7,
+      "line": 2811,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "42.6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 64,
+      "listing": 126
+    },
+    "Geo.C07.force_three": {
+      "chapter": 7,
+      "line": 2823,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "42.7",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 64,
+      "listing": 126
+    },
+    "Geo.C07.no_factors": {
+      "chapter": 7,
+      "line": 2849,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "42.8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 65,
+      "listing": 126
+    },
+    "Geo.C07.no_integer_triple": {
+      "chapter": 7,
+      "line": 2877,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "42.9",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 65,
+      "listing": 127
+    },
+    "Geo.C07.R": {
+      "chapter": 7,
+      "line": 2903,
+      "category": "def",
+      "role": "Definition",
+      "item": "43.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 65,
+      "listing": 127
+    },
+    "Geo.C07.back": {
+      "chapter": 7,
+      "line": 2911,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "43.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 65,
+      "listing": 127
+    },
+    "Geo.C07.preserve": {
+      "chapter": 7,
+      "line": 2927,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "43.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 66,
+      "listing": 127
+    },
+    "Geo.C07.unique_label": {
+      "chapter": 7,
+      "line": 2941,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "43.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 66,
+      "listing": 128
+    },
+    "Geo.C08.admissible": {
+      "chapter": 8,
+      "line": 2981,
+      "category": "def",
+      "role": "Definition",
+      "item": "44.1",
+      "axioms": [],
+      "page": 68,
+      "listing": 128
+    },
+    "Geo.C08.symmetricTest": {
+      "chapter": 8,
+      "line": 2990,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "44.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 68,
+      "listing": 128
+    },
+    "Geo.C08.fivePairs": {
+      "chapter": 8,
+      "line": 3004,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "44.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 68,
+      "listing": 128
+    },
+    "Geo.C08.duality": {
+      "chapter": 8,
+      "line": 3032,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "44.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 68,
+      "listing": 129
+    },
+    "Geo.C08.History": {
+      "chapter": 8,
+      "line": 3050,
+      "category": "inductive",
+      "role": "Definition",
+      "item": "45.1",
+      "axioms": [],
+      "page": 69,
+      "listing": 129
+    },
+    "Geo.C08.eulerHistory": {
+      "chapter": 8,
+      "line": 3063,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "45.2",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 69,
+      "listing": 129
+    },
+    "Geo.C08.regularCounts": {
+      "chapter": 8,
+      "line": 3075,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "45.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 69,
+      "listing": 129
+    },
+    "Geo.C08.defect": {
+      "chapter": 8,
+      "line": 3092,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "45.4",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 69,
+      "listing": 129
+    },
+    "Geo.C08.signGap": {
+      "chapter": 8,
+      "line": 3102,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "45.5",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 70,
+      "listing": 129
+    },
+    "Geo.C08.largeAngle": {
+      "chapter": 8,
+      "line": 3118,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "46.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 70,
+      "listing": 130
+    },
+    "Geo.C08.fiveFaces": {
+      "chapter": 8,
+      "line": 3130,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "46.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 70,
+      "listing": 130
+    },
+    "Geo.C08.snubCube": {
+      "chapter": 8,
+      "line": 3143,
+      "category": "theorem",
+      "role": "Example",
+      "item": "46.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 71,
+      "listing": 130
+    },
+    "Geo.C08.snubDodeca": {
+      "chapter": 8,
+      "line": 3157,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "46.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 71,
+      "listing": 130
+    },
+    "Geo.C08.twoPoles": {
+      "chapter": 8,
+      "line": 3173,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "47.1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 71,
+      "listing": 130
+    },
+    "Geo.C08.smallest": {
+      "chapter": 8,
+      "line": 3183,
+      "category": "theorem",
+      "role": "Lemma",
+      "item": "47.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 72,
+      "listing": 130
+    },
+    "Geo.C08.poleTypes": {
+      "chapter": 8,
+      "line": 3200,
+      "category": "theorem",
+      "role": "Theorem",
+      "item": "47.3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 72,
+      "listing": 131
+    },
+    "Geo.C08.icosaPoles": {
+      "chapter": 8,
+      "line": 3239,
+      "category": "theorem",
+      "role": "Exercise",
+      "item": "47.4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "page": 72,
+      "listing": 131
+    }
+  },
+  "items": {
+    "Definition": 32,
+    "Lemma": 52,
+    "Theorem": 58,
+    "Example": 16,
+    "Exercise": 51
+  },
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "pins": {
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "verso": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "sha256": {
+    "Geometry.lean": "14efa72df048cc6d092774ae75a5d223a6b09a526b1c08a539d6bd99d87b8a1e",
+    "Geometry_in_Lean_4.pdf": "67258f7f4e422e5b2b8001a525df77ec0e4156ef30a739ef502a7d5c9e480577"
+  }
+}

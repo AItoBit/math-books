@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The cut AP gives two triangles of height 3. Their bases have lengths 2 and 4, so their areas are 3 and 6. The altitude meets the base at F, one unit from B.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M88.00 171.00L134.00 33.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M134.00 33.00L364.00 171.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M134.00 33.00L134.00 37.00" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 39.90L134.00 43.90" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 46.80L134.00 50.80" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 53.70L134.00 57.70" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 60.60L134.00 64.60" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 67.50L134.00 71.50" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 74.40L134.00 78.40" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 81.30L134.00 85.30" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 88.20L134.00 92.20" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 95.10L134.00 99.10" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 102.00L134.00 106.00" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 108.90L134.00 112.90" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 115.80L134.00 119.80" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 122.70L134.00 126.70" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 129.60L134.00 133.60" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 136.50L134.00 140.50" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 143.40L134.00 147.40" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 150.30L134.00 154.30" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 157.20L134.00 161.20" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 164.10L134.00 168.10" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 171.00L142.00 171.00" stroke="#162F43" stroke-width="1"/>
+<path d="M142.00 171.00L142.00 163.00" stroke="#162F43" stroke-width="1"/>
+<path d="M142.00 163.00L134.00 163.00" stroke="#162F43" stroke-width="1"/>
+<path d="M134.00 33.00L180.00 171.00" stroke="#B6432C" stroke-width="1.9"/>
+<path d="M88.00 171.00L180.00 171.00" stroke="#006D68" stroke-width="2.4"/>
+<path d="M88.00 201.00L88.00 193.00" stroke="#006D68" stroke-width="1"/>
+<path d="M180.00 201.00L180.00 193.00" stroke="#006D68" stroke-width="1"/>
+<path d="M88.00 197.00L125.00 197.00" stroke="#006D68" stroke-width="1"/>
+<path d="M143.00 197.00L180.00 197.00" stroke="#006D68" stroke-width="1"/>
+<text x="134.0" y="201" font-family="sans-serif" font-size="11" fill="#006D68" font-weight="600" text-anchor="middle">2</text>
+<path d="M180.00 171.00L364.00 171.00" stroke="#B6432C" stroke-width="2.4"/>
+<path d="M180.00 201.00L180.00 193.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M364.00 201.00L364.00 193.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M180.00 197.00L263.00 197.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M281.00 197.00L364.00 197.00" stroke="#B6432C" stroke-width="1"/>
+<text x="272.0" y="201" font-family="sans-serif" font-size="11" fill="#B6432C" font-weight="600" text-anchor="middle">4</text>
+<circle cx="134" cy="33" r="2.5" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="134" y="23" font-family="sans-serif" font-size="11" fill="#162F43" font-weight="600" text-anchor="middle">A</text>
+<circle cx="88" cy="171" r="2.5" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="88" y="185" font-family="sans-serif" font-size="11" fill="#162F43" font-weight="600" text-anchor="middle">B</text>
+<circle cx="180" cy="171" r="2.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="180" y="185" font-family="sans-serif" font-size="11" fill="#162F43" font-weight="600" text-anchor="middle">P</text>
+<circle cx="364" cy="171" r="2.5" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="364" y="185" font-family="sans-serif" font-size="11" fill="#162F43" font-weight="600" text-anchor="middle">C</text>
+<circle cx="134" cy="171" r="2.5" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="134" y="185" font-family="sans-serif" font-size="11" fill="#162F43" font-weight="600" text-anchor="middle">F</text>
+<text x="121" y="117" font-family="sans-serif" font-size="11" fill="#162F43" font-weight="600" text-anchor="middle">3</text>
+<text x="301" y="62" font-family="sans-serif" font-size="11" fill="#006D68" font-weight="600" text-anchor="middle">Area of ABP = 3</text>
+<text x="301" y="83" font-family="sans-serif" font-size="11" fill="#B6432C" font-weight="600" text-anchor="middle">Area of APC = 6</text>
+</svg>

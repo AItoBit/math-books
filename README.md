@@ -8,9 +8,9 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 ## [Year 1](Year%201)
 
-[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 628 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. See the [reading guide](Year%201/Semester%201/linear-algebra/README.md) for worked examples and scope notes.
+[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. See the [reading guide](Year%201/Semester%201/linear-algebra/README.md) for worked examples and scope notes.
 
-[Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) has 94 lessons, 188 exercises with hints and worked solutions, 25 tables, nine diagrams and 392 checked Lean declarations. [Download the project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip) or [inspect the proof index](https://aitobit.github.io/math-books/verification/Discrete/).
+[Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) has 94 lessons, 188 exercises with hints and worked solutions, 25 tables, nine diagrams and 395 checked Lean declarations. [Download the project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip) or [inspect the proof index](https://aitobit.github.io/math-books/verification/Discrete/).
 
 [Statistics](https://aitobit.github.io/math-books/read/statistics/) covers [259 numbered results](https://aitobit.github.io/math-books/verification/Statistics/), including 142 solved exercises.
 
@@ -21,6 +21,8 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 [Physics in Lean 4](https://aitobit.github.io/math-books/read/physics/) has 48 chapters, 96 exercises and eight workshops. Its [proof index](https://aitobit.github.io/math-books/verification/Physics/) links all 248 statements to the source, print listings and axiom reports. The [second-semester Linear Algebra course](https://aitobit.github.io/math-books/read/operators/) also includes all 369 numbered results online. Other Year 1 companions cover selected arguments from their PDFs.
 
 The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](reviews/Discrete-Mathematics.md) use the original page numbers and link to the exact editions reviewed.
+
+[Geometry](https://aitobit.github.io/math-books/read/geometry/) includes 47 sections, eight illustrated workshops, 51 solved exercises and [177 named proofs](https://aitobit.github.io/math-books/verification/Geometry/). See the [117 Geometry pages](reviews/Geometry.md) and [212 Discrete Mathematics pages](reviews/Discrete.md) for editorial recommendations on the original editions.
 
 ### [Semester 1](Year%201/Semester%201)
 
@@ -36,7 +38,7 @@ The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](rev
 
 - **[Calculus II — Linear Algebra and Multivariable Calculus](https://aitobit.github.io/math-books/MathBooks/Calculus/)** ([PDF](Year%201/Semester%202/Calculus_II_Lean4.pdf)) ([Lean source](MathBooks/Calculus.lean)) ([Read](https://aitobit.github.io/math-books/read/calculus/)) ([EPUB](https://aitobit.github.io/math-books/read/calculus/Calculus.epub))
 - **[Calculus II practice booklet](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/)** ([PDF](Year%201/Semester%202/Calculus_II_Practice.pdf)) ([Lean source](MathBooks/CalculusPractice.lean)) ([Read](https://aitobit.github.io/math-books/read/calculus-practice/)) ([EPUB](https://aitobit.github.io/math-books/read/calculus-practice/CalculusPractice.epub))
-- **[Geometry in Lean 4](https://aitobit.github.io/math-books/MathBooks/Geometry/)** ([PDF](Year%201/Semester%202/Geometry_in_Lean_4.pdf)) ([Lean source](MathBooks/Geometry.lean)) ([Read](https://aitobit.github.io/math-books/read/geometry/)) ([EPUB](https://aitobit.github.io/math-books/read/geometry/Geometry.epub))
+- **[Geometry in Lean 4](https://aitobit.github.io/math-books/MathBooks/Geometry/)** ([PDF](Year%201/Semester%202/Geometry_in_Lean_4.pdf)) ([Lean source](MathBooks/Geometry.lean)) ([Read](https://aitobit.github.io/math-books/read/geometry/)) ([EPUB](https://aitobit.github.io/math-books/read/geometry/Geometry.epub)) ([Proof index](https://aitobit.github.io/math-books/verification/Geometry/))
 - **[Linear Algebra — From Vector Spaces to Tensors](https://aitobit.github.io/math-books/MathBooks/Operators/)** ([PDF](Year%201/Semester%202/Linear_Algebra_with_Lean4.pdf)) ([Lean source](MathBooks/Operators.lean)) ([Read](https://aitobit.github.io/math-books/read/operators/)) ([EPUB](https://aitobit.github.io/math-books/read/operators/Operators.epub))
 - **[Physics in Lean 4](https://aitobit.github.io/math-books/MathBooks/Physics/)** ([PDF](Year%201/Semester%202/Physics_in_Lean.pdf)) ([Lean source](MathBooks/Physics.lean)) ([Read](https://aitobit.github.io/math-books/read/physics/)) ([EPUB](https://aitobit.github.io/math-books/read/physics/Physics.epub))
 
@@ -96,7 +98,7 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 614 chapters, lessons and parts across 3,552 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 614 chapters, lessons and parts across 3,578 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
@@ -114,6 +116,17 @@ Open [the local reader](http://127.0.0.1:8000/read/) or [the local Verso edition
 `python tools/build.py` generates the library, covers, chapter pages and EPUB downloads under `.lake/build/literate-html/read/` from the rendered Verso books. It checks the chapter counts, local links and EPUB archives. After changing a chapter heading or moving its source lines, run `python tools/catalog.py` to refresh [the chapter index](CHAPTERS.md) before rebuilding.
 
 The root build checks live proofs with Lean 4.36 and Mathlib and renders the independent listings. Each downloadable Year 4 archive includes its own executable Lean 4.28 source, Mathlib dependency and axiom audit. Run the verification commands in the extracted course directory to recheck those proofs. The [build script](tools/build.py) invokes `lake build :literateHtml`, adds the PDFs and reader assets, and checks the links. The structure follows [Terence Tao’s Analysis project](https://github.com/teorth/analysis) and uses [Verso literate programming](https://github.com/leanprover/verso/blob/v4.36.0/doc/UsersGuide/Literate.lean).
+
+### Rebuild Geometry
+
+Edit the [Verso manuscript](MathBooks/Geometry.lean). The PDF shares its English proofs and Lean listings. Install ReportLab and supply the fonts described in [the print tool](tools/print_year4.py). The site build checks the recorded pages and axiom dependencies.
+
+~~~sh
+python tools/print_first.py /path/to/fonts
+python tools/catalog.py
+lake build MathBooks.Geometry
+python tools/first_courses.py --update
+~~~
 
 ### Check the first-year proof indexes
 

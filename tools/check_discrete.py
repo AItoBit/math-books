@@ -97,7 +97,7 @@ def verify():
     links = [int(x) for x in re.findall(r"books/Discrete\.pdf#page=(\d+)",src)]
     if pointers != links or min(links)<1 or max(links)>meta["pages"]:
         raise ValueError("Print and source links disagree")
-    if len(rows)!=392 or len(hints)!=188 or len(meta["lessons"])!=94 or \
+    if len(rows)!=395 or len(hints)!=188 or len(meta["lessons"])!=94 or \
             sum(r["role"]=="Exercise" for r in rows.values())!=188 or \
             next(loc,None) or set(rows)!=set(meta["declarations"]) or set(figures)!=set(TABLES):
         raise ValueError("Incomplete discrete course")

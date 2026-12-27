@@ -171,6 +171,10 @@ def resources(b, chapter=0):
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
+    elif m == "TopologySeminar":
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
+        links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
     elif b["year"] == 2:
         links.append(f'<a href="{root}MathBooks/Verification/">Verification</a>')
     elif b["year"] == 3:
@@ -264,7 +268,7 @@ def read_chapter(b, i, fragment):
     if b["year"] == 1 and m not in {"LinearAlgebra", "Physics", "Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice"}:
         prose = (f'<p class="companion">This web companion covers selected arguments. '
                  f'<a href="{target}">Read the full chapter in the PDF{ARROW}</a></p>' + prose)
-    if b["year"] == 4 and m in {"TopologySeminar", "ComplexAnalysis", "MeasureIntegration",
+    if b["year"] == 4 and m in {"ComplexAnalysis", "MeasureIntegration",
                                  "SmoothManifolds", "StochasticProcesses"} and i == 1:
         prose = f'<figure><img src="../../../books/{m}.svg" alt="{escape(b["short"])} diagram"></figure>'+prose
     if m == "LinearAlgebra":
@@ -337,6 +341,9 @@ def build(out: Path, books: dict):
             intro, *chapters = discrete_site.reader_sections(here)
         else:
             intro, *chapters = sections(origin)
+        if module == "TopologySeminar":
+            import seminar_site
+            chapters = seminar_site.stage(out, chapters)
         if module == "Physics":
             from physics import check_reader
             check_reader(chapters)

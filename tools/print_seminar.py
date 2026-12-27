@@ -63,7 +63,9 @@ def seminar_edition(base, flow, left, right, muted):
                 self.y -= height
             if v.startswith(("Exercise.", "Workshop.")):
                 self.need(17*len(flow(v, right-left)) + 85)
-                self.practice.append((self.n, v.split(".")[0], self.p))
+                key = "task" + str(len(self.practice)+1)
+                self.c.bookmarkPage(key, fit="FitH", top=self.y+18)
+                self.practice.append((self.n, v.split(".")[0], self.p, key))
             if v.startswith(("Theorem.", "Definition.", "Example.", "Lemma.")):
                 self.need(17*len(flow(v, right-left))+50)
             if v.startswith(("Reading note.", "Notation.", "Prerequisites.")):
@@ -93,11 +95,15 @@ def seminar_edition(base, flow, left, right, muted):
             for n in range(1, 6):
                 self.put(left, self.y, f"Chapter {n}", "SansB", 11, TEAL)
                 x = left+82
-                for chapter, role, p in self.practice:
+                number = 0
+                for chapter, role, p, key in self.practice:
                     if n == chapter:
+                        if role == "Exercise":
+                            number += 1
+                            role = f"Ex. {chapter}.{number}"
                         label = f"{role}  ·  {p}"
                         self.put(x, self.y, label, "Sans", 10.8, RUST)
-                        self.c.linkRect("", f"p{p}", (x, self.y-5, x+83, self.y+12), thickness=0)
+                        self.c.linkRect("", key, (x, self.y-5, x+83, self.y+12), thickness=0)
                         x += 94
                 self.y -= 25
             self.prose("To check your proof, name the two objects being compared and say which relation connects them. For a quotient, explain why replacing a representative leaves the answer unchanged.")

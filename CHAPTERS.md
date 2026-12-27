@@ -772,9 +772,9 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 | --- | --- | --- | --- |
 | 1. Deformations and retracts | [Read chapter](https://aitobit.github.io/math-books/read/topology-seminar/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/?chapter=1) | [Lean source](MathBooks/TopologySeminar.lean#L49) |
 | 2. Path classes and the fundamental group | [Read chapter](https://aitobit.github.io/math-books/read/topology-seminar/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/?chapter=2) | [Lean source](MathBooks/TopologySeminar.lean#L248) |
-| 3. Boundaries, cycles and exact sequences | [Read chapter](https://aitobit.github.io/math-books/read/topology-seminar/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/?chapter=3) | [Lean source](MathBooks/TopologySeminar.lean#L438) |
-| 4. Testing chains with cochains | [Read chapter](https://aitobit.github.io/math-books/read/topology-seminar/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/?chapter=4) | [Lean source](MathBooks/TopologySeminar.lean#L716) |
-| 5. Two ways to join a cube | [Read chapter](https://aitobit.github.io/math-books/read/topology-seminar/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/?chapter=5) | [Lean source](MathBooks/TopologySeminar.lean#L956) |
+| 3. Boundaries, cycles and exact sequences | [Read chapter](https://aitobit.github.io/math-books/read/topology-seminar/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/?chapter=3) | [Lean source](MathBooks/TopologySeminar.lean#L436) |
+| 4. Testing chains with cochains | [Read chapter](https://aitobit.github.io/math-books/read/topology-seminar/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/?chapter=4) | [Lean source](MathBooks/TopologySeminar.lean#L714) |
+| 5. Two ways to join a cube | [Read chapter](https://aitobit.github.io/math-books/read/topology-seminar/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/?chapter=5) | [Lean source](MathBooks/TopologySeminar.lean#L954) |
 
 ## Complex Analysis
 

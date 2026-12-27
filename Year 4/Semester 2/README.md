@@ -126,6 +126,12 @@ The register in `verification/register.csv` connects PDF pages to Lean names, so
 - **[Smooth Manifolds](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/)** ([PDF](SmoothManifolds.pdf)) ([Lean source](../../MathBooks/SmoothManifolds.lean))
 - **[Stochastic Processes](https://aitobit.github.io/math-books/MathBooks/StochasticProcesses/)** ([PDF](StochasticProcesses.pdf)) ([Lean source](../../MathBooks/StochasticProcesses.lean))
 
+### Algebraic Topology proof seminar
+
+[Read the five chapters](https://aitobit.github.io/math-books/read/topology-seminar/) · [Proof index](https://aitobit.github.io/math-books/verification/TopologySeminar/) · [Print edition](TopologySeminar.pdf)
+
+The geometry route joins Chapters 1, 2 and 5. The algebra route joins Chapters 1, 3 and 4. Both routes use the retraction equation from the first chapter. The book includes 14 exercises and five workshops with hints, solutions and Lean proofs. The [page review](../../audits/TopologySeminar.md) records the changes requested for the old edition. The [statement review](../../audits/TopologySeminar-correspondence.md) compares the new prose with its 62 declarations.
+
 ## Study routes for the five Lean 4.36 courses
 
 - **From mass to random paths.** Read Measure and Integration 2–5 and 12, then Stochastic Processes 1–4 and 6. Distinguish the distribution of a random variable from the probability measure on sample paths.

@@ -331,9 +331,9 @@ and prove they are homotopic. Can we remove a round trip at the start of the jou
 Hint. Use the groupoid laws on classes. Recover a homotopy only at the end.
 
 Solution. Both parenthesizations give the composite of the same three arrows. By
-associativity they are equal in the quotient. A path and its reverse compose to the
-identity there, so their composite is homotopic to the constant path. The identity
-law then removes this prefix from any compatible journey.
+associativity they are equal in the quotient. A path and its reverse deform to the constant path by shortening the trip.
+Keep the following path fixed during this deformation. Removing its initial pause
+then gives the desired homotopy.
 -/
 
 theorem path_assoc {w x y z : X} (p : Path w x) (q : Path x y) (r : Path y z) :
@@ -345,10 +345,8 @@ theorem path_assoc {w x y z : X} (p : Path w x) (q : Path x y) (r : Path y z) :
 
 theorem erase_round_trip {x y z : X} (p : Path x y) (q : Path x z) :
     ((p.trans p.symm).trans q).Homotopic q := by
-  let P : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk y := ⟦p⟧
-  let Q : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk z := ⟦q⟧
-  have he : (P ≫ inv P) ≫ Q = Q := by simp
-  exact Quotient.exact he
+  exact ((Path.Homotopic.trans_symm p).hcomp (Path.Homotopic.refl q)).trans
+    (Path.Homotopic.refl_trans q)
 
 /-!
 Example. A path from x to y transports loops at x to loops at y. Travel from y to x along
@@ -429,7 +427,7 @@ theorem transport_unique_of_loop_test [PathConnectedSpace X]
     {x y : X} (p q : Path x y) :
     FundamentalGroup.fundamentalGroupMulEquivOfPath p =
       FundamentalGroup.fundamentalGroupMulEquivOfPath q := by
-  letI := simply_connected_of_based_loops h
+  let _ := simply_connected_of_based_loops h
   exact basepoint_change_homotopic (SimplyConnectedSpace.paths_homotopic p q)
 
 end Paths
@@ -947,7 +945,7 @@ theorem potential_unique [PathConnectedSpace X] (base : X) (u v : X → G)
     _ = (u b - u base) + v base := by rw [he]
     _ = u b + (v base - u base) := by abel
 
-theorem shift_reading (u : X → G) (c : G) (a b : X) :
+theorem shift_reading {T : Type*} (u : T → G) (c : G) (a b : T) :
     (u b + c) - (u a + c) = u b - u a := by abel
 
 end Cochains
@@ -1078,10 +1076,17 @@ theorem product_interchange [DecidableEq N] [Nonempty N] {i j : N} (h : i ≠ j)
       | _ c =>
         induction d using Quotient.inductionOn with
         | _ d =>
-          rw [HomotopyGroup.mul_spec (i := i), HomotopyGroup.mul_spec (i := i),
-            HomotopyGroup.mul_spec (i := j), HomotopyGroup.mul_spec (i := j),
-            HomotopyGroup.mul_spec (i := j), HomotopyGroup.mul_spec (i := i)]
-          exact congrArg (Quotient.mk _) (interchange h d c b a)
+          let mul : HomotopyGroup N X x → HomotopyGroup N X x →
+              HomotopyGroup N X x := (· * ·)
+          have block (u v : N) (p q r s : Ω^ N X x) :
+              mul (mul ⟦p⟧ ⟦q⟧) (mul ⟦r⟧ ⟦s⟧) =
+                ⟦GenLoop.transAt v (GenLoop.transAt u s r) (GenLoop.transAt u q p)⟧ :=
+            (congrArg₂ mul (HomotopyGroup.mul_spec (i := u) (p := p) (q := q))
+              (HomotopyGroup.mul_spec (i := u) (p := r) (q := s))).trans
+                (HomotopyGroup.mul_spec (i := v))
+          have he := congrArg (Quotient.mk (GenLoop.Homotopic.setoid N x))
+            (interchange h d c b a)
+          exact (block i j a b c d).trans (he.trans (block j i a c b d).symm)
 
 theorem higher_homotopy_comm (n : ℕ) (a b : π_ (n + 2) X x) : a * b = b * a := by
   let i : Fin (n + 2) := ⟨0, by omega⟩
@@ -1153,21 +1158,24 @@ theorem induced_mul [DecidableEq N] [Nonempty N] (f : C(X, Y))
   | _ p =>
     induction b using Quotient.inductionOn with
     | _ q =>
-      rw [HomotopyGroup.mul_spec (i := i)]
-      change (⟦postcomposeLoop f (GenLoop.transAt i q p)⟧ : HomotopyGroup N Y (f x)) =
-        ⟦postcomposeLoop f p⟧ * ⟦postcomposeLoop f q⟧
-      rw [HomotopyGroup.mul_spec (i := i)]
-      apply congrArg (Quotient.mk _)
-      apply Subtype.ext
-      ext t
-      simp only [postcomposeLoop, ContinuousMap.comp_apply, GenLoop.transAt,
-        GenLoop.copy, ContinuousMap.coe_mk]
-      split_ifs <;> rfl
+      have he : postcomposeLoop f (GenLoop.transAt i q p) =
+          GenLoop.transAt i (postcomposeLoop f q) (postcomposeLoop f p) := by
+        apply Subtype.ext
+        ext t
+        change f ((GenLoop.transAt i q p) t) =
+          (GenLoop.transAt i (postcomposeLoop f q) (postcomposeLoop f p)) t
+        simp only [GenLoop.transAt, GenLoop.coe_copy]
+        split <;> rfl
+      have hq := congrArg (Quotient.mk (GenLoop.Homotopic.setoid N (f x))) he
+      exact (congrArg (induced f)
+        (HomotopyGroup.mul_spec (i := i) (p := p) (q := q))).trans
+          (hq.trans (HomotopyGroup.mul_spec (i := i)
+            (p := postcomposeLoop f p) (q := postcomposeLoop f q)).symm)
 
 end Cubes
 
 /-!
-[Check the declaration index](books/TopologySeminar.pdf#page=31)
+[Check the declaration index](books/TopologySeminar.pdf#page=32)
 
 -/
 

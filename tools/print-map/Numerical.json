@@ -1,19 +1,335 @@
 {
   "chapters": [
     4,
-    8,
-    12,
+    10,
     15,
     20,
-    23,
     26,
-    31,
-    36,
-    42,
-    47
+    30,
+    35,
+    41,
+    47,
+    54,
+    61
   ],
-  "index": 51,
-  "pages": 53,
-  "source": "1978c5102d42f2034ced204dcf6cf7e4d4a960e9466ea3bc65a57e8fd0405ddb",
-  "pdf": "b970205cfa71002d8e2fdf706700ef9f1c0bfaf092293af8b2d864b3c475f97c"
+  "index": 67,
+  "pages": 70,
+  "source": "a0ab39ae8c63fc18ecf698038945abe0f61e945d93e250e7da2bc37c574f0feb",
+  "pdf": "248c8583de0d72fb76e9c1ac948a1f2121a3c4904f7a274247f9becfb7457fe0",
+  "declarations": {
+    "relative_error_interval": 4,
+    "halfUnitBudget": 5,
+    "relativeBoundary": 5,
+    "midpoint_error_bound": 5,
+    "twoSquareRootCuts": 6,
+    "bisect_preserves_bracket": 6,
+    "bisect_contains_zero": 7,
+    "iteratedBracket": 7,
+    "midpointAfterCuts": 8,
+    "newton_square_root_error": 8,
+    "newton_double_root": 9,
+    "neville_endpoints": 10,
+    "quadraticChord": 11,
+    "lagrange_interpolates": 12,
+    "centered_cubic_error": 12,
+    "correctedCubic": 13,
+    "slopePerturbation": 13,
+    "richardson_fourth_order": 13,
+    "simpsonPowers": 14,
+    "romberg_one_panel": 14,
+    "twoEulerSteps": 15,
+    "correctedFirstStep": 16,
+    "euler_step_perturbation": 16,
+    "perturbation_iterated": 17,
+    "persistentBudget": 17,
+    "eulerStability": 18,
+    "heunFactor": 18,
+    "rk4_linear_test": 19,
+    "elimination_preserves_solutions": 20,
+    "eliminate_first_variable": 21,
+    "smallSystem": 21,
+    "residual_error_identity": 22,
+    "row_sum_bound": 22,
+    "residualBound": 22,
+    "smallResidualLargeError": 23,
+    "stationary_iteration_error": 24,
+    "threePointFit": 24,
+    "normal_equations_minimize": 25,
+    "power_on_eigenvector": 26,
+    "gershgorin_at_max": 27,
+    "spectralMargin": 27,
+    "shifted_inverse_eigenvector": 28,
+    "shiftedPair": 28,
+    "newton_affine_one_step": 28,
+    "broyden_secant": 29,
+    "untouchedDirection": 29,
+    "linear_shooting_endpoints": 30,
+    "secant_shoots_affine": 31,
+    "poisson_quadratic": 31,
+    "harmonic_node_average": 32,
+    "explicit_heat_bounds": 32,
+    "heatBoundsAllTimes": 33,
+    "heatPerturbation": 33,
+    "sharpHeatThreshold": 34,
+    "zero_of_opposite_signs": 35,
+    "cubic_unique_zero": 36,
+    "cubicResidualBound": 36,
+    "cubicResidualSample": 36,
+    "uniqueWhenSlopeNonzero": 37,
+    "sineSize": 37,
+    "weightedAttainment": 38,
+    "averageAttainment": 38,
+    "signedAverageFailure": 38,
+    "nearbySign": 39,
+    "nearbyZero": 39,
+    "relative_error_150": 40,
+    "relative_error_900": 40,
+    "relative_error_1500": 40,
+    "relative_error_90": 40,
+    "horner_correct": 41,
+    "nestedEvaluation": 41,
+    "cubicHornerExample": 42,
+    "nodalProductCorrect": 42,
+    "subtractionSensitivity": 42,
+    "lostDifference": 43,
+    "linearBranch": 43,
+    "constantBranch": 43,
+    "completeQuadraticSquare": 44,
+    "quadraticRootTest": 44,
+    "doubleRootBranch": 44,
+    "negativeDiscriminant": 44,
+    "conjugateBranches": 45,
+    "stableDenominator": 46,
+    "stableQuadratic": 46,
+    "adjacentCell": 48,
+    "integerBracket": 48,
+    "squareRootCell": 48,
+    "squareRootRounding": 49,
+    "cubeRootCell": 49,
+    "cubeRootWitness": 49,
+    "cubeRootRounding": 50,
+    "flatResidualTest": 50,
+    "fourthRootForm": 51,
+    "secondRootForm": 51,
+    "ratioRootForm": 51,
+    "quartic_fixed_point": 51,
+    "fixed_point_geometric_error": 52,
+    "observedStepBound": 52,
+    "square_root_three_fourth_iterate": 53,
+    "averageIterations": 53,
+    "averageIsNewton": 54,
+    "averageError": 55,
+    "aboveRoot": 55,
+    "strictOvershoot": 55,
+    "averageFixed": 55,
+    "halveExcess": 55,
+    "improveOverestimate": 55,
+    "quadraticRootBound": 56,
+    "squareRootAcceptance": 56,
+    "fourthIterateAccuracy": 57,
+    "decreasingRootSequence": 57,
+    "exactRootSequence": 57,
+    "sqrtTwoDescent": 57,
+    "rootErrorEnvelope": 58,
+    "positiveRootLimit": 58,
+    "averageTwo": 59,
+    "undershootTwo": 59,
+    "sqrtTwoConvergence": 59,
+    "reflectAverage": 59,
+    "reflectSequence": 59,
+    "positiveRootTerms": 59,
+    "negativeRootTerms": 60,
+    "negativeRootLimit": 60,
+    "reciprocalLimit": 61,
+    "reciprocalRatio": 62,
+    "reciprocalRatioLimit": 62,
+    "firstReciprocalIndex": 62,
+    "firstSquaredIndex": 62,
+    "powerIndex": 62,
+    "halvingRatio": 63,
+    "halvingRatioLimit": 63,
+    "unitBracketThreshold": 63,
+    "sixCutCertificate": 64,
+    "powerTowerStep": 64,
+    "powerTowerRatio": 64,
+    "powerTowerLimit": 64,
+    "cubicExample": 64,
+    "cubicWeightIdentity": 65,
+    "cubicTraceFormula": 65,
+    "cubicTraceSamples": 65,
+    "cubicTraceDecrease": 66,
+    "cubicTraceThreshold": 66
+  },
+  "scope": [
+    9,
+    14,
+    18,
+    25,
+    29,
+    33,
+    39,
+    45,
+    53,
+    59,
+    65,
+    70
+  ],
+  "practice": [
+    [
+      6,
+      7
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      11,
+      11
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      17,
+      17
+    ],
+    [
+      18,
+      18
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      23,
+      23
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      27,
+      27
+    ],
+    [
+      27,
+      27
+    ],
+    [
+      29,
+      29
+    ],
+    [
+      31,
+      31
+    ],
+    [
+      33,
+      33
+    ],
+    [
+      33,
+      33
+    ],
+    [
+      35,
+      35
+    ],
+    [
+      37,
+      37
+    ],
+    [
+      38,
+      38
+    ],
+    [
+      38,
+      39
+    ],
+    [
+      39,
+      39
+    ],
+    [
+      41,
+      41
+    ],
+    [
+      42,
+      42
+    ],
+    [
+      43,
+      43
+    ],
+    [
+      45,
+      45
+    ],
+    [
+      48,
+      48
+    ],
+    [
+      49,
+      49
+    ],
+    [
+      50,
+      51
+    ],
+    [
+      52,
+      52
+    ],
+    [
+      52,
+      53
+    ],
+    [
+      56,
+      56
+    ],
+    [
+      57,
+      57
+    ],
+    [
+      59,
+      59
+    ],
+    [
+      61,
+      61
+    ],
+    [
+      62,
+      63
+    ],
+    [
+      63,
+      63
+    ],
+    [
+      65,
+      65
+    ]
+  ]
 }

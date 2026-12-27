@@ -16,7 +16,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics, ttfonts
 from reportlab.pdfbase.ttfonts import TTFont
 from third_year import ROOT, inventory
-from third_year_figures import EXTRA, FIGURES, drawing, SEA, RUST, INK, GRID
+from third_year_figures import plates, FIGURES, drawing, SEA, RUST, INK, GRID
 
 W, H = 612, 864
 LEFT, RIGHT = 55, 557
@@ -93,6 +93,10 @@ class Book:
         self.pages = []
         self.starts, self.scope, self.results = {},{},{}
         self.ch = 0
+        self.edition = module in ("Numerical","Operations")
+        self.diagrams = plates(module)
+        self.practice = []
+        self.seen = {}
         self.sec = "Reading routes"
 
     def new(self):
@@ -122,11 +126,22 @@ class Book:
         tone = RUST if tag in {"Hint","Workshop","Exercise"} else SEA
         lines = list(wrap(text,BODY,11.6,WIDTH-14))
         height = 15.6*len(lines)+(16 if tag else 0)+10
-        self.need(min(height,565))
+        if self.edition and tag in {"Hint","Theorem","Exercise","Lemma","Workshop","Example"}:
+            self.need(min(height+56,565))
+        else:
+            self.need(min(height,565))
         if tag == "Scope":
             self.scope[self.ch] = len(self.pages)
         if tag:
-            self.text(LEFT,self.y,tag.upper(),BOLD,10.4,tone)
+            label = tag.upper()
+            if self.edition and tag in {"Exercise","Workshop","Solution","Hint"}:
+                if tag in {"Exercise","Workshop"}:
+                    self.seen[self.ch] = self.seen.get(self.ch,0)+1
+                    self.practice.append([len(self.pages),self.y])
+                if tag == "Solution":
+                    self.practice[-1].extend([len(self.pages),self.y])
+                label += f"  {self.ch}.{self.seen[self.ch]}"
+            self.text(LEFT,self.y,label,BOLD,10.4,tone)
             self.y += 16
         for line in lines:
             self.need(16)
@@ -158,11 +173,12 @@ class Book:
                 self.y += 12
             self.y += 17
 
-    def figure(self, extra=False):
-        _,title,caption = (EXTRA if extra else FIGURES)[self.module]
+    def figure(self):
+        key,title,caption = self.diagrams[self.ch]
+        number = list(self.diagrams).index(self.ch)+1
         self.need(225)
-        self.text(LEFT,self.y,f"FIGURE  {2 if extra else 1}     /     "+title.upper(),BOLD,10,SEA)
-        self.emit("figure",self.y+8,extra)
+        self.text(LEFT,self.y,f"FIGURE  {number}     /     "+title.upper(),BOLD,10,SEA)
+        self.emit("figure",self.y+8,key)
         self.y += 169
         for line in wrap(caption,SANS,10.6,WIDTH-10):
             self.text(LEFT,self.y,line,SANS,10.6,DIM)
@@ -195,15 +211,18 @@ class Book:
                         self.text(LEFT,self.y,ln,TITLE,23)
                         self.y += 28
                     self.y += 8
-                    if FIGURES[self.module][0] == self.ch:
+                    if self.ch in self.diagrams:
                         self.figure()
-                    if self.module in EXTRA and EXTRA[self.module][0] == self.ch:
-                        self.figure(True)
                 else:
                     self.para(part)
         assert len(self.starts)==len(self.scope)==len(self.chapters)
         assert set(self.results) == {n for c in self.chapters for n in c["names"]}
         self.ch = 0
+        for q, y, a, z in self.practice:
+            for start, top, end, label in [(q, y, a, "Solution"), (a, z, q, "Question")]:
+                self.pages[start-1][2].extend([
+                    ("text", RIGHT-97, top, f"{label}   /   p. {end}", SANS, 9.4, DIM),
+                    ("link", RIGHT-101, top-11, 99, 14, end)])
         self.sec = "Declaration index"
         self.idx = len(self.pages)+1
         sheets = (len(self.results)+67)//68
@@ -236,6 +255,15 @@ class Book:
         self.text(LEFT,self.y,"SOURCE MODULE",BOLD,10,RUST)
         self.text(LEFT,self.y+20,"MathBooks/"+self.module+".lean",MONO,10.4)
         self.text(LEFT,self.y+41,"Lean 4.36.0    /    Mathlib v4.36.0    /    Verso v4.36.0",SANS,11)
+        if self.edition:
+            self.y += 88
+            self.para("Reading the report. Find a result in the alphabetical index, follow its page number and compare the assumptions with the English statement. In particular, check the domain of every variable. The web index gives the dependencies from the published build. To check a different revision, run the commands above on that revision.")
+            self.para("The exercises and workshops share a sequence of numbers within each chapter. Follow a solution link to its page and the question link to return. The chapter scope link in the footer gives the conditions to carry forward.")
+            self.text(LEFT,self.y+10,"READ ONLINE",BOLD,10,RUST)
+            for i, (name,url) in enumerate([("Reader", "read/"+self.module.lower()+"/"), ("Verso", "MathBooks/"+self.module+"/"), ("Proof index", "verification/#"+self.module)]):
+                x = LEFT+140*i
+                self.text(x,self.y+32,name,SANS,12,SEA)
+                self.emit("web",x,self.y+18,100,21,"https://aitobit.github.io/math-books/"+url)
         self.sec = "Contents"
         self.pages[1]=(0,self.sec,self.pages[1][2])
         rest = self.pages[2:]
@@ -271,8 +299,8 @@ class Book:
             pdf.rect(x,H-y-h,w,h,fill=1,stroke=0)
         def link(x,y,w,h,pg):
             pdf.linkRect("",f"p{pg}",(x,H-y-h,x+w,H-y),thickness=0)
-        def figure(y,extra=False):
-            for kind,*args in drawing(self.module+("Panel" if extra else "")):
+        def figure(y,key=None):
+            for kind,*args in drawing(key or self.module):
                 if kind=="text":
                     a,b,color,t=args
                     txt(81+a,y+b,t,BOLD,11,color)
@@ -305,10 +333,19 @@ class Book:
                 for l in wrap(self.title,TITLE,35):
                     txt(LEFT,y,l,TITLE,35)
                     y+=45
-                txt(LEFT,y+17,"Proofs, examples and workshops in Lean 4",BODY,17,SEA)
+                subtitle = {"Numerical":"From error bounds to stopping rules",
+                            "Operations":"From feasible plans to optimal decisions"}.get(
+                                self.module, "Proofs, examples and workshops in Lean 4")
+                txt(LEFT,y+17,subtitle,BODY,17,SEA)
+                if self.edition:
+                    txt(LEFT,337,"LEAN 4     /     WORKED EXAMPLES AND PROOF WORKSHOPS",BOLD,11,RUST)
                 box(LEFT,390,WIDTH,213,"#ffffff")
                 figure(419)
                 txt(LEFT,636,"FIGURE  1    /    "+FIGURES[self.module][1].upper(),BOLD,10,RUST)
+                if self.edition:
+                    question = ("How many cuts guarantee the requested accuracy?" if self.module == "Numerical"
+                                else "How can one plan rule out every better rival?")
+                    txt(LEFT,668,question,BODY,14,INK)
                 txt(LEFT,739,f"{len(self.chapters)} chapters     /     {len(self.results)} named results",BOLD,14)
                 box(LEFT,763,WIDTH,1,GRID)
                 txt(LEFT,791,"Contents   /   Reading routes   /   Declaration index   /   Verification",SANS,12,SEA)
@@ -321,7 +358,11 @@ class Book:
                 txt(428,35,self.tag,BOLD,9,SEA)
                 box(LEFT,46,WIDTH,.7,GRID)
                 for kind,*args in ops:
-                    {"figure":figure,"box":box,"text":txt,"link":link}[kind](*args)
+                    if kind=="web":
+                        x,y,w,h,url=args
+                        pdf.linkURL(url,(x,H-y-h,x+w,H-y),thickness=0)
+                    else:
+                        {"figure":figure,"box":box,"text":txt,"link":link}[kind](*args)
                 box(LEFT,808,WIDTH,.7,GRID)
                 for x,s,p in [(LEFT,"Contents",2),(116,"Index",self.idx),(157,"Verification",self.ver)]:
                     txt(x,829,s,BOLD,10,SEA)
@@ -337,6 +378,10 @@ class Book:
         source = (ROOT / "MathBooks" / (self.module + ".lean")).read_text(encoding="utf-8")
         route = {"chapters":list(self.starts.values()), "index":self.idx, "pages":self.ver,
                  "source":digest(source.encode("utf-8")), "pdf":digest(dest.read_bytes())}
+        if self.edition:
+            route["declarations"] = self.results
+            route["scope"] = list(self.scope.values())
+            route["practice"] = [[q,a] for q,_,a,_ in self.practice]
         maps = ROOT / "tools/print-map"
         maps.mkdir(exist_ok=True)
         (maps/(self.module+".json")).write_text(json.dumps(route,indent=2)+"\n",encoding="utf-8")

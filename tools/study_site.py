@@ -8,7 +8,8 @@ from zipfile import ZipFile
 
 from third_year_figures import EXTRA, FIGURES, svg
 from third_year import ROOT
-from loops_figures import PANELS
+from fourier_figures import PANELS
+from loops_figures import PANELS as LOOPS_PANELS
 
 
 def stage_courses(out, data):
@@ -19,8 +20,11 @@ def stage_courses(out, data):
     with ZipFile(package) as archive:
         (study / "index.html").write_bytes(archive.read("Year3/Year3_Study.html"))
         recorded = json.loads(archive.read("Year3/axioms.json"))
-        if {"MathBooks." + n: a for n, a in recorded.items()} != data["axioms"]:
-            raise ValueError("The study reader has stale axiom reports")
+        expected = {"MathBooks." + n: a for n, a in recorded.items()}
+        if expected != data["axioms"]:
+            different = {k: data["axioms"].get(k) for k in sorted(expected.keys() | data["axioms"].keys())
+                         if expected.get(k) != data["axioms"].get(k)}
+            raise ValueError(f"The study reader has stale axiom reports. Lean returned {different}")
         if json.loads(archive.read("Year3/Loops-constructions.json")) != data["constructions"]:
             raise ValueError("Refresh the Loops constructions in the study project")
         for m in books:
@@ -109,8 +113,14 @@ def stage_courses(out, data):
             resources = (f'<nav class="study-nav" aria-label="Chapter {i}">' +
                          link(pg,f"Page {pg}") + f'<a href="verification/#{m}-{i}">'
                          f'{len(ch["names"])} results</a></nav>')
-            if m == "Loops" and i in PANELS:
-                title, description = PANELS[i]
+            if m == "Fourier" and i in PANELS:
+                label, description = PANELS[i]
+                filename = f"FourierCh{i}.svg"
+                (out / "books" / filename).write_text(svg(f"FourierCh{i}"), encoding="utf-8")
+                resources += (f'<figure class="study-figure"><img src="books/{filename}" '
+                              f'alt="{escape(label)}"><figcaption>{escape(description)}</figcaption></figure>')
+            if m == "Loops" and i in LOOPS_PANELS:
+                title, description = LOOPS_PANELS[i]
                 filename = f"LoopsCh{i}.svg"
                 (out / "books" / filename).write_text(svg(filename[:-4]), encoding="utf-8")
                 resources += (f'<figure class="study-figure"><img src="books/{filename}" '

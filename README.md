@@ -44,13 +44,15 @@ The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](rev
 
 ## [Year 2](Year%202)
 
-The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
+The six courses contain **96 lessons, 339 named proofs and 171 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
+
+[Finite Probability · course guide](Year%202/Semester%201/README.md#finite-probability) includes 62 pages, 22 lessons and 114 named proofs. Browse the [proof index](https://aitobit.github.io/math-books/verification/FiniteProbability/) or [download the standalone Lean project](https://aitobit.github.io/math-books/verification/FiniteProbability/FiniteProbability.zip).
 
 ### [Semester 1](Year%202/Semester%201)
 
 - **[Analysis on Manifolds](https://aitobit.github.io/math-books/MathBooks/Manifolds/)** ([PDF](Year%202/Semester%201/Manifolds.pdf)) ([Lean source](MathBooks/Manifolds.lean)) ([Read](https://aitobit.github.io/math-books/read/manifolds/)) ([EPUB](https://aitobit.github.io/math-books/read/manifolds/Manifolds.epub))
 - **[Abstract Algebra](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/)** ([PDF](Year%202/Semester%201/AbstractAlgebra.pdf)) ([Lean source](MathBooks/AbstractAlgebra.lean)) ([Read](https://aitobit.github.io/math-books/read/abstract-algebra/)) ([EPUB](https://aitobit.github.io/math-books/read/abstract-algebra/AbstractAlgebra.epub))
-- **[Probability](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/)** ([PDF](Year%202/Semester%201/FiniteProbability.pdf)) ([Lean source](MathBooks/FiniteProbability.lean)) ([Read](https://aitobit.github.io/math-books/read/finite-probability/)) ([EPUB](https://aitobit.github.io/math-books/read/finite-probability/FiniteProbability.epub))
+- **[Finite Probability](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/)** ([PDF](Year%202/Semester%201/FiniteProbability.pdf)) ([Lean source](MathBooks/FiniteProbability.lean)) ([Read](https://aitobit.github.io/math-books/read/finite-probability/)) ([EPUB](https://aitobit.github.io/math-books/read/finite-probability/FiniteProbability.epub))
 
 ### [Semester 2](Year%202/Semester%202)
 
@@ -60,7 +62,7 @@ The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each les
 
 ## [Year 3](Year%203)
 
-These nine English volumes cover **122 chapters and 983 named Lean proofs**. Each of the 192 exercises and 109 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
+These nine English volumes cover **127 chapters and 1011 named Lean proofs**. Each of the 198 exercises and 114 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
 
 The second edition of [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/read/loops/) follows a loop from the circle to the sewn square. It includes 35 exercises, 13 workshops and a [subject index](Year%203/Semester%201/Loops.pdf#page=77). Read the page reviews for [Loops](reviews/Loops.md) and [Discrete Mathematics](reviews/Discrete-213.md).
 

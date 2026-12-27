@@ -47,6 +47,8 @@ def lessons(m, source):
                                   + '</b>' + escape(caption) + '</figcaption></figure>')
                 continue
             p = " ".join(p.split())
+            if m == "Probability":
+                p = re.sub(r'\\([\\_\[\]{}*])', r'\1', p)
             match = LABEL.match(p)
             label = match[1] if match else ""
             body = escape(p[match.end():] if match else p)

@@ -8,12 +8,12 @@ Each English textbook pairs the mathematical argument with an executable Lean 4 
 
 | Course | PDF | Chapters | Numbered results | Exercises | Workshops | Source and offline reader |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| [Algebraic Topology](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/) | [222 pages](AlgebraicTopology_Lean4.pdf) | 23 | 186 | 46 | 23 | [Project](AlgebraicTopology_Project.zip) |
+| [Algebraic Topology](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/) | [231 pages](AlgebraicTopology_Lean4.pdf) | 24 | 194 | 48 | 24 | [Project](AlgebraicTopology_Project.zip) |
 | [Functional Analysis](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/) | [159 pages](FunctionalAnalysis_Lean4.pdf) | 17 | 130 | 34 | 17 | [Project](FunctionalAnalysis_Project.zip) |
 | [Nonlinear Dynamics and Chaos](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/) | [161 pages](NonlinearDynamics_Lean4.pdf) | 15 | 119 | 30 | 15 | [Project](NonlinearDynamics_Project.zip) |
 | [Sampling Techniques](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/) | [113 pages](SamplingTechniques_Lean4.pdf) | 12 | 90 | 24 | 12 | [Project](SamplingTechniques_Project.zip) |
 
-The 525 results include 68 worked examples, 134 exercises and 67 workshops. Each exercise and workshop has a hint and a full solution. Scope notes distinguish general results from computations in a specific model.
+The 533 results include 69 worked examples, 136 exercises and 68 workshops. Each exercise and workshop has a hint and a full solution. Scope notes distinguish general results from computations in a specific model.
 
 ## Read and explore
 
@@ -21,7 +21,7 @@ Extract a project and open the file ending in `_Study.html` in a browser. Use th
 
 ## Check the proofs
 
-Functional Analysis uses the same Lean 4.36.0 module in the root build and in the project archive. The other three archives use Lean 4.28.0. Each project pins Mathlib. The main Lean module interleaves native Verso documentation with definitions and proofs. Open the extracted project as a separate workspace. Run these commands there.
+Each project pins its Mathlib revision. Algebraic Topology and Functional Analysis use Lean 4.36.0 and match the live proof source. The other two projects use Lean 4.28.0. The main Lean module interleaves native Verso documentation with definitions and proofs. Open the extracted project as a separate workspace. Run these commands there.
 
 ```sh
 lake update
@@ -29,36 +29,39 @@ lake exe cache get
 python3 verify.py
 ```
 
-The register in `verification/register.csv` connects PDF pages to Lean names, source lines and axiom dependencies. The archives also include LaTeX, vector figures and the recorded compiler transcripts. The independent projects leave the root website toolchain unchanged.
+The register in `verification/register.csv` connects PDF pages to Lean names, source lines and axiom dependencies. The archives include LaTeX and vector figures. The Algebraic Topology checker saves the types and axiom lists locally when run. The independent projects leave the root website toolchain unchanged.
 
 
 ## [Algebraic Topology](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/)
 
-[Study mode](https://aitobit.github.io/math-books/study/AlgebraicTopology/) · [PDF](AlgebraicTopology_Lean4.pdf) · [Verso module](../../MathBooks/AlgebraicTopology.lean) · [Checked Mathlib source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean)
+[Read online](https://aitobit.github.io/math-books/read/algebraic-topology/) · [Study mode](https://aitobit.github.io/math-books/study/AlgebraicTopology/) · [PDF](AlgebraicTopology_Lean4.pdf) · [Lean and Verso](../../MathBooks/AlgebraicTopology.lean) · [Proof index](https://aitobit.github.io/math-books/verification/AlgebraicTopology/)
 
-- [1. Spaces and continuous maps](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=1) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=8) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L60)
-- [2. Paths and components](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=2) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=17) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L240)
-- [3. Homotopies of maps and paths](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=3) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=27) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L418)
-- [4. Inverses up to homotopy](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=4) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=37) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L604)
-- [5. Retractions and contractions](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=5) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=47) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L796)
-- [6. The groupoid of paths](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=6) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=58) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1014)
-- [7. The fundamental group](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=7) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=66) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1141)
-- [8. Simple connectivity](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=8) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=74) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1260)
-- [9. Lifts and winding on a cycle](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=9) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=82) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1378)
-- [10. Oriented chains](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=10) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=90) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1500)
-- [11. Cycles and boundaries](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=11) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=99) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1697)
-- [12. A triangle with one vertex](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=12) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=108) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1878)
-- [13. Exact sequences](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=13) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=117) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2074)
-- [14. Maps on homology](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=14) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=126) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2276)
-- [15. Singular homology and retractions](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=15) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=136) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2502)
-- [16. Dual maps and cochains](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=16) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=144) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2646)
-- [17. Potentials and path integrals](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=17) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=153) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2831)
-- [18. Splitting a coefficient sequence](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=18) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=162) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3020)
-- [19. A periodic resolution](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=19) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=172) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3257)
-- [20. Cup products on ordered simplices](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=20) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=182) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3464)
-- [21. Cubes as iterated loops](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=21) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=193) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3716)
-- [22. Why higher groups commute](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=22) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=201) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3841)
-- [23. Maps between homotopy classes](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=23) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=209) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3957)
+Choose Chapters 2, 3 and 6–9 before Chapter 24 to compare winding on a discrete dial with the continuous circle. For a first homology calculation, start with the wire and the filled triangle in Chapters 10–12.
+
+- [1. Spaces and continuous maps](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=1) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=8) · [Lean](../../MathBooks/AlgebraicTopology.lean#L54)
+- [2. Paths and components](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=2) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=17) · [Lean](../../MathBooks/AlgebraicTopology.lean#L256)
+- [3. Homotopies of maps and paths](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=3) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=27) · [Lean](../../MathBooks/AlgebraicTopology.lean#L456)
+- [4. Inverses up to homotopy](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=4) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=37) · [Lean](../../MathBooks/AlgebraicTopology.lean#L664)
+- [5. Retractions and contractions](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=5) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=47) · [Lean](../../MathBooks/AlgebraicTopology.lean#L878)
+- [6. The groupoid of paths](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=6) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=58) · [Lean](../../MathBooks/AlgebraicTopology.lean#L1124)
+- [7. The fundamental group](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=7) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=66) · [Lean](../../MathBooks/AlgebraicTopology.lean#L1269)
+- [8. Simple connectivity](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=8) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=74) · [Lean](../../MathBooks/AlgebraicTopology.lean#L1408)
+- [9. Lifts and winding on a cycle](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=9) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=82) · [Lean](../../MathBooks/AlgebraicTopology.lean#L1544)
+- [10. Oriented chains](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=10) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=90) · [Lean](../../MathBooks/AlgebraicTopology.lean#L1676)
+- [11. Cycles and boundaries](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=11) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=99) · [Lean](../../MathBooks/AlgebraicTopology.lean#L1895)
+- [12. A triangle with one vertex](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=12) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=108) · [Lean](../../MathBooks/AlgebraicTopology.lean#L2096)
+- [13. Exact sequences](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=13) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=117) · [Lean](../../MathBooks/AlgebraicTopology.lean#L2312)
+- [14. Maps on homology](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=14) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=126) · [Lean](../../MathBooks/AlgebraicTopology.lean#L2532)
+- [15. Singular homology and retractions](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=15) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=136) · [Lean](../../MathBooks/AlgebraicTopology.lean#L2786)
+- [16. Dual maps and cochains](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=16) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=144) · [Lean](../../MathBooks/AlgebraicTopology.lean#L2938)
+- [17. Potentials and path integrals](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=17) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=153) · [Lean](../../MathBooks/AlgebraicTopology.lean#L3145)
+- [18. Splitting a coefficient sequence](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=18) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=162) · [Lean](../../MathBooks/AlgebraicTopology.lean#L3356)
+- [19. A periodic resolution](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=19) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=172) · [Lean](../../MathBooks/AlgebraicTopology.lean#L3615)
+- [20. Cup products on ordered simplices](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=20) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=182) · [Lean](../../MathBooks/AlgebraicTopology.lean#L3842)
+- [21. Cubes as iterated loops](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=21) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=193) · [Lean](../../MathBooks/AlgebraicTopology.lean#L4126)
+- [22. Why higher groups commute](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=22) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=201) · [Lean](../../MathBooks/AlgebraicTopology.lean#L4267)
+- [23. Maps between homotopy classes](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=23) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=209) · [Lean](../../MathBooks/AlgebraicTopology.lean#L4403)
+- [24. The fundamental group of the circle](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/?chapter=24) · [Study](https://aitobit.github.io/math-books/study/AlgebraicTopology/?page=217) · [Lean](../../MathBooks/AlgebraicTopology.lean#L4546)
 
 ## [Functional Analysis](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/)
 

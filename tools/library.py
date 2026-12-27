@@ -212,7 +212,13 @@ def resources(b, chapter=0):
                       f'<a href="{root}verification/{m}/{anchor}">Proof index</a>',
                       f'<a href="{root}verification/{m}/{m}.zip">Complete Lean project</a>',
                       f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>'])
-    elif m in {"NonlinearDynamics", "AlgebraicTopology", "SamplingTechniques"}:
+    elif m == "AlgebraicTopology":
+        pg = b['pages'][chapter-1] if chapter else b['pages'][0]
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        links.extend([f'<a href="{root}study/{m}/?page={pg}">Study mode</a>',
+                      f'<a href="{root}verification/{m}/{anchor}">Proof index</a>',
+                      f'<a href="{root}verification/{m}/{m}_Project.zip">Complete Lean project</a>'])
+    elif m in {"NonlinearDynamics", "SamplingTechniques"}:
         pg = b['pages'][chapter-1] if chapter else b['pages'][0]
         links.append(f'<a href="{root}study/{m}/?page={pg}">Study mode</a>')
     if m == "NonlinearDynamics":

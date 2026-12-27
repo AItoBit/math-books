@@ -1,4 +1,6 @@
 """The same vector figures are used by the printed and web editions."""
+import json
+from pathlib import Path
 from math import cos, sin, pi, exp
 from html import escape
 from fourier_figures import PANELS, panel
@@ -63,6 +65,8 @@ PLATES = {
 
 PLATES.update({("Curves", n): item for n, item in CURVES.items()})
 
+MODELS = Path(__file__).resolve().parents[1] / "web/probability"
+
 
 def plates(module):
     result = {FIGURES[module][0]: (module, *FIGURES[module][1:])}
@@ -71,6 +75,10 @@ def plates(module):
     if module == "Fourier":
         for chapter, desc in PANELS.items():
             result[chapter] = (f"FourierCh{chapter}", *desc)
+    if module == "Probability":
+        models = json.loads((MODELS / "figures.json").read_text(encoding="utf-8"))
+        for chapter, desc in models.items():
+            result[int(chapter)] = (f"Probability{chapter}", *desc)
     for (m, chapter), desc in PLATES.items():
         if m == module:
             result[chapter] = (m + str(chapter), *desc)
@@ -578,6 +586,8 @@ def drawing(module):
 def svg(module):
     import re
     match = re.fullmatch(r"([A-Za-z]+)([0-9]+)",module)
+    if match and match[1] == "Probability":
+        return (MODELS / (match[2] + ".svg")).read_text(encoding="utf-8")
     if module.startswith("FourierCh"):
         title, desc = PANELS[int(module[9:])]
     elif match:

@@ -13,20 +13,25 @@
     "pdf": "dd4e01dcab8ea366d454254de1803d6a97c7101ebad0fe453390a7a87b1d4e2c"
   },
   "ComplexAnalysis": {
-    "pages": 27,
+    "pages": 45,
     "chapters": [
-      3,
-      6,
-      9,
-      12,
-      15,
+      4,
+      7,
+      10,
+      13,
       18,
-      22,
-      24
+      21,
+      25,
+      28,
+      31,
+      34,
+      36,
+      38,
+      40
     ],
-    "verification": 26,
-    "source": "fc0f96050e0a526112bf4192d92ca2c11343ad05416a82b51aa07a382a1b8c51",
-    "pdf": "87f1ba09ff49e0054300b55693b8ec00fb925b5a427beff92524f62a340d08b6"
+    "verification": 42,
+    "source": "e9485beef29030bdebacc048b02bb198518e08c03fb2e23989db12e51f893d76",
+    "pdf": "f67f5e817d3a54b9193b226f48fab54eec5d2e345efdc5b57f18afc098fdc464"
   },
   "MeasureIntegration": {
     "pages": 40,

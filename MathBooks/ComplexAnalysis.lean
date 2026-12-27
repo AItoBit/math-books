@@ -3,6 +3,12 @@
 module
 
 public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Complex.AbsMax
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Complex.RemovableSingularity
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+
 public import Mathlib.Analysis.Complex.Conformal
 public import Mathlib.Analysis.Complex.Liouville
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
@@ -35,26 +41,48 @@ namespace MathBooks.ComplexAnalysis
 
 [Open the book](books/ComplexAnalysis.pdf#page=1)
 
-A complex function can look like a distortion of a grid, a convergent power series or an
-integrand on a curve. This course moves between those descriptions. In each workshop
-identify the step that would break at a pole, on a boundary or with insufficient
-convergence.
+How much of a function survives if we keep only its values on a circle? The answer
+depends on the class of functions. The first calculation in Chapter 1 gives two
+different functions with the same boundary values. Chapter 4 shows that a holomorphic
+function cannot hide its interior that way. By Chapter 11 we can recover every derivative.
 
-Reading routes. For geometry follow Chapters 1, 3, 4, 6 and 7. For series follow Chapters
-1, 2, 4, 5 and 8. The full route uses all eight chapters in order. A background in
-single-variable calculus, limits and linear algebra will help.
+Reading routes. For a first pass read Chapters 1 to 4, then 9 to 11. For rigidity read
+4, 6, 7, 8, 12 and 13. For series read 2, 4, 5, 8 and 11. Each workshop has a hint and
+a complete solution. Cover the solution until you can name the hypothesis you will use.
 
-Notation. Write i² = −1, z = x + iy and conjugate z by changing the sign of y. A disc is
-open unless its boundary is explicitly included. A function is holomorphic on an open set
-if its complex difference quotient has a limit at each point. It is analytic there if
-locally given by convergent power series. In one complex variable the two conditions are
-equivalent, as reflected by the library results used below.
+Prerequisites. We use single-variable calculus, elementary linear algebra, real
+sequences and the integral of a continuous function. Read a complex integral by
+integrating its two real components. Chapter 3 introduces the topology we need.
+
+Notation. Write z = x + iy with i² = −1. Its conjugate is x − iy and its modulus
+‖z‖ is the square root of x² + y². A disc B(c,R) means ‖z−c‖ less than R.
+The closed disc includes equality. A neighbourhood contains an open disc about its
+point. A set is open when it is a neighbourhood of each of its points.
+
+Reading note. Each displayed Lean declaration gives the precise assumptions of the
+adjacent argument. In Lean, division by zero returns zero. In ordinary calculations
+we exclude poles before cancelling factors. The last pages index the declarations and subjects.
+
+Reading note. To read a limit in Lean, locate the function first, then the source
+and target filters. The symbol 𝓝 means a neighbourhood filter. The decoration ≠
+removes its centre. The expression ∀ᶠ means eventually, while ∃ᶠ means frequently.
+In a sequence these mean, respectively, beyond some index and beyond every
+index at least once.
+
+Reading note. A theorem proves a statement. A definition introduces an object
+such as the cross ratio. When a proof invokes a result from Mathlib, read the
+English argument first, then compare the hypotheses in the declaration with the
+conditions used in the argument. Each chapter ends with a scope note.
 -/
 
 /-!
 ## 1. Squared distance and conjugation
 
-[Read chapter 1](books/ComplexAnalysis.pdf#page=3)
+[Read chapter 1](books/ComplexAnalysis.pdf#page=4)
+
+On the unit circle, is the distance from the origin enough to distinguish a point
+from its negative? The squaring map on the cover gives a more striking failure.
+It identifies the points themselves.
 
 Write N(z) = x² + y² for the squared modulus. This is the real number represented by z
 times its conjugate. Computing with N avoids choosing square roots.
@@ -82,10 +110,28 @@ theorem squared_modulus_parallelogram (z w : ℂ) :
   ring
 
 /-!
+Example. Squaring identifies z with −z and squares its length. Both assertions follow
+by multiplying two copies of the input. On the unit circle N and the constant one
+agree, since N is squared length. At zero their values are zero and one. These two
+real-valued functions show why boundary data need an extra hypothesis.
+-/
+
+theorem opposite_squares (z : ℂ) : (-z) ^ 2 = z ^ 2 ∧ ‖z ^ 2‖ = ‖z‖ ^ 2 :=
+  ⟨by ring, norm_pow z 2⟩
+
+theorem boundary_data_alone :
+    (∀ z : ℂ, ‖z‖ = 1 → normSq z = 1) ∧ normSq (0 : ℂ) ≠ 1 := by
+  constructor
+  · intro z hz
+    rw [← Complex.sq_norm, hz, one_pow]
+  · simp
+
+/-!
 Example. The reciprocal of z has components x/N(z) and −y/N(z). For z nonzero multiply
 numerator and denominator by the conjugate of z. Lean sets the inverse of zero to zero, so
 both component equations also hold there. Conjugating (z−1)/(z+1) conjugates only the
-variable, because conjugation fixes real constants and respects division.
+variable, because conjugation fixes real constants and respects division. As a rational
+map this excludes −1. Lean also verifies the equality at −1 under its division convention.
 -/
 
 theorem reciprocal_components (z : ℂ) :
@@ -155,6 +201,16 @@ theorem stereographic_inverse_on_sphere (z : ℂ) :
   rw [normSq_apply]
   ring
 
+theorem stereographic_line (z : ℂ) :
+    ∃ t : ℝ, 0 < t ∧
+      (t * z.re) ^ 2 + (t * z.im) ^ 2 + (1 - t) ^ 2 = 1 := by
+  have hp : 0 < 1 + normSq z := by linarith [normSq_nonneg z]
+  refine ⟨2 / (1 + normSq z), div_pos (by norm_num) hp, ?_⟩
+  have hn := hp.ne'
+  field_simp
+  rw [normSq_apply]
+  ring
+
 theorem cosine_triple (θ : ℝ) :
     Real.cos (3 * θ) = Real.cos θ ^ 3 - 3 * Real.cos θ * Real.sin θ ^ 2 := by
   rw [show 3 * θ = (θ + θ) + θ by ring, Real.cos_add, Real.cos_add, Real.sin_add]
@@ -168,7 +224,29 @@ open scoped Topology
 /-!
 ## 2. Analytic functions and geometric decay
 
-[Read chapter 2](books/ComplexAnalysis.pdf#page=6)
+[Read chapter 2](books/ComplexAnalysis.pdf#page=7)
+
+Definition. The derivative of f at a is the limit of (f(a+h)−f(a))/h as nonzero
+complex h tends to zero through all directions. Differentiability at every point
+of an open set is called holomorphy. An entire function is holomorphic on the plane.
+Analyticity at a means agreement on some disc with a convergent power series in z−a.
+Chapter 4 will show why the two local descriptions agree on open sets.
+
+Example. The quotient for squaring is 2a+h, obtained by cancellation. Its error from
+2a has modulus ‖h‖. The following identity is the algebraic step, followed by the
+derivative in Lean.
+-/
+
+theorem square_quotient (a h : ℂ) (hh : h ≠ 0) :
+    ((a + h) ^ 2 - a ^ 2) / h = 2 * a + h := by
+  apply (div_eq_iff hh).mpr
+  ring
+
+theorem square_derivative (a : ℂ) :
+    HasDerivAt (fun z : ℂ ↦ z ^ 2) (2 * a) a := by
+  exact ((hasDerivAt_id' a).fun_pow 2).congr_deriv (by norm_num)
+
+/-!
 
 A sequence tends to w if each neighbourhood of w eventually contains every term. The
 expression Tendsto in Lean specifies both the source filter, here the tail of the natural
@@ -180,7 +258,9 @@ function analytic at its image is analytic at the original point.
 Proof. A tail is within distance one of the limit. Enlarge the radius to contain the finite
 initial segment. For composition, expand the outer function at the image point. On a
 sufficiently small disc the sum of the absolute values of the nonconstant terms of the
-inner expansion is smaller than the outer radius of convergence. The resulting absolutely
+inner expansion is smaller than the outer radius of convergence. Indeed, the majorant
+series in the radius is continuous inside its interval of convergence and vanishes at
+radius zero. The resulting absolutely
 convergent double expansion can be collected by degree.
 -/
 
@@ -238,6 +318,10 @@ theorem exp_nonzero (z : ℂ) : Complex.exp z ≠ 0 := by
   exact zero_ne_one inv
 
 /-!
+Definition. For real y put cosh y = (exp y + exp(−y))/2 and
+sinh y = (exp y − exp(−y))/2. At a complex argument the familiar sine and cosine
+can have modulus larger than one. The next calculation explains the role of y.
+
 Workshop. Separate the real and imaginary parts of sine and cosine at x+iy.
 
 Hint. Use exp(iz) and exp(−iz). Pair the real exponentials in y before collecting terms.
@@ -271,7 +355,12 @@ theorem cosine_components (x y : ℝ) :
 /-!
 ## 3. Conformal maps and the cross ratio
 
-[Read chapter 3](books/ComplexAnalysis.pdf#page=9)
+[Read chapter 3](books/ComplexAnalysis.pdf#page=10)
+
+Definition. The closure of S consists of points every neighbourhood of which meets S.
+Its boundary, or frontier, consists of points every neighbourhood of which meets both
+S and its complement. Relative openness means intersection with an open set of the
+ambient space. A homeomorphism is a continuous bijection with continuous inverse.
 
 A connected set is nonempty and cannot be separated into two relatively open nonempty
 pieces. Compactness means every open cover has a finite subcover. A Hausdorff space
@@ -297,6 +386,12 @@ noncomputable def compact_embedding_homeomorph {X Y : Type*}
     X ≃ₜ range f :=
   Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofInjective f hi) (hc.subtype_mk _)
 
+theorem compact_embedding_apply {X Y : Type*}
+    [TopologicalSpace X] [CompactSpace X] [TopologicalSpace Y] [T2Space Y]
+    (f : X → Y) (hc : Continuous f) (hi : Function.Injective f) (x : X) :
+    (compact_embedding_homeomorph f hc hi x).val = f x :=
+  rfl
+
 /-!
 Theorem. An analytic function with nonzero derivative is conformal at the point, meaning
 that its real differential preserves angles and scales lengths by a positive common factor.
@@ -311,7 +406,8 @@ theorem analytic_conformal {f : ℂ → ℂ} {z : ℂ} (hf : AnalyticAt ℂ f z)
   hf.differentiableAt.conformalAt hd
 
 /-!
-Exercise. Write T(z) = (az+b)/(cz+d) and Δ = ad−bc. Find T(x)−T(y). Use this to prove
+Exercise. Write T(z) = (az+b)/(cz+d) and Δ = ad−bc. Assume Δ is nonzero and none
+of x, y, z, w is a pole. Require x ≠ w and y ≠ z. Find T(x)−T(y). Use this to prove
 invariance of the cross ratio (x−z)(y−w) divided by (x−w)(y−z).
 
 Hint. Count the occurrences of each denominator in both halves of the transformed ratio.
@@ -349,6 +445,24 @@ theorem crossRatio_mobius {a b c d x y z w : ℂ}
   field_simp [hdet, hx, hy, hz, hw, sub_ne_zero.mpr hxw, sub_ne_zero.mpr hyz]
 
 /-!
+Exercise. Can two distinct finite inputs away from the pole have the same image
+when the determinant is nonzero?
+
+Hint. Examine the numerator in the difference formula.
+
+Solution. If the images agree, their difference vanishes. The two denominator
+factors are nonzero, so Δ(x−y) vanishes. Cancelling Δ gives x = y.
+-/
+
+theorem mobius_injective_away {a b c d x y : ℂ}
+    (hdet : a * d - b * c ≠ 0) (hx : c * x + d ≠ 0) (hy : c * y + d ≠ 0)
+    (he : mobius a b c d x = mobius a b c d y) : x = y := by
+  by_contra h
+  have hn := div_ne_zero (mul_ne_zero hdet (sub_ne_zero.mpr h)) (mul_ne_zero hx hy)
+  exact hn ((mobius_sub hx hy).symm.trans (sub_eq_zero.mpr he))
+
+/-!
+
 Workshop. Find a fractional linear map taking 0, i and −i to 1, −1 and 0 respectively.
 
 Hint. Normalize d = 1. The value at zero then determines b.
@@ -388,26 +502,48 @@ open Complex
 /-!
 ## 4. What a circular contour detects
 
-[Read chapter 4](books/ComplexAnalysis.pdf#page=12)
+[Read chapter 4](books/ComplexAnalysis.pdf#page=13)
 
 Parametrize the positively oriented circle by c + R exp(it), with t from 0 to 2π and R
 positive. A contour integral is the ordinary integral of the function along this path
 multiplied by its velocity.
 
-Theorem. For a function complex differentiable on the closed disc, its circular integral is
-zero. If f is holomorphic inside and continuous on the closure, the integral of f(z)/(z−w)
-for interior w is 2πi f(w).
+Theorem. The circular integral vanishes if f is holomorphic inside and continuous
+on the closed disc. In particular this holds under differentiability within the
+closed disc. For an interior w the integral of f(z)/(z−w) equals 2πi f(w).
 
-Proof. The disc case of Cauchy's theorem follows by using a primitive on the open disc and
-letting concentric inner circles approach the boundary by continuity. To see the primitive
-construction, fix the centre and integrate along a segment to the argument. Cauchy's
-triangle theorem makes a small increment the integral along the joining segment, whose
-quotient by the increment tends to the integrand. For the second formula remove the value
-f(w) in the numerator. The difference quotient extends analytically at w and integrates to
-zero. The remaining reciprocal winds once: shrink the contour to a small positive circle
-about w inside the disc, then the parametrized integrand times its velocity is i. Lean
-invokes the disc theorems from Mathlib.
+Proof. Start with a triangle inside the open disc, of perimeter P and diameter D.
+Joining midpoints gives four similar triangles. The interior sides cancel with reverse
+orientation. If the original integral has modulus A, some child has integral of modulus
+at least A/4. Repetition produces nested triangles of diameters D/2ⁿ with a common
+point a. On the nth triangle subtract f(a)+f′(a)(z−a), whose integral is zero because
+it has a polynomial primitive. For any positive ε the remaining integrand is bounded
+by εD/2ⁿ for all large n, by differentiability at a. Thus A/4ⁿ ≤ εDP/4ⁿ and A = 0.
+
+A single exceptional point of continuity suffices if the function is differentiable
+everywhere else. Split any triangle containing the point into triangles with that
+vertex, cut off small similar triangles there and triangulate the remainders. The
+removed integrals tend to zero since their perimeters shrink and the function is bounded.
+
+Integrate from the centre to a variable endpoint along a straight segment. The triangle
+identity makes an increment the integral along the short joining segment. Dividing by
+the increment averages f on that segment, tending to the endpoint value. This gives
+a primitive. Its change around every inner circle is zero. Uniform continuity on the
+closed disc lets the radius tend to R, including the boundary. Radius zero gives zero
+velocity directly.
+
+Apply the same argument to (f(z)−f(w))/(z−w), assigning f′(w) at w. For the remaining
+kernel expand 1/(z−w) as the sum of (w−c)ⁿ/(z−c)ⁿ⁺¹ for n starting at zero.
+The ratio has constant modulus ‖w−c‖/R below one. Uniform convergence permits integration
+since the integral error is at most the circumference times the uniform error. Only
+the first term survives by the monomial calculation below. It contributes 2πi.
+The factor f(w) gives the result.
 -/
+
+theorem circle_zero_continuous_boundary {f : ℂ → ℂ} {c : ℂ} {R : ℝ}
+    (hR : 0 ≤ R) (hf : DiffContOnCl ℂ f (ball c R)) :
+    (∮ z in C(c, R), f z) = 0 :=
+  hf.circleIntegral_eq_zero hR
 
 theorem circle_integral_zero {f : ℂ → ℂ} {c : ℂ} {R : ℝ}
     (hR : 0 ≤ R) (hf : DifferentiableOn ℂ f (closedBall c R)) :
@@ -442,6 +578,26 @@ theorem circle_integral_laurent_monomial {n : ℤ} (hn : n ≠ -1) (c : ℂ) (R 
   circleIntegral.integral_sub_zpow_of_ne hn c c R
 
 /-!
+Theorem. On an open set U, holomorphy is equivalent to analyticity at every point.
+
+Proof. Choose a closed disc about a contained in U. Insert the geometric expansion
+from the preceding proof into Cauchy's formula. For each smaller radius r the tail
+after degree n is bounded in modulus by M times (r/R)ⁿ⁺¹ divided by 1−r/R,
+where M bounds f on the circle. Thus the integrated series really equals f near a.
+Conversely a convergent power series differentiates term by term inside its disc.
+For radii r less than s strictly inside the disc, the numbers ‖aₙ‖sⁿ are bounded
+since the series converges at s. The derivative terms on the smaller disc are bounded
+by a constant times n(r/s)ⁿ⁻¹. Their uniform convergence justifies differentiation
+by integrating the derivative sums along segments and taking limits.
+-/
+
+theorem holomorphic_iff_analytic {U : Set ℂ} (hU : IsOpen U) (f : ℂ → ℂ) :
+    DifferentiableOn ℂ f U ↔ AnalyticOnNhd ℂ f U :=
+  ⟨fun h ↦ h.analyticOnNhd hU,
+    fun h z hz ↦ (h z hz).differentiableAt.differentiableWithinAt⟩
+
+/-!
+
 Workshop. Suppose ‖f‖ ≤ M on the closed disc of radius R about zero, with f complex
 differentiable there. Bound the derivative at w inside it. Deduce why an entire bounded
 function must be constant.
@@ -450,7 +606,8 @@ Hint. Find a disc centred at w inside the original one.
 
 Solution. Take radius r = R−‖w‖. The triangle inequality gives the inclusion.
 Differentiating Cauchy's formula at the centre puts the squared denominator under the
-integral. The length 2πr and integrand bound M/r², divided by 2π, give M/r. For an entire
+integral. Indeed the kernel difference quotient is 1/((z−w−h)(z−w)), uniformly
+within 2‖h‖/r³ of 1/(z−w)² once ‖h‖ is below r/2. The length 2πr and integrand bound M/r², divided by 2π, give M/r. For an entire
 bounded function take arbitrarily large R with the same M. Every derivative vanishes, and
 integration along each segment shows the function is constant. This is Liouville's theorem.
 -/
@@ -476,11 +633,34 @@ theorem liouville {f : ℂ → ℂ} (hf : Differentiable ℂ f)
   hf.exists_const_forall_eq_of_bounded hb
 
 /-!
+Theorem. On a connected open set a holomorphic function attaining its largest
+modulus at a point c is constant.
+
+Proof. At the centre of any small circle Cauchy's formula gives the angular average
+of the boundary values, since the velocity cancels the denominator up to i.
+If the maximum M is zero the claim follows. Otherwise rotate the values so the
+value at c is M. Each real part is at most M and their average is M. A strict deficit
+anywhere would persist on an arc by continuity. Thus every real part is M, and
+the modulus bound forces the imaginary part to vanish. Varying the radius proves
+local constancy. The set where f equals f(c) is closed by continuity and open by
+the same argument at each of its points. Connectedness finishes the proof.
+-/
+
+theorem interior_maximum {f : ℂ → ℂ} {U : Set ℂ} {c : ℂ}
+    (hU : IsPreconnected U) (ho : IsOpen U) (hf : DifferentiableOn ℂ f U)
+    (hc : c ∈ U) (hm : IsMaxOn (norm ∘ f) U c) :
+    EqOn f (Function.const ℂ (f c)) U :=
+  Complex.eqOn_of_isPreconnected_of_isMaxOn_norm hU ho hf hc hm
+
+/-!
+
 Lemma. A holomorphic self-map f of the unit disc fixing zero satisfies ‖f(z)‖ ≤ ‖z‖ there.
 
-Proof. The quotient f(z)/z extends at zero with value f′(0). On the circle of radius r less
+Proof. The quotient f(z)/z extends at zero with value f′(0). Its power series
+is obtained by deleting the zero constant term and shifting indices. On the circle of radius r less
 than one its norm is at most 1/r. The maximum modulus principle transfers that bound
-inside. Fix z and let r increase to one. Multiply by ‖z‖ and use the fixed point condition
+inside, since on the compact closed disc a larger value would force an interior
+maximum and hence constancy. Fix z and let r increase to one. Multiply by ‖z‖ and use the fixed point condition
 at zero.
 
 Scope. The contour formulas concern circles. The derivative estimate uses an interior point
@@ -498,7 +678,7 @@ end Contours
 /-!
 ## 5. Infinite products and locally uniform limits
 
-[Read chapter 5](books/ComplexAnalysis.pdf#page=15)
+[Read chapter 5](books/ComplexAnalysis.pdf#page=18)
 
 Uniform convergence on a set means that one tail bound works at every point. Locally
 uniform convergence gives such control on a neighbourhood of each point. On a compact
@@ -587,8 +767,8 @@ Solution. For σ = Re(s) greater than one, the absolute values are the convergen
 series of reciprocal σ powers. Indexing the positive integers by n+1 gives the displayed
 sum. Subtract the integral from one to infinity, equal to 1/(s−1). On the interval from k
 to k+1 the difference between the kth term and the integral has norm at most ‖s‖ divided by
-k raised to σ+1, by integrating the derivative. This difference series is locally uniformly
-convergent on Re(s) positive. It therefore supplies a holomorphic remainder near one.
+k raised to σ+1, by integrating the derivative. On each compact set with σ ≥ δ greater than zero and ‖s‖ ≤ B this is bounded by
+B/k¹⁺δ, independent of s. Comparison gives locally uniform convergence on Re(s) positive. It therefore supplies a holomorphic remainder near one.
 Multiplication by s−1 leaves limit one. The formal proof uses Mathlib's zeta continuation
 and residue theorems.
 
@@ -600,6 +780,16 @@ theorem zeta_dirichlet_series {s : ℂ} (hs : 1 < s.re) :
     riemannZeta s = ∑' n : ℕ, 1 / (n + 1 : ℂ) ^ s :=
   zeta_eq_tsum_one_div_nat_add_one_cpow hs
 
+theorem zeta_has_sum {s : ℂ} (hs : 1 < s.re) :
+    HasSum (fun n : ℕ ↦ 1 / (n + 1 : ℂ) ^ s) (riemannZeta s) := by
+  have h : Summable (fun n : ℕ ↦ 1 / (n : ℂ) ^ s) :=
+    Complex.summable_one_div_nat_cpow.mpr hs
+  have h' : Summable (fun n : ℕ ↦ 1 / (n + 1 : ℂ) ^ s) := by
+    simpa only [Nat.cast_add, Nat.cast_one] using
+      h.comp_injective (fun n : ℕ ↦ n + 1) Nat.succ_injective
+  rw [zeta_dirichlet_series hs]
+  exact h'.hasSum
+
 theorem zeta_residue :
     Tendsto (fun s ↦ (s - 1) * riemannZeta s) (𝓝[≠] (1 : ℂ)) (𝓝 1) :=
   riemannZeta_residue_one
@@ -607,7 +797,7 @@ theorem zeta_residue :
 /-!
 ## 6. Disc maps and the submean inequality
 
-[Read chapter 6](books/ComplexAnalysis.pdf#page=18)
+[Read chapter 6](books/ComplexAnalysis.pdf#page=21)
 
 Example. The Cayley map sends the right half-plane into the unit disc. For z = x+iy compare
 the squared lengths of z+1 and z−1. Their difference is 4x, strictly positive by
@@ -651,7 +841,8 @@ its boundary values over the angle. Multiplying through by 2π avoids division. 
 inequalities are useful when constructing a harmonic function with prescribed boundary
 values, the Dirichlet problem.
 
-Lemma. Sums and pointwise maxima preserve this property for continuous functions.
+Lemma. Sums and pointwise maxima preserve this property for functions continuous
+on the whole plane. Continuity supplies integrability separately from the inequality.
 
 Proof. Continuity gives integrability on each circle. Add the two inequalities and use
 linearity of the integral for the sum. For the maximum choose the function giving the
@@ -693,8 +884,8 @@ theorem submean_max {u v : ℂ → ℝ} {U : Set ℂ} (hu : SubmeanOn u U)
       (fun _ _ ↦ le_max_left _ _))
 
 /-!
-Workshop. Suppose continuous functions with the submean property converge uniformly on U to
-a continuous function v. Prove the same inequality for v.
+Workshop. Suppose functions continuous on the plane with the submean property on U
+converge uniformly on U to a function v continuous on the plane. Prove the same inequality for v.
 
 Hint. The error appears both at the centre and on the circumference.
 
@@ -759,7 +950,7 @@ open scoped Matrix
 /-!
 ## 7. Periods, lattices and compactness
 
-[Read chapter 7](books/ComplexAnalysis.pdf#page=22)
+[Read chapter 7](books/ComplexAnalysis.pdf#page=25)
 
 A period ω of f satisfies f(z+ω) = f(z) for every z. The periods form an additive subgroup.
 Two real-linearly independent periods generate a lattice, the set of their integer
@@ -768,11 +959,13 @@ combinations.
 Lemma. A function with nonzero real period h factors through q(z) = exp(2πiz/h). Integer
 linear combinations of two periods are periods.
 
-Proof. Repeating a translation gives positive multiples. Replacing z by z−ω proves
+Proof. Zero is a period since adding zero leaves the input unchanged. Repeating a translation gives positive multiples. Replacing z by z−ω proves
 invariance under −ω, giving negative multiples too. Compose the translations for sums. For
 q nonzero, choose a logarithm and set g(q) equal to f evaluated at h log(q)/(2πi). Any two
-logarithms differ by 2πi times an integer, so the arguments of f differ by an integer
+logarithms have equal real parts from the modulus, and their angles differ by whole
+turns from equality of sine and cosine. Thus the arguments of f differ by an integer
 multiple of h. The value at zero is immaterial because the exponential never vanishes.
+No regularity of g is assumed or deduced. Chapter 9 develops the choice of logarithm.
 -/
 
 theorem factors_through_exponential {f : ℂ → ℂ} {h : ℝ} (hh : h ≠ 0)
@@ -826,8 +1019,8 @@ theorem entire_doubly_periodic_constant {f : ℂ → ℂ} {ω₁ ω₂ : ℂ}
     (congrArg f hz))
 
 /-!
-Workshop. In the plane of coordinates (x,y), suppose two secants from the first of three
-points have the same finite slope m. Show that the determinant with rows (x,y,1) vanishes.
+Workshop. Take three pairs of complex coordinates. Suppose y₂−y₁ = m(x₂−x₁)
+and y₃−y₁ = m(x₃−x₁), allowing coincident points. Show that the determinant with rows (x,y,1) vanishes.
 This calculation occurs when expressing collinearity in elliptic addition formulas.
 
 Hint. Subtract the first row from the others.
@@ -853,11 +1046,12 @@ end Periods
 /-!
 ## 8. Analytic uniqueness and a formal differential equation
 
-[Read chapter 8](books/ComplexAnalysis.pdf#page=24)
+[Read chapter 8](books/ComplexAnalysis.pdf#page=28)
 
 Theorem. Suppose f and g are analytic in a neighbourhood of every point of a connected set
 U. If they agree arbitrarily close to a point of U at points distinct from that point, then
-they agree throughout U.
+they agree throughout U. The nearby agreement points may lie outside U. Analyticity
+in a neighbourhood lets us use them even when the accumulation point is on the boundary.
 
 Proof. Expand f−g about the accumulation point. A first nonzero coefficient would allow us
 to factor out a finite power of the displacement, leaving a continuous factor nonzero near
@@ -919,9 +1113,8 @@ index n. This proves equality at all indices. In a vanishing linear combination,
 coefficient at index zero is precisely its first scalar and the coefficient at index one is
 its second scalar. Both must be zero.
 
-Scope. The identity theorem concerns analytic functions. The differential equation exercise
-proves existence and uniqueness of formal coefficients and their independence. Turning them
-into analytic solutions would also require convergence and termwise differentiation.
+Scope. The identity theorem concerns analytic functions. The formal equation is solved coefficient by coefficient.
+No assertion about convergence of the Airy series is needed.
 -/
 
 theorem airy_coefficients_unique {a : ℕ → ℂ} (ha : AiryRecurrence a) :
@@ -946,7 +1139,520 @@ theorem airy_standard_independent (c d : ℂ)
   exact ⟨by simpa [airyCoefficients] using h 0, by simpa [airyCoefficients] using h 1⟩
 
 /-!
-[Check the declaration index](books/ComplexAnalysis.pdf#page=26)
+Definition. Regard a formal series as its coefficient sequence. Differentiation D
+shifts left and multiplies the new coefficient at n by n+1. Multiplication X by
+the variable inserts a zero at the front. Equality means equality at every index.
+
+Theorem. The equation D(Da) = Xa is equivalent to the recurrence above. Each pair of
+initial coefficients determines exactly one formal solution.
+
+Proof. At index zero equality says 2a₂ = 0. At index n+1 it says
+(n+2)(n+3)aₙ₊₃ = aₙ. These cases exhaust the indices in both directions. The
+recursive sequence supplies a solution with the prescribed initial pair. Any other
+solution satisfies the same recurrence, so the uniqueness proof applies.
+-/
+
+noncomputable def formalD (a : ℕ → ℂ) (n : ℕ) : ℂ :=
+  ((n : ℂ) + 1) * a (n + 1)
+
+noncomputable def formalX (a : ℕ → ℂ) : ℕ → ℂ
+  | 0 => 0
+  | n + 1 => a n
+
+theorem airy_equation_iff (a : ℕ → ℂ) :
+    formalD (formalD a) = formalX a ↔ AiryRecurrence a := by
+  have step (n : ℕ) : formalD (formalD a) (n + 1) =
+      ((n : ℂ) + 3) * ((n : ℂ) + 2) * a (n + 3) := by
+    simp only [formalD, Nat.cast_add, Nat.cast_one]
+    ring
+  constructor
+  · intro h
+    refine ⟨?_, fun n ↦ ?_⟩
+    · have h0 := congrFun h 0
+      simpa [formalD, formalX, mul_eq_zero] using h0
+    · exact (step n).symm.trans (congrFun h (n + 1))
+  · intro h
+    funext n
+    cases n with
+    | zero => simp [formalD, formalX, h.1]
+    | succ n => exact (step n).trans (h.2 n)
+
+theorem airy_formal_solution (u v : ℂ) :
+    ∃! a : ℕ → ℂ, a 0 = u ∧ a 1 = v ∧ formalD (formalD a) = formalX a := by
+  refine ⟨airyCoefficients u v, ⟨rfl, rfl, (airy_equation_iff _).mpr
+    (airy_coefficients_recurrence u v)⟩, ?_⟩
+  rintro a ⟨hu, hv, he⟩
+  simpa only [hu, hv] using airy_coefficients_unique ((airy_equation_iff a).mp he)
+
+section Branches
+
+open Complex
+
+/-!
+## 9. Choosing a logarithm
+
+[Read chapter 9](books/ComplexAnalysis.pdf#page=31)
+
+The factorization in Chapter 7 used one logarithm of each nonzero value. Which one
+can we choose continuously? Walk around the unit circle from angle zero to angle 2π.
+The input returns to one while the running angle has increased by a full turn.
+
+Definition. Write a nonzero z as r exp(iθ) with r positive. Its principal argument is
+the unique angle in (−π,π] giving this representation. The principal logarithm is
+Log z = log r + iθ. A branch on an open set is a holomorphic choice of logarithm there.
+
+Lemma. Exponentiating Log z gives z. Conversely Log(exp w) = w whenever the imaginary
+part of w belongs to (−π,π]. Two inputs have the same exponential precisely when they
+differ by an integer multiple of 2πi.
+
+Proof. In exp(x+iy) = exp(x)(cos y + i sin y), the modulus determines x uniquely.
+Equality of the two unit vectors means the difference of the angles has cosine one
+and sine zero, hence is a multiple of 2π. Conversely that change leaves both
+coordinates unchanged. Choosing the unique representative in the stated interval
+gives both inverse identities.
+-/
+
+theorem principal_right_inverse {z : ℂ} (hz : z ≠ 0) : exp (log z) = z :=
+  Complex.exp_log hz
+
+theorem principal_strip {w : ℂ} (hl : -π < w.im) (hr : w.im ≤ π) :
+    log (exp w) = w :=
+  Complex.log_exp hl hr
+
+theorem exponential_fibres (x y : ℂ) :
+    exp x = exp y ↔ ∃ k : ℤ, x = y + k * (2 * π * I) :=
+  Complex.exp_eq_exp_iff_exists_int
+
+/-!
+Theorem. On the slit plane, obtained by deleting the nonpositive real axis, Log has
+derivative 1/z.
+
+Proof. Near a point off the cut the polar angle varies continuously. Indeed for a
+nearby point z+h the ratio (z+h)/z has positive real part, so its angle is the
+arctangent of its imaginary part divided by its real part. This correction tends to
+zero and stays inside the available margin to the cut. Put u = Log(z+h)−Log z.
+Then u tends to zero, and exp u = 1+h/z. For h nonzero, u is nonzero and
+u/h = (1/z) u/(exp u−1). The exponential series gives the last ratio limit one.
+-/
+
+theorem logarithm_derivative {z : ℂ} (hz : z ∈ slitPlane) :
+    HasDerivAt log z⁻¹ z :=
+  Complex.hasDerivAt_log hz
+
+/-!
+Exercise. Exactly when does Log(xy) = Log x + Log y for nonzero x and y?
+
+Hint. Add the angles before choosing a representative.
+
+Solution. The real parts add by multiplicativity of modulus. The sum of the two
+angles is an argument of the product. It is the chosen one precisely when it lies
+in (−π,π]. In particular the left endpoint is excluded.
+
+Example. The two factors −1 each have principal logarithm πi. Their product is one,
+whose logarithm is zero. The discrepancy is exactly 2πi.
+-/
+
+theorem principal_product {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
+    log (x * y) = log x + log y ↔ arg x + arg y ∈ Ioc (-π) π :=
+  Complex.log_mul_eq_add_log_iff hx hy
+
+theorem two_negative_factors :
+    log ((-1 : ℂ) * (-1)) = 0 ∧ log (-1) + log (-1) = 2 * π * I := by
+  constructor
+  · rw [neg_mul_neg, one_mul, Complex.log_one]
+  · rw [Complex.log_neg_one]
+    ring
+
+/-!
+Workshop. Give a correction rule when the sum of the arguments is outside the
+principal interval. Then show that Log(exp w) differs from w by an integer multiple of 2πi.
+
+Hint. A sum of two principal angles lies above −2π and at most 2π.
+
+Solution. Subtract 2πi above the upper endpoint and add 2πi at or below the lower
+endpoint. In either case the corrected angle is the unique representative.
+For arbitrary w the exponential of Log(exp w) equals exp w, so the fibre lemma
+supplies the required integer. The integer can depend on w.
+
+Scope. Inverse identities use nonzero inputs or a specified strip. Differentiability
+uses the open slit plane. The value on the negative axis is a convention.
+-/
+
+theorem wrap_above {x y : ℂ} (h : π < arg x + arg y) :
+    log (x * y) = log x + log y - 2 * π * I :=
+  Complex.log_mul_eq_add_log_sub_two_pi_mul_I_iff.mpr h
+
+theorem wrap_below {x y : ℂ} (h : arg x + arg y ≤ -π) :
+    log (x * y) = log x + log y + 2 * π * I :=
+  Complex.log_mul_eq_add_log_add_two_pi_mul_I_iff.mpr h
+
+theorem logarithm_turns (w : ℂ) :
+    ∃ k : ℤ, log (exp w) = w + k * (2 * π * I) :=
+  (exponential_fibres _ _).mp (principal_right_inverse (exp_nonzero w))
+
+end Branches
+
+/-!
+## 10. Filling a puncture
+
+[Read chapter 10](books/ComplexAnalysis.pdf#page=34)
+
+For a fixed centre a, the expression (f(z)−f(a))/(z−a) seems to fail at exactly
+the point where it is most useful. We will recover a value there in two ways.
+
+Definition. A punctured neighbourhood of a contains every point sufficiently near a
+except possibly a itself. An isolated singularity is removable if the function
+admits a holomorphic extension across that point. Lean treats a function as already
+defined everywhere. Updating its value at a replaces any arbitrary old value.
+
+Theorem. If f is continuous at a and complex differentiable throughout some
+punctured neighbourhood of a, it is analytic at a.
+
+Proof. Choose a closed disc so small that the assumptions hold on it. The
+exceptional-point triangle argument of Chapter 4 applies. Its segment integral gives
+a primitive F with F′ = f everywhere in the open disc, including at a. Thus F is
+holomorphic and has a power series. Differentiating that series proves the claim.
+-/
+
+theorem continuous_puncture {f : ℂ → ℂ} {a : ℂ}
+    (hd : ∀ᶠ z in 𝓝[≠] a, DifferentiableAt ℂ f z) (hc : ContinuousAt f a) :
+    AnalyticAt ℂ f a :=
+  Complex.analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt hd hc
+
+/-!
+Exercise. Let U contain a neighbourhood of a. Show that differentiability on U is
+equivalent to differentiability there of the divided difference, filled at a with f′(a).
+
+Hint. To recover f, multiply the filled quotient by z−a and add f(a).
+
+Solution. In the forward direction the quotient is differentiable away from a.
+At a the definition of derivative gives continuity, so the puncture theorem
+applies. Conversely the reconstruction identity holds everywhere, including at a.
+Sums and products preserve differentiability, including within U at its boundary.
+Lean writes the filled quotient as dslope.
+-/
+
+theorem filled_quotient {f : ℂ → ℂ} {U : Set ℂ} {a : ℂ} (hU : U ∈ 𝓝 a) :
+    DifferentiableOn ℂ (dslope f a) U ↔ DifferentiableOn ℂ f U :=
+  Complex.differentiableOn_dslope hU
+
+/-!
+Example. For the square at a, the missing value is 2a. Away from a factor the
+difference of squares, giving z+a. At a this polynomial has precisely the derivative
+computed in Chapter 2.
+-/
+
+theorem square_filling {z a : ℂ} (h : z ≠ a) :
+    (z ^ 2 - a ^ 2) / (z - a) = z + a := by
+  apply (div_eq_iff (sub_ne_zero.mpr h)).mpr
+  ring
+
+/-!
+Workshop. Suppose U contains a neighbourhood of a. A function is differentiable on
+U with a removed and bounded in modulus there. Show how to repair the missing value
+even when no limit has been supplied.
+
+Hint. Use two powers of z−a so that differentiability at a can be tested directly.
+
+Solution. Define g(z) = (z−a)²f(z), setting g(a) = 0. If M bounds the modulus
+of f then the difference quotient of g at a has norm at most M‖z−a‖. Hence
+g′(a) = 0. The power series of g starts in degree at least two. Remove two factors
+of z−a to get an analytic function agreeing with f nearby off a. Its constant term
+is the punctured limit. Updating f with this limit preserves differentiability at
+every other point because the functions agree locally there.
+
+Scope. The last theorem uses boundedness on the specified punctured set. For a
+local extension choose that set to be a sufficiently small disc.
+-/
+
+theorem repair_bounded_puncture {f : ℂ → ℂ} {U : Set ℂ} {a : ℂ}
+    (hU : U ∈ 𝓝 a) (hd : DifferentiableOn ℂ f (U ∖ {a}))
+    (hb : BddAbove ((norm ∘ f) '' (U ∖ {a}))) :
+    DifferentiableOn ℂ (Function.update f a (limUnder (𝓝[≠] a) f)) U :=
+  Complex.differentiableOn_update_limUnder_of_bddAbove hU hd hb
+
+section Coefficients
+
+open Complex
+
+/-!
+## 11. Residues and higher derivatives
+
+[Read chapter 11](books/ComplexAnalysis.pdf#page=36)
+
+Definition. In an expansion in integer powers of z−w the residue is the coefficient
+of (z−w)⁻¹. A pole of order m has a nonzero leading term of degree −m and no lower
+terms. Our integrands are quotients of a holomorphic numerator by a positive power
+of z−w. A zero of the numerator may lower the order or remove the singularity.
+
+Theorem. Suppose f is holomorphic inside a disc and continuous on its closure.
+For w strictly inside, integrate f(z)/(z−w)ⁿ⁺¹ around its positive boundary.
+The answer is 2πi times f⁽ⁿ⁾(w)/n!, for every natural n including zero.
+
+Proof. Write the Cauchy formula for f(w+h). Expand its kernel in powers of h.
+On the original circle the distance to w is at least d = R−‖w−c‖, positive.
+For ‖h‖ at most d/2 the kernel terms have norms bounded by 2⁻ⁿ/d, so one may
+integrate term by term. The coefficient of hⁿ is the desired integral divided by
+2πi. Differentiating the resulting series n times at zero multiplies this coefficient
+by n! and annihilates all other terms there. This is also the residue computation,
+since division by the prescribed power shifts the Taylor coefficients down by n+1.
+-/
+
+theorem cauchy_coefficients {f : ℂ → ℂ} {c w : ℂ} {R : ℝ} (n : ℕ)
+    (hf : DiffContOnCl ℂ f (ball c R)) (hw : w ∈ ball c R) :
+    (∮ z in C(c, R), (1 / (z - w) ^ (n + 1)) • f z) =
+      (2 * π * I / n.factorial : ℂ) • iteratedDeriv n f w :=
+  hf.circleIntegral_one_div_sub_pow_smul n hw
+
+/-!
+Exercise. Evaluate the same integral for a squared denominator at the centre.
+What is the answer when the numerator is the exponential and the centre is zero?
+
+Hint. The coefficient at degree one is the derivative. The first two terms of the
+exponential are 1 and z.
+
+Solution. With n = 1 the factorial disappears and the formula gives 2πi f′(c).
+At zero the exponential has derivative one, giving 2πi. The double pole still
+contributes through its term of degree −1.
+-/
+
+theorem double_pole {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
+    (hf : DiffContOnCl ℂ f (ball c R)) :
+    (∮ z in C(c, R), (1 / (z - c) ^ 2) • f z) = (2 * π * I : ℂ) • deriv f c :=
+  hf.deriv_eq_smul_circleIntegral hR
+
+theorem exponential_double_pole {R : ℝ} (hR : 0 < R) :
+    (∮ z in C((0 : ℂ), R), (1 / (z - 0) ^ 2 : ℂ) • exp z) = 2 * π * I := by
+  have hd : DiffContOnCl ℂ exp (ball (0 : ℂ) R) :=
+    Complex.differentiable_exp.diffContOnCl
+  rw [double_pole hR hd, Complex.deriv_exp, Complex.exp_zero, smul_eq_mul, mul_one]
+
+/-!
+Workshop. Keep the holomorphy and continuity assumptions on a disc of radius R
+greater than zero. Suppose the modulus of f on the circle is bounded by M. Bound the nth
+derivative at the centre. Explain the dependence on the radius by working out n = 2.
+
+Hint. The path length cancels one factor in the denominator.
+
+Solution. The norm of the integral is at most 2πR times M/Rⁿ⁺¹. Multiply by n!
+and divide by 2π. The result is n!M/Rⁿ. For n = 2 this gives 2M/R². Although
+the argument estimates derivatives inside the disc, only the boundary values need
+a numerical bound.
+
+Scope. These are single-centre residue calculations with a holomorphic numerator.
+The contour is a circle. The evaluation point may differ from its centre in the first formula.
+-/
+
+theorem cauchy_estimates {f : ℂ → ℂ} {c : ℂ} {R M : ℝ} (n : ℕ) (hR : 0 < R)
+    (hf : DiffContOnCl ℂ f (ball c R)) (hM : ∀ z ∈ sphere c R, ‖f z‖ ≤ M) :
+    ‖iteratedDeriv n f c‖ ≤ n.factorial * M / R ^ n :=
+  Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le n hR hf hM
+
+theorem second_derivative_estimate {f : ℂ → ℂ} {c : ℂ} {R M : ℝ} (hR : 0 < R)
+    (hf : DiffContOnCl ℂ f (ball c R)) (hM : ∀ z ∈ sphere c R, ‖f z‖ ≤ M) :
+    ‖iteratedDeriv 2 f c‖ ≤ 2 * M / R ^ 2 := by
+  simpa [Nat.factorial] using cauchy_estimates 2 hR hf hM
+
+end Coefficients
+
+/-!
+## 12. Boundary values and open images
+
+[Read chapter 12](books/ComplexAnalysis.pdf#page=38)
+
+Return to the first example. Knowing the boundary values of an arbitrary continuous
+function leaves room for changes inside. For two holomorphic functions, a bound
+on their difference along the boundary controls the error throughout the domain.
+
+Theorem. Let U be a bounded open set. Suppose f is holomorphic there and continuous
+on its closure. If ‖f‖ ≤ M on the boundary, the same bound holds on the closure.
+The formal version also permits arbitrary bounded sets, using differentiability within U.
+
+Proof. The empty case is vacuous. Otherwise the continuous modulus has a maximum on
+the compact closure. If its value exceeds M, the maximum occurs in the interior.
+On the connected component there, Chapter 4 forces f to be constant. That component
+has a boundary point because it is nonempty and bounded. Its boundary lies on the
+boundary of U, since a disc about any interior point meeting the component would
+join it. By continuity the same excessive modulus is attained on the boundary,
+a contradiction. For a general set use its interior in this argument. Every point
+of the closure outside the interior already lies on the frontier.
+-/
+
+theorem boundary_bound {U : Set ℂ} {f : ℂ → ℂ} {M : ℝ} {w : ℂ}
+    (hU : Bornology.IsBounded U) (hf : DiffContOnCl ℂ f U)
+    (hM : ∀ z ∈ frontier U, ‖f z‖ ≤ M) (hw : w ∈ closure U) : ‖f w‖ ≤ M :=
+  Complex.norm_le_of_forall_mem_frontier_norm_le hU hf hM hw
+
+/-!
+Exercise. Under the same assumptions on two functions f and g, suppose the error
+‖f−g‖ is at most ε on the boundary. Give the best universal bound in the closure.
+Deduce uniqueness when the boundary values agree.
+
+Hint. Subtraction preserves both regularity assumptions. Test a constant error.
+
+Solution. Apply the theorem to f−g to obtain the bound ε at each point. For any
+nonnegative ε the constant functions ε and zero have error ε everywhere, so there is
+no smaller universal bound on a nonempty closure. Taking zero forces equality.
+-/
+
+theorem boundary_stability {U : Set ℂ} {f g : ℂ → ℂ} {ε : ℝ} {w : ℂ}
+    (hU : Bornology.IsBounded U) (hf : DiffContOnCl ℂ f U) (hg : DiffContOnCl ℂ g U)
+    (he : ∀ z ∈ frontier U, ‖f z - g z‖ ≤ ε) (hw : w ∈ closure U) :
+    ‖f w - g w‖ ≤ ε :=
+  boundary_bound hU (hf.sub hg) he hw
+
+theorem sharp_constant_error (ε : ℝ) (he : 0 ≤ ε) :
+    ‖(ε : ℂ) - 0‖ = ε := by
+  rw [sub_zero, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg he]
+
+theorem boundary_uniqueness {U : Set ℂ} {f g : ℂ → ℂ}
+    (hU : Bornology.IsBounded U) (hf : DiffContOnCl ℂ f U) (hg : DiffContOnCl ℂ g U)
+    (he : EqOn f g (frontier U)) : EqOn f g (closure U) :=
+  Complex.eqOn_closure_of_eqOn_frontier hU hf hg he
+
+/-!
+Lemma. If a function is holomorphic near a local minimum of its modulus, it is
+locally constant there or its value is zero.
+
+Proof. A nonzero value stays nonzero on a small disc by continuity. The reciprocal
+then attains its largest modulus at the centre, so it is constant on that disc.
+Taking reciprocals again proves the assertion.
+-/
+
+theorem local_minimum {f : ℂ → ℂ} {c : ℂ}
+    (hf : ∀ᶠ z in 𝓝 c, DifferentiableAt ℂ f z) (hc : IsLocalMin (norm ∘ f) c) :
+    (∀ᶠ z in 𝓝 c, f z = f c) ∨ f c = 0 :=
+  Complex.eventually_eq_or_eq_zero_of_isLocalMin_norm hf hc
+
+/-!
+Theorem. If f is analytic near each point of a connected set U, either it is constant
+on U or it sends every open subset of U that is open in the plane to an open set.
+
+Proof. Assume f is nonconstant. Around a point a of such an open subset take a small
+closed disc inside it. Shrink the disc until f(z)−f(a) has no other zero there.
+This is possible by Chapter 8. Its modulus on the boundary has a positive minimum m.
+For ‖w−f(a)‖ less than m/2 the modulus of f−w on the boundary exceeds m/2, but
+at a it is below m/2. Its minimum on the closed disc is attained inside. The lemma
+forces a zero, since local constancy would propagate to U. The image therefore contains
+an open disc about f(a).
+-/
+
+theorem open_image_alternative {U : Set ℂ} {f : ℂ → ℂ}
+    (hf : AnalyticOnNhd ℂ f U) (hU : IsPreconnected U) :
+    (∃ w, ∀ z ∈ U, f z = w) ∨ ∀ S ⊆ U, IsOpen S → IsOpen (f '' S) :=
+  hf.is_constant_or_isOpen hU
+
+/-!
+Workshop. Let U be open and connected. If the real part of an analytic function
+is constant throughout U, what freedom remains in the imaginary part?
+
+Hint. Draw the image inside a vertical line and try to fit a disc into it.
+
+Solution. No positive disc lies in that line, since a small horizontal displacement
+leaves it. The image of the nonempty domain cannot be open. The constant alternative
+therefore holds and both coordinates are fixed.
+
+Scope. Boundary control uses boundedness. The open mapping alternative uses ambient
+open subsets, including when U itself is not open.
+-/
+
+theorem fixed_real_part {U : Set ℂ} {f : ℂ → ℂ} {b : ℝ}
+    (hf : AnalyticOnNhd ℂ f U) (hr : ∀ z ∈ U, (f z).re = b)
+    (ho : IsOpen U) (hc : IsConnected U) : ∃ w, ∀ z ∈ U, f z = w :=
+  hf.eq_const_of_re_eq_const hr ho hc
+
+open Asymptotics Bornology
+
+/-!
+## 13. Growth at infinity and polynomial roots
+
+[Read chapter 13](books/ComplexAnalysis.pdf#page=40)
+
+An entire function has a power series at each point. How can we tell when the
+series at zero stops? Chapter 11 lets us use circles of arbitrarily large radius.
+
+Definition. Write f = O(zⁿ) at infinity when there are constants C and R such that
+‖f(z)‖ ≤ C‖z‖ⁿ whenever ‖z‖ exceeds R. The constants are chosen once for the whole
+exterior region. Lean uses the filter cobounded for this condition.
+
+Theorem. An entire f has growth O(zⁿ) if and only if it equals a polynomial of
+degree at most n, allowing the zero polynomial.
+
+Proof. For k greater than n apply the kth derivative estimate at zero on a circle
+of radius r greater than R. It gives k! C rⁿ/rᵏ, which tends to zero as r grows.
+Thus every coefficient above degree n vanishes. The resulting polynomial agrees
+with f near zero and hence on the connected plane by Chapter 8. Conversely, when
+‖z‖ ≥ 1, each power up to n is bounded in modulus by ‖z‖ⁿ. Sum the absolute values
+of the coefficients to obtain C.
+-/
+
+theorem polynomial_growth {n : ℕ} {f : ℂ → ℂ} (hf : Differentiable ℂ f) :
+    f =O[cobounded ℂ] (· ^ n) ↔ ∃ p : Polynomial ℂ, p.natDegree ≤ n ∧ f = p.eval :=
+  hf.isBigO_pow_iff_exists_eq_polynomial_eval
+
+/-!
+Exercise. Suppose an entire function has a finite limit L at infinity. Determine
+its value at any given point x.
+
+Hint. Separate a compact central region from its complement.
+
+Solution. Outside a compact set the values are within one of L, hence bounded.
+On the compact set continuity supplies a bound. Liouville gives a constant, and
+uniqueness of the limit identifies that constant as L. The filter cocompact means
+outside successive compact sets.
+-/
+
+theorem entire_finite_limit {f : ℂ → ℂ} {L : ℂ} (hf : Differentiable ℂ f)
+    (hl : Tendsto f (cocompact ℂ) (𝓝 L)) (x : ℂ) : f x = L :=
+  hf.apply_eq_of_tendsto_cocompact x hl
+
+/-!
+Theorem. Every complex polynomial of positive degree has a complex root.
+
+Proof. Let the leading term be a zⁿ with a nonzero and n positive. Dividing by zⁿ
+makes every lower power tend to zero at infinity. Eventually the modulus of the
+quotient is at least ‖a‖/2. Thus the modulus of the polynomial tends to infinity.
+If it had no root, its reciprocal would be entire and tend to zero. The exercise
+would force the reciprocal to be zero everywhere, impossible for the reciprocal
+of a nonzero complex number.
+-/
+
+theorem polynomial_root {p : Polynomial ℂ} (hp : 0 < p.degree) :
+    ∃ z : ℂ, p.IsRoot z :=
+  Complex.exists_root hp
+
+/-!
+Workshop. The existence theorem does not tell us how many different roots occur.
+Classify the roots of z² + 1 and compare them with the roots of (z−i)².
+
+Hint. Factor the first polynomial using i² = −1. A product vanishes in a field if
+and only if a factor does.
+
+Solution. The first factors as (z−i)(z+i), so its roots are i and −i. These differ
+because their imaginary parts are one and minus one. The second has the same factor
+twice. Its only root is i. The opening squaring diagram and this example both trace
+the loss of a sign when we square a number.
+
+Scope. The fundamental theorem here gives existence of a root. The two quadratics
+are solved explicitly. No general numerical root-finding procedure is assumed.
+-/
+
+theorem quadratic_roots (z : ℂ) :
+    z ^ 2 + 1 = 0 ↔ z = Complex.I ∨ z = -Complex.I := by
+  have fac : z ^ 2 + 1 = (z - Complex.I) * (z + Complex.I) := by
+    linear_combination Complex.I_sq
+  rw [fac, mul_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg]
+
+theorem distinct_imaginary_roots : Complex.I ≠ -Complex.I := by
+  intro h
+  have hi := congrArg Complex.im h
+  norm_num at hi
+
+theorem repeated_root (z : ℂ) : (z - Complex.I) ^ 2 = 0 ↔ z = Complex.I := by
+  rw [pow_two, mul_eq_zero, or_self, sub_eq_zero]
+
+/-!
+[Check the declaration index](books/ComplexAnalysis.pdf#page=42)
 
 -/
 

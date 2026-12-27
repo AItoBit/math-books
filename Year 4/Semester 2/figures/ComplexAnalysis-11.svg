@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The gap d controls the uniform geometric expansion of the Cauchy kernel for a moving evaluation point.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<circle cx="116" cy="105" r="80" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<path d="M116.00 105.00L196.00 105.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<circle cx="116" cy="105" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="153" cy="105" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<path d="M153.00 105.00L196.00 105.00" stroke="#B6432C" stroke-width="1.8"/>
+<circle cx="196" cy="105" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="116" y="124" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">c</text>
+<text x="153" y="124" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">w</text>
+<text x="174" y="92" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">d</text>
+<text x="340" y="66" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">Recovering a coefficient</text>
+<text x="340" y="99" font-family="sans-serif" font-size="15" fill="#B6432C" font-weight="600" text-anchor="middle">d = R − |w − c|</text>
+<text x="340" y="133" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">Every denominator on the circle</text>
+<text x="340" y="152" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">has modulus at least d.</text>
+</svg>

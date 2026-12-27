@@ -120,7 +120,7 @@ Follow a reading route or open a chapter to work through its proofs. Each PDF in
 a declaration index. The scope notes give the hypotheses and limits of each formalization.
 
  * [Algebraic Topology · proof seminar](MathBooks/TopologySeminar/) — Deformations, chains and higher homotopy
- * [Complex Analysis](MathBooks/ComplexAnalysis/) — Holomorphic functions, integration and continuation
+ * [Complex Analysis](MathBooks/ComplexAnalysis/) — Cauchy integrals, analytic continuation, open maps and polynomial roots
  * [Measure and Integration](MathBooks/MeasureIntegration/) — From tagged sums to probability
  * [Smooth Manifolds](MathBooks/SmoothManifolds/) — Coordinates, flows and differential forms
  * [Stochastic Processes](MathBooks/StochasticProcesses/) — Counting, Markov chains and martingales

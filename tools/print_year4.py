@@ -100,6 +100,10 @@ class Edition:
         self.module = module
         self.title = COURSES[module][0]
         self.items = list(parse(text))
+        if module == "ComplexAnalysis":
+            # Module setup stays in the downloadable source. Keep all declarations.
+            self.items = [(k, v) for k, v in self.items
+                          if k != "code" or not v.startswith(("open ", "section ", "end "))]
         if module == smooth.MODULE:
             # Merge closing commands into the preceding listing so that they
             # never occupy a page on their own.
@@ -215,6 +219,11 @@ class Edition:
         self.put(R, self.y, str(self.ref.get("verify", "")), "SansB", 11.5, TEAL, True)
         self.c.linkRect("", "verify", (L, self.y - 6, R, self.y + 13), thickness=0)
         self.y -= 23
+        if self.module == "ComplexAnalysis":
+            self.put(L + 37, self.y, "Subject index", "SansB", 12, TEAL)
+            self.put(R, self.y, str(self.ref.get("subjects", "")), "SansB", 11.5, TEAL, True)
+            self.c.linkRect("", "subjects", (L, self.y - 6, R, self.y + 13), thickness=0)
+            self.y -= 23
         if self.module == smooth.MODULE:
             for title, key in [("Study routes and notation", "routes"), ("Subject index", "subjects")]:
                 self.put(L + 37, self.y, title, "SansB", 12, TEAL)
@@ -225,6 +234,9 @@ class Edition:
         self.y -= 29
         if self.y < 330:
             self.page("Reading routes")
+        if self.module == "ComplexAnalysis":
+            self.page("Reading routes")
+            self.anchor("guide", "How to read this book")
         self.routes = self.p
         if self.module == smooth.MODULE:
             self.anchor("routes", "Study routes and notation")
@@ -236,6 +248,19 @@ class Edition:
         v = v.replace(chr(96), "")
         label = next((k for k in KEYS if v.startswith(k + ". ")), "")
         lines = flow(v, R - L)
+        if self.module == "ComplexAnalysis":
+            from complex_analysis_figures import FIGURES, draw
+            item = FIGURES.get(self.n)
+            if item and v.startswith(item[0]):
+                cap = flow(item[2], R - L, "Sans", 10.4)
+                self.need(300 + len(cap) * 14 + len(lines) * 17)
+                draw(self, SEMESTER / "figures" / f"ComplexAnalysis-{self.n}.svg", item)
+                for line in cap:
+                    self.put(L, self.y, line, "Sans", 10.4, MUTED)
+                    self.y -= 14
+                self.y -= 12
+            if label in ("Workshop", "Exercise", "Theorem", "Hint", "Lemma"):
+                self.need(17 * len(lines) + (125 if label == "Workshop" else 85))
         self.need(17 * len(lines) + (35 if label in ("Lemma", "Theorem", "Exercise", "Hint") else 0))
         color = RUST if label in ("Exercise", "Workshop", "Problem") else TEAL
         for i, line in enumerate(lines):
@@ -266,6 +291,8 @@ class Edition:
             if avail < 1:
                 self.page(self.heading, self.n)
                 continue
+            if self.module == "ComplexAnalysis" and 0 < len(lines) - avail < 6:
+                avail = max(1, len(lines) - 6)
             batch, lines = lines[:avail], lines[avail:]
             h = len(batch) * 11.5 + 11
             self.c.setFillColor(HexColor(PAPER))
@@ -322,6 +349,46 @@ class Edition:
                 self.code(v)
             self.c.bookmarkPage(f"p{self.p}")
         self.verification()
+        if self.module == "ComplexAnalysis":
+            self.page("Subject index")
+            self.anchor("subjects", "Subject index")
+            self.title_line("Subject index")
+            for label, key in [
+                ("Airy equation, formal solution", "airy_formal_solution"),
+                ("Analytic continuation", "analytic_continuation_unique"),
+                ("Boundary data, stability and uniqueness", "boundary_stability"),
+                ("Cauchy formula", "cauchy_disc"),
+                ("Cauchy estimates, all orders", "cauchy_estimates"),
+                ("Cayley transform", "cayley_mem_unit_disc"),
+                ("Conformal differential", "analytic_conformal"),
+                ("Conjugate-linear equations", "solve_conjugate_linear"),
+                ("Cross ratio", "crossRatio_mobius"),
+                ("Divided differences", "filled_quotient"),
+                ("Exponential, fibres", "exponential_fibres"),
+                ("Fundamental theorem of algebra", "polynomial_root"),
+                ("Geometric series", "geometric_series"),
+                ("Holomorphy and analyticity", "holomorphic_iff_analytic"),
+                ("Infinite products, binary factors", "binary_product"),
+                ("Lattices and periods", "period_int_combination"),
+                ("Liouville’s theorem", "liouville"),
+                ("Logarithm, principal branch", "principal_strip"),
+                ("Maximum modulus", "interior_maximum"),
+                ("Minimum modulus", "local_minimum"),
+                ("Open mapping theorem", "open_image_alternative"),
+                ("Polynomial growth", "polynomial_growth"),
+                ("Removable singularities", "repair_bounded_puncture"),
+                ("Residue, double pole", "double_pole"),
+                ("Schwarz’s lemma", "schwarz_disc"),
+                ("Stereographic projection", "stereographic_line"),
+                ("Submean inequality", "SubmeanOn"),
+                ("Uniform convergence, local", "analytic_locally_uniform_limit"),
+                ("Zeta function", "zeta_has_sum"),
+            ]:
+                pg = next(p for _, _, name, p in self.index if name == key)
+                self.put(L, self.y, label, "Body", 11.5)
+                self.put(R, self.y, str(pg), "SansB", 11.5, TEAL, True)
+                self.c.linkRect("", f"p{pg}", (L, self.y - 5, R, self.y + 11), thickness=0)
+                self.y -= 20
         ref = dict(enumerate(self.chapters, 1)) | {"verify": self.verify}
         if self.module == smooth.MODULE:
             self.page("Reference")
@@ -337,6 +404,8 @@ class Edition:
                     self.put(x, self.y, str(self.chapters[n-1]), "SansB", 11.5, TEAL, True)
                     self.c.linkRect("", f"ch{n}", (x-28, self.y-4, x+1, self.y+12), thickness=0)
                 self.y -= 18
+        if self.module == "ComplexAnalysis":
+            ref["subjects"] = self.p
         self.c.save()
         return ref
 
@@ -377,7 +446,7 @@ def publish(module):
     path.write_text(text, encoding="utf-8", newline="\n")
     record = {"pages": vol.p, "chapters": vol.chapters, "verification": vol.verify,
               "source": digest(path), "pdf": digest(pdf)}
-    if module == smooth.MODULE:
+    if module in {"ComplexAnalysis", smooth.MODULE}:
         record["declarations"] = {name: pg for _, _, name, pg in vol.index}
     return record
 

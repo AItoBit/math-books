@@ -137,9 +137,9 @@ _COVERS = {
     ),
     "Fourier": (
         "Fourier Analysis",
-        "A plucked string produces many frequencies at once. Follow the amplitudes "
-        "and phases of its overtones into mean square reconstruction, then compare "
-        "Fourier analysis on a circle, a line and a finite group.",
+        "Which overtones disappear when a string is plucked a third of the way along? "
+        "Compare sharp cutoffs with Cesàro means, identify tones that give identical "
+        "samples and prove when a noisy filtered signal can be recovered reliably.",
     ),
     "Numerical": (
         "Numerical Analysis",

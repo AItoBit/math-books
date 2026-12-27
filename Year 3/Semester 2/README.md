@@ -5,7 +5,7 @@
 | Volume | Chapters | Results | PDF | Lean | Practice |
 | --- | ---: | ---: | --- | --- | --- |
 | [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 13 | 106 | [52 pages](Curves.pdf) | [Source](../../MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
-| [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 15 | 101 | [52 pages](Fourier.pdf) | [Source](../../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
+| [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 20 | 129 | [75 pages](Fourier.pdf) | [Source](../../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
 | [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 11 | 117 | [53 pages](Numerical.pdf) | [Source](../../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
 | [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 14 | 86 | [41 pages](Operations.pdf) | [Source](../../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
 | [Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/) | 12 | 60 | [40 pages](Inference.pdf) | [Source](../../MathBooks/Inference.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0) |
@@ -28,21 +28,30 @@
 
 ## Fourier Analysis
 
-1. [Waves and reflection](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=1) · [PDF p. 4](Fourier.pdf#page=4) · [7 results](https://aitobit.github.io/math-books/verification/#Fourier-1)
-2. [Periodic signals and kernels](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=2) · [PDF p. 8](Fourier.pdf#page=8) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-2)
-3. [Reconstruction in mean square](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=3) · [PDF p. 11](Fourier.pdf#page=11) · [6 results](https://aitobit.github.io/math-books/verification/#Fourier-3)
-4. [Irrational rotations](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=4) · [PDF p. 14](Fourier.pdf#page=14) · [4 results](https://aitobit.github.io/math-books/verification/#Fourier-4)
-5. [From a line to a circle](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=5) · [PDF p. 16](Fourier.pdf#page=16) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-5)
-6. [Directions and rotations](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=6) · [PDF p. 18](Fourier.pdf#page=18) · [4 results](https://aitobit.github.io/math-books/verification/#Fourier-6)
-7. [A finite record](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=7) · [PDF p. 20](Fourier.pdf#page=20) · [4 results](https://aitobit.github.io/math-books/verification/#Fourier-7)
-8. [Characters and arithmetic progressions](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=8) · [PDF p. 22](Fourier.pdf#page=22) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-8)
-9. [Complex amplitudes and phase](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=9) · [PDF p. 24](Fourier.pdf#page=24) · [12 results](https://aitobit.github.io/math-books/verification/#Fourier-9)
-10. [The price of changing a coefficient](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=10) · [PDF p. 27](Fourier.pdf#page=27) · [8 results](https://aitobit.github.io/math-books/verification/#Fourier-10)
-11. [Rapid decay and the inverse transform](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=11) · [PDF p. 31](Fourier.pdf#page=31) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-11)
-12. [Frequencies on a finite abelian group](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=12) · [PDF p. 33](Fourier.pdf#page=33) · [16 results](https://aitobit.github.io/math-books/verification/#Fourier-12)
-13. [The overtones of a plucked string](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=13) · [PDF p. 39](Fourier.pdf#page=39) · [10 results](https://aitobit.github.io/math-books/verification/#Fourier-13)
-14. [Euclidean waves and rotation of the data](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=14) · [PDF p. 45](Fourier.pdf#page=45) · [6 results](https://aitobit.github.io/math-books/verification/#Fourier-14)
-15. [Gaussian scale and a series identity](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=15) · [PDF p. 48](Fourier.pdf#page=48) · [4 results](https://aitobit.github.io/math-books/verification/#Fourier-15)
+[Read the book](https://aitobit.github.io/math-books/read/fourier/) · [Study offline](../Year3_Study_Project.zip) · [Verification](Fourier.pdf#page=75)
+
+The revised volume contains 15 examples, 24 exercises and 20 workshops. Each of the 129 results has a separate English argument and a Lean declaration. Read Chapters 3, 10, 16 and 17 for approximation, or 7, 12 and 18–20 for the limits of sampling and recovery.
+
+1. [Waves and reflection](https://aitobit.github.io/math-books/read/fourier/1/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=1) · [PDF p. 4](Fourier.pdf#page=4) · [7 results](https://aitobit.github.io/math-books/verification/#Fourier-1)
+2. [Periodic signals and kernels](https://aitobit.github.io/math-books/read/fourier/2/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=2) · [PDF p. 8](Fourier.pdf#page=8) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-2)
+3. [Reconstruction in mean square](https://aitobit.github.io/math-books/read/fourier/3/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=3) · [PDF p. 11](Fourier.pdf#page=11) · [6 results](https://aitobit.github.io/math-books/verification/#Fourier-3)
+4. [Irrational rotations](https://aitobit.github.io/math-books/read/fourier/4/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=4) · [PDF p. 14](Fourier.pdf#page=14) · [4 results](https://aitobit.github.io/math-books/verification/#Fourier-4)
+5. [From a line to a circle](https://aitobit.github.io/math-books/read/fourier/5/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=5) · [PDF p. 17](Fourier.pdf#page=17) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-5)
+6. [Directions and rotations](https://aitobit.github.io/math-books/read/fourier/6/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=6) · [PDF p. 20](Fourier.pdf#page=20) · [4 results](https://aitobit.github.io/math-books/verification/#Fourier-6)
+7. [A finite record](https://aitobit.github.io/math-books/read/fourier/7/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=7) · [PDF p. 22](Fourier.pdf#page=22) · [4 results](https://aitobit.github.io/math-books/verification/#Fourier-7)
+8. [Characters and arithmetic progressions](https://aitobit.github.io/math-books/read/fourier/8/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=8) · [PDF p. 24](Fourier.pdf#page=24) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-8)
+9. [Complex amplitudes and phase](https://aitobit.github.io/math-books/read/fourier/9/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=9) · [PDF p. 26](Fourier.pdf#page=26) · [12 results](https://aitobit.github.io/math-books/verification/#Fourier-9)
+10. [The price of changing a coefficient](https://aitobit.github.io/math-books/read/fourier/10/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=10) · [PDF p. 31](Fourier.pdf#page=31) · [8 results](https://aitobit.github.io/math-books/verification/#Fourier-10)
+11. [Rapid decay and the inverse transform](https://aitobit.github.io/math-books/read/fourier/11/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=11) · [PDF p. 36](Fourier.pdf#page=36) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-11)
+12. [Frequencies on a finite abelian group](https://aitobit.github.io/math-books/read/fourier/12/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=12) · [PDF p. 38](Fourier.pdf#page=38) · [16 results](https://aitobit.github.io/math-books/verification/#Fourier-12)
+13. [The overtones of a plucked string](https://aitobit.github.io/math-books/read/fourier/13/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=13) · [PDF p. 45](Fourier.pdf#page=45) · [10 results](https://aitobit.github.io/math-books/verification/#Fourier-13)
+14. [Euclidean waves and rotation of the data](https://aitobit.github.io/math-books/read/fourier/14/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=14) · [PDF p. 52](Fourier.pdf#page=52) · [6 results](https://aitobit.github.io/math-books/verification/#Fourier-14)
+15. [Gaussian scale and a series identity](https://aitobit.github.io/math-books/read/fourier/15/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=15) · [PDF p. 55](Fourier.pdf#page=55) · [4 results](https://aitobit.github.io/math-books/verification/#Fourier-15)
+16. [What changes when the band grows?](https://aitobit.github.io/math-books/read/fourier/16/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=16) · [PDF p. 57](Fourier.pdf#page=57) · [7 results](https://aitobit.github.io/math-books/verification/#Fourier-16)
+17. [Averaging the reconstructions](https://aitobit.github.io/math-books/read/fourier/17/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=17) · [PDF p. 61](Fourier.pdf#page=61) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-17)
+18. [Can a filter be undone?](https://aitobit.github.io/math-books/read/fourier/18/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=18) · [PDF p. 64](Fourier.pdf#page=64) · [6 results](https://aitobit.github.io/math-books/verification/#Fourier-18)
+19. [What the samples cannot tell us](https://aitobit.github.io/math-books/read/fourier/19/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=19) · [PDF p. 67](Fourier.pdf#page=67) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-19)
+20. [Recovering a noisy signal](https://aitobit.github.io/math-books/read/fourier/20/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=20) · [PDF p. 70](Fourier.pdf#page=70) · [5 results](https://aitobit.github.io/math-books/verification/#Fourier-20)
 
 ## Numerical Analysis
 

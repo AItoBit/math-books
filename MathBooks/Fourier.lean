@@ -2403,10 +2403,11 @@ value. The resulting finite sum is Sₘ f.
 
 theorem nested_projection (f : CircleL2 T) {M N : ℕ} (h : M ≤ N) :
     partialSum (partialSum f N) M = partialSum f M := by
-  rw [partialSum, partialSum f M]
+  unfold partialSum
   apply Finset.sum_congr rfl
   intro k hk
-  rw [retained_coefficient f (band_inclusion h hk)]
+  exact congrArg (fun z : ℂ => z • (fourierLp (T := T) 2 k))
+    (retained_coefficient f (band_inclusion h hk))
 
 /-!
 Example. A second pass with the same cutoff leaves the output unchanged.
@@ -2694,7 +2695,7 @@ theorem filter_injective_iff (h : G → ℂ) :
       rw [character_response, hz, zero_mul]
       simp [convolution]
     have atZero := congrFun (hinj same) 0
-    simpa using atZero
+    simp at atZero
   · intro hh f g he
     change convolution f h = convolution g h at he
     apply coefficients_determine

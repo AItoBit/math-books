@@ -16,6 +16,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics, ttfonts
 from reportlab.pdfbase.ttfonts import TTFont
 from third_year import ROOT, inventory
+from fourier_figures import PANELS, PAGE_SCOPE
 from third_year_figures import EXTRA, FIGURES, drawing, SEA, RUST, INK, GRID
 
 W, H = 612, 864
@@ -93,6 +94,7 @@ class Book:
         self.pages = []
         self.starts, self.scope, self.results = {},{},{}
         self.ch = 0
+        self.fig_count = 0
         self.sec = "Reading routes"
 
     def new(self):
@@ -122,7 +124,12 @@ class Book:
         tone = RUST if tag in {"Hint","Workshop","Exercise"} else SEA
         lines = list(wrap(text,BODY,11.6,WIDTH-14))
         height = 15.6*len(lines)+(16 if tag else 0)+10
-        self.need(min(height,565))
+        # Keep a question with its first hint, and a hint with its first solution lines.
+        reserve = 0
+        if self.module == "Fourier":
+            reserve = {"Exercise": 105, "Workshop": 105, "Hint": 62,
+                       "Lemma": 62, "Theorem": 62, "Example": 62, "Corollary": 62}.get(tag, 0)
+        self.need(min(height + reserve, 565))
         if tag == "Scope":
             self.scope[self.ch] = len(self.pages)
         if tag:
@@ -132,7 +139,7 @@ class Book:
             self.need(16)
             self.text(LEFT,self.y,line,BODY,11.6)
             self.y += 15.6
-        self.y += 10
+        self.y += 8 if self.module == "Fourier" else 10
 
     def code(self,text):
         if not self.ch or not text.strip():
@@ -147,21 +154,27 @@ class Book:
                                        break_on_hyphens=False) or [""])
         for j in range(0,len(lines),54):
             block = lines[j:j+54]
-            self.need(12*len(block)+22)
-            self.emit("box",LEFT-6,self.y-11,WIDTH+12,len(block)*12+10,LIGHT)
+            step = 11.4 if self.module == "Fourier" else 12
+            self.need(step*len(block)+22)
+            self.emit("box",LEFT-6,self.y-11,WIDTH+12,len(block)*step+10,LIGHT)
             self.y += 2
             for line in block:
                 name = re.match(r"^(?:theorem|lemma) ([^\s(:{]+)",line)
                 if name:
                     self.results[name[1]] = len(self.pages)
                 self.text(LEFT+2,self.y,line,MONO,8.05,SEA if name else INK)
-                self.y += 12
+                self.y += step
             self.y += 17
 
     def figure(self, extra=False):
-        _,title,caption = (EXTRA if extra else FIGURES)[self.module]
+        self.fig_count += 1
+        if self.module == "Fourier" and self.ch in PANELS:
+            title, caption = PANELS[self.ch]
+            extra = f"FourierCh{self.ch}"
+        else:
+            _,title,caption = (EXTRA if extra else FIGURES)[self.module]
         self.need(225)
-        self.text(LEFT,self.y,f"FIGURE  {2 if extra else 1}     /     "+title.upper(),BOLD,10,SEA)
+        self.text(LEFT,self.y,f"FIGURE  {self.fig_count}     /     "+title.upper(),BOLD,10,SEA)
         self.emit("figure",self.y+8,extra)
         self.y += 169
         for line in wrap(caption,SANS,10.6,WIDTH-10):
@@ -195,6 +208,8 @@ class Book:
                         self.text(LEFT,self.y,ln,TITLE,23)
                         self.y += 28
                     self.y += 8
+                    if self.module == "Fourier" and self.ch in PANELS:
+                        self.figure()
                     if FIGURES[self.module][0] == self.ch:
                         self.figure()
                     if self.module in EXTRA and EXTRA[self.module][0] == self.ch:
@@ -250,7 +265,7 @@ class Book:
             self.text(LEFT,y,label,BOLD,12,RUST)
             self.text(LEFT+38,y,title,BODY,min(13,425/width(title,BODY,1)))
             self.text(RIGHT-20,y,str(page),BOLD,12,SEA)
-            self.emit("link",LEFT,y-18,WIDTH,30,page)
+            self.emit("link",LEFT,y-18,WIDTH,min(30, 585 // (len(rows)-1)),page)
         self.pages+=rest
         self.pages[0]=(0,self.title,self.pages[0][2])
 
@@ -272,7 +287,8 @@ class Book:
         def link(x,y,w,h,pg):
             pdf.linkRect("",f"p{pg}",(x,H-y-h,x+w,H-y),thickness=0)
         def figure(y,extra=False):
-            for kind,*args in drawing(self.module+("Panel" if extra else "")):
+            key = extra if isinstance(extra, str) else self.module+("Panel" if extra else "")
+            for kind,*args in drawing(key):
                 if kind=="text":
                     a,b,color,t=args
                     txt(81+a,y+b,t,BOLD,11,color)
@@ -305,7 +321,11 @@ class Book:
                 for l in wrap(self.title,TITLE,35):
                     txt(LEFT,y,l,TITLE,35)
                     y+=45
-                txt(LEFT,y+17,"Proofs, examples and workshops in Lean 4",BODY,17,SEA)
+                subtitle = ("From a vibrating string to spectral recovery" if self.module == "Fourier"
+                            else "Proofs, examples and workshops in Lean 4")
+                txt(LEFT,y+17,subtitle,BODY,17,SEA)
+                if self.module == "Fourier":
+                    txt(LEFT,y+58,"SECOND EDITION      /      ENGLISH PROOFS AND LEAN 4",BOLD,11,RUST)
                 box(LEFT,390,WIDTH,213,"#ffffff")
                 figure(419)
                 txt(LEFT,636,"FIGURE  1    /    "+FIGURES[self.module][1].upper(),BOLD,10,RUST)
@@ -327,8 +347,14 @@ class Book:
                     txt(x,829,s,BOLD,10,SEA)
                     link(x,813,36 if s == "Index" else 56,21,p)
                 if ch:
-                    txt(246,829,f"Chapter scope   /   p. {self.scope[ch]}",SANS,10,DIM)
-                    link(245,813,120,21,self.scope[ch])
+                    if self.module == "Fourier":
+                        note = f"Scope p. {self.scope[ch]}   /   {PAGE_SCOPE[ch]}"
+                        assert width(note, SANS, 9.5) < 269
+                        txt(234,829,note,SANS,9.5,DIM)
+                        link(232,813,270,21,self.scope[ch])
+                    else:
+                        txt(246,829,f"Chapter scope   /   p. {self.scope[ch]}",SANS,10,DIM)
+                        link(245,813,120,21,self.scope[ch])
                 txt(512,829,f"{pg} / {len(self.pages)}",BOLD,10)
             pdf.showPage()
         pdf.save()

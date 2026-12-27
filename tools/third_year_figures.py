@@ -1,6 +1,7 @@
 """The same vector figures are used by the printed and web editions."""
 from math import cos, sin, pi, exp
 from html import escape
+from fourier_figures import PANELS, panel
 
 INK, SEA, RUST, GRID = "#153744", "#08736e", "#ae4229", "#c5d8d7"
 FIGURES = {
@@ -42,7 +43,9 @@ def drawing(module):
     def arc(x, y, radius):
         line([(x + radius*cos(j*pi/64), y + radius*sin(j*pi/64)) for j in range(129)], SEA)
 
-    if module == "ProbabilityPanel":
+    if module.startswith("FourierCh"):
+        panel(int(module[9:]), line, dot, label, (INK, SEA, RUST, GRID))
+    elif module == "ProbabilityPanel":
         label(18, 19, "Stage")
         label(379, 19, "Point")
         for i in range(7):
@@ -258,7 +261,10 @@ def drawing(module):
 
 
 def svg(module):
-    _, title, desc = (EXTRA if module.endswith("Panel") else FIGURES)[module.removesuffix("Panel")]
+    if module.startswith("FourierCh"):
+        title, desc = PANELS[int(module[9:])]
+    else:
+        _, title, desc = (EXTRA if module.endswith("Panel") else FIGURES)[module.removesuffix("Panel")]
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 146" role="img">',
            f'<title>{escape(title)}</title><desc>{escape(desc)}</desc>',
            '<rect width="450" height="146" fill="#ffffff"/>']

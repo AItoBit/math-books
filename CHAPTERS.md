@@ -612,10 +612,10 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 | 14. Euclidean waves and rotation of the data | [Read chapter](https://aitobit.github.io/math-books/read/fourier/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=14) | [Lean source](MathBooks/Fourier.lean#L2111) |
 | 15. Gaussian scale and a series identity | [Read chapter](https://aitobit.github.io/math-books/read/fourier/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=15) | [Lean source](MathBooks/Fourier.lean#L2253) |
 | 16. What changes when the band grows? | [Read chapter](https://aitobit.github.io/math-books/read/fourier/16/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=16) | [Lean source](MathBooks/Fourier.lean#L2336) |
-| 17. Averaging the reconstructions | [Read chapter](https://aitobit.github.io/math-books/read/fourier/17/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=17) | [Lean source](MathBooks/Fourier.lean#L2477) |
-| 18. Can a filter be undone? | [Read chapter](https://aitobit.github.io/math-books/read/fourier/18/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=18) | [Lean source](MathBooks/Fourier.lean#L2579) |
-| 19. What the samples cannot tell us | [Read chapter](https://aitobit.github.io/math-books/read/fourier/19/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=19) | [Lean source](MathBooks/Fourier.lean#L2709) |
-| 20. Recovering a noisy signal | [Read chapter](https://aitobit.github.io/math-books/read/fourier/20/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=20) | [Lean source](MathBooks/Fourier.lean#L2818) |
+| 17. Averaging the reconstructions | [Read chapter](https://aitobit.github.io/math-books/read/fourier/17/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=17) | [Lean source](MathBooks/Fourier.lean#L2478) |
+| 18. Can a filter be undone? | [Read chapter](https://aitobit.github.io/math-books/read/fourier/18/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=18) | [Lean source](MathBooks/Fourier.lean#L2580) |
+| 19. What the samples cannot tell us | [Read chapter](https://aitobit.github.io/math-books/read/fourier/19/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=19) | [Lean source](MathBooks/Fourier.lean#L2710) |
+| 20. Recovering a noisy signal | [Read chapter](https://aitobit.github.io/math-books/read/fourier/20/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Fourier/?chapter=20) | [Lean source](MathBooks/Fourier.lean#L2819) |
 
 ## Numerical Analysis
 

@@ -5,6 +5,7 @@ The required fonts are Source Serif 4, Source Sans 3 and JuliaMono.
 """
 from functools import lru_cache
 from pathlib import Path
+from curves_figures import LIMITS
 import json
 import hashlib
 import re
@@ -86,6 +87,17 @@ def wrap(text, font, size, maximum=WIDTH):
         yield line
 
 
+EQUATIONS_SCOPE = {
+    1: "global real solutions", 2: "logistic profile and local signs",
+    3: "fixed coefficients p and q", 4: "finite order", 5: "formal coefficients",
+    6: "absolute integrability", 7: "finite real system", 8: "scalar stability",
+    9: "pointwise energy laws", 10: "single modes", 11: "closed interval",
+    12: "affine fields", 13: "constant rates", 14: "stated test domains",
+    15: "trial families", 16: "specified force laws", 17: "continuous coefficients",
+    18: "unit oscillator", 19: "local and global existence",
+}
+
+
 class Book:
     def __init__(self, module, info):
         self.module, self.info = module,info
@@ -128,6 +140,13 @@ class Book:
         tone = RUST if tag in {"Hint","Workshop","Exercise"} else SEA
         lines = list(wrap(text,BODY,11.6,WIDTH-14))
         height = 15.6*len(lines)+(16 if tag else 0)+10
+        # Keep each final application with its proof and scope note.
+        if self.module == "Curves":
+            if self.ch == 6 and (tag == "Theorem" and "Euclidean speed" in text
+                                 or tag == "Exercise" and "escape to infinity" in text):
+                self.need(704)
+            if self.ch == 10 and tag == "Exercise":
+                self.need(525)
         if self.edition and tag in {"Hint","Theorem","Exercise","Lemma","Workshop","Example"}:
             self.need(min(height+56,565))
         else:
@@ -249,6 +268,34 @@ class Book:
                 self.pages[start-1][2].extend([
                     ("text", RIGHT-97, top, f"{label}   /   p. {end}", SANS, 9.4, DIM),
                     ("link", RIGHT-101, top-11, 99, 14, end)])
+        if self.module == "Equations":
+            self.sec = "Subject index"
+            self.subject = len(self.pages)+1
+            self.new()
+            self.text(LEFT,94,"Subject index",TITLE,25)
+            self.text(LEFT,123,"Choose a topic to return to its chapter. The next pages index the Lean proofs.",SANS,11,DIM)
+            topics = [
+                ("Affine equation", 1), ("Attraction and repulsion", 12),
+                ("Backward Euler, singular step", 8), ("Boundary resonance", 18),
+                ("Characteristic polynomial", 3), ("Cooling", 13),
+                ("Damping", 9), ("Derivative list", 4), ("Direction field", 12),
+                ("Dirichlet data", 10), ("Eigenvector", 7), ("Energy conservation", 16),
+                ("Euler equation for powers", 15), ("Extinction time", 13),
+                ("Finite lifetime", 19), ("Flux", 11), ("Formal series", 5),
+                ("Gaussian integral", 14), ("Half-life", 13), ("Heat equation", 10),
+                ("Heun method", 8), ("Initial data", 1), ("Integrating factor", 2),
+                ("Lagrange identity", 11), ("Laplace transform", 6),
+                ("Linear response", 17), ("Lipschitz bound", 19), ("Logistic growth", 2),
+                ("Lyapunov function", 9), ("Orthogonality", 11), ("Oscillator", 18),
+                ("Pendulum", 16), ("Picard iteration", 19), ("Residual", 14),
+                ("Robin conditions", 11), ("Stability interval", 8),
+                ("Superposition", 3), ("Uniqueness for variable rates", 17),
+                ("Wave equation", 16), ("Zero frequency", 10)]
+            for j,(topic,chapter) in enumerate(topics):
+                x,y = LEFT + 259*(j//20), 163 + 30*(j%20)
+                self.text(x,y,topic,BODY,11.8)
+                self.text(x+214,y,str(self.starts[chapter]),BOLD,11,SEA)
+                self.emit("link",x,y-16,236,23,self.starts[chapter])
         self.sec = "Declaration index"
         self.idx = len(self.pages)+1
         sheets = (len(self.results)+67)//68
@@ -305,6 +352,8 @@ class Book:
         self.y+=13
         self.para("The report is written to .lake/build/third-year.json. It records individual results and their dependencies. The check allows only propext, Classical.choice and Quot.sound. Mathematical equivalence between prose and Lean still requires reading both statements.")
         self.para("Scope. The index counts named results in this edition. Definitions, illustrations and explanatory prose are outside the count. The chapter notes identify restrictions such as a special domain, regularity condition or finite model.")
+        if self.module == "Curves":
+            self.para("Reading note. A time derivative and a coordinate derivative can look alike. In Chapter 16, compare the given radial slope d with the derivative of the time signal g. The factor p in the chain rule is exactly what makes the conservation proof work. In Chapter 17 the final integral is a weighted parameter integral for each displayed metric.")
         self.text(LEFT,self.y,"SOURCE MODULE",BOLD,10,RUST)
         self.text(LEFT,self.y+20,"MathBooks/"+self.module+".lean",MONO,10.4)
         self.text(LEFT,self.y+41,"Lean 4.36.0    /    Mathlib v4.36.0    /    Verso v4.36.0",SANS,11)
@@ -317,6 +366,14 @@ class Book:
                 x = LEFT+140*i
                 self.text(x,self.y+32,name,SANS,12,SEA)
                 self.emit("web",x,self.y+18,100,21,"https://aitobit.github.io/math-books/"+url)
+        if self.module == "Equations":
+            self.y += 95
+            self.para("Each chapter links to its scope note in the footer. For an example of a dependency chain, begin with the integrating factor in Chapter 2. Chapter 17 turns it into a uniqueness theorem. Chapter 19 uses that theorem to rule out a global solution of a nonlinear equation.")
+            self.text(LEFT,self.y,"ONLINE EDITION AND PROOF REPORT",BOLD,10,RUST)
+            self.text(LEFT,self.y+21,"aitobit.github.io/math-books/read/equations/",SANS,11,SEA)
+            self.text(LEFT,self.y+40,"aitobit.github.io/math-books/verification/#Equations",SANS,11,SEA)
+            for offset, path in [(21, "read/equations/"), (40, "verification/#Equations")]:
+                self.emit("web", LEFT, self.y+offset-12, 280, 15, "https://aitobit.github.io/math-books/"+path)
         self.sec = "Contents"
         self.pages[1]=(0,self.sec,self.pages[1][2])
         rest = self.pages[2:]
@@ -324,6 +381,8 @@ class Book:
         self.text(LEFT,99,"Contents",TITLE,27)
         self.text(LEFT,138,"Select a chapter or use the PDF bookmarks to navigate.",SANS,11,DIM)
         rows=[("","Reading routes",3)]+[(f"{n:02}",self.chapters[n-1]["heading"],p) for n,p in self.starts.items()]
+        if self.module == "Equations":
+            rows.append(("","Subject index",self.subject))
         rows.extend([("","Declaration index",self.idx),("","Verification",self.ver)])
         if self.module == "Inference":
             rows.insert(-1, ("","Subject index",self.subject))
@@ -443,11 +502,17 @@ class Book:
                     txt(x,829,s,BOLD,10,SEA)
                     link(x,813,36 if s == "Index" else 56,21,p)
                 if ch:
-                    if self.module == "Fourier":
+                    if self.module == "Curves":
+                        txt(230,829,f"{LIMITS[ch-1]}   /   p. {self.scope[ch]}",SANS,9.7,DIM)
+                        link(229,813,268,21,self.scope[ch])
+                    elif self.module == "Fourier":
                         note = f"Scope p. {self.scope[ch]}   /   {PAGE_SCOPE[ch]}"
                         assert width(note, SANS, 9.5) < 269
                         txt(234,829,note,SANS,9.5,DIM)
                         link(232,813,270,21,self.scope[ch])
+                    elif self.module == "Equations":
+                        txt(237,829,f"{EQUATIONS_SCOPE[ch]}   /   p. {self.scope[ch]}",SANS,10,DIM)
+                        link(236,813,246,21,self.scope[ch])
                     else:
                         txt(246,829,f"Chapter scope   /   p. {self.scope[ch]}",SANS,10,DIM)
                         link(245,813,120,21,self.scope[ch])
@@ -473,6 +538,10 @@ class Book:
             route["declarations"] = self.results
             route["scope"] = list(self.scope.values())
             route["practice"] = [[q,a] for q,_,a,_ in self.practice]
+        if self.module == "Curves":
+            route["declarations"] = self.results
+            route["scope"] = list(self.scope.values())
+            route["notes"] = {str(i): LIMITS[ch-1] for i,(ch,_,_) in enumerate(self.pages,1) if ch}
         maps = ROOT / "tools/print-map"
         maps.mkdir(exist_ok=True)
         (maps/(self.module+".json")).write_text(json.dumps(route,indent=2)+"\n",encoding="utf-8")

@@ -87,6 +87,9 @@ def package(target, report=None):
     reader = []
     readme = files["README.md"].decode()
     readme = re.sub(r"\d+ named results", f"{len(names)} named results", readme)
+    count = sum(len(b["chapters"]) for b in books.values())
+    readme = re.sub(r"\d+ chapters include", f"{count} chapters include", readme)
+    landing = files["MathBooks.lean"].decode()
     for m, b in books.items():
         f = "MathBooks/" + m + ".lean"
         source = (ROOT / f).read_text(encoding="utf-8")
@@ -102,8 +105,10 @@ def package(target, report=None):
         index += ["## " + b["title"], "", "Source SHA-256 · `" +
                   sha256(files[f]).hexdigest() + "`", ""]
         size = sum(len(c["names"]) for c in chapters)
-        readme = re.sub(r"(\]\(" + re.escape(f) + r"\) \| \d+ \| )\d+ \|",
-                        lambda h: h[1] + str(size) + " |", readme)
+        readme = re.sub(r"(\]\(" + re.escape(f) + r"\) \| )\d+ \| \d+ \|",
+                        lambda h: h[1] + f"{len(chapters)} | {size} |", readme)
+        landing = re.sub(r"(MathBooks/" + re.escape(m) + r"/\) — )\d+ chapters",
+                         lambda h: h[1] + f"{len(chapters)} chapters", landing)
         lines = {x[1]: i for i,line in enumerate(source.splitlines(),1) if (x:=DECL.match(line))}
         for j,c in enumerate(chapters,1):
             title = str(j) + ". " + c["heading"]
@@ -123,6 +128,7 @@ def package(target, report=None):
         reader.append(dict(m=m,title=b["title"],sem=b["semester"],names=titles,html=pages))
     files["Year3_Study.html"] = (before + "const data=" + json.dumps(reader,ensure_ascii=False)
                                  .replace("</", "<\\/") + ";\nconst $=" + after).encode()
+    files["MathBooks.lean"] = landing.encode()
     files["README.md"] = readme.encode()
     files["Verification.md"] = "\n".join(index).encode()
     for f in ("lake-manifest.json", "lakefile.toml", "lean-toolchain", "tools/third_year.py"):

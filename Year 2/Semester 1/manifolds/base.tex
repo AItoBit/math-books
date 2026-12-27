@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=540bp,paperheight=756bp,left=43bp,right=43bp,top=53bp,bottom=50bp,headheight=16bp,headsep=13bp,footskip=28bp]{geometry}
+\usepackage{amsmath,amssymb,graphicx,tikz,fontspec,xcolor,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont[Path=fonts/ibm-plex-sans/,Extension=.ttf,UprightFont=*_400Regular,ItalicFont=*_400Regular_Italic,BoldFont=*_700Bold,BoldItalicFont=*_700Bold_Italic]{IBMPlexSans}
+\setmonofont[Path=fonts/,Extension=.ttf,BoldFont=*-Bold]{DejaVuSansMono}
+\newfontfamily\titleface[Path=fonts/lora/,Extension=.ttf,UprightFont=*_400Regular,ItalicFont=*_400Regular_Italic,BoldFont=*_700Bold,BoldItalicFont=*_700Bold_Italic]{Lora}
+\newfontfamily\symface[Path=fonts/]{NotoSansMath-Regular.ttf}
+\definecolor{ink}{HTML}{10263B}
+\definecolor{sea}{HTML}{006A69}
+\definecolor{red}{HTML}{A43928}
+\definecolor{gray}{HTML}{41596B}
+\definecolor{mist}{HTML}{F0F5F4}
+\definecolor{hair}{HTML}{C8D9D7}
+\definecolor{sand}{HTML}{FFF1E7}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={Mathematics},pdftitle={Analysis on Manifolds with Lean 4},bookmarksnumbered=false,bookmarksopen=false}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newcommand{\sft}[2]{\sffamily\fontsize{#1}{#2}\selectfont}
+\newcommand{\bigtitle}[1]{{\raggedright\titleface\bfseries\fontsize{23}{28}\selectfont#1\par}\vspace{9pt}}
+\newcommand{\sub}[1]{\par\vspace{11pt}{\sft{13.1}{15}\bfseries\color{sea}#1\par}\vspace{4pt}}
+\newcommand{\smalltop}[1]{{\sft{9.5}{12}\bfseries\addfontfeatures{LetterSpace=7}\color{red}#1\par}\vspace{7pt}}
+\newcommand{\tline}{\par\vspace{6pt}{\color{hair}\hrule height .6pt}\vspace{7pt}}
+\newcommand{\jumpto}[2]{\hyperlink{#1}{#2}}
+\newcommand{\folio}[1]{\hyperlink{#1}{\pageref*{#1}}}
+\newcommand{\folioitem}[2]{\par\noindent\jumpto{#1}{#2}\nobreak\hfill\folio{#1}\par}
+\newcommand{\colmark}[2]{\gdef\chapname{#1}\gdef\shortname{#2}}
+\colmark{Analysis on Manifolds}{A first course}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{{\sft{9.4}{11}\bfseries\color{ink}\chapname}}
+\fancyhead[R]{{\sft{9.3}{11}\color{gray}\shortname}}
+\fancyfoot[L]{{\sft{9.5}{11}\jumpto{Models}{Models}\quad\textcolor{hair}{/}\quad\jumpto{Units}{Units}\quad\textcolor{hair}{/}\quad\jumpto{Paths}{Study routes}\quad\textcolor{hair}{/}\quad\jumpto{Index}{Index}\quad\textcolor{hair}{/}\quad\jumpto{Verify}{Verification}}}
+\fancyfoot[R]{{\sft{10.5}{12}\bfseries\color{ink}\thepage}}
+\renewcommand{\headrule}{\color{hair}\hrule height .65pt}
+\renewcommand{\footrulewidth}{0pt}
+\newwrite\heights
+\immediate\openout\heights=\jobname.sizes
+\newbox\pagecontent
+\newcommand{\slot}[4]{\clearpage\colmark{#2}{#3}\phantomsection\hypertarget{#1}{}\label{#1}%
+\setbox\pagecontent=\vbox{\hsize=\linewidth\color{ink}\fontsize{11.85}{14.6}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}#4\par\vspace{2pt}}%
+\dimen0=\dimexpr\ht\pagecontent+\dp\pagecontent\relax
+\immediate\write\heights{#1 \the\dimen0}%
+\ifdim\dimen0>646pt
+\noindent\hbox to\linewidth{\hfil\resizebox*{!}{645pt}{\box\pagecontent}\hfil}\par
+\else\noindent\hbox{\vbox to 646pt{\unvbox\pagecontent\vfil}}\par\fi}
+\newcommand{\topic}[3]{\par\vspace{8pt}{\sft{9}{11}\bfseries\color{#1}\addfontfeatures{LetterSpace=5}#2}\hspace{9pt}{\sft{13.3}{16}\bfseries#3\par}\vspace{4pt}}
+\newcommand{\prose}[1]{#1\par}
+\newcommand{\prooftext}[2]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}#1.\enspace}#2\unskip\nobreak\hfill\mbox{\textcolor{sea}{$\square$}}\par}
+\newcommand{\scopenote}[1]{\par\vspace{4pt}{\sft{9.5}{11}\color{gray}\textbf{Scope}\quad #1\par}}
+\newcommand{\clue}[1]{\par\vspace{5pt}{\sft{10.6}{13}\color{red}\textbf{Hint}\quad #1\par}\vspace{2pt}}
+\newcommand{\listing}[3]{\par\vspace{6pt}\begingroup\setlength{\fboxsep}{6pt}\noindent\colorbox{mist}{\vbox{\hsize=\dimexpr\linewidth-12pt\relax\ttfamily\fontsize{#1}{#2}\selectfont\color{ink}\hrule width \hsize height 0pt #3}}\par\endgroup\vspace{3pt}}
+\newcommand{\blank}[1]{\vspace{#1}}
+\newcommand{\linefill}{\par\vspace{21pt}{\color{hair}\hrule height .45pt}}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1bp,y=1bp]
+\fill[ink] (0,0) rectangle (540,756);
+\node[anchor=west,text=white] at (42,707) {\sft{10}{12}\bfseries MATHEMATICS \quad / \quad YEAR 02};
+\node[anchor=east,text=white] at (498,707) {\sft{10}{12}SEMESTER 01};
+\draw[white!48!ink] (44,687) -- (496,687);
+\node[anchor=west,text=white] at (39,611) {\titleface\fontsize{42}{50}\selectfont Analysis on};
+\node[anchor=west,text=white] at (39,550) {\titleface\bfseries\fontsize{58}{65}\selectfont Manifolds};
+\node[anchor=west,text=white!80!sea] at (42,490) {\sft{17}{20}From a single edge to Stokes' formula};
+\begin{scope}[shift={(270,285)},x={(105bp,-30bp)},y={(97bp,40bp)},z={(0bp,82bp)}]
+\foreach \a in {-1,-0.875,...,1}{
+ \draw[cyan!45!white,line width=0.56bp] plot[domain=-1:1,samples=35,variable=\t] (\t,\a,{\t*\t-\a*\a});
+ \draw[white!42!sea,line width=0.52bp] plot[domain=-1:1,samples=35,variable=\t] (\a,\t,{\a*\a-\t*\t});
+}
+\foreach \a in {-1,1}{
+ \draw[orange!75!white,line width=1.6bp] plot[domain=-1:1,samples=40,variable=\t] (\t,\a,{\t*\t-1});
+ \draw[orange!75!white,line width=1.6bp] plot[domain=-1:1,samples=40,variable=\t] (\a,\t,{1-\t*\t});
+}
+\end{scope}
+\node[anchor=west,text=white] at (42,115) {\sft{11}{14}The patch $(u,v,u^2-v^2)$ above the square $[-1,1]^2$};
+\draw[white!48!ink] (44,88) -- (496,88);
+\node[anchor=west,text=white] at (42,56) {\sft{11}{14}\bfseries 14 MODELS \quad / \quad 44 UNITS \quad / \quad 14 WORKSHOPS};
+\node[anchor=east,text=white] at (498,56) {\sft{12}{14}\bfseries LEAN 4};
+\end{tikzpicture}
+\null

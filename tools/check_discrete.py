@@ -10,7 +10,7 @@ from discrete_book import ROOT, SOURCE, MAP, REPORT, DIR, PDF, TABLES, stream, d
 WORK = ROOT / ".lake/build/discrete-standalone"
 FILE = WORK.parent / "Discrete.zip"
 PACKAGE = """name = "discrete"
-version = "2.0.0"
+version = "3.0.0"
 defaultTargets = ["Discrete"]
 
 [[lean_lib]]
@@ -97,7 +97,7 @@ def verify():
     links = [int(x) for x in re.findall(r"books/Discrete\.pdf#page=(\d+)",src)]
     if pointers != links or min(links)<1 or max(links)>meta["pages"]:
         raise ValueError("Print and source links disagree")
-    if len(rows)!=395 or len(hints)!=188 or len(meta["lessons"])!=94 or \
+    if len(rows)!=412 or len(hints)!=188 or len(meta["lessons"])!=94 or \
             sum(r["role"]=="Exercise" for r in rows.values())!=188 or \
             next(loc,None) or set(rows)!=set(meta["declarations"]) or set(figures)!=set(TABLES):
         raise ValueError("Incomplete discrete course")
@@ -129,10 +129,11 @@ def verify():
         seen.add(name)
     if set(rows)!=seen:
         raise ValueError("Missing dependencies",set(rows)-seen)
+    web = ROOT / "web/first-year/Discrete"
     obj=dict(toolchain=(ROOT/"lean-toolchain").read_text().strip(),pages=meta["pages"],
-             chapters=len(meta["chapters"]),lessons=len(meta["lessons"]),figures=len(TABLES),
+             chapters=len(meta["chapters"]),lessons=len(meta["lessons"]),figures=len(TABLES)+len(meta["chapters"]),
              exercises=len(hints),kernelReplay=True,declarations=rows,
-             sha256=digest(SOURCE),hashes={p.name:digest(p) for p in (SOURCE,PDF,MAP,DIR/"figures.json",*sorted(DIR.glob("figure-*.svg")))})
+             sha256=digest(SOURCE),hashes={p.name:digest(p) for p in (SOURCE,PDF,MAP,DIR/"figures.json",*sorted(DIR.glob("figure-*.svg")),web/"captions.json",*sorted(web.glob("*.svg")))})
     REPORT.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     shutil.copyfile(REPORT,WORK/"Verification.json")
     with ZipFile(FILE,"w") as archive:

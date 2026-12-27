@@ -71,9 +71,9 @@ _COVERS = {
     ),
     "Manifolds": (
         "Analysis on Manifolds",
-        "A change of coordinates can straighten a level set or reverse an orientation. "
-        "Track the effect on tangent vectors, covectors and integrals, then see interior "
-        "edges cancel in a proof of Stokes’ theorem on a fan of triangles.",
+        "Why does reversing a path change work but leave its length alone? "
+        "Build 14 models, then explore 44 units on differentiation, integration, "
+        "forms and geometry. Follow the signs from a triangle to a surface patch.",
     ),
     "AbstractAlgebra": (
         "Abstract Algebra",
@@ -83,15 +83,15 @@ _COVERS = {
     ),
     "FiniteProbability": (
         "Finite Probability",
-        "Assign weights to finitely many observations and ask how new evidence changes "
-        "the resulting law. Conditional means and variance bounds lead to repeated "
-        "measurements, waiting times and the evolution of a two-state chain.",
+        "Eight of ten defective parts trigger an alarm. How often does an alarm mean a defect? "
+        "Work through conditional probability, squared error, binomial trials, the weak law "
+        "and the long-run behavior of a two-state chain. Each lesson download includes the earlier proofs.",
     ),
     "ComplexPlane": (
         "The Complex Plane",
-        "Multiplication by a complex number combines a rotation and a change of scale. "
-        "Starting from this geometry, compare directional derivatives, integrate along "
-        "polygonal paths and map the upper half-plane onto the disc.",
+        "Why does a trip around a circle detect a pole? Begin with rotations and "
+        "rational pairs. Work through logarithms, the Cayley map and geometric series "
+        "to recover a holomorphic function from its boundary values.",
     ),
     "NumericalLinearAlgebra": (
         "Numerical Linear Algebra",
@@ -125,21 +125,21 @@ _COVERS = {
     ),
     "Equations": (
         "Differential Equations",
-        "A slope field prescribes local motion, while observations at the boundary can "
-        "restrict an entire solution. Compare oscillators, population models and heat "
-        "flow using integrating factors, eigenvectors and energy estimates.",
+        "Can two photographs determine the motion of a spring? Study initial data, "
+        "forcing, heat flow and stability, then classify the endpoint readings and "
+        "see why even a smooth equation can run out of time.",
     ),
     "Curves": (
         "Curves and Surfaces",
-        "A curve bends in space, and a surface normal turns as the point of observation "
-        "moves. Calculations on rolling rims, spherical grids and quadrics connect these "
-        "changes to measurements made within the surface.",
+        "Can speed alone distinguish a straight line from a circle? Recover a curve "
+        "from its turning, follow a geodesic toward a pole and find out why the "
+        "curvature of a ring torus cancels over one full turn.",
     ),
     "Fourier": (
         "Fourier Analysis",
-        "A plucked string produces many frequencies at once. Follow the amplitudes "
-        "and phases of its overtones into mean square reconstruction, then compare "
-        "Fourier analysis on a circle, a line and a finite group.",
+        "Which overtones disappear when a string is plucked a third of the way along? "
+        "Compare sharp cutoffs with Cesàro means, identify tones that give identical "
+        "samples and prove when a noisy filtered signal can be recovered reliably.",
     ),
     "Numerical": (
         "Numerical Analysis",
@@ -155,8 +155,8 @@ _COVERS = {
     ),
     "Inference": (
         "Statistical Inference",
-        "How much of a sample must we retain to estimate an unknown parameter? "
-        "Finite models connect data reduction and squared loss to hypothesis tests, "
+        "Which records should trigger an alarm? Work out exactly how much power a test can buy. "
+        "Follow a pair of observations through sufficiency, estimation, testing, "
         "confidence coverage, consistency and the geometry of least squares.",
     ),
     "AlgebraicTopology": (
@@ -203,9 +203,9 @@ _COVERS = {
     ),
     "SmoothManifolds": (
         "Smooth Manifolds",
-        "Compatible coordinate charts let us differentiate on a space without "
-        "choosing a global coordinate system. Tangent maps, vector fields and "
-        "differential forms lead to flows, periods, foliations and symplectic geometry.",
+        "How can a curved orbit become a straight line? Follow the velocity of a "
+        "parabola through coordinate changes, then use a flow to find a conserved "
+        "quantity. Study covectors, periods and symplectic pairings in 22 chapters.",
     ),
     "StochasticProcesses": (
         "Stochastic Processes",

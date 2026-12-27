@@ -182,23 +182,23 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 
 | Chapter | Reader | Verso | Proofs |
 | --- | --- | --- | --- |
-| 1. Distributions and measurement | [Read chapter](https://aitobit.github.io/math-books/read/statistics/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=1) | [Lean source](MathBooks/Statistics.lean#L37) |
-| 2. Relationships between variables | [Read chapter](https://aitobit.github.io/math-books/read/statistics/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=2) | [Lean source](MathBooks/Statistics.lean#L389) |
-| 3. Designing a study | [Read chapter](https://aitobit.github.io/math-books/read/statistics/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=3) | [Lean source](MathBooks/Statistics.lean#L977) |
-| 4. Probability and random variation | [Read chapter](https://aitobit.github.io/math-books/read/statistics/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=4) | [Lean source](MathBooks/Statistics.lean#L1382) |
-| 5. Sampling distributions | [Read chapter](https://aitobit.github.io/math-books/read/statistics/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=5) | [Lean source](MathBooks/Statistics.lean#L1812) |
-| 6. Confidence, tests and decisions | [Read chapter](https://aitobit.github.io/math-books/read/statistics/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=6) | [Lean source](MathBooks/Statistics.lean#L2095) |
-| 7. Comparing means and spreads | [Read chapter](https://aitobit.github.io/math-books/read/statistics/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=7) | [Lean source](MathBooks/Statistics.lean#L2476) |
-| 8. Estimating success rates | [Read chapter](https://aitobit.github.io/math-books/read/statistics/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=8) | [Lean source](MathBooks/Statistics.lean#L2818) |
-| 9. Counts, independence and fit | [Read chapter](https://aitobit.github.io/math-books/read/statistics/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=9) | [Lean source](MathBooks/Statistics.lean#L3072) |
-| 10. Regression inference and prediction | [Read chapter](https://aitobit.github.io/math-books/read/statistics/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=10) | [Lean source](MathBooks/Statistics.lean#L3423) |
-| 11. Multiple regression | [Read chapter](https://aitobit.github.io/math-books/read/statistics/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=11) | [Lean source](MathBooks/Statistics.lean#L3655) |
-| 12. One-way analysis of variance | [Read chapter](https://aitobit.github.io/math-books/read/statistics/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=12) | [Lean source](MathBooks/Statistics.lean#L3879) |
-| 13. Two-way analysis of variance | [Read chapter](https://aitobit.github.io/math-books/read/statistics/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=13) | [Lean source](MathBooks/Statistics.lean#L4117) |
-| 14. Logistic regression | [Read chapter](https://aitobit.github.io/math-books/read/statistics/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=14) | [Lean source](MathBooks/Statistics.lean#L4343) |
-| 15. Rank-based tests | [Read chapter](https://aitobit.github.io/math-books/read/statistics/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=15) | [Lean source](MathBooks/Statistics.lean#L4606) |
-| 16. Bootstrap and permutation methods | [Read chapter](https://aitobit.github.io/math-books/read/statistics/16/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=16) | [Lean source](MathBooks/Statistics.lean#L4914) |
-| 17. Process control and capability | [Read chapter](https://aitobit.github.io/math-books/read/statistics/17/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=17) | [Lean source](MathBooks/Statistics.lean#L5323) |
+| 1. Distributions and measurement | [Read chapter](https://aitobit.github.io/math-books/read/statistics/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=1) | [Lean source](MathBooks/Statistics.lean#L38) |
+| 2. Relationships between variables | [Read chapter](https://aitobit.github.io/math-books/read/statistics/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=2) | [Lean source](MathBooks/Statistics.lean#L390) |
+| 3. Designing a study | [Read chapter](https://aitobit.github.io/math-books/read/statistics/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=3) | [Lean source](MathBooks/Statistics.lean#L978) |
+| 4. Probability and random variation | [Read chapter](https://aitobit.github.io/math-books/read/statistics/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=4) | [Lean source](MathBooks/Statistics.lean#L1383) |
+| 5. Sampling distributions | [Read chapter](https://aitobit.github.io/math-books/read/statistics/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=5) | [Lean source](MathBooks/Statistics.lean#L1813) |
+| 6. Confidence, tests and decisions | [Read chapter](https://aitobit.github.io/math-books/read/statistics/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=6) | [Lean source](MathBooks/Statistics.lean#L2200) |
+| 7. Comparing means and spreads | [Read chapter](https://aitobit.github.io/math-books/read/statistics/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=7) | [Lean source](MathBooks/Statistics.lean#L2581) |
+| 8. Estimating success rates | [Read chapter](https://aitobit.github.io/math-books/read/statistics/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=8) | [Lean source](MathBooks/Statistics.lean#L2923) |
+| 9. Counts, independence and fit | [Read chapter](https://aitobit.github.io/math-books/read/statistics/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=9) | [Lean source](MathBooks/Statistics.lean#L3177) |
+| 10. Regression inference and prediction | [Read chapter](https://aitobit.github.io/math-books/read/statistics/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=10) | [Lean source](MathBooks/Statistics.lean#L3528) |
+| 11. Multiple regression | [Read chapter](https://aitobit.github.io/math-books/read/statistics/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=11) | [Lean source](MathBooks/Statistics.lean#L3760) |
+| 12. One-way analysis of variance | [Read chapter](https://aitobit.github.io/math-books/read/statistics/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=12) | [Lean source](MathBooks/Statistics.lean#L3984) |
+| 13. Two-way analysis of variance | [Read chapter](https://aitobit.github.io/math-books/read/statistics/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=13) | [Lean source](MathBooks/Statistics.lean#L4222) |
+| 14. Logistic regression | [Read chapter](https://aitobit.github.io/math-books/read/statistics/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=14) | [Lean source](MathBooks/Statistics.lean#L4448) |
+| 15. Rank-based tests | [Read chapter](https://aitobit.github.io/math-books/read/statistics/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=15) | [Lean source](MathBooks/Statistics.lean#L4711) |
+| 16. Bootstrap and permutation methods | [Read chapter](https://aitobit.github.io/math-books/read/statistics/16/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=16) | [Lean source](MathBooks/Statistics.lean#L5019) |
+| 17. Process control and capability | [Read chapter](https://aitobit.github.io/math-books/read/statistics/17/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=17) | [Lean source](MathBooks/Statistics.lean#L5428) |
 
 ## Statistics practice booklet
 
@@ -289,15 +289,15 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 
 | Chapter | Reader | Verso | Proofs |
 | --- | --- | --- | --- |
-| 1. Vector spaces | [Read chapter](https://aitobit.github.io/math-books/read/operators/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=1) | [Lean source](MathBooks/Operators.lean#L20) |
-| 2. Bases and dimension | [Read chapter](https://aitobit.github.io/math-books/read/operators/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=2) | [Lean source](MathBooks/Operators.lean#L60) |
-| 3. Linear transformations | [Read chapter](https://aitobit.github.io/math-books/read/operators/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=3) | [Lean source](MathBooks/Operators.lean#L96) |
-| 4. Polynomials | [Read chapter](https://aitobit.github.io/math-books/read/operators/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=4) | [Lean source](MathBooks/Operators.lean#L156) |
-| 5. Eigenvalues and invariant subspaces | [Read chapter](https://aitobit.github.io/math-books/read/operators/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=5) | [Lean source](MathBooks/Operators.lean#L191) |
-| 6. Inner products and approximation | [Read chapter](https://aitobit.github.io/math-books/read/operators/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=6) | [Lean source](MathBooks/Operators.lean#L241) |
-| 7. Operators and orthogonality | [Read chapter](https://aitobit.github.io/math-books/read/operators/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=7) | [Lean source](MathBooks/Operators.lean#L281) |
-| 8. Generalized eigenvectors and trace | [Read chapter](https://aitobit.github.io/math-books/read/operators/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=8) | [Lean source](MathBooks/Operators.lean#L337) |
-| 9. Multilinear algebra and determinants | [Read chapter](https://aitobit.github.io/math-books/read/operators/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=9) | [Lean source](MathBooks/Operators.lean#L387) |
+| 1. Vector spaces | [Read chapter](https://aitobit.github.io/math-books/read/operators/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=1) | [Lean source](MathBooks/Operators.lean#L96) |
+| 2. Bases and dimension | [Read chapter](https://aitobit.github.io/math-books/read/operators/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=2) | [Lean source](MathBooks/Operators.lean#L703) |
+| 3. Linear transformations | [Read chapter](https://aitobit.github.io/math-books/read/operators/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=3) | [Lean source](MathBooks/Operators.lean#L1375) |
+| 4. Polynomials | [Read chapter](https://aitobit.github.io/math-books/read/operators/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=4) | [Lean source](MathBooks/Operators.lean#L2610) |
+| 5. Eigenvalues and invariant subspaces | [Read chapter](https://aitobit.github.io/math-books/read/operators/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=5) | [Lean source](MathBooks/Operators.lean#L3062) |
+| 6. Inner products and approximation | [Read chapter](https://aitobit.github.io/math-books/read/operators/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=6) | [Lean source](MathBooks/Operators.lean#L4183) |
+| 7. Operators and orthogonality | [Read chapter](https://aitobit.github.io/math-books/read/operators/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=7) | [Lean source](MathBooks/Operators.lean#L4815) |
+| 8. Generalized eigenvectors and trace | [Read chapter](https://aitobit.github.io/math-books/read/operators/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=8) | [Lean source](MathBooks/Operators.lean#L6096) |
+| 9. Multilinear algebra and determinants | [Read chapter](https://aitobit.github.io/math-books/read/operators/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=9) | [Lean source](MathBooks/Operators.lean#L6879) |
 
 ## Physics in Lean 4
 

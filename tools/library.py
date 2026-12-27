@@ -184,7 +184,7 @@ def resources(b, chapter=0):
         if chapter:
             links.append(f'<a href="Chapter.lean" download="Lesson{chapter}.lean">Lean through lesson {chapter}</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.zip">Lean project</a>')
-    elif m == "ComplexPlane":
+    elif m in {"ComplexPlane", "MeasureIntegration"}:
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
@@ -300,7 +300,7 @@ def read_chapter(b, i, fragment):
     if b["year"] == 1 and m not in {"LinearAlgebra", "Physics", "Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice"}:
         prose = (f'<p class="companion">This web companion covers selected arguments. '
                  f'<a href="{target}">Read the full chapter in the PDF{ARROW}</a></p>' + prose)
-    if b["year"] == 4 and m in {"TopologySeminar", "ComplexAnalysis", "MeasureIntegration",
+    if b["year"] == 4 and m in {"TopologySeminar", "ComplexAnalysis",
                                  "SmoothManifolds", "StochasticProcesses"} and i == 1:
         prose = f'<figure><img src="../../../books/{m}.svg" alt="{escape(b["short"])} diagram"></figure>'+prose
     if m == "LinearAlgebra":
@@ -395,6 +395,10 @@ def build(out: Path, books: dict):
         if len(chapters) != count or len(b["chapters"]) != count or b["pages"][-1] > b["length"]:
             raise ValueError(f"Check chapter counts in {module}")
         image = cover(b, pos)
+        if module == "MeasureIntegration":
+            import measure_reader
+            measure_reader.annotate(out, chapters)
+            measure_reader.publish(out)
         write(here / "cover.svg", image)
         write(here / "index.html", guide(b, intro))
         pages.append(here / "index.html")

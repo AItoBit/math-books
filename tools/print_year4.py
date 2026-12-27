@@ -345,8 +345,12 @@ def publish(module):
     path = source(module)
     text = BOOK_LINK.sub("", path.read_text(encoding="utf-8"))
     pdf = SEMESTER / (module + ".pdf")
-    ref = Edition(module, text, BytesIO()).render()
-    vol = Edition(module, text, str(pdf), ref)
+    edition = Edition
+    if module == "MeasureIntegration":
+        from measure_print import MeasureEdition
+        edition = MeasureEdition
+    ref = edition(module, text, BytesIO()).render()
+    vol = edition(module, text, str(pdf), ref)
     if module == smooth.MODULE:
         from reportlab.pdfbase import ttfonts
         from unittest.mock import patch
@@ -356,6 +360,10 @@ def publish(module):
         rendered = vol.render()
     if rendered != ref:
         raise ValueError(f"Unstable pagination in {module}")
+    if module == "MeasureIntegration":
+        rows = [json.dumps(row, ensure_ascii=False) for row in vol.index]
+        (SEMESTER / "measure-index.json").write_text(
+            "[\n  " + ",\n  ".join(rows) + "\n]\n", encoding="utf-8")
     url = f"books/{module}.pdf#page="
     text = re.sub(r"^(# [^\n]+\n\n)", rf"\g<1>[Open the book]({url}1)\n\n", text, count=1, flags=re.M)
     text = HEADER.sub(lambda m: m[0] + f"\n\n[Read chapter {m[1]}]({url}{ref[int(m[1])]})", text)

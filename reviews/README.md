@@ -1,5 +1,10 @@
 # Mathematics textbook reviews
 
+[Analysis on Manifolds · 24-page review and reading map](Manifolds-24.md) traces the introductory models into the 166-page edition.
+
+[Discrete Mathematics · editorial review of 213 pages](Discrete-213-editorial.md) gives additions, cuts and revisions for each page at commit fd23d63. Use the linked source for the original pagination.
+
+
 ## Abstract Algebra and Discrete Mathematics
 
 The following page numbers use the [reviewed edition](https://github.com/AItoBit/math-books/tree/fd23d6388ad2efb88bce896b50d4818b75527a36). The reviews distinguish mathematical gaps, teaching suggestions and verified statements.
@@ -11,6 +16,8 @@ The following page numbers use the [reviewed edition](https://github.com/AItoBit
 
 ## Discrete Mathematics · December 2026
 
+[Teaching and proof review](Discrete-213-teaching.md) maps all 213 pages to Lean lines, supplies the balanced-prefix proof on p. 177 and traces the targets of 40 incorrect links.
+
 [Read the page-by-page report](Discrete-213.md) · [Open the annotated PDF](Discrete-213.pdf)
 
 [Additional teaching notes](Discrete-213-teaching-notes.md) give a classroom intervention for every page, with replacement hints, counterexamples and five suggested extensions.
@@ -18,6 +25,8 @@ The following page numbers use the [reviewed edition](https://github.com/AItoBit
 Each of the 213 pages has a proposed addition, cut and revision. The annotated copy keeps the original page numbers and pairs the printed text with the recommendations. Use the coloured buttons to inspect the six priority pages.
 
 [Second edition of Discrete Mathematics](discrete/edition-2-audit.md) covers 213 pages at fd23d63. It includes a list of 40 incorrect question or solution destinations, worked revisions and a [page register](discrete/edition-2-pages.json).
+
+[Second-edition checklist](discrete/Second-edition.md) · [Print the 73-page checklist](discrete/Second-edition.pdf). All 213 pages have separate recommendations for additions, cuts and revisions, including 44 pages to review first.
 
 ## Earlier editions
 

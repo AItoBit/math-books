@@ -74,7 +74,7 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 
 ## Year 2 · Semester 1
 
- * [Analysis on Manifolds](MathBooks/Manifolds/) — Charts, derivatives, oriented area and integration
+ * [Analysis on Manifolds](MathBooks/Manifolds/) — From finite fans to integrals on surface patches
  * [Abstract Algebra](MathBooks/AbstractAlgebra/) — Groups, quotients, integer ideals and symmetry. [Proof index](verification/AbstractAlgebra/)
  * [Finite Probability](MathBooks/FiniteProbability/) — Conditioning, prediction, the weak law and two-state mixing
 
@@ -86,7 +86,7 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 
 ## Verification
 
-The six second-year courses contain 429 named proofs in 106 lessons. Each exercise
+The six second-year courses contain 618 named proofs in 118 lessons. Each exercise
 has a hint, a written solution and a Lean proof. Read the scope note to see which
 hypotheses and number systems the proof uses.
 
@@ -97,11 +97,11 @@ hypotheses and number systems the proof uses.
  * [Probability and Measure](MathBooks/Probability/) — 14 chapters
  * [General Topology](MathBooks/Topology/) — 15 chapters
  * [Loops, Surfaces and Coverings](MathBooks/Loops/) — 12 chapters
- * [Differential Equations and Boundary Data](MathBooks/Equations/) — 16 chapters
+ * [Differential Equations and Boundary Data](MathBooks/Equations/) — 19 chapters
 
 ## Year 3 · Semester 2
 
- * [Differential Geometry of Curves and Surfaces](MathBooks/Curves/) — 13 chapters
+ * [Differential Geometry of Curves and Surfaces](MathBooks/Curves/) — 17 chapters
  * [Fourier Analysis](MathBooks/Fourier/) — 20 chapters
  * [Numerical Analysis](MathBooks/Numerical/) — 11 chapters
  * [Operations Research](MathBooks/Operations/) — 14 chapters

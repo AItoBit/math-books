@@ -272,6 +272,8 @@ def algebra_index(c, title, accent, entries, at, first, start):
 
 
 def print_book(module, preview=False):
+    if module == "Manifolds":
+        raise ValueError("Run book.py in Year 2/Semester 1/manifolds for the combined course")
     if module == "FiniteProbability":
         import sys
         from print_finite import render
@@ -428,5 +430,5 @@ if __name__ == "__main__":
         if name == "title" and not (args.fonts / (font+".ttf")).exists():
             font = FONTS["text"]
         fm.registerFont(TTFont(name, str(args.fonts / (font + ".ttf"))))
-    for module in args.modules or SEMESTERS:
+    for module in args.modules or [m for m in SEMESTERS if m != "Manifolds"]:
         print_book(module, args.preview)

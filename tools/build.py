@@ -29,6 +29,7 @@ import catalog
 import library
 
 import year2
+import manifolds_site
 import algebra_site
 import finite_site
 import complex_site
@@ -54,7 +55,7 @@ BOOKS = {
     "Geometry": ("Geometry_in_Lean_4.pdf", first_courses.info("Geometry")["pages"], 8),
     "Operators": ("Linear_Algebra_with_Lean4.pdf", 260, 9),
     "Physics": ("Physics_in_Lean.pdf", physics.PAGES, 48),
-    "Manifolds": ("Manifolds.pdf", 24, 14),
+    "Manifolds": ("Manifolds.pdf", json.loads(manifolds_site.MAP.read_text(encoding="utf-8"))["pages"], 26),
     "AbstractAlgebra": ("AbstractAlgebra.pdf", algebra_site.EDITION["pages"], 18),
     "FiniteProbability": ("FiniteProbability.pdf", finite_site.EDITION["pages"], len(finite_site.EDITION["chapters"])),
     "ComplexPlane": ("ComplexPlane.pdf", 42, 24),
@@ -232,10 +233,11 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
-    sampling_site.stage(OUT, sampling, BOOKS["SamplingTechniques"])
+    manifolds_site.stage(OUT, second_year)
     algebra_site.stage(OUT, second_year)
     complex_site.stage(OUT, second_year)
     stage_courses(OUT, report)
+    sampling_site.stage(OUT, sampling, BOOKS["SamplingTechniques"])
     linear_site.stage(OUT, linear_report)
     first_site.stage(OUT, "Geometry")
     first_year.stage(OUT, year_one, workshops)

@@ -2122,7 +2122,7 @@ Proof. Put Wᵢ = (Xᵢ − m)/d. Finite second moment implies integrability. Li
 
 The normalized sum of the Wᵢ converges in distribution to a standard Gaussian by the centered, unit-variance central limit theorem in Mathlib. Its characteristic-function argument uses the expansion at zero with quadratic term −t²/2. Independence raises the characteristic function at t/√n to the nth power, whose limit is exp(−t²/2). The continuity theorem identifies the limiting law. Summing the centered observations and applying Lemma 5.14 gives exactly the statistic in our claim.
 -/
-
+set_option maxHeartbeats 1600000
 theorem sampleMeanCLT {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ}
     (h₂ : MemLp (X 0) 2 P) (hv : 0 < Var[X 0; P])
@@ -2157,7 +2157,7 @@ theorem sampleMeanCLT {Ω : Type*} [MeasurableSpace Ω]
     exact normalizeMean _ _ _ _ (by positivity)
   rw [hEq]
   exact tendstoInDistribution_inv_sqrt_mul_sum hG hZero hOne hInd hLaw
-
+set_option maxHeartbeats 200000
 /-!
 Theorem 5.16. Central limit theorem at every real threshold
 

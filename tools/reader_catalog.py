@@ -161,9 +161,9 @@ _COVERS = {
     ),
     "AlgebraicTopology": (
         "Algebraic Topology",
-        "Continuous deformation preserves information that can be recorded in a group. "
+        "Can a loop shrink to a point? "
         "Follow paths and winding numbers into chains, cycles and boundaries, then "
-        "study how maps act on homology and how cochains multiply.",
+        "lift continuous loops to the real line and compute the fundamental group of the circle.",
     ),
     "FunctionalAnalysis": (
         "Functional Analysis",

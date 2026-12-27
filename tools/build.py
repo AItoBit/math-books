@@ -14,6 +14,7 @@ import tarfile
 from urllib.request import urlopen
 from urllib.parse import urlsplit
 import year4
+import algebraic_topology
 import check_linear
 import first_courses
 import first_site
@@ -60,7 +61,7 @@ BOOKS = {
     "ComplexPlane": ("ComplexPlane.pdf", 42, 24),
     "NumericalLinearAlgebra": ("NumericalLinearAlgebra.pdf", 20, 15),
     "LinearOptimization": ("LinearOptimization.pdf", 19, 13),
-    "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 222, 23),
+    "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 231, 24),
     "FunctionalAnalysis": ("FunctionalAnalysis_Lean4.pdf", 151, 16),
     "NonlinearDynamics": ("NonlinearDynamics_Lean4.pdf", 161, 15),
     "SamplingTechniques": ("SamplingTechniques_Lean4.pdf", 113, 12),
@@ -68,7 +69,7 @@ BOOKS = {
 
 # Only stage the reviewed reader and its matching source from each pinned archive.
 STUDY = {
-    "AlgebraicTopology": "0931137c56ca95550cb91b589b8afa1b4e8c19568459a633627ee9a26027673e",
+    "AlgebraicTopology": "62fde9b2a8afa777c638af856d847c8de86bf6154b6a62eeb37b37fc1c2d50f2",
     "FunctionalAnalysis": "f1aed39b92c18108cee1182f423211690abac3168bb51d3cc703e171f4590498",
     "NonlinearDynamics": "72f19d703a738c2088919e23f13b92ee4034bd549a9db7dc5d0a171818e2b1ad",
     "SamplingTechniques": "f0583b3d4c0288e5a97ab7507750f26666aac304fde70aef1e2ab42df5a53bb6",
@@ -207,6 +208,7 @@ if __name__ == "__main__":
     finite_checks = finite_site.preflight()
     BOOKS.update(year4.books())
     modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
+                     | set(algebraic_topology.dependencies())
                      | set(year2.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
@@ -221,6 +223,7 @@ if __name__ == "__main__":
     second_year = year2.check()
     report = third_year.audit()
     fourth_year = year4.audit()
+    topology_report = year4.check("AlgebraicTopology", 24)
     if os.name == "nt":
         # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro
         # needs LEAN_EXPORTING for its two functions to appear in the DLL.
@@ -229,6 +232,7 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    algebraic_topology.publish(OUT, topology_report)
     manifolds_site.stage(OUT, second_year)
     import complex_analysis_site
     complex_analysis_site.stage(OUT, fourth_year["ComplexAnalysis"])

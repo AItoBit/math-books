@@ -2087,7 +2087,11 @@ Equality counts on both occasions, so its final total is three.
 theorem threshold_trace :
     let U : ℕ → ℝ := fun i => if i = 0 then 1 / 5 else if i = 1 then 4 / 5 else 2 / 5
     successes U (2 / 5) 3 = 2 ∧ successes U (4 / 5) 3 = 3 := by
-  norm_num [successes, Finset.sum_range_succ]
+  have three (f : ℕ → ℕ) :
+      ∑ i ∈ Finset.range 3, f i = f 0 + f 1 + f 2 := by
+    rw [Finset.sum_range_succ f 2, Finset.sum_range_succ f 1, Finset.sum_range_one]
+  simp only [successes, three]
+  norm_num
 
 /-!
 Lemma. Raising the threshold cannot decrease the count.
@@ -2193,7 +2197,7 @@ theorem poisson_size_bias_mass (r : ℝ≥0) (n : ℕ) :
 
 /-!
 Theorem. If the shifted weighted test series is summable, the expectation of the Poisson count
-times g of that count satisfies E[N g(N)] = r E[g(N + 1)].
+times g of that count satisfies E(N g(N)) = r E(g(N + 1)).
 
 Proof. The count-weighted term at zero vanishes. At the remaining indices use the mass
 recurrence with n + 1 in place of the count. The resulting tail is a scalar multiple of the

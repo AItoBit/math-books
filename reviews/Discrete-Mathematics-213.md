@@ -2,7 +2,7 @@
 
 [Review copy](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf) · [Lean source](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean) · [Typesetter](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/tools/print_discrete.py)
 
-Page numbers count the cover as page 1. This is a review of the 213-page edition, identified by Git blob `771955aab95d16ace967acc860040253db75b9e9`. It combines the supplied editorial notes with a fresh check of the print pages and their navigation. The recommendations below describe work on this edition. The book itself remains at its original path.
+Page numbers count the cover as page 1. This is a review of the 213-page edition, identified by Git blob `771955aab95d16ace967acc860040253db75b9e9`. It combines the supplied editorial notes with a fresh check of the print pages and their navigation. The recommendations below describe work on this edition. The page numbers below belong to that edition. A later edition appeared during this review.
 
 ## What to fix first
 
@@ -15,9 +15,13 @@ Page numbers count the cover as page 1. This is a review of the 213-page edition
 
 Cover every answer, follow its hint and record the first fact a reader must supply. In each lesson require an explicit domain, a small model and a counterexample to an overgeneralization. Compare the elaborated Lean types with each informal assertion, including quantifier order, boundary cases and the interpretation of natural subtraction. Distinguish general results from calculations on a specific input. Print the diagrams at actual size in grayscale and test both directions of every exercise link after repagination.
 
-## Navigation check
+## Navigation after repagination
 
-Of the 376 directed links between the questions and worked solutions, 40 land on a different physical page from their numbered counterpart. The current anchors are shared by both exercises of a lesson. Use independent destinations based on the full exercise number and bind each after the page break has been decided.
+The [253-page edition](https://github.com/AItoBit/math-books/blob/d92c705a9be1ab45a646d8ff0716c815f9280aba/Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf) resolves the navigation defect in the table below. This was a separate release. For each of its 188 exercise numbers I located the exercise and the worked solution by their printed headings, read the page destination of each PDF annotation, and checked the reverse route as well. All 188 exercises and 188 hints point to the matching solution page. All 188 solutions return to the correct exercise page. The test checks physical pages, leaving the precise scroll position and the mathematical review of that later edition outside its scope.
+
+## Navigation in the 213-page edition
+
+Of the 376 directed links between the questions and worked solutions, 40 land on a different physical page from their numbered counterpart. The original anchors were shared by both exercises of a lesson. Use independent destinations based on the full exercise number and bind each after the page break has been decided.
 
 | From page | Link | Actual destination | Required destination |
 |---:|---|---:|---:|

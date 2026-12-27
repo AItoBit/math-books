@@ -20,4 +20,11 @@
 <circle cx="324" cy="61" r="5" fill="#143449" stroke="#143449" stroke-width="1.4"/>
 <circle cx="460" cy="61" r="5" fill="#edf5f2" stroke="#143449" stroke-width="1.4"/>
 <text x="392" y="56" text-anchor="middle" fill="#143449" font-size="10" font-family="sans-serif" font-weight="600">k = 2</text>
+<path d="M460 61L465 61" stroke="#006b65" stroke-width="2"/>
+<path d="M470 61L475 61" stroke="#006b65" stroke-width="2"/>
+<path d="M480 61L485 61" stroke="#006b65" stroke-width="2"/>
+<path d="M490 61L495 61" stroke="#006b65" stroke-width="2"/>
+<path d="M500 61L505 61" stroke="#006b65" stroke-width="2"/>
+<circle cx="460" cy="61" r="5" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="485" y="54" text-anchor="middle" fill="#006b65" font-size="10" font-family="sans-serif" font-weight="600">k = 3</text>
 </svg>

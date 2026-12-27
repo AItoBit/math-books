@@ -11,6 +11,31 @@ import year4
 MODULE = "StochasticProcesses"
 
 
+ILLUSTRATIONS = {
+    1: ("TailArea", "A fair coin pays"),
+    3: ("RenewalEpochs", "Can a count skip"),
+    4: ("MarkovRoutes", "From state zero move"),
+    6: ("TossForecast", "Start at zero and add"),
+    7: ("QueuePath", "Let the successive net inputs"),
+    8: ("BridgeProfile", "Where is the bridge"),
+    9: ("OrderedTails", "For a zero-one variable"),
+    10: ("ParityTrials", "Here is a test of the independence"),
+}
+
+
+def illustrate(prose: str, chapter: int) -> str:
+    if chapter not in ILLUSTRATIONS:
+        return prose
+    name, phrase = ILLUSTRATIONS[chapter]
+    svg = (year4.SEMESTER / "figures" / (name + ".svg")).read_text(encoding="utf-8")
+    caption = re.search(r"<title>(.*?)</title>", svg)[1]
+    figure = f"<figure>{svg}<figcaption>{caption}</figcaption></figure>"
+    # Keep the illustration beside its example, outside any folded proof.
+    at = prose.find(phrase)
+    where = prose.rfind("<p", 0, at) if at >= 0 else 0
+    return prose[:max(0, where)] + figure + prose[max(0, where):]
+
+
 def stage(out: Path, book: dict):
     target = out / "verification" / MODULE
     target.mkdir(parents=True, exist_ok=True)

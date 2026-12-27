@@ -12,11 +12,17 @@ LIGHT = "#C4D7DC"
 PAPER = "#F3F7F6"
 
 CAPTIONS = {
-    "TopologySeminar": "Joining rows or columns first gives the same square. Move the two nonconstant cubes from the diagonal to the opposite corners to see the commutativity argument.",
+    "TopologySeminar": "Let e be the common unit. Combine rows with H and stack them with V. Reading each square in both orders first identifies the products and then proves commutativity.",
     "ComplexAnalysis": "Squaring doubles the angle and squares the radius. The two opposite inputs shown here have the same image, even though each has its own local inverse branch.",
     "MeasureIntegration": "Eight left rectangles for the increasing function x squared on the unit interval. The uncovered strips measure the difference between the lower sum and the integral.",
     "SmoothManifolds": "The curve t ↦ (t, t²) and its tangent at t = 1. Its velocity at that point is (1, 2). The vertical gap from the tangent is the square of the horizontal displacement.",
     "StochasticProcesses": "Count arrivals in (2, 6]. A filled point gives the value at a jump. Can this single record tell us the waiting time until the next arrival?",
+    "TailArea": "A payment of zero or two yields a tail rectangle of height one half and width two. The filled points locate the jumps.",
+    "RenewalEpochs": "The first and second completions occur together. There is no time at which exactly one cycle has finished.",
+    "MarkovRoutes": "Reach state one by staying first or moving first. Multiply along each route and add the two results.",
+    "TossForecast": "Each branch has conditional probability one half. Average the two children of any node to recover its value.",
+    "OrderedTails": "The higher success probability gives the higher strict tail. At threshold one neither variable clears the threshold.",
+    "ParityTrials": "Each pair of columns contains 00, 01, 10 and 11. The row with three failures occurs once among four equally likely rows.",
     "QueuePath": "The walk falls to −3 while the workload resets to zero. At step 3 the vertical gap above the running minimum is four units.",
     "BridgeProfile": "Free motion has variance t. The bridge has variance t(1 − t), with its maximum at the midpoint and zero spread at either end.",
 }
@@ -140,6 +146,96 @@ class Plate:
         self.label((93, 92), "N(2) = 2", RUST, 12)
         self.label((376, 179), "N(6) = 5", RUST, 12)
         self.label((219, 170), "5 − 2 = 3", RUST, 15)
+
+    def TailArea(self):
+        self.rect(84, 36, 280, 70, "#A7DCD1")
+        self.line((84, 28), (84, 192))
+        self.line((57, 36), (446, 36))
+        self.line((84, 106), (364, 106), TEAL, 2.4)
+        self.line((364, 36), (442, 36), TEAL, 2.4)
+        self.dot((84, 106), TEAL)
+        self.dot((364, 106), TEAL, 4, False)
+        self.dot((364, 36), TEAL)
+        self.label((56, 102), "1/2")
+        self.label((56, 172), "1")
+        self.label((84, 12), "0")
+        self.label((364, 12), "2")
+        self.label((438, 12), "t")
+        self.label((218, 66), "Area = 2 × 1/2 = 1", INK, 16)
+        self.label((221, 130), "P(X > t)", TEAL, 15)
+
+    def RenewalEpochs(self):
+        self.line((41, 88), (440, 88))
+        for t in range(6):
+            x = 56 + 71 * t
+            self.line((x, 84), (x, 92))
+            self.label((x, 61), str(t), INK, 13)
+        for t, name in [(0, "Start"), (2, "Two completions"), (5, "Third")]:
+            x = 56 + 71 * t
+            self.line((x, 93), (x, 137), LIGHT)
+            self.dot((x, 88), RUST if t == 2 else TEAL, 5)
+            self.label((x, 150), name, RUST if t == 2 else TEAL, 15)
+        self.label((127, 105), "2 units")
+        self.label((304, 105), "3 units")
+        self.label((237, 18), "Time since the start", INK, 13)
+
+    def MarkovRoutes(self):
+        for y, v, p, q, total, color in [(153, "0", "3/4", "1/4", "3/16", TEAL),
+                                         (57, "1", "1/4", "1/2", "1/8", RUST)]:
+            for x1, x2, prob in [(62, 194, p), (194, 326, q)]:
+                self.line((x1, y), (x2-19, y), color, 2)
+                for dy in (-4, 4):
+                    self.line((x2-28, y+dy), (x2-19, y), color, 2)
+                self.label(((x1+x2)/2, y+11), prob, color, 14)
+            for x, val in [(62, "0"), (194, v), (326, "1")]:
+                self.dot((x, y), color, 18, False)
+                self.label((x, y-5), val, INK, 16)
+            self.label((408, y-5), total, color, 17)
+        self.line((24, 105), (448, 105), LIGHT)
+        self.label((194, 13), "Intermediate state")
+        self.label((407, 13), "Route mass")
+
+    def TossForecast(self):
+        levels = [[(58, 105, "0")], [(219, 149, "1"), (219, 61, "−1")],
+                  [(388, 177, "2"), (388, 126, "0"), (388, 84, "0"), (388, 33, "−2")]]
+        for k in (0, 1):
+            for i, (x, y, _) in enumerate(levels[k]):
+                for j, (u, v, _) in enumerate(levels[k+1][2*i:2*i+2]):
+                    color = RUST if j else TEAL
+                    self.line((x, y), (u, v), color, 2)
+                    self.label(((x+u)/2, (y+v)/2 + (-15 if j else 5)), "T" if j else "H", color)
+        for level in levels:
+            for x, y, label in level:
+                self.dot((x, y), INK, 16, False)
+                self.label((x, y-5), label, INK, 15)
+
+    def OrderedTails(self):
+        self.line((120, 25), (120, 189), LIGHT)
+        self.line((335, 25), (335, 189), LIGHT)
+        for y, label, color in [(36, "0", INK), (71, "1/4", RUST),
+                                (141, "3/4", TEAL), (176, "1", INK)]:
+            self.label((27, y-4), label, color)
+            lo, hi = (47, 120) if y == 176 else (335, 444) if y == 36 else (120, 335)
+            self.line((lo, y), (hi, y), color, 2.4)
+            if lo != 47:
+                self.dot((lo, y), color, 4)
+            if hi != 444:
+                self.dot((hi, y), color, 4, False)
+        for x, label in [(120, "0"), (335, "1"), (441, "t")]:
+            self.label((x, 10), label)
+        self.label((227, 151), "P(Y > t)", TEAL, 14)
+        self.label((227, 81), "P(X > t)", RUST, 14)
+
+    def ParityTrials(self):
+        xs = (80, 175, 284, 393)
+        for x, label in zip(xs, ("First bit", "Second bit", "Parity", "Mass")):
+            self.label((x, 178), label, INK, 14)
+        self.rect(28, 133, 416, 30, "#CFE8E2")
+        for i, triple in enumerate(("000", "011", "101", "110")):
+            y = 143 - i*35
+            for x, label in zip(xs, [*triple, "1/4"]):
+                self.label((x, y), label, TEAL if i == 0 else INK, 15)
+            self.line((28, y-10), (444, y-10), LIGHT, .8)
 
     def QueuePath(self):
         def point(i, y):

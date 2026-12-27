@@ -1,0 +1,70 @@
+\slot{Paths}{Analysis on Manifolds}{Start here}{
+\pdfbookmark[0]{Study routes}{Pathsmark}
+\smalltop{A FIRST COURSE}\bigtitle{How to read this book}
+\prose{Suppose a wire is bent into a curve. Its length stays the same when you reverse direction. Work against a force changes sign. By the end of the course you will be able to say exactly where that sign enters the integral, then follow it from a curve to a surface.}
+\sub{The reading order}
+\prose{Start with the definitions, then try the \jumpto{Models}{fourteen models} or go straight to the \jumpto{Units}{analysis course}. Read the English statement and proof of each result before looking at the shaded Lean block. Each unit contains a lemma, a theorem, a worked example and a solved exercise. Cover the solution while using the hint. A workshop at the end of each of the nine chapters combines several ideas.}
+\sub{Three routes through the same material}
+\prose{\textbf{Full course.} Read \jumpto{U1}{Units 1--41} in order, then choose among the three advanced studies. For a fourteen-week course, allow three units per week and reserve the last meetings for the studies and the workshops.}
+\blank{8pt}
+\prose{\textbf{Curves and surfaces.} After \jumpto{Ch1}{Chapters 1--2}, review \jumpto{U12}{slicing} and the \jumpto{U17}{Jacobian rule}. Continue with \jumpto{Ch5}{Chapters 5--7}. Finish by comparing \jumpto{U43}{length in a variable metric} with \jumpto{U44}{oriented integration on a surface}.}
+\blank{8pt}
+\prose{\textbf{Potentials.} Read \jumpto{U7}{the chain rule}, \jumpto{U28}{Units 28--32} and \jumpto{U33}{the endpoint rule}. Follow \jumpto{U38}{Green's formula} into \jumpto{Ch8}{Chapter 8}. Then study how a period survives in a \jumpto{U42}{quotient space}.}
+\vfill\tline
+\sub{Background and scope}
+\prose{This is a degree-level course for readers familiar with elementary algebra, limits and single-variable calculus. Definitions and the analytic results used as inputs are collected next. All numbered arguments can be read in English without software. The \jumpto{Lean}{Lean guide} explains the parallel formal development. The \jumpto{Verify}{verification record} identifies its scope.}
+}
+\slot{Terms}{Foundations}{Notation and conventions}{
+\pdfbookmark[0]{Notation and conventions}{Termsmark}
+\smalltop{READ BEFORE UNIT 1}\bigtitle{Notation and conventions}
+\sub{Maps and sets}
+\prose{Write $\mathbb N=\{0,1,\ldots\}$, $\mathbb R$ for the real numbers and $\mathbb C$ for the complex numbers. A map $f:X\to Y$ assigns one output to each input. Injective means equal outputs imply equal inputs. Surjective means every output is attained. Bijective means both. In $(g\circ f)(x)=g(f(x))$, $f$ acts first. The image $f(S)$ consists of outputs on $S$. The preimage $f^{-1}(T)$ consists of inputs sent into $T$ and makes sense without an inverse function.}
+\sub{Quantifiers and neighborhoods}
+\prose{The phrase “for every $x$ there exists $r$” permits $r$ to depend on $x$. Reversing the order asks for a common $r$. A statement holding near $x$ holds throughout some neighborhood of $x$. In a metric space such a neighborhood contains a ball about $x$ of positive radius. Within a set $S$, intersect that neighborhood with $S$. The interior $S^\circ$ is the largest open set inside $S$. Its frontier is $\overline S\setminus S^\circ$.}
+\sub{Coordinates and norms}
+\prose{We write a vector as a tuple and treat it as a column in matrix products. The vector $e_i$ has a one in slot $i$ and zeros elsewhere. Products of normed spaces in the formal code usually carry the maximum norm, $\lVert(x,y)\rVert=\max(\lVert x\rVert,\lVert y\rVert)$. For Euclidean length we explicitly use a square root of a sum of squares. A unit ball looks different in these two norms.}
+\sub{Two interval conventions}
+\prose{The set $[a,b]$ is empty if $b<a$. The directed integral $\int_a^b f$ then means $-\int_b^a f$. The unordered interval has endpoints $\min(a,b)$ and $\max(a,b)$. A null set has measure zero and “almost everywhere” allows discarding such a set. A property of integrals mentioned without ordering the endpoints uses one of these conventions explicitly.}
+\vfill
+\scopenote{Subscripts on coordinate vectors in the text often start at one. Lean's finite index types start at zero.}
+}
+\slot{Inputs}{Foundations}{Analytic inputs   /   1 of 2}{
+\pdfbookmark[0]{Analytic inputs}{Inputsmark}
+\smalltop{TOOLS USED IN THE PROOFS}\bigtitle{From limits to integrals}
+\prose{The following standard results are available as background. They are stated here so that you can check each application while reading. The text develops their consequences. The formal proofs use Mathlib's implementations.}
+\sub{Limits and differentiability}
+\prose{A function is continuous at a point if images of all sufficiently close inputs are as close to the given output as desired. A compact set has a finite subcover for every open cover. A continuous real function on a nonempty compact set has a maximum and a minimum. A set is connected here if it is nonempty and cannot be split into two disjoint nonempty relatively open sets. Continuous images preserve connectedness.}
+\sub{Complete spaces}
+\prose{A contraction $T$ on a nonempty complete metric space satisfies $d(Tx,Ty)\le qd(x,y)$ for one $0\le q<1$. Iterating from any starting point gives a unique fixed point. The estimate on successive increments is a geometric progression, which makes the iterates Cauchy. Completeness supplies their limit. Continuity fixes it and the strict contraction bound excludes two distinct fixed points.}
+\blank{6pt}
+\prose{The bounded inverse theorem says that a continuous bijective linear map between Banach spaces has a continuous linear inverse. The regularity form of local inversion says that when a $C^1$ map between Banach spaces has an invertible continuous linear derivative with continuous inverse at a point, a local inverse is $C^1$ as well. Units 8 and 9 explain how the inverse and the implicit graph arise.}
+\sub{Integration}
+\prose{If $U$ is differentiable at every point of the closed interval between $a$ and $b$ and its derivative is integrable there, then $\int_a^b U'(t)\,dt=U(b)-U(a)$. For a measurable integrand bounded in absolute value by an integrable function, absolute integrability follows. Dominated convergence allows the integral to pass through an almost-everywhere limit under a common integrable bound.}
+\vfill\scopenote{These are analytic inputs, separate from the numbered course results.}
+}
+\slot{Inputs2}{Foundations}{Analytic inputs   /   2 of 2}{
+\smalltop{TOOLS USED IN THE PROOFS}\bigtitle{Measures, charts and forms}
+\sub{Measurability and slicing}
+\prose{A real function is measurable if inverse images of open sets are measurable. Fubini's theorem allows an absolutely integrable function on a product of the measures used here to be integrated by successive slices, in either order. The slice integrals exist almost everywhere. The Lusin--Souslin theorem gives a Borel image for an injective Borel map on a Borel subset of a complete separable metric space into another such space.}
+\sub{Combining neighborhoods}
+\prose{A normal space separates disjoint closed sets by disjoint open neighborhoods. Paracompactness means every open cover has a locally finite open refinement. Each refining set lies in some original member. A family is locally finite if every point has a neighborhood meeting only finitely many of its members. These are the separation and finiteness conditions behind Unit 16.}
+\sub{Volume transfer}
+\prose{In a real finite-dimensional normed space, the volume of the image of a Borel set under a map differentiable within the set is bounded above by the integral of the absolute determinant of its chosen derivatives. With injectivity, the weighted source measure transforms into volume restricted to the image. Units 17 and 19 use this analytic measure transformation result to integrate densities and measure images.}
+\sub{Differential identities}
+\prose{A twice continuously differentiable function has a symmetric second derivative. For a field on a closed box, the divergence theorem equates total outward flux with the integral of divergence under the regularity conditions in Unit 37. The proof of the surface formula in Unit 44 reduces it to this box calculation. For complex line integrals we use the elementary circle integral of $1/(z-c)$ in Unit 40.}
+\vfill\scopenote{The course treats measure theory and several general existence theorems as background. It gives the relevant hypotheses and conclusions at the point of use.}
+}
+\slot{Lean}{Lean 4}{A reading guide}{
+\pdfbookmark[0]{Reading Lean}{Leanmark}
+\smalltop{OPTIONAL FORMAL TRACK}\bigtitle{How to read a declaration}
+\prose{A declaration starts with a name. Parentheses bind inputs and hypotheses. What follows the final colon is the proposition to be proved. The expression after the assignment gives its proof. The keyword \texttt{by} starts a tactic proof. A direct reference to a theorem supplies a proof term instead.}
+\sub{Read the entire type first}
+\prose{In Unit 1 the fiber criterion takes a linear map $T$ and inputs $x,y$. The type says that $Tx=Ty$ is equivalent to membership of $x-y$ in the kernel. Its rewriting steps replace kernel membership by a zero equation, distribute $T$ over subtraction, and reduce the zero difference to equality. The English proof explains why all three rewrites are reversible.}
+\sub{Common proof steps}
+\prose{\texttt{intro} assumes an input or a premise. \texttt{constructor} separates a conjunction or two implications. \texttt{obtain} unpacks an existing fact, often an existence proof. \texttt{apply} reduces the goal to hypotheses of a known implication. \texttt{exact} supplies a term of the required type.}
+\blank{7pt}
+\prose{\texttt{rw} rewrites using an equality or equivalence. \texttt{simp} normalizes using proved identities. \texttt{ring} proves polynomial identities by normalizing both sides. \texttt{linarith} combines linear inequalities. These tactics construct terms that are checked by the kernel.}
+\sub{Read partial operations carefully}
+\prose{The expression \texttt{fderiv} denotes a chosen derivative and can have a default value when differentiation fails. A \texttt{HasFDerivAt} or differentiability hypothesis guarantees the intended meaning. The real-valued integral also has a default value, zero, for nonintegrable inputs. Look for an integrability proof before treating a numerical equality as an existence statement.}
+\vfill\scopenote{Shared variables and definitions are printed in the \jumpto{H1}{appendix}. The Verso source holds the imports and all declarations in one file.}
+}

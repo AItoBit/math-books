@@ -71,9 +71,9 @@ _COVERS = {
     ),
     "Manifolds": (
         "Analysis on Manifolds",
-        "A change of coordinates can straighten a level set or reverse an orientation. "
-        "Track the effect on tangent vectors, covectors and integrals, then see interior "
-        "edges cancel in a proof of Stokes’ theorem on a fan of triangles.",
+        "Why does reversing a path change work but leave its length alone? "
+        "Build 14 models, then explore 44 units on differentiation, integration, "
+        "forms and geometry. Follow the signs from a triangle to a surface patch.",
     ),
     "AbstractAlgebra": (
         "Abstract Algebra",

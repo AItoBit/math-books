@@ -30,6 +30,7 @@ import library
 import year2
 import manifolds_site
 import finite_site
+import complex_site
 import third_year
 from study_site import stage_courses
 import json
@@ -55,7 +56,7 @@ BOOKS = {
     "Manifolds": ("Manifolds.pdf", json.loads(manifolds_site.MAP.read_text(encoding="utf-8"))["pages"], 26),
     "AbstractAlgebra": ("AbstractAlgebra.pdf", 23, 18),
     "FiniteProbability": ("FiniteProbability.pdf", finite_site.EDITION["pages"], len(finite_site.EDITION["chapters"])),
-    "ComplexPlane": ("ComplexPlane.pdf", 23, 14),
+    "ComplexPlane": ("ComplexPlane.pdf", 42, 24),
     "NumericalLinearAlgebra": ("NumericalLinearAlgebra.pdf", 20, 15),
     "LinearOptimization": ("LinearOptimization.pdf", 19, 13),
     "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 222, 23),
@@ -203,7 +204,8 @@ if __name__ == "__main__":
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     finite_checks = finite_site.preflight()
     BOOKS.update(year4.books())
-    modules = sorted(set(year2.dependencies()) | set(year4.dependencies()) | set(third_year.dependencies())
+    modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
+                     | set(year2.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
@@ -226,6 +228,7 @@ if __name__ == "__main__":
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
     manifolds_site.stage(OUT, second_year)
+    complex_site.stage(OUT, second_year)
     stage_courses(OUT, report)
     linear_site.stage(OUT, linear_report)
     first_site.stage(OUT, "Geometry")

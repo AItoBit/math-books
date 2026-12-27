@@ -6,14 +6,13 @@ import json
 import re
 import shutil
 
-from year2 import ROOT, qualified, read
+from year2 import ROOT, qualified, read, inspect
 
 MAP = ROOT / "tools/print-map/Manifolds.json"
 MANUSCRIPT = ROOT / "MathBooks/Manifolds.lean"
 
 
-def stage(out, results):
-    courses, audit = results
+def stage(out, audit):
     info = json.loads(MAP.read_text(encoding="utf-8"))
     index = out / "verification/Manifolds"
     index.mkdir(exist_ok=True, parents=True)
@@ -25,7 +24,7 @@ def stage(out, results):
         raise ValueError("Check Manifolds PDF links against the typeset edition")
     chapters = defaultdict(list)
     checked = {}
-    for entry in courses["Manifolds"]:
+    for entry in inspect("Manifolds", source):
         name = qualified("Manifolds", entry)
         page = info["results"][name]
         ch = entry.lesson

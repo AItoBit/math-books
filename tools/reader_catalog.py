@@ -89,9 +89,9 @@ _COVERS = {
     ),
     "ComplexPlane": (
         "The Complex Plane",
-        "Multiplication by a complex number combines a rotation and a change of scale. "
-        "Starting from this geometry, compare directional derivatives, integrate along "
-        "polygonal paths and map the upper half-plane onto the disc.",
+        "Why does a trip around a circle detect a pole? Begin with rotations and "
+        "rational pairs. Work through logarithms, the Cayley map and geometric series "
+        "to recover a holomorphic function from its boundary values.",
     ),
     "NumericalLinearAlgebra": (
         "Numerical Linear Algebra",

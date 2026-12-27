@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 import argparse
+import difflib
 import re
 import subprocess
 
@@ -38,7 +39,8 @@ def qualified(module, entry):
 
 
 def dependencies():
-    return re.findall(r"^import (Mathlib[\w.]*)", read("Manifolds"), re.M)
+    return sorted({name for module in SEMESTERS
+                   for name in re.findall(r"^import (Mathlib[\w.]*)", read(module), re.M)})
 
 
 def inspect(module, source):
@@ -138,12 +140,12 @@ def check(update=False):
     if update:
         index.write_text(report, encoding="utf-8", newline="\n")
     elif report != index.read_text(encoding="utf-8"):
-        from difflib import unified_diff
-        print("\n".join(unified_diff(index.read_text(encoding="utf-8").splitlines(),
-                                     report.splitlines(), n=1)))
+        print("\n".join(difflib.unified_diff(
+            index.read_text(encoding="utf-8").splitlines(), report.splitlines(),
+            fromfile="Verification.md", tofile="Lean output", lineterm="")))
         raise ValueError("Stale proof index. Run python tools/year2.py --update and review the diff.")
     print(f"Checked {len(deps)} declarations. Axioms: {sorted(set().union(*deps.values()))}")
-    return courses, deps
+    return deps
 
 
 if __name__ == "__main__":

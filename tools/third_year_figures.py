@@ -1,6 +1,7 @@
 """The same vector figures are used by the printed and web editions."""
 from math import cos, sin, pi, exp
 from html import escape
+from fourier_figures import PANELS, panel
 
 INK, SEA, RUST, GRID = "#153744", "#08736e", "#ae4229", "#c5d8d7"
 FIGURES = {
@@ -17,6 +18,7 @@ FIGURES = {
 
 
 EXTRA = {
+    "Inference": (8, "An optimal test for each size budget", "Start with record 11. Then spend the next half unit of size on the two mixed records. The last quarter goes to 00. The successive slopes are 9/4, 3/4 and 1/4."),
     "Probability": (12, "A moving pulse", "Read a column for pointwise convergence. Every row still contains one error of size one. Counting measure gives that single point mass one."),
     "Topology": (9, "Two witnesses in a single fiber", "For the map x ↦ 3x² + 2, the inputs at −1 and 1 map to 5. Restricting the input to the right half gives the same range on this interval."),
     "Loops": (11, "Two winding numbers", "Identify opposite sides of the square. A lift of the same path in the plane crosses two horizontal units and one vertical unit. Its displacement is (2,1)."),
@@ -42,7 +44,9 @@ def drawing(module):
     def arc(x, y, radius):
         line([(x + radius*cos(j*pi/64), y + radius*sin(j*pi/64)) for j in range(129)], SEA)
 
-    if module == "ProbabilityPanel":
+    if module.startswith("FourierCh"):
+        panel(int(module[9:]), line, dot, label, (INK, SEA, RUST, GRID))
+    elif module == "ProbabilityPanel":
         label(18, 19, "Stage")
         label(379, 19, "Point")
         for i in range(7):
@@ -167,6 +171,26 @@ def drawing(module):
         label(32, 16, "Failure probability")
         label(231, 43, "Tail from trial 4", SEA)
         line([(148, 57), (148, 48), (399, 48), (399, 57)], SEA, 1)
+    elif module == "InferencePanel":
+        def roc(size, power):
+            return 50 + 240*size, 123 - 104*power
+        line([roc(0, 1.06), roc(0, 0), roc(1.05, 0)], INK, 1)
+        knots = [(0, 0), (.25, 9/16), (.75, 15/16), (1, 1)]
+        for a, b in knots[1:]:
+            line([roc(0, b), roc(a, b), roc(a, 0)], GRID, .9)
+            label(roc(a, 0)[0]-7, 139, { .25: "1/4", .75: "3/4", 1: "1" }[a])
+        line([roc(*k) for k in knots], SEA, 2.4)
+        for k in knots:
+            dot(*roc(*k), RUST, 3)
+        label(34, 138, "0")
+        label(9, 68, "9/16")
+        label(8, 30, "15/16")
+        label(32, 17, "1")
+        label(52, 11, "Power", SEA)
+        label(310, 127, "Size", SEA)
+        label(316, 29, "Reject in order")
+        for i, t in enumerate(["1.   Two defects", "2.   One defect", "3.   No defects"]):
+            label(316, 50+21*i, t, RUST)
     elif module == "Inference":
         line([(44, 8), (44, 126), (420, 126)], GRID)
         line([(54, 106.32), (399, 39.88)], SEA, 2.3)
@@ -258,7 +282,10 @@ def drawing(module):
 
 
 def svg(module):
-    _, title, desc = (EXTRA if module.endswith("Panel") else FIGURES)[module.removesuffix("Panel")]
+    if module.startswith("FourierCh"):
+        title, desc = PANELS[int(module[9:])]
+    else:
+        _, title, desc = (EXTRA if module.endswith("Panel") else FIGURES)[module.removesuffix("Panel")]
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 146" role="img">',
            f'<title>{escape(title)}</title><desc>{escape(desc)}</desc>',
            '<rect width="450" height="146" fill="#ffffff"/>']

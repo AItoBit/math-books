@@ -130,6 +130,7 @@ def refresh(report):
     set_text('MathBooks.lean',numbers(get('MathBooks.lean')))
     set_text('README.md',numbers(get('README.md')))
     md = get('Verification.md')
+    md = re.sub(r'comprises [\d,]+ named results',f'comprises {len(deps)} named results',md)
     md = re.sub(r'checked \d+ named results',f'checked {len(deps)} named results',md)
     md = re.sub(r'no axioms for \d+ results',f'no axioms for {sum(not a for a in deps.values())} results',md)
     rows = ['## Probability and Measure','',f'Source digest · `{route["source"]}`','']

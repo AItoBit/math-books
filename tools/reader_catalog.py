@@ -137,9 +137,9 @@ _COVERS = {
     ),
     "Fourier": (
         "Fourier Analysis",
-        "A plucked string produces many frequencies at once. Follow the amplitudes "
-        "and phases of its overtones into mean square reconstruction, then compare "
-        "Fourier analysis on a circle, a line and a finite group.",
+        "Which overtones disappear when a string is plucked a third of the way along? "
+        "Compare sharp cutoffs with Cesàro means, identify tones that give identical "
+        "samples and prove when a noisy filtered signal can be recovered reliably.",
     ),
     "Numerical": (
         "Numerical Analysis",
@@ -155,8 +155,8 @@ _COVERS = {
     ),
     "Inference": (
         "Statistical Inference",
-        "How much of a sample must we retain to estimate an unknown parameter? "
-        "Finite models connect data reduction and squared loss to hypothesis tests, "
+        "Which records should trigger an alarm? Work out exactly how much power a test can buy. "
+        "Follow a pair of observations through sufficiency, estimation, testing, "
         "confidence coverage, consistency and the geometry of least squares.",
     ),
     "AlgebraicTopology": (

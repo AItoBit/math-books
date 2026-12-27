@@ -2138,12 +2138,12 @@ theorem sampleMeanCLT {Ω : Type*} [MeasurableSpace Ω]
     change d ^ 2 = (Var[X 0; P].toNNReal : ℝ)
     rw [Real.coe_toNNReal _ hv.le]
     exact Real.sq_sqrt hv.le
-  -- Multiplying a standard Gaussian by d recovers the observation variance.
   have hG : HasLaw (id : ℝ → ℝ) (gaussianReal 0 1) (gaussianReal 0 1) :=
     HasLaw.id
   have hY : HasLaw (fun x : ℝ ↦ d * x) (gaussianReal 0 Var[X 0; P].toNNReal)
       (gaussianReal 0 1) := by
-    simpa only [id_eq, mul_zero, mul_one, hVar] using gaussianReal_const_mul hG d
+    rw [← hVar]
+    simpa only [id_eq, mul_zero, mul_one] using gaussianReal_const_mul hG d
   have hSum := tendstoInDistribution_inv_sqrt_mul_sum_sub (X := X) hY h₂ hi he
   -- Divide both random variables by the same nonzero constant.
   have hScale := hSum.continuous_comp (g := fun x : ℝ ↦ x / d)

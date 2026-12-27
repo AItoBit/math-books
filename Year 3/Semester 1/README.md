@@ -6,7 +6,7 @@
 | --- | ---: | ---: | --- | --- | --- |
 | [Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/) | 14 | 120 | [58 pages](Probability.pdf) | [Source](../../MathBooks/Probability.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0) |
 | [General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/) | 15 | 155 | [69 pages](Topology.pdf) | [Source](../../MathBooks/Topology.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0) |
-| [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/MathBooks/Loops/) | 12 | 85 | [47 pages](Loops.pdf) | [Source](../../MathBooks/Loops.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Loops/0) |
+| [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/MathBooks/Loops/) | 12 | 112 | [80 pages](Loops.pdf) | [Source](../../MathBooks/Loops.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Loops/0) |
 | [Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/) | 16 | 97 | [47 pages](Equations.pdf) | [Source](../../MathBooks/Equations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0) |
 
 ## Probability and Measure
@@ -46,18 +46,20 @@
 
 ## Loops, Surfaces and Coverings
 
-1. [Counting full turns](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=1) · [PDF p. 4](Loops.pdf#page=4) · [6 results](https://aitobit.github.io/math-books/verification/#Loops-1)
-2. [Two sides of a round circle](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=2) · [PDF p. 7](Loops.pdf#page=7) · [5 results](https://aitobit.github.io/math-books/verification/#Loops-2)
-3. [Gluing groups along a common part](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=3) · [PDF p. 10](Loops.pdf#page=10) · [5 results](https://aitobit.github.io/math-books/verification/#Loops-3)
-4. [A square with paired edges](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=4) · [PDF p. 12](Loops.pdf#page=12) · [5 results](https://aitobit.github.io/math-books/verification/#Loops-4)
-5. [Which coverings are the same?](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=5) · [PDF p. 15](Loops.pdf#page=15) · [6 results](https://aitobit.github.io/math-books/verification/#Loops-5)
-6. [Trees and the count of independent loops](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=6) · [PDF p. 19](Loops.pdf#page=19) · [6 results](https://aitobit.github.io/math-books/verification/#Loops-6)
-7. [Deforming an entire family of maps](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=7) · [PDF p. 22](Loops.pdf#page=22) · [10 results](https://aitobit.github.io/math-books/verification/#Loops-7)
-8. [Changing the base point and the space](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=8) · [PDF p. 26](Loops.pdf#page=26) · [10 results](https://aitobit.github.io/math-books/verification/#Loops-8)
-9. [From local sheets to lifted paths](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=9) · [PDF p. 30](Loops.pdf#page=30) · [13 results](https://aitobit.github.io/math-books/verification/#Loops-9)
-10. [Detecting holes and comparing covers](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=10) · [PDF p. 34](Loops.pdf#page=34) · [10 results](https://aitobit.github.io/math-books/verification/#Loops-10)
-11. [The disk and the torus](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=11) · [PDF p. 39](Loops.pdf#page=39) · [3 results](https://aitobit.github.io/math-books/verification/#Loops-11)
-12. [Free groups and the index of a subgroup](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=12) · [PDF p. 42](Loops.pdf#page=42) · [6 results](https://aitobit.github.io/math-books/verification/#Loops-12)
+[Reading routes](Loops.pdf#page=3) · [Practice](Loops.pdf#page=76) · [Subjects and constructions](Loops.pdf#page=77) · [Declaration index](Loops.pdf#page=78) · [Verification](Loops.pdf#page=80) · [Editorial review](../../reviews/Loops.md)
+
+1. [Counting full turns](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=1) · [PDF p. 4](Loops.pdf#page=4) · [8 results](https://aitobit.github.io/math-books/verification/#Loops-1)
+2. [Two sides of a round circle](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=2) · [PDF p. 9](Loops.pdf#page=9) · [7 results](https://aitobit.github.io/math-books/verification/#Loops-2)
+3. [Gluing groups along a common part](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=3) · [PDF p. 15](Loops.pdf#page=15) · [7 results](https://aitobit.github.io/math-books/verification/#Loops-3)
+4. [A square with paired edges](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=4) · [PDF p. 19](Loops.pdf#page=19) · [7 results](https://aitobit.github.io/math-books/verification/#Loops-4)
+5. [Which coverings are the same?](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=5) · [PDF p. 24](Loops.pdf#page=24) · [7 results](https://aitobit.github.io/math-books/verification/#Loops-5)
+6. [Trees and the count of independent loops](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=6) · [PDF p. 30](Loops.pdf#page=30) · [9 results](https://aitobit.github.io/math-books/verification/#Loops-6)
+7. [Deforming an entire family of maps](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=7) · [PDF p. 36](Loops.pdf#page=36) · [12 results](https://aitobit.github.io/math-books/verification/#Loops-7)
+8. [Changing the base point and the space](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=8) · [PDF p. 42](Loops.pdf#page=42) · [11 results](https://aitobit.github.io/math-books/verification/#Loops-8)
+9. [From local sheets to lifted paths](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=9) · [PDF p. 48](Loops.pdf#page=48) · [16 results](https://aitobit.github.io/math-books/verification/#Loops-9)
+10. [Detecting holes and comparing covers](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=10) · [PDF p. 55](Loops.pdf#page=55) · [12 results](https://aitobit.github.io/math-books/verification/#Loops-10)
+11. [The disk and the torus](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=11) · [PDF p. 64](Loops.pdf#page=64) · [7 results](https://aitobit.github.io/math-books/verification/#Loops-11)
+12. [Free groups and the index of a subgroup](https://aitobit.github.io/math-books/MathBooks/Loops/?chapter=12) · [PDF p. 70](Loops.pdf#page=70) · [9 results](https://aitobit.github.io/math-books/verification/#Loops-12)
 
 ## Differential Equations and Boundary Data
 

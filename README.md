@@ -60,7 +60,9 @@ The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each les
 
 ## [Year 3](Year%203)
 
-These nine English volumes cover **122 chapters and 927 named Lean proofs**. Each of the 170 exercises and 108 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
+These nine English volumes cover **122 chapters and 983 named Lean proofs**. Each of the 192 exercises and 109 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
+
+The second edition of [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/read/loops/) follows a loop from the circle to the sewn square. It includes 35 exercises, 13 workshops and a [subject index](Year%203/Semester%201/Loops.pdf#page=77). Read the page reviews for [Loops](reviews/Loops.md) and [Discrete Mathematics](reviews/Discrete-213.md).
 
 ### [Semester 1](Year%203/Semester%201)
 

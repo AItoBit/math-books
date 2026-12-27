@@ -103,7 +103,7 @@ class Book:
         self.y = 74
 
     def need(self,h):
-        if self.y+h > (785 if self.module == "Loops" else 800):
+        if self.y+h > {"Loops": 785, "Inference": 783}.get(self.module, 800):
             self.new()
 
     def emit(self,*op):
@@ -145,15 +145,18 @@ class Book:
         text = re.sub(r"^--.*\n?", "", text.strip(), flags=re.M)
         if not text.strip() or re.fullmatch(r"(end[^\n]*\s*)+",text):
             return
+        # Give long proofs more room in the finite-experiments edition.
+        larger = self.module == "Inference"
+        step, size, limit = (13, 9.2, 89) if larger else (12, 8.05, 100)
         lines = []
         for line in text.splitlines():
-            lines.extend(textwrap.wrap(line, width=100, subsequent_indent="    ",
+            lines.extend(textwrap.wrap(line, width=limit, subsequent_indent="    ",
                                        replace_whitespace=False, drop_whitespace=True,
                                        break_on_hyphens=False) or [""])
         for j in range(0,len(lines),54):
             block = lines[j:j+54]
-            self.need(12*len(block)+22)
-            self.emit("box",LEFT-6,self.y-11,WIDTH+12,len(block)*12+10,LIGHT)
+            self.need(step*len(block)+22)
+            self.emit("box",LEFT-6,self.y-11,WIDTH+12,len(block)*step+10,LIGHT)
             self.y += 2
             for line in block:
                 name = re.match(r"^(?:theorem|lemma) ([^\s(:{]+)",line)
@@ -162,8 +165,8 @@ class Book:
                     self.constructions[obj[1]] = len(self.pages)
                 if name:
                     self.results[name[1]] = len(self.pages)
-                self.text(LEFT+2,self.y,line,MONO,8.05,SEA if name else INK)
-                self.y += 12
+                self.text(LEFT+2,self.y,line,MONO,size,SEA if name else INK)
+                self.y += step
             self.y += 17
 
     def figure(self, extra=False):
@@ -190,24 +193,37 @@ class Book:
         self.text(LEFT,91,"Reading routes",TITLE,25)
         self.y = 125
         src = (ROOT / "MathBooks" / (self.module+".lean")).read_text(encoding="utf-8")
-        chunks = re.split(r"/-!(.*?)-/",src,flags=re.S)
-        for idx,block in enumerate(chunks):
+        blocks = re.split(r"/-!(.*?)-/",src,flags=re.S)
+        for idx,block in enumerate(blocks):
             if idx%2 == 0:
                 for chunk in re.split(r"\n\n+",block.strip()):
                     self.code(chunk)
                 continue
-            parts = re.split(r"\n\s*\n",block.strip())
-            for j,part in enumerate(parts):
+            paragraphs = re.split(r"\n\s*\n",block.strip())
+            if self.module == "Inference" and self.ch and not block.strip().startswith("##"):
+                # Measure the actual typeset argument and its code before deciding
+                # whether to keep them on the same page. Discard the trial layout.
+                from copy import copy
+                trial = copy(self)
+                trial.pages, trial.results, trial.scope = [], {}, {}
+                trial.new()
+                for paragraph in paragraphs:
+                    trial.para(paragraph)
+                for chunk in re.split(r"\n\n+",blocks[idx+1].strip()):
+                    trial.code(chunk)
+                if len(trial.pages) == 1 and (trial.y <= 610 or "Scope." in block):
+                    self.need(trial.y - 74 - 5)
+            for j,part in enumerate(paragraphs):
                 if self.module == "Loops" and re.match(r"^(Theorem|Exercise|Example|Lemma|Workshop|Proposition|Corollary)\. ",part):
                     # Reserve enough space for a short argument and its Lean listing.
                     group = []
-                    for para in parts[j:]:
+                    for para in paragraphs[j:]:
                         if group and re.match(r"^(Theorem|Exercise|Example|Lemma|Workshop|Proposition|Corollary)\. ", para):
                             break
                         group.append(para)
                     height = sum(26 + 15.6*len(list(wrap(para, BODY, 11.6, WIDTH-14))) for para in group)
-                    if len(group) + j == len(parts):
-                        code = chunks[idx+1].strip()
+                    if len(group) + j == len(paragraphs):
+                        code = blocks[idx+1].strip()
                         extra = 12 * sum(max(1, (len(l)+94)//95) for l in code.splitlines()) + 26
                         if height + extra <= 490:
                             height += extra
@@ -254,6 +270,33 @@ class Book:
             self.text(x,y,n,MONO,z,SEA)
             self.text(x+221,y,str(p),BOLD,10)
             self.emit("link",x,y-12,239,17,p)
+        if self.module == "Inference":
+            self.sec = "Subject index"
+            self.subject = len(self.pages)+1
+            self.new()
+            self.text(LEFT,94,self.sec,TITLE,25)
+            self.text(LEFT,124,"Select a topic to go to its mathematical argument and formal proof.",SANS,11,DIM)
+            topics = [
+                ("Analysis of variance", "lab_anova"), ("Bayes’ rule", "test_posterior"),
+                ("Bernoulli moments", "bernoulli_moments"), ("Bias and variance", "pair_risk_decomposition"),
+                ("Binomial recognition", "recognize_binomial_pair"), ("Calibration", "lab_calibration"),
+                ("Conditional distribution", "pair_conditional_order"), ("Confidence level", "trial_confidence"),
+                ("Consistency", "risk_uniform_cutoff"), ("Covariance", "count_variance"),
+                ("Curvature", "line_second_difference"), ("Identifiability", "recover_prevalence"),
+                ("Independence", "binary_independence"), ("Least squares", "line_unique_fit"),
+                ("Likelihood factorization", "pair_count_factorization"), ("Mean squared error", "pair_risk_split"),
+                ("Pooling", "pair_pooling_gain"), ("Power", "most_powerful_pair"),
+                ("Randomized test", "quarter_randomization"), ("Residuals", "line_normal_equations"),
+                ("Sample variance", "pair_sample_variance"), ("Sufficiency", "first_observation_insufficient"),
+                ("Tail bound", "risk_tail_bound"), ("Weighted average", "mean_affine"),
+            ]
+            for j,(topic,name) in enumerate(topics):
+                y=162+26*j
+                page=self.results[name]
+                self.text(LEFT,y,topic,BODY,11.8)
+                self.text(282,y,name,MONO,9,SEA)
+                self.text(RIGHT-20,y,str(page),BOLD,11,RUST)
+                self.emit("link",LEFT,y-15,WIDTH,24,page)
         self.sec = "Verification"
         self.new()
         self.ver = len(self.pages)
@@ -296,6 +339,8 @@ class Book:
         if self.module == "Loops":
             rows.extend([("", "Practice by chapter", self.work), ("", "Subjects and constructions", self.guide)])
         rows.extend([("","Declaration index",self.idx),("","Verification",self.ver)])
+        if self.module == "Inference":
+            rows.insert(-1, ("","Subject index",self.subject))
         for i,(label,title,page) in enumerate(rows):
             y=185+i*min(39, 585 // (len(rows)-1))
             self.emit("box",LEFT,y-22,WIDTH,.7,GRID)
@@ -394,7 +439,8 @@ class Book:
                     pdf.drawPath(path,stroke=1,fill=int(fill!="none"))
         for pg,(ch,title,ops) in enumerate(self.pages,1):
             pdf.bookmarkPage(f"p{pg}")
-            if pg in [1,2,3,self.idx,self.ver] or pg in self.starts.values() or (self.module == "Loops" and pg in [self.work, self.guide]):
+            if (pg in [1,2,3,self.idx,self.ver,getattr(self,"subject",None)] or pg in self.starts.values()
+                    or (self.module == "Loops" and pg in [self.work, self.guide])):
                 pdf.addOutlineEntry((f"{ch}. " if ch else "")+title, f"p{pg}")
             if pg==1:
                 box(0,0,W,H,"#f6f7f2")
@@ -428,6 +474,22 @@ class Book:
                 for kind,*args in ops:
                     {"figure":figure,"box":box,"text":txt,"link":link,
                      "url":lambda x,y,w,h,u: pdf.linkURL(u,(x,H-y-h,x+w,H-y),relative=0,thickness=0)}[kind](*args)
+                if ch and self.module == "Inference":
+                    scope = [
+                        "Conditioning requires positive report mass.",
+                        "Interpret weights as probabilities only for 0 ≤ p ≤ 1.",
+                        "Repeated trials use a common success probability and independent draws.",
+                        "A binary joint law needs four nonnegative cell masses.",
+                        "Two ordered independent observations share a common success rate.",
+                        "Condition only on counts with positive probability.",
+                        "Squared loss for an estimator based on a pair of trials.",
+                        "Two simple hypotheses with rejection probabilities between zero and one.",
+                        "Coverage averages over records at a fixed parameter.",
+                        "Check both the risk hypothesis and the order of the quantifiers.",
+                        "Two groups of two readings. The identity requires no distributional model.",
+                        "Least squares at the three fixed inputs −1, 0 and 1.",
+                    ][ch-1]
+                    txt(LEFT,801,"SCOPE    /    "+scope,SANS,9.3,DIM)
                 if ch and self.module == "Loops":
                     from loops_figures import LIMITS
                     txt(LEFT,802,LIMITS[ch-1],SANS,9,DIM)

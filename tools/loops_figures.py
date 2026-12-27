@@ -34,7 +34,7 @@ def draw(n, line, dot, label, ink, sea, rust, grid):
         line([(147,73),(375,73)], ink)
         for x,t in [(147,"0"), (203,"r"), (375,"z")]:
             dot(x,73,rust if x==203 else ink)
-            label(x-3,93,t)
+            label(x-16 if x==203 else x-3,93,t)
         label(125,52,"Interior",sea)
         label(300,52,"Exterior",sea)
         label(221,117,"Boundary crossing",rust)
@@ -102,7 +102,7 @@ def draw(n, line, dot, label, ink, sea, rust, grid):
         label(212,105,"3. Follow p",sea)
         for x,t in [(157,"x"),(362,"y")]:
             dot(x,73,ink)
-            label(x-3,94,t)
+            label(x+7 if x==157 else x-3,94,t)
     elif n == 9:
         for y,t,c in [(20,"Sheet A",sea),(60,"Sheet B",rust),(122,"U",ink)]:
             line([(121,y),(323,y)],c,2)

@@ -156,8 +156,8 @@ _COVERS = {
     ),
     "Inference": (
         "Statistical Inference",
-        "How much of a sample must we retain to estimate an unknown parameter? "
-        "Finite models connect data reduction and squared loss to hypothesis tests, "
+        "Which records should trigger an alarm? Work out exactly how much power a test can buy. "
+        "Follow a pair of observations through sufficiency, estimation, testing, "
         "confidence coverage, consistency and the geometry of least squares.",
     ),
     "AlgebraicTopology": (

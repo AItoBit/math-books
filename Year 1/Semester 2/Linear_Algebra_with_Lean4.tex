@@ -314,7 +314,7 @@
 \draw[accent,very thick,->] (0,0)--(1,2) node[above left]{$u$};
 \draw[warm,very thick,->] (0,0)--(1,-1) node[right]{$w$};
 \draw[accent,dashed,thick] (1,2)--(3,6) node[above]{$3u$};
-\draw[warm,very thick,->] (3,6)--(4,5);\draw[ocean,very thick,->] (0,0)--(4,5) node[right]{$v$};
+\draw[warm,very thick,->] (3,6)--(4,5) node[midway,above right]{$w$};\draw[ocean,very thick,->] (0,0)--(4,5) node[right]{$v$};
 \fill[ink] (4,5) circle (2pt);
 \node[below left] at (0,0) {$0$};\node[anchor=west] at (6.6,4.7) {$u=(1,2),\qquad w=(1,-1)$};
 \node[anchor=west] at (6.6,3.05) {$v=(4,5)$};
@@ -375,7 +375,7 @@ theorem fiveFromEight (T : (Fin 8 → ℝ) →ₗ[ℝ] (Fin 6 → ℝ))
 \end{Verbatim}
 \end{tcolorbox}
 \par\vspace{10pt}
-\textblock{The map has eight input coordinates and six output coordinates. Its rank is five. The proof uses the general theorem, substitutes the given rank and the dimension of the coordinate domain, and finishes the natural-number arithmetic with omega.}
+\textblock{The eight coordinate vectors span because each input is the sum of its entries times these vectors. A zero sum forces every coefficient to vanish. Thus \local{co11}{coordinateDimension} gives 8. Substituting rank 5 leaves the natural-number equation $5+k=8$ for omega.}
 \par\vspace{11pt}
 \begin{tcolorbox}[colback=pale,colframe=pale,coltext=ink,boxrule=0pt,arc=1mm,left=4pt,right=4pt,top=10pt,bottom=10pt,boxsep=0pt,before skip=0pt,after skip=0pt]\centering\ensuremath{\displaystyle \underbrace{5}_{\dim\operatorname{im} T}+\underbrace{\dim\ker T}_{\text{unknown}}=\underbrace{8}_{\dim V}\qquad\Longrightarrow\qquad\dim\ker T=3}\end{tcolorbox}
 \par\vspace{14pt}
@@ -389,7 +389,7 @@ theorem fiveFromEight (T : (Fin 8 → ℝ) →ₗ[ℝ] (Fin 6 → ℝ))
 \par\vspace{5pt}
 \bigtitle{The ambient spaces}
 \par\vspace{6pt}
-\lead{These declarations supply the namespace and common hypotheses for the course. They supply the context of the shorter code blocks throughout this book.}
+\lead{In a new file, write \texttt{import MathBooks.Operators} to reuse the results. The \href{https://github.com/AItoBit/math-books/blob/9a006f37777313510fa7e1e615030ff24bb77648/MathBooks/Operators.lean}{\textcolor{jade}{complete imports}} precede the shared context below.}
 \par\vspace{15pt}
 \thinrule
 \par\vspace{12pt}
@@ -411,13 +411,13 @@ variable \{H : Type\} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 \textblock{A name inside braces is usually inferred from the arguments. In a theorem about x and y in V, Lean supplies the relevant additive and scalar structures. A theorem using real numbers directly may need none of the generic parameters. Run the type check on page 247 to inspect every parameter.}
 \par\vspace{17pt}
 \lab{MAPS AND BASES}
-\textblock{V →ₗ[K] W denotes a K-linear map. End K V denotes an endomorphism. A linear equivalence has an inverse included in its data. Basis ι K V denotes a basis indexed by ι. In a finite matrix, the indices can be any finite types, even when they are not consecutive integers.}
+\textblock{V →ₗ[K] W denotes a K-linear map. End K V denotes an endomorphism. A linear equivalence has an inverse included in its data. Basis ι K V denotes a basis indexed by ι. Fintype lists a finite type’s elements, such as row indices. FiniteDimensional means a space has a finite basis. The real plane has infinitely many vectors.}
 \par\vspace{17pt}
 \lab{SUBSPACES}
 \textblock{Submodule K V represents a linear subspace. Its order is inclusion. The bottom element is the zero subspace. The top is the whole space. The meet is intersection, the join is sum and the quotient symbol forms a space of cosets. A vector of a subspace carries a proof of membership.}
 \par\vspace{17pt}
 \lab{HOW TO REPLAY A PROOF}
-\textblock{Open the supplied Lean file in the project. Find the theorem by name and place the cursor after each tactic. Each practice page includes the example proof. The formal page gives the four remaining proofs. Use the complete source when replaying a proof, since a later declaration can depend on an earlier one.}
+\textblock{Open the \href{https://github.com/AItoBit/math-books/blob/9a006f37777313510fa7e1e615030ff24bb77648/MathBooks/Operators.lean}{\textcolor{jade}{Lean source}} in the project. Find the theorem by name and place the cursor after each tactic. Each practice page includes the example proof. The formal page gives the four remaining proofs. Use the complete source when replaying a proof, since a later declaration can depend on an earlier one.}
 \par\vspace{17pt}
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{ch01}{Lesson 01}\hfill\local{verify}{Reproduce the build}}
 \colorlet{accent}{jade}
@@ -1264,7 +1264,7 @@ theorem diagonalPairSplit (a b x y : ℝ) : (a,a) + (b,-b) = (x,y) ↔
 \lab{CHECK YOUR ARGUMENT}
 \textblock{An equation giving a necessary condition is only half of a solution. Substitute the resulting coefficients to show that they really work. In a cancellation argument, specify exactly which factor is nonzero.}
 \par\vspace{11pt}
-\manchet{For each solution give yourself two points for the hypotheses, five for the central argument, two for handling special cases or checking the calculation and one for the exact conclusion.}
+\manchet{Give 2 points for hypotheses, 4 for the argument, 2 for a check by substitution or a boundary case and 2 for matching both directions of the result to the formal statement.}
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{part1}{Return to chapter}\qquad\local{lab1}{Workshop 1}\hfill \local{part2}{Next chapter}}
 \colorlet{accent}{ocean}
 \newpageat{part2}{0}{02   Bases and dimension}
@@ -2098,7 +2098,7 @@ theorem sameDimensionInclusion (S T : Submodule K V) [FiniteDimensional K T]
 \smallnote{\local{pr08}{Solution 08.4}\enspace / \enspace \local{co08}{Lean 4 proof}\hfill Solution p. 34   /   Lean p. 35}
 \par\vspace{15pt}
 \lab{QUESTION  3}
-\textblock{Show that any independent subset S of a vector space is contained in the range of some basis.}
+\textblock{You may use Zorn’s lemma. Show that any independent subset S of a vector space extends to a basis.}
 \par\vspace{6pt}
 \smallnote{\local{pr10}{Solution 10.5}\enspace / \enspace \local{co10}{Lean 4 proof}\hfill Solution p. 40   /   Lean p. 41}
 \par\vspace{15pt}
@@ -2118,7 +2118,7 @@ theorem sameDimensionInclusion (S T : Submodule K V) [FiniteDimensional K T]
 \lab{CHECK YOUR ARGUMENT}
 \textblock{A spanning argument gives existence of coordinates. Linear independence supplies uniqueness. In a dimension comparison check the inclusion of spaces before using their equal dimensions.}
 \par\vspace{11pt}
-\manchet{For each solution give yourself two points for the hypotheses, five for the central argument, two for handling special cases or checking the calculation and one for the exact conclusion.}
+\manchet{In Question 3 give 2 points for the ordered family, 3 for the chain upper bound, 2 for maximality and 3 for proving spanning. Review the argument on p. 257.}
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{part2}{Return to chapter}\qquad\local{lab2}{Workshop 2}\hfill \local{part3}{Next chapter}}
 \colorlet{accent}{warm}
 \newpageat{part3}{0}{03   Linear transformations}
@@ -3734,7 +3734,7 @@ theorem dualMatrixTranspose
 \smallnote{\local{pr22}{Solution 22.4}\enspace / \enspace \local{co22}{Lean 4 proof}\hfill Solution p. 78   /   Lean p. 79}
 \par\vspace{15pt}
 \lab{QUESTION  5}
-\textblock{In finite bases B,C show that the matrix of f∨ in the corresponding dual bases is the transpose of the matrix of f.}
+\textblock{Let f map V to W linearly, with finite bases B of V and C of W. Give the direction and matrix size of f∨. Prove its matrix in the dual bases is the transpose of the matrix of f.}
 \par\vspace{6pt}
 \smallnote{\local{pr24}{Solution 24.5}\enspace / \enspace \local{co24}{Lean 4 proof}\hfill Solution p. 84   /   Lean p. 85}
 \par\vspace{15pt}
@@ -3744,7 +3744,7 @@ theorem dualMatrixTranspose
 \lab{CHECK YOUR ARGUMENT}
 \textblock{Draw the arrows before composing the maps. A dual arrow points in the opposite direction. In a rank calculation use the dimension of the source for rank plus nullity.}
 \par\vspace{11pt}
-\manchet{For each solution give yourself two points for the hypotheses, five for the central argument, two for handling special cases or checking the calculation and one for the exact conclusion.}
+\manchet{For Question 5 give 2 points for the reversed arrow, 2 for the matrix dimensions, 4 for evaluating on basis vectors and 2 for matching the entries.}
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{part3}{Return to chapter}\qquad\local{lab3}{Workshop 3}\hfill \local{part4}{Next chapter}}
 \colorlet{accent}{jade}
 \newpageat{part4}{0}{04   Polynomials}
@@ -4286,7 +4286,7 @@ theorem polyRealObstruction
 \par\vspace{5pt}
 \bigtitle{Division and roots}
 \par\vspace{6pt}
-\lead{Allow 75 minutes. Each question is worth ten points. These are selected exercises from the chapter. Write your own solution before opening either link.}
+\lead{Allow 75 minutes, ten points per question. Work over a field K in Questions 1–4. The zero polynomial has natural degree 0 and extended degree $-\infty$.}
 \par\vspace{15pt}
 \thinrule
 \par\vspace{12pt}
@@ -4321,7 +4321,7 @@ theorem polyRealObstruction
 \lab{CHECK YOUR ARGUMENT}
 \textblock{Separate the zero polynomial from every argument based on counting roots. When dividing polynomials, identify the remainder and verify the strict degree bound.}
 \par\vspace{11pt}
-\manchet{For each solution give yourself two points for the hypotheses, five for the central argument, two for handling special cases or checking the calculation and one for the exact conclusion.}
+\manchet{For Question 2 give 3 points for subtracting the two divisions, 4 for ruling out a nonzero multiple of the divisor and 3 for recovering both outputs.}
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{part4}{Return to chapter}\qquad\local{lab4}{Workshop 4}\hfill \local{part5}{Next chapter}}
 \colorlet{accent}{ocean}
 \newpageat{part5}{0}{05   Eigenvalues and invariant subspaces}
@@ -5728,7 +5728,7 @@ theorem commonBasisCommutes \{I : Type\} (S T : End K V)
 \smallnote{\local{pr35}{Solution 35.4}\enspace / \enspace \local{co35}{Lean 4 proof}\hfill Solution p. 121   /   Lean p. 122}
 \par\vspace{15pt}
 \lab{QUESTION  4}
-\textblock{Prove that a strictly row diagonally dominant complex matrix has nonzero determinant.}
+\textblock{Prove that a strictly row diagonally dominant complex square matrix has nonzero determinant. Would weak dominance suffice?}
 \par\vspace{6pt}
 \smallnote{\local{pr36}{Solution 36.4}\enspace / \enspace \local{co36}{Lean 4 proof}\hfill Solution p. 124   /   Lean p. 125}
 \par\vspace{15pt}
@@ -5741,9 +5741,9 @@ theorem commonBasisCommutes \{I : Type\} (S T : End K V)
 \thinrule
 \par\vspace{7pt}
 \lab{CHECK YOUR ARGUMENT}
-\textblock{Apply an operator identity to an arbitrary eigenvector before changing coordinates. In the last problem, equality on a common basis implies equality on all linear combinations.}
+\textblock{In Question 4 the two-by-two matrix of ones has equal rows. Its determinant is zero although equality holds in each dominance bound. In Question 5 extend equality from the common basis by linearity.}
 \par\vspace{11pt}
-\manchet{For each solution give yourself two points for the hypotheses, five for the central argument, two for handling special cases or checking the calculation and one for the exact conclusion.}
+\manchet{For Question 4 allow 2 points for a maximal coordinate, 4 for using the strict bound, 2 for excluding a kernel vector and 2 for checking the equality case.}
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{part5}{Return to chapter}\qquad\local{lab5}{Workshop 5}\hfill \local{part6}{Next chapter}}
 \colorlet{accent}{warm}
 \newpageat{part6}{0}{06   Inner products and approximation}
@@ -6583,7 +6583,7 @@ theorem freeCoordinate (b t : ℝ) : b^2 + t^2 ≤ b^2 ↔ t = 0 := by
 \smallnote{\local{pr40}{Solution 40.4}\enspace / \enspace \local{co40}{Lean 4 proof}\hfill Solution p. 138   /   Lean p. 139}
 \par\vspace{15pt}
 \lab{QUESTION  3}
-\textblock{Show that the sum of squared real coordinates in a finite orthonormal basis equals the squared norm.}
+\textblock{Show that the sum of squared real coordinates in a finite orthonormal basis equals the squared norm. Identify the role of each basis hypothesis.}
 \par\vspace{6pt}
 \smallnote{\local{pr42}{Solution 42.5}\enspace / \enspace \local{co42}{Lean 4 proof}\hfill Solution p. 144   /   Lean p. 145}
 \par\vspace{15pt}
@@ -6601,9 +6601,9 @@ theorem freeCoordinate (b t : ℝ) : b^2 + t^2 ≤ b^2 ↔ t = 0 := by
 \thinrule
 \par\vspace{7pt}
 \lab{CHECK YOUR ARGUMENT}
-\textblock{Write each norm square as a self-pairing before expanding it. Check the normalization of every direction used to read off a coordinate or form a projection.}
+\textblock{In Question 3 spanning reconstructs the vector, orthogonality kills cross terms and unit lengths give weights one. On the real line the basis vector 2 has coordinate 1 in its own basis but squared length 4.}
 \par\vspace{11pt}
-\manchet{For each solution give yourself two points for the hypotheses, five for the central argument, two for handling special cases or checking the calculation and one for the exact conclusion.}
+\manchet{For Question 3 award 2 points for spanning, 3 for removing the cross terms, 3 for normalization and 2 for identifying the squared norm.}
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{part6}{Return to chapter}\qquad\local{lab6}{Workshop 6}\hfill \local{part7}{Next chapter}}
 \colorlet{accent}{jade}
 \newpageat{part7}{0}{07   Operators and orthogonality}
@@ -8222,7 +8222,7 @@ theorem collapsedVolume \{r : ℕ\} (Q R : Matrix (Fin r) (Fin r) ℝ)
 \par\vspace{5pt}
 \bigtitle{Factor and compare}
 \par\vspace{6pt}
-\lead{Allow 75 minutes. Each question is worth ten points. These are selected exercises from the chapter. Write your own solution before opening either link.}
+\lead{Allow 75 minutes, ten points per question. Separate the real Hilbert space in 1, the finite complex inner product space in 2 and the matrix algebra in 3. Finish with the geometric examples.}
 \par\vspace{15pt}
 \thinrule
 \par\vspace{12pt}
@@ -8257,7 +8257,7 @@ theorem collapsedVolume \{r : ℕ\} (Q R : Matrix (Fin r) (Fin r) ℝ)
 \lab{CHECK YOUR ARGUMENT}
 \textblock{Keep input directions distinct from output directions. When a length is zero, explain what becomes of the corresponding term before attempting to normalize it.}
 \par\vspace{11pt}
-\manchet{For each solution give yourself two points for the hypotheses, five for the central argument, two for handling special cases or checking the calculation and one for the exact conclusion.}
+\manchet{For Question 3 allow 3 points for reversing the factors on transposing, 4 for regrouping the product and 3 for applying the orthogonality identity.}
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{part7}{Return to chapter}\qquad\local{lab7}{Workshop 7}\hfill \local{part8}{Next chapter}}
 \colorlet{accent}{ocean}
 \newpageat{part8}{0}{08   Generalized eigenvectors and trace}
@@ -9295,7 +9295,7 @@ theorem traceRootList [IsAlgClosed K] (A : Matrix n n K) :
 \par\vspace{5pt}
 \bigtitle{Kernels, chains and traces}
 \par\vspace{6pt}
-\lead{Allow 75 minutes. Each question is worth ten points. These are selected exercises from the chapter. Write your own solution before opening either link.}
+\lead{Allow 75 minutes, ten points per question. Read 1 and 2 as a pair. Follow the increasing chain of kernels and decide where finite dimension first matters.}
 \par\vspace{15pt}
 \thinrule
 \par\vspace{12pt}
@@ -9330,7 +9330,7 @@ theorem traceRootList [IsAlgClosed K] (A : Matrix n n K) :
 \lab{CHECK YOUR ARGUMENT}
 \textblock{Track how many applications of the shifted operator each term survives. For the trace argument, record the cyclic permutation explicitly. The operators themselves need not commute.}
 \par\vspace{11pt}
-\manchet{For each solution give yourself two points for the hypotheses, five for the central argument, two for handling special cases or checking the calculation and one for the exact conclusion.}
+\manchet{Score the first pair separately. In Question 1 give 5 points each for commuting with the power and preserving its kernel. In Question 2 give 5 each for stabilization by d and the zero intersection.}
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{part8}{Return to chapter}\qquad\local{lab8}{Workshop 8}\hfill \local{part9}{Next chapter}}
 \colorlet{accent}{warm}
 \newpageat{part9}{0}{09   Multilinear algebra and determinants}
@@ -10393,7 +10393,7 @@ theorem tensorRealLength (x y : H) : ‖x ⊗ₜ[ℝ] y‖ = ‖x‖ * ‖y‖ :
 \smallnote{\local{pr70}{Solution 70.5}\enspace / \enspace \local{co70}{Lean 4 proof}\hfill Solution p. 234   /   Lean p. 235}
 \par\vspace{15pt}
 \lab{QUESTION  5}
-\textblock{For endomorphisms S and T on the two factors, evaluate the induced map S ⊗ T at x ⊗ y.}
+\textblock{Let S map V to V and T map W to W linearly over K. Justify the existence of S ⊗ T on V ⊗ W by bilinearity. Evaluate it at x ⊗ y for x in V and y in W.}
 \par\vspace{6pt}
 \smallnote{\local{pr71}{Solution 71.5}\enspace / \enspace \local{co71}{Lean 4 proof}\hfill Solution p. 237   /   Lean p. 238}
 \par\vspace{15pt}
@@ -10403,7 +10403,7 @@ theorem tensorRealLength (x y : H) : ‖x ⊗ₜ[ℝ] y‖ = ‖x‖ * ‖y‖ :
 \lab{CHECK YOUR ARGUMENT}
 \textblock{For a multilinear expression vary just one slot at a time. When identifying a map on a tensor product, give a rule on pure tensors and justify its linear extension.}
 \par\vspace{11pt}
-\manchet{For each solution give yourself two points for the hypotheses, five for the central argument, two for handling special cases or checking the calculation and one for the exact conclusion.}
+\manchet{For Question 5 give 2 points for the two spaces, 4 for verifying bilinearity, 2 for the unique lift and 2 for its value on pure tensors.}
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{part9}{Return to chapter}\qquad\local{lab9}{Workshop 9}\hfill \local{topics}{Subject index}}
 \colorlet{accent}{jade}
 \colorlet{accent}{jade}
@@ -10418,54 +10418,55 @@ theorem tensorRealLength (x y : H) : ‖x ⊗ₜ[ℝ] y‖ = ‖x‖ * ‖y‖ :
 \thinrule
 \par\vspace{12pt}
 \begin{minipage}[t]{.484\linewidth}\raggedright
-{\sizeat{9.2}{11.7}\bfseries Adjoint\par}{\sizeat{8.8}{10.8}\jump{45}\enspace \jump{46}\enspace \jump{49}\enspace \jump{51}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Adjoint of a product\par}{\sizeat{8.8}{10.8}\jump{45}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Algebraic closure\par}{\sizeat{8.8}{10.8}\jump{28}\enspace \jump{31}\enspace \jump{34}\enspace \jump{59}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Algebraic multiplicity\par}{\sizeat{8.8}{10.8}\jump{27}\enspace \jump{60}\enspace \jump{64}\enspace \jump{70}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Alternating forms\par}{\sizeat{8.8}{10.8}\jump{65}\enspace \jump{67}\enspace \jump{68}\enspace \jump{69}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Annihilating polynomials\par}{\sizeat{8.8}{10.8}\jump{30}\enspace \jump{32}\enspace \jump{58}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Annihilators in the dual\par}{\sizeat{8.8}{10.8}\jump{24}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Approximation\par}{\sizeat{8.8}{10.8}\jump{43}\enspace \jump{44}\enspace \jump{55}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Basis\par}{\sizeat{8.8}{10.8}\jump{09}\enspace \jump{10}\enspace \jump{11}\enspace \jump{13}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Basis change\par}{\sizeat{8.8}{10.8}\jump{20}\enspace \jump{64}\enspace \jump{70}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Basis extension\par}{\sizeat{8.8}{10.8}\jump{10}\enspace \jump{11}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Best approximation\par}{\sizeat{8.8}{10.8}\jump{44}\enspace \jump{55}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Bilinear form\par}{\sizeat{8.8}{10.8}\jump{65}\enspace \jump{66}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Bilinear map\par}{\sizeat{8.8}{10.8}\jump{65}\enspace \jump{71}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Block matrices\par}{\sizeat{8.8}{10.8}\jump{61}\enspace \jump{62}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Cancellation\par}{\sizeat{8.8}{10.8}\jump{03}\enspace \jump{04}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Cauchy–Schwarz inequality\par}{\sizeat{8.8}{10.8}\jump{40}\enspace \jump{55}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Chain of kernels\par}{\sizeat{8.8}{10.8}\jump{57}\enspace \jump{59}\enspace \jump{62}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Characteristic polynomial\par}{\sizeat{8.8}{10.8}\jump{31}\enspace \jump{34}\enspace \jump{58}\enspace \jump{60}\enspace \jump{70}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Cholesky factorization\par}{\sizeat{8.8}{10.8}\jump{52}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Closed under linear combinations\par}{\sizeat{8.8}{10.8}\jump{05}\enspace \jump{07}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Column rank\par}{\sizeat{8.8}{10.8}\jump{18}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Commutator\par}{\sizeat{8.8}{10.8}\jump{37}\enspace \jump{64}\par}\vspace{2.3pt}
+{\sizeat{9.2}{11.7}\bfseries Adjoint\par}{\sizeat{8.8}{10.8}\jump{45}\enspace \jump{46}\enspace \jump{49}\enspace \jump{51}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Adjoint of a product\par}{\sizeat{8.8}{10.8}\jump{45}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Algebraic closure\par}{\sizeat{8.8}{10.8}\jump{28}\enspace \jump{31}\enspace \jump{34}\enspace \jump{59}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Algebraic dual\par}{\sizeat{8.8}{10.8}\jump{23}\enspace \jump{24}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Algebraic multiplicity\par}{\sizeat{8.8}{10.8}\jump{27}\enspace \jump{60}\enspace \jump{64}\enspace \jump{70}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Alternating forms\par}{\sizeat{8.8}{10.8}\jump{65}\enspace \jump{67}\enspace \jump{68}\enspace \jump{69}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Annihilating polynomials\par}{\sizeat{8.8}{10.8}\jump{30}\enspace \jump{32}\enspace \jump{58}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Annihilators in the dual\par}{\sizeat{8.8}{10.8}\jump{24}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Approximation\par}{\sizeat{8.8}{10.8}\jump{43}\enspace \jump{44}\enspace \jump{55}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Basis\par}{\sizeat{8.8}{10.8}\jump{09}\enspace \jump{10}\enspace \jump{11}\enspace \jump{13}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Basis change\par}{\sizeat{8.8}{10.8}\jump{20}\enspace \jump{64}\enspace \jump{70}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Basis extension\par}{\sizeat{8.8}{10.8}\jump{10}\enspace \jump{11}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Best approximation\par}{\sizeat{8.8}{10.8}\jump{44}\enspace \jump{55}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Bilinear form\par}{\sizeat{8.8}{10.8}\jump{65}\enspace \jump{66}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Bilinear map\par}{\sizeat{8.8}{10.8}\jump{65}\enspace \jump{71}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Block matrices\par}{\sizeat{8.8}{10.8}\jump{61}\enspace \jump{62}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Cancellation\par}{\sizeat{8.8}{10.8}\jump{03}\enspace \jump{04}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Cauchy–Schwarz inequality\par}{\sizeat{8.8}{10.8}\jump{40}\enspace \jump{55}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Chain of kernels\par}{\sizeat{8.8}{10.8}\jump{57}\enspace \jump{59}\enspace \jump{62}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Characteristic polynomial\par}{\sizeat{8.8}{10.8}\jump{31}\enspace \jump{34}\enspace \jump{58}\enspace \jump{60}\enspace \jump{70}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Cholesky factorization (two by two)\par}{\sizeat{8.8}{10.8}\jump{52}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Closed under linear combinations\par}{\sizeat{8.8}{10.8}\jump{05}\enspace \jump{07}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Column rank\par}{\sizeat{8.8}{10.8}\jump{18}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Commutator\par}{\sizeat{8.8}{10.8}\jump{37}\enspace \jump{64}\par}\vspace{0.6pt}
 \end{minipage}\hfill
 \begin{minipage}[t]{.484\linewidth}\raggedright
-{\sizeat{9.2}{11.7}\bfseries Commuting operators\par}{\sizeat{8.8}{10.8}\jump{37}\enspace \jump{38}\enspace \jump{48}\enspace \jump{57}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Common eigenvector\par}{\sizeat{8.8}{10.8}\jump{38}\enspace \jump{48}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Complex conjugation\par}{\sizeat{8.8}{10.8}\jump{01}\enspace \jump{28}\enspace \jump{45}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Complex roots\par}{\sizeat{8.8}{10.8}\jump{27}\enspace \jump{28}\enspace \jump{31}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Complex vector spaces\par}{\sizeat{8.8}{10.8}\jump{01}\enspace \jump{31}\enspace \jump{38}\enspace \jump{48}\enspace \jump{59}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Composition\par}{\sizeat{8.8}{10.8}\jump{14}\enspace \jump{17}\enspace \jump{20}\enspace \jump{24}\enspace \jump{45}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Conjugate transpose\par}{\sizeat{8.8}{10.8}\jump{45}\enspace \jump{48}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Conjugation of operators\par}{\sizeat{8.8}{10.8}\jump{20}\enspace \jump{64}\enspace \jump{70}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Coordinate basis\par}{\sizeat{8.8}{10.8}\jump{02}\enspace \jump{09}\enspace \jump{11}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Coordinates\par}{\sizeat{8.8}{10.8}\jump{02}\enspace \jump{09}\enspace \jump{13}\enspace \jump{20}\enspace \jump{42}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Cosets\par}{\sizeat{8.8}{10.8}\jump{22}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Dependence\par}{\sizeat{8.8}{10.8}\jump{08}\enspace \jump{10}\enspace \jump{11}\enspace \jump{67}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Determinant\par}{\sizeat{8.8}{10.8}\jump{34}\enspace \jump{56}\enspace \jump{69}\enspace \jump{70}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Diagonal matrices\par}{\sizeat{8.8}{10.8}\jump{35}\enspace \jump{53}\enspace \jump{63}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Diagonalization\par}{\sizeat{8.8}{10.8}\jump{35}\enspace \jump{38}\enspace \jump{47}\enspace \jump{48}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Dimension\par}{\sizeat{8.8}{10.8}\jump{11}\enspace \jump{12}\enspace \jump{16}\enspace \jump{21}\enspace \jump{22}\enspace \jump{72}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Direct sum\par}{\sizeat{8.8}{10.8}\jump{06}\enspace \jump{12}\enspace \jump{43}\enspace \jump{59}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Distance\par}{\sizeat{8.8}{10.8}\jump{40}\enspace \jump{44}\enspace \jump{51}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Division of polynomials\par}{\sizeat{8.8}{10.8}\jump{26}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Dual basis\par}{\sizeat{8.8}{10.8}\jump{23}\enspace \jump{24}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Dual map\par}{\sizeat{8.8}{10.8}\jump{23}\enspace \jump{24}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Dual space\par}{\sizeat{8.8}{10.8}\jump{23}\enspace \jump{42}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Eigenbasis\par}{\sizeat{8.8}{10.8}\jump{35}\enspace \jump{47}\enspace \jump{48}\enspace \jump{53}\par}\vspace{2.3pt}
+{\sizeat{9.2}{11.7}\bfseries Commuting operators\par}{\sizeat{8.8}{10.8}\jump{37}\enspace \jump{38}\enspace \jump{48}\enspace \jump{57}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Common eigenvector\par}{\sizeat{8.8}{10.8}\jump{38}\enspace \jump{48}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Complex conjugation\par}{\sizeat{8.8}{10.8}\jump{01}\enspace \jump{28}\enspace \jump{45}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Complex roots\par}{\sizeat{8.8}{10.8}\jump{27}\enspace \jump{28}\enspace \jump{31}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Complex vector spaces\par}{\sizeat{8.8}{10.8}\jump{01}\enspace \jump{31}\enspace \jump{38}\enspace \jump{48}\enspace \jump{59}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Composition\par}{\sizeat{8.8}{10.8}\jump{14}\enspace \jump{17}\enspace \jump{20}\enspace \jump{24}\enspace \jump{45}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Conjugate transpose\par}{\sizeat{8.8}{10.8}\jump{45}\enspace \jump{48}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Conjugation of operators\par}{\sizeat{8.8}{10.8}\jump{20}\enspace \jump{64}\enspace \jump{70}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Coordinate basis\par}{\sizeat{8.8}{10.8}\jump{02}\enspace \jump{09}\enspace \jump{11}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Coordinates\par}{\sizeat{8.8}{10.8}\jump{02}\enspace \jump{09}\enspace \jump{13}\enspace \jump{20}\enspace \jump{42}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Cosets\par}{\sizeat{8.8}{10.8}\jump{22}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Dependence\par}{\sizeat{8.8}{10.8}\jump{08}\enspace \jump{10}\enspace \jump{11}\enspace \jump{67}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Determinant\par}{\sizeat{8.8}{10.8}\jump{34}\enspace \jump{56}\enspace \jump{69}\enspace \jump{70}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Diagonal matrices\par}{\sizeat{8.8}{10.8}\jump{35}\enspace \jump{53}\enspace \jump{63}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Diagonalization\par}{\sizeat{8.8}{10.8}\jump{35}\enspace \jump{38}\enspace \jump{47}\enspace \jump{48}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Dimension\par}{\sizeat{8.8}{10.8}\jump{11}\enspace \jump{12}\enspace \jump{16}\enspace \jump{21}\enspace \jump{22}\enspace \jump{72}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Direct sum\par}{\sizeat{8.8}{10.8}\jump{06}\enspace \jump{12}\enspace \jump{43}\enspace \jump{59}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Distance\par}{\sizeat{8.8}{10.8}\jump{40}\enspace \jump{44}\enspace \jump{51}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Division of polynomials\par}{\sizeat{8.8}{10.8}\jump{26}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Dual basis\par}{\sizeat{8.8}{10.8}\jump{23}\enspace \jump{24}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Dual map\par}{\sizeat{8.8}{10.8}\jump{23}\enspace \jump{24}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Dual space\par}{\sizeat{8.8}{10.8}\jump{23}\enspace \jump{42}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Eigenbasis\par}{\sizeat{8.8}{10.8}\jump{35}\enspace \jump{47}\enspace \jump{48}\enspace \jump{53}\par}\vspace{0.6pt}
 \end{minipage}\par
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{topics}{Index 1}\qquad\local{topics1}{Index 2}\qquad\local{topics2}{Index 3}\hfill\local{refs}{Workshop directory}}
 \newpageat{topics1}{0}{Subject index 2}
@@ -10479,54 +10480,57 @@ theorem tensorRealLength (x y : H) : ‖x ⊗ₜ[ℝ] y‖ = ‖x‖ * ‖y‖ :
 \thinrule
 \par\vspace{12pt}
 \begin{minipage}[t]{.484\linewidth}\raggedright
-{\sizeat{9.2}{11.7}\bfseries Eigenspace\par}{\sizeat{8.8}{10.8}\jump{29}\enspace \jump{37}\enspace \jump{48}\enspace \jump{57}\enspace \jump{59}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Eigenvalues\par}{\sizeat{8.8}{10.8}\jump{29}\enspace \jump{31}\enspace \jump{32}\enspace \jump{36}\enspace \jump{60}\enspace \jump{64}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Eigenvectors\par}{\sizeat{8.8}{10.8}\jump{29}\enspace \jump{30}\enspace \jump{35}\enspace \jump{38}\enspace \jump{47}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Endomorphism\par}{\sizeat{8.8}{10.8}\jump{14}\enspace \jump{16}\enspace \jump{19}\enspace \jump{29}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Evaluation of a polynomial\par}{\sizeat{8.8}{10.8}\jump{25}\enspace \jump{26}\enspace \jump{30}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Exchange argument\par}{\sizeat{8.8}{10.8}\jump{10}\enspace \jump{11}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Factor theorem\par}{\sizeat{8.8}{10.8}\jump{26}\enspace \jump{27}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Factorization\par}{\sizeat{8.8}{10.8}\jump{28}\enspace \jump{52}\enspace \jump{54}\enspace \jump{56}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Field\par}{\sizeat{8.8}{10.8}\jump{01}\enspace \jump{04}\enspace \jump{28}\enspace \jump{31}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Finite dimension\par}{\sizeat{8.8}{10.8}\jump{09}\enspace \jump{10}\enspace \jump{11}\enspace \jump{12}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Flag of subspaces\par}{\sizeat{8.8}{10.8}\jump{33}\enspace \jump{34}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Functional\par}{\sizeat{8.8}{10.8}\jump{13}\enspace \jump{23}\enspace \jump{24}\enspace \jump{42}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Generalized eigenspace\par}{\sizeat{8.8}{10.8}\jump{57}\enspace \jump{59}\enspace \jump{60}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Generalized eigenvector\par}{\sizeat{8.8}{10.8}\jump{57}\enspace \jump{62}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Geometric multiplicity\par}{\sizeat{8.8}{10.8}\jump{60}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Gershgorin disks\par}{\sizeat{8.8}{10.8}\jump{36}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Gram operator\par}{\sizeat{8.8}{10.8}\jump{49}\enspace \jump{52}\enspace \jump{53}\enspace \jump{54}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Gram–Schmidt process\par}{\sizeat{8.8}{10.8}\jump{41}\enspace \jump{52}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Hermitian operators\par}{\sizeat{8.8}{10.8}\jump{46}\enspace \jump{48}\enspace \jump{49}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Identity\par}{\sizeat{8.8}{10.8}\jump{14}\enspace \jump{19}\enspace \jump{60}\enspace \jump{64}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Image\par}{\sizeat{8.8}{10.8}\jump{15}\enspace \jump{16}\enspace \jump{18}\enspace \jump{22}\enspace \jump{24}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Independence\par}{\sizeat{8.8}{10.8}\jump{08}\enspace \jump{09}\enspace \jump{11}\enspace \jump{41}\enspace \jump{67}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Injectivity\par}{\sizeat{8.8}{10.8}\jump{15}\enspace \jump{16}\enspace \jump{19}\enspace \jump{21}\par}\vspace{2.3pt}
+{\sizeat{9.2}{11.7}\bfseries Eigenspace\par}{\sizeat{8.8}{10.8}\jump{29}\enspace \jump{37}\enspace \jump{48}\enspace \jump{57}\enspace \jump{59}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Eigenvalues\par}{\sizeat{8.8}{10.8}\jump{29}\enspace \jump{31}\enspace \jump{32}\enspace \jump{36}\enspace \jump{60}\enspace \jump{64}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Eigenvectors\par}{\sizeat{8.8}{10.8}\jump{29}\enspace \jump{30}\enspace \jump{35}\enspace \jump{38}\enspace \jump{47}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Endomorphism\par}{\sizeat{8.8}{10.8}\jump{14}\enspace \jump{16}\enspace \jump{19}\enspace \jump{29}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Evaluation of a polynomial\par}{\sizeat{8.8}{10.8}\jump{25}\enspace \jump{26}\enspace \jump{30}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Exchange argument\par}{\sizeat{8.8}{10.8}\jump{10}\enspace \jump{11}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Factor theorem\par}{\sizeat{8.8}{10.8}\jump{26}\enspace \jump{27}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Factorization\par}{\sizeat{8.8}{10.8}\jump{28}\enspace \jump{52}\enspace \jump{54}\enspace \jump{56}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Field\par}{\sizeat{8.8}{10.8}\jump{01}\enspace \jump{04}\enspace \jump{28}\enspace \jump{31}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Finite dimension\par}{\sizeat{8.8}{10.8}\jump{09}\enspace \jump{10}\enspace \jump{11}\enspace \jump{12}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Flag of subspaces\par}{\sizeat{8.8}{10.8}\jump{33}\enspace \jump{34}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Functional\par}{\sizeat{8.8}{10.8}\jump{13}\enspace \jump{23}\enspace \jump{24}\enspace \jump{42}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Generalized eigenspace\par}{\sizeat{8.8}{10.8}\jump{57}\enspace \jump{59}\enspace \jump{60}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Generalized eigenvector\par}{\sizeat{8.8}{10.8}\jump{57}\enspace \jump{62}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Geometric multiplicity\par}{\sizeat{8.8}{10.8}\jump{60}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Gershgorin disks\par}{\sizeat{8.8}{10.8}\jump{36}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Gram operator\par}{\sizeat{8.8}{10.8}\jump{49}\enspace \jump{52}\enspace \jump{53}\enspace \jump{54}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Gram–Schmidt process\par}{\sizeat{8.8}{10.8}\jump{41}\enspace \jump{52}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Hermitian operators\par}{\sizeat{8.8}{10.8}\jump{46}\enspace \jump{48}\enspace \jump{49}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Identity\par}{\sizeat{8.8}{10.8}\jump{14}\enspace \jump{19}\enspace \jump{60}\enspace \jump{64}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Image\par}{\sizeat{8.8}{10.8}\jump{15}\enspace \jump{16}\enspace \jump{18}\enspace \jump{22}\enspace \jump{24}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Independence\par}{\sizeat{8.8}{10.8}\jump{08}\enspace \jump{09}\enspace \jump{11}\enspace \jump{41}\enspace \jump{67}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Injectivity\par}{\sizeat{8.8}{10.8}\jump{15}\enspace \jump{16}\enspace \jump{19}\enspace \jump{21}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Inner product\par}{\sizeat{8.8}{10.8}\jump{39}\enspace \jump{40}\enspace \jump{42}\enspace \jump{72}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Intersection\par}{\sizeat{8.8}{10.8}\jump{05}\enspace \jump{06}\enspace \jump{12}\enspace \jump{21}\par}\vspace{0.6pt}
 \end{minipage}\hfill
 \begin{minipage}[t]{.484\linewidth}\raggedright
-{\sizeat{9.2}{11.7}\bfseries Inner product\par}{\sizeat{8.8}{10.8}\jump{39}\enspace \jump{40}\enspace \jump{42}\enspace \jump{72}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Intersection\par}{\sizeat{8.8}{10.8}\jump{05}\enspace \jump{06}\enspace \jump{12}\enspace \jump{21}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Invariant subspace\par}{\sizeat{8.8}{10.8}\jump{29}\enspace \jump{33}\enspace \jump{37}\enspace \jump{38}\enspace \jump{47}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Inverse matrix\par}{\sizeat{8.8}{10.8}\jump{19}\enspace \jump{20}\enspace \jump{36}\enspace \jump{70}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Invertibility\par}{\sizeat{8.8}{10.8}\jump{19}\enspace \jump{36}\enspace \jump{58}\enspace \jump{70}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Isometry\par}{\sizeat{8.8}{10.8}\jump{51}\enspace \jump{56}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Isomorphism\par}{\sizeat{8.8}{10.8}\jump{19}\enspace \jump{21}\enspace \jump{22}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Jordan block\par}{\sizeat{8.8}{10.8}\jump{61}\enspace \jump{62}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Kernel\par}{\sizeat{8.8}{10.8}\jump{15}\enspace \jump{16}\enspace \jump{21}\enspace \jump{22}\enspace \jump{46}\enspace \jump{57}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Least squares\par}{\sizeat{8.8}{10.8}\jump{43}\enspace \jump{44}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Linear combination\par}{\sizeat{8.8}{10.8}\jump{02}\enspace \jump{05}\enspace \jump{07}\enspace \jump{13}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Linear functional\par}{\sizeat{8.8}{10.8}\jump{13}\enspace \jump{23}\enspace \jump{42}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Linear map\par}{\sizeat{8.8}{10.8}\jump{13}\enspace \jump{14}\enspace \jump{15}\enspace \jump{16}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Linear system\par}{\sizeat{8.8}{10.8}\jump{02}\enspace \jump{09}\enspace \jump{15}\enspace \jump{16}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Linearity in each variable\par}{\sizeat{8.8}{10.8}\jump{65}\enspace \jump{67}\enspace \jump{71}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Matrix entries\par}{\sizeat{8.8}{10.8}\jump{17}\enspace \jump{20}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Matrix product\par}{\sizeat{8.8}{10.8}\jump{17}\enspace \jump{18}\enspace \jump{63}\enspace \jump{69}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Matrix rank\par}{\sizeat{8.8}{10.8}\jump{16}\enspace \jump{18}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Minimal polynomial\par}{\sizeat{8.8}{10.8}\jump{30}\enspace \jump{31}\enspace \jump{32}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Multilinear form\par}{\sizeat{8.8}{10.8}\jump{67}\enspace \jump{68}\enspace \jump{69}\enspace \jump{71}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Multiplicity\par}{\sizeat{8.8}{10.8}\jump{27}\enspace \jump{60}\enspace \jump{64}\enspace \jump{70}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Nearest point\par}{\sizeat{8.8}{10.8}\jump{44}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Nilpotence\par}{\sizeat{8.8}{10.8}\jump{57}\enspace \jump{58}\enspace \jump{59}\enspace \jump{62}\par}\vspace{2.3pt}
+{\sizeat{9.2}{11.7}\bfseries Invariant subspace\par}{\sizeat{8.8}{10.8}\jump{29}\enspace \jump{33}\enspace \jump{37}\enspace \jump{38}\enspace \jump{47}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Inverse matrix\par}{\sizeat{8.8}{10.8}\jump{19}\enspace \jump{20}\enspace \jump{36}\enspace \jump{70}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Invertibility\par}{\sizeat{8.8}{10.8}\jump{19}\enspace \jump{36}\enspace \jump{58}\enspace \jump{70}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Isometry\par}{\sizeat{8.8}{10.8}\jump{51}\enspace \jump{56}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Isomorphism\par}{\sizeat{8.8}{10.8}\jump{19}\enspace \jump{21}\enspace \jump{22}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Jordan block\par}{\sizeat{8.8}{10.8}\jump{61}\enspace \jump{62}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Jordan chain\par}{\sizeat{8.8}{10.8}\jump{62}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Kernel\par}{\sizeat{8.8}{10.8}\jump{15}\enspace \jump{16}\enspace \jump{21}\enspace \jump{22}\enspace \jump{46}\enspace \jump{57}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Kernel stabilization\par}{\sizeat{8.8}{10.8}\jump{57}\enspace \jump{59}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Least squares\par}{\sizeat{8.8}{10.8}\jump{43}\enspace \jump{44}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Least-squares residual\par}{\sizeat{8.8}{10.8}\jump{44}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Linear combination\par}{\sizeat{8.8}{10.8}\jump{02}\enspace \jump{05}\enspace \jump{07}\enspace \jump{13}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Linear functional\par}{\sizeat{8.8}{10.8}\jump{13}\enspace \jump{23}\enspace \jump{42}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Linear map\par}{\sizeat{8.8}{10.8}\jump{13}\enspace \jump{14}\enspace \jump{15}\enspace \jump{16}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Linear system\par}{\sizeat{8.8}{10.8}\jump{02}\enspace \jump{09}\enspace \jump{15}\enspace \jump{16}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Linearity in each variable\par}{\sizeat{8.8}{10.8}\jump{65}\enspace \jump{67}\enspace \jump{71}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Matrix entries\par}{\sizeat{8.8}{10.8}\jump{17}\enspace \jump{20}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Matrix product\par}{\sizeat{8.8}{10.8}\jump{17}\enspace \jump{18}\enspace \jump{63}\enspace \jump{69}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Matrix rank\par}{\sizeat{8.8}{10.8}\jump{16}\enspace \jump{18}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Minimal polynomial\par}{\sizeat{8.8}{10.8}\jump{30}\enspace \jump{31}\enspace \jump{32}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Multilinear form\par}{\sizeat{8.8}{10.8}\jump{67}\enspace \jump{68}\enspace \jump{69}\enspace \jump{71}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Multiplicity\par}{\sizeat{8.8}{10.8}\jump{27}\enspace \jump{60}\enspace \jump{64}\enspace \jump{70}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Nearest point\par}{\sizeat{8.8}{10.8}\jump{44}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Nilpotence\par}{\sizeat{8.8}{10.8}\jump{57}\enspace \jump{58}\enspace \jump{59}\enspace \jump{62}\par}\vspace{0.6pt}
 \end{minipage}\par
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{topics}{Index 1}\qquad\local{topics1}{Index 2}\qquad\local{topics2}{Index 3}\hfill\local{refs}{Workshop directory}}
 \newpageat{topics2}{0}{Subject index 3}
@@ -10540,53 +10544,57 @@ theorem tensorRealLength (x y : H) : ‖x ⊗ₜ[ℝ] y‖ = ‖x‖ * ‖y‖ :
 \thinrule
 \par\vspace{12pt}
 \begin{minipage}[t]{.484\linewidth}\raggedright
-{\sizeat{9.2}{11.7}\bfseries Norm\par}{\sizeat{8.8}{10.8}\jump{39}\enspace \jump{40}\enspace \jump{51}\enspace \jump{55}\enspace \jump{72}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Normal operator\par}{\sizeat{8.8}{10.8}\jump{46}\enspace \jump{48}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Nullity\par}{\sizeat{8.8}{10.8}\jump{15}\enspace \jump{16}\enspace \jump{22}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Operator norm\par}{\sizeat{8.8}{10.8}\jump{55}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Orthogonal complement\par}{\sizeat{8.8}{10.8}\jump{43}\enspace \jump{46}\enspace \jump{47}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Orthogonal matrix\par}{\sizeat{8.8}{10.8}\jump{52}\enspace \jump{56}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Orthogonal projection\par}{\sizeat{8.8}{10.8}\jump{43}\enspace \jump{44}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Orthogonality\par}{\sizeat{8.8}{10.8}\jump{39}\enspace \jump{41}\enspace \jump{43}\enspace \jump{53}\enspace \jump{54}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Orthonormal basis\par}{\sizeat{8.8}{10.8}\jump{41}\enspace \jump{42}\enspace \jump{47}\enspace \jump{48}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Outer product\par}{\sizeat{8.8}{10.8}\jump{18}\enspace \jump{63}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Parallelogram identity\par}{\sizeat{8.8}{10.8}\jump{39}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Parseval identity\par}{\sizeat{8.8}{10.8}\jump{42}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Permutation sign\par}{\sizeat{8.8}{10.8}\jump{68}\enspace \jump{69}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Polar decomposition\par}{\sizeat{8.8}{10.8}\jump{56}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Polarization\par}{\sizeat{8.8}{10.8}\jump{39}\enspace \jump{66}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Polynomial degree\par}{\sizeat{8.8}{10.8}\jump{25}\enspace \jump{27}\enspace \jump{32}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Polynomials of a map\par}{\sizeat{8.8}{10.8}\jump{30}\enspace \jump{32}\enspace \jump{37}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Positive operators\par}{\sizeat{8.8}{10.8}\jump{49}\enspace \jump{50}\enspace \jump{53}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Product space\par}{\sizeat{8.8}{10.8}\jump{21}\enspace \jump{72}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Projection\par}{\sizeat{8.8}{10.8}\jump{43}\enspace \jump{44}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Pythagorean identity\par}{\sizeat{8.8}{10.8}\jump{39}\enspace \jump{44}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries QR factorization\par}{\sizeat{8.8}{10.8}\jump{52}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Quadratic form\par}{\sizeat{8.8}{10.8}\jump{66}\par}\vspace{2.3pt}
+{\sizeat{9.2}{11.7}\bfseries Norm\par}{\sizeat{8.8}{10.8}\jump{39}\enspace \jump{40}\enspace \jump{51}\enspace \jump{55}\enspace \jump{72}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Normal operator\par}{\sizeat{8.8}{10.8}\jump{46}\enspace \jump{48}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Nullity\par}{\sizeat{8.8}{10.8}\jump{15}\enspace \jump{16}\enspace \jump{22}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Operator norm\par}{\sizeat{8.8}{10.8}\jump{55}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Orthogonal complement\par}{\sizeat{8.8}{10.8}\jump{43}\enspace \jump{46}\enspace \jump{47}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Orthogonal matrix\par}{\sizeat{8.8}{10.8}\jump{52}\enspace \jump{56}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Orthogonal projection\par}{\sizeat{8.8}{10.8}\jump{43}\enspace \jump{44}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Orthogonality\par}{\sizeat{8.8}{10.8}\jump{39}\enspace \jump{41}\enspace \jump{43}\enspace \jump{53}\enspace \jump{54}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Orthonormal basis\par}{\sizeat{8.8}{10.8}\jump{41}\enspace \jump{42}\enspace \jump{47}\enspace \jump{48}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Outer product\par}{\sizeat{8.8}{10.8}\jump{18}\enspace \jump{63}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Parallelogram identity\par}{\sizeat{8.8}{10.8}\jump{39}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Parseval identity\par}{\sizeat{8.8}{10.8}\jump{42}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Permutation sign\par}{\sizeat{8.8}{10.8}\jump{68}\enspace \jump{69}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Polar decomposition in the plane\par}{\sizeat{8.8}{10.8}\jump{56}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Polarization\par}{\sizeat{8.8}{10.8}\jump{39}\enspace \jump{66}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Polynomial degree\par}{\sizeat{8.8}{10.8}\jump{25}\enspace \jump{27}\enspace \jump{32}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Polynomials of a map\par}{\sizeat{8.8}{10.8}\jump{30}\enspace \jump{32}\enspace \jump{37}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Positive operators\par}{\sizeat{8.8}{10.8}\jump{49}\enspace \jump{50}\enspace \jump{53}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Product space\par}{\sizeat{8.8}{10.8}\jump{21}\enspace \jump{72}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Projection\par}{\sizeat{8.8}{10.8}\jump{43}\enspace \jump{44}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Pure tensor\par}{\sizeat{8.8}{10.8}\jump{71}\enspace \jump{72}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Pythagorean identity\par}{\sizeat{8.8}{10.8}\jump{39}\enspace \jump{44}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries QR factorization\par}{\sizeat{8.8}{10.8}\jump{52}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Quadratic form\par}{\sizeat{8.8}{10.8}\jump{66}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Quotient space\par}{\sizeat{8.8}{10.8}\jump{22}\enspace \jump{34}\par}\vspace{0.6pt}
 \end{minipage}\hfill
 \begin{minipage}[t]{.484\linewidth}\raggedright
-{\sizeat{9.2}{11.7}\bfseries Quotient space\par}{\sizeat{8.8}{10.8}\jump{22}\enspace \jump{34}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Rank–nullity\par}{\sizeat{8.8}{10.8}\jump{16}\enspace \jump{22}\enspace \jump{24}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Real spectral theorem\par}{\sizeat{8.8}{10.8}\jump{47}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Riesz representation\par}{\sizeat{8.8}{10.8}\jump{42}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Roots of polynomials\par}{\sizeat{8.8}{10.8}\jump{26}\enspace \jump{27}\enspace \jump{28}\enspace \jump{32}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Row operations\par}{\sizeat{8.8}{10.8}\jump{68}\enspace \jump{69}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Row rank\par}{\sizeat{8.8}{10.8}\jump{18}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Self-adjoint operator\par}{\sizeat{8.8}{10.8}\jump{46}\enspace \jump{47}\enspace \jump{49}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Shear\par}{\sizeat{8.8}{10.8}\jump{62}\enspace \jump{68}\enspace \jump{69}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Singular values\par}{\sizeat{8.8}{10.8}\jump{53}\enspace \jump{54}\enspace \jump{55}\enspace \jump{56}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Span\par}{\sizeat{8.8}{10.8}\jump{07}\enspace \jump{08}\enspace \jump{10}\enspace \jump{11}\enspace \jump{41}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Square root\par}{\sizeat{8.8}{10.8}\jump{50}\enspace \jump{61}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Subspace\par}{\sizeat{8.8}{10.8}\jump{05}\enspace \jump{06}\enspace \jump{12}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Surjectivity\par}{\sizeat{8.8}{10.8}\jump{15}\enspace \jump{16}\enspace \jump{19}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Tensor product\par}{\sizeat{8.8}{10.8}\jump{71}\enspace \jump{72}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Trace\par}{\sizeat{8.8}{10.8}\jump{63}\enspace \jump{64}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Transpose\par}{\sizeat{8.8}{10.8}\jump{17}\enspace \jump{24}\enspace \jump{70}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Triangular matrices\par}{\sizeat{8.8}{10.8}\jump{33}\enspace \jump{34}\enspace \jump{52}\enspace \jump{61}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Unitary operator\par}{\sizeat{8.8}{10.8}\jump{51}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Universal property\par}{\sizeat{8.8}{10.8}\jump{22}\enspace \jump{71}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Vector spaces\par}{\sizeat{8.8}{10.8}\jump{01}\enspace \jump{02}\enspace \jump{03}\enspace \jump{04}\par}\vspace{2.3pt}
-{\sizeat{9.2}{11.7}\bfseries Volume\par}{\sizeat{8.8}{10.8}\jump{56}\enspace \jump{68}\enspace \jump{69}\enspace \jump{70}\par}\vspace{2.3pt}
+{\sizeat{9.2}{11.7}\bfseries Rank–nullity\par}{\sizeat{8.8}{10.8}\jump{16}\enspace \jump{22}\enspace \jump{24}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Real spectral theorem\par}{\sizeat{8.8}{10.8}\jump{47}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Riesz representation\par}{\sizeat{8.8}{10.8}\jump{42}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Roots of polynomials\par}{\sizeat{8.8}{10.8}\jump{26}\enspace \jump{27}\enspace \jump{28}\enspace \jump{32}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Row operations\par}{\sizeat{8.8}{10.8}\jump{68}\enspace \jump{69}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Row rank\par}{\sizeat{8.8}{10.8}\jump{18}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Self-adjoint operator\par}{\sizeat{8.8}{10.8}\jump{46}\enspace \jump{47}\enspace \jump{49}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Shear\par}{\sizeat{8.8}{10.8}\jump{62}\enspace \jump{68}\enspace \jump{69}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Singular values\par}{\sizeat{8.8}{10.8}\jump{53}\enspace \jump{54}\enspace \jump{55}\enspace \jump{56}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Span\par}{\sizeat{8.8}{10.8}\jump{07}\enspace \jump{08}\enspace \jump{10}\enspace \jump{11}\enspace \jump{41}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Square root\par}{\sizeat{8.8}{10.8}\jump{50}\enspace \jump{61}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Subspace\par}{\sizeat{8.8}{10.8}\jump{05}\enspace \jump{06}\enspace \jump{12}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Surjectivity\par}{\sizeat{8.8}{10.8}\jump{15}\enspace \jump{16}\enspace \jump{19}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Tensor basis\par}{\sizeat{8.8}{10.8}\jump{72}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Tensor norm on pure tensors\par}{\sizeat{8.8}{10.8}\jump{72}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Tensor product\par}{\sizeat{8.8}{10.8}\jump{71}\enspace \jump{72}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Trace\par}{\sizeat{8.8}{10.8}\jump{63}\enspace \jump{64}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Transpose\par}{\sizeat{8.8}{10.8}\jump{17}\enspace \jump{24}\enspace \jump{70}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Triangular matrices\par}{\sizeat{8.8}{10.8}\jump{33}\enspace \jump{34}\enspace \jump{52}\enspace \jump{61}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Truncation in the plane\par}{\sizeat{8.8}{10.8}\jump{55}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Unitary operator\par}{\sizeat{8.8}{10.8}\jump{51}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Universal property\par}{\sizeat{8.8}{10.8}\jump{22}\enspace \jump{71}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Vector spaces\par}{\sizeat{8.8}{10.8}\jump{01}\enspace \jump{02}\enspace \jump{03}\enspace \jump{04}\par}\vspace{0.6pt}
+{\sizeat{9.2}{11.7}\bfseries Volume\par}{\sizeat{8.8}{10.8}\jump{56}\enspace \jump{68}\enspace \jump{69}\enspace \jump{70}\par}\vspace{0.6pt}
 \end{minipage}\par
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{topics}{Index 1}\qquad\local{topics1}{Index 2}\qquad\local{topics2}{Index 3}\hfill\local{refs}{Workshop directory}}
 \newpageat{refs}{0}{Workshop directory}
@@ -10623,10 +10631,10 @@ theorem tensorRealLength (x y : H) : ‖x ⊗ₜ[ℝ] y‖ = ‖x‖ * ‖y‖ :
 \textblock{Each of the 72 lemmas, 72 principal theorems, 72 examples and 153 exercises has a named Lean declaration in the namespace MathBooks.Operators. The code imports Mathlib. Some proofs specialize an existing theorem, others combine results or give direct arguments. The mathematical explanation and the formal proof may use different routes to the same conclusion.}
 \par\vspace{17pt}
 \lab{HOW TO INTERPRET THE REPORT}
-\textblock{The build uses Lean and Mathlib 4.36.0. It requests each type and its transitive axioms. The permitted foundations are propext, Classical.choice and Quot.sound. A successful check certifies the Lean proposition. Compare its hypotheses with the text, especially in the planar approximation and Jordan block problems.}
+\textblock{This edition uses Lean and Mathlib 4.36.0. The earlier project used Lean 4.28.0. The current build checks each type and lists its transitive axioms. The permitted foundations are propext, Classical.choice and Quot.sound. A successful check certifies the Lean proposition. Compare its hypotheses with the text, especially in the planar approximation and Jordan block problems.}
 \par\vspace{17pt}
 \lab{REPRODUCING THE BUILD}
-\textblock{Install Lean through elan. Run these commands in a terminal. The repository pins the dependencies. Use the book module if you want to inspect a single proof.}
+\textblock{Install Lean through elan. Run these commands in a terminal. The source links below preserve the proof set for this edition. The online report gives the file digests and dependencies.}
 \par\vspace{9pt}
 \begin{tcolorbox}[colback=pale,colframe=pale,coltext=ink,boxrule=0pt,arc=1mm,left=8pt,right=6pt,top=6pt,bottom=6pt,boxsep=0pt,before skip=0pt,after skip=0pt]
 \begin{Verbatim}[commandchars=\\\{\},fontsize=\fontsize{9.8}{13.23}\selectfont]
@@ -10638,7 +10646,7 @@ python3 tools/operators.py
 \end{Verbatim}
 \end{tcolorbox}
 \par\vspace{11pt}
-\lab{INSPECT ONE RESULT}
+\lab{INSPECT ONE RESULT}\hfill\smallnote{\href{https://github.com/AItoBit/math-books/blob/9a006f37777313510fa7e1e615030ff24bb77648/MathBooks/Operators.lean}{\textcolor{jade}{Book source}}\quad / \quad \href{https://github.com/AItoBit/math-books/blob/9a006f37777313510fa7e1e615030ff24bb77648/tools/operators.py}{\textcolor{jade}{Audit code}}\quad / \quad \href{https://aitobit.github.io/math-books/verification/Operators/verification.json}{\textcolor{jade}{Proof data}}}
 \begin{tcolorbox}[colback=pale,colframe=pale,coltext=ink,boxrule=0pt,arc=1mm,left=8pt,right=6pt,top=6pt,bottom=6pt,boxsep=0pt,before skip=0pt,after skip=0pt]
 \begin{Verbatim}[commandchars=\\\{\},fontsize=\fontsize{9.6}{12.96}\selectfont]
 import MathBooks.Operators
@@ -10649,7 +10657,7 @@ import MathBooks.Operators
 \par\vspace{10pt}
 \textblock{Use these last three lines in a separate Lean file. The \href{https://aitobit.github.io/math-books/read/operators/}{\textcolor{jade}{chapter reader}} lets you try each exercise before revealing its hint, solution or Lean proof.}
 \par\vspace{10pt}
-\smallnote{\href{https://lean-lang.org/doc/reference/latest/}{\textcolor{accent}{Lean language reference}}\quad / \quad\href{https://leanprover-community.github.io/mathlib4_docs/}{\textcolor{accent}{Mathlib documentation}}\quad / \quad\href{https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{\textcolor{accent}{Pinned source}}}
+\smallnote{\href{https://lean-lang.org/doc/reference/latest/}{\textcolor{accent}{Lean language reference}}\quad / \quad\href{https://leanprover-community.github.io/mathlib4_docs/}{\textcolor{accent}{Mathlib documentation}}\quad / \quad\href{https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{\textcolor{accent}{Mathlib revision}}}
 \vfill\thinrule\vspace{7pt}\par\smallnote{\local{cover}{Cover}\qquad\local{directory}{Course directory}\hfill\local{lab1}{Start the workshops}}
 \newpageat{lab1}{0}{Workshop 1}\lab{WORKSHOP 01   /   CHAPTER 01}\vspace{8pt}\mediumtitle{What does a pair of sensors recover?}\vspace{6pt}\manchet{Lessons 02, 04 and 06}\vspace{15pt}\thinrule\vspace{14pt}
 \lab{EXERCISE 1.6}\textblock{Two sensors report the sum s and the difference d of real inputs x and y. A calibration engineer wants to understand how reversing the difference changes the reconstruction. Establish the exact equivalence between the readings and the reconstructed pair.}\vspace{16pt}

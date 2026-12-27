@@ -11,6 +11,8 @@ The following page numbers use the [reviewed edition](https://github.com/AItoBit
 
 ## Discrete Mathematics · December 2026
 
+[Teaching and proof review](Discrete-213-teaching.md) maps all 213 pages to Lean lines, supplies the balanced-prefix proof on p. 177 and traces the targets of 40 incorrect links.
+
 [Read the page-by-page report](Discrete-213.md) · [Open the annotated PDF](Discrete-213.pdf)
 
 [Additional teaching notes](Discrete-213-teaching-notes.md) give a classroom intervention for every page, with replacement hints, counterexamples and five suggested extensions.

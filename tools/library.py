@@ -171,6 +171,11 @@ def resources(b, chapter=0):
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
+    elif m == "AbstractAlgebra":
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
+        links.append(f'<a href="{root}verification/{m}/{m}.zip">Lean project</a>')
+        links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
     elif m == "FiniteProbability":
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
@@ -357,6 +362,9 @@ def build(out: Path, books: dict):
             intro, chapters = reader_sections(here, intro, chapters)
         elif module == "Operators":
             operators.check_reader(chapters)
+        elif module == "AbstractAlgebra":
+            from algebra_site import check_reader
+            check_reader(chapters)
         elif module == "Geometry":
             first_site.check_reader(module, chapters)
         if len(chapters) != count or len(b["chapters"]) != count or b["pages"][-1] > b["length"]:

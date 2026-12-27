@@ -2,7 +2,7 @@
 
 [Browse the library](https://aitobit.github.io/math-books/read/) · [All books in Verso](https://aitobit.github.io/math-books/)
 
-Read a chapter online, open it in Verso or jump to its first line in Lean. Each book also has PDF and EPUB downloads. Discrete Mathematics, Linear Algebra and Physics include chapter downloads and a proof index. Geometry, Statistics and Calculus II also link to complete proof indexes.
+Read a chapter online, open it in Verso or jump to its first line in Lean. Each book also has PDF and EPUB downloads. Discrete Mathematics, Linear Algebra and Physics include chapter downloads and a proof index. Abstract Algebra, Geometry, Statistics and Calculus II also link to complete proof indexes.
 
 ## Discrete Mathematics with Lean 4
 
@@ -381,24 +381,24 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 
 | Chapter | Reader | Verso | Proofs |
 | --- | --- | --- | --- |
-| 1. Undoing a product | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=1) | [Lean source](MathBooks/AbstractAlgebra.lean#L21) |
-| 2. Inverses and order | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=2) | [Lean source](MathBooks/AbstractAlgebra.lean#L80) |
-| 3. Recognizing subgroups | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=3) | [Lean source](MathBooks/AbstractAlgebra.lean#L126) |
-| 4. Homomorphisms and kernels | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=4) | [Lean source](MathBooks/AbstractAlgebra.lean#L192) |
-| 5. Fibres and cosets | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=5) | [Lean source](MathBooks/AbstractAlgebra.lean#L250) |
-| 6. Descending to a quotient | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=6) | [Lean source](MathBooks/AbstractAlgebra.lean#L315) |
-| 7. Actions and stabilizers | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=7) | [Lean source](MathBooks/AbstractAlgebra.lean#L381) |
-| 8. Integer ideals | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=8) | [Lean source](MathBooks/AbstractAlgebra.lean#L451) |
-| 9. Coprimality certificates | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=9) | [Lean source](MathBooks/AbstractAlgebra.lean#L519) |
-| 10. Polynomial evaluation | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=10) | [Lean source](MathBooks/AbstractAlgebra.lean#L588) |
-| 11. Arithmetic in a quadratic extension | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=11) | [Lean source](MathBooks/AbstractAlgebra.lean#L656) |
-| 12. Fixed points and symmetry | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=12) | [Lean source](MathBooks/AbstractAlgebra.lean#L722) |
-| 13. Splitting a linear projection | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=13) | [Lean source](MathBooks/AbstractAlgebra.lean#L775) |
-| 14. Exactness from a projection | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=14) | [Lean source](MathBooks/AbstractAlgebra.lean#L846) |
-| 15. Crossed homomorphisms | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=15) | [Lean source](MathBooks/AbstractAlgebra.lean#L914) |
-| 16. A vanishing argument | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/16/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=16) | [Lean source](MathBooks/AbstractAlgebra.lean#L999) |
-| 17. Characters of plane representations | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/17/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=17) | [Lean source](MathBooks/AbstractAlgebra.lean#L1072) |
-| 18. Reading the determinant from the character | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/18/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=18) | [Lean source](MathBooks/AbstractAlgebra.lean#L1159) |
+| 1. Undoing a product | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=1) | [Lean source](MathBooks/AbstractAlgebra.lean#L26) |
+| 2. Reversing the order of factors | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=2) | [Lean source](MathBooks/AbstractAlgebra.lean#L133) |
+| 3. Recognizing subgroups | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=3) | [Lean source](MathBooks/AbstractAlgebra.lean#L243) |
+| 4. Homomorphisms and kernels | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=4) | [Lean source](MathBooks/AbstractAlgebra.lean#L340) |
+| 5. Fibres and cosets | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=5) | [Lean source](MathBooks/AbstractAlgebra.lean#L470) |
+| 6. Descending to a quotient | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=6) | [Lean source](MathBooks/AbstractAlgebra.lean#L565) |
+| 7. Actions and stabilizers | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=7) | [Lean source](MathBooks/AbstractAlgebra.lean#L799) |
+| 8. Integer ideals | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=8) | [Lean source](MathBooks/AbstractAlgebra.lean#L914) |
+| 9. Coprimality certificates | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=9) | [Lean source](MathBooks/AbstractAlgebra.lean#L1109) |
+| 10. Polynomial evaluation | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=10) | [Lean source](MathBooks/AbstractAlgebra.lean#L1230) |
+| 11. Arithmetic in a quadratic extension | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=11) | [Lean source](MathBooks/AbstractAlgebra.lean#L1327) |
+| 12. Fixed points and symmetry | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=12) | [Lean source](MathBooks/AbstractAlgebra.lean#L1473) |
+| 13. Splitting a linear projection | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=13) | [Lean source](MathBooks/AbstractAlgebra.lean#L1556) |
+| 14. Exactness from a projection | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=14) | [Lean source](MathBooks/AbstractAlgebra.lean#L1671) |
+| 15. Crossed homomorphisms | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=15) | [Lean source](MathBooks/AbstractAlgebra.lean#L1775) |
+| 16. A vanishing argument | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/16/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=16) | [Lean source](MathBooks/AbstractAlgebra.lean#L1927) |
+| 17. Characters of plane representations | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/17/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=17) | [Lean source](MathBooks/AbstractAlgebra.lean#L2104) |
+| 18. Reading the determinant from the character | [Read chapter](https://aitobit.github.io/math-books/read/abstract-algebra/18/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=18) | [Lean source](MathBooks/AbstractAlgebra.lean#L2277) |
 
 ## Finite Probability
 

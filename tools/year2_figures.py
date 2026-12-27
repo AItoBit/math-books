@@ -59,15 +59,14 @@ def diagram(c, name, accent):
             col = accent if i == 1 else ink
             c.setFillColor(HexColor("#ECDCEA" if i == 1 else "#E1EBED"))
             c.ellipse(70, y-25, 247, y+25, stroke=0, fill=1)
-            for x in (94, 135, 177, 219):
-                point((x, y), col)
+            for j, x in enumerate((94, 135, 177, 219)):
+                text(x, y-5, str(i+3*j), col, 17)
             line((258, y), (366, y), col, 1.8, True)
-            point((380, y), col, 5)
-            text(419, y-5, ("f(b)", "f(a)", "f(c)")[i], col)
-            text(41, y-5, ("bK", "aK", "cK")[i], col)
-        text(159, 271, "Cosets of the kernel")
-        text(379, 271, "Image")
-        return "A homomorphism sends an entire coset of its kernel to one point. Trace a fibre backwards from the highlighted image."
+            text(395, y-5, str(i), col, 17)
+        text(159, 271, "Hours on a twelve-hour clock")
+        text(392, 271, "Remainder modulo 3")
+        return ("Which hours look the same on a three-hour dial? The four readings in the "
+                "middle row differ by multiples of three. Follow them into the quotient in Lessons 4–6.")
     if name == "FiniteProbability":
         root = (57, 155)
         for y, event in [(229, "A"), (81, "A fails")]:

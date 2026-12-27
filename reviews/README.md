@@ -1,4 +1,13 @@
-# First-year mathematics reviews
+# Mathematics textbook reviews
+
+## Abstract Algebra and Discrete Mathematics
+
+The following page numbers use the [reviewed edition](https://github.com/AItoBit/math-books/tree/fd23d6388ad2efb88bce896b50d4818b75527a36). The reviews distinguish mathematical gaps, teaching suggestions and verified statements.
+
+| Volume | Pages reviewed | Reading edition |
+| --- | ---: | --- |
+| [Abstract Algebra](AbstractAlgebra.md) | 23 | [Revised course](../Year%202/Semester%201/algebra/README.md) |
+| [Discrete Mathematics](Discrete-213-proof-review.md) | 213 | [Reader](https://aitobit.github.io/math-books/read/discrete/) |
 
 ## Discrete Mathematics · December 2026
 

@@ -113,9 +113,9 @@ _COVERS = {
     ),
     "Topology": (
         "General Topology",
-        "Starting with open sets and closure, investigate which features of a space "
-        "survive continuous maps and arbitrary products. Separation, compactness and countability "
-        "help explain when a topology admits a metric.",
+        "When does a continuous bijection have a continuous inverse? Follow "
+        "the argument from open sets to compactness, quotient maps and the "
+        "uniform estimates that make one radius work everywhere.",
     ),
     "Loops": (
         "Loops and Coverings",

@@ -155,7 +155,9 @@ class Book:
         for j in range(0,len(lines),54):
             block = lines[j:j+54]
             step = 11.4 if self.module == "Fourier" else 12
-            self.need(step*len(block)+22)
+            # Leave clearance below the shaded box without charging the
+            # following paragraph's spacing to the final proof on a page.
+            self.need(step*len(block)+(14 if self.module == "Fourier" else 22))
             self.emit("box",LEFT-6,self.y-11,WIDTH+12,len(block)*step+10,LIGHT)
             self.y += 2
             for line in block:

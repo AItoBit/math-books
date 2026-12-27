@@ -83,9 +83,9 @@ _COVERS = {
     ),
     "FiniteProbability": (
         "Finite Probability",
-        "Assign weights to finitely many observations and ask how new evidence changes "
-        "the resulting law. Conditional means and variance bounds lead to repeated "
-        "measurements, waiting times and the evolution of a two-state chain.",
+        "Eight of ten defective parts trigger an alarm. How often does an alarm mean a defect? "
+        "Work through conditional probability, squared error, binomial trials, the weak law "
+        "and the long-run behavior of a two-state chain. Each lesson download includes the earlier proofs.",
     ),
     "ComplexPlane": (
         "The Complex Plane",

@@ -163,8 +163,9 @@ def resources(b, chapter=0):
             links.append(f'<a href="Chapter.lean" download="{m}{chapter}.lean">Download chapter .lean</a>')
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
-    elif m in {"Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice",
-               "MeasureIntegration"}:
+    elif m in {"Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice", "Manifolds"}:
+        if m == "Manifolds":
+            links.append(f'<a href="{root}verification/Manifolds/Manifolds.zip">Complete Lean project</a>')
         if m == "Discrete":
             if chapter:
                 links.append(f'<a href="Chapter.lean" download="Discrete{chapter}.lean">Download chapter .lean</a>')
@@ -172,22 +173,37 @@ def resources(b, chapter=0):
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
+    elif m == "AbstractAlgebra":
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
+        links.append(f'<a href="{root}verification/{m}/{m}.zip">Lean project</a>')
+        links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
     elif m == "FiniteProbability":
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
         if chapter:
             links.append(f'<a href="Chapter.lean" download="Lesson{chapter}.lean">Lean through lesson {chapter}</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.zip">Lean project</a>')
-    elif m == "ComplexPlane":
+    elif m in {"ComplexPlane", "MeasureIntegration"}:
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
     elif b["year"] == 2:
         links.append(f'<a href="{root}MathBooks/Verification/">Verification</a>')
     elif b["year"] == 3:
+        if m == "Curves":
+            links.extend([f'<a href="{root}study/Year3/MathBooks/Curves.lean" download>Download Lean source</a>',
+                          f'<a href="{root}study/Year3/Year3_Study_Project.zip">Offline project</a>'])
         anchor = f"{m}-{chapter}" if chapter else m
         links.extend([f'<a href="{root}study/Year3/#{m}/{chapter}">Study mode</a>',
                       f'<a href="{root}verification/#{anchor}">Proof index</a>'])
+        if m == "Equations":
+            links.extend([
+                f'<a href="{root}study/Year3/MathBooks/Equations.lean" download>Download book .lean</a>',
+                f'<a href="{root}study/Year3/Year3_Study_Project.zip">Offline project</a>',
+                '<a href="https://github.com/AItoBit/math-books/blob/main/Year%203/Semester%201/'
+                'Equations.md">Statements and proofs</a>',
+            ])
     elif m in {"NonlinearDynamics", "AlgebraicTopology", "FunctionalAnalysis", "SamplingTechniques"}:
         pg = b['pages'][chapter-1] if chapter else b['pages'][0]
         links.append(f'<a href="{root}study/{m}/?page={pg}">Study mode</a>')
@@ -211,6 +227,15 @@ def guide(b, intro):
     if intro.strip():
         notes = (f'<details class="preface"><summary>Reading guide</summary>'
                  f'<div class="prose">{relative(intro, "../../")}</div></details>')
+    if m == "Curves":
+        from curves_figures import ROUTES
+        notes += '<section class="study-paths"><h2>Reading routes</h2>'
+        for label, goal, stops in ROUTES:
+            links = "".join(f'<li><a href="{n}/">{n}. {escape(b["chapters"][n-1])}</a></li>'
+                            for n in stops)
+            notes += (f'<details><summary>{escape(label)}</summary><p>{escape(goal)}</p>'
+                      f'<ol>{links}</ol></details>')
+        notes += '</section>'
     if m == "LinearAlgebra":
         from linear_site import ROUTES
         routes = []
@@ -358,6 +383,9 @@ def build(out: Path, books: dict):
             intro, chapters = reader_sections(here, intro, chapters)
         elif module == "Operators":
             operators.check_reader(chapters)
+        elif module == "AbstractAlgebra":
+            from algebra_site import check_reader
+            check_reader(chapters)
         elif module == "Geometry":
             first_site.check_reader(module, chapters)
         if len(chapters) != count or len(b["chapters"]) != count or b["pages"][-1] > b["length"]:

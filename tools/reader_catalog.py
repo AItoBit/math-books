@@ -102,8 +102,8 @@ _COVERS = {
     "LinearOptimization": (
         "Linear Optimization",
         "A feasible production plan comes with a second question about its optimality. "
-        "Combine inequalities to price scarce resources, follow simplex pivots and "
-        "construct certificates that rule out a better plan.",
+        "Follow the same factory through two simplex pivots, changing budgets and matrix duality. "
+        "Test a shipment, certify a maximum flow and compare whole crates with fractional ones.",
     ),
     "Probability": (
         "Probability and Measure",

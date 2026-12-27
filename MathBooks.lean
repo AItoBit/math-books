@@ -82,11 +82,11 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 
  * [Complex Analysis](MathBooks/ComplexPlane/) — Complex slopes, residues, Fourier samples and transformations
  * [Numerical Linear Algebra](MathBooks/NumericalLinearAlgebra/) — Orthogonal methods, error bounds and iteration
- * [Linear Optimization](MathBooks/LinearOptimization/) — Feasible sets, duality, sensitivity and optimality certificates
+ * [Linear Optimization](MathBooks/LinearOptimization/) — Feasible sets, matrix duality, transport, flows and integer decisions
 
 ## Verification
 
-The six second-year courses contain 274 named proofs in 89 lessons. Each exercise
+The six second-year courses contain 309 named proofs in 101 lessons. Each exercise
 has a hint, a written solution and a Lean proof. Read the scope note to see which
 hypotheses and number systems the proof uses.
 

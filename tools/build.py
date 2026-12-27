@@ -55,7 +55,7 @@ BOOKS = {
     "FiniteProbability": ("FiniteProbability.pdf", 22, 15),
     "ComplexPlane": ("ComplexPlane.pdf", 23, 14),
     "NumericalLinearAlgebra": ("NumericalLinearAlgebra.pdf", 20, 15),
-    "LinearOptimization": ("LinearOptimization.pdf", 19, 13),
+    "LinearOptimization": ("LinearOptimization.pdf", 55, 25),
     "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 222, 23),
     "FunctionalAnalysis": ("FunctionalAnalysis_Lean4.pdf", 151, 16),
     "NonlinearDynamics": ("NonlinearDynamics_Lean4.pdf", 146, 15),
@@ -197,6 +197,8 @@ def verify():
 
 
 if __name__ == "__main__":
+    import optimization_site
+    optimization_site.check_source()
     if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
@@ -222,6 +224,7 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    optimization_site.stage(OUT)
     stage_courses(OUT, report)
     linear_site.stage(OUT, linear_report)
     first_site.stage(OUT, "Geometry")

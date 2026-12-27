@@ -16,6 +16,8 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 [Calculus II](https://aitobit.github.io/math-books/read/calculus/) pairs [194 formal results](https://aitobit.github.io/math-books/verification/Calculus/) with English arguments. The [practice booklet](https://aitobit.github.io/math-books/read/calculus-practice/) links all 73 exercises to their solutions.
 
+[Page-by-page assessment of the 213-page Discrete Mathematics edition](reviews/Discrete-213-fd23d63.md) covers the current examples, proof directions, figures and index.
+
 [Editorial reviews](reviews/README.md) cover all 428 pages of the two preceding editions of Discrete Mathematics and Calculus II.
 
 [Physics in Lean 4](https://aitobit.github.io/math-books/read/physics/) has 48 chapters, 96 exercises and eight workshops. Its [proof index](https://aitobit.github.io/math-books/verification/Physics/) links all 248 statements to the source, print listings and axiom reports. The [second-semester Linear Algebra course](https://aitobit.github.io/math-books/read/operators/) also includes all 369 numbered results online. Other Year 1 companions cover selected arguments from their PDFs.
@@ -44,7 +46,9 @@ The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](rev
 
 ## [Year 2](Year%202)
 
-The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
+The six courses contain **101 lessons, 309 named proofs and 167 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
+
+[Linear Optimization](https://aitobit.github.io/math-books/read/linear-optimization/) develops 25 lessons from the first feasible plan to matrix duality, transportation, network flows and integer constraints. Browse the [74 proofs](https://aitobit.github.io/math-books/verification/LinearOptimization/) or [download the standalone Lean project](https://aitobit.github.io/math-books/verification/LinearOptimization/LinearOptimization.zip).
 
 ### [Semester 1](Year%202/Semester%201)
 

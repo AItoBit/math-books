@@ -21,7 +21,7 @@ The English explanations and figures require human review.
  * [Probability](MathBooks/FiniteProbability/) — 15 lessons and 49 proofs
  * [Complex Analysis](MathBooks/ComplexPlane/) — 14 lessons and 42 proofs
  * [Numerical Linear Algebra](MathBooks/NumericalLinearAlgebra/) — 15 lessons and 47 proofs
- * [Linear Optimization](MathBooks/LinearOptimization/) — 13 lessons and 39 proofs
+ * [Linear Optimization](MathBooks/LinearOptimization/) — 25 lessons and 74 proofs · [Proof index](verification/LinearOptimization/)
 
 The project file {lit}`Verification.md` links each declaration to its source line
 and lists the dependencies Lean reports for that proof. These counts apply to the

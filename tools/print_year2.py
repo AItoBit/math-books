@@ -189,6 +189,9 @@ def bookmark(c, key, heading):
 
 
 def print_book(module, preview=False):
+    if module == "LinearOptimization":
+        from print_optimization import print_book as print_optimization
+        return print_optimization(preview)
     semester = SEMESTERS[module]
     src = read(module)
     entries = inspect(module, src)

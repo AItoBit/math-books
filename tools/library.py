@@ -180,6 +180,10 @@ def resources(b, chapter=0):
     elif m in {"NonlinearDynamics", "AlgebraicTopology", "FunctionalAnalysis", "SamplingTechniques"}:
         pg = b['pages'][chapter-1] if chapter else b['pages'][0]
         links.append(f'<a href="{root}study/{m}/?page={pg}">Study mode</a>')
+        if m == "SamplingTechniques":
+            anchor = f"#chapter-{chapter}" if chapter else ""
+            links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
+            links.append(f'<a href="{root}verification/{m}/{m}.zip">Lean project</a>')
     return "\n".join(links)
 
 

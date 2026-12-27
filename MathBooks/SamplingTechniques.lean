@@ -1,15 +1,19 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
+
+@[expose] public section
 
 noncomputable section
 namespace MathBooks.SamplingTechniques
@@ -58,7 +62,7 @@ Suppose $`\sum_s p_s=1`. A rule reports the same number $`c` on every outcome. S
 
 $$`\sum_s p_sc=\left(\sum_s p_s\right)c=1\cdot c=c.`
 
-This computation works for a positive, negative or zero constant. Only the sum of the weights matters here.
+This computation works for a positive, negative or zero constant. Only the sum of the weights matters here. For instance, weights 2 and minus 1 also preserve constants, yet cannot be probabilities.
 
 *Reading note.* Applying the result with $`c=1` gives a quick check on a proposed table of probabilities. The expected value of a guaranteed unit payment must be one.
 -/
@@ -565,7 +569,7 @@ theorem centredRow (p : Ω → ℝ) (I : U → Ω → ℝ) (z : U → ℝ)
   rw [totalProduct]
   simp only [h, mul_add, Finset.sum_add_distrib, ← Finset.sum_mul,
     hz, zero_mul, zero_add, mul_ite, mul_zero, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 /-!
 ### Exercise 3.5 — Squaring the centred total
@@ -714,13 +718,13 @@ theorem symmetricPairs [DecidableEq U] (b : ℝ)
       b + (if k = j then n/N - b else 0) := by
     by_cases h : k = j
     · subst k
-      rw [indicatorSquare _ _ (hi j), ha, if_pos rfl]
+      rw [indicatorSquare _ _ (hi j), ha, ite_eq_left rfl]
       ring
-    rw [hb k j h, if_neg h, add_zero]
+    rw [hb k j h, ite_eq_right h, add_zero]
   have e := totalProduct p (I j) I (fun _ => 1)
   simp only [drawnTotal, one_mul, hs, designScale, ha, row,
     Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
-    Finset.card_univ, hc, Finset.sum_ite_eq', Finset.mem_univ, if_true] at e
+    Finset.card_univ, hc, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at e
   have hpos : 0 < N := by linarith
   have hsub : 0 < N - 1 := by linarith
   have eq : b = n*(n-1)/(N*(N-1)) := by
@@ -1423,7 +1427,7 @@ $$`\sum_s w_s D_{b,s}=\sum_s w_s y_s+b\left(X\sum_s w_s-\sum_s w_s x_s\right).`
 
 Substitution of the stated expectations turns the right side into $`Y+b(X-X)=Y`. No particular relationship between the two initial errors is needed for this mean calculation.
 
-*Reading note.* The choice of slope will affect squared error. The proof of unbiasedness only used that the slope stays fixed across samples.
+*Reading note.* The choice of slope will affect squared error. Unbiasedness here uses normalized weights, two unbiased inputs and a slope fixed across samples.
 -/
 
 theorem fixedSlopeUnbiased (s : Finset ι) (w x y : ι → ℝ) (X Y b : ℝ)
@@ -2649,11 +2653,9 @@ theorem centeredMoment (p t : Ω → ℝ) (Y : ℝ)
     (hp : ∑ s, p s = 1) (ht : designMean p t = Y) :
     designMean p (fun s => (t s - Y)^2) =
       designMean p (fun s => t s ^ 2) - Y ^ 2 := by
-  unfold designMean at *
-  simp only [sub_sq, mul_add, mul_sub, Finset.sum_add_distrib,
-    Finset.sum_sub_distrib]
-  simp only [← mul_assoc, ← Finset.sum_mul, ht, hp]
-  ring
+  have e := biasVariance p t hp Y 0 ht
+  simp only [sub_zero] at e
+  rw [e, add_sub_cancel_right]
 
 /-!
 ### Exercise 13.3 — Observe a pair and expand it
@@ -2685,8 +2687,8 @@ theorem pairExpansion (p : Ω → ℝ) (I : U → Ω → ℝ) (a : U → U → �
   apply Finset.sum_congr rfl
   intro j _
   simp only [designMean, ← mul_assoc, ← Finset.sum_mul]
-  change joint p I i j * (a i j / joint p I i j) = a i j
-  exact mul_div_cancel₀ _ (h i j)
+  simpa only [joint, designMean, mul_assoc] using
+    mul_div_cancel₀ (a i j) (h i j)
 
 /-!
 ### Theorem 13.4 — A variance estimator for a weighted total
@@ -2710,8 +2712,10 @@ theorem varianceFromPairs (p : Ω → ℝ) (I : U → Ω → ℝ) (y : U → ℝ
   intro z
   rw [pairExpansion _ _ _ h, centeredMoment _ _ _ hp
     (inverseWeighted p I y hi), secondMomentPairs]
-  simp only [Finset.sum_sub_distrib, pow_two, Finset.sum_mul,
-    Finset.mul_sum]
+  have hy : (∑ i, y i)^2 = ∑ i, ∑ j, y i * y j := by
+    rw [pow_two, Finset.sum_mul]
+    simp only [Finset.mul_sum]
+  simp only [Finset.sum_sub_distrib, hy, z]
 
 end
 

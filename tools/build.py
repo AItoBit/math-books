@@ -14,6 +14,7 @@ import tarfile
 from urllib.request import urlopen
 from urllib.parse import urlsplit
 import year4
+import sampling_site
 import check_linear
 import first_courses
 import first_site
@@ -59,7 +60,7 @@ BOOKS = {
     "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 222, 23),
     "FunctionalAnalysis": ("FunctionalAnalysis_Lean4.pdf", 151, 16),
     "NonlinearDynamics": ("NonlinearDynamics_Lean4.pdf", 146, 15),
-    "SamplingTechniques": ("SamplingTechniques_Lean4.pdf", 113, 12),
+    "SamplingTechniques": ("SamplingTechniques_Lean4.pdf", 128, 13),
 }
 
 # Only stage the reviewed reader and its matching source from each pinned archive.
@@ -200,11 +201,14 @@ if __name__ == "__main__":
     if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
-    modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
+    sampling_imports = re.findall(r"^(?:public )?import (Mathlib[\w.]*)",
+                                  year4.source("SamplingTechniques").read_text(encoding="utf-8"), re.M)
+    modules = sorted(set(sampling_imports) | set(year4.dependencies()) | set(third_year.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+    sampling = sampling_site.audit(BOOKS["SamplingTechniques"][2])
     first_courses.audit("Geometry")
     operator_report = operators.audit()
     year_one = first_year.audit()
@@ -222,6 +226,7 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    sampling_site.stage(OUT, sampling, BOOKS["SamplingTechniques"])
     stage_courses(OUT, report)
     linear_site.stage(OUT, linear_report)
     first_site.stage(OUT, "Geometry")

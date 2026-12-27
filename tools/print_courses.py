@@ -5,6 +5,7 @@ The required fonts are Source Serif 4, Source Sans 3 and JuliaMono.
 """
 from functools import lru_cache
 from pathlib import Path
+from curves_figures import LIMITS
 import json
 import hashlib
 import re
@@ -139,6 +140,13 @@ class Book:
         tone = RUST if tag in {"Hint","Workshop","Exercise"} else SEA
         lines = list(wrap(text,BODY,11.6,WIDTH-14))
         height = 15.6*len(lines)+(16 if tag else 0)+10
+        # Keep each final application with its proof and scope note.
+        if self.module == "Curves":
+            if self.ch == 6 and (tag == "Theorem" and "Euclidean speed" in text
+                                 or tag == "Exercise" and "escape to infinity" in text):
+                self.need(704)
+            if self.ch == 10 and tag == "Exercise":
+                self.need(525)
         if self.edition and tag in {"Hint","Theorem","Exercise","Lemma","Workshop","Example"}:
             self.need(min(height+56,565))
         else:
@@ -344,6 +352,8 @@ class Book:
         self.y+=13
         self.para("The report is written to .lake/build/third-year.json. It records individual results and their dependencies. The check allows only propext, Classical.choice and Quot.sound. Mathematical equivalence between prose and Lean still requires reading both statements.")
         self.para("Scope. The index counts named results in this edition. Definitions, illustrations and explanatory prose are outside the count. The chapter notes identify restrictions such as a special domain, regularity condition or finite model.")
+        if self.module == "Curves":
+            self.para("Reading note. A time derivative and a coordinate derivative can look alike. In Chapter 16, compare the given radial slope d with the derivative of the time signal g. The factor p in the chain rule is exactly what makes the conservation proof work. In Chapter 17 the final integral is a weighted parameter integral for each displayed metric.")
         self.text(LEFT,self.y,"SOURCE MODULE",BOLD,10,RUST)
         self.text(LEFT,self.y+20,"MathBooks/"+self.module+".lean",MONO,10.4)
         self.text(LEFT,self.y+41,"Lean 4.36.0    /    Mathlib v4.36.0    /    Verso v4.36.0",SANS,11)
@@ -492,7 +502,10 @@ class Book:
                     txt(x,829,s,BOLD,10,SEA)
                     link(x,813,36 if s == "Index" else 56,21,p)
                 if ch:
-                    if self.module == "Fourier":
+                    if self.module == "Curves":
+                        txt(230,829,f"{LIMITS[ch-1]}   /   p. {self.scope[ch]}",SANS,9.7,DIM)
+                        link(229,813,268,21,self.scope[ch])
+                    elif self.module == "Fourier":
                         note = f"Scope p. {self.scope[ch]}   /   {PAGE_SCOPE[ch]}"
                         assert width(note, SANS, 9.5) < 269
                         txt(234,829,note,SANS,9.5,DIM)
@@ -525,6 +538,10 @@ class Book:
             route["declarations"] = self.results
             route["scope"] = list(self.scope.values())
             route["practice"] = [[q,a] for q,_,a,_ in self.practice]
+        if self.module == "Curves":
+            route["declarations"] = self.results
+            route["scope"] = list(self.scope.values())
+            route["notes"] = {str(i): LIMITS[ch-1] for i,(ch,_,_) in enumerate(self.pages,1) if ch}
         maps = ROOT / "tools/print-map"
         maps.mkdir(exist_ok=True)
         (maps/(self.module+".json")).write_text(json.dumps(route,indent=2)+"\n",encoding="utf-8")

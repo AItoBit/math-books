@@ -4,7 +4,7 @@
 
 | Volume | Chapters | Results | PDF | Lean | Practice |
 | --- | ---: | ---: | --- | --- | --- |
-| [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 13 | 106 | [52 pages](Curves.pdf) | [Source](../../MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
+| [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 17 | 144 | [75 pages](Curves.pdf) | [Source](../../MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
 | [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 20 | 129 | [73 pages](Fourier.pdf) | [Source](../../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
 | [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 11 | 142 | [70 pages](Numerical.pdf) | [Source](../../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
 | [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 14 | 115 | [55 pages](Operations.pdf) | [Source](../../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
@@ -12,19 +12,25 @@
 
 ## Differential Geometry of Curves and Surfaces
 
-1. [Speed and bending](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=1) · [PDF p. 4](Curves.pdf#page=4) · [5 results](https://aitobit.github.io/math-books/verification/#Curves-1)
-2. [Measuring a surface patch](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=2) · [PDF p. 7](Curves.pdf#page=7) · [5 results](https://aitobit.github.io/math-books/verification/#Curves-2)
-3. [Reading curvature from the normal](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=3) · [PDF p. 9](Curves.pdf#page=9) · [5 results](https://aitobit.github.io/math-books/verification/#Curves-3)
-4. [Geometry measured within the surface](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=4) · [PDF p. 12](Curves.pdf#page=12) · [5 results](https://aitobit.github.io/math-books/verification/#Curves-4)
-5. [Focusing in the scalar Jacobi equation](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=5) · [PDF p. 15](Curves.pdf#page=15) · [6 results](https://aitobit.github.io/math-books/verification/#Curves-5)
-6. [A point on a rolling rim](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=6) · [PDF p. 18](Curves.pdf#page=18) · [12 results](https://aitobit.github.io/math-books/verification/#Curves-6)
-7. [A normal vector with a chosen sign](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=7) · [PDF p. 23](Curves.pdf#page=23) · [14 results](https://aitobit.github.io/math-books/verification/#Curves-7)
-8. [When a defining equation hides a smooth surface](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=8) · [PDF p. 28](Curves.pdf#page=28) · [11 results](https://aitobit.github.io/math-books/verification/#Curves-8)
-9. [Area and the spherical grid](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=9) · [PDF p. 32](Curves.pdf#page=32) · [11 results](https://aitobit.github.io/math-books/verification/#Curves-9)
-10. [Four quadrics and a polar plane](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=10) · [PDF p. 36](Curves.pdf#page=36) · [6 results](https://aitobit.github.io/math-books/verification/#Curves-10)
-11. [Two measurements of curvature](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=11) · [PDF p. 39](Curves.pdf#page=39) · [10 results](https://aitobit.github.io/math-books/verification/#Curves-11)
-12. [The plane in moving coordinates](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=12) · [PDF p. 43](Curves.pdf#page=43) · [10 results](https://aitobit.github.io/math-books/verification/#Curves-12)
-13. [Turning every kernel vector into a velocity](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=13) · [PDF p. 47](Curves.pdf#page=47) · [6 results](https://aitobit.github.io/math-books/verification/#Curves-13)
+[Reading routes](https://aitobit.github.io/math-books/read/curves/) · [Proof and page guide](Curves-guide.md)
+
+1. [Speed and bending](https://aitobit.github.io/math-books/read/curves/1/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=1) · [PDF p. 4](Curves.pdf#page=4) · [5 results](https://aitobit.github.io/math-books/verification/#Curves-1)
+2. [Measuring a surface patch](https://aitobit.github.io/math-books/read/curves/2/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=2) · [PDF p. 7](Curves.pdf#page=7) · [5 results](https://aitobit.github.io/math-books/verification/#Curves-2)
+3. [Reading curvature from the normal](https://aitobit.github.io/math-books/read/curves/3/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=3) · [PDF p. 10](Curves.pdf#page=10) · [5 results](https://aitobit.github.io/math-books/verification/#Curves-3)
+4. [Geometry measured within the surface](https://aitobit.github.io/math-books/read/curves/4/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=4) · [PDF p. 13](Curves.pdf#page=13) · [5 results](https://aitobit.github.io/math-books/verification/#Curves-4)
+5. [Focusing in the scalar Jacobi equation](https://aitobit.github.io/math-books/read/curves/5/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=5) · [PDF p. 16](Curves.pdf#page=16) · [6 results](https://aitobit.github.io/math-books/verification/#Curves-5)
+6. [A point on a rolling rim](https://aitobit.github.io/math-books/read/curves/6/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=6) · [PDF p. 20](Curves.pdf#page=20) · [12 results](https://aitobit.github.io/math-books/verification/#Curves-6)
+7. [A normal vector with a chosen sign](https://aitobit.github.io/math-books/read/curves/7/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=7) · [PDF p. 26](Curves.pdf#page=26) · [14 results](https://aitobit.github.io/math-books/verification/#Curves-7)
+8. [When a defining equation hides a smooth surface](https://aitobit.github.io/math-books/read/curves/8/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=8) · [PDF p. 31](Curves.pdf#page=31) · [11 results](https://aitobit.github.io/math-books/verification/#Curves-8)
+9. [Area and the spherical grid](https://aitobit.github.io/math-books/read/curves/9/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=9) · [PDF p. 35](Curves.pdf#page=35) · [11 results](https://aitobit.github.io/math-books/verification/#Curves-9)
+10. [Four quadrics and a polar plane](https://aitobit.github.io/math-books/read/curves/10/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=10) · [PDF p. 39](Curves.pdf#page=39) · [6 results](https://aitobit.github.io/math-books/verification/#Curves-10)
+11. [Two measurements of curvature](https://aitobit.github.io/math-books/read/curves/11/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=11) · [PDF p. 43](Curves.pdf#page=43) · [10 results](https://aitobit.github.io/math-books/verification/#Curves-11)
+12. [The plane in moving coordinates](https://aitobit.github.io/math-books/read/curves/12/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=12) · [PDF p. 47](Curves.pdf#page=47) · [10 results](https://aitobit.github.io/math-books/verification/#Curves-12)
+13. [Turning every kernel vector into a velocity](https://aitobit.github.io/math-books/read/curves/13/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=13) · [PDF p. 51](Curves.pdf#page=51) · [6 results](https://aitobit.github.io/math-books/verification/#Curves-13)
+14. [Distance as a parameter](https://aitobit.github.io/math-books/read/curves/14/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=14) · [PDF p. 55](Curves.pdf#page=55) · [9 results](https://aitobit.github.io/math-books/verification/#Curves-14)
+15. [The turning of a plane curve](https://aitobit.github.io/math-books/read/curves/15/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=15) · [PDF p. 59](Curves.pdf#page=59) · [11 results](https://aitobit.github.io/math-books/verification/#Curves-15)
+16. [How close can a geodesic come to the axis?](https://aitobit.github.io/math-books/read/curves/16/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=16) · [PDF p. 64](Curves.pdf#page=64) · [7 results](https://aitobit.github.io/math-books/verification/#Curves-16)
+17. [Total curvature on a sphere and a ring torus](https://aitobit.github.io/math-books/read/curves/17/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Curves/?chapter=17) · [PDF p. 68](Curves.pdf#page=68) · [11 results](https://aitobit.github.io/math-books/verification/#Curves-17)
 
 ## Fourier Analysis
 

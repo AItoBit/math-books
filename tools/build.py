@@ -34,7 +34,7 @@ INTEGRITY = ("tlUj+2IDa7G1SbvBNN74UHRLJybZDWYom+k6p5KIZl7huBvsA4APi6mKL+zCxd3t"
 
 # Module, original repository file, number of pages, number of main sections.
 BOOKS = {
-    "Discrete": ("Discrete_Mathematics_with_Lean_4.pdf", 212, 13),
+    "Discrete": ("Discrete_Mathematics_with_Lean_4.pdf", 306, 15),
     "LinearAlgebra": ("Linear_Algebra.pdf", check_linear.EDITION["pages"], check_linear.COUNT),
     "RealAnalysis": ("One_Variable_Real_Analysis.pdf", 273, 16),
     "Statistics": ("Statistics_with_Lean_4.pdf", 200, 17),

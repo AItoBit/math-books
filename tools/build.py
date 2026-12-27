@@ -40,7 +40,7 @@ BOOKS = {
     "Calculus": ("Calculus_II_Lean4.pdf", 216, 15),
     "CalculusPractice": ("Calculus_II_Practice.pdf", 18, 15),
     "Geometry": ("Geometry_in_Lean_4.pdf", 117, 8),
-    "Operators": ("Linear_Algebra_with_Lean4.pdf", 256, 9),
+    "Operators": ("Linear_Algebra_with_Lean4.pdf", 260, 9),
     "Physics": ("Physics_in_Lean.pdf", 110, 8),
     "Manifolds": ("Manifolds.pdf", 24, 14),
     "AbstractAlgebra": ("AbstractAlgebra.pdf", 23, 18),

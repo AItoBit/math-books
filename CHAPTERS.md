@@ -289,13 +289,13 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 | --- | --- | --- | --- |
 | 1. Vector spaces | [Read chapter](https://aitobit.github.io/math-books/read/operators/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=1) | [Lean source](MathBooks/Operators.lean#L96) |
 | 2. Bases and dimension | [Read chapter](https://aitobit.github.io/math-books/read/operators/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=2) | [Lean source](MathBooks/Operators.lean#L703) |
-| 3. Linear transformations | [Read chapter](https://aitobit.github.io/math-books/read/operators/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=3) | [Lean source](MathBooks/Operators.lean#L1344) |
-| 4. Polynomials | [Read chapter](https://aitobit.github.io/math-books/read/operators/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=4) | [Lean source](MathBooks/Operators.lean#L2580) |
-| 5. Eigenvalues and invariant subspaces | [Read chapter](https://aitobit.github.io/math-books/read/operators/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=5) | [Lean source](MathBooks/Operators.lean#L2999) |
-| 6. Inner products and approximation | [Read chapter](https://aitobit.github.io/math-books/read/operators/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=6) | [Lean source](MathBooks/Operators.lean#L4092) |
-| 7. Operators and orthogonality | [Read chapter](https://aitobit.github.io/math-books/read/operators/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=7) | [Lean source](MathBooks/Operators.lean#L4724) |
-| 8. Generalized eigenvectors and trace | [Read chapter](https://aitobit.github.io/math-books/read/operators/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=8) | [Lean source](MathBooks/Operators.lean#L5976) |
-| 9. Multilinear algebra and determinants | [Read chapter](https://aitobit.github.io/math-books/read/operators/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=9) | [Lean source](MathBooks/Operators.lean#L6760) |
+| 3. Linear transformations | [Read chapter](https://aitobit.github.io/math-books/read/operators/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=3) | [Lean source](MathBooks/Operators.lean#L1375) |
+| 4. Polynomials | [Read chapter](https://aitobit.github.io/math-books/read/operators/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=4) | [Lean source](MathBooks/Operators.lean#L2610) |
+| 5. Eigenvalues and invariant subspaces | [Read chapter](https://aitobit.github.io/math-books/read/operators/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=5) | [Lean source](MathBooks/Operators.lean#L3062) |
+| 6. Inner products and approximation | [Read chapter](https://aitobit.github.io/math-books/read/operators/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=6) | [Lean source](MathBooks/Operators.lean#L4183) |
+| 7. Operators and orthogonality | [Read chapter](https://aitobit.github.io/math-books/read/operators/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=7) | [Lean source](MathBooks/Operators.lean#L4815) |
+| 8. Generalized eigenvectors and trace | [Read chapter](https://aitobit.github.io/math-books/read/operators/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=8) | [Lean source](MathBooks/Operators.lean#L6096) |
+| 9. Multilinear algebra and determinants | [Read chapter](https://aitobit.github.io/math-books/read/operators/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/?chapter=9) | [Lean source](MathBooks/Operators.lean#L6879) |
 
 ## Physics in Lean 4
 

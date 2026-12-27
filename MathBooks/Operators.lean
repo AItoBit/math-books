@@ -136,9 +136,9 @@ $`(a+bi)(a-bi)=a^2+b^2\qquad (a,b\in\mathbb R)`
 Proof. Use the difference of two squares to rewrite the product as a²−b²i². Insert i² = −1. This
 turns the subtraction into addition and leaves no imaginary term.
 
-The two mixed terms cancel because complex multiplication commutes. The remaining term −b²i²
-contributes positively. Consequently the product is real, making the conjugate a useful factor
-when the original denominator is complex.
+For a nonzero complex number at least one of a and b is nonzero. Its square is positive and the
+other square is nonnegative. Divide the conjugate by a²+b² to obtain the inverse, since
+multiplying by the original number now gives one.
 -/
 
 theorem conjugateScalarProduct (a b : ℝ) :
@@ -273,8 +273,7 @@ Exercise 02.5. Determine all real a,b satisfying (a+b,a−b) = (9,3).
 
 Hint. Add the two coordinate equations before subtracting them.
 
-Solution. Adding the coordinate equations gives 2a = 12. Thus a = 6 and substitution gives b =
-3. The pair (6,3) also satisfies both original equations, proving equivalence.
+Solution. Adding the coordinate equations gives 2a = 12. Thus a = 6 and substitution gives b = 3. Conversely, (6+3,6−3)=(9,3), so this pair works.
 -/
 
 theorem coordinateReconstruction (a b : ℝ) :
@@ -407,8 +406,9 @@ Theorem 04.2. For a scalar a in K and v in V, av = 0 iff a = 0 or v = 0.
 
 $`a v=0\quad\Longleftrightarrow\quad a=0\ \text{or}\ v=0`
 
-Proof. Assume av = 0. If a is nonzero, act by its inverse. The left side becomes 1v = v, and the
-right side remains zero by distributivity. Conversely either zero factor gives zero.
+Proof. Since a0=a(0+0)=a0+a0, cancellation gives a0=0. Assume av=0. If a is nonzero, act by its
+inverse. The left side becomes 1v = v, and the right side remains zero by distributivity.
+Conversely either zero factor gives zero.
 
 There are two cases before any division. If a vanishes, there is nothing to recover. Otherwise
 its field inverse acts on both sides of the equation. This separates scalar arithmetic from the
@@ -565,7 +565,7 @@ Scope. The empty set passes the test for closure under pairs because there is no
 A single witness x in the set lets us form 0x + 0x and recover the missing zero vector.
 
 Reading note. Submodule K V packages the underlying set and its closure proofs. The structure
-fields zero_mem', add_mem' and smul_mem' record exactly those three obligations.
+fields zero\_mem', add\_mem' and smul\_mem' record exactly those three obligations.
 -/
 
 /-!
@@ -653,7 +653,7 @@ coefficients.
 Hint. Split the pair along the two diagonals.
 
 Solution. We require a+b = x and a−b = y. Adding these equations gives 2a = x+y, and subtracting
-gives 2b = x−y. Substituting these coefficients satisfies both equations.
+gives 2b = x−y. Hence a=(x+y)/2 and b=(x−y)/2. Substitution verifies both equations.
 -/
 
 theorem diagonalPairSplit (a b x y : ℝ) : (a,a) + (b,-b) = (x,y) ↔
@@ -679,8 +679,8 @@ disjointness.
 Prerequisites. Lessons 02, 04 and 06.
 
 Exercise 1.6. Two sensors report the sum s and the difference d of real inputs x and y. A
-calibration engineer wants a recovery rule that also detects a wrong sign. Establish the exact
-equivalence between the readings and the reconstructed pair.
+calibration engineer wants to understand how reversing the difference changes the
+reconstruction. Establish the exact equivalence between the readings and the reconstructed pair.
 
 Hint. Write the sum of the two sensor equations before subtracting them. Then read your argument
 backwards.
@@ -904,7 +904,7 @@ No multiple of the second vector gives u, yet the coefficients 0 and 1 already g
 relation.
 
 Reading note. The notation Fin 2 → V describes an ordered pair indexed by 0 and 1. Mathlib’s
-linearIndependent_fin2 uses the second vector as the reference direction.
+linearIndependent\_fin2 uses the second vector as the reference direction.
 -/
 
 /-!
@@ -1006,6 +1006,37 @@ the vector.
 
 Reading note. A finite basis b gives the coordinate isomorphism b.equivFun. The inverse sends a
 tuple c to its expansion. Injectivity of this inverse proves uniqueness of c.
+-/
+
+/-!
+### Background · Independence and maximal families
+
+[Read the argument in print](books/Operators.pdf#page=257)
+
+Which sets enter the argument?. Fix an independent set S in V. Order all independent sets
+containing S by inclusion. This collection is nonempty because S belongs to it. A chain is a
+subcollection in which any two sets are comparable. The union of a nonempty chain contains S.
+For an empty chain use S itself as an upper bound.
+
+Why does the union stay independent?. A linear relation tests only finitely many vectors. Each
+belongs to some set in the chain. Compare those finitely many sets two at a time, keeping the
+larger after each comparison. One member contains every vector of the relation. Independence
+there forces every coefficient to vanish. This is precisely where finite support matters.
+
+The foundational assumption. We use the axiom of choice in its equivalent maximality form,
+Zorn’s lemma. A nonempty partially ordered set in which every chain has an upper bound has a
+maximal element. Apply this to obtain a maximal independent extension B of S. Maximal means that
+no larger independent set contains B. It does not mean that B contains all independent sets.
+
+Why maximality supplies spanning. If x lies outside the span of B, a relation involving x and
+finitely many members of B has zero coefficient at x. Otherwise division by that coefficient
+would express x in the span. All remaining coefficients vanish by independence. Adjoining x
+would give a larger independent set, a contradiction. Thus B spans V.
+
+With a finite generating list. Here we can avoid the maximality principle. Scan the generators
+in order, adjoining each one that lies outside the current span. The preceding argument
+preserves independence. Every skipped generator was already in the span, so the final family
+spans the full list. This gives the basis extension needed for rank–nullity.
 -/
 
 /-!
@@ -1679,7 +1710,7 @@ dimension k+r.
 Call the kernel basis u₁,…,uₖ and the added vectors v₁,…,vᵣ. Every input splits into a sum from
 the two lists. T kills the first sum and carries the second to a combination of the T(vⱼ). If
 that combination is zero, the corresponding input can also be expressed using only the uᵢ.
-Uniqueness of coordinates now forces every cⱼ below to vanish.
+Uniqueness of coordinates now forces each coefficient of the added vectors to vanish.
 -/
 
 theorem rankAndNullity [FiniteDimensional K V] (T : V →ₗ[K] W) :
@@ -1734,8 +1765,7 @@ theorem finiteEndomorphismCriterion [FiniteDimensional K V] (T : V →ₗ[K] V) 
   exact LinearMap.injective_iff_surjective
 
 /-!
-Scope. On the space of all polynomials, multiplication by x is injective but misses the constant
-1. This is where the finite dimension in the last exercise makes a difference.
+Scope. On the space of all polynomials, multiplication by x is injective but misses the constant 1. This is where the finite dimension in the last exercise makes a difference.
 
 Reading note. The expressions finrank K T.range and finrank K T.ker count the output and
 invisible directions. Mathlib requires finite dimension of the domain for this identity.
@@ -2871,6 +2901,39 @@ each occurrence of each root of nonzero p, and its card counts all copies.
 -/
 
 /-!
+### Background · Why an extremum is attained
+
+[Read the argument in print](books/Operators.pdf#page=258)
+
+Starting point. We use completeness of the real numbers. Every increasing sequence bounded above
+converges to its supremum. Indeed any smaller number fails to be an upper bound, so some term
+and all later terms lie above it. A decreasing bounded sequence follows by changing signs.
+
+Pass to a convergent subsequence. Enclose a bounded sequence of real coordinate tuples in a
+closed box. Bisect each side and keep a subbox containing infinitely many terms. Repeat, each
+time choosing a term with later index in the new box. In each coordinate the lower endpoints
+increase and the upper endpoints decrease to the same value because their difference halves each
+time. The chosen subsequence converges coordinate by coordinate to that tuple.
+
+Closed sets and continuity. A set is closed if limits of its converging sequences stay in the
+set. A continuous function preserves limits of convergent sequences. Sums, products and absolute
+values have this property by the limit laws. Thus a closed disk in the plane and a unit sphere
+in finitely many orthonormal coordinates contain all such limits.
+
+The extremum argument. On a nonempty closed bounded set a continuous real function is bounded.
+Otherwise we could choose points with absolute values of the function tending to infinity. A
+converging subsequence of points would give converging values, a contradiction. Now choose
+values within 1/n of the supremum for positive integers n. A converging subsequence gives a
+point attaining it. Apply the same proof to the negative function for a minimum.
+
+Where the book uses this. For a nonconstant complex polynomial choose a disk so large that
+outside it the modulus exceeds the value at zero. Minimize on the disk. In the spectral theorem
+identify a nonzero finite-dimensional real inner product space with real coordinates in an
+orthonormal basis. The quadratic expression on the unit sphere is continuous because it is a
+finite sum of products.
+-/
+
+/-!
 ### 28 · Factorization over the complex numbers
 
 [Theory](books/Operators.pdf#page=97) · [Practice](books/Operators.pdf#page=98) · [Lean proofs](books/Operators.pdf#page=99)
@@ -2965,7 +3028,7 @@ Scope. The root list for the zero polynomial is empty by convention. Its leading
 zero, so multiplying by the empty product still recovers zero even though every complex number
 is a root.
 
-Reading note. The library result Complex.exists_root handles the analytic existence step.
+Reading note. The library result Complex.exists\_root handles the analytic existence step.
 IsAlgClosed.splits packages the repeated algebraic extraction of factors over an algebraically
 closed field.
 -/
@@ -3005,11 +3068,6 @@ the map does on the quotient by it. This leads to triangular matrices.
 
 Prerequisites. Linear maps and quotients from 13–22, then the division and factorization results
 of 25–28.
-
-A determinant is the signed sum of products formed by choosing one entry in each row and each
-column. The sign is that of the column permutation. In a triangular matrix only the identity
-permutation can contribute. A nonidentity permutation must use a column smaller than its row
-somewhere. The characteristic polynomial of A is the determinant of XI−A.
 -/
 
 /-!
@@ -3104,8 +3162,8 @@ relation involves only finitely many vectors, so it suffices to rule out a relat
 finite subfamily.
 
 Reading note. The predicate HasEigenvector combines membership in an eigenspace with
-nonvanishing. The primed version of eigenvectors_linearIndependent accepts any indexing type and
-an injective list of eigenvalues.
+nonvanishing. The primed version of eigenvectors\_linearIndependent accepts any indexing type
+and an injective list of eigenvalues.
 -/
 
 /-!
@@ -3197,11 +3255,10 @@ theorem opEvalAnnihilatorRoot (T : End K V) (p : Polynomial K)
   exact (smul_eq_zero.mp e.symm).resolve_right hv.2
 
 /-!
-Scope. An annihilating polynomial may have extra roots. For the identity on the real line, X(X −
-1) vanishes at the operator, yet 0 is a root of this polynomial and is absent from the spectrum.
+Scope. An annihilating polynomial may have extra roots. For the identity on the real line, X(X − 1) vanishes at the operator, yet 0 is a root of this polynomial and is absent from the spectrum.
 
 Reading note. Polynomial.aeval T is an algebra homomorphism accepting polynomials. Its target
-may be noncommutative. The theorem map_mul works because the input polynomials are evaluated at
+may be noncommutative. The theorem map\_mul works because the input polynomials are evaluated at
 the same operator.
 -/
 
@@ -3403,6 +3460,41 @@ ensure a monic annihilator exists.
 -/
 
 /-!
+### Background · Determinants before diagonalization
+
+[Read the argument in print](books/Operators.pdf#page=259)
+
+One column in each row. A permutation of the columns chooses one distinct column in each row.
+Multiply the chosen entries and attach a plus sign for an even number of inversions and a minus
+sign for an odd number. An inversion is an earlier row choosing a later column than a subsequent
+row. The determinant is the sum of these signed products. In size two this gives ad−bc for rows
+(a,b) and (c,d).
+
+What makes the sum alternating?. Each product uses any fixed row once, so the rule is linear in
+that row. An adjacent swap reverses the relative order of just the swapped entries. An arbitrary
+swap is an odd sequence of adjacent swaps. When two rows coincide, pair each choice with the one
+swapping their columns. The products agree and the signs cancel, even in characteristic two.
+Only the identity contributes at the identity matrix.
+
+Triangular matrices. If every chosen column is at least its row index, equality of the sums of
+column and row indices forces equality everywhere. All other permutations select a position
+below the diagonal and give zero for an upper triangular matrix. Hence its determinant is the
+product along the diagonal. Applying this argument to XI−A gives the characteristic polynomial
+in triangular coordinates.
+
+Cofactors and the adjugate. Group the signed products by the chosen column j of row i. Removing
+that row and column leaves a smaller determinant with sign (−1) raised to i+j. This signed minor
+is the cofactor. Put the cofactors in transposed order to obtain the adjugate. A diagonal entry
+of A times its adjugate is precisely the row expansion. An off-diagonal entry expands a
+determinant with a repeated row and is zero.
+
+Why the characteristic polynomial kills A. Write the adjugate of XI−A as a sum of terms XᵏBₖ. In
+the identity (XI−A)adj(XI−A)=χ(X)I, replace each XʲC by AʲC and add. The terms from Bₖ become
+Aᵏ⁺¹Bₖ and −AᵏABₖ, which cancel. The right side becomes χ(A), hence zero. This argument places
+powers on the left throughout.
+-/
+
+/-!
 ### 33 · Upper triangular matrices and flags
 
 [Theory](books/Operators.pdf#page=114) · [Practice](books/Operators.pdf#page=115) · [Lean proofs](books/Operators.pdf#page=116)
@@ -3433,8 +3525,7 @@ is upper triangular.
 
 $`A,B\text{ upper triangular}\quad\Longrightarrow\quad AB\text{ upper triangular}`
 
-Proof. For i > j consider a summand AᵢₖBₖⱼ. Either k < i so the first factor vanishes, or k ≥ i
-> j so the second vanishes. Every term in the entry sum is therefore zero.
+Proof. For i > j consider a summand AᵢₖBₖⱼ. Either k < i so the first factor vanishes, or k ≥ i > j so the second vanishes. Every term in the entry sum is therefore zero.
 
 Each of the first j basis vectors is sent by B into the span of those vectors. Applying A
 preserves that same span. In the last two exercises we construct one larger invariant span
@@ -3517,8 +3608,8 @@ Definition. A complete invariant flag starts at zero and grows to V by adjoining
 a time. At each step Tx equals a multiple of x plus a vector from the preceding span. Those
 successive choices form a triangular basis.
 
-Reading note. The new vector need not be an eigenvector in V. Its error Tx−ax can be any vector
-of the earlier span, since that entire span disappears in the quotient.
+Reading note. For Exercises 34.4–5 use the signed permutation sum for a determinant. Each
+product picks one entry per row and per column. See Lesson 69 for the full rule.
 
 Lemma 34.1. For T on a finite-dimensional space over an algebraically closed field and proper
 invariant S, some x outside S satisfies Tx−ax ∈ S for some a.
@@ -3937,7 +4028,7 @@ Scope. Preserving each eigenspace can still allow motion inside it. If T is the 
 S commutes with T and all of V is a single eigenspace. S may exchange two basis vectors there.
 
 Reading note. The expression Commute S T packages the equality S∗T = T∗S. The projection h.eq
-exposes the equality, and Module.End.mul_apply interprets a product as successive application.
+exposes the equality, and mul\_apply\_eq\_comp interprets a product as successive application.
 -/
 
 /-!
@@ -4690,7 +4781,7 @@ theorem freeCoordinate (b t : ℝ) : b^2 + t^2 ≤ b^2 ↔ t = 0 := by
 Scope. The distance identity also settles equality. A competitor ties the projection only when
 the extra square vanishes, forcing the competitor to equal the projected point.
 
-Reading note. The explicit hypothesis hy puts the competitor inside S. In the proof S.sub_mem
+Reading note. The explicit hypothesis hy puts the competitor inside S. In the proof S.sub\_mem
 uses closure under subtraction to put the projected point minus the competitor there as well.
 -/
 
@@ -4740,8 +4831,8 @@ A linear transformation acts on vectors, and a measuring device pairs its output
 vector. Can that measurement be performed before the transformation instead?
 
 Definition. The adjoint A∗ of a map A between finite-dimensional inner product spaces satisfies
-⟨A∗y,x⟩ = ⟨y,Ax⟩. The examples below use real operators on one space, where an orthonormal
-matrix representation turns the adjoint into a transpose.
+⟨A∗y,x⟩ = ⟨y,Ax⟩. The examples below use real operators on one space, where a matrix in an
+orthonormal basis turns the adjoint into a transpose.
 
 Reading note. For complex spaces replace transpose by conjugate transpose. In an arbitrary basis
 the inner product also contributes a Gram matrix, so a plain transpose can fail.
@@ -4821,6 +4912,38 @@ coordinate undetermined.
 
 Reading note. The expression A.comp B applies B first. The notation LinearMap.adjoint A uses
 finite-dimensionality to turn each output functional into a vector of the input space.
+-/
+
+/-!
+### Background · Where the Hilbert space enters
+
+[Read the argument in print](books/Operators.pdf#page=260)
+
+Completeness and boundedness. A real Hilbert space is a real inner product space in which each
+Cauchy sequence converges. Cauchy means that all terms sufficiently far along the sequence are
+as close to one another as desired. A linear map A is bounded when some C satisfies ‖Ax‖ ≤ C‖x‖
+for all x. Applying this to a difference proves continuity. The kernel of a continuous map is
+closed.
+
+Project onto a closed subspace. Let d be the infimum of distances from x to a closed subspace S.
+Take points u and v from a sequence in S whose distances approach d. The parallelogram identity
+gives ‖u−v‖² = 2‖x−u‖² + 2‖x−v‖² − 4‖x−(u+v)/2‖². The midpoint belongs to S, so its distance is
+at least d. The upper bound tends to zero as both indices increase.
+
+Why the limit works. Completeness gives a limit p, and closedness places p in S. Continuity of
+the norm gives ‖x−p‖=d. For y in S the squared distance to p+ty is minimal at t=0. Expansion
+gives the linear term −2t⟨x−p,y⟩, which must vanish by testing both signs of small t. The
+residual is perpendicular to S, and the distance identity gives uniqueness.
+
+Represent a bounded functional. The zero functional is represented by zero. Otherwise choose z
+with F(z)=1 by rescaling an input. Subtract the projection of z onto the kernel to obtain u.
+Then F(u)=1 and u is perpendicular to the kernel. Since x−F(x)u lies in the kernel, pairing with
+u gives F(x)=⟨u,x⟩/‖u‖². Two representatives agree by testing their difference against itself.
+
+Construct an adjoint. For fixed y the functional x ↦ ⟨y,Ax⟩ is bounded by C‖y‖‖x‖. Its
+representing vector defines A∗y. Uniqueness gives linearity in y. Testing at the representing
+vector and dividing by its length when nonzero gives ‖A∗y‖ ≤ C‖y‖. This explains the
+completeness assumption in the infinite-dimensional statements.
 -/
 
 /-!
@@ -5138,8 +5261,8 @@ a real eigenvalue into the scalar field of the eigenvector before multiplication
 A matrix assembled from squared errors should never produce a negative quadratic value. Which
 operator construction guarantees this before any entries are computed?
 
-Definition. A real operator P is positive if it is symmetric and ⟨x,Px⟩ ≥ 0 for every x.
-Positive definite means the inequality is strict for every nonzero x.
+Definition. A real operator P is positive (positive semidefinite) if it is symmetric and ⟨x,Px⟩
+≥ 0 for every x. Positive definite means the inequality is strict for every nonzero x.
 
 Reading note. Positivity permits a kernel. The zero operator is positive. Replacing a weak
 inequality by a strict one would exclude many Gram operators used in least squares.
@@ -5202,8 +5325,7 @@ Exercise 49.5. For a finite-dimensional real operator A, prove A∗Ax = 0 iff Ax
 
 Hint. Apply the energy identity at a vector in the Gram kernel.
 
-Solution. If A∗Ax vanishes, the Gram energy identity gives ‖Ax‖² = 0. A zero norm implies Ax =
-0. Conversely applying A∗ to zero gives zero by linearity.
+Solution. If A∗Ax vanishes, the Gram energy identity gives ‖Ax‖² = 0. A zero norm implies Ax = 0. Conversely applying A∗ to zero gives zero by linearity.
 -/
 
 theorem gramZeroTest [FiniteDimensional ℝ H]
@@ -5508,8 +5630,7 @@ Exercise 52.5. Verify that the upper triangular matrix R with rows (2,1) and (0,
 
 Hint. Multiply the proposed triangular factor by its transpose in the specified order.
 
-Solution. The diagonal entries of the Gram matrix are the squared column lengths, 4 and 1+9 =
-10. The two off-diagonal entries are the column dot product 2.
+Solution. The diagonal entries of the Gram matrix are the squared column lengths, 4 and 1+9 = 10. The two off-diagonal entries are the column dot product 2.
 -/
 
 theorem choleskyPlane :
@@ -5562,9 +5683,9 @@ orthonormal input basis has pairwise perpendicular images.
 
 $`A^*A b_j=\lambda_j b_j\quad\Longrightarrow\quad\langle Ab_i,Ab_j\rangle=\lambda_j\delta_{ij}`
 
-Proof. The Gram operator A∗A is positive, hence symmetric. Apply the real spectral theorem to
-choose an orthonormal eigenbasis b. For distinct indices the preceding lemma gives ⟨Abᵢ,Abⱼ⟩ =
-dⱼ⟨bᵢ,bⱼ⟩ = 0, even when an image vanishes.
+Proof. Even for different source and target spaces, ⟨A∗Ax,y⟩=⟨Ax,Ay⟩=⟨x,A∗Ay⟩. Thus A∗A is
+symmetric. Apply the real spectral theorem to choose an orthonormal eigenbasis b. For distinct
+indices the preceding lemma gives ⟨Abᵢ,Abⱼ⟩ = dⱼ⟨bᵢ,bⱼ⟩ = 0, even when an image vanishes.
 
 The adjoint converts a comparison of two output vectors into an input pairing. Since the second
 input is a Gram eigenvector, only a scalar remains. Off-diagonal pairings vanish, and diagonal
@@ -5833,8 +5954,7 @@ theorem planarTruncationUpper (a b x y : ℝ) (u : x^2+y^2 = 1) :
   nlinarith [mul_le_mul_of_nonneg_left e (sq_nonneg b)]
 
 /-!
-Scope. If a = b, the lower bound is attained at every unit vector killed by the competitor. If a
-> b, equality at such a vector requires x = 0 because the excess is (a² − b²)x².
+Scope. If a = b, the lower bound is attained at every unit vector killed by the competitor. If a > b, equality at such a vector requires x = 0 because the excess is (a² − b²)x².
 
 Reading note. The coefficients p,q,r,s describe the two rows of B. The hypotheses u, h₁ and h₂
 encode a unit kernel witness directly, so the calculation can be checked using real arithmetic.
@@ -5981,11 +6101,6 @@ A shear can lack a basis of eigenvectors. Allow several applications of the shif
 before testing for zero. The resulting layers record how far a direction is from an eigenspace.
 
 Prerequisites. Powers of operators, polynomial division and invariant subspaces.
-
-The Cayley–Hamilton identity follows from (XI−A)adj(XI−A)=χ(X)I. To see the cancellation, write
-the adjugate as a sum of XᵏBₖ. Replace XʲC by AʲC in each coefficient term. The two terms from
-Bₖ give Aᵏ⁺¹Bₖ and −AᵏABₖ, which cancel. The other side gives χ(A). In dimension zero the sole
-endomorphism is zero.
 -/
 
 /-!
@@ -6152,7 +6267,9 @@ Hint. For the polynomial test, use the characteristic polynomial as an annihilat
 
 Solution. For nilpotent N, adapt a basis to the increasing kernels. N carries each layer into
 the previous one, so its matrix is strictly upper triangular and its characteristic polynomial
-is Xᵈ. Conversely, Cayley–Hamilton gives Nᵈ = 0.
+is Xᵈ. Conversely, in positive dimension expand (XI−N)adj(XI−N)=XᵈI. The leading adjugate
+coefficient is I, each lower one is N times the preceding one, and the constant equation gives
+Nᵈ=0. In dimension zero N=0.
 -/
 
 theorem nilCharTest [FiniteDimensional K V] (N : End K V) :
@@ -6172,8 +6289,8 @@ IsNilpotent is a natural exponent together with an equality of operators.
 
 [Theory](books/Operators.pdf#page=198) · [Practice](books/Operators.pdf#page=199) · [Lean proofs](books/Operators.pdf#page=200)
 
-An operator with too few eigenvectors may still split the whole space into invariant pieces.
-Within each piece, subtracting its eigenvalue leaves a nilpotent operator.
+An operator with too few eigenvectors may still split the whole space into invariant pieces. In
+finite dimension, subtracting the eigenvalue on each piece leaves a nilpotent operator.
 
 Definition. Write G(a) for the union of the kernels of (T−aI)ᵏ. A direct sum means every vector
 is a finite sum of vectors from these spaces, uniquely determined component by component.
@@ -6204,8 +6321,9 @@ killed by the omitted power since the full product annihilates T. The lemma give
 The zero space is immediate.
 
 For each distinct root a take qₐ to be the product of all other primary factors. No root is
-common to all these products. Choose Bézout coefficients hₐ as below. Multiplying the a-term by
-its omitted factor restores the full annihilator, so that component lies in G(a).
+common to all these products. Back-substitution in the Euclidean algorithm gives a combination
+of the qₐ equal to one. Multiplying the a-term by its omitted factor restores the full
+annihilator, so that component lies in G(a).
 -/
 
 theorem primarySplitting [IsAlgClosed K] [FiniteDimensional K V] (T : End K V) :
@@ -6752,7 +6870,8 @@ Scope. Take A with a single one in position (1,2) and B with a single one in pos
 Their products project onto different axes. The commutator has diagonal (1,−1).
 -/
 
-theorem traceCommutator (A B : Matrix n n K) :
+theorem traceCommutator {n : Type} [Fintype n]
+    (A B : Matrix n n K) :
     (A*B - B*A).trace = 0 := by
   rw [Matrix.trace_sub, traceRectangularPair A B, sub_self]
 
@@ -6855,7 +6974,7 @@ Adding the signed area of a pair changes its value on the two coordinate vectors
 zero on every repeated input.
 
 Reading note. The curried type V →ₗ\[K\] V →ₗ\[K\] K returns a functional after the first input.
-The first map_add produces a sum of functionals. Evaluation distributes over that sum.
+The first map\_add produces a sum of functionals. Evaluation distributes over that sum.
 -/
 
 /-!
@@ -7222,7 +7341,7 @@ Scope. To see why one value determines a top-degree alternating form, expand eac
 standard basis. Repeated indices vanish. The remaining terms are permutations, whose signs
 determine every value from the first.
 
-Reading note. A matrix in Lean is indexed by types. In det_smul the exponent is Fintype.card n,
+Reading note. A matrix in Lean is indexed by types. In det\_smul the exponent is Fintype.card n,
 the number of row indices. It is not the index type n itself.
 -/
 

@@ -213,7 +213,7 @@ if __name__ == "__main__":
     physics_report = physics.check()
     year2.check()
     report = third_year.audit()
-    year4.audit()
+    fourth_year = year4.audit()
     if os.name == "nt":
         # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro
         # needs LEAN_EXPORTING for its two functions to appear in the DLL.
@@ -222,6 +222,8 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    import complex_analysis_site
+    complex_analysis_site.stage(OUT, fourth_year["ComplexAnalysis"])
     stage_courses(OUT, report)
     linear_site.stage(OUT, linear_report)
     first_site.stage(OUT, "Geometry")

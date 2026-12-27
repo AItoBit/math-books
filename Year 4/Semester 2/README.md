@@ -130,11 +130,11 @@ The register in `verification/register.csv` connects PDF pages to Lean names, so
 
 - **From mass to random paths.** Read Measure and Integration 2–5 and 12, then Stochastic Processes 1–4 and 6. Distinguish the distribution of a random variable from the probability measure on sample paths.
 - **From coordinates to invariants.** Start with Smooth Manifolds 1–3. Study maps and retracts in Algebraic Topology 1–2, then compare the cochain arguments in chapter 4 with Smooth Manifolds 14–18.
-- **From local to global.** Read Complex Analysis 1–4, then 5 and 8. Track where each argument uses an open set, a connected domain, control on a boundary or a convergence hypothesis.
+- **From local to global.** Read [Complex Analysis](https://aitobit.github.io/math-books/read/complex-analysis/) 1–4, then 5, 8 and 9–13. Use the [proof index](https://aitobit.github.io/math-books/verification/ComplexAnalysis/) to compare the hypotheses. Track where each argument uses an open set, a connected domain, control on a boundary or a convergence hypothesis.
 
 ## What the shared project checks
 
-Each chapter identifies the precise result, model or reduction being proved. These courses cover selected results across 57 chapters. The scope notes distinguish special cases, hypotheses imported from Mathlib and arguments that require additional theory. Diagrams and informal explanations support the proofs.
+Each chapter identifies the precise result, model or reduction being proved. The five courses share a pinned Lean project. The scope notes distinguish special cases, hypotheses imported from Mathlib and arguments that require additional theory. Diagrams and informal explanations support the proofs.
 
 From the repository root, run `python tools/build.py` to build the reader. Run `python tools/year4.py` for the fourth-year proof audit alone. The audit imports the compiled modules, checks declaration names and inspects the transitive axiom dependencies of each theorem, lemma and construction. Its machine-readable output is `.lake/build/year4-axioms.json`.
 

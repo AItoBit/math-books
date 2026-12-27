@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
 <title>The two marked points differ by the sum of the periods. Reducing both coordinates modulo one brings them to the same representative.</title>
 <rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
-<path d="M-19.00 187.00L53.00 34.00" stroke="#C4D7DC" stroke-width="1.2"/>
-<path d="M4.10 187.00L242.80 187.00" stroke="#C4D7DC" stroke-width="1.2"/>
-<path d="M58.00 187.00L130.00 34.00" stroke="#C4D7DC" stroke-width="1.2"/>
-<path d="M28.10 136.00L266.80 136.00" stroke="#C4D7DC" stroke-width="1.2"/>
-<path d="M135.00 187.00L207.00 34.00" stroke="#C4D7DC" stroke-width="1.2"/>
-<path d="M52.10 85.00L290.80 85.00" stroke="#C4D7DC" stroke-width="1.2"/>
-<path d="M212.00 187.00L284.00 34.00" stroke="#C4D7DC" stroke-width="1.2"/>
-<path d="M76.10 34.00L314.80 34.00" stroke="#C4D7DC" stroke-width="1.2"/>
-<path d="M82.00 136.00L159.00 136.00" stroke="#006D68" stroke-width="2.4"/>
-<path d="M82.00 136.00L106.00 85.00" stroke="#006D68" stroke-width="2.4"/>
-<path d="M159.00 136.00L183.00 85.00" stroke="#006D68" stroke-width="2.4"/>
-<path d="M106.00 85.00L183.00 85.00" stroke="#006D68" stroke-width="2.4"/>
-<path d="M132.50 110.50L233.50 59.50" stroke="#B6432C" stroke-width="1.2"/>
-<circle cx="132.5" cy="110.5" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
-<circle cx="233.5" cy="59.5" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
-<text x="121" y="155" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">period 1</text>
-<text x="48" y="114" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">period 2</text>
+<path d="M14.00 187.00L74.00 34.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M14.00 187.00L212.00 187.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M80.00 187.00L140.00 34.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M34.00 136.00L232.00 136.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M146.00 187.00L206.00 34.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M54.00 85.00L252.00 85.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M212.00 187.00L272.00 34.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M74.00 34.00L272.00 34.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M100.00 136.00L166.00 136.00" stroke="#006D68" stroke-width="2.4"/>
+<path d="M100.00 136.00L120.00 85.00" stroke="#006D68" stroke-width="2.4"/>
+<path d="M166.00 136.00L186.00 85.00" stroke="#006D68" stroke-width="2.4"/>
+<path d="M120.00 85.00L186.00 85.00" stroke="#006D68" stroke-width="2.4"/>
+<path d="M143.00 110.50L229.00 59.50" stroke="#B6432C" stroke-width="1.2"/>
+<circle cx="143.0" cy="110.5" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<circle cx="229.0" cy="59.5" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="133" y="155" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">period 1</text>
+<text x="76" y="114" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">period 2</text>
 <text x="367" y="70" font-family="sans-serif" font-size="15" fill="#B6432C" font-weight="600" text-anchor="middle">Same value</text>
 <text x="367" y="101" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">Translate by one copy</text>
 <text x="367" y="120" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">of each period.</text>

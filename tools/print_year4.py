@@ -238,8 +238,8 @@ class Edition:
                     self.put(L, self.y, line, "Sans", 10.4, MUTED)
                     self.y -= 14
                 self.y -= 12
-            if label in ("Workshop", "Exercise", "Theorem", "Hint"):
-                self.need(17 * len(lines) + 82)
+            if label in ("Workshop", "Exercise", "Theorem", "Hint", "Lemma"):
+                self.need(17 * len(lines) + (125 if label == "Workshop" else 85))
         self.need(17 * len(lines) + (35 if label in ("Lemma", "Theorem", "Exercise", "Hint") else 0))
         color = RUST if label in ("Exercise", "Workshop", "Problem") else TEAL
         for i, line in enumerate(lines):
@@ -379,8 +379,11 @@ def publish(module):
     text = text.replace("/-!\n\n-/\n\n", "").replace("/-!\n-/\n\n", "")
     text = text.replace(end, link + end)
     path.write_text(text, encoding="utf-8", newline="\n")
-    return {"pages": vol.p, "chapters": vol.chapters, "verification": vol.verify,
-            "source": digest(path), "pdf": digest(pdf)}
+    record = {"pages": vol.p, "chapters": vol.chapters, "verification": vol.verify,
+              "source": digest(path), "pdf": digest(pdf)}
+    if module == "ComplexAnalysis":
+        record["declarations"] = {name: pg for _, _, name, pg in vol.index}
+    return record
 
 
 if __name__ == "__main__":

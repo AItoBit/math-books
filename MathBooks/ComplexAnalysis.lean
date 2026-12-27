@@ -3,6 +3,7 @@
 module
 
 public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.PSeriesComplex
 public import Mathlib.Analysis.Complex.AbsMax
 public import Mathlib.Analysis.Complex.OpenMapping
 public import Mathlib.Analysis.Complex.Polynomial.Basic
@@ -42,7 +43,7 @@ namespace MathBooks.ComplexAnalysis
 [Open the book](books/ComplexAnalysis.pdf#page=1)
 
 How much of a function survives if we keep only its values on a circle? The answer
-depends on the class of functions. The first calculation in Chapter 1 gives two
+depends on the class of functions. A calculation in Chapter 1 gives two
 different functions with the same boundary values. Chapter 4 shows that a holomorphic
 function cannot hide its interior that way. By Chapter 11 we can recover every derivative.
 
@@ -247,7 +248,6 @@ theorem square_derivative (a : ℂ) :
   exact ((hasDerivAt_id' a).fun_pow 2).congr_deriv (by norm_num)
 
 /-!
-
 A sequence tends to w if each neighbourhood of w eventually contains every term. The
 expression Tendsto in Lean specifies both the source filter, here the tail of the natural
 numbers, and the target neighbourhood filter.
@@ -462,7 +462,6 @@ theorem mobius_injective_away {a b c d x y : ℂ}
   exact hn ((mobius_sub hx hy).symm.trans (sub_eq_zero.mpr he))
 
 /-!
-
 Workshop. Find a fractional linear map taking 0, i and −i to 1, −1 and 0 respectively.
 
 Hint. Normalize d = 1. The value at zero then determines b.
@@ -597,7 +596,6 @@ theorem holomorphic_iff_analytic {U : Set ℂ} (hU : IsOpen U) (f : ℂ → ℂ)
     fun h z hz ↦ (h z hz).differentiableAt.differentiableWithinAt⟩
 
 /-!
-
 Workshop. Suppose ‖f‖ ≤ M on the closed disc of radius R about zero, with f complex
 differentiable there. Bound the derivative at w inside it. Deduce why an entire bounded
 function must be constant.
@@ -653,7 +651,6 @@ theorem interior_maximum {f : ℂ → ℂ} {U : Set ℂ} {c : ℂ}
   Complex.eqOn_of_isPreconnected_of_isMaxOn_norm hU ho hf hc hm
 
 /-!
-
 Lemma. A holomorphic self-map f of the unit disc fixing zero satisfies ‖f(z)‖ ≤ ‖z‖ there.
 
 Proof. The quotient f(z)/z extends at zero with value f′(0). Its power series
@@ -662,9 +659,6 @@ than one its norm is at most 1/r. The maximum modulus principle transfers that b
 inside, since on the compact closed disc a larger value would force an interior
 maximum and hence constancy. Fix z and let r increase to one. Multiply by ‖z‖ and use the fixed point condition
 at zero.
-
-Scope. The contour formulas concern circles. The derivative estimate uses an interior point
-and a closed-disc bound. The last statement is the inequality in Schwarz's lemma.
 -/
 
 theorem schwarz_disc {f : ℂ → ℂ} {z : ℂ}
@@ -672,6 +666,45 @@ theorem schwarz_disc {f : ℂ → ℂ} {z : ℂ}
     (hm : MapsTo f (ball 0 1) (ball 0 1)) (h0 : f 0 = 0) (hz : ‖z‖ < 1) :
     ‖f z‖ ≤ ‖z‖ :=
   Complex.norm_le_norm_of_mapsTo_ball hf (fun _ hw ↦ ball_subset_closedBall (hm hw)) h0 hz
+
+/-!
+Exercise. Bound the derivative of the same map at zero. What happens if the filled
+quotient has modulus one at even a single point of the open unit disc?
+
+Hint. Keep the quotient from the proof of Schwarz's lemma. Include its value at zero
+when taking a maximum.
+
+Solution. The bound 1/r passes to one at every point, including zero. Thus
+‖f′(0)‖ ≤ 1. If equality holds anywhere for the filled quotient, it attains its
+maximum in the disc. By the interior maximum theorem it is a constant u with
+modulus one. Thus f(z) = zu, a rotation. In Lean the divided difference dslope f 0
+has value f′(0) at zero and equals f(z)/z elsewhere when f(0) = 0. Chapter 10
+explores this construction further.
+
+Scope. The circular formulas require boundary control. Schwarz's inequalities and
+the equality case concern a holomorphic map of the open unit disc fixing zero.
+-/
+
+theorem schwarz_at_origin {f : ℂ → ℂ}
+    (hf : DifferentiableOn ℂ f (ball 0 1))
+    (hm : MapsTo f (ball 0 1) (ball 0 1)) (h0 : f 0 = 0) : ‖deriv f 0‖ ≤ 1 := by
+  have hb : MapsTo f (ball 0 1) (closedBall (f 0) 1) := by
+    rw [h0]
+    exact fun _ hw ↦ ball_subset_closedBall (hm hw)
+  exact Complex.norm_deriv_le_one_of_mapsTo_ball hf hb zero_lt_one
+
+theorem schwarz_rotation {f : ℂ → ℂ} {a : ℂ}
+    (hf : DifferentiableOn ℂ f (ball 0 1))
+    (hm : MapsTo f (ball 0 1) (ball 0 1)) (h0 : f 0 = 0)
+    (ha : a ∈ ball (0 : ℂ) 1) (he : ‖dslope f 0 a‖ = 1) :
+    ∃ u : ℂ, ‖u‖ = 1 ∧ ∀ z ∈ ball (0 : ℂ) 1, f z = z * u := by
+  have hb : MapsTo f (ball 0 1) (closedBall (f 0) 1) := by
+    rw [h0]
+    exact fun _ hw ↦ ball_subset_closedBall (hm hw)
+  have h := Complex.affine_of_mapsTo_ball_of_norm_dslope_eq_div hf hb ha
+    (by simpa only [div_one] using he)
+  refine ⟨dslope f 0 a, he, fun z hz ↦ ?_⟩
+  simpa only [h0, sub_zero, zero_add, smul_eq_mul] using h hz
 
 end Contours
 
@@ -785,8 +818,7 @@ theorem zeta_has_sum {s : ℂ} (hs : 1 < s.re) :
   have h : Summable (fun n : ℕ ↦ 1 / (n : ℂ) ^ s) :=
     Complex.summable_one_div_nat_cpow.mpr hs
   have h' : Summable (fun n : ℕ ↦ 1 / (n + 1 : ℂ) ^ s) := by
-    simpa only [Nat.cast_add, Nat.cast_one] using
-      h.comp_injective (fun n : ℕ ↦ n + 1) Nat.succ_injective
+    simpa only [Function.comp_def, Nat.cast_succ] using h.comp_injective Nat.succ_injective
   rw [zeta_dirichlet_series hs]
   exact h'.hasSum
 
@@ -1198,11 +1230,11 @@ can we choose continuously? Walk around the unit circle from angle zero to angle
 The input returns to one while the running angle has increased by a full turn.
 
 Definition. Write a nonzero z as r exp(iθ) with r positive. Its principal argument is
-the unique angle in (−π,π] giving this representation. The principal logarithm is
+the unique angle greater than −π and at most π giving this representation. The principal logarithm is
 Log z = log r + iθ. A branch on an open set is a holomorphic choice of logarithm there.
 
 Lemma. Exponentiating Log z gives z. Conversely Log(exp w) = w whenever the imaginary
-part of w belongs to (−π,π]. Two inputs have the same exponential precisely when they
+part of w is greater than −π and at most π. Two inputs have the same exponential precisely when they
 differ by an integer multiple of 2πi.
 
 Proof. In exp(x+iy) = exp(x)(cos y + i sin y), the modulus determines x uniquely.
@@ -1245,8 +1277,8 @@ Exercise. Exactly when does Log(xy) = Log x + Log y for nonzero x and y?
 Hint. Add the angles before choosing a representative.
 
 Solution. The real parts add by multiplicativity of modulus. The sum of the two
-angles is an argument of the product. It is the chosen one precisely when it lies
-in (−π,π]. In particular the left endpoint is excluded.
+angles is an argument of the product. It is the chosen one precisely when it exceeds −π
+and is at most π. In particular the left endpoint is excluded.
 
 Example. The two factors −1 each have principal logarithm πi. Their product is one,
 whose logarithm is zero. The discrepancy is exactly 2πi.
@@ -1366,8 +1398,8 @@ local extension choose that set to be a sufficiently small disc.
 -/
 
 theorem repair_bounded_puncture {f : ℂ → ℂ} {U : Set ℂ} {a : ℂ}
-    (hU : U ∈ 𝓝 a) (hd : DifferentiableOn ℂ f (U ∖ {a}))
-    (hb : BddAbove ((norm ∘ f) '' (U ∖ {a}))) :
+    (hU : U ∈ 𝓝 a) (hd : DifferentiableOn ℂ f (U \ {a}))
+    (hb : BddAbove ((norm ∘ f) '' (U \ {a}))) :
     DifferentiableOn ℂ (Function.update f a (limUnder (𝓝[≠] a) f)) U :=
   Complex.differentiableOn_update_limUnder_of_bddAbove hU hd hb
 
@@ -1499,7 +1531,7 @@ theorem boundary_stability {U : Set ℂ} {f g : ℂ → ℂ} {ε : ℝ} {w : ℂ
     (hU : Bornology.IsBounded U) (hf : DiffContOnCl ℂ f U) (hg : DiffContOnCl ℂ g U)
     (he : ∀ z ∈ frontier U, ‖f z - g z‖ ≤ ε) (hw : w ∈ closure U) :
     ‖f w - g w‖ ≤ ε :=
-  boundary_bound hU (hf.sub hg) he hw
+  boundary_bound (f := f - g) (w := w) hU (hf.sub hg) he hw
 
 theorem sharp_constant_error (ε : ℝ) (he : 0 ≤ ε) :
     ‖(ε : ℂ) - 0‖ = ε := by

@@ -191,9 +191,9 @@ _COVERS = {
     ),
     "ComplexAnalysis": (
         "Complex Analysis",
-        "What information about an analytic function can a circular contour recover? "
-        "Conformal maps, locally uniform convergence and the submean inequality "
-        "connect that question to the behavior of functions on discs and periodic lattices.",
+        "Can values on a circle determine every derivative inside? Follow Cauchy’s "
+        "formula from geometric series to residues. Then use the maximum principle "
+        "to prove uniqueness from boundary data, then study open images and polynomial roots.",
     ),
     "MeasureIntegration": (
         "Measure and Integration",

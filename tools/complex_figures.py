@@ -39,17 +39,17 @@ class Diagram(Plate):
 
     def lattice(self):
         def point(x, y):
-            return 82 + 77*x + 24*y, 74 + 51*y
+            return 100 + 66*x + 20*y, 74 + 51*y
         for k in range(-1, 3):
             self.line(point(k, -1), point(k, 2), LIGHT)
-            self.line(point(-.7, k), point(2.4, k), LIGHT)
+            self.line(point(-1, k), point(2, k), LIGHT)
         for a,b in [((0,0),(1,0)), ((0,0),(0,1)), ((1,0),(1,1)), ((0,1),(1,1))]:
             self.line(point(*a), point(*b), TEAL, 2.4)
         self.line(point(.5,.5), point(1.5,1.5), RUST)
         for i in [0,1]:
             self.dot(point(.5+i,.5+i))
-        self.label((121, 55), "period 1", TEAL)
-        self.label((48, 96), "period 2", TEAL)
+        self.label((133, 55), "period 1", TEAL)
+        self.label((76, 96), "period 2", TEAL)
         self.label((367, 140), "Same value", RUST, 15)
         self.label((367, 109), "Translate by one copy", INK)
         self.label((367, 90), "of each period.", INK)

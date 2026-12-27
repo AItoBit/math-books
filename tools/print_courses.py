@@ -16,7 +16,9 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics, ttfonts
 from reportlab.pdfbase.ttfonts import TTFont
 from third_year import ROOT, inventory
-from third_year_figures import EXTRA, FIGURES, TOPOLOGY_ART, drawing, SEA, RUST, INK, GRID
+from applied_notes import NOTES
+from fourier_figures import PAGE_SCOPE
+from third_year_figures import plates, FIGURES, drawing, SEA, RUST, INK, GRID
 
 W, H = 612, 864
 LEFT, RIGHT = 55, 557
@@ -146,7 +148,10 @@ class Book:
         self.pages = []
         self.starts, self.scope, self.results = {},{},{}
         self.ch = 0
-        self.figure_count = 0
+        self.edition = module in ("Numerical","Operations")
+        self.diagrams = plates(module)
+        self.practice = []
+        self.seen = {}
         self.sec = "Reading routes"
 
     def new(self):
@@ -176,17 +181,32 @@ class Book:
         tone = RUST if tag in {"Hint","Workshop","Exercise"} else SEA
         lines = list(wrap(text,BODY,11.6,WIDTH-14))
         height = 15.6*len(lines)+(16 if tag else 0)+10
-        self.need(min(height,565))
+        if (self.edition or self.module == "Topology") and tag in {"Hint","Theorem","Exercise","Lemma","Workshop","Example"}:
+            self.need(min(height+56,565))
+        else:
+            reserve = 0
+            if self.module == "Fourier":
+                reserve = {"Exercise": 105, "Workshop": 105, "Hint": 62,
+                           "Lemma": 62, "Theorem": 62, "Example": 62, "Corollary": 62}.get(tag, 0)
+            self.need(min(height + reserve, 565))
         if tag == "Scope":
             self.scope[self.ch] = len(self.pages)
         if tag:
-            self.text(LEFT,self.y,tag.upper(),BOLD,10.4,tone)
+            label = tag.upper()
+            if (self.edition or self.module == "Topology") and tag in {"Exercise","Workshop","Solution","Hint"}:
+                if tag in {"Exercise","Workshop"}:
+                    self.seen[self.ch] = self.seen.get(self.ch,0)+1
+                    self.practice.append([len(self.pages),self.y])
+                if tag == "Solution":
+                    self.practice[-1].extend([len(self.pages),self.y])
+                label += f"  {self.ch}.{self.seen[self.ch]}"
+            self.text(LEFT,self.y,label,BOLD,10.4,tone)
             self.y += 16
         for line in lines:
             self.need(16)
             self.text(LEFT,self.y,line,BODY,11.6)
             self.y += 15.6
-        self.y += 10
+        self.y += 8 if self.module == "Fourier" else 10
 
     def code(self,text):
         if not self.ch or not text.strip():
@@ -197,6 +217,8 @@ class Book:
         # Give long proofs more room in the finite-experiments edition.
         larger = self.module == "Inference"
         step, size, limit = (13, 9.2, 89) if larger else (12, 8.05, 100)
+        if self.module == "Fourier":
+            step = 11.4
         lines = []
         for line in text.splitlines():
             lines.extend(textwrap.wrap(line, width=limit, subsequent_indent="    ",
@@ -204,7 +226,7 @@ class Book:
                                        break_on_hyphens=False) or [""])
         for j in range(0,len(lines),54):
             block = lines[j:j+54]
-            self.need(step*len(block)+22)
+            self.need(step*len(block)+(14 if self.module == "Fourier" else 22))
             self.emit("box",LEFT-6,self.y-11,WIDTH+12,len(block)*step+10,LIGHT)
             self.y += 2
             for line in block:
@@ -215,15 +237,12 @@ class Book:
                 self.y += step
             self.y += 17
 
-    def figure(self, extra=False):
-        self.figure_count += 1
-        if isinstance(extra, str):
-            _, title, caption = TOPOLOGY_ART[self.ch]
-        else:
-            _,title,caption = (EXTRA if extra else FIGURES)[self.module]
+    def figure(self):
+        key,title,caption = self.diagrams[self.ch]
+        number = list(self.diagrams).index(self.ch)+1
         self.need(225)
-        self.text(LEFT,self.y,f"FIGURE  {self.figure_count if self.module == 'Topology' else (2 if extra else 1)}     /     "+title.upper(),BOLD,10,SEA)
-        self.emit("figure",self.y+8,extra)
+        self.text(LEFT,self.y,f"FIGURE  {number}     /     "+title.upper(),BOLD,10,SEA)
+        self.emit("figure",self.y+8,key)
         self.y += 169
         for line in wrap(caption,SANS,10.6,WIDTH-10):
             self.text(LEFT,self.y,line,SANS,10.6,DIM)
@@ -271,17 +290,18 @@ class Book:
                         self.text(LEFT,self.y,ln,TITLE,23)
                         self.y += 28
                     self.y += 8
-                    if FIGURES[self.module][0] == self.ch:
+                    if self.ch in self.diagrams:
                         self.figure()
-                    if self.module in EXTRA and EXTRA[self.module][0] == self.ch:
-                        self.figure(True)
-                    if self.module == "Topology" and self.ch in TOPOLOGY_ART:
-                        self.figure(TOPOLOGY_ART[self.ch][0])
                 else:
                     self.para(part)
         assert len(self.starts)==len(self.scope)==len(self.chapters)
         assert set(self.results) == {n for c in self.chapters for n in c["names"]}
         self.ch = 0
+        for q, y, a, z in self.practice:
+            for start, top, end, label in [(q, y, a, "Solution"), (a, z, q, "Question")]:
+                self.pages[start-1][2].extend([
+                    ("text", RIGHT-97, top, f"{label}   /   p. {end}", SANS, 9.4, DIM),
+                    ("link", RIGHT-101, top-11, 99, 14, end)])
         if self.module == "Topology":
             self.sec = "Subject index"
             self.subjects = len(self.pages) + 1
@@ -352,6 +372,15 @@ class Book:
         self.text(LEFT,self.y,"SOURCE MODULE",BOLD,10,RUST)
         self.text(LEFT,self.y+20,"MathBooks/"+self.module+".lean",MONO,10.4)
         self.text(LEFT,self.y+41,"Lean 4.36.0    /    Mathlib v4.36.0    /    Verso v4.36.0",SANS,11)
+        if self.edition:
+            self.y += 88
+            self.para("Reading the report. Find a result in the alphabetical index, follow its page number and compare the assumptions with the English statement. In particular, check the domain of every variable. The web index gives the dependencies from the published build. To check a different revision, run the commands above on that revision.")
+            self.para("The exercises and workshops share a sequence of numbers within each chapter. Follow a solution link to its page and the question link to return. The chapter scope link in the footer gives the conditions to carry forward.")
+            self.text(LEFT,self.y+10,"READ ONLINE",BOLD,10,RUST)
+            for i, (name,url) in enumerate([("Reader", "read/"+self.module.lower()+"/"), ("Verso", "MathBooks/"+self.module+"/"), ("Proof index", "verification/#"+self.module)]):
+                x = LEFT+140*i
+                self.text(x,self.y+32,name,SANS,12,SEA)
+                self.emit("web",x,self.y+18,100,21,"https://aitobit.github.io/math-books/"+url)
         self.sec = "Contents"
         self.pages[1]=(0,self.sec,self.pages[1][2])
         rest = self.pages[2:]
@@ -370,7 +399,7 @@ class Book:
             self.text(LEFT,y,label,BOLD,12,RUST)
             self.text(LEFT+38,y,title,BODY,min(13,425/width(title,BODY,1)))
             self.text(RIGHT-20,y,str(page),BOLD,12,SEA)
-            self.emit("link",LEFT,y-18,WIDTH, min(30, 585 // (len(rows)-1)),page)
+            self.emit("link",LEFT,y-18,WIDTH,min(30, 585 // (len(rows)-1)),page)
         self.pages+=rest
         self.pages[0]=(0,self.title,self.pages[0][2])
 
@@ -391,9 +420,8 @@ class Book:
             pdf.rect(x,H-y-h,w,h,fill=1,stroke=0)
         def link(x,y,w,h,pg):
             pdf.linkRect("",f"p{pg}",(x,H-y-h,x+w,H-y),thickness=0)
-        def figure(y,extra=False):
-            suffix = extra if isinstance(extra, str) else ("Panel" if extra else "")
-            for kind,*args in drawing(self.module + suffix):
+        def figure(y,key=None):
+            for kind,*args in drawing(key or self.module):
                 if kind=="text":
                     a,b,color,t=args
                     txt(81+a,y+b,t,BOLD,11,color)
@@ -413,6 +441,7 @@ class Book:
                     if fill!="none":
                         pdf.setFillColor(HexColor(fill))
                     pdf.drawPath(path,stroke=1,fill=int(fill!="none"))
+        page_notes = {}
         for pg,(ch,title,ops) in enumerate(self.pages,1):
             pdf.bookmarkPage(f"p{pg}")
             if pg in [1,2,3,self.idx,self.ver,getattr(self, "subjects", None),getattr(self,"subject",None)] or pg in self.starts.values():
@@ -426,13 +455,25 @@ class Book:
                 for l in wrap(self.title,TITLE,35):
                     txt(LEFT,y,l,TITLE,35)
                     y+=45
-                txt(LEFT,y+17,"Proofs, examples and workshops in Lean 4",BODY,17,SEA)
+                subtitle = {"Fourier":"From a vibrating string to spectral recovery",
+                            "Numerical":"From error bounds to stopping rules",
+                            "Operations":"From feasible plans to optimal decisions"}.get(
+                                self.module, "Proofs, examples and workshops in Lean 4")
+                txt(LEFT,y+17,subtitle,BODY,17,SEA)
+                if self.edition:
+                    txt(LEFT,337,"LEAN 4     /     WORKED EXAMPLES AND PROOF WORKSHOPS",BOLD,11,RUST)
+                if self.module == "Fourier":
+                    txt(LEFT,y+58,"SECOND EDITION      /      ENGLISH PROOFS AND LEAN 4",BOLD,11,RUST)
                 box(LEFT,390,WIDTH,213,"#ffffff")
                 figure(419)
                 label = "HAUSDORFF SEPARATION    /    CHAPTER 4" if self.module == "Topology" else "FIGURE  1    /    "+FIGURES[self.module][1].upper()
                 txt(LEFT,636,label,BOLD,10,RUST)
                 if self.module == "Topology":
                     txt(LEFT,665,"Two distinct points lie in disjoint open neighborhoods.",BODY,13,DIM)
+                if self.edition:
+                    question = ("How many cuts guarantee the requested accuracy?" if self.module == "Numerical"
+                                else "How can one plan rule out every better rival?")
+                    txt(LEFT,668,question,BODY,14,INK)
                 txt(LEFT,739,f"{len(self.chapters)} chapters     /     {len(self.results)} named results",BOLD,14)
                 box(LEFT,763,WIDTH,1,GRID)
                 txt(LEFT,791,"Contents   /   Reading routes   /   Declaration index   /   Verification",SANS,12,SEA)
@@ -445,7 +486,11 @@ class Book:
                 txt(428,35,self.tag,BOLD,9,SEA)
                 box(LEFT,46,WIDTH,.7,GRID)
                 for kind,*args in ops:
-                    {"figure":figure,"box":box,"text":txt,"link":link}[kind](*args)
+                    if kind=="web":
+                        x,y,w,h,url=args
+                        pdf.linkURL(url,(x,H-y-h,x+w,H-y),thickness=0)
+                    else:
+                        {"figure":figure,"box":box,"text":txt,"link":link}[kind](*args)
                 if self.module == "Topology" and pg == self.ver:
                     txt(LEFT,623,"CHECK ONE RESULT",BOLD,10,RUST)
                     txt(LEFT,645,"#print axioms MathBooks.Topology.diagonalObstruction",MONO,10,SEA)
@@ -484,9 +529,23 @@ class Book:
                         note = f"{TOPOLOGY_SCOPE[ch-1]}   /   p. {self.scope[ch]}"
                         txt(234,829,note,SANS,min(10,259/width(note,SANS,1)),DIM)
                         link(232,813,263,21,self.scope[ch])
+                    elif self.module == "Fourier":
+                        note = f"Scope p. {self.scope[ch]}   /   {PAGE_SCOPE[ch]}"
+                        assert width(note, SANS, 9.5) < 269
+                        txt(234,829,note,SANS,9.5,DIM)
+                        link(232,813,270,21,self.scope[ch])
                     else:
                         txt(246,829,f"Chapter scope   /   p. {self.scope[ch]}",SANS,10,DIM)
                         link(245,813,120,21,self.scope[ch])
+                    if self.edition:
+                        lookup = NOTES[self.module]
+                        note = next((lookup[n] for n,p in self.results.items()
+                                     if p==pg and n in lookup),lookup.get(ch))
+                        if not note:
+                            raise ValueError(f"Check the scope note for {self.module} p. {pg}")
+                        page_notes[str(pg)] = note
+                        txt(LEFT,849,"SCOPE",BOLD,8.9,RUST)
+                        txt(LEFT+40,849,note,SANS,min(9.8,(WIDTH-41)/width(note,SANS,1)),DIM)
                 txt(512,829,f"{pg} / {len(self.pages)}",BOLD,10)
             pdf.showPage()
         pdf.save()
@@ -495,6 +554,11 @@ class Book:
         source = (ROOT / "MathBooks" / (self.module + ".lean")).read_text(encoding="utf-8")
         route = {"chapters":list(self.starts.values()), "index":self.idx, "pages":self.ver,
                  "source":digest(source.encode("utf-8")), "pdf":digest(dest.read_bytes())}
+        if self.edition:
+            route["notes"] = page_notes
+            route["declarations"] = self.results
+            route["scope"] = list(self.scope.values())
+            route["practice"] = [[q,a] for q,_,a,_ in self.practice]
         maps = ROOT / "tools/print-map"
         maps.mkdir(exist_ok=True)
         (maps/(self.module+".json")).write_text(json.dumps(route,indent=2)+"\n",encoding="utf-8")

@@ -6,31 +6,39 @@ import re
 import shutil
 from zipfile import ZipFile
 
-from third_year_figures import EXTRA, FIGURES, TOPOLOGY_ART, svg
+from third_year_figures import plates, svg
+from year3_download import package as build_download
 from third_year import ROOT
+
+
+def declaration_lines(source):
+    """Match third_year.inventory, keeping physical line numbers for GitHub links."""
+    code = re.sub(r"/-.*?-/", lambda h: "\n" * h[0].count("\n"), source, flags=re.S)
+    code = re.sub(r"--.*", "", code)
+    return {h[1]: i for i, line in enumerate(code.splitlines(), 1)
+            if (h := re.match(r"^(?:theorem|lemma)\s+([^\s(:{]+)", line))}
 
 
 def stage_courses(out, data):
     books = data["books"]
     study = out / "study/Year3"
     (study / "MathBooks").mkdir(parents=True, exist_ok=True)
-    package = ROOT / "Year 3/Year3_Study_Project.zip"
+    package = study / "Year3_Study_Project.zip"
+    build_download(package,data)
     with ZipFile(package) as archive:
         (study / "index.html").write_bytes(archive.read("Year3/Year3_Study.html"))
         recorded = json.loads(archive.read("Year3/axioms.json"))
-        saved = {"MathBooks." + n: a for n, a in recorded.items()}
-        if saved != data["axioms"]:
-            for name, deps in sorted(data["axioms"].items()):
-                if saved.get(name) != deps:
-                    print("Rechecked", name, json.dumps(deps), flush=True)
-            raise ValueError("The study reader has stale axiom reports")
+        expected = {"MathBooks." + n: a for n, a in recorded.items()}
+        if expected != data["axioms"]:
+            different = {k: data["axioms"].get(k) for k in sorted(expected.keys() | data["axioms"].keys())
+                         if expected.get(k) != data["axioms"].get(k)}
+            raise ValueError(f"The study reader has stale axiom reports. Lean returned {different}")
         for m in books:
             file = "MathBooks/" + m + ".lean"
             raw = archive.read("Year3/" + file)
             if raw.decode().splitlines() != (ROOT / file).read_text(encoding="utf-8").splitlines():
                 raise ValueError("The study reader has stale code for " + m)
             (study / file).write_bytes(raw)
-    shutil.copyfile(package, study / package.name)
     proof_dir = out / "verification"
     proof_dir.mkdir(exist_ok=True)
     (out / "books").mkdir(exist_ok=True)
@@ -64,10 +72,12 @@ def stage_courses(out, data):
                 len(route["chapters"]) != len(chapters)):
             raise ValueError(f"Regenerate {m} with tools/print_courses.py")
         shutil.copyfile(pdf, out / "books" / pdf.name)
-        (out / "books" / (m + ".svg")).write_text(svg(m),encoding="utf-8")
-        figure, caption, desc = FIGURES[m]
-        if m in EXTRA:
-            (out / "books" / (m + "Panel.svg")).write_text(svg(m+"Panel"),encoding="utf-8")
+        diagrams = plates(m)
+        for key, _, _ in diagrams.values():
+            (out / "books" / (key + ".svg")).write_text(svg(key), encoding="utf-8")
+        lines = declaration_lines(source)
+        if "declarations" in route and set(route["declarations"]) != set(lines):
+            raise ValueError(f"Refresh the print index for {m}")
         page.append(f'<h2 id="{m}">{escape(book["title"])}</h2>')
 
         def link(n, text):
@@ -94,23 +104,28 @@ def stage_courses(out, data):
                         f'{escape(ch["heading"])}</a></h3><dl>')
             for n in ch["names"]:
                 deps = data["axioms"]["MathBooks."+m+"."+n]
-                page.append(f'<dt><code>{escape(n)}</code></dt><dd>{", ".join(deps) or "None"}</dd>')
+                lookup = ""
+                if "declarations" in route:
+                    print_page = route["declarations"][n]
+                    lookup = (f' · <a href="../books/{m}.pdf#page={print_page}">p. {print_page}</a>'
+                              f' · <a href="https://github.com/AItoBit/math-books/blob/main/MathBooks/{m}.lean#L{lines[n]}">Lean L{lines[n]}</a>')
+                page.append(f'<dt id="{m}-{escape(n)}"><code>{escape(n)}</code>{lookup}</dt>'
+                            f'<dd>{", ".join(deps) or "None"}</dd>')
             page.append("</dl>")
+            if "notes" in route:
+                end = route["chapters"][i] if i < len(chapters) else route["index"]
+                page.append('<details><summary>Scope by printed page</summary><ul>')
+                for pos in range(pg,end):
+                    note = escape(route["notes"][str(pos)])
+                    page.append(f'<li><a href="../books/{m}.pdf#page={pos}">p. {pos}</a> · {note}</li>')
+                page.append('</ul></details>')
             resources = (f'<nav class="study-nav" aria-label="Chapter {i}">' +
                          link(pg,f"Page {pg}") + f'<a href="verification/#{m}-{i}">'
                          f'{len(ch["names"])} results</a></nav>')
-            if i == figure:
-                resources += (f'<figure class="study-figure"><img src="books/{m}.svg" '
-                              f'alt="{escape(caption)}"><figcaption>{escape(desc)}</figcaption></figure>')
-            if m in EXTRA and i == EXTRA[m][0]:
-                resources += (f'<figure class="study-figure"><img src="books/{m}Panel.svg" '
-                              f'alt="{escape(EXTRA[m][1])}"><figcaption>{escape(EXTRA[m][2])}</figcaption></figure>')
-            if m == "Topology" and i in TOPOLOGY_ART:
-                key, title, detail = TOPOLOGY_ART[i]
-                filename = f"Topology{key}.svg"
-                (out / "books" / filename).write_text(svg("Topology" + key), encoding="utf-8")
-                resources += (f'<figure class="study-figure"><img src="books/{filename}" '
-                              f'alt="{escape(title)}"><figcaption>{escape(detail)}</figcaption></figure>')
+            if i in diagrams:
+                key, title, desc = diagrams[i]
+                resources += (f'<figure class="study-figure"><img src="books/{key}.svg" '
+                              f'alt="{escape(title)}"><figcaption>{escape(desc)}</figcaption></figure>')
             return match[0] + "<!-- year3:start -->" + resources + "<!-- year3:end -->"
 
         html,count = re.subn(r"</h2>", annotate, html)

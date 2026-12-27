@@ -1,0 +1,12 @@
+[
+  "In the drawing, each vertical fiber is collapsed to one point. The kernel records the directions lost. The rank counts the directions that survive.",
+  "The tangent predicts the change over a displacement h. The vertical gap is the error. Differentiability compares the size of that error with the norm of h.",
+  "Fixing the first coordinate gives one vertical slice. Its integral is a number depending on the first coordinate. A second integral combines the slices.",
+  "The small highlighted cell deforms under the map. The derivative approximates that deformation by a linear one with area factor equal to its absolute determinant.",
+  "Subtract the graph height from every vertical coordinate. Points of the graph move to height zero and the arrows retain their relative vertical lengths.",
+  "The same parallelogram is traversed by two different ordered pairs. An alternating two-form changes sign when the vectors are exchanged.",
+  "Both rectangles are traversed counterclockwise. Their common vertical side occurs once in each direction and drops out of the sum.",
+  "On the left, the triangular loop contracts within the disk. On the right, a removed point prevents a loop around it from shrinking inside the indicated domain.",
+  "The same point occurs in two chart domains. Its coordinate descriptions are related by a transition map, defined only where the chart domains overlap.",
+  "A parametrized patch carries its four directed edges to the target. An integral of the exterior derivative on the patch can be recovered by measuring those edges."
+]

@@ -92,6 +92,9 @@ def audit():
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Checked {len(deps)} declarations in {len(books)} volumes. Report in {dest}")
+    for name in names:
+        if name.startswith("MathBooks.Topology."):
+            print("Rechecked", name, json.dumps(deps[name]), flush=True)
     return data
 
 

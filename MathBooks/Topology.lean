@@ -486,6 +486,8 @@ theorem compactSplit :
     rcases hx with rfl | rfl <;> norm_num
   obtain ⟨x, _, hl, hr⟩ := h _ _ isOpen_Iio isOpen_Ioi hc
     ⟨0, by simp, by norm_num⟩ ⟨1, by simp, by norm_num⟩
+  change x < (1 / 2 : ℝ) at hl
+  change (1 / 2 : ℝ) < x at hr
   exact lt_asymm hl hr
 
 /-!
@@ -770,6 +772,10 @@ theorem compactByUltrafilters {X : Type*} [TopologicalSpace X] :
     CompactSpace X ↔ ∀ u : Ultrafilter X, ∃ x : X, (u : Filter X) ≤ 𝓝 x := by
   rw [← isCompact_univ_iff, isCompact_iff_ultrafilter_le_nhds']
   simp
+  constructor
+  · intro h f
+    exact h f (show (univ : Set X) ∈ (f : Filter X) from Filter.univ_mem)
+  · exact fun h f _ ↦ h f
 
 /-!
 
@@ -3378,8 +3384,8 @@ theorem discreteLineFailure :
     Continuous (ULift.down : ULift.{0} ℝ → ℝ) ∧
     Bijective (ULift.down : ULift.{0} ℝ → ℝ) ∧
     ¬ Continuous (ULift.up : ℝ → ULift.{0} ℝ) := by
-  letI : TopologicalSpace (ULift.{0} ℝ) := ⊥
-  letI : DiscreteTopology (ULift.{0} ℝ) := ⟨rfl⟩
+  let _ : TopologicalSpace (ULift.{0} ℝ) := ⊥
+  let _ : DiscreteTopology (ULift.{0} ℝ) := ⟨rfl⟩
   refine ⟨continuous_of_discreteTopology, Equiv.ulift.bijective, ?_⟩
   intro h
   have ho : IsOpen ({0} : Set ℝ) := by
@@ -3519,7 +3525,7 @@ theorem squaresFailGlobally : ¬ UniformContinuous (fun x : ℝ ↦ x * x) := by
   rw [Real.dist_eq, abs_lt] at small
   have he : (1 / t + t) * (1 / t + t) - 1 / t * (1 / t) = 2 + t * t := by
     field_simp
-    <;> ring
+    ring
   linarith [small.2, mul_self_nonneg t]
 
 end UniformScale

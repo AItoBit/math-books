@@ -349,6 +349,10 @@ if __name__=="__main__":
     for name,book in inventory().items():
         if len(sys.argv)>2 and name not in sys.argv[2:]:
             continue
+        if name == "Probability":
+            from print_probability import render
+            render(book, (runs, width, wrap))
+            continue
         volume=Book(name,book)
         volume.layout()
         volume.save()

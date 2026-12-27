@@ -1,0 +1,1380 @@
+{
+ "sure": [
+  "probability law",
+  "normalization"
+ ],
+ "voidMass": [
+  "empty event",
+  "empty sum"
+ ],
+ "massPos": [
+  "nonnegativity",
+  "weights"
+ ],
+ "nested": [
+  "monotonicity",
+  "subset"
+ ],
+ "biased": [
+  "coin",
+  "Boolean outcome"
+ ],
+ "massBound": [
+  "upper bound",
+  "sure event"
+ ],
+ "atomic": [
+  "singleton",
+  "atom"
+ ],
+ "uniformRule": [
+  "uniform law",
+  "counting"
+ ],
+ "inclusion": [
+  "inclusion and exclusion",
+  "union"
+ ],
+ "pieces": [
+  "set difference",
+  "partition"
+ ],
+ "otherSide": [
+  "complement",
+  "failure probability"
+ ],
+ "overlapExample": [
+  "overlap",
+  "sensor"
+ ],
+ "unionBound": [
+  "union bound",
+  "Boole inequality"
+ ],
+ "overlapFloor": [
+  "Fréchet bound",
+  "intersection"
+ ],
+ "sharedFault": [
+  "reliability",
+  "lower bound"
+ ],
+ "rebuild": [
+  "multiplication rule",
+  "conditional probability"
+ ],
+ "conditionalBound": [
+  "conditioning",
+  "upper bound"
+ ],
+ "bayes": [
+  "Bayes rule",
+  "posterior probability"
+ ],
+ "binaryTotal": [
+  "total probability",
+  "binary partition"
+ ],
+ "sortingLine": [
+  "mixture",
+  "base rate"
+ ],
+ "reverseLine": [
+  "reverse conditioning",
+  "Bayes rule"
+ ],
+ "certainGiven": [
+  "implication",
+  "conditional certainty"
+ ],
+ "updateOdds": [
+  "likelihood ratio",
+  "posterior odds"
+ ],
+ "swapEvents": [
+  "independence",
+  "symmetry"
+ ],
+ "unchanged": [
+  "conditioning",
+  "independence test"
+ ],
+ "flipEvent": [
+  "independent complements",
+  "set difference"
+ ],
+ "independentRate": [
+  "detector",
+  "union probability"
+ ],
+ "selfEvent": [
+  "self-independence",
+  "degenerate event"
+ ],
+ "exclusive": [
+  "disjointness",
+  "dependence"
+ ],
+ "parityTrap": [
+  "pairwise independence",
+  "mutual independence"
+ ],
+ "sampleFactorial": [
+  "Binomial coefficient",
+  "Factorial"
+ ],
+ "splitSelection": [
+  "Vandermonde identity",
+  "Sampling"
+ ],
+ "hgSupport": [
+  "Hypergeometric law",
+  "Support"
+ ],
+ "hgTotal": [
+  "Normalization",
+  "Hypergeometric law"
+ ],
+ "hgBatch": [
+  "Sampling",
+  "Hypergeometric law"
+ ],
+ "hgAllClear": [
+  "Zero count",
+  "Hypergeometric law"
+ ],
+ "hgExchange": [
+  "Symmetry",
+  "Hypergeometric law"
+ ],
+ "hgDepletion": [
+  "Depletion",
+  "Conditional probability"
+ ],
+ "binSingle": [
+  "Bernoulli law",
+  "Binomial law"
+ ],
+ "binValid": [
+  "Binomial law",
+  "Support"
+ ],
+ "binTotal": [
+  "Binomial theorem",
+  "Normalization"
+ ],
+ "binSensor": [
+  "Binomial law",
+  "Independent trials"
+ ],
+ "binReversal": [
+  "Complementary counts",
+  "Symmetry"
+ ],
+ "binShift": [
+  "Size bias",
+  "Binomial coefficient"
+ ],
+ "binFirstMoment": [
+  "Expectation",
+  "Binomial law"
+ ],
+ "binAtLeastOne": [
+  "Complement rule",
+  "Reliability"
+ ],
+ "waitPartial": [
+  "Geometric sum",
+  "Waiting time"
+ ],
+ "waitTotal": [
+  "Geometric law",
+  "Infinite series"
+ ],
+ "waitSurvival": [
+  "Survival probability",
+  "Geometric law"
+ ],
+ "waitForget": [
+  "Memorylessness",
+  "Conditional probability"
+ ],
+ "waitCall": [
+  "Waiting time",
+  "Geometric law"
+ ],
+ "waitDeadline": [
+  "Tail probability",
+  "Reliability"
+ ],
+ "waitCharacterize": [
+  "Memorylessness",
+  "Induction"
+ ],
+ "waitMean": [
+  "Expectation",
+  "Geometric law"
+ ],
+ "poisSign": [
+  "Poisson law",
+  "Exponential function"
+ ],
+ "poisTotal": [
+  "Poisson law",
+  "Normalization"
+ ],
+ "poisStep": [
+  "Poisson recursion",
+  "Factorial"
+ ],
+ "poisPair": [
+  "Convolution",
+  "Poisson law"
+ ],
+ "poisConvolution": [
+  "Convolution",
+  "Independent sums"
+ ],
+ "poisScanner": [
+  "Poisson law",
+  "Exact probability"
+ ],
+ "poisTie": [
+  "Poisson recursion",
+  "Equal probabilities"
+ ],
+ "poisExcess": [
+  "Overflow probability",
+  "Complement rule"
+ ],
+ "poisMean": [
+  "Expectation",
+  "Poisson law"
+ ],
+ "clockQuiet": [
+  "Poisson process",
+  "Zero count"
+ ],
+ "clockJoin": [
+  "Independent increments",
+  "Convolution"
+ ],
+ "clockNoMemory": [
+  "Memorylessness",
+  "First arrival"
+ ],
+ "clockSplitPair": [
+  "Splitting",
+  "Binomial law"
+ ],
+ "clockGivenTotal": [
+  "Conditional counts",
+  "Poisson process"
+ ],
+ "clockQuarter": [
+  "Conditional counts",
+  "Binomial law"
+ ],
+ "clockSuperpose": [
+  "Superposition",
+  "Poisson process"
+ ],
+ "clockRateBound": [
+  "Rate comparison",
+  "Monotonicity"
+ ],
+ "clockThinning": [
+  "Thinning",
+  "Marginal distribution"
+ ],
+ "avgConst": [
+  "expectation",
+  "constant"
+ ],
+ "avgAdd": [
+  "linearity",
+  "expectation of a sum"
+ ],
+ "avgScale": [
+  "scalar multiples",
+  "linearity"
+ ],
+ "regroup": [
+  "LOTUS",
+  "probability mass function"
+ ],
+ "twoFees": [
+  "payoff",
+  "expected value"
+ ],
+ "pmfTotal": [
+  "normalization",
+  "pushforward"
+ ],
+ "indicatorAvg": [
+  "indicator",
+  "event probability"
+ ],
+ "countAvg": [
+  "indicator method",
+  "expected count"
+ ],
+ "spreadPos": [
+  "variance",
+  "nonnegativity"
+ ],
+ "avgSub": [
+  "expectation of a difference",
+  "linearity"
+ ],
+ "shiftSquare": [
+  "squared error",
+  "second moment"
+ ],
+ "secondMoment": [
+  "variance formula",
+  "second moment"
+ ],
+ "feeRisk": [
+  "variance calculation",
+  "two-point law"
+ ],
+ "eventRisk": [
+  "Bernoulli variance",
+  "indicator"
+ ],
+ "affineRisk": [
+  "affine transformation",
+  "scale"
+ ],
+ "leastSquares": [
+  "least squares",
+  "prediction"
+ ],
+ "jointMean": [
+  "joint distribution",
+  "bivariate expectation"
+ ],
+ "pointTest": [
+  "point mass",
+  "indicator"
+ ],
+ "rowMarginal": [
+  "marginal law",
+  "row sum"
+ ],
+ "columnMarginal": [
+  "marginal law",
+  "column sum"
+ ],
+ "flagMasses": [
+  "joint table",
+  "binary variable"
+ ],
+ "jointFactor": [
+  "independence",
+  "product expectation"
+ ],
+ "flagDependence": [
+  "dependence",
+  "joint table"
+ ],
+ "cellTest": [
+  "product of indicators",
+  "joint mass"
+ ],
+ "testsIndep": [
+  "independence criterion",
+  "test functions"
+ ],
+ "indepReadouts": [
+  "functions of independent variables",
+  "independence"
+ ],
+ "covSelf": [
+  "covariance",
+  "variance"
+ ],
+ "covSwap": [
+  "covariance symmetry",
+  "product"
+ ],
+ "indepScoreCov": [
+  "uncorrelated variables",
+  "independent scores"
+ ],
+ "riskSum": [
+  "variance of a sum",
+  "cross term"
+ ],
+ "sameSignal": [
+  "duplicated observations",
+  "perfect dependence"
+ ],
+ "eventCov": [
+  "indicator covariance",
+  "joint probability"
+ ],
+ "cancelRisk": [
+  "negative covariance",
+  "portfolio risk"
+ ],
+ "portfolio": [
+  "quadratic risk",
+  "scaling"
+ ],
+ "covarianceBound": [
+  "covariance bound",
+  "Cauchy-Schwarz inequality"
+ ],
+ "optimalHedge": [
+  "least squares",
+  "optimal hedge"
+ ],
+ "mixTotal": [
+  "mixture law",
+  "marginalization"
+ ],
+ "mixtureTower": [
+  "tower property",
+  "conditional mean"
+ ],
+ "totalVariance": [
+  "total variance",
+  "conditional variance"
+ ],
+ "switchMean": [
+  "mixture example",
+  "conditional success"
+ ],
+ "betweenBound": [
+  "explained variance",
+  "variance bound"
+ ],
+ "switchBetween": [
+  "between-group variance",
+  "switch"
+ ],
+ "groupPrediction": [
+  "grouped prediction",
+  "conditional expectation"
+ ],
+ "mgOrigin": [
+  "Moment generating function",
+  "Normalization"
+ ],
+ "mgStep": [
+  "Chain rule",
+  "Exponential weighting"
+ ],
+ "mgAll": [
+  "Higher derivatives",
+  "Induction"
+ ],
+ "mgRead": [
+  "Raw moments",
+  "Moment generating function"
+ ],
+ "mgSpread": [
+  "Variance",
+  "Second derivative"
+ ],
+ "mgSign": [
+  "Symmetric law",
+  "Moment generating function"
+ ],
+ "mgAffine": [
+  "Affine transformation",
+  "Moment generating function"
+ ],
+ "mgBinomial": [
+  "Binomial law",
+  "Moment generating function"
+ ],
+ "mgPoisson": [
+  "Poisson law",
+  "Exponential series"
+ ],
+ "area_window": [
+  "CDF",
+  "interval probability"
+ ],
+ "area_order": [
+  "CDF",
+  "monotonicity"
+ ],
+ "area_slope": [
+  "density",
+  "fundamental theorem of calculus"
+ ],
+ "uniform_areas": [
+  "uniform law",
+  "normalization"
+ ],
+ "shuttle_window": [
+  "uniform law",
+  "arrival times"
+ ],
+ "short_timer": [
+  "density",
+  "unit conversion"
+ ],
+ "uniform_cut": [
+  "uniform law",
+  "quantile"
+ ],
+ "shuttle_update": [
+  "conditional probability",
+  "uniform law"
+ ],
+ "rising_slope": [
+  "triangular law",
+  "normalization"
+ ],
+ "rising_area": [
+  "CDF",
+  "triangular law"
+ ],
+ "rising_moment": [
+  "raw moments",
+  "triangular law"
+ ],
+ "rising_summaries": [
+  "mean",
+  "second moment"
+ ],
+ "rising_late": [
+  "triangular law",
+  "interval probability"
+ ],
+ "rising_risk_expand": [
+  "squared error",
+  "linearity"
+ ],
+ "rising_variance": [
+  "variance",
+  "squared error"
+ ],
+ "rising_best": [
+  "prediction",
+  "least squares"
+ ],
+ "wait_tail": [
+  "exponential law",
+  "survival function"
+ ],
+ "wait_law": [
+  "normalization",
+  "exponential law"
+ ],
+ "wait_memoryless": [
+  "memorylessness",
+  "conditional probability"
+ ],
+ "wait_median": [
+  "median",
+  "exponential law"
+ ],
+ "unit_wait_moment": [
+  "gamma integral",
+  "raw moments"
+ ],
+ "wait_mean": [
+  "mean",
+  "change of variables"
+ ],
+ "wait_mgf": [
+  "moment generating function",
+  "exponential law"
+ ],
+ "wait_race": [
+  "exponential race",
+  "independence"
+ ],
+ "reading_increasing": [
+  "transformation",
+  "CDF"
+ ],
+ "quadratic_inverse": [
+  "quantile",
+  "square root"
+ ],
+ "reading_root": [
+  "inverse transform",
+  "uniform law"
+ ],
+ "reading_max": [
+  "maximum",
+  "independence"
+ ],
+ "reading_two_methods": [
+  "simulation",
+  "maximum"
+ ],
+ "reading_square": [
+  "probability integral transform",
+  "CDF"
+ ],
+ "reading_min": [
+  "minimum",
+  "inclusion and exclusion"
+ ],
+ "mean_finish_gap": [
+  "linearity",
+  "range"
+ ],
+ "finish_gap": [
+  "range",
+  "order statistic"
+ ],
+ "bell_law": [
+  "Gaussian integral",
+  "normalization"
+ ],
+ "bell_integrable": [
+  "absolute integrability",
+  "normal law"
+ ],
+ "bell_reflect": [
+  "normal CDF",
+  "symmetry"
+ ],
+ "bell_median": [
+  "median",
+  "symmetry"
+ ],
+ "bell_deriv": [
+  "derivative",
+  "normal density"
+ ],
+ "bell_mean": [
+  "mean",
+  "odd integrand"
+ ],
+ "bell_second": [
+  "variance",
+  "integration by parts"
+ ],
+ "shifted_bell_law": [
+  "location and scale",
+  "change of variables"
+ ],
+ "bell_window": [
+  "standardization",
+  "interval probability"
+ ],
+ "sensor_window": [
+  "sensor error",
+  "standardization"
+ ],
+ "bell_mgf": [
+  "moment generating function",
+  "completing the square"
+ ],
+ "gamma_kernel": [
+  "gamma function",
+  "improper integral"
+ ],
+ "gamma_law": [
+  "gamma law",
+  "normalization"
+ ],
+ "gamma_moment": [
+  "gamma law",
+  "fractional moments"
+ ],
+ "gamma_step": [
+  "gamma recurrence",
+  "integration by parts"
+ ],
+ "gamma_two_three": [
+  "gamma law",
+  "Erlang law"
+ ],
+ "gamma_summaries": [
+  "gamma law",
+  "variance"
+ ],
+ "gamma_reciprocal": [
+  "inverse moment",
+  "gamma law"
+ ],
+ "gamma_two_tail": [
+  "survival function",
+  "gamma law"
+ ],
+ "avgMono": [
+  "monotonicity of expectation",
+  "weighted sum"
+ ],
+ "markovBound": [
+  "Markov inequality",
+  "tail probability"
+ ],
+ "cheb": [
+  "Chebyshev inequality",
+  "deviation"
+ ],
+ "queueDelay": [
+  "queue delay",
+  "mean bound"
+ ],
+ "tightTail": [
+  "sharpness",
+  "two-point law"
+ ],
+ "extremalDelay": [
+  "sharpness",
+  "mean"
+ ],
+ "rms": [
+  "second moment inequality",
+  "Jensen inequality"
+ ],
+ "sensorError": [
+  "tolerance",
+  "deviation bound"
+ ],
+ "sumMean": [
+  "finite sums",
+  "sample total"
+ ],
+ "sumCov": [
+  "covariance of a sum",
+  "bilinearity"
+ ],
+ "riskBlock": [
+  "uncorrelated observations",
+  "block variance"
+ ],
+ "unbiased": [
+  "unbiased estimator",
+  "sample mean"
+ ],
+ "meanRisk": [
+  "variance of the mean",
+  "averaging"
+ ],
+ "meanTail": [
+  "sample concentration",
+  "Chebyshev inequality"
+ ],
+ "batchSize": [
+  "sample size",
+  "numerical bound"
+ ],
+ "sufficient": [
+  "design inequality",
+  "tolerance"
+ ],
+ "smallestBatch": [
+  "integer batch size",
+  "design inequality"
+ ],
+ "weakLaw": [
+  "weak law of large numbers",
+  "convergence in probability"
+ ],
+ "rowStep_sum": [
+  "transition matrix",
+  "row sums"
+ ],
+ "rowRun_law": [
+  "Markov chain",
+  "probability vector"
+ ],
+ "rowStep_assoc": [
+  "Chapman--Kolmogorov",
+  "matrix product"
+ ],
+ "serverK_valid": [
+  "two-state chain",
+  "switching rates"
+ ],
+ "rowProduct_valid": [
+  "stochastic matrix",
+  "two-step law"
+ ],
+ "server_busy": [
+  "marginal probability",
+  "affine recursion"
+ ],
+ "server_second_check": [
+  "forecasting",
+  "path decomposition"
+ ],
+ "server_vector": [
+  "affine update",
+  "server model"
+ ],
+ "server_fixed": [
+  "stationary distribution",
+  "balance equation"
+ ],
+ "server_equilibrium_law": [
+  "normalization",
+  "invariant law"
+ ],
+ "server_forecast": [
+  "geometric decay",
+  "forecast error"
+ ],
+ "server_limit": [
+  "convergence",
+  "mixing"
+ ],
+ "server_from_idle": [
+  "steady state",
+  "server load"
+ ],
+ "server_alternates": [
+  "periodicity",
+  "alternating chain"
+ ],
+ "server_gap": [
+  "sensitivity",
+  "initial conditions"
+ ],
+ "balance_invariant": [
+  "detailed balance",
+  "stationarity"
+ ],
+ "mhPart_bounds": [
+  "accepted mass",
+  "proposal kernel"
+ ],
+ "mh_acceptance": [
+  "acceptance probability",
+  "Metropolis--Hastings"
+ ],
+ "mh_stochastic": [
+  "rejection",
+  "stochastic kernel"
+ ],
+ "mh_balanced": [
+  "reversibility",
+  "Metropolis--Hastings"
+ ],
+ "mh_preserves": [
+  "invariant distribution",
+  "Monte Carlo"
+ ],
+ "mh_switch_example": [
+  "asymmetric target",
+  "self-loop"
+ ],
+ "gibbsY_valid": [
+  "Gibbs sampling",
+  "conditional law"
+ ],
+ "gibbsY_balance": [
+  "conditional resampling",
+  "product space"
+ ],
+ "walk_two_moves": [
+  "absorbing walk",
+  "finite horizon"
+ ],
+ "walk_compare": [
+  "comparison principle",
+  "monotone operator"
+ ],
+ "walk_mono": [
+  "monotone sequence",
+  "stopping time"
+ ],
+ "walk_curve_fixed": [
+  "harmonic function",
+  "second difference"
+ ],
+ "walk_bound": [
+  "boundedness",
+  "mean duration"
+ ],
+ "walk_limit": [
+  "supremum",
+  "monotone convergence"
+ ],
+ "walk_value_fixed": [
+  "first-step analysis",
+  "continuity"
+ ],
+ "walk_zero": [
+  "uniqueness",
+  "harmonic function"
+ ],
+ "walk_reward": [
+  "boundary value problem",
+  "random walk"
+ ],
+ "walk_win": [
+  "gambler's ruin",
+  "hitting probability"
+ ],
+ "walk_duration": [
+  "expected duration",
+  "hitting time"
+ ],
+ "walk_reflected": [
+  "reflection symmetry",
+  "risk"
+ ],
+ "complement_mass": [
+  "complement mass"
+ ],
+ "overlap_balance": [
+  "overlap balance"
+ ],
+ "countable_subadditivity": [
+  "countable subadditivity"
+ ],
+ "unit_interval_probability": [
+  "unit interval probability"
+ ],
+ "unit_interval_measure_of_subinterval": [
+  "unit interval measure of subinterval"
+ ],
+ "continuity_from_above": [
+  "continuity from above"
+ ],
+ "first_borel_cantelli": [
+  "Borel–Cantelli, first lemma"
+ ],
+ "measurable_on_generators": [
+  "measurable on generators"
+ ],
+ "composition_measurable": [
+  "composition measurable"
+ ],
+ "pushforward_on_events": [
+  "pushforward on events"
+ ],
+ "law_of_processing": [
+  "law of processing"
+ ],
+ "threshold_probability": [
+  "threshold probability"
+ ],
+ "equal_on_tests": [
+  "equal on tests"
+ ],
+ "identify_laws": [
+  "identify laws"
+ ],
+ "nonnegative_integral_monotone": [
+  "nonnegative integral monotone"
+ ],
+ "monotone_convergence": [
+  "monotone convergence"
+ ],
+ "nonnegative_integral_linear": [
+  "nonnegative integral linear"
+ ],
+ "fatou": [
+  "fatou"
+ ],
+ "integrate_nonnegative_against_pushforward": [
+  "integrate nonnegative against pushforward"
+ ],
+ "integrate_nonnegative_series": [
+  "integrate nonnegative series"
+ ],
+ "dominated_convergence": [
+  "dominated convergence"
+ ],
+ "tonelli": [
+  "tonelli"
+ ],
+ "fubini": [
+  "fubini"
+ ],
+ "expectation_indicator": [
+  "expectation indicator"
+ ],
+ "integral_linear": [
+  "integral linear"
+ ],
+ "two_alarm_cost": [
+  "two alarm cost"
+ ],
+ "independent_joint_law": [
+  "independent joint law"
+ ],
+ "independent_joint_event": [
+  "independent joint event"
+ ],
+ "markov": [
+  "markov"
+ ],
+ "chebyshev": [
+  "chebyshev"
+ ],
+ "double_tolerance": [
+  "double tolerance"
+ ],
+ "weak_iff_bounded_continuous_integrals": [
+  "weak iff bounded continuous integrals"
+ ],
+ "weak_iff_closed_limsup": [
+  "weak iff closed limsup"
+ ],
+ "weak_continuity_set": [
+  "weak continuity set"
+ ],
+ "weak_mapping": [
+  "weak mapping"
+ ],
+ "cdf_continuous_iff_atom_free": [
+  "cdf continuous iff atom free"
+ ],
+ "weak_implies_cdf_convergence": [
+  "weak implies cdf convergence"
+ ],
+ "cdf_convergence_implies_weak": [
+  "cdf convergence implies weak"
+ ],
+ "radon_nikodym": [
+  "Radon–Nikodym theorem"
+ ],
+ "density_unique": [
+  "density unique"
+ ],
+ "cond_exp_integral_identity": [
+  "cond exp integral identity"
+ ],
+ "cond_exp_unique": [
+  "conditional expectation, uniqueness"
+ ],
+ "cond_exp_constant": [
+  "cond exp constant"
+ ],
+ "cond_probability_bounds": [
+  "cond probability bounds"
+ ],
+ "tower": [
+  "tower"
+ ],
+ "recover_probability": [
+  "recover probability"
+ ],
+ "process_laws_consistent": [
+  "process laws consistent"
+ ],
+ "process_law_iff_finite_laws": [
+  "process law iff finite laws"
+ ],
+ "modification_same_law": [
+  "modification same law"
+ ],
+ "measurable_event_countable_coordinates": [
+  "measurable event countable coordinates"
+ ],
+ "continuous_paths_not_cylinder_measurable": [
+  "continuous paths not cylinder measurable"
+ ],
+ "countable_modifications": [
+  "countable modifications"
+ ],
+ "continuous_modifications_indistinguishable": [
+  "continuous modifications indistinguishable"
+ ],
+ "flag_union": [
+  "flag union"
+ ],
+ "flag_inter": [
+  "flag inter"
+ ],
+ "flag_compl": [
+  "flag compl"
+ ],
+ "flag_disagreement": [
+  "flag disagreement"
+ ],
+ "flag_order": [
+  "flag order"
+ ],
+ "clip_max": [
+  "clip max"
+ ],
+ "inter_distributes": [
+  "inter distributes"
+ ],
+ "union_distributes": [
+  "union distributes"
+ ],
+ "disagreement_triangle": [
+  "disagreement triangle"
+ ],
+ "countable_complements": [
+  "countable complements"
+ ],
+ "countable_witness": [
+  "countable witness"
+ ],
+ "trace_events": [
+  "trace events"
+ ],
+ "trace_of_generated_sigma_algebra": [
+  "trace of generated sigma algebra"
+ ],
+ "continuity_from_below": [
+  "continuity from below"
+ ],
+ "one_finite_term": [
+  "one finite term"
+ ],
+ "counting_tails": [
+  "counting tails"
+ ],
+ "countable_positive_disjoint_sets": [
+  "countable positive disjoint sets"
+ ],
+ "agreement_on_generating_pi_system": [
+  "agreement on generating pi system"
+ ],
+ "finite_measure_agreement_on_generators": [
+  "finite measure agreement on generators"
+ ],
+ "complete_extension": [
+  "complete extension"
+ ],
+ "measurable_by_pieces": [
+  "measurable by pieces"
+ ],
+ "admissible_observation": [
+  "admissible observation"
+ ],
+ "vector_information": [
+  "vector information"
+ ],
+ "pullback_tests": [
+  "pullback tests"
+ ],
+ "recover_from_observation": [
+  "recover from observation"
+ ],
+ "continuous_euclidean_measurable": [
+  "continuous euclidean measurable"
+ ],
+ "measurable_coordinates": [
+  "measurable coordinates"
+ ],
+ "process_vector": [
+  "process vector"
+ ],
+ "rational_margin": [
+  "rational margin"
+ ],
+ "measurable_sum_by_rationals": [
+  "measurable sum by rationals"
+ ],
+ "continuous_test": [
+  "continuous test"
+ ],
+ "upper_semi_measurable": [
+  "upper semi measurable"
+ ],
+ "measurable_extended_real_sup": [
+  "measurable extended real sup"
+ ],
+ "measurable_extended_real_inf": [
+  "measurable extended real inf"
+ ],
+ "measurable_extended_real_limsup": [
+  "measurable extended real limsup"
+ ],
+ "measurable_extended_real_liminf": [
+  "measurable extended real liminf"
+ ],
+ "measurable_pointwise_limit": [
+  "measurable pointwise limit"
+ ],
+ "measurable_convergence_locus": [
+  "measurable convergence locus"
+ ],
+ "measurable_target_locus": [
+  "measurable target locus"
+ ],
+ "signed_monotone_simple_approximation": [
+  "signed monotone simple approximation"
+ ],
+ "their": [
+  "their"
+ ],
+ "uniform_after_removal": [
+  "uniform after removal"
+ ],
+ "pulse_converges": [
+  "pulse converges"
+ ],
+ "pulse_defeats_uniformity": [
+  "pulse defeats uniformity"
+ ],
+ "observable_countable_witness": [
+  "observable countable witness"
+ ],
+ "simple_integral": [
+  "simple integral"
+ ],
+ "nonnegative_integral_zero_iff": [
+  "nonnegative integral zero iff"
+ ],
+ "nonnegative_integral_positive_iff": [
+  "nonnegative integral positive iff"
+ ],
+ "finite_integral_finite_ae": [
+  "finite integral finite ae"
+ ],
+ "nonnegative_integral_congr": [
+  "nonnegative integral congr"
+ ],
+ "integral_monotone": [
+  "integral monotone"
+ ],
+ "integrable_combination": [
+  "integrable combination"
+ ],
+ "integrated_error": [
+  "integrated error"
+ ],
+ "small_sets_small_integrals": [
+  "small sets small integrals"
+ ],
+ "counting_sum": [
+  "counting sum"
+ ],
+ "counting_integrability": [
+  "counting integrability"
+ ],
+ "counting_signed_sum": [
+  "counting signed sum"
+ ],
+ "increasing_rows": [
+  "increasing rows"
+ ],
+ "dominated_rows": [
+  "dominated rows"
+ ],
+ "bounded_convergence": [
+  "bounded convergence"
+ ],
+ "integrate_with_less_information": [
+  "integrate with less information"
+ ],
+ "integration_sum_measure": [
+  "integration sum measure"
+ ],
+ "integrate_disjoint_union": [
+  "integrate disjoint union"
+ ],
+ "integrate_disjoint_union_signed": [
+  "integrate disjoint union signed"
+ ],
+ "integrate_against_pushforward": [
+  "integrate against pushforward"
+ ],
+ "integrable_pushforward": [
+  "integrable pushforward"
+ ],
+ "localized_nonnegative_transport": [
+  "localized nonnegative transport"
+ ],
+ "localized_real_transport": [
+  "localized real transport"
+ ],
+ "normalized_evidence": [
+  "normalized evidence"
+ ],
+ "joint_from_rate": [
+  "joint from rate"
+ ],
+ "flag_rate": [
+  "flag rate"
+ ],
+ "reverse_evidence": [
+  "Bayes rule for events"
+ ],
+ "null_observation": [
+  "null observation"
+ ],
+ "scanner_fraction": [
+  "scanner fraction"
+ ],
+ "scanner_threshold": [
+  "scanner threshold"
+ ],
+ "repeated_reading": [
+  "repeated reading"
+ ],
+ "sample_mean_integral": [
+  "sample mean integral"
+ ],
+ "sample_mean_variance": [
+  "sample mean variance"
+ ],
+ "sample_mean_error": [
+  "sample mean error"
+ ],
+ "sample_mean_strong_law": [
+  "strong law of large numbers"
+ ],
+ "sample_mean_weak_law": [
+  "weak law of large numbers"
+ ],
+ "sample_mean_risk_limit": [
+  "sample mean risk limit"
+ ],
+ "centered_mean_identity": [
+  "centered mean identity"
+ ],
+ "sample_mean_clt": [
+  "central limit theorem",
+  "Gaussian fluctuations"
+ ],
+ "sample_mean_flat": [
+  "sample mean flat"
+ ],
+ "sample_mean_square_limit": [
+  "sample mean square limit"
+ ],
+ "sample_mean_cutoff": [
+  "sample mean cutoff"
+ ],
+ "fixed_report": [
+  "fixed report"
+ ],
+ "forecast_process": [
+  "forecast process"
+ ],
+ "known_group": [
+  "known group"
+ ],
+ "with": [
+  "with"
+ ],
+ "report_mean": [
+  "report mean"
+ ],
+ "report_gap": [
+  "report gap"
+ ],
+ "one_trade": [
+  "martingale gains"
+ ],
+ "recurring_failures": [
+  "Borel–Cantelli, second lemma"
+ ],
+ "repeated_fault": [
+  "repeated fault"
+ ],
+ "fixed_time_dark": [
+  "modifications",
+  "random spike"
+ ],
+ "flash_seen": [
+  "flash seen"
+ ],
+ "flash_records_differ": [
+  "indistinguishability"
+ ]
+}

@@ -19,7 +19,9 @@ def stage_courses(out, data):
         (study / "index.html").write_bytes(archive.read("Year3/Year3_Study.html"))
         recorded = json.loads(archive.read("Year3/axioms.json"))
         if {"MathBooks." + n: a for n, a in recorded.items()} != data["axioms"]:
-            raise ValueError("The study reader has stale axiom reports")
+            expected = {"MathBooks." + n: a for n, a in recorded.items()}
+            changes = {n: a for n,a in data["axioms"].items() if expected.get(n) != a}
+            raise ValueError(f"The study reader has stale axiom reports. Actual changes {changes}")
         for m in books:
             file = "MathBooks/" + m + ".lean"
             raw = archive.read("Year3/" + file)
@@ -64,6 +66,12 @@ def stage_courses(out, data):
         figure, caption, desc = FIGURES[m]
         if m in EXTRA:
             (out / "books" / (m + "Panel.svg")).write_text(svg(m+"Panel"),encoding="utf-8")
+        model_figures = {}
+        if m == "Probability":
+            art = ROOT / "web/probability"
+            model_figures = json.loads((art / "figures.json").read_text(encoding="utf-8"))
+            for k in model_figures:
+                shutil.copyfile(art / f"{k}.svg", out / "books" / f"Probability{k}.svg")
         page.append(f'<h2 id="{m}">{escape(book["title"])}</h2>')
 
         def link(n, text):
@@ -101,6 +109,10 @@ def stage_courses(out, data):
             if m in EXTRA and i == EXTRA[m][0]:
                 resources += (f'<figure class="study-figure"><img src="books/{m}Panel.svg" '
                               f'alt="{escape(EXTRA[m][1])}"><figcaption>{escape(EXTRA[m][2])}</figcaption></figure>')
+            if str(i) in model_figures:
+                name, description = model_figures[str(i)]
+                resources += (f'<figure class="study-figure"><img src="books/Probability{i}.svg" '
+                              f'alt="{escape(name)}"><figcaption>{escape(description)}</figcaption></figure>')
             return match[0] + "<!-- year3:start -->" + resources + "<!-- year3:end -->"
 
         html,count = re.subn(r"</h2>", annotate, html)

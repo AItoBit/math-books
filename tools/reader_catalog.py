@@ -107,9 +107,9 @@ _COVERS = {
     ),
     "Probability": (
         "Probability and Measure",
-        "Can two instruments agree almost surely at each observation time and still "
-        "produce different records? Countable unions, measurable functions and limits "
-        "of integrals reveal how the choice of observation times affects the answer.",
+        "Can two detectors agree at each fixed time and still give different records? "
+        "Explore measures, sample means, the central limit theorem and martingales in "
+        "Chapters 1–19. Start at Chapter 20 for a first course in models and probability.",
     ),
     "Topology": (
         "General Topology",

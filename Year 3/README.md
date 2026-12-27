@@ -1,12 +1,12 @@
 # Third-year mathematics
 
-These nine English volumes span eight courses. Topology continues from general spaces to loops, surfaces and coverings. Across both semesters there are 122 chapters, 927 named Lean results, 170 exercises and 108 workshops. Each exercise and workshop has a hint and a worked solution.
+These nine English volumes span eight courses. Topology continues from general spaces to loops, surfaces and coverings. Across both semesters there are 154 chapters, 1187 named Lean results, 237 exercises and 140 workshops. Each exercise and workshop has a hint and a worked solution.
 
 Choose [Semester 1](Semester%201) or [Semester 2](Semester%202) for chapter links. On each chapter page the footer takes you to the scope note, the declaration index and the verification instructions. The online [proof index](https://aitobit.github.io/math-books/verification/) lists the axioms reported by Lean for each result.
 
 | Volume | Chapters | Results | PDF | Lean | Practice |
 | --- | ---: | ---: | --- | --- | --- |
-| [Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/) | 14 | 120 | [58 pages](Semester%201/Probability.pdf) | [Source](../MathBooks/Probability.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0) |
+| [Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/) | 46 | 380 | [286 pages](Semester%201/Probability.pdf) | [Source](../MathBooks/Probability.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0) |
 | [General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/) | 15 | 155 | [69 pages](Semester%201/Topology.pdf) | [Source](../MathBooks/Topology.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0) |
 | [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/MathBooks/Loops/) | 12 | 85 | [47 pages](Semester%201/Loops.pdf) | [Source](../MathBooks/Loops.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Loops/0) |
 | [Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/) | 16 | 97 | [47 pages](Semester%201/Equations.pdf) | [Source](../MathBooks/Equations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0) |
@@ -17,6 +17,9 @@ Choose [Semester 1](Semester%201) or [Semester 2](Semester%202) for chapter link
 | [Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/) | 12 | 60 | [40 pages](Semester%202/Inference.pdf) | [Source](../MathBooks/Inference.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0) |
 
 ## Reading routes
+
+- **Probability from scratch**. Begin with [finite outcomes](https://aitobit.github.io/math-books/read/probability/20/), then read Chapters 21–46. Start [measure theory](https://aitobit.github.io/math-books/read/probability/1/) after the finite models.
+- **Probability limits**. Use Chapters 1–5, then compare the [laws of large numbers](https://aitobit.github.io/math-books/read/probability/16/) with the [central limit theorem](https://aitobit.github.io/math-books/read/probability/17/). Return to Chapter 19 for the detector problem.
 
 - **From open sets to coverings**. Start with General Topology 1–5. Then use Loops 1, 2 and 5 to compare local neighborhoods with global path lifting.
 - **From a wire to a Fourier series**. Use Differential Equations 3, 5 and 10–11, then Fourier Analysis 1–3. Return to Numerical Analysis 6 for the finite grid.
@@ -36,6 +39,8 @@ Run the commands in the [build guide](../README.md#build-the-web-edition) from t
 ~~~sh
 python tools/print_courses.py FONT_DIRECTORY Probability
 ~~~
+
+The Probability edition also needs PyMuPDF. After a successful Lean audit, run `python tools/refresh_probability.py` to synchronize its source, diagrams, chapter links and verification tables in the offline study project. Run `python tools/catalog.py` to update the repository index.
 
 Omit the volume name to regenerate all nine PDFs and their page maps. The build compares source and PDF digests before linking them.
 

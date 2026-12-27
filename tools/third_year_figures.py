@@ -1,6 +1,7 @@
 """The same vector figures are used by the printed and web editions."""
 from math import cos, sin, pi, exp
 from html import escape
+from fourier_figures import PANELS, panel
 
 INK, SEA, RUST, GRID = "#153744", "#08736e", "#ae4229", "#c5d8d7"
 FIGURES = {
@@ -17,6 +18,7 @@ FIGURES = {
 
 
 EXTRA = {
+    "Inference": (8, "An optimal test for each size budget", "Start with record 11. Then spend the next half unit of size on the two mixed records. The last quarter goes to 00. The successive slopes are 9/4, 3/4 and 1/4."),
     "Probability": (12, "A moving pulse", "Read a column for pointwise convergence. Every row still contains one error of size one. Counting measure gives that single point mass one."),
     "Topology": (9, "Two witnesses in a single fiber", "For the map x ↦ 3x² + 2, the inputs at −1 and 1 map to 5. Restricting the input to the right half gives the same range on this interval."),
     "Loops": (11, "Two winding numbers", "Identify opposite sides of the square. A lift of the same path in the plane crosses two horizontal units and one vertical unit. Its displacement is (2,1)."),
@@ -26,6 +28,36 @@ EXTRA = {
     "Numerical": (9, "Keeping a dyadic bracket", "For the square root of two, the first three decisions retain [1, 3/2], [5/4, 3/2] and [11/8, 3/2]. Each endpoint comparison uses integers."),
     "Operations": (11, "An inequality with slack everywhere", "The middle resource line stays above the shaded polygon. The other lines meet at (18/11, 16/11), so they alone determine the upper boundary."),
 }
+
+
+# Additional plates are indexed by chapter so that all editions share the same data.
+PLATES = {
+    ("Numerical", 2): ("A chord and its error", "The line through the endpoints of y = x² on [0, 2] has height 2 at x = 1. The curve has height 1. The vertical gap is the product of the distances from 1 to the two nodes."),
+    ("Numerical", 3): ("When one Euler step changes the sign", "The multiplier is 1 + z. Read its magnitude vertically. At −2 the sign flips at every step. At −1 a step lands on zero. At 0 the state stays fixed."),
+    ("Numerical", 4): ("What a residual measures", "Each row describes the equation ax = a at the trial value x = 0. Rescaling the equation shrinks the residual while the solution stays one unit away."),
+    ("Numerical", 6): ("A heat update at one grid point", "The arrows carry the weights of the three old values. At λ = 1/2 the centre drops out. Above that value an isolated hot centre with cold neighbours produces a negative update."),
+    ("Numerical", 10): ("Newton averaging from below", "Take A = 3 and start at 1. Each row gives an exact fraction. Comparing the square of its numerator with three times the square of its denominator tells which side of the root it lies on."),
+    ("Numerical", 11): ("The first acceptable iterate", "For e₀ = 1/2 and eₙ₊₁ = 3eₙ³/4, moving down one tick means dividing the error by one hundred. The crossing occurs between the second and third updates."),
+    ("Operations", 4): ("Read the balances along the margins", "Each cell shows units shipped and cost per unit. The expensive route in the top right carries no freight. Read across to check supply and down to check demand."),
+    ("Operations", 5): ("An optimal first move can cost more", "The branch costing 1 immediately costs 8 in total. Paying 3 first gives a total of 5. Working from right to left exposes the continuation cost of each move."),
+    ("Operations", 7): ("Where a weather forecast matters most", "The vertical axis gives the gain from knowing the weather before deciding. Its peak occurs at the probability that makes an uninformed investor indifferent."),
+    ("Operations", 8): ("Forgetting the initial state", "The two trajectories start at probabilities zero and one. Their vertical separation shrinks by a factor of five per step. Both approach the same stationary probability."),
+    ("Operations", 9): ("Ordering often or storing more", "In units of the optimal batch size, t = Q / Q*. Divide the variable cost by its minimum to get (t + 1/t)/2. Doubling or halving the batch raises that cost by one quarter."),
+    ("Operations", 10): ("Who has to wait?", "A dot marks arrival. The thin line from time 1 to time 3 is the second customer’s wait. Heavy bars show service. From 4 to 5 the server is idle."),
+    ("Operations", 14): ("One diagonal, two certificates", "The diagonal from the origin to (4, 3) separates two triangles. In either triangle the score is a weighted average of three corner scores. On the diagonal either calculation works."),
+}
+
+def plates(module):
+    result = {FIGURES[module][0]: (module, *FIGURES[module][1:])}
+    if module in EXTRA:
+        result[EXTRA[module][0]] = (module + 'Panel', *EXTRA[module][1:])
+    if module == "Fourier":
+        for chapter, desc in PANELS.items():
+            result[chapter] = (f"FourierCh{chapter}", *desc)
+    for (m, chapter), desc in PLATES.items():
+        if m == module:
+            result[chapter] = (m + str(chapter), *desc)
+    return dict(sorted(result.items()))
 
 
 def drawing(module):
@@ -42,7 +74,148 @@ def drawing(module):
     def arc(x, y, radius):
         line([(x + radius*cos(j*pi/64), y + radius*sin(j*pi/64)) for j in range(129)], SEA)
 
-    if module == "ProbabilityPanel":
+    if module.startswith("FourierCh"):
+        panel(int(module[9:]), line, dot, label, (INK, SEA, RUST, GRID))
+    elif module == "Numerical2":
+        def xy(x,y):
+            return 50+125*x,125-27*y
+        line([xy(0,4.3),xy(0,0),xy(2.2,0)],GRID)
+        line([xy(0,0),xy(2,4)],SEA,2)
+        line([xy(i/50,(i/50)**2) for i in range(101)],INK,2)
+        line([xy(1,1),xy(1,2)],RUST,2)
+        for x,y in [(0,0),(1,1),(1,2),(2,4)]:
+            dot(*xy(x,y))
+        label(40,140,'0')
+        label(172,140,'1')
+        label(297,140,'2')
+        label(335,84,'gap at 1   =   1',RUST)
+        label(335,42,'chord   2x',SEA)
+        label(335,63,'curve   x²')
+    elif module == "Numerical3":
+        def xy(x,y):
+            return 330+110*x,70-42*y
+        line([xy(-2.5,0),xy(.66,0)],INK,1)
+        for y in (-1,1):
+            line([xy(-2.5,y),xy(.5,y)],GRID,1)
+            label(33,74-42*y,str(y))
+        line([xy(0,-1.4),xy(0,1.4)],INK,1)
+        line([xy(-2.45,-1.45),xy(.45,1.45)],RUST,1.7)
+        line([xy(-2,-1),xy(0,1)],SEA,3.8)
+        line([xy(-2,0),xy(-2,-1)],GRID)
+        for x in (-2,-1,0):
+            dot(*xy(x,1+x),SEA,3.6)
+            label(322+110*x,88,str(x))
+        label(410,74,'z')
+        label(90,20,'|1 + z| ≤ 1',SEA)
+    elif module in ("Numerical4","Numerical10","Operations4"):
+        if module == "Numerical4":
+            rows=[['a','residual','inverse scale','error'],['1','1','1','1'],['1/10','1/10','10','1'],['1/100','1/100','100','1'],['ε/2','ε/2','2/ε','1']]
+        elif module == "Numerical10":
+            rows=[['step','p/q','p² − 3q²','position'],['0','1','−2','below'],['1','2','1','above'],['2','7/4','1','above'],['3','97/56','1','above'],['4','18817/10864','1','above']]
+        else:
+            rows=[['source','west','east','supply'],['north','4 at $2','0 at $5','4'],['south','1 at $4','5 at $3','6'],['demand','5','5','10']]
+        for j,row in enumerate(rows):
+            y=17+j*(119//(len(rows)-1))
+            for k,t in enumerate(row):
+                label(21+107*k,y,t,SEA if not j else RUST if k==3 else INK)
+            if j<len(rows)-1:
+                line([(16,y+6),(432,y+6)],GRID,.7)
+    elif module == "Numerical6":
+        for i,t in enumerate(['λ','1 − 2λ','λ']):
+            x=58+i*166
+            label(x-14,16,['left','centre','right'][i])
+            dot(x,31,SEA,5)
+            line([(x,37),(224+(i-1)*10,110)],SEA,1.8)
+            label([74,237,369][i],73,t,RUST)
+        dot(224,114,RUST,6)
+        label(184,138,'new centre',RUST)
+    elif module == "Numerical11":
+        from math import log10
+        vals=[.5]
+        for i in range(3):
+            vals.append(.75*vals[-1]**3)
+        for k in range(0,11,2):
+            col=RUST if k==8 else GRID
+            line([(65,16+11*k),(406,16+11*k)],col,1.1)
+            label(13,20+11*k,'1' if k==0 else f'10^(−{k})',INK)
+        pts=[(79+96*i,16-11*log10(y)) for i,y in enumerate(vals)]
+        line(pts,SEA,2)
+        for i,(x,y) in enumerate(pts):
+            dot(x,y,SEA,3.5)
+            label(x-4,143,str(i))
+        label(393,143,'step')
+    elif module == "Operations5":
+        for y,a,b,t in [(29,1,7,8),(110,3,2,5)]:
+            col=SEA if t==5 else RUST
+            line([(43,70),(171,y),(323,y)],col,2)
+            dot(171,y,col,4)
+            dot(323,y,col,4)
+            label(95,42 if y==29 else 109,str(a),col)
+            label(244,y-8,str(b),col)
+            label(349,y+4,f'total {t}',col)
+        dot(43,70,INK,4)
+        label(7,74,'start')
+    elif module == "Operations7":
+        line([(44,8),(44,119),(414,119)],INK,1)
+        line([(44,119),(184,24),(394,119),(44,119)],SEA,1.8,"#e3f2ee")
+        line([(184,24),(184,119)],RUST,1)
+        dot(184,24)
+        label(11,28,'12/5')
+        label(38,136,'0')
+        label(175,136,'2/5')
+        label(391,136,'1')
+        label(421,123,'p')
+        label(99,95,'6p',SEA)
+        label(230,95,'4(1 − p)',SEA)
+    elif module == "Operations8":
+        line([(55,11),(55,119),(408,119)],GRID)
+        line([(55,38),(403,38)],INK,1)
+        for y,t in [(11,'1'),(38,'3/4'),(119,'0')]:
+            label(20,y+4,t)
+        for init,c in [(0,SEA),(1,RUST)]:
+            pts=[(60+82*k,38-108*(init-.75)/5**k) for k in range(5)]
+            line(pts,c,1.6)
+            for x,y in pts:
+                dot(x,y,c,2.4)
+        for k in range(5):
+            label(57+82*k,137,str(k))
+        label(404,137,"step")
+    elif module == "Operations9":
+        def xy(t):
+            return 57+112*t,120-75*((t+1/t)/2-1)
+        line([(57,11),(57,120),(414,120)],GRID)
+        line([(57,101.25),(281,101.25)],RUST,1)
+        line([xy(i/100) for i in range(25,301)],SEA,2.1)
+        for t in [.5,1,2,3]:
+            dot(*xy(t))
+            label(52+112*t,137,'1/2' if t==.5 else str(t))
+        label(21,105,'1.25')
+        label(35,124,'1')
+        label(419,124,'t')
+        label(143,38,'relative variable cost',SEA)
+    elif module == "Operations10":
+        for k in range(8):
+            x=88+k*46
+            line([(x,16),(x,119)],GRID,.7)
+            label(x-3,135,str(k))
+        for i,(a,b,c) in enumerate([(0,0,3),(1,3,4),(5,5,7)]):
+            y=29+36*i
+            label(10,y+4,f'Job {i+1}')
+            line([(88+46*a,y),(88+46*b,y)],RUST,2)
+            line([(88+46*b,y),(88+46*c,y)],SEA,9)
+            dot(88+46*a,y,RUST,4)
+        label(156,55,'wait',RUST)
+        label(417,135,'time')
+    elif module == "Operations14":
+        a,b,c,d=(58,121),(366,121),(282,25),(58,89)
+        line([a,b,c,a],SEA,1.5,"#daf0ec")
+        line([a,c,d,a],RUST,1.5,"#f8e6d9")
+        for (x,y),s,dx,dy in [(a,"(0, 0)",-12,18),(b,"(11/2, 0)",-12,18),(c,"(4, 3)",-15,-9),(d,"(0, 1)",-41,-1)]:
+            dot(x,y)
+            label(x+dx,y+dy,s)
+        label(105,88,'4y ≥ 3x',RUST)
+        label(234,95,'4y ≤ 3x',SEA)
+    elif module == "ProbabilityPanel":
         label(18, 19, "Stage")
         label(379, 19, "Point")
         for i in range(7):
@@ -167,6 +340,26 @@ def drawing(module):
         label(32, 16, "Failure probability")
         label(231, 43, "Tail from trial 4", SEA)
         line([(148, 57), (148, 48), (399, 48), (399, 57)], SEA, 1)
+    elif module == "InferencePanel":
+        def roc(size, power):
+            return 50 + 240*size, 123 - 104*power
+        line([roc(0, 1.06), roc(0, 0), roc(1.05, 0)], INK, 1)
+        knots = [(0, 0), (.25, 9/16), (.75, 15/16), (1, 1)]
+        for a, b in knots[1:]:
+            line([roc(0, b), roc(a, b), roc(a, 0)], GRID, .9)
+            label(roc(a, 0)[0]-7, 139, { .25: "1/4", .75: "3/4", 1: "1" }[a])
+        line([roc(*k) for k in knots], SEA, 2.4)
+        for k in knots:
+            dot(*roc(*k), RUST, 3)
+        label(34, 138, "0")
+        label(9, 68, "9/16")
+        label(8, 30, "15/16")
+        label(32, 17, "1")
+        label(52, 11, "Power", SEA)
+        label(310, 127, "Size", SEA)
+        label(316, 29, "Reject in order")
+        for i, t in enumerate(["1.   Two defects", "2.   One defect", "3.   No defects"]):
+            label(316, 50+21*i, t, RUST)
     elif module == "Inference":
         line([(44, 8), (44, 126), (420, 126)], GRID)
         line([(54, 106.32), (399, 39.88)], SEA, 2.3)
@@ -258,7 +451,14 @@ def drawing(module):
 
 
 def svg(module):
-    _, title, desc = (EXTRA if module.endswith("Panel") else FIGURES)[module.removesuffix("Panel")]
+    import re
+    match = re.fullmatch(r"([A-Za-z]+)([0-9]+)",module)
+    if module.startswith("FourierCh"):
+        title, desc = PANELS[int(module[9:])]
+    elif match:
+        title, desc = PLATES[match[1],int(match[2])]
+    else:
+        _, title, desc = (EXTRA if module.endswith("Panel") else FIGURES)[module.removesuffix("Panel")]
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 146" role="img">',
            f'<title>{escape(title)}</title><desc>{escape(desc)}</desc>',
            '<rect width="450" height="146" fill="#ffffff"/>']

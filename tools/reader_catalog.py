@@ -179,9 +179,9 @@ _COVERS = {
     ),
     "SamplingTechniques": (
         "Sampling Techniques",
-        "Choosing a sample determines which observations carry the most weight. "
-        "Compare simple random, stratified and cluster designs, calculate the variance of "
-        "estimators and examine how nonresponse can distort an estimate.",
+        "Three farms, two visits and a question about uncertainty. Derive the finite population "
+        "correction, plan fieldwork and adjust for missing responses. The final chapter shows "
+        "how to estimate variance from one sample and when that is impossible.",
     ),
     "TopologySeminar": (
         "Topology Proof Seminar",

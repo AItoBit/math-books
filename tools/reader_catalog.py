@@ -60,8 +60,8 @@ _COVERS = {
     "Operators": (
         "Linear Operators",
         "A well-chosen basis can expose the underlying structure of a linear transformation. "
-        "This second linear algebra companion follows invariant subspaces, orthogonality "
-        "and generalized eigenvectors into trace, determinants and multilinear algebra.",
+        "Follow 72 lessons from coordinates to tensors. Try 153 problems, including nine "
+        "workshops, with individual hints, written solutions and all 369 Lean proofs.",
     ),
     "Physics": (
         "Physics",

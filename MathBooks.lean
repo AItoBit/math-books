@@ -42,7 +42,10 @@ Choose a title to open its Verso edition. The chapter links open the
 corresponding pages of each book. Hover over a live tactic for its proof state.
 
 Linear Algebra includes seven reading routes, 628 solved exercises and a
-[proof index](verification/LinearAlgebra/). The other Year 1 companions cover selected arguments. The Year 4 books include
+[proof index](verification/LinearAlgebra/). The second-semester
+[course on vector spaces and tensors](read/operators/) includes 72 lessons, nine
+workshops and a [proof index](verification/Operators/) for all 369 results.
+Other Year 1 companions cover selected arguments. The Year 4 books include
 the complete English arguments and Lean listings for every numbered result.
 Choose Study mode to open the exercises, hints, solutions and downloadable source.
 

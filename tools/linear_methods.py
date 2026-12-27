@@ -3,6 +3,7 @@ from math import cos, sin, pi, sqrt, hypot
 from figures import LIGHT, TEAL, INK, RUST
 
 CAP = {
+    93: "In ST − TS the diagonals cancel away from the top row and the last column. A dot marks a possible nonzero entry. Every column before the last is a multiple of the first coordinate vector.",
     15: "The xy and xz planes meet along the x-axis. Their sum has dimension 2 + 2 − 1 = 3.",
     18: "For a real m by n matrix of rank r, the two spaces on each side are orthogonal complements. A maps the row space bijectively onto the column space.",
     19: "Modulo the horizontal axis S, an entire horizontal line represents one point. Both marked vectors project to 2.",
@@ -257,6 +258,19 @@ def paint(plate, chapter):
         _notes(p, [("Energy contours", INK), ("x₀ = (0,0)", INK),
                    ("x₁ = (2/3, 2/3)", TEAL), ("x₂ = (1/2, 1)", RUST)],
                x=348, y=149)
+    elif chapter == 93:
+        for i in range(6):
+            for j in range(6):
+                xy = (54 + j*25, 167 - i*25)
+                if i == 0 or j == 5:
+                    p.dot(xy, TEAL if i == 0 else RUST, 4)
+                else:
+                    p.label((xy[0], xy[1]-4), "0", SLATE, 11)
+        for a,b in [(39, 30),(194, 203)]:
+            _path(p, [(a, 25), (b, 25), (b, 184), (a, 184)], INK, 1.5)
+        _notes(p, [("ST − TS", INK), ("Top row", TEAL),
+                   ("Last column below the top", RUST), ("Rank at most two", INK)],
+               x=337, y=150, spacing=28)
     elif chapter == 68:
         # r(c)=(1−c,1−2c), so r(3/5) is perpendicular to (1,2).
         o, a, b = (107, 81), (143, 63), (197, 171)

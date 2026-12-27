@@ -53,7 +53,7 @@ BOOKS = {
     "Manifolds": ("Manifolds.pdf", 24, 14),
     "AbstractAlgebra": ("AbstractAlgebra.pdf", 23, 18),
     "FiniteProbability": ("FiniteProbability.pdf", 22, 15),
-    "ComplexPlane": ("ComplexPlane.pdf", 23, 14),
+    "ComplexPlane": ("ComplexPlane.pdf", 38, 24),
     "NumericalLinearAlgebra": ("NumericalLinearAlgebra.pdf", 20, 15),
     "LinearOptimization": ("LinearOptimization.pdf", 19, 13),
     "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 222, 23),
@@ -201,6 +201,7 @@ if __name__ == "__main__":
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
     modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
+                     | set(year2.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)

@@ -1,29 +1,33 @@
 import Std
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.MeasureTheory.Integral.CircleAverage
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 set_option doc.verso.suggestions false
 
 namespace MathBooks.ComplexPlane
 
 /-!
-# Complex Analysis
+# The Complex Plane
 
 [Open book](books/ComplexPlane.pdf#page=1) · [Reading routes](books/ComplexPlane.pdf#page=2)
 
-What distinguishes complex multiplication from an arbitrary transformation of
-the plane? Follow that question from rotations and local slopes to the geometry
-of fractional linear maps. Along the way, closed paths and Laurent coefficients
-give two different tests for the existence of a primitive.
+Why can we integrate `2z` around any polygon and get zero on returning
+home, while `1/z` records a whole turn? We start with pairs of rational
+numbers and end with integrals on the full complex plane.
 
-Route. Lessons 1 to 5 develop the algebra and calculus. Lessons 6 to 8 explore
-integration, series and Fourier samples. For a geometric route, continue from
-lesson 2 to lessons 9 to 11 on fractional linear maps and periods. For a
-convergence proof, follow lessons 12 to 14 after learning the scalar multiplication
-notation in lesson 9.
+Reading routes. For geometry follow 1–3, 9–10, 15–16 and 19. For
+convergence read 1, 9 and 12–15 before 20. For integration follow
+1–7, 15–18 and 20–24. Lesson 8 connects rotations to Fourier analysis.
 
-We work in the Gaussian rationals, the complex numbers with rational real and
-imaginary parts. Write the pair `(x,y)` for `x + iy`, where `i² = −1`.
-The coordinates are accessed by `.1` and `.2`. Comparisons are made only
-between real coordinates or other rational quantities.
+Prerequisites. Bring algebra and induction. From lesson 15 we also use
+real limits, trigonometry, the real exponential and single-variable
+calculus. Read the English proof before opening its Lean counterpart.
 -/
 
 /-!
@@ -33,6 +37,13 @@ between real coordinates or other rational quantities.
 
 Scope. All identities hold for arbitrary Gaussian rational inputs. We
 compare squared lengths, which stay rational even when lengths do not.
+
+Start on a horizontal number line and add a perpendicular imaginary
+axis. The point `(x,y)` stands for `x + iy`, where `i² = −1`. In lessons
+1–14 the two coordinates are rational numbers. Such points are called
+Gaussian rationals. Lean calls a rational `Rat` and reads the coordinates
+of a pair `z` as `z.1` and `z.2`. Addition and subtraction act separately
+on each coordinate.
 
 The product follows by distributing two binomials and using `i² = −1`.
 Conjugation negates the imaginary coordinate. The squared length `N(z)`
@@ -97,7 +108,9 @@ theorem parallelogram (z w : C) :
 Scope. The multiplier can be zero in the scaling identities. In that case
 both transformed vectors are zero.
 
-A quarter turn `J` sends the positive horizontal unit to the positive
+How can one multiplication turn an entire drawing? If `z = (x,y)`,
+the counterclockwise quarter turn sends it to `(−y,x)`.
+In particular, a quarter turn `J` sends the positive horizontal unit to the positive
 vertical unit. The Euclidean dot product tests orthogonality. The signed
 area of an ordered pair measures orientation.
 -/
@@ -157,6 +170,11 @@ theorem scaleArea (a z w : C) :
 
 Scope. We classify linear maps on coordinate pairs. This is a test on
 the linear part of a candidate derivative at a single point.
+
+For a linear map the columns tell us where the horizontal and
+vertical units go. If the first becomes `(a,c)` under multiplication
+by a complex number, the second must become `(−c,a)`. A shear or
+a reflection can fail this test.
 
 Write a matrix by rows `(a,b)` and `(c,d)`. The Cauchy–Riemann equations
 are `a = d` and `b = −c`. To recognize a complex multiplier geometrically,
@@ -225,6 +243,10 @@ theorem noConjugateMultiplier : ¬∃ a : C, ∀ z, conj z = times a z := by
 Scope. Increments approach zero through arbitrary Gaussian rational
 directions. The definition uses a slope continuous at zero in the
 coordinate maximum norm.
+
+A derivative predicts the change in output from a small change
+in input. Complex multiplication makes a stronger prediction than a
+general matrix. One multiplier must account for every direction.
 
 Write `Small ε z` when both coordinates lie strictly between `−ε` and `ε`.
 A derivative `d` at `z` is obtained by factoring the increment as `h q(h)`
@@ -308,6 +330,11 @@ theorem translate (f : C → C) (z d b : C) (hf : Derivative f z d) :
 Scope. We now rule out a complex derivative of conjugation at every point.
 The argument uses actual increments of arbitrarily small positive size.
 
+For squaring, a single argument handled every approach to the point.
+To refute differentiability we only need two approaches whose predictions
+conflict. Conjugation is a particularly useful test because it preserves
+distances and reverses the vertical direction.
+
 If a slope function exists, its values must satisfy the increment
 factorization even before we examine the limit. Test the real coordinate
 of this equation in the horizontal direction and the imaginary coordinate
@@ -378,11 +405,16 @@ theorem conjugationNowhere (z d : C) : ¬Derivative conj z d := by
 /-!
 ## 6. A primitive on polygonal contours
 
-[Page 9](books/ComplexPlane.pdf#page=9)
+[Page 10](books/ComplexPlane.pdf#page=10)
 
 Scope. We use the midpoint formula for the linear integrand `2z` on
 each directed segment. The integral is defined by this exact finite rule.
 We prove path independence for that rule.
+
+A primitive assigns a value to each vertex so that the change along
+an edge equals the contribution of that edge. If such values exist,
+the intermediate vertices disappear in pairs. Try reading the proof
+below once with just two edges before following the list induction.
 
 On an edge from `z` to `w`, twice the midpoint is `z + w` and the
 displacement is `w − z`. Multiply them to obtain the edge contribution.
@@ -448,11 +480,15 @@ theorem closedIntegral (z : C) (ws : List C) (h : endpoint z ws = z) :
 /-!
 ## 7. A residue obstructs integration
 
-[Page 10](books/ComplexPlane.pdf#page=10)
+[Page 11](books/ComplexPlane.pdf#page=11)
 
 Scope. Laurent coefficients here are rational and indexed by all integers.
 The computations are formal and make no convergence assumption. The
 residue is the coefficient of exponent `−1`.
+
+A coefficient sequence assigns a number to each power. Negative exponents
+are allowed. We only shift indices and multiply coefficients, so even
+a sequence with infinitely many negative indices makes sense here.
 
 The derivative sends a monomial of exponent `n` to one of exponent
 `n − 1` multiplied by `n`. To find the output at index `k` we must
@@ -526,11 +562,17 @@ theorem simplePole :
 /-!
 ## 8. Four samples of a Fourier transform
 
-[Page 12](books/ComplexPlane.pdf#page=12)
+[Page 13](books/ComplexPlane.pdf#page=13)
 
 Scope. This is the unnormalized discrete Fourier transform of four real
 rational samples `a,b,c,d`. The output is complex. No limiting integral
 is involved.
+
+In this lesson a sample is one entry in an ordered list of four
+numbers. A frequency measures agreement with a repeating pattern of
+weights. In particular, adding all samples tests the constant pattern.
+A common convention divides the outputs by a normalization factor.
+Here we keep the sums themselves.
 
 At frequency `k` multiply successive samples by successive powers of
 `(−i)ᵏ` and add. At zero this gives the sum, at two the alternating sum.
@@ -589,14 +631,14 @@ theorem shiftFour (a b c d : Rat) :
 /-!
 ## 9. Fractional linear maps
 
-[Page 13](books/ComplexPlane.pdf#page=13)
+[Page 14](books/ComplexPlane.pdf#page=14)
 
 Scope. We work with real rational coefficients and homogeneous coordinates.
 A numerator and denominator are kept separate so that the pole can be
 identified explicitly.
 
 The expression `(az+b)/(cz+d)` has numerator `N(z)` and denominator `D(z)`.
-Two values agree by cross multiplication when `N(z)D(w) = N(w)D(z)`.
+When both denominators are nonzero, equality is equivalent to `N(z)D(w) = N(w)D(z)`.
 The determinant `ad − bc` controls whether this can happen for distinct
 inputs.
 -/
@@ -661,11 +703,16 @@ theorem realPole (c d : Rat) (hc : c ≠ 0) (z : C) (h : row c d z = (0,0)) :
 /-!
 ## 10. From the upper half-plane to the disc
 
-[Page 14](books/ComplexPlane.pdf#page=14)
+[Page 15](books/ComplexPlane.pdf#page=15)
 
 Scope. We describe the Cayley transform by the equation `(z+i)w = z−i`.
 The disc criterion below is for pairs satisfying this equation with a
 positive squared denominator.
+
+Lesson 9 used real coefficients. We now allow the imaginary unit
+in a numerator and denominator. Avoiding division still lets us ask
+where a point satisfying the equation must lie. Lesson 19 will solve
+the inverse problem over the full complex plane.
 
 The open unit disc consists of points with squared length below one.
 The upper half-plane consists of points with positive imaginary coordinate.
@@ -740,11 +787,15 @@ theorem cayleyCenter (z : C) : cayley z (0,0) ↔ z = (0,1) := by
 /-!
 ## 11. Periods and translations
 
-[Page 16](books/ComplexPlane.pdf#page=16)
+[Page 17](books/ComplexPlane.pdf#page=17)
 
 Scope. A period is a translation that fixes every value of a function on
 the Gaussian rational plane. The target type is arbitrary. No regularity
 of the function is needed.
+
+Where the earlier transformations changed a point by multiplication,
+we now move it by adding a fixed vector. A period need not be the
+shortest such displacement, and we allow zero.
 
 The simplest periodicity calculation asks which new translations can be
 assembled from two known periods. We start with the entire plane so each
@@ -806,11 +857,15 @@ theorem allPeriods {T : Type} (f : C → T) (h : ∀ p, Period f p) (z : C) :
 /-!
 ## 12. Dividing by a complex number
 
-[Page 17](books/ComplexPlane.pdf#page=17)
+[Page 18](books/ComplexPlane.pdf#page=18)
 
 Scope. We construct a reciprocal explicitly for every input of positive
 squared length. The estimates will apply on the smaller disc
 `2 N(z) ≤ 1`, where the geometric series has a uniform decay bound.
+
+We shall sum powers by multiplying a finite sum by `1−z`.
+Recovering the sum requires a way to undo multiplication. The positive
+length condition below is exactly what makes cancellation legal.
 
 For `w` of positive squared length, the product of `w` with its conjugate
 is `N(w)`. Divide both coordinates of the conjugate by this scalar to
@@ -886,11 +941,15 @@ theorem denominatorPositive (z : C) (h : 2 * normSq z ≤ 1) :
 /-!
 ## 13. Uniform decay of powers
 
-[Page 19](books/ComplexPlane.pdf#page=19)
+[Page 20](books/ComplexPlane.pdf#page=20)
 
 Scope. Convergence is measured by squared length. Uniform decay means
 that a single exponent threshold works for all points of the chosen
 disc. We derive a rational bound without using logarithms.
+
+The order of choices matters. First an accuracy is specified. We must
+then choose one threshold that works even if a different point in the
+disc is selected for each later exponent.
 
 Write `power z n` for the product of `n` copies of `z`, with the empty
 product equal to the horizontal unit. At each step the squared length
@@ -978,11 +1037,15 @@ theorem uniformDecay (ε : Rat) (he : 0 < ε) :
 /-!
 ## 14. Summing a complex geometric series
 
-[Page 21](books/ComplexPlane.pdf#page=21)
+[Page 22](books/ComplexPlane.pdf#page=22)
 
 Scope. We establish convergence to an explicit Gaussian rational value
 at each point of the disc `2 N(z) ≤ 1`. The convergence test uses every
 positive rational tolerance on the squared error.
+
+Our aim is to identify a limit without assuming that every Cauchy
+sequence of rational pairs has a rational limit. Guess the reciprocal
+using a finite identity and then estimate the error directly.
 
 The partial sum with `n` terms starts with exponent zero and stops just
 before exponent `n`. Its error is controlled by the first omitted power.
@@ -1034,7 +1097,7 @@ theorem geometricError (z : C) (hz : 2 * normSq z ≤ 1) (n : Nat) :
 
 /-!
 Exercise. Prove that the partial sums converge to the reciprocal of `1−z`
-on this disc.
+at each fixed point of this disc.
 
 Hint. Apply uniform decay with a tolerance scaled by the squared
 denominator.
@@ -1064,7 +1127,792 @@ theorem geometricLimit (z : C) (hz : 2 * normSq z ≤ 1) :
     grind
 
 /-!
-[Verification and proof index](books/ComplexPlane.pdf#page=23)
+## 15. From rational pairs to the complex plane
+
+[Page 24](books/ComplexPlane.pdf#page=24)
+
+Scope. From here on, `ℂ` denotes all pairs of real numbers. We prove that
+the old arithmetic agrees with the new one on rational inputs. Limits in
+the larger domain require separate proofs.
+
+A diagonal of a unit square has length `√2`. Our earlier squared length
+could record its square, yet a rational coordinate cannot describe the
+point at that distance on the positive real axis. We now allow real
+coordinates `x,y`, write `z = x + iy` and use the Euclidean norm
+`‖z‖ = √(x² + y²)`. The distance between two points is `‖z − w‖`.
+A disc of radius `r` about `c` consists of the points with `‖z − c‖ < r`.
+
+The map `embed` reads the same two rationals as real numbers. Angle
+brackets construct a complex number from its real and imaginary parts.
+
+-/
+
+noncomputable def embed (z : C) : ℂ := ⟨z.1, z.2⟩
+
+/-!
+Lemma. Embedding the sum of two rational pairs gives the sum of their
+images in the complex plane.
+
+Proof. The first coordinate on both sides is the real sum of the two
+first coordinates since the inclusion of rationals preserves addition.
+The same reasoning applies to the second coordinate. Equality of both
+coordinates is equality of the complex numbers.
+
+-/
+
+theorem embedAdd (z w : C) :
+    embed (plus z w) = embed z + embed w := by
+  ext <;> simp [embed, plus]
+
+/-!
+Theorem. Embedding also preserves multiplication.
+
+Proof. Write the pairs as `(a,b)` and `(c,d)`. Multiplying before
+embedding gives the coordinates `ac − bd` and `ad + bc`. Multiplying
+after embedding gives exactly these expressions in real arithmetic.
+Rational inclusion preserves each product, sum and difference.
+
+-/
+
+theorem embedMul (z w : C) :
+    embed (times z w) = embed z * embed w := by
+  ext <;> simp [embed, times]
+
+/-!
+Example. For every rational pair the square of the new norm equals its
+old squared length viewed as a real number.
+
+Proof. Write `z = (x,y)`. Squaring the nonnegative square root in the
+norm gives `x² + y²` because the radicand is nonnegative. Embedding
+the old sum of rational squares gives the same real number.
+
+-/
+
+theorem embedLength (z : C) :
+    ‖embed z‖ ^ 2 = (normSq z : ℝ) := by
+  rw [Complex.sq_norm, Complex.normSq_apply]
+  simp [embed, normSq]
+
+/-!
+Exercise. Can two distinct rational pairs become the same complex number?
+
+Hint. Apply the two coordinate projections to a proposed equality.
+
+Solution. The real parts give equality of the first coordinates as real
+numbers. Two rational numbers that agree as real numbers are equal in
+the rational field. Applying that argument to the imaginary parts gives
+equality of the second coordinates as well. The embedding is injective.
+
+-/
+
+theorem embedInjective : Function.Injective embed := by
+  intro z w h
+  have x := congrArg Complex.re h
+  have y := congrArg Complex.im h
+  apply Prod.ext
+  · simpa [embed] using x
+  · simpa [embed] using y
+
+/-!
+## 16. Polar form and roots of unity
+
+[Page 26](books/ComplexPlane.pdf#page=26)
+
+Scope. Angles are in radians. A nonzero point has a unique principal
+argument in `(−π, π]`. We set the argument of zero to zero by convention.
+
+A full turn has angle `2π`. For a real angle `t` the unit vector at that
+angle is `exp(it) = cos t + i sin t`. More generally
+`exp(x + iy) = exp(x)(cos y + i sin y)`. This description uses the real
+exponential and ordinary trigonometry. The sine and cosine addition
+formulas give the exponential product law by multiplying the two pairs.
+
+Theorem. Every complex number is its length times the unit vector at
+its principal argument.
+
+Proof. If the point is zero, the length factor is zero. Otherwise divide
+both coordinates by the length. Their squares now sum to one. By the
+definition of the argument, the normalized coordinates are its cosine and
+sine. Multiplying by the length recovers both original coordinates.
+
+-/
+
+theorem polarCoordinates (z : ℂ) :
+    (‖z‖ : ℂ) * Complex.exp (z.arg * Complex.I) = z :=
+  Complex.norm_mul_exp_arg_mul_I z
+
+/-!
+Lemma. Multiplying two unit vectors adds their angles.
+
+Proof. For angles `s,t` the real part of the product is
+`cos s cos t − sin s sin t`. Its imaginary part is
+`sin s cos t + cos s sin t`. The addition formulas give the coordinates
+at angle `s + t`, even when this sum lies outside the principal interval.
+
+-/
+
+theorem addAngles (s t : ℝ) :
+    Complex.exp (s * Complex.I) * Complex.exp (t * Complex.I) =
+      Complex.exp (((s + t : ℝ) : ℂ) * Complex.I) := by
+  rw [Complex.ofReal_add, add_mul, Complex.exp_add]
+
+/-!
+Example. For a positive integer `n` the unit vector at angle `2π/n`
+has nth power one.
+
+Proof. In the first power the angle is `2π/n`. Each multiplication
+adds another copy of that angle. After `n` factors the angle is `2π`
+because `n` is nonzero. Its cosine is one and its sine is zero.
+
+-/
+
+theorem nthTurn (n : ℕ) (hn : n ≠ 0) :
+    Complex.exp (2 * Real.pi * Complex.I / n) ^ n = 1 := by
+  rw [← Complex.exp_nat_mul, mul_div_cancel₀ _ (by exact_mod_cast hn)]
+  exact Complex.exp_two_pi_mul_I
+
+/-!
+Workshop. Find every fourth root of unity and prove the list is exhaustive.
+
+Hint. Factor a difference of squares twice, using `i² = −1`.
+
+Solution. Subtract one and write `z⁴ − 1 = (z² − 1)(z² + 1)`.
+The factors split into `(z − 1)(z + 1)` and `(z − i)(z + i)`.
+In a field a product is zero precisely when at least one factor is zero.
+Thus the roots are `1, −1, i, −i`. Each kills its own factor, which also
+checks the reverse implication. These are the four directions on the cover.
+
+-/
+
+theorem fourthRoots (z : ℂ) :
+    z ^ 4 = 1 ↔ z = 1 ∨ z = -1 ∨ z = Complex.I ∨ z = -Complex.I := by
+  have factor : z ^ 4 - 1 =
+      (z - 1) * (z + 1) * ((z - Complex.I) * (z + Complex.I)) := by
+    rw [mul_comm (z - 1) (z + 1), mul_comm (z - Complex.I) (z + Complex.I),
+      ← sq_sub_sq, ← sq_sub_sq, Complex.I_sq]
+    ring
+  rw [← sub_eq_zero, factor]
+  simp only [mul_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg, or_assoc]
+
+/-!
+## 17. Derivatives in every direction
+
+[Page 27](books/ComplexPlane.pdf#page=27)
+
+Scope. The increment now ranges over all nonzero complex numbers tending
+to zero. A function is holomorphic on an open set if it has a complex
+derivative at every point of that set. An entire function is holomorphic
+on the whole plane.
+
+Read `HasDerivAt f d z` as the following test. For each `ε > 0` there
+is a `δ > 0` such that `0 < ‖h‖ < δ` implies
+`‖(f(z+h) − f(z))/h − d‖ < ε`. One radius must work in every direction.
+Two disagreeing directions disprove a derivative. Agreement on just two
+directions leaves all other approaches to check.
+
+Example. Squaring has complex derivative `2z` at every point `z`.
+
+Proof. For `h ≠ 0` the numerator is `2zh + h²`. Dividing by `h`
+leaves `2z + h`, whose distance from `2z` is `‖h‖`. Set `δ = ε`.
+This proves the assertion even for increments whose direction varies
+as they shrink.
+
+-/
+
+theorem complexSquare (z : ℂ) :
+    HasDerivAt (fun w : ℂ => w ^ 2) (2 * z) z := by
+  simpa using (hasDerivAt_id' z).pow 2
+
+/-!
+Theorem. The complex exponential is its own derivative.
+
+Proof. Use the exponential series `exp h = Σ hⁿ/n!`. It converges
+absolutely since for fixed `h` the ratio of successive absolute terms
+is eventually below one half. For `0 < ‖h‖ ≤ 1` the tail after `1 + h`
+has norm at most `‖h‖²`, since `n! ≥ 2ⁿ⁻¹` for `n ≥ 2` and the
+corresponding reciprocal bounds sum to one. Thus `(exp h − 1)/h` tends
+to one. The addition law factors `exp z` out of the difference quotient
+at `z`, so its limit is `exp z`.
+
+-/
+
+theorem exponentialSlope (z : ℂ) :
+    HasDerivAt Complex.exp (Complex.exp z) z :=
+  Complex.hasDerivAt_exp z
+
+/-!
+Exercise. Differentiate `exp(z²)`. Keep track of which point is fed
+to the outer derivative.
+
+Hint. The inner increment is `k = 2zh + h²`. Factor the change in the
+outer function using a slope that is defined even for `k = 0`.
+
+Solution. Put `q(k) = (exp(z²+k) − exp(z²))/k` for nonzero `k`
+and `q(0) = exp(z²)`. The previous theorem makes this function continuous
+at zero. For `h ≠ 0` the composite quotient equals `q(k)(2z+h)`,
+also when `k = 0`. Its limit is `exp(z²)·2z`. This is the chain rule
+in a case where blindly cancelling the inner increment could lose points.
+
+-/
+
+theorem squareExponential (z : ℂ) :
+    HasDerivAt (fun w : ℂ => Complex.exp (w ^ 2))
+      (Complex.exp (z ^ 2) * (2 * z)) z :=
+  (exponentialSlope (z ^ 2)).comp z (complexSquare z)
+
+/-!
+Example. The derivative of `exp(z²)` at zero vanishes.
+
+Proof. In the preceding formula the exponential factor is one at zero
+and the inner derivative is zero. Their product is zero.
+
+-/
+
+theorem originFlat :
+    HasDerivAt (fun w : ℂ => Complex.exp (w ^ 2)) 0 0 := by
+  simpa using squareExponential 0
+
+/-!
+## 18. Choosing a logarithm
+
+[Page 28](books/ComplexPlane.pdf#page=28)
+
+Scope. The principal logarithm uses arguments in `(−π, π]`. We differentiate
+only on the slit plane, obtained by removing zero and the negative real ray.
+
+A positive radius determines the real part of its logarithm. The angle
+determines the imaginary part only up to whole turns. We choose
+`Log z = ln ‖z‖ + i arg z` for `z ≠ 0`. The convention for a function
+value at zero in Lean carries no inverse law there.
+
+Lemma. Exponentiating the principal logarithm recovers every nonzero point.
+
+Proof. The norm is strictly positive, so applying the real exponential to
+its real logarithm recovers the norm. Multiplication by the unit vector
+at the original argument then recovers the point by polar form.
+
+-/
+
+theorem recoverLog (z : ℂ) (hz : z ≠ 0) :
+    Complex.exp (Complex.log z) = z :=
+  Complex.exp_log hz
+
+/-!
+Theorem. If `−π < Im z ≤ π`, then `Log(exp z) = z`.
+
+Proof. For `z = x + iy` the exponential has positive length `exp x`,
+whose real logarithm is `x`. The given bounds make `y` the unique angle
+selected in the principal interval. We recover both coordinates. The
+open lower endpoint prevents assigning both angles `−π` and `π` to the
+same direction.
+
+-/
+
+theorem principalStrip (z : ℂ) (hl : -Real.pi < z.im) (hr : z.im ≤ Real.pi) :
+    Complex.log (Complex.exp z) = z :=
+  Complex.log_exp hl hr
+
+/-!
+Proposition. On the slit plane the derivative of `Log` at `z` is `1/z`.
+
+Proof. Away from the cut one may vary the angle continuously in a small
+disc. Indeed, relative to the central direction the nearby rotated points
+have positive real part, so their small angular change is given by the
+continuous arctangent of imaginary part divided by real part. Shrink the
+disc to avoid a whole turn adjustment. Then `k = Log(z+h) − Log z` tends
+to zero. For nonzero small `h`, exponentiation gives `h = z(exp k − 1)`
+and forces `k ≠ 0`. Since `(exp k − 1)/k` tends to one, `k/h` tends
+to `1/z`.
+
+-/
+
+theorem logSlope (z : ℂ) (hz : z ∈ Complex.slitPlane) :
+    HasDerivAt Complex.log z⁻¹ z :=
+  Complex.hasDerivAt_log hz
+
+/-!
+Workshop. Test the rule `Log(uv) = Log u + Log v` at `u = v = −1`.
+
+Hint. Determine the principal argument before adding the two angles.
+
+Solution. The product is one, with logarithm zero. Each factor has
+logarithm `πi`. Their sum is `2πi`, which is nonzero. The missing whole
+turn explains why local differentiation cannot justify this global rule.
+
+-/
+
+theorem logProductFailure :
+    Complex.log ((-1 : ℂ) * -1) ≠ Complex.log (-1) + Complex.log (-1) := by
+  rw [neg_mul_neg, one_mul, Complex.log_one, Complex.log_neg_one, ← two_mul,
+    ← mul_assoc]
+  exact Complex.two_pi_I_ne_zero.symm
+
+/-!
+## 19. The Cayley map in both directions
+
+[Page 29](books/ComplexPlane.pdf#page=29)
+
+Scope. We now use division in the full complex field. The forward
+formula excludes `−i` and the inverse formula excludes `1`.
+
+For `T(z) = (z − i)/(z + i)` the condition `‖T(z)‖ < 1` compares two
+distances. The input should be closer to `i` than to `−i`. The real axis
+is their perpendicular bisector. We also want to know whether any part
+of the open disc is missed.
+
+Lemma. For every complex `z` the squared distance to `−i` exceeds the
+squared distance to `i` by the signed quantity `4 Im z`.
+
+Proof. Write `z = x + iy`. Subtract `x² + (y − 1)²` from
+`x² + (y + 1)²`. The copies of `x²` cancel and the difference of the
+remaining squares factors as `2·2y`.
+
+-/
+
+theorem complexGap (z : ℂ) :
+    ‖z + Complex.I‖ ^ 2 - ‖z - Complex.I‖ ^ 2 = 4 * z.im := by
+  simp only [Complex.sq_norm, Complex.normSq_apply, Complex.add_re,
+    Complex.sub_re, Complex.add_im, Complex.sub_im, Complex.I_re, Complex.I_im]
+  ring
+
+/-!
+Theorem. For `z ≠ −i` the point `T(z)` lies in the open unit disc
+exactly when `Im z > 0`.
+
+Proof. The denominator has positive norm. The norm of the quotient
+is below one exactly when `‖z − i‖ < ‖z + i‖`. Both lengths are
+nonnegative, so we can compare their squares instead. The lemma gives
+the equivalent strict inequality `4 Im z > 0`.
+
+-/
+
+theorem cayleyDisc (z : ℂ) (hz : z + Complex.I ≠ 0) :
+    ‖(z - Complex.I) / (z + Complex.I)‖ < 1 ↔ 0 < z.im := by
+  rw [norm_div, div_lt_one (norm_pos_iff.mpr hz)]
+  rw [← sq_lt_sq₀ (norm_nonneg _) (norm_nonneg _)]
+  constructor <;> intro h <;> linarith [complexGap z]
+
+/-!
+Exercise. Given `‖w‖ < 1`, construct a point in the upper half-plane
+that maps to `w`.
+
+Hint. Group the terms containing `z` in `w(z+i) = z−i`. Check the two
+denominators separately.
+
+Solution. Since `w ≠ 1` we may set `z = i(1+w)/(1−w)`.
+Now `(z+i)(1−w) = 2i`, so `z+i` cannot be zero. Subtracting instead
+gives `(z−i)(1−w) = 2iw`. Dividing these identities yields `T(z) = w`.
+The preceding theorem places this point strictly above the real axis.
+
+-/
+
+theorem cayleyOnto (w : ℂ) (hw : ‖w‖ < 1) :
+    ∃ z : ℂ, 0 < z.im ∧ (z - Complex.I) / (z + Complex.I) = w := by
+  have h : 1 - w ≠ 0 := sub_ne_zero.mpr (by
+    intro e
+    rw [← e, norm_one] at hw
+    exact (lt_irrefl _) hw)
+  let z := Complex.I * (1 + w) / (1 - w)
+  have aux : (z + Complex.I) * (1 - w) = 2 * Complex.I := by
+    unfold z
+    rw [add_mul, div_mul_cancel₀ _ h]
+    ring
+  have hz : z + Complex.I ≠ 0 := by
+    intro e
+    rw [e, zero_mul] at aux
+    exact (mul_ne_zero two_ne_zero Complex.I_ne_zero) aux.symm
+  have e : (z - Complex.I) / (z + Complex.I) = w := by
+    apply (div_eq_iff hz).mpr
+    unfold z
+    field_simp
+    ring
+  exact ⟨z, (cayleyDisc z hz).mp (e.symm ▸ hw), e⟩
+
+/-!
+## 20. The exact disc of convergence
+
+[Page 31](books/ComplexPlane.pdf#page=31)
+
+Scope. The ratio is an arbitrary complex number. We decide convergence
+at each point, including every point of the boundary. The result asserts
+no common rate of convergence on the entire open disc.
+
+For a complex sequence of terms `aₙ`, `HasSum a S` says that sums over
+finite sets eventually stay as close to `S` as desired once they contain
+a sufficiently large fixed finite set. The word `Summable` asserts that
+such an `S` exists. Absolute convergence ensures this form of summation,
+because the norms of all omitted terms bound every possible tail.
+
+Theorem. For `‖z‖ < 1` the geometric series starting at exponent zero
+sums to `1/(1−z)`.
+
+Proof. Put `r = ‖z‖`. The case `r = 0` leaves only the first term.
+For `0 < r < 1` write `1/r = 1 + u` with `u > 0`. The binomial expansion
+gives `rⁿ ≤ 1/(1+nu)`, which tends to zero. A finite tail beginning
+at or beyond `n` has norm at most `rⁿ/(1−r)` by comparison with the
+real geometric sum. For the first `n` terms multiplication by `1−z`
+telescopes to `1−zⁿ`. Their limit is the stated reciprocal. The tail
+bound gives the same limit for all finite supersets of this initial segment.
+
+-/
+
+theorem wholeDiscSeries (z : ℂ) (hz : ‖z‖ < 1) :
+    HasSum (fun n : ℕ => z ^ n) (1 - z)⁻¹ :=
+  hasSum_geometric_of_norm_lt_one hz
+
+/-!
+Corollary. The series of powers is summable exactly when `‖z‖ < 1`.
+
+Proof. The theorem supplies sufficiency. If the sums converge, consecutive
+initial sums approach the same limit, so their difference `zⁿ` must
+approach zero. For `‖z‖ ≥ 1` its norm is `‖z‖ⁿ ≥ 1` for every exponent.
+This contradicts convergence to zero.
+
+-/
+
+theorem seriesCriterion (z : ℂ) :
+    Summable (fun n : ℕ => z ^ n) ↔ ‖z‖ < 1 :=
+  summable_geometric_iff_norm_lt_one
+
+/-!
+Exercise. Decide whether a point on the unit circle can yield a convergent
+geometric series.
+
+Hint. Apply the strict inequality in the criterion, even for a rotating ratio.
+
+Solution. On the boundary the criterion would require `1 < 1`. Rotation
+can cancel some blocks of terms, yet every individual term still has norm one.
+
+-/
+
+theorem boundarySeries (z : ℂ) (hz : ‖z‖ = 1) :
+    ¬Summable (fun n : ℕ => z ^ n) := by
+  rw [seriesCriterion, hz]
+  exact lt_irrefl _
+
+/-!
+Workshop. Sum the powers of `i/2`, starting with the constant term.
+
+Hint. Multiply numerator and denominator of the reciprocal by `1 + i/2`.
+
+Solution. The norm of the ratio is one half. The theorem applies, giving
+`1/(1−i/2)`. The conjugate product in the denominator is `1 + 1/4 = 5/4`.
+After multiplying both numerator and denominator by four, the answer
+is `(4 + 2i)/5`.
+
+-/
+
+theorem imaginaryRatio :
+    HasSum (fun n : ℕ => (Complex.I / 2) ^ n) ((4 + 2 * Complex.I) / 5) := by
+  have upper : ‖Complex.I / 2‖ < 1 := by
+    rw [norm_div, Complex.norm_I, norm_ofNat]
+    norm_num
+  have value : (1 - Complex.I / 2)⁻¹ = (4 + 2 * Complex.I) / 5 := by
+    apply inv_eq_of_mul_eq_one_right
+    calc
+      _ = (4 - Complex.I ^ 2) / 5 := by ring
+      _ = 1 := by rw [Complex.I_sq]; norm_num
+  rw [← value]
+  exact wholeDiscSeries _ upper
+
+/-!
+## 21. Integrating Laurent monomials
+
+[Page 33](books/ComplexPlane.pdf#page=33)
+
+Scope. All circles have positive radius and are traversed once anticlockwise.
+We integrate individual integer powers with complex coefficients. Passing
+to an infinite Laurent series would require a convergence argument.
+
+Which term from lesson 7 survives a trip around a circle? Parametrize the
+circle by `γ(t) = c + R exp(it)` for `0 ≤ t ≤ 2π`. In Lean, `Metric.sphere c R`
+is the set of points at distance `R` from `c`. The notation `∮ z in C(c, R), g z`
+means the integral of `g(γ(t)) γ′(t)` over this interval. Integrate the real
+and imaginary parts separately. A bound `B` on the modulus of the integrand
+along a path of length `L` gives an integral of modulus at most `BL`, by the
+triangle inequality applied to the integral with respect to the path parameter.
+
+Lemma. The integral of `1/(z−c)` around the circle is `2πi`, whatever its radius.
+
+Proof. The velocity is `γ′(t) = i(γ(t)−c)`. Since `γ(t)−c` has modulus `R > 0`,
+the product in the parameter integral reduces to `i`. Its integral over
+an interval of length `2π` is `2πi`. The factor of `R` in the speed has
+cancelled the reciprocal factor in the integrand.
+-/
+
+theorem simplePoleIntegral (c : ℂ) {R : ℝ} (hR : 0 < R) :
+    (∮ z in C(c, R), (z - c)⁻¹) = 2 * Real.pi * Complex.I :=
+  circleIntegral.integral_sub_center_inv c hR.ne'
+
+/-!
+Theorem. For any integer `n`, the integral of `a(z−c)ⁿ` is `2πia` when
+`n = −1` and zero otherwise.
+
+Proof. Pull out the constant `a`. The lemma handles exponent `−1`.
+For every other integer the function `(z−c)^(n+1)/(n+1)` is a primitive
+away from the centre. Its derivative along the path is the required
+parameter integrand by the chain rule. The fundamental theorem of calculus
+subtracts the two endpoint values, which coincide because the path closes.
+-/
+
+theorem laurentMoment (a c : ℂ) {R : ℝ} (hR : 0 < R) (n : ℤ) :
+    (∮ z in C(c, R), a * (z - c) ^ n) =
+      if n = -1 then a * (2 * Real.pi * Complex.I) else 0 := by
+  rw [circleIntegral.integral_const_mul]
+  split
+  · subst n
+    simp only [zpow_neg_one, simplePoleIntegral c hR]
+  · rename_i hn
+    rw [circleIntegral.integral_sub_zpow_of_ne hn, mul_zero]
+
+/-!
+Exercise. Can a single function `F` have derivative `1/(z−c)` at every
+point of the circle, even if we impose no condition inside it?
+
+Hint. Apply the chain rule to `F(γ(t))`.
+
+Solution. Such a function would give a continuously differentiable
+composition with derivative `γ′(t)/(γ(t)−c)`. The integral of this
+derivative would vanish because the endpoint values agree. The lemma
+gives `2πi ≠ 0` for exactly that integral, a contradiction.
+-/
+
+theorem noPolePrimitive (c : ℂ) {R : ℝ} (hR : 0 < R) :
+    ¬ ∃ F : ℂ → ℂ, ∀ z ∈ Metric.sphere c R,
+      HasDerivAt F (z - c)⁻¹ z := by
+  rintro ⟨F, hF⟩
+  have hz : (∮ z in C(c, R), (z - c)⁻¹) = 0 :=
+    circleIntegral.integral_eq_zero_of_hasDerivWithinAt hR.le
+      (fun z hz => (hF z hz).hasDerivWithinAt)
+  rw [simplePoleIntegral c hR] at hz
+  simp at hz
+
+/-!
+## 22. Cauchy’s integral formula
+
+[Page 34](books/ComplexPlane.pdf#page=34)
+
+Scope. The open disc `Metric.ball c R` consists of points with `|z−c| < R`.
+The hypothesis `DiffContOnCl` means complex differentiability on this disc
+and continuity on its closure. Evaluation points must lie strictly inside.
+
+A function complex differentiable throughout an open set is called
+holomorphic there. We first need to know why its integral around a disc
+vanishes even when no primitive has been given.
+
+Theorem. If `R > 0` and `f` is holomorphic on the disc and continuous on
+the closed disc, its boundary integral is zero.
+
+Proof. First take a triangle wholly inside. Join the side midpoints.
+The four oriented boundary integrals sum to the original integral `J`
+because shared edges cancel. Keep a triangle whose integral has modulus
+at least `|J|/4`, and repeat. The nested closed triangles shrink to a
+point `p`. At step `k` their diameter and perimeter are `D/2ᵏ` and `L/2ᵏ`,
+where `D,L` are the original values.
+
+Subtract `f(p) + f′(p)(z−p)`, whose integral vanishes by a polynomial
+primitive. Given any `ε > 0`, differentiability bounds the remainder by
+`ε|z−p|` near `p`. For large `k` we obtain `|J|/4ᵏ ≤ εDL/4ᵏ`. Thus `J = 0`.
+
+Now integrate along the segment from `c` to `z` to define `F(z)`.
+The triangle identity makes `F(z+h)−F(z)` the short segment integral
+from `z` to `z+h`. After division by `h`, its difference from `f(z)` is at
+most the maximum of `|f(u)−f(z)|` on that segment. This tends to zero.
+Hence `F′ = f` and every smaller concentric circle has zero integral.
+Let its radius increase to `R`. Uniform continuity on the compact closed
+disc and uniform convergence of the velocities give the boundary result.
+-/
+
+theorem discIntegralZero {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
+    (hf : DiffContOnCl ℂ f (Metric.ball c R)) :
+    (∮ z in C(c, R), f z) = 0 :=
+  hf.circleIntegral_eq_zero hR.le
+
+/-!
+Theorem. For such a function and an interior point `w`, integrating
+`f(z)/(z−w)` around the boundary gives `2πi f(w)`.
+
+Proof. Split the quotient into `f(w)/(z−w)` and `g(z) = (f(z)−f(w))/(z−w)`.
+Define `g(w) = f′(w)` to make `g` continuous. Its boundary integral vanishes
+by the preceding triangle argument with one exceptional point. Indeed,
+split any triangle containing `w` into triangles with that vertex. Cut off
+each affected corner by a segment parallel to the opposite side. The
+remaining quadrilateral splits into ordinary triangles. The small corner
+integral tends to zero because `g` is bounded and its perimeter tends to zero.
+
+For the first term expand `1/(z−w)` as the sum of `(w−c)ⁿ/(z−c)^(n+1)`
+over `n ≥ 0`. After `N` terms the remainder has modulus at most
+`qᴺ/(R(1−q))` where `q = |w−c|/R < 1`. Its integral therefore tends to zero.
+Only the term `n = 0` contributes by lesson 21. Multiplying by `f(w)`
+gives the claimed value.
+-/
+
+theorem cauchyFormula {f : ℂ → ℂ} {c w : ℂ} {R : ℝ}
+    (hf : DiffContOnCl ℂ f (Metric.ball c R)) (hw : w ∈ Metric.ball c R) :
+    (∮ z in C(c, R), f z / (z - w)) = 2 * Real.pi * Complex.I * f w := by
+  simpa only [smul_eq_mul, div_eq_inv_mul] using hf.circleIntegral_sub_inv_smul hw
+
+/-!
+Workshop. Integrate `(z²+1)/(z−1)` around the circle of radius two centred
+at zero.
+
+Hint. Identify the point where the denominator vanishes. Check its
+distance from the centre before evaluating the numerator.
+
+Solution. The pole lies at distance one, strictly inside. The polynomial
+`f(z) = z²+1` is holomorphic everywhere and `f(1) = 2`. Cauchy’s formula
+gives `2πi · 2 = 4πi`. Evaluating at the centre instead would miss a factor
+of two.
+-/
+
+theorem shiftedExample :
+    (∮ z in C(0, 2), (z ^ 2 + 1) / (z - 1)) = 4 * Real.pi * Complex.I := by
+  have h : Differentiable ℂ (fun z : ℂ => z ^ 2 + 1) :=
+    (differentiable_id.pow 2).add_const 1
+  have hw : (1 : ℂ) ∈ Metric.ball (0 : ℂ) 2 := by
+    rw [Metric.mem_ball, dist_zero_right, norm_one]
+    norm_num
+  rw [cauchyFormula h.diffContOnCl hw]
+  ring
+
+/-!
+## 23. Circle averages and derivative bounds
+
+[Page 36](books/ComplexPlane.pdf#page=36)
+
+Scope. The hypotheses on the disc are those of lesson 22. The average
+uses uniform angle. The derivative estimate uses only a boundary bound.
+
+Theorem. The angular average of `f` on a circle of positive radius is
+its value at the centre.
+
+Proof. The average is the integral of `f(c + R exp(it))` from zero to
+`2π`, divided by `2π`. In Cauchy’s formula set `w = c` and use the velocity
+`i(z−c)` from lesson 21. Cancelling the denominator leaves `i` times the
+angular integral. Divide by `2πi` to recover the average.
+-/
+
+theorem boundaryMean {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
+    (hf : DiffContOnCl ℂ f (Metric.ball c R)) :
+    Real.circleAverage f c R = f c := by
+  rw [Real.circleAverage_eq_circleIntegral hR.ne']
+  exact hf.two_pi_i_inv_smul_circleIntegral_sub_inv_smul (Metric.mem_ball_self hR)
+
+/-!
+Theorem. Integrating `f(z)/(z−c)²` around the boundary gives `2πi f′(c)`.
+
+Proof. Write Cauchy’s formula at `c+h` and at `c`. Subtract and divide
+by a nonzero `h` of modulus less than `R/2`. The factor multiplying
+`f(z)` in the integral is now `1/((z−c−h)(z−c))`. It differs from
+`1/(z−c)²` by `h/((z−c−h)(z−c)²)`, of modulus at most `2|h|/R³`.
+Continuity bounds `|f|` on the circle. The error in the integral tends
+to zero by the length bound. The other side tends to `2πi f′(c)`.
+-/
+
+theorem cauchyDerivative {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
+    (hf : DiffContOnCl ℂ f (Metric.ball c R)) :
+    (∮ z in C(c, R), f z / (z - c) ^ 2) =
+      2 * Real.pi * Complex.I * deriv f c := by
+  simpa only [smul_eq_mul, div_eq_inv_mul, mul_one] using
+    hf.deriv_eq_smul_circleIntegral hR
+
+/-!
+Exercise. Assume `|f(z)| ≤ M` on the boundary. Prove `|f′(c)| ≤ M/R`.
+
+Hint. Keep separate the two powers of the radius in the denominator
+and the single power in the circumference.
+
+Solution. The last integrand has modulus at most `M/R²` at each
+boundary point. Its integral thus has modulus at most `2πR · M/R²`.
+The derivative formula identifies the same modulus with `2π|f′(c)|`.
+Cancel `2π` and simplify.
+-/
+
+theorem derivativeBound {f : ℂ → ℂ} {c : ℂ} {R M : ℝ} (hR : 0 < R)
+    (hf : DiffContOnCl ℂ f (Metric.ball c R))
+    (hM : ∀ z ∈ Metric.sphere c R, ‖f z‖ ≤ M) :
+    ‖deriv f c‖ ≤ M / R := by
+  have hb (z) (hz : z ∈ Metric.sphere c R) :
+      ‖f z / (z - c) ^ 2‖ ≤ M / R ^ 2 := by
+    rw [norm_div, norm_pow, mem_sphere_iff_norm.mp hz]
+    exact div_le_div_of_nonneg_right (hM z hz) (sq_nonneg _)
+  have he := circleIntegral.norm_two_pi_i_inv_smul_integral_le_of_norm_le_const
+    hR.le hb
+  have hn : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp
+  rw [cauchyDerivative hR hf, smul_eq_mul, inv_mul_cancel_left₀ hn] at he
+  refine he.trans_eq ?_
+  field_simp
+
+/-!
+## 24. Liouville’s theorem and dense images
+
+[Page 37](books/ComplexPlane.pdf#page=37)
+
+Scope. An entire function is holomorphic on all of `ℂ`. A global bound
+uses one constant everywhere. A separate bound for each disc would not
+give the same conclusion.
+
+Lemma. Every bounded entire function has derivative zero at every point.
+
+Proof. Suppose `|f| ≤ M`. Fix a point `c` and suppose `d = |f′(c)| > 0`.
+Use the freedom to draw a circle of radius `R = (M+1)/d`. This is positive
+because `M ≥ |f(c)| ≥ 0`. Lesson 23 gives `dR ≤ M`, yet `dR = M+1`.
+This contradiction forces `d = 0`.
+-/
+
+theorem boundedSlopeZero {f : ℂ → ℂ} (hf : Differentiable ℂ f)
+    {M : ℝ} (hM : ∀ z, ‖f z‖ ≤ M) (c : ℂ) : deriv f c = 0 := by
+  by_contra h
+  have hd := norm_pos_iff.mpr h
+  have hm := (norm_nonneg _).trans (hM c)
+  have hR : 0 < (M + 1) / ‖deriv f c‖ := div_pos (by linarith) hd
+  have e := derivativeBound (c := c) hR hf.diffContOnCl (fun z _ => hM z)
+  have hbad := (le_div_iff₀ hR).mp e
+  rw [mul_div_cancel₀ _ hd.ne'] at hbad
+  linarith
+
+/-!
+Theorem. A bounded entire function is constant.
+
+Proof. Join any two points `x,y` by the segment `x+t(y−x)` with
+`0 ≤ t ≤ 1`. By the chain rule and the lemma the derivative along the
+segment is zero. Apply the real mean value theorem separately to the
+real and imaginary parts. Both have equal endpoint values, so `f(x) = f(y)`.
+-/
+
+theorem liouville {f : ℂ → ℂ} (hf : Differentiable ℂ f)
+    {M : ℝ} (hM : ∀ z, ‖f z‖ ≤ M) (x y : ℂ) : f x = f y :=
+  is_const_of_deriv_eq_zero hf (boundedSlopeZero hf hM) x y
+
+/-!
+Workshop. Suppose an entire function takes two distinct values. Show
+that its image is dense in the plane. Given any target `a` and any
+`r > 0`, find a reason some value lies within distance `r` of `a`.
+
+Hint. If a whole open disc were missed, which reciprocal would be
+bounded everywhere?
+
+Solution. If every value were at least `r` from `a`, the function
+`g(z) = 1/(f(z)−a)` would be entire since its denominator never vanishes.
+It would satisfy `|g(z)| ≤ 1/r`. Liouville’s theorem would make `g`
+constant. Taking reciprocals and adding `a` would then make `f` constant,
+contrary to the two distinct values. The conclusion guarantees arbitrary
+closeness to each target. It does not assert equality with the target.
+-/
+
+theorem denseEntireImage {f : ℂ → ℂ} (hf : Differentiable ℂ f)
+    {x y : ℂ} (hne : f x ≠ f y) (a : ℂ) {r : ℝ} (hr : 0 < r) :
+    ∃ z, ‖f z - a‖ < r := by
+  by_contra! h
+  have hg : Differentiable ℂ (fun z => (f z - a)⁻¹) :=
+    (hf.sub_const a).inv (fun z => norm_pos_iff.mp (hr.trans_le (h z)))
+  have hb (z) : ‖(f z - a)⁻¹‖ ≤ r⁻¹ := by
+    rw [norm_inv]
+    exact inv_anti₀ hr (h z)
+  exact hne (sub_left_inj.mp (inv_injective (liouville hg hb x y)))
+
+/-!
+[Verification and proof index](books/ComplexPlane.pdf#page=38)
 -/
 
 end MathBooks.ComplexPlane

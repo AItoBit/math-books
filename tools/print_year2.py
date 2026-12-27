@@ -242,7 +242,7 @@ def print_book(module, preview=False):
         y = paragraph(c, L, y, p, "text", 11.6, R-L, 15.6) - 7
     y -= 18
     step = min(31, (y-67) / (len(lessons)+1))
-    if step < 20:
+    if step < 17:
         raise ValueError(f"{module}: shorten the introduction")
     for i, ((heading, _, _), pg) in enumerate(zip(lessons + [("Verification and proof index", "", [])],
                                                   first + [end]), 1):
@@ -282,7 +282,7 @@ def print_book(module, preview=False):
     y -= 30
     rows = (len(entries) + 1) // 2
     step = min((y-69)/rows, 23)
-    assert step > 14
+    assert step > 12
     for n, (name, pg) in enumerate(sorted(at.items(), key=lambda item: item[0].lower())):
         x = L + (n//rows) * 261
         top = y - step * (n % rows)

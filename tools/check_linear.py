@@ -45,7 +45,9 @@ def check(update=False):
         raise ValueError("The PDF proof index and Lean source disagree")
     by_name = {}
     counts = dict.fromkeys(["Theorem", "Lemma", "Example", "Exercise"], 0)
-    item = re.compile(r"^(Theorem|Lemma|Example|Exercise) (\d+)\.(\d+)\. ", re.M)
+    # A line break can put an ordinary cross-reference at column zero.
+    # Only the start of a documentation paragraph introduces a new item.
+    item = re.compile(r"(?:(?<=/-!\n)|(?<=\n\n))(Theorem|Lemma|Example|Exercise) (\d+)\.(\d+)\. ")
     for n, title, section in chapters(MODULE, COUNT):
         if not all(label in section for label in ["Prerequisites.", f"Example {n}.", f"Theorem {n}."]) or section.count("Scope. ") != 1:
             raise ValueError(f"Incomplete chapter {n}")
@@ -106,7 +108,10 @@ def check_downloads(out):
     # own namespace and sections, without importing MathBooks.LinearAlgebra.
     target = ROOT / ".lake/build/LinearAlgebraChapters.lean"
     target.write_text(header + "\n".join(f[len(header):] for f in files), encoding="utf-8")
-    subprocess.run(["lake", "env", "lean", str(target)], cwd=ROOT, check=True)
+    for n, file in enumerate(files, 1):
+        if not file[len(header):].split("/-!", 1)[-1].startswith(f"\n# Linear Algebra · Chapter {n}\n"):
+            raise ValueError(f"Missing root heading in Linear Algebra chapter {n}")
+    subprocess.run(["lake", "env", "lean", "-Ddoc.verso=true", str(target)], cwd=ROOT, check=True)
     print(f"Checked {COUNT} downloadable Linear Algebra chapters.")
 
 

@@ -65,9 +65,9 @@ _COVERS = {
     ),
     "Physics": (
         "Physics",
-        "Follow a moving body, balance the forces and account for the work done along "
-        "its path. This companion examines selected mathematical steps in models of motion, "
-        "waves, electrical circuits, optics and relativity.",
+        "Can two light gates replace a broken clock? Explore what a measurement can establish "
+        "in 48 chapters on motion, heat, fields, light and matter. Try 96 exercises and eight "
+        "workshops with hints, worked solutions and executable Lean proofs.",
     ),
     "Manifolds": (
         "Analysis on Manifolds",

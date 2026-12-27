@@ -16,4 +16,4 @@
 - **Calculus II practice booklet** ([Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/)) ([PDF](Semester%202/Calculus_II_Practice.pdf)) ([Lean source](../MathBooks/CalculusPractice.lean))
 - **Geometry in Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Geometry/)) ([PDF](Semester%202/Geometry_in_Lean_4.pdf)) ([Lean source](../MathBooks/Geometry.lean))
 - **Linear Algebra — From Vector Spaces to Tensors** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Operators/)) ([PDF](Semester%202/Linear_Algebra_with_Lean4.pdf)) ([Lean source](../MathBooks/Operators.lean))
-- **Physics in Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Physics/)) ([PDF](Semester%202/Physics_in_Lean.pdf)) ([Lean source](../MathBooks/Physics.lean))
+- **Physics in Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Physics/)) ([PDF](Semester%202/Physics_in_Lean.pdf)) ([Lean source](../MathBooks/Physics.lean)) ([Read](https://aitobit.github.io/math-books/read/physics/)) ([Proof index](https://aitobit.github.io/math-books/verification/Physics/))

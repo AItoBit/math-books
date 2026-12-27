@@ -15,6 +15,7 @@ from urllib.request import urlopen
 from urllib.parse import urlsplit
 import year4
 import check_linear
+import physics
 import linear_site
 import catalog
 import library
@@ -41,7 +42,7 @@ BOOKS = {
     "CalculusPractice": ("Calculus_II_Practice.pdf", 18, 15),
     "Geometry": ("Geometry_in_Lean_4.pdf", 117, 8),
     "Operators": ("Linear_Algebra_with_Lean4.pdf", 247, 9),
-    "Physics": ("Physics_in_Lean.pdf", 110, 8),
+    "Physics": ("Physics_in_Lean.pdf", physics.PAGES, 48),
     "Manifolds": ("Manifolds.pdf", 24, 14),
     "AbstractAlgebra": ("AbstractAlgebra.pdf", 23, 18),
     "FiniteProbability": ("FiniteProbability.pdf", 22, 15),
@@ -189,10 +190,11 @@ if __name__ == "__main__":
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
     modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
-                     | set(check_linear.dependencies()))
+                     | set(check_linear.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
     linear_report = check_linear.check()
+    physics_report = physics.check()
     year2.check()
     report = third_year.audit()
     year4.audit()
@@ -206,6 +208,7 @@ if __name__ == "__main__":
     stage_sources()
     stage_courses(OUT, report)
     linear_site.stage(OUT, linear_report)
+    physics.stage(OUT, physics_report)
     for module, volume in report["books"].items():
         route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
         BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))

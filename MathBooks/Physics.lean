@@ -278,8 +278,8 @@ Its squared length is the sum of their squares. The dot product multiplies match
 components and adds. For constant force and displacement it gives work, measured in
 joules. The determinant multiplies opposite components and subtracts.
 
-A robot exerts a constant force (a,b) while its tool moves by (x,y). The dot product ax
-+ by measures the part of the push that can do work. The signed area ay − bx measures
+A robot exerts a constant force (a,b) while its tool moves by (x,y). The dot product
+ax + by measures the part of the push that can do work. The signed area ay − bx measures
 misalignment. A single polynomial identity explains why turning the force sideways
 cannot improve the work at fixed force and displacement magnitudes.
 
@@ -1201,8 +1201,8 @@ angular speed?
 Hint. Use conservation first. Which of the two factors in the final momentum is known to
 be nonzero?
 
-Solution. The final product Jv must be zero. Since J is positive, cancellation gives v =
-0. Changing the inertia alone cannot create a net angular momentum about this axis.
+Solution. The final product Jv must be zero. Since J is positive, cancellation gives v
+= 0. Changing the inertia alone cannot create a net angular momentum about this axis.
 -/
 theorem noSpin (J v : ℝ) (hj : 0 < J) (h : J*v = 0) :
     v = 0 := (mul_eq_zero.mp h).resolve_left hj.ne'
@@ -1339,8 +1339,8 @@ end C12
 
 [Read chapter 13](books/Physics.pdf#page=45)
 
-Reading note. Write μ for the gravitational constant times the central mass. At radius r
-> 0 a circular orbit requires v²/r = μ/r². Gravitational potential is measured from
+Reading note. Write μ for the gravitational constant times the central mass. At radius
+r > 0 a circular orbit requires v²/r = μ/r². Gravitational potential is measured from
 infinity. Energy per unit mass at speed u is u²/2 − μ/r, so zero specific energy means
 ru² = 2μ.
 
@@ -1585,8 +1585,8 @@ When c² + s² = 1 and k = mω², the spring energy plus the kinetic energy afte
 advance equals its initial value.
 
 Proof. Write each velocity as ω times the scaled coordinate. Replace k by mω², so both
-squares have the common coefficient mω²/2. Apply the radius identity and use c² + s² =
-1. The energy therefore remains constant.
+squares have the common coefficient mω²/2. Apply the radius identity and use c² + s²
+= 1. The energy therefore remains constant.
 -/
 theorem energy (c s x y k m ω : ℝ)
     (hu : c^2+s^2 = 1) (hk : k = m*ω^2) :
@@ -2628,8 +2628,8 @@ Lemma 25.1. Weighted square identity
 For arbitrary real a, b, x, y, show that (a + b)(ax² + by²) − (ax + by)² equals ab(x −
 y)².
 
-Proof. The terms a²x² and b²y² occur in both expanded products. Subtraction leaves abx²
-+ aby² − 2abxy. Factoring out ab exposes the square of the voltage difference.
+Proof. The terms a²x² and b²y² occur in both expanded products. Subtraction leaves
+abx² + aby² − 2abxy. Factoring out ab exposes the square of the voltage difference.
 -/
 theorem weightedSquare (a b x y : ℝ) :
     (a+b)*(a*x^2+b*y^2) - (a*x+b*y)^2 = a*b*(x-y)^2 := by
@@ -4872,8 +4872,8 @@ its exact error relative to the tangent.
 Hint. Take the difference before dividing. Separate the term linear in the step from the
 quadratic remainder.
 
-Solution. Expand the quadratic and cancel the repeated terms. The numerator becomes h(u
-+ 2bt + bh). Cancel h. The remaining error bh is first order in the exposure length.
+Solution. Expand the quadratic and cancel the repeated terms. The numerator becomes
+h(u + 2bt + bh). Cancel h. The remaining error bh is first order in the exposure length.
 -/
 theorem exposure (u b t h : ℝ) (hh : h ≠ 0) :
     (u*(t+h)+b*(t+h)^2-(u*t+b*t^2))/h =

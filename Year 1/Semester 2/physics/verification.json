@@ -1,0 +1,2735 @@
+{
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "revisions": {
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "verso": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "sha256": {
+    "Physics.lean": "2ef2dea8dcd87273b89e66d2e53fa511f33b995abc390805b00f8dac7642c7f5",
+    "Physics_in_Lean.pdf": "a40d16ab548b9d8d1c47adc8ffad2f89d31e1ab91c816ec4498aeb36b157ce6c",
+    "figure-4.svg": "4fc428085846b8808c6376cb6180a21626ed35854fbf4357c1549eeb91546f44",
+    "figure-11.svg": "83bd2e2ef77fbae7bea2ad92eb7f37bf0fa9456efcbee1d9d9d5b02709ed9750",
+    "figure-17.svg": "599a19e62f06208577cb5c181f18efc93006e63e6e6ce757b49790161ac7a865",
+    "figure-25.svg": "7790cc9203c12dba045742347240fcc6a2d130f13a5025cd28005cd656008d18",
+    "figure-32.svg": "3419608e006eb41c9b80af4a83f4a9e46c91822c38db95048de1a1f87ffce436",
+    "figure-37.svg": "9996eb26c9c5865bb2e1bae7f4d8aed1af89309e5135088f987f3995dd2e71bd",
+    "figure-38.svg": "c2ee13b2a8dbfc6a8cef66cb3e1c09f8489c3b1645c840504b7675841526f36f",
+    "figure-48.svg": "513961c29ec57f5c17f2fb4cafe2aaa7e4781f6d9a23aa8f953cfb2cd6e0f768"
+  },
+  "declarations": {
+    "C01.ratioScale": {
+      "chapter": 1,
+      "label": "Lemma 1.1. Rescaling a ratio",
+      "line": 110,
+      "page": 9,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C01.roundTrip": {
+      "chapter": 1,
+      "label": "Theorem 1.1. Recovering the physical speed",
+      "line": 123,
+      "page": 9,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C01.timingGate": {
+      "chapter": 1,
+      "label": "Example 1.1. A short timing gate",
+      "line": 137,
+      "page": 9,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C01.squareScale": {
+      "chapter": 1,
+      "label": "Exercise 1.1. The area trap",
+      "line": 152,
+      "page": 9,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C01.commonBias": {
+      "chapter": 1,
+      "label": "Exercise 1.2. When two errors cancel",
+      "line": 166,
+      "page": 9,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C02.squareChange": {
+      "chapter": 2,
+      "label": "Lemma 2.1. A product of sums and changes",
+      "line": 205,
+      "page": 12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C02.gateLaw": {
+      "chapter": 2,
+      "label": "Theorem 2.1. Velocity without elapsed time",
+      "line": 216,
+      "page": 12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C02.brake": {
+      "chapter": 2,
+      "label": "Example 2.1. Braking on a level track",
+      "line": 234,
+      "page": 12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C02.midpoint": {
+      "chapter": 2,
+      "label": "Exercise 2.1. A camera at the midpoint",
+      "line": 250,
+      "page": 12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C02.returning": {
+      "chapter": 2,
+      "label": "Exercise 2.2. The other branch",
+      "line": 264,
+      "page": 12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C03.dotArea": {
+      "chapter": 3,
+      "label": "Lemma 3.1. The planar Lagrange identity",
+      "line": 304,
+      "page": 15,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C03.workBound": {
+      "chapter": 3,
+      "label": "Theorem 3.1. A sharp bound on work",
+      "line": 318,
+      "page": 15,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C03.guide": {
+      "chapter": 3,
+      "label": "Example 3.1. A guide that does no work",
+      "line": 331,
+      "page": 15,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C03.quarterTurn": {
+      "chapter": 3,
+      "label": "Exercise 3.1. A quarter turn",
+      "line": 347,
+      "page": 15,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C03.tight": {
+      "chapter": 3,
+      "label": "Exercise 3.2. The equality test",
+      "line": 363,
+      "page": 15,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C04.returnTime": {
+      "chapter": 4,
+      "label": "Lemma 4.1. Discarding the launch instant",
+      "line": 408,
+      "page": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C04.longest": {
+      "chapter": 4,
+      "label": "Theorem 4.1. Bounding the range",
+      "line": 421,
+      "page": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C04.flight": {
+      "chapter": 4,
+      "label": "Example 4.1. An oblique launch",
+      "line": 436,
+      "page": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C04.shortfall": {
+      "chapter": 4,
+      "label": "Exercise 4.1. How much range is lost?",
+      "line": 452,
+      "page": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C04.pairedRanges": {
+      "chapter": 4,
+      "label": "Exercise 4.2. Two trajectories, one target",
+      "line": 471,
+      "page": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C04.settings": {
+      "chapter": 4,
+      "label": "Workshop 1 · Two launch settings",
+      "line": 490,
+      "page": 19,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C05.wholeTrain": {
+      "chapter": 5,
+      "label": "Lemma 5.1. Adding force balances",
+      "line": 538,
+      "page": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C05.linkForce": {
+      "chapter": 5,
+      "label": "Theorem 5.1. The rear mass sets the tension",
+      "line": 551,
+      "page": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C05.labPair": {
+      "chapter": 5,
+      "label": "Example 5.1. A pair of laboratory carts",
+      "line": 568,
+      "page": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C05.loaded": {
+      "chapter": 5,
+      "label": "Exercise 5.1. An opposing load",
+      "line": 585,
+      "page": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C05.identifiable": {
+      "chapter": 5,
+      "label": "Exercise 5.2. Identifying a hidden mass",
+      "line": 600,
+      "page": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C06.balance": {
+      "chapter": 6,
+      "label": "Lemma 6.1. The only candidate",
+      "line": 639,
+      "page": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C06.canRest": {
+      "chapter": 6,
+      "label": "Theorem 6.1. Existence is an interval test",
+      "line": 651,
+      "page": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C06.boundary": {
+      "chapter": 6,
+      "label": "Example 6.1. Right on the boundary",
+      "line": 670,
+      "page": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C06.overload": {
+      "chapter": 6,
+      "label": "Exercise 6.1. An impossible balance",
+      "line": 686,
+      "page": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C06.enlarge": {
+      "chapter": 6,
+      "label": "Exercise 6.2. A higher normal load",
+      "line": 702,
+      "page": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C07.kineticGap": {
+      "chapter": 7,
+      "label": "Lemma 7.1. The mass factor",
+      "line": 743,
+      "page": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C07.workEnergy": {
+      "chapter": 7,
+      "label": "Theorem 7.1. The work–energy theorem",
+      "line": 755,
+      "page": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C07.padWork": {
+      "chapter": 7,
+      "label": "Example 7.1. A braking pad",
+      "line": 771,
+      "page": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C07.reverseSpeed": {
+      "chapter": 7,
+      "label": "Exercise 7.1. Equal speeds, opposite directions",
+      "line": 786,
+      "page": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C07.stages": {
+      "chapter": 7,
+      "label": "Exercise 7.2. Two different pushes",
+      "line": 802,
+      "page": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C08.motionTerm": {
+      "chapter": 8,
+      "label": "Lemma 8.1. The kinetic term cannot be negative",
+      "line": 842,
+      "page": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C08.confined": {
+      "chapter": 8,
+      "label": "Theorem 8.1. Confinement by energy",
+      "line": 853,
+      "page": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C08.offCentre": {
+      "chapter": 8,
+      "label": "Example 8.1. A speed reading away from centre",
+      "line": 867,
+      "page": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C08.endpoint": {
+      "chapter": 8,
+      "label": "Exercise 8.1. At the other endpoint",
+      "line": 882,
+      "page": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C08.zeroLevel": {
+      "chapter": 8,
+      "label": "Exercise 8.2. Shifting the zero",
+      "line": 900,
+      "page": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C09.split": {
+      "chapter": 9,
+      "label": "Lemma 9.1. Separating relative motion",
+      "line": 939,
+      "page": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C09.impact": {
+      "chapter": 9,
+      "label": "Theorem 9.1. Exact energy loss",
+      "line": 952,
+      "page": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C09.catchUp": {
+      "chapter": 9,
+      "label": "Example 9.1. A catch on the track",
+      "line": 968,
+      "page": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C09.boost": {
+      "chapter": 9,
+      "label": "Exercise 9.1. A moving observer",
+      "line": 985,
+      "page": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C09.lossless": {
+      "chapter": 9,
+      "label": "Exercise 9.2. When is the loss zero?",
+      "line": 999,
+      "page": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C10.axisShift": {
+      "chapter": 10,
+      "label": "Lemma 10.1. The full translation formula",
+      "line": 1040,
+      "page": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C10.bestAxis": {
+      "chapter": 10,
+      "label": "Theorem 10.1. The centre minimizes inertia",
+      "line": 1053,
+      "page": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C10.beads": {
+      "chapter": 10,
+      "label": "Example 10.1. Off centre by one metre",
+      "line": 1068,
+      "page": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C10.uniqueAxis": {
+      "chapter": 10,
+      "label": "Exercise 10.1. Is the minimum unique?",
+      "line": 1085,
+      "page": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C10.difference": {
+      "chapter": 10,
+      "label": "Exercise 10.2. An experiment with symmetric shifts",
+      "line": 1102,
+      "page": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C11.spinSquare": {
+      "chapter": 11,
+      "label": "Lemma 11.1. Rewriting kinetic energy",
+      "line": 1141,
+      "page": 40,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C11.spinChange": {
+      "chapter": 11,
+      "label": "Theorem 11.1. Energy at fixed angular momentum",
+      "line": 1152,
+      "page": 40,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C11.finish": {
+      "chapter": 11,
+      "label": "Example 11.1. A faster finish",
+      "line": 1170,
+      "page": 40,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C11.gain": {
+      "chapter": 11,
+      "label": "Exercise 11.1. Prove the sign of the change",
+      "line": 1186,
+      "page": 40,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C11.noSpin": {
+      "chapter": 11,
+      "label": "Exercise 11.2. No initial spin",
+      "line": 1207,
+      "page": 40,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C11.faster": {
+      "chapter": 11,
+      "label": "Workshop 2 · Faster in either direction",
+      "line": 1223,
+      "page": 41,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C12.shift": {
+      "chapter": 12,
+      "label": "Lemma 12.1. Moving the pivot",
+      "line": 1266,
+      "page": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C12.twoPivots": {
+      "chapter": 12,
+      "label": "Theorem 12.1. Two pivots determine balance",
+      "line": 1280,
+      "page": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C12.reactions": {
+      "chapter": 12,
+      "label": "Example 12.1. A load near the left end",
+      "line": 1296,
+      "page": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C12.overhang": {
+      "chapter": 12,
+      "label": "Exercise 12.1. An overhanging load",
+      "line": 1312,
+      "page": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C12.locate": {
+      "chapter": 12,
+      "label": "Exercise 12.2. Reconstruct the hidden load",
+      "line": 1329,
+      "page": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C13.circularK": {
+      "chapter": 13,
+      "label": "Lemma 13.1. Eliminating the speed",
+      "line": 1370,
+      "page": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C13.circularE": {
+      "chapter": 13,
+      "label": "Theorem 13.1. Energy in a circular orbit",
+      "line": 1384,
+      "page": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C13.orbitExample": {
+      "chapter": 13,
+      "label": "Example 13.1. A normalized orbit",
+      "line": 1399,
+      "page": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C13.orbitRaise": {
+      "chapter": 13,
+      "label": "Exercise 13.1. Doubling the radius",
+      "line": 1416,
+      "page": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C13.escape": {
+      "chapter": 13,
+      "label": "Exercise 13.2. Threshold for escape",
+      "line": 1432,
+      "page": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C14.throat": {
+      "chapter": 14,
+      "label": "Lemma 14.1. Speed through the throat",
+      "line": 1471,
+      "page": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C14.drop": {
+      "chapter": 14,
+      "label": "Theorem 14.1. The pressure drop",
+      "line": 1485,
+      "page": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C14.gauge": {
+      "chapter": 14,
+      "label": "Example 14.1. The downstream reading",
+      "line": 1501,
+      "page": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C14.reversal": {
+      "chapter": 14,
+      "label": "Exercise 14.1. Can a gauge detect flow reversal?",
+      "line": 1518,
+      "page": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C14.flowMeter": {
+      "chapter": 14,
+      "label": "Exercise 14.2. Infer the squared speed",
+      "line": 1534,
+      "page": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C15.radius": {
+      "chapter": 15,
+      "label": "Lemma 15.1. The squared radius",
+      "line": 1576,
+      "page": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C15.energy": {
+      "chapter": 15,
+      "label": "Theorem 15.1. Energy is invariant",
+      "line": 1591,
+      "page": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C15.quarterTurn": {
+      "chapter": 15,
+      "label": "Example 15.1. A quarter turn",
+      "line": 1610,
+      "page": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C15.amplitude": {
+      "chapter": 15,
+      "label": "Exercise 15.1. Read an amplitude from one state",
+      "line": 1626,
+      "page": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C15.rewind": {
+      "chapter": 15,
+      "label": "Exercise 15.2. Undo the phase advance",
+      "line": 1640,
+      "page": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C16.rightStep": {
+      "chapter": 16,
+      "label": "Lemma 16.1. A right-moving pulse",
+      "line": 1681,
+      "page": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C16.grid": {
+      "chapter": 16,
+      "label": "Theorem 16.1. A discrete wave equation",
+      "line": 1696,
+      "page": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C16.prediction": {
+      "chapter": 16,
+      "label": "Example 16.1. Predict the next reading",
+      "line": 1714,
+      "page": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C16.mismatch": {
+      "chapter": 16,
+      "label": "Exercise 16.1. Check a proposed signal",
+      "line": 1730,
+      "page": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C16.node": {
+      "chapter": 16,
+      "label": "Exercise 16.2. A standing node",
+      "line": 1746,
+      "page": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C17.eliminate": {
+      "chapter": 17,
+      "label": "Lemma 17.1. Canceling the source pitch",
+      "line": 1784,
+      "page": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C17.inferSpeed": {
+      "chapter": 17,
+      "label": "Theorem 17.1. The inverse Doppler formula",
+      "line": 1798,
+      "page": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C17.roadside": {
+      "chapter": 17,
+      "label": "Example 17.1. A passing tone",
+      "line": 1812,
+      "page": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C17.calibration": {
+      "chapter": 17,
+      "label": "Exercise 17.1. A calibration error",
+      "line": 1829,
+      "page": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C17.tone": {
+      "chapter": 17,
+      "label": "Exercise 17.2. Recover the emitted tone",
+      "line": 1847,
+      "page": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C17.bias": {
+      "chapter": 17,
+      "label": "Workshop 3 · Drift in just one reading",
+      "line": 1869,
+      "page": 60,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C18.residual": {
+      "chapter": 18,
+      "label": "Lemma 18.1. Separate known and unknown terms",
+      "line": 1911,
+      "page": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C18.mixed": {
+      "chapter": 18,
+      "label": "Theorem 18.1. Equilibrium temperature",
+      "line": 1925,
+      "page": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C18.samples": {
+      "chapter": 18,
+      "label": "Example 18.1. Unequal samples",
+      "line": 1941,
+      "page": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C18.capacity": {
+      "chapter": 18,
+      "label": "Exercise 18.1. Infer an unknown capacity",
+      "line": 1957,
+      "page": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C18.bounds": {
+      "chapter": 18,
+      "label": "Exercise 18.2. No overshoot",
+      "line": 1973,
+      "page": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C19.isotropic": {
+      "chapter": 19,
+      "label": "Lemma 19.1. Reducing three components to one",
+      "line": 2019,
+      "page": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C19.translation": {
+      "chapter": 19,
+      "label": "Theorem 19.1. Translational energy from pressure",
+      "line": 2033,
+      "page": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C19.chamber": {
+      "chapter": 19,
+      "label": "Example 19.1. A small chamber",
+      "line": 2048,
+      "page": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C19.beams": {
+      "chapter": 19,
+      "label": "Exercise 19.1. Two counterpropagating beams",
+      "line": 2064,
+      "page": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C19.masses": {
+      "chapter": 19,
+      "label": "Exercise 19.2. Molecules of unequal mass",
+      "line": 2081,
+      "page": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C20.rejection": {
+      "chapter": 20,
+      "label": "Lemma 20.1. The minimum rejected heat",
+      "line": 2120,
+      "page": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C20.efficiency": {
+      "chapter": 20,
+      "label": "Theorem 20.1. The Carnot bound",
+      "line": 2134,
+      "page": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C20.idealCycle": {
+      "chapter": 20,
+      "label": "Example 20.1. An engine at the limit",
+      "line": 2152,
+      "page": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C20.impossible": {
+      "chapter": 20,
+      "label": "Exercise 20.1. An impossible reading",
+      "line": 2168,
+      "page": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C20.workGap": {
+      "chapter": 20,
+      "label": "Exercise 20.2. What does irreversibility cost?",
+      "line": 2184,
+      "page": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C21.gap": {
+      "chapter": 21,
+      "label": "Lemma 21.1. The penalty for imbalance",
+      "line": 2224,
+      "page": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C21.optimal": {
+      "chapter": 21,
+      "label": "Theorem 21.1. The largest repulsion",
+      "line": 2237,
+      "page": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C21.splitForce": {
+      "chapter": 21,
+      "label": "Example 21.1. Eight microcoulombs",
+      "line": 2256,
+      "page": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C21.exchange": {
+      "chapter": 21,
+      "label": "Exercise 21.1. Swapping the bodies",
+      "line": 2271,
+      "page": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C21.quarter": {
+      "chapter": 21,
+      "label": "Exercise 21.2. A quarter of the total",
+      "line": 2287,
+      "page": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C22.numerator": {
+      "chapter": 22,
+      "label": "Lemma 22.1. What survives subtraction",
+      "line": 2326,
+      "page": 75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C22.axial": {
+      "chapter": 22,
+      "label": "Theorem 22.1. The axial field",
+      "line": 2339,
+      "page": 75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C22.fieldReading": {
+      "chapter": 22,
+      "label": "Example 22.1. Fields from unequal distances",
+      "line": 2356,
+      "page": 75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C22.estimateGap": {
+      "chapter": 22,
+      "label": "Exercise 22.1. Test a far-field estimate",
+      "line": 2372,
+      "page": 75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C22.correction": {
+      "chapter": 22,
+      "label": "Exercise 22.2. Isolate the correction factor",
+      "line": 2388,
+      "page": 75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C23.cancelArea": {
+      "chapter": 23,
+      "label": "Lemma 23.1. Cancel the area factor",
+      "line": 2430,
+      "page": 78,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C23.insideField": {
+      "chapter": 23,
+      "label": "Theorem 23.1. Interior field",
+      "line": 2446,
+      "page": 78,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C23.halfway": {
+      "chapter": 23,
+      "label": "Example 23.1. Halfway to the boundary",
+      "line": 2462,
+      "page": 78,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C23.surfaceMatch": {
+      "chapter": 23,
+      "label": "Exercise 23.1. Join the two branches",
+      "line": 2476,
+      "page": 78,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C23.pairedRadii": {
+      "chapter": 23,
+      "label": "Exercise 23.2. Two positions, one field value",
+      "line": 2492,
+      "page": 78,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C24.addDrops": {
+      "chapter": 24,
+      "label": "Lemma 24.1. A necessary test",
+      "line": 2532,
+      "page": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C24.recover": {
+      "chapter": 24,
+      "label": "Theorem 24.1. Reconstruct the potential",
+      "line": 2545,
+      "page": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C24.signedWork": {
+      "chapter": 24,
+      "label": "Example 24.1. A negative test charge",
+      "line": 2561,
+      "page": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C24.noFit": {
+      "chapter": 24,
+      "label": "Exercise 24.1. Detect a bad measurement",
+      "line": 2577,
+      "page": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C24.gauge": {
+      "chapter": 24,
+      "label": "Exercise 24.2. How unique is the answer?",
+      "line": 2593,
+      "page": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C25.weightedSquare": {
+      "chapter": 25,
+      "label": "Lemma 25.1. Weighted square identity",
+      "line": 2634,
+      "page": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C25.deficit": {
+      "chapter": 25,
+      "label": "Theorem 25.1. The energy deficit",
+      "line": 2648,
+      "page": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C25.sharing": {
+      "chapter": 25,
+      "label": "Example 25.1. Charge sharing",
+      "line": 2663,
+      "page": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C25.cannotGain": {
+      "chapter": 25,
+      "label": "Exercise 25.1. Can the fields gain energy?",
+      "line": 2680,
+      "page": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C25.noLoss": {
+      "chapter": 25,
+      "label": "Exercise 25.2. No loss",
+      "line": 2701,
+      "page": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C25.threePlates": {
+      "chapter": 25,
+      "label": "Workshop 4 · Three initial voltages",
+      "line": 2721,
+      "page": 85,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C26.newArea": {
+      "chapter": 26,
+      "label": "Lemma 26.1. Find the new cross section",
+      "line": 2763,
+      "page": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C26.newResistance": {
+      "chapter": 26,
+      "label": "Theorem 26.1. Quadratic resistance law",
+      "line": 2780,
+      "page": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C26.drawnWire": {
+      "chapter": 26,
+      "label": "Example 26.1. A fifty percent extension",
+      "line": 2795,
+      "page": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C26.fixedVoltage": {
+      "chapter": 26,
+      "label": "Exercise 26.1. Power at fixed voltage",
+      "line": 2811,
+      "page": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C26.fixedCurrent": {
+      "chapter": 26,
+      "label": "Exercise 26.2. Power at fixed current",
+      "line": 2828,
+      "page": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C27.powerGap": {
+      "chapter": 27,
+      "label": "Lemma 27.1. Complete the square",
+      "line": 2865,
+      "page": 91,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C27.powerBound": {
+      "chapter": 27,
+      "label": "Theorem 27.1. A sharp upper bound",
+      "line": 2879,
+      "page": 91,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C27.matched": {
+      "chapter": 27,
+      "label": "Example 27.1. A matched resistor",
+      "line": 2896,
+      "page": 91,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C27.reaches": {
+      "chapter": 27,
+      "label": "Exercise 27.1. Prove attainability",
+      "line": 2914,
+      "page": 91,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C27.onlyMatch": {
+      "chapter": 27,
+      "label": "Exercise 27.2. Uniqueness for nonzero current",
+      "line": 2931,
+      "page": 91,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C28.perpendicular": {
+      "chapter": 28,
+      "label": "Lemma 28.1. Orthogonality",
+      "line": 2972,
+      "page": 94,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C28.powerZero": {
+      "chapter": 28,
+      "label": "Theorem 28.1. Zero magnetic power",
+      "line": 2986,
+      "page": 94,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C28.axial": {
+      "chapter": 28,
+      "label": "Example 28.1. Signs in the plane",
+      "line": 3004,
+      "page": 94,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C28.transverse": {
+      "chapter": 28,
+      "label": "Exercise 28.1. Invisible motion",
+      "line": 3020,
+      "page": 94,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C28.lagrange": {
+      "chapter": 28,
+      "label": "Exercise 28.2. A coordinate identity",
+      "line": 3037,
+      "page": 94,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C29.balance": {
+      "chapter": 29,
+      "label": "Lemma 29.1. Clear the distances",
+      "line": 3076,
+      "page": 97,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C29.nullLocation": {
+      "chapter": 29,
+      "label": "Theorem 29.1. Identify the null",
+      "line": 3091,
+      "page": 97,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C29.unequal": {
+      "chapter": 29,
+      "label": "Example 29.1. Unequal currents",
+      "line": 3106,
+      "page": 97,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C29.interior": {
+      "chapter": 29,
+      "label": "Exercise 29.1. Existence inside the gap",
+      "line": 3122,
+      "page": 97,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C29.reflected": {
+      "chapter": 29,
+      "label": "Exercise 29.2. Swap the sources",
+      "line": 3141,
+      "page": 97,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C30.rodPower": {
+      "chapter": 30,
+      "label": "Lemma 30.1. Mechanical power",
+      "line": 3182,
+      "page": 100,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C30.powerBalance": {
+      "chapter": 30,
+      "label": "Theorem 30.1. Power balance",
+      "line": 3196,
+      "page": 100,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C30.movingRod": {
+      "chapter": 30,
+      "label": "Example 30.1. A motor pulls the rod",
+      "line": 3211,
+      "page": 100,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C30.braking": {
+      "chapter": 30,
+      "label": "Exercise 30.1. Can the rod gain kinetic energy?",
+      "line": 3228,
+      "page": 100,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C30.drag": {
+      "chapter": 30,
+      "label": "Exercise 30.2. Eliminate the current",
+      "line": 3244,
+      "page": 100,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C31.atResonance": {
+      "chapter": 31,
+      "label": "Lemma 31.1. Resonance condition",
+      "line": 3287,
+      "page": 103,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C31.peakPower": {
+      "chapter": 31,
+      "label": "Theorem 31.1. Peak power",
+      "line": 3301,
+      "page": 103,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C31.tuned": {
+      "chapter": 31,
+      "label": "Example 31.1. At the peak",
+      "line": 3316,
+      "page": 103,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C31.halfPower": {
+      "chapter": 31,
+      "label": "Exercise 31.1. Half-power points",
+      "line": 3332,
+      "page": 103,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C31.paired": {
+      "chapter": 31,
+      "label": "Exercise 31.2. Opposite reactances",
+      "line": 3350,
+      "page": 103,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C32.snapshots": {
+      "chapter": 32,
+      "label": "Lemma 32.1. Two snapshots",
+      "line": 3397,
+      "page": 106,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C32.sameAverage": {
+      "chapter": 32,
+      "label": "Theorem 32.1. Matching average currents",
+      "line": 3412,
+      "page": 106,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C32.discharge": {
+      "chapter": 32,
+      "label": "Example 32.1. A discharge pulse",
+      "line": 3429,
+      "page": 106,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C32.windows": {
+      "chapter": 32,
+      "label": "Exercise 32.1. Combine unequal windows",
+      "line": 3445,
+      "page": 106,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C32.telescope": {
+      "chapter": 32,
+      "label": "Exercise 32.2. Why the middle reading disappears",
+      "line": 3462,
+      "page": 106,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C32.fluxOffset": {
+      "chapter": 32,
+      "label": "Workshop 5 · An invisible calibration offset",
+      "line": 3480,
+      "page": 107,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C33.contrast": {
+      "chapter": 33,
+      "label": "Lemma 33.1. The transmission deficit",
+      "line": 3519,
+      "page": 110,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C33.maximumLight": {
+      "chapter": 33,
+      "label": "Theorem 33.1. A quarter of the available light",
+      "line": 3534,
+      "page": 110,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C33.tilted": {
+      "chapter": 33,
+      "label": "Example 33.1. A tilted middle sheet",
+      "line": 3551,
+      "page": 110,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C33.bisector": {
+      "chapter": 33,
+      "label": "Exercise 33.1. From the original beam",
+      "line": 3567,
+      "page": 110,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C33.equalityCase": {
+      "chapter": 33,
+      "label": "Exercise 33.2. Recover the optimal setting",
+      "line": 3583,
+      "page": 110,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C34.focusSquare": {
+      "chapter": 34,
+      "label": "Lemma 34.1. A square measures the excess",
+      "line": 3628,
+      "page": 113,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C34.benchBound": {
+      "chapter": 34,
+      "label": "Theorem 34.1. Minimum bench length",
+      "line": 3642,
+      "page": 113,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C34.slide": {
+      "chapter": 34,
+      "label": "Example 34.1. A slide on a rail",
+      "line": 3659,
+      "page": 113,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C34.limitDesign": {
+      "chapter": 34,
+      "label": "Exercise 34.1. Test the limiting design",
+      "line": 3674,
+      "page": 113,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C34.midpoint": {
+      "chapter": 34,
+      "label": "Exercise 34.2. Is the midpoint forced?",
+      "line": 3689,
+      "page": 113,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C35.splitLight": {
+      "chapter": 35,
+      "label": "Lemma 35.1. Separate the residual light",
+      "line": 3730,
+      "page": 116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C35.minimumLight": {
+      "chapter": 35,
+      "label": "Theorem 35.1. A lower bound at every phase",
+      "line": 3743,
+      "page": 116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C35.dimFringe": {
+      "chapter": 35,
+      "label": "Example 35.1. An imperfect minimum",
+      "line": 3759,
+      "page": 116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C35.maximumLight": {
+      "chapter": 35,
+      "label": "Exercise 35.1. The bright edge",
+      "line": 3774,
+      "page": 116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C35.darkTest": {
+      "chapter": 35,
+      "label": "Exercise 35.2. A test for equal amplitudes",
+      "line": 3791,
+      "page": 116,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C36.removeAngle": {
+      "chapter": 36,
+      "label": "Lemma 36.1. Eliminate the observation angle",
+      "line": 3833,
+      "page": 119,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C36.thirdOrder": {
+      "chapter": 36,
+      "label": "Theorem 36.1. A spacing of three slit widths",
+      "line": 3847,
+      "page": 119,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C36.overlap": {
+      "chapter": 36,
+      "label": "Example 36.1. An actual coincidence",
+      "line": 3864,
+      "page": 119,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C36.recoverPeak": {
+      "chapter": 36,
+      "label": "Exercise 36.1. Reverse the implication",
+      "line": 3881,
+      "page": 119,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C36.tooNarrow": {
+      "chapter": 36,
+      "label": "Exercise 36.2. When no zero fits",
+      "line": 3895,
+      "page": 119,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C37.bareBoost": {
+      "chapter": 37,
+      "label": "Lemma 37.1. Cancel the mixed terms",
+      "line": 3933,
+      "page": 122,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C37.interval": {
+      "chapter": 37,
+      "label": "Theorem 37.1. Invariance of the interval",
+      "line": 3946,
+      "page": 122,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C37.clock": {
+      "chapter": 37,
+      "label": "Example 37.1. The frame of a moving clock",
+      "line": 3961,
+      "page": 122,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C37.flash": {
+      "chapter": 37,
+      "label": "Exercise 37.1. Follow a right-moving flash",
+      "line": 3977,
+      "page": 122,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C37.recoverTime": {
+      "chapter": 37,
+      "label": "Exercise 37.2. Recover the time coordinate",
+      "line": 3992,
+      "page": 122,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C37.inversePair": {
+      "chapter": 37,
+      "label": "Workshop 6 · Recover both coordinates",
+      "line": 4011,
+      "page": 123,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C38.energyShift": {
+      "chapter": 38,
+      "label": "Lemma 38.1. Eliminate the surface",
+      "line": 4056,
+      "page": 126,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C38.uniqueFit": {
+      "chapter": 38,
+      "label": "Theorem 38.1. Two points identify the model",
+      "line": 4072,
+      "page": 126,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C38.escapeCost": {
+      "chapter": 38,
+      "label": "Example 38.1. A work function in eV",
+      "line": 4091,
+      "page": 126,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C38.slope": {
+      "chapter": 38,
+      "label": "Exercise 38.1. Find the slope directly",
+      "line": 4106,
+      "page": 126,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C38.belowThreshold": {
+      "chapter": 38,
+      "label": "Exercise 38.2. A failed extrapolation",
+      "line": 4125,
+      "page": 126,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C38.fitExists": {
+      "chapter": 38,
+      "label": "Workshop 7 · Does a fitted line exist?",
+      "line": 4144,
+      "page": 127,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C39.nextLevel": {
+      "chapter": 39,
+      "label": "Lemma 39.1. One step upward",
+      "line": 4185,
+      "page": 130,
+      "axioms": [
+        "propext"
+      ]
+    },
+    "C39.gapGrowth": {
+      "chapter": 39,
+      "label": "Theorem 39.1. Gaps grow at a constant rate",
+      "line": 4198,
+      "page": 130,
+      "axioms": [
+        "propext"
+      ]
+    },
+    "C39.absorption": {
+      "chapter": 39,
+      "label": "Example 39.1. An absorption line",
+      "line": 4213,
+      "page": 130,
+      "axioms": [
+        "propext"
+      ]
+    },
+    "C39.jump": {
+      "chapter": 39,
+      "label": "Exercise 39.1. Skip several levels",
+      "line": 4228,
+      "page": 130,
+      "axioms": [
+        "propext"
+      ]
+    },
+    "C39.uniqueStep": {
+      "chapter": 39,
+      "label": "Exercise 39.2. Can two adjacent gaps agree?",
+      "line": 4244,
+      "page": 130,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C40.topEnergy": {
+      "chapter": 40,
+      "label": "Lemma 40.1. The third electron",
+      "line": 4286,
+      "page": 133,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C40.groundBound": {
+      "chapter": 40,
+      "label": "Theorem 40.1. A lower bound for the ground state",
+      "line": 4301,
+      "page": 133,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C40.groundWitness": {
+      "chapter": 40,
+      "label": "Example 40.1. Attaining the bound",
+      "line": 4319,
+      "page": 133,
+      "axioms": [
+        "propext"
+      ]
+    },
+    "C40.promotion": {
+      "chapter": 40,
+      "label": "Exercise 40.1. A promotion",
+      "line": 4335,
+      "page": 133,
+      "axioms": [
+        "propext"
+      ]
+    },
+    "C40.highMiddle": {
+      "chapter": 40,
+      "label": "Exercise 40.2. Exclude another ground pattern",
+      "line": 4350,
+      "page": 133,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C41.reflectWeight": {
+      "chapter": 41,
+      "label": "Lemma 41.1. Rewrite the reflected probability",
+      "line": 4390,
+      "page": 136,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C41.complementary": {
+      "chapter": 41,
+      "label": "Theorem 41.1. Complementary occupations",
+      "line": 4406,
+      "page": 136,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C41.pair": {
+      "chapter": 41,
+      "label": "Example 41.1. A pair of energy states",
+      "line": 4421,
+      "page": 136,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C41.lessOccupied": {
+      "chapter": 41,
+      "label": "Exercise 41.1. Which side is more occupied?",
+      "line": 4437,
+      "page": 136,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C41.halfWeight": {
+      "chapter": 41,
+      "label": "Exercise 41.2. Recover the midpoint",
+      "line": 4452,
+      "page": 136,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C42.scaledStep": {
+      "chapter": 42,
+      "label": "Lemma 42.1. Rescale one step",
+      "line": 4491,
+      "page": 139,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C42.scaledActivity": {
+      "chapter": 42,
+      "label": "Theorem 42.1. The conserved scaled activity",
+      "line": 4506,
+      "page": 139,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C42.fourSteps": {
+      "chapter": 42,
+      "label": "Example 42.1. After four half-lives",
+      "line": 4523,
+      "page": 139,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C42.original": {
+      "chapter": 42,
+      "label": "Exercise 42.1. Recover a starting activity",
+      "line": 4543,
+      "page": 139,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C42.uniqueDecay": {
+      "chapter": 42,
+      "label": "Exercise 42.2. A unique decay curve",
+      "line": 4562,
+      "page": 139,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C43.gains": {
+      "chapter": 43,
+      "label": "Lemma 43.1. Account for the free neutrons",
+      "line": 4603,
+      "page": 142,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C43.release": {
+      "chapter": 43,
+      "label": "Theorem 43.1. A sufficient condition for release",
+      "line": 4617,
+      "page": 142,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C43.splitBudget": {
+      "chapter": 43,
+      "label": "Example 43.1. An illustrative energy budget",
+      "line": 4634,
+      "page": 142,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C43.equalMeans": {
+      "chapter": 43,
+      "label": "Exercise 43.1. Equal fragment means",
+      "line": 4651,
+      "page": 142,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C43.balance": {
+      "chapter": 43,
+      "label": "Exercise 43.2. A borderline gain",
+      "line": 4668,
+      "page": 142,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C44.upCount": {
+      "chapter": 44,
+      "label": "Lemma 44.1. Charge counts up quarks",
+      "line": 4707,
+      "page": 145,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C44.reconstruct": {
+      "chapter": 44,
+      "label": "Theorem 44.1. Reconstruct the flavor counts",
+      "line": 4721,
+      "page": 145,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C44.neutral": {
+      "chapter": 44,
+      "label": "Example 44.1. A neutral strange baryon",
+      "line": 4736,
+      "page": 145,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C44.chargeBounds": {
+      "chapter": 44,
+      "label": "Exercise 44.1. The charge range",
+      "line": 4753,
+      "page": 145,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "C44.feasible": {
+      "chapter": 44,
+      "label": "Exercise 44.2. When do measurements fit?",
+      "line": 4773,
+      "page": 145,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabA.scaledSquare": {
+      "chapter": 45,
+      "label": "Lemma 45.1. A scaled square",
+      "line": 4814,
+      "page": 148,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabA.tangent": {
+      "chapter": 45,
+      "label": "Theorem 45.1. Recover the instantaneous velocity",
+      "line": 4830,
+      "page": 148,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabA.stop": {
+      "chapter": 45,
+      "label": "Example 45.1. A momentary stop",
+      "line": 4846,
+      "page": 148,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabA.acceleration": {
+      "chapter": 45,
+      "label": "Exercise 45.1. A second derivative",
+      "line": 4862,
+      "page": 148,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabA.exposure": {
+      "chapter": 45,
+      "label": "Exercise 45.2. A finite camera exposure",
+      "line": 4878,
+      "page": 148,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabB.energyRate": {
+      "chapter": 46,
+      "label": "Lemma 46.1. Cancellation of power",
+      "line": 4919,
+      "page": 151,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabB.conserve": {
+      "chapter": 46,
+      "label": "Theorem 46.1. A first integral",
+      "line": 4937,
+      "page": 151,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabB.unitEnergy": {
+      "chapter": 46,
+      "label": "Example 46.1. A circular orbit in phase space",
+      "line": 4954,
+      "page": 151,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabB.orbit": {
+      "chapter": 46,
+      "label": "Exercise 46.1. Check the two motion laws",
+      "line": 4971,
+      "page": 151,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabB.dragRate": {
+      "chapter": 46,
+      "label": "Exercise 46.2. Introduce linear drag",
+      "line": 4989,
+      "page": 151,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabC.weightedRate": {
+      "chapter": 47,
+      "label": "Lemma 47.1. An integrating factor",
+      "line": 5034,
+      "page": 154,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabC.decay": {
+      "chapter": 47,
+      "label": "Theorem 47.1. Every solution is exponential",
+      "line": 5051,
+      "page": 154,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabC.halfCharge": {
+      "chapter": 47,
+      "label": "Example 47.1. One half remains",
+      "line": 5070,
+      "page": 154,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabC.solution": {
+      "chapter": 47,
+      "label": "Exercise 47.1. Existence by direct substitution",
+      "line": 5087,
+      "page": 154,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabC.unique": {
+      "chapter": 47,
+      "label": "Exercise 47.2. Uniqueness without division by q",
+      "line": 5108,
+      "page": 154,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabD.timeSlice": {
+      "chapter": 48,
+      "label": "Lemma 48.1. The time slice",
+      "line": 5150,
+      "page": 157,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabD.wave": {
+      "chapter": 48,
+      "label": "Theorem 48.1. The wave equation",
+      "line": 5168,
+      "page": 157,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabD.detector": {
+      "chapter": 48,
+      "label": "Example 48.1. Following a crest",
+      "line": 5192,
+      "page": 157,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabD.ride": {
+      "chapter": 48,
+      "label": "Exercise 48.1. Move with the pulse",
+      "line": 5208,
+      "page": 157,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabD.sinePulse": {
+      "chapter": 48,
+      "label": "Exercise 48.2. A sinusoidal profile",
+      "line": 5225,
+      "page": 157,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LabD.movingDetector": {
+      "chapter": 48,
+      "label": "Workshop 8 · A detector moving with the pulse",
+      "line": 5244,
+      "page": 158,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

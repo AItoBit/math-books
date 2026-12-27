@@ -12,21 +12,40 @@ namespace MathBooks.Inference
 /-!
 # Statistical Inference
 
-A sensor lights up. How much should we revise a probability? A second reading
-arrives. Can we throw the first one away? Questions like these lead from
-conditioning to the design of rules for decisions under uncertainty. We
-work with small experiments so every possible observation can be checked.
+A sensor reports a fault. The device detects nine faults out of ten, yet most
+alarms in the first example are false. Which probability would you need before
+deciding whether to stop the line? The denominator you choose here will matter
+again when you estimate a rate, set a rejection threshold and interpret a
+confidence interval.
 
-Reading routes. For a first pass, follow Chapters 1–5 and compute each example
-on paper. For estimation, start with 2, then read 5–7 and 10. For tests and
-confidence, take 1, 3, 5, 8 and 9. To learn least squares, go from the
-quadratic identity in 2 to the group comparison in 11 and the line fit in 12.
+Reading routes. Read Chapters 1–5 in order for the probability foundations.
+For estimation, follow 2, 3, 5, 6, 7 and 10. For tests and confidence, take 1,
+3, 5, 8 and 9. For least squares, carry the quadratic identity from 2 into
+the laboratory comparison in 11 and the line fit in 12. On a first reading,
+cover each proof, compute a small case and predict the missing step.
 
 Prerequisites. We use algebra over the real numbers, inequalities, finite sums
-and induction. A parameter is an unknown number indexing a collection of laws.
-An observation is the outcome we actually see. Before observing it, we can
-compare rules by averaging their errors across all possible outcomes under
-each law. Throughout, a probability lies between zero and one inclusive.
+and induction. A sum over an empty list is zero. To establish a statement for
+every natural number, prove it at zero, then prove it at the next number using
+the current case. This is how we will pass from a pair of trials to a sequence.
+
+Notation. A model assigns a probability law to each possible value of a
+parameter p. In our binary experiments p ranges from zero to one. A record
+is an observed outcome. A statistic is a function of the record that can be
+computed without knowing p. Fix p and vary the record to study the sampling
+law. Fix the record and vary p to study its likelihood.
+
+Conventions. The Lean symbol ℝ denotes real numbers and ℕ includes zero.
+An arrow means that evidence for the left side gives evidence for the right.
+A double arrow requires both directions. A conjunction needs both claims.
+The command ring checks polynomial identities. Field simplification needs
+justification for cancelling a denominator, so look for a positivity or
+nonzero assumption whenever a proof conditions on an event.
+
+The chapter notes distinguish identities valid on all real inputs from their
+statistical readings. After each exercise, read the hint only if stuck, then
+compare the written solution with the formal argument. Each declaration in
+the index names a precise claim, including the assumptions used to prove it.
 -/
 
 /-!
@@ -56,7 +75,7 @@ Lemma. When p, a and b are in the unit interval the four masses are
 nonnegative and the positive and negative report rates add to one.
 
 Proof. Each factor is nonnegative. The positive rate is the sum of the
-first and third masses, so it equals the weighted average of b and a.
+first and third masses, so it is d = (1 − p)b + pa.
 The negative rate is the analogous average of their complements. Adding
 the rates first within each group leaves p and 1 − p.
 -/
@@ -79,12 +98,29 @@ It is the unique real number q satisfying qd = pa.
 Proof. Both ways of assigning mass to the outcome with D and a positive
 report must agree. Splitting first by disease status gives pa. Splitting
 first by the report gives dq. Division by d is reversible, proving both
-the formula and uniqueness.
+the formula and uniqueness. This equivalence uses only d > 0. To check
+that the answer is a probability we also need the signs of both masses.
 -/
 
 theorem test_posterior {p a b : ℝ} (hd : 0 < weightedPair p b a) (q : ℝ) :
     q * weightedPair p b a = p * a ↔ q = p * a / weightedPair p b a :=
   (eq_div_iff hd.ne').symm
+
+/-!
+Lemma. For a valid prevalence and nonnegative rates, if d is positive
+then the posterior lies between zero and one, inclusive.
+
+Proof. The numerator pa is nonnegative. It is at most d because the
+other contribution (1 − p)b is nonnegative. Dividing by d preserves
+these two bounds. This argument also works if a or b is zero.
+-/
+
+theorem posterior_bounds {p a b : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hd : 0 < weightedPair p b a) :
+    0 ≤ p*a / weightedPair p b a ∧ p*a / weightedPair p b a ≤ 1 := by
+  refine ⟨div_nonneg (mul_nonneg hp ha) hd.le, (div_le_iff₀ hd).mpr ?_⟩
+  rw [one_mul]
+  exact le_add_of_nonneg_left (mul_nonneg (sub_nonneg.mpr hu) hb)
 
 /-!
 Example. At a prevalence of one percent, a test with sensitivity 90 percent
@@ -99,6 +135,26 @@ theorem rare_condition :
     weightedPair (1/100) (1/10) (9/10) = 108/1000 ∧
       (1/100) * (9/10) / weightedPair (1/100) (1/10) (9/10) = 1/12 := by
   norm_num [weightedPair]
+
+/-!
+Theorem. Suppose both groups have positive mass and d is positive.
+A positive report raises the probability of D above its prior p exactly
+when the sensitivity exceeds the false positive rate.
+
+Proof. Compare pa/d with p. After multiplication by d the difference
+is pa − pd = p(1 − p)(a − b). The first two factors are positive,
+so only a − b determines the sign. In the example the probability
+rises from one percent to one twelfth. It still falls short of a majority.
+-/
+
+theorem posterior_increases {p a b : ℝ} (hp : 0 < p) (hu : p < 1)
+    (hd : 0 < weightedPair p b a) :
+    p < p*a / weightedPair p b a ↔ b < a := by
+  have hw := mul_pos hp (sub_pos.mpr hu)
+  have he : p*a - p * weightedPair p b a = p*(1-p)*(a-b) := by
+    unfold weightedPair
+    ring
+  rw [lt_div_iff₀ hd, ← sub_pos, he, mul_pos_iff_of_pos_left hw, sub_pos]
 
 /-!
 Exercise. For a test with positive report rate greater than zero, when
@@ -148,6 +204,10 @@ theorem uninformative_rate (p b : ℝ) : weightedPair p b b = b := by
 /-!
 ## 2. Expectation and squared loss
 
+The diagnostic model mixed two rates to predict a report. Suppose
+instead that the two groups incur different costs. What single budget
+would make a good prediction before we know the group?
+
 A random variable assigns a numerical value to each outcome. Its expectation
 is the sum of its values weighted by their masses. Let X take values x and
 y with probabilities 1 − p and p, where 0 ≤ p ≤ 1. Its mean m is the
@@ -194,6 +254,33 @@ theorem pair_variance (p x y : ℝ) :
   simp
 
 /-!
+Theorem. Consider any finite table of values x(i) with weights w(i)
+summing to one. Write m for the sum of w(i)x(i). For any prediction t,
+the weighted squared error at t equals the weighted squared error
+at m plus (m − t)².
+
+Proof. For row i expand w(i)(x(i) − t)² as the sum of w(i)(x(i) − m)²,
+2(m − t)w(i)x(i) and (t² − m²)w(i). Sum each column. The last two
+columns contribute 2(m − t)m + t² − m² = (m − t)². This identity
+uses only the total weight and mean. For an expected loss the weights
+must also be nonnegative.
+-/
+
+theorem finite_risk_split {ι : Type*} (s : Finset ι) (w x : ι → ℝ)
+    (m t : ℝ) (hw : (∑ i ∈ s, w i) = 1) (hm : (∑ i ∈ s, w i * x i) = m) :
+    (∑ i ∈ s, w i * (x i - t)^2) =
+      (∑ i ∈ s, w i * (x i - m)^2) + (m-t)^2 := by
+  calc
+    _ = ∑ i ∈ s, (w i * (x i - m)^2 +
+        2*(m-t) * (w i * x i) + (t^2-m^2) * w i) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    _ = _ := by
+      simp only [Finset.sum_add_distrib, ← Finset.mul_sum, hw, hm]
+      ring
+
+/-!
 Example. A parcel costs 2 to ship on the standard route and 8 on a
 detour. The detour probability is one third. The expected cost is 4.
 A budget of 5 has squared error risk 9.
@@ -205,6 +292,19 @@ incurs squared error 9.
 
 theorem parcel_budget :
     weightedPair (1/3) 2 8 = 4 ∧ pairRisk (1/3) 2 8 5 = 9 := by
+  norm_num [pairRisk, weightedPair]
+
+/-!
+Example. Under the parcel law, budgeting the mean costs 8 in expected
+squared error. Raising that budget to 5 adds exactly one unit of risk.
+
+Proof. The squared errors at 4 are 4 and 16. Their weighted sum is
+8/3 + 16/3 = 8. Subtract this from the risk of 9 computed above.
+-/
+
+theorem parcel_excess :
+    pairRisk (1/3) 2 8 4 = 8 ∧
+    pairRisk (1/3) 2 8 5 - pairRisk (1/3) 2 8 4 = 1 := by
   norm_num [pairRisk, weightedPair]
 
 /-!
@@ -259,6 +359,10 @@ theorem largest_pair_variance (p x y : ℝ) :
 
 /-!
 ## 3. Bernoulli and binomial families
+
+How many successes should we expect in repeated trials? A single bit
+may represent a defect, a positive report or a detour. The meaning of
+success depends on the experiment.
 
 A family of distributions gives one probability law for each admissible
 parameter. A Bernoulli trial records one for success and zero for failure.
@@ -323,6 +427,75 @@ theorem inspection_count :
     BinomialPair (1/4) (9/16) (6/16) (1/16) ∧
       (6/16 : ℝ) = 6 * (1/16) := by
   norm_num [BinomialPair]
+
+/-!
+Definition. To handle any number of trials, start with a running count x.
+If no trials remain, pay f(x). Otherwise the next trial leaves x unchanged
+with weight 1 − p or raises it by one with weight p. Average the two
+continuation values using those weights. Starting at zero gives the
+expectation of f of the final count. This recursion encodes independence
+by using the same p after every history.
+-/
+
+noncomputable def coinAverage (p : ℝ) (f : ℝ → ℝ) : ℕ → ℝ → ℝ
+  | 0, x => f x
+  | n+1, x => weightedPair p (coinAverage p f n x) (coinAverage p f n (x+1))
+
+/-!
+Lemma. A constant payment of one has expectation one for every number
+of trials. Starting at x, the expected final count after n trials is x + np.
+
+Proof. At zero trials the payments are one and x. If the claims hold
+for n trials, both branches still pay one on average for the constant
+payment. The two conditional means of the count are x + np and
+x + 1 + np. Their weighted average adds p to the first, as required.
+-/
+
+theorem coin_average_mean (p : ℝ) (n : ℕ) (x : ℝ) :
+    coinAverage p (fun _ => 1) n x = 1 ∧
+    coinAverage p (fun k => k) n x = x + (n : ℝ)*p := by
+  induction n generalizing x with
+  | zero => simp [coinAverage]
+  | succ n ih =>
+    simp only [coinAverage, (ih x).1, (ih x).2,
+      (ih (x+1)).1, (ih (x+1)).2, Nat.cast_succ, weightedPair]
+    constructor <;> ring
+
+/-!
+Theorem. Starting at x, the expected squared distance of the final
+count from t is np(1 − p) + (x + np − t)².
+
+Proof. With no trials the distance is deterministic. Assume the formula
+for n trials and consider one extra trial first. Both branches share
+the term np(1 − p). Their predicted counts differ by one. By the
+two-point risk formula their weighted squared distances add p(1 − p)
+to the squared distance between x + (n + 1)p and t. This gives
+the stated formula for n + 1.
+-/
+
+theorem coin_average_risk (p t : ℝ) (n : ℕ) (x : ℝ) :
+    coinAverage p (fun k => (k-t)^2) n x =
+      (n : ℝ)*p*(1-p) + (x + (n : ℝ)*p - t)^2 := by
+  induction n generalizing x with
+  | zero => simp [coinAverage]
+  | succ n ih =>
+    rw [coinAverage, ih x, ih (x+1), Nat.cast_succ]
+    unfold weightedPair
+    ring
+
+/-!
+Corollary. The mean and variance of the count of successes in n trials
+are np and np(1 − p), including the empty experiment.
+
+Proof. Start at zero and set the target t equal to the mean np.
+The final square in the risk formula then vanishes.
+-/
+
+theorem coin_count_moments (p : ℝ) (n : ℕ) :
+    coinAverage p (fun k => k) n 0 = (n : ℝ)*p ∧
+    coinAverage p (fun k => (k - (n : ℝ)*p)^2) n 0 = (n : ℝ)*p*(1-p) := by
+  rw [(coin_average_mean p n 0).2, coin_average_risk]
+  simp
 
 /-!
 Exercise. Among the two-trial binomial laws find when the probability
@@ -393,6 +566,10 @@ theorem recognize_binomial_pair {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
 
 /-!
 ## 4. Joint laws and independence
+
+Knowing the two individual success rates does not tell us how often
+the successes coincide. To find the missing information, start with
+one cell of a table and try to fill in the other three.
 
 A joint law assigns a probability to each ordered pair of observations.
 The marginal law of either observation is obtained by adding over all
@@ -470,6 +647,27 @@ theorem opposite_indicators :
     (1 - 1/2 - 1/2 + 0 : ℝ) = 0 ∧ (0 - (1/2)*(1/2) : ℝ) = -1/4 ∧
       ¬ IndependentBits (1/2) (1/2) 0 := by
   norm_num [IndependentBits]
+
+/-!
+Example. Outside the binary case, Y can be a nonconstant function of X
+even with zero covariance. Give X probabilities 1/4, 1/2 and 1/4 at −1, 0
+and 1, respectively. Set Y = X². The covariance vanishes, yet the joint
+probability of X = 1 and Y = 1 differs from the product of those two
+event probabilities.
+
+Proof. The outer contributions to the mean of X cancel, as do the
+contributions to the mean of XY. The mean of Y is 1/2. When X is
+one, Y is certainly one, so the joint probability is 1/4. Multiplication
+of the marginal probabilities gives only 1/8.
+-/
+
+theorem square_dependence :
+    let avg := fun f : ℝ → ℝ => f (-1)/4 + f 0/2 + f 1/4
+    avg (fun x => x * x^2) - avg (fun x => x) * avg (fun x => x^2) = 0 ∧
+    avg (fun x => if x = 1 ∧ x^2 = 1 then 1 else 0) ≠
+      avg (fun x => if x = 1 then 1 else 0) *
+        avg (fun x => if x^2 = 1 then 1 else 0) := by
+  norm_num
 
 /-!
 Exercise. Suppose X has positive success probability. Show that learning
@@ -562,6 +760,30 @@ theorem pair_probability {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) :
     ring
 
 /-!
+Lemma. Averaging over the four individual record masses gives exactly
+the formula for pairAverage. For a payment based on the total count,
+the two-trial recursion from Chapter 3 gives that same average.
+
+Proof. Substitute each pair of bits into the product law. The two
+equal records contribute squared factors, and the two mixed records
+contribute equal products. To compare with the recursion, split first
+on the initial bit and then on the second. The four final counts are
+0, 1, 1 and 2, so the middle payment occurs twice.
+-/
+
+theorem pair_average_masses (p a b c d : ℝ) :
+    pairAverage p a b c d =
+      pairMass p false false * a + pairMass p false true * b +
+      pairMass p true false * c + pairMass p true true * d := by
+  norm_num [pairMass, pairAverage]
+  ring
+
+theorem pair_average_count (p : ℝ) (f : ℝ → ℝ) :
+    coinAverage p f 2 0 = pairAverage p (f 0) (f 1) (f 1) (f 2) := by
+  norm_num [coinAverage, weightedPair, pairAverage]
+  ring
+
+/-!
 Example. At a defect rate of one fifth, the probability of seeing exactly
 one defect is eight twenty-fifths.
 
@@ -614,6 +836,30 @@ theorem pair_sample_variance (p : ℝ) :
     (1-p) * (0-p)^2 + p * (1-p)^2 = p * (1-p) := by
   unfold pairAverage
   constructor <;> ring
+
+/-!
+Exercise. What if the technician simply copies the first reading into
+the second field? Compare the variance of the reported mean with the
+variance for independent observations when 0 < p < 1.
+
+Hint. List the only two records that remain possible.
+
+Solution. The records 00 and 11 have masses 1 − p and p. The recorded
+mean is the first bit, so its variance is p(1 − p). This is twice
+the independent variance. The gap is strictly positive in the interior
+because both factors are positive.
+-/
+
+theorem duplicate_reading {p : ℝ} (hp : 0 < p) (hu : p < 1) :
+    pairRisk p 0 1 p = p*(1-p) ∧
+    pairAverage p ((0-p)^2) ((1/2-p)^2) ((1/2-p)^2) ((1-p)^2) <
+      pairRisk p 0 1 p := by
+  have hv : pairRisk p 0 1 p = p*(1-p) := by
+    unfold pairRisk weightedPair
+    ring
+  refine ⟨hv, ?_⟩
+  rw [hv, (pair_mean_moments p).2]
+  linarith [mul_pos hp (sub_pos.mpr hu)]
 
 /-!
 Workshop. Find the largest possible variance of the sample mean and
@@ -727,6 +973,83 @@ theorem pair_conditional_order (p : ℝ) (x y : Bool)
   ring
 
 /-!
+Theorem. Fix a count k with positive mass. Every compatible record
+has its order weight as conditional probability. Every incompatible
+record has conditional probability zero.
+
+Proof. A record and its count can occur together only when the count
+equals k. In that case divide the record mass by the count mass and
+apply the preceding exercise. In the other case the intersection is
+empty, contributing zero before and after division.
+-/
+
+theorem order_given_count (p : ℝ) (x y : Bool) (k : ℕ)
+    (hk : 0 < countMass p k) :
+    (if defectCount x y = k then pairMass p x y else 0) / countMass p k =
+      if defectCount x y = k then orderWeight x y else 0 := by
+  by_cases h : defectCount x y = k
+  · rw [if_pos h, if_pos h]
+    subst k
+    exact pair_conditional_order p x y hk
+  · rw [if_neg h, if_neg h, zero_div]
+
+/-!
+Definition. A maximum likelihood estimate chooses an admissible
+parameter at which the observed record has greatest probability.
+For an ordered pair, try the fraction of defects as an estimate.
+Distinguish the two roles of p. Before the experiment p is fixed
+and records vary. After observing the record we vary p to compare
+the proposed models.
+-/
+
+noncomputable def pairFit (x y : Bool) : ℝ := (defectCount x y : ℝ) / 2
+
+/-!
+Theorem. For every ordered pair the observed fraction is admissible
+and uniquely maximizes its likelihood over the closed unit interval.
+
+Proof. For 00 the likelihood is (1 − p)². It reaches one only at zero
+since the deficit p(2 − p) is at least p. For 11 the likelihood p²
+has deficit (1 − p)(1 + p), at least 1 − p. For either mixed pair the
+likelihood is p(1 − p), which falls short of a quarter by (p − 1/2)².
+Thus each maximum is attained only at its corresponding sample fraction.
+This gives a second reason to store the count.
+-/
+
+theorem pair_mle (x y : Bool) {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) :
+    0 ≤ pairFit x y ∧ pairFit x y ≤ 1 ∧
+    pairMass p x y ≤ pairMass (pairFit x y) x y ∧
+    (pairMass p x y = pairMass (pairFit x y) x y ↔ p = pairFit x y) := by
+  have h := mul_nonneg hp (sub_nonneg.mpr hu)
+  have hm : p*(1-p) ≤ 1/4 ∧ (p*(1-p) = 1/4 ↔ p = 1/2) := by
+    refine ⟨by linarith [sq_nonneg (p-1/2)], ?_⟩
+    constructor
+    · intro he
+      have hz : (p-1/2)^2 = 0 := by linarith
+      exact sub_eq_zero.mp (sq_eq_zero_iff.mp hz)
+    · intro he
+      rw [he]
+      norm_num
+  cases x <;> cases y <;> norm_num [pairFit, defectCount, pairMass]
+  · refine ⟨by linarith, ?_⟩
+    constructor
+    · intro he
+      linarith
+    · intro he
+      rw [he]
+      norm_num
+  · rw [mul_comm (1-p)]
+    exact hm
+  · exact hm
+  · refine ⟨by linarith, ?_⟩
+    constructor
+    · intro he
+      linarith
+    · intro he
+      rw [he]
+      norm_num
+
+/-!
 Workshop. Would retaining only the first observation also be sufficient?
 Use defect rates one quarter and three quarters.
 
@@ -739,7 +1062,9 @@ reconstruct this conditional law.
 
 Scope. The count calculation includes the boundary models p equal to zero
 or one through the unconditional factorization. We divide only when the
-conditioning event has strictly positive mass.
+conditioning event has strictly positive mass. Maximizing likelihood
+asks which model fits an observed record. Chapter 7 compares estimates
+by their average error over all records at a fixed parameter.
 -/
 
 theorem first_observation_insufficient :
@@ -752,11 +1077,17 @@ theorem first_observation_insufficient :
 /-!
 ## 7. Point estimates and squared loss
 
+In Chapter 6 the count retained all information about p. Suppose someone
+offers different estimates on the records 01 and 10. Could the order of
+the two reports still help? We need a way to measure the cost of guessing.
+
 An estimator is a statistic used to guess an unknown parameter. Its value
 on the observed record is a point estimate. The bias at p is the expected
 estimate minus p. An estimator with zero bias for every p is unbiased.
 Under squared loss an estimate t incurs cost (t − p)². Its expected cost,
 called risk, lets us compare procedures before seeing the record.
+Throughout this chapter a, b, c and d denote the estimates on 00, 01,
+10 and 11. The true defect rate p ranges over the closed unit interval.
 -/
 
 noncomputable def sampleRisk (p a b c d : ℝ) : ℝ :=
@@ -849,10 +1180,6 @@ Solution. The two middle estimates stay fixed. Substitution gives risk
 to zero it vanishes. The worst risk is therefore one sixteenth, strictly
 less than the one eighth found in Chapter 5. This comparison concerns
 worst risk. At zero the sample mean itself has no error.
-
-Scope. Pooling improves the risk pointwise under the stated assumptions.
-The workshop compares two estimators. It does not minimize worst risk
-over all estimators.
 -/
 
 theorem cautious_worst_risk {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) :
@@ -869,6 +1196,94 @@ theorem cautious_worst_risk {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) :
   · norm_num [sampleRisk, pairAverage]
 
 /-!
+Definition. An estimator is minimax if its worst possible risk is as small
+as any estimator can achieve. We will exhibit an estimator whose risk is
+constant and show that every common upper bound for a competitor's risks
+is at least this constant.
+
+Lemma. Set t equal to half the difference between the square root of two
+and one. Then t lies strictly between zero and one half and solves
+4t² + 4t − 1 = 0.
+
+Proof. The positive square root of two lies between one and two by
+squaring. Substitute 2t + 1 for it in the equation for its square.
+-/
+
+theorem minimax_offset :
+    let t := (Real.sqrt 2 - 1) / 2
+    0 < t ∧ t < 1/2 ∧ 4*t^2 + 4*t - 1 = 0 := by
+  dsimp only
+  have hs := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)
+  have hn := Real.sqrt_nonneg (2 : ℝ)
+  have h₁ : 1 < Real.sqrt 2 := by nlinarith
+  have h₂ : Real.sqrt 2 < 2 := by nlinarith
+  exact ⟨by linarith, by linarith, by nlinarith⟩
+
+/-!
+Theorem. Predict t on 00, one half on each mixed record and 1 − t on
+11. This rule has risk t² at every p.
+
+Proof. At p equal to zero the risk is t². Subtract this value from the
+risk at p and collect the remaining powers of p. Their sum factors as
+p(p − 1)(4t² + 4t − 1)/2. The last factor in parentheses vanishes by
+our choice of t. This calculation explains how to find the offset.
+-/
+
+theorem minimax_constant_risk (p t : ℝ) (ht : 4*t^2 + 4*t - 1 = 0) :
+    sampleRisk p t (1/2) (1/2) (1-t) = t^2 := by
+  calc
+    _ = t^2 + p*(p-1)*(4*t^2 + 4*t - 1)/2 := by
+      unfold sampleRisk pairAverage
+      ring
+    _ = t^2 := by rw [ht]; ring
+
+/-!
+Theorem. No estimator has a strictly smaller worst risk.
+
+Proof. Suppose R bounds the risk of a competing rule a, b, c, d at every
+p. Average its risks at zero, one half and one with respective weights
+t, 1 − 2t and t. The weights are nonnegative and sum to one, so this
+average is at most R. We need a lower bound for the same average.
+
+Collect the contributions of a. The endpoint contributes ta² and the
+middle model contributes (1 − 2t)(a − 1/2)²/4. The coefficient of a² is
+(1 + 2t)/4 and the linear coefficient is −(1 − 2t)/4. Completing the
+square puts the center at t because 2t(1 + 2t) = 1 − 2t. Symmetry puts
+the center for d at 1 − t. The mixed records arise only in the middle
+model, so each of their squares is centered at one half. Dropping these
+four nonnegative squares leaves the value at the proposed estimator.
+That value is t² by constant risk. Thus R is at least t².
+
+Scope. The minimax comparison allows arbitrary real estimates on all four
+records of two independent Bernoulli trials. A smaller worst risk need
+not give a smaller risk at each p. At p equal to zero the sample mean
+already estimates p exactly.
+-/
+
+theorem minimax_pair_bound (a b c d R : ℝ)
+    (bound : ∀ p : ℝ, 0 ≤ p → p ≤ 1 → sampleRisk p a b c d ≤ R) :
+    ((Real.sqrt 2 - 1) / 2)^2 ≤ R := by
+  let t := (Real.sqrt 2 - 1) / 2
+  have ht : 0 < t ∧ t < 1/2 ∧ 4*t^2 + 4*t - 1 = 0 := minimax_offset
+  have hm : 0 ≤ 1-2*t := by linarith [ht.2.1]
+  have h₀ := mul_le_mul_of_nonneg_left (bound 0 le_rfl zero_le_one) ht.1.le
+  have h₁ := mul_le_mul_of_nonneg_left (bound 1 zero_le_one le_rfl) ht.1.le
+  have hmid := mul_le_mul_of_nonneg_left (bound (1/2) (by norm_num) (by norm_num)) hm
+  have hA := mul_nonneg (show 0 ≤ 1+2*t by linarith [ht.1])
+    (add_nonneg (sq_nonneg (a-t)) (sq_nonneg (d-1+t)))
+  have hB := mul_nonneg hm (add_nonneg (sq_nonneg (b-1/2)) (sq_nonneg (c-1/2)))
+  have h : t * sampleRisk 0 a b c d + (1-2*t) * sampleRisk (1/2) a b c d +
+      t * sampleRisk 1 a b c d =
+      t^2 + (1+2*t)*((a-t)^2 + (d-1+t)^2)/4 +
+      (1-2*t)*((b-1/2)^2 + (c-1/2)^2)/4 +
+      (4*t^2+4*t-1)*(2*a-2*d-2*t+1)/8 := by
+    unfold sampleRisk pairAverage
+    ring
+  rw [ht.2.2] at h
+  change t^2 ≤ R
+  linarith only [h, h₀, h₁, hmid, hA, hB]
+
+/-!
 ## 8. Testing with a size constraint
 
 The laboratory must decide whether to flag the line. Compare a null
@@ -879,6 +1294,12 @@ give deterministic decisions. The size of this test is its probability
 of rejection under the null. Its power is the probability of rejection
 under the alternative. A false alarm is a rejection under the null,
 and a miss is a failure to reject under the alternative.
+
+The rejection budget α limits the size. Under the null each record costs
+the same to reject. Under the alternative the record 11 is nine times
+as likely as 00. This suggests spending the budget on 11 first, then on
+the mixed records, then on 00. The following comparisons justify that
+strategy even against competitors that randomize differently on 01 and 10.
 -/
 
 noncomputable def pairSize (a b c d : ℝ) : ℝ := pairAverage (1/2) a b c d
@@ -969,10 +1390,6 @@ Solving gives t = 2α − 1/2, which ranges from zero to one on the
 given interval. This test exhausts the allowance and makes the required
 extreme decisions. Its power attains the ceiling. Every competing test
 with size at most α satisfies the ceiling, proving optimality.
-
-Scope. These hypotheses each specify a single model. The universal bound
-needs only two of the entry constraints. Its construction here covers
-the middle range of sizes, including both endpoints.
 -/
 
 theorem most_powerful_pair {α : ℝ} (hlo : 1/4 ≤ α) (hhi : α ≤ 3/4) :
@@ -995,6 +1412,56 @@ theorem most_powerful_pair {α : ℝ} (hlo : 1/4 ≤ α) (hhi : α ≤ 3/4) :
   exact (pair_power_ceiling ha hd h).1.trans_eq hp.symm
 
 /-!
+Theorem. For a budget α between zero and one quarter the largest possible
+power is 9α/4. Reject with probability 4α on 11 and never elsewhere.
+
+Proof. The proposed entry lies between zero and one. Multiplying it by
+the null and alternative masses gives size α and power 9α/4. For any
+competing rule, subtract its power from nine quarters of its size.
+The shortfall is (8a + 6b + 6c)/16, which is nonnegative. The size
+constraint now yields the required upper bound.
+-/
+
+theorem test_small_budget {α : ℝ} (hlo : 0 ≤ α) (hhi : α ≤ 1/4) :
+    0 ≤ 4*α ∧ 4*α ≤ 1 ∧ pairSize 0 0 0 (4*α) = α ∧
+    pairPower 0 0 0 (4*α) = 9*α/4 ∧
+    ∀ a b c d : ℝ, 0 ≤ a → 0 ≤ b → 0 ≤ c → pairSize a b c d ≤ α →
+      pairPower a b c d ≤ 9*α/4 := by
+  unfold pairSize pairPower pairAverage
+  refine ⟨by linarith, by linarith, by ring, by ring, ?_⟩
+  intro a b c d ha hb hc hs
+  linarith
+
+/-!
+Theorem. For α between three quarters and one the largest power is
+3/4 + α/4. Always reject except on 00, where the rejection probability
+is 4α − 3.
+
+Proof. This entry increases from zero to one. The three certain rejections
+use size 3/4, and the remaining entry uses exactly the unspent allowance.
+Subtract one quarter of size from power. The remainder is
+(2b + 2c + 8d)/16, at most 12/16. The proposed rule attains that
+maximum and spends the full budget. Together the three formulas give a
+continuous polygonal curve with slopes 9/4, 3/4 and 1/4. These are the
+ratios of alternative mass to null mass in decreasing order.
+
+Scope. The three constructions cover every size allowance for the two
+specified hypotheses. Their comparisons assume only the entry constraints
+used in each bound. In an actual randomized test all four entries must be
+probabilities.
+-/
+
+theorem test_large_budget {α : ℝ} (hlo : 3/4 ≤ α) (hhi : α ≤ 1) :
+    0 ≤ 4*α-3 ∧ 4*α-3 ≤ 1 ∧ pairSize (4*α-3) 1 1 1 = α ∧
+    pairPower (4*α-3) 1 1 1 = 3/4 + α/4 ∧
+    ∀ a b c d : ℝ, b ≤ 1 → c ≤ 1 → d ≤ 1 → pairSize a b c d ≤ α →
+      pairPower a b c d ≤ 3/4 + α/4 := by
+  unfold pairSize pairPower pairAverage
+  refine ⟨by linarith, by linarith, by ring, by ring, ?_⟩
+  intro a b c d hb hc hd hs
+  linarith
+
+/-!
 ## 9. Confidence from a single trial
 
 A Bernoulli trial succeeds with probability p and fails with probability
@@ -1003,7 +1470,8 @@ Its coverage at p is the probability, computed before sampling, that the
 reported interval contains p. A confidence level of 1 − α requires coverage
 at least 1 − α for every admissible p.
 
-After failure report the closed interval from 0 to 1 − c. After success
+Fix a cut c between zero and one inclusive. After failure report the
+closed interval from 0 to 1 − c. After success
 report the closed interval from c to 1. Both intervals have length 1 − c.
 For p between zero and one we can count the two outcomes separately.
 -/
@@ -1063,9 +1531,6 @@ Solution. Choose p = (α + c)/2. It lies strictly between α and c,
 and c ≤ 1 − c. Only the failure interval covers p, giving probability
 1 − p strictly below 1 − α. This exhibits a violation even for a very
 small increase of the cut.
-
-Scope. The optimality claim compares only the two closed intervals
-described here, shortened by the same amount at opposite ends.
 -/
 
 theorem trial_larger_cut {α c : ℝ} (ha : 0 ≤ α) (hac : α < c) (hc : c ≤ 1/2) :
@@ -1074,6 +1539,43 @@ theorem trial_larger_cut {α c : ℝ} (ha : 0 ≤ α) (hac : α < c) (hc : c ≤
   unfold trialCoverage
   rw [ite_eq_left (by linarith : (α+c)/2 ≤ 1-c), ite_eq_right (by linarith : ¬ c ≤ (α+c)/2)]
   linarith
+
+/-!
+Theorem. For an error allowance α between zero and one half, the required
+coverage holds at every p exactly when the cut c does not exceed α.
+
+Proof. If c is at most α, use the coverage theorem with c in place of
+α. Its guarantee of 1 − c is at least 1 − α. Conversely, suppose c
+exceeds α. For c at most one half, the parameter from the workshop
+violates the guarantee. For larger c the midpoint has coverage zero,
+while the required level is at least one half.
+
+The same calculation can be read as a test. For a proposed value of p,
+reject it if the observed interval misses it. Under that value, the
+chance of rejection is one minus coverage. A level guarantee for every p
+therefore controls the size of every one of these tests.
+
+Scope. This comparison concerns the two closed intervals shortened by
+equal amounts at opposite ends. Coverage describes the behavior of a
+procedure over repeated samples. It assigns no distribution to p after
+the observation has been made.
+-/
+
+theorem trial_cut_criterion {α c : ℝ} (ha : 0 ≤ α) (hu : α ≤ 1/2)
+    (hc : 0 ≤ c) :
+    (∀ p : ℝ, 0 ≤ p → p ≤ 1 → 1 - α ≤ trialCoverage p c) ↔ c ≤ α := by
+  constructor
+  · intro h
+    by_contra hbad
+    have hac : α < c := lt_of_not_ge hbad
+    by_cases hhalf : c ≤ 1/2
+    · obtain ⟨h₁, h₂, h₃⟩ := trial_larger_cut ha hac hhalf
+      exact (not_le_of_gt h₃) (h _ h₁ h₂)
+    · have hmid := h (1/2) (by norm_num) (by norm_num)
+      rw [trial_gap (lt_of_not_ge hhalf)] at hmid
+      linarith
+  · intro h p hp hp1
+    exact (sub_le_sub_left h 1).trans (trial_confidence hp hp1 hc (h.trans hu)).1
 
 /-!
 ## 10. From mean square error to consistency
@@ -1147,6 +1649,22 @@ theorem risk_coin_ceiling (p : ℝ) :
   · norm_num
 
 /-!
+Corollary. Only a fair coin attains this ceiling.
+
+Proof. Equality forces the square in the preceding solution to vanish.
+A real square vanishes exactly when its base does.
+-/
+
+theorem risk_coin_equality (p : ℝ) :
+    p*(1-p) = 1/4 ↔ p = 1/2 := by
+  constructor
+  · intro h
+    have hz : (p-1/2)^2 = 0 := by nlinarith
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp hz)
+  · rintro rfl
+    norm_num
+
+/-!
 Consistency in probability means that for every positive error tolerance ε
 and probability tolerance δ, the probability of absolute error at least ε
 is below δ for all sufficiently large sample sizes. We test this event by
@@ -1162,10 +1680,6 @@ Solution. Take a natural number N above that quotient. If n ≥ N then
 nδε² exceeds 1/4. A tail probability at least δ would make n times the
 mean square error at least nε²δ by the lemma. This contradicts the
 uniform ceiling. We can choose N before seeing p or the sampling table.
-
-Scope. The rate assumption must be established for the estimator in use.
-The inequality works for arbitrary nonnegative masses. The probability
-interpretation requires total mass one.
 -/
 
 theorem risk_uniform_cutoff {ε δ : ℝ} (he : 0 < ε) (hd : 0 < δ) :
@@ -1185,6 +1699,157 @@ theorem risk_uniform_cutoff {ε δ : ℝ} (he : 0 < ε) (hd : 0 < δ) :
   have total := (mul_le_mul_of_nonneg_left lower (Nat.cast_nonneg n : (0 : ℝ) ≤ n)).trans
     (hr.trans (risk_coin_ceiling p).1)
   exact (not_le_of_gt hcut) total
+
+/-!
+The workshop gives a condition on an estimator. To use it, let us
+actually build the distribution of a sample proportion for any sample
+size and prove the required rate. We keep a separate row for each
+history, even when two histories give the same count.
+
+Definition. Start at count zero with mass one. For each new independent
+trial replace every row of count x and weight w by two rows. Failure
+keeps the count and multiplies the weight by 1 − p. Success raises the
+count by one and multiplies the weight by p. The same split on every
+history expresses the independence assumption.
+-/
+
+noncomputable def splitTrial (p : ℝ) : List (ℝ × ℝ) → List (ℝ × ℝ)
+  | [] => []
+  | (x,w) :: xs => (x,w*(1-p)) :: (x+1,w*p) :: splitTrial p xs
+
+noncomputable def trialCounts (p : ℝ) : ℕ → List (ℝ × ℝ)
+  | 0 => [(0,1)]
+  | n+1 => splitTrial p (trialCounts p n)
+
+/-!
+Lemma. Splitting preserves total mass. If we move the center m to m + p
+at the same time, the sum of weighted squared distances increases by
+p(1 − p) times the old mass.
+
+Proof. The children of each row have masses given by the old mass times
+1 − p and p, whose sum is one. Put z = x − m. Their centered values are
+z − p and z + 1 − p. Combining the squares gives
+(1 − p)(z − p)² + p(z + 1 − p)² = z² + p(1 − p).
+The linear terms cancel because the two displacements have weighted
+average zero. Multiply this identity by the old mass and sum over rows.
+-/
+
+theorem split_trial_moments {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) (m : ℝ)
+    (rows : List (ℝ × ℝ)) :
+    riskSum (fun _ => 1) (splitTrial p rows) = riskSum (fun _ => 1) rows ∧
+    riskSum (fun x => (x-(m+p))^2) (splitTrial p rows) =
+      riskSum (fun x => (x-m)^2) rows + p*(1-p)*riskSum (fun _ => 1) rows := by
+  induction rows with
+  | nil => simp [splitTrial, riskSum]
+  | cons row rows ih =>
+    obtain ⟨x, w⟩ := row
+    simp only [splitTrial, riskSum, abs_mul, abs_of_nonneg hp,
+      abs_of_nonneg (sub_nonneg.mpr hu), ih.1, ih.2]
+    constructor <;> ring
+
+/-!
+Theorem. At size n the total mass is one and the mean squared distance
+of the count from np is np(1 − p).
+
+Proof. The initial row has mass one and distance zero. After each split
+the center increases by p. The lemma preserves mass one and adds exactly
+p(1 − p) to the second moment. Induction completes both calculations.
+-/
+
+theorem trial_count_moments {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) (n : ℕ) :
+    riskSum (fun _ => 1) (trialCounts p n) = 1 ∧
+    riskSum (fun x => (x-(n : ℝ)*p)^2) (trialCounts p n) = (n : ℝ)*p*(1-p) := by
+  induction n with
+  | zero => norm_num [trialCounts, riskSum]
+  | succ n ih =>
+    have h := split_trial_moments hp hu ((n : ℝ)*p) (trialCounts p n)
+    rw [trialCounts, Nat.cast_succ, add_mul, one_mul]
+    refine ⟨h.1.trans ih.1, ?_⟩
+    rw [h.2, ih.2, ih.1]
+    ring
+
+/-!
+Definition. At positive size n the sample proportion replaces each count
+x by x/n and leaves its weight unchanged.
+-/
+
+noncomputable def proportions (n : ℕ) : List (ℝ × ℝ) → List (ℝ × ℝ)
+  | [] => []
+  | (x,w) :: xs => (x/(n : ℝ),w) :: proportions n xs
+
+/-!
+Lemma. The transformation preserves total mass. Multiplying its mean
+square error by n² recovers the count's second moment about np.
+
+Proof. Each row keeps its weight. Since n is positive we have
+n(x/n − p) = x − np. Square, multiply by the weight and add.
+-/
+
+theorem proportion_scale {n : ℕ} (hn : 0 < n) (p : ℝ) (rows : List (ℝ × ℝ)) :
+    riskSum (fun _ => 1) (proportions n rows) = riskSum (fun _ => 1) rows ∧
+    (n : ℝ)^2 * riskSum (fun x => (x-p)^2) (proportions n rows) =
+      riskSum (fun x => (x-(n : ℝ)*p)^2) rows := by
+  have hn' : (n : ℝ) ≠ 0 := (show (0 : ℝ) < n from Nat.cast_pos.mpr hn).ne'
+  induction rows with
+  | nil => simp [proportions, riskSum]
+  | cons row rows ih =>
+    obtain ⟨x, w⟩ := row
+    constructor
+    · simp only [proportions, riskSum, ih.1]
+    · simp only [proportions, riskSum]
+      rw [mul_add, ih.2]
+      have h : (n : ℝ) * (x / (n : ℝ) - p) = x - (n : ℝ)*p := by
+        rw [mul_sub, mul_div_cancel₀ _ hn']
+      rw [mul_left_comm ((n : ℝ)^2) |w|, ← mul_pow, h]
+
+/-!
+Theorem. For n positive the sampling table of the proportion has mass
+one. Its mean square error multiplied by n is exactly p(1 − p).
+
+Proof. By the last two results, n² times the error is np(1 − p).
+Cancel one factor of n. Mass is preserved in both constructions.
+-/
+
+theorem proportion_rate {n : ℕ} (hn : 0 < n) {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) :
+    riskSum (fun _ => 1) (proportions n (trialCounts p n)) = 1 ∧
+    (n : ℝ) * riskSum (fun x => (x-p)^2) (proportions n (trialCounts p n)) =
+      p*(1-p) := by
+  have h := proportion_scale hn p (trialCounts p n)
+  have k := trial_count_moments hp hu n
+  refine ⟨h.1.trans k.1, ?_⟩
+  apply mul_left_cancel₀ (show (0 : ℝ) < n from Nat.cast_pos.mpr hn).ne'
+  rw [← mul_assoc, ← pow_two, h.2, k.2, mul_assoc]
+
+/-!
+Theorem. The sample proportion is uniformly consistent over the entire
+unit interval. For every ε and δ strictly positive there is a positive
+cutoff N such that at every size n at least N, for every p, the
+probability of absolute error at least ε is less than δ.
+
+Proof. Raise the workshop cutoff to at least one, so the rate theorem
+applies. The event used there is exactly the event we want. Squaring
+preserves order on nonnegative numbers and the square of the absolute
+error is the squared error. The same cutoff therefore works for every p,
+including the boundary probabilities zero and one.
+
+Scope. The sampling theorem concerns independent Bernoulli trials at a
+common rate. The finite tail bound also applies to other estimators.
+For those estimators a probability interpretation requires mass one, and
+the rate assumption must be justified separately.
+-/
+
+theorem proportion_uniform_consistency {ε δ : ℝ} (he : 0 < ε) (hd : 0 < δ) :
+    ∃ N : ℕ, 0 < N ∧ ∀ n : ℕ, N ≤ n → ∀ p : ℝ, 0 ≤ p → p ≤ 1 →
+      riskSum (fun x => if ε ≤ |x-p| then 1 else 0)
+        (proportions n (trialCounts p n)) < δ := by
+  obtain ⟨N, hN⟩ := risk_uniform_cutoff he hd
+  refine ⟨N+1, Nat.succ_pos _, ?_⟩
+  intro n hn p hp hu
+  have hpos : 0 < n := lt_of_lt_of_le (Nat.succ_pos N) hn
+  have h := hN n ((Nat.le_succ N).trans hn) p _ (proportion_rate hpos hp hu).2.le
+  have event (x : ℝ) : ε ≤ |x-p| ↔ ε^2 ≤ (x-p)^2 := by
+    rw [← sq_le_sq₀ he.le (abs_nonneg (x-p)), sq_abs]
+  simpa only [event] using h
 
 /-!
 ## 11. Variation within and between groups
@@ -1286,10 +1951,6 @@ Solution. The correction increases the second mean by t and cancels in
 the second difference. Thus W is invariant. The new B vanishes exactly
 when the second mean plus t equals the first mean, which uniquely
 determines t as the first mean minus the second.
-
-Scope. This balanced design has two observations per group. These
-identities describe observed variation. A significance test would also
-require a sampling model for the measurements.
 -/
 
 theorem lab_calibration (a b c d t : ℝ) :
@@ -1300,6 +1961,49 @@ theorem lab_calibration (a b c d t : ℝ) :
   · ring
   · rw [sq_eq_zero_iff]
     constructor <;> intro h <;> linarith
+
+/-!
+Theorem. Compare two prediction rules. The first uses a separate fitted
+value for each laboratory. The second requires a single fitted value
+for all four measurements. The least possible losses are W and W + B,
+respectively. Requiring a common fit therefore costs exactly B.
+
+Proof. Give the first laboratory any prediction x and the second any
+prediction y. The pair identity writes the total loss as W plus twice
+the sum of the squared distances of x and y from their respective means.
+Those two squares vanish at the separate means. For a common prediction
+z, write z as the grand mean plus a displacement. Expanding the four
+squares cancels the linear terms because deviations from the grand mean
+sum to zero. This leaves W + B plus four times the squared displacement.
+The grand mean makes this last penalty vanish.
+
+Scope. Each group has exactly two observations. The gain from fitting
+the groups separately is descriptive. Testing whether the gain can be
+explained by chance also requires a sampling model.
+-/
+
+noncomputable def labLoss (a b c d x y : ℝ) : ℝ :=
+  (a-x)^2 + (b-x)^2 + ((c-y)^2 + (d-y)^2)
+
+theorem lab_fit_cost (a b c d x y z : ℝ) :
+    let m := (a+b+c+d)/4
+    labWithin a b c d ≤ labLoss a b c d x y ∧
+    labLoss a b c d ((a+b)/2) ((c+d)/2) = labWithin a b c d ∧
+    labWithin a b c d + labBetween a b c d ≤ labLoss a b c d z z ∧
+    labLoss a b c d m m = labWithin a b c d + labBetween a b c d := by
+  dsimp only
+  refine ⟨?_, ?_, ?_, lab_anova a b c d⟩
+  · unfold labLoss labWithin
+    rw [lab_pair_split, lab_pair_split c d]
+    linarith [sq_nonneg ((a+b)/2-x), sq_nonneg ((c+d)/2-y)]
+  · unfold labLoss labWithin
+    ring
+  · have h : labLoss a b c d z z = labWithin a b c d +
+        labBetween a b c d + 4*(z-(a+b+c+d)/4)^2 := by
+      unfold labLoss labWithin labBetween
+      ring
+    rw [h]
+    linarith [sq_nonneg (z-(a+b+c+d)/4)]
 
 /-!
 ## 12. Fitting a line at three design points
@@ -1364,6 +2068,22 @@ theorem line_three_readings :
   norm_num [lineLoss]
 
 /-!
+Example. Read the residual diagram with responses 0, 4 and 2. The line
+has intercept two and slope one, with total loss six.
+
+Proof. The sum of responses is six and the change between the endpoints
+is two. The three fitted values are 1, 2 and 3. Subtracting these from
+the observations gives residuals −1, 2 and −1. The outside residuals
+agree and all three sum to zero. Their squares sum to 1 + 4 + 1.
+-/
+
+theorem line_diagram :
+    (0+4+2 : ℝ)/3 = 2 ∧ (2-0 : ℝ)/2 = 1 ∧
+    (0-(2-1) : ℝ) = -1 ∧ (4-2 : ℝ) = 2 ∧ (2-(2+1) : ℝ) = -1 ∧
+    lineLoss 0 4 2 2 1 = 6 := by
+  norm_num [lineLoss]
+
+/-!
 Exercise. Can a different line tie the least squares fit?
 
 Hint. Apply the loss increase identity to the differences of coefficients.
@@ -1400,10 +2120,6 @@ The second difference of the residuals is therefore 6r. Subtracting
 the fitted line preserves the second difference, so r = (u − 2v + w)/6.
 The minimum loss is 6r² and vanishes exactly when v is the average
 of the outside responses.
-
-Scope. We have solved the fixed design problem exactly. A departure
-from linearity in three noisy readings can arise from sampling error.
-Interpreting the residual as evidence for curvature needs an error model.
 -/
 
 theorem line_second_difference (u v w : ℝ) :
@@ -1421,5 +2137,42 @@ theorem line_second_difference (u v w : ℝ) :
   · intro h
     rw [show u-2*v+w = 0 by linarith]
     norm_num
+
+/-!
+Theorem. Suppose another line increases the fitted intercept by h and the
+slope by k. At any input x its prediction differs by h + xk. The square
+of that difference is at most the increase in loss times 1/3 + x²/2.
+Equality holds exactly when 3xh = 2k.
+
+Proof. Substitute 3h² + 2k² for the increase in loss. Multiply the
+proposed bound out and subtract the squared prediction change. What
+remains is (3xh − 2k)²/6. This is nonnegative, and vanishes exactly
+under the stated condition. Thus a small loss increase constrains the
+prediction most tightly at the center. Far from the observed inputs,
+a change in slope can have a much larger effect.
+
+Scope. This is a deterministic comparison of fitted lines. Neither the
+prediction bound nor the observed second difference quantifies sampling
+uncertainty without an additional error model.
+-/
+
+theorem line_prediction_bound (u v w h k x : ℝ) :
+    let a := (u+v+w)/3
+    let b := (w-u)/2
+    let gain := lineLoss u v w (a+h) (b+k) - lineLoss u v w a b
+    (h+x*k)^2 ≤ (1/3+x^2/2)*gain ∧
+    ((h+x*k)^2 = (1/3+x^2/2)*gain ↔ 3*x*h = 2*k) := by
+  dsimp only
+  rw [(line_loss_increase u v w h k).1]
+  have hid : (1/3+x^2/2)*(3*h^2+2*k^2) = (h+x*k)^2 + (3*x*h-2*k)^2/6 := by ring
+  constructor
+  · linarith [sq_nonneg (3*x*h-2*k)]
+  · constructor
+    · intro he
+      have hz : (3*x*h-2*k)^2 = 0 := by linarith
+      exact sub_eq_zero.mp (sq_eq_zero_iff.mp hz)
+    · intro he
+      rw [sub_eq_zero.mpr he] at hid
+      linarith
 
 end MathBooks.Inference

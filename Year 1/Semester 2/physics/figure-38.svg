@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The line through two measured points gives a slope and a threshold. The dashed extension lies outside the emitting regime.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M63.00 156.00L437.00 156.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M63.00 156.00L63.00 27.00" stroke="#162F43" stroke-width="1.2"/>
+<text x="98" y="21" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">energy</text>
+<text x="401" y="173" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">frequency</text>
+<path d="M147.00 156.00L414.00 28.00" stroke="#006D68" stroke-width="2.2"/>
+<path d="M75.00 190.52L81.00 187.64" stroke="#B6432C" stroke-width="1.2"/>
+<path d="M87.00 184.77L93.00 181.89" stroke="#B6432C" stroke-width="1.2"/>
+<path d="M99.00 179.01L105.00 176.13" stroke="#B6432C" stroke-width="1.2"/>
+<path d="M111.00 173.26L117.00 170.38" stroke="#B6432C" stroke-width="1.2"/>
+<path d="M123.00 167.51L129.00 164.63" stroke="#B6432C" stroke-width="1.2"/>
+<path d="M135.00 161.75L141.00 158.88" stroke="#B6432C" stroke-width="1.2"/>
+<circle cx="216" cy="122.92134831460675" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="197" y="111.92134831460675" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(a, x)</text>
+<circle cx="358" cy="54.84644194756555" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="339" y="43.84644194756555" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(b, y)</text>
+<text x="162" y="176" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">threshold</text>
+<text x="340" y="135" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">slope = (y − x)/(b − a)</text>
+</svg>

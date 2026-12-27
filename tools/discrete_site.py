@@ -33,6 +33,13 @@ def table(lesson, *, verso=False):
 def reader_sections(folder):
     meta = json.loads(MAP.read_text(encoding="utf-8"))
     sections = [[] for _ in range(1+len(meta["chapters"]))]
+    captions = json.loads((SOURCE.parents[1] / "web/first-year/Discrete/captions.json").read_text(encoding="utf-8"))
+    for number, caption in captions.items():
+        caption = escape(caption)
+        sections[int(number)].append(f'<figure class="study-figure"><img src="books/Discrete-{number}.svg" '
+                                     f'alt="{caption}"/><figcaption>{caption}</figcaption></figure>')
+    sections[7].append('<p><a href="verification/Discrete/workshop.html">Probability workshop · '
+                       'Where do the flags come from?</a></p>')
     for k,p,n,lesson,name in stream():
         out = sections[n]
         t = escape(p)
@@ -77,6 +84,7 @@ def stage(out, report):
              '<title>Proof index · Discrete Mathematics</title><link rel="stylesheet" href="../../books.css">',
              '<main class="proof-index"><a href="../../read/discrete/">← Discrete Mathematics</a>',
              '<h1>Proof index</h1>',
+             '<p><a href="workshop.html">Additional proof workshop on conditional probability</a></p>',
              f'<p>{report["lessons"]} lessons · {report["exercises"]} exercises · '
              f'{len(report["declarations"])} checked declarations · {escape(report["toolchain"])}</p>',
              '<p><a href="Discrete.zip">Complete Lean project</a> · '

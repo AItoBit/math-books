@@ -42,10 +42,9 @@ Choose a title to open its Verso edition. The chapter links open the
 corresponding pages of each book. Hover over a live tactic for its proof state.
 
 Linear Algebra includes seven reading routes, 628 solved exercises and a
-[proof index](verification/LinearAlgebra/). [Statistics](verification/Statistics/) and
-[Discrete Mathematics](verification/Discrete/) include the English arguments,
-solved exercises and checked declarations for 259 and 392 results respectively.
-
+[proof index](verification/LinearAlgebra/). Discrete Mathematics includes [392 proofs](verification/Discrete/).
+Calculus II pairs [194 statements and proofs](verification/Calculus/) with 73 practice problems.
+Statistics has [259 numbered results](verification/Statistics/), including 142 solved exercises.
 The second-semester [course on vector spaces and tensors](read/operators/)
 includes 72 lessons, nine workshops and a [proof index](verification/Operators/)
 for all 369 results. Physics offers 48 chapters with 96 exercises,

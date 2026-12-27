@@ -16,11 +16,12 @@ from urllib.parse import urlsplit
 import year4
 import check_linear
 import first_year
+import statistics_site
+import operators
 import check_discrete
 import discrete_site
 import physics
 import linear_site
-import operators
 import catalog
 import library
 
@@ -155,6 +156,10 @@ def verify():
         for href in doc.links:
             if href.startswith("books/"):
                 path, anchor = href.split("#")
+                if module == "CalculusPractice" and path == "books/Calculus.pdf":
+                    if not re.fullmatch(r"page=[0-9]+", anchor) or not 1 <= int(anchor[5:]) <= BOOKS["Calculus"][1]:
+                        raise ValueError(href)
+                    continue
                 if path != f"books/{module}.pdf" or not re.fullmatch(r"page=[0-9]+", anchor):
                     raise ValueError(href)
                 page_links.append(int(anchor[5:]))
@@ -194,11 +199,14 @@ if __name__ == "__main__":
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
     modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
-                     | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(physics.dependencies()))
+                     | set(check_linear.dependencies()) | set(first_year.dependencies())
+                     | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
-    linear_report = check_linear.check()
     operator_report = operators.audit()
+    year_one = first_year.audit()
+    workshops = first_year.check_workshops()
+    linear_report = check_linear.check()
     physics_report = physics.check()
     year2.check()
     report = third_year.audit()
@@ -213,9 +221,10 @@ if __name__ == "__main__":
     stage_sources()
     stage_courses(OUT, report)
     linear_site.stage(OUT, linear_report)
-    first_year.publish(OUT)
-    discrete_site.stage(OUT, check_discrete.verify())
+    first_year.stage(OUT, year_one, workshops)
+    statistics_site.publish(OUT)
     operators.stage(OUT, operator_report)
+    discrete_site.stage(OUT, check_discrete.verify())
     physics.stage(OUT, physics_report)
     for module, volume in report["books"].items():
         route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())

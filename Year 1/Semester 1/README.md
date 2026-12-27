@@ -68,25 +68,25 @@ Each part contains ten chapters. The reading guide covers notation and seven rou
 
 ## Statistics with Lean 4
 
-([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/)) ([PDF](Statistics_with_Lean_4.pdf)) ([Lean source](../../MathBooks/Statistics.lean))
+([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/)) ([PDF](Statistics_with_Lean_4.pdf)) ([Lean source](../../MathBooks/Statistics.lean)) · [Read](https://aitobit.github.io/math-books/read/statistics/) · [EPUB](https://aitobit.github.io/math-books/read/statistics/Statistics.epub) · [Proof index](https://aitobit.github.io/math-books/verification/Statistics/)
 
-- Chapter 1 · Distributions and measurement ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#1______-Distributions-and-measurement)) ([Lean source](../../MathBooks/Statistics.lean#L17))
-- Chapter 2 · Relationships between variables ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#2______-Relationships-between-variables)) ([Lean source](../../MathBooks/Statistics.lean#L47))
-- Chapter 3 · Designing a study ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#3______-Designing-a-study)) ([Lean source](../../MathBooks/Statistics.lean#L77))
-- Chapter 4 · Probability and random variation ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#4______-Probability-and-random-variation)) ([Lean source](../../MathBooks/Statistics.lean#L109))
-- Chapter 5 · Sampling distributions ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#5______-Sampling-distributions)) ([Lean source](../../MathBooks/Statistics.lean#L138))
-- Chapter 6 · Confidence, tests and decisions ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#6______-Confidence___-tests-and-decisions)) ([Lean source](../../MathBooks/Statistics.lean#L164))
-- Chapter 7 · Comparing means and spreads ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#7______-Comparing-means-and-spreads)) ([Lean source](../../MathBooks/Statistics.lean#L191))
-- Chapter 8 · Estimating success rates ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#8______-Estimating-success-rates)) ([Lean source](../../MathBooks/Statistics.lean#L220))
-- Chapter 9 · Counts, independence and fit ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#9______-Counts___-independence-and-fit)) ([Lean source](../../MathBooks/Statistics.lean#L248))
-- Chapter 10 · Regression inference and prediction ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#10______-Regression-inference-and-prediction)) ([Lean source](../../MathBooks/Statistics.lean#L275))
-- Chapter 11 · Multiple regression ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#11______-Multiple-regression)) ([Lean source](../../MathBooks/Statistics.lean#L309))
-- Chapter 12 · One-way analysis of variance ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#12______-One-way-analysis-of-variance)) ([Lean source](../../MathBooks/Statistics.lean#L335))
-- Chapter 13 · Two-way analysis of variance ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#13______-Two-way-analysis-of-variance)) ([Lean source](../../MathBooks/Statistics.lean#L363))
-- Chapter 14 · Logistic regression ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#14______-Logistic-regression)) ([Lean source](../../MathBooks/Statistics.lean#L390))
-- Chapter 15 · Rank-based tests ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#15______-Rank-based-tests)) ([Lean source](../../MathBooks/Statistics.lean#L415))
-- Chapter 16 · Bootstrap and permutation methods ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#16______-Bootstrap-and-permutation-methods)) ([Lean source](../../MathBooks/Statistics.lean#L445))
-- Chapter 17 · Process control and capability ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/#17______-Process-control-and-capability)) ([Lean source](../../MathBooks/Statistics.lean#L474))
+- Chapter 1 · Distributions and measurement ([Read](https://aitobit.github.io/math-books/read/statistics/1/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=1)) ([Lean source](../../MathBooks/Statistics.lean#L38))
+- Chapter 2 · Relationships between variables ([Read](https://aitobit.github.io/math-books/read/statistics/2/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=2)) ([Lean source](../../MathBooks/Statistics.lean#L390))
+- Chapter 3 · Designing a study ([Read](https://aitobit.github.io/math-books/read/statistics/3/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=3)) ([Lean source](../../MathBooks/Statistics.lean#L978))
+- Chapter 4 · Probability and random variation ([Read](https://aitobit.github.io/math-books/read/statistics/4/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=4)) ([Lean source](../../MathBooks/Statistics.lean#L1383))
+- Chapter 5 · Sampling distributions ([Read](https://aitobit.github.io/math-books/read/statistics/5/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=5)) ([Lean source](../../MathBooks/Statistics.lean#L1813))
+- Chapter 6 · Confidence, tests and decisions ([Read](https://aitobit.github.io/math-books/read/statistics/6/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=6)) ([Lean source](../../MathBooks/Statistics.lean#L2204))
+- Chapter 7 · Comparing means and spreads ([Read](https://aitobit.github.io/math-books/read/statistics/7/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=7)) ([Lean source](../../MathBooks/Statistics.lean#L2585))
+- Chapter 8 · Estimating success rates ([Read](https://aitobit.github.io/math-books/read/statistics/8/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=8)) ([Lean source](../../MathBooks/Statistics.lean#L2927))
+- Chapter 9 · Counts, independence and fit ([Read](https://aitobit.github.io/math-books/read/statistics/9/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=9)) ([Lean source](../../MathBooks/Statistics.lean#L3181))
+- Chapter 10 · Regression inference and prediction ([Read](https://aitobit.github.io/math-books/read/statistics/10/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=10)) ([Lean source](../../MathBooks/Statistics.lean#L3532))
+- Chapter 11 · Multiple regression ([Read](https://aitobit.github.io/math-books/read/statistics/11/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=11)) ([Lean source](../../MathBooks/Statistics.lean#L3764))
+- Chapter 12 · One-way analysis of variance ([Read](https://aitobit.github.io/math-books/read/statistics/12/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=12)) ([Lean source](../../MathBooks/Statistics.lean#L3988))
+- Chapter 13 · Two-way analysis of variance ([Read](https://aitobit.github.io/math-books/read/statistics/13/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=13)) ([Lean source](../../MathBooks/Statistics.lean#L4226))
+- Chapter 14 · Logistic regression ([Read](https://aitobit.github.io/math-books/read/statistics/14/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=14)) ([Lean source](../../MathBooks/Statistics.lean#L4452))
+- Chapter 15 · Rank-based tests ([Read](https://aitobit.github.io/math-books/read/statistics/15/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=15)) ([Lean source](../../MathBooks/Statistics.lean#L4715))
+- Chapter 16 · Bootstrap and permutation methods ([Read](https://aitobit.github.io/math-books/read/statistics/16/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=16)) ([Lean source](../../MathBooks/Statistics.lean#L5023))
+- Chapter 17 · Process control and capability ([Read](https://aitobit.github.io/math-books/read/statistics/17/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=17)) ([Lean source](../../MathBooks/Statistics.lean#L5432))
 
 ## Statistics practice booklet
 

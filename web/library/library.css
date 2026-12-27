@@ -276,3 +276,19 @@ summary::marker { font-size: .85em }
   .lean pre { white-space: pre-wrap }
   .volume { break-inside: avoid }
 }
+
+/* Each chapter keeps a single reading link alongside its alternate editions. */
+.book-main .chapters li { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1rem;
+  padding:.95rem 0; border-top:1px solid var(--rule) }
+.book-main .chapters a { border:0; padding:0 }
+.book-main .chapters li > a { flex:1 1 17rem }
+.chapter-editions { display:flex; gap:1rem }
+.book-main .chapter-editions a, .study-paths summary, .prose .print-links, .prose .proof-record {
+  font:550 .88rem/1.5 var(--ui); color:var(--teal) }
+.study-paths p { color:var(--muted); font-size:.94rem }
+.study-paths summary { padding:.42rem 0 }
+.study-paths ol { list-style:none; padding-left:1rem }
+.study-paths li { margin:.4rem 0 }
+.prose .print-links { display:inline-block; padding-left:1em; font-weight:400; font-size:.8rem }
+.prose .proof-record { margin-left:.9rem }
+.prose :target { scroll-margin-top:2rem; background:var(--tint) }

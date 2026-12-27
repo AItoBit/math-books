@@ -292,3 +292,10 @@ summary::marker { font-size: .85em }
 .prose .print-links { display:inline-block; padding-left:1em; font-weight:400; font-size:.8rem }
 .prose .proof-record { margin-left:.9rem }
 .prose :target { scroll-margin-top:2rem; background:var(--tint) }
+
+/* Preserve row and column relationships on narrow screens. */
+.discrete-table { overflow-x: auto; margin: 1.5em 0; }
+.discrete-table table { width: 100%; border-collapse: collapse; font: .94rem/1.5 system-ui, sans-serif; }
+.discrete-table :is(th,td) { text-align: left; padding: .5em .7em; border-bottom: 1px solid currentColor; }
+.discrete-table thead { background: #153449; color: white; }
+.discrete-table caption { font-size: .92em; padding: .5em 0; caption-side: bottom; text-align: left; }

@@ -4,7 +4,7 @@
 
 All page numbers refer to the [PDF at commit 3423ef3](https://github.com/AItoBit/math-books/blob/3423ef3c82db3797e6fd0526381cb4e44d1a6f6c/Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf). Each row is an editing instruction for that edition. Keep the two-page pairing of an argument and a problem set, the explicit witnesses, and the many counterexamples. These let a beginner check a small claim before tackling a general one.
 
-**Update after the review.** [PR #9](https://github.com/AItoBit/math-books/pull/9) restored the 376 numbered results to the live Lean 4.36 edition. Its [proof index](https://aitobit.github.io/math-books/verification/Discrete/) covers all 94 lessons. The comparison with the shorter companion below is historical. The page references still apply to the original PDF.
+**Update after the review.** [The second edition](https://github.com/AItoBit/math-books/pull/16) now includes 392 checked results, 94 lessons and 188 solved exercises. Its [proof index](https://aitobit.github.io/math-books/verification/Discrete/) and full Lean project replace the short companion. Use the original PDF linked above for the page references in this review.
 
 ### Before the next printing
 

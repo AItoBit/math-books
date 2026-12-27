@@ -2,7 +2,7 @@
 
 [Browse the library](https://aitobit.github.io/math-books/read/) · [All books in Verso](https://aitobit.github.io/math-books/)
 
-Read a chapter online, open it in Verso or jump to its first line in Lean. Each book also has PDF and EPUB downloads. Linear Algebra and Physics include chapter downloads and a proof index.
+Read a chapter online, open it in Verso or jump to its first line in Lean. Each book also has PDF and EPUB downloads. Discrete Mathematics, Linear Algebra and Physics include chapter downloads and a proof index.
 
 ## Discrete Mathematics with Lean 4
 
@@ -10,19 +10,21 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 
 | Chapter | Reader | Verso | Proofs |
 | --- | --- | --- | --- |
-| 1. Logic and proofs | [Read chapter](https://aitobit.github.io/math-books/read/discrete/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=1) | [Lean source](MathBooks/Discrete.lean#L26) |
-| 2. Sets, functions and matrices | [Read chapter](https://aitobit.github.io/math-books/read/discrete/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=2) | [Lean source](MathBooks/Discrete.lean#L709) |
-| 3. Algorithms and growth | [Read chapter](https://aitobit.github.io/math-books/read/discrete/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=3) | [Lean source](MathBooks/Discrete.lean#L1299) |
-| 4. Number theory and cryptography | [Read chapter](https://aitobit.github.io/math-books/read/discrete/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=4) | [Lean source](MathBooks/Discrete.lean#L1654) |
-| 5. Induction and recursion | [Read chapter](https://aitobit.github.io/math-books/read/discrete/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=5) | [Lean source](MathBooks/Discrete.lean#L2160) |
-| 6. Counting | [Read chapter](https://aitobit.github.io/math-books/read/discrete/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=6) | [Lean source](MathBooks/Discrete.lean#L2638) |
-| 7. Discrete probability | [Read chapter](https://aitobit.github.io/math-books/read/discrete/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=7) | [Lean source](MathBooks/Discrete.lean#L3223) |
-| 8. Advanced counting techniques | [Read chapter](https://aitobit.github.io/math-books/read/discrete/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=8) | [Lean source](MathBooks/Discrete.lean#L3597) |
-| 9. Relations | [Read chapter](https://aitobit.github.io/math-books/read/discrete/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=9) | [Lean source](MathBooks/Discrete.lean#L4197) |
-| 10. Graphs | [Read chapter](https://aitobit.github.io/math-books/read/discrete/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=10) | [Lean source](MathBooks/Discrete.lean#L4741) |
-| 11. Trees | [Read chapter](https://aitobit.github.io/math-books/read/discrete/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=11) | [Lean source](MathBooks/Discrete.lean#L5490) |
-| 12. Boolean algebra | [Read chapter](https://aitobit.github.io/math-books/read/discrete/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=12) | [Lean source](MathBooks/Discrete.lean#L6046) |
-| 13. Models of computation | [Read chapter](https://aitobit.github.io/math-books/read/discrete/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=13) | [Lean source](MathBooks/Discrete.lean#L6425) |
+| 1. Logic and proofs | [Read chapter](https://aitobit.github.io/math-books/read/discrete/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=1) | [Lean source](MathBooks/Discrete.lean#L36) |
+| 2. Sets, functions and matrices | [Read chapter](https://aitobit.github.io/math-books/read/discrete/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=2) | [Lean source](MathBooks/Discrete.lean#L863) |
+| 3. Algorithms and growth | [Read chapter](https://aitobit.github.io/math-books/read/discrete/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=3) | [Lean source](MathBooks/Discrete.lean#L1559) |
+| 4. Number theory and cryptography | [Read chapter](https://aitobit.github.io/math-books/read/discrete/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=4) | [Lean source](MathBooks/Discrete.lean#L1975) |
+| 5. Induction and recursion | [Read chapter](https://aitobit.github.io/math-books/read/discrete/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=5) | [Lean source](MathBooks/Discrete.lean#L2589) |
+| 6. Counting | [Read chapter](https://aitobit.github.io/math-books/read/discrete/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=6) | [Lean source](MathBooks/Discrete.lean#L3162) |
+| 7. Discrete probability | [Read chapter](https://aitobit.github.io/math-books/read/discrete/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=7) | [Lean source](MathBooks/Discrete.lean#L3959) |
+| 8. Advanced counting techniques | [Read chapter](https://aitobit.github.io/math-books/read/discrete/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=8) | [Lean source](MathBooks/Discrete.lean#L4500) |
+| 9. Relations | [Read chapter](https://aitobit.github.io/math-books/read/discrete/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=9) | [Lean source](MathBooks/Discrete.lean#L5269) |
+| 10. Graphs | [Read chapter](https://aitobit.github.io/math-books/read/discrete/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=10) | [Lean source](MathBooks/Discrete.lean#L5968) |
+| 11. Trees | [Read chapter](https://aitobit.github.io/math-books/read/discrete/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=11) | [Lean source](MathBooks/Discrete.lean#L6861) |
+| 12. Boolean algebra | [Read chapter](https://aitobit.github.io/math-books/read/discrete/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=12) | [Lean source](MathBooks/Discrete.lean#L7508) |
+| 13. Models of computation | [Read chapter](https://aitobit.github.io/math-books/read/discrete/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=13) | [Lean source](MathBooks/Discrete.lean#L7973) |
+| 14. Mathematical toolkit | [Read chapter](https://aitobit.github.io/math-books/read/discrete/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=14) | [Lean source](MathBooks/Discrete.lean#L8537) |
+| 15. Further proofs | [Read chapter](https://aitobit.github.io/math-books/read/discrete/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=15) | [Lean source](MathBooks/Discrete.lean#L8827) |
 
 ## Linear Algebra
 
@@ -185,18 +187,18 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 | 3. Designing a study | [Read chapter](https://aitobit.github.io/math-books/read/statistics/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=3) | [Lean source](MathBooks/Statistics.lean#L978) |
 | 4. Probability and random variation | [Read chapter](https://aitobit.github.io/math-books/read/statistics/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=4) | [Lean source](MathBooks/Statistics.lean#L1383) |
 | 5. Sampling distributions | [Read chapter](https://aitobit.github.io/math-books/read/statistics/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=5) | [Lean source](MathBooks/Statistics.lean#L1813) |
-| 6. Confidence, tests and decisions | [Read chapter](https://aitobit.github.io/math-books/read/statistics/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=6) | [Lean source](MathBooks/Statistics.lean#L2196) |
-| 7. Comparing means and spreads | [Read chapter](https://aitobit.github.io/math-books/read/statistics/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=7) | [Lean source](MathBooks/Statistics.lean#L2577) |
-| 8. Estimating success rates | [Read chapter](https://aitobit.github.io/math-books/read/statistics/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=8) | [Lean source](MathBooks/Statistics.lean#L2919) |
-| 9. Counts, independence and fit | [Read chapter](https://aitobit.github.io/math-books/read/statistics/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=9) | [Lean source](MathBooks/Statistics.lean#L3173) |
-| 10. Regression inference and prediction | [Read chapter](https://aitobit.github.io/math-books/read/statistics/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=10) | [Lean source](MathBooks/Statistics.lean#L3524) |
-| 11. Multiple regression | [Read chapter](https://aitobit.github.io/math-books/read/statistics/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=11) | [Lean source](MathBooks/Statistics.lean#L3756) |
-| 12. One-way analysis of variance | [Read chapter](https://aitobit.github.io/math-books/read/statistics/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=12) | [Lean source](MathBooks/Statistics.lean#L3980) |
-| 13. Two-way analysis of variance | [Read chapter](https://aitobit.github.io/math-books/read/statistics/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=13) | [Lean source](MathBooks/Statistics.lean#L4218) |
-| 14. Logistic regression | [Read chapter](https://aitobit.github.io/math-books/read/statistics/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=14) | [Lean source](MathBooks/Statistics.lean#L4444) |
-| 15. Rank-based tests | [Read chapter](https://aitobit.github.io/math-books/read/statistics/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=15) | [Lean source](MathBooks/Statistics.lean#L4707) |
-| 16. Bootstrap and permutation methods | [Read chapter](https://aitobit.github.io/math-books/read/statistics/16/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=16) | [Lean source](MathBooks/Statistics.lean#L5015) |
-| 17. Process control and capability | [Read chapter](https://aitobit.github.io/math-books/read/statistics/17/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=17) | [Lean source](MathBooks/Statistics.lean#L5424) |
+| 6. Confidence, tests and decisions | [Read chapter](https://aitobit.github.io/math-books/read/statistics/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=6) | [Lean source](MathBooks/Statistics.lean#L2204) |
+| 7. Comparing means and spreads | [Read chapter](https://aitobit.github.io/math-books/read/statistics/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=7) | [Lean source](MathBooks/Statistics.lean#L2585) |
+| 8. Estimating success rates | [Read chapter](https://aitobit.github.io/math-books/read/statistics/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=8) | [Lean source](MathBooks/Statistics.lean#L2927) |
+| 9. Counts, independence and fit | [Read chapter](https://aitobit.github.io/math-books/read/statistics/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=9) | [Lean source](MathBooks/Statistics.lean#L3181) |
+| 10. Regression inference and prediction | [Read chapter](https://aitobit.github.io/math-books/read/statistics/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=10) | [Lean source](MathBooks/Statistics.lean#L3532) |
+| 11. Multiple regression | [Read chapter](https://aitobit.github.io/math-books/read/statistics/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=11) | [Lean source](MathBooks/Statistics.lean#L3764) |
+| 12. One-way analysis of variance | [Read chapter](https://aitobit.github.io/math-books/read/statistics/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=12) | [Lean source](MathBooks/Statistics.lean#L3988) |
+| 13. Two-way analysis of variance | [Read chapter](https://aitobit.github.io/math-books/read/statistics/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=13) | [Lean source](MathBooks/Statistics.lean#L4226) |
+| 14. Logistic regression | [Read chapter](https://aitobit.github.io/math-books/read/statistics/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=14) | [Lean source](MathBooks/Statistics.lean#L4452) |
+| 15. Rank-based tests | [Read chapter](https://aitobit.github.io/math-books/read/statistics/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=15) | [Lean source](MathBooks/Statistics.lean#L4715) |
+| 16. Bootstrap and permutation methods | [Read chapter](https://aitobit.github.io/math-books/read/statistics/16/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=16) | [Lean source](MathBooks/Statistics.lean#L5023) |
+| 17. Process control and capability | [Read chapter](https://aitobit.github.io/math-books/read/statistics/17/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=17) | [Lean source](MathBooks/Statistics.lean#L5432) |
 
 ## Statistics practice booklet
 

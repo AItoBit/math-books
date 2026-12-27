@@ -211,4 +211,3 @@ def print_book(preview=False):
     report = {"chapters": first, "pages": end, "proofs": at,
               "source": sha256(src.encode()).hexdigest(), "pdf": sha256(path.read_bytes()).hexdigest()}
     (ROOT/"tools/print-map/LinearOptimization.json").write_text(json.dumps(report, indent=2)+"\n")
-

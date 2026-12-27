@@ -7,14 +7,19 @@ namespace MathBooks.AbstractAlgebra
 
 [Open book](books/AbstractAlgebra.pdf#page=1) · [Reading routes](books/AbstractAlgebra.pdf#page=2)
 
-What information survives a change of coordinates, a quotient, or reduction
-modulo an integer? Follow the same question from groups to polynomial
-equations and linear maps. Each proof starts from the displayed definitions.
+A clock shows 7. A second dial reports only the remainder after division
+by 3. It shows 1. Which other hours could the first clock have shown?
+The cover gives a picture of the answer. Lessons 4–6 explain why the
+same pattern appears whenever a map respects a group operation.
 
-Read the group lessons in order for the quotient construction. For a route
-through arithmetic, start at integer ideals. The last lessons use rational
-coordinates. In the formal text, {lit}`∀` means for every, {lit}`∃` means there exists,
-and {lit}`↔` asks for both implications.
+Reading routes. Start with sets, functions and integer arithmetic.
+For symmetry, read 1–7. For divisibility, take 8–10. For rational pairs
+and projections, follow 11–14. After 1–7, study affine actions in 15–16
+and matrices in 17–18. Lesson 17 also uses the integer steps from 16.
+
+Notation. Read {lit}`∀` as “for every”, {lit}`∃` as “there exists” and
+{lit}`↔` as an instruction to prove both directions. Try each problem
+before opening the hint. The final index links each proof to its page.
 -/
 
 /-!
@@ -24,7 +29,9 @@ and {lit}`↔` asks for both implications.
 
 A group consists of a set, an associative product, an identity on both sides
 and a two-sided inverse for each element. We write products in order. A factor
-on the left must be removed from the left.
+on the left must be removed from the left. For integers under addition
+read the product as a sum, the symbol 1 as zero and inversion as negation.
+Undoing addition of a then means adding negative a on the left.
 
 Scope. All groups here may be infinite and the product need not commute.
 -/
@@ -42,7 +49,7 @@ variable {G H : Type} [Group G] [Group H]
 /-!
 Lemma. Left multiplication by the inverse of {lit}`a` undoes left multiplication by {lit}`a`.
 
-Proof. Associate the first two factors. Their product is the identity by
+Proof. Write {lit}`a⁻¹(ax) = (a⁻¹a)x = 1x = x`. Associate the first two factors. Their product is the identity by
 the left inverse law. The left identity law then returns the argument.
 -/
 
@@ -77,9 +84,55 @@ theorem idempotent (x : G) : x * x = x ↔ x = 1 := by
     rw [h, unitL]
 
 /-!
-## 2. Inverses and order
+Example. A switch has two moves, leave and flip. Two flips restore the
+starting state. With composition as product these moves form a group
+and each move is its own inverse.
 
-[Page 4](books/AbstractAlgebra.pdf#page=4)
+Proof. Encode leave by false and flip by true. The combined move flips
+exactly when the bits differ. The two rows of the product table are
+therefore (leave, flip) and (flip, leave). The diagonal gives the inverse
+law. In either bracketing of three moves the result flips precisely for
+one or three flips. The eight possible triples check associativity.
+-/
+
+structure Switch where
+  bit : Bool
+
+instance switchGroup : Group Switch where
+  mul x y := ⟨x.bit ^^ y.bit⟩
+  one := ⟨false⟩
+  inv x := x
+  assoc := by
+    rintro ⟨a⟩ ⟨b⟩ ⟨c⟩
+    cases a <;> cases b <;> cases c <;> rfl
+  unitL := by rintro ⟨a⟩; cases a <;> rfl
+  unitR := by rintro ⟨a⟩; cases a <;> rfl
+  invL := by rintro ⟨a⟩; cases a <;> rfl
+  invR := by rintro ⟨a⟩; cases a <;> rfl
+
+theorem flipTwice (a : Switch) : a * a = 1 := invL a
+
+/-!
+Exercise. Solve {lit}`a * x = b` in an arbitrary group and prove uniqueness.
+
+Hint. Which side of the unknown contains the coefficient?
+
+Solution. Multiply on the left by the inverse of a. The lemma forces x
+to be the product of that inverse with b. In the other direction,
+substitute this candidate and associate the two inverse factors first.
+-/
+
+theorem solveLeft (a x b : G) : a * x = b ↔ x = a⁻¹ * b := by
+  constructor
+  · intro h
+    rw [← h, undo]
+  · intro h
+    rw [h, ← assoc, invR, unitL]
+
+/-!
+## 2. Reversing the order of factors
+
+[Page 5](books/AbstractAlgebra.pdf#page=5)
 
 Scope. These are identities in a group. No assumption on the order of
 any element is needed.
@@ -123,16 +176,83 @@ theorem involutionsCommute (h : ∀ a : G, a⁻¹ = a) (a b : G) :
     _ = b * a := by rw [reverseProduct, h b, h a]
 
 /-!
+Example. The two switch moves commute, even though we never put
+commutativity into the definition of a group.
+
+Proof. The inverse operation on switches returns its input. Apply the
+workshop result with this identity for every switch.
+-/
+
+theorem switchCommutes (a b : Switch) : a * b = b * a :=
+  involutionsCommute (fun _ => rfl) a b
+
+/-!
+Exercise. Derive cancellation on the right without commuting any factors.
+
+Hint. Compare the inverses of the two products.
+
+Solution. The product rule moves the common right factor to the left.
+Cancel its inverse. Inverting the resulting equality returns the original
+two elements, since each is a right inverse of its own inverse.
+-/
+
+theorem cancelR (a : G) {x y : G} (h : x * a = y * a) : x = y := by
+  have e := congrArg (fun z : G => z⁻¹) h
+  simp only [reverseProduct] at e
+  have k := cancelL _ e
+  calc
+    x = (x⁻¹)⁻¹ := inverseUnique (invL x)
+    _ = (y⁻¹)⁻¹ := by rw [k]
+    _ = y := (inverseUnique (invL y)).symm
+
+/-!
+Example. Two moves that are individually their own inverses need
+not commute. Number three positions 1, 2 and 3. Let a swap the first
+two and let b swap the last two. Read compositions from right to left.
+
+Proof. Each swap undoes itself, as a check at each position shows.
+Starting at 1, doing b then a ends at 2, whereas doing a then b ends
+at 3. In particular the workshop hypothesis must include all products.
+-/
+
+inductive Place where
+  | first | second | third
+  deriving DecidableEq
+
+open Place
+
+def leftSwap : Place → Place
+  | first => second
+  | second => first
+  | third => third
+
+def rightSwap : Place → Place
+  | first => first
+  | second => third
+  | third => second
+
+theorem swapOrder :
+    (∀ x, leftSwap (leftSwap x) = x ∧ rightSwap (rightSwap x) = x) ∧
+    leftSwap (rightSwap first) ≠ rightSwap (leftSwap first) := by
+  constructor
+  · intro x
+    cases x <;> exact ⟨rfl, rfl⟩
+  · decide
+
+/-!
 ## 3. Recognizing subgroups
 
-[Page 5](books/AbstractAlgebra.pdf#page=5)
+[Page 7](books/AbstractAlgebra.pdf#page=7)
 
 A predicate describes a subset by saying which elements belong to it.
 It defines a subgroup if it contains the identity and is closed under
 products and inverses.
 
-Scope. The test below needs a witness of membership. Closure conditions
-quantified over pairs alone also hold in the empty set.
+The empty set passes a test about every pair of its members because
+there is no pair to check. We will need one actual member to get started.
+For instance the multiples of six contain zero and 6m − 6n = 6(m − n).
+
+Scope. The subgroup test requires nonemptiness. Its converse recovers both conditions.
 -/
 
 structure Subgroup (S : G → Prop) : Prop where
@@ -177,7 +297,7 @@ Exercise. Prove that the intersection of two subgroups is a subgroup.
 
 Hint. Membership in the intersection is a pair of proofs.
 
-Solution. Both contain the identity. To test a quotient of two common
+Solution. Both contain the identity. To test {lit}`a * b⁻¹` for two common
 members, apply inverse closure and then product closure in each subgroup
 separately. The two results are exactly membership in the intersection.
 -/
@@ -189,9 +309,37 @@ theorem intersection {S T : G → Prop} (s : Subgroup S) (t : Subgroup T) :
   exact ⟨s.prod ha.1 (s.inverse hb.1), t.prod ha.2 (t.inverse hb.2)⟩
 
 /-!
+Example. The empty subset satisfies the pairwise closure condition but
+is never a subgroup.
+
+Proof. A pair of members would provide a proof of falsehood, from
+which any conclusion follows. The identity condition fails because
+membership in the empty subset is false even at the identity.
+-/
+
+theorem emptyTest :
+    (∀ a b : G, False → False → (fun _ : G => False) (a * b⁻¹)) ∧
+      ¬ Subgroup (fun _ : G => False) :=
+  ⟨fun _ _ h _ => h, fun h => h.unit⟩
+
+/-!
+Exercise. Does the subgroup test also give a necessary condition?
+
+Hint. Apply both closure laws to the second input first.
+
+Solution. The identity witnesses nonemptiness. Invert b inside the
+subgroup, then multiply by a on the left. This proves closure under
+the operation in the test and completes the converse.
+-/
+
+theorem testConverse {S : G → Prop} (h : Subgroup S) :
+    (∃ x, S x) ∧ ∀ a b, S a → S b → S (a * b⁻¹) :=
+  ⟨⟨1, h.unit⟩, fun _ _ ha hb => h.prod ha (h.inverse hb)⟩
+
+/-!
 ## 4. Homomorphisms and kernels
 
-[Page 6](books/AbstractAlgebra.pdf#page=6)
+[Page 9](books/AbstractAlgebra.pdf#page=9)
 
 A group homomorphism sends a product to the product of the images.
 Its kernel consists of all inputs sent to the identity.
@@ -208,8 +356,9 @@ variable (f : Hom G H)
 /-!
 Lemma. A homomorphism sends the identity to the identity.
 
-Proof. The image of the identity is idempotent, because the identity
-times itself is the identity. Invoke the cancellation result of Lesson 1.
+Proof. Write e for the identity of G. Then f(e)f(e) = f(ee) = f(e).
+Thus f(e) is idempotent in H. By the idempotent criterion of Lesson 1,
+it must be the identity of H.
 -/
 
 theorem mapUnit : f.map 1 = 1 := by
@@ -247,14 +396,85 @@ theorem kernel : Subgroup (fun a => f.map a = 1) := by
   rw [f.prod, mapInverse, ha, hb, invR]
 
 /-!
+A subgroup is normal if conjugating any member k by any group element
+g gives another member. This condition makes it possible to move a
+kernel factor past an arbitrary factor without losing membership.
+
+Theorem. The kernel is normal.
+
+Proof. The image of {lit}`g * k * g⁻¹` is the product of the image of
+g, the identity and the inverse factor {lit}`(f g)⁻¹`. Removing
+the identity leaves two inverse factors.
+-/
+
+theorem kernelNormal (g k : G) (h : f.map k = 1) :
+    f.map (g * k * g⁻¹) = 1 := by
+  rw [f.prod, f.prod, mapInverse, h, unitR, invR]
+
+/-!
+Example. Wire two switches in series and record only the net effect.
+Which pairs of moves produce no change?
+
+Proof. Changing both switches twice cancels both changes. More
+precisely, the net effect is the identity exactly when the two moves
+are equal. One move must be the inverse of the other, and each switch
+is its own inverse.
+-/
+
+theorem darkCircuit (a b : Switch) : a * b = 1 ↔ b = a := by
+  constructor
+  · exact fun h => inverseUnique h
+  · intro h
+    rw [h, flipTwice]
+
+/-!
+For the cover example, think of a twelve-hour clock and a three-hour
+clock. Use addition of hours on each clock, reading the group product
+as addition and the identity as zero. Reduction sends hour x to its
+remainder upon division by three. We use representatives from 0 to 11.
+
+Example. Reduction respects the addition of hours. The hours sent to
+zero are precisely 0, 3, 6 and 9.
+
+Proof. Wrapping round the first clock subtracts a multiple of twelve.
+This changes the hour by a multiple of three. Reducing the two summands
+first also subtracts only multiples of three. For the kernel, the four
+listed multiples exhaust the multiples of three in the chosen range.
+-/
+
+def smallDial (x : Nat) := x % 3
+
+theorem clockReduction (x y : Nat) (hx : x < 12) :
+    smallDial ((x + y) % 12) = (smallDial x + smallDial y) % 3 ∧
+    (smallDial x = 0 ↔ x = 0 ∨ x = 3 ∨ x = 6 ∨ x = 9) := by
+  unfold smallDial
+  omega
+
+/-!
+Exercise. Why does adding a kernel element on either side leave the
+observed value unchanged?
+
+Hint. Replace the image of the kernel element by the identity of H.
+
+Solution. The product law puts the identity on the same side as the
+chosen factor. Apply the corresponding unit law. There is no need to
+move the two inputs past each other in G.
+-/
+
+theorem invisibleFactor (a k : G) (hk : f.map k = 1) :
+    f.map (k * a) = f.map a ∧ f.map (a * k) = f.map a := by
+  rw [f.prod, f.prod, hk, unitL, unitR]
+  exact ⟨rfl, rfl⟩
+
+/-!
 ## 5. Fibres and cosets
 
-[Page 7](books/AbstractAlgebra.pdf#page=7)
+[Page 11](books/AbstractAlgebra.pdf#page=11)
 
 A fibre is the set of inputs with a fixed image. For a subgroup K the
 left coset {lit}`aK` consists of products {lit}`a * k` with k in K.
 
-Scope. The map need not hit every element of the target.
+Scope. A fibre outside the image is empty. A coset always contains its representative.
 
 Theorem. Two elements have equal images precisely when the inverse of
 the first times the second lies in the kernel.
@@ -312,17 +532,51 @@ theorem injectivity :
     rwa [h k hk, unitR] at e
 
 /-!
+Exercise. Show that any two left cosets of the kernel are disjoint or
+equal. Use the fibre through a point as the description of its coset.
+
+Hint. Take a single common element and compare its two images.
+
+Solution. If c lies in both fibres, then the image of a equals that of
+c and hence that of b. For an arbitrary x, the two membership tests now
+give the same answer. In the absence of a common c the fibres are disjoint
+by definition.
+-/
+
+theorem commonFibre (a b c : G) (ha : f.map a = f.map c)
+    (hb : f.map b = f.map c) (x : G) :
+    (f.map a = f.map x ↔ f.map b = f.map x) := by
+  rw [ha, hb]
+
+/-!
+Example. Read the highlighted fibre on the cover backwards.
+
+Proof. An hour maps to one just when it is one more than a multiple
+of three. Within a twelve-hour cycle the possibilities are 1, 4, 7
+and 10. For instance, 7 and 1 differ by the kernel element 6.
+-/
+
+theorem highlightedFibre (x : Nat) (hx : x < 12) :
+    smallDial x = 1 ↔ x = 1 ∨ x = 4 ∨ x = 7 ∨ x = 10 := by
+  unfold smallDial
+  omega
+
+/-!
 ## 6. Descending to a quotient
 
-[Page 8](books/AbstractAlgebra.pdf#page=8)
+[Page 13](books/AbstractAlgebra.pdf#page=13)
 
-Identify inputs with equal images. The quotient consists of these classes.
+Declare two inputs equivalent when their images agree. Equality in the
+target is reflexive, symmetric and transitive, so these rules hold for
+the relation on inputs as well. A class consists of all inputs equivalent
+to one chosen input. We write {lit}`[a]` for the class of a. The quotient is
+the set of such classes.
 A function defined by choosing a representative must give the same output
 for equivalent representatives. In Lean, {lit}`Quot.lift` enforces this rule
 and {lit}`Quot.sound` turns a related pair into equal classes.
 
-Scope. We construct a bijection from the quotient set onto the image.
-We do not require a separate group operation on the quotient.
+Scope. Classes are cosets of the kernel. The quotient group maps bijectively
+onto the image, which can be a proper subgroup of the target.
 -/
 
 def Classes := Quot (fun a b => f.map a = f.map b)
@@ -378,9 +632,173 @@ theorem uniqueClass (y : H) :
     exact ⟨project f a, ha, fun z hz => faithful f z _ (hz.trans ha.symm)⟩
 
 /-!
+How can one multiply two classes without knowing which representatives
+the reader will pick? Start by fixing the left input. Replace the right
+input by another with the same image. The product still has the same
+image because the map preserves products. Now perform the same test on
+the left. Each test justifies one lift. Inversion needs only one test.
+
+Definition. The identity class contains the identity of G. Multiply
+representatives to multiply classes and invert a representative to
+invert its class. The next three formulas let us check the group laws
+by applying the injective map back to H.
+-/
+
+def classMul : Classes f → Classes f → Classes f :=
+  Quot.lift (fun a =>
+    Quot.lift (fun b => project f (a * b))
+      (by
+        intro b c h
+        apply Quot.sound
+        change f.map b = f.map c at h
+        change f.map (a * b) = f.map (a * c)
+        rw [f.prod, f.prod, h]))
+    (by
+      intro a c h
+      funext y
+      induction y using Quot.ind with
+      | mk b =>
+        apply Quot.sound
+        change f.map a = f.map c at h
+        change f.map (a * b) = f.map (c * b)
+        rw [f.prod, f.prod, h])
+
+def classInv : Classes f → Classes f :=
+  Quot.lift (fun a => project f a⁻¹) (by
+    intro a b h
+    apply Quot.sound
+    change f.map a = f.map b at h
+    change f.map a⁻¹ = f.map b⁻¹
+    rw [mapInverse, mapInverse, h])
+
+/-!
+Lemma. The descended map takes the identity class to the identity.
+
+Proof. Evaluate at the representative one and use preservation of the
+identity from Lesson 4.
+-/
+
+theorem descendOne : descend f (project f 1) = 1 := mapUnit f
+
+/-!
+Lemma. The image of a class product is the product of the two images.
+
+Proof. Choose representatives a and b. Both lifts evaluate on those
+representatives, reducing the claim to the homomorphism law.
+-/
+
+theorem descendMul (x y : Classes f) :
+    descend f (classMul f x y) = descend f x * descend f y := by
+  induction x using Quot.ind with
+  | mk a =>
+    induction y using Quot.ind with
+    | mk b => exact f.prod a b
+
+/-!
+Lemma. Descending after class inversion inverts the descended value.
+
+Proof. For a representative a this says exactly that the image of the
+inverse is the inverse of the image, proved in Lesson 4.
+-/
+
+theorem descendInv (x : Classes f) :
+    descend f (classInv f x) = (descend f x)⁻¹ := by
+  induction x using Quot.ind with
+  | mk a => exact mapInverse f a
+
+/-!
+To see associativity, send the two bracketings into H. By the product
+formula these are the two bracketings of the same three images. They
+agree in H and injectivity reflects that equality back to the classes.
+In the same way the identity formula gives both unit laws and the
+inverse formula gives both inverse laws. This builds the quotient group.
+-/
+
+instance quotientGroup : Group (Classes f) where
+  mul := classMul f
+  one := project f 1
+  inv := classInv f
+  assoc x y z := by
+    change classMul f (classMul f x y) z = classMul f x (classMul f y z)
+    apply faithful f
+    simp only [descendMul, assoc]
+  unitL x := by
+    change classMul f (project f 1) x = x
+    apply faithful f
+    rw [descendMul, descendOne, unitL]
+  unitR x := by
+    change classMul f x (project f 1) = x
+    apply faithful f
+    rw [descendMul, descendOne, unitR]
+  invL x := by
+    change classMul f (classInv f x) x = project f 1
+    apply faithful f
+    rw [descendMul, descendInv, invL, descendOne]
+  invR x := by
+    change classMul f x (classInv f x) = project f 1
+    apply faithful f
+    rw [descendMul, descendInv, invR, descendOne]
+
+/-!
+Lemma. The original image is a subgroup of H.
+
+Proof. The identity has the identity as a preimage. Given preimages
+a and b, their product maps to the product of their images. Inverting
+a preimage supplies a preimage for the inverse. These three witnesses
+give all the subgroup laws.
+-/
+
+theorem imageSubgroup : Subgroup (fun y => ∃ a, f.map a = y) := by
+  refine ⟨⟨1, mapUnit f⟩, ?_, ?_⟩
+  · rintro _ _ ⟨a, rfl⟩ ⟨b, rfl⟩
+    exact ⟨a * b, f.prod a b⟩
+  · rintro _ ⟨a, rfl⟩
+    exact ⟨a⁻¹, mapInverse f a⟩
+
+/-!
+Theorem. The quotient by the kernel is isomorphic to the image. In
+explicit terms, the descended map preserves products, is injective and
+has exactly the original range.
+
+Proof. Lesson 5 identifies the classes with cosets of the kernel. The
+product formula and injectivity have already been proved. A value from
+a class has an original preimage by choosing a representative. In the
+opposite direction, project any original preimage. Thus restricting the
+codomain to the image gives a bijective homomorphism.
+-/
+
+theorem firstIsomorphism :
+    (∀ x y : Classes f, descend f (x * y) = descend f x * descend f y) ∧
+    (∀ x y, descend f x = descend f y → x = y) ∧
+    (∀ y, (∃ x, descend f x = y) ↔ ∃ a, f.map a = y) := by
+  refine ⟨descendMul f, faithful f, fun y => ?_⟩
+  constructor
+  · rintro ⟨x, hx⟩
+    exact (uniqueClass f y).mp
+      ⟨x, hx, fun z hz => faithful f z x (hz.trans hx.symm)⟩
+  · rintro ⟨a, ha⟩
+    exact ⟨project f a, ha⟩
+
+/-!
+Workshop. Predict whether the product of two classes can change if
+both representatives change at once.
+
+Hint. Compare the images of the two candidate products.
+
+Solution. The two left images agree and the two right images agree.
+Multiplying these equalities in order gives equal product images.
+The quotient identifies exactly such inputs.
+-/
+
+theorem changeBoth (a b c d : G) (h : f.map a = f.map c)
+    (k : f.map b = f.map d) : project f (a * b) = project f (c * d) := by
+  apply faithful f
+  rw [evaluation, evaluation, f.prod, f.prod, h, k]
+
+/-!
 ## 7. Actions and stabilizers
 
-[Page 9](books/AbstractAlgebra.pdf#page=9)
+[Page 17](books/AbstractAlgebra.pdf#page=17)
 
 A left action lets each group element move points of a set. The identity
 fixes every point and a product acts by applying the right factor first.
@@ -448,13 +866,60 @@ theorem transport (a b : G) (x : X) :
     rwa [← A.prod, invR, A.unit] at e
 
 /-!
+The orbit of x consists of all points obtainable by moving x. Two
+elements can lead to the same point. The stabilizer measures precisely
+this ambiguity.
+
+Theorem. The moves a and b agree at x exactly when b belongs to the
+left coset of the stabilizer represented by a.
+
+Proof. If their destinations agree, first perform b and then undo a.
+This fixes x, and multiplying this round trip on the left by a gives b.
+Conversely a stabilizing move followed by a has the same effect as a.
+-/
+
+theorem orbitFibre (x : X) (a b : G) :
+    A.move a x = A.move b x ↔ ∃ k, A.move k x = x ∧ a * k = b := by
+  constructor
+  · intro h
+    refine ⟨a⁻¹ * b, ?_, ?_⟩
+    · rw [A.prod, ← h, undoMove]
+    · rw [← assoc, invR, unitL]
+  · rintro ⟨k, hk, rfl⟩
+    rw [A.prod, hk]
+
+/-!
+Exercise. Follow the transport calculation at three positions. Move
+from 1 to 2 with the left swap, exchange the two outer positions and
+return by the left swap. What is the resulting permutation?
+
+Hint. Compute the destination of 2 before deciding whether the
+composite is the identity.
+
+Solution. The first position goes to 2, stays there and returns to 1.
+The second goes to 1 and then 3, where it stays. The third stays put,
+then goes to 1 and finally 2. Thus the composite is the right swap.
+-/
+
+def outerSwap : Place → Place
+  | first => third
+  | second => second
+  | third => first
+
+theorem transportedSwap (x : Place) :
+    leftSwap (outerSwap (leftSwap x)) = rightSwap x := by
+  cases x <;> rfl
+
+/-!
 ## 8. Integer ideals
 
-[Page 10](books/AbstractAlgebra.pdf#page=10)
+[Page 19](books/AbstractAlgebra.pdf#page=19)
 
+We now have two operations to consider. Addition makes the integers
+a group. Multiplication lets us scale a difference by any integer.
 An ideal of the integers contains zero, is closed under differences and
 absorbs multiplication by any integer. The principal ideal generated by d
-consists of all multiples of d. Membership is witnessed by an integer factor.
+is written dℤ and consists of all multiples of d. Membership is witnessed by an integer factor.
 
 Scope. We work in the ring of integers and allow the zero ideal.
 -/
@@ -516,9 +981,134 @@ theorem combination {I : Int → Prop} (h : Ideal I) {a b : Int}
   exact h.diff (h.absorb r ha) (h.absorb (-s) hb)
 
 /-!
+Example. The inclusion of the multiples of 6 in the multiples of 3
+is strict. A larger positive generator can give a smaller ideal.
+
+Proof. The factorization 6 = 3 · 2 gives the inclusion by the theorem.
+The integer 3 belongs to its own ideal but cannot equal 6 times an integer.
+-/
+
+theorem strictSix :
+    (∀ x, multiples 6 x → multiples 3 x) ∧ ¬ multiples 6 3 := by
+  refine ⟨(containment 6 3).mpr ⟨2, rfl⟩, ?_⟩
+  rintro ⟨k, hk⟩
+  omega
+
+/-!
+Exercise. Identify the two extreme principal ideals.
+
+Hint. Try the given integer as the factor for the generator one.
+
+Solution. A product with zero is zero, and conversely zero is zero
+times zero. Every x is one times x. Hence the ideals generated by zero
+and one are respectively the singleton zero and all integers.
+-/
+
+theorem extremeIdeals (x : Int) :
+    (multiples 0 x ↔ x = 0) ∧ multiples 1 x := by
+  refine ⟨⟨?_, ?_⟩, ⟨x, by grind⟩⟩
+  · rintro ⟨k, e⟩
+    simpa using e
+  · intro h
+    exact ⟨0, h⟩
+
+/-!
+How far does the list of principal ideals take us? Suppose I contains
+a positive integer. Start from any such member and replace it by a
+smaller positive member whenever possible. A strictly decreasing chain
+of natural numbers must stop. The following lemma makes this argument
+precise without assuming a procedure for testing membership.
+
+Lemma. A predicate on natural numbers with a witness has a least witness.
+
+Proof. Use strong induction on the given witness n. If there is a
+smaller witness k, apply the induction hypothesis to k. Otherwise n
+itself works, since any witness smaller than n contradicts this case.
+-/
+
+theorem leastWitness (p : Nat → Prop) (n : Nat) (hn : p n) :
+    ∃ k, p k ∧ ∀ j, p j → k ≤ j := by
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    by_cases h : ∃ k, k < n ∧ p k
+    · obtain ⟨k, hk, hp⟩ := h
+      exact ih k hk hp
+    · refine ⟨n, hn, fun j hj => ?_⟩
+      exact Nat.le_of_not_gt (fun e => h ⟨j, e, hj⟩)
+
+/-!
+Lemma. A least positive element d of an integer ideal divides every
+element of that ideal.
+
+Proof. Divide x by d with remainder r between zero and d, excluding d.
+The product of d with the quotient belongs to the ideal by absorption,
+so its difference from x belongs as well. This difference is r.
+A positive r would contradict minimality. Thus r is zero and the
+division identity gives the required factor.
+-/
+
+theorem leastDivides {I : Int → Prop} (h : Ideal I) (d : Int)
+    (hd : 0 < d) (hi : I d) (least : ∀ t, 0 < t → I t → d ≤ t)
+    (x : Int) (hx : I x) : multiples d x := by
+  have e := Int.emod_add_mul_ediv x d
+  have lo := Int.emod_nonneg x (show d ≠ 0 by omega)
+  have up := Int.emod_lt_of_pos x hd
+  have hk := h.absorb (x / d) hi
+  rw [Int.mul_comm] at hk
+  have hr := h.diff hx hk
+  rw [show x - d * (x / d) = x % d by omega] at hr
+  have zero : x % d = 0 := by
+    by_cases pos : 0 < x % d
+    · have := least _ pos hr
+      omega
+    · omega
+  exact ⟨x / d, by omega⟩
+
+/-!
+Theorem. Every ideal of the integers is generated by a nonnegative
+integer.
+
+Proof. If a positive member exists, choose the least one using the
+natural number lemma. It divides every member by the remainder argument.
+In reverse, all its multiples belong by absorption. If no positive
+member exists, a negative member would give a positive one on subtraction
+from zero. Only zero remains, and zero generates exactly this ideal.
+-/
+
+theorem everyIdeal {I : Int → Prop} (h : Ideal I) :
+    ∃ d : Int, 0 ≤ d ∧ ∀ x, I x ↔ multiples d x := by
+  by_cases pos : ∃ n : Nat, 0 < (n : Int) ∧ I n
+  · obtain ⟨n, hn⟩ := pos
+    obtain ⟨k, ⟨hk, hi⟩, least⟩ :=
+      leastWitness (fun t : Nat => 0 < (t : Int) ∧ I t) n hn
+    refine ⟨k, by omega, fun x => ⟨leastDivides h k hk hi ?_ x, ?_⟩⟩
+    · intro t ht htI
+      have et : (t.toNat : Int) = t := by omega
+      have := least t.toNat (by rw [et]; exact ⟨ht, htI⟩)
+      omega
+    · rintro ⟨m, rfl⟩
+      rw [Int.mul_comm]
+      exact h.absorb m hi
+  · have no : ∀ x : Int, I x → x ≤ 0 := by
+      intro x hx
+      by_cases hp : 0 < x
+      · have e : (x.toNat : Int) = x := by omega
+        exact False.elim (pos ⟨x.toNat, by rw [e]; exact ⟨hp, hx⟩⟩)
+      · omega
+    refine ⟨0, by decide, fun x => ?_⟩
+    rw [(extremeIdeals x).1]
+    constructor
+    · intro hx
+      have := no x hx
+      have := no _ (h.diff h.zero hx)
+      omega
+    · rintro rfl
+      exact h.zero
+
+/-!
 ## 9. Coprimality certificates
 
-[Page 11](books/AbstractAlgebra.pdf#page=11)
+[Page 23](books/AbstractAlgebra.pdf#page=23)
 
 We call integers a and b coprime when some integer combination equals
 one. The pair of coefficients is a certificate that anyone can check
@@ -585,9 +1175,61 @@ theorem simultaneous {a b : Int} (h : Coprime a b) (r s : Int) :
     grind
 
 /-!
+Example. Find a number congruent to 2 modulo 3 and to 4 modulo 5.
+
+Proof. The certificate 2 · 3 − 5 = 1 gives the trial number
+2 · (−5) + 4 · 6 = 14. The differences are 12 and 10. Their
+respective quotients by the moduli are 4 and 2.
+-/
+
+theorem residueFourteen :
+    Coprime 3 5 ∧ multiples 3 (14 - 2) ∧ multiples 5 (14 - 4) :=
+  ⟨⟨2, -1, rfl⟩, ⟨4, rfl⟩, ⟨2, rfl⟩⟩
+
+/-!
+Theorem. For coprime a and b, two solutions of the same pair of
+congruences differ by a multiple of their product.
+
+Proof. Subtract the equations for the first residue. The difference
+is a times the difference of the two quotients. The second residue
+gives another expression, b times some integer k. Thus a divides bk.
+Remove the coprime factor b to write k as a times an integer. Substitute
+to obtain a multiple of ab. This never requires division by a modulus,
+so it includes modulus zero, where congruence means equality.
+-/
+
+theorem simultaneousUnique {a b x y r s : Int} (h : Coprime a b)
+    (hx : multiples a (x - r)) (kx : multiples b (x - s))
+    (hy : multiples a (y - r)) (ky : multiples b (y - s)) :
+    multiples (a * b) (x - y) := by
+  have ha := (principal a).diff hx hy
+  have hb := (principal b).diff kx ky
+  rw [show x - r - (y - r) = x - y by omega] at ha
+  rw [show x - s - (y - s) = x - y by omega] at hb
+  obtain ⟨k, e⟩ := hb
+  rw [e] at ha ⊢
+  obtain ⟨t, ht⟩ := removeCoprime h ha
+  exact ⟨t, by rw [ht]; grind⟩
+
+/-!
+Exercise. Can we remove coprimality from the uniqueness theorem?
+
+Hint. Use the same modulus twice.
+
+Solution. The numbers 0 and 2 are zero modulo 2. Their difference
+is a multiple of 2 but fails to be a multiple of 4. Repeating the
+same test adds no information.
+-/
+
+theorem repeatedModulus : multiples 2 (2 - 0) ∧ ¬ multiples (2 * 2) (2 - 0) := by
+  refine ⟨⟨1, rfl⟩, ?_⟩
+  rintro ⟨k, h⟩
+  omega
+
+/-!
 ## 10. Polynomial evaluation
 
-[Page 12](books/AbstractAlgebra.pdf#page=12)
+[Page 26](books/AbstractAlgebra.pdf#page=26)
 
 List integer coefficients from constant term upward. Evaluate an empty
 list as zero, and evaluate a nonempty list by adding its head to the
@@ -617,8 +1259,8 @@ Theorem. The difference of two integer arguments divides the difference
 of their polynomial values.
 
 Proof. Induct on the list. For the zero polynomial the factor is zero.
-In the next step the constant terms cancel. Write the remaining difference
-as x times the difference of the tail values plus the argument difference
+In the next step the constant terms cancel. Insert and subtract x times the tail value at y.
+This writes the remaining difference as x times the difference of the tail values plus the argument difference
 times the tail value at y. Substitute the inductive factor k and collect
 the common argument difference.
 -/
@@ -653,9 +1295,38 @@ theorem rootTest (c : Int) (p : List Int) (r : Int)
   exact ⟨-k, by grind⟩
 
 /-!
+Example. Factor the polynomial of the opening calculation for every
+integer input, including inputs other than the two roots.
+
+Proof. Horner's rule gives 6 + x(−5 + x). Distribute and split
+the coefficient −5 into −2 and −3. The four terms group into
+the product of x − 2 with x − 3.
+-/
+
+theorem factored (x : Int) :
+    evaluate [6, -5, 1] x = (x - 2) * (x - 3) := by
+  simp only [evaluate]
+  grind
+
+/-!
+Exercise. What does the root test say when the root is zero?
+
+Hint. A multiple of zero can only be zero.
+
+Solution. Apply the test, then identify the zero ideal by Lesson 8.
+Conversely a zero constant term leaves a product by zero at the input zero.
+-/
+
+theorem atZero (c : Int) (p : List Int) : evaluate (c :: p) 0 = 0 ↔ c = 0 := by
+  constructor
+  · exact fun h => (extremeIdeals c).1.mp (rootTest c p 0 h)
+  · intro h
+    simp [evaluate, h]
+
+/-!
 ## 11. Arithmetic in a quadratic extension
 
-[Page 13](books/AbstractAlgebra.pdf#page=13)
+[Page 28](books/AbstractAlgebra.pdf#page=28)
 
 Write the rational pair (a,b) for a formal expression a plus b times i,
 where the square of i is negative one. Expanding products defines
@@ -719,9 +1390,89 @@ theorem rightInverse (z : Pair) (h : norm z ≠ 0) :
   · grind
 
 /-!
+Lemma. Every rational square is nonnegative.
+
+Proof. For a nonnegative input, multiply two nonnegative numbers.
+For a nonpositive input, negate both factors. Their signs cancel and
+the two new factors are nonnegative.
+-/
+
+theorem squareBound (x : Rat) : 0 ≤ x * x := by
+  rcases Rat.le_total (a := 0) (b := x) with h | h
+  · exact Rat.mul_nonneg h h
+  · have k : 0 ≤ -x := by grind
+    have e := Rat.mul_nonneg k k
+    rwa [show -x * -x = x * x by grind] at e
+
+/-!
+Theorem. The norm is zero exactly at the zero pair.
+
+Proof. Each square is nonnegative. If either were positive the sum
+would be positive, so each square vanishes. A rational product can
+vanish only when a factor vanishes. The converse follows by substitution.
+-/
+
+theorem normZero (z : Pair) : norm z = 0 ↔ z = (0, 0) := by
+  constructor
+  · intro h
+    unfold norm at h
+    have ha := squareBound z.1
+    have hb := squareBound z.2
+    have a := Rat.mul_eq_zero.mp (show z.1 * z.1 = 0 by grind)
+    have b := Rat.mul_eq_zero.mp (show z.2 * z.2 = 0 by grind)
+    exact Prod.ext (a.elim id id) (b.elim id id)
+  · rintro rfl
+    decide +kernel
+
+/-!
+Theorem. Every nonzero rational pair has a two-sided inverse.
+
+Proof. The preceding theorem rules out a zero norm. The workshop
+therefore gives a right inverse. The product formula is symmetric
+because rational multiplication commutes and the two terms in its
+second coordinate may be exchanged. The same pair is a left inverse.
+-/
+
+theorem pairInverse (z : Pair) (h : z ≠ (0, 0)) :
+    ∃ w, times z w = (1, 0) ∧ times w z = (1, 0) := by
+  obtain ⟨w, hw⟩ := rightInverse z (fun e => h ((normZero z).mp e))
+  refine ⟨w, hw, ?_⟩
+  rw [← hw]
+  apply Prod.ext <;> simp only [times] <;> grind
+
+/-!
+Example. Invert the pair (1, 2).
+
+Proof. Its norm is 1 + 4 = 5. Dividing the conjugate by five gives
+(1/5, −2/5). In either order the first coordinate is 1/5 + 4/5
+and the second is 2/5 − 2/5.
+-/
+
+theorem fifths : norm (1, 2) = 5 ∧
+    times (1, 2) (1/5, -2/5) = (1, 0) ∧
+    times (1/5, -2/5) (1, 2) = (1, 0) := by
+  decide +kernel
+
+/-!
+Exercise. Could two nonzero rational pairs multiply to zero?
+
+Hint. Apply the norm before reasoning about either coordinate.
+
+Solution. A zero product has zero norm. Multiplicativity then gives
+a zero product of rational norms. At least one norm is zero and hence
+the corresponding pair is zero.
+-/
+
+theorem noZeroProducts (z w : Pair) (h : times z w = (0, 0)) :
+    z = (0, 0) ∨ w = (0, 0) := by
+  have e := (normZero _).mpr h
+  rw [normProduct, Rat.mul_eq_zero, normZero, normZero] at e
+  exact e
+
+/-!
 ## 12. Fixed points and symmetry
 
-[Page 14](books/AbstractAlgebra.pdf#page=14)
+[Page 31](books/AbstractAlgebra.pdf#page=31)
 
 An involution is a map whose second application returns the starting
 point. Its fixed points satisfy equality with their own image.
@@ -772,11 +1523,43 @@ theorem fixedPoints (z : Pair) : conjugate z = z ↔ z.2 = 0 := by
     apply Prod.ext <;> simp [conjugate, h]
 
 /-!
+Example. Reflect (1, 2) across the horizontal axis. What changes and
+what stays fixed?
+
+Proof. Conjugation keeps the horizontal coordinate 1 and sends the
+vertical coordinate 2 to −2. Its square is unchanged, so both points
+have the same norm. The point (1, 0) halfway between them is fixed.
+-/
+
+theorem mirror : conjugate (1, 2) = (1, -2) ∧
+    norm (conjugate (1, 2)) = norm (1, 2) ∧ conjugate (1, 0) = (1, 0) := by
+  decide +kernel
+
+/-!
+Exercise. Prove that conjugation sends a pair and its inverse to
+another pair of mutual inverses.
+
+Hint. Conjugate the two product equations.
+
+Solution. The product rule moves conjugation through each product,
+and the identity pair is fixed because its second coordinate is zero.
+-/
+
+theorem mirrorInverse (z w : Pair) (h : times z w = (1, 0))
+    (k : times w z = (1, 0)) :
+    times (conjugate z) (conjugate w) = (1, 0) ∧
+    times (conjugate w) (conjugate z) = (1, 0) := by
+  rw [← conjugateTimes, ← conjugateTimes, h, k]
+  exact ⟨mirror.2.2, mirror.2.2⟩
+
+/-!
 ## 13. Splitting a linear projection
 
-[Page 15](books/AbstractAlgebra.pdf#page=15)
+[Page 33](books/AbstractAlgebra.pdf#page=33)
 
-A linear map on the rational plane respects arbitrary linear combinations.
+Keep the same pairs but change the question. Instead of multiplying
+two pairs, scale each one and add them coordinate by coordinate.
+A linear map on the rational plane respects these linear combinations.
 A projection is a linear map equal to its square under composition. A
 point in the image is the output for some input, and a point in the
 kernel is sent to zero.
@@ -843,9 +1626,51 @@ theorem recover (x u v : Pair) (hu : P.map u = u) (hv : P.map v = (0, 0))
   constructor <;> apply Prod.ext <;> simp only [combine] <;> grind
 
 /-!
+Example. Send (x, y) to (x + y, 0). Check this is a projection and
+split (2, 3) into a fixed vector and a vector sent to zero.
+
+Proof. Adding coordinates distributes over every linear combination.
+The output already lies on the horizontal axis, so a second application
+adds zero. For our point the projection gives (5, 0). Subtracting gives
+(−3, 3), whose coordinates sum to zero. The two vectors add to (2, 3).
+-/
+
+def slant : Projection where
+  map x := (x.1 + x.2, 0)
+  linear := by
+    intro a x b y
+    apply Prod.ext <;> simp only [combine] <;> grind
+  square := by intro x; simp [Rat.add_zero]
+
+theorem slantSplit :
+    slant.map (2, 3) = (5, 0) ∧ slant.map (5, 0) = (5, 0) ∧
+    slant.map (-3, 3) = (0, 0) ∧ combine 1 (5, 0) 1 (-3, 3) = (2, 3) := by
+  decide +kernel
+
+/-!
+Exercise. Which vectors are both in the image and in the kernel of P?
+
+Hint. Apply the image test before using the kernel equation.
+
+Solution. Such a vector is fixed and is sent to zero. Consequently
+it is zero. Conversely linearity applied with two zero coefficients
+sends the zero vector to zero, so it belongs to both sets.
+-/
+
+theorem commonVector (x : Pair) :
+    ((∃ y, P.map y = x) ∧ P.map x = (0, 0)) ↔ x = (0, 0) := by
+  rw [imageTest]
+  constructor
+  · exact fun h => h.1.symm.trans h.2
+  · rintro rfl
+    have e := P.linear 0 (0, 0) 0 (0, 0)
+    simp [combine, Rat.zero_mul, Rat.add_zero] at e
+    exact ⟨e, e⟩
+
+/-!
 ## 14. Exactness from a projection
 
-[Page 16](books/AbstractAlgebra.pdf#page=16)
+[Page 36](books/AbstractAlgebra.pdf#page=36)
 
 Two successive maps are exact at their common space when the image of
 the first equals the kernel of the second. Start from a projection P.
@@ -911,10 +1736,48 @@ theorem exactAtRemainder (x : Pair) :
     apply Prod.ext <;> grind
 
 /-!
+Example. Find the image of the complementary projection from Lesson 13.
+
+Proof. Subtract (x + y, 0) from (x, y) to obtain (−y, y). The
+coordinates sum to zero. Conversely, if they sum to zero the original
+projection vanishes, and exactness supplies a preimage.
+-/
+
+theorem slantLine (x : Pair) :
+    remainder slant x = (-x.2, x.2) ∧
+    ((∃ y, remainder slant y = x) ↔ x.1 + x.2 = 0) := by
+  constructor
+  · apply Prod.ext <;> simp only [remainder, combine, slant] <;> grind
+  · rw [exactAtProjection]
+    simp [slant]
+
+/-!
+Workshop. Is a zero composite sufficient for exactness?
+
+Hint. Make both maps zero. Test the vector (1, 0) in the middle space.
+
+Solution. Every vector goes to zero twice. The kernel of the second map
+contains (1, 0), while every output of the first map has first coordinate
+zero. This is precisely where reverse inclusion fails.
+-/
+
+def zeroMap (_ : Pair) : Pair := (0, 0)
+
+theorem zeroComposite :
+    (∀ x, zeroMap (zeroMap x) = (0, 0)) ∧
+    zeroMap (1, 0) = (0, 0) ∧ ¬ ∃ y, zeroMap y = (1, 0) := by
+  refine ⟨fun _ => rfl, rfl, ?_⟩
+  rintro ⟨y, h⟩
+  have e : (0 : Rat) = 1 := congrArg Prod.fst h
+  exact (by decide : (0 : Rat) ≠ 1) e
+
+/-!
 ## 15. Crossed homomorphisms
 
-[Page 17](books/AbstractAlgebra.pdf#page=17)
+[Page 38](books/AbstractAlgebra.pdf#page=38)
 
+In Lesson 7 each group element moved a point. Now let the points
+be rational numbers and let a move first scale and then translate.
 A scalar representation assigns a rational multiplier to each group
 element. Products of group elements give products of multipliers, and
 the identity gets one. A crossed homomorphism assigns a translation d
@@ -996,18 +1859,83 @@ theorem centred (c : Rat) :
     grind
 
 /-!
+Lemma. No multiplier in a scalar representation can be zero.
+
+Proof. The multipliers of a and its inverse multiply to the multiplier
+of the identity, which is one. A zero factor would give zero instead.
+-/
+
+theorem multiplierNonzero (a : G) : χ.value a ≠ 0 := by
+  intro h
+  have e := χ.prod a a⁻¹
+  rw [invR, χ.unit, h] at e
+  grind
+
+/-!
+The two laws already proved give the data required by the definition
+of an action in Lesson 7. We can now use the stabilizer test for this affine action.
+-/
+
+def affineMoves {d : G → Rat} (h : Crossed χ d) : Action G Rat where
+  move := affine χ d
+  unit := (affineAction χ h).1
+  prod := (affineAction χ h).2
+
+/-!
+Example. Let a switch act on the rational line. Leave has multiplier
+one and flip has multiplier negative one. Choose centre 3. What move
+does flip produce?
+
+Proof. Two flips have multiplier one, and leaving the switch alone
+preserves the other multiplier. Thus the rule respects products.
+The required translation for flip is 3 − (−1) · 3 = 6. The move
+sends x to 6 − x. A second flip returns x and the point 3 is fixed.
+-/
+
+def sign : ScalarRep Switch where
+  value a := if a.bit then -1 else 1
+  unit := rfl
+  prod := by
+    rintro ⟨a⟩ ⟨b⟩
+    cases a <;> cases b <;> decide +kernel
+
+def reflect := affineMoves sign (centred sign 3).1
+
+theorem flipLine (x : Rat) :
+    reflect.move ⟨true⟩ x = 6 - x ∧
+    reflect.move ⟨true⟩ (reflect.move ⟨true⟩ x) = x ∧
+    reflect.move ⟨true⟩ 3 = 3 := by
+  refine ⟨?_, ?_, (centred sign 3).2 _⟩
+  · change (-1 : Rat) * x + (3 - -1 * 3) = 6 - x
+    grind
+  · rw [← reflect.prod, flipTwice, reflect.unit]
+
+/-!
+Exercise. Is there another point fixed by flip on the rational line?
+
+Hint. Apply the explicit formula for the reflected point.
+
+Solution. A fixed point satisfies 6 − x = x. Add x and divide by two
+to get 3. Substitution proves the converse.
+-/
+
+theorem reflectionCentre (x : Rat) : reflect.move ⟨true⟩ x = x ↔ x = 3 := by
+  rw [(flipLine x).1]
+  grind
+
+/-!
 ## 16. A vanishing argument
 
-[Page 19](books/AbstractAlgebra.pdf#page=19)
+[Page 41](books/AbstractAlgebra.pdf#page=41)
 
 A translation rule arising from a centre as in the workshop is called
-a coboundary. The first cohomology group measures crossed homomorphisms
-up to addition of coboundaries. To show that every class vanishes it
-suffices to express every crossed homomorphism as a coboundary.
+a coboundary. A central element commutes with every member of the group.
+We will use one central element to find a common fixed point for all
+the moves. We then construct the quotient set of translation rules and
+show that it has a single class under the same hypothesis.
 
-Scope. A central element z is an element commuting with every group
-element. Our criterion requires one such z with multiplier different
-from one. It need not generate the group.
+Scope. The quotient records cohomology classes as a set. No group law on
+those classes is required. The multiplier condition matters even for integer steps.
 -/
 
 /-!
@@ -1032,7 +1960,7 @@ Theorem. If a central element has multiplier different from one, every
 crossed homomorphism is a coboundary.
 
 Proof. Take the centre to be the translation of z divided by one minus
-its multiplier. This denominator is nonzero. Multiply the proposed formula
+its multiplier, so {lit}`c = d(z)/(1 − χ(z))`. This denominator is nonzero. Multiply the proposed formula
 for each a by the denominator. The lemma gives equality of the products,
 and cancellation recovers the formula for a.
 -/
@@ -1069,13 +1997,120 @@ theorem uniqueCentre (z : G) (hn : χ.value z ≠ 1) (c t : Rat)
   rcases Rat.mul_eq_zero.mp k with u | u <;> grind
 
 /-!
+Define a cocycle to be a translation function together with its crossed
+law. Identify two cocycles when their pointwise difference is a
+coboundary. This relation is reflexive with centre zero, symmetric by
+negating a centre and transitive by adding centres. Its classes form
+the first cohomology set for the given action.
+-/
+
+def Cocycles := { d : G → Rat // Crossed χ d }
+
+def cohomologous (u v : Cocycles χ) : Prop :=
+  ∃ c : Rat, ∀ a, u.val a - v.val a = c - χ.value a * c
+
+def HOne := Quot (cohomologous χ)
+
+/-!
+Lemma. Being cohomologous is an equivalence relation.
+
+Proof. For a cocycle paired with itself every difference vanishes.
+Reversing the difference negates the centre. For a chain through v,
+add the two equations. The values of v cancel and the multiplier
+distributes over the sum of the two centres.
+-/
+
+theorem sameClassLaws : Equivalence (cohomologous χ) := by
+  constructor
+  · exact fun _ => ⟨0, fun _ => by grind⟩
+  · rintro u v ⟨c, h⟩
+    exact ⟨-c, fun a => by have := h a; grind⟩
+  · rintro u v w ⟨c, h⟩ ⟨t, k⟩
+    refine ⟨c + t, fun a => ?_⟩
+    have := h a
+    have := k a
+    grind
+
+/-!
+Theorem. Under the central element criterion, the first cohomology
+set has exactly one class.
+
+Proof. The centre zero supplies at least one cocycle. Represent any
+other class by d. The vanishing theorem gives a centre for d. The
+cocycle at centre zero is identically zero, so the same centre witnesses
+that d differs from it by a coboundary. The two classes agree.
+-/
+
+theorem singleClass (z : G) (hz : ∀ a, a * z = z * a) (hn : χ.value z ≠ 1) :
+    ∃ x : HOne χ, ∀ y : HOne χ, y = x := by
+  let base : Cocycles χ := ⟨_, (centred χ 0).1⟩
+  refine ⟨Quot.mk _ base, ?_⟩
+  intro y
+  induction y using Quot.ind with
+  | mk d =>
+    obtain ⟨c, h⟩ := vanishing χ z hz hn d.property
+    apply Quot.sound
+    refine ⟨c, fun a => ?_⟩
+    change d.val a - (0 - χ.value a * 0) = c - χ.value a * c
+    rw [h]
+    grind
+
+/-!
+Workshop. Why require a multiplier different from one? Consider the
+integers under addition. Encode a step by its signed integer length.
+Composition adds lengths, so the group identity is the step of length
+zero. Take the constant multiplier one and translate by the length.
+
+Hint. Compare the translation of a step of length one with any
+coboundary at that step.
+
+Solution. The crossed law reduces to addition of rational images of
+integers. Every coboundary is identically zero for this multiplier.
+The step of length one translates by one, so no centre exists.
+-/
+
+structure Step where
+  size : Int
+
+instance stepGroup : Group Step where
+  mul a b := ⟨a.size + b.size⟩
+  one := ⟨0⟩
+  inv a := ⟨-a.size⟩
+  assoc a b c := congrArg Step.mk (Int.add_assoc _ _ _)
+  unitL := by rintro ⟨a⟩; exact congrArg Step.mk (Int.zero_add a)
+  unitR := by rintro ⟨a⟩; exact congrArg Step.mk (Int.add_zero a)
+  invL := by rintro ⟨a⟩; exact congrArg Step.mk (show -a + a = 0 by omega)
+  invR := by rintro ⟨a⟩; exact congrArg Step.mk (show a + -a = 0 by omega)
+
+def trivialScale : ScalarRep Step where
+  value _ := 1
+  unit := rfl
+  prod _ _ := by decide +kernel
+
+theorem movingOrigin :
+    Crossed trivialScale (fun a => (a.size : Rat)) ∧
+    ¬ ∃ c : Rat, ∀ a : Step, (a.size : Rat) = c - trivialScale.value a * c := by
+  constructor
+  · intro a b
+    change ((a.size + b.size : Int) : Rat) = a.size + 1 * (b.size : Rat)
+    rw [Rat.intCast_add]
+    grind
+  · rintro ⟨c, hc⟩
+    have h := hc ⟨1⟩
+    change (1 : Rat) = c - 1 * c at h
+    grind
+
+/-!
 ## 17. Characters of plane representations
 
-[Page 20](books/AbstractAlgebra.pdf#page=20)
+[Page 44](books/AbstractAlgebra.pdf#page=44)
 
 A two-dimensional representation assigns a square matrix to each group
 element. The identity goes to the identity matrix and multiplication
 is preserved. A matrix here lists the top row a, b and the bottom row c, d.
+A matrix acts on a column by multiplying each row by that column and
+adding the products. To multiply U by V, use each column of V in turn.
+For example the upper left entry is {lit}`U.a * V.a + U.b * V.c`.
 The trace is the sum of the two diagonal entries. The character is the
 function sending a group element to the trace of its matrix.
 
@@ -1156,15 +2191,98 @@ theorem kernelTest (a : G) :
     decide +kernel
 
 /-!
+Lemma. The matrix assigned to the inverse element is a two-sided
+inverse of the assigned matrix.
+
+Proof. Each matrix product is the matrix assigned to the corresponding
+group product. In either order this is the group identity. Its matrix
+is the identity matrix by the unit law.
+-/
+
+theorem matrixInverse (a : G) :
+    product (R.mat a) (R.mat a⁻¹) = ⟨1, 0, 0, 1⟩ ∧
+    product (R.mat a⁻¹) (R.mat a) = ⟨1, 0, 0, 1⟩ := by
+  rw [← R.prod, ← R.prod, invR, invL, R.unit]
+  exact ⟨rfl, rfl⟩
+
+/-!
+Lemma. Matrix multiplication is associative.
+
+Proof. For the upper left entry, each bracketing sums four products.
+Each product chooses a column from the first row of U and a row from
+the first column of W, with the corresponding entry of V between them.
+Distributing gives the same four terms. Repeating this calculation with
+each choice of outer row and column gives equality of all four entries.
+-/
+
+theorem matrixAssoc (U V W : Matrix) :
+    product (product U V) W = product U (product V W) := by
+  simp only [product, Matrix.mk.injEq]
+  constructor
+  · grind
+  constructor
+  · grind
+  constructor <;> grind
+
+/-!
+Theorem. Changing coordinates preserves the trace. More precisely,
+if TS is the identity then the trace of SMT equals the trace of M.
+
+Proof. Regard the same linear map in two coordinate systems. T converts
+an input to the old coordinates and S converts the output back.
+In the trace move S from the front to the end. Reassociate to obtain
+M times TS. Substituting the identity leaves the two diagonal entries
+of M unchanged. Only the displayed inverse relation is needed.
+-/
+
+theorem traceCoordinates (S M T : Matrix) (h : product T S = ⟨1, 0, 0, 1⟩) :
+    trace (product S (product M T)) = trace M := by
+  rw [traceSwap, matrixAssoc, h]
+  simp [trace, product, Rat.mul_one, Rat.mul_zero, Rat.add_zero, Rat.zero_add]
+
+/-!
+Workshop. Does trace two force membership in the kernel? Represent a
+step of length n by the shear with rows (1, n) and (0, 1).
+
+Hint. Multiply shears before examining a single nonzero step.
+
+Solution. The upper right entry of the product is the sum of the two
+lengths. The other entries stay fixed, and length zero gives the identity.
+This is a representation of the additive integers from Lesson 16. The
+diagonal entries always sum to two. The step of length one has upper
+right entry one, whereas that entry in the identity is zero.
+-/
+
+def shear : PlaneRep Step where
+  mat x := ⟨1, x.size, 0, 1⟩
+  unit := by rfl
+  prod x y := by
+    change Matrix.mk 1 ((x.size + y.size : Int) : Rat) 0 1 =
+      product ⟨1, x.size, 0, 1⟩ ⟨1, y.size, 0, 1⟩
+    rw [Rat.intCast_add]
+    simp [product, Rat.one_mul, Rat.mul_one, Rat.mul_zero,
+      Rat.zero_mul, Rat.add_zero, Rat.zero_add, Rat.add_comm]
+
+theorem traceTwoOutsideKernel :
+    (∀ a, character shear a = 2) ∧ shear.mat ⟨1⟩ ≠ ⟨1, 0, 0, 1⟩ := by
+  constructor
+  · intro a
+    change (1 : Rat) + 1 = 2
+    decide +kernel
+  · intro h
+    have e : (1 : Rat) = 0 := congrArg Matrix.b h
+    exact (by decide : (1 : Rat) ≠ 0) e
+
+/-!
 ## 18. Reading the determinant from the character
 
-[Page 22](books/AbstractAlgebra.pdf#page=22)
+[Page 48](books/AbstractAlgebra.pdf#page=48)
 
 The determinant of a two-by-two matrix is the product along its main
 diagonal minus the product along its other diagonal. It provides a way
 to recover a scalar representation from a plane representation.
 
-Scope. The last identity uses dimension two. We express it with a factor
+Scope. The trace–determinant identity uses dimension two. We express it with a factor
 of two on the left to avoid division in the proof.
 -/
 
@@ -1207,9 +2325,9 @@ the character at the element and at its square.
 
 Hint. Compare the square of a trace with the trace of a square.
 
-Solution. Squaring the trace gives the sum of the two diagonal squares
-plus twice the diagonal product. Taking the trace of the squared matrix
-gives the same squares plus twice the off-diagonal product. Subtraction
+Solution. For rows (a, b) and (c, d), squaring the trace gives
+{lit}`tr(M)² = a² + 2ad + d²`. Taking the trace after squaring gives
+{lit}`tr(M²) = a² + 2bc + d²`. Subtraction
 therefore gives twice the determinant. The representation law identifies
 the squared matrix with the matrix of the squared group element.
 -/
@@ -1222,7 +2340,59 @@ theorem recoverDeterminant (a : G) :
   grind
 
 /-!
-[Verification and proof index](books/AbstractAlgebra.pdf#page=23)
+Example. A quarter turn has rows (0, −1) and (1, 0). Recover its
+determinant from two traces.
+
+Proof. The trace is zero. Two quarter turns give a half turn with
+both diagonal entries −1, so the trace of the square is −2. The
+difference 0² − (−2) is 2. Dividing by 2 is legitimate over the
+rationals and gives determinant one. The diagonal formula confirms it.
+-/
+
+def turn : Matrix := ⟨0, -1, 1, 0⟩
+
+theorem turnCheck : trace turn = 0 ∧ trace (product turn turn) = -2 ∧
+    det turn = 1 ∧ (trace turn * trace turn - trace (product turn turn)) / 2 = 1 := by
+  decide +kernel
+
+/-!
+Exercise. Can the determinant vanish on a group representation?
+
+Hint. Apply the determinant law to an element and its inverse.
+
+Solution. Their determinants multiply to the determinant at the
+identity, which is one. A zero determinant would make this same
+product zero.
+-/
+
+theorem determinantNonzero (a : G) : det (R.mat a) ≠ 0 := by
+  intro h
+  have e := (determinantLaw R).2 a a⁻¹
+  rw [invR, (determinantLaw R).1, h] at e
+  grind
+
+/-!
+Workshop. The character and determinant give two measurements of
+every step. Can these measurements together detect the identity?
+
+Hint. Compare the unit step with the stationary step in the shear
+representation.
+
+Solution. The unit step has trace two by Lesson 17. Its determinant
+is 1 · 1 − 1 · 0 = 1. Both numbers agree with the corresponding
+values at the identity, yet the upper right entry is different.
+Thus even these two measurements together can lose information.
+-/
+
+theorem sameMeasurements :
+    character shear ⟨1⟩ = character shear 1 ∧
+    det (shear.mat ⟨1⟩) = det (shear.mat 1) ∧ shear.mat ⟨1⟩ ≠ shear.mat 1 := by
+  rw [shear.unit]
+  exact ⟨(traceTwoOutsideKernel.1 _).trans (traceTwoOutsideKernel.1 _).symm,
+    by decide +kernel, traceTwoOutsideKernel.2⟩
+
+/-!
+[Verification and proof index](books/AbstractAlgebra.pdf#page=51)
 -/
 
 end MathBooks.AbstractAlgebra

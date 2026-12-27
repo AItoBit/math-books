@@ -158,4 +158,3 @@ def figure(n, canvas=None):
             point(x, y, INK, 13)
             label(x, y+4, t, "#FFFFFF")
     return "".join(out) + "</svg>"
-

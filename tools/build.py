@@ -68,7 +68,7 @@ STUDY = {
     "AlgebraicTopology": "0931137c56ca95550cb91b589b8afa1b4e8c19568459a633627ee9a26027673e",
     "FunctionalAnalysis": "f1aed39b92c18108cee1182f423211690abac3168bb51d3cc703e171f4590498",
     "NonlinearDynamics": "4a0b7e5c521c1ac1897d672bdf20ffc10608b3a98401bcbb165672e47f3ff344",
-    "SamplingTechniques": "f0583b3d4c0288e5a97ab7507750f26666aac304fde70aef1e2ab42df5a53bb6",
+    "SamplingTechniques": "5789283c4227e066636b786256ca39864343d09c6bb5d8b8de5e4863bfc67d44",
 }
 
 

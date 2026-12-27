@@ -11,9 +11,9 @@ Each English textbook pairs the mathematical argument with an executable Lean 4 
 | [Algebraic Topology](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/) | [222 pages](AlgebraicTopology_Lean4.pdf) | 23 | 186 | 46 | 23 | [Project](AlgebraicTopology_Project.zip) |
 | [Functional Analysis](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/) | [151 pages](FunctionalAnalysis_Lean4.pdf) | 16 | 123 | 32 | 16 | [Project](FunctionalAnalysis_Project.zip) |
 | [Nonlinear Dynamics and Chaos](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/) | [146 pages](NonlinearDynamics_Lean4.pdf) | 15 | 119 | 30 | 15 | [Project](NonlinearDynamics_Project.zip) |
-| [Sampling Techniques](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/) | [113 pages](SamplingTechniques_Lean4.pdf) | 12 | 90 | 24 | 12 | [Project](SamplingTechniques_Project.zip) |
+| [Sampling Techniques](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/) | [128 pages](SamplingTechniques_Lean4.pdf) | 13 | 104 | 26 | 13 | [Project](SamplingTechniques_Project.zip) |
 
-The 518 results include 67 worked examples, 132 exercises and 66 workshops. Each exercise and workshop has a hint and a full solution. Scope notes distinguish general results from computations in a specific model.
+The numbered results include worked examples, exercises and workshops. Each exercise and workshop has a hint and a full solution. Scope notes distinguish general results from computations in a specific model.
 
 ## Read and explore
 
@@ -21,7 +21,7 @@ Extract a project and open the file ending in `_Study.html` in a browser. Use th
 
 ## Check the proofs
 
-Each archive is an independent project with its own Lean 4.28.0 toolchain and pinned Mathlib dependency. The main Lean module interleaves native Verso documentation with definitions and proofs. Open the extracted project as a separate workspace. Run these commands there.
+Each project specifies its Lean toolchain and Mathlib dependency. Sampling Techniques uses the same Lean 4.36.0 manuscript as the live site. The main Lean module interleaves native Verso documentation with definitions and proofs. Open the extracted project as a separate workspace. Run these commands there.
 
 ```sh
 lake update
@@ -29,7 +29,7 @@ lake exe cache get
 python3 verify.py
 ```
 
-The register in `verification/register.csv` connects PDF pages to Lean names, source lines and axiom dependencies. The archives also include LaTeX, vector figures and the recorded compiler transcripts. The independent projects leave the root website toolchain unchanged.
+The register in `verification/register.csv` connects PDF pages to Lean names, source lines and axiom dependencies. The archives also include LaTeX, vector figures and verification records. The independent projects leave the root website toolchain unchanged.
 
 
 ## [Algebraic Topology](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/)
@@ -103,20 +103,23 @@ The register in `verification/register.csv` connects PDF pages to Lean names, so
 
 ## [Sampling Techniques](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/)
 
-[Study mode](https://aitobit.github.io/math-books/study/SamplingTechniques/) · [PDF](SamplingTechniques_Lean4.pdf) · [Verso module](../../MathBooks/SamplingTechniques.lean) · [Checked Mathlib source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean)
+[Reader](https://aitobit.github.io/math-books/read/sampling-techniques/) · [Study mode](https://aitobit.github.io/math-books/study/SamplingTechniques/) · [PDF](SamplingTechniques_Lean4.pdf) · [Executable Verso module](../../MathBooks/SamplingTechniques.lean) · [Proof index](https://aitobit.github.io/math-books/verification/SamplingTechniques/) · [Page review](../../reviews/SamplingTechniques.md)
 
-- [1. Design averages](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=1) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=8) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L50)
-- [2. Simple random samples](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=2) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=16) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L217)
-- [3. Variance without replacement](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=3) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=24) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L383)
-- [4. Proportions and sample size](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=4) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=33) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L598)
-- [5. Stratified allocation](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=5) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=41) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L766)
-- [6. Ratio estimation](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=6) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=49) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L924)
-- [7. Difference and regression estimation](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=7) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=58) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1109)
-- [8. Systematic sampling](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=8) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=67) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1297)
-- [9. Clusters of unequal sizes](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=9) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=76) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1486)
-- [10. Two-stage sampling](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=10) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=85) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1668)
-- [11. Nonresponse and bias](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=11) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=94) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1874)
-- [12. Calibration and unequal inclusion](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=12) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=102) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L2034)
+The farm survey in 2.8 returns in 13.5. For the proof of the finite population correction, read 2.2, 3.7 and 3.9–3.11 in order. The final workshop tests the limits of inference from one sampled value.
+
+- [1. Design averages](https://aitobit.github.io/math-books/read/sampling-techniques/1/) · [Verso](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=1) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=8) · [Lean](../../MathBooks/SamplingTechniques.lean#L41)
+- [2. Simple random samples](https://aitobit.github.io/math-books/read/sampling-techniques/2/) · [Verso](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=2) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=17) · [Lean](../../MathBooks/SamplingTechniques.lean#L255)
+- [3. Variance without replacement](https://aitobit.github.io/math-books/read/sampling-techniques/3/) · [Verso](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=3) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=26) · [Lean](../../MathBooks/SamplingTechniques.lean#L459)
+- [4. Proportions and sample size](https://aitobit.github.io/math-books/read/sampling-techniques/4/) · [Verso](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=4) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=38) · [Lean](../../MathBooks/SamplingTechniques.lean#L815)
+- [5. Stratified allocation](https://aitobit.github.io/math-books/read/sampling-techniques/5/) · [Verso](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=5) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=46) · [Lean](../../MathBooks/SamplingTechniques.lean#L1001)
+- [6. Ratio estimation](https://aitobit.github.io/math-books/read/sampling-techniques/6/) · [Verso](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=6) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=54) · [Lean](../../MathBooks/SamplingTechniques.lean#L1177)
+- [7. Difference and regression estimation](https://aitobit.github.io/math-books/read/sampling-techniques/7/) · [Verso](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=7) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=63) · [Lean](../../MathBooks/SamplingTechniques.lean#L1380)
+- [8. Systematic sampling](https://aitobit.github.io/math-books/read/sampling-techniques/8/) · [Verso](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=8) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=72) · [Lean](../../MathBooks/SamplingTechniques.lean#L1588)
+- [9. Clusters of unequal sizes](https://aitobit.github.io/math-books/read/sampling-techniques/9/) · [Verso](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=9) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=81) · [Lean](../../MathBooks/SamplingTechniques.lean#L1791)
+- [10. Two-stage sampling](https://aitobit.github.io/math-books/read/sampling-techniques/10/) · [Verso](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=10) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=90) · [Lean](../../MathBooks/SamplingTechniques.lean#L1991)
+- [11. Nonresponse and bias](https://aitobit.github.io/math-books/read/sampling-techniques/11/) · [Verso](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=11) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=99) · [Lean](../../MathBooks/SamplingTechniques.lean#L2215)
+- [12. Calibration and unequal inclusion](https://aitobit.github.io/math-books/read/sampling-techniques/12/) · [Verso](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=12) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=107) · [Lean](../../MathBooks/SamplingTechniques.lean#L2391)
+- [13. Estimating uncertainty from one sample](https://aitobit.github.io/math-books/read/sampling-techniques/13/) · [Verso](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/?chapter=13) · [Study](https://aitobit.github.io/math-books/study/SamplingTechniques/?page=115) · [Lean](../../MathBooks/SamplingTechniques.lean#L2596)
 
 ## Live Mathlib courses
 

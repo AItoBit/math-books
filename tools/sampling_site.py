@@ -14,10 +14,7 @@ ITEM = re.compile(r"^### (\w+) (\d+)\.(\d+) — (.+)$", re.M)
 
 
 def audit(count):
-    checked = year4.check(MODULE, count)
-    evidence = {"sha256": year4.digest(year4.source(MODULE)), "axioms": checked}
-    print("Sampling audit " + json.dumps(evidence, sort_keys=True), flush=True)
-    return checked
+    return year4.check(MODULE, count)
 
 
 def stage(out: Path, checked: dict, book: tuple):
@@ -33,6 +30,17 @@ def stage(out: Path, checked: dict, book: tuple):
                 or data["sha256"] != sha256(source.encode()).hexdigest()
                 or data["pdf"] != year4.digest(pdf) or data["pages"] != pages):
             raise ValueError("Sampling Techniques sources and print edition differ")
+        audit = json.loads(project.read(f"{MODULE}/verification/check.json"))
+        prefix = f"MathBooks.{MODULE}."
+        if (audit["sha256"] != data["sha256"] or audit["exit_code"] != 0
+                or audit["status"] != "named-check-passed"
+                or audit["axioms"] != {prefix + k: v for k, v in checked.items()}):
+            raise ValueError("The archived Lean report differs from the current check")
+        commands = [f"import {MODULE}"]
+        for name in checked:
+            commands.extend([f"#check @{prefix}{name}", f"#print axioms {prefix}{name}"])
+        if project.read(f"{MODULE}/Audit.lean").decode().splitlines() != commands:
+            raise ValueError("The standalone audit has a different inventory")
         html = project.read(f"{MODULE}/{MODULE}_Study.html").decode()
         cards, _ = json.JSONDecoder().raw_decode(html.split("const chapters=", 1)[1])
     location = "https://github.com/AItoBit/math-books/blob/main/MathBooks/" + MODULE + ".lean"
@@ -87,3 +95,24 @@ def stage(out: Path, checked: dict, book: tuple):
     (target / "index.html").write_text("\n".join(rows), encoding="utf-8")
     (target / "axioms.json").write_text(json.dumps(checked, indent=2) + "\n", encoding="utf-8")
     shutil.copyfile(archive, target / f"{MODULE}.zip")
+
+
+def illustrate(out: Path, chapters: list[str]) -> list[str]:
+    """Place the same thirteen vector figures in the reader and in the EPUB."""
+    folder = out / "study" / MODULE / "figures"
+    folder.mkdir(parents=True, exist_ok=True)
+    illustrated = []
+    with ZipFile(year4.SEMESTER / f"{MODULE}_Project.zip") as archive:
+        captions = json.loads(archive.read(f"{MODULE}/captions.json"))
+        for n, (chapter, caption) in enumerate(zip(chapters, captions, strict=True), 1):
+            filename = f"{n:02d}.svg"
+            (folder / filename).write_bytes(archive.read(f"{MODULE}/figures/{filename}"))
+            src = (folder / filename).relative_to(out).as_posix()
+            alt = escape(caption, quote=True)
+            figure = (f'<figure><img src="{src}" alt="{alt}">'
+                      f'<figcaption>Figure {n}. {alt}</figcaption></figure>')
+            start = chapter.find("<h3")
+            if start == -1:
+                start = len(chapter)
+            illustrated.append(chapter[:start] + figure + chapter[start:])
+    return illustrated

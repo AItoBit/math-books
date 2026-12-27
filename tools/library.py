@@ -341,6 +341,9 @@ def build(out: Path, books: dict):
             intro, *chapters = discrete_site.reader_sections(here)
         else:
             intro, *chapters = sections(origin)
+        if module == "SamplingTechniques":
+            from sampling_site import illustrate
+            chapters = illustrate(out, chapters)
         if module == "Physics":
             from physics import check_reader
             check_reader(chapters)

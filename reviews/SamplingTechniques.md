@@ -198,12 +198,14 @@ The numbered rows above account for 90 pages. The following 23 pages complete th
 | 112 | Capitalize Neyman. Include page 40 under sample size and page 53 under ratio bias to connect the general formulas to concrete decisions. |
 | 113 | Give variance its definition on page 7 and its main calculation on page 31. Add a link from worst case to the uniform criterion on page 40. |
 
-## Independent statement review of the proposed additions
+## Independent statement review of the 14 new results
 
-The following rows refer to new item numbers. They compare the English claims with the proposed Lean statements and the mathematical steps supporting them. They carry no independent compiler certification.
+The following rows refer to new item numbers. They compare the English claims with the Lean statements and the mathematical steps supporting them. They carry no independent compiler certification.
 
 | New item | Lean declaration | Finding |
 | --- | --- | --- |
+| 1.8 | `biasVariance` | The mean hypothesis fixes m. Normalization both centers T − m at zero and preserves the constant squared bias, giving the decomposition for any fixed target. |
+| 2.8 | `farmSheet` | The three expanded totals 9, 33/2 and 39/2 have mean 15 and mean squared error 39/2. Dividing by nine gives the sample-mean variance 13/6 in 13.5. |
 | 3.9 | `symmetricPairs` | Fix j. The row sum of product moments is n times the marginal n/N. Its diagonal is n/N by idempotence. Dividing the remaining sum by N − 1 gives the stated joint probability, including the case n = 1. Common pair probability remains an explicit assumption. |
 | 3.10 | `centreSample` | All three conjuncts are needed. The expectation uses the common marginal, the population centering uses the actual cardinality and the draw-by-draw error uses the fixed sample size. Positive n permits division. |
 | 3.11 | `sampleMeanVariance` | The conclusion now centers at the design expectation itself. Item 2.2 supplies the marginal, 3.10 supplies centering and 3.9 supplies the pair moments for 3.7. Normalized weights, binary indicators, size and both symmetries are explicit. Nonnegative weights supply the probability interpretation. |
@@ -215,6 +217,7 @@ The following rows refer to new item numbers. They compare the English claims wi
 | 13.6 | `pairMeanRisk` | For arbitrary real a, b and c the sum of the three squared deviation numerators equals three times the sum of squared pair differences. The denominator 6² gives the factor 1/12 before averaging. |
 | 13.7 | `singletonInteraction` | The first conjunct checks unbiasedness. The second gives risk (a − b)². The last yields the mixed difference 0 + 0 − 1 − 1 = −2 needed by the workshop. |
 | 13.8 | `noSingletonVariance` | The two label-specific functions are chosen before the universal quantifier over a and b. Their mixed difference vanishes identically, contradicting 13.7. This excludes every deterministic estimator based only on the sampled label and value under this design. |
+| 13.9 | `negativeEstimate` | Substituting marginal 1/2 and pair probability 1/10 gives two diagonal terms of 2 and two cross terms of −6. The four equalities check the full-sample estimate −8, its expectation 4/5, the total estimator’s mean 2 and its variance 4/5. This is a numerical expansion of 13.4. |
 
 ### Two checks on the meaning of variance estimation
 

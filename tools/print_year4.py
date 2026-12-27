@@ -298,8 +298,12 @@ def publish(module):
     path = source(module)
     text = BOOK_LINK.sub("", path.read_text(encoding="utf-8"))
     pdf = SEMESTER / (module + ".pdf")
-    ref = Edition(module, text, BytesIO()).render()
-    vol = Edition(module, text, str(pdf), ref)
+    edition = Edition
+    if module == "MeasureIntegration":
+        from measure_print import MeasureEdition
+        edition = MeasureEdition
+    ref = edition(module, text, BytesIO()).render()
+    vol = edition(module, text, str(pdf), ref)
     assert vol.render() == ref
     url = f"books/{module}.pdf#page="
     text = re.sub(r"^(# [^\n]+\n\n)", rf"\g<1>[Open the book]({url}1)\n\n", text, count=1, flags=re.M)

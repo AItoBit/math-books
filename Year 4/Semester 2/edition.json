@@ -29,24 +29,24 @@
     "pdf": "87f1ba09ff49e0054300b55693b8ec00fb925b5a427beff92524f62a340d08b6"
   },
   "MeasureIntegration": {
-    "pages": 40,
+    "pages": 56,
     "chapters": [
       4,
       7,
-      10,
-      13,
-      15,
-      18,
-      21,
+      11,
+      16,
+      19,
       23,
-      26,
-      29,
-      32,
-      35
+      28,
+      31,
+      35,
+      40,
+      43,
+      48
     ],
-    "verification": 38,
-    "source": "387dfe08f19c4ca6fc74e768f870e172066aa8fe42a748db4b4ed3ea97756529",
-    "pdf": "1ea87ca668da469e2c1dcd40014b83c973d4985fa16369512c582ad0819a556a"
+    "verification": 53,
+    "source": "9b8f2195e3bdc8d25dd58d82f90220913857caa5efa7875674c115c39dff31d3",
+    "pdf": "3c9f06c5234936ac756cae7cebfad6f79ac7f4f5717602a8152805e235a2f976"
   },
   "SmoothManifolds": {
     "pages": 41,

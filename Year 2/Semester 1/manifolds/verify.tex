@@ -1,0 +1,23 @@
+\slot{Verify}{Lean 4}{Verification and scope}{
+\pdfbookmark[0]{Verification and scope}{Verifymark}
+\smalltop{FORMAL COVERAGE}\bigtitle{What does the count mean?}
+\prose{Start with an English claim. Find its hypotheses in the adjacent listing, then use the corresponding name in the \href{https://aitobit.github.io/math-books/verification/Manifolds/}{online index} to inspect the full source and its logical dependencies. Each result in the table has its own declaration.}
+\blank{7pt}\tline
+{\sft{11.5}{17}
+\textbf{Type of result}\hfill\textbf{Models \quad + \quad Units \qquad Total}\par
+Lemmas \hfill 13 \quad + \quad 44 \qquad 57\par
+Theorems \hfill 16 \quad + \quad 44 \qquad 60\par
+Worked examples \hfill 3 \quad + \quad 44 \qquad 47\par
+Solved exercises \hfill 10 \quad + \quad 44 \qquad 54\par
+Workshops \hfill 5 \quad + \quad 9 \qquad 14\par
+\textbf{Total} \hfill \textbf{47 \quad + \quad 185 \qquad 232}\par}
+\tline
+\sub{Reproduce the check}
+\prose{In the \href{https://github.com/AItoBit/math-books}{repository} run \texttt{lake build MathBooks.Manifolds} and then \texttt{python3 tools/year2.py}. The project pins Lean and Mathlib 4.36.0. The second command checks the index for all six courses and requests the transitive axiom dependencies of each declaration. It accepts only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.}
+\sub{Read the hypotheses}
+\prose{The count covers the displayed results and solutions. Definitions, illustrations, English arguments and background facts are outside the count. A library theorem can supply a long analytic step. In Unit 37, for example, the formal proof specializes the divergence theorem.}
+\sub{Three meanings of boundary}
+\prose{In Model 9 a boundary is a signed sum of edges. Unit 37 treats boxes and finite weighted sums of boxes. Unit 44 integrates over a rectangular parameter domain. Overlapping sheets retain their multiplicities. A proof for an arbitrary manifold would additionally need a global construction that glues local computations.}
+\vfill
+\scopenote{The period calculation in Unit 42 detects a complex line in the quotient. A classification of the entire quotient would require a further argument.}
+}

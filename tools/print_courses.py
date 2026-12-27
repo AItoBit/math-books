@@ -5,6 +5,7 @@ The required fonts are Source Serif 4, Source Sans 3 and JuliaMono.
 """
 from functools import lru_cache
 from pathlib import Path
+from curves_figures import LIMITS
 import json
 import hashlib
 import re
@@ -86,6 +87,59 @@ def wrap(text, font, size, maximum=WIDTH):
         yield line
 
 
+TOPOLOGY_SCOPE = [
+    "Arbitrary sets and functions",
+    "No separation assumption",
+    "Hausdorff only where indicated",
+    "Countable local bases suffice for the sequence test",
+    "Product topology and choice",
+    "Separation and cover hypotheses vary",
+    "Metric completeness where stated",
+    "Dimension via finite open covers",
+    "Pay attention to empty index sets",
+    "Boundary in the ambient space",
+    "Joint and separate continuity differ",
+    "Connected includes nonempty",
+    "Only finitely many coordinates constrained",
+    "Real normed spaces for the path examples",
+    "Components taken in the indicated space",
+    "Surjectivity is part of quotient",
+    "Uniform radii and attained extrema",
+]
+
+TOPOLOGY_TOPICS = {
+    "Antipodal values": "antipodalValues", "Baire category": "completeBaire",
+    "Basis, local criterion": "localBasisTest", "Boundary and interior": "boundaryRules",
+    "Cantor diagonal argument": "diagonalObstruction", "Closed maps": "closedFromCompact",
+    "Closure by sequences": "sequentialClosure", "Closure via neighborhoods": "closureByBasis",
+    "Compact products (Tychonoff)": "compactProduct", "Compactness in metric spaces": "compactCriterion",
+    "Completeness": "closedComplete", "Completion": "completionProperties",
+    "Components": "componentPartition", "Connected products": "allConnectedProducts",
+    "Connected unions": "connectedStar", "Continuous images": "connectedImage",
+    "Countable dense sets": "countableSample", "Countable obstructions to paths": "avoidCountable",
+    "Dense range and uniqueness": "uniqueContinuation", "Diagonal and separation": "diagonalTest",
+    "Dimension zero": "clopenBasis", "Equalizers": "agreementClosed",
+    "Extreme values": "extremePair", "Fibers and descent": "quotientDescent",
+    "Finite coordinate changes": "denseChanges", "Fixed points on an interval": "intervalFixedPoint",
+    "Fixed points, lost endpoint": "moveTowardOne", "Hausdorff targets": "inverseFromCompact",
+    "Homeomorphisms": "affineHomeomorphism", "Images and preimages": "roundTrips",
+    "Intermediate values": "betweenValues", "Interior and complement": "interiorTests",
+    "Inverse continuity, failure": "discreteLineFailure", "Lebesgue number": "commonRadius",
+    "Lindelöf property": "countableSubcover", "Local connectedness": "localComponentTest",
+    "Local finiteness": "closeUnion", "Metrization (Urysohn)": "countableMetrization",
+    "Nearest point": "nearestOutside", "Normal subgroups": "normalIdentityComponent",
+    "Open covers and refinements": "metricRefinements", "Order convexity": "orderConvexTest",
+    "Pasting, closed cover": "pasteClosedPieces", "Pasting, open cover": "openPasting",
+    "Path components": "pathPartition", "Projection as quotient": "projectionQuotient",
+    "Punctured spaces": "puncturedPaths", "Quotient and connectedness": "connectedQuotientSource",
+    "Quotient continuity": "quotientContinuity", "Rational numbers": "rationalPieces",
+    "Separate continuity": "jointFailure", "Subspaces": "closedTransitivity",
+    "Tube lemma": "openTube", "Ultrafilter criterion": "compactByUltrafilters",
+    "Uniform continuity": "uniformOnCompactSpace", "Uniform convergence": "uniformLimit",
+    "Uniformity, counterexample": "squaresFailGlobally", "Urysohn separation": "separateByFunction",
+}
+
+
 EQUATIONS_SCOPE = {
     1: "global real solutions", 2: "logistic profile and local signs",
     3: "fixed coefficients p and q", 4: "finite order", 5: "formal coefficients",
@@ -139,7 +193,14 @@ class Book:
         tone = RUST if tag in {"Hint","Workshop","Exercise"} else SEA
         lines = list(wrap(text,BODY,11.6,WIDTH-14))
         height = 15.6*len(lines)+(16 if tag else 0)+10
-        if self.edition and tag in {"Hint","Theorem","Exercise","Lemma","Workshop","Example"}:
+        # Keep each final application with its proof and scope note.
+        if self.module == "Curves":
+            if self.ch == 6 and (tag == "Theorem" and "Euclidean speed" in text
+                                 or tag == "Exercise" and "escape to infinity" in text):
+                self.need(704)
+            if self.ch == 10 and tag == "Exercise":
+                self.need(525)
+        if (self.edition or self.module == "Topology") and tag in {"Hint","Theorem","Exercise","Lemma","Workshop","Example"}:
             self.need(min(height+56,565))
         else:
             reserve = 0
@@ -151,7 +212,7 @@ class Book:
             self.scope[self.ch] = len(self.pages)
         if tag:
             label = tag.upper()
-            if self.edition and tag in {"Exercise","Workshop","Solution","Hint"}:
+            if (self.edition or self.module == "Topology") and tag in {"Exercise","Workshop","Solution","Hint"}:
                 if tag in {"Exercise","Workshop"}:
                     self.seen[self.ch] = self.seen.get(self.ch,0)+1
                     self.practice.append([len(self.pages),self.y])
@@ -260,6 +321,17 @@ class Book:
                 self.pages[start-1][2].extend([
                     ("text", RIGHT-97, top, f"{label}   /   p. {end}", SANS, 9.4, DIM),
                     ("link", RIGHT-101, top-11, 99, 14, end)])
+        if self.module == "Topology":
+            self.sec = "Subject index"
+            self.subjects = len(self.pages) + 1
+            self.new()
+            self.text(LEFT,94,"Subject index",TITLE,25)
+            self.text(LEFT,123,"Choose a topic to open its proof. The Lean names follow on the next page.",SANS,11,DIM)
+            for i,(term,name) in enumerate(sorted(TOPOLOGY_TOPICS.items())):
+                x,y = LEFT + (i // 30)*256, 161 + (i % 30)*20
+                self.text(x,y,term,BODY,11.2)
+                self.text(x+220,y,str(self.results[name]),BOLD,10.5,SEA)
+                self.emit("link",x,y-13,241,18,self.results[name])
         if self.module == "Equations":
             self.sec = "Subject index"
             self.subject = len(self.pages)+1
@@ -344,6 +416,8 @@ class Book:
         self.y+=13
         self.para("The report is written to .lake/build/third-year.json. It records individual results and their dependencies. The check allows only propext, Classical.choice and Quot.sound. Mathematical equivalence between prose and Lean still requires reading both statements.")
         self.para("Scope. The index counts named results in this edition. Definitions, illustrations and explanatory prose are outside the count. The chapter notes identify restrictions such as a special domain, regularity condition or finite model.")
+        if self.module == "Curves":
+            self.para("Reading note. A time derivative and a coordinate derivative can look alike. In Chapter 16, compare the given radial slope d with the derivative of the time signal g. The factor p in the chain rule is exactly what makes the conservation proof work. In Chapter 17 the final integral is a weighted parameter integral for each displayed metric.")
         self.text(LEFT,self.y,"SOURCE MODULE",BOLD,10,RUST)
         self.text(LEFT,self.y+20,"MathBooks/"+self.module+".lean",MONO,10.4)
         self.text(LEFT,self.y+41,"Lean 4.36.0    /    Mathlib v4.36.0    /    Verso v4.36.0",SANS,11)
@@ -371,6 +445,8 @@ class Book:
         self.text(LEFT,99,"Contents",TITLE,27)
         self.text(LEFT,138,"Select a chapter or use the PDF bookmarks to navigate.",SANS,11,DIM)
         rows=[("","Reading routes",3)]+[(f"{n:02}",self.chapters[n-1]["heading"],p) for n,p in self.starts.items()]
+        if self.module == "Topology":
+            rows.append(("", "Subject index", self.subjects))
         if self.module == "Equations":
             rows.append(("","Subject index",self.subject))
         rows.extend([("","Declaration index",self.idx),("","Verification",self.ver)])
@@ -427,7 +503,7 @@ class Book:
         page_notes = {}
         for pg,(ch,title,ops) in enumerate(self.pages,1):
             pdf.bookmarkPage(f"p{pg}")
-            if pg in [1,2,3,self.idx,self.ver,getattr(self,"subject",None)] or pg in self.starts.values():
+            if pg in [1,2,3,self.idx,self.ver,getattr(self, "subjects", None),getattr(self,"subject",None)] or pg in self.starts.values():
                 pdf.addOutlineEntry((f"{ch}. " if ch else "")+title, f"p{pg}")
             if pg==1:
                 box(0,0,W,H,"#f6f7f2")
@@ -449,7 +525,10 @@ class Book:
                     txt(LEFT,y+58,"SECOND EDITION      /      ENGLISH PROOFS AND LEAN 4",BOLD,11,RUST)
                 box(LEFT,390,WIDTH,213,"#ffffff")
                 figure(419)
-                txt(LEFT,636,"FIGURE  1    /    "+FIGURES[self.module][1].upper(),BOLD,10,RUST)
+                label = "HAUSDORFF SEPARATION    /    CHAPTER 4" if self.module == "Topology" else "FIGURE  1    /    "+FIGURES[self.module][1].upper()
+                txt(LEFT,636,label,BOLD,10,RUST)
+                if self.module == "Topology":
+                    txt(LEFT,665,"Two distinct points lie in disjoint open neighborhoods.",BODY,13,DIM)
                 if self.edition:
                     question = ("How many cuts guarantee the requested accuracy?" if self.module == "Numerical"
                                 else "How can one plan rule out every better rival?")
@@ -471,6 +550,19 @@ class Book:
                         pdf.linkURL(url,(x,H-y-h,x+w,H-y),thickness=0)
                     else:
                         {"figure":figure,"box":box,"text":txt,"link":link}[kind](*args)
+                if self.module == "Topology" and pg == self.ver:
+                    txt(LEFT,623,"CHECK ONE RESULT",BOLD,10,RUST)
+                    txt(LEFT,645,"#print axioms MathBooks.Topology.diagonalObstruction",MONO,10,SEA)
+                    txt(LEFT,668,"Lean reports no axioms for this proof. For each other result consult the linked report.",SANS,11,DIM)
+                    for i,(label,url) in enumerate([
+                        ("Read by chapter", "https://aitobit.github.io/math-books/read/topology/"),
+                        ("Source and proofs", "https://github.com/AItoBit/math-books/blob/main/MathBooks/Topology.lean"),
+                        ("Axiom report", "https://aitobit.github.io/math-books/verification/#Topology"),
+                        ("Offline project", "https://aitobit.github.io/math-books/study/Year3/Year3_Study_Project.zip")
+                    ]):
+                        x=LEFT+i*126
+                        txt(x,720,label,BOLD,11,SEA)
+                        pdf.linkURL(url,(x,H-726,x+113,H-705),thickness=0)
                 if ch and self.module == "Inference":
                     scope = [
                         "Conditioning requires positive report mass.",
@@ -492,7 +584,14 @@ class Book:
                     txt(x,829,s,BOLD,10,SEA)
                     link(x,813,36 if s == "Index" else 56,21,p)
                 if ch:
-                    if self.module == "Fourier":
+                    if self.module == "Topology":
+                        note = f"{TOPOLOGY_SCOPE[ch-1]}   /   p. {self.scope[ch]}"
+                        txt(234,829,note,SANS,min(10,259/width(note,SANS,1)),DIM)
+                        link(232,813,263,21,self.scope[ch])
+                    elif self.module == "Curves":
+                        txt(230,829,f"{LIMITS[ch-1]}   /   p. {self.scope[ch]}",SANS,9.7,DIM)
+                        link(229,813,268,21,self.scope[ch])
+                    elif self.module == "Fourier":
                         note = f"Scope p. {self.scope[ch]}   /   {PAGE_SCOPE[ch]}"
                         assert width(note, SANS, 9.5) < 269
                         txt(234,829,note,SANS,9.5,DIM)
@@ -525,6 +624,10 @@ class Book:
             route["declarations"] = self.results
             route["scope"] = list(self.scope.values())
             route["practice"] = [[q,a] for q,_,a,_ in self.practice]
+        if self.module == "Curves":
+            route["declarations"] = self.results
+            route["scope"] = list(self.scope.values())
+            route["notes"] = {str(i): LIMITS[ch-1] for i,(ch,_,_) in enumerate(self.pages,1) if ch}
         maps = ROOT / "tools/print-map"
         maps.mkdir(exist_ok=True)
         (maps/(self.module+".json")).write_text(json.dumps(route,indent=2)+"\n",encoding="utf-8")

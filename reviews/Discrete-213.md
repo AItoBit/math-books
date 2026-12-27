@@ -6,7 +6,7 @@
 
 The strongest teaching sequence begins with a simple game on p. 12. Who chooses first? The question returns in the growth estimate on p. 40 and becomes the key to the finite-state lower bound on p. 209. Make that thread visible in the reading guide. It gives students a reason to remember the order of quantifiers long after the first logic exercises.
 
-**Scope of the review** covers the printed mathematics, the correspondence apparent in the displayed Lean statements, navigation, examples, diagrams and exercise design. The page numbers below refer to the current PDF before any reflow. The source is the [second-edition PDF](../Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf), Git blob 771955aab95d16ace967acc860040253db75b9e9. This review does not certify a fresh Lean build.
+**Scope of the review** covers the printed mathematics, the correspondence apparent in the displayed Lean statements, navigation, examples, diagrams and exercise design. The page numbers below refer to the current PDF before any reflow. The source is the [second-edition PDF](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf), Git blob 771955aab95d16ace967acc860040253db75b9e9. This review does not certify a fresh Lean build.
 
 The extracted text contains **188 distinct exercise identifiers**, each matched to a numbered solution, and **188 hint labels**. The PDF has 113 outline entries. Keep the paired exercises and the links back from solutions. Distinguish a missing explanation from a missing exercise when planning revisions.
 

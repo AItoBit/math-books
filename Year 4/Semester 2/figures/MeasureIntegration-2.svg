@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Each ray starts one step farther right. A fixed point eventually drops out, even though each ray still has infinite length.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="46" y="52" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">n = 0</text>
+<path d="M91.00 48.00L430.00 48.00" stroke="#006D68" stroke-width="2"/>
+<circle cx="91" cy="48" r="4" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<path d="M420.00 53.00L430.00 48.00" stroke="#006D68" stroke-width="2"/>
+<path d="M420.00 43.00L430.00 48.00" stroke="#006D68" stroke-width="2"/>
+<text x="91" y="66" font-family="sans-serif" font-size="11" fill="#006D68" font-weight="600" text-anchor="middle">0</text>
+<text x="46" y="89" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">n = 1</text>
+<path d="M153.00 85.00L430.00 85.00" stroke="#006D68" stroke-width="2"/>
+<circle cx="153" cy="85" r="4" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<path d="M420.00 90.00L430.00 85.00" stroke="#006D68" stroke-width="2"/>
+<path d="M420.00 80.00L430.00 85.00" stroke="#006D68" stroke-width="2"/>
+<text x="153" y="103" font-family="sans-serif" font-size="11" fill="#006D68" font-weight="600" text-anchor="middle">1</text>
+<text x="46" y="126" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">n = 2</text>
+<path d="M215.00 122.00L430.00 122.00" stroke="#006D68" stroke-width="2"/>
+<circle cx="215" cy="122" r="4" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<path d="M420.00 127.00L430.00 122.00" stroke="#006D68" stroke-width="2"/>
+<path d="M420.00 117.00L430.00 122.00" stroke="#006D68" stroke-width="2"/>
+<text x="215" y="140" font-family="sans-serif" font-size="11" fill="#006D68" font-weight="600" text-anchor="middle">2</text>
+<text x="46" y="163" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">n = 3</text>
+<path d="M277.00 159.00L430.00 159.00" stroke="#006D68" stroke-width="2"/>
+<circle cx="277" cy="159" r="4" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<path d="M420.00 164.00L430.00 159.00" stroke="#006D68" stroke-width="2"/>
+<path d="M420.00 154.00L430.00 159.00" stroke="#006D68" stroke-width="2"/>
+<text x="277" y="177" font-family="sans-serif" font-size="11" fill="#006D68" font-weight="600" text-anchor="middle">3</text>
+<text x="184" y="23" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">x = 1.5</text>
+<path d="M184.00 169.00L184.00 166.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 162.00L184.00 159.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 155.00L184.00 152.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 148.00L184.00 145.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 141.00L184.00 138.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 134.00L184.00 131.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 127.00L184.00 124.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 120.00L184.00 117.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 113.00L184.00 110.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 106.00L184.00 103.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 99.00L184.00 96.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 92.00L184.00 89.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 85.00L184.00 82.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 78.00L184.00 75.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 71.00L184.00 68.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 64.00L184.00 61.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 57.00L184.00 54.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 50.00L184.00 47.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 43.00L184.00 40.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 36.00L184.00 33.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M184.00 29.00L184.00 26.00" stroke="#B6432C" stroke-width="1"/>
+<circle cx="184" cy="48" r="4" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<circle cx="184" cy="85" r="4" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+</svg>

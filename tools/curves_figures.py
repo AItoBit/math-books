@@ -18,7 +18,7 @@ PLATES = {
     16: ("A forbidden pair of polar caps",
          "For momentum one half at unit speed, a point is admissible only if its distance from the axis is at least one half. The boundary parallels have colatitudes π/6 and 5π/6."),
     17: ("Where the curvature cancels",
-         "The two shaded regions show the weighted integrand cos u, split at its zeros. The two outer pieces together have the same area as the central piece."),
+         "The shading shows the weighted integrand cos u, split at its zeros. The two outer pieces together have the same area as the central piece."),
 }
 
 

@@ -1,392 +1,1774 @@
-# Discrete Mathematics with Lean 4 · Editorial and mathematical review
+# Discrete Mathematics with Lean 4
 
-**Second edition, December 2026 · Year 1, Semester 1 · 213 physical pages**
+## Editorial review of the second edition
 
-[Reviewed PDF](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf) · [Reviewed Lean manuscript](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean) · [Course guide](../Year%201/Semester%201/discrete/README.md) · [Reader](https://aitobit.github.io/math-books/read/discrete/)
+**December 2026 · 213 physical pages · English edition**
 
-A student can follow a thread from the first example about quantifier order to the last theorem about finite machines. The strongest chapters let the student encounter a concrete question, work through an example, then see exactly how the proof in English becomes a Lean declaration. Preserve that sequence. The first revision should fix five drawings and make individual exercises navigable. The next should give readers a way to tell when a proof establishes an entire mathematical model and when it checks one calculation inside that model.
+The strongest teaching sequence begins with a simple game on p. 12. Who chooses first? The question returns in the growth estimate on p. 40 and becomes the key to the finite-state lower bound on p. 209. Make that thread visible in the reading guide. It gives students a reason to remember the order of quantifiers long after the first logic exercises.
 
-This review refers to commit `fd23d6388ad2efb88bce896b50d4818b75527a36`. The PDF has SHA-256 `8706c3a27fa40698078ed16b88c02941e0e7da72391edd7e1d6df4ade5026ea1`. The older 212-page reports refer to a different edition.
+**Scope of the review** covers the printed mathematics, the correspondence apparent in the displayed Lean statements, navigation, examples, diagrams and exercise design. The page numbers below refer to the current PDF before any reflow. The source is the [second-edition PDF](../Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf), Git blob 771955aab95d16ace967acc860040253db75b9e9. This review does not certify a fresh Lean build.
 
-## First corrections
+The extracted text contains **188 distinct exercise identifiers**, each matched to a numbered solution, and **188 hint labels**. The PDF has 113 outline entries. Keep the paired exercises and the links back from solutions. Distinguish a missing explanation from a missing exercise when planning revisions.
 
-| Priority | Evidence in this edition | Repair and acceptance test |
-|---|---|---|
-| Before printing | On pages 61, 136, 154 and 202, the bottom of the drawing intrudes into the caption. | Give each diagram its own measured height. Check the lowest circle, label and stroke against the artwork boundary. Keep a clear gap before the caption in print and include the whole drawing in the SVG view box. |
-| Before printing | On page 61 the +3 progressions run horizontally. The caption refers to columns. On page 154 a depth-two drawing is captioned as a depth-four problem. Page 161 lacks a station marker. | Correct the two captions and draw each distinct station once. Read the diagrams without the surrounding text and check that all labels remain legible at print size. |
-| Before distribution | Of 188 exercise links, 32 point to a different page from their own solution. Eight of the 188 return links miss the page of the matching question. | Give every question and answer a destination keyed by its full exercise number. Test all 376 directions after pagination. The affected entries are identified in the page tables. |
-| Before calling the text self-contained | Page 177 invokes the prefix property of balanced words. The four results in §13.1 cover even length, two derivations and an odd-length rejection. | Supply the invariant and its proof, then use it to exclude a closing parenthesis followed by an opening one. Check both the English argument and a new Lean declaration. |
-| Before expanding the syllabus | A row count, an algebraic identity and a model of the underlying objects can have different hypotheses. Examples include pages 76, 82, 91, 109, 146 and 170. | Label the type of claim at its point of use. For each missing mathematical link, give a proof or identify it explicitly as a further question. |
+## Corrections to make first
 
-**Drawing measurements.** The [diagram generator](../tools/discrete_diagrams.py) and [print layout](../tools/print_discrete.py) reserve 25 points per row of the underlying data table. Circular markers in Figures 5.2, 10.2, 11.2 and E.4 reach at least 92, 72, 71 and 70 points respectively, while the reserved heights are 75, 50, 50 and 50. Use the same dimensions in measurement, drawing, pagination and SVG export. For Figure 11.5 the routine places dots at starting points of edges. The bottom-left station occurs twice as a starting point and the bottom-right station never does.
+1. **Restore legibility.** Rendered pages 61, 136, 154 and 202 show diagrams covering their captions. Reserve the actual drawing height, including the lowest node, then place the caption with a clear gap. Recheck all four across print and narrow screens. On p. 61 the +3 progression runs across each row. On p. 154 the diagram uses two questions while the caption discusses depth four.
+2. **Correct two instructions.** On p. 24 the suggested choice S belongs to the forward direction of the displayed equivalence. On p. 69 the instruction none denotes addition. A missing stack operand is a different condition and addTop leaves an undersized stack unchanged.
+3. **Name what Lean proves.** On p. 17 a proof of evenness and a computation of the specific multiplier answer different questions. On pp. 108–110 the recurrence measures a budget. A full cost bound for a working merge sort requires a link to its implementation. On pp. 145–147 the derivation is about count triples. Include a separate geometric argument before asserting coverage of all plane embeddings.
+4. **Give each page its own scope.** The same chapter-wide sentence appears on many pages even when the objects differ. For example, p. 159 needs the assumptions on ranks and parent edges, while p. 165 needs the full-branching code-tree hypothesis. Keep the short local warning and place chapter-wide conventions at the opening.
 
-**Navigation test.** Each exercise heading and numbered solution was matched to the physical page of its counterpart. All destinations have in-range page numbers. The problem is specificity. For example, clicking Exercise 1.1.2 on page 6 goes to page 6, where the first solution starts. Its own solution starts on page 7. The [link builder](../tools/print_discrete.py#L262-L270) currently names targets by lesson. Assigning separate targets would also improve navigation when both solutions occupy the same page.
+5. **Repair the return links.** The [exercise navigation table](discrete/edition-2-audit.md) lists 32 links to answers and eight links back to questions that reach a different page from the numbered item. Exercise 1.1.2 on p. 6 is an immediate test. Its solution begins on p. 7. Use the complete exercise identifier in each destination.
 
-## How to improve the mathematics
+## A fuller undergraduate course
 
-### A model revision for page 177
+**First priority for depth.** Develop one running graph example across traversal, connected components, breadth-first search, shortest paths and spanning trees. On pp. 139–145 a path or a potential can certify an answer. Add an algorithm that produces the answer and prove its invariant, termination and cost. Extend the triangle example on p. 161 to a cut lemma and a general exchange proof for a minimum spanning tree.
 
-**Claim.** Every word generated by the parenthesis grammar has as many opening as closing symbols. Within every prefix, the number of openings is at least the number of closings.
+**Second priority for breadth.** Add matching and Hall’s theorem after bipartite graphs, a counting proof by double counting incidence pairs after p. 151, and finite random variables with conditional expectation and a variance bound after p. 101. In computation, extend the product construction to language closure, equivalence of states and minimization. Introduce each extension through a small example whose tempting generalization fails.
 
-**Proof.** Track the number of openings minus the number of closings as an integer. The empty word has balance zero, and so does its only prefix. Assume a word already has the two claimed properties. Wrapping it in parentheses adds one to the balance of each interior prefix, then the final closing parenthesis restores zero. For a concatenation, any prefix either lies entirely in the first word or consists of that whole word and a prefix of the second. In the latter case the first word contributes zero and the remaining prefix has nonnegative balance. The whole concatenation has balance zero. These cases exhaust the ways to build a derivation.
+**Practice design.** Keep the two existing exercises per lesson. At each chapter end add an unsignposted transfer problem, a false claim to repair and a mixed review retrieving one earlier result. Give each a first hint, an optional stronger hint, a full English solution and a named Lean statement. In print, place these solutions after the entire set. In the reader, expose each hint separately.
 
-**Test.** The word `)(` has even length and final balance zero. Its first symbol gives balance −1, so it admits no derivation. The Lean extension would quantify over all decompositions of the generated word into a prefix and a suffix, including empty ones. This proposed proof supplies a necessary condition. Proving a converse would be a separate exercise.
+**Release check.** Rebuild the printed and web versions from the same statements. Match every numbered result to its complete Lean type and axiom report, including declarations used for examples. Check all reciprocal exercise links after pagination, render each diagram at normal and enlarged size, and test the download instructions with a clean copy of the exact archived project.
 
-### Four extensions with a clear endpoint
+## Page guide
 
-| Starting point | Missing link | A suitable final problem |
-|---|---|---|
-| Search, growth and merging, pp. 38–46 and 108–110 | The recurrence computes a comparison budget. The program and its cost still need to be related. | Define merge on two sorted lists. Prove preservation of the combined multiset, sortedness and the stated comparison bound for nonempty inputs. Then derive the equal-halves recurrence for the implementation. |
-| Finite probability, pp. 90–101 | Weight calculations appear separately from the conditions making a list a distribution. | Package a normalized finite law, prove nonnegativity of variance and derive a finite tail bound. Include a zero-mass event for which conditional probability has no value. |
-| Graphs and trees, pp. 134–165 | Walks, parent pointers, weighted routes and triangle costs use separate models. | Use one finite graph to exhibit a route, certify a lower bound, verify that each proposed parent is an edge and compare a candidate tree with alternatives. A later chapter can prove a general minimum-spanning-tree algorithm. |
-| Circuits and finite machines, pp. 166–188 and 202–209 | Truth tables, gate identities, state evolution and acceptance can be connected through explicit encodings. | Build circuits recursively by splitting on one input and prove correctness for all positive arities. Then give students a small recognizer and ask for an actual misclassified word using the length bound. |
+Read **Add** as new teaching material, **Trim** as a proposed cut or relocation and **Revise** as a specific correction or change in presentation. A suggestion to expand a proof describes work for the next edition.
 
-For a longer degree course, add a second tier on structural counting and graphs. A useful sequence is general inclusion–exclusion, derangements, matching and Hall’s theorem, a constructive Euler trail criterion, and graph planarity with a precise embedding model. Each topic should have a worked counterexample to an omitted hypothesis and at least one cumulative problem. These are curriculum proposals, separate from defects in existing proofs.
+[p. 1](#orientation) Orientation · [p. 5](#1-logic-and-proofs) 1. Logic and proofs · [p. 23](#2-sets-functions-and-matrices) 2. Sets, functions and matrices · [p. 38](#3-algorithms-and-growth) 3. Algorithms and growth · [p. 47](#4-number-theory-and-cryptography) 4. Number theory and cryptography · [p. 59](#5-induction-and-recursion) 5. Induction and recursion · [p. 71](#6-counting) 6. Counting · [p. 90](#7-discrete-probability) 7. Discrete probability · [p. 102](#8-advanced-counting-techniques) 8. Advanced counting techniques · [p. 120](#9-relations) 9. Relations · [p. 134](#10-graphs) 10. Graphs · [p. 152](#11-trees) 11. Trees · [p. 166](#12-boolean-algebra) 12. Boolean algebra · [p. 177](#13-models-of-computation) 13. Models of computation · [p. 189](#14-mathematical-toolkit) 14. Mathematical toolkit · [p. 195](#15-further-proofs) 15. Further proofs · [p. 210](#verification-and-index) Verification and index
 
-### Reading and practice
+## Orientation
 
-Keep the 94 lessons and 188 solved exercises as the core course. Give each chapter a short diagnostic, a worked example with the intermediate Lean goals visible, and one problem requiring a choice of method. In print, place the hints after both prompts and allow space before the first solution. On the web, keep the hint and the proof separately revealable. For each chapter, ask a student to solve one transfer problem with the code hidden, then to locate exactly which hypothesis the Lean proof uses.
+### Page 1 · Pascal’s triangle
 
-Give each page a scope note about the result on that page. Page 61 currently discusses compiler semantics under a proof about packs of tokens, and page 205 discusses finite-state errors under bit reversal. A useful replacement for page 61 would read “The induction begins at eight. The reduction by three is available only from eleven onward.”
+**Add** Label the apex row 0 and mark 1 + 3 + 3 + 1 = 8 beside row 3.
 
-## Page-by-page revisions
+**Trim** Shorten the edition line by moving the toolchain to p. 4.
 
-The **page** links use the published PDF and may follow later releases. For stable pagination, download the reviewed PDF above. The **Lean** link points to the first result on the page or the relevant lesson opening when a page introduces definitions. A direction marked **Link** identifies the exact intended destination for an exercise or its return. All proposed additions are editorial recommendations.
+**Revise** Keep the linked question and print “§6.4, p. 78” so the route survives on paper.
 
-[Start](#pages-1-4) · [1](#pages-5-22) · [2](#pages-23-37) · [3](#pages-38-46) · [4](#pages-47-58) · [5](#pages-59-70) · [6](#pages-71-89) · [7](#pages-90-101) · [8](#pages-102-119) · [9](#pages-120-133) · [10](#pages-134-151) · [11](#pages-152-165) · [12](#pages-166-176) · [13](#pages-177-188) · [14](#pages-189-194) · [15](#pages-195-209) · [Index](#pages-210-213)
+### Page 2 · Course map
 
-### Pages 1-4
+**Add** Give one destination per route, such as “Automata → p. 177”.
 
-**Front matter**
+**Trim** Remove the self-link to Contents from this footer.
 
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [1](https://aitobit.github.io/math-books/books/Discrete.pdf#page=1) | [Title](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4) | Identify row 7 as the bottom row and show the two parents of 35. | Keep the question and its working jump to §6.4 on page 78. Move toolchain metadata to the verification page. |
-| [2](https://aitobit.github.io/math-books/books/Discrete.pdf#page=2) | [Ch. 1](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L36) | Give page 4 its own line for the first runnable proof. | Use A–C and E beside 14–15 so that E.6 on page 4 is findable from here. |
-| [3](https://aitobit.github.io/math-books/books/Discrete.pdf#page=3) | [Guide](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L10) | Contrast a proposition such as n &lt; 3 with a Boolean test and show where evidence enters. | Print the tactic names as lowercase code, including `decide`, `omega` and `grind`. |
-| [4](https://aitobit.github.io/math-books/books/Discrete.pdf#page=4) | [pack](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L77) | Show the two goals immediately after `constructor` and the local context after the first introduction. | Put the archive path and first command together. Make the three route lists clickable. |
-
-### Pages 5-22
-
-**1. Logic and proofs**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [5](https://aitobit.github.io/math-books/books/Discrete.pdf#page=5) | [§1.1](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L50) | Use “ticket present, admission denied” as the failing row of a conditional. | Combine the two opening statements of intent into the concrete test. Mark the row by text as well as color. |
-| [6](https://aitobit.github.io/math-books/books/Discrete.pdf#page=6) | [pack](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L77) | Annotate the pair construction and projections in `pack`. Show the type of `h.1`. | Remove the second full walkthrough of the same proof from page 4 or label this as the reference listing. Shift both solutions together. **Link** Exercise 1.1.2 → [p. 7](https://aitobit.github.io/math-books/books/Discrete.pdf#page=7) (currently p. 6). |
-| [7](https://aitobit.github.io/math-books/books/Discrete.pdf#page=7) | [noConverse](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L125) | Restate the direction being refuted above `noConverse`. | Give the two telescope clauses names such as safety and trigger. Put each implication directly under its verbal rule. |
-| [8](https://aitobit.github.io/math-books/books/Discrete.pdf#page=8) | [idle](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L179) | Show the assignments (false,false,true) and (false,true,true) in a two-row comparison of the two rules. | Delay the second hint until after the reader has chosen a candidate exposure value. |
-| [9](https://aitobit.github.io/math-books/books/Discrete.pdf#page=9) | [distribute](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L250) | Explain why each extra variable doubles the number of rows. | Replace one repeated explanation of the common condition with a labeled expansion of the first `rintro` pattern. |
-| [10](https://aitobit.github.io/math-books/books/Discrete.pdf#page=10) | [neither](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L291) | Mark the forward arrow as the direction using excluded middle. | Move “The domain is part of the assertion” to the single example comparing Nat and Fin 3. Remove its repetition. |
-| [11](https://aitobit.github.io/math-books/books/Discrete.pdf#page=11) | [noWitness](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L342) | Spell out the witness obligations 10 &lt; 13, 13 &lt; 15 and 40 = 40 before `decide`. | Distinguish the constructive negation of existence from the different rule for negating a universal. |
-| [12](https://aitobit.github.io/math-books/books/Discrete.pdf#page=12) | [vacuity](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L383) | Show why separate witnesses for P and Q could disagree using disjoint singleton sets. | Label the two quantifier orders beside the diagonal table and use the Bool labels of page 13. |
-| [13](https://aitobit.github.io/math-books/books/Discrete.pdf#page=13) | [uniform](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L435) | Give the equality chain false = y = true under the hypothetical uniform column. | Mark the line where y is chosen before x and leave one blank row for the student to test. |
-| [14](https://aitobit.github.io/math-books/books/Discrete.pdf#page=14) | [unbounded](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L477) | Display the two premises and resolvent, highlighting the complementary literals. | Keep the request n = m as the last line of the preceding example. Give the inference rules a clear new heading. |
-| [15](https://aitobit.github.io/math-books/books/Discrete.pdf#page=15) | [resolve](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L526) | Write the intermediate clause R ∨ G before G ∨ G. | Name the local, remote and log symbols directly above the worked example and unpack the nested call to `resolve`. |
-| [16](https://aitobit.github.io/math-books/books/Discrete.pdf#page=16) | [upstream](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L568) | Translate the anonymous function in `item` into the contradiction it rules out. | Replace the generic truth-table scope in the parity section with the domain of the two witnesses. |
-| [17](https://aitobit.github.io/math-books/books/Discrete.pdf#page=17) | [oddPair](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L616) | Separate “evenness follows” from “21 is an explicit multiplier” in `pairExample`. | Make clear that the second conjunct checks a numerical equality and does not extract data from a proof in Prop. **Link** Exercise 1.7.2 → [p. 18](https://aitobit.github.io/math-books/books/Discrete.pdf#page=18) (currently p. 17). |
-| [18](https://aitobit.github.io/math-books/books/Discrete.pdf#page=18) | [cancelEven](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L661) | Show `n = 2(b−a)` after deriving a ≤ b and mark the truncation safeguard. | Explain the open and filled endpoint markers and identify 6 as the start of the next, unshown interval. |
-| [19](https://aitobit.github.io/math-books/books/Discrete.pdf#page=19) | [splitUnique](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L704) | Write n = 2q + r with r in {0,1} and show how it gives both inequalities. | Link forward to the division rule. Identify the two holes in `refine` as membership and uniqueness. |
-| [20](https://aitobit.github.io/math-books/books/Discrete.pdf#page=20) | [overlap](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L749) | Give the exact-one detector a four-row table for later use in circuits. | Replace the generic scope line with the distinction between inclusive and exclusive disjunction. |
-| [21](https://aitobit.github.io/math-books/books/Discrete.pdf#page=21) | [endpoints](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L795) | Draw the chain A–B–C and its closing edge as a separate step. | Direct the reader to the two distinct uses of the third report, one for presence, one for exclusion. **Link** Exercise 1.R.2 → [p. 22](https://aitobit.github.io/math-books/books/Discrete.pdf#page=22) (currently p. 21). |
-| [22](https://aitobit.github.io/math-books/books/Discrete.pdf#page=22) | [reconstruct](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L846) | Display the combined result “there exists B with both reports iff A ↔ C”. | Name the direction proved on page 21 and mark which direction uses the classical case split. |
-
-### Pages 23-37
-
-**2. Sets, functions and matrices**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [23](https://aitobit.github.io/math-books/books/Discrete.pdf#page=23) | [extensional](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L905) | Show the types of 1, {1} and its power set in the two-element universe. | Replace the vague ID itinerary with the two conversions from equivalence to proposition equality and then function equality. |
-| [24](https://aitobit.github.io/math-books/books/Discrete.pdf#page=24) | [twoDescriptions](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L918) | Write the two bounds as separate arrows, showing why the gap from 10 to 12 matters. | Use the same membership notation for the separating witness and the earlier mutual inclusions. **Link** Exercise 2.1.2 → [p. 25](https://aitobit.github.io/math-books/books/Discrete.pdf#page=25) (currently p. 24). |
-| [25](https://aitobit.github.io/math-books/books/Discrete.pdf#page=25) | [powerOrder](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L960) | Give the inclusion chain U ⊆ S ⊆ T and a two-line image/preimage comparison. | Drop the list of unused operations here or illustrate them on the same pair of source sets. |
-| [26](https://aitobit.github.io/math-books/books/Discrete.pdf#page=26) | [collision](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1016) | Draw both Boolean inputs mapping to 0 and mark which preimage belongs to which singleton. | Place the one-way inclusion next to the failed converse to keep its direction visible. **Link** Exercise 2.2.2 → [p. 27](https://aitobit.github.io/math-books/books/Discrete.pdf#page=27) (currently p. 26). |
-| [27](https://aitobit.github.io/math-books/books/Discrete.pdf#page=27) | [fromBoth](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1055) | Put x and z side by side before substitution. Add the reverse composite at 0 to Figure 2.3. | State explicitly that undo followed by successor gives 1 at 0. Name the identity domain of each composite. |
-| [28](https://aitobit.github.io/math-books/books/Discrete.pdf#page=28) | [recover](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1098) | Give the short chain x = g(f(x)) = g(f(y)) = y. | Explain the change from shift by one to shift by three and show the full list of missed targets. **Link** Exercise 2.3.2 → [p. 29](https://aitobit.github.io/math-books/books/Discrete.pdf#page=29) (currently p. 28). |
-| [29](https://aitobit.github.io/math-books/books/Discrete.pdf#page=29) | [coincide](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1151) | Use half-open index notation for the prefix and mark the split in five consecutive boxes. | Collapse the two induction introductions into one statement with base case and induction hypothesis. |
-| [30](https://aitobit.github.io/math-books/books/Discrete.pdf#page=30) | [splitSum](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1193) | Show the shift with m = 2 and n = 3, obtaining 8 + 42 = 50. | Move the arithmetic example directly under the split identity so both methods check the same sum. **Link** Exercise 2.4.2 → [p. 31](https://aitobit.github.io/math-books/books/Discrete.pdf#page=31) (currently p. 30). |
-| [31](https://aitobit.github.io/math-books/books/Discrete.pdf#page=31) | [oddSquares](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1243) | Draw a three-row trial enumeration and flip its diagonal. | Replace “decision” by “proposition” where membership need not be decidable. Distinguish negating a proposition from computing a bit. |
-| [32](https://aitobit.github.io/math-books/books/Discrete.pdf#page=32) | [initialSegments](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1301) | Write D = Nat in the example and compare D with row n at position n. | Add a cross-reference between the witness definition of evenness and the new remainder test. **Link** Exercise 2.5.2 → [p. 33](https://aitobit.github.io/math-books/books/Discrete.pdf#page=33) (currently p. 32). |
-| [33](https://aitobit.github.io/math-books/books/Discrete.pdf#page=33) | [evens](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1334) | Show the inverse m ↦ m / 2 on even targets. Introduce N with entries e, f, g, h. | Draw the two matrices before the component calculation and specify which state is the column index. |
-| [34](https://aitobit.github.io/math-books/books/Discrete.pdf#page=34) | [compose](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1389) | Show a two-arrow sequence from (3,2) to (5,3) to (8,5). | Separate the first-column test for unequal products from the direct entrywise formal check. **Link** Exercise 2.6.2 → [p. 35](https://aitobit.github.io/math-books/books/Discrete.pdf#page=35) (currently p. 34). |
-| [35](https://aitobit.github.io/math-books/books/Discrete.pdf#page=35) | [twoTests](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1437) | Map each basis test to the two entries it recovers. | Relabel the two sources L and R so that A retains its meaning as the common value type. |
-| [36](https://aitobit.github.io/math-books/books/Discrete.pdf#page=36) | [recover](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1487) | Write the two quotient and remainder equations used in the proof for arbitrary i. | Identify the extensionality steps for pairs and functions before the automated simplification. |
-| [37](https://aitobit.github.io/math-books/books/Discrete.pdf#page=37) | [injective](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1532) | Display the two inverse identities as a single bijection and identify the inverse function. | Link back to §2.3 and distinguish the argument proving injectivity from the one giving a preimage. |
-
-### Pages 38-46
-
-**3. Algorithms and growth**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [38](https://aitobit.github.io/math-books/books/Discrete.pdf#page=38) | [scanSpec](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1600) | Show the type change from a computed Boolean to the proposition that the key occurs. | Merge the repeated termination argument and label the head and tail in one example. |
-| [39](https://aitobit.github.io/math-books/books/Discrete.pdf#page=39) | [tracePair](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1617) | Add the comparison counts 2 and 4 to the two traces as a preview of §3.3. | State exactly what `tracePair` checks. It certifies the answers, leaving the cost claim for later. **Link** Exercise 3.1.2 → [p. 40](https://aitobit.github.io/math-books/books/Discrete.pdf#page=40) (currently p. 39). |
-| [40](https://aitobit.github.io/math-books/books/Discrete.pdf#page=40) | [chunks](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1657) | Put the witness order ∃c,N ∀n beside Figure 1.5’s quantifiers. | Replace one repeated warning about n-dependent constants with the combined bound using max(M,N). |
-| [41](https://aitobit.github.io/math-books/books/Discrete.pdf#page=41) | [startup](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1714) | Contrast the valid pairs (8,24) and (9,12) for the startup cost. | Say “least threshold for c = 8” to avoid implying a preferred threshold across all constants. **Link** Exercise 3.2.2 → [p. 42](https://aitobit.github.io/math-books/books/Discrete.pdf#page=42) (currently p. 41). |
-| [42](https://aitobit.github.io/math-books/books/Discrete.pdf#page=42) | [quadratic](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1758) | Display c &lt; n and n ≥ N before multiplying by n. | Keep one description of the cost unit. Line up each branch of `cost` with `scan` on page 38. |
-| [43](https://aitobit.github.io/math-books/books/Discrete.pdf#page=43) | [earlyLate](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1816) | Combine the upper bound and witness in a maximum statement for every length. | Add that a hit on the last entry also attains the maximum. A miss suffices for the construction. |
-| [44](https://aitobit.github.io/math-books/books/Discrete.pdf#page=44) | [§3.R](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1868) | Introduce a column for the number of candidates, 8 → 4 → 2 → 1. | Specify the direction as nonincreasing and typeset 2^(k−1) unambiguously. State that this implementation spends all rounds. |
-| [45](https://aitobit.github.io/math-books/books/Discrete.pdf#page=45) | [correct](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1904) | Write out each new width using the floor midpoint and prove the bound for odd and even widths. | Replace the repeated trace with the missing integer-division step under `correct`. |
-| [46](https://aitobit.github.io/math-books/books/Discrete.pdf#page=46) | [insufficient](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L1952) | Use the open space for a side-by-side tree of the surviving cuts 0 and 1 after the two replies. | State what this counterexample shows about this search and reserve a universal lower bound for a separate proof. |
-
-### Pages 47-58
-
-**4. Number theory and cryptography**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [47](https://aitobit.github.io/math-books/books/Discrete.pdf#page=47) | [combine](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2012) | Show the multiplication witness 6 × 67 = 402 and distinguish it from the divisibility proposition. | Combine both discussions of zero. Use a chapter title that reflects remainders and reversible encoding. |
-| [48](https://aitobit.github.io/math-books/books/Discrete.pdf#page=48) | [zeroDivides](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2049) | Explain why `_hm` is unused by the formal identity yet required for the clock interpretation. | Put the low-bit convention next to the first quotient and remainder diagram. |
-| [49](https://aitobit.github.io/math-books/books/Discrete.pdf#page=49) | [fits](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2099) | Add the bit weights 1, 2, 4, 8 under the example and align them with the stored order. | Move padding to the next page beside its proof and explain why appending a bit affects the high end. **Link** Exercise 4.2.2 → [p. 50](https://aitobit.github.io/math-books/books/Discrete.pdf#page=50) (currently p. 49). |
-| [50](https://aitobit.github.io/math-books/books/Discrete.pdf#page=50) | [pad](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2145) | State the Euclidean invariant as equality of sets of common divisors before and after each step. | Separate the bounded definition from the gcd argument. Make the zero input branch explicit. |
-| [51](https://aitobit.github.io/math-books/books/Discrete.pdf#page=51) | [rhythm](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2199) | Annotate each row of the 84 and 30 calculation with the decreasing second argument. | Explain mutual divisibility at zero in the uniqueness proof, including g = 0. |
-| [52](https://aitobit.github.io/math-books/books/Discrete.pdf#page=52) | [arrival](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2268) | Show the five-step return to zero in the table. | Use “steps” for applications of the wheel rule and “revolutions” for circuits of fifteen stops. |
-| [53](https://aitobit.github.io/math-books/books/Discrete.pdf#page=53) | [impossible](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2302) | Label lane, word address and bank as separate quantities. | Keep the modeled assumptions together and refer to the dial example when explaining periodicity. |
-| [54](https://aitobit.github.io/math-books/books/Discrete.pdf#page=54) | [spread](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2356) | Explain equal residues by common remainders, avoiding unqualified subtraction on Nat. | Say “same bank, different words” in the example and keep the result about indices separate from claims about performance. **Link** Exercise 4.5.2 → [p. 55](https://aitobit.github.io/math-books/books/Discrete.pdf#page=55) (currently p. 54). |
-| [55](https://aitobit.github.io/math-books/books/Discrete.pdf#page=55) | [distinct](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2400) | Show the bounded-index assumption by comparing lanes 0 and 8. | Call the result the stride-three case. Link the decoder argument to the left inverse theorem on page 28. |
-| [56](https://aitobit.github.io/math-books/books/Discrete.pdf#page=56) | [toggle](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2454) | Trace a value through the two functions and then through their decoders in reverse order. | Mark (true,true) in a four-cell output table. Keep the scope of the example to round-trip correctness. |
-| [57](https://aitobit.github.io/math-books/books/Discrete.pdf#page=57) | [simultaneous](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2526) | Put the two clock readings beside the four candidate times. | Label this as one pair of periods and distinguish first occurrence from repeated occurrence. |
-| [58](https://aitobit.github.io/math-books/books/Discrete.pdf#page=58) | [inRange](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2565) | Show the open interval between 17 and 52 on a timeline. | Move the first prompt onto this page with the second. Give one line explaining why the next quotient is at least one greater. **Link** Solution 4.R.2 → [p. 58](https://aitobit.github.io/math-books/books/Discrete.pdf#page=58) (currently p. 57). |
-
-### Pages 59-70
-
-**5. Induction and recursion**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [59](https://aitobit.github.io/math-books/books/Discrete.pdf#page=59) | [square](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2630) | Identify `odds n` with §2.4’s sum by matching base and step. | Use the 3-to-4 tile picture in place of one verbal description of the same border. |
-| [60](https://aitobit.github.io/math-books/books/Discrete.pdf#page=60) | [border](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2646) | Distinguish four corner-anchored L-shapes from two concentric rings of 36 and 44 tiles. | Say that the counts agree by area, since the four odd borders are a different dissection. |
-| [61](https://aitobit.github.io/math-books/books/Discrete.pdf#page=61) | [allLarge](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2719) | Label each progression by its residue and give the induction hypothesis with both bounds 8 ≤ m &lt; n. | Raise the bottom row clear of the caption. Change “column” to “row” since +3 runs from left to right. |
-| [62](https://aitobit.github.io/math-books/books/Discrete.pdf#page=62) | [order47](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2740) | Combine `gap` and `allLarge` to conclude that 8 is the least valid tail threshold. | Replace “the conclusion holds” with “for each m &lt; n we have ¬P(m)” in the descent argument. |
-| [63](https://aitobit.github.io/math-books/books/Discrete.pdf#page=63) | [balance](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2823) | Sketch the uneven tree and its mirror with labels for the two induction hypotheses. | Remove one of the repeated surplus-tip explanations and state the count equation at the fork. |
-| [64](https://aitobit.github.io/math-books/books/Discrete.pdf#page=64) | [sameTips](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2860) | Give two distinct shapes with the same tip count. | End the tree section before the change of subject. Use “low bit” consistently when introducing exponentiation. |
-| [65](https://aitobit.github.io/math-books/books/Discrete.pdf#page=65) | [powerSpec](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2914) | Include a nonpalindromic exponent, such as low-first [0,1] representing 2. | Contrast the value theorem with a possible operation-count question. The digits of five hide order errors. |
-| [66](https://aitobit.github.io/math-books/books/Discrete.pdf#page=66) | [pad](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L2951) | Show why this decoder agrees with §4.2’s decoder. | Avoid re-teaching padding in isolation. Use the extra space to label a preserved quantity and a decreasing quantity in the trace. |
-| [67](https://aitobit.github.io/math-books/books/Discrete.pdf#page=67) | [runSpec](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3003) | Print the step hypothesis for all accumulators and specialize it at a + 3. | Align the order of the two runs with the nested expression in `restart`. **Link** Exercise 5.5.2 → [p. 68](https://aitobit.github.io/math-books/books/Discrete.pdf#page=68) (currently p. 67). |
-| [68](https://aitobit.github.io/math-books/books/Discrete.pdf#page=68) | [recover](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3047) | Put 2 + (3 + 5) above the trace, with the old stack entry shaded. | Qualify preservation of the old stack as a fact at entry to the suffix. The suffix may change that stack. |
-| [69](https://aitobit.github.io/math-books/books/Discrete.pdf#page=69) | [compileOK](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3105) | Give a two-line legend for `some n` and `none`. Write the enlarged stack used by the second hypothesis. | Replace “missing operand” with “the addition instruction” to distinguish code from stack underflow. |
-| [70](https://aitobit.github.io/math-books/books/Discrete.pdf#page=70) | [closed](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3143) | Give the two equal stacks just before the common continuation runs. | Put both prompts together and make commutativity the explicit reason swapping is allowed. **Link** Solution 5.R.2 → [p. 70](https://aitobit.github.io/math-books/books/Discrete.pdf#page=70) (currently p. 69). |
-
-### Pages 71-89
-
-**6. Counting**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [71](https://aitobit.github.io/math-books/books/Discrete.pdf#page=71) | [gridSize](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3203) | Illustrate duplicate labels with two copies of fabric 4 and a single cut. | State the position-versus-label distinction once. Explain why the arguments of `grid` appear in reverse story order. |
-| [72](https://aitobit.github.io/math-books/books/Discrete.pdf#page=72) | [small](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3219) | Show the first two outputs of the swapped grid as a check. | Separate equality of list lengths from equality of lists by labeling exactly what the exchange preserves. |
-| [73](https://aitobit.github.io/math-books/books/Discrete.pdf#page=73) | [overflow](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3285) | Write the surplus inequality for the tail when the head is at most k. | Mark the difference between exhibiting a load value and returning the index of a server. |
-| [74](https://aitobit.github.io/math-books/books/Discrete.pdf#page=74) | [exactFit](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3328) | Place [3,3,3,3] beside [3,3,3,4] and test the strict premise in each case. | Keep the two capacity prompts on one page. Show the empty-list case in the comparison. **Link** Solution 6.2.2 → [p. 74](https://aitobit.github.io/math-books/books/Discrete.pdf#page=74) (currently p. 73). |
-| [75](https://aitobit.github.io/math-books/books/Discrete.pdf#page=75) | [§6.3](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3351) | Annotate each recursive branch as “chosen” or “absent” for the distinguished candidate. | Define factorial in words before using `fact` and explain the single empty ordering. |
-| [76](https://aitobit.github.io/math-books/books/Discrete.pdf#page=76) | [orders](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3390) | State and prove the auxiliary invariant P(m,j+1) + jP(m,j) = mP(m,j) by splitting choices into unused and already selected. | Replace “when feasible” with this subtraction-free calculation, including j > m. Show how it feeds Pascal’s split. |
-| [77](https://aitobit.github.io/math-books/books/Discrete.pdf#page=77) | [tooMany](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3444) | Derive the two endpoints P(n,0) = 1 and P(n,n) = n! in one small table with n = 0 included. | Place the impossible-request prompt beside its solution and point to the failure of feasibility on page 76. **Link** Solution 6.3.2 → [p. 77](https://aitobit.github.io/math-books/books/Discrete.pdf#page=77) (currently p. 76). |
-| [78](https://aitobit.github.io/math-books/books/Discrete.pdf#page=78) | [shifted](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3505) | For the coefficient of x^k, give both parent indices k−1 and k with the boundary convention. | Change “a term x” to “a term of degree k” and justify why `c` agrees with §6.3’s `choose`. |
-| [79](https://aitobit.github.io/math-books/books/Discrete.pdf#page=79) | [smallSets](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3522) | Write rowPart(n,n+1) = rowPart(n,n) + 0. Check the last cover row by obtaining 128. | Mark the answer to the cover question here and add a return link to the cover. |
-| [80](https://aitobit.github.io/math-books/books/Discrete.pdf#page=80) | [§6.5](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3571) | Show how bar positions 3 and 4 encode (2,0,3) and explain the one-based numbering. | Link the repeated Pascal recurrence to §6.4 and state n ≥ b+1 next to the positive-load transformation. |
-| [81](https://aitobit.github.io/math-books/books/Discrete.pdf#page=81) | [starsBars](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3607) | Match each of the two first-symbol cases to its Pascal term and explain C(b,b) = 1. | Label the distinction between the recurrence identity and the forthcoming word bijection. |
-| [82](https://aitobit.github.io/math-books/books/Discrete.pdf#page=82) | [reduced](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3658) | Add an explicit inverse for the positive case on three trays, with (1,1,3) mapping to (0,0,2). | Say that `reduced` evaluates the reduced count. Place the removal argument beside that formal boundary. |
-| [83](https://aitobit.github.io/math-books/books/Discrete.pdf#page=83) | [runTiles](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3697) | Trace the backward decoding of two adjacent bars to show where the zero tray is created. | Give the two inverse theorems descriptive subheadings, keyed to their starting objects. |
-| [84](https://aitobit.github.io/math-books/books/Discrete.pdf#page=84) | [inventory](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3742) | Assemble inventory and both recovery rules into a fixed-total, fixed-tray statement. | Close the separator workshop before changing the meaning of true from a bar to a selected item. |
-| [85](https://aitobit.github.io/math-books/books/Discrete.pdf#page=85) | [generated](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3786) | Mark the two statements of the equivalence as soundness and coverage. | Shift the output-size proof beside the no-duplicates argument and preserve the two-position enumeration here. **Link** Exercise 6.6.2 → [p. 86](https://aitobit.github.io/math-books/books/Discrete.pdf#page=86) (currently p. 85). |
-| [86](https://aitobit.github.io/math-books/books/Discrete.pdf#page=86) | [threeOfFour](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3839) | Give [00,00,01,10] as a four-entry list with one missing word. | Explicitly require coverage as well as equality of counts before inferring absence of repeats. |
-| [87](https://aitobit.github.io/math-books/books/Discrete.pdf#page=87) | [distinctBlocks](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3876) | Specialize the two-block lemma to false and true. | Move this lemma before the mask proof so it can be reused. Introduce “same machine” as the condition for counting a conflict. |
-| [88](https://aitobit.github.io/math-books/books/Discrete.pdf#page=88) | [merge](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3920) | Show the partition of 45 into 15 + 6 + 24 and distinguish the 21 actual conflicts. | Clarify why disjointness belongs to the counting interpretation of the numeric identity. **Link** Exercise 6.R.2 → [p. 89](https://aitobit.github.io/math-books/books/Discrete.pdf#page=89) (currently p. 88). |
-| [89](https://aitobit.github.io/math-books/books/Discrete.pdf#page=89) | [rebalance](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L3969) | Use the space for the move (6,4) → (5,5) and the tie case (5,4) → (4,5). | Separate a single strict improvement from a proof of global optimality. Ask for the descent argument as a follow-up. |
-
-### Pages 90-101
-
-**7. Discrete probability**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [90](https://aitobit.github.io/math-books/books/Discrete.pdf#page=90) | [complement](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4020) | Draw the referenced six-by-six grid and mark the eleven cells exactly once. | Give t > 0 and 0 ≤ a ≤ t together under the probability interpretation. Keep the weaker algebraic assumptions visible. |
-| [91](https://aitobit.github.io/math-books/books/Discrete.pdf#page=91) | [six](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4033) | Map each counting claim to the fraction that Lean checks. | State that `disjointSum` handles addition of weights. The story must establish disjointness before applying it. |
-| [92](https://aitobit.github.io/math-books/books/Discrete.pdf#page=92) | [splitCount](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4090) | Combine the natural hit bound and rational interval lemma for an actual nonempty list using the conversion to Rat. | Explicitly distinguish the valid empty-list count from the inability to sample a position uniformly there. |
-| [93](https://aitobit.github.io/math-books/books/Discrete.pdf#page=93) | [unchanged](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4159) | Label the conditioning column and divide each of its entries by b. | Delete the repeated list of four cell weights. Keep the impossibility of conditioning on zero mass. |
-| [94](https://aitobit.github.io/math-books/books/Discrete.pdf#page=94) | [evenHigh](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4177) | Add P(A) = 1/2 beside 2/3 and infer dependence using the previous equivalence. | Rename the first exercise “Independence from the complement” since it also covers b = 1. Move the stranded workshop title to page 95. |
-| [95](https://aitobit.github.io/math-books/books/Discrete.pdf#page=95) | [feasible](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4226) | Write max(0,a+b−1) ≤ j ≤ min(a,b), with endpoints included. Translate p, hit and stray into the table’s three ratios. | Replace “above” and “below” with inclusive bounds and keep this workshop with its heading. |
-| [96](https://aitobit.github.io/math-books/books/Discrete.pdf#page=96) | [bayes](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4264) | Derive the total flag probability p·hit + (1−p)·stray by partitioning flagged items. | Use the same 10,000 observations as Figure 7.3 or explain that 18/117 scales 90/585 by one fifth. **Link** Exercise 7.3.2 → [p. 97](https://aitobit.github.io/math-books/books/Discrete.pdf#page=97) (currently p. 96). |
-| [97](https://aitobit.github.io/math-books/books/Discrete.pdf#page=97) | [noNews](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4308) | Add the case of zero genuine flags and five other flags, which returns `some 0`. | Contrast it with `none`. Move the definition of a weighted law to its code on the next page. |
-| [98](https://aitobit.github.io/math-books/books/Discrete.pdf#page=98) | [linear](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4372) | Label the paired entries as (outcome, weight). Show the two contributions to the variance separately. | Remove one repeated normalization paragraph and make the common input to f and g explicit. |
-| [99](https://aitobit.github.io/math-books/books/Discrete.pdf#page=99) | [coinMean](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4413) | Add columns for the three possible sum values in the fair-bit examples. | Keep the range 0 ≤ p ≤ 1 next to the Bernoulli interpretation even though the rational calculation is unrestricted. **Link** Solution 7.4.2 → [p. 99](https://aitobit.github.io/math-books/books/Discrete.pdf#page=99) (currently p. 98). |
-| [100](https://aitobit.github.io/math-books/books/Discrete.pdf#page=100) | [meanSum](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4466) | Derive the middle weight as (a−j) + (b−j) and link to feasibility on page 95. | Separate the changeable joint probability from the fixed marginals in the exercise wording. **Link** Exercise 7.R.2 → [p. 101](https://aitobit.github.io/math-books/books/Discrete.pdf#page=101) (currently p. 100). |
-| [101](https://aitobit.github.io/math-books/books/Discrete.pdf#page=101) | [correction](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4508) | Name j−ab as covariance of these indicators. Use the spare room to derive the variance 1/2 for independent fair bits. | Finish by plugging all three joint weights into the same formula and refer back to Figure 7.R. |
-
-### Pages 102-119
-
-**8. Advanced counting techniques**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [102](https://aitobit.github.io/math-books/books/Discrete.pdf#page=102) | [§8.1](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4536) | List the two different initial cases and show how the five tilings at width four divide into blocks. | Remove the second statement about the empty strip. Distinguish the generated list from its length. |
-| [103](https://aitobit.github.io/math-books/books/Discrete.pdf#page=103) | [size](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4573) | Explain that mapping a prefix preserves list length even on duplicate input. | Defer claims of an exact count of legal objects to the membership and uniqueness proofs on pages 105–106. **Link** Exercise 8.1.2 → [p. 104](https://aitobit.github.io/math-books/books/Discrete.pdf#page=104) (currently p. 103). |
-| [104](https://aitobit.github.io/math-books/books/Discrete.pdf#page=104) | [grows](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4623) | Use the spare space for three tests of `Legal` using [2,1], [3] and [1,1] at width three. | Label the last two failures as a bad piece and a bad total. Pull the proof outline from the following page. |
-| [105](https://aitobit.github.io/math-books/books/Discrete.pdf#page=105) | [exactTiles](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4647) | Expand the zero-width argument. If a legal nonempty word starts with 1 or 2, its sum is positive. | Give the two directions of membership separate paragraphs and annotate the strong induction with its decreasing quantity. |
-| [106](https://aitobit.github.io/math-books/books/Discrete.pdf#page=106) | [distinctTiles](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4680) | Instantiate `distinctBlocks` from page 87 with prefixes 1 and 2. | Keep one derivation of the characteristic polynomial and distinguish the integer trial calculation from the natural recurrence. |
-| [107](https://aitobit.github.io/math-books/books/Discrete.pdf#page=107) | [unique](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4723) | Display the pair of equalities carried from indices n,n+1 to n+1,n+2. | Label the cancellation step and separate uniqueness of any solution from existence of this candidate. |
-| [108](https://aitobit.github.io/math-books/books/Discrete.pdf#page=108) | [solve](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4768) | Mark the cost of a merge as at most the combined length minus one. | Call the 17 in Figure 8.3 an upper budget in the caption. Preserve the warning about the missing implementation proof. |
-| [109](https://aitobit.github.io/math-books/books/Discrete.pdf#page=109) | [exactBudget](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4821) | Show the intermediate expression 2(B + N) + 2N − 1 and substitute B + N = hN + 1. | Use parentheses in the spoken formula to distinguish h·2^h + 1 from an exponent h+1. |
-| [110](https://aitobit.github.io/math-books/books/Discrete.pdf#page=110) | [upper](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4861) | State the two-sided growth conclusion for lengths 2^h, h ≥ 2. | Move the integer coefficient convention next to the switch from natural arithmetic. Avoid reading 1−2^h as Nat subtraction. |
-| [111](https://aitobit.github.io/math-books/books/Discrete.pdf#page=111) | [geometric](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4917) | Write the first four terms of the alternating series and align the shifted coefficients. | Qualify “multiplication” by the specific factor operator defined here and refer to coefficient equality. |
-| [112](https://aitobit.github.io/math-books/books/Discrete.pdf#page=112) | [recover](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L4956) | Display the two inverse recurrences for cumulative sums and first differences. | Introduce the hit table separately and link its counts to the event workshop on page 92. |
-| [113](https://aitobit.github.io/math-books/books/Discrete.pdf#page=113) | [unionCount](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5011) | Mark the two distinct positions containing 2. | Include the per-position identity directly above its list version so the additive placement of the overlap is transparent. |
-| [114](https://aitobit.github.io/math-books/books/Discrete.pdf#page=114) | [partition](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5052) | Sum the eight-case result over a list as a follow-up problem. | Name the current theorem as a one-entry identity. Start the day count with the explicit interval 1 through n. |
-| [115](https://aitobit.github.io/math-books/books/Discrete.pdf#page=115) | [sieve](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5107) | Justify why a day satisfying both divisibility tests is a multiple of fifteen. | Display the three possible count increments in columns, with the overlap column for a simultaneous day. **Link** Exercise 8.6.2 → [p. 116](https://aitobit.github.io/math-books/books/Discrete.pdf#page=116) (currently p. 115). |
-| [116](https://aitobit.github.io/math-books/books/Discrete.pdf#page=116) | [formula](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5154) | Show that n = 15 gives 8 from the floor formula and label division as natural quotient. | Move the crossing-domino discussion to page 118 and keep the three coefficient rows together. |
-| [117](https://aitobit.github.io/math-books/books/Discrete.pdf#page=117) | [identity](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5213) | Put the equations at degrees zero, one and two beside `op`. | Give the equivalence between the formal fraction notation and the coefficient identity before the example. |
-| [118](https://aitobit.github.io/math-books/books/Discrete.pdf#page=118) | [recover](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5250) | Draw one cut with and without a domino crossing it. | Specify the cut after cell m+1 even when it passes through a tile. Show both base cases of the algebraic induction. |
-| [119](https://aitobit.github.io/math-books/books/Discrete.pdf#page=119) | [coefficientCount](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5296) | Link `coefficientCount` to `size`, `exactTiles`, `distinctTiles` and the Fibonacci bridge on page 202. | Use the empty space for the equality chain from legal words to the integer sequence, marking the conversion of scalars. |
-
-### Pages 120-133
-
-**9. Relations**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [120](https://aitobit.github.io/math-books/books/Discrete.pdf#page=120) | [onSupport](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5348) | Illustrate two disjoint projects with one shared participant to show that project-sharing need not be transitive. | Remove the second definition of a binary relation and state that the lemma assumes transitivity separately. |
-| [121](https://aitobit.github.io/math-books/books/Discrete.pdf#page=121) | [flipNearby](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5364) | Contrast the active sets of Nearby and S. | Put the missing loop at 0 in a small relation diagram and label the loop at 1. |
-| [122](https://aitobit.github.io/math-books/books/Discrete.pdf#page=122) | [lossless](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5441) | Show SC and CR as two short intermediate tables. | Use the same student, course and room symbols for the two existential witnesses and the four joined rows. |
-| [123](https://aitobit.github.io/math-books/books/Discrete.pdf#page=123) | [inJoin](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5457) | Give both witness rows explicitly for the fabricated triple. | Rename the example “A join can invent a row” and state which supporting row is reused when the key is changed. |
-| [124](https://aitobit.github.io/math-books/books/Discrete.pdf#page=124) | [transpose](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5532) | Show an entry with two intermediate choices, counted as 2 arithmetically and true logically. | Compare the starting-state row convention with the column-vector convention on page 33. |
-| [125](https://aitobit.github.io/math-books/books/Discrete.pdf#page=125) | [square](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5566) | Show both ways of bracketing the same chain x → u → v → z. | Separate the relation algebra from the construction of walks. Explain that `extend` adds the final edge. |
-| [126](https://aitobit.github.io/math-books/books/Discrete.pdf#page=126) | [least](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5620) | Collect containment, reflexivity, transitivity and leastness into a checklist. | Mark the facts discharged by `stay`, `direct`, `appendTrip` and `least` and state which argument is inductive. **Link** Exercise 9.4.2 → [p. 127](https://aitobit.github.io/math-books/books/Discrete.pdf#page=127) (currently p. 126). |
-| [127](https://aitobit.github.io/math-books/books/Discrete.pdf#page=127) | [noDrop](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5668) | Explain why strict order fails the reflexivity requirement for the barrier and why ≤ works. | State the exact relation used by `noDrop`. The prose also suggests a more general claim about arbitrary increasing edge relations. |
-| [128](https://aitobit.github.io/math-books/books/Discrete.pdf#page=128) | [clock](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5726) | Use labels 5 and 7 mod 12 to illustrate merging after a parity map. | Distinguish “equal labels stay equal” from the converse, which this example refutes. |
-| [129](https://aitobit.github.io/math-books/books/Discrete.pdf#page=129) | [orderLaws](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5800) | Draw the two incomparable requests under their join. | Emphasize that the order compares individual demand with capacity and cannot add simultaneous demands. |
-| [130](https://aitobit.github.io/math-books/books/Discrete.pdf#page=130) | [jobs](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5818) | Write the test with m = Join(x,y) before specializing it. | Show both directions of the equivalence as separate arrows and name the resulting two least-upper-bound obligations. |
-| [131](https://aitobit.github.io/math-books/books/Discrete.pdf#page=131) | [stable](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5893) | Draw two strongly connected components with one outgoing arrow and mark the path u → x → y → v. | Introduce the floor assumption before talking about rooms, or stay with the same road map throughout. |
-| [132](https://aitobit.github.io/math-books/books/Discrete.pdf#page=132) | [link](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5933) | Compare `Ticket` with `ClassOf` on page 127 and spell out equality of predicates. | Reserve antisymmetry of the new order for page 133, after the definition of `before`. |
-| [133](https://aitobit.github.io/math-books/books/Discrete.pdf#page=133) | [fromTicket](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L5967) | Explain why the empty predicate fails to have any representative in a nonempty reflexive system. | Give the result a heading specifying the image of the ticket map as its carrier. |
-
-### Pages 134-151
-
-**10. Graphs**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [134](https://aitobit.github.io/math-books/books/Discrete.pdf#page=134) | [simpleNear](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6050) | List the three required facts for the smallest simple graph. | Show that duplicate observations disappear already when encoded as a predicate. Reserve minimality for page 135. |
-| [135](https://aitobit.github.io/math-books/books/Discrete.pdf#page=135) | [reversed](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6063) | Sketch both orientations of the 7–8 report. | State the hypothesis D x y explicitly in the first exercise so “survival” cannot be read as a converse characterizing all original reports. |
-| [136](https://aitobit.github.io/math-books/books/Discrete.pdf#page=136) | [twoMoves](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6142) | Give the five-cycle diagram enough height for D, E and the closing edge above the caption. | Move the caption below all vertices. Replace the unrelated plane-count footer with the precise odd-walk obstruction. |
-| [137](https://aitobit.github.io/math-books/books/Discrete.pdf#page=137) | [deletion](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6180) | Show repeated application of `twoMoves` at a,c,e with the final edge distinguished. | Separate the walk theorem from the illustrative claim that a chordless pentagon is triangle-free. |
-| [138](https://aitobit.github.io/math-books/books/Discrete.pdf#page=138) | [backward](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6247) | Print the two 2×2 adjacency matrices of Up and Down in a fixed order. | Show what goes wrong when only the rows are swapped. Keep loops visible in the comparison. |
-| [139](https://aitobit.github.io/math-books/books/Discrete.pdf#page=139) | [loops](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6287) | Draw the forward arrows f, p and return arrows q, g. | Finish composition before the new cuts section and state an example of a one-way barrier. |
-| [140](https://aitobit.github.io/math-books/books/Discrete.pdf#page=140) | [trapped](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6343) | Compare the initial step of `Walk` with the final edge of `Trip` on page 125. | Demonstrate a translation on 1 → 3 → 5 before treating the two forms as descriptions of the same travel. |
-| [141](https://aitobit.github.io/math-books/books/Discrete.pdf#page=141) | [separated](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6380) | Combine the cut construction and trapping lemma as an equivalence. | Distinguish the set of vertices unable to reach y from the odd-station certificate that can be checked locally. |
-| [142](https://aitobit.github.io/math-books/books/Discrete.pdf#page=142) | [arcCount](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6437) | Place the ledger of consecutive arrows next to the ledger of all visited vertices. | Make the length comparison visible before `Perm` and mark the repeat of the central vertex. **Link** Exercise 10.5.2 → [p. 143](https://aitobit.github.io/math-books/books/Discrete.pdf#page=143) (currently p. 142). |
-| [143](https://aitobit.github.io/math-books/books/Discrete.pdf#page=143) | [incompatible](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6487) | Draw the three weighted roads with their potential labels. | State that the preceding incompatibility concerns this graph alone and keep it separate from shortest paths. |
-| [144](https://aitobit.github.io/math-books/books/Discrete.pdf#page=144) | [bound](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6533) | Give a three-row table of cost, potential change and slack, with slacks 0, 0 and 2. | Use p in the general statement and d for the concrete certificate. **Link** Exercise 10.6.2 → [p. 145](https://aitobit.github.io/math-books/books/Discrete.pdf#page=145) (currently p. 144). |
-| [145](https://aitobit.github.io/math-books/books/Discrete.pdf#page=145) | [optimum](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6583) | Show both inequalities giving the minimum before starting the Euler example. | Replace the repeated description of the moves with a sketch and point to the unbounded face. |
-| [146](https://aitobit.github.io/math-books/books/Discrete.pdf#page=146) | [eulerCount](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6629) | Test `Counts 2 1 1` to show 3f ≤ 2e is an extra assumption. | Keep the derivation invariant distinct from a theorem that all embeddings can be built by these moves. **Link** Exercise 10.7.2 → [p. 147](https://aitobit.github.io/math-books/books/Discrete.pdf#page=147) (currently p. 146). |
-| [147](https://aitobit.github.io/math-books/books/Discrete.pdf#page=147) | [obstructions](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6676) | Tabulate the two failed inequalities and list which graph-specific hypotheses would supply each one. | Call the conclusions conditional count obstructions. Leave the geometry of the face bounds visible as a separate task. |
-| [148](https://aitobit.github.io/math-books/books/Discrete.pdf#page=148) | [needThree](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6724) | Connect the triangle proof to `triangle` on page 137. | Give the implication from a hypothetical one-slot coloring to a two-slot coloring, completing the minimum argument. **Link** Exercise 10.8.2 → [p. 149](https://aitobit.github.io/math-books/books/Discrete.pdf#page=149) (currently p. 148). |
-| [149](https://aitobit.github.io/math-books/books/Discrete.pdf#page=149) | [rename](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6774) | Use a duplicate isolated vertex on the roster to test what `Roster` actually checks. | Replace the second explanation of loops with the distinction between unique incident labels and arbitrary isolated entries. |
-| [150](https://aitobit.github.io/math-books/books/Discrete.pdf#page=150) | [bump](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6818) | Write the flattened list [0,0,0,1,0,1] and show the two increments for the loop. | Keep the endpoint values in the same order as the edge list so readers can trace the computation. |
-| [151](https://aitobit.github.io/math-books/books/Discrete.pdf#page=151) | [handshake](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6865) | Deduce that the number of odd-degree vertices is even, first for the example and then as an extension. | Distinguish this parity test from a sufficient condition for realizing degree lists. Specify the graph model. |
-
-### Pages 152-165
-
-**11. Trees**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [152](https://aitobit.github.io/math-books/books/Discrete.pdf#page=152) | [§11.1](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6913) | Draw leaf, link and fork, with the number of child edges marked on each. | Supply the path uniqueness argument from connectivity and absence of cycles. Distinguish the inductive tree type from arbitrary graphs. |
-| [153](https://aitobit.github.io/math-books/books/Discrete.pdf#page=153) | [excess](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6958) | Show the small example as four vertices and three edges. | Combine its leaf, fork and link counts in one line and annotate the two hypotheses at a fork. |
-| [154](https://aitobit.github.io/math-books/books/Discrete.pdf#page=154) | [outgoing](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L6998) | Increase Figure 11.2’s height to clear all four leaf labels. | Replace the depth-four, twenty-outcome caption with the pictured depth-two, five-outcome obstruction. Move twenty to page 156. |
-| [155](https://aitobit.github.io/math-books/books/Discrete.pdf#page=155) | [capacity](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7065) | Distinguish leaves from distinct answers. Two leaves can carry the same verdict. | Label the implicit injectivity requirement when transferring the leaf bound to a classification problem. |
-| [156](https://aitobit.github.io/math-books/books/Discrete.pdf#page=156) | [twenty](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7111) | State explicitly that 16 &lt; 20 ≤ 32 and explain what a full depth-five tree supplies. | Separate structural capacity from the existence of useful questions in a given application. |
-| [157](https://aitobit.github.io/math-books/books/Discrete.pdf#page=157) | [swapOrder](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7176) | Draw both two-node trees whose inorder outputs coincide. | Mark the switch from the earlier terminal leaf to a labeled node with two empty children. |
-| [158](https://aitobit.github.io/math-books/books/Discrete.pdf#page=158) | [twice](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7215) | Work through the reversed singleton and the two reversed sublists in order. | End traversal before spanning trees and separate candidate host edges from abstract parent pointers. **Link** Solution 11.3.2 → [p. 158](https://aitobit.github.io/math-books/books/Discrete.pdf#page=158) (currently p. 157). |
-| [159](https://aitobit.github.io/math-books/books/Discrete.pdf#page=159) | [reaches](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7268) | Give a strictly descending chain whose proposed first edge is absent from a chosen host graph. | Clarify that the parent of any nonroot is covered by the induction bound, even if it is the root. |
-| [160](https://aitobit.github.io/math-books/books/Discrete.pdf#page=160) | [line](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7294) | Trace 3 → 2 → 1 → 0 and cite which conjunct certifies adjacency at each step. | State the exact two-cycle result. Leave exclusion of all finite cycles as a generalization by chaining inequalities. |
-| [161](https://aitobit.github.io/math-books/books/Discrete.pdf#page=161) | [§11.5](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7342) | Restore the missing lower-right station marker in Figure 11.5. Draw the three distinct vertices once each after drawing the edges. | Label the edges a, b and c as well as their costs, especially the tied sevens. |
-| [162](https://aitobit.github.io/math-books/books/Discrete.pdf#page=162) | [criterion](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7379) | Place all three omission costs in one row for (5,2,8), then for (3,7,7). | Call the criterion the third-edge case and explain the relabeling needed for the other two cases. **Link** Exercise 11.5.2 → [p. 163](https://aitobit.github.io/math-books/books/Discrete.pdf#page=163) (currently p. 162). |
-| [163](https://aitobit.github.io/math-books/books/Discrete.pdf#page=163) | [unique](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7430) | Give codeword lengths as leaf depths and display the contribution 2^(n−d) with parentheses. | Remove the repeated extension-count paragraph. Explain why the branch with zero budget returns zero. |
-| [164](https://aitobit.github.io/math-books/books/Discrete.pdf#page=164) | [kraft](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7477) | List the eight length-three strings grouped by code prefix. | Identify the integer slot identity and its interpretation after dividing by 2^n, for this full binary tree model. **Link** Exercise 11.R.2 → [p. 165](https://aitobit.github.io/math-books/books/Discrete.pdf#page=165) (currently p. 164). |
-| [165](https://aitobit.github.io/math-books/books/Discrete.pdf#page=165) | [upper](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7527) | Use the space for a table of occupied slots at budgets 0, 1, 2 and 3. | State what is missing for a theorem about arbitrary prefix-free word lists, including their conversion to a tree. |
-
-### Pages 166-176
-
-**12. Boolean algebra**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [166](https://aitobit.github.io/math-books/books/Discrete.pdf#page=166) | [table](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7585) | Distinguish a two-bit input row from the two-output record of a unary function. | Use separate table headers and consolidate the repeated introduction to the adder. |
-| [167](https://aitobit.github.io/math-books/books/Discrete.pdf#page=167) | [equalityGate](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7605) | Show how each of the four reflexivity arguments fills one hypothesis of `table`. | Align the four unary records with constant false, identity, negation and constant true. |
-| [168](https://aitobit.github.io/math-books/books/Discrete.pdf#page=168) | [expand](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7679) | Work out the selected minterm for x = true, y = false. | Explain the low/high argument order of `mux` before using it for exclusive OR. |
-| [169](https://aitobit.github.io/math-books/books/Discrete.pdf#page=169) | [normalForm](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7714) | Place two restrictions that coincide beside an exclusive OR example whose restrictions differ. | Emphasize that the parameter z varies freely in the equality of functions. **Link** Solution 12.2.2 → [p. 169](https://aitobit.github.io/math-books/books/Discrete.pdf#page=169) (currently p. 168). |
-| [170](https://aitobit.github.io/math-books/books/Discrete.pdf#page=170) | [basis](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7768) | Draw the four NAND gates and the shared node t. | Separate the three verified gate identities from the additional induction on arity needed for universal synthesis. |
-| [171](https://aitobit.github.io/math-books/books/Discrete.pdf#page=171) | [trace11](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7781) | Name the output order (low, carry) and write its weights (1, 2) next to it. | Prevent the phrase “weights two and one” from being read in table order. Include the two middle wires in the trace. |
-| [172](https://aitobit.github.io/math-books/books/Discrete.pdf#page=172) | [consensus](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7852) | Outline the two horizontal covers in the Karnaugh map and identify the redundant vertical pair. | Explain the Gray ordering 00, 01, 11, 10 and state which neighbors wrap around. |
-| [173](https://aitobit.github.io/math-books/books/Discrete.pdf#page=173) | [needFirst](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7887) | Show both rows for fixed y = 1 and z = 0. | Distinguish the necessity of the variable x from the necessity of one specific product in a chosen formula. |
-| [174](https://aitobit.github.io/math-books/books/Discrete.pdf#page=174) | [stage](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7946) | Append a terminal row showing the carry of weight eight. | Say that the evaluator returns a natural number and describe the zero padding needed for unequal-length operands. |
-| [175](https://aitobit.github.io/math-books/books/Discrete.pdf#page=175) | [overflowExample](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7958) | Write the induction hypothesis instantiated with the actual outgoing carry beside the stage equation. | Contrast the two-bit trace with the three-bit table, specifying how the carry weight changes. **Link** Exercise 12.R.2 → [p. 176](https://aitobit.github.io/math-books/books/Discrete.pdf#page=176) (currently p. 175). |
-| [176](https://aitobit.github.io/math-books/books/Discrete.pdf#page=176) | [oneMore](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L7996) | Use the spare space to compare the full sum with the low two bits of 3 + 1. | Combine the repeated summaries into one note on why fixing c at zero breaks the induction. |
-
-### Pages 177-188
-
-**13. Models of computation**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [177](https://aitobit.github.io/math-books/books/Discrete.pdf#page=177) | [§13.1](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8025) | Prove the prefix-balance invariant by induction on the derivation, simultaneously tracking equality of total counts. | Label this as a needed lemma. The current formal length theorem alone cannot exclude the word `)(`. |
-| [178](https://aitobit.github.io/math-books/books/Discrete.pdf#page=178) | [evenSize](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8053) | Compare the derivation trees of (()) and ()(), both of length four. | Distinguish the role of the two existential witnesses in the join case from the choice of split point in a list. **Link** Exercise 13.1.2 → [p. 179](https://aitobit.github.io/math-books/books/Discrete.pdf#page=179) (currently p. 178). |
-| [179](https://aitobit.github.io/math-books/books/Discrete.pdf#page=179) | [oddWord](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8105) | Annotate Figure 13.2 with input 110 and output 101. | Mark the difference from the four-bit trace on the next page. Include the starting state on the same line. |
-| [180](https://aitobit.github.io/math-books/books/Discrete.pdf#page=180) | [roundTrip](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8152) | Give the four local rows of the identity p XOR (p XOR x) = x. | Label the change of starting state in the induction hypothesis and show where knowledge of p is required. **Link** Exercise 13.2.2 → [p. 181](https://aitobit.github.io/math-books/books/Discrete.pdf#page=181) (currently p. 180). |
-| [181](https://aitobit.github.io/math-books/books/Discrete.pdf#page=181) | [ambiguity](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8202) | Define a fold by its empty and nonempty equations next to `run`. | Identify the point where a finite state set becomes necessary and link to §13.R. |
-| [182](https://aitobit.github.io/math-books/books/Discrete.pdf#page=182) | [oddTrace](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8252) | Show two distinct prefixes that return to false and append the same suffix. | State the contrapositive of `sameFuture` beside the calculation and connect it to the final lower bound. |
-| [183](https://aitobit.github.io/math-books/books/Discrete.pdf#page=183) | [productRun](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8324) | Give the successive state pairs for 1101 and specify the empty-word value of the last-bit test. | Attribute the mn upper bound to the Cartesian product. Separate reachability from counting potential pairs. |
-| [184](https://aitobit.github.io/math-books/books/Discrete.pdf#page=184) | [intersection](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8363) | Add a word accepted by just one of the parity and last-bit tests. | Contrast the acceptance rules on that word before starting the tape model. Keep the two projections explicit. |
-| [185](https://aitobit.github.io/math-books/books/Discrete.pdf#page=185) | [locality](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8416) | Draw cells −1, 0 and 1 before and after the write with separate head markers. | Identify which parameters are supplied externally to `tick`. Retain the limit on what one transition verifies. |
-| [186](https://aitobit.github.io/math-books/books/Discrete.pdf#page=186) | [headBack](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8457) | Label 0011 as accepted and 00011 as rejected by the target language. | Restrict “every distinct prefix length” to all-zero prefixes of a correct recognizer and explain the shared suffix. **Link** Solution 13.5.2 → [p. 186](https://aitobit.github.io/math-books/books/Discrete.pdf#page=186) (currently p. 185). |
-| [187](https://aitobit.github.io/math-books/books/Discrete.pdf#page=187) | [blocks](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8512) | Contrast the equal-count word 0101 with the block words that suffice to witness errors. | Call the condition in 13.R.2 a collision hypothesis and link directly to the Fin n proof on page 204. |
-| [188](https://aitobit.github.io/math-books/books/Discrete.pdf#page=188) | [separate](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8549) | Write f(i) as the state after i zeros before applying the collision hypothesis. | Make the two uses of recognition visible, from equal counts to acceptance and then back to equal counts. |
-
-### Pages 189-194
-
-**14. Mathematical toolkit**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [189](https://aitobit.github.io/math-books/books/Discrete.pdf#page=189) | [§A](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8589) | List comparison of distinct inputs, irreflexivity and preservation of strict comparisons together. | Replace “precisely the assumptions required” with “sufficient for this argument” and avoid suggesting necessity for all injective maps. |
-| [190](https://aitobit.github.io/math-books/books/Discrete.pdf#page=190) | [cancel](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8616) | Give a two-element domain with no comparable pair to illustrate why the proof uses comparability. | Mark the point at which the two image labels become equal and the comparison becomes impossible. |
-| [191](https://aitobit.github.io/math-books/books/Discrete.pdf#page=191) | [offset](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8664) | Put the two subtractions in Nat next to the corresponding results −2 and −1 in Int. | Mark the move from truncated subtraction to logarithms and label the highest bit as zero-indexed. |
-| [192](https://aitobit.github.io/math-books/books/Discrete.pdf#page=192) | [interval](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8714) | Show both endpoints explicitly, 512 ≤ 1023 &lt; 1024 and 1024 ≤ 1024 &lt; 2048. | Cite `Nat.log2_self_le` and `Nat.lt_log2_self` employed for the forward direction and keep the nonzero premise attached. **Link** Exercise B.2 → [p. 193](https://aitobit.github.io/math-books/books/Discrete.pdf#page=193) (currently p. 192). |
-| [193](https://aitobit.github.io/math-books/books/Discrete.pdf#page=193) | [fits](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8767) | Write a three-line loop and pair its register update with the recursive clause. | Use arrows to mark most-significant-first input here and the opposite order on page 49. |
-| [194](https://aitobit.github.io/math-books/books/Discrete.pdf#page=194) | [traceSeed](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8822) | Split 101 after the first bit and verify that the seed 3 first gives 7, then 4·7 + 1 = 29. | Tie the pause law to the same fold idea as §13.3 and mark the suffix length as the exponent. |
-
-### Pages 195-209
-
-**15. Further proofs**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [195](https://aitobit.github.io/math-books/books/Discrete.pdf#page=195) | [§E.1](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8879) | Give a short equivalence proof linking `primeTest` and `PrimeN`, including why the divisor bound holds. | Distinguish the two definitions in the text and identify where the factorial positivity proof is supplied. |
-| [196](https://aitobit.github.io/math-books/books/Discrete.pdf#page=196) | [factor](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8908) | Show how a proper divisor yields a strictly smaller induction argument and how divisibility composes. | Mark `Classical.not_forall` as the step choosing a counterexample to the universal divisor criterion in the formal proof. |
-| [197](https://aitobit.github.io/math-books/books/Discrete.pdf#page=197) | [covers](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L8952) | Explicitly construct an upper bound for any finite list by repeatedly taking a maximum starting at zero. | Merge the repeated closing statements. Distinguish the list corollary from the verified unboundedness statement. |
-| [198](https://aitobit.github.io/math-books/books/Discrete.pdf#page=198) | [shift](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9024) | Display H(n,2) and its three powers of y to show how the exponent changes with k. | State the domain of x and y in the heading or opening paragraph, alongside the scalar convention. |
-| [199](https://aitobit.github.io/math-books/books/Discrete.pdf#page=199) | [extend](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9066) | Set x = y = 1 and prove the resulting recursive quantity equals `rowPart` at each prefix. | Replace the repeated diagonal formula with that bridge. Keep the convention at the empty product. |
-| [200](https://aitobit.github.io/math-books/books/Discrete.pdf#page=200) | [addition](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9130) | Put the strip index n and sequence index n+1 in adjacent columns. | Give the empty-side case separately before invoking the crossing-domino split. Link to the bridge on page 202. |
-| [201](https://aitobit.github.io/math-books/books/Discrete.pdf#page=201) | [splitSeven](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9152) | Draw the successive squares filling the F(n) by F(n+1) rectangle. | Distinguish the equality `fib 8 = 21` from its tiling interpretation and cite the separate theorem on the next page. |
-| [202](https://aitobit.github.io/math-books/books/Discrete.pdf#page=202) | [fibonacciCount](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9206) | Increase the height of Figure E.4 so that “New label” and the four lower circles clear the caption. | Separate the Fibonacci conclusion from the state-space introduction. Place the removed label outside the compression domain. |
-| [203](https://aitobit.github.io/math-books/books/Discrete.pdf#page=203) | [compress](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9245) | Show explicitly that allowing x = a would collide with x = a+1 when a = 0. | Describe the two surviving ranges as disjoint and avoid n−1 notation in the empty case. |
-| [204](https://aitobit.github.io/math-books/books/Discrete.pdf#page=204) | [finite](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9282) | Add a small example with a repeated value away from index zero and trace the shift back from i,j to i+1,j+1. | Keep compression of values separate from the shift in input indices. |
-| [205](https://aitobit.github.io/math-books/books/Discrete.pdf#page=205) | [reverseValue](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9343) | Display a two-column trace reading 110 as a register input and as a list of low-first digits. | Replace the unrelated finite-state footer with the reversal convention and explain the short namespace names once. |
-| [206](https://aitobit.github.io/math-books/books/Discrete.pdf#page=206) | [sameBits](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9383) | Annotate the four rewrites in the adapter proof with the equations they invoke. | Give the empty-word case explicitly, including the convention for base zero and exponent zero. |
-| [207](https://aitobit.github.io/math-books/books/Discrete.pdf#page=207) | [repeatState](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9434) | Show 2i &lt; 2n and j+i &lt; 2n from i &lt; j ≤ n before the table. | Specify the equal-count target language in the title so the lower bound cannot be read as applying to all languages. |
-| [208](https://aitobit.github.io/math-books/books/Discrete.pdf#page=208) | [singleton](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9449) | Qualify the one-state example with 0 ≤ i &lt; j ≤ 1. | Limit “the only possible pair” to that range. A one-state machine has collisions at every pair of distinct prefix lengths. **Link** Exercise E.6.2 → [p. 209](https://aitobit.github.io/math-books/books/Discrete.pdf#page=209) (currently p. 208). |
-| [209](https://aitobit.github.io/math-books/books/Discrete.pdf#page=209) | [shortError](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9482) | Put the two branches of the final decision in a table and mark the use of case analysis on P. | Merge the repeated closing paragraphs. Keep the quantifier order and the dependence of the word on the machine. |
-
-### Pages 210-213
-
-**Verification and index**
-
-| Page | Lean | Add or demonstrate | Revise, move or remove |
-|---:|---|---|---|
-| [210](https://aitobit.github.io/math-books/books/Discrete.pdf#page=210) | [Guide](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9507) | Give the expected output and failure meaning of each verification command, with the exact source revision and archive checksum. | Remove the repeated inline commands and label what kernel replay and dependency inspection each establish. |
-| [211](https://aitobit.github.io/math-books/books/Discrete.pdf#page=211) | [Guide](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9507) | Add entries for Bayes’ denominator, Boolean XOR and the compiler continuation, with separate references to the key proofs. | Sort title entries by their subject, moving the many initial “A” entries under substantive nouns. |
-| [212](https://aitobit.github.io/math-books/books/Discrete.pdf#page=212) | [Guide](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9507) | Add secondary locators for the capacity theorem, prefix-code inequality and graph cut converse. | Consolidate the duplicate left-inverse and memory-bank entries by using explicit cross-references. |
-| [213](https://aitobit.github.io/math-books/books/Discrete.pdf#page=213) | [Guide](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean#L9507) | Add the words “tilings”, “uniform witness” and “zero-probability conditioning” with direct locators. | Supply a notation index in the available space and distinguish lesson openings from the exact pages of proofs. |
-
-## Scope of this review
-
-I checked the 213-page sequence, matched the 94 lesson bookmarks to their source headings, and compared the ordered names of the 395 theorem listings on pages 5–209 with the Lean manuscript. The introductory run-through of `pack` on page 4 repeats the first result. I checked the destinations of every numbered exercise and solution, inspected all nine diagram pages visually, and compared selected English claims and restrictions with their Lean types. Matching names establishes coverage of listings. A fresh kernel replay and an independent semantic audit of all 395 statements fall outside this editorial review. The changes above are proposed for a future edition.
+**Revise** List A–C and E.1–E.6 beneath chapters 14–15 to reconcile numbering with p. 4.
+
+### Page 3 · A notation key
+
+**Add** Pair 3 / 2 with its actual values in Nat and Rat and show one failed coercion.
+
+**Trim** Move the catalogue of tactics to the facing proof.
+
+**Revise** Split the dense blocks into symbols, readings and miniature uses. Print tactic names in their exact lowercase spelling.
+
+### Page 4 · Running pack
+
+**Add** Show the expected successful build message and one goal state with f, p and q in scope.
+
+**Trim** Drop the repeated instructions to open the project.
+
+**Revise** Make each route a numbered path with page references. Identify the compiler version next to the build command.
+
+## 1. Logic and proofs
+
+### Page 5 · The broken promise
+
+**Add** Mark the false row with a cross that survives grayscale printing.
+
+**Trim** Combine the two opening invitations to test a promise.
+
+**Revise** Distinguish deciding each entry in a finite table from constructing a function on arbitrary evidence.
+
+### Page 6 · Pairing the inputs
+
+**Add** Place the two maps f ↦ (p ↦ q ↦ f ⟨p,q⟩) and g ↦ (h ↦ g h.1 h.2) side by side.
+
+**Trim** Replace the chapter-wide scope line with the assumptions specific to pack.
+
+**Revise** Move solution 1.1.1 alongside 1.1.2 so both questions can be attempted together.
+
+### Page 7 · Necessary and sufficient
+
+**Add** Write the two policy clauses with E, S and M directly beneath the telescope description.
+
+**Trim** Remove the second explanation of the same two operating states.
+
+**Revise** Highlight the unused sufficient clause in the fault proof. This sets up the weaker contract on p. 8.
+
+### Page 8 · A feasible idle state
+
+**Add** Compare the idle assignment with the failed-trigger assignment in adjacent rows.
+
+**Trim** Trim the restatement of the chosen truth values in the first solution.
+
+**Revise** Label which row establishes consistency and which refutes an implication between contracts.
+
+### Page 9 · Distribution
+
+**Add** Trace the Q branch through both sides using an explicit proof pair.
+
+**Trim** Cut the paragraph that rehearses the proof immediately before it.
+
+**Revise** Introduce absorption as the conventional name for the redundant alternative, with a pointer to Boolean circuits.
+
+### Page 10 · From formulas to predicates
+
+**Add** Label the precise direction needing excluded middle. Test x < 3 at x = 3.
+
+**Trim** Remove the repeated final sentence about domains.
+
+**Revise** Place a visible section break before 1.4 and bind x explicitly over Nat and Fin 3.
+
+### Page 11 · A band of witnesses
+
+**Add** Display 10 < 13, 13 < 15 and 3·13 + 1 = 40 as separate obligations.
+
+**Trim** Shorten the aside about guessing the answer.
+
+**Revise** Connect pointwise denial to the empty domain by asking which part of an existential proof cannot be constructed.
+
+### Page 12 · Choosing a column
+
+**Add** Add the two quantifier strings as labels on the diagonal picture.
+
+**Trim** Delete the second verbal description of the diagonal.
+
+**Revise** Show arrows from each row to its chosen cell, then circle a column and mark the uncovered row.
+
+### Page 13 · Uniformity
+
+**Add** Include the empty-row-set case with B also empty, where the local condition holds vacuously.
+
+**Trim** Shorten the final sentence about a row selected later.
+
+**Revise** Give both Boolean substitutions that force a uniform y to equal false and true.
+
+### Page 14 · A change of rules
+
+**Add** Show modus tollens in symbols alongside modus ponens.
+
+**Trim** Cut the prose preview of the next page’s resolution proof.
+
+**Revise** Separate the response game from the inference rules with a short challenge about a failed sensor.
+
+### Page 15 · Resolution
+
+**Add** Label the intermediate clause “remote or log” and underline its pivot in the next premise.
+
+**Trim** Remove the assertion that every case was covered after the case split.
+
+**Revise** Write the final simplification log ∨ log → log as its own inference.
+
+### Page 16 · Constructing a half
+
+**Add** Show the goal ∃ k, m + n = 2k before choosing any arithmetic tactic.
+
+**Trim** Move the formula for the new half to p. 17 so readers can find it.
+
+**Revise** Contrast the job of constructing the witness with the remaining equality that omega checks.
+
+### Page 17 · Odd plus odd
+
+**Add** Add the separate equality 42 = 2·21 to the formal example if the multiplier is part of the task.
+
+**Trim** Drop the repeated explanation of the two extra units.
+
+**Revise** Distinguish the printed parity conclusion from the stronger demand to identify a specific witness.
+
+### Page 18 · Truncated subtraction
+
+**Add** Illustrate why 2 − 5 = 0 would corrupt an unchecked cancellation.
+
+**Trim** Condense the repeated advice about writing down witnesses.
+
+**Revise** Mark 4 as excluded and included at the two adjacent endpoints with distinct open and filled circles.
+
+### Page 19 · Existence and uniqueness
+
+**Add** Show n = 2q + r and the two possible remainders before introducing Fits.
+
+**Trim** Remove the duplicate verbal description of the interval for 37.
+
+**Revise** Divide the proof into construction, exclusion of j > k and exclusion of j < k.
+
+### Page 20 · The boundary test
+
+**Add** List both closed intervals containing 2. Then show the pair of clauses defining One.
+
+**Trim** Trim the advance explanation that two changes restore a value.
+
+**Revise** Use the detector question as a fresh problem with the middle signal visibly hidden.
+
+### Page 21 · Signals in a chain
+
+**Add** Draw A — B — C, marking the forbidden third edge for 1.R.1.
+
+**Trim** Move the first worked solution to the spare space opposite.
+
+**Revise** Align the two proof directions so the report supplying presence and the one supplying exclusion exchange roles.
+
+### Page 22 · Reconstruction
+
+**Add** State the combined result (∃ B, One A B ∧ One B C) ↔ (A ↔ C).
+
+**Trim** Replace the generic chapter scope note with the exact use of excluded middle here.
+
+**Revise** Close the chapter by asking which direction survives without a decision on A and point back to p. 21.
+
+## 2. Sets, functions and matrices
+
+### Page 23 · Predicates as sets
+
+**Add** Distinguish x ∈ S from S ∈ power T using the singleton on {0,1}.
+
+**Trim** Move the matrix caveat to §2.6.
+
+**Revise** Label the two changes of viewpoint, propext for truth values and funext for functions.
+
+### Page 24 · Power-set inclusion
+
+**Add** Supply boundary checks n = 5 and n = 6 for the two descriptions.
+
+**Trim** Remove “reverse” from the second hint. It points in the wrong direction.
+
+**Revise** For power S ⊆ power T → S ⊆ T, instantiate the inclusion at S. For the converse use transitivity.
+
+### Page 25 · Images and preimages
+
+**Add** Put x, f(x) and their types on a small mapping diagram.
+
+**Trim** Defer difference until an argument needs it.
+
+**Revise** Show membership in a preimage as direct substitution, contrasting the existential in an image.
+
+### Page 26 · A lost witness
+
+**Add** Show {0} beside the empty image of the intersection, with the two Boolean sources labeled.
+
+**Trim** Shorten the first hint before it gives away witness reuse.
+
+**Revise** Use ⊆ for the surviving claim and mark the failed reverse arrow in the picture.
+
+### Page 27 · Undoing a map
+
+**Add** Show what happens on 0 when subtraction precedes successor.
+
+**Trim** Drop the repeated verbal list of shifted values already tabulated.
+
+**Revise** Put domain and codomain on g ∘ f and f ∘ g so a one-sided inverse is unmistakable.
+
+### Page 28 · Shift by three
+
+**Add** Exhibit the missing range {0,1,2} and mark which one the formal example tests.
+
+**Trim** Trim the tautology about a preimage belonging to the domain.
+
+**Revise** Write the inverse law with truncated subtraction and identify where the lower bound is automatic.
+
+### Page 29 · The empty sum
+
+**Add** Trace total a 0, total a 1 and total a 2.
+
+**Trim** Compress the two introductions to induction.
+
+**Revise** Separate the pointwise calculation g(y) = g(f(r(y))) = r(y) from the function equality before changing topics.
+
+### Page 30 · Splitting a prefix
+
+**Add** Split 2 + 6 + 10 + 14 + 18 after 6 and annotate the offset of the second sum.
+
+**Trim** Omit the second arithmetic shortcut if space is tight.
+
+**Revise** Mark n as the induction variable and m as the fixed starting offset.
+
+### Page 31 · From squares to diagonals
+
+**Add** Draw the 2n + 1 border and a separate small diagonal membership table.
+
+**Trim** Move the completed square solution back into the sums spread.
+
+**Revise** Show explicitly how P → ¬P yields ¬P by applying the implication to a hypothetical proof twice.
+
+### Page 32 · Missing subsets
+
+**Add** Tabulate F(0), F(1), F(2) and the first three flipped entries.
+
+**Trim** Shorten the singleton hint to “test one point”.
+
+**Revise** Write the codomain of doubling as the even naturals before asking for surjectivity.
+
+### Page 33 · Two coordinate systems
+
+**Add** End the evens solution with the two inverse compositions on their proper domains.
+
+**Trim** Move the observation about an omitted subset back to Cantor’s argument.
+
+**Revise** Print the four stored entries as a 2 × 2 array beside the Lean representation.
+
+### Page 34 · Composition order
+
+**Add** Trace (3,2) → (5,3) → (8,5) beside the squared matrix.
+
+**Trim** Keep the long normalization tactic out of the arithmetic explanation.
+
+**Revise** Read SP aloud as applying P first and show both products acting on the same vector.
+
+### Page 35 · Recording streams
+
+**Add** Add one actual reading per source under the position table.
+
+**Trim** Cut the repeated enumeration of even and odd slots.
+
+**Revise** Rename the input instruments L and R to avoid confusion between instrument A and the common type A.
+
+### Page 36 · Recovering streams
+
+**Add** Write out 2i / 2 and (2i + 1) / 2 with both remainders.
+
+**Trim** Reduce the duplicate arithmetic for positions 18 and 19.
+
+**Revise** Refer to the left-inverse criterion on p. 28 beside the first exercise.
+
+### Page 37 · Replaying a stream
+
+**Add** Combine the two inverse identities into a bijection statement for pairs of streams.
+
+**Trim** Trim the second use of the decoding procedure in the prose.
+
+**Revise** Draw the round trips with different starting types and label which proves surjectivity.
+
+## 3. Algorithms and growth
+
+### Page 38 · Search contract
+
+**Add** Display one empty-list and one head-match trace.
+
+**Trim** Remove the repeated opening question about correctness.
+
+**Revise** Mark the structural decrease separately from the membership equivalence so termination and correctness remain distinct.
+
+### Page 39 · A repeated key
+
+**Add** Highlight just the visited prefix for each search on [8,3,5,3].
+
+**Trim** Trim the concatenation hint to leave the membership identity for discovery.
+
+**Revise** Separate the Boolean result from the proposition stating that the result equals true.
+
+### Page 40 · Growth witnesses
+
+**Add** Put ∃ c > 0, ∃ N, ∀ n ≥ N above the first bound.
+
+**Trim** Move the chunk solution to the search spread.
+
+**Revise** Label the composite constant as a product and the threshold as a maximum, each tied to its source inequality.
+
+### Page 41 · The startup cost
+
+**Add** Write the two numerical comparisons at 23 and 24 together.
+
+**Trim** Reduce the phase hint to a prompt about competing thresholds.
+
+**Revise** Explain why minimality of 24 is relative to multiplier 8 and what changes if 9 is allowed.
+
+### Page 42 · A comparison model
+
+**Add** Justify strict multiplication by n with n = c + N + 1 > 0.
+
+**Trim** Consolidate the two explanations of the cost unit.
+
+**Revise** Align the branches of cost with those of scan and give the empty list its explicit zero cost.
+
+### Page 43 · Worst-case inputs
+
+**Add** Show the visited positions 1 versus 1,2,3,4 above the examples.
+
+**Trim** Condense the hint that already specifies the entire worst-case family.
+
+**Revise** Conclude with max cost n by citing both the universal bound and the family attaining it.
+
+### Page 44 · Candidate intervals
+
+**Add** Add a column giving 8, 4, 2 and 1 possible cuts along the trace.
+
+**Trim** Trim the repeated explanation of the singleton case.
+
+**Revise** Distinguish r − l from r − l + 1 and label seek’s arguments in order.
+
+### Page 45 · Halving a width
+
+**Add** Derive m − l = ⌊(r − l)/2⌋ and bound the other branch explicitly when m < r.
+
+**Trim** Remove the duplicate full trace from the example and point to p. 44.
+
+**Revise** Make the induction budget k + 1 visibly drop to k in both recursive calls.
+
+### Page 46 · Five cuts, four replies
+
+**Add** Draw the collision between cuts 0 and 1 after the two failed probes.
+
+**Trim** Shorten the automatic lower-bound check for a natural b.
+
+**Revise** Distinguish the exhibited failure of seek from the stronger decision-tree lower bound developed on p. 156.
+
+## 4. Number theory and cryptography
+
+### Page 47 · Packing and divisibility
+
+**Add** Turn the packing witness 14·3 + 5·5 = 67 into a separate check 67·6 = 402.
+
+**Trim** Remove the broad cryptography promise in the chapter title unless the chapter expands beyond reversible encoding.
+
+**Revise** State d > 0 exactly where division with remainder begins. Divisibility itself allows d = 0.
+
+### Page 48 · Zero as a divisor
+
+**Add** Contrast 0 ∣ 0 with 0 ∤ 1 and show why quotient uniqueness needs positivity.
+
+**Trim** Move the bit-order convention to the first worked binary example as a caption.
+
+**Revise** Give m > 0 beside the remainder formula and explain which step of the prose uses it.
+
+### Page 49 · Word length
+
+**Add** Print the opposite readings of [1,0,1,1] under place weights 1,2,4,8 and 8,4,2,1.
+
+**Trim** Remove one of the two consecutive warnings about reversal.
+
+**Revise** Show the sharp bound 2·(2ᵏ − 1) + 1 = 2ᵏ⁺¹ − 1 in the induction step.
+
+### Page 50 · The gcd property
+
+**Add** Identify the decreasing argument r < b when b > 0.
+
+**Trim** Shorten the padding discussion to a pair of words of unequal length representing 1.
+
+**Revise** Separate the Euclidean explanation from the library divisibility result invoked by Lean.
+
+### Page 51 · Euclid’s trace
+
+**Add** List all common divisors of 84 and 30 as a check against the divisors of 6.
+
+**Trim** Trim the line-by-line divisor test for 13 using a small remainder table.
+
+**Revise** Explain why the order is divisibility when discussing gcd(0,0), since ordinary numerical size would fail.
+
+### Page 52 · A wheel with fifteen positions
+
+**Add** Label the five visited stops 0,6,12,3,9 with their step indices.
+
+**Trim** Trim the direct computation at time 10,004 once its residue is clear.
+
+**Revise** Indicate that the proof classifies this particular linear congruence and name the step where exhaustive enumeration suffices.
+
+### Page 53 · From stops to banks
+
+**Add** Give the address formula base + stride·lane before reducing modulo eight.
+
+**Trim** Reduce the stride lists in prose where the figure supplies them.
+
+**Revise** Mark the repeated banks in the stride-two row with paired symbols for grayscale readers.
+
+### Page 54 · Periodic collisions
+
+**Add** Write 3·3 = 9 ≡ 1 modulo 8 to justify recovering the lane residue.
+
+**Trim** Trim the repeated subtraction of whole blocks in the example.
+
+**Revise** Use congruences or integer differences in the stride-two proof so reversing the lanes cannot trigger truncated natural subtraction.
+
+### Page 55 · Recoverability
+
+**Add** Add arrows for message → encoding → message and point to §2.3.
+
+**Trim** Replace “odd-stride result” with “stride-three result” unless all odd strides are proved.
+
+**Revise** Title the section around the decoder contract and specify that injectivity alone establishes no confidentiality claim.
+
+### Page 56 · Composing interfaces
+
+**Add** Display the order of the two decoders on the reverse path.
+
+**Trim** Condense the two toggle cases into a two-row truth table.
+
+**Revise** Circle the unreachable pairs (false,true) and (true,true) and explain why either suffices as a witness.
+
+### Page 57 · Synchronizing clocks
+
+**Add** Use a two-row table for the times 2,7,12,17 and their residues modulo seven.
+
+**Trim** Trim the enumeration once the proof turns to arbitrary t.
+
+**Revise** Separate finding one coincidence from classifying all of them and label the role of coprimality.
+
+### Page 58 · Successive coincidences
+
+**Add** Supply an incompatible pair of readings, such as 0 modulo 4 and 1 modulo 6.
+
+**Trim** Remove the repeated explanation of the first period in solution 4.R.1.
+
+**Revise** Show that two distinct successful times differ by at least 35 with a comparison of their quotients.
+
+## 5. Induction and recursion
+
+### Page 59 · The square border
+
+**Add** Point to the earlier proof on p. 31 and highlight the new induction objective.
+
+**Trim** Remove the impression that the odd-sum identity is being introduced for the first time.
+
+**Revise** Shade the two new strips differently and assign the corner to neither strip until the final +1.
+
+### Page 60 · Concentric squares
+
+**Add** Give the area check 144 − 64 = 80 alongside the odd increments.
+
+**Trim** Cut the ambiguous suggestion that four one-sided extensions preserve concentricity.
+
+**Revise** Distinguish a count by successive side lengths from the geometry of the concentric border.
+
+### Page 61 · A complete tail
+
+**Add** Write 11 − 3 = 8 next to the first non-base case.
+
+**Trim** Remove “Each column” from the caption. The +3 arrows run horizontally.
+
+**Revise** Fix the collision between nodes 10 and 13 and the Figure 5.2 caption. The residue classes run across rows. Label the rows and explain why n − 3 ≥ 8.
+
+### Page 62 · A sharp threshold
+
+**Add** Include the zero-large-pack case explicitly in the exclusion of seven.
+
+**Trim** Replace the broad closing remark about residues with the exact reason the result starts at eight.
+
+**Revise** Set out the descent proof with a hypothetical least witness opposite its smaller successor in the argument.
+
+### Page 63 · A surplus tip
+
+**Add** Draw a tip above (1,0) and a fork above the formula for combining child counts.
+
+**Trim** Remove the prose preview that gives the entire surplus argument twice.
+
+**Revise** Mark left and right in the uneven tree so the effect of mirroring remains visible.
+
+### Page 64 · Mirror twice
+
+**Add** Contrast preservation of one count with recovery of the ordered constructor tree.
+
+**Trim** Move the comment on unary nodes to the extra-tip theorem it qualifies.
+
+**Revise** Start §5.4 with a low-bit diagram and refer forward to the decoder comparison on p. 206.
+
+### Page 65 · Repeated squaring
+
+**Add** Trace the returning values 1, 3, 9, 243 and mark the extra odd-bit multiplications.
+
+**Trim** Remove the earlier preview of the same exponent-five trace.
+
+**Revise** State a separate operation-count question if speed is discussed. Correctness alone establishes the value.
+
+### Page 66 · Padding and accumulators
+
+**Add** Compare appending and prepending zero on the word [1,1].
+
+**Trim** Compress the repeated padding induction using a reference to §4.2 and the decoder bridge in E.5.
+
+**Revise** Label each trace column as state, decreasing counter or invariant, with a + 3n held at 11.
+
+### Page 67 · Generalizing the accumulator
+
+**Add** Show the failed fixed-a hypothesis next to the required instance at a + 3.
+
+**Trim** Shorten the second trace once the first transition is clear.
+
+**Revise** Separate termination by decrease of n from the induction proving the returned value.
+
+### Page 68 · A stack machine
+
+**Add** Define the suffix as the code still waiting to run and show the top-of-stack convention before the trace.
+
+**Trim** Move the completed cancellation argument to the accumulator section.
+
+**Revise** Mark the untouched stack tail in every row, linking the diagram to the quantified stack on p. 69.
+
+### Page 69 · The instruction none
+
+**Add** Give the behavior of addTop on zero or one stack entry and explain why compiled additions have two operands.
+
+**Trim** Delete the phrase “a missing operand” when introducing none.
+
+**Revise** Define none as the addition opcode. Distinguish an instruction with no literal payload from stack underflow.
+
+### Page 70 · Swapping children
+
+**Add** Add one nonempty-suffix trace to illustrate the quantification in compileOK.
+
+**Trim** Trim the second specialization of the empty-context case.
+
+**Revise** Identify the exact use of commutativity and ask why the analogous transformation would fail for subtraction.
+
+## 6. Counting
+
+### Page 71 · Cartesian products
+
+**Add** Use [4,4] and [1] to display two positions producing one distinct pair.
+
+**Trim** Merge the repeated questions about repetition and order.
+
+**Revise** Show how a single mapped row contributes exactly the length of the cuts list.
+
+### Page 72 · Reversing stages
+
+**Add** Write the transposed first two results so readers can see the change in output.
+
+**Trim** Condense the repeated product-rule invocation for an empty list.
+
+**Revise** Ask explicitly whether equality of lengths implies equality of the ordered lists.
+
+### Page 73 · An overloaded server
+
+**Add** Show the nearly balanced assignment 5,5,5,4,4 to establish sharpness.
+
+**Trim** Save the twelve-object equality case for the exercise.
+
+**Revise** Translate “exceeds four” to “at least five” beside the witness returned by the theorem.
+
+### Page 74 · The capacity inequality
+
+**Add** Give a short direct induction proving the same sum bound.
+
+**Trim** Condense the equality example to the list [3,3,3,3] and the single failed strict comparison.
+
+**Revise** Display the two propositions and their contrapositives so students can follow the change in quantifier.
+
+### Page 75 · Committees and roles
+
+**Add** Introduce k! as the number of ways to order k named people and explain 0! = 1.
+
+**Trim** Remove the prose listing of all six orders already present in the figure.
+
+**Revise** Write the two counting recurrences in mathematical notation above their Lean definitions.
+
+### Page 76 · The ordering factor
+
+**Add** Derive the shift identity by counting an extra choice as either used or unused.
+
+**Trim** Remove “when feasible” by using the addition-only identity for all j.
+
+**Revise** Distinguish the informal bijection from the formal induction on recursive counts and detail the Pascal substitution.
+
+### Page 77 · No candidates left
+
+**Add** Demonstrate the two edge cases P(0,0) = 1 and P(0,1) = 0.
+
+**Trim** Move the auxiliary shift explanation to its first use on p. 76.
+
+**Revise** Indicate exactly why removing one candidate and one role preserves the strict shortage.
+
+### Page 78 · Pascal prefixes
+
+**Add** Label rowPart(n,k) as inclusive and show the prefix through k = 1 in row 3.
+
+**Trim** Shorten the product expansion here and link to E.2 for the full identity.
+
+**Revise** Associate each parent in the diagram with one of the two shorter prefix sums.
+
+### Page 79 · The cover question
+
+**Add** Write the complete step S(n + 1) = S(n) + S(n) with the out-of-range term marked zero.
+
+**Trim** Move the polynomial aside after the answer to the cover question.
+
+**Revise** Box the row-sum formula and explicitly return to the numbered rows on p. 1.
+
+### Page 80 · Separators and trays
+
+**Add** Show an end bar as well as an internal empty tray and state n ≥ b + 1 for positive loads.
+
+**Trim** Avoid redefining the same Pascal count under another name without an equivalence lemma.
+
+**Revise** Use b consistently for bars and b + 1 for trays throughout the example.
+
+### Page 81 · The stars-and-bars count
+
+**Add** In the step for ways(n + 1,b + 1), write C(n + b + 1,b + 1) + C(n + b + 1,b) before applying Pascal’s rule.
+
+**Trim** Extract the auxiliary beyond argument into a reusable result.
+
+**Revise** Make the order of the nested inductions explicit and identify the two zero boundaries.
+
+### Page 82 · Positive loads
+
+**Add** List the six positive triples as permutations of (3,1,1) and (2,2,1).
+
+**Trim** Drop the switch to b as a tray count in the takeaway.
+
+**Revise** Show that subtracting and restoring (1,1,1) are inverse operations, beside the reduced computation.
+
+### Page 83 · Encoding allocations
+
+**Add** Work the example (0,2,0) in both directions as a test of empty end trays.
+
+**Trim** Replace repeated verbal descriptions of a run with a single run lemma reference.
+
+**Revise** Label separately which composition gives identity on words and which gives identity on allocations.
+
+### Page 84 · Preserving totals
+
+**Add** State how restricting the inverse maps to n tiles and b bars recovers the original counting problem.
+
+**Trim** Move the last sentence about equal labels next to the first mask example.
+
+**Revise** Explain the transition from variable run lengths to one fixed Boolean slot per item.
+
+### Page 85 · Coverage of masks
+
+**Add** Underline the two directions of membership ↔ length n and identify where the head bit is chosen.
+
+**Trim** Condense the listing of one-bit masks to keep the two-bit ordering visible.
+
+**Revise** Label the length calculation as counting output entries before uniqueness is known.
+
+### Page 86 · Exact enumeration
+
+**Add** Exhibit a list containing all four two-bit words and one duplicate to separate coverage and uniqueness.
+
+**Trim** Remove the suggestion that a length comparison alone rules out repeats without coverage.
+
+**Revise** Mark the two within-block obligations and the across-block obligation in the Nodup proof.
+
+### Page 87 · Prefixing distinct labels
+
+**Add** Show the collision when the two prefix labels coincide.
+
+**Trim** Factor the repeated two-block argument out of the mask proof once the general lemma is available.
+
+**Revise** Introduce the job model with a five-dot diagram showing the two internal groups and cross pairs.
+
+### Page 88 · Merging workloads
+
+**Add** Give the consistency check 15 + 6 + 24 = 45 for the ten jobs.
+
+**Trim** Replace the second enumeration of the pair types with their three counts.
+
+**Revise** Explain why each cross pair has a unique first-group member, eliminating any factor of two.
+
+### Page 89 · A balancing move
+
+**Add** Show 5 and 2 jobs becoming 4 and 3, with conflict totals 11 and 9.
+
+**Trim** Shorten the restatement of the recursive equation.
+
+**Revise** Use the spare space for a descent argument showing why repeated improving moves terminate at loads differing by at most one.
+
+## 7. Discrete probability
+
+### Page 90 · Uniform shares
+
+**Add** Draw the 6 × 6 outcome grid and shade the last row and column, counting the shared corner once.
+
+**Trim** Keep the convention about exact rational numbers in the prerequisites and remove its two repetitions.
+
+**Revise** Put 0 ≤ a ≤ t next to the probabilistic reading and explain that the rational identity permits a wider domain.
+
+### Page 91 · Disjoint events
+
+**Add** Count 6 + 6 − 1 favorable outcomes as a check on the complement calculation.
+
+**Trim** Trim a repeated cancellation in the changing-units explanation.
+
+**Revise** Distinguish the assumption justifying addition of event counts from the algebraic fraction identity checked in Lean.
+
+### Page 92 · Observations with repeats
+
+**Add** Run the event “even” on [2,2,3], marking the two sampled positions separately.
+
+**Trim** Combine the repeated empty-list explanations.
+
+**Revise** Show the type change from Nat counts to Rat shares and identify why normalization excludes the empty list.
+
+### Page 93 · Independence
+
+**Add** Add row and column totals to the four-cell table and display a feasible value of j.
+
+**Trim** Defer detailed feasibility tests to the workshop on p. 95.
+
+**Revise** Attach b > 0 to the conditional equation and explain why the product criterion itself does not divide.
+
+### Page 94 · Two die events
+
+**Add** Compare 2/3 with the unconditional 1/2 to decide independence in the example.
+
+**Trim** Move the isolated workshop heading to the table test on p. 95.
+
+**Revise** Contrast a disjoint pair of positive weights with a pair having a zero marginal.
+
+### Page 95 · Feasible tables
+
+**Add** Collect the four inequalities as max(0,a + b − 1) ≤ j ≤ min(a,b).
+
+**Trim** Replace the words “above” and “below” with inclusive bounds so tables with empty cells remain admissible.
+
+**Revise** Use one impossible table, for instance a = b = 0.8 and j = 0.4, and mark the negative cell.
+
+### Page 96 · Base rates
+
+**Add** Show the denominator 18 + 99 under the genuine count in the 2,000-item example.
+
+**Trim** Remove the unnecessary change of batch size for the second prior.
+
+**Revise** Place P(flag given mark) and P(mark given flag) in matching notation with their respective totals.
+
+### Page 97 · No flags
+
+**Add** Contrast amongFlags 0 0 = none with amongFlags 0 5 = some 0.
+
+**Trim** Move the start of expectation onto the next spread.
+
+**Revise** Replace “empty ... marked populations” with “no flags”. An unmarked population can still generate false flags.
+
+### Page 98 · Expectation and variance
+
+**Add** Give columns for x, w, wx and w(x − 3)² for both possible outcomes.
+
+**Trim** Cut the repeated normalization definition from the preceding page.
+
+**Revise** Mark equality of the two numerical answers as coincidental and distinguish the units of the two quantities.
+
+### Page 99 · A Bernoulli variable
+
+**Add** Check p = 0, 1/2 and 1 against p(1 − p).
+
+**Trim** Remove the duplicate verbal definition of a zero-one trial.
+
+**Revise** Annotate the three fair-bit scenarios with their joint weights 0, 1/4 and 1/2.
+
+### Page 100 · Two indicators
+
+**Add** Show the three probabilities for S = 0, 1, 2 and verify that they sum to one.
+
+**Trim** Shorten the second explanation of the common mean.
+
+**Revise** Relate admissible joint weights to p. 95 before interpreting the polynomial in j as a variance.
+
+### Page 101 · Covariance correction
+
+**Add** Tabulate variances 0, 1/2 and 1 for opposite, independent and identical fair bits.
+
+**Trim** Replace the generic chapter footer with the conditions for the two-indicator model.
+
+**Revise** Expose the intermediate second moment a + b + 2j before subtracting (a + b)² and isolating twice the covariance.
+
+## 8. Advanced counting techniques
+
+### Page 102 · The first tile
+
+**Add** Show why width zero has one empty tiling before the recurrence starts.
+
+**Trim** Remove the repeated paragraph announcing the same path through the chapter.
+
+**Revise** Label the square-first and domino-first blocks by their remaining widths and their disjoint first symbols.
+
+### Page 103 · The generator length
+
+**Add** Pair each length-four output with its split into first tile and tail.
+
+**Trim** Shorten the explanation of the five tilings already pictured on p. 102.
+
+**Revise** Call the first result a length identity and defer the claim of exact enumeration to pp. 105–106.
+
+### Page 104 · What counts as legal
+
+**Add** Test [3] at width three and [1,1] at width three to separate two kinds of failure.
+
+**Trim** Avoid repeating the strict-growth conclusion in the workshop opening.
+
+**Revise** Print [] beside [[]] and explain which denotes an impossible specification and which lists the empty tiling.
+
+### Page 105 · The membership equivalence
+
+**Add** Show the recursive equivalence for a head of width one and a head of width two.
+
+**Trim** Extract the auxiliary zero-width argument from the long case split.
+
+**Revise** Add brief margin labels for empty word, impossible width, single square and inductive decomposition.
+
+### Page 106 · Disjoint tiling blocks
+
+**Add** Point to the distinct-prefix lemma on p. 87 and identify the labels 1 and 2.
+
+**Trim** Trim repeated details of prefix injectivity once the lemma is cited.
+
+**Revise** Derive r² − 5r + 6 = (r − 2)(r − 3) in integers before returning to natural sequences.
+
+### Page 107 · Uniqueness of a recurrence
+
+**Add** State the induction invariant as agreement at i and i + 1 together.
+
+**Trim** Replace the second repeated multiplier calculation with the two characteristic-root equations.
+
+**Revise** Write out the common 6a(i) term canceled from both sides to avoid hidden natural subtraction.
+
+### Page 108 · The merging budget
+
+**Add** Give one sorted pair of lists whose merge finishes early.
+
+**Trim** Trim the repeated level subtotals already in the table.
+
+**Revise** Use a distinct heading for the impossible initial data 1,0 and for the unrelated sorting budget. Keep the implementation caveat.
+
+### Page 109 · Height and size
+
+**Add** Write budget(h) + 2ʰ = h·2ʰ + 1 prominently. In prose “to the power h plus one” admits a second reading.
+
+**Trim** Reduce the repeated verbal list of level costs to 8 + 12 + 14 + 15 = 49.
+
+**Revise** Label the two copies of the previous budget and the root cost explicitly in the inductive equation.
+
+### Page 110 · Reading coefficients
+
+**Add** Define the shift by drawing 0,a₀,a₁,… under a₀,a₁,a₂,….
+
+**Trim** Move the logarithm takeaway directly into the budget conclusion.
+
+**Revise** Explain that each requested coefficient uses finitely many entries and no analytic convergence assumption.
+
+### Page 111 · The geometric identity
+
+**Add** Show 1, −2, 4, −8 above the matching shifted row.
+
+**Trim** Remove the duplicate verbal evaluation of the same cancellation.
+
+**Revise** Handle index zero separately before deriving a(n + 1) = r a(n) in the uniqueness exercise.
+
+### Page 112 · From sums to tests
+
+**Add** Use the first three cumulative coefficients to show why the difference returns the input.
+
+**Trim** Trim the generic transition between the two workshops.
+
+**Revise** Set out the four truth assignments with separate columns for union plus intersection and individual test totals.
+
+### Page 113 · Repeated observations
+
+**Add** Mark both occurrences of 2 and show the numerical identity 3 + 2 = 2 + 3.
+
+**Trim** Shorten the enumeration of the head cases by referring to p. 112.
+
+**Revise** Label the third-test task as a one-entry identity and offer aggregation as a second step.
+
+### Page 114 · Three tests
+
+**Add** Write the exact contribution of a triple success, 3 − 3 + 1 = 1.
+
+**Trim** Drop repeated descriptions of the two periods before the day count.
+
+**Revise** Mark day 15 twice in the schedule and underline that day 0 lies outside the sample.
+
+### Page 115 · Overlap correction
+
+**Add** List the eight free days as an independent check on the first cycle.
+
+**Trim** Move the repeated verbal list of occupied days into a single annotated calendar.
+
+**Revise** Show the change in each counter from day 14 to 15 and explain why the overlap appears on the right.
+
+### Page 116 · Two shifted rows
+
+**Add** Attach the recurrence relation to the zero in the degree-four column.
+
+**Trim** Move the paragraph about cutting a strip to the exercise where the cut is used.
+
+**Revise** Clarify that the formal schedule result concerns periods three and five. Present the least-common-multiple observation as an extension.
+
+### Page 117 · Recovering T
+
+**Add** Show the coefficient equations at degrees zero, one and two side by side.
+
+**Trim** Trim the repeated expansion of the initial sequence.
+
+**Revise** Describe multiplication by 1 − x − x² as a defined operator on sequences, with uniqueness proved next.
+
+### Page 118 · Where a domino crosses
+
+**Add** Draw the strip cut with and without a straddling domino and label lengths m and n.
+
+**Trim** Cut the second verbal account of the split from the solution.
+
+**Revise** Explain how the combinatorial split motivates the identity and how the formal recurrence argument proves it.
+
+### Page 119 · Integer and natural counts
+
+**Add** Finish the chain from exact enumeration to list length to recurrence to integer coefficient.
+
+**Trim** Replace the generic merging-budget scope line with the precise cast used here.
+
+**Revise** Show explicitly that the natural-to-integer conversion preserves the addition in the inductive step.
+
+## 9. Relations
+
+### Page 120 · Active points
+
+**Add** Draw an isolated vertex beside a loop and identify the active subset.
+
+**Trim** Remove the repeated definition of a binary relation in consecutive paragraphs.
+
+**Revise** Show that reflexivity on the active part supplies no loop at an isolated vertex.
+
+### Page 121 · Nearby and transitivity
+
+**Add** Use 0,1,2 as a labeled chain and cross out the missing end-to-end relation.
+
+**Trim** Shorten the repeated symmetry check for the single-loop relation.
+
+**Revise** Give the active subset of each example to tie the counterexamples back to p. 120.
+
+### Page 122 · Lossless joins
+
+**Add** Write course → room above the dependency and mark its failure in the two-student data.
+
+**Trim** Trim the duplicate prose listing of the spurious rows.
+
+**Revise** Separate the always-valid original-to-join inclusion from the reverse implication requiring the dependency.
+
+### Page 123 · A fabricated row
+
+**Add** Print the two supporting Boolean triples directly above the proposed joined triple.
+
+**Trim** Drop “one student per room label” if readers could mistake this for the dependency on the course column.
+
+**Revise** Show which original row is recovered when switching the determined attribute from room to student.
+
+### Page 124 · Composition as a matrix
+
+**Add** Give a finite matrix example with two intermediate choices, arithmetic entry 2 and Boolean entry true.
+
+**Trim** Trim the repeated existential reading of the product.
+
+**Revise** Distinguish the arbitrary-domain relation Then from a finite matrix algorithm and fix the row convention before transposition.
+
+### Page 125 · Regrouping moves
+
+**Add** Write the three-step path x → u → v → z before rearranging witnesses.
+
+**Trim** Remove the second explanation of row orientation once the path is labeled.
+
+**Revise** Show the extra diagonal entries that a zero-length walk adds to the A–B–C chain.
+
+### Page 126 · The least closure
+
+**Add** Collect containment, reflexivity, transitivity and minimality as four distinct checks.
+
+**Trim** Move the direct-edge example before the minimality proof.
+
+**Revise** Indicate why induction on the second trip fits the final-edge constructor used to concatenate journeys.
+
+### Page 127 · Equivalence classes
+
+**Add** Show a pair of different representatives with identical clock classes.
+
+**Trim** Shorten the transition from the increasing-station example to labels.
+
+**Revise** Mark the exact symmetry and transitivity applications turning a common member into equality of classes.
+
+### Page 128 · Forgetting a label
+
+**Add** Give an example of a strict enlargement by composing an identity label with parity.
+
+**Trim** Cut the repeated division of 29 once its remainder is displayed.
+
+**Revise** Conclude the partition proof by adding coverage via reflexivity to the overlap result.
+
+### Page 129 · Resource orders
+
+**Add** Draw both incomparable points and their coordinatewise maximum (4,5).
+
+**Trim** Trim the repeated verbal definition of comparison by coordinates.
+
+**Revise** Distinguish antisymmetry from asymmetry by testing a request against itself.
+
+### Page 130 · A least upper bound
+
+**Add** Compare (6,9) with (8,13) for alternative use and simultaneous exclusive use.
+
+**Trim** Replace the second restatement of the maximum criterion with a pointer to exercise 9.6.1.
+
+**Revise** Show precisely how testing the criterion at Join itself supplies the two upper-bound inequalities.
+
+### Page 131 · Changing representatives
+
+**Add** Label both within-component paths and the one connecting path in a directed picture.
+
+**Trim** Use one setting throughout the opening instead of switching from streets to rooms.
+
+**Revise** State that R already allows composite journeys before the proof invokes transitivity.
+
+### Page 132 · Component tickets
+
+**Add** Show how membership at a third vertex gives the pointwise equivalence needed for ticket equality.
+
+**Trim** Move the isolated workshop introduction next to the first label lemma.
+
+**Revise** Define the set of valid tickets as the image of the vertex-to-predicate map.
+
+### Page 133 · Ordering the components
+
+**Add** Give an unrealized predicate as a test of why reflexivity needs actual component labels, for example the empty predicate on a nonempty graph.
+
+**Trim** Trim the repeated verbal list of order laws.
+
+**Revise** Distinguish an order on the image of Ticket from an order on the entire function type and map each law to its proof.
+
+## 10. Graphs
+
+### Page 134 · Directed reports
+
+**Add** Compare a loop, one arrow and opposite arrows before and after applying Near.
+
+**Trim** Replace the broad overview of graph types with the reporting example.
+
+**Revise** Give the precise definition of simple used here and explain why opposite reports produce only one adjacency.
+
+### Page 135 · One-way hearing
+
+**Add** Write the directed answers for 7 and 8 beside their undirected adjacency.
+
+**Trim** Trim the repeated numerical check of the reverse report.
+
+**Revise** State the inclusion conclusion explicitly so the meaning of minimality is clear.
+
+### Page 136 · Alternating sides
+
+**Add** Annotate the five-cycle with 0,1,0,1,0 and cross the final edge.
+
+**Trim** Move the degree definition to the handshaking discussion.
+
+**Revise** Move the Figure 10.2 caption below nodes E and D, which currently cover its text. State that the two-move lemma needs no finiteness assumption.
+
+### Page 137 · Odd closed walks
+
+**Add** Show how pairs of steps return to the initial bit and leave one impossible step.
+
+**Trim** Reduce the repeat of the triangle argument in the workshop.
+
+**Revise** Distinguish a closed walk of length five from a simple five-cycle and propose the general odd-length induction.
+
+### Page 138 · Relabeling vertices
+
+**Add** Display the two 2 × 2 adjacency matrices for Up and Down.
+
+**Trim** Condense the repeated row-permutation discussion.
+
+**Revise** Trace the inverse at both endpoints before rewriting the adjacency equivalence.
+
+### Page 139 · Composing relabelings
+
+**Add** Label the maps A → B → C and their reverses with f,p,q,g.
+
+**Trim** Move the first lines on walks to the next page.
+
+**Revise** Identify precisely which inverse equation cancels at each stage of the composite.
+
+### Page 140 · Closed sets
+
+**Add** Draw the Rail route 1 → 3 → 5 and put station 4 outside the odd class.
+
+**Trim** Avoid a second full proof preview in the opening sentence.
+
+**Revise** Explain how the walk constructor here extends at a different end from the one in §9.4.
+
+### Page 141 · Constructing a barrier
+
+**Add** Pair “cannot reach y” with the concrete decidable test “odd” for this example.
+
+**Trim** Trim the preview that gives away both lengths in exercise 10.5.2.
+
+**Revise** Emphasize the difference between proving a closed set exists and computing one from a graph.
+
+### Page 142 · Edges versus vertices
+
+**Add** Provide parallel rows for the five vertex visits and four emitted edges.
+
+**Trim** Move the first exercise solution opposite its companion.
+
+**Revise** Show which lists are compared by permutation and where a separate validity check is needed.
+
+### Page 143 · Two incompatible lengths
+
+**Add** Write tail length = 4 and tail length + 1 = 3 together.
+
+**Trim** Shorten the aside about cycles while retaining the convention about repeated starts.
+
+**Revise** Introduce shortest paths with two columns, candidate upper bound and certified lower bound.
+
+### Page 144 · Potentials
+
+**Add** Draw the three road edges with prices 9,3,4 and node values 0,3,7.
+
+**Trim** Cut the repeated verbal description of the same two tight edges.
+
+**Revise** Display the two inequalities before cancellation of the intermediate potential. No signed subtraction is needed.
+
+### Page 145 · A plane count model
+
+**Add** Draw the point, path and closed triangle beside the table with the outer face labeled.
+
+**Trim** Remove the repeated paragraph stating the leaf and split increments.
+
+**Revise** Keep the scope restriction next to Counts and identify the missing construction from an arbitrary embedding.
+
+### Page 146 · Face lengths
+
+**Add** Show 3f ≤ 2e together with f + v = e + 2 and eliminate f line by line.
+
+**Trim** Avoid repeating the path construction after its picture.
+
+**Revise** Make the face-bound hypothesis a separate input and explain how a bridge is counted twice on a face boundary.
+
+### Page 147 · Dense candidates
+
+**Add** Add the test case of a four-cycle. Its two faces meet 4f ≤ 2e with equality, illustrating the extra hypothesis.
+
+**Trim** Trim the preview of the repeating schedule before students construct it.
+
+**Revise** Label the two exclusions by their different face-length assumptions so neither is mistaken for an unconditional planarity theorem.
+
+### Page 148 · The schedule optimum
+
+**Add** Place the two-slot obstruction and the three-slot construction side by side.
+
+**Trim** Replace the repeated triangle proof with a reference to §10.2 when the models agree.
+
+**Revise** Explain why injectivity of renaming matters by merging the colors of adjacent jobs.
+
+### Page 149 · A roster for a multigraph
+
+**Add** Write the flattened endpoints of one loop and one ordinary edge.
+
+**Trim** Trim the duplicated statement about the infinitely repeating schedule.
+
+**Revise** Distinguish endpoint occurrence counts from the simple-graph neighbor count used earlier.
+
+### Page 150 · One new endpoint
+
+**Add** Add a roster with one vertex accidentally listed twice and compute the excess.
+
+**Trim** Remove the extra verbal inventory once the endpoint list is shown.
+
+**Revise** Explain why the one-endpoint lemma counts roster occurrences before imposing the roster condition.
+
+### Page 151 · The parity obstruction
+
+**Add** Go one step further and derive the even number of odd-degree vertices by separating even and odd contributions.
+
+**Trim** Compress the repeated explanation of the degree total 13.
+
+**Revise** State that parity is necessary and pose a separate realizability question with the graph model fixed.
+
+## 11. Trees
+
+### Page 152 · Rooted trees
+
+**Add** Illustrate a node with three children as a shape outside this datatype.
+
+**Trim** Remove the suggestion that every rooted graph tree automatically fits these constructors.
+
+**Revise** Distinguish general graph trees from the finite rooted trees with at most two ordered children proved about here.
+
+### Page 153 · Unary links
+
+**Add** Give a table of changes in leaves, links and forks for one new root of each type.
+
+**Trim** Trim the repeat of the two-child surplus proof from §5.3.
+
+**Revise** Call out the unary case as the new step and label what remains invariant when a link is inserted.
+
+### Page 154 · Binary interviews
+
+**Add** Give the two-question example its own caption, “Four possible answer strings”.
+
+**Trim** Remove the depth-four, twenty-outcome sentence from the two-level illustration and use it on p. 156.
+
+**Revise** Move the caption down. Its text runs directly through leaf labels 00, 01, 10 and 11.
+
+### Page 155 · A leaf bound
+
+**Add** Annotate the three-verdict tree with leaf depths 1,2,2 and maximum depth 2.
+
+**Trim** Shorten repeated prose about how yes and no choose branches.
+
+**Revise** State the separate assumption that each distinguishable case reaches a different verdict before interpreting the leaf count.
+
+### Page 156 · Twenty cases
+
+**Add** Place 2⁴ = 16 < 20 ≤ 32 = 2⁵ beside the lower bound.
+
+**Trim** Defer the traversal introduction until after the sharpness calculation.
+
+**Revise** Distinguish capacity of a complete tree from existence of suitable questions in a given interview.
+
+### Page 157 · Traversal order
+
+**Add** Draw the two different trees whose inorder output is [1,2].
+
+**Trim** Replace the second verbal list of traversal conventions with three aligned outputs.
+
+**Revise** Mark the reversal of concatenation order where the reflected right subtree moves to the front.
+
+### Page 158 · Reflected inorder
+
+**Add** Show a labeled example with a repeated value to test equality of lists.
+
+**Trim** Cut the second explanation of exchanging the same two children.
+
+**Revise** Mark the switch from recursive tree data to a parent function on an ambient vertex set.
+
+### Page 159 · A decreasing rank
+
+**Add** Show a purported parent map with decreasing rank that requests an absent edge.
+
+**Trim** Shorten the broad spanning-tree claim before the proof.
+
+**Revise** State the lemma as termination of parent chains. A separate edge-membership argument links the certificate to the host graph.
+
+### Page 160 · Predecessor chains
+
+**Add** Trace 3 → 2 → 1 → 0 and state why p(0) is immaterial.
+
+**Trim** Trim the repetition of the predecessor calculation in the first solution.
+
+**Revise** Separate the infinite line example from the finite edge-count conclusion, which requires finiteness and distinct selected edges.
+
+### Page 161 · Three stations
+
+**Add** Show which of the three possible trees survives a drop of the first 7 to 6, making the optimal choice unique.
+
+**Trim** Avoid giving both optimal choices again in the caption.
+
+**Revise** Label the omitted edge in each sketch and explain why every pair of triangle edges connects all stations.
+
+### Page 162 · Omitting a maximum
+
+**Add** Expand both cost comparisons in both directions of the equivalence.
+
+**Trim** Move the repeated 3,7,7 solution beside the earlier table.
+
+**Revise** Distinguish the weak comparisons certifying optimality from the strict ones required for uniqueness.
+
+### Page 163 · Binary code trees
+
+**Add** Draw paths 0,10,11 and label each leaf with its depth.
+
+**Trim** Merge the repeated explanations of how many extensions a leaf admits.
+
+**Revise** Explain why a leaf cannot prefix another leaf and identify the full-branching assumption used for equality.
+
+### Page 164 · A common depth
+
+**Add** List 000,001,010,011 under prefix 0, and the two extensions of each other prefix.
+
+**Trim** Defer the answer about zero remaining bits from the hint to the solution.
+
+**Revise** Show where the height bound excludes the branch-at-zero case and why the inequality keeps it.
+
+### Page 165 · From slots to fractions
+
+**Add** Calculate 4/8 + 2/8 + 2/8 = 1 for the running code.
+
+**Trim** Drop the unrelated three-station qualification from the chapter-wide footer here.
+
+**Revise** Name the Kraft equality for full finite binary trees and state what remains to cover arbitrary prefix-free codes.
+
+## 12. Boolean algebra
+
+### Page 166 · Boolean function tables
+
+**Add** Pair input labels 0,1 with output strings 00,01,10,11.
+
+**Trim** Remove the second preview of the adder before the function-count problem.
+
+**Revise** Distinguish four inputs for a two-bit function from four possible functions on one bit.
+
+### Page 167 · The equality detector
+
+**Add** Identify the output string 1001 in input order 00,01,10,11.
+
+**Trim** Trim the repeated truth-table check after symmetry is established.
+
+**Revise** Give each unary output string its function name, with identity and negation labeled against the input order.
+
+### Page 168 · Selector expansion
+
+**Add** Draw the false and true branches with restricted functions F false and F true.
+
+**Trim** Shorten the selector introduction to leave room for a worked minterm.
+
+**Revise** State the expansion as a choice between functions of the remaining argument, then specialize to XOR.
+
+### Page 169 · Four minterms
+
+**Add** Trace the active term for input (true,false) through rows.
+
+**Trim** Trim the repeated claim that only one pattern matches.
+
+**Revise** Separate equality of the restricted functions from pointwise equality of their outputs. Show the evaluation step.
+
+### Page 170 · NAND as a basis
+
+**Add** Draw the tied-input inverter and mark both copies of the shared signal in the half adder.
+
+**Trim** Move the numerical example of 1 + 1 beside the corresponding table row.
+
+**Revise** Connect the three implemented connectives explicitly to the formula construction in §12.2.
+
+### Page 171 · The half adder
+
+**Add** Show input total, low bit and twice the carry on each of the four rows.
+
+**Trim** Trim the repeated case analysis once the arithmetic table is present.
+
+**Revise** Count the shared NAND once when discussing the network and distinguish formula size from circuit size.
+
+### Page 172 · Consensus
+
+**Add** Outline the two overlapping covers on the Karnaugh map using distinct line styles.
+
+**Trim** Cut the paragraph that gives the consensus argument before its proof.
+
+**Revise** Label the Gray order 00,01,11,10 and explain why the two end columns are adjacent too.
+
+### Page 173 · Necessary inputs
+
+**Add** Give the two rows (0,1,0) and (1,1,0) with their contrasting outputs.
+
+**Trim** Avoid implying a lower bound on all gate counts from dependence on x.
+
+**Revise** Rename exercise 12.4.2 “Why x cannot be omitted” and separate it from deletion of a particular term.
+
+### Page 174 · Local conservation
+
+**Add** Include the outgoing carry as a final weight-eight contribution in the trace for 7 + 1.
+
+**Trim** Trim the second statement of the invariant before its proof.
+
+**Revise** Specify that ripple returns a natural value including the last carry and accepts already aligned pairs.
+
+### Page 175 · From a stage to a word
+
+**Add** Write the substitution low + 2·carryOut = x + y + carryIn directly under the expanded recurrence.
+
+**Trim** Move the complete choice of induction variable out of the first hint.
+
+**Revise** Label 100 as conventional high-bit-first display beside the low-first input representation.
+
+### Page 176 · Changing the carry
+
+**Add** Give the empty-word outputs and a nonempty example where every low bit flips.
+
+**Trim** Combine the repeated conclusions about generalizing the carry.
+
+**Revise** Connect the generalization to the changing accumulator on p. 67 and identify what a fixed-width truncation would discard.
+
+## 13. Models of computation
+
+### Page 177 · Words and derivations
+
+**Add** Display the grammar with ε, wrapping and concatenation and a symbol key for the parentheses.
+
+**Trim** Trim the catalogue of machine models from the opening.
+
+**Revise** Place )( beside () to separate even length from derivability.
+
+### Page 178 · Induction on a derivation
+
+**Add** Draw adjacent parse trees for (()) and ()().
+
+**Trim** Cut the duplicate verbal steps for constructing a single pair.
+
+**Revise** Show the new half-length witness in each constructor case, including addition for concatenation.
+
+### Page 179 · A change detector
+
+**Add** Label the initial bit before the first column and separate the old state from the emitted bit.
+
+**Trim** Shorten the repeat of the parity contradiction for length three.
+
+**Revise** Give the Mealy transition and output rules side by side to distinguish the two roles.
+
+### Page 180 · Undoing changes
+
+**Add** Feed the emitted 0101 back through undo starting at 0 to recover 0110.
+
+**Trim** Condense the repeated list of rises and falls once the trace is complete.
+
+**Revise** Identify the new common initial bit for the two recursive calls before applying induction.
+
+### Page 181 · Recognizing concatenations
+
+**Add** Write the fold equation with q, intermediate state and final state explicitly labeled.
+
+**Trim** Remove the repetition of both single-bit counterexamples after their outputs coincide.
+
+**Revise** Explain that concatenation works on any state type and finiteness enters the later lower bound.
+
+### Page 182 · Indistinguishable futures
+
+**Add** Place the two runs with common suffix in parallel, marking the state at the splice.
+
+**Trim** Trim the second case check for the prefix 11 after showing the toggle table.
+
+**Revise** Derive the contrapositive used in §13.R, from different final decisions to different prefix states.
+
+### Page 183 · A product machine
+
+**Add** Give all intermediate state pairs for 1101, including the initial pair.
+
+**Trim** Replace the second description of independent evolution by an arrow diagram.
+
+**Revise** Distinguish the full Cartesian state count mn from the number of reachable pairs.
+
+### Page 184 · Intersection and union
+
+**Add** Show the two accepting predicates on the same pair of final states.
+
+**Trim** Combine the duplicate simulation steps across the two solutions.
+
+**Revise** End the recognizer section with a note on where finiteness matters, then introduce the tape model separately.
+
+### Page 185 · Writing on a tape
+
+**Add** Draw cells −1,0,1 before and after the write and head move.
+
+**Trim** Trim the repeated explanation of motion after the picture.
+
+**Revise** Mark the written coordinate as the old head. Clarify that the statement covers a local update without a complete control program.
+
+### Page 186 · A return trip
+
+**Add** Show the second written coordinate h + 1 and both final cell contents.
+
+**Trim** Remove the repeat of the head-coordinate arithmetic after identifying the untouched cell.
+
+**Revise** Start §13.R with an alternating accepted word and distinguish the target language from the special family of block words.
+
+### Page 187 · Distinguishing suffixes
+
+**Add** Show the two prefix states, their common suffix 1111 and their different required verdicts.
+
+**Trim** Shorten the explanation of counting constant blocks after writing both counts.
+
+**Revise** Frame the collision property as a hypothesis and link it to the explicit finite-state proof on pp. 207–209.
+
+### Page 188 · Finite memory
+
+**Add** State the contradiction as an injection from natural prefix lengths into states.
+
+**Trim** Replace a general reading of “every prefix” with the exact family of all-zero prefixes.
+
+**Revise** Explain that a distinguishing suffix may depend on the pair of lengths and preview the quantitative bound in E.6.
+
+## 14. Mathematical toolkit
+
+### Page 189 · A toolkit map
+
+**Add** List the first page that actually uses each of A, B and C.
+
+**Trim** Remove the repetition of chapter prerequisites already given in the opening guide.
+
+**Revise** Use the natural and integer versions of one subtraction to motivate why order hypotheses are stated explicitly.
+
+### Page 190 · Cancellation by strict order
+
+**Add** Give a short example with incomparable inputs on which strict preservation is vacuous.
+
+**Trim** Shorten the scaling arithmetic after the strict inequality is established.
+
+**Revise** Annotate the contradiction with the precise places where comparability and irreflexivity enter.
+
+### Page 191 · Binary intervals
+
+**Add** Add the pair 15,16 as a self-test below the completed 7,8,9 table.
+
+**Trim** Condense the closing paragraph on arithmetic laws to a single warning about truncated subtraction.
+
+**Revise** Explain why the bit length is one more than the exponent for positive integers and specify a separate convention for zero.
+
+### Page 192 · The power-of-two boundary
+
+**Add** Write 2⁹ ≤ 1023 < 2¹⁰ ≤ 1024 < 2¹¹ with the central equality marked.
+
+**Trim** Compress the repeated application of the interval characterization to adjacent values.
+
+**Revise** State the standard bounds used in the forward direction and show how strict growth excludes a different exponent.
+
+### Page 193 · Reading high bits first
+
+**Add** Trace a nonpalindromic word under both reading conventions before introducing the register invariant.
+
+**Trim** Trim the second description of register updates for the same two bits.
+
+**Revise** Write the induction hypothesis at both needed starting registers, isolating the factor from the initial seed.
+
+### Page 194 · Pausing a register
+
+**Add** Give a second seed for the same word. Increasing the initial register by 1 adds 8 to the result.
+
+**Trim** Use a nonpalindromic follow-up, such as 110, to diagnose reversal. The current example reads the same both ways.
+
+**Revise** Highlight why the suffix length, rather than the prefix length, determines the shift in the concatenation formula.
+
+## 15. Further proofs
+
+### Page 195 · A prime beyond a bound
+
+**Add** Map E.1–E.6 to their earlier results and explain the jump from appendix C to E.
+
+**Trim** Remove one of the two summaries of the final proof sequence.
+
+**Revise** Restate the prime predicate and clarify why a prime divisor of N! + 1 suffices.
+
+### Page 196 · A prime divisor
+
+**Add** Spell out why a proper divisor d with 1 < d < n qualifies for strong induction.
+
+**Trim** Shorten the exploratory account of factoring once 721 = 7·103 is visible.
+
+**Revise** Label the transfer of divisibility from the smaller factor back to n and connect it to §4.1.
+
+### Page 197 · Infinitely many primes
+
+**Add** Show explicitly that a common divisor of N! and N! + 1 divides 1.
+
+**Trim** Merge the repeated finite-list argument in the closing paragraphs.
+
+**Revise** Explain how a maximum of a nonempty finite list gives the bound, and handle an empty list separately.
+
+### Page 198 · Weighted Pascal sums
+
+**Add** Expand H(n,2) = y² + C(n,1)xy + C(n,2)x² to illustrate the moving exponent.
+
+**Trim** Avoid a fresh recurrence for c without identifying its exact relationship with choose on p. 75.
+
+**Revise** State the natural-number scope beside the title and label which index is held fixed during induction.
+
+### Page 199 · The diagonal formula
+
+**Add** Print H(n + 1,n + 1) = xH(n,n) + yH(n,n) before the final factorization.
+
+**Trim** Remove the duplicate concluding statement of the binomial theorem in prose.
+
+**Revise** Show how the zero beyond the row converts the partial sum to a multiple of y and make the x = y = 1 specialization explicit.
+
+### Page 200 · An index shift
+
+**Add** Tabulate strip lengths 0 to 4, their counts and matching Fibonacci indices.
+
+**Trim** Remove the repeated account of the one-term offset.
+
+**Revise** Draw the crossing-domino split and say explicitly what happens when one side has no cell available.
+
+### Page 201 · The rectangle of squares
+
+**Add** Draw the growing rectangle through sides 2,3 and 5 and annotate the added square.
+
+**Trim** Trim the duplicated account of exchanging the two square terms.
+
+**Revise** Separate the seven-cell example into 15 uncrossed and 6 crossed tilings, with total 21.
+
+### Page 202 · Compressing labels
+
+**Add** Mark the deleted 2 with a hollow cross and show where reinsertion recovers the original labels.
+
+**Trim** Remove the repeated list of survivors already displayed in Figure E.4.
+
+**Revise** Fix the visible collision between the “New label” row and its caption. Reserve full height for both rows and their arrows.
+
+### Page 203 · Deleting one label
+
+**Add** Show the within-side and across-gap cases of injectivity as three short inequalities.
+
+**Trim** Replace the second full enumeration of the same five labels with a boundary example deleting 0.
+
+**Revise** Distinguish the claim that compressed labels are below n from the claim that collisions reflect original equality.
+
+### Page 204 · Finite pigeonholes
+
+**Add** Trace n = 2 with labels 1,0,0 to exhibit the recursive branch after deletion.
+
+**Trim** Shorten the second explanation of impossible Fin 0 inputs.
+
+**Revise** Label the index shift back from the compressed problem, where a collision in the tail becomes a pair of positive indices.
+
+### Page 205 · Three bit conventions
+
+**Add** Align 110 with positional weights 4,2,1 and 1,2,4, obtaining 6 and 3.
+
+**Trim** Avoid repeating the direct trace in both the introduction and solution.
+
+**Revise** Name the precise append law from p. 194 that turns the last bit of the reversed word into a register update.
+
+### Page 206 · The input adapter
+
+**Add** Write the chain from power algorithm to exponent decoder to low-first value to register reading.
+
+**Trim** Trim the repeated case descriptions once the two recursive clauses are aligned.
+
+**Revise** Identify the use of reversing twice and flag that the adaptation occurs exactly once between interfaces.
+
+### Page 207 · A short failure
+
+**Add** List the n + 1 prefixes starting with ε and ending with n zeros.
+
+**Trim** Reduce the duplicated preview of the entire suffix proof before the collision theorem.
+
+**Revise** Separate the existence of equal prefix states from the later choice of the word on which the machine errs.
+
+### Page 208 · A single state
+
+**Add** For one state, compare ε and the single bit 0 and show how acceptance picks the erroneous word.
+
+**Trim** Shorten the repeated explanation of the unique state index.
+
+**Revise** Make explicit that a supplied initial state excludes n = 0 and keep the strict length target visible.
+
+### Page 209 · The final bound
+
+**Add** Show 2i < i + j ≤ 2n − 1 and label each candidate word by length.
+
+**Trim** Merge the two closing references to the quantifier lesson on p. 12.
+
+**Revise** End with the precise order “for every machine and accepting set, there exists a failing word” and call out the case split on acceptance.
+
+## Verification and index
+
+### Page 210 · Verification
+
+**Add** Give the edition identifier, exact archive revision, expected success output and an example of a declaration with its reported dependencies.
+
+**Trim** Remove the duplicated sequence of commands in the first paragraph.
+
+**Revise** Explain separately what the build, axiom report and independent checker establish, and where readers must still compare English and Lean.
+
+### Page 211 · Index A–F
+
+**Add** Add exact targets for compiler correctness on p. 69 and the covariance correction on p. 101 alongside the lesson starts.
+
+**Trim** Reduce the cluster of headings alphabetized under the article A.
+
+**Revise** Index binary search and binary codes by subject and use the full lesson titles as secondary entries.
+
+### Page 212 · Index F–S
+
+**Add** Give direct references to normalized event weights on p. 92 and feasible joint cells on p. 95.
+
+**Trim** Consolidate duplicate left-inverse and memory-bank entries while retaining useful aliases.
+
+**Revise** Disambiguate the load form of pigeonholes on p. 73 and the finite-label argument on pp. 202–204 with reciprocal links.
+
+### Page 213 · Index S–W
+
+**Add** Add searchable terms for zero-length words, XOR and the width-zero tiling.
+
+**Trim** Remove leading articles from the binomial and merging entries when sorting.
+
+**Revise** Use the spare column for a symbol finder covering ∀, ∃, ↔, ∣, Fin, list concatenation and the two bit orders.

@@ -36,7 +36,7 @@ python tools/third_year.py
 lake build :literateHtml
 ~~~
 
-The audit rejects missing declarations and dependencies outside the standard set of `propext`, `Classical.choice` and `Quot.sound`. For a complete local reading site run `python tools/build.py`. After a manuscript edit regenerate the PDF with `python tools/print_courses.py FONT_DIRECTORY Curves`, run `python tools/catalog.py` and, after checking Lean, run `python tools/refresh_curves.py` to rebuild the offline project.
+The audit rejects missing declarations and dependencies outside the standard set of `propext`, `Classical.choice` and `Quot.sound`. For a complete local reading site run `python tools/build.py`. After a manuscript edit regenerate the PDF with `python tools/print_courses.py FONT_DIRECTORY Curves`, run `python tools/catalog.py` and, after checking Lean, run `python tools/year3_download.py` to rebuild the offline project.
 
 ## Chapter and proof index
 
@@ -127,10 +127,10 @@ Explain signed endpoint order, coordinate speed and singular stops. The cycloid 
 | [`clockwise_orientation`](../../MathBooks/Curves.lean#L858) | [22](Curves.pdf#page=22) |
 | [`cycloid_velocity`](../../MathBooks/Curves.lean#L885) | [23](Curves.pdf#page=23) |
 | [`cycloid_singular_iff`](../../MathBooks/Curves.lean#L891) | [23](Curves.pdf#page=23) |
-| [`cycloid_speed`](../../MathBooks/Curves.lean#L921) | [23](Curves.pdf#page=23) |
+| [`cycloid_speed`](../../MathBooks/Curves.lean#L921) | [24](Curves.pdf#page=24) |
 | [`cycloid_length_one_turn`](../../MathBooks/Curves.lean#L932) | [24](Curves.pdf#page=24) |
-| [`closest_point_exists`](../../MathBooks/Curves.lean#L965) | [24](Curves.pdf#page=24) |
-| [`one_sided_escape_counterexample`](../../MathBooks/Curves.lean#L974) | [24](Curves.pdf#page=24) |
+| [`closest_point_exists`](../../MathBooks/Curves.lean#L965) | [25](Curves.pdf#page=25) |
+| [`one_sided_escape_counterexample`](../../MathBooks/Curves.lean#L974) | [25](Curves.pdf#page=25) |
 
 ### [7. A normal vector with a chosen sign](https://aitobit.github.io/math-books/read/curves/7/)
 

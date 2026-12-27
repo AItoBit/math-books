@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>At fixed angular momentum of magnitude 6, halving the inertia from 6 to 3 doubles the angular speed.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M46.00 176.00L447.00 176.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M46.00 176.00L46.00 30.00" stroke="#162F43" stroke-width="1.2"/>
+<text x="81" y="24" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">speed</text>
+<text x="411" y="193" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">inertia</text>
+<path d="M142.60 33.14L146.84 39.15" stroke="#006D68" stroke-width="2"/>
+<path d="M146.84 39.15L151.08 44.67" stroke="#006D68" stroke-width="2"/>
+<path d="M151.08 44.67L155.32 49.77" stroke="#006D68" stroke-width="2"/>
+<path d="M155.32 49.77L159.56 54.48" stroke="#006D68" stroke-width="2"/>
+<path d="M159.56 54.48L163.80 58.86" stroke="#006D68" stroke-width="2"/>
+<path d="M163.80 58.86L168.04 62.93" stroke="#006D68" stroke-width="2"/>
+<path d="M168.04 62.93L172.28 66.72" stroke="#006D68" stroke-width="2"/>
+<path d="M172.28 66.72L176.53 70.27" stroke="#006D68" stroke-width="2"/>
+<path d="M176.53 70.27L180.77 73.60" stroke="#006D68" stroke-width="2"/>
+<path d="M180.77 73.60L185.01 76.72" stroke="#006D68" stroke-width="2"/>
+<path d="M185.01 76.72L189.25 79.66" stroke="#006D68" stroke-width="2"/>
+<path d="M189.25 79.66L193.49 82.43" stroke="#006D68" stroke-width="2"/>
+<path d="M193.49 82.43L197.73 85.05" stroke="#006D68" stroke-width="2"/>
+<path d="M197.73 85.05L201.97 87.52" stroke="#006D68" stroke-width="2"/>
+<path d="M201.97 87.52L206.21 89.86" stroke="#006D68" stroke-width="2"/>
+<path d="M206.21 89.86L210.45 92.08" stroke="#006D68" stroke-width="2"/>
+<path d="M210.45 92.08L214.69 94.19" stroke="#006D68" stroke-width="2"/>
+<path d="M214.69 94.19L218.93 96.20" stroke="#006D68" stroke-width="2"/>
+<path d="M218.93 96.20L223.17 98.11" stroke="#006D68" stroke-width="2"/>
+<path d="M223.17 98.11L227.41 99.93" stroke="#006D68" stroke-width="2"/>
+<path d="M227.41 99.93L231.65 101.67" stroke="#006D68" stroke-width="2"/>
+<path d="M231.65 101.67L235.89 103.33" stroke="#006D68" stroke-width="2"/>
+<path d="M235.89 103.33L240.13 104.92" stroke="#006D68" stroke-width="2"/>
+<path d="M240.13 104.92L244.38 106.43" stroke="#006D68" stroke-width="2"/>
+<path d="M244.38 106.43L248.62 107.89" stroke="#006D68" stroke-width="2"/>
+<path d="M248.62 107.89L252.86 109.29" stroke="#006D68" stroke-width="2"/>
+<path d="M252.86 109.29L257.10 110.63" stroke="#006D68" stroke-width="2"/>
+<path d="M257.10 110.63L261.34 111.91" stroke="#006D68" stroke-width="2"/>
+<path d="M261.34 111.91L265.58 113.15" stroke="#006D68" stroke-width="2"/>
+<path d="M265.58 113.15L269.82 114.34" stroke="#006D68" stroke-width="2"/>
+<path d="M269.82 114.34L274.06 115.49" stroke="#006D68" stroke-width="2"/>
+<path d="M274.06 115.49L278.30 116.59" stroke="#006D68" stroke-width="2"/>
+<path d="M278.30 116.59L282.54 117.66" stroke="#006D68" stroke-width="2"/>
+<path d="M282.54 117.66L286.78 118.69" stroke="#006D68" stroke-width="2"/>
+<path d="M286.78 118.69L291.02 119.68" stroke="#006D68" stroke-width="2"/>
+<path d="M291.02 119.68L295.26 120.64" stroke="#006D68" stroke-width="2"/>
+<path d="M295.26 120.64L299.50 121.56" stroke="#006D68" stroke-width="2"/>
+<path d="M299.50 121.56L303.74 122.46" stroke="#006D68" stroke-width="2"/>
+<path d="M303.74 122.46L307.98 123.33" stroke="#006D68" stroke-width="2"/>
+<path d="M307.98 123.33L312.22 124.16" stroke="#006D68" stroke-width="2"/>
+<path d="M312.22 124.16L316.47 124.98" stroke="#006D68" stroke-width="2"/>
+<path d="M316.47 124.98L320.71 125.76" stroke="#006D68" stroke-width="2"/>
+<path d="M320.71 125.76L324.95 126.53" stroke="#006D68" stroke-width="2"/>
+<path d="M324.95 126.53L329.19 127.27" stroke="#006D68" stroke-width="2"/>
+<path d="M329.19 127.27L333.43 127.99" stroke="#006D68" stroke-width="2"/>
+<path d="M333.43 127.99L337.67 128.69" stroke="#006D68" stroke-width="2"/>
+<path d="M337.67 128.69L341.91 129.36" stroke="#006D68" stroke-width="2"/>
+<path d="M341.91 129.36L346.15 130.02" stroke="#006D68" stroke-width="2"/>
+<path d="M346.15 130.02L350.39 130.66" stroke="#006D68" stroke-width="2"/>
+<path d="M350.39 130.66L354.63 131.29" stroke="#006D68" stroke-width="2"/>
+<path d="M354.63 131.29L358.87 131.89" stroke="#006D68" stroke-width="2"/>
+<path d="M358.87 131.89L363.11 132.48" stroke="#006D68" stroke-width="2"/>
+<path d="M363.11 132.48L367.35 133.06" stroke="#006D68" stroke-width="2"/>
+<path d="M367.35 133.06L371.59 133.62" stroke="#006D68" stroke-width="2"/>
+<path d="M371.59 133.62L375.83 134.16" stroke="#006D68" stroke-width="2"/>
+<path d="M375.83 134.16L380.08 134.69" stroke="#006D68" stroke-width="2"/>
+<path d="M380.08 134.69L384.32 135.21" stroke="#006D68" stroke-width="2"/>
+<path d="M384.32 135.21L388.56 135.71" stroke="#006D68" stroke-width="2"/>
+<path d="M388.56 135.71L392.80 136.21" stroke="#006D68" stroke-width="2"/>
+<path d="M392.80 136.21L397.04 136.69" stroke="#006D68" stroke-width="2"/>
+<path d="M397.04 136.69L401.28 137.16" stroke="#006D68" stroke-width="2"/>
+<path d="M401.28 137.16L405.52 137.62" stroke="#006D68" stroke-width="2"/>
+<path d="M405.52 137.62L409.76 138.06" stroke="#006D68" stroke-width="2"/>
+<path d="M409.76 138.06L414.00 138.50" stroke="#006D68" stroke-width="2"/>
+<path d="M184.00 176.00L184.00 76.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M46.00 76.00L184.00 76.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<circle cx="184" cy="76.0" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="184" y="193" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">3</text>
+<text x="31" y="80.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">2</text>
+<path d="M322.00 176.00L322.00 126.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M46.00 126.00L322.00 126.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<circle cx="322" cy="126.0" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="322" y="193" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">6</text>
+<text x="31" y="130.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<text x="326" y="62" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">angular momentum = 6</text>
+</svg>

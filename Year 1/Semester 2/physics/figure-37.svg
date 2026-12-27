@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>A boost with speed parameter 3/5 takes the event (t,x) = (5,3) to (4,0). Both have squared interval 16.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M72.00 184.00L390.00 184.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M72.00 184.00L72.00 29.00" stroke="#162F43" stroke-width="1.2"/>
+<text x="107" y="23" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">time</text>
+<text x="354" y="201" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">x</text>
+<path d="M72.00 64.00L73.88 63.99" stroke="#006D68" stroke-width="2"/>
+<path d="M73.88 63.99L75.75 63.94" stroke="#006D68" stroke-width="2"/>
+<path d="M75.75 63.94L77.62 63.87" stroke="#006D68" stroke-width="2"/>
+<path d="M77.62 63.87L79.50 63.77" stroke="#006D68" stroke-width="2"/>
+<path d="M79.50 63.77L81.38 63.63" stroke="#006D68" stroke-width="2"/>
+<path d="M81.38 63.63L83.25 63.47" stroke="#006D68" stroke-width="2"/>
+<path d="M83.25 63.47L85.12 63.28" stroke="#006D68" stroke-width="2"/>
+<path d="M85.12 63.28L87.00 63.07" stroke="#006D68" stroke-width="2"/>
+<path d="M87.00 63.07L88.88 62.82" stroke="#006D68" stroke-width="2"/>
+<path d="M88.88 62.82L90.75 62.54" stroke="#006D68" stroke-width="2"/>
+<path d="M90.75 62.54L92.62 62.24" stroke="#006D68" stroke-width="2"/>
+<path d="M92.62 62.24L94.50 61.91" stroke="#006D68" stroke-width="2"/>
+<path d="M94.50 61.91L96.38 61.55" stroke="#006D68" stroke-width="2"/>
+<path d="M96.38 61.55L98.25 61.16" stroke="#006D68" stroke-width="2"/>
+<path d="M98.25 61.16L100.12 60.75" stroke="#006D68" stroke-width="2"/>
+<path d="M100.12 60.75L102.00 60.31" stroke="#006D68" stroke-width="2"/>
+<path d="M102.00 60.31L103.88 59.84" stroke="#006D68" stroke-width="2"/>
+<path d="M103.88 59.84L105.75 59.34" stroke="#006D68" stroke-width="2"/>
+<path d="M105.75 59.34L107.62 58.82" stroke="#006D68" stroke-width="2"/>
+<path d="M107.62 58.82L109.50 58.28" stroke="#006D68" stroke-width="2"/>
+<path d="M109.50 58.28L111.38 57.71" stroke="#006D68" stroke-width="2"/>
+<path d="M111.38 57.71L113.25 57.11" stroke="#006D68" stroke-width="2"/>
+<path d="M113.25 57.11L115.12 56.49" stroke="#006D68" stroke-width="2"/>
+<path d="M115.12 56.49L117.00 55.84" stroke="#006D68" stroke-width="2"/>
+<path d="M117.00 55.84L118.88 55.17" stroke="#006D68" stroke-width="2"/>
+<path d="M118.88 55.17L120.75 54.48" stroke="#006D68" stroke-width="2"/>
+<path d="M120.75 54.48L122.62 53.76" stroke="#006D68" stroke-width="2"/>
+<path d="M122.62 53.76L124.50 53.02" stroke="#006D68" stroke-width="2"/>
+<path d="M124.50 53.02L126.38 52.26" stroke="#006D68" stroke-width="2"/>
+<path d="M126.38 52.26L128.25 51.47" stroke="#006D68" stroke-width="2"/>
+<path d="M128.25 51.47L130.12 50.66" stroke="#006D68" stroke-width="2"/>
+<path d="M130.12 50.66L132.00 49.84" stroke="#006D68" stroke-width="2"/>
+<path d="M132.00 49.84L133.88 48.99" stroke="#006D68" stroke-width="2"/>
+<path d="M133.88 48.99L135.75 48.12" stroke="#006D68" stroke-width="2"/>
+<path d="M135.75 48.12L137.62 47.23" stroke="#006D68" stroke-width="2"/>
+<path d="M137.62 47.23L139.50 46.32" stroke="#006D68" stroke-width="2"/>
+<path d="M139.50 46.32L141.38 45.39" stroke="#006D68" stroke-width="2"/>
+<path d="M141.38 45.39L143.25 44.44" stroke="#006D68" stroke-width="2"/>
+<path d="M143.25 44.44L145.12 43.48" stroke="#006D68" stroke-width="2"/>
+<path d="M145.12 43.48L147.00 42.49" stroke="#006D68" stroke-width="2"/>
+<path d="M147.00 42.49L148.88 41.49" stroke="#006D68" stroke-width="2"/>
+<path d="M148.88 41.49L150.75 40.47" stroke="#006D68" stroke-width="2"/>
+<path d="M150.75 40.47L152.62 39.43" stroke="#006D68" stroke-width="2"/>
+<path d="M152.62 39.43L154.50 38.38" stroke="#006D68" stroke-width="2"/>
+<path d="M154.50 38.38L156.38 37.31" stroke="#006D68" stroke-width="2"/>
+<path d="M156.38 37.31L158.25 36.22" stroke="#006D68" stroke-width="2"/>
+<path d="M158.25 36.22L160.12 35.12" stroke="#006D68" stroke-width="2"/>
+<path d="M160.12 35.12L162.00 34.00" stroke="#006D68" stroke-width="2"/>
+<path d="M162.00 34.00L163.88 32.87" stroke="#006D68" stroke-width="2"/>
+<path d="M163.88 32.87L165.75 31.72" stroke="#006D68" stroke-width="2"/>
+<path d="M165.75 31.72L167.62 30.56" stroke="#006D68" stroke-width="2"/>
+<path d="M167.62 30.56L169.50 29.38" stroke="#006D68" stroke-width="2"/>
+<path d="M169.50 29.38L171.38 28.19" stroke="#006D68" stroke-width="2"/>
+<path d="M171.38 28.19L173.25 26.99" stroke="#006D68" stroke-width="2"/>
+<path d="M173.25 26.99L175.12 25.78" stroke="#006D68" stroke-width="2"/>
+<path d="M175.12 25.78L177.00 24.55" stroke="#006D68" stroke-width="2"/>
+<path d="M177.00 24.55L178.88 23.31" stroke="#006D68" stroke-width="2"/>
+<path d="M178.88 23.31L180.75 22.05" stroke="#006D68" stroke-width="2"/>
+<path d="M180.75 22.05L182.62 20.79" stroke="#006D68" stroke-width="2"/>
+<path d="M182.62 20.79L184.50 19.51" stroke="#006D68" stroke-width="2"/>
+<path d="M184.50 19.51L186.38 18.22" stroke="#006D68" stroke-width="2"/>
+<path d="M186.38 18.22L188.25 16.92" stroke="#006D68" stroke-width="2"/>
+<path d="M188.25 16.92L190.12 15.61" stroke="#006D68" stroke-width="2"/>
+<path d="M190.12 15.61L192.00 14.29" stroke="#006D68" stroke-width="2"/>
+<path d="M72.00 184.00L222.00 34.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<circle cx="162" cy="34" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="138" y="41" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">(5, 3)</text>
+<circle cx="72" cy="64" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="48" y="71" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">(4, 0)</text>
+<text x="316" y="59" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">t² − x² = 16</text>
+<text x="315" y="86" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">pairs written as (t, x)</text>
+</svg>

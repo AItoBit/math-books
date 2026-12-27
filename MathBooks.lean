@@ -48,7 +48,8 @@ solved exercises and checked declarations for 259 and 392 results respectively.
 
 The second-semester [course on vector spaces and tensors](read/operators/)
 includes 72 lessons, nine workshops and a [proof index](verification/Operators/)
-for all 369 results. Other Year 1 companions cover selected arguments. The Year 4 books include
+for all 369 results. Physics offers 48 chapters with 96 exercises,
+eight workshops and a [proof index](verification/Physics/). Other Year 1 companions cover selected arguments. The Year 4 books include
 the complete English arguments and Lean listings for every numbered result.
 Choose Study mode to open the exercises, hints, solutions and downloadable source.
 

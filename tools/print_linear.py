@@ -13,6 +13,7 @@ from collections import defaultdict
 from functools import lru_cache
 
 from reportlab.lib.colors import HexColor
+from reportlab.pdfbase import ttfonts
 from reportlab.pdfgen.canvas import Canvas
 from print_year4 import (Edition, fonts, width, W, H, L, R, MUTED, INK, TEAL, PAPER, RUST, LIGHT)
 from linear_figures import D, draw
@@ -617,7 +618,7 @@ class Linear(Edition):
         self.appendices()
         self.solutions()
         self.resources()
-        self.c.save()
+        save_pdf(self.c)
         return self.found
 
 
@@ -693,6 +694,26 @@ REFERENCES = [
      "B. Valpey, X. Li, S. Pai and G. Gopalakrishnan. An SMT Formalization of Mixed-Precision Matrix Multiplication: Modeling Three Generations of Tensor Cores. 2025 preprint, arXiv:2502.15999.",
      "https://arxiv.org/abs/2502.15999"),
 ]
+
+
+def save_pdf(canvas):
+    """Preserve supplementary Lean identifiers such as 𝕜 and 𝕂 on copy and paste."""
+    original = ttfonts.makeToUnicodeCMap
+
+    def unicode_map(*args, **kwargs):
+        # Older ReportLab versions emit five hex digits for these code points.
+        # PDF ToUnicode destinations are sequences of UTF-16BE code units.
+        def encode(match):
+            char = chr(int(match[1], 16))
+            return "<" + char.encode("utf-16-be").hex().upper() + ">"
+
+        return re.sub(r"<([A-Fa-f0-9]{5,6})>", encode, original(*args, **kwargs))
+
+    ttfonts.makeToUnicodeCMap = unicode_map
+    try:
+        canvas.save()
+    finally:
+        ttfonts.makeToUnicodeCMap = original
 
 
 def publish(path):

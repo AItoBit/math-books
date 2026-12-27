@@ -64,6 +64,10 @@ def check(module, count=None):
         listed.extend(name for _, name in items)
     if names != listed:
         raise ValueError(f"Declarations outside chapters in {module}")
+    return check_names(module, names)
+
+
+def check_names(module, names):
     prefix = f"MathBooks.{module}"
     commands = [f"import {prefix}"]
     for name in names:

@@ -346,7 +346,10 @@ def publish(module):
     text = BOOK_LINK.sub("", path.read_text(encoding="utf-8"))
     pdf = SEMESTER / (module + ".pdf")
     edition = Edition
-    if module == "TopologySeminar":
+    if module == "MeasureIntegration":
+        from measure_print import MeasureEdition
+        edition = MeasureEdition
+    elif module == "TopologySeminar":
         from print_seminar import seminar_edition
         edition = seminar_edition(Edition, flow, L, R, MUTED)
     ref = edition(module, text, BytesIO()).render()
@@ -360,6 +363,10 @@ def publish(module):
         rendered = vol.render()
     if rendered != ref:
         raise ValueError(f"Unstable pagination in {module}")
+    if module == "MeasureIntegration":
+        rows = [json.dumps(row, ensure_ascii=False) for row in vol.index]
+        (SEMESTER / "measure-index.json").write_text(
+            "[\n  " + ",\n  ".join(rows) + "\n]\n", encoding="utf-8")
     url = f"books/{module}.pdf#page="
     text = re.sub(r"^(# [^\n]+\n\n)", rf"\g<1>[Open the book]({url}1)\n\n", text, count=1, flags=re.M)
     text = HEADER.sub(lambda m: m[0] + f"\n\n[Read chapter {m[1]}]({url}{ref[int(m[1])]})", text)

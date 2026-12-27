@@ -197,9 +197,10 @@ _COVERS = {
     ),
     "MeasureIntegration": (
         "Measure and Integration",
-        "Passing a limit through an integral requires control of the integrands. "
-        "Beginning with tagged sums, investigate domination, product measures "
-        "and densities, then apply norm estimates to Fourier analysis and probability.",
+        "A counter moves one box to the right at each tick. Every box eventually "
+        "stays empty. Where did the mass go? Follow this question from simple functions "
+        "to dominated convergence, then study product measures, densities, "
+        "Fourier analysis and the strong law in twelve workshops.",
     ),
     "SmoothManifolds": (
         "Smooth Manifolds",

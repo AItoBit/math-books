@@ -118,7 +118,7 @@ title = "Abstract Algebra"
 title = "Finite Probability"
 
 [modules."MathBooks.ComplexPlane"]
-title = "Complex Analysis"
+title = "The Complex Plane"
 
 [modules."MathBooks.NumericalLinearAlgebra"]
 title = "Numerical Linear Algebra"

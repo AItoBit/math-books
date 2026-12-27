@@ -9079,7 +9079,7 @@ Solution. No. The prefixes 01 and 10 each contribute one of each symbol. A commo
 
 theorem sameFuture (w : List Bool) :
     EqualCounts ([false, true] ++ w) ↔ EqualCounts ([true, false] ++ w) := by
-  simp [EqualCounts, List.count_cons]
+  simp [EqualCounts]
 
 end MathBooks.Discrete.S13_R
 

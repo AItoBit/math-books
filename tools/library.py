@@ -337,13 +337,14 @@ def build(out: Path, books: dict):
         _, b["length"], count = books[module]
         here = shelf_dir / slug(module)
         origin = out / "MathBooks" / module / "index.html"
+        if module == "SmoothManifolds":
+            import smooth
+            smooth.annotate(out, origin)
+            smooth.stage(out)
         if module == "Discrete":
             intro, *chapters = discrete_site.reader_sections(here)
         else:
             intro, *chapters = sections(origin)
-        if module == "SmoothManifolds":
-            import smooth
-            smooth.stage(out, chapters)
         if module == "Physics":
             from physics import check_reader
             check_reader(chapters)

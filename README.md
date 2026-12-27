@@ -100,9 +100,9 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 614 chapters, lessons and parts across 3,578 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 614 chapters, lessons and parts across 3,643 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
-The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
+The five additional Year 4 courses include 339 named proofs and 53 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
 ## Build the web edition
 

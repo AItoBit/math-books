@@ -1,6 +1,7 @@
 """Shared chapter illustrations and declaration links for Smooth Manifolds."""
 from html import escape
 import json
+import re
 from shutil import copyfile
 from year4 import DECL, SEMESTER, chapters, source
 
@@ -98,22 +99,36 @@ def diagram(book, flow):
     book.y -= 10
 
 
-def decorate(out, sections):
-    for n, caption in CAPTIONS.items():
+def annotate(out, origin):
+    """Add the same images to native Verso, /read/ and EPUB without touching proofs."""
+    for n in CAPTIONS:
         name = f"{MODULE}-{n}.svg"
         copyfile(SEMESTER / "figures" / name, out / "books" / name)
-        figure = (f'<figure><img src="books/{name}" alt="{escape(caption)}">'
-                  f'<figcaption>Figure {n}. {escape(caption)}</figcaption></figure>')
-        target = sections[n-1]
-        start = target.find('<p class="')
-        if start < 0:
-            raise ValueError(f"No illustrated lesson at {n}")
-        sections[n-1] = target[:start] + figure + target[start:]
+    doc = re.sub(r'<!-- smooth:start -->.*?<!-- smooth:end -->', '',
+                 origin.read_text(encoding="utf-8"), flags=re.S)
+    seen = []
+
+    def insert(match):
+        n = int(match[1])
+        seen.append(n)
+        nav = (f'<nav class="study-nav" aria-label="Study chapter {n}">'
+               f'<a href="read/smooth-manifolds/{n}/">Read by chapter</a>'
+               f'<a href="verification/{MODULE}/#chapter-{n}">Proof index</a></nav>')
+        if n in CAPTIONS:
+            caption = escape(CAPTIONS[n])
+            nav += (f'<figure class="study-figure"><img src="books/{MODULE}-{n}.svg" '
+                    f'alt="{caption}"/><figcaption>Figure {n}. {caption}</figcaption></figure>')
+        return match[0] + '<!-- smooth:start -->' + nav + '<!-- smooth:end -->'
+
+    doc = re.sub(r'<h2[^>]*>(\d+)\. [^<]+</h2><p><a href="books/SmoothManifolds\.pdf#page=\d+">'
+                 r'Read chapter \d+</a></p>', insert, doc)
+    if seen != list(range(1, 23)):
+        raise ValueError(f"Missing Smooth Manifolds chapters in Verso: {seen}")
+    origin.write_text(doc, encoding="utf-8")
 
 
-def stage(out, sections):
+def stage(out):
     """Build the index from the fresh transitive dependencies and the printed page map."""
-    decorate(out, sections)
     dest = out / "verification" / MODULE
     dest.mkdir(parents=True, exist_ok=True)
     file = source(MODULE)

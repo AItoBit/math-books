@@ -275,7 +275,8 @@ parabola. A derivative on its own describes only first-order behavior near a poi
 theorem parabola_velocity (t : ℝ) :
     HasDerivAt parabola (1, 2 * t) t := by
   have h := (hasDerivAt_id t).prodMk ((hasDerivAt_id t).pow 2)
-  simpa [parabola, id, Function.comp_def] using h
+  change HasDerivAt (fun x : ℝ ↦ (x, x ^ 2)) (1, 2 * t) t
+  simpa [id] using h
 
 theorem cover_velocity : HasDerivAt parabola (1, 2) 1 := by
   simpa using parabola_velocity 1
@@ -525,6 +526,7 @@ changing the dimension inequality. The next two statements separate the
 general obstruction from this example.
 -/
 
+omit [FiniteDimensional ℝ F] in
 theorem lower_dimension_not_onto {f : E → F} (hf : ContDiff ℝ 1 f)
     (hd : finrank ℝ E < finrank ℝ F) : ¬ Surjective f := by
   intro h
@@ -776,6 +778,7 @@ theorem shear_time_injective (p : ℝ × ℝ) :
 theorem shear_reverse (p : ℝ × ℝ) (t : ℝ) :
     shearFlow (-t) (shearFlow t p) = p ∧ shearFlow t (shearFlow (-t) p) = p := by
   rw [← shearFlow_add, ← shearFlow_add, neg_add_cancel, add_neg_cancel, shearFlow_zero]
+  exact ⟨rfl, rfl⟩
 
 theorem shear_two : shearFlow 2 (0, 0) = (2, 2) := by
   norm_num [shearFlow]

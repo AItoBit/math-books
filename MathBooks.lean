@@ -42,7 +42,7 @@ Choose a title to open its Verso edition. The chapter links open the
 corresponding pages of each book. Hover over a live tactic for its proof state.
 
 Linear Algebra includes seven reading routes, 629 solved exercises and a
-[proof index](verification/LinearAlgebra/). Discrete Mathematics includes [395 proofs](verification/Discrete/).
+[proof index](verification/LinearAlgebra/). Discrete Mathematics includes [412 proofs](verification/Discrete/).
 Calculus II pairs [194 statements and proofs](verification/Calculus/) with 73 practice problems.
 The [Geometry proof index](verification/Geometry/) covers 177 results across 47 sections.
 Statistics has [259 numbered results](verification/Statistics/), including 142 solved exercises.

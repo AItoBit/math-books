@@ -1,6 +1,6 @@
 # Third-year mathematics
 
-These nine English volumes span eight courses. Topology continues from general spaces to loops, surfaces and coverings. Across both semesters there are 127 chapters, 955 named Lean results, 176 exercises and 113 workshops. Each exercise and workshop has a hint and a worked solution.
+These nine English volumes span eight courses. Topology continues from general spaces to loops, surfaces and coverings. Across both semesters there are 127 chapters, 984 named Lean results, 177 exercises and 113 workshops. Each exercise and workshop has a hint and a worked solution.
 
 Choose [Semester 1](Semester%201) or [Semester 2](Semester%202) for chapter links. On each chapter page the footer takes you to the scope note, the declaration index and the verification instructions. The online [proof index](https://aitobit.github.io/math-books/verification/) lists the axioms reported by Lean for each result.
 
@@ -14,7 +14,7 @@ Choose [Semester 1](Semester%201) or [Semester 2](Semester%202) for chapter link
 | [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 20 | 129 | [73 pages](Semester%202/Fourier.pdf) | [Source](../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
 | [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 11 | 117 | [53 pages](Semester%202/Numerical.pdf) | [Source](../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
 | [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 14 | 86 | [41 pages](Semester%202/Operations.pdf) | [Source](../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
-| [Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/) | 12 | 60 | [40 pages](Semester%202/Inference.pdf) | [Source](../MathBooks/Inference.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0) |
+| [Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/) | 12 | 89 | [62 pages](Semester%202/Inference.pdf) | [Source](../MathBooks/Inference.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0) |
 
 ## Reading routes
 

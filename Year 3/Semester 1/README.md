@@ -7,7 +7,7 @@
 | [Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/) | 14 | 120 | [58 pages](Probability.pdf) | [Source](../../MathBooks/Probability.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0) |
 | [General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/) | 17 | 175 | [87 pages](Topology.pdf) | [Source](../../MathBooks/Topology.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0) |
 | [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/MathBooks/Loops/) | 12 | 85 | [47 pages](Loops.pdf) | [Source](../../MathBooks/Loops.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Loops/0) |
-| [Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/) | 16 | 97 | [47 pages](Equations.pdf) | [Source](../../MathBooks/Equations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0) |
+| [Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/) | 19 | 124 | [61 pages](Equations.pdf) | [Source](../../MathBooks/Equations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0) |
 
 ## Probability and Measure
 
@@ -63,19 +63,24 @@
 
 ## Differential Equations and Boundary Data
 
+[English statements and their Lean proofs](Equations.md) · [Reading edition](https://aitobit.github.io/math-books/read/equations/) · [Printable subject index](Equations.pdf#page=58)
+
 1. [A slope field with one equilibrium](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=1) · [PDF p. 4](Equations.pdf#page=4) · [7 results](https://aitobit.github.io/math-books/verification/#Equations-1)
-2. [Integrating factors and population thresholds](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=2) · [PDF p. 7](Equations.pdf#page=7) · [4 results](https://aitobit.github.io/math-books/verification/#Equations-2)
+2. [Integrating factors and population thresholds](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=2) · [PDF p. 7](Equations.pdf#page=7) · [6 results](https://aitobit.github.io/math-books/verification/#Equations-2)
 3. [Linear oscillators and their forcing](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=3) · [PDF p. 9](Equations.pdf#page=9) · [3 results](https://aitobit.github.io/math-books/verification/#Equations-3)
 4. [A derivative list of arbitrary order](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=4) · [PDF p. 11](Equations.pdf#page=11) · [3 results](https://aitobit.github.io/math-books/verification/#Equations-4)
-5. [Series without a convergence assumption](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=5) · [PDF p. 13](Equations.pdf#page=13) · [3 results](https://aitobit.github.io/math-books/verification/#Equations-5)
-6. [A transform on the half-line](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=6) · [PDF p. 15](Equations.pdf#page=15) · [4 results](https://aitobit.github.io/math-books/verification/#Equations-6)
+5. [Series without a convergence assumption](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=5) · [PDF p. 13](Equations.pdf#page=13) · [4 results](https://aitobit.github.io/math-books/verification/#Equations-5)
+6. [A transform on the half-line](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=6) · [PDF p. 15](Equations.pdf#page=15) · [6 results](https://aitobit.github.io/math-books/verification/#Equations-6)
 7. [Systems and eigenvectors](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=7) · [PDF p. 17](Equations.pdf#page=17) · [3 results](https://aitobit.github.io/math-books/verification/#Equations-7)
-8. [One step or a thousand](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=8) · [PDF p. 19](Equations.pdf#page=19) · [5 results](https://aitobit.github.io/math-books/verification/#Equations-8)
-9. [Energy estimates and nonlinear motion](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=9) · [PDF p. 22](Equations.pdf#page=22) · [5 results](https://aitobit.github.io/math-books/verification/#Equations-9)
+8. [One step or a thousand](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=8) · [PDF p. 19](Equations.pdf#page=19) · [6 results](https://aitobit.github.io/math-books/verification/#Equations-8)
+9. [Energy estimates and nonlinear motion](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=9) · [PDF p. 22](Equations.pdf#page=22) · [6 results](https://aitobit.github.io/math-books/verification/#Equations-9)
 10. [The heat equation on a wire](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=10) · [PDF p. 24](Equations.pdf#page=24) · [4 results](https://aitobit.github.io/math-books/verification/#Equations-10)
 11. [Flux and orthogonality](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=11) · [PDF p. 26](Equations.pdf#page=26) · [4 results](https://aitobit.github.io/math-books/verification/#Equations-11)
 12. [What a direction field predicts](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=12) · [PDF p. 29](Equations.pdf#page=29) · [14 results](https://aitobit.github.io/math-books/verification/#Equations-12)
-13. [Inferring times from observations](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=13) · [PDF p. 33](Equations.pdf#page=33) · [11 results](https://aitobit.github.io/math-books/verification/#Equations-13)
-14. [Checking proposed solutions](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=14) · [PDF p. 36](Equations.pdf#page=36) · [8 results](https://aitobit.github.io/math-books/verification/#Equations-14)
-15. [Finding every admissible rate](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=15) · [PDF p. 39](Equations.pdf#page=39) · [8 results](https://aitobit.github.io/math-books/verification/#Equations-15)
-16. [Heat, waves and mechanical balance](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=16) · [PDF p. 42](Equations.pdf#page=42) · [11 results](https://aitobit.github.io/math-books/verification/#Equations-16)
+13. [Inferring times from observations](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=13) · [PDF p. 33](Equations.pdf#page=33) · [12 results](https://aitobit.github.io/math-books/verification/#Equations-13)
+14. [Checking proposed solutions](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=14) · [PDF p. 37](Equations.pdf#page=37) · [8 results](https://aitobit.github.io/math-books/verification/#Equations-14)
+15. [Finding every admissible rate](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=15) · [PDF p. 40](Equations.pdf#page=40) · [8 results](https://aitobit.github.io/math-books/verification/#Equations-15)
+16. [Heat, waves and mechanical balance](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=16) · [PDF p. 43](Equations.pdf#page=43) · [12 results](https://aitobit.github.io/math-books/verification/#Equations-16)
+17. [Recovering a trajectory from a forcing term](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=17) · [PDF p. 47](Equations.pdf#page=47) · [7 results](https://aitobit.github.io/math-books/verification/#Equations-17)
+18. [Two endpoint readings and resonance](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=18) · [PDF p. 50](Equations.pdf#page=50) · [7 results](https://aitobit.github.io/math-books/verification/#Equations-18)
+19. [How long does a solution last?](https://aitobit.github.io/math-books/MathBooks/Equations/?chapter=19) · [PDF p. 54](Equations.pdf#page=54) · [4 results](https://aitobit.github.io/math-books/verification/#Equations-19)

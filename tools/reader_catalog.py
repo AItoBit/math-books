@@ -125,15 +125,15 @@ _COVERS = {
     ),
     "Equations": (
         "Differential Equations",
-        "A slope field prescribes local motion, while observations at the boundary can "
-        "restrict an entire solution. Compare oscillators, population models and heat "
-        "flow using integrating factors, eigenvectors and energy estimates.",
+        "Can two photographs determine the motion of a spring? Study initial data, "
+        "forcing, heat flow and stability, then classify the endpoint readings and "
+        "see why even a smooth equation can run out of time.",
     ),
     "Curves": (
         "Curves and Surfaces",
-        "A curve bends in space, and a surface normal turns as the point of observation "
-        "moves. Calculations on rolling rims, spherical grids and quadrics connect these "
-        "changes to measurements made within the surface.",
+        "Can speed alone distinguish a straight line from a circle? Recover a curve "
+        "from its turning, follow a geodesic toward a pole and find out why the "
+        "curvature of a ring torus cancels over one full turn.",
     ),
     "Fourier": (
         "Fourier Analysis",

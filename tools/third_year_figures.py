@@ -2,6 +2,7 @@
 from math import cos, sin, pi, exp
 from html import escape
 from fourier_figures import PANELS, panel
+from curves_figures import PLATES as CURVES, plate
 
 INK, SEA, RUST, GRID = "#153744", "#08736e", "#ae4229", "#c5d8d7"
 FIGURES = {
@@ -39,6 +40,12 @@ PLATES = {
     ("Topology", 14): ("A choice of middle vertex", "A forbidden point rules out the upper broken line. The lower route avoids it. Moving the middle vertex along the transverse line supplies a continuum of choices."),
     ("Topology", 16): ("Forgetting a coordinate", "Projection sends each column to one point. The labels show a measurement that is constant down each fiber, so the bottom row determines the entire measurement."),
     ("Topology", 17): ("Two scales at a center", "The distance from x to p is below r, and the distance from p to q is below δ, with δ at most r. The larger ball about x contains q."),
+    ("Equations", 18): ("A return after half a period",
+                        "The curves y = c sin t separate at π/2 and meet again at π. A second "
+                        "reading at π cannot distinguish the three initial velocities."),
+    ("Equations", 19): ("A finite lifetime",
+                        "The branch through (0, 1) reaches heights 2 and 4 at times 1/2 and 3/4. "
+                        "The vertical line marks t = 1, where the formula breaks down."),
     ("Numerical", 2): ("A chord and its error", "The line through the endpoints of y = x² on [0, 2] has height 2 at x = 1. The curve has height 1. The vertical gap is the product of the distances from 1 to the two nodes."),
     ("Numerical", 3): ("When one Euler step changes the sign", "The multiplier is 1 + z. Read its magnitude vertically. At −2 the sign flips at every step. At −1 a step lands on zero. At 0 the state stays fixed."),
     ("Numerical", 4): ("What a residual measures", "Each row describes the equation ax = a at the trial value x = 0. Rescaling the equation shrinks the residual while the solution stays one unit away."),
@@ -53,6 +60,9 @@ PLATES = {
     ("Operations", 10): ("Who has to wait?", "A dot marks arrival. The thin line from time 1 to time 3 is the second customer’s wait. Heavy bars show service. From 4 to 5 the server is idle."),
     ("Operations", 14): ("One diagonal, two certificates", "The diagonal from the origin to (4, 3) separates two triangles. In either triangle the score is a weighted average of three corner scores. On the diagonal either calculation works."),
 }
+
+PLATES.update({("Curves", n): item for n, item in CURVES.items()})
+
 
 def plates(module):
     result = {FIGURES[module][0]: (module, *FIGURES[module][1:])}
@@ -159,6 +169,8 @@ def drawing(module):
             label(x-3,138,name)
     elif module.startswith("FourierCh"):
         panel(int(module[9:]), line, dot, label, (INK, SEA, RUST, GRID))
+    elif module.startswith("Curves") and module[6:].isdigit():
+        plate(int(module[6:]), line, dot, label, arc, INK, SEA, RUST, GRID)
     elif module == "Numerical2":
         def xy(x,y):
             return 50+125*x,125-27*y
@@ -472,6 +484,36 @@ def drawing(module):
         label(63,132,"0")
         label(345,132,"time 1")
         label(103,21,"Lifted angle")
+    elif module == "Equations18":
+        line([(44, 72), (408, 72)], INK, 1)
+        for x, name in [(55, "0"), (210, "π/2"), (365, "π")]:
+            line([(x, 13), (x, 124)], GRID, 1)
+            label(x - 5, 139, name)
+        for c, color in [(1, SEA), (-1, RUST)]:
+            line([(55 + i * 3.1, 72 - c * 47 * sin(pi * i / 100))
+                  for i in range(101)], color, 2.2)
+            dot(210, 72 - c * 47, color)
+        dot(210, 72, INK)
+        dot(55, 72, INK)
+        dot(365, 72, INK)
+        label(226, 22, "c = 1", SEA)
+        label(226, 65, "c = 0")
+        label(226, 129, "c = −1", RUST)
+        label(394, 64, "t")
+    elif module == "Equations19":
+        line([(48, 9), (48, 121), (414, 121)], INK, 1)
+        for t, name in [(0, "0"), (.5, "1/2"), (.75, "3/4")]:
+            x, y = 48 + 320*t, 121 - 13/(1-t)
+            line([(48, y), (x, y), (x, 121)], GRID, 1)
+            label(x-6, 138, name)
+            label(30, y+4, str(int(1/(1-t))))
+            dot(x, y, SEA)
+        line([(48+i*3.2, 121-13/(1-i/100)) for i in range(89)], SEA, 2.3)
+        for y in range(9, 120, 9):
+            line([(368, y), (368, y+5)], RUST, 1.4)
+        label(376, 20, "t = 1", RUST)
+        label(410, 113, "t")
+        label(86, 38, "y = 1 / (1 − t)", SEA)
     elif module == "Equations":
         for y in (22, 68, 114):
             line([(46,y),(414,y)],GRID)

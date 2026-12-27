@@ -12,6 +12,8 @@ There are 13 core chapters, three mathematical appendices collected in Chapter 1
 
 The edition contains 94 lessons, 188 solved exercises, 25 tables, 24 diagrams in print and 399 named proofs. The workshops include both inverse maps for separator words, exact generation of tilings, feasible joint probabilities and the order on components. The Euler counting argument is conditional on the stated moves. The parent-chain argument checks termination. Minimum-cost tree comparisons are for a triangle.
 
+To explore the link between counting and recurrences, open [Section 8.1](https://aitobit.github.io/math-books/read/discrete/8/#lesson-8.1) and then [Section E.3](https://aitobit.github.io/math-books/read/discrete/15/#lesson-E.3). The [Chapter 15 Lean download](https://aitobit.github.io/math-books/read/discrete/15/Chapter.lean) contains both the tiling count and the proof of its Fibonacci formula.
+
 ## Check the standalone project
 
 Extract the ZIP, open its Discrete directory and run

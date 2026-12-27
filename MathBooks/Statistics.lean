@@ -2123,41 +2123,37 @@ Proof. Put Wᵢ = (Xᵢ − m)/d. Finite second moment implies integrability. Li
 The normalized sum of the Wᵢ converges in distribution to a standard Gaussian by the centered, unit-variance central limit theorem in Mathlib. Its characteristic-function argument uses the expansion at zero with quadratic term −t²/2. Independence raises the characteristic function at t/√n to the nth power, whose limit is exp(−t²/2). The continuity theorem identifies the limiting law. Summing the centered observations and applying Lemma 5.14 gives exactly the statistic in our claim.
 -/
 
-set_option maxHeartbeats 1800000 in
-theorem sampleMeanCLT {Ω : Type*} [MeasurableSpace Ω]
+set_option maxHeartbeats 2400000 in
+theorem sampleMeanCLT {Ω : Type*} {Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ}
+    {Q : Measure Ω'} [IsProbabilityMeasure Q] {Y : Ω' → ℝ}
+    (hY : HasLaw Y (gaussianReal 0 1) Q)
     (h₂ : MemLp (X 0) 2 P) (hv : 0 < Var[X 0; P])
     (hi : iIndepFun X P) (he : ∀ i, IdentDistrib (X i) (X 0) P P) :
     TendstoInDistribution
       (fun (n : ℕ) ω ↦ √(n : ℝ) *
         ((∑ k ∈ Finset.range n, X k ω) / n - P[X 0]) / √Var[X 0; P])
-      atTop (id : ℝ → ℝ) (fun _ ↦ P) (gaussianReal 0 1) := by
-  let W : ℕ → Ω → ℝ := fun k ω ↦ (X k ω - P[X 0]) / √Var[X 0; P]
+      atTop Y (fun _ ↦ P) Q := by
   have hInt : Integrable (X 0) P :=
     memLp_one_iff_integrable.mp (h₂.mono_exponent (by simp))
-  have hZero : P[W 0] = 0 := by
-    dsimp [W]
-    rw [integral_div, integral_sub hInt (by simp)]
+  have norm (n : ℕ) (ω : Ω) : √(n : ℝ) *
+      ((∑ k ∈ Finset.range n, X k ω) / n - P[X 0]) / √Var[X 0; P] =
+      (√(n : ℝ))⁻¹ * ∑ k ∈ Finset.range n,
+        (X k ω - P[X 0]) / √Var[X 0; P] := by
+    rw [← Finset.sum_div, Finset.sum_sub_distrib]
+    simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+    exact normalizeMean _ _ _ _ (by positivity)
+  simp_rw [norm]
+  refine tendstoInDistribution_inv_sqrt_mul_sum
+    (X := fun k ω ↦ (X k ω - P[X 0]) / √Var[X 0; P]) hY ?_ ?_ ?_ ?_
+  · rw [integral_div, integral_sub hInt (by simp)]
     simp
-  have hOne : P[W 0 ^ 2] = 1 := by
-    simp only [W, Pi.pow_apply, div_pow]
+  · simp only [Pi.pow_apply, div_pow]
     rw [integral_div, ← variance_eq_integral (he 0).aemeasurable_fst,
       Real.sq_sqrt hv.le, div_self hv.ne']
-  have hInd : iIndepFun W P :=
-    hi.comp (fun _ x ↦ (x - P[X 0]) / √Var[X 0; P]) (by fun_prop)
-  have hLaw (k : ℕ) : IdentDistrib (W k) (W 0) P P :=
-    (he k).comp (u := fun x ↦ (x - P[X 0]) / √Var[X 0; P]) (by fun_prop)
-  have hG : HasLaw (id : ℝ → ℝ) (gaussianReal 0 1) (gaussianReal 0 1) :=
-    ⟨aemeasurable_id, Measure.map_id⟩
-  have hEq : (fun (n : ℕ) ω ↦ √(n : ℝ) *
-        ((∑ k ∈ Finset.range n, X k ω) / n - P[X 0]) / √Var[X 0; P]) =
-      (fun (n : ℕ) ω ↦ (√(n : ℝ))⁻¹ * ∑ k ∈ Finset.range n, W k ω) := by
-    funext n ω
-    simp only [W, ← Finset.sum_div, Finset.sum_sub_distrib,
-      Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-    exact normalizeMean _ _ _ _ (by positivity)
-  rw [hEq]
-  exact tendstoInDistribution_inv_sqrt_mul_sum hG hZero hOne hInd hLaw
+  · exact hi.comp (fun _ x ↦ (x - P[X 0]) / √Var[X 0; P]) (by fun_prop)
+  · intro k
+    exact (he k).comp (u := fun x ↦ (x - P[X 0]) / √Var[X 0; P]) (by fun_prop)
 
 /-!
 Theorem 5.16. Central limit theorem at every real threshold
@@ -2167,7 +2163,7 @@ Under the hypotheses of Theorem 5.15, for every fixed real z the probability tha
 Proof. The boundary of this half-line consists of the single point z. The standard Gaussian has a density, so the boundary has probability zero. The continuity-set implication of the portmanteau theorem now converts weak convergence into convergence of the probabilities. Evaluating a pushforward on the half-line gives precisely the event stated in the theorem. No continuity of the finite-sample distributions is required.
 -/
 
-set_option maxHeartbeats 900000 in
+set_option maxHeartbeats 2400000 in
 theorem centralLimitTheorem {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ}
     (h₂ : MemLp (X 0) 2 P) (hv : 0 < Var[X 0; P])
@@ -2178,8 +2174,10 @@ theorem centralLimitTheorem {Ω : Type*} [MeasurableSpace Ω]
       atTop (𝓝 ((gaussianReal 0 1).real (Set.Iic z))) := by
   let S : ℕ → Ω → ℝ := fun n ω ↦ √(n : ℝ) *
     ((∑ k ∈ Finset.range n, X k ω) / n - P[X 0]) / √Var[X 0; P]
+  have hG : HasLaw (id : ℝ → ℝ) (gaussianReal 0 1) (gaussianReal 0 1) :=
+    ⟨aemeasurable_id, Measure.map_id⟩
   have hS : TendstoInDistribution S atTop (id : ℝ → ℝ)
-      (fun _ ↦ P) (gaussianReal 0 1) := sampleMeanCLT h₂ hv hi he
+      (fun _ ↦ P) (gaussianReal 0 1) := sampleMeanCLT hG h₂ hv hi he
   have hb : ((gaussianReal 0 1).map (id : ℝ → ℝ)) (frontier (Set.Iic z)) = 0 := by
     rw [Measure.map_id, frontier_Iic]
     exact (gaussianReal_absolutelyContinuous 0 one_ne_zero) (by simp)
@@ -5933,7 +5931,7 @@ Proof. Ten exceeds nine. Every natural number strictly above nine is at least th
 
 theorem smallestShiftGroup :
     9 < (10 : ℕ) ∧ ∀ n : ℕ, 9 < n → 10 ≤ n := by
-  omega
+  exact ⟨by decide, fun _ h => h⟩
 
 end C17
 

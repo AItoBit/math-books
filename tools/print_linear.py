@@ -137,7 +137,12 @@ class Linear(Edition):
         self.bar(50)
         self.put(L,28,"LINEAR ALGEBRA     /     AITOBIT","SansB",8.6,MUTED)
         self.put(R,28,str(self.p),"SansB",11,INK,True)
+        self.put(205,28,"Contents","SansB",10,TEAL)
+        self.c.linkRect("", "contents", (199,21,250,40), thickness=0)
         if n and self.tag.startswith("Part "):
+            scope = f"scope{n}"
+            self.put(272,28,"Scope  /  "+str(self.ref.get(scope,"")), "SansB",10,TEAL)
+            self.c.linkRect("", scope, (266,21,340,40), thickness=0)
             self.put(R-42,28,"Solutions  /  "+str(self.ref.get(f"ans{n}","")), "SansB",10,TEAL,True)
             self.c.linkRect("", f"ans{n}", (R-160,21,R-35,40), thickness=0)
 
@@ -180,6 +185,8 @@ class Linear(Edition):
                         suffix = f"   +{len(names)-1}" if len(names)>1 else ""
                         self.put(R, self.y, name+suffix, "Mono", 9, MUTED, True)
                         self.c.linkRect("", "decl-"+name, (R-265,self.y-4,R,self.y+11), thickness=0)
+            if label == "Scope":
+                self.mark(f"scope{self.n}")
             self.put(L,self.y,label.upper(),"SansB",9.8,RUST if label.startswith(("Exercise","Workshop","Hint")) else TEAL)
             self.y -= 16
         size=11.65
@@ -707,6 +714,11 @@ def publish(path):
         assert ref["decl-"+name] == page, name
         if "lean-"+name in ref:
             assert ref["lean-"+name] == page, name
+    for n, entries in volume.answers.items():
+        assert ref[f"ch{n}"] <= ref[f"scope{n}"] < ref.get(f"ch{n+1}", ref["appA"])
+        for i, _ in entries:
+            assert ref[f"Exercise {n}.{i}"] <= ref[f"scope{n}"]
+            assert ref[f"ans{n}"] <= ref[f"sol-{n}.{i}"] < ref["formal"]
     for i in volume.titles:
         src = re.sub(rf"(\[Read chapter {i}\]\(books/LinearAlgebra.pdf#page=)\d+",
                      lambda m: m[1]+str(ref[f"ch{i}"]),src)

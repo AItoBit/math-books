@@ -16,7 +16,9 @@ CAPTIONS = {
     "ComplexAnalysis": "Squaring doubles the angle and squares the radius. The two opposite inputs shown here have the same image, even though each has its own local inverse branch.",
     "MeasureIntegration": "Eight left rectangles for the increasing function x squared on the unit interval. The uncovered strips measure the difference between the lower sum and the integral.",
     "SmoothManifolds": "The curve t ↦ (t, t²) and its tangent at t = 1. Its velocity at that point is (1, 2). The vertical gap from the tangent is the square of the horizontal displacement.",
-    "StochasticProcesses": "One counting path. A filled dot includes the arrival at its time. From time 2 to time 6, the increment counts arrivals strictly after 2 and up to and including 6.",
+    "StochasticProcesses": "Count arrivals in (2, 6]. A filled point gives the value at a jump. Can this single record tell us the waiting time until the next arrival?",
+    "QueuePath": "The walk falls to −3 while the workload resets to zero. At step 3 the vertical gap above the running minimum is four units.",
+    "BridgeProfile": "Free motion has variance t. The bridge has variance t(1 − t), with its maximum at the midpoint and zero spread at either end.",
 }
 
 
@@ -125,6 +127,8 @@ class Plate:
         self.line((46, 30), (450, 30))
         for k in range(9):
             self.label((46 + 46 * k, 13), str(k))
+        self.line((138, 30), (138, 86), RUST, 1)
+        self.line((322, 30), (322, 170), RUST, 1)
         times = [0, 1, 2, 4, 5, 6, 8.6]
         for i, (t, u) in enumerate(zip(times, times[1:])):
             x, y, end = 46 + 46 * t, 30 + 28 * i, 46 + 46 * u
@@ -133,4 +137,51 @@ class Plate:
             self.dot((x, y), TEAL)
             if i < 5:
                 self.dot((end, y), TEAL, 3.5, False)
-        self.label((227, 168), "N(6) − N(2) = 3", RUST, 14)
+        self.label((93, 92), "N(2) = 2", RUST, 12)
+        self.label((376, 179), "N(6) = 5", RUST, 12)
+        self.label((219, 170), "5 − 2 = 3", RUST, 15)
+
+    def QueuePath(self):
+        def point(i, y):
+            return 50 + 103 * i, 99 + 20 * y
+
+        self.line(point(0, 0), point(3.9, 0), LIGHT)
+        self.line(point(0, -3.4), point(0, 4.5), INK)
+        for y in (-3, 0, 1, 2, 4):
+            self.label((31, point(0, y)[1] - 4), str(y), INK, 11)
+        for i in range(4):
+            self.label((point(i, 0)[0], 11), str(i), INK, 11)
+        self.label((417, 11), "Step", INK, 11)
+        self.line(point(2, -3), point(3.1, -3), INK, 1)
+        self.line(point(3, -3), point(3, 1), INK, 1)
+        for ys, label, colour in [([0, 2, -3, 1], "Walk", TEAL),
+                                  ([0, 2, 0, 4], "Workload", RUST)]:
+            for i, y in enumerate(ys):
+                if i:
+                    self.line(point(i - 1, ys[i-1]), point(i, y), colour, 2)
+                self.dot(point(i, y), colour)
+            self.label((409, point(3, ys[-1])[1] - 4), label, colour, 12)
+        self.label((410, 35), "Minimum", INK, 12)
+        self.label((125, 172), "Shared start", INK, 11)
+
+    def BridgeProfile(self):
+        def pt(t, v):
+            return 47 + 378 * t, 30 + 156 * v
+
+        self.line(pt(0, 0), pt(1.05, 0))
+        self.line(pt(0, 0), pt(0, 1.07))
+        self.line(pt(0, .25), pt(.5, .25), LIGHT)
+        self.line(pt(.5, 0), pt(.5, .25), LIGHT)
+        self.line(pt(0, 0), pt(1, 1), TEAL, 2)
+        for i in range(80):
+            x, y = i / 80, (i + 1) / 80
+            self.line(pt(x, x*(1-x)), pt(y, y*(1-y)), RUST, 2)
+        for t, label in [(0, "0"), (.5, "1/2"), (1, "1")]:
+            self.label((pt(t, 0)[0], 12), label)
+            self.dot(pt(t, t*(1-t)), RUST)
+        self.label((25, 65), "1/4")
+        self.label((25, 182), "1")
+        self.label((262, 155), "Free motion", TEAL, 13)
+        self.label((238, 81), "Bridge", RUST, 13)
+        self.label((93, 182), "Variance", INK, 12)
+        self.label((451, 12), "Time", INK, 11)

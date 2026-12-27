@@ -267,6 +267,10 @@ def read_chapter(b, i, fragment):
     if b["year"] == 4 and m in {"TopologySeminar", "ComplexAnalysis", "MeasureIntegration",
                                  "SmoothManifolds", "StochasticProcesses"} and i == 1:
         prose = f'<figure><img src="../../../books/{m}.svg" alt="{escape(b["short"])} diagram"></figure>'+prose
+    if m == "StochasticProcesses" and i in (7, 8):
+        name = {7: "QueuePath", 8: "BridgeProfile"}[i]
+        graphic = ROOT / "Year 4" / "Semester 2" / "figures" / (name + ".svg")
+        prose = f'<figure>{graphic.read_text(encoding="utf-8")}</figure>' + prose
     if m == "LinearAlgebra":
         from linear_site import reading_links
         prose = reading_links(prose, i)

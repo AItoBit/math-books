@@ -79,21 +79,21 @@
     "pdf": "71cabc448a1e38b6a3b5382cc08649fb20fb6c4ba73c910f29909036473a5aa8"
   },
   "StochasticProcesses": {
-    "pages": 39,
+    "pages": 53,
     "chapters": [
-      3,
-      7,
-      11,
+      4,
+      9,
       14,
-      17,
-      20,
-      23,
-      26,
-      30,
-      34
+      19,
+      24,
+      28,
+      32,
+      36,
+      41,
+      45
     ],
-    "verification": 37,
-    "source": "061fa88725cdd6a8eb1b6c7e89cfdf420f07b27bb0c972630e8c5120b4ce2201",
-    "pdf": "79c83c686c466ed9b8f5b9c37d5264f85bf4a677d783fa76499e950698dc116c"
+    "verification": 49,
+    "source": "66e29abd6c351f9ef882f7675814f08fc31a77ff853f843f2e5793f6f2b4f5a8",
+    "pdf": "210475a1799d8c313961f816be0488461a9f75feb8a00f090f2c2982c555299e"
   }
 }

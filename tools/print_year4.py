@@ -30,7 +30,7 @@ TITLES = {
     "SmoothManifolds": "How does velocity change with coordinates?",
     "ComplexAnalysis": "What does one complex derivative determine?",
     "MeasureIntegration": "When does the integral commute with a limit?",
-    "StochasticProcesses": "What can the past tell us about the next jump?",
+    "StochasticProcesses": "What can we predict from the arrivals so far?",
 }
 
 
@@ -99,6 +99,12 @@ class Edition:
         self.module = module
         self.title = COURSES[module][0]
         self.items = list(parse(text))
+        if module == "StochasticProcesses":
+            # Keep mathematical declarations intact. The section delimiters and local
+            # imports are available in the linked executable module.
+            self.items = [(k, v) for k, v in self.items if k != "code" or
+                          not re.match(r"^(?:section|end|open|variable)\b", v)]
+
         self.c = Canvas(dest, pagesize=(W, H), pageCompression=1, invariant=True)
         self.c.setTitle(self.title + " · Mathematics in Lean 4")
         self.c.setAuthor("AItoBit")
@@ -203,11 +209,29 @@ class Edition:
         self.put(R, self.y, str(self.ref.get("verify", "")), "SansB", 11.5, TEAL, True)
         self.c.linkRect("", "verify", (L, self.y - 6, R, self.y + 13), thickness=0)
         self.y -= 23
+        if self.module == "StochasticProcesses":
+            self.put(L + 37, self.y, "Subject index", "SansB", 12, TEAL)
+            self.put(R, self.y, str(self.ref.get("subjects", "")), "SansB", 11.5, TEAL, True)
+            self.c.linkRect("", "subjects", (L, self.y - 6, R, self.y + 13), thickness=0)
+            self.y -= 23
         self.bar(self.y)
         self.y -= 29
         if self.y < 330:
             self.page("Reading routes")
         self.title_line("How to read this book")
+
+    def illustration(self, name):
+        lines = flow(CAPTIONS[name], R - L, "Sans", 10.5)
+        self.need(224 + 14 * len(lines))
+        self.c.saveState()
+        self.c.translate(L, self.y - 202)
+        Plate(self.c, name).draw(SEMESTER / "figures" / (name + ".svg"))
+        self.c.restoreState()
+        self.y -= 219
+        for line in lines:
+            self.put(L, self.y, line, "Sans", 10.5, MUTED)
+            self.y -= 14
+        self.y -= 9
 
     def prose(self, v):
         if v.startswith("Scope"):
@@ -262,6 +286,12 @@ class Edition:
         self.title_line("Verification")
         proofs = sum(k in ("theorem", "lemma") for _, k, _, _ in self.index)
         self.prose(f"The index covers {proofs} named proofs and {len(self.index)-proofs} supporting declarations in MathBooks.{self.module}. Each entry points to the first line of its Lean block. Definitions specify objects and constructions. Only entries marked theorem or lemma count as proofs.")
+        if self.module == "StochasticProcesses":
+            self.prose("The printed blocks omit section delimiters, open commands and shared variables. The executable chapter context is in the complete module. Select the link below to read or download it.")
+            self.put(L, self.y, "Open the complete Lean source →", "SansB", 11.5, TEAL)
+            self.c.linkURL("https://github.com/AItoBit/math-books/blob/main/MathBooks/StochasticProcesses.lean",
+                           (L, self.y - 4, L + 190, self.y + 12), thickness=0)
+            self.y -= 25
         self.prose("From the repository root, run the following commands with the pinned Lean toolchain. The audit asks Lean for the type and transitive axiom dependencies of each declaration across all five courses.")
         self.code("lake build MathBooks." + self.module + "\npython tools/year4.py")
         self.prose("The audit accepts propext, Classical.choice and Quot.sound. It checks the formal statements. Diagrams, motivation and the correspondence between a statement and its explanation require mathematical reading. Consult the scope note at the foot of each chapter page.")
@@ -285,13 +315,56 @@ class Edition:
                 self.anchor(f"ch{n}", f"{n}. {title}")
                 self.title_line(title)
             elif kind == "text":
+                if self.module == "StochasticProcesses":
+                    if v.startswith("Example. Let the successive net inputs"):
+                        self.illustration("QueuePath")
+                    if v.startswith("Exercise. Where is the bridge"):
+                        self.illustration("BridgeProfile")
                 self.prose(v)
             else:
                 self.code(v)
             self.c.bookmarkPage(f"p{self.p}")
         self.verification()
+        if self.module == "StochasticProcesses":
+            self.page("Subject index")
+            self.anchor("subjects", "Subject index")
+            self.title_line("Subject index")
+            entries = [
+                ("Bayes’ rule", "bayes"), ("Bridge, maximum variance", "bridge_variance_peak"),
+                ("Brownian time inversion", "inverted_marginal"),
+                ("Chapman–Kolmogorov equation", "chapman_kolmogorov"),
+                ("Clock rate, necessary and sufficient condition", "clock_rate_criterion"),
+                ("Coupling and stochastic order", "stochastic_of_coupling"),
+                ("Delay, comparison of two queues", "delay_order"),
+                ("Detailed balance", "detailed_balance_stationary"),
+                ("Epochs, simultaneous arrivals", "bracket_unique"),
+                ("Generating function", "poisson_pgf"),
+                ("Inventory, normalization of a row", "inventory_transition_sum"),
+                ("Lindley recursion", "lindley_reflected_walk"),
+                ("Marginal laws and dependence", "marginal_order_does_not_order_sums"),
+                ("Martingale, one-step criterion", "martingale_of_one_step"),
+                ("Memorylessness", "exponential_memoryless"),
+                ("Optional sampling", "bounded_optional_sampling"),
+                ("Poisson splitting, conditional events", "conditioned_poisson_events"),
+                ("Renewal reward per unit time", "completed_reward_rate"),
+                ("Size bias", "poisson_size_bias"),
+                ("Strong law of large numbers", "strong_law"),
+                ("Tail integral", "mean_from_tail"),
+                ("Variance, equality case", "variance_bound_equality"),
+                ("Zero successes, approximation error", "independent_zero_count_error"),
+            ]
+            pages = {name: p for _, _, name, p in self.index}
+            for term, name in entries:
+                p = pages[name]
+                self.put(L, self.y, term)
+                self.put(R, self.y, str(p), "SansB", 11, TEAL, True)
+                self.c.linkRect("", f"p{p}", (L, self.y - 6, R, self.y + 12), thickness=0)
+                self.y -= 25
         self.c.save()
-        return dict(enumerate(self.chapters, 1)) | {"verify": self.verify}
+        destinations = dict(enumerate(self.chapters, 1)) | {"verify": self.verify}
+        if self.module == "StochasticProcesses":
+            destinations["subjects"] = self.p
+        return destinations
 
 
 def publish(module):

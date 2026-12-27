@@ -1,0 +1,325 @@
+"""Rebuild the textbook and its location map. Pass the directory of the four print_year4 fonts."""
+import argparse
+import discrete_diagrams
+import re
+import json
+from pathlib import Path
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.lib.colors import HexColor
+from print_year4 import fonts, width, runs, flow, pdfmetrics
+from discrete_book import stream, PDF, SOURCE, TABLES, SITE, MAP
+
+W, H, L, R = 612, 842, 49, 563
+INK, TEAL, CLAY, MUTED = "#122e42", "#00665e", "#963f28", "#425d6c"
+TINT, MIST, RULE, WHITE = "#edf6f2", "#f2f5f7", "#c5d6d3", "#ffffff"
+GLOSSARY = {
+    "Asymptotic upper bounds":"3.2", "Basis columns":"2.6", "Bijection":"6.5", "Binary length":"B",
+    "Boolean matrices":"9.3", "Candidate interval":"3.R", "Cantor’s theorem":"2.5", "Cancellation":"A",
+    "Collision of prefix states":"E.6", "Combinations":"6.3", "Compiler correctness":"5.R",
+    "Complement, probability":"7.1", "Component order":"9.R", "Contradiction":"1.6", "Covariance":"7.R",
+    "Decision tree":"11.2", "Diagonalization":"2.5", "Division algorithm":"4.1", "Empty domain":"1.4",
+    "Euler trail":"10.5", "Exclusive or":"1.R", "Finite-state lower bound":"E.6", "Function extensionality":"2.1",
+    "Functional dependency":"9.2", "Greatest common divisor":"4.3", "Hamilton path":"10.5",
+    "Independence":"7.2", "Induction on lists":"3.1", "Injective map":"2.3", "Interval, half-open":"1.8",
+    "Inverse, left and right":"2.3", "Join of requests":"9.6", "Karnaugh map":"12.4",
+    "Kraft equality":"11.R", "Left inverse":"2.3", "Matrix composition":"2.6", "Memory banks":"4.5",
+    "Minimum spanning tree, triangle":"11.5", "NAND":"12.3", "Nonnegative event weights":"7.2",
+    "Pigeonhole principle":"6.2", "Pigeonhole principle on Fin":"E.4", "Plane counting model":"10.7",
+    "Preimage and image":"2.2", "Prefix code":"11.R", "Quotient and remainder":"4.1",
+    "Reversal of words":"E.5", "Shannon expansion":"12.2", "Shortest paths":"10.6",
+    "Strong induction":"5.2", "Surjective map":"2.3", "Truncated subtraction":"A",
+    "Truth table":"1.1", "Variance":"7.4", "Witness, existential":"1.4"
+}
+
+
+class Print:
+    def __init__(self):
+        self.c = Canvas(str(PDF), pagesize=(W,H), invariant=True, pageCompression=1)
+        self.c.setTitle("Discrete Mathematics with Lean 4 · Second edition")
+        self.c.setAuthor("AItoBit")
+        self.c.setSubject("A first course in proof, counting, graphs and computation")
+        self.n = 0
+        self.title, self.scope = "", ""
+        self.items = list(stream())
+        self.titles = {i:p for k,p,i,_,_ in self.items if k=="chapter"}
+        self.scopes = {i:p for k,p,i,_,_ in self.items if k=="scope"}
+        self.loc = dict(chapters={}, lessons={}, declarations={}, practice={})
+        self.index = dict(GLOSSARY)
+
+    def put(self,x,y,p,font="Sans",size=11,color=INK,right=False):
+        if right:
+            x -= width(p,font,size)
+        assert x >= 18 and y <= H-18, (self.n,x,y,p)
+        self.c.setFillColor(HexColor(color))
+        for f,b,z in runs(p,font,size):
+            self.c.setFont(f,z)
+            self.c.drawString(x,H-y,b)
+            x += pdfmetrics.stringWidth(b,f,z)
+        if x>R+1:
+            raise ValueError((self.n,p,x))
+        return x
+
+    def box(self,x,y,w,h,co):
+        self.c.setFillColor(HexColor(co))
+        self.c.rect(x,H-y-h,w,h,stroke=0,fill=1)
+
+    def link(self,x,y,r,b,where):
+        rect = x,H-b,r,H-y
+        if where.startswith("https"):
+            self.c.linkURL(where,rect,relative=0,thickness=0)
+        else:
+            self.c.linkRect("",where,rect,relative=0,thickness=0)
+
+    def page(self,heading=None,scope=None):
+        if self.n:
+            self.c.showPage()
+        self.n += 1
+        self.y = 63
+        if heading is not None:
+            self.title = heading
+        if scope is not None:
+            self.scope = scope
+        if self.n==1:
+            return
+        self.put(L,33,"DISCRETE MATHEMATICS     /     LEAN 4","SansB",10,TEAL)
+        self.link(L,14,251,43,"contents")
+        self.put(R,33,self.title,"SansB",10,MUTED,True)
+        self.box(L,45,R-L,.65,RULE)
+        self.box(L,789,R-L,.65,RULE)
+        for x,title,key in [(L,"Contents","contents"),(120,"Subject index","index"),(211,"Proof index",SITE+"verification/Discrete/"),(301,"Lean project",SITE+"verification/Discrete/Discrete.zip")]:
+            r=self.put(x,811,title,"SansB",10,TEAL)
+            self.link(x,795,r+5,824,key)
+        self.put(R,812,str(self.n),"SansB",12,INK,True)
+        lines=flow(self.scope,R-L,"Sans",9.6)
+        for j,s in enumerate(lines):
+            self.put(L,777-12*(len(lines)-1-j),s,"Sans",9.6,MUTED)
+        self.limit=760-12*max(0,len(lines)-1)
+
+    def mark(self,key,title,level=0):
+        self.c.bookmarkPage(key,fit="FitH",top=H-min(self.y-33,706))
+        self.c.addOutlineEntry(title,key,level=level,closed=True)
+
+    def cover(self):
+        self.page()
+        self.box(0,0,W,H,INK)
+        self.put(L,68,"AItoBit     /     UNDERGRADUATE MATHEMATICS","SansB",12,"#98e2ca")
+        self.put(L,170,"Discrete Mathematics","Body",44,WHITE)
+        self.put(L,225,"with Lean 4","Body",44,WHITE)
+        self.put(L,282,"Proofs, algorithms and finite structures","Sans",21,"#a4e4d7")
+        from math import comb
+        for n in range(8):
+            for k in range(n+1):
+                x = W/2 + (k-n/2)*53
+                y = 357 + n*38
+                if n>0:
+                    for side in (-1,1):
+                        if (side==1 and k<n) or (side==-1 and k>0):
+                            self.c.setStrokeColor(HexColor("#366076"))
+                            self.c.line(x,H-y+13,x+side*26.5,H-y+25)
+                self.c.setFillColor(HexColor("#98e2ca" if k==1 else "#f2f4ec"))
+                self.c.circle(x,H-y,13,stroke=0,fill=1)
+                s=str(comb(n,k))
+                self.put(x-width(s,"SansB",12)/2,y+4,s,"SansB",12,INK)
+        self.put(L,700,"Why does each row sum to twice the previous one?","Body",16,WHITE)
+        self.put(L,726,"Follow the count in Section 6.4   →","SansB",12,"#98e2ca")
+        self.link(L,684,R,736,"s6.4")
+        self.put(L,790,"SECOND EDITION     /     DECEMBER 2026","SansB",11,"#98e2ca")
+        self.put(R,790,"Lean 4.36.0   ·   Std","Sans",11,WHITE,True)
+
+    def contents(self,ref):
+        self.page("Course map")
+        self.mark("contents","Contents")
+        self.put(L,96,"Contents","Body",30)
+        self.put(L,128,"Select a chapter. The subject index also links directly to individual lessons.","Sans",12,MUTED)
+        rows=[("00","First proof, notation and study routes","guide",3)]
+        rows += [(f"{i:02}",t,f"c{i}",ref.get("chapters",{}).get(i,0)) for i,t in self.titles.items()]
+        rows += [("","Verification and project files","verify",ref.get("verify",0)),("","Subject index","index",ref.get("index",0))]
+        for j,(num,t,key,p) in enumerate(rows):
+            y=169+j*31
+            self.put(L,y,num,"SansB",12,TEAL)
+            self.put(L+39,y,t,"Body",13)
+            self.put(R,y,str(p),"SansB",12,TEAL,True)
+            self.link(L,y-18,R,y+7,key)
+            self.box(L,y+9,R-L,.5,RULE)
+        self.put(L,748,"Read online    /    aitobit.github.io/math-books/read/discrete/","SansB",12,TEAL)
+        self.link(L,730,R,758,SITE+"read/discrete/")
+
+    def format(self,k,p):
+        if k=="table":
+            fig=TABLES[p.split()[1][:-1]]
+            return 25*len(fig["cells"])+14*len(flow(p,R-L,"Sans",10.9))+21,None
+        if k=="code":
+            lines=[]
+            for row in p.expandtabs(2).splitlines():
+                while len(row)>85:
+                    i=row.rfind(" ",0,85)
+                    if i<9:
+                        i=84
+                    lines.append(row[:i])
+                    row="    "+row[i:].lstrip()
+                lines.append(row)
+            return 25+len(lines)*12.6,lines
+        f,z,h,col,pad={
+            "chapter": ("Body",25,31,INK,16),
+            "lesson": ("Body",19.8,25,TEAL,13),
+            "guide": ("Body",24,30,INK,14),
+            "verify": ("Body",24,30,INK,14),
+            "workshop": ("SansB",16,20,TEAL,12),
+            "exercise": ("SansB",13,16,CLAY,4),
+            "result": ("SansB",13,16,TEAL,4),
+            "takeaway": ("SansB",11.6,15,TEAL,15),
+            "hint": ("Sans",11.6,15,MUTED,11),
+            "scope": ("Sans",11.6,15,MUTED,11),
+            "answer": ("Body",11.65,15.5,INK,8)
+        }.get(k,("Body",11.65,15.5,INK,9))
+        ls=flow(p,R-L-(12 if k=="hint" else 0),f,z)
+        return len(ls)*h+pad,(ls,f,z,h,col)
+
+    def draw(self,k,p,n,lesson,name):
+        size,data=self.format(k,p)
+        y=self.y
+        if k=="table":
+            fig=TABLES[lesson]
+            rows=fig["cells"]
+            assert all(len(r)==len(rows[0]) for r in rows)
+            if lesson in discrete_diagrams.DIAGRAMS:
+                discrete_diagrams.draw(self.c,L,H-y,lesson)
+                y+=25*len(rows)
+            else:
+                ws=[max(width(cell,"SansB",11.1)for cell in col)+24 for col in zip(*rows)]
+                w=[z+(R-L-sum(ws))/len(ws) for z in ws]
+                for i,row in enumerate(rows):
+                    self.box(L,y,R-L,25,INK if i==0 else (TINT if i%2 else MIST))
+                    x=L
+                    for cell,span in zip(row,w):
+                        self.put(x+10,y+17,cell,"SansB",11.1,WHITE if i==0 else INK)
+                        x+=span
+                    y+=25
+            for j,line in enumerate(flow(p,R-L,"Sans",10.9)):
+                self.put(L,y+15+14*j,line,"Sans",10.9,MUTED)
+        elif k=="code":
+            if name:
+                self.loc["declarations"][name]=self.n
+            self.box(L,y+1,R-L,size-11,MIST)
+            self.box(L,y+1,2.1,size-11,TEAL)
+            for i,t in enumerate(data):
+                self.put(L+11,y+14+i*12.6,t,"Mono",9.45,TEAL if t.startswith(("theorem ","def ","inductive ","structure ")) else INK)
+        else:
+            ls,f,z,h,col=data
+            if k=="hint":
+                self.box(L,y,2,size-10,RULE)
+            for j,line in enumerate(ls):
+                self.put(L+(12 if k=="hint" else 0),y+z+j*h,line,f,z,col)
+        self.y += size
+
+    def body(self):
+        items=self.items
+        for i,item in enumerate(items):
+            k,p,n,lesson,name=item
+            if k=="scope":
+                continue
+            if k in ("chapter","guide","verify"):
+                self.page(f"{n:02}    /    {p}" if k=="chapter" else p,self.scopes.get(n,"") if k=="chapter" else "")
+                key=f"c{n}" if k=="chapter" else k
+                if k=="chapter":
+                    self.loc["chapters"][n]=self.n
+                    p=f"{n}. {p}"
+                else:
+                    self.loc[k]=self.n
+                self.mark(key,p)
+            if n==0 and p.startswith("Try the first proof."):
+                self.page("First proof and study routes")
+                self.draw("guide","A proof you can run",0,"","")
+                self.draw("text","Download the Lean project from the footer. Extract the archive and open the directory containing lakefile.toml. With Lean installed, run lake build from this directory. Open Discrete.lean at Section 1.1. The first proof has the following form.",0,"","")
+                self.draw("code",next(t for r,t,_,_,q in items if q=="MathBooks.Discrete.S1_1.pack"),0,"","")
+            if n==0 and p.startswith("First course."):
+                self.draw("workshop","Choose a route",0,"","")
+            # Keep each statement, its English proof and corresponding listing together.
+            j=i+1
+            if k in ("exercise","result","answer","workshop","lesson","argument","text"):
+                until={"exercise":{"text","hint"},"result":{"text","argument","code"},"answer":{"code"},
+                       "workshop":{"text","code"},"lesson":{"text"},"argument":{"code"},"text":{"code"}}[k]
+                while j<len(items) and items[j][0] in until:
+                    j+=1
+                    if items[j-1][0] in ("code","hint") or j-i>4:
+                        break
+                if k=="lesson" and j<len(items) and items[j][0]=="table":
+                    j+=1
+            if k=="answer" and j<len(items):
+                while j<len(items) and items[j][0] in ("takeaway","text"):
+                    j+=1
+            h=self.format(k,p)[0]
+            block=h+sum(self.format(a,b)[0]for a,b,*_ in items[i+1:j])
+            gap=15 if k in ("lesson","workshop") else 0
+            if self.y+gap+min(block,680)>self.limit and self.y>63:
+                self.page()
+                gap=0
+            self.y+=gap
+            if k=="lesson":
+                self.loc["lessons"][lesson]=self.n
+                self.index[p.split(" · ",1)[1]]=lesson
+                self.mark("s"+lesson,p,1)
+            if k=="exercise" and lesson not in self.loc["practice"]:
+                self.loc["practice"][lesson]=self.n
+                self.c.bookmarkPage("q"+lesson,fit="FitH",top=H-self.y+24)
+            if k=="answer" and p.startswith("Solution "+lesson+".1."):
+                self.c.bookmarkPage("a"+lesson,fit="FitH",top=H-self.y+24)
+            if k=="exercise":
+                self.link(L,self.y,R,self.y+h,"a"+lesson)
+            if k=="answer":
+                self.link(L,self.y,R,self.y+h,"q"+lesson)
+            self.draw(k,p,n,lesson,name)
+            if self.y>self.limit+2:
+                raise ValueError((self.n,self.y,p[:35]))
+
+    def finish(self):
+        self.draw("result","Reproduce the build",0,"","")
+        self.draw("code","lake build\nlake env lean Audit.lean\nlake env leanchecker -v Discrete",0,"","")
+        self.draw("text","The project contains the course source, declaration ledger and an audit script. Each lesson pairs its two exercises with worked solutions. In print, choose an exercise heading to find its solutions and a solution paragraph to return to the questions.",0,"","")
+        for t,link in [("Full Lean project",SITE+"verification/Discrete/Discrete.zip"),("Declaration index and assumptions",SITE+"verification/Discrete/"),("Read and practise by chapter",SITE+"read/discrete/"),("Verso edition",SITE+"MathBooks/Discrete/")]:
+            self.put(L,self.y+19,t+"   ↗","SansB",12,TEAL)
+            self.link(L,self.y,R,self.y+28,link)
+            self.y+=30
+        assert self.y<self.limit
+        for j,(title,lesson) in enumerate(sorted(self.index.items(),key=lambda x:x[0].lower())):
+            if j%64==0:
+                self.page("Subject index","")
+                if j==0:
+                    self.mark("index","Subject index")
+                    self.loc['index']=self.n
+                self.put(L,91,"Subject index","Body",25)
+                self.put(L,121,"Select an entry to return to the lesson. Page numbers refer to this edition.","Sans",11.6,MUTED)
+            x=L+265*((j%64)//32)
+            y=153+19*(j%32)
+            z=min(10.65,215/width(title,"Sans",1))
+            self.put(x,y,title,"Sans",z)
+            self.put(x+246,y,str(self.loc["lessons"][lesson]),"SansB",10.6,TEAL,True)
+            self.link(x,y-12,x+247,y+5,"s"+lesson)
+        self.loc["pages"]=self.n
+        self.c.save()
+        return self.loc
+
+
+def build(ref):
+    edition=Print()
+    edition.cover()
+    edition.contents(ref)
+    edition.body()
+    return edition.finish()
+
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("fonts",type=Path)
+    fonts(cli.parse_args().fonts)
+    ref=build({})
+    if build(ref)!=ref:
+        raise ValueError("Print pagination changed on the second pass")
+    MAP.write_text(json.dumps(ref,indent=2)+"\n",encoding="utf-8")
+    src=SOURCE.read_text(encoding="utf-8")
+    pages=iter([1]+[ref["chapters"][n] if k=="chapter" else ref["lessons"][s] if k=="lesson" else ref["verify"]
+                    for k,_,n,s,_ in stream() if k in ("chapter","lesson","verify")])
+    src=re.sub(r"books/Discrete\.pdf#page=\d+",lambda m:f"books/Discrete.pdf#page={next(pages)}",src)
+    assert next(pages,None) is None
+    SOURCE.write_text(src,encoding="utf-8")
+    print(ref["pages"],"pages,",len(ref["declarations"]),"formal results")

@@ -44,7 +44,7 @@ corresponding pages of each book. Hover over a live tactic for its proof state.
 Linear Algebra includes seven reading routes, 628 solved exercises and a
 [proof index](verification/LinearAlgebra/). [Statistics](verification/Statistics/) and
 [Discrete Mathematics](verification/Discrete/) include the English arguments,
-solved exercises and formal declarations for 632 numbered results. Other Year 1
+solved exercises and a combined 648 checked declarations. Other Year 1
 companions cover selected arguments. The Year 4 books include
 the complete English arguments and Lean listings for every numbered result.
 Choose Study mode to open the exercises, hints, solutions and downloadable source.

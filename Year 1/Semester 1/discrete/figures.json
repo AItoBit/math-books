@@ -1,0 +1,973 @@
+{
+  "1.1": {
+    "caption": "Only a true premise and a false conclusion break the promise.",
+    "cells": [
+      [
+        "P",
+        "Q",
+        "P implies Q"
+      ],
+      [
+        "true",
+        "true",
+        "true"
+      ],
+      [
+        "true",
+        "false",
+        "false"
+      ],
+      [
+        "false",
+        "true",
+        "true"
+      ],
+      [
+        "false",
+        "false",
+        "true"
+      ]
+    ]
+  },
+  "1.5": {
+    "caption": "A diagonal offers every row a witness but no single column serves both rows.",
+    "cells": [
+      [
+        "Row",
+        "Column 0",
+        "Column 1"
+      ],
+      [
+        "0",
+        "yes",
+        "no"
+      ],
+      [
+        "1",
+        "no",
+        "yes"
+      ]
+    ]
+  },
+  "1.8": {
+    "caption": "Each even boundary belongs to the interval on its right.",
+    "cells": [
+      [
+        "Label",
+        "Lower included",
+        "Upper excluded"
+      ],
+      [
+        "0",
+        "0",
+        "2"
+      ],
+      [
+        "1",
+        "2",
+        "4"
+      ],
+      [
+        "2",
+        "4",
+        "6"
+      ]
+    ]
+  },
+  "2.3": {
+    "caption": "Successor followed by truncated subtraction recovers the input.",
+    "cells": [
+      [
+        "Input",
+        "After shift",
+        "After undo"
+      ],
+      [
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "2",
+        "1"
+      ],
+      [
+        "2",
+        "3",
+        "2"
+      ]
+    ]
+  },
+  "2.R": {
+    "caption": "The quotient locates a reading and the remainder selects the source.",
+    "cells": [
+      [
+        "Position",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      [
+        "Source",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B"
+      ],
+      [
+        "Index",
+        "0",
+        "0",
+        "1",
+        "1",
+        "2",
+        "2"
+      ]
+    ]
+  },
+  "3.R": {
+    "caption": "A cut at thirteen survives each of three probes.",
+    "cells": [
+      [
+        "Candidates",
+        "Probe",
+        "Reply",
+        "New bounds"
+      ],
+      [
+        "8 to 15",
+        "11",
+        "true",
+        "12 to 15"
+      ],
+      [
+        "12 to 15",
+        "13",
+        "false",
+        "12 to 13"
+      ],
+      [
+        "12 to 13",
+        "12",
+        "true",
+        "13 to 13"
+      ]
+    ]
+  },
+  "4.4": {
+    "caption": "The wheel repeats its track after five steps.",
+    "cells": [
+      [
+        "Time mod 5",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      [
+        "Position",
+        "0",
+        "6",
+        "12",
+        "3",
+        "9"
+      ]
+    ]
+  },
+  "4.5": {
+    "caption": "Only the stride-three row visits all eight banks in this window.",
+    "cells": [
+      [
+        "Lane",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      [
+        "Stride 3",
+        "0",
+        "3",
+        "6",
+        "1",
+        "4",
+        "7",
+        "2",
+        "5"
+      ],
+      [
+        "Stride 2",
+        "0",
+        "2",
+        "4",
+        "6",
+        "0",
+        "2",
+        "4",
+        "6"
+      ]
+    ]
+  },
+  "5.2": {
+    "caption": "Each column can be extended by adding three.",
+    "cells": [
+      [
+        "Start",
+        "8",
+        "9",
+        "10"
+      ],
+      [
+        "One pack later",
+        "11",
+        "12",
+        "13"
+      ],
+      [
+        "Two packs later",
+        "14",
+        "15",
+        "16"
+      ]
+    ]
+  },
+  "5.5": {
+    "caption": "The counter changes and the register changes. The total stays fixed.",
+    "cells": [
+      [
+        "Counter",
+        "Accumulator",
+        "Invariant"
+      ],
+      [
+        "3",
+        "2",
+        "11"
+      ],
+      [
+        "2",
+        "5",
+        "11"
+      ],
+      [
+        "1",
+        "8",
+        "11"
+      ],
+      [
+        "0",
+        "11",
+        "11"
+      ]
+    ]
+  },
+  "5.R": {
+    "caption": "The pre-existing stack entry survives all five instructions. Top is at the left.",
+    "cells": [
+      [
+        "Instruction",
+        "Stack"
+      ],
+      [
+        "Start",
+        "9"
+      ],
+      [
+        "Push 2",
+        "2  9"
+      ],
+      [
+        "Push 3",
+        "3  2  9"
+      ],
+      [
+        "Push 5",
+        "5  3  2  9"
+      ],
+      [
+        "Add",
+        "8  2  9"
+      ],
+      [
+        "Add",
+        "10  9"
+      ]
+    ]
+  },
+  "6.3": {
+    "caption": "Forgetting order pairs the six lists into three committees.",
+    "cells": [
+      [
+        "Committee",
+        "Order 1",
+        "Order 2"
+      ],
+      [
+        "A and B",
+        "AB",
+        "BA"
+      ],
+      [
+        "A and C",
+        "AC",
+        "CA"
+      ],
+      [
+        "B and C",
+        "BC",
+        "CB"
+      ]
+    ]
+  },
+  "6.4": {
+    "caption": "The totals on the cover double when an additional item becomes available.",
+    "cells": [
+      [
+        "n",
+        "Row",
+        "Total"
+      ],
+      [
+        "0",
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1  1",
+        "2"
+      ],
+      [
+        "2",
+        "1  2  1",
+        "4"
+      ],
+      [
+        "3",
+        "1  3  3  1",
+        "8"
+      ],
+      [
+        "4",
+        "1  4  6  4  1",
+        "16"
+      ]
+    ]
+  },
+  "6.5": {
+    "caption": "Two adjacent bars leave the middle tray empty.",
+    "cells": [
+      [
+        "Position",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      [
+        "Word",
+        "tile",
+        "tile",
+        "bar",
+        "bar",
+        "tile",
+        "tile",
+        "tile"
+      ],
+      [
+        "Tray",
+        "1",
+        "1",
+        "–",
+        "–",
+        "3",
+        "3",
+        "3"
+      ]
+    ]
+  },
+  "7.2": {
+    "caption": "The intersection fixes the other three cells once both marginals are known.",
+    "cells": [
+      [
+        "Event",
+        "B",
+        "Outside B",
+        "Total"
+      ],
+      [
+        "A",
+        "j",
+        "a − j",
+        "a"
+      ],
+      [
+        "Outside A",
+        "b − j",
+        "1 − a − b + j",
+        "1 − a"
+      ],
+      [
+        "Total",
+        "b",
+        "1 − b",
+        "1"
+      ]
+    ]
+  },
+  "7.3": {
+    "caption": "Read down the flagged column. These frequencies give 90 genuine flags among 585.",
+    "cells": [
+      [
+        "Group",
+        "Flagged",
+        "No flag",
+        "Total"
+      ],
+      [
+        "Marked",
+        "90",
+        "10",
+        "100"
+      ],
+      [
+        "Unmarked",
+        "495",
+        "9405",
+        "9900"
+      ],
+      [
+        "Total",
+        "585",
+        "9415",
+        "10000"
+      ]
+    ]
+  },
+  "7.R": {
+    "caption": "Three pairs of fair bits have the same mean sum and different variances.",
+    "cells": [
+      [
+        "Pair",
+        "Joint success",
+        "Mean",
+        "Variance"
+      ],
+      [
+        "Identical",
+        "1/2",
+        "1",
+        "1"
+      ],
+      [
+        "Independent",
+        "1/4",
+        "1",
+        "1/2"
+      ],
+      [
+        "Complementary",
+        "0",
+        "1",
+        "0"
+      ]
+    ]
+  },
+  "8.1": {
+    "caption": "An initial square or domino leaves a shorter legal strip.",
+    "cells": [
+      [
+        "Width",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      [
+        "Ways",
+        "1",
+        "1",
+        "2",
+        "3",
+        "5",
+        "8",
+        "13"
+      ]
+    ]
+  },
+  "8.3": {
+    "caption": "A comparison budget for eight entries split into equal halves.",
+    "cells": [
+      [
+        "Size",
+        "Merges",
+        "Cost per merge",
+        "Subtotal"
+      ],
+      [
+        "2",
+        "4",
+        "1",
+        "4"
+      ],
+      [
+        "4",
+        "2",
+        "3",
+        "6"
+      ],
+      [
+        "8",
+        "1",
+        "7",
+        "7"
+      ]
+    ]
+  },
+  "8.R": {
+    "caption": "The shifted rows cancel every coefficient except the constant.",
+    "cells": [
+      [
+        "Degree",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      [
+        "T",
+        "1",
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      [
+        "−xT",
+        "0",
+        "−1",
+        "−1",
+        "−2",
+        "−3"
+      ],
+      [
+        "−x²T",
+        "0",
+        "0",
+        "−1",
+        "−1",
+        "−2"
+      ],
+      [
+        "Sum",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "9.2": {
+    "caption": "A join on the course alone invents the last two rows.",
+    "cells": [
+      [
+        "Student",
+        "Course",
+        "Room",
+        "Status"
+      ],
+      [
+        "Ada",
+        "Logic",
+        "1",
+        "Original"
+      ],
+      [
+        "Ben",
+        "Logic",
+        "2",
+        "Original"
+      ],
+      [
+        "Ada",
+        "Logic",
+        "2",
+        "Extra"
+      ],
+      [
+        "Ben",
+        "Logic",
+        "1",
+        "Extra"
+      ]
+    ]
+  },
+  "9.6": {
+    "caption": "A machine that can run either job individually takes the larger entry in each column.",
+    "cells": [
+      [
+        "Request",
+        "Cores",
+        "Memory units"
+      ],
+      [
+        "A",
+        "2",
+        "5"
+      ],
+      [
+        "B",
+        "4",
+        "3"
+      ],
+      [
+        "Join",
+        "4",
+        "5"
+      ]
+    ]
+  },
+  "10.2": {
+    "caption": "Alternate sides on a five-cycle. The return would put the start on both sides.",
+    "cells": [
+      [
+        "Vertex",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "A"
+      ],
+      [
+        "Required side",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1"
+      ]
+    ]
+  },
+  "10.7": {
+    "caption": "Each permitted move preserves vertices plus faces minus edges.",
+    "cells": [
+      [
+        "Stage",
+        "Vertices",
+        "Edges",
+        "Faces"
+      ],
+      [
+        "Point",
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "First leaf",
+        "2",
+        "1",
+        "1"
+      ],
+      [
+        "Second leaf",
+        "3",
+        "2",
+        "1"
+      ],
+      [
+        "Closing edge",
+        "3",
+        "3",
+        "2"
+      ]
+    ]
+  },
+  "11.2": {
+    "caption": "A binary interview of depth four cannot distinguish twenty outcomes.",
+    "cells": [
+      [
+        "Depth",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      [
+        "Capacity",
+        "1",
+        "2",
+        "4",
+        "8",
+        "16",
+        "32"
+      ]
+    ]
+  },
+  "11.5": {
+    "caption": "The same optimal cost can come from two different trees.",
+    "cells": [
+      [
+        "Omitted",
+        "Kept costs",
+        "Total"
+      ],
+      [
+        "First",
+        "7 + 7",
+        "14"
+      ],
+      [
+        "Second",
+        "3 + 7",
+        "10"
+      ],
+      [
+        "Third",
+        "3 + 7",
+        "10"
+      ]
+    ]
+  },
+  "12.3": {
+    "caption": "Two input bits determine a low bit and a carry.",
+    "cells": [
+      [
+        "First",
+        "Second",
+        "Low",
+        "Carry"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "1",
+        "0",
+        "1"
+      ]
+    ]
+  },
+  "12.4": {
+    "caption": "Adjacent columns change one bit. The two cells under 11 already belong to other products.",
+    "cells": [
+      [
+        "x against yz",
+        "00",
+        "01",
+        "11",
+        "10"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    ]
+  },
+  "12.R": {
+    "caption": "A carry runs through three positions when adding one to seven.",
+    "cells": [
+      [
+        "Position",
+        "x",
+        "y",
+        "Carry in",
+        "Low",
+        "Carry out"
+      ],
+      [
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "2",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1"
+      ]
+    ]
+  },
+  "13.2": {
+    "caption": "From starting bit zero each change bit records whether the new input differs.",
+    "cells": [
+      [
+        "Old state",
+        "Input",
+        "Output",
+        "New state"
+      ],
+      [
+        "0",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    ]
+  },
+  "13.R": {
+    "caption": "A collision before the common suffix would make the two final decisions identical.",
+    "cells": [
+      [
+        "Prefix",
+        "Suffix",
+        "Equal counts"
+      ],
+      [
+        "00",
+        "11",
+        "Yes"
+      ],
+      [
+        "000",
+        "11",
+        "No"
+      ]
+    ]
+  },
+  "B": {
+    "caption": "Bit length changes at a power of two.",
+    "cells": [
+      [
+        "Value",
+        "Binary",
+        "Floor log",
+        "Digits"
+      ],
+      [
+        "7",
+        "111",
+        "2",
+        "3"
+      ],
+      [
+        "8",
+        "1000",
+        "3",
+        "4"
+      ],
+      [
+        "9",
+        "1001",
+        "3",
+        "4"
+      ]
+    ]
+  },
+  "E.4": {
+    "caption": "Deleting the middle label preserves the order of the four survivors.",
+    "cells": [
+      [
+        "Original",
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      [
+        "New",
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    ]
+  },
+  "E.6": {
+    "caption": "Two collided prefix lengths force incompatible answers after one shared suffix.",
+    "cells": [
+      [
+        "Zero count",
+        "One count",
+        "Length",
+        "Required"
+      ],
+      [
+        "i",
+        "i",
+        "2i",
+        "Accept"
+      ],
+      [
+        "j",
+        "i",
+        "j + i",
+        "Reject"
+      ]
+    ]
+  }
+}

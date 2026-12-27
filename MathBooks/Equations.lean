@@ -273,7 +273,9 @@ theorem logistic_limit {r : ℝ} (hr : 0 < r) (K c : ℝ) :
     exact Real.tendsto_exp_atBot.comp h
   have hd : Tendsto (fun t ↦ 1 + c * Real.exp (-r*t)) atTop (𝓝 1) := by
     simpa using (he.const_mul c).const_add 1
-  simpa [logisticCurve] using (tendsto_const_nhds (x := K)).div hd one_ne_zero
+  have ht := (tendsto_const_nhds (x := K)).div hd one_ne_zero
+  rw [div_one] at ht
+  exact ht
 
 /-!
 ## 3. Linear oscillators and their forcing
@@ -843,7 +845,7 @@ theorem pendulum_dissipation {x v : ℝ → ℝ} {k d : ℝ} (hd : 0 ≤ d)
     (hv : ∀ t, HasDerivAt v (-k*Real.sin (x t)-d*v t) t) :
     Antitone (fun s ↦ v s^2/2 + k*(1-Real.cos (x s))) :=
   lyapunov_nonincrease (fun t ↦ pendulum_energy_derivative (hx t) (hv t))
-    (fun t ↦ mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hd) (sq_nonneg _))
+    (fun t ↦ mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hd) (sq_nonneg (v t)))
 
 /-!
 ## 10. The heat equation on a wire
@@ -1859,12 +1861,14 @@ theorem response_derivative {p q : ℝ → ℝ} (hp : Continuous p) (hq : Contin
     HasDerivAt (response p q a b) (q t - p t * response p q a b t) t := by
   have hc : Continuous (accumulation p a) :=
     continuous_iff_continuousAt.mpr fun s ↦ (accumulation_derivative hp a s).continuousAt
-  have hqf : Continuous (fun s ↦ Real.exp (accumulation p a s) * q s) := hc.exp.mul hq
+  have hqf : Continuous (fun s ↦ Real.exp (accumulation p a s) * q s) :=
+    (Real.continuous_exp.comp hc).mul hq
   have h := (accumulation_derivative hp a t).neg.exp.mul
     ((accumulation_derivative hqf a t).const_add b)
   change HasDerivAt (response p q a b) _ t at h
   convert h using 1
   unfold response
+  simp only [Pi.neg_apply]
   rw [← mul_assoc (Real.exp _) (Real.exp _) (q t), ← Real.exp_add, neg_add_cancel,
     Real.exp_zero]
   ring
@@ -1948,7 +1952,7 @@ y(L) = b. Can we recover the launch velocity from the two photographs?
 
 Definition. A motion consists of two differentiable functions obeying these
 equations at every real time. An admissible path is its displacement with
-the two specified readings. Different initial velocitys can lead to the same
+the two specified readings. Different initial velocities can lead to the same
 second reading, so the velocity is an unknown in the boundary problem.
 -/
 
@@ -1960,7 +1964,7 @@ def Pinned (L b : ℝ) (y : ℝ → ℝ) : Prop :=
 
 /-!
 Lemma. For each initial velocity c the pair c sin t and c cos t is a motion
-starting from zero with speed c.
+starting from zero with velocity c.
 
 Proof. The derivatives of sine and cosine are cosine and negative sine.
 A constant multiple passes through the derivative. At zero the two
@@ -1991,7 +1995,8 @@ theorem motion_distance {y v z w : ℝ → ℝ} (h : Motion y v) (k : Motion z w
     have d := (((h.1 s).sub (k.1 s)).pow 2).add (((h.2 s).sub (k.2 s)).pow 2)
     change HasDerivAt D _ s at d
     convert d using 1
-    norm_num [Pi.sub_apply] <;> ring
+    norm_num [Pi.sub_apply]
+    ring
   exact is_const_of_deriv_eq_zero (fun s ↦ (hd s).differentiableAt)
     (fun s ↦ (hd s).deriv) t 0
 
@@ -2039,7 +2044,7 @@ of the characterization.
 
 Solution. The second reading gives c = b / sin L. This velocity works because
 multiplication by the nonzero sine recovers b. Every other path has a launch
-speed satisfying the same scalar equation, hence the same velocity and formula.
+velocity satisfying the same scalar equation, hence the same velocity and formula.
 -/
 
 theorem pinned_regular {L : ℝ} (hL : Real.sin L ≠ 0) (b : ℝ) :
@@ -2170,7 +2175,10 @@ theorem reciprocal_branch :
       HasDerivAt (fun s : ℝ ↦ 1 / (1 - s)) ((1 / (1 - t))^2) t := by
   refine ⟨by norm_num, fun t ht ↦ ?_⟩
   have hn := sub_ne_zero.mpr (Ne.symm ht)
-  simpa [one_div, inv_pow] using ((hasDerivAt_id' t).const_sub 1).inv hn
+  have h := (hasDerivAt_const t (1 : ℝ)).fun_div ((hasDerivAt_id' t).const_sub 1) hn
+  change HasDerivAt (fun s : ℝ ↦ 1 / (1 - s)) _ t at h
+  convert h using 1
+  simp [div_pow]
 
 /-!
 Exercise. A failed trial formula might leave room for a different global

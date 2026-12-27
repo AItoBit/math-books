@@ -249,7 +249,7 @@ theorem hitting_equation_converse (p a : ℝ) (hp : p ≠ 1)
   rcases ha with rfl | rfl
   · ring
   · have hd : 1 - p ≠ 0 := sub_ne_zero.mpr hp.symm
-    field_simp <;> ring
+    field_simp; ring
 
 /-!
 Example. The quadratic x(k − x) satisfies the fair nearest-neighbor waiting-time recurrence.
@@ -963,7 +963,7 @@ quantity never exceeds b, so every summand for j vanishes.
 theorem inventory_transition_above (D : Finset ℕ) (p : ℕ → ℝ) (s S x j : ℕ)
     (hj : (if x < s then S else x) < j) : inventoryTransition D p s S x j = 0 := by
   unfold inventoryTransition
-  refine Finset.sum_eq_zero fun d _ => if_neg ?_
+  refine Finset.sum_eq_zero fun d _ => ite_eq_right ?_
   exact ne_of_lt (lt_of_le_of_lt (Nat.sub_le _ d) hj)
 
 /-!
@@ -1005,7 +1005,7 @@ theorem inventory_transition_sum (D : Finset ℕ) (p : ℕ → ℝ) (s S x : ℕ
   have hm : stockAfterDemand s S x d ∈
       Finset.range ((if x < s then S else x) + 1) :=
     Finset.mem_range.mpr (Nat.lt_succ_of_le (Nat.sub_le _ d))
-  rw [Finset.sum_ite_eq, if_pos hm]
+  rw [Finset.sum_ite_eq, ite_eq_left hm]
 
 /-!
 Scope. The matrix identities are finite. The inventory row is a probability law for

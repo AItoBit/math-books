@@ -97,7 +97,7 @@ hypotheses and number systems the proof uses.
  * [Probability and Measure](MathBooks/Probability/) — 14 chapters
  * [General Topology](MathBooks/Topology/) — 15 chapters
  * [Loops, Surfaces and Coverings](MathBooks/Loops/) — 12 chapters
- * [Differential Equations and Boundary Data](MathBooks/Equations/) — 16 chapters
+ * [Differential Equations and Boundary Data](MathBooks/Equations/) — 19 chapters
 
 ## Year 3 · Semester 2
 

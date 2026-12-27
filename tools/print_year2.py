@@ -19,6 +19,8 @@ from reportlab.lib.colors import HexColor
 
 from year2 import DOC, HEADING, LINK, ROOT, SEMESTERS, THEOREM, inspect, read
 from year2_figures import diagram
+import complex_figures
+import complex_index
 
 W, H, L, R = 600, 840, 50, 550
 INK, MUTED, RULE, MIST = "#142D3A", "#405968", "#D6E1E3", "#F2F6F7"
@@ -104,7 +106,7 @@ def codebox(c, top, text, scale, accent):
 
 def draw_group(c, y, group, scale, accent):
     for kind, body in group:
-        if kind == "figure":
+        if kind == "algebra-figure":
             if c:
                 c.saveState()
                 c.translate(L+38, y-191)
@@ -113,6 +115,9 @@ def draw_group(c, y, group, scale, accent):
                 c.restoreState()
             y = paragraph(c, L+16, y-199, f"Figure {body}. {algebra.FIGURES[body]}",
                           "ui", 10.6, R-L-32, 13, MUTED) - 13
+            continue
+        if kind == "figure":
+            y = complex_figures.print_figure(c, y, body, paragraph, label)
             continue
         if kind == "code":
             y = codebox(c, y, body, scale, accent)
@@ -279,7 +284,7 @@ def print_book(module, preview=False):
     if module == "AbstractAlgebra":
         fm.registerFont(TTFont("SansB", fm.getFont("bold").face.filename))
         for i in algebra.FIGURES:
-            lessons[i-1][2].insert(0, [("figure", i)])
+            lessons[i-1][2].insert(0, [("algebra-figure", i)])
     directory = ROOT / f"Year 2/Semester {semester}"
     path = directory / (module + ".pdf")
     c = Canvas(str(path), pagesize=(W, H), invariant=1, pageCompression=1)
@@ -310,6 +315,8 @@ def print_book(module, preview=False):
     c.showPage()
     pages, first, at = [], [], {}
     for i, (heading, scope, groups) in enumerate(lessons, 1):
+        if module == "ComplexPlane" and i in complex_figures.NOTES:
+            groups.insert(0, [("figure", i)])
         first.append(3 + len(pages))
         for j, (blocks, factor) in enumerate(paginate(scope, groups, accent)):
             for block in blocks:
@@ -319,18 +326,21 @@ def print_book(module, preview=False):
                             at[name] = 3 + len(pages)
             pages.append((i, j, heading, scope, blocks, factor))
     assert set(at) == {e.name for e in entries}
-    last = 3 + len(pages)
+    last = 3 + len(pages) + int(module == "ComplexPlane")
     algebra_book = module == "AbstractAlgebra"
     end = last + 2 if algebra_book else last
     bookmark(c, "contents", "Contents and reading routes")
     nav(c, title, 2, accent)
     label(c, L, 742, "Contents and reading routes", "title", 26)
+    if module == "ComplexPlane":
+        label(c, R, 744, "Subject index  ›", "bold", 11, accent, "right")
+        c.linkRect("", "topics", (R-97, 736, R, 762), thickness=0)
     y = 714
     for p in intro.split("\n\n"):
         y = paragraph(c, L, y, p, "text", 11.6, R-L, 15.6) - 7
     y -= 18
     step = min(31, (y-67) / (len(lessons)+1))
-    if step < 20:
+    if step < (17 if module == "ComplexPlane" else 20):
         raise ValueError(f"{module}: shorten the introduction")
     for i, ((heading, _, _), pg) in enumerate(zip(lessons + [("Verification and proof index", "", [])],
                                                   first + [last]), 1):
@@ -358,6 +368,11 @@ def print_book(module, preview=False):
     if algebra_book:
         algebra_index(c, title, accent, entries, at, first, last)
     else:
+        if module == "ComplexPlane":
+            bookmark(c, "topics", "Subject index and notation")
+            nav(c, title, end - 1, accent)
+            complex_index.print_topics(c, at, label, paragraph, accent)
+            c.showPage()
         bookmark(c, "index", "Verification and proof index")
         nav(c, title, end, accent)
         label(c, L, 745, "Verification and proof index", "title", 26)
@@ -373,7 +388,7 @@ def print_book(module, preview=False):
         y -= 30
         rows = (len(entries) + 1) // 2
         step = min((y-69)/rows, 23)
-        assert step > 14
+        assert step > (12 if module == "ComplexPlane" else 14)
         for n, (name, pg) in enumerate(sorted(at.items(), key=lambda item: item[0].lower())):
             x = L + (n//rows) * 261
             top = y - step * (n % rows)

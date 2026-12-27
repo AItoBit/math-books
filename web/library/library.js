@@ -39,8 +39,18 @@
     narrow.addEventListener("change", fitContents);
   }
   if (guide) {
+    const openGuide = () => {
+      if (location.hash !== "#foundations") return;
+      const start = one("#foundations");
+      if (start) {
+        start.closest("details").open = true;
+        start.scrollIntoView();
+      }
+    };
+    openGuide();
+    window.addEventListener("hashchange", openGuide);
     const number = Number(get("chapter:" + guide.dataset.book));
-    const chapters = document.querySelectorAll(".chapters a");
+    const chapters = document.querySelectorAll(".chapters a[data-page]");
     if (number > 1 && chapters[number - 1]) {
       const start = one(".primary");
       start.textContent = "Resume chapter " + number + " →";

@@ -2,7 +2,7 @@
 
 **[Browse all 34 books](https://aitobit.github.io/math-books/read/)** · [Open Verso](https://aitobit.github.io/math-books/) · [Chapter index](CHAPTERS.md)
 
-Search the library by book or chapter and filter by year. Choose **Read** for a book’s contents and chapter pages, or **EPUB** to download a copy for an e-reader. Each chapter links to the corresponding PDF page, Verso chapter and Lean source.
+Search the library by book or chapter and filter by year. Choose a title for its contents, **Read** for its first chapter or **EPUB** for an offline copy. Each book’s contents link to the corresponding Verso chapter, Lean source line and PDF page.
 
 Select a **book title** below to open its Verso page. Study mode in Years 3 and 4 includes hints, worked solutions and downloadable proofs.
 
@@ -86,7 +86,7 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 612 chapters, lessons and parts across 3,527 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 612 chapters, lessons and parts across 3,541 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
@@ -117,6 +117,8 @@ python tools/first_year.py
 The site build also checks every result, publishes the proof indexes and supplies the source for each book on its reading page.
 
 ### Rebuild Linear Algebra
+
+The [five-equation problem](https://aitobit.github.io/math-books/read/linear-algebra/17/#theorem-17.2) illustrates how to move from an English proof to its Lean declaration. In the PDF, each exercise links to its own solution and back.
 
 Edit [the manuscript](MathBooks/LinearAlgebra.lean). The PDF, reader and EPUB share its chapter order, English proofs and Lean listings. The print build uses ReportLab 4.4.10 and the TrueType files specified in [the font configuration](tools/print_year4.py).
 

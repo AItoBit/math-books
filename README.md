@@ -10,7 +10,11 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 [Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) has 94 lessons, 188 exercises with hints and worked solutions, 25 tables, nine diagrams and 395 checked Lean declarations. [Download the project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip) or [inspect the proof index](https://aitobit.github.io/math-books/verification/Discrete/).
 
-[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. The [Statistics proof index](https://aitobit.github.io/math-books/verification/Statistics/) covers 259 numbered results, including 142 solved exercises. Each index links the English statement to its exact Lean declaration and lists its transitive axiom dependencies. The second-semester Linear Algebra course also includes all its numbered results online. The remaining Year 1 companions cover selected arguments from their PDFs.
+[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. The [Statistics proof index](https://aitobit.github.io/math-books/verification/Statistics/) covers 259 numbered results, including 142 solved exercises. Each index links the English statement to its exact Lean declaration and lists its transitive axiom dependencies.
+
+[Physics in Lean 4](https://aitobit.github.io/math-books/read/physics/) has 48 chapters, 96 exercises and eight workshops. Its [proof index](https://aitobit.github.io/math-books/verification/Physics/) links all 248 statements to the source, print listings and axiom reports. The [second-semester Linear Algebra course](https://aitobit.github.io/math-books/read/operators/) also includes all 369 numbered results online. Other Year 1 companions cover selected arguments from their PDFs.
+
+The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](reviews/Discrete-Mathematics.md) use the original page numbers and link to the exact editions reviewed.
 
 [Geometry](https://aitobit.github.io/math-books/read/geometry/) includes 47 sections, eight illustrated workshops, 51 solved exercises and [177 named proofs](https://aitobit.github.io/math-books/verification/Geometry/). See the [117 Geometry pages](reviews/Geometry.md) and [212 Discrete Mathematics pages](reviews/Discrete.md) for editorial recommendations on the original editions.
 
@@ -88,7 +92,7 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 574 chapters, lessons and parts. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 614 chapters, lessons and parts across 3,578 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
@@ -160,6 +164,20 @@ python tools/build.py
 ~~~
 
 The audit checks the printed Lean listings against the executable module and requests the dependencies of each declaration. The web build also checks that all examples and exercises reached the reader. Review the English hypotheses separately. The [Linear Algebra review](audits/Operators.md) and [Discrete Mathematics review](audits/Discrete.md) refer to the original PDFs.
+
+### Rebuild Physics in Lean 4
+
+Edit [the manuscript](MathBooks/Physics.lean). Each numbered unit includes a model, scope note, English arguments and Lean proofs. Chapters 45–48 are the four calculus investigations. The typesetter uses the same fonts as Linear Algebra.
+
+~~~sh
+python tools/print_physics.py /path/to/fonts
+python tools/catalog.py
+lake build MathBooks.Physics
+python tools/physics.py --update
+python tools/build.py
+~~~
+
+[The declaration report](Year%201/Semester%202/physics/verification.json) records the source lines, printed listings and axiom dependencies. Running the check without `--update` compares the working edition against that report.
 
 ### Rebuild the Year 2 PDFs
 

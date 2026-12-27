@@ -1,5 +1,5 @@
 {
-  "pages": 665,
+  "pages": 673,
   "figures": {
     "2": "For v = (1,\u22122), \u2212v = (\u22121,2) and 2v = (2,\u22124) lie on opposite rays.",
     "3": "Translating the segment by (1,1) carries its midpoint from (2,1) to (3,2).",
@@ -70,191 +70,187 @@
     74,
     79,
     87,
-    92,
-    97,
-    101,
-    107,
-    112,
-    116,
-    118,
-    123,
-    133,
-    139,
-    146,
-    151,
-    159,
-    169,
-    174,
-    177,
-    181,
-    188,
-    192,
-    197,
-    203,
-    208,
-    219,
-    222,
-    224,
-    227,
-    229,
-    234,
-    237,
-    242,
-    246,
-    248,
-    250,
-    252,
-    255,
-    257,
-    261,
-    263,
-    265,
-    268,
-    270,
-    272,
-    274,
-    276,
-    278,
-    280,
-    283,
-    285,
-    287,
-    290,
-    293,
-    296,
-    298,
-    300,
-    303,
-    306,
-    309,
-    312,
-    314,
-    317,
-    320,
-    323,
-    326,
-    329,
-    332,
-    334,
-    336,
-    338,
-    341,
-    344,
-    346,
-    348,
-    350,
-    352,
-    354,
-    357,
-    359,
-    362,
-    364,
-    366,
-    368,
-    370,
-    372,
-    374,
-    376,
-    379,
-    381,
-    383,
-    385,
-    388,
-    390,
-    392,
-    394,
-    396,
-    399,
-    401,
-    403,
-    406,
-    408,
-    411,
-    414,
+    93,
+    98,
+    102,
+    108,
+    113,
+    117,
+    119,
+    124,
+    134,
+    140,
+    147,
+    152,
+    160,
+    170,
+    175,
+    178,
+    182,
+    189,
+    193,
+    198,
+    204,
+    209,
+    220,
+    223,
+    225,
+    228,
+    230,
+    235,
+    238,
+    243,
+    247,
+    249,
+    251,
+    253,
+    256,
+    258,
+    262,
+    264,
+    266,
+    269,
+    271,
+    273,
+    275,
+    277,
+    279,
+    281,
+    284,
+    286,
+    288,
+    291,
+    294,
+    297,
+    299,
+    301,
+    304,
+    307,
+    310,
+    313,
+    315,
+    318,
+    321,
+    324,
+    327,
+    330,
+    333,
+    335,
+    337,
+    339,
+    342,
+    345,
+    347,
+    349,
+    351,
+    353,
+    355,
+    358,
+    360,
+    363,
+    365,
+    367,
+    369,
+    371,
+    373,
+    375,
+    377,
+    380,
+    382,
+    384,
+    386,
+    389,
+    391,
+    393,
+    395,
+    397,
+    400,
+    402,
+    404,
+    407,
+    409,
+    412,
     416,
-    419
+    420,
+    423
   ],
-  "verification": 642,
+  "verification": 650,
   "exercises": 629,
   "workshops": 72,
   "labs": 80,
   "solutions": [
-    427,
-    428,
     431,
     432,
-    433,
-    434,
     435,
+    436,
     437,
     438,
-    440,
+    439,
     441,
     442,
     444,
+    445,
     446,
     448,
     450,
-    453,
-    455,
+    452,
+    454,
     457,
     459,
     461,
     463,
-    464,
     465,
     467,
+    468,
+    469,
     471,
-    473,
     475,
-    478,
-    481,
+    477,
+    479,
+    482,
     485,
-    487,
-    488,
     489,
+    491,
     492,
     493,
-    495,
-    498,
-    500,
-    503,
+    496,
+    497,
+    499,
+    502,
     504,
-    505,
     507,
     508,
-    510,
+    509,
     511,
-    513,
+    512,
+    514,
     515,
-    516,
     517,
-    518,
     519,
     520,
+    521,
     522,
     523,
     524,
-    525,
     526,
+    527,
     528,
     529,
     530,
-    531,
     532,
+    533,
     534,
     535,
     536,
-    537,
     538,
     539,
     540,
     541,
     542,
+    543,
     544,
     545,
     546,
-    547,
     548,
     549,
     550,
@@ -264,2558 +260,2562 @@
     554,
     555,
     556,
+    557,
     558,
     559,
     560,
     562,
     563,
     564,
-    565,
     566,
     567,
     568,
     569,
     570,
+    571,
     572,
     573,
     574,
-    575,
     576,
     577,
     578,
+    579,
     580,
     581,
     582,
     584,
     585,
-    587,
+    586,
+    588,
     589,
-    590,
     591,
-    592,
     593,
     594,
+    595,
     596,
     597,
     598,
-    599
+    600,
+    601,
+    602,
+    603
   ],
   "problems": {
     "1.1": {
       "question": 21,
-      "solution": 427
+      "solution": 431
     },
     "1.2": {
       "question": 21,
-      "solution": 427
+      "solution": 431
     },
     "1.3": {
       "question": 21,
-      "solution": 427
+      "solution": 431
     },
     "1.4": {
       "question": 21,
-      "solution": 427
+      "solution": 431
     },
     "1.5": {
       "question": 22,
-      "solution": 428
+      "solution": 432
     },
     "1.6": {
       "question": 22,
-      "solution": 428
+      "solution": 432
     },
     "2.1": {
       "question": 24,
-      "solution": 428
+      "solution": 432
     },
     "2.2": {
       "question": 24,
-      "solution": 428
+      "solution": 432
     },
     "2.3": {
       "question": 24,
-      "solution": 429
+      "solution": 433
     },
     "2.4": {
       "question": 24,
-      "solution": 429
+      "solution": 433
     },
     "2.5": {
       "question": 24,
-      "solution": 429
+      "solution": 433
     },
     "2.6": {
       "question": 25,
-      "solution": 429
+      "solution": 433
     },
     "2.7": {
       "question": 25,
-      "solution": 429
+      "solution": 433
     },
     "2.8": {
       "question": 27,
-      "solution": 430
+      "solution": 434
     },
     "2.9": {
       "question": 27,
-      "solution": 430
+      "solution": 434
     },
     "2.10": {
       "question": 28,
-      "solution": 430
+      "solution": 434
     },
     "2.11": {
       "question": 28,
-      "solution": 430
+      "solution": 434
     },
     "3.1": {
       "question": 30,
-      "solution": 431
+      "solution": 435
     },
     "3.2": {
       "question": 30,
-      "solution": 431
+      "solution": 435
     },
     "3.3": {
       "question": 30,
-      "solution": 431
+      "solution": 435
     },
     "3.4": {
       "question": 30,
-      "solution": 431
+      "solution": 435
     },
     "4.1": {
       "question": 32,
-      "solution": 432
+      "solution": 436
     },
     "4.2": {
       "question": 32,
-      "solution": 432
+      "solution": 436
     },
     "4.3": {
       "question": 33,
-      "solution": 432
+      "solution": 436
     },
     "4.4": {
       "question": 33,
-      "solution": 432
+      "solution": 436
     },
     "5.1": {
       "question": 37,
-      "solution": 433
+      "solution": 437
     },
     "5.2": {
       "question": 37,
-      "solution": 433
+      "solution": 437
     },
     "5.3": {
       "question": 38,
-      "solution": 433
+      "solution": 437
     },
     "5.4": {
       "question": 38,
-      "solution": 434
+      "solution": 438
     },
     "6.1": {
       "question": 40,
-      "solution": 434
+      "solution": 438
     },
     "6.2": {
       "question": 40,
-      "solution": 434
+      "solution": 438
     },
     "6.3": {
       "question": 40,
-      "solution": 434
+      "solution": 438
     },
     "6.4": {
       "question": 40,
-      "solution": 435
+      "solution": 439
     },
     "6.5": {
       "question": 40,
-      "solution": 435
+      "solution": 439
     },
     "7.1": {
       "question": 42,
-      "solution": 435
+      "solution": 439
     },
     "7.2": {
       "question": 42,
-      "solution": 435
+      "solution": 439
     },
     "7.3": {
       "question": 42,
-      "solution": 436
+      "solution": 440
     },
     "7.4": {
       "question": 42,
-      "solution": 436
+      "solution": 440
     },
     "7.5": {
       "question": 44,
-      "solution": 436
+      "solution": 440
     },
     "7.6": {
       "question": 44,
-      "solution": 436
+      "solution": 440
     },
     "8.1": {
       "question": 46,
-      "solution": 437
+      "solution": 441
     },
     "8.2": {
       "question": 46,
-      "solution": 437
+      "solution": 441
     },
     "8.3": {
       "question": 46,
-      "solution": 437
+      "solution": 441
     },
     "8.4": {
       "question": 46,
-      "solution": 437
+      "solution": 441
     },
     "8.5": {
       "question": 48,
-      "solution": 438
+      "solution": 442
     },
     "8.6": {
       "question": 48,
-      "solution": 438
+      "solution": 442
     },
     "9.1": {
       "question": 50,
-      "solution": 438
+      "solution": 442
     },
     "9.2": {
       "question": 50,
-      "solution": 438
+      "solution": 442
     },
     "9.3": {
       "question": 50,
-      "solution": 439
+      "solution": 443
     },
     "9.4": {
       "question": 50,
-      "solution": 439
+      "solution": 443
     },
     "9.5": {
       "question": 51,
-      "solution": 439
+      "solution": 443
     },
     "9.6": {
       "question": 51,
-      "solution": 439
+      "solution": 443
     },
     "10.1": {
       "question": 53,
-      "solution": 440
+      "solution": 444
     },
     "10.2": {
       "question": 53,
-      "solution": 440
+      "solution": 444
     },
     "10.3": {
       "question": 53,
-      "solution": 440
+      "solution": 444
     },
     "10.4": {
       "question": 53,
-      "solution": 440
+      "solution": 444
     },
     "11.1": {
       "question": 55,
-      "solution": 441
+      "solution": 445
     },
     "11.2": {
       "question": 55,
-      "solution": 441
+      "solution": 445
     },
     "11.3": {
       "question": 55,
-      "solution": 441
+      "solution": 445
     },
     "11.4": {
       "question": 55,
-      "solution": 441
+      "solution": 445
     },
     "11.5": {
       "question": 57,
-      "solution": 442
+      "solution": 446
     },
     "11.6": {
       "question": 57,
-      "solution": 442
+      "solution": 446
     },
     "12.1": {
       "question": 59,
-      "solution": 442
+      "solution": 446
     },
     "12.2": {
       "question": 59,
-      "solution": 442
+      "solution": 446
     },
     "12.3": {
       "question": 59,
-      "solution": 443
+      "solution": 447
     },
     "12.4": {
       "question": 59,
-      "solution": 443
+      "solution": 447
     },
     "12.5": {
       "question": 61,
-      "solution": 443
+      "solution": 447
     },
     "12.6": {
       "question": 61,
-      "solution": 443
+      "solution": 447
     },
     "13.1": {
       "question": 64,
-      "solution": 444
+      "solution": 448
     },
     "13.2": {
       "question": 64,
-      "solution": 444
+      "solution": 448
     },
     "13.3": {
       "question": 64,
-      "solution": 444
+      "solution": 448
     },
     "13.4": {
       "question": 64,
-      "solution": 444
+      "solution": 448
     },
     "13.5": {
       "question": 66,
-      "solution": 445
+      "solution": 449
     },
     "13.6": {
       "question": 66,
-      "solution": 445
+      "solution": 449
     },
     "13.7": {
       "question": 67,
-      "solution": 445
+      "solution": 449
     },
     "13.8": {
       "question": 67,
-      "solution": 445
+      "solution": 449
     },
     "13.9": {
       "question": 67,
-      "solution": 446
+      "solution": 450
     },
     "14.1": {
       "question": 70,
-      "solution": 446
+      "solution": 450
     },
     "14.2": {
       "question": 70,
-      "solution": 446
+      "solution": 450
     },
     "14.3": {
       "question": 70,
-      "solution": 446
+      "solution": 450
     },
     "14.4": {
       "question": 70,
-      "solution": 447
+      "solution": 451
     },
     "14.5": {
       "question": 71,
-      "solution": 447
+      "solution": 451
     },
     "14.6": {
       "question": 71,
-      "solution": 447
+      "solution": 451
     },
     "14.7": {
       "question": 73,
-      "solution": 447
+      "solution": 451
     },
     "14.8": {
       "question": 73,
-      "solution": 448
+      "solution": 452
     },
     "15.1": {
       "question": 75,
-      "solution": 448
+      "solution": 452
     },
     "15.2": {
       "question": 75,
-      "solution": 448
+      "solution": 452
     },
     "15.3": {
       "question": 75,
-      "solution": 449
+      "solution": 453
     },
     "15.4": {
       "question": 75,
-      "solution": 449
+      "solution": 453
     },
     "15.5": {
       "question": 76,
-      "solution": 449
+      "solution": 453
     },
     "15.6": {
       "question": 76,
-      "solution": 449
+      "solution": 453
     },
     "15.7": {
       "question": 78,
-      "solution": 450
+      "solution": 454
     },
     "15.8": {
       "question": 78,
-      "solution": 450
+      "solution": 454
     },
     "16.1": {
       "question": 80,
-      "solution": 450
+      "solution": 454
     },
     "16.2": {
       "question": 80,
-      "solution": 450
+      "solution": 454
     },
     "16.3": {
       "question": 80,
-      "solution": 451
+      "solution": 455
     },
     "16.4": {
       "question": 80,
-      "solution": 451
+      "solution": 455
     },
     "16.5": {
       "question": 82,
-      "solution": 451
+      "solution": 455
     },
     "16.6": {
       "question": 82,
-      "solution": 451
+      "solution": 455
     },
     "16.7": {
       "question": 83,
-      "solution": 452
+      "solution": 456
     },
     "16.8": {
       "question": 83,
-      "solution": 452
+      "solution": 456
     },
     "16.9": {
       "question": 85,
-      "solution": 452
+      "solution": 456
     },
     "16.10": {
       "question": 85,
-      "solution": 452
+      "solution": 456
     },
     "16.11": {
       "question": 86,
-      "solution": 452
+      "solution": 456
     },
     "16.12": {
       "question": 86,
-      "solution": 453
+      "solution": 457
     },
     "17.1": {
       "question": 89,
-      "solution": 453
+      "solution": 457
     },
     "17.2": {
       "question": 89,
-      "solution": 453
+      "solution": 457
     },
     "17.3": {
       "question": 89,
-      "solution": 454
+      "solution": 458
     },
     "17.4": {
       "question": 89,
-      "solution": 454
+      "solution": 458
     },
     "17.5": {
       "question": 91,
-      "solution": 454
+      "solution": 458
     },
     "17.6": {
       "question": 91,
-      "solution": 455
+      "solution": 459
     },
     "18.1": {
-      "question": 94,
-      "solution": 455
+      "question": 95,
+      "solution": 459
     },
     "18.2": {
-      "question": 94,
-      "solution": 455
+      "question": 95,
+      "solution": 459
     },
     "18.3": {
-      "question": 94,
-      "solution": 455
+      "question": 95,
+      "solution": 459
     },
     "18.4": {
-      "question": 94,
-      "solution": 456
+      "question": 95,
+      "solution": 460
     },
     "18.5": {
-      "question": 96,
-      "solution": 456
+      "question": 97,
+      "solution": 460
     },
     "18.6": {
-      "question": 96,
-      "solution": 456
+      "question": 97,
+      "solution": 460
     },
     "19.1": {
-      "question": 98,
-      "solution": 457
+      "question": 99,
+      "solution": 461
     },
     "19.2": {
-      "question": 98,
-      "solution": 457
+      "question": 99,
+      "solution": 461
     },
     "19.3": {
-      "question": 98,
-      "solution": 458
+      "question": 99,
+      "solution": 462
     },
     "19.4": {
-      "question": 99,
-      "solution": 458
+      "question": 100,
+      "solution": 462
     },
     "19.5": {
-      "question": 100,
-      "solution": 458
+      "question": 101,
+      "solution": 462
     },
     "19.6": {
-      "question": 100,
-      "solution": 458
+      "question": 101,
+      "solution": 462
     },
     "20.1": {
-      "question": 102,
-      "solution": 459
+      "question": 103,
+      "solution": 463
     },
     "20.2": {
-      "question": 102,
-      "solution": 459
+      "question": 103,
+      "solution": 463
     },
     "20.3": {
-      "question": 102,
-      "solution": 459
+      "question": 103,
+      "solution": 463
     },
     "20.4": {
-      "question": 102,
-      "solution": 459
+      "question": 103,
+      "solution": 463
     },
     "20.5": {
-      "question": 104,
-      "solution": 460
+      "question": 105,
+      "solution": 464
     },
     "20.6": {
-      "question": 104,
-      "solution": 460
+      "question": 105,
+      "solution": 464
     },
     "20.7": {
-      "question": 106,
-      "solution": 460
+      "question": 107,
+      "solution": 464
     },
     "20.8": {
-      "question": 106,
-      "solution": 460
+      "question": 107,
+      "solution": 464
     },
     "21.1": {
-      "question": 108,
-      "solution": 461
+      "question": 109,
+      "solution": 465
     },
     "21.2": {
-      "question": 108,
-      "solution": 461
+      "question": 109,
+      "solution": 465
     },
     "21.3": {
-      "question": 108,
-      "solution": 461
+      "question": 109,
+      "solution": 465
     },
     "21.4": {
-      "question": 108,
-      "solution": 461
+      "question": 109,
+      "solution": 465
     },
     "21.5": {
-      "question": 110,
-      "solution": 461
+      "question": 111,
+      "solution": 465
     },
     "21.6": {
-      "question": 110,
-      "solution": 462
+      "question": 111,
+      "solution": 466
     },
     "21.7": {
-      "question": 111,
-      "solution": 462
+      "question": 112,
+      "solution": 466
     },
     "21.8": {
-      "question": 111,
-      "solution": 462
+      "question": 112,
+      "solution": 466
     },
     "22.1": {
-      "question": 113,
-      "solution": 463
+      "question": 114,
+      "solution": 467
     },
     "22.2": {
-      "question": 113,
-      "solution": 463
+      "question": 114,
+      "solution": 467
     },
     "22.3": {
-      "question": 113,
-      "solution": 463
+      "question": 114,
+      "solution": 467
     },
     "22.4": {
-      "question": 113,
-      "solution": 463
+      "question": 114,
+      "solution": 467
     },
     "22.5": {
-      "question": 115,
-      "solution": 464
+      "question": 116,
+      "solution": 468
     },
     "22.6": {
-      "question": 115,
-      "solution": 464
+      "question": 116,
+      "solution": 468
     },
     "23.1": {
-      "question": 117,
-      "solution": 464
+      "question": 118,
+      "solution": 468
     },
     "23.2": {
-      "question": 117,
-      "solution": 464
+      "question": 118,
+      "solution": 468
     },
     "23.3": {
-      "question": 117,
-      "solution": 465
+      "question": 118,
+      "solution": 469
     },
     "23.4": {
-      "question": 117,
-      "solution": 465
+      "question": 118,
+      "solution": 469
     },
     "24.1": {
-      "question": 119,
-      "solution": 465
+      "question": 120,
+      "solution": 469
     },
     "24.2": {
-      "question": 119,
-      "solution": 465
+      "question": 120,
+      "solution": 469
     },
     "24.3": {
-      "question": 119,
-      "solution": 466
+      "question": 120,
+      "solution": 470
     },
     "24.4": {
-      "question": 119,
-      "solution": 466
+      "question": 120,
+      "solution": 470
     },
     "24.5": {
-      "question": 121,
-      "solution": 466
+      "question": 122,
+      "solution": 470
     },
     "24.6": {
-      "question": 121,
-      "solution": 466
+      "question": 122,
+      "solution": 470
     },
     "24.7": {
-      "question": 122,
-      "solution": 466
+      "question": 123,
+      "solution": 470
     },
     "24.8": {
-      "question": 122,
-      "solution": 467
+      "question": 123,
+      "solution": 471
     },
     "25.1": {
-      "question": 124,
-      "solution": 467
+      "question": 125,
+      "solution": 471
     },
     "25.2": {
-      "question": 124,
-      "solution": 467
+      "question": 125,
+      "solution": 471
     },
     "25.3": {
-      "question": 124,
-      "solution": 467
+      "question": 125,
+      "solution": 471
     },
     "25.4": {
-      "question": 124,
-      "solution": 468
+      "question": 125,
+      "solution": 472
     },
     "25.5": {
-      "question": 125,
-      "solution": 468
+      "question": 126,
+      "solution": 472
     },
     "25.6": {
-      "question": 125,
-      "solution": 468
+      "question": 126,
+      "solution": 472
     },
     "25.7": {
-      "question": 127,
-      "solution": 468
+      "question": 128,
+      "solution": 472
     },
     "25.8": {
-      "question": 127,
-      "solution": 469
+      "question": 128,
+      "solution": 473
     },
     "25.9": {
-      "question": 129,
-      "solution": 469
+      "question": 130,
+      "solution": 473
     },
     "25.10": {
-      "question": 129,
-      "solution": 469
+      "question": 130,
+      "solution": 473
     },
     "25.11": {
-      "question": 130,
-      "solution": 469
+      "question": 131,
+      "solution": 473
     },
     "25.12": {
-      "question": 130,
-      "solution": 470
+      "question": 131,
+      "solution": 474
     },
     "25.13": {
-      "question": 132,
-      "solution": 470
+      "question": 133,
+      "solution": 474
     },
     "25.14": {
-      "question": 132,
-      "solution": 470
+      "question": 133,
+      "solution": 474
     },
     "26.1": {
-      "question": 134,
-      "solution": 471
+      "question": 135,
+      "solution": 475
     },
     "26.2": {
-      "question": 134,
-      "solution": 471
+      "question": 135,
+      "solution": 475
     },
     "26.3": {
-      "question": 134,
-      "solution": 471
+      "question": 135,
+      "solution": 475
     },
     "26.4": {
-      "question": 135,
-      "solution": 471
+      "question": 136,
+      "solution": 475
     },
     "26.5": {
-      "question": 136,
-      "solution": 472
+      "question": 137,
+      "solution": 476
     },
     "26.6": {
-      "question": 136,
-      "solution": 472
+      "question": 137,
+      "solution": 476
     },
     "26.7": {
-      "question": 138,
-      "solution": 472
+      "question": 139,
+      "solution": 476
     },
     "26.8": {
-      "question": 138,
-      "solution": 472
+      "question": 139,
+      "solution": 476
     },
     "27.1": {
-      "question": 140,
-      "solution": 473
+      "question": 141,
+      "solution": 477
     },
     "27.2": {
-      "question": 140,
-      "solution": 473
+      "question": 141,
+      "solution": 477
     },
     "27.3": {
-      "question": 140,
-      "solution": 473
+      "question": 141,
+      "solution": 477
     },
     "27.4": {
-      "question": 140,
-      "solution": 473
+      "question": 141,
+      "solution": 477
     },
     "27.5": {
-      "question": 141,
-      "solution": 474
+      "question": 142,
+      "solution": 478
     },
     "27.6": {
-      "question": 141,
-      "solution": 474
+      "question": 142,
+      "solution": 478
     },
     "27.7": {
-      "question": 143,
-      "solution": 474
+      "question": 144,
+      "solution": 478
     },
     "27.8": {
-      "question": 143,
-      "solution": 474
+      "question": 144,
+      "solution": 478
     },
     "27.9": {
-      "question": 145,
-      "solution": 475
+      "question": 146,
+      "solution": 479
     },
     "27.10": {
-      "question": 145,
-      "solution": 475
+      "question": 146,
+      "solution": 479
     },
     "28.1": {
-      "question": 147,
-      "solution": 475
+      "question": 148,
+      "solution": 479
     },
     "28.2": {
-      "question": 147,
-      "solution": 476
+      "question": 148,
+      "solution": 480
     },
     "28.3": {
-      "question": 147,
-      "solution": 476
+      "question": 148,
+      "solution": 480
     },
     "28.4": {
-      "question": 147,
-      "solution": 476
+      "question": 148,
+      "solution": 480
     },
     "28.5": {
-      "question": 148,
-      "solution": 476
+      "question": 149,
+      "solution": 480
     },
     "28.6": {
-      "question": 148,
-      "solution": 477
+      "question": 149,
+      "solution": 481
     },
     "28.7": {
-      "question": 150,
-      "solution": 477
+      "question": 151,
+      "solution": 481
     },
     "28.8": {
-      "question": 150,
-      "solution": 477
+      "question": 151,
+      "solution": 481
     },
     "29.1": {
-      "question": 153,
-      "solution": 478
+      "question": 154,
+      "solution": 482
     },
     "29.2": {
-      "question": 153,
-      "solution": 478
+      "question": 154,
+      "solution": 482
     },
     "29.3": {
-      "question": 153,
-      "solution": 478
+      "question": 154,
+      "solution": 482
     },
     "29.4": {
-      "question": 153,
-      "solution": 479
+      "question": 154,
+      "solution": 483
     },
     "29.5": {
-      "question": 154,
-      "solution": 479
+      "question": 155,
+      "solution": 483
     },
     "29.6": {
-      "question": 154,
-      "solution": 479
+      "question": 155,
+      "solution": 483
     },
     "29.7": {
-      "question": 156,
-      "solution": 479
+      "question": 157,
+      "solution": 483
     },
     "29.8": {
-      "question": 156,
-      "solution": 480
+      "question": 157,
+      "solution": 484
     },
     "29.9": {
-      "question": 158,
-      "solution": 480
+      "question": 159,
+      "solution": 484
     },
     "29.10": {
-      "question": 158,
-      "solution": 480
+      "question": 159,
+      "solution": 484
     },
     "30.1": {
-      "question": 160,
-      "solution": 481
+      "question": 161,
+      "solution": 485
     },
     "30.2": {
-      "question": 160,
-      "solution": 481
+      "question": 161,
+      "solution": 485
     },
     "30.3": {
-      "question": 161,
-      "solution": 481
+      "question": 162,
+      "solution": 485
     },
     "30.4": {
-      "question": 161,
-      "solution": 482
+      "question": 162,
+      "solution": 486
     },
     "30.5": {
-      "question": 162,
-      "solution": 482
+      "question": 163,
+      "solution": 486
     },
     "30.6": {
-      "question": 162,
-      "solution": 482
+      "question": 163,
+      "solution": 486
     },
     "30.7": {
-      "question": 163,
-      "solution": 482
+      "question": 164,
+      "solution": 486
     },
     "30.8": {
-      "question": 163,
-      "solution": 483
+      "question": 164,
+      "solution": 487
     },
     "30.9": {
-      "question": 165,
-      "solution": 483
+      "question": 166,
+      "solution": 487
     },
     "30.10": {
-      "question": 165,
-      "solution": 483
+      "question": 166,
+      "solution": 487
     },
     "30.11": {
-      "question": 166,
-      "solution": 483
+      "question": 167,
+      "solution": 487
     },
     "30.12": {
-      "question": 166,
-      "solution": 484
+      "question": 167,
+      "solution": 488
     },
     "30.13": {
-      "question": 168,
-      "solution": 484
+      "question": 169,
+      "solution": 488
     },
     "30.14": {
-      "question": 168,
-      "solution": 484
+      "question": 169,
+      "solution": 488
     },
     "31.1": {
-      "question": 170,
-      "solution": 485
+      "question": 171,
+      "solution": 489
     },
     "31.2": {
-      "question": 170,
-      "solution": 485
+      "question": 171,
+      "solution": 489
     },
     "31.3": {
-      "question": 170,
-      "solution": 485
+      "question": 171,
+      "solution": 489
     },
     "31.4": {
-      "question": 170,
-      "solution": 485
+      "question": 171,
+      "solution": 489
     },
     "31.5": {
-      "question": 171,
-      "solution": 486
+      "question": 172,
+      "solution": 490
     },
     "31.6": {
-      "question": 171,
-      "solution": 486
+      "question": 172,
+      "solution": 490
     },
     "31.7": {
-      "question": 173,
-      "solution": 486
+      "question": 174,
+      "solution": 490
     },
     "31.8": {
-      "question": 173,
-      "solution": 486
+      "question": 174,
+      "solution": 490
     },
     "32.1": {
-      "question": 176,
-      "solution": 487
+      "question": 177,
+      "solution": 491
     },
     "32.2": {
-      "question": 176,
-      "solution": 487
+      "question": 177,
+      "solution": 491
     },
     "32.3": {
-      "question": 176,
-      "solution": 487
+      "question": 177,
+      "solution": 491
     },
     "32.4": {
-      "question": 176,
-      "solution": 487
+      "question": 177,
+      "solution": 491
     },
     "33.1": {
-      "question": 178,
-      "solution": 488
+      "question": 179,
+      "solution": 492
     },
     "33.2": {
-      "question": 178,
-      "solution": 488
+      "question": 179,
+      "solution": 492
     },
     "33.3": {
-      "question": 178,
-      "solution": 488
+      "question": 179,
+      "solution": 492
     },
     "33.4": {
-      "question": 178,
-      "solution": 488
+      "question": 179,
+      "solution": 492
     },
     "33.5": {
-      "question": 180,
-      "solution": 489
+      "question": 181,
+      "solution": 493
     },
     "33.6": {
-      "question": 180,
-      "solution": 489
+      "question": 181,
+      "solution": 493
     },
     "34.1": {
-      "question": 182,
-      "solution": 489
+      "question": 183,
+      "solution": 493
     },
     "34.2": {
-      "question": 182,
-      "solution": 489
+      "question": 183,
+      "solution": 493
     },
     "34.3": {
-      "question": 182,
-      "solution": 490
+      "question": 183,
+      "solution": 494
     },
     "34.4": {
-      "question": 182,
-      "solution": 490
+      "question": 183,
+      "solution": 494
     },
     "34.5": {
-      "question": 184,
-      "solution": 490
+      "question": 185,
+      "solution": 494
     },
     "34.6": {
-      "question": 184,
-      "solution": 490
+      "question": 185,
+      "solution": 494
     },
     "34.7": {
-      "question": 185,
-      "solution": 491
+      "question": 186,
+      "solution": 495
     },
     "34.8": {
-      "question": 185,
-      "solution": 491
+      "question": 186,
+      "solution": 495
     },
     "34.9": {
-      "question": 187,
-      "solution": 491
+      "question": 188,
+      "solution": 495
     },
     "34.10": {
-      "question": 187,
-      "solution": 491
+      "question": 188,
+      "solution": 495
     },
     "35.1": {
-      "question": 189,
-      "solution": 492
+      "question": 190,
+      "solution": 496
     },
     "35.2": {
-      "question": 189,
-      "solution": 492
+      "question": 190,
+      "solution": 496
     },
     "35.3": {
-      "question": 189,
-      "solution": 492
+      "question": 190,
+      "solution": 496
     },
     "35.4": {
-      "question": 189,
-      "solution": 492
+      "question": 190,
+      "solution": 496
     },
     "35.5": {
-      "question": 191,
-      "solution": 493
+      "question": 192,
+      "solution": 497
     },
     "35.6": {
-      "question": 191,
-      "solution": 493
+      "question": 192,
+      "solution": 497
     },
     "36.1": {
-      "question": 192,
-      "solution": 493
+      "question": 193,
+      "solution": 497
     },
     "36.2": {
-      "question": 193,
-      "solution": 494
+      "question": 194,
+      "solution": 498
     },
     "36.3": {
-      "question": 193,
-      "solution": 494
+      "question": 194,
+      "solution": 498
     },
     "36.4": {
-      "question": 193,
-      "solution": 494
+      "question": 194,
+      "solution": 498
     },
     "36.5": {
-      "question": 194,
-      "solution": 494
+      "question": 195,
+      "solution": 498
     },
     "36.6": {
-      "question": 194,
-      "solution": 494
+      "question": 195,
+      "solution": 498
     },
     "36.7": {
-      "question": 196,
-      "solution": 495
+      "question": 197,
+      "solution": 499
     },
     "36.8": {
-      "question": 196,
-      "solution": 495
+      "question": 197,
+      "solution": 499
     },
     "37.1": {
-      "question": 198,
-      "solution": 495
+      "question": 199,
+      "solution": 499
     },
     "37.2": {
-      "question": 198,
-      "solution": 495
+      "question": 199,
+      "solution": 499
     },
     "37.3": {
-      "question": 198,
-      "solution": 496
+      "question": 199,
+      "solution": 500
     },
     "37.4": {
-      "question": 198,
-      "solution": 496
+      "question": 199,
+      "solution": 500
     },
     "37.5": {
-      "question": 199,
-      "solution": 496
+      "question": 200,
+      "solution": 500
     },
     "37.6": {
-      "question": 199,
-      "solution": 496
+      "question": 200,
+      "solution": 500
     },
     "37.7": {
-      "question": 201,
-      "solution": 497
+      "question": 202,
+      "solution": 501
     },
     "37.8": {
-      "question": 201,
-      "solution": 497
+      "question": 202,
+      "solution": 501
     },
     "37.9": {
-      "question": 202,
-      "solution": 497
+      "question": 203,
+      "solution": 501
     },
     "37.10": {
-      "question": 202,
-      "solution": 497
+      "question": 203,
+      "solution": 501
     },
     "38.1": {
-      "question": 204,
-      "solution": 498
+      "question": 205,
+      "solution": 502
     },
     "38.2": {
-      "question": 204,
-      "solution": 498
+      "question": 205,
+      "solution": 502
     },
     "38.3": {
-      "question": 204,
-      "solution": 498
+      "question": 205,
+      "solution": 502
     },
     "38.4": {
-      "question": 204,
-      "solution": 498
+      "question": 205,
+      "solution": 502
     },
     "38.5": {
-      "question": 206,
-      "solution": 498
+      "question": 207,
+      "solution": 502
     },
     "38.6": {
-      "question": 206,
-      "solution": 499
+      "question": 207,
+      "solution": 503
     },
     "38.7": {
-      "question": 207,
-      "solution": 499
+      "question": 208,
+      "solution": 503
     },
     "38.8": {
-      "question": 207,
-      "solution": 499
+      "question": 208,
+      "solution": 503
     },
     "39.1": {
-      "question": 210,
-      "solution": 500
+      "question": 211,
+      "solution": 504
     },
     "39.2": {
-      "question": 210,
-      "solution": 500
+      "question": 211,
+      "solution": 504
     },
     "39.3": {
-      "question": 210,
-      "solution": 500
+      "question": 211,
+      "solution": 504
     },
     "39.4": {
-      "question": 210,
-      "solution": 500
+      "question": 211,
+      "solution": 504
     },
     "39.5": {
-      "question": 212,
-      "solution": 501
+      "question": 213,
+      "solution": 505
     },
     "39.6": {
-      "question": 212,
-      "solution": 501
+      "question": 213,
+      "solution": 505
     },
     "39.7": {
-      "question": 214,
-      "solution": 501
+      "question": 215,
+      "solution": 505
     },
     "39.8": {
-      "question": 214,
-      "solution": 501
+      "question": 215,
+      "solution": 505
     },
     "39.9": {
-      "question": 216,
-      "solution": 502
+      "question": 217,
+      "solution": 506
     },
     "39.10": {
-      "question": 216,
-      "solution": 502
+      "question": 217,
+      "solution": 506
     },
     "39.11": {
-      "question": 217,
-      "solution": 502
+      "question": 218,
+      "solution": 506
     },
     "39.12": {
-      "question": 217,
-      "solution": 502
+      "question": 218,
+      "solution": 506
     },
     "40.1": {
-      "question": 221,
-      "solution": 503
+      "question": 222,
+      "solution": 507
     },
     "40.2": {
-      "question": 221,
-      "solution": 503
+      "question": 222,
+      "solution": 507
     },
     "40.3": {
-      "question": 221,
-      "solution": 503
+      "question": 222,
+      "solution": 507
     },
     "40.4": {
-      "question": 221,
-      "solution": 504
+      "question": 222,
+      "solution": 508
     },
     "41.1": {
-      "question": 223,
-      "solution": 504
+      "question": 224,
+      "solution": 508
     },
     "41.2": {
-      "question": 223,
-      "solution": 504
+      "question": 224,
+      "solution": 508
     },
     "41.3": {
-      "question": 223,
-      "solution": 505
+      "question": 224,
+      "solution": 509
     },
     "41.4": {
-      "question": 223,
-      "solution": 505
+      "question": 224,
+      "solution": 509
     },
     "42.1": {
-      "question": 225,
-      "solution": 505
+      "question": 226,
+      "solution": 509
     },
     "42.2": {
-      "question": 225,
-      "solution": 506
+      "question": 226,
+      "solution": 510
     },
     "42.3": {
-      "question": 226,
-      "solution": 506
+      "question": 227,
+      "solution": 510
     },
     "42.4": {
-      "question": 226,
-      "solution": 506
+      "question": 227,
+      "solution": 510
     },
     "43.1": {
-      "question": 228,
-      "solution": 507
+      "question": 229,
+      "solution": 511
     },
     "43.2": {
-      "question": 228,
-      "solution": 507
+      "question": 229,
+      "solution": 511
     },
     "43.3": {
-      "question": 228,
-      "solution": 507
+      "question": 229,
+      "solution": 511
     },
     "43.4": {
-      "question": 228,
-      "solution": 507
+      "question": 229,
+      "solution": 511
     },
     "44.1": {
-      "question": 230,
-      "solution": 508
+      "question": 231,
+      "solution": 512
     },
     "44.2": {
-      "question": 230,
-      "solution": 508
+      "question": 231,
+      "solution": 512
     },
     "44.3": {
-      "question": 230,
-      "solution": 508
+      "question": 231,
+      "solution": 512
     },
     "44.4": {
-      "question": 230,
-      "solution": 508
+      "question": 231,
+      "solution": 512
     },
     "44.5": {
-      "question": 232,
-      "solution": 509
+      "question": 233,
+      "solution": 513
     },
     "44.6": {
-      "question": 232,
-      "solution": 509
+      "question": 233,
+      "solution": 513
     },
     "44.7": {
-      "question": 233,
-      "solution": 509
+      "question": 234,
+      "solution": 513
     },
     "44.8": {
-      "question": 233,
-      "solution": 509
+      "question": 234,
+      "solution": 513
     },
     "45.1": {
-      "question": 235,
-      "solution": 510
+      "question": 236,
+      "solution": 514
     },
     "45.2": {
-      "question": 236,
-      "solution": 510
+      "question": 237,
+      "solution": 514
     },
     "45.3": {
-      "question": 236,
-      "solution": 510
+      "question": 237,
+      "solution": 514
     },
     "45.4": {
-      "question": 236,
-      "solution": 511
+      "question": 237,
+      "solution": 515
     },
     "46.1": {
-      "question": 238,
-      "solution": 511
+      "question": 239,
+      "solution": 515
     },
     "46.2": {
-      "question": 238,
-      "solution": 511
+      "question": 239,
+      "solution": 515
     },
     "46.3": {
-      "question": 238,
-      "solution": 512
+      "question": 239,
+      "solution": 516
     },
     "46.4": {
-      "question": 238,
-      "solution": 512
+      "question": 239,
+      "solution": 516
     },
     "46.5": {
-      "question": 240,
-      "solution": 512
+      "question": 241,
+      "solution": 516
     },
     "46.6": {
-      "question": 240,
-      "solution": 512
+      "question": 241,
+      "solution": 516
     },
     "46.7": {
-      "question": 241,
-      "solution": 513
+      "question": 242,
+      "solution": 517
     },
     "46.8": {
-      "question": 241,
-      "solution": 513
+      "question": 242,
+      "solution": 517
     },
     "47.1": {
-      "question": 243,
-      "solution": 513
+      "question": 244,
+      "solution": 517
     },
     "47.2": {
-      "question": 243,
-      "solution": 513
+      "question": 244,
+      "solution": 517
     },
     "47.3": {
-      "question": 243,
-      "solution": 514
+      "question": 244,
+      "solution": 518
     },
     "47.4": {
-      "question": 243,
-      "solution": 514
+      "question": 244,
+      "solution": 518
     },
     "47.5": {
-      "question": 245,
-      "solution": 514
+      "question": 246,
+      "solution": 518
     },
     "47.6": {
-      "question": 245,
-      "solution": 514
+      "question": 246,
+      "solution": 518
     },
     "48.1": {
-      "question": 247,
-      "solution": 515
+      "question": 248,
+      "solution": 519
     },
     "48.2": {
-      "question": 247,
-      "solution": 515
+      "question": 248,
+      "solution": 519
     },
     "48.3": {
-      "question": 247,
-      "solution": 515
+      "question": 248,
+      "solution": 519
     },
     "48.4": {
-      "question": 247,
-      "solution": 515
+      "question": 248,
+      "solution": 519
     },
     "49.1": {
-      "question": 249,
-      "solution": 516
+      "question": 250,
+      "solution": 520
     },
     "49.2": {
-      "question": 249,
-      "solution": 516
+      "question": 250,
+      "solution": 520
     },
     "49.3": {
-      "question": 249,
-      "solution": 516
+      "question": 250,
+      "solution": 520
     },
     "49.4": {
-      "question": 249,
-      "solution": 517
+      "question": 250,
+      "solution": 521
     },
     "50.1": {
-      "question": 251,
-      "solution": 517
+      "question": 252,
+      "solution": 521
     },
     "50.2": {
-      "question": 251,
-      "solution": 517
+      "question": 252,
+      "solution": 521
     },
     "50.3": {
-      "question": 251,
-      "solution": 517
+      "question": 252,
+      "solution": 521
     },
     "50.4": {
-      "question": 251,
-      "solution": 518
+      "question": 252,
+      "solution": 522
     },
     "51.1": {
-      "question": 253,
-      "solution": 518
+      "question": 254,
+      "solution": 522
     },
     "51.2": {
-      "question": 254,
-      "solution": 518
+      "question": 255,
+      "solution": 522
     },
     "51.3": {
-      "question": 254,
-      "solution": 519
+      "question": 255,
+      "solution": 523
     },
     "51.4": {
-      "question": 254,
-      "solution": 519
+      "question": 255,
+      "solution": 523
     },
     "52.1": {
-      "question": 255,
-      "solution": 519
+      "question": 256,
+      "solution": 523
     },
     "52.2": {
-      "question": 256,
-      "solution": 519
+      "question": 257,
+      "solution": 523
     },
     "52.3": {
-      "question": 256,
-      "solution": 520
+      "question": 257,
+      "solution": 524
     },
     "52.4": {
-      "question": 256,
-      "solution": 520
+      "question": 257,
+      "solution": 524
     },
     "53.1": {
-      "question": 258,
-      "solution": 520
+      "question": 259,
+      "solution": 524
     },
     "53.2": {
-      "question": 258,
-      "solution": 520
+      "question": 259,
+      "solution": 524
     },
     "53.3": {
-      "question": 258,
-      "solution": 521
+      "question": 259,
+      "solution": 525
     },
     "53.4": {
-      "question": 258,
-      "solution": 521
+      "question": 259,
+      "solution": 525
     },
     "53.5": {
-      "question": 260,
-      "solution": 521
+      "question": 261,
+      "solution": 525
     },
     "53.6": {
-      "question": 260,
-      "solution": 521
+      "question": 261,
+      "solution": 525
     },
     "54.1": {
-      "question": 261,
-      "solution": 522
+      "question": 262,
+      "solution": 526
     },
     "54.2": {
-      "question": 262,
-      "solution": 522
+      "question": 263,
+      "solution": 526
     },
     "54.3": {
-      "question": 262,
-      "solution": 522
+      "question": 263,
+      "solution": 526
     },
     "54.4": {
-      "question": 262,
-      "solution": 522
+      "question": 263,
+      "solution": 526
     },
     "55.1": {
-      "question": 264,
-      "solution": 523
+      "question": 265,
+      "solution": 527
     },
     "55.2": {
-      "question": 264,
-      "solution": 523
+      "question": 265,
+      "solution": 527
     },
     "55.3": {
-      "question": 264,
-      "solution": 523
+      "question": 265,
+      "solution": 527
     },
     "55.4": {
-      "question": 264,
-      "solution": 523
+      "question": 265,
+      "solution": 527
     },
     "56.1": {
-      "question": 266,
-      "solution": 524
+      "question": 267,
+      "solution": 528
     },
     "56.2": {
-      "question": 267,
-      "solution": 524
+      "question": 268,
+      "solution": 528
     },
     "56.3": {
-      "question": 267,
-      "solution": 524
+      "question": 268,
+      "solution": 528
     },
     "56.4": {
-      "question": 267,
-      "solution": 525
+      "question": 268,
+      "solution": 529
     },
     "57.1": {
-      "question": 269,
-      "solution": 525
+      "question": 270,
+      "solution": 529
     },
     "57.2": {
-      "question": 269,
-      "solution": 525
+      "question": 270,
+      "solution": 529
     },
     "57.3": {
-      "question": 269,
-      "solution": 526
+      "question": 270,
+      "solution": 530
     },
     "57.4": {
-      "question": 269,
-      "solution": 526
+      "question": 270,
+      "solution": 530
     },
     "58.1": {
-      "question": 271,
-      "solution": 526
+      "question": 272,
+      "solution": 530
     },
     "58.2": {
-      "question": 271,
-      "solution": 527
+      "question": 272,
+      "solution": 531
     },
     "58.3": {
-      "question": 271,
-      "solution": 527
+      "question": 272,
+      "solution": 531
     },
     "58.4": {
-      "question": 271,
-      "solution": 527
+      "question": 272,
+      "solution": 531
     },
     "59.1": {
-      "question": 273,
-      "solution": 528
+      "question": 274,
+      "solution": 532
     },
     "59.2": {
-      "question": 273,
-      "solution": 528
+      "question": 274,
+      "solution": 532
     },
     "59.3": {
-      "question": 273,
-      "solution": 528
+      "question": 274,
+      "solution": 532
     },
     "59.4": {
-      "question": 273,
-      "solution": 529
+      "question": 274,
+      "solution": 533
     },
     "60.1": {
-      "question": 275,
-      "solution": 529
+      "question": 276,
+      "solution": 533
     },
     "60.2": {
-      "question": 275,
-      "solution": 529
+      "question": 276,
+      "solution": 533
     },
     "60.3": {
-      "question": 275,
-      "solution": 529
+      "question": 276,
+      "solution": 533
     },
     "60.4": {
-      "question": 275,
-      "solution": 530
+      "question": 276,
+      "solution": 534
     },
     "61.1": {
-      "question": 277,
-      "solution": 530
+      "question": 278,
+      "solution": 534
     },
     "61.2": {
-      "question": 277,
-      "solution": 530
+      "question": 278,
+      "solution": 534
     },
     "61.3": {
-      "question": 277,
-      "solution": 530
+      "question": 278,
+      "solution": 534
     },
     "61.4": {
-      "question": 277,
-      "solution": 531
+      "question": 278,
+      "solution": 535
     },
     "62.1": {
-      "question": 279,
-      "solution": 531
+      "question": 280,
+      "solution": 535
     },
     "62.2": {
-      "question": 279,
-      "solution": 531
+      "question": 280,
+      "solution": 535
     },
     "62.3": {
-      "question": 279,
-      "solution": 531
+      "question": 280,
+      "solution": 535
     },
     "62.4": {
-      "question": 279,
-      "solution": 532
+      "question": 280,
+      "solution": 536
     },
     "63.1": {
-      "question": 281,
-      "solution": 532
+      "question": 282,
+      "solution": 536
     },
     "63.2": {
-      "question": 281,
-      "solution": 532
+      "question": 282,
+      "solution": 536
     },
     "63.3": {
-      "question": 282,
-      "solution": 533
+      "question": 283,
+      "solution": 537
     },
     "63.4": {
-      "question": 282,
-      "solution": 533
+      "question": 283,
+      "solution": 537
     },
     "64.1": {
-      "question": 284,
-      "solution": 534
+      "question": 285,
+      "solution": 538
     },
     "64.2": {
-      "question": 284,
-      "solution": 534
+      "question": 285,
+      "solution": 538
     },
     "64.3": {
-      "question": 284,
-      "solution": 534
+      "question": 285,
+      "solution": 538
     },
     "64.4": {
-      "question": 284,
-      "solution": 534
+      "question": 285,
+      "solution": 538
     },
     "65.1": {
-      "question": 286,
-      "solution": 535
+      "question": 287,
+      "solution": 539
     },
     "65.2": {
-      "question": 286,
-      "solution": 535
+      "question": 287,
+      "solution": 539
     },
     "65.3": {
-      "question": 286,
-      "solution": 535
+      "question": 287,
+      "solution": 539
     },
     "65.4": {
-      "question": 286,
-      "solution": 535
+      "question": 287,
+      "solution": 539
     },
     "66.1": {
-      "question": 288,
-      "solution": 536
+      "question": 289,
+      "solution": 540
     },
     "66.2": {
-      "question": 289,
-      "solution": 536
+      "question": 290,
+      "solution": 540
     },
     "66.3": {
-      "question": 289,
-      "solution": 536
+      "question": 290,
+      "solution": 540
     },
     "66.4": {
-      "question": 289,
-      "solution": 536
+      "question": 290,
+      "solution": 540
     },
     "67.1": {
-      "question": 291,
-      "solution": 537
+      "question": 292,
+      "solution": 541
     },
     "67.2": {
-      "question": 292,
-      "solution": 537
+      "question": 293,
+      "solution": 541
     },
     "67.3": {
-      "question": 292,
-      "solution": 537
+      "question": 293,
+      "solution": 541
     },
     "67.4": {
-      "question": 292,
-      "solution": 538
+      "question": 293,
+      "solution": 542
     },
     "68.1": {
-      "question": 294,
-      "solution": 538
+      "question": 295,
+      "solution": 542
     },
     "68.2": {
-      "question": 295,
-      "solution": 538
+      "question": 296,
+      "solution": 542
     },
     "68.3": {
-      "question": 295,
-      "solution": 539
+      "question": 296,
+      "solution": 543
     },
     "68.4": {
-      "question": 295,
-      "solution": 539
+      "question": 296,
+      "solution": 543
     },
     "69.1": {
-      "question": 296,
-      "solution": 539
+      "question": 297,
+      "solution": 543
     },
     "69.2": {
-      "question": 297,
-      "solution": 539
+      "question": 298,
+      "solution": 543
     },
     "69.3": {
-      "question": 297,
-      "solution": 540
+      "question": 298,
+      "solution": 544
     },
     "69.4": {
-      "question": 297,
-      "solution": 540
+      "question": 298,
+      "solution": 544
     },
     "70.1": {
-      "question": 298,
-      "solution": 540
+      "question": 299,
+      "solution": 544
     },
     "70.2": {
-      "question": 299,
-      "solution": 540
+      "question": 300,
+      "solution": 544
     },
     "70.3": {
-      "question": 299,
-      "solution": 541
+      "question": 300,
+      "solution": 545
     },
     "70.4": {
-      "question": 299,
-      "solution": 541
+      "question": 300,
+      "solution": 545
     },
     "71.1": {
-      "question": 302,
-      "solution": 541
+      "question": 303,
+      "solution": 545
     },
     "71.2": {
-      "question": 302,
-      "solution": 541
+      "question": 303,
+      "solution": 545
     },
     "71.3": {
-      "question": 302,
-      "solution": 542
+      "question": 303,
+      "solution": 546
     },
     "71.4": {
-      "question": 302,
-      "solution": 542
+      "question": 303,
+      "solution": 546
     },
     "72.1": {
-      "question": 305,
-      "solution": 542
+      "question": 306,
+      "solution": 546
     },
     "72.2": {
-      "question": 305,
-      "solution": 543
+      "question": 306,
+      "solution": 547
     },
     "72.3": {
-      "question": 305,
-      "solution": 543
+      "question": 306,
+      "solution": 547
     },
     "72.4": {
-      "question": 305,
-      "solution": 543
+      "question": 306,
+      "solution": 547
     },
     "73.1": {
-      "question": 307,
-      "solution": 544
+      "question": 308,
+      "solution": 548
     },
     "73.2": {
-      "question": 308,
-      "solution": 544
+      "question": 309,
+      "solution": 548
     },
     "73.3": {
-      "question": 308,
-      "solution": 544
+      "question": 309,
+      "solution": 548
     },
     "73.4": {
-      "question": 308,
-      "solution": 544
+      "question": 309,
+      "solution": 548
     },
     "74.1": {
-      "question": 310,
-      "solution": 545
+      "question": 311,
+      "solution": 549
     },
     "74.2": {
-      "question": 311,
-      "solution": 545
+      "question": 312,
+      "solution": 549
     },
     "74.3": {
-      "question": 311,
-      "solution": 545
+      "question": 312,
+      "solution": 549
     },
     "74.4": {
-      "question": 311,
-      "solution": 545
+      "question": 312,
+      "solution": 549
     },
     "75.1": {
-      "question": 313,
-      "solution": 546
+      "question": 314,
+      "solution": 550
     },
     "75.2": {
-      "question": 313,
-      "solution": 546
+      "question": 314,
+      "solution": 550
     },
     "75.3": {
-      "question": 313,
-      "solution": 546
+      "question": 314,
+      "solution": 550
     },
     "75.4": {
-      "question": 313,
-      "solution": 546
+      "question": 314,
+      "solution": 550
     },
     "76.1": {
-      "question": 315,
-      "solution": 547
+      "question": 316,
+      "solution": 551
     },
     "76.2": {
-      "question": 316,
-      "solution": 547
+      "question": 317,
+      "solution": 551
     },
     "76.3": {
-      "question": 316,
-      "solution": 547
+      "question": 317,
+      "solution": 551
     },
     "76.4": {
-      "question": 316,
-      "solution": 547
+      "question": 317,
+      "solution": 551
     },
     "77.1": {
-      "question": 318,
-      "solution": 548
+      "question": 319,
+      "solution": 552
     },
     "77.2": {
-      "question": 319,
-      "solution": 548
+      "question": 320,
+      "solution": 552
     },
     "77.3": {
-      "question": 319,
-      "solution": 548
+      "question": 320,
+      "solution": 552
     },
     "77.4": {
-      "question": 319,
-      "solution": 549
+      "question": 320,
+      "solution": 553
     },
     "78.1": {
-      "question": 321,
-      "solution": 549
+      "question": 322,
+      "solution": 553
     },
     "78.2": {
-      "question": 322,
-      "solution": 549
+      "question": 323,
+      "solution": 553
     },
     "78.3": {
-      "question": 322,
-      "solution": 550
+      "question": 323,
+      "solution": 554
     },
     "78.4": {
-      "question": 322,
-      "solution": 550
+      "question": 323,
+      "solution": 554
     },
     "79.1": {
-      "question": 324,
-      "solution": 550
+      "question": 325,
+      "solution": 554
     },
     "79.2": {
-      "question": 325,
-      "solution": 550
+      "question": 326,
+      "solution": 554
     },
     "79.3": {
-      "question": 325,
-      "solution": 550
+      "question": 326,
+      "solution": 554
     },
     "79.4": {
-      "question": 325,
-      "solution": 551
+      "question": 326,
+      "solution": 555
     },
     "80.1": {
-      "question": 327,
-      "solution": 551
+      "question": 328,
+      "solution": 555
     },
     "80.2": {
-      "question": 328,
-      "solution": 551
+      "question": 329,
+      "solution": 555
     },
     "80.3": {
-      "question": 328,
-      "solution": 551
+      "question": 329,
+      "solution": 555
     },
     "80.4": {
-      "question": 328,
-      "solution": 552
+      "question": 329,
+      "solution": 556
     },
     "81.1": {
-      "question": 330,
-      "solution": 552
+      "question": 331,
+      "solution": 556
     },
     "81.2": {
-      "question": 331,
-      "solution": 552
+      "question": 332,
+      "solution": 556
     },
     "81.3": {
-      "question": 331,
-      "solution": 552
+      "question": 332,
+      "solution": 556
     },
     "81.4": {
-      "question": 331,
-      "solution": 553
+      "question": 332,
+      "solution": 557
     },
     "82.1": {
-      "question": 333,
-      "solution": 553
+      "question": 334,
+      "solution": 557
     },
     "82.2": {
-      "question": 333,
-      "solution": 553
+      "question": 334,
+      "solution": 557
     },
     "82.3": {
-      "question": 333,
-      "solution": 554
+      "question": 334,
+      "solution": 558
     },
     "82.4": {
-      "question": 333,
-      "solution": 554
+      "question": 334,
+      "solution": 558
     },
     "83.1": {
-      "question": 335,
-      "solution": 554
+      "question": 336,
+      "solution": 558
     },
     "83.2": {
-      "question": 335,
-      "solution": 554
+      "question": 336,
+      "solution": 558
     },
     "83.3": {
-      "question": 335,
-      "solution": 555
+      "question": 336,
+      "solution": 559
     },
     "83.4": {
-      "question": 335,
-      "solution": 555
+      "question": 336,
+      "solution": 559
     },
     "84.1": {
-      "question": 337,
-      "solution": 555
+      "question": 338,
+      "solution": 559
     },
     "84.2": {
-      "question": 337,
-      "solution": 555
+      "question": 338,
+      "solution": 559
     },
     "84.3": {
-      "question": 337,
-      "solution": 556
+      "question": 338,
+      "solution": 560
     },
     "84.4": {
-      "question": 337,
-      "solution": 556
+      "question": 338,
+      "solution": 560
     },
     "85.1": {
-      "question": 339,
-      "solution": 556
+      "question": 340,
+      "solution": 560
     },
     "85.2": {
-      "question": 340,
-      "solution": 557
+      "question": 341,
+      "solution": 561
     },
     "85.3": {
-      "question": 340,
-      "solution": 557
+      "question": 341,
+      "solution": 561
     },
     "85.4": {
-      "question": 340,
-      "solution": 557
+      "question": 341,
+      "solution": 561
     },
     "86.1": {
-      "question": 342,
-      "solution": 558
+      "question": 343,
+      "solution": 562
     },
     "86.2": {
-      "question": 343,
-      "solution": 558
+      "question": 344,
+      "solution": 562
     },
     "86.3": {
-      "question": 343,
-      "solution": 558
+      "question": 344,
+      "solution": 562
     },
     "86.4": {
-      "question": 343,
-      "solution": 559
+      "question": 344,
+      "solution": 563
     },
     "87.1": {
-      "question": 345,
-      "solution": 559
+      "question": 346,
+      "solution": 563
     },
     "87.2": {
-      "question": 345,
-      "solution": 559
+      "question": 346,
+      "solution": 563
     },
     "87.3": {
-      "question": 345,
-      "solution": 560
+      "question": 346,
+      "solution": 564
     },
     "87.4": {
-      "question": 345,
-      "solution": 560
+      "question": 346,
+      "solution": 564
     },
     "88.1": {
-      "question": 347,
-      "solution": 560
+      "question": 348,
+      "solution": 564
     },
     "88.2": {
-      "question": 347,
-      "solution": 561
+      "question": 348,
+      "solution": 565
     },
     "88.3": {
-      "question": 347,
-      "solution": 561
+      "question": 348,
+      "solution": 565
     },
     "88.4": {
-      "question": 347,
-      "solution": 561
+      "question": 348,
+      "solution": 565
     },
     "89.1": {
-      "question": 349,
-      "solution": 562
+      "question": 350,
+      "solution": 566
     },
     "89.2": {
-      "question": 349,
-      "solution": 562
+      "question": 350,
+      "solution": 566
     },
     "89.3": {
-      "question": 349,
-      "solution": 562
+      "question": 350,
+      "solution": 566
     },
     "89.4": {
-      "question": 349,
-      "solution": 562
+      "question": 350,
+      "solution": 566
     },
     "90.1": {
-      "question": 351,
-      "solution": 563
+      "question": 352,
+      "solution": 567
     },
     "90.2": {
-      "question": 351,
-      "solution": 563
+      "question": 352,
+      "solution": 567
     },
     "90.3": {
-      "question": 351,
-      "solution": 563
+      "question": 352,
+      "solution": 567
     },
     "90.4": {
-      "question": 351,
-      "solution": 563
+      "question": 352,
+      "solution": 567
     },
     "91.1": {
-      "question": 353,
-      "solution": 564
+      "question": 354,
+      "solution": 568
     },
     "91.2": {
-      "question": 353,
-      "solution": 564
+      "question": 354,
+      "solution": 568
     },
     "91.3": {
-      "question": 353,
-      "solution": 564
+      "question": 354,
+      "solution": 568
     },
     "91.4": {
-      "question": 353,
-      "solution": 565
+      "question": 354,
+      "solution": 569
     },
     "92.1": {
-      "question": 355,
-      "solution": 565
+      "question": 356,
+      "solution": 569
     },
     "92.2": {
-      "question": 356,
-      "solution": 565
+      "question": 357,
+      "solution": 569
     },
     "92.3": {
-      "question": 356,
-      "solution": 565
+      "question": 357,
+      "solution": 569
     },
     "92.4": {
-      "question": 356,
-      "solution": 566
+      "question": 357,
+      "solution": 570
     },
     "93.1": {
-      "question": 358,
-      "solution": 566
+      "question": 359,
+      "solution": 570
     },
     "93.2": {
-      "question": 358,
-      "solution": 566
+      "question": 359,
+      "solution": 570
     },
     "93.3": {
-      "question": 358,
-      "solution": 567
+      "question": 359,
+      "solution": 571
     },
     "93.4": {
-      "question": 358,
-      "solution": 567
+      "question": 359,
+      "solution": 571
     },
     "94.1": {
-      "question": 360,
-      "solution": 567
+      "question": 361,
+      "solution": 571
     },
     "94.2": {
-      "question": 361,
-      "solution": 567
+      "question": 362,
+      "solution": 571
     },
     "94.3": {
-      "question": 361,
-      "solution": 568
+      "question": 362,
+      "solution": 572
     },
     "94.4": {
-      "question": 361,
-      "solution": 568
+      "question": 362,
+      "solution": 572
     },
     "95.1": {
-      "question": 362,
-      "solution": 568
+      "question": 363,
+      "solution": 572
     },
     "95.2": {
-      "question": 363,
-      "solution": 568
+      "question": 364,
+      "solution": 572
     },
     "95.3": {
-      "question": 363,
-      "solution": 569
+      "question": 364,
+      "solution": 573
     },
     "95.4": {
-      "question": 363,
-      "solution": 569
+      "question": 364,
+      "solution": 573
     },
     "96.1": {
-      "question": 365,
-      "solution": 569
+      "question": 366,
+      "solution": 573
     },
     "96.2": {
-      "question": 365,
-      "solution": 569
+      "question": 366,
+      "solution": 573
     },
     "96.3": {
-      "question": 365,
-      "solution": 570
+      "question": 366,
+      "solution": 574
     },
     "96.4": {
-      "question": 365,
-      "solution": 570
+      "question": 366,
+      "solution": 574
     },
     "97.1": {
-      "question": 367,
-      "solution": 570
+      "question": 368,
+      "solution": 574
     },
     "97.2": {
-      "question": 367,
-      "solution": 571
+      "question": 368,
+      "solution": 575
     },
     "97.3": {
-      "question": 367,
-      "solution": 571
+      "question": 368,
+      "solution": 575
     },
     "97.4": {
-      "question": 367,
-      "solution": 571
+      "question": 368,
+      "solution": 575
     },
     "98.1": {
-      "question": 369,
-      "solution": 572
+      "question": 370,
+      "solution": 576
     },
     "98.2": {
-      "question": 369,
-      "solution": 572
+      "question": 370,
+      "solution": 576
     },
     "98.3": {
-      "question": 369,
-      "solution": 572
+      "question": 370,
+      "solution": 576
     },
     "98.4": {
-      "question": 369,
-      "solution": 572
+      "question": 370,
+      "solution": 576
     },
     "99.1": {
-      "question": 371,
-      "solution": 573
+      "question": 372,
+      "solution": 577
     },
     "99.2": {
-      "question": 371,
-      "solution": 573
+      "question": 372,
+      "solution": 577
     },
     "99.3": {
-      "question": 371,
-      "solution": 573
+      "question": 372,
+      "solution": 577
     },
     "99.4": {
-      "question": 371,
-      "solution": 573
+      "question": 372,
+      "solution": 577
     },
     "100.1": {
-      "question": 372,
-      "solution": 574
+      "question": 373,
+      "solution": 578
     },
     "100.2": {
-      "question": 373,
-      "solution": 574
+      "question": 374,
+      "solution": 578
     },
     "100.3": {
-      "question": 373,
-      "solution": 574
+      "question": 374,
+      "solution": 578
     },
     "100.4": {
-      "question": 373,
-      "solution": 574
+      "question": 374,
+      "solution": 578
     },
     "101.1": {
-      "question": 375,
-      "solution": 575
+      "question": 376,
+      "solution": 579
     },
     "101.2": {
-      "question": 375,
-      "solution": 575
+      "question": 376,
+      "solution": 579
     },
     "101.3": {
-      "question": 375,
-      "solution": 575
+      "question": 376,
+      "solution": 579
     },
     "101.4": {
-      "question": 375,
-      "solution": 576
+      "question": 376,
+      "solution": 580
     },
     "102.1": {
-      "question": 377,
-      "solution": 576
+      "question": 379,
+      "solution": 580
     },
     "102.2": {
-      "question": 378,
-      "solution": 576
+      "question": 379,
+      "solution": 580
     },
     "102.3": {
-      "question": 378,
-      "solution": 577
+      "question": 379,
+      "solution": 581
     },
     "102.4": {
-      "question": 378,
-      "solution": 577
+      "question": 379,
+      "solution": 581
     },
     "103.1": {
-      "question": 380,
-      "solution": 577
+      "question": 381,
+      "solution": 581
     },
     "103.2": {
-      "question": 380,
-      "solution": 577
+      "question": 381,
+      "solution": 581
     },
     "103.3": {
-      "question": 380,
-      "solution": 578
+      "question": 381,
+      "solution": 582
     },
     "103.4": {
-      "question": 380,
-      "solution": 578
+      "question": 381,
+      "solution": 582
     },
     "104.1": {
-      "question": 382,
-      "solution": 578
+      "question": 383,
+      "solution": 582
     },
     "104.2": {
-      "question": 382,
-      "solution": 579
+      "question": 383,
+      "solution": 583
     },
     "104.3": {
-      "question": 382,
-      "solution": 579
+      "question": 383,
+      "solution": 583
     },
     "104.4": {
-      "question": 382,
-      "solution": 579
+      "question": 383,
+      "solution": 583
     },
     "105.1": {
-      "question": 384,
-      "solution": 580
+      "question": 385,
+      "solution": 584
     },
     "105.2": {
-      "question": 384,
-      "solution": 580
+      "question": 385,
+      "solution": 584
     },
     "105.3": {
-      "question": 384,
-      "solution": 580
+      "question": 385,
+      "solution": 584
     },
     "105.4": {
-      "question": 384,
-      "solution": 581
+      "question": 385,
+      "solution": 585
     },
     "106.1": {
-      "question": 386,
-      "solution": 581
+      "question": 387,
+      "solution": 585
     },
     "106.2": {
-      "question": 387,
-      "solution": 581
+      "question": 388,
+      "solution": 585
     },
     "106.3": {
-      "question": 387,
-      "solution": 581
+      "question": 388,
+      "solution": 585
     },
     "106.4": {
-      "question": 387,
-      "solution": 582
+      "question": 388,
+      "solution": 586
     },
     "107.1": {
-      "question": 389,
-      "solution": 582
+      "question": 390,
+      "solution": 586
     },
     "107.2": {
-      "question": 389,
-      "solution": 582
+      "question": 390,
+      "solution": 586
     },
     "107.3": {
-      "question": 389,
-      "solution": 583
+      "question": 390,
+      "solution": 587
     },
     "107.4": {
-      "question": 389,
-      "solution": 583
+      "question": 390,
+      "solution": 587
     },
     "108.1": {
-      "question": 391,
-      "solution": 584
+      "question": 392,
+      "solution": 588
     },
     "108.2": {
-      "question": 391,
-      "solution": 584
+      "question": 392,
+      "solution": 588
     },
     "108.3": {
-      "question": 391,
-      "solution": 584
+      "question": 392,
+      "solution": 588
     },
     "108.4": {
-      "question": 391,
-      "solution": 585
+      "question": 392,
+      "solution": 589
     },
     "109.1": {
-      "question": 393,
-      "solution": 585
+      "question": 394,
+      "solution": 589
     },
     "109.2": {
-      "question": 393,
-      "solution": 585
+      "question": 394,
+      "solution": 589
     },
     "109.3": {
-      "question": 393,
-      "solution": 586
+      "question": 394,
+      "solution": 590
     },
     "109.4": {
-      "question": 393,
-      "solution": 586
+      "question": 394,
+      "solution": 590
     },
     "110.1": {
-      "question": 395,
-      "solution": 587
+      "question": 396,
+      "solution": 591
     },
     "110.2": {
-      "question": 395,
-      "solution": 587
+      "question": 396,
+      "solution": 591
     },
     "110.3": {
-      "question": 395,
-      "solution": 588
+      "question": 396,
+      "solution": 592
     },
     "110.4": {
-      "question": 395,
-      "solution": 588
+      "question": 396,
+      "solution": 592
     },
     "111.1": {
-      "question": 397,
-      "solution": 589
+      "question": 398,
+      "solution": 593
     },
     "111.2": {
-      "question": 398,
-      "solution": 589
+      "question": 399,
+      "solution": 593
     },
     "111.3": {
-      "question": 398,
-      "solution": 589
+      "question": 399,
+      "solution": 593
     },
     "111.4": {
-      "question": 398,
-      "solution": 589
+      "question": 399,
+      "solution": 593
     },
     "112.1": {
-      "question": 400,
-      "solution": 590
+      "question": 401,
+      "solution": 594
     },
     "112.2": {
-      "question": 400,
-      "solution": 590
+      "question": 401,
+      "solution": 594
     },
     "112.3": {
-      "question": 400,
-      "solution": 590
+      "question": 401,
+      "solution": 594
     },
     "112.4": {
-      "question": 400,
-      "solution": 591
+      "question": 401,
+      "solution": 595
     },
     "113.1": {
-      "question": 402,
-      "solution": 591
+      "question": 403,
+      "solution": 595
     },
     "113.2": {
-      "question": 402,
-      "solution": 591
+      "question": 403,
+      "solution": 595
     },
     "113.3": {
-      "question": 402,
-      "solution": 591
+      "question": 403,
+      "solution": 595
     },
     "113.4": {
-      "question": 402,
-      "solution": 592
+      "question": 403,
+      "solution": 596
     },
     "114.1": {
-      "question": 404,
-      "solution": 592
+      "question": 405,
+      "solution": 596
     },
     "114.2": {
-      "question": 405,
-      "solution": 592
+      "question": 406,
+      "solution": 596
     },
     "114.3": {
-      "question": 405,
-      "solution": 592
+      "question": 406,
+      "solution": 596
     },
     "114.4": {
-      "question": 405,
-      "solution": 593
+      "question": 406,
+      "solution": 597
     },
     "115.1": {
-      "question": 407,
-      "solution": 593
+      "question": 408,
+      "solution": 597
     },
     "115.2": {
-      "question": 407,
-      "solution": 593
+      "question": 408,
+      "solution": 597
     },
     "115.3": {
-      "question": 407,
-      "solution": 594
+      "question": 408,
+      "solution": 598
     },
     "115.4": {
-      "question": 407,
-      "solution": 594
+      "question": 408,
+      "solution": 598
     },
     "116.1": {
-      "question": 409,
-      "solution": 594
+      "question": 410,
+      "solution": 598
     },
     "116.2": {
-      "question": 410,
-      "solution": 595
+      "question": 411,
+      "solution": 599
     },
     "116.3": {
-      "question": 410,
-      "solution": 595
+      "question": 411,
+      "solution": 599
     },
     "116.4": {
-      "question": 410,
-      "solution": 595
+      "question": 411,
+      "solution": 599
     },
     "117.1": {
-      "question": 413,
-      "solution": 596
+      "question": 415,
+      "solution": 600
     },
     "117.2": {
-      "question": 413,
-      "solution": 596
+      "question": 415,
+      "solution": 600
     },
     "117.3": {
-      "question": 413,
-      "solution": 596
+      "question": 415,
+      "solution": 600
     },
     "117.4": {
-      "question": 413,
-      "solution": 596
+      "question": 415,
+      "solution": 600
     },
     "118.1": {
-      "question": 415,
-      "solution": 597
+      "question": 418,
+      "solution": 601
     },
     "118.2": {
-      "question": 415,
-      "solution": 597
+      "question": 419,
+      "solution": 601
     },
     "118.3": {
-      "question": 415,
-      "solution": 597
+      "question": 419,
+      "solution": 601
     },
     "118.4": {
-      "question": 415,
-      "solution": 598
+      "question": 419,
+      "solution": 602
     },
     "119.1": {
-      "question": 417,
-      "solution": 598
+      "question": 421,
+      "solution": 602
     },
     "119.2": {
-      "question": 418,
-      "solution": 598
+      "question": 422,
+      "solution": 602
     },
     "119.3": {
-      "question": 418,
-      "solution": 598
+      "question": 422,
+      "solution": 602
     },
     "119.4": {
-      "question": 418,
-      "solution": 599
+      "question": 422,
+      "solution": 603
     },
     "120.1": {
-      "question": 420,
-      "solution": 599
+      "question": 424,
+      "solution": 603
     },
     "120.2": {
-      "question": 421,
-      "solution": 600
+      "question": 425,
+      "solution": 604
     },
     "120.3": {
-      "question": 421,
-      "solution": 600
+      "question": 425,
+      "solution": 604
     },
     "120.4": {
-      "question": 421,
-      "solution": 600
+      "question": 425,
+      "solution": 604
     }
   },
   "statements": {
@@ -3043,976 +3043,987 @@
     "Example 17.3": 90,
     "Exercise 17.5": 91,
     "Exercise 17.6": 91,
-    "Example 18.1": 92,
-    "Theorem 18.1": 93,
-    "Lemma 18.1": 93,
-    "Theorem 18.2": 93,
-    "Theorem 18.3": 94,
-    "Exercise 18.1": 94,
-    "Exercise 18.2": 94,
-    "Exercise 18.3": 94,
-    "Exercise 18.4": 94,
-    "Lemma 18.2": 95,
-    "Theorem 18.4": 95,
-    "Example 18.2": 95,
-    "Exercise 18.5": 96,
-    "Exercise 18.6": 96,
-    "Example 19.1": 97,
-    "Theorem 19.1": 98,
-    "Lemma 19.1": 98,
-    "Exercise 19.1": 98,
-    "Exercise 19.2": 98,
-    "Exercise 19.3": 98,
-    "Exercise 19.4": 99,
-    "Lemma 19.2": 99,
-    "Theorem 19.2": 99,
-    "Example 19.2": 99,
-    "Exercise 19.5": 100,
-    "Exercise 19.6": 100,
-    "Example 20.1": 101,
-    "Theorem 20.1": 102,
-    "Theorem 20.2": 102,
-    "Exercise 20.1": 102,
-    "Exercise 20.2": 102,
-    "Exercise 20.3": 102,
-    "Exercise 20.4": 102,
-    "Lemma 20.1": 103,
-    "Theorem 20.3": 103,
-    "Example 20.2": 104,
-    "Exercise 20.5": 104,
-    "Exercise 20.6": 104,
-    "Lemma 20.2": 105,
-    "Theorem 20.4": 105,
-    "Example 20.3": 105,
-    "Exercise 20.7": 106,
-    "Exercise 20.8": 106,
-    "Example 21.1": 107,
-    "Theorem 21.1": 108,
-    "Exercise 21.1": 108,
-    "Exercise 21.2": 108,
-    "Exercise 21.3": 108,
-    "Exercise 21.4": 108,
-    "Lemma 21.1": 109,
-    "Theorem 21.2": 109,
-    "Example 21.2": 109,
-    "Exercise 21.5": 110,
-    "Exercise 21.6": 110,
-    "Lemma 21.2": 110,
-    "Theorem 21.3": 111,
-    "Example 21.3": 111,
-    "Exercise 21.7": 111,
-    "Exercise 21.8": 111,
-    "Example 22.1": 112,
-    "Theorem 22.1": 113,
-    "Theorem 22.2": 113,
-    "Exercise 22.1": 113,
-    "Exercise 22.2": 113,
-    "Exercise 22.3": 113,
-    "Exercise 22.4": 113,
-    "Lemma 22.1": 114,
-    "Theorem 22.3": 114,
-    "Example 22.2": 114,
-    "Exercise 22.5": 115,
-    "Exercise 22.6": 115,
-    "Example 23.1": 116,
-    "Theorem 23.1": 116,
-    "Theorem 23.2": 117,
-    "Theorem 23.3": 117,
-    "Exercise 23.1": 117,
-    "Exercise 23.2": 117,
-    "Exercise 23.3": 117,
-    "Exercise 23.4": 117,
-    "Example 24.1": 118,
-    "Theorem 24.1": 118,
-    "Theorem 24.2": 119,
-    "Example 24.2": 119,
-    "Exercise 24.1": 119,
-    "Exercise 24.2": 119,
-    "Exercise 24.3": 119,
-    "Exercise 24.4": 119,
-    "Lemma 24.1": 120,
-    "Theorem 24.3": 120,
-    "Example 24.3": 120,
-    "Exercise 24.5": 121,
-    "Exercise 24.6": 121,
-    "Lemma 24.2": 121,
-    "Theorem 24.4": 122,
-    "Example 24.4": 122,
-    "Exercise 24.7": 122,
-    "Exercise 24.8": 122,
-    "Example 25.1": 123,
-    "Theorem 25.1": 124,
-    "Exercise 25.1": 124,
-    "Exercise 25.2": 124,
-    "Exercise 25.3": 124,
-    "Exercise 25.4": 124,
-    "Lemma 25.1": 125,
-    "Theorem 25.2": 125,
-    "Example 25.2": 125,
-    "Exercise 25.5": 125,
-    "Exercise 25.6": 125,
-    "Lemma 25.2": 126,
-    "Theorem 25.3": 127,
-    "Example 25.3": 127,
-    "Exercise 25.7": 127,
-    "Exercise 25.8": 127,
-    "Lemma 25.3": 128,
-    "Theorem 25.4": 128,
-    "Example 25.4": 128,
-    "Exercise 25.9": 129,
-    "Exercise 25.10": 129,
-    "Lemma 25.4": 129,
-    "Theorem 25.5": 130,
-    "Example 25.5": 130,
-    "Exercise 25.11": 130,
-    "Exercise 25.12": 130,
-    "Lemma 25.5": 131,
-    "Theorem 25.6": 131,
-    "Example 25.6": 132,
-    "Exercise 25.13": 132,
-    "Exercise 25.14": 132,
-    "Example 26.1": 133,
-    "Lemma 26.1": 134,
-    "Theorem 26.1": 134,
-    "Exercise 26.1": 134,
-    "Exercise 26.2": 134,
-    "Exercise 26.3": 134,
-    "Exercise 26.4": 135,
-    "Lemma 26.2": 135,
-    "Theorem 26.2": 135,
-    "Example 26.2": 136,
-    "Exercise 26.5": 136,
-    "Exercise 26.6": 136,
-    "Lemma 26.3": 137,
-    "Theorem 26.3": 137,
-    "Example 26.3": 137,
-    "Exercise 26.7": 138,
-    "Exercise 26.8": 138,
-    "Example 27.1": 139,
-    "Theorem 27.1": 139,
-    "Exercise 27.1": 140,
-    "Exercise 27.2": 140,
-    "Exercise 27.3": 140,
-    "Exercise 27.4": 140,
-    "Lemma 27.1": 140,
-    "Theorem 27.2": 141,
-    "Example 27.2": 141,
-    "Exercise 27.5": 141,
-    "Exercise 27.6": 141,
-    "Lemma 27.2": 142,
-    "Theorem 27.3": 142,
-    "Example 27.3": 142,
-    "Exercise 27.7": 143,
-    "Exercise 27.8": 143,
-    "Lemma 27.3": 144,
-    "Theorem 27.4": 144,
-    "Example 27.4": 144,
-    "Exercise 27.9": 145,
-    "Exercise 27.10": 145,
-    "Example 28.1": 146,
-    "Theorem 28.1": 146,
-    "Theorem 28.2": 147,
-    "Exercise 28.1": 147,
-    "Exercise 28.2": 147,
-    "Exercise 28.3": 147,
-    "Exercise 28.4": 147,
-    "Lemma 28.1": 148,
-    "Theorem 28.3": 148,
-    "Example 28.2": 148,
-    "Exercise 28.5": 148,
-    "Exercise 28.6": 148,
-    "Lemma 28.2": 149,
-    "Theorem 28.4": 150,
-    "Example 28.3": 150,
-    "Exercise 28.7": 150,
-    "Exercise 28.8": 150,
-    "Example 29.1": 151,
-    "Theorem 29.1": 152,
-    "Theorem 29.2": 152,
-    "Lemma 29.1": 153,
-    "Exercise 29.1": 153,
-    "Exercise 29.2": 153,
-    "Exercise 29.3": 153,
-    "Exercise 29.4": 153,
-    "Lemma 29.2": 154,
-    "Theorem 29.3": 154,
-    "Example 29.2": 154,
-    "Exercise 29.5": 154,
-    "Exercise 29.6": 154,
-    "Lemma 29.3": 155,
-    "Theorem 29.4": 155,
-    "Example 29.3": 155,
-    "Exercise 29.7": 156,
-    "Exercise 29.8": 156,
-    "Lemma 29.4": 157,
-    "Theorem 29.5": 157,
-    "Example 29.4": 157,
-    "Exercise 29.9": 158,
-    "Exercise 29.10": 158,
-    "Example 30.1": 159,
-    "Theorem 30.1": 160,
-    "Theorem 30.2": 160,
-    "Exercise 30.1": 160,
-    "Exercise 30.2": 160,
-    "Exercise 30.3": 161,
-    "Exercise 30.4": 161,
-    "Lemma 30.1": 161,
-    "Theorem 30.3": 161,
-    "Example 30.2": 162,
-    "Exercise 30.5": 162,
-    "Exercise 30.6": 162,
-    "Lemma 30.2": 163,
-    "Theorem 30.4": 163,
-    "Example 30.3": 163,
-    "Exercise 30.7": 163,
-    "Exercise 30.8": 163,
-    "Lemma 30.3": 164,
-    "Theorem 30.5": 164,
-    "Example 30.4": 164,
-    "Exercise 30.9": 165,
-    "Exercise 30.10": 165,
-    "Lemma 30.4": 166,
-    "Theorem 30.6": 166,
-    "Example 30.5": 166,
-    "Exercise 30.11": 166,
-    "Exercise 30.12": 166,
-    "Lemma 30.5": 167,
-    "Theorem 30.7": 167,
-    "Example 30.6": 167,
-    "Exercise 30.13": 168,
-    "Exercise 30.14": 168,
-    "Example 31.1": 169,
-    "Theorem 31.1": 170,
-    "Exercise 31.1": 170,
-    "Exercise 31.2": 170,
-    "Exercise 31.3": 170,
-    "Exercise 31.4": 170,
-    "Lemma 31.1": 171,
-    "Theorem 31.2": 171,
-    "Example 31.2": 171,
-    "Exercise 31.5": 171,
-    "Exercise 31.6": 171,
-    "Lemma 31.2": 172,
-    "Theorem 31.3": 172,
-    "Example 31.3": 172,
-    "Exercise 31.7": 173,
-    "Exercise 31.8": 173,
-    "Example 32.1": 174,
-    "Theorem 32.1": 175,
-    "Theorem 32.2": 175,
-    "Theorem 32.3": 176,
-    "Exercise 32.1": 176,
-    "Exercise 32.2": 176,
-    "Exercise 32.3": 176,
-    "Exercise 32.4": 176,
-    "Example 33.1": 177,
-    "Theorem 33.1": 178,
-    "Exercise 33.1": 178,
-    "Exercise 33.2": 178,
-    "Exercise 33.3": 178,
-    "Exercise 33.4": 178,
-    "Lemma 33.1": 179,
-    "Theorem 33.2": 179,
-    "Example 33.2": 179,
-    "Exercise 33.5": 180,
-    "Exercise 33.6": 180,
-    "Example 34.1": 181,
-    "Theorem 34.1": 182,
-    "Exercise 34.1": 182,
-    "Exercise 34.2": 182,
-    "Exercise 34.3": 182,
-    "Exercise 34.4": 182,
-    "Lemma 34.1": 183,
-    "Theorem 34.2": 183,
-    "Example 34.2": 183,
-    "Exercise 34.5": 184,
-    "Exercise 34.6": 184,
-    "Lemma 34.2": 185,
-    "Theorem 34.3": 185,
-    "Example 34.3": 185,
-    "Exercise 34.7": 185,
-    "Exercise 34.8": 185,
-    "Lemma 34.3": 186,
-    "Theorem 34.4": 186,
-    "Example 34.4": 187,
-    "Exercise 34.9": 187,
-    "Exercise 34.10": 187,
-    "Example 35.1": 188,
-    "Theorem 35.1": 189,
-    "Lemma 35.1": 189,
-    "Exercise 35.1": 189,
-    "Exercise 35.2": 189,
-    "Exercise 35.3": 189,
-    "Exercise 35.4": 189,
-    "Lemma 35.2": 190,
-    "Theorem 35.2": 190,
-    "Example 35.2": 190,
-    "Exercise 35.5": 191,
-    "Exercise 35.6": 191,
-    "Example 36.1": 192,
-    "Theorem 36.1": 192,
-    "Exercise 36.1": 192,
-    "Exercise 36.2": 193,
-    "Exercise 36.3": 193,
-    "Exercise 36.4": 193,
-    "Lemma 36.1": 193,
-    "Theorem 36.2": 194,
-    "Example 36.2": 194,
-    "Exercise 36.5": 194,
-    "Exercise 36.6": 194,
-    "Lemma 36.2": 195,
-    "Theorem 36.3": 195,
-    "Example 36.3": 195,
-    "Exercise 36.7": 196,
-    "Exercise 36.8": 196,
-    "Example 37.1": 197,
-    "Theorem 37.1": 197,
-    "Exercise 37.1": 198,
-    "Exercise 37.2": 198,
-    "Exercise 37.3": 198,
-    "Exercise 37.4": 198,
-    "Lemma 37.1": 199,
-    "Theorem 37.2": 199,
-    "Example 37.2": 199,
-    "Exercise 37.5": 199,
-    "Exercise 37.6": 199,
-    "Lemma 37.2": 200,
-    "Theorem 37.3": 200,
-    "Example 37.3": 200,
-    "Exercise 37.7": 201,
-    "Exercise 37.8": 201,
-    "Lemma 37.3": 201,
-    "Theorem 37.4": 202,
-    "Example 37.4": 202,
-    "Exercise 37.9": 202,
-    "Exercise 37.10": 202,
-    "Example 38.1": 203,
-    "Theorem 38.1": 204,
-    "Theorem 38.2": 204,
-    "Exercise 38.1": 204,
-    "Exercise 38.2": 204,
-    "Exercise 38.3": 204,
-    "Exercise 38.4": 204,
-    "Lemma 38.1": 205,
-    "Theorem 38.3": 205,
-    "Example 38.2": 205,
-    "Exercise 38.5": 206,
-    "Exercise 38.6": 206,
-    "Lemma 38.2": 206,
-    "Theorem 38.4": 207,
-    "Example 38.3": 207,
-    "Exercise 38.7": 207,
-    "Exercise 38.8": 207,
-    "Example 39.1": 208,
-    "Theorem 39.1": 209,
-    "Theorem 39.2": 210,
-    "Exercise 39.1": 210,
-    "Exercise 39.2": 210,
-    "Exercise 39.3": 210,
-    "Exercise 39.4": 210,
-    "Lemma 39.1": 211,
-    "Theorem 39.3": 211,
-    "Lemma 39.2": 212,
-    "Theorem 39.4": 212,
-    "Example 39.2": 212,
-    "Exercise 39.5": 212,
-    "Exercise 39.6": 212,
-    "Lemma 39.3": 213,
-    "Theorem 39.5": 214,
-    "Example 39.3": 214,
-    "Exercise 39.7": 214,
-    "Exercise 39.8": 214,
-    "Lemma 39.4": 215,
-    "Theorem 39.6": 215,
-    "Example 39.4": 215,
-    "Exercise 39.9": 216,
-    "Exercise 39.10": 216,
-    "Lemma 39.5": 216,
-    "Theorem 39.7": 217,
-    "Example 39.5": 217,
-    "Exercise 39.11": 217,
-    "Exercise 39.12": 217,
-    "Theorem 39.8": 218,
-    "Example 40.1": 219,
-    "Theorem 40.1": 220,
-    "Lemma 40.1": 220,
-    "Theorem 40.2": 221,
-    "Exercise 40.1": 221,
-    "Exercise 40.2": 221,
-    "Exercise 40.3": 221,
-    "Exercise 40.4": 221,
-    "Example 41.1": 222,
-    "Theorem 41.1": 223,
-    "Exercise 41.1": 223,
-    "Example 41.2": 223,
-    "Exercise 41.2": 223,
-    "Exercise 41.3": 223,
-    "Exercise 41.4": 223,
-    "Example 42.1": 224,
-    "Theorem 42.1": 225,
-    "Exercise 42.1": 225,
-    "Example 42.2": 225,
-    "Exercise 42.2": 225,
-    "Exercise 42.3": 226,
-    "Exercise 42.4": 226,
-    "Example 43.1": 227,
-    "Theorem 43.1": 228,
-    "Exercise 43.1": 228,
-    "Example 43.2": 228,
-    "Exercise 43.2": 228,
-    "Exercise 43.3": 228,
-    "Exercise 43.4": 228,
-    "Example 44.1": 229,
-    "Theorem 44.1": 230,
-    "Exercise 44.1": 230,
-    "Example 44.2": 230,
-    "Exercise 44.2": 230,
-    "Exercise 44.3": 230,
-    "Exercise 44.4": 230,
-    "Lemma 44.1": 231,
-    "Theorem 44.2": 231,
-    "Example 44.3": 231,
-    "Exercise 44.5": 232,
-    "Exercise 44.6": 232,
-    "Lemma 44.2": 232,
-    "Theorem 44.3": 233,
-    "Example 44.4": 233,
-    "Exercise 44.7": 233,
-    "Exercise 44.8": 233,
-    "Example 45.1": 234,
-    "Theorem 45.1": 235,
-    "Theorem 45.2": 235,
-    "Exercise 45.1": 235,
-    "Example 45.2": 236,
-    "Exercise 45.2": 236,
-    "Exercise 45.3": 236,
-    "Exercise 45.4": 236,
-    "Example 46.1": 237,
-    "Theorem 46.1": 238,
-    "Exercise 46.1": 238,
-    "Example 46.2": 238,
-    "Exercise 46.2": 238,
-    "Exercise 46.3": 238,
-    "Exercise 46.4": 238,
-    "Lemma 46.1": 239,
-    "Theorem 46.2": 239,
-    "Example 46.3": 239,
-    "Exercise 46.5": 240,
-    "Exercise 46.6": 240,
-    "Lemma 46.2": 240,
-    "Theorem 46.3": 241,
-    "Example 46.4": 241,
-    "Exercise 46.7": 241,
-    "Exercise 46.8": 241,
-    "Example 47.1": 242,
-    "Theorem 47.1": 243,
-    "Exercise 47.1": 243,
-    "Example 47.2": 243,
-    "Exercise 47.2": 243,
-    "Exercise 47.3": 243,
-    "Exercise 47.4": 243,
-    "Lemma 47.1": 244,
-    "Theorem 47.2": 244,
-    "Example 47.3": 244,
-    "Exercise 47.5": 245,
-    "Exercise 47.6": 245,
-    "Example 48.1": 246,
-    "Theorem 48.1": 246,
-    "Exercise 48.1": 247,
-    "Example 48.2": 247,
-    "Exercise 48.2": 247,
-    "Exercise 48.3": 247,
-    "Exercise 48.4": 247,
-    "Example 49.1": 248,
-    "Theorem 49.1": 248,
-    "Theorem 49.2": 249,
-    "Exercise 49.1": 249,
-    "Example 49.2": 249,
-    "Exercise 49.2": 249,
-    "Exercise 49.3": 249,
-    "Exercise 49.4": 249,
-    "Example 50.1": 250,
-    "Theorem 50.1": 251,
-    "Exercise 50.1": 251,
-    "Example 50.2": 251,
-    "Exercise 50.2": 251,
-    "Exercise 50.3": 251,
-    "Exercise 50.4": 251,
-    "Example 51.1": 252,
-    "Theorem 51.1": 253,
-    "Theorem 51.2": 253,
-    "Exercise 51.1": 253,
-    "Example 51.2": 254,
-    "Exercise 51.2": 254,
-    "Exercise 51.3": 254,
-    "Exercise 51.4": 254,
-    "Example 52.1": 255,
-    "Theorem 52.1": 255,
-    "Exercise 52.1": 255,
-    "Example 52.2": 256,
-    "Exercise 52.2": 256,
-    "Exercise 52.3": 256,
-    "Exercise 52.4": 256,
-    "Example 53.1": 257,
-    "Theorem 53.1": 258,
-    "Exercise 53.1": 258,
-    "Example 53.2": 258,
-    "Exercise 53.2": 258,
-    "Exercise 53.3": 258,
-    "Exercise 53.4": 258,
-    "Lemma 53.1": 259,
-    "Theorem 53.2": 259,
-    "Example 53.3": 259,
-    "Exercise 53.5": 260,
-    "Exercise 53.6": 260,
-    "Example 54.1": 261,
-    "Theorem 54.1": 261,
-    "Exercise 54.1": 261,
-    "Example 54.2": 262,
-    "Exercise 54.2": 262,
-    "Exercise 54.3": 262,
-    "Exercise 54.4": 262,
-    "Example 55.1": 263,
-    "Theorem 55.1": 264,
-    "Exercise 55.1": 264,
-    "Example 55.2": 264,
-    "Exercise 55.2": 264,
-    "Exercise 55.3": 264,
-    "Exercise 55.4": 264,
-    "Example 56.1": 265,
-    "Theorem 56.1": 266,
-    "Theorem 56.2": 266,
-    "Exercise 56.1": 266,
-    "Example 56.2": 267,
-    "Exercise 56.2": 267,
-    "Exercise 56.3": 267,
-    "Exercise 56.4": 267,
-    "Example 57.1": 268,
-    "Theorem 57.1": 268,
-    "Theorem 57.2": 269,
-    "Exercise 57.1": 269,
-    "Example 57.2": 269,
-    "Exercise 57.2": 269,
-    "Exercise 57.3": 269,
-    "Exercise 57.4": 269,
-    "Example 58.1": 270,
-    "Theorem 58.1": 271,
-    "Exercise 58.1": 271,
-    "Example 58.2": 271,
-    "Exercise 58.2": 271,
-    "Exercise 58.3": 271,
-    "Exercise 58.4": 271,
-    "Example 59.1": 272,
-    "Theorem 59.1": 272,
-    "Exercise 59.1": 273,
-    "Example 59.2": 273,
-    "Exercise 59.2": 273,
-    "Exercise 59.3": 273,
-    "Exercise 59.4": 273,
-    "Example 60.1": 274,
-    "Theorem 60.1": 275,
-    "Exercise 60.1": 275,
-    "Example 60.2": 275,
-    "Exercise 60.2": 275,
-    "Exercise 60.3": 275,
-    "Exercise 60.4": 275,
-    "Example 61.1": 276,
-    "Theorem 61.1": 277,
-    "Exercise 61.1": 277,
-    "Example 61.2": 277,
-    "Exercise 61.2": 277,
-    "Exercise 61.3": 277,
-    "Exercise 61.4": 277,
-    "Example 62.1": 278,
-    "Theorem 62.1": 278,
-    "Theorem 62.2": 279,
-    "Exercise 62.1": 279,
-    "Example 62.2": 279,
-    "Exercise 62.2": 279,
-    "Exercise 62.3": 279,
-    "Exercise 62.4": 279,
-    "Example 63.1": 280,
-    "Theorem 63.1": 281,
-    "Exercise 63.1": 281,
-    "Example 63.2": 281,
-    "Exercise 63.2": 281,
-    "Exercise 63.3": 282,
-    "Exercise 63.4": 282,
-    "Example 64.1": 283,
-    "Theorem 64.1": 284,
-    "Exercise 64.1": 284,
-    "Example 64.2": 284,
-    "Exercise 64.2": 284,
-    "Exercise 64.3": 284,
-    "Exercise 64.4": 284,
-    "Example 65.1": 285,
-    "Theorem 65.1": 286,
-    "Exercise 65.1": 286,
-    "Example 65.2": 286,
-    "Exercise 65.2": 286,
-    "Exercise 65.3": 286,
-    "Exercise 65.4": 286,
-    "Example 66.1": 287,
-    "Theorem 66.1": 288,
-    "Theorem 66.2": 288,
-    "Exercise 66.1": 288,
-    "Example 66.2": 289,
-    "Exercise 66.2": 289,
-    "Exercise 66.3": 289,
-    "Exercise 66.4": 289,
-    "Example 67.1": 291,
-    "Theorem 67.1": 291,
-    "Exercise 67.1": 291,
-    "Example 67.2": 292,
-    "Exercise 67.2": 292,
-    "Exercise 67.3": 292,
-    "Exercise 67.4": 292,
-    "Example 68.1": 293,
-    "Theorem 68.1": 294,
-    "Theorem 68.2": 294,
-    "Exercise 68.1": 294,
-    "Exercise 68.2": 295,
-    "Exercise 68.3": 295,
-    "Exercise 68.4": 295,
-    "Example 69.1": 296,
-    "Theorem 69.1": 296,
-    "Exercise 69.1": 296,
-    "Exercise 69.2": 297,
-    "Exercise 69.3": 297,
-    "Exercise 69.4": 297,
-    "Example 70.1": 298,
-    "Theorem 70.1": 298,
-    "Exercise 70.1": 298,
-    "Exercise 70.2": 299,
-    "Exercise 70.3": 299,
-    "Exercise 70.4": 299,
-    "Example 71.1": 300,
-    "Theorem 71.1": 301,
-    "Theorem 71.2": 301,
-    "Exercise 71.1": 302,
-    "Exercise 71.2": 302,
-    "Exercise 71.3": 302,
-    "Exercise 71.4": 302,
-    "Example 72.1": 303,
-    "Theorem 72.1": 304,
-    "Theorem 72.2": 304,
-    "Theorem 72.3": 304,
-    "Lemma 72.1": 305,
-    "Exercise 72.1": 305,
-    "Exercise 72.2": 305,
-    "Exercise 72.3": 305,
-    "Exercise 72.4": 305,
-    "Example 73.1": 306,
-    "Theorem 73.1": 307,
-    "Theorem 73.2": 307,
-    "Exercise 73.1": 307,
-    "Exercise 73.2": 308,
-    "Exercise 73.3": 308,
-    "Exercise 73.4": 308,
-    "Example 74.1": 309,
-    "Theorem 74.1": 310,
-    "Theorem 74.2": 310,
-    "Exercise 74.1": 310,
-    "Exercise 74.2": 311,
-    "Exercise 74.3": 311,
-    "Exercise 74.4": 311,
-    "Example 75.1": 312,
-    "Theorem 75.1": 313,
-    "Exercise 75.1": 313,
-    "Exercise 75.2": 313,
-    "Exercise 75.3": 313,
-    "Exercise 75.4": 313,
-    "Example 76.1": 314,
-    "Theorem 76.1": 315,
-    "Theorem 76.2": 315,
-    "Exercise 76.1": 315,
-    "Exercise 76.2": 316,
-    "Exercise 76.3": 316,
-    "Exercise 76.4": 316,
-    "Example 77.1": 317,
-    "Theorem 77.1": 318,
-    "Theorem 77.2": 318,
-    "Exercise 77.1": 318,
-    "Exercise 77.2": 319,
-    "Exercise 77.3": 319,
-    "Exercise 77.4": 319,
-    "Example 78.1": 320,
-    "Theorem 78.1": 321,
-    "Theorem 78.2": 321,
-    "Exercise 78.1": 321,
-    "Exercise 78.2": 322,
-    "Exercise 78.3": 322,
-    "Exercise 78.4": 322,
-    "Example 79.1": 323,
-    "Theorem 79.1": 324,
-    "Theorem 79.2": 324,
-    "Exercise 79.1": 324,
-    "Exercise 79.2": 325,
-    "Exercise 79.3": 325,
-    "Exercise 79.4": 325,
-    "Example 80.1": 326,
-    "Theorem 80.1": 327,
-    "Exercise 80.1": 327,
-    "Exercise 80.2": 328,
-    "Exercise 80.3": 328,
-    "Exercise 80.4": 328,
-    "Example 81.1": 329,
-    "Theorem 81.1": 330,
-    "Theorem 81.2": 330,
-    "Exercise 81.1": 330,
-    "Exercise 81.2": 331,
-    "Exercise 81.3": 331,
-    "Exercise 81.4": 331,
-    "Example 82.1": 332,
-    "Theorem 82.1": 333,
-    "Exercise 82.1": 333,
-    "Exercise 82.2": 333,
-    "Exercise 82.3": 333,
-    "Exercise 82.4": 333,
-    "Example 83.1": 334,
-    "Theorem 83.1": 335,
-    "Exercise 83.1": 335,
-    "Exercise 83.2": 335,
-    "Exercise 83.3": 335,
-    "Exercise 83.4": 335,
-    "Example 84.1": 336,
-    "Theorem 84.1": 337,
-    "Theorem 84.2": 337,
-    "Exercise 84.1": 337,
-    "Exercise 84.2": 337,
-    "Exercise 84.3": 337,
-    "Exercise 84.4": 337,
-    "Example 85.1": 338,
-    "Theorem 85.1": 339,
-    "Theorem 85.2": 339,
-    "Exercise 85.1": 339,
-    "Exercise 85.2": 340,
-    "Exercise 85.3": 340,
-    "Exercise 85.4": 340,
-    "Example 86.1": 341,
-    "Theorem 86.1": 342,
-    "Theorem 86.2": 342,
-    "Exercise 86.1": 342,
-    "Exercise 86.2": 343,
-    "Exercise 86.3": 343,
-    "Exercise 86.4": 343,
-    "Example 87.1": 344,
-    "Theorem 87.1": 345,
-    "Exercise 87.1": 345,
-    "Exercise 87.2": 345,
-    "Exercise 87.3": 345,
-    "Exercise 87.4": 345,
-    "Example 88.1": 346,
-    "Theorem 88.1": 347,
-    "Exercise 88.1": 347,
-    "Exercise 88.2": 347,
-    "Exercise 88.3": 347,
-    "Exercise 88.4": 347,
-    "Example 89.1": 348,
-    "Theorem 89.1": 349,
-    "Exercise 89.1": 349,
-    "Exercise 89.2": 349,
-    "Exercise 89.3": 349,
-    "Exercise 89.4": 349,
-    "Example 90.1": 350,
-    "Theorem 90.1": 351,
-    "Exercise 90.1": 351,
-    "Exercise 90.2": 351,
-    "Exercise 90.3": 351,
-    "Exercise 90.4": 351,
-    "Example 91.1": 352,
-    "Theorem 91.1": 353,
-    "Exercise 91.1": 353,
-    "Exercise 91.2": 353,
-    "Exercise 91.3": 353,
-    "Exercise 91.4": 353,
-    "Example 92.1": 354,
-    "Theorem 92.1": 355,
-    "Theorem 92.2": 355,
-    "Theorem 92.3": 355,
-    "Exercise 92.1": 355,
-    "Exercise 92.2": 356,
-    "Exercise 92.3": 356,
-    "Exercise 92.4": 356,
-    "Example 93.1": 357,
-    "Theorem 93.1": 357,
-    "Theorem 93.2": 358,
-    "Exercise 93.1": 358,
-    "Exercise 93.2": 358,
-    "Exercise 93.3": 358,
-    "Exercise 93.4": 358,
-    "Example 94.1": 359,
-    "Theorem 94.1": 360,
-    "Theorem 94.2": 360,
-    "Exercise 94.1": 360,
-    "Exercise 94.2": 361,
-    "Exercise 94.3": 361,
-    "Exercise 94.4": 361,
-    "Example 95.1": 362,
-    "Theorem 95.1": 362,
-    "Exercise 95.1": 362,
-    "Exercise 95.2": 363,
-    "Exercise 95.3": 363,
-    "Exercise 95.4": 363,
-    "Example 96.1": 364,
-    "Theorem 96.1": 365,
-    "Exercise 96.1": 365,
-    "Exercise 96.2": 365,
-    "Exercise 96.3": 365,
-    "Exercise 96.4": 365,
-    "Example 97.1": 366,
-    "Theorem 97.1": 367,
-    "Exercise 97.1": 367,
-    "Exercise 97.2": 367,
-    "Exercise 97.3": 367,
-    "Exercise 97.4": 367,
-    "Example 98.1": 368,
-    "Theorem 98.1": 369,
-    "Exercise 98.1": 369,
-    "Exercise 98.2": 369,
-    "Exercise 98.3": 369,
-    "Exercise 98.4": 369,
-    "Example 99.1": 370,
-    "Theorem 99.1": 371,
-    "Exercise 99.1": 371,
-    "Exercise 99.2": 371,
-    "Exercise 99.3": 371,
-    "Exercise 99.4": 371,
-    "Example 100.1": 372,
-    "Theorem 100.1": 372,
-    "Exercise 100.1": 372,
-    "Exercise 100.2": 373,
-    "Exercise 100.3": 373,
-    "Exercise 100.4": 373,
-    "Example 101.1": 374,
-    "Theorem 101.1": 375,
-    "Exercise 101.1": 375,
-    "Exercise 101.2": 375,
-    "Exercise 101.3": 375,
-    "Exercise 101.4": 375,
-    "Example 102.1": 376,
-    "Theorem 102.1": 377,
-    "Theorem 102.2": 377,
-    "Exercise 102.1": 377,
-    "Exercise 102.2": 378,
-    "Exercise 102.3": 378,
-    "Exercise 102.4": 378,
-    "Example 103.1": 379,
-    "Theorem 103.1": 380,
-    "Exercise 103.1": 380,
-    "Exercise 103.2": 380,
-    "Exercise 103.3": 380,
-    "Exercise 103.4": 380,
-    "Example 104.1": 381,
-    "Theorem 104.1": 382,
-    "Exercise 104.1": 382,
-    "Exercise 104.2": 382,
-    "Exercise 104.3": 382,
-    "Exercise 104.4": 382,
-    "Example 105.1": 383,
-    "Theorem 105.1": 384,
-    "Exercise 105.1": 384,
-    "Exercise 105.2": 384,
-    "Exercise 105.3": 384,
-    "Exercise 105.4": 384,
-    "Example 106.1": 385,
-    "Theorem 106.1": 386,
-    "Lemma 106.1": 386,
-    "Exercise 106.1": 386,
-    "Exercise 106.2": 387,
-    "Exercise 106.3": 387,
-    "Exercise 106.4": 387,
-    "Example 107.1": 388,
-    "Theorem 107.1": 389,
-    "Exercise 107.1": 389,
-    "Exercise 107.2": 389,
-    "Exercise 107.3": 389,
-    "Exercise 107.4": 389,
-    "Example 108.1": 390,
-    "Theorem 108.1": 391,
-    "Exercise 108.1": 391,
-    "Exercise 108.2": 391,
-    "Exercise 108.3": 391,
-    "Exercise 108.4": 391,
-    "Example 109.1": 392,
-    "Theorem 109.1": 392,
-    "Lemma 109.1": 393,
-    "Exercise 109.1": 393,
-    "Exercise 109.2": 393,
-    "Exercise 109.3": 393,
-    "Exercise 109.4": 393,
-    "Example 110.1": 394,
-    "Theorem 110.1": 395,
-    "Exercise 110.1": 395,
-    "Exercise 110.2": 395,
-    "Exercise 110.3": 395,
-    "Exercise 110.4": 395,
-    "Example 111.1": 396,
-    "Theorem 111.1": 397,
-    "Theorem 111.2": 397,
-    "Exercise 111.1": 397,
-    "Exercise 111.2": 398,
-    "Exercise 111.3": 398,
-    "Exercise 111.4": 398,
-    "Example 112.1": 399,
-    "Theorem 112.1": 400,
-    "Exercise 112.1": 400,
-    "Exercise 112.2": 400,
-    "Exercise 112.3": 400,
-    "Exercise 112.4": 400,
-    "Example 113.1": 401,
-    "Theorem 113.1": 402,
-    "Exercise 113.1": 402,
-    "Exercise 113.2": 402,
-    "Exercise 113.3": 402,
-    "Exercise 113.4": 402,
-    "Example 114.1": 403,
-    "Theorem 114.1": 404,
-    "Exercise 114.1": 404,
-    "Exercise 114.2": 405,
-    "Exercise 114.3": 405,
-    "Exercise 114.4": 405,
-    "Example 115.1": 406,
-    "Theorem 115.1": 407,
-    "Exercise 115.1": 407,
-    "Exercise 115.2": 407,
-    "Exercise 115.3": 407,
-    "Exercise 115.4": 407,
-    "Example 116.1": 408,
-    "Theorem 116.1": 409,
-    "Theorem 116.2": 409,
-    "Exercise 116.1": 409,
-    "Exercise 116.2": 410,
-    "Exercise 116.3": 410,
-    "Exercise 116.4": 410,
-    "Example 117.1": 411,
-    "Theorem 117.1": 412,
-    "Theorem 117.2": 412,
-    "Theorem 117.3": 413,
-    "Exercise 117.1": 413,
-    "Exercise 117.2": 413,
-    "Exercise 117.3": 413,
-    "Exercise 117.4": 413,
-    "Example 118.1": 414,
-    "Theorem 118.1": 415,
-    "Exercise 118.1": 415,
-    "Exercise 118.2": 415,
-    "Exercise 118.3": 415,
-    "Exercise 118.4": 415,
-    "Example 119.1": 416,
-    "Theorem 119.1": 417,
-    "Theorem 119.2": 417,
-    "Exercise 119.1": 417,
-    "Exercise 119.2": 418,
-    "Exercise 119.3": 418,
-    "Exercise 119.4": 418,
-    "Example 120.1": 419,
-    "Theorem 120.1": 420,
-    "Theorem 120.2": 420,
-    "Exercise 120.1": 420,
-    "Exercise 120.2": 421,
-    "Exercise 120.3": 421,
-    "Exercise 120.4": 421
+    "Lemma 17.3": 91,
+    "Theorem 17.5": 91,
+    "Example 17.4": 91,
+    "Example 18.1": 93,
+    "Theorem 18.1": 94,
+    "Lemma 18.1": 94,
+    "Theorem 18.2": 94,
+    "Theorem 18.3": 95,
+    "Exercise 18.1": 95,
+    "Exercise 18.2": 95,
+    "Exercise 18.3": 95,
+    "Exercise 18.4": 95,
+    "Lemma 18.2": 96,
+    "Theorem 18.4": 96,
+    "Example 18.2": 96,
+    "Exercise 18.5": 97,
+    "Exercise 18.6": 97,
+    "Example 19.1": 98,
+    "Theorem 19.1": 99,
+    "Lemma 19.1": 99,
+    "Exercise 19.1": 99,
+    "Exercise 19.2": 99,
+    "Exercise 19.3": 99,
+    "Exercise 19.4": 100,
+    "Lemma 19.2": 100,
+    "Theorem 19.2": 100,
+    "Example 19.2": 100,
+    "Exercise 19.5": 101,
+    "Exercise 19.6": 101,
+    "Example 20.1": 102,
+    "Theorem 20.1": 103,
+    "Theorem 20.2": 103,
+    "Exercise 20.1": 103,
+    "Exercise 20.2": 103,
+    "Exercise 20.3": 103,
+    "Exercise 20.4": 103,
+    "Lemma 20.1": 104,
+    "Theorem 20.3": 104,
+    "Example 20.2": 105,
+    "Exercise 20.5": 105,
+    "Exercise 20.6": 105,
+    "Lemma 20.2": 106,
+    "Theorem 20.4": 106,
+    "Example 20.3": 106,
+    "Exercise 20.7": 107,
+    "Exercise 20.8": 107,
+    "Example 21.1": 108,
+    "Theorem 21.1": 109,
+    "Exercise 21.1": 109,
+    "Exercise 21.2": 109,
+    "Exercise 21.3": 109,
+    "Exercise 21.4": 109,
+    "Lemma 21.1": 110,
+    "Theorem 21.2": 110,
+    "Example 21.2": 110,
+    "Exercise 21.5": 111,
+    "Exercise 21.6": 111,
+    "Lemma 21.2": 111,
+    "Theorem 21.3": 112,
+    "Example 21.3": 112,
+    "Exercise 21.7": 112,
+    "Exercise 21.8": 112,
+    "Example 22.1": 113,
+    "Theorem 22.1": 114,
+    "Theorem 22.2": 114,
+    "Exercise 22.1": 114,
+    "Exercise 22.2": 114,
+    "Exercise 22.3": 114,
+    "Exercise 22.4": 114,
+    "Lemma 22.1": 115,
+    "Theorem 22.3": 115,
+    "Example 22.2": 115,
+    "Exercise 22.5": 116,
+    "Exercise 22.6": 116,
+    "Example 23.1": 117,
+    "Theorem 23.1": 117,
+    "Theorem 23.2": 118,
+    "Theorem 23.3": 118,
+    "Exercise 23.1": 118,
+    "Exercise 23.2": 118,
+    "Exercise 23.3": 118,
+    "Exercise 23.4": 118,
+    "Example 24.1": 119,
+    "Theorem 24.1": 119,
+    "Theorem 24.2": 120,
+    "Example 24.2": 120,
+    "Exercise 24.1": 120,
+    "Exercise 24.2": 120,
+    "Exercise 24.3": 120,
+    "Exercise 24.4": 120,
+    "Lemma 24.1": 121,
+    "Theorem 24.3": 121,
+    "Example 24.3": 121,
+    "Exercise 24.5": 122,
+    "Exercise 24.6": 122,
+    "Lemma 24.2": 122,
+    "Theorem 24.4": 123,
+    "Example 24.4": 123,
+    "Exercise 24.7": 123,
+    "Exercise 24.8": 123,
+    "Example 25.1": 124,
+    "Theorem 25.1": 125,
+    "Exercise 25.1": 125,
+    "Exercise 25.2": 125,
+    "Exercise 25.3": 125,
+    "Exercise 25.4": 125,
+    "Lemma 25.1": 126,
+    "Theorem 25.2": 126,
+    "Example 25.2": 126,
+    "Exercise 25.5": 126,
+    "Exercise 25.6": 126,
+    "Lemma 25.2": 127,
+    "Theorem 25.3": 128,
+    "Example 25.3": 128,
+    "Exercise 25.7": 128,
+    "Exercise 25.8": 128,
+    "Lemma 25.3": 129,
+    "Theorem 25.4": 129,
+    "Example 25.4": 129,
+    "Exercise 25.9": 130,
+    "Exercise 25.10": 130,
+    "Lemma 25.4": 130,
+    "Theorem 25.5": 131,
+    "Example 25.5": 131,
+    "Exercise 25.11": 131,
+    "Exercise 25.12": 131,
+    "Lemma 25.5": 132,
+    "Theorem 25.6": 132,
+    "Example 25.6": 133,
+    "Exercise 25.13": 133,
+    "Exercise 25.14": 133,
+    "Example 26.1": 134,
+    "Lemma 26.1": 135,
+    "Theorem 26.1": 135,
+    "Exercise 26.1": 135,
+    "Exercise 26.2": 135,
+    "Exercise 26.3": 135,
+    "Exercise 26.4": 136,
+    "Lemma 26.2": 136,
+    "Theorem 26.2": 136,
+    "Example 26.2": 137,
+    "Exercise 26.5": 137,
+    "Exercise 26.6": 137,
+    "Lemma 26.3": 138,
+    "Theorem 26.3": 138,
+    "Example 26.3": 138,
+    "Exercise 26.7": 139,
+    "Exercise 26.8": 139,
+    "Example 27.1": 140,
+    "Theorem 27.1": 140,
+    "Exercise 27.1": 141,
+    "Exercise 27.2": 141,
+    "Exercise 27.3": 141,
+    "Exercise 27.4": 141,
+    "Lemma 27.1": 141,
+    "Theorem 27.2": 142,
+    "Example 27.2": 142,
+    "Exercise 27.5": 142,
+    "Exercise 27.6": 142,
+    "Lemma 27.2": 143,
+    "Theorem 27.3": 143,
+    "Example 27.3": 143,
+    "Exercise 27.7": 144,
+    "Exercise 27.8": 144,
+    "Lemma 27.3": 145,
+    "Theorem 27.4": 145,
+    "Example 27.4": 145,
+    "Exercise 27.9": 146,
+    "Exercise 27.10": 146,
+    "Example 28.1": 147,
+    "Theorem 28.1": 147,
+    "Theorem 28.2": 148,
+    "Exercise 28.1": 148,
+    "Exercise 28.2": 148,
+    "Exercise 28.3": 148,
+    "Exercise 28.4": 148,
+    "Lemma 28.1": 149,
+    "Theorem 28.3": 149,
+    "Example 28.2": 149,
+    "Exercise 28.5": 149,
+    "Exercise 28.6": 149,
+    "Lemma 28.2": 150,
+    "Theorem 28.4": 151,
+    "Example 28.3": 151,
+    "Exercise 28.7": 151,
+    "Exercise 28.8": 151,
+    "Example 29.1": 152,
+    "Theorem 29.1": 153,
+    "Theorem 29.2": 153,
+    "Lemma 29.1": 154,
+    "Exercise 29.1": 154,
+    "Exercise 29.2": 154,
+    "Exercise 29.3": 154,
+    "Exercise 29.4": 154,
+    "Lemma 29.2": 155,
+    "Theorem 29.3": 155,
+    "Example 29.2": 155,
+    "Exercise 29.5": 155,
+    "Exercise 29.6": 155,
+    "Lemma 29.3": 156,
+    "Theorem 29.4": 156,
+    "Example 29.3": 156,
+    "Exercise 29.7": 157,
+    "Exercise 29.8": 157,
+    "Lemma 29.4": 158,
+    "Theorem 29.5": 158,
+    "Example 29.4": 158,
+    "Exercise 29.9": 159,
+    "Exercise 29.10": 159,
+    "Example 30.1": 160,
+    "Theorem 30.1": 161,
+    "Theorem 30.2": 161,
+    "Exercise 30.1": 161,
+    "Exercise 30.2": 161,
+    "Exercise 30.3": 162,
+    "Exercise 30.4": 162,
+    "Lemma 30.1": 162,
+    "Theorem 30.3": 162,
+    "Example 30.2": 163,
+    "Exercise 30.5": 163,
+    "Exercise 30.6": 163,
+    "Lemma 30.2": 164,
+    "Theorem 30.4": 164,
+    "Example 30.3": 164,
+    "Exercise 30.7": 164,
+    "Exercise 30.8": 164,
+    "Lemma 30.3": 165,
+    "Theorem 30.5": 165,
+    "Example 30.4": 165,
+    "Exercise 30.9": 166,
+    "Exercise 30.10": 166,
+    "Lemma 30.4": 167,
+    "Theorem 30.6": 167,
+    "Example 30.5": 167,
+    "Exercise 30.11": 167,
+    "Exercise 30.12": 167,
+    "Lemma 30.5": 168,
+    "Theorem 30.7": 168,
+    "Example 30.6": 168,
+    "Exercise 30.13": 169,
+    "Exercise 30.14": 169,
+    "Example 31.1": 170,
+    "Theorem 31.1": 171,
+    "Exercise 31.1": 171,
+    "Exercise 31.2": 171,
+    "Exercise 31.3": 171,
+    "Exercise 31.4": 171,
+    "Lemma 31.1": 172,
+    "Theorem 31.2": 172,
+    "Example 31.2": 172,
+    "Exercise 31.5": 172,
+    "Exercise 31.6": 172,
+    "Lemma 31.2": 173,
+    "Theorem 31.3": 173,
+    "Example 31.3": 173,
+    "Exercise 31.7": 174,
+    "Exercise 31.8": 174,
+    "Example 32.1": 175,
+    "Theorem 32.1": 176,
+    "Theorem 32.2": 176,
+    "Theorem 32.3": 177,
+    "Exercise 32.1": 177,
+    "Exercise 32.2": 177,
+    "Exercise 32.3": 177,
+    "Exercise 32.4": 177,
+    "Example 33.1": 178,
+    "Theorem 33.1": 179,
+    "Exercise 33.1": 179,
+    "Exercise 33.2": 179,
+    "Exercise 33.3": 179,
+    "Exercise 33.4": 179,
+    "Lemma 33.1": 180,
+    "Theorem 33.2": 180,
+    "Example 33.2": 180,
+    "Exercise 33.5": 181,
+    "Exercise 33.6": 181,
+    "Example 34.1": 182,
+    "Theorem 34.1": 183,
+    "Exercise 34.1": 183,
+    "Exercise 34.2": 183,
+    "Exercise 34.3": 183,
+    "Exercise 34.4": 183,
+    "Lemma 34.1": 184,
+    "Theorem 34.2": 184,
+    "Example 34.2": 184,
+    "Exercise 34.5": 185,
+    "Exercise 34.6": 185,
+    "Lemma 34.2": 186,
+    "Theorem 34.3": 186,
+    "Example 34.3": 186,
+    "Exercise 34.7": 186,
+    "Exercise 34.8": 186,
+    "Lemma 34.3": 187,
+    "Theorem 34.4": 187,
+    "Example 34.4": 188,
+    "Exercise 34.9": 188,
+    "Exercise 34.10": 188,
+    "Example 35.1": 189,
+    "Theorem 35.1": 190,
+    "Lemma 35.1": 190,
+    "Exercise 35.1": 190,
+    "Exercise 35.2": 190,
+    "Exercise 35.3": 190,
+    "Exercise 35.4": 190,
+    "Lemma 35.2": 191,
+    "Theorem 35.2": 191,
+    "Example 35.2": 191,
+    "Exercise 35.5": 192,
+    "Exercise 35.6": 192,
+    "Example 36.1": 193,
+    "Theorem 36.1": 193,
+    "Exercise 36.1": 193,
+    "Exercise 36.2": 194,
+    "Exercise 36.3": 194,
+    "Exercise 36.4": 194,
+    "Lemma 36.1": 194,
+    "Theorem 36.2": 195,
+    "Example 36.2": 195,
+    "Exercise 36.5": 195,
+    "Exercise 36.6": 195,
+    "Lemma 36.2": 196,
+    "Theorem 36.3": 196,
+    "Example 36.3": 196,
+    "Exercise 36.7": 197,
+    "Exercise 36.8": 197,
+    "Example 37.1": 198,
+    "Theorem 37.1": 198,
+    "Exercise 37.1": 199,
+    "Exercise 37.2": 199,
+    "Exercise 37.3": 199,
+    "Exercise 37.4": 199,
+    "Lemma 37.1": 200,
+    "Theorem 37.2": 200,
+    "Example 37.2": 200,
+    "Exercise 37.5": 200,
+    "Exercise 37.6": 200,
+    "Lemma 37.2": 201,
+    "Theorem 37.3": 201,
+    "Example 37.3": 201,
+    "Exercise 37.7": 202,
+    "Exercise 37.8": 202,
+    "Lemma 37.3": 202,
+    "Theorem 37.4": 203,
+    "Example 37.4": 203,
+    "Exercise 37.9": 203,
+    "Exercise 37.10": 203,
+    "Example 38.1": 204,
+    "Theorem 38.1": 205,
+    "Theorem 38.2": 205,
+    "Exercise 38.1": 205,
+    "Exercise 38.2": 205,
+    "Exercise 38.3": 205,
+    "Exercise 38.4": 205,
+    "Lemma 38.1": 206,
+    "Theorem 38.3": 206,
+    "Example 38.2": 206,
+    "Exercise 38.5": 207,
+    "Exercise 38.6": 207,
+    "Lemma 38.2": 207,
+    "Theorem 38.4": 208,
+    "Example 38.3": 208,
+    "Exercise 38.7": 208,
+    "Exercise 38.8": 208,
+    "Example 39.1": 209,
+    "Theorem 39.1": 210,
+    "Theorem 39.2": 211,
+    "Exercise 39.1": 211,
+    "Exercise 39.2": 211,
+    "Exercise 39.3": 211,
+    "Exercise 39.4": 211,
+    "Lemma 39.1": 212,
+    "Theorem 39.3": 212,
+    "Lemma 39.2": 213,
+    "Theorem 39.4": 213,
+    "Example 39.2": 213,
+    "Exercise 39.5": 213,
+    "Exercise 39.6": 213,
+    "Lemma 39.3": 214,
+    "Theorem 39.5": 215,
+    "Example 39.3": 215,
+    "Exercise 39.7": 215,
+    "Exercise 39.8": 215,
+    "Lemma 39.4": 216,
+    "Theorem 39.6": 216,
+    "Example 39.4": 216,
+    "Exercise 39.9": 217,
+    "Exercise 39.10": 217,
+    "Lemma 39.5": 217,
+    "Theorem 39.7": 218,
+    "Example 39.5": 218,
+    "Exercise 39.11": 218,
+    "Exercise 39.12": 218,
+    "Theorem 39.8": 219,
+    "Example 40.1": 220,
+    "Theorem 40.1": 221,
+    "Lemma 40.1": 221,
+    "Theorem 40.2": 222,
+    "Exercise 40.1": 222,
+    "Exercise 40.2": 222,
+    "Exercise 40.3": 222,
+    "Exercise 40.4": 222,
+    "Example 41.1": 223,
+    "Theorem 41.1": 224,
+    "Exercise 41.1": 224,
+    "Example 41.2": 224,
+    "Exercise 41.2": 224,
+    "Exercise 41.3": 224,
+    "Exercise 41.4": 224,
+    "Example 42.1": 225,
+    "Theorem 42.1": 226,
+    "Exercise 42.1": 226,
+    "Example 42.2": 226,
+    "Exercise 42.2": 226,
+    "Exercise 42.3": 227,
+    "Exercise 42.4": 227,
+    "Example 43.1": 228,
+    "Theorem 43.1": 229,
+    "Exercise 43.1": 229,
+    "Example 43.2": 229,
+    "Exercise 43.2": 229,
+    "Exercise 43.3": 229,
+    "Exercise 43.4": 229,
+    "Example 44.1": 230,
+    "Theorem 44.1": 231,
+    "Exercise 44.1": 231,
+    "Example 44.2": 231,
+    "Exercise 44.2": 231,
+    "Exercise 44.3": 231,
+    "Exercise 44.4": 231,
+    "Lemma 44.1": 232,
+    "Theorem 44.2": 232,
+    "Example 44.3": 232,
+    "Exercise 44.5": 233,
+    "Exercise 44.6": 233,
+    "Lemma 44.2": 233,
+    "Theorem 44.3": 234,
+    "Example 44.4": 234,
+    "Exercise 44.7": 234,
+    "Exercise 44.8": 234,
+    "Example 45.1": 235,
+    "Theorem 45.1": 236,
+    "Theorem 45.2": 236,
+    "Exercise 45.1": 236,
+    "Example 45.2": 237,
+    "Exercise 45.2": 237,
+    "Exercise 45.3": 237,
+    "Exercise 45.4": 237,
+    "Example 46.1": 238,
+    "Theorem 46.1": 239,
+    "Exercise 46.1": 239,
+    "Example 46.2": 239,
+    "Exercise 46.2": 239,
+    "Exercise 46.3": 239,
+    "Exercise 46.4": 239,
+    "Lemma 46.1": 240,
+    "Theorem 46.2": 240,
+    "Example 46.3": 240,
+    "Exercise 46.5": 241,
+    "Exercise 46.6": 241,
+    "Lemma 46.2": 241,
+    "Theorem 46.3": 242,
+    "Example 46.4": 242,
+    "Exercise 46.7": 242,
+    "Exercise 46.8": 242,
+    "Example 47.1": 243,
+    "Theorem 47.1": 244,
+    "Exercise 47.1": 244,
+    "Example 47.2": 244,
+    "Exercise 47.2": 244,
+    "Exercise 47.3": 244,
+    "Exercise 47.4": 244,
+    "Lemma 47.1": 245,
+    "Theorem 47.2": 245,
+    "Example 47.3": 245,
+    "Exercise 47.5": 246,
+    "Exercise 47.6": 246,
+    "Example 48.1": 247,
+    "Theorem 48.1": 247,
+    "Exercise 48.1": 248,
+    "Example 48.2": 248,
+    "Exercise 48.2": 248,
+    "Exercise 48.3": 248,
+    "Exercise 48.4": 248,
+    "Example 49.1": 249,
+    "Theorem 49.1": 249,
+    "Theorem 49.2": 250,
+    "Exercise 49.1": 250,
+    "Example 49.2": 250,
+    "Exercise 49.2": 250,
+    "Exercise 49.3": 250,
+    "Exercise 49.4": 250,
+    "Example 50.1": 251,
+    "Theorem 50.1": 252,
+    "Exercise 50.1": 252,
+    "Example 50.2": 252,
+    "Exercise 50.2": 252,
+    "Exercise 50.3": 252,
+    "Exercise 50.4": 252,
+    "Example 51.1": 253,
+    "Theorem 51.1": 254,
+    "Theorem 51.2": 254,
+    "Exercise 51.1": 254,
+    "Example 51.2": 255,
+    "Exercise 51.2": 255,
+    "Exercise 51.3": 255,
+    "Exercise 51.4": 255,
+    "Example 52.1": 256,
+    "Theorem 52.1": 256,
+    "Exercise 52.1": 256,
+    "Example 52.2": 257,
+    "Exercise 52.2": 257,
+    "Exercise 52.3": 257,
+    "Exercise 52.4": 257,
+    "Example 53.1": 258,
+    "Theorem 53.1": 259,
+    "Exercise 53.1": 259,
+    "Example 53.2": 259,
+    "Exercise 53.2": 259,
+    "Exercise 53.3": 259,
+    "Exercise 53.4": 259,
+    "Lemma 53.1": 260,
+    "Theorem 53.2": 260,
+    "Example 53.3": 260,
+    "Exercise 53.5": 261,
+    "Exercise 53.6": 261,
+    "Example 54.1": 262,
+    "Theorem 54.1": 262,
+    "Exercise 54.1": 262,
+    "Example 54.2": 263,
+    "Exercise 54.2": 263,
+    "Exercise 54.3": 263,
+    "Exercise 54.4": 263,
+    "Example 55.1": 264,
+    "Theorem 55.1": 265,
+    "Exercise 55.1": 265,
+    "Example 55.2": 265,
+    "Exercise 55.2": 265,
+    "Exercise 55.3": 265,
+    "Exercise 55.4": 265,
+    "Example 56.1": 266,
+    "Theorem 56.1": 267,
+    "Theorem 56.2": 267,
+    "Exercise 56.1": 267,
+    "Example 56.2": 268,
+    "Exercise 56.2": 268,
+    "Exercise 56.3": 268,
+    "Exercise 56.4": 268,
+    "Example 57.1": 269,
+    "Theorem 57.1": 269,
+    "Theorem 57.2": 270,
+    "Exercise 57.1": 270,
+    "Example 57.2": 270,
+    "Exercise 57.2": 270,
+    "Exercise 57.3": 270,
+    "Exercise 57.4": 270,
+    "Example 58.1": 271,
+    "Theorem 58.1": 272,
+    "Exercise 58.1": 272,
+    "Example 58.2": 272,
+    "Exercise 58.2": 272,
+    "Exercise 58.3": 272,
+    "Exercise 58.4": 272,
+    "Example 59.1": 273,
+    "Theorem 59.1": 273,
+    "Exercise 59.1": 274,
+    "Example 59.2": 274,
+    "Exercise 59.2": 274,
+    "Exercise 59.3": 274,
+    "Exercise 59.4": 274,
+    "Example 60.1": 275,
+    "Theorem 60.1": 276,
+    "Exercise 60.1": 276,
+    "Example 60.2": 276,
+    "Exercise 60.2": 276,
+    "Exercise 60.3": 276,
+    "Exercise 60.4": 276,
+    "Example 61.1": 277,
+    "Theorem 61.1": 278,
+    "Exercise 61.1": 278,
+    "Example 61.2": 278,
+    "Exercise 61.2": 278,
+    "Exercise 61.3": 278,
+    "Exercise 61.4": 278,
+    "Example 62.1": 279,
+    "Theorem 62.1": 279,
+    "Theorem 62.2": 280,
+    "Exercise 62.1": 280,
+    "Example 62.2": 280,
+    "Exercise 62.2": 280,
+    "Exercise 62.3": 280,
+    "Exercise 62.4": 280,
+    "Example 63.1": 281,
+    "Theorem 63.1": 282,
+    "Exercise 63.1": 282,
+    "Example 63.2": 282,
+    "Exercise 63.2": 282,
+    "Exercise 63.3": 283,
+    "Exercise 63.4": 283,
+    "Example 64.1": 284,
+    "Theorem 64.1": 285,
+    "Exercise 64.1": 285,
+    "Example 64.2": 285,
+    "Exercise 64.2": 285,
+    "Exercise 64.3": 285,
+    "Exercise 64.4": 285,
+    "Example 65.1": 286,
+    "Theorem 65.1": 287,
+    "Exercise 65.1": 287,
+    "Example 65.2": 287,
+    "Exercise 65.2": 287,
+    "Exercise 65.3": 287,
+    "Exercise 65.4": 287,
+    "Example 66.1": 288,
+    "Theorem 66.1": 289,
+    "Theorem 66.2": 289,
+    "Exercise 66.1": 289,
+    "Example 66.2": 290,
+    "Exercise 66.2": 290,
+    "Exercise 66.3": 290,
+    "Exercise 66.4": 290,
+    "Example 67.1": 292,
+    "Theorem 67.1": 292,
+    "Exercise 67.1": 292,
+    "Example 67.2": 293,
+    "Exercise 67.2": 293,
+    "Exercise 67.3": 293,
+    "Exercise 67.4": 293,
+    "Example 68.1": 294,
+    "Theorem 68.1": 295,
+    "Theorem 68.2": 295,
+    "Exercise 68.1": 295,
+    "Exercise 68.2": 296,
+    "Exercise 68.3": 296,
+    "Exercise 68.4": 296,
+    "Example 69.1": 297,
+    "Theorem 69.1": 297,
+    "Exercise 69.1": 297,
+    "Exercise 69.2": 298,
+    "Exercise 69.3": 298,
+    "Exercise 69.4": 298,
+    "Example 70.1": 299,
+    "Theorem 70.1": 299,
+    "Exercise 70.1": 299,
+    "Exercise 70.2": 300,
+    "Exercise 70.3": 300,
+    "Exercise 70.4": 300,
+    "Example 71.1": 301,
+    "Theorem 71.1": 302,
+    "Theorem 71.2": 302,
+    "Exercise 71.1": 303,
+    "Exercise 71.2": 303,
+    "Exercise 71.3": 303,
+    "Exercise 71.4": 303,
+    "Example 72.1": 304,
+    "Theorem 72.1": 305,
+    "Theorem 72.2": 305,
+    "Theorem 72.3": 305,
+    "Lemma 72.1": 306,
+    "Exercise 72.1": 306,
+    "Exercise 72.2": 306,
+    "Exercise 72.3": 306,
+    "Exercise 72.4": 306,
+    "Example 73.1": 307,
+    "Theorem 73.1": 308,
+    "Theorem 73.2": 308,
+    "Exercise 73.1": 308,
+    "Exercise 73.2": 309,
+    "Exercise 73.3": 309,
+    "Exercise 73.4": 309,
+    "Example 74.1": 310,
+    "Theorem 74.1": 311,
+    "Theorem 74.2": 311,
+    "Exercise 74.1": 311,
+    "Exercise 74.2": 312,
+    "Exercise 74.3": 312,
+    "Exercise 74.4": 312,
+    "Example 75.1": 313,
+    "Theorem 75.1": 314,
+    "Exercise 75.1": 314,
+    "Exercise 75.2": 314,
+    "Exercise 75.3": 314,
+    "Exercise 75.4": 314,
+    "Example 76.1": 315,
+    "Theorem 76.1": 316,
+    "Theorem 76.2": 316,
+    "Exercise 76.1": 316,
+    "Exercise 76.2": 317,
+    "Exercise 76.3": 317,
+    "Exercise 76.4": 317,
+    "Example 77.1": 318,
+    "Theorem 77.1": 319,
+    "Theorem 77.2": 319,
+    "Exercise 77.1": 319,
+    "Exercise 77.2": 320,
+    "Exercise 77.3": 320,
+    "Exercise 77.4": 320,
+    "Example 78.1": 321,
+    "Theorem 78.1": 322,
+    "Theorem 78.2": 322,
+    "Exercise 78.1": 322,
+    "Exercise 78.2": 323,
+    "Exercise 78.3": 323,
+    "Exercise 78.4": 323,
+    "Example 79.1": 324,
+    "Theorem 79.1": 325,
+    "Theorem 79.2": 325,
+    "Exercise 79.1": 325,
+    "Exercise 79.2": 326,
+    "Exercise 79.3": 326,
+    "Exercise 79.4": 326,
+    "Example 80.1": 327,
+    "Theorem 80.1": 328,
+    "Exercise 80.1": 328,
+    "Exercise 80.2": 329,
+    "Exercise 80.3": 329,
+    "Exercise 80.4": 329,
+    "Example 81.1": 330,
+    "Theorem 81.1": 331,
+    "Theorem 81.2": 331,
+    "Exercise 81.1": 331,
+    "Exercise 81.2": 332,
+    "Exercise 81.3": 332,
+    "Exercise 81.4": 332,
+    "Example 82.1": 333,
+    "Theorem 82.1": 334,
+    "Exercise 82.1": 334,
+    "Exercise 82.2": 334,
+    "Exercise 82.3": 334,
+    "Exercise 82.4": 334,
+    "Example 83.1": 335,
+    "Theorem 83.1": 336,
+    "Exercise 83.1": 336,
+    "Exercise 83.2": 336,
+    "Exercise 83.3": 336,
+    "Exercise 83.4": 336,
+    "Example 84.1": 337,
+    "Theorem 84.1": 338,
+    "Theorem 84.2": 338,
+    "Exercise 84.1": 338,
+    "Exercise 84.2": 338,
+    "Exercise 84.3": 338,
+    "Exercise 84.4": 338,
+    "Example 85.1": 339,
+    "Theorem 85.1": 340,
+    "Theorem 85.2": 340,
+    "Exercise 85.1": 340,
+    "Exercise 85.2": 341,
+    "Exercise 85.3": 341,
+    "Exercise 85.4": 341,
+    "Example 86.1": 342,
+    "Theorem 86.1": 343,
+    "Theorem 86.2": 343,
+    "Exercise 86.1": 343,
+    "Exercise 86.2": 344,
+    "Exercise 86.3": 344,
+    "Exercise 86.4": 344,
+    "Example 87.1": 345,
+    "Theorem 87.1": 346,
+    "Exercise 87.1": 346,
+    "Exercise 87.2": 346,
+    "Exercise 87.3": 346,
+    "Exercise 87.4": 346,
+    "Example 88.1": 347,
+    "Theorem 88.1": 348,
+    "Exercise 88.1": 348,
+    "Exercise 88.2": 348,
+    "Exercise 88.3": 348,
+    "Exercise 88.4": 348,
+    "Example 89.1": 349,
+    "Theorem 89.1": 350,
+    "Exercise 89.1": 350,
+    "Exercise 89.2": 350,
+    "Exercise 89.3": 350,
+    "Exercise 89.4": 350,
+    "Example 90.1": 351,
+    "Theorem 90.1": 352,
+    "Exercise 90.1": 352,
+    "Exercise 90.2": 352,
+    "Exercise 90.3": 352,
+    "Exercise 90.4": 352,
+    "Example 91.1": 353,
+    "Theorem 91.1": 354,
+    "Exercise 91.1": 354,
+    "Exercise 91.2": 354,
+    "Exercise 91.3": 354,
+    "Exercise 91.4": 354,
+    "Example 92.1": 355,
+    "Theorem 92.1": 356,
+    "Theorem 92.2": 356,
+    "Theorem 92.3": 356,
+    "Exercise 92.1": 356,
+    "Exercise 92.2": 357,
+    "Exercise 92.3": 357,
+    "Exercise 92.4": 357,
+    "Example 93.1": 358,
+    "Theorem 93.1": 358,
+    "Theorem 93.2": 359,
+    "Exercise 93.1": 359,
+    "Exercise 93.2": 359,
+    "Exercise 93.3": 359,
+    "Exercise 93.4": 359,
+    "Example 94.1": 360,
+    "Theorem 94.1": 361,
+    "Theorem 94.2": 361,
+    "Exercise 94.1": 361,
+    "Exercise 94.2": 362,
+    "Exercise 94.3": 362,
+    "Exercise 94.4": 362,
+    "Example 95.1": 363,
+    "Theorem 95.1": 363,
+    "Exercise 95.1": 363,
+    "Exercise 95.2": 364,
+    "Exercise 95.3": 364,
+    "Exercise 95.4": 364,
+    "Example 96.1": 365,
+    "Theorem 96.1": 366,
+    "Exercise 96.1": 366,
+    "Exercise 96.2": 366,
+    "Exercise 96.3": 366,
+    "Exercise 96.4": 366,
+    "Example 97.1": 367,
+    "Theorem 97.1": 368,
+    "Exercise 97.1": 368,
+    "Exercise 97.2": 368,
+    "Exercise 97.3": 368,
+    "Exercise 97.4": 368,
+    "Example 98.1": 369,
+    "Theorem 98.1": 370,
+    "Exercise 98.1": 370,
+    "Exercise 98.2": 370,
+    "Exercise 98.3": 370,
+    "Exercise 98.4": 370,
+    "Example 99.1": 371,
+    "Theorem 99.1": 372,
+    "Exercise 99.1": 372,
+    "Exercise 99.2": 372,
+    "Exercise 99.3": 372,
+    "Exercise 99.4": 372,
+    "Example 100.1": 373,
+    "Theorem 100.1": 373,
+    "Exercise 100.1": 373,
+    "Exercise 100.2": 374,
+    "Exercise 100.3": 374,
+    "Exercise 100.4": 374,
+    "Example 101.1": 375,
+    "Theorem 101.1": 376,
+    "Exercise 101.1": 376,
+    "Exercise 101.2": 376,
+    "Exercise 101.3": 376,
+    "Exercise 101.4": 376,
+    "Example 102.1": 377,
+    "Theorem 102.1": 378,
+    "Theorem 102.2": 378,
+    "Theorem 102.3": 378,
+    "Lemma 102.1": 379,
+    "Exercise 102.1": 379,
+    "Exercise 102.2": 379,
+    "Exercise 102.3": 379,
+    "Exercise 102.4": 379,
+    "Example 103.1": 380,
+    "Theorem 103.1": 381,
+    "Exercise 103.1": 381,
+    "Exercise 103.2": 381,
+    "Exercise 103.3": 381,
+    "Exercise 103.4": 381,
+    "Example 104.1": 382,
+    "Theorem 104.1": 383,
+    "Exercise 104.1": 383,
+    "Exercise 104.2": 383,
+    "Exercise 104.3": 383,
+    "Exercise 104.4": 383,
+    "Example 105.1": 384,
+    "Theorem 105.1": 385,
+    "Exercise 105.1": 385,
+    "Exercise 105.2": 385,
+    "Exercise 105.3": 385,
+    "Exercise 105.4": 385,
+    "Example 106.1": 386,
+    "Theorem 106.1": 387,
+    "Lemma 106.1": 387,
+    "Exercise 106.1": 387,
+    "Exercise 106.2": 388,
+    "Exercise 106.3": 388,
+    "Exercise 106.4": 388,
+    "Example 107.1": 389,
+    "Theorem 107.1": 390,
+    "Exercise 107.1": 390,
+    "Exercise 107.2": 390,
+    "Exercise 107.3": 390,
+    "Exercise 107.4": 390,
+    "Example 108.1": 391,
+    "Theorem 108.1": 392,
+    "Exercise 108.1": 392,
+    "Exercise 108.2": 392,
+    "Exercise 108.3": 392,
+    "Exercise 108.4": 392,
+    "Example 109.1": 393,
+    "Theorem 109.1": 393,
+    "Lemma 109.1": 394,
+    "Exercise 109.1": 394,
+    "Exercise 109.2": 394,
+    "Exercise 109.3": 394,
+    "Exercise 109.4": 394,
+    "Example 110.1": 395,
+    "Theorem 110.1": 396,
+    "Exercise 110.1": 396,
+    "Exercise 110.2": 396,
+    "Exercise 110.3": 396,
+    "Exercise 110.4": 396,
+    "Example 111.1": 397,
+    "Theorem 111.1": 398,
+    "Theorem 111.2": 398,
+    "Exercise 111.1": 398,
+    "Exercise 111.2": 399,
+    "Exercise 111.3": 399,
+    "Exercise 111.4": 399,
+    "Example 112.1": 400,
+    "Theorem 112.1": 401,
+    "Exercise 112.1": 401,
+    "Exercise 112.2": 401,
+    "Exercise 112.3": 401,
+    "Exercise 112.4": 401,
+    "Example 113.1": 402,
+    "Theorem 113.1": 403,
+    "Exercise 113.1": 403,
+    "Exercise 113.2": 403,
+    "Exercise 113.3": 403,
+    "Exercise 113.4": 403,
+    "Example 114.1": 404,
+    "Theorem 114.1": 405,
+    "Exercise 114.1": 405,
+    "Exercise 114.2": 406,
+    "Exercise 114.3": 406,
+    "Exercise 114.4": 406,
+    "Example 115.1": 407,
+    "Theorem 115.1": 408,
+    "Exercise 115.1": 408,
+    "Exercise 115.2": 408,
+    "Exercise 115.3": 408,
+    "Exercise 115.4": 408,
+    "Example 116.1": 409,
+    "Theorem 116.1": 410,
+    "Theorem 116.2": 410,
+    "Exercise 116.1": 410,
+    "Exercise 116.2": 411,
+    "Exercise 116.3": 411,
+    "Exercise 116.4": 411,
+    "Example 117.1": 412,
+    "Theorem 117.1": 413,
+    "Theorem 117.2": 413,
+    "Theorem 117.3": 414,
+    "Lemma 117.1": 414,
+    "Theorem 117.4": 415,
+    "Exercise 117.1": 415,
+    "Exercise 117.2": 415,
+    "Exercise 117.3": 415,
+    "Exercise 117.4": 415,
+    "Example 118.1": 416,
+    "Theorem 118.1": 417,
+    "Theorem 118.2": 417,
+    "Theorem 118.3": 418,
+    "Lemma 118.1": 418,
+    "Exercise 118.1": 418,
+    "Exercise 118.2": 419,
+    "Exercise 118.3": 419,
+    "Exercise 118.4": 419,
+    "Example 119.1": 420,
+    "Theorem 119.1": 421,
+    "Theorem 119.2": 421,
+    "Exercise 119.1": 421,
+    "Exercise 119.2": 422,
+    "Exercise 119.3": 422,
+    "Exercise 119.4": 422,
+    "Example 120.1": 423,
+    "Theorem 120.1": 424,
+    "Theorem 120.2": 424,
+    "Theorem 120.3": 424,
+    "Exercise 120.1": 424,
+    "Exercise 120.2": 425,
+    "Exercise 120.3": 425,
+    "Exercise 120.4": 425
   },
   "declarations": {
     "f01Real": 20,
@@ -4099,1124 +4110,1135 @@
     "fiveByEightOutside": 89,
     "rankBoundInput": 90,
     "fiveFromEight": 91,
-    "productRank": 93,
-    "rangeOfProduct": 93,
-    "productRankCeiling": 95,
-    "narrowProductRank": 95,
-    "f19Difference": 97,
-    "sameCoset": 98,
-    "representativesAgree": 98,
-    "quotientClassTest": 99,
-    "quotientRangeModel": 99,
-    "quotientShift": 100,
-    "f20Row": 101,
-    "dualComposition": 102,
-    "evaluationIsCanonical": 102,
-    "dualKronecker": 103,
-    "dualDimensionFinite": 103,
-    "dualTiltedCoordinates": 104,
-    "dualKernelAnnihilator": 105,
-    "dualRankFinite": 105,
-    "s21Example": 107,
-    "signedArea": 108,
-    "alternatingSwapSlots": 109,
-    "alternatingPermutation": 109,
-    "orientedPlaneReverse": 110,
-    "duplicateRows": 110,
-    "detMultiplicative": 111,
-    "orientedAreaNumber": 111,
-    "s22Example": 112,
-    "detProduct": 113,
-    "scaleAllColumns": 113,
-    "transposeDeterminant": 114,
-    "detUnitTest": 114,
-    "conjugateDet": 115,
-    "adjugateIdentity": 116,
-    "cyclicTrace": 118,
-    "traceCountsMultiplicity": 119,
-    "traceDiagonalData": 120,
-    "traceRectangularPair": 120,
-    "traceTwoExample": 121,
-    "operatorMatrixTrace": 121,
-    "operatorTraceConjugation": 122,
-    "identityTraceValue": 122,
-    "eigenLine": 124,
-    "polyEvaluateProduct": 125,
-    "polyHighestTerm": 125,
-    "polyCancelTop": 125,
-    "polyDivisionMeasure": 126,
-    "polyDivisionPair": 127,
-    "polyDivideCubic": 127,
-    "polyLinearFactor": 128,
-    "polyRootBudget": 128,
-    "polyRootTwoFactors": 129,
-    "polyComplexRoot": 130,
-    "polyComplexSplitting": 130,
-    "polyPairConjugates": 130,
-    "eigMembership": 131,
-    "eigIndependent": 132,
-    "eigShearDirection": 132,
-    "s26Example": 133,
-    "cyclicCharacteristic": 134,
-    "similarCharpoly": 134,
-    "basisConversion": 135,
-    "basisConjugation": 135,
-    "basisTiltedPlane": 136,
-    "opAnnihilatorExists": 137,
-    "opEigenvalueExists": 137,
-    "diagonalStep": 139,
-    "triSumStable": 140,
-    "triProductStable": 141,
-    "triShearsAdd": 141,
-    "triSecondColumn": 143,
-    "diagCoordinateAction": 144,
-    "diagSumDifference": 144,
-    "cayleyHamilton": 146,
-    "minimalDividesCharacteristic": 147,
-    "opEvalProduct": 148,
-    "opEvalEigenline": 148,
-    "opEvalShift": 148,
-    "opMinimalVanishes": 149,
-    "opMinimalRoots": 150,
-    "opMinimalIdentity": 150,
-    "s29Example": 151,
-    "finiteInverseSeries": 152,
-    "shiftedKernelStep": 154,
-    "shiftedStability": 154,
-    "firstLayer": 154,
-    "nilEigenZero": 155,
-    "nilFiniteInverse": 155,
-    "nilSquareInverse": 156,
-    "shearProduct": 157,
-    "jordanShearPower": 157,
-    "shearIteration": 157,
-    "s30Example": 159,
-    "projectorSplit": 160,
-    "commuteAtVector": 161,
-    "commutePreservesEigen": 161,
-    "commuteTwoScalings": 162,
-    "primaryPiecesIndependent": 164,
-    "primarySplitting": 164,
-    "ordinaryInside": 165,
-    "rootSpectrumTest": 166,
-    "primaryMultiplicity": 166,
-    "identityCharExample": 166,
-    "triangularRoot": 167,
-    "blockRootExample": 168,
-    "s31Example": 169,
-    "cauchySchwarz": 170,
-    "innerDefinite": 171,
-    "expandNormSum": 171,
-    "orthogonalFive": 171,
-    "distanceQuadratic": 172,
-    "cauchyReal": 172,
-    "unitMeasurement": 173,
-    "s32Example": 174,
-    "pythagoras": 175,
-    "besselSelection": 175,
-    "diagonalSumLaw": 176,
-    "s33Example": 177,
-    "bestPoint": 178,
-    "projectionRange": 179,
-    "perpendicularDimension": 179,
-    "s34Example": 181,
-    "orthogonalStep": 182,
-    "unitResidual": 183,
-    "removeThreeCopies": 184,
-    "orthogonalCoordinates": 185,
-    "qrExpansion": 186,
-    "qrColumnExample": 187,
-    "gramRank": 189,
-    "projectionResidualPair": 190,
-    "fitConstantPair": 190,
-    "s36Example": 192,
-    "adjointReverse": 192,
-    "adjointPair": 193,
-    "adjointReverses": 194,
-    "shearMeasurement": 194,
-    "isometryPair": 195,
-    "isometryAdjointTest": 195,
-    "planeRotationEnergy": 196,
-    "s37Example": 197,
-    "spectralBasis": 198,
-    "selfAdjointNormal": 199,
-    "normalNormTest": 199,
-    "shearNormMismatch": 199,
-    "symmetricPlaneMode": 201,
-    "hermitianEigenvalueReal": 201,
-    "s38Example": 203,
-    "positiveGram": 204,
-    "gramEnergy": 205,
-    "gramPositive": 205,
-    "positiveEnergyPlane": 206,
-    "positiveSpectrum": 206,
-    "diagonalRootExample": 207,
-    "s39Example": 209,
-    "singularTriplet": 210,
-    "singularCoordinateReconstruction": 210,
-    "gramImagePair": 212,
-    "signedDiagonalLengths": 212,
-    "restoreDirection": 213,
-    "rankOneOutput": 214,
-    "operatorNormEnvelope": 215,
-    "discardedAxisExample": 216,
-    "orthogonalVolume": 216,
-    "planeAreaFactor": 217,
-    "innerInverse": 220,
-    "case41": 223,
-    "residueEightCycle": 223,
-    "case42": 225,
-    "unimodularDivisors": 225,
-    "smithPivotSwap": 225,
-    "case43": 227,
-    "annihilatingMultiple": 228,
-    "companionReading": 228,
-    "case44": 229,
-    "polarizationIdentity": 230,
-    "hyperbolicSigns": 230,
-    "bilinearScale": 231,
-    "bilinearCrossTerms": 231,
-    "planeAlternates": 232,
-    "polarAddition": 232,
-    "symmetricPolarization": 233,
-    "squareCompletion": 233,
-    "case45": 235,
-    "symplecticShear": 235,
-    "symplecticFrame": 236,
-    "case46": 237,
-    "tensorBalance": 239,
-    "tensorExpansion": 240,
-    "pairedBasisElement": 240,
-    "pairedDimension": 241,
-    "tensorTwoByThree": 241,
-    "case47": 242,
-    "alternatingSwap": 243,
-    "wedgeVolume": 243,
-    "repeatedSlotZero": 244,
-    "dependentSlots": 244,
-    "copiedSlot": 245,
-    "pluckerFour": 246,
-    "chartNormalization": 247,
-    "cycleCharacter": 249,
-    "commutatorJacobi": 251,
-    "tracelessDiagonal": 251,
-    "case51": 252,
-    "compositionBound": 253,
-    "case52": 255,
-    "congruenceOrder": 255,
-    "loewnerPair": 256,
-    "case53": 258,
-    "unitEigenvalueBound": 258,
-    "rowDiskSection": 258,
-    "gershCancel": 259,
-    "gershDisks": 259,
-    "gershRealIntervals": 260,
-    "case54": 261,
-    "mixingSquares": 261,
-    "stochasticMix": 262,
-    "case55": 263,
-    "eigenResidual": 264,
-    "jordanKernel": 264,
-    "case56": 266,
-    "inverseDifference": 266,
-    "resolventAmplification": 267,
-    "case57": 268,
-    "polynomialCommutation": 268,
-    "operatorExponentialSeries": 269,
-    "case58": 270,
-    "adjointEnergy": 271,
-    "compactBallImage": 272,
-    "basisInClosedBall": 273,
-    "case60": 274,
-    "frobeniusEnergy": 275,
-    "truncatedTraceEnergy": 275,
-    "case61": 276,
-    "solutionSensitivity": 277,
-    "tinyDataChange": 277,
-    "case62": 278,
-    "rhsPerturbation": 278,
-    "scalarForwardError": 279,
-    "roundedSubtraction": 279,
-    "case63": 281,
-    "reflectTwice": 281,
-    "rotationForThreeFour": 281,
-    "case64": 283,
-    "qrSpectrum": 284,
-    "firstPowerSteps": 284,
-    "case65": 285,
-    "fillEntry": 286,
-    "pathMiddleFill": 286,
-    "shiftedMembership": 288,
-    "krylovDeterminant": 289,
-    "case67": 291,
-    "cgOrthogonality": 291,
-    "firstCgResidual": 292,
-    "case68": 294,
-    "residualMinimum": 294,
-    "case69": 296,
-    "preconditionedSolutions": 296,
-    "case70": 298,
-    "refinementError": 298,
-    "case71": 301,
-    "edgeEnergy": 301,
-    "laplacianMultiplicity": 301,
-    "rowSumProduct": 304,
-    "mixingMultiplier": 305,
-    "case73": 307,
-    "butterflyEnergy": 307,
-    "case74": 310,
-    "eulerMode": 310,
-    "implicitEulerRegion": 310,
-    "case76": 314,
-    "heatMaximum": 315,
-    "case77": 318,
-    "centerPair": 318,
-    "pcaSingularPair": 318,
-    "case78": 320,
-    "traceCertificate": 321,
-    "isometryTrace": 324,
-    "blochPositivity": 324,
-    "case80": 327,
-    "reverseLayers": 327,
-    "linearCodeSize": 330,
-    "condensationThree": 335,
-    "case85": 339,
-    "barcodeMultiplicity": 342,
-    "case87": 344,
-    "pencilDeterminant": 347,
-    "case89": 348,
-    "twoStatePaths": 349,
-    "pencilTransport": 353,
-    "case92": 354,
-    "sylvesterMode": 355,
-    "case93": 357,
-    "displacementProduct": 357,
-    "case94": 359,
-    "woodburyRight": 360,
-    "case95": 362,
-    "interfaceResidual": 362,
-    "case96": 364,
-    "coarseExact": 365,
-    "case97": 366,
-    "rankOneCompletion": 369,
-    "quadraticMode": 371,
-    "case102": 376,
-    "covarianceRank": 377,
-    "case103": 379,
-    "signVariance": 380,
-    "case104": 381,
-    "case105": 383,
-    "rangeResidual": 384,
-    "tensorTrace": 386,
-    "networkMixedProduct": 386,
-    "case107": 389,
-    "tangentExpansion": 389,
-    "case108": 391,
-    "tangentFactor": 391,
-    "commutantClosed": 395,
-    "case111": 396,
-    "probePair": 397,
-    "signProbeVariance": 397,
-    "case112": 399,
-    "twoModeFilter": 400,
-    "case113": 401,
-    "errorFloor": 402,
-    "case114": 404,
-    "edgeReweight": 404,
-    "bondGauge": 407,
-    "case116": 409,
-    "adapterRank": 409,
-    "case117": 412,
-    "weightedMerge": 412,
-    "threeBlockMerge": 413,
-    "case118": 415,
-    "twoErrors": 415,
-    "case119": 417,
-    "tiledProduct": 417,
-    "case120": 420,
-    "certifiedBound": 420,
-    "f01Residue": 427,
-    "f01Failure": 427,
-    "f01Unique": 427,
-    "f01Distinct": 427,
-    "fourTurns": 428,
-    "recoverFromImaginary": 428,
-    "f02Weights": 428,
-    "f02Binary": 428,
-    "f02Value": 429,
-    "f02Displacement": 429,
-    "cancelTranslation": 429,
-    "impossibleScale": 429,
-    "coordinateReconstruction": 429,
-    "additiveIdempotent": 430,
-    "chainDifferences": 430,
-    "coefficientCancel": 430,
-    "cancelDilation": 430,
-    "f03Meet": 431,
-    "f03Point": 431,
-    "f03Midpoint": 431,
-    "f03Parallel": 431,
-    "f03Necessary": 431,
-    "f04Solve": 432,
-    "f04Reverse": 432,
-    "f04Scale": 432,
-    "f04Replace": 432,
-    "f05Family": 433,
-    "f05Compatibility": 433,
-    "f05Zero": 433,
-    "f05Plane": 433,
-    "f05Reduced": 434,
-    "f06Sizes": 434,
-    "f06Identity": 434,
-    "f06Column": 434,
-    "f06Linear": 435,
-    "rectangularOrder": 435,
-    "f07Outer": 435,
-    "f07Twice": 435,
-    "f07Flip": 436,
-    "f07Order": 436,
-    "transposeReversesOrder": 436,
-    "successiveColumnAction": 436,
-    "f08Projection": 437,
-    "f08Injective": 437,
-    "f08Surjective": 437,
-    "f08Agree": 437,
-    "isoEndCriteria": 438,
-    "isoLeftRightAgree": 438,
-    "f09Numeric": 438,
-    "f09Back": 438,
-    "f09General": 439,
-    "f09Permuted": 439,
-    "swapAtZeroPivot": 439,
-    "singularSecondPivot": 439,
-    "f10Many": 440,
-    "f10Conflict": 440,
-    "f10Triangular": 440,
-    "f10Blocks": 440,
-    "f11Polynomial": 441,
-    "f11Translate": 441,
-    "f11Both": 441,
-    "f11Construct": 441,
-    "translatedPlaneLine": 442,
-    "intersectionEntries": 442,
-    "f12Outside": 442,
-    "f12Empty": 442,
-    "f12Insert": 443,
-    "f12Interpolate": 443,
-    "offGeneratorLine": 443,
-    "redundantGenerator": 443,
-    "f13Polynomials": 444,
-    "f13Nonzero": 444,
-    "f13Delete": 444,
-    "f13Card": 444,
-    "multiplePairDependent": 445,
-    "independentNoRepetitions": 445,
-    "exchangeSameSpan": 445,
-    "extendIndependentSet": 445,
-    "replaceFirstBySecond": 446,
-    "f14Order": 446,
-    "f14Rebuild": 446,
-    "f14Recover": 446,
-    "f14Agree": 447,
-    "coordinatesOfBasisMember": 447,
-    "sameCoordinates": 447,
-    "coordinateDimension": 447,
-    "fourInThree": 448,
-    "f15Overlap": 448,
-    "f15Axis": 448,
-    "f15Unique": 449,
-    "f15Projection": 449,
-    "directConverse": 449,
-    "diagonalPairSplit": 449,
-    "complementaryDimensions": 450,
-    "sameDimensionInclusion": 450,
-    "f16Constant": 450,
-    "f16Line": 450,
-    "f16TwoTerms": 451,
-    "f16Test": 451,
-    "translationNotLinear": 451,
-    "constrainedThirdImage": 451,
-    "swapScaleOrder": 452,
-    "compositionAssociative": 452,
-    "surjectiveRangeCriterion": 452,
-    "vanishingComposite": 452,
-    "pairDimension": 452,
-    "pairInjective": 453,
-    "f17FiveByEight": 453,
-    "f17Rank": 453,
-    "f17Impossible": 454,
-    "f17End": 454,
-    "noPlaneInjection": 454,
-    "flatSensor": 455,
-    "f18Left": 455,
-    "f18DualRank": 455,
-    "f18Outer": 455,
-    "f18Bounds": 456,
-    "outerProductRankBound": 456,
-    "rankAfterEmbedding": 456,
-    "f19Triples": 457,
-    "f19Shift": 457,
-    "f19Zero": 458,
-    "f19Iso": 458,
-    "quotientDimension": 458,
-    "quotientFactorUnique": 458,
-    "f20Annihilate": 459,
-    "f20Pull": 459,
-    "f20Reverse": 459,
-    "f20Onto": 459,
-    "dualExpansionCoefficient": 460,
-    "dualPullEvaluation": 460,
-    "dualImageAnnihilator": 460,
-    "dualMatrixTranspose": 460,
-    "s21SwapScale": 461,
-    "s21Flat": 461,
-    "s21Shear": 461,
-    "s21Replacement": 461,
-    "twoSlotSwaps": 461,
-    "slotShear": 462,
-    "rowAdditionDet": 462,
-    "scaleEveryRow": 462,
-    "s22Involution": 463,
-    "s22Transpose": 463,
-    "s22Dilation": 463,
-    "s22UnitCriterion": 463,
-    "basisIndependentDet": 464,
-    "detProductRoots": 464,
-    "s23Singular": 464,
-    "s23OffDiagonal": 464,
-    "s23Cramer": 465,
-    "s23LeftIdentity": 465,
-    "s24NoCommutator": 465,
-    "s24Diagonal": 465,
-    "s24Rotate": 466,
-    "s24Invariance": 466,
-    "traceThreeFactors": 466,
-    "traceOuterPair": 466,
-    "commutatorTraceZero": 466,
-    "traceRootList": 467,
-    "s25Rotation": 467,
-    "s25Fixed": 467,
-    "s25Closure": 467,
-    "s25Unique": 468,
-    "polyAdditionBound": 468,
-    "polyPowerDegree": 468,
-    "polyUniqueMonic": 468,
-    "polyRemainderAtPoint": 469,
-    "polyOccurrenceSum": 469,
-    "polyInfiniteAgreement": 469,
-    "polyComplexCount": 469,
-    "polyRealObstruction": 470,
-    "eigZeroKernel": 470,
-    "eigPowerAction": 470,
-    "s26Counterexample": 471,
-    "s26Swap": 471,
-    "s26Reverse": 471,
-    "s26Products": 471,
-    "basisTransitionsCompose": 472,
-    "basisTransitionsUndo": 472,
-    "opSpectrumFinite": 472,
-    "opPowerEigenvalue": 472,
-    "s27ThirdPower": 473,
-    "s27SwapTwice": 473,
-    "s27Stable": 473,
-    "s27AllPowers": 473,
-    "triSpanGrowth": 474,
-    "triSpanInvariant": 474,
-    "triDiagonalProduct": 474,
-    "triPolynomialProduct": 474,
-    "diagPowerRule": 475,
-    "diagCommuteEntry": 475,
-    "s28Inverse": 475,
-    "s28Fibonacci": 476,
-    "s28Recurrence": 476,
-    "s28Remainder": 476,
-    "opEvalCommute": 476,
-    "opEvalAnnihilatorRoot": 477,
-    "opMinimalDivides": 477,
-    "opMinimalDegreeBound": 477,
-    "s29Counts": 478,
-    "s29Top": 478,
-    "s29Nested": 478,
-    "s29Three": 479,
-    "zeroLayer": 479,
-    "commutingLayer": 479,
-    "nilPlusUnit": 479,
-    "nilCharTest": 480,
-    "reverseShear": 480,
-    "chainSecondVector": 480,
-    "s30Projectors": 481,
-    "s30Fixed": 481,
-    "s30Disjoint": 481,
-    "s30Sum": 482,
-    "commutePreservesRange": 482,
-    "commutePowerProduct": 482,
-    "commonSumValue": 482,
-    "commonBasisCommutes": 483,
-    "primaryAtDimension": 483,
-    "primaryImageDisjoint": 483,
-    "layerMultiplicityBound": 483,
-    "geometricBelowAlgebraic": 484,
-    "oppositeRootsCancel": 484,
-    "rootEntryUnique": 484,
-    "s31Maximum": 485,
-    "s31Gap": 485,
-    "s31Planar": 485,
-    "s31Reverse": 485,
-    "parallelogramIdentity": 486,
-    "recoverRealPairing": 486,
-    "triangleFromPairing": 486,
-    "reverseLength": 486,
-    "s32EqualLengths": 487,
-    "s32Distance": 487,
-    "s32Parallelogram": 487,
-    "s32Polarization": 487,
-    "s33Plane": 488,
-    "s33Residual": 488,
-    "s33Diagonal": 488,
-    "s33Unique": 488,
-    "projectTwice": 489,
-    "projectUnitLine": 489,
-    "s34NormalizedPair": 489,
-    "s34Length": 489,
-    "s34Coefficient": 490,
-    "s34Gram": 490,
-    "orthonormalIndependent": 490,
-    "gramPrefix": 490,
-    "equalMeasurements": 491,
-    "finiteParseval": 491,
-    "qrGram": 491,
-    "choleskyPlane": 491,
-    "s35Constant": 492,
-    "s35ResidualSum": 492,
-    "s35Weighted": 492,
-    "s35SameFit": 492,
-    "projectionNearest": 493,
-    "freeCoordinate": 493,
-    "s36Unitary": 493,
-    "s36Twice": 494,
-    "s36Gram": 494,
-    "s36Product": 494,
-    "adjointTwice": 494,
-    "identityAdjoint": 494,
-    "isometryDistance": 495,
-    "unitaryInverseAdjoint": 495,
-    "s37Diagonalize": 495,
-    "s37Difference": 495,
-    "s37Invariant": 496,
-    "s37Distinct": 496,
-    "normalKernels": 496,
-    "normalRangePerp": 496,
-    "symmetricComplement": 497,
-    "noMissingModes": 497,
-    "realScalarPairing": 497,
-    "jointHermitianSpan": 497,
-    "s38Definite": 498,
-    "s38Null": 498,
-    "s38Indefinite": 498,
-    "s38Complete": 498,
-    "positiveSum": 498,
-    "gramZeroTest": 499,
-    "nonnegativeScaleUnique": 499,
-    "rootCommutes": 499,
-    "s39LowerBound": 500,
-    "s39Stretch": 500,
-    "s39Truncation": 500,
-    "s39Left": 500,
-    "singularLengthFormula": 501,
-    "vanishingSingularScale": 501,
-    "activeDirectionUnit": 501,
-    "normalizedPerpendicular": 501,
-    "planarStretchUpper": 502,
-    "planarTruncationUpper": 502,
-    "planePolarFactors": 502,
-    "collapsedVolume": 502,
-    "s40Minimum": 503,
-    "s40OtherSide": 503,
-    "s40Unique": 503,
-    "s40Filter": 504,
-    "workshop41": 504,
-    "eightAnnihilator": 504,
-    "freePairTorsion": 505,
-    "mixedPairTorsion": 505,
-    "workshop42": 505,
-    "smithRowReduction": 506,
-    "smithColumnReduction": 506,
-    "smithImageTest": 506,
-    "workshop43": 507,
-    "companionAction": 507,
-    "companionRelation": 507,
-    "companionMinimal": 507,
-    "workshop44": 508,
-    "diagonalHyperbolic": 508,
-    "hyperbolicObstruction": 508,
-    "binarySymmetry": 508,
-    "alternatingSkew": 509,
-    "bilinearDiagonalScale": 509,
-    "quadraticSign": 509,
-    "polarSymmetric": 509,
-    "workshop45": 510,
-    "symplecticPartners": 510,
-    "lagrangianLine": 510,
-    "lagrangianCoordinates": 511,
-    "workshop46": 511,
-    "bilinearTensorDual": 511,
-    "tensorSignedMeasurement": 512,
-    "pairingDetectsTensor": 512,
-    "tensorSwap": 512,
-    "tensorMapPair": 512,
-    "tensorRealPairing": 513,
-    "tensorRealLength": 513,
-    "workshop47": 513,
-    "reverseWedgeVolume": 513,
-    "wedgeShear": 514,
-    "wedgeAntisymmetry": 514,
-    "vanishingSlot": 514,
-    "nonzeroDetects": 514,
-    "workshop48": 515,
-    "chartScale": 515,
-    "chartMembership": 515,
-    "chartLastMinor": 515,
-    "intertwinerImage": 516,
-    "cycleFixed": 516,
-    "cycleAverage": 516,
-    "cycleDirectSum": 517,
-    "workshop50": 517,
-    "raiseBracket": 517,
-    "lowerBracket": 517,
-    "adjointBracket": 518,
-    "workshop51": 518,
-    "compareSumLength": 518,
-    "dualToSum": 519,
-    "dualToMaximum": 519,
-    "workshop52": 519,
-    "positiveCompression": 519,
-    "nullCompression": 520,
-    "hiddenNegativeDirection": 520,
-    "workshop53": 520,
-    "rayleighRowBounds": 520,
-    "rayleighTopLine": 521,
-    "rowDiskEndpoints": 521,
-    "gershRowInvertible": 521,
-    "gershColumnInvertible": 521,
-    "workshop54": 522,
-    "stochasticShape": 522,
-    "twoEntryMajorization": 522,
-    "realizeMajorizedPair": 522,
-    "workshop55": 523,
-    "sensitiveEigenpair": 523,
-    "sensitiveRoots": 523,
-    "jordanDefectGap": 523,
-    "workshop56": 524,
-    "triangularResolvent": 524,
-    "pseudospectralWitness": 524,
-    "nilpotentNeumann": 525,
-    "workshop57": 525,
-    "vanishingExponentialTail": 525,
-    "shearTimeSteps": 526,
-    "shearFixedLine": 526,
-    "workshop58": 526,
-    "twoCoordinateReading": 527,
-    "attainHilbertNorm": 527,
-    "hilbertRepresentative": 527,
-    "workshop59": 528,
-    "orthonormalSeparation": 528,
-    "orthonormalBallObstruction": 528,
-    "identityNotCompactOnSequence": 529,
-    "workshop60": 529,
-    "diagonalTraceSeries": 529,
-    "diagonalEnergyTail": 529,
-    "identityEnergyUnbounded": 530,
-    "workshop61": 530,
-    "sharpDiagonalCondition": 530,
-    "diagonalRelativeChange": 530,
-    "relativeLeftInverseBound": 531,
-    "workshop62": 531,
-    "oneInputCorrection": 531,
-    "cancellationMagnification": 531,
-    "bestPairedCorrection": 532,
-    "workshop63": 532,
-    "givensPreservesLength": 532,
-    "givensTriangularFactor": 533,
-    "gramAfterRotation": 533,
-    "workshop64": 534,
-    "powerSlope": 534,
-    "powerRayleighGap": 534,
-    "missingPowerComponent": 534,
-    "workshop65": 535,
-    "pathEndpointBlock": 535,
-    "pathEndpointOrder": 535,
-    "pathPivotProducts": 535,
-    "workshop66": 536,
-    "krylovCoordinates": 536,
-    "firstArnoldiRemainder": 536,
-    "krylovClosure": 536,
-    "workshop67": 537,
-    "secondCgDirection": 537,
-    "secondCgStep": 537,
-    "cgTermination": 538,
-    "workshop68": 538,
-    "gmresLine": 538,
-    "restartMisses": 539,
-    "gmresFull": 539,
-    "workshop69": 539,
-    "jacobiRows": 539,
-    "jacobiSolution": 540,
-    "unscaleResidual": 540,
-    "workshop70": 540,
-    "refinePair": 540,
-    "threeCorrections": 541,
-    "refinementBias": 541,
-    "workshop71": 541,
-    "pathCut": 541,
-    "pathModes": 542,
-    "pathResistance": 542,
-    "workshop72": 542,
-    "swapStationary": 543,
-    "swapSeparation": 543,
-    "lazySwap": 543,
-    "workshop73": 544,
-    "fourierFourSample": 544,
-    "fourierFourRecover": 544,
-    "fourierFourEnergy": 544,
-    "workshop74": 545,
-    "eulerAlternation": 545,
-    "eulerBoundary": 545,
-    "implicitMultiplier": 545,
-    "workshop75": 546,
-    "controlRank": 546,
-    "controlTarget": 546,
-    "sensorRecovery": 546,
-    "workshop76": 547,
-    "heatPair": 547,
-    "heatEquilibrium": 547,
-    "heatForced": 547,
-    "workshop77": 548,
-    "sampleCovariance": 548,
-    "principalPair": 548,
-    "ridgeSlope": 549,
-    "workshop78": 549,
-    "dualWeights": 549,
-    "primalWitness": 550,
-    "activeConstraints": 550,
-    "workshop79": 550,
-    "bellMarginal": 550,
-    "bellPurities": 550,
-    "qubitDephasing": 551,
-    "workshop80": 551,
-    "layerForwardReverse": 551,
-    "layerDirectional": 551,
-    "layerWeights": 552,
-    "workshop81": 552,
-    "binaryErasure": 552,
-    "binarySyndrome": 552,
-    "binaryAmbiguity": 553,
-    "workshop82": 553,
-    "triangleCycle": 553,
-    "triangleBases": 554,
-    "triangleCoordinates": 554,
-    "workshop83": 554,
-    "bareissFirst": 554,
-    "bareissLast": 555,
-    "bareissCrossCheck": 555,
-    "workshop84": 555,
-    "doubleKernel": 555,
-    "parityExact": 556,
-    "paritySurjective": 556,
-    "workshop85": 556,
-    "weightedLaplacian": 557,
-    "weightedHarmonic": 557,
-    "cycleRepresentative": 557,
-    "workshop86": 558,
-    "oneArrowKernel": 558,
-    "oneArrowInverse": 558,
-    "oneArrowRanks": 559,
-    "workshop87": 559,
-    "sumEvaluation": 559,
-    "sumMediator": 560,
-    "sumMediatorUnique": 560,
-    "workshop88": 560,
-    "homogeneousPencil": 561,
-    "finitePencilRoot": 561,
-    "reversedPencil": 561,
-    "workshop89": 562,
-    "tropicalFirst": 562,
-    "tropicalSecond": 562,
-    "tropicalOrder": 562,
-    "workshop90": 563,
-    "strassenBlocks": 563,
-    "strassenAssemble": 563,
-    "strassenCost": 563,
-    "workshop91": 564,
-    "pencilFiniteLine": 564,
-    "pencilInfiniteLine": 564,
-    "pencilFalseMode": 565,
-    "workshop92": 565,
-    "sylvesterEntries": 565,
-    "sylvesterSolve": 565,
-    "sylvesterResonance": 566,
-    "workshop93": 566,
-    "toeplitzDefect": 566,
-    "toeplitzRanks": 567,
-    "shiftScalar": 567,
-    "workshop94": 567,
-    "rankOneDenominator": 567,
-    "rankOneSolve": 568,
-    "rankOneSingular": 568,
-    "workshop95": 568,
-    "roomRecovery": 568,
-    "roomInterface": 569,
-    "roomAssembly": 569,
-    "workshop96": 569,
-    "pairComponents": 569,
-    "pairDamping": 570,
-    "twoGridPair": 570,
-    "workshop97": 570,
-    "ridgeExcess": 571,
-    "ridgeThird": 571,
-    "ridgeBudget": 571,
-    "workshop98": 572,
-    "completionImage": 572,
-    "completionProbe": 572,
-    "completionObstruction": 572,
-    "workshop99": 573,
-    "oscillatorSecond": 573,
-    "oscillatorAxes": 573,
-    "oscillatorLifts": 573,
-    "workshop100": 574,
-    "tiltExact": 574,
-    "tiltFourth": 574,
-    "tiltRecurrence": 574,
-    "workshop101": 575,
-    "wignerSecond": 575,
-    "wignerCancellation": 575,
-    "wignerFourth": 576,
-    "workshop102": 576,
-    "centeredTriple": 576,
-    "tripleCovariance": 577,
-    "tripleVariances": 577,
-    "workshop103": 577,
-    "signedAnticommuting": 577,
-    "signedSquare": 578,
-    "signedResponse": 578,
-    "workshop104": 578,
-    "horizontalDistances": 579,
-    "collapsedSquareEdges": 579,
-    "randomDeletion": 579,
-    "workshop105": 580,
-    "rangeProbePair": 580,
-    "rangePower": 580,
-    "rangeReconstruction": 581,
-    "workshop106": 581,
-    "twoCoreProduct": 581,
-    "contractRightFirst": 581,
-    "coreOrdering": 582,
-    "workshop107": 582,
-    "degenerationEntries": 582,
-    "degenerationLimit": 583,
-    "degenerationObstruction": 583,
-    "workshop108": 584,
-    "rankOneLinearTerm": 584,
-    "rankOneCurve": 584,
-    "rankOneProjection": 585,
-    "workshop109": 585,
-    "dephasingChoi": 585,
-    "dephasingForm": 586,
-    "dephasingDilation": 586,
-    "workshop110": 587,
-    "diagonalDouble": 587,
-    "diagonalExpectation": 588,
-    "repeatedBlock": 588,
-    "workshop111": 589,
-    "traceNoise": 589,
-    "probeAverages": 589,
-    "probeBudget": 589,
-    "workshop112": 590,
-    "filteredColumns": 590,
-    "restartLeakage": 590,
-    "restartRayleigh": 591,
-    "workshop113": 591,
-    "refinementLevel": 591,
-    "refinementThree": 591,
-    "refinementEnvelope": 592,
-    "workshop114": 592,
-    "bridgeEnergies": 592,
-    "bridgeLower": 592,
-    "bridgeWindow": 593,
-    "workshop115": 593,
-    "gaugeDirections": 593,
-    "gaugeColumnBound": 594,
-    "gaugeTolerance": 594,
-    "workshop116": 594,
-    "adapterOverlap": 595,
-    "adapterCancellation": 595,
-    "adapterTilt": 595,
-    "workshop117": 596,
-    "streamedNumerator": 596,
-    "streamComparison": 596,
-    "streamNormalizer": 596,
-    "workshop118": 597,
-    "symmetricGrid": 597,
-    "symmetricGridAction": 597,
-    "gridAccumulation": 598,
-    "workshop119": 598,
-    "cancellationRelative": 598,
-    "fusionOrder": 598,
-    "tileWordCounts": 599,
-    "workshop120": 599,
-    "rationalWitness": 600,
-    "witnessSharp": 600,
-    "witnessFailure": 600,
-    "pivotDichotomy": 601,
-    "threeRowEquivalence": 601,
-    "f05Rebuild": 601,
-    "f05Pivot": 602,
-    "f05ReducedRows": 603,
-    "reducedRowSets": 603,
-    "f05ReducedOrdered": 604,
-    "reducedFamily": 604,
-    "multiplyPartitioned": 604,
-    "coordinateTableEntry": 605,
-    "coordinateTableComposition": 605,
-    "inverseOfBijection": 605,
-    "schurSolveInverse": 605,
-    "zeroSchurConsistency": 605,
-    "f11Plane": 606,
-    "buildSubspace": 606,
-    "homogeneousPlaneLine": 606,
-    "f12Line": 606,
-    "uniqueFourVectorExpansion": 607,
-    "slantedIndependentPair": 607,
-    "uniqueCoordinateTuple": 607,
-    "obliqueCoordinates": 607,
-    "f15Planes": 608,
-    "directComponents": 608,
-    "intersectionFromDimensions": 608,
-    "f16Fiber": 608,
-    "extendFromBasis": 609,
-    "valueAtPlanePoint": 609,
-    "f17Kernel": 609,
-    "invisibleDirections": 609,
-    "fiveByEightFiber": 610,
-    "fiveByEightCount": 610,
-    "translatedKernelFiber": 610,
-    "lineOfSolutions": 611,
-    "f18Axes": 611,
-    "f18AxisRank": 611,
-    "sylvesterRankBound": 612,
-    "fullColumnRankPreserves": 612,
-    "rowColumnRankEquality": 612,
-    "dualLineTest": 612,
-    "s23Example": 613,
-    "columnReplacementRule": 613,
-    "twoRowMinors": 613,
-    "s24Example": 613,
-    "aSwapCanChangeTrace": 614,
-    "s25Example": 614,
-    "opRealQuarterTurn": 614,
-    "s27Example": 614,
-    "triNextVector": 614,
-    "triFullFlag": 615,
-    "diagBasisCriterion": 615,
-    "s28Example": 615,
-    "chainIndependent": 616,
-    "shiftFiltration": 616,
-    "bezoutKernelDecomposition": 616,
-    "commonInvariantVector": 616,
-    "commonEigenvector": 617,
-    "commonProductValue": 617,
-    "twoBlockSquare": 617,
-    "orthogonalSplitting": 617,
-    "gramOrthonormalSpan": 617,
-    "rieszFiniteReal": 618,
-    "planarFunctional": 618,
-    "qrTriangularBasis": 618,
-    "s35Example": 618,
-    "meanLossGap": 619,
-    "projectionErrorSplit": 619,
-    "distinctSymmetricModes": 619,
-    "realSpectralBasis": 619,
-    "complexHermitianBasis": 619,
-    "imaginaryScalarCommutes": 620,
-    "twoLeadingMinors": 620,
-    "positiveHasRoot": 620,
-    "planeUnitKernel": 621,
-    "bestRankOneDiagonal": 621,
-    "singularInputBasis": 621,
-    "compactSingularExpansion": 622,
-    "planarTruncationLower": 622,
-    "singularVolumeProduct": 622,
-    "rankErrorBarrier": 623,
-    "s40Example": 623,
-    "penroseTransport": 624,
-    "penroseUnique": 624,
-    "annihilatorProduct": 625,
-    "planeAreaCriterion": 625,
-    "tensorExtension": 625,
-    "contractTwoTerms": 625,
-    "bilinearLiftUnique": 625,
-    "case48": 626,
-    "case49": 626,
-    "intertwinerKernel": 626,
-    "workshop49": 626,
-    "case50": 627,
-    "continuousExactlyBounded": 627,
-    "threeVectorLengths": 627,
-    "neumannSeries": 627,
-    "shearNilpotent": 627,
-    "geometricSequenceEnergy": 628,
-    "case59": 628,
-    "case66": 628,
-    "krylovStabilizes": 629,
-    "uniqueResidualStep": 629,
-    "case72": 629,
-    "twoStateMixing": 630,
-    "twoStateStationary": 630,
-    "fourierConvolution": 630,
-    "case75": 630,
-    "twoStepAnnihilator": 631,
-    "heatStepSharp": 631,
-    "weakDualTrace": 631,
-    "case79": 631,
-    "case81": 632,
-    "codeDistanceWeights": 632,
-    "case82": 632,
-    "spanSubmodular": 632,
-    "case83": 632,
-    "case84": 633,
-    "chainRankBound": 633,
-    "homologyDimension": 633,
-    "harmonicKernel": 633,
-    "hodgeDecomposition": 634,
-    "case86": 634,
-    "arrowRank": 634,
-    "productUniversal": 634,
-    "case88": 634,
-    "case90": 635,
-    "sevenProducts": 635,
-    "case91": 635,
-    "sylvesterPivot": 635,
-    "scalarLyapunov": 636,
-    "toeplitzBoundaryRank": 636,
-    "woodburyInverse": 637,
-    "penaltyMonotonicity": 637,
-    "case98": 637,
-    "completeFromRank": 638,
-    "case99": 638,
-    "case100": 638,
-    "reducedPowers": 638,
-    "case101": 639,
-    "secondMoment": 639,
-    "pooledScatter": 639,
-    "embeddingInjective": 639,
-    "case106": 639,
-    "case109": 640,
-    "krausTrace": 640,
-    "krausCompletePositivity": 640,
-    "case110": 640,
-    "case115": 640,
-    "twoModeStableRank": 641,
-    "softmaxChangeOfScale": 641,
-    "tileReadCount": 641,
-    "iteratedCertificate": 641
+    "productRank": 94,
+    "rangeOfProduct": 94,
+    "productRankCeiling": 96,
+    "narrowProductRank": 96,
+    "f19Difference": 98,
+    "sameCoset": 99,
+    "representativesAgree": 99,
+    "quotientClassTest": 100,
+    "quotientRangeModel": 100,
+    "quotientShift": 101,
+    "f20Row": 102,
+    "dualComposition": 103,
+    "evaluationIsCanonical": 103,
+    "dualKronecker": 104,
+    "dualDimensionFinite": 104,
+    "dualTiltedCoordinates": 105,
+    "dualKernelAnnihilator": 106,
+    "dualRankFinite": 106,
+    "s21Example": 108,
+    "signedArea": 109,
+    "alternatingSwapSlots": 110,
+    "alternatingPermutation": 110,
+    "orientedPlaneReverse": 111,
+    "duplicateRows": 111,
+    "detMultiplicative": 112,
+    "orientedAreaNumber": 112,
+    "s22Example": 113,
+    "detProduct": 114,
+    "scaleAllColumns": 114,
+    "transposeDeterminant": 115,
+    "detUnitTest": 115,
+    "conjugateDet": 116,
+    "adjugateIdentity": 117,
+    "cyclicTrace": 119,
+    "traceCountsMultiplicity": 120,
+    "traceDiagonalData": 121,
+    "traceRectangularPair": 121,
+    "traceTwoExample": 122,
+    "operatorMatrixTrace": 122,
+    "operatorTraceConjugation": 123,
+    "identityTraceValue": 123,
+    "eigenLine": 125,
+    "polyEvaluateProduct": 126,
+    "polyHighestTerm": 126,
+    "polyCancelTop": 126,
+    "polyDivisionMeasure": 127,
+    "polyDivisionPair": 128,
+    "polyDivideCubic": 128,
+    "polyLinearFactor": 129,
+    "polyRootBudget": 129,
+    "polyRootTwoFactors": 130,
+    "polyComplexRoot": 131,
+    "polyComplexSplitting": 131,
+    "polyPairConjugates": 131,
+    "eigMembership": 132,
+    "eigIndependent": 133,
+    "eigShearDirection": 133,
+    "s26Example": 134,
+    "cyclicCharacteristic": 135,
+    "similarCharpoly": 135,
+    "basisConversion": 136,
+    "basisConjugation": 136,
+    "basisTiltedPlane": 137,
+    "opAnnihilatorExists": 138,
+    "opEigenvalueExists": 138,
+    "diagonalStep": 140,
+    "triSumStable": 141,
+    "triProductStable": 142,
+    "triShearsAdd": 142,
+    "triSecondColumn": 144,
+    "diagCoordinateAction": 145,
+    "diagSumDifference": 145,
+    "cayleyHamilton": 147,
+    "minimalDividesCharacteristic": 148,
+    "opEvalProduct": 149,
+    "opEvalEigenline": 149,
+    "opEvalShift": 149,
+    "opMinimalVanishes": 150,
+    "opMinimalRoots": 151,
+    "opMinimalIdentity": 151,
+    "s29Example": 152,
+    "finiteInverseSeries": 153,
+    "shiftedKernelStep": 155,
+    "shiftedStability": 155,
+    "firstLayer": 155,
+    "nilEigenZero": 156,
+    "nilFiniteInverse": 156,
+    "nilSquareInverse": 157,
+    "shearProduct": 158,
+    "jordanShearPower": 158,
+    "shearIteration": 158,
+    "s30Example": 160,
+    "projectorSplit": 161,
+    "commuteAtVector": 162,
+    "commutePreservesEigen": 162,
+    "commuteTwoScalings": 163,
+    "primaryPiecesIndependent": 165,
+    "primarySplitting": 165,
+    "ordinaryInside": 166,
+    "rootSpectrumTest": 167,
+    "primaryMultiplicity": 167,
+    "identityCharExample": 167,
+    "triangularRoot": 168,
+    "blockRootExample": 169,
+    "s31Example": 170,
+    "cauchySchwarz": 171,
+    "innerDefinite": 172,
+    "expandNormSum": 172,
+    "orthogonalFive": 172,
+    "distanceQuadratic": 173,
+    "cauchyReal": 173,
+    "unitMeasurement": 174,
+    "s32Example": 175,
+    "pythagoras": 176,
+    "besselSelection": 176,
+    "diagonalSumLaw": 177,
+    "s33Example": 178,
+    "bestPoint": 179,
+    "projectionRange": 180,
+    "perpendicularDimension": 180,
+    "s34Example": 182,
+    "orthogonalStep": 183,
+    "unitResidual": 184,
+    "removeThreeCopies": 185,
+    "orthogonalCoordinates": 186,
+    "qrExpansion": 187,
+    "qrColumnExample": 188,
+    "gramRank": 190,
+    "projectionResidualPair": 191,
+    "fitConstantPair": 191,
+    "s36Example": 193,
+    "adjointReverse": 193,
+    "adjointPair": 194,
+    "adjointReverses": 195,
+    "shearMeasurement": 195,
+    "isometryPair": 196,
+    "isometryAdjointTest": 196,
+    "planeRotationEnergy": 197,
+    "s37Example": 198,
+    "spectralBasis": 199,
+    "selfAdjointNormal": 200,
+    "normalNormTest": 200,
+    "shearNormMismatch": 200,
+    "symmetricPlaneMode": 202,
+    "hermitianEigenvalueReal": 202,
+    "s38Example": 204,
+    "positiveGram": 205,
+    "gramEnergy": 206,
+    "gramPositive": 206,
+    "positiveEnergyPlane": 207,
+    "positiveSpectrum": 207,
+    "diagonalRootExample": 208,
+    "s39Example": 210,
+    "singularTriplet": 211,
+    "singularCoordinateReconstruction": 211,
+    "gramImagePair": 213,
+    "signedDiagonalLengths": 213,
+    "restoreDirection": 214,
+    "rankOneOutput": 215,
+    "operatorNormEnvelope": 216,
+    "discardedAxisExample": 217,
+    "orthogonalVolume": 217,
+    "planeAreaFactor": 218,
+    "innerInverse": 221,
+    "case41": 224,
+    "residueEightCycle": 224,
+    "case42": 226,
+    "unimodularDivisors": 226,
+    "smithPivotSwap": 226,
+    "case43": 228,
+    "annihilatingMultiple": 229,
+    "companionReading": 229,
+    "case44": 230,
+    "polarizationIdentity": 231,
+    "hyperbolicSigns": 231,
+    "bilinearScale": 232,
+    "bilinearCrossTerms": 232,
+    "planeAlternates": 233,
+    "polarAddition": 233,
+    "symmetricPolarization": 234,
+    "squareCompletion": 234,
+    "case45": 236,
+    "symplecticShear": 236,
+    "symplecticFrame": 237,
+    "case46": 238,
+    "tensorBalance": 240,
+    "tensorExpansion": 241,
+    "pairedBasisElement": 241,
+    "pairedDimension": 242,
+    "tensorTwoByThree": 242,
+    "case47": 243,
+    "alternatingSwap": 244,
+    "wedgeVolume": 244,
+    "repeatedSlotZero": 245,
+    "dependentSlots": 245,
+    "copiedSlot": 246,
+    "pluckerFour": 247,
+    "chartNormalization": 248,
+    "cycleCharacter": 250,
+    "commutatorJacobi": 252,
+    "tracelessDiagonal": 252,
+    "case51": 253,
+    "compositionBound": 254,
+    "case52": 256,
+    "congruenceOrder": 256,
+    "loewnerPair": 257,
+    "case53": 259,
+    "unitEigenvalueBound": 259,
+    "rowDiskSection": 259,
+    "gershCancel": 260,
+    "gershDisks": 260,
+    "gershRealIntervals": 261,
+    "case54": 262,
+    "mixingSquares": 262,
+    "stochasticMix": 263,
+    "case55": 264,
+    "eigenResidual": 265,
+    "jordanKernel": 265,
+    "case56": 267,
+    "inverseDifference": 267,
+    "resolventAmplification": 268,
+    "case57": 269,
+    "polynomialCommutation": 269,
+    "operatorExponentialSeries": 270,
+    "case58": 271,
+    "adjointEnergy": 272,
+    "compactBallImage": 273,
+    "basisInClosedBall": 274,
+    "case60": 275,
+    "frobeniusEnergy": 276,
+    "truncatedTraceEnergy": 276,
+    "case61": 277,
+    "solutionSensitivity": 278,
+    "tinyDataChange": 278,
+    "case62": 279,
+    "rhsPerturbation": 279,
+    "scalarForwardError": 280,
+    "roundedSubtraction": 280,
+    "case63": 282,
+    "reflectTwice": 282,
+    "rotationForThreeFour": 282,
+    "case64": 284,
+    "qrSpectrum": 285,
+    "firstPowerSteps": 285,
+    "case65": 286,
+    "fillEntry": 287,
+    "pathMiddleFill": 287,
+    "shiftedMembership": 289,
+    "krylovDeterminant": 290,
+    "case67": 292,
+    "cgOrthogonality": 292,
+    "firstCgResidual": 293,
+    "case68": 295,
+    "residualMinimum": 295,
+    "case69": 297,
+    "preconditionedSolutions": 297,
+    "case70": 299,
+    "refinementError": 299,
+    "case71": 302,
+    "edgeEnergy": 302,
+    "laplacianMultiplicity": 302,
+    "rowSumProduct": 305,
+    "mixingMultiplier": 306,
+    "case73": 308,
+    "butterflyEnergy": 308,
+    "case74": 311,
+    "eulerMode": 311,
+    "implicitEulerRegion": 311,
+    "case76": 315,
+    "heatMaximum": 316,
+    "case77": 319,
+    "centerPair": 319,
+    "pcaSingularPair": 319,
+    "case78": 321,
+    "traceCertificate": 322,
+    "isometryTrace": 325,
+    "blochPositivity": 325,
+    "case80": 328,
+    "reverseLayers": 328,
+    "linearCodeSize": 331,
+    "condensationThree": 336,
+    "case85": 340,
+    "barcodeMultiplicity": 343,
+    "case87": 345,
+    "pencilDeterminant": 348,
+    "case89": 349,
+    "twoStatePaths": 350,
+    "pencilTransport": 354,
+    "case92": 355,
+    "sylvesterMode": 356,
+    "case93": 358,
+    "displacementProduct": 358,
+    "case94": 360,
+    "woodburyRight": 361,
+    "case95": 363,
+    "interfaceResidual": 363,
+    "case96": 365,
+    "coarseExact": 366,
+    "case97": 367,
+    "rankOneCompletion": 370,
+    "quadraticMode": 372,
+    "case102": 377,
+    "covarianceRank": 378,
+    "case103": 380,
+    "signVariance": 381,
+    "case104": 382,
+    "case105": 384,
+    "rangeResidual": 385,
+    "tensorTrace": 387,
+    "networkMixedProduct": 387,
+    "case107": 390,
+    "tangentExpansion": 390,
+    "case108": 392,
+    "tangentFactor": 392,
+    "commutantClosed": 396,
+    "case111": 397,
+    "probePair": 398,
+    "signProbeVariance": 398,
+    "case112": 400,
+    "twoModeFilter": 401,
+    "case113": 402,
+    "errorFloor": 403,
+    "case114": 405,
+    "edgeReweight": 405,
+    "bondGauge": 408,
+    "case116": 410,
+    "adapterRank": 410,
+    "case117": 413,
+    "weightedMerge": 413,
+    "threeBlockMerge": 414,
+    "case118": 417,
+    "twoErrors": 417,
+    "roundingMoments": 418,
+    "case119": 421,
+    "tiledProduct": 421,
+    "case120": 424,
+    "certifiedBound": 424,
+    "f01Residue": 431,
+    "f01Failure": 431,
+    "f01Unique": 431,
+    "f01Distinct": 431,
+    "fourTurns": 432,
+    "recoverFromImaginary": 432,
+    "f02Weights": 432,
+    "f02Binary": 432,
+    "f02Value": 433,
+    "f02Displacement": 433,
+    "cancelTranslation": 433,
+    "impossibleScale": 433,
+    "coordinateReconstruction": 433,
+    "additiveIdempotent": 434,
+    "chainDifferences": 434,
+    "coefficientCancel": 434,
+    "cancelDilation": 434,
+    "f03Meet": 435,
+    "f03Point": 435,
+    "f03Midpoint": 435,
+    "f03Parallel": 435,
+    "f03Necessary": 435,
+    "f04Solve": 436,
+    "f04Reverse": 436,
+    "f04Scale": 436,
+    "f04Replace": 436,
+    "f05Family": 437,
+    "f05Compatibility": 437,
+    "f05Zero": 437,
+    "f05Plane": 437,
+    "f05Reduced": 438,
+    "f06Sizes": 438,
+    "f06Identity": 438,
+    "f06Column": 438,
+    "f06Linear": 439,
+    "rectangularOrder": 439,
+    "f07Outer": 439,
+    "f07Twice": 439,
+    "f07Flip": 440,
+    "f07Order": 440,
+    "transposeReversesOrder": 440,
+    "successiveColumnAction": 440,
+    "f08Projection": 441,
+    "f08Injective": 441,
+    "f08Surjective": 441,
+    "f08Agree": 441,
+    "isoEndCriteria": 442,
+    "isoLeftRightAgree": 442,
+    "f09Numeric": 442,
+    "f09Back": 442,
+    "f09General": 443,
+    "f09Permuted": 443,
+    "swapAtZeroPivot": 443,
+    "singularSecondPivot": 443,
+    "f10Many": 444,
+    "f10Conflict": 444,
+    "f10Triangular": 444,
+    "f10Blocks": 444,
+    "f11Polynomial": 445,
+    "f11Translate": 445,
+    "f11Both": 445,
+    "f11Construct": 445,
+    "translatedPlaneLine": 446,
+    "intersectionEntries": 446,
+    "f12Outside": 446,
+    "f12Empty": 446,
+    "f12Insert": 447,
+    "f12Interpolate": 447,
+    "offGeneratorLine": 447,
+    "redundantGenerator": 447,
+    "f13Polynomials": 448,
+    "f13Nonzero": 448,
+    "f13Delete": 448,
+    "f13Card": 448,
+    "multiplePairDependent": 449,
+    "independentNoRepetitions": 449,
+    "exchangeSameSpan": 449,
+    "extendIndependentSet": 449,
+    "replaceFirstBySecond": 450,
+    "f14Order": 450,
+    "f14Rebuild": 450,
+    "f14Recover": 450,
+    "f14Agree": 451,
+    "coordinatesOfBasisMember": 451,
+    "sameCoordinates": 451,
+    "coordinateDimension": 451,
+    "fourInThree": 452,
+    "f15Overlap": 452,
+    "f15Axis": 452,
+    "f15Unique": 453,
+    "f15Projection": 453,
+    "directConverse": 453,
+    "diagonalPairSplit": 453,
+    "complementaryDimensions": 454,
+    "sameDimensionInclusion": 454,
+    "f16Constant": 454,
+    "f16Line": 454,
+    "f16TwoTerms": 455,
+    "f16Test": 455,
+    "translationNotLinear": 455,
+    "constrainedThirdImage": 455,
+    "swapScaleOrder": 456,
+    "compositionAssociative": 456,
+    "surjectiveRangeCriterion": 456,
+    "vanishingComposite": 456,
+    "pairDimension": 456,
+    "pairInjective": 457,
+    "f17FiveByEight": 457,
+    "f17Rank": 457,
+    "f17Impossible": 458,
+    "f17End": 458,
+    "noPlaneInjection": 458,
+    "flatSensor": 459,
+    "f18Left": 459,
+    "f18DualRank": 459,
+    "f18Outer": 459,
+    "f18Bounds": 460,
+    "outerProductRankBound": 460,
+    "rankAfterEmbedding": 460,
+    "f19Triples": 461,
+    "f19Shift": 461,
+    "f19Zero": 462,
+    "f19Iso": 462,
+    "quotientDimension": 462,
+    "quotientFactorUnique": 462,
+    "f20Annihilate": 463,
+    "f20Pull": 463,
+    "f20Reverse": 463,
+    "f20Onto": 463,
+    "dualExpansionCoefficient": 464,
+    "dualPullEvaluation": 464,
+    "dualImageAnnihilator": 464,
+    "dualMatrixTranspose": 464,
+    "s21SwapScale": 465,
+    "s21Flat": 465,
+    "s21Shear": 465,
+    "s21Replacement": 465,
+    "twoSlotSwaps": 465,
+    "slotShear": 466,
+    "rowAdditionDet": 466,
+    "scaleEveryRow": 466,
+    "s22Involution": 467,
+    "s22Transpose": 467,
+    "s22Dilation": 467,
+    "s22UnitCriterion": 467,
+    "basisIndependentDet": 468,
+    "detProductRoots": 468,
+    "s23Singular": 468,
+    "s23OffDiagonal": 468,
+    "s23Cramer": 469,
+    "s23LeftIdentity": 469,
+    "s24NoCommutator": 469,
+    "s24Diagonal": 469,
+    "s24Rotate": 470,
+    "s24Invariance": 470,
+    "traceThreeFactors": 470,
+    "traceOuterPair": 470,
+    "commutatorTraceZero": 470,
+    "traceRootList": 471,
+    "s25Rotation": 471,
+    "s25Fixed": 471,
+    "s25Closure": 471,
+    "s25Unique": 472,
+    "polyAdditionBound": 472,
+    "polyPowerDegree": 472,
+    "polyUniqueMonic": 472,
+    "polyRemainderAtPoint": 473,
+    "polyOccurrenceSum": 473,
+    "polyInfiniteAgreement": 473,
+    "polyComplexCount": 473,
+    "polyRealObstruction": 474,
+    "eigZeroKernel": 474,
+    "eigPowerAction": 474,
+    "s26Counterexample": 475,
+    "s26Swap": 475,
+    "s26Reverse": 475,
+    "s26Products": 475,
+    "basisTransitionsCompose": 476,
+    "basisTransitionsUndo": 476,
+    "opSpectrumFinite": 476,
+    "opPowerEigenvalue": 476,
+    "s27ThirdPower": 477,
+    "s27SwapTwice": 477,
+    "s27Stable": 477,
+    "s27AllPowers": 477,
+    "triSpanGrowth": 478,
+    "triSpanInvariant": 478,
+    "triDiagonalProduct": 478,
+    "triPolynomialProduct": 478,
+    "diagPowerRule": 479,
+    "diagCommuteEntry": 479,
+    "s28Inverse": 479,
+    "s28Fibonacci": 480,
+    "s28Recurrence": 480,
+    "s28Remainder": 480,
+    "opEvalCommute": 480,
+    "opEvalAnnihilatorRoot": 481,
+    "opMinimalDivides": 481,
+    "opMinimalDegreeBound": 481,
+    "s29Counts": 482,
+    "s29Top": 482,
+    "s29Nested": 482,
+    "s29Three": 483,
+    "zeroLayer": 483,
+    "commutingLayer": 483,
+    "nilPlusUnit": 483,
+    "nilCharTest": 484,
+    "reverseShear": 484,
+    "chainSecondVector": 484,
+    "s30Projectors": 485,
+    "s30Fixed": 485,
+    "s30Disjoint": 485,
+    "s30Sum": 486,
+    "commutePreservesRange": 486,
+    "commutePowerProduct": 486,
+    "commonSumValue": 486,
+    "commonBasisCommutes": 487,
+    "primaryAtDimension": 487,
+    "primaryImageDisjoint": 487,
+    "layerMultiplicityBound": 487,
+    "geometricBelowAlgebraic": 488,
+    "oppositeRootsCancel": 488,
+    "rootEntryUnique": 488,
+    "s31Maximum": 489,
+    "s31Gap": 489,
+    "s31Planar": 489,
+    "s31Reverse": 489,
+    "parallelogramIdentity": 490,
+    "recoverRealPairing": 490,
+    "triangleFromPairing": 490,
+    "reverseLength": 490,
+    "s32EqualLengths": 491,
+    "s32Distance": 491,
+    "s32Parallelogram": 491,
+    "s32Polarization": 491,
+    "s33Plane": 492,
+    "s33Residual": 492,
+    "s33Diagonal": 492,
+    "s33Unique": 492,
+    "projectTwice": 493,
+    "projectUnitLine": 493,
+    "s34NormalizedPair": 493,
+    "s34Length": 493,
+    "s34Coefficient": 494,
+    "s34Gram": 494,
+    "orthonormalIndependent": 494,
+    "gramPrefix": 494,
+    "equalMeasurements": 495,
+    "finiteParseval": 495,
+    "qrGram": 495,
+    "choleskyPlane": 495,
+    "s35Constant": 496,
+    "s35ResidualSum": 496,
+    "s35Weighted": 496,
+    "s35SameFit": 496,
+    "projectionNearest": 497,
+    "freeCoordinate": 497,
+    "s36Unitary": 497,
+    "s36Twice": 498,
+    "s36Gram": 498,
+    "s36Product": 498,
+    "adjointTwice": 498,
+    "identityAdjoint": 498,
+    "isometryDistance": 499,
+    "unitaryInverseAdjoint": 499,
+    "s37Diagonalize": 499,
+    "s37Difference": 499,
+    "s37Invariant": 500,
+    "s37Distinct": 500,
+    "normalKernels": 500,
+    "normalRangePerp": 500,
+    "symmetricComplement": 501,
+    "noMissingModes": 501,
+    "realScalarPairing": 501,
+    "jointHermitianSpan": 501,
+    "s38Definite": 502,
+    "s38Null": 502,
+    "s38Indefinite": 502,
+    "s38Complete": 502,
+    "positiveSum": 502,
+    "gramZeroTest": 503,
+    "nonnegativeScaleUnique": 503,
+    "rootCommutes": 503,
+    "s39LowerBound": 504,
+    "s39Stretch": 504,
+    "s39Truncation": 504,
+    "s39Left": 504,
+    "singularLengthFormula": 505,
+    "vanishingSingularScale": 505,
+    "activeDirectionUnit": 505,
+    "normalizedPerpendicular": 505,
+    "planarStretchUpper": 506,
+    "planarTruncationUpper": 506,
+    "planePolarFactors": 506,
+    "collapsedVolume": 506,
+    "s40Minimum": 507,
+    "s40OtherSide": 507,
+    "s40Unique": 507,
+    "s40Filter": 508,
+    "workshop41": 508,
+    "eightAnnihilator": 508,
+    "freePairTorsion": 509,
+    "mixedPairTorsion": 509,
+    "workshop42": 509,
+    "smithRowReduction": 510,
+    "smithColumnReduction": 510,
+    "smithImageTest": 510,
+    "workshop43": 511,
+    "companionAction": 511,
+    "companionRelation": 511,
+    "companionMinimal": 511,
+    "workshop44": 512,
+    "diagonalHyperbolic": 512,
+    "hyperbolicObstruction": 512,
+    "binarySymmetry": 512,
+    "alternatingSkew": 513,
+    "bilinearDiagonalScale": 513,
+    "quadraticSign": 513,
+    "polarSymmetric": 513,
+    "workshop45": 514,
+    "symplecticPartners": 514,
+    "lagrangianLine": 514,
+    "lagrangianCoordinates": 515,
+    "workshop46": 515,
+    "bilinearTensorDual": 515,
+    "tensorSignedMeasurement": 516,
+    "pairingDetectsTensor": 516,
+    "tensorSwap": 516,
+    "tensorMapPair": 516,
+    "tensorRealPairing": 517,
+    "tensorRealLength": 517,
+    "workshop47": 517,
+    "reverseWedgeVolume": 517,
+    "wedgeShear": 518,
+    "wedgeAntisymmetry": 518,
+    "vanishingSlot": 518,
+    "nonzeroDetects": 518,
+    "workshop48": 519,
+    "chartScale": 519,
+    "chartMembership": 519,
+    "chartLastMinor": 519,
+    "intertwinerImage": 520,
+    "cycleFixed": 520,
+    "cycleAverage": 520,
+    "cycleDirectSum": 521,
+    "workshop50": 521,
+    "raiseBracket": 521,
+    "lowerBracket": 521,
+    "adjointBracket": 522,
+    "workshop51": 522,
+    "compareSumLength": 522,
+    "dualToSum": 523,
+    "dualToMaximum": 523,
+    "workshop52": 523,
+    "positiveCompression": 523,
+    "nullCompression": 524,
+    "hiddenNegativeDirection": 524,
+    "workshop53": 524,
+    "rayleighRowBounds": 524,
+    "rayleighTopLine": 525,
+    "rowDiskEndpoints": 525,
+    "gershRowInvertible": 525,
+    "gershColumnInvertible": 525,
+    "workshop54": 526,
+    "stochasticShape": 526,
+    "twoEntryMajorization": 526,
+    "realizeMajorizedPair": 526,
+    "workshop55": 527,
+    "sensitiveEigenpair": 527,
+    "sensitiveRoots": 527,
+    "jordanDefectGap": 527,
+    "workshop56": 528,
+    "triangularResolvent": 528,
+    "pseudospectralWitness": 528,
+    "nilpotentNeumann": 529,
+    "workshop57": 529,
+    "vanishingExponentialTail": 529,
+    "shearTimeSteps": 530,
+    "shearFixedLine": 530,
+    "workshop58": 530,
+    "twoCoordinateReading": 531,
+    "attainHilbertNorm": 531,
+    "hilbertRepresentative": 531,
+    "workshop59": 532,
+    "orthonormalSeparation": 532,
+    "orthonormalBallObstruction": 532,
+    "identityNotCompactOnSequence": 533,
+    "workshop60": 533,
+    "diagonalTraceSeries": 533,
+    "diagonalEnergyTail": 533,
+    "identityEnergyUnbounded": 534,
+    "workshop61": 534,
+    "sharpDiagonalCondition": 534,
+    "diagonalRelativeChange": 534,
+    "relativeLeftInverseBound": 535,
+    "workshop62": 535,
+    "oneInputCorrection": 535,
+    "cancellationMagnification": 535,
+    "bestPairedCorrection": 536,
+    "workshop63": 536,
+    "givensPreservesLength": 536,
+    "givensTriangularFactor": 537,
+    "gramAfterRotation": 537,
+    "workshop64": 538,
+    "powerSlope": 538,
+    "powerRayleighGap": 538,
+    "missingPowerComponent": 538,
+    "workshop65": 539,
+    "pathEndpointBlock": 539,
+    "pathEndpointOrder": 539,
+    "pathPivotProducts": 539,
+    "workshop66": 540,
+    "krylovCoordinates": 540,
+    "firstArnoldiRemainder": 540,
+    "krylovClosure": 540,
+    "workshop67": 541,
+    "secondCgDirection": 541,
+    "secondCgStep": 541,
+    "cgTermination": 542,
+    "workshop68": 542,
+    "gmresLine": 542,
+    "restartMisses": 543,
+    "gmresFull": 543,
+    "workshop69": 543,
+    "jacobiRows": 543,
+    "jacobiSolution": 544,
+    "unscaleResidual": 544,
+    "workshop70": 544,
+    "refinePair": 544,
+    "threeCorrections": 545,
+    "refinementBias": 545,
+    "workshop71": 545,
+    "pathCut": 545,
+    "pathModes": 546,
+    "pathResistance": 546,
+    "workshop72": 546,
+    "swapStationary": 547,
+    "swapSeparation": 547,
+    "lazySwap": 547,
+    "workshop73": 548,
+    "fourierFourSample": 548,
+    "fourierFourRecover": 548,
+    "fourierFourEnergy": 548,
+    "workshop74": 549,
+    "eulerAlternation": 549,
+    "eulerBoundary": 549,
+    "implicitMultiplier": 549,
+    "workshop75": 550,
+    "controlRank": 550,
+    "controlTarget": 550,
+    "sensorRecovery": 550,
+    "workshop76": 551,
+    "heatPair": 551,
+    "heatEquilibrium": 551,
+    "heatForced": 551,
+    "workshop77": 552,
+    "sampleCovariance": 552,
+    "principalPair": 552,
+    "ridgeSlope": 553,
+    "workshop78": 553,
+    "dualWeights": 553,
+    "primalWitness": 554,
+    "activeConstraints": 554,
+    "workshop79": 554,
+    "bellMarginal": 554,
+    "bellPurities": 554,
+    "qubitDephasing": 555,
+    "workshop80": 555,
+    "layerForwardReverse": 555,
+    "layerDirectional": 555,
+    "layerWeights": 556,
+    "workshop81": 556,
+    "binaryErasure": 556,
+    "binarySyndrome": 556,
+    "binaryAmbiguity": 557,
+    "workshop82": 557,
+    "triangleCycle": 557,
+    "triangleBases": 558,
+    "triangleCoordinates": 558,
+    "workshop83": 558,
+    "bareissFirst": 558,
+    "bareissLast": 559,
+    "bareissCrossCheck": 559,
+    "workshop84": 559,
+    "doubleKernel": 559,
+    "parityExact": 560,
+    "paritySurjective": 560,
+    "workshop85": 560,
+    "weightedLaplacian": 561,
+    "weightedHarmonic": 561,
+    "cycleRepresentative": 561,
+    "workshop86": 562,
+    "oneArrowKernel": 562,
+    "oneArrowInverse": 562,
+    "oneArrowRanks": 563,
+    "workshop87": 563,
+    "sumEvaluation": 563,
+    "sumMediator": 564,
+    "sumMediatorUnique": 564,
+    "workshop88": 564,
+    "homogeneousPencil": 565,
+    "finitePencilRoot": 565,
+    "reversedPencil": 565,
+    "workshop89": 566,
+    "tropicalFirst": 566,
+    "tropicalSecond": 566,
+    "tropicalOrder": 566,
+    "workshop90": 567,
+    "strassenBlocks": 567,
+    "strassenAssemble": 567,
+    "strassenCost": 567,
+    "workshop91": 568,
+    "pencilFiniteLine": 568,
+    "pencilInfiniteLine": 568,
+    "pencilFalseMode": 569,
+    "workshop92": 569,
+    "sylvesterEntries": 569,
+    "sylvesterSolve": 569,
+    "sylvesterResonance": 570,
+    "workshop93": 570,
+    "toeplitzDefect": 570,
+    "toeplitzRanks": 571,
+    "shiftScalar": 571,
+    "workshop94": 571,
+    "rankOneDenominator": 571,
+    "rankOneSolve": 572,
+    "rankOneSingular": 572,
+    "workshop95": 572,
+    "roomRecovery": 572,
+    "roomInterface": 573,
+    "roomAssembly": 573,
+    "workshop96": 573,
+    "pairComponents": 573,
+    "pairDamping": 574,
+    "twoGridPair": 574,
+    "workshop97": 574,
+    "ridgeExcess": 575,
+    "ridgeThird": 575,
+    "ridgeBudget": 575,
+    "workshop98": 576,
+    "completionImage": 576,
+    "completionProbe": 576,
+    "completionObstruction": 576,
+    "workshop99": 577,
+    "oscillatorSecond": 577,
+    "oscillatorAxes": 577,
+    "oscillatorLifts": 577,
+    "workshop100": 578,
+    "tiltExact": 578,
+    "tiltFourth": 578,
+    "tiltRecurrence": 578,
+    "workshop101": 579,
+    "wignerSecond": 579,
+    "wignerCancellation": 579,
+    "wignerFourth": 580,
+    "workshop102": 580,
+    "centeredTriple": 580,
+    "tripleCovariance": 581,
+    "tripleVariances": 581,
+    "workshop103": 581,
+    "signedAnticommuting": 581,
+    "signedSquare": 582,
+    "signedResponse": 582,
+    "workshop104": 582,
+    "horizontalDistances": 583,
+    "collapsedSquareEdges": 583,
+    "randomDeletion": 583,
+    "workshop105": 584,
+    "rangeProbePair": 584,
+    "rangePower": 584,
+    "rangeReconstruction": 585,
+    "workshop106": 585,
+    "twoCoreProduct": 585,
+    "contractRightFirst": 585,
+    "coreOrdering": 586,
+    "workshop107": 586,
+    "degenerationEntries": 586,
+    "degenerationLimit": 587,
+    "degenerationObstruction": 587,
+    "workshop108": 588,
+    "rankOneLinearTerm": 588,
+    "rankOneCurve": 588,
+    "rankOneProjection": 589,
+    "workshop109": 589,
+    "dephasingChoi": 589,
+    "dephasingForm": 590,
+    "dephasingDilation": 590,
+    "workshop110": 591,
+    "diagonalDouble": 591,
+    "diagonalExpectation": 592,
+    "repeatedBlock": 592,
+    "workshop111": 593,
+    "traceNoise": 593,
+    "probeAverages": 593,
+    "probeBudget": 593,
+    "workshop112": 594,
+    "filteredColumns": 594,
+    "restartLeakage": 594,
+    "restartRayleigh": 595,
+    "workshop113": 595,
+    "refinementLevel": 595,
+    "refinementThree": 595,
+    "refinementEnvelope": 596,
+    "workshop114": 596,
+    "bridgeEnergies": 596,
+    "bridgeLower": 596,
+    "bridgeWindow": 597,
+    "workshop115": 597,
+    "gaugeDirections": 597,
+    "gaugeColumnBound": 598,
+    "gaugeTolerance": 598,
+    "workshop116": 598,
+    "adapterOverlap": 599,
+    "adapterCancellation": 599,
+    "adapterTilt": 599,
+    "workshop117": 600,
+    "streamedNumerator": 600,
+    "streamComparison": 600,
+    "streamNormalizer": 600,
+    "workshop118": 601,
+    "symmetricGrid": 601,
+    "symmetricGridAction": 601,
+    "gridAccumulation": 602,
+    "workshop119": 602,
+    "cancellationRelative": 602,
+    "fusionOrder": 602,
+    "tileWordCounts": 603,
+    "workshop120": 603,
+    "rationalWitness": 604,
+    "witnessSharp": 604,
+    "witnessFailure": 604,
+    "pivotDichotomy": 605,
+    "threeRowEquivalence": 605,
+    "f05Rebuild": 605,
+    "f05Pivot": 606,
+    "f05ReducedRows": 607,
+    "reducedRowSets": 607,
+    "f05ReducedOrdered": 608,
+    "reducedFamily": 608,
+    "multiplyPartitioned": 608,
+    "coordinateTableEntry": 609,
+    "coordinateTableComposition": 609,
+    "inverseOfBijection": 609,
+    "schurSolveInverse": 609,
+    "zeroSchurConsistency": 609,
+    "f11Plane": 610,
+    "buildSubspace": 610,
+    "homogeneousPlaneLine": 610,
+    "f12Line": 610,
+    "uniqueFourVectorExpansion": 611,
+    "slantedIndependentPair": 611,
+    "uniqueCoordinateTuple": 611,
+    "obliqueCoordinates": 611,
+    "f15Planes": 612,
+    "directComponents": 612,
+    "intersectionFromDimensions": 612,
+    "f16Fiber": 612,
+    "extendFromBasis": 613,
+    "valueAtPlanePoint": 613,
+    "f17Kernel": 613,
+    "invisibleDirections": 613,
+    "fiveByEightFiber": 614,
+    "fiveByEightCount": 614,
+    "translatedKernelFiber": 614,
+    "lineOfSolutions": 615,
+    "nonemptyFiberKernel": 615,
+    "finiteFiberCount": 615,
+    "binaryFiberCount": 616,
+    "f18Axes": 616,
+    "f18AxisRank": 616,
+    "sylvesterRankBound": 616,
+    "fullColumnRankPreserves": 617,
+    "rowColumnRankEquality": 617,
+    "dualLineTest": 617,
+    "s23Example": 617,
+    "columnReplacementRule": 617,
+    "twoRowMinors": 618,
+    "s24Example": 618,
+    "aSwapCanChangeTrace": 618,
+    "s25Example": 618,
+    "opRealQuarterTurn": 618,
+    "s27Example": 619,
+    "triNextVector": 619,
+    "triFullFlag": 619,
+    "diagBasisCriterion": 620,
+    "s28Example": 620,
+    "chainIndependent": 620,
+    "shiftFiltration": 620,
+    "bezoutKernelDecomposition": 621,
+    "commonInvariantVector": 621,
+    "commonEigenvector": 621,
+    "commonProductValue": 621,
+    "twoBlockSquare": 622,
+    "orthogonalSplitting": 622,
+    "gramOrthonormalSpan": 622,
+    "rieszFiniteReal": 622,
+    "planarFunctional": 622,
+    "qrTriangularBasis": 623,
+    "s35Example": 623,
+    "meanLossGap": 623,
+    "projectionErrorSplit": 623,
+    "distinctSymmetricModes": 624,
+    "realSpectralBasis": 624,
+    "complexHermitianBasis": 624,
+    "imaginaryScalarCommutes": 624,
+    "twoLeadingMinors": 625,
+    "positiveHasRoot": 625,
+    "planeUnitKernel": 626,
+    "bestRankOneDiagonal": 626,
+    "singularInputBasis": 626,
+    "compactSingularExpansion": 627,
+    "planarTruncationLower": 627,
+    "singularVolumeProduct": 627,
+    "rankErrorBarrier": 628,
+    "s40Example": 628,
+    "penroseTransport": 629,
+    "penroseUnique": 629,
+    "annihilatorProduct": 630,
+    "planeAreaCriterion": 630,
+    "tensorExtension": 630,
+    "contractTwoTerms": 630,
+    "bilinearLiftUnique": 630,
+    "case48": 631,
+    "case49": 631,
+    "intertwinerKernel": 631,
+    "workshop49": 631,
+    "case50": 632,
+    "continuousExactlyBounded": 632,
+    "threeVectorLengths": 632,
+    "neumannSeries": 632,
+    "shearNilpotent": 632,
+    "geometricSequenceEnergy": 633,
+    "case59": 633,
+    "case66": 633,
+    "krylovStabilizes": 634,
+    "uniqueResidualStep": 634,
+    "case72": 634,
+    "twoStateMixing": 635,
+    "twoStateStationary": 635,
+    "fourierConvolution": 635,
+    "case75": 635,
+    "twoStepAnnihilator": 636,
+    "heatStepSharp": 636,
+    "weakDualTrace": 636,
+    "case79": 636,
+    "case81": 637,
+    "codeDistanceWeights": 637,
+    "case82": 637,
+    "spanSubmodular": 637,
+    "case83": 637,
+    "case84": 638,
+    "chainRankBound": 638,
+    "homologyDimension": 638,
+    "harmonicKernel": 638,
+    "hodgeDecomposition": 639,
+    "case86": 639,
+    "arrowRank": 639,
+    "productUniversal": 639,
+    "case88": 639,
+    "case90": 640,
+    "sevenProducts": 640,
+    "case91": 640,
+    "sylvesterPivot": 640,
+    "scalarLyapunov": 641,
+    "toeplitzBoundaryRank": 641,
+    "woodburyInverse": 642,
+    "penaltyMonotonicity": 642,
+    "case98": 642,
+    "completeFromRank": 643,
+    "case99": 643,
+    "case100": 643,
+    "reducedPowers": 643,
+    "case101": 644,
+    "secondMoment": 644,
+    "pooledScatter": 644,
+    "centeredGramRank": 644,
+    "gramNullityOfRankBound": 645,
+    "embeddingInjective": 645,
+    "case106": 645,
+    "case109": 645,
+    "krausTrace": 645,
+    "krausCompletePositivity": 646,
+    "case110": 646,
+    "case115": 646,
+    "twoModeStableRank": 646,
+    "softmaxChangeOfScale": 647,
+    "shiftWeightedSum": 647,
+    "mergeSoftmax": 647,
+    "errorBudget": 648,
+    "accumulatedError": 648,
+    "tileReadCount": 648,
+    "iteratedCertificate": 649,
+    "defectBijective": 649
   }
 }

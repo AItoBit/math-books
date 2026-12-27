@@ -2,6 +2,7 @@
 
 from html import escape
 import discrete_site
+import dynamics
 import first_site
 from html.parser import HTMLParser
 from pathlib import Path
@@ -177,7 +178,14 @@ def resources(b, chapter=0):
         anchor = f"{m}-{chapter}" if chapter else m
         links.extend([f'<a href="{root}study/Year3/#{m}/{chapter}">Study mode</a>',
                       f'<a href="{root}verification/#{anchor}">Proof index</a>'])
-    elif m in {"NonlinearDynamics", "AlgebraicTopology", "FunctionalAnalysis", "SamplingTechniques"}:
+    elif m == "NonlinearDynamics":
+        pg = b['pages'][chapter-1] if chapter else b['pages'][0]
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        links.extend([f'<a href="{root}study/{m}/?page={pg}">Study mode</a>',
+                      f'<a href="{root}verification/{m}/{anchor}">Proof index</a>',
+                      f'<a href="{root}verification/{m}/Reading.lean" download>Native Verso file</a>',
+                      f'<a href="{root}verification/{m}/{m}_Project.zip" download>Full project</a>'])
+    elif m in {"AlgebraicTopology", "FunctionalAnalysis", "SamplingTechniques"}:
         pg = b['pages'][chapter-1] if chapter else b['pages'][0]
         links.append(f'<a href="{root}study/{m}/?page={pg}">Study mode</a>')
     return "\n".join(links)
@@ -337,6 +345,8 @@ def build(out: Path, books: dict):
             intro, *chapters = discrete_site.reader_sections(here)
         else:
             intro, *chapters = sections(origin)
+        if module == "NonlinearDynamics":
+            chapters = dynamics.stage(out, chapters)
         if module == "Physics":
             from physics import check_reader
             check_reader(chapters)

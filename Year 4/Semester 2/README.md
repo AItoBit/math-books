@@ -10,7 +10,7 @@ Each English textbook pairs the mathematical argument with an executable Lean 4 
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | [Algebraic Topology](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/) | [222 pages](AlgebraicTopology_Lean4.pdf) | 23 | 186 | 46 | 23 | [Project](AlgebraicTopology_Project.zip) |
 | [Functional Analysis](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/) | [151 pages](FunctionalAnalysis_Lean4.pdf) | 16 | 123 | 32 | 16 | [Project](FunctionalAnalysis_Project.zip) |
-| [Nonlinear Dynamics and Chaos](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/) | [146 pages](NonlinearDynamics_Lean4.pdf) | 15 | 119 | 30 | 15 | [Project](NonlinearDynamics_Project.zip) |
+| [Nonlinear Dynamics and Chaos](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/) | [161 pages](NonlinearDynamics_Lean4.pdf) | 15 | 119 | 30 | 15 | [Project](NonlinearDynamics_Project.zip) |
 | [Sampling Techniques](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/) | [113 pages](SamplingTechniques_Lean4.pdf) | 12 | 90 | 24 | 12 | [Project](SamplingTechniques_Project.zip) |
 
 The 518 results include 67 worked examples, 132 exercises and 66 workshops. Each exercise and workshop has a hint and a full solution. Scope notes distinguish general results from computations in a specific model.
@@ -83,23 +83,36 @@ The register in `verification/register.csv` connects PDF pages to Lean names, so
 
 ## [Nonlinear Dynamics and Chaos](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/)
 
-[Study mode](https://aitobit.github.io/math-books/study/NonlinearDynamics/) · [PDF](NonlinearDynamics_Lean4.pdf) · [Verso module](../../MathBooks/NonlinearDynamics.lean) · [Checked Mathlib source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean)
+[Study mode](https://aitobit.github.io/math-books/study/NonlinearDynamics/) · [PDF](NonlinearDynamics_Lean4.pdf) · [Verso module](../../MathBooks/NonlinearDynamics.lean) · [Native Verso source](https://aitobit.github.io/math-books/verification/NonlinearDynamics/Reading.lean) · [Proof index](https://aitobit.github.io/math-books/verification/NonlinearDynamics/)
 
-- [1. Autonomous flows and trajectories](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=1) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=8) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L54)
-- [2. Exponential stability](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=2) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=17) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L231)
-- [3. Logistic growth](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=3) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=26) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L426)
-- [4. The saddle-node bifurcation](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=4) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=35) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L608)
-- [5. Symmetry and the pitchfork](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=5) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=44) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L773)
-- [6. The overdamped pendulum](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=6) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=53) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L943)
-- [7. Planar linear systems](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=7) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=62) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1118)
-- [8. Mechanical energy in the phase plane](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=8) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=70) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1275)
-- [9. Periodic orbits and limit cycles](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=9) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=78) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1445)
-- [10. The Hopf normal form](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=10) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=86) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1625)
-- [11. The Lorenz system](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=11) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=95) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1821)
-- [12. The logistic map](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=12) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=104) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2027)
-- [13. Chaos in the binary shift](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=13) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=114) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2246)
-- [14. The Cantor set and fractal scaling](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=14) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=122) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2386)
-- [15. The Hénon map](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=15) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=132) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2629)
+- [1. Autonomous flows and trajectories](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=1) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=8) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-54)
+- [2. Exponential stability](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=2) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=18) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-231)
+- [3. Logistic growth](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=3) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=28) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-426)
+- [4. The saddle-node bifurcation](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=4) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=38) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-608)
+- [5. Symmetry and the pitchfork](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=5) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=48) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-773)
+- [6. The overdamped pendulum](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=6) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=58) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-943)
+- [7. Planar linear systems](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=7) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=68) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1118)
+- [8. Mechanical energy in the phase plane](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=8) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=77) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1275)
+- [9. Periodic orbits and limit cycles](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=9) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=86) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1445)
+- [10. The Hopf normal form](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=10) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=95) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1625)
+- [11. The Lorenz system](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=11) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=105) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1821)
+- [12. The logistic map](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=12) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=115) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2027)
+- [13. Chaos in the binary shift](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=13) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=126) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2246)
+- [14. The Cantor set and fractal scaling](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=14) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=135) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2386)
+- [15. The Hénon map](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/?chapter=15) · [Study](https://aitobit.github.io/math-books/study/NonlinearDynamics/?page=146) · [Lean](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2629)
+
+### Checking the second edition
+
+Run the following commands in the extracted NonlinearDynamics directory. The first check compares the stored compiler output, proof source, new native manuscript and declaration register. The second invokes Lake and Lean on the two modules separately. They declare the same names.
+
+~~~sh
+python3 verify.py --recorded
+lake update
+lake exe cache get
+python3 verify.py
+~~~
+
+The 15 guided calculations explain the steps in the numbered proofs. The register gives the new PDF pages and the line ranges of the original evidence file. The formal scope of each claim appears in the [proof index](https://aitobit.github.io/math-books/verification/NonlinearDynamics/). Use Reading.lean for a linear reading of the revised English manuscript and executable proofs.
 
 ## [Sampling Techniques](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/)
 

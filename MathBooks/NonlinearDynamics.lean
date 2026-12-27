@@ -8,12 +8,14 @@ namespace MathBooks.NonlinearDynamics
 /-!
 # Nonlinear Dynamics and Chaos
 
-Year 4 · Semester 2 · 146 pages · [Open book](books/NonlinearDynamics.pdf#page=1)
+Year 4 · Semester 2 · 161 pages · [Open book](books/NonlinearDynamics.pdf#page=1)
 
-[Study mode](study/NonlinearDynamics/) · [Executable Lean file](study/NonlinearDynamics/NonlinearDynamics.lean) · [Source and verification](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean)
+[Study mode](study/NonlinearDynamics/) · [Executable Lean file](study/NonlinearDynamics/NonlinearDynamics.lean) · [Source and verification](https://aitobit.github.io/math-books/verification/NonlinearDynamics/)
 
-The 119 numbered entries below include their English arguments and Lean listings.
-The complete source was checked with Lean 4.28 and Mathlib. The additional
+A window on a moving tape shows a thousand bits. Can the next thousand observations distinguish two tapes that agree inside the window? Chapter 13 returns to this question after we have learned how to track continuous motion, compare orbits and iterate a rule.
+
+Each chapter opens with a figure in study mode and a guided calculation. The 119 numbered entries include their English arguments and Lean listings.
+The archived compiler record covers the executable Lean 4.28 source with Mathlib. The additional
 live proofs use the standard library of this web edition. Choose study mode
 for the illustrated reader with collapsible solutions.
 
@@ -21,6 +23,10 @@ for the illustrated reader with collapsible solutions.
  * [Study routes](books/NonlinearDynamics.pdf#page=5)
  * [Verification record](books/NonlinearDynamics.pdf#page=6)
  * [Reading guide](books/NonlinearDynamics.pdf#page=7)
+ * [Workshop directory](books/NonlinearDynamics.pdf#page=157)
+ * [Subject index](books/NonlinearDynamics.pdf#page=158)
+
+*Reading routes.* For growth and bifurcations, follow Chapters 1 to 6. For geometry, start with 1 and 2, then read 7 to 10. For feedback, read 1 to 5, then 8 to 12. For iteration, start with 12 and continue to 15. In the last route the state changes by a whole step. A fixed state is an input equal to its output.
 -/
 
 /-!
@@ -36,14 +42,28 @@ When each initial state $`a` determines a trajectory, write $`\phi(t,a)` for its
 
 *Scope.* Scalar equations on real time. Time-law arguments assume all real times.
 
- * [Theorem 1.1 · Reading rest from velocity](books/NonlinearDynamics.pdf#page=9)
- * [Theorem 1.2 · Changing the clock origin](books/NonlinearDynamics.pdf#page=10)
- * [Example 1.3 · Uniform motion](books/NonlinearDynamics.pdf#page=11)
- * [Lemma 1.4 · Splitting a journey](books/NonlinearDynamics.pdf#page=12)
- * [Exercise 1.5 · Undoing elapsed time](books/NonlinearDynamics.pdf#page=13)
- * [Exercise 1.6 · Recovering the initial state](books/NonlinearDynamics.pdf#page=14)
- * [Theorem 1.7 · A single return propagates](books/NonlinearDynamics.pdf#page=15)
- * [Workshop 1.8 · Transporting a velocity field](books/NonlinearDynamics.pdf#page=16)
+ * [Theorem 1.1 · Reading rest from velocity](books/NonlinearDynamics.pdf#page=10)
+ * [Theorem 1.2 · Changing the clock origin](books/NonlinearDynamics.pdf#page=11)
+ * [Example 1.3 · Uniform motion](books/NonlinearDynamics.pdf#page=12)
+ * [Lemma 1.4 · Splitting a journey](books/NonlinearDynamics.pdf#page=13)
+ * [Exercise 1.5 · Undoing elapsed time](books/NonlinearDynamics.pdf#page=14)
+ * [Exercise 1.6 · Recovering the initial state](books/NonlinearDynamics.pdf#page=15)
+ * [Theorem 1.7 · A single return propagates](books/NonlinearDynamics.pdf#page=16)
+ * [Workshop 1.8 · Transporting a velocity field](books/NonlinearDynamics.pdf#page=17)
+
+### One trip, two clocks
+
+The mark on a wire tells you the velocity at a state. A clock tells you how far along a particular journey you have travelled. Keeping those roles separate helps explain why shifting time works in an autonomous equation.
+
+*The initial label.* Read $`\phi(t,a)` from right to left. Start at $`a` and wait for time $`t`. The symbol $`\phi` names a whole family of trips. Holding $`a` fixed gives just one trajectory. The condition $`\phi(0,a)=a` says that the label names the starting state.
+
+*Take the trip apart.* For uniform drift, a first leg of length $`s` ends at $`a+vs`. During a second leg of length $`t` the displacement is $`vt`. Thus $`\phi(t,\phi(s,a))=a+vs+vt=a+v(t+s)`. The time law keeps the first and last expressions even when there is no constant velocity to put in the middle.
+
+*Why reversal works.* Suppose two travellers coincide at the same time. Feed that common state to the map for time $`-t`. The time law combines the two legs into time zero, and the initial condition recovers each starting state. This is the entire cancellation argument of Exercise 1.6.
+
+*A limit of the argument.* If a model supplies only forward times, the trip of length $`-t` is unavailable. Also, finding a zero of a field constructs one constant solution. To conclude that every solution through that point stays there requires uniqueness.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=9) · [Result 1.4](books/NonlinearDynamics.pdf#page=13) · [Result 1.5](books/NonlinearDynamics.pdf#page=14) · [Result 1.6](books/NonlinearDynamics.pdf#page=15)
 -/
 
 /-!
@@ -68,7 +88,7 @@ Conversely suppose $`F(p)=0`. At an arbitrary time $`t` the trajectory has deriv
 
 *Reading note.* The test guarantees a stationary solution. Whether every trajectory starting at $`p` must stay there is a separate uniqueness question.
 
-[Study the solution](study/NonlinearDynamics/?page=9) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L54)
+[Study the solution](study/NonlinearDynamics/?page=10) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-54)
 
 ```
 def SolvesField (F x : ℝ → ℝ) : Prop :=
@@ -98,7 +118,7 @@ This computation works for every real $`t` since $`x` is defined and differentia
 
 *Reading note.* Autonomy matters in the last step. A velocity depending explicitly on the old clock would still carry the shifted time $`t+s`.
 
-[Study the solution](study/NonlinearDynamics/?page=10) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L80)
+[Study the solution](study/NonlinearDynamics/?page=11) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-80)
 
 ```
 theorem fieldShift {F x : ℝ → ℝ} (h : SolvesField F x) (s : ℝ) :
@@ -120,7 +140,7 @@ Evaluating the constant field at the current position also gives $`v`, which pro
 
 *Reading note.* A negative velocity moves the bead toward smaller coordinates. The case $`v=0` gives a stationary trajectory through every possible starting point.
 
-[Study the solution](study/NonlinearDynamics/?page=11) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L98)
+[Study the solution](study/NonlinearDynamics/?page=12) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-98)
 
 ```
 theorem uniformDrift (a v : ℝ) :
@@ -143,7 +163,7 @@ This is exactly the position obtained by evolving once for $`t+s`. The calculati
 
 *Reading note.* The time law compares complete trajectories under restart. The differential equation instead prescribes an instantaneous velocity.
 
-[Study the solution](study/NonlinearDynamics/?page=12) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L117)
+[Study the solution](study/NonlinearDynamics/?page=13) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-117)
 
 ```
 structure TimeLaw (φ : ℝ → ℝ → ℝ) : Prop where
@@ -173,7 +193,7 @@ The same calculation with $`-t` in place of $`t` also undoes a backward journey.
 
 *Reading note.* For a rule defined only for forward times, this particular argument is unavailable because its first step needs a negative duration.
 
-[Study the solution](study/NonlinearDynamics/?page=13) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L143)
+[Study the solution](study/NonlinearDynamics/?page=14) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-143)
 
 ```
 theorem undoTime {φ : ℝ → ℝ → ℝ} (h : TimeLaw φ) (t a : ℝ) :
@@ -193,7 +213,7 @@ Assume the time law. If $`\phi(t,a)=\phi(t,b)` for one common time $`t`, show $`
 
 *Reading note.* Common observation time is essential. For unit-speed drift the journey from zero at time two and the journey from one at time one both end at two.
 
-[Study the solution](study/NonlinearDynamics/?page=14) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L159)
+[Study the solution](study/NonlinearDynamics/?page=15) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-159)
 
 ```
 theorem noCollision {φ : ℝ → ℝ → ℝ} (h : TimeLaw φ)
@@ -216,7 +236,7 @@ This identity holds at every starting position along this trajectory because $`t
 
 *Reading note.* Usually we seek $`T>0`. The identity itself also makes sense at $`T=0`, which gives no information about recurrence, and it makes no assertion of a least positive period.
 
-[Study the solution](study/NonlinearDynamics/?page=15) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L178)
+[Study the solution](study/NonlinearDynamics/?page=16) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-178)
 
 ```
 theorem recurrenceLaw {φ : ℝ → ℝ → ℝ} (h : TimeLaw φ)
@@ -240,7 +260,7 @@ The calculation applies at every time. No inverse of $`u` entered the proof.
 
 *Reading note.* If several states share the same new coordinate, they must prescribe the same new velocity for a single-valued $`G` to work.
 
-[Study the solution](study/NonlinearDynamics/?page=16) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L198)
+[Study the solution](study/NonlinearDynamics/?page=17) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-198)
 
 ```
 theorem transportField {F G x u : ℝ → ℝ} (h : SolvesField F x)
@@ -255,7 +275,7 @@ theorem transportField {F G x u : ℝ → ℝ} (h : SolvesField F x)
 /-!
 ## 2. Exponential stability
 
-[Open page 17](books/NonlinearDynamics.pdf#page=17) · [Study this chapter](study/NonlinearDynamics/?page=17)
+[Open page 18](books/NonlinearDynamics.pdf#page=18) · [Study this chapter](study/NonlinearDynamics/?page=18)
 
 A cooling experiment records the difference $`x` between a body temperature and a fixed ambient temperature. Proportional heat loss suggests $`\dot x=rx` with $`r<0`. Reversing the sign changes the behavior completely. We will measure the separation between any two experiments as well as the distance to equilibrium.
 
@@ -265,14 +285,28 @@ Exponential stability asks for a bound $`|x(t)|\leq C e^{-\alpha t}|x(0)|` with 
 
 *Scope.* Scalar linear dynamics, with stability and escape tested in forward time.
 
- * [Theorem 2.1 · Solving the initial value problem](books/NonlinearDynamics.pdf#page=18)
- * [Theorem 2.2 · Why the solution is unique](books/NonlinearDynamics.pdf#page=19)
- * [Lemma 2.3 · Multiplication of time factors](books/NonlinearDynamics.pdf#page=20)
- * [Theorem 2.4 · Exact separation of trajectories](books/NonlinearDynamics.pdf#page=21)
- * [Exercise 2.5 · One tolerance for all future times](books/NonlinearDynamics.pdf#page=22)
- * [Exercise 2.6 · Attraction from any starting value](books/NonlinearDynamics.pdf#page=23)
- * [Example 2.7 · A one-unit doubling time](books/NonlinearDynamics.pdf#page=24)
- * [Workshop 2.8 · Escaping any prescribed bound](books/NonlinearDynamics.pdf#page=25)
+ * [Theorem 2.1 · Solving the initial value problem](books/NonlinearDynamics.pdf#page=20)
+ * [Theorem 2.2 · Why the solution is unique](books/NonlinearDynamics.pdf#page=21)
+ * [Lemma 2.3 · Multiplication of time factors](books/NonlinearDynamics.pdf#page=22)
+ * [Theorem 2.4 · Exact separation of trajectories](books/NonlinearDynamics.pdf#page=23)
+ * [Exercise 2.5 · One tolerance for all future times](books/NonlinearDynamics.pdf#page=24)
+ * [Exercise 2.6 · Attraction from any starting value](books/NonlinearDynamics.pdf#page=25)
+ * [Example 2.7 · A one-unit doubling time](books/NonlinearDynamics.pdf#page=26)
+ * [Workshop 2.8 · Escaping any prescribed bound](books/NonlinearDynamics.pdf#page=27)
+
+### What stays small and what disappears?
+
+Two instruments measure the same process with slightly different initial readings. A tolerance is useful only if we can state how long it will hold. The exponential model separates a bound valid at every future time from a limit as time grows.
+
+*An integrating factor.* The product rule says that $`(uv)'=u'v+uv'`. For $`x'=rx` choose $`v(t)=e^{-rt}`, whose derivative is $`-rv(t)`. The two terms in $`(xv)'` cancel exactly. A function with derivative zero on the whole line is constant by the mean value theorem applied between any two times.
+
+*Recover the constant.* At time zero the factor is one, so $`x(t)e^{-rt}=x(0)`. Multiplication by $`e^{rt}` now gives the formula of Theorem 2.2. This argument starts with an arbitrary solution. Substitution of a proposed formula alone would only establish existence.
+
+*Keep the order of choices.* First fix a tolerance $`\varepsilon>0`. Choose the initial separation smaller than $`\varepsilon`. For every later $`t\geq0` the exact distance is the initial one times $`e^{rt}`. If $`r\leq0`, that factor never exceeds one. The choice made at the start therefore works for every future time.
+
+*The borderline rate.* At $`r=0` the factor stays one. At $`r<0` it tends to zero. This single difference explains the strict inequality in the attraction exercise and the weak one in the stability exercise.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=19) · [Result 2.2](books/NonlinearDynamics.pdf#page=21) · [Result 2.4](books/NonlinearDynamics.pdf#page=23) · [Result 2.5](books/NonlinearDynamics.pdf#page=24) · [Result 2.6](books/NonlinearDynamics.pdf#page=25)
 -/
 
 /-!
@@ -288,7 +322,7 @@ This identity holds for all real times. At zero the exponent vanishes, and $`e^0
 
 *Reading note.* No division by $`a` was used. The zero initial condition is included without a separate limiting argument.
 
-[Study the solution](study/NonlinearDynamics/?page=18) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L231)
+[Study the solution](study/NonlinearDynamics/?page=20) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-231)
 
 ```
 section
@@ -322,7 +356,7 @@ By the mean value theorem a differentiable function with zero derivative on the 
 
 *Reading note.* This also covers a trajectory that passes through zero. Separating variables by dividing by $`x(t)` would require extra justification there.
 
-[Study the solution](study/NonlinearDynamics/?page=19) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L261)
+[Study the solution](study/NonlinearDynamics/?page=21) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-261)
 
 ```
 theorem linUnique {r : ℝ} {x : ℝ → ℝ}
@@ -353,7 +387,7 @@ The last expression first evolves $`a` for time $`s` and then takes that result 
 
 *Reading note.* Exponential multiplication factors encode elapsed time. The return formula also works for negative durations since every factor is strictly positive.
 
-[Study the solution](study/NonlinearDynamics/?page=20) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L288)
+[Study the solution](study/NonlinearDynamics/?page=22) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-288)
 
 ```
 theorem linTimeLaw (r : ℝ) : TimeLaw (fun t a => linOrbit r a t) := by
@@ -377,7 +411,7 @@ $$`|L_r(a,t)-L_r(b,t)|=|a-b|e^{rt}.`
 
 *Reading note.* Taking $`b=0` measures distance to equilibrium. For $`r<0` the right side has the exact exponential decay rate $`-r`. For $`r=0` the distance stays unchanged.
 
-[Study the solution](study/NonlinearDynamics/?page=21) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L308)
+[Study the solution](study/NonlinearDynamics/?page=23) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-308)
 
 ```
 theorem linDistance (r a b t : ℝ) :
@@ -401,7 +435,7 @@ This single initial tolerance works independently of the observation time.
 
 *Reading note.* With $`b=0`, the same argument gives stability with $`\delta=\varepsilon`. It includes the zero rate, where attraction fails for nonzero initial states.
 
-[Study the solution](study/NonlinearDynamics/?page=22) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L328)
+[Study the solution](study/NonlinearDynamics/?page=24) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-328)
 
 ```
 theorem linStable {r : ℝ} (hr : r ≤ 0) {a b ε : ℝ}
@@ -426,7 +460,7 @@ Multiplication by the fixed real number $`a` preserves convergence, with limitin
 
 *Reading note.* Together with stability and uniqueness this proves global asymptotic stability for negative rates.
 
-[Study the solution](study/NonlinearDynamics/?page=23) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L349)
+[Study the solution](study/NonlinearDynamics/?page=25) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-349)
 
 ```
 theorem linDecay {r : ℝ} (hr : r < 0) (a : ℝ) :
@@ -451,7 +485,7 @@ The calculation is independent of the initial value.
 
 *Reading note.* The time law lets the same multiplier act on each later unit interval. The rate is a logarithm because elapsed times add while growth factors multiply.
 
-[Study the solution](study/NonlinearDynamics/?page=24) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L370)
+[Study the solution](study/NonlinearDynamics/?page=26) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-370)
 
 ```
 theorem linDouble (a : ℝ) : linOrbit (log 2) a 1 = 2 * a := by
@@ -474,7 +508,7 @@ Then $`t\geq0` and $`e^{rt}=M/|a|`. The resulting absolute value is $`|a|M/|a|=M
 
 *Reading note.* Choose $`B=1` and a nonzero starting value as close to zero as desired. This gives a direct failure of stability for positive rates.
 
-[Study the solution](study/NonlinearDynamics/?page=25) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L389)
+[Study the solution](study/NonlinearDynamics/?page=27) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-389)
 
 ```
 theorem linEscape {r a : ℝ} (hr : 0 < r) (ha : a ≠ 0) (B : ℝ) :
@@ -495,7 +529,7 @@ end
 /-!
 ## 3. Logistic growth
 
-[Open page 26](books/NonlinearDynamics.pdf#page=26) · [Study this chapter](study/NonlinearDynamics/?page=26)
+[Open page 28](books/NonlinearDynamics.pdf#page=28) · [Study this chapter](study/NonlinearDynamics/?page=28)
 
 When a population is small its growth can be nearly proportional to its size. Crowding makes that prediction less reliable near a resource limit. Measure population in units of carrying capacity and time in units of the reciprocal low-density growth rate. A simple model for the resulting fraction $`x` is $`\dot x=F(x)=x(1-x)`.
 
@@ -505,14 +539,28 @@ The proposed solution uses a constant $`c` to record the initial ratio of unused
 
 *Scope.* Normalized growth with global trajectories constructed for interior data.
 
- * [Lemma 3.1 · Two stationary populations](books/NonlinearDynamics.pdf#page=27)
- * [Theorem 3.2 · Direction below capacity](books/NonlinearDynamics.pdf#page=28)
- * [Exercise 3.3 · Fastest absolute growth](books/NonlinearDynamics.pdf#page=29)
- * [Theorem 3.4 · Checking the logistic curve](books/NonlinearDynamics.pdf#page=30)
- * [Example 3.5 · Centering the curve](books/NonlinearDynamics.pdf#page=31)
- * [Exercise 3.6 · Staying between the barriers](books/NonlinearDynamics.pdf#page=32)
- * [Theorem 3.7 · Saturation in the long run](books/NonlinearDynamics.pdf#page=33)
- * [Workshop 3.8 · Fitting an initial fraction](books/NonlinearDynamics.pdf#page=34)
+ * [Lemma 3.1 · Two stationary populations](books/NonlinearDynamics.pdf#page=30)
+ * [Theorem 3.2 · Direction below capacity](books/NonlinearDynamics.pdf#page=31)
+ * [Exercise 3.3 · Maximum growth rate](books/NonlinearDynamics.pdf#page=32)
+ * [Theorem 3.4 · Checking the logistic curve](books/NonlinearDynamics.pdf#page=33)
+ * [Example 3.5 · Centering the curve](books/NonlinearDynamics.pdf#page=34)
+ * [Exercise 3.6 · Staying between the barriers](books/NonlinearDynamics.pdf#page=35)
+ * [Theorem 3.7 · Saturation in the long run](books/NonlinearDynamics.pdf#page=36)
+ * [Workshop 3.8 · Fitting an initial fraction](books/NonlinearDynamics.pdf#page=37)
+
+### From a measurement to a trajectory
+
+The fraction of a habitat already occupied and the fraction still available play different roles. Writing them as $`x` and $`1-x` makes their product visible in the growth law. The same two quantities determine the constant in its solution.
+
+*Read the vertical axis.* The height of the field at $`x` is the signed rate of change. Completing the square gives $`x(1-x)=1/4-(x-1/2)^2`. Subtracting a square can only lower this value. Equality requires the square to vanish. Dividing by $`x` would instead give growth per unit of occupied habitat.
+
+*Fit the initial value.* For a measured fraction $`0<a<1`, put $`a=1/(1+c)`. Multiplying through and solving yields $`c=(1-a)/a`. Both numerator and denominator are positive. That sign does two jobs at once. The curve has no pole, and its denominator always exceeds one.
+
+*Why the curve bends.* In the formula $`S_c(t)=1/(1+ce^{-t})` the quantity $`ce^{-t}` measures the ratio of empty to occupied space. At equal shares that ratio is one. The rate reaches its maximum exactly there. After that point the remaining space shrinks as the population rises.
+
+*A limit can survive a pole.* The limit proof only needs the denominator to tend to a nonzero number. For $`c<0` the denominator vanishes when $`t=\log(-c)`. The limiting calculation still describes the tail, but the formula cannot serve as a classical solution on the whole real line.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=29) · [Result 3.3](books/NonlinearDynamics.pdf#page=32) · [Result 3.4](books/NonlinearDynamics.pdf#page=33) · [Result 3.7](books/NonlinearDynamics.pdf#page=36) · [Result 3.8](books/NonlinearDynamics.pdf#page=37)
 -/
 
 /-!
@@ -526,7 +574,7 @@ Both values indeed make the product zero, so the equilibrium list is complete.
 
 *Reading note.* Dividing the equilibrium equation by $`x` would discard the empty population. The other root represents a population at capacity.
 
-[Study the solution](study/NonlinearDynamics/?page=27) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L426)
+[Study the solution](study/NonlinearDynamics/?page=30) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-426)
 
 ```
 section
@@ -550,7 +598,7 @@ Conversely a positive fraction below one has two positive factors, so the veloci
 
 *Reading note.* A phase line records arrows determined by signs of the velocity. The arrow for $`0<x<1` points toward larger populations.
 
-[Study the solution](study/NonlinearDynamics/?page=28) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L446)
+[Study the solution](study/NonlinearDynamics/?page=31) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-446)
 
 ```
 theorem crowdGrowth {x : ℝ} (h : 0 < x) :
@@ -560,7 +608,7 @@ theorem crowdGrowth {x : ℝ} (h : 0 < x) :
 -/
 
 /-!
-### Exercise 3.3 — Fastest absolute growth
+### Exercise 3.3 — Maximum growth rate
 
 Prove that $`F(x)\leq1/4` for all real $`x`, with equality exactly at $`x=1/2`.
 
@@ -572,9 +620,9 @@ $$`\tfrac14-x(1-x)=(x-\tfrac12)^2.`
 
 The square is nonnegative, so the difference on the left cannot be negative. Equality requires the square to vanish. A real square vanishes precisely when its base is zero, giving $`x=1/2`. Substitution gives growth $`1/4`.
 
-*Reading note.* The absolute increase peaks at half capacity. The per capita increase for positive populations is $`1-x` and has a different dependence on density.
+*Reading note.* The signed growth rate reaches its maximum at half capacity. Its magnitude is unbounded on the real line. The per capita increase for positive populations is $`1-x` and has a different dependence on density.
 
-[Study the solution](study/NonlinearDynamics/?page=29) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L466)
+[Study the solution](study/NonlinearDynamics/?page=32) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-466)
 
 ```
 theorem crowdMaximum (x : ℝ) :
@@ -607,7 +655,7 @@ This gives the prescribed velocity at every point of the trajectory.
 
 *Reading note.* A negative $`c` would allow a vanishing denominator, so the derivative calculation alone would no longer supply a global solution.
 
-[Study the solution](study/NonlinearDynamics/?page=30) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L495)
+[Study the solution](study/NonlinearDynamics/?page=33) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-495)
 
 ```
 def sigmoid (c t : ℝ) := (1 + c * exp (-t))⁻¹
@@ -634,9 +682,9 @@ For the choice $`c=1`, show that the logistic curve begins at half capacity at t
 
 At this time the occupied and unused shares are equal. The maximum growth calculation therefore identifies the position of this particular trajectory at its fastest increase.
 
-*Reading note.* The parameter $`c` sets the time at which the whole population reaches a given intermediate fraction.
+*Reading note.* For $`c>0`, substitution of $`t=\log c` gives $`ce^{-t}=1`, so half capacity occurs then. When $`c=0` the population stays at capacity.
 
-[Study the solution](study/NonlinearDynamics/?page=31) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L520)
+[Study the solution](study/NonlinearDynamics/?page=34) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-520)
 
 ```
 theorem sigmoidHalf : sigmoid 1 0 = 1 / 2 := by
@@ -657,7 +705,7 @@ Its reciprocal is positive since $`D` is positive. Taking reciprocals reverses t
 
 *Reading note.* These bounds apply equally far into the past and the future. Approaching capacity need not mean reaching it at a finite time.
 
-[Study the solution](study/NonlinearDynamics/?page=32) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L537)
+[Study the solution](study/NonlinearDynamics/?page=35) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-537)
 
 ```
 theorem sigmoidBand {c : ℝ} (hc : 0 < c) (t : ℝ) :
@@ -679,7 +727,7 @@ Since the limiting denominator is nonzero, the reciprocal is continuous there. I
 
 *Reading note.* Even for negative $`c` the denominator eventually stays close to one. The limit concerns only that tail of the expression and makes no global solution claim for negative $`c`.
 
-[Study the solution](study/NonlinearDynamics/?page=33) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L555)
+[Study the solution](study/NonlinearDynamics/?page=36) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-555)
 
 ```
 theorem sigmoidLimit (c : ℝ) : Tendsto (sigmoid c) atTop (𝓝 1) := by
@@ -703,7 +751,7 @@ At time zero its value is $`(1+a^{-1}-1)^{-1}=a`. The saturation result gives th
 
 *Reading note.* This produces a solution with the stated properties. It does not rely on a general existence or uniqueness theorem.
 
-[Study the solution](study/NonlinearDynamics/?page=34) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L575)
+[Study the solution](study/NonlinearDynamics/?page=37) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-575)
 
 ```
 theorem sigmoidFit {a : ℝ} (ha : 0 < a) (hb : a < 1) :
@@ -720,7 +768,7 @@ end
 /-!
 ## 4. The saddle-node bifurcation
 
-[Open page 35](books/NonlinearDynamics.pdf#page=35) · [Study this chapter](study/NonlinearDynamics/?page=35)
+[Open page 38](books/NonlinearDynamics.pdf#page=38) · [Study this chapter](study/NonlinearDynamics/?page=38)
 
 A system can lose all nearby stationary states when a control changes only slightly. Consider $`\dot x=F_\mu(x)=\mu-x^2`, where the real parameter $`\mu` stays fixed during each run. To draw the equilibrium diagram, put $`\mu` on the horizontal axis and mark every state with zero velocity above that parameter.
 
@@ -730,14 +778,28 @@ The field derivative at an equilibrium measures the first-order response to disp
 
 *Scope.* Equilibria, signs and linearized slopes of a scalar fold.
 
- * [Lemma 4.1 · Before the fold](books/NonlinearDynamics.pdf#page=36)
- * [Example 4.2 · The collision parameter](books/NonlinearDynamics.pdf#page=37)
- * [Theorem 4.3 · The two equilibrium branches](books/NonlinearDynamics.pdf#page=38)
- * [Lemma 4.4 · Computing the local slope](books/NonlinearDynamics.pdf#page=39)
- * [Theorem 4.5 · Opposite slopes after the collision](books/NonlinearDynamics.pdf#page=40)
- * [Exercise 4.6 · Locating rightward motion](books/NonlinearDynamics.pdf#page=41)
- * [Exercise 4.7 · Reading one slice of the diagram](books/NonlinearDynamics.pdf#page=42)
- * [Workshop 4.8 · Harvesting and a fold](books/NonlinearDynamics.pdf#page=43)
+ * [Lemma 4.1 · Before the fold](books/NonlinearDynamics.pdf#page=40)
+ * [Example 4.2 · The collision parameter](books/NonlinearDynamics.pdf#page=41)
+ * [Theorem 4.3 · The two equilibrium branches](books/NonlinearDynamics.pdf#page=42)
+ * [Lemma 4.4 · Computing the local slope](books/NonlinearDynamics.pdf#page=43)
+ * [Theorem 4.5 · Opposite slopes after the collision](books/NonlinearDynamics.pdf#page=44)
+ * [Exercise 4.6 · Locating rightward motion](books/NonlinearDynamics.pdf#page=45)
+ * [Exercise 4.7 · Reading one slice of the diagram](books/NonlinearDynamics.pdf#page=46)
+ * [Workshop 4.8 · Harvesting and a fold](books/NonlinearDynamics.pdf#page=47)
+
+### How two equilibria meet
+
+One drawing can answer two different questions. A vertical slice through a bifurcation diagram lists every equilibrium at one parameter value. A phase line at that value also tells us which way nearby states move.
+
+*Fix the parameter first.* For $`F_\mu(x)=\mu-x^2`, solving the equilibrium equation amounts to drawing a horizontal line at height $`\mu` across the parabola $`y=x^2`. A real square is nonnegative. At height zero there is just one contact. Above zero there are two, separated by the origin.
+
+*From roots to arrows.* For positive $`\mu`, rightward motion means $`x^2<\mu`. This puts $`x` strictly between the two roots. Outside this interval the sign is negative. At either endpoint the field vanishes, so the strict inequality in Exercise 4.6 matters.
+
+*Locate the collision in a model.* With a constant harvest $`h`, first translate the horizontal axis by writing $`u=x-1/2`. Then $`x(1-x)-h=(1/4-h)-u^2`. The new parameter is $`\mu=1/4-h`. Increasing the harvest moves the slice toward smaller values of $`\mu`. Reversing this direction would reverse the biological conclusion.
+
+*What the slope measures.* The derivative is taken with respect to the state while the parameter is fixed. The two slopes approach zero as the roots merge. A sign argument still works at the collision because the full field there is $`-x^2`.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=39) · [Result 4.2](books/NonlinearDynamics.pdf#page=41) · [Result 4.3](books/NonlinearDynamics.pdf#page=42) · [Result 4.6](books/NonlinearDynamics.pdf#page=45) · [Result 4.8](books/NonlinearDynamics.pdf#page=47)
 -/
 
 /-!
@@ -751,7 +813,7 @@ The strict inequality excludes every possible equilibrium in this regime. All ar
 
 *Reading note.* The bound by $`\mu` is uniform over the entire line. It remains valid even very close to the place where the first equilibrium will appear.
 
-[Study the solution](study/NonlinearDynamics/?page=36) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L608)
+[Study the solution](study/NonlinearDynamics/?page=40) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-608)
 
 ```
 section
@@ -777,7 +839,7 @@ Here the field has two identical linear factors up to the overall sign. The sing
 
 *Reading note.* On both sides of zero the squared term makes the velocity negative. Zero velocity at the root alone would miss this one-sided behavior.
 
-[Study the solution](study/NonlinearDynamics/?page=37) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L630)
+[Study the solution](study/NonlinearDynamics/?page=41) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-630)
 
 ```
 theorem foldVertex (x : ℝ) : foldField 0 x = 0 ↔ x = 0 := by
@@ -796,7 +858,7 @@ Factoring their difference gives $`(x-\sqrt\mu)(x+\sqrt\mu)=0`. Either factor ma
 
 *Reading note.* For positive $`\mu` the roots have opposite signs. At zero the two formulas specify one and the same equilibrium.
 
-[Study the solution](study/NonlinearDynamics/?page=38) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L645)
+[Study the solution](study/NonlinearDynamics/?page=42) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-645)
 
 ```
 theorem foldRoots {μ : ℝ} (h : 0 ≤ μ) (x : ℝ) :
@@ -817,7 +879,7 @@ The calculation holds at the origin too, where the derivative vanishes.
 
 *Reading note.* This derivative concerns nearby states at one fixed parameter. Differentiating the equilibrium branch with respect to $`\mu` would ask a different question.
 
-[Study the solution](study/NonlinearDynamics/?page=39) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L662)
+[Study the solution](study/NonlinearDynamics/?page=43) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-662)
 
 ```
 theorem foldDerivative (μ x : ℝ) :
@@ -838,7 +900,7 @@ At the negative equilibrium the same formula gives $`-2(-\sqrt\mu)=2\sqrt\mu`, w
 
 *Reading note.* The magnitude of both slopes approaches zero as the branches meet. The linear approximation at the meeting point has no preferred direction.
 
-[Study the solution](study/NonlinearDynamics/?page=40) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L679)
+[Study the solution](study/NonlinearDynamics/?page=44) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-679)
 
 ```
 theorem foldSlopes {μ : ℝ} (h : 0 < μ) :
@@ -861,7 +923,7 @@ For $`\mu<0` the velocity is always negative and the inequality $`|x|<0` is impo
 
 *Reading note.* For positive parameters the interval between the equilibria is exactly the part of the phase line with rightward arrows.
 
-[Study the solution](study/NonlinearDynamics/?page=41) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L698)
+[Study the solution](study/NonlinearDynamics/?page=45) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-698)
 
 ```
 theorem foldArrows (μ x : ℝ) :
@@ -884,7 +946,7 @@ Each value squares to four. Conversely the branch theorem has reduced every poss
 
 *Reading note.* An equilibrium diagram records both solutions over the same horizontal coordinate. A single-valued graph of $`x` as a function of $`\mu` would lose one branch.
 
-[Study the solution](study/NonlinearDynamics/?page=42) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L717)
+[Study the solution](study/NonlinearDynamics/?page=46) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-717)
 
 ```
 theorem foldExample (x : ℝ) :
@@ -911,7 +973,7 @@ With the shifted coordinate $`u=x-1/2` and the new parameter $`\mu=1/4-h`, the e
 
 *Reading note.* The sign of $`\mu` changes at $`h=1/4`. The equilibrium branches meet when removal equals the largest possible natural growth.
 
-[Study the solution](study/NonlinearDynamics/?page=43) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L740)
+[Study the solution](study/NonlinearDynamics/?page=47) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-740)
 
 ```
 theorem harvestThreshold (h x : ℝ) :
@@ -926,7 +988,7 @@ end
 /-!
 ## 5. Symmetry and the pitchfork
 
-[Open page 44](books/NonlinearDynamics.pdf#page=44) · [Study this chapter](study/NonlinearDynamics/?page=44)
+[Open page 48](books/NonlinearDynamics.pdf#page=48) · [Study this chapter](study/NonlinearDynamics/?page=48)
 
 A straight rod bent to the left can have a mirror image bent to the right. To model the choice of direction, let $`x` be signed displacement from a symmetric state and take $`\dot x=P_\mu(x)=x(\mu-x^2)`. Changing $`x` to $`-x` should reverse the velocity.
 
@@ -936,14 +998,28 @@ For contrast we will also analyze the transcritical field $`Q_\mu(x)=x(\mu-x)`. 
 
 *Scope.* Scalar pitchfork and transcritical branches, with exact field derivatives.
 
- * [Lemma 5.1 · Reflection reverses velocity](books/NonlinearDynamics.pdf#page=45)
- * [Theorem 5.2 · Splitting the equilibrium equation](books/NonlinearDynamics.pdf#page=46)
- * [Exercise 5.3 · The nonpositive side](books/NonlinearDynamics.pdf#page=47)
- * [Theorem 5.4 · Three branches after onset](books/NonlinearDynamics.pdf#page=48)
- * [Lemma 5.5 · The linearized coefficient](books/NonlinearDynamics.pdf#page=49)
- * [Exercise 5.6 · Slopes on both outer branches](books/NonlinearDynamics.pdf#page=50)
- * [Example 5.7 · Direction when the slope vanishes](books/NonlinearDynamics.pdf#page=51)
- * [Workshop 5.8 · Two branches exchange slopes](books/NonlinearDynamics.pdf#page=52)
+ * [Lemma 5.1 · Reflection reverses velocity](books/NonlinearDynamics.pdf#page=50)
+ * [Theorem 5.2 · Splitting the equilibrium equation](books/NonlinearDynamics.pdf#page=51)
+ * [Exercise 5.3 · The nonpositive side](books/NonlinearDynamics.pdf#page=52)
+ * [Theorem 5.4 · Three branches after onset](books/NonlinearDynamics.pdf#page=53)
+ * [Lemma 5.5 · The linearized coefficient](books/NonlinearDynamics.pdf#page=54)
+ * [Exercise 5.6 · Slopes on both outer branches](books/NonlinearDynamics.pdf#page=55)
+ * [Example 5.7 · Direction when the slope vanishes](books/NonlinearDynamics.pdf#page=56)
+ * [Workshop 5.8 · Two branches exchange slopes](books/NonlinearDynamics.pdf#page=57)
+
+### Why dividing by the state loses a branch
+
+A symmetric apparatus may have a perfectly balanced state for every setting of a control. If a calculation divides by the displacement from balance, that state disappears from the answer. Keep it until the last line.
+
+*Preserve the product.* Write $`P_\mu(x)=x(\mu-x^2)`. The zero product rule gives two cases. The first is $`x=0` with no condition on $`\mu`. Only in the second case do we need to solve the fold equation from Chapter 4. At $`\mu=0` both cases describe the same point.
+
+*Read the slopes in the right order.* Differentiate before substituting the equilibrium relation. At a fixed parameter the derivative is $`\mu-3x^2`. On a nonzero branch, $`x^2=\mu`, so the slope becomes $`-2\mu`. Substituting first would turn the field into zero and erase the response to a displacement.
+
+*When the slope vanishes.* At criticality $`P_0(x)=-x^3`. Multiplication by $`x` produces $`-x^4`, strictly negative away from zero. For positive states the field is negative and for negative states it is positive. Both arrows point inward despite the zero derivative at the origin.
+
+*Compare the workshop.* The field $`x(\mu-x)` keeps the central root too. Its other root is $`\mu`, a single branch passing through the origin. Record which roots coincide before interpreting a change of slope as a change in the number of states.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=49) · [Result 5.2](books/NonlinearDynamics.pdf#page=51) · [Result 5.4](books/NonlinearDynamics.pdf#page=53) · [Result 5.6](books/NonlinearDynamics.pdf#page=55) · [Result 5.8](books/NonlinearDynamics.pdf#page=57)
 -/
 
 /-!
@@ -959,7 +1035,7 @@ This equation is precisely the definition of oddness in the state variable.
 
 *Reading note.* If a positive state is stationary, its negative must be stationary too. This is a useful check on any proposed equilibrium diagram for a symmetric model.
 
-[Study the solution](study/NonlinearDynamics/?page=45) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L773)
+[Study the solution](study/NonlinearDynamics/?page=50) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-773)
 
 ```
 section
@@ -984,7 +1060,7 @@ The second factor vanishes precisely when $`\mu-x^2=0`, or equivalently $`x^2=\m
 
 *Reading note.* Retaining the factor $`x` separates this picture from the fold. A branch is present even when the quadratic factor has no real roots.
 
-[Study the solution](study/NonlinearDynamics/?page=46) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L794)
+[Study the solution](study/NonlinearDynamics/?page=51) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-794)
 
 ```
 theorem pitchRoots (μ x : ℝ) :
@@ -1006,7 +1082,7 @@ Conversely $`P_\mu(0)=0` because the first factor vanishes. This proves existenc
 
 *Reading note.* At zero parameter the quadratic factor also vanishes at the origin. It increases the multiplicity of the existing root.
 
-[Study the solution](study/NonlinearDynamics/?page=47) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L812)
+[Study the solution](study/NonlinearDynamics/?page=52) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-812)
 
 ```
 theorem pitchBelow {μ : ℝ} (h : μ ≤ 0) (x : ℝ) :
@@ -1028,7 +1104,7 @@ Since $`\sqrt\mu>0`, the additional solutions lie on opposite sides of zero.
 
 *Reading note.* The two displaced equilibria select opposite signs, although the equation itself treats the two directions symmetrically.
 
-[Study the solution](study/NonlinearDynamics/?page=48) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L830)
+[Study the solution](study/NonlinearDynamics/?page=53) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-830)
 
 ```
 theorem pitchAbove {μ : ℝ} (h : 0 < μ) (x : ℝ) :
@@ -1051,7 +1127,7 @@ Both factors are polynomials, so this holds for every real state.
 
 *Reading note.* At zero the slope is $`\mu`. Thus the central branch changes its linearized growth sign as the two outer branches appear.
 
-[Study the solution](study/NonlinearDynamics/?page=49) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L849)
+[Study the solution](study/NonlinearDynamics/?page=54) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-849)
 
 ```
 theorem pitchDerivative (μ x : ℝ) :
@@ -1075,7 +1151,7 @@ This computation works for either sign of $`x` and so treats the two outer branc
 
 *Reading note.* A nonzero real square is positive. Consequently both outer slopes are negative whenever the corresponding branches exist.
 
-[Study the solution](study/NonlinearDynamics/?page=50) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L869)
+[Study the solution](study/NonlinearDynamics/?page=55) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-869)
 
 ```
 theorem pitchBranchSlope {μ x : ℝ} (hx : x ≠ 0)
@@ -1096,7 +1172,7 @@ Thus state and velocity have opposite signs on either side of the origin.
 
 *Reading note.* The derivative at the origin vanishes. The cubic term still determines a restoring direction, which the linearized field alone cannot show.
 
-[Study the solution](study/NonlinearDynamics/?page=51) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L886)
+[Study the solution](study/NonlinearDynamics/?page=56) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-886)
 
 ```
 theorem pitchCritical (x : ℝ) (hx : x ≠ 0) :
@@ -1120,7 +1196,7 @@ At $`x=0` this gives $`\mu`. At $`x=\mu` it gives $`\mu-2\mu=-\mu`. The two slop
 
 *Reading note.* Here the second branch exists for negative parameters too. It passes through the central branch as the parameter crosses zero.
 
-[Study the solution](study/NonlinearDynamics/?page=52) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L906)
+[Study the solution](study/NonlinearDynamics/?page=57) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-906)
 
 ```
 def exchange (μ x : ℝ) := x * (μ - x)
@@ -1141,7 +1217,7 @@ end
 /-!
 ## 6. The overdamped pendulum
 
-[Open page 53](books/NonlinearDynamics.pdf#page=53) · [Study this chapter](study/NonlinearDynamics/?page=53)
+[Open page 58](books/NonlinearDynamics.pdf#page=58) · [Study this chapter](study/NonlinearDynamics/?page=58)
 
 A heavily damped rotor can settle at a fixed angle under weak forcing and keep turning under stronger forcing. In the first-order model $`\dot\theta=T_a(\theta)=a-\sin\theta`, the drive $`a` is constant and the restoring torque is periodic. Time has been scaled so that the sine term has coefficient one.
 
@@ -1151,14 +1227,28 @@ We will find the exact range of drives permitting locking. Inside that range, re
 
 *Scope.* A first-order angular equation lifted to real angles, in radians.
 
- * [Lemma 6.1 · Independence of turn count](books/NonlinearDynamics.pdf#page=54)
- * [Theorem 6.2 · The locking window](books/NonlinearDynamics.pdf#page=55)
- * [Exercise 6.3 · Bounding the running speed](books/NonlinearDynamics.pdf#page=56)
- * [Lemma 6.4 · Sensitivity to angular displacement](books/NonlinearDynamics.pdf#page=57)
- * [Example 6.5 · A degenerate balance](books/NonlinearDynamics.pdf#page=58)
- * [Theorem 6.6 · Two balances of opposite slope](books/NonlinearDynamics.pdf#page=59)
- * [Exercise 6.7 · Reversing the applied drive](books/NonlinearDynamics.pdf#page=60)
- * [Workshop 6.8 · A descending potential](books/NonlinearDynamics.pdf#page=61)
+ * [Lemma 6.1 · Independence of turn count](books/NonlinearDynamics.pdf#page=60)
+ * [Theorem 6.2 · The locking window](books/NonlinearDynamics.pdf#page=61)
+ * [Exercise 6.3 · Bounding the running speed](books/NonlinearDynamics.pdf#page=62)
+ * [Lemma 6.4 · Sensitivity to angular displacement](books/NonlinearDynamics.pdf#page=63)
+ * [Example 6.5 · A degenerate balance](books/NonlinearDynamics.pdf#page=64)
+ * [Theorem 6.6 · Two balances of opposite slope](books/NonlinearDynamics.pdf#page=65)
+ * [Exercise 6.7 · Reversing the applied drive](books/NonlinearDynamics.pdf#page=66)
+ * [Workshop 6.8 · A descending potential](books/NonlinearDynamics.pdf#page=67)
+
+### One angle, many representatives
+
+A mark rotating on a dial returns to its starting position after a full turn. A counter attached to the shaft can still record that turn. This distinction between an angle and a real-valued lift matters when an energy includes the accumulated rotation.
+
+*Locate the balance.* The lifted field is $`T_a(\theta)=a-\sin\theta`. The sine can cancel the drive exactly when $`a` lies in its range. For an interior drive, the principal angle $`\alpha=\arcsin a` has positive cosine. Reflection in $`\pi/2` preserves the sine and reverses the cosine.
+
+*Inspect the endpoint.* At $`a=1` the two representatives $`\alpha` and $`\pi-\alpha` coincide at $`\pi/2`. The derivative $`-\cos\theta` vanishes there. Beyond this drive the lower bound $`a-1` on the angular velocity is strictly positive, uniformly in the angle.
+
+*Where the square comes from.* Differentiate $`-a\theta-\cos\theta` along the motion. Factoring out $`\theta'` leaves $`\sin\theta-a`, the negative of the field. The other factor is the field itself. The product is therefore a negative square, with zero possible only at a balance.
+
+*Keep track of complete turns.* Replacing $`\theta` by $`\theta+2\pi` leaves the velocity unchanged. The linear part of the potential changes by $`-2\pi a`. Thus the potential argument uses the unwrapped coordinate, even when the dial looks exactly as it did before.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=59) · [Result 6.1](books/NonlinearDynamics.pdf#page=60) · [Result 6.3](books/NonlinearDynamics.pdf#page=62) · [Result 6.6](books/NonlinearDynamics.pdf#page=65) · [Result 6.8](books/NonlinearDynamics.pdf#page=67)
 -/
 
 /-!
@@ -1172,7 +1262,7 @@ In $`a-\sin(\theta+2\pi n)` the drive is constant and the sine therefore reduces
 
 *Reading note.* The same angular velocity is assigned to all representatives of a point on the circle. This allows us to do the calculations on the real line.
 
-[Study the solution](study/NonlinearDynamics/?page=54) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L943)
+[Study the solution](study/NonlinearDynamics/?page=60) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-943)
 
 ```
 section
@@ -1197,7 +1287,7 @@ Conversely assume both bounds. The principal inverse sine $`\alpha=\arcsin a` sa
 
 *Reading note.* The endpoints belong to the locking window. They require separate attention because the slope at the balance can vanish.
 
-[Study the solution](study/NonlinearDynamics/?page=55) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L964)
+[Study the solution](study/NonlinearDynamics/?page=61) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-964)
 
 ```
 theorem torqueLock (a : ℝ) :
@@ -1223,7 +1313,7 @@ For $`a>1`, show $`0<a-1\leq T_a(\theta)\leq a+1` at every angle.
 
 *Reading note.* The positive lower bound excludes a stationary phase. It also quantifies how the guarantee of forward motion weakens as the drive approaches one from above.
 
-[Study the solution](study/NonlinearDynamics/?page=56) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L986)
+[Study the solution](study/NonlinearDynamics/?page=62) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-986)
 
 ```
 theorem torqueFast {a : ℝ} (ha : 1 < a) (θ : ℝ) :
@@ -1245,7 +1335,7 @@ Both terms are differentiable for every real angle, so the formula is global.
 
 *Reading note.* The drive changes where the field vanishes. Its value enters the slope at a locked phase indirectly through the angle of that phase.
 
-[Study the solution](study/NonlinearDynamics/?page=57) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1004)
+[Study the solution](study/NonlinearDynamics/?page=63) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1004)
 
 ```
 theorem torqueSlope (a θ : ℝ) :
@@ -1265,7 +1355,7 @@ The same point is therefore a stationary phase and a horizontal tangent of the v
 
 *Reading note.* Just above this drive the positive speed bound holds everywhere. At the threshold the bound weakens to zero and is attained.
 
-[Study the solution](study/NonlinearDynamics/?page=58) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1020)
+[Study the solution](study/NonlinearDynamics/?page=64) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1020)
 
 ```
 theorem torqueCritical :
@@ -1286,7 +1376,7 @@ The field slope is the negative cosine. At $`\alpha` it is therefore negative. R
 
 *Reading note.* The opposite slopes distinguish the two phases even on the circle. The strict bounds on the drive are used to make the square root positive.
 
-[Study the solution](study/NonlinearDynamics/?page=59) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1037)
+[Study the solution](study/NonlinearDynamics/?page=65) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1037)
 
 ```
 theorem torquePair {a : ℝ} (hl : -1 < a) (hu : a < 1) :
@@ -1317,7 +1407,7 @@ This is exactly the negative of the original velocity at $`\theta`.
 
 *Reading note.* The bound for $`a>1` can now be read in reverse for drives below $`-1`. Both the drive and the observed direction must be reflected.
 
-[Study the solution](study/NonlinearDynamics/?page=60) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1064)
+[Study the solution](study/NonlinearDynamics/?page=66) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1064)
 
 ```
 theorem torqueReflection (a θ : ℝ) :
@@ -1340,7 +1430,7 @@ Thus the derivative is nonpositive and can vanish only at a locked phase.
 
 *Reading note.* One turn changes the linear term by $`-2\pi a`. For nonzero drive this potential belongs to the real lift, even though its derivative along solutions depends only on phase.
 
-[Study the solution](study/NonlinearDynamics/?page=61) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1083)
+[Study the solution](study/NonlinearDynamics/?page=67) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1083)
 
 ```
 theorem torqueDissipation {a : ℝ} {x : ℝ → ℝ}
@@ -1357,7 +1447,7 @@ end
 /-!
 ## 7. Planar linear systems
 
-[Open page 62](books/NonlinearDynamics.pdf#page=62) · [Study this chapter](study/NonlinearDynamics/?page=62)
+[Open page 68](books/NonlinearDynamics.pdf#page=68) · [Study this chapter](study/NonlinearDynamics/?page=68)
 
 A particle in the plane has position $`(x,y)` and two velocity components. A linear field takes the form $`\dot x=ax+by`, $`\dot y=cx+dy` with constant real coefficients. Even when neither coordinate follows an independent scalar equation, the sum and difference sometimes do.
 
@@ -1367,19 +1457,33 @@ We will work in coordinates and then solve the modes of a saddle, a system with 
 
 *Scope.* Real two-dimensional matrices and the saddle $`\dot x=-y,\ \dot y=-x`.
 
- * [Theorem 7.1 · Reading the characteristic polynomial](books/NonlinearDynamics.pdf#page=63)
- * [Example 7.2 · A pair of opposite rates](books/NonlinearDynamics.pdf#page=64)
- * [Exercise 7.3 · One eigendirection for a repeated root](books/NonlinearDynamics.pdf#page=65)
- * [Lemma 7.4 · Separating the saddle equations](books/NonlinearDynamics.pdf#page=66)
- * [Theorem 7.5 · Exact evolution of the modes](books/NonlinearDynamics.pdf#page=67)
- * [Exercise 7.6 · A conserved hyperbolic quantity](books/NonlinearDynamics.pdf#page=68)
- * [Workshop 7.7 · Following the stable line](books/NonlinearDynamics.pdf#page=69)
+ * [Theorem 7.1 · Reading the characteristic polynomial](books/NonlinearDynamics.pdf#page=70)
+ * [Example 7.2 · A pair of opposite rates](books/NonlinearDynamics.pdf#page=71)
+ * [Exercise 7.3 · One eigendirection for a repeated root](books/NonlinearDynamics.pdf#page=72)
+ * [Lemma 7.4 · Separating the saddle equations](books/NonlinearDynamics.pdf#page=73)
+ * [Theorem 7.5 · Exact evolution of the modes](books/NonlinearDynamics.pdf#page=74)
+ * [Exercise 7.6 · A conserved hyperbolic quantity](books/NonlinearDynamics.pdf#page=75)
+ * [Workshop 7.7 · Following the stable line](books/NonlinearDynamics.pdf#page=76)
+
+### Turn a coupled system into two scalar ones
+
+A diagonal line in the phase plane may hide a simple scalar equation. To find it in the saddle system, follow the sum and the difference of the two coordinates. Their rates separate immediately.
+
+*Where the rates come from.* The determinant of a two by two matrix with rows $`(a,b)` and $`(c,d)` is $`ad-bc`. Subtracting the matrix from $`zI` replaces the diagonal by $`z-a,z-d` and changes the signs off the diagonal. In the saddle example the determinant becomes $`z^2-1`.
+
+*Choose coordinates that evolve alone.* Put $`u=x+y` and $`v=x-y`. Using $`x'=-y` and $`y'=-x` gives $`u'=-u` and $`v'=v`. By the scalar uniqueness formula, $`u(t)=u(0)e^{-t}` and $`v(t)=v(0)e^t`. Each exponential needs its own initial coefficient.
+
+*Return to the plane.* Adding and subtracting the new variables recovers $`x=(u+v)/2` and $`y=(u-v)/2`. The expanding mode vanishes precisely on the initial line $`x(0)=y(0)`. It then stays zero, leaving only the decaying mode used in the workshop.
+
+*Read the hyperbolas.* The product $`uv` equals $`x^2-y^2`. The two exponential factors cancel in that product. For a zero product the level set consists of the coordinate axes in the new variables, so a picture of the nonzero levels leaves out two special directions.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=69) · [Result 7.1](books/NonlinearDynamics.pdf#page=70) · [Result 7.4](books/NonlinearDynamics.pdf#page=73) · [Result 7.5](books/NonlinearDynamics.pdf#page=74) · [Result 7.7](books/NonlinearDynamics.pdf#page=76)
 -/
 
 /-!
 ### Theorem 7.1 — Reading the characteristic polynomial
 
-For a real matrix with rows $`(a,b)` and $`(c,d)`, expand $`\det(zI-A)` and show that it equals $`z^2-(a+d)z+ad-bc`.
+For a real scalar $`z` and a real matrix with rows $`(a,b)` and $`(c,d)`, expand $`\det(zI-A)` and show that it equals $`z^2-(a+d)z+ad-bc`.
 
 *Proof.* The shifted matrix has diagonal entries $`z-a,z-d` and off-diagonal entries $`-b,-c`. By the two-dimensional determinant formula its determinant is
 
@@ -1387,9 +1491,9 @@ $$`(z-a)(z-d)-(-b)(-c)=z^2-az-dz+ad-bc.`
 
 Collect the two terms containing one power of $`z`. Their coefficient is the negative trace, and the constant term is the original determinant.
 
-*Reading note.* The two matrix invariants reduce the characteristic equation to a single quadratic.
+*Reading note.* The determinant formula above reduces the matrix question to a scalar identity. Lean checks the expansion of that identity for every real value of the variable.
 
-[Study the solution](study/NonlinearDynamics/?page=63) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1118)
+[Study the solution](study/NonlinearDynamics/?page=70) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1118)
 
 ```
 theorem charPlane (a b c d z : ℝ) :
@@ -1410,7 +1514,7 @@ Factor the difference of squares as $`(z-1)(z+1)`. The product vanishes precisel
 
 *Reading note.* The opposite signs suggest one expanding direction and one contracting direction. We will exhibit them directly through the differential equations.
 
-[Study the solution](study/NonlinearDynamics/?page=64) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1135)
+[Study the solution](study/NonlinearDynamics/?page=71) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1135)
 
 ```
 theorem saddleRates (z : ℝ) :
@@ -1433,7 +1537,7 @@ Conversely $`y=0` makes both coordinates agree. The eigenspace is the horizontal
 
 *Reading note.* The characteristic polynomial is $`(z-a)^2`. Repetition of the root does not supply two independent eigenvectors.
 
-[Study the solution](study/NonlinearDynamics/?page=65) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1154)
+[Study the solution](study/NonlinearDynamics/?page=72) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1154)
 
 ```
 theorem jordanLine (a b x y : ℝ) (hb : b ≠ 0) :
@@ -1453,7 +1557,7 @@ Differentiating the difference gives $`-y-(-x)=x-y`, another closed equation. Th
 
 *Reading note.* The original variables can be recovered by taking half the sum and half the difference of the new coordinates. Separating the equations has lost no information.
 
-[Study the solution](study/NonlinearDynamics/?page=66) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1170)
+[Study the solution](study/NonlinearDynamics/?page=73) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1170)
 
 ```
 theorem splitSaddle {x y : ℝ → ℝ} {t : ℝ}
@@ -1480,7 +1584,7 @@ Evaluating both combinations at zero supplies the two coefficients in the formul
 
 *Reading note.* The growing term vanishes exactly for equal initial coordinates. An arbitrarily small initial difference can eventually become large.
 
-[Study the solution](study/NonlinearDynamics/?page=67) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1193)
+[Study the solution](study/NonlinearDynamics/?page=74) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1193)
 
 ```
 theorem saddleModes {x y : ℝ → ℝ}
@@ -1513,7 +1617,7 @@ The two mixed products cancel by commutativity. Thus on any interval where the e
 
 *Reading note.* A nonzero level gives a hyperbola. The zero level consists of the two straight lines $`x=y` and $`x=-y`.
 
-[Study the solution](study/NonlinearDynamics/?page=68) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1222)
+[Study the solution](study/NonlinearDynamics/?page=75) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1222)
 
 ```
 theorem saddleProduct {x y : ℝ → ℝ} {t : ℝ}
@@ -1538,7 +1642,7 @@ The sum formula now reads $`2x(t)=2x(0)e^{-t}`, because both coordinates agree i
 
 *Reading note.* Starting on the diagonal keeps the state on it. The negative exponential brings both coordinates to zero in forward time.
 
-[Study the solution](study/NonlinearDynamics/?page=69) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1243)
+[Study the solution](study/NonlinearDynamics/?page=76) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1243)
 
 ```
 theorem saddleStableLine {x y : ℝ → ℝ}
@@ -1554,7 +1658,7 @@ theorem saddleStableLine {x y : ℝ → ℝ}
 /-!
 ## 8. Mechanical energy in the phase plane
 
-[Open page 70](books/NonlinearDynamics.pdf#page=70) · [Study this chapter](study/NonlinearDynamics/?page=70)
+[Open page 77](books/NonlinearDynamics.pdf#page=77) · [Study this chapter](study/NonlinearDynamics/?page=77)
 
 A second-order equation needs two initial data. Recording position $`x` and velocity $`v` gives a point in the phase plane. For unit mass under a position-dependent force the equations are $`x'=v` and $`v'=-V'(x)`, where $`V` is a differentiable potential.
 
@@ -1564,13 +1668,27 @@ We will derive the cancellation behind conservation and then choose potentials f
 
 *Scope.* Unit mass, differentiable potentials and exact energy identities.
 
- * [Lemma 8.1 · Where the cancellation occurs](books/NonlinearDynamics.pdf#page=71)
- * [Theorem 8.2 · Equality of energy at two times](books/NonlinearDynamics.pdf#page=72)
- * [Example 8.3 · Ellipses for a harmonic oscillator](books/NonlinearDynamics.pdf#page=73)
- * [Exercise 8.4 · Rest points of a cubic force](books/NonlinearDynamics.pdf#page=74)
- * [Theorem 8.5 · A quartic energy landscape](books/NonlinearDynamics.pdf#page=75)
- * [Exercise 8.6 · An exponential force](books/NonlinearDynamics.pdf#page=76)
- * [Workshop 8.7 · Measuring the loss to friction](books/NonlinearDynamics.pdf#page=77)
+ * [Lemma 8.1 · Where the cancellation occurs](books/NonlinearDynamics.pdf#page=79)
+ * [Theorem 8.2 · Equality of energy at two times](books/NonlinearDynamics.pdf#page=80)
+ * [Example 8.3 · Ellipses for a harmonic oscillator](books/NonlinearDynamics.pdf#page=81)
+ * [Exercise 8.4 · Rest points of a cubic force](books/NonlinearDynamics.pdf#page=82)
+ * [Theorem 8.5 · A quartic energy landscape](books/NonlinearDynamics.pdf#page=83)
+ * [Exercise 8.6 · An exponential force](books/NonlinearDynamics.pdf#page=84)
+ * [Workshop 8.7 · Measuring the loss to friction](books/NonlinearDynamics.pdf#page=85)
+
+### Look for a cancellation before integrating
+
+Solving for position as a function of time may be hard. A relation between position and velocity can still be within reach. The trick is to choose a potential whose derivative cancels the force after multiplication by the velocity.
+
+*Why half a square appears.* For $`x'=v` and $`v'=-W(x)` the kinetic term has derivative $`(v^2/2)'=vv'=-vW(x)`. If $`V'=W`, the chain rule gives $`(V(x))'=W(x)v`. Adding these expressions cancels them at the same time and at the same position.
+
+*From one time to any two.* At one instant the cancellation only tells us the slope of the energy there. A constant energy on an interval follows by applying the mean value theorem to the energy between any two points in that interval. This is the extra step from Lemma 8.1 to Theorem 8.2.
+
+*Choose the potential with its sign.* For acceleration $`x^3-x` the function to integrate is $`x-x^3`. Differentiating $`x^2/2-x^4/4` recovers precisely that function. Reversing both signs in the potential would make the two derivative terms reinforce each other.
+
+*When friction is present.* A velocity term $`-bv` in the acceleration leaves $`-bv^2` after cancellation. For $`b>0` the loss can still vanish at a turning point where $`v=0`. A horizontal tangent of the energy at one instant gives no conservation law.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=78) · [Result 8.1](books/NonlinearDynamics.pdf#page=79) · [Result 8.2](books/NonlinearDynamics.pdf#page=80) · [Result 8.5](books/NonlinearDynamics.pdf#page=83) · [Result 8.7](books/NonlinearDynamics.pdf#page=85)
 -/
 
 /-!
@@ -1584,7 +1702,7 @@ Adding the derivatives gives $`-vw+wv=0`. All quantities in this calculation are
 
 *Reading note.* The opposite signs express the transfer between kinetic and potential energy. Either part may vary while their sum remains unchanged.
 
-[Study the solution](study/NonlinearDynamics/?page=71) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1275)
+[Study the solution](study/NonlinearDynamics/?page=79) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1275)
 
 ```
 theorem energyRate {x v V : ℝ → ℝ} {t w : ℝ}
@@ -1608,7 +1726,7 @@ Apply the mean value theorem on the interval between $`t` and $`u`. Its endpoint
 
 *Reading note.* The proof compares energy values without solving for the path between them.
 
-[Study the solution](study/NonlinearDynamics/?page=72) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1295)
+[Study the solution](study/NonlinearDynamics/?page=80) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1295)
 
 ```
 theorem mechEnergy {x v V W : ℝ → ℝ}
@@ -1633,7 +1751,7 @@ The mean value theorem gives equal values at any two times. Equivalently, the qu
 
 *Reading note.* For $`\omega\ne0` the positive levels are ellipses. At frequency zero the same identity merely conserves the squared velocity.
 
-[Study the solution](study/NonlinearDynamics/?page=73) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1316)
+[Study the solution](study/NonlinearDynamics/?page=81) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1316)
 
 ```
 theorem oscillator_energy_constant {x v : ℝ → ℝ} (ω : ℝ)
@@ -1661,7 +1779,7 @@ Conversely, setting the velocity to zero and taking any of those three positions
 
 *Reading note.* A turning point can have zero velocity but nonzero acceleration. The second condition distinguishes it from rest.
 
-[Study the solution](study/NonlinearDynamics/?page=74) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1340)
+[Study the solution](study/NonlinearDynamics/?page=82) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1340)
 
 ```
 theorem cubicRest (q v : ℝ) :
@@ -1683,7 +1801,7 @@ At $`q=x(t)` the acceleration is exactly $`-V'(x(t))`. The mechanical energy the
 
 *Reading note.* The sign of the quartic term matters. A positive quartic term would give a different force at large displacement.
 
-[Study the solution](study/NonlinearDynamics/?page=75) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1358)
+[Study the solution](study/NonlinearDynamics/?page=83) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1358)
 
 ```
 theorem cubicEnergy {x v : ℝ → ℝ}
@@ -1715,7 +1833,7 @@ Since the position derivative is the velocity, the hypotheses of energy conserva
 
 *Reading note.* An arbitrary additive constant in the potential would contribute the same amount at both times.
 
-[Study the solution](study/NonlinearDynamics/?page=76) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1386)
+[Study the solution](study/NonlinearDynamics/?page=84) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1386)
 
 ```
 theorem expEnergy (a : ℝ) {x v : ℝ → ℝ}
@@ -1745,7 +1863,7 @@ This computation works for arbitrary real $`b`. For positive friction the rate i
 
 *Reading note.* At a turning point the instantaneous loss can vanish even though energy decreases elsewhere during the swing.
 
-[Study the solution](study/NonlinearDynamics/?page=77) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1412)
+[Study the solution](study/NonlinearDynamics/?page=85) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1412)
 
 ```
 theorem lossyPendulum (b : ℝ) {q v : ℝ → ℝ} {t : ℝ}
@@ -1762,7 +1880,7 @@ theorem lossyPendulum (b : ℝ) {q v : ℝ → ℝ} {t : ℝ}
 /-!
 ## 9. Periodic orbits and limit cycles
 
-[Open page 78](books/NonlinearDynamics.pdf#page=78) · [Study this chapter](study/NonlinearDynamics/?page=78)
+[Open page 86](books/NonlinearDynamics.pdf#page=86) · [Study this chapter](study/NonlinearDynamics/?page=86)
 
 A trace that seems closed on a plot may actually be drifting inward by a small amount on every revolution. An exact identity for a scalar quantity can distinguish these cases. We will use the squared distance to the origin and examine its derivative over a proposed cycle.
 
@@ -1772,13 +1890,27 @@ Constructing one orbit and proving isolation are distinct tasks. Here we exclude
 
 *Scope.* Exact periodicity and dissipation tests for differentiable planar trajectories.
 
- * [Theorem 9.1 · A periodic quantity cannot keep falling](books/NonlinearDynamics.pdf#page=79)
- * [Lemma 9.2 · Cubic damping drains the radius](books/NonlinearDynamics.pdf#page=80)
- * [Theorem 9.3 · No nonconstant periodic orbit](books/NonlinearDynamics.pdf#page=81)
- * [Example 9.4 · A nonconstant closed motion](books/NonlinearDynamics.pdf#page=82)
- * [Exercise 9.5 · Which oscillator admits the circle?](books/NonlinearDynamics.pdf#page=83)
- * [Exercise 9.6 · Feedback away from the circle](books/NonlinearDynamics.pdf#page=84)
- * [Workshop 9.7 · Removing the damping term from one equation](books/NonlinearDynamics.pdf#page=85)
+ * [Theorem 9.1 · A periodic quantity cannot keep falling](books/NonlinearDynamics.pdf#page=88)
+ * [Lemma 9.2 · Cubic damping drains the radius](books/NonlinearDynamics.pdf#page=89)
+ * [Theorem 9.3 · No nonconstant periodic orbit](books/NonlinearDynamics.pdf#page=90)
+ * [Example 9.4 · A nonconstant closed motion](books/NonlinearDynamics.pdf#page=91)
+ * [Exercise 9.5 · Which oscillator admits the circle?](books/NonlinearDynamics.pdf#page=92)
+ * [Exercise 9.6 · Feedback away from the circle](books/NonlinearDynamics.pdf#page=93)
+ * [Workshop 9.7 · Removing the damping term from one equation](books/NonlinearDynamics.pdf#page=94)
+
+### Can energy fall all the way around a loop?
+
+A closed path brings the system back to its starting state. Every quantity determined by that state must come back too. This observation turns a derivative inequality into a test for periodic motion.
+
+*From a derivative to an order.* For $`s<t` the mean value theorem expresses $`E(t)-E(s)` as $`(t-s)E'(u)` at some interior time $`u`. If $`E'\leq0` everywhere, then $`E(t)\leq E(s)`. Even a small increase would contradict the sign of the derivative.
+
+*Use two copies of a time.* Fix $`t` and a positive period $`T`. At $`t-T` and $`t+T` the value equals $`E(t)`. At every intermediate time the value lies between these equal endpoint values. The function is constant on a neighbourhood of $`t`, so its derivative vanishes there. The choice of $`t` was arbitrary.
+
+*Identify where the loss vanishes.* For cubic damping the loss is $`2(x^4+y^4)`. If it is zero, both nonnegative terms vanish separately. This forces both coordinates to be zero. In the feedback oscillator the factor $`v^2` can vanish at an isolated turn, so the same pointwise argument has a different conclusion.
+
+*Period and isolation.* A period is a positive time after which the entire path repeats. A limit cycle additionally needs isolation from other closed orbits. The circle in this chapter supplies a periodic motion. The next chapter develops a way to control the radii of other periodic motions.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=87) · [Result 9.1](books/NonlinearDynamics.pdf#page=88) · [Result 9.3](books/NonlinearDynamics.pdf#page=90) · [Result 9.5](books/NonlinearDynamics.pdf#page=92) · [Result 9.6](books/NonlinearDynamics.pdf#page=93)
 -/
 
 /-!
@@ -1792,7 +1924,7 @@ Since $`T>0`, this interval contains a neighborhood of $`t`. The function agrees
 
 *Reading note.* Even one strictly negative derivative would contradict periodicity under the nonincrease hypothesis.
 
-[Study the solution](study/NonlinearDynamics/?page=79) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1445)
+[Study the solution](study/NonlinearDynamics/?page=88) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1445)
 
 ```
 section
@@ -1830,7 +1962,7 @@ The mixed products cancel exactly. Factoring out $`-2` proves the formula.
 
 *Reading note.* Fourth powers are nonnegative, so the squared radius can decrease even when one of the two coordinates is increasing.
 
-[Study the solution](study/NonlinearDynamics/?page=80) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1479)
+[Study the solution](study/NonlinearDynamics/?page=89) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1479)
 
 ```
 theorem dampingRadius {x y : ℝ → ℝ} {t : ℝ}
@@ -1855,7 +1987,7 @@ Thus $`x^4+y^4=0`. Each summand is nonnegative, so each vanishes separately. A r
 
 *Reading note.* No special assumption about how small the damping becomes near the origin was required.
 
-[Study the solution](study/NonlinearDynamics/?page=81) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1500)
+[Study the solution](study/NonlinearDynamics/?page=90) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1500)
 
 ```
 theorem cubicNoCycle {x y : ℝ → ℝ} {T : ℝ}
@@ -1886,7 +2018,7 @@ The first coordinate takes the value one at zero and negative one at $`\pi`. The
 
 *Reading note.* A common positive period plus nonconstancy makes this curve a candidate for a periodic orbit once we verify the equations of motion.
 
-[Study the solution](study/NonlinearDynamics/?page=82) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1527)
+[Study the solution](study/NonlinearDynamics/?page=91) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1527)
 
 ```
 theorem unitMotion :
@@ -1909,7 +2041,7 @@ Direct differentiation gives $`x'=-\sin t=v` and $`v'=-\cos t=-x`. Thus the same
 
 *Reading note.* This calculation identifies a genuine periodic solution. By itself it gives no information about other periodic orbits nearby.
 
-[Study the solution](study/NonlinearDynamics/?page=83) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1546)
+[Study the solution](study/NonlinearDynamics/?page=92) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1546)
 
 ```
 theorem circleOscillator (a t : ℝ) :
@@ -1933,7 +2065,7 @@ For $`x'=v` and $`v'=-x-av(x^2+v^2-1)`, compute the derivative of $`R=x^2+v^2` a
 
 *Reading note.* For $`a>0` and $`v\ne0`, the sign points toward the unit circle from either side. At $`v=0` the instantaneous radial derivative vanishes even off the circle.
 
-[Study the solution](study/NonlinearDynamics/?page=84) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1566)
+[Study the solution](study/NonlinearDynamics/?page=93) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1566)
 
 ```
 theorem radiusFeedback (a : ℝ) {x v : ℝ → ℝ} {t : ℝ}
@@ -1961,7 +2093,7 @@ The corresponding first equation is recovered by solving the coordinate definiti
 
 *Reading note.* The calculation moves the nonlinear term into the first equation. It can simplify a phase-plane argument without eliminating the underlying nonlinearity.
 
-[Study the solution](study/NonlinearDynamics/?page=85) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1590)
+[Study the solution](study/NonlinearDynamics/?page=94) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1590)
 
 ```
 theorem van_der_pol_lienard (μ : ℝ) {x v : ℝ → ℝ} {t : ℝ}
@@ -1978,7 +2110,7 @@ end
 /-!
 ## 10. The Hopf normal form
 
-[Open page 86](books/NonlinearDynamics.pdf#page=86) · [Study this chapter](study/NonlinearDynamics/?page=86)
+[Open page 95](books/NonlinearDynamics.pdf#page=95) · [Study this chapter](study/NonlinearDynamics/?page=95)
 
 A rotating solution can change amplitude while continuing to turn. Write $`\rho=x^2+y^2` for the squared radius. Our planar system is $`\dot x=(\mu-\rho)x-\omega y` and $`\dot y=\omega x+(\mu-\rho)y`, where $`\mu` controls radial growth and $`\omega` controls rotation.
 
@@ -1988,14 +2120,28 @@ In this Hopf normal form an oscillation of small amplitude appears as $`\mu` inc
 
 *Scope.* Exact radial dynamics and isolation in the planar Hopf normal form.
 
- * [Theorem 10.1 · Separating rotation from growth](books/NonlinearDynamics.pdf#page=87)
- * [Lemma 10.2 · Which way does the radius move?](books/NonlinearDynamics.pdf#page=88)
- * [Exercise 10.3 · Ruling out off-center rest](books/NonlinearDynamics.pdf#page=89)
- * [Lemma 10.4 · Scaling the unit circle](books/NonlinearDynamics.pdf#page=90)
- * [Example 10.5 · A rotating solution](books/NonlinearDynamics.pdf#page=91)
- * [Exercise 10.6 · Verifying a periodic orbit](books/NonlinearDynamics.pdf#page=92)
- * [Lemma 10.7 · Squared error of the amplitude](books/NonlinearDynamics.pdf#page=93)
- * [Workshop 10.8 · Isolating the periodic radius](books/NonlinearDynamics.pdf#page=94)
+ * [Theorem 10.1 · Separating rotation from growth](books/NonlinearDynamics.pdf#page=97)
+ * [Lemma 10.2 · Which way does the radius move?](books/NonlinearDynamics.pdf#page=98)
+ * [Exercise 10.3 · Ruling out off-center rest](books/NonlinearDynamics.pdf#page=99)
+ * [Lemma 10.4 · Scaling the unit circle](books/NonlinearDynamics.pdf#page=100)
+ * [Example 10.5 · A rotating solution](books/NonlinearDynamics.pdf#page=101)
+ * [Exercise 10.6 · Verifying a periodic orbit](books/NonlinearDynamics.pdf#page=102)
+ * [Lemma 10.7 · Squared error of the amplitude](books/NonlinearDynamics.pdf#page=103)
+ * [Workshop 10.8 · Isolating the periodic radius](books/NonlinearDynamics.pdf#page=104)
+
+### Discard the angle, keep the radius
+
+The same rotation looks different at every point of a circle. Its contribution to the change in distance from the origin is always zero. Squared distance captures this fact without dividing by the radius at the origin.
+
+*Cancel the rotation.* Write $`\rho=x^2+y^2`. In $`2xx'+2yy'` the terms from rotation are $`-2\omega xy` and $`2\omega yx`. They cancel. The terms that remain combine to give $`2(\mu-\rho)\rho`, an equation in a single variable.
+
+*Distinguish two radii.* For $`\rho>0` the sign of the rate is the sign of $`\mu-\rho`. If $`\mu>0`, the nonzero stationary value of the squared radius is $`\mu`. The distance itself is then $`\sqrt{\mu}`. A plot of radius against parameter has a curved branch for this reason.
+
+*Why every periodic radius agrees.* The error $`E=(\rho-\mu)^2` is periodic whenever $`\rho` is. Its derivative is $`-4\rho E`. Apply the argument of Theorem 9.1 to obtain zero derivative at every time. Strict positivity of $`\rho` now allows cancellation, forcing $`E=0`.
+
+*Put the angle back.* At $`\omega=1` the motion on this circle satisfies $`x'=-y` and $`y'=x`. The parameterization in Example 10.5 describes the rotation. The radial calculation alone cannot supply its angular speed. In fact the rotation terms were the first terms we discarded.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=96) · [Result 10.1](books/NonlinearDynamics.pdf#page=97) · [Result 10.5](books/NonlinearDynamics.pdf#page=101) · [Result 10.7](books/NonlinearDynamics.pdf#page=103) · [Result 10.8](books/NonlinearDynamics.pdf#page=104)
 -/
 
 /-!
@@ -2011,7 +2157,7 @@ The two rotation terms cancel. The remaining terms have the common factor $`2(\m
 
 *Reading note.* The formula holds at the origin because no division by the radius occurred.
 
-[Study the solution](study/NonlinearDynamics/?page=87) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1625)
+[Study the solution](study/NonlinearDynamics/?page=97) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1625)
 
 ```
 section
@@ -2039,7 +2185,7 @@ The latter is positive when $`\rho<\mu` and negative when $`\mu<\rho`, with both
 
 *Reading note.* For nonpositive $`\mu` every positive squared radius has negative derivative. For positive $`\mu` the sign changes at $`\rho=\mu`.
 
-[Study the solution](study/NonlinearDynamics/?page=88) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1649)
+[Study the solution](study/NonlinearDynamics/?page=98) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1649)
 
 ```
 theorem hopfSign {μ ρ : ℝ} (h : 0 < ρ) :
@@ -2074,7 +2220,7 @@ The left side is zero. Since $`\omega\ne0`, we must have $`\rho=0`. The nonnegat
 
 *Reading note.* A vanishing radial velocity allows tangential motion. The combination above isolates the rotational contribution.
 
-[Study the solution](study/NonlinearDynamics/?page=89) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1680)
+[Study the solution](study/NonlinearDynamics/?page=99) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1680)
 
 ```
 theorem hopfRest {ω : ℝ} (hw : ω ≠ 0) (μ x y : ℝ)
@@ -2098,7 +2244,7 @@ For any real $`a,t`, prove $`(a\cos t)^2+(a\sin t)^2=a^2`.
 
 *Reading note.* The geometric radius is $`|a|`. Keeping the signed scale in the parametrization allows either choice of starting point on the horizontal axis.
 
-[Study the solution](study/NonlinearDynamics/?page=90) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1700)
+[Study the solution](study/NonlinearDynamics/?page=100) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1700)
 
 ```
 theorem hopfCircle (a t : ℝ) :
@@ -2118,7 +2264,7 @@ Differentiating gives $`x'=-a\sin t=-y` and $`y'=a\cos t=x`. The parametrization
 
 *Reading note.* Choosing $`a=\sqrt\mu` for each positive parameter produces a circle whose radius approaches zero as the parameter decreases to zero.
 
-[Study the solution](study/NonlinearDynamics/?page=91) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1716)
+[Study the solution](study/NonlinearDynamics/?page=101) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1716)
 
 ```
 theorem hopfMotion (a t : ℝ) :
@@ -2148,7 +2294,7 @@ At time zero the first coordinate equals $`a`, and at $`\pi` it equals $`-a`. Eq
 
 *Reading note.* Combined with the differential equation check, this gives a periodic orbit for every nonzero scale at parameter $`\mu=a^2`.
 
-[Study the solution](study/NonlinearDynamics/?page=92) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1742)
+[Study the solution](study/NonlinearDynamics/?page=102) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1742)
 
 ```
 theorem hopfReturns {a : ℝ} (ha : a ≠ 0) :
@@ -2173,7 +2319,7 @@ The middle factors are opposites, so the product simplifies to the required nega
 
 *Reading note.* For a squared radius $`\rho\geq0`, this error cannot increase. Its derivative vanishes when the radius is zero or when the target level is reached.
 
-[Study the solution](study/NonlinearDynamics/?page=93) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1763)
+[Study the solution](study/NonlinearDynamics/?page=103) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1763)
 
 ```
 theorem radialError {ρ : ℝ → ℝ} {μ t : ℝ}
@@ -2195,9 +2341,9 @@ Let $`\rho` be positive and periodic with period $`T>0`. If $`\rho'=2(\mu-\rho)\
 
 *Solution.* The error $`(\rho-\mu)^2` repeats after $`T`. Its derivative is $`-4\rho(\rho-\mu)^2\leq0`, so periodicity forces this derivative to vanish at every time. Since $`\rho>0`, the factor $`-4\rho` is nonzero. The square must vanish, giving $`\rho=\mu` throughout.
 
-*Reading note.* Any periodic orbit near the constructed circle and away from the origin must lie on that same circle. On it the field is pure rotation, so a distinct nearby periodic orbit is impossible.
+*Reading note.* The conclusion fixes the squared radius. For $`\mu>0` and $`\omega=1`, substituting $`\rho=\mu` gives $`x'=-y` and $`y'=x` on the circle. Different starting phases can trace that same circle.
 
-[Study the solution](study/NonlinearDynamics/?page=94) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1783)
+[Study the solution](study/NonlinearDynamics/?page=104) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1783)
 
 ```
 theorem hopfIsolation {ρ : ℝ → ℝ} {T μ : ℝ}
@@ -2219,7 +2365,7 @@ end
 /-!
 ## 11. The Lorenz system
 
-[Open page 95](books/NonlinearDynamics.pdf#page=95) · [Study this chapter](study/NonlinearDynamics/?page=95)
+[Open page 105](books/NonlinearDynamics.pdf#page=105) · [Study this chapter](study/NonlinearDynamics/?page=105)
 
 A three-dimensional vector field can mix simple linear decay with nonlinear transfer among coordinates. For the Lorenz system we will see this interaction both at rest and far from the origin. A suitable choice of center makes an apparently complicated energy calculation lose all cubic terms.
 
@@ -2229,14 +2375,28 @@ To measure distance from the point $`(0,0,r+\sigma)`, set $`c=r+\sigma` and $`E=
 
 *Scope.* Lorenz equilibria, one exact trajectory and a spherical dissipation bound.
 
- * [Lemma 11.1 · Half-turn symmetry](books/NonlinearDynamics.pdf#page=96)
- * [Theorem 11.2 · Classifying all stationary states](books/NonlinearDynamics.pdf#page=97)
- * [Exercise 11.3 · Below the branching value](books/NonlinearDynamics.pdf#page=98)
- * [Example 11.4 · A concrete equilibrium pair](books/NonlinearDynamics.pdf#page=99)
- * [Exercise 11.5 · An exact vertical trajectory](books/NonlinearDynamics.pdf#page=100)
- * [Theorem 11.6 · Choosing the center to cancel mixed terms](books/NonlinearDynamics.pdf#page=101)
- * [Lemma 11.7 · A uniform upper bound](books/NonlinearDynamics.pdf#page=102)
- * [Workshop 11.8 · Where the field points inward](books/NonlinearDynamics.pdf#page=103)
+ * [Lemma 11.1 · Half-turn symmetry](books/NonlinearDynamics.pdf#page=107)
+ * [Theorem 11.2 · Classifying all stationary states](books/NonlinearDynamics.pdf#page=108)
+ * [Exercise 11.3 · Below the branching value](books/NonlinearDynamics.pdf#page=109)
+ * [Example 11.4 · A concrete equilibrium pair](books/NonlinearDynamics.pdf#page=110)
+ * [Exercise 11.5 · An exact vertical trajectory](books/NonlinearDynamics.pdf#page=111)
+ * [Theorem 11.6 · Choosing the center to cancel mixed terms](books/NonlinearDynamics.pdf#page=112)
+ * [Lemma 11.7 · A uniform upper bound](books/NonlinearDynamics.pdf#page=113)
+ * [Workshop 11.8 · Where the field points inward](books/NonlinearDynamics.pdf#page=114)
+
+### Move the centre before estimating
+
+The Lorenz equations mix products and linear terms. A bound on the change of squared distance becomes easier after a carefully chosen translation. The best starting question is which terms a change of centre can cancel.
+
+*Choose a height.* Try $`E=x^2+y^2+(z-c)^2`. Substitute the three differential equations in $`2xx'+2yy'+2(z-c)z'`. The two cubic terms are $`-2xyz` and $`2xyz`. After their cancellation the coefficient of $`xy` is $`2(\sigma+r-c)`. Choose $`c=\sigma+r`.
+
+*Compare the loss with the energy.* Call the derivative $`D`. To prove $`D\leq bc^2-kE`, move everything to one side. The first two square coefficients become $`2\sigma-k` and $`2-k`. For the last coordinate use $`2z(z-c)=z^2+(z-c)^2-c^2`. This gives the remaining terms $`bz^2+(b-k)(z-c)^2`.
+
+*Why three bounds appear.* Each square needs a nonnegative coefficient. It is enough that $`b\geq0` and $`k` be at most each of $`2\sigma`, $`2` and $`b`. Only the next step requires a strictly positive $`k`, because we divide by it to compare $`E` with $`bc^2/k`.
+
+*Interpret the conclusion.* Above the threshold the derivative is strictly negative. This is a local statement about the direction of the field at a specified state. A statement about when a trajectory enters a ball would require a further argument in time.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=106) · [Result 11.4](books/NonlinearDynamics.pdf#page=110) · [Result 11.6](books/NonlinearDynamics.pdf#page=112) · [Result 11.7](books/NonlinearDynamics.pdf#page=113) · [Result 11.8](books/NonlinearDynamics.pdf#page=114)
 -/
 
 /-!
@@ -2250,7 +2410,7 @@ In the third component the two sign changes in $`xy` cancel, and $`-bz` is uncha
 
 *Reading note.* A stationary point off the vertical axis must have a partner obtained by this symmetry.
 
-[Study the solution](study/NonlinearDynamics/?page=96) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1821)
+[Study the solution](study/NonlinearDynamics/?page=107) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1821)
 
 ```
 def lorenz (σ b r : ℝ) (p : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
@@ -2276,7 +2436,7 @@ Otherwise $`z=r-1` and the third equation requires $`x^2=b(r-1)`. Conversely the
 
 *Reading note.* The two alternatives may coincide at the threshold.
 
-[Study the solution](study/NonlinearDynamics/?page=97) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1843)
+[Study the solution](study/NonlinearDynamics/?page=108) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1843)
 
 ```
 theorem lorenz_equilibria {σ b : ℝ} (hσ : σ ≠ 0) (hb : b ≠ 0) (r x y z : ℝ) :
@@ -2316,7 +2476,7 @@ Since $`b` is positive, $`b(r-1)=0` forces $`r-1=0`. Thus $`z=0` too. This branc
 
 *Reading note.* At equality the two signed formulas meet the persistent equilibrium at the origin.
 
-[Study the solution](study/NonlinearDynamics/?page=98) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1879)
+[Study the solution](study/NonlinearDynamics/?page=109) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1879)
 
 ```
 theorem lorenzUnit {σ b : ℝ} (hs : σ ≠ 0) (hb : 0 < b)
@@ -2342,7 +2502,7 @@ The positive square has two signed roots. The corresponding points have the same
 
 *Reading note.* The equilibrium calculation needs no numerical integration. It supplies exact reference points for a phase portrait.
 
-[Study the solution](study/NonlinearDynamics/?page=99) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1901)
+[Study the solution](study/NonlinearDynamics/?page=110) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1901)
 
 ```
 theorem lorenzSample (x y z : ℝ) :
@@ -2367,7 +2527,7 @@ Thus the fixed zero coordinates and this vertical coordinate solve all three equ
 
 *Reading note.* When $`b>0` the displayed solution tends to the origin, regardless of the other parameters.
 
-[Study the solution](study/NonlinearDynamics/?page=100) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1922)
+[Study the solution](study/NonlinearDynamics/?page=111) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1922)
 
 ```
 theorem lorenzAxis (σ b r a t : ℝ) :
@@ -2394,7 +2554,7 @@ The cubic terms $`-xyz` and $`zxy` cancel. The coefficient of $`xy` is $`\sigma+
 
 *Reading note.* Shifting the center changes the derivative of the squared distance. The chosen shift removes the mixed quadratic term exactly.
 
-[Study the solution](study/NonlinearDynamics/?page=101) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1945)
+[Study the solution](study/NonlinearDynamics/?page=112) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1945)
 
 ```
 theorem spherical_energy_derivative (σ b r : ℝ) {x y z : ℝ → ℝ} {t : ℝ}
@@ -2413,7 +2573,7 @@ theorem spherical_energy_derivative (σ b r : ℝ) {x y z : ℝ → ℝ} {t : �
 /-!
 ### Lemma 11.7 — A uniform upper bound
 
-Write $`c=r+\sigma`, $`E=x^2+y^2+(z-c)^2` and $`D=-2\sigma x^2-2y^2-2bz(z-c)`. If $`b\geq0` and $`k\leq2\sigma,2,b`, prove $`D\leq bc^2-kE`.
+Write $`c=r+\sigma`, $`E=x^2+y^2+(z-c)^2` and $`D=-2\sigma x^2-2y^2-2bz(z-c)`. If $`b\geq0` and $`k\leq\min\{2\sigma,2,b\}`, prove $`D\leq bc^2-kE`.
 
 *Proof.* Move $`D` to the right and group by squares. Expansion gives
 
@@ -2425,7 +2585,7 @@ Every coefficient is nonnegative by the assumptions, and every squared quantity 
 
 *Reading note.* Positive $`k` is useful when comparing the constant term with the contribution from a large distance.
 
-[Study the solution](study/NonlinearDynamics/?page=102) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1972)
+[Study the solution](study/NonlinearDynamics/?page=113) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1972)
 
 ```
 theorem spherical_energy_bound {σ b k r x y z : ℝ}
@@ -2442,7 +2602,7 @@ theorem spherical_energy_bound {σ b k r x y z : ℝ}
 /-!
 ### Workshop 11.8 — Where the field points inward
 
-Suppose $`0<k\leq2\sigma,2,b` and let $`c=r+\sigma`. If $`x^2+y^2+(z-c)^2>bc^2/k`, prove $`-2\sigma x^2-2y^2-2bz(z-c)<0`.
+Suppose $`0<k\leq\min\{2\sigma,2,b\}` and let $`c=r+\sigma`. If $`x^2+y^2+(z-c)^2>bc^2/k`, prove $`-2\sigma x^2-2y^2-2bz(z-c)<0`.
 
 *Hint.* Compare the squared distance with the zero of the affine upper bound.
 
@@ -2452,7 +2612,7 @@ The derivative formula identifies $`D` with the rate of squared distance along a
 
 *Reading note.* The strict conclusion concerns points outside the sphere. At the threshold the same estimate gives only a nonpositive rate.
 
-[Study the solution](study/NonlinearDynamics/?page=103) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L1995)
+[Study the solution](study/NonlinearDynamics/?page=114) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-1995)
 
 ```
 theorem lorenzOutside {σ b k r x y z : ℝ}
@@ -2468,7 +2628,7 @@ theorem lorenzOutside {σ b k r x y z : ℝ}
 /-!
 ## 12. The logistic map
 
-[Open page 104](books/NonlinearDynamics.pdf#page=104) · [Study this chapter](study/NonlinearDynamics/?page=104)
+[Open page 115](books/NonlinearDynamics.pdf#page=115) · [Study this chapter](study/NonlinearDynamics/?page=115)
 
 A population observed once per generation can be modeled directly by a rule for its next size. Let $`f_r(x)=rx(1-x)` and $`x_{n+1}=f_r(x_n)`. Here $`n` counts discrete updates and $`r` is a fixed real parameter. The value of the map is the new state itself.
 
@@ -2478,15 +2638,29 @@ A zero multiplier is called superstable. We will locate the superstable fixed po
 
 *Scope.* Real quadratic updates, with the unit interval preserved for $`0\leq r\leq4`.
 
- * [Theorem 12.1 · Keeping the population in range](books/NonlinearDynamics.pdf#page=105)
- * [Theorem 12.2 · Intersections with the diagonal](books/NonlinearDynamics.pdf#page=106)
- * [Lemma 12.3 · The derivative of an update](books/NonlinearDynamics.pdf#page=107)
- * [Exercise 12.4 · When the branch multiplier contracts](books/NonlinearDynamics.pdf#page=108)
- * [Example 12.5 · Zero multiplier at a fixed point](books/NonlinearDynamics.pdf#page=109)
- * [Exercise 12.6 · A superstable pair must visit the peak](books/NonlinearDynamics.pdf#page=110)
- * [Theorem 12.7 · A quadratic coordinate](books/NonlinearDynamics.pdf#page=111)
- * [Lemma 12.8 · Doubling an angle in one update](books/NonlinearDynamics.pdf#page=112)
- * [Workshop 12.9 · An exact formula for every generation](books/NonlinearDynamics.pdf#page=113)
+ * [Theorem 12.1 · Keeping the population in range](books/NonlinearDynamics.pdf#page=117)
+ * [Theorem 12.2 · Intersections with the diagonal](books/NonlinearDynamics.pdf#page=118)
+ * [Lemma 12.3 · The derivative of an update](books/NonlinearDynamics.pdf#page=119)
+ * [Exercise 12.4 · When the branch multiplier contracts](books/NonlinearDynamics.pdf#page=120)
+ * [Example 12.5 · Zero multiplier at a fixed point](books/NonlinearDynamics.pdf#page=121)
+ * [Exercise 12.6 · A critical point on a superstable pair](books/NonlinearDynamics.pdf#page=122)
+ * [Theorem 12.7 · A quadratic coordinate](books/NonlinearDynamics.pdf#page=123)
+ * [Lemma 12.8 · Doubling an angle in one update](books/NonlinearDynamics.pdf#page=124)
+ * [Workshop 12.9 · An exact formula for every generation](books/NonlinearDynamics.pdf#page=125)
+
+### A parabola used as an update
+
+In the growth equation, the height of the parabola was a velocity. Here it is the entire next population. Draw the diagonal on the graph of the map to find states that reproduce themselves in one step.
+
+*First check the range.* On $`[0,1]` both factors in $`x(1-x)` are nonnegative. The completed square from Chapter 3 gives an upper bound of $`1/4`. For $`0\leq r\leq4` the updated value is therefore between zero and one. The restriction on $`r` belongs to this range argument.
+
+*Locate the multiplier.* When $`r\ne0`, factoring $`f_r(x)-x` yields the two branches $`0` and $`1-1/r`. Substituting the second into $`r(1-2x)` gives $`2-r`. The condition that its magnitude be less than one is exactly $`1<r<3`. At the endpoints the strict test says nothing further.
+
+*An exact orbit at four.* Write the input as $`\sin^2\theta`. Since $`1-\sin^2\theta=\cos^2\theta`, one update gives $`(2\sin\theta\cos\theta)^2=\sin^2(2\theta)`. Apply the same identity to the doubled angle. Induction accounts for the power of two in the workshop.
+
+*What angle data can lose.* The angles $`\theta` and $`-\theta` give the same input because squaring removes the sign. Thus the formula sends angular histories to population histories without providing a unique inverse angle. The next chapter studies information loss directly.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=116) · [Result 12.1](books/NonlinearDynamics.pdf#page=117) · [Result 12.4](books/NonlinearDynamics.pdf#page=120) · [Result 12.8](books/NonlinearDynamics.pdf#page=124) · [Result 12.9](books/NonlinearDynamics.pdf#page=125)
 -/
 
 /-!
@@ -2500,7 +2674,7 @@ Multiplying by the nonnegative parameter and using its upper bound gives $`0\leq
 
 *Reading note.* By repeating this argument after each update, every orbit starting in the interval stays there.
 
-[Study the solution](study/NonlinearDynamics/?page=105) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2027)
+[Study the solution](study/NonlinearDynamics/?page=117) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2027)
 
 ```
 section
@@ -2532,7 +2706,7 @@ The parameter is nonzero, so division gives $`1-x=1/r` in the second case. Solvi
 
 *Reading note.* At $`r=1` the two formulas agree. For $`0<r<1` the second solution lies outside the population interval.
 
-[Study the solution](study/NonlinearDynamics/?page=106) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2055)
+[Study the solution](study/NonlinearDynamics/?page=118) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2055)
 
 ```
 theorem logistic_fixed_iff {r : ℝ} (hr : r ≠ 0) (x : ℝ) :
@@ -2566,7 +2740,7 @@ Both factors are differentiable on the whole line, so the formula is global.
 
 *Reading note.* When $`r\ne0` the derivative vanishes only at the midpoint. This critical point will reappear in the analysis of two-cycles.
 
-[Study the solution](study/NonlinearDynamics/?page=107) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2085)
+[Study the solution](study/NonlinearDynamics/?page=119) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2085)
 
 ```
 theorem logistic_derivative (r x : ℝ) :
@@ -2590,7 +2764,7 @@ The lower inequality is equivalent to $`r<3` and the upper inequality to $`1<r`.
 
 *Reading note.* A multiplier of magnitude one is excluded. At either endpoint a first-order contraction test alone cannot decide the behavior.
 
-[Study the solution](study/NonlinearDynamics/?page=108) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2105)
+[Study the solution](study/NonlinearDynamics/?page=120) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2105)
 
 ```
 theorem logistic_nonzero_branch_multiplier {r : ℝ} (hr : r ≠ 0) :
@@ -2612,7 +2786,7 @@ At the midpoint the fixed-point equation becomes $`r/4=1/2`, so $`r=2`. Converse
 
 *Reading note.* The constant map would disappear from the calculation if we divided the derivative equation by $`r` without checking the zero case.
 
-[Study the solution](study/NonlinearDynamics/?page=109) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2123)
+[Study the solution](study/NonlinearDynamics/?page=121) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2123)
 
 ```
 theorem logistic_superstable_fixed (r x : ℝ) :
@@ -2634,7 +2808,7 @@ theorem logistic_superstable_fixed (r x : ℝ) :
 -/
 
 /-!
-### Exercise 12.6 — A superstable pair must visit the peak
+### Exercise 12.6 — A critical point on a superstable pair
 
 Let $`p\ne q`, $`f_r(p)=q` and $`f_r(q)=p`. If $`f_r'(p)f_r'(q)=0`, prove $`p=1/2` or $`q=1/2`.
 
@@ -2644,9 +2818,9 @@ Let $`p\ne q`, $`f_r(p)=q` and $`f_r(q)=p`. If $`f_r'(p)f_r'(q)=0`, prove $`p=1/
 
 The product of derivatives vanishes, so one derivative is zero. At that point $`u` the formula $`r(1-2u)=0` reduces to $`1-2u=0`. Hence $`u=1/2`, proving that the cycle contains the critical point.
 
-*Reading note.* This condition helps search for a superstable two-cycle by starting at a single known state.
+*Reading note.* For $`r>0` the critical point is a maximum. For $`r<0` it is a minimum, since $`f_r(x)=r/4-r(x-1/2)^2`. The proof works for either sign.
 
-[Study the solution](study/NonlinearDynamics/?page=110) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2153)
+[Study the solution](study/NonlinearDynamics/?page=122) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2153)
 
 ```
 theorem superstable_two_cycle_critical {r p q : ℝ} (hp : logistic r p = q)
@@ -2676,7 +2850,7 @@ Adding $`r(2-r)/4` replaces the constant term $`r^2/4` by $`r/2`. Every coeffici
 
 *Reading note.* For $`r\ne0` the coordinate change is invertible. At $`r=0` the identity still holds but the coordinate collapses all states to zero.
 
-[Study the solution](study/NonlinearDynamics/?page=111) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2179)
+[Study the solution](study/NonlinearDynamics/?page=123) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2179)
 
 ```
 theorem logistic_quadratic_change (r x : ℝ) :
@@ -2699,7 +2873,7 @@ The double-angle formula identifies the factor inside the square with $`\sin(2\t
 
 *Reading note.* Several angles can represent the same state. The identity transports updates from angles to populations without requiring a unique inverse angle.
 
-[Study the solution](study/NonlinearDynamics/?page=112) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2198)
+[Study the solution](study/NonlinearDynamics/?page=124) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2198)
 
 ```
 theorem logisticDouble (θ : ℝ) :
@@ -2724,7 +2898,7 @@ The angle is $`2^{n+1}\theta`, giving the next formula and completing the induct
 
 *Reading note.* The power on $`f_4` counts compositions. The power on the sine value denotes ordinary squaring.
 
-[Study the solution](study/NonlinearDynamics/?page=113) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2219)
+[Study the solution](study/NonlinearDynamics/?page=125) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2219)
 
 ```
 theorem logistic_four_orbit (θ : ℝ) (n : ℕ) :
@@ -2741,7 +2915,7 @@ end
 /-!
 ## 13. Chaos in the binary shift
 
-[Open page 114](books/NonlinearDynamics.pdf#page=114) · [Study this chapter](study/NonlinearDynamics/?page=114)
+[Open page 126](books/NonlinearDynamics.pdf#page=126) · [Study this chapter](study/NonlinearDynamics/?page=126)
 
 Imagine observing a machine through a window of $`m` bits. Each tick discards the first bit and exposes a new one. Two tapes can agree for as long as we choose and still give opposite answers when the next bit enters the window. We can make this intuition precise without estimating a derivative.
 
@@ -2749,13 +2923,27 @@ A tape is an infinite sequence $`u:\mathbb N\to\{0,1\}`, indexed from zero. The 
 
 *Scope.* One-sided full binary shift. All finite prefixes are allowed.
 
- * [Lemma 13.1 · What the window sees](books/NonlinearDynamics.pdf#page=115)
- * [Theorem 13.2 · Continuity from a finite prefix](books/NonlinearDynamics.pdf#page=116)
- * [Example 13.3 · Two histories with one future](books/NonlinearDynamics.pdf#page=117)
- * [Exercise 13.4 · Splicing a prescribed future](books/NonlinearDynamics.pdf#page=118)
- * [Theorem 13.5 · Mixing of cylinders](books/NonlinearDynamics.pdf#page=119)
- * [Exercise 13.6 · A periodic tape in every window](books/NonlinearDynamics.pdf#page=120)
- * [Workshop 13.7 · A limit on prediction](books/NonlinearDynamics.pdf#page=121)
+ * [Lemma 13.1 · What the window sees](books/NonlinearDynamics.pdf#page=128)
+ * [Theorem 13.2 · Continuity from a finite prefix](books/NonlinearDynamics.pdf#page=129)
+ * [Example 13.3 · Two histories with one future](books/NonlinearDynamics.pdf#page=130)
+ * [Exercise 13.4 · Splicing a prescribed future](books/NonlinearDynamics.pdf#page=131)
+ * [Theorem 13.5 · Mixing of cylinders](books/NonlinearDynamics.pdf#page=132)
+ * [Exercise 13.6 · A periodic tape in every window](books/NonlinearDynamics.pdf#page=133)
+ * [Workshop 13.7 · A limit on prediction](books/NonlinearDynamics.pdf#page=134)
+
+### A finite observation and an arbitrary future
+
+The first visible cell has index zero. A window of length $`m` therefore ends at index $`m-1` when $`m>0`. The cell at index $`m` is the first one the observation cannot constrain.
+
+*Read the shifted index.* After $`n` ticks, the value at position $`i` is the old value at $`i+n`. In particular, comparing the first $`m` outputs after one tick requires only the inputs at positions $`1` through $`m`. Agreement on $`m+1` input cells suffices.
+
+*Build the tape instead of searching.* To start near $`u` and arrive at $`v` after $`n` shifts, copy $`u` at positions $`i<n` and write $`v_{i-n}` elsewhere. The two instructions cover disjoint sets of indices. At index $`j+n` the second instruction gives exactly $`v_j`.
+
+*Check the order of quantifiers.* Fix the two windows first. For each requested time $`n\geq m`, construct a tape using that time as the splice. Its first $`m` cells agree with the first observation. After $`n` ticks its entire tail agrees with the second tape. The witness is allowed to change with $`n`.
+
+*Back to the opening question.* Take the splice time to be $`m` and choose a future whose first bit is the opposite of $`u_m`. The observed prefixes agree, yet the front bits disagree at time $`m`. For $`m=0` the observation is empty and the disagreement is immediate.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=127) · [Result 13.1](books/NonlinearDynamics.pdf#page=128) · [Result 13.4](books/NonlinearDynamics.pdf#page=131) · [Result 13.5](books/NonlinearDynamics.pdf#page=132) · [Result 13.7](books/NonlinearDynamics.pdf#page=134)
 -/
 
 /-!
@@ -2782,7 +2970,7 @@ For every tape $`u` and $`n,i\geq0`, show $`(S^nu)_i=u_{i+n}`.
 
 *Proof.* At $`n=0` both sides equal $`u_i`. Suppose the formula holds after $`n` ticks. Shift the resulting tape once more. Entry $`i` now reads the old entry $`i+1`, which by the induction hypothesis is $`u_{(i+1)+n}`. This is $`u_{i+(n+1)}` by arithmetic.
 
-[Study the solution](study/NonlinearDynamics/?page=115) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2246)
+[Study the solution](study/NonlinearDynamics/?page=128) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2246)
 
 ```
 section
@@ -2807,7 +2995,7 @@ Prove that input agreement on $`m+1` entries guarantees agreement of the shifted
 
 *Proof.* For each $`i<m` the entry of interest comes from input position $`i+1<m+1`. The hypothesis identifies the two entries there. Thus for any prescribed output window a finite input window suffices. In the cylinder topology this is the continuity test at every tape.
 
-[Study the solution](study/NonlinearDynamics/?page=116) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2267)
+[Study the solution](study/NonlinearDynamics/?page=129) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2267)
 
 ```
 theorem windowContinuity {m : ℕ} {u v : Tape} (h : agrees (m+1) u v) :
@@ -2824,7 +3012,7 @@ Exhibit distinct tapes with identical images under $`S`.
 
 *Solution.* Let one tape have a one only at position zero and the other contain only zeros. Testing position zero rules out equality. Every entry after a shift comes from an index at least one, where both tapes carry zero. The entire images coincide.
 
-[Study the solution](study/NonlinearDynamics/?page=117) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2280)
+[Study the solution](study/NonlinearDynamics/?page=130) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2280)
 
 ```
 theorem lostBit : ∃ u v : Tape, u ≠ v ∧ slide u = slide v := by
@@ -2846,7 +3034,7 @@ Given a tape $`u`, a target $`v` and a time $`n`, construct a tape $`w` that agr
 
 *Solution.* Set $`w_i=u_i` for $`i<n` and $`w_i=v_{i-n}` otherwise. The first clause handles the prefix. For each $`j\geq0`, the window formula reads the entry at $`j+n`, so the second clause returns $`v_{(j+n)-n}=v_j`. This also works for $`n=0`.
 
-[Study the solution](study/NonlinearDynamics/?page=118) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2298)
+[Study the solution](study/NonlinearDynamics/?page=131) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2298)
 
 ```
 theorem spliceFuture (u v : Tape) (n : ℕ) :
@@ -2869,7 +3057,7 @@ Given cylinders around $`u,v` of lengths $`m,k`, prove that for every $`n\geq m`
 
 *Reading note.* Any two nonempty open sets contain such cylinders. The threshold $`m` therefore suffices for eventual intersection for that pair of cylinders.
 
-[Study the solution](study/NonlinearDynamics/?page=119) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2317)
+[Study the solution](study/NonlinearDynamics/?page=132) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2317)
 
 ```
 theorem cylinderMix (u v : Tape) (m k n : ℕ) (h : m ≤ n) :
@@ -2889,7 +3077,7 @@ Show that every length $`m` cylinder contains a tape with period $`m+1`.
 
 *Solution.* Put $`p=m+1` and define $`w_i=u_{i\bmod p}`. Every $`i<m` has remainder $`i`, so the tape belongs to the cylinder. Adding $`p` leaves the remainder unchanged. The window formula then gives $`S^pw=w`. Even the unrestricted cylinder $`m=0` contains a constant tape by this construction.
 
-[Study the solution](study/NonlinearDynamics/?page=120) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2333)
+[Study the solution](study/NonlinearDynamics/?page=133) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2333)
 
 ```
 theorem periodicWindow (u : Tape) (m : ℕ) :
@@ -2914,7 +3102,7 @@ For any initial tape $`u` and any $`m`, exhibit a tape agreeing on the first $`m
 
 *Reading note.* Mixing, periodic approximation and this loss of predictability have now been proved for the full shift. Applying these conclusions to a different system requires a separate relation between the two systems.
 
-[Study the solution](study/NonlinearDynamics/?page=121) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2354)
+[Study the solution](study/NonlinearDynamics/?page=134) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2354)
 
 ```
 theorem unpredictable (u : Tape) (m : ℕ) :
@@ -2930,7 +3118,7 @@ end
 /-!
 ## 14. The Cantor set and fractal scaling
 
-[Open page 122](books/NonlinearDynamics.pdf#page=122) · [Study this chapter](study/NonlinearDynamics/?page=122)
+[Open page 135](books/NonlinearDynamics.pdf#page=135) · [Study this chapter](study/NonlinearDynamics/?page=135)
 
 Begin with $`C_0=[0,1]`. At each step keep a left copy and a right copy of the preceding set, each scaled by $`c`. Precisely, $`C_{n+1}=cC_n\cup(1-c+cC_n)`, where $`a+cS` means the set of numbers $`a+cx` for $`x\in S`. The limiting set $`C(c)` is the intersection of every $`C_n`. At $`c=1/3` this gives the middle-thirds Cantor set.
 
@@ -2940,15 +3128,29 @@ We compare this notion of size with a scaling calculation. For $`N` pieces each 
 
 *Scope.* Two scaled copies at each step. Length and similarity exponent are distinct.
 
- * [Lemma 14.1 · Two points that always survive](books/NonlinearDynamics.pdf#page=123)
- * [Lemma 14.2 · How length changes under dilation](books/NonlinearDynamics.pdf#page=124)
- * [Exercise 14.3 · Sliding a copy into position](books/NonlinearDynamics.pdf#page=125)
- * [Theorem 14.4 · A bound at every finite stage](books/NonlinearDynamics.pdf#page=126)
- * [Theorem 14.5 · Vanishing length of the limit](books/NonlinearDynamics.pdf#page=127)
- * [Example 14.6 · No interval survives middle thirds](books/NonlinearDynamics.pdf#page=128)
- * [Theorem 14.7 · Solving the scaling equation](books/NonlinearDynamics.pdf#page=129)
- * [Exercise 14.8 · Removing a prescribed fraction](books/NonlinearDynamics.pdf#page=130)
- * [Workshop 14.9 · Removing the middle half](books/NonlinearDynamics.pdf#page=131)
+ * [Lemma 14.1 · Two points that always survive](books/NonlinearDynamics.pdf#page=137)
+ * [Lemma 14.2 · How length changes under dilation](books/NonlinearDynamics.pdf#page=138)
+ * [Exercise 14.3 · Sliding a copy into position](books/NonlinearDynamics.pdf#page=139)
+ * [Theorem 14.4 · A bound at every finite stage](books/NonlinearDynamics.pdf#page=140)
+ * [Theorem 14.5 · Vanishing length of the limit](books/NonlinearDynamics.pdf#page=141)
+ * [Example 14.6 · No interval survives middle thirds](books/NonlinearDynamics.pdf#page=142)
+ * [Theorem 14.7 · Solving the scaling equation](books/NonlinearDynamics.pdf#page=143)
+ * [Exercise 14.8 · Removing a prescribed fraction](books/NonlinearDynamics.pdf#page=144)
+ * [Workshop 14.9 · Removing the middle half](books/NonlinearDynamics.pdf#page=145)
+
+### How can a set have length zero?
+
+The endpoints of the original interval survive every deletion. A set of length zero can thus contain points. To find the length we need an upper bound that applies to the whole limiting set at every finite stage.
+
+*Scale a cover.* Outer measure is obtained by taking the infimum of total lengths of countable interval covers. Translation preserves those lengths. Dilation by $`c>0` multiplies them by $`c`. Applying the inverse operation to a cover of the image gives the reverse inequality needed for equality.
+
+*Pay for both copies.* At stage $`n+1` each copy has outer measure $`c` times that of stage $`n`. The union costs at most the sum, whether or not the copies overlap. Starting with length one, induction gives the bound $`(2c)^n` at stage $`n`.
+
+*Pass to the intersection.* The limiting set is contained in every stage. Its outer measure is nonnegative and at most $`(2c)^n` for every $`n`. When $`0<c<1/2` these upper bounds tend to zero. A positive length would eventually exceed an upper bound, which is impossible.
+
+*A different measurement.* The equation $`M^d=N` compares the magnification $`M` with the number $`N` of copies. Taking logarithms gives a unique exponent when $`M>1` and $`N>0`. Identifying this exponent with a geometric dimension would require a separate dimension theorem.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=136) · [Result 14.2](books/NonlinearDynamics.pdf#page=138) · [Result 14.4](books/NonlinearDynamics.pdf#page=140) · [Result 14.5](books/NonlinearDynamics.pdf#page=141) · [Result 14.7](books/NonlinearDynamics.pdf#page=143)
 -/
 
 /-!
@@ -2962,7 +3164,7 @@ Induction gives both points in every stage. By the definition of intersection th
 
 *Reading note.* The endpoint identities do not require a particular scale. The geometric picture of two separated subintervals requires $`0<c<1/2`.
 
-[Study the solution](study/NonlinearDynamics/?page=123) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2386)
+[Study the solution](study/NonlinearDynamics/?page=137) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2386)
 
 ```
 section
@@ -3000,7 +3202,7 @@ Conversely every cover of $`cS` scales back by $`1/c` to a cover of $`S`. Thus $
 
 *Reading note.* Positivity lets us rescale in either direction without changing the order of interval endpoints.
 
-[Study the solution](study/NonlinearDynamics/?page=124) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2420)
+[Study the solution](study/NonlinearDynamics/?page=138) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2420)
 
 ```
 theorem volume_scale {c : ℝ} (hc : 0 < c) (s : Set ℝ) :
@@ -3030,7 +3232,7 @@ Translating back by $`-a` gives the reverse inequality. The two sets have equal 
 
 *Reading note.* The right-hand copy in a Cantor stage uses both a dilation and a translation. Only the dilation changes its length.
 
-[Study the solution](study/NonlinearDynamics/?page=125) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2446)
+[Study the solution](study/NonlinearDynamics/?page=139) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2446)
 
 ```
 theorem volume_translate (a : ℝ) (s : Set ℝ) :
@@ -3061,7 +3263,7 @@ The induction is complete.
 
 *Reading note.* Subadditivity avoids any need to analyze overlap. This is why the estimate still holds for scales larger than one half.
 
-[Study the solution](study/NonlinearDynamics/?page=126) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2473)
+[Study the solution](study/NonlinearDynamics/?page=140) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2473)
 
 ```
 theorem middleStage_volume_le {c : ℝ} (hc : 0 < c) (n : ℕ) :
@@ -3096,7 +3298,7 @@ for every nonnegative integer $`n`. The factor $`2c` lies strictly between zero 
 
 *Reading note.* The endpoints still belong to the set. Vanishing measure is compatible with having points and gives no count of them.
 
-[Study the solution](study/NonlinearDynamics/?page=127) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2504)
+[Study the solution](study/NonlinearDynamics/?page=141) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2504)
 
 ```
 theorem middleSet_null {c : ℝ} (hc : 0 < c) (hhalf : c < 1 / 2) :
@@ -3124,7 +3326,7 @@ The interval has length $`b-a>0`, a contradiction. Thus no such interval is cont
 
 *Reading note.* Any nonempty open subset of the line contains an open interval. The result therefore gives empty interior as well.
 
-[Study the solution](study/NonlinearDynamics/?page=128) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2528)
+[Study the solution](study/NonlinearDynamics/?page=142) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2528)
 
 ```
 theorem cantorThirds :
@@ -3151,7 +3353,7 @@ Conversely multiply the proposed value by $`\log M` and exponentiate. The result
 
 *Reading note.* For two copies at scale one third the formula gives $`\log 2/\log 3`. This is a different calculation from estimating total length.
 
-[Study the solution](study/NonlinearDynamics/?page=129) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2551)
+[Study the solution](study/NonlinearDynamics/?page=143) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2551)
 
 ```
 theorem similarity_exponent {M N : ℝ} (hM : 1 < M) (hN : 0 < N) (d : ℝ) :
@@ -3176,7 +3378,7 @@ The scaling theorem applies with $`N=2` and this value of $`M`. Substituting giv
 
 *Reading note.* Removing a larger fraction makes each surviving piece smaller and raises the required magnification.
 
-[Study the solution](study/NonlinearDynamics/?page=130) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2572)
+[Study the solution](study/NonlinearDynamics/?page=144) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2572)
 
 ```
 theorem generalized_cantor_similarity {a : ℝ} (ha : 0 < a) (ha' : a < 1)
@@ -3200,7 +3402,7 @@ Since $`\log4=2\log2` and $`\log2>0`, the ratio is one half. The equivalence in 
 
 *Reading note.* Both the middle-thirds and middle-halves constructions have zero length. Their similarity exponents distinguish the two rates of geometric refinement.
 
-[Study the solution](study/NonlinearDynamics/?page=131) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2592)
+[Study the solution](study/NonlinearDynamics/?page=145) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2592)
 
 ```
 theorem middle_halves :
@@ -3221,7 +3423,7 @@ end
 /-!
 ## 15. The Hénon map
 
-[Open page 132](books/NonlinearDynamics.pdf#page=132) · [Study this chapter](study/NonlinearDynamics/?page=132)
+[Open page 146](books/NonlinearDynamics.pdf#page=146) · [Study this chapter](study/NonlinearDynamics/?page=146)
 
 A planar update can fold a horizontal line into a parabola and still be invertible. Let $`H(x,y)=(1+y-ax^2,bx)` for real parameters $`a,b`. Denote an output by $`(X,Y)`. The second coordinate records the old horizontal position whenever $`b\ne0`, which lets us recover the information needed to undo the quadratic term.
 
@@ -3231,15 +3433,29 @@ For iterated states $`(x_n,y_n)` the second coordinate also stores a scaled copy
 
 *Scope.* Polynomial plane maps, inverse formulas and exact short orbits.
 
- * [Lemma 15.1 · Bending a horizontal line](books/NonlinearDynamics.pdf#page=133)
- * [Theorem 15.2 · Undoing one nonlinear update](books/NonlinearDynamics.pdf#page=134)
- * [Exercise 15.3 · What disappears at zero coupling?](books/NonlinearDynamics.pdf#page=135)
- * [Theorem 15.4 · Where a point stays fixed](books/NonlinearDynamics.pdf#page=136)
- * [Lemma 15.5 · A discriminant identity](books/NonlinearDynamics.pdf#page=137)
- * [Theorem 15.6 · Testing existence by the discriminant](books/NonlinearDynamics.pdf#page=138)
- * [Example 15.7 · Two steps by exact arithmetic](books/NonlinearDynamics.pdf#page=139)
- * [Exercise 15.8 · A scalar recurrence with memory](books/NonlinearDynamics.pdf#page=140)
- * [Workshop 15.9 · Designing a two-cycle](books/NonlinearDynamics.pdf#page=141)
+ * [Lemma 15.1 · Bending a horizontal line](books/NonlinearDynamics.pdf#page=148)
+ * [Theorem 15.2 · Undoing one nonlinear update](books/NonlinearDynamics.pdf#page=149)
+ * [Exercise 15.3 · What disappears at zero coupling?](books/NonlinearDynamics.pdf#page=150)
+ * [Theorem 15.4 · Where a point stays fixed](books/NonlinearDynamics.pdf#page=151)
+ * [Lemma 15.5 · A discriminant identity](books/NonlinearDynamics.pdf#page=152)
+ * [Theorem 15.6 · Testing existence by the discriminant](books/NonlinearDynamics.pdf#page=153)
+ * [Example 15.7 · Two steps by exact arithmetic](books/NonlinearDynamics.pdf#page=154)
+ * [Exercise 15.8 · A scalar recurrence with memory](books/NonlinearDynamics.pdf#page=155)
+ * [Workshop 15.9 · Designing a two-cycle](books/NonlinearDynamics.pdf#page=156)
+
+### Where the old coordinate goes
+
+A parabola can send opposite horizontal coordinates to the same height. A second coordinate can record exactly the information the parabola loses. Recovering a point under the Hénon map depends on reading the outputs in the right order.
+
+*Undo a step.* From $`(X,Y)=(1+y-ax^2,bx)` first recover $`x=Y/b` when $`b\ne0`. Now solve the first equation for $`y=X-1+a(Y/b)^2`. Substituting the recovered pair into the update checks one direction. Substituting the update into the recovery formula checks the other.
+
+*Observe just one coordinate.* At the next step $`Y=bx` contributes the previous horizontal position to the first component. Writing out two steps gives $`x_{n+2}=1-ax_{n+1}^2+bx_n`. Two successive horizontal measurements play the role of the two coordinates.
+
+*Design a return.* Put $`u=1/(1-b)` with $`b\ne1`. To go from $`(0,bu)` to $`(u,0)` we need $`1+bu=u`, which is precisely the equation defining $`u`. The return requires $`au^2=1`. Choosing $`a=(1-b)^2` makes this true.
+
+*Check the period.* The first coordinates are zero and $`u`, and $`u` cannot be zero. The first step therefore changes the point while the second restores it. That final inequality rules out a fixed point and establishes a genuine two-cycle.
+
+[Guided calculation](books/NonlinearDynamics.pdf#page=147) · [Result 15.2](books/NonlinearDynamics.pdf#page=149) · [Result 15.3](books/NonlinearDynamics.pdf#page=150) · [Result 15.8](books/NonlinearDynamics.pdf#page=155) · [Result 15.9](books/NonlinearDynamics.pdf#page=156)
 -/
 
 /-!
@@ -3265,7 +3481,7 @@ No division was needed, so the identity remains valid for zero parameters too.
 
 *Reading note.* For fixed $`y` with $`ab\ne0` the equation describes a sideways parabola. The coefficient $`a` determines its opening direction.
 
-[Study the solution](study/NonlinearDynamics/?page=133) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2629)
+[Study the solution](study/NonlinearDynamics/?page=148) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2629)
 
 ```
 def henon (a b : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
@@ -3290,7 +3506,7 @@ Conversely apply $`H` to the displayed candidate inverse. Its first coordinate i
 
 *Reading note.* Folding the image of a line is compatible with retaining enough information for a unique inverse.
 
-[Study the solution](study/NonlinearDynamics/?page=134) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2650)
+[Study the solution](study/NonlinearDynamics/?page=149) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2650)
 
 ```
 def hReverse (a b : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
@@ -3316,7 +3532,7 @@ For $`b=0`, prove $`H(x,y)=H(-x,y)` and show that the second output coordinate a
 
 *Reading note.* Taking $`x\ne0` gives distinct inputs with equal outputs. The nonzero assumption on $`b` in the inverse theorem is essential.
 
-[Study the solution](study/NonlinearDynamics/?page=135) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2672)
+[Study the solution](study/NonlinearDynamics/?page=150) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2672)
 
 ```
 theorem henonCollapse (a x y : ℝ) :
@@ -3336,7 +3552,7 @@ Conversely the quadratic equation rearranges to $`1+bx-ax^2=x`. With $`y=bx` thi
 
 *Reading note.* The reduction works even for $`a=0`. In that case the remaining scalar equation is linear or degenerate.
 
-[Study the solution](study/NonlinearDynamics/?page=136) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2688)
+[Study the solution](study/NonlinearDynamics/?page=151) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2688)
 
 ```
 theorem henon_fixed_iff (a b x y : ℝ) :
@@ -3363,7 +3579,7 @@ $$`(2ax+1-b)^2-\Delta=4a(ax^2+(1-b)x-1).`
 
 *Reading note.* At a fixed point the right side vanishes. The discriminant must then equal a real square.
 
-[Study the solution](study/NonlinearDynamics/?page=137) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2711)
+[Study the solution](study/NonlinearDynamics/?page=152) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2711)
 
 ```
 theorem henonSquare (a b x : ℝ) :
@@ -3384,7 +3600,7 @@ Conversely take $`x=(\sqrt\Delta-(1-b))/(2a)` and $`y=bx`. Then $`2ax+1-b=\sqrt\
 
 *Reading note.* The nonzero hypothesis makes both the coordinate formula and the final cancellation valid.
 
-[Study the solution](study/NonlinearDynamics/?page=138) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2728)
+[Study the solution](study/NonlinearDynamics/?page=153) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2728)
 
 ```
 theorem henonRoots {a b : ℝ} (ha : a ≠ 0) :
@@ -3423,7 +3639,7 @@ These are the two coordinates of the second image.
 
 *Reading note.* Updating the horizontal value before using it to compute the vertical one would change the iteration rule.
 
-[Study the solution](study/NonlinearDynamics/?page=139) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2763)
+[Study the solution](study/NonlinearDynamics/?page=154) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2763)
 
 ```
 theorem henonSample :
@@ -3446,7 +3662,7 @@ Along an orbit the same identity reads $`x_{n+2}=1-ax_{n+1}^2+bx_n`.
 
 *Reading note.* Two consecutive horizontal observations determine the next one. This scalar description remembers one earlier value.
 
-[Study the solution](study/NonlinearDynamics/?page=140) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2782)
+[Study the solution](study/NonlinearDynamics/?page=155) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2782)
 
 ```
 theorem henonDelay (a b x y : ℝ) :
@@ -3470,7 +3686,7 @@ The first coordinates are zero and $`u`. The latter cannot vanish because $`1-b\
 
 *Reading note.* The chosen parameter relation was designed to make the quadratic contribution cancel one at the second step.
 
-[Study the solution](study/NonlinearDynamics/?page=141) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean#L2802)
+[Study the solution](study/NonlinearDynamics/?page=156) · [Checked declaration](https://aitobit.github.io/math-books/verification/NonlinearDynamics/#line-2802)
 
 ```
 theorem henonTwoCycle (b : ℝ) (hb : b ≠ 1) :

@@ -173,9 +173,9 @@ _COVERS = {
     ),
     "NonlinearDynamics": (
         "Nonlinear Dynamics",
-        "A small change in a parameter can create an equilibrium or destroy its "
-        "stability. Phase portraits and discrete iterations trace these changes "
-        "through bifurcations, periodic orbits and the binary shift.",
+        "When can two different histories produce the same observation? Follow one "
+        "guided calculation in each of 15 illustrated chapters. Try 30 exercises and "
+        "15 workshops with hints, full solutions and links to all 119 Lean proofs.",
     ),
     "SamplingTechniques": (
         "Sampling Techniques",

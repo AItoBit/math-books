@@ -2133,7 +2133,7 @@ theorem sampleMeanCLT {Ω : Type*} [MeasurableSpace Ω]
       atTop (id : ℝ → ℝ) (fun _ ↦ P) (gaussianReal 0 1) := by
   let d : ℝ := √Var[X 0; P]
   have hd : d ≠ 0 := (Real.sqrt_pos.2 hv).ne'
-  have hVar : (⟨d ^ 2, sq_nonneg d⟩ : NNReal) = Var[X 0; P].toNNReal := by
+  have hVar : NNReal.mk (d ^ 2) (sq_nonneg d) = Var[X 0; P].toNNReal := by
     apply Subtype.ext
     change d ^ 2 = (Var[X 0; P].toNNReal : ℝ)
     rw [Real.coe_toNNReal _ hv.le]

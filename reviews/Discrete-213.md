@@ -1,331 +1,1774 @@
 # Discrete Mathematics with Lean 4
 
-## Editorial review of the December 2026 second edition
+## Editorial review of the second edition
 
-[Original 213-page PDF](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf) · [Lean source](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/MathBooks/Discrete.lean) · [Page map](https://github.com/AItoBit/math-books/blob/fd23d6388ad2efb88bce896b50d4818b75527a36/Year%201/Semester%201/discrete/edition.json)
+**December 2026 · 213 physical pages · English edition**
 
-The page numbers below refer to the physical pages at revision `fd23d63`. This is a review of that edition. Each row proposes changes for the next printing.
+The strongest teaching sequence begins with a simple game on p. 12. Who chooses first? The question returns in the growth estimate on p. 40 and becomes the key to the finite-state lower bound on p. 209. Make that thread visible in the reading guide. It gives students a reason to remember the order of quantifiers long after the first logic exercises.
 
-### Priorities
+**Scope of the review** covers the printed mathematics, the correspondence apparent in the displayed Lean statements, navigation, examples, diagrams and exercise design. The page numbers below refer to the current PDF before any reflow. The source is the [second-edition PDF](../Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf), Git blob 771955aab95d16ace967acc860040253db75b9e9. This review does not certify a fresh Lean build.
 
-1. **Restore legibility.** Diagram nodes overlap the captions on pages 61, 136, 154 and 202. On page 161 the lower-right station has no vertex marker. Give each drawing its measured height, keep its caption outside that area and test the rendered PDF at print size.
-2. **Make the scope notes local.** A student studying the pack problem on page 61 sees a note about a compiler. Page 196 gives a prime-divisor argument above a note about finite-state machines. State the relevant assumptions at the point of use.
-3. **Show how the model enters the proof.** On pages 145–147 the formal objects record numerical moves and inequalities. Pages 159–160 prove termination of selected parent chains. Spell out what would still have to be checked for a drawing or a particular graph. Use the two inverse constructions on page 83 as a model for connecting representations.
-4. **Give the reader a second route through the book.** Connect the cover to pages 78–79 and 198–199. Connect the overflow argument on pages 73–74 to the finite-label proof on pages 202–204, then to the bound on page 209. These routes turn distant recurrences of an idea into guided practice.
+The extracted text contains **188 distinct exercise identifiers**, each matched to a numbered solution, and **188 hint labels**. The PDF has 113 outline entries. Keep the paired exercises and the links back from solutions. Distinguish a missing explanation from a missing exercise when planning revisions.
 
-### Three projects for a more complete undergraduate course
+## Corrections to make first
 
-The most useful additions would connect results the reader already knows. Each project below includes a proposed assessment and the mathematical check an instructor should expect. These are editorial proposals outside the existing declaration count.
+1. **Restore legibility.** Rendered pages 61, 136, 154 and 202 show diagrams covering their captions. Reserve the actual drawing height, including the lowest node, then place the caption with a clear gap. Recheck all four across print and narrow screens. On p. 61 the +3 progression runs across each row. On p. 154 the diagram uses two questions while the caption discusses depth four.
+2. **Correct two instructions.** On p. 24 the suggested choice S belongs to the forward direction of the displayed equivalence. On p. 69 the instruction none denotes addition. A missing stack operand is a different condition and addTop leaves an undersized stack unchanged.
+3. **Name what Lean proves.** On p. 17 a proof of evenness and a computation of the specific multiplier answer different questions. On pp. 108–110 the recurrence measures a budget. A full cost bound for a working merge sort requires a link to its implementation. On pp. 145–147 the derivation is about count triples. Include a separate geometric argument before asserting coverage of all plane embeddings.
+4. **Give each page its own scope.** The same chapter-wide sentence appears on many pages even when the objects differ. For example, p. 159 needs the assumptions on ranks and parent edges, while p. 165 needs the full-branching code-tree hypothesis. Keep the short local warning and place chapter-wide conventions at the opening.
 
-**Counting with two representations, pp. 78–83.** Put five identical counters into three labeled trays, allowing empty trays. Ask for the allocations in which the first tray contains at least two counters. First subtract two from that tray, then encode the remaining three counters and two dividers in a five-place word. Choosing the two divider positions gives ten words. As an independent check, sort by the original first entry, from two to five. The numbers of ways to fill the last two trays are four, three, two and one. Require both inverse maps and ask why adjacent dividers must be legal. A Lean extension should transport the constraint through the encoding and prove the resulting count.
+5. **Repair the return links.** The [exercise navigation table](discrete/edition-2-audit.md) lists 32 links to answers and eight links back to questions that reach a different page from the numbered item. Exercise 1.1.2 on p. 6 is an immediate test. Its solution begins on p. 7. Use the complete exercise identifier in each destination.
 
-**Checking a spanning tree, pp. 145–161.** Give the path on vertices 0, 1, 2 with edges 0–1 and 1–2. Let both positive vertices choose 0 as parent and use their labels as ranks. Every selected chain reaches 0, yet 2–0 is absent. Repair the choice at 2. Then require an abstract certificate on a finite simple graph, with a distinguished root, adjacency at each nonroot step and strict rank descent. The existing termination proof supplies the path to the root. To rule out an undirected cycle of selected edges, take a vertex of largest rank on it. Both cycle neighbors have strictly smaller rank, so both would have to be its one selected parent. Require the formal proof to construct the selected subgraph and retain its inclusion in the host graph.
+## A fuller undergraduate course
 
-**From pigeonholes to a failing input, pp. 73–74 and 202–209.** Use a two-state machine that toggles on zero, stays put on one and starts in the only accepting state. Trace the empty prefix, 0 and 00. The first and third collide. Appending the same empty suffix leaves the empty word correct and 00 wrongly accepted. Change the accepting set and ask which witness now fails. Then generalize to n states. Require a trace, a proof that a common suffix preserves equality of states, and a length bound for both candidate words. Assess the quantifiers separately by asking whether one fixed word has to defeat every machine.
+**First priority for depth.** Develop one running graph example across traversal, connected components, breadth-first search, shortest paths and spanning trees. On pp. 139–145 a path or a potential can certify an answer. Add an algorithm that produces the answer and prove its invariant, termination and cost. Extend the triangle example on p. 161 to a cut lemma and a general exchange proof for a minimum spanning tree.
 
-For a new printing, test these projects with the hints hidden and publish two independent checks per project. One should check the translation of the problem into a formal statement. The other should replay the proof against the stated toolchain. A learner who solves the arithmetic but misses the missing edge, the empty tray or the dependent witness needs a different hint in each case.
+**Second priority for breadth.** Add matching and Hall’s theorem after bipartite graphs, a counting proof by double counting incidence pairs after p. 151, and finite random variables with conditional expectation and a variance bound after p. 101. In computation, extend the product construction to language closure, equivalence of states and minimization. Introduce each extension through a small example whose tempting generalization fails.
 
-### Evidence and limits
+**Practice design.** Keep the two existing exercises per lesson. At each chapter end add an unsignposted transfer problem, a false claim to repair and a mixed review retrieving one earlier result. Give each a first hint, an optional stronger hint, a full English solution and a named Lean statement. In print, place these solutions after the entire set. In the reader, expose each hint separately.
 
-The review follows the text of all 213 physical pages, the lesson sequence and selected mathematical arguments. All nine diagrams were visually inspected in the PDF. The source and its page map identify 395 named theorems across 94 lessons. For each theorem, the extracted printed text on the mapped page contains the corresponding Lean declaration and proof after removal of whitespace. The introductory repetition of `pack` is counted once. This comparison checks the text of the listings. It cannot certify Lean indentation, the equivalence of every English statement, or the execution of the project. No new Lean build is claimed for this review.
+**Release check.** Rebuild the printed and web versions from the same statements. Match every numbered result to its complete Lean type and axiom report, including declarations used for examples. Check all reciprocal exercise links after pagination, render each diagram at normal and enlarged size, and test the download instructions with a clean copy of the exact archived project.
 
-The PDF has SHA-256 `8706c3a27fa40698078ed16b88c02941e0e7da72391edd7e1d6df4ade5026ea1`. The source has SHA-256 `2171970a4b58f7563261005d68fb5aa2a160fd785da26a1ff6ab151d1b2b1c25`.
+## Page guide
 
+Read **Add** as new teaching material, **Trim** as a proposed cut or relocation and **Revise** as a specific correction or change in presentation. A suggestion to expand a proof describes work for the next edition.
 
-## Front matter
+[p. 1](#orientation) Orientation · [p. 5](#1-logic-and-proofs) 1. Logic and proofs · [p. 23](#2-sets-functions-and-matrices) 2. Sets, functions and matrices · [p. 38](#3-algorithms-and-growth) 3. Algorithms and growth · [p. 47](#4-number-theory-and-cryptography) 4. Number theory and cryptography · [p. 59](#5-induction-and-recursion) 5. Induction and recursion · [p. 71](#6-counting) 6. Counting · [p. 90](#7-discrete-probability) 7. Discrete probability · [p. 102](#8-advanced-counting-techniques) 8. Advanced counting techniques · [p. 120](#9-relations) 9. Relations · [p. 134](#10-graphs) 10. Graphs · [p. 152](#11-trees) 11. Trees · [p. 166](#12-boolean-algebra) 12. Boolean algebra · [p. 177](#13-models-of-computation) 13. Models of computation · [p. 189](#14-mathematical-toolkit) 14. Mathematical toolkit · [p. 195](#15-further-proofs) 15. Further proofs · [p. 210](#verification-and-index) Verification and index
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | Pascal triangle | State that each interior entry adds two neighbors above. | Leave the proof off the cover. | Label the top row n = 0. | Keep the doubling question and §6.4 link. |
-| 2 | Contents | Link the three routes on p. 4 separately. | Omit the Contents self-link here. | Show A–C under 14 and E.1–E.6 under 15. | Keep the direct jump to p. 210. |
-| 3 | Reading guide | Give a one-line example of Fin 3 with its bound. | Defer grind until a worked use. | Typeset decide and omega in the exact lowercase spelling Lean accepts. | Retain the Nat, Int and Rat comparisons. |
-| 4 | Running pack | Show both goals immediately after constructor. | Move the experiment after the first successful build. | Make each route a chain of lesson links with the entry prerequisite. | Keep the instruction to restore the swapped pair. |
+## Orientation
+
+### Page 1 · Pascal’s triangle
+
+**Add** Label the apex row 0 and mark 1 + 3 + 3 + 1 = 8 beside row 3.
+
+**Trim** Shorten the edition line by moving the toolchain to p. 4.
+
+**Revise** Keep the linked question and print “§6.4, p. 78” so the route survives on paper.
+
+### Page 2 · Course map
+
+**Add** Give one destination per route, such as “Automata → p. 177”.
+
+**Trim** Remove the self-link to Contents from this footer.
+
+**Revise** List A–C and E.1–E.6 beneath chapters 14–15 to reconcile numbering with p. 4.
+
+### Page 3 · A notation key
+
+**Add** Pair 3 / 2 with its actual values in Nat and Rat and show one failed coercion.
+
+**Trim** Move the catalogue of tactics to the facing proof.
+
+**Revise** Split the dense blocks into symbols, readings and miniature uses. Print tactic names in their exact lowercase spelling.
+
+### Page 4 · Running pack
+
+**Add** Show the expected successful build message and one goal state with f, p and q in scope.
+
+**Trim** Drop the repeated instructions to open the project.
+
+**Revise** Make each route a numbered path with page references. Identify the compiler version next to the build command.
 
 ## 1. Logic and proofs
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 5 | Truth table | Ask readers to mark the failing row before checking the caption. | Merge the two opening questions about broken promises. | Label the case P false as a vacuous implication. | Keep all four cases visible. |
-| 6 | Currying and vacuity | Name False elimination in the 8 < 3 proof. | Replace the second full pack listing with a link to p. 4. | Underline both occurrences of p in the shared-conclusion argument. | Preserve the two directions of the equivalence. |
-| 7 | Converse and policy | Display “only if” and “if” as opposite arrows. | Move the converse takeaway alongside its counterexample. | Give the two clauses of `Policy` separate labels for use on p. 8. | Keep the telescope example. |
-| 8 | Two shutter rules | Tabulate exposure, shutter and stability for both idle states. | Move the weak-policy counterexample into the comparison table. | Mark which clause diagnose needs and which clause weakContract violates. | Keep the feasible assignment. |
-| 9 | Distribution | Trace the two branches of the nested proof pattern. | Move the general rewrite discussion after the first concrete equivalence. | Mark the shared proof of P in both output pairs. | Keep the absorption example. |
-| 10 | Classical reasoning | Flag the precise direction of clause using Classical.em. | Trim the repeated comparison with the truth table. | State which direction proceeds by inspecting a supplied disjunction. | Keep the transition to domains and predicates. |
-| 11 | Existential evidence | Display 39 = 3 × 13 and the two strict bounds on separate lines. | Move the general scope note toward the domain example. | Explain the order of the witness and its certificate in the proof term. | Keep the pointwise refutation. |
-| 12 | One shared witness | Give two separately satisfiable Boolean predicates with no common witness. | Cut one repetition of the universal-versus-existential advice. | Trace the same x from the premise through the rule into the conclusion. | Keep the labeled diagonal table. |
-| 13 | Uniformity | Write the negation of the uniform claim under the diagonal table. | Shorten the repeated account of the marked cells. | Indicate the dependency y(x) in the local assertion. | Preserve the comparison of the two games. |
-| 14 | A missing row | Show the order of moves for n = m in a two-line trace. | Move the witness advice back to the end of §1.5. | Explain that the failed row is supplied explicitly to missingRow. | Keep the separation of the two games. |
-| 15 | Resolution | Write the intermediate “remote or logged” clause as a proof line. | Remove the second verbal list of possible logging outcomes. | Mark the opposite signs of the eliminated variable at each step. | Keep the two successive applications. |
-| 16 | One item, two claims | Show why different witnesses for P and failure of Q would invalidate the inference. | Move the general advice on naming formulas into the resolution example. | Write the specialization of the universal rule at the chosen x. | Preserve the switch to constructing parity witnesses. |
-| 17 | Adding odds | Display 2a + 1 + 2b + 1 = 2(a + b + 1). | Trim the description of arithmetic already shown by the example. | Label 21 as the witness and 42 as the sum. | Keep the concrete inputs 17 and 25. |
-| 18 | Safe subtraction | Give the cancellation from 2a ≤ 2b to a ≤ b explicitly. | Shorten the repeated advice on existential goals. | Display 2(b−a) = 2b−2a = n before discussing intervals. | Keep the open and closed endpoint marks. |
-| 19 | A unique half | Show the two possible remainders for a single quotient. | Move the answer about the boundary after both questions. | Separate existence by division from uniqueness by disjoint intervals. | Retain the placement of 37. |
-| 20 | Closed endpoints | Mark 2 on both neighboring closed intervals. | Move the strictness heuristic beside the failed example. | Label each inequality in the impossible chain from m back to m. | Keep the smallest overlapping pair. |
-| 21 | Exclusive reports | List the two admissible truth triples for the chain. | Cut the repeated description of the middle-only assignment. | Separate presence from exclusion when using the third detector. | Preserve the triangle contradiction. |
-| 22 | Reconstruction | Write (∃ B, One A B ∧ One B C) ↔ (A ↔ C). | Remove the duplicate verbal summary after the formula. | Name the direction using excluded middle and the direction using endpoints. | Keep B = ¬A in the worked answer. |
+### Page 5 · The broken promise
+
+**Add** Mark the false row with a cross that survives grayscale printing.
+
+**Trim** Combine the two opening invitations to test a promise.
+
+**Revise** Distinguish deciding each entry in a finite table from constructing a function on arbitrary evidence.
+
+### Page 6 · Pairing the inputs
+
+**Add** Place the two maps f ↦ (p ↦ q ↦ f ⟨p,q⟩) and g ↦ (h ↦ g h.1 h.2) side by side.
+
+**Trim** Replace the chapter-wide scope line with the assumptions specific to pack.
+
+**Revise** Move solution 1.1.1 alongside 1.1.2 so both questions can be attempted together.
+
+### Page 7 · Necessary and sufficient
+
+**Add** Write the two policy clauses with E, S and M directly beneath the telescope description.
+
+**Trim** Remove the second explanation of the same two operating states.
+
+**Revise** Highlight the unused sufficient clause in the fault proof. This sets up the weaker contract on p. 8.
+
+### Page 8 · A feasible idle state
+
+**Add** Compare the idle assignment with the failed-trigger assignment in adjacent rows.
+
+**Trim** Trim the restatement of the chosen truth values in the first solution.
+
+**Revise** Label which row establishes consistency and which refutes an implication between contracts.
+
+### Page 9 · Distribution
+
+**Add** Trace the Q branch through both sides using an explicit proof pair.
+
+**Trim** Cut the paragraph that rehearses the proof immediately before it.
+
+**Revise** Introduce absorption as the conventional name for the redundant alternative, with a pointer to Boolean circuits.
+
+### Page 10 · From formulas to predicates
+
+**Add** Label the precise direction needing excluded middle. Test x < 3 at x = 3.
+
+**Trim** Remove the repeated final sentence about domains.
+
+**Revise** Place a visible section break before 1.4 and bind x explicitly over Nat and Fin 3.
+
+### Page 11 · A band of witnesses
+
+**Add** Display 10 < 13, 13 < 15 and 3·13 + 1 = 40 as separate obligations.
+
+**Trim** Shorten the aside about guessing the answer.
+
+**Revise** Connect pointwise denial to the empty domain by asking which part of an existential proof cannot be constructed.
+
+### Page 12 · Choosing a column
+
+**Add** Add the two quantifier strings as labels on the diagonal picture.
+
+**Trim** Delete the second verbal description of the diagonal.
+
+**Revise** Show arrows from each row to its chosen cell, then circle a column and mark the uncovered row.
+
+### Page 13 · Uniformity
+
+**Add** Include the empty-row-set case with B also empty, where the local condition holds vacuously.
+
+**Trim** Shorten the final sentence about a row selected later.
+
+**Revise** Give both Boolean substitutions that force a uniform y to equal false and true.
+
+### Page 14 · A change of rules
+
+**Add** Show modus tollens in symbols alongside modus ponens.
+
+**Trim** Cut the prose preview of the next page’s resolution proof.
+
+**Revise** Separate the response game from the inference rules with a short challenge about a failed sensor.
+
+### Page 15 · Resolution
+
+**Add** Label the intermediate clause “remote or log” and underline its pivot in the next premise.
+
+**Trim** Remove the assertion that every case was covered after the case split.
+
+**Revise** Write the final simplification log ∨ log → log as its own inference.
+
+### Page 16 · Constructing a half
+
+**Add** Show the goal ∃ k, m + n = 2k before choosing any arithmetic tactic.
+
+**Trim** Move the formula for the new half to p. 17 so readers can find it.
+
+**Revise** Contrast the job of constructing the witness with the remaining equality that omega checks.
+
+### Page 17 · Odd plus odd
+
+**Add** Add the separate equality 42 = 2·21 to the formal example if the multiplier is part of the task.
+
+**Trim** Drop the repeated explanation of the two extra units.
+
+**Revise** Distinguish the printed parity conclusion from the stronger demand to identify a specific witness.
+
+### Page 18 · Truncated subtraction
+
+**Add** Illustrate why 2 − 5 = 0 would corrupt an unchecked cancellation.
+
+**Trim** Condense the repeated advice about writing down witnesses.
+
+**Revise** Mark 4 as excluded and included at the two adjacent endpoints with distinct open and filled circles.
+
+### Page 19 · Existence and uniqueness
+
+**Add** Show n = 2q + r and the two possible remainders before introducing Fits.
+
+**Trim** Remove the duplicate verbal description of the interval for 37.
+
+**Revise** Divide the proof into construction, exclusion of j > k and exclusion of j < k.
+
+### Page 20 · The boundary test
+
+**Add** List both closed intervals containing 2. Then show the pair of clauses defining One.
+
+**Trim** Trim the advance explanation that two changes restore a value.
+
+**Revise** Use the detector question as a fresh problem with the middle signal visibly hidden.
+
+### Page 21 · Signals in a chain
+
+**Add** Draw A — B — C, marking the forbidden third edge for 1.R.1.
+
+**Trim** Move the first worked solution to the spare space opposite.
+
+**Revise** Align the two proof directions so the report supplying presence and the one supplying exclusion exchange roles.
+
+### Page 22 · Reconstruction
+
+**Add** State the combined result (∃ B, One A B ∧ One B C) ↔ (A ↔ C).
+
+**Trim** Replace the generic chapter scope note with the exact use of excluded middle here.
+
+**Revise** Close the chapter by asking which direction survives without a decision on A and point back to p. 21.
 
 ## 2. Sets, functions and matrices
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 23 | Set equality | Display S x ↔ T x followed by S x = T x. | Move extensionality jargon to the proof steps that need it. | Distinguish equality of propositions from equality of predicate functions. | Retain the mutual inclusion proof. |
-| 24 | Separating sets | Show what happens at n = 5 and n = 6 in the two descriptions. | Trim the generic scope line on matrices here. | Identify the exact membership proof contradicted by substituting S for T. | Keep a witness-based test for inequality. |
-| 25 | Power sets and preimages | Show why S itself is eligible as a subset of S. | Defer set operations unused in the intersection calculation. | Write the fixed input x under both tests of f(x). | Keep the change of type between x and S. |
-| 26 | Image collision | Draw true and false converging on zero. | Remove the repeated definition of direct image from the answer. | Use different names for the two possible preimages until injectivity is available. | Preserve the surviving inclusion. |
-| 27 | Repair by injectivity | Conclude equality by joining the two inclusions through §2.1. | Trim the reprise of the collision example. | Distinguish recovery on the image from an inverse defined on every output. | Keep the successor table at zero. |
-| 28 | Shifting by three | List all three omitted outputs. | Delay the specific witness in the surjectivity hint. | Mark the two compositions with their appropriate domains. | Keep the reason truncated subtraction is exact here. |
-| 29 | Inverses and prefixes | Show g(y) = g(f(r(y))) = r(y) with each law named. | Move the shift example back beside the one-sided inverse. | Label the base, hypothesis and successor steps of the first induction. | Preserve the empty-prefix convention. |
-| 30 | Splitting a finite sum | Draw the break at m and give the first suffix index. | Trim the repeated prose listing all five indices. | Explain why induction varies the suffix length while m stays fixed. | Keep the computed arithmetic example. |
-| 31 | Odd squares and Cantor | Show the corner shared by the new row and column. | Move the square takeaway into the preceding solution. | Display the two implications obtained at the diagonal index. | Keep the constructed missing predicate. |
-| 32 | Singletons and diagonal sets | Draw three rows for the initial segments and mark the diagonal. | Remove the repeated general conclusion about power sets. | State the domain and codomain of the singleton injection. | Retain the worked test at a itself. |
-| 33 | Even numbers and matrices | Write down the two inverse calculations for doubling and halving an even value. | Move the diagonalization reminder to p. 32. | Display the row-major tuple as an actual two-by-two array. | Keep the restriction to natural entries. |
-| 34 | Matrix order | Expand one coordinate of M(Nv) and label both coefficients. | Trim the narration of the repeated update once its states are displayed. | Put SP and PS beside their actions on the same input column. | Keep the basis-column challenge. |
-| 35 | Reading columns and streams | Show how each of the two tests recovers two entries. | Move the rightmost-first warning beside SP and PS. | Name the stream selected by each residue in the interleaving table. | Retain the quotient and remainder columns. |
-| 36 | Decoding readings | Display the identity `separate (weave p) = p` and specialize it to the example pair. | Trim the repeated description of the quotient nine. | Label which source supplies positions 18 and 19. | Preserve the two component proofs. |
-| 37 | Replaying a stream | Write n = 2⌊n/2⌋ + n mod 2 in each parity case. | Cut the second general summary of recovery. | Explain which composition proves injectivity and which supplies a preimage. | Keep the distinction between input recovery and output coverage. |
+### Page 23 · Predicates as sets
+
+**Add** Distinguish x ∈ S from S ∈ power T using the singleton on {0,1}.
+
+**Trim** Move the matrix caveat to §2.6.
+
+**Revise** Label the two changes of viewpoint, propext for truth values and funext for functions.
+
+### Page 24 · Power-set inclusion
+
+**Add** Supply boundary checks n = 5 and n = 6 for the two descriptions.
+
+**Trim** Remove “reverse” from the second hint. It points in the wrong direction.
+
+**Revise** For power S ⊆ power T → S ⊆ T, instantiate the inclusion at S. For the converse use transitivity.
+
+### Page 25 · Images and preimages
+
+**Add** Put x, f(x) and their types on a small mapping diagram.
+
+**Trim** Defer difference until an argument needs it.
+
+**Revise** Show membership in a preimage as direct substitution, contrasting the existential in an image.
+
+### Page 26 · A lost witness
+
+**Add** Show {0} beside the empty image of the intersection, with the two Boolean sources labeled.
+
+**Trim** Shorten the first hint before it gives away witness reuse.
+
+**Revise** Use ⊆ for the surviving claim and mark the failed reverse arrow in the picture.
+
+### Page 27 · Undoing a map
+
+**Add** Show what happens on 0 when subtraction precedes successor.
+
+**Trim** Drop the repeated verbal list of shifted values already tabulated.
+
+**Revise** Put domain and codomain on g ∘ f and f ∘ g so a one-sided inverse is unmistakable.
+
+### Page 28 · Shift by three
+
+**Add** Exhibit the missing range {0,1,2} and mark which one the formal example tests.
+
+**Trim** Trim the tautology about a preimage belonging to the domain.
+
+**Revise** Write the inverse law with truncated subtraction and identify where the lower bound is automatic.
+
+### Page 29 · The empty sum
+
+**Add** Trace total a 0, total a 1 and total a 2.
+
+**Trim** Compress the two introductions to induction.
+
+**Revise** Separate the pointwise calculation g(y) = g(f(r(y))) = r(y) from the function equality before changing topics.
+
+### Page 30 · Splitting a prefix
+
+**Add** Split 2 + 6 + 10 + 14 + 18 after 6 and annotate the offset of the second sum.
+
+**Trim** Omit the second arithmetic shortcut if space is tight.
+
+**Revise** Mark n as the induction variable and m as the fixed starting offset.
+
+### Page 31 · From squares to diagonals
+
+**Add** Draw the 2n + 1 border and a separate small diagonal membership table.
+
+**Trim** Move the completed square solution back into the sums spread.
+
+**Revise** Show explicitly how P → ¬P yields ¬P by applying the implication to a hypothetical proof twice.
+
+### Page 32 · Missing subsets
+
+**Add** Tabulate F(0), F(1), F(2) and the first three flipped entries.
+
+**Trim** Shorten the singleton hint to “test one point”.
+
+**Revise** Write the codomain of doubling as the even naturals before asking for surjectivity.
+
+### Page 33 · Two coordinate systems
+
+**Add** End the evens solution with the two inverse compositions on their proper domains.
+
+**Trim** Move the observation about an omitted subset back to Cantor’s argument.
+
+**Revise** Print the four stored entries as a 2 × 2 array beside the Lean representation.
+
+### Page 34 · Composition order
+
+**Add** Trace (3,2) → (5,3) → (8,5) beside the squared matrix.
+
+**Trim** Keep the long normalization tactic out of the arithmetic explanation.
+
+**Revise** Read SP aloud as applying P first and show both products acting on the same vector.
+
+### Page 35 · Recording streams
+
+**Add** Add one actual reading per source under the position table.
+
+**Trim** Cut the repeated enumeration of even and odd slots.
+
+**Revise** Rename the input instruments L and R to avoid confusion between instrument A and the common type A.
+
+### Page 36 · Recovering streams
+
+**Add** Write out 2i / 2 and (2i + 1) / 2 with both remainders.
+
+**Trim** Reduce the duplicate arithmetic for positions 18 and 19.
+
+**Revise** Refer to the left-inverse criterion on p. 28 beside the first exercise.
+
+### Page 37 · Replaying a stream
+
+**Add** Combine the two inverse identities into a bijection statement for pairs of streams.
+
+**Trim** Trim the second use of the decoding procedure in the prose.
+
+**Revise** Draw the round trips with different starting types and label which proves surjectivity.
 
 ## 3. Algorithms and growth
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 38 | Linear search | Display the empty-list contract and the head-tail contract together. | Merge the two opening lists of algorithm questions. | State the induction hypothesis for the tail before the head comparison. | Preserve the Boolean result and membership claim. |
-| 39 | Tracing a search | Mark the inspected prefix and the untouched suffix. | Move the list notation reminder to the guide. | Prove the two directions of the false-result claim on separate lines. | Keep the repeated key. |
-| 40 | Chunks and growth | Show all three scan results rewritten as membership propositions. | Move the parallel-work observation to a cost note. | Display the maximum threshold and product of constants for transitivity. | Keep the directional reading of the growth bound. |
-| 41 | Startup cost | Compute the failed comparison at n = 23 beside the equality at 24. | Trim the repeated threshold explanation in the phases answer. | Distinguish a working threshold for the chosen constant from a universal minimum. | Preserve the explicit 7n + 24 calculation. |
-| 42 | Quadratic growth | Write n > c and n ≥ N below the witness c + N + 1. | Move the reminder on big-O notation beside its definition. | Define precisely what a comparison counts before the recurrence. | Keep the adversarial choice after c and N. |
-| 43 | A tight comparison count | Give the costs for the two equal-length lists side by side. | Remove repeated descriptions of the successful prefix. | Explain why n copies of k + 1 also work at n = 0. | Preserve the separate upper bound and attainment. |
-| 44 | Binary search trace | Add a column giving 8, 4, 2 and 1 candidates. | Remove one restatement of the cut at thirteen. | Distinguish the difference r−l from the inclusive count r−l+1. | Keep the three replies in order. |
-| 45 | Probe budget | Show both possible next widths and the bound on each. | Refer to the previous table instead of retelling all three probes. | Rename the second exercise to describe the sufficient ten-probe guarantee. | Keep the invariant that the cut remains in range. |
-| 46 | Five candidates | Mark the two survivors after the second failed probe. | Remove any suggestion of a lower bound for all search procedures here. | Link the specific failed run to the decision-tree argument on p. 154. | Keep the cost qualification on an expensive test. |
+### Page 38 · Search contract
+
+**Add** Display one empty-list and one head-match trace.
+
+**Trim** Remove the repeated opening question about correctness.
+
+**Revise** Mark the structural decrease separately from the membership equivalence so termination and correctness remain distinct.
+
+### Page 39 · A repeated key
+
+**Add** Highlight just the visited prefix for each search on [8,3,5,3].
+
+**Trim** Trim the concatenation hint to leave the membership identity for discovery.
+
+**Revise** Separate the Boolean result from the proposition stating that the result equals true.
+
+### Page 40 · Growth witnesses
+
+**Add** Put ∃ c > 0, ∃ N, ∀ n ≥ N above the first bound.
+
+**Trim** Move the chunk solution to the search spread.
+
+**Revise** Label the composite constant as a product and the threshold as a maximum, each tied to its source inequality.
+
+### Page 41 · The startup cost
+
+**Add** Write the two numerical comparisons at 23 and 24 together.
+
+**Trim** Reduce the phase hint to a prompt about competing thresholds.
+
+**Revise** Explain why minimality of 24 is relative to multiplier 8 and what changes if 9 is allowed.
+
+### Page 42 · A comparison model
+
+**Add** Justify strict multiplication by n with n = c + N + 1 > 0.
+
+**Trim** Consolidate the two explanations of the cost unit.
+
+**Revise** Align the branches of cost with those of scan and give the empty list its explicit zero cost.
+
+### Page 43 · Worst-case inputs
+
+**Add** Show the visited positions 1 versus 1,2,3,4 above the examples.
+
+**Trim** Condense the hint that already specifies the entire worst-case family.
+
+**Revise** Conclude with max cost n by citing both the universal bound and the family attaining it.
+
+### Page 44 · Candidate intervals
+
+**Add** Add a column giving 8, 4, 2 and 1 possible cuts along the trace.
+
+**Trim** Trim the repeated explanation of the singleton case.
+
+**Revise** Distinguish r − l from r − l + 1 and label seek’s arguments in order.
+
+### Page 45 · Halving a width
+
+**Add** Derive m − l = ⌊(r − l)/2⌋ and bound the other branch explicitly when m < r.
+
+**Trim** Remove the duplicate full trace from the example and point to p. 44.
+
+**Revise** Make the induction budget k + 1 visibly drop to k in both recursive calls.
+
+### Page 46 · Five cuts, four replies
+
+**Add** Draw the collision between cuts 0 and 1 after the two failed probes.
+
+**Trim** Shorten the automatic lower-bound check for a natural b.
+
+**Revise** Distinguish the exhibited failure of seek from the stronger decision-tree lower bound developed on p. 156.
 
 ## 4. Number theory and cryptography
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 47 | Divisibility | Label the multipliers in the two original witnesses. | Trim the opening itinerary through later applications. | Display the witness for a linear combination before invoking normalization. | Keep the tray example. |
-| 48 | Zero and whole turns | Place the two directions of zeroDivides together. | Move the preview of binary storage below the heading. | Separate the zero-divisor case from the positive period needed for remainders. | Keep the quotient adjustment. |
-| 49 | Bit order | Print the place weights directly over the digits of thirteen. | Trim repeated verbal readings of the same word. | State how the high-end padding question follows from low-first storage. | Keep the empty-word base case. |
-| 50 | Padding and gcd | Give two low-first words of different lengths with the same value. | Move the need for a canonical form into a scope note. | Describe both directions of the common-divisor characterization separately. | Keep the rhythm interpretation. |
-| 51 | Euclid by hand | Connect each division line to the unchanged common divisors. | Condense the candidate list for 13 into a small table. | Explain the two divisibility directions used for uniqueness. | Preserve the final zero remainder. |
-| 52 | A wheel of fifteen stops | Label the row of positions with the six-stop stride. | Move the distant-time question beside the tabulated residues. | Point from the all-times statement to the successful column in the table. | Keep the distinction between time and position. |
-| 53 | A schedule and eight banks | Give each figure a legend naming the base, lane and bank. | Move the clock conclusion above the bank section. | Separate the existence of one successful time from the description of every such time. | Keep the comparison of the two stride rows. |
-| 54 | Comparing strides | Put the two example addresses directly above their common bank. | Shorten the repeated directions for reading the bank table. | Label the unrestricted index comparison and the bounded-lane corollary separately. | Retain the fixed eight-bank model. |
-| 55 | A round-trip specification | Label the message and output types beside both maps. | Move the bank result and takeaway before the encoding heading. | Describe the theorem as a statement of recoverability and identify the precise scope of that claim. | Retain the reference to §2.3. |
-| 56 | Two-stage interfaces | Diagram the source and target of each stage. | Remove repeated descriptions of the two Boolean cases once shown in a table. | Give separate captions to the round-trip example and the unused-output example. | Keep the limitation to functional correctness. |
-| 57 | Paired clocks | Mark the first coincidence on a short timeline. | Move the detailed solution beside its question. | Make the units of the two residues and the combined period explicit. | Preserve the two implications in the schedule theorem. |
-| 58 | The next occurrence | Display one period with its included and excluded endpoints. | Trim the last general discussion of overlapping clocks or give it an example. | Separate finding a later time from ruling out an earlier intervening time. | Keep the first-period uniqueness argument. |
+### Page 47 · Packing and divisibility
+
+**Add** Turn the packing witness 14·3 + 5·5 = 67 into a separate check 67·6 = 402.
+
+**Trim** Remove the broad cryptography promise in the chapter title unless the chapter expands beyond reversible encoding.
+
+**Revise** State d > 0 exactly where division with remainder begins. Divisibility itself allows d = 0.
+
+### Page 48 · Zero as a divisor
+
+**Add** Contrast 0 ∣ 0 with 0 ∤ 1 and show why quotient uniqueness needs positivity.
+
+**Trim** Move the bit-order convention to the first worked binary example as a caption.
+
+**Revise** Give m > 0 beside the remainder formula and explain which step of the prose uses it.
+
+### Page 49 · Word length
+
+**Add** Print the opposite readings of [1,0,1,1] under place weights 1,2,4,8 and 8,4,2,1.
+
+**Trim** Remove one of the two consecutive warnings about reversal.
+
+**Revise** Show the sharp bound 2·(2ᵏ − 1) + 1 = 2ᵏ⁺¹ − 1 in the induction step.
+
+### Page 50 · The gcd property
+
+**Add** Identify the decreasing argument r < b when b > 0.
+
+**Trim** Shorten the padding discussion to a pair of words of unequal length representing 1.
+
+**Revise** Separate the Euclidean explanation from the library divisibility result invoked by Lean.
+
+### Page 51 · Euclid’s trace
+
+**Add** List all common divisors of 84 and 30 as a check against the divisors of 6.
+
+**Trim** Trim the line-by-line divisor test for 13 using a small remainder table.
+
+**Revise** Explain why the order is divisibility when discussing gcd(0,0), since ordinary numerical size would fail.
+
+### Page 52 · A wheel with fifteen positions
+
+**Add** Label the five visited stops 0,6,12,3,9 with their step indices.
+
+**Trim** Trim the direct computation at time 10,004 once its residue is clear.
+
+**Revise** Indicate that the proof classifies this particular linear congruence and name the step where exhaustive enumeration suffices.
+
+### Page 53 · From stops to banks
+
+**Add** Give the address formula base + stride·lane before reducing modulo eight.
+
+**Trim** Reduce the stride lists in prose where the figure supplies them.
+
+**Revise** Mark the repeated banks in the stride-two row with paired symbols for grayscale readers.
+
+### Page 54 · Periodic collisions
+
+**Add** Write 3·3 = 9 ≡ 1 modulo 8 to justify recovering the lane residue.
+
+**Trim** Trim the repeated subtraction of whole blocks in the example.
+
+**Revise** Use congruences or integer differences in the stride-two proof so reversing the lanes cannot trigger truncated natural subtraction.
+
+### Page 55 · Recoverability
+
+**Add** Add arrows for message → encoding → message and point to §2.3.
+
+**Trim** Replace “odd-stride result” with “stride-three result” unless all odd strides are proved.
+
+**Revise** Title the section around the decoder contract and specify that injectivity alone establishes no confidentiality claim.
+
+### Page 56 · Composing interfaces
+
+**Add** Display the order of the two decoders on the reverse path.
+
+**Trim** Condense the two toggle cases into a two-row truth table.
+
+**Revise** Circle the unreachable pairs (false,true) and (true,true) and explain why either suffices as a witness.
+
+### Page 57 · Synchronizing clocks
+
+**Add** Use a two-row table for the times 2,7,12,17 and their residues modulo seven.
+
+**Trim** Trim the enumeration once the proof turns to arbitrary t.
+
+**Revise** Separate finding one coincidence from classifying all of them and label the role of coprimality.
+
+### Page 58 · Successive coincidences
+
+**Add** Supply an incompatible pair of readings, such as 0 modulo 4 and 1 modulo 6.
+
+**Trim** Remove the repeated explanation of the first period in solution 4.R.1.
+
+**Revise** Show that two distinct successful times differ by at least 35 with a comparison of their quotients.
 
 ## 5. Induction and recursion
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 59 | A square grows | Draw the new row, new column and shared corner. | Move the compiler preview nearer the accumulator section. | Identify n as the old side length and 2n+1 as the increment. | Keep the zero-size square. |
-| 60 | Four borders | Show the four corner-aligned growth steps from side 8 to 12. | Cut the blanket claim about every positive-increment sequence unless stated and proved separately. | Explain why aligning a corner changes the picture while preserving the area difference of the concentric squares. | Retain the check against 80. |
-| 61 | Packs of three and five | Allow enough height for all three rows above the Figure 5.2 caption. | Move the labels 10, 13 and 16 clear of the caption. | Describe horizontal rows advancing by three. Make n ≥ 11 the condition guaranteeing n−3 ≥ 8. | Keep all three starting cases. |
-| 62 | The last gap | Write 47 = 9·3 + 4·5 beside the proposed order. | Trim the reprise of the pack sizes. | Pair the impossibility of seven with the full tail starting at eight to justify sharpness. | Keep the general descent exercise. |
-| 63 | Full binary trees | Draw the uneven tree and mark each tip and fork. | Move the code constructors immediately below the verbal definition. | Show how two surplus tips become one surplus after joining the roots. | Keep the one-tip base case. |
-| 64 | Mirroring | Trace one asymmetric fork through two mirrors. | Move the comment on unary nodes to the balance theorem. | Separate preserving a count from recovering the ordered constructor tree. | Keep both induction hypotheses visible. |
-| 65 | Repeated squaring | Tabulate each suffix exponent and returned power for base three. | Eliminate the second verbal reading of the digits 1,0,1. | Use a non-palindromic companion input to make bit order testable. | Keep the result 243. |
-| 66 | An unchanged total | Label the invariant as accumulator plus three times the remaining counter. | Move the padding takeaway before the new heading. | Distinguish appending a high zero from inserting a low zero in the list representation. | Retain the state table. |
-| 67 | Accumulator induction | Write the induction hypothesis with the accumulator universally quantified. | Trim the repeated trace of all four states. | Mark the substitution a ↦ a + 3 in the step case. | Keep the restart exercise. |
-| 68 | An expression on a stack | Identify the stack top and the entry preserved at the bottom. | Move the warning about fixing a beside the accumulator proof. | Label the five instructions by the source subexpression each completes. | Keep the nonempty initial stack. |
-| 69 | Compiling a sum | Show the intermediate stack after compiling each child. | Move the long list of constructor definitions into a labeled reference block. | State what addTop does on short stacks and why an emitted addition has two operands available. | Keep arbitrary suffix k in the theorem. |
-| 70 | Reordering additions | Display the two programs for the same operands. | Trim the repeated statement about an empty suffix. | Identify the exact equality of natural sums that justifies swapping the children. | Keep the general-stack lesson. |
+### Page 59 · The square border
+
+**Add** Point to the earlier proof on p. 31 and highlight the new induction objective.
+
+**Trim** Remove the impression that the odd-sum identity is being introduced for the first time.
+
+**Revise** Shade the two new strips differently and assign the corner to neither strip until the final +1.
+
+### Page 60 · Concentric squares
+
+**Add** Give the area check 144 − 64 = 80 alongside the odd increments.
+
+**Trim** Cut the ambiguous suggestion that four one-sided extensions preserve concentricity.
+
+**Revise** Distinguish a count by successive side lengths from the geometry of the concentric border.
+
+### Page 61 · A complete tail
+
+**Add** Write 11 − 3 = 8 next to the first non-base case.
+
+**Trim** Remove “Each column” from the caption. The +3 arrows run horizontally.
+
+**Revise** Fix the collision between nodes 10 and 13 and the Figure 5.2 caption. The residue classes run across rows. Label the rows and explain why n − 3 ≥ 8.
+
+### Page 62 · A sharp threshold
+
+**Add** Include the zero-large-pack case explicitly in the exclusion of seven.
+
+**Trim** Replace the broad closing remark about residues with the exact reason the result starts at eight.
+
+**Revise** Set out the descent proof with a hypothetical least witness opposite its smaller successor in the argument.
+
+### Page 63 · A surplus tip
+
+**Add** Draw a tip above (1,0) and a fork above the formula for combining child counts.
+
+**Trim** Remove the prose preview that gives the entire surplus argument twice.
+
+**Revise** Mark left and right in the uneven tree so the effect of mirroring remains visible.
+
+### Page 64 · Mirror twice
+
+**Add** Contrast preservation of one count with recovery of the ordered constructor tree.
+
+**Trim** Move the comment on unary nodes to the extra-tip theorem it qualifies.
+
+**Revise** Start §5.4 with a low-bit diagram and refer forward to the decoder comparison on p. 206.
+
+### Page 65 · Repeated squaring
+
+**Add** Trace the returning values 1, 3, 9, 243 and mark the extra odd-bit multiplications.
+
+**Trim** Remove the earlier preview of the same exponent-five trace.
+
+**Revise** State a separate operation-count question if speed is discussed. Correctness alone establishes the value.
+
+### Page 66 · Padding and accumulators
+
+**Add** Compare appending and prepending zero on the word [1,1].
+
+**Trim** Compress the repeated padding induction using a reference to §4.2 and the decoder bridge in E.5.
+
+**Revise** Label each trace column as state, decreasing counter or invariant, with a + 3n held at 11.
+
+### Page 67 · Generalizing the accumulator
+
+**Add** Show the failed fixed-a hypothesis next to the required instance at a + 3.
+
+**Trim** Shorten the second trace once the first transition is clear.
+
+**Revise** Separate termination by decrease of n from the induction proving the returned value.
+
+### Page 68 · A stack machine
+
+**Add** Define the suffix as the code still waiting to run and show the top-of-stack convention before the trace.
+
+**Trim** Move the completed cancellation argument to the accumulator section.
+
+**Revise** Mark the untouched stack tail in every row, linking the diagram to the quantified stack on p. 69.
+
+### Page 69 · The instruction none
+
+**Add** Give the behavior of addTop on zero or one stack entry and explain why compiled additions have two operands.
+
+**Trim** Delete the phrase “a missing operand” when introducing none.
+
+**Revise** Define none as the addition opcode. Distinguish an instruction with no literal payload from stack underflow.
+
+### Page 70 · Swapping children
+
+**Add** Add one nonempty-suffix trace to illustrate the quantification in compileOK.
+
+**Trim** Trim the second specialization of the empty-context case.
+
+**Revise** Identify the exact use of commutativity and ask why the analogous transformation would fail for subtraction.
 
 ## 6. Counting
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 71 | Pairs of choices | Include an input with a repeated label and count its output occurrences. | Move the general checklist on repetitions beside this example. | State exactly when a list length can be read as a count of distinct pairs. | Keep the product rule for lists. |
-| 72 | Exchanging two stages | Show the first two outputs after reversing the choice order. | Shorten the repeated numerical product calculation. | Separate equality of lengths from equality of ordered lists. | Keep the case of no available cuts. |
-| 73 | Occupancy overload | Give the number of boxes and capacity beside each numerical example. | Move the exact-fit question next to the bound it tests. | Mark the strict inequality feeding the induction on the tail. | Keep the empty-list case. |
-| 74 | Capacity equality | Place 12 and 13 objects in neighboring examples with four boxes. | Remove the repeated description of the same full configuration. | State the implication used in the contrapositive and count empty boxes explicitly. | Keep the threshold r + 1. |
-| 75 | Forgetting order | Display the recurrences for P and C next to the definitions. | Let the table carry the list of all six orders without repeating it in prose. | Label each row as one committee and each column as an ordering. | Keep the empty-selection boundary. |
-| 76 | The ordering factor | Derive the auxiliary relation on p. 77 before invoking the second invariant. | Cut the vague assurance that the algebra follows by induction. | Separate feasible extensions from k > n, where the count vanishes. | Retain the 210-to-35 calculation. |
-| 77 | Extending a selection | Classify a proposed new candidate as already used or still available. | Move the auxiliary counting identity into the preceding proof. | Explain how j forbidden choices for each ordered prefix contribute jP(m,j). | Keep the empty order and impossible demand. |
-| 78 | A whole Pascal row | Mark the two shifted copies of the previous row and the zero outside each end. | Trim the repeated explanation of the cover question. | Say precisely where a product term contributes to the coefficient of a given degree. | Keep row zero and the total column. |
-| 79 | Summing the boundary | Evaluate the final cover row as 2⁷ = 128. | Move the boundary argument directly before its use in the full row sum. | Show the substitution into the shifted sum, including the vanished entry. | Keep the six-element example. |
-| 80 | Separator words | Label the illustrated word as occupancies (2,0,3). | Move the positive-occupancy reduction beside its exercise. | Fix b as the number of bars throughout and write b+1 for trays. | Keep adjacent bars and both end cases. |
-| 81 | Five tiles, two bars | Map one chosen pair of separator positions back to its allocation. | Trim the repeated count of the seven slots. | Distinguish the equality of recursive counts from the inverse maps proved on p. 83. | Keep the result 21. |
-| 82 | Positive occupancies | Give the minimum feasible tile total before removing one per tray. | Move the introduction of the encoding functions beside their workshop heading. | Use one convention for tray count through the transition to the encoded word. | Keep the direct two-tray argument. |
-| 83 | Two inverse identities | Run an example with two adjacent bars through both compositions. | Move the helper lemma immediately before its first use. | Identify the induction variable for recovering trays and the different one for recovering the word. | Keep both inverse directions. |
-| 84 | Inventory and masks | Give the bars and tiles of a short word beside its list of counts. | Move the inventory result back with the encoding workshop. | Define a position as the identity of an item before introducing masks. | Retain the equal-label warning. |
-| 85 | Which masks occur | Show the length-two output in two blocks grouped by leading bit. | Trim the second narration of the same four masks. | Label the forward and reverse directions as soundness and coverage. | Keep the length argument separate. |
-| 86 | Distinct masks | List the four masks that omit one position each. | Move the repeated two-block argument into a shared lemma. | Explain why coverage and the length calculation alone need a distinctness argument. | Keep the explicit no-repetition proof. |
-| 87 | Two disjoint blocks | Show where distinct leading labels exclude equality across blocks. | Move the general lemma before its Boolean instance or mark it as a generalization. | Introduce unordered job pairs with one two-job example before summing conflicts. | Keep tail equality as the within-block argument. |
-| 88 | Merging workloads | Tabulate internal pairs in each group and the cross term. | Trim the second description of the group sizes. | Display the subtraction-free identity used for the closed form. | Keep the separate counting argument. |
-| 89 | Moving one job | Give a numerical improving move and a difference-one tie. | Remove the detached generic statement on list lengths here. | Name the starting loads a+1 and b so that a counts the neighbors left behind. | Keep the strict inequality b < a. |
+### Page 71 · Cartesian products
+
+**Add** Use [4,4] and [1] to display two positions producing one distinct pair.
+
+**Trim** Merge the repeated questions about repetition and order.
+
+**Revise** Show how a single mapped row contributes exactly the length of the cuts list.
+
+### Page 72 · Reversing stages
+
+**Add** Write the transposed first two results so readers can see the change in output.
+
+**Trim** Condense the repeated product-rule invocation for an empty list.
+
+**Revise** Ask explicitly whether equality of lengths implies equality of the ordered lists.
+
+### Page 73 · An overloaded server
+
+**Add** Show the nearly balanced assignment 5,5,5,4,4 to establish sharpness.
+
+**Trim** Save the twelve-object equality case for the exercise.
+
+**Revise** Translate “exceeds four” to “at least five” beside the witness returned by the theorem.
+
+### Page 74 · The capacity inequality
+
+**Add** Give a short direct induction proving the same sum bound.
+
+**Trim** Condense the equality example to the list [3,3,3,3] and the single failed strict comparison.
+
+**Revise** Display the two propositions and their contrapositives so students can follow the change in quantifier.
+
+### Page 75 · Committees and roles
+
+**Add** Introduce k! as the number of ways to order k named people and explain 0! = 1.
+
+**Trim** Remove the prose listing of all six orders already present in the figure.
+
+**Revise** Write the two counting recurrences in mathematical notation above their Lean definitions.
+
+### Page 76 · The ordering factor
+
+**Add** Derive the shift identity by counting an extra choice as either used or unused.
+
+**Trim** Remove “when feasible” by using the addition-only identity for all j.
+
+**Revise** Distinguish the informal bijection from the formal induction on recursive counts and detail the Pascal substitution.
+
+### Page 77 · No candidates left
+
+**Add** Demonstrate the two edge cases P(0,0) = 1 and P(0,1) = 0.
+
+**Trim** Move the auxiliary shift explanation to its first use on p. 76.
+
+**Revise** Indicate exactly why removing one candidate and one role preserves the strict shortage.
+
+### Page 78 · Pascal prefixes
+
+**Add** Label rowPart(n,k) as inclusive and show the prefix through k = 1 in row 3.
+
+**Trim** Shorten the product expansion here and link to E.2 for the full identity.
+
+**Revise** Associate each parent in the diagram with one of the two shorter prefix sums.
+
+### Page 79 · The cover question
+
+**Add** Write the complete step S(n + 1) = S(n) + S(n) with the out-of-range term marked zero.
+
+**Trim** Move the polynomial aside after the answer to the cover question.
+
+**Revise** Box the row-sum formula and explicitly return to the numbered rows on p. 1.
+
+### Page 80 · Separators and trays
+
+**Add** Show an end bar as well as an internal empty tray and state n ≥ b + 1 for positive loads.
+
+**Trim** Avoid redefining the same Pascal count under another name without an equivalence lemma.
+
+**Revise** Use b consistently for bars and b + 1 for trays throughout the example.
+
+### Page 81 · The stars-and-bars count
+
+**Add** In the step for ways(n + 1,b + 1), write C(n + b + 1,b + 1) + C(n + b + 1,b) before applying Pascal’s rule.
+
+**Trim** Extract the auxiliary beyond argument into a reusable result.
+
+**Revise** Make the order of the nested inductions explicit and identify the two zero boundaries.
+
+### Page 82 · Positive loads
+
+**Add** List the six positive triples as permutations of (3,1,1) and (2,2,1).
+
+**Trim** Drop the switch to b as a tray count in the takeaway.
+
+**Revise** Show that subtracting and restoring (1,1,1) are inverse operations, beside the reduced computation.
+
+### Page 83 · Encoding allocations
+
+**Add** Work the example (0,2,0) in both directions as a test of empty end trays.
+
+**Trim** Replace repeated verbal descriptions of a run with a single run lemma reference.
+
+**Revise** Label separately which composition gives identity on words and which gives identity on allocations.
+
+### Page 84 · Preserving totals
+
+**Add** State how restricting the inverse maps to n tiles and b bars recovers the original counting problem.
+
+**Trim** Move the last sentence about equal labels next to the first mask example.
+
+**Revise** Explain the transition from variable run lengths to one fixed Boolean slot per item.
+
+### Page 85 · Coverage of masks
+
+**Add** Underline the two directions of membership ↔ length n and identify where the head bit is chosen.
+
+**Trim** Condense the listing of one-bit masks to keep the two-bit ordering visible.
+
+**Revise** Label the length calculation as counting output entries before uniqueness is known.
+
+### Page 86 · Exact enumeration
+
+**Add** Exhibit a list containing all four two-bit words and one duplicate to separate coverage and uniqueness.
+
+**Trim** Remove the suggestion that a length comparison alone rules out repeats without coverage.
+
+**Revise** Mark the two within-block obligations and the across-block obligation in the Nodup proof.
+
+### Page 87 · Prefixing distinct labels
+
+**Add** Show the collision when the two prefix labels coincide.
+
+**Trim** Factor the repeated two-block argument out of the mask proof once the general lemma is available.
+
+**Revise** Introduce the job model with a five-dot diagram showing the two internal groups and cross pairs.
+
+### Page 88 · Merging workloads
+
+**Add** Give the consistency check 15 + 6 + 24 = 45 for the ten jobs.
+
+**Trim** Replace the second enumeration of the pair types with their three counts.
+
+**Revise** Explain why each cross pair has a unique first-group member, eliminating any factor of two.
+
+### Page 89 · A balancing move
+
+**Add** Show 5 and 2 jobs becoming 4 and 3, with conflict totals 11 and 9.
+
+**Trim** Shorten the restatement of the recursive equation.
+
+**Revise** Use the spare space for a descent argument showing why repeated improving moves terminate at loads differing by at most one.
 
 ## 7. Discrete probability
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 90 | Complementary weight | Draw the partition of a positive total t into a and t−a. | Defer the discussion of conditioning to §7.2. | State which bounds make a rational quotient a probability. | Keep exact rational arithmetic. |
-| 91 | Two dice and rescaling | Show which 11 ordered pairs remain after the 25 no-six outcomes are crossed out. | Avoid repeating the definition of a share for both exercises. | Distinguish the arithmetic equality in disjointSum from the disjointness needed to count a union. | Keep the positive rescaling factor. |
-| 92 | An empirical event | Use a three-entry list with one repeated value and compute both hit counts. | Trim the general probability preamble once the sample positions are labeled. | Explicitly connect bounded to unitInterval via rational coercion and a nonempty sample. | Keep the partition proof. |
-| 93 | Conditioning | Outline the column whose total becomes the denominator. | Move the four cell expressions into the table only. | Give b > 0 its own line in the equivalence and explain the case b = 0. | Keep the complete marginal totals. |
-| 94 | A conditional die roll | Highlight the three possible conditioned outcomes and the two successes. | Trim the repeated ordinary die description. | Identify the positivity needed to condition on the complementary event. | Keep the disjoint positive-event contradiction. |
-| 95 | Feasible tables | Show how each of the four inequalities corresponds to one cell. | Move the table feasibility conclusion before the sorter story. | Label the two different conditioning populations in the 10,000-item table. | Keep all four counts and both totals. |
-| 96 | Bayes and base rates | Explain the scale change from 90/585 to 18/117 by division by five. | Trim the second derivation of the same joint weight. | Separate the rational identity from its reading for valid, positive marginals. | Keep the changed-prior exercise. |
-| 97 | When no flag occurs | Compare zero genuine flags among some flags with an empty denominator. | Move the conditional-probability reminder before the workshop. | State r > 0 before cancellation in noNews. Label the empty case by the number of flags. | Keep the optional return value. |
-| 98 | Weighted sums | Expand the head contribution in the induction step. | Move probability normalization next to the definition of Law. | Mark the missing normalization hypothesis in linear as intentional and relate this to the opening paragraph. | Keep the two-point example. |
-| 99 | Bernoulli variance | Display p(1−p)² + (1−p)p² and factor it. | Trim the general reminder about averaging distinct values. | Name the changing joint weight in each of the three fair-bit models. | Keep the common marginal probabilities. |
-| 100 | Mean of the sum | Place 2j + a + b − 2j = a + b beside the general weighted sum. | Move the opposite-bit solution nearer the same-bit case. | Separate the shared mean from the different possible spreads. | Keep the example with exactly one success. |
-| 101 | Covariance correction | Evaluate j−ab for the three fair-bit examples and show the factor two in the variance. | Replace the repeated feasibility paragraph with a link to p. 95. | State the second-moment calculation before subtracting the square of the mean. | Retain the distinction between dependence and fixed marginals. |
+### Page 90 · Uniform shares
+
+**Add** Draw the 6 × 6 outcome grid and shade the last row and column, counting the shared corner once.
+
+**Trim** Keep the convention about exact rational numbers in the prerequisites and remove its two repetitions.
+
+**Revise** Put 0 ≤ a ≤ t next to the probabilistic reading and explain that the rational identity permits a wider domain.
+
+### Page 91 · Disjoint events
+
+**Add** Count 6 + 6 − 1 favorable outcomes as a check on the complement calculation.
+
+**Trim** Trim a repeated cancellation in the changing-units explanation.
+
+**Revise** Distinguish the assumption justifying addition of event counts from the algebraic fraction identity checked in Lean.
+
+### Page 92 · Observations with repeats
+
+**Add** Run the event “even” on [2,2,3], marking the two sampled positions separately.
+
+**Trim** Combine the repeated empty-list explanations.
+
+**Revise** Show the type change from Nat counts to Rat shares and identify why normalization excludes the empty list.
+
+### Page 93 · Independence
+
+**Add** Add row and column totals to the four-cell table and display a feasible value of j.
+
+**Trim** Defer detailed feasibility tests to the workshop on p. 95.
+
+**Revise** Attach b > 0 to the conditional equation and explain why the product criterion itself does not divide.
+
+### Page 94 · Two die events
+
+**Add** Compare 2/3 with the unconditional 1/2 to decide independence in the example.
+
+**Trim** Move the isolated workshop heading to the table test on p. 95.
+
+**Revise** Contrast a disjoint pair of positive weights with a pair having a zero marginal.
+
+### Page 95 · Feasible tables
+
+**Add** Collect the four inequalities as max(0,a + b − 1) ≤ j ≤ min(a,b).
+
+**Trim** Replace the words “above” and “below” with inclusive bounds so tables with empty cells remain admissible.
+
+**Revise** Use one impossible table, for instance a = b = 0.8 and j = 0.4, and mark the negative cell.
+
+### Page 96 · Base rates
+
+**Add** Show the denominator 18 + 99 under the genuine count in the 2,000-item example.
+
+**Trim** Remove the unnecessary change of batch size for the second prior.
+
+**Revise** Place P(flag given mark) and P(mark given flag) in matching notation with their respective totals.
+
+### Page 97 · No flags
+
+**Add** Contrast amongFlags 0 0 = none with amongFlags 0 5 = some 0.
+
+**Trim** Move the start of expectation onto the next spread.
+
+**Revise** Replace “empty ... marked populations” with “no flags”. An unmarked population can still generate false flags.
+
+### Page 98 · Expectation and variance
+
+**Add** Give columns for x, w, wx and w(x − 3)² for both possible outcomes.
+
+**Trim** Cut the repeated normalization definition from the preceding page.
+
+**Revise** Mark equality of the two numerical answers as coincidental and distinguish the units of the two quantities.
+
+### Page 99 · A Bernoulli variable
+
+**Add** Check p = 0, 1/2 and 1 against p(1 − p).
+
+**Trim** Remove the duplicate verbal definition of a zero-one trial.
+
+**Revise** Annotate the three fair-bit scenarios with their joint weights 0, 1/4 and 1/2.
+
+### Page 100 · Two indicators
+
+**Add** Show the three probabilities for S = 0, 1, 2 and verify that they sum to one.
+
+**Trim** Shorten the second explanation of the common mean.
+
+**Revise** Relate admissible joint weights to p. 95 before interpreting the polynomial in j as a variance.
+
+### Page 101 · Covariance correction
+
+**Add** Tabulate variances 0, 1/2 and 1 for opposite, independent and identical fair bits.
+
+**Trim** Replace the generic chapter footer with the conditions for the two-indicator model.
+
+**Revise** Expose the intermediate second moment a + b + 2j before subtracting (a + b)² and isolating twice the covariance.
 
 ## 8. Advanced counting techniques
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 102 | Square or domino | Draw the empty strip as a valid object of width zero. | Shorten the preview of the later generating series. | Label the remaining widths after removing the first tile. | Keep the two possible first pieces. |
-| 103 | Five tilings | List the three square-first and two domino-first words of width four. | Trim the repeated recursive count once the words are shown. | Separate positivity of the count from completeness of the generator. | Retain both initial values. |
-| 104 | Growth and legality | Write the constraint on the sum beside the permitted piece widths. | Move the declaration of Legal to the first line of the workshop. | Explain why the equal initial counts prevent strict growth from zero. | Keep the distinction between an empty list and a list containing the empty word. |
-| 105 | Exact enumeration | Label the two directions of exactTiles and the two small widths. | Move the generic note on series away from this proof. | Explain why a positive-width legal word has a head and why each allowed head makes the tail shorter. | Keep the explicit membership equivalence. |
-| 106 | No duplicates | Link the two prefixed lists to distinctBlocks on p. 87. | Move the characteristic polynomial to the start of the next problem. | State how different heads ensure disjointness and equal heads recover the tails. | Preserve the distinction between integer discovery and a natural-valued recurrence. |
-| 107 | Checking a formula | Place the two multipliers for each root in adjacent columns. | Trim the second reading of the target equation in prose. | State how two successive equalities give the next equality without negative naturals. | Keep the direct substitution check. |
-| 108 | Two initial conditions | Display the failed equation for initial data 1 and 0. | Move the merge-level table below the definition of its budget. | Separate nonexistence for one pair of initial values from nonuniqueness with only one initial value. | Keep the geometric sequences with different second terms. |
-| 109 | A budget for sixteen | Give the four summands 8 + 12 + 14 + 15 = 49. | Remove repeated descriptions of the merge levels. | Call the lower bound a bound on the recurrence, avoiding a claim about every execution. | Retain the subtraction-free exact identity. |
-| 110 | Coefficients and growth | Write N = 2ʰ and log₂N = h beside the upper and lower bounds. | Move the series definitions below a clear topic break. | Separate the h ≥ 2 condition from the bound holding at all heights. | Keep the restriction to equal halves. |
-| 111 | A formal geometric series | Write its first four coefficients and their shifted multiples. | Trim repeated descriptions of the constant coefficient. | Identify the predecessor multiplied by r before subtracting at each successor index. | Keep the negative-r example. |
-| 112 | Recovering coefficients | Show cumulative(n+1)−cumulative(n) = a(n+1). | Move the final reminder on the factor operation beside its definition. | Distinguish uniqueness of the recovered sequence from checking a proposed one. | Keep the transition to pointwise counting. |
-| 113 | Correcting double counts | Give the four possible truth pairs and their contributions to each side. | Shorten the repeated list description. | Identify the repeated entries by position to explain why each contributes separately. | Keep the union-plus-intersection identity. |
-| 114 | Three tests | Tabulate contributions for zero through three passing tests. | Move the general summation comment before the schedule application. | Show exactly how the triple overlap repairs the three pairwise subtractions. | Keep the count of failures. |
-| 115 | One shared day | Mark day 15 as a simultaneous event on a calendar. | Remove one restatement of the two periods. | Specify that indexing runs from day 1 through day n and justify the quotient jump at a multiple of three. | Retain the eight free days. |
-| 116 | Tilings as a series | Label the shifts by one and two positions in the cancellation table. | Move the least-common-multiple observation into the schedule conclusion. | Show how both initial coefficients survive or cancel before the recurrence starts. | Keep the coefficientwise interpretation. |
-| 117 | The seventh coefficient | Write the first eight terms with indices starting at zero. | Trim the repeated account of the two starting ones. | Translate op t = delta into the coefficient identity for multiplication by 1−x−x². | Preserve the reconstruction exercise. |
-| 118 | Cutting a strip | Draw a cut after m+1 cells and mark the domino that crosses it. | Replace the ambiguous phrase about cutting between pieces, since a tile may cross the cut. | Show the two remaining lengths in the crossing case and identify the recurrence used by Lean. | Keep the independent choices on each side. |
-| 119 | From objects to coefficients | Connect exactTiles, distinctTiles, size and coefficientCount in order. | Remove the detached generic note on merge budgets from this page. | Explain the cast from natural generator counts to integer coefficients and its compatibility with addition. | Keep the equality at every width. |
+### Page 102 · The first tile
+
+**Add** Show why width zero has one empty tiling before the recurrence starts.
+
+**Trim** Remove the repeated paragraph announcing the same path through the chapter.
+
+**Revise** Label the square-first and domino-first blocks by their remaining widths and their disjoint first symbols.
+
+### Page 103 · The generator length
+
+**Add** Pair each length-four output with its split into first tile and tail.
+
+**Trim** Shorten the explanation of the five tilings already pictured on p. 102.
+
+**Revise** Call the first result a length identity and defer the claim of exact enumeration to pp. 105–106.
+
+### Page 104 · What counts as legal
+
+**Add** Test [3] at width three and [1,1] at width three to separate two kinds of failure.
+
+**Trim** Avoid repeating the strict-growth conclusion in the workshop opening.
+
+**Revise** Print [] beside [[]] and explain which denotes an impossible specification and which lists the empty tiling.
+
+### Page 105 · The membership equivalence
+
+**Add** Show the recursive equivalence for a head of width one and a head of width two.
+
+**Trim** Extract the auxiliary zero-width argument from the long case split.
+
+**Revise** Add brief margin labels for empty word, impossible width, single square and inductive decomposition.
+
+### Page 106 · Disjoint tiling blocks
+
+**Add** Point to the distinct-prefix lemma on p. 87 and identify the labels 1 and 2.
+
+**Trim** Trim repeated details of prefix injectivity once the lemma is cited.
+
+**Revise** Derive r² − 5r + 6 = (r − 2)(r − 3) in integers before returning to natural sequences.
+
+### Page 107 · Uniqueness of a recurrence
+
+**Add** State the induction invariant as agreement at i and i + 1 together.
+
+**Trim** Replace the second repeated multiplier calculation with the two characteristic-root equations.
+
+**Revise** Write out the common 6a(i) term canceled from both sides to avoid hidden natural subtraction.
+
+### Page 108 · The merging budget
+
+**Add** Give one sorted pair of lists whose merge finishes early.
+
+**Trim** Trim the repeated level subtotals already in the table.
+
+**Revise** Use a distinct heading for the impossible initial data 1,0 and for the unrelated sorting budget. Keep the implementation caveat.
+
+### Page 109 · Height and size
+
+**Add** Write budget(h) + 2ʰ = h·2ʰ + 1 prominently. In prose “to the power h plus one” admits a second reading.
+
+**Trim** Reduce the repeated verbal list of level costs to 8 + 12 + 14 + 15 = 49.
+
+**Revise** Label the two copies of the previous budget and the root cost explicitly in the inductive equation.
+
+### Page 110 · Reading coefficients
+
+**Add** Define the shift by drawing 0,a₀,a₁,… under a₀,a₁,a₂,….
+
+**Trim** Move the logarithm takeaway directly into the budget conclusion.
+
+**Revise** Explain that each requested coefficient uses finitely many entries and no analytic convergence assumption.
+
+### Page 111 · The geometric identity
+
+**Add** Show 1, −2, 4, −8 above the matching shifted row.
+
+**Trim** Remove the duplicate verbal evaluation of the same cancellation.
+
+**Revise** Handle index zero separately before deriving a(n + 1) = r a(n) in the uniqueness exercise.
+
+### Page 112 · From sums to tests
+
+**Add** Use the first three cumulative coefficients to show why the difference returns the input.
+
+**Trim** Trim the generic transition between the two workshops.
+
+**Revise** Set out the four truth assignments with separate columns for union plus intersection and individual test totals.
+
+### Page 113 · Repeated observations
+
+**Add** Mark both occurrences of 2 and show the numerical identity 3 + 2 = 2 + 3.
+
+**Trim** Shorten the enumeration of the head cases by referring to p. 112.
+
+**Revise** Label the third-test task as a one-entry identity and offer aggregation as a second step.
+
+### Page 114 · Three tests
+
+**Add** Write the exact contribution of a triple success, 3 − 3 + 1 = 1.
+
+**Trim** Drop repeated descriptions of the two periods before the day count.
+
+**Revise** Mark day 15 twice in the schedule and underline that day 0 lies outside the sample.
+
+### Page 115 · Overlap correction
+
+**Add** List the eight free days as an independent check on the first cycle.
+
+**Trim** Move the repeated verbal list of occupied days into a single annotated calendar.
+
+**Revise** Show the change in each counter from day 14 to 15 and explain why the overlap appears on the right.
+
+### Page 116 · Two shifted rows
+
+**Add** Attach the recurrence relation to the zero in the degree-four column.
+
+**Trim** Move the paragraph about cutting a strip to the exercise where the cut is used.
+
+**Revise** Clarify that the formal schedule result concerns periods three and five. Present the least-common-multiple observation as an extension.
+
+### Page 117 · Recovering T
+
+**Add** Show the coefficient equations at degrees zero, one and two side by side.
+
+**Trim** Trim the repeated expansion of the initial sequence.
+
+**Revise** Describe multiplication by 1 − x − x² as a defined operator on sequences, with uniqueness proved next.
+
+### Page 118 · Where a domino crosses
+
+**Add** Draw the strip cut with and without a straddling domino and label lengths m and n.
+
+**Trim** Cut the second verbal account of the split from the solution.
+
+**Revise** Explain how the combinatorial split motivates the identity and how the formal recurrence argument proves it.
+
+### Page 119 · Integer and natural counts
+
+**Add** Finish the chain from exact enumeration to list length to recurrence to integer coefficient.
+
+**Trim** Replace the generic merging-budget scope line with the precise cast used here.
+
+**Revise** Show explicitly that the natural-to-integer conversion preserves the addition in the inductive step.
 
 ## 9. Relations
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 120 | An active vertex | Draw a symmetric edge and its return, making the resulting diagonal visible. | Delay the component-order preview until the closure section. | State precisely what witness places a vertex in the support of the relation. | Retain the distinction between active and isolated points. |
-| 121 | A failed chain | Mark the two unit steps and the missing length-two relation. | Trim the repeated explanation of reversing inequalities. | Separate the example refuting transitivity from the one refuting global reflexivity. | Keep the isolated-point example. |
-| 122 | Joining projections | Use matching marks for the original rows that produce one extra row. | Remove the duplicate verbal enumeration of the table. | Write the functional dependency beside the direction in which it identifies a witness. | Keep the two spurious combinations in view. |
-| 123 | A fabricated row | Show both full supporting Boolean triples. | Move the comment on duplicate rows to the definition of the table model. | Mark the coordinate identified when the middle column determines the first. | Keep the failed membership test in Lab. |
-| 124 | Boolean composition | Display a tiny two-step matrix with an indicated intermediate vertex. | Shorten the reprise of ordinary matrix multiplication. | State that matrix entries ask whether a witness exists. Label the reversed factors in transpose. | Keep rows as starting states. |
-| 125 | Two intermediates | Draw x → u → v → z with the two possible groupings. | Move the row convention reminder up beside the calculation. | Show the witness order before and after reassociation. | Keep the successor example. |
-| 126 | Least closure | State the precise three assumptions on the containing relation S. | Trim the duplicate description of a single transfer. | Distinguish containment in every such S from the separate proof that trips themselves compose. | Preserve the stationary case. |
-| 127 | Equivalence classes | Name a shared element and draw both relations to it. | Move the no-decrease application to the end of the walk argument. | Mark exactly where symmetry changes the direction needed for transitivity. | Keep the two implications of overlap. |
-| 128 | Coarsening labels | Give a pair of different clock readings merged by a second, coarser label. | Trim the repeated definition of equality of labels. | Show why applying g preserves equality and why the reverse needs more information. | Keep the calculation for 29. |
-| 129 | Two resources | Mark which job supplies each coordinate of the join (4,5). | Move the simultaneous-use warning beside the table. | Specify that the machine needs to handle either job individually. | Keep the separate proof of the order laws. |
-| 130 | A least machine | Flag the new pair (6,4) and (2,9) as a second data set. | Remove the second verbal account of incomparable coordinates. | Split the universal test into being an upper bound and lying below every other upper bound. | Retain the contrast with simultaneous resource use. |
-| 131 | Round trips | Draw u → x → y → v and the reverse change of representatives. | Move the collapsed-room description next to the definition of mutual reachability. | Mark reflexivity and transitivity as the assumptions behind the component model. | Keep the floor example. |
-| 132 | Component labels | Display Ticket R x applied to a test point z. | Trim the repeated room analogy after the predicates are defined. | Explain why equality of labels is proved pointwise by two implications. | Keep the return route in reverse order. |
-| 133 | Ordering components | State the carrier explicitly as labels arising from actual vertices. | Move the chapter-wide qualification next to componentOrder. | Explain why evaluating equal tickets at y yields both trips and where reflexivity is needed. | Keep the comparison with the original relation. |
+### Page 120 · Active points
+
+**Add** Draw an isolated vertex beside a loop and identify the active subset.
+
+**Trim** Remove the repeated definition of a binary relation in consecutive paragraphs.
+
+**Revise** Show that reflexivity on the active part supplies no loop at an isolated vertex.
+
+### Page 121 · Nearby and transitivity
+
+**Add** Use 0,1,2 as a labeled chain and cross out the missing end-to-end relation.
+
+**Trim** Shorten the repeated symmetry check for the single-loop relation.
+
+**Revise** Give the active subset of each example to tie the counterexamples back to p. 120.
+
+### Page 122 · Lossless joins
+
+**Add** Write course → room above the dependency and mark its failure in the two-student data.
+
+**Trim** Trim the duplicate prose listing of the spurious rows.
+
+**Revise** Separate the always-valid original-to-join inclusion from the reverse implication requiring the dependency.
+
+### Page 123 · A fabricated row
+
+**Add** Print the two supporting Boolean triples directly above the proposed joined triple.
+
+**Trim** Drop “one student per room label” if readers could mistake this for the dependency on the course column.
+
+**Revise** Show which original row is recovered when switching the determined attribute from room to student.
+
+### Page 124 · Composition as a matrix
+
+**Add** Give a finite matrix example with two intermediate choices, arithmetic entry 2 and Boolean entry true.
+
+**Trim** Trim the repeated existential reading of the product.
+
+**Revise** Distinguish the arbitrary-domain relation Then from a finite matrix algorithm and fix the row convention before transposition.
+
+### Page 125 · Regrouping moves
+
+**Add** Write the three-step path x → u → v → z before rearranging witnesses.
+
+**Trim** Remove the second explanation of row orientation once the path is labeled.
+
+**Revise** Show the extra diagonal entries that a zero-length walk adds to the A–B–C chain.
+
+### Page 126 · The least closure
+
+**Add** Collect containment, reflexivity, transitivity and minimality as four distinct checks.
+
+**Trim** Move the direct-edge example before the minimality proof.
+
+**Revise** Indicate why induction on the second trip fits the final-edge constructor used to concatenate journeys.
+
+### Page 127 · Equivalence classes
+
+**Add** Show a pair of different representatives with identical clock classes.
+
+**Trim** Shorten the transition from the increasing-station example to labels.
+
+**Revise** Mark the exact symmetry and transitivity applications turning a common member into equality of classes.
+
+### Page 128 · Forgetting a label
+
+**Add** Give an example of a strict enlargement by composing an identity label with parity.
+
+**Trim** Cut the repeated division of 29 once its remainder is displayed.
+
+**Revise** Conclude the partition proof by adding coverage via reflexivity to the overlap result.
+
+### Page 129 · Resource orders
+
+**Add** Draw both incomparable points and their coordinatewise maximum (4,5).
+
+**Trim** Trim the repeated verbal definition of comparison by coordinates.
+
+**Revise** Distinguish antisymmetry from asymmetry by testing a request against itself.
+
+### Page 130 · A least upper bound
+
+**Add** Compare (6,9) with (8,13) for alternative use and simultaneous exclusive use.
+
+**Trim** Replace the second restatement of the maximum criterion with a pointer to exercise 9.6.1.
+
+**Revise** Show precisely how testing the criterion at Join itself supplies the two upper-bound inequalities.
+
+### Page 131 · Changing representatives
+
+**Add** Label both within-component paths and the one connecting path in a directed picture.
+
+**Trim** Use one setting throughout the opening instead of switching from streets to rooms.
+
+**Revise** State that R already allows composite journeys before the proof invokes transitivity.
+
+### Page 132 · Component tickets
+
+**Add** Show how membership at a third vertex gives the pointwise equivalence needed for ticket equality.
+
+**Trim** Move the isolated workshop introduction next to the first label lemma.
+
+**Revise** Define the set of valid tickets as the image of the vertex-to-predicate map.
+
+### Page 133 · Ordering the components
+
+**Add** Give an unrealized predicate as a test of why reflexivity needs actual component labels, for example the empty predicate on a nonempty graph.
+
+**Trim** Trim the repeated verbal list of order laws.
+
+**Revise** Distinguish an order on the image of Ticket from an order on the entire function type and map each law to its proof.
 
 ## 10. Graphs
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 134 | From reports to edges | Put the original arrows and the resulting undirected edges in adjacent columns. | Move the preview of weighted potentials to the route section. | Separate symmetrization from the explicit exclusion of self-reports. | Retain arbitrary input reports. |
-| 135 | Minimality | Tabulate the two directed reports involving 7 and 8. | Trim the second explanation of the same reverse inequality. | Distinguish the role of symmetry in minimality from the loop exclusion in the model. | Keep the restriction to distinct endpoints. |
-| 136 | The odd cycle | Increase the plot height so vertices D and E clear the caption. | Move the five-cycle caption below the lowest vertex with a visible gap. | Identify the final conflicting edge in the five-cycle caption. | Keep the example with no diagonal edges. |
-| 137 | Five steps | Point from each pair of edges to one use of twoMoves. | Trim the second statement of the triangle obstruction. | Separate the five-edge closed walk proved here from a general odd-cycle characterization. | Keep the inherited assignment for subgraphs. |
-| 138 | Permuting labels | Show the full two-by-two arrow relation before and after swapping labels. | Move the inverse laws directly beside their respective maps. | Remind the reader to permute the same labels on rows and columns. | Keep the reflection example. |
-| 139 | Loops under relabeling | Write the diagonal equivalence and negate both sides to describe absence of loops. | Move the cut introduction after the isomorphism takeaway. | Label the order of the two inverses used to undo a composite. | Keep the warning about matching a few invariants. |
-| 140 | A closed set | Mark stations 1, 3 and 5 on the positive route. | Trim the duplicate description of a first exit. | Show the induction on a walk as a membership claim about its final vertex. | Retain the zero-step case. |
-| 141 | A separating cut | Explain why the target is excluded by its stationary walk. | Move the four-arrow data to a visually separate section. | Distinguish the existential cut defined by unreachability from a directly testable parity cut. | Keep the failed route from 1 to 4. |
-| 142 | An Euler trail | Draw the four arrows and number their traversal order. | Move the general Hamilton-cycle convention to the incompatibility proof. | Distinguish the list of destinations from the full vertex list that includes the starting point. | Keep the Hamilton path 1 → 0 → 2. |
-| 143 | Incompatible lengths | Write the incompatible tail lengths four and two side by side. | Move the general note on repeated starts below the particular contradiction. | Make the switch to weighted edges explicit and define a potential before its code. | Keep the scope tied to the four-arrow graph. |
-| 144 | A feasible potential | Check the three edge inequalities in a small table. | Trim the repeated description of the route through 1. | Explain how adding successive inequalities cancels the intermediate potential. | Retain the zero-cost terminal step. |
-| 145 | Optimality and plane counts | Place the route cost 7 and its lower bound on one line. | Move the first plane-count figure below the explanation of the outer face. | State that Counts records allowed numerical moves. A drawing needs a separate realization argument. | Keep the two constructors for growing counts. |
-| 146 | The Euler invariant | Show the intermediate triples leading from a point to the closed triangle. | Remove any unqualified leap from this induction to general plane drawings. | Label 3f ≤ 2e as an extra assumption and state the resulting inequality without natural subtraction. | Keep both move checks. |
-| 147 | Numerical obstructions | List the incompatible inequalities for each of the two proposed triples. | Move the coloring definition after a clear end to the count argument. | Describe each conclusion conditionally on the count derivation and the stated boundary bound. | Keep the scope warning on geometry. |
-| 148 | Three slots | Tabulate the first six jobs and their slot residues. | Trim the repeated triangle proof by linking to twoMoves. | Separate the finite obstruction for jobs 0,1,2 from the schedule for all natural indices. | Keep the exact conflict distances. |
-| 149 | From slots to handshakes | Write one loop twice in the list of endpoints. | Move the renaming result beside the coloring construction. | Mark the transition from a simple conflict relation to a multigraph stored as a list. | Keep the precise multiplicity condition on the roster. |
-| 150 | An endpoint contribution | Write out the full endpoint list of the loop and the two parallel edges. | Trim the reprise of the general degree definition. | Explain how the increment in bump depends on the number of copies of x in the roster. | Keep the explicit sample degrees. |
-| 151 | Degree parity | Mark where the roster hypothesis is inherited by the tail. | Remove the generic geometric scope line here. | Explain why the two contributions still add two when both endpoints coincide and why thirteen is impossible. | Keep the caveat on isolated vertices. |
+### Page 134 · Directed reports
+
+**Add** Compare a loop, one arrow and opposite arrows before and after applying Near.
+
+**Trim** Replace the broad overview of graph types with the reporting example.
+
+**Revise** Give the precise definition of simple used here and explain why opposite reports produce only one adjacency.
+
+### Page 135 · One-way hearing
+
+**Add** Write the directed answers for 7 and 8 beside their undirected adjacency.
+
+**Trim** Trim the repeated numerical check of the reverse report.
+
+**Revise** State the inclusion conclusion explicitly so the meaning of minimality is clear.
+
+### Page 136 · Alternating sides
+
+**Add** Annotate the five-cycle with 0,1,0,1,0 and cross the final edge.
+
+**Trim** Move the degree definition to the handshaking discussion.
+
+**Revise** Move the Figure 10.2 caption below nodes E and D, which currently cover its text. State that the two-move lemma needs no finiteness assumption.
+
+### Page 137 · Odd closed walks
+
+**Add** Show how pairs of steps return to the initial bit and leave one impossible step.
+
+**Trim** Reduce the repeat of the triangle argument in the workshop.
+
+**Revise** Distinguish a closed walk of length five from a simple five-cycle and propose the general odd-length induction.
+
+### Page 138 · Relabeling vertices
+
+**Add** Display the two 2 × 2 adjacency matrices for Up and Down.
+
+**Trim** Condense the repeated row-permutation discussion.
+
+**Revise** Trace the inverse at both endpoints before rewriting the adjacency equivalence.
+
+### Page 139 · Composing relabelings
+
+**Add** Label the maps A → B → C and their reverses with f,p,q,g.
+
+**Trim** Move the first lines on walks to the next page.
+
+**Revise** Identify precisely which inverse equation cancels at each stage of the composite.
+
+### Page 140 · Closed sets
+
+**Add** Draw the Rail route 1 → 3 → 5 and put station 4 outside the odd class.
+
+**Trim** Avoid a second full proof preview in the opening sentence.
+
+**Revise** Explain how the walk constructor here extends at a different end from the one in §9.4.
+
+### Page 141 · Constructing a barrier
+
+**Add** Pair “cannot reach y” with the concrete decidable test “odd” for this example.
+
+**Trim** Trim the preview that gives away both lengths in exercise 10.5.2.
+
+**Revise** Emphasize the difference between proving a closed set exists and computing one from a graph.
+
+### Page 142 · Edges versus vertices
+
+**Add** Provide parallel rows for the five vertex visits and four emitted edges.
+
+**Trim** Move the first exercise solution opposite its companion.
+
+**Revise** Show which lists are compared by permutation and where a separate validity check is needed.
+
+### Page 143 · Two incompatible lengths
+
+**Add** Write tail length = 4 and tail length + 1 = 3 together.
+
+**Trim** Shorten the aside about cycles while retaining the convention about repeated starts.
+
+**Revise** Introduce shortest paths with two columns, candidate upper bound and certified lower bound.
+
+### Page 144 · Potentials
+
+**Add** Draw the three road edges with prices 9,3,4 and node values 0,3,7.
+
+**Trim** Cut the repeated verbal description of the same two tight edges.
+
+**Revise** Display the two inequalities before cancellation of the intermediate potential. No signed subtraction is needed.
+
+### Page 145 · A plane count model
+
+**Add** Draw the point, path and closed triangle beside the table with the outer face labeled.
+
+**Trim** Remove the repeated paragraph stating the leaf and split increments.
+
+**Revise** Keep the scope restriction next to Counts and identify the missing construction from an arbitrary embedding.
+
+### Page 146 · Face lengths
+
+**Add** Show 3f ≤ 2e together with f + v = e + 2 and eliminate f line by line.
+
+**Trim** Avoid repeating the path construction after its picture.
+
+**Revise** Make the face-bound hypothesis a separate input and explain how a bridge is counted twice on a face boundary.
+
+### Page 147 · Dense candidates
+
+**Add** Add the test case of a four-cycle. Its two faces meet 4f ≤ 2e with equality, illustrating the extra hypothesis.
+
+**Trim** Trim the preview of the repeating schedule before students construct it.
+
+**Revise** Label the two exclusions by their different face-length assumptions so neither is mistaken for an unconditional planarity theorem.
+
+### Page 148 · The schedule optimum
+
+**Add** Place the two-slot obstruction and the three-slot construction side by side.
+
+**Trim** Replace the repeated triangle proof with a reference to §10.2 when the models agree.
+
+**Revise** Explain why injectivity of renaming matters by merging the colors of adjacent jobs.
+
+### Page 149 · A roster for a multigraph
+
+**Add** Write the flattened endpoints of one loop and one ordinary edge.
+
+**Trim** Trim the duplicated statement about the infinitely repeating schedule.
+
+**Revise** Distinguish endpoint occurrence counts from the simple-graph neighbor count used earlier.
+
+### Page 150 · One new endpoint
+
+**Add** Add a roster with one vertex accidentally listed twice and compute the excess.
+
+**Trim** Remove the extra verbal inventory once the endpoint list is shown.
+
+**Revise** Explain why the one-endpoint lemma counts roster occurrences before imposing the roster condition.
+
+### Page 151 · The parity obstruction
+
+**Add** Go one step further and derive the even number of odd-degree vertices by separating even and odd contributions.
+
+**Trim** Compress the repeated explanation of the degree total 13.
+
+**Revise** State that parity is necessary and pose a separate realizability question with the graph model fixed.
 
 ## 11. Trees
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 152 | Three types of node | Draw a leaf, a unary link and a binary fork. | Move the later network preview below the structural definitions. | Explain how the added unary constructor changes the class of trees from §5.3. | Keep the comparisons with structural induction. |
-| 153 | Leaf surplus | Tabulate the changes in leaf and fork counts under a unary link. | Remove the second description of the same uneven tree. | Show how a fork adds one internal branching node while summing child leaves. | Keep the separate edge-count exercise. |
-| 154 | Binary interviews | Allow enough height for all four leaf labels above the caption. | Move the caption below the leaves and the parent-chain note to §11.4. | Match the drawing to the two-question example. Reserve depth four and twenty cases for the exercise on p. 156. | Retain the warning that a long unary chain adds no leaves. |
-| 155 | Three verdicts | Draw the early leaf on the yes branch and the two later verdicts. | Trim the second reading of the budget assumption. | Explain why the inductive step reduces the remaining budget for both children. | Keep the asymmetrical interview. |
-| 156 | Twenty cases | Make the comparison 16 < 20 ≤ 32 visible. | Move the traversal definitions below the end of the sharpness argument. | Distinguish a tree with enough leaves from a realizable interview with the permitted questions. | Retain the complete-tree construction. |
-| 157 | Traversal orders | Draw both differently shaped trees producing the same inorder sequence. | Let one labeled diagram replace the repeated verbal list of children. | Show how reversing a concatenation exchanges the two subtree orders. | Keep the three readings of one tree. |
-| 158 | Reflection and parents | Trace the root label through the reversal of the inorder list. | Move the parent-chain heading after the traversal summary. | Explain why the proof uses constructor positions even when labels repeat. | Retain the double reflection. |
-| 159 | Decreasing ranks | Add a diagram of a decreasing chain whose proposed links must still be checked in the graph. | Trim the unrelated scope clause about optimization on a triangle. | Identify the extra condition that every nonroot parent is adjacent. Termination alone supplies a chain of selected parents. | Keep the induction on a rank bound. |
-| 160 | A predecessor certificate | Display adjacency and decrease as separate columns for x = 1,2,3. | Move the finite-graph count into a separately qualified corollary. | State the assumptions required for distinct selected edges and explain the role of excluding a two-cycle. | Keep lineClimb on arbitrary natural inputs. |
-| 161 | A weighted triangle | Restore the missing lower-right station marker in Figure 11.5. | Trim the repeated explanation of the two edges of cost seven. | Label the three edge costs consistently with the Omit constructors. | Keep both optimal choices visible. |
-| 162 | Comparing three trees | List the three totals a+b, a+c and b+c beside the choices. | Trim the duplicate arithmetic for the tied maxima. | Separate the weak inequalities guaranteeing optimality from strict ones guaranteeing uniqueness. | Keep the cancellation proof. |
-| 163 | One optimum and prefix codes | Give an example with a strict maximum beside the tied case. | Move the general graph caveat to the end of §11.5. | Specify that a codeword ends at a leaf and a branch consumes exactly one bit. | Keep the transition from paths to bit strings. |
-| 164 | Filling slots | Label each codeword by its depth and contribution at budget three. | Move the inadequate-budget example immediately after the equality condition. | State why the exact filling theorem requires the budget to reach every leaf. | Keep the short-budget test. |
-| 165 | Capacity at every depth | Work the fractional sum for the previous example. | Trim the generic scope statement on parent networks. | Distinguish the upper bound for any budget from the equality after all leaves fit. | Keep the zero-budget branch case. |
+### Page 152 · Rooted trees
+
+**Add** Illustrate a node with three children as a shape outside this datatype.
+
+**Trim** Remove the suggestion that every rooted graph tree automatically fits these constructors.
+
+**Revise** Distinguish general graph trees from the finite rooted trees with at most two ordered children proved about here.
+
+### Page 153 · Unary links
+
+**Add** Give a table of changes in leaves, links and forks for one new root of each type.
+
+**Trim** Trim the repeat of the two-child surplus proof from §5.3.
+
+**Revise** Call out the unary case as the new step and label what remains invariant when a link is inserted.
+
+### Page 154 · Binary interviews
+
+**Add** Give the two-question example its own caption, “Four possible answer strings”.
+
+**Trim** Remove the depth-four, twenty-outcome sentence from the two-level illustration and use it on p. 156.
+
+**Revise** Move the caption down. Its text runs directly through leaf labels 00, 01, 10 and 11.
+
+### Page 155 · A leaf bound
+
+**Add** Annotate the three-verdict tree with leaf depths 1,2,2 and maximum depth 2.
+
+**Trim** Shorten repeated prose about how yes and no choose branches.
+
+**Revise** State the separate assumption that each distinguishable case reaches a different verdict before interpreting the leaf count.
+
+### Page 156 · Twenty cases
+
+**Add** Place 2⁴ = 16 < 20 ≤ 32 = 2⁵ beside the lower bound.
+
+**Trim** Defer the traversal introduction until after the sharpness calculation.
+
+**Revise** Distinguish capacity of a complete tree from existence of suitable questions in a given interview.
+
+### Page 157 · Traversal order
+
+**Add** Draw the two different trees whose inorder output is [1,2].
+
+**Trim** Replace the second verbal list of traversal conventions with three aligned outputs.
+
+**Revise** Mark the reversal of concatenation order where the reflected right subtree moves to the front.
+
+### Page 158 · Reflected inorder
+
+**Add** Show a labeled example with a repeated value to test equality of lists.
+
+**Trim** Cut the second explanation of exchanging the same two children.
+
+**Revise** Mark the switch from recursive tree data to a parent function on an ambient vertex set.
+
+### Page 159 · A decreasing rank
+
+**Add** Show a purported parent map with decreasing rank that requests an absent edge.
+
+**Trim** Shorten the broad spanning-tree claim before the proof.
+
+**Revise** State the lemma as termination of parent chains. A separate edge-membership argument links the certificate to the host graph.
+
+### Page 160 · Predecessor chains
+
+**Add** Trace 3 → 2 → 1 → 0 and state why p(0) is immaterial.
+
+**Trim** Trim the repetition of the predecessor calculation in the first solution.
+
+**Revise** Separate the infinite line example from the finite edge-count conclusion, which requires finiteness and distinct selected edges.
+
+### Page 161 · Three stations
+
+**Add** Show which of the three possible trees survives a drop of the first 7 to 6, making the optimal choice unique.
+
+**Trim** Avoid giving both optimal choices again in the caption.
+
+**Revise** Label the omitted edge in each sketch and explain why every pair of triangle edges connects all stations.
+
+### Page 162 · Omitting a maximum
+
+**Add** Expand both cost comparisons in both directions of the equivalence.
+
+**Trim** Move the repeated 3,7,7 solution beside the earlier table.
+
+**Revise** Distinguish the weak comparisons certifying optimality from the strict ones required for uniqueness.
+
+### Page 163 · Binary code trees
+
+**Add** Draw paths 0,10,11 and label each leaf with its depth.
+
+**Trim** Merge the repeated explanations of how many extensions a leaf admits.
+
+**Revise** Explain why a leaf cannot prefix another leaf and identify the full-branching assumption used for equality.
+
+### Page 164 · A common depth
+
+**Add** List 000,001,010,011 under prefix 0, and the two extensions of each other prefix.
+
+**Trim** Defer the answer about zero remaining bits from the hint to the solution.
+
+**Revise** Show where the height bound excludes the branch-at-zero case and why the inequality keeps it.
+
+### Page 165 · From slots to fractions
+
+**Add** Calculate 4/8 + 2/8 + 2/8 = 1 for the running code.
+
+**Trim** Drop the unrelated three-station qualification from the chapter-wide footer here.
+
+**Revise** Name the Kraft equality for full finite binary trees and state what remains to cover arbitrary prefix-free codes.
 
 ## 12. Boolean algebra
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 166 | Functions on two bits | List the four input pairs in the same order used by the extensionality proof. | Move the longer adder preview below the one-bit illustration. | Explain how checking the four cases gives equality of the functions. | Retain the truth-table convention. |
-| 167 | Unary maps | Give a small table matching each output pair to a unary function. | Trim the repeated enumeration of diagonal rows. | Mark the two off-diagonal entries forced to agree by symmetry. | Keep the equality detector. |
-| 168 | Selecting a branch | Write the two restrictions f(false,y) and f(true,y) beside the selector. | Move the redundant-input comment beside its exercise. | Trace one fixed y through both choices of the selector. | Keep the exclusive-choice example. |
-| 169 | Eliminating an input | Highlight the unique matching minterm for one concrete pair. | Remove the unconditional claim about savings in a decision diagram unless a size model is supplied. | State the agreement of the two restrictions for every remaining input. | Retain the full normal-form proof. |
-| 170 | A NAND basis | Draw the shared intermediate gate and label its output t. | Move the 1+1 trace to the worked example. | Read the output columns as low + 2·carry. State which basic gates the basis theorem constructs. | Keep all four input rows. |
-| 171 | The low bit and carry | Give a row for each of the three possible numerical totals. | Trim the repeated truth-table narration for equal inputs. | Separate the Boolean XOR identity from the natural-valued conservation law. | Keep the evaluation of t at input 11. |
-| 172 | Gate simplification | Outline the overlap at yz = 11 with a non-color marker. | Move the general optimization warning after the example. | Explain the column order 00, 01, 11, 10 by its one-bit changes. | Keep the two cases for x. |
-| 173 | An essential input | Place two evaluations differing only in x side by side. | Trim one repetition of the setting y true and z false. | Separate necessity of a particular term here from dependence of the function on x. | Keep the limitation on claims of minimum cost. |
-| 174 | The carry chain | Show the incoming and outgoing contributions as c and 2c′ in the local identity. | Move the empty-word convention next to the recursive definition. | Label position zero as the least significant bit. | Preserve the three-step carry table. |
-| 175 | Long addition | Record the final carry as the next place value in the output. | Trim the verbal repetition of the two carry steps once the final bit is displayed. | Highlight the arbitrary incoming carry in the induction hypothesis before applying it to the tail. | Keep the all-length correctness result. |
-| 176 | Adding one | Show the two evaluations of correct with incoming bits true and false. | Combine the nearly identical ripple theorem and takeaway paragraphs. | Explain why including the last carry avoids truncating the numerical result. | Retain the strengthened induction lesson. |
+### Page 166 · Boolean function tables
+
+**Add** Pair input labels 0,1 with output strings 00,01,10,11.
+
+**Trim** Remove the second preview of the adder before the function-count problem.
+
+**Revise** Distinguish four inputs for a two-bit function from four possible functions on one bit.
+
+### Page 167 · The equality detector
+
+**Add** Identify the output string 1001 in input order 00,01,10,11.
+
+**Trim** Trim the repeated truth-table check after symmetry is established.
+
+**Revise** Give each unary output string its function name, with identity and negation labeled against the input order.
+
+### Page 168 · Selector expansion
+
+**Add** Draw the false and true branches with restricted functions F false and F true.
+
+**Trim** Shorten the selector introduction to leave room for a worked minterm.
+
+**Revise** State the expansion as a choice between functions of the remaining argument, then specialize to XOR.
+
+### Page 169 · Four minterms
+
+**Add** Trace the active term for input (true,false) through rows.
+
+**Trim** Trim the repeated claim that only one pattern matches.
+
+**Revise** Separate equality of the restricted functions from pointwise equality of their outputs. Show the evaluation step.
+
+### Page 170 · NAND as a basis
+
+**Add** Draw the tied-input inverter and mark both copies of the shared signal in the half adder.
+
+**Trim** Move the numerical example of 1 + 1 beside the corresponding table row.
+
+**Revise** Connect the three implemented connectives explicitly to the formula construction in §12.2.
+
+### Page 171 · The half adder
+
+**Add** Show input total, low bit and twice the carry on each of the four rows.
+
+**Trim** Trim the repeated case analysis once the arithmetic table is present.
+
+**Revise** Count the shared NAND once when discussing the network and distinguish formula size from circuit size.
+
+### Page 172 · Consensus
+
+**Add** Outline the two overlapping covers on the Karnaugh map using distinct line styles.
+
+**Trim** Cut the paragraph that gives the consensus argument before its proof.
+
+**Revise** Label the Gray order 00,01,11,10 and explain why the two end columns are adjacent too.
+
+### Page 173 · Necessary inputs
+
+**Add** Give the two rows (0,1,0) and (1,1,0) with their contrasting outputs.
+
+**Trim** Avoid implying a lower bound on all gate counts from dependence on x.
+
+**Revise** Rename exercise 12.4.2 “Why x cannot be omitted” and separate it from deletion of a particular term.
+
+### Page 174 · Local conservation
+
+**Add** Include the outgoing carry as a final weight-eight contribution in the trace for 7 + 1.
+
+**Trim** Trim the second statement of the invariant before its proof.
+
+**Revise** Specify that ripple returns a natural value including the last carry and accepts already aligned pairs.
+
+### Page 175 · From a stage to a word
+
+**Add** Write the substitution low + 2·carryOut = x + y + carryIn directly under the expanded recurrence.
+
+**Trim** Move the complete choice of induction variable out of the first hint.
+
+**Revise** Label 100 as conventional high-bit-first display beside the low-first input representation.
+
+### Page 176 · Changing the carry
+
+**Add** Give the empty-word outputs and a nonempty example where every low bit flips.
+
+**Trim** Combine the repeated conclusions about generalizing the carry.
+
+**Revise** Connect the generalization to the changing accumulator on p. 67 and identify what a fixed-width truncation would discard.
 
 ## 13. Models of computation
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 177 | What counts as a word | Give the alphabet, empty word and concatenation with one example each. | Shorten the simultaneous preview of all three machine models. | State what counts as a derivation and which operations build a new one. | Keep the question about information retained after a prefix. |
-| 178 | Pairing parentheses | Place the two derivation trees for nested and adjacent pairs side by side. | Cut the second verbal account of two applications of wrap. | State that parity is a necessary test and give a failed converse example. | Keep induction on the derivation. |
-| 179 | A stateful transducer | Mark the starting bit separately from the input sequence. | Move the odd-length contradiction back beside the grammar exercise. | Label whether each emitted bit records the state before or after processing the corresponding input. | Preserve the change-bit trace. |
-| 180 | Recovering a signal | Display p XOR (p XOR x) = x beside the changing state. | Trim the repeated account of the unchanged low input. | Explain how the recovered x supplies the initial parameter of the next recursive call. | Keep length preservation as a separate exercise. |
-| 181 | A hidden initial bit | Put the two one-symbol runs with equal outputs side by side. | Move the warning about unknown initial state before the recognizer introduction. | Name the state at the boundary between the two concatenated runs. | Keep the dependence on the given starting state. |
-| 182 | An invisible prefix | Tabulate the state after each of the four symbols. | Remove a repeated description of toggling twice. | Require the two prefix runs to end at the same state before appending the same suffix. | Retain the general suffix argument. |
-| 183 | Pairing recognizers | Show a synchronized state pair after each input in the example. | Move the reachable-state estimate into a finite-case note. | Separate the general simulation equation from the finite product cardinality bound. | Keep parity and last bit as different tests. |
-| 184 | Changing the acceptance test | Write the two predicates on the same final state pair. | Trim the duplicated simulation argument in the union case. | Clarify that the transition function is unchanged when acceptance changes. | Keep the transition to tapes with integer indices. |
-| 185 | Writing one cell | Draw coordinates −1, 0 and 1 before and after the crossing. | Move the reminder about undoing writes beside the two-step exercise. | Specify whether the tape write happens at the old or the new head coordinate. | Retain the unchanged-cell assertion. |
-| 186 | Returning home | Trace both writes and mark the first value that survives. | Move the tape scope note before the recognizer problem. | Label the collision in Figure 13.R as a hypothetical equality of prefix states. | Keep the common suffix 11. |
-| 187 | Separating suffixes | List the zero count and one count in each of the two test words. | Trim the repeated numerical reading of four against six. | Distinguish the language of all balanced counts from the ordered block words used as witnesses. | Preserve the if-and-only-if test for blocks. |
-| 188 | The assumed collision | Display the map from a prefix length to the resulting state. | Move the generic transducer scope note off this capstone. | Mark the collision hypothesis as pending until E.4 and link the unconditional result in E.6. | Keep the dependence of the suffix on the pair of lengths. |
+### Page 177 · Words and derivations
+
+**Add** Display the grammar with ε, wrapping and concatenation and a symbol key for the parentheses.
+
+**Trim** Trim the catalogue of machine models from the opening.
+
+**Revise** Place )( beside () to separate even length from derivability.
+
+### Page 178 · Induction on a derivation
+
+**Add** Draw adjacent parse trees for (()) and ()().
+
+**Trim** Cut the duplicate verbal steps for constructing a single pair.
+
+**Revise** Show the new half-length witness in each constructor case, including addition for concatenation.
+
+### Page 179 · A change detector
+
+**Add** Label the initial bit before the first column and separate the old state from the emitted bit.
+
+**Trim** Shorten the repeat of the parity contradiction for length three.
+
+**Revise** Give the Mealy transition and output rules side by side to distinguish the two roles.
+
+### Page 180 · Undoing changes
+
+**Add** Feed the emitted 0101 back through undo starting at 0 to recover 0110.
+
+**Trim** Condense the repeated list of rises and falls once the trace is complete.
+
+**Revise** Identify the new common initial bit for the two recursive calls before applying induction.
+
+### Page 181 · Recognizing concatenations
+
+**Add** Write the fold equation with q, intermediate state and final state explicitly labeled.
+
+**Trim** Remove the repetition of both single-bit counterexamples after their outputs coincide.
+
+**Revise** Explain that concatenation works on any state type and finiteness enters the later lower bound.
+
+### Page 182 · Indistinguishable futures
+
+**Add** Place the two runs with common suffix in parallel, marking the state at the splice.
+
+**Trim** Trim the second case check for the prefix 11 after showing the toggle table.
+
+**Revise** Derive the contrapositive used in §13.R, from different final decisions to different prefix states.
+
+### Page 183 · A product machine
+
+**Add** Give all intermediate state pairs for 1101, including the initial pair.
+
+**Trim** Replace the second description of independent evolution by an arrow diagram.
+
+**Revise** Distinguish the full Cartesian state count mn from the number of reachable pairs.
+
+### Page 184 · Intersection and union
+
+**Add** Show the two accepting predicates on the same pair of final states.
+
+**Trim** Combine the duplicate simulation steps across the two solutions.
+
+**Revise** End the recognizer section with a note on where finiteness matters, then introduce the tape model separately.
+
+### Page 185 · Writing on a tape
+
+**Add** Draw cells −1,0,1 before and after the write and head move.
+
+**Trim** Trim the repeated explanation of motion after the picture.
+
+**Revise** Mark the written coordinate as the old head. Clarify that the statement covers a local update without a complete control program.
+
+### Page 186 · A return trip
+
+**Add** Show the second written coordinate h + 1 and both final cell contents.
+
+**Trim** Remove the repeat of the head-coordinate arithmetic after identifying the untouched cell.
+
+**Revise** Start §13.R with an alternating accepted word and distinguish the target language from the special family of block words.
+
+### Page 187 · Distinguishing suffixes
+
+**Add** Show the two prefix states, their common suffix 1111 and their different required verdicts.
+
+**Trim** Shorten the explanation of counting constant blocks after writing both counts.
+
+**Revise** Frame the collision property as a hypothesis and link it to the explicit finite-state proof on pp. 207–209.
+
+### Page 188 · Finite memory
+
+**Add** State the contradiction as an injection from natural prefix lengths into states.
+
+**Trim** Replace a general reading of “every prefix” with the exact family of all-zero prefixes.
+
+**Revise** Explain that a distinguishing suffix may depend on the pair of lengths and preview the quantitative bound in E.6.
 
 ## 14. Mathematical toolkit
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 189 | Toolkit map | Link each appendix to the first lesson where it is used. | Merge the two overviews of arithmetic conventions. | List comparability, irreflexivity and strict preservation separately before cancellation. | Keep the distinction among arithmetic types. |
-| 190 | A strict map | Label the two possible strict orderings of unequal inputs. | Move the logarithm note to Appendix B. | Explain how a strict inequality becomes impossible after substituting equal outputs. | Retain the affine example. |
-| 191 | Offsets and bit lengths | Display the two equal truncated differences side by side. | Move the abstract-law reminder before the appendix break. | Identify the positive-input restriction for the bit-length formula. | Keep the table of powers of two. |
-| 192 | Binary intervals | Mark 1023 and 1024 on adjacent half-open intervals. | Trim the repeated prose reading of both endpoints. | Label floor logarithm and bit length separately to account for the extra one. | Retain the doubled inequalities. |
-| 193 | A register invariant | Show the register before and after reading one high-first digit. | Move the last unsigned-width comment to the previous solution. | Distinguish the initial seed contribution from the numerical value of the word. | Keep an arbitrary initial register. |
-| 194 | Pausing a register | Write 3 → 7 → 14 → 29 with the input bit over each step. | Trim the second description of the same trace. | Explain why the suffix length supplies the exponent when joining two words. | Keep the arbitrary register in resume. |
+### Page 189 · A toolkit map
+
+**Add** List the first page that actually uses each of A, B and C.
+
+**Trim** Remove the repetition of chapter prerequisites already given in the opening guide.
+
+**Revise** Use the natural and integer versions of one subtraction to motivate why order hypotheses are stated explicitly.
+
+### Page 190 · Cancellation by strict order
+
+**Add** Give a short example with incomparable inputs on which strict preservation is vacuous.
+
+**Trim** Shorten the scaling arithmetic after the strict inequality is established.
+
+**Revise** Annotate the contradiction with the precise places where comparability and irreflexivity enter.
+
+### Page 191 · Binary intervals
+
+**Add** Add the pair 15,16 as a self-test below the completed 7,8,9 table.
+
+**Trim** Condense the closing paragraph on arithmetic laws to a single warning about truncated subtraction.
+
+**Revise** Explain why the bit length is one more than the exponent for positive integers and specify a separate convention for zero.
+
+### Page 192 · The power-of-two boundary
+
+**Add** Write 2⁹ ≤ 1023 < 2¹⁰ ≤ 1024 < 2¹¹ with the central equality marked.
+
+**Trim** Compress the repeated application of the interval characterization to adjacent values.
+
+**Revise** State the standard bounds used in the forward direction and show how strict growth excludes a different exponent.
+
+### Page 193 · Reading high bits first
+
+**Add** Trace a nonpalindromic word under both reading conventions before introducing the register invariant.
+
+**Trim** Trim the second description of register updates for the same two bits.
+
+**Revise** Write the induction hypothesis at both needed starting registers, isolating the factor from the initial seed.
+
+### Page 194 · Pausing a register
+
+**Add** Give a second seed for the same word. Increasing the initial register by 1 adds 8 to the result.
+
+**Trim** Use a nonpalindromic follow-up, such as 110, to diagnose reversal. The current example reads the same both ways.
+
+**Revise** Highlight why the suffix length, rather than the prefix length, determines the shift in the concatenation formula.
 
 ## 15. Further proofs
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 195 | Further proofs | Include strong induction in §5.2 among the explicit prerequisites for E.1. | Merge the two previews of the closing automaton argument. | Explain the E numbering and list the six extension topics together. | Keep the prerequisite guidance. |
-| 196 | A prime divisor | State why the smaller divisor remains at least two in the induction branch. | Remove the unrelated scope sentence on finite machines. | Use the equality 721 = 7·103 to distinguish a new prime divisor from primality of the whole number. | Preserve the composite example. |
-| 197 | Beyond any bound | Display the contradiction that a shared divisor of N! and N!+1 divides one. | Trim the second account of the finite-list argument. | Indicate how a maximum of a nonempty finite list would supply the forbidden bound. | Keep the positive factorial step. |
-| 198 | A weighted Pascal row | Expand the partial polynomial through k = 2 to reveal the powers of y. | Move the numerical cube after the notation for both indices. | Name the row index n and the partial-degree index k separately. | Retain the explicit numerical terms. |
-| 199 | Completing a row | Write out the term containing C(n,n+1) before it vanishes. | Combine the theorem summary and the takeaway where they repeat the same expansion. | State the natural-number domain of the formal result and identify the diagonal k = n. | Keep the specialization to Pascal totals. |
-| 200 | Fibonacci indices | Align widths 0,1,2,3 with F(1), F(2), F(3), F(4). | Move the repeated tiling introduction into a backward link. | Mark the two base cases and the parameter held fixed in the addition proof. | Keep the stated convention F(0) = 0. |
-| 201 | A split and a rectangle | Draw the crossing domino for the split into lengths three and four. | Trim the repeated numerical statement of the split. | Explain where the new square is attached in the successive Fibonacci rectangles. | Preserve the odd-index specialization. |
-| 202 | Closing a gap | Keep both label rows inside the shaded area of Figure E.4. | Move the caption clear of the lower circles and the words “New label”. | Separate the shift n ↦ n+1 in the tiling identity from the deletion of label 2 below. | Retain the before-and-after labels. |
-| 203 | Compressing labels | Tabulate the images of labels below and above the omitted value. | Trim the repeated enumeration of the same four labels once tabulated. | State why both surviving inputs must differ from the deleted label and how the mixed case separates them. | Keep the smaller codomain bound. |
-| 204 | A finite collision | Show the index shift back from the compressed problem to the original sequence. | Move the empty-domain warning beside the base case. | Distinguish natural-label equality from equality in Fin n and name the conversion. | Keep the impossible n = 0 case explicit. |
-| 205 | Which end comes first | Place the weights over 110 in each convention and compare six with three. | Trim the repeated description of the register steps. | Show how reversal moves the original head to the final update. | Keep a word changed by reversal. |
-| 206 | An input adapter | Give a trace from high-first input through reversal to the low-first decoder. | Move the general advice on interfaces after the concrete adapter equation. | Label the two decoder names by section to avoid conflating their definitions. | Keep the double-reversal step. |
-| 207 | A short failing input | Draw the n+1 zero prefixes including the empty one. | Move the acceptance decision below the collision construction. | Label i < j ≤ n and the common suffix directly in the word table. | Preserve both candidate lengths. |
-| 208 | The one-state case | Show which of the empty word and a single zero fails for each acceptance choice. | Trim the second invocation of the collision theorem in the prose. | Distinguish the unrestricted impossibility result from the stricter length bound asked next. | Keep the requirement of a starting state. |
-| 209 | The length bound | Display 2i < i+j < 2n under i < j ≤ n. | Combine the final two summaries of the quantifier order. | Write the universal machine choice before the existential word and identify how acceptance selects the latter. | Keep the return to §1.5. |
+### Page 195 · A prime beyond a bound
 
-## Verification and subject index
+**Add** Map E.1–E.6 to their earlier results and explain the jump from appendix C to E.
 
-| Page | Focus | Add | Cut or move | Revise | Keep |
-| ---: | --- | --- | --- | --- | --- |
-| 210 | Reproducing the checks | Give the source revision, expected count of 395 and the meaning of the axiom report. | Remove the duplicate command list from the opening paragraph. | Label the commands as applying to the downloaded standalone project and explain the separate replay step. | Keep the four resource links. |
-| 211 | Subject index A–F | Add an entry for counterexample pointing to the reversed implication. | Consolidate the two compiler titles under a primary term with a cross-reference. | Indicate that the links land at lesson starts, including for results on a later page. | Keep the specific collision and finite-state entries. |
-| 212 | Subject index F–S | Cross-link the two pigeonhole entries at pp. 73 and 202. | Consolidate the duplicate left-inverse headings with a see-also reference. | Distinguish the plane counting model from the particular graph problems and mark the triangle restriction. | Preserve the entries on dependence and independence. |
-| 213 | Subject index S–W | Add a route back to the opening Pascal question and its two proofs. | Move a few S entries from the previous page to balance the final columns. | Add synonyms for strict growth, word order and witness dependence with lesson destinations. | Keep the separate truth-table and quantifier-order links. |
+**Trim** Remove one of the two summaries of the final proof sequence.
+
+**Revise** Restate the prime predicate and clarify why a prime divisor of N! + 1 suffices.
+
+### Page 196 · A prime divisor
+
+**Add** Spell out why a proper divisor d with 1 < d < n qualifies for strong induction.
+
+**Trim** Shorten the exploratory account of factoring once 721 = 7·103 is visible.
+
+**Revise** Label the transfer of divisibility from the smaller factor back to n and connect it to §4.1.
+
+### Page 197 · Infinitely many primes
+
+**Add** Show explicitly that a common divisor of N! and N! + 1 divides 1.
+
+**Trim** Merge the repeated finite-list argument in the closing paragraphs.
+
+**Revise** Explain how a maximum of a nonempty finite list gives the bound, and handle an empty list separately.
+
+### Page 198 · Weighted Pascal sums
+
+**Add** Expand H(n,2) = y² + C(n,1)xy + C(n,2)x² to illustrate the moving exponent.
+
+**Trim** Avoid a fresh recurrence for c without identifying its exact relationship with choose on p. 75.
+
+**Revise** State the natural-number scope beside the title and label which index is held fixed during induction.
+
+### Page 199 · The diagonal formula
+
+**Add** Print H(n + 1,n + 1) = xH(n,n) + yH(n,n) before the final factorization.
+
+**Trim** Remove the duplicate concluding statement of the binomial theorem in prose.
+
+**Revise** Show how the zero beyond the row converts the partial sum to a multiple of y and make the x = y = 1 specialization explicit.
+
+### Page 200 · An index shift
+
+**Add** Tabulate strip lengths 0 to 4, their counts and matching Fibonacci indices.
+
+**Trim** Remove the repeated account of the one-term offset.
+
+**Revise** Draw the crossing-domino split and say explicitly what happens when one side has no cell available.
+
+### Page 201 · The rectangle of squares
+
+**Add** Draw the growing rectangle through sides 2,3 and 5 and annotate the added square.
+
+**Trim** Trim the duplicated account of exchanging the two square terms.
+
+**Revise** Separate the seven-cell example into 15 uncrossed and 6 crossed tilings, with total 21.
+
+### Page 202 · Compressing labels
+
+**Add** Mark the deleted 2 with a hollow cross and show where reinsertion recovers the original labels.
+
+**Trim** Remove the repeated list of survivors already displayed in Figure E.4.
+
+**Revise** Fix the visible collision between the “New label” row and its caption. Reserve full height for both rows and their arrows.
+
+### Page 203 · Deleting one label
+
+**Add** Show the within-side and across-gap cases of injectivity as three short inequalities.
+
+**Trim** Replace the second full enumeration of the same five labels with a boundary example deleting 0.
+
+**Revise** Distinguish the claim that compressed labels are below n from the claim that collisions reflect original equality.
+
+### Page 204 · Finite pigeonholes
+
+**Add** Trace n = 2 with labels 1,0,0 to exhibit the recursive branch after deletion.
+
+**Trim** Shorten the second explanation of impossible Fin 0 inputs.
+
+**Revise** Label the index shift back from the compressed problem, where a collision in the tail becomes a pair of positive indices.
+
+### Page 205 · Three bit conventions
+
+**Add** Align 110 with positional weights 4,2,1 and 1,2,4, obtaining 6 and 3.
+
+**Trim** Avoid repeating the direct trace in both the introduction and solution.
+
+**Revise** Name the precise append law from p. 194 that turns the last bit of the reversed word into a register update.
+
+### Page 206 · The input adapter
+
+**Add** Write the chain from power algorithm to exponent decoder to low-first value to register reading.
+
+**Trim** Trim the repeated case descriptions once the two recursive clauses are aligned.
+
+**Revise** Identify the use of reversing twice and flag that the adaptation occurs exactly once between interfaces.
+
+### Page 207 · A short failure
+
+**Add** List the n + 1 prefixes starting with ε and ending with n zeros.
+
+**Trim** Reduce the duplicated preview of the entire suffix proof before the collision theorem.
+
+**Revise** Separate the existence of equal prefix states from the later choice of the word on which the machine errs.
+
+### Page 208 · A single state
+
+**Add** For one state, compare ε and the single bit 0 and show how acceptance picks the erroneous word.
+
+**Trim** Shorten the repeated explanation of the unique state index.
+
+**Revise** Make explicit that a supplied initial state excludes n = 0 and keep the strict length target visible.
+
+### Page 209 · The final bound
+
+**Add** Show 2i < i + j ≤ 2n − 1 and label each candidate word by length.
+
+**Trim** Merge the two closing references to the quantifier lesson on p. 12.
+
+**Revise** End with the precise order “for every machine and accepting set, there exists a failing word” and call out the case split on acceptance.
+
+## Verification and index
+
+### Page 210 · Verification
+
+**Add** Give the edition identifier, exact archive revision, expected success output and an example of a declaration with its reported dependencies.
+
+**Trim** Remove the duplicated sequence of commands in the first paragraph.
+
+**Revise** Explain separately what the build, axiom report and independent checker establish, and where readers must still compare English and Lean.
+
+### Page 211 · Index A–F
+
+**Add** Add exact targets for compiler correctness on p. 69 and the covariance correction on p. 101 alongside the lesson starts.
+
+**Trim** Reduce the cluster of headings alphabetized under the article A.
+
+**Revise** Index binary search and binary codes by subject and use the full lesson titles as secondary entries.
+
+### Page 212 · Index F–S
+
+**Add** Give direct references to normalized event weights on p. 92 and feasible joint cells on p. 95.
+
+**Trim** Consolidate duplicate left-inverse and memory-bank entries while retaining useful aliases.
+
+**Revise** Disambiguate the load form of pigeonholes on p. 73 and the finite-label argument on pp. 202–204 with reciprocal links.
+
+### Page 213 · Index S–W
+
+**Add** Add searchable terms for zero-length words, XOR and the width-zero tiling.
+
+**Trim** Remove leading articles from the binomial and merging entries when sorting.
+
+**Revise** Use the spare column for a symbol finder covering ∀, ∃, ↔, ∣, Fin, list concatenation and the two bit orders.

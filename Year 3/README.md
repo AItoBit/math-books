@@ -1,6 +1,6 @@
 # Third-year mathematics
 
-These nine English volumes span eight courses. Topology continues from general spaces to loops, surfaces and coverings. Across both semesters there are 127 chapters, 1011 named Lean results, 198 exercises and 114 workshops. Each exercise and workshop has a hint and a worked solution.
+These nine English volumes span eight courses. Topology continues from general spaces to loops, surfaces and coverings. Across both semesters there are 127 chapters, 1065 named Lean results, 214 exercises and 122 workshops. Each exercise and workshop has a hint and a worked solution.
 
 Choose [Semester 1](Semester%201) or [Semester 2](Semester%202) for chapter links. On each chapter page the footer takes you to the scope note, the declaration index and the verification instructions. The online [proof index](https://aitobit.github.io/math-books/verification/) lists the axioms reported by Lean for each result.
 
@@ -12,8 +12,8 @@ Choose [Semester 1](Semester%201) or [Semester 2](Semester%202) for chapter link
 | [Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/) | 16 | 97 | [47 pages](Semester%201/Equations.pdf) | [Source](../MathBooks/Equations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0) |
 | [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 13 | 106 | [52 pages](Semester%202/Curves.pdf) | [Source](../MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
 | [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 20 | 129 | [73 pages](Semester%202/Fourier.pdf) | [Source](../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
-| [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 11 | 117 | [53 pages](Semester%202/Numerical.pdf) | [Source](../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
-| [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 14 | 86 | [41 pages](Semester%202/Operations.pdf) | [Source](../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
+| [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 11 | 142 | [70 pages](Semester%202/Numerical.pdf) | [Source](../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
+| [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 14 | 115 | [55 pages](Semester%202/Operations.pdf) | [Source](../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
 | [Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/) | 12 | 89 | [62 pages](Semester%202/Inference.pdf) | [Source](../MathBooks/Inference.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0) |
 
 ## Loops, Surfaces and Coverings
@@ -44,6 +44,15 @@ Run the commands in the [build guide](../README.md#build-the-web-edition) from t
 python tools/print_courses.py FONT_DIRECTORY Probability
 ~~~
 
+For the two applied courses, edit the corresponding manuscripts and keep the short print notes in [applied_notes.py](../tools/applied_notes.py) aligned with the first result on each page. The two maps contain the page of each proof, question and solution. The source archive includes a line index. The [published archive](https://aitobit.github.io/math-books/study/Year3/Year3_Study_Project.zip) adds the axiom report from the same build that generated the site.
+
+~~~sh
+python tools/print_courses.py FONT_DIRECTORY Numerical Operations
+python tools/catalog.py
+python tools/year3_download.py
+python tools/build.py
+~~~
+
 Omit the volume name to regenerate all nine PDFs and their page maps. The build compares source and PDF digests before linking them.
 
 The third-year modules adapt and extend formalizations from AItoBit/mathematics at commit 18864285e68a6fa27bd9a294659cf79518f14324. See the [Apache 2.0 license](../LICENSE-third-year).
@@ -57,9 +66,9 @@ lake exe cache get
 lake build
 python tools/third_year.py
 python tools/print_courses.py FONT_DIRECTORY Loops
-python tools/loops_study.py
+python tools/year3_download.py
 python tools/catalog.py
 python tools/build.py
 ~~~
 
-Compare the page links and counts with the semester guide after changing pagination. The study generator reads the audited results, verifies the manuscript digest and replaces the Loops chapter data in the shared offline archive.
+Compare the page links and counts with the semester guide after changing pagination. The source archive contains the full lessons and source links. The Pages build adds the freshly checked axiom report for each named result and construction to the online download.

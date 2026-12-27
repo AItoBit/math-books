@@ -12,7 +12,7 @@ LIGHT = "#C4D7DC"
 PAPER = "#F3F7F6"
 
 CAPTIONS = {
-    "TopologySeminar": "Joining rows or columns first gives the same square. Move the two nonconstant cubes from the diagonal to the opposite corners to see the commutativity argument.",
+    "TopologySeminar": "Let e be the common unit. Combine rows with H and stack them with V. Reading each square in both orders first identifies the products and then proves commutativity.",
     "ComplexAnalysis": "Squaring doubles the angle and squares the radius. The two opposite inputs shown here have the same image, even though each has its own local inverse branch.",
     "MeasureIntegration": "Eight left rectangles for the increasing function x squared on the unit interval. The uncovered strips measure the difference between the lower sum and the integral.",
     "SmoothManifolds": "The curve t ↦ (t, t²) and its tangent at t = 1. Its velocity at that point is (1, 2). The vertical gap from the tangent is the square of the horizontal displacement.",

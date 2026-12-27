@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
-<title>Joining rows or columns first gives the same square. Move the two nonconstant cubes from the diagonal to the opposite corners to see the commutativity argument.</title>
+<title>Let e be the common unit. Combine rows with H and stack them with V. Reading each square in both orders first identifies the products and then proves commutativity.</title>
 <rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
 <rect x="47" y="26" width="69" height="69" fill="#006D68"/>
 <text x="81" y="68" font-family="sans-serif" font-size="22" fill="#FFFFFF" font-weight="600" text-anchor="middle">a</text>

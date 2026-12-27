@@ -1,16 +1,16 @@
 {
   "TopologySeminar": {
-    "pages": 20,
+    "pages": 33,
     "chapters": [
       3,
-      6,
-      9,
+      8,
       13,
-      16
+      20,
+      26
     ],
-    "verification": 19,
-    "source": "ea8e90931b54c0a8ce64d0d63f6b3e1300f1411fe5952cbdac3cacef4645cac2",
-    "pdf": "dd4e01dcab8ea366d454254de1803d6a97c7101ebad0fe453390a7a87b1d4e2c"
+    "verification": 31,
+    "source": "f1005a8a2cc178994627544ca377fcc46ec6ffc1c5461d9ba89b44931eba51f2",
+    "pdf": "eebbaa1eb8c43517d443cf7430f6696fb2a6986becd9ab478be78bc81f8dcd89"
   },
   "ComplexAnalysis": {
     "pages": 27,

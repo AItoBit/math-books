@@ -1,0 +1,1493 @@
+[
+  {
+    "page": 1,
+    "title": "Pascal’s triangle",
+    "add": "Print row labels 0 to 7, with totals 1, 2, 4 and 8 beside the first four.",
+    "remove": "Trim the subtitle if the diagram needs a key.",
+    "revise": "Point the doubling question to the row-sum proof on p. 79 as well as §6.4."
+  },
+  {
+    "page": 2,
+    "title": "Course map",
+    "add": "Give the executable proof on p. 4 its own link.",
+    "remove": "Drop 00 from the guide so it reads as orientation.",
+    "revise": "Identify Chapters 14 and 15 as A to C and E.1 to E.6, matching the routes."
+  },
+  {
+    "page": 3,
+    "title": "Reading Lean",
+    "add": "Show a Boolean test and the proposition that the result equals true.",
+    "remove": "Move the ticket story beside pack on p. 4.",
+    "revise": "Typeset decide and omega in lowercase as Lean commands. Give rintro a one-line example."
+  },
+  {
+    "page": 4,
+    "title": "First run and routes",
+    "add": "Print the archive address for paper readers and the expected build result.",
+    "remove": "Cut the repeated instruction to open the project.",
+    "revise": "Display the two implications immediately after constructor. Mark which direction takes a pair as input."
+  },
+  {
+    "page": 5,
+    "title": "Truth table",
+    "add": "Give one concrete false promise and one promise with a false premise.",
+    "remove": "Merge the two opening invitations to test a promise.",
+    "revise": "Distinguish evaluating a fixed Boolean row from invoking excluded middle for an arbitrary proposition."
+  },
+  {
+    "page": 6,
+    "title": "A pair of assumptions",
+    "add": "Cross-reference the earlier execution trace for pack.",
+    "remove": "Omit the second full listing if space would keep both solutions together.",
+    "revise": "Show how assuming 8 less than 3 yields False and how False yields the requested equality."
+  },
+  {
+    "page": 7,
+    "title": "Exposure policy",
+    "add": "Label h.1 as necessity and h.2 as sufficiency directly under Policy.",
+    "remove": "Move the detached converse solution back beside 1.1.2.",
+    "revise": "Name E, S and T before changing from shutter and motor language to symbols."
+  },
+  {
+    "page": 8,
+    "title": "Diagnosing the motor",
+    "add": "Tabulate exposure, shutter and stability for idle and weakContract.",
+    "remove": "Trim the second hint so students still choose a counterexample.",
+    "revise": "Underline the single clause used in diagnose and explain why necessity alone permits an idle sensor."
+  },
+  {
+    "page": 9,
+    "title": "Distributivity",
+    "add": "Trace the branch containing p and r from left to right and back.",
+    "remove": "Cut the preview that repeats the proof of distribution.",
+    "revise": "Explain how rintro opens a pair and branches on the disjunction in one step."
+  },
+  {
+    "page": 10,
+    "title": "Classical case split",
+    "add": "Give x = 3 as the natural-number counterexample to the universal bound.",
+    "remove": "Delete the repeated final sentence about domain information.",
+    "revise": "Mark the forward arrow of clause as classical and describe the constructive reverse arrow separately."
+  },
+  {
+    "page": 11,
+    "title": "Existential evidence",
+    "add": "Display the three checks for 13 individually, including both strict bounds.",
+    "remove": "Shorten the explanation of guessing the answer.",
+    "revise": "Separate finding a candidate by arithmetic from checking the certificate with decide."
+  },
+  {
+    "page": 12,
+    "title": "Rows and columns",
+    "add": "Show two predicates with separate witnesses but no common one, such as x = 0 and x = 1.",
+    "remove": "Trim the diagonal description already visible in Figure 1.5.",
+    "revise": "Label rows as requests and columns as possible replies. Explain which choice may depend on the other."
+  },
+  {
+    "page": 13,
+    "title": "Uniform witnesses",
+    "add": "Identify table labels 0 and 1 with false and true.",
+    "remove": "Cut the last repetition about a late choice of row.",
+    "revise": "Expand the contradiction into false = y = true and identify which equality is reversed."
+  },
+  {
+    "page": 14,
+    "title": "Resolution",
+    "add": "Display the two clauses of resolution and circle the complementary literals.",
+    "remove": "Remove the generic sentence on reusable intermediate claims.",
+    "revise": "Distinguish writing a witness depending on x from asserting a separately defined choice function."
+  },
+  {
+    "page": 15,
+    "title": "Logging",
+    "add": "Insert the intermediate clause R or G between the two resolution steps.",
+    "remove": "Shorten the final assurance that all cases are covered.",
+    "revise": "Rename the example to ask whether a log is guaranteed and explain why the double G collapses."
+  },
+  {
+    "page": 16,
+    "title": "Implication and parity",
+    "add": "Give the assignment P true and Q, R false to test the sign change in the takeaway.",
+    "remove": "Move the odd-sum witness to the proof on p. 17.",
+    "revise": "Pair the verbal definitions with EvenN and OddN before discussing arithmetic automation."
+  },
+  {
+    "page": 17,
+    "title": "An odd pair",
+    "add": "Ask which part of pairExample certifies the actual multiplier 21.",
+    "remove": "Shorten the numerical restatement of the sum.",
+    "revise": "Explain that the theorem supplies existence and the final equality checks this particular witness separately."
+  },
+  {
+    "page": 18,
+    "title": "Truncated subtraction",
+    "add": "Illustrate cancellation with m = 4 and n = 6, giving halves 2 and 5.",
+    "remove": "Trim the general advice on clarity in the takeaway.",
+    "revise": "Derive 2a ≤ 2b explicitly before taking b − a. Explain the filled and hollow dots in the caption."
+  },
+  {
+    "page": 19,
+    "title": "The lower half",
+    "add": "Supply the division lemma or prove existence by alternating the remainder between zero and one.",
+    "remove": "Drop the repeated claim that the witness for 37 is unique.",
+    "revise": "Write both chains that exclude j below and above k before displaying omega."
+  },
+  {
+    "page": 20,
+    "title": "Boundaries and signals",
+    "add": "Mark the strict link in the chain that fails when n = m = 2 allows both witnesses.",
+    "remove": "Remove the second verbal definition of opposite truth values.",
+    "revise": "Rename the capstone to reflect two adjacent reports and identify the middle signal as hidden."
+  },
+  {
+    "page": 21,
+    "title": "The detector triangle",
+    "add": "Add the symmetric configuration with only the middle signal absent.",
+    "remove": "Move the answer to 1.R.1 beside the other solution on p. 22.",
+    "revise": "Label the two projections of One as presence and exclusion before using them in opposite directions."
+  },
+  {
+    "page": 22,
+    "title": "Recovering a hidden signal",
+    "add": "Display the equivalence between equal endpoint truth values and existence of a suitable B.",
+    "remove": "Cut the vague closing phrase about a small example.",
+    "revise": "Explain why constructing a disjunction for each detector requires deciding A in this proof."
+  },
+  {
+    "page": 23,
+    "title": "Sets as predicates",
+    "add": "Draw the three type levels for 1, its singleton and the power set.",
+    "remove": "Condense the two introductions to membership predicates.",
+    "revise": "Name the distinct jobs of propext and funext alongside the exact equivalence each consumes."
+  },
+  {
+    "page": 24,
+    "title": "Inclusions",
+    "add": "Write S ⊆ T and Power(S) ⊆ Power(T) one above the other.",
+    "remove": "Remove the word “reverse” in the hint to 2.1.2.",
+    "revise": "In the printed order, choosing S itself proves the forward implication. Use transitivity for the reverse."
+  },
+  {
+    "page": 25,
+    "title": "Preimages",
+    "add": "Write both membership tests after expansion, with the same argument f(x) highlighted.",
+    "remove": "Trim the claim that this explains the entire difference between the operations.",
+    "revise": "Separate the image and preimage definitions by types, A to B for f and subsets of B to subsets of A for preimage."
+  },
+  {
+    "page": 26,
+    "title": "Images and collisions",
+    "add": "Draw the two Boolean inputs feeding one output and label the two singleton images.",
+    "remove": "Shorten the first hint before it reveals how to reuse the witness.",
+    "revise": "State injectivity by name next to the hypothesis in 2.2.2 and connect it to the collision above."
+  },
+  {
+    "page": 27,
+    "title": "Two inverse laws",
+    "add": "Compute the reverse shift at zero, where subtracting one and adding one returns one.",
+    "remove": "Trim the positive rows of Figure 2.3 to make room.",
+    "revise": "Label the identity domains on the two composite equations and show the direction of each map."
+  },
+  {
+    "page": 28,
+    "title": "Recovering an input",
+    "add": "Write the complete equality chain from x to y and mark the use of congrArg.",
+    "remove": "Cut the obvious sentence about a preimage belonging to the domain.",
+    "revise": "Explain how shifting by three generalizes the previous shift by one. List all three missing outputs."
+  },
+  {
+    "page": 29,
+    "title": "First induction",
+    "add": "Show total(a,0), total(a,1) and total(a,2) after expansion.",
+    "remove": "Combine the two overlapping summaries of induction.",
+    "revise": "Use the index condition 0 ≤ i < n throughout so that n = 0 never suggests including a(0)."
+  },
+  {
+    "page": 30,
+    "title": "Split sums",
+    "add": "Mark the split after six in the worked list and check 8 + 42 = 50.",
+    "remove": "Trim the repeated list of eligible indices.",
+    "revise": "Show the shifted index m + n in both successor expressions before regrouping."
+  },
+  {
+    "page": 31,
+    "title": "Cantor’s diagonal",
+    "add": "Add a two-row membership table with the flipped diagonal shaded.",
+    "remove": "Remove the suggestion that arbitrary set membership is decidable.",
+    "revise": "Define D(x) as the negation of F(x)(x). Show how a putative row for D yields each direction of the contradiction."
+  },
+  {
+    "page": 32,
+    "title": "Power sets and even numbers",
+    "add": "Define the remainder symbol % and show the test on 6 and 7.",
+    "remove": "Move the final comparison with Cantor to the chapter summary.",
+    "revise": "Identify the exact codomain of the doubling map before asking for a bijection."
+  },
+  {
+    "page": 33,
+    "title": "Matrix action",
+    "add": "Show a matrix N with entries e, f, g and h before expanding M after N.",
+    "remove": "Trim the repeated description of the first row.",
+    "revise": "Label the column as the input state and the row as the output state in the counting interpretation."
+  },
+  {
+    "page": 34,
+    "title": "Matrix composition",
+    "add": "Draw the intermediate column (5,3) between the two updates.",
+    "remove": "Remove the hint that chooses the distinguishing vector for the student.",
+    "revise": "Show both product matrices in 2.6.1 so the direct entry check in Lean follows the calculation."
+  },
+  {
+    "page": 35,
+    "title": "Two streams",
+    "add": "Give the two product types for weaving and separating, with arrows for each direction.",
+    "remove": "Cut the prose list of even and odd positions duplicated in the table.",
+    "revise": "Use source labels L and R so that A continues to denote the common reading type."
+  },
+  {
+    "page": 36,
+    "title": "Recovery",
+    "add": "Write the two remainders for 18 and 19 beside the common quotient 9.",
+    "remove": "Shorten the hint for 2.R.1 to a reference to left inverses.",
+    "revise": "Mark the transition from coordinate equality to function equality and then to equality of pairs."
+  },
+  {
+    "page": 37,
+    "title": "Replay",
+    "add": "Write n = 2(n / 2) + n % 2, then substitute each possible remainder.",
+    "remove": "Trim the last restatement about consistent decoding.",
+    "revise": "Summarize recovery as injectivity and replay as surjectivity, then state the promised bijection explicitly."
+  },
+  {
+    "page": 38,
+    "title": "Search contract",
+    "add": "Show the two branches for a nonempty list side by side, with the smaller input underlined.",
+    "remove": "Combine the repeated termination arguments.",
+    "revise": "Distinguish a Boolean result from the proposition of list membership in the statement of correctness."
+  },
+  {
+    "page": 39,
+    "title": "Repeated keys",
+    "add": "Record two and four key comparisons beside the two answers for use on p. 42.",
+    "remove": "Drop the repeated definition of concatenation already given on p. 3.",
+    "revise": "Show why negating the success condition forces false by exhausting the Boolean values."
+  },
+  {
+    "page": 40,
+    "title": "Eventual bounds",
+    "add": "Display the quantifiers for Bound and mark where the choice of n occurs.",
+    "remove": "Collapse the two warnings about choosing a multiplier that varies with n.",
+    "revise": "Name the composed witnesses as ab and max(M,N) before checking the chain."
+  },
+  {
+    "page": 41,
+    "title": "Thresholds",
+    "add": "Compare constant 9, for which the earliest threshold is 12.",
+    "remove": "Cut the explicit multiplier from the addition hint.",
+    "revise": "Explain why checking 23 rules out every smaller threshold for constant 8."
+  },
+  {
+    "page": 42,
+    "title": "Cost model",
+    "add": "Write a recurrence for the count next to the recursion for scan.",
+    "remove": "Remove the second definition of the cost unit.",
+    "revise": "Identify the exact branch where a successful comparison avoids the recursive cost."
+  },
+  {
+    "page": 43,
+    "title": "Worst case",
+    "add": "State the maximum as a single quantified conclusion combining the upper bound and the witness.",
+    "remove": "Shorten the hint that already specifies a constant list.",
+    "revise": "Separate the necessary condition for a miss from the sufficient condition for attaining the maximum."
+  },
+  {
+    "page": 44,
+    "title": "Binary search",
+    "add": "Trace a singleton interval through one extra round.",
+    "remove": "Cut the second verbal description of the reply sequence shown in the table.",
+    "revise": "Write 2^(k − 1) with parentheses. Keep the candidate count and width in separate columns."
+  },
+  {
+    "page": 45,
+    "title": "Probe budget",
+    "add": "Derive the two new widths from m = floor((l + r)/2) and the old width bound.",
+    "remove": "Shorten the repeated trace of Figure 3.R.",
+    "revise": "Mark the induction step as k + 1 rounds decreasing to k and explain why both endpoints are generalized."
+  },
+  {
+    "page": 46,
+    "title": "Insufficient rounds",
+    "add": "Show that cuts 0 and 1 return identical replies to the two probes.",
+    "remove": "Drop the repetition of the numerical range after the ten-probe solution.",
+    "revise": "Distinguish the explicit failing input for seek from a lower bound for all possible strategies."
+  },
+  {
+    "page": 47,
+    "title": "Divisibility",
+    "add": "Show the witness calculation d(ru + sv) with the actual inventory numbers inserted.",
+    "remove": "Delete the repeated assurance that zero is allowed as a divisor.",
+    "revise": "Separate the abstract definition from the tray story, which needs positive capacity."
+  },
+  {
+    "page": 48,
+    "title": "Remainders and bits",
+    "add": "Work out the successive quotients and remainders for 6.",
+    "remove": "Trim the digression about prohibiting division by zero.",
+    "revise": "State why the remainder proof uses m positive even if the Lean library identity admits m = 0."
+  },
+  {
+    "page": 49,
+    "title": "Bit order",
+    "add": "Align places 1, 2, 4 and 8 with the four stored Booleans.",
+    "remove": "Shorten the second explanation of reversing place values.",
+    "revise": "Write the induction bound as two inequalities, first bounding the tail and then adding the head bit."
+  },
+  {
+    "page": 50,
+    "title": "Gcd by reduction",
+    "add": "Instantiate the reduction once with 84 = 2·30 + 24 and give the witness for the difference.",
+    "remove": "Trim the duplicated description of the descent to remainder zero.",
+    "revise": "State b positive and require 0 ≤ r < b before inferring strict descent."
+  },
+  {
+    "page": 51,
+    "title": "Gcd uniqueness",
+    "add": "Show how mutual divisibility gives equality when one candidate is zero.",
+    "remove": "Move the divisor-range reminder out of the hint since p. 50 proves it.",
+    "revise": "Arrange the divisors of 13 in a short table with remainders, distinguishing d = 0."
+  },
+  {
+    "page": 52,
+    "title": "Arrival times",
+    "add": "Demonstrate the change of modulus by writing 6x − 9 as an integer multiple of 15.",
+    "remove": "Cut the repeated list of five residues from the proof.",
+    "revise": "Use the table to explain why the reduction preserves both directions of the equivalence."
+  },
+  {
+    "page": 53,
+    "title": "Bank assignment",
+    "add": "Add the common-base formula to the diagram key.",
+    "remove": "Remove the two full sequences repeated in the prose.",
+    "revise": "Mark repeated bank labels with a shape as well as color, so the stride-two collisions survive grayscale printing."
+  },
+  {
+    "page": 54,
+    "title": "Bank collisions",
+    "add": "Show that adding eight to a lane index changes the stride-three address by 24.",
+    "remove": "Trim the hint about tabulating all lanes when Figure 4.5 already does so.",
+    "revise": "Use integer differences or order the two indices before subtracting natural numbers."
+  },
+  {
+    "page": 55,
+    "title": "Round-trip correctness",
+    "add": "Point directly to the left-inverse theorem on p. 28 and match its functions to enc and dec.",
+    "remove": "Remove the broad label “odd-stride result” in 4.5.2.",
+    "revise": "Name the proved stride-three case explicitly. State the fixed-key correctness law once before its proof."
+  },
+  {
+    "page": 56,
+    "title": "Two-stage decoding",
+    "add": "Draw the compositions M to C to D and the two decoders in reverse order.",
+    "remove": "Trim the repetition of the Boolean toggle in prose.",
+    "revise": "Clarify that the unused-output example cannot have a right inverse and give the impossible output as evidence."
+  },
+  {
+    "page": 57,
+    "title": "Clock coincidence",
+    "add": "Show 5·3 = 15 = 2·7 + 1 where the residue is recovered.",
+    "remove": "Cut the repeated assurance that the example treats small periods.",
+    "revise": "Distinguish checking the candidate 17 from proving that all other solutions differ by multiples of 35."
+  },
+  {
+    "page": 58,
+    "title": "A gap of 35",
+    "add": "Write u = 35j + 17 and t = 35k + 17, then deduce j ≥ k + 1.",
+    "remove": "Remove the vague instruction to compare readings modulo both clocks.",
+    "revise": "Direct the reader to the combined modulus on p. 57 and justify positivity of the gap."
+  },
+  {
+    "page": 59,
+    "title": "Odd borders",
+    "add": "Draw the side-three square with two new strips and the corner in a third shade.",
+    "remove": "Trim the verbal repetition of the border construction.",
+    "revise": "Display the equality connecting this recursive sum to the sequence total in §2.4."
+  },
+  {
+    "page": 60,
+    "title": "Area difference",
+    "add": "Explain why nested squares with a shared corner give the same total difference as concentric squares.",
+    "remove": "Drop the unproved generalization to arbitrary increments or give its own induction.",
+    "revise": "Label 17, 19, 21 and 23 as increases in area when the side grows by one."
+  },
+  {
+    "page": 61,
+    "title": "Starting a descent",
+    "add": "List residues modulo three beside 8, 9 and 10.",
+    "remove": "Trim the second description of strong induction.",
+    "revise": "Enlarge Figure 5.2 vertically. Nodes 10 and 13 cover the caption. Change “column” to “row” since each step runs horizontally."
+  },
+  {
+    "page": 62,
+    "title": "Minimal failures",
+    "add": "Write the least-counterexample proof suggested by the hint next to the strong induction argument.",
+    "remove": "Shorten the repeated statement about three initial residues.",
+    "revise": "Conclude explicitly that 8 is the smallest threshold by combining impossibility at 7 with the preceding lemma."
+  },
+  {
+    "page": 63,
+    "title": "Full binary trees",
+    "add": "Draw the uneven tree and its mirror with the changed child order marked.",
+    "remove": "Cut the surplus-count explanation before the same proof.",
+    "revise": "Label the two hypotheses at a fork and identify which child supplies each one."
+  },
+  {
+    "page": 64,
+    "title": "Mirroring",
+    "add": "Give two trees with the same tip count and distinct shapes.",
+    "remove": "Remove the ambiguous term “leading” for a low-order digit.",
+    "revise": "State that the first list element is the least significant bit before deriving the repeated-squaring recursion."
+  },
+  {
+    "page": 65,
+    "title": "Repeated squaring",
+    "add": "Use a non-palindromic word alongside 101 to expose direction errors.",
+    "remove": "Trim the repeated trace of exponent five in abstract form.",
+    "revise": "Distinguish the proof of the computed power from a count of the multiplications."
+  },
+  {
+    "page": 66,
+    "title": "Loop invariant",
+    "add": "Display (a + 3) + 3(n − 1) = a + 3n under n positive.",
+    "remove": "Remove the state list duplicated by Figure 5.5.",
+    "revise": "Label which column supplies the decreasing variant and which witnesses the invariant."
+  },
+  {
+    "page": 67,
+    "title": "Generalizing the accumulator",
+    "add": "Show the hypothesis specialized at a + 3 before simplifying.",
+    "remove": "Trim the second full state trace after the table on p. 66.",
+    "revise": "Mark the two separate arguments for termination and for the value at exit under the total-correctness heading."
+  },
+  {
+    "page": 68,
+    "title": "Stack convention",
+    "add": "Place the expression 2 + (3 + 5) beside its instruction trace.",
+    "remove": "Cut the second definition of a continuation as an instruction suffix.",
+    "revise": "Distinguish the preserved old stack before the continuation from the stack after arbitrary remaining code runs."
+  },
+  {
+    "page": 69,
+    "title": "Compiler simulation",
+    "add": "Write the precise suffix passed to the first child and the stack passed to the second.",
+    "remove": "Remove “missing operand” as a description of none.",
+    "revise": "Define none as the addition instruction and some n as a push before the listing."
+  },
+  {
+    "page": 70,
+    "title": "Swapping operands",
+    "add": "Show the two possible top values u + v and v + u immediately before k runs.",
+    "remove": "Shorten the empty-program solution to a specialization and one evaluation.",
+    "revise": "Identify commutativity as the extra hypothesis for reordering, separate from compiler correctness."
+  },
+  {
+    "page": 71,
+    "title": "Choice grids",
+    "add": "Give a one-fabric, two-cut row before forming all pairs.",
+    "remove": "Merge the repeated warnings about duplicate fabric labels.",
+    "revise": "State the hypotheses for sums and products separately and identify which one the grid proves."
+  },
+  {
+    "page": 72,
+    "title": "Stage order",
+    "add": "Print the ordered four pairs in mathematical notation before the Lean answer.",
+    "remove": "Remove the second explanation of why a list of length zero is empty.",
+    "revise": "Compare the first two outputs after interchanging stages to show exactly what equal lengths leave unspecified."
+  },
+  {
+    "page": 73,
+    "title": "Overflow",
+    "add": "Write the residual inequality for the tail after removing a head of size at most k.",
+    "remove": "Drop the hint that already specifies the entire equality example.",
+    "revise": "Name the integer step from strictly greater than four to at least five in the theorem application."
+  },
+  {
+    "page": 74,
+    "title": "Capacity bound",
+    "add": "Include the direct inductive proof suggested by the hint, as a second method.",
+    "remove": "Trim the repeated explanation of the strict inequality.",
+    "revise": "Align the main hint with the actual proof by contradiction using the overload theorem."
+  },
+  {
+    "page": 75,
+    "title": "Roles and committees",
+    "add": "Define k factorial by a recursion, including the empty ordering.",
+    "remove": "Delete the prose list of all six orders already shown in Figure 6.3.",
+    "revise": "Label each recurrence branch as including or omitting the distinguished candidate."
+  },
+  {
+    "page": 76,
+    "title": "Ordering factor",
+    "add": "Before the code, derive P(m,j+1) + jP(m,j) = mP(m,j) by counting extensions and repeats.",
+    "remove": "Cut the unexplained reference to a second invariant.",
+    "revise": "Show how Pascal’s two terms become the two terms in this additive identity after scaling."
+  },
+  {
+    "page": 77,
+    "title": "Extreme selection sizes",
+    "add": "Test the auxiliary identity at j = m and j greater than m.",
+    "remove": "Move the auxiliary identity into the proof on p. 76.",
+    "revise": "Pair each endpoint of the impossible-selection induction with its corresponding factorial base case."
+  },
+  {
+    "page": 78,
+    "title": "Row prefixes",
+    "add": "Mark the two overlapping old prefixes that produce the new prefix 7 in row three.",
+    "remove": "Remove the repeated explanation that the end index is included.",
+    "revise": "Replace “a term x” with “a term of degree k” and specify k − 1 versus k choices among the other factors."
+  },
+  {
+    "page": 79,
+    "title": "The cover question",
+    "add": "Answer the cover directly with row six totaling 64 and row seven totaling 128.",
+    "remove": "Trim the second reminder that pairs are included.",
+    "revise": "Show the two identical copies of rowPart(n,n) after discarding the zero term, then connect to §E.2."
+  },
+  {
+    "page": 80,
+    "title": "Separator positions",
+    "add": "Draw a leading and a trailing bar to show two empty end trays.",
+    "remove": "Move the positive-occupancy strategy to its exercise hint.",
+    "revise": "Give the explicit inverse that recovers each tray size from the lengths of successive runs."
+  },
+  {
+    "page": 81,
+    "title": "Allocation counts",
+    "add": "Write both cases of the nested induction with zero stars or zero bars.",
+    "remove": "Shorten the first hint so the reserved amount remains a choice.",
+    "revise": "Identify the count equality proved here and point to the inverse maps on pp. 82–84 for the representation argument."
+  },
+  {
+    "page": 82,
+    "title": "Decoding from the right",
+    "add": "Trace the suffix ending with three tiles, then add each of the adjacent bars.",
+    "remove": "Replace the second use of b as a tray count with a distinct letter.",
+    "revise": "Keep b as the separator count throughout. Label positions three and four as one-based."
+  },
+  {
+    "page": 83,
+    "title": "Inverse constructions",
+    "add": "Display the two round trips as equations showing their starting types.",
+    "remove": "Shorten the second explanation of how a bar creates an empty tray.",
+    "revise": "Identify what the induction variable is in each direction and where the run lemma is needed."
+  },
+  {
+    "page": 84,
+    "title": "Preserved counts",
+    "add": "Apply the count lemma to a decoded word and rewrite with the second inverse law.",
+    "remove": "Remove the repeated preview about including and excluding the first item.",
+    "revise": "Finish the restricted bijection before starting masks. State that fixed bar and tile counts are preserved both ways."
+  },
+  {
+    "page": 85,
+    "title": "Mask coverage",
+    "add": "Print 00, 01, 10 and 11 before the formal example.",
+    "remove": "Move the hint that identifies the omitted position to the solution.",
+    "revise": "Distinguish generating every legal mask from generating each exactly once. Point to p. 86."
+  },
+  {
+    "page": 86,
+    "title": "No duplicate masks",
+    "add": "Show a list covering both bits with one bit repeated to test the logical distinction.",
+    "remove": "Trim the appeal to an independent product count unless the count is justified.",
+    "revise": "Give the cross-block contradiction immediately after the within-block argument and link the general lemma on p. 87."
+  },
+  {
+    "page": 87,
+    "title": "Prefixing two families",
+    "add": "Apply the abstract lemma to widths one and two as preparation for p. 106.",
+    "remove": "Reduce the duplicate proof of the Boolean case on p. 86 to a specialization.",
+    "revise": "Name the operation that strips the head and explain why it witnesses injectivity for either prefix."
+  },
+  {
+    "page": 88,
+    "title": "Merging workloads",
+    "add": "Draw the 6 by 4 cross-pair grid beside the two internal counts.",
+    "remove": "Remove the balancing hint’s exact loss and gain until students have classified affected pairs.",
+    "revise": "Spell out why removing the diagonal of the ordered square leaves two orders for each distinct pair."
+  },
+  {
+    "page": 89,
+    "title": "Balancing move",
+    "add": "Compute the transition from loads 6 and 4 to 5 and 5, reducing conflicts from 21 to 20.",
+    "remove": "Trim the last repetition of the strict hypothesis.",
+    "revise": "Express the exact decrease a − b and use total conflict count to justify termination of repeated improvements."
+  },
+  {
+    "page": 90,
+    "title": "Uniform outcomes",
+    "add": "Actually draw the six-by-six grid, marking the shared corner once.",
+    "remove": "Combine the repeated introductions of exact rational arithmetic.",
+    "revise": "Separate the identity for arbitrary numerators from its probabilistic interpretation under 0 ≤ a ≤ t."
+  },
+  {
+    "page": 91,
+    "title": "Disjointness",
+    "add": "Compare one ordered pair giving sum two with six giving sum seven.",
+    "remove": "Move the special zero-division convention to a margin note.",
+    "revise": "Show where disjointness supplies the combined count, before the rational addition theorem is applied."
+  },
+  {
+    "page": 92,
+    "title": "From positions to shares",
+    "add": "Specialize the interval result to hits on a nonempty list, including casts to rationals.",
+    "remove": "Trim the repeated partition description at the start of the proof.",
+    "revise": "State why the empty list satisfies the count identity yet cannot support uniform sampling."
+  },
+  {
+    "page": 93,
+    "title": "A joint table",
+    "add": "Give an impossible candidate, such as a = b = 3/4 and j = 0.",
+    "remove": "Delete the second list of the four cell expressions.",
+    "revise": "Replace “no outcomes” with “no positive mass” since the model permits zero-weight outcomes."
+  },
+  {
+    "page": 94,
+    "title": "Independence of a complement",
+    "add": "Insert the fair-die example’s four cell counts into Figure 7.2.",
+    "remove": "Move the stranded workshop title to p. 95 with its theorem.",
+    "revise": "Retitle 7.2.1 to say “Independence of the complement” because the proof allows b = 1."
+  },
+  {
+    "page": 95,
+    "title": "Feasible bounds",
+    "add": "Write max(0,a+b−1) ≤ j ≤ min(a,b), with an example attaining an endpoint.",
+    "remove": "Remove the potentially strict words “above” and “below” from the theorem.",
+    "revise": "Use inclusive inequalities and explain how 90 genuine flags arise from the 100 marked objects."
+  },
+  {
+    "page": 96,
+    "title": "The sorter",
+    "add": "Show explicitly that dividing every count on p. 95 by five produces the 2,000-item example.",
+    "remove": "Remove the unexplained switch from 10,000 in the hint to 200 in the answer.",
+    "revise": "Use one population size throughout the comparison or show the conversion to 900 out of 1,350."
+  },
+  {
+    "page": 97,
+    "title": "No flags",
+    "add": "Add amongFlags 0 5 as the contrasting result some 0.",
+    "remove": "Remove “empty population” as shorthand for an empty flagged group.",
+    "revise": "Explain that a population with no marked objects can still produce false flags. Reserve none for a zero denominator."
+  },
+  {
+    "page": 98,
+    "title": "Linearity",
+    "add": "Define a separate validity condition for a Law and check it on the two-point example.",
+    "remove": "Trim the normalization paragraph repeated from p. 97.",
+    "revise": "Call the unrestricted expression a weighted sum and introduce expectation once validity holds."
+  },
+  {
+    "page": 99,
+    "title": "Bernoulli variance",
+    "add": "Derive the probability at one success by adding the two off-diagonal cells of Figure 7.2.",
+    "remove": "Cut the prose duplicate of all three variance entries in Figure 7.R.",
+    "revise": "Give each pair’s support explicitly so that the reader can predict the spread before seeing the values."
+  },
+  {
+    "page": 100,
+    "title": "Mean of the sum",
+    "add": "Substitute the feasible bounds from p. 95 beside the weights for S.",
+    "remove": "Shorten the second mention of the identity holding outside the probability domain.",
+    "revise": "Label the disappearance of j as cancellation in the first moment and reserve the second moment for the exercise."
+  },
+  {
+    "page": 101,
+    "title": "Covariance correction",
+    "add": "Work out the independent case, giving variance 1/2 for the sum of two fair bits.",
+    "remove": "Drop the duplicated feasibility sentence in favor of a page link.",
+    "revise": "Derive the second-moment identity from the weighted square and explain why the weights must sum to one."
+  },
+  {
+    "page": 102,
+    "title": "First-tile recurrence",
+    "add": "Draw all five tilings of width four grouped by first tile.",
+    "remove": "Remove the second assertion that the empty strip contributes one choice.",
+    "revise": "Mark which two earlier widths feed each new column of the table."
+  },
+  {
+    "page": 103,
+    "title": "Generator length",
+    "add": "Show the actual ordered lists for width four in the prose answer.",
+    "remove": "Trim the all-square aside from the positivity proof.",
+    "revise": "State exactly what remains to show about legal words and duplicate outputs after computing the generator length."
+  },
+  {
+    "page": 104,
+    "title": "Legal tilings",
+    "add": "Contrast the legal word [1,2,1] with [1,3], which has the same total width.",
+    "remove": "Remove the repeated explanation of the offset once the first two values are displayed.",
+    "revise": "Introduce separate tests for admissible pieces and correct total before their combined Lean definition."
+  },
+  {
+    "page": 105,
+    "title": "Exact membership",
+    "add": "Give an explicit derivation of why a zero-width legal word has no head.",
+    "remove": "Move routine list simplifications to the online proof view if more space is needed.",
+    "revise": "Separate membership implying legality from the reverse construction and mark the first tile in each case."
+  },
+  {
+    "page": 106,
+    "title": "Closed-form candidates",
+    "add": "Link prefix injectivity to the general result on p. 87.",
+    "remove": "Combine the two introductions to the characteristic equation.",
+    "revise": "Show the substitution before factoring over integers and distinguish this discovery step from uniqueness over naturals."
+  },
+  {
+    "page": 107,
+    "title": "Two starting values",
+    "add": "Write the simultaneous induction hypothesis at n and n + 1 in full.",
+    "remove": "Shorten the first hint to avoid repeating the worked example.",
+    "revise": "Display the two equations with the same added term and mark cancellation at n + 2."
+  },
+  {
+    "page": 108,
+    "title": "Comparison budget",
+    "add": "Trace one merge of two sorted two-item lists that uses all three comparisons.",
+    "remove": "Trim the repeated verbal list of subtotals beside Figure 8.3.",
+    "revise": "Title the cost column “maximum budget per merge” and distinguish a recurrence from a particular run."
+  },
+  {
+    "page": 109,
+    "title": "Exact budget",
+    "add": "Insert the algebraic line 2(B + N) + 2N − 1 before substituting the old identity.",
+    "remove": "Cut the second enumeration of the four merge levels if displaying them as a table.",
+    "revise": "Give the result in terms of N as well as h, marking the power-of-two assumption."
+  },
+  {
+    "page": 110,
+    "title": "Bounds and series",
+    "add": "Work the lower estimate at h = 2 as a boundary check.",
+    "remove": "Cut the repeated description of inserting a leading zero.",
+    "revise": "Explicitly change the coefficient type from naturals to integers before the first subtraction in the series section."
+  },
+  {
+    "page": 111,
+    "title": "Formal geometric series",
+    "add": "Write out the first four terms for r = −2 and the shifted correction underneath.",
+    "remove": "Trim the repeated explanation of why the example needs signs.",
+    "revise": "State what function extensionality supplies after the coefficient calculation."
+  },
+  {
+    "page": 112,
+    "title": "Running sums",
+    "add": "Show the first two consecutive cumulative sums for a concrete signed sequence.",
+    "remove": "Delete the second explanation of the constant coefficient in the takeaway.",
+    "revise": "Set the four two-test inputs beside their union and intersection counts to motivate the additive identity."
+  },
+  {
+    "page": 113,
+    "title": "Counting repeated values",
+    "add": "Give the result for the corresponding set {1,2,3,5} and compare its count of two.",
+    "remove": "Move the single-entry triple hint below a written target equation.",
+    "revise": "Display the three-test identity explicitly before asking students to prove it."
+  },
+  {
+    "page": 114,
+    "title": "Three tests and schedules",
+    "add": "Extend the pointwise three-test proof to lists by one explicit induction step.",
+    "remove": "Move the fifteen-day count to its worked example on p. 115.",
+    "revise": "Justify the overlap period using coprimality of three and five and connect it to §4.R."
+  },
+  {
+    "page": 115,
+    "title": "Daily increments",
+    "add": "Show the quotient transition at days 2 to 3 and 3 to 4.",
+    "remove": "Trim the repeated cycle calculation if retained on p. 114.",
+    "revise": "List the increments of all counters on a shared day to explain the correction term."
+  },
+  {
+    "page": 116,
+    "title": "From floors to coefficients",
+    "add": "Print the free-day formula using all three floor quotients and test n = 0.",
+    "remove": "Move the crossing-domino paragraph to the strip-cut problem on p. 117.",
+    "revise": "Annotate the two exceptional columns of Figure 8.R with the initial conditions."
+  },
+  {
+    "page": 117,
+    "title": "Tiling series",
+    "add": "Give the three coefficient equations for indices zero, one and n + 2 together.",
+    "remove": "Remove the aside about the all-square contribution to the count of 21.",
+    "revise": "Explain which coefficient operation justifies the reciprocal notation and refer to uniqueness in 8.R.1."
+  },
+  {
+    "page": 118,
+    "title": "Cutting the strip",
+    "add": "Draw both cases at m = 1 and n = 2, yielding 8 = 2·3 + 1·2.",
+    "remove": "Remove the wording that assumes the cut already lies between pieces.",
+    "revise": "Cut between cells. A domino may cross the boundary. Show the n = 0 and n = 1 checks for the algebraic proof."
+  },
+  {
+    "page": 119,
+    "title": "Matching representations",
+    "add": "Add a diagram linking generated tilings, natural counts and integer coefficients.",
+    "remove": "Trim any repetition of the initial-value argument once both base rows are aligned.",
+    "revise": "Show where conversion preserves addition and link onward to the Fibonacci indexing in §E.3."
+  },
+  {
+    "page": 120,
+    "title": "Active vertices",
+    "add": "Draw a related pair with loops and a third isolated vertex.",
+    "remove": "Delete the repeated definition of binary relation.",
+    "revise": "Clarify that sharing a project may fail transitivity. Label it as motivation before imposing the two hypotheses."
+  },
+  {
+    "page": 121,
+    "title": "A missing diagonal",
+    "add": "Calculate the active part of the one-pair relation, namely the singleton containing 1.",
+    "remove": "Remove the repeated instruction to test zero in the second hint.",
+    "revise": "Write the two distance inequalities for Nearby and mark the failed inequality for the endpoints 0 and 2."
+  },
+  {
+    "page": 122,
+    "title": "A lossless join",
+    "add": "Show the two projected tables alongside the four reconstructed rows.",
+    "remove": "Cut the second verbal example of the fabricated Ada row.",
+    "revise": "State that the displayed input violates the dependency before proving a theorem that assumes it."
+  },
+  {
+    "page": 123,
+    "title": "Two supporting rows",
+    "add": "Print both triples that witness membership in the join, with the shared middle bit aligned.",
+    "remove": "Trim the first hint’s repetition of the Lab definition.",
+    "revise": "Explain why identifying first coordinates in 9.2.2 makes the second supporting row the useful one."
+  },
+  {
+    "page": 124,
+    "title": "Composing relations",
+    "add": "Show two intermediate states contributing Boolean true and arithmetic count two.",
+    "remove": "Remove the repeated question about whether any intermediate index works.",
+    "revise": "Contrast the start-row convention with the column-vector convention used on p. 34."
+  },
+  {
+    "page": 125,
+    "title": "Walk closure",
+    "add": "Draw the chain with three new loops and the new A-to-C arrow distinguished.",
+    "remove": "Trim the second description of minimality.",
+    "revise": "Use a four-item checklist for reflexivity, containment, transitivity and leastness with the corresponding proof locations."
+  },
+  {
+    "page": 126,
+    "title": "Concatenating trips",
+    "add": "Draw x to y followed by a trip ending in the final edge u to z.",
+    "remove": "Remove the hint about keeping the first edge first in 9.4.1.",
+    "revise": "Tell the learner to induct on the second trip because Trip extends a route at its end."
+  },
+  {
+    "page": 127,
+    "title": "Shared labels",
+    "add": "Draw a common witness w with the two arrows that must be chained.",
+    "remove": "Trim the floor-clock analogy until the equivalence laws are established.",
+    "revise": "Specify how to pass from x related to z to y related to z using symmetry and transitivity."
+  },
+  {
+    "page": 128,
+    "title": "Forgetting information",
+    "add": "Map two distinct clock labels to the same parity to witness failure of the converse.",
+    "remove": "Cut the instruction in 9.5.1 that merely repeats the three laws.",
+    "revise": "Name injectivity on the image of f as a sufficient condition for reversing the implication."
+  },
+  {
+    "page": 129,
+    "title": "Resource order",
+    "add": "Draw the two incomparable requests below their join in an order diagram.",
+    "remove": "Shorten the prose repeating both request coordinates from the table.",
+    "revise": "Write the two coordinate inequalities that fail in opposite directions and distinguish antisymmetry from symmetry."
+  },
+  {
+    "page": 130,
+    "title": "Least upper bound",
+    "add": "Compute the simultaneous exclusive requirement (8,13) for comparison with the join (6,9).",
+    "remove": "Trim the repeated scheduling caveat from p. 129.",
+    "revise": "Identify the forward and backward uses of the biconditional from 9.6.1 in the proof of 9.6.2."
+  },
+  {
+    "page": 131,
+    "title": "Changing representatives",
+    "add": "Show both composite routes as four-vertex chains with directional arrows.",
+    "remove": "Remove the sudden shift from roads to floors before the building rule is defined.",
+    "revise": "State explicitly that rooms on one floor communicate in both directions in this example."
+  },
+  {
+    "page": 132,
+    "title": "Component labels",
+    "add": "Give the common membership predicate for rooms 16 and 19.",
+    "remove": "Cut the second definition of a ticket from the workshop opener.",
+    "revise": "Distinguish equality of tickets proved here from antisymmetry of the comparison proved on p. 133."
+  },
+  {
+    "page": 133,
+    "title": "Ordering components",
+    "add": "Construct the witness for reflexivity of a label and prove why the empty predicate fails to qualify.",
+    "remove": "Shorten the abstract repetition of translating comparisons back to reachability.",
+    "revise": "Show how both comparisons in the transitivity step can use the same middle representative."
+  },
+  {
+    "page": 134,
+    "title": "Simple graphs",
+    "add": "Show the directed reports, deleted loop and resulting undirected edge for two stations.",
+    "remove": "Trim the duplicate summary of how one-sided and reciprocal reports become edges.",
+    "revise": "Qualify the opening cut claim by requiring start inside, destination outside and closure under outgoing edges."
+  },
+  {
+    "page": 135,
+    "title": "One-way reports",
+    "add": "Write the exact report rule with x and y before instantiating 7 and 8.",
+    "remove": "Trim the hint that already specifies the symmetry step.",
+    "revise": "Show how the example changes if the model requires reports in both directions."
+  },
+  {
+    "page": 136,
+    "title": "Bipartition",
+    "add": "Add a diagram key stating which four edges force the colors and which edge contradicts them.",
+    "remove": "Remove the overlap between vertices E and D and the caption.",
+    "revise": "Increase the drawing height and separate its caption. Explain why the two-step lemma applies twice."
+  },
+  {
+    "page": 137,
+    "title": "An odd closed walk",
+    "add": "Give a short induction that each successive pair of edges preserves the starting color.",
+    "remove": "Trim the five-cycle argument duplicated between the takeaway and the workshop.",
+    "revise": "Distinguish a closed walk of length five from a cycle with five distinct vertices."
+  },
+  {
+    "page": 138,
+    "title": "Relabeling",
+    "add": "Show the two-by-two adjacency matrices for Up and Down.",
+    "remove": "Cut the repeated verbal description of permuting both axes.",
+    "revise": "Show the intermediate matrix after only a row exchange to reveal the unintended loop."
+  },
+  {
+    "page": 139,
+    "title": "Composing isomorphisms",
+    "add": "Write the composed forward map and reverse map with all source and target types.",
+    "remove": "Move the broad comment on failed candidates to the end of §10.3.",
+    "revise": "Give a two-vertex one-way graph where the closed set forbids travel in just one direction."
+  },
+  {
+    "page": 140,
+    "title": "A separating cut",
+    "add": "Draw odd and even rails as two disconnected chains.",
+    "remove": "Remove the claim in the second hint that guides exclusively toward forward reachability.",
+    "revise": "Match 10.4.2 to the proof by asking which vertices cannot reach y. Give the forward-reachable construction as an alternative."
+  },
+  {
+    "page": 141,
+    "title": "Two cut constructions",
+    "add": "Show why all vertices reachable from x also form a closed separating set, as suggested on p. 140.",
+    "remove": "Trim the repeated definition of route coverage after the lists appear.",
+    "revise": "Explain that the forward and backward certificates can be different if a third vertex is isolated."
+  },
+  {
+    "page": 142,
+    "title": "Tracking edge occurrences",
+    "add": "Write the four ordered pairs emitted by the Euler example alongside the repeated vertices.",
+    "remove": "Cut the advice to sort before stating the relevant permutation equality.",
+    "revise": "Distinguish checking listed arrows for adjacency from verifying vertex coverage in the Hamilton example."
+  },
+  {
+    "page": 143,
+    "title": "A potential bound",
+    "add": "Display the two-edge bound d(z) ≤ d(y) + v ≤ d(x) + u + v.",
+    "remove": "Shorten the route-length contradiction to two incompatible equations for the tail length.",
+    "revise": "Explain how a potential and a route of equal cost bounds certify optimality together."
+  },
+  {
+    "page": 144,
+    "title": "A shortest route",
+    "add": "Tabulate each edge cost, potential increase and slack, giving 0, 0 and 2.",
+    "remove": "Remove the instruction to subtract before checking the inequality if arithmetic is in Nat.",
+    "revise": "Use direct inequalities or signed differences. Truncated subtraction can hide a violated edge constraint."
+  },
+  {
+    "page": 145,
+    "title": "Plane moves",
+    "add": "Draw the three successive changes from the initial point to the closed triangle.",
+    "remove": "Delete the repeated description of the leaf and face increments.",
+    "revise": "State which steps require geometry to pass from an arbitrary connected plane drawing to a derivation of Counts."
+  },
+  {
+    "page": 146,
+    "title": "Face-length bound",
+    "add": "Count both sides of a bridge even when they belong to the same face.",
+    "remove": "Trim the repeated numerical triangle description already tabulated on p. 145.",
+    "revise": "Call 3f ≤ 2e an additional hypothesis and write 4f ≤ 2e explicitly in the second exercise."
+  },
+  {
+    "page": 147,
+    "title": "Two dense candidates",
+    "add": "Give f = 7 and the failed inequality 21 ≤ 20 for the first candidate, parallel to the second.",
+    "remove": "Move the scheduling answer out of the introductory paragraph of §10.8.",
+    "revise": "Separate graph-specific face assumptions from arithmetic consequences. Label the missing embedding argument."
+  },
+  {
+    "page": 148,
+    "title": "Three slots",
+    "add": "Show six consecutive job labels and their repeating residues.",
+    "remove": "Trim the repeated triangle argument by citing 10.2.2.",
+    "revise": "State why excluding two slots also excludes one and how the residue map supplies the matching upper bound."
+  },
+  {
+    "page": 149,
+    "title": "Degrees with multiplicity",
+    "add": "Contrast a loop in a multigraph with its removal in the simple-graph construction on p. 134.",
+    "remove": "Delete the repeated warning about parallel edges.",
+    "revise": "Phrase the roster condition in terms of incident vertex labels so a loop is never mistaken for a request to list its vertex twice."
+  },
+  {
+    "page": 150,
+    "title": "Endpoint increments",
+    "add": "Print the requested degree list [4,2,0] in the prose answer.",
+    "remove": "Trim the instruction to compute a sum already implicit in the question.",
+    "revise": "Show why the increment counts roster occurrences of x, including the case when x is absent."
+  },
+  {
+    "page": 151,
+    "title": "Handshaking",
+    "add": "Work the example with one extra copy of the isolated vertex and then of a nonisolated vertex.",
+    "remove": "Shorten the repeated reminder that parallel edges are allowed.",
+    "revise": "Explain why validity for a full edge list implies validity for every tail even when a vertex becomes isolated."
+  },
+  {
+    "page": 152,
+    "title": "Rooted trees",
+    "add": "Prove uniqueness of the simple root path by tracing where two hypothetical paths diverge and meet.",
+    "remove": "Condense the repeated catalogue of applications.",
+    "revise": "Explicitly distinguish graph-theoretic trees from the finite recursively constructed trees used in this section."
+  },
+  {
+    "page": 153,
+    "title": "Unary links",
+    "add": "Draw the uneven split with each constructor labeled.",
+    "remove": "Trim the phrase that merely repeats the three resulting counts.",
+    "revise": "Place the fork and link contributions to vertices and edges beside the two exercise prompts."
+  },
+  {
+    "page": 154,
+    "title": "Binary interview",
+    "add": "Include the capacities 4 and 16 for depths two and four.",
+    "remove": "Remove the overlap between leaf labels 00 through 11 and the caption.",
+    "revise": "Increase the figure height. Describe the drawn depth-two example first, then connect it to the twenty-case exercise."
+  },
+  {
+    "page": 155,
+    "title": "Depth and capacity",
+    "add": "Draw the asymmetric three-verdict quiz and label its path lengths 1, 2 and 2.",
+    "remove": "Cut the repetition of the depth definition once the paths are labeled.",
+    "revise": "Explain how the maximum of the two subtree heights bounds both children before invoking induction."
+  },
+  {
+    "page": 156,
+    "title": "Sharpness",
+    "add": "Exhibit twenty distinct answers encoded in five bits as a capacity example.",
+    "remove": "Shorten the warning about restricted questions to make room for a concrete restriction.",
+    "revise": "Distinguish a complete shape achieving 32 leaves from an interview that can identify the required twenty cases."
+  },
+  {
+    "page": 157,
+    "title": "Traversal orders",
+    "add": "Write all three example outputs in prose, including the postorder [1,9,4].",
+    "remove": "Cut the repeated verbal instructions about root placement.",
+    "revise": "Draw the two nonisomorphic ordered trees with the same inorder list to isolate the lost information."
+  },
+  {
+    "page": 158,
+    "title": "Reflection and parents",
+    "add": "Display the reversed concatenation with the root singleton in the middle.",
+    "remove": "Trim the second reminder that reflection exchanges children.",
+    "revise": "Qualify strict parent descent as a requirement for each nonroot. The root may store itself."
+  },
+  {
+    "page": 159,
+    "title": "Rank descent",
+    "add": "Show how a bound of d(v) parent steps follows from the same induction.",
+    "remove": "Trim the repeated adjacency caveat after a checklist has been supplied.",
+    "revise": "Separate reaching the root in the pointer system from proving that all selected edges belong to the host graph."
+  },
+  {
+    "page": 160,
+    "title": "A tree certificate",
+    "add": "Prove acyclicity by choosing a highest-rank vertex on a hypothetical undirected cycle. Both incident cycle edges would have to be its one parent edge.",
+    "remove": "Remove any suggestion that ruling out a two-cycle alone excludes all undirected cycles.",
+    "revise": "Show that two distinct selections of one undirected edge imply mutual parents. Exclude the root’s stored pointer."
+  },
+  {
+    "page": 161,
+    "title": "Three stations",
+    "add": "Label the drawn edges a, b and c as well as their costs.",
+    "remove": "Trim the second explanation of why removing an edge leaves a tree.",
+    "revise": "Map each omitted edge to its two retained edges and distinguish the equal-cost alternatives."
+  },
+  {
+    "page": 162,
+    "title": "Optimal deletion",
+    "add": "Write a table of the three costs for 5, 2 and 8 with the minimum marked.",
+    "remove": "Shorten the first hint because the table already illustrates enumeration.",
+    "revise": "Label the two comparisons that require strictness for uniqueness and those that allow ties for optimality."
+  },
+  {
+    "page": 163,
+    "title": "Code trees",
+    "add": "Draw a tree for the words 0, 10 and 11 before introducing slots.",
+    "remove": "Delete the second definition of the number of length-n extensions.",
+    "revise": "Explain the full-branching assumption and use parentheses in 2^(n − k) to identify the whole exponent."
+  },
+  {
+    "page": 164,
+    "title": "Counting extensions",
+    "add": "List the four extensions of 0 at budget three and the two extensions of 10.",
+    "remove": "Cut the hint that already gives the zero-budget branch rule as an answer.",
+    "revise": "Explain why disjoint first bits permit addition and why the height condition prevents premature termination."
+  },
+  {
+    "page": 165,
+    "title": "Kraft equality",
+    "add": "Carry out the division for the example, obtaining 1/2 + 1/4 + 1/4 = 1.",
+    "remove": "Trim the repeated leaf-case description.",
+    "revise": "Distinguish equality for full trees from a prefix-free subset obtained by dropping one codeword. Show the resulting strict inequality."
+  },
+  {
+    "page": 166,
+    "title": "Boolean tables",
+    "add": "Label one row of a two-input table and one entire unary output column.",
+    "remove": "Remove the repeated preview of the adder at the chapter opening.",
+    "revise": "Explain how 01 denotes an input pair in one setting and the complete output pattern of identity in the other."
+  },
+  {
+    "page": 167,
+    "title": "Unary functions",
+    "add": "Give the four functions as a table with columns for their outputs at false and true.",
+    "remove": "Shorten the truth-table enumeration in the prose once the table is present.",
+    "revise": "Show how the two off-diagonal rows certify symmetry before invoking extensionality."
+  },
+  {
+    "page": 168,
+    "title": "Selection and minterms",
+    "add": "Draw the selector with its two branches labeled by the restricted functions.",
+    "remove": "Drop the vague phrase about choosing an entire row.",
+    "revise": "Use exclusive OR to exhibit both a pair of minterms and the corresponding selector expression."
+  },
+  {
+    "page": 169,
+    "title": "A redundant input",
+    "add": "Use F(s,y) = y as a concrete function whose two restrictions coincide.",
+    "remove": "Remove the unsupported quantitative claim about saving every node in a decision diagram.",
+    "revise": "Explain the replacement of the selector by one shared branch and specify when the circuit cost actually drops."
+  },
+  {
+    "page": 170,
+    "title": "The NAND basis",
+    "add": "Derive arbitrary positive arity by repeated selector expansion and give a NAND construction for a constant.",
+    "remove": "Trim the early preview of the shared-wire example on p. 171.",
+    "revise": "Label the exact three gate identities checked here and distinguish the further argument for functional completeness."
+  },
+  {
+    "page": 171,
+    "title": "Shared signals",
+    "add": "Draw the four NAND gates and show both uses of t with a single branching wire.",
+    "remove": "Trim the repeated prose trace for two true inputs once the wires are labeled.",
+    "revise": "Clarify that four gates compute the low bit. Supplying the carry requires its own output circuit."
+  },
+  {
+    "page": 172,
+    "title": "Karnaugh grouping",
+    "add": "Outline the two existing products covering the cells in column 11.",
+    "remove": "Cut the repeated explanation of the third product’s redundancy.",
+    "revise": "Explain the cyclic order 00, 01, 11, 10 and why the first and last columns are adjacent."
+  },
+  {
+    "page": 173,
+    "title": "Essential inputs",
+    "add": "Write the two disagreeing rows side by side, with y and z fixed.",
+    "remove": "Trim the repeated phrase that one witness already excludes deletion.",
+    "revise": "Differentiate showing x is essential from proving a lower bound on gate count."
+  },
+  {
+    "page": 174,
+    "title": "Ripple carry",
+    "add": "Draw the final carry at position three with its place value eight.",
+    "remove": "Cut the repeated verbal expansion of the local conservation law.",
+    "revise": "Label the bit order in the inputs and explain why the displayed output pairs use high bit first."
+  },
+  {
+    "page": 175,
+    "title": "All word lengths",
+    "add": "Show the equation replacing low + 2·carry by the three local inputs inside the full sum.",
+    "remove": "Shorten the repeated two-bit trace if the place values are diagrammed.",
+    "revise": "Clarify that 100 is ordinary written binary and the evaluator returns a number including the final carry."
+  },
+  {
+    "page": 176,
+    "title": "Incoming carry",
+    "add": "Test the claim with a two-bit word of value three, zero addend and incoming carry one.",
+    "remove": "Merge the repeated summaries of the arbitrary-carry induction.",
+    "revise": "Contrast the exact output four with a fixed-width result of zero to identify precisely what the theorem guarantees."
+  },
+  {
+    "page": 177,
+    "title": "Parenthesis grammar",
+    "add": "Prove the prefix invariant by induction on a derivation, simultaneously tracking equality of the final counts.",
+    "remove": "Trim the repeated overview of machine types before introducing grammars.",
+    "revise": "Define the balance of a prefix and show precisely how the word )( fails at its first symbol."
+  },
+  {
+    "page": 178,
+    "title": "Grammar derivations",
+    "add": "Draw the derivations for nesting and joining four symbols side by side.",
+    "remove": "Move the explicit construction out of the first hint.",
+    "revise": "State where induction uses the two separate witnesses in the join case and when either may be zero."
+  },
+  {
+    "page": 179,
+    "title": "One-bit memory",
+    "add": "Label the input and output words of Figure 13.2 as 110 and 101.",
+    "remove": "Remove the repeated claim about unknown start states until the counterexample on p. 181.",
+    "revise": "Align the table with the next example by adding its initial 0 to 0 transition or clearly distinguish the two runs."
+  },
+  {
+    "page": 180,
+    "title": "Signal reconstruction",
+    "add": "Trace undo on the changes 0101 using the same initial false bit.",
+    "remove": "Trim the verbal repetition of the change sequence when the table supplies it.",
+    "revise": "Mark the strengthened hypothesis as applying to every initial bit and specialize it at the recovered x."
+  },
+  {
+    "page": 181,
+    "title": "Resuming recognition",
+    "add": "Display the state at the pause and the state after the suffix as a nested equation.",
+    "remove": "Shorten the repeated explanation of the left fold.",
+    "revise": "Separate execution on any state type from the extra data needed for a finite accepting automaton."
+  },
+  {
+    "page": 182,
+    "title": "Distinguishing suffixes",
+    "add": "Give prefixes 0 and 1 followed by the same suffix 1 in the toggle example.",
+    "remove": "Cut the hint that spells out the complete rewrite in 13.3.2.",
+    "revise": "Explain the extra step from equal final states to identical acceptance under one fixed predicate."
+  },
+  {
+    "page": 183,
+    "title": "Product simulation",
+    "add": "Record the four intermediate state pairs for 1101 and mark the accepting final pair.",
+    "remove": "Move the repeated size bound to the takeaway on p. 184.",
+    "revise": "Clarify the last-bit convention for empty input before tracing the example."
+  },
+  {
+    "page": 184,
+    "title": "Two acceptance rules",
+    "add": "Test a final pair whose first component accepts and whose second rejects.",
+    "remove": "Trim the duplicate statement about unreachable pairs after the simulation proof.",
+    "revise": "Close the product example before introducing a tape configuration. List explicitly which control data are deferred."
+  },
+  {
+    "page": 185,
+    "title": "Writing at a cell",
+    "add": "Draw coordinates −1, 0 and 1 before and after the write with the head marked separately.",
+    "remove": "Remove the repeated description of the stored fields immediately above Config.",
+    "revise": "Distinguish the old head, where the symbol changes, from the new location inspected by the next step."
+  },
+  {
+    "page": 186,
+    "title": "A return and a collision",
+    "add": "Label 0011 as accepted and 00011 as rejected underneath Figure 13.R.",
+    "remove": "Remove the unrestricted claim that every distinct prefix length requires a distinct state.",
+    "revise": "Restrict the argument to all-zero prefixes of different lengths. Give 01 and the empty word as prefixes with identical count balance."
+  },
+  {
+    "page": 187,
+    "title": "Block words",
+    "add": "Show the block criterion at i = 0 and j = 0, including the empty word.",
+    "remove": "Remove the suggestion that a definition of finiteness alone supplies the repetition proof.",
+    "revise": "State repetition as an explicit assumption for 13.R.2 and point to its verification on pp. 202–204."
+  },
+  {
+    "page": 188,
+    "title": "Finite-memory obstruction",
+    "add": "Write the order of quantifiers for two all-zero prefixes and their distinguishing suffix.",
+    "remove": "Cut the repeated claim that every prefix is distinguishable without restating the family.",
+    "revise": "Explain why one fixed suffix can balance just one all-zero length, leaving many other lengths with the same verdict."
+  },
+  {
+    "page": 189,
+    "title": "Order hypotheses",
+    "add": "Give a short example of incomparable points that a constant map can identify when comparability is absent.",
+    "remove": "Trim the repeated account of the chapter’s three topics.",
+    "revise": "Replace “precisely the assumptions required” with a statement of sufficient hypotheses for this argument."
+  },
+  {
+    "page": 190,
+    "title": "Cancellation",
+    "add": "Explain the role of each hypothesis at the exact step where the image would be strictly below itself.",
+    "remove": "Shorten the subtraction hint to a reference to the zero boundary.",
+    "revise": "Show the difference between proving strict preservation for the example and obtaining injectivity by applying the theorem."
+  },
+  {
+    "page": 191,
+    "title": "Bit length",
+    "add": "Add n = 1 to the table to show why the digit count is one greater than the highest index.",
+    "remove": "Move the repeated note about completeness to the end of Appendix A.",
+    "revise": "Mark zero as outside the interval characterization and report the library convention separately."
+  },
+  {
+    "page": 192,
+    "title": "Log intervals",
+    "add": "State the precise standard bounds on Nat.log2 and give a short derivation from repeated halving.",
+    "remove": "Cut the phrase “standard bounds” where it substitutes for an actual implication.",
+    "revise": "Prove uniqueness by disjoint consecutive intervals and show both endpoint comparisons at 1,024."
+  },
+  {
+    "page": 193,
+    "title": "Register invariant",
+    "add": "Show the loop as two lines of pseudocode before its recursive implementation.",
+    "remove": "Trim the repeated verbal account of the contribution of the seed.",
+    "revise": "Use an index diagram for the two bits to mark the change from low-first decoding to high-first processing."
+  },
+  {
+    "page": 194,
+    "title": "Pause and resume",
+    "add": "Split 101 after the first bit and show 1·4 + 1 = 5 for initial register zero.",
+    "remove": "Remove the second instruction to generalize the register from the hint.",
+    "revise": "Write the concatenation formula in full and mark why the suffix length supplies the exponent."
+  },
+  {
+    "page": 195,
+    "title": "A prime beyond a bound",
+    "add": "Prove the equivalence between the bounded divisor test on p. 50 and the all-natural test here.",
+    "remove": "Remove the repeated preview of the recognizer result.",
+    "revise": "Show how bounding a list by its maximum converts the opening question into the quantified theorem."
+  },
+  {
+    "page": 196,
+    "title": "Prime divisor",
+    "add": "Expand the failure of the divisor condition into the existence of an explicit proper divisor.",
+    "remove": "Trim the answer-revealing factorial hint for E.1.2.",
+    "revise": "Separate the two factors 7 and 103 in the example from the general need for only one prime factor."
+  },
+  {
+    "page": 197,
+    "title": "Prime infinitude",
+    "add": "Write the common-divisor argument for the difference of two consecutive multiples, including the case N = 0.",
+    "remove": "Merge the repeated infinitude conclusion and takeaway.",
+    "revise": "Explain how a finite list acquires an upper bound by taking successive maxima, starting at zero."
+  },
+  {
+    "page": 198,
+    "title": "Weighted Pascal rule",
+    "add": "Expand H(n,2) explicitly to show why every old term gains a factor of y.",
+    "remove": "Cut the second explanation of the diagonal once k = n is marked.",
+    "revise": "Identify the variables as natural numbers near the heading. Distinguish the evaluated identity from a formal polynomial equality."
+  },
+  {
+    "page": 199,
+    "title": "The diagonal identity",
+    "add": "Show H(n+1,n+1) = xH(n,n) + yH(n,n) as a displayed step.",
+    "remove": "Delete the duplicated specialization at x = y = 1.",
+    "revise": "Explain how the boundary term vanishes by connecting the local coefficient definition to the one on p. 79."
+  },
+  {
+    "page": 200,
+    "title": "Fibonacci indexing",
+    "add": "Display the aligned first five strip counts and Fibonacci values with the one-position shift explicit.",
+    "remove": "Merge the two accounts of the crossing-domino split.",
+    "revise": "Show how the zero-width case excludes a crossing domino without using negative strip lengths."
+  },
+  {
+    "page": 201,
+    "title": "A Fibonacci rectangle",
+    "add": "Draw the 2 by 3 rectangle extended by a 3 by 3 square to a 3 by 5 rectangle.",
+    "remove": "Trim the repeated assurance that computing the total checks the total.",
+    "revise": "Display the telescoping product identity suggested by the hint beside the geometric induction."
+  },
+  {
+    "page": 202,
+    "title": "A deleted label",
+    "add": "Add a key identifying the removed label and the four retained labels.",
+    "remove": "Remove the collision between the new-label row and the caption of Figure E.4.",
+    "revise": "Increase the drawing height and reserve a separate caption line. Point to p. 119 for the earlier integer conversion of strip counts."
+  },
+  {
+    "page": 203,
+    "title": "Compression",
+    "add": "Draw the output ranges below a and at or above a as disjoint intervals.",
+    "remove": "Shorten the middle-label example already shown in Figure E.4.",
+    "revise": "Treat deletion of the first and last labels explicitly so that an empty interval cannot be mistaken for an extra label."
+  },
+  {
+    "page": 204,
+    "title": "A finite collision",
+    "add": "Give the compressed tail function in symbols and show why the old index is one more than the new index.",
+    "remove": "Trim the repeated assertion that all labels have the correct bound.",
+    "revise": "State the injectivity condition away from the deleted value just before lifting the collision."
+  },
+  {
+    "page": 205,
+    "title": "Reversed words",
+    "add": "Trace the register on 011 to recover three and contrast the direct reading of 110.",
+    "remove": "Move the numeric answer out of the opening paragraph into the example.",
+    "revise": "Place the reversal identity for a head and tail immediately before using the pause law."
+  },
+  {
+    "page": 206,
+    "title": "Input adapter",
+    "add": "Check a concrete base, such as 2, on the high-first exponent 110 to obtain 64 after reversal.",
+    "remove": "Trim the generic closing comment about components.",
+    "revise": "Show where each named decoder equality enters the calculation and where the two reversals cancel."
+  },
+  {
+    "page": 207,
+    "title": "Two short words",
+    "add": "Write i ≤ n − 1 and j ≤ n explicitly to bound each length.",
+    "remove": "Cut the repeated claim that an error exists before the colliding prefixes are constructed.",
+    "revise": "Qualify the title by naming the equal-count language. State that a start state implies n positive."
+  },
+  {
+    "page": 208,
+    "title": "One-state machine",
+    "add": "Work through the two possible accepting sets and identify which of the empty word and 0 fails in each.",
+    "remove": "Shorten the second hint so that choosing the failed word remains the challenge.",
+    "revise": "Clarify that the state count is a bound on available states and unreachable states cause no difficulty."
+  },
+  {
+    "page": 209,
+    "title": "Order of quantifiers",
+    "add": "Display “for every machine there exists a word” next to the explicit length bound and the two-case choice.",
+    "remove": "Merge the short-input summary and takeaway, which repeat the link to §1.5.",
+    "revise": "Explain why no fixed word can defeat every accepting set by considering always-accept and always-reject choices."
+  },
+  {
+    "page": 210,
+    "title": "Verification",
+    "add": "Add the source revision, expected declaration count, meaning of the axiom report and a sample successful replay line.",
+    "remove": "Delete the inline copy of the three commands already in the code block.",
+    "revise": "Distinguish a source build, an assumption check, kernel replay and an editorial comparison with the printed claims."
+  },
+  {
+    "page": 211,
+    "title": "Index A to F",
+    "add": "Add entries for absorption, antisymmetry, Boolean data and the conditional probability table.",
+    "remove": "Remove initial articles from sort keys so the first eleven titles spread across their actual subjects.",
+    "revise": "Point Bijection to its definition on p. 27 as well as p. 80. Add the covariance calculation on p. 101."
+  },
+  {
+    "page": 212,
+    "title": "Index F to S",
+    "add": "Add separate entries for least upper bound, preimage, projection and resolution.",
+    "remove": "Combine the duplicate memory-bank entries and consolidate the two entries for the finite pigeonhole argument.",
+    "revise": "Distinguish the join of tables on p. 122 from the join of resource requests on p. 129."
+  },
+  {
+    "page": 213,
+    "title": "Index S to W",
+    "add": "Add entries for transitivity, uniform witness, vacuous truth, walk and zero-mass conditioning.",
+    "remove": "Merge the repeated strong-induction entries across the page break.",
+    "revise": "Point truncated subtraction to the example on p. 3 and the worked counterexample on p. 191, with a return link to the course map."
+  }
+]

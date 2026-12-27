@@ -28,6 +28,9 @@ import catalog
 import library
 
 import year2
+import algebra_site
+import finite_site
+import complex_site
 import third_year
 from study_site import stage_courses
 import json
@@ -51,9 +54,9 @@ BOOKS = {
     "Operators": ("Linear_Algebra_with_Lean4.pdf", 260, 9),
     "Physics": ("Physics_in_Lean.pdf", physics.PAGES, 48),
     "Manifolds": ("Manifolds.pdf", 24, 14),
-    "AbstractAlgebra": ("AbstractAlgebra.pdf", 23, 18),
-    "FiniteProbability": ("FiniteProbability.pdf", 22, 15),
-    "ComplexPlane": ("ComplexPlane.pdf", 23, 14),
+    "AbstractAlgebra": ("AbstractAlgebra.pdf", algebra_site.EDITION["pages"], 18),
+    "FiniteProbability": ("FiniteProbability.pdf", finite_site.EDITION["pages"], len(finite_site.EDITION["chapters"])),
+    "ComplexPlane": ("ComplexPlane.pdf", 42, 24),
     "NumericalLinearAlgebra": ("NumericalLinearAlgebra.pdf", 20, 15),
     "LinearOptimization": ("LinearOptimization.pdf", 19, 13),
     "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 222, 23),
@@ -187,8 +190,9 @@ def verify():
                 raise ValueError(f"Incomplete chapter links in {module}")
             if f"study/Year3/#{module}/0" not in doc.links or f"verification/#{module}" not in doc.links:
                 raise ValueError(f"Missing study or verification link in {module}")
+        verification_page = algebra_site.EDITION["verification"] if module == "AbstractAlgebra" else pages
         if module in year2.SEMESTERS and (len(page_links) != count + 3 or
-                                          sorted(set(page_links)) != page_links or page_links[-1] != pages):
+                                          sorted(set(page_links)) != page_links or page_links[-1] != verification_page):
             raise ValueError(f"Incomplete lesson links in {module}")
         print(f"{module}: {len(page_links)} page links")
     for name in ["build/pdf.min.mjs", "build/pdf.worker.min.mjs", "LICENSE"]:
@@ -199,8 +203,10 @@ def verify():
 if __name__ == "__main__":
     if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
+    finite_checks = finite_site.preflight()
     BOOKS.update(year4.books())
     modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
+                     | set(year2.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
@@ -211,7 +217,7 @@ if __name__ == "__main__":
     workshops = first_year.check_workshops()
     linear_report = check_linear.check()
     physics_report = physics.check()
-    year2.check()
+    second_year = year2.check()
     report = third_year.audit()
     fourth_year = year4.audit()
     if os.name == "nt":
@@ -224,6 +230,8 @@ if __name__ == "__main__":
     stage_sources()
     import complex_analysis_site
     complex_analysis_site.stage(OUT, fourth_year["ComplexAnalysis"])
+    algebra_site.stage(OUT, second_year)
+    complex_site.stage(OUT, second_year)
     stage_courses(OUT, report)
     linear_site.stage(OUT, linear_report)
     first_site.stage(OUT, "Geometry")
@@ -236,6 +244,7 @@ if __name__ == "__main__":
         route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
         BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))
     stage_reader()
+    finite_site.stage(OUT, finite_checks)
     library.build(OUT, BOOKS)
     check_linear.check_downloads(OUT)
     verify()

@@ -228,7 +228,7 @@ class Edition:
         label = next((k for k in KEYS if v.startswith(k + ". ")), "")
         lines = flow(v, R - L)
         if self.module == "ComplexAnalysis":
-            from complex_figures import FIGURES, draw
+            from complex_analysis_figures import FIGURES, draw
             item = FIGURES.get(self.n)
             if item and v.startswith(item[0]):
                 cap = flow(item[2], R - L, "Sans", 10.4)

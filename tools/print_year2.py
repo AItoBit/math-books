@@ -267,6 +267,10 @@ def algebra_index(c, title, accent, entries, at, first, start):
 
 
 def print_book(module, preview=False):
+    if module == "FiniteProbability":
+        import sys
+        from print_finite import render
+        return render(sys.modules[__name__], preview)
     semester = SEMESTERS[module]
     src = read(module)
     entries = inspect(module, src)
@@ -406,9 +410,8 @@ if __name__ == "__main__":
     parser.add_argument("modules", nargs="*")
     args = parser.parse_args()
     for name, font in FONTS.items():
-        file = args.fonts / (font + ".ttf")
-        if name == "title" and not file.exists():
-            file = args.fonts / "SourceSerif4-Regular.ttf"
-        fm.registerFont(TTFont(name, str(file)))
+        if name == "title" and not (args.fonts / (font+".ttf")).exists():
+            font = FONTS["text"]
+        fm.registerFont(TTFont(name, str(args.fonts / (font + ".ttf"))))
     for module in args.modules or SEMESTERS:
         print_book(module, args.preview)

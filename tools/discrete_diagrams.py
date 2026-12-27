@@ -7,8 +7,13 @@ NAVY, SEA, RUST, PAPER = "#143449", "#006b65", "#9d432e", "#edf5f2"
 DIAGRAMS = {"1.8","4.5","5.2","6.5","10.2","11.2","11.5","13.R","E.4"}
 
 
+def height(key):
+    """Use actual diagram bounds, independent of the number of data rows."""
+    return {"5.2":110,"10.2":88,"11.2":86,"E.4":88,"4.5":95}.get(key,25*len(TABLES[key]["cells"]))
+
+
 def draw(c, x0, y0, key):
-    h = len(TABLES[key]["cells"])*25
+    h = height(key)
     c.saveState()
     c.translate(x0,y0-h)
     c.setFillColor(HexColor(PAPER))
@@ -47,6 +52,10 @@ def draw(c, x0, y0, key):
             dot(x,y,col,5)
             dot(x+136,y,col,5,True)
             text(x+68,y-5,f"k = {i}",col,10)
+        for i in range(5):
+            line(460+10*i,61,465+10*i,61,SEA,2)
+        dot(460,61,SEA,5)
+        text(485,54,"k = 3",SEA,10)
     if key=="4.5":
         for i in range(8):
             x=120+49*i
@@ -57,6 +66,10 @@ def draw(c, x0, y0, key):
                 text(x,38+k*26,val,"#ffffff")
         for y,s in zip([16,38,64],["Lane","Stride 3","Stride 2"]):
             text(52,y,s)
+        for i in range(4):
+            x=120+49*i
+            text(x,85,f"{i} • {i+4}",RUST,10)
+        text(52,85,"Same bank",RUST,10)
     if key=="5.2":
         for i in range(3):
             y=20+30*i
@@ -78,7 +91,7 @@ def draw(c, x0, y0, key):
         for x,t in [(94,"2 tiles"),(224,"0 tiles"),(387,"3 tiles")]:
             text(x,68,t)
     if key=="10.2":
-        pts=[(27,38),(77,13),(137,21),(137,56),(77,62)]
+        pts=[(27,44),(77,18),(137,26),(137,61),(77,67)]
         for i,(x,y) in enumerate(pts):
             line(x,y,*pts[(i+1)%5],NAVY if i!=4 else RUST,1.5 if i!=4 else 3.5)
         for i,(x,y) in enumerate(pts):
@@ -97,10 +110,11 @@ def draw(c, x0, y0, key):
         text(377,31,"Two questions give four leaves.")
         text(377,51,"A fifth outcome needs more depth.",RUST)
     if key=="11.5":
-        for x,y,a,b,w in [(52,80,132,17,7),(132,17,212,80,7),(52,80,212,80,3)]:
+        for x,y,a,b,w,name in [(52,80,132,17,7,"b"),(132,17,212,80,7,"c"),(52,80,212,80,3,"a")]:
             line(x,y,a,b,SEA if w==3 else NAVY,3 if w==3 else 1.6)
             dot(x,y)
-            text((x+a)/2,(y+b)/2-8,w,RUST)
+            text((x+a)/2+(-12 if name=="b" else 12 if name=="c" else 0),(y+b)/2-8,f"{name} = {w}",RUST)
+        dot(212,80)
         text(365,38,"Keep the edge of cost 3.")
         text(365,60,"Either edge of cost 7 completes the tree.")
     if key=="13.R":

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The arrow 02 goes against the boundary traversal. Subtracting three faces sets the first entry to zero.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M35.00 166.00L192.00 166.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M192.00 166.00L184.83 162.45" stroke="#006D68" stroke-width="1.8"/>
+<path d="M192.00 166.00L184.83 169.55" stroke="#006D68" stroke-width="1.8"/>
+<path d="M193.00 160.00L116.00 38.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M116.00 38.00L116.82 45.96" stroke="#006D68" stroke-width="1.8"/>
+<path d="M116.00 38.00L122.83 42.17" stroke="#006D68" stroke-width="1.8"/>
+<path d="M32.00 160.00L108.00 38.00" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M108.00 38.00L101.20 42.21" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M108.00 38.00L107.22 45.96" stroke="#B6432C" stroke-width="1.8"/>
+<text x="21" y="177" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<text x="206" y="177" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<text x="112" y="28" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">2</text>
+<text x="112" y="187" font-family="sans-serif" font-size="13" fill="#006D68" font-weight="600" text-anchor="middle">+ 01</text>
+<text x="38" y="92" font-family="sans-serif" font-size="13" fill="#B6432C" font-weight="600" text-anchor="middle">− 02</text>
+<text x="183" y="92" font-family="sans-serif" font-size="13" fill="#006D68" font-weight="600" text-anchor="middle">+ 12</text>
+<text x="349" y="54" font-family="sans-serif" font-size="18" fill="#162F43" font-weight="600" text-anchor="middle">(3, −1, 4)</text>
+<path d="M349.00 67.00L349.00 96.00" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M349.00 96.00L352.55 88.83" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M349.00 96.00L345.45 88.83" stroke="#B6432C" stroke-width="1.8"/>
+<text x="349" y="119" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">subtract  (3, −3, 3)</text>
+<path d="M349.00 131.00L349.00 157.00" stroke="#006D68" stroke-width="1.8"/>
+<path d="M349.00 157.00L352.55 149.83" stroke="#006D68" stroke-width="1.8"/>
+<path d="M349.00 157.00L345.45 149.83" stroke="#006D68" stroke-width="1.8"/>
+<text x="349" y="182" font-family="sans-serif" font-size="18" fill="#006D68" font-weight="600" text-anchor="middle">(0, 2, 1)</text>
+</svg>

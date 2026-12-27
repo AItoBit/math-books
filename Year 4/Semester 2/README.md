@@ -9,11 +9,11 @@ Each English textbook pairs the mathematical argument with an executable Lean 4 
 | Course | PDF | Chapters | Numbered results | Exercises | Workshops | Source and offline reader |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | [Algebraic Topology](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/) | [222 pages](AlgebraicTopology_Lean4.pdf) | 23 | 186 | 46 | 23 | [Project](AlgebraicTopology_Project.zip) |
-| [Functional Analysis](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/) | [151 pages](FunctionalAnalysis_Lean4.pdf) | 16 | 123 | 32 | 16 | [Project](FunctionalAnalysis_Project.zip) |
+| [Functional Analysis](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/) | [159 pages](FunctionalAnalysis_Lean4.pdf) | 17 | 130 | 34 | 17 | [Project](FunctionalAnalysis_Project.zip) |
 | [Nonlinear Dynamics and Chaos](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/) | [146 pages](NonlinearDynamics_Lean4.pdf) | 15 | 119 | 30 | 15 | [Project](NonlinearDynamics_Project.zip) |
 | [Sampling Techniques](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/) | [113 pages](SamplingTechniques_Lean4.pdf) | 12 | 90 | 24 | 12 | [Project](SamplingTechniques_Project.zip) |
 
-The 518 results include 67 worked examples, 132 exercises and 66 workshops. Each exercise and workshop has a hint and a full solution. Scope notes distinguish general results from computations in a specific model.
+The 525 results include 68 worked examples, 134 exercises and 67 workshops. Each exercise and workshop has a hint and a full solution. Scope notes distinguish general results from computations in a specific model.
 
 ## Read and explore
 
@@ -21,7 +21,7 @@ Extract a project and open the file ending in `_Study.html` in a browser. Use th
 
 ## Check the proofs
 
-Each archive is an independent project with its own Lean 4.28.0 toolchain and pinned Mathlib dependency. The main Lean module interleaves native Verso documentation with definitions and proofs. Open the extracted project as a separate workspace. Run these commands there.
+Functional Analysis uses the same Lean 4.36.0 module in the root build and in the project archive. The other three archives use Lean 4.28.0. Each project pins Mathlib. The main Lean module interleaves native Verso documentation with definitions and proofs. Open the extracted project as a separate workspace. Run these commands there.
 
 ```sh
 lake update
@@ -62,24 +62,27 @@ The register in `verification/register.csv` connects PDF pages to Lean names, so
 
 ## [Functional Analysis](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/)
 
-[Study mode](https://aitobit.github.io/math-books/study/FunctionalAnalysis/) · [PDF](FunctionalAnalysis_Lean4.pdf) · [Verso module](../../MathBooks/FunctionalAnalysis.lean) · [Checked Mathlib source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean)
+[Study mode](https://aitobit.github.io/math-books/study/FunctionalAnalysis/) · [PDF](FunctionalAnalysis_Lean4.pdf) · [Verso module](../../MathBooks/FunctionalAnalysis.lean) · [Proof index](https://aitobit.github.io/math-books/verification/FunctionalAnalysis/)
 
-- [1. Metrics and balls](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=1) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=8) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L55)
-- [2. Cauchy sequences and completeness](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=2) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=16) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L226)
-- [3. Contractions and fixed points](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=3) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=24) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L388)
-- [4. Normed spaces](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=4) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=32) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L563)
-- [5. The operator norm](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=5) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=40) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L727)
-- [6. Extending functionals](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=6) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=48) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L894)
-- [7. Baire and uniform boundedness](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=7) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=56) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1061)
-- [8. Open maps and closed graphs](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=8) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=66) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1284)
-- [9. Real inner products](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=9) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=76) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1477)
-- [10. Orthogonal projection](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=10) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=85) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1650)
-- [11. Riesz representation and adjoints](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=11) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=94) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L1834)
-- [12. Self-adjoint operators and eigenvectors](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=12) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=104) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2033)
-- [13. Spectrum and resolvent](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=13) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=113) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2210)
-- [14. Compact operators](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=14) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=121) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2318)
-- [15. Unbounded diagonal operators](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=15) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=129) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2444)
-- [16. Two observables in the plane](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/?chapter=16) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=138) · [Lean](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean#L2643)
+The 17 chapters include 17 examples, 34 solved exercises and 17 workshops. Chapter 17 combines error bounds, compact eigenspaces and a truncation counterexample.
+
+- [1. Metrics and balls](https://aitobit.github.io/math-books/read/functional-analysis/1/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=8) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L46)
+- [2. Cauchy sequences and completeness](https://aitobit.github.io/math-books/read/functional-analysis/2/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=16) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L231)
+- [3. Contractions and fixed points](https://aitobit.github.io/math-books/read/functional-analysis/3/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=24) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L409)
+- [4. Normed spaces](https://aitobit.github.io/math-books/read/functional-analysis/4/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=32) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L602)
+- [5. The operator norm](https://aitobit.github.io/math-books/read/functional-analysis/5/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=40) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L782)
+- [6. Extending functionals](https://aitobit.github.io/math-books/read/functional-analysis/6/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=48) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L965)
+- [7. Baire and uniform boundedness](https://aitobit.github.io/math-books/read/functional-analysis/7/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=56) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L1152)
+- [8. Open maps and closed graphs](https://aitobit.github.io/math-books/read/functional-analysis/8/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=66) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L1397)
+- [9. Real inner products](https://aitobit.github.io/math-books/read/functional-analysis/9/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=76) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L1608)
+- [10. Orthogonal projection](https://aitobit.github.io/math-books/read/functional-analysis/10/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=85) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L1801)
+- [11. Riesz representation and adjoints](https://aitobit.github.io/math-books/read/functional-analysis/11/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=94) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L2001)
+- [12. Self-adjoint operators and eigenvectors](https://aitobit.github.io/math-books/read/functional-analysis/12/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=104) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L2222)
+- [13. Spectrum and resolvent](https://aitobit.github.io/math-books/read/functional-analysis/13/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=113) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L2425)
+- [14. Compact operators](https://aitobit.github.io/math-books/read/functional-analysis/14/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=121) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L2563)
+- [15. Unbounded diagonal operators](https://aitobit.github.io/math-books/read/functional-analysis/15/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=129) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L2711)
+- [16. Two observables in the plane](https://aitobit.github.io/math-books/read/functional-analysis/16/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=138) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L2932)
+- [17. When approximations survive](https://aitobit.github.io/math-books/read/functional-analysis/17/) · [Study](https://aitobit.github.io/math-books/study/FunctionalAnalysis/?page=147) · [Lean](../../MathBooks/FunctionalAnalysis.lean#L3147)
 
 ## [Nonlinear Dynamics and Chaos](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/)
 
@@ -122,9 +125,19 @@ The register in `verification/register.csv` connects PDF pages to Lean names, so
 
 - **[Algebraic Topology · proof seminar](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/)** ([PDF](TopologySeminar.pdf)) ([Lean source](../../MathBooks/TopologySeminar.lean))
 - **[Complex Analysis](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/)** ([PDF](ComplexAnalysis.pdf)) ([Lean source](../../MathBooks/ComplexAnalysis.lean))
-- **[Measure and Integration](https://aitobit.github.io/math-books/MathBooks/MeasureIntegration/)** ([PDF](MeasureIntegration.pdf)) ([Lean source](../../MathBooks/MeasureIntegration.lean))
-- **[Smooth Manifolds](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/)** ([PDF](SmoothManifolds.pdf)) ([Lean source](../../MathBooks/SmoothManifolds.lean))
+- **[Measure and Integration](https://aitobit.github.io/math-books/MathBooks/MeasureIntegration/)** ([57-page PDF](MeasureIntegration.pdf)) ([Lean source](../../MathBooks/MeasureIntegration.lean)) ([Read](https://aitobit.github.io/math-books/read/measure-integration/)) ([Proof index](https://aitobit.github.io/math-books/verification/MeasureIntegration/)) ([EPUB](https://aitobit.github.io/math-books/read/measure-integration/MeasureIntegration.epub))
+- **[Smooth Manifolds](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/)** ([PDF](SmoothManifolds.pdf)) ([Lean source](../../MathBooks/SmoothManifolds.lean)) ([Read by chapter](https://aitobit.github.io/math-books/read/smooth-manifolds/)) ([Proof index](https://aitobit.github.io/math-books/verification/SmoothManifolds/))
 - **[Stochastic Processes](https://aitobit.github.io/math-books/MathBooks/StochasticProcesses/)** ([PDF](StochasticProcesses.pdf)) ([Lean source](../../MathBooks/StochasticProcesses.lean))
+
+### Measure and Integration
+
+Follow the moving counter in Chapter 3, then compare the two orders of integration in Chapter 5. The 12 chapters contain 93 named proofs, including 17 examples, 24 exercises and 12 workshops. The three definitions in Chapter 1 are counted separately. The [declaration map](measure-index.json) links each declaration to its printed page. The web index joins this map to the axiom report for the current build.
+
+### Algebraic Topology proof seminar
+
+[Read the five chapters](https://aitobit.github.io/math-books/read/topology-seminar/) · [Proof index](https://aitobit.github.io/math-books/verification/TopologySeminar/) · [Print edition](TopologySeminar.pdf)
+
+The geometry route joins Chapters 1, 2 and 5. The algebra route joins Chapters 1, 3 and 4. Both routes use the retraction equation from the first chapter. The book includes 14 exercises and five workshops with hints, solutions and Lean proofs. The [page review](../../audits/TopologySeminar.md) records the changes requested for the old edition. The [statement review](../../audits/TopologySeminar-correspondence.md) compares the new prose with its 62 declarations.
 
 ## Study routes for the five Lean 4.36 courses
 

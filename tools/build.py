@@ -29,6 +29,10 @@ import catalog
 import library
 
 import year2
+import manifolds_site
+import algebra_site
+import finite_site
+import complex_site
 import third_year
 from study_site import stage_courses
 import json
@@ -51,14 +55,14 @@ BOOKS = {
     "Geometry": ("Geometry_in_Lean_4.pdf", first_courses.info("Geometry")["pages"], 8),
     "Operators": ("Linear_Algebra_with_Lean4.pdf", 260, 9),
     "Physics": ("Physics_in_Lean.pdf", physics.PAGES, 48),
-    "Manifolds": ("Manifolds.pdf", 24, 14),
-    "AbstractAlgebra": ("AbstractAlgebra.pdf", 23, 18),
-    "FiniteProbability": ("FiniteProbability.pdf", 22, 15),
-    "ComplexPlane": ("ComplexPlane.pdf", 23, 14),
+    "Manifolds": ("Manifolds.pdf", json.loads(manifolds_site.MAP.read_text(encoding="utf-8"))["pages"], 26),
+    "AbstractAlgebra": ("AbstractAlgebra.pdf", algebra_site.EDITION["pages"], 18),
+    "FiniteProbability": ("FiniteProbability.pdf", finite_site.EDITION["pages"], len(finite_site.EDITION["chapters"])),
+    "ComplexPlane": ("ComplexPlane.pdf", 42, 24),
     "NumericalLinearAlgebra": ("NumericalLinearAlgebra.pdf", 20, 15),
     "LinearOptimization": ("LinearOptimization.pdf", 19, 13),
     "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 222, 23),
-    "FunctionalAnalysis": ("FunctionalAnalysis_Lean4.pdf", 151, 16),
+    "FunctionalAnalysis": ("FunctionalAnalysis_Lean4.pdf", functional_analysis.PAGES, functional_analysis.CHAPTERS),
     "NonlinearDynamics": ("NonlinearDynamics_Lean4.pdf", 146, 15),
     "SamplingTechniques": ("SamplingTechniques_Lean4.pdf", 113, 12),
 }
@@ -66,7 +70,7 @@ BOOKS = {
 # Only stage the reviewed reader and its matching source from each pinned archive.
 STUDY = {
     "AlgebraicTopology": "0931137c56ca95550cb91b589b8afa1b4e8c19568459a633627ee9a26027673e",
-    "FunctionalAnalysis": "f1aed39b92c18108cee1182f423211690abac3168bb51d3cc703e171f4590498",
+    "FunctionalAnalysis": "87bdfaa6ee756248612836418b10e335316e91855c76c188750730b1516698c5",
     "NonlinearDynamics": "4a0b7e5c521c1ac1897d672bdf20ffc10608b3a98401bcbb165672e47f3ff344",
     "SamplingTechniques": "f0583b3d4c0288e5a97ab7507750f26666aac304fde70aef1e2ab42df5a53bb6",
 }
@@ -188,8 +192,9 @@ def verify():
                 raise ValueError(f"Incomplete chapter links in {module}")
             if f"study/Year3/#{module}/0" not in doc.links or f"verification/#{module}" not in doc.links:
                 raise ValueError(f"Missing study or verification link in {module}")
+        verification_page = algebra_site.EDITION["verification"] if module == "AbstractAlgebra" else pages
         if module in year2.SEMESTERS and (len(page_links) != count + 3 or
-                                          sorted(set(page_links)) != page_links or page_links[-1] != pages):
+                                          sorted(set(page_links)) != page_links or page_links[-1] != verification_page):
             raise ValueError(f"Incomplete lesson links in {module}")
         print(f"{module}: {len(page_links)} page links")
     for name in ["build/pdf.min.mjs", "build/pdf.worker.min.mjs", "LICENSE"]:
@@ -200,15 +205,10 @@ def verify():
 if __name__ == "__main__":
     if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
+    finite_checks = finite_site.preflight()
     BOOKS.update(year4.books())
-    # Check the migrated course and expose the elaborated types to reviewers.
-    subprocess.run(["lake", "exe", "cache", "get", *functional_analysis.dependencies()], cwd=ROOT, check=True)
-    subprocess.run(["lake", "build", "MathBooks.FunctionalAnalysis"], cwd=ROOT, check=True)
-    targets = re.findall(r"^(?:theorem|lemma) (\w+)", functional_analysis.SOURCE.read_text(), re.M)
-    commands = "import MathBooks.FunctionalAnalysis\n" + "".join(
-        f"#check @MathBooks.FunctionalAnalysis.{n}\n#print axioms MathBooks.FunctionalAnalysis.{n}\n" for n in targets)
-    subprocess.run(["lake", "env", "lean", "--stdin"], input=commands, text=True, cwd=ROOT, check=True)
     modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
+                     | set(year2.dependencies()) | set(functional_analysis.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
@@ -219,9 +219,10 @@ if __name__ == "__main__":
     workshops = first_year.check_workshops()
     linear_report = check_linear.check()
     physics_report = physics.check()
-    year2.check()
+    second_year = year2.check()
     report = third_year.audit()
     year4.audit()
+    functional_analysis.audit()
     if os.name == "nt":
         # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro
         # needs LEAN_EXPORTING for its two functions to appear in the DLL.
@@ -230,6 +231,10 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    manifolds_site.stage(OUT, second_year)
+    algebra_site.stage(OUT, second_year)
+    complex_site.stage(OUT, second_year)
+    functional_analysis.stage(OUT)
     stage_courses(OUT, report)
     linear_site.stage(OUT, linear_report)
     first_site.stage(OUT, "Geometry")
@@ -242,6 +247,7 @@ if __name__ == "__main__":
         route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
         BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))
     stage_reader()
+    finite_site.stage(OUT, finite_checks)
     library.build(OUT, BOOKS)
     check_linear.check_downloads(OUT)
     verify()

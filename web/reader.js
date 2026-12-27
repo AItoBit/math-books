@@ -40,6 +40,27 @@
     figure.append(diagram);
     (sources[0].closest("p") || sources[0]).after(figure);
     const audit = document.createElement("a");
+    if (moduleName === "TopologySeminar") {
+      const index = document.createElement("a");
+      index.href = "verification/TopologySeminar/";
+      index.textContent = "Proof index";
+      sources.at(-1).after(" · ", index);
+      for (const h of headings) {
+        const number = parseInt(h.textContent, 10);
+        if (!number) continue;
+        const plate = document.createElement("figure");
+        const img = document.createElement("img");
+        img.src = "books/TopologySeminar-" + number + ".svg";
+        img.alt = ["Retraction after a section", "Cancel a common return journey",
+          "Oriented edges and a normalized chain", "Commuting boundary maps",
+          "Diagonal and off-diagonal uses of interchange"][number-1];
+        img.width = 472;
+        img.height = 210;
+        plate.className = "course-plate";
+        plate.append(img);
+        h.after(plate);
+      }
+    }
     audit.href = "year4-axioms.json";
     audit.textContent = "Axiom report (JSON)";
     sources.at(-1).after(" · ", audit);

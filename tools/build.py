@@ -50,7 +50,7 @@ BOOKS = {
     "Geometry": ("Geometry_in_Lean_4.pdf", first_courses.info("Geometry")["pages"], 8),
     "Operators": ("Linear_Algebra_with_Lean4.pdf", 260, 9),
     "Physics": ("Physics_in_Lean.pdf", physics.PAGES, 48),
-    "Manifolds": ("Manifolds.pdf", 24, 14),
+    "Manifolds": ("Manifolds.pdf", 199, 26),
     "AbstractAlgebra": ("AbstractAlgebra.pdf", 23, 18),
     "FiniteProbability": ("FiniteProbability.pdf", 22, 15),
     "ComplexPlane": ("ComplexPlane.pdf", 23, 14),
@@ -200,7 +200,7 @@ if __name__ == "__main__":
     if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
-    modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
+    modules = sorted(set(year2.dependencies()) | set(year4.dependencies()) | set(third_year.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)

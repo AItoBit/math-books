@@ -310,6 +310,6 @@ def render(info, typography):
         out.showPage()
     out.save()
     route = dict(chapters=starts,index=idx,pages=ver,source=sha256(src.encode()).hexdigest(),
-                 pdf=sha256(DEST.read_bytes()).hexdigest(),results=names,subjects=sub,workshops=work)
+                 pdf=sha256(DEST.read_bytes()).hexdigest(),declarations=names,subjects=sub,workshops=work)
     (ROOT/'tools/print-map/Probability.json').write_text(json.dumps(route,indent=2)+'\n')
     print(f'{len(names)} results, {ver} pages, {len(workshops)} workshops')

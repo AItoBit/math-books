@@ -6,8 +6,8 @@
 | --- | ---: | ---: | --- | --- | --- |
 | [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 13 | 106 | [52 pages](Curves.pdf) | [Source](../../MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
 | [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 20 | 129 | [73 pages](Fourier.pdf) | [Source](../../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
-| [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 11 | 117 | [53 pages](Numerical.pdf) | [Source](../../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
-| [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 14 | 86 | [41 pages](Operations.pdf) | [Source](../../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
+| [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 11 | 142 | [70 pages](Numerical.pdf) | [Source](../../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
+| [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 14 | 115 | [55 pages](Operations.pdf) | [Source](../../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
 | [Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/) | 12 | 89 | [62 pages](Inference.pdf) | [Source](../../MathBooks/Inference.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0) |
 
 ## Differential Geometry of Curves and Surfaces
@@ -55,34 +55,34 @@ The revised volume contains 15 examples, 24 exercises and 20 workshops. Each of 
 
 ## Numerical Analysis
 
-1. [Error budgets and scalar equations](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=1) · [PDF p. 4](Numerical.pdf#page=4) · [7 results](https://aitobit.github.io/math-books/verification/#Numerical-1)
-2. [Interpolation, differences and quadrature](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=2) · [PDF p. 8](Numerical.pdf#page=8) · [6 results](https://aitobit.github.io/math-books/verification/#Numerical-2)
-3. [Time steps and perturbations](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=3) · [PDF p. 12](Numerical.pdf#page=12) · [6 results](https://aitobit.github.io/math-books/verification/#Numerical-3)
-4. [Linear solves, iteration and fitting](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=4) · [PDF p. 15](Numerical.pdf#page=15) · [8 results](https://aitobit.github.io/math-books/verification/#Numerical-4)
-5. [Spectral estimates and nonlinear updates](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=5) · [PDF p. 20](Numerical.pdf#page=20) · [6 results](https://aitobit.github.io/math-books/verification/#Numerical-5)
-6. [Boundary data and grid equations](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=6) · [PDF p. 23](Numerical.pdf#page=23) · [6 results](https://aitobit.github.io/math-books/verification/#Numerical-6)
-7. [Certificates from endpoint data](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=7) · [PDF p. 26](Numerical.pdf#page=26) · [13 results](https://aitobit.github.io/math-books/verification/#Numerical-7)
-8. [Polynomial algorithms and cancellation](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=8) · [PDF p. 31](Numerical.pdf#page=31) · [13 results](https://aitobit.github.io/math-books/verification/#Numerical-8)
-9. [Comparing root algorithms with exact fractions](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=9) · [PDF p. 36](Numerical.pdf#page=36) · [15 results](https://aitobit.github.io/math-books/verification/#Numerical-9)
-10. [A global convergence proof for square roots](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=10) · [PDF p. 42](Numerical.pdf#page=42) · [20 results](https://aitobit.github.io/math-books/verification/#Numerical-10)
-11. [Error ratios and stopping indices](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=11) · [PDF p. 47](Numerical.pdf#page=47) · [17 results](https://aitobit.github.io/math-books/verification/#Numerical-11)
+1. [Error budgets and scalar equations](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=1) · [PDF p. 4](Numerical.pdf#page=4) · [11 results](https://aitobit.github.io/math-books/verification/#Numerical-1)
+2. [Interpolation, differences and quadrature](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=2) · [PDF p. 10](Numerical.pdf#page=10) · [9 results](https://aitobit.github.io/math-books/verification/#Numerical-2)
+3. [Time steps and perturbations](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=3) · [PDF p. 15](Numerical.pdf#page=15) · [8 results](https://aitobit.github.io/math-books/verification/#Numerical-3)
+4. [Linear solves, iteration and fitting](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=4) · [PDF p. 20](Numerical.pdf#page=20) · [10 results](https://aitobit.github.io/math-books/verification/#Numerical-4)
+5. [Spectral estimates and nonlinear updates](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=5) · [PDF p. 26](Numerical.pdf#page=26) · [8 results](https://aitobit.github.io/math-books/verification/#Numerical-5)
+6. [Boundary data and grid equations](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=6) · [PDF p. 30](Numerical.pdf#page=30) · [8 results](https://aitobit.github.io/math-books/verification/#Numerical-6)
+7. [Certificates from endpoint data](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=7) · [PDF p. 35](Numerical.pdf#page=35) · [15 results](https://aitobit.github.io/math-books/verification/#Numerical-7)
+8. [Polynomial algorithms and cancellation](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=8) · [PDF p. 41](Numerical.pdf#page=41) · [15 results](https://aitobit.github.io/math-books/verification/#Numerical-8)
+9. [Comparing root algorithms with exact fractions](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=9) · [PDF p. 47](Numerical.pdf#page=47) · [16 results](https://aitobit.github.io/math-books/verification/#Numerical-9)
+10. [A global convergence proof for square roots](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=10) · [PDF p. 54](Numerical.pdf#page=54) · [23 results](https://aitobit.github.io/math-books/verification/#Numerical-10)
+11. [Error ratios and stopping indices](https://aitobit.github.io/math-books/MathBooks/Numerical/?chapter=11) · [PDF p. 61](Numerical.pdf#page=61) · [19 results](https://aitobit.github.io/math-books/verification/#Numerical-11)
 
 ## Operations Research
 
-1. [Decisions under measurement error](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=1) · [PDF p. 4](Operations.pdf#page=4) · [2 results](https://aitobit.github.io/math-books/verification/#Operations-1)
-2. [A production bound and its price](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=2) · [PDF p. 5](Operations.pdf#page=5) · [4 results](https://aitobit.github.io/math-books/verification/#Operations-2)
-3. [Following an edge](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=3) · [PDF p. 7](Operations.pdf#page=7) · [3 results](https://aitobit.github.io/math-books/verification/#Operations-3)
-4. [Shipments and networks](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=4) · [PDF p. 9](Operations.pdf#page=9) · [3 results](https://aitobit.github.io/math-books/verification/#Operations-4)
-5. [Decisions in stages](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=5) · [PDF p. 11](Operations.pdf#page=11) · [2 results](https://aitobit.github.io/math-books/verification/#Operations-5)
-6. [Switches, exclusions and search](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=6) · [PDF p. 13](Operations.pdf#page=13) · [5 results](https://aitobit.github.io/math-books/verification/#Operations-6)
-7. [Games and the price of information](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=7) · [PDF p. 15](Operations.pdf#page=15) · [4 results](https://aitobit.github.io/math-books/verification/#Operations-7)
-8. [Repeated decisions and state probabilities](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=8) · [PDF p. 17](Operations.pdf#page=17) · [4 results](https://aitobit.github.io/math-books/verification/#Operations-8)
-9. [Inventory and nonlinear costs](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=9) · [PDF p. 19](Operations.pdf#page=19) · [2 results](https://aitobit.github.io/math-books/verification/#Operations-9)
-10. [Simulating a single server](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=10) · [PDF p. 21](Operations.pdf#page=21) · [4 results](https://aitobit.github.io/math-books/verification/#Operations-10)
-11. [Reading a feasible polygon](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=11) · [PDF p. 23](Operations.pdf#page=23) · [14 results](https://aitobit.github.io/math-books/verification/#Operations-11)
-12. [Turning capacities into decisions](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=12) · [PDF p. 27](Operations.pdf#page=27) · [21 results](https://aitobit.github.io/math-books/verification/#Operations-12)
-13. [Reading prices from an optimal basis](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=13) · [PDF p. 32](Operations.pdf#page=32) · [10 results](https://aitobit.github.io/math-books/verification/#Operations-13)
-14. [A finite test for an entire set of optima](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=14) · [PDF p. 36](Operations.pdf#page=36) · [8 results](https://aitobit.github.io/math-books/verification/#Operations-14)
+1. [Decisions under measurement error](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=1) · [PDF p. 4](Operations.pdf#page=4) · [5 results](https://aitobit.github.io/math-books/verification/#Operations-1)
+2. [A production bound and its price](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=2) · [PDF p. 6](Operations.pdf#page=6) · [7 results](https://aitobit.github.io/math-books/verification/#Operations-2)
+3. [Following an edge](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=3) · [PDF p. 9](Operations.pdf#page=9) · [6 results](https://aitobit.github.io/math-books/verification/#Operations-3)
+4. [Shipments and networks](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=4) · [PDF p. 12](Operations.pdf#page=12) · [5 results](https://aitobit.github.io/math-books/verification/#Operations-4)
+5. [Decisions in stages](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=5) · [PDF p. 15](Operations.pdf#page=15) · [5 results](https://aitobit.github.io/math-books/verification/#Operations-5)
+6. [Switches, exclusions and search](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=6) · [PDF p. 18](Operations.pdf#page=18) · [7 results](https://aitobit.github.io/math-books/verification/#Operations-6)
+7. [Games and the price of information](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=7) · [PDF p. 21](Operations.pdf#page=21) · [6 results](https://aitobit.github.io/math-books/verification/#Operations-7)
+8. [Repeated decisions and state probabilities](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=8) · [PDF p. 24](Operations.pdf#page=24) · [6 results](https://aitobit.github.io/math-books/verification/#Operations-8)
+9. [Inventory and nonlinear costs](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=9) · [PDF p. 27](Operations.pdf#page=27) · [3 results](https://aitobit.github.io/math-books/verification/#Operations-9)
+10. [Simulating a single server](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=10) · [PDF p. 30](Operations.pdf#page=30) · [6 results](https://aitobit.github.io/math-books/verification/#Operations-10)
+11. [Reading a feasible polygon](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=11) · [PDF p. 33](Operations.pdf#page=33) · [16 results](https://aitobit.github.io/math-books/verification/#Operations-11)
+12. [Turning capacities into decisions](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=12) · [PDF p. 38](Operations.pdf#page=38) · [23 results](https://aitobit.github.io/math-books/verification/#Operations-12)
+13. [Reading prices from an optimal basis](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=13) · [PDF p. 44](Operations.pdf#page=44) · [11 results](https://aitobit.github.io/math-books/verification/#Operations-13)
+14. [A finite test for an entire set of optima](https://aitobit.github.io/math-books/MathBooks/Operations/?chapter=14) · [PDF p. 49](Operations.pdf#page=49) · [9 results](https://aitobit.github.io/math-books/verification/#Operations-14)
 
 ## Statistical Inference
 

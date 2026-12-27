@@ -49,9 +49,9 @@
   ],
   "index": 280,
   "pages": 286,
-  "source": "66476d7426201a4a7581973d555fa0a6a70ab1ada510d6d5767997e0e10f0ab2",
-  "pdf": "d28cffa080f1a58b5f23ecf6281fd20b1495cf18618ea6a1020d2706d368bdd3",
-  "results": {
+  "source": "d324248e3620709974b6b04cda613d119c3d9791f2cf877fc2a65a2aed869aae",
+  "pdf": "039d6d1bf377862af77f06befc95e0fc1e30cc00a74b2cc22ee707df214e8e71",
+  "declarations": {
     "complement_mass": 6,
     "overlap_balance": 6,
     "countable_subadditivity": 6,

@@ -60,11 +60,11 @@ models in Chapters 20–33. Chapters 34–40 add transforms and densities.
 Continue with Chapters 41–46 for concentration, Markov chains and random
 walks. The notation in that part starts afresh with finite sums.
 
-Reading routes. For a measure theory course read Chapters 1–14 in order.
-For statistical limits take Chapters 1–5, 16 and 17. Compare the finite
-variance estimate in Chapter 42 with the weaker moment assumptions in
-Chapter 16. For decisions under uncertainty read Chapters 1–4, 6, 15 and
-18. For the detector problem read Chapters 1, 2, 7, 12 and 19.
+Reading routes. For a measure theory course read Chapters 1–14 in order. For
+statistical limits take Chapters 1–5, 16 and 17. Compare the finite variance
+estimate in Chapter 42 with the weaker moment assumptions in Chapter 16. For
+decisions under uncertainty read Chapters 1–4, 6, 15 and 18. For the detector
+problem read Chapters 1, 2, 7, 12 and 19.
 
 Prerequisites. We use sets, functions, sequences, real limits and basic topology.
 The Borel sets of a metric space form the smallest σ-algebra containing the open sets.
@@ -3915,10 +3915,10 @@ fail independently?
 
 Solution. Write A and B for availability. The intersection estimate uses only
 their two individual rates. Substituting lower bounds into terms with positive
-signs preserves the direction of the estimate. P(A ∩ B) ≥ P(A) + P(B) − 1 ≥ ((35
-+ 32 − 40)/40) = (27/40). This guarantees simultaneous service even when
-failures are related. Both rates must refer to the same experiment for the
-intersection to describe a single request.
+signs preserves the direction of the estimate. P(A ∩ B) ≥ P(A) + P(B) − 1 ≥ ((35 +
+32 − 40)/40) = (27/40). This guarantees simultaneous service even when failures
+are related. Both rates must refer to the same experiment for the intersection to
+describe a single request.
 
 Reading note. A change of denominator between the two reports could invalidate
 the model before any arithmetic begins.
@@ -4321,20 +4321,20 @@ of opening has disappeared, yet the photograph still answers the question.
 
 In general let a items be marked and b unmarked, all individually
 distinguishable. Choose an unordered sample of n ≤ a + b distinct items
-uniformly. Thus every set of size n has probability 1/(((a + b)/n)). Write K for
+uniformly. Thus every set of size n has probability 1/C(a + b, n). Write K for
 the number of marks selected. Its law is called hypergeometric. Denote the
 probability of K = k by H\_(a,b,n)(k).
 
-The symbol ((m/j)) counts j-element subsets of an m-element set and equals zero
-if j > m. There is one empty subset. These conventions let us keep impossible
-cases in a sum without changing its value.
+The binomial coefficient C(m, j), read “m choose j”, counts j-element subsets of
+an m-element set and equals zero if j > m. There is one empty subset. These
+conventions let us keep impossible cases in a sum without changing its value.
 
 Scope. Uniform subsets, with distinct items and 0 ≤ n ≤ a + b.
 -/
 
 /-!
 Lemma. Erasing order. For integers 0 ≤ k ≤ n, express the number of unordered
-selections in factorials. Write n! = n(n − 1)⋯1, with 0! = 1. ((n/k)) =
+selections in factorials. Write n! = n(n − 1)⋯1, with 0! = 1. C(n, k) =
 (n!/(k!(n − k)!)).
 
 Proof. Arrange all n items in a row. There are n choices for the first place, n
@@ -4355,8 +4355,8 @@ theorem sampleFactorial {n k : ℕ} (h : k ≤ n) :
   Nat.cast_choose ℝ h
 
 /-!
-Lemma. Count the same sample twice. For all nonnegative integers a,b,n, show
-that ∑\[k = 0 … n\] ((a/k))((b/(n − k))) = (((a + b)/n)).
+Lemma. Count the same sample twice. For all nonnegative integers a,b,n, show that
+∑\[k = 0 … n\] C(a, k) C(b, n − k) = C(a + b, n).
 
 Proof. Count the size-n subsets of a population split into two labelled groups.
 Forgetting the groups immediately gives the right side. To count while
@@ -4383,10 +4383,10 @@ natural number.
 
 Proof. If k > n, the count is impossible. Otherwise choose k marked and n − k
 unmarked items. The two selections recover the sample uniquely. Uniformity gives
-H\_(a,b,n)(k) = ((((a/k))((b/(n − k))))/((((a + b)/n)))). The denominator is
-positive because a sample of size n exists. Both numerator factors are
-nonnegative counts, and each is positive exactly when its group has enough
-members. This gives both directions of the criterion.
+H\_(a,b,n)(k) = C(a, k) C(b, n − k) / C(a + b, n). The denominator is positive
+because a sample of size n exists. Both numerator factors are nonnegative counts,
+and each is positive exactly when its group has enough members. This gives both
+directions of the criterion.
 
 Reading note. Lean subtracts natural numbers with a floor at zero. The explicit
 test k ≤ n prevents an impossible count from being mistaken for a request for
@@ -4415,10 +4415,10 @@ on 0,…,n sum to one.
 
 Proof. There is a single sample space for all the values of k, so every fraction
 has the same denominator. Factor it out of the sum. ∑\[k = 0 … n\] H\_(a,b,n)(k) =
-((∑\[k = 0 … n\] ((a/k))((b/(n − k))))/((((a + b)/n)))). The numerator is exactly
-the split count just proved. Replacing it by (((a + b)/n)) gives one because the
-sample-size hypothesis makes this integer positive. Every summand is
-nonnegative, being a count divided by that same positive integer.
+(∑\[k = 0 … n\] C(a, k) C(b, n − k)) / C(a + b, n). The numerator is exactly the
+split count just proved. Replacing it by C(a + b, n) gives one because the
+sample-size hypothesis makes this integer positive. Every summand is nonnegative,
+being a count divided by that same positive integer.
 
 Reading note. This also checks the empty sample. Its mass is concentrated at k =
 0, even when the population itself is empty.
@@ -4465,10 +4465,10 @@ b draws without replacement, allowing n > b.
 Hint. A successful sample lies entirely within one of the two groups.
 
 Solution. To avoid marks, choose all n items from the b unmarked ones. Among the
-(((a + b)/n)) equally likely samples this gives H\_(a,b,n)(0) = ((((b/n)))/((((a
-+ b)/n)))). In the full formula the missing factor is ((a/0)) = 1, since there
-is just one way to select no marked items. For n > b the numerator vanishes
-automatically. For n = 0 it agrees with the denominator.
+C(a + b, n) equally likely samples this gives H\_(a,b,n)(0) = C(b, n) / C(a + b,
+n). In the full formula the missing factor is C(a, 0) = 1, since there is just one
+way to select no marked items. For n > b the numerator vanishes automatically. For
+n = 0 it agrees with the denominator.
 
 Reading note. The algebraic simplification in Lean holds even for an impossible
 sample size. Only valid sample sizes carry the stated probability
@@ -4486,11 +4486,11 @@ of the groups gives H\_(a,b,n)(k) = H\_(b,a,n)(n − k).
 Hint. Track the same physical sample after recolouring all the labels.
 
 Solution. Every sample has size n. Thus exactly k marked objects in the original
-labelling means exactly n − k in the reversed labelling, and conversely.
-Changing the labels leaves the uniform distribution on subsets untouched.
-Algebraically, on the right the chosen group sizes are n − k and n − (n − k) =
-k. The numerator is therefore ((b/(n − k)))((a/k)). The two factors have simply
-exchanged places. The total population is still a + b.
+labelling means exactly n − k in the reversed labelling, and conversely. Changing
+the labels leaves the uniform distribution on subsets untouched. Algebraically, on
+the right the chosen group sizes are n − k and n − (n − k) = k. The numerator is
+therefore C(b, n − k) C(a, k). The two factors have simply exchanged places. The
+total population is still a + b.
 
 Reading note. This symmetry is useful when one group is much smaller. It can
 turn a long lower-tail sum into a short calculation with the opposite colour and
@@ -4510,12 +4510,12 @@ of a mark on the next draw with the original first-draw chance.
 Hint. Compare the two fractions by cross multiplication. Determine the sign of
 each denominator first.
 
-Solution. Given the first mark, the remaining population has a − 1 marks among a
-+ b − 1 items. The next item is uniform among these remaining items. Compare (a
-− 1)/(a + b − 1) with a/(a + b). The denominators are positive, and the
-difference of the cross products is a(a + b − 1) − (a − 1)(a + b) = b > 0. The
-conditional chance is strictly smaller. Lean proves the fraction comparison even
-for real counts satisfying the same inequalities.
+Solution. Given the first mark, the remaining population has a − 1 marks among a +
+b − 1 items. The next item is uniform among these remaining items. Compare (a −
+1)/(a + b − 1) with a/(a + b). The denominators are positive, and the difference
+of the cross products is a(a + b − 1) − (a − 1)(a + b) = b > 0. The conditional
+chance is strictly smaller. Lean proves the fraction comparison even for real
+counts satisfying the same inequalities.
 
 Reading note. The strictness uses the presence of unmarked items. It is the
 removal of one mark that creates this dependence between consecutive draws.
@@ -4543,7 +4543,7 @@ independent trials with the same p, let K be their sum. Its law is binomial.
 Every string with k successes has probability pᵏ(1 − p)^(n − k) by independence.
 Choosing their k positions specifies the entire string.
 
-Write B\_(n,p)(k) = ((n/k))pᵏ(1 − p)^(n − k) for 0 ≤ k ≤ n, and set B\_(n,p)(k) =
+Write B\_(n,p)(k) = C(n, k)pᵏ(1 − p)^(n − k) for 0 ≤ k ≤ n, and set B\_(n,p)(k) =
 0 for k > n. A factor with exponent zero equals one, including at a boundary
 parameter. An empty set of required outcomes contributes no restriction.
 
@@ -4555,7 +4555,7 @@ Lemma. Recover a single trial. For one trial, verify the two masses B\_(1,p)(0) 
 1 − p and B\_(1,p)(1) = p.
 
 Proof. The event K = 0 requires the sole trial to fail. In the counting formula
-its success positions form the empty set, so ((1/0)) = 1. The success factor has
+its success positions form the empty set, so C(1, 0) = 1. The success factor has
 exponent zero and the failure factor has exponent one. Multiplying gives 1 − p.
 The event K = 1 requires the sole trial to succeed. Its set of success positions
 is the full set and again there is exactly one choice. The factors now
@@ -4575,8 +4575,8 @@ lemma binSingle (p : ℝ) :
 
 /-!
 Theorem. Impossible counts have zero mass. Assume 0 ≤ p ≤ 1. For every pair of
-natural numbers n,k, the mass B\_(n,p)(k) is nonnegative. It vanishes whenever k
-> n.
+natural numbers n,k, the mass B\_(n,p)(k) is nonnegative. It vanishes whenever k >
+n.
 
 Proof. Both p and 1 − p are nonnegative. Raising either to a natural power
 preserves nonnegativity. The remaining factor is the number of k-element subsets
@@ -4606,7 +4606,7 @@ the binomial weights from 0 to n is one.
 Proof. Expand the product of n identical factors p + (1 − p). A term is obtained
 by choosing the first summand from some factors and the second from all others.
 If exactly k factors supply the first summand, its value is pᵏ(1 − p)^(n − k).
-There are ((n/k)) choices yielding this contribution. ∑\[k = 0 … n\] B\_(n,p)(k) =
+There are C(n, k) choices yielding this contribution. ∑\[k = 0 … n\] B\_(n,p)(k) =
 (p + (1 − p))ⁿ = 1. The empty product also equals one. Lean reads the binomial
 theorem backwards to collect the sum into a power.
 
@@ -4625,11 +4625,11 @@ Example. Two missing reports. Four reports are independently lost with
 probability 1/4 each. Compute the probability that exactly two reports are lost.
 
 Proof. Label a loss by 1. A specific pattern, for example 1001, prescribes two
-losses and two deliveries. Independence gives it probability (1/4)²(3/4)² =
-9/256. There are ((4/2)) = 6 ways to place the two loss symbols. The patterns
-are disjoint, so we add their probabilities. B\_(4,1/4)(2) = 6((1/4))²((3/4))² =
-(27/128). The formula already includes losses in nonconsecutive time slots. No
-extra case for separated losses is needed.
+losses and two deliveries. Independence gives it probability (1/4)²(3/4)² = 9/256.
+There are C(4, 2) = 6 ways to place the two loss symbols. The patterns are
+disjoint, so we add their probabilities. B\_(4,1/4)(2) = 6(1/4)²(3/4)² = (27/128).
+The formula already includes losses in nonconsecutive time slots. No extra case
+for separated losses is needed.
 
 Reading note. A common network outage could introduce dependence. A measured
 loss rate for each individual slot would then leave the joint pattern
@@ -4649,9 +4649,9 @@ success.
 Solution. The same string records k successes and n − k failures. Exchanging the
 labels changes the success probability to 1 − p. In the new expression the
 previous success factor is recovered because 1 − (1 − p) = p and n − (n − k) =
-k. B\_(n,1 − p)(n − k) = ((n/(n − k)))(1 − p)^(n − k)pᵏ. Taking complements of
+k. B\_(n,1 − p)(n − k) = C(n, n − k)(1 − p)^(n − k)pᵏ. Taking complements of
 subsets pairs each choice of n − k positions with exactly one choice of k
-positions. Thus the coefficient is ((n/k)). Exchanging the order of the two
+positions. Thus the coefficient is C(n, k). Exchanging the order of the two
 power factors proves the claim.
 
 Reading note. At p = 1/2 this comparison takes place within a single
@@ -4670,8 +4670,8 @@ Lemma. Mark a distinguished success. For natural n,k prove the identity (k +
 
 Proof. For k > n both masses vanish. Otherwise count sets of k + 1 positions
 equipped with one distinguished member. Choosing the set and then its special
-member gives (k + 1)(((n + 1)/(k + 1))). Choosing that member first and taking
-the remaining positions from the other n gives (n + 1)((n/k)). The two
+member gives (k + 1)C(n + 1, k + 1). Choosing that member first and taking
+the remaining positions from the other n gives (n + 1)C(n, k). The two
 constructions describe exactly the same marked sets. Multiply this equality by
 p^(k + 1)(1 − p)^(n − k) and separate one factor of p on the right. This
 produces the stated masses. The argument involves no division by p.
@@ -4864,10 +4864,10 @@ Example. A successful fourth call. Each call succeeds independently with
 probability 1/5. What is the probability that the first successful call is the
 fourth?
 
-Proof. The variable counts failures. A first success on call four therefore
-means K = 3. The calls must follow one particular pattern, three failures and
-then one success. Each failure has probability 4/5, so the product is w\_(1/5)(3)
-= ((4/5))³(1/5) = (64/625). The mass w\_(1/5)(4) would instead require four
+Proof. The variable counts failures. A first success on call four therefore means
+K = 3. The calls must follow one particular pattern, three failures and then one
+success. Each failure has probability 4/5, so the product is w\_(1/5)(3) =
+(4/5)³(1/5) = (64/625). The mass w\_(1/5)(4) would instead require four
 unsuccessful calls before a successful fifth call. Writing the pattern down
 removes any ambiguity about the index.
 
@@ -4980,12 +4980,12 @@ is nonnegative.
 
 Proof. First recall why the exponential is positive. Multiplying its two
 absolutely convergent series and grouping by total degree gives eˣe^(y) = ∑\[n ≥
-0\] ∑\[k = 0 … n\] ((xᵏy^(n − k))/(k!(n − k)!)) = ∑\[n ≥ 0\] (((x + y)ⁿ)/n!) = e^(x +
-y). The inner equality is the binomial theorem divided by n!. Absolute
+0\] ∑\[k = 0 … n\] ((xᵏy^(n − k))/(k!(n − k)!)) = ∑\[n ≥ 0\] (((x + y)ⁿ)/n!) =
+e^(x + y). The inner equality is the binomial theorem divided by n!. Absolute
 convergence allows the grouping since the corresponding product with |x|,|y| is
-finite. Thus e^(−r)e^(r) = e⁰ = 1, and e^(r) is positive by its series for r ≥
-0. Finally rᵏ is nonnegative and k! is positive. Multiplying their quotient by
-the positive exponential proves the sign claim.
+finite. Thus e^(−r)e^(r) = e⁰ = 1, and e^(r) is positive by its series for r ≥ 0.
+Finally rᵏ is nonnegative and k! is positive. Multiplying their quotient by the
+positive exponential proves the sign claim.
 
 Reading note. When r = 0, the convention 0⁰ = 1 gives all the mass to the zero
 count.
@@ -5045,12 +5045,12 @@ lemma poisStep (r : ℝ) (k : ℕ) :
 
 /-!
 Lemma. Separate a fixed total. For 0 ≤ k ≤ n, establish the factorization
-Pᵣ(k)P\_(s)(n − k) = ((e^(−(r + s)))/n!)((n/k))rᵏs^(n − k).
+Pᵣ(k)P\_(s)(n − k) = ((e^(−(r + s)))/n!)C(n, k)rᵏs^(n − k).
 
 Proof. Insert the two masses. The exponential factors depend only on r and s and
 multiply to e^(−(r + s)). The remaining denominator is k!(n − k)!. Multiply its
 reciprocal by n!/n!, which equals one since the factorial is positive. (1/(k!(n
-− k)!)) = (1/n!) (n!/(k!(n − k)!)) = (1/n!)((n/k)). Combining these factors
+− k)!)) = (1/n!) (n!/(k!(n − k)!)) = (1/n!)C(n, k). Combining these factors
 gives the desired expression. The hypothesis on k justifies the factorial
 formula for the coefficient.
 
@@ -5075,7 +5075,7 @@ mass P\_(r + s)(n).
 Proof. If the first count is k, the second must be n − k. These cases are
 disjoint, and the joint mass in each case is the product by independence. Factor
 each product using the preceding lemma. ∑\[k = 0 … n\] Pᵣ(k)P\_(s)(n − k) =
-((e^(−(r + s)))/n!)∑\[k = 0 … n\] ((n/k))rᵏs^(n − k). The last sum is (r + s)ⁿ by
+((e^(−(r + s)))/n!)∑\[k = 0 … n\] C(n, k)rᵏs^(n − k). The last sum is (r + s)ⁿ by
 the binomial theorem. Substituting it gives P\_(r + s)(n). Lean verifies the
 entire convolution identity for the two mass functions.
 
@@ -5168,8 +5168,7 @@ Hint. Omit the zero term, replace k by j + 1, and apply the one-step recursion
 before passing to the limit.
 
 Solution. The initial contribution is 0Pᵣ(0) = 0. For every finite cutoff m + 1,
-the weighted terms from one up to that cutoff satisfy ∑\[j = 0 … m\] (j + 1)Pᵣ(j +
-1) = r∑\[j = 0 … m\] Pᵣ(j). The sum on the right tends to one before
+the weighted terms from one up to that cutoff satisfy ∑\[j = 0 … m\] (j + 1)Pᵣ(j + 1) = r∑\[j = 0 … m\] Pᵣ(j). The sum on the right tends to one before
 multiplication by r. Consequently the weighted sum converges to r. Restoring the
 zero term leaves the limit unchanged.
 
@@ -5300,8 +5299,7 @@ theorem clockSplitPair (r p : ℝ) {k n : ℕ} (h : k ≤ n) :
     _ = _ := by rw [hr]; ring
 
 /-!
-Theorem. Given the total, where were the arrivals? Assume a > 0, u,v ≥ 0, u + v
-> 0. Given n arrivals over adjacent windows of lengths u,v, prove that the first
+Theorem. Given the total, where were the arrivals? Assume a > 0, u,v ≥ 0, u + v > 0. Given n arrivals over adjacent windows of lengths u,v, prove that the first
 count has mass B\_(n,u/(u + v))(k) for 0 ≤ k ≤ n.
 
 Proof. Write r = a(u + v) and p = u/(u + v). Then rp = au and r(1 − p) = av. The
@@ -5336,9 +5334,8 @@ compute the probability that precisely one came during the first hour.
 Proof. The first window has length one and the second has length three. A first
 count of one together with the total of three forces a second count of two. Use
 the conditional law with p = 1/(1 + 3). ((C₂(1,1)C₂(3,2))/(C₂(4,3))) =
-B\_(3,1/4)(1) = 3⋅(1/4)((3/4))² = (27/64). The coefficient three counts the ways
-to assign one of the three arrivals to the shorter interval under that binomial
-law.
+B\_(3,1/4)(1) = 3⋅(1/4)(3/4)² = (27/64). The coefficient three counts the ways to
+assign one of the three arrivals to the shorter interval under that binomial law.
 
 Reading note. The denominator is essential. The numerator alone gives the
 probability of both specified counts before we learn the total.
@@ -5715,8 +5712,8 @@ Example. Revisiting the contract. A payment is 8 with probability 2/5 and −2
 otherwise. Calculate its variance.
 
 Proof. The weighted mean is (2/5)8 + (3/5)(−2) = 2. Subtract that value from the
-two payments. Their deviations are 6 and −4, so the squared errors are 36 and
-16. V(X) = (2/5)⋅36 + (3/5)⋅16 = (120/5) = 24. Each squared error uses the same
+two payments. Their deviations are 6 and −4, so the squared errors are 36 and 16.
+V(X) = (2/5)⋅36 + (3/5)⋅16 = (120/5) = 24. Each squared error uses the same
 outcome weight as the original payment. This is a direct evaluation of the
 definition, which is also the route followed below.
 
@@ -6557,9 +6554,8 @@ at t and Gₖ′(t) = G\_(k + 1)(t).
 
 Proof. Hold the outcome i fixed and write x = X(i). The coefficient wᵢxᵏ is
 constant with respect to t. Differentiating the exponential by the chain rule
-gives (d/dt)(wᵢxᵏeᵗˣ) = wᵢxᵏeᵗˣx = wᵢx^(k + 1)eᵗˣ. Every term has this
-derivative. The derivative of the finite sum is their sum, which is exactly G\_(k
-+ 1)(t).
+gives (d/dt)(wᵢxᵏeᵗˣ) = wᵢxᵏeᵗˣx = wᵢx^(k + 1)eᵗˣ. Every term has this derivative.
+The derivative of the finite sum is their sum, which is exactly G\_(k + 1)(t).
 
 Reading note. In Lean, HasDerivAt specifies the derivative and proves that it
 exists. This matters because the derivative operator by itself has a default
@@ -6710,7 +6706,7 @@ Hint. Put eᵗᵏ into the same power as pᵏ.
 
 Solution. At count k the weight of the exponential is B\_(n,p)(k)eᵗᵏ. Use eᵗᵏ =
 (eᵗ)ᵏ to combine the count-dependent factors into a single power. M\_(X)(t) = ∑\[k
-= 0 … n\] ((n/k))(peᵗ)ᵏ(1 − p)^(n − k). This is the binomial theorem applied to
+= 0 … n\] C(n, k)(peᵗ)ᵏ(1 − p)^(n − k). This is the binomial theorem applied to
 peᵗ and 1 − p. Their sum raised to the nth power therefore gives the transform.
 For n = 0 the product is empty and the answer is one.
 
@@ -7332,12 +7328,12 @@ theorem wait_median (r : ℝ) (hr : 0 < r) :
 Lemma. Why factorials appear in waiting times. For a unit-rate exponential wait
 and a nonnegative integer n, prove that the raw moment ∫₀^(∞)e⁻ˣxⁿ dx equals n!.
 
-Proof. Call the integral Iₙ. At n = 0, the exponential tail formula gives I₀ =
-1. For n ≥ 1 integrate by parts on \[0,B\], differentiating xⁿ and integrating
-e⁻ˣ. The lower boundary term vanishes and the upper one is −Bⁿe^(−B). It tends
-to zero since e^(B) ≥ B^(n + 1)/(n + 1)! for B > 0 by the exponential series.
-Passing to the limit yields Iₙ = nI\_(n − 1). Starting from one, this recurrence
-gives Iₙ = n! and also proves convergence by induction.
+Proof. Call the integral Iₙ. At n = 0, the exponential tail formula gives I₀ = 1.
+For n ≥ 1 integrate by parts on \[0,B\], differentiating xⁿ and integrating e⁻ˣ.
+The lower boundary term vanishes and the upper one is −Bⁿe^(−B). It tends to zero
+since e^(B) ≥ B^(n + 1)/(n + 1)! for B > 0 by the exponential series. Passing to
+the limit yields Iₙ = nI\_(n − 1). Starting from one, this recurrence gives Iₙ =
+n! and also proves convergence by induction.
 
 Reading note. Lean uses the same integral under its usual name, Γ(n + 1). The
 library’s factorial identity supplies the recurrence calculation.
@@ -8063,11 +8059,10 @@ takes several stages to complete may have a much smaller chance of finishing
 immediately. Multiplying the exponential curve by a positive power of time gives
 a way to model that delay.
 
-For a shape parameter α > 0 define Euler’s gamma integral Γ(α) = ∫₀^(∞)e⁻ˣx^(α −
-1) dx. The unit-rate gamma model has density g\_(α)(x) = e⁻ˣx^(α − 1)/Γ(α) on x >
+For a shape parameter α > 0 define Euler’s gamma integral Γ(α) = ∫₀^(∞)e⁻ˣx^(α − 1) dx. The unit-rate gamma model has density g\_(α)(x) = e⁻ˣx^(α − 1)/Γ(α) on x >
 0, with zero mass elsewhere. The familiar unit-rate exponential occurs at shape
-one. Positive real powers of a positive base are interpreted through x^(s) =
-e^(s log x).
+one. Positive real powers of a positive base are interpreted through x^(s) = e^(s
+log x).
 
 We will see how to compute an entire range of moments with one integral.
 Negative orders are especially informative because they give high weight to
@@ -8083,10 +8078,9 @@ integrable over x > 0 and its integral Γ(α) is strictly positive.
 
 Proof. On 0 < x ≤ 1 the integrand is at most x^(α − 1). This power has integral
 1/α there because its exponent exceeds −1. For the other end, choose a positive
-integer n > α. The exponential series gives eˣ ≥ xⁿ/n! for x ≥ 1. Thus e⁻ˣx^(α −
-1) ≤ n! x^(α − 1 − n). The exponent on the right is strictly less than −1, so
-the tail converges. Finally the integrand is continuous and positive on \[1,2\],
-hence contributes strictly positive area.
+integer n > α. The exponential series gives eˣ ≥ xⁿ/n! for x ≥ 1. Thus e⁻ˣx^(α − 1) ≤ n! x^(α − 1 − n). The exponent on the right is strictly less than −1, so the
+tail converges. Finally the integrand is continuous and positive on \[1,2\], hence
+contributes strictly positive area.
 
 Reading note. The two estimates address different risks. Rapid decay at infinity
 alone cannot settle integrability at zero.
@@ -8128,9 +8122,9 @@ theorem gamma_law (a : ℝ) (ha : 0 < a) :
     rw [integral_div, ← Real.Gamma_eq_integral ha, div_self hp.ne']
 
 /-!
-Theorem. A shift in the shape computes moments. For real s with α + s > 0 and α
-> 0, show that the moment of order s of a gamma variable with shape α equals Γ(α
-+ s)/Γ(α) and is positive.
+Theorem. A shift in the shape computes moments. For real s with α + s > 0 and α >
+0, show that the moment of order s of a gamma variable with shape α equals Γ(α +
+s)/Γ(α) and is positive.
 
 Proof. Multiply the density by x^(s). For x > 0 the product rule for real powers
 gives x^(s)x^(α − 1) = x^(α + s − 1). Hence E\[X^(s)\] = (1/(Γ(α)))∫₀^(∞)e⁻ˣx^(α +
@@ -8163,8 +8157,8 @@ theorem gamma_moment (a s : ℝ) (ha : 0 < a) (hs : 0 < a+s) :
 /-!
 Lemma. Advancing the shape by one. Prove Γ(α + 1) = αΓ(α) for every α > 0.
 
-Proof. In the integral of e⁻ˣx^(α), differentiate x^(α) and integrate e⁻ˣ. For 0
-< δ < B, integration by parts gives ∫\_(δ)^(B)e⁻ˣx^(α) dx = \[−e⁻ˣx^(α)\]\_(δ)^(B) +
+Proof. In the integral of e⁻ˣx^(α), differentiate x^(α) and integrate e⁻ˣ. For 0 <
+δ < B, integration by parts gives ∫\_(δ)^(B)e⁻ˣx^(α) dx = \[−e⁻ˣx^(α)\]\_(δ)^(B) +
 α∫\_(δ)^(B)e⁻ˣx^(α − 1) dx. The lower boundary term tends to zero as δ decreases
 to zero because α > 0. At the upper boundary, choose an integer n > α and use
 B^(α)e^(−B) ≤ n!B^(α − n), which tends to zero. Both integrals converge by the
@@ -8206,12 +8200,11 @@ E\[X\]² equals α.
 Hint. Apply the shape recurrence once to the first moment and twice to the
 second.
 
-Solution. The shift formula at order one gives Γ(α + 1)/Γ(α) = α. At order two
-the recurrence first takes the numerator down to (α + 1)Γ(α + 1) and then to (α
-+ 1)αΓ(α). The nonzero factor Γ(α) cancels. E\[X²\] − E\[X\]² = (α + 1)α − α² = α.
-The variance and the mean have equal numerical values here because the time
-scale has been fixed. Rescaling the unit of time changes the two summaries
-differently.
+Solution. The shift formula at order one gives Γ(α + 1)/Γ(α) = α. At order two the
+recurrence first takes the numerator down to (α + 1)Γ(α + 1) and then to (α +
+1)αΓ(α). The nonzero factor Γ(α) cancels. E\[X²\] − E\[X\]² = (α + 1)α − α² = α.
+The variance and the mean have equal numerical values here because the time scale
+has been fixed. Rescaling the unit of time changes the two summaries differently.
 
 Reading note. The order-two input to the moment function is a real exponent,
 which agrees with an ordinary square on the positive ray.
@@ -8317,8 +8310,7 @@ Scope. Finite laws, inclusive thresholds and strictly positive tolerances.
 Lemma. Comparing averages. If X(i) ≤ Y(i) for every outcome i, show that E\[X\] ≤
 E\[Y\].
 
-Proof. Fix one outcome. Multiplication by wᵢ preserves the inequality since wᵢ ≥
-0. The new terms satisfy wᵢX(i) ≤ wᵢY(i). Sum these inequalities over the common
+Proof. Fix one outcome. Multiplication by wᵢ preserves the inequality since wᵢ ≥ 0. The new terms satisfy wᵢX(i) ≤ wᵢY(i). Sum these inequalities over the common
 outcome space. ∑\[i\] wᵢX(i) ≤ ∑\[i\] wᵢY(i). The two sums are exactly the stated
 means. The signs of the payoffs themselves were immaterial, since the sign
 restriction applies only to the common multiplier.
@@ -8432,10 +8424,10 @@ taking value 12 with probability 1/4 and zero otherwise.
 
 Proof. The two possible delays are associated to the two Boolean outcomes. The
 positive-delay outcome contributes one quarter of twelve minutes to the weighted
-sum. The second contributes zero regardless of its probability. E\[X\] = 12((1/4))
-+ 0((3/4)) = 3. This confirms that the distribution used to attain the bound
-belongs to the class of delays with the stipulated mean. Without this check a
-large tail probability alone would not demonstrate sharpness.
+sum. The second contributes zero regardless of its probability. E\[X\] = 12(1/4) +
+0(3/4) = 3. This confirms that the distribution used to attain the bound belongs
+to the class of delays with the stipulated mean. Without this check a large tail
+probability alone would not demonstrate sharpness.
 
 Reading note. An extremal example needs both feasibility and attainment. The two
 adjacent declarations separate those checks.
@@ -8590,11 +8582,10 @@ theorem riskBlock (m : Law Ω) (X : ℕ → Ω → ℝ) (n : ℕ) (v : ℝ)
 Theorem. The average is unbiased. For n > 0, if each of the first n observations
 has mean μ, show that E\[X̅ₙ\] = μ.
 
-Proof. The block mean identity and the common-mean assumption give E\[Sₙ\] = ∑\_(j
-< n)μ = nμ. The sample average multiplies the block by the fixed real scalar
-1/n. By linearity its expectation is E\[X̅ₙ\] = (1/n)E\[Sₙ\] = (1/n)nμ = μ. The
-cancellation uses n > 0. No assumptions about the relationships among
-observations were used, only their separate means.
+Proof. The block mean identity and the common-mean assumption give E\[Sₙ\] = ∑\_(j < n)μ = nμ. The sample average multiplies the block by the fixed real scalar 1/n.
+By linearity its expectation is E\[X̅ₙ\] = (1/n)E\[Sₙ\] = (1/n)nμ = μ. The
+cancellation uses n > 0. No assumptions about the relationships among observations
+were used, only their separate means.
 
 Reading note. Unbiasedness concerns the center of the sample average. It tells
 us nothing by itself about the size of the fluctuations.
@@ -8994,9 +8985,9 @@ parameters.
 -/
 
 /-!
-Lemma. Reconstructing the whole row. For all real a,b,x, one update of the
-vector v(x) with the server matrix is the entire vector v(T(x)), where T(x) = a
-+ (1 − a − b)x.
+Lemma. Reconstructing the whole row. For all real a,b,x, one update of the vector
+v(x) with the server matrix is the entire vector v(T(x)), where T(x) = a + (1 − a
+− b)x.
 
 Proof. Compare the coordinates separately. The busy coordinate is T(x) by the
 two-route computation. To be idle after one step, a server either starts busy
@@ -9054,12 +9045,11 @@ that v(a/(a + b)) is a probability law.
 Hint. Compare the numerator with the positive denominator before checking both
 coordinates.
 
-Solution. Set u = a/(a + b). The numerator is nonnegative, so dividing by a + b
-> 0 gives u ≥ 0. Also a ≤ a + b because b ≥ 0. Division by the same positive
-number gives u ≤ 1. The busy coordinate is u ≥ 0. The idle coordinate is 1 − u ≥
-0. Finally the sum is u + (1 − u) = 1, so these values define a law. If one
-switching rate is zero, one coordinate may be zero. The definition of a law
-permits this.
+Solution. Set u = a/(a + b). The numerator is nonnegative, so dividing by a + b >
+0 gives u ≥ 0. Also a ≤ a + b because b ≥ 0. Division by the same positive number
+gives u ≤ 1. The busy coordinate is u ≥ 0. The idle coordinate is 1 − u ≥ 0.
+Finally the sum is u + (1 − u) = 1, so these values define a law. If one switching
+rate is zero, one coordinate may be zero. The definition of a law permits this.
 
 Reading note. Together with the balance equation this supplies a stationary
 probability vector for the server model when its switching probabilities are
@@ -9081,8 +9071,8 @@ Theorem. An exact forecast for every time. Let u(a + b) = a and write r = 1 − 
 equals v(u + rⁿ(x − u)).
 
 Proof. At n = 0, r⁰ = 1, so the formula gives v(x). Suppose it holds after n
-updates. Put e = rⁿ(x − u). The next update replaces u + e by a + r(u + e) = (a
-+ ru) + re = u + re. The last equality uses u(a + b) = a. Substituting for e and
+updates. Put e = rⁿ(x − u). The next update replaces u + e by a + r(u + e) = (a +
+ru) + re = u + re. The last equality uses u(a + b) = a. Substituting for e and
 combining powers gives u + r^(n + 1)(x − u). The vector update lemma applies to
 both coordinates, completing the induction.
 
@@ -9104,12 +9094,12 @@ theorem server_forecast (a b x u : ℝ) (hu : u * (a + b) = a) (n : ℕ) :
 Theorem. When the starting law washes out. If 0 < a + b < 2, the busy coordinate
 from any real starting weight x converges to u = a/(a + b).
 
-Proof. Put r = 1 − a − b. The two strict bounds on the sum give −1 < r < 1,
-hence |r| < 1. The geometric sequence rⁿ tends to zero. To see the decay for 0 <
-|r| < 1, write 1/|r| = 1 + c with c > 0. Then (1 + c)ⁿ ≥ 1 + nc, so |r|ⁿ ≤ 1/(1
-+ nc). For r = 0 the powers vanish from the first update. Multiply the geometric
-limit by the constant x − u and add u. The exact forecast identifies this
-sequence with the busy probability, and its limit is u + 0 = u.
+Proof. Put r = 1 − a − b. The two strict bounds on the sum give −1 < r < 1, hence
+|r| < 1. The geometric sequence rⁿ tends to zero. To see the decay for 0 < |r| <
+1, write 1/|r| = 1 + c with c > 0. Then (1 + c)ⁿ ≥ 1 + nc, so |r|ⁿ ≤ 1/(1 + nc).
+For r = 0 the powers vanish from the first update. Multiply the geometric limit by
+the constant x − u and add u. The exact forecast identifies this sequence with the
+busy probability, and its limit is u + 0 = u.
 
 Reading note. Lean uses the geometric limit theorem and continuity of
 multiplication and addition. A negative multiplier alternates the sign of the
@@ -9133,10 +9123,10 @@ n is (1 − (1/4)ⁿ)/3.
 
 Proof. The stationary busy probability is u = (1/4)/(3/4) = 1/3. The error
 multiplier is r = 1 − 1/4 − 1/2 = 1/4. The initial busy weight is zero, so its
-signed error is −1/3. Insert these values into the exact forecast. u + rⁿ(0 − u)
-= (1/3) − (1/3)((1/4))ⁿ. Factoring out 1/3 gives the claimed expression. At time
-zero the expression vanishes. At time two it gives (1 − 1/16)/3 = 5/16,
-recovering the earlier two-route calculation.
+signed error is −1/3. Insert these values into the exact forecast. u + rⁿ(0 − u) =
+(1/3) − (1/3)(1/4)ⁿ. Factoring out 1/3 gives the claimed expression. At time zero
+the expression vanishes. At time two it gives (1 − 1/16)/3 = 5/16, recovering the
+earlier two-route calculation.
 
 Reading note. The factor 1/4 describes the fraction of the current error left
 after an inspection. It happens to equal a in this example.
@@ -9314,11 +9304,11 @@ Theorem. Returning rejected mass. Let π be strictly positive and Q stochastic o
 a finite set. Put R(i) = 1 − ∑ₖA(i,k) and define K(i,j) = A(i,j) + R(i)1\_(i =
 j). Then K is stochastic.
 
-Proof. Fix i. Summing the upper bounds A(i,k) ≤ Q(i,k) over k gives ∑ₖA(i,k) ≤
-1. Therefore R(i) is nonnegative. Both the accepted part and the amount added at
-the diagonal are nonnegative. Exactly one destination equals i. Thus the row
-total is ∑ₖA(i,k) + R(i) = 1 by the definition of R(i). This proves both
-conditions on every row.
+Proof. Fix i. Summing the upper bounds A(i,k) ≤ Q(i,k) over k gives ∑ₖA(i,k) ≤ 1.
+Therefore R(i) is nonnegative. Both the accepted part and the amount added at the
+diagonal are nonnegative. Exactly one destination equals i. Thus the row total is
+∑ₖA(i,k) + R(i) = 1 by the definition of R(i). This proves both conditions on
+every row.
 
 Reading note. A proposal to remain in the current state counts as accepted.
 Rejected proposals also keep the current state.
@@ -9736,10 +9726,9 @@ j + 1 < N. Then d vanishes throughout the interval.
 
 Proof. Prove d(i) = i d(1) by two-step induction. The claim holds at zero by
 assumption and at one by multiplication by one. Given the claim at j and j + 1
-with j + 2 ≤ N, solve for the next value. d(j + 2) = 2(j + 1)d(1) − j d(1) = (j
-+ 2)d(1). At N this yields N d(1) = 0. Positivity of N forces d(1) = 0, so every
-entry vanishes. The argument works even at N = 1 when there are no interior
-sites.
+with j + 2 ≤ N, solve for the next value. d(j + 2) = 2(j + 1)d(1) − j d(1) = (j +
+2)d(1). At N this yields N d(1) = 0. Positivity of N forces d(1) = 0, so every
+entry vanishes. The argument works even at N = 1 when there are no interior sites.
 
 Reading note. The averaging equation forces equal increments at successive
 sites. The two boundary values then fix that common increment.
@@ -9767,10 +9756,10 @@ Theorem. The infinite-horizon reward. For N > 0, b,c ≥ 0 and 0 ≤ i ≤ N, th
 infinite-horizon reward satisfies V(i) = c i(N − i) + b i/N.
 
 Proof. Subtract the candidate W from the limiting value V and write d = V − W.
-Both functions are fixed by the same update. At zero they are therefore both
-zero, and at N both equal b. Thus d vanishes at the two endpoints. At j + 1 < N,
-subtract the two interior equations. The running reward cancels, leaving 2d(j +
-1) = d(j) + d(j + 2). The zero-boundary lemma implies d(i) = 0 throughout the
+Both functions are fixed by the same update. At zero they are therefore both zero,
+and at N both equal b. Thus d vanishes at the two endpoints. At j + 1 < N,
+subtract the two interior equations. The running reward cancels, leaving 2d(j + 1)
+= d(j) + d(j + 2). The zero-boundary lemma implies d(i) = 0 throughout the
 interval. This identifies the limit with the proposed formula.
 
 Reading note. Checking a proposed formula in a recurrence establishes existence.

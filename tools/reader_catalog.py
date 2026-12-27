@@ -83,15 +83,15 @@ _COVERS = {
     ),
     "FiniteProbability": (
         "Finite Probability",
-        "Assign weights to finitely many observations and ask how new evidence changes "
-        "the resulting law. Conditional means and variance bounds lead to repeated "
-        "measurements, waiting times and the evolution of a two-state chain.",
+        "Eight of ten defective parts trigger an alarm. How often does an alarm mean a defect? "
+        "Work through conditional probability, squared error, binomial trials, the weak law "
+        "and the long-run behavior of a two-state chain. Each lesson download includes the earlier proofs.",
     ),
     "ComplexPlane": (
         "The Complex Plane",
-        "Multiplication by a complex number combines a rotation and a change of scale. "
-        "Starting from this geometry, compare directional derivatives, integrate along "
-        "polygonal paths and map the upper half-plane onto the disc.",
+        "Why does a trip around a circle detect a pole? Begin with rotations and "
+        "rational pairs. Work through logarithms, the Cayley map and geometric series "
+        "to recover a holomorphic function from its boundary values.",
     ),
     "NumericalLinearAlgebra": (
         "Numerical Linear Algebra",
@@ -125,9 +125,9 @@ _COVERS = {
     ),
     "Equations": (
         "Differential Equations",
-        "A slope field prescribes local motion, while observations at the boundary can "
-        "restrict an entire solution. Compare oscillators, population models and heat "
-        "flow using integrating factors, eigenvectors and energy estimates.",
+        "Can two photographs determine the motion of a spring? Study initial data, "
+        "forcing, heat flow and stability, then classify the endpoint readings and "
+        "see why even a smooth equation can run out of time.",
     ),
     "Curves": (
         "Curves and Surfaces",

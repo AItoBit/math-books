@@ -1,5 +1,13 @@
 # First-year mathematics reviews
 
+## Discrete Mathematics · December 2026
+
+[Read the page-by-page report](Discrete-213.md) · [Open the annotated PDF](Discrete-213.pdf)
+
+Each of the 213 pages has a proposed addition, cut and revision. The annotated copy keeps the original page numbers and pairs the printed text with the recommendations. Use the coloured buttons to inspect the six priority pages.
+
+## Earlier editions
+
 The page references in these two reports identify the [edition reviewed](https://github.com/AItoBit/math-books/tree/3423ef3c82db3797e6fd0526381cb4e44d1a6f6c). Each row describes an addition, a cut or relocation, and a revision or check. The reports preserve the original pagination. Use the section headings to find the corresponding passages after reflow.
 
 | Review | Pages reviewed | Revised text | Formal evidence |

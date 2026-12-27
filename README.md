@@ -20,6 +20,8 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 [Physics in Lean 4](https://aitobit.github.io/math-books/read/physics/) has 48 chapters, 96 exercises and eight workshops. Its [proof index](https://aitobit.github.io/math-books/verification/Physics/) links all 248 statements to the source, print listings and axiom reports. The [second-semester Linear Algebra course](https://aitobit.github.io/math-books/read/operators/) also includes all 369 numbered results online. Other Year 1 companions cover selected arguments from their PDFs.
 
+The [December review of Discrete Mathematics](reviews/Discrete-213.md) includes an [annotated copy of all 213 pages](reviews/Discrete-213.pdf).
+
 The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](reviews/Discrete-Mathematics.md) use the original page numbers and link to the exact editions reviewed.
 
 [Geometry](https://aitobit.github.io/math-books/read/geometry/) includes 47 sections, eight illustrated workshops, 51 solved exercises and [177 named proofs](https://aitobit.github.io/math-books/verification/Geometry/). See the [117 Geometry pages](reviews/Geometry.md) and [212 Discrete Mathematics pages](reviews/Discrete.md) for editorial recommendations on the original editions.
@@ -70,6 +72,8 @@ These nine English volumes cover **122 chapters and 981 named Lean proofs**. Eac
 - **[Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/)** ([PDF](Year%203/Semester%201/Equations.pdf)) ([Lean source](MathBooks/Equations.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0)) ([Read](https://aitobit.github.io/math-books/read/equations/)) ([EPUB](https://aitobit.github.io/math-books/read/equations/Equations.epub))
 
 ### [Semester 2](Year%203/Semester%202)
+
+In [Numerical Analysis](https://aitobit.github.io/math-books/read/numerical/), follow a sign change through six cuts to a guaranteed error bound. In [Operations Research](https://aitobit.github.io/math-books/read/operations/), use prices to rule out a better production plan. Both volumes link the question, solution and declaration pages and give a scope note on every lesson page.
 
 - **[Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/)** ([PDF](Year%203/Semester%202/Curves.pdf)) ([Lean source](MathBooks/Curves.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0)) ([Read](https://aitobit.github.io/math-books/read/curves/)) ([EPUB](https://aitobit.github.io/math-books/read/curves/Curves.epub))
 - **[Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/)** ([PDF](Year%203/Semester%202/Fourier.pdf)) ([Lean source](MathBooks/Fourier.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0)) ([Read](https://aitobit.github.io/math-books/read/fourier/)) ([EPUB](https://aitobit.github.io/math-books/read/fourier/Fourier.epub))

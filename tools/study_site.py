@@ -102,6 +102,13 @@ def stage_courses(out, data):
                 page.append(f'<dt id="{m}-{escape(n)}"><code>{escape(n)}</code>{lookup}</dt>'
                             f'<dd>{", ".join(deps) or "None"}</dd>')
             page.append("</dl>")
+            if "notes" in route:
+                end = route["chapters"][i] if i < len(chapters) else route["index"]
+                page.append('<details><summary>Scope by printed page</summary><ul>')
+                for pos in range(pg,end):
+                    note = escape(route["notes"][str(pos)])
+                    page.append(f'<li><a href="../books/{m}.pdf#page={pos}">p. {pos}</a> · {note}</li>')
+                page.append('</ul></details>')
             resources = (f'<nav class="study-nav" aria-label="Chapter {i}">' +
                          link(pg,f"Page {pg}") + f'<a href="verification/#{m}-{i}">'
                          f'{len(ch["names"])} results</a></nav>')

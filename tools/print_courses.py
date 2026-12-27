@@ -16,6 +16,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics, ttfonts
 from reportlab.pdfbase.ttfonts import TTFont
 from third_year import ROOT, inventory
+from applied_notes import NOTES
 from third_year_figures import plates, FIGURES, drawing, SEA, RUST, INK, GRID
 
 W, H = 612, 864
@@ -320,6 +321,7 @@ class Book:
                     if fill!="none":
                         pdf.setFillColor(HexColor(fill))
                     pdf.drawPath(path,stroke=1,fill=int(fill!="none"))
+        page_notes = {}
         for pg,(ch,title,ops) in enumerate(self.pages,1):
             pdf.bookmarkPage(f"p{pg}")
             if pg in [1,2,3,self.idx,self.ver] or pg in self.starts.values():
@@ -370,6 +372,15 @@ class Book:
                 if ch:
                     txt(246,829,f"Chapter scope   /   p. {self.scope[ch]}",SANS,10,DIM)
                     link(245,813,120,21,self.scope[ch])
+                    if self.edition:
+                        lookup = NOTES[self.module]
+                        note = next((lookup[n] for n,p in self.results.items()
+                                     if p==pg and n in lookup),lookup.get(ch))
+                        if not note:
+                            raise ValueError(f"Check the scope note for {self.module} p. {pg}")
+                        page_notes[str(pg)] = note
+                        txt(LEFT,849,"SCOPE",BOLD,8.9,RUST)
+                        txt(LEFT+40,849,note,SANS,min(9.8,(WIDTH-41)/width(note,SANS,1)),DIM)
                 txt(512,829,f"{pg} / {len(self.pages)}",BOLD,10)
             pdf.showPage()
         pdf.save()
@@ -379,6 +390,7 @@ class Book:
         route = {"chapters":list(self.starts.values()), "index":self.idx, "pages":self.ver,
                  "source":digest(source.encode("utf-8")), "pdf":digest(dest.read_bytes())}
         if self.edition:
+            route["notes"] = page_notes
             route["declarations"] = self.results
             route["scope"] = list(self.scope.values())
             route["practice"] = [[q,a] for q,_,a,_ in self.practice]

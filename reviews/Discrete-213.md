@@ -413,7 +413,7 @@ Read **Add** as new teaching material, **Trim** as a proposed cut or relocation 
 
 ### Page 47 · Packing and divisibility
 
-**Add** Show the actual packing witness 14·3 + 5·5 = 67 trays.
+**Add** Turn the packing witness 14·3 + 5·5 = 67 into a separate check 67·6 = 402.
 
 **Trim** Remove the broad cryptography promise in the chapter title unless the chapter expands beyond reversible encoding.
 
@@ -635,7 +635,7 @@ Read **Add** as new teaching material, **Trim** as a proposed cut or relocation 
 
 **Add** Give a short direct induction proving the same sum bound.
 
-**Trim** Trim the repeated enumeration of four entries equal to three.
+**Trim** Condense the equality example to the list [3,3,3,3] and the single failed strict comparison.
 
 **Revise** Display the two propositions and their contrapositives so students can follow the change in quantifier.
 
@@ -689,7 +689,7 @@ Read **Add** as new teaching material, **Trim** as a proposed cut or relocation 
 
 ### Page 81 · The stars-and-bars count
 
-**Add** Expand the two recursive calls as binomial coefficients with common top n + b + 1.
+**Add** In the step for ways(n + 1,b + 1), write C(n + b + 1,b + 1) + C(n + b + 1,b) before applying Pascal’s rule.
 
 **Trim** Extract the auxiliary beyond argument into a reusable result.
 
@@ -763,9 +763,9 @@ Read **Add** as new teaching material, **Trim** as a proposed cut or relocation 
 
 ### Page 90 · Uniform shares
 
-**Add** Describe the 36 ordered dice outcomes and indicate why the 11 favorable pairs are equally weighted.
+**Add** Draw the 6 × 6 outcome grid and shade the last row and column, counting the shared corner once.
 
-**Trim** Remove the second instruction to identify the denominator.
+**Trim** Keep the convention about exact rational numbers in the prerequisites and remove its two repetitions.
 
 **Revise** Put 0 ≤ a ≤ t next to the probabilistic reading and explain that the rational identity permits a wider domain.
 
@@ -805,7 +805,7 @@ Read **Add** as new teaching material, **Trim** as a proposed cut or relocation 
 
 **Add** Collect the four inequalities as max(0,a + b − 1) ≤ j ≤ min(a,b).
 
-**Trim** Move the optical-sorter story below a clear section divider.
+**Trim** Replace the words “above” and “below” with inclusive bounds so tables with empty cells remain admissible.
 
 **Revise** Use one impossible table, for instance a = b = 0.8 and j = 0.4, and mark the negative cell.
 
@@ -917,9 +917,9 @@ Read **Add** as new teaching material, **Trim** as a proposed cut or relocation 
 
 ### Page 109 · Height and size
 
-**Add** Sum the level costs 8 + 12 + 14 + 15 = 49 beside the formula at h = 4.
+**Add** Write budget(h) + 2ʰ = h·2ʰ + 1 prominently. In prose “to the power h plus one” admits a second reading.
 
-**Trim** Avoid a second full enumeration after the calculation.
+**Trim** Reduce the repeated verbal list of level costs to 8 + 12 + 14 + 15 = 49.
 
 **Revise** Label the two copies of the previous budget and the root cost explicitly in the inductive equation.
 
@@ -1225,7 +1225,7 @@ Read **Add** as new teaching material, **Trim** as a proposed cut or relocation 
 
 ### Page 147 · Dense candidates
 
-**Add** Give the second contradiction numerically as 20 required sides against 18 available.
+**Add** Add the test case of a four-cycle. Its two faces meet 4f ≤ 2e with equality, illustrating the extra hypothesis.
 
 **Trim** Trim the preview of the repeating schedule before students construct it.
 
@@ -1339,7 +1339,7 @@ Read **Add** as new teaching material, **Trim** as a proposed cut or relocation 
 
 ### Page 161 · Three stations
 
-**Add** List the three possible retained edge pairs with costs 14,10,10.
+**Add** Show which of the three possible trees survives a drop of the first 7 to 6, making the optimal choice unique.
 
 **Trim** Avoid giving both optimal choices again in the caption.
 
@@ -1585,9 +1585,9 @@ Read **Add** as new teaching material, **Trim** as a proposed cut or relocation 
 
 ### Page 191 · Binary intervals
 
-**Add** Put 7,8,9 under both their binary words and floor logarithms.
+**Add** Add the pair 15,16 as a self-test below the completed 7,8,9 table.
 
-**Trim** Move the subtraction example before the start of the logarithm figure.
+**Trim** Condense the closing paragraph on arithmetic laws to a single warning about truncated subtraction.
 
 **Revise** Explain why the bit length is one more than the exponent for positive integers and specify a separate convention for zero.
 
@@ -1609,9 +1609,9 @@ Read **Add** as new teaching material, **Trim** as a proposed cut or relocation 
 
 ### Page 194 · Pausing a register
 
-**Add** Check the final value 29 both by execution and by 2³·3 + 5.
+**Add** Give a second seed for the same word. Increasing the initial register by 1 adds 8 to the result.
 
-**Trim** Replace 101 with a nonpalindromic follow-up if the example is meant to diagnose reversed order.
+**Trim** Use a nonpalindromic follow-up, such as 110, to diagnose reversal. The current example reads the same both ways.
 
 **Revise** Highlight why the suffix length, rather than the prefix length, determines the shift in the concatenation formula.
 
@@ -1653,7 +1653,7 @@ Read **Add** as new teaching material, **Trim** as a proposed cut or relocation 
 
 **Add** Print H(n + 1,n + 1) = xH(n,n) + yH(n,n) before the final factorization.
 
-**Trim** Trim the second declaration of the same binomial theorem in prose.
+**Trim** Remove the duplicate concluding statement of the binomial theorem in prose.
 
 **Revise** Show how the zero beyond the row converts the partial sum to a multiple of y and make the x = y = 1 specialization explicit.
 
@@ -1770,4 +1770,3 @@ Read **Add** as new teaching material, **Trim** as a proposed cut or relocation 
 **Trim** Remove leading articles from the binomial and merging entries when sorting.
 
 **Revise** Use the spare column for a symbol finder covering ∀, ∃, ↔, ∣, Fin, list concatenation and the two bit orders.
-

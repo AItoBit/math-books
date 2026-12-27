@@ -37,6 +37,15 @@ Run the commands in the [build guide](../README.md#build-the-web-edition) from t
 python tools/print_courses.py FONT_DIRECTORY Probability
 ~~~
 
+For the two applied courses, edit the corresponding manuscripts and keep the short print notes in [applied_notes.py](../tools/applied_notes.py) aligned with the first result on each page. The two maps contain the page of each proof, question and solution. The source archive includes a line index. The [published archive](https://aitobit.github.io/math-books/study/Year3/Year3_Study_Project.zip) adds the axiom report from the same build that generated the site.
+
+~~~sh
+python tools/print_courses.py FONT_DIRECTORY Numerical Operations
+python tools/catalog.py
+python tools/year3_download.py
+python tools/build.py
+~~~
+
 Omit the volume name to regenerate all nine PDFs and their page maps. The build compares source and PDF digests before linking them.
 
 The third-year modules adapt and extend formalizations from AItoBit/mathematics at commit 18864285e68a6fa27bd9a294659cf79518f14324. See the [Apache 2.0 license](../LICENSE-third-year).

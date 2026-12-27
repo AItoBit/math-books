@@ -349,6 +349,9 @@ def publish(module):
     if module == "MeasureIntegration":
         from measure_print import MeasureEdition
         edition = MeasureEdition
+    elif module == "TopologySeminar":
+        from print_seminar import seminar_edition
+        edition = seminar_edition(Edition, flow, L, R, MUTED)
     ref = edition(module, text, BytesIO()).render()
     vol = edition(module, text, str(pdf), ref)
     if module == smooth.MODULE:

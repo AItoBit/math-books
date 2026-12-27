@@ -185,9 +185,9 @@ _COVERS = {
     ),
     "TopologySeminar": (
         "Topology Proof Seminar",
-        "Two ways of joining cubes explain why higher homotopy groups commute. "
-        "This five-part seminar builds toward that argument through deformations, "
-        "path classes, exact sequences and the evaluation of cochains on chains.",
+        "When does a round trip count as standing still? "
+        "Cancel paths, normalize a triangle and prove that higher loops commute. "
+        "Work through fourteen exercises and five workshops with complete Lean proofs.",
     ),
     "ComplexAnalysis": (
         "Complex Analysis",

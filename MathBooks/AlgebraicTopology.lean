@@ -1,21 +1,25 @@
-import Mathlib.Topology.Covering.FundamentalGroupCircle
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import Mathlib.Algebra.Homology.Homotopy
-import Mathlib.AlgebraicTopology.SingularHomology.Basic
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Topology.Homotopy.Path
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Algebra.Group.Hom.Basic
-import Mathlib.Algebra.Group.Prod
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Topology.Covering.FundamentalGroupCircle
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Algebra.Homology.Homotopy
+public import Mathlib.AlgebraicTopology.SingularHomology.Basic
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Topology.Homotopy.Path
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Algebra.Group.Hom.Basic
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -302,7 +306,7 @@ Lean's concatenation uses the first formula when $`t\leq1/2`. Substitute $`t=1/2
 
 theorem seamValue (p : Path x y) (q : Path y z) :
     (p.trans q) (⟨1/2, by constructor <;> norm_num⟩ : I) = y := by
-  rw [Path.trans_apply, dif_pos le_rfl]
+  rw [Path.trans_apply, dite_eq_left le_rfl]
   convert p.target using 2
   apply Subtype.ext
   change 2 * (1/2 : ℝ) = 1
@@ -1397,7 +1401,7 @@ Suppose $`f(x)=z` is given as an equality. Describe the image of the class of $`
 theorem namedTarget (f : C(X, Y)) {z : Y} (h : f x = z) (p : Path x x) :
     mapOfEq f h (fromPath (.mk p)) =
       fromPath (.mk ((p.map f.continuous).cast h.symm h.symm)) :=
-  mapOfEq_apply f h p
+  mapOfEq_apply f h (fromPath (.mk p))
 end
 
 /-!
@@ -2665,7 +2669,6 @@ theorem reverseAction (d : A →+ B) (z : B) :
       (-(AddMonoidHom.id A)) (fun a => (map_neg d a).symm)
     T (cycleClass d z) = -cycleClass d z := by
   dsimp only
-  rw [transportRep]
   exact map_neg (cycleClass d) z
 
 /-!
@@ -2775,7 +2778,6 @@ theorem swapAction (u v : ℤ) :
     T (cycleClass faceBoundary (0,u,v)) =
       cycleClass faceBoundary (0,u+v,-v) := by
   dsimp only
-  rw [transportRep]
   change cycleClass faceBoundary (v,u,0) = _
   rw [parachuteNormal]
   simp [add_comm]
@@ -2805,7 +2807,7 @@ For complexes $`K,L` of a common shape in a preadditive category, prove that exi
 -/
 
 section
-open CategoryTheory AlgebraicTopology
+open CategoryTheory _root_.AlgebraicTopology
 variable {V : Type*} [Category V] [Preadditive V]
 variable {ι : Type*} {c : ComplexShape ι}
 
@@ -3522,7 +3524,7 @@ theorem splitGrid :
     let q := splitting p s (fun _ => rfl) (3, 2)
     q.1 = 3 ∧ q.2.val = (0, 2) := by
   dsimp only
-  rw [splitting_formula]
+  erw [splitting_formula]
   change (3 : ℤ) = 3 ∧ ((3,2) : ℤ × ℤ) - (3,0) = (0,2)
   decide
 
@@ -4569,7 +4571,7 @@ On the first piece invert the sheet containing $`a`. On each later piece invert 
 -/
 
 section
-variable {p : ℝ} [Fact (0 < p)] {x : AddCircle p}
+variable {p : ℝ} {x : AddCircle p}
 
 lemma liftFrom (γ : C(I, AddCircle p)) (a : ℝ)
     (h : γ 0 = (a : AddCircle p)) :
@@ -4592,9 +4594,11 @@ To see why $`n` depends only on the class, lift a homotopy square, keeping the i
 *Reading note.* The formal statement identifies this geometric integer with the coordinate supplied by the covering isomorphism.
 -/
 
+variable [Fact (0 < p)]
+
 theorem windingByLift (γ : Path x x) (F : C(I, ℝ))
     (h : (↑) ∘ F = γ) :
-    (AddCircle.windingNumber (FundamentalGroup.of (.mk γ)) : ℝ)
+    (AddCircle.windingNumber (.of (.mk γ)) : ℝ)
       = (F 1 - F 0) / p :=
   AddCircle.windingNumber_eq_div γ F h
 

@@ -201,7 +201,7 @@ if __name__ == "__main__":
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
     modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
-                     | set(re.findall(r"^import (Mathlib[\w.]*)", year4.source("AlgebraicTopology").read_text(encoding="utf-8"), re.M))
+                     | set(re.findall(r"^(?:public )?import (Mathlib[\w.]*)", year4.source("AlgebraicTopology").read_text(encoding="utf-8"), re.M))
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)

@@ -461,7 +461,7 @@ then follows coordinate by coordinate.
 theorem inversePair (p : Plane) :
     liftPoint (flatten p) = p ∧ flatten (liftPoint p) = p := by
   obtain ⟨x,y⟩ := p
-  simp [liftPoint, flatten, level] <;> grind
+  simp [liftPoint, flatten, level]
 
 def graphChart : Chart Plane Plane where
   write := flatten
@@ -720,7 +720,7 @@ theorem reversalExample (x y z : P) :
     let w : P → P → Rat := fun _ _ => 1
     curl w x y z ≠ w x y + w y z + w z x := by
   change (1 : Rat) + 1 - 1 ≠ 1 + 1 + 1
-  decide
+  grind
 
 /-!
 Place two triangles side by side. Look for the same spoke with opposite coefficients when their exterior differences are added.
@@ -1542,10 +1542,11 @@ Solution. Take $`f(t)=t^2`. Multiplication of continuous functions is continuous
 Scope. This argument gives existence of a positive root without requiring a root formula.
 -/
 
+set_option maxHeartbeats 800000 in
 theorem squareRootTwo :
     ∃ x ∈ Icc (1 : ℝ) 2, x ^ 2 = 2 := by
   have h := intermediate_value_Icc (show (1 : ℝ) ≤ 2 by norm_num)
-    (f := fun x : ℝ => x ^ 2) (continuous_id.pow 2).continuousOn
+    (f := fun x : ℝ => x ^ 2) (by fun_prop)
   apply h
   norm_num [Set.mem_Icc]
 
@@ -1830,7 +1831,7 @@ Scope. The estimate is uniform for two points in one sufficiently small ball.
 lemma strictAt (hc : ContDiffAt ℝ 1 f a)
     (hf : HasFDerivAt f A a) :
     HasStrictFDerivAt f A a :=
-  hc.hasStrictFDerivAt' hf one_ne_zero
+  hc.hasStrictFDerivAt hf one_ne_zero
 
 /-!
 Theorem. A local inverse with its derivative
@@ -1866,8 +1867,8 @@ theorem squareBranch :
     ∃ g : ℝ → ℝ, (∀ᶠ x in 𝓝 (2 : ℝ), g (x^2) = x) ∧
       HasStrictDerivAt g (4 : ℝ)⁻¹ 4 := by
   have h : HasStrictDerivAt (fun x : ℝ => x^2) 4 2 := by
-    convert (hasStrictDerivAt_id (2 : ℝ)).pow 2 using 1
-    norm_num
+    convert! (hasStrictDerivAt_id (2 : ℝ)).pow 2 using 1 <;>
+      norm_num [id, Pi.pow_def]
   have nz : (4 : ℝ) ≠ 0 := by norm_num
   refine ⟨h.localInverse _ _ _ nz, h.eventually_left_inverse nz, ?_⟩
   convert h.to_localInverse nz using 1
@@ -1930,11 +1931,22 @@ theorem levelGraph [CompleteSpace E] [CompleteSpace F]
     ∃ g : E → F, g p.1 = p.2 ∧ ContDiffAt ℝ 1 g p.1 ∧
       (∀ᶠ x in 𝓝 p.1, H (x, g x) = H p) ∧
       (∀ᶠ q in 𝓝 p, H q = H p → g q.1 = q.2) := by
-  have h : IsContDiffImplicitAt 1 H T p :=
-    ⟨hd, hc, (verticalCriterion T).mpr hv, one_ne_zero⟩
-  have he := h.eventually_implicitFunction_apply_eq
-  exact ⟨h.implicitFunction, he.self_of_nhds rfl,
-    h.contDiffAt_implicitFunction, h.apply_implicitFunction, he⟩
+  have inv : ((fderiv ℝ H p).comp
+      (ContinuousLinearMap.inr ℝ E F)).IsInvertible := by
+    rw [hd.fderiv]
+    let B := T.comp (ContinuousLinearMap.inr ℝ E F)
+    have hb : Function.Bijective B := (verticalCriterion T).mpr hv
+    have hi : B.ker = ⊥ := LinearMap.ker_eq_bot.mpr hb.1
+    have hs : B.range = ⊤ := LinearMap.range_eq_top.mpr hb.2
+    change B.IsInvertible
+    rw [← ContinuousLinearEquiv.coe_ofBijective B hi hs]
+    exact ContinuousLinearMap.isInvertible_equiv
+  refine ⟨hc.implicitFunction one_ne_zero inv,
+    hc.implicitFunction_apply_self one_ne_zero inv,
+    hc.contDiffAt_implicitFunction one_ne_zero inv,
+    hc.eventually_apply_implicitFunction one_ne_zero inv, ?_⟩
+  exact (hc.eventually_apply_eq_iff_implicitFunction
+    one_ne_zero inv).mono fun _ h => h.mp
 
 /-!
 Example. An equation with a global graph
@@ -2343,8 +2355,8 @@ theorem removePatch (h : T ⊆ S) (ht : MeasurableSet T)
     (∫ z in S \ T, f z) = (∫ z in S, f z) - ∫ z in T, f z := by
   apply eq_sub_of_add_eq
   rw [← setIntegral_union disjoint_sdiff_left ht
-    (hf.mono_set diff_subset) (hf.mono_set h),
-    diff_union_of_subset h]
+    (hf.mono_set sdiff_subset) (hf.mono_set h),
+    sdiff_union_of_subset h]
 
 /-!
 ### Unit 14. Boundaries of measure zero
@@ -2380,9 +2392,7 @@ theorem boundarySandwich (h : volume (frontier S) = 0)
   apply setIntegral_congr_set
   filter_upwards [interior_ae_eq_of_null_frontier h,
     closure_ae_eq_of_null_frontier h] with z hi hc
-  change (z ∈ interior S) = (z ∈ S) at hi
-  change (z ∈ closure S) = (z ∈ S) at hc
-  exact propext ⟨fun hz => hc.mp (h₂ hz), fun hz => h₁ (hi.mpr hz)⟩
+  exact ⟨fun hz => hc.mp (h₂ hz), fun hz => h₁ (hi.mpr hz)⟩
 
 /-!
 Example. A square viewed as a ball
@@ -2468,7 +2478,7 @@ theorem exponentialTail (a : ℝ) :
     (∫ x in Ioi a, Real.exp (-x)) = Real.exp (-a) := by
   have hd : ∀ x ∈ Ici a,
       HasDerivAt (fun t => -Real.exp (-t)) (Real.exp (-x)) x :=
-    fun x _ => by simpa using (hasDerivAt_id' x).neg.exp.neg
+    fun x _ => by simpa using! (hasDerivAt_id' x).neg.exp.neg
   have hl := Real.tendsto_exp_neg_atTop_nhds_zero.neg
   simpa using positiveTail hd (fun x _ => (Real.exp_pos _).le) hl
 
@@ -3429,11 +3439,11 @@ Proof. Fix all entries other than $`i`. The resulting map $`L` sends a vector $`
 Scope. An actual index $`i` is needed, so there is no nullary case.
 -/
 
-lemma weightedSlot (T : MultilinearMap ℝ (fun _ : Fin n => E) ℝ)
+lemma weightedSlot (T : (Fin n → E) →ₘₗ[ℝ] ℝ)
     (v : Fin n → E) (i : Fin n) (u w : E) (c : ℝ) :
     T (update v i (u + c • w)) =
       T (update v i u) + c * T (update v i w) := by
-  rw [T.map_update_add, T.map_update_smul, smul_eq_mul]
+  simp [T.map_update_add, T.map_update_smul, smul_eq_mul]
 
 /-!
 Theorem. Independent dilations
@@ -3445,10 +3455,10 @@ Proof. Starting with the scaled tuple, pull $`c_0` out of the first slot. Now th
 Scope. The empty product is one, so this also holds for degree zero.
 -/
 
-theorem tensorScale (T : MultilinearMap ℝ (fun _ : Fin n => E) ℝ)
+theorem tensorScale (T : (Fin n → E) →ₘₗ[ℝ] ℝ)
     (v : Fin n → E) (c : Fin n → ℝ) :
     T (fun i => c i • v i) = (∏ i, c i) * T v :=
-  T.map_smul_univ c v
+  by simpa [smul_eq_mul] using T.map_smul_univ c v
 
 /-!
 Example. A common magnification
@@ -3460,7 +3470,7 @@ Solution. Choose the constant family $`c_i=r` in the independent dilation formul
 Scope. Homogeneity of degree $`n` is a consequence of separate linearity.
 -/
 
-theorem commonScale (T : MultilinearMap ℝ (fun _ : Fin n => E) ℝ)
+theorem commonScale (T : (Fin n → E) →ₘₗ[ℝ] ℝ)
     (v : Fin n → E) (r : ℝ) :
     T (fun i => r • v i) = r ^ n * T v := by
   simpa using tensorScale T v (fun _ => r)
@@ -3477,7 +3487,7 @@ Solution. At every index $`j` other than $`i`, the new tuple has entry $`rv_j`. 
 Scope. This works at $`r=0`, including the one-slot case where the exponent vanishes.
 -/
 
-theorem protectedSlot (T : MultilinearMap ℝ (fun _ : Fin n => E) ℝ)
+theorem protectedSlot (T : (Fin n → E) →ₘₗ[ℝ] ℝ)
     (v : Fin n → E) (i : Fin n) (r : ℝ) (u : E) :
     T (update (r • v) i u) = r ^ (n - 1) * T (update v i u) := by
   simp [smul_eq_mul]
@@ -3582,8 +3592,8 @@ theorem wedgeTransform (p q : E →L[ℝ] ℝ) (u v : E)
     (a b c d : ℝ) :
     wedge (a • p + b • q) (c • p + d • q) u v =
       (a*d - b*c) * wedge p q u v := by
-  simp only [wedge, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply, smul_eq_mul]
+  simp only [wedge, add_apply,
+    smul_apply, smul_eq_mul]
   ring
 
 /-!
@@ -3598,8 +3608,8 @@ Scope. The equality of signed values still holds when both areas vanish.
 
 theorem sumDifference (p q : E →L[ℝ] ℝ) (u v : E) :
     wedge (p + q) (p - q) u v = -2 * wedge p q u v := by
-  simpa [sub_eq_add_neg, ← neg_add, one_add_one_eq_two] using
-    wedgeTransform p q u v 1 1 1 (-1)
+  simp only [wedge, sub_apply, add_apply]
+  ring
 
 /-!
 Exercise. Detecting dependence
@@ -4389,9 +4399,9 @@ theorem green (P Q : ℝ × ℝ → ℝ)
     (fun x _ => (hq x).continuousAt.continuousWithinAt)
     (fun x _ => (hp x).neg.continuousAt.continuousWithinAt)
     (fun x _ => hq x) (fun x _ => (hp x).neg)
-    (by simpa only [ContinuousLinearMap.neg_apply, ← sub_eq_add_neg] using hi)
+    (by simpa only [neg_apply, ← sub_eq_add_neg] using hi)
   rw [← rotateField]
-  simpa only [ContinuousLinearMap.neg_apply, ← sub_eq_add_neg] using h
+  simpa only [neg_apply, ← sub_eq_add_neg] using h
 
 /-!
 Example. Area from one coordinate
@@ -5142,8 +5152,8 @@ lemma pullbackCurl (hF : ContDiff ℝ 2 F) (hA : Differentiable ℝ A)
   unfold coeff density rotation
   simp only [Function.comp_def] at hp
   rw [(hp (0,1)).fderiv, (hp (1,0)).fderiv]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.zero_apply, map_zero, zero_add,
+  simp only [add_apply, ContinuousLinearMap.comp_apply,
+    zero_apply, map_zero, zero_add,
     ContinuousLinearMap.flip_apply]
   rw [hF.contDiffAt.isSymmSndFDerivAt (by simp) (1,0) (0,1)]
   ring

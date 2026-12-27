@@ -16,6 +16,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics, ttfonts
 from reportlab.pdfbase.ttfonts import TTFont
 from third_year import ROOT, inventory
+from curves_figures import PLATES
 from third_year_figures import EXTRA, FIGURES, drawing, SEA, RUST, INK, GRID
 
 W, H = 612, 864
@@ -93,6 +94,7 @@ class Book:
         self.pages = []
         self.starts, self.scope, self.results = {},{},{}
         self.ch = 0
+        self.figure_count = 0
         self.sec = "Reading routes"
 
     def new(self):
@@ -159,9 +161,14 @@ class Book:
             self.y += 17
 
     def figure(self, extra=False):
-        _,title,caption = (EXTRA if extra else FIGURES)[self.module]
+        self.figure_count += 1
+        if self.module == "Curves" and self.ch in PLATES:
+            title, caption = PLATES[self.ch]
+            extra = f"Fig{self.ch}"
+        else:
+            _,title,caption = (EXTRA if extra else FIGURES)[self.module]
         self.need(225)
-        self.text(LEFT,self.y,f"FIGURE  {2 if extra else 1}     /     "+title.upper(),BOLD,10,SEA)
+        self.text(LEFT,self.y,f"FIGURE  {self.figure_count}     /     "+title.upper(),BOLD,10,SEA)
         self.emit("figure",self.y+8,extra)
         self.y += 169
         for line in wrap(caption,SANS,10.6,WIDTH-10):
@@ -195,7 +202,7 @@ class Book:
                         self.text(LEFT,self.y,ln,TITLE,23)
                         self.y += 28
                     self.y += 8
-                    if FIGURES[self.module][0] == self.ch:
+                    if FIGURES[self.module][0] == self.ch or (self.module == "Curves" and self.ch in PLATES):
                         self.figure()
                     if self.module in EXTRA and EXTRA[self.module][0] == self.ch:
                         self.figure(True)
@@ -272,7 +279,8 @@ class Book:
         def link(x,y,w,h,pg):
             pdf.linkRect("",f"p{pg}",(x,H-y-h,x+w,H-y),thickness=0)
         def figure(y,extra=False):
-            for kind,*args in drawing(self.module+("Panel" if extra else "")):
+            suffix = extra if isinstance(extra, str) else ("Panel" if extra else "")
+            for kind,*args in drawing(self.module + suffix):
                 if kind=="text":
                     a,b,color,t=args
                     txt(81+a,y+b,t,BOLD,11,color)

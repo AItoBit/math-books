@@ -1,6 +1,7 @@
 -- Adapted and extended proofs from AItoBit/mathematics, third year, differential geometry.
 -- Source revision 18864285e68a6fa27bd9a294659cf79518f14324 (Apache-2.0).
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Analysis.Calculus.Implicit
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -29,42 +30,76 @@ open scoped InnerProductSpace Matrix
 /-!
 # Differential Geometry · Curves and surfaces
 
-A bead travels along a wire at steady speed. Which directions can its
-acceleration take? Now let a second bead follow a neighboring track on a
-surface. Will the two tracks meet again? Differentiating a squared length
-answers the first question. A scalar differential equation models the second.
+A bead slides along a wire. The speedometer reads one throughout the trip.
+Is the wire straight? A straight wire and a circular hoop can give the same
+reading. To distinguish them, watch the direction of the velocity. Now
+imagine setting the bead on a surface. Part of the turning may be forced
+by the surface itself. Separating these two kinds of turning is the main
+question of this book.
 
-Reading routes. Follow 1, 3 and 5 for tangent vectors, bending and focusing.
-Follow 2, 3 and 4 for measurements in a surface chart. The workshops connect
-the two routes by checking where information is lost in projection.
-Continue from 1 to 6 for rolling curves or from 2 through 7–10 for
-planes, graph charts and the metrics of quadrics. Chapters 11 and 12
-compare curvature formulas, and 13 returns to level surfaces in Chapter 8.
+Reading routes. For a first reading, follow the chapters in order. For a
+course on curves, read 1, 6, 14 and 15. Start with a moving point, measure
+its path, change the clock and recover a line or circle from its turning.
+For surfaces, follow 2, 7, 8, 13, 9 and 10. Ask each time whether a bad
+coordinate is hiding a smooth object. For curvature, read 3, 4, 5, 11,
+12, 16 and 17 after the surface route. Finish by comparing a sphere
+and a torus.
 
-Conventions. Vectors belong to real inner product spaces. The norm is the
-square root of the inner product of a vector with itself. Perpendicular
-vectors have inner product zero. A prime denotes differentiation with respect
-to the real parameter. We use the product rule, the mean value theorem and
-the elementary derivatives of trigonometric and hyperbolic functions. In Lean,
-HasDerivAt records existence and value of a derivative together.
+Prerequisites. We use single and multivariable calculus and elementary
+linear algebra. In particular we use the product and chain rules, the
+mean value theorem, the fundamental theorem of calculus, the local inverse
+and implicit function theorems, and compactness of closed bounded real
+intervals. Each application identifies the data that make it work.
+
+Notation. A prime means differentiation in the displayed parameter.
+A dot between vectors is the Euclidean inner product. The associated
+length is the square root of the dot product of a vector with itself.
+Orthogonality means the dot product vanishes. A chart assigns a point
+to two parameters. Its differential is the linear map giving the
+first order change in the point. Its two columns are the partial
+derivatives. Their dot products form the metric matrix.
+
+Conventions. Work out each problem before opening its hint. A proof
+in English precedes the corresponding Lean block. Read a colon after a
+theorem name and its parameters as introducing the conclusion. A term of
+type HasDerivAt f v t witnesses both differentiability and the value v
+at t. For a vector derivative the analogous linear map is recorded by
+HasFDerivAt. Read the chapter scope for the exact regularity and domain.
+
+Reading note. Coordinate triples in the code are functions on three
+indices beginning at zero. We use explicit dot products on triples.
+The default norm of a product in Lean can differ from Euclidean length.
+Whenever this matters, the formula for Euclidean speed or area is
+written out. A formula containing division needs its stated hypotheses
+even though division is a total operation in Lean.
 -/
 
 /-!
 ## 1. Speed and bending
 
-A differentiable curve γ has velocity γ′, speed ‖γ′‖ and acceleration γ″
-where the velocity is differentiable. A regular curve has nonzero velocity.
-At unit speed the velocity itself is the unit tangent and ‖γ″‖ is curvature.
+A speedometer measures how fast a particle moves. It cannot tell us whether
+the particle is turning. To separate these effects, think of a vector as
+having a length and, when nonzero, a direction. Our first question is how to
+recognize a change of direction alone.
 
-Lemma. If a differentiable vector field V has constant norm, its derivative
-is perpendicular to its value. Conversely, perpendicularity everywhere
-on the real line forces constant norm.
+Definition. A curve γ assigns a position to each real time t. Its velocity is
+γ′ and its speed is ‖γ′‖. If velocity is differentiable, acceleration is γ″. A
+regular curve has nonzero velocity everywhere. At unit speed, γ′ itself is the
+unit tangent and the curvature is ‖γ″‖.
 
-Proof. Differentiate the squared norm as the inner product of V with itself.
-Symmetry makes the two terms equal, so the derivative is twice the inner
-product of V with V′. A constant function has zero derivative. In reverse,
-the mean value theorem gives equal squared norms at every pair of parameters
-when the derivative vanishes. Both norms are nonnegative, so they agree.
+Lemma. Let V be a differentiable vector field on the real line. The length of
+V(t) equals the length of V(0) for every t exactly when V(t) is perpendicular
+to V′(t) for every t.
+
+Proof. Squaring the length lets us differentiate even where V vanishes. Put
+q(t) = ⟪V(t), V(t)⟫. By the product rule, q′ is the sum of ⟪V′, V⟫ and ⟪V,
+V′⟫. Symmetry gives q′ = 2⟪V, V′⟫. If the length is constant, q′ vanishes,
+proving perpendicularity.
+
+Conversely, perpendicularity gives q′ = 0. For any t distinct from zero the
+mean value theorem expresses q(t) − q(0) as t times a derivative at some point
+between 0 and t. This difference is zero. Taking nonnegative square roots
+gives the required equality of lengths.
 -/
 
 section Motion
@@ -87,11 +122,13 @@ theorem constant_norm_iff {V : ℝ → E} (hV : Differentiable ℝ V) :
     nlinarith [norm_nonneg (V t), norm_nonneg (V 0)]
 
 /-!
-Theorem. At constant speed the acceleration is perpendicular to the velocity.
+Theorem. Suppose γ and its velocity are differentiable on the real line. If
+the speed is a constant c, velocity and acceleration are perpendicular at
+every instant.
 
-Proof. Apply the lemma to the velocity field. Its norm at any time agrees
-with its norm at time zero since both equal the given speed c. The argument
-also covers c equal to zero.
+Proof. Set V = γ′ in the lemma. Both ‖V(t)‖ and ‖V(0)‖ equal c, hence ⟪γ′(t),
+γ″(t)⟫ = 0. We never divide by c, so the argument also covers a particle at
+rest.
 -/
 
 theorem acceleration_orthogonal {γ : ℝ → E} (_hγ : Differentiable ℝ γ)
@@ -101,11 +138,14 @@ theorem acceleration_orthogonal {γ : ℝ → E} (_hγ : Differentiable ℝ γ)
   (constant_norm_iff hd).mp (fun s ↦ (h s).trans (h 0).symm) t
 
 /-!
-Example. A velocity perpendicular to a fixed vector n keeps the curve at
-constant signed height measured by the inner product with n.
+Example. Fix a vector n and suppose γ is differentiable with ⟪γ′(t), n⟫ = 0
+for all t. Then the coordinate ⟪γ(t), n⟫ remains at its initial value. For a
+unit vector n in three dimensions this coordinate is signed height above the
+plane through the origin perpendicular to n.
 
-Proof. The derivative of the height is the velocity paired with n. It
-vanishes by hypothesis, so the height stays at its initial value.
+Proof. Differentiating the pairing gives ⟪γ′(t), n⟫ + ⟪γ(t), 0⟫ because n is
+fixed. Both terms vanish. The mean value theorem applied between 0 and t now
+gives ⟪γ(t), n⟫ = ⟪γ(0), n⟫.
 -/
 
 theorem fixed_height {γ : ℝ → E} (hγ : Differentiable ℝ γ)
@@ -117,13 +157,16 @@ theorem fixed_height {γ : ℝ → E} (hγ : Differentiable ℝ γ)
     (fun x ↦ (hd x).deriv) t 0
 
 /-!
-Exercise. A regular curve has position perpendicular to velocity at all
-times. Show that its image lies on a sphere of strictly positive radius.
+Exercise. Suppose a regular differentiable curve has position perpendicular to
+velocity at all times. Prove that its image lies on a sphere centered at the
+origin with strictly positive radius.
 
-Hint. First find the only possible radius, then test the zero case.
+Hint. Apply the lemma to position itself. Where is regularity needed?
 
-Solution. The lemma gives radius ‖γ(0)‖. If this vanished, every position
-would be zero. Differentiating that constant curve would contradict regularity.
+Solution. Taking V = γ gives ‖γ(t)‖ = ‖γ(0)‖. Set r = ‖γ(0)‖. If r were zero,
+every position would have zero norm, so γ would be identically zero. Its
+velocity at zero would then be zero, contradicting regularity. Thus r is
+positive.
 -/
 
 theorem positive_radius {γ : ℝ → E} (hγ : Differentiable ℝ γ)
@@ -138,19 +181,26 @@ theorem positive_radius {γ : ℝ → E} (hγ : Differentiable ℝ γ)
   exact hr 0 (by rw [he, deriv_const])
 
 /-!
-Workshop. Recover a trajectory from zero acceleration.
+Workshop. A particle has differentiable position and velocity. Its
+acceleration is zero at all times. Recover its position from its initial
+position and velocity.
 
-Hint. Apply the zero-derivative test twice, first to velocity and then to position
-minus a linear term.
+Hint. First fix the velocity. Then look for a correction to position whose
+derivative cancels that velocity.
 
-Solution. The velocity is constant by the zero derivative theorem. Subtract
-t times the initial velocity from γ(t). This new curve also has zero
-derivative, hence is the constant γ(0). Adding back the subtracted vector
-gives the complete affine formula.
+Solution. Write v = γ′(0). Since γ″ vanishes, γ′ is constantly v. For a vector
+field with zero derivative, this constancy follows by pairing with any fixed
+vector and applying the scalar mean value theorem. In particular we may pair
+with the difference of two field values, forcing its squared norm to vanish.
 
-Scope. Curves here are defined on the real line. The constant norm criterion
-uses connectedness of this domain. Independent constants could occur on
-different components of a disconnected parameter set.
+Now the derivative of γ(t) − tv is v − v = 0. This second constant field has
+value γ(0) at zero. Adding tv gives γ(t) = γ(0) + tγ′(0). A change in
+direction at fixed positive speed therefore requires some nonzero
+acceleration.
+
+Scope. All parameters range over the real line. A zero derivative forces a
+single constant on each interval. Separate intervals may carry different
+constants.
 -/
 
 theorem zero_acceleration {γ : ℝ → E} (hγ : Differentiable ℝ γ)
@@ -168,16 +218,26 @@ end Motion
 /-!
 ## 2. Measuring a surface patch
 
-A patch is a differentiable parametrization by two real coordinates. At a
-point write u and v for its two partial derivatives. In this chapter triples
-use the ordinary Euclidean dot product. The differential carries a coordinate
-velocity (a,b) to au + bv. A regular patch has independent columns u and v.
+The motion of a pen on a map is described by two coordinate speeds. How much
+ground do those speeds represent on a hillside? A grid on the hill may stretch
+one direction more than another, and its coordinate lines may meet obliquely.
 
-Theorem. The squared length of au + bv is the first fundamental form
-Ea² + 2Fab + Gb², with E = u · u, F = u · v and G = v · v.
+Definition. A surface patch assigns a point in three-dimensional space to each
+pair of parameters in an open region. At a differentiable point let u and v be
+the two partial derivative vectors. Its differential sends (a,b) to au + bv.
+The patch is regular there when these columns are independent.
 
-Proof. Expand the dot product by bilinearity. The two mixed terms agree
-by symmetry, accounting for the coefficient two.
+Notation. For triples use the Euclidean dot product, the sum of products of
+matching components. Thus the squared length of u is u · u. Write E = u · u, F
+= u · v and G = v · v.
+
+Theorem. The squared length of au + bv is Ea² + 2Fab + Gb². This quadratic
+form in the coordinate speeds is the first fundamental form.
+
+Proof. Expand (au + bv) · (au + bv) in both slots. The terms with equal
+columns contribute a²E and b²G. The two remaining terms are ab times u · v and
+ab times v · u. Symmetry combines them into 2Fab. The mixed term records how
+the two directions interact.
 -/
 
 abbrev Triple := Fin 3 → ℝ
@@ -190,12 +250,18 @@ theorem metric_value (u v : Triple) (a b : ℝ) :
   ring
 
 /-!
-Lemma. The determinant EG − F² is the squared length of the cross product.
+Definition. The Gram matrix has rows (E,F) and (F,G). Its determinant D = EG −
+F² measures squared area. For triples, the cross product u × v has first
+component u₂v₃ − u₃v₂ and the next two components follow by cyclic permutation
+of the indices 1, 2, 3. Lean labels those three positions 0, 1, 2.
 
-Proof. Expand the three squared minors of the two columns. The product EG
-contains every product of coordinate squares. Subtracting F² removes the
-three matching pairs and supplies the mixed products with coefficient
-minus two. These are precisely the three expanded squares.
+Lemma. D equals (u × v) · (u × v).
+
+Proof. In EG, each squared component of u multiplies every squared component
+of v. Subtracting F² first removes the products with matching indices. For a
+pair of different indices i and j the remaining contribution is uᵢ²vⱼ² +
+uⱼ²vᵢ² − 2uᵢvᵢuⱼvⱼ. This is the square of uᵢvⱼ − uⱼvᵢ. The three pairs give
+exactly the three squares in the dot product.
 -/
 
 def gram (u v : Triple) : ℝ := (u ⬝ᵥ u) * (v ⬝ᵥ v) - (u ⬝ᵥ v) ^ 2
@@ -204,15 +270,17 @@ theorem gram_cross (u v : Triple) : gram u v = (u ⨯₃ v) ⬝ᵥ (u ⨯₃ v) 
   rw [gram, cross_dot_cross, dotProduct_comm v u, pow_two]
 
 /-!
-Theorem. The determinant is strictly positive exactly when the two columns
-are linearly independent.
+Theorem. A pair of columns u,v is linearly independent exactly when D is
+strictly positive.
 
-Proof. A sum of real squares is nonnegative, and can vanish only if all
-coordinates vanish. The cross product vanishes precisely when every minor
-vanishes. If u has a nonzero coordinate, divide the corresponding coordinate
-of v by it. The minors force this ratio in every coordinate, so v is a
-multiple of u. If u is zero the dependence is immediate. Proportional
-columns conversely give zero minors.
+Proof. By the lemma, D is a sum of squares. Its vanishing means every two by
+two minor of the columns vanishes. If u is zero, the columns are dependent.
+Otherwise choose i with uᵢ nonzero. For every j the minor identity uᵢvⱼ = uⱼvᵢ
+gives vⱼ = (vᵢ/uᵢ)uⱼ. Thus v is a multiple of u.
+
+Conversely, dependent columns have a zero column or one is a multiple of the
+other. In either case all minors vanish. Since D is always nonnegative,
+excluding dependence is precisely the condition D > 0.
 -/
 
 theorem regular_iff_positive (u v : Triple) :
@@ -227,14 +295,15 @@ theorem regular_iff_positive (u v : Triple) :
   exact (lt_iff_le_and_ne.trans (and_iff_right hn)).trans (not_congr (eq_comm.trans he))
 
 /-!
-Exercise. For the graph of a function with partial derivatives p and q,
-compute the squared area density.
+Exercise. A graph has height f(x,y) and partial derivatives p and q at a
+chosen point. Compute the squared area density D there.
 
-Hint. The coordinate projections of the columns are the two standard basis vectors.
+Hint. Moving the first coordinate alone changes the horizontal coordinates by
+(1,0) per unit change. What vertical change accompanies it?
 
-Solution. The columns are (1,0,p) and (0,1,q). Their squared lengths are
-1 + p² and 1 + q². Their dot product is pq. Its square cancels the last
-term in the product of the squared lengths, leaving 1 + p² + q².
+Solution. Differentiating (x,y,f(x,y)) gives columns (1,0,p) and (0,1,q). Thus
+E = 1 + p², F = pq and G = 1 + q². Expanding D = (1 + p²)(1 + q²) − p²q² gives
+1 + p² + q².
 -/
 
 theorem graph_gram (p q : ℝ) : gram ![1, 0, p] ![0, 1, q] = 1 + p ^ 2 + q ^ 2 := by
@@ -243,16 +312,18 @@ theorem graph_gram (p q : ℝ) : gram ![1, 0, p] ![0, 1, q] = 1 + p ^ 2 + q ^ 2 
   ring
 
 /-!
-Workshop. Can arbitrarily steep finite slopes cause a graph patch to lose rank?
+Workshop. Can arbitrarily steep finite slopes cause a graph patch to lose
+rank?
 
-Hint. Look for a lower bound for the determinant that does not depend on either
-slope.
+Hint. Find a lower bound for D independent of both slopes.
 
-Solution. Both squares are nonnegative. The determinant is therefore at
-least one, so the differential always has independent columns.
+Solution. Both squares in the last formula are nonnegative, so D is at least
+one. The independence criterion gives rank two for any real p and q.
+Horizontal projection explains this result geometrically. The two tangent
+vectors still project to the two independent coordinate vectors of the base.
 
-Scope. The inputs are tangent columns at a point. Constructing a differentiable
-patch with prescribed columns over a whole domain is a separate problem.
+Scope. The inputs here are tangent columns at a point. The formulas alone do
+not construct a patch with specified tangent columns throughout a region.
 -/
 
 theorem graph_regular (p q : ℝ) : LinearIndependent ℝ ![(![1, 0, p] : Triple), ![0, 1, q]] := by
@@ -262,15 +333,22 @@ theorem graph_regular (p q : ℝ) : LinearIndependent ℝ ![(![1, 0, p] : Triple
 /-!
 ## 3. Reading curvature from the normal
 
-Choosing a unit normal N at each point defines the Gauss map. Along a curve
-on the surface the normal has constant length. The negative derivative of
-the Gauss map on tangent vectors is the shape operator. The sign fixes a
-convention for measuring bending.
+The metric tells us how long a step is. To see which way the surface bends,
+watch a chosen normal as the step is taken. For an oriented surface in
+three-dimensional space a differentiable choice of perpendicular unit vector N
+gives its Gauss map into the unit sphere.
 
-Lemma. The derivative of a unit normal has no component along the normal.
+Definition. Along a surface curve, the change in this normal per unit
+parameter is N′. The shape operator assigns to the tangent velocity the vector
+−N′. This sign convention will determine the sign of mean curvature in 
+Chapter 11.
 
-Proof. Differentiate the constant squared length one. Its derivative is
-twice the inner product in question, so that inner product vanishes.
+Lemma. Suppose ‖N(s)‖ = 1 for every s and N has derivative w at t. Then w is
+perpendicular to N(t).
+
+Proof. The derivative of ‖N‖² at t is 2⟪N(t), w⟫ by the computation of 
+Chapter 1. Its value must be zero since ‖N‖² is constantly one. Hence w has no normal
+component, so for a surface in three dimensions it is tangent.
 -/
 
 section Normal
@@ -285,12 +363,13 @@ theorem normal_tangent {N : ℝ → E} {t : ℝ} {w : E}
   linarith
 
 /-!
-Theorem. For orthogonal fields N and V, the negative derivative of N
-paired with V equals N paired with the derivative of V.
+Theorem. Let N and V be perpendicular at every parameter. If their derivatives
+at t are w and v respectively, then −⟪w, V(t)⟫ = ⟪N(t), v⟫.
 
-Proof. Their inner product vanishes identically. Its derivative is the
-sum of the two pairings before changing the sign. Move the first term
-to the opposite side.
+Proof. The function s ↦ ⟪N(s), V(s)⟫ is identically zero. Its derivative at t
+is ⟪w, V(t)⟫ + ⟪N(t), v⟫. Subtracting the first term gives the identity.
+Orthogonality only at one time would give a value of the function without
+determining its derivative.
 -/
 
 theorem normal_pairing {N V : ℝ → E} {t : ℝ} {w v : E}
@@ -303,12 +382,13 @@ theorem normal_pairing {N V : ℝ → E} {t : ℝ} {w v : E}
   linarith
 
 /-!
-Example. The normal component of acceleration is minus the change of
-normal paired with the velocity.
+Example. Suppose the velocity γ′ is perpendicular to N everywhere. Write a for
+its derivative and w for the derivative of N at the chosen time t. Then −⟪w,
+γ′(t)⟫ = ⟪N(t), a⟫.
 
-Proof. A surface velocity is tangent, hence perpendicular to N. Use the
-previous identity with the velocity field in place of V. At unit speed
-this number is the signed normal curvature.
+Proof. Take V = γ′ in the theorem. With a unit normal the right side measures
+the signed normal component of acceleration. For a unit-speed surface curve
+this is the normal curvature in its direction of travel.
 -/
 
 theorem acceleration_pairing {γ N : ℝ → E} {t : ℝ} {a w : E}
@@ -320,18 +400,22 @@ theorem acceleration_pairing {γ N : ℝ → E} {t : ℝ} {a w : E}
 end Normal
 
 /-!
-In an orthonormal basis of principal directions the shape operator multiplies
-the two coordinates by k₁ and k₂. Its quadratic form at angle θ is obtained
-by inserting the unit vector with coordinates cos θ and sin θ.
+Definition. Principal directions are unit eigenvectors of the shape operator,
+and their eigenvalues are principal curvatures. Choose an orthonormal pair of
+principal directions with curvatures k₁ and k₂. At angle θ the unit tangent
+has coordinates (cos θ, sin θ). Its image under the operator has coordinates
+(k₁ cos θ, k₂ sin θ). Pairing these two vectors gives the directional
+curvature B(θ) = k₁ cos² θ + k₂ sin² θ.
 
-Exercise. Bound the directional curvature between the two principal curvatures,
-assuming they are listed in increasing order.
+Exercise. If k₁ ≤ k₂, prove that k₁ ≤ B(θ) ≤ k₂ for every θ.
 
-Hint. Subtract the smaller curvature from the whole expression.
+Hint. Replace the single k₁ in B(θ) − k₁ by k₁ times the sum of the two
+squared trigonometric functions.
 
-Solution. The two squared trigonometric weights sum to one. The difference
-from the lower bound is the nonnegative gap times sin² θ. The upper bound
-minus the value is the same gap times cos² θ.
+Solution. Since cos² θ + sin² θ = 1, subtraction gives B(θ) − k₁ = (k₂ − k₁)
+sin² θ. The opposite difference is k₂ − B(θ) = (k₂ − k₁) cos² θ. Each product
+is nonnegative, giving both inequalities, including the case of equal
+curvatures.
 -/
 
 noncomputable def bending (k₁ k₂ θ : ℝ) : ℝ :=
@@ -347,21 +431,24 @@ theorem bending_bounds {k₁ k₂ : ℝ} (h : k₁ ≤ k₂) (θ : ℝ) :
       congrArg (fun x ↦ k₂ * x) (Real.sin_sq_add_cos_sq θ)]
 
 /-!
-The mean curvature is the arithmetic mean (k₁ + k₂) / 2 of the principal
-curvatures. Their product K = k₁k₂ is the Gaussian curvature. Reversing the
-normal changes both principal signs and preserves this product.
+Definition. The mean curvature H is (k₁ + k₂)/2 and the Gaussian curvature K
+is k₁k₂. Chapter 11 computes both using a coordinate basis whose vectors need
+not be principal directions.
 
-Workshop. Recover twice the mean curvature from any two perpendicular
-unit directions.
+Workshop. Suppose one can measure normal curvature in two perpendicular unit
+directions, without locating the principal directions. How can one recover
+twice the mean curvature?
 
-Hint. Compare the normal curvatures at angles θ and θ + π/2.
+Hint. Compute B(θ + π/2) using B(θ) as a guide.
 
-Solution. Rotate by a quarter turn. The cosine becomes minus sine and
-the sine becomes cosine. Their squares interchange. Adding the two
-curvatures gives each principal curvature weight one, hence their sum.
+Solution. A quarter turn takes (cos θ, sin θ) to (−sin θ, cos θ). Thus B(θ +
+π/2) = k₁ sin² θ + k₂ cos² θ. Adding B(θ) gives k₁ + k₂ = 2H, independent of
+the chosen starting angle. Reversing either direction leaves its squared
+coordinates unchanged.
 
-Scope. The angular formulas start in a chosen principal frame. The earlier
-differential identities only require the stated pairings along a curve.
+Scope. The angular formulas assume a chosen orthonormal principal frame. The
+differential identities along a curve only need the stated pairings and
+derivatives at the specified time.
 -/
 
 theorem perpendicular_sum (k₁ k₂ θ : ℝ) :
@@ -372,20 +459,24 @@ theorem perpendicular_sum (k₁ k₂ θ : ℝ) :
 /-!
 ## 4. Geometry measured within the surface
 
-Imagine rolling a sheet into a cylinder while keeping all lengths on the sheet.
-Which measurements can be recovered from lengths alone? In a tangent plane a
-linear isometry is a linear map that preserves every norm. A tangential
-derivative is the orthogonal projection of an ambient derivative onto the
-tangent plane. A field along the curve is parallel if its tangential derivative
-vanishes. A geodesic has parallel velocity.
+Imagine rolling a sheet into a cylinder without stretching it. Two marks can
+move closer in space even though their separation measured along the sheet
+stays fixed. What can we infer from the lengths of tangent vectors alone?
 
-Theorem. For a real linear map, preserving lengths is equivalent to preserving
-all inner products.
+Definition. A linear isometry preserves every vector length. The tangential
+derivative of a field along a surface curve is the projection of its ordinary
+derivative onto the tangent plane. A tangent field is parallel when this
+tangential derivative vanishes. A geodesic is a curve whose velocity is
+parallel in this sense.
 
-Proof. Pair a vector with itself to recover its squared length, then use
-nonnegativity. Conversely, expand the squared length of x + y. After
-subtracting the two separate squared lengths the remainder is twice the
-inner product. Linearity and length preservation identify all three terms.
+Theorem. A linear map A between real inner product spaces preserves all inner
+products exactly when it preserves all lengths.
+
+Proof. If A preserves pairings, set both inputs equal to x. Then ‖Ax‖² = ‖x‖²
+and nonnegativity gives equality of lengths. Conversely, expand ‖x + y‖² as
+‖x‖² + 2⟪x, y⟫ + ‖y‖². The same expansion for Ax and Ay contains the same
+three squared lengths because Ax + Ay = A(x + y). Subtracting the two
+identities gives equality of the pairings.
 -/
 
 section Transport
@@ -407,13 +498,15 @@ theorem lengths_and_angles (A : E →ₗ[ℝ] F) :
     linarith
 
 /-!
-Lemma. When differentiating an inner product of tangent fields, replacing
-each derivative by its tangent component gives the same answer.
+Lemma. At time t let fields v,w have derivatives a,b. Suppose A,B are vectors
+such that a − A is perpendicular to w(t) and b − B is perpendicular to v(t).
+The derivative of the pairing is then ⟪A, w(t)⟫ + ⟪v(t), B⟫.
 
-Proof. The product rule differentiates one factor at a time. In the first
-term the discarded normal component pairs to zero with the second vector.
-The discarded part of the second derivative pairs to zero with the first
-vector. These two orthogonality conditions suffice.
+Proof. The ordinary product rule gives ⟪a, w(t)⟫ + ⟪v(t), b⟫. In the first
+term expand a as A + (a − A). The second summand contributes zero by the first
+hypothesis. Do the same with b using the second hypothesis. For tangent fields
+we can take A,B to be the tangential derivatives, since each discarded
+component is normal.
 -/
 
 theorem tangent_product_rule {v w : ℝ → E} {t : ℝ} {a b A B : E}
@@ -424,11 +517,15 @@ theorem tangent_product_rule {v w : ℝ → E} {t : ℝ} {a b A B : E}
   simpa only [h₁, h₂, add_comm] using HasDerivAt.inner ℝ hv hw
 
 /-!
-Theorem. The inner product of parallel fields stays constant. It suffices
-that each derivative is everywhere perpendicular to the other field.
+Theorem. Let v and w be differentiable fields along the real line. If each
+derivative is everywhere perpendicular to the other field, then ⟪v(t), w(t)⟫ =
+⟪v(s), w(s)⟫ for any s and t. Parallel tangent fields satisfy these
+hypotheses.
 
-Proof. In the product rule both contributions vanish. The resulting real
-function has zero derivative, hence is constant by the mean value theorem.
+Proof. Take A = B = 0 in the lemma at each time. The pairing has derivative
+zero, so the mean value theorem gives the same value at both ends of every
+interval. A parallel tangent field has normal derivative, which pairs to zero
+with every tangent vector at that time.
 -/
 
 theorem parallel_pairing {v w : ℝ → E} (hv : Differentiable ℝ v) (hw : Differentiable ℝ w)
@@ -440,14 +537,15 @@ theorem parallel_pairing {v w : ℝ → E} (hv : Differentiable ℝ v) (hw : Dif
     (fun x ↦ (hd x).deriv) t s
 
 /-!
-Exercise. A surface curve is geodesic and asymptotic at the same instant.
-Show that the acceleration vanishes there.
+Exercise. At one instant a geodesic has acceleration a along a unit normal n.
+It is also asymptotic there, meaning that its normal acceleration vanishes.
+Show that a = 0.
 
-Hint. Geodesic acceleration is normal. An asymptotic direction has zero
-normal component of acceleration.
+Hint. Write a = kn. How can one extract k from this equation?
 
-Solution. Write acceleration as k times the unit normal n. Pair with n.
-The result is k times one and must vanish. Thus k is zero.
+Solution. Pairing with n gives ⟪n, a⟫ = k‖n‖² = k. The asymptotic condition
+makes the left side zero. Thus k = 0 and a = 0. This computation uses only the
+two component conditions at the given instant.
 -/
 
 theorem two_components_zero (a n : E) (k : ℝ)
@@ -456,20 +554,21 @@ theorem two_components_zero (a n : E) (k : ℝ)
   simp [hg, show k = 0 by simpa using ha]
 
 /-!
-Workshop. Classify a twice differentiable curve satisfying both conditions
-at every instant, with a possibly changing unit normal.
+Workshop. Classify a twice differentiable curve whose acceleration is at once
+a multiple of N(t) and perpendicular to N(t) for every t, where N(t) is a
+possibly changing unit vector.
 
-Hint. First identify the acceleration vector pointwise. Then use the first
-workshop.
+Hint. Apply the previous calculation pointwise before attempting to
+differentiate any of the data.
 
-Solution. Apply the exercise separately at every parameter. This gives
-identically zero acceleration. Chapter 1 now identifies the entire curve
-with the affine line given by its initial position and velocity, including
-the constant case if that velocity is zero.
+Solution. The exercise gives γ″(t) = 0 at each time. The workshop of Chapter 1
+now yields γ(t) = γ(0) + tγ′(0). For nonzero initial velocity this is a
+straight line traversed at constant speed. With zero initial velocity the
+particle stays at its starting point.
 
-Scope. The projection conditions are stated as inner product equations.
-They allow direct use without choosing coordinates or a connection on an
-abstract manifold.
+Scope. These results use explicit inner product conditions. No
+differentiability of the chosen unit vector field is needed in the workshop.
+Existence of parallel transport on arbitrary surfaces is a separate question.
 -/
 
 theorem straight_geodesic {γ N : ℝ → E} {k : ℝ → ℝ} (hγ : Differentiable ℝ γ)
@@ -484,19 +583,24 @@ end Transport
 /-!
 ## 5. Focusing in the scalar Jacobi equation
 
-In a parallel normal frame along a unit-speed geodesic, the scalar model for the first
-order separation of nearby geodesics is u″ + Ku = 0. Here K is the Gaussian
-curvature along the geodesic. We assume this model and study the scalar
-equation with a given coefficient K. The normalized initial conditions u(0) = 0
-and u′(0) = 1 describe a common starting point and unit initial spread.
-A later zero is a focusing time in this model.
+Send two geodesics from the same point in slightly different directions. To
+first order, how quickly do they spread apart? In a moving unit direction
+tangent to the surface, perpendicular to the path and parallel along it, a
+signed transverse separation is described by the scalar Jacobi equation.
 
-Theorem. For two solutions u and v with the same coefficient K the Wronskian
-uv′ − u′v is constant.
+Definition. For a real function K on the real line, a solution u and its first
+derivative must be differentiable everywhere and satisfy u″ + Ku = 0. In the
+surface model K represents the Gaussian curvature along a unit-speed geodesic.
+Normalized initial data u(0) = 0 and u′(0) = 1 mean a common starting point
+and unit initial spread. A later zero is a focusing time in this model.
 
-Proof. Differentiate both products. The two copies of u′v′ cancel. Replace
-v″ by −Kv and u″ by −Ku in the remaining difference uv″ − u″v. This leaves
-zero, so the mean value theorem applies on every interval.
+Theorem. If u and v solve the equation for the same K, their Wronskian W = uv′
+− u′v is constant on the real line.
+
+Proof. Differentiating gives W′ = u′v′ + uv″ − u″v − u′v′. The first and last
+terms cancel. Substituting v″ = −Kv and u″ = −Ku gives −uKv + Kuv = 0. The
+mean value theorem now gives W(s) = W(t) for all s and t. The cancellation
+uses the common coefficient without differentiating it.
 -/
 
 def Jacobi (K u : ℝ → ℝ) : Prop :=
@@ -515,12 +619,12 @@ theorem wronskian_constant {K u v : ℝ → ℝ} (hu : Jacobi K u) (hv : Jacobi 
   exact is_const_of_deriv_eq_zero (fun x ↦ (hd x).differentiableAt) (fun x ↦ (hd x).deriv) s t
 
 /-!
-Example. At zero curvature the normalized function u(s) = s never focuses
-again.
+Example. When K is zero, u(s) = s is a normalized solution whose only zero is
+the origin.
 
-Proof. Its derivative is identically one and its second derivative is
-zero. The initial conditions follow by evaluation. A zero of the identity
-function can occur only at the origin.
+Proof. Its derivative is identically one and its second derivative is zero.
+Thus u″ + Ku = 0 and evaluation at zero gives the required initial data. The
+equality u(t) = 0 says exactly t = 0, excluding any later focus.
 -/
 
 theorem flat_model :
@@ -529,10 +633,11 @@ theorem flat_model :
   simp [Jacobi, differentiable_id]
 
 /-!
-Lemma. For nonzero k the derivative of sin(ks) divided by k is cos(ks).
+Lemma. For nonzero k the derivative of s ↦ sin(ks)/k is cos(ks).
 
-Proof. The chain rule contributes the factor k from the inner function.
-Cancel it against the fixed denominator.
+Proof. The chain rule gives k cos(ks) for the numerator. The denominator is
+fixed, so the factor k cancels. Dividing by k has scaled the initial slope to
+one.
 -/
 
 noncomputable def spherical (k s : ℝ) : ℝ := Real.sin (k * s) / k
@@ -544,12 +649,12 @@ theorem spherical_derivative {k : ℝ} (hk : k ≠ 0) (s : ℝ) :
   field_simp
 
 /-!
-Theorem. For k positive this function solves the normalized equation at
-constant curvature k².
+Theorem. For k > 0, the function u(s) = sin(ks)/k solves the normalized
+equation at constant curvature k².
 
-Proof. Differentiate the cosine once more to obtain −k sin(ks). Multiplying
-the original function by k² gives its opposite. At zero the sine vanishes
-and the cosine equals one.
+Proof. The lemma gives u′(s) = cos(ks), a differentiable function.
+Differentiating again yields −k sin(ks). Multiplying u by k² produces k
+sin(ks), so u″ + k²u = 0. At zero the sine vanishes and the cosine equals one.
 -/
 
 theorem spherical_model {k : ℝ} (hk : 0 < k) :
@@ -571,14 +676,15 @@ theorem spherical_model {k : ℝ} (hk : 0 < k) :
   · simp [hd]
 
 /-!
-Exercise. Find the first positive focusing time for this solution.
+Exercise. Find the first positive focusing time for this solution. Show that
+the separation is strictly positive until that time.
 
 Hint. Locate ks on the first positive half-wave of sine.
 
-Solution. The quotient π divided by k is positive since both terms are
-positive. At this time the argument is π and the value is zero. For
-any positive smaller time the argument is strictly between zero and π.
-Sine and the denominator are then both positive, excluding an earlier zero.
+Solution. The proposed time T = π/k is positive. Since kT = π, u(T) = 0. At
+any earlier positive time s we have 0 < ks < π, because multiplication by
+positive k preserves both inequalities. The numerator and denominator of u(s)
+are then positive. This excludes every earlier positive zero.
 -/
 
 theorem spherical_first_zero {k : ℝ} (hk : 0 < k) :
@@ -595,16 +701,20 @@ theorem spherical_first_zero {k : ℝ} (hk : 0 < k) :
 Workshop. Replace positive curvature by −k², with k positive. Construct a
 normalized solution and decide whether it has a positive zero.
 
-Hint. Which hyperbolic function vanishes at zero and has derivative one there?
+Hint. Seek a function whose second derivative reproduces the function with a
+positive factor. Which hyperbolic function vanishes at zero and has derivative
+one there?
 
-Solution. Use sinh(ks) divided by k. Its first derivative is cosh(ks) and
-its second is k sinh(ks), which cancels the negative curvature term. At
-the origin the values are zero and one as required. Hyperbolic sine is
-strictly positive for positive argument, so the solution has no positive zero.
+Solution. Put u(s) = sinh(ks)/k. Differentiating gives u′(s) = cosh(ks) and
+u″(s) = k sinh(ks), so u″ − k²u = 0. At the origin, sinh 0 = 0 and cosh 0 = 1.
+For s > 0 we have ks > 0. The formula sinh x = (exp x − exp(−x))/2 shows why
+the numerator is positive there. Thus the solution remains positive throughout
+the positive half-line.
 
-Scope. These are solutions of the scalar equation with explicit initial data.
-Derivation from a family of geodesics and comparison on a variable-curvature
-surface lie outside the constant-curvature examples.
+Scope. We assume the scalar separation model. The Wronskian argument works
+with variable K for given solutions. The three explicit solutions concern
+constant K. A zero of the linearized separation alone does not establish that
+two particular tracks meet.
 -/
 
 noncomputable def hyperbolic (k s : ℝ) : ℝ := Real.sinh (k * s) / k
@@ -635,19 +745,25 @@ theorem hyperbolic_model {k : ℝ} (hk : 0 < k) :
 /-!
 ## 6. A point on a rolling rim
 
-Read this chapter after Chapter 1. In a real inner product space, signed
-arc length from a fixed parameter a to b is the integral of speed from a
-to b. If a ≤ b this is ordinary length. If b < a the integral reverses
-sign. Throughout, the coordinate speed on the plane means the square
-root of the sum of the two squared velocity components.
+Mark a point on the rim of a wheel. During one revolution the center moves by
+a circumference. Does the mark travel that same distance? To find out, we
+first need a way to accumulate speed over time.
 
-Theorem. If velocity is continuous then the derivative of signed length
-with respect to its upper endpoint is speed. At unit speed the signed
+Definition. For a differentiable curve α with integrable speed, signed arc
+length from a to b is the integral of ‖α′(t)‖ from a to b. It equals ordinary
+length when a ≤ b and changes sign if one swaps the endpoints. In plane
+coordinates we compute Euclidean speed explicitly as the square root of the
+sum of the squared velocity components.
+
+Theorem. When the velocity is continuous, the derivative of signed length with
+respect to the upper endpoint b equals ‖α′(b)‖. At unit speed the signed
 length is b − a.
 
-Proof. The norm of the velocity is continuous, hence integrable on each
-compact interval. Apply the fundamental theorem of calculus. For a unit
-speed curve the integral is that of the constant one.
+Proof. Continuity of the velocity gives continuity of its norm. This makes the
+integrand integrable on each compact interval, so the fundamental theorem of
+calculus gives the stated derivative. For the second claim replace the
+integrand everywhere by one. Integrating gives b − a with either endpoint
+order.
 -/
 
 open MeasureTheory Set
@@ -669,16 +785,17 @@ theorem unit_speed_length {α : ℝ → E} (h : ∀ t, ‖deriv α t‖ = 1) (a 
     arcLength α a b = b - a := by simp [arcLength, h]
 
 /-!
-Exercise. At an interior closest approach to the origin, show that the
-radius is perpendicular to the velocity.
+Exercise. At time t a curve α has derivative v and squared distance from the
+origin has a local minimum. Show that the position vector is perpendicular to
+v.
 
-Hint. Differentiate a function that remains smooth at the origin.
+Hint. Squaring the distance leaves the location of a minimum unchanged and
+gives a function differentiable even at the origin.
 
-Solution. A minimum of distance is a minimum of its square, since squaring
-is increasing on nonnegative numbers. The scalar derivative is zero at
-an interior minimum. By the product rule it is also twice the dot product
-of position with velocity. Cancelling two proves the assertion even in
-the degenerate cases of zero velocity or zero radius.
+Solution. At an interior minimum a differentiable scalar function has
+derivative zero. For squared distance the product rule gives derivative
+2⟪α(t), v⟫. Equating the two values and cancelling two proves the assertion.
+This argument allows the velocity or the radius to vanish.
 -/
 
 theorem closest_point_orthogonal {α : ℝ → E} {t : ℝ} {v : E}
@@ -691,15 +808,21 @@ theorem closest_point_orthogonal {α : ℝ → E} {t : ℝ} {v : E}
 end Length
 
 /-!
-Exercise. Trace the unit circle clockwise, starting at its highest point.
+Exercise. Parametrize the whole unit circle clockwise starting at its highest
+point. Verify the trace, velocity and orientation.
 
-Hint. Exchange the coordinates in the usual angular parametrization.
+Hint. Exchange the coordinates of the usual angular parametrization. To
+recover a parameter from a point, identify the complex number whose argument
+is that parameter.
 
-Solution. Take (sin t, cos t). Its squared radius is one. Conversely, for
-a prescribed point (x,y) use the argument of y + ix. This complex number
-has modulus one, so its argument has sine x and cosine y. The initial
-position is (0,1). The velocity (cos t,−sin t) has determinant −1 with
-the position in the first column, fixing clockwise orientation everywhere.
+Solution. Take (sin t, cos t). Its squared radius is sin² t + cos² t = 1 and
+differentiating gives (cos t, −sin t). Conversely, given x² + y² = 1, the
+complex number y + ix has modulus one. Its argument t therefore satisfies cos
+t = y and sin t = x, giving the required point.
+
+At t = 0 the position is (0,1). With position and velocity as the two columns,
+the determinant is −sin² t − cos² t = −1. Its negative sign indicates
+clockwise motion at every parameter.
 -/
 
 theorem clockwise_unit_circle (t : ℝ) :
@@ -738,18 +861,23 @@ theorem clockwise_orientation (t : ℝ) :
   exact ⟨by simp, by nlinarith [Real.sin_sq_add_cos_sq t]⟩
 
 /-!
-Workshop. Mark the initial contact point of a unit wheel rolling to the
-right along a horizontal line. Find its trajectory, all singular parameters
-and the distance travelled by the mark during one turn.
+Workshop. A unit wheel rolls without slipping to the right along a horizontal
+line. Mark the initial contact point. Find the path of the mark, every
+parameter at which its velocity is zero and its travel distance during the
+first turn.
 
-Hint. Separate translation of the center from rotation about the center.
-Use half an angle to take the square root in the speed.
+Hint. Add the center's translation to a rotating radius. To simplify the
+square root in the speed, introduce the half-angle.
 
-Solution. After a clockwise rotation through t radians the center is at
-(t,1), because the unrolled rim has length t. The initially downward radius
-has become (−sin t,−cos t). Adding gives the cycloid. Differentiating gives
-(1 − cos t, sin t). Vanishing of the first component forces t to be an
-integer multiple of 2π and automatically kills the other component.
+Solution. After a clockwise rotation through t radians the center is at (t,1),
+because the unit rim unrolls a length t. The downward radius is the negative
+of the vector in the circle exercise. Adding it gives the cycloid (t − sin t,
+1 − cos t).
+
+Differentiation gives (1 − cos t, sin t). For this to vanish we need cos t =
+1, which holds exactly at the integer multiples of 2π. At each such parameter
+sin² t = 1 − cos² t = 0, so both components vanish. These stops correspond to
+contact with the ground.
 -/
 
 noncomputable def cycloid (t : ℝ) : ℝ × ℝ := (t - Real.sin t, 1 - Real.cos t)
@@ -773,11 +901,18 @@ theorem cycloid_singular_iff (t : ℝ) :
     exact Prod.ext (by simp [h]) (by simp [hs])
 
 /-!
-The speed squared reduces to 2 − 2 cos t, or four times the square of
-sin(t/2). Its square root is twice the absolute sine. On the first turn
-the half angle stays between zero and π, so the absolute value drops.
-Substitution of t/2 leaves four times the integral of sine from zero to
-π. The endpoint values of negative cosine give two, hence length eight.
+Theorem. At every real t the Euclidean speed of the mark is 2|sin(t/2)|.
+During the first turn the mark travels a distance of eight.
+
+Proof. The squared speed is (1 − cos t)² + sin² t = 2 − 2 cos t = 4 sin²(t/2).
+Taking its nonnegative square root requires the absolute value. During the
+first turn, t ranges from 0 to 2π, so t/2 lies between 0 and π and the sine is
+nonnegative.
+
+Substitution of s = t/2 gives four times the integral of sin s from 0 to π.
+Its antiderivative −cos s increases from −1 to 1, yielding 4 times 2, or
+eight. The isolated instants of zero speed cause no difficulty for this
+integral.
 -/
 
 noncomputable def cycloidSpeed (t : ℝ) : ℝ :=
@@ -808,20 +943,23 @@ theorem cycloid_length_one_turn :
   norm_num [integral_sin]
 
 /-!
-Exercise. Suppose a continuous plane curve goes arbitrarily far from the
-origin at both ends, in the sense that its norm tends to infinity at each
-end of the real line. Prove that a closest point exists. Test the claim
-with only one of these limits.
+Exercise. Let a continuous curve in a normed space escape to infinity in both
+time directions, meaning its norm tends to infinity at both ends of the real
+line. Prove that a closest point to the origin exists. Would escape in the
+positive direction alone suffice?
 
-Hint. Compare all distances with the distance at parameter zero.
+Hint. Compare all distances with the distance at time zero. For the second
+question try motion along a positive ray.
 
-Solution. Outside a sufficiently large closed interval the norm exceeds
-its value at zero. Enlarge the interval to include zero and minimize
-there by compactness. In Lean this argument is the extreme value theorem
-for functions tending to infinity outside compact sets. For the other
-part take the positive ray t ↦ (exp t,0). Its Euclidean radius is exp t,
-which tends to infinity on the right, but replacing any t by t − 1 always
-decreases the radius. The scalar certificate below computes this radius.
+Solution. The two limits provide a closed bounded interval containing zero
+outside which the norm exceeds its value at zero. The norm is continuous on
+this compact interval and attains a minimum there. That minimum is at most the
+value at zero, so no time outside the interval can improve it.
+
+For one-sided escape take the real curve t ↦ exp t. It is positive and its
+norm tends to infinity as t tends to positive infinity. For every candidate
+time t, the earlier time t − 1 has strictly smaller norm. Thus there is no
+minimizing time.
 -/
 
 theorem closest_point_exists {E : Type*} [NormedAddCommGroup E] {α : ℝ → E}
@@ -842,28 +980,39 @@ theorem one_sided_escape_counterexample :
   exact (not_lt_of_ge (hx (x - 1))) (Real.exp_lt_exp.mpr (by linarith))
 
 /-!
-Scope. The endpoint differentiation theorem uses continuous velocity.
-The cycloid calculation permits isolated stops and integrates an explicit
-Euclidean speed. The minimum argument needs only continuity.
+Scope. The endpoint formula assumes continuity of the derivative function. For
+the cycloid the Euclidean speed is defined directly from the two components.
+Existence of a closest point uses continuity and both escape conditions.
+Perpendicularity at a minimum also requires differentiability there.
 -/
 
 /-!
 ## 7. A normal vector with a chosen sign
 
-Keep the ordered coordinates of Chapter 2. A basis is positive when the
-determinant of its coordinate matrix is positive. Define u × v by requiring
-w · (u × v) to equal the determinant with rows w,u,v. This determines
-each component by testing a coordinate vector w.
+A plane has two choices of unit normal. An ordered pair of independent tangent
+directions lets us choose consistently. Fix the usual order of the three
+coordinate axes. An ordered basis is positive when the determinant of its
+coordinate matrix is positive.
 
-Lemma. Interchanging the factors changes the sign, the operation is
-linear in each slot, and its result is perpendicular to both inputs.
-A nonzero product is equivalent to independent inputs.
+Definition. The cross product u × v from Chapter 2 satisfies w · (u × v) =
+det(w,u,v), with w,u,v used as rows. This scalar triple product identity
+determines the three components by taking w successively equal to the three
+coordinate vectors.
 
-Proof. Swapping rows changes determinant sign. Expanding one row proves
-linearity, and repeated rows force the two orthogonality identities.
-For dependence, the three components are the signed two by two minors.
-If all vanish, either the first vector vanishes or its nonzero coordinate
-fixes a common proportionality factor. The converse follows by linearity.
+Lemma. Interchanging u and v negates their cross product. The product is
+linear in each argument and perpendicular to both. It is nonzero exactly when
+the two vectors are independent.
+
+Proof. Expand the determinant along its first row. The three coefficients of w
+are exactly the signed minors in the cross product, proving the scalar
+identity. Swapping the last two rows reverses its sign. Replacing either of
+those rows by a linear combination produces the same combination of
+determinants. Testing against each coordinate vector transfers these two rules
+to the cross product itself.
+
+Now put w = u or w = v. Two rows coincide, so both dot products vanish.
+Finally, the result of Chapter 2 identifies its squared length with the Gram
+determinant, which is positive exactly for independent columns.
 -/
 
 theorem scalar_triple_product (u v w : Triple) :
@@ -887,16 +1036,19 @@ theorem regular_columns_iff_cross_ne_zero (u v : Triple) :
   crossProduct_ne_zero_iff_linearIndependent.symm
 
 /-!
-Lemma. The dot product of two cross products is the determinant of their
-pairwise dot products. The iterated product (u × v) × w is the difference
-of v scaled by u · w and u scaled by v · w.
+Lemma. For four triples the dot product (u × v) · (x × y) equals (u · x)(v ·
+y) − (u · y)(v · x). For three triples the iterated cross product (u × v) × w
+equals (u · w)v − (v · w)u.
 
-Proof. In the first identity expand the two products of sums on the
-right. Terms with matching indices cancel. Group the remaining terms by
-unordered index pair, yielding three products of minors. For the second,
-the first component expands to v₁(u₂w₂ + u₃w₃) − u₁(v₂w₂ + v₃w₃).
-Insert the two cancelling first-coordinate terms to complete the dot
-products. Cyclic permutation gives both other components.
+Proof. For the first identity expand both products of sums on the right. Terms
+with matching indices cancel. Group the remaining terms by unordered pairs
+i,j. Each contributes (uᵢvⱼ − uⱼvᵢ)(xᵢyⱼ − xⱼyᵢ). Summing these three products
+of minors gives the stated dot product.
+
+For the second identity, the first component expands to v₁(u₂w₂ + u₃w₃) −
+u₁(v₂w₂ + v₃w₃). Add and subtract u₁v₁w₁ to complete the two dot products. The
+result is v₁(u · w) − u₁(v · w). Cycling the three indices gives the other two
+components.
 -/
 
 theorem paired_cross (u v x y : Triple) :
@@ -908,14 +1060,16 @@ theorem iterated_cross (u v w : Triple) :
   cross_cross_eq_smul_sub_smul u v w
 
 /-!
-Exercise. Decide the orientation of the plane basis (1,3), (4,2) and
-the space basis (1,3,5), (2,3,7), (4,8,3).
+Exercise. Decide the orientation of the plane basis (1,3), (4,2) and the space
+basis (1,3,5), (2,3,7), (4,8,3).
 
-Hint. Using rows or columns gives the same determinant.
+Hint. Using rows or columns gives the same determinant. Track the alternating
+signs in a cofactor expansion.
 
-Solution. In dimension two the determinant is 2 − 12 = −10. In dimension
-three expand along the first row to obtain −47 + 66 + 20 = 39.
-Only the second basis is positive.
+Solution. The plane determinant is 1 times 2 minus 3 times 4, giving −10. In
+space the first-row expansion is (9 − 56) − 3(6 − 28) + 5(16 − 12) = −47 + 66
++ 20 = 39. The plane basis is negatively oriented and the space basis
+positively oriented.
 -/
 
 theorem exercise_plane_basis_orientation :
@@ -929,15 +1083,19 @@ theorem exercise_space_basis_orientation :
   norm_num
 
 /-!
-Exercise. Find a normal and the minimum distance from the origin to
-the plane v · p + d = 0, where v is nonzero.
+Exercise. Find a normal to the plane v · p + d = 0 for nonzero v. Exhibit a
+point of smallest distance to the origin and prove minimality.
 
-Hint. A multiple of v can be found on the plane by solving one equation.
+Hint. First search among multiples of v. Then apply the Cauchy–Schwarz
+inequality to an arbitrary point of the plane.
 
-Solution. Subtract the equations at two points. Their difference pairs
-to zero with v, so v is normal. Substituting p = λv gives λ = −d/‖v‖².
-Its length is |d|/‖v‖. For every other candidate q, Cauchy–Schwarz
-gives |d| ≤ ‖v‖ ‖q‖. The distance computation works in any real inner
+Solution. For any two points p and q on the plane, subtraction gives v · (p −
+q) = 0, so v is a normal. A candidate p = λv satisfies the plane equation if
+λ‖v‖² = −d. Since v is nonzero, take λ = −d/‖v‖². The length of p is |λ|‖v‖ =
+|d|/‖v‖.
+
+Every point q on the plane satisfies |d| = |⟪v, q⟫| ≤ ‖v‖ ‖q‖. Division by ‖v‖
+gives ‖p‖ ≤ ‖q‖. This second argument holds for a hyperplane in any real inner
 product space.
 -/
 
@@ -973,17 +1131,21 @@ theorem plane_distance (v : E) (d : ℝ) (hv : v ≠ 0) :
 end Projection
 
 /-!
-Workshop. Given a common point p of two planes with independent normals
-u,v, describe the entire intersection by one parameter.
+Workshop. Two planes have a common point p and independent normals u,v.
+Describe every common point by one parameter.
 
-Hint. Verify both inclusions. For the harder one, cross a displacement
-twice with the candidate direction.
+Hint. Check that the proposed line lies in both planes. To prove the reverse
+inclusion, use the iterated cross product twice.
 
-Solution. Put n = u × v. Orthogonality puts p + tn in both planes for
-every t. Conversely a common point q gives w = q − p perpendicular to u
-and v. Expand w × (u × v) to get zero. Expanding n × (w × n) now gives
-(n · n)w = (n · w)n. The coefficient on the left is strictly positive by
-independence. Take t = (n · w)/(n · n).
+Solution. Set n = u × v. Its perpendicularity to both normals gives u · (p +
+tn) = u · p and v · (p + tn) = v · p, so every point p + tn belongs to both
+planes.
+
+Conversely, if q belongs to both planes, w = q − p is perpendicular to u and
+v. By reversing the outer cross product and applying the lemma, w × n = (w ·
+v)u − (w · u)v = 0. Hence n × (w × n) = 0. Expanding once more gives (n · n)w
+= (n · w)n. The coefficient n · n is positive by independence, so w = tn with
+t = (n · w)/(n · n). This supplies the missing inclusion.
 -/
 
 theorem plane_intersection_param (u v p : Triple) (t : ℝ) :
@@ -1020,15 +1182,18 @@ theorem intersection_exact (u v p q : Triple) (h : LinearIndependent ℝ ![u,v])
     exact plane_intersection_param u v p t
 
 /-!
-Exercise. Suppose the line p + tu is called parallel to a plane when
-it is contained in the plane or disjoint from it. Give the test in
-terms of its direction and the normal v.
+Exercise. Call the line p + tu parallel to the plane v · q + d = 0 when it
+lies in the plane or is disjoint from it. Find a necessary and sufficient test
+in terms of u and v.
 
-Hint. Study the set of parameters satisfying the plane equation.
+Hint. Consider the plane equation as an affine function of t.
 
-Solution. The equation on the line has slope v · u. Zero slope gives
-either all parameters or none. With nonzero slope the unique root is
-−(v · p + d)/(v · u), and the parameter one step later is not a root.
+Solution. Substituting the line gives v · p + d + t(v · u). If v · u = 0 the
+expression is constant, so either every parameter is a root or none is.
+Conversely, for nonzero slope the value t = −(v · p + d)/(v · u) is a root.
+Increasing this t by one gives the nonzero slope as the new value. The line
+then satisfies neither alternative. Thus parallelism is equivalent to v · u 
+= 0.
 -/
 
 theorem line_plane_parallel (p u v : Triple) (d : ℝ) :
@@ -1050,25 +1215,33 @@ theorem line_plane_parallel (p u v : Triple) (d : ℝ) :
       simp [h, he]
 
 /-!
-Scope. The intersection formula assumes a supplied common point. Its
-denominator also explains why parallel normals must be treated separately.
+Scope. The intersection formula assumes a common point and independent
+normals. The distance formula needs a nonzero normal. The last algebraic test
+remains valid for a zero direction, although that parametrization describes a
+point.
 -/
 
 /-!
 ## 8. When a defining equation hides a smooth surface
 
-A graph of a function f assigns height f(x) to each base point x.
-A chart is a homeomorphism onto its image, with smooth parametrization
-and injective differential. To express the differential, we write L for
-the linear map giving the first order change in f.
+A surface may be easy to draw as a graph and difficult to recognize from an
+equation. We will compare two descriptions of the very same plane. First we
+need to see what horizontal projection tells us about tangent vectors.
 
-Theorem. A continuous graph over any set is homeomorphic to that set.
-Where f is differentiable, the derivative of the parametrization sends
-v to (v,Lv) and is injective.
+Definition. A homeomorphism is a continuous bijection with continuous inverse.
+A graph map sends x to (x,f(x)). When the domain is open, a smooth
+parametrization that is a homeomorphism onto its image and has injective
+differential gives a regular surface chart in two base dimensions.
 
-Proof. Projection to the base undoes the graph map and both are continuous
-on their indicated domains. Differentiate the two components separately.
-The first component of the result recovers the input, proving injectivity.
+Theorem. Let f be continuous on a real normed space X. Its graph over any
+subset U is homeomorphic to U. If f has derivative L at x in X, the derivative
+of the full graph map there sends v to (v,Lv) and is injective.
+
+Proof. On the graph, projecting (x,f(x)) onto x recovers the base point.
+Conversely, a pair (x,z) in the graph satisfies z = f(x), so projecting and
+rebuilding it recovers the pair. Both operations are continuous on the
+respective subsets. For the derivative, differentiate the identity map and f
+componentwise. If (v,Lv) = (w,Lw), comparison of first components gives v = w.
 -/
 
 section Graphs
@@ -1093,14 +1266,16 @@ theorem graph_derivative {f : X → ℝ} {L : X →L[ℝ] ℝ} {x : X}
   exact congrArg Prod.fst h
 
 /-!
-Exercise. Determine the affine tangent plane to a graph at (x,f(x)).
+Exercise. Find the affine tangent plane to a graph at (x,f(x)) in terms of the
+derivative L of f at x.
 
-Hint. Translate the image of the derivative to the base point on the graph.
+Hint. Translate the image of the differential to the point on the graph. Use
+the first component to recover a possible input.
 
-Solution. The points in this plane are exactly (x + v,f(x) + Lv).
-The first component forces v = y − x, so the equation is z = f(x) +
-L(y − x). In two variables, L takes the two components of y − x with the
-partial derivatives of f as coefficients.
+Solution. A point (y,z) is in this translate exactly when (y,z) = (x + v,f(x)
++ Lv) for some v. The first equation forces v = y − x, giving z = f(x) + L(y −
+x). Conversely, if this scalar equation holds then v = y − x realizes both
+components. The equivalence is algebraic once L is supplied.
 -/
 
 theorem tangent_graph_equation (f : X → ℝ) (L : X →L[ℝ] ℝ) (x y : X) (z : ℝ) :
@@ -1115,11 +1290,17 @@ theorem tangent_graph_equation (f : X → ℝ) (L : X →L[ℝ] ℝ) (x y : X) (
     exact ⟨y - x, Prod.ext (by change y = x + (y - x); rw [add_comm x, sub_add_cancel]) h⟩
 
 /-!
-Lemma. For a curve on a level set of f, the derivative of f annihilates
-the velocity at every point where both derivatives exist.
+Definition. A level set of f consists of the points where f takes one
+prescribed value c. The kernel of a linear map L consists of the vectors v for
+which Lv = 0.
 
-Proof. Composing with the curve gives a constant function. Its zero
-derivative is L applied to the velocity, by the chain rule.
+Lemma. Let γ be a curve in such a level set, with velocity v at time t. If f
+has derivative L at γ(t), then v belongs to the kernel of L.
+
+Proof. The composition s ↦ f(γ(s)) is constantly c, so its derivative is zero.
+The chain rule gives the same derivative as Lv. Comparing the two values
+proves the assertion. Chapter 13 asks when every vector in the kernel can be
+obtained this way.
 -/
 
 theorem level_tangent_in_kernel {f : X → ℝ} {L : X →L[ℝ] ℝ}
@@ -1133,16 +1314,23 @@ theorem level_tangent_in_kernel {f : X → ℝ} {L : X →L[ℝ] ℝ}
 end Graphs
 
 /-!
-Exercise. Can the zero set of squared height be a regular surface even
-though zero is a critical value?
+Exercise. A value is critical for a real-valued differentiable function if the
+derivative vanishes at some point of its level. Can the zero level of squared
+height be a regular surface even though zero is a critical value?
 
-Hint. Use different maps to test the level and the surface.
+Hint. Examine separately the derivative of the defining function and the
+differential of a parametrization.
 
-Solution. Squared height vanishes exactly at height zero. Along the base
-directions it is constant and in the height direction the derivative is
-twice the height. The full derivative therefore vanishes on the level.
-But the surface is the graph of the constant zero function, with a global
-smooth chart and injective differential by the graph theorem.
+Solution. The equation z² = 0 is equivalent to z = 0. The derivative of
+squaring at such a z is 2z = 0. Composing squaring with projection onto height
+therefore gives the zero differential at every point on this level. In
+particular zero is critical.
+
+Yet the level is the graph of the constant function zero. Its parametrization
+x ↦ (x,0) is smooth and has inverse given by projection on its image. Its
+derivative v ↦ (v,0) is injective. The plane is regular even though the
+derivative of this defining function annihilates every vector, including
+vertical ones.
 -/
 
 theorem squared_height_zero (p : Triple) : p 2 ^ 2 = 0 ↔ p 2 = 0 :=
@@ -1169,15 +1357,16 @@ theorem flat_smooth : ContDiff ℝ ⊤ (fun x : ℝ × ℝ => (x, (0 : ℝ))) :=
   fun_prop
 
 /-!
-Exercise. Find a smooth bijection with smooth inverse between the plane
-and the bowl of height x² + y².
+Exercise. Find a smooth bijection with smooth inverse between the plane and
+the bowl of height x² + y².
 
-Hint. The vertical projection has no overlapping sheets here.
+Hint. Vertical projection never has to choose between two sheets of this bowl.
 
-Solution. Append the polynomial height to the plane coordinates. Mapping
-back drops this last coordinate. The compositions are identities since
-each point of the bowl already satisfies its height equation. Both
-formulas are polynomial on the whole ambient spaces.
+Solution. Map (x,y) to ((x,y),x² + y²). Projection onto the first pair undoes
+this map. In the opposite order, a point on the bowl has precisely the height
+restored by the formula. Thus both compositions are identities on the
+indicated sets. The graph map and the ambient projection are polynomial, hence
+smooth. Restricting the projection to the bowl supplies the inverse.
 -/
 
 theorem paraboloid_smooth :
@@ -1195,16 +1384,16 @@ def paraboloidHomeomorph :
   continuous_invFun := paraboloid_smooth.2.continuous.comp continuous_subtype_val
 
 /-!
-Workshop. Compute the differential of squared distance from a fixed
-point p₀, including when the base point is p₀.
+Workshop. Compute the differential of squared distance from a fixed point p₀,
+including at the point p₀ itself. How does it act along a curve?
 
-Hint. First work in the ambient space, then test on any surface curve.
+Hint. Translate by −p₀ before using the squared-norm calculation of Chapter 1.
 
-Solution. The translation by −p₀ has identity derivative. Differentiate
-the inner product of the translated vector with itself to get the linear
-functional w ↦ 2(p − p₀) · w. Along any curve through p with velocity w
-the same product rule gives this value, so the formula restricts to
-tangent directions. At p₀ it vanishes without any division by distance.
+Solution. The translation has identity derivative. Applying the product rule
+to ⟪p − p₀, p − p₀⟫ gives the linear functional w ↦ 2⟪p − p₀, w⟫ at p. If γ
+has velocity w at t, the chain rule gives the ordinary derivative 2⟪γ(t) − p₀,
+w⟫. In particular this measures the change in any direction realized by a
+surface curve. At p = p₀ the functional vanishes without division by distance.
 -/
 
 theorem squared_distance_differential {E : Type*} [NormedAddCommGroup E]
@@ -1219,27 +1408,33 @@ theorem squared_distance_derivative {E : Type*} [NormedAddCommGroup E] [InnerPro
   simpa using (hγ.sub (hasDerivAt_const t p₀)).norm_sq
 
 /-!
-Scope. Smooth maps on embedded surfaces are exhibited by smooth ambient
-formulas and explicit inverse maps on the indicated subsets. The kernel
-calculation alone gives only a necessary condition on velocity.
+Scope. Continuity suffices for the graph homeomorphism. The tangent
+calculation requires differentiability. For the bowl we give smooth ambient
+formulas together with inverse maps on the indicated subsets. The kernel
+condition alone is only necessary for a general level set.
 -/
 
 /-!
 ## 9. Area and the spherical grid
 
-Chapter 2 measured a pair of columns by its Gram determinant. This chapter
-uses its nonnegative square root, the area of a parameter parallelogram
-of unit sides after applying the differential. Write E,F,G for the two
-squared column lengths and their intervening dot product, in that order.
+Imagine drawing a small square on a map and transferring its sides to the
+surface. The two sides of the resulting tangent parallelogram are the partial
+derivatives u and v. The differential may change both the lengths and the
+angle.
 
-Exercise. Prove that the differential with columns u,v is one-to-one
-precisely when their cross product is nonzero.
+Definition. With E = u · u, F = u · v and G = v · v, the area density is the
+nonnegative square root of D = EG − F². This is the area of the tangent
+parallelogram spanned by u and v.
+
+Exercise. Prove that the differential with columns u,v is one-to-one precisely
+when their cross product is nonzero.
 
 Hint. What would a nonzero vector in the kernel mean?
 
-Solution. The kernel consists of pairs of coefficients giving a vanishing
-linear combination. Thus injectivity means independence. The criterion
-of Chapter 7 gives the required test.
+Solution. Equal images of (a,b) and (c,d) yield (a − c)u + (b − d)v = 0.
+Independence forces a = c and b = d. Conversely, a nontrivial relation gives
+the same image as the zero pair, violating injectivity. Thus one-to-one means
+independent columns, equivalent by Chapter 7 to u × v being nonzero.
 -/
 
 theorem regular_differential_iff (u v : Triple) :
@@ -1254,13 +1449,18 @@ def firstG (v : Triple) : ℝ := v ⬝ᵥ v
 noncomputable def areaDensity (u v : Triple) : ℝ := Real.sqrt (gram u v)
 
 /-!
-Exercise. Express graph area as an integral over the projected domain Q.
+Exercise. Express the area of a graph over a region Q as an integral in the
+base coordinates. Use the integral of the density as the definition of
+parametrized area when the density is integrable.
 
-Hint. Projecting the graph sends its parameter point back to itself.
+Hint. The graph uses the base coordinates themselves as parameters.
 
-Solution. The columns are (1,0,fₓ) and (0,1,fᵧ). By Chapter 2 their Gram
-determinant is 1 + fₓ² + fᵧ². Taking the nonnegative square root and
-integrating over Q proves the formula for area.
+Solution. Denote the two partial derivatives by p and q, now functions of the
+base point. The columns are (1,0,p) and (0,1,q). Chapter 2 gives D = 1 + p² +
+q². The density is therefore the square root of 1 + p² + q². Integrating this
+expression over Q gives the same integral as the original density because they
+agree point by point. This last equality works for any supplied functions p
+and q.
 -/
 
 theorem graph_area_density (fx fy : ℝ) :
@@ -1273,15 +1473,16 @@ theorem graph_area_integral (Q : Set (ℝ × ℝ)) (fx fy : ℝ × ℝ → ℝ) 
   simp only [graph_area_density]
 
 /-!
-Exercise. Prove that the antipodal map of the unit sphere is a
-diffeomorphism, meaning a smooth bijection with smooth inverse.
+Exercise. Prove that the antipodal map of the unit sphere is a diffeomorphism,
+meaning a smooth bijection with smooth inverse.
 
 Hint. Try the same formula in both directions.
 
-Solution. Negation preserves the squared length of every vector. Thus it
-restricts to the unit sphere. Its square is the identity and the ambient
-formula is linear and smooth. This provides smooth formulas for the map
-and its inverse on the sphere.
+Solution. Negation preserves squared length since (−p) · (−p) = p · p. Hence
+it maps the unit sphere into itself. Applying it twice restores p, so it is a
+bijection with itself as inverse. The same linear formula is smooth on the
+whole ambient space. It supplies smooth extensions of both maps and a
+homeomorphism on the sphere.
 -/
 
 theorem antipodal_preserves_sphere (p : Triple) : firstE (-p) = firstE p := by
@@ -1301,16 +1502,16 @@ def sphereAntipodal : {p : Triple | firstE p = 1} ≃ₜ {p : Triple | firstE p 
   continuous_invFun := continuous_subtype_val.neg.subtype_mk _
 
 /-!
-Example. Let u be polar angle measured from the positive vertical axis
-and v be longitude. The unit sphere has position
-(sin u cos v, sin u sin v, cos u). Its coordinate speeds are 1 and
-|sin u| and the coordinates meet at right angles away from the poles.
+Example. Let u be polar angle measured from the positive vertical axis and v
+be longitude. The spherical grid has position (sin u cos v, sin u sin v, cos
+u). Its metric coefficients are E = 1, F = 0 and G = sin² u.
 
-Proof. Differentiate each coordinate, holding the other parameter fixed.
-The longitude derivative has zero last coordinate. Its first two products
-with the polar derivative cancel. In both squared lengths, simplify the
-longitude terms using sin² v + cos² v = 1. This gives E = 1, F = 0,
-G = sin² u.
+Proof. Differentiating with v fixed gives U = (cos u cos v, cos u sin v, −sin
+u). With u fixed we get V = (−sin u sin v, sin u cos v, 0). In U · V the first
+two terms cancel and the third is zero. In U · U the first two squares sum to
+cos² u because cos² v + sin² v = 1. Adding sin² u gives one. In V · V the same
+longitude identity leaves sin² u. Thus the coordinate lines meet at right
+angles wherever both vectors are nonzero.
 -/
 
 noncomputable def spherePoint (u v : ℝ) : Triple :=
@@ -1349,16 +1550,17 @@ theorem sphere_metric (u v : ℝ) :
   · linear_combination Real.sin u ^ 2 * Real.sin_sq_add_cos_sq v
 
 /-!
-Workshop. Compute the squared length of a velocity with coefficients a,b.
-From the same metric locate all singular parameters and determine the
-area density.
+Workshop. For a velocity with coefficients a,b in this grid, compute its
+squared length. Locate all singular parameters and determine the area density.
 
-Hint. The two directions are orthogonal, but only one has unit speed.
+Hint. Orthogonality eliminates the mixed term, but the longitude vector may
+have length less than one.
 
-Solution. Substituting the three coefficients into the quadratic form
-gives a² + b² sin² u. The determinant is sin² u, so rank is two exactly
-when sin u is nonzero and the area density is |sin u|. At a pole the
-longitude direction has collapsed.
+Solution. The first fundamental form gives the squared length of aU + bV as a²
++ b² sin² u. The determinant is sin² u, so the grid has rank two exactly when
+sin u is nonzero. Its area density is |sin u|. At u = 0 or π the longitude
+vector vanishes. Changing longitude there keeps the point fixed, explaining
+the loss of rank at the poles.
 -/
 
 theorem sphere_velocity (a b u v : ℝ) :
@@ -1382,38 +1584,45 @@ theorem sphere_rank_area (u v : ℝ) :
   simp [Real.sqrt_sq_eq_abs, sq_pos_iff]
 
 /-!
-Scope. The graph formula is an equality of integrals of densities. For
-finite geometric area the density must be integrable. The spherical
-formulas describe the local metric and allow zero density at the poles.
+Scope. The graph identity compares two integrals of pointwise equal densities.
+A finite geometric area requires integrability. The spherical formulas
+describe the coordinate grid locally. Zero density detects a collapsed
+parameter direction in this grid.
 -/
 
 /-!
 ## 10. Four quadrics and a polar plane
 
-Workshop. Compute the first fundamental forms of four charts. The first
-two coordinates always have the shape a r(u) C(v), b r(u) S(v) and the
-last coordinate is h(u). Use these choices in order.
+The spherical grid separated the height and horizontal radius from the angular
+motion. Keep this separation, allow different horizontal scales a and b, and
+replace circular motion by hyperbolic motion in one example. We can now
+compute four metrics with one differentiation.
+
+Workshop. For each of the following parametrizations compute E,F,G. Use
+coordinates (a r(u) C(v), b r(u) S(v), h(u)). Interpret the geometric names
+with positive scales a,b,c. The coefficient identities themselves allow
+arbitrary real scales.
 
 1. Ellipsoid. Take r = sin, h = c cos, C = cos, S = sin.
 2. Elliptic paraboloid. Take r(u) = u, h(u) = u², C = cos, S = sin.
-3. Hyperbolic paraboloid. Keep r(u) = u and h(u) = u² but use C = cosh,
-   S = sinh.
+3. Hyperbolic paraboloid. Take r(u) = u, h(u) = u², C = cosh, S = sinh.
 4. Two-sheeted hyperboloid. Take r = sinh, h = c cosh, C = cos, S = sin.
 
-Hint. Differentiate once for the whole family. Only the sign of the
-angular derivative of C differs between circular and hyperbolic motion.
+Hint. Write C′ = σS and S′ = C. Which sign of σ is needed in each example?
 
-Solution. Write σ = −1 for circular motion and +1 for hyperbolic motion.
-Then C′ = σS and S′ = C. Holding v fixed gives a column
-(a r′ C,b r′ S,h′). Holding u fixed gives (a r σ S,b r C,0).
-Compute the two squares and their mixed product. In order E,F,G are
+Solution. Suppress the arguments and put R = r′(u), H = h′(u). Use σ = −1 for
+the circular pair and σ = 1 for the hyperbolic pair. Holding v fixed gives the
+column U = (aRC,bRS,H). Holding u fixed gives V = (arσS,brC,0). Squaring and
+pairing gives
 
-* r′²(a²C² + b²S²) + h′²,
-* (σa² + b²)rr′CS,
-* r²(a²S² + b²C²).
+* E = R²(a²C² + b²S²) + H²,
+* F = (σa² + b²)rRCS,
+* G = r²(a²S² + b²C²).
 
-The proof first packages the two derivatives and the three dot products
-in a single assertion. This keeps the metric tied to its parametrization.
+In F, the two nonzero contributions are σa²rRCS and b²rRSC. In G, the factor
+σ² equals one. This explains why the sign change appears explicitly only in F.
+The assertion ChartMetric records both derivatives together with their three
+dot products, even if a column vanishes.
 -/
 
 def ChartMetric (x : ℝ → ℝ → Triple) (u v e f g : ℝ) : Prop :=
@@ -1453,11 +1662,20 @@ theorem profile_metric (a b : ℝ) {r h C S : ℝ → ℝ} {u v R H σ : ℝ}
     linear_combination a ^ 2 * r u ^ 2 * S v ^ 2 * hσ
 
 /-!
-For the ellipsoid we substitute R = cos u and H = −c sin u. For the two
-paraboloids R = 1 and H = 2u, so each E gains 4u². In the hyperbolic
-case the two contributions to F add. On the hyperboloid R = cosh u
-and H = c sinh u. The following four certificates give all coefficients
-before cancellation of constant factors.
+For the ellipsoid, r = sin u gives R = cos u and the height gives H = −c sin
+u. Thus H² contributes c² sin² u to E and rR contributes sin u cos u to F. The
+factor in F is b² − a² and G carries sin² u.
+
+For the elliptic paraboloid, R = 1 and H = 2u. The height term becomes 4u²,
+the mixed coefficient is (b² − a²)u cos v sin v and G carries u².
+
+For the hyperbolic paraboloid the same R and H occur. Substituting cosh v and
+sinh v in the squares gives the new E and G. Now σ = 1, so the mixed
+coefficient is (a² + b²)u cosh v sinh v.
+
+For the hyperboloid, R = cosh u and H = c sinh u. The angular pair is
+circular. Thus E gains c² sinh² u, the mixed coefficient is (b² − a²)sinh u
+cosh u cos v sin v and G carries sinh² u.
 -/
 
 theorem ellipsoid_metric (a b c u v : ℝ) :
@@ -1499,16 +1717,17 @@ theorem hyperboloid_metric (a b c u v : ℝ) :
     (by simpa using Real.hasDerivAt_cos v) (Real.hasDerivAt_sin v) (by norm_num)
 
 /-!
-Exercise. Compute the plane metric in coordinates of positive radius
-ρ and angle θ with height zero.
+Exercise. Compute the plane metric in coordinates of positive radius ρ and
+angle θ with height zero. What does the expression give at ρ = 0?
 
-Hint. Take the radial function to be the identity and both scale
-coefficients equal to one.
+Hint. Use the identity for the radial function, both horizontal scales equal
+to one and the circular angular pair.
 
-Solution. With height derivative zero the radial square is cos² θ +
-sin² θ = 1. The mixed coefficient has factor −1 + 1 and vanishes.
-The angular square is ρ² times the same trigonometric sum. Thus the
-metric is dρ² + ρ² dθ².
+Solution. The height derivative is zero and the radial derivative is one, so E
+= cos² θ + sin² θ = 1. The factor −1 + 1 in F makes it vanish. The same
+trigonometric sum gives G = ρ². The metric is dρ² + ρ² dθ². At ρ = 0 the
+angular coefficient vanishes, as one expects when every angle specifies the
+origin.
 -/
 
 theorem polar_metric (ρ θ : ℝ) :
@@ -1520,35 +1739,46 @@ theorem polar_metric (ρ θ : ℝ) :
       (by simpa using Real.hasDerivAt_cos θ) (Real.hasDerivAt_sin θ) (by norm_num)
 
 /-!
-Scope. These are pointwise first fundamental forms. They describe a
-surface metric wherever the differential has rank two. The formulas
-also evaluate at collapsed parameters and then describe degenerate
-quadratic forms. A single hyperboloid chart with positive c reaches
-only the upper sheet.
+Scope. These are pointwise coefficient formulas. They define a surface metric
+where the differential has rank two. The saddle parametrization has height u²
+and therefore misses the region of negative height. For positive c the
+hyperboloid parametrization reaches only the upper sheet. Neither formula is a
+global chart for the entire named surface.
 -/
 
 /-!
 ## 11. Two measurements of curvature
 
-Read this chapter after 3 and 9. In a regular patch let I be the matrix
-with rows (E,F), (F,G). Choose a unit normal N. Pair it with the second
-derivatives of the patch in the order uu, uv, vv to obtain e,f,g.
-They give the second fundamental form II, with rows (e,f), (f,g).
-The shape operator S is the linear map satisfying I S = II.
-Indeed, differentiating the orthogonality of N to each coordinate
-vector, as in Chapter 3, gives the matrix of the negative normal
-derivative in this basis. We define Gaussian curvature K as the
-determinant of S and mean curvature H as half its trace.
+The metric measures the size of a tangent displacement. To measure bending, we
+also need the part of its change pointing out of the tangent plane. Consider a
+regular twice continuously differentiable patch with a differentiable unit
+normal N.
 
-Theorem. Put D = EG − F². When D is nonzero, the shape matrix below
-solves I S = II. Its determinant is (eg − f²)/D, and half its trace is
-(Ge − 2Ff + Eg)/(2D).
+Definition. Write I for the first form matrix with rows (E,F), (F,G). Pair N
+with the second derivatives of the parametrization in the order uu, uv, vv to
+obtain e,f,g. The second fundamental form II has rows (e,f), (f,g). The shape
+matrix S in the coordinate basis satisfies I S = II.
 
-Proof. The inverse of I has diagonal entries G/D and E/D, and both
-off-diagonal entries are −F/D. Multiply by II. The products of diagonal
-entries of the resulting matrix minus the products of off-diagonal
-entries have numerator D(eg − f²) over D². For the trace simply add
-the diagonal numerators before dividing by twice D.
+To see the matrix order, let U,V be the two coordinate vectors.
+Differentiating N · U = 0 in the u direction gives U · (−Nᵤ) = e.
+Differentiating N · V = 0 in the same direction gives V · (−Nᵤ) = f. The two
+pairings form the first column of II. Pairing the coordinate expansion of −Nᵤ
+with U and V gives the first column of I S. The other column follows by
+differentiating in v and using equality of mixed partials.
+
+Theorem. Put D = EG − F². When D is nonzero, the matrix obtained by
+multiplying the inverse of I by II solves the shape equation. Its determinant
+K is (eg − f²)/D, and half its trace H is (Ge − 2Ff + Eg)/(2D). In a principal
+basis these are exactly the product and arithmetic mean of Chapter 3.
+
+Proof. The inverse of I has diagonal entries G/D and E/D, with both
+off-diagonal entries −F/D. Multiplication by II gives the first column ((Ge −
+Ff)/D,(Ef − Fe)/D) and the second ((Gf − Fg)/D,(Eg − Ff)/D). Multiplying these
+columns by I returns (e,f) and (f,g). For instance, the top entry of the first
+column becomes (EGe − EFf + FEf − F²e)/D = e.
+
+Taking determinants in I S = II gives D det S = eg − f². Divide by D. Adding
+the two diagonal entries of S and halving gives the claimed H.
 -/
 
 noncomputable def shapeMatrix (E F G e f g : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
@@ -1583,15 +1813,21 @@ theorem shape_trace (E F G e f g : ℝ) :
   ring
 
 /-!
-Exercise. How do the two curvatures change when the normal is reversed?
-Simplify the mean curvature in equal-scale orthogonal coordinates.
+Exercise. How do K and H change when the normal is reversed? Simplify H in
+orthogonal coordinates of equal scale E = G = λ, F = 0.
 
-Hint. The first form makes no use of the normal.
+Hint. Check separately which coefficients of each fundamental form use the
+normal.
 
-Solution. The three entries e,f,g change sign together. Their products
-in K keep their signs, whereas the numerator of H reverses. For E = G = λ
-and F = 0, the numerator of H is λ(e + g) and the denominator is 2λ².
-Since λ is positive, H = (e + g)/(2λ).
+Solution. The first form is unchanged. The three entries e,f,g in the second
+form reverse sign together. The numerator eg − f² keeps its value, so K is
+unchanged. The numerator of H is linear in e,f,g and reverses sign, giving −H.
+In the equal-scale case that numerator is λ(e + g) and the denominator is 2λ².
+Since a regular metric has λ > 0, cancellation gives H = (e + g)/(2λ).
+
+The formal identity for equal scales also checks λ = 0 using Lean's convention
+that division by zero returns zero. A degenerate metric has no geometric
+curvature assigned by this computation.
 -/
 
 theorem gaussian_orientation_reversal (E F G e f g : ℝ) :
@@ -1617,11 +1853,14 @@ Exercise. At the origin of the graph z = axy, compute both curvatures.
 
 Hint. Evaluate the slopes before attempting to normalize the graph normal.
 
-Solution. Both slopes vanish. The two coordinate vectors are horizontal
-unit vectors and we take the upward vertical normal. The pure second
-derivatives of axy vanish and the mixed derivative is a. Thus I is
-the identity and II has zero diagonal with off-diagonal entries a.
-The determinant is −a² and the trace vanishes.
+Solution. Differentiating in x gives ay and differentiating in y gives ax.
+Both vanish at the origin. Thus the two coordinate vectors there are
+horizontal unit vectors meeting at a right angle, and we take the upward
+vertical normal.
+
+Differentiating ay in x or ax in y gives zero. Differentiating ay in y gives
+a. Hence I is the identity and II has zero diagonal with off-diagonal entries
+a. The curvature formulas give K = −a² and H = 0.
 -/
 
 theorem saddle_slopes (a x y : ℝ) :
@@ -1638,20 +1877,25 @@ theorem saddle_origin_curvatures (a : ℝ) :
   norm_num [gaussian, mean]
 
 /-!
-Workshop. Average the normal curvature over a half turn, starting at an
-arbitrary angle α measured from the first principal direction. Show that
-the result is H. At a nonplanar point with H = 0, find perpendicular
-asymptotic directions, meaning nonzero directions of zero normal curvature.
+Workshop. Average the normal curvature over a half turn beginning at any angle
+α from a principal direction. Show that the average is H. Then find two
+perpendicular asymptotic directions whenever H = 0. An asymptotic direction is
+a nonzero direction of zero normal curvature.
 
-Hint. Each squared trigonometric factor has period π. For the second
-question work in the orthonormal basis of principal directions.
+Hint. Integrate the two squared trigonometric factors separately. In the
+second part use directions with equal squared coordinates.
 
-Solution. Translate the integral to the interval from α to α + π.
-The endpoint terms involving the product of sine and cosine cancel
-because both factors change sign. Thus each square integrates to π/2.
-The average is (k₁ + k₂)/2. When this vanishes, the diagonal vectors
-(1,1) and (1,−1) both give second-form value k₁ + k₂ = 0, and their dot
-product vanishes.
+Solution. The average is the integral of B(θ + α) from 0 to π divided by π.
+Translate to the interval from α to α + π. Antiderivatives of cos² θ and sin²
+θ are (θ + sin θ cos θ)/2 and (θ − sin θ cos θ)/2, respectively. Their product
+terms cancel between the endpoints because both sine and cosine reverse sign.
+Each square therefore integrates to π/2. With weights k₁ and k₂ the average
+becomes (k₁ + k₂)/2 = H.
+
+When H = 0, both (1,1) and (1,−1) give second-form value k₁ + k₂ = 0 in the
+principal orthonormal basis. They are nonzero and their dot product is 1 − 1 
+= 0. Dividing by their lengths preserves the zero second-form values and gives
+perpendicular unit directions.
 -/
 
 theorem mean_angular_average_shifted (k₁ k₂ α : ℝ) :
@@ -1679,30 +1923,40 @@ theorem minimal_asymptotic_directions (k₁ k₂ : ℝ) (h : k₁ + k₂ = 0) :
     · norm_num [dotProduct, Fin.sum_univ_two]
 
 /-!
-Scope. The directional calculation assumes a principal orthonormal
-basis. The shape calculation starts with first and second form data
-of a regular chart. It gives no existence claim for arbitrary data.
+Scope. We compute with supplied first and second form data and, for the
+angular formulas, a principal orthonormal basis. The algebraic identities do
+not assert that every array of coefficients comes from a surface.
 -/
 
 /-!
 ## 12. The plane in moving coordinates
 
-The second derivatives of a chart generally have tangential and normal
-parts. For each of uu, uv and vv, call the two tangential coefficients
-the Christoffel symbols for that pair. To compute them, pair the second
-derivative with each coordinate vector. Denote the two pairings by p,q.
+Even on a flat sheet, the radial and angular directions turn as we move. How
+do we distinguish this change of coordinates from curvature? Chapter 11 used
+the normal parts of second derivatives. This chapter keeps the tangential
+parts.
 
-Lemma. The coefficients x,y are uniquely determined by the two equations
-Ex + Fy = p and Fx + Gy = q whenever D = EG − F² is nonzero.
+Definition. In a regular twice continuously differentiable patch let U,V
+denote the coordinate vectors. For each of uu, uv and vv, the two coefficients
+x,y of the tangential component xU + yV of the corresponding second derivative
+are called its Christoffel symbols. Pairing the second derivative with U,V
+gives numbers p,q. Its normal component drops out of both pairings.
 
-Proof. Multiply the first equation by G and subtract F times the second
-to obtain Dx = Gp − Fq. Similarly Dy = Eq − Fp. Substitution verifies
-that these expressions give a solution.
+Lemma. If D = EG − F² is nonzero, the system Ex + Fy = p and Fx + Gy = q has
+one solution, given by x = (Gp − Fq)/D and y = (Eq − Fp)/D.
 
-Differentiating E,F,G as dot products gives the required right sides.
-For uu they are Eᵤ/2 and Fᵤ − Eᵥ/2. For uv they are Eᵥ/2 and Gᵤ/2.
-For vv they are Fᵥ − Gᵤ/2 and Gᵥ/2. For instance, differentiating F in
-the first direction gives the second uu pairing plus the first uv pairing.
+Proof. Multiply the first equation by G and subtract F times the second to get
+Dx = Gp − Fq. Multiplying the second equation by E and subtracting F times the
+first gives Dy = Eq − Fp. Thus any solution must be the one displayed.
+Substitution gives numerators Dp and Dq in the two equations, proving
+existence as well.
+
+To find the right sides, differentiate E = U · U and G = V · V. For uu the
+first pairing is Eᵤ/2, and for vv the second is Gᵥ/2. Since Uᵥ = Vᵤ, the mixed
+derivative has pairings Eᵥ/2 and Gᵤ/2. Finally F = U · V gives Fᵤ = Uᵤ · V + U
+· Vᵤ and Fᵥ = Uᵥ · V + U · Vᵥ. Hence the missing uu pairing is Fᵤ − Eᵥ/2 and
+the missing vv pairing is Fᵥ − Gᵤ/2. These are the data in the three
+definitions below.
 -/
 
 noncomputable def christoffelPair (E F G p q : ℝ) : ℝ × ℝ :=
@@ -1737,9 +1991,15 @@ theorem christoffel_unique (E F G p q x y : ℝ) (h : E * G - F ^ 2 ≠ 0)
     ring
 
 /-!
-Example. For E = G = λ and F = 0, divide each right side by λ since
-the metric is a scalar matrix. The pairs, each over 2λ, have numerators
-(λᵤ,−λᵥ), (λᵥ,λᵤ) and (−λᵤ,λᵥ).
+Example. Suppose E = G = λ and F = 0 throughout a region, with λ nonzero. The
+three pairs for uu, uv and vv have numerators (λᵤ,−λᵥ), (λᵥ,λᵤ) and (−λᵤ,λᵥ),
+each divided by 2λ.
+
+Proof. The derivatives of F are zero. Substituting E = G = λ into the
+preceding pairings gives half of each stated numerator. The system reduces to
+λx = p and λy = q. Dividing by λ gives all three formulas. Equality of the
+metric coefficients throughout the region is what allows us to equate their
+derivatives.
 -/
 
 theorem isothermal_christoffel (l lu lv : ℝ) (hl : l ≠ 0) :
@@ -1750,16 +2010,17 @@ theorem isothermal_christoffel (l lu lv : ℝ) (hl : l ≠ 0) :
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;> field_simp <;> ring
 
 /-!
-Workshop. Compute the Christoffel symbols and the intrinsic curvature
-of the plane in Cartesian and polar coordinates.
+Workshop. Compute the Christoffel symbols and the intrinsic curvature of the
+plane in Cartesian and polar coordinates.
 
-Hint. Chapter 10 gives the polar metric. Track both the derivative and
-the product of symbols when computing curvature.
+Hint. Chapter 10 gives the polar metric. Track both the derivative of a symbol
+and the change of the basis vector it multiplies.
 
-Solution. All Cartesian metric derivatives vanish. Thus all three pairs
-are (0,0). In polar coordinates G = r², E = 1 and F = 0. Only the radial
-derivative of G is nonzero. After dividing the second pairing by r² the
-three pairs are (0,0), (0,1/r), (−r,0).
+Solution. The Cartesian metric has E = G = 1 and F = 0. All its derivatives
+vanish. Each system has right side (0,0), so all three pairs vanish. In polar
+coordinates use u = r > 0 and v equal to the angle. Only G = r² varies, with
+Gᵤ = 2r. The three right sides become (0,0), (0,r), (−r,0). Dividing their
+second components by r² gives (0,0), (0,1/r), (−r,0).
 -/
 
 theorem cartesian_christoffel : christoffelPair 1 0 1 0 0 = (0, 0) := by
@@ -1778,19 +2039,27 @@ theorem polar_christoffel (r : ℝ) (hr : r ≠ 0) :
     · ring
 
 /-!
-To finish the curvature computation, take a metric du² + r(u)²dv².
-The tangential derivative of the v vector along v has coefficients
-(−rr′,0). Its tangential covariant derivative along u has first
-coefficient −(r′² + rr″). In the reverse order, differentiating the v
-vector along u gives (0,r′/r). Taking its covariant derivative along v
-gives first coefficient (−rr′)(r′/r). Subtract the latter from the former
-and divide by the squared area r². This is the coordinate definition of
-sectional curvature for this metric. Cancellation leaves −r″/r.
+To finish the workshop, use a metric du² + r(u)²dv² with r nonzero. Write Dᵤ
+and Dᵥ for tangential differentiation in the two coordinate directions. As in
+the polar calculation, now with Gᵤ = 2rr′, we get DᵤU = 0, DᵤV = DᵥU = (r′/r)V
+and DᵥV = −rr′U.
 
-Both the constant scale one of Cartesian coordinates and the linear
-scale of polar coordinates have zero second derivative. Thus both
-curvatures vanish. The spherical scale sin u instead has second derivative
-−sin u, giving curvature one away from the poles.
+Take the U component of Dᵤ(DᵥV) − Dᵥ(DᵤV) and divide by the squared area r².
+This is the coordinate expression for sectional curvature in this metric, with
+our sign convention. In the first term, differentiating −rr′ gives −(r′² +
+rr″), and DᵤU contributes zero. In the second term r′/r is independent of v,
+so the component is (−rr′)(r′/r).
+
+Theorem. For any supplied values of r, r′ and r″ with r nonzero, this scalar
+expression simplifies to −r″/r.
+
+Proof. The second term is −r′². Subtracting it leaves −rr″, and division by r²
+gives −r″/r. The Cartesian scale r = 1 and polar scale r(u) = u both have zero
+second derivative. Both coordinate systems therefore give zero curvature,
+despite their different symbols.
+
+Example. The metric of Chapter 9 has r(u) = sin u. Its derivatives are cos u
+and −sin u. Where sin u is nonzero the same formula gives curvature one.
 -/
 
 noncomputable def warpedCurvature (r dr ddr : ℝ) : ℝ :=
@@ -1813,18 +2082,23 @@ theorem sphere_warped_curvature (u : ℝ) (hu : Real.sin u ≠ 0) :
   rw [warped_curvature_formula _ _ _ hu, neg_neg, div_self hu]
 
 /-!
-Exercise. In geodesic polar coordinates the metric is dρ² + G dθ².
-Derive the two scalar equations for a geodesic, allowing G to depend on
-both coordinates.
+Exercise. In geodesic polar coordinates the metric is dρ² + G dθ². Derive the
+two scalar equations for a geodesic where G > 0. Allow G to depend on both
+coordinates.
 
-Hint. The mixed derivative occurs twice in the acceleration.
+Hint. Differentiate ρ′U + θ′V along the curve. Why does the mixed pair occur
+twice?
 
-Solution. A geodesic has zero tangential acceleration. Differentiate
-its coordinate velocity times the two basis vectors. This adds to
-(ρ″,θ″) the three tangential pairs weighted by ρ′², 2ρ′θ′ and θ′².
-The first pair is zero, the mixed pair is (0,Gρ/(2G)) and the last
-pair is (−Gρ/2,Gθ/(2G)). Thus ρ″ − Gρ θ′²/2 = 0 and
-θ″ + (Gρ/G)ρ′θ′ + Gθ θ′²/(2G) = 0.
+Solution. Denote the two partial derivatives of G by Gρ and Gθ. The three
+pairs from the metric system are (0,0), (0,Gρ/(2G)) and (−Gρ/2,Gθ/(2G)).
+Differentiating the velocity gives (ρ″,θ″) plus these pairs weighted by ρ′²,
+2ρ′θ′ and θ′². The mixed contributions come once from changing U and once from
+changing V.
+
+For a geodesic this tangential acceleration vanishes. Equating the first
+component to zero yields ρ″ − Gρ θ′²/2 = 0. Equating the second gives θ″ +
+(Gρ/G)ρ′θ′ + Gθ θ′²/(2G) = 0. Substitution of the same symbol values also
+recovers the original coordinate equations from the scalar pair.
 -/
 
 theorem polar_geodesic_equations (G Gr Gθ r' θ' r'' θ'' : ℝ) (hG : G ≠ 0) :
@@ -1848,33 +2122,43 @@ theorem polar_geodesic_equations (G Gr Gθ r' θ' r'' θ'' : ℝ) (hG : G ≠ 0)
   rw [h₃]
 
 /-!
-Scope. Each coordinate equation is pointwise and uses a nondegenerate
-metric. The polar origin requires another chart. Nonzero symbols by
-themselves do not detect curvature, as the two plane calculations show.
+Scope. The formal results solve the metric systems and simplify the stated
+pointwise curvature and geodesic expressions. The geometric derivation
+supplies their inputs. At the polar origin the metric matrix is singular and
+one must change coordinates.
 -/
 
 /-!
 ## 13. Turning every kernel vector into a velocity
 
-The level-set lemma in Chapter 8 gave one inclusion. For the reverse
-direction we need regularity of the defining equation, as the squared
-height example demonstrates. Let f be real-valued on a complete real
-normed space X, with strict derivative L at p. Strict differentiability
-means that the linear approximation for f(x) − f(y) has error small
-compared with ‖x − y‖ as both x and y approach p. Assume L is onto.
-Write K for the kernel, the vectors w with Lw = 0.
+In Chapter 8 we proved that a velocity on a level set must be annihilated by
+the derivative. The squared-height example showed how this test can admit too
+many vectors. Here we give a sufficient condition under which it is exact.
 
-Theorem. Near p there is a parametrization by K whose derivative at
-the parameter origin is inclusion. Its value at zero is p. Its values
-at small parameters lie on the level, and every sufficiently close
-point of that level is reached.
+Definition. Let f take real values on a complete real normed space X. A strict
+derivative L at p is a continuous linear map such that |f(x) − f(y) − L(x −
+y)| / ‖x − y‖ tends to zero as distinct x and y both approach p. Assume L is
+onto the real line. Write K for its kernel, the space of vectors w with Lw 
+= 0.
 
-Proof. The implicit function theorem supplies local coordinates whose
-first coordinate is f and whose second coordinate lies in K. The inverse,
-with first coordinate held fixed at f(p), is the desired parametrization.
-Substitution first into the coordinate map and then into its inverse
-gives the two local assertions below. The derivative of the inverse
-on a displacement (0,w) is w by the choice of kernel coordinates.
+Theorem. Near p, the level f(x) = f(p) has a parametrization Φ by vectors in
+K. It sends zero to p and its derivative at zero is the inclusion of K in X.
+For every sufficiently small k in K we have f(Φ(k)) = f(p). Conversely every
+sufficiently close point x on the level is recovered by applying Φ to its
+kernel coordinate.
+
+Proof. Use the implicit function theorem in its local coordinate form. Strict
+differentiability, completeness and surjectivity give local coordinates x ↦
+(f(x),P(x − p)), where P is a continuous linear projection onto K. Such a
+projection is available because we may choose e with Le = 1 and use w ↦ w −
+(Lw)e. Write Ψ for the local inverse. Define Φ(k) = Ψ(f(p),k). The coordinates
+of p are (f(p),0), so Φ(0) = p.
+
+The first component of the coordinate map applied to Φ(k) is f(p) for small k.
+Conversely a nearby point x of the level has coordinates (f(p),k), where k is
+its second coordinate, so applying Ψ returns x. Finally, the derivative of the
+coordinate map on a vector w in K sends it to (0,w). Its inverse derivative
+sends (0,w) back to w. This gives the asserted derivative of Φ.
 -/
 
 section LevelCharts
@@ -1902,22 +2186,26 @@ theorem level_chart_recovers_nearby_points [CompleteSpace X]
   rwa [he] at hx
 
 /-!
-Exercise. Characterize every possible velocity at p of a curve lying
-locally in this level. Express the resulting affine tangent plane in
-three dimensions.
+Exercise. Characterize every possible velocity at p of a curve lying locally
+in this level. Express the resulting affine tangent plane in three dimensions.
 
-Hint. A straight line in K need not stay on the original level when
-translated by p. Use the inverse coordinates to bend it back.
+Hint. The straight line p + tw need not itself stay on the level. Which
+straight line can you draw in the parameter space K?
 
-Solution. If γ(0) = p and γ stays on the level near zero, the derivative
-of f composed with γ is zero. The chain rule gives Lγ′(0) = 0. For
-the converse, start from w in K. The line t ↦ tw passes through zero in K
-with derivative w. Compose with the level parametrization. The resulting
-curve passes through p and has velocity w since the differential is
-inclusion. Continuity of the line keeps it inside the chart for small t.
-Therefore the affine tangent plane is precisely L(q − p) = 0. In three
-coordinates each partial derivative of f multiplies the corresponding
-coordinate difference.
+Solution. Suppose γ(0) = p, γ′(0) = w and f(γ(t)) = f(p) for all sufficiently
+small t. The composition is constant near zero, so its derivative there is
+zero. Strict differentiability implies ordinary differentiability at p. The
+chain rule now gives Lw = 0.
+
+Conversely, if Lw = 0, the line t ↦ tw is a curve in K. It passes through zero
+with derivative w and stays in the parameter neighborhood for small t by
+continuity. Set γ(t) = Φ(tw). Then γ(0) = p and f(γ(t)) = f(p) near zero. The
+derivative of Φ acts by inclusion, so γ′(0) = w.
+
+The possible velocities thus form K. Translating by p gives the affine tangent
+plane L(q − p) = 0. In three coordinates this means that the sum of the three
+coordinate differences weighted by the corresponding partial derivatives is
+zero.
 -/
 
 theorem regular_level_velocities [CompleteSpace X] {f : X → ℝ} {L : X →L[ℝ] ℝ} {p w : X}
@@ -1946,17 +2234,22 @@ theorem regular_level_velocities [CompleteSpace X] {f : X → ℝ} {L : X →L[�
 
 
 /-!
-Workshop. Determine the tangent planes of the hyperboloid x² + y² − z² = 1
-at the points of height zero. Prove that each is parallel to the vertical
-axis.
+Workshop. Determine the tangent planes of the hyperboloid x² + y² − z² = 1 at
+points of height zero. Prove that each is parallel to the vertical axis.
 
-Hint. The derivative of the vertical term vanishes at those base points.
+Hint. Differentiate the three coordinate squares before setting the height
+equal to zero. Check surjectivity before using the level theorem.
 
-Solution. At (a,b,0) the differential takes (h,k,l) to 2ah + 2bk.
-It sends (a/2,b/2,0) to 1 because a² + b² = 1, hence is onto. Apply
-the preceding tangent criterion and cancel two. At (x,y,z) we obtain
-ax + by = 1. The height is unrestricted, and the vertical direction is
-in the kernel.
+Solution. At p = (a,b,0) we have a² + b² = 1. Each coordinate projection is
+linear, and the strict derivative of squaring at a number multiplies by twice
+that number. Thus the strict derivative at p sends (h,k,l) to 2ah + 2bk. The
+vector (a/2,b/2,0) maps to one. Multiplying this vector by any real number
+gives a preimage of that number, proving surjectivity.
+
+For q = (x,y,z), the displacement q − p is therefore a possible velocity
+exactly when 2a(x − a) + 2b(y − b) = 0. Dividing by two and using a² + b² = 1
+gives ax + by = 1. The height is unrestricted. In particular (0,0,1) lies in
+the kernel and the plane is parallel to the vertical axis.
 -/
 
 theorem waist_plane (a b x y : ℝ) (h : a ^ 2 + b ^ 2 = 1) :
@@ -1996,9 +2289,778 @@ theorem waist_tangent (a b : ℝ) (q : Triple) (h : a ^ 2 + b ^ 2 = 1) :
 end LevelCharts
 
 /-!
-Scope. The kernel characterization uses strict differentiability and
-surjectivity at the point itself. The hyperboloid computation evaluates
-the affine equation after differentiating the quadratic polynomial.
+Scope. Strict differentiability and surjectivity are assumed at the base point
+itself. The curve in the velocity theorem only has to stay on the level near
+time zero. The hyperboloid calculation verifies both hypotheses at every point
+of the waist.
+-/
+
+/-!
+## 14. Distance as a parameter
+
+A timing error can double the recorded speed of a runner without
+changing the track. Can we recover the same description of the track
+from either clock? Chapter 6 defined signed length. Fix a starting
+time a and write S(t) for the integral of speed from a to t. The
+new label s = S(t) records how far the runner has gone, including
+any repeated laps. Our first task is to recover t from s.
+
+Lemma. If velocity is continuous then the signed length from a to b
+plus the signed length from b to c equals that from a to c. No
+ordering of these three parameters is required.
+
+Proof. Speed is continuous as the norm of velocity, so it is integrable
+on both compact intervals. Add the integrals at their common endpoint.
+Oppositely traversed pieces cancel by the sign convention.
+-/
+
+section DistanceClock
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {γ : ℝ → E}
+
+theorem length_join (hc : Continuous (deriv γ)) (a b c : ℝ) :
+    arcLength γ a b + arcLength γ b c = arcLength γ a c :=
+  intervalIntegral.integral_add_adjacent_intervals
+    (hc.norm.intervalIntegrable a b) (hc.norm.intervalIntegrable b c)
+
+/-!
+Theorem. Assume that velocity is continuous and never vanishes. For
+each a the function S is strictly increasing. Its inverse τ on the
+range of S satisfies τ(S(t)) = t for every t.
+
+Proof. By Chapter 6 the derivative of S at each t is the speed there.
+The norm of a nonzero vector is positive. For b below c the
+mean value theorem gives S(c) − S(b) as c − b times a positive speed.
+Strict increase implies injectivity. Thus t is the unique preimage
+of S(t), which proves the inverse identity.
+-/
+
+theorem length_clock_strict (hc : Continuous (deriv γ))
+    (hr : ∀ t, deriv γ t ≠ 0) (a : ℝ) : StrictMono (arcLength γ a) := by
+  apply strictMono_of_deriv_pos
+  intro t
+  rw [(hasDerivAt_arcLength hc a t).deriv]
+  exact norm_pos_iff.mpr (hr t)
+
+noncomputable def timeAtDistance (γ : ℝ → E) (a : ℝ) : ℝ → ℝ :=
+  Function.invFun (arcLength γ a)
+
+theorem time_at_length (hc : Continuous (deriv γ))
+    (hr : ∀ t, deriv γ t ≠ 0) (a t : ℝ) :
+    timeAtDistance γ a (arcLength γ a t) = t :=
+  Function.leftInverse_invFun (length_clock_strict hc hr a).injective t
+
+/-!
+Lemma. At s = S(t) the derivative of τ equals the reciprocal of the
+speed at t.
+
+Proof. The fundamental theorem of calculus here gives a strict
+derivative. Indeed, the slope of S between any two distinct parameters
+approaching t is an average speed between them. Continuity forces that
+average to approach the speed at t. This number is nonzero. Apply
+the inverse function theorem to S at t. The local inverse agrees
+with τ near S(t) by the inverse identity, so its derivative is also
+the derivative of τ.
+-/
+
+theorem time_at_length_derivative (hc : Continuous (deriv γ))
+    (hr : ∀ t, deriv γ t ≠ 0) (a t : ℝ) :
+    HasDerivAt (timeAtDistance γ a) ‖deriv γ t‖⁻¹ (arcLength γ a t) := by
+  have hd : HasStrictDerivAt (arcLength γ a) ‖deriv γ t‖ t :=
+    hc.norm.integral_hasStrictDerivAt a t
+  have hn := norm_ne_zero_iff.mpr (hr t)
+  exact (hd.to_local_left_inverse hn
+    (Filter.Eventually.of_forall (time_at_length hc hr a))).hasDerivAt
+
+/-!
+Theorem. Let γ be differentiable, with continuous nonzero velocity.
+At every attained distance s = S(t), the curve β = γ ∘ τ passes
+through γ(t). Its velocity is γ′(t) divided by the speed at t,
+and its speed is one.
+
+Proof. Substitute τ(S(t)) = t for the position. The chain rule
+multiplies the velocity of γ at t by the derivative of τ just
+computed. In the norm this positive scalar factors out. Multiplying
+the reciprocal speed by the speed gives one.
+-/
+
+theorem unit_distance_parameter (hγ : Differentiable ℝ γ)
+    (hc : Continuous (deriv γ)) (hr : ∀ t, deriv γ t ≠ 0) (a t : ℝ) :
+    (γ ∘ timeAtDistance γ a) (arcLength γ a t) = γ t ∧
+    HasDerivAt (γ ∘ timeAtDistance γ a) (‖deriv γ t‖⁻¹ • deriv γ t)
+      (arcLength γ a t) ∧
+    ‖deriv (γ ∘ timeAtDistance γ a) (arcLength γ a t)‖ = 1 := by
+  have h := time_at_length hc hr a t
+  have hd := (hγ t).hasDerivAt.scomp_of_eq _ (time_at_length_derivative hc hr a t) h.symm
+  refine ⟨congrArg γ h, hd, ?_⟩
+  rw [hd.deriv, norm_smul, norm_inv, Real.norm_of_nonneg (norm_nonneg _)]
+  exact inv_mul_cancel₀ (norm_ne_zero_iff.mpr (hr t))
+
+/-!
+Example. A point moving on a line at constant velocity v has signed
+length (b − a)‖v‖. This formula even allows a stationary point.
+
+Proof. Differentiate the vector function t ↦ tv to obtain v. Its
+speed is constant, so the integral is the interval width times ‖v‖.
+-/
+
+theorem line_distance (v : E) (a b : ℝ) :
+    arcLength (fun t : ℝ => t • v) a b = (b - a) * ‖v‖ := by
+  have hd (t : ℝ) : HasDerivAt (fun s : ℝ => s • v) v t := by
+    simpa using! (hasDerivAt_id t).smul_const v
+  simp [arcLength, fun t => (hd t).deriv]
+
+/-!
+Exercise. A second observer uses a differentiable clock φ. Prove that
+the speed of γ ∘ φ at u equals the speed of γ at φ(u) multiplied by
+the absolute value of φ′(u). Deduce an exact test for the new velocity
+to vanish, assuming γ differentiable at φ(u).
+
+Hint. Retain the sign until after taking the norm.
+
+Solution. The chain rule gives the scalar multiple φ′(u)γ′(φ(u)).
+The norm of a scalar multiple is the absolute scalar times the norm.
+A product of real numbers vanishes precisely when one factor does,
+so either the new clock stops or the original velocity vanishes.
+-/
+
+theorem clock_speed {φ : ℝ → ℝ} {u : ℝ} (hγ : DifferentiableAt ℝ γ (φ u))
+    (hφ : DifferentiableAt ℝ φ u) :
+    ‖deriv (γ ∘ φ) u‖ = |deriv φ u| * ‖deriv γ (φ u)‖ ∧
+    (deriv (γ ∘ φ) u = 0 ↔ deriv φ u = 0 ∨ deriv γ (φ u) = 0) := by
+  have hd := (hγ.hasDerivAt.scomp u hφ.hasDerivAt).deriv
+  rw [hd, norm_smul, Real.norm_eq_abs, smul_eq_zero]
+  exact ⟨rfl, Iff.rfl⟩
+
+/-!
+Workshop. Suppose γ and φ are differentiable with continuous
+derivatives. Show that any clock with nonnegative derivative preserves
+signed length between corresponding times. Then run the clock backward
+by setting φ(u) = −u. Determine the signed length between u and v.
+
+Hint. Compare functions of the upper endpoint. Treat the backward
+clock separately because its derivative is negative.
+
+Solution. For a forward clock, differentiate S(φ(v)), now taking
+a = φ(u). The chain rule gives φ′(v) times the old speed at φ(v).
+Since φ′ is nonnegative, the exercise identifies this with the new
+speed. Integrating a continuous derivative gives the endpoint
+difference, whose initial term vanishes. For the backward clock
+differentiate −S(−v), starting at −u. The two minus signs cancel,
+so once again the derivative is the new speed. The result is the
+negative of the old signed length from −u to −v.
+-/
+
+theorem forward_length {φ : ℝ → ℝ} (hγ : Differentiable ℝ γ)
+    (hc : Continuous (deriv γ)) (hp : Differentiable ℝ φ)
+    (hpc : Continuous (deriv φ)) (hf : ∀ t, 0 ≤ deriv φ t) (u v : ℝ) :
+    arcLength (γ ∘ φ) u v = arcLength γ (φ u) (φ v) := by
+  have hd (t : ℝ) : HasDerivAt (arcLength γ (φ u) ∘ φ)
+      ‖deriv (γ ∘ φ) t‖ t := by
+    rw [(clock_speed (hγ _) (hp t)).1, abs_of_nonneg (hf t), mul_comm]
+    exact (hasDerivAt_arcLength hc (φ u) (φ t)).comp t (hp t).hasDerivAt
+  have hi : Continuous (fun t => ‖deriv (γ ∘ φ) t‖) := by
+    simp_rw [fun t => (clock_speed (hγ _) (hp t)).1]
+    exact hpc.abs.mul (hc.norm.comp hp.continuous)
+  simpa [arcLength] using intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun t _ => hd t) (hi.intervalIntegrable u v)
+
+theorem backward_length (hγ : Differentiable ℝ γ)
+    (hc : Continuous (deriv γ)) (u v : ℝ) :
+    arcLength (γ ∘ fun t => -t) u v = -arcLength γ (-u) (-v) := by
+  have hn (t : ℝ) : HasDerivAt (fun s : ℝ => -s) (-1) t := (hasDerivAt_id t).neg
+  have hs (t : ℝ) : ‖deriv (γ ∘ fun s => -s) t‖ = ‖deriv γ (-t)‖ := by
+    rw [(clock_speed (hγ _) (hn t).differentiableAt).1, (hn t).deriv]
+    simp
+  have hd (t : ℝ) : HasDerivAt (fun s => -arcLength γ (-u) (-s))
+      ‖deriv γ (-t)‖ t := by
+    simpa using! ((hasDerivAt_arcLength hc (-u) (-t)).comp t (hn t)).neg
+  have hi : Continuous (fun t => ‖deriv γ (-t)‖) := hc.norm.comp continuous_neg
+  simpa [arcLength, hs] using intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun t _ => hd t) (hi.intervalIntegrable u v)
+
+end DistanceClock
+
+/-!
+Scope. The inverse clock is used only at distances in the image of S.
+No assumption says that every real distance occurs. Strict increase
+is needed for inversion. The forward length formula allows pauses.
+-/
+
+/-!
+## 15. The turning of a plane curve
+
+Imagine walking along an oriented path with the distance clock of
+Chapter 14. Which way are you turning, and how quickly? Write x and y
+for the coordinates of the path, and u = x′ and v = y′ for those
+of its tangent T. We calculate in ordinary Euclidean coordinates, so
+unit speed means u² + v² = 1. Rotate T through a positive right angle
+to obtain its left normal N = (−v,u). This fixes the meaning of left
+even when the path is straight.
+
+Definition. The signed curvature k of a unit speed plane curve is
+the determinant of T and T′ in that order. In coordinates it is
+uv′ − vu′. A positive value means that the acceleration points left.
+
+Lemma. At any unit vector (u,v), the left normal also has unit length,
+is perpendicular to the vector, and forms a positively oriented pair
+with it. If (a,b) is perpendicular to (u,v), its coordinates are
+−kv and ku, where k = ub − va.
+
+Proof. The squared length of N and the determinant of T and N are
+both u² + v². Their dot product is −uv + vu. For the last claim
+expand a(u² + v²). Replace au by −bv in the first term to obtain
+−bvu + av² = −kv. Expanding b(u² + v²) and substituting bv = −au
+gives bu² − auv = ku. This avoids dividing by either component of T.
+-/
+
+section PlaneTurning
+
+noncomputable def signedTurn (u v : ℝ → ℝ) (s : ℝ) : ℝ :=
+  u s * deriv v s - v s * deriv u s
+
+theorem left_frame {u v : ℝ} (h : u ^ 2 + v ^ 2 = 1) :
+    (-v) ^ 2 + u ^ 2 = 1 ∧ u * (-v) + v * u = 0 ∧ u * u - v * (-v) = 1 := by
+  exact ⟨by nlinarith, by ring, by nlinarith⟩
+
+theorem normal_resolution {u v a b : ℝ} (h : u ^ 2 + v ^ 2 = 1)
+    (hp : u * a + v * b = 0) :
+    a = -(u * b - v * a) * v ∧ b = (u * b - v * a) * u := by
+  constructor
+  · linear_combination u * hp - a * h
+  · linear_combination v * hp - b * h
+
+/-!
+Theorem. If u and v are differentiable and u² + v² = 1 everywhere,
+then T′ = kN and N′ = −kT. These are the plane Frenet equations.
+
+Proof. Differentiate u² + v² = 1. The derivative of the left side
+is twice uu′ + twice vv′, and the derivative of the right side is
+zero. Thus (u′,v′) is perpendicular to T. The resolution lemma gives
+u′ = −kv and v′ = ku. Differentiate the two entries of (−v,u)
+and substitute these velocities to find (−ku,−kv).
+-/
+
+theorem plane_frenet {u v : ℝ → ℝ} (hu : Differentiable ℝ u)
+    (hv : Differentiable ℝ v) (h : ∀ s, u s ^ 2 + v s ^ 2 = 1) (s : ℝ) :
+    (deriv u s = -signedTurn u v s * v s ∧ deriv v s = signedTurn u v s * u s) ∧
+    HasDerivAt (fun t => (-v t, u t))
+      (-signedTurn u v s * u s, -signedTurn u v s * v s) s := by
+  have hd := (((hu s).hasDerivAt.pow 2).add ((hv s).hasDerivAt.pow 2)).deriv
+  have he : (fun t => u t ^ 2 + v t ^ 2) = fun _ => (1 : ℝ) := funext h
+  change deriv (fun t => u t ^ 2 + v t ^ 2) s = _ at hd
+  rw [he, deriv_const] at hd
+  norm_num at hd
+  have hp : u s * deriv u s + v s * deriv v s = 0 := by linarith
+  have hf : deriv u s = -signedTurn u v s * v s ∧
+      deriv v s = signedTurn u v s * u s := normal_resolution (h s) hp
+  refine ⟨hf, ?_⟩
+  have hn := (hv s).hasDerivAt.neg.prodMk (hu s).hasDerivAt
+  rw [hf.2, hf.1, ← neg_mul] at hn
+  exact hn
+
+/-!
+Corollary. The squared length of T′ is the square of signed curvature.
+
+Proof. Squaring the two tangent equations gives k²v² and k²u².
+Their sum is k² by the unit speed identity. Thus length alone loses
+the sign that distinguishes left from right.
+-/
+
+theorem turn_magnitude {u v : ℝ → ℝ} (hu : Differentiable ℝ u)
+    (hv : Differentiable ℝ v) (h : ∀ s, u s ^ 2 + v s ^ 2 = 1) (s : ℝ) :
+    deriv u s ^ 2 + deriv v s ^ 2 = signedTurn u v s ^ 2 := by
+  obtain ⟨⟨ha, hb⟩, _⟩ := plane_frenet hu hv h s
+  rw [ha, hb]
+  linear_combination (signedTurn u v s) ^ 2 * h s
+
+/-!
+Example. Traverse the unit circle counterclockwise by taking
+x(s) = cos s and y(s) = sin s. Its signed curvature is one.
+
+Proof. The tangent (−sin s,cos s) is a unit vector. Its derivative
+is (−cos s,−sin s), pointing toward the center. The determinant
+is sin² s + cos² s = 1, as expected for a left turn.
+-/
+
+theorem circle_turn (s : ℝ) :
+    HasDerivAt (fun t => (Real.cos t, Real.sin t)) (-Real.sin s, Real.cos s) s ∧
+    (-Real.sin s) ^ 2 + Real.cos s ^ 2 = 1 ∧
+    signedTurn (fun t => -Real.sin t) Real.cos s = 1 := by
+  refine ⟨(Real.hasDerivAt_cos s).prodMk (Real.hasDerivAt_sin s), ?_, ?_⟩
+  · rw [neg_sq, Real.sin_sq_add_cos_sq]
+  · unfold signedTurn
+    have hsin : HasDerivAt (fun t => -Real.sin t) (-Real.cos s) s :=
+      (Real.hasDerivAt_sin s).neg
+    rw [(Real.hasDerivAt_cos s).deriv, hsin.deriv]
+    nlinarith [Real.sin_sq_add_cos_sq s]
+
+/-!
+Exercise. Reverse the direction of travel by replacing s with −s.
+Find the new tangent and the new signed curvature.
+
+Hint. Differentiate the reversed position first. The chain rule
+contributes a second minus sign when the new tangent is differentiated.
+
+Solution. Each component x(−s) has derivative −x′(−s). Thus the new
+tangent is −T(−s), and negating both entries preserves its squared
+length. Its derivative is T′(−s) because the signs cancel. Exactly
+one column of the determinant changes sign, so k becomes −k(−s).
+-/
+
+theorem reverse_coordinate {x : ℝ → ℝ} (hx : Differentiable ℝ x) (s : ℝ) :
+    HasDerivAt (fun t => x (-t)) (-deriv x (-s)) s := by
+  simpa using! (hx (-s)).hasDerivAt.comp s (hasDerivAt_id s).neg
+
+theorem reverse_turn {u v : ℝ → ℝ} (hu : Differentiable ℝ u)
+    (hv : Differentiable ℝ v) (h : ∀ s, u s ^ 2 + v s ^ 2 = 1) (s : ℝ) :
+    (-u (-s)) ^ 2 + (-v (-s)) ^ 2 = 1 ∧
+    signedTurn (fun t => -u (-t)) (fun t => -v (-t)) s = -signedTurn u v (-s) := by
+  refine ⟨by simpa only [neg_sq] using h (-s), ?_⟩
+  unfold signedTurn
+  have hau : HasDerivAt (fun t => -u (-t)) (- -deriv u (-s)) s :=
+    (reverse_coordinate hu s).neg
+  have hav : HasDerivAt (fun t => -v (-t)) (- -deriv v (-s)) s :=
+    (reverse_coordinate hv s).neg
+  rw [hau.deriv, hav.deriv]
+  ring
+
+
+/-!
+Exercise. Prove that a unit speed plane curve whose signed curvature
+vanishes everywhere is a straight line. Find both coordinates in
+terms of the initial position and tangent.
+
+Hint. First decide what the tangent can do, then integrate the
+position equations. A scalar function with zero derivative on the
+real line is constant by the mean value theorem.
+
+Solution. Both tangent derivatives vanish by the Frenet equations.
+Thus u and v have constant values u(0) and v(0). Now x(s) − su(0)
+has derivative zero, so it equals x(0). Apply the same argument to y.
+The following scalar lemma packages both steps for one coordinate.
+-/
+
+theorem affine_coordinate {x u : ℝ → ℝ} (hx : ∀ t, HasDerivAt x (u t) t)
+    (hu : Differentiable ℝ u) (hz : ∀ t, deriv u t = 0) (s : ℝ) :
+    x s = x 0 + s * u 0 := by
+  have hc (t : ℝ) := is_const_of_deriv_eq_zero hu hz t 0
+  have hd (t : ℝ) : HasDerivAt (fun r => x r - r * u 0) 0 t := by
+    simpa [hc t] using! (hx t).sub ((hasDerivAt_id t).mul_const (u 0))
+  have he := is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt)
+    (fun t => (hd t).deriv) s 0
+  simp only [zero_mul, sub_zero] at he
+  exact sub_eq_iff_eq_add.mp he
+
+theorem zero_turn_line {x y u v : ℝ → ℝ}
+    (hx : ∀ t, HasDerivAt x (u t) t) (hy : ∀ t, HasDerivAt y (v t) t)
+    (hu : Differentiable ℝ u) (hv : Differentiable ℝ v)
+    (h : ∀ t, u t ^ 2 + v t ^ 2 = 1) (hk : ∀ t, signedTurn u v t = 0) (s : ℝ) :
+    x s = x 0 + s * u 0 ∧ y s = y 0 + s * v 0 := by
+  constructor
+  · apply affine_coordinate hx hu _ s
+    intro t
+    rw [(plane_frenet hu hv h t).1.1, hk t, neg_zero, zero_mul]
+  · apply affine_coordinate hy hv _ s
+    intro t
+    rw [(plane_frenet hu hv h t).1.2, hk t, zero_mul]
+
+/-!
+Workshop. A unit speed curve has constant signed curvature k distinct
+from zero. Locate a fixed center and show that the curve lies on the
+circle of radius 1 divided by the absolute value of k about that point.
+
+Hint. The derivative of the left normal is −kT. Add a multiple of
+that normal to the position so that their derivatives cancel.
+
+Solution. The candidate center is (x − v/k, y + u/k). Its first
+coordinate has derivative u − ku/k = 0, and the second has derivative
+v − kv/k = 0. Both are constant on the real line. Take their values
+at zero as A and B. Subtracting the center from the position gives
+(v/k,−u/k). The squared distance to the center is therefore
+(v² + u²)/k² = 1/k². The same calculation works for either sign of k.
+A negative sign places the center to the right of the motion.
+-/
+
+theorem constant_turn_center {x y u v : ℝ → ℝ} {k : ℝ} (hn : k ≠ 0)
+    (hx : ∀ t, HasDerivAt x (u t) t) (hy : ∀ t, HasDerivAt y (v t) t)
+    (hu : Differentiable ℝ u) (hv : Differentiable ℝ v)
+    (h : ∀ t, u t ^ 2 + v t ^ 2 = 1) (hk : ∀ t, signedTurn u v t = k) (s : ℝ) :
+    x s - v s / k = x 0 - v 0 / k ∧ y s + u s / k = y 0 + u 0 / k := by
+  have ha (t : ℝ) : HasDerivAt (fun r => x r - v r / k) 0 t := by
+    have hd := (hx t).sub ((hv t).hasDerivAt.div_const k)
+    rw [(plane_frenet hu hv h t).1.2, hk t, mul_div_cancel_left₀ _ hn, sub_self] at hd
+    exact hd
+  have hb (t : ℝ) : HasDerivAt (fun r => y r + u r / k) 0 t := by
+    have hd := (hy t).add ((hu t).hasDerivAt.div_const k)
+    rw [(plane_frenet hu hv h t).1.1, hk t, neg_mul, neg_div,
+      mul_div_cancel_left₀ _ hn, add_neg_cancel] at hd
+    exact hd
+  exact ⟨is_const_of_deriv_eq_zero (fun t => (ha t).differentiableAt)
+      (fun t => (ha t).deriv) s 0,
+    is_const_of_deriv_eq_zero (fun t => (hb t).differentiableAt)
+      (fun t => (hb t).deriv) s 0⟩
+
+theorem constant_turn_circle {x y u v : ℝ → ℝ} {k : ℝ} (hn : k ≠ 0)
+    (hx : ∀ t, HasDerivAt x (u t) t) (hy : ∀ t, HasDerivAt y (v t) t)
+    (hu : Differentiable ℝ u) (hv : Differentiable ℝ v)
+    (h : ∀ t, u t ^ 2 + v t ^ 2 = 1) (hk : ∀ t, signedTurn u v t = k) :
+    ∃ A B : ℝ, ∀ s, (x s - A) ^ 2 + (y s - B) ^ 2 = (1 / |k|) ^ 2 := by
+  refine ⟨x 0 - v 0 / k, y 0 + u 0 / k, ?_⟩
+  intro s
+  obtain ⟨ha, hb⟩ := constant_turn_center hn hx hy hu hv h hk s
+  rw [← ha, ← hb, sub_sub_cancel, sub_add_eq_sub_sub, sub_self, zero_sub, neg_sq]
+  rw [div_pow, div_pow, div_pow, ← add_div, add_comm, h s, one_pow, sq_abs]
+
+end PlaneTurning
+
+/-!
+Scope. The frame equations use a differentiable unit tangent.
+No choice of tangent angle is required. The circle result establishes
+containment and a constant center. It does not assert how many times
+the trajectory winds around that center.
+-/
+
+/-!
+## 16. How close can a geodesic come to the axis?
+
+A thread lies taut on a surface of revolution. Start it almost along a
+parallel. Can it reach a part of the surface where the parallels are much
+shorter? A conserved quantity answers the question without solving for the
+thread.
+
+Definition. Write the metric as du² + G(u) dv². Here u measures distance
+along a meridian and v is longitude in radians. At time t write p = u′, q = v′,
+g = G(u) and d = G′(u). A prime on a time signal means a time derivative.
+The chain rule gives g′ = dp. The equations of Chapter 12 with no longitude
+dependence become 2p′ = dq² and gq′ + dpq = 0. We work with these equations
+for an affinely parametrized geodesic. In particular g is positive.
+
+Lemma. At any positive g these equations are equivalent to the two
+Christoffel equations of Chapter 12 with longitude derivative zero.
+
+Proof. Substitute zero for the longitude derivative. Multiply the first
+reduced equation by two and the second by g. Both multipliers are nonzero,
+so each operation is reversible.
+-/
+
+section Conservation
+
+theorem rotational_equations (g d p q a b : ℝ) (hg : 0 < g) :
+    (a + (christoffelPair 1 0 g (-d / 2) 0).1 * q ^ 2 = 0 ∧
+      b + 2 * (christoffelPair 1 0 g 0 (d / 2)).2 * p * q +
+        (christoffelPair 1 0 g (-d / 2) 0).2 * q ^ 2 = 0) ↔
+      (2 * a = d * q ^ 2 ∧ g * b + d * p * q = 0) := by
+  have H := polar_geodesic_equations g d 0 p q a b hg.ne'
+  simp only [zero_div, zero_mul, add_zero] at H
+  rw [H]
+  constructor
+  · rintro ⟨h, k⟩
+    field_simp at k
+    exact ⟨by linarith, by linarith⟩
+  · rintro ⟨h, k⟩
+    refine ⟨by linarith, ?_⟩
+    field_simp
+    linarith
+
+/-!
+Theorem. At a time where the three derivative identities and the two
+equations hold, the derivatives of L = gq and E = p² + gq² vanish.
+L is the angular momentum and E is the squared speed.
+
+Proof. The product rule gives L′ = dpq + gq′, precisely the second
+equation. Now collect terms in E′ = 2pp′ + dpq² + 2gqq′. Subtract
+2qL′ and the remainder is p times the first equation written with
+zero on the right. This calculation never divides by a velocity.
+-/
+
+theorem momentum_energy_at {g p q : ℝ → ℝ} {t d a b : ℝ}
+    (hg : HasDerivAt g (d * p t) t) (hp : HasDerivAt p a t)
+    (hq : HasDerivAt q b t) (ha : 2 * a = d * q t ^ 2)
+    (hb : g t * b + d * p t * q t = 0) :
+    HasDerivAt (fun s => g s * q s) 0 t ∧
+    HasDerivAt (fun s => p s ^ 2 + g s * q s ^ 2) 0 t := by
+  constructor
+  · convert hg.mul hq using 1
+    linear_combination -hb
+  · convert (hp.pow 2).add (hg.mul (hq.pow 2)) using 1
+    simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one]
+    linear_combination -p t * ha - 2 * q t * hb
+
+/-!
+Corollary. If the identities hold for every real time, any two times
+have the same L and the same E.
+
+Proof. Apply the previous theorem at each time, using the actual
+derivatives of p and q for a and b. The mean value theorem applied to
+each scalar signal gives equality at the two times. The pointwise
+calculation remains available for curves defined in a smaller chart.
+-/
+
+theorem two_first_integrals {g p q d : ℝ → ℝ}
+    (hg : ∀ t, HasDerivAt g (d t * p t) t)
+    (hp : Differentiable ℝ p) (hq : Differentiable ℝ q)
+    (ha : ∀ t, 2 * deriv p t = d t * q t ^ 2)
+    (hb : ∀ t, g t * deriv q t + d t * p t * q t = 0) (s t : ℝ) :
+    g s * q s = g t * q t ∧
+    p s ^ 2 + g s * q s ^ 2 = p t ^ 2 + g t * q t ^ 2 := by
+  have H (x : ℝ) := momentum_energy_at (hg x) (hp x).hasDerivAt
+    (hq x).hasDerivAt (ha x) (hb x)
+  exact ⟨is_const_of_deriv_eq_zero (fun x => (H x).1.differentiableAt)
+      (fun x => (H x).1.deriv) s t,
+    is_const_of_deriv_eq_zero (fun x => (H x).2.differentiableAt)
+      (fun x => (H x).2.deriv) s t⟩
+
+/-!
+Exercise. Prove the turning criterion for a unit speed path. Show that
+L² ≤ g and identify equality. On a surface of revolution the distance to
+the axis is the square root of g, so a nonzero momentum excludes a tube
+about the axis.
+
+Hint. Multiply the speed equation by g before substituting L.
+
+Solution. The difference g − L² is gp². Since g is positive the difference
+is nonnegative and vanishes exactly when p does. At equality the tangent
+is along a parallel. This conclusion by itself does not say that the
+meridional velocity changes sign.
+-/
+
+theorem turning_criterion {g p q L : ℝ} (hg : 0 < g)
+    (he : p ^ 2 + g * q ^ 2 = 1) (hl : g * q = L) :
+    L ^ 2 ≤ g ∧ (L ^ 2 = g ↔ p = 0) := by
+  subst L
+  have h : g - (g * q) ^ 2 = g * p ^ 2 := by linear_combination -g * he
+  refine ⟨by nlinarith [mul_nonneg hg.le (sq_nonneg p)], ?_⟩
+  rw [eq_comm, ← sub_eq_zero, h, mul_eq_zero]
+  simp [hg.ne']
+
+/-!
+Example. Consider a regular point of the unit sphere with speed one
+and angular momentum one half. No point with sin² u below one quarter
+can occur while the two first integrals retain these values.
+
+Proof. At colatitude u the metric coefficient is sin² u by Chapter 9.
+The turning criterion bounds it below by the square of one half.
+-/
+
+theorem excluded_cap (u p q : ℝ) (hu : Real.sin u ≠ 0)
+    (he : p ^ 2 + Real.sin u ^ 2 * q ^ 2 = 1)
+    (hl : Real.sin u ^ 2 * q = 1 / 2) : 1 / 4 ≤ Real.sin u ^ 2 := by
+  have h := (turning_criterion (sq_pos_of_ne_zero hu) he hl).1
+  norm_num at h
+  exact h
+
+/-!
+Workshop. Does conservation recover both geodesic equations? First
+assume p is nonzero and the derivatives of L and E vanish. Then test
+a path that stays on the parallel of radius one in the plane.
+
+Hint. Reuse E′ − 2qL′. In plane polar coordinates G(u) = u², so d = 2
+at radius one.
+
+Solution. The identity gives p times the radial equation. Cancel p
+when it is nonzero. On the unit circle at angular speed one, p, p′ and
+q′ are all zero. Both conserved quantities have zero derivative, yet the
+radial equation would assert that zero equals two. A first integral can
+lose information precisely at the step that cancels a velocity.
+-/
+
+theorem recover_radial {g d p q a b : ℝ} (hp : p ≠ 0)
+    (hl : d * p * q + g * b = 0)
+    (he : 2 * p * a + d * p * q ^ 2 + 2 * g * q * b = 0) :
+    2 * a = d * q ^ 2 := by
+  apply mul_left_cancel₀ hp
+  linear_combination he - 2 * q * hl
+
+theorem circular_obstruction :
+    ∃ g d p q a b : ℝ, g = 1 ∧ d = 2 ∧ p = 0 ∧ q = 1 ∧ a = 0 ∧ b = 0 ∧
+      d * p * q + g * b = 0 ∧
+      2 * p * a + d * p * q ^ 2 + 2 * g * q * b = 0 ∧ 2 * a ≠ d * q ^ 2 := by
+  exact ⟨1, 2, 0, 1, 0, 0, by norm_num⟩
+
+end Conservation
+
+/-!
+Scope. The global constancy theorem assumes differentiable time signals
+on the real line. Its algebra works even when g vanishes. The metric
+interpretation and turning criterion require positive g. The last two
+results concern instantaneous equations, with no existence assertion for
+a prescribed trajectory.
+-/
+
+/-!
+## 17. Total curvature on a sphere and a ring torus
+
+The outside of a doughnut bulges like a sphere. On the inside it bends
+like a saddle. Which part wins if we add the curvatures, weighting each
+by its area? The answer depends on the weight. Integrating a list of
+pointwise curvatures with equal weights would measure a different quantity.
+
+Definition. In the metric du² + r(u)² dv² with r positive, the two
+orthogonal coordinate vectors have lengths one and r. The area weight is
+therefore r. Integrate first in the angular coordinate over a full turn.
+For a density h depending only on u, write the resulting integral as
+2π times the integral of h from a to b. Endpoints are oriented.
+
+Lemma. The curvature density Kr is −r″ at every regular point.
+
+Proof. Multiply the formula of Chapter 12 by r. The denominator cancels
+because r is positive. The result also tells us what continuous extension
+to try at a collapsed parallel, if r″ extends there.
+-/
+
+section CurvatureIntegral
+
+open Real Set
+
+noncomputable def fullTurnIntegral (h : ℝ → ℝ) (a b : ℝ) : ℝ :=
+  2 * π * ∫ u in a..b, h u
+
+theorem curvature_weight (r dr ddr : ℝ) (hr : 0 < r) :
+    warpedCurvature r dr ddr * r = -ddr := by
+  rw [warped_curvature_formula r dr ddr hr.ne', div_mul_cancel₀ _ hr.ne']
+
+/-!
+Example. Compute the unit sphere integral using colatitude from zero to
+π. The weighted curvature is sin u everywhere in the integral, even
+though the coordinates fail at the endpoints.
+
+Proof. At an interior point the curvature is one. At any zero of sine,
+multiplication by the zero weight gives zero regardless of the value
+assigned to the quotient. Thus the product equals sine in both cases.
+The integral of sine is the change in negative cosine, equal to two.
+Multiplying by the longitude range gives 4π. The second calculation
+integrates the actual area factor of Chapter 9 over the same range.
+-/
+
+theorem sphere_weight_all (u : ℝ) :
+    warpedCurvature (sin u) (cos u) (-sin u) * sin u = sin u := by
+  by_cases h : sin u = 0
+  · rw [h, mul_zero]
+  · rw [sphere_warped_curvature u h, one_mul]
+
+theorem sphere_total :
+    fullTurnIntegral (fun u => warpedCurvature (sin u) (cos u) (-sin u) * sin u)
+      0 π = 4 * π := by
+  unfold fullTurnIntegral
+  simp_rw [sphere_weight_all]
+  rw [integral_sin, cos_zero, cos_pi]
+  ring
+
+theorem sphere_grid_area (v : ℝ) :
+    fullTurnIntegral (fun u => areaDensity (sphereU u v) (sphereV u v))
+      0 π = 4 * π := by
+  have he : (∫ u in (0 : ℝ)..π, areaDensity (sphereU u v) (sphereV u v)) =
+      ∫ u in (0 : ℝ)..π, sin u := by
+    apply intervalIntegral.integral_congr
+    intro u hu
+    rw [uIcc_of_le pi_pos.le] at hu
+    rw [(sphere_rank_area u v).2, abs_of_nonneg (sin_nonneg_of_nonneg_of_le_pi hu.1 hu.2)]
+  rw [fullTurnIntegral, he, integral_sin, cos_zero, cos_pi]
+  ring
+
+/-!
+Now revolve a unit circle whose center lies at distance R greater than
+one from the axis. The radius is R + cos u and the height is sin u.
+The angle u measures arc length along the generating circle. Longitude
+v runs around the axis.
+
+Proposition. The metric coefficients are 1, 0 and (R + cos u)². The
+radius stays positive for all u. Its first two derivatives are −sin u
+and −cos u.
+
+Proof. Apply the profile calculation of Chapter 10 with both horizontal
+scales equal to one. The meridian squared speed is sin² u + cos² u.
+The cross term vanishes because the radial and angular directions are
+perpendicular. The longitude squared speed is the squared radius.
+The smallest possible cosine is −1. Differentiating the radius leaves
+the derivative of cosine, and differentiating once more gives −cos u.
+-/
+
+theorem ring_metric (R u v : ℝ) :
+    ChartMetric (profile 1 1 (fun x => R + cos x) sin cos sin) u v
+      1 0 ((R + cos u) ^ 2) := by
+  have hc : HasDerivAt cos (-1 * sin v) v := by
+    simpa using hasDerivAt_cos v
+  have h := profile_metric 1 1 ((hasDerivAt_cos u).const_add R) (hasDerivAt_sin u)
+    hc (hasDerivAt_sin v) (by norm_num)
+  simpa only [one_pow, one_mul, cos_sq_add_sin_sq, sin_sq_add_cos_sq,
+    neg_sq, mul_one, neg_add_cancel, zero_mul] using h
+
+theorem ring_positive {R : ℝ} (hR : 1 < R) (u : ℝ) : 0 < R + cos u := by
+  linarith [neg_one_le_cos u]
+
+theorem ring_derivatives (R u : ℝ) :
+    HasDerivAt (fun x => R + cos x) (-sin u) u ∧
+    HasDerivAt (fun x => -sin x) (-cos u) u :=
+  ⟨(hasDerivAt_cos u).const_add R, (hasDerivAt_sin u).neg⟩
+
+noncomputable def ringK (R u : ℝ) : ℝ :=
+  warpedCurvature (R + cos u) (-sin u) (-cos u)
+
+/-!
+Exercise. Find the signs of the curvature at the outside and inside
+equators. Where does it vanish?
+
+Hint. Keep R greater than one throughout. Separate the sign of the
+numerator from the size of the denominator.
+
+Solution. The curvature is cos u divided by R + cos u. Its denominator
+is strictly positive. The numerator is one at zero and negative one at π.
+The zero set consists exactly of the parameters where cosine vanishes.
+-/
+
+theorem ring_formula {R : ℝ} (hR : 1 < R) (u : ℝ) :
+    ringK R u = cos u / (R + cos u) := by
+  rw [ringK, warped_curvature_formula _ _ _ (ring_positive hR u).ne', neg_neg]
+
+theorem ring_signs {R : ℝ} (hR : 1 < R) :
+    0 < ringK R 0 ∧ ringK R π < 0 ∧ ∀ u, ringK R u = 0 ↔ cos u = 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [ring_formula hR]
+    exact div_pos (by rw [cos_zero]; norm_num) (ring_positive hR _)
+  · rw [ring_formula hR]
+    exact div_neg_of_neg_of_pos (by rw [cos_pi]; norm_num) (ring_positive hR _)
+  · intro u
+    rw [ring_formula hR, div_eq_zero_iff]
+    simp [(ring_positive hR u).ne']
+
+/-!
+Workshop. Evaluate the signed curvature integral of any band from a to b.
+Deduce the result for a full torus and compare with the sphere.
+
+Hint. Combine the curvature with the weight before integrating.
+
+Solution. The product Kr is cos u. The integral of cosine is the change
+in sine, so a band contributes 2π times the difference sin b − sin a.
+The two boundary terms agree for zero and 2π. Thus the full torus gives
+zero, while the sphere gave 4π. Cancellation leaves plenty of room for
+nonzero curvature at individual points.
+-/
+
+theorem ring_band {R : ℝ} (hR : 1 < R) (a b : ℝ) :
+    fullTurnIntegral (fun u => ringK R u * (R + cos u)) a b =
+      2 * π * (sin b - sin a) := by
+  have hw (u : ℝ) : ringK R u * (R + cos u) = cos u := by
+    rw [ringK, curvature_weight _ _ _ (ring_positive hR u), neg_neg]
+  unfold fullTurnIntegral
+  simp_rw [hw]
+  rw [integral_cos]
+
+theorem ring_total {R : ℝ} (hR : 1 < R) :
+    fullTurnIntegral (fun u => ringK R u * (R + cos u)) 0 (2 * π) = 0 := by
+  rw [ring_band hR, sin_two_pi, sin_zero]
+  ring
+
+end CurvatureIntegral
+
+/-!
+Scope. These are signed parameter integrals for two explicit metrics.
+The radius at a sphere pole is zero. Only the weighted expression there
+is used. The spherical area computation fixes an arbitrary longitude
+because the density is independent of it. The calculations do not prove
+a global change of variables theorem or the general Gauss–Bonnet theorem.
 -/
 
 end MathBooks.Curves

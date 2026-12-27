@@ -8,6 +8,7 @@ from zipfile import ZipFile
 
 from third_year_figures import EXTRA, FIGURES, svg
 from third_year import ROOT
+from curves_figures import PLATES
 
 
 def stage_courses(out, data):
@@ -101,6 +102,12 @@ def stage_courses(out, data):
             if m in EXTRA and i == EXTRA[m][0]:
                 resources += (f'<figure class="study-figure"><img src="books/{m}Panel.svg" '
                               f'alt="{escape(EXTRA[m][1])}"><figcaption>{escape(EXTRA[m][2])}</figcaption></figure>')
+            if m == "Curves" and i in PLATES:
+                asset = f"CurvesFig{i}"
+                (out / "books" / f"{asset}.svg").write_text(svg(asset), encoding="utf-8")
+                title, desc = PLATES[i]
+                resources += (f'<figure class="study-figure"><img src="books/{asset}.svg" '
+                              f'alt="{escape(title)}"><figcaption>{escape(desc)}</figcaption></figure>')
             return match[0] + "<!-- year3:start -->" + resources + "<!-- year3:end -->"
 
         html,count = re.subn(r"</h2>", annotate, html)

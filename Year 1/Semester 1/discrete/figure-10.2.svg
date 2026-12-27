@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 50" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 88" role="img">
 <title>Alternate sides on a five-cycle. The return would put the start on both sides.</title>
-<rect width="514" height="50" fill="#edf5f2"/>
-<path d="M27 38L77 13" stroke="#143449" stroke-width="1.5"/>
-<path d="M77 13L137 21" stroke="#143449" stroke-width="1.5"/>
-<path d="M137 21L137 56" stroke="#143449" stroke-width="1.5"/>
-<path d="M137 56L77 62" stroke="#143449" stroke-width="1.5"/>
-<path d="M77 62L27 38" stroke="#9d432e" stroke-width="3.5"/>
-<circle cx="27" cy="38" r="10" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
-<text x="27" y="42" text-anchor="middle" fill="#ffffff" font-size="12" font-family="sans-serif" font-weight="600">A</text>
-<circle cx="77" cy="13" r="10" fill="#143449" stroke="#143449" stroke-width="1.4"/>
-<text x="77" y="17" text-anchor="middle" fill="#ffffff" font-size="12" font-family="sans-serif" font-weight="600">B</text>
-<circle cx="137" cy="21" r="10" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
-<text x="137" y="25" text-anchor="middle" fill="#ffffff" font-size="12" font-family="sans-serif" font-weight="600">C</text>
-<circle cx="137" cy="56" r="10" fill="#143449" stroke="#143449" stroke-width="1.4"/>
-<text x="137" y="60" text-anchor="middle" fill="#ffffff" font-size="12" font-family="sans-serif" font-weight="600">D</text>
-<circle cx="77" cy="62" r="10" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
-<text x="77" y="66" text-anchor="middle" fill="#ffffff" font-size="12" font-family="sans-serif" font-weight="600">E</text>
+<rect width="514" height="88" fill="#edf5f2"/>
+<path d="M27 44L77 18" stroke="#143449" stroke-width="1.5"/>
+<path d="M77 18L137 26" stroke="#143449" stroke-width="1.5"/>
+<path d="M137 26L137 61" stroke="#143449" stroke-width="1.5"/>
+<path d="M137 61L77 67" stroke="#143449" stroke-width="1.5"/>
+<path d="M77 67L27 44" stroke="#9d432e" stroke-width="3.5"/>
+<circle cx="27" cy="44" r="10" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="27" y="48" text-anchor="middle" fill="#ffffff" font-size="12" font-family="sans-serif" font-weight="600">A</text>
+<circle cx="77" cy="18" r="10" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="77" y="22" text-anchor="middle" fill="#ffffff" font-size="12" font-family="sans-serif" font-weight="600">B</text>
+<circle cx="137" cy="26" r="10" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="137" y="30" text-anchor="middle" fill="#ffffff" font-size="12" font-family="sans-serif" font-weight="600">C</text>
+<circle cx="137" cy="61" r="10" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="137" y="65" text-anchor="middle" fill="#ffffff" font-size="12" font-family="sans-serif" font-weight="600">D</text>
+<circle cx="77" cy="67" r="10" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="77" y="71" text-anchor="middle" fill="#ffffff" font-size="12" font-family="sans-serif" font-weight="600">E</text>
 <text x="338" y="31" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">A and E must receive the same color.</text>
 <text x="338" y="52" text-anchor="middle" fill="#9d432e" font-size="12" font-family="sans-serif" font-weight="600">The closing edge forbids this.</text>
 </svg>

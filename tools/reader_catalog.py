@@ -71,9 +71,9 @@ _COVERS = {
     ),
     "Manifolds": (
         "Analysis on Manifolds",
-        "A change of coordinates can straighten a level set or reverse an orientation. "
-        "Track the effect on tangent vectors, covectors and integrals, then see interior "
-        "edges cancel in a proof of Stokes’ theorem on a fan of triangles.",
+        "Why does reversing a path change work but leave its length alone? "
+        "Build 14 models, then explore 44 units on differentiation, integration, "
+        "forms and geometry. Follow the signs from a triangle to a surface patch.",
     ),
     "AbstractAlgebra": (
         "Abstract Algebra",
@@ -185,9 +185,9 @@ _COVERS = {
     ),
     "TopologySeminar": (
         "Topology Proof Seminar",
-        "Two ways of joining cubes explain why higher homotopy groups commute. "
-        "This five-part seminar builds toward that argument through deformations, "
-        "path classes, exact sequences and the evaluation of cochains on chains.",
+        "When does a round trip count as standing still? "
+        "Cancel paths, normalize a triangle and prove that higher loops commute. "
+        "Work through fourteen exercises and five workshops with complete Lean proofs.",
     ),
     "ComplexAnalysis": (
         "Complex Analysis",
@@ -197,15 +197,16 @@ _COVERS = {
     ),
     "MeasureIntegration": (
         "Measure and Integration",
-        "Passing a limit through an integral requires control of the integrands. "
-        "Beginning with tagged sums, investigate domination, product measures "
-        "and densities, then apply norm estimates to Fourier analysis and probability.",
+        "A counter moves one box to the right at each tick. Every box eventually "
+        "stays empty. Where did the mass go? Follow this question from simple functions "
+        "to dominated convergence, then study product measures, densities, "
+        "Fourier analysis and the strong law in twelve workshops.",
     ),
     "SmoothManifolds": (
         "Smooth Manifolds",
-        "Compatible coordinate charts let us differentiate on a space without "
-        "choosing a global coordinate system. Tangent maps, vector fields and "
-        "differential forms lead to flows, periods, foliations and symplectic geometry.",
+        "How can a curved orbit become a straight line? Follow the velocity of a "
+        "parabola through coordinate changes, then use a flow to find a conserved "
+        "quantity. Study covectors, periods and symplectic pairings in 22 chapters.",
     ),
     "StochasticProcesses": (
         "Stochastic Processes",

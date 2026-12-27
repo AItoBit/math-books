@@ -42,7 +42,7 @@ Choose a title to open its Verso edition. The chapter links open the
 corresponding pages of each book. Hover over a live tactic for its proof state.
 
 Linear Algebra includes seven reading routes, 629 solved exercises and a
-[proof index](verification/LinearAlgebra/). Discrete Mathematics includes [395 proofs](verification/Discrete/).
+[proof index](verification/LinearAlgebra/). Discrete Mathematics includes [412 proofs](verification/Discrete/).
 Calculus II pairs [194 statements and proofs](verification/Calculus/) with 73 practice problems.
 The [Geometry proof index](verification/Geometry/) covers 177 results across 47 sections.
 Statistics has [259 numbered results](verification/Statistics/), including 142 solved exercises.
@@ -74,7 +74,7 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 
 ## Year 2 · Semester 1
 
- * [Analysis on Manifolds](MathBooks/Manifolds/) — Charts, derivatives, oriented area and integration
+ * [Analysis on Manifolds](MathBooks/Manifolds/) — From finite fans to integrals on surface patches
  * [Abstract Algebra](MathBooks/AbstractAlgebra/) — Groups, quotients, integer ideals and symmetry. [Proof index](verification/AbstractAlgebra/)
  * [Finite Probability](MathBooks/FiniteProbability/) — Conditioning, prediction, the weak law and two-state mixing
 
@@ -86,7 +86,7 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 
 ## Verification
 
-The six second-year courses contain 429 named proofs in 106 lessons. Each exercise
+The six second-year courses contain 618 named proofs in 118 lessons. Each exercise
 has a hint, a written solution and a Lean proof. Read the scope note to see which
 hypotheses and number systems the proof uses.
 

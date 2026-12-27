@@ -25,7 +25,7 @@ Year 1 · Semester 1 · 200 pages · [Open book](books/Statistics.pdf#page=1)
 
 What is the unit of observation? How did it enter the sample? What would have been different under another assignment? Return to these questions before choosing a formula. Try the linked practice problems before opening the worked solutions.
 
-Scope. Each of the 259 numbered items has a statement, an English argument and a Lean declaration. The 142 exercises share the numbering of the print edition. A calculation with a supplied critical value checks the calculation. The distributional assumptions and the suitability of the study design require their own justification. Section 5.2 ends with the central limit theorem for the sample mean and its threshold probabilities.
+Scope. Each of the 265 numbered items has a statement, an English argument and a Lean declaration. The 142 exercises share the numbering of the print edition. A calculation with a supplied critical value checks the calculation. The distributional assumptions and the suitability of the study design require their own justification. Section 5.2 ends with the central limit theorem for the sample mean and its threshold probabilities.
 
 [Proof index and build evidence](verification/Statistics/) · [Exercise directory](books/Statistics.pdf#page=193)
 -/
@@ -2123,6 +2123,7 @@ Proof. Put Wᵢ = (Xᵢ − m)/d. Finite second moment implies integrability. Li
 The normalized sum of the Wᵢ converges in distribution to a standard Gaussian by the centered, unit-variance central limit theorem in Mathlib. Its characteristic-function argument uses the expansion at zero with quadratic term −t²/2. Independence raises the characteristic function at t/√n to the nth power, whose limit is exp(−t²/2). The continuity theorem identifies the limiting law. Summing the centered observations and applying Lemma 5.14 gives exactly the statistic in our claim.
 -/
 
+set_option maxHeartbeats 1800000 in
 theorem sampleMeanCLT {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ}
     (h₂ : MemLp (X 0) 2 P) (hv : 0 < Var[X 0; P])
@@ -2166,6 +2167,7 @@ Under the hypotheses of Theorem 5.15, for every fixed real z the probability tha
 Proof. The boundary of this half-line consists of the single point z. The standard Gaussian has a density, so the boundary has probability zero. The continuity-set implication of the portmanteau theorem now converts weak convergence into convergence of the probabilities. Evaluating a pushforward on the half-line gives precisely the event stated in the theorem. No continuity of the finite-sample distributions is required.
 -/
 
+set_option maxHeartbeats 900000 in
 theorem centralLimitTheorem {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ}
     (h₂ : MemLp (X 0) 2 P) (hv : 0 < Var[X 0; P])
@@ -3751,6 +3753,27 @@ theorem fixed_input (m a b t : ℝ) (ht : t ≠ 0) :
   · intro y
     ring
 
+/-!
+Theorem 10.11. Orthogonality cancels the entire cross term
+
+On a finite set of observations suppose the residuals sum to zero and their products with the inputs also sum to zero. Then the sum of twice the product of each residual with the centered fitted value b times the difference between the input and m is zero, for every b and m.
+
+Proof. Expand each term as a multiple of the input times the residual minus a multiple of the residual itself. Move each constant outside the sum and use the two normal equations. This supplies the summation step in Lemma 10.5.
+-/
+
+theorem centeredCross {ι : Type*} (I : Finset ι) (x e : ι → ℝ) (b m : ℝ)
+    (h₀ : ∑ i ∈ I, e i = 0) (h₁ : ∑ i ∈ I, x i * e i = 0) :
+    ∑ i ∈ I, 2*b*(x i-m)*e i = 0 := by
+  calc
+    _ = ∑ i ∈ I, (2*b*(x i*e i) - (2*b*m)*e i) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    _ = 0 := by
+      rw [Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum, h₀, h₁]
+      ring
+
+
 end C10
 
 namespace C11
@@ -4700,6 +4723,23 @@ theorem marginal_odds :
     odds ((1/3+2/3)/2)/odds ((1/5+1/2)/2) = 13/7 := by
   norm_num
 
+/-!
+Theorem 14.12. Returning from log odds to probability
+
+For a probability strictly between zero and one, the logistic function evaluated at its log odds returns the original probability.
+
+Proof. Both p and its complement are positive. Exponentiating the logarithm therefore restores their ratio. Adding one to the odds gives the reciprocal of the complement. Division by that reciprocal yields p. Together with Theorem 14.1 this proves both inverse identities.
+-/
+
+theorem logisticAfterLogit (p : ℝ) (hp : 0 < p) (hu : p < 1) :
+    Real.exp (Real.log (p/(1-p))) / (1 + Real.exp (Real.log (p/(1-p)))) = p := by
+  have hc : 0 < 1-p := sub_pos.mpr hu
+  rw [Real.exp_log (div_pos hp hc)]
+  apply (div_eq_iff (by positivity : 1 + p/(1-p) ≠ 0)).2
+  field_simp
+  ring
+
+
 end C14
 
 namespace C15
@@ -5009,6 +5049,23 @@ theorem extreme_queues :
     (scores.map fun s => (s.filter (· ≥ 6^2+15^2+24^2)).length).sum = 6 ∧
     (6 : ℝ)/1680 = 1/280 := by
   refine ⟨?_, ?_, by norm_num⟩ <;> decide
+
+/-!
+Example 15.15. Proving that the queue threshold is maximal
+
+For three labeled groups of three distinct ranks each, allocated from one through nine, verify that no sum of squared rank totals exceeds the value from the three consecutive blocks.
+
+Solution. Enumerate the first triple, then choose the second from the unused ranks. The third total is the remainder of 45. Compare every resulting score to the score of the blocks with totals 6, 15 and 24. This explains why all six allocations in the inclusive tail of Exercise 15.14 are ties at the maximum.
+-/
+
+theorem queueMaximum :
+    let ranks : List ℕ := [1,2,3,4,5,6,7,8,9]
+    (ranks.sublistsLen 3).all (fun a =>
+      ((ranks.filter (fun i => !(a.contains i))).sublistsLen 3).all
+        (fun b => decide (a.sum^2+b.sum^2+(45-a.sum-b.sum)^2 ≤ 6^2+15^2+24^2))) =
+      true := by
+  decide
+
 
 end C15
 
@@ -5418,6 +5475,22 @@ theorem resolution (B : ℝ) (h : 0 ≤ B) :
     1/(B+1) ≤ 1/1000 ↔ 999 ≤ B := by
   rw [div_le_iff₀ (by linarith : 0 < B+1)]
   constructor <;> intro t <;> linarith
+
+/-!
+Example 16.23. Exhausting the bootstrap population
+
+For three draws with replacement from 2, 4 and 9, check the number of ordered samples, the bounds on their totals and the frequency of mean five.
+
+Solution. Loop over the three choices at each of the three positions. Each of the 27 totals lies between 6 and 27. Equality at the ends requires three copies of the corresponding endpoint. Total 15 occurs exactly six times, once for each permutation of the three different observations.
+-/
+
+theorem bootstrapPopulation :
+    let xs : List ℕ := [2,4,9]
+    let totals := xs.flatMap fun a => xs.flatMap fun b => xs.map fun c => a+b+c
+    totals.length = 27 ∧ totals.count 6 = 1 ∧ totals.count 27 = 1 ∧
+    totals.count 15 = 6 ∧ totals.all (fun s => decide (6 ≤ s ∧ s ≤ 27)) = true := by
+  decide
+
 
 end C16
 
@@ -5835,6 +5908,32 @@ theorem shiftPlanning (m δ σ n : ℝ)
   rw [Real.sq_sqrt hn.le, div_lt_iff₀ hd, mul_comm _ δ] at h
   rw [add_lt_add_iff_left, div_lt_iff₀ (Real.sqrt_pos.mpr hn)]
   exact h.symm
+
+/-!
+Example 17.19. Keeping the time of an alarm
+
+Which one-based index signals on the spacer line when the limits are 47 and 53 millimeters?
+
+Solution. Double all observations and limits to use integer arithmetic. Pair each value with an index starting at one. Strict comparison leaves the pair consisting of 108 and 12, so the twelfth subgroup is the only signal. The index is retained even if a measurement occurs twice.
+-/
+
+theorem alarmLocation :
+    let data : List ℕ := [98,101,99,102,98,101,100,102,103,104,105,108]
+    (data.zipIdx 1).filter (fun u => decide (u.1 < 94 ∨ 106 < u.1)) =
+      [(108,12)] := by
+  decide
+
+/-!
+Lemma 17.20. The smallest feasible integer
+
+In the shift design of Exercise 17.18 the strict lower bound nine gives smallest feasible subgroup size ten.
+
+Proof. Ten exceeds nine. Every natural number strictly above nine is at least the successor of nine. Equality at nine is insufficient because the chart uses strict crossings.
+-/
+
+theorem smallestShiftGroup :
+    9 < (10 : ℕ) ∧ ∀ n : ℕ, 9 < n → 10 ≤ n := by
+  omega
 
 end C17
 

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Level sets of x+y are parallel. The points (1,2) and (3,0) differ by the kernel vector (2,−2).</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M35.14 195.00L35.14 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M56.29 195.00L56.29 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M77.43 195.00L77.43 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M98.57 195.00L98.57 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M119.71 195.00L119.71 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M140.86 195.00L140.86 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M162.00 195.00L162.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 182.00L446.00 182.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M183.14 195.00L183.14 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 160.86L446.00 160.86" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M204.29 195.00L204.29 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 139.71L446.00 139.71" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M225.43 195.00L225.43 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 118.57L446.00 118.57" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M246.57 195.00L246.57 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 97.43L446.00 97.43" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M267.71 195.00L267.71 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 76.29L446.00 76.29" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M288.86 195.00L288.86 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 55.14L446.00 55.14" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M310.00 195.00L310.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 34.00L446.00 34.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M331.14 195.00L331.14 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M352.29 195.00L352.29 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M373.43 195.00L373.43 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M394.57 195.00L394.57 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M415.71 195.00L415.71 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M436.86 195.00L436.86 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 118.57L446.00 118.57" stroke="#162F43" stroke-width="0.9"/>
+<path d="M225.43 195.00L225.43 15.00" stroke="#162F43" stroke-width="0.9"/>
+<text x="457" y="122.57142857142857" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">x</text>
+<text x="225.42857142857142" y="12" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">y</text>
+<path d="M204.29 34.00L310.00 139.71" stroke="#006D68" stroke-width="2.4"/>
+<path d="M162.00 55.14L288.86 182.00" stroke="#B6432C" stroke-width="2.4"/>
+<circle cx="246.57142857142858" cy="76.28571428571428" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="271.57142857142856" y="70.28571428571428" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(1, 2)</text>
+<circle cx="288.85714285714283" cy="118.57142857142857" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="313.85714285714283" y="130.57142857142856" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(3, 0)</text>
+<circle cx="267.7142857142857" cy="160.85714285714286" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="292.7142857142857" y="154.85714285714286" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(2, -2)</text>
+</svg>

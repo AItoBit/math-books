@@ -14,6 +14,8 @@ import tarfile
 from urllib.request import urlopen
 from urllib.parse import urlsplit
 import year4
+import check_linear
+import linear_site
 import catalog
 import library
 
@@ -31,7 +33,7 @@ INTEGRITY = ("tlUj+2IDa7G1SbvBNN74UHRLJybZDWYom+k6p5KIZl7huBvsA4APi6mKL+zCxd3t"
 # Module, original repository file, number of pages, number of main sections.
 BOOKS = {
     "Discrete": ("Discrete_Mathematics_with_Lean_4.pdf", 212, 13),
-    "LinearAlgebra": ("Linear_Algebra(1).pdf", 150, 12),
+    "LinearAlgebra": ("Linear_Algebra.pdf", check_linear.EDITION["pages"], check_linear.COUNT),
     "RealAnalysis": ("One_Variable_Real_Analysis.pdf", 273, 16),
     "Statistics": ("Statistics_with_Lean_4.pdf", 200, 17),
     "StatisticsPractice": ("Statistics_Practice.pdf", 42, 17),
@@ -186,9 +188,11 @@ if __name__ == "__main__":
     if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
-    modules = sorted(set(year4.dependencies()) | set(third_year.dependencies()))
+    modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
+                     | set(check_linear.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+    linear_report = check_linear.check()
     year2.check()
     report = third_year.audit()
     year4.audit()
@@ -201,6 +205,7 @@ if __name__ == "__main__":
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
     stage_courses(OUT, report)
+    linear_site.stage(OUT, linear_report)
     for module, volume in report["books"].items():
         route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
         BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))

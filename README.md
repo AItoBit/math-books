@@ -8,12 +8,12 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 ## [Year 1](Year%201)
 
-The Year 1 reader, EPUBs and Verso companions cover selected examples and arguments. Open the **PDF** for the full text of each book or practice booklet.
+[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops and 624 exercises with hints and solutions. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. The other Year 1 companions cover selected arguments from their PDFs.
 
 ### [Semester 1](Year%201/Semester%201)
 
 - **[Discrete Mathematics with Lean 4](https://aitobit.github.io/math-books/MathBooks/Discrete/)** ([PDF](Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf)) ([Lean source](MathBooks/Discrete.lean)) ([Read](https://aitobit.github.io/math-books/read/discrete/)) ([EPUB](https://aitobit.github.io/math-books/read/discrete/Discrete.epub))
-- **[Linear Algebra](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/)** ([PDF](Year%201/Semester%201/Linear_Algebra%281%29.pdf)) ([Lean source](MathBooks/LinearAlgebra.lean)) ([Read](https://aitobit.github.io/math-books/read/linear-algebra/)) ([EPUB](https://aitobit.github.io/math-books/read/linear-algebra/LinearAlgebra.epub))
+- **[Linear Algebra](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/)** ([PDF](Year%201/Semester%201/Linear_Algebra.pdf)) ([Lean source](MathBooks/LinearAlgebra.lean)) ([Read](https://aitobit.github.io/math-books/read/linear-algebra/)) ([EPUB](https://aitobit.github.io/math-books/read/linear-algebra/LinearAlgebra.epub))
 - **[Real Analysis — Functions of One Real Variable](https://aitobit.github.io/math-books/MathBooks/RealAnalysis/)** ([PDF](Year%201/Semester%201/One_Variable_Real_Analysis.pdf)) ([Lean source](MathBooks/RealAnalysis.lean)) ([Read](https://aitobit.github.io/math-books/read/real-analysis/)) ([EPUB](https://aitobit.github.io/math-books/read/real-analysis/RealAnalysis.epub))
 - **[Statistics with Lean 4](https://aitobit.github.io/math-books/MathBooks/Statistics/)** ([PDF](Year%201/Semester%201/Statistics_with_Lean_4.pdf)) ([Lean source](MathBooks/Statistics.lean)) ([Read](https://aitobit.github.io/math-books/read/statistics/)) ([EPUB](https://aitobit.github.io/math-books/read/statistics/Statistics.epub))
 - **[Statistics practice booklet](https://aitobit.github.io/math-books/MathBooks/StatisticsPractice/)** ([PDF](Year%201/Semester%201/Statistics_Practice.pdf)) ([Lean source](MathBooks/StatisticsPractice.lean)) ([Read](https://aitobit.github.io/math-books/read/statistics-practice/)) ([EPUB](https://aitobit.github.io/math-books/read/statistics-practice/StatisticsPractice.epub))
@@ -82,7 +82,7 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 464 chapters, lessons and parts across 2,974 PDF pages. The ten Year 1 companions formalize selected examples. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 572 chapters, lessons and parts across 3,476 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
@@ -100,6 +100,20 @@ Open [the local reader](http://127.0.0.1:8000/read/) or [the local Verso edition
 `python tools/build.py` generates the library, covers, chapter pages and EPUB downloads under `.lake/build/literate-html/read/` from the rendered Verso books. It checks the chapter counts, local links and EPUB archives. After changing a chapter heading or moving its source lines, run `python tools/catalog.py` to refresh [the chapter index](CHAPTERS.md) before rebuilding.
 
 The root build checks live proofs with Lean 4.36 and Mathlib and renders the independent listings. Each downloadable Year 4 archive includes its own executable Lean 4.28 source, Mathlib dependency and axiom audit. Run the verification commands in the extracted course directory to recheck those proofs. The [build script](tools/build.py) invokes `lake build :literateHtml`, adds the PDFs and reader assets, and checks the links. The structure follows [Terence Tao’s Analysis project](https://github.com/teorth/analysis) and uses [Verso literate programming](https://github.com/leanprover/verso/blob/v4.36.0/doc/UsersGuide/Literate.lean).
+
+### Rebuild Linear Algebra
+
+Edit [the manuscript](MathBooks/LinearAlgebra.lean). The PDF, reader and EPUB share its chapter order, English proofs and Lean listings. The print build uses ReportLab 4.4.10 and the TrueType files specified in [the font configuration](tools/print_year4.py).
+
+~~~sh
+python tools/print_linear.py /path/to/fonts
+python tools/catalog.py
+lake build MathBooks.LinearAlgebra
+python tools/check_linear.py --update
+python tools/build.py
+~~~
+
+The [report](Year%201/Semester%201/linear-algebra/verification.json) maps every named proof to its source line, PDF page and transitive axiom dependencies. Check the chapter scope notes for the exact hypotheses of the models used in applications.
 
 ### Rebuild the Year 2 PDFs
 

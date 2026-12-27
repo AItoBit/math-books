@@ -145,7 +145,10 @@ def resources(b, chapter=0):
     source = f'#L{b["lines"][chapter-1]}' if chapter else ""
     links = [f'<a href="{root}MathBooks/{m}/{query}">Verso</a>',
              f'<a href="{SRC}{m}.lean{source}">Lean source</a>']
-    if b["year"] == 2:
+    if m == "LinearAlgebra":
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        links.append(f'<a href="{root}verification/LinearAlgebra/{anchor}">Proof index</a>')
+    elif b["year"] == 2:
         links.append(f'<a href="{root}MathBooks/Verification/">Verification</a>')
     elif b["year"] == 3:
         anchor = f"{m}-{chapter}" if chapter else m
@@ -219,7 +222,7 @@ def read_chapter(b, i, fragment):
                 f'{"entry" if links == 1 else "entries"}</summary>{match[0]}</details>')
 
     prose = re.sub(r"<ul>.*?</ul>", page_list, prose, flags=re.S)
-    if b["year"] == 1:
+    if b["year"] == 1 and m != "LinearAlgebra":
         prose = (f'<p class="companion">This web companion covers selected arguments. '
                  f'<a href="{target}">Read the full chapter in the PDF{ARROW}</a></p>' + prose)
     if b["year"] == 4 and m in {"TopologySeminar", "ComplexAnalysis", "MeasureIntegration",

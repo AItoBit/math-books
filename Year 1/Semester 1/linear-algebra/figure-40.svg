@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The shortest vector on x+y=6 is (3,3). Its direction is perpendicular to the line.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M38.67 195.00L38.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M63.33 195.00L63.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M88.00 195.00L88.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M112.67 195.00L112.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M137.33 195.00L137.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M162.00 195.00L162.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 182.00L446.00 182.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M186.67 195.00L186.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 157.33L446.00 157.33" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M211.33 195.00L211.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 132.67L446.00 132.67" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M236.00 195.00L236.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 108.00L446.00 108.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M260.67 195.00L260.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 83.33L446.00 83.33" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M285.33 195.00L285.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 58.67L446.00 58.67" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M310.00 195.00L310.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 34.00L446.00 34.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M334.67 195.00L334.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M359.33 195.00L359.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M384.00 195.00L384.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M408.67 195.00L408.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M433.33 195.00L433.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 182.00L446.00 182.00" stroke="#162F43" stroke-width="0.9"/>
+<path d="M162.00 195.00L162.00 15.00" stroke="#162F43" stroke-width="0.9"/>
+<text x="457" y="186.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">x</text>
+<text x="162.0" y="12" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">y</text>
+<path d="M162.00 34.00L310.00 182.00" stroke="#006D68" stroke-width="2.4"/>
+<path d="M162.00 182.00L236.00 108.00" stroke="#B6432C" stroke-width="2.4"/>
+<circle cx="236.0" cy="108.0" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="261.0" y="102.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(3, 3)</text>
+<circle cx="310.0" cy="182.0" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="335.0" y="194.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(6, 0)</text>
+<circle cx="162.0" cy="34.0" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="187.0" y="28.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(0, 6)</text>
+</svg>

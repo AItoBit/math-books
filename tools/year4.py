@@ -31,10 +31,10 @@ def digest(path):
     return hashlib.sha256(data).hexdigest()
 
 
-def chapters(module):
+def chapters(module, count=None):
     text = source(module).read_text(encoding="utf-8")
     headings = list(HEADER.finditer(text))
-    if [int(m[1]) for m in headings] != list(range(1, COURSES[module][1] + 1)):
+    if [int(m[1]) for m in headings] != list(range(1, (count or COURSES[module][1]) + 1)):
         raise ValueError(f"{module} needs consecutive chapter numbers starting at one")
     for pos, heading in enumerate(headings):
         end = headings[pos + 1].start() if pos + 1 < len(headings) else len(text)
@@ -46,7 +46,7 @@ def dependencies():
                    for m in re.findall(r"^(?:public )?import (Mathlib[\w.]*)", source(module).read_text(encoding="utf-8"), re.M)})
 
 
-def check(module):
+def check(module, count=None):
     text = source(module).read_text(encoding="utf-8")
     code = re.sub(r"/-.*?-/|--[^\n]*", "", text, flags=re.S)
     if re.search(r"\b(sorry|admit|axiom|unsafe|native_decide|sorryAx|example|opaque)\b", code):
@@ -55,8 +55,8 @@ def check(module):
     if not names or len(set(names)) != len(names):
         raise ValueError(f"Empty or ambiguous index for {module}")
     listed = []
-    for n, title, section in chapters(module):
-        items = DECL.findall(section)
+    for n, title, section in chapters(module, count):
+        items = DECL.findall(re.sub(r"/-.*?-/|--[^\n]*", "", "/-!"+section, flags=re.S))
         if not any(kind in ("lemma", "theorem") for kind, _ in items):
             raise ValueError(f"No named proof for {module} {n}")
         if "Scope" not in section:

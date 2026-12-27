@@ -24,20 +24,22 @@ Choose a chapter to open its Verso page or jump to its first line in the Lean so
 
 ## Linear Algebra
 
-([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/)) ([PDF](Linear_Algebra%281%29.pdf)) ([Lean source](../../MathBooks/LinearAlgebra.lean))
+[Read by chapter](https://aitobit.github.io/math-books/read/linear-algebra/) · [PDF](Linear_Algebra.pdf) · [EPUB](https://aitobit.github.io/math-books/read/linear-algebra/LinearAlgebra.epub) · [Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/) · [Lean source](../../MathBooks/LinearAlgebra.lean) · [Proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/)
 
-- Part 1 · Equations and matrices ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/#1______-Equations-and-matrices)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L16))
-- Part 2 · Vector spaces and linear maps ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/#2______-Vector-spaces-and-linear-maps)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L42))
-- Part 3 · Determinants and spectra ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/#3______-Determinants-and-spectra)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L73))
-- Part 4 · Geometry and approximation ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/#4______-Geometry-and-approximation)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L105))
-- Part 5 · Algebraic structures ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/#5______-Algebraic-structures)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L132))
-- Part 6 · Matrix and operator analysis ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/#6______-Matrix-and-operator-analysis)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L157))
-- Part 7 · Numerical linear algebra ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/#7______-Numerical-linear-algebra)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L187))
-- Part 8 · Models and applications ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/#8______-Models-and-applications)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L218))
-- Part 9 · Discrete and exact methods ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/#9______-Discrete-and-exact-methods)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L246))
-- Part 10 · Scientific computing ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/#10______-Scientific-computing)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L271))
-- Part 11 · Randomness, tensors and operators ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/#11______-Randomness___-tensors-and-operators)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L299))
-- Part 12 · Research projects ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/#12______-Research-projects)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L325))
+Each part contains ten chapters. The reading guide covers notation and seven routes through the book. Each exercise has a hint, a worked solution and a Lean proof.
+
+- Part 1 · Equations and matrices ([Chapters 1–10](https://aitobit.github.io/math-books/read/linear-algebra/1/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/?chapter=1)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L135))
+- Part 2 · Vector spaces and linear maps ([Chapters 11–20](https://aitobit.github.io/math-books/read/linear-algebra/11/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/?chapter=11)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L1881))
+- Part 3 · Determinants and spectra ([Chapters 21–30](https://aitobit.github.io/math-books/read/linear-algebra/21/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/?chapter=21)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L4937))
+- Part 4 · Geometry and approximation ([Chapters 31–40](https://aitobit.github.io/math-books/read/linear-algebra/31/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/?chapter=31)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L8758))
+- Part 5 · Algebraic structures ([Chapters 41–50](https://aitobit.github.io/math-books/read/linear-algebra/41/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/?chapter=41)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L11864))
+- Part 6 · Matrix and operator analysis ([Chapters 51–60](https://aitobit.github.io/math-books/read/linear-algebra/51/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/?chapter=51)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L13638))
+- Part 7 · Numerical linear algebra ([Chapters 61–70](https://aitobit.github.io/math-books/read/linear-algebra/61/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/?chapter=61)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L14983))
+- Part 8 · Models and applications ([Chapters 71–80](https://aitobit.github.io/math-books/read/linear-algebra/71/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/?chapter=71)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L16199))
+- Part 9 · Discrete and exact methods ([Chapters 81–90](https://aitobit.github.io/math-books/read/linear-algebra/81/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/?chapter=81)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L17432))
+- Part 10 · Scientific computing ([Chapters 91–100](https://aitobit.github.io/math-books/read/linear-algebra/91/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/?chapter=91)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L18701))
+- Part 11 · Randomness, tensors and operators ([Chapters 101–110](https://aitobit.github.io/math-books/read/linear-algebra/101/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/?chapter=101)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L19969))
+- Part 12 · Research workshops ([Chapters 111–120](https://aitobit.github.io/math-books/read/linear-algebra/111/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/?chapter=111)) ([Lean source](../../MathBooks/LinearAlgebra.lean#L21234))
 
 ## Real Analysis — Functions of One Real Variable
 

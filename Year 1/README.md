@@ -5,7 +5,7 @@
 ## [Semester 1](Semester%201)
 
 - **Discrete Mathematics with Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/)) ([PDF](Semester%201/Discrete_Mathematics_with_Lean_4.pdf)) ([Lean source](../MathBooks/Discrete.lean))
-- **Linear Algebra** ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/)) ([PDF](Semester%201/Linear_Algebra%281%29.pdf)) ([Lean source](../MathBooks/LinearAlgebra.lean))
+- **Linear Algebra** ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/)) ([PDF](Semester%201/Linear_Algebra.pdf)) ([Lean source](../MathBooks/LinearAlgebra.lean)) ([Read](https://aitobit.github.io/math-books/read/linear-algebra/)) ([Proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/))
 - **Real Analysis — Functions of One Real Variable** ([Verso page](https://aitobit.github.io/math-books/MathBooks/RealAnalysis/)) ([PDF](Semester%201/One_Variable_Real_Analysis.pdf)) ([Lean source](../MathBooks/RealAnalysis.lean))
 - **Statistics with Lean 4** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/)) ([PDF](Semester%201/Statistics_with_Lean_4.pdf)) ([Lean source](../MathBooks/Statistics.lean))
 - **Statistics practice booklet** ([Verso page](https://aitobit.github.io/math-books/MathBooks/StatisticsPractice/)) ([PDF](Semester%201/Statistics_Practice.pdf)) ([Lean source](../MathBooks/StatisticsPractice.lean))

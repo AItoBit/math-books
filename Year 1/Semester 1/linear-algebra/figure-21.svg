@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The sides (3,1) and (1,2) enclose five unit squares of area.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M38.67 195.00L38.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M88.00 195.00L88.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M137.33 195.00L137.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 182.00L446.00 182.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M186.67 195.00L186.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 132.67L446.00 132.67" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M236.00 195.00L236.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 83.33L446.00 83.33" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M285.33 195.00L285.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 34.00L446.00 34.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M334.67 195.00L334.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M384.00 195.00L384.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M433.33 195.00L433.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 182.00L446.00 182.00" stroke="#162F43" stroke-width="0.9"/>
+<path d="M137.33 195.00L137.33 15.00" stroke="#162F43" stroke-width="0.9"/>
+<text x="457" y="186.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">x</text>
+<text x="137.33333333333331" y="12" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">y</text>
+<path d="M137.33 182.00L285.33 132.67" stroke="#006D68" stroke-width="2.4"/>
+<path d="M285.33 132.67L334.67 34.00" stroke="#006D68" stroke-width="2.4"/>
+<path d="M334.67 34.00L186.67 83.33" stroke="#006D68" stroke-width="2.4"/>
+<path d="M186.67 83.33L137.33 182.00" stroke="#006D68" stroke-width="2.4"/>
+<circle cx="285.3333333333333" cy="132.66666666666669" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="310.3333333333333" y="126.66666666666667" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(3, 1)</text>
+<circle cx="186.66666666666666" cy="83.33333333333333" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="211.66666666666666" y="95.33333333333333" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(1, 2)</text>
+<circle cx="334.6666666666667" cy="34.0" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="359.6666666666667" y="28.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(4, 3)</text>
+</svg>

@@ -179,12 +179,27 @@ class Book:
         self.text(LEFT,91,"Reading routes",TITLE,25)
         self.y = 125
         src = (ROOT / "MathBooks" / (self.module+".lean")).read_text(encoding="utf-8")
-        for idx,block in enumerate(re.split(r"/-!(.*?)-/",src,flags=re.S)):
+        blocks = re.split(r"/-!(.*?)-/",src,flags=re.S)
+        for idx,block in enumerate(blocks):
             if idx%2 == 0:
                 for chunk in re.split(r"\n\n+",block.strip()):
                     self.code(chunk)
                 continue
-            for part in re.split(r"\n\s*\n",block.strip()):
+            paragraphs = re.split(r"\n\s*\n",block.strip())
+            if self.module == "Inference" and self.ch and not block.strip().startswith("##"):
+                # Measure the actual typeset argument and its code before deciding
+                # whether to keep them on the same page. Discard the trial layout.
+                from copy import copy
+                trial = copy(self)
+                trial.pages, trial.results, trial.scope = [], {}, {}
+                trial.new()
+                for paragraph in paragraphs:
+                    trial.para(paragraph)
+                for chunk in re.split(r"\n\n+",blocks[idx+1].strip()):
+                    trial.code(chunk)
+                if len(trial.pages) == 1 and (trial.y <= 610 or "Scope." in block):
+                    self.need(trial.y - 74 - 5)
+            for part in paragraphs:
                 if part.startswith("# "):
                     continue
                 if part.startswith("## "):

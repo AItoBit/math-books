@@ -1279,9 +1279,13 @@ theorem minimax_pair_bound (a b c d R : ℝ)
       (4*t^2+4*t-1)*(2*a-2*d-2*t+1)/8 := by
     unfold sampleRisk pairAverage
     ring
-  rw [ht.2.2] at h
+  rw [ht.2.2, zero_mul, zero_div, add_zero] at h
+  have up := add_le_add (add_le_add h₀ hmid) h₁
+  rw [h, show t*R + (1-2*t)*R + t*R = R by ring] at up
   change t^2 ≤ R
-  linarith only [h, h₀, h₁, hmid, hA, hB]
+  have h₄ : (0 : ℝ) ≤ 4 := by norm_num
+  exact le_trans (le_add_of_nonneg_right (div_nonneg hA h₄))
+    (le_trans (le_add_of_nonneg_right (div_nonneg hB h₄)) up)
 
 /-!
 ## 8. Testing with a size constraint
@@ -1717,56 +1721,74 @@ noncomputable def splitTrial (p : ℝ) : List (ℝ × ℝ) → List (ℝ × ℝ)
   | [] => []
   | (x,w) :: xs => (x,w*(1-p)) :: (x+1,w*p) :: splitTrial p xs
 
-noncomputable def trialCounts (p : ℝ) : ℕ → List (ℝ × ℝ)
-  | 0 => [(0,1)]
-  | n+1 => splitTrial p (trialCounts p n)
+noncomputable def trialTree (p : ℝ) : ℕ → List (ℝ × ℝ) → List (ℝ × ℝ)
+  | 0, rows => rows
+  | n+1, rows => trialTree p n (splitTrial p rows)
+
+noncomputable def trialCounts (p : ℝ) (n : ℕ) : List (ℝ × ℝ) :=
+  trialTree p n [(0,1)]
 
 /-!
-Lemma. Splitting preserves total mass. If we move the center m to m + p
-at the same time, the sum of weighted squared distances increases by
-p(1 − p) times the old mass.
+Lemma. To sum a payment f over a split table we can instead pay the
+weighted average of f at x and x + 1 in each original row.
 
-Proof. The children of each row have masses given by the old mass times
-1 − p and p, whose sum is one. Put z = x − m. Their centered values are
-z − p and z + 1 − p. Combining the squares gives
-(1 − p)(z − p)² + p(z + 1 − p)² = z² + p(1 − p).
-The linear terms cancel because the two displacements have weighted
-average zero. Multiply this identity by the old mass and sum over rows.
+Proof. The children of a row have masses given by its old mass times
+1 − p and p. Both factors are nonnegative, so taking the magnitude
+of the weight preserves the factors. Pull out the common mass and
+combine the two payments. Sum this identity over the original rows.
 -/
 
-theorem split_trial_moments {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) (m : ℝ)
+theorem split_trial_average {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) (f : ℝ → ℝ)
     (rows : List (ℝ × ℝ)) :
-    riskSum (fun _ => 1) (splitTrial p rows) = riskSum (fun _ => 1) rows ∧
-    riskSum (fun x => (x-(m+p))^2) (splitTrial p rows) =
-      riskSum (fun x => (x-m)^2) rows + p*(1-p)*riskSum (fun _ => 1) rows := by
+    riskSum f (splitTrial p rows) =
+      riskSum (fun x => weightedPair p (f x) (f (x+1))) rows := by
   induction rows with
-  | nil => simp [splitTrial, riskSum]
+  | nil => rfl
   | cons row rows ih =>
     obtain ⟨x, w⟩ := row
     simp only [splitTrial, riskSum, abs_mul, abs_of_nonneg hp,
-      abs_of_nonneg (sub_nonneg.mpr hu), ih.1, ih.2]
-    constructor <;> ring
+      abs_of_nonneg (sub_nonneg.mpr hu), ih, weightedPair]
+    ring
 
 /-!
-Theorem. At size n the total mass is one and the mean squared distance
-of the count from np is np(1 − p).
+Theorem. The table construction agrees with the backward averaging
+recursion of Chapter 3 for every payment and every starting table.
 
-Proof. The initial row has mass one and distance zero. After each split
-the center increases by p. The lemma preserves mass one and adds exactly
-p(1 − p) to the second moment. Induction completes both calculations.
+Proof. With no trials remaining both methods pay f immediately. For
+n + 1 trials split the starting rows once. By induction the remaining
+n trials pay the Chapter 3 average on each child. Combine those two
+payments by the lemma. This is precisely the recursion for n + 1.
+-/
+
+theorem trial_tree_average {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) (f : ℝ → ℝ)
+    (n : ℕ) (rows : List (ℝ × ℝ)) :
+    riskSum f (trialTree p n rows) = riskSum (coinAverage p f n) rows := by
+  induction n generalizing rows with
+  | zero =>
+    have h : coinAverage p f 0 = f := by funext x; rw [coinAverage]
+    rw [trialTree, h]
+  | succ n ih =>
+    rw [trialTree, ih, split_trial_average hp hu]
+    have h : coinAverage p f (n+1) =
+        fun x => weightedPair p (coinAverage p f n x) (coinAverage p f n (x+1)) := by
+      funext x
+      rw [coinAverage]
+    rw [h]
+
+/-!
+Corollary. At size n the total mass is one and the mean squared
+distance of the count from np is np(1 − p).
+
+Proof. Start with one row of count zero and unit mass. Use the theorem
+first with a constant payment of one and then with the squared distance
+from np. Chapter 3 gives both averages.
 -/
 
 theorem trial_count_moments {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) (n : ℕ) :
     riskSum (fun _ => 1) (trialCounts p n) = 1 ∧
     riskSum (fun x => (x-(n : ℝ)*p)^2) (trialCounts p n) = (n : ℝ)*p*(1-p) := by
-  induction n with
-  | zero => norm_num [trialCounts, riskSum]
-  | succ n ih =>
-    have h := split_trial_moments hp hu ((n : ℝ)*p) (trialCounts p n)
-    rw [trialCounts, Nat.cast_succ, add_mul, one_mul]
-    refine ⟨h.1.trans ih.1, ?_⟩
-    rw [h.2, ih.2, ih.1]
-    ring
+  simp [trialCounts, trial_tree_average hp hu, riskSum,
+    (coin_average_mean p n 0).1, (coin_count_moments p n).2]
 
 /-!
 Definition. At positive size n the sample proportion replaces each count
@@ -2165,6 +2187,8 @@ theorem line_prediction_bound (u v w h k x : ℝ) :
   dsimp only
   rw [(line_loss_increase u v w h k).1]
   have hid : (1/3+x^2/2)*(3*h^2+2*k^2) = (h+x*k)^2 + (3*x*h-2*k)^2/6 := by ring
+  have heq (r : ℝ) : r + 3*h^2 + 2*k^2 - r = 3*h^2 + 2*k^2 := by ring
+  rw [heq, hid]
   constructor
   · linarith [sq_nonneg (3*x*h-2*k)]
   · constructor
@@ -2172,7 +2196,7 @@ theorem line_prediction_bound (u v w h k x : ℝ) :
       have hz : (3*x*h-2*k)^2 = 0 := by linarith
       exact sub_eq_zero.mp (sq_eq_zero_iff.mp hz)
     · intro he
-      rw [sub_eq_zero.mpr he] at hid
-      linarith
+      rw [sub_eq_zero.mpr he]
+      ring
 
 end MathBooks.Inference

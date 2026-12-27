@@ -5,7 +5,7 @@
     "verso": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
   },
   "sha256": {
-    "LinearAlgebra.lean": "2ddeef6746b5dc665cb212b27f1c13fa284e41e84fd3e0d3de282bd08ee04322",
+    "LinearAlgebra.lean": "12c8a701e194aca64d2051c4cd3f9b7fa8275fb68064a227c78b6bd3d6d1eb34",
     "Linear_Algebra.pdf": "9ecf223d723adbd48be8c58ac6fec14b8877c0388f056db7e0162e9a9a2c9344",
     "edition.json": "c63e4e081ba13e7bf1e02dbc562d65879bd39e99685ef3a049571d4a907f3586"
   },

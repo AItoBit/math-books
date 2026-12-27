@@ -1082,8 +1082,8 @@ both sides of that bar as the two lines in Figure 4 are replaced by a simpler pa
 If the prospective pivot is zero, look below it. Swap in a later row with a nonzero entry
 in the same column. If none exists, move one column to the right instead.
 
-Example 4.1. In x + y = 3 and 2x + 3y = 7, subtract twice the first row. Then y = 1 and x =
-2. The new second equation has coefficients 2−2=0 and 3−2=1. Its right side is 7−6=1.
+Example 4.1. In x + y = 3 and 2x + 3y = 7, subtract twice the first row. Then y = 1 and x = 2.
+The new second equation has coefficients 2−2=0 and 3−2=1. Its right side is 7−6=1.
 Substitution back into the original two equations checks the pair. See Figure 4.
 -/
 
@@ -10295,8 +10295,8 @@ theorem expandNormSum (x y : H) :
 /-!
 Example 31.2. Orthogonal vectors of lengths three and four have a sum of length five.
 
-Calculation. Their mixed term vanishes. The squared length of the sum is therefore 3²+4² =
-25. A norm is nonnegative, so only the positive square root is possible.
+Calculation. Their mixed term vanishes. The squared length of the sum is therefore 3²+4² = 25.
+A norm is nonnegative, so only the positive square root is possible.
 -/
 
 theorem orthogonalFive (x y : H) (h : ⟪x, y⟫ = 0)
@@ -12956,8 +12956,8 @@ theorem singularInputBasis {D : Type} [NormedAddCommGroup D]
 /-!
 Example 39.2. Verify the two scalar equalities √((−5)²) = 5 and √(2²) = 2 over the reals.
 
-Calculation. Squaring gives 25 and 4. The square root selects the nonnegative numbers 5 and
-2. For the real diagonal map with entries −5 and 2, these are the lengths of its
+Calculation. Squaring gives 25 and 4. The square root selects the nonnegative numbers 5 and 2.
+For the real diagonal map with entries −5 and 2, these are the lengths of its
 perpendicular coordinate images and hence its singular values.
 -/
 
@@ -14010,8 +14010,8 @@ end
 -/
 
 /-!
-Exercise 43.1. For the real quarter-turn J(x,y) = (−y,x), show that aJ+bI = 0 forces a = b =
-0. Why does this settle the polynomial remainder test?
+Exercise 43.1. For the real quarter-turn J(x,y) = (−y,x), show that aJ+bI = 0 forces a = b = 0.
+Why does this settle the polynomial remainder test?
 
 Hint. An annihilating polynomial need not have smallest degree. Use division with remainder
 to test minimality.
@@ -25511,8 +25511,8 @@ guarantee concerns all directions.
 Reading note. Appendix B explains the finite probability model, averaging and independence.
 
 Example 114.1. With weight 3, drop 2 and retention probability 1/4, the original edge energy
-is 12. On retention use energy 12/(1/4) = 48. On deletion use zero. Their weighted mean is
-12. See Figure 114.
+is 12. On retention use energy 12/(1/4) = 48. On deletion use zero. Their weighted mean is 12.
+See Figure 114.
 -/
 
 theorem case114 :

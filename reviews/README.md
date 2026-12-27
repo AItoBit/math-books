@@ -1,8 +1,18 @@
-# Mathematics reviews
+# Mathematics textbook reviews
 
 [Analysis on Manifolds · 24-page review and reading map](Manifolds-24.md) traces the introductory models into the 166-page edition.
 
 [Discrete Mathematics · editorial review of 213 pages](Discrete-213-editorial.md) gives additions, cuts and revisions for each page at commit fd23d63. Use the linked source for the original pagination.
+
+
+## Abstract Algebra and Discrete Mathematics
+
+The following page numbers use the [reviewed edition](https://github.com/AItoBit/math-books/tree/fd23d6388ad2efb88bce896b50d4818b75527a36). The reviews distinguish mathematical gaps, teaching suggestions and verified statements.
+
+| Volume | Pages reviewed | Reading edition |
+| --- | ---: | --- |
+| [Abstract Algebra](AbstractAlgebra.md) | 23 | [Revised course](../Year%202/Semester%201/algebra/README.md) |
+| [Discrete Mathematics](Discrete-213-proof-review.md) | 213 | [Reader](https://aitobit.github.io/math-books/read/discrete/) |
 
 ## Discrete Mathematics · December 2026
 

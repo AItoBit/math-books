@@ -29,6 +29,7 @@ import library
 
 import year2
 import manifolds_site
+import algebra_site
 import finite_site
 import complex_site
 import third_year
@@ -54,7 +55,7 @@ BOOKS = {
     "Operators": ("Linear_Algebra_with_Lean4.pdf", 260, 9),
     "Physics": ("Physics_in_Lean.pdf", physics.PAGES, 48),
     "Manifolds": ("Manifolds.pdf", json.loads(manifolds_site.MAP.read_text(encoding="utf-8"))["pages"], 26),
-    "AbstractAlgebra": ("AbstractAlgebra.pdf", 23, 18),
+    "AbstractAlgebra": ("AbstractAlgebra.pdf", algebra_site.EDITION["pages"], 18),
     "FiniteProbability": ("FiniteProbability.pdf", finite_site.EDITION["pages"], len(finite_site.EDITION["chapters"])),
     "ComplexPlane": ("ComplexPlane.pdf", 42, 24),
     "NumericalLinearAlgebra": ("NumericalLinearAlgebra.pdf", 20, 15),
@@ -190,8 +191,9 @@ def verify():
                 raise ValueError(f"Incomplete chapter links in {module}")
             if f"study/Year3/#{module}/0" not in doc.links or f"verification/#{module}" not in doc.links:
                 raise ValueError(f"Missing study or verification link in {module}")
+        verification_page = algebra_site.EDITION["verification"] if module == "AbstractAlgebra" else pages
         if module in year2.SEMESTERS and (len(page_links) != count + 3 or
-                                          sorted(set(page_links)) != page_links or page_links[-1] != pages):
+                                          sorted(set(page_links)) != page_links or page_links[-1] != verification_page):
             raise ValueError(f"Incomplete lesson links in {module}")
         print(f"{module}: {len(page_links)} page links")
     for name in ["build/pdf.min.mjs", "build/pdf.worker.min.mjs", "LICENSE"]:
@@ -228,6 +230,7 @@ if __name__ == "__main__":
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
     manifolds_site.stage(OUT, second_year)
+    algebra_site.stage(OUT, second_year)
     complex_site.stage(OUT, second_year)
     stage_courses(OUT, report)
     linear_site.stage(OUT, linear_report)

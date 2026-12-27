@@ -46,16 +46,16 @@ Choose a chapter to open its Verso page or jump to its first line in the Lean so
 
 ## Geometry in Lean 4
 
-([Verso page](https://aitobit.github.io/math-books/MathBooks/Geometry/)) ([PDF](Geometry_in_Lean_4.pdf)) ([Lean source](../../MathBooks/Geometry.lean))
+([Verso page](https://aitobit.github.io/math-books/MathBooks/Geometry/)) ([PDF](Geometry_in_Lean_4.pdf)) ([Lean source](../../MathBooks/Geometry.lean)) ([Read](https://aitobit.github.io/math-books/read/geometry/)) ([EPUB](https://aitobit.github.io/math-books/read/geometry/Geometry.epub)) ([Proof index](https://aitobit.github.io/math-books/verification/Geometry/))
 
-- Chapter 1 · Euclidean constructions ([Verso page](https://aitobit.github.io/math-books/MathBooks/Geometry/#1______-Euclidean-constructions)) ([Lean source](../../MathBooks/Geometry.lean#L22))
-- Chapter 2 · Incidence and congruence ([Verso page](https://aitobit.github.io/math-books/MathBooks/Geometry/#2______-Incidence-and-congruence)) ([Lean source](../../MathBooks/Geometry.lean#L60))
-- Chapter 3 · Planes over fields ([Verso page](https://aitobit.github.io/math-books/MathBooks/Geometry/#3______-Planes-over-fields)) ([Lean source](../../MathBooks/Geometry.lean#L105))
-- Chapter 4 · Segment arithmetic ([Verso page](https://aitobit.github.io/math-books/MathBooks/Geometry/#4______-Segment-arithmetic)) ([Lean source](../../MathBooks/Geometry.lean#L138))
-- Chapter 5 · Area and dissection ([Verso page](https://aitobit.github.io/math-books/MathBooks/Geometry/#5______-Area-and-dissection)) ([Lean source](../../MathBooks/Geometry.lean#L168))
-- Chapter 6 · Constructions and fields ([Verso page](https://aitobit.github.io/math-books/MathBooks/Geometry/#6______-Constructions-and-fields)) ([Lean source](../../MathBooks/Geometry.lean#L203))
-- Chapter 7 · Non-Euclidean geometry ([Verso page](https://aitobit.github.io/math-books/MathBooks/Geometry/#7______-Non-Euclidean-geometry)) ([Lean source](../../MathBooks/Geometry.lean#L231))
-- Chapter 8 · Polyhedra and symmetry ([Verso page](https://aitobit.github.io/math-books/MathBooks/Geometry/#8______-Polyhedra-and-symmetry)) ([Lean source](../../MathBooks/Geometry.lean#L283))
+- Chapter 1 · Euclidean constructions ([Read](https://aitobit.github.io/math-books/read/geometry/1/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Geometry/?chapter=1)) ([Lean source](../../MathBooks/Geometry.lean#L30))
+- Chapter 2 · Incidence and congruence ([Read](https://aitobit.github.io/math-books/read/geometry/2/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Geometry/?chapter=2)) ([Lean source](../../MathBooks/Geometry.lean#L429))
+- Chapter 3 · Planes over fields ([Read](https://aitobit.github.io/math-books/read/geometry/3/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Geometry/?chapter=3)) ([Lean source](../../MathBooks/Geometry.lean#L784))
+- Chapter 4 · Segment arithmetic ([Read](https://aitobit.github.io/math-books/read/geometry/4/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Geometry/?chapter=4)) ([Lean source](../../MathBooks/Geometry.lean#L1200))
+- Chapter 5 · Area and dissection ([Read](https://aitobit.github.io/math-books/read/geometry/5/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Geometry/?chapter=5)) ([Lean source](../../MathBooks/Geometry.lean#L1474))
+- Chapter 6 · Constructions and fields ([Read](https://aitobit.github.io/math-books/read/geometry/6/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Geometry/?chapter=6)) ([Lean source](../../MathBooks/Geometry.lean#L1923))
+- Chapter 7 · Non-Euclidean geometry ([Read](https://aitobit.github.io/math-books/read/geometry/7/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Geometry/?chapter=7)) ([Lean source](../../MathBooks/Geometry.lean#L2309))
+- Chapter 8 · Polyhedra and symmetry ([Read](https://aitobit.github.io/math-books/read/geometry/8/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Geometry/?chapter=8)) ([Lean source](../../MathBooks/Geometry.lean#L2956))
 
 ## Linear Algebra — From Vector Spaces to Tensors
 

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Three dashed edges meet at the hidden vertex of this cube. Counting each edge at both ends gives 3V = 2E. Counting it from its two faces gives 4F = 2E.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M124.00 146.00L120.58 148.20" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M118.10 149.80L114.68 152.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M112.20 153.60L108.78 155.80" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M106.30 157.40L102.88 159.60" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M100.40 161.20L96.98 163.40" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M94.50 165.00L91.08 167.20" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M88.60 168.80L85.18 171.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M82.70 172.60L79.28 174.80" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M76.80 176.40L73.38 178.60" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M70.90 180.20L67.48 182.40" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 146.00L128.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M131.00 146.00L135.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M138.00 146.00L142.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M145.00 146.00L149.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M152.00 146.00L156.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M159.00 146.00L163.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M166.00 146.00L170.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M173.00 146.00L177.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M180.00 146.00L184.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M187.00 146.00L191.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M194.00 146.00L198.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M201.00 146.00L205.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M208.00 146.00L212.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M215.00 146.00L219.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M222.00 146.00L226.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M229.00 146.00L233.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M236.00 146.00L240.06 146.00" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 146.00L124.00 141.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 139.00L124.00 134.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 132.00L124.00 127.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 125.00L124.00 120.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 118.00L124.00 113.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 111.00L124.00 106.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 104.00L124.00 99.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 97.00L124.00 92.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 90.00L124.00 85.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 83.00L124.00 78.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 76.00L124.00 71.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 69.00L124.00 64.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 62.00L124.00 57.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 55.00L124.00 50.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 48.00L124.00 43.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 41.00L124.00 36.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M124.00 34.00L124.00 29.94" stroke="#647E8F" stroke-width="1.3"/>
+<path d="M65.00 184.00L184.00 184.00" stroke="#162F43" stroke-width="1.9"/>
+<path d="M184.00 184.00L184.00 65.00" stroke="#162F43" stroke-width="1.9"/>
+<path d="M184.00 65.00L65.00 65.00" stroke="#162F43" stroke-width="1.9"/>
+<path d="M65.00 65.00L65.00 184.00" stroke="#162F43" stroke-width="1.9"/>
+<path d="M243.00 146.00L243.00 27.00" stroke="#162F43" stroke-width="1.9"/>
+<path d="M243.00 27.00L124.00 27.00" stroke="#162F43" stroke-width="1.9"/>
+<path d="M184.00 184.00L243.00 146.00" stroke="#162F43" stroke-width="1.9"/>
+<path d="M184.00 65.00L243.00 27.00" stroke="#162F43" stroke-width="1.9"/>
+<path d="M65.00 65.00L124.00 27.00" stroke="#162F43" stroke-width="1.9"/>
+<path d="M184.00 65.00L184.00 184.00" stroke="#006D68" stroke-width="2.7"/>
+<path d="M184.00 65.00L65.00 65.00" stroke="#006D68" stroke-width="2.7"/>
+<path d="M184.00 65.00L243.00 27.00" stroke="#006D68" stroke-width="2.7"/>
+<circle cx="65" cy="184" r="2.6" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<circle cx="184" cy="184" r="2.6" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<circle cx="184" cy="65" r="2.6" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="65" cy="65" r="2.6" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<circle cx="124" cy="146" r="2.6" stroke="#162F43" stroke-width="1.2" fill="#F3F7F6"/>
+<circle cx="243" cy="146" r="2.6" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<circle cx="243" cy="27" r="2.6" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<circle cx="124" cy="27" r="2.6" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="366" y="59" font-family="sans-serif" font-size="11" fill="#162F43" font-weight="600" text-anchor="middle">Vertices, edges, faces</text>
+<text x="366" y="92" font-family="sans-serif" font-size="17" fill="#006D68" font-weight="600" text-anchor="middle">8     12     6</text>
+<text x="366" y="134" font-family="sans-serif" font-size="11" fill="#162F43" font-weight="600" text-anchor="middle">V − E + F</text>
+<text x="366" y="158" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">8 − 12 + 6 = 2</text>
+</svg>

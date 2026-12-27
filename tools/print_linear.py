@@ -134,7 +134,12 @@ class Linear(Edition):
         self.bar(50)
         self.put(L,28,"LINEAR ALGEBRA     /     AITOBIT","SansB",8.6,MUTED)
         self.put(R,28,str(self.p),"SansB",11,INK,True)
+        self.put(205,28,"Contents","SansB",10,TEAL)
+        self.c.linkRect("", "contents", (199,21,250,40), thickness=0)
         if n and self.tag.startswith("Part "):
+            scope = f"scope{n}"
+            self.put(272,28,"Scope  /  "+str(self.ref.get(scope,"")), "SansB",10,TEAL)
+            self.c.linkRect("", scope, (266,21,340,40), thickness=0)
             self.put(R-42,28,"Solutions  /  "+str(self.ref.get(f"ans{n}","")), "SansB",10,TEAL,True)
             self.c.linkRect("", f"ans{n}", (R-160,21,R-35,40), thickness=0)
 
@@ -165,6 +170,13 @@ class Linear(Edition):
             self.need(20+16*min(len(list(lines(s,11.65))),10)+reserved)
             if label.startswith(("Theorem ", "Lemma ", "Example ", "Exercise ")):
                 self.mark(label)
+            if label == "Scope":
+                self.mark(f"scope{self.n}")
+            if label.startswith("Exercise "):
+                key = "answer-" + label.split()[1]
+                self.put(R,self.y,"Hint and solution   /   "+str(self.ref.get(key,""))+"  →",
+                         "SansB",9.5,TEAL,True)
+                self.c.linkRect("",key,(R-115,self.y-4,R,self.y+11),thickness=0)
             self.put(L,self.y,label.upper(),"SansB",9.8,RUST if label.startswith(("Exercise","Workshop","Hint")) else TEAL)
             self.y -= 16
         size=11.65
@@ -414,9 +426,12 @@ class Linear(Edition):
                 self.need(cost)
                 if i==1:
                     assert self.p==self.found[f"ans{n}"], f"Orphan solution heading {n}"
+                self.mark(f"answer-{n}.{i}")
                 self.put(L,self.y,f"SOLUTION   {n}.{i}","SansB",10,RUST)
-                self.put(R,self.y,"Chapter "+str(n)+"  →","SansB",9.5,TEAL,True)
-                self.c.linkRect("",f"ch{n}",(R-94,self.y-4,R,self.y+11),thickness=0)
+                key=f"Exercise {n}.{i}"
+                self.put(R,self.y,"Back to exercise   /   "+str(self.ref.get(key,""))+"  →",
+                         "SansB",9.5,TEAL,True)
+                self.c.linkRect("",key,(R-115,self.y-4,R,self.y+11),thickness=0)
                 self.y-=16
                 for text,face,size,color in [("Hint. "+hint,"Sans",10.6,TEAL),(reply,"Body",11,INK)]:
                     for line in lines(text,size,face):
@@ -646,6 +661,11 @@ def publish(path):
     for _,_,name,page in volume.index:
         if "lean-"+name in ref:
             assert ref["lean-"+name] == page, name
+    for n, entries in volume.answers.items():
+        assert ref[f"ch{n}"] <= ref[f"scope{n}"] < ref.get(f"ch{n+1}", ref["appA"])
+        for i, _ in entries:
+            assert ref[f"Exercise {n}.{i}"] <= ref[f"scope{n}"]
+            assert ref[f"ans{n}"] <= ref[f"answer-{n}.{i}"] < ref["formal"]
     for i in volume.titles:
         src = re.sub(rf"(\[Read chapter {i}\]\(books/LinearAlgebra.pdf#page=)\d+",
                      lambda m: m[1]+str(ref[f"ch{i}"]),src)

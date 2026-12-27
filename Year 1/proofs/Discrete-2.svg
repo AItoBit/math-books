@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Interleaving keeps the relative order of both inputs. Even positions recover the first stream and odd positions recover the second.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<circle cx="76.0" cy="110" r="21" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="76.0" y="115" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">a0</text>
+<text x="76.0" y="69" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<circle cx="140.0" cy="110" r="21" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="140.0" y="115" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">b0</text>
+<text x="140.0" y="69" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<circle cx="204.0" cy="110" r="21" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="204.0" y="115" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">a1</text>
+<text x="204.0" y="69" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">2</text>
+<circle cx="268.0" cy="110" r="21" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="268.0" y="115" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">b1</text>
+<text x="268.0" y="69" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">3</text>
+<circle cx="332.0" cy="110" r="21" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="332.0" y="115" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">a2</text>
+<text x="332.0" y="69" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">4</text>
+<circle cx="396.0" cy="110" r="21" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="396.0" y="115" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">b2</text>
+<text x="396.0" y="69" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">5</text>
+<text x="236" y="172" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">Even and odd positions</text>
+</svg>

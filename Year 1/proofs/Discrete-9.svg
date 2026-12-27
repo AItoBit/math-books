@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The requests (6,4) and (2,9) are incomparable. Their least common upper bound takes the larger entry in each coordinate.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M90.00 186.00L394.00 186.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M90.00 186.00L90.00 22.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M90.00 42.00L174.00 42.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M174.00 186.00L174.00 42.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<circle cx="174" cy="42" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="198" y="32" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(2,9)</text>
+<path d="M90.00 122.00L342.00 122.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M342.00 186.00L342.00 122.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<circle cx="342" cy="122" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="366" y="112" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(6,4)</text>
+<path d="M90.00 42.00L342.00 42.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M342.00 186.00L342.00 42.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<circle cx="342" cy="42" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="366" y="32" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(6,9)</text>
+</svg>

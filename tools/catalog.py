@@ -16,7 +16,7 @@ def catalog():
     rows = ["# Chapter index", "",
             f"[Browse the library]({READER}) · [All books in Verso]({SITE})", "",
             "Read a chapter online, open it in Verso or jump to its first line in Lean. "
-            "Each book also has PDF and EPUB downloads. The full Linear Algebra text is also available in the reader.", ""]
+            "Each book also has PDF and EPUB downloads. Linear Algebra, Geometry and Discrete Mathematics include complete chapter proofs in the reader.", ""]
     covered = []
     for title, module, pdf, links in re.findall(
             r"- \*\*\[([^\]]+)\]\(" + re.escape(PAGES) +

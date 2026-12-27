@@ -10,15 +10,15 @@ import re
 _COVERS = {
     "Discrete": (
         "Discrete Mathematics",
-        "A telescope shutter opens only when two safety checks pass. This companion starts "
-        "with the logic behind that rule and follows selected proofs through induction, "
-        "counting, graph theory and models of computation.",
+        "When does a failed check rule out an exposure? Begin with implications and witnesses. "
+        "Follow 94 lessons through counting, graphs, algorithms and finite machines, "
+        "with 188 exercises, hints, worked solutions and Lean proofs.",
     ),
     "LinearAlgebra": (
         "Linear Algebra",
         "How many unknowns can five equations determine? Start with row operations, "
         "then use kernels and rank to explain the answer. Follow seven reading routes "
-        "through 120 chapters, 72 workshops, 80 practice labs and 628 exercises with hints, solutions "
+        "through 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints, solutions "
         "and Lean 4 proofs.",
     ),
     "RealAnalysis": (
@@ -53,9 +53,9 @@ _COVERS = {
     ),
     "Geometry": (
         "Geometry",
-        "Which constructions are possible with a given set of tools? This geometry "
-        "companion develops selected arguments about incidence, area and coordinates "
-        "before exploring alternatives to Euclidean geometry and symmetries of polyhedra.",
+        "Why do two compass circles meet in exactly two points on a nonzero base? "
+        "Use coordinates, incidence and signed area to study constructions, disk geometry "
+        "and regular solids across 47 sections with 51 solved exercises.",
     ),
     "Operators": (
         "Linear Operators",

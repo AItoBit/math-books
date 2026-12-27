@@ -163,7 +163,9 @@ def resources(b, chapter=0):
             links.append(f'<a href="Chapter.lean" download="{m}{chapter}.lean">Download chapter .lean</a>')
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
-    elif m in {"Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice", "SmoothManifolds"}:
+    elif m in {"Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice", "Manifolds", "SmoothManifolds"}:
+        if m == "Manifolds":
+            links.append(f'<a href="{root}verification/Manifolds/Manifolds.zip">Complete Lean project</a>')
         if m == "Discrete":
             if chapter:
                 links.append(f'<a href="Chapter.lean" download="Discrete{chapter}.lean">Download chapter .lean</a>')

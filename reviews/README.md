@@ -1,4 +1,6 @@
-# First-year mathematics reviews
+# Mathematics reviews
+
+[Analysis on Manifolds · 24-page review and reading map](Manifolds-24.md) traces the introductory models into the 166-page edition.
 
 [Discrete Mathematics · second edition · 213 pages](Discrete-213.md) gives additions, cuts and revisions for each page at commit fd23d63. Use the linked source for the original pagination.
 

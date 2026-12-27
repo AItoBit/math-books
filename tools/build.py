@@ -69,7 +69,7 @@ BOOKS = {
 
 # Only stage the reviewed reader and its matching source from each pinned archive.
 STUDY = {
-    "AlgebraicTopology": "ebdd6ede06a5bab9e8d1ff0858bcba36fcdafd3ef6d8f7635df7740d09e424e1",
+    "AlgebraicTopology": "62fde9b2a8afa777c638af856d847c8de86bf6154b6a62eeb37b37fc1c2d50f2",
     "FunctionalAnalysis": "f1aed39b92c18108cee1182f423211690abac3168bb51d3cc703e171f4590498",
     "NonlinearDynamics": "4a0b7e5c521c1ac1897d672bdf20ffc10608b3a98401bcbb165672e47f3ff344",
     "SamplingTechniques": "f0583b3d4c0288e5a97ab7507750f26666aac304fde70aef1e2ab42df5a53bb6",

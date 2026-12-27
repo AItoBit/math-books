@@ -197,15 +197,16 @@ _COVERS = {
     ),
     "MeasureIntegration": (
         "Measure and Integration",
-        "Passing a limit through an integral requires control of the integrands. "
-        "Beginning with tagged sums, investigate domination, product measures "
-        "and densities, then apply norm estimates to Fourier analysis and probability.",
+        "A counter moves one box to the right at each tick. Every box eventually "
+        "stays empty. Where did the mass go? Follow this question from simple functions "
+        "to dominated convergence, then study product measures, densities, "
+        "Fourier analysis and the strong law in twelve workshops.",
     ),
     "SmoothManifolds": (
         "Smooth Manifolds",
-        "Compatible coordinate charts let us differentiate on a space without "
-        "choosing a global coordinate system. Tangent maps, vector fields and "
-        "differential forms lead to flows, periods, foliations and symplectic geometry.",
+        "How can a curved orbit become a straight line? Follow the velocity of a "
+        "parabola through coordinate changes, then use a flow to find a conserved "
+        "quantity. Study covectors, periods and symplectic pairings in 22 chapters.",
     ),
     "StochasticProcesses": (
         "Stochastic Processes",

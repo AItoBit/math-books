@@ -10,7 +10,7 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 [Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. See the [reading guide](Year%201/Semester%201/linear-algebra/README.md) for worked examples and scope notes.
 
-[Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) has 94 lessons, 188 exercises with hints and worked solutions, 25 tables, nine diagrams and 395 checked Lean declarations. [Download the project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip) or [inspect the proof index](https://aitobit.github.io/math-books/verification/Discrete/).
+[Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) has 94 lessons, 188 exercises with hints and worked solutions, 26 tables, 24 diagrams and 412 named proofs. [Download the project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip) or [inspect the proof index](https://aitobit.github.io/math-books/verification/Discrete/).
 
 [Statistics](https://aitobit.github.io/math-books/read/statistics/) covers [259 numbered results](https://aitobit.github.io/math-books/verification/Statistics/), including 142 solved exercises.
 
@@ -91,6 +91,8 @@ In [Numerical Analysis](https://aitobit.github.io/math-books/read/numerical/), f
 
 ## [Year 4](Year%204)
 
+[Smooth Manifolds](https://aitobit.github.io/math-books/read/smooth-manifolds/) follows the velocity of a curve through 22 chapters on charts, flows, forms and symmetry. The [declaration index](https://aitobit.github.io/math-books/verification/SmoothManifolds/) distinguishes 117 proofs from 19 definitions and constructions. Each chapter pairs an English argument with its complete Lean source.
+
 [Semester 1](Year%204/Semester%201)
 
 ### [Semester 2](Year%204/Semester%202)
@@ -104,7 +106,7 @@ In [Numerical Analysis](https://aitobit.github.io/math-books/read/numerical/), f
 
 - **[Algebraic Topology · proof seminar](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/)** ([PDF](Year%204/Semester%202/TopologySeminar.pdf)) ([Lean source](MathBooks/TopologySeminar.lean)) ([Read](https://aitobit.github.io/math-books/read/topology-seminar/)) ([EPUB](https://aitobit.github.io/math-books/read/topology-seminar/TopologySeminar.epub))
 - **[Complex Analysis](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/)** ([PDF](Year%204/Semester%202/ComplexAnalysis.pdf)) ([Lean source](MathBooks/ComplexAnalysis.lean)) ([Read](https://aitobit.github.io/math-books/read/complex-analysis/)) ([EPUB](https://aitobit.github.io/math-books/read/complex-analysis/ComplexAnalysis.epub))
-- **[Measure and Integration](https://aitobit.github.io/math-books/MathBooks/MeasureIntegration/)** ([PDF](Year%204/Semester%202/MeasureIntegration.pdf)) ([Lean source](MathBooks/MeasureIntegration.lean)) ([Read](https://aitobit.github.io/math-books/read/measure-integration/)) ([EPUB](https://aitobit.github.io/math-books/read/measure-integration/MeasureIntegration.epub))
+- **[Measure and Integration](https://aitobit.github.io/math-books/MathBooks/MeasureIntegration/)** ([PDF](Year%204/Semester%202/MeasureIntegration.pdf)) ([Lean source](MathBooks/MeasureIntegration.lean)) ([Proof index](https://aitobit.github.io/math-books/verification/MeasureIntegration/)) ([Read](https://aitobit.github.io/math-books/read/measure-integration/)) ([EPUB](https://aitobit.github.io/math-books/read/measure-integration/MeasureIntegration.epub))
 - **[Smooth Manifolds](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/)** ([PDF](Year%204/Semester%202/SmoothManifolds.pdf)) ([Lean source](MathBooks/SmoothManifolds.lean)) ([Read](https://aitobit.github.io/math-books/read/smooth-manifolds/)) ([EPUB](https://aitobit.github.io/math-books/read/smooth-manifolds/SmoothManifolds.epub))
 - **[Stochastic Processes](https://aitobit.github.io/math-books/MathBooks/StochasticProcesses/)** ([PDF](Year%204/Semester%202/StochasticProcesses.pdf)) ([Lean source](MathBooks/StochasticProcesses.lean)) ([Read](https://aitobit.github.io/math-books/read/stochastic-processes/)) ([EPUB](https://aitobit.github.io/math-books/read/stochastic-processes/StochasticProcesses.epub))
 
@@ -112,7 +114,7 @@ In [Numerical Analysis](https://aitobit.github.io/math-books/read/numerical/), f
 
 The [Verso library](MathBooks.lean) contains 34 books and practice volumes. The [chapter index](CHAPTERS.md) links each chapter to its reader and Lean source. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
-The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
+The five additional Year 4 courses include 339 named proofs and 53 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
 ## Build the web edition
 

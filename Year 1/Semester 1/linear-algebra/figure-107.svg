@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The two slices at nonzero t approach the displayed slices of W. Tensor rank jumps from two to three at the limit.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="116" y="36" font-family="sans-serif" font-size="16" fill="#006D68" font-weight="600" text-anchor="middle">T(t) for t ≠ 0</text>
+<text x="356" y="36" font-family="sans-serif" font-size="16" fill="#B6432C" font-weight="600" text-anchor="middle">Limit W</text>
+<path d="M45.00 126.00L40.00 126.00" stroke="#006D68" stroke-width="1.4"/>
+<path d="M40.00 126.00L40.00 76.00" stroke="#006D68" stroke-width="1.4"/>
+<path d="M40.00 76.00L45.00 76.00" stroke="#006D68" stroke-width="1.4"/>
+<path d="M91.00 126.00L96.00 126.00" stroke="#006D68" stroke-width="1.4"/>
+<path d="M96.00 126.00L96.00 76.00" stroke="#006D68" stroke-width="1.4"/>
+<path d="M96.00 76.00L91.00 76.00" stroke="#006D68" stroke-width="1.4"/>
+<text x="55" y="94" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">0</text>
+<text x="81" y="94" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">1</text>
+<text x="55" y="117" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">1</text>
+<text x="81" y="117" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">t</text>
+<path d="M141.00 126.00L136.00 126.00" stroke="#006D68" stroke-width="1.4"/>
+<path d="M136.00 126.00L136.00 76.00" stroke="#006D68" stroke-width="1.4"/>
+<path d="M136.00 76.00L141.00 76.00" stroke="#006D68" stroke-width="1.4"/>
+<path d="M187.00 126.00L192.00 126.00" stroke="#006D68" stroke-width="1.4"/>
+<path d="M192.00 126.00L192.00 76.00" stroke="#006D68" stroke-width="1.4"/>
+<path d="M192.00 76.00L187.00 76.00" stroke="#006D68" stroke-width="1.4"/>
+<text x="151" y="94" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">1</text>
+<text x="177" y="94" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">t</text>
+<text x="151" y="117" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">t</text>
+<text x="177" y="117" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">t²</text>
+<path d="M285.00 126.00L280.00 126.00" stroke="#B6432C" stroke-width="1.4"/>
+<path d="M280.00 126.00L280.00 76.00" stroke="#B6432C" stroke-width="1.4"/>
+<path d="M280.00 76.00L285.00 76.00" stroke="#B6432C" stroke-width="1.4"/>
+<path d="M331.00 126.00L336.00 126.00" stroke="#B6432C" stroke-width="1.4"/>
+<path d="M336.00 126.00L336.00 76.00" stroke="#B6432C" stroke-width="1.4"/>
+<path d="M336.00 76.00L331.00 76.00" stroke="#B6432C" stroke-width="1.4"/>
+<text x="295" y="94" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">0</text>
+<text x="321" y="94" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">1</text>
+<text x="295" y="117" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">1</text>
+<text x="321" y="117" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">0</text>
+<path d="M381.00 126.00L376.00 126.00" stroke="#B6432C" stroke-width="1.4"/>
+<path d="M376.00 126.00L376.00 76.00" stroke="#B6432C" stroke-width="1.4"/>
+<path d="M376.00 76.00L381.00 76.00" stroke="#B6432C" stroke-width="1.4"/>
+<path d="M427.00 126.00L432.00 126.00" stroke="#B6432C" stroke-width="1.4"/>
+<path d="M432.00 126.00L432.00 76.00" stroke="#B6432C" stroke-width="1.4"/>
+<path d="M432.00 76.00L427.00 76.00" stroke="#B6432C" stroke-width="1.4"/>
+<text x="391" y="94" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">1</text>
+<text x="417" y="94" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">0</text>
+<text x="391" y="117" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">0</text>
+<text x="417" y="117" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">0</text>
+<path d="M203.00 101.00L269.00 101.00" stroke="#162F43" stroke-width="2"/>
+<path d="M261.00 105.00L269.00 101.00" stroke="#162F43" stroke-width="2"/>
+<path d="M261.00 97.00L269.00 101.00" stroke="#162F43" stroke-width="2"/>
+<text x="236" y="85" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">t to 0</text>
+<text x="116" y="163" font-family="sans-serif" font-size="16" fill="#006D68" font-weight="600" text-anchor="middle">Rank 2</text>
+<text x="356" y="163" font-family="sans-serif" font-size="16" fill="#B6432C" font-weight="600" text-anchor="middle">Rank 3</text>
+<text x="236" y="193" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">First slice determinant   −1   throughout</text>
+</svg>

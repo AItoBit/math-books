@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Projecting b = (5,0) onto the column line spanned by (1,2) gives the fitted value (1,2). The residual (4,−2) is perpendicular to that line.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M24.00 166.00L271.00 166.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M49.00 192.00L49.00 22.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M35.00 194.00L119.00 26.00" stroke="#006D68" stroke-width="2.3"/>
+<path d="M49.00 166.00L249.00 166.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M243.00 163.12L249.00 166.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M243.00 168.88L249.00 166.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M89.00 86.00L249.00 166.00" stroke="#B6432C" stroke-width="2.3"/>
+<path d="M244.92 160.74L249.00 166.00" stroke="#B6432C" stroke-width="2.3"/>
+<path d="M242.35 165.89L249.00 166.00" stroke="#B6432C" stroke-width="2.3"/>
+<path d="M85.00 94.00L93.00 98.00" stroke="#4A697A" stroke-width="1"/>
+<path d="M93.00 98.00L97.00 90.00" stroke="#4A697A" stroke-width="1"/>
+<circle cx="89" cy="86" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="65" y="80" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">(1,2)</text>
+<text x="227" y="186" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">b = (5,0)</text>
+<text x="193" y="112" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">r = (4,−2)</text>
+<text x="158" y="43" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">im A</text>
+<text x="365" y="80" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">Normal equations</text>
+<text x="365" y="108" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">Aᵀr = 0</text>
+<text x="365" y="136" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">4 + 2(−2) = 0</text>
+</svg>

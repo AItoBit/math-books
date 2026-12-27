@@ -18,7 +18,7 @@ _COVERS = {
         "Linear Algebra",
         "How many unknowns can five equations determine? Start with row operations, "
         "then use kernels and rank to explain the answer. Follow seven reading routes "
-        "through 120 chapters, 72 workshops and 624 exercises with hints, solutions "
+        "through 120 chapters, 72 workshops, 80 practice labs and 628 exercises with hints, solutions "
         "and Lean 4 proofs.",
     ),
     "RealAnalysis": (

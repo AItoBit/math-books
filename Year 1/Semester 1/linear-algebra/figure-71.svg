@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Values on a unit path. The squared differences across its two edges contribute 4 and 1 to the Laplacian energy.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="236" y="36" font-family="sans-serif" font-size="16" fill="#162F43" font-weight="600" text-anchor="middle">Signal on three vertices</text>
+<path d="M66.00 100.00L236.00 100.00" stroke="#006D68" stroke-width="3"/>
+<text x="151" y="81" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">1 − 3 = −2</text>
+<text x="151" y="130" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">energy  4</text>
+<path d="M236.00 100.00L406.00 100.00" stroke="#B6432C" stroke-width="3"/>
+<text x="321" y="81" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">3 − 2 = 1</text>
+<text x="321" y="130" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">energy  1</text>
+<circle cx="66" cy="100" r="18" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="66" y="105" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
+<circle cx="236" cy="100" r="18" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="236" y="105" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">3</text>
+<circle cx="406" cy="100" r="18" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="406" y="105" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">2</text>
+<text x="236" y="184" font-family="sans-serif" font-size="16" fill="#162F43" font-weight="600" text-anchor="middle">Total energy   4 + 1 = 5</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>One heat step with r = 1/4. The next central value uses three temperatures from the same time level.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="48" y="49" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">next</text>
+<text x="48" y="163" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">now</text>
+<path d="M85.00 158.00L443.00 158.00" stroke="#C4D7DC" stroke-width="1.4"/>
+<path d="M85.00 44.00L443.00 44.00" stroke="#C4D7DC" stroke-width="1.4"/>
+<circle cx="116" cy="44" r="7" stroke="#C4D7DC" stroke-width="1.2" fill="#F3F7F6"/>
+<path d="M131.00 142.00L246.00 61.00" stroke="#006D68" stroke-width="2"/>
+<path d="M241.76 68.88L246.00 61.00" stroke="#006D68" stroke-width="2"/>
+<path d="M237.16 62.34L246.00 61.00" stroke="#006D68" stroke-width="2"/>
+<text x="152.0" y="106" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">1/4</text>
+<circle cx="116" cy="158" r="15" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="116" y="163" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
+<path d="M264.00 142.00L264.00 61.00" stroke="#006D68" stroke-width="2"/>
+<path d="M268.00 69.00L264.00 61.00" stroke="#006D68" stroke-width="2"/>
+<path d="M260.00 69.00L264.00 61.00" stroke="#006D68" stroke-width="2"/>
+<text x="285.0" y="106" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">1/2</text>
+<circle cx="264" cy="158" r="15" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="264" y="163" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">5</text>
+<circle cx="412" cy="44" r="7" stroke="#C4D7DC" stroke-width="1.2" fill="#F3F7F6"/>
+<path d="M397.00 142.00L282.00 61.00" stroke="#006D68" stroke-width="2"/>
+<path d="M290.84 62.34L282.00 61.00" stroke="#006D68" stroke-width="2"/>
+<path d="M286.24 68.88L282.00 61.00" stroke="#006D68" stroke-width="2"/>
+<text x="376.0" y="106" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">1/4</text>
+<circle cx="412" cy="158" r="15" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="412" y="163" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">3</text>
+<circle cx="264" cy="44" r="20" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="264" y="49" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">3.5</text>
+<text x="264" y="196" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">1/4 + 5/2 + 3/4 = 7/2</text>
+</svg>

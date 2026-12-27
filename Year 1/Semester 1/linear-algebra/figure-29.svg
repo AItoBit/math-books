@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Follow the arrows to apply N. Each row marks the basis vectors killed by that power of N.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="119" y="38" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<path d="M194.00 33.00L136.00 33.00" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M142.00 35.88L136.00 33.00" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M142.00 30.12L136.00 33.00" stroke="#B6432C" stroke-width="1.8"/>
+<text x="165" y="23" font-family="sans-serif" font-size="10" fill="#B6432C" font-weight="600" text-anchor="middle">N</text>
+<text x="211" y="38" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">e₁</text>
+<path d="M286.00 33.00L228.00 33.00" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M234.00 35.88L228.00 33.00" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M234.00 30.12L228.00 33.00" stroke="#B6432C" stroke-width="1.8"/>
+<text x="257" y="23" font-family="sans-serif" font-size="10" fill="#B6432C" font-weight="600" text-anchor="middle">N</text>
+<text x="303" y="38" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">e₂</text>
+<path d="M378.00 33.00L320.00 33.00" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M326.00 35.88L320.00 33.00" stroke="#B6432C" stroke-width="1.8"/>
+<path d="M326.00 30.12L320.00 33.00" stroke="#B6432C" stroke-width="1.8"/>
+<text x="349" y="23" font-family="sans-serif" font-size="10" fill="#B6432C" font-weight="600" text-anchor="middle">N</text>
+<text x="395" y="38" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">e₃</text>
+<text x="60" y="92" font-family="sans-serif" font-size="13" fill="#006D68" font-weight="600" text-anchor="middle">ker N</text>
+<rect x="171" y="68" width="80" height="31" fill="#DDEEEA"/>
+<circle cx="211" cy="84" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="125" y="92" font-family="sans-serif" font-size="11" fill="#4A697A" font-weight="600" text-anchor="middle">dim 1</text>
+<text x="60" y="135" font-family="sans-serif" font-size="13" fill="#006D68" font-weight="600" text-anchor="middle">ker N²</text>
+<rect x="171" y="111" width="172" height="31" fill="#DDEEEA"/>
+<circle cx="211" cy="127" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="303" cy="127" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="125" y="135" font-family="sans-serif" font-size="11" fill="#4A697A" font-weight="600" text-anchor="middle">dim 2</text>
+<text x="60" y="178" font-family="sans-serif" font-size="13" fill="#006D68" font-weight="600" text-anchor="middle">ker N³</text>
+<rect x="171" y="154" width="264" height="31" fill="#DDEEEA"/>
+<circle cx="211" cy="170" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="303" cy="170" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="395" cy="170" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="125" y="178" font-family="sans-serif" font-size="11" fill="#4A697A" font-weight="600" text-anchor="middle">dim 3</text>
+<text x="283" y="203" font-family="sans-serif" font-size="10" fill="#4A697A" font-weight="600" text-anchor="middle">Each dot marks a basis vector</text>
+</svg>

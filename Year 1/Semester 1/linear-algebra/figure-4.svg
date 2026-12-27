@@ -32,6 +32,7 @@
 <path d="M162.00 34.00L310.00 182.00" stroke="#006D68" stroke-width="2.4"/>
 <path d="M162.00 58.67L310.00 157.33" stroke="#B6432C" stroke-width="2.4"/>
 <path d="M162.00 108.00L310.00 108.00" stroke="#33649D" stroke-width="2.4"/>
+<text x="73" y="102.0" font-family="sans-serif" font-size="12" fill="#33649D" font-weight="600" text-anchor="middle">y = 1</text>
 <circle cx="236.0" cy="108.0" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
 <text x="261.0" y="102.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(2, 1)</text>
 </svg>

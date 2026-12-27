@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Barcode of a rank-one arrow between planes. Two bars meet each observation time, but only one crosses from the first to the second.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="236" y="31" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">Intervals for f(x, y) = (x + y, 0)</text>
+<path d="M137.00 175.00L137.00 46.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<text x="137" y="194" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<path d="M277.00 175.00L277.00 46.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<text x="277" y="194" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">2</text>
+<path d="M417.00 175.00L417.00 46.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<text x="417" y="194" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">3</text>
+<text x="65" y="70" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">survives</text>
+<path d="M137.00 66.00L417.00 66.00" stroke="#006D68" stroke-width="3"/>
+<circle cx="137" cy="66" r="5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="417" cy="66" r="5" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<text x="65" y="113" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">dies</text>
+<path d="M137.00 109.00L277.00 109.00" stroke="#B6432C" stroke-width="3"/>
+<circle cx="137" cy="109" r="5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<circle cx="277" cy="109" r="5" stroke="#B6432C" stroke-width="1.2" fill="#F3F7F6"/>
+<text x="65" y="156" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">born</text>
+<path d="M277.00 152.00L417.00 152.00" stroke="#162F43" stroke-width="3"/>
+<circle cx="277" cy="152" r="5" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<circle cx="417" cy="152" r="5" stroke="#162F43" stroke-width="1.2" fill="#F3F7F6"/>
+<path d="M105.00 175.00L444.00 175.00" stroke="#162F43" stroke-width="1"/>
+<path d="M436.00 179.00L444.00 175.00" stroke="#162F43" stroke-width="1"/>
+<path d="M436.00 171.00L444.00 175.00" stroke="#162F43" stroke-width="1"/>
+</svg>

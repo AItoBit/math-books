@@ -27,7 +27,7 @@ PARTS = [
     "Equations and matrices", "Vector spaces and linear maps", "Determinants and spectra",
     "Geometry and approximation", "Algebraic structures", "Matrix and operator analysis",
     "Numerical linear algebra", "Models and applications", "Discrete and exact methods",
-    "Scientific computing", "Randomness, tensors and operators", "Research workshops",
+    "Scientific computing", "Randomness, tensors and operators", "Research introductions",
 ]
 
 
@@ -66,6 +66,7 @@ def manuscript(src):
                     titles[chapter] = h[2]
                 elif para.startswith("Scope. "):
                     scopes[chapter] = para[7:]
+                    blocks[chapter].append(("para",para))
                 elif para.startswith("##"):
                     blocks[chapter].append(("sub",para.lstrip("# ")))
                 elif para and not para.startswith(("[","# ")):
@@ -87,7 +88,28 @@ class Linear(Edition):
         self.c.setAuthor("AItoBit")
         self.p = self.n = 0
         self.blocks,self.titles,self.scopes = manuscript(source)
+        self.module = "LinearAlgebra"
         self.ref = ref
+        self.labs = {}
+        self.listings = []
+        self.items = {}
+        self.tally = defaultdict(int)
+        for n in self.titles:
+            for kind, body in self.blocks[n]:
+                if item := re.match(r"(Theorem|Lemma|Exercise|Example) (\d+\.\d+)\. ", body):
+                    role, number = item.groups()
+                    self.tally[role] += 1
+                elif kind == "code":
+                    self.items[body.split()[1]] = (role, number)
+        self.supplement = []
+        for i, (kind, body) in enumerate(self.blocks[0]):
+            if body.startswith("Appendix A"):
+                back = self.blocks[0][i:]
+                k = back.index(("sub","Further reading by subject"))
+                self.supplement = back[:k]
+                self.readings = back[k+1:]
+                self.blocks[0] = self.blocks[0][:i]
+                break
         self.found = {}
         self.index = []
         self.keys = {}
@@ -112,14 +134,12 @@ class Linear(Edition):
         self.bar(50)
         self.put(L,28,"LINEAR ALGEBRA     /     AITOBIT","SansB",8.6,MUTED)
         self.put(R,28,str(self.p),"SansB",11,INK,True)
-        if n:
-            foot = list(lines("Scope. "+self.scopes[n],9.1,"Sans"))
-            for k,line in enumerate(reversed(foot)):
-                self.put(L,62+k*11,line,"Sans",9.1,MUTED)
-            self.floor = 75+len(foot)*11
+        if n and self.tag.startswith("Part "):
+            self.put(R-42,28,"Solutions  /  "+str(self.ref.get(f"ans{n}","")), "SansB",10,TEAL,True)
+            self.c.linkRect("", f"ans{n}", (R-160,21,R-35,40), thickness=0)
 
     def mark(self,key,title=None,level=0):
-        self.c.bookmarkPage(key)
+        self.c.bookmarkHorizontalAbsolute(key, min(765,self.y+23))
         self.found[key] = self.p
         if title:
             self.c.addOutlineEntry(title,key,level=level)
@@ -138,18 +158,25 @@ class Linear(Edition):
         self.y -= 3
 
     def para(self,s):
-        parts = re.match(r"^(Theorem|Lemma|Definition|Solution|Proof|Example|Reading note|Workshop|Hint|Prerequisites|Exercise \d+\.\d+)\. (.*)",s)
+        parts = re.match(r"^((?:Theorem|Lemma|Example|Exercise) \d+\.\d+|Definition|Calculation|Solution|Proof|Notation|Scope|Reading note|Hint|Prerequisites)\. (.*)",s)
         if parts:
             label,s = parts.groups()
-            self.need(20+16*min(len(list(lines(s,11.65))),6))
+            reserved = 190 if label.startswith(("Theorem ", "Lemma ")) else 0
+            self.need(20+16*min(len(list(lines(s,11.65))),10)+reserved)
+            if label.startswith(("Theorem ", "Lemma ", "Example ", "Exercise ")):
+                self.mark(label)
             self.put(L,self.y,label.upper(),"SansB",9.8,RUST if label.startswith(("Exercise","Workshop","Hint")) else TEAL)
             self.y -= 16
         size=11.65
         wrapped=list(lines(s,size))
-        self.need(16*min(len(wrapped),6)+4)
+        self.need(16*min(len(wrapped),4)+4)
         for k,line in enumerate(wrapped):
             self.need(31 if len(wrapped)-k==2 else 15)
             self.put(L,self.y,line,"Body",size)
+            for match in re.finditer(r"\b(?:(?:Exercise|Lemma|Theorem|Example) \d+\.\d+|Figure \d+|Chapter \d+|Appendix [A-C])\b",line):
+                key=match[0].replace("Figure ","fig").replace("Chapter ","ch").replace("Appendix ","app")
+                x=L+width(line[:match.start()],"Body",size)
+                self.c.linkRect("",key,(x,self.y-4,x+width(match[0],"Body",size),self.y+11),thickness=0)
             self.y-=15.4
         self.y-=8
 
@@ -158,7 +185,8 @@ class Linear(Edition):
         if prefix:
             self.put(L,self.y,prefix,"SansB",10,RUST)
         pos=L+36 if prefix else L
-        self.put(pos,self.y,text,"Sans",11.4)
+        sz=min(11.4,11.4*(R-pos-32)/width(text,"Sans",11.4))
+        self.put(pos,self.y,text,"Sans",sz)
         self.put(R,self.y,str(self.ref.get(key,"")),"SansB",11,TEAL,True)
         self.c.linkRect("",key,(L,self.y-4,R,self.y+12),thickness=0)
         self.y-=height
@@ -172,7 +200,7 @@ class Linear(Edition):
         white="#FFFFFF"
         mint="#94E0D0"
         gold="#F6BE79"
-        self.put(L,754,"MATHEMATICS     /     YEAR 1                                     SEMESTER 1","SansB",12,mint)
+        self.put(L,754,"MATHEMATICS     /     PROOFS FORMALIZED IN LEAN 4","SansB",12,mint)
         self.put(L,638,"Linear Algebra","Body",62,white)
         self.put(L,592,"Methods, proofs and applications","Sans",23,white)
         def xy(i,j):
@@ -196,8 +224,9 @@ class Linear(Edition):
             c.circle(x,y,4,fill=1,stroke=0)
             self.put(x+dx,y+col,name,"Body",20,color)
         c.restoreState()
-        self.put(L,137,"Vector addition in a skew coordinate grid","Sans",11,mint)
-        self.put(L,91,"120 chapters   ·   72 workshops   ·   Lean 4","SansB",17,white)
+        self.put(L,141,"I    First course   ·   Chapters 1–40","SansB",14,mint)
+        self.put(L,119,"II   Advanced introductions   ·   Chapters 41–120","SansB",14,mint)
+        self.put(L,91,"120 chapters   ·   72 workshops   ·   80 practice labs","SansB",15,white)
         self.put(L,55,"AItoBit     /     December 2026     /     GPL-3.0","Sans",11,mint)
         self.put(R,55,"github.com/AItoBit/math-books","Sans",10,white,True)
         c.linkURL(SITE,(335,45,R,70),relative=0,thickness=0)
@@ -212,15 +241,22 @@ class Linear(Edition):
             self.row(title,key)
         self.y-=8
         for p,title in enumerate(PARTS):
-            self.row(title,"part"+str(p+1),f"{p+1:02}")
+            self.row(title,"part"+str(p+1),f"{p+1:02}",16)
         self.y-=8
-        for key,title in [("answers","Solutions and formal proofs"),("verify","Verification and proof index"),
+        a,b = self.ref.get("answers",0),self.ref.get("formal",1)-1
+        for key,title in [("activities","Workshop and practice lab directory"),("figures","List of figures"),
+                          ("appA","Appendix A · Analysis"), ("appB","Appendix B · Finite probability"),
+                          ("appC","Appendix C · Lean notation and tactics"),
+                          ("answers",f"Solutions to {self.tally['Exercise']} exercises   /   pp. {a}–{b}"),
+                          ("formal","Appendix D · Extended Lean proofs"),
+                          ("verify","Verification and proof index"),
                           ("refs","Further reading"),("topics","Subject index")]:
-            self.row(title,key)
+            self.row(title,key,height=16)
         for p,title in enumerate(PARTS):
             if p%3==0:
                 self.page("Contents")
-            self.topic(f"{p+1:02}   {title}")
+            level = "First course" if p < 4 else "Introduction"
+            self.topic(f"{p+1:02}   {title}   /   {level}")
             for n in range(10*p+1,10*p+11):
                 self.row(self.titles[n],f"ch{n}",str(n),16.7)
             self.y-=13
@@ -233,9 +269,33 @@ class Linear(Edition):
             self.put(L,self.y,"Preparation   /   "+required,"Sans",10.8,MUTED)
             self.y-=20
             for n in map(int,stops.split()):
-                self.row(self.titles[n],f"ch{n}",str(n),15.6)
+                self.row(self.titles.get(n,"Logic, sets and notation"),f"ch{n}",str(n),15.6)
             self.y-=18
-        self.para("Each route selects stops for a particular purpose. For a first reading, fill in any missing prerequisite from the named chapters. A stop in Part 12 is an application of an earlier idea, so return to its proof before generalizing the example.")
+        self.topic("How the chapters depend on one another")
+        for branch in ("2   Vectors    →    4   Elimination    →    5   Pivots    →    6   Matrices",
+                       "11   Subspaces    →    12   Span    →    13   Independence    →    14   Bases",
+                       "14   Bases    →    16   Maps    →    17   Rank    →    18   Products",
+                       "21   Determinants    →    25   Eigenvectors    →    27   Diagonalization",
+                       "31   Inner products    →    33   Projections    →    35   Least squares",
+                       "37   Spectral theorem    →    39   Singular values    →    40   Inversion"):
+            self.put(L,self.y,branch,"SansB",11,TEAL)
+            self.y-=24
+        self.para("These are selected paths. Use each chapter’s prerequisites to fill gaps. Read Appendix A before the analytic arguments and B before random models. Appendix C decodes the Lean notation.")
+        self.page("Activities")
+        self.mark("activities","Workshop and practice lab directory")
+        self.title_line("Workshops and practice labs")
+        self.para("The first number is the chapter. W marks a workshop and L a practice lab. The number on the right links to its first page.")
+        for n in self.titles:
+            for kind,t in self.blocks[n]:
+                if kind=="sub" and t.startswith(("Workshop ","Practice lab ")):
+                    label,subject=t.split(" · ",1)
+                    self.row(("W" if label.startswith("Workshop") else "L")+label.split()[-1]+"    "+subject,t,str(n),16.25)
+        self.page("Figures")
+        self.mark("figures","List of figures")
+        self.title_line("List of figures")
+        self.para("Figures use the number of their chapter. Follow a page number to the drawing and caption.")
+        for n in sorted(D):
+            self.row(self.titles[n],f"fig{n}",str(n),20)
         self.page("Chapter 0")
         self.mark("ch0","Chapter 0 · Foundations")
         for kind,s in self.blocks[0][3:]:
@@ -257,17 +317,21 @@ class Linear(Edition):
             if (n-1)%10 == 0:
                 self.mark(f"part{group+1}",PARTS[group])
             self.mark(f"ch{n}",f"{n}. {title}",1)
-            self.label(f"Chapter  {n:02}")
+            self.label(f"Chapter  {n:02}   /   " + ("First course" if n<=40 else "Introduction"))
             self.title_line(title)
             answer = False
             count = 0
             figure = n in D
+            tail = [s for kind,s in self.blocks[n] if s.startswith("Exercise ")]
+            last_cost = sum(27+16*len(list(lines(t,11.65))) for t in tail[-2:]) + 27+16*len(list(lines(self.scopes[n],11.65)))
             for kind,s in self.blocks[n]:
-                if kind=="para" and s.startswith("Exercise. "):
+                if kind=="para" and s.startswith("Exercise "):
                     count+=1
                     self.questions+=1
-                    self.need(94)
-                    self.para(f"Exercise {n}.{count}. "+s[10:])
+                    if count==len(tail)-1:
+                        self.need(min(450,last_cost))
+                    self.need(25+16*len(list(lines(s,11.65))))
+                    self.para(s)
                     self.answers[n].append((count,[]))
                     answer=True
                     continue
@@ -276,18 +340,30 @@ class Linear(Edition):
                     continue
                 answer=False
                 if kind=="sub":
-                    if s.startswith("Workshop "):
-                        self.need(168)
-                        self.workshops[s]=self.p
+                    if s.startswith(("Workshop ","Practice lab ")):
+                        self.need(306 if s.startswith("Practice lab ") else 192)
+                        self.mark(s)
+                        group = self.workshops if s.startswith("Workshop ") else self.labs
+                        group[s]=self.p
                     self.topic(s)
                 elif kind=="code":
-                    self.code(s)
+                    if len(s.splitlines())<=5:
+                        self.code(s)
+                    else:
+                        name=s.split()[1]
+                        self.listings.append((n,name,s))
+                        self.need(24)
+                        self.put(L,self.y,"LEAN 4     /     "+name,"Mono",9.1,TEAL)
+                        self.put(R,self.y,"Proof   ·   "+str(self.ref.get("lean-"+name,""))+"  →","SansB",10,TEAL,True)
+                        self.c.linkRect("","lean-"+name,(L,self.y-4,R,self.y+11),thickness=0)
+                        self.y-=23
                 elif s.startswith("Part "):
                     self.para(s.split(". ",1)[1])
                 else:
                     self.para(s)
-                    if figure and s.startswith("Example."):
-                        self.need(194)
+                    if figure and s.startswith("Example "):
+                        self.need(170+12*len(list(lines(f"Figure {n}. "+D[n][0],9.5,"Sans"))))
+                        self.mark(f"fig{n}")
                         self.c.saveState()
                         self.c.translate(L+59,self.y-146)
                         self.c.scale(.75,.75)
@@ -300,26 +376,63 @@ class Linear(Edition):
                         self.y-=8
                         figure=False
             assert count>=4 and not figure
-            self.row(f"Solutions to Chapter {n}",f"ans{n}")
+
+    def appendices(self):
+        self.tag="Reference"
+        for kind,s in self.supplement:
+            if kind=="sub":
+                label=s.split()[1]
+                self.page("Appendix "+label)
+                self.mark("app"+label,s)
+                self.title_line(s)
+            else:
+                self.para(s)
 
     def solutions(self):
         self.tag="Solutions and formal proofs"
         for n,entries in self.answers.items():
-            self.page(f"Chapter {n:02}",n)
+            if n==1 or self.y-self.floor<310:
+                self.page("Exercises",n)
+            self.n=n
             if n==1:
                 self.mark("answers","Solutions and formal proofs")
             self.mark(f"ans{n}",f"Solutions · {n}",1)
-            self.title_line(f"{n}   {self.titles[n]}")
+            self.y-=5
+            self.c.linkRect("",f"ch{n}",(L,self.y-24,R,self.y+14),thickness=0)
+            self.topic(f"{n}   {self.titles[n]}")
             for i,parts in entries:
                 assert [v[0] for v in parts[:3]]==["para","para","code"],(n,i,parts)
-                self.need(121)
-                self.label(f"Solution   {n}.{i}")
-                for kind,s in parts:
-                    if kind=="code":
-                        self.code(s)
-                    else:
-                        self.para(s.removeprefix("Solution. "))
-            self.row(f"Problems in Chapter {n}",f"ch{n}")
+                hint=parts[0][1].removeprefix("Hint. ")
+                reply=parts[1][1].removeprefix("Solution. ")
+                cost=49+15*(len(list(lines(hint,10.6,"Sans")))+len(list(lines(reply,11))))
+                cost+=sum(24+11.5*len(s.splitlines()) for k,s in parts[2:])
+                self.need(min(425,cost))
+                self.put(L,self.y,f"SOLUTION   {n}.{i}","SansB",10,RUST)
+                self.put(R,self.y,"Chapter "+str(n)+"  →","SansB",9.5,TEAL,True)
+                self.c.linkRect("",f"ch{n}",(R-94,self.y-4,R,self.y+11),thickness=0)
+                self.y-=16
+                for text,face,size,color in [("Hint. "+hint,"Sans",10.6,TEAL),(reply,"Body",11,INK)]:
+                    for line in lines(text,size,face):
+                        self.need(15)
+                        self.put(L,self.y,line,face,size,color)
+                        self.y-=14.5
+                    self.y-=4
+                for kind,s in parts[2:]:
+                    assert kind=="code"
+                    self.code(s)
+        self.tag="Appendix D   /   Extended Lean proofs"
+        self.page("Formal listings")
+        self.mark("formal","Appendix D · Extended Lean proofs")
+        self.title_line("Extended Lean proofs")
+        self.para("Follow the numbered heading back to the chapter. The listed signatures use the local hypotheses in the corresponding chapter source. Appendix C explains the symbols and inferred arguments.")
+        for n,name,s in self.listings:
+            self.n=n
+            self.need(min(560,54+11.5*sum(max(1,(len(line)+89)//90) for line in s.splitlines())))
+            self.mark("lean-"+name)
+            self.put(L,self.y,"  ".join(self.items[name])+"    /    "+name,"SansB",10.4,TEAL)
+            self.c.linkRect("",f"ch{n}",(L,self.y-3,R,self.y+13),thickness=0)
+            self.y-=17
+            self.code(s)
 
     def resources(self):
         self.tag="Reference"
@@ -329,10 +442,23 @@ class Linear(Edition):
         self.para(f"The {len(self.index):,} named declarations in MathBooks.LinearAlgebra include the main results, worked calculations, practice proofs and workshops. The index gives each declaration’s first printed page. The source and the machine-readable audit identify its Lean statement and dependencies.")
         self.para("From the repository root, use the toolchain pinned in lean-toolchain and the revisions in lake-manifest.json. The build uses Lean 4.36.0 and Verso v4.36.0. Mathlib is pinned at the following commit.")
         self.code("fc4f59e577feb1a4956671bc04ac18aaaf8cd842")
-        self.code("python tools/build.py")
+        self.code("git clone https://github.com/AItoBit/math-books.git\ncd math-books\nlake exe cache get\npython3 tools/build.py")
         self.para("To check only this book after downloading the project dependencies, run the following commands. The audit imports the compiled module, checks each type and requests its transitive axiom dependencies.")
         self.code("lake build MathBooks.LinearAlgebra\npython tools/check_linear.py")
-        self.para("The permitted foundational dependencies are propext, Classical.choice and Quot.sound. The audit rejects missing declarations and unexpected dependencies. Lean checks the propositions stated in its own language. Matching those statements with the prose, checking diagrams and assessing the limits of an application require mathematical review.")
+        self.para("The audit permits propext for equality of equivalent propositions, Classical.choice to select witnesses and Quot.sound to identify equivalent representatives. Verso renders the manuscript. Lean checks its formal propositions. The correspondence with the prose, diagrams and model assumptions requires separate review.")
+        self.put(L,self.y,"TYPE","SansB",10,TEAL)
+        for i,title in enumerate(["ITEMS","DECLARATIONS","SUPPORTING"]):
+            self.put(L+202+119*i,self.y,title,"SansB",10,TEAL,True)
+        self.y-=18
+        for label in ("Theorem","Lemma","Example","Exercise"):
+            a=self.tally[label]
+            b=sum(item[0]==label for item in self.items.values())
+            self.put(L,self.y,label,"SansB",11)
+            for i,value in enumerate((a,b,b-a)):
+                self.put(L+202+119*i,self.y,str(value),"Sans",11,INK,True)
+            self.y-=16
+        self.y-=6
+        self.need(120)
         for label,url in [("Project, source history and GPL-3.0 license",SITE),
                           ("Linear Algebra · complete Lean source",SITE+"/blob/main/MathBooks/LinearAlgebra.lean"),
                           ("Build logs and commit identifiers",SITE+"/actions/workflows/books.yml"),
@@ -340,16 +466,35 @@ class Linear(Edition):
             self.put(L,self.y,label,"SansB",12,TEAL)
             self.c.linkURL(url,(L,self.y-4,R,self.y+12),relative=0,thickness=0)
             self.y-=23
+        from reportlab.graphics.barcode.qr import QrCodeWidget
+        from reportlab.graphics import renderPDF
+        from reportlab.graphics.shapes import Drawing
+        qr=QrCodeWidget(SITE)
+        _,_,w,h=qr.getBounds()
+        graphic=Drawing(84,84,transform=[84/w,0,0,84/h,0,0])
+        graphic.add(qr)
+        renderPDF.draw(graphic,self.c,R-85,self.y+8)
         self.para("github.com/AItoBit/math-books")
         self.page("Proof index")
         self.title_line("Proof index")
-        self.para("Entries are ordered by chapter and then alphabetically. The left number is the chapter. The right number is the page containing the declaration.")
-        self.columns([(n,name,p) for n,_,name,p in sorted(self.index)],"Proof index")
+        self.para("Entries are ordered by chapter and then alphabetically. T, L, X and E identify a theorem, lemma, worked example and exercise. Each number is the chapter and item. Supporting declarations share the same reference. The right column links to the first line of the full proof.")
+        assert len(self.index)==len(self.items)
+        symbol={"Theorem":"T", "Lemma":"L", "Example":"X", "Exercise":"E"}
+        self.columns([(symbol[self.items[name][0]]+self.items[name][1],name,p)
+                      for n,_,name,p in sorted(self.index)],"Proof index")
         self.page("Reading")
         self.mark("refs","Further reading")
         self.title_line("Further reading")
+        for _,text in self.readings:
+            subject,record=text.split(". ",1)
+            self.need(125)
+            self.put(L,self.y,subject,"SansB",11.4,TEAL)
+            self.y-=17
+            self.para(record)
+        self.page("Reading")
+        self.title_line("Open resources and papers")
         for topic,record,url in REFERENCES:
-            self.need(87)
+            self.need(95)
             self.put(L,self.y,topic,"SansB",11.4,TEAL)
             self.c.linkURL(url,(L,self.y-3,R,self.y+11),relative=0,thickness=0)
             self.y-=17
@@ -357,40 +502,56 @@ class Linear(Edition):
         self.page("Subject index")
         self.mark("topics","Subject index")
         self.title_line("Subject index")
-        self.para("The first number gives the chapter. The page number points to the chapter opening or the relevant workshop. A workshop number is an identifier within the practice series.")
+        self.para("The left column gives a chapter, appendix letter or reference section. The right column links to the first relevant page. Named workshops and labs carry their own numbers.")
         entries=[(n,t,self.found[f"ch{n}"]) for n,t in self.titles.items()]
-        for t,pg in self.workshops.items():
+        for t,pg in {**self.workshops, **self.labs}.items():
             n=max(n for n in self.titles if self.found[f"ch{n}"]<=pg)
-            entries.append((n,t.split(" · ",1)[1],pg))
+            label,subject=t.split(" · ",1)
+            entries.append((n,subject+" ("+label+")",pg))
         for t,n in ALIASES.items():
-            entries.append((n,t,self.found[f"ch{n}"]))
+            if t not in self.titles.values():
+                entries.append((n,t,self.found[f"ch{n}"]))
+        for key,terms in {
+            "ch0":["Characteristic of a field","Finite field","Induction","Polynomial ring"],
+            "appA":["Compactness","Continuity","Heine–Borel","Norm","Rayleigh quotient, variation"],
+            "appB":["Expectation","Independence of events","Rademacher variable","Variance"],
+            "appC":["Lean 4","Mathlib","Tactics","ring","linarith","simp","rw","exact"],
+            "verify":["Axiom dependencies","Verso","Verification"],
+            "refs":["Ky Fan norms, further reading"],
+        }.items():
+            for term in terms:
+                entries.append((key[-1] if key.startswith("app") else "0" if key=="ch0" else "Ref",
+                                term,self.found[key]))
         self.columns(sorted(entries,key=lambda r:r[1].casefold()),"Subject index",False)
 
     def columns(self,entries,title,proofs=True):
         top=self.y
         col=0
         for n,name,p in entries:
-            if self.y<86:
+            face="Mono" if proofs else "Sans"
+            sz=8.5 if proofs else 10.1
+            if proofs:
+                sz=min(sz,181*sz/width(name,face,sz))
+            rows=[name] if proofs else list(lines(name,sz,face,174))
+            if self.y < 62+len(rows)*14.5:
                 if col==1:
                     self.page(title)
                     top=self.y
                 col=1-col
                 self.y=top
             x=L+col*243
-            face="Mono" if proofs else "Sans"
-            sz=8.5 if proofs else 10.1
-            rows=list(lines(name,sz,face,174))
-            self.put(x,self.y,str(n),"SansB",9.3,RUST)
+            self.put(x,self.y,str(n),"SansB",8.6 if proofs else 9.3,RUST)
             self.put(x+228,self.y,str(p),"SansB",9.3,TEAL,True)
             self.c.linkRect("",f"p{p}",(x,self.y-4,x+228,self.y+10),thickness=0)
             for s in rows:
-                self.put(x+24,self.y,s,face,sz)
+                self.put(x+(31 if proofs else 24),self.y,s,face,sz)
                 self.y-=13.8 if proofs else 14.5
 
     def render(self):
         self.front()
         self.contents()
         self.body()
+        self.appendices()
         self.solutions()
         self.resources()
         self.c.save()
@@ -408,7 +569,15 @@ ALIASES = {"Adjugate":23, "Annihilator":20, "Basis":14, "Barycentric coordinates
            "Positive semidefinite (PSD)":38, "Pythagoras":32, "Rank-one completion":98,
            "Rank–nullity theorem":17, "Reduced echelon form":5, "Schur complement":10,
            "Shear":45, "Singular values (SVD)":39, "Span":12, "Tensor product":46,
-           "Trace":24, "Woodbury identity":94, "Zero vector":11}
+           "Trace, see also cyclic products":24, "Woodbury identity":94, "Zero vector":11,
+           "Courant–Fischer":39, "Dual norm":51, "Givens rotations":63, "Pseudospectrum":56,
+           "Fredholm operators, context":59, "Deflation":64, "GMRES":68, "Effective resistance":71,
+           "Convolution":73, "DFT":73, "Kalman reachability":75, "PCA":77, "Hodge decomposition":85,
+           "Barcode":86, "Sherman–Morrison":94, "Galerkin method":96, "Semicircle law, context":101,
+           "Bernstein inequality, context":103, "Johnson–Lindenstrauss, context":104,
+           "Hutch++":111, "LoRA":116, "Effective rank":116, "Softmax":117, "FlashAttention":117,
+           "Interval arithmetic":120, "Moore–Penrose inverse":40, "Bessel’s inequality":32,
+           "Sylvester’s rank inequality":18, "Cramer’s rule":23, "Cauchy–Binet, two rows":23}
 
 REFERENCES = [
     ("Chapters 1–40   /   Spaces and operators",
@@ -467,6 +636,9 @@ def publish(path):
     ref = first.render()
     volume = Linear(str(PDF),src,ref)
     assert volume.render()==ref
+    for _,_,name,page in volume.index:
+        if "lean-"+name in ref:
+            assert ref["lean-"+name] == page, name
     for i in volume.titles:
         src = re.sub(rf"(\[Read chapter {i}\]\(books/LinearAlgebra.pdf#page=)\d+",
                      lambda m: m[1]+str(ref[f"ch{i}"]),src)
@@ -476,6 +648,7 @@ def publish(path):
     record = dict(pages=volume.p, figures={n:v[0] for n,v in D.items()},
                   chapters=[ref[f"ch{n}"] for n in volume.titles],
                   verification=ref["verify"], exercises=volume.questions, workshops=len(volume.workshops),
+                  labs=len(volume.labs),
                   solutions=[ref[f"ans{n}"] for n in volume.titles],
                   declarations={name:p for _,_,name,p in volume.index})
     (DIR/"edition.json").write_text(json.dumps(record,indent=2)+"\n",encoding="utf-8")

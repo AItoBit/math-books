@@ -27,7 +27,7 @@ _BLOCK = re.compile(
 _LABEL = re.compile(
     r"^(?:<strong>)?(?P<name>Reading note|Reading routes|Route|Prerequisites|Conventions|"
     r"Notation|Scope|Definition|Theorem|Lemma|Proposition|Corollary|Example|Exercise|"
-    r"Workshop|Hint|Solution|Proof)(?P<suffix> \d+(?:\.\d+)+\.?|(?:, [\w ]+)?\.)"
+    r"Calculation|Workshop|Hint|Solution|Proof)(?P<suffix> \d+(?:\.\d+)+\.?|(?:, [\w ]+)?\.)"
     r"(?:</strong>)?(?=\s|$)"
 )
 _ROLES = {"Reading note": "note", "Reading routes": "route"}

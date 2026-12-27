@@ -4,13 +4,13 @@ import re
 import shutil
 
 ROUTES = [
-    ("First pass", "Arithmetic, coordinates and Chapter 0", "2 3 4 5 6 8 11 12 16 17 31 33"),
+    ("First pass", "Arithmetic and coordinates", "0 1 2 3 4 5 6 8 11 12 13 14 16 17 31 33"),
     ("Proof course", "Linear combinations and elementary elimination", "11 12 13 14 15 16 17 19 20 25 28 30 37"),
     ("Geometry and physics", "Linear maps, bases and eigenvectors", "31 32 33 36 37 38 39 45 58 74 79 109"),
     ("Abstract algebra", "Kernels, dimensions and polynomial arithmetic", "19 20 26 28 29 30 41 42 43 46 47 49 50 86"),
     ("Scientific computing", "Matrix products, inverses and the Euclidean norm", "9 10 34 35 39 51 61 62 65 66 67 69 70 96 113"),
     ("AI and GPU compilers", "Coordinates, differentiation and real arithmetic", "6 7 18 35 39 60 77 80 90 105 116 117 118 119"),
-    ("Lean 4", "Read the notation and proof guide in Chapter 0", "1 2 4 8 11 16 17 19 25 28 37 46 85 90 120"),
+    ("Lean 4", "Familiarity with algebraic notation", "0 1 2 4 8 11 16 17 19 25 28 37 46 85 90 120"),
 ]
 
 
@@ -37,6 +37,22 @@ def stage(out, report):
             '<p><a href="verification.json">Download the report and checksums</a> · '
             '<a href="../../books/LinearAlgebra.pdf#page='+str(EDITION["verification"])+'">'
             'How to reproduce the checks</a></p>']
+    page.extend([
+        '<h2>Reproduce the check</h2>',
+        f'<p>{escape(report["toolchain"])} · Mathlib <code>{report["revisions"]["mathlib"]}</code>. '
+        'Verso renders the source. Lean checks the declarations in that source.</p>',
+        '<pre>git clone https://github.com/AItoBit/math-books.git\ncd math-books\n'
+        'lake exe cache get\nlake build MathBooks.LinearAlgebra\npython3 tools/check_linear.py</pre>',
+        '<table><thead><tr><th>Kind</th><th>Numbered items</th><th>Lean declarations</th>'
+        '<th>Supporting proofs</th></tr></thead><tbody>',
+    ])
+    for role, count in counts.items():
+        proofs = [v for v in results.values() if v["role"] == role]
+        page.append(f'<tr><th>{role}</th><td>{count}</td><td>{len(proofs)}</td>'
+                    f'<td>{sum(v["auxiliary"] for v in proofs)}</td></tr>')
+    page.append('</tbody></table><p>Supporting proofs are included in the declaration count. '
+                'Parts 5–12 introduce selected results. The audit covers the exact formal statements '
+                'listed below. A mention of a broader result does not certify it.</p>')
     source = "https://github.com/AItoBit/math-books/blob/main/MathBooks/LinearAlgebra.lean"
     figures = EDITION["figures"]
     for n, title in titles.items():
@@ -45,7 +61,8 @@ def stage(out, report):
         for name, row in results.items():
             if row["chapter"] == n:
                 page.append(f'<dt><a href="{source}#L{row["line"]}"><code>{escape(name)}</code></a></dt>'
-                            f'<dd>{row["role"]} · <a href="../../books/LinearAlgebra.pdf#page={row["page"]}">'
+                            f'<dd>{row["role"]} {row["item"]} · {row["group"]} · '
+                            f'{"Supporting proof · " if row["auxiliary"] else ""}<a href="../../books/LinearAlgebra.pdf#page={row["page"]}">'
                             f'p. {row["page"]}</a> · {", ".join(row["axioms"]) or "No axioms"}</dd>')
         page.append('</dl>')
     (dest / "index.html").write_text("\n".join(page + ["</main></html>"]), encoding="utf-8")
@@ -59,6 +76,7 @@ def stage(out, report):
     routes = ['<h3>Seven study routes</h3>']
     for name, background, stops in ROUTES:
         links = ' · '.join(f'<a href="read/linear-algebra/{i}/" title="{escape(titles[int(i)])}">{i}</a>'
+                           if i != "0" else '<a href="read/linear-algebra/#foundations" title="Logic and notation">0</a>'
                            for i in stops.split())
         routes.append(f'<p><strong>{name}</strong> · {background}<br>{links}</p>')
     html = html.replace("</h1>", "</h1>" + wrap("".join(routes)), 1)
@@ -98,6 +116,7 @@ def reader_sections(folder, intro, parts):
     pattern = re.compile(r'<details class="lean"><summary>[^<]+</summary>'
                          r'<pre><code>(.*?)</code></pre></details>', re.S)
     intro = pattern.sub("", intro).strip()
+    intro = re.sub(r'<h3[^>]*>Chapter 0 · ', '<h3 id="foundations">Chapter 0 · ', intro)
     bindings = {}
     for scoped in re.findall(r"^section\n(.*?)\nend$", manuscript, re.M | re.S):
         context = "\n".join(re.findall(r"^variable .+$", scoped, re.M))
@@ -148,9 +167,10 @@ def reader_sections(folder, intro, parts):
         part = pattern.sub(listing, part)
         if seen != re.findall(r"^theorem (\w+)", block, re.M):
             raise ValueError(f"Check proof listings in chapter {n}")
-        numbers = iter(range(1, part.count('class="exercise"') + 1))
-        part, count = re.subn(r"<strong>Exercise\.</strong>",
-                              lambda m: f"<strong>Exercise {n}.{next(numbers)}.</strong>", part)
+        count = part.count('class="exercise"')
+        if re.findall(r"<strong>Exercise (\d+\.\d+)\.</strong>", part) != [
+                f"{n}.{i}" for i in range(1, count+1)]:
+            raise ValueError(f"Check printed and online exercise numbers in chapter {n}")
         if not count or any(part.count(f'class="{role}"') != count for role in ("hint", "solution")):
             raise ValueError(f"Check hints and solutions in chapter {n}")
         enriched.append(part)

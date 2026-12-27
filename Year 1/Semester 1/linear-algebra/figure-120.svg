@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>A scalar residual certificate for 3y = 1. The defect gives a positive gap, and the proposed error bound passes the final comparison with equality.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="236" y="27" font-family="sans-serif" font-size="16" fill="#162F43" font-weight="600" text-anchor="middle">3y = 1      x = 33/100      B = 1/4</text>
+<text x="115" y="60" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">B(1 − 3x)</text>
+<rect x="53.0" y="75.0" width="124" height="32" fill="#006D68"/>
+<text x="115" y="95.76" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">r = 1/400</text>
+<path d="M115.00 109.00L195.00 133.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M186.19 134.53L195.00 133.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M188.49 126.87L195.00 133.00" stroke="#006D68" stroke-width="1.6"/>
+<text x="357" y="60" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">1 − 3B</text>
+<rect x="295.0" y="75.0" width="124" height="32" fill="#006D68"/>
+<text x="357" y="95.76" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">q = 1/4</text>
+<path d="M357.00 109.00L277.00 133.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M283.51 126.87L277.00 133.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M285.81 134.53L277.00 133.00" stroke="#006D68" stroke-width="1.6"/>
+<rect x="133.5" y="134.0" width="205" height="32" fill="#162F43"/>
+<text x="236" y="155.1" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">r = (1 − q) × 1/300</text>
+<text x="236" y="195" font-family="sans-serif" font-size="15" fill="#B6432C" font-weight="600" text-anchor="middle">Certified absolute error at most 1/300</text>
+</svg>

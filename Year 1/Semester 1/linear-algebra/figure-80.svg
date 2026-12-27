@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The forward pass swaps coordinates and then applies a row. The reverse pass carries a sensitivity of 4 back through the transposed maps in reverse order.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="236" y="29" font-family="sans-serif" font-size="15" fill="#006D68" font-weight="600" text-anchor="middle">Forward evaluation</text>
+<text x="236" y="193" font-family="sans-serif" font-size="15" fill="#B6432C" font-weight="600" text-anchor="middle">Reverse differentiation</text>
+<rect x="23.5" y="52.0" width="87" height="32" fill="#006D68"/>
+<text x="67" y="72.75999999999999" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">(x, y)</text>
+<rect x="23.5" y="135.0" width="87" height="32" fill="#B6432C"/>
+<text x="67" y="155.76" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">(12, 8)</text>
+<rect x="192.5" y="52.0" width="87" height="32" fill="#006D68"/>
+<text x="236" y="72.75999999999999" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">(y, x)</text>
+<rect x="192.5" y="135.0" width="87" height="32" fill="#B6432C"/>
+<text x="236" y="155.76" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">(8, 12)</text>
+<rect x="361.5" y="52.0" width="87" height="32" fill="#006D68"/>
+<text x="405" y="72.75999999999999" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">2y + 3x</text>
+<rect x="361.5" y="135.0" width="87" height="32" fill="#B6432C"/>
+<text x="405" y="155.76" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">4</text>
+<path d="M112.50 68.00L190.50 68.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M182.50 72.00L190.50 68.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M182.50 64.00L190.50 68.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M190.50 151.00L112.50 151.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M120.50 147.00L112.50 151.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M120.50 155.00L112.50 151.00" stroke="#B6432C" stroke-width="1.6"/>
+<text x="151.5" y="57" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">B</text>
+<text x="151.5" y="140" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">Bᵀ</text>
+<path d="M281.50 68.00L359.50 68.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M351.50 72.00L359.50 68.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M351.50 64.00L359.50 68.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M359.50 151.00L281.50 151.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M289.50 147.00L281.50 151.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M289.50 155.00L281.50 151.00" stroke="#B6432C" stroke-width="1.6"/>
+<text x="320.5" y="57" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">A</text>
+<text x="320.5" y="140" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">Aᵀ</text>
+<text x="236" y="114" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">B swaps coordinates     A = (2, 3)</text>
+</svg>

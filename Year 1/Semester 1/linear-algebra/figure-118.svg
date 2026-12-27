@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Quantization with spacing one half. Each input moves to the nearest grid value. The integer codes run from −3 to 3.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="236" y="32" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">Nearest grid point</text>
+<path d="M32.00 142.00L440.00 142.00" stroke="#162F43" stroke-width="1.2"/>
+<circle cx="48.5" cy="142" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="48.5" y="165" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">−1.5</text>
+<circle cx="111.0" cy="142" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="111.0" y="165" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">−1</text>
+<circle cx="173.5" cy="142" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="173.5" y="165" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">−0.5</text>
+<circle cx="236.0" cy="142" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="236.0" y="165" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">0</text>
+<circle cx="298.5" cy="142" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="298.5" y="165" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">0.5</text>
+<circle cx="361.0" cy="142" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="361.0" y="165" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">1</text>
+<circle cx="423.5" cy="142" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="423.5" y="165" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">1.5</text>
+<text x="236" y="197" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">Reconstructed value   =   code / 2</text>
+<circle cx="186.0" cy="74" r="4" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="186.0" y="61" font-family="sans-serif" font-size="13" fill="#B6432C" font-weight="600" text-anchor="middle">−0.4</text>
+<path d="M186.00 79.00L173.50 134.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M171.37 125.31L173.50 134.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M179.17 127.09L173.50 134.00" stroke="#B6432C" stroke-width="1.6"/>
+<circle cx="311.0" cy="74" r="4" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="311.0" y="61" font-family="sans-serif" font-size="13" fill="#B6432C" font-weight="600" text-anchor="middle">0.6</text>
+<path d="M311.00 79.00L298.50 134.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M296.37 125.31L298.50 134.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M304.17 127.09L298.50 134.00" stroke="#B6432C" stroke-width="1.6"/>
+<circle cx="373.5" cy="74" r="4" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="373.5" y="61" font-family="sans-serif" font-size="13" fill="#B6432C" font-weight="600" text-anchor="middle">1.1</text>
+<path d="M373.50 79.00L361.00 134.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M358.87 125.31L361.00 134.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M366.67 127.09L361.00 134.00" stroke="#B6432C" stroke-width="1.6"/>
+<circle cx="411.0" cy="74" r="4" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="411.0" y="61" font-family="sans-serif" font-size="13" fill="#B6432C" font-weight="600" text-anchor="middle">1.4</text>
+<path d="M411.00 79.00L423.50 134.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M417.83 127.09L423.50 134.00" stroke="#B6432C" stroke-width="1.6"/>
+<path d="M425.63 125.31L423.50 134.00" stroke="#B6432C" stroke-width="1.6"/>
+</svg>

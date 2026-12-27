@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>A Fourier butterfly uses a single product wb twice. The sum and difference branches produce the two outputs.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="91" y="30" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">Even and odd parts</text>
+<text x="367" y="30" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">Outputs</text>
+<circle cx="52" cy="69" r="15" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="52" y="74" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">a</text>
+<circle cx="52" cy="145" r="15" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="52" y="150" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">b</text>
+<path d="M67.00 145.00L99.00 145.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M91.00 149.00L99.00 145.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M91.00 141.00L99.00 145.00" stroke="#006D68" stroke-width="1.6"/>
+<rect x="100.0" y="129.0" width="68" height="32" fill="#006D68"/>
+<text x="134" y="149.76" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">× w</text>
+<path d="M67.00 69.00L177.00 69.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M168.00 145.00L177.00 145.00" stroke="#006D68" stroke-width="1.8"/>
+<circle cx="177" cy="145" r="2.4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<path d="M177.00 145.00L294.00 145.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M286.00 149.00L294.00 145.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M286.00 141.00L294.00 145.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M177.00 145.00L296.00 79.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M290.94 86.38L296.00 79.00" stroke="#006D68" stroke-width="1.6"/>
+<path d="M287.06 79.38L296.00 79.00" stroke="#006D68" stroke-width="1.6"/>
+<circle cx="177" cy="69" r="2.4" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<path d="M177.00 69.00L294.00 69.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M286.00 73.00L294.00 69.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M286.00 65.00L294.00 69.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M177.00 69.00L296.00 135.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M287.06 134.62L296.00 135.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M290.94 127.62L296.00 135.00" stroke="#162F43" stroke-width="1.6"/>
+<text x="178" y="171" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">wb</text>
+<circle cx="310" cy="69" r="15" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="310" y="74" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">+</text>
+<path d="M326.00 69.00L358.00 69.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M350.00 73.00L358.00 69.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M350.00 65.00L358.00 69.00" stroke="#162F43" stroke-width="1.6"/>
+<text x="397" y="74" font-family="sans-serif" font-size="16" fill="#162F43" font-weight="600" text-anchor="middle">a + wb</text>
+<circle cx="310" cy="145" r="15" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="310" y="150" font-family="sans-serif" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">−</text>
+<path d="M326.00 145.00L358.00 145.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M350.00 149.00L358.00 145.00" stroke="#162F43" stroke-width="1.6"/>
+<path d="M350.00 141.00L358.00 145.00" stroke="#162F43" stroke-width="1.6"/>
+<text x="397" y="150" font-family="sans-serif" font-size="16" fill="#162F43" font-weight="600" text-anchor="middle">a − wb</text>
+</svg>

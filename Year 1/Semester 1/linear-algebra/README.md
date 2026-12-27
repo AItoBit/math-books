@@ -28,7 +28,7 @@ The [extra workshop](https://aitobit.github.io/math-books/verification/LinearAlg
 
 ## What has been checked?
 
-The [page map](edition.json) records the chapter starts, problems, solutions, statements and displayed proofs. The [verification report](verification.json) identifies the source line, statement number, printed listing, axiom dependencies and file checksums. The 1,383 numbered items have 1,394 named declarations, including nine supporting proofs. The workshop has its own [record of 17 declarations](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.json). Two supporting lemmas also occur in the main course.
+The [page map](edition.json) records the chapter starts, problems, solutions, statements and displayed proofs. The [verification report](verification.json) identifies the source line, statement number, printed listing, axiom dependencies and file checksums. The 1,383 numbered items have 1,394 named declarations, including eleven supporting proofs. The workshop has its own [record of 17 declarations](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.json). Two supporting lemmas also occur in the main course.
 
 ## Reproduce the checks
 

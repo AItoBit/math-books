@@ -203,9 +203,9 @@ _COVERS = {
     ),
     "SmoothManifolds": (
         "Smooth Manifolds",
-        "Compatible coordinate charts let us differentiate on a space without "
-        "choosing a global coordinate system. Tangent maps, vector fields and "
-        "differential forms lead to flows, periods, foliations and symplectic geometry.",
+        "How can a curved orbit become a straight line? Follow the velocity of a "
+        "parabola through coordinate changes, then use a flow to find a conserved "
+        "quantity. Study covectors, periods and symplectic pairings in 22 chapters.",
     ),
     "StochasticProcesses": (
         "Stochastic Processes",

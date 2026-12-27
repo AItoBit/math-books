@@ -66,7 +66,7 @@ The six courses contain **106 lessons, 429 named proofs and 220 pages**. Each le
 
 ## [Year 3](Year%203)
 
-These nine English volumes cover **127 chapters and 1038 named Lean proofs**. Each of the 193 exercises and 121 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
+These nine English volumes cover **130 chapters and 1065 named Lean proofs**. Each of the 196 exercises and 125 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
 
 ### [Semester 1](Year%203/Semester%201)
 

@@ -1179,7 +1179,7 @@ commuting the middle two terms puts the expressions in the same order.
 theorem sumPair (I : List Nat) (f g : Nat → Rat) :
     sigma I (fun i => f i + g i) = sigma I f + sigma I g := by
   induction I with
-  | nil => simp [sigma]
+  | nil => simp only [sigma]; grind
   | cons i is ih => simp only [sigma, ih]; grind
 
 /-!
@@ -1219,7 +1219,7 @@ theorem exchange (I J : List Nat) (F : Nat → Nat → Rat) :
     simp only [sigma]
     induction J with
     | nil => rfl
-    | cons j js ih => simp [sigma, ← ih]
+    | cons j js ih => simp only [sigma, ← ih]; grind
   | cons i is ih =>
     simp only [sigma]
     rw [sumPair, ih]
@@ -1880,6 +1880,8 @@ theorem wholeBest :
     Crates 1 1 ∧ (1 : Nat)+1 = 2 ∧ ¬Crates 2 2 ∧
     ∀ x y, Crates x y → x+y ≤ 2 := by
   unfold Crates
+  refine ⟨by decide, rfl, by decide, ?_⟩
+  intro x y h
   omega
 
 /-!

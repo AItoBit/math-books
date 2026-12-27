@@ -122,8 +122,14 @@ def check_source():
     src = read(MODULE)
     entries = inspect(MODULE, src)
     commands = "".join(f"#print axioms MathBooks.{MODULE}.{e.name}\n" for e in entries)
-    subprocess.run(["lean", "-Ddoc.verso=true", "--stdin"], input=src+"\n"+commands,
-                   encoding="utf-8", cwd=ROOT, check=True)
+    proc = subprocess.run(["lean", "-Ddoc.verso=true", "--stdin"], input=src+"\n"+commands,
+                          encoding="utf-8", cwd=ROOT, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT)
+    print(proc.stdout, flush=True)
+    proc.check_returncode()
+    expected = sha256(src.encode()).hexdigest()
+    if expected not in (ROOT / "Verification.md").read_text(encoding="utf-8"):
+        raise ValueError("Refresh the Linear Optimization proof index with python3 tools/year2.py --update")
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@
 | [Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/) | 15 | 101 | [52 pages](Fourier.pdf) | [Source](../../MathBooks/Fourier.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0) |
 | [Numerical Analysis](https://aitobit.github.io/math-books/MathBooks/Numerical/) | 11 | 142 | [70 pages](Numerical.pdf) | [Source](../../MathBooks/Numerical.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Numerical/0) |
 | [Operations Research](https://aitobit.github.io/math-books/MathBooks/Operations/) | 14 | 115 | [55 pages](Operations.pdf) | [Source](../../MathBooks/Operations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Operations/0) |
-| [Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/) | 12 | 60 | [40 pages](Inference.pdf) | [Source](../../MathBooks/Inference.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0) |
+| [Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/) | 12 | 89 | [62 pages](Inference.pdf) | [Source](../../MathBooks/Inference.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0) |
 
 ## Differential Geometry of Curves and Surfaces
 
@@ -77,15 +77,15 @@
 
 ## Statistical Inference
 
-1. [From events to a diagnostic test](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=1) · [PDF p. 4](Inference.pdf#page=4) · [6 results](https://aitobit.github.io/math-books/verification/#Inference-1)
-2. [Expectation and squared loss](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=2) · [PDF p. 7](Inference.pdf#page=7) · [6 results](https://aitobit.github.io/math-books/verification/#Inference-2)
-3. [Bernoulli and binomial families](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=3) · [PDF p. 10](Inference.pdf#page=10) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-3)
-4. [Joint laws and independence](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=4) · [PDF p. 13](Inference.pdf#page=13) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-4)
-5. [Sampling in pairs](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=5) · [PDF p. 16](Inference.pdf#page=16) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-5)
-6. [How much data must we retain?](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=6) · [PDF p. 19](Inference.pdf#page=19) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-6)
-7. [Point estimates and squared loss](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=7) · [PDF p. 22](Inference.pdf#page=22) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-7)
-8. [Testing with a size constraint](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=8) · [PDF p. 25](Inference.pdf#page=25) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-8)
-9. [Confidence from a single trial](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=9) · [PDF p. 28](Inference.pdf#page=28) · [4 results](https://aitobit.github.io/math-books/verification/#Inference-9)
-10. [From mean square error to consistency](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=10) · [PDF p. 30](Inference.pdf#page=30) · [4 results](https://aitobit.github.io/math-books/verification/#Inference-10)
-11. [Variation within and between groups](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=11) · [PDF p. 33](Inference.pdf#page=33) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-11)
-12. [Fitting a line at three design points](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=12) · [PDF p. 36](Inference.pdf#page=36) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-12)
+1. [From events to a diagnostic test](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=1) · [PDF p. 4](Inference.pdf#page=4) · [8 results](https://aitobit.github.io/math-books/verification/#Inference-1)
+2. [Expectation and squared loss](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=2) · [PDF p. 8](Inference.pdf#page=8) · [8 results](https://aitobit.github.io/math-books/verification/#Inference-2)
+3. [Bernoulli and binomial families](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=3) · [PDF p. 12](Inference.pdf#page=12) · [8 results](https://aitobit.github.io/math-books/verification/#Inference-3)
+4. [Joint laws and independence](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=4) · [PDF p. 17](Inference.pdf#page=17) · [6 results](https://aitobit.github.io/math-books/verification/#Inference-4)
+5. [Sampling in pairs](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=5) · [PDF p. 21](Inference.pdf#page=21) · [8 results](https://aitobit.github.io/math-books/verification/#Inference-5)
+6. [How much data must we retain?](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=6) · [PDF p. 25](Inference.pdf#page=25) · [7 results](https://aitobit.github.io/math-books/verification/#Inference-6)
+7. [Point estimates and squared loss](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=7) · [PDF p. 30](Inference.pdf#page=30) · [8 results](https://aitobit.github.io/math-books/verification/#Inference-7)
+8. [Testing with a size constraint](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=8) · [PDF p. 35](Inference.pdf#page=35) · [7 results](https://aitobit.github.io/math-books/verification/#Inference-8)
+9. [Confidence from a single trial](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=9) · [PDF p. 40](Inference.pdf#page=40) · [5 results](https://aitobit.github.io/math-books/verification/#Inference-9)
+10. [From mean square error to consistency](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=10) · [PDF p. 43](Inference.pdf#page=43) · [11 results](https://aitobit.github.io/math-books/verification/#Inference-10)
+11. [Variation within and between groups](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=11) · [PDF p. 50](Inference.pdf#page=50) · [6 results](https://aitobit.github.io/math-books/verification/#Inference-11)
+12. [Fitting a line at three design points](https://aitobit.github.io/math-books/MathBooks/Inference/?chapter=12) · [PDF p. 54](Inference.pdf#page=54) · [7 results](https://aitobit.github.io/math-books/verification/#Inference-12)

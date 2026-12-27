@@ -78,6 +78,15 @@ def check(update=False):
                                      page=EDITION["declarations"][name])
     if counts["Exercise"] != EDITION["exercises"] or by_name.keys() != lines.keys():
         raise ValueError("Check exercises and proof locations")
+    # The PDF has a separate destination for every question and every answer.
+    labels = {row["role"]+" "+row["item"] for row in by_name.values()}
+    prompts = {row["item"] for row in by_name.values() if row["role"] == "Exercise"}
+    if labels != EDITION["statements"].keys() or prompts != EDITION["problems"].keys():
+        raise ValueError("Check the two-way exercise links and statement destinations")
+    for item, pages in EDITION["problems"].items():
+        if not (EDITION["statements"]["Exercise "+item] == pages["question"]
+                < pages["solution"] < EDITION["verification"]):
+            raise ValueError(f"Invalid problem or solution destination for {item}")
     results = check_declarations(MODULE, COUNT)
     for name, axioms in results.items():
         by_name[name]["axioms"] = axioms
@@ -90,6 +99,10 @@ def check(update=False):
     if update:
         AUDIT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     elif report != json.loads(AUDIT.read_text(encoding="utf-8")):
+        previous = json.loads(AUDIT.read_text(encoding="utf-8"))["declarations"]
+        for name, row in by_name.items():
+            if row["axioms"] != previous.get(name, {}).get("axioms"):
+                print(f"{name} now depends on {row['axioms']}")
         raise ValueError("Run python tools/check_linear.py --update after rebuilding the edition")
     return report
 

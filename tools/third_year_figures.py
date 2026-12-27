@@ -33,6 +33,12 @@ EXTRA = {
 
 # Additional plates are indexed by chapter so that all editions share the same data.
 PLATES = {
+    ("Equations", 18): ("A return after half a period",
+                        "The curves y = c sin t separate at π/2 and meet again at π. A second "
+                        "reading at π cannot distinguish the three initial velocities."),
+    ("Equations", 19): ("A finite lifetime",
+                        "The branch through (0, 1) reaches heights 2 and 4 at times 1/2 and 3/4. "
+                        "The vertical line marks t = 1, where the formula breaks down."),
     ("Numerical", 2): ("A chord and its error", "The line through the endpoints of y = x² on [0, 2] has height 2 at x = 1. The curve has height 1. The vertical gap is the product of the distances from 1 to the two nodes."),
     ("Numerical", 3): ("When one Euler step changes the sign", "The multiplier is 1 + z. Read its magnitude vertically. At −2 the sign flips at every step. At −1 a step lands on zero. At 0 the state stays fixed."),
     ("Numerical", 4): ("What a residual measures", "Each row describes the equation ax = a at the trial value x = 0. Rescaling the equation shrinks the residual while the solution stays one unit away."),
@@ -395,6 +401,36 @@ def drawing(module):
         label(63,132,"0")
         label(345,132,"time 1")
         label(103,21,"Height in turns")
+    elif module == "Equations18":
+        line([(44, 72), (408, 72)], INK, 1)
+        for x, name in [(55, "0"), (210, "π/2"), (365, "π")]:
+            line([(x, 13), (x, 124)], GRID, 1)
+            label(x - 5, 139, name)
+        for c, color in [(1, SEA), (-1, RUST)]:
+            line([(55 + i * 3.1, 72 - c * 47 * sin(pi * i / 100))
+                  for i in range(101)], color, 2.2)
+            dot(210, 72 - c * 47, color)
+        dot(210, 72, INK)
+        dot(55, 72, INK)
+        dot(365, 72, INK)
+        label(226, 22, "c = 1", SEA)
+        label(226, 65, "c = 0")
+        label(226, 129, "c = −1", RUST)
+        label(394, 64, "t")
+    elif module == "Equations19":
+        line([(48, 9), (48, 121), (414, 121)], INK, 1)
+        for t, name in [(0, "0"), (.5, "1/2"), (.75, "3/4")]:
+            x, y = 48 + 320*t, 121 - 13/(1-t)
+            line([(48, y), (x, y), (x, 121)], GRID, 1)
+            label(x-6, 138, name)
+            label(30, y+4, str(int(1/(1-t))))
+            dot(x, y, SEA)
+        line([(48+i*3.2, 121-13/(1-i/100)) for i in range(89)], SEA, 2.3)
+        for y in range(9, 120, 9):
+            line([(368, y), (368, y+5)], RUST, 1.4)
+        label(376, 20, "t = 1", RUST)
+        label(410, 113, "t")
+        label(86, 38, "y = 1 / (1 − t)", SEA)
     elif module == "Equations":
         for y in (22, 68, 114):
             line([(46,y),(414,y)],GRID)

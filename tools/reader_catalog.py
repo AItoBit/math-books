@@ -126,9 +126,9 @@ _COVERS = {
     ),
     "Equations": (
         "Differential Equations",
-        "A slope field prescribes local motion, while observations at the boundary can "
-        "restrict an entire solution. Compare oscillators, population models and heat "
-        "flow using integrating factors, eigenvectors and energy estimates.",
+        "Can two photographs determine the motion of a spring? Study initial data, "
+        "forcing, heat flow and stability, then classify the endpoint readings and "
+        "see why even a smooth equation can run out of time.",
     ),
     "Curves": (
         "Curves and Surfaces",

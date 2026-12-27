@@ -99,12 +99,17 @@ def audit():
         if set(used) - STANDARD:
             raise ValueError(f"{name} uses additional axioms {used}")
         deps[name] = used
+    # Make the axiom audit inspectable directly in a CI log, even before Pages deploys.
+    for module, volume in books.items():
+        groups = {}
+        for chapter in volume["chapters"]:
+            for name in chapter["names"] + chapter.get("constructions", []):
+                used = tuple(deps[f"MathBooks.{module}.{name}"])
+                groups.setdefault(used, []).append(name)
+        for group, results in groups.items():
+            print(f"{module} [{', '.join(group) or 'none'}] {' '.join(results)}", flush=True)
     digest = sha256((ROOT / "MathBooks/Loops.lean").read_text(encoding="utf-8").encode()).hexdigest()
     print(f"Loops source {digest}")
-    for used in sorted({tuple(v) for n,v in deps.items() if n.startswith("MathBooks.Loops.")}):
-        print(f"Loops {list(used)} " + " ".join(
-            n.removeprefix("MathBooks.Loops.") for n,v in deps.items()
-            if n.startswith("MathBooks.Loops.") and tuple(v) == used))
     data = {"loops_source": digest, "toolchain": (ROOT / "lean-toolchain").read_text().strip(),
             "mathlib": next(p["rev"] for p in json.loads(
                 (ROOT / "lake-manifest.json").read_text())["packages"] if p["name"] == "mathlib"),

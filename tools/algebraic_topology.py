@@ -42,6 +42,11 @@ def check():
         embedded, _ = json.JSONDecoder().raw_decode(study[end:].split(", source=", 1)[1])
         if embedded != source or [c["pg"] for c in chapters] != route["chapters"]:
             raise ValueError("Outdated offline source or chapter map")
+        # Reuse the print captions. The EPUB renderer reads inline TeX and
+        # would otherwise repeat both the MathML text and its annotation.
+        for chapter, raw in zip(chapters, json.loads(read("captions.json")), strict=True):
+            chapter["print_caption"] = re.sub(
+                r"\$([^$]+)\$", r'<code class="math inline">\1</code>', escape(raw))
         rows = list(csv.DictReader(StringIO(read("verification/register.csv"))))
     items = [b for c in chapters for b in c["items"]]
     declarations = re.findall(r"^(?:theorem|lemma) (\w+)", source, re.M)
@@ -113,6 +118,8 @@ document.querySelector("input").addEventListener("input", e => {
     # Include the vector figures both in Verso and the standalone reader.
     doc = out / "MathBooks" / MODULE / "index.html"
     text = doc.read_text(encoding="utf-8")
+    # A cached Verso page may already contain the figures from a previous build.
+    text = re.sub(r'<!-- at:figure -->.*?<!-- /at:figure -->', '', text, flags=re.S)
     for chapter in chapters:
         n = chapter["i"]
         href = f'study/AlgebraicTopology/?page={chapter["pg"]}'
@@ -123,7 +130,7 @@ document.querySelector("input").addEventListener("input", e => {
         path = f"books/AlgebraicTopology-{n}.svg"
         plot = chapter["plot"].removeprefix("data:image/svg+xml;base64,")
         (out / path).write_bytes(base64.b64decode(plot, validate=True))
-        figure = (f'<figure class="study-figure"><img src="{path}" '
-                  f'alt="{escape(chapter["title"])}"><figcaption>{chapter["caption"]}</figcaption></figure>')
+        figure = (f'<!-- at:figure --><figure class="study-figure"><img src="{path}" '
+                  f'alt="{escape(chapter["title"])}"><figcaption>{chapter["print_caption"]}</figcaption></figure><!-- /at:figure -->')
         text = text[:pos] + figure + text[pos:]
     doc.write_text(text, encoding="utf-8")

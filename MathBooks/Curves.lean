@@ -60,8 +60,8 @@ first order change in the point. Its two columns are the partial
 derivatives. Their dot products form the metric matrix.
 
 Conventions. Work out each problem before opening its hint. A proof
-in English precedes the corresponding Lean block. Read a colon after a
-theorem name and its parameters as introducing the conclusion. A term of
+in English precedes the corresponding Lean block. After a theorem name and its
+parameters, a colon introduces the conclusion. A term of
 type HasDerivAt f v t witnesses both differentiability and the value v
 at t. For a vector derivative the analogous linear map is recorded by
 HasFDerivAt. Read the chapter scope for the exact regularity and domain.
@@ -340,13 +340,13 @@ gives its Gauss map into the unit sphere.
 
 Definition. Along a surface curve, the change in this normal per unit
 parameter is N′. The shape operator assigns to the tangent velocity the vector
-−N′. This sign convention will determine the sign of mean curvature in 
+−N′. This sign convention will determine the sign of mean curvature in
 Chapter 11.
 
 Lemma. Suppose ‖N(s)‖ = 1 for every s and N has derivative w at t. Then w is
 perpendicular to N(t).
 
-Proof. The derivative of ‖N‖² at t is 2⟪N(t), w⟫ by the computation of 
+Proof. The derivative of ‖N‖² at t is 2⟪N(t), w⟫ by the computation of
 Chapter 1. Its value must be zero since ‖N‖² is constantly one. Hence w has no normal
 component, so for a surface in three dimensions it is tangent.
 -/
@@ -1192,7 +1192,7 @@ Solution. Substituting the line gives v · p + d + t(v · u). If v · u = 0 the
 expression is constant, so either every parameter is a root or none is.
 Conversely, for nonzero slope the value t = −(v · p + d)/(v · u) is a root.
 Increasing this t by one gives the nonzero slope as the new value. The line
-then satisfies neither alternative. Thus parallelism is equivalent to v · u 
+then satisfies neither alternative. Thus parallelism is equivalent to v · u
 = 0.
 -/
 
@@ -1893,7 +1893,7 @@ Each square therefore integrates to π/2. With weights k₁ and k₂ the average
 becomes (k₁ + k₂)/2 = H.
 
 When H = 0, both (1,1) and (1,−1) give second-form value k₁ + k₂ = 0 in the
-principal orthonormal basis. They are nonzero and their dot product is 1 − 1 
+principal orthonormal basis. They are nonzero and their dot product is 1 − 1
 = 0. Dividing by their lengths preserves the zero second-form values and gives
 perpendicular unit directions.
 -/
@@ -2138,7 +2138,7 @@ many vectors. Here we give a sufficient condition under which it is exact.
 Definition. Let f take real values on a complete real normed space X. A strict
 derivative L at p is a continuous linear map such that |f(x) − f(y) − L(x −
 y)| / ‖x − y‖ tends to zero as distinct x and y both approach p. Assume L is
-onto the real line. Write K for its kernel, the space of vectors w with Lw 
+onto the real line. Write K for its kernel, the space of vectors w with Lw
 = 0.
 
 Theorem. Near p, the level f(x) = f(p) has a parametrization Φ by vectors in
@@ -2785,7 +2785,7 @@ theorem momentum_energy_at {g p q : ℝ → ℝ} {t d a b : ℝ}
   · convert hg.mul hq using 1
     linear_combination -hb
   · convert (hp.pow 2).add (hg.mul (hq.pow 2)) using 1
-    simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one]
+    simp only [Pi.pow_apply, Nat.cast_ofNat, Nat.reduceSub, pow_one]
     linear_combination -p t * ha - 2 * q t * hb
 
 /-!
@@ -2956,6 +2956,7 @@ theorem sphere_grid_area (v : ℝ) :
     apply intervalIntegral.integral_congr
     intro u hu
     rw [uIcc_of_le pi_pos.le] at hu
+    change areaDensity (sphereU u v) (sphereV u v) = sin u
     rw [(sphere_rank_area u v).2, abs_of_nonneg (sin_nonneg_of_nonneg_of_le_pi hu.1 hu.2)]
   rw [fullTurnIntegral, he, integral_sin, cos_zero, cos_pi]
   ring

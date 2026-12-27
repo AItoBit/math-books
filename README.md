@@ -16,7 +16,7 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 [Calculus II](https://aitobit.github.io/math-books/read/calculus/) pairs [194 formal results](https://aitobit.github.io/math-books/verification/Calculus/) with English arguments. The [practice booklet](https://aitobit.github.io/math-books/read/calculus-practice/) links all 73 exercises to their solutions.
 
-[Editorial reviews](reviews/README.md) cover all 428 pages of the two preceding editions of Discrete Mathematics and Calculus II.
+[The current Discrete Mathematics review](reviews/Discrete-213.md) covers all 213 pages. [Earlier editorial reviews](reviews/README.md) cover all 428 pages of the two preceding editions of Discrete Mathematics and Calculus II.
 
 [Physics in Lean 4](https://aitobit.github.io/math-books/read/physics/) has 48 chapters, 96 exercises and eight workshops. Its [proof index](https://aitobit.github.io/math-books/verification/Physics/) links all 248 statements to the source, print listings and axiom reports. The [second-semester Linear Algebra course](https://aitobit.github.io/math-books/read/operators/) also includes all 369 numbered results online. Other Year 1 companions cover selected arguments from their PDFs.
 
@@ -60,7 +60,9 @@ The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each les
 
 ## [Year 3](Year%203)
 
-These nine English volumes cover **122 chapters and 927 named Lean proofs**. Each of the 170 exercises and 108 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
+[Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/read/curves/) now has 17 chapters, 144 results and ten figures. The [proof and page guide](Year%203/Semester%202/Curves-guide.md) links each declaration to the PDF and the Lean manuscript.
+
+These nine English volumes cover **126 chapters and 965 named Lean proofs**. Each of the 175 exercises and 112 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
 
 ### [Semester 1](Year%203/Semester%201)
 
@@ -98,7 +100,7 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 614 chapters, lessons and parts across 3,578 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 618 chapters, lessons and parts across 3,601 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 

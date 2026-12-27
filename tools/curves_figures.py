@@ -137,3 +137,24 @@ ROUTES = [
     ("Distances on a surface", "Work from tangent columns to the metric of a sphere or quadric and then to moving coordinates.", (2, 9, 10, 12)),
     ("Curvature and geodesics", "Compare local bending, separation, the polar equations and signed curvature integrals.", (3, 4, 5, 11, 12, 16, 17)),
 ]
+
+# Key restrictions are visible on every chapter page, even in a printed extract.
+LIMITS = [
+    "Differentiable fields on the real line",
+    "Tangent columns at one point",
+    "Angular formulas in a principal frame",
+    "Projection via specified pairings",
+    "Scalar separation model",
+    "Signed lengths and coordinate speeds",
+    "Intersection requires a common point",
+    "Graph charts and level tests",
+    "Parametric area counts multiplicity",
+    "Local formulas for four profiles",
+    "Curvatures require a regular metric",
+    "Nonsingular coordinate systems",
+    "Regular level near the base point",
+    "Inverse clock on attained distances",
+    "Unit tangent in an oriented plane",
+    "Positive metric for the turning test",
+    "Signed integrals in two metrics",
+]

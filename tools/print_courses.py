@@ -16,7 +16,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics, ttfonts
 from reportlab.pdfbase.ttfonts import TTFont
 from third_year import ROOT, inventory
-from curves_figures import PLATES
+from curves_figures import LIMITS, PLATES
 from third_year_figures import EXTRA, FIGURES, drawing, SEA, RUST, INK, GRID
 
 W, H = 612, 864
@@ -124,6 +124,10 @@ class Book:
         tone = RUST if tag in {"Hint","Workshop","Exercise"} else SEA
         lines = list(wrap(text,BODY,11.6,WIDTH-14))
         height = 15.6*len(lines)+(16 if tag else 0)+10
+        if self.module == "Curves" and (
+                (self.ch == 6 and tag == "Exercise" and text.startswith("Let"))
+                or (self.ch == 10 and tag == "Exercise")):
+            self.need(525)
         self.need(min(height,565))
         if tag == "Scope":
             self.scope[self.ch] = len(self.pages)
@@ -240,6 +244,8 @@ class Book:
         self.y+=13
         self.para("The report is written to .lake/build/third-year.json. It records individual results and their dependencies. The check allows only propext, Classical.choice and Quot.sound. Mathematical equivalence between prose and Lean still requires reading both statements.")
         self.para("Scope. The index counts named results in this edition. Definitions, illustrations and explanatory prose are outside the count. The chapter notes identify restrictions such as a special domain, regularity condition or finite model.")
+        if self.module == "Curves":
+            self.para("Reading note. A time derivative and a coordinate derivative can look alike. In Chapter 16, compare the given radial slope d with the derivative of the time signal g. The factor p in the chain rule is exactly what makes the conservation proof work. In Chapter 17 the final integral is a weighted parameter integral for each displayed metric.")
         self.text(LEFT,self.y,"SOURCE MODULE",BOLD,10,RUST)
         self.text(LEFT,self.y+20,"MathBooks/"+self.module+".lean",MONO,10.4)
         self.text(LEFT,self.y+41,"Lean 4.36.0    /    Mathlib v4.36.0    /    Verso v4.36.0",SANS,11)
@@ -335,8 +341,12 @@ class Book:
                     txt(x,829,s,BOLD,10,SEA)
                     link(x,813,36 if s == "Index" else 56,21,p)
                 if ch:
-                    txt(246,829,f"Chapter scope   /   p. {self.scope[ch]}",SANS,10,DIM)
-                    link(245,813,120,21,self.scope[ch])
+                    if self.module == "Curves":
+                        txt(230,829,f"{LIMITS[ch-1]}   /   p. {self.scope[ch]}",SANS,9.7,DIM)
+                        link(229,813,268,21,self.scope[ch])
+                    else:
+                        txt(246,829,f"Chapter scope   /   p. {self.scope[ch]}",SANS,10,DIM)
+                        link(245,813,120,21,self.scope[ch])
                 txt(512,829,f"{pg} / {len(self.pages)}",BOLD,10)
             pdf.showPage()
         pdf.save()

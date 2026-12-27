@@ -1,5 +1,7 @@
 # First-year mathematics reviews
 
+[Discrete Mathematics, 213-page edition](Discrete-213.md) gives individual changes for every page, identifies 40 misdirected exercise links and includes a proof of the balanced-prefix invariant. The reports below refer to earlier editions.
+
 The page references in these two reports identify the [edition reviewed](https://github.com/AItoBit/math-books/tree/3423ef3c82db3797e6fd0526381cb4e44d1a6f6c). Each row describes an addition, a cut or relocation, and a revision or check. The reports preserve the original pagination. Use the section headings to find the corresponding passages after reflow.
 
 | Review | Pages reviewed | Revised text | Formal evidence |

@@ -213,6 +213,16 @@ if __name__ == "__main__":
     physics_report = physics.check()
     year2.check()
     report = third_year.audit()
+    # Record the checked axiom groups so the print archive can be reproduced
+    # from a hosted build when the local machine cannot import Mathlib.
+    groups = {}
+    for key, axioms in report["axioms"].items():
+        if key.startswith("MathBooks.Curves."):
+            groups.setdefault(tuple(axioms), []).append(key.split(".")[-1])
+    for axioms, names in groups.items():
+        print("Curves verified", json.dumps([axioms, names]), flush=True)
+    import refresh_curves
+    refresh_curves.update()
     year4.audit()
     if os.name == "nt":
         # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro

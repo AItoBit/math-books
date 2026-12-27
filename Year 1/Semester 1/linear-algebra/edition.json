@@ -2515,7 +2515,7 @@
       "solution": 602
     },
     "102.1": {
-      "question": 397,
+      "question": 398,
       "solution": 602
     },
     "102.2": {
@@ -3899,7 +3899,8 @@
     "Theorem 102.1": 397,
     "Theorem 102.2": 397,
     "Theorem 102.3": 397,
-    "Exercise 102.1": 397,
+    "Lemma 102.1": 398,
+    "Exercise 102.1": 398,
     "Exercise 102.2": 398,
     "Exercise 102.3": 398,
     "Exercise 102.4": 398,
@@ -5230,11 +5231,12 @@
     "secondMoment": 668,
     "pooledScatter": 668,
     "centeredGramRank": 668,
+    "gramNullityOfRankBound": 669,
     "embeddingInjective": 669,
     "case106": 669,
     "case109": 669,
     "krausTrace": 669,
-    "krausCompletePositivity": 669,
+    "krausCompletePositivity": 670,
     "case110": 670,
     "case115": 670,
     "stableRankBounds": 670,

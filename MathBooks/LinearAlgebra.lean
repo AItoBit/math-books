@@ -23739,6 +23739,23 @@ theorem centeredGramRank {m n : Type} [Fintype m] [Fintype n] [Nonempty m]
   omega
 
 /-!
+Lemma 102.1. Let X be any real 50 by 200 matrix of rank at most 49. Then the kernel of
+XᵀX has dimension at least 151.
+
+Proof. Theorem 35.1 gives rank(XᵀX)=rank X≤49. The Gram matrix acts on a space of
+dimension 200. Its kernel therefore has dimension 200−rank(XᵀX)≥151 by Theorem 17.1.
+The argument applies even when the loss of rank has another cause, such as a repeated row.
+-/
+
+theorem gramNullityOfRankBound (X : Matrix (Fin 50) (Fin 200) ℝ) (h : X.rank ≤ 49) :
+    151 ≤ finrank ℝ (LinearMap.ker (Xᵀ * X).mulVecLin) := by
+  have e := (Xᵀ * X).mulVecLin.finrank_range_add_finrank_ker
+  rw [Module.finrank_pi, Fintype.card_fin] at e
+  have r : finrank ℝ (LinearMap.range (Xᵀ * X).mulVecLin) ≤ 49 :=
+    (Matrix.rank_transpose_mul_self X).le.trans h
+  omega
+
+/-!
 ### Problems
 -/
 

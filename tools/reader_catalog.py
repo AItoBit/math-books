@@ -42,20 +42,20 @@ _COVERS = {
     "Calculus": (
         "Calculus II",
         "Projection and linear maps provide the language for differentiation in several "
-        "variables. Selected examples in this companion put that language to work on "
+        "variables. Work through 194 results, including 73 solved exercises on "
         "constrained extrema, line integrals and flux across oriented surfaces.",
     ),
     "CalculusPractice": (
         "Calculus II Practice",
-        "Try one problem from each chapter before reading the calculation. This companion "
+        "Try all 73 problems before opening the corresponding worked solutions. This "
         "practice booklet identifies the calculus step to supply on paper and checks the "
         "remaining algebra with exact arithmetic in Lean.",
     ),
     "Geometry": (
         "Geometry",
-        "Which constructions are possible with a given set of tools? This geometry "
-        "companion develops selected arguments about incidence, area and coordinates "
-        "before exploring alternatives to Euclidean geometry and symmetries of polyhedra.",
+        "Why do two compass circles meet in exactly two points on a nonzero base? "
+        "Use coordinates, incidence and signed area to study constructions, disk geometry "
+        "and regular solids across 47 sections with 51 solved exercises.",
     ),
     "Operators": (
         "Linear Operators",

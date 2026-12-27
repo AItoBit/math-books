@@ -5,13 +5,13 @@
     "verso": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
   },
   "sha256": {
-    "LinearAlgebra.lean": "5c21d2b69bd863bff636682280fb2cc30625a49e5ae5313e41e4a1c1e25d5eca",
-    "Linear_Algebra.pdf": "f4b875067fc878e4660bbfe46f7df4dc55896af508502e5784239e9135ed8917",
-    "edition.json": "2d25607eb93aacafe97d2e1714eb458e3b7a882dae50536507028ab206c76040"
+    "LinearAlgebra.lean": "2ddeef6746b5dc665cb212b27f1c13fa284e41e84fd3e0d3de282bd08ee04322",
+    "Linear_Algebra.pdf": "9ecf223d723adbd48be8c58ac6fec14b8877c0388f056db7e0162e9a9a2c9344",
+    "edition.json": "c63e4e081ba13e7bf1e02dbc562d65879bd39e99685ef3a049571d4a907f3586"
   },
   "items": {
     "Theorem": 260,
-    "Lemma": 90,
+    "Lemma": 91,
     "Example": 228,
     "Exercise": 629
   },
@@ -15083,13 +15083,27 @@
         "propext"
       ]
     },
+    "gramNullityOfRankBound": {
+      "chapter": 102,
+      "role": "Lemma",
+      "item": "102.1",
+      "group": "Core",
+      "auxiliary": false,
+      "line": 23750,
+      "page": 669,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "workshop102": {
       "chapter": 102,
       "role": "Exercise",
       "item": "102.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 23757,
+      "line": 23774,
       "page": 602,
       "axioms": [
         "Classical.choice",
@@ -15103,7 +15117,7 @@
       "item": "102.2",
       "group": "Practice lab 62",
       "auxiliary": false,
-      "line": 23784,
+      "line": 23801,
       "page": 602,
       "axioms": [
         "Classical.choice",
@@ -15117,7 +15131,7 @@
       "item": "102.3",
       "group": "Practice lab 62",
       "auxiliary": false,
-      "line": 23801,
+      "line": 23818,
       "page": 603,
       "axioms": [
         "Classical.choice",
@@ -15131,7 +15145,7 @@
       "item": "102.4",
       "group": "Practice lab 62",
       "auxiliary": false,
-      "line": 23820,
+      "line": 23837,
       "page": 603,
       "axioms": [
         "Classical.choice",
@@ -15145,7 +15159,7 @@
       "item": "103.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 23865,
+      "line": 23882,
       "page": 399,
       "axioms": [
         "Classical.choice",
@@ -15159,7 +15173,7 @@
       "item": "103.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 23882,
+      "line": 23899,
       "page": 400,
       "axioms": [
         "Classical.choice",
@@ -15173,7 +15187,7 @@
       "item": "103.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 23903,
+      "line": 23920,
       "page": 603,
       "axioms": [
         "Classical.choice",
@@ -15187,7 +15201,7 @@
       "item": "103.2",
       "group": "Practice lab 63",
       "auxiliary": false,
-      "line": 23925,
+      "line": 23942,
       "page": 603,
       "axioms": [
         "Classical.choice",
@@ -15201,7 +15215,7 @@
       "item": "103.3",
       "group": "Practice lab 63",
       "auxiliary": false,
-      "line": 23941,
+      "line": 23958,
       "page": 604,
       "axioms": [
         "Classical.choice",
@@ -15215,7 +15229,7 @@
       "item": "103.4",
       "group": "Practice lab 63",
       "auxiliary": false,
-      "line": 23959,
+      "line": 23976,
       "page": 604,
       "axioms": [
         "Classical.choice",
@@ -15229,7 +15243,7 @@
       "item": "104.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24004,
+      "line": 24021,
       "page": 401,
       "axioms": [
         "Classical.choice",
@@ -15243,7 +15257,7 @@
       "item": "104.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24020,
+      "line": 24037,
       "page": 669,
       "axioms": [
         "Classical.choice",
@@ -15257,7 +15271,7 @@
       "item": "104.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24046,
+      "line": 24063,
       "page": 604,
       "axioms": [
         "Classical.choice",
@@ -15271,7 +15285,7 @@
       "item": "104.2",
       "group": "Practice lab 64",
       "auxiliary": false,
-      "line": 24076,
+      "line": 24093,
       "page": 605,
       "axioms": [
         "Classical.choice",
@@ -15285,7 +15299,7 @@
       "item": "104.3",
       "group": "Practice lab 64",
       "auxiliary": false,
-      "line": 24091,
+      "line": 24108,
       "page": 605,
       "axioms": [
         "Classical.choice",
@@ -15299,7 +15313,7 @@
       "item": "104.4",
       "group": "Practice lab 64",
       "auxiliary": false,
-      "line": 24108,
+      "line": 24125,
       "page": 605,
       "axioms": [
         "Classical.choice",
@@ -15313,7 +15327,7 @@
       "item": "105.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24155,
+      "line": 24172,
       "page": 403,
       "axioms": [
         "Classical.choice",
@@ -15327,7 +15341,7 @@
       "item": "105.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24171,
+      "line": 24188,
       "page": 404,
       "axioms": [
         "Classical.choice",
@@ -15341,7 +15355,7 @@
       "item": "105.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24191,
+      "line": 24208,
       "page": 606,
       "axioms": [
         "Classical.choice",
@@ -15355,7 +15369,7 @@
       "item": "105.2",
       "group": "Practice lab 65",
       "auxiliary": false,
-      "line": 24214,
+      "line": 24231,
       "page": 606,
       "axioms": [
         "Classical.choice",
@@ -15369,7 +15383,7 @@
       "item": "105.3",
       "group": "Practice lab 65",
       "auxiliary": false,
-      "line": 24229,
+      "line": 24246,
       "page": 606,
       "axioms": [
         "Classical.choice",
@@ -15383,7 +15397,7 @@
       "item": "105.4",
       "group": "Practice lab 65",
       "auxiliary": false,
-      "line": 24246,
+      "line": 24263,
       "page": 607,
       "axioms": [
         "Classical.choice",
@@ -15397,7 +15411,7 @@
       "item": "106.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24290,
+      "line": 24307,
       "page": 669,
       "axioms": [
         "Classical.choice",
@@ -15411,7 +15425,7 @@
       "item": "106.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24309,
+      "line": 24326,
       "page": 406,
       "axioms": [
         "Classical.choice",
@@ -15425,7 +15439,7 @@
       "item": "106.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24324,
+      "line": 24341,
       "page": 406,
       "axioms": [
         "Classical.choice",
@@ -15439,7 +15453,7 @@
       "item": "106.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24344,
+      "line": 24361,
       "page": 607,
       "axioms": [
         "Classical.choice",
@@ -15453,7 +15467,7 @@
       "item": "106.2",
       "group": "Practice lab 66",
       "auxiliary": false,
-      "line": 24367,
+      "line": 24384,
       "page": 607,
       "axioms": [
         "Classical.choice",
@@ -15467,7 +15481,7 @@
       "item": "106.3",
       "group": "Practice lab 66",
       "auxiliary": false,
-      "line": 24382,
+      "line": 24399,
       "page": 607,
       "axioms": [
         "Classical.choice",
@@ -15481,7 +15495,7 @@
       "item": "106.4",
       "group": "Practice lab 66",
       "auxiliary": false,
-      "line": 24396,
+      "line": 24413,
       "page": 608,
       "axioms": [
         "Classical.choice",
@@ -15495,7 +15509,7 @@
       "item": "107.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24434,
+      "line": 24451,
       "page": 409,
       "axioms": [
         "Classical.choice",
@@ -15509,7 +15523,7 @@
       "item": "107.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24451,
+      "line": 24468,
       "page": 409,
       "axioms": [
         "Classical.choice",
@@ -15523,7 +15537,7 @@
       "item": "107.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24475,
+      "line": 24492,
       "page": 608,
       "axioms": [
         "Classical.choice",
@@ -15537,7 +15551,7 @@
       "item": "107.2",
       "group": "Practice lab 67",
       "auxiliary": false,
-      "line": 24500,
+      "line": 24517,
       "page": 608,
       "axioms": [
         "Classical.choice",
@@ -15551,7 +15565,7 @@
       "item": "107.3",
       "group": "Practice lab 67",
       "auxiliary": false,
-      "line": 24519,
+      "line": 24536,
       "page": 609,
       "axioms": [
         "Classical.choice",
@@ -15565,7 +15579,7 @@
       "item": "107.4",
       "group": "Practice lab 67",
       "auxiliary": false,
-      "line": 24539,
+      "line": 24556,
       "page": 609,
       "axioms": [
         "Classical.choice",
@@ -15579,7 +15593,7 @@
       "item": "108.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24594,
+      "line": 24611,
       "page": 412,
       "axioms": [
         "Classical.choice",
@@ -15593,7 +15607,7 @@
       "item": "108.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24610,
+      "line": 24627,
       "page": 412,
       "axioms": [
         "Classical.choice",
@@ -15607,7 +15621,7 @@
       "item": "108.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24632,
+      "line": 24649,
       "page": 610,
       "axioms": [
         "Classical.choice",
@@ -15621,7 +15635,7 @@
       "item": "108.2",
       "group": "Practice lab 68",
       "auxiliary": false,
-      "line": 24658,
+      "line": 24675,
       "page": 610,
       "axioms": [
         "Classical.choice",
@@ -15635,7 +15649,7 @@
       "item": "108.3",
       "group": "Practice lab 68",
       "auxiliary": false,
-      "line": 24675,
+      "line": 24692,
       "page": 610,
       "axioms": [
         "Classical.choice",
@@ -15649,7 +15663,7 @@
       "item": "108.4",
       "group": "Practice lab 68",
       "auxiliary": false,
-      "line": 24693,
+      "line": 24710,
       "page": 611,
       "axioms": [
         "Classical.choice",
@@ -15663,7 +15677,7 @@
       "item": "109.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24732,
+      "line": 24749,
       "page": 669,
       "axioms": [
         "Classical.choice",
@@ -15677,7 +15691,7 @@
       "item": "109.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24752,
+      "line": 24769,
       "page": 669,
       "axioms": [
         "Classical.choice",
@@ -15691,8 +15705,8 @@
       "item": "109.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24772,
-      "page": 669,
+      "line": 24789,
+      "page": 670,
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15705,7 +15719,7 @@
       "item": "109.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24798,
+      "line": 24815,
       "page": 611,
       "axioms": [
         "Classical.choice",
@@ -15719,7 +15733,7 @@
       "item": "109.2",
       "group": "Practice lab 69",
       "auxiliary": false,
-      "line": 24822,
+      "line": 24839,
       "page": 611,
       "axioms": [
         "Classical.choice",
@@ -15733,7 +15747,7 @@
       "item": "109.3",
       "group": "Practice lab 69",
       "auxiliary": false,
-      "line": 24845,
+      "line": 24862,
       "page": 612,
       "axioms": [
         "Classical.choice",
@@ -15747,7 +15761,7 @@
       "item": "109.4",
       "group": "Practice lab 69",
       "auxiliary": false,
-      "line": 24862,
+      "line": 24879,
       "page": 612,
       "axioms": [
         "Classical.choice",
@@ -15761,7 +15775,7 @@
       "item": "110.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24909,
+      "line": 24926,
       "page": 670,
       "axioms": [
         "Classical.choice",
@@ -15775,7 +15789,7 @@
       "item": "110.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24929,
+      "line": 24946,
       "page": 417,
       "axioms": [
         "Classical.choice",
@@ -15789,7 +15803,7 @@
       "item": "110.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 24949,
+      "line": 24966,
       "page": 613,
       "axioms": [
         "Classical.choice",
@@ -15803,7 +15817,7 @@
       "item": "110.2",
       "group": "Practice lab 70",
       "auxiliary": false,
-      "line": 24985,
+      "line": 25002,
       "page": 613,
       "axioms": [
         "Classical.choice",
@@ -15817,7 +15831,7 @@
       "item": "110.3",
       "group": "Practice lab 70",
       "auxiliary": false,
-      "line": 25007,
+      "line": 25024,
       "page": 614,
       "axioms": [
         "Classical.choice",
@@ -15831,7 +15845,7 @@
       "item": "110.4",
       "group": "Practice lab 70",
       "auxiliary": false,
-      "line": 25026,
+      "line": 25043,
       "page": 614,
       "axioms": [
         "Classical.choice",
@@ -15845,7 +15859,7 @@
       "item": "111.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25081,
+      "line": 25098,
       "page": 418,
       "axioms": [
         "Classical.choice",
@@ -15859,7 +15873,7 @@
       "item": "111.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25097,
+      "line": 25114,
       "page": 419,
       "axioms": [
         "Classical.choice",
@@ -15873,7 +15887,7 @@
       "item": "111.2",
       "group": "Core",
       "auxiliary": false,
-      "line": 25112,
+      "line": 25129,
       "page": 419,
       "axioms": [
         "Classical.choice",
@@ -15887,7 +15901,7 @@
       "item": "111.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25129,
+      "line": 25146,
       "page": 615,
       "axioms": [
         "Classical.choice",
@@ -15901,7 +15915,7 @@
       "item": "111.2",
       "group": "Practice lab 71",
       "auxiliary": false,
-      "line": 25149,
+      "line": 25166,
       "page": 615,
       "axioms": [
         "Classical.choice",
@@ -15915,7 +15929,7 @@
       "item": "111.3",
       "group": "Practice lab 71",
       "auxiliary": false,
-      "line": 25164,
+      "line": 25181,
       "page": 615,
       "axioms": [
         "Classical.choice",
@@ -15929,7 +15943,7 @@
       "item": "111.4",
       "group": "Practice lab 71",
       "auxiliary": false,
-      "line": 25180,
+      "line": 25197,
       "page": 615,
       "axioms": [
         "Classical.choice",
@@ -15943,7 +15957,7 @@
       "item": "112.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25223,
+      "line": 25240,
       "page": 421,
       "axioms": [
         "Classical.choice",
@@ -15957,7 +15971,7 @@
       "item": "112.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25237,
+      "line": 25254,
       "page": 422,
       "axioms": [
         "Quot.sound",
@@ -15970,7 +15984,7 @@
       "item": "112.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25260,
+      "line": 25277,
       "page": 616,
       "axioms": [
         "Classical.choice",
@@ -15984,7 +15998,7 @@
       "item": "112.2",
       "group": "Practice lab 72",
       "auxiliary": false,
-      "line": 25282,
+      "line": 25299,
       "page": 616,
       "axioms": [
         "Classical.choice",
@@ -15998,7 +16012,7 @@
       "item": "112.3",
       "group": "Practice lab 72",
       "auxiliary": false,
-      "line": 25297,
+      "line": 25314,
       "page": 616,
       "axioms": [
         "Classical.choice",
@@ -16012,7 +16026,7 @@
       "item": "112.4",
       "group": "Practice lab 72",
       "auxiliary": false,
-      "line": 25314,
+      "line": 25331,
       "page": 617,
       "axioms": [
         "Classical.choice",
@@ -16026,7 +16040,7 @@
       "item": "113.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25361,
+      "line": 25378,
       "page": 423,
       "axioms": [
         "Classical.choice",
@@ -16040,7 +16054,7 @@
       "item": "113.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25377,
+      "line": 25394,
       "page": 424,
       "axioms": [
         "Classical.choice",
@@ -16054,7 +16068,7 @@
       "item": "113.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25397,
+      "line": 25414,
       "page": 617,
       "axioms": [
         "Classical.choice",
@@ -16068,7 +16082,7 @@
       "item": "113.2",
       "group": "Practice lab 73",
       "auxiliary": false,
-      "line": 25418,
+      "line": 25435,
       "page": 617,
       "axioms": [
         "Classical.choice",
@@ -16082,7 +16096,7 @@
       "item": "113.3",
       "group": "Practice lab 73",
       "auxiliary": false,
-      "line": 25432,
+      "line": 25449,
       "page": 617,
       "axioms": [
         "Classical.choice",
@@ -16096,7 +16110,7 @@
       "item": "113.4",
       "group": "Practice lab 73",
       "auxiliary": false,
-      "line": 25449,
+      "line": 25466,
       "page": 618,
       "axioms": [
         "Classical.choice",
@@ -16110,7 +16124,7 @@
       "item": "114.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25501,
+      "line": 25518,
       "page": 426,
       "axioms": [
         "Classical.choice",
@@ -16124,7 +16138,7 @@
       "item": "114.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25516,
+      "line": 25533,
       "page": 426,
       "axioms": [
         "Classical.choice",
@@ -16138,7 +16152,7 @@
       "item": "114.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25538,
+      "line": 25555,
       "page": 618,
       "axioms": [
         "Classical.choice",
@@ -16152,7 +16166,7 @@
       "item": "114.2",
       "group": "Practice lab 74",
       "auxiliary": false,
-      "line": 25559,
+      "line": 25576,
       "page": 618,
       "axioms": [
         "Classical.choice",
@@ -16166,7 +16180,7 @@
       "item": "114.3",
       "group": "Practice lab 74",
       "auxiliary": false,
-      "line": 25575,
+      "line": 25592,
       "page": 618,
       "axioms": [
         "Classical.choice",
@@ -16180,7 +16194,7 @@
       "item": "114.4",
       "group": "Practice lab 74",
       "auxiliary": false,
-      "line": 25590,
+      "line": 25607,
       "page": 619,
       "axioms": [
         "Classical.choice",
@@ -16194,7 +16208,7 @@
       "item": "115.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25638,
+      "line": 25655,
       "page": 670,
       "axioms": [
         "Classical.choice",
@@ -16208,7 +16222,7 @@
       "item": "115.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25660,
+      "line": 25677,
       "page": 429,
       "axioms": [
         "Classical.choice",
@@ -16222,7 +16236,7 @@
       "item": "115.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25682,
+      "line": 25699,
       "page": 619,
       "axioms": [
         "Classical.choice",
@@ -16236,7 +16250,7 @@
       "item": "115.2",
       "group": "Practice lab 75",
       "auxiliary": false,
-      "line": 25714,
+      "line": 25731,
       "page": 619,
       "axioms": [
         "Classical.choice",
@@ -16250,7 +16264,7 @@
       "item": "115.3",
       "group": "Practice lab 75",
       "auxiliary": false,
-      "line": 25729,
+      "line": 25746,
       "page": 620,
       "axioms": [
         "Classical.choice",
@@ -16264,7 +16278,7 @@
       "item": "115.4",
       "group": "Practice lab 75",
       "auxiliary": false,
-      "line": 25745,
+      "line": 25762,
       "page": 620,
       "axioms": [
         "Classical.choice",
@@ -16278,7 +16292,7 @@
       "item": "116.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25785,
+      "line": 25802,
       "page": 430,
       "axioms": [
         "Classical.choice",
@@ -16292,7 +16306,7 @@
       "item": "116.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25801,
+      "line": 25818,
       "page": 431,
       "axioms": [
         "Classical.choice",
@@ -16306,7 +16320,7 @@
       "item": "116.2",
       "group": "Core",
       "auxiliary": false,
-      "line": 25819,
+      "line": 25836,
       "page": 670,
       "axioms": [
         "Classical.choice",
@@ -16320,7 +16334,7 @@
       "item": "116.2",
       "group": "Core",
       "auxiliary": false,
-      "line": 25843,
+      "line": 25860,
       "page": 431,
       "axioms": [
         "Classical.choice",
@@ -16334,7 +16348,7 @@
       "item": "116.3",
       "group": "Core",
       "auxiliary": false,
-      "line": 25859,
+      "line": 25876,
       "page": 671,
       "axioms": [
         "Classical.choice",
@@ -16348,7 +16362,7 @@
       "item": "116.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 25890,
+      "line": 25907,
       "page": 620,
       "axioms": [
         "Classical.choice",
@@ -16362,7 +16376,7 @@
       "item": "116.2",
       "group": "Practice lab 76",
       "auxiliary": false,
-      "line": 25921,
+      "line": 25938,
       "page": 621,
       "axioms": [
         "Classical.choice",
@@ -16376,7 +16390,7 @@
       "item": "116.3",
       "group": "Practice lab 76",
       "auxiliary": false,
-      "line": 25939,
+      "line": 25956,
       "page": 621,
       "axioms": [
         "Classical.choice",
@@ -16390,7 +16404,7 @@
       "item": "116.4",
       "group": "Practice lab 76",
       "auxiliary": false,
-      "line": 25953,
+      "line": 25970,
       "page": 621,
       "axioms": [
         "Classical.choice",
@@ -16404,7 +16418,7 @@
       "item": "117.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26001,
+      "line": 26018,
       "page": 434,
       "axioms": [
         "Classical.choice",
@@ -16418,7 +16432,7 @@
       "item": "117.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26015,
+      "line": 26032,
       "page": 434,
       "axioms": [
         "Classical.choice",
@@ -16432,7 +16446,7 @@
       "item": "117.2",
       "group": "Core",
       "auxiliary": false,
-      "line": 26033,
+      "line": 26050,
       "page": 671,
       "axioms": [
         "Classical.choice",
@@ -16446,7 +16460,7 @@
       "item": "117.3",
       "group": "Core",
       "auxiliary": false,
-      "line": 26052,
+      "line": 26069,
       "page": 435,
       "axioms": [
         "Classical.choice",
@@ -16460,7 +16474,7 @@
       "item": "117.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26068,
+      "line": 26085,
       "page": 671,
       "axioms": [
         "Classical.choice",
@@ -16474,7 +16488,7 @@
       "item": "117.4",
       "group": "Core",
       "auxiliary": false,
-      "line": 26091,
+      "line": 26108,
       "page": 672,
       "axioms": [
         "Classical.choice",
@@ -16488,7 +16502,7 @@
       "item": "117.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26132,
+      "line": 26149,
       "page": 622,
       "axioms": [
         "Classical.choice",
@@ -16502,7 +16516,7 @@
       "item": "117.2",
       "group": "Practice lab 77",
       "auxiliary": false,
-      "line": 26156,
+      "line": 26173,
       "page": 622,
       "axioms": [
         "Classical.choice",
@@ -16516,7 +16530,7 @@
       "item": "117.3",
       "group": "Practice lab 77",
       "auxiliary": false,
-      "line": 26172,
+      "line": 26189,
       "page": 622,
       "axioms": [
         "Classical.choice",
@@ -16530,7 +16544,7 @@
       "item": "117.4",
       "group": "Practice lab 77",
       "auxiliary": false,
-      "line": 26189,
+      "line": 26206,
       "page": 622,
       "axioms": [
         "Classical.choice",
@@ -16544,7 +16558,7 @@
       "item": "118.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26236,
+      "line": 26253,
       "page": 439,
       "axioms": [
         "Classical.choice",
@@ -16558,7 +16572,7 @@
       "item": "118.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26253,
+      "line": 26270,
       "page": 439,
       "axioms": [
         "Classical.choice",
@@ -16572,7 +16586,7 @@
       "item": "118.2",
       "group": "Core",
       "auxiliary": false,
-      "line": 26272,
+      "line": 26289,
       "page": 672,
       "axioms": [
         "Classical.choice",
@@ -16586,7 +16600,7 @@
       "item": "118.3",
       "group": "Core",
       "auxiliary": false,
-      "line": 26301,
+      "line": 26318,
       "page": 673,
       "axioms": [
         "Classical.choice",
@@ -16600,7 +16614,7 @@
       "item": "118.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26327,
+      "line": 26344,
       "page": 440,
       "axioms": [
         "Classical.choice",
@@ -16614,7 +16628,7 @@
       "item": "118.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26348,
+      "line": 26365,
       "page": 623,
       "axioms": [
         "Classical.choice",
@@ -16628,7 +16642,7 @@
       "item": "118.2",
       "group": "Practice lab 78",
       "auxiliary": false,
-      "line": 26386,
+      "line": 26403,
       "page": 623,
       "axioms": [
         "Classical.choice",
@@ -16642,7 +16656,7 @@
       "item": "118.3",
       "group": "Practice lab 78",
       "auxiliary": false,
-      "line": 26403,
+      "line": 26420,
       "page": 623,
       "axioms": [
         "Classical.choice",
@@ -16656,7 +16670,7 @@
       "item": "118.4",
       "group": "Practice lab 78",
       "auxiliary": false,
-      "line": 26419,
+      "line": 26436,
       "page": 624,
       "axioms": [
         "Classical.choice",
@@ -16670,7 +16684,7 @@
       "item": "119.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26464,
+      "line": 26481,
       "page": 443,
       "axioms": [
         "Classical.choice",
@@ -16684,7 +16698,7 @@
       "item": "119.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26481,
+      "line": 26498,
       "page": 443,
       "axioms": [
         "Classical.choice",
@@ -16698,7 +16712,7 @@
       "item": "119.2",
       "group": "Core",
       "auxiliary": false,
-      "line": 26498,
+      "line": 26515,
       "page": 673,
       "axioms": [
         "propext"
@@ -16710,7 +16724,7 @@
       "item": "119.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26522,
+      "line": 26539,
       "page": 624,
       "axioms": [
         "Classical.choice",
@@ -16724,7 +16738,7 @@
       "item": "119.2",
       "group": "Practice lab 79",
       "auxiliary": false,
-      "line": 26546,
+      "line": 26563,
       "page": 624,
       "axioms": [
         "Classical.choice",
@@ -16738,7 +16752,7 @@
       "item": "119.3",
       "group": "Practice lab 79",
       "auxiliary": false,
-      "line": 26562,
+      "line": 26579,
       "page": 624,
       "axioms": [
         "Classical.choice",
@@ -16752,7 +16766,7 @@
       "item": "119.4",
       "group": "Practice lab 79",
       "auxiliary": false,
-      "line": 26580,
+      "line": 26597,
       "page": 625,
       "axioms": [
         "propext"
@@ -16764,7 +16778,7 @@
       "item": "120.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26625,
+      "line": 26642,
       "page": 446,
       "axioms": [
         "Classical.choice",
@@ -16778,7 +16792,7 @@
       "item": "120.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26639,
+      "line": 26656,
       "page": 446,
       "axioms": [
         "Classical.choice",
@@ -16792,7 +16806,7 @@
       "item": "120.2",
       "group": "Core",
       "auxiliary": false,
-      "line": 26656,
+      "line": 26673,
       "page": 673,
       "axioms": [
         "Classical.choice",
@@ -16806,7 +16820,7 @@
       "item": "120.3",
       "group": "Core",
       "auxiliary": false,
-      "line": 26680,
+      "line": 26697,
       "page": 674,
       "axioms": [
         "Classical.choice",
@@ -16820,7 +16834,7 @@
       "item": "120.1",
       "group": "Core",
       "auxiliary": false,
-      "line": 26715,
+      "line": 26732,
       "page": 625,
       "axioms": [
         "Classical.choice",
@@ -16834,7 +16848,7 @@
       "item": "120.2",
       "group": "Practice lab 80",
       "auxiliary": false,
-      "line": 26750,
+      "line": 26767,
       "page": 626,
       "axioms": [
         "Classical.choice",
@@ -16848,7 +16862,7 @@
       "item": "120.3",
       "group": "Practice lab 80",
       "auxiliary": false,
-      "line": 26766,
+      "line": 26783,
       "page": 626,
       "axioms": [
         "Classical.choice",
@@ -16862,7 +16876,7 @@
       "item": "120.4",
       "group": "Practice lab 80",
       "auxiliary": false,
-      "line": 26782,
+      "line": 26799,
       "page": 626,
       "axioms": [
         "Classical.choice",

@@ -78,9 +78,9 @@ def paint(p, n):
                     for side in (-1,1):
                         p.line((x,y),(x+side*100/(2**k),y-70),TEAL if side<0 else RUST,1.8)
                 p.dot((x,y),INK,18)
-                s=format(j,f'0{k}b') if k else '∅'
+                s=format(j,f'0{k}b') if k else 'root'
                 if n==11:s=s.replace('0','N').replace('1','Y')
-                p.label((x,y-4),s,'#FFFFFF',13)
+                p.label((x,y-4),s,'#FFFFFF',13 if k else 11)
     elif n==8:
         for i, pieces in enumerate(['1111','112','121','211','22']):
             x=84

@@ -32,27 +32,27 @@ Scope. Each of the 265 numbered items has a statement, an English argument and a
 
 
 /-!
-### Before Chapter 1
+## Before Chapter 1
 
 [First reading route](books/Statistics.pdf#page=6)
 
-#### What does a proof certify?
+### What does a proof certify?
 
 A waiting-time record can settle a question about twelve completed jobs. It takes an argument about which jobs entered the record to extend that answer to next week. In this course each formal statement marks the precise claim that survives once its assumptions have been fixed.
 
-#### Choose a route through the data
+### Choose a route through the data
 
 Start with the guided proof or the laboratory waits in Section 1.1. The four laboratories after Chapter 17 follow denominators, sampling decisions, model predictions and resampling. For a first self-test, try Exercise 1.13 on rounding before starting the chapter review with Exercise 1.14.
 
-#### Three minutes for whom?
+### Three minutes for whom?
 
 In Example 3.2 the individual changes are −4 and −2 minutes. Their mean is −3, yet neither possible assignment yields a contrast of −3. Keep that distinction in mind when reading estimates. For mathematical preparation, review limits before Section 5.2, derivatives of logarithms before Section 8.2 and matrix multiplication before Section 11.1.
 
-#### Before and after sampling
+### Before and after sampling
 
 Before a test, X counts the passes and X/n is random. After 80 passes in 100 trials, its observed value is 0.80. The cumulative distribution function F(x) = P(X ≤ x) instead asks how often a count reaches at most x. In Lean, 2 − 5 equals 0 in Nat and −3 in Int. Choose a signed type for differences.
 
-#### An empty confidence set
+### An empty confidence set
 
 Read pivotInterval in Theorem 6.1 with x = 4, s = 2 and z = −1. An absolute value cannot be at most −1. The endpoint test asks for 6 ≤ u ≤ 2, which also fails for every u. The equivalence survives because both conditions are false. A central confidence procedure uses a positive cutoff.
 -/

@@ -13,8 +13,8 @@ from collections import defaultdict
 from functools import lru_cache
 
 from reportlab.lib.colors import HexColor
-from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import ttfonts
+from reportlab.pdfgen.canvas import Canvas
 from print_year4 import (Edition, fonts, width, W, H, L, R, MUTED, INK, TEAL, PAPER, RUST, LIGHT)
 from linear_figures import D, draw
 from linear_site import ROUTES

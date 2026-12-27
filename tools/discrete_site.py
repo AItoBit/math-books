@@ -6,13 +6,6 @@ import shutil
 from check_discrete import FILE
 from discrete_book import DIR, SOURCE, stream, chapter_file, REPORT, MAP, TABLES
 from reader_text import _listing
-from discrete_figures import CAP
-
-
-def chapter_figure(n):
-    caption = escape(CAP[n])
-    return (f'<figure class="study-figure"><img src="books/Discrete-{n}.svg" alt="{caption}">'
-            f'<figcaption>Chapter {n}. {caption}</figcaption></figure>')
 
 
 def table(lesson, *, verso=False):
@@ -40,11 +33,17 @@ def table(lesson, *, verso=False):
 def reader_sections(folder):
     meta = json.loads(MAP.read_text(encoding="utf-8"))
     sections = [[] for _ in range(1+len(meta["chapters"]))]
+    captions = json.loads((SOURCE.parents[1] / "web/first-year/Discrete/captions.json").read_text(encoding="utf-8"))
+    for number, caption in captions.items():
+        caption = escape(caption)
+        sections[int(number)].append(f'<figure class="study-figure"><img src="books/Discrete-{number}.svg" '
+                                     f'alt="{caption}"/><figcaption>{caption}</figcaption></figure>')
+    sections[7].append('<p><a href="verification/Discrete/workshop.html">Probability workshop · '
+                       'Where do the flags come from?</a></p>')
     for k,p,n,lesson,name in stream():
         out = sections[n]
         t = escape(p)
         if k=="chapter":
-            out.append(chapter_figure(n))
             continue
         if k in {"guide","verify","lesson"}:
             if k=="lesson":
@@ -85,6 +84,7 @@ def stage(out, report):
              '<title>Proof index · Discrete Mathematics</title><link rel="stylesheet" href="../../books.css">',
              '<main class="proof-index"><a href="../../read/discrete/">← Discrete Mathematics</a>',
              '<h1>Proof index</h1>',
+             '<p><a href="workshop.html">Additional proof workshop on conditional probability</a></p>',
              f'<p>{report["lessons"]} lessons · {report["exercises"]} exercises · '
              f'{len(report["declarations"])} checked declarations · {escape(report["toolchain"])}</p>',
              '<p><a href="Discrete.zip">Complete Lean project</a> · '
@@ -121,13 +121,6 @@ def stage(out, report):
     raw=re.sub(r"<!-- discrete:start -->.*?<!-- discrete:end -->","",raw,flags=re.S)
     for file in DIR.glob("figure-*.svg"):
         shutil.copyfile(file,out/"books"/("discrete-"+file.name))
-    for n in CAP:
-        name = f"Discrete-{n}.svg"
-        shutil.copyfile(DIR/name, out/"books"/name)
-    raw, total = re.subn(r'<h2\b[^>]*>(\d+)\. [^<]+</h2>',
-        lambda m: m[0]+"<!-- discrete:start -->"+chapter_figure(int(m[1]))+"<!-- discrete:end -->",raw)
-    if total != len(CAP):
-        raise ValueError(f"Check chapter illustrations ({total})")
     for lesson in TABLES:
         pattern = r"(<p>Figure "+re.escape(lesson)+r"\. [^<]+</p>)"
         raw,count=re.subn(pattern,lambda m: m[0]+"<!-- discrete:start -->"+table(lesson,verso=True)+"<!-- discrete:end -->",raw)

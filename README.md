@@ -8,17 +8,25 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 ## [Year 1](Year%201)
 
+[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. See the [reading guide](Year%201/Semester%201/linear-algebra/README.md) for worked examples and scope notes.
+
 [Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) has 94 lessons, 188 exercises with hints and worked solutions, 25 tables, 24 diagrams and 399 checked Lean declarations. [Download the project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip) or [inspect the proof index](https://aitobit.github.io/math-books/verification/Discrete/).
 
-[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. The [Statistics proof index](https://aitobit.github.io/math-books/verification/Statistics/) covers 265 numbered results, including 142 solved exercises. Each index links the English statement to its exact Lean declaration and lists its transitive axiom dependencies.
+[Statistics](https://aitobit.github.io/math-books/read/statistics/) covers [265 numbered results](https://aitobit.github.io/math-books/verification/Statistics/), including 142 solved exercises.
+
+[Calculus II](https://aitobit.github.io/math-books/read/calculus/) pairs [194 formal results](https://aitobit.github.io/math-books/verification/Calculus/) with English arguments. The [practice booklet](https://aitobit.github.io/math-books/read/calculus-practice/) links all 73 exercises to their solutions.
+
+[Editorial reviews](reviews/README.md) cover all 428 pages of the two preceding editions of Discrete Mathematics and Calculus II.
 
 [Physics in Lean 4](https://aitobit.github.io/math-books/read/physics/) has 48 chapters, 96 exercises and eight workshops. Its [proof index](https://aitobit.github.io/math-books/verification/Physics/) links all 248 statements to the source, print listings and axiom reports. The [second-semester Linear Algebra course](https://aitobit.github.io/math-books/read/operators/) also includes all 369 numbered results online. Other Year 1 companions cover selected arguments from their PDFs.
 
 The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](reviews/Discrete-Mathematics.md) use the original page numbers and link to the exact editions reviewed.
 
+[Geometry](https://aitobit.github.io/math-books/read/geometry/) includes 47 sections, eight illustrated workshops, 51 solved exercises and [177 named proofs](https://aitobit.github.io/math-books/verification/Geometry/). See the [117 Geometry pages](reviews/Geometry.md) and [212 Discrete Mathematics pages](reviews/Discrete.md) for editorial recommendations on the original editions.
+
 ### [Semester 1](Year%201/Semester%201)
 
-- **[Discrete Mathematics with Lean 4](https://aitobit.github.io/math-books/MathBooks/Discrete/)** ([PDF](Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf)) ([Lean source](MathBooks/Discrete.lean)) ([Read](https://aitobit.github.io/math-books/read/discrete/)) ([EPUB](https://aitobit.github.io/math-books/read/discrete/Discrete.epub)) ([Proof index](https://aitobit.github.io/math-books/verification/Discrete/)) ([Project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip))
+- **[Discrete Mathematics with Lean 4](https://aitobit.github.io/math-books/MathBooks/Discrete/)** ([PDF](Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf)) ([Lean source](MathBooks/Discrete.lean)) ([Read](https://aitobit.github.io/math-books/read/discrete/)) ([EPUB](https://aitobit.github.io/math-books/read/discrete/Discrete.epub))
 - **[Linear Algebra](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/)** ([PDF](Year%201/Semester%201/Linear_Algebra.pdf)) ([Lean source](MathBooks/LinearAlgebra.lean)) ([Read](https://aitobit.github.io/math-books/read/linear-algebra/)) ([EPUB](https://aitobit.github.io/math-books/read/linear-algebra/LinearAlgebra.epub))
 - **[Real Analysis — Functions of One Real Variable](https://aitobit.github.io/math-books/MathBooks/RealAnalysis/)** ([PDF](Year%201/Semester%201/One_Variable_Real_Analysis.pdf)) ([Lean source](MathBooks/RealAnalysis.lean)) ([Read](https://aitobit.github.io/math-books/read/real-analysis/)) ([EPUB](https://aitobit.github.io/math-books/read/real-analysis/RealAnalysis.epub))
 - **[Statistics with Lean 4](https://aitobit.github.io/math-books/MathBooks/Statistics/)** ([PDF](Year%201/Semester%201/Statistics_with_Lean_4.pdf)) ([Lean source](MathBooks/Statistics.lean)) ([Read](https://aitobit.github.io/math-books/read/statistics/)) ([EPUB](https://aitobit.github.io/math-books/read/statistics/Statistics.epub))
@@ -30,7 +38,7 @@ The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](rev
 
 - **[Calculus II — Linear Algebra and Multivariable Calculus](https://aitobit.github.io/math-books/MathBooks/Calculus/)** ([PDF](Year%201/Semester%202/Calculus_II_Lean4.pdf)) ([Lean source](MathBooks/Calculus.lean)) ([Read](https://aitobit.github.io/math-books/read/calculus/)) ([EPUB](https://aitobit.github.io/math-books/read/calculus/Calculus.epub))
 - **[Calculus II practice booklet](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/)** ([PDF](Year%201/Semester%202/Calculus_II_Practice.pdf)) ([Lean source](MathBooks/CalculusPractice.lean)) ([Read](https://aitobit.github.io/math-books/read/calculus-practice/)) ([EPUB](https://aitobit.github.io/math-books/read/calculus-practice/CalculusPractice.epub))
-- **[Geometry in Lean 4](https://aitobit.github.io/math-books/MathBooks/Geometry/)** ([PDF](Year%201/Semester%202/Geometry_in_Lean_4.pdf)) ([Lean source](MathBooks/Geometry.lean)) ([Read](https://aitobit.github.io/math-books/read/geometry/)) ([EPUB](https://aitobit.github.io/math-books/read/geometry/Geometry.epub))
+- **[Geometry in Lean 4](https://aitobit.github.io/math-books/MathBooks/Geometry/)** ([PDF](Year%201/Semester%202/Geometry_in_Lean_4.pdf)) ([Lean source](MathBooks/Geometry.lean)) ([Read](https://aitobit.github.io/math-books/read/geometry/)) ([EPUB](https://aitobit.github.io/math-books/read/geometry/Geometry.epub)) ([Proof index](https://aitobit.github.io/math-books/verification/Geometry/))
 - **[Linear Algebra — From Vector Spaces to Tensors](https://aitobit.github.io/math-books/MathBooks/Operators/)** ([PDF](Year%201/Semester%202/Linear_Algebra_with_Lean4.pdf)) ([Lean source](MathBooks/Operators.lean)) ([Read](https://aitobit.github.io/math-books/read/operators/)) ([EPUB](https://aitobit.github.io/math-books/read/operators/Operators.epub))
 - **[Physics in Lean 4](https://aitobit.github.io/math-books/MathBooks/Physics/)** ([PDF](Year%201/Semester%202/Physics_in_Lean.pdf)) ([Lean source](MathBooks/Physics.lean)) ([Read](https://aitobit.github.io/math-books/read/physics/)) ([EPUB](https://aitobit.github.io/math-books/read/physics/Physics.epub))
 
@@ -90,7 +98,7 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 614 chapters, lessons and parts across 3,552 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 614 chapters, lessons and parts across 3,578 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
@@ -109,18 +117,35 @@ Open [the local reader](http://127.0.0.1:8000/read/) or [the local Verso edition
 
 The root build checks live proofs with Lean 4.36 and Mathlib and renders the independent listings. Each downloadable Year 4 archive includes its own executable Lean 4.28 source, Mathlib dependency and axiom audit. Run the verification commands in the extracted course directory to recheck those proofs. The [build script](tools/build.py) invokes `lake build :literateHtml`, adds the PDFs and reader assets, and checks the links. The structure follows [Terence Tao’s Analysis project](https://github.com/teorth/analysis) and uses [Verso literate programming](https://github.com/leanprover/verso/blob/v4.36.0/doc/UsersGuide/Literate.lean).
 
-### Check Statistics and Discrete Mathematics
+### Rebuild Geometry
 
-The three books contain 1,882 named Lean proofs, including auxiliary results and 959 solved exercises. Their proof indexes connect English claims to the printed pages, Lean declarations and axiom dependencies. The [Discrete Mathematics guide](Year%201/Semester%201/discrete/README.md) includes instructions for replaying the standalone project.
+Edit the [Verso manuscript](MathBooks/Geometry.lean). The PDF shares its English proofs and Lean listings. Install ReportLab and supply the fonts described in [the print tool](tools/print_year4.py). The site build checks the recorded pages and axiom dependencies.
+
+~~~sh
+python tools/print_first.py /path/to/fonts
+python tools/catalog.py
+lake build MathBooks.Geometry
+python tools/first_courses.py --update
+~~~
+
+### Check the first-year proof indexes
+
+Run these commands from the repository root to verify the named results and their transitive axiom dependencies.
+
+~~~sh
+lake build MathBooks.Discrete MathBooks.Statistics MathBooks.Calculus MathBooks.CalculusPractice
+python tools/first_year.py
+python tools/statistics_site.py
+python tools/check_discrete.py
+~~~
+
+The [additional workshops](Year%201/workshops) include the finite model behind the optical sorter, the independent three-toss experiment and fourteen problems about solutions, rank and operators. The build checks their 25 declarations separately. Read the [sorter](https://aitobit.github.io/math-books/verification/Discrete/workshop.html), [coin](https://aitobit.github.io/math-books/verification/Calculus/workshop.html) and [linear maps](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.html) workshops online.
+
+The three books contain 1,883 named Lean proofs, including auxiliary results and 959 solved exercises. Their proof indexes connect English claims to the printed pages, Lean declarations and axiom dependencies. The [Discrete Mathematics guide](Year%201/Semester%201/discrete/README.md) includes instructions for replaying the standalone project.
 
 [Statistics](MathBooks/Statistics.lean) proves the central limit theorem for the standardized sample mean and convergence of its probabilities at every real threshold (5.14–5.16). The observations are independent and identically distributed with finite second moment and strictly positive variance. The conclusions concern a limit. They give no fixed-sample error bound. Calculations using supplied Student, chi-square and F quantiles remain conditional on the corresponding sampling models. The [print sources and numerical laboratories](Year%201/Semester%201/Statistics_Print_Sources.zip) include 17 datasets, checks and the matched practice booklet sources.
 
-~~~sh
-lake build MathBooks.Discrete MathBooks.Statistics
-python tools/first_year.py
-~~~
-
-The site build also checks every result, publishes the proof indexes and supplies the source for each book on its reading page.
+[Calculus II print sources](Year%201/Semester%202/calculus) include the practice booklet and exercise credits. Use XeLaTeX twice on each main file. The [figure exporter](tools/export_year1_figures.py) prepares the chapter illustrations for the reader.
 
 ### Rebuild Linear Algebra
 
@@ -137,6 +162,18 @@ python tools/build.py
 ~~~
 
 The [report](Year%201/Semester%201/linear-algebra/verification.json) maps every named proof to its source line, PDF page and transitive axiom dependencies. Check the chapter scope notes for the exact hypotheses of the models used in applications.
+
+### Rebuild the Year 2 PDFs
+
+Install ReportLab 4.4.9 and put the regular and semibold TTFs of Source Sans 3 and Source Serif 4, plus JuliaMono Regular, in a font directory. The filenames are listed in [the typesetter](tools/print_year2.py). Then run
+
+~~~sh
+python tools/print_year2.py --fonts /path/to/fonts
+python tools/year2.py --update
+python tools/build.py
+~~~
+
+Review the page links and the proof index after a change. The ordinary web build uses the committed PDFs and does not require fonts or ReportLab.
 
 ### Rebuild From Vector Spaces to Tensors
 

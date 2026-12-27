@@ -38,6 +38,8 @@ def stage(out, report):
             '<a href="../../books/LinearAlgebra.pdf#page='+str(EDITION["verification"])+'">'
             'How to reproduce the checks</a></p>']
     page.extend([
+        '<p><a href="workshop.html">Further problems on rank and linear maps</a> · '
+        '17 supplementary declarations, listed separately.</p>',
         '<h2>Reproduce the check</h2>',
         f'<p>{escape(report["toolchain"])} · Mathlib <code>{report["revisions"]["mathlib"]}</code>. '
         'Verso renders the source. Lean checks the declarations in that source.</p>',
@@ -94,6 +96,10 @@ def stage(out, report):
         tools = (f'<nav class="study-nav" aria-label="Chapter {n}">'
                  f'<a href="verification/LinearAlgebra/#chapter-{n}">Proof index</a>'
                  f'<a href="read/linear-algebra/{n}/">Practice with hints</a></nav>')
+        parts = {"13": 1, "17": 2, "18": 7, "84": 10, "92": 11, "93": 12, "116": 13}
+        if n in parts:
+            tools += (f'<p><a href="verification/LinearAlgebra/workshop.html#part-{parts[n]}">'
+                      'Further problems on rank and linear maps · English solutions and Lean proofs</a></p>')
         if n in figures:
             file = f"linear-{n}.svg"
             shutil.copyfile(DIR / f"figure-{n}.svg", out / "books" / file)

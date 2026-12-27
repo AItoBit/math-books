@@ -21,7 +21,7 @@ PAGES = 159
 
 
 def dependencies():
-    return re.findall(r"^import (Mathlib[\w.]*)", SOURCE.read_text(encoding="utf-8"), re.M)
+    return re.findall(r"^(?:public )?import (Mathlib[\w.]*)", SOURCE.read_text(encoding="utf-8"), re.M)
 
 
 def inspect_project():
@@ -35,6 +35,22 @@ def inspect_project():
             return z.read(MODULE + "/" + path).decode("utf-8-sig")
         if src != read(MODULE + ".lean") or read("lean-toolchain").strip() != (ROOT / "lean-toolchain").read_text().strip():
             raise ValueError("Update the Functional Analysis archive")
+        manifest = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf-8"))
+        revision, = (dep["rev"] for dep in manifest["packages"] if dep["name"] == "mathlib")
+        if revision not in read("lakefile.toml"):
+            raise ValueError("Functional Analysis and the website must pin the same Mathlib")
+        raw = read(MODULE + "_Study.html").split("const chapters=", 1)[1]
+        decoder = json.JSONDecoder()
+        chapters, offset = decoder.raw_decode(raw)
+        embedded, _ = decoder.raw_decode(raw[offset:].removeprefix(", source="))
+        entries = [item for chapter in chapters for item in chapter["items"]]
+        if len(chapters) != CHAPTERS or embedded != src:
+            raise ValueError("The study reader has stale chapters or embedded source")
+        if [NAME + "." + it["name"] for it in entries] != names:
+            raise ValueError("Study reader and executable book differ")
+        practice = [it for it in entries if it["kind"] in {"Exercise", "Workshop"}]
+        if len(practice) != 51 or any(not it.get("hint") for it in practice):
+            raise ValueError("Missing practice hints")
         records = list(csv.DictReader(StringIO(read("verification/register.csv"))))
         check = json.loads(read("verification/check.json"))
         if hashlib.sha256(src.encode()).hexdigest() != check["sha256"]:
@@ -45,11 +61,14 @@ def inspect_project():
         pages = [int(x) for x in re.findall(r"^\[(?:Open page|Page) (\d+)\]", src, re.M)]
         if pages != list(range(8, 8 + CHAPTERS + COUNT)):
             raise ValueError("Incorrect page map")
-        for record in records:
+        for record, item in zip(records, entries, strict=True):
             name = record["Declaration"]
             line = int(record["Block starts"])
             end = int(record["Block ends"])
             body = "\n".join(src.splitlines()[line-1:end])
+            if (body != item["code"] or int(record["Page"]) != item["pg"] or
+                    not all(item.get(k) for k in ("statement", "proof", "note"))):
+                raise ValueError("Incomplete or stale study entry for " + name)
             if not re.search(r"^(?:lemma|theorem) " + name.split(".")[-1] + r"\b", body, re.M):
                 raise ValueError("Incorrect proof range for " + name)
             if set(check["axioms"][name]) - {"propext", "Classical.choice", "Quot.sound"}:
@@ -136,3 +155,18 @@ def illustrate(out, chapters):
                f'<figcaption>Figure {i} · {caption}</figcaption></figure>')
         result.append(body[:pos] + fig + body[pos:])
     return result
+
+
+def study_routes(titles):
+    routes = [
+        ("Certified iteration", "How small must the final step be?", [1, 2, 3, 4, 5], 150),
+        ("Banach space theory", "When can a single constant control a family?", [1, 2, 4, 5, 6, 7, 8], 151),
+        ("Best approximation", "How much noise can a projection remove?", [4, 5, 6, 9, 10, 11, 12], 148),
+        ("Operators and spectra", "What happens at the zero eigenvalue?", [5, *range(7, 17)], 153),
+    ]
+    blocks = []
+    for label, question, chapters, page in routes:
+        links = "".join(f'<li><a href="{i}/">{i}. {escape(titles[i-1])}</a></li>' for i in chapters)
+        blocks.append(f'<details><summary>{label}</summary><p>{question}</p><ol>{links}</ol>'
+                      f'<a href="../../study/FunctionalAnalysis/?page={page}">Try the final problem</a></details>')
+    return '<section class="study-paths"><h2>Four study routes</h2>' + "".join(blocks) + "</section>"

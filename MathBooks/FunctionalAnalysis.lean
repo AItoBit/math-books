@@ -1,20 +1,24 @@
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.Normed.Algebra.Spectrum
-import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.Normed.Module.RieszLemma
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Analysis.Normed.Algebra.Spectrum
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.Normed.Module.RieszLemma
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
+
+@[expose] public section
 
 noncomputable section
 namespace MathBooks.FunctionalAnalysis
@@ -509,7 +513,7 @@ Now $`d(Tu_n,Tp)\le qd(u_n,p)` tends to zero. But $`Tu_n=u_{n+1}` also converges
 theorem picardLimit [CompleteSpace X] (h : ContractingWith q T) (x : X) :
     ∃ p, T p = p ∧ Tendsto (fun n => T^[n] x) atTop (𝓝 p) ∧
     ∀ y, T y = y → y = p := by
-  letI : Nonempty X := ⟨x⟩
+  let : Nonempty X := ⟨x⟩
   exact ⟨h.fixedPoint T, h.fixedPoint_isFixedPt,
     h.tendsto_iterate_fixedPoint x, fun _ hy => h.fixedPoint_unique hy⟩
 
@@ -1059,8 +1063,7 @@ theorem normingReal (x : ℝ) (hx : x < 0) :
   · apply (operatorCriterion f 1 zero_le_one).mpr
     intro t
     simp [f]
-  · have h := testVector f 1 norm_one
-    simpa [f] using h
+  · simp [f]
   · simp [Real.norm_eq_abs, abs_of_neg hx]
 
 /-!
@@ -1206,7 +1209,7 @@ def commonLevel (T : ι → E →L[ℝ] F) (n : ℕ) : Set E :=
 lemma commonClosed (T : ι → E →L[ℝ] F) (n : ℕ) :
     IsClosed (commonLevel T n) := by
   unfold commonLevel
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   exact isClosed_iInter fun i =>
     isClosed_le (T i).continuous.norm continuous_const
 
@@ -2768,8 +2771,10 @@ theorem diagDomainLinear (x y : ℕ → ℝ) (a : ℝ)
   unfold inDomain
   rw [diagLinear]
   constructor
-  · simpa using (hx.1.const_smul a).add hy.1
-  · simpa using (hx.2.const_smul a).add hy.2
+  · change Tendsto (fun n => a • x n + y n) atTop (nhds 0)
+    simpa only [smul_zero, zero_add] using (hx.1.const_smul a).add hy.1
+  · change Tendsto (fun n => a • diagScale x n + diagScale y n) atTop (nhds 0)
+    simpa only [smul_zero, zero_add] using (hx.2.const_smul a).add hy.2
 
 /-!
 ### Lemma 15.3 — Cutting off a tail
@@ -2895,7 +2900,7 @@ theorem diagonalUnbounded (C : ℝ) :
   refine ⟨spikeAt k, spikeDomain k, ?_, k, ?_⟩
   · intro n
     by_cases h : n = k <;> simp [spikeAt, h]
-  · rw [diagScale, spikeAt, if_pos rfl, mul_one]
+  · rw [diagScale, spikeAt, ite_eq_left rfl, mul_one]
     exact lt_of_lt_of_le (by linarith : C < (k : ℝ) + 1) (le_abs_self _)
 
 /-!
@@ -3288,7 +3293,7 @@ Show that the zero eigenspace of the zero operator on $`H` is all of $`H`.
 theorem allZeroModes :
     Module.End.eigenspace (0 : Module.End ℝ H) 0 = ⊤ := by
   ext x
-  simp [Module.End.mem_eigenspace_iff]
+  simp
 end
 
 /-!
@@ -3311,7 +3316,7 @@ theorem truncationGap (k m : ℕ) (h : k < m) :
     let x := fun n : ℕ => 1 / ((n : ℝ) + 1)
     diagScale (cutTail x m) k - diagScale (cutTail x k) k = 1 := by
   dsimp [diagScale, cutTail]
-  rw [if_pos h, if_neg (lt_irrefl k)]
+  rw [ite_eq_left h, ite_eq_right (lt_irrefl k), mul_zero, sub_zero]
   field_simp
 
 end MathBooks.FunctionalAnalysis

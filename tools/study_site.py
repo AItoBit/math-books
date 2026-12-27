@@ -8,6 +8,7 @@ from zipfile import ZipFile
 
 from third_year_figures import EXTRA, FIGURES, svg
 from third_year import ROOT
+from loops_figures import PANELS
 
 
 def stage_courses(out, data):
@@ -20,6 +21,8 @@ def stage_courses(out, data):
         recorded = json.loads(archive.read("Year3/axioms.json"))
         if {"MathBooks." + n: a for n, a in recorded.items()} != data["axioms"]:
             raise ValueError("The study reader has stale axiom reports")
+        if json.loads(archive.read("Year3/Loops-constructions.json")) != data["constructions"]:
+            raise ValueError("Refresh the Loops constructions in the study project")
         for m in books:
             file = "MathBooks/" + m + ".lean"
             raw = archive.read("Year3/" + file)
@@ -59,6 +62,11 @@ def stage_courses(out, data):
                 sha256(source.encode()).hexdigest() != route["source"] or
                 len(route["chapters"]) != len(chapters)):
             raise ValueError(f"Regenerate {m} with tools/print_courses.py")
+        if m == "Loops":
+            for key, group in (("theorems", "names"), ("constructions", "constructions")):
+                listed = [n for c in chapters for n in c[group]]
+                if list(route[key]) != listed or not all(1 < p < route["index"] for p in route[key].values()):
+                    raise ValueError("Refresh the Loops declaration map")
         shutil.copyfile(pdf, out / "books" / pdf.name)
         (out / "books" / (m + ".svg")).write_text(svg(m),encoding="utf-8")
         figure, caption, desc = FIGURES[m]
@@ -92,9 +100,21 @@ def stage_courses(out, data):
                 deps = data["axioms"]["MathBooks."+m+"."+n]
                 page.append(f'<dt><code>{escape(n)}</code></dt><dd>{", ".join(deps) or "None"}</dd>')
             page.append("</dl>")
+            if ch.get("constructions"):
+                page.append("<h4>Constructions checked separately</h4><dl>")
+                for name in ch["constructions"]:
+                    deps = data["constructions"]["MathBooks.Loops." + name]
+                    page.append(f'<dt><code>{escape(name)}</code></dt><dd>{", ".join(deps) or "None"}</dd>')
+                page.append("</dl>")
             resources = (f'<nav class="study-nav" aria-label="Chapter {i}">' +
                          link(pg,f"Page {pg}") + f'<a href="verification/#{m}-{i}">'
                          f'{len(ch["names"])} results</a></nav>')
+            if m == "Loops" and i in PANELS:
+                title, description = PANELS[i]
+                filename = f"LoopsCh{i}.svg"
+                (out / "books" / filename).write_text(svg(filename[:-4]), encoding="utf-8")
+                resources += (f'<figure class="study-figure"><img src="books/{filename}" '
+                              f'alt="{escape(title)}"><figcaption>{escape(description)}</figcaption></figure>')
             if i == figure:
                 resources += (f'<figure class="study-figure"><img src="books/{m}.svg" '
                               f'alt="{escape(caption)}"><figcaption>{escape(desc)}</figcaption></figure>')

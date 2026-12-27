@@ -37,7 +37,7 @@ needed to follow the arguments. Standard results on real intervals,
 compactness and continuous maps are named where they enter. You can read
 the English proofs straight through before opening a Lean listing.
 
-Notation. Write I for the closed interval [0,1]. A path from x to y is
+Notation. Write I for the closed interval from 0 to 1. A path from x to y is
 a continuous map γ from I with γ(0) = x and γ(1) = y. A loop at x has
 y = x. To deform γ into δ relative to their endpoints, give a continuous
 map H on I × I with H(0,t) = γ(t), H(1,t) = δ(t), H(s,0) = x and
@@ -167,7 +167,7 @@ theorem turns_reverse (a : FundamentalGroup (AddCircle p) x) :
   have h : AddCircle.windingNumber a⁻¹ = -AddCircle.windingNumber a :=
     congrArg Multiplicative.toAdd (map_inv (AddCircle.windingNumberIso x) a)
   refine ⟨h, fun ha ↦ ?_⟩
-  have he := (congrArg AddCircle.windingNumber ha).trans h
+  have he := (congrArg (fun z ↦ AddCircle.windingNumber z) ha).trans h
   omega
 
 /-!
@@ -693,7 +693,7 @@ different quotients.
 
 theorem square_surface_properties : CompactSpace GluedSquare ∧ PathConnectedSpace GluedSquare := by
   have hq : IsQuotientMap sew := isQuotientMap_quot_mk
-  letI : PathConnectedSpace I := isPathConnected_iff_pathConnectedSpace.mp
+  let _ : PathConnectedSpace I := isPathConnected_iff_pathConnectedSpace.mp
     ((convex_Icc (0 : ℝ) 1).isPathConnected ⟨0, by simp⟩)
   exact ⟨hq.surjective.compactSpace hq.continuous,
     hq.surjective.pathConnectedSpace hq.continuous⟩
@@ -705,7 +705,7 @@ residues modulo one agree. The target needs no topology.
 
 Hint. Replace every occurrence of 1 by 0 to work in the half-open interval.
 
-Solution. A point less than 1 is already its own representative in [0,1).
+Solution. A point strictly below 1 already represents its own residue.
 Replace 1 by 0. This preserves both the residue and the function value.
 Two such representatives differ by an integer of absolute value less than
 one, hence coincide. Their function values therefore agree.
@@ -713,7 +713,7 @@ one, hence coincide. Their function values therefore agree.
 
 theorem ends_determine_residue {Y : Type*} (f : I → Y) (hf : f 0 = f 1)
     {s t : I} (h : ((s : ℝ) : AddCircle (1 : ℝ)) = (t : ℝ)) : f s = f t := by
-  letI : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
+  let _ : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
   have rep (u : I) : ∃ v : I, (v : ℝ) ∈ Ico (0 : ℝ) (0 + 1) ∧
       ((v : ℝ) : AddCircle (1 : ℝ)) = (u : ℝ) ∧ f v = f u := by
     rcases u.2.2.lt_or_eq with hu | hu
@@ -734,7 +734,8 @@ product of two unit circles.
 Proof. Send each coordinate to its residue modulo one. The resulting pair
 is continuous and has equal values on both pairs of opposite edges, so it
 descends to a continuous map from the quotient. Each residue has a
-representative in [0,1). Choosing one in each coordinate proves surjectivity.
+representative t with 0 ≤ t < 1. Choosing one in each coordinate proves
+surjectivity.
 
 Suppose two representatives have the same pair of residues. Keeping the
 second coordinate fixed, apply the exercise to the quotient projection as
@@ -751,7 +752,7 @@ Chapter 11 computes the fundamental group of the resulting product.
 -/
 
 theorem sewn_square_is_torus : Nonempty (GluedSquare ≃ₜ Circle × Circle) := by
-  letI : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
+  let _ : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
   let c : I → AddCircle (1 : ℝ) := fun t ↦ ((t : ℝ) : AddCircle (1 : ℝ))
   have hc : Continuous c := (AddCircle.continuous_mk' (1 : ℝ)).comp continuous_subtype_val
   have he : c 0 = c 1 := (AddCircle.coe_period (1 : ℝ)).symm
@@ -777,7 +778,7 @@ theorem sewn_square_is_torus : Nonempty (GluedSquare ≃ₜ Circle × Circle) :=
     obtain ⟨a, rfl⟩ := hs x
     obtain ⟨b, rfl⟩ := hs y
     exact ⟨sew (a, b), hgq a b⟩
-  letI : CompactSpace GluedSquare := square_surface_properties.1
+  let _ : CompactSpace GluedSquare := square_surface_properties.1
   let e := Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective g ⟨hinj, hsurj⟩) hg
   let u := AddCircle.homeomorphCircle (one_ne_zero : (1 : ℝ) ≠ 0)
   exact ⟨e.trans (u.prodCongr u)⟩
@@ -989,7 +990,7 @@ theorem deck_orbit_criterion [PathConnectedSpace E] [LocallyPathConnectedSpace E
     refine ⟨⟨g, hproj⟩, hg, ?_⟩
     intro k hk
     have he := hp.eq_of_comp_eq k.val.continuous g.continuous
-      (k.property.trans hproj.symm) a (hk.trans hg.symm)
+      ((show p ∘ k.val = p from k.property).trans hproj.symm) a (hk.trans hg.symm)
     exact Subtype.ext (Homeomorph.ext (fun u ↦ congrFun he u))
 
 end Covers
@@ -1423,7 +1424,7 @@ calculation in Chapter 1 demonstrates.
 
 theorem interval_classes (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
     [PathConnectedSpace Y] : SingleClass X I ∧ SingleClass I Y := by
-  letI : ContractibleSpace I := interval_line_contract.1
+  let _ : ContractibleSpace I := interval_line_contract.1
   exact ⟨into_contractible X I, from_contractible I Y⟩
 
 end Deforming
@@ -1490,7 +1491,7 @@ the entire subset to that point and use simple connectedness.
 
 theorem paths_in_convex {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {A : Set V} (ha : Convex ℝ A) {x y : A} (p q : Path x y) : p.Homotopic q := by
-  letI : ContractibleSpace A := ha.contractibleSpace ⟨x, x.property⟩
+  let _ : ContractibleSpace A := ha.contractibleSpace ⟨x, x.property⟩
   exact paths_in_simple_space p q
 
 /-!
@@ -1500,8 +1501,8 @@ Hint. Cross two straight lines and examine a midpoint.
 
 Solution. The coordinate axes in the plane are star-shaped at zero.
 Any segment from zero to an axis point has a zero coordinate throughout.
-The endpoints (1,0) and (0,1) belong to
-the union, but their midpoint (1/2, 1/2) lies on neither axis.
+The points (1,0) and (0,1) belong to the union. Their midpoint
+(1/2, 1/2) lies on neither axis.
 -/
 
 theorem crossed_axes :
@@ -1534,7 +1535,7 @@ and a pause remain, which contract by Chapter 7.
 theorem star_simple {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {A : Set V} {c : V} (hc : c ∈ A) (ha : StarConvex ℝ c A) :
     SimplyConnectedSpace A := by
-  letI : ContractibleSpace A := ha.contractibleSpace ⟨c, hc⟩
+  let _ : ContractibleSpace A := ha.contractibleSpace ⟨c, hc⟩
   infer_instance
 
 /-!
@@ -1557,8 +1558,7 @@ Theorem. At any two points of a path-connected space the fundamental
 groups are isomorphic.
 
 Proof. Choose a connecting path and apply the construction above. The
-conclusion asserts existence. A second connecting path can change the
-transport by conjugation with the loop made from the two paths.
+conclusion asserts existence. It does not specify which connecting path to use.
 -/
 
 theorem fundamental_group_independent_of_basepoint [PathConnectedSpace X] (x y : X) :
@@ -1570,7 +1570,7 @@ A continuous map f sends a loop based at x to the loop obtained by
 applying f at each time, now based at f(x). Applying f to a homotopy
 preserves the endpoint condition, so this acts on classes. It preserves
 products because f acts on values while the two clocks act on time.
-We denote this group homomorphism by f∗.
+The symbol f∗ denotes this induced group homomorphism.
 
 Lemma. The identity map induces the identity on the fundamental group.
 
@@ -1611,8 +1611,8 @@ Hint. Keep the point i(x) as the base point in the larger space.
 
 Solution. The induced composite is the identity by the theorem. If two
 classes have equal images under i, applying r recovers their equality.
-The equality r(i(x)) = x identifies the final
-base point with the one we started from.
+The equality r(i(x)) = x identifies the final base point with the one
+we started from.
 -/
 
 theorem retract_induced_injective (i : C(X, Y)) (r : C(Y, X))
@@ -1627,7 +1627,7 @@ theorem retract_induced_injective (i : C(X, Y)) (r : C(Y, X))
   rw [induced_composition, induced_composition, hab]
 
 /-!
-Exercise. Under the same retraction hypothesis, prove that r induces
+Exercise. Suppose r after i is the identity on X. Prove that r induces
 a surjection from the group based at i(x).
 
 Hint. To lift a loop in X, use i.
@@ -1818,7 +1818,7 @@ Solution. The path with angle πt is continuous, starts at 1 and squares
 to the given path by addition of angles. Uniqueness forces every lift
 starting at 1 to be this one. At t equal to one its angle is π, the point
 opposite 1. Yet the projected endpoint has angle 2π and is 1. This gives
-a closed journey whose lift is open.
+a closed journey whose lift has distinct endpoints.
 -/
 
 theorem half_turn_lift :
@@ -1836,7 +1836,7 @@ theorem half_turn_lift :
     (funext fun t ↦ (hΓ.1 t).trans (he t).symm) 0 (hΓ.2.trans hz.symm)
 
 /-!
-Lemma. Every lift in the exercise ends at the half turn and therefore
+Lemma. Every lift in the exercise starts at 1, ends at the half turn and
 fails to close, even though its projection returns to 1.
 
 Proof. Compare it with the path of angle πt using the uniqueness just
@@ -1926,7 +1926,6 @@ Hint. Lift the homotopy between projected loops.
 Solution. If projected loops are homotopic, lift their deformation from
 the common starting point. The endpoint argument makes the original
 loops homotopic, proving injectivity.
-
 -/
 
 open CategoryTheory
@@ -1955,8 +1954,9 @@ theorem covering_endpoint_bijection {p : E → X} (hp : IsCoveringMap p) {x y : 
   hp.monodromy_bijective γ
 
 /-!
-Exercise. Let a and b be paths from x to y. Starting at e over x, follow
-a and return along the reverse of b. Prove that the lift closes exactly
+Exercise. Let a and b be endpoint-preserving homotopy classes of paths
+from x to y. Starting at e over x, follow a representative of a and
+return along the reverse of a representative of b. Prove that the lift closes exactly
 when the lifts of a and b from e have the same endpoint.
 
 Hint. Apply the return transport to both endpoints.
@@ -1974,8 +1974,8 @@ theorem return_test {p : E → X} (hp : IsCoveringMap p) {x y : X}
     (a b : Path.Homotopic.Quotient x y) (e : p ⁻¹' {x}) :
     hp.monodromy (a.trans b.symm) e = e ↔ hp.monodromy a e = hp.monodromy b e := by
   have cancel : hp.monodromy b.symm (hp.monodromy b e) = e := by
-    rw [← hp.monodromy_trans_apply, Path.Homotopic.Quotient.trans_symm, hp.monodromy_refl]
-    rfl
+    simpa only [Path.Homotopic.Quotient.trans_symm, hp.monodromy_refl, id_eq] using
+      (hp.monodromy_trans_apply b b.symm e).symm
   rw [hp.monodromy_trans_apply]
   exact ⟨fun h ↦ (covering_endpoint_bijection hp b.symm).1 (h.trans cancel.symm),
     fun h ↦ by rw [h, cancel]⟩
@@ -2083,9 +2083,10 @@ theorem induced_range_le_of_lift {p : E → X} (hp : IsCoveringMap p)
 A locally path-connected space has arbitrarily small open path-connected
 neighborhoods around every point.
 
-Theorem. For a path-connected, locally path-connected domain A, a pointed
-map f into the base lifts uniquely to a prescribed point e if and only if
-its induced subgroup lies in the covering subgroup at e.
+Theorem. Let A be path connected and locally path connected. Take a
+continuous map f from A to the base and points a and e with p(e) = f(a).
+A unique lift carrying a to e exists if and only if the induced subgroup
+of f at a lies in the covering subgroup at e.
 
 Proof. The lemma gives necessity. For sufficiency, join a to the
 argument by a path, lift its image from e and take the endpoint. Traverse
@@ -2326,7 +2327,7 @@ noncomputable def circle_fundamental_group (x : Circle) :
 Lemma. The circle cannot be a retract of a simply connected space.
 
 Proof. An inclusion with a left inverse induces an injection by Chapter 8.
-The target group has one element. The circle group has distinct classes
+The target group has one element. The circle has distinct loop classes
 corresponding to zero and one, so no such injection exists.
 -/
 
@@ -2448,7 +2449,7 @@ theorem torus_loops_commute (x y : Circle)
   rw [map_mul, map_mul, mul_comm]
 
 /-!
-Example. Two torus journeys each travel a total of three positive turns.
+Example. Two torus loops have coordinate windings that add to three.
 One has winding pair (2,1) and the other has pair (1,2). Exhibit two such
 classes at an arbitrary base point and prove they are distinct.
 
@@ -2470,7 +2471,8 @@ theorem torus_three_turns (x y : Circle) :
   let n := (Multiplicative.ofAdd (1 : ℤ), Multiplicative.ofAdd (2 : ℤ))
   refine ⟨e.symm m, e.symm n, e.apply_symm_apply m, e.apply_symm_apply n, ?_⟩
   intro h
-  have he : (2 : ℤ) = 1 := congrArg (fun v ↦ v.1.toAdd) (e.symm.injective h)
+  have he : (2 : ℤ) = 1 :=
+    congrArg (fun v : Multiplicative ℤ × Multiplicative ℤ ↦ v.1.toAdd) (e.symm.injective h)
   norm_num at he
 
 /-!
@@ -2486,16 +2488,14 @@ conclusions concern the very same homomorphism.
 
 theorem homeomorphism_on_loops {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
     (e : A ≃ₜ B) (x : A) :
-    Function.Bijective (FundamentalGroup.map e.toContinuousMap x) := by
-  have h₁ : e.symm.toContinuousMap.comp e.toContinuousMap = ContinuousMap.id A := by
-    ext a
-    exact e.symm_apply_apply a
-  have h₂ : e.toContinuousMap.comp e.symm.toContinuousMap = ContinuousMap.id B := by
-    ext b
-    exact e.apply_symm_apply b
-  refine ⟨retract_induced_injective _ _ h₁ x, ?_⟩
-  have h := retract_induced_surjective _ _ h₂ (e x)
-  change Function.Surjective (FundamentalGroup.map e.toContinuousMap (e.symm (e x))) at h
+    Function.Bijective (FundamentalGroup.map (⟨e, e.continuous⟩ : C(A, B)) x) := by
+  let f : C(A, B) := ⟨e, e.continuous⟩
+  let g : C(B, A) := ⟨e.symm, e.symm.continuous⟩
+  have h₁ : g.comp f = ContinuousMap.id A := ContinuousMap.ext fun a ↦ e.symm_apply_apply a
+  have h₂ : f.comp g = ContinuousMap.id B := ContinuousMap.ext fun b ↦ e.apply_symm_apply b
+  refine ⟨retract_induced_injective f g h₁ x, ?_⟩
+  have h := retract_induced_surjective g f h₂ (e x)
+  change Function.Surjective (FundamentalGroup.map f (e.symm (e x))) at h
   rw [e.symm_apply_apply] at h
   exact h
 
@@ -2508,7 +2508,7 @@ Hint. Which of the two maps from the original square can you invert after
 passing to equivalence classes?
 
 Solution. Sewing alone forgets which edge a representative occupied.
-The two circle coordinates, by contrast, agree precisely on the classes
+The two circle coordinates agree precisely on the classes
 identified by sewing. Chapter 4 gives a homeomorphism e from the quotient
 to the product. Send the chosen point q to e(q) and carry each loop through
 e. The preceding theorem makes this homomorphism an isomorphism. Now apply
@@ -2520,7 +2520,8 @@ with addition in each integer coordinate.
 theorem sewn_square_fundamental_group (q : GluedSquare) :
     Nonempty (FundamentalGroup GluedSquare q ≃* Multiplicative ℤ × Multiplicative ℤ) := by
   obtain ⟨e⟩ := sewn_square_is_torus
-  let f := MulEquiv.ofBijective (FundamentalGroup.map e.toContinuousMap q)
+  let m : C(GluedSquare, Circle × Circle) := ⟨e, e.continuous⟩
+  let f := MulEquiv.ofBijective (FundamentalGroup.map m q)
     (homeomorphism_on_loops e q)
   exact ⟨f.trans (torus_fundamental_group (e q).1 (e q).2)⟩
 
@@ -2529,7 +2530,7 @@ end Shapes
 /-!
 ## 12. Free groups and the index of a subgroup
 
-A loop on the product torus is determined by two integer counts. The
+A based loop class on the product torus is determined by two integers. The
 group we meet next also records order. In a word, adjacent inverse
 letters cancel. A letter cannot jump past a different letter to find its
 inverse. This simple rule leads to the geometry of paths in a graph.
@@ -2564,9 +2565,10 @@ edges outside the tree.
 
 For each positive letter edge outside the tree, go from the root to its
 start along the tree, cross it and return along the tree. Every closed
-walk is a product of these loops and their inverses, by inserting a tree
+walk is a product of these loops and their inverses. Insert a tree
 return and its reverse at each intermediate vertex. Tree edges contribute
-nothing. Conversely reading only the traversals of edges outside the tree
+nothing because each resulting excursion in a tree reduces to a pause.
+Conversely, reading only the traversals of edges outside the tree
 respects cancellation and recovers each proposed generator as one
 distinct symbol. A reduced nonempty word in these symbols therefore
 cannot represent the identity. Generation and absence of relations give
@@ -2584,7 +2586,7 @@ theorem subgroup_of_free_is_free [IsFreeGroup G] (H : Subgroup G) : IsFreeGroup 
   H.isFreeGroupOfIsFreeGroup
 
 /-!
-Lemma. Each such subgroup admits a free basis, including when the
+Lemma. Each subgroup of a free group admits a free basis, even when the
 generating alphabet of the original group is infinite.
 
 Proof. A group is free when it admits a basis with the universal property
@@ -2598,7 +2600,10 @@ theorem subgroup_has_free_basis [IsFreeGroup G] (H : Subgroup G) :
 
 /-!
 Lemma. A subgroup of finite index k in a group generated by d elements
-has a finite generating set of at most kd elements.
+has a finite generating set of at most kd elements. Here a set generates
+a group if products of its elements and their inverses give every element.
+In Lean the subgroup generated by a set is called its closure, and the
+symbol ⊤ denotes the whole group.
 
 Proof. Pick a representative r for each right coset, choosing one for
 H itself to be the identity. For every generator a and representative r
@@ -2630,7 +2635,8 @@ theorem finite_index_subgroup_is_finitely_generated (H : Subgroup G)
 
 /-!
 Lemma. Write rank for the smallest size of a finite generating set.
-The subgroup rank is at most the index times the ambient rank.
+For a finite-index subgroup of a finitely generated group, the subgroup
+rank is at most the index times the ambient rank.
 
 Proof. Choose an ambient generating set of minimum size. The constructed
 set in the subgroup has at most the stated size, and the minimum inside
@@ -2647,7 +2653,7 @@ suffice for a subgroup of index three? Do we need the group to be free?
 
 Hint. Use the specified generating set even if it is redundant.
 
-Solution. Each of three representatives combines with either of two
+Solution. Each of the three representatives combines with either of two
 generators. The resulting six elements generate, possibly with repetitions
 or identity elements. Thus at most six suffice. Only the group laws and
 the two finite counts entered the bound.

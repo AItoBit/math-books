@@ -118,10 +118,11 @@ _COVERS = {
         "help explain when a topology admits a metric.",
     ),
     "Loops": (
-        "Loops and Coverings",
-        "Count the turns of a loop, lift a path to another space and build a surface "
-        "by identifying edges of a square. These constructions relate the geometry "
-        "of covering spaces to subgroups of the fundamental group.",
+        "Loops, Surfaces and Coverings",
+        "How can two walks finish at the same point yet differ by a full turn? "
+        "Lift a loop to the line, sew a square into a torus and use two winding "
+        "numbers to classify its loops. Each chapter pairs a diagram with worked "
+        "problems and Lean proofs.",
     ),
     "Equations": (
         "Differential Equations",

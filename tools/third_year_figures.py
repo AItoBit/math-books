@@ -1,6 +1,7 @@
 """The same vector figures are used by the printed and web editions."""
 from math import cos, sin, pi, exp
 from html import escape
+import loops_figures
 
 INK, SEA, RUST, GRID = "#153744", "#08736e", "#ae4229", "#c5d8d7"
 FIGURES = {
@@ -42,7 +43,9 @@ def drawing(module):
     def arc(x, y, radius):
         line([(x + radius*cos(j*pi/64), y + radius*sin(j*pi/64)) for j in range(129)], SEA)
 
-    if module == "ProbabilityPanel":
+    if module.startswith("LoopsCh"):
+        loops_figures.draw(int(module[7:]), line, dot, label, INK, SEA, RUST, GRID)
+    elif module == "ProbabilityPanel":
         label(18, 19, "Stage")
         label(379, 19, "Point")
         for i in range(7):
@@ -195,7 +198,7 @@ def drawing(module):
             label(57,121-48*n,str(n))
         label(63,132,"0")
         label(345,132,"time 1")
-        label(103,21,"Lifted angle")
+        label(103,21,"Height in turns")
     elif module == "Equations":
         for y in (22, 68, 114):
             line([(46,y),(414,y)],GRID)
@@ -258,7 +261,10 @@ def drawing(module):
 
 
 def svg(module):
-    _, title, desc = (EXTRA if module.endswith("Panel") else FIGURES)[module.removesuffix("Panel")]
+    if module.startswith("LoopsCh"):
+        title, desc = loops_figures.PANELS[int(module[7:])]
+    else:
+        _, title, desc = (EXTRA if module.endswith("Panel") else FIGURES)[module.removesuffix("Panel")]
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 146" role="img">',
            f'<title>{escape(title)}</title><desc>{escape(desc)}</desc>',
            '<rect width="450" height="146" fill="#ffffff"/>']

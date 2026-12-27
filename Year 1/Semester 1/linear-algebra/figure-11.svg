@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Only the line y=x contains the origin. Translating up by one loses closure under scalar multiplication by zero.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M51.00 195.00L51.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M75.67 195.00L75.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M100.33 195.00L100.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M125.00 195.00L125.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M149.67 195.00L149.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M174.33 195.00L174.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 182.00L446.00 182.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M199.00 195.00L199.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 157.33L446.00 157.33" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M223.67 195.00L223.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 132.67L446.00 132.67" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M248.33 195.00L248.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 108.00L446.00 108.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M273.00 195.00L273.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 83.33L446.00 83.33" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M297.67 195.00L297.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 58.67L446.00 58.67" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M322.33 195.00L322.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 34.00L446.00 34.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M347.00 195.00L347.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M371.67 195.00L371.67 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M396.33 195.00L396.33 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M421.00 195.00L421.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 132.67L446.00 132.67" stroke="#162F43" stroke-width="0.9"/>
+<path d="M223.67 195.00L223.67 15.00" stroke="#162F43" stroke-width="0.9"/>
+<text x="457" y="136.66666666666669" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">x</text>
+<text x="223.66666666666666" y="12" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">y</text>
+<path d="M174.33 182.00L297.67 58.67" stroke="#006D68" stroke-width="2.4"/>
+<path d="M174.33 157.33L297.67 34.00" stroke="#B6432C" stroke-width="2.4"/>
+<circle cx="223.66666666666666" cy="132.66666666666669" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="252.66666666666666" y="126.66666666666667" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(0, 0)</text>
+<circle cx="223.66666666666666" cy="108.0" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="252.66666666666666" y="120.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(0, 1)</text>
+</svg>

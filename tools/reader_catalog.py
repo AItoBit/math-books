@@ -16,9 +16,10 @@ _COVERS = {
     ),
     "LinearAlgebra": (
         "Linear Algebra",
-        "The same matrix can encode a system of equations, a change of coordinates or a "
-        "model for data. This first companion connects these viewpoints through selected "
-        "arguments about spectra, approximation and exact computation.",
+        "How many unknowns can five equations determine? Start with row operations, "
+        "then use kernels and rank to explain the answer. Follow seven reading routes "
+        "through 120 chapters, 72 workshops and 624 exercises with hints, solutions "
+        "and Lean 4 proofs.",
     ),
     "RealAnalysis": (
         "Real Analysis",

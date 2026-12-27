@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>I−2P for horizontal projection P reflects across the vertical axis. The midpoint lies on that axis.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M51.00 195.00L51.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M88.00 195.00L88.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M125.00 195.00L125.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M162.00 195.00L162.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M199.00 195.00L199.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M236.00 195.00L236.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 182.00L446.00 182.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M273.00 195.00L273.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 145.00L446.00 145.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M310.00 195.00L310.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 108.00L446.00 108.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M347.00 195.00L347.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 71.00L446.00 71.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M384.00 195.00L384.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 34.00L446.00 34.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M421.00 195.00L421.00 15.00" stroke="#C4D7DC" stroke-width="0.5"/>
+<path d="M26.00 182.00L446.00 182.00" stroke="#162F43" stroke-width="0.9"/>
+<path d="M236.00 195.00L236.00 15.00" stroke="#162F43" stroke-width="0.9"/>
+<text x="457" y="186.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">x</text>
+<text x="236.0" y="12" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">y</text>
+<path d="M236.00 182.00L347.00 34.00" stroke="#006D68" stroke-width="2.4"/>
+<path d="M236.00 182.00L125.00 34.00" stroke="#B6432C" stroke-width="2.4"/>
+<path d="M125.00 34.00L347.00 34.00" stroke="#33649D" stroke-width="2.4"/>
+<circle cx="347.0" cy="34.0" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="372.0" y="28.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(3, 4)</text>
+<circle cx="125.0" cy="34.0" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="100.0" y="46.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(-3, 4)</text>
+<circle cx="236.0" cy="34.0" r="3" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="261.0" y="28.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(0, 4)</text>
+</svg>

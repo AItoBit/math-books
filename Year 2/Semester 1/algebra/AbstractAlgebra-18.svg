@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Two quarter turns send (1, 0) to (−1, 0). The middle point is (0, 1).</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M81.00 147.00L391.00 147.00" stroke="#C4D7DC" stroke-width="1.6"/>
+<path d="M236.00 187.00L236.00 24.00" stroke="#C4D7DC" stroke-width="1.6"/>
+<path d="M236.00 147.00L318.00 147.00" stroke="#006D68" stroke-width="2.6"/>
+<circle cx="318" cy="147" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="318" y="170" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">(1, 0)</text>
+<path d="M236.00 147.00L236.00 65.00" stroke="#B6432C" stroke-width="2.6"/>
+<circle cx="236" cy="65" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="236" y="49" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">(0, 1)</text>
+<path d="M236.00 147.00L154.00 147.00" stroke="#162F43" stroke-width="2.6"/>
+<circle cx="154" cy="147" r="3.5" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="154" y="170" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">(−1, 0)</text>
+</svg>

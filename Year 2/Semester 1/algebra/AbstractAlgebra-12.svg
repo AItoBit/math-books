@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Conjugation fixes the horizontal axis and exchanges the two marked points.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M50.00 105.00L422.00 105.00" stroke="#C4D7DC" stroke-width="1.6"/>
+<path d="M176.00 194.00L176.00 16.00" stroke="#C4D7DC" stroke-width="1.6"/>
+<path d="M210.00 173.00L210.00 37.00" stroke="#B6432C" stroke-width="1.6"/>
+<circle cx="210" cy="173" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="257" y="166" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(1, -2)</text>
+<circle cx="210" cy="105" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="257" y="98" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(1, 0)</text>
+<circle cx="210" cy="37" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="257" y="30" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(1, 2)</text>
+<text x="359" y="125" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">Fixed line</text>
+</svg>

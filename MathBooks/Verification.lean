@@ -17,7 +17,7 @@ The English explanations and figures require human review.
 ## Course index
 
  * [Analysis on Manifolds](MathBooks/Manifolds/) — 14 lessons and 43 proofs
- * [Abstract Algebra](MathBooks/AbstractAlgebra/) — 18 lessons and 54 proofs
+ * [Abstract Algebra](MathBooks/AbstractAlgebra/) — 18 lessons and [109 proofs](verification/AbstractAlgebra/)
  * [Probability](MathBooks/FiniteProbability/) — 15 lessons and 49 proofs
  * [Complex Analysis](MathBooks/ComplexPlane/) — 14 lessons and 42 proofs
  * [Numerical Linear Algebra](MathBooks/NumericalLinearAlgebra/) — 15 lessons and 47 proofs

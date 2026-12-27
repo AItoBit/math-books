@@ -25,28 +25,28 @@
 
 ## [Abstract Algebra](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/)
 
-[23 pages](AbstractAlgebra.pdf) · [Lean source](../../MathBooks/AbstractAlgebra.lean)
+[53 pages](AbstractAlgebra.pdf) · [Lean source](../../MathBooks/AbstractAlgebra.lean) · [Proof index](https://aitobit.github.io/math-books/verification/AbstractAlgebra/) · [Standalone project](https://aitobit.github.io/math-books/verification/AbstractAlgebra/AbstractAlgebra.zip) · [Reading guide](algebra/README.md)
 
 | Chapter | Verso | PDF | Lean |
 | --- | --- | --- | --- |
-| 1. Undoing a product | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=1) | [p. 3](AbstractAlgebra.pdf#page=3) | [Source](../../MathBooks/AbstractAlgebra.lean#L21) |
-| 2. Inverses and order | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=2) | [p. 4](AbstractAlgebra.pdf#page=4) | [Source](../../MathBooks/AbstractAlgebra.lean#L80) |
-| 3. Recognizing subgroups | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=3) | [p. 5](AbstractAlgebra.pdf#page=5) | [Source](../../MathBooks/AbstractAlgebra.lean#L126) |
-| 4. Homomorphisms and kernels | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=4) | [p. 6](AbstractAlgebra.pdf#page=6) | [Source](../../MathBooks/AbstractAlgebra.lean#L192) |
-| 5. Fibres and cosets | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=5) | [p. 7](AbstractAlgebra.pdf#page=7) | [Source](../../MathBooks/AbstractAlgebra.lean#L250) |
-| 6. Descending to a quotient | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=6) | [p. 8](AbstractAlgebra.pdf#page=8) | [Source](../../MathBooks/AbstractAlgebra.lean#L315) |
-| 7. Actions and stabilizers | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=7) | [p. 9](AbstractAlgebra.pdf#page=9) | [Source](../../MathBooks/AbstractAlgebra.lean#L381) |
-| 8. Integer ideals | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=8) | [p. 10](AbstractAlgebra.pdf#page=10) | [Source](../../MathBooks/AbstractAlgebra.lean#L451) |
-| 9. Coprimality certificates | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=9) | [p. 11](AbstractAlgebra.pdf#page=11) | [Source](../../MathBooks/AbstractAlgebra.lean#L519) |
-| 10. Polynomial evaluation | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=10) | [p. 12](AbstractAlgebra.pdf#page=12) | [Source](../../MathBooks/AbstractAlgebra.lean#L588) |
-| 11. Arithmetic in a quadratic extension | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=11) | [p. 13](AbstractAlgebra.pdf#page=13) | [Source](../../MathBooks/AbstractAlgebra.lean#L656) |
-| 12. Fixed points and symmetry | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=12) | [p. 14](AbstractAlgebra.pdf#page=14) | [Source](../../MathBooks/AbstractAlgebra.lean#L722) |
-| 13. Splitting a linear projection | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=13) | [p. 15](AbstractAlgebra.pdf#page=15) | [Source](../../MathBooks/AbstractAlgebra.lean#L775) |
-| 14. Exactness from a projection | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=14) | [p. 16](AbstractAlgebra.pdf#page=16) | [Source](../../MathBooks/AbstractAlgebra.lean#L846) |
-| 15. Crossed homomorphisms | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=15) | [p. 17](AbstractAlgebra.pdf#page=17) | [Source](../../MathBooks/AbstractAlgebra.lean#L914) |
-| 16. A vanishing argument | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=16) | [p. 19](AbstractAlgebra.pdf#page=19) | [Source](../../MathBooks/AbstractAlgebra.lean#L999) |
-| 17. Characters of plane representations | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=17) | [p. 20](AbstractAlgebra.pdf#page=20) | [Source](../../MathBooks/AbstractAlgebra.lean#L1072) |
-| 18. Reading the determinant from the character | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=18) | [p. 22](AbstractAlgebra.pdf#page=22) | [Source](../../MathBooks/AbstractAlgebra.lean#L1159) |
+| 1. Undoing a product | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=1) | [p. 3](AbstractAlgebra.pdf#page=3) | [Source](../../MathBooks/AbstractAlgebra.lean#L26) |
+| 2. Reversing the order of factors | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=2) | [p. 5](AbstractAlgebra.pdf#page=5) | [Source](../../MathBooks/AbstractAlgebra.lean#L133) |
+| 3. Recognizing subgroups | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=3) | [p. 7](AbstractAlgebra.pdf#page=7) | [Source](../../MathBooks/AbstractAlgebra.lean#L243) |
+| 4. Homomorphisms and kernels | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=4) | [p. 9](AbstractAlgebra.pdf#page=9) | [Source](../../MathBooks/AbstractAlgebra.lean#L340) |
+| 5. Fibres and cosets | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=5) | [p. 11](AbstractAlgebra.pdf#page=11) | [Source](../../MathBooks/AbstractAlgebra.lean#L470) |
+| 6. Descending to a quotient | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=6) | [p. 13](AbstractAlgebra.pdf#page=13) | [Source](../../MathBooks/AbstractAlgebra.lean#L565) |
+| 7. Actions and stabilizers | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=7) | [p. 17](AbstractAlgebra.pdf#page=17) | [Source](../../MathBooks/AbstractAlgebra.lean#L799) |
+| 8. Integer ideals | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=8) | [p. 19](AbstractAlgebra.pdf#page=19) | [Source](../../MathBooks/AbstractAlgebra.lean#L914) |
+| 9. Coprimality certificates | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=9) | [p. 23](AbstractAlgebra.pdf#page=23) | [Source](../../MathBooks/AbstractAlgebra.lean#L1109) |
+| 10. Polynomial evaluation | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=10) | [p. 26](AbstractAlgebra.pdf#page=26) | [Source](../../MathBooks/AbstractAlgebra.lean#L1230) |
+| 11. Arithmetic in a quadratic extension | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=11) | [p. 28](AbstractAlgebra.pdf#page=28) | [Source](../../MathBooks/AbstractAlgebra.lean#L1327) |
+| 12. Fixed points and symmetry | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=12) | [p. 31](AbstractAlgebra.pdf#page=31) | [Source](../../MathBooks/AbstractAlgebra.lean#L1473) |
+| 13. Splitting a linear projection | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=13) | [p. 33](AbstractAlgebra.pdf#page=33) | [Source](../../MathBooks/AbstractAlgebra.lean#L1556) |
+| 14. Exactness from a projection | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=14) | [p. 36](AbstractAlgebra.pdf#page=36) | [Source](../../MathBooks/AbstractAlgebra.lean#L1671) |
+| 15. Crossed homomorphisms | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=15) | [p. 38](AbstractAlgebra.pdf#page=38) | [Source](../../MathBooks/AbstractAlgebra.lean#L1775) |
+| 16. A vanishing argument | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=16) | [p. 41](AbstractAlgebra.pdf#page=41) | [Source](../../MathBooks/AbstractAlgebra.lean#L1927) |
+| 17. Characters of plane representations | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=17) | [p. 44](AbstractAlgebra.pdf#page=44) | [Source](../../MathBooks/AbstractAlgebra.lean#L2104) |
+| 18. Reading the determinant from the character | [Read](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/?chapter=18) | [p. 48](AbstractAlgebra.pdf#page=48) | [Source](../../MathBooks/AbstractAlgebra.lean#L2277) |
 
 ## [Probability](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/)
 

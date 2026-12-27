@@ -2,13 +2,13 @@
 
 **[Browse all 34 books](https://aitobit.github.io/math-books/read/)** · [Open Verso](https://aitobit.github.io/math-books/) · [Chapter index](CHAPTERS.md)
 
-Search the library by book or chapter and filter by year. Choose **Read** for a book’s contents and chapter pages, or **EPUB** to download a copy for an e-reader. Each chapter links to the corresponding PDF page, Verso chapter and Lean source.
+Search the library by book or chapter and filter by year. Choose a title for its contents, **Read** for its first chapter or **EPUB** for an offline copy. Each book’s contents link to the corresponding Verso chapter, Lean source line and PDF page.
 
 Select a **book title** below to open its Verso page. Study mode in Years 3 and 4 includes hints, worked solutions and downloadable proofs.
 
 ## [Year 1](Year%201)
 
-[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 628 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. The other Year 1 companions cover selected arguments from their PDFs.
+[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 628 exercises with hints and solutions. The [five-equation problem](https://aitobit.github.io/math-books/read/linear-algebra/17/#theorem-17.2) illustrates how to move from an English proof to its Lean declaration. In the PDF, each exercise links to its own solution and back. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. The other Year 1 companions cover selected arguments from their PDFs.
 
 ### [Semester 1](Year%201/Semester%201)
 

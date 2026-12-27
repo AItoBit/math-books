@@ -60,10 +60,18 @@ def stage(out, report):
                     f'{n}. {escape(title)}</a></h2><dl>')
         for name, row in results.items():
             if row["chapter"] == n:
-                page.append(f'<dt><a href="{source}#L{row["line"]}"><code>{escape(name)}</code></a></dt>'
-                            f'<dd>{row["role"]} {row["item"]} · {row["group"]} · '
+                role, item = row["role"], row["item"]
+                anchor = f"{role.lower()}-{item}"
+                where = EDITION["statements"][f"{role} {item}"]
+                answer = ""
+                if role == "Exercise":
+                    solution = EDITION["problems"][item]["solution"]
+                    answer = f'<a href="../../books/LinearAlgebra.pdf#page={solution}">Solution p. {solution}</a> · '
+                page.append(f'<dt id="decl-{name}"><a href="{source}#L{row["line"]}"><code>{escape(name)}</code></a></dt>'
+                            f'<dd><a href="../../read/linear-algebra/{n}/#{anchor}">{role} {item}</a> · {row["group"]} · '
+                            f'<a href="../../books/LinearAlgebra.pdf#page={where}">Statement p. {where}</a> · {answer}'
                             f'{"Supporting proof · " if row["auxiliary"] else ""}<a href="../../books/LinearAlgebra.pdf#page={row["page"]}">'
-                            f'p. {row["page"]}</a> · {", ".join(row["axioms"]) or "No axioms"}</dd>')
+                            f'Lean p. {row["page"]}</a> · {", ".join(row["axioms"]) or "No axioms"}</dd>')
         page.append('</dl>')
     (dest / "index.html").write_text("\n".join(page + ["</main></html>"]), encoding="utf-8")
     verso = out / "MathBooks" / MODULE / "index.html"
@@ -177,3 +185,32 @@ def reader_sections(folder, intro, parts):
     if sum(p.count('class="lean"') for p in enriched) != len(EDITION["declarations"]):
         raise ValueError("Check the number of online proofs")
     return intro, enriched
+
+def reading_links(prose, chapter):
+    """Keep the paperback, checked declaration and reader on the same numbered item."""
+    from check_linear import EDITION
+    seen = set()
+
+    def annotate(match):
+        role, number = match.groups()
+        key = f"{role} {number}"
+        if key in seen or key not in EDITION["statements"]:
+            raise ValueError(f"Unknown or repeated statement {key}")
+        seen.add(key)
+        page = EDITION["statements"][key]
+        link = f'<a href="../../../books/LinearAlgebra.pdf#page={page}">p. {page}</a>'
+        if role == "Exercise":
+            answer = EDITION["problems"][number]["solution"]
+            link += f' · <a href="../../../books/LinearAlgebra.pdf#page={answer}">Solution p. {answer}</a>'
+        slug = f"{role.lower()}-{number}"
+        head = match[0].replace("<p ", f'<p id="{slug}" ', 1)
+        return head + f'<span class="print-links">{link}</span>'
+
+    prose = re.sub(r'<p class="[a-z]+"><strong>(Theorem|Lemma|Example|Exercise) (\d+\.\d+)\.</strong>',
+                   annotate, prose)
+    expected = {key for key in EDITION["statements"] if key.split()[1].startswith(f"{chapter}.")}
+    if seen != expected:
+        raise ValueError(f"Missing reader anchors in chapter {chapter}: {expected ^ seen}")
+    return re.sub(r'<summary>Lean 4 · (\w+)</summary>',
+                  r'<summary>Lean 4 · \1</summary><a class="proof-record" '
+                  r'href="../../../verification/LinearAlgebra/#decl-\1">View proof record</a>', prose)

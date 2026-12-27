@@ -1,6 +1,22 @@
-# First-year mathematics reviews
+# Mathematics textbook reviews
+
+[Analysis on Manifolds · 24-page review and reading map](Manifolds-24.md) traces the introductory models into the 166-page edition.
+
+[Discrete Mathematics · editorial review of 213 pages](Discrete-213-editorial.md) gives additions, cuts and revisions for each page at commit fd23d63. Use the linked source for the original pagination.
+
+
+## Abstract Algebra and Discrete Mathematics
+
+The following page numbers use the [reviewed edition](https://github.com/AItoBit/math-books/tree/fd23d6388ad2efb88bce896b50d4818b75527a36). The reviews distinguish mathematical gaps, teaching suggestions and verified statements.
+
+| Volume | Pages reviewed | Reading edition |
+| --- | ---: | --- |
+| [Abstract Algebra](AbstractAlgebra.md) | 23 | [Revised course](../Year%202/Semester%201/algebra/README.md) |
+| [Discrete Mathematics](Discrete-213-proof-review.md) | 213 | [Reader](https://aitobit.github.io/math-books/read/discrete/) |
 
 ## Discrete Mathematics · December 2026
+
+[Teaching and proof review](Discrete-213-teaching.md) maps all 213 pages to Lean lines, supplies the balanced-prefix proof on p. 177 and traces the targets of 40 incorrect links.
 
 [Read the page-by-page report](Discrete-213.md) · [Open the annotated PDF](Discrete-213.pdf)
 
@@ -9,6 +25,8 @@
 Each of the 213 pages has a proposed addition, cut and revision. The annotated copy keeps the original page numbers and pairs the printed text with the recommendations. Use the coloured buttons to inspect the six priority pages.
 
 [Second edition of Discrete Mathematics](discrete/edition-2-audit.md) covers 213 pages at fd23d63. It includes a list of 40 incorrect question or solution destinations, worked revisions and a [page register](discrete/edition-2-pages.json).
+
+[Second-edition checklist](discrete/Second-edition.md) · [Print the 73-page checklist](discrete/Second-edition.pdf). All 213 pages have separate recommendations for additions, cuts and revisions, including 44 pages to review first.
 
 ## Earlier editions
 
@@ -45,3 +63,12 @@ Both reviews use physical pages in [the edition before revision](https://github.
 The replacement restores the full numbered proof collections, integrates hints, updates the practice booklet and repairs selected mathematical and editorial problems. Further work includes longer prerequisite chapters, general forms of selected finite models, and formal proofs of additional geometric and probabilistic modeling steps. The page registers preserve all recommendations, including those still outstanding.
 
 For the other first-semester revision see the [Linear Algebra reading guide](../Year%201/Semester%201/linear-algebra/README.md).
+
+## Smooth Manifolds and Discrete Mathematics
+
+The [page review of Smooth Manifolds](Smooth-Manifolds.md) covers the original 41-page edition. The [Discrete Mathematics teaching notes](Discrete-213-teaching-notes.md) retain the page numbers of the 213-page edition. The revised books keep their original paths.
+
+| Revised course | Text | Formal source |
+| --- | --- | --- |
+| Discrete Mathematics | [Third edition](../Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf) | [Lean and Verso](../MathBooks/Discrete.lean) |
+| Smooth Manifolds | [Revised edition](../Year%204/Semester%202/SmoothManifolds.pdf) | [Lean and Verso](../MathBooks/SmoothManifolds.lean) |

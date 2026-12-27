@@ -135,9 +135,19 @@ The 15 guided calculations explain the steps in the numbered proofs. The registe
 
 - **[Algebraic Topology · proof seminar](https://aitobit.github.io/math-books/MathBooks/TopologySeminar/)** ([PDF](TopologySeminar.pdf)) ([Lean source](../../MathBooks/TopologySeminar.lean))
 - **[Complex Analysis](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/)** ([PDF](ComplexAnalysis.pdf)) ([Lean source](../../MathBooks/ComplexAnalysis.lean))
-- **[Measure and Integration](https://aitobit.github.io/math-books/MathBooks/MeasureIntegration/)** ([PDF](MeasureIntegration.pdf)) ([Lean source](../../MathBooks/MeasureIntegration.lean))
-- **[Smooth Manifolds](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/)** ([PDF](SmoothManifolds.pdf)) ([Lean source](../../MathBooks/SmoothManifolds.lean))
+- **[Measure and Integration](https://aitobit.github.io/math-books/MathBooks/MeasureIntegration/)** ([57-page PDF](MeasureIntegration.pdf)) ([Lean source](../../MathBooks/MeasureIntegration.lean)) ([Read](https://aitobit.github.io/math-books/read/measure-integration/)) ([Proof index](https://aitobit.github.io/math-books/verification/MeasureIntegration/)) ([EPUB](https://aitobit.github.io/math-books/read/measure-integration/MeasureIntegration.epub))
+- **[Smooth Manifolds](https://aitobit.github.io/math-books/MathBooks/SmoothManifolds/)** ([PDF](SmoothManifolds.pdf)) ([Lean source](../../MathBooks/SmoothManifolds.lean)) ([Read by chapter](https://aitobit.github.io/math-books/read/smooth-manifolds/)) ([Proof index](https://aitobit.github.io/math-books/verification/SmoothManifolds/))
 - **[Stochastic Processes](https://aitobit.github.io/math-books/MathBooks/StochasticProcesses/)** ([PDF](StochasticProcesses.pdf)) ([Lean source](../../MathBooks/StochasticProcesses.lean))
+
+### Measure and Integration
+
+Follow the moving counter in Chapter 3, then compare the two orders of integration in Chapter 5. The 12 chapters contain 93 named proofs, including 17 examples, 24 exercises and 12 workshops. The three definitions in Chapter 1 are counted separately. The [declaration map](measure-index.json) links each declaration to its printed page. The web index joins this map to the axiom report for the current build.
+
+### Algebraic Topology proof seminar
+
+[Read the five chapters](https://aitobit.github.io/math-books/read/topology-seminar/) · [Proof index](https://aitobit.github.io/math-books/verification/TopologySeminar/) · [Print edition](TopologySeminar.pdf)
+
+The geometry route joins Chapters 1, 2 and 5. The algebra route joins Chapters 1, 3 and 4. Both routes use the retraction equation from the first chapter. The book includes 14 exercises and five workshops with hints, solutions and Lean proofs. The [page review](../../audits/TopologySeminar.md) records the changes requested for the old edition. The [statement review](../../audits/TopologySeminar-correspondence.md) compares the new prose with its 62 declarations.
 
 ## Study routes for the five Lean 4.36 courses
 

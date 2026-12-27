@@ -10,8 +10,8 @@ import re
 _COVERS = {
     "Discrete": (
         "Discrete Mathematics",
-        "A telescope shutter opens only when two safety checks pass. This companion starts "
-        "with the logic behind that rule and follows selected proofs through induction, "
+        "What does a telescope shutter tell us about implication? Begin "
+        "with its safety rule. Work through 94 lessons and 188 solved exercises on logic, induction, "
         "counting, graph theory and models of computation.",
     ),
     "LinearAlgebra": (
@@ -30,7 +30,7 @@ _COVERS = {
     "Statistics": (
         "Statistics",
         "A study starts with a choice about what to measure and whom to observe. "
-        "This companion follows selected arguments from study design and sampling variation "
+        "Follow 256 numbered results, including 142 solved exercises, from sampling variation "
         "to regression, resampling methods and the monitoring of a process.",
     ),
     "StatisticsPractice": (

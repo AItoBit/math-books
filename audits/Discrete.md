@@ -4,6 +4,8 @@
 
 The numbered entries refer to the 212 physical pages in this edition. They are recommended edits. The printed explanations and Lean listings were compared with the chapter companion. This review does not certify a Lean build.
 
+**Update after the review.** [PR #9](https://github.com/AItoBit/math-books/pull/9) replaced the Discrete Mathematics companion and kept the PDF reviewed here. The [updated proof index](https://aitobit.github.io/math-books/verification/Discrete/) lists 376 results, including 188 exercises. References below to the 13 companion declarations describe the earlier commit linked above. For the revised edition, use the page notes to compare the English hypotheses, mathematical models and formal statements.
+
 ## What to fix first
 
 1. **Make the verification claims reproducible.** Page 212 describes 376 named results in a Lean 4.28.0 distribution. The repository's Lean 4.36.0 companion contains 13 theorem declarations, one per chapter. These are sometimes alternative statements. For example, `markedAmongFlags` checks a numerical inequality. Give every printed result a stable identifier, its exact type, a source link, the dependency versions and the outcome of an axiom check. Keep an adapted companion theorem in a separate column. A count of theorem names cannot establish correspondence.

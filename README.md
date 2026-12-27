@@ -8,7 +8,7 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 ## [Year 1](Year%201)
 
-[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 628 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. The second-semester course also includes all its numbered results online. The remaining Year 1 companions cover selected arguments from their PDFs.
+[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 628 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. The [Statistics proof index](https://aitobit.github.io/math-books/verification/Statistics/) covers 256 numbered results, including 142 solved exercises. The [Discrete Mathematics proof index](https://aitobit.github.io/math-books/verification/Discrete/) covers 376 results across 94 lessons, including 188 solved exercises. Each index links the English statement to its exact Lean declaration and lists its transitive axiom dependencies. The second-semester Linear Algebra course also includes all its numbered results online. The remaining Year 1 companions cover selected arguments from their PDFs.
 
 ### [Semester 1](Year%201/Semester%201)
 
@@ -84,7 +84,7 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 572 chapters, lessons and parts across the four years. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 572 chapters, lessons and parts. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
@@ -102,6 +102,17 @@ Open [the local reader](http://127.0.0.1:8000/read/) or [the local Verso edition
 `python tools/build.py` generates the library, covers, chapter pages and EPUB downloads under `.lake/build/literate-html/read/` from the rendered Verso books. It checks the chapter counts, local links and EPUB archives. After changing a chapter heading or moving its source lines, run `python tools/catalog.py` to refresh [the chapter index](CHAPTERS.md) before rebuilding.
 
 The root build checks live proofs with Lean 4.36 and Mathlib and renders the independent listings. Each downloadable Year 4 archive includes its own executable Lean 4.28 source, Mathlib dependency and axiom audit. Run the verification commands in the extracted course directory to recheck those proofs. The [build script](tools/build.py) invokes `lake build :literateHtml`, adds the PDFs and reader assets, and checks the links. The structure follows [Terence Tao’s Analysis project](https://github.com/teorth/analysis) and uses [Verso literate programming](https://github.com/leanprover/verso/blob/v4.36.0/doc/UsersGuide/Literate.lean).
+
+### Check Statistics and Discrete Mathematics
+
+The live editions use the repository toolchain. The original print listings use Lean 4.28.0. In particular, the number of declarations measures coverage of the numbered targets. The central limit theorem, the reference sampling laws and the interpretation of real data require separate arguments.
+
+~~~sh
+lake build MathBooks.Discrete MathBooks.Statistics
+python tools/first_year.py
+~~~
+
+The site build also checks every result, publishes the proof indexes and supplies the source for each book on its reading page.
 
 ### Rebuild Linear Algebra
 

@@ -6,7 +6,7 @@ import re
 import shutil
 from zipfile import ZipFile
 
-from third_year_figures import EXTRA, FIGURES, svg
+from third_year_figures import EQUATIONS_FIGURES, EXTRA, FIGURES, svg
 from third_year import ROOT
 
 
@@ -101,6 +101,11 @@ def stage_courses(out, data):
             if m in EXTRA and i == EXTRA[m][0]:
                 resources += (f'<figure class="study-figure"><img src="books/{m}Panel.svg" '
                               f'alt="{escape(EXTRA[m][1])}"><figcaption>{escape(EXTRA[m][2])}</figcaption></figure>')
+            if m == "Equations" and i in EQUATIONS_FIGURES:
+                key, title, text = EQUATIONS_FIGURES[i]
+                (out / "books" / (key+".svg")).write_text(svg(key), encoding="utf-8")
+                resources += (f'<figure class="study-figure"><img src="books/{key}.svg" '
+                              f'alt="{escape(title)}"><figcaption>{escape(text)}</figcaption></figure>')
             return match[0] + "<!-- year3:start -->" + resources + "<!-- year3:end -->"
 
         html,count = re.subn(r"</h2>", annotate, html)

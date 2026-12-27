@@ -177,6 +177,13 @@ def resources(b, chapter=0):
         anchor = f"{m}-{chapter}" if chapter else m
         links.extend([f'<a href="{root}study/Year3/#{m}/{chapter}">Study mode</a>',
                       f'<a href="{root}verification/#{anchor}">Proof index</a>'])
+        if m == "Equations":
+            links.extend([
+                f'<a href="{root}study/Year3/MathBooks/Equations.lean" download>Download book .lean</a>',
+                f'<a href="{root}study/Year3/Year3_Study_Project.zip">Offline project</a>',
+                '<a href="https://github.com/AItoBit/math-books/blob/main/Year%203/Semester%201/'
+                'Equations.md">Statements and proofs</a>',
+            ])
     elif m in {"NonlinearDynamics", "AlgebraicTopology", "FunctionalAnalysis", "SamplingTechniques"}:
         pg = b['pages'][chapter-1] if chapter else b['pages'][0]
         links.append(f'<a href="{root}study/{m}/?page={pg}">Study mode</a>')

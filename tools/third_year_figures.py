@@ -17,6 +17,7 @@ FIGURES = {
 
 
 EXTRA = {
+    "Inference": (8, "An optimal test for each size budget", "Start with record 11. Then spend the next half unit of size on the two mixed records. The last quarter goes to 00. The successive slopes are 9/4, 3/4 and 1/4."),
     "Probability": (12, "A moving pulse", "Read a column for pointwise convergence. Every row still contains one error of size one. Counting measure gives that single point mass one."),
     "Topology": (9, "Two witnesses in a single fiber", "For the map x ↦ 3x² + 2, the inputs at −1 and 1 map to 5. Restricting the input to the right half gives the same range on this interval."),
     "Loops": (11, "Two winding numbers", "Identify opposite sides of the square. A lift of the same path in the plane crosses two horizontal units and one vertical unit. Its displacement is (2,1)."),
@@ -25,6 +26,17 @@ EXTRA = {
     "Fourier": (13, "Plucking at one third of the length", "The third sine mode has a node at the plucking point. The height profile has a corner there. Its coefficient at this frequency vanishes."),
     "Numerical": (9, "Keeping a dyadic bracket", "For the square root of two, the first three decisions retain [1, 3/2], [5/4, 3/2] and [11/8, 3/2]. Each endpoint comparison uses integers."),
     "Operations": (11, "An inequality with slack everywhere", "The middle resource line stays above the shaded polygon. The other lines meet at (18/11, 16/11), so they alone determine the upper boundary."),
+}
+
+
+# Shared vector paths for print, Verso, the offline reader and the EPUB.
+EQUATIONS_FIGURES = {
+    18: ("EquationsReturn", "A return after half a period",
+         "The curves y = c sin t separate at π/2 and meet again at π. A second "
+         "reading at π cannot distinguish the three initial velocities."),
+    19: ("EquationsPole", "A finite lifetime",
+         "The branch through (0, 1) reaches heights 2 and 4 at times 1/2 and 3/4. "
+         "The vertical line marks t = 1, where the formula breaks down."),
 }
 
 
@@ -167,6 +179,26 @@ def drawing(module):
         label(32, 16, "Failure probability")
         label(231, 43, "Tail from trial 4", SEA)
         line([(148, 57), (148, 48), (399, 48), (399, 57)], SEA, 1)
+    elif module == "InferencePanel":
+        def roc(size, power):
+            return 50 + 240*size, 123 - 104*power
+        line([roc(0, 1.06), roc(0, 0), roc(1.05, 0)], INK, 1)
+        knots = [(0, 0), (.25, 9/16), (.75, 15/16), (1, 1)]
+        for a, b in knots[1:]:
+            line([roc(0, b), roc(a, b), roc(a, 0)], GRID, .9)
+            label(roc(a, 0)[0]-7, 139, { .25: "1/4", .75: "3/4", 1: "1" }[a])
+        line([roc(*k) for k in knots], SEA, 2.4)
+        for k in knots:
+            dot(*roc(*k), RUST, 3)
+        label(34, 138, "0")
+        label(9, 68, "9/16")
+        label(8, 30, "15/16")
+        label(32, 17, "1")
+        label(52, 11, "Power", SEA)
+        label(310, 127, "Size", SEA)
+        label(316, 29, "Reject in order")
+        for i, t in enumerate(["1.   Two defects", "2.   One defect", "3.   No defects"]):
+            label(316, 50+21*i, t, RUST)
     elif module == "Inference":
         line([(44, 8), (44, 126), (420, 126)], GRID)
         line([(54, 106.32), (399, 39.88)], SEA, 2.3)
@@ -196,6 +228,36 @@ def drawing(module):
         label(63,132,"0")
         label(345,132,"time 1")
         label(103,21,"Lifted angle")
+    elif module == "EquationsReturn":
+        line([(44, 72), (408, 72)], INK, 1)
+        for x, name in [(55, "0"), (210, "π/2"), (365, "π")]:
+            line([(x, 13), (x, 124)], GRID, 1)
+            label(x - 5, 139, name)
+        for c, color in [(1, SEA), (-1, RUST)]:
+            line([(55 + i * 3.1, 72 - c * 47 * sin(pi * i / 100))
+                  for i in range(101)], color, 2.2)
+            dot(210, 72 - c * 47, color)
+        dot(210, 72, INK)
+        dot(55, 72, INK)
+        dot(365, 72, INK)
+        label(226, 22, "c = 1", SEA)
+        label(226, 65, "c = 0")
+        label(226, 129, "c = −1", RUST)
+        label(394, 64, "t")
+    elif module == "EquationsPole":
+        line([(48, 9), (48, 121), (414, 121)], INK, 1)
+        for t, name in [(0, "0"), (.5, "1/2"), (.75, "3/4")]:
+            x, y = 48 + 320*t, 121 - 13/(1-t)
+            line([(48, y), (x, y), (x, 121)], GRID, 1)
+            label(x-6, 138, name)
+            label(30, y+4, str(int(1/(1-t))))
+            dot(x, y, SEA)
+        line([(48+i*3.2, 121-13/(1-i/100)) for i in range(89)], SEA, 2.3)
+        for y in range(9, 120, 9):
+            line([(368, y), (368, y+5)], RUST, 1.4)
+        label(376, 20, "t = 1", RUST)
+        label(410, 113, "t")
+        label(86, 38, "y = 1 / (1 − t)", SEA)
     elif module == "Equations":
         for y in (22, 68, 114):
             line([(46,y),(414,y)],GRID)
@@ -258,7 +320,11 @@ def drawing(module):
 
 
 def svg(module):
-    _, title, desc = (EXTRA if module.endswith("Panel") else FIGURES)[module.removesuffix("Panel")]
+    for key, title, desc in EQUATIONS_FIGURES.values():
+        if key == module:
+            break
+    else:
+        _, title, desc = (EXTRA if module.endswith("Panel") else FIGURES)[module.removesuffix("Panel")]
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 146" role="img">',
            f'<title>{escape(title)}</title><desc>{escape(desc)}</desc>',
            '<rect width="450" height="146" fill="#ffffff"/>']

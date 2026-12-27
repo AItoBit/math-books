@@ -163,7 +163,8 @@ def resources(b, chapter=0):
             links.append(f'<a href="Chapter.lean" download="{m}{chapter}.lean">Download chapter .lean</a>')
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
-    elif m in {"Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice"}:
+    elif m in {"Discrete", "Geometry", "Statistics", "Operators", "Calculus", "CalculusPractice",
+               "MeasureIntegration"}:
         if m == "Discrete":
             if chapter:
                 links.append(f'<a href="Chapter.lean" download="Discrete{chapter}.lean">Download chapter .lean</a>')
@@ -338,13 +339,9 @@ def build(out: Path, books: dict):
         else:
             intro, *chapters = sections(origin)
         if module == "MeasureIntegration":
-            for n in (1, 2, 3, 5, 8):
-                name = "MeasureIntegration" + (f"-{n}" if n > 1 else "") + ".svg"
-                src = ROOT / "Year 4" / "Semester 2" / "figures" / name
-                shutil.copyfile(src, out / "books" / name)
-                title = re.search(r"<title>(.*?)</title>", src.read_text(encoding="utf-8"))[1]
-                chapters[n-1] = (f'<figure><img src="books/{name}" alt="{title}">'
-                                 f'<figcaption>{title}</figcaption></figure>' + chapters[n-1])
+            import measure_reader
+            measure_reader.annotate(out, chapters)
+            measure_reader.publish(out)
         if module == "Physics":
             from physics import check_reader
             check_reader(chapters)

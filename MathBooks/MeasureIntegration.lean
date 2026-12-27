@@ -245,6 +245,11 @@ end
 An increasing family of sets retains every point once it enters. A decreasing family can
 lose all its points while retaining infinite measure at every stage. We use suprema and
 infima so that infinite measure is allowed.
+
+Notation. The inverse image of B under f is the set of inputs mapped into B. Inverse images
+commute with complements and countable unions. Thus checking measurability on generators
+suffices. For example, it is enough to check inverse images of open sets for a real-valued
+map, because the sets passing the test form a σ-algebra containing the opens.
 -/
 
 section
@@ -302,8 +307,8 @@ theorem exceptional_budget {X : Type*} [MeasurableSpace X] (μ : Measure X)
   (union_budget μ A).trans (tsum_le_tsum h)
 
 /-!
-Example. For real a and b, the length of the half-open interval (a,b] is the nonnegative
-part of b − a. In particular, reversed endpoints give length zero.
+Example. For real a and b, the length of the interval defined by a < x ≤ b is the
+nonnegative part of b − a. In particular, reversed endpoints give length zero.
 
 Proof. Lebesgue measure is normalized by length on intervals. If a < b, the interval has
 length b − a. Otherwise no x satisfies a < x ≤ b. The conversion ofReal clips the
@@ -424,13 +429,18 @@ end
 /-!
 ## 3. Mass, limits and domination
 
-[Read chapter 3](books/MeasureIntegration.pdf#page=11)
+[Read chapter 3](books/MeasureIntegration.pdf#page=12)
 
 A nonnegative simple function has finitely many values on measurable pieces. Its integral
 is the sum of each value times the measure of its piece. For a general nonnegative
 measurable function take the supremum over simple minorants. For a signed integrable
 function subtract the integrals of the negative and positive magnitudes in the order
 positive minus negative.
+
+Definition. For a real function f write f⁺ = max(f,0) and f⁻ = max(−f,0). Then f = f⁺ − f⁻
+and |f| = f⁺ + f⁻. An almost everywhere measurable f is integrable when the integral of |f|
+is finite. Both parts then have finite integral and subtraction is legitimate. In
+particular a difference of two infinite masses never defines an ordinary integral here.
 -/
 
 section
@@ -477,7 +487,8 @@ theorem double_charge (μ : Measure X) {A B : Set X}
     single_level μ hA, single_level μ hB]
 
 /-!
-Example. A pulse has height 3 on (2,6] and vanishes elsewhere. Its nonnegative integral is twelve.
+Example. A pulse has height 3 where 2 < x ≤ 6 and vanishes elsewhere. Its nonnegative
+integral is twelve.
 
 Proof. The set is measurable and its length is four by the preceding chapter. The
 single-level formula gives 3 times 4. Compare the signed reading in Chapter 1.
@@ -529,7 +540,8 @@ theorem dirac_evaluation {f : X → ℝ≥0∞} (hf : Measurable f) (c : X) :
   lintegral_dirac' c hf
 
 /-!
-Exercise. Characterize strict positivity of the integral of a measurable nonnegative function.
+Exercise. Characterize strict positivity of the integral of a measurable nonnegative
+function.
 
 Hint. The positive set is a countable union of positive threshold sets.
 
@@ -656,12 +668,18 @@ end
 /-!
 ## 4. Recovering values from averages
 
-[Read chapter 4](books/MeasureIntegration.pdf#page=16)
+[Read chapter 4](books/MeasureIntegration.pdf#page=17)
 
 Averages over small sets can recover a function even when its nearby values oscillate. A
 Vitali family supplies admissible shrinking sets at each point together with a covering
 property that selects disjoint sets covering almost all of a region. The filter at a point
 encodes taking these sets arbitrarily small.
+
+Definition. Local finiteness means every point has a neighborhood of finite mass. Local
+integrability asks for a neighborhood on which the integral of the absolute value is
+finite. The average over a measurable set of positive finite mass divides the integral on
+that set by its mass. A pseudometric permits different points at distance zero. Second
+countability means there is a countable basis of open sets.
 -/
 
 section
@@ -786,12 +804,18 @@ end
 /-!
 ## 5. Sections and product measures
 
-[Read chapter 5](books/MeasureIntegration.pdf#page=19)
+[Read chapter 5](books/MeasureIntegration.pdf#page=20)
 
 A rectangle consists of pairs with first coordinate in A and second in B. Measurable
 rectangles generate the product σ-algebra. Fixing one coordinate takes a section, a useful
 way of investigating an unknown subset of a product. A measure is s-finite if it is a
 countable sum of finite measures.
+
+Reading note. Before swapping the order, decide whether the integrand is nonnegative. For a
+signed function first ask whether the integral of its absolute value on the product is
+finite. If it is, Tonelli measures that absolute value one section at a time, and Fubini
+supplies the signed identity. Checking only that each individual section has a finite
+integral does not provide the required uniform control.
 -/
 
 section
@@ -877,8 +901,8 @@ theorem rectangle_measure (A : Set X) (B : Set Y) :
   Measure.prod_prod A B
 
 /-!
-Theorem. With an s-finite second measure, integrate a measurable nonnegative function by taking its
-sections first in the second coordinate.
+Theorem. With an s-finite second measure, integrate a measurable nonnegative function by
+taking its sections first in the second coordinate.
 
 Proof. The section formula defining the product handles indicators. Add over levels to
 handle simple functions. Pass to increasing simple approximations by monotone convergence
@@ -925,8 +949,8 @@ theorem exchange_order [SFinite μ] (f : X × Y → ℝ) (hf : Integrable f (μ.
   (fubini μ ν f hf).symm.trans (integral_prod_symm f hf)
 
 /-!
-Example. Compute the area of a rectangle of real coordinates with sides (a,b] and (c,d].
-Include the case of reversed endpoints.
+Example. Compute the area of a rectangle of real coordinates defined by a < x ≤ b and c < y
+≤ d. Include the case of reversed endpoints.
 
 Proof. Rectangle measure multiplies the masses of its factors. Apply the length formula
 twice. Each conversion to a nonnegative number automatically accounts for an empty side.
@@ -947,12 +971,19 @@ end
 /-!
 ## 6. Continuity in complete normed spaces
 
-[Read chapter 6](books/MeasureIntegration.pdf#page=23)
+[Read chapter 6](books/MeasureIntegration.pdf#page=24)
 
 A norm assigns a nonnegative size to each vector, vanishes only at zero, scales by absolute
 value and satisfies the triangle inequality. Completeness means every Cauchy sequence
 converges. A complete normed space is a Banach space. A continuous linear map T has
 operator norm given by the supremum of ‖Tx‖ over the unit ball.
+
+Reading note. Here is why completeness enters the Baire argument. Suppose countably many
+closed sets with empty interior covered a nonempty complete normed space. Inside an open
+ball choose a smaller closed ball of positive radius missing the first closed set.
+Inductively put the next closed ball inside the interior of the previous ball, avoid the
+next closed set and at least halve the radius. The centers are Cauchy. Their limit belongs
+to every ball and hence to none of the purported covering sets, a contradiction.
 -/
 
 section
@@ -978,8 +1009,8 @@ au‖. Testing the negative vector gives the absolute bound. At a = 0 the old es
 suffices.
 
 Order extensions satisfying this bound by agreement on nested domains. On any chain the
-union of the domains is a subspace and the values agree, giving an upper bound. Zorn’s lemma
-gives a maximal extension. Any missing vector would allow one more step, so its
+union of the domains is a subspace and the values agree, giving an upper bound. Zorn’s
+lemma gives a maximal extension. Any missing vector would allow one more step, so its
 domain is the whole space. Restriction back to the original subspace forces the norm to be
 at least C as well.
 -/
@@ -1073,8 +1104,9 @@ theorem uniform_boundedness [CompleteSpace E] {ι : Type*} (T : ι → E →L[�
   banach_steinhaus h
 
 /-!
-Exercise. A family of continuous linear maps from a real Banach space into a real normed space is pointwise bounded.
-Find a single constant C with ‖Tᵢx‖ ≤ C‖x‖ for every i and every x.
+Exercise. A family of continuous linear maps from a real Banach space into a real normed
+space is pointwise bounded. Find a single constant C with ‖Tᵢx‖ ≤ C‖x‖ for every i and
+every x.
 
 Hint. Apply uniform boundedness before choosing x.
 
@@ -1155,7 +1187,7 @@ end
 /-!
 ## 7. Hölder bounds and completeness
 
-[Read chapter 7](books/MeasureIntegration.pdf#page=28)
+[Read chapter 7](books/MeasureIntegration.pdf#page=29)
 
 For positive finite p, integrate the pth power of the absolute value and take the pth root.
 At infinity take the least almost-everywhere upper bound. The resulting size may be
@@ -1164,6 +1196,12 @@ almost everywhere and retain the classes of finite size. For real functions, bei
 measurable up to a null set is the same as admitting such a representative. Lean assigns
 infinite size to functions without an almost everywhere strongly measurable representative.
 This gives the normed space Lp.
+
+Reading note. The exponent in Lp records the kind of error being controlled. At one,
+absolute errors add under the integral. At two, squaring penalizes large isolated errors
+and connects the norm to inner products. At infinity, we can ignore null sets but must
+bound every remaining value by one common constant. A representative is any function in the
+given almost everywhere equivalence class.
 -/
 
 section
@@ -1245,9 +1283,9 @@ theorem probability_norm_mono [IsProbabilityMeasure μ] {p q : ℝ≥0∞} (hpq 
   eLpNorm_le_eLpNorm_of_exponent_le hpq
 
 /-!
-Exercise. Two almost everywhere measurable real errors f and g on a probability space are measured at different exponents p
-and q with 1 ≤ p ≤ q. Bound the p-size of their sum by the p-size of f plus the q-size of
-g.
+Exercise. Two almost everywhere measurable real functions f and g on a probability space
+are measured at different exponents p and q with 1 ≤ p ≤ q. Bound the p-size of their sum
+by the p-size of f plus the q-size of g.
 
 Hint. Change exponents on just one term, after separating the errors.
 
@@ -1289,12 +1327,17 @@ end
 /-!
 ## 8. Orthogonality and representation
 
-[Read chapter 8](books/MeasureIntegration.pdf#page=31)
+[Read chapter 8](books/MeasureIntegration.pdf#page=32)
 
 A real inner product is a symmetric bilinear pairing with positive square length for each
 nonzero vector. In complex spaces conjugate the first argument when scaling and use
 conjugate symmetry. The induced norm is the square root of the self-pairing. A complete
 inner product space is a Hilbert space.
+
+Definition. Vectors are orthogonal when their inner product is zero. An orthonormal family
+consists of unit vectors that are pairwise orthogonal. An orthogonal projection takes x to
+the unique point of a subspace whose difference from x is orthogonal to that subspace.
+Existence is a separate matter and will be stated whenever it is needed.
 -/
 
 section
@@ -1434,12 +1477,17 @@ end
 /-!
 ## 9. Signed mass and densities
 
-[Read chapter 9](books/MeasureIntegration.pdf#page=35)
+[Read chapter 9](books/MeasureIntegration.pdf#page=36)
 
 A finite signed measure is countably additive with real values. A region is positive if
 every measurable subset has nonnegative signed mass. A negative region reverses that
 inequality. A measure is absolutely continuous with respect to μ when it vanishes on all
 μ-null sets. A singular measure is concentrated on a μ-null set.
+
+Reading note. A density moves the weighting into the integral. On a measurable set A, the
+measure with density d assigns A the integral of d over A. A signed mass can cancel on a
+set even when it does not vanish on every measurable subset. This is why the definitions of
+positive and negative regions test all their measurable subsets.
 -/
 
 section
@@ -1612,8 +1660,9 @@ theorem integral_with_density (μ : Measure X) {d : X → ℝ≥0} (hd : Measura
     (setIntegral_withDensity_eq_setIntegral_smul (μ := μ) hd f hA)
 
 /-!
-Exercise. Consider a density equal to a constant c ≥ 0 everywhere and integrate on a measurable set A. Express the
-weighted integral of a real function using just the ordinary set integral and c.
+Exercise. Consider a density equal to a constant c ≥ 0 everywhere and integrate on a
+measurable set A. Express the weighted integral of a real function using just the ordinary
+set integral and c.
 
 Hint. First move the entire density into the integrand.
 
@@ -1641,12 +1690,17 @@ end
 /-!
 ## 10. Turning operators around
 
-[Read chapter 10](books/MeasureIntegration.pdf#page=40)
+[Read chapter 10](books/MeasureIntegration.pdf#page=41)
 
 For a continuous linear map T between Hilbert spaces, its adjoint T† is determined by the
 rule that T can move across an inner product if replaced by T†. Representation of
 continuous functionals gives existence, and equality against every test vector gives
 uniqueness.
+
+Notation. If T takes E into F, then its adjoint takes F into E. The defining equation is
+⟪Tx,y⟫ = ⟪x,T†y⟫. In complex spaces this uses conjugate symmetry. Composition acts from
+right to left. A left inverse recovers every input after applying T, while a right inverse
+produces a preimage of every output.
 -/
 
 section
@@ -1785,7 +1839,7 @@ end
 /-!
 ## 11. Fourier coefficients and transforms
 
-[Read chapter 11](books/MeasureIntegration.pdf#page=43)
+[Read chapter 11](books/MeasureIntegration.pdf#page=44)
 
 On a circle of period T, use normalized length and the unit waves exp(2πinx/T) for integer
 n. The coefficient at n is the inner product of that wave with the function. On the real
@@ -1953,6 +2007,12 @@ theorem shifted_modulation (f : ℝ → ℂ) (a b t : ℝ) :
     (fourier_translation f a (t - b))
 
 /-!
+Reading note. At frequency zero the exponential kernel is identically one. For an
+integrable signal, this coefficient therefore measures signed or complex total mass. A
+translation moves the graph horizontally without changing this total. Modulation changes
+which coefficient is being measured. These are different operations even when the
+directions of their shifts agree.
+
 Example. Translating a signal preserves its transform at frequency zero.
 
 Proof. At zero the phase in the translation rule is zero. Its exponential is one, so
@@ -1974,12 +2034,17 @@ end
 /-!
 ## 12. Independence and concentration
 
-[Read chapter 12](books/MeasureIntegration.pdf#page=48)
+[Read chapter 12](books/MeasureIntegration.pdf#page=49)
 
 A probability measure has total mass one. Events A and B are independent when the mass of
 their intersection is the product of their masses. Random variables are independent if
 measurable tests on the two variables give independent events. Expectation is integration
 and variance is the expectation of the squared deviation from the mean.
+
+Definition. Identical distribution means equal probabilities for the inverse image of each
+Borel set. Pairwise independence tests two different indices at a time. Almost sure
+convergence means there is one event of probability one on which the numerical sequence
+converges. The index after which a given error tolerance holds may depend on the outcome.
 -/
 
 section
@@ -2182,7 +2247,7 @@ variables.
 end
 
 /-!
-[Check the declaration index](books/MeasureIntegration.pdf#page=53)
+[Check the declaration index](books/MeasureIntegration.pdf#page=54)
 
 -/
 

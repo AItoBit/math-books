@@ -117,8 +117,8 @@ class MeasureEdition(Edition):
 
     def contents(self):
         super().contents()
-        self.put(R, self.y + 21, "Subject index", "SansB", 11.5, TEAL, True)
-        self.c.linkRect("", "subjects", (R-85, self.y+16, R, self.y+33), thickness=0)
+        self.put(R, self.y + 36, "Subject index", "SansB", 11.5, TEAL, True)
+        self.c.linkRect("", "subjects", (R-85, self.y+32, R, self.y+48), thickness=0)
 
     def render(self):
         with patch.object(ttfonts, "makeToUnicodeCMap", unicode_map(ttfonts.makeToUnicodeCMap)):
@@ -130,6 +130,10 @@ class MeasureEdition(Edition):
             self.c.bookmarkPage(f"p{self.p}")
 
     def prose(self, v):
+        if v.startswith("Workshop. On a finite measure space"):
+            self.need(460)
+        if v.startswith("Reading note. At frequency zero"):
+            self.need(320)
         if v.startswith("Scope"):
             return
         if v.startswith("Plate "):
@@ -211,4 +215,3 @@ class MeasureEdition(Edition):
             self.put(R, self.y, str(p), "SansB", 10.6, TEAL, True)
             self.c.linkRect("", f"p{p}", (L, self.y-4, R, self.y+11), thickness=0)
             self.y -= 17
-

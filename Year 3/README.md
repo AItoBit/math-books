@@ -1,12 +1,12 @@
 # Third-year mathematics
 
-These nine English volumes span eight courses. Topology continues from general spaces to loops, surfaces and coverings. Across both semesters there are 136 chapters, 1123 named Lean results, 205 exercises and 131 workshops. Each exercise and workshop has a hint and a worked solution.
+These nine English volumes span eight courses. Topology continues from general spaces to loops, surfaces and coverings. Across both semesters there are 168 chapters, 1383 named Lean results, 272 exercises and 163 workshops. Each exercise and workshop has a hint and a worked solution.
 
 Choose [Semester 1](Semester%201) or [Semester 2](Semester%202) for chapter links. On each chapter page the footer takes you to the scope note, the declaration index and the verification instructions. The online [proof index](https://aitobit.github.io/math-books/verification/) lists the axioms reported by Lean for each result.
 
 | Volume | Chapters | Results | PDF | Lean | Practice |
 | --- | ---: | ---: | --- | --- | --- |
-| [Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/) | 14 | 120 | [58 pages](Semester%201/Probability.pdf) | [Source](../MathBooks/Probability.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0) |
+| [Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/) | 46 | 380 | [286 pages](Semester%201/Probability.pdf) | [Source](../MathBooks/Probability.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0) |
 | [General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/) | 17 | 175 | [87 pages](Semester%201/Topology.pdf) | [Source](../MathBooks/Topology.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0) |
 | [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/MathBooks/Loops/) | 12 | 85 | [47 pages](Semester%201/Loops.pdf) | [Source](../MathBooks/Loops.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Loops/0) |
 | [Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/) | 19 | 124 | [61 pages](Semester%201/Equations.pdf) | [Source](../MathBooks/Equations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0) |
@@ -18,6 +18,8 @@ Choose [Semester 1](Semester%201) or [Semester 2](Semester%202) for chapter link
 
 ## Reading routes
 
+- **Probability from scratch**. Begin with [finite outcomes](https://aitobit.github.io/math-books/read/probability/20/), then read Chapters 21–46. Start [measure theory](https://aitobit.github.io/math-books/read/probability/1/) after the finite models.
+- **Probability limits**. Use Chapters 1–5, then compare the [laws of large numbers](https://aitobit.github.io/math-books/read/probability/16/) with the [central limit theorem](https://aitobit.github.io/math-books/read/probability/17/). Return to Chapter 19 for the detector problem.
 - **Descent and uniform estimates**. Read General Topology 1–5, 7, 11 and 13, then [quotient maps](https://aitobit.github.io/math-books/read/topology/16/) and [compact metric sets](https://aitobit.github.io/math-books/read/topology/17/). Test which conclusions survive without compactness.
 - **From a moving point to a torus**. Use [the geometry guide](Semester%202/Curves-guide.md) for routes through arc length, plane frames, geodesics and signed curvature integrals.
 
@@ -41,6 +43,8 @@ Run the commands in the [build guide](../README.md#build-the-web-edition) from t
 ~~~sh
 python tools/print_courses.py FONT_DIRECTORY Probability
 ~~~
+
+The Probability edition also needs PyMuPDF. After regenerating the PDF, run `python tools/refresh_probability.py` to update the chapter links, counts and offline study project. Run `python tools/catalog.py` to update the repository index.
 
 For the two applied courses, edit the corresponding manuscripts and keep the short print notes in [applied_notes.py](../tools/applied_notes.py) aligned with the first result on each page. The two maps contain the page of each proof, question and solution. The source archive includes a line index. The [published archive](https://aitobit.github.io/math-books/study/Year3/Year3_Study_Project.zip) adds the axiom report from the same build that generated the site.
 

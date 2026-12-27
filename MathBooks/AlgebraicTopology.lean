@@ -1,32 +1,61 @@
-import Std
+module
+
+public import Mathlib.Topology.Covering.FundamentalGroupCircle
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Algebra.Homology.Homotopy
+public import Mathlib.AlgebraicTopology.SingularHomology.Basic
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Topology.Homotopy.Path
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Algebra.Group.Hom.Basic
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+noncomputable section
+open scoped unitInterval
 namespace MathBooks.AlgebraicTopology
+
 
 /-!
 # Algebraic Topology
 
-Year 4 · Semester 2 · 222 pages · [Open book](books/AlgebraicTopology.pdf#page=1)
+Year 4 · Semester 2 · 231 pages · [Open the book](books/AlgebraicTopology.pdf#page=1)
 
-[Study mode](study/AlgebraicTopology/) · [Executable Lean file](study/AlgebraicTopology/AlgebraicTopology.lean) · [Source and verification](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean)
+Two travellers arrive at the same bridge by different routes. Can one route be continuously moved onto the other without moving the endpoints? We turn this question into a calculation with loops, chains and maps. The final chapter unwraps a circle and counts turns.
 
-The 186 numbered entries below include their English arguments and Lean listings.
-The complete source was checked with Lean 4.28 and Mathlib. The additional
-live proofs use the standard library of this web edition. Choose study mode
-for the illustrated reader with collapsible solutions.
+Start with sets, functions and arithmetic. A group has an associative product with an identity and inverses. In an abelian group the order of addition does not matter. A homomorphism preserves the operation. In a quotient by a subgroup of an abelian group, two elements represent the same class exactly when their difference belongs to that subgroup.
 
- * [Contents](books/AlgebraicTopology.pdf#page=3)
- * [Study routes](books/AlgebraicTopology.pdf#page=5)
- * [Verification record](books/AlgebraicTopology.pdf#page=6)
- * [Reading guide](books/AlgebraicTopology.pdf#page=7)
+ * [Geometric foundations](books/AlgebraicTopology.pdf#page=8) · Chapters 1 to 8, from open sets to simple connectivity.
+ * [Loops and winding](books/AlgebraicTopology.pdf#page=82) · Chapters 2, 3, 6 to 9 and 24, from a dial to a circle.
+ * [Computing with chains](books/AlgebraicTopology.pdf#page=90) · Chapters 10 to 20, from a triangle to products of cochains.
+ * [Higher homotopy](books/AlgebraicTopology.pdf#page=193) · Chapters 3, 6, 7 and 21 to 23, from squares to iterated loops.
+
+[Contents](books/AlgebraicTopology.pdf#page=3) · [Study routes](books/AlgebraicTopology.pdf#page=5) · [Verification](books/AlgebraicTopology.pdf#page=6) · [Notation](books/AlgebraicTopology.pdf#page=7) · [Workshops](books/AlgebraicTopology.pdf#page=226) · [Subject index](books/AlgebraicTopology.pdf#page=227)
+
+[Practice with hints](study/AlgebraicTopology/) · [Proof index](verification/AlgebraicTopology/) · [Full Lean file](study/AlgebraicTopology/AlgebraicTopology.lean) · [Offline project](verification/AlgebraicTopology/AlgebraicTopology_Project.zip)
+
+Read the problem before revealing the hint. Each of the 194 numbered results has an English argument and a named declaration in this module. The formal count covers these statements. The diagrams and geometric explanations require a separate reading.
 -/
 
 /-!
 ## 1. Spaces and continuous maps
 
-[Open page 8](books/AlgebraicTopology.pdf#page=8) · [Study this chapter](study/AlgebraicTopology/?page=8)
+[Open page 8](books/AlgebraicTopology.pdf#page=8) · [Study this chapter](study/AlgebraicTopology/?page=8) · [Proof index](verification/AlgebraicTopology/#chapter-1)
+
+*Reading note.* If a map forgets a coordinate, information can be lost even when every open set pulls back correctly. For a homeomorphism the inverse must recover every point and itself pass the open-set test.
 
 Imagine observing a point in the plane through a sensor that reports just its first coordinate. An open interval of readings corresponds to an entire strip of possible positions. Pulling a region back from the readings to the positions is the basic test of continuity.
 
@@ -35,32 +64,12 @@ A topology on a set $`X` is a collection of subsets called open sets. Both $`\va
 A map $`f:X\to Y` is continuous when $`f^{-1}(U)=\{x\mid f(x)\in U\}` is open in $`X` whenever $`U` is open in $`Y`. This preimage makes sense even for maps that have no inverse. We write $`C(X,Y)` for continuous maps.
 
 *Scope.* General topological spaces. Products and subspaces carry their usual topologies.
-
- * [Lemma 1.1 · Continuity survives composition](books/AlgebraicTopology.pdf#page=9)
- * [Theorem 1.2 · Testing with closed sets](books/AlgebraicTopology.pdf#page=10)
- * [Example 1.3 · A sensor that forgets a coordinate](books/AlgebraicTopology.pdf#page=11)
- * [Theorem 1.4 · Building a two-coordinate map](books/AlgebraicTopology.pdf#page=12)
- * [Theorem 1.5 · Restricting the target](books/AlgebraicTopology.pdf#page=13)
- * [Exercise 1.6 · When every map works](books/AlgebraicTopology.pdf#page=14)
- * [Exercise 1.7 · Closed solution sets](books/AlgebraicTopology.pdf#page=15)
- * [Workshop 1.8 · Certifying a homeomorphism](books/AlgebraicTopology.pdf#page=16)
 -/
-
-/-!
-### Live proof 1
-
-A pair of sensors can agree after projection even if the original readings differ. With a left inverse, however, equality after applying a map implies equality of the inputs. Apply the return map to both sides and use its defining equation twice.
--/
-
-theorem recoverInputs {A B : Type} (f : A → B) (r : B → A)
-    (h : ∀ a, r (f a) = a) {x y : A} (e : f x = f y) : x = y := by
-  calc
-    x = r (f x) := (h x).symm
-    _ = r (f y) := congrArg r e
-    _ = y := h y
 
 /-!
 ### Lemma 1.1 — Continuity survives composition
+
+[Page 9](books/AlgebraicTopology.pdf#page=9) · [Try this item](study/AlgebraicTopology/?page=9)
 
 Let $`f:X\to Y` and $`g:Y\to Z` be continuous. Show that their composite $`g\circ f`, defined by $`x\mapsto g(f(x))`, is continuous.
 
@@ -71,10 +80,8 @@ $$`(g\circ f)^{-1}(U)=f^{-1}(g^{-1}(U)).`
 To see the equality, test any $`x`. Membership on either side says precisely that $`g(f(x))\in U`. We have shown that every open set in $`Z` has open preimage under the composite.
 
 *Reading note.* Preimages travel back through the maps. The order in which you check openness is consequently determined by the target.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=9) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L60)
-
-```
 section
 variable {X Y Z : Type*}
 variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
@@ -84,11 +91,11 @@ lemma openComposite {f : X → Y} {g : Y → Z}
   apply continuous_def.mpr
   intro U hU
   exact (hU.preimage hg).preimage hf
-```
--/
 
 /-!
 ### Theorem 1.2 — Testing with closed sets
+
+[Page 10](books/AlgebraicTopology.pdf#page=10) · [Try this item](study/AlgebraicTopology/?page=10)
 
 Prove that $`f:X\to Y` is continuous if and only if $`f^{-1}(F)` is closed in $`X` for every closed $`F` in $`Y`.
 
@@ -97,10 +104,8 @@ Prove that $`f:X\to Y` is continuous if and only if $`f^{-1}(F)` is closed in $`
 If $`f` is continuous and $`F` is closed, the left side is open, so the preimage of $`F` is closed. Conversely, suppose closed sets have closed preimages. For an open set $`U`, apply the hypothesis to the closed complement of $`U`. Its preimage is closed and equals the complement of $`f^{-1}(U)`. Hence $`f^{-1}(U)` is open.
 
 *Reading note.* The first direction in Lean uses the library result for closed preimages. The second explicitly supplies the complement to the hypothesis.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=10) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L82)
-
-```
 theorem closedCriterion {f : X → Y} :
     Continuous f ↔ ∀ F : Set Y, IsClosed F → IsClosed (f ⁻¹' F) := by
   constructor
@@ -110,11 +115,11 @@ theorem closedCriterion {f : X → Y} :
     apply continuous_def.mpr
     intro U hU
     exact isClosed_compl_iff.mp (h Uᶜ hU.isClosed_compl)
-```
--/
 
 /-!
 ### Example 1.3 — A sensor that forgets a coordinate
+
+[Page 11](books/AlgebraicTopology.pdf#page=11) · [Try this item](study/AlgebraicTopology/?page=11)
 
 Give $`X\times Y` the product topology, in which open sets are unions of rectangles $`U\times V` with both factors open. For an open $`U` in $`X`, prove that the strip of pairs whose first coordinate lies in $`U` is open.
 
@@ -123,18 +128,16 @@ Give $`X\times Y` the product topology, in which open sets are unions of rectang
 Equivalently, the strip is the preimage of $`U` under the first projection $`(x,y)\mapsto x`. The rectangle argument proves this projection is continuous, which is the form used in the code.
 
 *Reading note.* Swapping the roles of the coordinates gives the corresponding test on the second coordinate.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=11) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L104)
-
-```
 theorem openStrip {U : Set X} (h : IsOpen U) :
     IsOpen {p : X × Y | p.1 ∈ U} :=
   h.preimage continuous_fst
-```
--/
 
 /-!
 ### Theorem 1.4 — Building a two-coordinate map
+
+[Page 12](books/AlgebraicTopology.pdf#page=12) · [Try this item](study/AlgebraicTopology/?page=12)
 
 For functions $`f:X\to Y` and $`g:X\to Z`, prove that $`x\mapsto(f(x),g(x))` is continuous exactly when $`f` and $`g` are both continuous.
 
@@ -143,10 +146,8 @@ For functions $`f:X\to Y` and $`g:X\to Z`, prove that $`x\mapsto(f(x),g(x))` is 
 Conversely, take a basic open rectangle $`U\times V` in the target. Its preimage is $`f^{-1}(U)\cap g^{-1}(V)`, a finite intersection of open subsets of $`X`. An arbitrary open set of the product is a union of such rectangles. Preimages commute with unions, so its preimage is open as well.
 
 *Reading note.* This criterion will let us construct motions depending on a time and a point by checking their coordinates separately.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=12) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L120)
-
-```
 theorem pairedContinuous (f : X → Y) (g : X → Z) :
     Continuous (fun x => (f x, g x)) ↔ Continuous f ∧ Continuous g := by
   constructor
@@ -154,11 +155,11 @@ theorem pairedContinuous (f : X → Y) (g : X → Z) :
     exact ⟨continuous_fst.comp h, continuous_snd.comp h⟩
   · rintro ⟨hf, hg⟩
     exact hf.prodMk hg
-```
--/
 
 /-!
 ### Theorem 1.5 — Restricting the target
+
+[Page 13](books/AlgebraicTopology.pdf#page=13) · [Try this item](study/AlgebraicTopology/?page=13)
 
 A subset $`A\subseteq Y` has the subspace topology, whose open sets are $`A\cap U` for $`U` open in $`Y`. Suppose $`f:X\to Y` lands in $`A`. Show that the same rule defines a continuous map $`X\to A` precisely when $`f` is continuous into $`Y`.
 
@@ -167,10 +168,8 @@ A subset $`A\subseteq Y` has the subspace topology, whose open sets are $`A\cap 
 Conversely, if $`f` is continuous, the preimage under $`r` of $`A\cap U` equals $`f^{-1}(U)` because $`f(x)\in A` already. This is open, proving continuity of $`r`.
 
 *Reading note.* The Lean pair inside the map stores a value and evidence of its membership in $`A`.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=13) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L140)
-
-```
 theorem subspaceLift {A : Set Y} {f : X → Y} (h : ∀ x, f x ∈ A) :
     Continuous (fun x => (⟨f x, h x⟩ : A)) ↔ Continuous f := by
   constructor
@@ -178,11 +177,11 @@ theorem subspaceLift {A : Set Y} {f : X → Y} (h : ∀ x, f x ∈ A) :
     exact continuous_subtype_val.comp hf
   · intro hf
     exact hf.subtype_mk h
-```
--/
 
 /-!
 ### Exercise 1.6 — When every map works
+
+[Page 14](books/AlgebraicTopology.pdf#page=14) · [Try this item](study/AlgebraicTopology/?page=14)
 
 In the discrete topology every subset is open. If $`X` is discrete, prove that every function $`f:X\to Y` is continuous for every topology on $`Y`.
 
@@ -193,18 +192,16 @@ In the discrete topology every subset is open. If $`X` is discrete, prove that e
 The Lean proof keeps the open set as an argument and discards the proof of its openness. The source hypothesis already tells us everything needed about its preimage.
 
 *Reading note.* The direction matters. If the target is discrete, preimages of individual points would have to be open in the source.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=14) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L162)
-
-```
 theorem discreteSource [DiscreteTopology X] (f : X → Y) :
     Continuous f :=
   continuous_def.mpr fun U _ => isOpen_discrete (f ⁻¹' U)
-```
--/
 
 /-!
 ### Exercise 1.7 — Closed solution sets
+
+[Page 15](books/AlgebraicTopology.pdf#page=15) · [Try this item](study/AlgebraicTopology/?page=15)
 
 Let $`f:X\to Y` be continuous and suppose $`\{y\}` is closed in $`Y`. Prove that the fiber over $`y`, namely the solution set of $`f(x)=y`, is closed.
 
@@ -215,19 +212,17 @@ Let $`f:X\to Y` be continuous and suppose $`\{y\}` is closed in $`Y`. Prove that
 This reasoning does not involve choosing a solution. The argument still goes through when the fiber is empty. Nor is there any reason to expect the solution to be unique.
 
 *Reading note.* In an arbitrary topological space, closedness of singletons is an extra property. The hypothesis singles out the only singleton needed.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=15) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L180)
-
-```
 theorem fiberClosed {f : X → Y} (hf : Continuous f) {y : Y}
     (hy : IsClosed ({y} : Set Y)) :
     IsClosed {x | f x = y} :=
   hy.preimage hf
-```
--/
 
 /-!
 ### Workshop 1.8 — Certifying a homeomorphism
+
+[Page 16](books/AlgebraicTopology.pdf#page=16) · [Try this item](study/AlgebraicTopology/?page=16)
 
 A homeomorphism is a continuous bijection with continuous inverse. A map is open if it sends every open set to an open set. Prove that a continuous open bijection $`e:X\to Y` defines a homeomorphism with forward map $`e`.
 
@@ -238,10 +233,8 @@ A homeomorphism is a continuous bijection with continuous inverse. A map is open
 The right side is open by the open-map hypothesis. Consequently the inverse is continuous. Together with the given forward continuity and bijection this supplies the homeomorphism.
 
 *Reading note.* The two inverse identities enter in opposite directions of the set equality.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=16) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L199)
-
-```
 theorem openBijection (e : X ≃ Y) (he : Continuous e) (h : IsOpenMap e) :
     ∃ k : X ≃ₜ Y, ∀ x, k x = e x := by
   have inv : Continuous e.symm := by
@@ -258,13 +251,13 @@ theorem openBijection (e : X ≃ Y) (he : Continuous e) (h : IsOpenMap e) :
     exact h U hu
   exact ⟨⟨e, he, inv⟩, fun _ => rfl⟩
 end
-```
--/
 
 /-!
 ## 2. Paths and components
 
-[Open page 17](books/AlgebraicTopology.pdf#page=17) · [Study this chapter](study/AlgebraicTopology/?page=17)
+[Open page 17](books/AlgebraicTopology.pdf#page=17) · [Study this chapter](study/AlgebraicTopology/?page=17) · [Proof index](verification/AlgebraicTopology/#chapter-2)
+
+*Reading note.* A component here consists of the points reachable from one chosen point by paths. Reversal and joining make reachability symmetric and transitive. Connectedness alone does not supply these paths.
 
 Can a moving point get from $`x` to $`z` without leaving a given region? A single formula for the trip may be hard to find. It can be enough to reach a meeting point $`y` and have a second route ready from there.
 
@@ -273,20 +266,12 @@ Write $`I=[0,1]` with its usual subspace topology. A path $`p` from $`x` to $`y`
 A path-connected space is nonempty and every two points in it are joined. For a subset $`A` we require all paths to stay in $`A`. This is precisely path connectedness using the subspace topology. Lean writes the endpoints in the type of the path, so using a route in the wrong direction gives a type mismatch.
 
 *Scope.* Paths have domain $`[0,1]`. Path-connected spaces are required to be nonempty.
-
- * [Lemma 2.1 · Running a path backward](books/AlgebraicTopology.pdf#page=18)
- * [Theorem 2.2 · Meeting at half time](books/AlgebraicTopology.pdf#page=19)
- * [Theorem 2.3 · Reachability is an equivalence](books/AlgebraicTopology.pdf#page=20)
- * [Example 2.4 · A path inside its own clock](books/AlgebraicTopology.pdf#page=21)
- * [Theorem 2.5 · Two components with a common stop](books/AlgebraicTopology.pdf#page=22)
- * [Exercise 2.6 · Mapping a whole component](books/AlgebraicTopology.pdf#page=23)
- * [Exercise 2.7 · Mapping a return trip](books/AlgebraicTopology.pdf#page=24)
- * [Theorem 2.8 · A continuous surjection carries paths](books/AlgebraicTopology.pdf#page=25)
- * [Workshop 2.9 · Joining two accessible regions](books/AlgebraicTopology.pdf#page=26)
 -/
 
 /-!
 ### Lemma 2.1 — Running a path backward
+
+[Page 18](books/AlgebraicTopology.pdf#page=18) · [Try this item](study/AlgebraicTopology/?page=18)
 
 If $`p` runs from $`x` to $`y`, define $`\bar p(t)=p(1-t)`. Verify that $`\bar p` runs from $`y` to $`x` and that $`\bar{\bar p}=p` as parametrized paths.
 
@@ -295,10 +280,8 @@ If $`p` runs from $`x` to $`y`, define $`\bar p(t)=p(1-t)`. Verify that $`\bar p
 Repeating the reversal evaluates $`p` at $`1-(1-t)=t`. Thus the twice reversed path takes the same value at every time as the original. The Lean path carries its endpoint identities, so we can obtain both of them from the reversed path itself.
 
 *Reading note.* The notation $`\bar p` reverses travel time. It does not require the path to be a bijection.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=18) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L240)
-
-```
 section
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 variable {x y z : X}
@@ -306,11 +289,11 @@ variable {x y z : X}
 lemma reverseEnds (p : Path x y) :
     p.symm 0 = y ∧ p.symm 1 = x ∧ p.symm.symm = p :=
   ⟨p.symm.source, p.symm.target, p.symm_symm⟩
-```
--/
 
 /-!
 ### Theorem 2.2 — Meeting at half time
+
+[Page 19](books/AlgebraicTopology.pdf#page=19) · [Try this item](study/AlgebraicTopology/?page=19)
 
 For paths $`p:x\to y` and $`q:y\to z`, traverse $`p` at double speed on the first half of $`I`, then $`q` at double speed on the second. Show that this concatenated path $`p*q` takes the value $`y` at $`1/2`.
 
@@ -319,22 +302,20 @@ For paths $`p:x\to y` and $`q:y\to z`, traverse $`p` at double speed on the firs
 Lean's concatenation uses the first formula when $`t\leq1/2`. Substitute $`t=1/2` and identify the resulting point of $`I` with $`1` by equality of the underlying real numbers. The target equation for $`p` finishes the proof.
 
 *Reading note.* Here and below a continuous map on each of two closed pieces agreeing on their overlap is continuous on the union. A closed preimage is a union of two relatively closed pieces, each closed in the union.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=19) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L260)
-
-```
 theorem seamValue (p : Path x y) (q : Path y z) :
     (p.trans q) (⟨1/2, by constructor <;> norm_num⟩ : I) = y := by
-  rw [Path.trans_apply, dif_pos le_rfl]
+  rw [Path.trans_apply, dite_eq_left le_rfl]
   convert p.target using 2
   apply Subtype.ext
   change 2 * (1/2 : ℝ) = 1
   norm_num
-```
--/
 
 /-!
 ### Theorem 2.3 — Reachability is an equivalence
+
+[Page 20](books/AlgebraicTopology.pdf#page=20) · [Try this item](study/AlgebraicTopology/?page=20)
 
 Prove that being joined by a path is an equivalence relation on any space $`X`.
 
@@ -343,17 +324,15 @@ Prove that being joined by a path is an equivalence relation on any space $`X`.
 For transitivity choose paths from $`x` to $`y` and from $`y` to $`z`. The half-time construction gives continuous pieces that agree at the join and takes values $`x` and $`z` at the two ends of the full interval. This produces a path from $`x` to $`z`.
 
 *Reading note.* The path components are the equivalence classes of this relation. Membership records existence, with no particular route singled out.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=20) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L280)
-
-```
 theorem reachEquivalence : Equivalence (Joined (X := X)) :=
   ⟨Joined.refl, fun h => h.symm, fun h k => h.trans k⟩
-```
--/
 
 /-!
 ### Example 2.4 — A path inside its own clock
+
+[Page 21](books/AlgebraicTopology.pdf#page=21) · [Try this item](study/AlgebraicTopology/?page=21)
 
 Treat the interval $`I` as a space in its own right. Exhibit a path joining its two endpoints.
 
@@ -362,17 +341,15 @@ Treat the interval $`I` as a space in its own right. Exhibit a path joining its 
 The code first bundles the identity and its continuity proof. It then supplies the two endpoint equations and packages the resulting path as a witness to reachability.
 
 *Reading note.* The time interval and the target interval coincide here. More generally a path can have values in a space with no numerical coordinates at all.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=21) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L295)
-
-```
 theorem intervalRoute : Joined (0 : I) (1 : I) :=
   ⟨⟨⟨id, continuous_id⟩, rfl, rfl⟩⟩
-```
--/
 
 /-!
 ### Theorem 2.5 — Two components with a common stop
+
+[Page 22](books/AlgebraicTopology.pdf#page=22) · [Try this item](study/AlgebraicTopology/?page=22)
 
 Suppose $`z\in C_x` and $`z\in C_y`. Prove $`C_x=C_y`.
 
@@ -381,18 +358,16 @@ Suppose $`z\in C_x` and $`z\in C_y`. Prove $`C_x=C_y`.
 Reverse the route between $`x` and $`y` to obtain the opposite inclusion. The Lean proof packages these two inclusions in the fact that joined points have equal components. It identifies each component with $`C_z`.
 
 *Reading note.* To show two path components are disjoint, it therefore suffices to show they are distinct.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=22) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L310)
-
-```
 theorem commonStop (hx : z ∈ pathComponent x)
     (hy : z ∈ pathComponent y) : pathComponent x = pathComponent y :=
   (pathComponent_congr hx).symm.trans (pathComponent_congr hy)
-```
--/
 
 /-!
 ### Exercise 2.6 — Mapping a whole component
+
+[Page 23](books/AlgebraicTopology.pdf#page=23) · [Try this item](study/AlgebraicTopology/?page=23)
 
 For a continuous $`f:X\to Y`, prove $`f(C_x)\subseteq C_{f(x)}`.
 
@@ -403,19 +378,17 @@ For a continuous $`f:X\to Y`, prove $`f(C_x)\subseteq C_{f(x)}`.
 Every member of $`f(C_x)` has at least one such representative $`y`. Choosing a representative for each membership proof gives the stated inclusion.
 
 *Reading note.* The codomain may have paths that are unavailable in the domain. The argument needs no claim that every target path lifts.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=23) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L328)
-
-```
 theorem mapComponent {f : X → Y} (hf : Continuous f) :
     f '' pathComponent x ⊆ pathComponent (f x) := by
   rintro _ ⟨y, ⟨p⟩, rfl⟩
   exact ⟨p.map hf⟩
-```
--/
 
 /-!
 ### Exercise 2.7 — Mapping a return trip
+
+[Page 24](books/AlgebraicTopology.pdf#page=24) · [Try this item](study/AlgebraicTopology/?page=24)
 
 Let $`p:x\to y` and $`q:y\to z` be paths and $`f:X\to Y` continuous. Prove that mapping the reversal of $`p*q` gives the reversal of $`(f\circ p)*(f\circ q)`.
 
@@ -426,19 +399,17 @@ Let $`p:x\to y` and $`q:y\to z` be paths and $`f:X\to Y` continuous. Prove that 
 The path $`f\circ(p*q)` has value $`f(p(2t))` for $`t\leq1/2` and $`f(q(2t-1))` afterward. These are precisely the two formulas for the concatenation of the mapped paths. Reversing this equality gives the desired result.
 
 *Reading note.* The two parameter rules agree at every time, so we obtain an equality of actual paths.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=24) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L347)
-
-```
 theorem reverseAfterMap (p : Path x y) (q : Path y z)
     {f : X → Y} (hf : Continuous f) :
     (p.trans q).symm.map hf = ((p.map hf).trans (q.map hf)).symm := by
   rw [← Path.map_symm, Path.map_trans]
-```
--/
 
 /-!
 ### Theorem 2.8 — A continuous surjection carries paths
+
+[Page 25](books/AlgebraicTopology.pdf#page=25) · [Try this item](study/AlgebraicTopology/?page=25)
 
 If $`X` is path connected and $`f:X\to Y` is continuous and onto, show that $`Y` is path connected.
 
@@ -447,10 +418,8 @@ If $`X` is path connected and $`f:X\to Y` is continuous and onto, show that $`Y`
 Path connectedness gives a path in $`X` from $`u` to $`v`. Composing this path with $`f` gives a path from $`a` to $`b`. We have checked precisely the two requirements, nonemptiness and a path for every pair.
 
 *Reading note.* Only the endpoints were lifted to $`X`. We were free to choose a new path between their lifts.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=25) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L364)
-
-```
 theorem imageConnected [PathConnectedSpace X] {f : X → Y}
     (hf : Continuous f) (onto : Function.Surjective f) :
     PathConnectedSpace Y := by
@@ -460,11 +429,11 @@ theorem imageConnected [PathConnectedSpace X] {f : X → Y}
   obtain ⟨u, rfl⟩ := onto a
   obtain ⟨v, rfl⟩ := onto b
   exact ⟨(PathConnectedSpace.somePath u v).map hf⟩
-```
--/
 
 /-!
 ### Workshop 2.9 — Joining two accessible regions
+
+[Page 26](books/AlgebraicTopology.pdf#page=26) · [Try this item](study/AlgebraicTopology/?page=26)
 
 Let $`A,B\subseteq X` be path-connected subsets with a point in common. Show that $`A\cup B` is path connected.
 
@@ -475,22 +444,20 @@ Let $`A,B\subseteq X` be path-connected subsets with a point in common. Show tha
 For the destination $`v` do the same, then reverse its path. Joining the first leg to the reversed second leg gives a continuous path from $`u` to $`v`. Every point of each leg lies in the union. The library union lemma uses precisely these hypotheses.
 
 *Reading note.* The two regions need not be open or closed. The gluing occurs on closed halves of the time interval.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=26) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L388)
-
-```
 theorem glueRoutes {A B : Set X} (hA : IsPathConnected A)
     (hB : IsPathConnected B) (h : (A ∩ B).Nonempty) :
     IsPathConnected (A ∪ B) :=
   hA.union hB h
 end
-```
--/
 
 /-!
 ## 3. Homotopies of maps and paths
 
-[Open page 27](books/AlgebraicTopology.pdf#page=27) · [Study this chapter](study/AlgebraicTopology/?page=27)
+[Open page 27](books/AlgebraicTopology.pdf#page=27) · [Study this chapter](study/AlgebraicTopology/?page=27) · [Proof index](verification/AlgebraicTopology/#chapter-3)
+
+*Reading note.* Imagine drawing the deformation on a square. Read the horizontal lines as paths. The two vertical edges must stay at the original endpoints when path classes are compared.
 
 Think of bending a wire while its two ends remain attached to pins. At each instant the wire traces a path. Following one painted point on the wire describes a second path, now in the direction of deformation. The two time variables have different jobs.
 
@@ -499,20 +466,12 @@ For continuous $`f,g:X\to Y`, a homotopy from $`f` to $`g` is a continuous map $
 For two paths $`p,q:x\to y`, a path homotopy is a homotopy $`F:I\times I\to X` with $`F(s,0)=x` and $`F(s,1)=y` at every $`s`. These two sides of the square remain fixed. A path class consists of all paths related by this stricter condition.
 
 *Scope.* Ordinary map homotopies and path homotopies relative to both endpoints.
-
- * [Theorem 3.1 · Homotopy is an equivalence relation](books/AlgebraicTopology.pdf#page=28)
- * [Lemma 3.2 · Following one point](books/AlgebraicTopology.pdf#page=29)
- * [Example 3.3 · Moving constant maps](books/AlgebraicTopology.pdf#page=30)
- * [Example 3.4 · A straight-line deformation](books/AlgebraicTopology.pdf#page=31)
- * [Theorem 3.5 · Varying both maps in a composite](books/AlgebraicTopology.pdf#page=32)
- * [Theorem 3.6 · Keeping the pins fixed](books/AlgebraicTopology.pdf#page=33)
- * [Exercise 3.7 · Reversing every path in a motion](books/AlgebraicTopology.pdf#page=34)
- * [Exercise 3.8 · Transport through a continuous map](books/AlgebraicTopology.pdf#page=35)
- * [Workshop 3.9 · Joining two moving paths](books/AlgebraicTopology.pdf#page=36)
 -/
 
 /-!
 ### Theorem 3.1 — Homotopy is an equivalence relation
+
+[Page 28](books/AlgebraicTopology.pdf#page=28) · [Try this item](study/AlgebraicTopology/?page=28)
 
 Prove that homotopy is an equivalence relation on $`C(X,Y)`.
 
@@ -521,10 +480,8 @@ Prove that homotopy is an equivalence relation on $`C(X,Y)`.
 For transitivity suppose $`H` deforms $`f` to $`g` and $`K` deforms $`g` to $`h`. On the first closed half of $`I\times X` use $`H(2t,x)`. On the second use $`K(2t-1,x)`. At the common time $`1/2` both give $`g(x)`. The gluing argument gives a continuous map from the whole product with end maps $`f` and $`h`.
 
 *Reading note.* A homotopy is a witness. The proposition that two maps are homotopic remembers only that a witness exists.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=28) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L418)
-
-```
 section
 open ContinuousMap
 variable {X Y Z : Type*}
@@ -533,11 +490,11 @@ variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 theorem homotopic_equivalence :
     Equivalence (ContinuousMap.Homotopic (X := X) (Y := Y)) :=
   ⟨Homotopic.refl, fun h => h.symm, fun h k => h.trans k⟩
-```
--/
 
 /-!
 ### Lemma 3.2 — Following one point
+
+[Page 29](books/AlgebraicTopology.pdf#page=29) · [Try this item](study/AlgebraicTopology/?page=29)
 
 Suppose $`f,g:X\to Y` are homotopic. For every $`x\in X`, prove that $`f(x)` and $`g(x)` lie in the same path component.
 
@@ -546,19 +503,17 @@ Suppose $`f,g:X\to Y` are homotopic. For every $`x\in X`, prove that $`f(x)` and
 Composing with $`H` gives a path $`t\mapsto H(t,x)` with endpoints $`f(x)` and $`g(x)`. In Lean, evaluation of a homotopy at $`x` already packages these endpoint checks. Providing this path proves the two values are joined.
 
 *Reading note.* One incompatible pair of point values is enough to rule out a proposed homotopy. The argument works even if the source is disconnected.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=29) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L439)
-
-```
 theorem trackPoint {f g : C(X, Y)} (h : f.Homotopic g) (x : X) :
     Joined (f x) (g x) := by
   obtain ⟨H⟩ := h
   exact ⟨H.evalAt x⟩
-```
--/
 
 /-!
 ### Example 3.3 — Moving constant maps
+
+[Page 30](books/AlgebraicTopology.pdf#page=30) · [Try this item](study/AlgebraicTopology/?page=30)
 
 Given a path $`p` in $`Y` from $`a` to $`b`, show for every space $`X` that the two constant maps $`X\to Y` with values $`a` and $`b` are homotopic.
 
@@ -569,19 +524,17 @@ $$`H(t,x)=p(t).`
 Projection to the first coordinate is continuous, and $`p` is continuous. Their composition therefore gives a continuous map on the product. At time zero every point goes to $`a` and at time one every point goes to $`b`.
 
 *Reading note.* The construction needs no point chosen in the domain, so it remains valid even when $`X` is empty.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=30) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L458)
-
-```
 theorem moveConstants {a b : Y} (p : Path a b) :
     (ContinuousMap.const X a).Homotopic (ContinuousMap.const X b) := by
   refine ⟨⟨⟨fun z => p z.1, p.continuous.comp continuous_fst⟩,
     fun _ => p.source, fun _ => p.target⟩⟩
-```
--/
 
 /-!
 ### Example 3.4 — A straight-line deformation
+
+[Page 31](books/AlgebraicTopology.pdf#page=31) · [Try this item](study/AlgebraicTopology/?page=31)
 
 For arbitrary continuous $`f,g:X\to\mathbb R`, construct a homotopy from $`f` to $`g`.
 
@@ -592,10 +545,8 @@ $$`H(t,x)=(1-t)f(x)+t g(x).`
 Each factor is continuous on $`I\times X` by projection and composition. Real multiplication and addition preserve continuity, so the formula is jointly continuous. At $`t=0` only $`f(x)` remains, while at $`t=1` only $`g(x)` remains. Thus the formula meets both boundary conditions.
 
 *Reading note.* The real line contains each segment between its points. With a restricted target one must check that every intermediate value stays inside it.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=31) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L477)
-
-```
 theorem interpolateReal (f g : C(X, ℝ)) : f.Homotopic g := by
   let F : I × X → ℝ :=
     fun p => (1 - (p.1 : ℝ)) * f p.2 + (p.1 : ℝ) * g p.2
@@ -606,11 +557,11 @@ theorem interpolateReal (f g : C(X, ℝ)) : f.Homotopic g := by
       (f.continuous.comp continuous_snd)).add
         (ht.mul (g.continuous.comp continuous_snd))
   exact ⟨⟨⟨F, hc⟩, fun x => by simp [F], fun x => by simp [F]⟩⟩
-```
--/
 
 /-!
 ### Theorem 3.5 — Varying both maps in a composite
+
+[Page 32](books/AlgebraicTopology.pdf#page=32) · [Try this item](study/AlgebraicTopology/?page=32)
 
 Suppose $`f,g:X\to Y` are homotopic and $`u,v:Y\to Z` are homotopic. Prove $`u\circ f\simeq v\circ g`.
 
@@ -621,19 +572,17 @@ $$`L(t,x)=K(t,H(t,x)).`
 The pairing of the time projection with $`H` is continuous. Composing with $`K` proves continuity of $`L`. At time zero we obtain $`K(0,f(x))=u(f(x))`. At time one the same calculation gives $`v(g(x))`.
 
 *Reading note.* Either motion can be stationary. In this way the result also allows composition on just one side of a homotopy.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=32) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L502)
-
-```
 theorem twoDeformations {f g : C(X, Y)} {u v : C(Y, Z)}
     (h : f.Homotopic g) (k : u.Homotopic v) :
     (u.comp f).Homotopic (v.comp g) :=
   k.comp h
-```
--/
 
 /-!
 ### Theorem 3.6 — Keeping the pins fixed
+
+[Page 33](books/AlgebraicTopology.pdf#page=33) · [Try this item](study/AlgebraicTopology/?page=33)
 
 For fixed $`x,y\in X`, prove that homotopy relative to the endpoints is an equivalence relation on paths from $`x` to $`y`.
 
@@ -642,18 +591,16 @@ For fixed $`x,y\in X`, prove that homotopy relative to the endpoints is an equiv
 To concatenate successive deformations, rescale $`s` on the two closed halves, leaving $`t` alone. The deformations agree along the seam, namely the intermediate path. On each half the equations on the two fixed sides still hold. Gluing gives a homotopy relative to the same endpoints and proves transitivity.
 
 *Reading note.* The endpoint restriction ensures that a whole path class has a well-defined starting point and destination.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=33) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L519)
-
-```
 theorem endpointEquivalence (x y : X) :
     Equivalence (fun p q : Path x y => p.Homotopic q) :=
   Path.Homotopic.equivalence
-```
--/
 
 /-!
 ### Exercise 3.7 — Reversing every path in a motion
+
+[Page 34](books/AlgebraicTopology.pdf#page=34) · [Try this item](study/AlgebraicTopology/?page=34)
 
 If paths $`p,q:x\to y` are homotopic relative to their endpoints, prove the reversed paths are homotopic relative to the reversed endpoints.
 
@@ -664,18 +611,16 @@ If paths $`p,q:x\to y` are homotopic relative to their endpoints, prove the reve
 At travel time zero we have $`G(s,0)=F(s,1)=y`. At travel time one we have $`G(s,1)=F(s,0)=x`. Both equalities hold throughout the deformation, which proves the relative condition.
 
 *Reading note.* Reflecting the first coordinate instead would reverse the deformation and exchange its two end paths.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=34) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L537)
-
-```
 theorem pathsReversed {x y : X} {p q : Path x y} (h : p.Homotopic q) :
     p.symm.Homotopic q.symm :=
   h.symm₂
-```
--/
 
 /-!
 ### Exercise 3.8 — Transport through a continuous map
+
+[Page 35](books/AlgebraicTopology.pdf#page=35) · [Try this item](study/AlgebraicTopology/?page=35)
 
 Suppose $`p,q:x\to y` in $`X` are homotopic relative to their endpoints. Show that $`f\circ p` and $`f\circ q` are homotopic relative to their endpoints for every continuous $`f:X\to Y`.
 
@@ -686,19 +631,17 @@ Suppose $`p,q:x\to y` in $`X` are homotopic relative to their endpoints. Show th
 Hence $`G` is a path homotopy in the target with the required fixed endpoints.
 
 *Reading note.* This is the compatibility needed to send an entire path class to a well-defined class in another space.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=35) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L555)
-
-```
 theorem pathsMapped {x y : X} {p q : Path x y} (h : p.Homotopic q)
     (f : C(X, Y)) :
     (p.map f.continuous).Homotopic (q.map f.continuous) :=
   h.map f
-```
--/
 
 /-!
 ### Workshop 3.9 — Joining two moving paths
+
+[Page 36](books/AlgebraicTopology.pdf#page=36) · [Try this item](study/AlgebraicTopology/?page=36)
 
 Suppose $`p,p':x\to y` are homotopic relative to endpoints and so are $`q,q':y\to z`. Show that $`p*q` and $`p'*q'` represent the same path class.
 
@@ -709,22 +652,20 @@ Suppose $`p,p':x\to y` are homotopic relative to endpoints and so are $`q,q':y\t
 Its paths at $`s=0` and $`s=1` are exactly the two concatenations. Its values at $`t=0` and $`t=1` stay fixed at $`x` and $`z`. This proves that changing either representative preserves the resulting class.
 
 *Reading note.* The shared point must agree throughout the deformation. Agreement only at its start and finish would leave a possible gap along the seam.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=36) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L574)
-
-```
 theorem gluePathClasses {x y z : X} {p p' : Path x y} {q q' : Path y z}
     (h : p.Homotopic p') (k : q.Homotopic q') :
     (p.trans q).Homotopic (p'.trans q') :=
   h.hcomp k
 end
-```
--/
 
 /-!
 ## 4. Inverses up to homotopy
 
-[Open page 37](books/AlgebraicTopology.pdf#page=37) · [Study this chapter](study/AlgebraicTopology/?page=37)
+[Open page 37](books/AlgebraicTopology.pdf#page=37) · [Study this chapter](study/AlgebraicTopology/?page=37) · [Proof index](verification/AlgebraicTopology/#chapter-4)
+
+*Reading note.* An inverse up to homotopy returns each point along a continuous motion. Keep both return motions available. One controls the source and the other controls the target.
 
 Project a strip $`X\times[0,1]` onto $`X`, then lift every point to height zero. Information about height disappears, yet each original point can slide vertically to its new location. On $`X` the round trip is exact. On the strip the round trip can be continuously deformed to the identity.
 
@@ -733,20 +674,12 @@ A homotopy equivalence between $`X` and $`Y` consists of continuous maps $`f:X\t
 We will often abbreviate $`f\circ g` to $`fg`, applying the rightmost map first. Keep track of which space each round trip acts on. That information will determine where we can insert an identity map and which homotopy can replace it.
 
 *Scope.* Continuous maps with two inverse laws up to homotopy.
-
- * [Theorem 4.1 · From exact inverses to homotopy inverses](books/AlgebraicTopology.pdf#page=38)
- * [Example 4.2 · Swapping two coordinates](books/AlgebraicTopology.pdf#page=39)
- * [Exercise 4.3 · Reversing an equivalence](books/AlgebraicTopology.pdf#page=40)
- * [Theorem 4.4 · Composing equivalences](books/AlgebraicTopology.pdf#page=41)
- * [Theorem 4.5 · Changing the forward map](books/AlgebraicTopology.pdf#page=42)
- * [Lemma 4.6 · Comparing two returns](books/AlgebraicTopology.pdf#page=43)
- * [Theorem 4.7 · Combining one-sided inverses](books/AlgebraicTopology.pdf#page=44)
- * [Exercise 4.8 · Carrying an extra coordinate](books/AlgebraicTopology.pdf#page=45)
- * [Workshop 4.9 · Repairing round trips](books/AlgebraicTopology.pdf#page=46)
 -/
 
 /-!
 ### Theorem 4.1 — From exact inverses to homotopy inverses
+
+[Page 38](books/AlgebraicTopology.pdf#page=38) · [Try this item](study/AlgebraicTopology/?page=38)
 
 Let $`e:X\to Y` be a homeomorphism. Show that there exists a homotopy equivalence whose forward map sends each $`x` to $`e(x)`.
 
@@ -755,10 +688,8 @@ Let $`e:X\to Y` be a homeomorphism. Show that there exists a homotopy equivalenc
 On $`Y` use the projection $`(t,y)\mapsto y`, which has the prescribed starting value because $`e(d(y))=y`. Each projection is continuous in the product topology. Thus the original pair of functions carries both required homotopies.
 
 *Reading note.* A stationary homotopy turns equality into a usable deformation. This gives a direct way to reuse any known homeomorphism.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=38) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L604)
-
-```
 section
 open ContinuousMap
 variable {X Y Z : Type*}
@@ -767,11 +698,11 @@ variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 theorem homeoWitness (e : X ≃ₜ Y) :
     ∃ k : X ≃ₕ Y, ∀ x, k x = e x :=
   ⟨e.toHomotopyEquiv, fun _ => rfl⟩
-```
--/
 
 /-!
 ### Example 4.2 — Swapping two coordinates
+
+[Page 39](books/AlgebraicTopology.pdf#page=39) · [Try this item](study/AlgebraicTopology/?page=39)
 
 For arbitrary spaces $`X,Y`, construct a homotopy equivalence from $`X\times Y` to $`Y\times X` whose forward map is $`(x,y)\mapsto(y,x)`.
 
@@ -780,18 +711,16 @@ For arbitrary spaces $`X,Y`, construct a homotopy equivalence from $`X\times Y` 
 The composite $`rs` sends $`(x,y)` to $`(x,y)` and the composite $`sr` sends $`(y,x)` to $`(y,x)`. These two equations exhibit a homeomorphism. Giving its two inverse equations stationary homotopies produces the required equivalence with the specified coordinate formula.
 
 *Reading note.* Even though both functions use the same swapping rule, their domains differ. Writing out the ordered pairs avoids accidentally composing two copies of the forward map.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=39) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L625)
-
-```
 theorem swapCoordinates :
     ∃ k : (X × Y) ≃ₕ (Y × X), ∀ p : X × Y, k p = (p.2, p.1) :=
   homeoWitness (Homeomorph.prodComm X Y)
-```
--/
 
 /-!
 ### Exercise 4.3 — Reversing an equivalence
+
+[Page 40](books/AlgebraicTopology.pdf#page=40) · [Try this item](study/AlgebraicTopology/?page=40)
 
 A homotopy equivalence $`X\to Y` has forward map $`f` and inverse $`g`. Construct an equivalence $`Y\to X` whose forward map is exactly $`g` and whose chosen inverse is exactly $`f`.
 
@@ -802,18 +731,16 @@ A homotopy equivalence $`X\to Y` has forward map $`f` and inverse $`g`. Construc
 On $`X` the new round trip is $`gf`, for which the other original homotopy supplies $`gf\simeq\mathrm{id}_X`. The two maps are already continuous. Exchanging their roles and the order of the two homotopies completes the construction.
 
 *Reading note.* There is no need to reverse the time parameter. Each homotopy still runs from a composite to the corresponding identity.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=40) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L643)
-
-```
 theorem reverseWitness (e : X ≃ₕ Y) :
     ∃ k : Y ≃ₕ X, k.toFun = e.invFun ∧ k.invFun = e.toFun :=
   ⟨e.symm, rfl, rfl⟩
-```
--/
 
 /-!
 ### Theorem 4.4 — Composing equivalences
+
+[Page 41](books/AlgebraicTopology.pdf#page=41) · [Try this item](study/AlgebraicTopology/?page=41)
 
 Let equivalences $`X\to Y` and $`Y\to Z` have respective map pairs $`(f,g)` and $`(u,v)`, with the forward map first. Construct an equivalence $`X\to Z` with maps $`(uf,gv)`.
 
@@ -828,19 +755,17 @@ $$`(uf)(gv)=u(fg)v\simeq uv\simeq\mathrm{id}_Z.`
 Concatenation gives the two inverse laws.
 
 *Reading note.* The inverse visits the intermediate space in the reverse order of travel. The middle factors in each computation make that order visible.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=41) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L665)
-
-```
 theorem composeWitness (e : X ≃ₕ Y) (d : Y ≃ₕ Z) :
     ∃ k : X ≃ₕ Z, k.toFun = d.toFun.comp e.toFun ∧
       k.invFun = e.invFun.comp d.invFun :=
   ⟨e.trans d, rfl, rfl⟩
-```
--/
 
 /-!
 ### Theorem 4.5 — Changing the forward map
+
+[Page 42](books/AlgebraicTopology.pdf#page=42) · [Try this item](study/AlgebraicTopology/?page=42)
 
 Suppose $`(u,g)` is a homotopy equivalence between $`X` and $`Y`, with $`u` forward. If a continuous $`f:X\to Y` satisfies $`f\simeq u`, show that $`(f,g)` is a homotopy equivalence.
 
@@ -849,21 +774,19 @@ Suppose $`(u,g)` is a homotopy equivalence between $`X` and $`Y`, with $`u` forw
 For the other law feed $`g(y)` into the same motion. This time one obtains $`fg\simeq ug` on $`Y`. Concatenating with $`ug\simeq\mathrm{id}_Y` verifies the second law. Both constructions leave the continuous return map $`g` unchanged.
 
 *Reading note.* The result singles out a specific inverse for $`f`. It can be useful to choose a simpler representative of a homotopy class while retaining a previously computed return map.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=42) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L682)
-
-```
 theorem replaceByHomotopic (e : X ≃ₕ Y) {f : C(X, Y)}
     (h : f.Homotopic e.toFun) :
     ∃ k : X ≃ₕ Y, k.toFun = f ∧ k.invFun = e.invFun := by
   have l := ((Homotopic.refl e.invFun).comp h).trans e.left_inv
   have r := (h.comp (Homotopic.refl e.invFun)).trans e.right_inv
   exact ⟨⟨f, e.invFun, l, r⟩, rfl, rfl⟩
-```
--/
 
 /-!
 ### Lemma 4.6 — Comparing two returns
+
+[Page 43](books/AlgebraicTopology.pdf#page=43) · [Try this item](study/AlgebraicTopology/?page=43)
 
 Let $`f:X\to Y` and $`g,h:Y\to X` be continuous. If $`fg\simeq\mathrm{id}_Y` and $`hf\simeq\mathrm{id}_X`, show that $`g\simeq h`.
 
@@ -874,20 +797,18 @@ $$`g=\mathrm{id}_X g\simeq(hf)g=h(fg)\simeq h\mathrm{id}_Y=h.`
 In the second motion the input travels under the homotopy from $`fg` to the identity of $`Y`, and $`h` is applied to its output. Both motions agree at their meeting point, so they concatenate.
 
 *Reading note.* Uniqueness here means membership in one homotopy class. The argument does not force the two return maps to agree at every point.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=43) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L703)
-
-```
 lemma returnsAgree (f : C(X, Y)) (g h : C(Y, X))
     (hr : (f.comp g).Homotopic (ContinuousMap.id Y))
     (hl : (h.comp f).Homotopic (ContinuousMap.id X)) :
     g.Homotopic h :=
   (hl.comp (Homotopic.refl g)).symm.trans ((Homotopic.refl h).comp hr)
-```
--/
 
 /-!
 ### Theorem 4.7 — Combining one-sided inverses
+
+[Page 44](books/AlgebraicTopology.pdf#page=44) · [Try this item](study/AlgebraicTopology/?page=44)
 
 Let continuous maps $`f:X\to Y` and $`g,h:Y\to X` satisfy $`fg\simeq\mathrm{id}_Y` and $`hf\simeq\mathrm{id}_X`. Prove there is a homotopy equivalence with forward map $`f` and inverse $`g`.
 
@@ -898,10 +819,8 @@ $$`gf\simeq hf\simeq\mathrm{id}_X.`
 This supplies the missing homotopy. The pair $`(f,g)` now satisfies both laws and has the prescribed underlying maps.
 
 *Reading note.* Having one return map for each side is sufficient. The key step is proving that the two choices can replace each other in a composite.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=44) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L723)
-
-```
 theorem equivOfTwoInverses (f : C(X, Y)) (g h : C(Y, X))
     (hr : (f.comp g).Homotopic (ContinuousMap.id Y))
     (hl : (h.comp f).Homotopic (ContinuousMap.id X)) :
@@ -909,11 +828,11 @@ theorem equivOfTwoInverses (f : C(X, Y)) (g h : C(Y, X))
   have t := returnsAgree f g h hr hl
   have l := (t.comp (Homotopic.refl f)).trans hl
   exact ⟨⟨f, g, l, hr⟩, rfl, rfl⟩
-```
--/
 
 /-!
 ### Exercise 4.8 — Carrying an extra coordinate
+
+[Page 45](books/AlgebraicTopology.pdf#page=45) · [Try this item](study/AlgebraicTopology/?page=45)
 
 A homotopy equivalence $`X\to Y` has maps $`(f,g)`. For any space $`Z`, construct a homotopy equivalence $`X\times Z\to Y\times Z` sending $`(x,z)` to $`(f(x),z)`.
 
@@ -924,18 +843,16 @@ A homotopy equivalence $`X\to Y` has maps $`(f,g)`. For any space $`Z`, construc
 Choose $`H` from $`gf` to $`\mathrm{id}_X` and $`K` from $`fg` to $`\mathrm{id}_Y`. The first composite deforms to the identity by $`(t,(x,z))\mapsto(H(t,x),z)`. The second deforms by $`(t,(y,z))\mapsto(K(t,y),z)`. Both motions are continuous by pairing and have the desired boundary values.
 
 *Reading note.* Nothing depends on choosing a point in $`Z`. This construction works even if $`Z` is empty.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=45) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L745)
-
-```
 theorem productWitness (e : X ≃ₕ Y) :
     ∃ k : (X × Z) ≃ₕ (Y × Z), ∀ p : X × Z, k p = (e p.1, p.2) :=
   ⟨e.prodCongr (ContinuousMap.HomotopyEquiv.refl Z), fun _ => rfl⟩
-```
--/
 
 /-!
 ### Workshop 4.9 — Repairing round trips
+
+[Page 46](books/AlgebraicTopology.pdf#page=46) · [Try this item](study/AlgebraicTopology/?page=46)
 
 Let $`f:X\to Y` and $`g,h:Y\to X` be continuous. Suppose $`R=fg` and $`L=hf` are homotopy equivalences with chosen homotopy inverses $`r` and $`\ell`. Show that $`f` is a homotopy equivalence with inverse $`gr`.
 
@@ -946,10 +863,8 @@ Let $`f:X\to Y` and $`g,h:Y\to X` be continuous. Suppose $`R=fg` and $`L=hf` are
 Similarly $`(\ell h)f=\ell(hf)=\ell L\simeq\mathrm{id}_X`. This supplies the left inverse property for $`\ell h`. Combining these one-sided inverses gives an equivalence with forward map $`f` and the specified return $`gr`.
 
 *Reading note.* Choosing the corrections on the wrong side may even make the composites ill-typed. The domain of $`r` is $`Y`, while $`\ell` acts on $`X`.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=46) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L763)
-
-```
 theorem equivOfEquivComposites (f : C(X, Y)) (g h : C(Y, X))
     (eR : Y ≃ₕ Y) (eL : X ≃ₕ X)
     (hr : eR.toFun = f.comp g) (hl : eL.toFun = h.comp f) :
@@ -958,13 +873,13 @@ theorem equivOfEquivComposites (f : C(X, Y)) (g h : C(Y, X))
     (by simpa only [hr, ContinuousMap.comp_assoc] using eR.right_inv)
     (by simpa only [hl, ContinuousMap.comp_assoc] using eL.left_inv)
 end
-```
--/
 
 /-!
 ## 5. Retractions and contractions
 
-[Open page 47](books/AlgebraicTopology.pdf#page=47) · [Study this chapter](study/AlgebraicTopology/?page=47)
+[Open page 47](books/AlgebraicTopology.pdf#page=47) · [Study this chapter](study/AlgebraicTopology/?page=47) · [Proof index](verification/AlgebraicTopology/#chapter-5)
+
+*Reading note.* For a retraction the return trip on the smaller space is literally the identity. For a deformation retraction, also follow the larger space back to the image and check which points must remain still.
 
 An annulus can be pushed onto a middle circle by moving each point radially. The final position records the angular coordinate. What information about the original space can be recovered when a motion ends inside a smaller space? The simplest case is when only a single point survives.
 
@@ -973,31 +888,12 @@ Write $`I=[0,1]`. A continuous map is nullhomotopic if it is homotopic to a cons
 A retract of $`X` is a space $`Y` with continuous maps $`i:Y\to X` and $`r:X\to Y` satisfying $`ri=\mathrm{id}_Y`. For a subspace we typically take $`i` to be inclusion. We also consider a weaker situation in which points of the subspace may move while remaining inside it. In that case the round trip can carry a homotopy to the identity even when it moves individual points.
 
 *Scope.* Nullhomotopies, strict retractions and motions preserving a subspace.
-
- * [Lemma 5.1 · A stationary contraction](books/AlgebraicTopology.pdf#page=48)
- * [Theorem 5.2 · Recognizing a contractible space](books/AlgebraicTopology.pdf#page=49)
- * [Example 5.3 · Shrinking the real line](books/AlgebraicTopology.pdf#page=50)
- * [Theorem 5.4 · Passing a contraction to a retract](books/AlgebraicTopology.pdf#page=51)
- * [Theorem 5.5 · Testing all outgoing maps](books/AlgebraicTopology.pdf#page=52)
- * [Theorem 5.6 · Testing all incoming maps](books/AlgebraicTopology.pdf#page=53)
- * [Exercise 5.7 · Connecting two points through the center](books/AlgebraicTopology.pdf#page=54)
- * [Exercise 5.8 · A pair of contractions](books/AlgebraicTopology.pdf#page=55)
- * [Lemma 5.9 · Restricting a motion](books/AlgebraicTopology.pdf#page=56)
- * [Workshop 5.10 · When an inclusion is an equivalence](books/AlgebraicTopology.pdf#page=57)
 -/
-
-/-!
-### Live proof 5
-
-If a retraction undoes the inclusion, projecting onto the included copy twice has the same effect as projecting once. Rewrite the middle return trip.
--/
-
-theorem projectionTwice {A X : Type} (i : A → X) (r : X → A)
-    (h : ∀ a, r (i a) = a) (x : X) : i (r (i (r x))) = i (r x) := by
-  rw [h]
 
 /-!
 ### Lemma 5.1 — A stationary contraction
+
+[Page 48](books/AlgebraicTopology.pdf#page=48) · [Try this item](study/AlgebraicTopology/?page=48)
 
 For any spaces $`X,Y` and point $`y\in Y`, prove that the constant map $`c_y:X\to Y` with value $`y` is nullhomotopic.
 
@@ -1006,10 +902,8 @@ For any spaces $`X,Y` and point $`y\in Y`, prove that the constant map $`c_y:X\t
 A constant map is continuous because the preimage of any open set is either the whole domain or the empty set. At both ends of the interval the map $`x\mapsto H(t,x)` is precisely $`c_y`. The motion therefore supplies the required homotopy.
 
 *Reading note.* The choice of $`y` is part of the proof. Even if $`X` is empty, the definition of nullhomotopy still requires a point of the target.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=48) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L796)
-
-```
 section
 open ContinuousMap
 universe u v
@@ -1019,11 +913,11 @@ variable [TopologicalSpace X] [TopologicalSpace Y]
 theorem constantNull (y : Y) :
     (ContinuousMap.const X y).Nullhomotopic :=
   ⟨y, Homotopic.refl _⟩
-```
--/
 
 /-!
 ### Theorem 5.2 — Recognizing a contractible space
+
+[Page 49](books/AlgebraicTopology.pdf#page=49) · [Try this item](study/AlgebraicTopology/?page=49)
 
 A space $`X` is contractible if and only if $`\mathrm{id}_X` is nullhomotopic.
 
@@ -1032,18 +926,16 @@ A space $`X` is contractible if and only if $`\mathrm{id}_X` is nullhomotopic.
 Conversely, suppose such a point $`p` and a motion to $`c_p` are given. Take $`u` to be the unique map to the point and let $`v(*)=p`. Both are continuous. We have $`uv=\mathrm{id}_{\{*\}}` exactly. Also $`vu=c_p\simeq\mathrm{id}_X` by reversing the motion. These are the two inverse laws.
 
 *Reading note.* The criterion incorporates nonemptiness. The empty space has an identity map but has no possible center of contraction.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=49) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L818)
-
-```
 theorem contractByIdentity :
     ContractibleSpace X ↔ (ContinuousMap.id X).Nullhomotopic :=
   contractible_iff_id_nullhomotopic X
-```
--/
 
 /-!
 ### Example 5.3 — Shrinking the real line
+
+[Page 50](books/AlgebraicTopology.pdf#page=50) · [Try this item](study/AlgebraicTopology/?page=50)
 
 Show that $`\mathbb R` with its usual topology is contractible.
 
@@ -1054,18 +946,16 @@ $$`H(t,x)=(1-t)x+t\cdot0=(1-t)x.`
 The formula gives a continuous map $`I\times\mathbb R\to\mathbb R` because multiplication and subtraction of real numbers are continuous. It has $`H(0,x)=x` and $`H(1,x)=0` for every $`x`. This is a nullhomotopy of the identity. The identity criterion now proves contractibility.
 
 *Reading note.* The same clock works for every starting position. A contraction requires joint continuity in the point and the time, so separate paths to the center would leave work to do.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=50) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L836)
-
-```
 theorem contractLine : ContractibleSpace ℝ :=
   contractByIdentity.mpr
     ⟨0, interpolateReal (ContinuousMap.id ℝ) (ContinuousMap.const ℝ 0)⟩
-```
--/
 
 /-!
 ### Theorem 5.4 — Passing a contraction to a retract
+
+[Page 51](books/AlgebraicTopology.pdf#page=51) · [Try this item](study/AlgebraicTopology/?page=51)
 
 Suppose $`X` is contractible. If continuous $`i:Y\to X` and $`r:X\to Y` satisfy $`ri=\mathrm{id}_Y`, prove that $`Y` is contractible.
 
@@ -1076,20 +966,18 @@ $$`K(t,y)=r(H(t,i(y))).`
 Pairing the time coordinate with $`i(y)` and composing with $`H` and $`r` proves continuity. At time zero the value is $`r(i(y))=y`. At time one every point reaches $`r(p)`. Thus the identity of $`Y` is nullhomotopic, proving that $`Y` is contractible.
 
 *Reading note.* The original motion may leave the image of $`i`. Applying $`r` during the entire motion is what keeps the new contraction in $`Y`.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=51) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L854)
-
-```
 theorem retract_contractible [ContractibleSpace X] (i : C(Y, X))
     (r : C(X, Y)) (h : r.comp i = ContinuousMap.id Y) :
     ContractibleSpace Y := by
   rw [contractible_iff_id_nullhomotopic, ← h]
   exact ((id_nullhomotopic X).comp_left i).comp_right r
-```
--/
 
 /-!
 ### Theorem 5.5 — Testing all outgoing maps
+
+[Page 52](books/AlgebraicTopology.pdf#page=52) · [Try this item](study/AlgebraicTopology/?page=52)
 
 A space $`X` is contractible if and only if for every space $`Z` in the same type universe as $`X`, every continuous map $`f:X\to Z` is nullhomotopic.
 
@@ -1098,10 +986,8 @@ A space $`X` is contractible if and only if for every space $`Z` in the same typ
 Conversely, the permitted targets include $`X` itself. Choose $`Z=X` and $`f=\mathrm{id}_X`. The stated condition gives a nullhomotopy of the identity, which makes $`X` contractible.
 
 *Reading note.* In Lean, a type universe specifies the size of the types quantified over. The forward construction works for any target size. For the converse it is enough that the test includes $`X`.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=52) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L872)
-
-```
 theorem contractible_iff_outgoing_null :
     ContractibleSpace X ↔ ∀ (Z : Type u) [TopologicalSpace Z]
       (f : C(X, Z)), f.Nullhomotopic := by
@@ -1110,11 +996,11 @@ theorem contractible_iff_outgoing_null :
     exact (id_nullhomotopic X).comp_right f
   · intro h
     exact (contractible_iff_id_nullhomotopic X).mpr (h X (ContinuousMap.id X))
-```
--/
 
 /-!
 ### Theorem 5.6 — Testing all incoming maps
+
+[Page 53](books/AlgebraicTopology.pdf#page=53) · [Try this item](study/AlgebraicTopology/?page=53)
 
 A space $`X` is contractible if and only if for every space $`Z` in the same type universe as $`X`, every continuous map $`f:Z\to X` is nullhomotopic.
 
@@ -1123,10 +1009,8 @@ A space $`X` is contractible if and only if for every space $`Z` in the same typ
 At time zero the value is $`f(z)` and at time one it is $`p`. Thus every such map is nullhomotopic. Conversely, testing the identity with $`Z=X` shows the identity is nullhomotopic, which proves contractibility.
 
 *Reading note.* Here the final value $`p` works simultaneously for every incoming map. In the outgoing test the final value depended on the map being tested.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=53) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L893)
-
-```
 theorem contractible_iff_incoming_null :
     ContractibleSpace X ↔ ∀ (Z : Type u) [TopologicalSpace Z]
       (f : C(Z, X)), f.Nullhomotopic := by
@@ -1135,11 +1019,11 @@ theorem contractible_iff_incoming_null :
     exact (id_nullhomotopic X).comp_left f
   · intro h
     exact (contractible_iff_id_nullhomotopic X).mpr (h X (ContinuousMap.id X))
-```
--/
 
 /-!
 ### Exercise 5.7 — Connecting two points through the center
+
+[Page 54](books/AlgebraicTopology.pdf#page=54) · [Try this item](study/AlgebraicTopology/?page=54)
 
 Let $`X` be contractible. For arbitrary $`x,y\in X`, construct a path from $`x` to $`y`.
 
@@ -1150,21 +1034,19 @@ Let $`X` be contractible. For arbitrary $`x,y\in X`, construct a path from $`x` 
 Reverse the second path to start at $`p` and end at $`y`. The endpoint of the first path now agrees with the starting point of the second, so their concatenation joins $`x` to $`y`.
 
 *Reading note.* No special behavior of the track of $`p` is needed. The two paths meet because of the final condition on $`H`.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=54) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L916)
-
-```
 theorem contractionGivesPaths [ContractibleSpace X] (x y : X) :
     Joined x y := by
   obtain ⟨p, h⟩ := id_nullhomotopic X
   have hx : Joined x p := trackPoint h x
   have hy : Joined y p := trackPoint h y
   exact hx.trans hy.symm
-```
--/
 
 /-!
 ### Exercise 5.8 — A pair of contractions
+
+[Page 55](books/AlgebraicTopology.pdf#page=55) · [Try this item](study/AlgebraicTopology/?page=55)
 
 If $`X` and $`Y` are both contractible, show that $`X\times Y` is contractible.
 
@@ -1175,21 +1057,19 @@ If $`X` and $`Y` are both contractible, show that $`X\times Y` is contractible.
 Running their inverse homotopies at the same time gives continuous homotopies in the products, since both coordinates vary continuously. This proves an equivalence with $`\{*\}\times\{*\}`. Projection from this singleton has the continuous inverse $`*\mapsto(*,*)`, giving a homeomorphism with one point. Composing the equivalences proves the claim.
 
 *Reading note.* The same argument applies to two arbitrary homotopy equivalences. The final identification uses the singleton target specifically.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=55) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L937)
-
-```
 theorem contractPair [ContractibleSpace X] [ContractibleSpace Y] :
     ContractibleSpace (X × Y) := by
   obtain ⟨e⟩ := ContractibleSpace.hequiv_unit X
   obtain ⟨d⟩ := ContractibleSpace.hequiv_unit Y
   exact ⟨⟨(e.prodCongr d).trans
     (Homeomorph.prodUnique Unit Unit).toHomotopyEquiv⟩⟩
-```
--/
 
 /-!
 ### Lemma 5.9 — Restricting a motion
+
+[Page 56](books/AlgebraicTopology.pdf#page=56) · [Try this item](study/AlgebraicTopology/?page=56)
 
 Let $`A\subseteq X` have inclusion $`i`. Let $`H` be a homotopy from $`\mathrm{id}_X` to $`f:X\to X` with $`f(X)\subseteq A` and $`H(t,a)\in A` for every $`a\in A` and $`t\in I`. Write $`r:X\to A` for $`f` with restricted target. Show $`\mathrm{id}_A\simeq ri`.
 
@@ -1198,10 +1078,8 @@ Let $`A\subseteq X` have inclusion $`i`. Let $`H` be a homotopy from $`\mathrm{i
 At time zero its value is $`a`. At time one its underlying point is $`f(i(a))`, precisely the underlying point of $`r(i(a))`. Equality in the subspace follows from equality in $`X`. This gives the required motion.
 
 *Reading note.* The final image condition defines $`r`. The condition at all times allows the homotopy itself to have target $`A`.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=56) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L956)
-
-```
 lemma restrictMotion (A : Set X) {f : C(X, X)}
     (H : (ContinuousMap.id X).Homotopy f)
     (hf : ∀ x, f x ∈ A) (hs : ∀ (t : I) (a : A), H (t, a.val) ∈ A) :
@@ -1213,11 +1091,11 @@ lemma restrictMotion (A : Set X) {f : C(X, X)}
       (continuous_subtype_val.comp continuous_snd))).subtype_mk _⟩,
     fun a => Subtype.ext (H.apply_zero a.val),
     fun a => Subtype.ext (H.apply_one a.val)⟩⟩
-```
--/
 
 /-!
 ### Workshop 5.10 — When an inclusion is an equivalence
+
+[Page 57](books/AlgebraicTopology.pdf#page=57) · [Try this item](study/AlgebraicTopology/?page=57)
 
 Let $`A\subseteq X` have inclusion $`i`. Suppose a homotopy $`H` from $`\mathrm{id}_X` to $`f:X\to X` carries every point into $`A` at time one and keeps points of $`A` inside $`A` throughout. Construct a homotopy equivalence with forward map $`i` and return map $`r(x)=f(x)` valued in $`A`.
 
@@ -1228,10 +1106,8 @@ Let $`A\subseteq X` have inclusion $`i`. Suppose a homotopy $`H` from $`\mathrm{
 On $`A` the restriction lemma supplies $`\mathrm{id}_A\simeq ri`. Reverse this motion too. Both laws now hold for the chosen maps and exhibit the stated equivalence.
 
 *Reading note.* Individual points of $`A` may move. Requiring them to stay fixed would give the stronger condition of a deformation retraction.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=57) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L982)
-
-```
 theorem weakDeformationEquiv (A : Set X) {f : C(X, X)}
     (H : (ContinuousMap.id X).Homotopy f)
     (hf : ∀ x, f x ∈ A) (hs : ∀ (t : I) (a : A), H (t, a.val) ∈ A) :
@@ -1243,52 +1119,44 @@ theorem weakDeformationEquiv (A : Set X) {f : C(X, X)}
     (restrictMotion A H hf hs).symm
   exact ⟨⟨i, r, l, ⟨H.symm⟩⟩, rfl, fun _ => rfl⟩
 end
-```
--/
 
 /-!
 ## 6. The groupoid of paths
 
-[Open page 58](books/AlgebraicTopology.pdf#page=58) · [Study this chapter](study/AlgebraicTopology/?page=58)
+[Open page 58](books/AlgebraicTopology.pdf#page=58) · [Study this chapter](study/AlgebraicTopology/?page=58) · [Proof index](verification/AlgebraicTopology/#chapter-6)
+
+*Reading note.* An arrow in the path groupoid records a whole class of paths. Joining actual paths changes speeds when brackets move. Taking classes makes the resulting composition associative.
 
 Think of a trip from $`x` to $`z` with a transfer at $`y`. Changing how long the trip spends on each leg changes its parametrization. The endpoints and the route up to deformation can stay exactly the same.
 
 Write $`p*q` for travel along $`p` and then $`q`, with each leg using half the time. Write $`\bar p(t)=p(1-t)` and $`e_x(t)=x`. A path class $`[p]` consists of all paths homotopic to $`p` with endpoints fixed. Gluing homotopies makes the product of classes independent of representatives. We call a system of arrows with associative composition, identities and inverses a groupoid. Its objects here are points. Only arrows with matching intermediate points can be composed.
 
 *Scope.* Paths have fixed endpoints. Products are written in order of travel.
-
- * [Lemma 6.1 · Waiting at the departure point](books/AlgebraicTopology.pdf#page=59)
- * [Exercise 6.2 · Moving the wait to the end](books/AlgebraicTopology.pdf#page=60)
- * [Example 6.3 · A trip followed by its reversal](books/AlgebraicTopology.pdf#page=61)
- * [Theorem 6.4 · Three legs and two clocks](books/AlgebraicTopology.pdf#page=62)
- * [Theorem 6.5 · Cancelling the final leg](books/AlgebraicTopology.pdf#page=63)
- * [Exercise 6.6 · Cancelling the initial leg](books/AlgebraicTopology.pdf#page=64)
- * [Workshop 6.7 · Recovering a missing route](books/AlgebraicTopology.pdf#page=65)
 -/
 
 /-!
 ### Lemma 6.1 — Waiting at the departure point
+
+[Page 59](books/AlgebraicTopology.pdf#page=59) · [Try this item](study/AlgebraicTopology/?page=59)
 
 Given a path $`p:x\to y`, prove $`e_x*p\simeq p` relative to the endpoints.
 
 *Proof.* The delayed journey has clock $`r(t)=\max(0,2t-1)`. For deformation parameter $`s`, use the clock $`(1-s)r(t)+st`. It takes values in $`[0,1]` by convexity, is continuous in both variables and reads zero and one at the two endpoints.
 
 Evaluating $`p` at this clock gives exactly the delayed journey at $`s=0` and the original journey at $`s=1`. The endpoints stay fixed. Lean applies the library construction of this reparametrization.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=59) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1014)
-
-```
 section
 variable {X : Type*} [TopologicalSpace X] {x y z w : X}
 
 lemma waitFirst (p : Path x y) :
     ((Path.refl x).trans p).Homotopic p :=
   Path.Homotopic.refl_trans p
-```
--/
 
 /-!
 ### Exercise 6.2 — Moving the wait to the end
+
+[Page 60](books/AlgebraicTopology.pdf#page=60) · [Try this item](study/AlgebraicTopology/?page=60)
 
 Prove $`p*e_y\simeq p` for every $`p:x\to y`.
 
@@ -1297,64 +1165,56 @@ Prove $`p*e_y\simeq p` for every $`p:x\to y`.
 *Solution.* Use $`r(t)=\min(2t,1)`. During the first half $`p(r(t))` runs through $`p` at double speed. Thereafter it stays at $`p(1)=y`. Interpolating from $`r` to the ordinary clock by $`(1-s)r(t)+st` fixes both endpoints throughout. Continuity follows from continuity of minimum, arithmetic and $`p`.
 
 *Reading note.* For a nonconstant journey the two paths need not agree pointwise. Their classes agree.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=60) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1033)
-
-```
 theorem waitLast (p : Path x y) :
     (p.trans (Path.refl y)).Homotopic p :=
   Path.Homotopic.trans_refl p
-```
--/
 
 /-!
 ### Example 6.3 — A trip followed by its reversal
+
+[Page 61](books/AlgebraicTopology.pdf#page=61) · [Try this item](study/AlgebraicTopology/?page=61)
 
 Contract $`p*\bar p` to the constant path at $`x`, keeping its endpoints fixed.
 
 *Solution.* Put $`u(t)=1-|2t-1|`. This triangular clock goes from zero to one and back to zero. At stage $`s` evaluate $`p` at $`(1-s)u(t)`. At first the traveller walks the whole path and returns. Each subsequent trip visits a shorter initial segment.
 
 The formula is continuous even at the turning point. At both ends of the time interval the clock reads zero for every $`s`, and at $`s=1` it vanishes everywhere.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=61) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1047)
-
-```
 theorem turnAround (p : Path x y) :
     (p.trans p.symm).Homotopic (Path.refl x) :=
   Path.Homotopic.trans_symm p
-```
--/
 
 /-!
 ### Theorem 6.4 — Three legs and two clocks
+
+[Page 62](books/AlgebraicTopology.pdf#page=62) · [Try this item](study/AlgebraicTopology/?page=62)
 
 Show that $`(p*q)*r\simeq p*(q*r)` for three composable paths.
 
 *Proof.* In the first trip the transfer times are $`1/4,1/2`. In the second they are $`1/2,3/4`. For each $`s` move each transfer time linearly from its first value to its second. The first is always strictly before the second and every leg lasts at least $`1/4`.
 
 On each of the three intervals rescale time affinely to $`[0,1]` and evaluate the corresponding path. The formulas agree along the moving seams because adjacent endpoints match. The pasting lemma on the three closed regions gives continuity. The outside endpoints never move.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=62) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1061)
-
-```
 theorem threeLegs (p : Path x y) (q : Path y z) (r : Path z w) :
     ((p.trans q).trans r).Homotopic (p.trans (q.trans r)) :=
   Path.Homotopic.trans_assoc p q r
-```
--/
 
 /-!
 ### Theorem 6.5 — Cancelling the final leg
+
+[Page 63](books/AlgebraicTopology.pdf#page=63) · [Try this item](study/AlgebraicTopology/?page=63)
 
 Suppose $`p*q\simeq p'*q'` and $`q\simeq q'`. Prove $`p\simeq p'`.
 
 *Proof.* Work in path classes. Replace $`[q]` by $`[q']` and append $`[\bar q']` to each side. Associativity puts the last two factors together. They cancel to the constant class at $`y`, which is a right identity. Equality of the remaining classes is the required relative homotopy.
 
 *Reading note.* Appending the inverse works even if the two choices of final leg run at different speeds.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=63) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1075)
-
-```
 open Path.Homotopic.Quotient
 
 theorem cancelTail {p p' : Path x y} {q q' : Path y z}
@@ -1365,21 +1225,19 @@ theorem cancelTail {p p' : Path x y} {q q' : Path y z}
   have F := congrArg (fun t => trans t (symm (mk q'))) E
   apply Path.Homotopic.Quotient.eq.mp
   simpa only [trans_assoc, trans_symm, trans_refl] using F
-```
--/
 
 /-!
 ### Exercise 6.6 — Cancelling the initial leg
+
+[Page 64](books/AlgebraicTopology.pdf#page=64) · [Try this item](study/AlgebraicTopology/?page=64)
 
 Suppose $`p*q\simeq p'*q'` and $`p\simeq p'`. Show that $`q\simeq q'`.
 
 *Hint.* Which side of the composite can accept a path from $`y` to $`x`?
 
 *Solution.* Replace the first leg by $`p'` on both sides. Prepend its reversal. Associate to the left on each side so that the two initial legs form $`\bar p'*p'`. This is a return journey from $`y`, hence represents $`e_y`. Erasing that wait proves equality of the two remaining classes.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=64) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1096)
-
-```
 theorem cancelHead {p p' : Path x y} {q q' : Path y z}
     (h : (p.trans q).Homotopic (p'.trans q')) (k : p.Homotopic p') :
     q.Homotopic q' := by
@@ -1388,61 +1246,51 @@ theorem cancelHead {p p' : Path x y} {q q' : Path y z}
   have F := congrArg (fun t => trans (symm (mk p')) t) E
   apply Path.Homotopic.Quotient.eq.mp
   simpa only [← trans_assoc, symm_trans, refl_trans] using F
-```
--/
 
 /-!
 ### Workshop 6.7 — Recovering a missing route
+
+[Page 65](books/AlgebraicTopology.pdf#page=65) · [Try this item](study/AlgebraicTopology/?page=65)
 
 Two unknown routes $`p,p'` lie between a common approach $`a` and departure $`b`. The trips $`(a*p)*b` and $`(a*p')*b` are homotopic. What does this tell us about the middle routes?
 
 *Hint.* Cancel in the order suggested by the parentheses.
 
 *Solution.* The two departures are homotopic by the stationary deformation of $`b`. Right cancellation therefore produces $`a*p\simeq a*p'`. Now the two approaches are homotopic by the stationary deformation of $`a`. Left cancellation yields $`p\simeq p'`. This determines the middle class even though none of the routes need be injective.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=65) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1115)
-
-```
 theorem isolateMiddle (a : Path w x) (p p' : Path x y) (b : Path y z)
     (h : ((a.trans p).trans b).Homotopic ((a.trans p').trans b)) :
     p.Homotopic p' :=
   cancelHead (cancelTail h (Path.Homotopic.refl b)) (Path.Homotopic.refl a)
 end
-```
--/
 
 /-!
 ## 7. The fundamental group
 
-[Open page 66](books/AlgebraicTopology.pdf#page=66) · [Study this chapter](study/AlgebraicTopology/?page=66)
+[Open page 66](books/AlgebraicTopology.pdf#page=66) · [Study this chapter](study/AlgebraicTopology/?page=66) · [Proof index](verification/AlgebraicTopology/#chapter-7)
+
+*Reading note.* In a product of loop classes the right factor travels first. For a written itinerary the left leg travels first. Write out the legs of a conjugation before simplifying it.
 
 A loop based at $`x` is a path from $`x` to itself. With only this one object left, every pair of arrows is composable. The endomorphisms of $`x` in the path groupoid form the fundamental group $`\pi_1(X,x)`. The identity is a constant loop class and the inverse is reversal.
 
 We must keep track of order. Path expressions $`p*q` record travel from left to right. Lean uses ordinary function order for multiplication of endomorphisms, so $`ab` travels along $`b` first. The same convention applies on both sides of any homomorphism in this chapter. A continuous map $`f:X\to Y` sends a loop $`p` to $`f\circ p`, based at $`f(x)`. Postcomposing a relative homotopy respects both endpoints, giving a well-defined map $`f_*` on classes.
 
 *Scope.* All loops are based. Multiplication follows endomorphism order.
-
- * [Theorem 7.1 · Moving the basepoint](books/AlgebraicTopology.pdf#page=67)
- * [Lemma 7.2 · Transport depends on the class](books/AlgebraicTopology.pdf#page=68)
- * [Example 7.3 · Two observers in one component](books/AlgebraicTopology.pdf#page=69)
- * [Theorem 7.4 · Images of products](books/AlgebraicTopology.pdf#page=70)
- * [Exercise 7.5 · The image of a wait](books/AlgebraicTopology.pdf#page=71)
- * [Exercise 7.6 · Reverse before or after mapping](books/AlgebraicTopology.pdf#page=72)
- * [Workshop 7.7 · A named target basepoint](books/AlgebraicTopology.pdf#page=73)
 -/
 
 /-!
 ### Theorem 7.1 — Moving the basepoint
+
+[Page 67](books/AlgebraicTopology.pdf#page=67) · [Try this item](study/AlgebraicTopology/?page=67)
 
 For $`p:x\to y`, construct an isomorphism $`\pi_1(X,x)\cong\pi_1(X,y)`.
 
 *Proof.* Given a loop $`a` at $`x`, travel along $`\bar p`, then $`a`, then $`p`. This gives a loop at $`y`. Relative homotopies can be glued to the unchanged outside legs, so the construction respects classes.
 
 Multiplying two transported loops creates a middle $`p*\bar p`. Cancelling that trip gives the transport of the product. Transport along $`\bar p` reverses the construction since both extra return trips contract. Thus transport is a group isomorphism.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=67) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1141)
-
-```
 section
 open CategoryTheory FundamentalGroup
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -1451,42 +1299,38 @@ variable {x y : X}
 theorem transportExists (p : Path x y) :
     Nonempty (FundamentalGroup X x ≃* FundamentalGroup X y) :=
   ⟨fundamentalGroupMulEquivOfPath p⟩
-```
--/
 
 /-!
 ### Lemma 7.2 — Transport depends on the class
 
+[Page 68](books/AlgebraicTopology.pdf#page=68) · [Try this item](study/AlgebraicTopology/?page=68)
+
 If $`p,q:x\to y` are homotopic relative to their endpoints, show that their transport isomorphisms are equal.
 
-*Proof.* Any based loop $`a` is carried to the class of $`\bar p*a*p`. Reverse the given deformation on the first leg, leave $`a` fixed and use the forward deformation on the last leg. This identifies the image with the class of $`\bar q*a*q`.
+*Proof.* Any based loop $`a` is carried to the class of $`\bar p*a*p`. If $`F(s,t)` deforms $`p` to $`q`, use $`F(s,1-t)` on the first leg, hold $`a` fixed, and use $`F(s,t)` on the last leg. This identifies the image with the class of $`\bar q*a*q`.
 
 Equivalently, the transport operation is a function of one groupoid arrow. Equal arrows have equal images under that function. This gives equality of the bundled isomorphisms, including their inverse maps.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=68) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1160)
-
-```
 theorem transportPathClass {p q : Path x y} (h : p.Homotopic q) :
     fundamentalGroupMulEquivOfPath p =
       fundamentalGroupMulEquivOfPath q := by
   exact congrArg (fun k : FundamentalGroupoid.mk x ⟶
       FundamentalGroupoid.mk y => ((Groupoid.isoEquivHom ..).symm k).conj)
     (Path.Homotopic.Quotient.eq.mpr h)
-```
--/
 
 /-!
 ### Example 7.3 — Two observers in one component
+
+[Page 69](books/AlgebraicTopology.pdf#page=69) · [Try this item](study/AlgebraicTopology/?page=69)
 
 Suppose $`X` is path connected. Show that any two observers at $`x,y` obtain isomorphic fundamental groups.
 
 *Solution.* By path connectedness the set of paths between the observers is inhabited. Choose one such path. The preceding construction supplies a multiplicative equivalence of the two loop groups. No global selection of paths varying continuously with the observers is required.
 
 *Reading note.* The isomorphism may depend on the chosen path class. Existence alone does not provide a preferred identification.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=69) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1177)
-
-```
 def changeBasepoint [PathConnectedSpace X] (x y : X) :
     FundamentalGroup X x ≃* FundamentalGroup X y :=
   fundamentalGroupMulEquivOfPathConnected x y
@@ -1494,112 +1338,96 @@ def changeBasepoint [PathConnectedSpace X] (x y : X) :
 theorem observerGroups [PathConnectedSpace X] (x y : X) :
     Nonempty (FundamentalGroup X x ≃* FundamentalGroup X y) :=
   ⟨changeBasepoint x y⟩
-```
--/
 
 /-!
 ### Theorem 7.4 — Images of products
 
+[Page 70](books/AlgebraicTopology.pdf#page=70) · [Try this item](study/AlgebraicTopology/?page=70)
+
 For a continuous map $`f:X\to Y` and loop classes $`a,b` at $`x`, show that $`f_*(ab)=f_*(a)f_*(b)`.
 
 *Proof.* Choose representatives of $`a,b`. Applying $`f` to the composite applies $`f` to the representative of $`b` during the first half, and to that of $`a` during the second. These are precisely the two halves of the product of their images. Passing to classes proves the formula. Lean packages the induced map together with this law.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=70) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1193)
-
-```
 theorem imageProduct (f : C(X, Y)) (a b : FundamentalGroup X x) :
     FundamentalGroup.map f x (a * b) =
       FundamentalGroup.map f x a * FundamentalGroup.map f x b :=
   map_mul _ _ _
-```
--/
 
 /-!
 ### Exercise 7.5 — The image of a wait
+
+[Page 71](books/AlgebraicTopology.pdf#page=71) · [Try this item](study/AlgebraicTopology/?page=71)
 
 Determine $`f_*(1)` for a continuous map $`f` at $`x`.
 
 *Hint.* A constant path has just one value to map.
 
 *Solution.* The value of the representing loop at every time is $`x`. Applying $`f` at every time gives the constant loop at $`f(x)`. Its class is the identity of the target group. Alternatively, the product law gives $`f_*(1)^2=f_*(1)`, and cancellation gives the same answer.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=71) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1208)
-
-```
 theorem imageWait (f : C(X, Y)) (x : X) :
     FundamentalGroup.map f x 1 = 1 :=
   map_one _
-```
--/
 
 /-!
 ### Exercise 7.6 — Reverse before or after mapping
+
+[Page 72](books/AlgebraicTopology.pdf#page=72) · [Try this item](study/AlgebraicTopology/?page=72)
 
 Show that mapping a reversed loop gives the inverse of the mapped loop class.
 
 *Hint.* Use the product law on $`aa^{-1}` and the uniqueness of inverses.
 
 *Solution.* The product $`f_*(a)f_*(a^{-1})` equals $`f_*(aa^{-1})=1`. Multiplication on the left by $`f_*(a)^{-1}` isolates the second factor and gives the claim. On representatives, both orders of the two operations send $`t` to $`f(p(1-t))`.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=72) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1222)
-
-```
 theorem imageReverse (f : C(X, Y)) (a : FundamentalGroup X x) :
     FundamentalGroup.map f x a⁻¹ = (FundamentalGroup.map f x a)⁻¹ :=
   map_inv _ _
-```
--/
 
 /-!
 ### Workshop 7.7 — A named target basepoint
+
+[Page 73](books/AlgebraicTopology.pdf#page=73) · [Try this item](study/AlgebraicTopology/?page=73)
 
 Suppose $`f(x)=z` is given as an equality. Describe the image of the class of $`p:x\to x` in the group at the named point $`z`.
 
 *Hint.* Keep the values of the path unchanged. Check which endpoint equations need to be rewritten.
 
 *Solution.* The path $`f\circ p` begins and ends at $`f(x)`. The equality with $`z` certifies both endpoint conditions for a loop at $`z`. In the path groupoid, changing along an equality transports both ends of a morphism. Substituting $`z=f(x)` reduces this transport to the identity, so the resulting class is precisely the retyped loop.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=73) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1236)
-
-```
 theorem namedTarget (f : C(X, Y)) {z : Y} (h : f x = z) (p : Path x x) :
     mapOfEq f h (fromPath (.mk p)) =
       fromPath (.mk ((p.map f.continuous).cast h.symm h.symm)) :=
-  mapOfEq_apply f h p
+  mapOfEq_apply f h (fromPath (.mk p))
 end
-```
--/
 
 /-!
 ## 8. Simple connectivity
 
-[Open page 74](books/AlgebraicTopology.pdf#page=74) · [Study this chapter](study/AlgebraicTopology/?page=74)
+[Open page 74](books/AlgebraicTopology.pdf#page=74) · [Study this chapter](study/AlgebraicTopology/?page=74) · [Proof index](verification/AlgebraicTopology/#chapter-8)
+
+*Reading note.* Path connectedness is essential. Contracting every loop at a single point says nothing about a second component. Two isolated points show exactly how the test can fail.
 
 When can a loop be removed from a route without changing its class? Call a space simply connected when it is path connected and any two paths with the same endpoints can be deformed into each other with those endpoints fixed. In this convention a path connected space is nonempty.
 
 A nullhomotopy of a based loop deforms it to the constant loop at its basepoint. We will recover all endpoint comparisons from this apparently smaller set of tests. To apply the idea to a subset, give it the subspace topology. Every intermediate path must stay in the subset. A deformation through the ambient space alone gives no such guarantee.
 
 *Scope.* The basepoint stays fixed throughout each loop homotopy.
-
- * [Lemma 8.1 · Every loop contracts](books/AlgebraicTopology.pdf#page=75)
- * [Theorem 8.2 · Closing two paths into a loop](books/AlgebraicTopology.pdf#page=76)
- * [Example 8.3 · A redundant detour](books/AlgebraicTopology.pdf#page=77)
- * [Exercise 8.4 · One obstruction suffices](books/AlgebraicTopology.pdf#page=78)
- * [Theorem 8.5 · Moving across a homotopy equivalence](books/AlgebraicTopology.pdf#page=79)
- * [Exercise 8.6 · A path inside the subset](books/AlgebraicTopology.pdf#page=80)
- * [Workshop 8.7 · Two rival survey routes](books/AlgebraicTopology.pdf#page=81)
 -/
 
 /-!
 ### Lemma 8.1 — Every loop contracts
 
+[Page 75](books/AlgebraicTopology.pdf#page=75) · [Try this item](study/AlgebraicTopology/?page=75)
+
 Let $`X` be simply connected and $`p` be any loop at $`x`. Show $`p\simeq e_x` relative to the endpoints.
 
 *Proof.* Both $`p` and $`e_x` are paths from $`x` to $`x`. The defining uniqueness of paths up to homotopy therefore compares exactly these two maps. At each stage of the resulting deformation the two endpoints both equal $`x`, as required.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=75) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1260)
-
-```
 section
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -1607,21 +1435,19 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 lemma loopsCollapse [SimplyConnectedSpace X] {x : X} (p : Path x x) :
     p.Homotopic (Path.refl x) :=
   SimplyConnectedSpace.paths_homotopic _ _
-```
--/
 
 /-!
 ### Theorem 8.2 — Closing two paths into a loop
+
+[Page 76](books/AlgebraicTopology.pdf#page=76) · [Try this item](study/AlgebraicTopology/?page=76)
 
 Assume $`X` is path connected. If every based loop contracts at its own basepoint, prove that $`X` is simply connected.
 
 *Proof.* Take paths $`p,q` from $`x` to $`y`. The departure point of $`\bar q` is $`y`, so $`p*\bar q` and $`q*\bar q` are both loops at $`x`. Each deforms to $`e_x` by hypothesis. Reverse the second deformation and concatenate it with the first.
 
 Now $`p*\bar q\simeq q*\bar q`. The two final legs agree, so right cancellation gives $`p\simeq q`. Since all endpoints and paths were arbitrary, the path criterion applies.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=76) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1278)
-
-```
 theorem loopCriterion [PathConnectedSpace X]
     (h : ∀ (x : X) (p : Path x x), p.Homotopic (Path.refl x)) :
     SimplyConnectedSpace X := by
@@ -1629,27 +1455,25 @@ theorem loopCriterion [PathConnectedSpace X]
   intro x y p q
   exact cancelTail ((h x (p.trans q.symm)).trans
     (h x (q.trans q.symm)).symm) (Path.Homotopic.refl q.symm)
-```
--/
 
 /-!
 ### Example 8.3 — A redundant detour
 
+[Page 77](books/AlgebraicTopology.pdf#page=77) · [Try this item](study/AlgebraicTopology/?page=77)
+
 In a simply connected space let $`p:x\to y` and let $`q` be a loop at $`y`. Compare $`p*q` with $`p`.
 
 *Solution.* The loop at $`y` can be contracted while the first half of the composite stays unchanged. This leaves a journey followed by a wait at $`y`. Stretching the first leg over the full interval removes the wait. Equivalently both complete journeys join $`x` to $`y`, so uniqueness of the path class gives the comparison at once.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=77) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1294)
-
-```
 theorem redundantLoop [SimplyConnectedSpace X] {x y : X}
     (p : Path x y) (q : Path y y) : (p.trans q).Homotopic p :=
   SimplyConnectedSpace.paths_homotopic _ _
-```
--/
 
 /-!
 ### Exercise 8.4 — One obstruction suffices
+
+[Page 78](books/AlgebraicTopology.pdf#page=78) · [Try this item](study/AlgebraicTopology/?page=78)
 
 If a loop at some point cannot be contracted relative to its endpoints, prove the space is not simply connected.
 
@@ -1658,230 +1482,202 @@ If a loop at some point cannot be contracted relative to its endpoints, prove th
 *Solution.* Suppose the space were simply connected. The loop and the constant path at that point would be homotopic by the first lemma. This supplies exactly the deformation excluded by the hypothesis, giving a contradiction.
 
 *Reading note.* The argument requires no preliminary connectivity test. Finding the obstruction is usually the harder task.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=78) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1310)
-
-```
 theorem oneObstruction {x : X} (p : Path x x)
     (h : ¬ p.Homotopic (Path.refl x)) : ¬ SimplyConnectedSpace X := by
   intro hX
   exact h (loopsCollapse p)
-```
--/
 
 /-!
 ### Theorem 8.5 — Moving across a homotopy equivalence
 
+[Page 79](books/AlgebraicTopology.pdf#page=79) · [Try this item](study/AlgebraicTopology/?page=79)
+
 For a homotopy equivalence $`e:X\simeq Y`, prove that $`X` is simply connected exactly when $`Y` is.
 
-*Proof.* Let $`f,g` be the two maps. A path between images can be taken back by $`g` and joined to the original endpoints by the tracks of the homotopy $`gf\simeq 1_X`. This transfers path connectedness from $`Y` to $`X`, including nonemptiness.
+*Proof.* Suppose $`Y` is simply connected. Write $`f:X\to Y`, $`g:Y\to X` and choose $`H:gf\simeq 1_X`. Each track $`u_z(s)=H(s,z)` runs from $`gf(z)` to $`z`. A point of $`Y` maps to a point of $`X`. To join $`x,y` in $`X`, reverse $`u_x`, follow the image under $`g` of a path from $`f(x)` to $`f(y)`, then follow $`u_y`.
 
-For paths $`p,q` in $`X` with the same endpoints, their images in $`Y` are homotopic if $`Y` is simply connected. Map the deformation back. The two endpoint tracks identify the resulting paths with $`p,q` after attaching identical legs. Indeed the square $`(s,t)\mapsto H(s,p(t))` compares its two routes between opposite corners, and likewise for $`q`. Cancel the common legs. Interchanging $`f,g` proves the converse.
+For $`p:x\to y`, the two edge routes from $`(0,0)` to $`(1,1)` in the parameter square are homotopic by straight-line interpolation with fixed ends. Applying $`(s,t)\mapsto H(s,p(t))` gives $`(gf\circ p)*u_y\simeq u_x*p`. For another route $`q`, the same formula holds. The paths $`f\circ p,f\circ q` are homotopic in $`Y`. Applying $`g` and appending $`u_y` gives $`u_x*p\simeq u_x*q`. Cancel $`u_x`. Exchange $`f,g` for the converse.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=79) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1325)
-
-```
 theorem simpleInvariance (e : ContinuousMap.HomotopyEquiv X Y) :
     SimplyConnectedSpace X ↔ SimplyConnectedSpace Y :=
   e.simplyConnectedSpace_iff
-```
--/
 
 /-!
 ### Exercise 8.6 — A path inside the subset
+
+[Page 80](books/AlgebraicTopology.pdf#page=80) · [Try this item](study/AlgebraicTopology/?page=80)
 
 A subset $`A` is simply connected in its subspace topology. Show it is path connected as a subset of $`X`.
 
 *Hint.* A path in the subtype remembers a membership certificate at each time.
 
 *Solution.* For any two points in $`A`, regard them as points of the subtype. Its path connectedness supplies a continuous path there. Compose with inclusion into $`X`. Each point still belongs to $`A` because its subtype value carried that certificate. Nonemptiness transfers by the same inclusion.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=80) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1339)
-
-```
 theorem insidePath {A : Set X} (h : IsSimplyConnected A) :
     IsPathConnected A :=
   h.isPathConnected
-```
--/
 
 /-!
 ### Workshop 8.7 — Two rival survey routes
+
+[Page 81](books/AlgebraicTopology.pdf#page=81) · [Try this item](study/AlgebraicTopology/?page=81)
 
 Two survey teams find paths $`p,q:x\to y` which cannot be deformed into each other. Exhibit a specific loop at $`x` that cannot be contracted.
 
 *Hint.* Try $`p*\bar q`. Compare it with $`q*\bar q`.
 
 *Solution.* Suppose $`p*\bar q` contracted. The return journey $`q*\bar q` also contracts by backtracking. Composing one contraction with the reverse of the other would give $`p*\bar q\simeq q*\bar q`. Right cancellation would force $`p\simeq q`, contrary to the observation. Therefore the proposed loop is an obstruction.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=81) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1353)
-
-```
 theorem surveyLoop {x y : X} (p q : Path x y) (h : ¬ p.Homotopic q) :
     ¬ (p.trans q.symm).Homotopic (Path.refl x) := by
   intro c
   exact h (cancelTail (c.trans (turnAround q).symm)
     (Path.Homotopic.refl q.symm))
 end
-```
--/
 
 /-!
 ## 9. Lifts and winding on a cycle
 
-[Open page 82](books/AlgebraicTopology.pdf#page=82) · [Study this chapter](study/AlgebraicTopology/?page=82)
+[Open page 82](books/AlgebraicTopology.pdf#page=82) · [Study this chapter](study/AlgebraicTopology/?page=82) · [Proof index](verification/AlgebraicTopology/#chapter-9)
+
+*Reading note.* Keep track of two equalities. A closed walk returns to its residue, while the lift returns to its integer only for zero winding. Chapter 24 turns this distinction into a classification of continuous loops.
 
 A dial records positions modulo $`m`, while a counter remembers how far we have travelled. Fix $`m>0`. Put a directed edge from each residue to its successor, allowing reverse travel as well. A walk is a list of signed unit steps. We also allow an integer step $`a` as shorthand for $`|a|` steps in its signed direction. Let $`D(w)` be the sum of a walk.
 
-A lift starts from an integer $`s` and adds the successive steps without reducing modulo $`m`. Its final reading is $`s+D(w)`. The projected walk closes when the displacement is a multiple of $`m`. For a closed walk its winding number $`k` counts the signed number of full turns. We prove that it can be recovered uniquely. The model describes a discrete cycle and its integer covering. The continuous circle requires a separate lifting theorem.
+A lift starts from an integer $`s` and adds the successive steps without reducing modulo $`m`. Its final reading is $`s+D(w)`. The projected walk closes when the displacement is a multiple of $`m`. For a closed walk its winding number $`k` counts the signed number of full turns. We prove that it can be recovered uniquely. The model describes a discrete cycle and its integer covering. In Chapter 24 we prove the lifting theorem for the continuous circle and compute its fundamental group.
 
 *Scope.* Integer walks on a cycle. The modulus is positive for winding numbers.
-
- * [Lemma 9.1 · Joining walks](books/AlgebraicTopology.pdf#page=83)
- * [Theorem 9.2 · Translating the initial lift](books/AlgebraicTopology.pdf#page=84)
- * [Example 9.3 · Two extra turns](books/AlgebraicTopology.pdf#page=85)
- * [Theorem 9.4 · Existence and uniqueness of winding](books/AlgebraicTopology.pdf#page=86)
- * [Exercise 9.5 · Erasing an excursion](books/AlgebraicTopology.pdf#page=87)
- * [Exercise 9.6 · Adding turns](books/AlgebraicTopology.pdf#page=88)
- * [Workshop 9.7 · Which counter returned home?](books/AlgebraicTopology.pdf#page=89)
 -/
 
 /-!
 ### Lemma 9.1 — Joining walks
 
+[Page 83](books/AlgebraicTopology.pdf#page=83) · [Try this item](study/AlgebraicTopology/?page=83)
+
 Show that the displacement of two walks in succession is the sum of their displacements.
 
 *Proof.* Start with the first list empty. The concatenation is the second list and the first displacement is zero. Now prepend a step $`a` to a list for which the result holds. This adds $`a` to the sum of the concatenation. Associativity of integer addition groups it with the first displacement. Induction on the first list finishes the argument.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=83) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1378)
-
-```
 section
 def finish (s : ℤ) (w : List ℤ) : ℤ := s + w.sum
 def winds (m : ℤ) (w : List ℤ) (k : ℤ) : Prop := w.sum = m * k
 
 lemma joinSteps (u v : List ℤ) : (u ++ v).sum = u.sum + v.sum :=
   List.sum_append
-```
--/
 
 /-!
 ### Theorem 9.2 — Translating the initial lift
 
+[Page 84](books/AlgebraicTopology.pdf#page=84) · [Try this item](study/AlgebraicTopology/?page=84)
+
 If the initial reading changes from $`s` to $`s+mr`, prove that the final reading changes by $`mr` for every walk.
 
 *Proof.* Neither the step list nor its sum depends on the initial reading. The translated reading at the end is therefore $`(s+mr)+D(w)`. By associativity and commutativity this equals $`(s+D(w))+mr`. The same identity applies to each prefix, showing why the two lifts give the same dial readings at all stages.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=84) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1393)
-
-```
 theorem moveStart (s m r : ℤ) (w : List ℤ) :
     finish (s + m * r) w = finish s w + m * r := by
   unfold finish
   ring
-```
--/
 
 /-!
 ### Example 9.3 — Two extra turns
 
+[Page 85](books/AlgebraicTopology.pdf#page=85) · [Try this item](study/AlgebraicTopology/?page=85)
+
 On a dial with five positions take the steps $`4,-1,7`. Compute the winding and compare the lifted endpoints starting at $`2` and $`7`.
 
 *Solution.* The displacement is $`4-1+7=10=5\cdot2`, giving winding two. The two lifted endpoints are $`2+10=12` and $`7+10=17`. Both project to position two. The difference of five persists from start to finish.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=85) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1406)
-
-```
 theorem dialExample :
     winds 5 [4, -1, 7] 2 ∧ finish 2 [4, -1, 7] = 12 ∧
       finish 7 [4, -1, 7] = 17 := by
   norm_num [winds, finish]
-```
--/
 
 /-!
 ### Theorem 9.4 — Existence and uniqueness of winding
+
+[Page 86](books/AlgebraicTopology.pdf#page=86) · [Try this item](study/AlgebraicTopology/?page=86)
 
 Let $`m>0`. If $`m` divides the displacement of $`w`, prove there is a unique integer $`k` with $`D(w)=mk`.
 
 *Proof.* Divisibility provides an integer witness $`k`. If a second witness $`j` works, then $`mj=D(w)=mk`. Since $`m` is positive it is nonzero. Cancellation in the integers gives $`j=k`.
 
 *Reading note.* Allowing modulus zero would destroy uniqueness for a walk of displacement zero.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=86) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1421)
-
-```
 theorem uniqueTurns {m : ℤ} (hm : 0 < m) (w : List ℤ)
     (h : m ∣ w.sum) : ∃! k, winds m w k := by
   obtain ⟨k, hk⟩ := h
   refine ⟨k, hk, ?_⟩
   intro j hj
   exact mul_left_cancel₀ hm.ne' ((show w.sum = m * j from hj).symm.trans hk)
-```
--/
 
 /-!
 ### Exercise 9.5 — Erasing an excursion
+
+[Page 87](books/AlgebraicTopology.pdf#page=87) · [Try this item](study/AlgebraicTopology/?page=87)
 
 Show that deleting two consecutive steps $`a,-a` anywhere leaves the lifted endpoint unchanged.
 
 *Hint.* Split off the prefix and use the sum of the remaining list.
 
 *Solution.* The old displacement is the prefix sum plus $`a+(-a+D(v))`, where $`v` is the suffix. The middle terms cancel and this becomes the sum of the prefix and suffix. Adding the same initial reading to both expressions gives the claim.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=87) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1438)
-
-```
 theorem eraseSteps (s a : ℤ) (u v : List ℤ) :
     finish s (u ++ a :: -a :: v) = finish s (u ++ v) := by
   simp [finish]
-```
--/
 
 /-!
 ### Exercise 9.6 — Adding turns
+
+[Page 88](books/AlgebraicTopology.pdf#page=88) · [Try this item](study/AlgebraicTopology/?page=88)
 
 Two closed walks on the same dial have windings $`j,k`. Find the winding of the concatenation.
 
 *Hint.* Factor out the common modulus.
 
 *Solution.* Their displacements are $`mj` and $`mk`. Concatenation adds these numbers, giving $`mj+mk=m(j+k)`. This establishes the winding equation for $`j+k`. For positive modulus it is the unique solution.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=88) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1452)
-
-```
 theorem joinTurns {m j k : ℤ} {u v : List ℤ}
     (hu : winds m u j) (hv : winds m v k) :
     winds m (u ++ v) (j + k) := by
   unfold winds at *
   rw [joinSteps, hu, hv, mul_add]
-```
--/
 
 /-!
 ### Workshop 9.7 — Which counter returned home?
+
+[Page 89](books/AlgebraicTopology.pdf#page=89) · [Try this item](study/AlgebraicTopology/?page=89)
 
 For a closed walk of winding $`k` on a dial with $`m>0` positions, prove that its lift ends at the starting integer exactly when $`k=0`.
 
 *Hint.* Compare equality of readings in the integers with equality of positions on the dial.
 
 *Solution.* The lifted endpoint is $`s+mk`. It equals $`s` precisely when $`mk=0`. Since $`m` is nonzero and the integers have no zero divisors, this holds exactly when $`k=0`. A full turn supplies the simplest way for the dial to return while its lift does not.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=89) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1468)
-
-```
 theorem exactReturn {m k : ℤ} (hm : 0 < m) (s : ℤ) {w : List ℤ}
     (h : winds m w k) : finish s w = s ↔ k = 0 := by
   unfold winds at h
   simp [finish, h, hm.ne']
 end
-```
--/
 
 /-!
 ## 10. Oriented chains
 
-[Open page 90](books/AlgebraicTopology.pdf#page=90) · [Study this chapter](study/AlgebraicTopology/?page=90)
+[Open page 90](books/AlgebraicTopology.pdf#page=90) · [Study this chapter](study/AlgebraicTopology/?page=90) · [Proof index](verification/AlgebraicTopology/#chapter-10)
+
+*Reading note.* At each vertex record arrivals minus departures. Interior visits cancel in pairs. A closed route can have a nonzero edge tally even though every entry of its vertex tally vanishes.
 
 Trace two routes from vertex $`0` to vertex $`2` of a triangle. One route goes straight there. The other passes through vertex $`1`. A list of endpoints forgets the difference. A list of signed edge counts remembers enough to let us subtract the two routes.
 
@@ -1890,19 +1686,12 @@ The oriented edges $`[01],[02],[12]` point from the smaller index to the larger 
 The boundary of an edge $`[ij]` is its end minus its start, $`[j]-[i]`. Extend by addition and integer multiplication to a map $`\partial_1` on chains. An element with zero boundary is a cycle. If a face is present, let $`\partial_2` record its oriented rim. We will distinguish carefully between having a rim and having a face.
 
 *Scope.* Integer chains on a single triangle. Edge order is 01, 02, 12.
-
- * [Lemma 10.1 · Reversing an oriented chain](books/AlgebraicTopology.pdf#page=91)
- * [Theorem 10.2 · No net creation at the vertices](books/AlgebraicTopology.pdf#page=92)
- * [Example 10.3 · A detour with the same endpoints](books/AlgebraicTopology.pdf#page=93)
- * [Exercise 10.4 · Prescribing the imbalances](books/AlgebraicTopology.pdf#page=94)
- * [Theorem 10.5 · The boundary of a boundary](books/AlgebraicTopology.pdf#page=95)
- * [Exercise 10.6 · Adding complete turns](books/AlgebraicTopology.pdf#page=96)
- * [Theorem 10.7 · Solving the cycle equations](books/AlgebraicTopology.pdf#page=97)
- * [Workshop 10.8 · When a detour can be filled](books/AlgebraicTopology.pdf#page=98)
 -/
 
 /-!
 ### Lemma 10.1 — Reversing an oriented chain
+
+[Page 91](books/AlgebraicTopology.pdf#page=91) · [Try this item](study/AlgebraicTopology/?page=91)
 
 Determine $`\partial_1(a,b,c)` from the endpoint rule and show that reversing every traversal negates the boundary.
 
@@ -1913,10 +1702,8 @@ $$`\partial_1(a,b,c)=(-a-b,\ a-c,\ b+c).`
 Each coordinate is additive in the input, so this is a group homomorphism. For any chain $`p` we have $`\partial_1(p)+\partial_1(-p)=\partial_1(0)=0`. Thus the second term is the additive inverse of the first.
 
 *Reading note.* The two copies of the group of integer triples have different bases. Inputs count edges and outputs count vertices.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=91) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1500)
-
-```
 abbrev TripleChain := ℤ × ℤ × ℤ
 
 def edgeBoundary : TripleChain →+ TripleChain where
@@ -1927,11 +1714,11 @@ def edgeBoundary : TripleChain →+ TripleChain where
 lemma edgeReversal (p : TripleChain) :
     edgeBoundary (-p) = -edgeBoundary p :=
   map_neg _ _
-```
--/
 
 /-!
 ### Theorem 10.2 — No net creation at the vertices
+
+[Page 92](books/AlgebraicTopology.pdf#page=92) · [Try this item](study/AlgebraicTopology/?page=92)
 
 For any one-chain $`p`, the three vertex coefficients of $`\partial_1p` sum to zero.
 
@@ -1944,20 +1731,18 @@ $$`(-a-b)+(a-c)+(b+c)=(-a+a)+(-b+b)+(-c+c)=0.`
 The map adding all vertex coefficients is called the augmentation. The equation says its composite with the boundary vanishes.
 
 *Reading note.* This condition is weaker than being a cycle. A cycle requires the individual vertex coefficients to vanish, leaving no local imbalance.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=92) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1527)
-
-```
 theorem edgeTotal (p : TripleChain) :
     (edgeBoundary p).1 + (edgeBoundary p).2.1 +
       (edgeBoundary p).2.2 = 0 := by
   change (-p.1 - p.2.1) + (p.1 - p.2.2) + (p.2.1 + p.2.2) = 0
   abel
-```
--/
 
 /-!
 ### Example 10.3 — A detour with the same endpoints
+
+[Page 93](books/AlgebraicTopology.pdf#page=93) · [Try this item](study/AlgebraicTopology/?page=93)
 
 Compare the boundaries of the two-edge route $`[01]+[12]` and the single edge $`[02]`. Give their common value.
 
@@ -1966,19 +1751,17 @@ Compare the boundaries of the two-edge route $`[01]+[12]` and the single edge $`
 The direct route has coordinates $`(0,1,0)`. Its boundary is $`[2]-[0]` by the endpoint rule alone. In vertex coordinates both answers are $`(-1,0,1)`.
 
 *Reading note.* The chain description permits repeated and negative traversals. Equality of boundaries does not require the routes to visit the same intermediate vertices.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=93) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1545)
-
-```
 theorem twoRoads :
     edgeBoundary (1, 0, 1) = edgeBoundary (0, 1, 0) ∧
     edgeBoundary (0, 1, 0) = (-1, 0, 1) := by
   decide
-```
--/
 
 /-!
 ### Exercise 10.4 — Prescribing the imbalances
+
+[Page 94](books/AlgebraicTopology.pdf#page=94) · [Try this item](study/AlgebraicTopology/?page=94)
 
 Which triples $`(u,v,w)` of integers occur as $`\partial_1p`? Prove that the single condition $`u+v+w=0` is necessary and sufficient.
 
@@ -1991,10 +1774,8 @@ $$`\partial_1(v,w,0)=(-v-w,v,w)=(u,v,w).`
 Negative demands are allowed because the chains have integer coefficients. This supplies a preimage for every zero-total triple.
 
 *Reading note.* The proof of sufficiency uses the connecting edges from vertex zero. If the vertices were disconnected, total balance alone could miss an imbalance on a component.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=94) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1566)
-
-```
 theorem edgeImage (u v w : ℤ) :
     (u, v, w) ∈ edgeBoundary.range ↔ u + v + w = 0 := by
   constructor
@@ -2007,11 +1788,11 @@ theorem edgeImage (u v w : ℤ) :
     change (-v - w, v - 0, w + 0) = (u, v, w)
     simp only [Prod.mk.injEq]
     omega
-```
--/
 
 /-!
 ### Theorem 10.5 — The boundary of a boundary
+
+[Page 95](books/AlgebraicTopology.pdf#page=95) · [Try this item](study/AlgebraicTopology/?page=95)
 
 Orient the filled face by $`[012]`. For every integer $`n`, prove $`\partial_1\partial_2(n[012])=0`.
 
@@ -2022,10 +1803,8 @@ $$`\partial_2[012]=[12]-[02]+[01].`
 In the fixed edge order the boundary of $`n` copies is $`(n,-n,n)`. Its three vertex coefficients are $`-n-(-n)`, $`n-n` and $`-n+n`. They vanish separately, proving the composite is zero.
 
 *Reading note.* The sequence of groups and additive boundary maps is a chain complex because consecutive maps compose to zero. This calculation verifies the rule for the triangle.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=95) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1593)
-
-```
 def faceBoundary : ℤ →+ TripleChain where
   toFun n := (n, -n, n)
   map_zero' := by simp
@@ -2035,11 +1814,11 @@ theorem triangleSquared (n : ℤ) :
     edgeBoundary (faceBoundary n) = 0 := by
   change (-n - -n, n - n, -n + n) = (0, 0, 0)
   simp
-```
--/
 
 /-!
 ### Exercise 10.6 — Adding complete turns
+
+[Page 96](books/AlgebraicTopology.pdf#page=96) · [Try this item](study/AlgebraicTopology/?page=96)
 
 A chain has edge counts $`(a,b,c)`. Compute its new counts after adding the boundary of $`n` oriented faces, allowing $`n` to be negative.
 
@@ -2052,19 +1831,17 @@ $$`(a,b,c)+(n,-n,n)=(a+n,b-n,c+n).`
 This remains true when $`n<0`. Such a turn travels the other way round and consequently increases the coefficient of $`[02]`.
 
 *Reading note.* A convenient choice in later calculations is a turn count that eliminates the first coefficient. The signed update must also be applied to both remaining coordinates.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=96) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1619)
-
-```
 theorem repairCost (a b c n : ℤ) :
     (a, b, c) + faceBoundary n = (a+n, b-n, c+n) := by
   change (a+n, b + -n, c+n) = _
   rw [sub_eq_add_neg]
-```
--/
 
 /-!
 ### Theorem 10.7 — Solving the cycle equations
+
+[Page 97](books/AlgebraicTopology.pdf#page=97) · [Try this item](study/AlgebraicTopology/?page=97)
 
 Show that an edge chain $`p=(a,b,c)` is a cycle precisely when $`p=(a,-a,a)`.
 
@@ -2073,10 +1850,8 @@ Show that an edge chain $`p=(a,b,c)` is a cycle precisely when $`p=(a,-a,a)`.
 Conversely every triple of the form $`(a,-a,a)` satisfies all three equations. This is the vector $`\partial_2(a[012])` in the filled triangle, and the same vector describes a cycle of the wire triangle when only edges are present.
 
 *Reading note.* The first coefficient is the signed number of turns. It is determined by the cycle itself, so there is no ambiguity in this parameter.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=97) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1636)
-
-```
 theorem allTriangleCycles (p : TripleChain) :
     edgeBoundary p = 0 ↔ p = faceBoundary p.1 := by
   obtain ⟨a,b,c⟩ := p
@@ -2088,11 +1863,11 @@ theorem allTriangleCycles (p : TripleChain) :
   · rintro ⟨_,hb,hc⟩
     rw [hb,hc]
     simp
-```
--/
 
 /-!
 ### Workshop 10.8 — When a detour can be filled
+
+[Page 98](books/AlgebraicTopology.pdf#page=98) · [Try this item](study/AlgebraicTopology/?page=98)
 
 For any two chains $`p,q` in the filled triangle, prove that their boundaries agree precisely when $`p-q` is the boundary of some integer multiple of the face.
 
@@ -2103,10 +1878,8 @@ For any two chains $`p,q` in the filled triangle, prove that their boundaries ag
 Conversely suppose $`p-q=\partial_2(n[012])`. Applying $`\partial_1` gives $`\partial_1p-\partial_1q=0` by the boundary-of-boundary identity. Moving the second term to the other side gives equality of the original boundaries.
 
 *Reading note.* The ability to fill every such difference is special to this complex. Homology will measure the obstruction when a filling is unavailable.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=98) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1662)
-
-```
 theorem roadCriterion (p q : TripleChain) :
     edgeBoundary p = edgeBoundary q ↔
       ∃ n : ℤ, p - q = faceBoundary n := by
@@ -2117,13 +1890,13 @@ theorem roadCriterion (p q : TripleChain) :
   · rintro ⟨n, h⟩
     apply sub_eq_zero.mp
     rw [← map_sub, h, triangleSquared]
-```
--/
 
 /-!
 ## 11. Cycles and boundaries
 
-[Open page 99](books/AlgebraicTopology.pdf#page=99) · [Study this chapter](study/AlgebraicTopology/?page=99)
+[Open page 99](books/AlgebraicTopology.pdf#page=99) · [Study this chapter](study/AlgebraicTopology/?page=99) · [Proof index](verification/AlgebraicTopology/#chapter-11)
+
+*Reading note.* To prove a cycle dies, exhibit a face chain with that boundary. To prove survival, find an additive measurement zero on every boundary and nonzero on the proposed cycle.
 
 A wire triangle and its filled version have the same edges, hence exactly the same one-cycles. Only one of the two models supplies a face whose boundary is the full rim. We need an algebraic object that remembers whether a cycle can be filled.
 
@@ -2132,19 +1905,12 @@ In a chain complex $`A\to B\to C` of abelian groups let $`Z` be the kernel of th
 The homology group at $`B` is the quotient $`H=Z/d(A)`. A class $`[z]` is the set of all $`z+d(a)`, with $`a` varying in $`A`. Classes add by adding representatives. Changing either representative adds a boundary to the sum, so this rule is well defined.
 
 *Scope.* Homology is the additive quotient of cycles by boundaries in the stated complex.
-
- * [Lemma 11.1 · Recognizing the zero class](books/AlgebraicTopology.pdf#page=100)
- * [Theorem 11.2 · Comparing representatives](books/AlgebraicTopology.pdf#page=101)
- * [Theorem 11.3 · When every cycle fills](books/AlgebraicTopology.pdf#page=102)
- * [Exercise 11.4 · Changing a representative](books/AlgebraicTopology.pdf#page=103)
- * [Lemma 11.5 · No nonzero boundaries](books/AlgebraicTopology.pdf#page=104)
- * [Example 11.6 · Counting turns on a rim](books/AlgebraicTopology.pdf#page=105)
- * [Exercise 11.7 · Filling the triangle](books/AlgebraicTopology.pdf#page=106)
- * [Workshop 11.8 · The homology of a wire](books/AlgebraicTopology.pdf#page=107)
 -/
 
 /-!
 ### Lemma 11.1 — Recognizing the zero class
+
+[Page 100](books/AlgebraicTopology.pdf#page=100) · [Try this item](study/AlgebraicTopology/?page=100)
 
 For an additive map $`d:A\to Z` into the cycle group, prove that $`[z]=0` in $`Z/d(A)` exactly when $`z=d(a)` for some $`a`.
 
@@ -2153,10 +1919,8 @@ For an additive map $`d:A\to Z` into the cycle group, prove that $`[z]=0` in $`Z
 Conversely if $`z=d(a)`, it belongs to the subgroup $`d(A)`. Its coset therefore equals the coset of zero, as required. The formal quotient criterion supplies this equivalence for any additive subgroup. Here membership in the subgroup unfolds to the existence of the stated preimage.
 
 *Reading note.* Vanishing of a class concerns a possible filling. The cycle representing it may have many nonzero coefficients.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=100) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1697)
-
-```
 section
 variable {A Z : Type*} [AddCommGroup A] [AddCommGroup Z]
 
@@ -2168,11 +1932,11 @@ def cycleClass (d : A →+ Z) : Z →+ Classes d :=
 lemma classZero (d : A →+ Z) (z : Z) :
     cycleClass d z = 0 ↔ ∃ a, d a = z :=
   QuotientAddGroup.eq_zero_iff z
-```
--/
 
 /-!
 ### Theorem 11.2 — Comparing representatives
+
+[Page 101](books/AlgebraicTopology.pdf#page=101) · [Try this item](study/AlgebraicTopology/?page=101)
 
 Prove that cycles $`z,w` are homologous, meaning $`[z]=[w]`, if and only if $`d(a)=z-w` for some $`a\in A`.
 
@@ -2183,18 +1947,16 @@ $$`[z]=[w]\quad\Longleftrightarrow\quad[z]-[w]=0\quad\Longleftrightarrow\quad[z-
 By the zero-class criterion, the last condition holds precisely when $`z-w` is a boundary. This gives both directions of the equivalence.
 
 *Reading note.* Reversing the difference reverses a chosen filling. If $`d(a)=z-w` then $`d(-a)=w-z`, so either order detects the same equality.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=101) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1723)
-
-```
 theorem classDiff (d : A →+ Z) (z w : Z) :
     cycleClass d z = cycleClass d w ↔ ∃ a, d a = z - w := by
   rw [← sub_eq_zero, ← map_sub, classZero]
-```
--/
 
 /-!
 ### Theorem 11.3 — When every cycle fills
+
+[Page 102](books/AlgebraicTopology.pdf#page=102) · [Try this item](study/AlgebraicTopology/?page=102)
 
 The group $`Z/d(A)` has exactly one element if and only if $`d:A\to Z` is surjective.
 
@@ -2203,10 +1965,8 @@ The group $`Z/d(A)` has exactly one element if and only if $`d:A\to Z` is surjec
 Conversely suppose $`d` is onto. Take any class in the quotient and choose a representative $`z`. There is an $`a` with $`d(a)=z`, so $`[z]=0`. Any two classes must now coincide because both equal zero.
 
 *Reading note.* The Lean type property Subsingleton means any two elements are equal. A group already has a zero element, so here the property means it has exactly one element.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=102) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1739)
-
-```
 theorem allClassesZero (d : A →+ Z) :
     Subsingleton (Classes d) ↔ Function.Surjective d := by
   constructor
@@ -2217,11 +1977,11 @@ theorem allClassesZero (d : A →+ Z) :
       induction x using QuotientAddGroup.induction_on with
       | _ z => exact (classZero d z).mpr (h z)
     exact ⟨fun x y => (hz x).trans (hz y).symm⟩
-```
--/
 
 /-!
 ### Exercise 11.4 — Changing a representative
+
+[Page 103](books/AlgebraicTopology.pdf#page=103) · [Try this item](study/AlgebraicTopology/?page=103)
 
 Let $`z` be a cycle and $`a` any chain in the next higher degree. Show that $`z+d(a)` and $`z` determine the same homology class.
 
@@ -2234,19 +1994,17 @@ $$`[z+d(a)]=[z]+[d(a)]=[z]+0=[z].`
 This argument uses a specific filling $`a` of the added term. It neither presupposes nor constructs a filling of $`z` itself.
 
 *Reading note.* When coordinates are cumbersome, look for a boundary that simplifies a representative. This operation is safe even if the original class is nonzero.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=103) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1766)
-
-```
 theorem addABoundary (d : A →+ Z) (z : Z) (a : A) :
     cycleClass d (z + d a) = cycleClass d z := by
   have h := (classZero d (d a)).mpr ⟨a, rfl⟩
   rw [map_add, h, add_zero]
-```
--/
 
 /-!
 ### Lemma 11.5 — No nonzero boundaries
+
+[Page 104](books/AlgebraicTopology.pdf#page=104) · [Try this item](study/AlgebraicTopology/?page=104)
 
 If the incoming map $`d:A\to Z` is the zero homomorphism, prove that the class projection $`Z\to Z/d(A)` is bijective.
 
@@ -2255,10 +2013,8 @@ If the incoming map $`d:A\to Z` is the zero homomorphism, prove that the class p
 These two facts prove bijectivity. The projection is also additive by construction, so it can be used as an additive isomorphism. Its inverse selects the unique representative of each class.
 
 *Reading note.* Only the image of the incoming map matters. We may use a zero map from the integers to model the absence of faces even though the actual group of faces in a wire is trivial.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=104) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1783)
-
-```
 theorem freeClasses (A Z : Type*) [AddCommGroup A] [AddCommGroup Z] :
     Function.Bijective (cycleClass (0 : A →+ Z)) := by
   constructor
@@ -2268,11 +2024,11 @@ theorem freeClasses (A Z : Type*) [AddCommGroup A] [AddCommGroup Z] :
   · exact QuotientAddGroup.mk_surjective
 
 end
-```
--/
 
 /-!
 ### Example 11.6 — Counting turns on a rim
+
+[Page 105](books/AlgebraicTopology.pdf#page=105) · [Try this item](study/AlgebraicTopology/?page=105)
 
 Let $`Z=\ker\partial_1` for the triangular edge map. Prove that the additive map $`r:\mathbb Z\to Z` sending $`n` to $`(n,-n,n)` is bijective.
 
@@ -2281,10 +2037,8 @@ Let $`Z=\ker\partial_1` for the triangular edge map. Prove that the additive map
 For surjectivity, take a cycle $`z=(a,b,c)`. The cycle equations already proved give $`(a,b,c)=(a,-a,a)=r(a)`. This supplies a preimage.
 
 *Reading note.* The parameter counts signed turns on the oriented rim. We obtained it directly from the edge equations, without a theorem comparing this chain model to a different homology theory.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=105) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1805)
-
-```
 def rim : ℤ →+ edgeBoundary.ker :=
   faceBoundary.codRestrict edgeBoundary.ker triangleSquared
 
@@ -2295,11 +2049,11 @@ theorem rimBijective : Function.Bijective rim := by
   · intro z
     exact ⟨z.val.1,
       Subtype.ext ((allTriangleCycles z.val).mp z.property).symm⟩
-```
--/
 
 /-!
 ### Exercise 11.7 — Filling the triangle
+
+[Page 106](books/AlgebraicTopology.pdf#page=106) · [Try this item](study/AlgebraicTopology/?page=106)
 
 In the chain complex with a single filled triangular face, prove that the first homology group is trivial.
 
@@ -2310,17 +2064,15 @@ In the chain complex with a single filled triangular face, prove that the first 
 The general vanishing criterion now gives $`Z/r(\mathbb Z)=0`. This proof uses only the surjectivity of $`r`. Its injectivity concerns the kernel one dimension higher and is unnecessary here.
 
 *Reading note.* Filling the face leaves the entire group of one-cycles intact. The change occurs in the subgroup by which we take the quotient.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=106) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1830)
-
-```
 theorem diskHomology : Subsingleton (Classes rim) :=
   (allClassesZero rim).mpr rimBijective.2
-```
--/
 
 /-!
 ### Workshop 11.8 — The homology of a wire
+
+[Page 107](books/AlgebraicTopology.pdf#page=107) · [Try this item](study/AlgebraicTopology/?page=107)
 
 In the edge-only triangular complex prove that the first homology group is additively isomorphic to $`\mathbb Z`.
 
@@ -2331,23 +2083,21 @@ In the edge-only triangular complex prove that the first homology group is addit
 Compose $`q^{-1}` with $`r^{-1}`, in that order. The resulting map sends a homology class to the signed turn count of its unique cycle. Its inverse takes $`n` to the class of $`(n,-n,n)`.
 
 *Reading note.* The quotient is built from the edge complex. A comparison with singular homology would require an additional theorem.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=107) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1847)
-
-```
 theorem wireHomology :
     Nonempty (Classes (0 : ℤ →+ edgeBoundary.ker) ≃+ ℤ) := by
   let e := AddEquiv.ofBijective rim rimBijective
   let f := AddEquiv.ofBijective (cycleClass (0 : ℤ →+ edgeBoundary.ker))
     (freeClasses ℤ edgeBoundary.ker)
   exact ⟨f.symm.trans e.symm⟩
-```
--/
 
 /-!
 ## 12. A triangle with one vertex
 
-[Open page 108](books/AlgebraicTopology.pdf#page=108) · [Study this chapter](study/AlgebraicTopology/?page=108)
+[Open page 108](books/AlgebraicTopology.pdf#page=108) · [Study this chapter](study/AlgebraicTopology/?page=108) · [Proof index](verification/AlgebraicTopology/#chapter-12)
+
+*Reading note.* After identifying the three vertices, every edge starts and ends at the same vertex. This changes the first boundary map. The ordered edge labels still distinguish the three generators.
 
 Take a filled triangle and identify its three vertices to a single point. Leave the open edges distinct. The edges are now three loops with one common vertex. The interior still supplies just one face. How many independent one-dimensional classes survive?
 
@@ -2356,19 +2106,12 @@ Use the integer chain model with one vertex, three edges in order $`01,02,12` an
 The first homology in this model is the quotient $`\mathbb Z^3/d(\mathbb Z)`. Instead of manipulating cosets indefinitely, we seek integer-valued quantities unchanged by adding any multiple of the rim. We must also ensure that these quantities distinguish all the different classes.
 
 *Scope.* One vertex, three distinct edges and one face with boundary vector $`(1,-1,1)`.
-
- * [Lemma 12.1 · No hidden two-cycle](books/AlgebraicTopology.pdf#page=109)
- * [Lemma 12.2 · Finding two measurements](books/AlgebraicTopology.pdf#page=110)
- * [Theorem 12.3 · A complete test for the same class](books/AlgebraicTopology.pdf#page=111)
- * [Exercise 12.4 · Reaching any prescribed pair](books/AlgebraicTopology.pdf#page=112)
- * [Example 12.5 · Two descriptions of a loop sum](books/AlgebraicTopology.pdf#page=113)
- * [Exercise 12.6 · The unique reduced representative](books/AlgebraicTopology.pdf#page=114)
- * [Theorem 12.7 · Passing the measurements to homology](books/AlgebraicTopology.pdf#page=115)
- * [Workshop 12.8 · Two independent integer coordinates](books/AlgebraicTopology.pdf#page=116)
 -/
 
 /-!
 ### Lemma 12.1 — No hidden two-cycle
+
+[Page 109](books/AlgebraicTopology.pdf#page=109) · [Try this item](study/AlgebraicTopology/?page=109)
 
 For the identified triangle, prove that the face boundary $`d:\mathbb Z\to\mathbb Z^3` is injective.
 
@@ -2377,17 +2120,15 @@ For the identified triangle, prove that the face boundary $`d:\mathbb Z\to\mathb
 In particular a two-cycle would have to satisfy $`d(m)=0=d(0)`. Injectivity forces $`m=0`. The identification of the vertices changed the boundary from edges to vertices but left this test on the face intact.
 
 *Reading note.* Inspect the geometric identifications dimension by dimension. Identifying vertices alone never identified the three open edges in this model.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=109) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1878)
-
-```
 theorem parachute_boundary_injective : Function.Injective faceBoundary :=
   fun _ _ h => congrArg Prod.fst h
-```
--/
 
 /-!
 ### Lemma 12.2 — Finding two measurements
+
+[Page 110](books/AlgebraicTopology.pdf#page=110) · [Try this item](study/AlgebraicTopology/?page=110)
 
 Define $`J(a,b,c)=(a+b,c-a)`. Prove that $`J` is additive and $`J(d(n))=0` for every integer $`n`.
 
@@ -2400,10 +2141,8 @@ $$`J(n,-n,n)=(n+(-n),n-n)=(0,0).`
 Thus adding a face boundary to a triple leaves its measured pair unchanged. Each measurement was chosen to cancel two entries of the boundary vector.
 
 *Reading note.* This checks that the measurements are invariants. It remains to show that they detect every difference of classes.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=110) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1897)
-
-```
 def parCode : TripleChain →+ ℤ × ℤ where
   toFun p := (p.1 + p.2.1, p.2.2 - p.1)
   map_zero' := by simp
@@ -2412,11 +2151,11 @@ def parCode : TripleChain →+ ℤ × ℤ where
 lemma parKills (n : ℤ) : parCode (faceBoundary n) = 0 := by
   change (n + -n, n - n) = (0,0)
   simp
-```
--/
 
 /-!
 ### Theorem 12.3 — A complete test for the same class
+
+[Page 111](books/AlgebraicTopology.pdf#page=111) · [Try this item](study/AlgebraicTopology/?page=111)
 
 For triples $`p,q`, prove that $`p-q=d(n)` for some integer $`n` if and only if $`J(p)=J(q)`.
 
@@ -2425,10 +2164,8 @@ For triples $`p,q`, prove that $`p-q=d(n)` for some integer $`n` if and only if 
 Conversely write $`p=(a,b,c)` and $`q=(d_0,e,f)`. Equality of the two measured pairs means $`a+b=d_0+e` and $`c-a=f-d_0`. Set $`n=a-d_0`. Rearranging the first equality gives $`b-e=-n`, and the second gives $`c-f=n`. Hence $`p-q=(n,-n,n)` as required.
 
 *Reading note.* The first coordinate of the difference determines the only candidate for the filling. The measurements test whether it works in the other two coordinates.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=111) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1918)
-
-```
 theorem parachute_one_class {p q : TripleChain} :
     (∃ n : ℤ, p - q = faceBoundary n) ↔ parCode p = parCode q := by
   obtain ⟨a,b,c⟩ := p
@@ -2441,11 +2178,11 @@ theorem parachute_one_class {p q : TripleChain} :
     omega
   · rintro ⟨h₁, h₂⟩
     exact ⟨a-d, rfl, by omega, by omega⟩
-```
--/
 
 /-!
 ### Exercise 12.4 — Reaching any prescribed pair
+
+[Page 112](books/AlgebraicTopology.pdf#page=112) · [Try this item](study/AlgebraicTopology/?page=112)
 
 Prove that $`J:\mathbb Z^3\to\mathbb Z^2` is onto. Exhibit a representative for any pair $`(u,v)`.
 
@@ -2458,20 +2195,18 @@ $$`J(0,u,v)=(0+u,v-0)=(u,v).`
 The construction uses only the supplied integers and works for negative, zero and positive values alike. Because each triple is a cycle in this model, the construction also supplies a homology class with the desired measurements.
 
 *Reading note.* There are generally many triples with the same pair of measurements. We have specified one convenient choice for each pair.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=112) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1947)
-
-```
 theorem parachute_invariants_surjective : Function.Surjective parCode := by
   rintro ⟨u,v⟩
   refine ⟨(0,u,v), ?_⟩
   change (0+u,v-0) = (u,v)
   simp
-```
--/
 
 /-!
 ### Example 12.5 — Two descriptions of a loop sum
+
+[Page 113](books/AlgebraicTopology.pdf#page=113) · [Try this item](study/AlgebraicTopology/?page=113)
 
 Decide whether $`(3,-2,7)` and $`(0,1,4)` give the same one-dimensional class. When they agree, exhibit a filling of their difference.
 
@@ -2484,20 +2219,18 @@ $$`(3,-2,7)-(0,1,4)=(3,-3,3)=d(3).`
 Three copies of the oriented face give an explicit filling. The class comparison lemma now proves equality.
 
 *Reading note.* The original and reduced triples use visibly different edge counts. The quotient remembers only which differences can be made out of faces.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=113) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1969)
-
-```
 theorem parachuteTest :
     cycleClass faceBoundary (3,-2,7) =
       cycleClass faceBoundary (0,1,4) := by
   apply (classDiff _ _ _).mpr
   exact ⟨3, by decide⟩
-```
--/
 
 /-!
 ### Exercise 12.6 — The unique reduced representative
+
+[Page 114](books/AlgebraicTopology.pdf#page=114) · [Try this item](study/AlgebraicTopology/?page=114)
 
 Show that $`[(a,b,c)]=[(0,u,v)]` if and only if $`(u,v)=(a+b,c-a)`. Deduce uniqueness among representatives whose first entry is zero.
 
@@ -2508,10 +2241,8 @@ Show that $`[(a,b,c)]=[(0,u,v)]` if and only if $`(u,v)=(a+b,c-a)`. Deduce uniqu
 Computing both sides gives $`(a+b,c-a)=(u,v)`. Thus the reduced coefficients must be $`u=a+b` and $`v=c-a`. Conversely these values reproduce the two measurements, so the resulting triple represents the original class. The same equations establish both existence and uniqueness.
 
 *Reading note.* Eliminating a coordinate worked here because the corresponding coefficient in the face relation was one.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=114) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L1989)
-
-```
 theorem parachuteNormal (a b c : ℤ) (u v : ℤ) :
     cycleClass faceBoundary (a,b,c) = cycleClass faceBoundary (0,u,v)
       ↔ (a+b,c-a) = (u,v) := by
@@ -2523,11 +2254,11 @@ theorem parachuteNormal (a b c : ℤ) (u v : ℤ) :
   rw [e,h]
   change (a+b,c-a) = (0+u,v-0) ↔ _
   simp
-```
--/
 
 /-!
 ### Theorem 12.7 — Passing the measurements to homology
+
+[Page 115](books/AlgebraicTopology.pdf#page=115) · [Try this item](study/AlgebraicTopology/?page=115)
 
 Show that $`\overline J([p])=J(p)` gives a well-defined injective homomorphism from $`\mathbb Z^3/d(\mathbb Z)` to $`\mathbb Z^2`.
 
@@ -2536,10 +2267,8 @@ Show that $`\overline J([p])=J(p)` gives a well-defined injective homomorphism f
 To check injectivity choose representatives $`p,q` of any two classes with equal values. This gives $`J(p)=J(q)`. The complete test supplies $`n` with $`p-q=d(n)`, hence $`[p]=[q]`.
 
 *Reading note.* The two quotient inductions in Lean choose representatives for the purpose of the proof. The result is independent of every such choice.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=115) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2013)
-
-```
 def parDescend : Classes faceBoundary →+ ℤ × ℤ :=
   QuotientAddGroup.lift faceBoundary.range parCode (by
     rintro _ ⟨n, rfl⟩
@@ -2554,11 +2283,11 @@ theorem parDescendInj : Function.Injective parDescend := by
       intro e
       obtain ⟨n,h⟩ := (@parachute_one_class p q).mpr e
       exact (classDiff faceBoundary p q).mpr ⟨n,h.symm⟩
-```
--/
 
 /-!
 ### Workshop 12.8 — Two independent integer coordinates
+
+[Page 116](books/AlgebraicTopology.pdf#page=116) · [Try this item](study/AlgebraicTopology/?page=116)
 
 Construct an additive isomorphism between the first homology of the identified triangle in this chain model and $`\mathbb Z^2`.
 
@@ -2569,10 +2298,8 @@ Construct an additive isomorphism between the first homology of the identified t
 A bijective homomorphism has an additive inverse map. Indeed, the sum of the preimages of two values maps to their sum, so it must be its unique preimage. Thus $`\overline J` is an additive isomorphism, with inverse $`(u,v)\mapsto[(0,u,v)]`.
 
 *Reading note.* This establishes the group structure as well as a parametrization of the classes. The two coordinates may be added independently.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=116) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2042)
-
-```
 theorem parachuteOneCoordinates :
     Nonempty (Classes faceBoundary ≃+ ℤ × ℤ) := by
   have sur : Function.Surjective parDescend := by
@@ -2580,13 +2307,13 @@ theorem parachuteOneCoordinates :
     obtain ⟨p,hp⟩ := parachute_invariants_surjective w
     exact ⟨cycleClass faceBoundary p, hp⟩
   exact ⟨AddEquiv.ofBijective parDescend ⟨parDescendInj,sur⟩⟩
-```
--/
 
 /-!
 ## 13. Exact sequences
 
-[Open page 117](books/AlgebraicTopology.pdf#page=117) · [Study this chapter](study/AlgebraicTopology/?page=117)
+[Open page 117](books/AlgebraicTopology.pdf#page=117) · [Study this chapter](study/AlgebraicTopology/?page=117) · [Proof index](verification/AlgebraicTopology/#chapter-13)
+
+*Reading note.* An equality of image and kernel is two obligations. The zero composite gives one inclusion. For the other, begin with a point killed by the next map and build a preimage.
 
 Suppose a calculation produces $`b` with $`g(b)=0`. Can we work backwards and find $`a` with $`f(a)=b`? A chain condition tells us that any answer will pass the test. Exactness tells us the test is sufficient. Distinguishing those two assertions is the first step in using an exact sequence.
 
@@ -2595,19 +2322,12 @@ Write $`A\xrightarrow{f}B\xrightarrow{g}C` for homomorphisms of groups written a
 We will keep track of the actual preimage in each argument. This is the basic technique of a diagram chase.
 
 *Scope.* Exactness for additive groups. The final quotient uses abelian groups.
-
- * [Lemma 13.1 · The composite vanishes](books/AlgebraicTopology.pdf#page=118)
- * [Theorem 13.2 · Reading a fibre](books/AlgebraicTopology.pdf#page=119)
- * [Theorem 13.3 · An injective outgoing arrow](books/AlgebraicTopology.pdf#page=120)
- * [Exercise 13.4 · A surjective incoming arrow](books/AlgebraicTopology.pdf#page=121)
- * [Example 13.5 · Splitting a pair into coordinates](books/AlgebraicTopology.pdf#page=122)
- * [Exercise 13.6 · A unique lift](books/AlgebraicTopology.pdf#page=123)
- * [Theorem 13.7 · Testing the middle group](books/AlgebraicTopology.pdf#page=124)
- * [Workshop 13.8 · Measuring failure of exactness](books/AlgebraicTopology.pdf#page=125)
 -/
 
 /-!
 ### Lemma 13.1 — The composite vanishes
+
+[Page 118](books/AlgebraicTopology.pdf#page=118) · [Try this item](study/AlgebraicTopology/?page=118)
 
 For homomorphisms $`A\xrightarrow{f}B\xrightarrow{g}C` exact at $`B`, prove $`g(f(a))=0` for every $`a\in A`.
 
@@ -2616,10 +2336,8 @@ For homomorphisms $`A\xrightarrow{f}B\xrightarrow{g}C` exact at $`B`, prove $`g(
 Substituting back gives the result for the chosen $`a`. The formal definition writes the subgroup equality pointwise as an equivalence for each $`b`. We have used the implication from right to left.
 
 *Reading note.* If both arrows are zero, the composite always vanishes. Exactness then requires every element of $`B` to be zero.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=118) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2074)
-
-```
 section
 variable {A B C D E : Type*}
   [AddGroup A] [AddGroup B] [AddGroup C] [AddGroup D] [AddGroup E]
@@ -2630,11 +2348,11 @@ def meetsExactly (f : A →+ B) (g : B →+ C) :=
 lemma exactComposite (f : A →+ B) (g : B →+ C)
     (e : meetsExactly f g) (a : A) : g (f a) = 0 :=
   (e _).mpr ⟨a,rfl⟩
-```
--/
 
 /-!
 ### Theorem 13.2 — Reading a fibre
+
+[Page 119](books/AlgebraicTopology.pdf#page=119) · [Try this item](study/AlgebraicTopology/?page=119)
 
 For an exact pair $`A\xrightarrow{f}B\xrightarrow{g}C`, determine when $`b,c\in B` have the same image. Prove
 
@@ -2645,20 +2363,18 @@ $$`g(b)=g(c)\quad\Longleftrightarrow\quad\exists a\in A,\ f(a)=b-c.`
 Exactness converts that test into membership in $`\operatorname{im} f`, yielding the displayed equation. Each step was an equivalence, so a solution $`a` also guarantees equal images.
 
 *Reading note.* Fixing $`c` describes the fibre through $`c` as the set of elements $`f(a)+c`. The preimage $`a` need not be unique.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=119) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2099)
-
-```
 theorem exactFibres (f : A →+ B) (g : B →+ C)
     (e : meetsExactly f g) (b c : B) :
     g b = g c ↔ ∃ a, f a = b - c := by
   rw [← sub_eq_zero, ← map_sub]
   exact e _
-```
--/
 
 /-!
 ### Theorem 13.3 — An injective outgoing arrow
+
+[Page 120](books/AlgebraicTopology.pdf#page=120) · [Try this item](study/AlgebraicTopology/?page=120)
 
 In an exact pair $`A\xrightarrow{f}B\xrightarrow{g}C`, the map $`g` is injective exactly when $`f` is the zero map.
 
@@ -2667,10 +2383,8 @@ In an exact pair $`A\xrightarrow{f}B\xrightarrow{g}C`, the map $`g` is injective
 Conversely, suppose $`f(a)=0` for all $`a`. To test injectivity take $`b,c` such that $`g(b)=g(c)`. The fibre criterion supplies $`a` with $`b-c=f(a)`. Our assumption makes the right side zero. Adding $`c` on the right yields $`b=c`.
 
 *Reading note.* This explains how a zero group on the left of an exact sequence encodes injectivity. Every homomorphism out of that group is forced to vanish.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=120) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2117)
-
-```
 theorem exactLeft (f : A →+ B) (g : B →+ C)
     (e : meetsExactly f g) :
     Function.Injective g ↔ ∀ a, f a = 0 := by
@@ -2680,11 +2394,11 @@ theorem exactLeft (f : A →+ B) (g : B →+ C)
   · intro z b c h
     obtain ⟨a,ha⟩ := (exactFibres f g e b c).mp h
     exact sub_eq_zero.mp (ha.symm.trans (z a))
-```
--/
 
 /-!
 ### Exercise 13.4 — A surjective incoming arrow
+
+[Page 121](books/AlgebraicTopology.pdf#page=121) · [Try this item](study/AlgebraicTopology/?page=121)
 
 Suppose $`A\xrightarrow{f}B\xrightarrow{g}C` is exact at $`B`. Show that $`f` is surjective exactly when $`g` vanishes everywhere.
 
@@ -2695,19 +2409,17 @@ Suppose $`A\xrightarrow{f}B\xrightarrow{g}C` is exact at $`B`. Show that $`f` is
 In one direction the given preimage forces $`g(b)` to vanish. In the other direction the vanishing supplies a preimage. Since the argument applies to every $`b`, it proves both implications between the required assertions.
 
 *Reading note.* Appending a zero group on the right of a sequence makes the last map zero. Exactness at its source forces the preceding map to be onto.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=121) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2141)
-
-```
 theorem exactRight (f : A →+ B) (g : B →+ C)
     (e : meetsExactly f g) :
     Function.Surjective f ↔ ∀ b, g b = 0 :=
   ⟨fun s b => (e b).mpr (s b), fun z b => (e b).mp (z b)⟩
-```
--/
 
 /-!
 ### Example 13.5 — Splitting a pair into coordinates
+
+[Page 122](books/AlgebraicTopology.pdf#page=122) · [Try this item](study/AlgebraicTopology/?page=122)
 
 For groups $`A,C`, let $`i(a)=(a,0)` and $`p(a,c)=c`. Prove $`A\xrightarrow{i} A\times C\xrightarrow{p} C` is exact at the product.
 
@@ -2716,10 +2428,8 @@ For groups $`A,C`, let $`i(a)=(a,0)` and $`p(a,c)=c`. Prove $`A\xrightarrow{i} A
 If $`c=0`, the first coordinate $`a` is a preimage under $`i`. Conversely, if $`i(x)=(a,c)`, comparing second coordinates gives $`0=c`. This proves the equivalence for each pair and hence exactness.
 
 *Reading note.* The first coordinate plays two roles. It recovers the element inserted by $`i` and supplies the witness when the projection test succeeds.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=122) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2158)
-
-```
 def putFirst (A C : Type*) [AddGroup A] [AddGroup C] : A →+ A × C where
   toFun a := (a,0)
   map_zero' := rfl
@@ -2730,11 +2440,11 @@ theorem productExact (A C : Type*) [AddGroup A] [AddGroup C] :
   rintro ⟨a,c⟩
   change c = 0 ↔ ∃ x : A, (x,(0 : C)) = (a,c)
   simp [eq_comm]
-```
--/
 
 /-!
 ### Exercise 13.6 — A unique lift
+
+[Page 123](books/AlgebraicTopology.pdf#page=123) · [Try this item](study/AlgebraicTopology/?page=123)
 
 Let $`A\xrightarrow{f}B\xrightarrow{g}C` be exact at $`B` with $`f` injective. Given $`g(b)=0`, prove that there is exactly one $`a` satisfying $`f(a)=b`.
 
@@ -2745,20 +2455,18 @@ Let $`A\xrightarrow{f}B\xrightarrow{g}C` be exact at $`B` with $`f` injective. G
 Injectivity now gives $`x=a`. We have supplied a witness, verified its equation, and shown that every solution equals this witness. These are precisely the three pieces of the unique existence assertion.
 
 *Reading note.* In a short exact sequence the required injectivity follows from exactness at $`A`. Surjectivity of $`g` plays no part in this argument.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=123) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2183)
-
-```
 theorem exactShort (f : A →+ B) (g : B →+ C)
     (e : meetsExactly f g) (j : Function.Injective f)
     (b : B) (hb : g b = 0) : ∃! a, f a = b := by
   obtain ⟨a,ha⟩ := (e b).mp hb
   exact ⟨a,ha,fun x hx => j (hx.trans ha.symm)⟩
-```
--/
 
 /-!
 ### Theorem 13.7 — Testing the middle group
+
+[Page 124](books/AlgebraicTopology.pdf#page=124) · [Try this item](study/AlgebraicTopology/?page=124)
 
 Let $`A\xrightarrow{f}B\xrightarrow{g}C\xrightarrow{h}D\xrightarrow{k}E` be exact at $`B,C,D`. Then $`C` is trivial exactly when $`f` is onto and $`k` is injective.
 
@@ -2767,10 +2475,8 @@ Let $`A\xrightarrow{f}B\xrightarrow{g}C\xrightarrow{h}D\xrightarrow{k}E` be exac
 If $`C` is trivial, $`g` lands at zero and $`h` has only zero as an input. Conversely, if both arrows vanish, every $`c\in C` satisfies $`h(c)=0`. Exactness at $`C` gives $`c=g(b)` for some $`b`. Since $`g` vanishes, $`c=0` as required.
 
 *Reading note.* The middle exactness assumption enters only in the final direction.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=124) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2201)
-
-```
 theorem exact_five_middle_zero (f : A →+ B) (g : B →+ C)
     (h : C →+ D) (k : D →+ E)
     (e₁ : meetsExactly f g) (e₂ : meetsExactly g h)
@@ -2787,11 +2493,11 @@ theorem exact_five_middle_zero (f : A →+ B) (g : B →+ C)
       exact hb.symm.trans (zg b)
     exact ⟨fun c d => (z c).trans (z d).symm⟩
 end
-```
--/
 
 /-!
 ### Workshop 13.8 — Measuring failure of exactness
+
+[Page 125](books/AlgebraicTopology.pdf#page=125) · [Try this item](study/AlgebraicTopology/?page=125)
 
 Given abelian groups $`A\xrightarrow{f}B\xrightarrow{g}C` with $`gf=0`, prove that exactness at $`B` is equivalent to triviality of $`\ker g/\operatorname{im} f`.
 
@@ -2802,10 +2508,8 @@ Given abelian groups $`A\xrightarrow{f}B\xrightarrow{g}C` with $`gf=0`, prove th
 Under exactness, any $`z\in Z` equals $`f(a)` for some $`a`, so $`\bar f` is onto. Conversely, surjectivity supplies a preimage for every $`b` with $`g(b)=0`. The reverse inclusion of image in kernel is already the hypothesis $`gf=0`.
 
 *Reading note.* The restricted map remembers the proof of cycle membership. Equality of its values reduces to equality in $`B`.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=125) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2232)
-
-```
 theorem exactHomology {A B C : Type*}
     [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
     (f : A →+ B) (g : B →+ C) (e : ∀ a, g (f a) = 0) :
@@ -2823,35 +2527,27 @@ theorem exactHomology {A B C : Type*}
       exact ⟨a,congrArg Subtype.val ha⟩
     · rintro ⟨a,rfl⟩
       exact e a
-```
--/
 
 /-!
 ## 14. Maps on homology
 
-[Open page 126](books/AlgebraicTopology.pdf#page=126) · [Study this chapter](study/AlgebraicTopology/?page=126)
+[Open page 126](books/AlgebraicTopology.pdf#page=126) · [Study this chapter](study/AlgebraicTopology/?page=126) · [Proof index](verification/AlgebraicTopology/#chapter-14)
+
+*Reading note.* Before writing a map on classes, test it on a boundary. If the image can be filled, then changing a representative contributes only a boundary in the target.
 
 A relabelling of the edges of a triangle acts on integer triples. To make sense of the same operation on homology we must answer two questions. Does a closed chain stay closed? Could two choices of representative lead to different answers? Each question involves one square in a diagram of chain groups.
 
-Work with abelian groups. A chain map consists of additive maps between corresponding chain groups which commute with the boundary maps. On the outgoing square, write $`b:B\to C` and $`v:V\to W` for boundaries. A chain map carries $`\ker b` into $`\ker v`. On the incoming square we can therefore work directly with the cycle groups.
+All group maps in this chapter are additive, and the groups are abelian. A chain map consists of additive maps between corresponding chain groups which commute with the boundary maps. On the outgoing square, write $`b:B\to C` and $`v:V\to W` for boundaries. A chain map carries $`\ker b` into $`\ker v`. On the incoming square we can therefore work directly with the cycle groups.
 
 In that setting use $`B,V` for the cycle groups and $`d:A\to B`, $`e:U\to V` for incoming boundaries. Write $`[z]` for the class of $`z` in $`B/d(A)`, and likewise in the target.
 
 *Scope.* Additive chain maps and homotopies. The last calculation uses integral chains.
-
- * [Lemma 14.1 · Transporting cycles](books/AlgebraicTopology.pdf#page=127)
- * [Theorem 14.2 · Defining the induced map](books/AlgebraicTopology.pdf#page=128)
- * [Lemma 14.3 · Testing maps on representatives](books/AlgebraicTopology.pdf#page=129)
- * [Exercise 14.4 · The identity on classes](books/AlgebraicTopology.pdf#page=130)
- * [Example 14.5 · Reversing all signs](books/AlgebraicTopology.pdf#page=131)
- * [Theorem 14.6 · Composing before or after passage to classes](books/AlgebraicTopology.pdf#page=132)
- * [Exercise 14.7 · A homotopy on one cycle](books/AlgebraicTopology.pdf#page=133)
- * [Theorem 14.8 · Homotopic maps induce equal actions](books/AlgebraicTopology.pdf#page=134)
- * [Workshop 14.9 · Swapping two sides](books/AlgebraicTopology.pdf#page=135)
 -/
 
 /-!
 ### Lemma 14.1 — Transporting cycles
+
+[Page 127](books/AlgebraicTopology.pdf#page=127) · [Try this item](study/AlgebraicTopology/?page=127)
 
 Let $`b:B\to C`, $`v:V\to W`, $`F:B\to V` and $`G:C\to W` be additive maps with $`vF=Gb`. Show that if $`bz=0` then $`v(Fz)=0`.
 
@@ -2862,10 +2558,8 @@ $$`v(Fz)=G(bz)=G(0)=0.`
 The middle equality uses the cycle assumption and the last uses additivity of $`G`. Thus $`Fz` belongs to the target cycle group. The result gives a restriction of $`F` to a map from source cycles to target cycles.
 
 *Reading note.* The map in the next lower degree appears in the proof even though only $`F` is applied to the original cycle.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=127) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2276)
-
-```
 section
 variable {A B C U V W : Type*}
   [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
@@ -2875,13 +2569,13 @@ lemma cycleTransport (b : B →+ C) (v : V →+ W)
     (F : B →+ V) (G : C →+ W) (h : ∀ x, v (F x) = G (b x))
     (z : B) (hz : b z = 0) : v (F z) = 0 := by
   rw [h, hz, map_zero]
-```
--/
 
 /-!
 ### Theorem 14.2 — Defining the induced map
 
-Let $`d:A\to B` and $`e:U\to V` be boundaries into cycle groups. Suppose $`F:B\to V` and $`K:A\to U` satisfy $`Fd=eK`. Then $`[z]\mapsto[Fz]` defines an additive map on the quotients.
+[Page 128](books/AlgebraicTopology.pdf#page=128) · [Try this item](study/AlgebraicTopology/?page=128)
+
+Let $`d:A\to B` and $`e:U\to V` be boundaries into cycle groups. Suppose additive maps $`F:B\to V` and $`K:A\to U` satisfy $`Fd=eK`. Then $`[z]\mapsto[Fz]` defines an additive map on the quotients.
 
 *Proof.* Suppose $`[z]=[w]`. Choose $`a` with $`z-w=d(a)`. Applying $`F` gives
 
@@ -2892,10 +2586,8 @@ This difference is a target boundary, so $`[Fz]=[Fw]`. The assignment is indepen
 In Lean the quotient construction asks for evidence that each source boundary maps to a target boundary. Once that evidence is supplied, evaluation on a representative follows by definition.
 
 *Reading note.* We denote the induced map by $`F_*` and keep the auxiliary map $`K` implicit.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=128) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2302)
-
-```
 def transportClass (d : A →+ B) (e : U →+ V)
     (F : B →+ V) (K : A →+ U) (h : ∀ a, F (d a) = e (K a)) :
     Classes d →+ Classes e :=
@@ -2907,11 +2599,11 @@ theorem transportRep (d : A →+ B) (e : U →+ V)
     (F : B →+ V) (K : A →+ U) (h : ∀ a, F (d a) = e (K a)) (z : B) :
     transportClass d e F K h (cycleClass d z) = cycleClass e (F z) :=
   rfl
-```
--/
 
 /-!
 ### Lemma 14.3 — Testing maps on representatives
+
+[Page 129](books/AlgebraicTopology.pdf#page=129) · [Try this item](study/AlgebraicTopology/?page=129)
 
 Let $`d:A\to B` be additive. Two homomorphisms $`f,g:B/d(A)\to V` are equal if $`f([z])=g([z])` for every $`z\in B`.
 
@@ -2922,21 +2614,19 @@ $$`f(x)=f([z])=g([z])=g(x).`
 This argument works for every $`x`. Lean expresses the passage to a representative by induction on the quotient. Both maps already have the quotient as their domain, so their outputs are independent of any choices.
 
 *Reading note.* This test is especially useful for composites of induced maps. Every intermediate value remains a class with an explicit representative.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=129) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2328)
-
-```
 theorem classesExt (d : A →+ B) (f g : Classes d →+ V)
     (h : ∀ z, f (cycleClass d z) = g (cycleClass d z)) : f = g := by
   apply AddMonoidHom.ext
   intro x
   induction x using QuotientAddGroup.induction_on with
   | _ z => exact h z
-```
--/
 
 /-!
 ### Exercise 14.4 — The identity on classes
+
+[Page 130](books/AlgebraicTopology.pdf#page=130) · [Try this item](study/AlgebraicTopology/?page=130)
 
 Apply identity maps to both groups in $`d:A\to B`. Prove the resulting map on $`B/d(A)` is the identity homomorphism.
 
@@ -2947,21 +2637,19 @@ Apply identity maps to both groups in $`d:A\to B`. Prove the resulting map on $`
 Let $`[z]` be any class. The induced map sends it to the class of the identity applied to $`z`, which is just $`[z]`. The identity of the quotient has that same value. Testing on representatives proves equality of the homomorphisms.
 
 *Reading note.* The identities on $`B` and $`B/d(A)` have different domains. The assertion connects them through the quotient construction.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=130) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2349)
-
-```
 theorem transportId (d : A →+ B) :
     transportClass d d (AddMonoidHom.id B) (AddMonoidHom.id A)
       (fun _ => rfl) = AddMonoidHom.id (Classes d) := by
   apply classesExt d
   intro z
   rfl
-```
--/
 
 /-!
 ### Example 14.5 — Reversing all signs
+
+[Page 131](books/AlgebraicTopology.pdf#page=131) · [Try this item](study/AlgebraicTopology/?page=131)
 
 For an additive map $`d:A\to B` of abelian groups, apply negation in both groups. Compute the induced action on a class $`[z]\in B/d(A)`.
 
@@ -2974,22 +2662,19 @@ $$`[-z]=-[z].`
 This computation works even if a particular class happens to equal its own negative.
 
 *Reading note.* Reversing signs twice restores every class. A class killed by multiplication by two is already fixed after the first reversal.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=131) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2372)
-
-```
 theorem reverseAction (d : A →+ B) (z : B) :
     let T := transportClass d d (-(AddMonoidHom.id B))
       (-(AddMonoidHom.id A)) (fun a => (map_neg d a).symm)
     T (cycleClass d z) = -cycleClass d z := by
   dsimp only
-  rw [transportRep]
   exact map_neg (cycleClass d) z
-```
--/
 
 /-!
 ### Theorem 14.6 — Composing before or after passage to classes
+
+[Page 132](books/AlgebraicTopology.pdf#page=132) · [Try this item](study/AlgebraicTopology/?page=132)
 
 Given boundaries $`d:A\to B`, $`e:U\to V` and $`f:C\to W`, suppose $`F:B\to V`, $`G:V\to W`, $`K:A\to U` and $`L:U\to C` satisfy $`Fd=eK` and $`Ge=fL`. Prove $`G_*F_*=(GF)_*`.
 
@@ -3000,10 +2685,8 @@ $$`GF(d(a))=G(e(K(a)))=f(L(K(a))).`
 Thus $`LK` supplies the companion. On a class $`[z]`, applying the two induced maps successively gives $`[Fz]` and then $`[G(Fz)]`. Applying the induced map of $`GF` gives $`[G(Fz)]` directly. Equality on representatives proves the claim.
 
 *Reading note.* Together with preservation of identities, this is functoriality. The order of arrows is preserved.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=132) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2394)
-
-```
 theorem transportComp (d : A →+ B) (e : U →+ V) (f : C →+ W)
     (F : B →+ V) (K : A →+ U) (G : V →+ W) (L : U →+ C)
     (h : ∀ a, F (d a) = e (K a)) (j : ∀ u, G (e u) = f (L u)) :
@@ -3013,11 +2696,11 @@ theorem transportComp (d : A →+ B) (e : U →+ V) (f : C →+ W)
   apply classesExt d
   intro z
   rfl
-```
--/
 
 /-!
 ### Exercise 14.7 — A homotopy on one cycle
+
+[Page 133](books/AlgebraicTopology.pdf#page=133) · [Try this item](study/AlgebraicTopology/?page=133)
 
 In chain groups suppose $`b:B\to C`, $`e:U\to V`, $`F,G:B\to V`, $`s:B\to U` and $`t:C\to V` are additive. For $`bz=0` prove $`Fz` and $`Gz` have the same class in $`V/e(U)` assuming for all $`x` that
 
@@ -3028,10 +2711,8 @@ $$`F(x)-G(x)=e(s(x))+t(b(x)).`
 *Solution.* Put $`x=z` in the given equation. Since $`bz=0`, the second term becomes $`t(0)=0`. This leaves $`Fz-Gz=e(sz)`, so $`sz` is a witness that the difference is a boundary. The class difference criterion proves the result.
 
 *Reading note.* Here $`V` is the ambient chain group. When both images are cycles and all boundaries are cycles, the same witness works inside the cycle group.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=133) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2418)
-
-```
 theorem cycleHomotopy (b : B →+ C) (e : U →+ V) (F G : B →+ V)
     (s : B →+ U) (t : C →+ V)
     (H : ∀ x, F x - G x = e (s x) + t (b x))
@@ -3039,11 +2720,11 @@ theorem cycleHomotopy (b : B →+ C) (e : U →+ V) (F G : B →+ V)
     cycleClass e (F z) = cycleClass e (G z) := by
   apply (classDiff e _ _).mpr
   exact ⟨s z, by rw [H, hz, map_zero, add_zero]⟩
-```
--/
 
 /-!
 ### Theorem 14.8 — Homotopic maps induce equal actions
+
+[Page 134](books/AlgebraicTopology.pdf#page=134) · [Try this item](study/AlgebraicTopology/?page=134)
 
 Work with boundaries $`d:A\to B` and $`e:U\to V` into cycle groups. Let $`F,G:B\to V` have companions $`K,L:A\to U` with $`Fd=eK` and $`Gd=eL`. Suppose $`s:B\to U` satisfies $`Fz-Gz=e(sz)` for every cycle $`z`. Then $`F_*=G_*`.
 
@@ -3052,10 +2733,8 @@ Work with boundaries $`d:A\to B` and $`e:U\to V` into cycle groups. Let $`F,G:B\
 As every class has a representative, the induced homomorphisms coincide.
 
 *Reading note.* For a chain homotopy the preceding calculation gives exactly this identity on cycles. The homomorphisms on the original chains may still differ.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=134) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2438)
-
-```
 theorem homotopyDescent (d : A →+ B) (e : U →+ V)
     (F G : B →+ V) (K L : A →+ U)
     (h : ∀ a, F (d a) = e (K a)) (j : ∀ a, G (d a) = e (L a))
@@ -3067,11 +2746,11 @@ theorem homotopyDescent (d : A →+ B) (e : U →+ V)
   exact ⟨s z,(H z).symm⟩
 
 end
-```
--/
 
 /-!
 ### Workshop 14.9 — Swapping two sides
+
+[Page 135](books/AlgebraicTopology.pdf#page=135) · [Try this item](study/AlgebraicTopology/?page=135)
 
 In the quotient of $`\mathbb Z^3` by the boundaries $`(n,-n,n)`, a class has normal representative $`(0,u,v)`. Swap the first and third entries of each chain. Determine the induced action on $`(u,v)`.
 
@@ -3086,10 +2765,8 @@ $$`(v,u,0)-(v,-v,v)=(0,u+v,-v).`
 Thus the required transformation is $`(u,v)\mapsto(u+v,-v)`. As a check, applying it twice gives $`(u+v-v,v)=(u,v)`.
 
 *Reading note.* A permutation in chain coordinates can mix coordinates on the quotient.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=135) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2468)
-
-```
 def sideSwap : TripleChain →+ TripleChain where
   toFun p := (p.2.2, p.2.1, p.1)
   map_zero' := rfl
@@ -3101,45 +2778,36 @@ theorem swapAction (u v : ℤ) :
     T (cycleClass faceBoundary (0,u,v)) =
       cycleClass faceBoundary (0,u+v,-v) := by
   dsimp only
-  rw [transportRep]
   change cycleClass faceBoundary (v,u,0) = _
   rw [parachuteNormal]
   simp [add_comm]
-```
--/
 
 /-!
 ## 15. Singular homology and retractions
 
-[Open page 136](books/AlgebraicTopology.pdf#page=136) · [Study this chapter](study/AlgebraicTopology/?page=136)
+[Open page 136](books/AlgebraicTopology.pdf#page=136) · [Study this chapter](study/AlgebraicTopology/?page=136) · [Proof index](verification/AlgebraicTopology/#chapter-15)
+
+*Reading note.* A singular simplex is a map. Its vertices may coincide and its image may fold. Even a one-point space has a simplex in every dimension, so higher vanishing needs a calculation.
 
 A singular $`n`-simplex of $`X` is a continuous map from the standard simplex $`\{(t_0,\ldots,t_n)\mid t_i\geq0,\ \sum t_i=1\}` to $`X`. In positive degrees its boundary is the alternating sum of restrictions to the faces $`t_i=0`. In degree zero the boundary vanishes. Each codimension two face occurs twice with opposite signs in the next boundary. Thus finite formal sums of simplices with coefficients form a chain complex.
 
-We write $`H_n` for cycles modulo boundaries. The same construction works with coefficient object $`R` in a preadditive category having the required coproducts and homology. A coproduct here forms one formal copy of $`R` per simplex. In abelian groups it is a direct sum. Arrows $`f\gg g` apply $`f` first. The identity arrow is written $`1`. A chain homotopy from $`g` to $`f` writes $`f-g=ds+sd` with $`s` shifting degree opposite to $`d`.
+We write $`H_n` for cycles modulo boundaries. For 15.3 through 15.7 take small spaces and continuous maps. Fix an object $`R` in a preadditive category with small coproducts and homology. A coproduct here forms one formal copy of $`R` per simplex. In abelian groups it is a direct sum. Arrows $`f\gg g` apply $`f` first. The identity arrow is written $`1`. A chain homotopy between $`f` and $`g` gives $`f-g=ds+sd` with $`s` shifting degree opposite to $`d`.
 
 *Scope.* Singular chains use all continuous simplices. Coefficients are fixed.
-
- * [Lemma 15.1 · Chain homotopy is an equivalence](books/AlgebraicTopology.pdf#page=137)
- * [Theorem 15.2 · Homotopic maps on homology](books/AlgebraicTopology.pdf#page=138)
- * [Example 15.3 · A composite of spatial maps](books/AlgebraicTopology.pdf#page=139)
- * [Theorem 15.4 · A retract splits in every degree](books/AlgebraicTopology.pdf#page=140)
- * [Exercise 15.5 · Detecting equality after inclusion](books/AlgebraicTopology.pdf#page=141)
- * [Exercise 15.6 · Positive degrees on scattered points](books/AlgebraicTopology.pdf#page=142)
- * [Workshop 15.7 · Counting the surviving summands](books/AlgebraicTopology.pdf#page=143)
 -/
 
 /-!
 ### Lemma 15.1 — Chain homotopy is an equivalence
 
+[Page 137](books/AlgebraicTopology.pdf#page=137) · [Try this item](study/AlgebraicTopology/?page=137)
+
 For complexes $`K,L` of a common shape in a preadditive category, prove that existence of a homotopy between chain maps $`K\to L` is an equivalence relation.
 
 *Proof.* For reflexivity choose the zero family. Then $`f-f=d0+0d`. If $`s` witnesses $`f-g`, its negative witnesses $`g-f`, proving symmetry. Given a second witness $`t` for $`g-h`, addition gives $`f-h=d(s+t)+(s+t)d`. This proves transitivity. Each construction preserves the allowed degree shift.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=137) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2502)
-
-```
 section
-open CategoryTheory AlgebraicTopology
+open CategoryTheory _root_.AlgebraicTopology
 variable {V : Type*} [Category V] [Preadditive V]
 variable {ι : Type*} {c : ComplexShape ι}
 
@@ -3147,40 +2815,36 @@ lemma homotopyRelation (K L : HomologicalComplex V c) :
     Equivalence (fun f g : K ⟶ L => Nonempty (Homotopy f g)) :=
   ⟨fun f => ⟨Homotopy.refl f⟩, fun ⟨h⟩ => ⟨h.symm⟩,
     fun ⟨h⟩ ⟨k⟩ => ⟨h.trans k⟩⟩
-```
--/
 
 /-!
 ### Theorem 15.2 — Homotopic maps on homology
+
+[Page 138](books/AlgebraicTopology.pdf#page=138) · [Try this item](study/AlgebraicTopology/?page=138)
 
 If $`f,g:K\to L` are chain homotopic and both complexes have homology at $`i`, show that $`H_i(f)=H_i(g)`.
 
 *Proof.* Restrict $`f-g=ds+sd` to the kernel of the outgoing differential. The summand $`sd` vanishes there because the differential vanishes on its kernel. The remaining map $`ds` factors through the incoming differential. The projection from cycles to homology kills this composite.
 
 Thus the two induced maps agree after precomposition with the quotient projection onto homology. This projection is an epimorphism, so the maps agree. The library comparison implements this argument for general complex shapes.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=138) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2522)
-
-```
 theorem equalOnHomology {K L : HomologicalComplex V c} {f g : K ⟶ L}
     (h : Homotopy f g) (i : ι) [K.HasHomology i] [L.HasHomology i] :
     HomologicalComplex.homologyMap f i =
       HomologicalComplex.homologyMap g i := by
   classical
   exact h.homologyMap_eq i
-```
--/
 
 /-!
 ### Example 15.3 — A composite of spatial maps
 
+[Page 139](books/AlgebraicTopology.pdf#page=139) · [Try this item](study/AlgebraicTopology/?page=139)
+
 Let $`f:A\to X` and $`g:X\to Y` be continuous. Show $`H_n(g\circ f)=H_n(g)\circ H_n(f)` for fixed coefficients.
 
 *Solution.* A simplex $`\sigma` is sent first to $`f\circ\sigma` and then to $`g\circ(f\circ\sigma)`. This equals $`(g\circ f)\circ\sigma` pointwise. Postcomposition commutes with restriction to faces. Hence both operations preserve cycles and boundaries and induce the same map on homology. This is the composition law of the homology functor.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=139) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2537)
-
-```
 variable [Limits.HasCoproducts.{0} V] [CategoryWithHomology V]
 variable (R : V) (n : ℕ) {A X Y : TopCat.{0}}
 
@@ -3188,40 +2852,36 @@ theorem singularComposite (f : A ⟶ X) (g : X ⟶ Y) :
     let H := (singularHomologyFunctor V n).obj R
     H.map (f ≫ g) = H.map f ≫ H.map g :=
   ((singularHomologyFunctor V n).obj R).map_comp f g
-```
--/
 
 /-!
 ### Theorem 15.4 — A retract splits in every degree
 
-Suppose $`i:A\to X` and $`r:X\to A` satisfy $`r\circ i=1_A`. Show that the map induced by $`i` has a left inverse on homology.
+[Page 140](books/AlgebraicTopology.pdf#page=140) · [Try this item](study/AlgebraicTopology/?page=140)
+
+Suppose continuous maps $`i:A\to X` and $`r:X\to A` satisfy $`r\circ i=1_A`. Show that the map induced by $`i` has a left inverse on homology.
 
 *Proof.* Apply the homology functor to the retraction equation. The composite on the left becomes the composite of the induced maps. The identity on the right sends every simplex to itself, hence induces the identity on the quotient. Consequently $`H_n(r)` undoes $`H_n(i)`, even if $`i\circ r` is far from the identity on $`X`.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=140) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2553)
-
-```
 theorem singularSplit (i : A ⟶ X) (r : X ⟶ A) (hr : i ≫ r = 𝟙 A) :
     let H := (singularHomologyFunctor V n).obj R
     H.map i ≫ H.map r = 𝟙 (H.obj A) := by
   dsimp only
   rw [← Functor.map_comp, hr]
   exact ((singularHomologyFunctor V n).obj R).map_id A
-```
--/
 
 /-!
 ### Exercise 15.5 — Detecting equality after inclusion
+
+[Page 141](books/AlgebraicTopology.pdf#page=141) · [Try this item](study/AlgebraicTopology/?page=141)
 
 In the retraction setting, let two arrows $`u,v` into $`H_n(A)` become equal after the induced inclusion. Show $`u=v`.
 
 *Hint.* Postcompose with the homology map of the retraction.
 
 *Solution.* The new equality is $`H_n(r)H_n(i)u=H_n(r)H_n(i)v`. Associate the last two operations on each side and use the splitting equation. The identity leaves $`u,v` unchanged. For abelian groups the same computation applied to elements proves injectivity.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=141) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2570)
-
-```
 theorem detectAfterInclusion (i : A ⟶ X) (r : X ⟶ A)
     (hr : i ≫ r = 𝟙 A) {B : V} :
     let H := (singularHomologyFunctor V n).obj R
@@ -3232,44 +2892,40 @@ theorem detectAfterInclusion (i : A ⟶ X) (r : X ⟶ A)
     ((singularHomologyFunctor V n).obj R).map r) e
   simpa only [Category.assoc, singularSplit R n i r hr,
     Category.comp_id] using E
-```
--/
 
 /-!
 ### Exercise 15.6 — Positive degrees on scattered points
+
+[Page 142](books/AlgebraicTopology.pdf#page=142) · [Try this item](study/AlgebraicTopology/?page=142)
 
 In a totally disconnected space $`X`, every connected subset has at most one point. Prove that $`H_n(X)` vanishes for $`n>0`.
 
 *Hint.* The domain of each simplex is convex and therefore connected.
 
-*Solution.* Every continuous simplex has connected image and so is constant. In every dimension the chains are thus one copy of the same coproduct indexed by points. All face maps identify with the identity. The alternating sum of $`n+1` identity maps is zero for odd $`n` and the identity for even $`n`.
+*Solution.* Every continuous simplex has connected image and so is constant. In every dimension the chains are thus one copy of the same coproduct indexed by points. All face maps identify with the identity. For $`n>0` the alternating sum of $`n+1` identity maps is zero for odd $`n` and the identity for even $`n`.
 
 In positive even degree the outgoing differential has zero kernel. In odd degree every cycle lies in the image of the next identity. In both cases the homology object is zero.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=142) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2593)
-
-```
 theorem scatteredPositive (X : TopCat.{0}) [TotallyDisconnectedSpace X]
     (hn : n ≠ 0) :
     Limits.IsZero (((singularHomologyFunctor V n).obj R).obj X) :=
   isZero_singularHomologyFunctor_of_totallyDisconnectedSpace V n R X hn
-```
--/
 
 /-!
 ### Workshop 15.7 — Counting the surviving summands
+
+[Page 143](books/AlgebraicTopology.pdf#page=143) · [Try this item](study/AlgebraicTopology/?page=143)
 
 Compute the zeroth homology of a totally disconnected space $`X` with coefficients $`R`.
 
 *Hint.* Examine the boundary of a constant edge and remember where the complex stops.
 
-*Solution.* Points give the generators of degree zero. Each edge has connected image so its two endpoints coincide. Its boundary is the difference of the same point with itself, hence zero. There is no outgoing differential below degree zero. Every zero-chain is therefore a cycle and the boundary subgroup is zero.
+*Solution.* Each point indexes one summand in degree zero. Each edge has connected image, so its two endpoints agree. The two face maps on its summand are the same inclusion. Their difference vanishes on every summand, hence vanishes on the coproduct. The outgoing differential in degree zero also vanishes. Its kernel is the full object and taking the cokernel of the incoming zero map leaves this object unchanged.
 
 Consequently the coproduct of one $`R` for each point survives unchanged. For two isolated points and integer coefficients this gives two independent integer coordinates.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=143) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2610)
-
-```
 open CategoryTheory.Limits
 
 theorem scatteredZero (X : TopCat.{0}) [TotallyDisconnectedSpace X] :
@@ -3277,13 +2933,13 @@ theorem scatteredZero (X : TopCat.{0}) [TotallyDisconnectedSpace X] :
       ∐ fun _ : X => R) :=
   ⟨singularHomologyFunctorZeroOfTotallyDisconnectedSpace V R X⟩
 end
-```
--/
 
 /-!
 ## 16. Dual maps and cochains
 
-[Open page 144](books/AlgebraicTopology.pdf#page=144) · [Study this chapter](study/AlgebraicTopology/?page=144)
+[Open page 144](books/AlgebraicTopology.pdf#page=144) · [Study this chapter](study/AlgebraicTopology/?page=144) · [Proof index](verification/AlgebraicTopology/#chapter-16)
+
+*Reading note.* A cochain measures a chain. Pulling that measurement back means first moving the chain forward, then measuring it. This order explains why the arrows reverse.
 
 Draw an arrow between two cities and write the altitude at each endpoint. The signed altitude gain is obtained by reading those labels on the boundary of the arrow, with a plus sign at the finish and a minus sign at the start. This is the first example of a coboundary.
 
@@ -3291,20 +2947,13 @@ Let the chains have abelian groups $`C_n` and boundary maps $`d_n:C_n\to C_{n-1}
 
 A cochain is closed, or a cocycle, when its coboundary is zero. It is exact when it is itself a coboundary. We will see why exact cochains are closed and how to transport these conditions between complexes.
 
-*Scope.* Abelian chain and coefficient groups. No finiteness or choice of basis is required.
-
- * [Lemma 16.1 · Adding two readings](books/AlgebraicTopology.pdf#page=145)
- * [Theorem 16.2 · Why the coboundary squares to zero](books/AlgebraicTopology.pdf#page=146)
- * [Example 16.3 · A climb on one edge](books/AlgebraicTopology.pdf#page=147)
- * [Lemma 16.4 · The order of pullbacks](books/AlgebraicTopology.pdf#page=148)
- * [Theorem 16.5 · A square of boundaries](books/AlgebraicTopology.pdf#page=149)
- * [Exercise 16.6 · Detecting a nonexact reading](books/AlgebraicTopology.pdf#page=150)
- * [Exercise 16.7 · Pulling back a cocycle](books/AlgebraicTopology.pdf#page=151)
- * [Workshop 16.8 · Changing a representative](books/AlgebraicTopology.pdf#page=152)
+*Scope.* All group maps are additive. The groups are abelian and may be infinite.
 -/
 
 /-!
 ### Lemma 16.1 — Adding two readings
+
+[Page 145](books/AlgebraicTopology.pdf#page=145) · [Try this item](study/AlgebraicTopology/?page=145)
 
 Given a boundary $`d:B\to A` and cochains $`\phi,\psi:A\to G`, show that taking the coboundary preserves addition.
 
@@ -3317,10 +2966,8 @@ $$`(\phi+\psi)(db)=\phi(db)+\psi(db).`
 These two summands are precisely the values of $`\delta\phi` and $`\delta\psi` on $`b`. Since $`b` was arbitrary, we have equality of the additive maps.
 
 *Reading note.* In Lean, the arrow decorated with a plus sign denotes a function packaged with proofs that it preserves zero and addition.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=145) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2646)
-
-```
 section
 variable {A B C D G : Type*} [AddCommGroup A] [AddCommGroup B]
   [AddCommGroup C] [AddCommGroup D] [AddCommGroup G]
@@ -3331,13 +2978,13 @@ lemma coboundary_add (d : B →+ A) (φ ψ : A →+ G) :
     coboundary d (φ + ψ) = coboundary d φ + coboundary d ψ := by
   ext b
   rfl
-```
--/
 
 /-!
 ### Theorem 16.2 — Why the coboundary squares to zero
 
-Let $`C\xrightarrow{d_2}B\xrightarrow{d_1}A` be consecutive boundary maps with $`d_1d_2=0`. Every $`\phi:A\to G` satisfies $`\delta(\delta\phi)=0`.
+[Page 146](books/AlgebraicTopology.pdf#page=146) · [Try this item](study/AlgebraicTopology/?page=146)
+
+Let $`C\xrightarrow{d_2}B\xrightarrow{d_1}A` be consecutive boundary maps with $`d_1d_2=0`. Every additive map $`\phi:A\to G` satisfies $`\delta(\delta\phi)=0`.
 
 *Proof.* The twice-transformed cochain takes inputs in $`C`. At $`x\in C` its value is
 
@@ -3345,11 +2992,9 @@ $$`((\phi\circ d_1)\circ d_2)(x)=\phi(d_1(d_2x))=\phi(0)=0.`
 
 The middle step is the chain condition evaluated at $`x`. The final step uses additivity of $`\phi`. Equality at every input gives the zero cochain. In particular every exact cochain is closed.
 
-*Reading note.* We may now form $`H^n=\ker(\delta^n)/\operatorname{im}(\delta^{n-1})`. Its elements are closed cochains, with two representatives identified when their difference is exact.
+*Reading note.* We may now form $`H^n=\ker(\delta^n)/\operatorname{im}(\delta^{n-1})`. Its elements are classes of closed cochains. Representatives agree in the quotient precisely when their difference is exact.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=146) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2671)
-
-```
 theorem coboundary_squared (d₁ : B →+ A) (d₂ : C →+ B)
     (h : d₁.comp d₂ = 0) (φ : A →+ G) :
     coboundary d₂ (coboundary d₁ φ) = 0 := by
@@ -3357,11 +3002,11 @@ theorem coboundary_squared (d₁ : B →+ A) (d₂ : C →+ B)
   have hz : d₁ (d₂ x) = 0 := DFunLike.congr_fun h x
   change φ (d₁ (d₂ x)) = 0
   rw [hz, map_zero]
-```
--/
 
 /-!
 ### Example 16.3 — A climb on one edge
+
+[Page 147](books/AlgebraicTopology.pdf#page=147) · [Try this item](study/AlgebraicTopology/?page=147)
 
 An edge joins the first vertex to the second. Give these vertices heights $`3` and $`8`. Compute the coboundary of this height assignment on one positively oriented copy of the edge.
 
@@ -3370,10 +3015,8 @@ An edge joins the first vertex to the second. Give these vertices heights $`3` a
 Evaluate the height cochain on the boundary of one edge. The first coordinate contributes $`-3` and the second contributes $`8`, so the result is $`5`. In the code the boundary bundles the negative identity and the identity into one pair.
 
 *Reading note.* The minus sign records orientation. The value of the coboundary is the signed change along the arrow.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=147) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2691)
-
-```
 def altitudeBoundary : ℤ →+ ℤ × ℤ :=
   (-(AddMonoidHom.id ℤ)).prod (AddMonoidHom.id ℤ)
 
@@ -3382,11 +3025,11 @@ theorem edgeDrop :
       (3 • AddMonoidHom.fst ℤ ℤ + 8 • AddMonoidHom.snd ℤ ℤ) 1 = 5 := by
   change (3 : ℕ) • (-1 : ℤ) + (8 : ℕ) • (1 : ℤ) = 5
   norm_num
-```
--/
 
 /-!
 ### Lemma 16.4 — The order of pullbacks
+
+[Page 148](books/AlgebraicTopology.pdf#page=148) · [Try this item](study/AlgebraicTopology/?page=148)
 
 For $`f:A\to B`, $`g:B\to C` and $`\phi:C\to G`, define $`f^*\psi=\psi\circ f`. Prove $`(g\circ f)^*\phi=f^*(g^*\phi)`.
 
@@ -3395,17 +3038,15 @@ For $`f:A\to B`, $`g:B\to C` and $`\phi:C\to G`, define $`f^*\psi=\psi\circ f`. 
 Pulling back directly along the composite gives exactly that same value. Thus the two cochains on $`A` agree. The two ways of evaluating a composite reduce to the same expression in Lean.
 
 *Reading note.* This reversal of arrows is called contravariance. Following a chain along $`f` and $`g` transports a reading in the opposite direction.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=148) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2712)
-
-```
 lemma pullback_comp (f : A →+ B) (g : B →+ C) (φ : C →+ G) :
     φ.comp (g.comp f) = (φ.comp g).comp f := rfl
-```
--/
 
 /-!
 ### Theorem 16.5 — A square of boundaries
+
+[Page 149](books/AlgebraicTopology.pdf#page=149) · [Try this item](study/AlgebraicTopology/?page=149)
 
 Suppose $`d_X:B\to A`, $`d_Y:D\to C`, $`f_0:A\to C` and $`f_1:B\to D` satisfy $`f_0d_X=d_Yf_1`. Prove for $`\phi:C\to G` that
 
@@ -3416,21 +3057,19 @@ $$`\delta_X(f_0^*\phi)=f_1^*(\delta_Y\phi).`
 The hypothesis says that these paths arrive at the same element. Applying $`\phi` to their endpoints gives the equality $`\phi(f_0(d_Xb))=\phi(d_Y(f_1b))`. These are the two readings in the assertion.
 
 *Reading note.* This square expresses precisely the part of the chain map condition that involves two adjacent degrees.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=149) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2729)
-
-```
 theorem pullback_coboundary
     (dX : B →+ A) (dY : D →+ C) (f₀ : A →+ C) (f₁ : B →+ D)
     (h : f₀.comp dX = dY.comp f₁) (φ : C →+ G) :
     coboundary dX (φ.comp f₀) = (coboundary dY φ).comp f₁ := by
   change φ.comp (f₀.comp dX) = φ.comp (dY.comp f₁)
   rw [h]
-```
--/
 
 /-!
 ### Exercise 16.6 — Detecting a nonexact reading
+
+[Page 150](books/AlgebraicTopology.pdf#page=150) · [Try this item](study/AlgebraicTopology/?page=150)
 
 Let $`z\in B` be a cycle, so $`dz=0` for the boundary $`d:B\to A`. Prove that every coboundary $`\delta\phi` with $`\phi:A\to G` vanishes on $`z`.
 
@@ -3443,19 +3082,17 @@ $$`(\delta\phi)(z)=\phi(dz)=\phi(0)=0.`
 The conclusion holds for every possible choice of the preceding cochain $`\phi`. Thus finding a single cycle with a nonzero reading rules out exactness.
 
 *Reading note.* To exhibit a nonzero cohomology class by this test, first verify that the proposed representative is closed.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=150) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2752)
-
-```
 theorem coboundary_on_cycle (d : B →+ A) (φ : A →+ G)
     (z : B) (hz : d z = 0) : coboundary d φ z = 0 := by
   change φ (d z) = 0
   rw [hz, map_zero]
-```
--/
 
 /-!
 ### Exercise 16.7 — Pulling back a cocycle
+
+[Page 151](books/AlgebraicTopology.pdf#page=151) · [Try this item](study/AlgebraicTopology/?page=151)
 
 Let $`d_X:B\to A` and $`d_Y:D\to C` be boundaries, with $`f_0:A\to C` and $`f_1:B\to D` satisfying $`f_0d_X=d_Yf_1`. Suppose $`\phi:C\to G` is closed, meaning $`\phi\circ d_Y=0`. Show that $`\phi\circ f_0` is closed.
 
@@ -3466,21 +3103,19 @@ Let $`d_X:B\to A` and $`d_Y:D\to C` be boundaries, with $`f_0:A\to C` and $`f_1:
 Consequently the pulled-back cochain is closed. No inverse to $`f_0` or $`f_1` is needed, and the original closed cochain could be nonzero.
 
 *Reading note.* This checks the first requirement for a construction on cohomology. We still have to check that changing representatives does not change the answer.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=151) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2771)
-
-```
 theorem pullback_closed
     (dX : B →+ A) (dY : D →+ C) (f₀ : A →+ C) (f₁ : B →+ D)
     (h : f₀.comp dX = dY.comp f₁) (φ : C →+ G)
     (hφ : coboundary dY φ = 0) : coboundary dX (φ.comp f₀) = 0 := by
   rw [pullback_coboundary dX dY f₀ f₁ h, hφ]
   rfl
-```
--/
 
 /-!
 ### Workshop 16.8 — Changing a representative
+
+[Page 152](books/AlgebraicTopology.pdf#page=152) · [Try this item](study/AlgebraicTopology/?page=152)
 
 In a square $`f_0d_X=d_Yf_1`, assume $`u,v:D\to G` satisfy $`u-v=\delta_Y\phi` for some $`\phi:C\to G`. Prove $`f_1^*u-f_1^*v` is a coboundary on $`X` and construct a primitive.
 
@@ -3493,10 +3128,8 @@ $$`(u-v)(f_1b)=\phi(d_Yf_1b)=\phi(f_0d_Xb)=\psi(d_Xb).`
 The last expression is $`(\delta_X\psi)(b)`, so our choice works. Applied to closed $`u` and $`v`, this proves the required independence from the choice of a representative.
 
 *Reading note.* No closedness assumption was needed for the calculation of the difference itself.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=152) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2794)
-
-```
 theorem pullback_class
     (dX : B →+ A) (dY : D →+ C) (f₀ : A →+ C) (f₁ : B →+ D)
     (h : f₀.comp dX = dY.comp f₁) (u v : D →+ G)
@@ -3507,13 +3140,13 @@ theorem pullback_class
   rw [pullback_coboundary dX dY f₀ f₁ h, ← hφ]
   rfl
 end
-```
--/
 
 /-!
 ## 17. Potentials and path integrals
 
-[Open page 153](books/AlgebraicTopology.pdf#page=153) · [Study this chapter](study/AlgebraicTopology/?page=153)
+[Open page 153](books/AlgebraicTopology.pdf#page=153) · [Study this chapter](study/AlgebraicTopology/?page=153) · [Proof index](verification/AlgebraicTopology/#chapter-17)
+
+*Reading note.* To recover a potential, choose a reference point and measure paths from it. Two choices of path give a closed trip on reversing one of them. A zero reading on that trip makes the definition independent of the path.
 
 A traveler records a signed gain on every route. The record is additive if following one route and then a second adds their gains. Could all of these numbers come from a single table of values assigned to points, with the gain on each route equal to the difference of the two table entries?
 
@@ -3522,19 +3155,12 @@ Take a topological space $`X` and an abelian group $`G`. A path reading $`\phi` 
 A potential is any function $`u:X\to G`. Its endpoint difference on $`p` is $`\delta u(p)=u(b)-u(a)`. This agrees with the coboundary formula on the boundary of an oriented path. We work directly with path readings. When additivity is needed it will be an explicit hypothesis.
 
 *Scope.* Path readings with values in an abelian group. Potentials need not be continuous.
-
- * [Lemma 17.1 · Gains telescope](books/AlgebraicTopology.pdf#page=154)
- * [Lemma 17.2 · Returning along the same route](books/AlgebraicTopology.pdf#page=155)
- * [Example 17.3 · A nonlinear potential](books/AlgebraicTopology.pdf#page=156)
- * [Exercise 17.4 · Changing the zero level](books/AlgebraicTopology.pdf#page=157)
- * [Theorem 17.5 · Recovering a potential from routes](books/AlgebraicTopology.pdf#page=158)
- * [Theorem 17.6 · How much freedom remains?](books/AlgebraicTopology.pdf#page=159)
- * [Exercise 17.7 · A test on closed routes](books/AlgebraicTopology.pdf#page=160)
- * [Workshop 17.8 · The period criterion](books/AlgebraicTopology.pdf#page=161)
 -/
 
 /-!
 ### Lemma 17.1 — Gains telescope
+
+[Page 154](books/AlgebraicTopology.pdf#page=154) · [Try this item](study/AlgebraicTopology/?page=154)
 
 For paths $`p:a\to b` and $`q:b\to c` and a potential $`u`, show that $`\delta u(p*q)=\delta u(p)+\delta u(q)`.
 
@@ -3545,10 +3171,8 @@ $$`(u(b)-u(a))+(u(c)-u(b))=u(c)-u(a).`
 The two occurrences of the intermediate value cancel because the coefficient group is abelian. This gives the gain on the whole path. We did not have to sample the potential at intermediate times along either leg.
 
 *Reading note.* In Lean, the endpoints are part of the type of the path. This is why the definition can use both endpoints without inspecting the path parameter.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=154) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2831)
-
-```
 section
 variable {X G : Type*} [TopologicalSpace X] [AddCommGroup G]
 
@@ -3559,11 +3183,11 @@ lemma pathDrop_add (u : X → G) {a b c : X} (p : Path a b)
     pathDrop u (p.trans q) = pathDrop u p + pathDrop u q := by
   unfold pathDrop
   abel
-```
--/
 
 /-!
 ### Lemma 17.2 — Returning along the same route
+
+[Page 155](books/AlgebraicTopology.pdf#page=155) · [Try this item](study/AlgebraicTopology/?page=155)
 
 Show that $`\delta u(\bar p)=-\delta u(p)` for every potential $`u` and path $`p:a\to b`.
 
@@ -3572,19 +3196,17 @@ Show that $`\delta u(\bar p)=-\delta u(p)` for every potential $`u` and path $`p
 Thus the reversed gain is an additive inverse of the original gain, which proves the formula. In the formal argument, unfolding the definition identifies the endpoints of the reversed path automatically. The remaining equality is an identity in an abelian group.
 
 *Reading note.* This calculation concerns readings already known to come from potentials. For arbitrary path data, reversal need not negate the reading without additional assumptions.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=155) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2854)
-
-```
 theorem pathDrop_reverse (u : X → G) {a b : X} (p : Path a b) :
     pathDrop u p.symm = -pathDrop u p := by
   unfold pathDrop
   abel
-```
--/
 
 /-!
 ### Example 17.3 — A nonlinear potential
+
+[Page 156](books/AlgebraicTopology.pdf#page=156) · [Try this item](study/AlgebraicTopology/?page=156)
 
 On the real line let $`u(t)=t^2`. Compute the gain assigned by this potential to any path that begins at $`2` and ends at $`5`.
 
@@ -3595,18 +3217,16 @@ $$`\delta u(p)=u(5)-u(2)=25-4=21.`
 The formula did not use any monotonicity of the route. A path that turns back several times or passes through negative values receives the same gain. One can take a straight segment as a representative, but the result in Lean quantifies over every continuous path with the indicated endpoints.
 
 *Reading note.* Dependence on endpoints is a property of the reading. The paths themselves may have very different geometric behavior.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=156) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2873)
-
-```
 theorem pathDrop_segment (p : Path (2 : ℝ) 5) :
     pathDrop (fun t => t^2) p = 21 := by
   norm_num [pathDrop]
-```
--/
 
 /-!
 ### Exercise 17.4 — Changing the zero level
+
+[Page 157](books/AlgebraicTopology.pdf#page=157) · [Try this item](study/AlgebraicTopology/?page=157)
 
 Fix $`c\in G`. Show that replacing $`u(x)` by $`u(x)+c` for all $`x` preserves every path reading.
 
@@ -3617,19 +3237,17 @@ Fix $`c\in G`. Show that replacing $`u(x)` by $`u(x)+c` for all $`x` preserves e
 This works for each path separately, even in a space with several path components. The same choice of $`c` was used at the two ends of the path, which is exactly what made cancellation possible.
 
 *Reading note.* A path reading can determine a relative level even when it cannot determine an absolute one.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=157) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2891)
-
-```
 theorem pathDrop_shift (u : X → G) (c : G) {a b : X} (p : Path a b) :
     pathDrop (fun x => u x + c) p = pathDrop u p := by
   unfold pathDrop
   exact add_sub_add_right_eq_sub _ _ _
-```
--/
 
 /-!
 ### Theorem 17.5 — Recovering a potential from routes
+
+[Page 158](books/AlgebraicTopology.pdf#page=158) · [Try this item](study/AlgebraicTopology/?page=158)
 
 Assume $`X` is path connected. Fix $`o\in X`. Suppose $`\phi` is additive under concatenation and gives equal readings to any two paths with equal endpoints. Construct $`u` with $`\phi(p)=u(b)-u(a)` for all $`p:a\to b`.
 
@@ -3640,10 +3258,8 @@ $$`u(a)+\phi(p)=\phi(r_a*p)=\phi(r_b)=u(b).`
 The first equality is additivity. Subtract $`u(a)` to obtain the desired expression.
 
 *Reading note.* Arbitrary reference paths suffice. Their dependence on $`x` need not be continuous, since the argument asks for a function on points.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=158) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2910)
-
-```
 theorem endpoint_cochain_is_coboundary [PathConnectedSpace X]
     (base : X) (φ : ∀ {a b : X}, Path a b → G)
     (hadd : ∀ {a b c : X} (p : Path a b) (q : Path b c),
@@ -3657,11 +3273,11 @@ theorem endpoint_cochain_is_coboundary [PathConnectedSpace X]
   rw [hadd] at h
   rw [eq_sub_iff_add_eq, add_comm]
   exact h
-```
--/
 
 /-!
 ### Theorem 17.6 — How much freedom remains?
+
+[Page 159](books/AlgebraicTopology.pdf#page=159) · [Try this item](study/AlgebraicTopology/?page=159)
 
 If $`X` is path connected and the readings of $`u` and $`v` agree on every path, prove $`u(x)-v(x)=u(o)-v(o)` for every $`x`, where $`o` is fixed.
 
@@ -3672,10 +3288,8 @@ $$`u(x)-v(x)=u(o)-v(o).`
 The right side no longer depends on the destination. This proves that the difference between the potentials is constant on the space.
 
 *Reading note.* The path from $`o` to $`x` is the only use of path connectedness. If it is unavailable between components, this argument compares values only within a component.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=159) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2938)
-
-```
 theorem pathDrop_unique [PathConnectedSpace X] (base : X)
     (u v : X → G) (h : ∀ {a b : X} (p : Path a b),
       pathDrop u p = pathDrop v p) :
@@ -3686,11 +3300,11 @@ theorem pathDrop_unique [PathConnectedSpace X] (base : X)
   calc
     _ = (u x - u base) - (v x - v base) + (u base - v base) := by abel
     _ = _ := by rw [e, sub_self, zero_add]
-```
--/
 
 /-!
 ### Exercise 17.7 — A test on closed routes
+
+[Page 160](books/AlgebraicTopology.pdf#page=160) · [Try this item](study/AlgebraicTopology/?page=160)
 
 A period is the reading of a loop. Show that every period of a reading given by a potential must vanish.
 
@@ -3701,17 +3315,15 @@ A period is the reading of a loop. Show that every period of a reading given by 
 No contraction of the loop is used. It is the equality of the two endpoint values that forces the reading to vanish. Consequently a single loop with nonzero reading obstructs any representation of the form $`\delta u`.
 
 *Reading note.* It is important to distinguish a loop having zero period for this particular reading from that loop being homotopic to a constant path.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=160) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2963)
-
-```
 theorem pathDrop_zero_loop (u : X → G) {a : X} (p : Path a a) :
     pathDrop u p = 0 := sub_self _
-```
--/
 
 /-!
 ### Workshop 17.8 — The period criterion
+
+[Page 161](books/AlgebraicTopology.pdf#page=161) · [Try this item](study/AlgebraicTopology/?page=161)
 
 On a path-connected $`X` with basepoint $`o`, let $`\phi` be additive under concatenation. Prove that all its periods vanish exactly when it comes from a potential.
 
@@ -3722,10 +3334,8 @@ On a path-connected $`X` with basepoint $`o`, let $`\phi` be additive under conc
 Conversely any potential has zero reading on every loop by endpoint cancellation. This proves both implications.
 
 *Reading note.* No assumption of homotopy invariance enters the argument. The same return route appears on both sides.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=161) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L2980)
-
-```
 theorem loopPeriodCriterion [PathConnectedSpace X] (base : X)
     (φ : ∀ {a b : X}, Path a b → G)
     (hadd : ∀ {a b c : X} (p : Path a b) (q : Path b c),
@@ -3741,13 +3351,13 @@ theorem loopPeriodCriterion [PathConnectedSpace X] (base : X)
   · rintro ⟨u, hu⟩ x p
     rw [hu, sub_self]
 end
-```
--/
 
 /-!
 ## 18. Splitting a coefficient sequence
 
-[Open page 162](books/AlgebraicTopology.pdf#page=162) · [Study this chapter](study/AlgebraicTopology/?page=162)
+[Open page 162](books/AlgebraicTopology.pdf#page=162) · [Study this chapter](study/AlgebraicTopology/?page=162) · [Proof index](verification/AlgebraicTopology/#chapter-18)
+
+*Reading note.* A preimage chosen separately for every element need not respect addition. A splitting requires a single additive choice. Subtracting that choice from the original element isolates a kernel coordinate.
 
 Suppose a coefficient comes with a visible part and some hidden information. A projection $`p:B\to A` reports the visible part. When can we reconstruct each element of $`B` uniquely from its report and a correction that the projection cannot see?
 
@@ -3756,20 +3366,12 @@ Work with abelian groups and additive maps. The kernel $`K=\ker p` consists of e
 A section makes the sequence $`0\to K\to B\to A\to0` split. Here the first nonzero arrow includes $`K` in $`B`, and the second is $`p`. We will construct the product coordinates explicitly, see which choices depend on the section and decide when a cochain descends through the projection.
 
 *Scope.* Abelian groups with a specified additive section. Surjectivity alone is weaker.
-
- * [Lemma 18.1 · Two consequences of a section](books/AlgebraicTopology.pdf#page=163)
- * [Lemma 18.2 · Isolating the invisible part](books/AlgebraicTopology.pdf#page=164)
- * [Lemma 18.3 · Recovering the first coordinate](books/AlgebraicTopology.pdf#page=165)
- * [Theorem 18.4 · Unique reconstruction](books/AlgebraicTopology.pdf#page=166)
- * [Theorem 18.5 · An explicit splitting isomorphism](books/AlgebraicTopology.pdf#page=167)
- * [Example 18.6 · Splitting a lattice point](books/AlgebraicTopology.pdf#page=168)
- * [Exercise 18.7 · Extending a cochain](books/AlgebraicTopology.pdf#page=169)
- * [Exercise 18.8 · Comparing two lift rules](books/AlgebraicTopology.pdf#page=170)
- * [Workshop 18.9 · When a reading descends](books/AlgebraicTopology.pdf#page=171)
 -/
 
 /-!
 ### Lemma 18.1 — Two consequences of a section
+
+[Page 163](books/AlgebraicTopology.pdf#page=163) · [Try this item](study/AlgebraicTopology/?page=163)
 
 Given $`p:B\to A` and $`s:A\to B` with $`p\circ s=\mathrm{id}_A`, show that $`p` is surjective and $`s` is injective.
 
@@ -3778,10 +3380,8 @@ Given $`p:B\to A` and $`s:A\to B` with $`p\circ s=\mathrm{id}_A`, show that $`p`
 For the second assertion, suppose $`s(a)=s(b)`. Apply $`p` to the equality. The left side becomes $`a` and the right side becomes $`b`. Thus $`a=b`, proving injectivity.
 
 *Reading note.* The argument only used the composite identity. Additivity will become important when we begin subtracting different lifts.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=163) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3020)
-
-```
 section
 variable {A B G : Type*} [AddCommGroup A] [AddCommGroup B]
   [AddCommGroup G]
@@ -3792,11 +3392,11 @@ lemma sectionPair (p : B →+ A) (s : A →+ B)
   refine ⟨fun a => ⟨s a, hs a⟩, ?_⟩
   intro a b h
   simpa only [hs] using congrArg p h
-```
--/
 
 /-!
 ### Lemma 18.2 — Isolating the invisible part
+
+[Page 164](books/AlgebraicTopology.pdf#page=164) · [Try this item](study/AlgebraicTopology/?page=164)
 
 If $`s` is a section of $`p`, show that $`b-s(p(b))` belongs to $`\ker p` for every $`b\in B`.
 
@@ -3807,18 +3407,16 @@ $$`p\bigl(b-s(p(b))\bigr)=p(b)-p(s(p(b)))=p(b)-p(b)=0.`
 The middle equality applies the section identity to the particular element $`p(b)` of $`A`. The final equality is exactly the membership test for the kernel.
 
 *Reading note.* The element $`s(p(b))` is the chosen lift of the report. The residual measures how far the actual element is from that chosen lift.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=164) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3045)
-
-```
 lemma residual_kernel (p : B →+ A) (s : A →+ B)
     (hs : ∀ a, p (s a) = a) (b : B) : p (b - s (p b)) = 0 := by
   rw [map_sub, hs, sub_self]
-```
--/
 
 /-!
 ### Lemma 18.3 — Recovering the first coordinate
+
+[Page 165](books/AlgebraicTopology.pdf#page=165) · [Try this item](study/AlgebraicTopology/?page=165)
 
 Let $`K=\ker p` and suppose $`p\circ s=\mathrm{id}_A`. Construct the additive map $`R:A\times K\to B` given by $`R(a,k)=s(a)+k`. Show that $`p(R(a,k))=a`.
 
@@ -3827,10 +3425,8 @@ Let $`K=\ker p` and suppose $`p\circ s=\mathrm{id}_A`. Construct the additive ma
 Applying $`p` to $`R(a,k)` gives $`p(s(a))+p(k)=a+0=a`. The second term is zero by membership in $`K`.
 
 *Reading note.* A kernel element in Lean carries an underlying element of $`B` and a proof that its projection vanishes.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=165) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3061)
-
-```
 def reassemble (p : B →+ A) (s : A →+ B) : A × p.ker →+ B where
   toFun q := s q.1 + q.2.val
   map_zero' := by simp
@@ -3845,11 +3441,11 @@ lemma reassemble_first (p : B →+ A) (s : A →+ B)
     p (reassemble p s q) = q.1 := by
   change p (s q.1 + q.2.val) = q.1
   rw [map_add, hs, show p q.2.val = 0 from q.2.property, add_zero]
-```
--/
 
 /-!
 ### Theorem 18.4 — Unique reconstruction
+
+[Page 166](books/AlgebraicTopology.pdf#page=166) · [Try this item](study/AlgebraicTopology/?page=166)
 
 Prove that the reassembly map $`R(a,k)=s(a)+k` from $`A\times\ker p` to $`B` is bijective whenever $`p\circ s=\mathrm{id}_A`.
 
@@ -3858,10 +3454,8 @@ Prove that the reassembly map $`R(a,k)=s(a)+k` from $`A\times\ker p` to $`B` is 
 For surjectivity, given $`b\in B` choose $`a=p(b)` and $`k=b-s(p(b))`. The residual lemma places $`k` in the kernel. Substitution gives $`s(p(b))+(b-s(p(b)))=b`. This constructs a preimage and completes the proof.
 
 *Reading note.* Both arguments use the same section. If a different lift rule were used in each step, the chosen lift terms might differ.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=166) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3088)
-
-```
 theorem reassemble_bijective (p : B →+ A) (s : A →+ B)
     (hs : ∀ a, p (s a) = a) : Function.Bijective (reassemble p s) := by
   constructor
@@ -3877,11 +3471,11 @@ theorem reassemble_bijective (p : B →+ A) (s : A →+ B)
     refine ⟨(p b, ⟨b - s (p b), residual_kernel p s hs b⟩), ?_⟩
     change s (p b) + (b - s (p b)) = b
     abel
-```
--/
 
 /-!
 ### Theorem 18.5 — An explicit splitting isomorphism
+
+[Page 167](books/AlgebraicTopology.pdf#page=167) · [Try this item](study/AlgebraicTopology/?page=167)
 
 Construct an additive isomorphism $`B\cong A\times\ker p` from a section $`s` of $`p` and verify its formula
 
@@ -3892,10 +3486,8 @@ $$`b\longmapsto\bigl(p(b),b-s(p(b))\bigr).`
 To identify this inverse at $`b`, reassemble the proposed pair. The two lift terms cancel, giving $`b`. By uniqueness the proposed pair must be the value of the inverse. The residual lemma provides the required kernel membership.
 
 *Reading note.* The construction produces an equivalence of additive groups, including the inverse operation and its laws.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=167) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3118)
-
-```
 def splitting (p : B →+ A) (s : A →+ B) (hs : ∀ a, p (s a) = a) :
     B ≃+ A × p.ker :=
   (AddEquiv.ofBijective (reassemble p s) (reassemble_bijective p s hs)).symm
@@ -3907,11 +3499,11 @@ theorem splitting_formula (p : B →+ A) (s : A →+ B)
   rw [AddEquiv.symm_apply_apply]
   change b = s (p b) + (b - s (p b))
   abel
-```
--/
 
 /-!
 ### Example 18.6 — Splitting a lattice point
+
+[Page 168](books/AlgebraicTopology.pdf#page=168) · [Try this item](study/AlgebraicTopology/?page=168)
 
 In $`B=\mathbb Z^2` take $`p(x,y)=x` and $`s(x)=(x,0)`. Find the product coordinates of $`(3,2)` using the splitting isomorphism.
 
@@ -3924,24 +3516,22 @@ $$`(3,2)-(3,0)=(0,2).`
 The resulting pair is therefore $`(3,(0,2))`. Its first member is an integer and its second member is a vector in the kernel.
 
 *Reading note.* Keeping the residual as a kernel element makes the same construction possible without any preferred basis.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=168) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3146)
-
-```
 theorem splitGrid :
     let p := AddMonoidHom.fst ℤ ℤ
     let s := AddMonoidHom.inl ℤ ℤ
     let q := splitting p s (fun _ => rfl) (3, 2)
     q.1 = 3 ∧ q.2.val = (0, 2) := by
   dsimp only
-  rw [splitting_formula]
+  erw [splitting_formula]
   change (3 : ℤ) = 3 ∧ ((3,2) : ℤ × ℤ) - (3,0) = (0,2)
   decide
-```
--/
 
 /-!
 ### Exercise 18.7 — Extending a cochain
+
+[Page 169](books/AlgebraicTopology.pdf#page=169) · [Try this item](study/AlgebraicTopology/?page=169)
 
 Given a section $`s:A\to B` of $`p` and a cochain $`\phi:A\to G`, verify that $`\phi\circ p` restricts along $`s` to $`\phi`.
 
@@ -3954,21 +3544,19 @@ $$`(\phi\circ p)(s(a))=\phi(p(s(a)))=\phi(a).`
 Since this holds for every $`a`, composition with $`s` recovers the original cochain as asserted. The calculation does not require the coefficient group $`G` to be related to either $`A` or $`B`.
 
 *Reading note.* The extension has a simple interpretation. It uses only the visible coordinate of an element of $`B`.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=169) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3172)
-
-```
 theorem extendSection (p : B →+ A) (s : A →+ B)
     (hs : ∀ a, p (s a) = a) (φ : A →+ G) :
     (φ.comp p).comp s = φ := by
   ext a
   change φ (p (s a)) = φ a
   rw [hs]
-```
--/
 
 /-!
 ### Exercise 18.8 — Comparing two lift rules
+
+[Page 170](books/AlgebraicTopology.pdf#page=170) · [Try this item](study/AlgebraicTopology/?page=170)
 
 Let $`s` be a section of $`p` and $`t:A\to B` another additive map. Prove $`t` is a section if and only if $`t(a)-s(a)\in\ker p` for all $`a`.
 
@@ -3979,10 +3567,8 @@ Let $`s` be a section of $`p` and $`t:A\to B` another additive map. Prove $`t` i
 Conversely, suppose the difference is always in the kernel. Its projection is zero. By additivity this says $`p(t(a))-p(s(a))=0`. Substituting $`p(s(a))=a` gives $`p(t(a))=a` for each $`a`, which is precisely the section condition for $`t`.
 
 *Reading note.* The hypothesis that $`t` is additive is already part of its type. The test only has to check the section identity.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=170) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3193)
-
-```
 theorem sectionChange (p : B →+ A) (s t : A →+ B)
     (hs : ∀ a, p (s a) = a) :
     (∀ a, p (t a) = a) ↔ ∀ a, t a - s a ∈ p.ker := by
@@ -3993,11 +3579,11 @@ theorem sectionChange (p : B →+ A) (s t : A →+ B)
   · intro he a
     have h : p (t a - s a) = 0 := he a
     rwa [map_sub, hs, sub_eq_zero] at h
-```
--/
 
 /-!
 ### Workshop 18.9 — When a reading descends
+
+[Page 171](books/AlgebraicTopology.pdf#page=171) · [Try this item](study/AlgebraicTopology/?page=171)
 
 For a projection $`p:B\to A` with section $`s`, show that an additive map $`\phi:B\to G` vanishes on $`\ker p` exactly when there exists $`\psi:A\to G` with $`\phi=\psi\circ p`.
 
@@ -4008,10 +3594,8 @@ For a projection $`p:B\to A` with section $`s`, show that an additive map $`\phi
 Conversely, if $`\phi=\psi\circ p`, each $`b` with $`p(b)=0` has reading $`\phi(b)=\psi(0)=0` by additivity of $`\psi`. This is the necessary vanishing condition.
 
 *Reading note.* This criterion separates readings that use only the report from those that can detect the hidden coordinate.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=171) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3218)
-
-```
 theorem factorProjection (p : B →+ A) (s : A →+ B)
     (hs : ∀ a, p (s a) = a) (φ : B →+ G) :
     (∀ b, p b = 0 → φ b = 0) ↔ ∃ ψ : A →+ G, φ = ψ.comp p := by
@@ -4026,13 +3610,13 @@ theorem factorProjection (p : B →+ A) (s : A →+ B)
     change ψ (p b) = 0
     rw [hb, map_zero]
 end
-```
--/
 
 /-!
 ## 19. A periodic resolution
 
-[Open page 172](books/AlgebraicTopology.pdf#page=172) · [Study this chapter](study/AlgebraicTopology/?page=172)
+[Open page 172](books/AlgebraicTopology.pdf#page=172) · [Study this chapter](study/AlgebraicTopology/?page=172) · [Proof index](verification/AlgebraicTopology/#chapter-19)
+
+*Reading note.* In four residues, doubling has the same two-element image and kernel. Keep this small example in view when asking whether every exact sequence admits an additive section.
 
 Doubling a residue modulo four loses information. Two different inputs produce each even output. We will use the same doubling operation at every stage of a chain complex and then ask what the complex looks like to a cochain with values modulo two.
 
@@ -4041,20 +3625,12 @@ Write $`R=\mathbb Z/4\mathbb Z` and $`F=\mathbb Z/2\mathbb Z`, using representat
 A resolution here is an exact sequence ending in the given coefficient group. The repeated copies are free of rank one over $`R` itself. Our checks use their additive groups. In particular we will compute the effect of precomposing additive maps to $`F` with the repeating differential.
 
 *Scope.* Residues modulo four and two. The repeating differential is multiplication by two.
-
- * [Lemma 19.1 · Doubling as an additive map](books/AlgebraicTopology.pdf#page=173)
- * [Theorem 19.2 · Two steps erase every input](books/AlgebraicTopology.pdf#page=174)
- * [Theorem 19.3 · Exactness at every repeating term](books/AlgebraicTopology.pdf#page=175)
- * [Theorem 19.4 · Closing the sequence](books/AlgebraicTopology.pdf#page=176)
- * [Example 19.5 · Two solutions or none](books/AlgebraicTopology.pdf#page=177)
- * [Lemma 19.6 · The coefficient change kills the arrows](books/AlgebraicTopology.pdf#page=178)
- * [Exercise 19.7 · Listing all readings](books/AlgebraicTopology.pdf#page=179)
- * [Exercise 19.8 · A class survives dualization](books/AlgebraicTopology.pdf#page=180)
- * [Workshop 19.9 · Why no additive section exists](books/AlgebraicTopology.pdf#page=181)
 -/
 
 /-!
 ### Lemma 19.1 — Doubling as an additive map
+
+[Page 173](books/AlgebraicTopology.pdf#page=173) · [Try this item](study/AlgebraicTopology/?page=173)
 
 Construct an additive endomorphism $`d` of $`R` by adding the identity map to itself. Show $`d(x)=2x` for every $`x`.
 
@@ -4063,21 +3639,19 @@ Construct an additive endomorphism $`d` of $`R` by adding the identity map to it
 The distributive law gives $`2x=(1+1)x=x+x`, so the pointwise sum of identities is exactly multiplication by two. This explains why we may use the additive-map construction when composing arrows and ordinary ring arithmetic when computing values.
 
 *Reading note.* In Lean, adding two bundled homomorphisms supplies the additivity proof automatically.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=173) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3257)
-
-```
 def timesTwo : ZMod 4 →+ ZMod 4 :=
   AddMonoidHom.id _ + AddMonoidHom.id _
 
 lemma timesTwo_formula (x : ZMod 4) : timesTwo x = 2 * x := by
   rw [two_mul]
   rfl
-```
--/
 
 /-!
 ### Theorem 19.2 — Two steps erase every input
+
+[Page 174](books/AlgebraicTopology.pdf#page=174) · [Try this item](study/AlgebraicTopology/?page=174)
 
 Show that the composite $`d\circ d:R\to R` is zero.
 
@@ -4088,20 +3662,18 @@ $$`d(d(x))=4x=0.`
 Consequently every element in the image of one doubling map is killed by the next. This is the inclusion of images in kernels required of two consecutive maps in a chain complex.
 
 *Reading note.* The relation uses the coefficient ring. The same calculation over the ordinary integers would give the endomorphism $`x\mapsto4x`.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=174) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3278)
-
-```
 theorem timesTwo_square : timesTwo.comp timesTwo = 0 := by
   ext x
   change timesTwo (timesTwo x) = 0
   rw [timesTwo_formula, timesTwo_formula, ← mul_assoc]
   rw [show (2 : ZMod 4) * 2 = 0 by decide, zero_mul]
-```
--/
 
 /-!
 ### Theorem 19.3 — Exactness at every repeating term
+
+[Page 175](books/AlgebraicTopology.pdf#page=175) · [Try this item](study/AlgebraicTopology/?page=175)
 
 Prove that $`2x=0` in $`R` if and only if $`x=2y` for some $`y\in R`.
 
@@ -4110,19 +3682,17 @@ Prove that $`2x=0` in $`R` if and only if $`x=2y` for some $`y\in R`.
 More explicitly, $`0` has preimage $`0` and $`2` has preimage $`1`. Thus every kernel element has a preimage. The converse follows by applying $`d` twice. This proves $`\ker d=\operatorname{im}d` at any place where the adjacent maps are both $`d`.
 
 *Reading note.* The finite proof by decision checks the entire quantified proposition on four residues. It accounts for every possible input.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=175) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3296)
-
-```
 theorem zmod_four_periodic_exact (x : ZMod 4) :
     (2 : ZMod 4) * x = 0 ↔ ∃ y : ZMod 4, 2 * y = x := by
   revert x
   decide
-```
--/
 
 /-!
 ### Theorem 19.4 — Closing the sequence
+
+[Page 176](books/AlgebraicTopology.pdf#page=176) · [Try this item](study/AlgebraicTopology/?page=176)
 
 Show that the parity map $`\rho:R\to F` is onto and that $`\rho(x)=0` holds exactly for the elements of the form $`d(y)`.
 
@@ -4131,10 +3701,8 @@ Show that the parity map $`\rho:R\to F` is onto and that $`\rho(x)=0` holds exac
 The only representatives of even parity in $`R` are $`0` and $`2`. These are the two outputs of doubling. This identifies the kernel of $`\rho` with the image of $`d` and verifies the last two exactness requirements.
 
 *Reading note.* The map to the object being resolved is called the augmentation. It has a different target from the repeating differential.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=176) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3313)
-
-```
 def reduceTwo : ZMod 4 →+ ZMod 2 :=
   (ZMod.castHom (show 2 ∣ 4 by decide) (ZMod 2)).toAddMonoidHom
 
@@ -4143,11 +3711,11 @@ theorem augmentTwo :
     ∀ x : ZMod 4, reduceTwo x = 0 ↔ ∃ y : ZMod 4, timesTwo y = x := by
   unfold Function.Surjective
   decide
-```
--/
 
 /-!
 ### Example 19.5 — Two solutions or none
+
+[Page 177](books/AlgebraicTopology.pdf#page=177) · [Try this item](study/AlgebraicTopology/?page=177)
 
 Solve $`d(y)=2` in $`R`. Compare the solution set with that of $`d(y)=1`.
 
@@ -4156,19 +3724,17 @@ Solve $`d(y)=2` in $`R`. Compare the solution set with that of $`d(y)=1`.
 The same list exhausts all possible doubled values. Since $`1` never appears, the second equation has no solution. The two parts of the formal statement encode these two exhaustive tests.
 
 *Reading note.* Cancelling a factor of two in arithmetic modulo four would overlook the two distinct solutions to the first equation.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=177) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3334)
-
-```
 theorem twoPreimages :
     (∀ y : ZMod 4, timesTwo y = 2 ↔ y = 1 ∨ y = 3) ∧
     (∀ y : ZMod 4, timesTwo y ≠ 1) := by
   decide
-```
--/
 
 /-!
 ### Lemma 19.6 — The coefficient change kills the arrows
+
+[Page 178](books/AlgebraicTopology.pdf#page=178) · [Try this item](study/AlgebraicTopology/?page=178)
 
 Show that for every additive map $`\phi:R\to F` and every $`x\in R`, $`\phi(2x)=0`.
 
@@ -4179,20 +3745,18 @@ $$`\phi(2x)=\phi(x)+\phi(x).`
 There are only two possibilities for $`\phi(x)`. If it is zero, the sum is zero. If it is one, the sum is two, which is zero modulo two. Thus in either case the induced cochain reading on a doubled input vanishes.
 
 *Reading note.* The argument uses the additive order of elements of the target group. No multiplicative property of $`\phi` was assumed.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=178) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3353)
-
-```
 theorem zmod_four_resolution_dual_zero (φ : ZMod 4 →+ ZMod 2)
     (x : ZMod 4) : φ (2 * x) = 0 := by
   rw [two_mul, map_add]
   have h : ∀ a : ZMod 2, a + a = 0 := by decide
   exact h _
-```
--/
 
 /-!
 ### Exercise 19.7 — Listing all readings
+
+[Page 179](books/AlgebraicTopology.pdf#page=179) · [Try this item](study/AlgebraicTopology/?page=179)
 
 Prove that any additive map $`\phi:R\to F` is either zero or the parity map $`\rho`.
 
@@ -4203,10 +3767,8 @@ Prove that any additive map $`\phi:R\to F` is either zero or the parity map $`\r
 The image of $`1` is either zero or one in $`F`. In the first case $`\phi` agrees with the zero map on the generator. In the second it agrees with $`\rho` there. The generator test proves the claimed alternatives.
 
 *Reading note.* An element of $`R` may have several integer representatives. The proof needs only the canonical one for each input.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=179) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3373)
-
-```
 theorem homFourTwo (φ : ZMod 4 →+ ZMod 2) :
     φ = 0 ∨ φ = reduceTwo := by
   have det : ∀ ψ : ZMod 4 →+ ZMod 2, φ 1 = ψ 1 → φ = ψ := by
@@ -4219,11 +3781,11 @@ theorem homFourTwo (φ : ZMod 4 →+ ZMod 2) :
   · exact Or.inl (det 0 h)
   · exact Or.inr (det reduceTwo (h.trans (map_one
       (ZMod.castHom (show 2 ∣ 4 by decide) (ZMod 2))).symm))
-```
--/
 
 /-!
 ### Exercise 19.8 — A class survives dualization
+
+[Page 180](books/AlgebraicTopology.pdf#page=180) · [Try this item](study/AlgebraicTopology/?page=180)
 
 In a cochain degree with the doubling maps on both sides, prove that $`\rho:R\to F` is closed but is not a coboundary.
 
@@ -4234,10 +3796,8 @@ In a cochain degree with the doubling maps on both sides, prove that $`\rho:R\to
 If $`\rho` were the coboundary of a preceding cochain, it would equal zero by the same calculation. At $`1` this would give $`1=0` in $`F`, a contradiction. Thus $`\rho` determines a nonzero cohomology class.
 
 *Reading note.* The repeating part of the original sequence is exact. This explicit class shows that passing to cochains with these coefficients can destroy exactness.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=180) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3400)
-
-```
 theorem reduceTwo_nonexact :
     coboundary timesTwo reduceTwo = 0 ∧
     ¬ ∃ φ : ZMod 4 →+ ZMod 2, coboundary timesTwo φ = reduceTwo := by
@@ -4251,11 +3811,11 @@ theorem reduceTwo_nonexact :
   rw [z] at h
   have e : (0 : ZMod 2) = reduceTwo 1 := DFunLike.congr_fun h 1
   exact (by decide : (0 : ZMod 2) ≠ reduceTwo 1) e
-```
--/
 
 /-!
 ### Workshop 19.9 — Why no additive section exists
+
+[Page 181](books/AlgebraicTopology.pdf#page=181) · [Try this item](study/AlgebraicTopology/?page=181)
 
 Although $`\rho:R\to F` is surjective, prove that no additive $`s:F\to R` can satisfy $`\rho(s(a))=a` for all $`a`.
 
@@ -4266,10 +3826,8 @@ Although $`\rho:R\to F` is surjective, prove that no additive $`s:F\to R` can sa
 Reducing this equality modulo two gives $`\rho(s(1))=0`, whereas the section identity requires $`\rho(s(1))=1`. The contradiction rules out an additive section.
 
 *Reading note.* A choice of a preimage for each residue is easy. The obstruction is compatibility of those choices with addition.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=181) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3428)
-
-```
 theorem reduction_unsplit :
     ¬ ∃ s : ZMod 2 →+ ZMod 4, ∀ a, reduceTwo (s a) = a := by
   rintro ⟨s, hs⟩
@@ -4279,13 +3837,13 @@ theorem reduction_unsplit :
   have h := zmod_four_resolution_dual_zero reduceTwo y
   rw [hy, hs] at h
   exact one_ne_zero h
-```
--/
 
 /-!
 ## 20. Cup products on ordered simplices
 
-[Open page 182](books/AlgebraicTopology.pdf#page=182) · [Study this chapter](study/AlgebraicTopology/?page=182)
+[Open page 182](books/AlgebraicTopology.pdf#page=182) · [Study this chapter](study/AlgebraicTopology/?page=182) · [Proof index](verification/AlgebraicTopology/#chapter-20)
+
+*Reading note.* Order the vertices before cutting a simplex. The last vertex of the front face begins the back face. Counting that shared vertex twice explains why the degrees add.
 
 Can two edge measurements detect something on a triangular face? Try multiplying the first reading along a two-step path by the second. Interchanging the instruments can change the answer. A correction on the edges will explain what survives in cohomology.
 
@@ -4294,21 +3852,12 @@ Order the vertices of a simplicial complex. Each simplex is a finite nonempty se
 The coboundary $`\delta` sums the values obtained by deleting one vertex in turn, with alternating signs starting at plus. A cochain is closed when its coboundary vanishes, and exact when it is a coboundary. The cup product of degrees $`p,q` reads the first $`p+1` vertices and the last $`q+1` vertices of a $`(p+q)`-simplex and multiplies the readings. The two lists share one vertex.
 
 *Scope.* Integer cochains on ordered simplices. Product identities in low degrees.
-
- * [Lemma 20.1 · Three edges from one potential](books/AlgebraicTopology.pdf#page=183)
- * [Example 20.2 · Two instruments on a triangle](books/AlgebraicTopology.pdf#page=184)
- * [Theorem 20.3 · Two ways to split a tetrahedron](books/AlgebraicTopology.pdf#page=185)
- * [Lemma 20.4 · Cancellation around a tetrahedron](books/AlgebraicTopology.pdf#page=186)
- * [Theorem 20.5 · The signed product rule](books/AlgebraicTopology.pdf#page=187)
- * [Corollary 20.6 · Closedness uses just two faces](books/AlgebraicTopology.pdf#page=188)
- * [Exercise 20.7 · Changing the first label](books/AlgebraicTopology.pdf#page=189)
- * [Exercise 20.8 · Changing the second label](books/AlgebraicTopology.pdf#page=190)
- * [Theorem 20.9 · Exchanging two closed factors](books/AlgebraicTopology.pdf#page=191)
- * [Workshop 20.10 · A product independent of representatives](books/AlgebraicTopology.pdf#page=192)
 -/
 
 /-!
 ### Lemma 20.1 — Three edges from one potential
+
+[Page 183](books/AlgebraicTopology.pdf#page=183) · [Try this item](study/AlgebraicTopology/?page=183)
 
 If $`f` assigns integers to vertices, then $`\delta f` is closed on every triangle.
 
@@ -4319,10 +3868,8 @@ $$`(\delta^2 f)_{ijk}=(f_k-f_j)-(f_k-f_i)+(f_j-f_i)=0.`
 Each vertex occurs twice with opposite signs. The middle term is especially easy to misread. The edge $`ik` keeps the increasing order of its endpoints and the minus sign comes from its position in the face formula.
 
 *Reading note.* Thus a potential gives the same increment along the two short steps and along the direct edge. This equality is the local meaning of a closed edge label.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=183) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3464)
-
-```
 section
 variable {V : Type*}
 
@@ -4335,11 +3882,11 @@ lemma exactTriangle (f : V → ℤ) (i j k : V) :
     faceDiff (edgeDiff f) i j k = 0 := by
   unfold faceDiff edgeDiff
   ring
-```
--/
 
 /-!
 ### Example 20.2 — Two instruments on a triangle
+
+[Page 184](books/AlgebraicTopology.pdf#page=184) · [Try this item](study/AlgebraicTopology/?page=184)
 
 On vertices $`0,1,2` give $`a` the single nonzero value $`a_{01}=2` and $`b` the single nonzero value $`b_{12}=-3`. Compare both products on $`012`.
 
@@ -4350,10 +3897,8 @@ $$`(a\smile b)_{012}=2\cdot(-3)=-6,\qquad (b\smile a)_{012}=0\cdot0=0.`
 For the second calculation the path still goes from $`0` to $`1` to $`2`. Only the instruments have exchanged places. The first now misses its sole active edge, as does the second.
 
 *Reading note.* Neither label is closed on this triangle. We will need closedness when comparing the two orders modulo coboundaries.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=184) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3491)
-
-```
 def cup11 (a b : V → V → ℤ) (i j k : V) := a i j * b j k
 
 theorem orderedProduct :
@@ -4361,11 +3906,11 @@ theorem orderedProduct :
     let b : ℕ → ℕ → ℤ := fun i j => if i = 1 ∧ j = 2 then -3 else 0
     cup11 a b 0 1 2 = -6 ∧ cup11 b a 0 1 2 = 0 := by
   norm_num [cup11]
-```
--/
 
 /-!
 ### Theorem 20.3 — Two ways to split a tetrahedron
+
+[Page 185](books/AlgebraicTopology.pdf#page=185) · [Try this item](study/AlgebraicTopology/?page=185)
 
 For three integer edge cochains $`a,b,c`, prove $`(a\smile b)\smile c=a\smile(b\smile c)` as cochains on tetrahedra.
 
@@ -4374,10 +3919,8 @@ For three integer edge cochains $`a,b,c`, prove $`(a\smile b)\smile c=a\smile(b\
 In the right grouping the first split happens at $`j`. The second factor is now a face cochain evaluated on $`jkl`, giving $`a_{ij}(b_{jk}c_{kl})`. The same three edges occur in the same order. Multiplication in the integers is associative, so the resulting values agree on each tetrahedron.
 
 *Reading note.* The calculation involves no face equations. Associativity in these degrees already holds on individual cochains.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=185) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3511)
-
-```
 def cup21 (u : V → V → V → ℤ) (a : V → V → ℤ) (i j k l : V) :=
   u i j k * a k l
 
@@ -4388,11 +3931,11 @@ theorem cupThreeEdges (a b c : V → V → ℤ) :
     cup21 (cup11 a b) c = cup12 a (cup11 b c) := by
   funext i j k l
   exact mul_assoc _ _ _
-```
--/
 
 /-!
 ### Lemma 20.4 — Cancellation around a tetrahedron
+
+[Page 186](books/AlgebraicTopology.pdf#page=186) · [Try this item](study/AlgebraicTopology/?page=186)
 
 For any edge cochain $`a` the face cochain $`\delta a` is closed on every tetrahedron.
 
@@ -4405,10 +3948,8 @@ $$`{}+(a_{jl}-a_{il}+a_{ij})-(a_{jk}-a_{ik}+a_{ij}).`
 For example, $`a_{ik}` occurs with a minus in the second group after distributing the outside sign. It occurs again with a plus in the last group. The same cancellation removes the other five edges, leaving zero.
 
 *Reading note.* Each edge survives two vertex deletions. Deleting the earlier vertex first shifts the position of the later one by one place. This accounts for the opposite signs.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=186) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3538)
-
-```
 def tetraDiff (u : V → V → V → ℤ) (i j k l : V) :=
   u j k l - u i k l + u i j l - u i j k
 
@@ -4416,11 +3957,11 @@ lemma exactTetrahedron (a : V → V → ℤ) (i j k l : V) :
     tetraDiff (faceDiff a) i j k l = 0 := by
   unfold tetraDiff faceDiff
   ring
-```
--/
 
 /-!
 ### Theorem 20.5 — The signed product rule
+
+[Page 187](books/AlgebraicTopology.pdf#page=187) · [Try this item](study/AlgebraicTopology/?page=187)
 
 For edge cochains $`a,b` prove the following identity on every tetrahedron.
 
@@ -4433,20 +3974,18 @@ $$`(a_{jk}-a_{ik})b_{kl}+a_{ij}(b_{jl}-b_{jk}).`
 Add $`a_{ij}b_{kl}` to the first group and subtract it from the second. The first group becomes $`(\delta a)_{ijk}b_{kl}` and the second becomes $`-a_{ij}(\delta b)_{jkl}`. These are exactly the two terms in the claimed identity.
 
 *Reading note.* The minus sign records the odd degree of the first factor. Its position will matter when we construct a primitive.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=187) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3562)
-
-```
 theorem cupLeibniz (a b : V → V → ℤ) (i j k l : V) :
     tetraDiff (cup11 a b) i j k l =
     cup21 (faceDiff a) b i j k l - cup12 a (faceDiff b) i j k l := by
   unfold tetraDiff cup11 cup21 cup12 faceDiff
   ring
-```
--/
 
 /-!
 ### Corollary 20.6 — Closedness uses just two faces
+
+[Page 188](books/AlgebraicTopology.pdf#page=188) · [Try this item](study/AlgebraicTopology/?page=188)
 
 Suppose $`(\delta a)_{ijk}=0` and $`(\delta b)_{jkl}=0`. Then $`\delta(a\smile b)` vanishes on $`ijkl`.
 
@@ -4455,21 +3994,19 @@ Suppose $`(\delta a)_{ijk}=0` and $`(\delta b)_{jkl}=0`. Then $`\delta(a\smile b
 In particular, when both inputs are closed throughout the complex, these two tests pass on every tetrahedron. Their product is then a closed face cochain.
 
 *Reading note.* To use the local result, first read off the initial and final triples. The two faces obtained by dropping an interior vertex require no separate hypothesis.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=188) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3580)
-
-```
 theorem cupClosed (a b : V → V → ℤ) (i j k l : V)
     (ha : faceDiff a i j k = 0) (hb : faceDiff b j k l = 0) :
     tetraDiff (cup11 a b) i j k l = 0 := by
   rw [cupLeibniz]
   unfold cup21 cup12
   rw [ha, hb, zero_mul, mul_zero, sub_zero]
-```
--/
 
 /-!
 ### Exercise 20.7 — Changing the first label
+
+[Page 189](books/AlgebraicTopology.pdf#page=189) · [Try this item](study/AlgebraicTopology/?page=189)
 
 Given a vertex cochain $`f` and an edge label $`b` closed on $`ijk`, find an edge cochain whose coboundary there is $`\delta f\smile b`.
 
@@ -4482,10 +4019,8 @@ $$`(\delta c)_{ijk}=(f_j-f_i)b_{jk}=(\delta f\smile b)_{ijk}.`
 The formula uses only the endpoints and reading of each edge. Consequently neighboring triangles assign the same value to a shared edge.
 
 *Reading note.* The primitive $`c` is the product $`f\smile b` in degrees zero and one.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=189) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3603)
-
-```
 def cup01 (f : V → ℤ) (b : V → V → ℤ) (i j : V) := f i * b i j
 
 theorem cupExactFirst (f : V → ℤ) (b : V → V → ℤ) (i j k : V)
@@ -4495,11 +4030,11 @@ theorem cupExactFirst (f : V → ℤ) (b : V → V → ℤ) (i j k : V)
   unfold cup11 edgeDiff faceDiff cup01
   rw [show b i k = b j k + b i j by linarith]
   ring
-```
--/
 
 /-!
 ### Exercise 20.8 — Changing the second label
+
+[Page 190](books/AlgebraicTopology.pdf#page=190) · [Try this item](study/AlgebraicTopology/?page=190)
 
 Let $`a` be closed on $`ijk` and let $`g` assign integers to vertices. Determine the sign relating $`a\smile\delta g` to $`\delta(a\smile g)` there.
 
@@ -4512,10 +4047,8 @@ $$`(\delta d)_{ijk}=(a_{jk}-a_{ik})g_k+a_{ij}g_j.`
 Closedness gives $`a_{jk}-a_{ik}=-a_{ij}`. Factoring the remaining expression yields $`-a_{ij}(g_k-g_j)`. Thus $`a\smile\delta g=-\delta d` on the triangle.
 
 *Reading note.* To produce a primitive of $`a\smile\delta g`, negate $`d`. A sign error here would spoil the correction when both factors change.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=190) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3629)
-
-```
 def cup10 (a : V → V → ℤ) (g : V → ℤ) (i j : V) := a i j * g j
 
 theorem cupExactLast (a : V → V → ℤ) (g : V → ℤ) (i j k : V)
@@ -4525,11 +4058,11 @@ theorem cupExactLast (a : V → V → ℤ) (g : V → ℤ) (i j k : V)
   unfold cup11 edgeDiff faceDiff cup10
   rw [show a i k = a j k + a i j by linarith]
   ring
-```
--/
 
 /-!
 ### Theorem 20.9 — Exchanging two closed factors
+
+[Page 191](books/AlgebraicTopology.pdf#page=191) · [Try this item](study/AlgebraicTopology/?page=191)
 
 If $`a,b` are closed on $`ijk`, then $`a\smile b+b\smile a=\delta c` on this triangle, where $`c_{rs}=-a_{rs}b_{rs}`.
 
@@ -4540,10 +4073,8 @@ $$`(\delta c)_{ijk}=-a_{jk}b_{jk}+(a_{ij}+a_{jk})(b_{ij}+b_{jk})-a_{ij}b_{ij}.`
 The terms in which the instruments read the same edge cancel. The remaining cross terms are $`a_{ij}b_{jk}` and $`b_{ij}a_{jk}`, the desired products.
 
 *Reading note.* For globally closed labels this proves that the two products represent opposite classes modulo coboundaries. The correcting edge cochain uses both readings on a single edge.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=191) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3653)
-
-```
 theorem cupSkew (a b : V → V → ℤ) (i j k : V)
     (ha : faceDiff a i j k = 0) (hb : faceDiff b i j k = 0) :
     cup11 a b i j k + cup11 b a i j k =
@@ -4554,11 +4085,11 @@ theorem cupSkew (a b : V → V → ℤ) (i j k : V)
   rw [show a i k = a j k + a i j by linarith,
       show b i k = b j k + b i j by linarith]
   ring
-```
--/
 
 /-!
 ### Workshop 20.10 — A product independent of representatives
+
+[Page 192](books/AlgebraicTopology.pdf#page=192) · [Try this item](study/AlgebraicTopology/?page=192)
 
 Let $`T` be a collection of triangles on which $`a,b` are closed. Replace them by $`a'=a+\delta f` and $`b'=b+\delta g`. Find one edge cochain $`c` with $`a'\smile b'-a\smile b=\delta c` on all of $`T`.
 
@@ -4569,10 +4100,8 @@ Let $`T` be a collection of triangles on which $`a,b` are closed. Replace them b
 $$`c=f\smile b'-a\smile g.`
 
 The first term already includes the mixed correction involving both $`f` and $`g`. This same formula works on every shared edge, so it certifies equality modulo coboundaries across the entire collection.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=192) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3678)
-
-```
 theorem cupRepresentative (a b : V → V → ℤ) (f g : V → ℤ)
     (T : V → V → V → Prop)
     (h : ∀ i j k, T i j k → faceDiff a i j k = 0 ∧
@@ -4592,39 +4121,31 @@ theorem cupRepresentative (a b : V → V → ℤ) (f g : V → ℤ)
   simp only [cup11, faceDiff, Pi.add_apply, Pi.sub_apply] at e u ⊢
   linarith
 end
-```
--/
 
 /-!
 ## 21. Cubes as iterated loops
 
-[Open page 193](books/AlgebraicTopology.pdf#page=193) · [Study this chapter](study/AlgebraicTopology/?page=193)
+[Open page 193](books/AlgebraicTopology.pdf#page=193) · [Study this chapter](study/AlgebraicTopology/?page=193) · [Proof index](verification/AlgebraicTopology/#chapter-21)
+
+*Reading note.* A based square sends its entire perimeter to one point. Read a vertical slice as a loop. The first and last slices are themselves constant, giving a loop of loops.
 
 Sweep a vertical line across a square whose perimeter is painted one color. At each position the two tips of the line have that color. At the beginning and the end the entire line has it. Thus the square describes a loop of loops.
 
-In general let $`I=[0,1]` and let $`I^N` consist of functions $`t:N\to I`, with the product topology. Its boundary consists of points with at least one coordinate equal to zero or one. A based cube $`p` in $`(X,x)` is continuous and takes the entire boundary to $`x`. Lean writes this space as a generalized loop space. Homotopies of such maps keep the boundary fixed. Choosing one coordinate $`i` as time leaves the smaller index set of all $`j\ne i`.
+In general let $`I=[0,1]` and let $`I^N` consist of functions $`t:N\to I`, with the product topology. Its boundary consists of points with at least one coordinate equal to zero or one. A based cube $`p` in $`(X,x)` is continuous and takes the entire boundary to $`x`. Lean writes this space as a generalized loop space. Homotopies of such maps keep the boundary fixed. Choosing $`i` as time leaves $`J=\{j\in N\mid j\ne i\}`. Give the space of slices the compact-open topology inherited from $`C(I^J,X)`. The product $`I^J` is compact Hausdorff by the product theorem. The exponential law therefore identifies continuous families of slices with jointly continuous maps of the parameters and the remaining coordinates.
 
 *Scope.* Based maps of cubes. Relative homotopies keep every boundary point fixed.
-
- * [Lemma 21.1 · Reading a face](books/AlgebraicTopology.pdf#page=194)
- * [Example 21.2 · A silent cube](books/AlgebraicTopology.pdf#page=195)
- * [Exercise 21.3 · Comparing two cubes](books/AlgebraicTopology.pdf#page=196)
- * [Theorem 21.4 · Slicing and reassembling](books/AlgebraicTopology.pdf#page=197)
- * [Exercise 21.5 · The other round trip](books/AlgebraicTopology.pdf#page=198)
- * [Theorem 21.6 · Slicing a deformation](books/AlgebraicTopology.pdf#page=199)
- * [Workshop 21.7 · Can a movie lose information?](books/AlgebraicTopology.pdf#page=200)
 -/
 
 /-!
 ### Lemma 21.1 — Reading a face
 
+[Page 194](books/AlgebraicTopology.pdf#page=194) · [Try this item](study/AlgebraicTopology/?page=194)
+
 If some coordinate of $`t` is zero or one, prove $`p(t)=x` for every based cube $`p`.
 
 *Proof.* The assertion about the coordinate supplies a witness for membership of $`t` in the boundary. The defining condition of the based cube then gives the value. No assumption is needed about any of the other coordinates, so the argument covers intersections of faces as well.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=194) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3716)
-
-```
 section
 open scoped Topology.Homotopy Topology
 variable {N X : Type*} [TopologicalSpace X] {x : X}
@@ -4632,39 +4153,35 @@ variable {N X : Type*} [TopologicalSpace X] {x : X}
 lemma readFace (p : Ω^ N X x) (t : N → I) (i : N)
     (h : t i = 0 ∨ t i = 1) : p t = x :=
   GenLoop.boundary p t ⟨i, h⟩
-```
--/
 
 /-!
 ### Example 21.2 — A silent cube
+
+[Page 195](books/AlgebraicTopology.pdf#page=195) · [Try this item](study/AlgebraicTopology/?page=195)
 
 Evaluate the constant based cube at an arbitrary interior or boundary point.
 
 *Solution.* The underlying map is the continuous constant function with value $`x`. Its boundary certificate is immediate, since it returns $`x` on every input. Packaging that certificate with the function leaves all evaluations unchanged.
 
 *Reading note.* Unlike the face lemma this calculation applies to every point without exhibiting a special coordinate.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=195) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3734)
-
-```
 theorem silentCube (t : N → I) :
     (GenLoop.const : Ω^ N X x) t = x :=
   rfl
-```
--/
 
 /-!
 ### Exercise 21.3 — Comparing two cubes
+
+[Page 196](books/AlgebraicTopology.pdf#page=196) · [Try this item](study/AlgebraicTopology/?page=196)
 
 Suppose $`p,q` agree at every point away from the boundary. Prove that $`p=q`.
 
 *Hint.* On the remaining set both maps have prescribed values.
 
 *Solution.* Fix a point $`t`. If it is on the boundary, $`p(t)=x=q(t)`. Otherwise the hypothesis gives equality. These cases exhaust the cube, so the underlying functions agree everywhere. Continuity and boundary data are propositions and do not distinguish maps with identical values.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=196) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3748)
-
-```
 theorem interiorDetermines (p q : Ω^ N X x)
     (h : ∀ t, t ∉ Cube.boundary N → p t = q t) : p = q := by
   apply GenLoop.ext
@@ -4672,69 +4189,63 @@ theorem interiorDetermines (p q : Ω^ N X x)
   by_cases ht : t ∈ Cube.boundary N
   · exact (GenLoop.boundary p t ht).trans (GenLoop.boundary q t ht).symm
   · exact h t ht
-```
--/
 
 /-!
 ### Theorem 21.4 — Slicing and reassembling
+
+[Page 197](books/AlgebraicTopology.pdf#page=197) · [Try this item](study/AlgebraicTopology/?page=197)
 
 Choose $`i\in N`. Slice a based cube along coordinate $`i`, then rebuild it from that loop of slices. Show the original map is recovered.
 
 *Proof.* Splitting a point $`t` records the pair consisting of $`t_i` and its restriction to the other coordinates. Insertion puts the distinguished entry back. This recovers $`t` coordinate by coordinate. Evaluating $`p` after this round trip therefore gives $`p(t)`.
 
 At times zero and one every point lies on a face, so these slices are constant. On the boundary of each smaller cube the same condition applies. The splitting homeomorphism and continuous evaluation justify the continuous family used here.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=197) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3766)
-
-```
 variable [DecidableEq N]
 
 theorem rebuildSlices (i : N) (p : Ω^ N X x) :
     GenLoop.fromLoop i (GenLoop.toLoop i p) = p :=
   (GenLoop.loopHomeo i).symm_apply_apply p
-```
--/
 
 /-!
 ### Exercise 21.5 — The other round trip
+
+[Page 198](books/AlgebraicTopology.pdf#page=198) · [Try this item](study/AlgebraicTopology/?page=198)
 
 Begin with a loop $`u` of based cubes on the remaining coordinates, based at the constant cube. Reassemble and then slice. Prove that the result equals $`u`.
 
 *Hint.* Evaluate at a time and at a point in the remaining coordinates.
 
 *Solution.* Let $`s` be the time and $`v` a point of the smaller cube. Insertion forms a full tuple with entry $`s` at $`i` and entries from $`v` elsewhere. Splitting it returns $`(s,v)` exactly. The rebuilt slice thus has value $`u(s)(v)` at every such pair, yielding the desired equality.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=198) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3782)
-
-```
 theorem sliceAgain (i : N)
     (u : Ω (Ω^ {j // j ≠ i} X x) GenLoop.const) :
     GenLoop.toLoop i (GenLoop.fromLoop i u) = u :=
   GenLoop.to_from i u
-```
--/
 
 /-!
 ### Theorem 21.6 — Slicing a deformation
+
+[Page 199](books/AlgebraicTopology.pdf#page=199) · [Try this item](study/AlgebraicTopology/?page=199)
 
 Prove that two based cubes are homotopic relative to the boundary if and only if their loops of slices are homotopic relative to the endpoints.
 
 *Proof.* Given a cube homotopy, slice every intermediate cube. The two end slices stay constant for the entire deformation. All remaining boundary faces ensure the slices themselves are based.
 
 Conversely, evaluate a homotopy of loops at the distinguished coordinate and then at the remaining tuple. An extreme distinguished coordinate gives an endpoint of the loop, hence the constant cube. Any other extreme coordinate gives a boundary point of a slice. These cover every face. The continuous evaluation and currying operations for cubes give continuity in both directions.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=199) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3797)
-
-```
 theorem sliceCriterion (i : N) (p q : Ω^ N X x) :
     GenLoop.Homotopic p q ↔
       (GenLoop.toLoop i p).Homotopic (GenLoop.toLoop i q) :=
   ⟨GenLoop.homotopicTo i, GenLoop.homotopicFrom i⟩
-```
--/
 
 /-!
 ### Workshop 21.7 — Can a movie lose information?
+
+[Page 200](books/AlgebraicTopology.pdf#page=200) · [Try this item](study/AlgebraicTopology/?page=200)
 
 A recorder stores the whole loop of slices of each cube. If two recordings are identical, must the cubes agree as maps?
 
@@ -4743,67 +4254,41 @@ A recorder stores the whole loop of slices of each cube. If two recordings are i
 *Solution.* Apply the same reassembly function to both recordings. Equality is preserved under every function, so the reconstructed cubes agree. By the first round trip each reconstructed cube equals its original. Hence the recording map is injective.
 
 *Reading note.* This conclusion needs the entire parametrized recording. Agreement of homotopy classes only gives the preceding weaker comparison.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=200) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3814)
-
-```
 theorem recordingFaithful (i : N) :
     Function.Injective (fun p : Ω^ N X x => GenLoop.toLoop i p) := by
   intro p q e
   have E := congrArg (GenLoop.fromLoop i) e
   simpa only [rebuildSlices] using E
 end
-```
--/
 
 /-!
 ## 22. Why higher groups commute
 
-[Open page 201](books/AlgebraicTopology.pdf#page=201) · [Study this chapter](study/AlgebraicTopology/?page=201)
+[Open page 201](books/AlgebraicTopology.pdf#page=201) · [Study this chapter](study/AlgebraicTopology/?page=201) · [Proof index](verification/AlgebraicTopology/#chapter-22)
+
+*Reading note.* There are two ways to assemble a grid of four squares. Interchange compares the two orders of assembly. Inserting constant squares in opposite corners will force the two products to agree and commute.
 
 A square can be cut into four rectangles by halving two different coordinates. Glue horizontally and then vertically, or reverse the order. The resulting map reads the same rectangle at every point. This geometric observation forces commutativity once constant pieces act as genuine identities.
 
 Let $`\pi_n(X,x)` consist of relative homotopy classes of based $`n`-cubes. For $`n\geq1` one may multiply along a coordinate by fitting two cubes into consecutive halves. Reversing that coordinate gives inversion. Slicing reduces the group axioms to those for path classes. Denote two abstract products by $`H,V` and a common two-sided unit by $`e`. The interchange rule reads $`V(H(a,b),H(c,d))=H(V(a,c),V(b,d))`.
 
 *Scope.* The algebraic argument needs two unital operations. A loop has only one axis.
-
- * [Theorem 22.1 · Interchanging two cuts](books/AlgebraicTopology.pdf#page=202)
- * [Lemma 22.2 · The diagonal array](books/AlgebraicTopology.pdf#page=203)
- * [Exercise 22.3 · The opposite diagonal](books/AlgebraicTopology.pdf#page=204)
- * [Example 22.4 · A numerical grid](books/AlgebraicTopology.pdf#page=205)
- * [Theorem 22.5 · Independence of the axis](books/AlgebraicTopology.pdf#page=206)
- * [Exercise 22.6 · Inversion along either axis](books/AlgebraicTopology.pdf#page=207)
- * [Workshop 22.7 · Where dimension enters](books/AlgebraicTopology.pdf#page=208)
 -/
-
-/-!
-### Live proof 22
-
-Put the two arguments on opposite diagonals of an interchange square. Removing units in the two ways first identifies the products and then reverses the order of the arguments.
--/
-
-theorem reverseGrid {A : Type} (h v : A → A → A) (e : A)
-    (hl : ∀ a, h e a = a) (hr : ∀ a, h a e = a)
-    (vl : ∀ a, v e a = a) (vr : ∀ a, v a e = a)
-    (grid : ∀ a b c d, v (h a b) (h c d) = h (v a c) (v b d))
-    (x y : A) : h x y = h y x := by
-  have same : v x y = h x y := by
-    simpa only [hl, hr, vl, vr] using grid x e e y
-  rw [← same]
-  simpa only [hl, hr, vl, vr] using grid e x y e
 
 /-!
 ### Theorem 22.1 — Interchanging two cuts
+
+[Page 202](books/AlgebraicTopology.pdf#page=202) · [Try this item](study/AlgebraicTopology/?page=202)
 
 For distinct coordinates $`i,j`, form a two by two array of based cubes $`a,b,c,d`. Show that the two orders of assembly give equal maps.
 
 *Proof.* Fix an input tuple. Which half contains coordinate $`i` chooses the column and which half contains $`j` chooses the row. The rescaling of coordinate $`i` leaves $`j` unchanged and conversely. Hence both orders choose the same original cube with the same rescaled input away from the seams.
 
 On a seam a rescaled coordinate is zero or one. The two neighboring pieces both return the basepoint. Thus equality holds everywhere, including the intersection of seams.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=202) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3841)
-
-```
 section
 open scoped Topology.Homotopy Topology
 variable {N X : Type*} [TopologicalSpace X] {x : X}
@@ -4813,21 +4298,19 @@ theorem distinctCuts [DecidableEq N] {i j : N} (h : i ≠ j)
     GenLoop.transAt j (GenLoop.transAt i a b) (GenLoop.transAt i c d) =
       GenLoop.transAt i (GenLoop.transAt j a c) (GenLoop.transAt j b d) :=
   GenLoop.transAt_distrib h.symm a b c d
-```
--/
 
 /-!
 ### Lemma 22.2 — The diagonal array
+
+[Page 203](books/AlgebraicTopology.pdf#page=203) · [Try this item](study/AlgebraicTopology/?page=203)
 
 Two operations obey interchange and have the same two-sided unit. Prove they agree on every pair.
 
 *Proof.* Fill the main diagonal by $`a,b` and both other entries by $`e`. Reducing each row first gives $`V(a,b)`. Reducing each column first gives $`H(a,b)`. Interchange says the two answers agree. No associativity is needed.
 
 $$`V(H(a,e),H(e,b))=H(V(a,e),V(e,b)).`
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=203) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3861)
-
-```
 variable {T : Type*} (H V : T → T → T) (e : T)
 variable (hl : ∀ a, H e a = a) (hr : ∀ a, H a e = a)
 variable (vl : ∀ a, V e a = a) (vr : ∀ a, V a e = a)
@@ -4835,80 +4318,72 @@ variable (grid : ∀ a b c d, V (H a b) (H c d) = H (V a c) (V b d))
 include hl hr vl vr grid in
 lemma diagonalGrid (a b : T) : V a b = H a b := by
   simpa only [hl, hr, vl, vr] using grid a e e b
-```
--/
 
 /-!
 ### Exercise 22.3 — The opposite diagonal
+
+[Page 204](books/AlgebraicTopology.pdf#page=204) · [Try this item](study/AlgebraicTopology/?page=204)
 
 Under the same unit and interchange laws show $`H(a,b)=H(b,a)`.
 
 *Hint.* Put $`a` in the upper right and $`b` in the lower left.
 
 *Solution.* The row products of the opposite diagonal array are $`a,b`. The column products are $`b,a`. Thus interchange reads $`V(a,b)=H(b,a)`. By the main diagonal calculation $`V(a,b)=H(a,b)`. Replacing the left side proves commutativity.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=204) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3879)
-
-```
 include hl hr vl vr grid in
 theorem oppositeGrid (a b : T) : H a b = H b a := by
   rw [← diagonalGrid H V e hl hr vl vr grid a b]
   simpa only [hl, hr, vl, vr] using grid e a b e
-```
--/
 
 /-!
 ### Example 22.4 — A numerical grid
 
+[Page 205](books/AlgebraicTopology.pdf#page=205) · [Try this item](study/AlgebraicTopology/?page=205)
+
 Verify interchange when both operations are addition on the integers.
 
 *Solution.* Starting with $`(a+b)+(c+d)`, associate to get $`a+(b+c)+d`, interchange the middle summands by commutativity, then reassociate to obtain $`(a+c)+(b+d)`. Here the shared unit is zero. This is a concrete test of the placement of the four entries.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=205) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3892)
-
-```
 theorem additiveGrid (a b c d : ℤ) :
     (a + b) + (c + d) = (a + c) + (b + d) := by
   abel
-```
--/
 
 /-!
 ### Theorem 22.5 — Independence of the axis
 
+[Page 206](books/AlgebraicTopology.pdf#page=206) · [Try this item](study/AlgebraicTopology/?page=206)
+
 For coordinates $`i,j` show that the two concatenations of based cubes $`a,b` are homotopic relative to the boundary.
 
 *Proof.* If $`i=j` the two maps coincide. Otherwise their operations on classes satisfy interchange by the two cuts calculation. Constant cubes act as units on both axes because slicing identifies them with constant paths and a wait can be removed. The diagonal array argument makes the two products equal on classes. Equality in the relative homotopy quotient is exactly the required homotopy.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=206) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3904)
-
-```
 theorem sameProduct [DecidableEq N] (i j : N) (a b : Ω^ N X x) :
     GenLoop.Homotopic (GenLoop.transAt i a b) (GenLoop.transAt j a b) :=
   Quotient.exact (HomotopyGroup.transAt_indep j a b)
-```
--/
 
 /-!
 ### Exercise 22.6 — Inversion along either axis
+
+[Page 207](books/AlgebraicTopology.pdf#page=207) · [Try this item](study/AlgebraicTopology/?page=207)
 
 Prove that reversing a based cube along $`i` or along $`j` gives homotopic maps.
 
 *Hint.* An inverse for a fixed group law is unique.
 
 *Solution.* Each reversal is an inverse for the corresponding concatenation law on classes, by slicing and path reversal. The product and unit agree for the two laws. For two inverse candidates $`u,v` of $`a`, compute $`u=u(av)=(ua)v=v`. Their classes therefore coincide, which proves relative homotopy.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=207) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3918)
-
-```
 theorem sameReverse [DecidableEq N] (i j : N) (a : Ω^ N X x) :
     GenLoop.Homotopic (GenLoop.symmAt i a) (GenLoop.symmAt j a) :=
   Quotient.exact (HomotopyGroup.symmAt_indep j a)
-```
--/
 
 /-!
 ### Workshop 22.7 — Where dimension enters
+
+[Page 208](books/AlgebraicTopology.pdf#page=208) · [Try this item](study/AlgebraicTopology/?page=208)
 
 For $`n\geq0` prove all elements of $`\pi_{n+2}(X,x)` commute. Identify the step unavailable for ordinary loops.
 
@@ -4917,47 +4392,37 @@ For $`n\geq0` prove all elements of $`\pi_{n+2}(X,x)` commute. Identify the step
 *Solution.* There are at least two coordinates. Their concatenations descend to unital operations on classes, with the same constant class as unit. They obey interchange. The opposite diagonal argument proves either operation commutative. The group operation agrees with this product up to the convention for order, which has no effect on commutativity. Lean uses the resulting commutative group instance.
 
 *Reading note.* For a single coordinate there is no distinct second cut with which to carry out interchange.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=208) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3934)
-
-```
 theorem higherCommutes (n : ℕ) (a b : π_ (n + 2) X x) :
     a * b = b * a :=
   mul_comm _ _
 end
-```
--/
 
 /-!
 ## 23. Maps between homotopy classes
 
-[Open page 209](books/AlgebraicTopology.pdf#page=209) · [Study this chapter](study/AlgebraicTopology/?page=209)
+[Open page 209](books/AlgebraicTopology.pdf#page=209) · [Study this chapter](study/AlgebraicTopology/?page=209) · [Proof index](verification/AlgebraicTopology/#chapter-23)
+
+*Reading note.* Postcomposition changes the target of a cube. The marked point must change with it. In degree zero the output records a component, while in degree one the group law records the order of travel.
 
 Paint each point of $`X` using a continuous map $`f:X\to Y`. Applying this coloring to an entire cube should depend only on how the cube deforms. To see the issue, first work with actual cubes, then check precisely what is needed to descend to classes.
 
 We write $`f_\#p=f\circ p` for a cube and $`f_*[p]=[f_\#p]` for its class. The target basepoint is always $`f(x)`. The index set $`N` can be empty, so the construction makes sense even in degree zero where classes form a set of path components. A path component groups together exactly those points connected by some path.
 
 *Scope.* Induced maps are defined on classes, including degree zero as a set.
-
- * [Lemma 23.1 · Mapping the boundary](books/AlgebraicTopology.pdf#page=210)
- * [Theorem 23.2 · Independence of representatives](books/AlgebraicTopology.pdf#page=211)
- * [Example 23.3 · The constant representative](books/AlgebraicTopology.pdf#page=212)
- * [Exercise 23.4 · Painting twice](books/AlgebraicTopology.pdf#page=213)
- * [Exercise 23.5 · The unchanged cube](books/AlgebraicTopology.pdf#page=214)
- * [Theorem 23.6 · When there is no coordinate](books/AlgebraicTopology.pdf#page=215)
- * [Workshop 23.7 · Returning to paths](books/AlgebraicTopology.pdf#page=216)
 -/
 
 /-!
 ### Lemma 23.1 — Mapping the boundary
 
+[Page 210](books/AlgebraicTopology.pdf#page=210) · [Try this item](study/AlgebraicTopology/?page=210)
+
 Prove that $`f_\#p` is a based cube and takes each point of the boundary to $`f(x)`.
 
 *Proof.* Composition gives a continuous map. On a boundary point $`t` the original map takes value $`x`. Applying $`f` to the equation $`p(t)=x` gives $`(f\circ p)(t)=f(x)`. This is precisely the certificate required for the new basepoint.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=210) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3957)
-
-```
 section
 open scoped Topology.Homotopy Topology
 variable {N X Y Z : Type*}
@@ -4970,36 +4435,32 @@ def paint (f : C(X, Y)) (p : Ω^ N X x) : Ω^ N Y (f x) :=
 lemma paintBoundary (f : C(X, Y)) (p : Ω^ N X x)
     (t : N → I) (h : t ∈ Cube.boundary N) : paint f p t = f x :=
   GenLoop.boundary (paint f p) t h
-```
--/
 
 /-!
 ### Theorem 23.2 — Independence of representatives
 
+[Page 211](books/AlgebraicTopology.pdf#page=211) · [Try this item](study/AlgebraicTopology/?page=211)
+
 If $`p,q` are homotopic relative to the boundary, show that $`f_\#p,f_\#q` are also homotopic relative to the boundary.
 
 *Proof.* Let $`H` be a deformation from $`p` to $`q`. Define $`K(s,t)=f(H(s,t))`. This is continuous by composition. At time zero it equals $`f\circ p` and at time one it equals $`f\circ q`. For each boundary point the original deformation stays at $`x`, so its image stays at $`f(x)`. Thus $`K` has all the required properties.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=211) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3978)
-
-```
 theorem paintRespects (f : C(X, Y)) {p q : Ω^ N X x}
     (h : GenLoop.Homotopic p q) :
     GenLoop.Homotopic (paint f p) (paint f q) :=
   ContinuousMap.HomotopicRel.comp_continuousMap h f
-```
--/
 
 /-!
 ### Example 23.3 — The constant representative
 
+[Page 212](books/AlgebraicTopology.pdf#page=212) · [Try this item](study/AlgebraicTopology/?page=212)
+
 Construct the map on homotopy classes and find the image of the class of the constant cube.
 
 *Solution.* Send the class of $`p` to the class of $`f_\#p`. Independence of representatives proves that the rule descends to the quotient. Applied to the constant cube, its value at any input is $`f(x)`, so the resulting cube is the constant cube at the target basepoint. Taking classes gives the formula.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=212) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L3991)
-
-```
 def induced (f : C(X, Y)) : HomotopyGroup N X x → HomotopyGroup N Y (f x) :=
   Quotient.map (paint f) (fun _ _ h => paintRespects f h)
 
@@ -5008,87 +4469,260 @@ theorem paintConstant (f : C(X, Y)) :
       (⟦GenLoop.const⟧ : HomotopyGroup N Y (f x)) := by
   apply Quotient.sound
   exact GenLoop.Homotopic.refl _
-```
--/
 
 /-!
 ### Exercise 23.4 — Painting twice
 
-For $`f:X\to Y` and $`g:Y\to Z`, prove $`(g\circ f)_*u=g_*(f_*u)`.
+[Page 213](books/AlgebraicTopology.pdf#page=213) · [Try this item](study/AlgebraicTopology/?page=213)
+
+For continuous $`f:X\to Y` and $`g:Y\to Z`, prove $`(g\circ f)_*u=g_*(f_*u)`.
 
 *Hint.* Choose any cube representing $`u`.
 
 *Solution.* Write $`u=[p]`. The left side is represented by $`(g\circ f)\circ p` and the right side by $`g\circ(f\circ p)`. Both give $`g(f(p(t)))` at every input and both have basepoint $`g(f(x))`. Their classes therefore coincide. Quotient induction is the formal justification for choosing the representative.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=213) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L4010)
-
-```
 theorem inducedComp (f : C(X, Y)) (g : C(Y, Z))
     (p : HomotopyGroup N X x) :
     induced (g.comp f) p = induced g (induced f p) := by
   induction p using Quotient.inductionOn
   rfl
-```
--/
 
 /-!
 ### Exercise 23.5 — The unchanged cube
+
+[Page 214](books/AlgebraicTopology.pdf#page=214) · [Try this item](study/AlgebraicTopology/?page=214)
 
 Show that the identity of $`X` induces the identity on the based classes of cubes of any dimension.
 
 *Hint.* Reduce the assertion to a representative and evaluate the composite.
 
 *Solution.* For a representative $`p` one has $`(1_X\circ p)(t)=p(t)` at every input. Hence the representing map is unchanged, as is its basepoint. The image of $`[p]` is $`[p]`. Every class has a representative, completing the proof.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=214) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L4026)
-
-```
 theorem inducedIdentity (p : HomotopyGroup N X x) :
     induced (ContinuousMap.id X) p = p := by
   induction p using Quotient.inductionOn
   rfl
-```
--/
 
 /-!
 ### Theorem 23.6 — When there is no coordinate
+
+[Page 215](books/AlgebraicTopology.pdf#page=215) · [Try this item](study/AlgebraicTopology/?page=215)
 
 Identify $`\pi_0(X,x)` with the set of path components of $`X`.
 
 *Proof.* An empty tuple has a unique possible value. With no coordinate available the boundary condition has no witnesses, so a zero-cube picks an arbitrary point of $`X`. Evaluation at the empty tuple and the construction of the constant map on that singleton are inverse.
 
 A deformation between such maps is precisely a path between the selected points. Taking quotients thus identifies the two sets of classes. The chosen basepoint singles out its component.
+-/
 
-[Study the solution](study/AlgebraicTopology/?page=215) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L4041)
-
-```
 def components (x : X) : π_ 0 X x ≃ ZerothHomotopy X :=
   HomotopyGroup.pi0EquivZerothHomotopy
 
 theorem componentsBijective (x : X) : Function.Bijective (components x) :=
   (components x).bijective
-```
--/
 
 /-!
 ### Workshop 23.7 — Returning to paths
 
-Show that the set of based one-cube classes is in bijection with the underlying set of the fundamental group.
+[Page 216](books/AlgebraicTopology.pdf#page=216) · [Try this item](study/AlgebraicTopology/?page=216)
+
+Show that the group of based one-cube classes is isomorphic to the fundamental group.
 
 *Hint.* Replace a tuple with one entry by its single value.
 
-*Solution.* Evaluation at the only coordinate identifies the one-cube with the interval. Its two faces become the endpoints, so a based map on the cube is a loop at $`x`. The two inverse coordinate changes take relative homotopies to endpoint-preserving homotopies and back. The resulting equivalence on quotients is the asserted bijection.
+*Solution.* Evaluation at the only coordinate identifies the one-cube with the interval. Its two faces become the endpoints, so a based map on the cube is a loop at $`x`. The two inverse coordinate changes take relative homotopies to endpoint-preserving homotopies and back. This gives a bijection on classes. In either group the product of classes $`a,b` traverses $`b` first, then $`a`. Evaluation at the unique coordinate preserves the halfway split and each linear rescaling. Thus the bijection preserves multiplication.
 
-*Reading note.* The displayed declaration establishes a bijection. A multiplicative equivalence would additionally specify the conventions for composition.
-
-[Study the solution](study/AlgebraicTopology/?page=216) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean#L4059)
-
-```
-theorem backToLoops (x : X) :
-    Nonempty (π_ 1 X x ≃ FundamentalGroup X x) :=
-  ⟨HomotopyGroup.pi1EquivFundamentalGroup⟩
-end
-```
+*Reading note.* A bijection of underlying sets alone would leave the order of composition undetermined.
 -/
+
+theorem backToLoops (x : X) :
+    Nonempty (π_ 1 X x ≃* FundamentalGroup X x) :=
+  ⟨HomotopyGroup.pi1MulEquivFundamentalGroup⟩
+end
+
+/-!
+## 24. The fundamental group of the circle
+
+[Open page 217](books/AlgebraicTopology.pdf#page=217) · [Study this chapter](study/AlgebraicTopology/?page=217) · [Proof index](verification/AlgebraicTopology/#chapter-24)
+
+*Reading note.* The discrete dial remembered the sum of steps. On the continuous circle a lift remembers the same information without requiring a finite list of crossings. Compare the calculations in Example 9.3 and Example 24.3.
+
+Two paths on a dial can visit the same positions and finish together while making different numbers of turns. Chapter 9 settled this for lists of steps. A continuous loop can change direction infinitely often, so counting crossings of a mark is unreliable. Instead, unwrap the dial onto a line and compare the two ends of the lifted path.
+
+Fix $`p>0`. The circle $`S_p=\mathbb R/p\mathbb Z` identifies two real numbers when their difference is an integer multiple of $`p`. Write $`q` for the quotient map. Use the quotient topology. A set $`U` is open exactly when $`q^{-1}(U)` is open. A short arc is the image of an open interval of length less than $`p`. Its preimage consists of disjoint translates by $`kp`, each mapped homeomorphically to the arc. Indeed the restriction is injective, and the image of any open set is open because its full preimage is a union of open translates. Each translate is called a sheet over the arc.
+
+*Scope.* Positive real period and based loops. Homotopies fix both endpoints.
+-/
+
+/-!
+### Lemma 24.1 — A lift with a prescribed start
+
+[Page 218](books/AlgebraicTopology.pdf#page=218) · [Try this item](study/AlgebraicTopology/?page=218)
+
+Let $`\gamma:I\to S_p` be continuous, where $`I=[0,1]`. Given $`a` with $`q(a)=\gamma(0)`, there is a unique continuous $`F:I\to\mathbb R` with $`qF=\gamma` and $`F(0)=a`.
+
+*Proof.* Pull the short arcs back to an open cover of the interval. Subdivide it into finitely many closed pieces, each mapping into one arc. To justify this step, bisect a bad piece repeatedly if no finite subdivision works. Some half must still be bad. Nested closed halves have a common point, and the open set around it eventually contains a whole half, a contradiction.
+
+On the first piece invert the sheet containing $`a`. On each later piece invert the sheet containing the last endpoint already obtained. The finitely many continuous pieces agree at the joins and therefore paste continuously. Any other lift with that start must stay in the same sheet on the first piece by connectedness. It agrees there by injectivity. Repeat across the subdivision.
+
+*Reading note.* Prescribing only the starting point on the circle leaves all translates of a lift available.
+-/
+
+section
+variable {p : ℝ} {x : AddCircle p}
+
+lemma liftFrom (γ : C(I, AddCircle p)) (a : ℝ)
+    (h : γ 0 = (a : AddCircle p)) :
+    ∃! F : C(I, ℝ), (↑) ∘ F = γ ∧ F 0 = a := by
+  let c := AddCircle.isCoveringMap_coe p
+  exact ⟨c.liftPath γ a h, ⟨c.liftPath_lifts γ a h,
+    c.liftPath_zero γ a h⟩, fun _ hF => (c.eq_liftPath_iff' h).mpr hF⟩
+
+/-!
+### Theorem 24.2 — The displacement formula
+
+[Page 219](books/AlgebraicTopology.pdf#page=219) · [Try this item](study/AlgebraicTopology/?page=219)
+
+For a based loop $`\gamma` and any lift $`F`, its winding number is $`(F(1)-F(0))/p`.
+
+*Proof.* The endpoints project to the same point. Their difference is therefore $`np` for a unique integer $`n`. Call this integer the winding number $`w`. Changing the initial lift by $`kp` translates the entire lift by $`kp` by uniqueness. The difference stays fixed.
+
+To see why $`n` depends only on the class, lift a homotopy square, keeping the initial edge at $`a`. Put path time horizontally and deformation time vertically. Subdivide into quarters as in Lemma 24.1 until each piece maps into a short arc. Refine to the greatest depth to obtain a uniform grid. Process rows in order and each row from left to right. At the lower left corner choose the sheet already prescribed there. Along shared edges the lifts agree by path uniqueness. The terminal edge is continuous into the discrete set $`a+p\mathbb Z`, hence constant. The integer survives the deformation.
+
+*Reading note.* The formal statement identifies this geometric integer with the coordinate supplied by the covering isomorphism.
+-/
+
+variable [Fact (0 < p)]
+
+theorem windingByLift (γ : Path x x) (F : C(I, ℝ))
+    (h : (↑) ∘ F = γ) :
+    (AddCircle.windingNumber (.of (.mk γ)) : ℝ)
+      = (F 1 - F 0) / p :=
+  AddCircle.windingNumber_eq_div γ F h
+
+/-!
+### Example 24.3 — Three turns backwards
+
+[Page 220](books/AlgebraicTopology.pdf#page=220) · [Try this item](study/AlgebraicTopology/?page=220)
+
+Take the loop $`t\mapsto q(a-3pt)`. Compute its winding at the point $`q(a)`.
+
+*Solution.* The real path starting at $`a` and ending at $`a-3p` is already a lift. Its displacement is $`-3p`. Division by $`p` gives $`-3`. The starting point contributes equally to both endpoints and cancels. In particular, a clockwise turn and a counterclockwise turn have different classes even when both trace the entire circle.
+
+*Reading note.* In the code, turnsAt projects the straight lift $`t\mapsto a+npt` with an arbitrary signed integer $`n`.
+-/
+
+def turnsAt (p a : ℝ) (n : ℤ) :
+    FundamentalGroup (AddCircle p) (a : AddCircle p) :=
+  .of (.mk (AddCircle.zsmulLoop p a n))
+
+theorem reverseThree (a : ℝ) :
+    AddCircle.windingNumber (turnsAt p a (-3)) = -3 :=
+  AddCircle.windingNumber_zsmulLoop a (-3)
+
+/-!
+### Theorem 24.4 — The circle group calculation
+
+[Page 221](books/AlgebraicTopology.pdf#page=221) · [Try this item](study/AlgebraicTopology/?page=221)
+
+For every $`x\in S_p`, the fundamental group $`\pi_1(S_p,x)` is isomorphic to the additive group of integers.
+
+*Proof.* Choose $`a` above $`x`. Send a loop class to its signed displacement in periods. Theorem 24.2 makes this well defined. A second lift can start where the first ends by translating it through the first displacement. Displacements add, so this assignment respects the group operation. The choice of travel order makes no difference to the sum.
+
+Every integer $`n` occurs via $`t\mapsto q(a+npt)`. For injectivity, take two lifts $`F,G` starting at $`a` with the same winding. They also end together. The straight interpolation $`(1-s)F(t)+sG(t)` is continuous and fixes both ends. Project it by $`q` to obtain a homotopy of the original loops relative to their endpoints. Hence equal integers determine equal classes.
+
+*Reading note.* Multiplicative in Lean changes the notation on the target. Its product is integer addition.
+-/
+
+theorem circleIsomorphism (x : AddCircle p) :
+    Nonempty (FundamentalGroup (AddCircle p) x ≃* Multiplicative ℤ) :=
+  ⟨AddCircle.windingNumberIso x⟩
+
+/-!
+### Lemma 24.5 — Counting a product
+
+[Page 222](books/AlgebraicTopology.pdf#page=222) · [Try this item](study/AlgebraicTopology/?page=222)
+
+For based classes $`u,v` at the same point, prove $`w(uv)=w(u)+w(v)`, where $`w` denotes winding number.
+
+*Proof.* In the convention of Chapter 7 the product travels through $`v` first. Lift both representatives starting at $`a`. The first traversal ends at $`a+p\,w(v)`. Translate the lift of $`u` by $`p\,w(v)` so its new initial point agrees with this endpoint. Traversing the two halves at double speed preserves their endpoints. The final reading is $`a+p\,w(v)+p\,w(u)`. Subtract $`a`, divide by $`p` and commute the two integers.
+
+*Reading note.* A change of speed can move the time at which the loop crosses a mark. It cannot change this endpoint calculation.
+-/
+
+lemma windingProduct (u v : FundamentalGroup (AddCircle p) x) :
+    AddCircle.windingNumber (u * v) =
+    AddCircle.windingNumber u + AddCircle.windingNumber v := by
+  unfold AddCircle.windingNumber
+  rw [map_mul]
+  rfl
+
+/-!
+### Exercise 24.6 — Recognizing the same loop class
+
+[Page 223](books/AlgebraicTopology.pdf#page=223) · [Try this item](study/AlgebraicTopology/?page=223)
+
+Show that two based classes $`u,v` are equal exactly when their winding numbers agree.
+
+*Hint.* Which part of the proof of Theorem 24.4 uses equality of the lifted endpoints?
+
+*Solution.* Equal inputs have equal images under winding. Conversely, if the integers agree, the lifts beginning at the same real number have equal endpoints. Interpolate the lifts with endpoints fixed as in Theorem 24.4. This proves equality of the two classes. In Lean, wrapping the two integers back in multiplicative notation lets us apply injectivity of the isomorphism directly.
+-/
+
+theorem sameTurns (u v : FundamentalGroup (AddCircle p) x) :
+    u = v ↔ AddCircle.windingNumber u = AddCircle.windingNumber v := by
+  constructor
+  · exact congrArg _
+  · intro h
+    exact (AddCircle.windingNumberIso x).injective
+      (congrArg Multiplicative.ofAdd h)
+
+/-!
+### Exercise 24.7 — One straight representative per class
+
+[Page 224](books/AlgebraicTopology.pdf#page=224) · [Try this item](study/AlgebraicTopology/?page=224)
+
+At basepoint $`q(a)`, prove that for each class $`u` there is exactly one integer $`n` such that $`u` is represented by $`t\mapsto q(a+npt)`.
+
+*Hint.* Compute the winding of the proposed representative before choosing $`n`.
+
+*Solution.* The lift ends at $`a+np`, so the straight representative has winding $`n`. Choose $`n=w(u)`. Exercise 24.6 then gives equality of classes. If another integer $`m` works, take winding numbers in that equality to obtain $`w(u)=m`. This proves uniqueness of the integer. Many distinct parametrized paths still represent the same class.
+-/
+
+theorem uniqueNormalForm (a : ℝ)
+    (u : FundamentalGroup (AddCircle p) (a : AddCircle p)) :
+    ∃! n : ℤ, u = turnsAt p a n := by
+  have hw (n : ℤ) : AddCircle.windingNumber (turnsAt p a n) = n :=
+    AddCircle.windingNumber_zsmulLoop a n
+  refine ⟨AddCircle.windingNumber u, (sameTurns _ _).mpr (hw _).symm, ?_⟩
+  intro n hn
+  rw [hn, hw]
+
+/-!
+### Workshop 24.8 — A loop that cannot shrink
+
+[Page 225](books/AlgebraicTopology.pdf#page=225) · [Try this item](study/AlgebraicTopology/?page=225)
+
+Prove that the circle of every positive period is not simply connected.
+
+*Hint.* At the image of zero, compare the straight representatives for one turn and zero turns.
+
+*Solution.* Suppose the circle were simply connected. All loops at $`q(0)` would be homotopic relative to their endpoints, so those two classes would agree. Exercise 24.6 would make their winding numbers equal. The lift of the first runs from zero to $`p`, while the second stays at zero. Their windings are one and zero. The contradiction rules out simple connectivity.
+
+*Reading note.* This returns to the courtyard question. A motion through the circle has to preserve the lift displacement. Allowing a motion through a filled disc changes the ambient space and removes that argument.
+-/
+
+theorem circleObstruction (p : ℝ) [Fact (0 < p)] :
+    ¬ SimplyConnectedSpace (AddCircle p) := by
+  intro h
+  have e : turnsAt p 0 1 = turnsAt p 0 0 := Subsingleton.elim _ _
+  have bad := (sameTurns _ _).mp e
+  unfold turnsAt at bad
+  rw [AddCircle.windingNumber_zsmulLoop,
+    AddCircle.windingNumber_zsmulLoop] at bad
+  exact one_ne_zero bad
+end
 
 end MathBooks.AlgebraicTopology

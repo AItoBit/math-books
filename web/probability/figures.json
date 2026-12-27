@@ -1,0 +1,110 @@
+{
+  "20": [
+    "A finite probability space",
+    "Five equal shares assigned to the two faces of a biased coin."
+  ],
+  "21": [
+    "Combining events",
+    "The central region contributes twice when the two individual probabilities are added."
+  ],
+  "22": [
+    "Updating after evidence",
+    "Multiply along each path. The two flag paths have the same weight despite different starting shares."
+  ],
+  "23": [
+    "What independence means",
+    "Colored dots mark event membership. Outcome zero belongs to every pair and to all three events."
+  ],
+  "24": [
+    "Sampling without replacement",
+    "The hypergeometric law for three selections from four marked and six unmarked cases."
+  ],
+  "25": [
+    "Counting successes",
+    "Four independent trials with loss probability 1/4. The highlighted bar corresponds to two losses."
+  ],
+  "26": [
+    "Waiting for a first success",
+    "The first ten geometric masses for p = 1/5. The fourth call succeeds first after three failures."
+  ],
+  "27": [
+    "Poisson counts",
+    "Poisson masses of parameter three. The two adjacent peaks are exactly level."
+  ],
+  "28": [
+    "Poisson processes",
+    "One possible placement of three arrivals over four hours. The conditional count concerns the first hour."
+  ],
+  "29": [
+    "Payoffs and expected values",
+    "Two possible payments and their weighted mean. There is no probability mass at the mean itself."
+  ],
+  "30": [
+    "The cost of prediction",
+    "Expected squared loss for the two-payment contract. The minimum height equals its variance."
+  ],
+  "31": [
+    "Joint laws and independence",
+    "The margins are balanced, yet the highlighted cell exceeds the product of its marginal masses."
+  ],
+  "32": [
+    "Covariance and risk",
+    "Risk for variances nine and four and covariance −3. The full position a = 1 has variance seven."
+  ],
+  "33": [
+    "Conditioning on a group",
+    "Conditional rates of one quarter and three quarters combine to an overall rate of one half."
+  ],
+  "34": [
+    "Moment generating functions",
+    "The transform of a fair sign has a horizontal tangent at zero. Its slope there is the mean."
+  ],
+  "35": [
+    "Area and cumulative probability",
+    "A two-minute window under a uniform density on [2,8]. The highlighted area is its probability."
+  ],
+  "36": [
+    "Moments of a rising density",
+    "The rising density gives greater weight to the right end. Its mean lies beyond the midpoint."
+  ],
+  "37": [
+    "Waiting for the first arrival",
+    "A higher arrival rate gives a smaller probability of still waiting at every positive time."
+  ],
+  "38": [
+    "Quantiles and extremes",
+    "The maps x² and √x exchange the input and output coordinates on the unit interval."
+  ],
+  "39": [
+    "The normal curve",
+    "The standard normal density is symmetric around zero. The shading spans one scale unit on each side."
+  ],
+  "40": [
+    "The gamma family",
+    "Two unit-rate gamma densities. Increasing the shape shifts mass toward larger observations."
+  ],
+  "41": [
+    "Bounding rare events",
+    "All of the positive mass in the long-delay event sits exactly at the threshold of twelve minutes."
+  ],
+  "42": [
+    "A weak law of large numbers",
+    "For variance 1/4 and tolerance 1/20, the guarantee 100/n reaches 1/20 at n = 2000."
+  ],
+  "43": [
+    "Finite Markov chains",
+    "The server can stay in its current state or switch. Each pair of outgoing probabilities sums to one."
+  ],
+  "44": [
+    "Equilibrium and convergence",
+    "Starting idle, the gap to the stationary busy probability shrinks by a factor of four per inspection."
+  ],
+  "45": [
+    "Reversible sampling",
+    "Equal accepted mass moves in both directions although the two acceptance probabilities differ."
+  ],
+  "46": [
+    "A walk between barriers",
+    "A walker starting at two moves left or right with equal probability until reaching an endpoint."
+  ]
+}

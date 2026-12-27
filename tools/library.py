@@ -211,7 +211,13 @@ def resources(b, chapter=0):
                 '<a href="https://github.com/AItoBit/math-books/blob/main/Year%203/Semester%201/'
                 'Equations.md">Statements and proofs</a>',
             ])
-    elif m in {"NonlinearDynamics", "AlgebraicTopology", "FunctionalAnalysis", "SamplingTechniques"}:
+    elif m == "AlgebraicTopology":
+        pg = b['pages'][chapter-1] if chapter else b['pages'][0]
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        links.extend([f'<a href="{root}study/{m}/?page={pg}">Study mode</a>',
+                      f'<a href="{root}verification/{m}/{anchor}">Proof index</a>',
+                      f'<a href="{root}verification/{m}/{m}_Project.zip">Complete Lean project</a>'])
+    elif m in {"NonlinearDynamics", "FunctionalAnalysis", "SamplingTechniques"}:
         pg = b['pages'][chapter-1] if chapter else b['pages'][0]
         links.append(f'<a href="{root}study/{m}/?page={pg}">Study mode</a>')
     if m == "NonlinearDynamics":

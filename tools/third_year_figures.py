@@ -35,6 +35,13 @@ EXTRA = {
 
 # Additional plates are indexed by chapter so that all editions share the same data.
 PLATES = {
+    ("Topology", 3): ("A common width", "Three rectangles cover the vertical segment over x. Their horizontal intervals have a common open intersection, shown in gold. Its product with the segment stays in the union."),
+    ("Topology", 5): ("A basic cylinder", "Rows represent four binary sequences. The two highlighted columns impose the tests x₁ = 1 and x₃ = 0. Only rows A and C pass. Dots stand for unrestricted later coordinates."),
+    ("Topology", 10): ("A puncture in an interval", "The open set consists of two intervals. Its closure fills the middle point and adds both endpoints. All three of these points are on the boundary."),
+    ("Topology", 13): ("Connected slices around a hole", "Outside the removed rectangle every point can reach the fixed row or column by varying one coordinate. The drawing shows two possible routes in the plane."),
+    ("Topology", 14): ("A choice of middle vertex", "A forbidden point rules out the upper broken line. The lower route avoids it. Moving the middle vertex along the transverse line supplies a continuum of choices."),
+    ("Topology", 16): ("Forgetting a coordinate", "Projection sends each column to one point. The labels show a measurement that is constant down each fiber, so the bottom row determines the entire measurement."),
+    ("Topology", 17): ("Two scales at a center", "The distance from x to p is below r, and the distance from p to q is below δ, with δ at most r. The larger ball about x contains q."),
     ("Equations", 18): ("A return after half a period",
                         "The curves y = c sin t separate at π/2 and meet again at π. A second "
                         "reading at π cannot distinguish the three initial velocities."),
@@ -92,7 +99,83 @@ def drawing(module):
     def arc(x, y, radius):
         line([(x + radius*cos(j*pi/64), y + radius*sin(j*pi/64)) for j in range(129)], SEA)
 
-    if module.startswith("FourierCh"):
+    if module == "Topology3":
+        for x1,x2,y1,y2 in [(70,250,10,57),(134,360,46,99),(197,296,88,133)]:
+            line([(x1,y1),(x2,y1),(x2,y2),(x1,y2),(x1,y1)], SEA, 1.4, "#eaf6f3")
+        line([(197,18),(250,18),(250,125),(197,125),(197,18)],"#c89732",1,"#fae7ad")
+        line([(222,18),(222,125)],INK,2.5)
+        for y in (18,125):
+            dot(222,y,INK)
+        label(218,141,"x")
+        label(267,26,"first rectangle",SEA)
+        label(370,74,"second",SEA)
+        label(306,121,"third",SEA)
+    elif module == "Topology5":
+        for j in (1,3):
+            x=106+j*38
+            line([(x-12,5),(x+18,5),(x+18,139),(x-12,139),(x-12,5)],GRID,1,"#edf7f5")
+        for r,row in enumerate(["0123456", "1100110", "0010001", "0100101", "0111001"]):
+            y=21+r*27
+            if r:
+                label(62,y,"ABCD"[r-1])
+                label(385,y,"pass" if r in (1,3) else "fail",SEA if r in (1,3) else RUST)
+            else:
+                label(43,y,"Index")
+            for j,bit in enumerate(row):
+                label(106+j*38,y,bit,SEA if j in (1,3) else INK)
+            label(365,y,"…")
+    elif module == "Topology10":
+        for j,name in enumerate(["Open set","Closure","Boundary"]):
+            y=30+j*42
+            label(28,y+4,name)
+            line([(115,y),(410,y)],GRID,1)
+            if j<2:
+                line([(148,y),(378,y)],SEA,3.5)
+            for x in (148,263,378):
+                dot(x,y,RUST if j==2 else SEA,4.4,"#ffffff" if j==0 else RUST if j==2 else SEA)
+    elif module == "Topology13":
+        line([(46,8),(404,8),(404,137),(46,137),(46,8)],GRID,1)
+        line([(176,40),(278,40),(278,96),(176,96),(176,40)],RUST,1.3,"#f9e7df")
+        label(207,72,"A × B",RUST)
+        line([(96,8),(96,137)],SEA,1.5)
+        line([(46,115),(404,115)],SEA,1.5)
+        for x,y,points in [(345,67,[(345,115),(96,115)]),(222,22,[(96,22),(96,115)])]:
+            line([(x,y),*points],INK,2.4)
+            dot(x,y,INK)
+        dot(96,115,SEA,4)
+        label(105,107,"base",SEA)
+    elif module == "Topology14":
+        line([(225,3),(225,141)],GRID,1.3)
+        for y,tone in [(16,RUST),(129,SEA)]:
+            line([(65,72),(225,y),(385,72)],tone,1.8)
+            dot(225,y,tone)
+        dot(145,44,RUST,4.5)
+        label(82,31,"excluded",RUST)
+        label(238,130,"admissible",SEA)
+        for x,name in [(65,"a"),(385,"b")]:
+            dot(x,72,INK)
+            label(x-3,88,name)
+    elif module == "Topology16":
+        for x,value,color in [(145,"2",SEA),(225,"5",RUST),(305,"3",INK)]:
+            line([(x,15),(x,120)],GRID,1.5)
+            for y in (16,45,74,122):
+                dot(x,y,color,4)
+                label(x+12,y+4,value,color)
+            line([(x-4,98),(x,104),(x+4,98)],color,1.6)
+        label(32,49,"X × Y")
+        label(32,126,"X")
+        label(356,102,"projection")
+    elif module == "Topology17":
+        for y,start,end,tone,name in [(28,39,399,INK,"2r"),(68,129,309,SEA,"r"),(108,210,350,RUST,"δ")]:
+            line([(start,y),(end,y)],tone,2.4)
+            for x in [start,end]:
+                dot(x,y,tone,3.5,"#ffffff")
+            label(10,y+4,name,tone)
+        for x,name,y in [(219,"x",28),(280,"p",68),(332,"q",108)]:
+            line([(x,16),(x,121)],GRID,1)
+            dot(x,y,INK)
+            label(x-3,138,name)
+    elif module.startswith("FourierCh"):
         panel(int(module[9:]), line, dot, label, (INK, SEA, RUST, GRID))
     elif module.startswith("Curves") and module[6:].isdigit():
         plate(int(module[6:]), line, dot, label, arc, INK, SEA, RUST, GRID)

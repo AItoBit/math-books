@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The vertical section at x has height d − c inside the base and zero outside. The left and lower endpoints are excluded.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<rect x="121" y="42" width="242" height="111" fill="#C6E9E2"/>
+<path d="M53.00 180.00L440.00 180.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M68.00 193.00L68.00 22.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M363.00 153.00L363.00 42.00" stroke="#006D68" stroke-width="2"/>
+<path d="M121.00 42.00L363.00 42.00" stroke="#006D68" stroke-width="2"/>
+<path d="M121.00 153.00L125.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M129.00 153.00L133.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M137.00 153.00L141.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M145.00 153.00L149.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M153.00 153.00L157.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M161.00 153.00L165.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M169.00 153.00L173.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M177.00 153.00L181.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M185.00 153.00L189.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M193.00 153.00L197.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M201.00 153.00L205.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M209.00 153.00L213.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M217.00 153.00L221.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M225.00 153.00L229.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M233.00 153.00L237.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M241.00 153.00L245.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M249.00 153.00L253.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M257.00 153.00L261.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M265.00 153.00L269.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M273.00 153.00L277.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M281.00 153.00L285.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M289.00 153.00L293.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M297.00 153.00L301.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M305.00 153.00L309.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M313.00 153.00L317.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M321.00 153.00L325.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M329.00 153.00L333.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M337.00 153.00L341.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M345.00 153.00L349.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M353.00 153.00L357.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M361.00 153.00L365.00 153.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 153.00L121.00 149.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 145.00L121.00 141.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 137.00L121.00 133.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 129.00L121.00 125.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 121.00L121.00 117.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 113.00L121.00 109.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 105.00L121.00 101.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 97.00L121.00 93.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 89.00L121.00 85.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 81.00L121.00 77.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 73.00L121.00 69.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 65.00L121.00 61.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 57.00L121.00 53.00" stroke="#006D68" stroke-width="1.2"/>
+<path d="M121.00 49.00L121.00 45.00" stroke="#006D68" stroke-width="1.2"/>
+<text x="121" y="198" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">a</text>
+<text x="211" y="198" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">x</text>
+<text x="363" y="198" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">b</text>
+<text x="48" y="156" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">c</text>
+<text x="48" y="45" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">d</text>
+<path d="M211.00 153.00L211.00 42.00" stroke="#B6432C" stroke-width="3"/>
+<circle cx="211" cy="153" r="4" stroke="#B6432C" stroke-width="1.2" fill="#F3F7F6"/>
+<circle cx="211" cy="42" r="4" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="280" y="101" font-family="sans-serif" font-size="13" fill="#B6432C" font-weight="600" text-anchor="middle">height d − c</text>
+</svg>

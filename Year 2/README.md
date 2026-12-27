@@ -1,6 +1,6 @@
 # Year 2
 
-The six courses contain **106 lessons, 429 named proofs and 220 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises.
+The six courses contain **118 lessons, 618 named proofs and 362 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises.
 
 [All books](../README.md) · [How to verify](https://aitobit.github.io/math-books/MathBooks/Verification/) · [Proof index](../Verification.md)
 

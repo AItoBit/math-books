@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Subtracting x² sends the graph to height zero. The point (2, 5) keeps its first coordinate and moves to (2, 1).</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M14.00 172.00L185.00 172.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M94.00 191.00L94.00 23.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M278.00 172.00L449.00 172.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M358.00 191.00L358.00 23.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M20.40 39.75L23.60 51.00" stroke="#006D68" stroke-width="2"/>
+<path d="M23.60 51.00L26.80 61.75" stroke="#006D68" stroke-width="2"/>
+<path d="M26.80 61.75L30.00 72.00" stroke="#006D68" stroke-width="2"/>
+<path d="M30.00 72.00L33.20 81.75" stroke="#006D68" stroke-width="2"/>
+<path d="M33.20 81.75L36.40 91.00" stroke="#006D68" stroke-width="2"/>
+<path d="M36.40 91.00L39.60 99.75" stroke="#006D68" stroke-width="2"/>
+<path d="M39.60 99.75L42.80 108.00" stroke="#006D68" stroke-width="2"/>
+<path d="M42.80 108.00L46.00 115.75" stroke="#006D68" stroke-width="2"/>
+<path d="M46.00 115.75L49.20 123.00" stroke="#006D68" stroke-width="2"/>
+<path d="M49.20 123.00L52.40 129.75" stroke="#006D68" stroke-width="2"/>
+<path d="M52.40 129.75L55.60 136.00" stroke="#006D68" stroke-width="2"/>
+<path d="M55.60 136.00L58.80 141.75" stroke="#006D68" stroke-width="2"/>
+<path d="M58.80 141.75L62.00 147.00" stroke="#006D68" stroke-width="2"/>
+<path d="M62.00 147.00L65.20 151.75" stroke="#006D68" stroke-width="2"/>
+<path d="M65.20 151.75L68.40 156.00" stroke="#006D68" stroke-width="2"/>
+<path d="M68.40 156.00L71.60 159.75" stroke="#006D68" stroke-width="2"/>
+<path d="M71.60 159.75L74.80 163.00" stroke="#006D68" stroke-width="2"/>
+<path d="M74.80 163.00L78.00 165.75" stroke="#006D68" stroke-width="2"/>
+<path d="M78.00 165.75L81.20 168.00" stroke="#006D68" stroke-width="2"/>
+<path d="M81.20 168.00L84.40 169.75" stroke="#006D68" stroke-width="2"/>
+<path d="M84.40 169.75L87.60 171.00" stroke="#006D68" stroke-width="2"/>
+<path d="M87.60 171.00L90.80 171.75" stroke="#006D68" stroke-width="2"/>
+<path d="M90.80 171.75L94.00 172.00" stroke="#006D68" stroke-width="2"/>
+<path d="M94.00 172.00L97.20 171.75" stroke="#006D68" stroke-width="2"/>
+<path d="M97.20 171.75L100.40 171.00" stroke="#006D68" stroke-width="2"/>
+<path d="M100.40 171.00L103.60 169.75" stroke="#006D68" stroke-width="2"/>
+<path d="M103.60 169.75L106.80 168.00" stroke="#006D68" stroke-width="2"/>
+<path d="M106.80 168.00L110.00 165.75" stroke="#006D68" stroke-width="2"/>
+<path d="M110.00 165.75L113.20 163.00" stroke="#006D68" stroke-width="2"/>
+<path d="M113.20 163.00L116.40 159.75" stroke="#006D68" stroke-width="2"/>
+<path d="M116.40 159.75L119.60 156.00" stroke="#006D68" stroke-width="2"/>
+<path d="M119.60 156.00L122.80 151.75" stroke="#006D68" stroke-width="2"/>
+<path d="M122.80 151.75L126.00 147.00" stroke="#006D68" stroke-width="2"/>
+<path d="M126.00 147.00L129.20 141.75" stroke="#006D68" stroke-width="2"/>
+<path d="M129.20 141.75L132.40 136.00" stroke="#006D68" stroke-width="2"/>
+<path d="M132.40 136.00L135.60 129.75" stroke="#006D68" stroke-width="2"/>
+<path d="M135.60 129.75L138.80 123.00" stroke="#006D68" stroke-width="2"/>
+<path d="M138.80 123.00L142.00 115.75" stroke="#006D68" stroke-width="2"/>
+<path d="M142.00 115.75L145.20 108.00" stroke="#006D68" stroke-width="2"/>
+<path d="M145.20 108.00L148.40 99.75" stroke="#006D68" stroke-width="2"/>
+<path d="M148.40 99.75L151.60 91.00" stroke="#006D68" stroke-width="2"/>
+<path d="M151.60 91.00L154.80 81.75" stroke="#006D68" stroke-width="2"/>
+<path d="M154.80 81.75L158.00 72.00" stroke="#006D68" stroke-width="2"/>
+<path d="M158.00 72.00L161.20 61.75" stroke="#006D68" stroke-width="2"/>
+<path d="M161.20 61.75L164.40 51.00" stroke="#006D68" stroke-width="2"/>
+<path d="M164.40 51.00L167.60 39.75" stroke="#006D68" stroke-width="2"/>
+<circle cx="158" cy="47" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="159" y="30" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">(2, 5)</text>
+<path d="M158.00 72.00L158.00 47.00" stroke="#B6432C" stroke-width="1.2"/>
+<path d="M284.00 172.00L432.00 172.00" stroke="#006D68" stroke-width="2"/>
+<path d="M422.00 172.00L422.00 147.00" stroke="#B6432C" stroke-width="1.2"/>
+<circle cx="422" cy="147" r="3.5" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<text x="422" y="132" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">(2, 1)</text>
+<text x="96" y="196" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">graph</text>
+<text x="357" y="196" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">zero slice</text>
+<text x="236" y="87" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">subtract x²</text>
+<path d="M200.00 106.00L271.00 106.00" stroke="#162F43" stroke-width="1.8"/>
+<path d="M271.00 106.00L263.90 102.31" stroke="#162F43" stroke-width="1.8"/>
+<path d="M271.00 106.00L263.90 109.69" stroke="#162F43" stroke-width="1.8"/>
+</svg>

@@ -794,7 +794,7 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 | 10. Filling a puncture | [Read chapter](https://aitobit.github.io/math-books/read/complex-analysis/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=10) | [Lean source](MathBooks/ComplexAnalysis.lean#L1328) |
 | 11. Residues and higher derivatives | [Read chapter](https://aitobit.github.io/math-books/read/complex-analysis/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=11) | [Lean source](MathBooks/ComplexAnalysis.lean#L1411) |
 | 12. Boundary values and open images | [Read chapter](https://aitobit.github.io/math-books/read/complex-analysis/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=12) | [Lean source](MathBooks/ComplexAnalysis.lean#L1491) |
-| 13. Growth at infinity and polynomial roots | [Read chapter](https://aitobit.github.io/math-books/read/complex-analysis/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=13) | [Lean source](MathBooks/ComplexAnalysis.lean#L1599) |
+| 13. Growth at infinity and polynomial roots | [Read chapter](https://aitobit.github.io/math-books/read/complex-analysis/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexAnalysis/?chapter=13) | [Lean source](MathBooks/ComplexAnalysis.lean#L1635) |
 
 ## Measure and Integration
 

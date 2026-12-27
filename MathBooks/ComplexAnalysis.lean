@@ -1370,8 +1370,8 @@ theorem filled_quotient {f : ℂ → ℂ} {U : Set ℂ} {a : ℂ} (hU : U ∈ �
 
 /-!
 Example. For the square at a, the missing value is 2a. Away from a factor the
-difference of squares, giving z+a. At a this polynomial has precisely the derivative
-computed in Chapter 2.
+difference of squares, giving z+a. Evaluating z+a at z = a gives 2a, the derivative
+of the square at a computed in Chapter 2.
 -/
 
 theorem square_filling {z a : ℂ} (h : z ≠ a) :
@@ -1533,9 +1533,13 @@ theorem boundary_stability {U : Set ℂ} {f g : ℂ → ℂ} {ε : ℝ} {w : ℂ
     ‖f w - g w‖ ≤ ε :=
   boundary_bound (f := f - g) (w := w) hU (hf.sub hg) he hw
 
-theorem sharp_constant_error (ε : ℝ) (he : 0 ≤ ε) :
-    ‖(ε : ℂ) - 0‖ = ε := by
-  rw [sub_zero, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg he]
+theorem sharp_constant_error (U : Set ℂ) (ε : ℝ) (he : 0 ≤ ε) :
+    ∃ f g : ℂ → ℂ, DiffContOnCl ℂ f U ∧ DiffContOnCl ℂ g U ∧
+      (∀ z ∈ frontier U, ‖f z - g z‖ ≤ ε) ∧ (∀ z ∈ closure U, ‖f z - g z‖ = ε) := by
+  have eq : ‖(ε : ℂ) - 0‖ = ε := by
+    rw [sub_zero, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg he]
+  exact ⟨fun _ ↦ ε, fun _ ↦ 0, diffContOnCl_const, diffContOnCl_const,
+    fun _ _ ↦ eq.le, fun _ _ ↦ eq⟩
 
 theorem boundary_uniqueness {U : Set ℂ} {f g : ℂ → ℂ}
     (hU : Bornology.IsBounded U) (hf : DiffContOnCl ℂ f U) (hg : DiffContOnCl ℂ g U)
@@ -1583,9 +1587,6 @@ Hint. Draw the image inside a vertical line and try to fit a disc into it.
 Solution. No positive disc lies in that line, since a small horizontal displacement
 leaves it. The image of the nonempty domain cannot be open. The constant alternative
 therefore holds and both coordinates are fixed.
-
-Scope. Boundary control uses boundedness. The open mapping alternative uses ambient
-open subsets, including when U itself is not open.
 -/
 
 theorem fixed_real_part {U : Set ℂ} {f : ℂ → ℂ} {b : ℝ}
@@ -1593,12 +1594,47 @@ theorem fixed_real_part {U : Set ℂ} {f : ℂ → ℂ} {b : ℝ}
     (ho : IsOpen U) (hc : IsConnected U) : ∃ w, ∀ z ∈ U, f z = w :=
   hf.eq_const_of_re_eq_const hr ho hc
 
+/-!
+Exercise. Holomorphic f and g have equal real parts on a connected open set U.
+Describe f−g. Does equality of the functions at one point suffice for equality on U?
+
+Hint. Apply the workshop to the difference.
+
+Solution. The real part of f−g is zero. By the workshop this analytic difference
+is a constant, necessarily of the form ti with t real. Agreement at one point
+forces this constant to vanish, giving equality on U.
+
+Scope. Boundary control uses boundedness. The open mapping alternative uses ambient
+open subsets, including when U itself is not open.
+-/
+
+theorem imaginary_ambiguity {U : Set ℂ} {f g : ℂ → ℂ}
+    (ho : IsOpen U) (hc : IsConnected U)
+    (hf : DifferentiableOn ℂ f U) (hg : DifferentiableOn ℂ g U)
+    (hr : ∀ z ∈ U, (f z).re = (g z).re) :
+    ∃ t : ℝ, ∀ z ∈ U, f z - g z = t * Complex.I := by
+  have hd : AnalyticOnNhd ℂ (fun z ↦ f z - g z) U :=
+    fun z hz ↦ (hf.analyticOnNhd ho z hz).sub (hg.analyticOnNhd ho z hz)
+  have he : ∀ z ∈ U, (f z - g z).re = 0 :=
+    fun z hz ↦ by rw [Complex.sub_re, hr z hz, sub_self]
+  obtain ⟨t, ht⟩ := hd.eq_re_add_const_mul_I_of_re_eq_const he ho hc
+  exact ⟨t, fun z hz ↦ by simpa only [Complex.ofReal_zero, zero_add] using ht z hz⟩
+
+theorem recover_from_real_part {U : Set ℂ} {f g : ℂ → ℂ} {a : ℂ}
+    (ho : IsOpen U) (hc : IsConnected U)
+    (hf : DifferentiableOn ℂ f U) (hg : DifferentiableOn ℂ g U)
+    (hr : ∀ z ∈ U, (f z).re = (g z).re) (ha : a ∈ U) (he : f a = g a) :
+    EqOn f g U := by
+  obtain ⟨t, ht⟩ := imaginary_ambiguity ho hc hf hg hr
+  intro z hz
+  exact sub_eq_zero.mp ((ht z hz).trans ((ht a ha).symm.trans (sub_eq_zero.mpr he)))
+
 open Asymptotics Bornology
 
 /-!
 ## 13. Growth at infinity and polynomial roots
 
-[Read chapter 13](books/ComplexAnalysis.pdf#page=40)
+[Read chapter 13](books/ComplexAnalysis.pdf#page=41)
 
 An entire function has a power series at each point. How can we tell when the
 series at zero stops? Chapter 11 lets us use circles of arbitrarily large radius.
@@ -1684,7 +1720,7 @@ theorem repeated_root (z : ℂ) : (z - Complex.I) ^ 2 = 0 ↔ z = Complex.I := b
   rw [pow_two, mul_eq_zero, or_self, sub_eq_zero]
 
 /-!
-[Check the declaration index](books/ComplexAnalysis.pdf#page=42)
+[Check the declaration index](books/ComplexAnalysis.pdf#page=43)
 
 -/
 

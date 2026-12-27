@@ -262,10 +262,7 @@ class Edition:
                 lines.append(line)
         if not lines:
             return
-        limit = 43
-        if self.module == "ComplexAnalysis" and len(lines) > 40:
-            limit = 15
-        self.need(min(len(lines), limit) * 11.5 + 21)
+        self.need(min(len(lines), 43) * 11.5 + 21)
         for k, name in DECL.findall(v):
             self.index.append((self.n, k, name, self.p))
         while lines:

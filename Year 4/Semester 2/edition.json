@@ -13,7 +13,7 @@
     "pdf": "dd4e01dcab8ea366d454254de1803d6a97c7101ebad0fe453390a7a87b1d4e2c"
   },
   "ComplexAnalysis": {
-    "pages": 45,
+    "pages": 46,
     "chapters": [
       4,
       7,
@@ -27,11 +27,11 @@
       34,
       36,
       38,
-      40
+      41
     ],
-    "verification": 42,
-    "source": "a52712a68d30a8758dda650317af44c3e996392557c6bb7b79b13fc442d1dc36",
-    "pdf": "12961299fb10341f0ce2cb61d4184487f2c986919995d819d4ed2a6264810365",
+    "verification": 43,
+    "source": "111235ede51fab722f4f0447ef5a9fa9d5f9f9ef41986aa2feb51e31cc29f46d",
+    "pdf": "3e02609cc13723fffb90210d991c7805467fdd38558fd70ad92933918245aba5",
     "declarations": {
       "squared_modulus_product": 4,
       "squared_modulus_parallelogram": 4,
@@ -88,7 +88,7 @@
       "SubmeanOn": 22,
       "submean_add": 22,
       "submean_max": 22,
-      "submean_uniform_limit": 23,
+      "submean_uniform_limit": 24,
       "factors_through_exponential": 25,
       "period_int_combination": 25,
       "entire_doubly_periodic_constant": 27,
@@ -123,17 +123,19 @@
       "second_derivative_estimate": 37,
       "boundary_bound": 38,
       "boundary_stability": 38,
-      "sharp_constant_error": 38,
+      "sharp_constant_error": 39,
       "boundary_uniqueness": 39,
       "local_minimum": 39,
       "open_image_alternative": 39,
-      "fixed_real_part": 39,
-      "polynomial_growth": 40,
-      "entire_finite_limit": 40,
-      "polynomial_root": 41,
-      "quadratic_roots": 41,
-      "distinct_imaginary_roots": 41,
-      "repeated_root": 41
+      "fixed_real_part": 40,
+      "imaginary_ambiguity": 40,
+      "recover_from_real_part": 40,
+      "polynomial_growth": 41,
+      "entire_finite_limit": 41,
+      "polynomial_root": 42,
+      "quadratic_roots": 42,
+      "distinct_imaginary_roots": 42,
+      "repeated_root": 42
     }
   },
   "MeasureIntegration": {

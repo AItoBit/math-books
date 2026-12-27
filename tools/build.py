@@ -15,6 +15,7 @@ from urllib.request import urlopen
 from urllib.parse import urlsplit
 import year4
 import check_linear
+import first_year
 import linear_site
 import catalog
 import library
@@ -189,7 +190,7 @@ if __name__ == "__main__":
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
     modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
-                     | set(check_linear.dependencies()))
+                     | set(check_linear.dependencies()) | set(first_year.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
     linear_report = check_linear.check()
@@ -206,6 +207,7 @@ if __name__ == "__main__":
     stage_sources()
     stage_courses(OUT, report)
     linear_site.stage(OUT, linear_report)
+    first_year.publish(OUT)
     for module, volume in report["books"].items():
         route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
         BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))

@@ -62,7 +62,7 @@ BOOKS = {
     "LinearOptimization": ("LinearOptimization.pdf", 19, 13),
     "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 222, 23),
     "FunctionalAnalysis": ("FunctionalAnalysis_Lean4.pdf", 151, 16),
-    "NonlinearDynamics": ("NonlinearDynamics_Lean4.pdf", 146, 15),
+    "NonlinearDynamics": ("NonlinearDynamics_Lean4.pdf", 161, 15),
     "SamplingTechniques": ("SamplingTechniques_Lean4.pdf", 113, 12),
 }
 
@@ -70,7 +70,7 @@ BOOKS = {
 STUDY = {
     "AlgebraicTopology": "0931137c56ca95550cb91b589b8afa1b4e8c19568459a633627ee9a26027673e",
     "FunctionalAnalysis": "f1aed39b92c18108cee1182f423211690abac3168bb51d3cc703e171f4590498",
-    "NonlinearDynamics": "4a0b7e5c521c1ac1897d672bdf20ffc10608b3a98401bcbb165672e47f3ff344",
+    "NonlinearDynamics": "72f19d703a738c2088919e23f13b92ee4034bd549a9db7dc5d0a171818e2b1ad",
     "SamplingTechniques": "f0583b3d4c0288e5a97ab7507750f26666aac304fde70aef1e2ab42df5a53bb6",
 }
 
@@ -115,7 +115,7 @@ def stage_sources():
             target = OUT / "study" / module
             target.mkdir(parents=True, exist_ok=True)
             with ZipFile(archive) as project:
-                lean = project.read(f"{module}/{module}.lean")
+                lean = project.read(f"{module}/Reading.lean" if module == "NonlinearDynamics" else f"{module}/{module}.lean")
                 html = project.read(f"{module}/{module}_Study.html").decode("utf-8")
             # A chapter or exercise can open at its corresponding PDF page.
             start = "present(8,false);"

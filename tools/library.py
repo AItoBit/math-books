@@ -208,6 +208,11 @@ def resources(b, chapter=0):
     elif m in {"NonlinearDynamics", "AlgebraicTopology", "FunctionalAnalysis", "SamplingTechniques"}:
         pg = b['pages'][chapter-1] if chapter else b['pages'][0]
         links.append(f'<a href="{root}study/{m}/?page={pg}">Study mode</a>')
+    if m == "NonlinearDynamics":
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        links.extend([f'<a href="{root}verification/{m}/{anchor}">Proof index</a>',
+                      f'<a href="{root}verification/{m}/Reading.lean" download>Native Verso file</a>',
+                      f'<a href="{root}verification/{m}/{m}_Project.zip" download>Full project</a>'])
     return "\n".join(links)
 
 
@@ -402,6 +407,9 @@ def build(out: Path, books: dict):
         if module == "TopologySeminar":
             import seminar_site
             chapters = seminar_site.stage(out, chapters)
+        if module == "NonlinearDynamics":
+            import dynamics
+            chapters = dynamics.stage(out, chapters)
         image = cover(b, pos)
         if module == "MeasureIntegration":
             import measure_reader

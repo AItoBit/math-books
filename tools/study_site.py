@@ -6,7 +6,7 @@ import re
 import shutil
 from zipfile import ZipFile
 
-from third_year_figures import EXTRA, FIGURES, svg
+from third_year_figures import EXTRA, FIGURES, TOPOLOGY_ART, svg
 from third_year import ROOT
 
 
@@ -18,7 +18,11 @@ def stage_courses(out, data):
     with ZipFile(package) as archive:
         (study / "index.html").write_bytes(archive.read("Year3/Year3_Study.html"))
         recorded = json.loads(archive.read("Year3/axioms.json"))
-        if {"MathBooks." + n: a for n, a in recorded.items()} != data["axioms"]:
+        saved = {"MathBooks." + n: a for n, a in recorded.items()}
+        if saved != data["axioms"]:
+            for name, deps in sorted(data["axioms"].items()):
+                if saved.get(name) != deps:
+                    print("Rechecked", name, json.dumps(deps), flush=True)
             raise ValueError("The study reader has stale axiom reports")
         for m in books:
             file = "MathBooks/" + m + ".lean"
@@ -101,6 +105,12 @@ def stage_courses(out, data):
             if m in EXTRA and i == EXTRA[m][0]:
                 resources += (f'<figure class="study-figure"><img src="books/{m}Panel.svg" '
                               f'alt="{escape(EXTRA[m][1])}"><figcaption>{escape(EXTRA[m][2])}</figcaption></figure>')
+            if m == "Topology" and i in TOPOLOGY_ART:
+                key, title, detail = TOPOLOGY_ART[i]
+                filename = f"Topology{key}.svg"
+                (out / "books" / filename).write_text(svg("Topology" + key), encoding="utf-8")
+                resources += (f'<figure class="study-figure"><img src="books/{filename}" '
+                              f'alt="{escape(title)}"><figcaption>{escape(detail)}</figcaption></figure>')
             return match[0] + "<!-- year3:start -->" + resources + "<!-- year3:end -->"
 
         html,count = re.subn(r"</h2>", annotate, html)

@@ -5,7 +5,7 @@
 | Volume | Chapters | Results | PDF | Lean | Practice |
 | --- | ---: | ---: | --- | --- | --- |
 | [Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/) | 14 | 120 | [58 pages](Probability.pdf) | [Source](../../MathBooks/Probability.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0) |
-| [General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/) | 15 | 155 | [69 pages](Topology.pdf) | [Source](../../MathBooks/Topology.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0) |
+| [General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/) | 17 | 175 | [87 pages](Topology.pdf) | [Source](../../MathBooks/Topology.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0) |
 | [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/MathBooks/Loops/) | 12 | 85 | [47 pages](Loops.pdf) | [Source](../../MathBooks/Loops.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Loops/0) |
 | [Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/) | 16 | 97 | [47 pages](Equations.pdf) | [Source](../../MathBooks/Equations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0) |
 
@@ -28,21 +28,23 @@
 
 ## General Topology
 
-1. [Sets, witnesses and diagonal arguments](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=1) · [PDF p. 4](Topology.pdf#page=4) · [6 results](https://aitobit.github.io/math-books/verification/#Topology-1)
-2. [Open sets, closure and continuity](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=2) · [PDF p. 7](Topology.pdf#page=7) · [6 results](https://aitobit.github.io/math-books/verification/#Topology-2)
-3. [Connected sets and compact sets](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=3) · [PDF p. 10](Topology.pdf#page=10) · [8 results](https://aitobit.github.io/math-books/verification/#Topology-3)
-4. [Countability and separation](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=4) · [PDF p. 13](Topology.pdf#page=13) · [7 results](https://aitobit.github.io/math-books/verification/#Topology-4)
-5. [Compactness in arbitrary products](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=5) · [PDF p. 16](Topology.pdf#page=16) · [6 results](https://aitobit.github.io/math-books/verification/#Topology-5)
-6. [Metrization and locally finite covers](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=6) · [PDF p. 19](Topology.pdf#page=19) · [6 results](https://aitobit.github.io/math-books/verification/#Topology-6)
-7. [Completeness and spaces of functions](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=7) · [PDF p. 23](Topology.pdf#page=23) · [6 results](https://aitobit.github.io/math-books/verification/#Topology-7)
-8. [Baire category and dimension zero](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=8) · [PDF p. 26](Topology.pdf#page=26) · [5 results](https://aitobit.github.io/math-books/verification/#Topology-8)
-9. [Calculus of images and inverse images](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=9) · [PDF p. 29](Topology.pdf#page=29) · [16 results](https://aitobit.github.io/math-books/verification/#Topology-9)
-10. [Detecting boundaries and separating points](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=10) · [PDF p. 36](Topology.pdf#page=36) · [13 results](https://aitobit.github.io/math-books/verification/#Topology-10)
-11. [Assembling continuous maps](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=11) · [PDF p. 41](Topology.pdf#page=41) · [18 results](https://aitobit.github.io/math-books/verification/#Topology-11)
-12. [Recognizing separations](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=12) · [PDF p. 47](Topology.pdf#page=47) · [16 results](https://aitobit.github.io/math-books/verification/#Topology-12)
-13. [Products, fibers and components](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=13) · [PDF p. 53](Topology.pdf#page=53) · [9 results](https://aitobit.github.io/math-books/verification/#Topology-13)
-14. [Intermediate values and paths](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=14) · [PDF p. 57](Topology.pdf#page=57) · [13 results](https://aitobit.github.io/math-books/verification/#Topology-14)
-15. [Components and their neighborhoods](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=15) · [PDF p. 61](Topology.pdf#page=61) · [20 results](https://aitobit.github.io/math-books/verification/#Topology-15)
+1. [Sets, witnesses and diagonal arguments](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=1) · [PDF p. 4](Topology.pdf#page=4) · [7 results](https://aitobit.github.io/math-books/verification/#Topology-1)
+2. [Open sets, closure and continuity](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=2) · [PDF p. 7](Topology.pdf#page=7) · [7 results](https://aitobit.github.io/math-books/verification/#Topology-2)
+3. [Connected sets and compact sets](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=3) · [PDF p. 10](Topology.pdf#page=10) · [9 results](https://aitobit.github.io/math-books/verification/#Topology-3)
+4. [Countability and separation](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=4) · [PDF p. 14](Topology.pdf#page=14) · [8 results](https://aitobit.github.io/math-books/verification/#Topology-4)
+5. [Compactness in arbitrary products](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=5) · [PDF p. 18](Topology.pdf#page=18) · [7 results](https://aitobit.github.io/math-books/verification/#Topology-5)
+6. [Metrization and locally finite covers](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=6) · [PDF p. 22](Topology.pdf#page=22) · [6 results](https://aitobit.github.io/math-books/verification/#Topology-6)
+7. [Completeness and spaces of functions](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=7) · [PDF p. 26](Topology.pdf#page=26) · [6 results](https://aitobit.github.io/math-books/verification/#Topology-7)
+8. [Baire category and dimension zero](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=8) · [PDF p. 30](Topology.pdf#page=30) · [5 results](https://aitobit.github.io/math-books/verification/#Topology-8)
+9. [Calculus of images and inverse images](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=9) · [PDF p. 34](Topology.pdf#page=34) · [16 results](https://aitobit.github.io/math-books/verification/#Topology-9)
+10. [Detecting boundaries and separating points](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=10) · [PDF p. 41](Topology.pdf#page=41) · [13 results](https://aitobit.github.io/math-books/verification/#Topology-10)
+11. [Assembling continuous maps](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=11) · [PDF p. 47](Topology.pdf#page=47) · [18 results](https://aitobit.github.io/math-books/verification/#Topology-11)
+12. [Recognizing separations](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=12) · [PDF p. 53](Topology.pdf#page=53) · [16 results](https://aitobit.github.io/math-books/verification/#Topology-12)
+13. [Products, fibers and components](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=13) · [PDF p. 59](Topology.pdf#page=59) · [9 results](https://aitobit.github.io/math-books/verification/#Topology-13)
+14. [Intermediate values and paths](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=14) · [PDF p. 64](Topology.pdf#page=64) · [13 results](https://aitobit.github.io/math-books/verification/#Topology-14)
+15. [Components and their neighborhoods](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=15) · [PDF p. 69](Topology.pdf#page=69) · [20 results](https://aitobit.github.io/math-books/verification/#Topology-15)
+16. [Identifications and inverse maps](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=16) · [PDF p. 75](Topology.pdf#page=75) · [8 results](https://aitobit.github.io/math-books/verification/#Topology-16)
+17. [One scale for an entire compact set](https://aitobit.github.io/math-books/MathBooks/Topology/?chapter=17) · [PDF p. 79](Topology.pdf#page=79) · [7 results](https://aitobit.github.io/math-books/verification/#Topology-17)
 
 ## Loops, Surfaces and Coverings
 

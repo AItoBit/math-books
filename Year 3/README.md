@@ -1,13 +1,13 @@
 # Third-year mathematics
 
-These nine English volumes span eight courses. Topology continues from general spaces to loops, surfaces and coverings. Across both semesters there are 122 chapters, 927 named Lean results, 170 exercises and 108 workshops. Each exercise and workshop has a hint and a worked solution.
+These nine English volumes span eight courses. Topology continues from general spaces to loops, surfaces and coverings. Across both semesters there are 124 chapters, 947 named Lean results, 174 exercises and 110 workshops. Each exercise and workshop has a hint and a worked solution.
 
 Choose [Semester 1](Semester%201) or [Semester 2](Semester%202) for chapter links. On each chapter page the footer takes you to the scope note, the declaration index and the verification instructions. The online [proof index](https://aitobit.github.io/math-books/verification/) lists the axioms reported by Lean for each result.
 
 | Volume | Chapters | Results | PDF | Lean | Practice |
 | --- | ---: | ---: | --- | --- | --- |
 | [Probability and Measure](https://aitobit.github.io/math-books/MathBooks/Probability/) | 14 | 120 | [58 pages](Semester%201/Probability.pdf) | [Source](../MathBooks/Probability.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Probability/0) |
-| [General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/) | 15 | 155 | [69 pages](Semester%201/Topology.pdf) | [Source](../MathBooks/Topology.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0) |
+| [General Topology](https://aitobit.github.io/math-books/MathBooks/Topology/) | 17 | 175 | [87 pages](Semester%201/Topology.pdf) | [Source](../MathBooks/Topology.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Topology/0) |
 | [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/MathBooks/Loops/) | 12 | 85 | [47 pages](Semester%201/Loops.pdf) | [Source](../MathBooks/Loops.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Loops/0) |
 | [Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/) | 16 | 97 | [47 pages](Semester%201/Equations.pdf) | [Source](../MathBooks/Equations.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0) |
 | [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/) | 13 | 106 | [52 pages](Semester%202/Curves.pdf) | [Source](../MathBooks/Curves.lean) | [Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0) |
@@ -18,6 +18,7 @@ Choose [Semester 1](Semester%201) or [Semester 2](Semester%202) for chapter link
 
 ## Reading routes
 
+- **Descent and uniform estimates**. Read General Topology 1–5, 7, 11 and 13, then [quotient maps](https://aitobit.github.io/math-books/read/topology/16/) and [compact metric sets](https://aitobit.github.io/math-books/read/topology/17/). Test which conclusions survive without compactness.
 - **From open sets to coverings**. Start with General Topology 1–5. Then use Loops 1, 2 and 5 to compare local neighborhoods with global path lifting.
 - **From a wire to a Fourier series**. Use Differential Equations 3, 5 and 10–11, then Fourier Analysis 1–3. Return to Numerical Analysis 6 for the finite grid.
 - **From a test result to a decision**. Follow Probability 1–3, then Statistical Inference 1, 5–9. Compare conditioning on an observation with controlling errors over repetitions.
@@ -36,6 +37,8 @@ Run the commands in the [build guide](../README.md#build-the-web-edition) from t
 ~~~sh
 python tools/print_courses.py FONT_DIRECTORY Probability
 ~~~
+
+After editing Topology, generate its PDF with the volume name `Topology`. Run `lake build` and `python tools/third_year.py`, followed by `python tools/rebuild_topology.py` to refresh the offline pages, sources and verification tables. Then run `python tools/catalog.py` to update the chapter links.
 
 Omit the volume name to regenerate all nine PDFs and their page maps. The build compares source and PDF digests before linking them.
 

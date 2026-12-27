@@ -1,4 +1,15 @@
-# First-year mathematics reviews
+# Mathematics reviews
+
+## Discrete Mathematics and Smooth Manifolds
+
+The reviews use the original pagination at commit [fd23d63](https://github.com/AItoBit/math-books/tree/fd23d6388ad2efb88bce896b50d4818b75527a36). The replacement books keep their existing paths. Recommendations for extending the syllabus are recorded separately from implemented proofs.
+
+| Page review | Original pages | Revised text | Formal source |
+| --- | ---: | --- | --- |
+| [Discrete Mathematics](Discrete-213.md) | 213 | [Third edition](../Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf) | [Lean and Verso](../MathBooks/Discrete.lean) |
+| [Smooth Manifolds](Smooth-Manifolds.md) | 41 | [Revised edition](../Year%204/Semester%202/SmoothManifolds.pdf) | [Lean and Verso](../MathBooks/SmoothManifolds.lean) |
+
+## Earlier first-year mathematics reviews
 
 The page references in these two reports identify the [edition reviewed](https://github.com/AItoBit/math-books/tree/3423ef3c82db3797e6fd0526381cb4e44d1a6f6c). Each row describes an addition, a cut or relocation, and a revision or check. The reports preserve the original pagination. Use the section headings to find the corresponding passages after reflow.
 

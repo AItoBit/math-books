@@ -12,6 +12,7 @@ public import Mathlib.Geometry.Manifold.WhitneyEmbedding
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.LinearAlgebra.SymplecticGroup
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
@@ -35,14 +36,32 @@ How can a curve have a velocity before we have chosen coordinates for the space 
 Start with a change of coordinates, follow a velocity through that change and then ask which
 quantities remain unchanged. Our running example is a family of parabolas in the plane.
 
-The first route follows coordinates through chapters 1 to 6, then fields and flows in 8 and 9.
-For integration, follow 3 with 10 to 18. For symmetries, connect 7 and 9 with 19 to 22.
-The assumed background is linear algebra, multivariable calculus and point-set topology.
+Reading routes. For a first pass, read chapters 1 to 5, then 8, 9 and 19. Follow
+the parameter in the cover drawing through chapters 2 and 3. In chapter 5 switch the
+axes. By chapter 19 a single coordinate change turns a family of orbits into lines.
+
+For integration, read 1 to 4, then 10 to 18. For symmetry, read 1 to 4, 7 to 9, 15
+and 19 to 22. Chapter 6 is an excursion into dimension and measure. In a workshop,
+cover the hint and solution until you can name the first calculation to try.
+
+Prerequisites. We use linear algebra, multivariable calculus and point-set topology.
+The existence theorems use results about smooth cutoffs, dimension and differential
+equations. Each use is identified where it occurs.
 
 We use real scalars. A differential is a linear map between tangent spaces. A one-form
-eats one tangent vector at a specified point. In Lean, I and J specify the local models,
+assigns a number to a tangent vector at a specified point. In Lean, I and J specify the local models,
 ∞ denotes smoothness of every finite order and mfderiv takes the manifold derivative.
 The cases below spell out all extra conditions used in each argument.
+
+Notation. For a map f from M to N, read mfderiv I J f x as a continuous linear map
+from the tangent space at x to the tangent space at f(x). The next argument is a
+vector at x. Read an arrow as a function type, and ∀ as “for every”. In the code,
+a name in braces is an input that Lean can often infer from its use.
+
+Exercise. Projection sends (u,v) to u. What is its kernel? What happens if we
+double its output? Hint. Solve for a zero reading. Solution. The kernel consists of
+the pairs (0,v). Doubling leaves this kernel unchanged since twice a real number
+can vanish only if the number is zero. Chapter 4 returns to this example.
 -/
 
 open Function Set MeasureTheory
@@ -56,6 +75,13 @@ open scoped Manifold ContDiff
 A smooth manifold is a Hausdorff space with a countable base, covered by charts onto
 open Euclidean sets. A chart is a homeomorphism on its domain. On overlaps the coordinate
 changes must be smooth in both directions. The collection of charts is called an atlas.
+Hausdorff means that distinct points have disjoint neighborhoods. A countable base
+is a countable family of open sets from which all open sets arise by unions.
+
+If a has domain U and b has domain V, the transition b ∘ a⁻¹ goes from a(U ∩ V)
+to b(U ∩ V). On that source a⁻¹ lands in V, so applying b is legitimate. In Lean
+an open partial homeomorphism carries functions on the whole ambient types. Its
+inverse identities are guaranteed only on the specified source and target.
 
 Lemma. Suppose a point lies in the domains of charts a and b. Changing from a-coordinates
 to b-coordinates and back recovers its a-coordinates.
@@ -88,12 +114,39 @@ theorem coordinates_determine_point (a : OpenPartialHomeomorph M E) {p q : M}
     _ = a.symm (a q) := congrArg a.symm h
     _ = q := a.left_inv hq
 
+/-!
+Workshop. A map of a street may give the same corner three different addresses.
+Let p belong to the domains of three charts a, b and c. Starting at a(p), change to
+b and then to c. Does this give the same answer as going straight to c?
+
+Hint. Keep each inverse next to the map it cancels. The source of a transition is the
+image under the first chart of the common domain, not its entire coordinate space.
+
+Solution. The inverse of a takes a(p) to p. Thus the middle chart receives a point in
+its source and its inverse recovers p from b(p). The final address is c(p), which is
+also the direct answer. This is the cocycle identity on a triple overlap. Membership
+in the source of c gives meaning to the final address. The cancellation itself needs
+only membership for a and b, which is why the equality below has two hypotheses.
+
+Example. Suppose the first address is x, the second is 2x+1 and the third is 3x−4.
+The middle address u decodes to (u−1)/2. Substitution in the third address gives
+3((2x+1−1)/2)−4 = 3x−4. Notice that the subtraction precedes the division.
+-/
+
+theorem transition_cocycle (a b c : OpenPartialHomeomorph M E) {p : M}
+    (ha : p ∈ a.source) (hb : p ∈ b.source) :
+    c (b.symm (b (a.symm (a p)))) = c (a.symm (a p)) := by
+  rw [a.left_inv ha, b.left_inv hb]
+
+theorem affine_addresses (x : ℝ) :
+    3 * ((2 * x + 1 - 1) / 2) - 4 = 3 * x - 4 := by ring
+
 end Charts
 
 /-!
 ## 2. Smooth maps and observations
 
-[Read chapter 2](books/SmoothManifolds.pdf#page=5)
+[Read chapter 2](books/SmoothManifolds.pdf#page=6)
 
 A map is smooth if its expressions in local coordinates have continuous derivatives of
 all orders. We choose charts around the input and its image, shrinking the input domain
@@ -101,7 +154,9 @@ until the map lands inside the output chart.
 
 Theorem. A composite of smooth maps is smooth. Proof. Use the same intermediate chart
 for the output of the first map and the input of the second. Its inverse cancels on the
-overlap. The resulting expression is a composite of smooth maps of Euclidean variables,
+overlap. More precisely, for charts a, b and c at x, f(x) and g(f(x)), compose
+b ∘ f ∘ a⁻¹ with c ∘ g ∘ b⁻¹, in that order. On the common neighborhood b⁻¹ ∘ b
+is the identity. The resulting expression is a composite of smooth maps of Euclidean variables,
 so the ordinary chain rule at each order applies. Mathlib packages this as ContMDiff.comp.
 
 Exercise. A sensor measures a smooth real function on the target. Is its reading along
@@ -136,23 +191,54 @@ theorem continuous_reading {f : M → N} {u : N → ℝ}
   (smooth_composition hf hu).continuous
 
 /-!
+Example. A camera follows the point (t,t²). What does a sensor measuring height see?
+A map to a product is smooth when its two components are smooth. Here the first
+component is the identity. Multiplying it by itself gives the second. Projection
+onto height therefore yields the smooth function t ↦ t². This argument works at
+the vertex too, where describing the horizontal coordinate by a square root would
+force a choice of branch.
+
+Exercise. Can height recover the parameter? Hint. Compare opposite times.
+Solution. The heights at 1 and −1 are both 1, but the first coordinates differ.
+Thus the sensor loses information even though the path keeps the parameter.
+-/
+
+noncomputable def parabola (t : ℝ) : ℝ × ℝ := (t, t ^ 2)
+
+theorem parabola_smooth : ContDiff ℝ ∞ parabola := by
+  unfold parabola
+  fun_prop
+
+theorem height_reading : ContDiff ℝ ∞ (fun t : ℝ ↦ (parabola t).2) := by
+  exact contDiff_snd.comp parabola_smooth
+
+theorem height_loses_time :
+    (parabola 1).2 = (parabola (-1)).2 ∧ parabola 1 ≠ parabola (-1) := by
+  norm_num [parabola]
+
+/-!
 ## 3. Tangent vectors and the chain rule
 
-[Read chapter 3](books/SmoothManifolds.pdf#page=6)
+[Read chapter 3](books/SmoothManifolds.pdf#page=8)
 
 On a manifold without boundary, think of a tangent vector at x as a velocity.
 Two curves through x represent the same
 velocity when their coordinate derivatives agree. A change of coordinates acts on
 velocities by its derivative. Since this action is linear, the velocities form a vector
-space at x, denoted by TangentSpace I x.
+space at x, denoted by TangentSpace I x. Indeed, the ordinary chain rule sends
+equal velocities to equal velocities in a new chart. Applying the same argument
+to the inverse transition proves the converse. Vector addition and scaling are
+therefore independent of the chosen chart.
 
 Theorem. For differentiable maps f and g, the differential of their composite sends v
 first through the differential of f at x and then through that of g at f(x).
 
 Proof. Write both coordinate maps as a constant term, a linear part and a remainder
-of smaller order than the increment. The first map changes a small increment by at
-most a constant times its size. The second remainder is therefore still of smaller
-order in the original increment. The remaining linear part is the composite in the
+of smaller order than the increment. In symbols, k = Ah + r(h), where the ratio of
+the norm of r(h) to the norm of h tends to zero. Thus for small h we have
+‖k‖ ≤ (‖A‖+1)‖h‖. Given ε positive, the second remainder at k has norm at most
+ε‖k‖ near zero. This also holds at k = 0 since that remainder is zero there.
+Substitution bounds it by ε(‖A‖+1)‖h‖. The remaining linear part is the composite in the
 stated order. The manifold chain rule performs this calculation in matching charts.
 
 Exercise. If f kills a velocity, can g restore it? Hint. Inspect the intermediate
@@ -173,12 +259,40 @@ theorem killed_velocity {f : M → N} {g : N → P} {x : M}
     mfderiv I Q (g ∘ f) x v = 0 := by
   rw [differential_chain hf hg, h, map_zero]
 
+/-!
+Workshop. Recover the tangent line on the cover without trusting the drawing.
+At time t the displacement in time h is (h,2th+h²). After removing the linear
+part h(1,2t), the error has size h². Dividing by the absolute value of h for
+nonzero h gives a quantity tending to zero. This proves that the velocity is
+(1,2t). At t = 1 the tangent has height 1+2(x−1) = 2x−1.
+
+Exercise. On which side of that line does the curve lie? Hint. Complete the square.
+Solution. Subtract the tangent height from x². The result is (x−1)², nonnegative
+for every real x and zero precisely when x = 1. This is a global property of this
+parabola. A derivative on its own describes only first-order behavior near a point.
+-/
+
+theorem parabola_velocity (t : ℝ) :
+    HasDerivAt parabola (1, 2 * t) t := by
+  have h := (hasDerivAt_id t).prodMk ((hasDerivAt_id t).pow 2)
+  simpa [parabola, id, Function.comp_def] using h
+
+theorem cover_velocity : HasDerivAt parabola (1, 2) 1 := by
+  simpa using parabola_velocity 1
+
+theorem tangent_gap (x : ℝ) :
+    x ^ 2 - (2 * x - 1) = (x - 1) ^ 2 ∧
+    2 * x - 1 ≤ x ^ 2 ∧ (x ^ 2 = 2 * x - 1 ↔ x = 1) := by
+  have e : x ^ 2 - (2 * x - 1) = (x - 1) ^ 2 := by ring
+  refine ⟨e, sub_nonneg.mp (e.symm ▸ sq_nonneg (x - 1)), ?_⟩
+  rw [← sub_eq_zero, e, sq_eq_zero_iff, sub_eq_zero]
+
 end Differential
 
 /-!
 ## 4. Immersions, submersions and split differentials
 
-[Read chapter 4](books/SmoothManifolds.pdf#page=7)
+[Read chapter 4](books/SmoothManifolds.pdf#page=10)
 
 In finite dimensions a smooth map is an immersion if each differential is injective.
 A submersion has surjective differentials. An embedding is an immersion that is also
@@ -193,16 +307,25 @@ Hint. Track the first coordinate throughout. Solution. Projection maps the pair
 formed by v and zero back to v. These maps model the tangent maps of a section
 and its projection.
 
+Definition. The support of a real function is the closure of the set where it
+is nonzero. We use the smooth cutoff lemma in its local form. Inside a chart
+around a point one can choose a smooth function with support contained in that
+chart, identically one on a smaller neighborhood of the point. In Euclidean
+coordinates one uses a bump on nested balls, restricting to the model when
+necessary. Outside the support the function vanishes on a neighborhood.
+
 Compact embedding theorem. Every compact Hausdorff smooth manifold with
 finite-dimensional model admits a smooth closed embedding into some Euclidean space.
 Proof. Cover the manifold by finitely many chart regions equipped with smooth cutoff
 functions, each supported in its chart and equal to one on a smaller region, with the
 smaller regions still covering. Record each cutoff value together with the local
-coordinates multiplied by it, extending by zero outside its chart. At any point choose
+coordinates multiplied by it, extending by zero outside its chart. Each block (ρ,ρψ) is smooth there because
+every point outside the chart has a neighborhood disjoint from the support of ρ. At any point choose
 a region where the cutoff is locally one. This block recovers the chart coordinates
 and has injective differential. Any other point with the same record has cutoff one
 there too, hence agrees in that chart. Compactness makes the continuous injection a
-closed embedding. Lean invokes the library construction of this finite cover and map.
+closed embedding. Indeed, every closed subset of the source is compact, so its
+image is compact and hence closed in the Hausdorff target. Lean invokes the library construction of this finite cover and map.
 
 Scope. The splitting test is linear. The global theorem uses compactness and gives
 existence without specifying an optimal target dimension.
@@ -235,9 +358,39 @@ theorem compact_manifold_embedding :
 end CompactEmbedding
 
 /-!
+Workshop. What is lost under a projection? For a splitting BA = id, write each
+w as A(v)+k with B(k)=0. The kernel of B is the set of vectors sent to zero.
+Try first with the horizontal inclusion and the projection. The vector (3,5)
+splits into (3,0) and (0,5). The second term is invisible to the projection.
+
+Hint. Apply B before solving for the unknowns.
+
+Solution. Any proposed decomposition forces B(w)=B(A(v))+B(k)=v. Subtracting
+A(B(w)) then forces k. Conversely B sends the difference w−A(B(w)) to zero,
+so both candidates work. This proves existence and uniqueness. In particular
+A followed by B preserves every input, while B followed by A can throw away
+an entire direction. The two maps play different roles in the embedding theorem.
+-/
+
+theorem scaled_projection_kernel (p : ℝ × ℝ) :
+    (2 * p.1 = 0 ↔ p.1 = 0) := by simp
+
+theorem split_decomposition {V W : Type*} [AddCommGroup V] [Module ℝ V]
+    [AddCommGroup W] [Module ℝ W] (A : V →ₗ[ℝ] W) (B : W →ₗ[ℝ] V)
+    (h : ∀ v, B (A v) = v) (w : W) :
+    ∃! z : V × W, w = A z.1 + z.2 ∧ B z.2 = 0 := by
+  refine ⟨(B w, w - A (B w)), ?_, ?_⟩
+  · simp [map_sub, h]
+  · rintro ⟨v, k⟩ ⟨e, hk⟩
+    change w = A v + k at e
+    change B k = 0 at hk
+    subst w
+    simp [map_add, h, hk]
+
+/-!
 ## 5. Straightening a graph
 
-[Read chapter 5](books/SmoothManifolds.pdf#page=9)
+[Read chapter 5](books/SmoothManifolds.pdf#page=13)
 
 A subset is an embedded submanifold when suitable ambient coordinates identify it
 locally with a coordinate slice. For the graph of a smooth real function f, keep the
@@ -252,8 +405,8 @@ Exercise. Check smoothness when f is smooth. Hint. Combine the two coordinate pr
 Solution. Both projections are smooth. Composing f with the first projection and adding
 or subtracting the result from the second produces smooth second components.
 
-Scope. This is a global chart of the plane for graphs. It applies, for instance, to the
-parabolas used in chapter 19 whenever their graphing function is supplied as smooth.
+Scope. This is a global chart of the plane for graphs. For chapter 19, first
+swap the axes and write x as a smooth function of y.
 -/
 
 theorem graph_coordinates (f : ℝ → ℝ) (x y : ℝ) :
@@ -267,9 +420,38 @@ theorem graph_coordinates_smooth {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) :
     contDiff_fst.prodMk (contDiff_snd.add (hf.comp contDiff_fst))⟩
 
 /-!
+Example. Apply the chart to the point (2,5) and the graph y=x². The new
+coordinates are (2,1). A height of one measures vertical displacement, which
+need not be the shortest distance to the graph.
+
+Workshop. In chapter 19 the level equation is 2x−y²=c. Here y is the free
+variable. Swap the roles of the axes and take f(y)=(c+y²)/2. Then
+2(x−f(y)) equals 2x−y²−c by expansion. Hence the level c is exactly the zero
+slice in the swapped graph chart. This also explains the factor two in the
+label used later.
+
+Exercise. Can the whole level be a graph of y over x? Hint. Try the heights
+1 and −1. Solution. Both give x=(c+1)/2, yet their heights differ. A single
+function of x would have to assign both values to this same input.
+-/
+
+theorem sample_height : (5 : ℝ) - 2 ^ 2 = 1 := by norm_num
+
+theorem swapped_height (x y c : ℝ) :
+    2 * (x - (c + y ^ 2) / 2) = 2 * x - y ^ 2 - c := by ring
+
+theorem swapped_graph_iff (x y c : ℝ) :
+    2 * x - y ^ 2 = c ↔ x = (c + y ^ 2) / 2 := by
+  constructor <;> intro h <;> linarith
+
+theorem two_heights (c : ℝ) :
+    ∃ x y z : ℝ, 2 * x - y ^ 2 = c ∧ 2 * x - z ^ 2 = c ∧ y ≠ z := by
+  refine ⟨(c + 1) / 2, 1, -1, ?_, ?_, ?_⟩ <;> norm_num <;> ring
+
+/-!
 ## 6. Why a smooth curve misses most of space
 
-[Read chapter 6](books/SmoothManifolds.pdf#page=10)
+[Read chapter 6](books/SmoothManifolds.pdf#page=15)
 
 A critical point has a differential that fails to be onto. A critical value is the
 image of such a point. Consider the case when every source tangent space has smaller
@@ -328,6 +510,31 @@ theorem volume_range_eq_zero {m n : ℕ} (hd : m < n)
   rw [← hausdorffMeasure_pi_real (ι := Fin n)]
   simpa using hz
 
+/-!
+Workshop. Could a continuously differentiable path fill a plane? An open set
+is a set that contains a ball around each of its points. A set is dense if
+every nonempty open set meets it. In the dimension bound above, the complement
+meets every nonempty open target set. In particular it meets the whole target,
+which contains zero. A point in that intersection has no preimage. This proves
+failure of surjectivity, even if the image itself happens to be dense.
+
+Exercise. Is the strict inequality essential? Hint. Keep source and target
+equal. Solution. The identity on the real line is smooth and every real number
+is its own preimage. The equality case therefore cannot be included just by
+changing the dimension inequality. The next two statements separate the
+general obstruction from this example.
+-/
+
+theorem lower_dimension_not_onto {f : E → F} (hf : ContDiff ℝ 1 f)
+    (hd : finrank ℝ E < finrank ℝ F) : ¬ Surjective f := by
+  intro h
+  obtain ⟨y, hy⟩ := (dense_complement_of_smooth_range hf hd).nonempty
+  exact hy (h y)
+
+theorem equal_dimension_example :
+    ContDiff ℝ ∞ (fun x : ℝ ↦ x) ∧ Surjective (fun x : ℝ ↦ x) :=
+  ⟨contDiff_id, fun x ↦ ⟨x, rfl⟩⟩
+
 end LowerDimensionalImages
 
 end Chapter06
@@ -336,7 +543,7 @@ end ImageBounds
 /-!
 ## 7. Translation in a Lie group
 
-[Read chapter 7](books/SmoothManifolds.pdf#page=12)
+[Read chapter 7](books/SmoothManifolds.pdf#page=18)
 
 A Lie group is a manifold with a group structure whose multiplication and inversion
 are smooth. Left translation by a fixed element a sends x to ax.
@@ -371,9 +578,28 @@ theorem unique_translation {G : Type*} [Group G] (p q : G) :
   rw [← hb, mul_assoc, mul_inv_cancel, mul_one]
 
 /-!
+Workshop. Move from p to q and then from q to r. Write T(p,q)=qp⁻¹ for the
+transporter. Which product of transporters takes p to r?
+
+Hint. The first map acts closest to p.
+
+Solution. Acting on the left gives T(q,r)T(p,q) = (rq⁻¹)(qp⁻¹).
+Associativity places q⁻¹ next to q, leaving rp⁻¹. No two factors exchange
+places. A useful check is to set r=p. The composite must be the identity,
+even when the elements fail to commute.
+-/
+
+theorem transport_composition {G : Type*} [Group G] (p q r : G) :
+    (r * q⁻¹) * (q * p⁻¹) = r * p⁻¹ := by simp [mul_assoc]
+
+theorem transport_return {G : Type*} [Group G] (p q : G) :
+    (p * q⁻¹) * (q * p⁻¹) = 1 := by
+  rw [transport_composition, mul_inv_cancel]
+
+/-!
 ## 8. Vector fields as derivations
 
-[Read chapter 8](books/SmoothManifolds.pdf#page=13)
+[Read chapter 8](books/SmoothManifolds.pdf#page=20)
 
 A smooth vector field chooses a tangent vector at every point, smoothly in local
 coordinates. Acting on a real function it takes the directional derivative at each
@@ -418,20 +644,46 @@ theorem bracket_swap (X Y : A →ₗ[ℝ] A) : bracket Y X = -bracket X Y := by
 
 theorem bracket_self (X : A →ₗ[ℝ] A) : bracket X X = 0 := sub_self (X.comp X)
 
+/-!
+Workshop. Test the Jacobi identity on an arbitrary function f. Add the three
+brackets of X with the bracket of Y and Z, cycling X, Y, Z in that order.
+Why does every term disappear?
+
+Hint. Expand from the outer bracket and use linearity on each difference.
+
+Solution. The first summand gives XYZf−XZYf−YZXf+ZYXf, with composition read
+from right to left. Cycling produces YZXf−YXZf−ZXYf+XZYf and then
+ZXYf−ZYXf−XYZf+YXZf. The six words each occur once with either sign.
+Because f was arbitrary the operator sum is zero. Only linearity was used.
+The product rule was needed earlier to stay inside the class of derivations.
+-/
+
+theorem bracket_jacobi (X Y Z : A →ₗ[ℝ] A) :
+    bracket X (bracket Y Z) + bracket Y (bracket Z X) +
+      bracket Z (bracket X Y) = 0 := by
+  ext f
+  simp only [bracket, LinearMap.add_apply, LinearMap.sub_apply,
+    LinearMap.comp_apply, map_sub, LinearMap.zero_apply]
+  abel
+
 end Derivations
 
 /-!
 ## 9. A flow with curved orbits
 
-[Read chapter 9](books/SmoothManifolds.pdf#page=14)
+[Read chapter 9](books/SmoothManifolds.pdf#page=22)
 
 An integral curve has velocity equal to the field at its current position. A flow
 assigns to time t the motion along these curves for t units of time.
 
 Theorem. On a Hausdorff manifold without boundary, a continuously differentiable
 field admits a global integral curve from every point if the same positive local
-existence time works at every point. Every global integral curve is either periodic
-with a positive period or injective, exclusively.
+existence time works at every point.
+
+Theorem. For the same regularity of the field and the same manifold assumptions,
+take any integral curve already defined on the real line. It is either periodic
+with a positive period or injective, exclusively. This second statement does
+not require a uniform time for other initial points.
 
 Proof. Restart at a time halfway to the end of the common local interval. Uniqueness
 makes the new solution agree on the overlap. Repeating in both directions covers the
@@ -448,7 +700,7 @@ At time zero this is the starting pair. Two successive time steps contribute the
 cross term st that turns the two squares into a single square. Differentiating gives
 the current second coordinate and one, as required.
 
-Scope. The existence theorem assumes a uniform positive time. The explicit polynomial
+Scope. Only the existence theorem assumes a uniform positive time. The explicit polynomial
 flow has no time restriction. Its formulas are checked for every real s and t.
 -/
 
@@ -500,9 +752,38 @@ theorem shearFlow_hasDerivAt (t : ℝ) (p : ℝ × ℝ) :
   · apply Prod.ext <;> simp [shearFlow, id]
 
 /-!
+Exercise. Can the polynomial flow return to its starting point at a later time?
+Can we undo a time step? Hint. Read the second coordinate before the first.
+
+Solution. At times s and t the second coordinates are y+s and y+t.
+If these agree, cancellation gives s=t. Thus every orbit is injectively
+parametrized. To undo a step t, apply the step −t. The addition law combines
+the two steps into one of length zero, which fixes the starting point.
+Changing t to −t gives the inverse in the other order as well.
+
+Example. Starting at (0,0) and running for two units gives (2,2).
+Running backward from there brings the point to (0,0). The horizontal motion
+depends on the evolving height, so using the initial velocity for the whole
+two units would miss the horizontal displacement.
+-/
+
+theorem shear_time_injective (p : ℝ × ℝ) :
+    Injective (fun t : ℝ ↦ shearFlow t p) := by
+  intro s t e
+  have h : p.2 + s = p.2 + t := congrArg Prod.snd e
+  exact add_left_cancel h
+
+theorem shear_reverse (p : ℝ × ℝ) (t : ℝ) :
+    shearFlow (-t) (shearFlow t p) = p ∧ shearFlow t (shearFlow (-t) p) = p := by
+  rw [← shearFlow_add, ← shearFlow_add, neg_add_cancel, add_neg_cancel, shearFlow_zero]
+
+theorem shear_two : shearFlow 2 (0, 0) = (2, 2) := by
+  norm_num [shearFlow]
+
+/-!
 ## 10. Changing frames in a vector bundle
 
-[Read chapter 10](books/SmoothManifolds.pdf#page=16)
+[Read chapter 10](books/SmoothManifolds.pdf#page=25)
 
 A vector bundle looks locally like a product of a base region and a vector space.
 A frame gives linear coordinates in each fiber. At a fixed base point, let a, b and c
@@ -534,12 +815,32 @@ theorem zero_coordinates (a : V ≃ₗ[ℝ] W) (v : V) :
     a v = 0 ↔ v = 0 := by
   rw [← a.map_zero, a.injective.eq_iff]
 
+/-!
+Workshop. Two frames report different coordinate vectors. How can an instrument
+return the same reading? Use an intrinsic linear functional φ on the fiber V.
+If a encodes vectors in W, its instrument on W must be φ after the inverse of a.
+
+Hint. Change both the instrument and its input.
+
+Solution. Start with coordinates w in frame a. The new vector in frame b is
+b(a⁻¹(w)). The new instrument decodes with b⁻¹ before applying φ. Cancelling
+the middle pair leaves φ(a⁻¹(w)), exactly the original reading. This calculation
+explains why the direction of a change on the dual space reverses. It will
+become the definition of a pullback in the next chapter.
+-/
+
+theorem frame_reading (a b : V ≃ₗ[ℝ] W) (φ : V →ₗ[ℝ] ℝ) (w : W) :
+    (φ.comp b.symm.toLinearMap) (b (a.symm w)) =
+      (φ.comp a.symm.toLinearMap) w := by
+  change φ (b.symm (b (a.symm w))) = φ (a.symm w)
+  rw [b.symm_apply_apply]
+
 end Frames
 
 /-!
 ## 11. Pulling back a covector
 
-[Read chapter 11](books/SmoothManifolds.pdf#page=17)
+[Read chapter 11](books/SmoothManifolds.pdf#page=27)
 
 A covector at x is a linear real-valued measurement on the tangent space at x. To pull a
 covector field back along f, push each test vector forward by the differential of f
@@ -604,16 +905,44 @@ theorem dual_comp {A B C : Type*} [AddCommGroup A] [Module ℝ A]
     (f : A →ₗ[ℝ] B) (g : B →ₗ[ℝ] C) (φ : C →ₗ[ℝ] ℝ) :
     φ.comp (g.comp f) = (φ.comp g).comp f := rfl
 
+/-!
+Workshop. Suppose a velocity v lies in the kernel of the differential of f at x.
+Show that every measurement pulled back along f reads zero on v. Conversely,
+if even one pulled-back measurement reads a nonzero number, what can we say?
+
+Hint. Evaluate the definition before using a chain rule.
+
+Solution. The reading is φ at f(x) applied to the pushed velocity. By assumption
+this input is zero and the functional is linear, so its value is zero. A nonzero
+reading contradicts that conclusion, hence the pushed velocity must be nonzero.
+No smooth variation of the instrument from point to point was used. We assume
+differentiability at x to give the differential its geometric meaning.
+-/
+
+theorem pullback_on_kernel {f : M → N} {x : M}
+    (_hf : MDifferentiableAt I J f x) (φ : CovectorField J N)
+    (v : TangentSpace I x) (h : mfderiv I J f x v = 0) :
+    pullCovector (I := I) (J := J) f φ x v = 0 := by
+  change φ (f x) (mfderiv I J f x v) = 0
+  rw [h, map_zero]
+
+theorem detected_velocity {f : M → N} {x : M}
+    (hf : MDifferentiableAt I J f x) (φ : CovectorField J N)
+    (v : TangentSpace I x) (h : pullCovector (I := I) (J := J) f φ x v ≠ 0) :
+    mfderiv I J f x v ≠ 0 :=
+  fun e ↦ h (pullback_on_kernel hf φ v e)
+
 end Chapter11
 
 /-!
 ## 12. Recovering a symmetric tensor from diagonal data
 
-[Read chapter 12](books/SmoothManifolds.pdf#page=19)
+[Read chapter 12](books/SmoothManifolds.pdf#page=30)
 
 A covariant tensor of order two is a bilinear real-valued form B on a tangent space.
 It is symmetric if swapping arguments leaves its value unchanged. Put q(v) equal
-to B(v,v).
+to B(v,v). A tensor field provides one such B at each base point. Here we
+fix the point throughout and vary just the tangent vectors.
 
 Lemma. For a symmetric form, twice B(u,v) equals q(u+v) minus q(u) minus q(v).
 Proof. Expand in the first argument and then in the second. The diagonal terms cancel
@@ -646,16 +975,45 @@ theorem tensor_determined_by_diagonal (B C : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
   rw [h (u + v), h u, h v, ← polarize C hc u v] at e
   linarith
 
+/-!
+Counterexample. What disappears if we drop symmetry? On the plane let A(u,v)
+equal the first coordinate of u times the second of v, minus the second of u
+times the first of v. Each term is linear in either slot for fixed other input.
+
+Proof. The diagonal is zero by commutativity of multiplication. Yet A on the
+ordered coordinate vectors is one. Thus A and the zero tensor have identical
+diagonals but are different tensors. In chapter 15 this hidden quantity returns
+as signed area.
+-/
+
+noncomputable def skewTensor : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ) →ₗ[ℝ] ℝ :=
+  (LinearMap.fst ℝ ℝ ℝ).smulRight (LinearMap.snd ℝ ℝ ℝ) -
+    (LinearMap.snd ℝ ℝ ℝ).smulRight (LinearMap.fst ℝ ℝ ℝ)
+
+theorem diagonal_loses_skew_part :
+    (∀ v, skewTensor v v = 0) ∧ skewTensor ≠ 0 := by
+  constructor
+  · intro v
+    change v.1 * v.2 - v.2 * v.1 = 0
+    ring
+  · intro h
+    have e := congrArg (fun B : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ) →ₗ[ℝ] ℝ ↦
+      B (1, 0) (0, 1)) h
+    change (1 : ℝ) * 1 - 0 * 0 = 0 at e
+    norm_num at e
+
 end Polarization
 
 /-!
 ## 13. Positive metrics and steepest ascent
 
-[Read chapter 13](books/SmoothManifolds.pdf#page=20)
+[Read chapter 13](books/SmoothManifolds.pdf#page=32)
 
 A Riemannian metric assigns a positive definite symmetric bilinear form smoothly
 to each tangent space. Pulling it back means applying a differential to both input
-vectors before measuring them.
+vectors before measuring them. Positive definiteness means that the pairing
+of each nonzero vector with itself is strictly positive. The kernel of a
+linear map consists of the vectors that it sends to zero.
 
 Theorem. A positive definite form stays positive definite under pullback exactly
 when the linear map is injective. Proof. A nonzero kernel vector would have zero
@@ -669,8 +1027,9 @@ Hint. Identify the equality case of Cauchy–Schwarz. Solution. Divide g by its
 positive norm. This produces a unit vector whose inner product with g equals that
 norm. Every other unit vector gives at most that value by Cauchy–Schwarz.
 
-Scope. The positivity test also works for nonsymmetric bilinear forms positive on
-the diagonal. The maximum calculation assumes the gradient vector is already given.
+Scope. The positivity test uses only diagonal positivity and the pointwise linear
+maps supplied by mfderiv. Smooth variation and symmetry are separate assumptions
+for a metric. The optimization starts with a given gradient.
 -/
 
 section MetricCalculations
@@ -734,17 +1093,50 @@ theorem gradient_maximizes_unit_direction {V : Type*}
       inv_mul_cancel₀ hn, one_mul]
   exact ⟨u, hu, he, fun v hv ↦ by simpa [hv, he] using real_inner_le_norm v g⟩
 
+/-!
+Exercise. Could two distinct unit vectors attain the maximum for nonzero g?
+At g equal to zero, what readings do all directions give?
+
+Hint. Measure the squared distance to the normalized gradient.
+
+Solution. Write w for g divided by its norm. Its norm is one. A maximizing
+unit vector v has inner product with g equal to the norm of g, hence inner
+product one with w. Expanding the squared distance gives 1 − 2 + 1 = 0.
+A vector of norm zero vanishes, so v equals w. For the zero gradient every
+inner product is zero. This last assertion needs no unit vector to exist.
+-/
+
+theorem unique_steepest_direction {V : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    {g v : V} (hg : g ≠ 0) (hv : ‖v‖ = 1) (hm : ⟪v, g⟫ = ‖g‖) :
+    v = ‖g‖⁻¹ • g := by
+  have hn := norm_ne_zero_iff.mpr hg
+  have hw : ‖‖g‖⁻¹ • g‖ = 1 := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg g)),
+      inv_mul_cancel₀ hn]
+  have h : ‖v - ‖g‖⁻¹ • g‖ ^ 2 = 0 := by
+    rw [norm_sub_sq_real, hv, hw, real_inner_smul_right, hm, inv_mul_cancel₀ hn]
+    norm_num
+  exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp h))
+
+theorem zero_gradient_reading {V : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] (v : V) :
+    ⟪v, (0 : V)⟫ = 0 := inner_zero_right _
+
 end Chapter13
 end MetricCalculations
 
 /-!
 ## 14. Differential forms and loss of information
 
-[Read chapter 14](books/SmoothManifolds.pdf#page=22)
+[Read chapter 14](books/SmoothManifolds.pdf#page=35)
 
 An alternating k-form at a point is a multilinear function of k tangent vectors
 which vanishes whenever two inputs agree. Pullback sends the entire list of inputs
-through the differential before evaluating the form.
+through the differential before evaluating the form. A field in this chapter
+assigns one such continuous map to each base point. Its continuity concerns
+the vector arguments. To obtain a smooth differential form one must also
+require that the coefficients in local coordinates vary smoothly.
 
 Theorem. Pullback by the identity fixes a form. For differentiable maps, pullback
 reverses composition. Pullback is linear in the form.
@@ -825,12 +1217,40 @@ theorem pullForm_injective {f : M → N} (hf : Surjective f)
   change φ (f x) (fun i ↦ mfderiv I J f x (w i)) = η (f x) (fun i ↦ mfderiv I J f x (w i)) at hval
   rwa [show (fun i ↦ mfderiv I J f x (w i)) = v from funext hw] at hval
 
+/-!
+Workshop. Suppose a differentiable map f has a differentiable section s,
+meaning that f after s is the identity on the target. Recover a target
+form from its pullback by f using only these two maps.
+
+Hint. Pull back twice and keep track of the order.
+
+Solution. Pull the observed form back along s. The composition law replaces
+the two pullbacks by one along f after s, and the identity law returns the
+original field. Consequently equal observations force equal fields.
+For a projection and a section this says to test on the selected slice.
+-/
+
+theorem section_recovers_form {f : M → N} {s : N → M}
+    (hf : MDifferentiable I J f) (hs : MDifferentiable J I s)
+    (h : f ∘ s = id) (φ : FormField J N k) :
+    pullForm (I := J) (J := I) s (pullForm (I := I) (J := J) f φ) = φ := by
+  rw [← pullForm_comp hs hf, h, pullForm_id]
+
+theorem section_pullback_injective {f : M → N} {s : N → M}
+    (hf : MDifferentiable I J f) (hs : MDifferentiable J I s)
+    (h : f ∘ s = id) :
+    Injective (pullForm (I := I) (J := J) (k := k) f) := by
+  intro φ η e
+  exact (section_recovers_form hf hs h φ).symm.trans
+    ((congrArg (pullForm (I := J) (J := I) s) e).trans
+      (section_recovers_form hf hs h η))
+
 end Chapter14
 
 /-!
 ## 15. Orientation and signed area
 
-[Read chapter 15](books/SmoothManifolds.pdf#page=24)
+[Read chapter 15](books/SmoothManifolds.pdf#page=38)
 
 An orientation of a real plane chooses one of the two signs for ordered bases.
 Use the determinant of two vectors as their signed area in a fixed oriented frame.
@@ -847,7 +1267,8 @@ vector, then use the product formula for the second question. Solution. Swapping
 interchanges the two subtracted terms. In the positive case the two factors in the
 formula are positive, so their product is positive.
 
-Scope. All three calculations are for a fixed two-dimensional tangent space.
+Scope. These are pointwise tests in one oriented plane. A global orientation
+requires compatible choices across coordinate neighborhoods.
 -/
 
 noncomputable def signedArea (u v : ℝ × ℝ) : ℝ := u.1 * v.2 - u.2 * v.1
@@ -873,9 +1294,41 @@ theorem positive_orientation {a b c d : ℝ} (h : 0 < a * d - b * c)
   exact mul_pos h huv
 
 /-!
+Exercise. Give a test on just one pair of vectors for the collapse of every
+signed area. Why must the tested pair have nonzero area?
+
+Hint. Try the ordered coordinate vectors, then try two zero vectors.
+
+Solution. Their areas before transformation are one and zero respectively.
+The first test reads off the determinant itself. If this vanishes, the
+transformation law gives zero on every pair. The second test always gives
+zero, so it cannot distinguish a singular map from the identity. More
+generally, the transformation law multiplies any initial area of zero
+by the determinant and still gives zero.
+-/
+
+theorem area_basis_test (a b c d : ℝ) :
+    signedArea (planeMap a b c d (1, 0)) (planeMap a b c d (0, 1)) = 0 ↔
+      ∀ u v, signedArea (planeMap a b c d u) (planeMap a b c d v) = 0 := by
+  constructor
+  · intro h u v
+    rw [signed_area_transform] at h ⊢
+    simp [signedArea] at h
+    rw [h, zero_mul]
+  · exact fun h ↦ h (1, 0) (0, 1)
+
+theorem zero_area_stays_zero (a b c d : ℝ) {u v : ℝ × ℝ} (h : signedArea u v = 0) :
+    signedArea (planeMap a b c d u) (planeMap a b c d v) = 0 := by
+  rw [signed_area_transform, h, mul_zero]
+
+theorem zero_pair_test (a b c d : ℝ) :
+    signedArea (planeMap a b c d (0, 0)) (planeMap a b c d (0, 0)) = 0 := by
+  exact zero_area_stays_zero a b c d (by simp [signedArea])
+
+/-!
 ## 16. Integrating an exact one-form
 
-[Read chapter 16](books/SmoothManifolds.pdf#page=25)
+[Read chapter 16](books/SmoothManifolds.pdf#page=41)
 
 A one-form is exact if it is the differential of a globally defined real function u.
 To integrate it along a path, pull the form back to the parameter line, evaluate at
@@ -887,7 +1340,9 @@ interval integrable, the integral is the final potential minus the initial poten
 Proof. Chapter 11 identifies the pulled-back one-form with the differential of the
 composite potential along the path. On the real line its value at one is the ordinary
 derivative. Apply the fundamental theorem of calculus with the stated integrability
-hypothesis. This also handles parameters in decreasing order.
+hypothesis. This also handles parameters in decreasing order. In the formal
+statement the paths and the potential are differentiable on their full
+domains. Integrability is required only on the indicated interval.
 
 Exercise. Evaluate the integral around a loop. Hint. Compare the endpoints before
 trying to integrate. Solution. The two values of the potential are equal, so the
@@ -928,17 +1383,51 @@ theorem exact_loop_integral {γ : ℝ → M} {u : M → ℝ} (a b : ℝ)
       (mvfderiv I u) t (unitVelocity t)) = 0 := by
   rw [integral_exact_covector a b hγ hu hint, loop, sub_self]
 
+/-!
+Workshop. Two paths need not have the same speed, image or parameter
+interval. What forces their integrals of a common exact one-form to agree?
+
+Hint. Match the starting points and the finishing points separately.
+
+Solution. Apply the endpoint formula twice, once on each interval. Replacing
+the endpoints of the first path by the matched endpoints of the second gives
+the same difference of potential values. No reparametrization is needed.
+Each path must satisfy its own integrability hypothesis.
+-/
+
+theorem exact_path_independence {γ η : ℝ → M} {u : M → ℝ} (a b c d : ℝ)
+    (hγ : MDifferentiable 𝓘(ℝ, ℝ) I γ) (hη : MDifferentiable 𝓘(ℝ, ℝ) I η)
+    (hu : MDifferentiable I 𝓘(ℝ, ℝ) u)
+    (h₁ : IntervalIntegrable
+      (fun t ↦ pullCovector (I := 𝓘(ℝ, ℝ)) (J := I) γ (mvfderiv I u) t (unitVelocity t))
+      volume a b)
+    (h₂ : IntervalIntegrable
+      (fun t ↦ pullCovector (I := 𝓘(ℝ, ℝ)) (J := I) η (mvfderiv I u) t (unitVelocity t))
+      volume c d)
+    (hstart : γ a = η c) (hfinish : γ b = η d) :
+    (∫ t in a..b, pullCovector (I := 𝓘(ℝ, ℝ)) (J := I) γ
+      (mvfderiv I u) t (unitVelocity t)) =
+    (∫ t in c..d, pullCovector (I := 𝓘(ℝ, ℝ)) (J := I) η
+      (mvfderiv I u) t (unitVelocity t)) := by
+  rw [integral_exact_covector a b hγ hu h₁, integral_exact_covector c d hη hu h₂,
+    hstart, hfinish]
+
 end Integrals
 
 /-!
 ## 17. Closed forms modulo exact forms
 
-[Read chapter 17](books/SmoothManifolds.pdf#page=27)
+[Read chapter 17](books/SmoothManifolds.pdf#page=44)
 
 Place three consecutive spaces of forms in a row with linear differentials d₀ and d₁.
 A form in the middle space is closed when d₁ kills it and exact when it comes from
 d₀. For a cochain complex d₁ after d₀ is zero, so every exact form is closed.
 Cohomology identifies two closed forms when their difference is exact.
+A class is the set of all representatives related by this rule. The zero
+class consists of the exact forms that are closed. For a general pair of
+linear maps the intersection of range and kernel is still a subspace, even
+if the entire range fails to lie in the kernel. We quotient by this
+intersection. Only for a complex do we call this the usual cohomology.
 
 Theorem. The class of a closed form vanishes exactly when the form is exact.
 Proof. Take the kernel of d₁ as the space of closed forms. Inside this space the
@@ -952,8 +1441,9 @@ a chosen representative. Solution. Preservation makes the induced maps well defi
 Their difference on that class is the class of the difference by linearity. The first
 result makes that class zero, and every class has a representative.
 
-Scope. Taking a preimage builds the intersection with the closed forms automatically.
-For arbitrary pairs of maps this intersection still yields the stated quotient laws.
+Scope. All quotient calculations are linear algebra. The cochain condition
+is tested separately. The construction of an exterior derivative is outside
+these calculations.
 -/
 
 section Chapter17
@@ -997,16 +1487,67 @@ theorem induced_eq_of_exact_difference
   rw [← map_sub, class_eq_zero_iff_exact]
   exact h z
 
+/-!
+Proposition. The composite differential vanishes exactly when the range of
+the first map lies in the kernel of the second. For any two closed vectors,
+their classes agree exactly when their difference is exact.
+
+Proof. Test the composite on a vector a. The result is zero precisely when
+its intermediate value belongs to the kernel. These intermediate values
+exhaust the range. For equality of classes subtract the representatives.
+The quotient map is linear, so the zero-class criterion applies.
+
+Example. Send a real number t to (t,0) and take the next map to be zero.
+Every pair is closed. Two pairs (x,y) and (u,v) represent the same class
+precisely when y equals v. Indeed, the second coordinate of an exact
+difference must be zero. Conversely when y equals v, the first coordinate
+difference x − u gives a preimage. Thus the quotient remembers the height.
+-/
+
+theorem cochain_condition (d₀ : A →ₗ[ℝ] B) (d₁ : B →ₗ[ℝ] C) :
+    d₁.comp d₀ = 0 ↔ LinearMap.range d₀ ≤ ker d₁ := by
+  constructor
+  · intro h
+    rintro _ ⟨a, rfl⟩
+    exact LinearMap.congr_fun h a
+  · intro h
+    ext a
+    exact h (show d₀ a ∈ LinearMap.range d₀ from ⟨a, rfl⟩)
+
+theorem classes_equal_iff (d₀ : A →ₗ[ℝ] B) (d₁ : B →ₗ[ℝ] C) (z w : ker d₁) :
+    (boundaries d₀ d₁).mkQ z = (boundaries d₀ d₁).mkQ w ↔
+      ∃ a, d₀ a = z.val - w.val := by
+  rw [← sub_eq_zero, ← map_sub, class_eq_zero_iff_exact]
+  rfl
+
+theorem classes_in_plane (x y u v : ℝ) :
+    let d₀ := LinearMap.inl ℝ ℝ ℝ
+    let d₁ : (ℝ × ℝ) →ₗ[ℝ] ℝ := 0
+    (boundaries d₀ d₁).mkQ ⟨(x, y), by simp [d₁]⟩ =
+      (boundaries d₀ d₁).mkQ ⟨(u, v), by simp [d₁]⟩ ↔ y = v := by
+  dsimp only
+  rw [classes_equal_iff]
+  change (∃ a : ℝ, (a, (0 : ℝ)) = (x - u, y - v)) ↔ y = v
+  constructor
+  · rintro ⟨a, h⟩
+    exact sub_eq_zero.mp (congrArg Prod.snd h).symm
+  · intro h
+    exact ⟨x - u, by rw [h, sub_self]⟩
+
 end Chapter17
 
 /-!
 ## 18. Periods and the comparison map
 
-[Read chapter 18](books/SmoothManifolds.pdf#page=29)
+[Read chapter 18](books/SmoothManifolds.pdf#page=47)
 
 A period is the integral of a closed form over a cycle. A cycle has zero boundary.
 A boundary is a cycle obtained as the boundary of a chain in the next dimension.
-Homology records cycles up to addition of boundaries.
+Homology records cycles up to addition of boundaries. A chain here is a
+formal linear combination of geometric pieces, with the boundary operation
+extended linearly. In the descent argument C denotes the cycle space, D the
+space of chains one degree higher and evaluate a linear functional on C.
+The dual of a vector space is the space of all real linear functionals on it.
 
 Lemma. Assume evaluating a form on a boundary gives the same answer as evaluating its
 exterior derivative on the original chain. A closed form then evaluates to zero on all
@@ -1021,8 +1562,9 @@ of the comparison functional contains the family and hence its entire span. Thus
 functional is zero. Injectivity forces the original class to vanish. Conversely a
 linear comparison sends zero to the zero functional.
 
-Scope. Stokes compatibility and the comparison isomorphism are explicit hypotheses.
-This proves descent and detection given those inputs.
+Scope. Descent assumes the Stokes identity. Detection assumes a comparison
+isomorphism or, in the final test, a linear injection. Constructing these
+geometric inputs is a separate problem.
 -/
 
 section Chapter18
@@ -1071,12 +1613,54 @@ theorem class_eq_zero_iff_periods_eq_zero {H K ι : Type*}
     ext z
     exact hker (show z ∈ Submodule.span ℝ (Set.range cycles) by rw [hspan]; trivial)
 
+/-!
+Counterexample. On a two-dimensional cycle space let a functional read the
+second coordinate. It gives zero on every horizontal cycle but gives one on
+the vertical unit cycle. Vanishing on a family without the spanning condition
+can therefore hide a nonzero functional.
+
+Exercise. Can we compare two classes without knowing that every functional
+is realized by a class?
+
+Hint. Apply the kernel argument to the difference of the two functionals.
+
+Solution. If the readings agree on each cycle in a spanning family, the
+difference vanishes on the span, hence everywhere. The two functionals
+are equal. Injectivity alone now identifies their classes. The reverse
+implication follows by substitution. The test only needs a linear injection.
+-/
+
+theorem horizontal_cycles_miss_height :
+    (∀ x : ℝ, (LinearMap.snd ℝ ℝ ℝ) (x, 0) = 0) ∧
+      (LinearMap.snd ℝ ℝ ℝ) (0, 1) = 1 :=
+  ⟨fun _ ↦ rfl, rfl⟩
+
+theorem periods_determine_class {H K ι : Type*}
+    [AddCommGroup H] [Module ℝ H] [AddCommGroup K] [Module ℝ K]
+    (periods : K →ₗ[ℝ] (H →ₗ[ℝ] ℝ)) (hinj : Injective periods)
+    (cycles : ι → H) (hspan : Submodule.span ℝ (Set.range cycles) = ⊤)
+    (φ ψ : K) :
+    φ = ψ ↔ ∀ i, periods φ (cycles i) = periods ψ (cycles i) := by
+  constructor
+  · rintro rfl i
+    rfl
+  · intro h
+    have hk : Submodule.span ℝ (Set.range cycles) ≤
+        LinearMap.ker (periods φ - periods ψ) := by
+      apply Submodule.span_le.mpr
+      rintro _ ⟨i, rfl⟩
+      exact sub_eq_zero.mpr (h i)
+    apply hinj
+    ext z
+    apply sub_eq_zero.mp
+    exact hk (show z ∈ Submodule.span ℝ (Set.range cycles) by rw [hspan]; trivial)
+
 end Chapter18
 
 /-!
 ## 19. A foliation by trajectories
 
-[Read chapter 19](books/SmoothManifolds.pdf#page=31)
+[Read chapter 19](books/SmoothManifolds.pdf#page=50)
 
 A line distribution assigns a one-dimensional direction to each point. We use the
 direction spanned by (y,1) at (x,y). We seek a foliation, a partition into smooth
@@ -1098,7 +1682,8 @@ inverse maps, and both are smooth since their components are polynomials. Thus t
 trajectories become the lines of constant first coordinate. Their velocities agree
 with the field by chapter 9.
 
-Scope. This constructs a single global foliation of the plane by parabolas.
+Scope. A single global coordinate change straightens this particular planar
+field. General distributions may require several charts.
 -/
 
 noncomputable def leafLabel (p : ℝ × ℝ) : ℝ := 2 * p.1 - p.2 ^ 2
@@ -1132,12 +1717,57 @@ theorem leaf_charts_smooth :
   constructor <;> fun_prop
 
 /-!
+Workshop. Relate the chart here to the graph coordinates of chapter 5.
+What is the motion in the new coordinates? Can two times take p to the
+same point q?
+
+Hint. Swap the roles of the axes. Use y as the parameter and x as the
+height. Compare x with the function sending y to half its square.
+
+Solution. Twice the height above that graph is the label. The leaf of
+label c is the graph x = (c + y²)/2 over the y-axis. The flow leaves c
+unchanged and adds time to y, hence it becomes translation. If the labels
+agree, the same-leaf criterion gives a time, and the equation q₂ = p₂ + t
+forces t = q₂ − p₂. This also proves uniqueness.
+
+Example. From (1,0) travel for two units of time. The image is (3,2).
+Both points have label two, and the flow in chart coordinates sends (2,0)
+to (2,2).
+-/
+
+theorem label_as_graph_height (x y : ℝ) :
+    leafLabel (x, y) = 2 * (x - y ^ 2 / 2) := by
+  dsimp [leafLabel]
+  ring
+
+theorem flow_in_leaf_chart (t : ℝ) (p : ℝ × ℝ) :
+    leafChart (shearFlow t p) = (leafLabel p, p.2 + t) := by
+  unfold leafChart
+  rw [flow_preserves_label]
+  rfl
+
+theorem unique_travel_time (p q : ℝ × ℝ) (h : leafLabel p = leafLabel q) :
+    ∃! t : ℝ, shearFlow t p = q := by
+  obtain ⟨t, ht⟩ := (same_leaf_iff p q).mp h
+  refine ⟨t, ht, ?_⟩
+  intro s hs
+  have he := congrArg Prod.snd (hs.trans ht.symm)
+  exact add_left_cancel (show p.2 + s = p.2 + t from he)
+
+theorem travel_from_vertex :
+    shearFlow 2 (1, 0) = (3, 2) ∧ leafChart (1, 0) = (2, 0) ∧
+      leafChart (3, 2) = (2, 2) := by
+  norm_num [shearFlow, leafChart, leafLabel]
+
+/-!
 ## 20. The exponential map and a missing matrix
 
-[Read chapter 20](books/SmoothManifolds.pdf#page=33)
+[Read chapter 20](books/SmoothManifolds.pdf#page=53)
 
 For a real matrix B the exponential is the sum of its powers divided by their
-factorials, beginning with the identity. For commuting inputs the exponential of a
+factorials, beginning with the identity. A matrix square root of M is a
+matrix C satisfying C² = M. Its entries need not be roots of individual
+entries of M. For commuting inputs the exponential of a
 sum is the product of exponentials. Indeed the binomial expansion in each degree
 gives exactly the Cauchy product of the two absolutely convergent series. For diagonal
 matrices, powers act on each diagonal entry separately, so the exponential does too.
@@ -1198,16 +1828,58 @@ theorem diagonal_not_exponential (B : Matrix (Fin 2) (Fin 2) ℝ) :
     exp B ≠ !![-2, 0; 0, -(1 / 2)] :=
   fun h ↦ diagonal_no_square_root _ ((exp_square_root B).trans h)
 
+/-!
+Exercise. How much of the obstruction survives for a general diagonal
+matrix with entries a and d? What goes wrong if the entries agree?
+
+Hint. Factor the equation for the upper right entry rather than dividing
+before checking which numbers can be zero.
+
+Solution. Assume a is negative and differs from d. A hypothetical square
+root C commutes with the diagonal matrix. Hence its upper right entry
+times d − a vanishes. The second factor is nonzero, so the upper right
+entry vanishes. The first diagonal entry of the square must now be a
+nonnegative square, contradicting a being negative. For equal entries
+the cancellation fails. In fact a quarter turn squares to the negative
+identity. This example tests the square-root obstruction alone.
+-/
+
+theorem negative_distinct_no_root {a d : ℝ} (ha : a < 0) (hne : a ≠ d)
+    (C : Matrix (Fin 2) (Fin 2) ℝ) : C ^ 2 ≠ !![a, 0; 0, d] := by
+  intro h
+  have hc : C * !![a, 0; 0, d] = !![a, 0; 0, d] * C := by
+    rw [← h, pow_two, Matrix.mul_assoc]
+  have h01 := congrArg (fun X : Matrix (Fin 2) (Fin 2) ℝ ↦ X 0 1) hc
+  simp [Matrix.mul_apply, Fin.sum_univ_two] at h01
+  have hz : C 0 1 = 0 := by
+    have hp : C 0 1 * (d - a) = 0 := by linarith
+    exact (mul_eq_zero.mp hp).resolve_right (sub_ne_zero.mpr hne.symm)
+  have h00 := congrArg (fun X : Matrix (Fin 2) (Fin 2) ℝ ↦ X 0 0) h
+  simp [pow_two, Matrix.mul_apply, Fin.sum_univ_two, hz] at h00
+  nlinarith [sq_nonneg (C 0 0)]
+
+theorem negative_distinct_not_exponential {a d : ℝ} (ha : a < 0) (hne : a ≠ d)
+    (B : Matrix (Fin 2) (Fin 2) ℝ) : exp B ≠ !![a, 0; 0, d] :=
+  fun h ↦ negative_distinct_no_root ha hne _ ((exp_square_root B).trans h)
+
+theorem quarter_turn_square :
+    (!![0, -1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ) ^ 2 = !![-1, 0; 0, -1] := by
+  apply Matrix.ext
+  simp [Fin.forall_fin_two, pow_two, Matrix.mul_apply, Fin.sum_univ_two]
+
 end Chapter20
 end MatrixFlows
 
 /-!
 ## 21. Orbit spaces and discrete symmetry
 
-[Read chapter 21](books/SmoothManifolds.pdf#page=35)
+[Read chapter 21](books/SmoothManifolds.pdf#page=56)
 
 A group action partitions a space into orbits. Give the set of orbits the quotient
-topology, in which a set is open exactly when its preimage is open.
+topology, in which a set is open exactly when its preimage is open. An orbit
+consists of all translates of one point. The projection takes each point
+to its orbit. A space is second countable if some countable collection of
+open sets forms a base, meaning every open set is a union of those sets.
 
 Theorem. If each fixed group element acts continuously, the projection to the orbit
 space is an open quotient map. It carries second countability to the quotient.
@@ -1218,7 +1890,11 @@ quotient neighborhood, lift it and take a basic neighborhood contained in the
 preimage. Its projection proves the basis property.
 
 Exercise. In a connected topological group, show that a discrete normal subgroup is
-central. Hint. Fix a subgroup element and vary the conjugating element continuously.
+central. Here normality means closure under conjugation by group elements,
+discreteness means every singleton is open in the subgroup, and centrality
+means that each subgroup element commutes with the whole group.
+
+Hint. Fix a subgroup element and vary the conjugating element continuously.
 Solution. Normality keeps the conjugates in the subgroup. Its discrete topology forces
 the continuous image of a connected space to be a singleton. Evaluating at the
 identity identifies that singleton, so conjugation fixes the element. Multiplying
@@ -1253,16 +1929,49 @@ theorem discrete_normal_commutes {G : Type*} [Group G] [TopologicalSpace G]
     g * n.val = (g * n.val * g⁻¹) * g := by simp [mul_assoc]
     _ = n.val * g := by rw [he']
 
+/-!
+Workshop. How can we test equality of two points in the orbit space
+without constructing a fundamental domain? Apply the test to a group
+acting on itself by left multiplication.
+
+Hint. Write down a group element carrying the second point to the first.
+
+Solution. Two classes coincide precisely when their representatives are
+related. Here this means that the first representative is a translate of
+the second. For group elements x and y the multiplier x times the inverse
+of y sends y to x. Every pair of representatives therefore gives the same
+class. The quotient has one point, represented by the identity.
+-/
+
+theorem orbit_classes_equal {G X : Type*} [Group G] [MulAction G X] (x y : X) :
+    Quotient.mk (MulAction.orbitRel G X) x = Quotient.mk (MulAction.orbitRel G X) y ↔
+      ∃ g : G, g • y = x := by
+  constructor
+  · intro h
+    exact MulAction.mem_orbit_iff.mp (MulAction.orbitRel_apply.mp (Quotient.exact h))
+  · intro h
+    exact Quotient.sound (MulAction.orbitRel_apply.mpr (MulAction.mem_orbit_iff.mpr h))
+
+theorem left_translation_quotient {G : Type*} [Group G] (x y : G) :
+    Quotient.mk (MulAction.orbitRel G G) x = Quotient.mk (MulAction.orbitRel G G) y := by
+  apply (orbit_classes_equal (G := G) x y).mpr
+  refine ⟨x * y⁻¹, ?_⟩
+  change x * y⁻¹ * y = x
+  rw [mul_assoc, inv_mul_cancel, mul_one]
+
 end Chapter21
 
 /-!
 ## 22. Nondegeneracy and symplectic geometry
 
-[Read chapter 22](books/SmoothManifolds.pdf#page=37)
+[Read chapter 22](books/SmoothManifolds.pdf#page=58)
 
 A symplectic form is a closed two-form whose pairing is nondegenerate at every point.
 Nondegeneracy means that a vector pairing to zero with every test vector must itself
 vanish. A subspace is isotropic when all pairs of its vectors have pairing zero.
+Closedness means that the exterior derivative of the form vanishes, as in
+chapter 17. To test nondegeneracy we can fix a base point and work entirely
+in one tangent space.
 
 Lemma. Isotropy is equivalent to vanishing of the restricted form. Proof. Two elements
 of the subspace carry their membership proofs. Conversely, package any two ambient
@@ -1275,13 +1984,17 @@ Apply this argument separately to each differential for the manifold statement.
 
 Workshop. Express preservation of the standard symplectic form as a matrix identity.
 Hint. Put all position coordinates first, then all momentum coordinates. Solution.
-With J the standard pairing matrix, transforming both vectors by Z replaces J with
-the product of the transpose of Z, J and Z. Equality with J is the symplectic group
-criterion. In the plane the same test reduces to preservation of signed area for
-determinant one by chapter 15.
+Mathlib puts the negative identity in the upper right block of J and the
+identity in the lower left. Thus the pairing of (q,p) with (r,s) is the
+dot product of p and r minus that of q and s. Transforming both vectors by
+Z replaces J with the product of the transpose of Z, J and Z. Equality
+with J is the symplectic group criterion. In the plane the pairing is the
+negative of the signed area of chapter 15. Changing the sign of J negates
+both sides of the test, leaving the same preserving matrices.
 
 Scope. These results test pointwise nondegeneracy and linear preservation.
-Closedness plays no role in the injectivity argument.
+Closedness plays no role in the injectivity argument. The matrix membership
+criterion uses the library definition of the symplectic group.
 -/
 
 section Symplectic
@@ -1319,6 +2032,11 @@ theorem mem_symplectic_group_iff {ι : Type*} [Fintype ι] [DecidableEq ι]
     Z ∈ Matrix.symplecticGroup ι ℝ ↔ Zᵀ * Matrix.J ι ℝ * Z = Matrix.J ι ℝ :=
   SymplecticGroup.mem_iff'
 
+theorem alternate_symplectic_sign {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (Z : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) :
+    Z ∈ Matrix.symplecticGroup ι ℝ ↔ Zᵀ * (-Matrix.J ι ℝ) * Z = -Matrix.J ι ℝ := by
+  rw [mem_symplectic_group_iff, mul_neg, neg_mul, neg_inj]
+
 section Manifold
 
 variable {E F H K M N : Type*}
@@ -1344,10 +2062,58 @@ theorem area_preserved_of_det_one {a b c d : ℝ} (h : a * d - b * c = 1)
     signedArea (planeMap a b c d u) (planeMap a b c d v) = signedArea u v := by
   rw [signed_area_transform, h, one_mul]
 
+/-!
+Counterexample. In chapter 13 injectivity was sufficient to preserve
+positivity. Does it suffice here to preserve nondegeneracy?
+
+Hint. Test the horizontal inclusion of the real line into the plane.
+
+Solution. The plane pairing is nondegenerate. Pairing (x,y) first with
+(0,1) and then with (1,0) reads off x and −y. But the horizontal inclusion
+is injective and every pair in its image has zero signed area. In
+particular, the image of the nonzero input one pairs to zero with every
+image vector. The restriction is degenerate.
+
+Exercise. Complete the planar test for preservation of signed area.
+If every area is preserved, apply the rule to the two coordinate vectors.
+Their area is one, so the determinant equals one. The converse is the
+transformation law proved above.
+-/
+
+theorem plane_area_nondegenerate (u : ℝ × ℝ)
+    (h : ∀ v, signedArea u v = 0) : u = 0 := by
+  apply Prod.ext
+  · simpa [signedArea] using h (0, 1)
+  · simpa [signedArea] using h (1, 0)
+
+theorem horizontal_area_zero (x y : ℝ) :
+    signedArea ((LinearMap.inl ℝ ℝ ℝ) x) ((LinearMap.inl ℝ ℝ ℝ) y) = 0 := by
+  change signedArea (x, 0) (y, 0) = 0
+  simp [signedArea]
+
+theorem horizontal_degeneracy :
+    Injective (LinearMap.inl ℝ ℝ ℝ) ∧
+      (∃ x : ℝ, x ≠ 0 ∧ ∀ y : ℝ,
+        signedArea ((LinearMap.inl ℝ ℝ ℝ) x) ((LinearMap.inl ℝ ℝ ℝ) y) = 0) := by
+  constructor
+  · exact (split_differentials (LinearMap.inl ℝ ℝ ℝ)
+      (LinearMap.fst ℝ ℝ ℝ) horizontal_splitting).1
+  · exact ⟨1, one_ne_zero, horizontal_area_zero 1⟩
+
+theorem plane_area_preservation_iff (a b c d : ℝ) :
+    (∀ u v, signedArea (planeMap a b c d u) (planeMap a b c d v) = signedArea u v) ↔
+      a * d - b * c = 1 := by
+  constructor
+  · intro h
+    have e := h (1, 0) (0, 1)
+    rw [signed_area_transform] at e
+    simpa [signedArea] using e
+  · exact area_preserved_of_det_one
+
 end Symplectic
 
 /-!
-[Check the declaration index](books/SmoothManifolds.pdf#page=39)
+[Check the declaration index](books/SmoothManifolds.pdf#page=62)
 
 -/
 

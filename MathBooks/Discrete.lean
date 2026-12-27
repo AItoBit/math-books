@@ -3,7 +3,7 @@ import Std
 /-!
 # Discrete Mathematics with Lean 4
 
-Year 1 · Semester 1 · Second edition · [Open book](books/Discrete.pdf#page=1)
+Year 1 · Semester 1 · Third edition · [Open book](books/Discrete.pdf#page=1)
 
 [Complete Lean project](verification/Discrete/Discrete.zip) · [Proof index](verification/Discrete/) · [Exercises and hints](read/discrete/)
 
@@ -19,9 +19,9 @@ Data. A function A → B takes an input of type A to an output of type B. Compos
 
 Proof methods. An implication or universal goal suggests intro. A conjunction or equivalence suggests constructor. To prove P ∧ Q from p and q, split the goal before using exact p and exact q. For a witness, supply a value and then prove its property. Cases expose the ways evidence could have been constructed. Induction adds a hypothesis for smaller inputs.
 
-Reading Lean. The symbol := introduces a definition or proof. Use rw to substitute an equality, simp to normalize a goal and rfl when both sides compute to the same term. Decide checks a decidable goal by evaluation. Omega handles linear arithmetic and grind combines several procedures. Each resulting proof term still passes through the kernel.
+Reading Lean. The symbol := introduces a definition or proof. Use rw to substitute an equality, simp to normalize a goal and rfl when both sides compute to the same term. The tactic decide checks a decidable goal by evaluation. Use omega for linear arithmetic and grind to combine several procedures. Each resulting proof term still passes through the kernel.
 
-Try the first proof. Open the complete project and locate pack. The target after constructor has two directions. After intro f p q the first goal is R. The rule f expects a pair, so supply ⟨p, q⟩. In the reverse direction apply g to the two projections of h. Swap the components experimentally, observe the type mismatch, then restore the proof.
+Try the first proof. Open the complete project and locate pack. The target after constructor has two directions. After intro f p q the first goal is R. The rule f expects a pair, so supply ⟨p, q⟩. In the reverse direction apply g to the two projections of h. Swap the two components. Lean needs P first but receives Q. Restore the original order and check that both directions close.
 
 First course. Follow Chapters 1 through 5, then counting, probability and recurrences. Study relations before graphs and trees. Finish with circuits, machines and E.6. A letter R marks a cumulative problem. Appendices A, B and C collect tools used by several chapters.
 
@@ -33,31 +33,45 @@ Working independently. Attempt each exercise before revealing a hint. In print t
 -/
 
 /-!
+Workshop · Six starting points
+
+Two choices per step. Number the top row of Pascal’s triangle zero. Its single 1 counts the empty subset. Each new item can be included or left out, so the total doubles at each step. Section 6.4 explains why row six adds to 64.
+
+Finding a second proof. Letters A through C mark the mathematical toolkit. E stands for extensions, where earlier ideas meet again. For instance, the finite-memory argument starts in 13.R, gains a counting lemma in E.4 and yields an explicit error bound in E.6.
+
+When order matters. Find MathBooks.Discrete.S1\_1.pack in MathBooks/Discrete.lean. If the rule expects evidence for P first, swapping the components tries to use a proof of Q there. Choosing P false and Q true shows exactly why that substitution cannot work in general.
+
+Reading a comparison. A Boolean equality test returns a bit, and using that bit as evidence of equality requires a law relating the test to the proposition.
+
+Opening a witness goal. Suppose the goal asks for a natural n satisfying 3n + 1 = 40. The command refine ⟨13, ?\_⟩ commits to the witness and leaves just 3·13 + 1 = 40. At that point both sides compute to the same numeral.
+
+Reproducing the live proofs. The repository pins Lean 4.36.0. From its root, run lake build MathBooks.Discrete to check the book. The proof index identifies each result by its full name, including the lesson namespace.
+-/
+
+/-!
 ## 1. Logic and proofs
 
-[Read in the PDF](books/Discrete.pdf#page=5)
+[Read in the PDF](books/Discrete.pdf#page=6)
 
 Prerequisites. Start with the notation guide. No programming experience is assumed.
 
 What would make a promise false? Starting with that question, we learn to assemble a proof from the evidence available, and to challenge it by changing the order of the quantifiers.
 
-Decide which observations break a promise. Then practise finding a witness and refuting a statement by a single counterexample.
+If a ticket is scanned, the gate opens. A scan followed by a closed gate breaks the promise. What if the gate opens without a scan? The rule only tells us what must happen after a scan.
 
-Scope. Case analysis of truth assignments is classical. Constructive arguments build the required evidence directly.
+Scope. Truth tables give a classical test. In the sensor example the safety guarantee already follows from the exposure rule alone.
 -/
 
 /-!
 ### 1.1 · What makes a conditional true?
 
-[Lesson in print](books/Discrete.pdf#page=5)
+[Lesson in print](books/Discrete.pdf#page=7)
 -/
 
 namespace MathBooks.Discrete.S1_1
 
 /-!
 A proposition is a claim for which truth or falsity makes sense. Lean gives such claims the type Prop. A proof of P ∧ Q carries evidence for both claims. A proof of P ∨ Q offers a choice of side together with its evidence, and both sides may hold. Read P → Q as a task. Whenever someone supplies evidence of P, you must return evidence of Q. A negation ¬P is the special case P → False.
-
-
 
 In the classical truth table, the pairs (true,true), (false,true) and (false,false) all satisfy the conditional. Only (true,false) breaks it. A proof of an implication gives more information than a successful test on one row. It explains how to turn any evidence for its premise into the required conclusion.
 -/
@@ -128,6 +142,12 @@ theorem noConverse :
   exact h False True (fun _ => True.intro) True.intro
 
 /-!
+The one failing row. Imagine a ticket that promises admission to its holder. Refusing admission to a ticket holder breaks the promise. Admitting someone without a ticket leaves the promise intact. The classical table describes exactly these possibilities, with ticket possession as P and admission as Q.
+
+Why an impossible premise works. A proof of False can be eliminated into any target by False.elim. Here an assumed proof of 8 < 3 contradicts arithmetic, so there is no remaining case to handle. This accounts for both rows where the premise is false.
+
+Testing the converse. Try P false and Q true. The forward rule can ignore its input and supply truth immediately. A reverse rule would turn an available proof of truth into a contradiction. This assignment settles the question before any tactic is chosen.
+
 Takeaway. An implication makes a promise only on inputs satisfying its premise. To test a proposed conditional, search first for a true premise paired with a false conclusion.
 -/
 
@@ -136,15 +156,13 @@ end MathBooks.Discrete.S1_1
 /-!
 ### 1.2 · Turning a specification into rules
 
-[Lesson in print](books/Discrete.pdf#page=7)
+[Lesson in print](books/Discrete.pdf#page=9)
 -/
 
 namespace MathBooks.Discrete.S1_2
 
 /-!
 A telescope may expose a sensor only if its shutter is open and its tracking motor is stable. In the phrase “E only if S”, S is necessary, so the arrow points from E to S. In “E if S”, S is sufficient and the arrow points the other way. For the full policy, also require exposure whenever both checks pass. A specification is satisfiable when some assignment meets all its rules. A consequence must hold on every assignment that meets them.
-
-
 
 A closed shutter and a stable motor do not permit exposure. An open shutter and a stable motor require it under the full policy. Look at these as two separate decisions. The first uses necessity and the second uses sufficiency.
 -/
@@ -218,6 +236,10 @@ theorem weakContract :
   exact h False True True (fun e => e.elim) ⟨trivial, trivial⟩
 
 /-!
+A minimal safety rule. The two policy clauses together say E ↔ (S ∧ T). To block exposure, retain only E → S ∧ T. An exposure would certify both checks, whereas a single failed check denies one of them. The trigger rule plays no role in this deduction.
+
+Two idle instruments. A closed shutter and stable motor are compatible with an idle sensor. Open the shutter while keeping the sensor idle and stability becomes impossible. In the second situation, stability would complete the pair needed by the trigger clause and force exposure.
+
 Takeaway. Separate consistency from safety. A system with impossible assumptions would prove every safety claim. The idle state supplies concrete evidence that these two clauses can coexist.
 -/
 
@@ -226,15 +248,13 @@ end MathBooks.Discrete.S1_2
 /-!
 ### 1.3 · Equivalent formulas and valid rewrites
 
-[Lesson in print](books/Discrete.pdf#page=9)
+[Lesson in print](books/Discrete.pdf#page=11)
 -/
 
 namespace MathBooks.Discrete.S1_3
 
 /-!
 Two formulas are logically equivalent if they agree for every assignment of their variables. An implication establishes only one direction. For k propositional variables under classical semantics, the truth table has 2^k rows. A proof by transforming evidence can cover every row in one argument. This often reveals whether a rewrite needs the classical principle that P ∨ ¬P holds for each proposition P.
-
-
 
 When carrying a pair through a choice, retain the shared evidence for P. A choice between Q and R determines where that evidence travels. In reverse, either branch already contains P, so no extra decision about P is needed.
 -/
@@ -310,6 +330,10 @@ theorem clause (P Q : Prop) : (P → Q) ↔ (¬P ∨ Q) := by
     exact h.elim (fun np => (np p).elim) id
 
 /-!
+Following a disjunction. In the forward proof, unpack the premise into p and a choice. If the choice gives q, return the left pair (p,q). If it gives r, return the right pair (p,r). At no point must we test whether P is true.
+
+Finding the classical step. Set Q equal to P in the clause translation. The identity rule proves P → P, so the forward direction yields ¬P ∨ P for an arbitrary proposition. This explains the appeal to excluded middle. The reverse direction simply consumes an offered alternative.
+
 Takeaway. The explicit call to Classical.em distinguishes the proof methods. A successful classical truth table need not supply a construction that decides an arbitrary proposition from its input.
 -/
 
@@ -318,15 +342,13 @@ end MathBooks.Discrete.S1_3
 /-!
 ### 1.4 · Predicates, domains and witnesses
 
-[Lesson in print](books/Discrete.pdf#page=10)
+[Lesson in print](books/Discrete.pdf#page=13)
 -/
 
 namespace MathBooks.Discrete.S1_4
 
 /-!
 A predicate on a type A is a function P from A to Prop. The expression ∀ x, P x promises evidence at any argument. The expression ∃ x, P x promises at least one witness with supporting evidence. The domain is part of the assertion. For example, “there is a least element” depends on which ordered set supplies the candidates. We use Nat for the natural numbers beginning at zero.
-
-
 
 The expression x < 3 leaves x open. Binding x over the natural numbers makes the universal statement false. Binding it over the three values 0, 1 and 2 makes it true. Domain information belongs to the assertion.
 -/
@@ -399,6 +421,10 @@ theorem sameObject {A : Type} {P Q : A → Prop}
   exact ⟨x, px, h x px⟩
 
 /-!
+Checking the domain. The natural numbers have a least element, zero. No integer is least, since subtracting one produces a smaller integer. For the bounded natural witness 13, the certificate consists of three independent checks, namely 10 < 13, 13 < 15 and 39 + 1 = 40.
+
+Keeping the same witness. On an empty type, a universal challenge never supplies an input, while an existential challenge still demands one. On a nonempty type, knowing that P and Q each hold somewhere is insufficient for a shared witness. Even and odd naturals illustrate the problem.
+
 Takeaway. For a universal claim, try an arbitrary input. For an existential claim, write the witness in the margin and list every condition it must satisfy before beginning the proof.
 -/
 
@@ -407,15 +433,13 @@ end MathBooks.Discrete.S1_4
 /-!
 ### 1.5 · Who gets to choose first?
 
-[Lesson in print](books/Discrete.pdf#page=12)
+[Lesson in print](books/Discrete.pdf#page=16)
 -/
 
 namespace MathBooks.Discrete.S1_5
 
 /-!
 Imagine a table with rows indexed by A and columns by B. A mark at (x, y) means R x y. The sentence ∀ x, ∃ y, R x y allows a fresh column after each row is chosen. The sentence ∃ y, ∀ x, R x y demands a single column filled from top to bottom. This difference reappears when choosing constants in a growth bound or a strategy in a game.
-
-
 
 In a two-row table with marks only on the diagonal, each row has a mark. A full column would have to contain both rows. A local choice may consult the row label, whereas a single column has to be fixed in advance.
 -/
@@ -494,6 +518,10 @@ theorem missingRow {A B : Type} {R : A → B → Prop}
   exact emptyRow y mark
 
 /-!
+Reading a diagonal table. Put false and true along both margins of a square table and mark equality. Each row has one mark, so the row label itself supplies a local witness. Each column has a blank, so neither column can serve both rows.
+
+The last move. Suppose a single response m = 5 is announced first. Requesting 5 already defeats it because the response must strictly exceed the request. The same strategy defeats every fixed m. With the request first, adding one always succeeds.
+
 Takeaway. When a witness depends on an earlier variable, write it as y(x). A claimed uniform witness must survive a test chosen after its value becomes known.
 -/
 
@@ -502,15 +530,13 @@ end MathBooks.Discrete.S1_5
 /-!
 ### 1.6 · Reasoning by cases and resolution
 
-[Lesson in print](books/Discrete.pdf#page=14)
+[Lesson in print](books/Discrete.pdf#page=18)
 -/
 
 namespace MathBooks.Discrete.S1_6
 
 /-!
 An inference is valid when every situation satisfying its premises also satisfies its conclusion. Modus ponens applies a rule to evidence for its premise. Modus tollens refutes the premise by refuting the resulting conclusion. Resolution eliminates an intermediate proposition from two disjunctions containing opposite signs of it. These rules can be combined into short derivations whose intermediate claims have names and can be reused.
-
-
 
 Write P and its negation on opposite sides of the page. When P is supplied, the second premise can produce R because its other branch contradicts P. When the first premise already supplies Q, the second premise is unnecessary.
 -/
@@ -581,6 +607,10 @@ theorem item {A : Type} {P Q R : A → Prop}
   exact ⟨x, (rule x px).elim (fun q => (nq q).elim) id⟩
 
 /-!
+Eliminating two alternatives. Resolving L ∨ R with ¬L ∨ G leaves R ∨ G. The next clause, ¬R ∨ G, eliminates R and leaves G ∨ G. Whichever branch is offered, the same evidence of logging is available.
+
+A witness through a rule. Let P mean a file was submitted, Q that it passed and R that it was flagged. A submitted file that failed supplies one name. Apply the general rule to that file and discard the passing branch. The name now witnesses a flag.
+
 Takeaway. In a long derivation, name an intermediate formula only after checking its exact sign. Changing ¬P ∨ R to P ∨ R removes the complementary pair needed for resolution.
 -/
 
@@ -589,15 +619,13 @@ end MathBooks.Discrete.S1_6
 /-!
 ### 1.7 · Direct proofs with parity witnesses
 
-[Lesson in print](books/Discrete.pdf#page=16)
+[Lesson in print](books/Discrete.pdf#page=19)
 -/
 
 namespace MathBooks.Discrete.S1_7
 
 /-!
 Call a natural number even when it equals twice a natural number, and odd when it is one more than twice a natural number. These definitions tell us how to start a direct proof. From evenness, extract a multiplier. To prove evenness, construct a multiplier and verify an equality. The tactic omega checks linear arithmetic on natural numbers and integers. It can verify the arithmetic once the proof has supplied the right witnesses.
-
-
 
 For odd inputs 2a + 1 and 2b + 1 the new half is a + b + 1. Keeping the formula for a witness visible makes the proof reusable when the variables acquire additional bounds.
 -/
@@ -666,6 +694,10 @@ theorem cancelEven {m n : Nat}
   exact ⟨b-a, by omega⟩
 
 /-!
+A witness and its check. The general construction sends the two odd multipliers a and b to a + b + 1. Substituting 8 and 12 gives 21. The example verifies both evenness and the separate arithmetic statement 17 + 25 = 2·21.
+
+Subtraction without loss. From m = 2a and m + n = 2b, the inequality m ≤ m + n gives 2a ≤ 2b and hence a ≤ b. Subtracting a from b is therefore safe. Equality of the multipliers gives the boundary case n = 0.
+
 Takeaway. Writing “the result is clearly even” hides the construction. When the property is an existential statement, the most informative line is often the formula for the new witness.
 -/
 
@@ -674,15 +706,13 @@ end MathBooks.Discrete.S1_7
 /-!
 ### 1.8 · Choosing a proof strategy
 
-[Lesson in print](books/Discrete.pdf#page=18)
+[Lesson in print](books/Discrete.pdf#page=22)
 -/
 
 namespace MathBooks.Discrete.S1_8
 
 /-!
 For a problem asking for exactly one answer, separate existence from uniqueness. Try to construct the candidate explicitly. Then compare two putative answers without assuming either equals your candidate. We study partitions of a natural number into two nearly equal pieces. The lower piece k should satisfy 2k ≤ n < 2(k + 1). The half-open interval assigns each boundary point to exactly one candidate.
-
-
 
 The consecutive intervals \[0,2), \[2,4) and \[4,6) assign 4 to the third interval only. The quotient is its label 2, and the remainder is its offset 0. Uniqueness depends on the open right endpoint.
 -/
@@ -761,6 +791,10 @@ theorem ordered {n m i j : Nat} (h : n ≤ m)
   omega
 
 /-!
+A shared endpoint. The interval beginning at 34 stops just before 36. The next starts at 36 and stops just before 38. Thus 35 gets the lower index 17, while 36 and 37 both get 18. The two endpoint conventions determine the unique assignment.
+
+Why zero behaves differently. Closing both ends gives two answers at 2, since the intervals starting at 0 and 2 meet there. At zero there is still only one answer. A second interval would have to start at −2, outside the permitted natural indices.
+
 Takeaway. A useful test of a uniqueness proof is to change one strict inequality into a weak one. A new counterexample often pinpoints the precise step enforcing uniqueness.
 -/
 
@@ -769,15 +803,17 @@ end MathBooks.Discrete.S1_8
 /-!
 ### 1.R · Matching a single report
 
-[Lesson in print](books/Discrete.pdf#page=20)
+[Lesson in print](books/Discrete.pdf#page=24)
+-/
+
+/-!
+Figure 1.R. One excludes the final row, where both signals fire.
 -/
 
 namespace MathBooks.Discrete.S1_R
 
 /-!
 A detector reports that exactly one of two signals is present. We model this by One P Q, which requires at least one signal and prohibits simultaneous signals. Now imagine a chain of three signals A, B and C. Two detectors watch adjacent pairs. Each true report relates two unknown propositions. The challenge is to recover information about the endpoints without committing to a particular value of the middle signal.
-
-
 
 Exactly one means that the two signals have opposite truth values. Two consecutive changes recover the starting value. The proof below derives the endpoint equivalence by following the available evidence.
 -/
@@ -854,6 +890,10 @@ theorem reconstruct {A C : Prop} (h : A ↔ C) :
            ⟨.inl na, fun t => na (h.mpr t.2)⟩⟩
 
 /-!
+All possible signal states. With the middle signal on, both neighbors must be off. With the middle signal off, both neighbors must be on. In left-to-right order the only satisfying Boolean triples are 010 and 101. Their endpoints agree even though we cannot determine either endpoint individually.
+
+An odd cycle of switches. Place the three signals around a triangle. Crossing each edge must change the bit. After two changes the original bit returns, leaving the last edge unable to change it back to itself. This is the same obstruction encountered in bipartite graphs.
+
 Takeaway. The reconstruction gives the converse of the endpoint theorem after quantifying over the hidden middle signal. This is a small example of eliminating a variable from a system of constraints.
 -/
 
@@ -862,7 +902,7 @@ end MathBooks.Discrete.S1_R
 /-!
 ## 2. Sets, functions and matrices
 
-[Read in the PDF](books/Discrete.pdf#page=23)
+[Read in the PDF](books/Discrete.pdf#page=27)
 
 Prerequisites. Use predicates, equalities and witnesses from Chapter 1.
 
@@ -876,15 +916,13 @@ Scope. Sets are predicates. The matrix calculation uses two coordinates with nat
 /-!
 ### 2.1 · Sets as membership tests
 
-[Lesson in print](books/Discrete.pdf#page=23)
+[Lesson in print](books/Discrete.pdf#page=27)
 -/
 
 namespace MathBooks.Discrete.S2_1
 
 /-!
 A set of elements of type A can be represented by its membership predicate S, with S x meaning x belongs to S. This allows membership to be a mathematical proposition even when there is no algorithm to decide it. We write Sub S T for inclusion, meaning that every member of S belongs to T. The power set of T consists of all predicates S satisfying this inclusion. In particular the empty set and T itself qualify.
-
-
 
 On a universe containing just 0 and 1, the singleton containing 1 has two subsets, the empty set and itself. The number 1 is an element of the singleton. The singleton is an element of its power set. Keeping those levels distinct prevents a type error.
 -/
@@ -940,7 +978,7 @@ Exercise 2.1.2 · Recover a set from its subsets
 
 Prove that the power set of S is included in the power set of T exactly when S is included in T.
 
-Hint. For the reverse implication choose S itself as a subset of S.
+Hint. Going forward, try S itself as a subset of S. Going back, take U ⊆ S and compose inclusions with S ⊆ T.
 -/
 
 /-!
@@ -954,7 +992,7 @@ theorem separate {A : Type} {S T : A → Prop} {x : A}
   exact tx sx
 
 /-!
-Solution 2.1.2. If every subset of S lies inside T, take the subset S itself. In reverse, start from any U contained in S. Send an arbitrary member of U through the inclusion into S and then into T.
+Solution 2.1.2. If every subset of S is a subset of T, take the subset S itself. In reverse, start from any U contained in S. Send an arbitrary member of U through the inclusion into S and then into T.
 -/
 
 theorem powerOrder {A : Type} (S T : A → Prop) :
@@ -966,6 +1004,12 @@ theorem powerOrder {A : Type} (S T : A → Prop) :
     exact st x (us x ux)
 
 /-!
+The shape of an input. In the three-row, five-column grid, the pair (1,3) selects the second row and fourth column because numbering starts at zero. A numeric matrix returns a number there. A relation on the same pair of indices returns a proposition.
+
+Subsets of a singleton. A subset of the singleton containing a either omits a and is empty, or contains a and is the whole singleton. These are the two members of its power set in classical mathematics. Equality of membership propositions becomes equality of sets by extensionality.
+
+Two levels of membership. For S contained in T, every subset of S is a subset of T by transitivity. Conversely, if every subset of S is a subset of T, choose S itself. The required proof that S is a subset of S simply returns each membership proof unchanged.
+
 Takeaway. Notice the levels. An element x belongs to S, while the set S belongs to its own power set. Lean assigns these two kinds of objects different types.
 -/
 
@@ -974,15 +1018,13 @@ end MathBooks.Discrete.S2_1
 /-!
 ### 2.2 · Combining sets through a map
 
-[Lesson in print](books/Discrete.pdf#page=25)
+[Lesson in print](books/Discrete.pdf#page=30)
 -/
 
 namespace MathBooks.Discrete.S2_2
 
 /-!
 Intersection requires membership in both sets, union in either set, and difference in the first while excluding the second. For a function f from A to B, the preimage of a subset U of B consists of those x whose output f x lies in U. The image of a subset S of A consists of outputs with at least one source in S. The number of possible sources determines which familiar identities survive.
-
-
 
 A preimage tests the same input twice. An intersection of images may introduce two unrelated inputs. This is the entire reason for the different behavior of the two operations.
 -/
@@ -1062,6 +1104,10 @@ theorem fromBoth {A B : Type} (f : A → B) (S T : A → Prop)
   exact ⟨x, ⟨sx, tz⟩, ex⟩
 
 /-!
+One output, two sources. Send both Boolean values to zero. The singleton containing true and the singleton containing false now have identical images. Their intersection is empty, so its image is empty as well. The separate image witnesses cannot be combined into one common input.
+
+A test for injectivity. Suppose images preserve intersections for every pair of subsets. If f(x) = f(z), the common output belongs to the images of both singletons. Preservation places it in the image of their intersection. That intersection must contain an input, forcing x = z.
+
 Takeaway. The logical issue is whether two existential witnesses can be merged. Preimages fix the input before either test. Computing images introduces a new witness for each test.
 -/
 
@@ -1070,15 +1116,13 @@ end MathBooks.Discrete.S2_2
 /-!
 ### 2.3 · Functions that can be undone
 
-[Lesson in print](books/Discrete.pdf#page=27)
+[Lesson in print](books/Discrete.pdf#page=32)
 -/
 
 namespace MathBooks.Discrete.S2_3
 
 /-!
 A function assigns exactly one output to each input. Injectivity means equal outputs imply equal inputs. Surjectivity means every element of the target has a preimage. A bijection satisfies both conditions. A left inverse g of f recovers each input after applying f, so g(f(x)) = x. A right inverse r supplies a preimage of each output by satisfying f(r(y)) = y. The order of evaluation decides which guarantee is available.
-
-
 
 For the successor function on natural numbers, subtraction by one recovers every input after a shift. In the other order the output zero is missed. Always write down the set on which each composite must act as the identity.
 -/
@@ -1157,6 +1201,10 @@ theorem coincide {A B : Type} (f : A → B) (g r : B → A)
     _ = r y := left (r y)
 
 /-!
+Where the inverse is free. Define g(y) = y − 3 using natural subtraction. For y = x + 3 the subtraction recovers x exactly. The other targets 0, 1 and 2 are never produced by the shift, so altering g there leaves the recovery law unchanged.
+
+Two recoveries, one inverse. A second recovery for x ↦ x + 3 could send zero to 99 and agree with subtraction elsewhere. Both recover every input. If a right inverse r also existed, evaluating a left inverse g at f(r(y)) would force g(y) = r(y) for every target.
+
 Takeaway. An inverse on the image can behave arbitrarily elsewhere. For the shift example, the values assigned to 0, 1 and 2 have no effect on left inversion.
 -/
 
@@ -1165,15 +1213,13 @@ end MathBooks.Discrete.S2_3
 /-!
 ### 2.4 · Sequences and finite sums
 
-[Lesson in print](books/Discrete.pdf#page=29)
+[Lesson in print](books/Discrete.pdf#page=34)
 -/
 
 namespace MathBooks.Discrete.S2_4
 
 /-!
 A sequence of natural numbers is a function a from Nat to Nat. We define total a n to add precisely the entries with indices 0 through n − 1. At length zero the sum is empty and equals zero. Appending entry n gives the recursive step. To prove identities for every length, establish the zero case and then derive length n + 1 from the identity at length n. Chapter 5 develops this induction principle further.
-
-
 
 A first induction. The base case checks an empty sum. The step assumes the rule at length n and appends exactly one term. Every natural length is reached by finitely many such steps. For a split after two entries, the tail of a five-term sum begins at a(2) and ends at a(4).
 -/
@@ -1249,6 +1295,10 @@ theorem oddSquares (n : Nat) :
     omega
 
 /-!
+Splitting five terms. For a(i) = 4i + 2, split the first five entries after two. The prefix contributes 2 + 6 = 8. The suffix uses original indices 2, 3 and 4, contributing 10 + 14 + 18 = 42. Together they give 50.
+
+Growing a square. The first three odd numbers total nine. To grow the resulting square from side three to side four, add three cells on one edge, three on the adjoining edge and one at the corner. The increment seven is the fourth odd number.
+
 Takeaway. A length and a last index differ by one on nonempty prefixes. Always test length zero first. It catches formulas that accidentally include the initial term in an empty sum.
 -/
 
@@ -1257,15 +1307,13 @@ end MathBooks.Discrete.S2_4
 /-!
 ### 2.5 · Cardinality and the diagonal argument
 
-[Lesson in print](books/Discrete.pdf#page=31)
+[Lesson in print](books/Discrete.pdf#page=36)
 -/
 
 namespace MathBooks.Discrete.S2_5
 
 /-!
 Two sets have equal cardinality when a bijection pairs their elements. This definition works for infinite sets, where a proper subset can have the same size as its parent. A set is countably infinite if it can be paired bijectively with Nat. An attempted enumeration of subsets of A by elements of A is a function F with a row F x for each index x. Each row is itself a membership predicate.
-
-
 
 Imagine a proposed list of all subsets indexed by the elements of A. At position i, choose the opposite membership decision from that of the proposed subset at i. A putative index for this new subset would force its own entry to disagree with itself.
 -/
@@ -1344,6 +1392,10 @@ theorem evens :
     omega
 
 /-!
+A missing row. For the initial segments indexed by 0,1,2,3, each row omits its own index. Flipping those diagonal entries includes all four indices. The same argument applies at every natural index, so the resulting set contains every natural number while each row is finite.
+
+Counting the evens. The target contains exactly the naturals with remainder zero modulo two. Doubling lands there, halving any member recovers a preimage, and halving equal doubles proves the inputs agree. These three checks establish a bijection even though the target omits every odd number.
+
 Takeaway. Diagonalization constructs the missing subset from the attempted enumeration itself. There is no need to identify a single subset omitted by every possible enumeration.
 -/
 
@@ -1352,15 +1404,13 @@ end MathBooks.Discrete.S2_5
 /-!
 ### 2.6 · Composing two-by-two transformations
 
-[Lesson in print](books/Discrete.pdf#page=33)
+[Lesson in print](books/Discrete.pdf#page=39)
 -/
 
 namespace MathBooks.Discrete.S2_6
 
 /-!
 Store a two-by-two matrix in row order as entries a, b, c, d. Its action on a column (x, y) gives the two dot products ax + by and cx + dy. A product M times N uses each row of M against each column of N. We work over Nat so that entries can count ways to move between two states. A pair of successive moves provides the reason for this multiplication rule.
-
-
 
 With natural entries and two coordinates, the first row of the composite acting on (x,y) expands to a(ex + fy) + b(gx + hy). Collect x and y to get (ae + bg)x + (af + bh)y. This is the first row of the matrix product. The second row follows with c and d.
 -/
@@ -1445,6 +1495,10 @@ theorem twoTests (m n : Mat)
   rfl
 
 /-!
+Why matrix products work. Let the first row of M be (a,b), and let N have rows (e,f) and (g,h). The first coordinate of M applied after N is a(ex + fy) + b(gx + hy). Collecting terms gives (ae + bg)x + (af + bh)y, the first row of MN acting on the column.
+
+Reading the columns. Swapping after projection gives SP with columns (0,1) and (0,0). Projecting after swapping gives PS with columns (0,0) and (1,0). The first column alone separates these products. Testing both standard inputs recovers all entries of any two-by-two matrix.
+
 Takeaway. With column vectors the rightmost matrix acts first. Reversing the order models a different process, as the swap and projection calculation shows even on two states.
 -/
 
@@ -1453,15 +1507,13 @@ end MathBooks.Discrete.S2_6
 /-!
 ### 2.R · Interleaving two sequences
 
-[Lesson in print](books/Discrete.pdf#page=35)
+[Lesson in print](books/Discrete.pdf#page=41)
 -/
 
 namespace MathBooks.Discrete.S2_R
 
 /-!
 Two instruments produce readings in a common type A. A recorder alternates their outputs, beginning with the first instrument. Can the original streams be recovered without losing any observations? Represent a stream by a function on Nat. The quotient n / 2 identifies the source index and the remainder n % 2 selects the source. We will prove that the interleaving map is a bijection between pairs of streams and single streams.
-
-
 
 Positions 0, 2 and 4 belong to the first stream, and 1, 3 and 5 belong to the second. Division by two recovers each local position. The recovery identity is another left inverse. The exercise proves the other order too.
 -/
@@ -1550,6 +1602,10 @@ theorem replay {A : Type} (s : StreamOf A) :
     exact congrArg s (by omega)
 
 /-!
+Which instrument spoke? The first four readings are 0, 7, 10 and 17. Dividing their positions by two gives source indices 0,0,1,1. The remainder chooses the instrument. Recovering both instruments shows that no input pair is lost, leaving the question of which recordings are possible.
+
+Replaying a recording. Write the recording index as n = 2q + r with r either zero or one. Separation places this reading at index q in stream r. Weaving selects precisely that location, proving every recording can be reproduced. Together with recovery this proves bijectivity.
+
 Takeaway. The two inverse identities answer distinct engineering questions. Recovery says recording loses no input. Replay says the format has no impossible output, so every stream can be decoded consistently.
 -/
 
@@ -1558,7 +1614,7 @@ end MathBooks.Discrete.S2_R
 /-!
 ## 3. Algorithms and growth
 
-[Read in the PDF](books/Discrete.pdf#page=38)
+[Read in the PDF](books/Discrete.pdf#page=44)
 
 Prerequisites. Review lists and the induction example in 2.4. For binary intervals see Appendix B.
 
@@ -1572,15 +1628,13 @@ Scope. Cost counts comparisons. Binary search assumes a monotone test with a spe
 /-!
 ### 3.1 · A search with a precise contract
 
-[Lesson in print](books/Discrete.pdf#page=38)
+[Lesson in print](books/Discrete.pdf#page=44)
 -/
 
 namespace MathBooks.Discrete.S3_1
 
 /-!
 An algorithm describes how to turn allowed inputs into a result using finitely many steps. Our first input is a natural key k and a finite list of natural numbers. The requested output is true exactly when the key occurs. The pattern \[\] denotes the empty list and x :: xs denotes a first element x followed by a list xs. Each recursive call removes this first element. The strict decrease in length guarantees termination.
-
-
 
 The empty list gives the stopping case. A mismatched head removes exactly one element, so a failed scan cannot continue forever. Induction here follows the two constructors of a list, the empty list and a head attached to a shorter list.
 -/
@@ -1660,6 +1714,12 @@ theorem chunks (k : Nat) (xs ys : List Nat) :
   rw [scanSpec, scanSpec, scanSpec, List.mem_append]
 
 /-!
+Reading the search trace. The shaded cells represent possible locations of the first failure. Probing 11 eliminates 8 through 11. Failure at 13 keeps 12 and 13, and success at 12 leaves only 13. The candidate counts are eight, four, two and one.
+
+The smallest search. Searching an empty list returns false for every key. This supplies both halves of the specification at once, since no key belongs to the empty list. For a nonempty list the target may already appear at the head, making the tail irrelevant.
+
+Success in both chunks. Split the list \[8,3,5,3\] after its second entry. Both pieces contain 3, so both scans succeed. Membership in their concatenation is an inclusive disjunction. This identity describes the answer even if an implementation stops as soon as the first chunk succeeds.
+
 Takeaway. The chunk theorem concerns answers. Running both searches in parallel can change the total work and the time to finish. Those questions require a separate cost model.
 -/
 
@@ -1668,15 +1728,13 @@ end MathBooks.Discrete.S3_1
 /-!
 ### 3.2 · Growth bounds with explicit witnesses
 
-[Lesson in print](books/Discrete.pdf#page=40)
+[Lesson in print](books/Discrete.pdf#page=47)
 -/
 
 namespace MathBooks.Discrete.S3_2
 
 /-!
 For natural-valued functions f and g, write f = O(g) when fixed natural numbers c > 0 and N exist such that f(n) ≤ c g(n) for every n ≥ N. We model this statement by Bound f g. The constant absorbs a fixed factor and the threshold discards a finite initial segment. A reverse bound as well gives the two-sided growth class Θ(g). The order of the quantifiers prevents c from growing with n.
-
-
 
 The order of choices matters. A multiplier equal to n would make a quadratic look linear, but it would change with the input. All witnesses to the eventual bound must be chosen before the input is allowed to vary.
 -/
@@ -1764,6 +1822,10 @@ theorem quadratic :
   exact (Nat.not_lt_of_ge (h n (by omega))) bad
 
 /-!
+A constant chosen too late. For each individual n, taking c = n makes n² ≤ cn true. A growth bound asks for one constant before n is revealed. Any proposed c and threshold N can be challenged at n = c + N + 1, where that inequality fails.
+
+The reverse estimate. For n ≥ 1, multiplying 1 ≤ n by n gives n ≤ n². Thus linear growth fits inside a quadratic bound with constant one and threshold one. In the opposite direction the challenge n = c + N + 1 works because multiplying by this positive n preserves strict inequality.
+
 Takeaway. The equals sign in f = O(g) is conventional. A bound has a direction. The quadratic example explains why reading it as an ordinary symmetric equality can produce false conclusions.
 -/
 
@@ -1772,15 +1834,13 @@ end MathBooks.Discrete.S3_2
 /-!
 ### 3.3 · Counting comparisons exactly
 
-[Lesson in print](books/Discrete.pdf#page=42)
+[Lesson in print](books/Discrete.pdf#page=49)
 -/
 
 namespace MathBooks.Discrete.S3_3
 
 /-!
 Use the search procedure from Section 3.1 but count one unit for each comparison of a key against a list entry. Accessing the empty list costs zero comparisons. This model isolates the difference between stopping at the first entry and inspecting every entry. The worst case for a fixed length is the largest cost among all inputs of that length. To prove such a maximum, we need both an upper bound and an input attaining it.
-
-
 
 The cost unit is a key comparison. Reading a node or returning a Boolean is not charged here. An immediate hit and a complete miss on the same long list illustrate why size alone cannot determine the cost of one particular search.
 -/
@@ -1859,6 +1919,10 @@ theorem tight (k n : Nat) :
   rw [fullMiss k _ absent, List.length_replicate]
 
 /-!
+What one unit buys. A successful comparison still costs one unit. On the singleton list \[9\], searching for 9 succeeds and searching for 8 fails, but each performs exactly one comparison. On the empty list the procedure returns immediately without comparing any entries.
+
+Attaining the maximum. With key 7, both \[2,3,7\] and \[2,3,8\] cost three comparisons. Only the first search succeeds. At every length n the upper bound rules out a cost above n, and the list of n copies of 8 attains n.
+
 Takeaway. The equality between cost and length does not imply absence. A key appearing for the first time at the last position also forces the search to inspect every entry.
 -/
 
@@ -1867,15 +1931,13 @@ end MathBooks.Discrete.S3_3
 /-!
 ### 3.R · A binary search guarantee
 
-[Lesson in print](books/Discrete.pdf#page=44)
+[Lesson in print](books/Discrete.pdf#page=52)
 -/
 
 namespace MathBooks.Discrete.S3_R
 
 /-!
 A monotone Boolean test returns true below a cut b and false from b onward. Given bounds l ≤ b ≤ r, binary search probes the midpoint m. A true answer replaces l by m + 1. A false answer replaces r by m. We give the search k rounds and make it return its current lower bound when the rounds run out. A closed interval has r − l + 1 candidate cuts, including both endpoints.
-
-
 
 There is one candidate when both endpoints agree. With N candidates a midpoint probe leaves at most the ceiling of N/2. If N is at most two to the power k and k is positive, the new bound is two to the power k − 1. The proof keeps the true cut inside this shrinking interval.
 -/
@@ -1966,6 +2028,10 @@ theorem tenProbes (test : Nat → Bool) (b : Nat)
   exact correct test b h 10 0 1023 (Nat.zero_le b) hi (by decide)
 
 /-!
+Width and number of cuts. Write w = r − l. The left interval has width equal to the integer part of w/2. When the right interval is possible, its width is w minus that integer part minus one. Both widths are below the next power-of-two budget after halving.
+
+Five possibilities, four leaves. Two yes-or-no questions have at most four answer histories, even if the second question depends on the first answer. Five possible cuts require five distinguishable histories. The failed search for cut 1 illustrates a limitation that applies to any strategy with just two probes.
+
 Takeaway. The budget concerns probes, each treated as one operation. If evaluating the test is expensive, this bound must be combined with a separate estimate for each test evaluation.
 -/
 
@@ -1974,7 +2040,7 @@ end MathBooks.Discrete.S3_R
 /-!
 ## 4. Number theory and cryptography
 
-[Read in the PDF](books/Discrete.pdf#page=47)
+[Read in the PDF](books/Discrete.pdf#page=55)
 
 Prerequisites. Use multiplication, natural quotients and the inverse maps of 2.3.
 
@@ -1988,15 +2054,13 @@ Scope. The bank theorem uses eight banks and stride three. Encoding results esta
 /-!
 ### 4.1 · Divisibility and remainders
 
-[Lesson in print](books/Discrete.pdf#page=47)
+[Lesson in print](books/Discrete.pdf#page=55)
 -/
 
 namespace MathBooks.Discrete.S4_1
 
 /-!
 A machine packs items into trays of d slots. It can pack n items exactly when n = d·k for a natural number k. We write d ∣ n and call k a witness. This definition makes sense even for d = 0. For a clock of positive size m, the state of n is its remainder n % m. Two counts are congruent modulo m if they have the same state.
-
-
 
 For d positive, division writes n uniquely as d times a quotient plus a remainder between zero inclusive and d exclusive. Divisibility asks instead for a multiplication witness. The definition of that predicate still makes sense when d is zero.
 -/
@@ -2062,6 +2126,12 @@ theorem revolutions (x m k : Nat) (_hm : 0 < m) :
   Nat.add_mul_mod_self_left x m k
 
 /-!
+Watching the clocks. Between times zero and seventeen inclusive, the first clock rings at 2,7,12,17. The second rings at 3,10,17. These lists exhibit a meeting and exclude an earlier one. The capstone explains how to predict every later meeting without listing further ticks.
+
+An inventory certificate. Fourteen batches of eighteen contain 252 items, and five batches of thirty contain 150. The sum is 402, exactly 6·67. Constructing the 67 trays directly as 14·3 + 5·5 also explains why the divisibility survives any change in the two batch counts.
+
+Zero and divisibility. The witness k = 0 gives 0 = 0·k, so zero divides zero. No choice gives 1 = 0·k, since every such product is zero. Neither calculation requires dividing by zero. A clock, in contrast, needs a positive period for its remainder to describe a position.
+
 Takeaway. Try a proof with a witness before converting to remainders. Combining known multiples is easiest in the existential form, while comparing clock readings favors the remainder form.
 -/
 
@@ -2070,15 +2140,13 @@ end MathBooks.Discrete.S4_1
 /-!
 ### 4.2 · Binary digits and a decoding algorithm
 
-[Lesson in print](books/Discrete.pdf#page=48)
+[Lesson in print](books/Discrete.pdf#page=57)
 -/
 
 namespace MathBooks.Discrete.S4_2
 
 /-!
 A natural number has a unique decomposition into twice its quotient by two plus a bit. Iterating this observation produces the low bit first. Our decoder therefore reads a list of Booleans in little-endian order. A head bit contributes either zero or one, and every remaining place value doubles. The empty word represents zero. Writing 0 or 1 for a bit is convenient on paper, while Lean keeps bits separate from natural numbers.
-
-
 
 The stored bits 1, 1, 0 in increasing order of place value represent 1 + 2 + 0 = 3. Reversing the list gives 0 + 2 + 4 = 6. Appending a high zero changes the length without changing the value.
 -/
@@ -2148,6 +2216,10 @@ theorem pad (w : List Bool) : value (w ++ [false]) = value w := by
   | cons b bs ih => simp only [List.cons_append, value, ih]
 
 /-!
+Weights in reading order. The list \[true,false,true,true\] carries weights 1,2,4,8 from left to right. Selecting the first, third and fourth weights gives 13. Reversing the convention selects weights 8,2,1 instead and gives 11. The length bound accommodates either value.
+
+Padding and shifting. The empty word and \[false\] both have value zero. More generally, a false bit appended at the high end contributes zero without moving the other weights. Putting it at the low end moves every old bit one position higher, doubling the value.
+
 Takeaway. Padding explains why value is many-to-one on variable-length words. A uniqueness theorem needs a fixed width or a convention that removes redundant high zeros.
 -/
 
@@ -2156,15 +2228,13 @@ end MathBooks.Discrete.S4_2
 /-!
 ### 4.3 · Primes and common divisors
 
-[Lesson in print](books/Discrete.pdf#page=50)
+[Lesson in print](books/Discrete.pdf#page=59)
 -/
 
 namespace MathBooks.Discrete.S4_3
 
 /-!
 Two rhythms of lengths a and b can be divided into equal blocks of size d exactly when d divides both lengths. The greatest common divisor g divides both, and every common divisor divides g. This second property gives a useful order on candidates. A prime is a natural number at least two whose positive divisors are just one and itself. The test below quantifies over 0 through p, a sufficient range since a divisor of a positive number cannot exceed it.
-
-
 
 Suppose a = qb + r. Any divisor of a and b divides the difference a − qb = r. Conversely a divisor of b and r divides qb + r = a. Repeating this reduction ends with remainder zero because the positive remainders decrease.
 -/
@@ -2232,6 +2302,10 @@ theorem uniqueGcd (g a b : Nat) (ha : g ∣ a) (hb : g ∣ b)
     (h _ (Nat.gcd_dvd_left a b) (Nat.gcd_dvd_right a b))
 
 /-!
+One Euclidean step. If a = qb + r, a divisor common to a and b divides the difference a − qb = r. Conversely, a divisor common to b and r divides qb + r = a. Thus each division preserves exactly the common divisors, while the positive divisor is replaced by a smaller remainder.
+
+Testing the endpoints. For 13, the trial divisors 2,3,4,5,6 leave remainders 1,1,1,3,1. Every candidate from 7 to 12 leaves a positive remainder because it fits exactly once. Zero fails the divisibility test, and the two remaining divisors are precisely 1 and 13.
+
 Takeaway. The universal property still singles out gcd(0,0) = 0. Every natural number divides zero, and zero itself is among the common divisors in this case.
 -/
 
@@ -2240,15 +2314,13 @@ end MathBooks.Discrete.S4_3
 /-!
 ### 4.4 · Solving a linear congruence
 
-[Lesson in print](books/Discrete.pdf#page=52)
+[Lesson in print](books/Discrete.pdf#page=61)
 -/
 
 namespace MathBooks.Discrete.S4_4
 
 /-!
 A wheel advances six stops at a time around a dial with fifteen positions. Starting at zero, when does it reach nine? Record time as a natural number x. The equation 6x ≡ 9 (mod 15) asks for all times, including those after several circuits. Dividing by a common factor requires adjusting the modulus. Here the factor three turns the problem into 2x ≡ 3 (mod 5).
-
-
 
 Five more turns add thirty stops, which are two complete revolutions. The possible remainders therefore repeat after five turns. This argument solves the specific congruence with coefficients six and fifteen.
 -/
@@ -2318,6 +2390,10 @@ theorem schedule (x : Nat) :
     omega
 
 /-!
+Reducing the dial. The congruence says 6x − 9 is an integer multiple of 15. Dividing the entire equality by three gives 2x − 3 as a multiple of five. Keeping modulus fifteen after this division would lose valid times, including x = 4.
+
+A complete schedule. The first three arrivals are at times 4,9,14. Every later arrival has quotient q on division by five and remainder four, so it equals 5q + 4. Conversely, substituting this form adds 30q to the displacement at time four, which preserves the dial reading.
+
 Takeaway. Compare a single successful time with the equivalence in the theorem. Only an argument in both directions rules out an unnoticed second family of solutions.
 -/
 
@@ -2326,7 +2402,7 @@ end MathBooks.Discrete.S4_4
 /-!
 ### 4.5 · Memory banks and periodic collisions
 
-[Lesson in print](books/Discrete.pdf#page=53)
+[Lesson in print](books/Discrete.pdf#page=63)
 -/
 
 namespace MathBooks.Discrete.S4_5
@@ -2334,13 +2410,11 @@ namespace MathBooks.Discrete.S4_5
 /-!
 Imagine a simplified processor that distributes successive words cyclically over eight memory banks. Bank zero stores addresses 0, 8, 16 and so on. A group of lanes reads one word per lane using a common base address and a constant stride. We ask when two lane indices select the same bank. This is a question about residues. The model omits hardware features such as combined reads of an identical address.
 
-
-
 With base zero, stride three gives the sequence 0, 3, 6, 1, 4, 7, 2, 5. Stride two gives 0, 2, 4, 6 twice. Shifting the base rotates the labels without changing any equality test. No timing assumption enters this model.
 -/
 
 /-!
-Figure 4.5. Only the stride-three row visits all eight banks in this window.
+Figure 4.5. At base zero, stride three visits every bank once. Stride two repeats after four lanes.
 -/
 
 def bank (base stride lane : Nat) := (base + stride * lane) % 8
@@ -2385,7 +2459,7 @@ Hint. Use the fact that reducing an index smaller than eight leaves it unchanged
 -/
 
 /-!
-Solution 4.5.1. Cancel the base. The difference of twice the indices must be divisible by eight. This says exactly that the difference of the original indices is divisible by four. In terms of remainders, the test compares indices modulo four.
+Solution 4.5.1. Cancel the base. By symmetry order the indices so that i ≤ j. Then twice the nonnegative difference j − i must be divisible by eight. This says exactly that the difference of the original indices is divisible by four. In terms of remainders, the test compares indices modulo four.
 -/
 
 theorem pairs (base i j : Nat) :
@@ -2394,7 +2468,7 @@ theorem pairs (base i j : Nat) :
   omega
 
 /-!
-Solution 4.5.2. Use the forward direction of the odd-stride result. The bounds put both indices in the canonical remainder range. Each equals its own remainder, so their equality follows.
+Solution 4.5.2. Use the forward direction of the stride-three result. The bounds put both indices in the canonical remainder range. Each equals its own remainder, so their equality follows.
 -/
 
 theorem distinct (base i j : Nat) (hi : i < 8) (hj : j < 8)
@@ -2403,6 +2477,10 @@ theorem distinct (base i j : Nat) (hi : i < 8) (hj : j < 8)
   omega
 
 /-!
+Stride three on eight banks. At base zero and stride three, lanes 0 through 7 select banks 0,3,6,1,4,7,2,5. Each bank occurs once. Changing the base rotates these labels by a fixed offset. The calculation uses three steps per lane and exactly eight banks.
+
+Where the lane bound enters. Lanes 0 and 8 reach the same bank at stride three even though their indices differ. Restricting both lanes to the first eight makes equality modulo eight ordinary equality. At stride two the period is only four, so even lanes 0 and 4 coincide.
+
 Takeaway. Changing the base rotates every bank number together. The theorem quantifies over the base before comparing lanes, so the conclusion applies to every such rotation.
 -/
 
@@ -2411,15 +2489,13 @@ end MathBooks.Discrete.S4_5
 /-!
 ### 4.6 · Correctness of reversible encoding
 
-[Lesson in print](books/Discrete.pdf#page=55)
+[Lesson in print](books/Discrete.pdf#page=65)
 -/
 
 namespace MathBooks.Discrete.S4_6
 
 /-!
 The left inverse from Section 2.3 gives a correctness condition for encryption. If an encoder E and decoder D share the right key, decoding any encoded message must recover that message. Fix a key and view the two operations as functions between a message type M and an output type C. This section studies their composition. A Boolean example lets us inspect every input. It makes no claim about confidentiality or suitability for protecting data.
-
-
 
 A decoder may assign an arbitrary message to a value outside the encoder’s image. The round-trip law never consults that choice. This illustrates both injectivity and the exact limit of the correctness statement.
 -/
@@ -2492,6 +2568,10 @@ theorem spare :
   exact ⟨fun _ => rfl, by decide⟩
 
 /-!
+A reversible bit operation. A toggle exchanges the two possible bit values. Applying it again restores each original bit, so the second toggle is a left inverse. The argument from Section 2.3 now gives injectivity. This is a statement about recoverability of the input.
+
+Why the reverse order matters. If f acts first and g second, undo g before f so the first decoder receives an output it knows how to reverse. For the map b ↦ (b,false), the pair (true,true) is unreachable. A right inverse would have to provide a preimage even for that pair.
+
 Takeaway. A left inverse says what the decoder does on the image. A separately specified right inverse would control all outputs, including pairs that the encoder never emits.
 -/
 
@@ -2500,15 +2580,13 @@ end MathBooks.Discrete.S4_6
 /-!
 ### 4.R · Synchronizing two clocks
 
-[Lesson in print](books/Discrete.pdf#page=57)
+[Lesson in print](books/Discrete.pdf#page=67)
 -/
 
 namespace MathBooks.Discrete.S4_R
 
 /-!
 One event fires at times congruent to two modulo five. Another fires at times congruent to three modulo seven. The two clocks read the same nonnegative integer time. Find one simultaneous event, then prove a period and a uniqueness statement. Together these steps solve a concrete Chinese remainder problem. The small periods let us prove a statement about every time without writing a general solver.
-
-
 
 Start with 2, 7, 12, 17. Their remainders on division by seven are 2, 0, 5, 3. A difference of two successful times must be a multiple of five and seven, hence of thirty-five. The coprimality is important.
 -/
@@ -2580,6 +2658,10 @@ theorem nextTime (t : Nat) (h : sync t) :
     omega
 
 /-!
+A shorter list of candidates. The first clock restricts time to 5q + 2. Each increment of q therefore advances the second reading by five. Trying q = 0,1,2,3 gives readings 2,0,5,3 modulo seven. The last reaches the target at time 17.
+
+Measuring the gap. The next meeting after 17 is at 52. Any two meetings differ by a multiple of 35 because both have remainder 17. A positive gap must therefore be at least 35. By contrast, periods four and six can share a smaller period of twelve.
+
 Takeaway. With overlapping factors, two readings can disagree on a shared smaller clock. For instance, an even time cannot have an odd remainder modulo four. Check compatibility before searching for a period.
 -/
 
@@ -2588,7 +2670,7 @@ end MathBooks.Discrete.S4_R
 /-!
 ## 5. Induction and recursion
 
-[Read in the PDF](books/Discrete.pdf#page=59)
+[Read in the PDF](books/Discrete.pdf#page=70)
 
 Prerequisites. Read 2.4 and 3.1 first. For binary words use 4.2 and Appendix C.
 
@@ -2602,15 +2684,13 @@ Scope. The compiler handles literals and addition. Its simulation quantifies ove
 /-!
 ### 5.1 · Building squares one border at a time
 
-[Lesson in print](books/Discrete.pdf#page=59)
+[Lesson in print](books/Discrete.pdf#page=70)
 -/
 
 namespace MathBooks.Discrete.S5_1
 
 /-!
 Place unit tiles in a square. To increase its side from n to n + 1, attach two strips of length n and a corner. The new border contributes 2n + 1 tiles. This gives a recursive definition of the sum of the first n positive odd integers. Mathematical induction turns the picture into a proof. Establish the initial case, then justify the passage from any particular size to its successor.
-
-
 
 A square of side three has nine cells. The next border adds two runs of length three and one corner. This is the geometric counterpart of the algebraic sum in Section 2.4.
 -/
@@ -2680,6 +2760,12 @@ theorem lower (n : Nat) : n ≤ odds n := by
   | succ n ih => rw [odds]; omega
 
 /-!
+Accounting for the corner. A four-by-four square contains sixteen tiles. Adding two strips of four leaves one corner uncovered. That last tile brings the total to twenty-five. Counting two full strips of five would count their common corner twice and incorrectly predict twenty-six.
+
+Two ways to grow. The difference between the areas of the squares of sides eight and twelve is 80. Corner-aligned growth adds borders of 17,19,21,23 tiles. Concentric growth instead passes through side ten, adding rings of 36 and 44 tiles. Both partitions count the same area difference.
+
+Two additions in one step. Starting with n terms, the next pair adds (2n + 1) + (2n + 3) = 4n + 4. At n = 0 the pair is 1 and 3, which already gives four. This initial check catches a shift in the indexing of the odd numbers.
+
 Takeaway. An index can count terms or name the final term. The expression 2n + 1 belongs to the transition from n terms to n + 1 terms.
 -/
 
@@ -2688,7 +2774,7 @@ end MathBooks.Discrete.S5_1
 /-!
 ### 5.2 · Strong induction and the first gap
 
-[Lesson in print](books/Discrete.pdf#page=61)
+[Lesson in print](books/Discrete.pdf#page=72)
 -/
 
 namespace MathBooks.Discrete.S5_2
@@ -2696,13 +2782,11 @@ namespace MathBooks.Discrete.S5_2
 /-!
 A machine sells tokens in packs of three and five. Which totals become possible once the order is large enough? Strong induction allows a step at n to use every smaller case. Its connection with well-ordering is concrete. If some admissible total fails, the set of failures has a least member. Reducing that member to a smaller failure contradicts minimality. The phrase “admissible total” must survive the reduction.
 
-
-
 The starts 8, 9 and 10 cover the three residue classes modulo three. At 11 the smaller request 8 is available. Strong induction permits every earlier admissible case, which is exactly what subtracting three requires.
 -/
 
 /-!
-Figure 5.2. Each column can be extended by adding three.
+Figure 5.2. Each row stays in one residue class. The first runs from 8 to 11 to 14.
 -/
 
 def attainable (n : Nat) : Prop :=
@@ -2777,6 +2861,10 @@ theorem descent (P : Nat → Prop)
     exact ih m hm hp
 
 /-!
+Three base cases. The totals 8,11,14,… start one chain, 9,12,15,… a second, and 10,13,16,… a third. Each step adds a pack of three. Reducing n by three is legitimate once n reaches eleven, because the new total remains at least eight and is strictly smaller.
+
+The last unattainable total. Seven fails because zero large packs leave seven and one large pack leaves two, neither divisible by three. More large packs overshoot. Since every total from eight onward is attainable, seven is the largest failure. Descent could never continue through zero, which has no smaller natural.
+
 Takeaway. Subtracting three preserves a residue class. Checking only eight would leave two other classes untreated. The interval of three consecutive starting values is doing real work.
 -/
 
@@ -2785,15 +2873,13 @@ end MathBooks.Discrete.S5_2
 /-!
 ### 5.3 · Proofs that follow a tree
 
-[Lesson in print](books/Discrete.pdf#page=63)
+[Lesson in print](books/Discrete.pdf#page=74)
 -/
 
 namespace MathBooks.Discrete.S5_3
 
 /-!
 A full binary tree consists of a tip or a fork joining two smaller trees. The two children are ordered and may have different shapes. A structural recursion describes a function by giving its value on each constructor. Structural induction follows the same pattern. At a fork we receive two induction hypotheses, one for each child. Count tips and forks separately and watch what happens when two components merge.
-
-
 
 A fork joins two trees. Each child has one surplus tip over its fork count. Joining them introduces a single new fork. Two surpluses therefore become one, regardless of how unequal the children are.
 -/
@@ -2872,6 +2958,10 @@ theorem twice (t : Tree) : mirror (mirror t) = t := by
   | fork a b ha hb => simp only [mirror, ha, hb]
 
 /-!
+Reading a tree proof. For the fork joining one tip to a pair of tips, the child counts are (1,0) and (2,1), written as tips and forks. Joining adds the counts and then one new fork, giving (3,2). Reflection exchanges the children and leaves that calculation unchanged.
+
+A count forgets the shape. A fork with a lone tip on the left and a pair on the right has three tips. Its reflection also has three, yet the lone tip has moved. Recovering the tree requires a second reflection, which restores the child order at every fork.
+
 Takeaway. The full binary hypothesis matters. A unary node above a single tip would change the number of internal nodes without adding a tip. The constructors exclude that case.
 -/
 
@@ -2880,15 +2970,13 @@ end MathBooks.Discrete.S5_3
 /-!
 ### 5.4 · Exponentiation by repeated squaring
 
-[Lesson in print](books/Discrete.pdf#page=64)
+[Lesson in print](books/Discrete.pdf#page=76)
 -/
 
 namespace MathBooks.Discrete.S5_4
 
 /-!
 Store an exponent in a list of bits, least significant first. The empty list represents zero. A leading false doubles the value of the remaining list, while true doubles it and adds one. This recursion suggests a fast algorithm. Compute the power for the tail once. Square the result and, for an odd exponent, multiply once more by the base. Recursion terminates because each call removes a bit.
-
-
 
 For exponent five the low-first digits are 1, 0, 1. The recursive answers work back from one through x and x squared to the fifth power. Each squaring reuses a computed value. The theorem concerns the returned value.
 -/
@@ -2963,6 +3051,10 @@ theorem product (x y : Nat) (bs : List Bool) :
   rw [powerSpec, powerSpec, powerSpec, Nat.mul_pow]
 
 /-!
+Counting multiplications. On the three bits representing five, the recurrence performs one square per bit and one extra multiplication for each true bit. That gives three squares and two extra multiplications, counting the initial square of one. This count treats multiplication as a single operation regardless of operand length.
+
+A shared exponent. After applying the power specification, all three calls involve the same exponent n. The power of a product equals the product of those powers. Padding at the high end adds a recursive step but leaves n unchanged, as the decoder comparison in E.5 also explains.
+
 Takeaway. Appending a zero leaves the answer unchanged, but prepending a zero doubles the exponent. The position of a bit in the list encodes its place value.
 -/
 
@@ -2971,15 +3063,13 @@ end MathBooks.Discrete.S5_4
 /-!
 ### 5.5 · Finding an invariant for an accumulator
 
-[Lesson in print](books/Discrete.pdf#page=66)
+[Lesson in print](books/Discrete.pdf#page=79)
 -/
 
 namespace MathBooks.Discrete.S5_5
 
 /-!
 A loop begins with counter n and accumulator a. While the counter is positive, it decrements the counter and adds three to the accumulator. An invariant is a quantity or proposition preserved by each transition. A variant is a quantity that strictly decreases in a well-founded order. Here the expression a + 3n tracks the final output, and n itself guarantees termination. Tail recursion makes both arguments visible.
-
-
 
 At state (3,2) the quantity a + 3n is eleven. The next states (2,5), (1,8) and (0,11) preserve it. Freezing a at two in the induction hypothesis would leave no rule for the very next state.
 -/
@@ -3050,6 +3140,10 @@ theorem recover (n a b : Nat) (h : run n a = run n b) :
   omega
 
 /-!
+Watching an invariant. At state (4,7) the quantity a + 3n equals 19. At (3,10) the accumulator gains precisely what the counter term loses. The same cancellation continues to (0,19). The counter supplies a separate guarantee that this process must end.
+
+Equal lengths matter. Starting at 3 for one step and starting at 0 for two steps both produce 6. Thus the output alone does not determine the starting value. With a fixed step count n, the same 3n was added in both runs and can be canceled.
+
 Takeaway. Fixing a before induction gives a hypothesis about the wrong accumulator. The command generalizing a keeps the hypothesis available at every value that a recursive call might receive.
 -/
 
@@ -3058,15 +3152,13 @@ end MathBooks.Discrete.S5_5
 /-!
 ### 5.R · Compiling arithmetic expressions
 
-[Lesson in print](books/Discrete.pdf#page=68)
+[Lesson in print](books/Discrete.pdf#page=81)
 -/
 
 namespace MathBooks.Discrete.S5_R
 
 /-!
 Can a compiler change the evaluation order of an expression and still preserve its value? Use expressions built from numerals and addition. A stack machine pushes numerals and replaces the top two entries by their sum. Addition on a short stack leaves it unchanged by convention. The compiler takes a continuation k, a list of instructions still to run. The key claim concerns every initial stack and every continuation.
-
-
 
 A literal pushes one value. An addition removes its two operands and pushes their sum. To compile a subtree the machine must leave the pre-existing stack intact underneath its result. The suffix represents all instructions that still have to run.
 -/
@@ -3153,6 +3245,10 @@ theorem swap (x y : Expr) (k : Code) (s : List Nat) :
   rw [compileOK, compileOK, value, value, Nat.add_comm]
 
 /-!
+A stack trace. Write the top of the stack first. The three pushes give \[2\], \[3,2\] and \[5,3,2\]. The instruction none means add, so the next two stacks are \[8,2\] and \[10\]. Any entries originally below these operands remain untouched.
+
+Which instruction may commute? A swap preserves addition because both orders leave the same sum on top before the continuation starts. For natural subtraction, 5 − 3 gives 2 and 3 − 5 gives 0. An empty continuation can already distinguish these results.
+
 Takeaway. Proving correctness only for an empty initial stack would block the second child. Its input already contains the first result. The stronger theorem supplies exactly the missing induction hypothesis.
 -/
 
@@ -3161,7 +3257,7 @@ end MathBooks.Discrete.S5_R
 /-!
 ## 6. Counting
 
-[Read in the PDF](books/Discrete.pdf#page=71)
+[Read in the PDF](books/Discrete.pdf#page=84)
 
 Prerequisites. Use functions, list induction and the distinction between an object and its name.
 
@@ -3175,15 +3271,13 @@ Scope. A length counts occurrences. A claim about distinct objects needs coverag
 /-!
 ### 6.1 · Counting choices by construction
 
-[Lesson in print](books/Discrete.pdf#page=71)
+[Lesson in print](books/Discrete.pdf#page=84)
 -/
 
 namespace MathBooks.Discrete.S6_1
 
 /-!
 A design laboratory offers a list of fabrics and a list of cuts. Pair each fabric with every cut by building one row of pairs and appending all remaining rows. Disjoint alternatives contribute a sum. A sequence of choices with a fixed number of options at each stage contributes a product. Our lists count positions, so repeated labels count separately. Use distinct labels if the objects themselves must be distinct.
-
-
 
 A second listing of the same fabric still generates another row of pairs. For distinct choices the lists must name each option once. The length formula itself applies even to duplicate entries.
 -/
@@ -3253,6 +3347,12 @@ theorem exchange (xs ys : List Nat) :
   rw [gridSize, gridSize, Nat.mul_comm]
 
 /-!
+Where ten comes from. To choose two objects from five, set one object aside. Committees containing it need one of the four remaining objects. Committees omitting it choose two of those four in six ways. The entries four and six in row four therefore produce ten in row five.
+
+When labels repeat. Two swatches both labeled 4 and two cuts labeled 1 and 2 give four position pairs. The printed labels are (4,1), (4,2), (4,1), (4,2). There are only two distinct labels for the pairs, even though the catalogue has four entries.
+
+Rows of different lengths. Suppose the first fabric permits two cuts and the second permits three. The catalogue has five entries. Multiplying the two fabrics by three would count a nonexistent option for the first fabric. Adding row lengths works even when no common row length exists.
+
 Takeaway. When later options depend on earlier choices, draw rows of unequal lengths. Add those row lengths first. Multiplication follows only when the row length is constant.
 -/
 
@@ -3261,15 +3361,13 @@ end MathBooks.Discrete.S6_1
 /-!
 ### 6.2 · When some box must overflow
 
-[Lesson in print](books/Discrete.pdf#page=73)
+[Lesson in print](books/Discrete.pdf#page=86)
 -/
 
 namespace MathBooks.Discrete.S6_2
 
 /-!
 Represent a distribution by a list of occupancies. Each entry is a natural number, including zero for an empty box. The length counts boxes, and the sum counts objects. The generalized pigeonhole principle forces an entry above a proposed capacity whenever the total exceeds capacity times length. Its proof can be constructive. Inspect the first entry and, if it fits, pass the surplus to the tail.
-
-
 
 Twelve objects fit exactly into four boxes of capacity three. Thirteen do not. This is why the strict inequality in the hypothesis matters. An empty list of boxes has total capacity zero.
 -/
@@ -3318,7 +3416,7 @@ Exercise 6.2.2 · Take the contrapositive
 
 If all entries are at most k, prove the capacity bound on their sum.
 
-Hint. Induct on the list and charge at most k for the first box.
+Hint. Suppose the total is too large. Which theorem supplies a violating entry? Alternatively, induct on the list and charge at most k for the head.
 -/
 
 /-!
@@ -3342,6 +3440,10 @@ theorem capacity (xs : List Nat) (k : Nat)
   exact Nat.not_lt_of_ge (h x hx) hk
 
 /-!
+How strong is the guarantee? Loads 5,5,5,4,4 distribute all 23 jobs across five servers while keeping each load at most five. Thus the guaranteed lower bound of five cannot be improved to six. Removing a server with at most four jobs leaves at least nineteen jobs for four servers.
+
+At exact capacity. Four boxes of capacity three can hold twelve objects without any overflow. Adding a thirteenth forces a box above capacity. The empty list also satisfies the capacity inequality, since both its total and its length are zero for any proposed capacity.
+
 Takeaway. To force an occupancy of at least r + 1, use capacity r. Recording empty boxes keeps the denominator fixed when comparing different assignments of the same objects.
 -/
 
@@ -3350,15 +3452,13 @@ end MathBooks.Discrete.S6_2
 /-!
 ### 6.3 · Ordering a selection
 
-[Lesson in print](books/Discrete.pdf#page=75)
+[Lesson in print](books/Discrete.pdf#page=89)
 -/
 
 namespace MathBooks.Discrete.S6_3
 
 /-!
 Choose k different candidates from n. An ordered selection fills distinct roles. An unordered selection forms a committee. Write P(n,k) for the first count and C(n,k) for the second. Filling a role leaves n − 1 candidates. For committees, split according to whether a distinguished candidate joins. Both counts equal one when k is zero. With no candidates and a positive demand, both vanish.
-
-
 
 From A, B and C the ordered selections AB, BA, AC, CA, BC and CB fall into three pairs. Forgetting the order sends each pair to the same committee. Each committee of two has two orderings.
 -/
@@ -3461,6 +3561,10 @@ theorem fullOrder (n : Nat) : perm n n = fact n := by
   | succ n ih => rw [perm, ih, fact]
 
 /-!
+The extra choice. Take an ordered selection of j distinct people from m and mark one of the m people. A new person extends the selection to length j + 1. A repeated person instead identifies one of its j positions. Partitioning these choices proves the additive identity used by shift.
+
+Impossible committees. If k exceeds n, there are no ordered selections. The ordering factor gives zero as the product of the committee count and k factorial. A factorial starts at one and multiplies only positive factors, so the committee count must vanish too. The empty committee remains possible at n = k = 0.
+
 Takeaway. The auxiliary equality P(m,j + 1) + jP(m,j) = mP(m,j) counts possible extensions, including the j forbidden repeats. Its additive form also works when j exceeds m.
 -/
 
@@ -3469,15 +3573,13 @@ end MathBooks.Discrete.S6_3
 /-!
 ### 6.4 · Summing a row of Pascal’s triangle
 
-[Lesson in print](books/Discrete.pdf#page=78)
+[Lesson in print](books/Discrete.pdf#page=92)
 -/
 
 namespace MathBooks.Discrete.S6_4
 
 /-!
 In the product of n copies of (1 + x), a term x to the power k arises by choosing x from k factors. The coefficient C(n,k) therefore counts k-element subsets. In a new row, each coefficient is the sum of two neighbors above it. Let rowPart(n,k) add the coefficients from index zero through k, including both endpoints. Extending coefficients by zero beyond the row simplifies the boundary.
-
-
 
 A term x can come from either choosing a distinguished factor or leaving it alone. These two alternatives give Pascal’s rule. A row prefix through k includes position k. In row three the prefix through two is 1 + 3 + 3 = 7.
 -/
@@ -3562,6 +3664,10 @@ theorem rowSum (n : Nat) : rowPart n n = 2^n := by
     omega
 
 /-!
+A partial row. The coefficients of row three are 1,3,3,1. The prefix ending at index two therefore has sum seven. Pascal’s split computes the same seven by adding the first two entries of row two, totaling three, to the first three entries of that row, totaling four.
+
+The extra zero. To sum row three, the shifted formula uses two prefixes of row two. One contains 1,2,1. The other contains 1,2,1,0 because no three-element subset of a two-element set exists. Their sum is 4 + 4 = 8, agreeing with the direct row total.
+
 Takeaway. Evaluating a polynomial at one adds its coefficients. The row sum is thus the counting counterpart of evaluating the expansion of (1 + x) to the power n at x = 1.
 -/
 
@@ -3570,15 +3676,13 @@ end MathBooks.Discrete.S6_4
 /-!
 ### 6.5 · Repetition and separators
 
-[Lesson in print](books/Discrete.pdf#page=80)
+[Lesson in print](books/Discrete.pdf#page=94)
 -/
 
 namespace MathBooks.Discrete.S6_5
 
 /-!
 Suppose n indistinguishable tiles are distributed among b + 1 labeled trays. Separate the tray contents by b bars. Adjacent bars mark an empty tray, and an end bar marks an empty end tray. A string of n stars and b bars records precisely one distribution. Define ways by considering its first symbol. When one symbol type runs out, only one continuation remains. Let C count subsets of positions by Pascal’s rule.
-
-
 
 With at least one tile per tray, subtract the compulsory tile from every tray. This can only be done when there are enough tiles. Adding those compulsory tiles back is the inverse construction.
 -/
@@ -3601,7 +3705,7 @@ Theorem · Stars and bars
 
 The distribution count ways(n,b) equals C(n + b,b).
 
-Proof. Choose the b separator positions among n + b slots. Filling every remaining slot by a star recovers the distribution. Algebraically, with no stars all slots are separators, and with no bars the choice is empty. With both symbols present, the two smaller problems are precisely the two terms in Pascal’s rule. The proof uses nested induction.
+Proof. Choose the b separator positions among n + b slots. Filling every remaining slot by a star recovers the distribution. Algebraically, with no stars all slots are separators, and with no bars the choice is empty. With both symbols present, the two smaller problems are precisely the two terms in Pascal’s rule. For the zero-tile branch use C(b,b) = 1. Its induction step needs C(b,b+1) = 0, the first case above the diagonal. The workshops below verify the inverse maps between trays and separator words and the separate reduction for positive loads.
 -/
 
 theorem starsBars (n b : Nat) : ways n b = c (n+b) b := by
@@ -3667,6 +3771,10 @@ theorem twoTrays (n : Nat) : ways n 1 = n+1 := by
   | succ n ih => rw [ways, ih, ways]
 
 /-!
+An empty middle tray. Place two stars, two adjacent bars, then three stars. The occupancies are (2,0,3). Choosing bar positions three and four reconstructs this arrangement uniquely. Removing the first symbol reduces either the star count or the bar count, according to which symbol came first.
+
+Removing one from each tray. The positive triples summing to five correspond bijectively to nonnegative triples summing to two. Subtract one from each entry, then add one to undo the operation. The reduced triples are the three placements of a pair and the three placements of two singletons, giving six possibilities.
+
 Takeaway. An allocation to b trays uses b − 1 separators when b is positive. Parameterizing the model by separators keeps the case of one tray in the domain.
 -/
 
@@ -3704,7 +3812,7 @@ theorem runTiles (k : Nat) (w : List Bool) :
 /-!
 Theorem. Splitting an encoded allocation recovers the first count and the entire list of later counts.
 
-Proof. With one tray apply the run lemma to the empty word. With more trays first recover the tail by induction. The intervening bar inserts a zero at the front. The run lemma then changes that zero to the original first count.
+Proof. Induct on the remaining trays. With one tray apply the run lemma to the empty word. With more trays first recover the tail by induction. The intervening bar inserts a zero at the front. The run lemma then changes that zero to the original first count.
 -/
 
 theorem recoverTrays (a : Nat) (xs : List Nat) :
@@ -3718,7 +3826,7 @@ theorem recoverTrays (a : Nat) (xs : List Nat) :
 /-!
 Theorem. Encoding the counts obtained from a word returns that very word.
 
-Proof. The empty word gives a single empty tray. A bar adds an empty tray before the remaining ones. A tile increases the first run by exactly one. In either nonempty case the inductive hypothesis restores the suffix.
+Proof. Induct on the word. The empty word gives a single empty tray. A single bar encodes two empty trays. In general a bar adds an empty tray before the remaining ones. A tile increases the first run by exactly one. In either nonempty case the inductive hypothesis restores the suffix.
 -/
 
 theorem recoverWord (w : List Bool) :
@@ -3751,20 +3859,109 @@ theorem inventory (a : Nat) (xs : List Nat) :
   | cons b bs ih =>
     simp [encode, List.count_append, blanks, (ih b).1, (ih b).2]
 
+/-!
+Lemma. Removing a compulsory tile. A positive triple with total five becomes a nonnegative triple with total two after subtracting one from each entry. Adding one to every entry is the inverse in both directions.
+
+Proof. Three reserved tiles account for the difference between the two totals. On the positive side, subtraction never truncates. On the nonnegative side, the new coordinates are positive by construction. Thus the stars-and-bars count for the reduced problem also counts the original allocations.
+-/
+
+theorem reserveThree (x y z : Nat) :
+    (0 < x ∧ 0 < y ∧ 0 < z ∧ x+y+z = 5 →
+      (x-1)+(y-1)+(z-1) = 2 ∧ x-1+1 = x ∧ y-1+1 = y ∧ z-1+1 = z) ∧
+    (x+y+z = 2 →
+      0 < x+1 ∧ 0 < y+1 ∧ 0 < z+1 ∧ (x+1)+(y+1)+(z+1) = 5 ∧
+      x+1-1 = x ∧ y+1-1 = y ∧ z+1-1 = z) := by
+  omega
+
+/-!
+Workshop · Reserving one tile in every tray
+
+In a row of b trays, let a free allocation record b natural numbers with sum n. A positive allocation has the same length, all entries positive and sum n + b. For three trays the maps are (u,v,w) ↦ (u+1,v+1,w+1) and (a,b,c) ↦ (a−1,b−1,c−1). To handle any number of trays, apply these operations to every entry. The count of trays is part of the specification. Otherwise the number of compulsory tiles could change.
+-/
+
+def Free (n b : Nat) (xs : List Nat) : Prop :=
+  xs.length = b ∧ xs.sum = n
+def Positive (n b : Nat) (xs : List Nat) : Prop :=
+  xs.length = b ∧ xs.sum = n + b ∧ ∀ x ∈ xs, 0 < x
+def restore (xs : List Nat) := xs.map Nat.succ
+def release (xs : List Nat) := xs.map Nat.pred
+
+/-!
+Lemma · Reserving tiles
+
+Restoring one tile per tray takes a free allocation to a positive one. Releasing these tiles recovers the original allocation.
+
+Proof. Each successor is positive. It adds one to the running total and leaves the number of entries unchanged. Summing the increments gives the length, even for an empty list. The predecessor of each successor is its original value.
+-/
+
+theorem reserve {n b : Nat} {xs : List Nat} (h : Free n b xs) :
+    Positive n b (restore xs) ∧ release (restore xs) = xs := by
+  obtain ⟨rfl, rfl⟩ := h
+  induction xs with
+  | nil => simp [Positive, restore, release]
+  | cons x xs ih =>
+    obtain ⟨⟨len, total, pos⟩, inv⟩ := ih
+    change Positive _ _ (x.succ :: restore xs) ∧
+      x :: release (restore xs) = x :: xs
+    refine ⟨⟨by simp [len], ?_, ?_⟩, by rw [inv]⟩
+    · simp only [List.sum_cons, List.length_cons, total]
+      omega
+    · intro a ha
+      rcases List.mem_cons.mp ha with rfl | ha
+      · exact Nat.succ_pos _
+      · exact pos a ha
+
+/-!
+Lemma · Releasing tiles
+
+Releasing one tile from every positive tray gives a free allocation. Restoring those tiles recovers the positive allocation.
+
+Proof. For a positive entry x we have (x − 1) + 1 = x. Induction therefore restores the whole list. The release preserves length. By the preceding lemma, restoring it adds b to its sum. Compare this with the known total n + b and cancel b.
+-/
+
+theorem unreserve {n b : Nat} {xs : List Nat} (h : Positive n b xs) :
+    Free n b (release xs) ∧ restore (release xs) = xs := by
+  obtain ⟨len, total, pos⟩ := h
+  have inv : restore (release xs) = xs := by
+    clear len total
+    induction xs with
+    | nil => rfl
+    | cons x xs ih =>
+      have hx := pos x (by simp)
+      have recov := ih (fun y hy => pos y (by simp [hy]))
+      change x.pred.succ :: restore (release xs) = x :: xs
+      rw [recov, Nat.succ_pred_eq_of_pos hx]
+  have size : (release xs).length = b := by simp [release, len]
+  have mass := (reserve (n := (release xs).sum) ⟨size, rfl⟩).1.2.1
+  rw [inv, total] at mass
+  exact ⟨⟨size, Nat.add_right_cancel mass.symm⟩, inv⟩
+
+/-!
+Theorem · The reduction for any number of trays
+
+For each n and b there are maps in both directions between free and positive allocations that undo each other on the specified domains.
+
+Proof. Take restore and release. The first lemma proves the forward domain condition and the first composite. The second proves the reverse domain condition and the other composite. This is the bijection used in Exercise 6.5.1 with n = 2 and b = 3. Allowing an empty tray on the positive side would invalidate recovery, since the predecessor of zero is zero.
+-/
+
+theorem positiveBijection (n b : Nat) :
+    ∃ f g : List Nat → List Nat,
+      (∀ xs, Free n b xs → Positive n b (f xs) ∧ g (f xs) = xs) ∧
+      (∀ ys, Positive n b ys → Free n b (g ys) ∧ f (g ys) = ys) :=
+  ⟨restore, release, fun _ h => reserve h, fun _ h => unreserve h⟩
+
 end MathBooks.Discrete.S6_5
 
 /-!
 ### 6.6 · Generating subsets without guessing
 
-[Lesson in print](books/Discrete.pdf#page=84)
+[Lesson in print](books/Discrete.pdf#page=102)
 -/
 
 namespace MathBooks.Discrete.S6_6
 
 /-!
 Assign a Boolean position to each item. A true entry selects the item, and false excludes it. Generate all masks of length n + 1 by taking every shorter mask twice, first with a leading false and then with a leading true. This order groups the results by the first decision. A fixed-size combination can be obtained by retaining just the masks with the desired number of true entries.
-
-
 
 A bit refers to a position, so items with equal labels are still distinct choices. The two branches correspond to dropping or keeping the first position. Coverage answers which words occur. We will also have to exclude repeats.
 -/
@@ -3841,6 +4038,10 @@ theorem threeOfFour :
   by decide
 
 /-!
+Two tests for a generator. A generator that prints every valid mask twice still satisfies the membership equivalence. Membership checks whether a word appears at least once. To certify enumeration without repetitions, we also need to know why two different generation paths cannot end at the same word.
+
+Why no mask repeats. At length zero the list contains a single word. Assuming the shorter list has no duplicates, adding the same head bit preserves distinctness because removing it recovers the tail. The false and true blocks are disjoint by their first bits, so joining them introduces no repetition.
+
 Takeaway. Membership alone cannot detect duplicates. The length calculation counts entries including any repetitions. Comparing it with the independent product count for all Boolean words also rules out repeats.
 -/
 
@@ -3866,9 +4067,7 @@ theorem uniqueMasks (n : Nat) : (masks n).Nodup := by
       simp
 
 /-!
-Lemma · A two-branch list has no duplicate outputs
-
-Let x and y be distinct labels. Prefix the lists in one duplicate-free family by x and those in another duplicate-free family by y. Their concatenation has no repeated list.
+Lemma. A two-branch list has no duplicate outputs. Let x and y be distinct labels. Prefix the lists in one duplicate-free family by x and those in another duplicate-free family by y. Their concatenation has no repeated list.
 
 Proof. Within either block, equality would force the tails to be equal, contradicting distinctness of the original entries. Across blocks, equal lists would have equal heads. This would give x = y, contrary to the hypothesis. Either family may be empty.
 -/
@@ -3892,15 +4091,13 @@ end MathBooks.Discrete.S6_6
 /-!
 ### 6.R · Counting competing pairs
 
-[Lesson in print](books/Discrete.pdf#page=87)
+[Lesson in print](books/Discrete.pdf#page=105)
 -/
 
 namespace MathBooks.Discrete.S6_R
 
 /-!
 Two jobs compete if they share a machine. In a group of n jobs, each unordered pair contributes one conflict. Define pairs recursively by adding a job. It competes with each of the previous jobs exactly once. We will compare assignments on two machines without enumerating the pairs. The central question is how much a single move changes the total.
-
-
 
 In groups of three and two jobs there are three internal pairs on one side and one on the other. The six remaining pairs cross the split. These ten pairs are distinct because an unordered pair has exactly one of these three locations.
 -/
@@ -3972,6 +4169,10 @@ theorem rebalance (a b : Nat) (h : b < a) :
   omega
 
 /-!
+Internal and cross pairs. Divide five jobs into groups of three and two. The first group has three internal pairs and the second has one. Each job in the first group forms a cross pair with either job in the second, giving six more. Merging creates ten competing pairs altogether.
+
+What one move saves. Moving one job from a machine with six jobs to one with four removes five conflicts and introduces four. The total falls from 21 to 20. In general the decrease is a − b for loads a + 1 and b. Equality a = b simply exchanges the loads.
+
 Takeaway. When loads differ by one, the same move exchanges the loads and changes no count. The strict assumption b < a identifies exactly when this move improves the assignment.
 -/
 
@@ -3980,7 +4181,7 @@ end MathBooks.Discrete.S6_R
 /-!
 ## 7. Discrete probability
 
-[Read in the PDF](books/Discrete.pdf#page=90)
+[Read in the PDF](books/Discrete.pdf#page=107)
 
 Prerequisites. Use the product rule and complementary counting from Chapter 6. Rat denotes exact rational numbers.
 
@@ -3994,17 +4195,15 @@ Scope. Probabilities have nonnegative weights of total one. A rational identity 
 /-!
 ### 7.1 · From counts to probability
 
-[Lesson in print](books/Discrete.pdf#page=90)
+[Lesson in print](books/Discrete.pdf#page=107)
 -/
 
 namespace MathBooks.Discrete.S7_1
 
 /-!
-A finite uniform experiment assigns equal probability to each elementary outcome. An event containing a of t possible outcomes then has probability a/t. For example, when two distinguishable dice are rolled, the ordered pairs are elementary outcomes. Their sums have unequal probabilities. We use exact rational numbers throughout this chapter. The algebra of normalization also works with rational weights. A probability interpretation requires nonnegative weights and a positive total.
+A finite uniform experiment assigns equal probability to each elementary outcome. An event containing a of t possible outcomes then has probability a/t. For example, when two distinguishable dice are rolled, the ordered pairs are elementary outcomes. Their sums have unequal probabilities. Normalization works with rational weights. A probability interpretation requires nonnegative weights and a positive total.
 
-
-
-For two independent fair dice the sample points are ordered pairs. In a six-by-six grid the unshaded five-by-five corner avoids a six on either die. The other eleven cells all contain a six. Counting the shared corner just once matters.
+For two independent fair dice the sample points are ordered pairs. In the six-by-six grid the pale five-by-five corner avoids a six on either die. The other eleven cells all contain a six. Counting the shared corner just once matters.
 -/
 
 def share (a t : Rat) : Rat := a / t
@@ -4068,13 +4267,17 @@ theorem rescale (a t k : Rat) (ht : 0 < t) (hk : 0 < k) :
   grind
 
 /-!
+Counting the double six. In a six-by-six grid of ordered die outcomes, shade the row where the first die is six and the column where the second is six. Their shared corner appears twice in the sum 6 + 6. Counting it once gives eleven equally likely favorable outcomes.
+
+When addition overcounts. On a fair die, the events “even” and “at least four” each have probability one half. Their union contains 2,4,5,6 and has probability two thirds. Adding the two shares counts 4 and 6 twice. Disjointness is what lets ordinary addition represent a union.
+
 Takeaway. Before dividing, state why elementary outcomes have equal weight. For dice, replacing ordered pairs with the eleven possible sums would assign the same chance to two and seven.
 -/
 
 /-!
 Workshop · Building an event from observations
 
-Sample a position of a finite list uniformly. Two equal entries in different positions are two outcomes. A test assigns each position to an event or its complement.
+Choose a nonempty finite list and sample a position uniformly. Two equal entries in different positions are two outcomes. A test assigns each position to an event or its complement.
 -/
 
 def hits {α : Type} (p : α → Bool) : List α → Nat
@@ -4128,7 +4331,7 @@ end MathBooks.Discrete.S7_1
 /-!
 ### 7.2 · Conditioning and independence
 
-[Lesson in print](books/Discrete.pdf#page=93)
+[Lesson in print](books/Discrete.pdf#page=110)
 -/
 
 namespace MathBooks.Discrete.S7_2
@@ -4136,9 +4339,7 @@ namespace MathBooks.Discrete.S7_2
 /-!
 Let a and b denote P(A) and P(B), and let j denote P(A and B). Conditioning on B restricts the sample space and rescales it, giving P(A given B) = j/b for b positive. Independence is the equality j = ab. The letters in the formal algebra can be arbitrary rationals. A genuine probability table additionally needs its four cell weights j, a − j, b − j and 1 − a − b + j to be nonnegative.
 
-
-
-The four cells have weights j, a − j, b − j and 1 − a − b + j. A zero conditioning column has no outcomes to sample. No convention for division can supply that missing experiment.
+A column with total mass zero cannot be normalized, even when it contains outcomes. For instance, on two points of weights one and zero the second point alone has zero mass.
 -/
 
 /-!
@@ -4177,7 +4378,7 @@ Solution. The restricted outcomes are four, five and six, of which four and six 
 theorem evenHigh : cond (2/6) (3/6) = 2/3 := by decide +kernel
 
 /-!
-Exercise 7.2.1 · Condition on the complement
+Exercise 7.2.1 · Independence from the complement
 
 Given independence, prove that the formal joint weight a − j equals a times the complementary weight 1 − b.
 
@@ -4193,7 +4394,7 @@ Hint. What sign must the product of two positive probabilities have?
 -/
 
 /-!
-Solution 7.2.1. The event A splits into its portions inside B and outside B. The outside weight is a − j. Substitute j = ab and factor out a to obtain a(1 − b). This establishes independence from the complement even when b is one.
+Solution 7.2.1. The event A splits into its portions inside B and outside B. The outside weight is a − j. Substitute j = ab and factor out a to obtain a(1 − b). This establishes independence from the complement even when b is one. Conditioning on the complement would additionally require 1 − b > 0, or b < 1.
 -/
 
 theorem complementEvent (a b j : Rat) (h : independent a b j) :
@@ -4212,6 +4413,10 @@ theorem incompatible (a b : Rat) (ha : 0 < a) (hb : 0 < b) :
   grind
 
 /-!
+Filling four cells. For even and at least four on a fair die, the four cells contain two outcomes in both events, one only even, one only high and two in neither. The joint probability 2/6 differs from (1/2)(1/2). Restricting to high outcomes therefore changes the even share.
+
+A null complement. If B has probability one, then A and the complement of B have joint probability zero. Their marginal probabilities also multiply to zero, so the product criterion for independence holds. A conditional probability given that complement would require dividing by zero, which has no elementary probability interpretation.
+
 Takeaway. A zero-probability event satisfies the product criterion with every event in a finite model. Conditioning on that zero-probability event remains undefined in elementary probability.
 -/
 
@@ -4228,20 +4433,39 @@ theorem feasible (a b j : Rat) :
     (0 ≤ j ∧ a+b-1 ≤ j ∧ j ≤ a ∧ j ≤ b) := by
   grind
 
+/-!
+Example · A nonempty event of probability zero
+
+Can a finite probability space have a nonempty event that cannot serve as a conditioning event?
+
+Solution. Give false weight one and true weight zero. These two weights are nonnegative and total one. The event consisting of true alone contains a point, but has mass zero. The expression for its conditional probability therefore has a zero denominator.
+-/
+
+def weight (b : Bool) : Rat := if b then 0 else 1
+
+/-!
+Here the final conjunct supplies the actual point of the event. The arithmetic conditions describe the entire two-point space.
+-/
+
+theorem nullSingleton :
+    (∀ b, 0 ≤ weight b) ∧ weight false + weight true = 1 ∧
+    (∃ b : Bool, b = true ∧ weight b = 0) := by
+  refine ⟨?_, by decide +kernel, true, rfl, rfl⟩
+  intro b
+  cases b <;> decide +kernel
+
 end MathBooks.Discrete.S7_2
 
 /-!
 ### 7.3 · Bayes’ rule and base rates
 
-[Lesson in print](books/Discrete.pdf#page=95)
+[Lesson in print](books/Discrete.pdf#page=113)
 -/
 
 namespace MathBooks.Discrete.S7_3
 
 /-!
 An optical sorter flags objects with faint markings. Among marked items it often raises a flag. A different question concerns the proportion of marked items among those flagged. Let a be the prior probability of a mark, b the overall probability of a flag, and j the joint probability. Bayes’ rule changes the direction of conditioning by passing through that common joint event.
-
-
 
 A colleague hears that nine out of ten marked objects raise a flag. Does that also say nine out of ten flags are genuine? Only the first statement samples marked objects. To answer the second, count everyone who was flagged and use that group as the denominator.
 -/
@@ -4312,6 +4536,12 @@ theorem noNews (p r : Rat) (h : 0 < r) :
   rw [e, Rat.mul_div_cancel (by grind : r ≠ 0)]
 
 /-!
+Two ways to read a flag. Among the hundred marked objects, ninety raise a flag, giving a detection rate of 90/100. Among the 585 flags, only ninety indicate a mark, giving 90/585. The numerator stays fixed. Choosing the group in which the question is asked determines the denominator.
+
+The denominator in Bayes’ rule. Partition the flagged objects by whether they bear a mark. The marked contribution is (1/100)(9/10), and the unmarked contribution is (99/100)(1/20). In units of one object per 2,000 these are 18 and 99. The marked share of the flags is therefore 18/117 = 2/13.
+
+Changing only the prior. At a one-percent prior, eighteen genuine flags compete with ninety-nine false flags in the original group. At a ten-percent prior, a group of 200 gives eighteen genuine flags and nine false ones. Both groups contain twenty marked objects. The difference is the number of unmarked items exposed to the same test.
+
 Takeaway. The denominator in posterior includes flags from both groups. Using only the flag rate among unmarked items there would confuse a conditional rate with the total probability of evidence.
 -/
 
@@ -4340,15 +4570,13 @@ end MathBooks.Discrete.S7_3
 /-!
 ### 7.4 · Expectation and spread
 
-[Lesson in print](books/Discrete.pdf#page=97)
+[Lesson in print](books/Discrete.pdf#page=116)
 -/
 
 namespace MathBooks.Discrete.S7_4
 
 /-!
 Take a finite list of pairs (x,w) recording a value and its probability. Expectation adds the products wx. For a function f the same rule gives the mean of f(X) by replacing x with f(x). The weights in a probability distribution are nonnegative and total one. Variance is the expectation of the squared distance from the mean. The linearity calculation below is valid even before normalization.
-
-
 
 A finite probability law has nonnegative weights adding to one. The algebra of weighted sums still works when either condition fails. In particular linearity of the sum is independent of whether the two quantities being measured are independent.
 -/
@@ -4424,6 +4652,10 @@ theorem coinVar (p : Rat) : variance (coin p) = p*(1-p) := by
   grind
 
 /-!
+What makes a law? Each weight must be nonnegative and all weights must sum to one. For example, weights 2 and −1 sum to one but would assign a negative probability to the second of two distinct outcomes. The weighted-sum identity still holds because its derivation uses distributivity alone.
+
+The spread of a bit. At p = 0 or p = 1 the outcome is fixed and its variance vanishes. At p = 1/2 both outcomes lie half a unit from the mean, so each squared deviation is 1/4. The formula p(1 − p) gives all three values.
+
 Takeaway. The weights attach to outcomes before averaging. Averaging the distinct numerical values with equal weight would give four for the example, even though the lower value is three times as likely.
 -/
 
@@ -4432,15 +4664,13 @@ end MathBooks.Discrete.S7_4
 /-!
 ### 7.R · Dependence in a pair of trials
 
-[Lesson in print](books/Discrete.pdf#page=99)
+[Lesson in print](books/Discrete.pdf#page=118)
 -/
 
 namespace MathBooks.Discrete.S7_R
 
 /-!
 Two indicators X and Y record success on two trials. Let a and b be their marginal success probabilities and j the chance of two successes. Their sum S has weights j at two, a + b − 2j at one and 1 − a − b + j at zero. These formulas follow by separating the two single-success events. We study which features of the sum can change when a and b stay fixed.
-
-
 
 With fair marginals the probability of two successes can be one half, one quarter or zero according as the same bit is repeated, two independent bits are used or the second is the complement. All three sums have mean one. Their variances are one, one half and zero respectively.
 -/
@@ -4513,6 +4743,10 @@ theorem correction (a b j : Rat) :
   grind
 
 /-!
+Which joint weights are possible? The four cells for two successes, first only, second only and neither have weights j, a − j, b − j and 1 − a − b + j. Requiring each to be nonnegative gives max(0,a + b − 1) ≤ j ≤ min(a,b). The probability that the sum of the two bits equals one is (a − j) + (b − j).
+
+Three fair pairs. Opposite fair bits give variance zero for their sum. Independent fair bits give one half, and identical fair bits give one. In each case the expected sum is one. The covariance, the mean of the product minus the product of the means, is j − ab.
+
 Takeaway. The correction j − ab is the covariance of the indicators. For a valid table, j must be at most each marginal and at least both zero and a + b − 1.
 -/
 
@@ -4521,7 +4755,7 @@ end MathBooks.Discrete.S7_R
 /-!
 ## 8. Advanced counting techniques
 
-[Read in the PDF](books/Discrete.pdf#page=102)
+[Read in the PDF](books/Discrete.pdf#page=121)
 
 Prerequisites. Use 5.2, 6.4 and 6.6. Read Appendix B before the merge budget.
 
@@ -4535,15 +4769,13 @@ Scope. Series are coefficient sequences. No analytic convergence is assumed. The
 /-!
 ### 8.1 · A recurrence from the first tile
 
-[Lesson in print](books/Discrete.pdf#page=102)
+[Lesson in print](books/Discrete.pdf#page=121)
 -/
 
 namespace MathBooks.Discrete.S8_1
 
 /-!
 A strip of length n can be tiled by squares of width one and dominoes of width two. Record a tiling as the ordered list of widths. For a strip of length at least two, the first width decides which smaller strip remains. The two cases have different first entries and hence cannot overlap. Our generator places all square-first tilings before the domino-first ones. The empty strip has one tiling, the empty list.
-
-
 
 There are three square-first tilings and two domino-first tilings of width four. The empty strip contributes one choice, the empty word. Forgetting this changes every later term.
 -/
@@ -4626,6 +4858,12 @@ theorem grows (n : Nat) : count (n+1) < count (n+2) := by
   omega
 
 /-!
+Five tilings in two groups. A square at the left leaves three cells, with suffixes of widths (1,1,1), (1,2) or (2,1). A domino leaves two cells, with suffixes (1,1) or (2). The first tile separates the two groups, so no complete tiling appears in both.
+
+What the generator enumerates. Every generated list uses only ones and twos and sums to the strip length. Conversely, removing the first width of any valid nonempty tiling gives a valid shorter tiling. Induction recovers that suffix exactly once. Its original first width determines which block restores it.
+
+The first strict increase. The initial counts are 1,1,2,3. There is one way to finish an empty strip and one way to fill a single cell, so growth cannot be strict at the first step. From length two onward, a domino followed entirely by squares gives an additional choice.
+
 Takeaway. An empty list of tilings would mean impossibility. A list containing the empty tiling records one successful completion. This distinction determines the contribution of the final domino.
 -/
 
@@ -4695,15 +4933,13 @@ end MathBooks.Discrete.S8_1
 /-!
 ### 8.2 · Finding and certifying a closed form
 
-[Lesson in print](books/Discrete.pdf#page=106)
+[Lesson in print](books/Discrete.pdf#page=125)
 -/
 
 namespace MathBooks.Discrete.S8_2
 
 /-!
 Consider a second-order linear recurrence with a(n + 2) + 6a(n) = 5a(n + 1). The additive form avoids truncated subtraction on natural numbers. Trying a geometric sequence suggests the characteristic equation r² + 6 = 5r. Factoring gives roots two and three. We can certify any proposed solution by checking the recurrence and its first two values, without relying on the method used to discover it.
-
-
 
 Over the integers the trial sequence r to the power n leads to the factor r² − 5r + 6 = (r − 2)(r − 3). The roots suggest candidates. To prove uniqueness over the naturals, advance two consecutive equalities together.
 -/
@@ -4781,6 +5017,10 @@ theorem ambiguity :
   · intro n; simp only [Nat.pow_succ]; omega
 
 /-!
+Guessing a formula safely. Over the integers, the characteristic equation factors as (r − 2)(r − 3) = 0. This suggests powers of two and three. We can then verify the sum of those powers using only natural-number addition and multiplication. The verification avoids any ambiguity about truncated subtraction.
+
+When no solution exists. With initial values 2 and 5, the first four terms are 2,5,13,35. If the starting values were 1 and 0, the recurrence would demand a third term satisfying a(2) + 6 = 0. No natural number can do that. Uniqueness alone cannot supply existence.
+
 Takeaway. Uniqueness does not guarantee existence over the natural numbers. For starting values one and zero the very first step would require a natural number plus six to equal zero.
 -/
 
@@ -4789,15 +5029,13 @@ end MathBooks.Discrete.S8_2
 /-!
 ### 8.3 · The cost of merging equal halves
 
-[Lesson in print](books/Discrete.pdf#page=108)
+[Lesson in print](books/Discrete.pdf#page=128)
 -/
 
 namespace MathBooks.Discrete.S8_3
 
 /-!
 Consider sorting a list of length 2 to the power h by splitting into equal halves. We budget up to n − 1 comparisons for each merge of two nonempty sorted lists of total size n. Each comparison removes an item while both lists still contain items. At least one item remains when a list empties. We study this budget as a recurrence in the height h.
-
-
 
 Eight entries call for four comparisons at the first level, at most six at the second and at most seven at the root. The total budget is seventeen. This is a recurrence for equal halves. An implementation needs a separate argument that its comparison count obeys the budget.
 -/
@@ -4874,6 +5112,10 @@ theorem lower (h : Nat) (hh : 2 ≤ h) :
   omega
 
 /-!
+A merge that uses its budget. Merge \[1,3\] with \[2,4\]. Comparing the two heads successively removes 1, then 2, then 3. The last item needs no comparison. Merging \[1,2\] with \[3,4\] needs only two comparisons, illustrating how the same budget accommodates different actual costs.
+
+From height to size. Let n be two raised to the height h. The upper estimate uses n ≥ 1 directly in the identity budget + n = hn + 1. For h ≥ 2 the reverse estimate gives hn ≤ 2·budget. Thus the growth comparisons use factors one and two on the family of powers of two.
+
 Takeaway. For powers of two, h is the base-two logarithm of input size. The two bounds therefore give growth proportional to n log n on precisely this family of sizes.
 -/
 
@@ -4882,15 +5124,13 @@ end MathBooks.Discrete.S8_3
 /-!
 ### 8.4 · Generating functions as coefficient rules
 
-[Lesson in print](books/Discrete.pdf#page=110)
+[Lesson in print](books/Discrete.pdf#page=130)
 -/
 
 namespace MathBooks.Discrete.S8_4
 
 /-!
 A formal power series over the integers is a sequence of coefficients indexed from zero. Equality means equality at every index. Multiplication by x inserts a leading zero. Multiplying A by 1 − rx therefore subtracts r times the preceding coefficient from the present one. This description uses only finite operations at each index, so no value of x or convergence assumption is needed.
-
-
 
 Write the coefficients of the product as a(0), a(1) − r a(0), a(2) − r a(1), and so on. The right shift inserts a zero at the beginning. Every subtraction here uses integers.
 -/
@@ -4974,6 +5214,10 @@ theorem unique (a : Series) (r : Int) (h : factor r a = unitSeries)
     omega
 
 /-!
+Multiplying two series. At degree n the product adds one term for each pair of indices i and n − i with 0 ≤ i ≤ n. For the factor 1 − rx only indices zero and one contribute. At degree zero there is no preceding term to subtract.
+
+Running sums in reverse. Starting with coefficients 3,−1,4 produces running sums 3,2,6. Multiplication by 1 − x keeps the initial 3 and forms the differences 2 − 3 and 6 − 2 thereafter. This recovers the original coefficients, including the negative one.
+
 Takeaway. The operation factor implements multiplication by a specific linear polynomial. Its constant coefficient is one. That fact lets us determine each unknown coefficient from earlier ones without solving a division problem.
 -/
 
@@ -4982,15 +5226,13 @@ end MathBooks.Discrete.S8_4
 /-!
 ### 8.5 · Correcting a double count
 
-[Lesson in print](books/Discrete.pdf#page=112)
+[Lesson in print](books/Discrete.pdf#page=133)
 -/
 
 namespace MathBooks.Discrete.S8_5
 
 /-!
 Suppose each entry of a data set may pass two tests. Adding individual pass counts includes entries that pass both tests twice. Inclusion–exclusion corrects this by subtracting their overlap. We count entries of a list, so repeated values represent separate observations. For a finite set one can list each element once. The Boolean test at a single entry is converted to a natural number by an indicator.
-
-
 
 For the input pairs 00, 01, 10 and 11, the combined count of the separate hits is respectively 0, 1, 1 and 2. Union plus intersection has the same four values. Add the identities over the observations to obtain the count rule.
 -/
@@ -5067,6 +5309,10 @@ theorem triple (a b c : Bool) :
   cases a <;> cases b <;> cases c <;> decide
 
 /-!
+Counting repeated values. On the list \[1,2,2,3,5\], the even test gives 0,1,1,0,0 and the size test gives 1,1,1,0,0. Each occurrence of 2 contributes to both tests. Subtracting the overlap of two leaves three passing positions, even though they display only two distinct values.
+
+From one row to a list. An entry passing all three tests contributes one union hit and three pair hits. The other side contains three single hits and one triple hit. Both totals are four. Adding the row identity to the identity for the remaining list establishes the formula by induction.
+
 Takeaway. A pointwise identity can be summed across observations. For three events, subtracting every pair removes a triple intersection three times, so one copy of the triple must be restored.
 -/
 
@@ -5075,15 +5321,13 @@ end MathBooks.Discrete.S8_5
 /-!
 ### 8.6 · A sieve for periodic schedules
 
-[Lesson in print](books/Discrete.pdf#page=114)
+[Lesson in print](books/Discrete.pdf#page=135)
 -/
 
 namespace MathBooks.Discrete.S8_6
 
 /-!
 Two maintenance tasks occupy every third day and every fifth day, starting on days three and five. Day numbers start at one. Count days free of both tasks among days one through n. A recursive counter adds one precisely when the new day is available. We connect it to three separate counters for multiples. A simultaneous task occurs exactly on a multiple of fifteen.
-
-
 
 In days one through fifteen there are five multiples of three and three multiples of five. Day fifteen is counted in both lists. Seven days are occupied and eight are free. Day zero is outside the schedule.
 -/
@@ -5164,6 +5408,10 @@ theorem formula (n : Nat) :
   rw [← thirds, ← fifths, ← both, sieve]
 
 /-!
+The four kinds of day. In days one through fifteen, days 3,6,9,12 belong only to the first task and days 5,10 only to the second. Day 15 belongs to both. The other eight days are free. The first common positive day is fifteen because three and five are coprime.
+
+Counting by the quotient. For positive period d, write n = dq + r with 0 ≤ r < d. The positive multiples through day n are exactly d,2d,…,qd, giving q occurrences even when q is zero. Applying this count to periods three, five and fifteen yields the schedule formula.
+
 Takeaway. For periods sharing a factor, the overlap period is their least common multiple. Periods four and six would first coincide on day twelve, well before their product.
 -/
 
@@ -5172,15 +5420,13 @@ end MathBooks.Discrete.S8_6
 /-!
 ### 8.R · A generating function for tilings
 
-[Lesson in print](books/Discrete.pdf#page=116)
+[Lesson in print](books/Discrete.pdf#page=137)
 -/
 
 namespace MathBooks.Discrete.S8_R
 
 /-!
 Return to square and domino tilings. Let T be the integer coefficient sequence beginning with 1, 1 and continuing by adding the last two terms. A recurrence becomes a short polynomial identity when its shifts align. Define op to multiply a formal series by 1 − x − x². At index zero both shifted series vanish. At index one only the single shift contributes. These two boundary terms encode the initial data.
-
-
 
 Split a strip of length m + n + 2 after its first m + 1 cells. Without a crossing domino the two sides tile independently. A crossing domino leaves m cells on one side and n on the other. The alternatives never overlap.
 -/
@@ -5282,13 +5528,15 @@ theorem cut (m : Nat) : ∀ n, t (m+n+2) =
     grind
 
 /-!
+The same recurrence over integers. Convert the natural count of tilings to an integer at each index. The converted sequence starts with 1,1 and preserves addition, so induction identifies it with t. The subtraction in the polynomial operator now takes place in the integers, where cancellation works without truncation.
+
+Cutting after two cells. For a strip of length four, a cut at the middle leaves two independent strips of length two whenever no domino crosses it. This gives four possibilities. A crossing domino forces squares on the two outer cells, adding exactly one more tiling.
+
 Takeaway. A formula discovered by cutting objects can be checked by solving a recurrence. For a fixed left length, both expressions as functions of the right length obey the same second-order rule.
 -/
 
 /-!
-Theorem · The generating series counts the same strips
-
-For every index n, the integer coefficient in §8.R equals the natural count from §8.1 after conversion to integers.
+Theorem. The generating series counts the same strips. For every index n, the integer coefficient in §8.R equals the natural count from §8.1 after conversion to integers.
 
 Proof. The first two values are one for both definitions. At every later index each value is the sum of its two predecessors. Replace both integer terms by the induction hypotheses and use preservation of addition under the natural-to-integer conversion.
 -/
@@ -5297,8 +5545,7 @@ theorem coefficientCount : ∀ n : Nat, t n = (MathBooks.Discrete.S8_1.count n :
   | 0 => rfl
   | 1 => rfl
   | n+2 => by
-    rw [t, MathBooks.Discrete.S8_1.count,
-        coefficientCount (n+1), coefficientCount n]
+    rw [t, MathBooks.Discrete.S8_1.count, coefficientCount (n+1), coefficientCount n]
     simp
 
 end MathBooks.Discrete.S8_R
@@ -5306,7 +5553,7 @@ end MathBooks.Discrete.S8_R
 /-!
 ## 9. Relations
 
-[Read in the PDF](books/Discrete.pdf#page=120)
+[Read in the PDF](books/Discrete.pdf#page=141)
 
 Prerequisites. Use 2.1, 2.2 and the proof by cases from Chapter 1.
 
@@ -5320,15 +5567,13 @@ Scope. Relations are predicates. The component comparison is an order on actual 
 /-!
 ### 9.1 · How far does symmetry take us?
 
-[Lesson in print](books/Discrete.pdf#page=120)
+[Lesson in print](books/Discrete.pdf#page=141)
 -/
 
 namespace MathBooks.Discrete.S9_1
 
 /-!
 A binary relation R on a type A assigns a proposition to each ordered pair. Write x R y when the pair belongs to R. Think of a register of people who share a project. Symmetry reverses a pair, transitivity chains two pairs, and reflexivity requires every diagonal pair. The register may miss people with no project. To separate membership in the register from membership in A, call x active when it has at least one outgoing pair.
-
-
 
 A relation on A is a proposition associated with each ordered pair. For a finite picture put a dot at each object and draw arrows for related pairs. An isolated dot has no incident arrow to reverse, so symmetry alone cannot force a self-loop.
 -/
@@ -5400,6 +5645,12 @@ theorem isolated :
     fun _ _ _ h k => ⟨h.1, k.2⟩, fun h => Nat.zero_ne_one h.1⟩
 
 /-!
+Two kinds of closure. Suppose the only original arrows are a → b and b → c. Transitivity forces a → c. Requiring reflexivity as well adds a → a, b → b and c → c. These last pairs represent staying put, an option independent of the two-step journey.
+
+A misleading example of symmetry. Ana shares a project with Bo, and Bo shares another with Cy. Ana and Cy need never work together. Sharing a project is symmetric, yet this example prevents us from assuming transitivity. The support theorem explicitly needs the ability to chain two related pairs.
+
+One active vertex. If the sole related pair is (1,1), the active set consists of 1 alone. Every existing pair can be reversed or chained with itself. Neither operation creates a pair starting at zero. This explains how both laws can hold while global reflexivity fails.
+
 Takeaway. When a proof starts by choosing a neighbor, locate the hypothesis that supplies it. Omitting that one witness turns the valid support theorem into a false global assertion.
 -/
 
@@ -5408,15 +5659,13 @@ end MathBooks.Discrete.S9_1
 /-!
 ### 9.2 · Projecting and rejoining a table
 
-[Lesson in print](books/Discrete.pdf#page=122)
+[Lesson in print](books/Discrete.pdf#page=144)
 -/
 
 namespace MathBooks.Discrete.S9_2
 
 /-!
 A table with n columns is an n-ary relation. Take three columns for a student, a course and a room. In the projection SC, a student and course survive if some room completes the row. The projection CR hides the student instead. Their natural join recombines entries agreeing on the course. A course determines its room if any two rows sharing that course also share their room. That dependency can make this decomposition lossless.
-
-
 
 Suppose Ada takes logic in room 1 and Ben takes logic in room 2. Projecting away rooms and students in turn loses who goes where. A join on the course can now pair Ada with room 2. A functional dependency prevents this kind of mistaken reconstruction.
 -/
@@ -5495,6 +5744,10 @@ theorem otherKey (T : A → B → C → Prop)
   · exact fun h => ⟨⟨c, h⟩, ⟨a, h⟩⟩
 
 /-!
+A row created by projection. Consider rows (false,true,false) and (true,true,true). Keeping the first two fields of the first row and the last two fields of the second creates (false,true,true). The shared middle value licenses the join, yet the first and last bits now disagree.
+
+Which row can we keep? The witnesses give rows (a,b,z) and (x,b,c). If the course b determines the room, z = c makes the first row the desired one. If it determines the student, x = a makes the second row work. Either dependency suffices for lossless reconstruction.
+
 Takeaway. This model treats a relation as a set of rows. A database that retains duplicate rows can also change multiplicities during a join. The proofs concern membership alone.
 -/
 
@@ -5503,15 +5756,13 @@ end MathBooks.Discrete.S9_2
 /-!
 ### 9.3 · Matrices of possible moves
 
-[Lesson in print](books/Discrete.pdf#page=124)
+[Lesson in print](books/Discrete.pdf#page=146)
 -/
 
 namespace MathBooks.Discrete.S9_3
 
 /-!
 Index rows by starting states and columns by ending states. The entry R x y is true exactly when a move from x to y is permitted. On a finite index set, Boolean matrix multiplication takes an OR over intermediate indices of an AND of entries. The logical formula for that OR is an existential quantifier. This gives a useful definition of composition even when the states cannot all be listed.
-
-
 
 Boolean matrix multiplication asks whether some intermediate index works. Arithmetic multiplication of zero-one matrices counts the number of such indices. A nonzero count and a true Boolean answer agree on possibility.
 -/
@@ -5583,6 +5834,10 @@ theorem regroup (R S T : A → A → Prop) (x z : A) :
     exact ⟨v, ⟨u, h, k⟩, l⟩
 
 /-!
+Two ways through the middle. Suppose both intermediate states 0 and 1 permit a route from x to z. Ordinary matrix multiplication with zero-one entries counts two routes. Boolean multiplication records true because at least one route exists. Here the starting state labels the row, so the left factor acts first.
+
+Regrouping a path. Trace x → u → v → z. Grouping the first two arrows uses u as their internal witness and v to attach the final arrow. Grouping the last two uses v internally and u to attach the first arrow. The path itself stays unchanged.
+
 Takeaway. Fix the row convention before composing relations. With the convention here, the factor on the left acts first. A column-vector convention can reverse the order seen on paper.
 -/
 
@@ -5591,15 +5846,13 @@ end MathBooks.Discrete.S9_3
 /-!
 ### 9.4 · Closing a relation under walks
 
-[Lesson in print](books/Discrete.pdf#page=125)
+[Lesson in print](books/Discrete.pdf#page=148)
 -/
 
 namespace MathBooks.Discrete.S9_4
 
 /-!
 Suppose R records direct transfers between stations. We want a second relation that permits any finite sequence of transfers, including a trip of length zero. Build a witness by either staying put or appending one R step to an existing trip. Lean generates an induction principle from these two constructors. To recognize the resulting relation as the reflexive transitive closure, check that it contains R, has both properties, and fits inside any competitor.
-
-
 
 On a chain from A to B to C, closing under walks first permits staying put at any station and then adds the trip from A to C. A least closure must itself obey the rules, and every competing closed relation must contain it.
 -/
@@ -5640,13 +5893,13 @@ Exercise 9.4.1 · Concatenating two trips
 
 Prove transitivity of Trip R.
 
-Hint. Decompose the trip whose first edge should remain first after concatenation.
+Hint. Which trip contains the last edge of the concatenation? Remove it from the second trip and keep the first trip available.
 -/
 
 /-!
 Exercise 9.4.2 · A barrier to travel
 
-For natural-number stations whose direct transfers strictly increase, show that no trip travels from a larger station to a smaller one.
+Suppose there is a direct transfer from a to b exactly when a < b. Show that no trip travels from a larger station to a smaller one.
 
 Hint. Allow equality for the trip that takes no step.
 -/
@@ -5672,23 +5925,49 @@ theorem noDrop {m n : Nat} (h : n < m) :
     (fun _ _ _ => Nat.le_trans) (fun _ _ => Nat.le_of_lt) p)
 
 /-!
+What makes a closure least? Stationary trips give reflexivity, and a single extension includes each original edge. Concatenation supplies transitivity. Finally, induction shows every competing reflexive transitive relation containing the original edges contains all these trips. These four facts together characterize the closure.
+
 Takeaway. Choosing a convenient larger relation often proves impossibility faster than listing trips. To rule out reachability, find a preserved condition that holds at the start and fails at the destination.
 -/
+
+/-!
+Theorem. A monotone rank along a trip. If a natural-valued rank never decreases on any permitted edge, no trip can end at a strictly smaller rank.
+
+Proof. Compare two stations by their ranks. This comparison is reflexive and transitive because the natural order has both properties. The hypothesis gives containment of every direct edge. Apply the least-enlargement lemma to the resulting comparison.
+-/
+
+theorem rankBarrier (r : A → Nat)
+    (step : ∀ a b, R a b → r a ≤ r b) (p : Trip R x y) :
+    r x ≤ r y :=
+  least (fun a b => r a ≤ r b) (fun _ => Nat.le_refl _)
+    (fun _ _ _ => Nat.le_trans) step p
+
+/-!
+Theorem · A timetable with missing connections
+
+Suppose a timetable R on natural-number stations only permits transfers to strictly higher numbers. No trip can end below its starting point.
+
+Proof. Use the station number itself as the rank. Every permitted transfer increases it strictly and therefore preserves its non-strict order. By the rank lemma every trip preserves that order, contradicting a strict drop. The result also covers timetables missing some or all uphill transfers.
+-/
+
+theorem uphill {R : Nat → Nat → Prop} (inc : ∀ a b, R a b → a < b)
+    {m n : Nat} (h : n < m) : ¬ Trip R m n := by
+  intro p
+  exact Nat.not_le.mpr h (rankBarrier (fun i => i)
+    (fun a b e => Nat.le_of_lt (inc a b e)) p)
 
 end MathBooks.Discrete.S9_4
 
 /-!
 ### 9.5 · Classifying by a shared label
 
-[Lesson in print](books/Discrete.pdf#page=127)
+[Lesson in print](books/Discrete.pdf#page=151)
 -/
 
 namespace MathBooks.Discrete.S9_5
 
 /-!
 An equivalence relation is reflexive, symmetric and transitive. Its class at x consists of all elements related to x. A familiar construction takes a labeling function f and relates two elements whenever their labels coincide. Equality supplies all three laws. To see the geometry of the classes, try drawing two that overlap in just one member. The equivalence laws force the overlap to spread through both classes.
-
-
 
 For a twelve-hour clock, 1, 13 and 25 have the same reading. Any one may name their class. A further map that keeps only parity can merge whole classes without splitting any old one.
 -/
@@ -5760,6 +6039,10 @@ theorem coarsen {C : Type} (f : A → B) (g : B → C)
   congrArg g h
 
 /-!
+A shared clock label. The numbers 5,17 and 29 all carry label 5 modulo twelve. Any number related to 17 therefore belongs to the class of 29 as well. In the converse proof for arbitrary equivalence relations, reflexivity supplies the shared member when two classes agree.
+
+Coarsening a partition. Label each natural by its remainder modulo four. Reducing that label modulo two merges the classes of 0 and 2, which were previously separate. Every old match survives. If the second labeling is injective on the original labels, equality after relabeling also implies equality before it.
+
 Takeaway. The overlap argument gives the disjointness part of a partition. Reflexivity gives coverage, since each element belongs to its own class. Unused labels contribute no classes.
 -/
 
@@ -5768,15 +6051,13 @@ end MathBooks.Discrete.S9_5
 /-!
 ### 9.6 · Ordering resource requests
 
-[Lesson in print](books/Discrete.pdf#page=129)
+[Lesson in print](books/Discrete.pdf#page=153)
 -/
 
 namespace MathBooks.Discrete.S9_6
 
 /-!
 A partial order is reflexive, antisymmetric and transitive. Antisymmetry says that comparisons in both directions force equality. To order requests for processors and memory, compare the two coordinates separately. A common upper bound is a machine large enough for either request considered alone. A least upper bound, or join, must also fit within every other such machine. It can combine the largest requirements from different requests.
-
-
 
 The requests (2,5) and (4,3) are incomparable. The smallest machine that can run either job on its own has capacities (4,5). Running both at once would be a different problem.
 -/
@@ -5857,6 +6138,10 @@ theorem isLeast (x y : Request) :
     fun m h k => (test x y m).mpr ⟨h, k⟩⟩
 
 /-!
+Two resource coordinates. Take processors as the first coordinate and gigabytes of memory as the second. Requests (6,4) and (2,9) are incomparable. Their common lower corner is (2,4), and their upper corner is (6,9). Each request contributes a different coordinate to the least sufficient machine.
+
+Separate or simultaneous use? A machine with six processors and nine gigabytes can handle either job separately. Running both jobs at once with exclusive resources demands eight processors and thirteen gigabytes. The join solves the separate-use problem because each coordinate must dominate both individual requirements.
+
 Takeaway. Running both jobs simultaneously with exclusive resources leads to addition. The join answers a different scheduling question, where either job may occupy the whole machine by itself.
 -/
 
@@ -5865,15 +6150,13 @@ end MathBooks.Discrete.S9_6
 /-!
 ### 9.R · From round trips to an order
 
-[Lesson in print](books/Discrete.pdf#page=131)
+[Lesson in print](books/Discrete.pdf#page=155)
 -/
 
 namespace MathBooks.Discrete.S9_R
 
 /-!
 Imagine a road map with one-way streets. Write R x y for reachability, including zero moves. The only facts we need are reflexivity and transitivity, proved for walks in Section 9.4. Define two locations to be in the same component when each reaches the other. The goal is to compare entire components by testing representatives. We must first prove that changing those representatives cannot change the comparison.
-
-
 
 Collapse rooms that can reach one another into a single component. Replacing a room by another on its floor adds a short trip at an endpoint. This is why the order between floors survives the choice of room.
 -/
@@ -5946,6 +6229,10 @@ theorem equalTickets (t : ∀ a b c, R a b → R b c → R a c)
   exact propext ⟨link t ⟨k, h⟩, link t ⟨h, k⟩⟩
 
 /-!
+Choosing representatives. Let x and u lie in one mutually reachable component, and y and v in another. Given x → y, chain u → x → y → v to obtain u → v. Reversing the two within-component journeys proves that changing representatives cannot change the comparison.
+
+An order on components. Compare two realized tickets by reachability of representatives. Equal tickets imply mutual reachability because y belongs to its own ticket and hence to any equal ticket. The representative lemma makes the comparison well defined. Reflexivity and transitivity descend from reachability, and mutual reachability gives equality of tickets, proving antisymmetry.
+
 Takeaway. Two distinct rooms may be mutually reachable. Antisymmetry belongs to the component comparison. Reflexivity supplies membership in one’s own component, and the representative theorem makes comparisons unambiguous.
 -/
 
@@ -6000,18 +6287,35 @@ theorem componentOrder (r : ∀ a, R a a)
   simp only [onLabels r t]
   exact ⟨r x, t x y z, equalTickets t⟩
 
+/-!
+Theorem. Tickets classify components. For reflexive and transitive reachability, two tickets are equal if and only if their owners can reach each other.
+
+Proof. Evaluate the equality of predicates at the second owner. Reflexivity puts that owner in the second ticket, so the owner also belongs to the first ticket. Conversely, mutual travel gives equality by the preceding argument.
+-/
+
+theorem ticketCriterion (r : ∀ a, R a a)
+    (t : ∀ a b c, R a b → R b c → R a c) (x y : A) :
+    Ticket R x = Ticket R y ↔ Together R x y := by
+  constructor
+  · intro h
+    change Ticket R x y
+    rw [h]
+    exact ⟨r y, r y⟩
+  · intro h
+    exact equalTickets t h.1 h.2
+
 end MathBooks.Discrete.S9_R
 
 /-!
 ## 10. Graphs
 
-[Read in the PDF](books/Discrete.pdf#page=134)
+[Read in the PDF](books/Discrete.pdf#page=159)
 
 Prerequisites. Start with relations and walks from Chapter 9. Use 6.1 for endpoint counts.
 
 A graph can preserve a direction, forget it, or carry extra information such as a travel cost. We learn to certify a route, rule one out, and place a lower bound on its cost.
 
-A route proves that a destination is reachable. A closed set proves it is not. A potential gives a lower bound that an actual route may attain.
+A route proves reachability. To rule out a route, Section 10.4 uses a set closed under outgoing edges that contains the source and excludes the destination. A potential gives a lower bound on cost that a route may attain.
 
 Scope. Planarity calculations assume the stated counting moves. The Euler and Hamilton example is a particular directed graph.
 -/
@@ -6019,15 +6323,13 @@ Scope. Planarity calculations assume the stated counting moves. The Euler and Ha
 /-!
 ### 10.1 · Turning reports into edges
 
-[Lesson in print](books/Discrete.pdf#page=134)
+[Lesson in print](books/Discrete.pdf#page=159)
 -/
 
 namespace MathBooks.Discrete.S10_1
 
 /-!
 A graph records vertices and edges. A directed edge remembers its source and target. A simple undirected graph has no loops and records adjacency symmetrically, with at most one edge per unordered pair. Suppose monitoring stations report which neighbors they can hear. A report can be one-sided, a station may hear itself, and duplicate reports carry no extra information. Build the smallest simple graph that preserves every report between distinct stations.
-
-
 
 A self-report disappears in the simple graph. One report between different vertices creates one undirected edge. A reciprocal report creates no second copy. This construction keeps adjacency while discarding multiplicity.
 -/
@@ -6100,6 +6402,12 @@ theorem minimal (D E : V → V → Prop) (s : Simple E)
   · exact s.2 y x (keep y x (Ne.symm ne) back)
 
 /-!
+Following an incidence. Choose one of the five edges and mark both its endpoints. This contributes one mark to each of two vertices. Repeating for every edge gives ten marks. Reading the same marks by vertex gives 2 + 3 + 2 + 3, explaining the agreement.
+
+Discarding loops. Station 7 reports itself and station 8. The self-report fails the distinctness test. The report involving 8 creates an undirected edge even though 8 does not report 7. A second copy of the same report leaves the adjacency proposition unchanged.
+
+Two meanings of communication. An edge defined by either report includes the pair 7,8. Requiring both reports excludes it. In the minimality proof, symmetry of a competing graph is what lets us reverse an accepted report. The absence of loops is already enforced by the distinctness test.
+
 Takeaway. When a question asks about both directions of communication, the disjunction used here loses essential data. Requiring both reports gives a different graph on the same vertices.
 -/
 
@@ -6108,15 +6416,13 @@ end MathBooks.Discrete.S10_1
 /-!
 ### 10.2 · Bipartite graphs and forbidden triangles
 
-[Lesson in print](books/Discrete.pdf#page=136)
+[Lesson in print](books/Discrete.pdf#page=162)
 -/
 
 namespace MathBooks.Discrete.S10_2
 
 /-!
 A neighbor of a vertex shares an edge with it. Its degree in a finite simple graph is the number of such neighbors. A graph is bipartite when the vertices can be split into two parts so that every edge crosses between them. Encode the parts by a Boolean function side. A complete bipartite graph includes every possible crossing edge. Within this model we can detect an obstruction without counting any degrees.
-
-
 
 A triangle is only the shortest odd obstruction. A five-cycle with no diagonals has no triangle, yet alternating colors around it puts both endpoints of the closing edge on the same side.
 -/
@@ -6193,6 +6499,10 @@ theorem triangle {E : V → V → Prop} {x y z : V}
   exact h z x c (twoMoves h a b).symm
 
 /-!
+Following two edges. In the terminal example the walk 1 → 5 → 2 crosses the dividing line twice. Endpoints 1 and 2 have equal labels. A general bipartition only restricts where edges can go. The complete bipartite graph also supplies every edge between the two parts.
+
+A longer obstruction. Number a five-cycle 0,1,2,3,4 in order. Starting at 0, alternating labels forces vertex 4 to have the initial label. The closing edge then fails. This graph has no triangle, so the absence of triangles alone cannot guarantee a bipartition.
+
 Takeaway. Triangle detection gives a sufficient obstruction. The underlying argument also explains a five-cycle. Four steps return to the initial side, leaving no legal closing edge.
 -/
 
@@ -6215,15 +6525,13 @@ end MathBooks.Discrete.S10_2
 /-!
 ### 10.3 · Relabeling an adjacency matrix
 
-[Lesson in print](books/Discrete.pdf#page=138)
+[Lesson in print](books/Discrete.pdf#page=165)
 -/
 
 namespace MathBooks.Discrete.S10_3
 
 /-!
 A graph isomorphism is a bijection of vertices preserving adjacency in both directions. Its effect on an adjacency matrix is to apply the same relabeling to the rows and columns. To certify a bijection, supply an inverse and prove that both compositions are identities. A forward and backward adjacency test prevents edges from appearing or disappearing. The definition works for directed graphs too.
-
-
 
 Swapping two vertex labels permutes the corresponding rows and the same two columns. Swapping rows alone would change only the names of sources, so it need not describe the same graph.
 -/
@@ -6303,6 +6611,10 @@ theorem compose {E : U → U → Prop} {F : V → V → Prop}
     simp only [Function.comp_apply, a.2.1, b.2.1]
 
 /-!
+Relabel both axes. Order the labels as false, true. The upward arrow has matrix rows (0,1) and (0,0). Swapping the rows and also the columns produces rows (0,0) and (1,0), the downward arrow. Swapping only the rows would create a loop instead.
+
+Testing a diagonal entry. Suppose the relabeled vertex has a loop. The backward implication of the adjacency test gives a loop at the original vertex. If the original vertex was loop-free, this is impossible. The other implication gives the same conclusion for the inverse map.
+
 Takeaway. Matching a few invariants can narrow the candidate relabelings. A single failed candidate rules out only that map. An explicit two-sided inverse and all-pairs test certify the entire isomorphism.
 -/
 
@@ -6311,15 +6623,13 @@ end MathBooks.Discrete.S10_3
 /-!
 ### 10.4 · Cuts that rule out a route
 
-[Lesson in print](books/Discrete.pdf#page=139)
+[Lesson in print](books/Discrete.pdf#page=167)
 -/
 
 namespace MathBooks.Discrete.S10_4
 
 /-!
 A walk is a finite sequence of consecutive edges. Vertices may repeat. In an undirected graph, connectedness means that every two vertices are joined by a walk. To disprove connectedness one can choose a set S with a vertex inside and a vertex outside and show that no edge leaves S. In a directed graph the same test forbids travel from inside to outside, even if return travel is possible.
-
-
 
 A first exit from a closed set would have to use an edge from a member to a nonmember. That single edge would violate closure. For directed edges the direction of the forbidden crossing is essential.
 -/
@@ -6370,7 +6680,7 @@ Exercise 10.4.2 · Every failed route has a cut
 
 Given that x cannot reach y, construct a closed set containing x and excluding y.
 
-Hint. Use the set of all destinations of walks from x. Which walk puts x into it?
+Hint. Try the set of vertices from which y is unreachable. If an edge led outside it, what walk could you build by prepending that edge?
 -/
 
 /-!
@@ -6397,23 +6707,56 @@ theorem cut {x y : V} (h : ¬ Walk E x y) :
    h, fun hy => hy (.stop y)⟩
 
 /-!
+Where the induction starts. Trip grows by adding the last edge. Walk grows by adding the first. To translate a Walk into a Trip, turn the first edge into a one-step trip and concatenate it with the translated remainder. In reverse, append each final edge to the translated walk by induction on its steps.
+
+A complete cut criterion. A route from x to y fails exactly when some edge-closed set contains x and excludes y. One direction uses the set of vertices unable to reach y. The other follows by carrying membership along any proposed walk. For Rail, the odd numbers give a concrete certificate.
+
 Takeaway. The cut existence proof uses a set defined by unreachability itself. A parity cut is often better for verification because membership can be computed without solving the original route problem.
 -/
+
+/-!
+Workshop · Two ways to draw the boundary
+
+The previous proof starts at the target. For a finite network it can be more convenient to start at x and collect the vertices reached so far. To see why this gives another cut, first prove that an edge can be attached at the far end of a walk. Our constructor step attaches an edge at the near end. This is the opposite convention to extend in Section 9.4.
+-/
+
+/-!
+Lemma · Append a final edge
+
+If x reaches u and u has an edge to v, then x reaches v.
+
+Proof. Induct on the walk from x to u. If it is stationary, take the new edge and stop. Otherwise remove the first edge, append the new edge to the shorter walk, then restore the first edge.
+-/
+
+theorem appendEdge {x u v : V} (w : Walk E x u) (e : E u v) : Walk E x v := by
+  induction w with
+  | stop => exact .step e (.stop v)
+  | step edge _ ih => exact .step edge (ih e)
+
+/-!
+Theorem · The reachable set is a certificate
+
+If x cannot reach y, the set of vertices reachable from x is closed under outgoing edges, contains x and excludes y.
+
+Proof. Appending a final edge proves closure. The walk of length zero puts x in the set. The hypothesis excludes y. An isolated third vertex illustrates the difference. It cannot reach the target, so it belongs to the first cut. The source cannot reach it, so it lies outside the reachable cut.
+-/
+
+theorem reachableCut {x y : V} (h : ¬ Walk E x y) :
+    Closed E (Walk E x) ∧ Walk E x x ∧ ¬ Walk E x y :=
+  ⟨fun _ _ w e => appendEdge w e, .stop x, h⟩
 
 end MathBooks.Discrete.S10_4
 
 /-!
 ### 10.5 · Comparing trails and paths on four arrows
 
-[Lesson in print](books/Discrete.pdf#page=141)
+[Lesson in print](books/Discrete.pdf#page=169)
 -/
 
 namespace MathBooks.Discrete.S10_5
 
 /-!
 An Euler trail uses every edge exactly once. A Hamilton path visits every vertex exactly once. To distinguish these tests, use a small directed graph with vertex list \[0,1,2\] and an arrow each way between the center 0 and each leaf. Represent a route by its start x and the list of later vertices. The function arcs emits each consecutive pair. List.Perm checks equality up to reordering while preserving multiplicities.
-
-
 
 Following four arrows records five vertex occurrences when the start is included. Recording exactly three vertices once each permits only two arrows. Keep separate ledgers for visited vertices and traversed edges.
 -/
@@ -6492,6 +6835,10 @@ theorem incompatible (x : Nat) (xs : List Nat)
   omega
 
 /-!
+Coverage and adjacency. The route 0,1,0,2,0 emits arrows (0,1), (1,0), (0,2) and (2,0). Each required arrow occurs once, although vertex zero appears three times. Testing arrows alone on a route with no steps would give no information about whether its starting vertex belongs to the graph.
+
+The length obstruction. A route taking m steps has m + 1 vertex visits including the start. Passing both permutation tests therefore requires precisely one more vertex than edge. Here four arrows demand five visits, while the roster allows three. This contradiction needs no search through possible orderings.
+
 Takeaway. A Hamilton cycle is often written with the starting vertex repeated at the end. Remove that final copy for the vertex permutation test and check its closing edge separately.
 -/
 
@@ -6500,15 +6847,13 @@ end MathBooks.Discrete.S10_5
 /-!
 ### 10.6 · Lower bounds for shortest paths
 
-[Lesson in print](books/Discrete.pdf#page=143)
+[Lesson in print](books/Discrete.pdf#page=172)
 -/
 
 namespace MathBooks.Discrete.S10_6
 
 /-!
 One inexpensive route gives an upper bound on the shortest distance. To prove optimality we need a lower bound for all possible routes, including those with repeated vertices. Assign a potential d to each vertex. Check each edge u to v of weight w against d(v) ≤ d(u) + w. A route is a sequence of weighted edges, with cost obtained by adding their weights. Here weights and potentials are natural numbers.
-
-
 
 If going from x to y and from y to z costs u and v, the potential at z is at most the potential at y plus v. Substituting the first edge bound gives at most the potential at x plus u + v. Interior potentials disappear.
 -/
@@ -6588,6 +6933,10 @@ theorem optimum : Route Road 0 2 7 ∧
   omega
 
 /-!
+Adding edge bounds. The first edge gives d(1) ≤ d(0) + 3 and the next gives d(2) ≤ d(1) + 4. Substitution yields d(2) ≤ d(0) + 7. Only the endpoints remain in the final bound, even though we checked individual edges.
+
+Why eight is too ambitious. Keeping d(0) = 0 and d(1) = 3 but increasing d(2) to 8 violates the edge from 1 to 2, which would require 8 ≤ 7. The feasible potential certifies a lower bound of seven. The detour attains it and thereby proves optimality.
+
 Takeaway. The potential certificate is independent of the method that found the route. All edges must pass the test, including those omitted from the proposed optimum.
 -/
 
@@ -6596,15 +6945,13 @@ end MathBooks.Discrete.S10_6
 /-!
 ### 10.7 · Euler counts under two plane moves
 
-[Lesson in print](books/Discrete.pdf#page=145)
+[Lesson in print](books/Discrete.pdf#page=174)
 -/
 
 namespace MathBooks.Discrete.S10_7
 
 /-!
 In a plane drawing with no crossings, count vertices v, edges e and faces f, including the unbounded face. Start with one vertex. Attaching a leaf adds one vertex and one edge. Drawing a new edge that splits a face adds one edge and one face. We formalize the count changes as a derivation. This arithmetic model assumes the geometric moves are legitimate. It gives necessary numerical tests, without constructing an embedding.
-
-
 
 A leaf adds one vertex and one edge. Splitting a face adds one face and one edge. These two changes preserve the Euler count. Passing from an arbitrary plane embedding to such a construction requires a separate geometric argument.
 -/
@@ -6685,6 +7032,10 @@ theorem obstructions :
     omega
 
 /-!
+The role of connectedness. Two isolated vertices in the plane give two vertices, no edges and just the outer face. They violate v + f = e + 2. Starting with one point and attaching leaves or splitting faces preserves connectedness, so these moves never produce that example.
+
+Where face bounds enter. In a hypothetical plane drawing of either candidate, each edge belongs to a cycle, ruling out bridges. Simplicity excludes loops and parallel edges. Thus every face has at least three boundary sides. In the bipartite candidate each closed boundary walk has even length, raising that lower bound to four.
+
 Takeaway. A count obstruction has hypotheses. The geometric argument that a drawing induces the stated rules and face-length bound is a separate step. A lone edge, for example, has only two boundary sides.
 -/
 
@@ -6693,15 +7044,13 @@ end MathBooks.Discrete.S10_7
 /-!
 ### 10.8 · Coloring a conflict graph
 
-[Lesson in print](books/Discrete.pdf#page=147)
+[Lesson in print](books/Discrete.pdf#page=176)
 -/
 
 namespace MathBooks.Discrete.S10_8
 
 /-!
 Jobs that need the same tool cannot occupy the same time slot. Give each job a vertex and join conflicting pairs. A proper coloring assigns different colors to adjacent vertices, and the chromatic number is the smallest palette size that works. To establish an exact answer, construct a coloring and rule out smaller palettes. A triangle of conflicts provides a useful lower bound even inside a much larger scheduling problem.
-
-
 
 The first three jobs form a triangle. Repeating the three slots in order separates all jobs one or two places apart. Together the obstruction and the construction identify the exact number of slots needed.
 -/
@@ -6777,6 +7126,10 @@ theorem rename {D : Type} {E : V → V → Prop} {p : V → C}
   fun x y edge eq => h x y edge (inj _ _ eq)
 
 /-!
+Three jobs force a third slot. Jobs 0 and 1 need distinct Boolean labels. Job 2 conflicts with both, so neither label remains available. This obstruction uses only three jobs and therefore survives in every larger scheduling instance that still contains all three conflicts.
+
+A periodic solution. Jobs 0 through 5 occupy slots 0,1,2,0,1,2. Equal slots recur at least three positions apart, beyond the conflict range. A schedule with fewer than three slots could be relabeled injectively by Boolean values, contradicting the triangle obstruction. Hence three slots are optimal.
+
 Takeaway. All infinitely many jobs fit the same repeating rule. The lower bound needs just three vertices, since a coloring of the whole graph would restrict to a coloring of that triangle.
 -/
 
@@ -6785,15 +7138,13 @@ end MathBooks.Discrete.S10_8
 /-!
 ### 10.R · Counting every handshake twice
 
-[Lesson in print](books/Discrete.pdf#page=149)
+[Lesson in print](books/Discrete.pdf#page=178)
 -/
 
 namespace MathBooks.Discrete.S10_R
 
 /-!
 Store an undirected multigraph as a list of endpoint pairs. Flatten each edge into two endpoint occurrences. A vertex has degree equal to its count in this list, so a loop contributes two and repeated edges keep their multiplicities. The roster vs lists the vertices whose degrees we sum. Require that every endpoint appears exactly once on the roster. Isolated vertices make no contribution. We will derive the degree-sum formula by adding endpoints one at a time.
-
-
 
 A loop contributes two endpoint occurrences at the same vertex. Parallel edges contribute separately. Only the roster, which determines which vertices enter the sum, must list each incident vertex exactly once.
 -/
@@ -6890,6 +7241,10 @@ theorem impossible (vs : List Nat) (es : Edges) (h : Roster vs es) :
   omega
 
 /-!
+Counting occurrences. Adding a second copy of isolated vertex 2 to the sample roster changes the degree list to 4,2,0,0. Its sum remains six. Repeating vertex 0 instead would count four endpoint occurrences twice. The roster law therefore controls the labels that actually occur in edges.
+
+Parity beyond the example. Write each even degree as twice a natural number and each odd degree as twice a natural number plus one. The total is twice a sum plus the number of odd-degree vertices. Since the handshake identity makes the total even, the number of odd-degree vertices must also be even.
+
 Takeaway. The roster condition prevents both omission and double counting of a nonisolated vertex. It deliberately permits repeated isolated vertices, since each corresponding summand is zero.
 -/
 
@@ -6898,7 +7253,7 @@ end MathBooks.Discrete.S10_R
 /-!
 ## 11. Trees
 
-[Read in the PDF](books/Discrete.pdf#page=152)
+[Read in the PDF](books/Discrete.pdf#page=182)
 
 Prerequisites. Use structural induction from 5.3, graph terminology from Chapter 10 and powers from Appendix B.
 
@@ -6912,15 +7267,13 @@ Scope. The parent argument proves termination. Edge membership is a separate req
 /-!
 ### 11.1 · How many leaves can a tree have?
 
-[Lesson in print](books/Discrete.pdf#page=152)
+[Lesson in print](books/Discrete.pdf#page=182)
 -/
 
 namespace MathBooks.Discrete.S11_1
 
 /-!
 A tree is a connected undirected graph without cycles. Choosing a root gives each other vertex a parent, the neighbor on the unique simple path toward that root. In this section each node has zero, one or two children. Call these nodes leaves, links and forks respectively. Section 5.3 treated the full binary case. Do long chains of links disturb its formula relating leaves and forks?
-
-
 
 Inserting a unary link on an edge creates a new vertex and one additional edge. It does not change the number of leaves or forks. A node with three children would need a different counting rule.
 -/
@@ -7015,6 +7368,10 @@ theorem treeCount (t : Tree) :
   omega
 
 /-!
+Why the parent is unique. Connectivity supplies a path to the root, and repeated portions can be deleted to obtain a simple path. Two different simple paths would diverge and meet again, forming a cycle. Thus the neighbor toward the root is uniquely determined at each nonroot vertex.
+
+Checking a single link. A link above one leaf has one edge, one link, one leaf and no forks. In general, replacing the number of leaves by the number of forks plus one gives total vertices equal to twice the forks plus the links plus one. The first two terms count edges.
+
 Takeaway. A chain of links can add an arbitrary number of vertices without changing the leaf count. Only the forks create additional paths that end at different leaves.
 -/
 
@@ -7023,7 +7380,7 @@ end MathBooks.Discrete.S11_1
 /-!
 ### 11.2 · What can binary questions distinguish?
 
-[Lesson in print](books/Discrete.pdf#page=154)
+[Lesson in print](books/Discrete.pdf#page=185)
 -/
 
 namespace MathBooks.Discrete.S11_2
@@ -7031,13 +7388,11 @@ namespace MathBooks.Discrete.S11_2
 /-!
 An adaptive interview asks one yes-or-no question at a time. Each answer selects a subtree, so different respondents may face different follow-up questions. A terminal leaf gives one verdict. If every possible case must end at a different leaf, the leaf count bounds the number of cases that can be distinguished. Let the height be the largest number of questions along any root-to-leaf path. A verdict alone has height zero.
 
-
-
 A correct identification procedure must send distinguishable answers to different leaves. Thus five candidate cuts cannot always be resolved in two binary questions. This explains the failure found in Section 3.R independently of any chosen midpoint.
 -/
 
 /-!
-Figure 11.2. A binary interview of depth four cannot distinguish twenty outcomes.
+Figure 11.2. Two yes-or-no questions give at most four terminal answers.
 -/
 
 inductive Quiz where
@@ -7127,6 +7482,10 @@ theorem sharp (n : Nat) :
     omega
 
 /-!
+From answers to leaves. Each possible cut in a search must lead to a distinct terminal verdict if the procedure always reports the correct cut. Otherwise the same verdict would need to name two different cuts. A depth-two interview has at most four leaves and cannot separate five cuts.
+
+A capacity of thirty-two. Four questions permit at most sixteen leaves, fewer than the twenty required. Five questions allow a complete tree of thirty-two leaves. Whether the allowed questions can realize the necessary splits is a further issue. Questions with the same answer for all twenty cases cannot separate any pair.
+
 Takeaway. Capacity imposes a necessary condition on a decision procedure. If questions are restricted, even a tree with enough leaves might be impossible to realize using the permitted tests.
 -/
 
@@ -7135,15 +7494,13 @@ end MathBooks.Discrete.S11_2
 /-!
 ### 11.3 · Traversal and reflection
 
-[Lesson in print](books/Discrete.pdf#page=156)
+[Lesson in print](books/Discrete.pdf#page=188)
 -/
 
 namespace MathBooks.Discrete.S11_3
 
 /-!
 Choose an order in which to visit the root and its subtrees. Preorder emits the root before descending left and right. Postorder emits it after both children. Inorder inserts it between them. Here an empty subtree contributes an empty list and each node carries a natural-number label. Reflect a tree by swapping children everywhere. How does changing the tree alter the list emitted by a traversal?
-
-
 
 An inorder reading can lose shape. A root 2 with left child 1 and a root 1 with right child 2 both read 1, 2. To prove recovery of a tree, track its constructors as well as its output list.
 -/
@@ -7228,6 +7585,10 @@ theorem reflectedMid (t : Tree) : mid (mirror t) = (mid t).reverse := by
     simp [mirror, mid, il, ir, List.reverse_append, List.append_assoc]
 
 /-!
+The root moves first. The original tree with root 4 and children 1 and 9 has postorder \[1,9,4\]. Its mirror has preorder \[4,9,1\]. Reversal moves the root to the front and exchanges the two child blocks because reversing a concatenation reverses the order of its pieces.
+
+What a list can hide. Give two nodes the same label 5. A root with a left child and a root with a right child both have inorder \[5,5\]. The traversal cannot distinguish these shapes. Reflecting twice restores every child position as well as each label, a stronger conclusion.
+
 Takeaway. The proofs compare complete lists. Even repeated labels are safe because the argument follows the recursive structure, without trying to recover tree shape from a sequence of values.
 -/
 
@@ -7236,15 +7597,13 @@ end MathBooks.Discrete.S11_3
 /-!
 ### 11.4 · Why parent chains reach the root
 
-[Lesson in print](books/Discrete.pdf#page=158)
+[Lesson in print](books/Discrete.pdf#page=190)
 -/
 
 namespace MathBooks.Discrete.S11_4
 
 /-!
 A spanning tree uses all the vertices of a connected graph and selects just enough edges to connect them without a cycle. Choose a root r and let every other vertex select one adjacent parent p(v). Assign each vertex a natural rank d(v) strictly larger than its parent’s. We verify the central connectivity property by tracing parent pointers. The root needs no outgoing edge, even if its parent field stores the root itself.
-
-
 
 Ranks show that repeated parent choices eventually reach the root. They cannot by themselves tell whether the proposed edges exist in a given graph. A valid certificate must also check those edges against the host graph.
 -/
@@ -7333,6 +7692,10 @@ theorem noPair (r : V) (p : V → V) (d : V → Nat)
   omega
 
 /-!
+Reaching a root by ranks. If a vertex has rank k, at most k parent steps can occur before reaching the root. Otherwise the rank would have to become negative. This argument proves termination of the parent chain. To use it inside a graph, each selected parent must also be an adjacent vertex.
+
+Excluding longer cycles. Suppose the selected undirected edges contain a simple cycle. Choose a vertex of greatest rank on it. Both cycle neighbors have strictly lower ranks because each selected edge joins unequal ranks. The vertex would have to select both neighbors as parents, contradicting the single parent choice.
+
 Takeaway. For a finite graph each nonroot contributes one selection. Excluding mutual selections ensures these are distinct undirected edges. Verifying adjacency in the original graph remains a separate obligation.
 -/
 
@@ -7341,15 +7704,13 @@ end MathBooks.Discrete.S11_4
 /-!
 ### 11.5 · Optimizing a three-station network
 
-[Lesson in print](books/Discrete.pdf#page=161)
+[Lesson in print](books/Discrete.pdf#page=193)
 -/
 
 namespace MathBooks.Discrete.S11_5
 
 /-!
 Three stations are linked in a triangle, with edge costs a, b and c. A minimum spanning tree connects all stations at the lowest total cost among spanning trees. Here a single edge leaves one station isolated, any two edges connect all stations without a cycle, and all three form a cycle. Thus every candidate is specified by its one omitted edge. This small setting lets us prove an exchange criterion in both directions.
-
-
 
 Deleting any one edge of a triangle leaves a tree. For costs 3, 7 and 7 the totals are 14, 10 and 10. Either expensive edge can be deleted. In a general graph, deleting an edge must also respect connectivity.
 -/
@@ -7433,6 +7794,10 @@ theorem unique (a b c : Nat) (ha : a < c) (hb : b < c)
   cases t <;> simp only [cost] at cmp <;> first | rfl | omega
 
 /-!
+Three candidates. With edge costs 5,2,8, the costs obtained by omitting the first, second or third edge are 10,13,7 respectively. The three checks exhaust the triangle because every pair of its edges connects the three stations and contains no cycle.
+
+Three ways to tie. If every edge costs four, all three choices cost eight. If the costs are 3,7,7, exactly two choices cost ten. A uniquely largest edge, by contrast, must be omitted because retaining it and dropping either cheaper edge strictly raises the total.
+
 Takeaway. For a graph with more edges, an exchange must preserve both connectivity and acyclicity. On a triangle every exchange between retained and omitted edges has this property automatically.
 -/
 
@@ -7441,15 +7806,13 @@ end MathBooks.Discrete.S11_5
 /-!
 ### 11.R · A capacity law for binary codes
 
-[Lesson in print](books/Discrete.pdf#page=163)
+[Lesson in print](books/Discrete.pdf#page=195)
 -/
 
 namespace MathBooks.Discrete.S11_R
 
 /-!
 Label a left branch 0 and a right branch 1. Each leaf in the resulting code tree represents the word read along its path. No codeword can be a proper prefix of another because a leaf has no children. Fix a budget n at least as large as the height. A leaf at depth k occupies 2 raised to the power n − k possible length-n extensions. Count these extensions recursively and recover the binary Kraft equality in integer form.
-
-
 
 At a common depth n, a leaf at depth d at most n occupies two to the power n − d extensions. Two different leaves cannot occupy the same slot. A full binary tree uses every slot once n reaches its height.
 -/
@@ -7537,6 +7900,12 @@ theorem upper (t : Code) (n : Nat) : slots t n ≤ 2^n := by
       omega
 
 /-!
+Extending a codeword. At length three the codeword 0 covers 000,001,010,011. The codeword 10 covers 100 and 101, while 11 covers 110 and 111. Each three-bit string reaches exactly one leaf, so these groups partition all eight strings.
+
+Counting extensions by leaf. A leaf at depth k ≤ n fixes its first k bits and leaves n − k free. Its contribution is two raised to the number of free bits. These contributions are disjoint because paths to distinct leaves diverge. In a finite full binary tree every sufficiently long word reaches a leaf.
+
+An incomplete code. The code consisting of 0 and 10 is prefix-free. At budget two it covers 00,01,10 and misses 11. Its fractional total is 1/2 + 1/4 = 3/4. The equality for full binary trees uses the presence of both children at every branch.
+
 Takeaway. To recover the familiar fractional form, divide the equality by 2ⁿ. Each leaf at depth k contributes a share of 1/2ᵏ, and all those shares sum to one.
 -/
 
@@ -7545,7 +7914,7 @@ end MathBooks.Discrete.S11_R
 /-!
 ## 12. Boolean algebra
 
-[Read in the PDF](books/Discrete.pdf#page=166)
+[Read in the PDF](books/Discrete.pdf#page=198)
 
 Prerequisites. Review the four truth assignments in 1.1 and low-first words in 4.2.
 
@@ -7553,21 +7922,19 @@ We work from complete truth tables towards compact gate networks. The chapter en
 
 Build an adder from its truth table. Show how a one-bit conservation law controls the arithmetic of a whole word.
 
-Scope. The evaluator returns the final carry. Equal truth functions need not have the same size, depth or delay.
+Scope. The evaluator returns the full sum, including the final carry. Equal truth functions need not have the same size, depth or delay.
 -/
 
 /-!
 ### 12.1 · Functions on bits
 
-[Lesson in print](books/Discrete.pdf#page=166)
+[Lesson in print](books/Discrete.pdf#page=198)
 -/
 
 namespace MathBooks.Discrete.S12_1
 
 /-!
 A Boolean function assigns one output bit to each input word. A truth table lists these values in a fixed order. With two inputs there are four rows, ordered here as 00, 01, 10, 11. In Lean, Bool is a data type and an equality such as f x = true is a proposition about that data. The distinction matters when switching from evaluating a circuit to proving that two circuits agree.
-
-
 
 A one-input truth table has four possibilities, 00, 01, 10 and 11. These encode constant false, identity, negation and constant true. The same finite enumeration idea lets us compare two-bit functions.
 -/
@@ -7642,6 +8009,12 @@ theorem unary (f : Bool → Bool) :
   · right; right; right; funext x; cases x <;> assumption
 
 /-!
+Two output wires. Read the output as a two-bit numeral with the carry on the left. Inputs 1 and 1 produce carry 1 and low bit 0, so the numeral 10 represents two. The same rule gives the value low + 2·carry in each row.
+
+Four rows suffice. In the order 00,01,10,11, the equality detector produces 1,0,0,1. Any proposed implementation with the same four outputs agrees on every possible input pair. Function extensionality then turns those individual equalities into a single equality of Boolean functions.
+
+The four unary tables. Record the values at false and true in that order. The patterns 00 and 11 give constants, 01 gives identity and 10 gives negation. Two inputs raise the number of rows to four, yielding sixteen functions because each output bit can be chosen independently.
+
 Takeaway. Count the rows before enumerating outputs. Two input bits produce four rows. A choice of one output at each row then gives sixteen possible functions.
 -/
 
@@ -7650,15 +8023,13 @@ end MathBooks.Discrete.S12_1
 /-!
 ### 12.2 · From a table to a formula
 
-[Lesson in print](books/Discrete.pdf#page=168)
+[Lesson in print](books/Discrete.pdf#page=200)
 -/
 
 namespace MathBooks.Discrete.S12_2
 
 /-!
 A literal is an input bit or its negation. A minterm is a conjunction containing one literal for each input. It selects a single row. Taking the disjunction of selected rows gives disjunctive normal form. Another representation uses a selector. The expression mux s a b means choose a when s is false and b when s is true. Both constructions turn a table into a circuit without guessing a formula.
-
-
 
 A selector chooses one of two restricted functions. If the two branches agree at every input, the selector carries no information. Choosing an entire row gives the two-bit reconstruction.
 -/
@@ -7726,6 +8097,10 @@ theorem irrelevant {A : Type} (F : Bool → A → Bool)
   · exact h.symm
 
 /-!
+Selecting the XOR rows. Exclusive OR accepts precisely rows 01 and 10. The first row contributes the term “not x and y”, and the second contributes “x and not y”. Grouping by x gives a selector whose low branch passes y and whose high branch flips it.
+
+A wire we can remove. Take F(s,z) = z. Both restrictions are the identity on the second input, so either branch returns z. More generally, if the restrictions agree as functions, the selector can be replaced by their common output for every parameter value at once.
+
 Takeaway. The expansion works with entire subfunctions. If two restrictions coincide, a circuit can reuse the same signal. In a large decision diagram this saves every node below a duplicated branch.
 -/
 
@@ -7734,15 +8109,13 @@ end MathBooks.Discrete.S12_2
 /-!
 ### 12.3 · A universal gate and a half adder
 
-[Lesson in print](books/Discrete.pdf#page=170)
+[Lesson in print](books/Discrete.pdf#page=202)
 -/
 
 namespace MathBooks.Discrete.S12_3
 
 /-!
 An AND gate produces true exactly when both inputs are true. A NAND gate negates this result. A family of gates is functionally complete when it can express every Boolean function of positive finite arity. Section 12.2 gives a construction from literals, conjunctions and disjunctions. We first realize those three operations using NAND, then combine four NAND gates to produce the low bit of a sum. A wire may feed several gates.
-
-
 
 For inputs 1 and 1 the low bit is zero and the carry is one. The output pair represents two. A shared connection lets two gates use the same intermediate result without duplicating that gate.
 -/
@@ -7813,6 +8186,10 @@ theorem half (x y : Bool) :
   cases x <;> cases y <;> rfl
 
 /-!
+From gates to arbitrary tables. For each accepting row, form a conjunction using each input positively for a one and negated for a zero. Disjoin these row tests. If no row is accepted, combine one input with its negation by AND. For any positive arity, the three NAND identities implement every operation in this construction.
+
+Sharing a wire. The Boolean comparison for unequal inputs and exclusive OR both give the row pattern 0,1,1,0. A four-gate circuit uses its first NAND output twice. Negating that shared output with one more NAND supplies the carry, giving a complete half adder.
+
 Takeaway. Counting gates requires keeping track of shared signals. In low, the name t denotes one gate feeding two others. Expanding it twice as text can overestimate the hardware cost.
 -/
 
@@ -7821,15 +8198,13 @@ end MathBooks.Discrete.S12_3
 /-!
 ### 12.4 · Removing redundant gates
 
-[Lesson in print](books/Discrete.pdf#page=172)
+[Lesson in print](books/Discrete.pdf#page=204)
 -/
 
 namespace MathBooks.Discrete.S12_4
 
 /-!
 Each product in a sum-of-products formula covers a set of truth-table rows. Dropping a literal doubles the covered block when that input was previously fixed. A valid simplification must keep every required one and introduce no forbidden one. A Karnaugh map arranges neighboring cells so that adjacent labels differ in one bit. This makes pairs of minterms that can be merged easy to find. We work directly with their formulas.
-
-
 
 When y and z are true, either x is true and the first product holds, or x is false and the second product holds. The third product covers no additional row. Removing it certifies an equivalent expression without claiming global minimality.
 -/
@@ -7899,6 +8274,10 @@ theorem needsX :
   exact Bool.false_ne_true e
 
 /-!
+Adjacent cells. Order the yz columns as 00,01,11,10. Adjacent columns differ in one bit, including the wraparound pair. In the row x = 1, columns 11 and 10 merge into the condition x and y. Their opposite values of z no longer affect membership.
+
+Testing each input. With y true and z false, the output equals x. With x true, the output equals y. With x false, the output equals z. In each case changing just the selected input can change the answer, so any equivalent circuit must depend on all three.
+
 Takeaway. An irredundant expression can still have a cheaper equivalent in another basis. A global minimum requires a specified cost model and a lower bound that applies to all candidate circuits.
 -/
 
@@ -7907,7 +8286,7 @@ end MathBooks.Discrete.S12_4
 /-!
 ### 12.R · A verified ripple-carry adder
 
-[Lesson in print](books/Discrete.pdf#page=174)
+[Lesson in print](books/Discrete.pdf#page=206)
 -/
 
 namespace MathBooks.Discrete.S12_R
@@ -7915,13 +8294,11 @@ namespace MathBooks.Discrete.S12_R
 /-!
 A full adder reads bits x, y and a carry c. Its low output is their parity and its high output records whether at least two inputs are true. Cascading stages from the least significant end lets each carry feed the next position. We model aligned inputs by a list of bit pairs. Two projections give their values, and the evaluator returns the entire result including any final carry. Our specification will work at every word length.
 
-
-
 The empty word returns its incoming carry. At each bit the full adder preserves the sum as a low bit plus twice the next carry. Weighting the tail by two turns this local identity into the invariant for the whole word.
 -/
 
 /-!
-Figure 12.R. A carry runs through three positions when adding one to seven.
+Figure 12.R. Add one to seven starting at position zero. The last carry has weight eight, giving the binary output 1000.
 -/
 
 def v (x : Bool) : Nat := if x then 1 else 0
@@ -8002,6 +8379,10 @@ The ripple theorem. The proof for all word lengths works because each recursive 
 -/
 
 /-!
+Following a carry. In the addition 3 + 1, the low stage receives (1,1,0) and returns low bit zero with carry one. The next receives (1,0,1) and returns the same output. The final carry has value four, so the natural-number result includes the overflow.
+
+Why the carry stays arbitrary. Even if the initial carry is false, two true input bits force the tail call to start with a true carry. The induction hypothesis must therefore accept the computed high bit. Keeping the last carry explains why changing the initial carry always raises the result by exactly one.
+
 Takeaway. The stronger induction hypothesis is the key step. Even if the original task starts with a zero carry, the recursive call may start with a one. Generalizing c keeps both possibilities available.
 -/
 
@@ -8010,7 +8391,7 @@ end MathBooks.Discrete.S12_R
 /-!
 ## 13. Models of computation
 
-[Read in the PDF](books/Discrete.pdf#page=177)
+[Read in the PDF](books/Discrete.pdf#page=209)
 
 Prerequisites. Read 5.R, 6.2 and 9.4. For the finite bound continue to E.4 and E.6.
 
@@ -8024,7 +8405,7 @@ Scope. The tape model verifies local updates only. The finite-state argument tre
 /-!
 ### 13.1 · Words, grammars and derivations
 
-[Lesson in print](books/Discrete.pdf#page=177)
+[Lesson in print](books/Discrete.pdf#page=209)
 -/
 
 namespace MathBooks.Discrete.S13_1
@@ -8032,9 +8413,7 @@ namespace MathBooks.Discrete.S13_1
 /-!
 A word is a finite list of symbols. Concatenation joins two words and the empty word ε acts as an identity. A language is a set of words. A grammar describes how to build its members by production rules. Use false for an opening parenthesis and true for a closing one. Our grammar S → ε | (S) | SS generates expressions by nesting and joining. Lean stores a derivation as evidence of membership in an inductive predicate.
 
-
-
-Even length is necessary. It is insufficient because a closing parenthesis followed by an opening one has length two. In a balanced word every prefix has at least as many opening as closing symbols. This stronger invariant is preserved by wrapping and joining.
+Even length is necessary. It is insufficient because a closing parenthesis followed by an opening one has length two. In a balanced word every prefix has at least as many openings as closes, and the complete word has equally many of each. Wrapping raises each interior balance by one before the final close. Joining starts the second word with balance zero. The workshop proves the converse as well.
 -/
 
 inductive Balanced : List Bool → Prop where
@@ -8109,23 +8488,130 @@ theorem oddWord : ¬ Balanced [false, false, true] := by
   omega
 
 /-!
+A derivation has a shape. Start with the empty word. Wrapping twice gives (()), whereas joining two separately wrapped empty words gives ()(). Both lengths are four, yet the first derivation ends with one child and the second with two. The last construction determines the available induction hypotheses.
+
+Even length is insufficient. The word “)(” has length two. Every nonempty derived word starts with an opening parenthesis, since a wrap places one first and a join begins with its first nonempty child. Induction on the derivation therefore rules out this even-length word.
+
 Takeaway. The induction variable here is a derivation. Joining may introduce two subderivations even when a word itself has only one head and tail. The grammar determines the proof shape.
 -/
+
+/-!
+Workshop · From a balance test to a derivation
+
+Keep a counter of unmatched openings. Reading an opening increases the counter. Reading a close at zero fails immediately. At the end return the remaining counter. Starting at zero, success with result zero expresses both requirements at once. The scan never went below zero and the total balance is zero.
+-/
+
+def scan : List Bool → Nat → Option Nat
+  | [], h => some h
+  | false :: w, h => scan w (h + 1)
+  | true :: _, 0 => none
+  | true :: w, h+1 => scan w h
+
+/-!
+Lemma · A balanced prefix
+
+Reading any derivable word before a suffix has the same effect as reading the suffix alone, at any starting height.
+
+Proof. Induct on the derivation. An empty prefix changes nothing. After an opening, the wrapped word can be skipped at the higher counter by induction. Its closing symbol removes the extra unit. For a join, skip the first and then the second word.
+-/
+
+theorem skip {u : List Bool} (h : Balanced u) (w : List Bool) (k : Nat) :
+    scan (u ++ w) k = scan w k := by
+  induction h generalizing w k with
+  | empty => rfl
+  | wrap _ ih => simp only [List.cons_append, List.append_assoc,
+      List.nil_append, scan, ih]
+  | join _ _ iu iv => rw [List.append_assoc, iu, iv]
+
+/-!
+Now work backwards. A completion from height zero is a balanced word. From height k + 1 it has a balanced initial segment, a close matching one outstanding opening, then a completion from height k. This describes exactly what we need to recover when reading an opening.
+-/
+
+def Completion : Nat → List Bool → Prop
+  | 0, w => Balanced w
+  | k+1, w => ∃ u v, Balanced u ∧ w = u ++ true :: v ∧ Completion k v
+
+/-!
+Lemma · Prefixing a completion
+
+A balanced prefix followed by a completion is a completion from the same height.
+
+Proof. At height zero join the two balanced derivations. At a positive height combine the prefix with the initial balanced segment. The distinguished closing symbol and all later symbols stay in place.
+-/
+
+theorem prefixCompletion {u w : List Bool} {k : Nat}
+    (hu : Balanced u) (hw : Completion k w) : Completion k (u ++ w) := by
+  cases k with
+  | zero => exact Balanced.join hu hw
+  | succ k =>
+    obtain ⟨a, b, ha, rfl, hb⟩ := hw
+    exact ⟨u ++ a, b, .join hu ha, (List.append_assoc ..).symm, hb⟩
+
+/-!
+Lemma · Rebuilding a parse
+
+A scan ending at zero from height k gives a completion from height k.
+
+Proof. Induct on the word, keeping the initial height arbitrary. An empty word can only succeed from zero. A closing symbol requires positive height, and the empty word serves as its initial balanced segment. After an opening, induction supplies a completion at the next height. Its distinguished close matches this opening. Wrap the intervening segment, then prefix that balanced word to the rest of the completion.
+-/
+
+theorem parse {w : List Bool} {k : Nat} (h : scan w k = some 0) :
+    Completion k w := by
+  induction w generalizing k with
+  | nil =>
+    have : k = 0 := Option.some.inj h
+    subst k
+    exact Balanced.empty
+  | cons bit w ih =>
+    cases bit with
+    | true =>
+      cases k with
+      | zero => contradiction
+      | succ k => exact ⟨[], w, .empty, rfl, ih (k := k) h⟩
+    | false =>
+      obtain ⟨a, b, ha, rfl, hb⟩ := ih (k := k+1) h
+      simpa only [List.cons_append, List.append_assoc, List.nil_append]
+        using prefixCompletion (Balanced.wrap ha) hb
+
+/-!
+Theorem · The balance test is exact
+
+A word belongs to the grammar if and only if its scan from zero returns zero.
+
+Proof. Skip a derivable word before the empty suffix. In the converse direction a successful scan gives a completion from zero, which by definition is a grammar derivation.
+-/
+
+theorem exactScan (w : List Bool) : Balanced w ↔ scan w 0 = some 0 := by
+  constructor
+  · intro h
+    simpa [scan] using skip h [] 0
+  · intro h
+    exact parse h
+
+/-!
+Example · Two different failures
+
+Why do the words )( and (( both fail although the first has total balance zero and the second never goes negative?
+
+Solution. The first close tries to lower a zero counter, so the scan fails. The second word finishes successfully with two unmatched openings. Neither result is the required zero.
+-/
+
+theorem failureModes :
+    scan [true, false] 0 = none ∧ scan [false, false] 0 = some 2 :=
+  ⟨rfl, rfl⟩
 
 end MathBooks.Discrete.S13_1
 
 /-!
 ### 13.2 · A transducer that remembers one bit
 
-[Lesson in print](books/Discrete.pdf#page=179)
+[Lesson in print](books/Discrete.pdf#page=214)
 -/
 
 namespace MathBooks.Discrete.S13_2
 
 /-!
 A Mealy machine emits a symbol as each input arrives. Its output depends on the state before the transition and on the incoming symbol. Consider an edge detector. Its state is the preceding bit, its new state is the current bit, and it emits true exactly when the two differ. At the start we must supply an initial preceding bit. The empty input produces no output.
-
-
 
 A zero output says the input equals the previous bit, and a one says it differs. Starting with a known bit resolves that choice. Without the starting state the same change sequence can describe two different words.
 -/
@@ -8204,6 +8690,12 @@ theorem ambiguity :
     [false] ≠ [true] := by decide
 
 /-!
+State before each input. For input 0110 starting from zero, the remembered bits just before the four updates are 0,0,1,1. Compare them with 0,1,1,0 in order. Disagreement occurs in positions two and four, yielding output 0101.
+
+Recovering the signal. Starting from zero, read the change bits 0101. A zero preserves the preceding signal and a one toggles it. The reconstructed bits are 0,1,1,0. After each step the decoder remembers exactly the bit the encoder used as its next state.
+
+Missing initial information. A previous zero followed by zero and a previous one followed by one both produce the change bit zero. Knowing the previous bit removes that ambiguity. With a fixed starting state, applying the decoder to two equal outputs recovers equal input words, establishing injectivity.
+
 Takeaway. A transducer may be reversible given its initial state while the raw output alone is ambiguous. Include that state in the specification of any decoding interface.
 -/
 
@@ -8212,15 +8704,13 @@ end MathBooks.Discrete.S13_2
 /-!
 ### 13.3 · Recognizers and concatenation
 
-[Lesson in print](books/Discrete.pdf#page=181)
+[Lesson in print](books/Discrete.pdf#page=216)
 -/
 
 namespace MathBooks.Discrete.S13_3
 
 /-!
 A deterministic finite automaton has a finite state set, an initial state, a transition for each state and input symbol, and a set of accepting states. Each symbol updates the state without producing an output word. Acceptance depends on the final state. We first define execution for an arbitrary state type Q. The theorem needs no finiteness assumption and therefore also applies to every finite automaton.
-
-
 
 A left fold returns the initial state on an empty list. On a head and tail it updates the state once before processing the tail. This is why a machine can pause after any prefix and resume from one state.
 -/
@@ -8286,6 +8776,10 @@ theorem sameFuture {Q A : Type} (s : Q → A → Q) (q : Q)
   rw [splitRun, splitRun, h]
 
 /-!
+Expanding a fold. On two symbols a and b, folding from q first produces the intermediate state s(q,a), then s(s(q,a),b). Pausing after a preserves exactly the information needed for b. The library lemma List.foldl\_append states this same fact for arbitrary prefixes and suffixes.
+
+Finding a distinguishing suffix. Start the toggle machine at false and compare the empty prefix with the prefix 1. Appending a common 1 produces the words 1 and 11, ending at true and false respectively. The prefixes must already have led to different states.
+
 Takeaway. To prove that two prefixes require different states, find one suffix on which their acceptance differs. This is the contrapositive of indistinguishability, and it drives lower bounds on state counts.
 -/
 
@@ -8294,15 +8788,13 @@ end MathBooks.Discrete.S13_3
 /-!
 ### 13.4 · Combining language recognizers
 
-[Lesson in print](books/Discrete.pdf#page=183)
+[Lesson in print](books/Discrete.pdf#page=218)
 -/
 
 namespace MathBooks.Discrete.S13_4
 
 /-!
 A language over A can be represented by a predicate on lists of A. For two deterministic recognizers, run both on the same word and store the pair of current states. The resulting product machine can recognize an intersection by accepting when both coordinates accept. Changing only that final test gives a union. We verify the central fact that makes this construction work for every word.
-
-
 
 Two finite machines with m and n states have at most mn reachable state pairs. Some pairs may be unreachable. The choice between union and intersection changes only which final pairs are accepted.
 -/
@@ -8377,6 +8869,10 @@ theorem unionRule (s : Q → A → Q) (t : R → A → R)
   rw [productRun]
 
 /-!
+Following both coordinates. Starting at (0,0), the input 1101 produces the successive pairs (1,1), (0,1), (0,0), (1,1). The first coordinate records parity and the second remembers the last symbol. On empty input both coordinates keep their specified initial values.
+
+One transition, two languages. For input 11, the number of ones is even and the last bit is one. The parity and last-bit machine ends at (false,true), so union accepts while intersection rejects. Changing the final test leaves every transition and every intermediate state unchanged.
+
 Takeaway. Finiteness matters when calling the product a finite automaton. If the component spaces have m and n states, the pair space has mn possibilities, some of which may never be reached.
 -/
 
@@ -8385,15 +8881,13 @@ end MathBooks.Discrete.S13_4
 /-!
 ### 13.5 · A local update on a tape
 
-[Lesson in print](books/Discrete.pdf#page=184)
+[Lesson in print](books/Discrete.pdf#page=220)
 -/
 
 namespace MathBooks.Discrete.S13_5
 
 /-!
 A Turing machine separates finite control from an unbounded tape. A transition reads the scanned symbol, writes a replacement, changes control state and moves the head. Model a two-way tape as a function from integers to bits, with false as blank. No tape boundary is needed. A configuration stores a tape and a head position. We focus on the tape part of a transition and verify that moving the head does not shift the stored data.
-
-
 
 Moving the head back does not undo a write. The model stores a tape and a head coordinate. A machine that decides a language also needs control states, a transition for each state and scanned symbol, and a halting convention.
 -/
@@ -8447,7 +8941,7 @@ Exercise 13.5.2 · Remembering the first write
 
 In this two-step run, prove that the symbol written first survives at the original position.
 
-Hint. Show the second head position differs from the original one before applying locality.
+Hint. Which cell is scanned after the first move and before the second write? Compare that cell with the original location.
 -/
 
 /-!
@@ -8470,6 +8964,10 @@ theorem survives (c : Config) (a b : Bool) :
   rw [(locality _ b false).2 _ h, (locality c a true).1]
 
 /-!
+Writing before moving. Before the transition, cells −1,0,1 are all blank. Writing true at zero and moving left leaves their contents false,true,false. The head now reads the blank at −1. The model describes this tape operation separately from any control rule that chooses it.
+
+Returning to a changed tape. Begin on a blank tape at zero. Write true, move right, write false and move left. The head returns to zero, where the first true bit still remains. The second write affected only cell one, so equality of head positions does not imply equality of tapes.
+
 Takeaway. A transition theorem describes one operation on an arbitrary tape. Termination of a machine requires another argument about the control states and how successive configurations evolve.
 -/
 
@@ -8478,21 +8976,19 @@ end MathBooks.Discrete.S13_5
 /-!
 ### 13.R · Why a fixed memory cannot count unboundedly
 
-[Lesson in print](books/Discrete.pdf#page=186)
+[Lesson in print](books/Discrete.pdf#page=222)
 -/
 
 namespace MathBooks.Discrete.S13_R
 
 /-!
-Consider a recognizer for words with equally many zeros and ones, regardless of order. Feed it a prefix consisting entirely of zeros. How much does it need to remember? A suffix containing only ones can test the exact number of preceding zeros. We prove that every distinct prefix length requires a distinct state. This gives a lower bound independent of any particular transition table.
-
-
+Consider a recognizer for words with equally many zeros and ones, regardless of order. Feed it a prefix consisting entirely of zeros. How much does it need to remember? A suffix containing only ones can test the exact number of preceding zeros. For a correct machine, prefixes of zeros of different lengths must lead to different states. This gives a lower bound independent of any particular transition table.
 
 A word such as 0101 has equal counts even though its symbols alternate. To refute a recognizer that must work on every word, it suffices to find a mistake among the more restricted block words.
 -/
 
 /-!
-Figure 13.R. A collision before the common suffix would make the two final decisions identical.
+Figure 13.R. A common suffix gives 0011 and 00011. A collision makes their required opposite verdicts impossible.
 -/
 
 def zeros (i : Nat) := List.replicate i false
@@ -8537,7 +9033,7 @@ Hint. Append exactly i ones to both prefixes. Which of the two completed words c
 /-!
 Exercise 13.R.2 · An explicit finiteness condition
 
-Call Q finite if every map from Nat to Q identifies two distinct inputs. Under this condition prove that no machine on Q recognizes EqualCounts.
+Assume the repetition property that every map from Nat to Q identifies two distinct inputs. Prove that no machine on Q recognizes EqualCounts. Section E.4 supplies the finite counting principle for labeled states.
 
 Hint. Apply the assumed repetition property to the state after n zeros.
 -/
@@ -8566,15 +9062,31 @@ theorem noMachine {Q : Type}
   exact ne (separate s q P h i j e)
 
 /-!
-Takeaway. Every prefix here is distinguishable by some suffix. The suffix can depend on the pair of prefixes. Requiring one universal suffix for all pairs would give a much stronger and generally false condition.
+Why blocks suffice. The word 10 has equally many zeros and ones even though it places the one first. A recognizer for all equal-count words must also handle the smaller family consisting of zeros followed by ones. That family alone supplies enough tests to distinguish all-zero prefixes of different lengths.
+
+Choosing the suffix last. Take any two distinct lengths i and j of all-zero prefixes. The suffix of i ones makes the first word balanced and the second unbalanced. It is legitimate to choose this suffix after seeing the pair. Extension E.4 supplies the missing collision argument for finitely many numbered states.
+
+Takeaway. Any two distinct prefixes consisting entirely of zeros can be distinguished. The suffix depends on the pair. For a machine with n states, Section E.6 needs only the first n + 1 such prefixes.
 -/
+
+/-!
+Example · Two different prefixes with the same future
+
+Can every two different words be distinguished by adding a common suffix?
+
+Solution. No. The prefixes 01 and 10 each contribute one of each symbol. A common suffix increases their two counts by the same amounts, so both completed words pass the equal-count test together or both fail.
+-/
+
+theorem sameFuture (w : List Bool) :
+    EqualCounts ([false, true] ++ w) ↔ EqualCounts ([true, false] ++ w) := by
+  simp [EqualCounts, List.count_cons]
 
 end MathBooks.Discrete.S13_R
 
 /-!
 ## 14. Mathematical toolkit
 
-[Read in the PDF](books/Discrete.pdf#page=189)
+[Read in the PDF](books/Discrete.pdf#page=225)
 
 Prerequisites. Read each entry where it is first needed. A accompanies 1.7, B accompanies 3.R and C accompanies 4.2.
 
@@ -8588,15 +9100,13 @@ Scope. The logarithm interval concerns positive naturals. The register reads the
 /-!
 ### A · Order, arithmetic and assumptions
 
-[Lesson in print](books/Discrete.pdf#page=189)
+[Lesson in print](books/Discrete.pdf#page=225)
 -/
 
 namespace MathBooks.Discrete.SA
 
 /-!
 Real arithmetic often relies on a few explicit laws. For example, adding the same number on both sides preserves strict order, and a strict inequality rules out equality. Natural numbers satisfy those laws too, although subtraction behaves differently. Instead of assuming an entire theory of the real numbers, we first isolate the order properties needed to prove cancellation. Our abstract type X carries a comparison lt, a totality condition and a map f that preserves strict comparisons.
-
-
 
 Strict order preservation separates distinct comparable inputs. If their images were equal, an image would be strictly below itself. These are precisely the assumptions required by the cancellation argument.
 -/
@@ -8678,6 +9188,12 @@ theorem truncated :
   ⟨0, 1, by decide, rfl⟩
 
 /-!
+Choosing a tool. Appendix A explains the cancellation used with numerical witnesses. Appendix B converts a search budget into a binary interval, with 13 lying between 8 inclusive and 16 exclusive. Appendix C reads a word from the opposite end to the decoder of Section 4.2.
+
+What cancellation requires. On a two-element set with no strict comparisons, a constant function preserves every strict comparison vacuously. It is still unable to distinguish the two inputs. Comparability of distinct inputs supplies the step that rules this out, and irreflexivity rules out a strict comparison of equal images.
+
+Repairing subtraction. For natural x and y both at least two, equality of x − 2 and y − 2 implies x = y by adding two back. Below that threshold, 0 and 1 already give the same result. Strict order preservation fails precisely where truncation flattens the output.
+
 Takeaway. An abstract law is a hypothesis passed to a theorem. The concrete instance must supply evidence for it. No assumption about completeness of the real numbers is needed for cancellation.
 -/
 
@@ -8686,15 +9202,13 @@ end MathBooks.Discrete.SA
 /-!
 ### B · Powers and integer logarithms
 
-[Lesson in print](books/Discrete.pdf#page=191)
+[Lesson in print](books/Discrete.pdf#page=228)
 -/
 
 namespace MathBooks.Discrete.SB
 
 /-!
 The floor of the logarithm to base two of a positive integer n is the unique exponent k with 2ᵏ ≤ n < 2ᵏ⁺¹. It is the index of the highest occupied binary position when indexing starts at zero. Lean calls this function Nat.log2. The library gives it a value at zero to keep it total. We explicitly require a nonzero argument whenever the mathematical interpretation needs one.
-
-
 
 The integers 7, 8 and 9 have binary lengths 3, 4 and 4. Eight possible values numbered zero through seven require three bits, yet the value eight itself needs a fourth. This distinguishes counting alternatives from representing a largest value.
 -/
@@ -8769,6 +9283,10 @@ theorem fits (n w : Nat) (hn : n ≠ 0) :
   (Nat.log2_lt hn).symm
 
 /-!
+One step across a boundary. The highest occupied position of 1023 is nine because 512 ≤ 1023 < 1024. Adding one carries into position ten. Counting from position zero gives binary lengths ten and eleven. This also explains why a search among cuts 0 through 1023 has 1024 candidates.
+
+A budget of zero bits. The empty bit string represents zero, so a zero-bit budget accommodates no positive number. With one bit the largest value is one, and with two it is three. In general the first excluded value is two raised to the available width.
+
 Takeaway. The largest unsigned value with w bits is 2ʷ − 1. The factor of two separating neighboring powers explains why one more bit doubles the number of representable words.
 -/
 
@@ -8777,15 +9295,13 @@ end MathBooks.Discrete.SB
 /-!
 ### C · From pseudocode to recursion
 
-[Lesson in print](books/Discrete.pdf#page=193)
+[Lesson in print](books/Discrete.pdf#page=230)
 -/
 
 namespace MathBooks.Discrete.SC
 
 /-!
 Consider a loop over a list of instructions. Start with a natural register r. For each bit b, double r and add one when b is true. Return r after the final bit. A recursive function implements the instruction stream with a parameter for the current register. Each recursive call consumes one bit. This process reads a binary numeral from its most significant end, reversing the input convention of Section 4.2.
-
-
 
 Beginning at register one, bits 1 and 0 give three and then six. The original seed contributes four to the final value. The same bits from zero contribute two more. The suffix length alone determines the shift.
 -/
@@ -8856,6 +9372,10 @@ theorem joinWords (u v : List Bool) :
   rw [resume, affine v (run u 0)]
 
 /-!
+Testing the digit order. A palindrome such as 101 conceals a reversed reading convention. Starting the register at zero and feeding 110 gives successive values 1,3,6. The low-bit-first interpretation of that same list gives three. Choosing unequal end bits makes this difference visible.
+
+Joining two numerals. The prefix 10 represents two and the suffix 01 represents one. Appending two positions multiplies the prefix value by four, then adds one, giving nine. The initial zero of the suffix matters because it contributes to the shift even though its own digit value is zero.
+
 Takeaway. Keeping the register general allows us to reuse the same proof at every loop entry. Compare this with the stack and continuation parameters in the compiler of Chapter 5.
 -/
 
@@ -8864,7 +9384,7 @@ end MathBooks.Discrete.SC
 /-!
 ## 15. Further proofs
 
-[Read in the PDF](books/Discrete.pdf#page=195)
+[Read in the PDF](books/Discrete.pdf#page=233)
 
 Prerequisites. For E.1 to E.3 use Chapters 4, 6 and 8. For E.4 to E.6 use Chapters 4, 5 and 13 and Appendix C.
 
@@ -8878,15 +9398,13 @@ Scope. For n states a starting state presupposes n positive. The short counterex
 /-!
 ### E.1 · A prime beyond every bound
 
-[Lesson in print](books/Discrete.pdf#page=195)
+[Lesson in print](books/Discrete.pdf#page=233)
 -/
 
 namespace MathBooks.Discrete.SE_1
 
 /-!
 Could a list contain every prime? Euclid’s idea is to construct a number that leaves remainder one when divided by any prime on the proposed list. First we need a prime divisor of that new number. We use the definition from Section 4.3 with divisors ranging over all naturals. This gives the same test because a divisor of a positive number cannot exceed it. The factorial N! multiplies the positive integers through N, with 0! = 1.
-
-
 
 The new number need not be prime. A single prime factor suffices because every proposed small prime divides the factorial and therefore cannot divide its successor. The final exercise proves existence beyond every bound.
 -/
@@ -8984,23 +9502,41 @@ Infinitude of primes. Any finite list of primes has an upper bound. The precedin
 -/
 
 /-!
+Two prime tests agree. For a candidate p ≥ 2, every natural divisor d of p satisfies d ≤ p because p is positive. Thus d determines a valid index in Fin (p + 1). Conversely, every index in that type supplies a natural divisor candidate. Both tests reject p below two.
+
+Beyond the smallest bound. At N = 0 the construction gives 0! + 1 = 2, already a prime above the bound. For any N, a prime dividing both N! + 1 and N! would divide their difference one. The factorial covers every possible smaller positive candidate, excluding them all.
+
 Takeaway. Any finite list of natural numbers has an upper bound. Applying the final theorem to that bound gives a prime absent from the list. The argument includes the empty list by taking bound zero.
 -/
+
+/-!
+Theorem. Testing divisors up to the candidate. A natural number passes the bounded test of Section 4.3 exactly when it satisfies the unrestricted prime definition in this section.
+
+Proof. A divisor of a positive integer is at most that integer. The lower bound two supplies positivity. Every possible divisor therefore has an index in the bounded test. Conversely, apply the unrestricted condition to the value of each bounded index.
+-/
+
+theorem primeAgreement (p : Nat) : PrimeN p ↔ MathBooks.Discrete.S4_3.primeTest p := by
+  constructor
+  · rintro ⟨h, hall⟩
+    exact ⟨h, fun i => hall i.val⟩
+  · rintro ⟨h, test⟩
+    refine ⟨h, ?_⟩
+    intro d hd
+    have le : d ≤ p := Nat.le_of_dvd (by omega) hd
+    exact test ⟨d,Nat.lt_succ_of_le le⟩ hd
 
 end MathBooks.Discrete.SE_1
 
 /-!
 ### E.2 · The binomial theorem in two variables
 
-[Lesson in print](books/Discrete.pdf#page=198)
+[Lesson in print](books/Discrete.pdf#page=237)
 -/
 
 namespace MathBooks.Discrete.SE_2
 
 /-!
 In the product of n copies of (x + y), choosing x from i factors contributes x^i y^(n−i) with coefficient C(n,i). To prove this directly from Pascal’s recurrence in Section 6.4, introduce a second index k. Our polynomial H(n,k) adds C(n,i) x^i y^(k−i) for i from zero through k. Increasing k multiplies every old term by y and appends the term C(n,k+1) x^(k+1). The desired sum lies on the diagonal k = n.
-
-
 
 The first two partial polynomials are 1 and y + C(n,1)x. At the next step old terms acquire another factor y. Only on the diagonal does the partial index coincide with the exponent of the original binomial.
 -/
@@ -9090,6 +9626,10 @@ The binomial theorem. On the diagonal the weighted Pascal sum has value (x + y) 
 -/
 
 /-!
+What the second index counts. In H(n,k) the term at index i has coefficient C(n,i), exponent i on x and exponent k − i on y. The sum runs from zero through k. Increasing k multiplies every existing term by y and adds the new last term, exactly the recursion defining poly.
+
+Reading the diagonal. Set k = n in the weighted Pascal identity. The extended row contributes y times H(n,n), and the other term contributes x times H(n,n). Thus each diagonal step multiplies by x + y. With x and y both one, every step doubles the row total.
+
 Takeaway. Setting x = y = 1 recovers the row sum of Section 6.4. The recurrence also handles zero inputs and the empty product, with the convention that a zeroth power equals one.
 -/
 
@@ -9098,15 +9638,13 @@ end MathBooks.Discrete.SE_2
 /-!
 ### E.3 · Fibonacci addition and square sums
 
-[Lesson in print](books/Discrete.pdf#page=200)
+[Lesson in print](books/Discrete.pdf#page=239)
 -/
 
 namespace MathBooks.Discrete.SE_3
 
 /-!
 Write F(0) = 0, F(1) = 1 and F(n+2) = F(n+1) + F(n). Starting at F(1) gives the strip counts from Section 8.1. Splitting a strip of length n + m suggests an addition law. A tiling either respects the split or has a domino crossing it. The first case gives F(n+1) F(m+1) choices. The second leaves one less cell on each side and gives F(n) F(m) choices, zero when either side is empty.
-
-
 
 The strip counts 1, 1, 2, 3 start at F(1), one position later than the Fibonacci sequence. Both follow the same recurrence with the same two starting values after this shift. The crossing-domino split in Section 8.R explains the two products.
 -/
@@ -9192,13 +9730,15 @@ theorem squareSum (n : Nat) : squares n = fib n * fib (n+1) := by
     exact Nat.add_comm _ _
 
 /-!
+The shift in Fibonacci indices. The empty strip has one tiling and the one-cell strip also has one. These match F(1) and F(2). If the counts for two consecutive lengths agree with the shifted Fibonacci values, adding them proves agreement at the next length. Hence length n has F(n + 1) tilings.
+
+Making the next rectangle. The squares with sides 1,1,2 fill a rectangle of sides two and three. Attach a square of side three along the three-unit edge. The new rectangle has sides three and five, so the area rises from six to fifteen, exactly the added nine.
+
 Takeaway. The addition law and the rectangle formula use different induction patterns. Adding indices needs two previous values. The rectangle argument stores the required pair in its single induction hypothesis.
 -/
 
 /-!
-Theorem · Shifting the Fibonacci index
-
-The number of tilings of a strip of length n in §8.1 equals the Fibonacci number F(n+1) of §E.3 for every natural n.
+Theorem. Shifting the Fibonacci index. The number of tilings of a strip of length n in §8.1 equals the Fibonacci number F(n+1) of §E.3 for every natural n.
 
 Proof. The empty strip counts once, as does a single square. These are F(1) and F(2). The recurrence for a strip of length n + 2 now gives F(n + 2) + F(n + 1), which is F(n + 3).
 -/
@@ -9215,15 +9755,13 @@ end MathBooks.Discrete.SE_3
 /-!
 ### E.4 · Pigeonholes for finite state spaces
 
-[Lesson in print](books/Discrete.pdf#page=202)
+[Lesson in print](books/Discrete.pdf#page=242)
 -/
 
 namespace MathBooks.Discrete.SE_4
 
 /-!
 Section 13.R used the hypothesis that every sequence of states repeats. We now prove it for Fin n, the type of naturals strictly smaller than n. In fact the first n + 1 states already contain a collision. Remove the first state and its label a, then close the gap in the numbering. Labels below a stay put while labels above a decrease by one. This reduces both the number of inputs and the number of available labels.
-
-
 
 Deleting label 2 from 0, 1, 2, 3, 4 leaves labels 0, 1, 3, 4. Compressing them gives 0, 1, 2, 3. On the surviving labels one can reverse the compression by inserting the gap again.
 -/
@@ -9309,6 +9847,12 @@ theorem collision (n : Nat) :
   exact ⟨i, j, Nat.ne_of_lt lt, Fin.ext eq⟩
 
 /-!
+Why a collision is forced. If five inputs had distinct outputs in four boxes, each box would hold at most one input. The total could then be at most four. Extension E.4 gives a proof that also identifies the bounded range in which two matching indices must occur.
+
+Why the deleted label matters. Delete label two from the list 0,1,2,3,4. The surviving labels 0,1,3,4 compress to 0,1,2,3. If two had been retained, it would compress to one and collide with the unchanged one. Injectivity therefore needs the exclusion on both inputs.
+
+A collision after compression. Take the four labels 2,0,1,0 in three boxes. The first label never repeats. Delete it and compress to the two available labels 0 and 1. The tail repeats zero at its positions zero and two, which correspond to original positions one and three.
+
 Takeaway. For n = 0 no function from Nat to Fin 0 exists. The universal statement still holds. For n positive the proof locates a collision without ever examining positions beyond n.
 -/
 
@@ -9317,15 +9861,13 @@ end MathBooks.Discrete.SE_4
 /-!
 ### E.5 · Three readings of one binary word
 
-[Lesson in print](books/Discrete.pdf#page=205)
+[Lesson in print](books/Discrete.pdf#page=244)
 -/
 
 namespace MathBooks.Discrete.SE_5
 
 /-!
 In Section 4.2 a decoder starts at the least significant bit. The power algorithm in Section 5.4 uses that bit to decide whether to multiply the squared tail result by the base. Appendix C instead updates a register from the most significant end. They agree once the input order is right. Here we use all three definitions and prove their equivalence. The short prefixes S4\_2, S5\_4 and SC identify the sections inside the MathBooks.Discrete namespace.
-
-
 
 A register reading 110 from the left returns six. A low-bit-first decoder given the same list returns three. A single reversal aligns the two conventions. What is shared is a numerical value after the orientation is fixed.
 -/
@@ -9395,6 +9937,10 @@ theorem adapter (x : Nat) (w : List Bool) :
   rw [S5_4.powerSpec, sameBits, ← reverseValue, List.reverse_reverse]
 
 /-!
+Putting the modules together. In the live manuscript, S4\_2 names the low-bit decoder, S5\_4 the power algorithm and SC the register loop. Reading 110 from the high end gives six. Reversing it to 011 before the low-bit decoder gives the same six, since the nonzero weights are two and four.
+
+An adapter test. Supply 110 most significant bit first and choose base two. The register reads six, so the expected power is 64. Reversing the list before calling the low-bit-first algorithm gives this result. Omitting the reversal would give exponent three and output eight.
+
 Takeaway. A convention about data order belongs in a theorem when two components meet. The adapter proof uses only their interfaces and the relationship between the two representations.
 -/
 
@@ -9403,15 +9949,13 @@ end MathBooks.Discrete.SE_5
 /-!
 ### E.6 · Every finite recognizer fails on some short input
 
-[Lesson in print](books/Discrete.pdf#page=207)
+[Lesson in print](books/Discrete.pdf#page=247)
 -/
 
 namespace MathBooks.Discrete.SE_6
 
 /-!
 Combine the prefix argument from Section 13.R with the finite pigeonhole principle of E.4. A machine with n states cannot recognize the language of equally many zeros and ones. We can even bound the length of an input on which it must fail. Model the states as Fin n and the transition as a function taking a state and a bit. The acceptance test P can be any predicate on the states.
-
-
 
 Feed n + 1 zero prefixes into n states. After a collision at i and j, append i ones to both. The words have lengths 2i and j + i, both strictly below 2n. They demand opposite answers but reach the same final state. The particular error can depend on the machine.
 -/
@@ -9498,6 +10042,16 @@ The short-input theorem. Every proposed n-state recognizer for equality of bit c
 -/
 
 /-!
+A two-state collision. A toggle machine leaves its state unchanged on a zero. The prefixes of lengths zero and one therefore collide immediately. A different two-state machine might separate those prefixes, but among lengths zero, one and two some pair must still reach a common state.
+
+The smallest unavoidable error. A one-state machine must either accept both the empty word and 0 or reject both. Only the empty word has equal counts. Thus an error occurs at length zero or one, strictly below two. For n states, the two candidate lengths are 2i and j + i with i < j ≤ n.
+
+Following a proof method. Extensionality appears first when two sets agree on every element in Section 2.1. It returns when two Boolean functions agree on four rows in Section 12.1. In each proof the problem changes from equality of objects to equality of their values at an arbitrary input.
+
+Following a construction. A left inverse first recovers inputs in Section 2.3. The same idea explains reversible encoding in Section 4.6 and signal reconstruction in Section 13.2. In the last example the initial bit must stay fixed for the decoder to undo the encoder.
+
+Reading the evidence. Each of the 94 lessons pairs a main result and a worked example with two solved exercises. Additional lemmas link some of these results. The proof index gives the exact declaration to inspect. For example, the planar count argument begins with explicit arithmetic hypotheses about the drawing.
+
 Takeaway. The bound is uniform over the machine, but the offending word may depend on its transitions and acceptance rule. The order of these quantifiers connects the last proof to Section 1.5.
 -/
 
@@ -9506,9 +10060,9 @@ end MathBooks.Discrete.SE_6
 /-!
 ### Verification and further study
 
-[Verification in print](books/Discrete.pdf#page=210)
+[Verification in print](books/Discrete.pdf#page=250)
 
-Download the complete project from the proof index. It uses Lean 4.36.0 and Std. Run lake build, lake env lean Audit.lean and lake env leanchecker -v Discrete in the project directory. The report pairs each printed declaration with its source line and axiom dependencies.
+Download the complete project from the proof index. It uses Lean 4.36.0 and Std. Run lake build, lake env lean Audit.lean and lake env leanchecker -v Discrete in the project directory. The first command compiles Discrete. The second prints each declaration with its axiom dependencies. The last replays the compiled module. If a check fails, start with the first named declaration in the diagnostic and compare its hypotheses with the English statement. Use Exercise 6.5.1 to distinguish a numerical count from the bijection justifying it.
 
 Further reading. Theorem Proving in Lean 4 develops proof terms and tactics. Functional Programming in Lean explains recursive programs. For additional discrete mathematics problems see Oscar Levin, Discrete Mathematics, An Open Introduction, and Kenneth H. Rosen, Discrete Mathematics and Its Applications, eighth edition.
 -/

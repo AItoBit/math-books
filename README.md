@@ -10,7 +10,7 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 [Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. See the [reading guide](Year%201/Semester%201/linear-algebra/README.md) for worked examples and scope notes.
 
-[Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) has 94 lessons, 188 exercises with hints and worked solutions, 25 tables, nine diagrams and 395 checked Lean declarations. [Download the project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip) or [inspect the proof index](https://aitobit.github.io/math-books/verification/Discrete/).
+[Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) has 94 lessons, 188 exercises with hints and worked solutions, 26 tables, 24 diagrams and 412 named proofs. [Download the project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip) or [inspect the proof index](https://aitobit.github.io/math-books/verification/Discrete/).
 
 [Statistics](https://aitobit.github.io/math-books/read/statistics/) covers [259 numbered results](https://aitobit.github.io/math-books/verification/Statistics/), including 142 solved exercises.
 
@@ -78,6 +78,8 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 - **[Statistical Inference](https://aitobit.github.io/math-books/MathBooks/Inference/)** ([PDF](Year%203/Semester%202/Inference.pdf)) ([Lean source](MathBooks/Inference.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Inference/0)) ([Read](https://aitobit.github.io/math-books/read/inference/)) ([EPUB](https://aitobit.github.io/math-books/read/inference/Inference.epub))
 
 ## [Year 4](Year%204)
+
+[Smooth Manifolds](https://aitobit.github.io/math-books/read/smooth-manifolds/) follows the velocity of a curve through 22 chapters on charts, flows, forms and symmetry. The [declaration index](https://aitobit.github.io/math-books/verification/SmoothManifolds/) distinguishes 117 proofs from 19 definitions and constructions. Each chapter pairs an English argument with its complete Lean source.
 
 [Semester 1](Year%204/Semester%201)
 

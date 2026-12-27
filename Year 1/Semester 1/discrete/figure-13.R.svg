@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 75" role="img">
-<title>A collision before the common suffix would make the two final decisions identical.</title>
+<title>A common suffix gives 0011 and 00011. A collision makes their required opposite verdicts impossible.</title>
 <rect width="514" height="75" fill="#edf5f2"/>
 <text x="46" y="20" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">00</text>
 <path d="M77 16L168 38" stroke="#143449" stroke-width="1.6"/>

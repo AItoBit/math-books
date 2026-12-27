@@ -20,6 +20,8 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 [Physics in Lean 4](https://aitobit.github.io/math-books/read/physics/) has 48 chapters, 96 exercises and eight workshops. Its [proof index](https://aitobit.github.io/math-books/verification/Physics/) links all 248 statements to the source, print listings and axiom reports. The [second-semester Linear Algebra course](https://aitobit.github.io/math-books/read/operators/) also includes all 369 numbered results online. Other Year 1 companions cover selected arguments from their PDFs.
 
+The [December review of Discrete Mathematics](reviews/Discrete-213.md) includes an [annotated copy of all 213 pages](reviews/Discrete-213.pdf).
+
 The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](reviews/Discrete-Mathematics.md) use the original page numbers and link to the exact editions reviewed.
 
 [Geometry](https://aitobit.github.io/math-books/read/geometry/) includes 47 sections, eight illustrated workshops, 51 solved exercises and [177 named proofs](https://aitobit.github.io/math-books/verification/Geometry/). See the [117 Geometry pages](reviews/Geometry.md) and [212 Discrete Mathematics pages](reviews/Discrete.md) for editorial recommendations on the original editions.
@@ -44,23 +46,27 @@ The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](rev
 
 ## [Year 2](Year%202)
 
-The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
+[Browse the proofs in The Complex Plane](https://aitobit.github.io/math-books/verification/ComplexPlane/). The first fourteen lessons work with Gaussian rationals and formal coefficients. The remaining lessons use the full complex field, from polar coordinates and the principal logarithm to the circle integral and Liouville’s theorem.
+
+The six courses contain **106 lessons, 429 named proofs and 220 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
+
+[Finite Probability · course guide](Year%202/Semester%201/README.md#finite-probability) includes 62 pages, 22 lessons and 114 named proofs. Browse the [proof index](https://aitobit.github.io/math-books/verification/FiniteProbability/) or [download the standalone Lean project](https://aitobit.github.io/math-books/verification/FiniteProbability/FiniteProbability.zip).
 
 ### [Semester 1](Year%202/Semester%201)
 
 - **[Analysis on Manifolds](https://aitobit.github.io/math-books/MathBooks/Manifolds/)** ([PDF](Year%202/Semester%201/Manifolds.pdf)) ([Lean source](MathBooks/Manifolds.lean)) ([Read](https://aitobit.github.io/math-books/read/manifolds/)) ([EPUB](https://aitobit.github.io/math-books/read/manifolds/Manifolds.epub))
-- **[Abstract Algebra](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/)** ([PDF](Year%202/Semester%201/AbstractAlgebra.pdf)) ([Lean source](MathBooks/AbstractAlgebra.lean)) ([Read](https://aitobit.github.io/math-books/read/abstract-algebra/)) ([EPUB](https://aitobit.github.io/math-books/read/abstract-algebra/AbstractAlgebra.epub))
-- **[Probability](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/)** ([PDF](Year%202/Semester%201/FiniteProbability.pdf)) ([Lean source](MathBooks/FiniteProbability.lean)) ([Read](https://aitobit.github.io/math-books/read/finite-probability/)) ([EPUB](https://aitobit.github.io/math-books/read/finite-probability/FiniteProbability.epub))
+- **[Abstract Algebra](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/)** ([PDF](Year%202/Semester%201/AbstractAlgebra.pdf)) ([Lean source](MathBooks/AbstractAlgebra.lean)) ([Read](https://aitobit.github.io/math-books/read/abstract-algebra/)) ([EPUB](https://aitobit.github.io/math-books/read/abstract-algebra/AbstractAlgebra.epub)) ([109 proofs](https://aitobit.github.io/math-books/verification/AbstractAlgebra/)) ([Lean project](https://aitobit.github.io/math-books/verification/AbstractAlgebra/AbstractAlgebra.zip))
+- **[Finite Probability](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/)** ([PDF](Year%202/Semester%201/FiniteProbability.pdf)) ([Lean source](MathBooks/FiniteProbability.lean)) ([Read](https://aitobit.github.io/math-books/read/finite-probability/)) ([EPUB](https://aitobit.github.io/math-books/read/finite-probability/FiniteProbability.epub))
 
 ### [Semester 2](Year%202/Semester%202)
 
-- **[Complex Analysis](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/)** ([PDF](Year%202/Semester%202/ComplexPlane.pdf)) ([Lean source](MathBooks/ComplexPlane.lean)) ([Read](https://aitobit.github.io/math-books/read/complex-plane/)) ([EPUB](https://aitobit.github.io/math-books/read/complex-plane/ComplexPlane.epub))
+- **[The Complex Plane](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/)** ([PDF](Year%202/Semester%202/ComplexPlane.pdf)) ([Lean source](MathBooks/ComplexPlane.lean)) ([Read](https://aitobit.github.io/math-books/read/complex-plane/)) ([EPUB](https://aitobit.github.io/math-books/read/complex-plane/ComplexPlane.epub))
 - **[Numerical Linear Algebra](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/)** ([PDF](Year%202/Semester%202/NumericalLinearAlgebra.pdf)) ([Lean source](MathBooks/NumericalLinearAlgebra.lean)) ([Read](https://aitobit.github.io/math-books/read/numerical-linear-algebra/)) ([EPUB](https://aitobit.github.io/math-books/read/numerical-linear-algebra/NumericalLinearAlgebra.epub))
 - **[Linear Optimization](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/)** ([PDF](Year%202/Semester%202/LinearOptimization.pdf)) ([Lean source](MathBooks/LinearOptimization.lean)) ([Read](https://aitobit.github.io/math-books/read/linear-optimization/)) ([EPUB](https://aitobit.github.io/math-books/read/linear-optimization/LinearOptimization.epub))
 
 ## [Year 3](Year%203)
 
-These nine English volumes cover **122 chapters and 927 named Lean proofs**. Each of the 170 exercises and 108 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
+These nine English volumes cover **130 chapters and 1065 named Lean proofs**. Each of the 196 exercises and 125 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
 
 ### [Semester 1](Year%203/Semester%201)
 
@@ -70,6 +76,8 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 - **[Differential Equations and Boundary Data](https://aitobit.github.io/math-books/MathBooks/Equations/)** ([PDF](Year%203/Semester%201/Equations.pdf)) ([Lean source](MathBooks/Equations.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Equations/0)) ([Read](https://aitobit.github.io/math-books/read/equations/)) ([EPUB](https://aitobit.github.io/math-books/read/equations/Equations.epub))
 
 ### [Semester 2](Year%203/Semester%202)
+
+In [Numerical Analysis](https://aitobit.github.io/math-books/read/numerical/), follow a sign change through six cuts to a guaranteed error bound. In [Operations Research](https://aitobit.github.io/math-books/read/operations/), use prices to rule out a better production plan. Both volumes link the question, solution and declaration pages and give a scope note on every lesson page.
 
 - **[Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/MathBooks/Curves/)** ([PDF](Year%203/Semester%202/Curves.pdf)) ([Lean source](MathBooks/Curves.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Curves/0)) ([Read](https://aitobit.github.io/math-books/read/curves/)) ([EPUB](https://aitobit.github.io/math-books/read/curves/Curves.epub))
 - **[Fourier Analysis](https://aitobit.github.io/math-books/MathBooks/Fourier/)** ([PDF](Year%203/Semester%202/Fourier.pdf)) ([Lean source](MathBooks/Fourier.lean)) ([Study](https://aitobit.github.io/math-books/study/Year3/#Fourier/0)) ([Read](https://aitobit.github.io/math-books/read/fourier/)) ([EPUB](https://aitobit.github.io/math-books/read/fourier/Fourier.epub))
@@ -83,7 +91,7 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ### [Semester 2](Year%204/Semester%202)
 
-- **[Algebraic Topology](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/)** ([PDF](Year%204/Semester%202/AlgebraicTopology_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/AlgebraicTopology.lean)) ([Study mode](https://aitobit.github.io/math-books/study/AlgebraicTopology/)) ([Project](Year%204/Semester%202/AlgebraicTopology_Project.zip)) ([Read](https://aitobit.github.io/math-books/read/algebraic-topology/)) ([EPUB](https://aitobit.github.io/math-books/read/algebraic-topology/AlgebraicTopology.epub))
+- **[Algebraic Topology](https://aitobit.github.io/math-books/MathBooks/AlgebraicTopology/)** ([PDF](Year%204/Semester%202/AlgebraicTopology_Lean4.pdf)) ([Lean source](MathBooks/AlgebraicTopology.lean)) ([Proof index](https://aitobit.github.io/math-books/verification/AlgebraicTopology/)) ([Study mode](https://aitobit.github.io/math-books/study/AlgebraicTopology/)) ([Project](Year%204/Semester%202/AlgebraicTopology_Project.zip)) ([Read](https://aitobit.github.io/math-books/read/algebraic-topology/)) ([EPUB](https://aitobit.github.io/math-books/read/algebraic-topology/AlgebraicTopology.epub))
 - **[Functional Analysis](https://aitobit.github.io/math-books/MathBooks/FunctionalAnalysis/)** ([PDF](Year%204/Semester%202/FunctionalAnalysis_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/FunctionalAnalysis.lean)) ([Study mode](https://aitobit.github.io/math-books/study/FunctionalAnalysis/)) ([Project](Year%204/Semester%202/FunctionalAnalysis_Project.zip)) ([Read](https://aitobit.github.io/math-books/read/functional-analysis/)) ([EPUB](https://aitobit.github.io/math-books/read/functional-analysis/FunctionalAnalysis.epub))
 - **[Nonlinear Dynamics and Chaos](https://aitobit.github.io/math-books/MathBooks/NonlinearDynamics/)** ([PDF](Year%204/Semester%202/NonlinearDynamics_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/NonlinearDynamics.lean)) ([Study mode](https://aitobit.github.io/math-books/study/NonlinearDynamics/)) ([Project](Year%204/Semester%202/NonlinearDynamics_Project.zip)) ([Read](https://aitobit.github.io/math-books/read/nonlinear-dynamics/)) ([EPUB](https://aitobit.github.io/math-books/read/nonlinear-dynamics/NonlinearDynamics.epub))
 - **[Sampling Techniques](https://aitobit.github.io/math-books/MathBooks/SamplingTechniques/)** ([PDF](Year%204/Semester%202/SamplingTechniques_Lean4.pdf)) ([Lean source](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean)) ([Study mode](https://aitobit.github.io/math-books/study/SamplingTechniques/)) ([Project](Year%204/Semester%202/SamplingTechniques_Project.zip)) ([Read](https://aitobit.github.io/math-books/read/sampling-techniques/)) ([EPUB](https://aitobit.github.io/math-books/read/sampling-techniques/SamplingTechniques.epub))
@@ -115,7 +123,7 @@ Open [the local reader](http://127.0.0.1:8000/read/) or [the local Verso edition
 
 `python tools/build.py` generates the library, covers, chapter pages and EPUB downloads under `.lake/build/literate-html/read/` from the rendered Verso books. It checks the chapter counts, local links and EPUB archives. After changing a chapter heading or moving its source lines, run `python tools/catalog.py` to refresh [the chapter index](CHAPTERS.md) before rebuilding.
 
-The root build checks live proofs with Lean 4.36 and Mathlib and renders the independent listings. Each downloadable Year 4 archive includes its own executable Lean 4.28 source, Mathlib dependency and axiom audit. Run the verification commands in the extracted course directory to recheck those proofs. The [build script](tools/build.py) invokes `lake build :literateHtml`, adds the PDFs and reader assets, and checks the links. The structure follows [Terence Tao’s Analysis project](https://github.com/teorth/analysis) and uses [Verso literate programming](https://github.com/leanprover/verso/blob/v4.36.0/doc/UsersGuide/Literate.lean).
+The root build checks live proofs with Lean 4.36 and Mathlib and renders the independent listings. Algebraic Topology uses the same Lean 4.36 module in the PDF, Verso and the downloadable project. The other three archived Year 4 projects use their pinned Lean 4.28 environments. Run the verification commands in the extracted course directory to recheck those proofs. The [build script](tools/build.py) invokes `lake build :literateHtml`, adds the PDFs and reader assets, and checks the links. The structure follows [Terence Tao’s Analysis project](https://github.com/teorth/analysis) and uses [Verso literate programming](https://github.com/leanprover/verso/blob/v4.36.0/doc/UsersGuide/Literate.lean).
 
 ### Rebuild Geometry
 

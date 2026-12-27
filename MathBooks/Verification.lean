@@ -19,7 +19,7 @@ The English explanations and figures require human review.
  * [Analysis on Manifolds](MathBooks/Manifolds/) — 14 lessons and 43 proofs
  * [Abstract Algebra](MathBooks/AbstractAlgebra/) — 18 lessons and 54 proofs
  * [Finite Probability](MathBooks/FiniteProbability/) — 22 lessons and 114 proofs
- * [Complex Analysis](MathBooks/ComplexPlane/) — 14 lessons and 42 proofs
+ * [The Complex Plane](MathBooks/ComplexPlane/) — 24 lessons and 77 proofs ([index](verification/ComplexPlane/))
  * [Numerical Linear Algebra](MathBooks/NumericalLinearAlgebra/) — 15 lessons and 47 proofs
  * [Linear Optimization](MathBooks/LinearOptimization/) — 13 lessons and 39 proofs
 

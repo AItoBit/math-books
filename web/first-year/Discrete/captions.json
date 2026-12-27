@@ -1,0 +1,17 @@
+{
+  "1": "Only one row refutes an implication. On that row the premise holds and the promised conclusion fails.",
+  "2": "A pair (i, j) selects one matrix entry. Fixing i selects a row, while fixing j selects a column.",
+  "3": "A search for the first failure at 13 keeps only the shaded candidates after each probe. The initial interval contains eight possibilities.",
+  "4": "The two clocks of the capstone both fire at 17. On this interval it is the first shared tick.",
+  "5": "Adding a bottom row and a right column changes a 4 by 4 square into a 5 by 5 square. The corner belongs to the new border just once.",
+  "6": "Counts of subsets by size. Each entry is the sum of its upper neighbors, with zeros understood outside the triangle.",
+  "7": "Of 2,000 objects, 18 marked and 99 unmarked ones raise a flag. The marked fraction among the 117 flags is 2/13.",
+  "8": "A strip of length four has five tilings by squares and dominoes. Group the first three by the initial square and the last two by the initial domino.",
+  "9": "Two trips share the midpoint b. Closing the relation under composition adds the direct pair (a, c) shown in orange.",
+  "10": "There are five edges. Counting incidences at the four vertices gives 2 + 3 + 2 + 3 = 10. The labels are degrees.",
+  "11": "The leaves encode 0, 10 and 11. At a three-bit budget they cover four, two and two extensions respectively.",
+  "12": "The low bit and carry of a half adder encode the sum. The last row is the only one with a carry.",
+  "13": "An edge detector starting at zero emits a one when the input changes. The two middle input bits agree, so the third output bit is zero.",
+  "14": "The interval containing 13 begins at 8 and ends just before 16. Its floor logarithm to base two is three.",
+  "15": "Five inputs enter four boxes. The two orange paths meet at a common output, certifying a collision."
+}

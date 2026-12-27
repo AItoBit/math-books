@@ -1,0 +1,17 @@
+{
+  "1": "The error x − p is perpendicular to the line. Moving from p to another point on it adds a nonnegative square to the squared distance.",
+  "2": "For T(x, y) = x, the entire vertical line through (a, 0) maps to a. The parallel line at the origin is the kernel.",
+  "3": "Sliding the upper edge parallel to the base preserves the base and height. In coordinates the shear adds a multiple of one row to another.",
+  "4": "Swapping two coordinates preserves the diagonal pointwise. On the other diagonal it reverses each vector.",
+  "5": "The principal axes of a positive definite quadratic form are eigenvector directions. In an orthonormal eigenbasis the mixed term disappears.",
+  "6": "Solutions of y′ = y with different initial heights separate as time increases. Multiplication by e⁻ᵗ restores each initial height.",
+  "7": "For T(x) = 1 + x/2, the iterates from zero approach 2. Each new gap is half the previous one.",
+  "8": "Along a smooth curve of constant field value, the velocity is tangent to the level set. Its inner product with the gradient vanishes.",
+  "9": "Two snapshots of u(x, t) = g(x − ct) for c > 0. A fixed phase moves to the right by c ∆t.",
+  "10": "Two different paths from A to B give the same work in a gradient field. Combining one path with the reverse of the other gives zero circulation.",
+  "11": "The triangle 0 ≤ y ≤ x ≤ 1 has a vertical slice of length x and a horizontal slice of length 1 − y. Both sweeps fill the same region.",
+  "12": "A small parameter rectangle maps approximately to a parallelogram. The vector area points perpendicular to its two sides.",
+  "13": "The overlap contributes to both individual masses. Counting the union once requires subtracting that overlap once.",
+  "14": "For the density 2t on [0, 1], the shaded mass up to x is x². The full triangle has area one.",
+  "15": "The secant to t² at −1 and 1 lies above the curve. The greatest gap occurs at the midpoint."
+}

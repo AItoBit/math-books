@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Each pair of arrows is independent, yet the diagonal is the sum of the two axis vectors. A relation among three vectors can involve all three.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M185.00 171.00L185.00 163.75" stroke="#4A697A" stroke-width="1"/>
+<path d="M185.00 158.50L185.00 151.25" stroke="#4A697A" stroke-width="1"/>
+<path d="M185.00 146.00L185.00 138.75" stroke="#4A697A" stroke-width="1"/>
+<path d="M185.00 133.50L185.00 126.25" stroke="#4A697A" stroke-width="1"/>
+<path d="M185.00 121.00L185.00 113.75" stroke="#4A697A" stroke-width="1"/>
+<path d="M185.00 108.50L185.00 101.25" stroke="#4A697A" stroke-width="1"/>
+<path d="M185.00 96.00L185.00 88.75" stroke="#4A697A" stroke-width="1"/>
+<path d="M185.00 83.50L185.00 76.25" stroke="#4A697A" stroke-width="1"/>
+<path d="M185.00 71.00L185.00 63.75" stroke="#4A697A" stroke-width="1"/>
+<path d="M185.00 58.50L185.00 51.25" stroke="#4A697A" stroke-width="1"/>
+<path d="M60.00 46.00L67.25 46.00" stroke="#4A697A" stroke-width="1"/>
+<path d="M72.50 46.00L79.75 46.00" stroke="#4A697A" stroke-width="1"/>
+<path d="M85.00 46.00L92.25 46.00" stroke="#4A697A" stroke-width="1"/>
+<path d="M97.50 46.00L104.75 46.00" stroke="#4A697A" stroke-width="1"/>
+<path d="M110.00 46.00L117.25 46.00" stroke="#4A697A" stroke-width="1"/>
+<path d="M122.50 46.00L129.75 46.00" stroke="#4A697A" stroke-width="1"/>
+<path d="M135.00 46.00L142.25 46.00" stroke="#4A697A" stroke-width="1"/>
+<path d="M147.50 46.00L154.75 46.00" stroke="#4A697A" stroke-width="1"/>
+<path d="M160.00 46.00L167.25 46.00" stroke="#4A697A" stroke-width="1"/>
+<path d="M172.50 46.00L179.75 46.00" stroke="#4A697A" stroke-width="1"/>
+<path d="M60.00 171.00L185.00 171.00" stroke="#006D68" stroke-width="2.5"/>
+<path d="M176.00 166.68L185.00 171.00" stroke="#006D68" stroke-width="2.5"/>
+<path d="M176.00 175.32L185.00 171.00" stroke="#006D68" stroke-width="2.5"/>
+<path d="M60.00 171.00L60.00 46.00" stroke="#B6432C" stroke-width="2.5"/>
+<path d="M55.68 55.00L60.00 46.00" stroke="#B6432C" stroke-width="2.5"/>
+<path d="M64.32 55.00L60.00 46.00" stroke="#B6432C" stroke-width="2.5"/>
+<path d="M60.00 171.00L185.00 46.00" stroke="#162F43" stroke-width="2.5"/>
+<path d="M175.58 49.31L185.00 46.00" stroke="#162F43" stroke-width="2.5"/>
+<path d="M181.69 55.42L185.00 46.00" stroke="#162F43" stroke-width="2.5"/>
+<circle cx="60" cy="171" r="2" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="47" y="189" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<text x="185" y="191" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">(1,0)</text>
+<text x="58" y="34" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">(0,1)</text>
+<text x="186" y="34" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">(1,1)</text>
+<text x="342" y="52" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">A zero relation</text>
+<text x="342" y="80" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">x = (1,0)</text>
+<text x="342" y="108" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">y = (0,1)</text>
+<text x="342" y="136" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">x + y = (1,1)</text>
+<text x="342" y="164" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">1 x + 1 y − 1 (x + y) = 0</text>
+</svg>

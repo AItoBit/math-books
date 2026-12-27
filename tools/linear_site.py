@@ -29,8 +29,8 @@ def stage(out, report):
             '<h1>Proof index</h1>',
             f'<p>Lean checked {len(results):,} named declarations for {counts["Theorem"]} theorems, '
             f'{counts["Lemma"]} lemmas, {counts["Example"]} examples and {counts["Exercise"]} exercises. '
-            'Each entry links to the exact '
-            'statement in the Lean source and the page where the listing begins. The dependencies '
+            'Each entry links to the Lean source, the statement in English and the formal proof. '
+            'Exercises also link to their hints and worked solutions. The dependencies '
             'come from <code>#print axioms</code>. Scope notes in the book identify special cases '
             'and hypotheses. Lean checks the formal statements. The interpretation of a model '
             'and its relation to the prose require separate review.</p>',
@@ -54,15 +54,25 @@ def stage(out, report):
                 'Parts 5–12 introduce selected results. The audit covers the exact formal statements '
                 'listed below. A mention of a broader result does not certify it.</p>')
     source = "https://github.com/AItoBit/math-books/blob/main/MathBooks/LinearAlgebra.lean"
+    pdf = "../../books/LinearAlgebra.pdf#page="
     figures = EDITION["figures"]
     for n, title in titles.items():
+        scope = EDITION["scopes"][n - 1]
         page.append(f'<h2 id="chapter-{n}"><a href="../../read/linear-algebra/{n}/">'
-                    f'{n}. {escape(title)}</a></h2><dl>')
+                    f'{n}. {escape(title)}</a></h2>'
+                    f'<p><a href="{pdf}{scope}">Chapter scope · p. {scope}</a></p><dl>')
         for name, row in results.items():
             if row["chapter"] == n:
+                label = f'{row["role"]} {row["item"]}'
+                statement = EDITION["statements"][label]
+                solution = ""
+                if row["role"] == "Exercise":
+                    answer = EDITION["answers"][row["item"]]
+                    solution = f'<a href="{pdf}{answer}">Hint and solution · p. {answer}</a> · '
                 page.append(f'<dt><a href="{source}#L{row["line"]}"><code>{escape(name)}</code></a></dt>'
-                            f'<dd>{row["role"]} {row["item"]} · {row["group"]} · '
-                            f'{"Supporting proof · " if row["auxiliary"] else ""}<a href="../../books/LinearAlgebra.pdf#page={row["page"]}">'
+                            f'<dd><a href="{pdf}{statement}">{label} · p. {statement}</a> · '
+                            f'{row["group"]} · {solution}<a href="{pdf}{row["page"]}">'
+                            f'{"Supporting proof" if row["auxiliary"] else "Lean proof"} · '
                             f'p. {row["page"]}</a> · {", ".join(row["axioms"]) or "No axioms"}</dd>')
         page.append('</dl>')
     (dest / "index.html").write_text("\n".join(page + ["</main></html>"]), encoding="utf-8")
@@ -131,7 +141,6 @@ def reader_sections(folder, intro, parts):
     # These workshops use earlier results. Carry their original proofs into
     # the file so that students need only the pinned Mathlib environment.
     earlier = {
-        17: ["dimensionOfPair", "coordinateDimension"],
         30: ["eigMembership", "opEigenvalueExists"],
         35: ["expandNormSum", "projectionRange"],
         39: ["orthogonalCoordinates", "realSpectralBasis"],

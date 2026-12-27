@@ -132,9 +132,13 @@ class Linear(Edition):
         self.put(R,779,heading,"Sans",10,MUTED,True)
         self.bar(765)
         self.bar(50)
-        self.put(L,28,"LINEAR ALGEBRA     /     AITOBIT","SansB",8.6,MUTED)
+        for offset, label, key in [(0, "Contents", "contents"), (73, "Proof index", "verify")]:
+            self.put(L+offset,28,label,"SansB",10,TEAL)
+            self.c.linkRect("",key,(L+offset,21,L+offset+61,40),thickness=0)
         self.put(R,28,str(self.p),"SansB",11,INK,True)
         if n and self.tag.startswith("Part "):
+            self.put(L+157,28,"Scope  /  "+str(self.ref.get(f"scope{n}","")), "SansB",10,TEAL)
+            self.c.linkRect("",f"scope{n}",(L+152,21,L+242,40),thickness=0)
             self.put(R-42,28,"Solutions  /  "+str(self.ref.get(f"ans{n}","")), "SansB",10,TEAL,True)
             self.c.linkRect("", f"ans{n}", (R-160,21,R-35,40), thickness=0)
 
@@ -165,6 +169,13 @@ class Linear(Edition):
             self.need(20+16*min(len(list(lines(s,11.65))),10)+reserved)
             if label.startswith(("Theorem ", "Lemma ", "Example ", "Exercise ")):
                 self.mark(label)
+            if label == "Scope":
+                self.mark(f"scope{self.n}")
+            if label.startswith("Exercise "):
+                key = "answer-" + label.split()[1]
+                self.put(R,self.y,"Hint and solution   ·   "+str(self.ref.get(key,""))+"  →",
+                         "SansB",9.5,TEAL,True)
+                self.c.linkRect("",key,(R-140,self.y-4,R,self.y+11),thickness=0)
             self.put(L,self.y,label.upper(),"SansB",9.8,RUST if label.startswith(("Exercise","Workshop","Hint")) else TEAL)
             self.y -= 16
         size=11.65
@@ -414,9 +425,11 @@ class Linear(Edition):
                 self.need(cost)
                 if i==1:
                     assert self.p==self.found[f"ans{n}"], f"Orphan solution heading {n}"
+                self.mark(f"answer-{n}.{i}")
                 self.put(L,self.y,f"SOLUTION   {n}.{i}","SansB",10,RUST)
-                self.put(R,self.y,"Chapter "+str(n)+"  →","SansB",9.5,TEAL,True)
-                self.c.linkRect("",f"ch{n}",(R-94,self.y-4,R,self.y+11),thickness=0)
+                key=f"Exercise {n}.{i}"
+                self.put(R,self.y,f"Back to {key}   ·   {self.found[key]}  →","SansB",9.5,TEAL,True)
+                self.c.linkRect("",key,(R-150,self.y-4,R,self.y+11),thickness=0)
                 self.y-=16
                 for text,face,size,color in [("Hint. "+hint,"Sans",10.6,TEAL),(reply,"Body",11,INK)]:
                     for line in lines(text,size,face):
@@ -431,13 +444,13 @@ class Linear(Edition):
         self.page("Formal listings")
         self.mark("formal","Appendix D · Extended Lean proofs")
         self.title_line("Extended Lean proofs")
-        self.para("Follow the numbered heading back to the chapter. The listed signatures use the local hypotheses in the corresponding chapter source. Appendix C explains the symbols and inferred arguments.")
+        self.para("Follow a numbered heading back to its statement. The signatures use the local hypotheses in the corresponding chapter source. Appendix C explains the symbols and inferred arguments.")
         for n,name,s in self.listings:
             self.n=n
             self.need(min(560,54+11.5*sum(max(1,(len(line)+89)//90) for line in s.splitlines())))
             self.mark("lean-"+name)
             self.put(L,self.y,"  ".join(self.items[name])+"    /    "+name,"SansB",10.4,TEAL)
-            self.c.linkRect("",f"ch{n}",(L,self.y-3,R,self.y+13),thickness=0)
+            self.c.linkRect(""," ".join(self.items[name]),(L,self.y-3,R,self.y+13),thickness=0)
             self.y-=17
             self.code(s)
 
@@ -584,6 +597,8 @@ ALIASES = {"Adjugate":23, "Annihilator":20, "Basis":14, "Barycentric coordinates
            "Bernstein inequality, context":103, "Johnson–Lindenstrauss, context":104,
            "Hutch++":111, "LoRA":116, "Effective rank":116, "Softmax":117, "FlashAttention":117,
            "Interval arithmetic":120, "Moore–Penrose inverse":40, "Bessel’s inequality":32,
+           "Stable rank":116, "Fiber cardinality":17, "Disjoint spectra":92,
+           "Steinitz exchange":13, "Displacement rank":93, "Rank loss":18,
            "Sylvester’s rank inequality":18, "Cramer’s rule":23, "Cauchy–Binet, two rows":23}
 
 REFERENCES = [
@@ -657,6 +672,11 @@ def publish(path):
                   verification=ref["verify"], exercises=volume.questions, workshops=len(volume.workshops),
                   labs=len(volume.labs),
                   solutions=[ref[f"ans{n}"] for n in volume.titles],
+                  scopes=[ref[f"scope{n}"] for n in volume.titles],
+                  statements={f"{kind} {number}":ref[f"{kind} {number}"]
+                              for kind,number in volume.items.values()},
+                  answers={number:ref[f"answer-{number}"]
+                           for kind,number in volume.items.values() if kind=="Exercise"},
                   declarations={name:p for _,_,name,p in volume.index})
     (DIR/"edition.json").write_text(json.dumps(record,indent=2)+"\n",encoding="utf-8")
     print(volume.p,len(volume.index),volume.questions,len(volume.workshops))

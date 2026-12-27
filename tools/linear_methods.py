@@ -3,7 +3,9 @@ from math import cos, sin, pi, sqrt, hypot
 from figures import LIGHT, TEAL, INK, RUST
 
 CAP = {
+    13: "Each pair of arrows is independent, yet the diagonal is the sum of the two axis vectors. A relation among three vectors can involve all three.",
     15: "The xy and xz planes meet along the x-axis. Their sum has dimension 2 + 2 − 1 = 3.",
+    17: "On the slice z=2, all points of the line x+y=3 map to (3,2). Moving one step along (−1,1,0) preserves both output coordinates.",
     18: "For a real m by n matrix of rank r, the two spaces on each side are orthogonal complements. A maps the row space bijectively onto the column space.",
     19: "Modulo the horizontal axis S, an entire horizontal line represents one point. Both marked vectors project to 2.",
     20: "The map f sends (4,1) to 3. Pulling the functional back along f gives the same reading of 9 on the original vector.",
@@ -16,6 +18,7 @@ CAP = {
     65: "Eliminating vertex 2 couples its two neighbors. Starting at the endpoint 1 leaves the existing edge between 2 and 3 and creates no fill.",
     67: "Conjugate gradients for A = diag(2,1) and b = (1,1). The first search line is tangent to the energy ellipse at the first iterate. The second direction leads to the center.",
     68: "For A = diag(1,2) and b = (1,1), GMRES minimizes the distance to the origin along the residual line b − cAb. The foot of the perpendicular occurs at c = 3/5.",
+    93: "A down shift on the left moves rows down. The same shift on the right moves columns left. Matching diagonals cancel inside the overlap, leaving at most two independent columns.",
 }
 
 MINT = "#DDEEEA"
@@ -58,7 +61,21 @@ def _notes(p, rows, x=353, y=149, spacing=28):
 
 def paint(plate, chapter):
     p = plate
-    if chapter == 15:
+    if chapter == 13:
+        o, x, y, d = (60, 39), (185, 39), (60, 164), (185, 164)
+        _dashes(p, x, d)
+        _dashes(p, y, d)
+        for tip, color in [(x,TEAL), (y,RUST), (d,INK)]:
+            _arrow(p, o, tip, color, 2.5, 9)
+        p.dot(o, INK, 2)
+        p.label((47, 21), "0")
+        p.label((185, 19), "(1,0)", TEAL)
+        p.label((58, 176), "(0,1)", RUST)
+        p.label((186, 176), "(1,1)")
+        _notes(p, [("A zero relation", INK), ("x = (1,0)", TEAL),
+                   ("y = (0,1)", RUST), ("x + y = (1,1)", INK),
+                   ("1 x + 1 y − 1 (x + y) = 0", INK)], x=342, y=158)
+    elif chapter == 15:
         # Project the two planes with a common axis, marking its overlap.
         for color, (dx, dy) in ((TEAL, (32, 68)), (RUST, (-32, 40))):
             for t in (-1, -.5, .5, 1):
@@ -73,6 +90,24 @@ def paint(plate, chapter):
         p.label((106, 156), "z", RUST)
         _notes(p, [("U = xy plane", TEAL), ("W = xz plane", RUST),
                    ("U ∩ W = x-axis", INK), ("U + W = R³", INK)], x=367)
+    elif chapter == 17:
+        p.label((112, 186), "Inputs at z = 2", INK, 13)
+        _arrow(p, (27, 38), (218, 38), SLATE, 1)
+        _arrow(p, (60, 14), (60, 168), SLATE, 1)
+        p.label((228, 34), "x")
+        p.label((48, 158), "y")
+        p.line((39,164),(185,18),TEAL,2)
+        for k in range(4):
+            x, y = 165 - 35*k, 38 + 35*k
+            p.dot((x,y),TEAL,3)
+            p.label((x+22,y+5),f"({3-k},{k})",TEAL,11)
+        _arrow(p,(148,45),(113,80),RUST,2.1)
+        p.label((215,145),"T(x,y,z) = (x+y,z)",INK,12)
+        _arrow(p,(216,108),(329,108),INK,1.8)
+        p.dot((356,108),TEAL,4)
+        p.label((391,103),"(3,2)",TEAL,16)
+        p.label((366,186),"One output",INK,13)
+        p.label((337,36),"The kernel direction disappears.",RUST,12)
     elif chapter == 18:
         for x, name, image, kernel, nullity in [
             (104, "Domain   Rⁿ", "im Aᵀ", "ker A", "n − r"),
@@ -276,5 +311,21 @@ def paint(plate, chapter):
                    ("r(3/5) = (2/5, −1/5)", RUST),
                    ("Ab = (1,2)", TEAL), ("r(3/5) · Ab = 0", INK)],
                x=348, y=158, spacing=26)
+    elif chapter == 93:
+        # Left multiplication by the subdiagonal shift moves row i to i+1.
+        for x, name, rows in [
+            (30, "T", ("abcd","eabc","feab","gfea")),
+            (300, "ST − TS", (("−b","−c","−d","0"),"000d","000c","000b"))]:
+            p.label((x+70,185),name,INK,15)
+            for i, row in enumerate(rows):
+                for j, entry in enumerate(row):
+                    u, v = x + 35*j, 30 + 35*(3-i)
+                    color = (TEAL if i == 0 else RUST) if x == 300 and entry != "0" else INK
+                    fill = {TEAL: MINT, RUST: BLUSH, INK: "#FFFFFF"}[color]
+                    p.rect(u,v,33,33,fill)
+                    p.label((u+16.5,v+11),entry,color,15)
+        _arrow(p,(185,101),(285,101),INK,1.7)
+        p.label((235,119),"Shift",INK,13)
+        p.label((235,76),"and subtract",INK,12)
     else:
         raise ValueError(f"No diagram for chapter {chapter}")

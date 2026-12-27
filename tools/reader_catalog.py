@@ -10,8 +10,8 @@ import re
 _COVERS = {
     "Discrete": (
         "Discrete Mathematics",
-        "A telescope shutter opens only when two safety checks pass. This companion starts "
-        "with the logic behind that rule and follows selected proofs through induction, "
+        "When can a telescope expose its sensor? Follow the logic of its safety checks "
+        "through 94 lessons with 188 solved exercises. Study induction, "
         "counting, graph theory and models of computation.",
     ),
     "LinearAlgebra": (
@@ -42,12 +42,12 @@ _COVERS = {
     "Calculus": (
         "Calculus II",
         "Projection and linear maps provide the language for differentiation in several "
-        "variables. Selected examples in this companion put that language to work on "
+        "variables. Work through 194 results, including 73 solved exercises on "
         "constrained extrema, line integrals and flux across oriented surfaces.",
     ),
     "CalculusPractice": (
         "Calculus II Practice",
-        "Try one problem from each chapter before reading the calculation. This companion "
+        "Try all 73 problems before opening the corresponding worked solutions. This "
         "practice booklet identifies the calculus step to supply on paper and checks the "
         "remaining algebra with exact arithmetic in Lean.",
     ),

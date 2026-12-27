@@ -63,3 +63,12 @@ Both reviews use physical pages in [the edition before revision](https://github.
 The replacement restores the full numbered proof collections, integrates hints, updates the practice booklet and repairs selected mathematical and editorial problems. Further work includes longer prerequisite chapters, general forms of selected finite models, and formal proofs of additional geometric and probabilistic modeling steps. The page registers preserve all recommendations, including those still outstanding.
 
 For the other first-semester revision see the [Linear Algebra reading guide](../Year%201/Semester%201/linear-algebra/README.md).
+
+## Smooth Manifolds and Discrete Mathematics
+
+The [page review of Smooth Manifolds](Smooth-Manifolds.md) covers the original 41-page edition. The [Discrete Mathematics teaching notes](Discrete-213-teaching-notes.md) retain the page numbers of the 213-page edition. The revised books keep their original paths.
+
+| Revised course | Text | Formal source |
+| --- | --- | --- |
+| Discrete Mathematics | [Third edition](../Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf) | [Lean and Verso](../MathBooks/Discrete.lean) |
+| Smooth Manifolds | [Revised edition](../Year%204/Semester%202/SmoothManifolds.pdf) | [Lean and Verso](../MathBooks/SmoothManifolds.lean) |

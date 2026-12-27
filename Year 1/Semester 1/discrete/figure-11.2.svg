@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 50" role="img">
-<title>A binary interview of depth four cannot distinguish twenty outcomes.</title>
-<rect width="514" height="50" fill="#edf5f2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 86" role="img">
+<title>Two yes-or-no questions give at most four terminal answers.</title>
+<rect width="514" height="86" fill="#edf5f2"/>
 <path d="M135 10L75 35" stroke="#143449" stroke-width="1.6"/>
 <circle cx="135" cy="10" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
 <path d="M135 10L195 35" stroke="#143449" stroke-width="1.6"/>

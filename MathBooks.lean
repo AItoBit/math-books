@@ -42,7 +42,7 @@ Choose a title to open its Verso edition. The chapter links open the
 corresponding pages of each book. Hover over a live tactic for its proof state.
 
 Linear Algebra includes seven reading routes, 629 solved exercises and a
-[proof index](verification/LinearAlgebra/). Discrete Mathematics includes [395 proofs](verification/Discrete/).
+[proof index](verification/LinearAlgebra/). Discrete Mathematics includes [412 proofs](verification/Discrete/).
 Calculus II pairs [194 statements and proofs](verification/Calculus/) with 73 practice problems.
 The [Geometry proof index](verification/Geometry/) covers 177 results across 47 sections.
 Statistics has [259 numbered results](verification/Statistics/), including 142 solved exercises.
@@ -95,7 +95,7 @@ hypotheses and number systems the proof uses.
 ## Year 3 · Semester 1
 
  * [Probability and Measure](MathBooks/Probability/) — 14 chapters
- * [General Topology](MathBooks/Topology/) — 15 chapters
+ * [General Topology](MathBooks/Topology/) — 17 chapters
  * [Loops, Surfaces and Coverings](MathBooks/Loops/) — 12 chapters
  * [Differential Equations and Boundary Data](MathBooks/Equations/) — 19 chapters
 
@@ -120,7 +120,7 @@ Follow a reading route or open a chapter to work through its proofs. Each PDF in
 a declaration index. The scope notes give the hypotheses and limits of each formalization.
 
  * [Algebraic Topology · proof seminar](MathBooks/TopologySeminar/) — Deformations, chains and higher homotopy
- * [Complex Analysis](MathBooks/ComplexAnalysis/) — Holomorphic functions, integration and continuation
+ * [Complex Analysis](MathBooks/ComplexAnalysis/) — Cauchy integrals, analytic continuation, open maps and polynomial roots
  * [Measure and Integration](MathBooks/MeasureIntegration/) — From tagged sums to probability
  * [Smooth Manifolds](MathBooks/SmoothManifolds/) — Coordinates, flows and differential forms
  * [Stochastic Processes](MathBooks/StochasticProcesses/) — Counting, Markov chains and martingales

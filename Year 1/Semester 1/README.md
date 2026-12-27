@@ -6,21 +6,25 @@ Choose a chapter to open its Verso page or jump to its first line in the Lean so
 
 ## Discrete Mathematics with Lean 4
 
-([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/)) ([PDF](Discrete_Mathematics_with_Lean_4.pdf)) ([Lean source](../../MathBooks/Discrete.lean))
+[Read by chapter](https://aitobit.github.io/math-books/read/discrete/) · [PDF](Discrete_Mathematics_with_Lean_4.pdf) · [EPUB](https://aitobit.github.io/math-books/read/discrete/Discrete.epub) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/) · [Lean source](../../MathBooks/Discrete.lean) · [Proof index](https://aitobit.github.io/math-books/verification/Discrete/) · [Complete project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip)
 
-- Chapter 1 · Logic and proofs ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/#1______-Logic-and-proofs)) ([Lean source](../../MathBooks/Discrete.lean#L18))
-- Chapter 2 · Sets, functions and matrices ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/#2______-Sets___-functions-and-matrices)) ([Lean source](../../MathBooks/Discrete.lean#L45))
-- Chapter 3 · Algorithms and growth ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/#3______-Algorithms-and-growth)) ([Lean source](../../MathBooks/Discrete.lean#L67))
-- Chapter 4 · Number theory and cryptography ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/#4______-Number-theory-and-cryptography)) ([Lean source](../../MathBooks/Discrete.lean#L90))
-- Chapter 5 · Induction and recursion ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/#5______-Induction-and-recursion)) ([Lean source](../../MathBooks/Discrete.lean#L112))
-- Chapter 6 · Counting ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/#6______-Counting)) ([Lean source](../../MathBooks/Discrete.lean#L139))
-- Chapter 7 · Discrete probability ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/#7______-Discrete-probability)) ([Lean source](../../MathBooks/Discrete.lean#L167))
-- Chapter 8 · Advanced counting techniques ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/#8______-Advanced-counting-techniques)) ([Lean source](../../MathBooks/Discrete.lean#L184))
-- Chapter 9 · Relations ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/#9______-Relations)) ([Lean source](../../MathBooks/Discrete.lean#L213))
-- Chapter 10 · Graphs ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/#10______-Graphs)) ([Lean source](../../MathBooks/Discrete.lean#L236))
-- Chapter 11 · Trees ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/#11______-Trees)) ([Lean source](../../MathBooks/Discrete.lean#L264))
-- Chapter 12 · Boolean algebra ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/#12______-Boolean-algebra)) ([Lean source](../../MathBooks/Discrete.lean#L293))
-- Chapter 13 · Models of computation ([Verso page](https://aitobit.github.io/math-books/MathBooks/Discrete/#13______-Models-of-computation)) ([Lean source](../../MathBooks/Discrete.lean#L317))
+The second edition includes 13 core chapters, a mathematical toolkit and six further proofs. Each of the 94 lessons offers two exercises, hints, worked solutions and checked declarations.
+
+- [1. Logic and proofs](https://aitobit.github.io/math-books/read/discrete/1/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=1) · [Lean](../../MathBooks/Discrete.lean#L36) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-1)
+- [2. Sets, functions and matrices](https://aitobit.github.io/math-books/read/discrete/2/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=2) · [Lean](../../MathBooks/Discrete.lean#L863) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-2)
+- [3. Algorithms and growth](https://aitobit.github.io/math-books/read/discrete/3/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=3) · [Lean](../../MathBooks/Discrete.lean#L1559) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-3)
+- [4. Number theory and cryptography](https://aitobit.github.io/math-books/read/discrete/4/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=4) · [Lean](../../MathBooks/Discrete.lean#L1975) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-4)
+- [5. Induction and recursion](https://aitobit.github.io/math-books/read/discrete/5/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=5) · [Lean](../../MathBooks/Discrete.lean#L2589) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-5)
+- [6. Counting](https://aitobit.github.io/math-books/read/discrete/6/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=6) · [Lean](../../MathBooks/Discrete.lean#L3162) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-6)
+- [7. Discrete probability](https://aitobit.github.io/math-books/read/discrete/7/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=7) · [Lean](../../MathBooks/Discrete.lean#L3959) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-7)
+- [8. Advanced counting techniques](https://aitobit.github.io/math-books/read/discrete/8/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=8) · [Lean](../../MathBooks/Discrete.lean#L4500) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-8)
+- [9. Relations](https://aitobit.github.io/math-books/read/discrete/9/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=9) · [Lean](../../MathBooks/Discrete.lean#L5269) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-9)
+- [10. Graphs](https://aitobit.github.io/math-books/read/discrete/10/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=10) · [Lean](../../MathBooks/Discrete.lean#L5968) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-10)
+- [11. Trees](https://aitobit.github.io/math-books/read/discrete/11/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=11) · [Lean](../../MathBooks/Discrete.lean#L6861) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-11)
+- [12. Boolean algebra](https://aitobit.github.io/math-books/read/discrete/12/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=12) · [Lean](../../MathBooks/Discrete.lean#L7508) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-12)
+- [13. Models of computation](https://aitobit.github.io/math-books/read/discrete/13/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=13) · [Lean](../../MathBooks/Discrete.lean#L7973) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-13)
+- [14. Mathematical toolkit](https://aitobit.github.io/math-books/read/discrete/14/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=14) · [Lean](../../MathBooks/Discrete.lean#L8537) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-14)
+- [15. Further proofs](https://aitobit.github.io/math-books/read/discrete/15/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/?chapter=15) · [Lean](../../MathBooks/Discrete.lean#L8827) · [Proofs](https://aitobit.github.io/math-books/verification/Discrete/#chapter-15)
 
 ## Linear Algebra
 

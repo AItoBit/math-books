@@ -1,4 +1,4 @@
-"""Index the statistics and discrete mathematics results in the live Verso courses."""
+"""Index Statistics. The project-backed Discrete Mathematics index lives in discrete_site."""
 from hashlib import sha256
 from html import escape
 import json
@@ -8,7 +8,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 # Number of main chapters, mathematical results and solved exercises.
-BOOKS = {"Statistics": (17, 259, 142), "Discrete": (13, 376, 188)}
+BOOKS = {"Statistics": (17, 259, 142)}
 ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
 
 
@@ -91,7 +91,7 @@ def publish(out):
         report = dict(toolchain=version, sha256=sha256(manuscript).hexdigest(), declarations=rows)
         (dest / "verification.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
         url = f"https://github.com/AItoBit/math-books/blob/main/MathBooks/{module}.lean"
-        title = "Discrete Mathematics" if module == "Discrete" else "Statistics"
+        title = "Statistics"
         reader = f"../../read/{module.lower()}/"
         page = ['<!doctype html><html lang="en"><meta charset="utf-8">',
                 '<meta name="viewport" content="width=device-width,initial-scale=1">',
@@ -117,5 +117,7 @@ def publish(out):
 
 
 if __name__ == "__main__":
+    import check_discrete
+    check_discrete.verify()
     for module in BOOKS:
         verify(module, inspect(module)[1])

@@ -8,11 +8,13 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 ## [Year 1](Year%201)
 
-[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 628 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. The [Statistics proof index](https://aitobit.github.io/math-books/verification/Statistics/) covers 256 numbered results, including 142 solved exercises. The [Discrete Mathematics proof index](https://aitobit.github.io/math-books/verification/Discrete/) covers 376 results across 94 lessons, including 188 solved exercises. Each index links the English statement to its exact Lean declaration and lists its transitive axiom dependencies. The second-semester Linear Algebra course also includes all its numbered results online. The remaining Year 1 companions cover selected arguments from their PDFs.
+[Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) has 94 lessons, 188 exercises with hints and worked solutions, 25 tables, nine diagrams and 392 checked Lean declarations. [Download the project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip) or [inspect the proof index](https://aitobit.github.io/math-books/verification/Discrete/).
+
+[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 628 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. The [Statistics proof index](https://aitobit.github.io/math-books/verification/Statistics/) covers 259 numbered results, including 142 solved exercises. Each index links the English statement to its exact Lean declaration and lists its transitive axiom dependencies. The second-semester Linear Algebra course also includes all its numbered results online. The remaining Year 1 companions cover selected arguments from their PDFs.
 
 ### [Semester 1](Year%201/Semester%201)
 
-- **[Discrete Mathematics with Lean 4](https://aitobit.github.io/math-books/MathBooks/Discrete/)** ([PDF](Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf)) ([Lean source](MathBooks/Discrete.lean)) ([Read](https://aitobit.github.io/math-books/read/discrete/)) ([EPUB](https://aitobit.github.io/math-books/read/discrete/Discrete.epub))
+- **[Discrete Mathematics with Lean 4](https://aitobit.github.io/math-books/MathBooks/Discrete/)** ([PDF](Year%201/Semester%201/Discrete_Mathematics_with_Lean_4.pdf)) ([Lean source](MathBooks/Discrete.lean)) ([Read](https://aitobit.github.io/math-books/read/discrete/)) ([EPUB](https://aitobit.github.io/math-books/read/discrete/Discrete.epub)) ([Proof index](https://aitobit.github.io/math-books/verification/Discrete/)) ([Project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip))
 - **[Linear Algebra](https://aitobit.github.io/math-books/MathBooks/LinearAlgebra/)** ([PDF](Year%201/Semester%201/Linear_Algebra.pdf)) ([Lean source](MathBooks/LinearAlgebra.lean)) ([Read](https://aitobit.github.io/math-books/read/linear-algebra/)) ([EPUB](https://aitobit.github.io/math-books/read/linear-algebra/LinearAlgebra.epub))
 - **[Real Analysis — Functions of One Real Variable](https://aitobit.github.io/math-books/MathBooks/RealAnalysis/)** ([PDF](Year%201/Semester%201/One_Variable_Real_Analysis.pdf)) ([Lean source](MathBooks/RealAnalysis.lean)) ([Read](https://aitobit.github.io/math-books/read/real-analysis/)) ([EPUB](https://aitobit.github.io/math-books/read/real-analysis/RealAnalysis.epub))
 - **[Statistics with Lean 4](https://aitobit.github.io/math-books/MathBooks/Statistics/)** ([PDF](Year%201/Semester%201/Statistics_with_Lean_4.pdf)) ([Lean source](MathBooks/Statistics.lean)) ([Read](https://aitobit.github.io/math-books/read/statistics/)) ([EPUB](https://aitobit.github.io/math-books/read/statistics/Statistics.epub))
@@ -84,7 +86,7 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 572 chapters, lessons and parts. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 574 chapters, lessons and parts. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
@@ -105,7 +107,7 @@ The root build checks live proofs with Lean 4.36 and Mathlib and renders the ind
 
 ### Check Statistics and Discrete Mathematics
 
-The live editions use the repository toolchain. The original print listings use Lean 4.28.0. In particular, the number of declarations measures coverage of the numbered targets. The central limit theorem, the reference sampling laws and the interpretation of real data require separate arguments.
+The live editions use the repository toolchain. The original Statistics print listings use Lean 4.28.0. Discrete Mathematics uses Lean 4.36.0 throughout. The [edition guide](Year%201/Semester%201/discrete/README.md) explains how to rebuild the PDF, generate the standalone project and replay its named results. In particular, the number of declarations measures coverage of the numbered targets. The Statistics chapter on sampling now includes the central limit theorem. The reference sampling laws and the interpretation of real data require separate arguments.
 
 ~~~sh
 lake build MathBooks.Discrete MathBooks.Statistics

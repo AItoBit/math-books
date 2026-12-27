@@ -2,6 +2,7 @@
 from math import cos, sin, pi, exp
 from html import escape
 from fourier_figures import PANELS, panel
+from curves_figures import PLATES as CURVES, plate
 
 INK, SEA, RUST, GRID = "#153744", "#08736e", "#ae4229", "#c5d8d7"
 FIGURES = {
@@ -53,6 +54,9 @@ PLATES = {
     ("Operations", 14): ("One diagonal, two certificates", "The diagonal from the origin to (4, 3) separates two triangles. In either triangle the score is a weighted average of three corner scores. On the diagonal either calculation works."),
 }
 
+PLATES.update({("Curves", n): item for n, item in CURVES.items()})
+
+
 def plates(module):
     result = {FIGURES[module][0]: (module, *FIGURES[module][1:])}
     if module in EXTRA:
@@ -82,6 +86,8 @@ def drawing(module):
 
     if module.startswith("FourierCh"):
         panel(int(module[9:]), line, dot, label, (INK, SEA, RUST, GRID))
+    elif module.startswith("Curves") and module[6:].isdigit():
+        plate(int(module[6:]), line, dot, label, arc, INK, SEA, RUST, GRID)
     elif module == "Numerical2":
         def xy(x,y):
             return 50+125*x,125-27*y

@@ -101,7 +101,7 @@ hypotheses and number systems the proof uses.
 
 ## Year 3 · Semester 2
 
- * [Differential Geometry of Curves and Surfaces](MathBooks/Curves/) — 13 chapters
+ * [Differential Geometry of Curves and Surfaces](MathBooks/Curves/) — 17 chapters
  * [Fourier Analysis](MathBooks/Fourier/) — 20 chapters
  * [Numerical Analysis](MathBooks/Numerical/) — 11 chapters
  * [Operations Research](MathBooks/Operations/) — 14 chapters

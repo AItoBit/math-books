@@ -131,9 +131,9 @@ _COVERS = {
     ),
     "Curves": (
         "Curves and Surfaces",
-        "A curve bends in space, and a surface normal turns as the point of observation "
-        "moves. Calculations on rolling rims, spherical grids and quadrics connect these "
-        "changes to measurements made within the surface.",
+        "Can speed alone distinguish a straight line from a circle? Recover a curve "
+        "from its turning, follow a geodesic toward a pole and find out why the "
+        "curvature of a ring torus cancels over one full turn.",
     ),
     "Fourier": (
         "Fourier Analysis",

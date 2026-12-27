@@ -190,6 +190,9 @@ def resources(b, chapter=0):
     elif b["year"] == 2:
         links.append(f'<a href="{root}MathBooks/Verification/">Verification</a>')
     elif b["year"] == 3:
+        if m == "Curves":
+            links.extend([f'<a href="{root}study/Year3/MathBooks/Curves.lean" download>Download Lean source</a>',
+                          f'<a href="{root}study/Year3/Year3_Study_Project.zip">Offline project</a>'])
         anchor = f"{m}-{chapter}" if chapter else m
         links.extend([f'<a href="{root}study/Year3/#{m}/{chapter}">Study mode</a>',
                       f'<a href="{root}verification/#{anchor}">Proof index</a>'])
@@ -225,6 +228,15 @@ def guide(b, intro):
                  f'<div class="prose">{relative(intro, "../../")}</div></details>')
     if m == "ComplexAnalysis":
         notes += complex_analysis_site.routes(b["chapters"])
+    if m == "Curves":
+        from curves_figures import ROUTES
+        notes += '<section class="study-paths"><h2>Reading routes</h2>'
+        for label, goal, stops in ROUTES:
+            links = "".join(f'<li><a href="{n}/">{n}. {escape(b["chapters"][n-1])}</a></li>'
+                            for n in stops)
+            notes += (f'<details><summary>{escape(label)}</summary><p>{escape(goal)}</p>'
+                      f'<ol>{links}</ol></details>')
+        notes += '</section>'
     if m == "LinearAlgebra":
         from linear_site import ROUTES
         routes = []

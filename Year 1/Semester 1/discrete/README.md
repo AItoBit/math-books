@@ -8,9 +8,9 @@ Second edition · Year 1, Semester 1 · December 2026
 
 Start at 1.1 with the two ways of passing a pair of assumptions. In each lesson read the statement, try a proof and compare it with the English argument. Open the Lean block to see the proof term or tactics. Try the two exercises with their hints before opening the solutions. The print edition links each exercise heading to the solutions and the solution paragraphs back to the questions.
 
-There are 13 core chapters, three mathematical appendices collected in Chapter 14, and six extensions in Chapter 15. The last chapter download includes the four earlier chapters it needs. Each chapter file can be checked on its own with Lean 4.36.0 and Std.
+There are 13 core chapters, three mathematical appendices collected in Chapter 14, and six extensions in Chapter 15. The [Chapter 15 Lean file](https://aitobit.github.io/math-books/read/discrete/15/Chapter.lean) includes Chapters 4, 5, 8, 13 and 14. In particular, the Fibonacci proof in E.3 uses the tiling count from Section 8.1. Each chapter file can be checked on its own with Lean 4.36.0 and Std.
 
-The edition contains 94 lessons, 188 solved exercises, 25 tables, nine diagrams and 395 named proofs. The workshops include both inverse maps for separator words, exact generation of tilings, feasible joint probabilities and the order on components. The Euler counting argument is conditional on the stated moves. The parent-chain argument checks termination. Minimum-cost tree comparisons are for a triangle.
+The 213-page print edition contains 94 lessons, 25 tables and nine diagrams. The [proof index](https://aitobit.github.io/math-books/verification/Discrete/) covers 82 theorems, 30 lemmas, 95 examples and 188 solved exercises, for a total of 395 named proofs. The workshops include both inverse maps for separator words, exact generation of tilings, feasible joint probabilities and the order on components. The Euler counting argument is conditional on the stated moves. The parent-chain argument checks termination. Minimum-cost tree comparisons are for a triangle.
 
 ## Check the standalone project
 

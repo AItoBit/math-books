@@ -56,7 +56,7 @@ BOOKS = {
     "ComplexPlane": ("ComplexPlane.pdf", 23, 14),
     "NumericalLinearAlgebra": ("NumericalLinearAlgebra.pdf", 20, 15),
     "LinearOptimization": ("LinearOptimization.pdf", 19, 13),
-    "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 222, 23),
+    "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 231, 24),
     "FunctionalAnalysis": ("FunctionalAnalysis_Lean4.pdf", 151, 16),
     "NonlinearDynamics": ("NonlinearDynamics_Lean4.pdf", 146, 15),
     "SamplingTechniques": ("SamplingTechniques_Lean4.pdf", 113, 12),
@@ -201,6 +201,7 @@ if __name__ == "__main__":
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     BOOKS.update(year4.books())
     modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
+                     | set(re.findall(r"^import (Mathlib[\w.]*)", year4.source("AlgebraicTopology").read_text(encoding="utf-8"), re.M))
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
@@ -214,6 +215,7 @@ if __name__ == "__main__":
     year2.check()
     report = third_year.audit()
     year4.audit()
+    year4.check("AlgebraicTopology", 24)
     if os.name == "nt":
         # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro
         # needs LEAN_EXPORTING for its two functions to appear in the DLL.

@@ -3556,7 +3556,7 @@ schedule misses a flash that may occur between observations.
 
 theorem flash_records_differ :
     ¬ Indistinguishable (volume.restrict (Ioc (0 : ℝ) 1)) flash (fun _ _ => 0) := by
-  letI : IsProbabilityMeasure (volume.restrict (Ioc (0 : ℝ) 1)) := unit_interval_probability
+  have : IsProbabilityMeasure (volume.restrict (Ioc (0 : ℝ) 1)) := unit_interval_probability
   intro h
   have hagree : ∀ᵐ ω ∂volume.restrict (Ioc (0 : ℝ) 1), ∀ t, flash t ω = 0 := h
   obtain ⟨ω, hω⟩ := hagree.exists
@@ -3886,7 +3886,7 @@ theorem unionBound (m : Law Ω) (A B : Finset Ω) :
   linarith [inclusion m A B, massPos m (A ∩ B)]
 
 /-!
-Exercise. How little overlap is possible?. Derive the lower estimate P(A ∩ B) ≥
+Exercise. How little overlap is possible? Derive the lower estimate P(A ∩ B) ≥
 P(A) + P(B) − 1.
 
 Hint. Instead of dropping the intersection, bound the union.
@@ -4225,7 +4225,7 @@ theorem independentRate (m : Law Ω) (A B : Finset Ω)
   linarith [inclusion m A B]
 
 /-!
-Exercise. Can an event ignore itself?. If A is independent of itself, prove that
+Exercise. Can an event ignore itself? If A is independent of itself, prove that
 its probability is zero or one.
 
 Hint. Rewrite A ∩ A and move both sides to one side of the equation.
@@ -4925,7 +4925,7 @@ theorem waitCharacterize (S : ℕ → ℝ) (hz : S 0 = 1)
   | succ n ih => rw [hm n 1, ih, pow_succ]
 
 /-!
-Workshop. How many failed calls should we expect?. Show that ∑\_(k ≥ 0)k w\_(p)(k)
+Workshop. How many failed calls should we expect? Show that ∑\_(k ≥ 0)k w\_(p)(k)
 = (1 − p)/p for 0 < p ≤ 1.
 
 Hint. In a square array put q^(i + j) at position (i,j), starting at (0,0).
@@ -5300,7 +5300,7 @@ theorem clockSplitPair (r p : ℝ) {k n : ℕ} (h : k ≤ n) :
     _ = _ := by rw [hr]; ring
 
 /-!
-Theorem. Given the total, where were the arrivals?. Assume a > 0, u,v ≥ 0, u + v
+Theorem. Given the total, where were the arrivals? Assume a > 0, u,v ≥ 0, u + v
 > 0. Given n arrivals over adjacent windows of lengths u,v, prove that the first
 count has mass B\_(n,u/(u + v))(k) for 0 ≤ k ≤ n.
 
@@ -5549,7 +5549,7 @@ theorem twoFees : (coin (2/5) (by norm_num) (by norm_num)).avg
   norm_num [Law.avg, coin]
 
 /-!
-Exercise. Does grouping lose mass?. For a variable X taking values in a finite
+Exercise. Does grouping lose mass? For a variable X taking values in a finite
 set T, prove ∑\_(t ∈ T)p\_(X)(t) = 1.
 
 Hint. In the grouping formula choose a reward that ignores the observed value.
@@ -6274,7 +6274,7 @@ theorem portfolio (m : Law Ω) (X Y : Ω → ℝ) (a : ℝ) :
   ring
 
 /-!
-Theorem. How large can covariance be?. Let V(X) > 0. Prove C(X,Y)² ≤ V(X)V(Y).
+Theorem. How large can covariance be? If V(X) > 0, then C(X,Y)² ≤ V(X)V(Y).
 
 Hint. Use nonnegativity of variance at the minimum of the risk polynomial.
 
@@ -7095,7 +7095,7 @@ theorem rising_summaries :
   norm_num [rising_moment]
 
 /-!
-Exercise. When does completion occur?. Given that completion occurs in the
+Exercise. When does completion occur? Given that completion occurs in the
 second half of a shift, find the probability that it occurs in the final
 quarter.
 
@@ -7444,7 +7444,7 @@ theorem wait_race {Ω : Type*} (P : Set Ω → ℝ) (X Y : Ω → ℝ)
   have he : {w | t < min (X w) (Y w)} =
       {w | t < X w} ∩ {w | t < Y w} := by
     ext w
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, lt_min_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, lt_min_iff]
   rw [he, hi, hx, hy, wait_tail r t hr, wait_tail q t hq,
     wait_tail (r+q) t (add_pos hr hq), ← Real.exp_add]
   congr 1
@@ -7581,7 +7581,7 @@ theorem reading_max {Ω : Type*} (P : Set Ω → ℝ)
   unfold reading
   congr 1
   ext w
-  simp only [Set.mem_setOf_eq, Set.mem_inter_iff, max_le_iff]
+  simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, max_le_iff]
 
 /-!
 Example. Two ways to generate the same CDF. Take two unit uniform draws U,V with
@@ -7676,7 +7676,7 @@ theorem reading_min {Ω : Type*} (P : Set Ω → ℝ)
   have he : {w | min (X w) (Y w) ≤ t} =
       {w | X w ≤ t} ∪ {w | Y w ≤ t} := by
     ext w
-    simp only [Set.mem_setOf_eq, Set.mem_union, min_le_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_union, min_le_iff]
   unfold reading
   rw [he, ha, hi, hx, hy]
   ring
@@ -7707,7 +7707,7 @@ lemma mean_finish_gap {Ω : Type*} [MeasurableSpace Ω]
   rw [integral_sub hb ha, hA, hB]
 
 /-!
-Workshop. How far apart are two finishes?. Suppose the earlier of two finishes
+Workshop. How far apart are two finishes? Suppose the earlier of two finishes
 has density 2(1 − x) and the later has density 2x on \[0,1\]. Compute their means
 and the expected gap using linearity of expectation.
 
@@ -7895,7 +7895,7 @@ theorem bell_deriv (x : ℝ) :
   ring
 
 /-!
-Exercise. Is the median also the mean?. Evaluate the first moment of a standard
+Exercise. Is the median also the mean? Evaluate the first moment of a standard
 normal variable and compare it with the median found above.
 
 Hint. Reflect the integral of xϕ(x) using x↦−x. Check absolute integrability
@@ -9041,14 +9041,14 @@ theorem server_fixed {a b : ℝ} (h : 0 < a + b) (x : ℝ) :
   constructor
   · intro he
     have q := congrFun he true
-    simp only [busyLaw, if_true] at q
+    simp only [busyLaw, ite_true] at q
     linarith
   · intro he
     congr 1
     linarith
 
 /-!
-Exercise. Is the fixed point a law?. For nonnegative a,b with a + b > 0, show
+Exercise. Is the fixed point a law? For nonnegative a,b with a + b > 0, show
 that v(a/(a + b)) is a probability law.
 
 Hint. Compare the numerator with the positive denominator before checking both
@@ -9123,7 +9123,7 @@ theorem server_limit (a b x : ℝ) (hl : 0 < a + b) (hh : a + b < 2) :
   have hu : u * (a + b) = a := div_mul_cancel₀ _ hl.ne'
   have hr : |1 - a - b| < 1 := abs_lt.mpr ⟨by linarith, by linarith⟩
   have hp := tendsto_pow_atTop_nhds_zero_of_abs_lt_one hr
-  simp only [server_forecast a b x u hu, busyLaw, if_true]
+  simp only [server_forecast a b x u hu, busyLaw, ite_true]
   simpa [u] using (hp.mul_const (x - u)).const_add u
 
 /-!
@@ -9254,7 +9254,7 @@ theorem balance_invariant {S : Type*} [Fintype S]
   rw [← mul_sum, (hK j).2, mul_one]
 
 /-!
-Lemma. How much can cross an edge?. For a positive target π and a proposal
+Lemma. How much can cross an edge? For a positive target π and a proposal
 matrix Q, let the accepted transition weight from i to j be A(i,j) = (( min
 \{π(i)Q(i,j), π(j)Q(j,i)\})/(π(i))). Show that 0 ≤ A(i,j) ≤ Q(i,j) for every pair.
 
@@ -9786,11 +9786,9 @@ theorem walk_reward {N : ℕ} (hN : 0 < N) {b c : ℝ}
   apply sub_eq_zero.mp
   apply walk_zero hN (fun j => walkValue N b c j - walkCurve N b c j)
     _ _ _ i hi
-  · dsimp only
-    rw [← hV 0 (by omega), ← hW 0 (by omega)]
+  · rw [← hV 0 (by omega), ← hW 0 (by omega)]
     exact sub_self _
-  · dsimp only
-    rw [← hV N le_rfl, ← hW N le_rfl]
+  · rw [← hV N le_rfl, ← hW N le_rfl]
     cases N with
     | zero => omega
     | succ k => simp [walkUpdate]

@@ -51,4 +51,7 @@ def export(module, file, start, stop):
 
 if __name__ == "__main__":
     export("Calculus", "Calculus_II_Lean4.pdf", 5, 198)
-    export("Discrete", "Discrete_Mathematics_with_Lean_4.pdf", 7, 197)
+    # The 15 Discrete openers come from the earlier 212-page edition.
+    # Preserve them when rebuilding from the current 210-page edition.
+    if len(pdf.open(next((ROOT / "Year 1").glob("Semester */Discrete_Mathematics_with_Lean_4.pdf")))) == 212:
+        export("Discrete", "Discrete_Mathematics_with_Lean_4.pdf", 7, 197)

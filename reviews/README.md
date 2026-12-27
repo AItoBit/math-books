@@ -5,7 +5,7 @@ Both reviews use physical pages in [the edition before revision](https://github.
 | Review | Original pages | Named results in the replacement | Solved exercises |
 | --- | ---: | ---: | ---: |
 | [Calculus II](calculus/README.md) | 216 | [194](https://aitobit.github.io/math-books/verification/Calculus/) | 73 |
-| [Discrete Mathematics](discrete/README.md) | 212 | [376](https://aitobit.github.io/math-books/verification/Discrete/) | 188 |
+| [Discrete Mathematics](discrete/README.md) | 212 | [392](https://aitobit.github.io/math-books/verification/Discrete/) | 188 |
 
 The replacement restores the full numbered proof collections, integrates hints, updates the practice booklet and repairs selected mathematical and editorial problems. Further work includes longer prerequisite chapters, general forms of selected finite models, and formal proofs of additional geometric and probabilistic modeling steps. The page registers preserve all recommendations, including those still outstanding.
 

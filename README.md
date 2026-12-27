@@ -10,7 +10,9 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 [Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 628 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. See the [reading guide](Year%201/Semester%201/linear-algebra/README.md) for worked examples and scope notes.
 
-[Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) has 94 lessons, 188 solved exercises and a [376-entry proof index](https://aitobit.github.io/math-books/verification/Discrete/). [Statistics](https://aitobit.github.io/math-books/read/statistics/) covers [259 numbered results](https://aitobit.github.io/math-books/verification/Statistics/), including 142 solved exercises.
+[Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) has 94 lessons, 188 exercises with hints and worked solutions, 25 tables, nine diagrams and 392 checked Lean declarations. [Download the project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip) or [inspect the proof index](https://aitobit.github.io/math-books/verification/Discrete/).
+
+[Statistics](https://aitobit.github.io/math-books/read/statistics/) covers [259 numbered results](https://aitobit.github.io/math-books/verification/Statistics/), including 142 solved exercises.
 
 [Calculus II](https://aitobit.github.io/math-books/read/calculus/) pairs [194 formal results](https://aitobit.github.io/math-books/verification/Calculus/) with English arguments. The [practice booklet](https://aitobit.github.io/math-books/read/calculus-practice/) links all 73 exercises to their solutions.
 
@@ -90,7 +92,7 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 574 chapters, lessons and parts across 3,493 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 574 chapters, lessons and parts across 3,491 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
@@ -117,6 +119,7 @@ Run these commands from the repository root to verify the named results and thei
 lake build MathBooks.Discrete MathBooks.Statistics MathBooks.Calculus MathBooks.CalculusPractice
 python tools/first_year.py
 python tools/statistics_site.py
+python tools/check_discrete.py
 ~~~
 
 The [additional workshops](Year%201/workshops) include the finite model behind the optical sorter, the independent three-toss experiment and fourteen problems about solutions, rank and operators. The build checks their 25 declarations separately. Read the [sorter](https://aitobit.github.io/math-books/verification/Discrete/workshop.html), [coin](https://aitobit.github.io/math-books/verification/Calculus/workshop.html) and [linear maps](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.html) workshops online.

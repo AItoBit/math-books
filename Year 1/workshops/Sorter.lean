@@ -9,7 +9,7 @@ namespace Workshop.Sorter
 ## Where do the flags come from?
 
 A sorter marks an item as suspicious. Should we expect it to have the mark we seek?
-For the model on page 98, write p for the proportion of marked items. The sorter
+For the model in Section 7.3, write p for the proportion of marked items. The sorter
 flags a marked item with probability h and an unmarked item with probability s.
 All three numbers lie between zero and one.
 
@@ -54,8 +54,8 @@ The positive column assumption is essential to interpret the division.
 -/
 
 theorem conditionOnFlag (p h s : ℚ) (pos : 0 < flags p h s) :
-    cell p h s true true / flags p h s = Discrete.S7_3.posterior p h s ∧
-    Discrete.S7_3.posterior p h s * flags p h s = cell p h s true true := by
+    cell p h s true true / flags p h s = MathBooks.Discrete.S7_3.posterior p h s ∧
+    MathBooks.Discrete.S7_3.posterior p h s * flags p h s = cell p h s true true := by
   refine ⟨rfl, ?_⟩
   change cell p h s true true / flags p h s * flags p h s = _
   exact div_mul_cancel₀ _ pos.ne'
@@ -72,7 +72,7 @@ hypothesis on s.
 
 theorem moreMarks (p q h s : ℚ) (hpq : p < q) (hh : 0 < h) (hs : 0 < s)
     (hp : 0 < flags p h s) (hq : 0 < flags q h s) :
-    Discrete.S7_3.posterior p h s < Discrete.S7_3.posterior q h s := by
+    MathBooks.Discrete.S7_3.posterior p h s < MathBooks.Discrete.S7_3.posterior q h s := by
   change p * h / flags p h s < q * h / flags q h s
   apply (div_lt_div_iff₀ hp hq).2
   have pos := mul_pos (mul_pos hh hs) (sub_pos.mpr hpq)
@@ -91,7 +91,7 @@ theorem batch :
     cell (1/100) (9/10) (1/20) true true = 18/2000 ∧
     cell (1/100) (9/10) (1/20) false true = 99/2000 ∧
     flags (1/100) (9/10) (1/20) = 117/2000 ∧
-    Discrete.S7_3.posterior (1/100) (9/10) (1/20) = 2/13 := by
-  exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, Discrete.S7_3.sorter⟩
+    MathBooks.Discrete.S7_3.posterior (1/100) (9/10) (1/20) = 2/13 := by
+  exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, MathBooks.Discrete.S7_3.sorter⟩
 
 end Workshop.Sorter

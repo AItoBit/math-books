@@ -10,9 +10,9 @@ import re
 _COVERS = {
     "Discrete": (
         "Discrete Mathematics",
-        "When can a telescope expose its sensor? Follow the logic of its safety checks "
-        "through 94 lessons with 188 solved exercises. Study induction, "
-        "counting, graph theory and models of computation.",
+        "Can five possible answers always be distinguished by two yes-or-no questions? "
+        "Explore logic, algorithms, counting, graphs and machines in 94 lessons. "
+        "All 188 exercises have hints, worked solutions and Lean proofs.",
     ),
     "LinearAlgebra": (
         "Linear Algebra",

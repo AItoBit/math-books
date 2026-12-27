@@ -1,4 +1,4 @@
-"""Cross-check the printed Discrete and Calculus proof inventories with Lean."""
+"""Check both Calculus volumes and the three independent workshops with Lean."""
 from collections import Counter
 from html import escape
 import json
@@ -9,7 +9,6 @@ import subprocess
 from year4 import ALLOWED, ROOT, digest, source
 
 VOLUMES = {
-    "Discrete": ("Discrete Mathematics", "discrete", 212, 376, 188),
     "Calculus": ("Calculus II", "calculus", 216, 194, 73),
     "CalculusPractice": ("Calculus II practice", "calculus-practice", 18, 22, 73),
 }
@@ -47,11 +46,9 @@ def inventory(module):
             if module != "CalculusPractice":
                 statement = line
             label = m[1] + " " + m[2]
-            if module == "Discrete":
-                title = m[3]
         if m := re.match(r"^(?:theorem|lemma) ([\w']+)", s):
             name = ns + "." + m[1]
-            pg = page + int(module == "Discrete" and label.startswith("Exercise"))
+            pg = page
             if not chapter or not 0 < statement < line or not 1 <= pg <= pages or name in results:
                 raise ValueError(f"Invalid record for {name}")
             if module == "CalculusPractice":
@@ -139,7 +136,7 @@ def workshop_page(dest, module, report):
     if report["sha256"] != digest(path):
         raise ValueError(f"Recheck the workshop in {stem}")
     shutil.copyfile(path, dest / path.name)
-    slug = "linear-algebra" if module == "LinearAlgebra" else VOLUMES[module][1]
+    slug = {"LinearAlgebra": "linear-algebra", "Discrete": "discrete", "Calculus": "calculus"}[module]
     result = ['<!doctype html><html lang="en"><meta charset="utf-8">',
               '<meta name="viewport" content="width=device-width, initial-scale=1">',
               f'<title>{escape(title)}</title>',
@@ -215,6 +212,10 @@ def stage(out, reports, workshops):
     linear = out / "verification" / "LinearAlgebra"
     linear.mkdir(exist_ok=True, parents=True)
     workshop_page(linear, "LinearAlgebra", workshops["LinearAlgebra"])
+    discrete = out / "verification" / "Discrete"
+    discrete.mkdir(exist_ok=True, parents=True)
+    workshop_page(discrete, "Discrete", workshops["Discrete"])
+    illustrations(out, "Discrete")
     for module, results in reports.items():
         title, slug, *_ = VOLUMES[module]
         if module != "CalculusPractice":
@@ -230,13 +231,6 @@ def stage(out, reports, workshops):
             meta["workshop"] = workshops[module]
             workshop_page(dest, module, workshops[module])
         (dest / "proofs.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        if module == "Discrete":
-            # Preserve the report address introduced with the statistics volume.
-            (dest / "verification.json").write_text(json.dumps(
-                dict(toolchain=toolchain, sha256=meta["sha256"][source(module).name],
-                     declarations={k: dict(v, kind=v["item"].split()[0], number=v["item"].split()[1])
-                                   for k, v in results.items()}), indent=2, ensure_ascii=False) + "\n",
-                encoding="utf-8")
         page = [f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Proof index</title>

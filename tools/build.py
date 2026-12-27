@@ -18,6 +18,8 @@ import check_linear
 import first_year
 import statistics_site
 import operators
+import check_discrete
+import discrete_site
 import linear_site
 import catalog
 import library
@@ -35,7 +37,7 @@ INTEGRITY = ("tlUj+2IDa7G1SbvBNN74UHRLJybZDWYom+k6p5KIZl7huBvsA4APi6mKL+zCxd3t"
 
 # Module, original repository file, number of pages, number of main sections.
 BOOKS = {
-    "Discrete": ("Discrete_Mathematics_with_Lean_4.pdf", 212, 15),
+    "Discrete": ("Discrete_Mathematics_with_Lean_4.pdf", json.loads(check_discrete.MAP.read_text(encoding="utf-8"))["pages"], 15),
     "LinearAlgebra": ("Linear_Algebra.pdf", check_linear.EDITION["pages"], check_linear.COUNT),
     "RealAnalysis": ("One_Variable_Real_Analysis.pdf", 273, 16),
     "Statistics": ("Statistics_with_Lean_4.pdf", 200, 17),
@@ -220,6 +222,7 @@ if __name__ == "__main__":
     first_year.stage(OUT, year_one, workshops)
     statistics_site.publish(OUT)
     operators.stage(OUT, operator_report)
+    discrete_site.stage(OUT, check_discrete.verify())
     for module, volume in report["books"].items():
         route = json.loads((ROOT / "tools/print-map" / f"{module}.json").read_text())
         BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))

@@ -27,16 +27,34 @@ namespace MathBooks.Topology
 /-!
 # General Topology
 
-How much of a space can we recover from the answers to local questions? A test
-for closure asks whether a set meets each neighborhood of one point. A test
-for compactness asks whether a whole family of conditions can be satisfied
-at once. The bridge between them is the choice of which sets count as open.
+Can a continuous bijection lose information? Imagine taking the real
+line with every subset open and sending each number to itself on the
+usual line. No point is lost. Yet the inverse would have to pull the
+open singleton at zero back to a singleton with no room around zero.
+Chapter 16 proves this failure and finds hypotheses that prevent it.
 
-Reading routes. For a first course, read Chapters 1 to 4, then study the
-product theorem in Chapter 5. For an analysis seminar, follow Chapters 2,
-4, 7 and 8, looking for the exact places where a sequence suffices. For a
-course on covers, compare the finite choices in Chapter 3, the countable
-choices in Chapter 4 and the locally finite choices in Chapter 6.
+Prerequisites. We use sets, logic, induction and the usual ordered real
+numbers with their least upper bound property. The geometry in Chapter 14
+also uses vector spaces and norms. No earlier topology course is assumed.
+Each chapter gives the argument in words. The shaded listings record the
+exact hypotheses, including those introduced by a section's variables.
+
+Reading routes. On a first pass read Chapters 1 to 5 in order. Chapters
+6 to 8 continue the theory of covers, completeness and category. Chapters
+9 to 11 return to functions, boundaries and pasting, then Chapters 12 to
+15 develop connectedness and paths. Chapters 16 and 17 bring the two
+parts together through identifications, extrema and uniform estimates.
+
+For an analysis course, take Chapters 1 to 5, 7, 8 and 17. For geometry,
+read Chapters 1 to 4, the product basis in 5, then 9 to 16. In either
+route, try the exercises before uncovering the hints in study mode.
+
+Notation. For a set A, read x ∈ A as membership and Aᶜ as complement
+in the current space. In Lean, univ is the whole space and Nonempty
+asserts existence. The symbols → and ↔ mean implication and equivalence
+in propositions. Quantifiers ∀ and ∃ mean for every and there exists.
+A hypothesis in square brackets, such as a topology on X, supplies
+structure implicitly to the rest of the statement.
 
 Conventions. A set of points of X is a predicate on X. A point of a subspace A
 is a point of X together with evidence of membership in A. The empty set is
@@ -49,6 +67,11 @@ mathematical steps, including the hypotheses that make those calls work.
 
 /-!
 ## 1. Sets, witnesses and diagonal arguments
+
+Which answers survive a round trip through a function? Keep track of
+the input used to reach a value. A single witness will explain both
+the image formula below and the failure of an intersection law in
+Chapter 9.
 
 For sets A and B, inclusion means that every member of A belongs to B.
 Equality amounts to both inclusions. Membership in an intersection requires
@@ -132,6 +155,24 @@ theorem recoverInputs {X Y : Type*} (f : X → Y) :
     exact hx
 
 /-!
+Example. A map to a one-point set can identify two different inputs.
+For the constant map from the two truth values, pulling back the image
+of the singleton containing true recovers the whole domain.
+
+Proof. The value at any input is also the value at true. Thus true is
+a witness, even when the input was false. This is the obstruction to
+the reverse inclusion in the preceding criterion.
+-/
+
+theorem collapsedInputs :
+    let f : Bool → Unit := fun _ ↦ ()
+    f ⁻¹' (f '' {true}) = univ := by
+  apply eq_univ_of_forall
+  intro x
+  exact ⟨true, rfl, rfl⟩
+
+/-!
+
 Exercise. An equivalence relation is reflexive, symmetric and transitive.
 Its class at a consists of all x related to a. Prove that any two classes
 are equal or disjoint.
@@ -245,9 +286,38 @@ theorem discreteClosure {X : Type*} [TopologicalSpace X] [DiscreteTopology X]
   (isClosed_discrete A).closure_eq
 
 /-!
+Definition. The interior of A is the union of all open sets contained
+in A. It is the largest open subset of A. A set is dense if its closure
+is the whole space. The closure test says equivalently that every
+nonempty open set meets it.
+
+Exercise. Show that taking interior is the same as taking the complement
+of the closure of the complement. Then find the interior of a binary
+intersection.
+
+Hint. Write down what it means to have one open neighborhood contained
+in each set. Can the two witnesses be replaced by one?
+
+Solution. To miss the closure of the complement is to have an open
+neighborhood disjoint from that complement. This says exactly that the
+neighborhood lies in A. For the second claim, a neighborhood inside
+both sets works separately for each. Conversely intersect two witnessing
+open neighborhoods. The intersection is open, still contains the point
+and lies inside both sets. This last step uses finiteness.
+-/
+
+theorem interiorTests {X : Type*} [TopologicalSpace X] (A B : Set X) :
+    interior A = (closure Aᶜ)ᶜ ∧
+    interior (A ∩ B) = interior A ∩ interior B := by
+  rw [closure_compl, compl_compl, interior_inter]
+  exact ⟨rfl, rfl⟩
+
+/-!
+
 A function is continuous when inverse images of open sets are open.
-Inverse images commute with complements, so one may equivalently test
-closed sets.
+To switch to closed sets, note that x belongs to the preimage of a complement precisely when f(x)
+misses the original set. Thus the preimage is the complement of the
+preimage. This also lets us test continuity on closed sets.
 
 Theorem. Continuity is equivalent to sending the closure of each A into
 the closure of its image.
@@ -308,6 +378,11 @@ theorem pasteClosedPieces {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y
 
 /-!
 ## 3. Connected sets and compact sets
+
+A connected set cannot be pulled into two open pieces. A compact set
+lets us shrink an open cover to a finite one. Keep these questions
+separate. Two distinct points of the real line already illustrate how
+different the answers can be.
 
 A separation divides a set into two disjoint nonempty relatively open
 pieces. A preconnected set has no separation. Connected means preconnected
@@ -392,6 +467,29 @@ theorem compactClosed [T2Space X] {K : Set X} (hK : IsCompact K) :
   hK.isClosed
 
 /-!
+Example. The two real numbers zero and one form a compact disconnected
+set.
+
+Proof. To cover the pair it suffices to retain one open set containing
+zero and one containing one. To separate the pair, cut the line at one
+half. The two strict rays are open, disjoint and meet the pair on
+opposite sides.
+-/
+
+theorem compactSplit :
+    IsCompact ({0, 1} : Set ℝ) ∧ ¬ IsPreconnected ({0, 1} : Set ℝ) := by
+  refine ⟨(Set.finite_singleton (1 : ℝ) |>.insert 0).isCompact, ?_⟩
+  intro h
+  have hc : ({0, 1} : Set ℝ) ⊆ Iio (1 / 2) ∪ Ioi (1 / 2) := by
+    intro x hx
+    simp only [mem_insert_iff, mem_singleton_iff] at hx
+    rcases hx with rfl | rfl <;> norm_num
+  obtain ⟨x, _, hl, hr⟩ := h _ _ isOpen_Iio isOpen_Ioi hc
+    ⟨0, by simp, by norm_num⟩ ⟨1, by simp, by norm_num⟩
+  exact lt_asymm hl hr
+
+/-!
+
 Exercise. Prove that a continuous image of a compact set is compact and
 deduce that it is closed whenever the target is Hausdorff.
 
@@ -451,6 +549,11 @@ is second countable if it has one countable basis of opens for the whole
 space. A sequence converges to x if every neighborhood of x contains all
 terms beyond some index. Lean writes this with the filter of tails atTop
 and the neighborhood filter 𝓝 x.
+
+A set is countable if its elements can be assigned distinct natural
+numbers. This includes finite sets and the empty set. A neighborhood
+basis at x need only refine neighborhoods of x. A basis of the topology
+has to do this at every point at once.
 
 Lemma. Second countability implies first countability.
 
@@ -553,6 +656,26 @@ theorem shrinkAtPoint [T3Space X] {x : X} {U : Set X} (hU : IsOpen U) (hx : x �
   exact ⟨V, hV, hxV, hVU⟩
 
 /-!
+Exercise. Suppose two maps into a Hausdorff space are continuous.
+Prove that the set where they agree is closed.
+
+Hint. Start with a point of disagreement. Use two target neighborhoods,
+then bring both of them back to the same domain.
+
+Solution. Disjoint open neighborhoods of the different values pull
+back to open neighborhoods of the given point. Throughout their
+intersection the values are still different. The complement of the
+agreement set is therefore open. This is the uniqueness argument we
+will need in Chapter 5.
+-/
+
+theorem agreementClosed [T2Space Y] {f g : X → Y}
+    (hf : Continuous f) (hg : Continuous g) :
+    IsClosed {x | f x = g x} :=
+  isClosed_eq hf hg
+
+/-!
+
 Workshop. In a T₄ space, let U be open and let A be a closed subset
 of U. Find an open set containing A whose closure still lies inside U.
 
@@ -637,6 +760,19 @@ the maximal principle, since the union of a nonempty chain of extending
 filters is again such a filter. A limit would belong to some cover
 member, forcing that member and its complement into the filter.
 
+Theorem. A space is compact exactly when every ultrafilter on it has
+a limit. In Lean, the inequality below says every neighborhood of x
+belongs to the filter. The two directions are the finite cover and
+maximal extension arguments just given.
+-/
+
+theorem compactByUltrafilters {X : Type*} [TopologicalSpace X] :
+    CompactSpace X ↔ ∀ u : Ultrafilter X, ∃ x : X, (u : Filter X) ≤ 𝓝 x := by
+  rw [← isCompact_univ_iff, isCompact_iff_ultrafilter_le_nhds']
+  simp
+
+/-!
+
 Theorem. An arbitrary product of compact spaces is compact.
 
 Proof. Project an ultrafilter to each factor by accepting a subset
@@ -699,6 +835,11 @@ theorem simultaneousConstraints [∀ i, CompactSpace (Z i)]
 end Products
 
 /-!
+Definition. A map j has dense range when every point of the target
+lies in the closure of its range. Thus each nonempty target open set
+contains a value j(x). The equation f ∘ j = g ∘ j records agreement
+on every such value.
+
 Workshop. A compactification puts a space inside a compact Hausdorff
 space as a dense subspace. Show that any continuous extension to such
 a space with Hausdorff target is unique. In fact dense range of the
@@ -719,13 +860,20 @@ theorem uniqueContinuation {X Y W : Type*} [TopologicalSpace Y]
     [TopologicalSpace W] [T2Space W] {j : X → Y} (hd : DenseRange j)
     {f g : Y → W} (hf : Continuous f) (hg : Continuous g) (h : f ∘ j = g ∘ j) :
     f = g := by
-  apply hf.ext_on hd hg
-  rintro _ ⟨x, rfl⟩
-  exact congrFun h x
+  have included : range j ⊆ {y | f y = g y} := by
+    rintro _ ⟨x, rfl⟩
+    exact congrFun h x
+  funext y
+  exact closure_minimal included (agreementClosed hf hg) (hd y)
 
 
 /-!
 ## 6. Metrization and locally finite covers
+
+A distance must do two jobs. It must distinguish points, and its
+small balls must recover precisely the neighborhoods we started with.
+We first build continuous functions that tell closed sets apart. Later
+we use them as coordinates of a distance.
 
 A metric assigns a nonnegative real distance to each pair of points,
 symmetric in the pair, zero exactly on the diagonal, and bounded above
@@ -782,8 +930,9 @@ later member of any pair avoids the earlier one.
 List all pairs of basic opens U,V with closure of U inside V. For each
 pair choose a continuous function as above, zero on the closure of U
 and one outside V. Number these functions by distinct natural numbers.
-Use as distance the supremum of their absolute differences weighted
-by two to the power minus the index, including zero among the candidates.
+Write fₙ for the function given index n and fill unused slots with
+the constant zero. Set d(x,y) = supₙ 2⁻ⁿ |fₙ(x) − fₙ(y)|. Each term
+lies between zero and one, so this supremum exists.
 The triangle inequality holds coordinate by coordinate. For any point
 and any open neighborhood, take a basic V inside it and a basic U around
 the point with closure in V by shrinking. A ball of radius the corresponding
@@ -869,7 +1018,8 @@ having the same first member. These unions refine the cover and cover
 every point eventually because the first member is open.
 
 At a fixed stage a ball of radius r divided by two meets at most one
-group. Two contributing centers would be less than 3r apart, putting
+group. The distance between two contributing centers is strictly less
+than r + r/2 + r/2 + r = 3r by the triangle inequality, putting
 each in the other's first member. Minimality forces those indices to be
 equal. Finally any point has a ball of some radius δ in one group at a
 fixed stage. After that stage centers avoid this ball. Once r is below
@@ -890,6 +1040,11 @@ end Covers
 
 /-!
 ## 7. Completeness and spaces of functions
+
+A Cauchy sequence eventually has small internal distances, even before
+we know where it goes. The question is whether its proposed destination
+still belongs to the space. The compactness test here uses the filter
+criterion proved in Chapter 5.
 
 A sequence is Cauchy when for every positive tolerance all sufficiently
 late terms lie within that tolerance of one another. A metric space is
@@ -930,8 +1085,7 @@ the common point. The triangle inequality gives convergence.
 
 Conversely, an ultrafilter on a totally bounded subset must contain
 one member of each finite ball cover restricted to the subset. Otherwise
-it would contain every complement. Take these balls at radii tending to
-zero. Choose one point from each successive finite intersection. Later
+it would contain every complement. At stage n use radius 1/2ⁿ. Choose one point from each successive finite intersection. Later
 points lie in every earlier chosen ball, so the sequence is Cauchy and
 has a limit by completeness. Given any neighborhood of the limit, take
 a small ball around the limit inside the neighborhood. A sufficiently
@@ -1026,7 +1180,10 @@ end Complete
 /-!
 For functions with metric target, uniform convergence requires that for
 each tolerance a single tail works at all inputs. Pointwise convergence
-allows the tail to depend on the input.
+allows the tail to depend on the input. For fixed ε the uniform order
+is one index N for all x and all n at least N. In the pointwise order
+we take each x first and then choose N for that x. The proof below
+needs a single approximant at two inputs, one of which still varies.
 
 Workshop. Show that the uniform limit of a sequence of continuous
 functions is continuous.
@@ -1053,8 +1210,13 @@ theorem uniformLimit {S Y : Type*} [TopologicalSpace S] [MetricSpace Y]
 /-!
 ## 8. Baire category and dimension zero
 
+Suppose every point of a complete space is covered by one of a sequence
+of closed sets. Can all these sets be thin? We will force a whole open
+piece into one member, then change the question from size to dimension.
+
 A space is Baire when every countable intersection of dense open sets
-is dense. A set is nowhere dense when its closure contains no nonempty
+is dense. For a nonempty space the dense union of interiors below must
+therefore meet the whole space. A set is nowhere dense when its closure contains no nonempty
 open set. In particular, a closed set with empty interior is nowhere
 dense. The interior of a set is the union of all opens inside it.
 
@@ -1066,7 +1228,8 @@ ball of positive radius at most one, by taking a smaller radius than
 an available open ball. In its open ball intersect the next dense open
 and repeat, requiring at stage n a radius at most two to the power
 minus n. The closed balls are nested. The centers form a Cauchy sequence
-because all later centers lie in each earlier ball. Completeness supplies
+because two centers after stage n both lie in that closed ball.
+Their distance is at most twice its radius, which tends to zero. Completeness supplies
 a limit, which lies in every closed ball since the tail lies there.
 This point belongs to W and every prescribed open. This proves density.
 -/
@@ -1474,6 +1637,11 @@ theorem missingConverses :
     exact Bool.false_ne_true (h (show (fun _ : Bool ↦ ()) false = () from rfl) : false = true)
 
 /-!
+A section of f is a map s back with f ∘ s equal to the identity.
+A retraction of an inclusion i is a map r back with r ∘ i equal to
+the identity. A section chooses one representative in each fiber.
+A retraction must undo the inclusion on its image.
+
 Workshop. Decide when a one-sided inverse forces cancellation. Find
 examples with just one kind of inverse, test uniqueness for each kind,
 and settle the case where both exist.
@@ -1523,6 +1691,10 @@ end Images
 
 /-!
 ## 10. Detecting boundaries and separating points
+
+Delete a point from an open interval. Which operation notices the
+deletion? Closure fills the gap. Taking interior first leaves it in
+place. The workshop will make this difference precise on the real line.
 
 A subspace keeps the ambient opens by intersecting them with the
 subspace. A closed subspace can therefore transfer closedness to the
@@ -1703,7 +1875,8 @@ theorem singlePointTest :
 Workshop. The boundary of A consists of points in both its closure and
 the closure of its complement. Split the closure into interior and
 boundary, characterize clopen sets by the boundary and compute it for
-open sets. Does every open set equal the interior of its closure?
+open sets. Does this formula characterize openness? Does every
+open set equal the interior of its closure?
 
 Hint. A point fails to be interior exactly when every neighborhood meets
 the complement. Try deleting one point of the real line.
@@ -1713,8 +1886,14 @@ over after removing the interior. This gives a disjoint decomposition.
 If the boundary is empty, the closure equals the interior. Since A lies
 between these sets it is both open and closed. Conversely a clopen set
 already equals both, so its boundary is empty. For open A the interior
-is A itself, leaving the closure minus A. Finally the punctured real
-line is open and dense. Taking closure then interior restores zero.
+is A itself, leaving the closure minus A. Conversely suppose the
+boundary equals the closure minus A. A point of A outside its interior
+would belong to its closure and hence to its boundary. The formula
+would put that point outside A, a contradiction. So A is open.
+
+The punctured real line is open because its missing singleton is closed.
+It is dense because every interval about zero also contains a positive
+number. Taking closure then interior therefore restores zero.
 
 Scope. The last counterexample depends on the absence of isolated points
 on the real line. The preceding boundary formulas hold in every topology.
@@ -1808,9 +1987,11 @@ theorem neighborhoodImages (f : X → Y) :
 Example. A homeomorphism is a continuous map with a continuous two-sided
 inverse. On the real line the affine map x ↦ 3x + 1 is a homeomorphism.
 
-Proof. Subtract one and divide by three. Substitution in either order
-returns the input. Both formulas use continuous arithmetic operations
-and a fixed nonzero denominator.
+Proof. Put g(y) = (y − 1)/3. Then g(3x + 1) = (3x + 1 − 1)/3 = x
+and 3g(y) + 1 = y − 1 + 1 = y. For an error ε choose δ = ε/3
+in the forward direction, since the output difference is three times
+the input difference in absolute value. In the reverse direction the
+difference is divided by three, so δ = 3ε works.
 -/
 
 theorem affineHomeomorphism :
@@ -2054,7 +2235,7 @@ theorem noClopenCut :
   preconnectedSpace_iff_clopen
 
 /-!
-Lemma. Suppose disjoint open sets U and V cover a connected set S.
+Lemma. Suppose disjoint open sets U and V cover a preconnected set S.
 Then S lies wholly on one side.
 
 Proof. If both sides meet S, their traces give a separation. If the
@@ -2136,10 +2317,11 @@ the curves becomes arbitrarily small, the union is disconnected.
 
 Proof. The continuous function sending a pair to the product of its
 coordinates takes value zero on the axis and one on the graph.
-The points (0,0) and (1,1) realize these values. Connectedness
-would give an intermediate product of one half, impossible on both
-parts. This is the intermediate value argument in a space where
-a horizontal cut alone would be inconvenient.
+The points (0,0) and (1,1) realize these values. Pull back the open
+rays below and above one half. These two opens are disjoint, cover
+the union and both meet it. This directly separates the union.
+The formal proof packages this same cut as an intermediate value
+test, developed in Chapter 14.
 -/
 
 theorem axisAndGraph : ¬ IsPreconnected
@@ -2229,8 +2411,9 @@ theorem connectedWithBase {ι : Type*} (A : ι → Set X) {B : Set X}
     exact connectedStar (x := b) (fun _ ↦ Or.inl hbb) fun i ↦ hb.union (h i) (ha i)
 
 /-!
-Exercise. Prove connectedness of an infinite set with the cofinite
-topology. Its nonempty open sets have finite complements.
+Exercise. Prove connectedness of any infinite space in which each
+nonempty open set has finite complement. This includes the cofinite
+topology, where every set with finite complement is open.
 
 Hint. Two finite complements cannot cover the whole infinite set.
 
@@ -2379,15 +2562,22 @@ theorem removeRectangle [ConnectedSpace X] [ConnectedSpace Y]
     · exact hb hs.2
 
 /-!
-Exercise. A quotient map q has connected fibers, and its target
-is preconnected. Prove that the source is preconnected.
+Definition. A quotient map q from X onto Y is a surjection for which
+a subset of Y is open exactly when its preimage is open. Complements
+give the same test for closed sets. The fiber over y is the set of all
+points sent to y. A saturated set contains every fiber it meets.
+
+Exercise. Show that if all fibers of a map are preconnected then every
+clopen subset of the source is saturated. If the map is also a quotient
+map and its target is preconnected, prove the source is preconnected.
 
 Hint. A fiber must lie entirely inside or entirely outside any
 clopen set. Express this as a preimage equality.
 
 Solution. If one point of a fiber belongs to U, a clopen subset of
 the source, the whole fiber belongs to U by the separation test.
-Hence pulling back the image of U gives precisely U. The quotient
+Hence pulling back the image of U gives precisely U. This first step
+needs no topology on the target. For the second step the quotient
 topology detects openness and closedness by preimages, so the image
 is clopen. It is empty or the whole target. Its preimage then has
 the same alternative. If the target is inhabited, surjectivity
@@ -2427,15 +2617,17 @@ the product. Deduce connectedness of the product.
 Hint. Finite changes suffice to reach an arbitrary basic neighborhood
 of any target point.
 
-Solution. A face is a product of whole spaces and singletons. To see
-why such products are connected, suppose two points of a product
-of connected subsets lie on opposite sides of a separation. An
-open neighborhood of the first side imposes only finitely many
-coordinate tests at the first point. Starting at the second point,
-copy the first point on those coordinates one by one. Each change
-takes place in a connected coordinate slice, so it cannot change
-sides. Yet the last point passes every required test. This proves
-the face assertion even for an arbitrary set of free indices.
+Solution. Induct on the finite set of free indices. With none free
+the only point is a. To free one more coordinate i, take the product
+of the previous face with the whole space at i. Send a pair (x,t)
+to x with its ith coordinate replaced by t. Each coordinate of this
+map is continuous, being a projection. Its image is contained in the
+larger face since no other coordinate changes. Conversely reset the
+ith coordinate of a point in the larger face to the base value a(i).
+This gives a point in the smaller face. Restoring the saved value
+recovers the original point. The image is therefore the entire larger
+face. Binary products and continuous images preserve connectedness,
+so the induction closes without assuming an infinite product theorem.
 
 Every finite face contains a, which proves the union assertion.
 Given a neighborhood of x, agree with x on a finite set of tested
@@ -2455,11 +2647,34 @@ noncomputable def faceAt (a : ∀ i, Z i) (K : Finset ι) : Set (∀ i, Z i) :=
 theorem connectedFace [∀ i, ConnectedSpace (Z i)] (a : ∀ i, Z i) (K : Finset ι) :
     IsConnected (faceAt a K) := by
   classical
-  apply isConnected_univ_pi.mpr
-  intro i
-  by_cases h : i ∈ K
-  · simpa only [ite_eq_left h] using (isConnected_univ (α := Z i))
-  · simpa only [ite_eq_right h] using (isConnected_singleton (x := a i))
+  induction K using Finset.induction_on with
+  | empty =>
+    have he : faceAt a ∅ = {a} := by
+      ext x
+      simp [faceAt, funext_iff]
+    rw [he]
+    exact isConnected_singleton
+  | insert i K _ ih =>
+    let F : (∀ j, Z j) × Z i → (∀ j, Z j) := fun p ↦ update p.1 i p.2
+    have hc : Continuous F := continuous_fst.update i continuous_snd
+    have he : F '' (faceAt a K ×ˢ univ) = faceAt a (insert i K) := by
+      ext x
+      constructor
+      · rintro ⟨⟨y, t⟩, ⟨hy, _⟩, rfl⟩ j _
+        by_cases hj : j ∈ insert i K
+        · simp [hj]
+        · obtain ⟨hne, hn⟩ := not_or.mp (mt Finset.mem_insert.mpr hj)
+          simpa [F, hj, hne, hn] using hy j trivial
+      · intro hx
+        refine ⟨⟨update x i (a i), x i⟩, ⟨?_, trivial⟩, ?_⟩
+        · intro j _
+          by_cases h : j = i
+          · subst j
+            simp
+          · simpa [h] using hx j trivial
+        · simp [F]
+    rw [← he]
+    exact (ih.prod (isConnected_univ (α := Z i))).image F hc.continuousOn
 
 theorem connectedChanges [∀ i, ConnectedSpace (Z i)] (a : ∀ i, Z i) :
     IsConnected (⋃ K : Finset ι, faceAt a K) := by
@@ -2498,7 +2713,10 @@ bounded.
 
 Scope. These faces use the product topology. An open neighborhood
 in the box topology may constrain every coordinate simultaneously.
-The argument using finitely many tests would no longer apply.
+For example requiring every coordinate to lie between one half and
+three halves gives a box neighborhood of the constant one sequence.
+It misses every sequence supported on finitely many indices, since
+at least one coordinate of such a sequence is zero.
 -/
 
 theorem sequenceProduct :
@@ -2517,7 +2735,8 @@ bounded above subset.
 Theorem. In a linear continuum with the order topology, preconnected
 sets are exactly the order convex sets. This includes the whole
 line, intervals of every endpoint type and rays. In particular
-the real line is connected.
+the real line is connected. The equivalence still holds in the
+degenerate one-point order, where every subset satisfies both tests.
 
 Proof. A missing intermediate point gives two disjoint open rays
 which separate the set. Conversely, if two points lie on opposite
@@ -2547,7 +2766,9 @@ value between f(a) and f(b), for a and b in S, is attained on S.
 Proof. A missed intermediate value would put f(a) and f(b) on
 opposite sides of two disjoint open rays covering the image.
 The image is preconnected by continuity, so this is impossible.
-The order of the endpoints can be exchanged freely.
+An endpoint value already has its witness. The formal interval Icc
+runs from the lower to the upper value. If f(b) is smaller than f(a),
+apply the statement with b first and a second.
 -/
 
 theorem betweenValues {X L : Type*} [TopologicalSpace X] [LinearOrder L]
@@ -2629,10 +2850,13 @@ theorem closedBallPaths (x : E) {r : ℝ} (hr : 0 ≤ r) :
 
 /-!
 Example. In real dimension greater than one, removing a point
-leaves a path connected set. The sphere of any positive radius is
+leaves a path connected set. The sphere of any nonnegative radius is
 also path connected.
 
-Proof. For points u and v off the deleted point, the segment works
+Proof. Take a nonzero vector v. The point c + v survives deletion of
+c. For positive r, the point c + r(v/‖v‖) lies on the sphere of radius
+r. Thus both sets are inhabited. For points u and v off the deleted
+point, the segment works
 unless it meets that point. In this case choose w off the line
 through u and v, which is possible by the dimension hypothesis.
 Neither segment through w can hit the deleted point, since either
@@ -2651,12 +2875,14 @@ theorem spherePaths (hd : 1 < Module.rank ℝ E) (x : E) {r : ℝ} (hr : 0 ≤ r
   isPathConnected_sphere hd x hr
 
 /-!
-Exercise. Show that a continuous real-valued function on a unit
-circle takes equal values at some antipodal pair.
+Exercise. In a real normed space of dimension greater than one,
+show that a real-valued function continuous on the unit sphere takes
+equal values at some antipodal pair. The unit circle is the plane case.
 
 Hint. Compare the function with its composition with negation.
 
-Solution. Start at any unit vector x. The comparison at −x reverses
+Solution. Divide a nonzero vector by its positive norm to obtain a
+unit vector x. The comparison at −x reverses
 the comparison at x because double negation is the identity.
 Both points lie on the sphere and the sphere is connected. Apply
 the intermediate value argument to the difference. We formulate
@@ -2681,17 +2907,23 @@ theorem antipodalValues (hd : 1 < Module.rank ℝ E)
 end Geometry
 
 /-!
-Workshop. Remove any countable set of points from the plane. Show
-that the remaining set is path connected.
+Workshop. Remove any countable set from a real normed space of
+dimension greater than one. Show the complement is path connected.
+Specialize the result to the plane.
 
 Hint. Vary the middle vertex of a broken line in a direction
 transverse to the segment through the two endpoints.
 
-Solution. The plane is uncountable, so some point survives. Fix
+Solution. Any line in the space is a copy of the uncountable real
+line, so some point survives. Fix
 distinct surviving points a and b and let m be their midpoint.
 Let w be independent of b−a. For each real t use m + tw as the
 middle vertex. Two distinct choices give first segments meeting
-only at a. Thus each forbidden point rules out at most one t for
+only at a. Indeed the points on the first segment are
+a + s(b−a)/2 + stw for s between zero and one. Equality for two
+choices forces equality of the coefficients of b−a, hence the same
+s. Away from a we may cancel this positive s in the coefficients of w.
+This forces the same t. Each forbidden point rules out at most one t for
 the first segment. The same count for the last segment uses b.
 The union of these two countable exceptional sets misses some t.
 Concatenate the two remaining segments. For equal endpoints use
@@ -2729,9 +2961,9 @@ gives symmetry. For transitivity take the union of two witnessing
 connected sets meeting at the shared point. Every set in the
 definition of C(x) contains x, so the common point criterion
 makes C(x) connected. Any connected set containing x belongs to
-that union by definition. Thus intersecting components each lie
-in the component of the intersection point and all three are
-equal. Each x lies in C(x), proving coverage.
+that union by definition. If z belongs to C(x) and C(y), both lie
+in C(z) by maximality. In particular x and y belong to C(z), so the
+same argument puts C(z) inside both C(x) and C(y). Each x lies in C(x), proving coverage.
 -/
 
 section Components
@@ -2767,10 +2999,11 @@ path connected subset lies in the path component of any of its
 points.
 
 Proof. Use a constant path, reverse the parameter, and concatenate
-paths on the two halves of the unit interval. The joining point
-gives continuity at the seam. Every point on a path starting at x
+paths γ and η by using γ(2t) up to the midpoint and η(2t−1)
+afterwards. Their common value γ(1) = η(0) makes the closed pasting
+argument apply at the seam. Every point on a path starting at x
 belongs to P(x), since restricting the path to its initial segment
-and rescaling the parameter produces a path to that point. Hence
+by using s ↦ γ(st) gives a path to γ(t), even when t is zero. Hence
 the witnessing paths stay inside P(x). Joining two points through
 x proves path connectedness. The equivalence relation gives the
 remaining partition claims, and a path inside a subset is still
@@ -2845,7 +3078,10 @@ neighborhood inside U. Maximality puts it in the component of y,
 so that component is open. Conversely shrink a neighborhood first
 to an open set U, then to the component of the point inside U.
 It is connected and open as required. The argument for paths
-uses the path version of maximality at both steps.
+uses the path version of maximality at both steps. If x lies
+outside U, no path starting at x stays in U, so its relative path
+component is empty and hence open. This explains the unrestricted
+quantifier over x in the path test.
 -/
 
 theorem localComponentTest : LocallyConnectedSpace X ↔
@@ -2935,6 +3171,11 @@ theorem quotientLocalConnectedness [LocallyConnectedSpace X] {q : X → Y}
 end Components
 
 /-!
+A subgroup contains the identity and is closed under products and
+inverses. It is normal if conjugation by each group element carries
+it onto itself. In the last workshop the topology will supply all
+three closure properties from connectedness.
+
 Workshop. In a topological group, show that the identity component
 is a normal subgroup. Here multiplication and inversion are
 continuous, and normality means invariance under conjugation by
@@ -2969,5 +3210,375 @@ theorem normalIdentityComponent {G : Type*} [TopologicalSpace G] [Group G]
   have h := hc.mapsTo_connectedComponent 1 (show n ∈ connectedComponent (1 : G) from hn)
   change g * n * g⁻¹ ∈ connectedComponent (1 : G)
   simpa using h
+
+/-!
+## 16. Identifications and inverse maps
+
+Take an interval and identify its two ends. A function on the glued
+space has to take a single value at the seam. What else has to be
+checked? The quotient topology of Chapter 13 turns the topological
+part of this question into a test on the original space.
+
+Definition. Write q for a surjection from X onto Y. Its fibers are
+the classes of the relation x related to x′ when q(x) = q(x′).
+A map f out of X descends if it can be written g ∘ q. The map g is
+called a factor of f through q. Recall that q is quotient if the
+preimage test detects precisely the opens of Y.
+
+Lemma. A map out of the target of a quotient map is continuous exactly
+when its composite with that quotient map is continuous.
+
+Proof. Given an open V in the final target, first pull it back along g.
+The result is open exactly when its pullback along q is open. This
+second pullback is the preimage of V under g ∘ q. Testing all V gives
+both implications.
+-/
+
+section Descent
+
+variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace Z]
+
+theorem quotientContinuity {q : X → Y} (hq : IsQuotientMap q) (g : Y → Z) :
+    Continuous g ↔ Continuous (g ∘ q) :=
+  hq.continuous_iff
+
+/-!
+Theorem. A continuous map f descends through a quotient map q to a
+unique continuous map exactly when f is constant on every fiber of q.
+
+Proof. Given a factor, equal q-values give equal f-values by applying
+that factor. Conversely choose a representative r(y) above each y by
+surjectivity. Define g(y) = f(r(y)). Since r(q(x)) and x have the
+same image, the fiber condition gives g(q(x)) = f(x). The preceding
+lemma proves continuity without asking that r be continuous. If k
+is another factor, evaluate the two factorizations at r(y). They give
+k(y) = f(r(y)) = g(y). This proves uniqueness at every y, including
+the vacuous case of an empty target.
+-/
+
+theorem quotientDescent {q : X → Y} (hq : IsQuotientMap q)
+    {f : X → Z} (hf : Continuous f) :
+    (∃! g : Y → Z, Continuous g ∧ g ∘ q = f) ↔
+      ∀ a b, q a = q b → f a = f b := by
+  constructor
+  · rintro ⟨g, ⟨_, rfl⟩, _⟩ a b h
+    exact congrArg g h
+  · intro h
+    choose r hr using hq.surjective
+    let g : Y → Z := f ∘ r
+    have hg : g ∘ q = f := funext fun x ↦ h _ _ (hr (q x))
+    refine ⟨g, ⟨(quotientContinuity hq g).mpr (hg.symm ▸ hf), hg⟩, ?_⟩
+    rintro k ⟨_, hk⟩
+    funext y
+    have e : k (q (r y)) = f (r y) := congrFun hk (r y)
+    rw [hr] at e
+    exact e
+
+/-!
+Example. On a product, forgetting the second coordinate is a quotient
+map as long as a value of the second coordinate is available.
+
+Proof. Fix that value y. The slice sending x to (x,y) is a continuous
+right inverse to projection, proving surjectivity. Projection is
+continuous, so opens pull back to opens. If a pullback is open,
+pull it back once more along the slice. The result is the original
+set, which must therefore be open.
+-/
+
+theorem projectionQuotient (y : Y) : IsQuotientMap (Prod.fst : X × Y → X) :=
+  isOpenMap_fst.isQuotientMap continuous_fst (fun x ↦ ⟨(x, y), rfl⟩)
+
+/-!
+Exercise. A continuous measurement F on X times Y does not change
+when the second coordinate varies. Given y in Y, show there is a
+unique continuous measurement on X producing exactly F.
+
+Hint. Compare the values at (x,y₁) and (x,y₂). Which map has precisely
+these pairs in its fibers?
+
+Solution. Equal first coordinates put both points over the same x.
+Our hypothesis then makes the values equal, so descent along projection
+works. Concretely the factor is x ↦ F(x,y). The choice of y is harmless
+because all values above x agree. Having a y also ensures uniqueness
+by making the projection onto.
+-/
+
+theorem ignoreCoordinate (y : Y) {F : X × Y → Z} (hF : Continuous F)
+    (h : ∀ x y₁ y₂, F (x, y₁) = F (x, y₂)) :
+    ∃! g : X → Z, Continuous g ∧ g ∘ Prod.fst = F := by
+  apply (quotientDescent (projectionQuotient y) hF).mpr
+  rintro ⟨x, a⟩ ⟨z, b⟩ he
+  change x = z at he
+  subst z
+  exact h x a b
+
+/-!
+Lemma. A continuous map from a compact space to a Hausdorff space
+is closed, meaning it sends each closed subset to a closed subset.
+
+Proof. A closed subset of the source is compact. Its continuous image
+is compact and the Hausdorff condition makes that image closed. Notice
+how the three hypotheses enter in different steps.
+-/
+
+theorem closedFromCompact [CompactSpace X] [T2Space Y] {q : X → Y}
+    (hq : Continuous q) : IsClosedMap q := by
+  intro A hA
+  exact (hA.isCompact.image hq).isClosed
+
+/-!
+Theorem. A continuous surjection from a compact space to a Hausdorff
+space is a quotient map.
+
+Proof. Test closed sets. If a subset has closed preimage, that preimage
+has closed image by the lemma. This image recovers the original subset
+because the map is onto. In the other direction use continuity. Passing
+to complements gives the quotient test.
+-/
+
+theorem quotientFromCompact [CompactSpace X] [T2Space Y] {q : X → Y}
+    (hq : Continuous q) (hs : Surjective q) : IsQuotientMap q :=
+  (closedFromCompact hq).isQuotientMap hq hs
+
+/-!
+Workshop. Let e be a continuous bijection from a compact space to a
+Hausdorff space. Show its inverse is continuous. Can we drop compactness?
+
+Hint. Test the inverse after composing with e. For the second part give
+the domain of the identity on the real line the discrete topology.
+
+Solution. The surjection e is quotient by the preceding theorem. The
+composite of its inverse with e is the identity, which pulls every
+open set back to itself. The quotient continuity test therefore proves
+continuity of the inverse. In particular e is a homeomorphism.
+
+In the proposed example every preimage in the discrete domain is open.
+The map is a bijection. The inverse would make the singleton at zero
+open in the usual topology. Its complement would then be closed, yet
+the closure of the punctured line contains zero. Thus inverse continuity
+fails. The discrete domain cannot be compact, since the cover by all
+singletons has no finite subcover.
+
+Scope. In the example ULift labels a second copy of the real numbers
+so that both topologies can appear at the same time. The theorem uses
+an equivalence e, a bijection supplied with its inverse. Neither
+continuity of that inverse nor separation of the domain is assumed.
+-/
+
+theorem inverseFromCompact [CompactSpace X] [T2Space Y] (e : X ≃ Y)
+    (he : Continuous e) : Continuous e.symm := by
+  apply (quotientContinuity (quotientFromCompact he e.surjective) e.symm).mpr
+  have h : e.symm ∘ e = id := funext e.symm_apply_apply
+  rw [h]
+  exact continuous_id
+
+theorem discreteLineFailure :
+    letI : TopologicalSpace (ULift.{0} ℝ) := ⊥
+    Continuous (ULift.down : ULift.{0} ℝ → ℝ) ∧
+    Bijective (ULift.down : ULift.{0} ℝ → ℝ) ∧
+    ¬ Continuous (ULift.up : ℝ → ULift.{0} ℝ) := by
+  letI : TopologicalSpace (ULift.{0} ℝ) := ⊥
+  letI : DiscreteTopology (ULift.{0} ℝ) := ⟨rfl⟩
+  refine ⟨continuous_of_discreteTopology, Equiv.ulift.bijective, ?_⟩
+  intro h
+  have ho : IsOpen ({0} : Set ℝ) := by
+    simpa [preimage] using
+      (isOpen_discrete ({ULift.up 0} : Set (ULift.{0} ℝ))).preimage h
+  have he := ho.isClosed_compl.closure_eq
+  rw [closure_compl_singleton] at he
+  exact (show (0 : ℝ) ∉ ({0} : Set ℝ)ᶜ from fun h0 ↦ h0 rfl)
+    (he ▸ mem_univ _)
+
+end Descent
+
+/-!
+## 17. One scale for an entire compact set
+
+At a point, continuity gives a radius once an error tolerance is fixed.
+On a long interval these radii may shrink. How can we choose a single
+radius before anyone tells us which two points to compare? Another
+question has the same source. If a function takes ever larger values,
+when is there an actual point attaining the largest one?
+
+Lemma. In a compact subset of a metric space covered by open sets,
+there is a positive radius δ such that each point of the subset has
+its entire open δ-ball inside some one cover member. The member may
+depend on the point. Such a radius is a Lebesgue number in the ball
+form of the lemma.
+
+Proof. For each x choose a cover member containing x and a positive
+r(x) for which the ball of radius 2r(x) lies inside that member.
+The smaller balls of radius r(x) cover the compact set. Retain a
+finite subcover. If the set is empty, take δ = 1. Otherwise take the
+minimum of the finitely many retained radii. It is positive. If p
+belongs to the smaller ball at x and d(p,q) is less than δ, then
+d(x,q) is at most d(x,p) + d(p,q), strictly less than 2r(x).
+Thus all such q lie in the same chosen member, even if q lies
+outside the compact set.
+-/
+
+section UniformScale
+
+variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+
+theorem commonRadius {ι : Type*} {K : Set X} (hk : IsCompact K)
+    (U : ι → Set X) (ho : ∀ i, IsOpen (U i)) (hc : K ⊆ ⋃ i, U i) :
+    ∃ δ > 0, ∀ x ∈ K, ∃ i, Metric.ball x δ ⊆ U i :=
+  lebesgue_number_lemma_of_metric hk ho hc
+
+/-!
+Theorem. A continuous map on a compact metric space with values in
+any metric space is uniformly continuous.
+
+Proof. Fix ε positive. Around each image point take a ball of radius
+ε/2 and pull it back. These opens cover the domain since each x lies
+in the set indexed by x. Use the common radius lemma on the whole
+space. When two points are closer than δ they both lie in the same
+pullback. Their images are each less than ε/2 from its center.
+The triangle inequality gives the strict error bound ε. The order of
+choices matters. The point pair is chosen after δ.
+-/
+
+theorem uniformOnCompactSpace [CompactSpace X] {f : X → Y} (hf : Continuous f) :
+    UniformContinuous f := by
+  rw [Metric.uniformContinuous_iff]
+  intro ε hε
+  let U := fun z : X ↦ f ⁻¹' Metric.ball (f z) (ε / 2)
+  have ho : ∀ z, IsOpen (U z) := fun _ ↦ Metric.isOpen_ball.preimage hf
+  have hc : (univ : Set X) ⊆ ⋃ z, U z := by
+    intro x _
+    exact mem_iUnion.mpr ⟨x, Metric.mem_ball_self (half_pos hε)⟩
+  obtain ⟨δ, hd, h⟩ := commonRadius isCompact_univ U ho hc
+  refine ⟨δ, hd, ?_⟩
+  intro x y hxy
+  obtain ⟨z, hz⟩ := h y trivial
+  have hx : dist (f x) (f z) < ε / 2 := hz (Metric.mem_ball.mpr hxy)
+  have hy : dist (f y) (f z) < ε / 2 := hz (Metric.mem_ball_self hd)
+  exact lt_of_le_of_lt (dist_triangle_right _ _ _) (by linarith)
+
+/-!
+Corollary. A map continuous on a compact subset is uniformly continuous
+on that subset. Its values elsewhere may be arbitrary.
+
+Proof. Give the subset the inherited metric. An open cover there lifts
+to ambient open sets by the definition of the subspace topology. The
+compactness assumption extracts finitely many, so the subspace is
+compact. Restrict the map to it and apply the preceding theorem.
+Distances in both copies agree, hence the same δ works for all pairs
+of points of the subset.
+-/
+
+theorem uniformOnCompactSet {K : Set X} (hk : IsCompact K)
+    {f : X → Y} (hf : ContinuousOn f K) : UniformContinuousOn f K :=
+  hk.uniformContinuousOn_of_continuous hf
+
+/-!
+Example. Squaring is uniformly continuous on every closed bounded
+real interval, including a degenerate or empty interval.
+
+Proof. A closed interval is compact. To see the finite cover argument
+when a is less than b, take the supremum s of the endpoints t for which
+the interval from a to t has a finite subcover, with t between a and b.
+The point a qualifies. Choose an open interval about s inside one
+cover member. By the supremum property this interval reaches left to
+a qualifying t, allowing t = a when s = a. Adding this member covers up
+to s and, if s is below b, a little farther. That contradicts the
+supremum property unless s = b, in which case we have also proved
+finite coverage at b. A singleton needs only one member and the empty
+interval needs none. Multiplication is continuous, so the corollary
+applies.
+-/
+
+theorem intervalSquares (a b : ℝ) :
+    UniformContinuousOn (fun x : ℝ ↦ x * x) (Icc a b) :=
+  uniformOnCompactSet isCompact_Icc (continuous_id.mul continuous_id).continuousOn
+
+/-!
+Exercise. Does the square function stay uniformly continuous on the
+entire real line?
+
+Hint. After a proposed δ is announced, choose a fixed positive step
+h smaller than δ. Make the starting point depend on h.
+
+Solution. Demand an error less than one. Put h = δ/2 and x = 1/h.
+Then x+h and x differ by less than δ, yet the difference of the squares
+is 2xh + h² = 2 + h². It exceeds one. This defeats every proposed
+positive radius. Nothing here contradicts local continuity at x.
+-/
+
+theorem squaresFailGlobally : ¬ UniformContinuous (fun x : ℝ ↦ x * x) := by
+  intro hu
+  obtain ⟨δ, hd, h⟩ := Metric.uniformContinuous_iff.mp hu 1 zero_lt_one
+  let t := δ / 2
+  have ht : 0 < t := half_pos hd
+  have near : dist (1 / t + t) (1 / t) < δ := by
+    rw [Real.dist_eq, add_sub_cancel_left, abs_of_pos ht]
+    exact half_lt_self hd
+  have small := h near
+  rw [Real.dist_eq, abs_lt] at small
+  have he : (1 / t + t) * (1 / t + t) - 1 / t * (1 / t) = 2 + t * t := by
+    field_simp
+    <;> ring
+  linarith [small.2, mul_self_nonneg t]
+
+end UniformScale
+
+/-!
+Theorem. A continuous real-valued function on a nonempty compact
+subset of a topological space attains a minimum and a maximum.
+
+Proof. The image is nonempty and compact. If there were no maximum,
+each value would lie in an open ray below some larger image value.
+A finite subcover would have a largest endpoint. This endpoint belongs
+to the image yet lies in none of the selected rays. The contradiction
+proves existence of the maximum. Use rays above smaller image values
+and the smallest selected endpoint for the minimum. Choose preimages
+of both extrema in the original set. The domain needs no metric.
+-/
+
+theorem extremePair {X : Type*} [TopologicalSpace X] {K : Set X}
+    (hk : IsCompact K) (hn : K.Nonempty) {f : X → ℝ} (hf : ContinuousOn f K) :
+    ∃ a ∈ K, ∃ b ∈ K, ∀ x ∈ K, f a ≤ f x ∧ f x ≤ f b := by
+  obtain ⟨a, ha, hlo⟩ := hk.exists_isMinOn hn hf
+  obtain ⟨b, hb, hhi⟩ := hk.exists_isMaxOn hn hf
+  exact ⟨a, ha, b, hb, fun x hx ↦ ⟨hlo hx, hhi hx⟩⟩
+
+/-!
+Workshop. How far is a point outside a nonempty compact metric set
+from the set? Prove that a nearest point exists and its distance is
+strictly positive. Then give an open ball around the original point
+that misses the whole set.
+
+Hint. Keep the outside point fixed. Apply the minimum statement to the
+distance as a function of its second argument.
+
+Solution. The triangle inequality in both directions bounds the change
+in distance by the distance between the two inputs. Thus the function
+is continuous. It attains a minimum at some a in the set. Since the
+outside point p differs from a, the minimum r = d(p,a) is positive.
+Every point in the set has distance at least r from p. The open ball
+of radius r misses the set, while the corresponding closed ball meets
+it at a. The argument gives no uniqueness claim.
+
+Scope. Compactness supplies a finite choice of scales and actual
+extremizers. Nonemptiness matters only when a point has to be produced.
+In the last problem the metric ensures that distinct points have
+positive distance.
+-/
+
+theorem nearestOutside {X : Type*} [MetricSpace X] {K : Set X}
+    (hk : IsCompact K) (hn : K.Nonempty) {p : X} (hp : p ∉ K) :
+    ∃ a ∈ K, 0 < dist p a ∧ (∀ x ∈ K, dist p a ≤ dist p x) ∧
+      Disjoint (Metric.ball p (dist p a)) K ∧ a ∈ Metric.closedBall p (dist p a) := by
+  obtain ⟨a, ha, _, _, h⟩ :=
+    extremePair hk hn (f := fun x ↦ dist p x) (continuous_const.dist continuous_id).continuousOn
+  have hne : p ≠ a := by rintro rfl; exact hp ha
+  refine ⟨a, ha, dist_pos.mpr hne, fun x hx ↦ (h x hx).1, ?_, ?_⟩
+  · apply Set.disjoint_left.mpr
+    intro x hx hxK
+    rw [Metric.mem_ball, dist_comm] at hx
+    exact (not_lt_of_ge (h x hxK).1) hx
+  · rw [Metric.mem_closedBall, dist_comm]
 
 end MathBooks.Topology

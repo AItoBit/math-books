@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+import subprocess
 
 from year4 import ROOT, check as check_declarations, chapters, DECL, digest, source
 
@@ -61,6 +62,22 @@ def check(update=False):
     elif report != json.loads(AUDIT.read_text(encoding="utf-8")):
         raise ValueError("Run python tools/check_linear.py --update after rebuilding the edition")
     return report
+
+
+def check_downloads(out):
+    """Check all chapter files under distinct namespaces in one Lean process."""
+    folder = out / "read/linear-algebra"
+    files = [(folder / str(n) / "Chapter.lean").read_text(encoding="utf-8")
+             for n in range(1, COUNT + 1)]
+    header = SOURCE.read_text(encoding="utf-8").split("noncomputable section", 1)[0]
+    if not all(file.startswith(header) for file in files):
+        raise ValueError("Check chapter imports")
+    # Keep the shared import header once. Each chapter opens and closes its
+    # own namespace and sections, without importing MathBooks.LinearAlgebra.
+    target = ROOT / ".lake/build/LinearAlgebraChapters.lean"
+    target.write_text(header + "\n".join(f[len(header):] for f in files), encoding="utf-8")
+    subprocess.run(["lake", "env", "lean", str(target)], cwd=ROOT, check=True)
+    print(f"Checked {COUNT} downloadable Linear Algebra chapters.")
 
 
 if __name__ == "__main__":

@@ -77,3 +77,80 @@ def stage(out, report):
     if count != COUNT:
         raise ValueError(f"Only {count} Linear Algebra chapters staged")
     verso.write_text(html, encoding="utf-8")
+
+
+def reader_sections(folder, intro, parts):
+    """Keep local hypotheses with each proof, and make each chapter a Lean file."""
+    from check_linear import SOURCE, EDITION
+    from html import unescape
+    from reader_text import _listing
+
+    manuscript = SOURCE.read_text(encoding="utf-8")
+    front, *blocks = re.split(r"(?m)(?=^/-!\n## \d+\. )", manuscript)
+    header = front.split("/-!", 1)[0]
+    if len(blocks) != len(parts):
+        raise ValueError("Check Linear Algebra chapter boundaries")
+    # The Verso renderer emits section openers and individual variable commands
+    # but omits section closers. Restore the exact local context from the source.
+    pattern = re.compile(r'<details class="lean"><summary>[^<]+</summary>'
+                         r'<pre><code>(.*?)</code></pre></details>', re.S)
+    intro = pattern.sub("", intro).strip()
+    bindings = {}
+    for scoped in re.findall(r"^section\n(.*?)\nend$", manuscript, re.M | re.S):
+        context = "\n".join(re.findall(r"^variable .+$", scoped, re.M))
+        for name in re.findall(r"^theorem (\w+)", scoped, re.M):
+            bindings[name] = context
+
+    def with_context(name, code):
+        if context := bindings.get(name):
+            return f"section\n{context}\n\n{code}\nend"
+        return code
+
+    # These workshops use earlier results. Carry their original proofs into
+    # the file so that students need only the pinned Mathlib environment.
+    earlier = {
+        17: ["dimensionOfPair", "coordinateDimension"],
+        30: ["eigMembership", "opEigenvalueExists"],
+        35: ["expandNormSum", "projectionRange"],
+        39: ["orthogonalCoordinates", "realSpectralBasis"],
+    }
+    enriched = []
+    for n, (part, block) in enumerate(zip(parts, blocks), 1):
+        block = block.split("end MathBooks.LinearAlgebra", 1)[0].strip()
+        chapter = f"MathBooks.LinearAlgebra.Chapter{n}"
+        target = folder / str(n) / "Chapter.lean"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        text = header.replace("namespace MathBooks.LinearAlgebra", "namespace " + chapter)
+        if n in earlier:
+            text += "-- Results from earlier chapters\n"
+            for name in earlier[n]:
+                found = re.search(r"^theorem " + name + r"\b.*?(?=\n\n)", manuscript, re.S | re.M)
+                if not found:
+                    raise ValueError(f"Missing prerequisite {name}")
+                text += with_context(name, found[0]) + "\n\n"
+        text += block.replace("](books/", "](https://aitobit.github.io/math-books/books/")
+        target.write_text(text + f"\n\nend {chapter}\nend\n", encoding="utf-8")
+        seen = []
+
+        def listing(match):
+            code = unescape(match[1])
+            if code == "section" or code.startswith("variable "):
+                return ""
+            name = code.split()[1]
+            if not code.startswith("theorem ") or code not in block:
+                raise ValueError(f"Unexpected listing in chapter {n}")
+            seen.append(name)
+            return _listing(with_context(name, code))
+
+        part = pattern.sub(listing, part)
+        if seen != re.findall(r"^theorem (\w+)", block, re.M):
+            raise ValueError(f"Check proof listings in chapter {n}")
+        numbers = iter(range(1, part.count('class="exercise"') + 1))
+        part, count = re.subn(r"<strong>Exercise\.</strong>",
+                              lambda m: f"<strong>Exercise {n}.{next(numbers)}.</strong>", part)
+        if not count or any(part.count(f'class="{role}"') != count for role in ("hint", "solution")):
+            raise ValueError(f"Check hints and solutions in chapter {n}")
+        enriched.append(part)
+    if sum(p.count('class="lean"') for p in enriched) != len(EDITION["declarations"]):
+        raise ValueError("Check the number of online proofs")
+    return intro, enriched

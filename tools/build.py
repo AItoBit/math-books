@@ -211,5 +211,6 @@ if __name__ == "__main__":
         BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))
     stage_reader()
     library.build(OUT, BOOKS)
+    check_linear.check_downloads(OUT)
     verify()
     print(f"Serve {OUT} over HTTP to read the books.")

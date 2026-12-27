@@ -12,6 +12,7 @@ from reader_art import cover
 from reader_catalog import catalogue
 from reader_epub import write_epub
 from reader_text import sections
+from linear_site import reader_sections
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/AItoBit/math-books"
@@ -146,6 +147,8 @@ def resources(b, chapter=0):
     links = [f'<a href="{root}MathBooks/{m}/{query}">Verso</a>',
              f'<a href="{SRC}{m}.lean{source}">Lean source</a>']
     if m == "LinearAlgebra":
+        if chapter:
+            links.append(f'<a href="Chapter.lean" download="LinearAlgebra{chapter}.lean">Download chapter .lean</a>')
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/LinearAlgebra/{anchor}">Proof index</a>')
     elif b["year"] == 2:
@@ -292,6 +295,8 @@ def build(out: Path, books: dict):
         here = shelf_dir / slug(module)
         origin = out / "MathBooks" / module / "index.html"
         intro, *chapters = sections(origin)
+        if module == "LinearAlgebra":
+            intro, chapters = reader_sections(here, intro, chapters)
         if len(chapters) != count or len(b["chapters"]) != count or b["pages"][-1] > b["length"]:
             raise ValueError(f"Check chapter counts in {module}")
         image = cover(b, pos)

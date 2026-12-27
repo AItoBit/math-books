@@ -42,7 +42,7 @@ Choose a title to open its Verso edition. The chapter links open the
 corresponding pages of each book. Hover over a live tactic for its proof state.
 
 Linear Algebra includes seven reading routes, 629 solved exercises and a
-[proof index](verification/LinearAlgebra/). Geometry and Discrete Mathematics pair every numbered result with a proof. Explore the [geometry index](verification/Geometry/) and [discrete index](verification/Discrete/). Other Year 1 companions cover selected arguments. The Year 4 books include
+[proof index](verification/LinearAlgebra/). Geometry and Discrete Mathematics pair every numbered result with a proof. Explore the [geometry index](verification/Geometry/) and [discrete index](verification/Discrete/). The [Statistics index](verification/Statistics/) covers 256 results and 142 exercises. Other Year 1 companions cover selected arguments. The Year 4 books include
 the complete English arguments and Lean listings for every numbered result.
 Choose Study mode to open the exercises, hints, solutions and downloadable source.
 

@@ -8,7 +8,7 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 ## [Year 1](Year%201)
 
-[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. [Geometry](https://aitobit.github.io/math-books/read/geometry/) and [Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) include the full English chapters, exercises and proofs in Verso, PDF and EPUB. Each proof index records the precise hypotheses of the Lean listings through links to source lines. The other Year 1 companions cover selected arguments from their PDFs.
+[Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. [Geometry](https://aitobit.github.io/math-books/read/geometry/) and [Discrete Mathematics](https://aitobit.github.io/math-books/read/discrete/) include the full English chapters, exercises and proofs in Verso, PDF and EPUB. Each proof index records the precise hypotheses of the Lean listings through links to source lines. The [Statistics proof index](https://aitobit.github.io/math-books/verification/Statistics/) covers 256 numbered results, including 142 solved exercises. The other Year 1 companions cover selected arguments from their PDFs.
 
 The page reviews refer to the editions at `3423ef3`. Browse the [117 Geometry pages](reviews/Geometry.md) or the [212 Discrete Mathematics pages](reviews/Discrete.md) to compare the original lessons with the proposed changes.
 
@@ -84,7 +84,7 @@ These nine English volumes cover **122 chapters and 927 named Lean proofs**. Eac
 
 ## About the edition
 
-The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 574 chapters, lessons and parts across 3,549 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
+The [Verso library](MathBooks.lean) contains 34 books and practice volumes, with 574 chapters, lessons and parts across 3,555 PDF pages. The four independent Year 4 volumes pair all 518 numbered results with English proofs and checked Lean declarations, including 132 exercises and 66 workshops. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
 The five additional Year 4 courses include 286 named proofs and 51 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
@@ -116,6 +116,17 @@ python3 tools/build.py
 ```
 
 The indexes cover each numbered proof, including examples and exercises. Definitions are counted separately. Scope notes distinguish model calculations from general claims and list hypotheses that the reader must check.
+
+### Check Statistics
+
+The live Statistics edition uses the repository toolchain. The original print listings use Lean 4.28.0. In particular, the number of declarations measures coverage of the numbered targets. The central limit theorem, the reference sampling laws and the interpretation of real data require separate arguments.
+
+~~~sh
+lake build MathBooks.Statistics
+python tools/first_year.py
+~~~
+
+The site build also checks every result, publishes the proof indexes and supplies the source for each book on its reading page.
 
 ### Rebuild Linear Algebra
 

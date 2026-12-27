@@ -16,7 +16,7 @@ def catalog():
     rows = ["# Chapter index", "",
             f"[Browse the library]({READER}) · [All books in Verso]({SITE})", "",
             "Read a chapter online, open it in Verso or jump to its first line in Lean. "
-            "Each book also has PDF and EPUB downloads. Discrete Mathematics, Linear Algebra and Physics include chapter downloads and a proof index. Geometry includes 177 indexed proofs.", ""]
+            "Each book also has PDF and EPUB downloads. Discrete Mathematics, Linear Algebra and Physics include chapter downloads and a proof index. Geometry, Statistics and Calculus II also link to complete proof indexes.", ""]
     covered = []
     for title, module, pdf, links in re.findall(
             r"- \*\*\[([^\]]+)\]\(" + re.escape(PAGES) +

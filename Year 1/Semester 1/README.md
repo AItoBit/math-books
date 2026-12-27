@@ -68,7 +68,7 @@ Each part contains ten chapters. The reading guide covers notation and seven rou
 
 ## Statistics with Lean 4
 
-([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/)) ([PDF](Statistics_with_Lean_4.pdf)) ([Lean source](../../MathBooks/Statistics.lean))
+([Verso page](https://aitobit.github.io/math-books/MathBooks/Statistics/)) ([PDF](Statistics_with_Lean_4.pdf)) ([Lean source](../../MathBooks/Statistics.lean)) · [Read](https://aitobit.github.io/math-books/read/statistics/) · [EPUB](https://aitobit.github.io/math-books/read/statistics/Statistics.epub) · [Proof index](https://aitobit.github.io/math-books/verification/Statistics/)
 
 - Chapter 1 · Distributions and measurement ([Read](https://aitobit.github.io/math-books/read/statistics/1/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=1)) ([Lean source](../../MathBooks/Statistics.lean#L38))
 - Chapter 2 · Relationships between variables ([Read](https://aitobit.github.io/math-books/read/statistics/2/)) ([Verso](https://aitobit.github.io/math-books/MathBooks/Statistics/?chapter=2)) ([Lean source](../../MathBooks/Statistics.lean#L390))

@@ -1,0 +1,336 @@
+\input{style}
+\hypersetup{pdftitle={Linear Algebra and Multivariable Calculus | Practice},pdfsubject={AItoBit | Year 1, Semester 2}}
+\begin{document}
+\titlepageart{Practice booklet}
+\pageinfo{Reader’s guide}{AItoBit \enspace / \enspace Calculus II \enspace / \enspace Year 1}
+\nav{intro}{How to use this booklet}{0}\begin{leaf}
+\largehead{Practice before reading}
+\vspace{14pt}
+These 73 questions use the same item numbers as the textbook. Gaps in the numbering correspond to theorems, lemmas and examples. The textbook contains the worked solution and Lean code for each exercise.
+\proofintro{Three passes}
+\key{First}{Read the statement once. List the hypotheses and the unknowns, with their domains. If the task is to decide whether something always holds, try the smallest dimensions and test the zero input.}
+\key{Second}{Write a proof or a counterexample without consulting the solution. For an optimization problem give a bound and show where it is attained. For a proposed general formula verify all necessary side conditions.}
+\key{Third}{Compare your argument to the item with the same number in the textbook. Read the corresponding theorem type. Decide which step uses the strongest assumption and where the proof would break without it.}
+\proofintro{Conventions}
+Each hint points to a first step. Follow the page reference to compare the argument with its precise formal scope. Read the hypotheses before importing any extra assumptions.
+\par\vspace{9pt}
+For Chapters 13 and 14, a law $P$ on the power set of $\Omega$ is nonnegative, has $P(\Omega)=1$, and adds on disjoint pairs. Write $P(X\le t)$ for $P(\{\omega:X(\omega)\le t\})$. For finite weights $p_i$ write $E_p(X)=\sum_i p_i X_i$ and $V_p(X)=E_p((X-E_p(X))^2)$. In Chapter 15, one Simpson panel on $[u,v]$ is
+\[
+  \frac{v-u}{6}\bigl[f(u)+4f((u+v)/2)+f(v)\bigr].
+\]
+\end{leaf}
+\pageinfo{Navigation}{Select any chapter title to begin.}\nav{contents}{Contents}{0}\begin{leaf}\largehead{Contents}\vspace{8pt}
+\proofintro{Part 1 \quad Linear analysis}\vspace{2pt}
+\entry{ch01}{01}{Vector spaces and projection}\vspace{4pt}
+\entry{ch02}{02}{Linear maps and matrices}\vspace{4pt}
+\entry{ch03}{03}{Determinants and systems}\vspace{4pt}
+\entry{ch04}{04}{Eigenvectors and similarity}\vspace{4pt}
+\entry{ch05}{05}{Symmetry and quadratic forms}\vspace{4pt}
+\entry{ch06}{06}{Linear differential equations}\vspace{4pt}
+\entry{ch07}{07}{Linear systems and fixed points}\vspace{4pt}
+\proofintro{Part 2 \quad Nonlinear analysis}\vspace{2pt}
+\entry{ch08}{08}{Differentiation in several variables}\vspace{4pt}
+\entry{ch09}{09}{Waves, constraints and extrema}\vspace{4pt}
+\entry{ch10}{10}{Line integrals and potentials}\vspace{4pt}
+\entry{ch11}{11}{Multiple integrals and area}\vspace{4pt}
+\entry{ch12}{12}{Surface area, flux and orientation}\vspace{4pt}
+\proofintro{Part 3 \quad Special topics}\vspace{2pt}
+\entry{ch13}{13}{Events and probability}\vspace{4pt}
+\entry{ch14}{14}{Distributions and variability}\vspace{4pt}
+\entry{ch15}{15}{Interpolation and quadrature}\vspace{4pt}
+\end{leaf}
+\pageinfo{Part 1 \quad Linear analysis}{Calculus II \enspace / \enspace Chapter 1}
+\nav{ch01}{1 Vector spaces and projection}{0}\label{ch01}\begin{leaf}
+{\color{Sea}\kicker{Chapter 01}}\par\vspace{5pt}\largehead{Vector spaces and projection}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}A subspace contains zero and is closed under addition and scalar multiplication. A basis is a spanning family with no nontrivial finite linear relation. With an inner product we can ask a further question. Which vector in a subspace comes closest to a given point?\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}1.02\quad Matching two function values\par}\vspace{2pt}
+{\sz{11.5}{14.2}On a common domain $D$ with distinguished points $0,1$, do the real functions satisfying $f(0)=f(1)$ form a vector space under pointwise operations?\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The witness is an entire subspace. Its membership rule encodes the equality of the two evaluations. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=7}{Solution, p. 7}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}1.03\quad Odd functions\par}\vspace{2pt}
+{\sz{11.5}{14.2}Show that the real functions on $\mathbb R$ satisfying $f(-t)=-f(t)$ for all $t$ constitute a real vector space.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Write the condition as an equality at a free variable $t$. This lets you use the two hypotheses at the same input. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=8}{Solution, p. 8}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}1.08\quad A union of two planes\par}\vspace{2pt}
+{\sz{11.5}{14.2}Is the set of real triples satisfying $x=y$ or $x=z$ a subspace of $\mathbb R^3$?\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} A negative existence claim can be proved by assuming the proposed subspace exists and using only one of its closure laws. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=13}{Solution, p. 13}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}1.11\quad The parallelogram law\par}\vspace{2pt}
+{\sz{11.5}{14.2}In a real or complex inner product space, show that $\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2$ for all $x,y$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The scalar field is a parameter. The resulting equality of squared norms is an equality of real numbers in either case. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=16}{Solution, p. 16}\par}
+\end{leaf}
+\pageinfo{Part 1 \quad Linear analysis}{Calculus II \enspace / \enspace Chapter 2}
+\nav{ch02}{2 Linear maps and matrices}{0}\label{ch02}\begin{leaf}
+{\color{Sea}\kicker{Chapter 02}}\par\vspace{5pt}\largehead{Linear maps and matrices}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}A linear map preserves addition and scalar multiplication. Its kernel is the set of inputs sent to zero. Its range consists of all outputs it reaches. Count the dimensions of these two spaces to distinguish the directions lost from those retained.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}2.05\quad Squaring the coordinates\par}\vspace{2pt}
+{\sz{11.5}{14.2}Can the rule $(x,y)\mapsto(x^2,y^2)$ be a real linear transformation on the plane?\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Two copies of the same input test the scalar factor $2$ through additivity alone. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=25}{Solution, p. 25}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}2.06\quad A fixed second coordinate\par}\vspace{2pt}
+{\sz{11.5}{14.2}Is $(x,y)\mapsto(x,1)$ a linear map of the real plane?\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} A single coordinate of an equality between ordered pairs is enough to produce the contradiction. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=26}{Solution, p. 26}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}2.09\quad A coordinate disappears\par}\vspace{2pt}
+{\sz{11.5}{14.2}Decide whether the real transformation $(x,y,z)\mapsto(x,y,0)$ is one-to-one.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Injectivity is a statement about pairs of inputs. One collision supplies a complete counterexample. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=29}{Solution, p. 29}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}2.10\quad Undoing cumulative sums\par}\vspace{2pt}
+{\sz{11.5}{14.2}Determine injectivity, range and inverse for $T(x,y,z)=(x,x+y,x+y+z)$ on $\mathbb R^3$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The equivalence is a description of every fiber. For arbitrary output coordinates, the right side specifies each input uniquely. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=30}{Solution, p. 30}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}2.11\quad Iterating a map given on two vectors\par}\vspace{2pt}
+{\sz{11.5}{14.2}Let $T$ be a real linear endomorphism with $T(i)=i+j$ and $T(j)=2i-j$. Compute the images of $3i-4j$ under $T$ and $T^2$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} When applying the operator twice, first expand the outer occurrence until its arguments are the two given vectors. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=31}{Solution, p. 31}\par}
+\end{leaf}
+\pageinfo{Part 1 \quad Linear analysis}{Calculus II \enspace / \enspace Chapter 3}
+\nav{ch03}{3 Determinants and systems}{0}\label{ch03}\begin{leaf}
+{\color{Sea}\kicker{Chapter 03}}\par\vspace{5pt}\largehead{Determinants and systems}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}Think of the determinant as the signed volume of the parallelepiped spanned by the rows. It is linear in each row separately, vanishes on repeated rows and equals one on the identity. These rules predict how elementary row operations affect volume.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}3.07\quad Does the determinant distribute over sums?\par}\vspace{2pt}
+{\sz{11.5}{14.2}Test the proposed identity $\det(A+B)=\det A+\det B$ for square real matrices.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The counterexample uses a matrix identity of order two. Its determinant is one, whereas its trace is two. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=42}{Solution, p. 42}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}3.08\quad Squaring a sum\par}\vspace{2pt}
+{\sz{11.5}{14.2}For any square matrices $A,B$ of the same size over a field, decide whether $\det((A+B)^2)=(\det(A+B))^2$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The power is outside a parenthesized matrix sum. Apply the product law before expanding any entries. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=43}{Solution, p. 43}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}3.09\quad A noncommuting pair\par}\vspace{2pt}
+{\sz{11.5}{14.2}For square real matrices, must $\det((A+B)^2)$ equal $\det(A^2+2AB+B^2)$?\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Track the two orders of multiplication separately. The off-diagonal matrix units make the products occupy different diagonal entries. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=44}{Solution, p. 44}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}3.10\quad Omitting mixed terms\par}\vspace{2pt}
+{\sz{11.5}{14.2}Can one always replace $\det((A+B)^2)$ by $\det(A^2+B^2)$ for square matrices?\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The previous example isolated order. This example keeps the matrices equal and isolates the effect of deleting both mixed terms. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=45}{Solution, p. 45}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}3.11\quad Three diagonal blocks\par}\vspace{2pt}
+{\sz{11.5}{14.2}Let $A,B,C$ be square matrices over a common field, possibly of different sizes. Find the determinant of the block diagonal matrix with these three blocks.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The nested block construction records the order of the three groups of indices, including their possibly different sizes. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=46}{Solution, p. 46}\par}
+\end{leaf}
+\pageinfo{Part 1 \quad Linear analysis}{Calculus II \enspace / \enspace Chapter 4}
+\nav{ch04}{4 Eigenvectors and similarity}{0}\label{ch04}\begin{leaf}
+{\color{Sea}\kicker{Chapter 04}}\par\vspace{5pt}\largehead{Eigenvectors and similarity}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}An eigenvector is a nonzero vector that an operator simply scales. A basis of eigenvectors turns the action into independent scalar multiplications. To detect candidate scalars, this chapter uses the monic convention $p_A(t)=\det(tI-A)$.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}4.04\quad Rescaling the operator\par}\vspace{2pt}
+{\sz{11.5}{14.2}If $a$ is an eigenvalue of $T$ over a field and $c$ is any scalar, prove that $ca$ is an eigenvalue of $cT$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Rescaling changes the operator and its eigenvalue but leaves the chosen vector available as a witness. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=55}{Solution, p. 55}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}4.05\quad A shared eigenvector\par}\vspace{2pt}
+{\sz{11.5}{14.2}Suppose $S,T$ are endomorphisms over a field and $v$ is an eigenvector of both with respective eigenvalues $a,b$. What does $cS+dT$ do to $v$?\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The same vector must satisfy both eigenvector equations. Two unrelated eigenvectors would give no such formula for their sum of images. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=56}{Solution, p. 56}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}4.07\quad Recovering a signed square root\par}\vspace{2pt}
+{\sz{11.5}{14.2}Let $T$ be a real linear endomorphism. If $a^2$ is an eigenvalue of $T^2$, prove that $a$ or $-a$ is an eigenvalue of $T$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The case split decides whether the newly constructed vector may serve as an eigenvector. The zero case already supplies the other possibility. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=58}{Solution, p. 58}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}4.12\quad Cyclic invariance of trace\par}\vspace{2pt}
+{\sz{11.5}{14.2}Show that $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ for square matrices of the same size over a field.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Scalar multiplication commutes inside the double sum. This allows cyclic exchange without assuming that matrices commute. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=63}{Solution, p. 63}\par}
+\end{leaf}
+\pageinfo{Part 1 \quad Linear analysis}{Calculus II \enspace / \enspace Chapter 5}
+\nav{ch05}{5 Symmetry and quadratic forms}{0}\label{ch05}\begin{leaf}
+{\color{Sea}\kicker{Chapter 05}}\par\vspace{5pt}\largehead{Symmetry and quadratic forms}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}A self-adjoint operator satisfies $\langle Tx,y\rangle=\langle x,Ty\rangle$. This identity connects an algebraic property of a map to the geometry of its eigenvectors. A quadratic form records the value of $\langle Tx,x\rangle$ along each direction.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}5.02\quad A scalar multiple of the identity\par}\vspace{2pt}
+{\sz{11.5}{14.2}Show that $T(x)=cx$ is symmetric for every real $c$ on a real inner product space. Symmetry means $\langle Tx,y\rangle=\langle x,Ty\rangle$ for all $x,y$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Symmetry is a statement about two arbitrary test vectors. Keeping both visible prevents confusing it with a norm identity. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=68}{Solution, p. 68}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}5.03\quad Real combinations of Hermitian maps\par}\vspace{2pt}
+{\sz{11.5}{14.2}Take the case $V=E$, so both Hermitian maps $S,T$ act on the whole complex inner product space. For real $a,b$ prove that $aS+bT$ is Hermitian. Here Hermitian means $\langle Sx,y\rangle=\langle x,Sy\rangle$ for every pair.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The coefficients are real even though the space is complex. The two conjugation checks express this restriction. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=69}{Solution, p. 69}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}5.04\quad Why the order matters\par}\vspace{2pt}
+{\sz{11.5}{14.2}Take $V=E$ so the Hermitian endomorphisms $S,T$ on a complex inner product space can be composed. If $ST=TS$, prove that $ST$ is Hermitian.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Check where the commutation assumption is consumed. It restores the original product order after taking the adjoint. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=70}{Solution, p. 70}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}5.11\quad Sharp bounds on a circle\par}\vspace{2pt}
+{\sz{11.5}{14.2}On $x^2+y^2=1$ bound $Q=3x^2+4xy+3y^2$ between $1$ and $5$. Characterize equality at both ends.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Each extremal value has its own equality condition. Compare those directions with the two coordinates in the preceding diagonalization. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=77}{Solution, p. 77}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}5.12\quad Real eigenvalues of an isometry\par}\vspace{2pt}
+{\sz{11.5}{14.2}A real orthogonal matrix acts as a norm-preserving linear map. Show that any real eigenvalue $a$ of such a map is $1$ or $-1$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Cancel the norm of the eigenvector only after using its nonzero hypothesis. The conclusion concerns real eigenvalues. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=78}{Solution, p. 78}\par}
+\end{leaf}
+\pageinfo{Part 1 \quad Linear analysis}{Calculus II \enspace / \enspace Chapter 6}
+\nav{ch06}{6 Linear differential equations}{0}\label{ch06}\begin{leaf}
+{\color{Sea}\kicker{Chapter 06}}\par\vspace{5pt}\largehead{Linear differential equations}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}A differential equation constrains a function through its derivatives. For $y'=ay+g(t)$, the product rule suggests multiplying by $e^{-at}$. The term containing $ay$ then cancels, leaving a derivative we can integrate. Initial data determine the remaining constant.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}6.05\quad Doubling twice\par}\vspace{2pt}
+{\sz{11.5}{14.2}Use the model defined for every real time, with initial time zero. A quantity $y$ grows at a constant proportional rate, $y'=ay$. Its value at time $1$ is twice its initial value. Find its value and net increase at time $2$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Using the model twice at equal time increments avoids solving for the growth constant. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=84}{Solution, p. 84}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}6.07\quad A forced initial value problem\par}\vspace{2pt}
+{\sz{11.5}{14.2}Find the unique real solution on $\mathbb R$ of $y'-3y=e^{2t}$ with $y(0)=0$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The last quantified clause compares an arbitrary competitor with the candidate. It is the uniqueness part of the initial value problem. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=86}{Solution, p. 86}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}6.10\quad Independence of two modes\par}\vspace{2pt}
+{\sz{11.5}{14.2}For distinct real $r,s$, show that the Wronskian $uv'-u'v$ of $u(t)=e^{rt}$ and $v(t)=e^{st}$ never vanishes.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The Wronskian is a two-by-two determinant. Its factorization isolates the difference of the exponents. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=89}{Solution, p. 89}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}6.12\quad A Legendre polynomial of degree two\par}\vspace{2pt}
+{\sz{11.5}{14.2}Verify that $P(t)=(3t^2-1)/2$ satisfies $(1-t^2)P''-2tP'+6P=0$ on $\mathbb R$ and $P(1)=1$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The equation is kept in polynomial form, so the verification also covers the two points where the leading coefficient vanishes. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=91}{Solution, p. 91}\par}
+\end{leaf}
+\pageinfo{Part 1 \quad Linear analysis}{Calculus II \enspace / \enspace Chapter 7}
+\nav{ch07}{7 Linear systems and fixed points}{0}\label{ch07}\begin{leaf}
+{\color{Sea}\kicker{Chapter 07}}\par\vspace{5pt}\largehead{Linear systems and fixed points}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}In the system $Y'=AY$, a matrix acts on the current state to give its velocity. A different way to study an equation is to seek a fixed point of an operator. If the operator contracts distances uniformly, iteration provides successively better approximations in a complete space.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}7.01\quad Changing a time parameter\par}\vspace{2pt}
+{\sz{11.5}{14.2}Suppose $P$ takes values in a real normed vector space, for instance a space of real matrices. If $g'(t)=a$ and $P'(g(t))=B$, prove that $(P\circ g)'(t)=aB$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} A scalar derivative multiplies the derivative vector. The order of the two maps is reflected in the point where each derivative is required. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=93}{Solution, p. 93}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}7.02\quad A constant matrix curve\par}\vspace{2pt}
+{\sz{11.5}{14.2}Suppose $P$ is a curve in a real normed vector space, including a finite matrix space. If $P'=0$ everywhere on $(a,b)$, prove that $P(x)=P(y)$ for every $x,y$ in this interval.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The points lie strictly inside the given interval. The argument never calls for a derivative at either excluded endpoint. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=94}{Solution, p. 94}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}7.03\quad The entrywise sum norm\par}\vspace{2pt}
+{\sz{11.5}{14.2}In this real case of the exercise, for finite real matrices define $N(A)=\sum_i\sum_j|A_{ij}|$. Prove $N(A+B)\le N(A)+N(B)$ and $N(cA)=|c|N(A)$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The inner sum runs over a row. Pulling a constant out twice accounts for the two nested finite sums. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=95}{Solution, p. 95}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}7.08\quad Composition of square-zero flows\par}\vspace{2pt}
+{\sz{11.5}{14.2}For a linear endomorphism $A$ of a real vector space with $A^2=0$, let $F_t(v)=v+tAv$. Prove $F_t(F_s(v))=F_{s+t}(v)$ for all real $s,t$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The two compositions introduce a mixed term with coefficient $st$. The square-zero condition removes that term. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=100}{Solution, p. 100}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}7.09\quad An exponential input\par}\vspace{2pt}
+{\sz{11.5}{14.2}Let $A$ be a linear endomorphism of a real normed space and $B,C$ fixed vectors. Show that $Z(t)=e^{at}B$ solves $Z'=AZ+e^{at}C$ everywhere exactly when $aB-AB=C$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Substituting time zero isolates the required algebraic condition. The other direction uses it at every time. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=101}{Solution, p. 101}\par}
+\end{leaf}
+\pageinfo{Part 2 \quad Nonlinear analysis}{Calculus II \enspace / \enspace Chapter 8}
+\nav{ch08}{8 Differentiation in several variables}{0}\label{ch08}\begin{leaf}
+{\color{Sea}\kicker{Chapter 08}}\par\vspace{5pt}\largehead{Differentiation in several variables}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}The total derivative is a continuous linear map $L$ for which $f(x+h)-f(x)-Lh$ is small compared with $\|h\|$ as $h\to0$. Restricting to a line gives one directional derivative. For a scalar field, the gradient represents $L$ through the inner product.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}8.01\quad Unions of open sets\par}\vspace{2pt}
+{\sz{11.5}{14.2}Let $(U_i)_{i\in I}$ be any family of open subsets of a metric space. Prove that their union is open, including when $I$ is empty.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Membership in a union provides one index. That single witness suffices to find a neighborhood. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=106}{Solution, p. 106}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}8.02\quad Finite intersections\par}\vspace{2pt}
+{\sz{11.5}{14.2}Let $I$ be finite and $U_i$ open subsets of a metric space for $i\in I$. Prove that $\bigcap_{i\in I}U_i$ is open.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} A minimum of finitely many positive radii stays positive. The formal theorem asks explicitly for a finite index type. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=107}{Solution, p. 107}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}8.03\quad A continuous quartic field\par}\vspace{2pt}
+{\sz{11.5}{14.2}Determine where $f(x,y)=x^4+y^4-4x^2y^2$ is continuous in the real plane.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The proof builds a continuous function from coordinate projections and algebraic operations. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=108}{Solution, p. 108}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}8.05\quad The gradient of a quadratic field\par}\vspace{2pt}
+{\sz{11.5}{14.2}Find the gradient of $f(x,y,z)=x^2-y^2+2z^2$ at every real point.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Each derivative is taken along a coordinate line. The unchanged variables appear as constants in that calculation. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=110}{Solution, p. 110}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}8.09\quad A curve of constant product\par}\vspace{2pt}
+{\sz{11.5}{14.2}Let real functions $x,y$ satisfy $x(s)y(s)=c$ for all $s$ and have derivatives $a,b$ respectively at $t$. Show that their velocity at $t$ obeys $ay(t)+x(t)b=0$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Uniqueness of the derivative compares two descriptions of the same product function. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=114}{Solution, p. 114}\par}
+\end{leaf}
+\pageinfo{Part 2 \quad Nonlinear analysis}{Calculus II \enspace / \enspace Chapter 9}
+\nav{ch09}{9 Waves, constraints and extrema}{0}\label{ch09}\begin{leaf}
+{\color{Sea}\kicker{Chapter 09}}\par\vspace{5pt}\largehead{Waves, constraints and extrema}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}A partial derivative varies one coordinate while holding the others fixed. A profile depending on $x-ct$ converts a partial differential equation into ordinary derivatives of one function. In optimization the same idea restricts a field to a curve of feasible points.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}9.03\quad A product as invariant\par}\vspace{2pt}
+{\sz{11.5}{14.2}For $u(x,y)=f(xy)$ with $f$ differentiable on $\mathbb R$, prove $xu_x-yu_y=0$. Find such a solution with $u(x,x)=x^4 e^{x^2}$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} There are two tasks. First verify the differential equation for arbitrary profiles, then supply a profile matching the diagonal data. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=121}{Solution, p. 121}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}9.08\quad An unconstrained minimum\par}\vspace{2pt}
+{\sz{11.5}{14.2}Locate and classify all stationary points of $f(x,y)=x^2+(y-1)^2$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The coordinates of a stationary point come from the two first derivatives. The global bound comes from the original squares. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=126}{Solution, p. 126}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}9.09\quad A maximum without a lower bound\par}\vspace{2pt}
+{\sz{11.5}{14.2}Determine the global extrema of $xy$ on the entire real line $x+y=1$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The proof of unboundedness needs a feasible point depending on the proposed lower bound. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=127}{Solution, p. 127}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}9.10\quad Distances on a tilted ellipse\par}\vspace{2pt}
+{\sz{11.5}{14.2}Find the least and greatest distances from the origin to $5x^2+6xy+5y^2=8$. Certify them using squared distances.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Use the squared distance to avoid differentiating a square root. Points of equality certify that the bounds are sharp. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=128}{Solution, p. 128}\par}
+\end{leaf}
+\pageinfo{Part 2 \quad Nonlinear analysis}{Calculus II \enspace / \enspace Chapter 10}
+\nav{ch10}{10 Line integrals and potentials}{0}\label{ch10}\begin{leaf}
+{\color{Sea}\kicker{Chapter 10}}\par\vspace{5pt}\largehead{Line integrals and potentials}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}Along a parametrized curve $\gamma$, work is the integral of $F(\gamma(t))\cdot\gamma'(t)$. When $F$ is the gradient of a potential $\phi$, this integrand is the derivative of $\phi\circ\gamma$. The fundamental theorem then leaves only the endpoint values.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}10.04\quad A segment in a conservative field\par}\vspace{2pt}
+{\sz{11.5}{14.2}Calculate the work of $F=(2xy,x^2+z,y)$ along the segment from $(1,0,2)$ to $(3,4,1)$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The integrand is already the scalar product of force and velocity. Keep the negative last velocity component when expanding it. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=135}{Solution, p. 135}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}10.05\quad Work along a straight path\par}\vspace{2pt}
+{\sz{11.5}{14.2}For $F=(x,y,xz-y)$, calculate the work from $(0,0,0)$ to $(1,2,4)$ along the straight segment.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Each force component has a separate velocity multiplier. Dropping the third multiplier would change the integral. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=136}{Solution, p. 136}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}10.06\quad The same endpoints on a curved path\par}\vspace{2pt}
+{\sz{11.5}{14.2}For $F=(x,y,xz-y)$ calculate the work along $r(t)=(t^2,2t,4t^3)$ for $0\le t\le1$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The endpoints match those of the preceding path. It is the work integrand along the interior that changes. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=137}{Solution, p. 137}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}10.11\quad A radial potential\par}\vspace{2pt}
+{\sz{11.5}{14.2}Decide whether $F(x,y)=(x,y)$ is a gradient on $\mathbb R^2$. Exhibit a potential if it is.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} A potential is determined only up to an additive constant. The displayed choice is convenient for checking the two derivatives. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=142}{Solution, p. 142}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}10.12\quad A mixed polynomial potential\par}\vspace{2pt}
+{\sz{11.5}{14.2}Determine whether the field $(3x^2y,x^3)$ on $\mathbb R^2$ is a gradient. Find a potential when possible.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} After integrating in one coordinate, the constant of integration may still depend on the other coordinate. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=143}{Solution, p. 143}\par}
+\end{leaf}
+\pageinfo{Part 2 \quad Nonlinear analysis}{Calculus II \enspace / \enspace Chapter 11}
+\nav{ch11}{11 Multiple integrals and area}{0}\label{ch11}\begin{leaf}
+{\color{Sea}\kicker{Chapter 11}}\par\vspace{5pt}\largehead{Multiple integrals and area}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}In an iterated integral the inner limits describe a slice and the outer limits sweep across the region. Draw the region before reversing the order. Under a coordinate change, the absolute Jacobian determinant measures local area scaling.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}11.02\quad Separation of variables\par}\vspace{2pt}
+{\sz{11.5}{14.2}On $[a,b]\times[c,d]$ suppose $f,g$ are continuous real functions of one variable. Factor the repeated integral of $f(x)g(y)$ into two ordinary integrals.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} For each fixed $x$, the factor $f(x)$ is constant with respect to $y$. The next step treats the entire inner integral as a scalar. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=146}{Solution, p. 146}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}11.04\quad A symmetric polynomial on the square\par}\vspace{2pt}
+{\sz{11.5}{14.2}Evaluate the repeated integral of $xy(x+y)$ for $0\le x,y\le1$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Expand the polynomial into two products of powers. Exchanging the coordinates interchanges those products. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=148}{Solution, p. 148}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}11.05\quad A shifted sine\par}\vspace{2pt}
+{\sz{11.5}{14.2}Over the square $[0,\pi/2]^2$, calculate the integral of $\sin(x+y)$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The sum inside the sine does not separate as a product. Integrate with one argument fixed. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=149}{Solution, p. 149}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}11.07\quad A first moment of the triangle\par}\vspace{2pt}
+{\sz{11.5}{14.2}Compute the first moment about the $x$ axis of the uniform triangle $0\le y\le x\le1$ with unit density.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} For a moment about the horizontal axis, the distance factor is the vertical coordinate. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=151}{Solution, p. 151}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}11.12\quad A nested solid\par}\vspace{2pt}
+{\sz{11.5}{14.2}Evaluate the volume of $0\le z\le y\le x\le h$ for $h\ge0$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Read the nesting from inside out. The innermost interval has length $y$, and the next integral has upper limit $x$. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=156}{Solution, p. 156}\par}
+\end{leaf}
+\pageinfo{Part 2 \quad Nonlinear analysis}{Calculus II \enspace / \enspace Chapter 12}
+\nav{ch12}{12 Surface area, flux and orientation}{0}\label{ch12}\begin{leaf}
+{\color{Sea}\kicker{Chapter 12}}\par\vspace{5pt}\largehead{Surface area, flux and orientation}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}Two parameter directions give tangent vectors $r_u,r_v$. Their cross product $N$ encodes both a normal direction and the local area scale. Integrate $\|N\|$ for area and $F(r)\cdot N$ for oriented flux. Reversing the parameters reverses the normal.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}12.03\quad A parabolic patch\par}\vspace{2pt}
+{\sz{11.5}{14.2}For $r(u,v)=(u+v,u-v,4v^2)$ compute $\|r_u\times r_v\|$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The formal calculation begins with the two tangent vectors. Check that the factor $8v$ occurs only in the second one. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=160}{Solution, p. 160}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}12.04\quad A cylinder along the first axis\par}\vspace{2pt}
+{\sz{11.5}{14.2}For $r(u,v)=(u,a\sin v,a\cos v)$, find the Cartesian equation and the oriented vector $r_u\times r_v$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The sign of the third component of the second tangent vector controls the orientation of the resulting normal. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=161}{Solution, p. 161}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}12.08\quad Flux through a triangle by projection\par}\vspace{2pt}
+{\sz{11.5}{14.2}Calculate the upward flux of $F=(x,y,z)$ through the triangle with intercepts $1$ on all three positive coordinate axes, using a graph over the $xy$ plane.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The upward graph normal already contains the area scaling. Multiplying by its length again would count that factor twice. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=165}{Solution, p. 165}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}12.09\quad The triangle in oblique parameters\par}\vspace{2pt}
+{\sz{11.5}{14.2}Recompute the upward flux of $F=(x,y,z)$ through the positive coordinate intercept triangle using $r=(u+v,u-v,1-2u)$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Track the orientation before integrating over the triangular parameter region. Reversing the cross product corrects the sign. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=166}{Solution, p. 166}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}12.11\quad Curl of a rigid rotation\par}\vspace{2pt}
+{\sz{11.5}{14.2}For constant $A=(a,b,c)$ and position $r=(x,y,z)$ prove $\operatorname{curl}(A\times r)=2A$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Each component subtracts two first derivatives. Read the signs in cyclic order. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=168}{Solution, p. 168}\par}
+\end{leaf}
+\pageinfo{Part 3 \quad Special topics}{Calculus II \enspace / \enspace Chapter 13}
+\nav{ch13}{13 Events and probability}{0}\label{ch13}\begin{leaf}
+{\color{Sea}\kicker{Chapter 13}}\par\vspace{5pt}\largehead{Events and probability}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}An event is a set of outcomes. Start with a law on the full power set and require additivity only for disjoint pairs. This setting includes every finite sample space with point masses. For the last problems we study countable sums directly through convergent series.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}13.01\quad Take the overlap out first\par}\vspace{2pt}
+{\sz{11.5}{14.2}For events $A,B\subseteq\Omega$, show that $A\setminus B$ and $B$ partition $A\cup B$ into disjoint pieces, and that $A\cap B$ and $A\setminus B$ do the same for $A$. Empty pieces are allowed.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The disjointness and union properties are separate claims. Both are needed to invoke finite additivity. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=171}{Solution, p. 171}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}13.06\quad Bracket a union\par}\vspace{2pt}
+{\sz{11.5}{14.2}Establish the entire chain $P(A\cap B)\le P(A)\le P(A\cup B)\le P(A)+P(B)$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The last inequality is the only one that uses inclusion and exclusion. The other two follow from set containment. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=176}{Solution, p. 176}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}13.07\quad Six probabilities from three\par}\vspace{2pt}
+{\sz{11.5}{14.2}Write $a=P(A)$, $b=P(B)$ and $c=P(A\cap B)$. Determine the masses of $A^c,B^c,A\cup B,A^c\cup B^c,A^c\cup B,A\cap B^c$ in this order.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The local complement equation is proved once for an arbitrary event and reused for several different sets. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=177}{Solution, p. 177}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}13.09\quad The two orders of conditioning\par}\vspace{2pt}
+{\sz{11.5}{14.2}For events with positive probabilities define $P(A\mid B)=P(A\cap B)/P(B)$. Recover the joint probability from either conditional probability and its conditioning mass.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Each direction cancels a different denominator. This accounts for the two nonzero assumptions. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=179}{Solution, p. 179}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}13.12\quad A first success at a finite time\par}\vspace{2pt}
+{\sz{11.5}{14.2}Let $0<p\le1$. In independent trials with success probability $p$, show that the masses $p(1-p)^n$, indexed by the number $n\ge0$ of preceding failures, sum to one.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The formal conclusion states convergence to one. The index zero corresponds to success on the first attempt. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=182}{Solution, p. 182}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}13.14\quad Stopping on the third toss\par}\vspace{2pt}
+{\sz{11.5}{14.2}For $0\le p\le1$, find the minimum and maximum of $(1-p)^2p+p^2(1-p)$ and give points of attainment.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The lower bound uses the product form. The upper bound and equality at the midpoint use the completed square. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=184}{Solution, p. 184}\par}
+\end{leaf}
+\pageinfo{Part 3 \quad Special topics}{Calculus II \enspace / \enspace Chapter 14}
+\nav{ch14}{14 Distributions and variability}{0}\label{ch14}\begin{leaf}
+{\color{Sea}\kicker{Chapter 14}}\par\vspace{5pt}\largehead{Distributions and variability}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}A real random variable assigns a number to each outcome. Its distribution function $F(t)=P(X\le t)$ accumulates mass up to and including $t$. Expectations summarize location, while variance measures the mean squared distance from the mean.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}14.01\quad Which endpoint belongs to the interval?\par}\vspace{2pt}
+{\sz{11.5}{14.2}Let $X:\Omega\to\mathbb R$ and let $P$ be a law from Chapter 13. For $a<b$ prove that $a<X\le b$ and $X\le a$ are disjoint, find their union, and compute the mass of the first event.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The event at the lower endpoint belongs to the lower piece. That convention determines the subtracted probability. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=186}{Solution, p. 186}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}14.06\quad A fair die\par}\vspace{2pt}
+{\sz{11.5}{14.2}Find the expectation and variance of the score on one fair six-sided die. Use the definition of variance as a mean squared deviation.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The formal mean is a finite sum over six indices. Index zero labels the face with value one. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=191}{Solution, p. 191}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}14.08\quad A second formula for variance\par}\vspace{2pt}
+{\sz{11.5}{14.2}Assume finite weights sum to one. Write $m=E_p(X)$ and $V_p(X)=E_p((X-m)^2)$. Prove $V_p(X)=E_p(X^2)-m^2$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Total mass one is needed when averaging a constant. This is the normalization step in the expansion. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=193}{Solution, p. 193}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}14.09\quad Rescale the observations\par}\vspace{2pt}
+{\sz{11.5}{14.2}Show $E_p(cX)=cE_p(X)$ and $V_p(cX)=c^2 V_p(X)$ for finite real data and any real $c$, using the definitions of weighted mean and variance.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The first identity rescales the center. Only then can the common factor be pulled out of the squared deviations. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=194}{Solution, p. 194}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}14.12\quad Chebyshev for a countable law\par}\vspace{2pt}
+{\sz{11.5}{14.2}Let nonnegative masses $p_i$ indexed by $\mathbb N$ sum to one. Suppose $\sum_i p_i X_i=m$ and $\sum_i p_i(X_i-m)^2=v$ converge. Prove $\sum_{|X_i-m|>c}p_i\le v/c^2$ for every $c>0$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The mean assumption identifies the variance interpretation. The pointwise estimate also works around an arbitrary center. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=197}{Solution, p. 197}\par}
+\end{leaf}
+\pageinfo{Part 3 \quad Special topics}{Calculus II \enspace / \enspace Chapter 15}
+\nav{ch15}{15 Interpolation and quadrature}{0}\label{ch15}\begin{leaf}
+{\color{Sea}\kicker{Chapter 15}}\par\vspace{5pt}\largehead{Interpolation and quadrature}\vspace{9pt}
+{\color{Dim}\sffamily\sz{10}{12}Interpolation matches values at selected nodes. Quadrature combines values at nodes to estimate an integral. The degree of exactness of a rule is the largest degree through which it integrates every polynomial correctly. Testing powers isolates what each weight must do.\par}\vspace{5pt}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}15.03\quad Three samples force a quadratic\par}\vspace{2pt}
+{\sz{11.5}{14.2}Find a polynomial of least degree with values $0,2,7$ at $-1,0,2$ respectively.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The existence calculation tests the candidate at all three nodes. Minimality is a separate contradiction for an arbitrary affine function. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=201}{Solution, p. 201}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}15.04\quad A quadratic hidden in four samples\par}\vspace{2pt}
+{\sz{11.5}{14.2}Interpolate $(1,1),(2,0),(3,0),(4,1)$ at the lowest possible degree.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} Three of the data already exclude every affine fit. All four must still be checked for the quadratic candidate. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=202}{Solution, p. 202}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}15.05\quad Invisible changes at all nodes\par}\vspace{2pt}
+{\sz{11.5}{14.2}Given real nodes $x_0,\ldots,x_n$, show that $P(t)+B(t)\prod_{i=0}^n(t-x_i)$ agrees with $P$ at every node. Here $P$ and $B$ may even be arbitrary real functions.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The finite product contains a zero factor at the sampled index. No bounds on the degrees are needed for that step. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=203}{Solution, p. 203}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}15.09\quad All differences of an exponential\par}\vspace{2pt}
+{\sz{11.5}{14.2}Define $\Delta_h f(x)=f(x+h)-f(x)$. For $a>0$, show that the $n$th iterate applied to $f(x)=a^x$ gives $(a^h-1)^n a^x$ for every nonnegative integer $n$.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The induction must allow the input to change. Otherwise the induction hypothesis cannot be used at the shifted point. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=207}{Solution, p. 207}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}15.14\quad One degree beyond exactness\par}\vspace{2pt}
+{\sz{11.5}{14.2}Apply Simpson's three-node formula to $x^4$ on $[-1,1]$. Compute its signed error as estimate minus integral.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} One failed polynomial suffices to rule out exactness through degree four. It does not contradict the preceding cubic result. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=212}{Solution, p. 212}\par}
+\par\vspace{10pt}{\head\bfseries\sz{12.2}{14.5}\color{Sea}15.15\quad A two-node rule with cubic exactness\par}\vspace{2pt}
+{\sz{11.5}{14.2}Find $0<r\le1$ so that $\int_{-1}^1 f(t)\,dt=f(-r)+f(r)$ for every polynomial of degree at most three.\par}
+{\color{Dim}\sffamily\sz{9}{11}\textbf{Hint.} The node is chosen before the polynomial coefficients. This quantifier order is what makes the formula a quadrature rule. \href{https://aitobit.github.io/math-books/books/Calculus.pdf\#page=213}{Solution, p. 213}\par}
+\end{leaf}
+\end{document}

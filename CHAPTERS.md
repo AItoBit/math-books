@@ -2,7 +2,7 @@
 
 [Browse the library](https://aitobit.github.io/math-books/read/) · [All books in Verso](https://aitobit.github.io/math-books/)
 
-Read a chapter online, open it in Verso or jump to its first line in Lean. Each book also has PDF and EPUB downloads. Discrete Mathematics, Linear Algebra and Physics include chapter downloads and a proof index. Geometry includes 177 indexed proofs.
+Read a chapter online, open it in Verso or jump to its first line in Lean. Each book also has PDF and EPUB downloads. Discrete Mathematics, Linear Algebra and Physics include chapter downloads and a proof index. Geometry, Statistics and Calculus II also link to complete proof indexes.
 
 ## Discrete Mathematics with Lean 4
 
@@ -230,21 +230,21 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 
 | Chapter | Reader | Verso | Proofs |
 | --- | --- | --- | --- |
-| 1. Vector spaces and projection | [Read chapter](https://aitobit.github.io/math-books/read/calculus/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=1) | [Lean source](MathBooks/Calculus.lean#L19) |
-| 2. Linear maps and matrices | [Read chapter](https://aitobit.github.io/math-books/read/calculus/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=2) | [Lean source](MathBooks/Calculus.lean#L50) |
-| 3. Determinants and systems | [Read chapter](https://aitobit.github.io/math-books/read/calculus/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=3) | [Lean source](MathBooks/Calculus.lean#L82) |
-| 4. Eigenvectors and similarity | [Read chapter](https://aitobit.github.io/math-books/read/calculus/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=4) | [Lean source](MathBooks/Calculus.lean#L115) |
-| 5. Symmetry and quadratic forms | [Read chapter](https://aitobit.github.io/math-books/read/calculus/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=5) | [Lean source](MathBooks/Calculus.lean#L147) |
-| 6. Linear differential equations | [Read chapter](https://aitobit.github.io/math-books/read/calculus/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=6) | [Lean source](MathBooks/Calculus.lean#L175) |
-| 7. Linear systems and fixed points | [Read chapter](https://aitobit.github.io/math-books/read/calculus/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=7) | [Lean source](MathBooks/Calculus.lean#L203) |
-| 8. Differentiation in several variables | [Read chapter](https://aitobit.github.io/math-books/read/calculus/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=8) | [Lean source](MathBooks/Calculus.lean#L244) |
-| 9. Waves, constraints and extrema | [Read chapter](https://aitobit.github.io/math-books/read/calculus/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=9) | [Lean source](MathBooks/Calculus.lean#L287) |
-| 10. Line integrals and potentials | [Read chapter](https://aitobit.github.io/math-books/read/calculus/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=10) | [Lean source](MathBooks/Calculus.lean#L315) |
-| 11. Multiple integrals and area | [Read chapter](https://aitobit.github.io/math-books/read/calculus/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=11) | [Lean source](MathBooks/Calculus.lean#L353) |
-| 12. Surface area, flux and orientation | [Read chapter](https://aitobit.github.io/math-books/read/calculus/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=12) | [Lean source](MathBooks/Calculus.lean#L382) |
-| 13. Events and probability | [Read chapter](https://aitobit.github.io/math-books/read/calculus/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=13) | [Lean source](MathBooks/Calculus.lean#L411) |
-| 14. Distributions and variability | [Read chapter](https://aitobit.github.io/math-books/read/calculus/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=14) | [Lean source](MathBooks/Calculus.lean#L442) |
-| 15. Interpolation and quadrature | [Read chapter](https://aitobit.github.io/math-books/read/calculus/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=15) | [Lean source](MathBooks/Calculus.lean#L476) |
+| 1. Vector spaces and projection | [Read chapter](https://aitobit.github.io/math-books/read/calculus/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=1) | [Lean source](MathBooks/Calculus.lean#L48) |
+| 2. Linear maps and matrices | [Read chapter](https://aitobit.github.io/math-books/read/calculus/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=2) | [Lean source](MathBooks/Calculus.lean#L332) |
+| 3. Determinants and systems | [Read chapter](https://aitobit.github.io/math-books/read/calculus/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=3) | [Lean source](MathBooks/Calculus.lean#L608) |
+| 4. Eigenvectors and similarity | [Read chapter](https://aitobit.github.io/math-books/read/calculus/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=4) | [Lean source](MathBooks/Calculus.lean#L891) |
+| 5. Symmetry and quadratic forms | [Read chapter](https://aitobit.github.io/math-books/read/calculus/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=5) | [Lean source](MathBooks/Calculus.lean#L1177) |
+| 6. Linear differential equations | [Read chapter](https://aitobit.github.io/math-books/read/calculus/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=6) | [Lean source](MathBooks/Calculus.lean#L1431) |
+| 7. Linear systems and fixed points | [Read chapter](https://aitobit.github.io/math-books/read/calculus/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=7) | [Lean source](MathBooks/Calculus.lean#L1711) |
+| 8. Differentiation in several variables | [Read chapter](https://aitobit.github.io/math-books/read/calculus/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=8) | [Lean source](MathBooks/Calculus.lean#L1985) |
+| 9. Waves, constraints and extrema | [Read chapter](https://aitobit.github.io/math-books/read/calculus/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=9) | [Lean source](MathBooks/Calculus.lean#L2224) |
+| 10. Line integrals and potentials | [Read chapter](https://aitobit.github.io/math-books/read/calculus/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=10) | [Lean source](MathBooks/Calculus.lean#L2522) |
+| 11. Multiple integrals and area | [Read chapter](https://aitobit.github.io/math-books/read/calculus/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=11) | [Lean source](MathBooks/Calculus.lean#L2793) |
+| 12. Surface area, flux and orientation | [Read chapter](https://aitobit.github.io/math-books/read/calculus/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=12) | [Lean source](MathBooks/Calculus.lean#L3061) |
+| 13. Events and probability | [Read chapter](https://aitobit.github.io/math-books/read/calculus/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=13) | [Lean source](MathBooks/Calculus.lean#L3350) |
+| 14. Distributions and variability | [Read chapter](https://aitobit.github.io/math-books/read/calculus/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=14) | [Lean source](MathBooks/Calculus.lean#L3656) |
+| 15. Interpolation and quadrature | [Read chapter](https://aitobit.github.io/math-books/read/calculus/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/Calculus/?chapter=15) | [Lean source](MathBooks/Calculus.lean#L3956) |
 
 ## Calculus II practice booklet
 
@@ -252,21 +252,21 @@ Read a chapter online, open it in Verso or jump to its first line in Lean. Each 
 
 | Chapter | Reader | Verso | Proofs |
 | --- | --- | --- | --- |
-| 1. Vector spaces and projection | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=1) | [Lean source](MathBooks/CalculusPractice.lean#L19) |
-| 2. Linear maps and matrices | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=2) | [Lean source](MathBooks/CalculusPractice.lean#L37) |
-| 3. Determinants and systems | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=3) | [Lean source](MathBooks/CalculusPractice.lean#L67) |
-| 4. Eigenvectors and similarity | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=4) | [Lean source](MathBooks/CalculusPractice.lean#L84) |
-| 5. Symmetry and quadratic forms | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=5) | [Lean source](MathBooks/CalculusPractice.lean#L101) |
-| 6. Linear differential equations | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=6) | [Lean source](MathBooks/CalculusPractice.lean#L118) |
-| 7. Linear systems and fixed points | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=7) | [Lean source](MathBooks/CalculusPractice.lean#L136) |
-| 8. Differentiation in several variables | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=8) | [Lean source](MathBooks/CalculusPractice.lean#L158) |
-| 9. Waves, constraints and extrema | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=9) | [Lean source](MathBooks/CalculusPractice.lean#L176) |
-| 10. Line integrals and potentials | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=10) | [Lean source](MathBooks/CalculusPractice.lean#L213) |
-| 11. Multiple integrals and area | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=11) | [Lean source](MathBooks/CalculusPractice.lean#L229) |
-| 12. Surface area, flux and orientation | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=12) | [Lean source](MathBooks/CalculusPractice.lean#L245) |
-| 13. Events and probability | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=13) | [Lean source](MathBooks/CalculusPractice.lean#L276) |
-| 14. Distributions and variability | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=14) | [Lean source](MathBooks/CalculusPractice.lean#L301) |
-| 15. Interpolation and quadrature | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=15) | [Lean source](MathBooks/CalculusPractice.lean#L319) |
+| 1. Vector spaces and projection | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/1/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=1) | [Lean source](MathBooks/CalculusPractice.lean#L14) |
+| 2. Linear maps and matrices | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/2/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=2) | [Lean source](MathBooks/CalculusPractice.lean#L75) |
+| 3. Determinants and systems | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/3/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=3) | [Lean source](MathBooks/CalculusPractice.lean#L158) |
+| 4. Eigenvectors and similarity | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/4/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=4) | [Lean source](MathBooks/CalculusPractice.lean#L228) |
+| 5. Symmetry and quadratic forms | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/5/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=5) | [Lean source](MathBooks/CalculusPractice.lean#L288) |
+| 6. Linear differential equations | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/6/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=6) | [Lean source](MathBooks/CalculusPractice.lean#L358) |
+| 7. Linear systems and fixed points | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/7/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=7) | [Lean source](MathBooks/CalculusPractice.lean#L419) |
+| 8. Differentiation in several variables | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/8/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=8) | [Lean source](MathBooks/CalculusPractice.lean#L494) |
+| 9. Waves, constraints and extrema | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/9/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=9) | [Lean source](MathBooks/CalculusPractice.lean#L565) |
+| 10. Line integrals and potentials | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/10/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=10) | [Lean source](MathBooks/CalculusPractice.lean#L645) |
+| 11. Multiple integrals and area | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/11/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=11) | [Lean source](MathBooks/CalculusPractice.lean#L714) |
+| 12. Surface area, flux and orientation | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/12/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=12) | [Lean source](MathBooks/CalculusPractice.lean#L783) |
+| 13. Events and probability | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/13/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=13) | [Lean source](MathBooks/CalculusPractice.lean#L867) |
+| 14. Distributions and variability | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/14/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=14) | [Lean source](MathBooks/CalculusPractice.lean#L955) |
+| 15. Interpolation and quadrature | [Read chapter](https://aitobit.github.io/math-books/read/calculus-practice/15/) | [Verso page](https://aitobit.github.io/math-books/MathBooks/CalculusPractice/?chapter=15) | [Lean source](MathBooks/CalculusPractice.lean#L1026) |
 
 ## Geometry in Lean 4
 

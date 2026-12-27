@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>A down shift on the left moves rows down. The same shift on the right moves columns left. Matching diagonals cancel inside the overlap, leaving at most two independent columns.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="100" y="25" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">T</text>
+<rect x="30" y="42" width="33" height="33" fill="#FFFFFF"/>
+<text x="46.5" y="64" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">a</text>
+<rect x="65" y="42" width="33" height="33" fill="#FFFFFF"/>
+<text x="81.5" y="64" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">b</text>
+<rect x="100" y="42" width="33" height="33" fill="#FFFFFF"/>
+<text x="116.5" y="64" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">c</text>
+<rect x="135" y="42" width="33" height="33" fill="#FFFFFF"/>
+<text x="151.5" y="64" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">d</text>
+<rect x="30" y="77" width="33" height="33" fill="#FFFFFF"/>
+<text x="46.5" y="99" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">e</text>
+<rect x="65" y="77" width="33" height="33" fill="#FFFFFF"/>
+<text x="81.5" y="99" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">a</text>
+<rect x="100" y="77" width="33" height="33" fill="#FFFFFF"/>
+<text x="116.5" y="99" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">b</text>
+<rect x="135" y="77" width="33" height="33" fill="#FFFFFF"/>
+<text x="151.5" y="99" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">c</text>
+<rect x="30" y="112" width="33" height="33" fill="#FFFFFF"/>
+<text x="46.5" y="134" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">f</text>
+<rect x="65" y="112" width="33" height="33" fill="#FFFFFF"/>
+<text x="81.5" y="134" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">e</text>
+<rect x="100" y="112" width="33" height="33" fill="#FFFFFF"/>
+<text x="116.5" y="134" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">a</text>
+<rect x="135" y="112" width="33" height="33" fill="#FFFFFF"/>
+<text x="151.5" y="134" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">b</text>
+<rect x="30" y="147" width="33" height="33" fill="#FFFFFF"/>
+<text x="46.5" y="169" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">g</text>
+<rect x="65" y="147" width="33" height="33" fill="#FFFFFF"/>
+<text x="81.5" y="169" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">f</text>
+<rect x="100" y="147" width="33" height="33" fill="#FFFFFF"/>
+<text x="116.5" y="169" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">e</text>
+<rect x="135" y="147" width="33" height="33" fill="#FFFFFF"/>
+<text x="151.5" y="169" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">a</text>
+<text x="370" y="25" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">ST − TS</text>
+<rect x="300" y="42" width="33" height="33" fill="#DDEEEA"/>
+<text x="316.5" y="64" font-family="sans-serif" font-size="15" fill="#006D68" font-weight="600" text-anchor="middle">−b</text>
+<rect x="335" y="42" width="33" height="33" fill="#DDEEEA"/>
+<text x="351.5" y="64" font-family="sans-serif" font-size="15" fill="#006D68" font-weight="600" text-anchor="middle">−c</text>
+<rect x="370" y="42" width="33" height="33" fill="#DDEEEA"/>
+<text x="386.5" y="64" font-family="sans-serif" font-size="15" fill="#006D68" font-weight="600" text-anchor="middle">−d</text>
+<rect x="405" y="42" width="33" height="33" fill="#FFFFFF"/>
+<text x="421.5" y="64" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<rect x="300" y="77" width="33" height="33" fill="#FFFFFF"/>
+<text x="316.5" y="99" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<rect x="335" y="77" width="33" height="33" fill="#FFFFFF"/>
+<text x="351.5" y="99" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<rect x="370" y="77" width="33" height="33" fill="#FFFFFF"/>
+<text x="386.5" y="99" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<rect x="405" y="77" width="33" height="33" fill="#FAE8DF"/>
+<text x="421.5" y="99" font-family="sans-serif" font-size="15" fill="#B6432C" font-weight="600" text-anchor="middle">d</text>
+<rect x="300" y="112" width="33" height="33" fill="#FFFFFF"/>
+<text x="316.5" y="134" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<rect x="335" y="112" width="33" height="33" fill="#FFFFFF"/>
+<text x="351.5" y="134" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<rect x="370" y="112" width="33" height="33" fill="#FFFFFF"/>
+<text x="386.5" y="134" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<rect x="405" y="112" width="33" height="33" fill="#FAE8DF"/>
+<text x="421.5" y="134" font-family="sans-serif" font-size="15" fill="#B6432C" font-weight="600" text-anchor="middle">c</text>
+<rect x="300" y="147" width="33" height="33" fill="#FFFFFF"/>
+<text x="316.5" y="169" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<rect x="335" y="147" width="33" height="33" fill="#FFFFFF"/>
+<text x="351.5" y="169" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<rect x="370" y="147" width="33" height="33" fill="#FFFFFF"/>
+<text x="386.5" y="169" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<rect x="405" y="147" width="33" height="33" fill="#FAE8DF"/>
+<text x="421.5" y="169" font-family="sans-serif" font-size="15" fill="#B6432C" font-weight="600" text-anchor="middle">b</text>
+<path d="M185.00 109.00L285.00 109.00" stroke="#162F43" stroke-width="1.7"/>
+<path d="M279.00 106.12L285.00 109.00" stroke="#162F43" stroke-width="1.7"/>
+<path d="M279.00 111.88L285.00 109.00" stroke="#162F43" stroke-width="1.7"/>
+<text x="235" y="91" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">Shift</text>
+<text x="235" y="134" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">and subtract</text>
+</svg>

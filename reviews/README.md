@@ -20,3 +20,16 @@ The page references in these two reports identify the [edition reviewed](https:/
 These are reviews of two specific editions. Some recommendations, including additional synthetic constructions, comparative models and extended projects, remain suggestions for future chapters. A label in the proof index refers to the displayed formal statement. A result about a chosen graph model does not certify every graph representation. The count of regular corner patterns does not by itself construct the corresponding solids. An optimal approximation of one diagonal matrix does not prove the full low-rank approximation theorem.
 
 See the [build instructions](../README.md#build-the-web-edition) for the pinned project. The reports record a print page, source line and transitive axiom dependencies for each entry. The [Discrete Mathematics project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip) includes the complete source and an independent replay command. A definition introduces a term or predicate and is counted separately from a proof.
+
+## Further page reviews of Calculus II and Discrete Mathematics
+
+Both reviews use physical pages in [the edition before revision](https://github.com/AItoBit/math-books/tree/3423ef3c82db3797e6fd0526381cb4e44d1a6f6c/Year%201). They distinguish changes already incorporated in the replacement from longer-term proposals by keeping the original findings here and the current verification records in the reading site.
+
+| Review | Original pages | Named results in the replacement | Solved exercises |
+| --- | ---: | ---: | ---: |
+| [Calculus II](calculus/README.md) | 216 | [194](https://aitobit.github.io/math-books/verification/Calculus/) | 73 |
+| [Discrete Mathematics](discrete/README.md) | 212 | [395](https://aitobit.github.io/math-books/verification/Discrete/) | 188 |
+
+The replacement restores the full numbered proof collections, integrates hints, updates the practice booklet and repairs selected mathematical and editorial problems. Further work includes longer prerequisite chapters, general forms of selected finite models, and formal proofs of additional geometric and probabilistic modeling steps. The page registers preserve all recommendations, including those still outstanding.
+
+For the other first-semester revision see the [Linear Algebra reading guide](../Year%201/Semester%201/linear-algebra/README.md).

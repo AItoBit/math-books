@@ -19,6 +19,34 @@ def dependencies():
     return re.findall(r"^public import (Mathlib[\w.]*)", SOURCE.read_text(encoding="utf-8"), re.M)
 
 
+def check_pdf():
+    """Verify every printed item and both directions of each exercise link."""
+    import pymupdf
+    with pymupdf.open(PDF) as book:
+        if len(book) != EDITION["pages"]:
+            raise ValueError("Unexpected page count in Linear Algebra")
+        text = {}
+        links = {}
+        for page in book:
+            n = page.number + 1
+            text[n] = page.get_text()
+            links[n] = [ref["page"] + 1 for ref in page.get_links() if ref["kind"] == pymupdf.LINK_GOTO]
+            if any(not 1 <= dest <= len(book) for dest in links[n]):
+                raise ValueError(f"Invalid PDF link on page {n}")
+    for label, page in EDITION["statements"].items():
+        if label.upper() + "\n" not in text[page]:
+            raise ValueError(f"Missing printed {label} on page {page}")
+    for item, pair in EDITION["problems"].items():
+        q, a = pair["question"], pair["solution"]
+        if (q != EDITION["statements"][f"Exercise {item}"] or a not in links[q] or q not in links[a]
+                or f"SOLUTION   {item}\n" not in text[a]):
+            raise ValueError(f"Exercise {item} needs matching links between pages {q} and {a}")
+    for name, page in EDITION["declarations"].items():
+        if not re.search(rf"\btheorem {re.escape(name)}\b", text[page]):
+            raise ValueError(f"Missing proof of {name} on page {page}")
+    print(f"Checked {len(text)} pages and {sum(map(len, links.values()))} internal PDF links.")
+
+
 def check(update=False):
     src = SOURCE.read_text(encoding="utf-8")
     page_refs = list(map(int, re.findall(r"\(books/LinearAlgebra\.pdf#page=(\d+)\)", src)))
@@ -131,4 +159,8 @@ def check_downloads(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--update", action="store_true", help="Replace the tracked verification report")
-    check(parser.parse_args().update)
+    parser.add_argument("--pdf", action="store_true", help="Inspect printed statements, proofs and links with PyMuPDF")
+    args = parser.parse_args()
+    if args.pdf:
+        check_pdf()
+    check(args.update)

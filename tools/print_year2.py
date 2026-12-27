@@ -17,6 +17,7 @@ from reportlab.lib.colors import HexColor
 from year2 import DOC, HEADING, LINK, ROOT, SEMESTERS, THEOREM, inspect, read
 from year2_figures import diagram
 import complex_figures
+import complex_index
 
 W, H, L, R = 600, 840, 50, 550
 INK, MUTED, RULE, MIST = "#142D3A", "#405968", "#D6E1E3", "#F2F6F7"
@@ -239,10 +240,13 @@ def print_book(module, preview=False):
                             at[name] = 3 + len(pages)
             pages.append((i, j, heading, scope, blocks, factor))
     assert set(at) == {e.name for e in entries}
-    end = 3 + len(pages)
+    end = 3 + len(pages) + int(module == "ComplexPlane")
     bookmark(c, "contents", "Contents and reading routes")
     nav(c, title, 2, accent)
     label(c, L, 742, "Contents and reading routes", "title", 26)
+    if module == "ComplexPlane":
+        label(c, R, 744, "Subject index  ›", "bold", 11, accent, "right")
+        c.linkRect("", "topics", (R-97, 736, R, 762), thickness=0)
     y = 714
     for p in intro.split("\n\n"):
         y = paragraph(c, L, y, p, "text", 11.6, R-L, 15.6) - 7
@@ -272,6 +276,11 @@ def print_book(module, preview=False):
         y = 728
         for group in blocks:
             y = draw_group(c, y, group, factor, accent)
+        c.showPage()
+    if module == "ComplexPlane":
+        bookmark(c, "topics", "Subject index and notation")
+        nav(c, title, end - 1, accent)
+        complex_index.print_topics(c, at, label, paragraph, accent)
         c.showPage()
     bookmark(c, "index", "Verification and proof index")
     nav(c, title, end, accent)

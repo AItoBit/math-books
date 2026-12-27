@@ -171,4 +171,3 @@ def illustrate(out):
         if count != 1:
             raise ValueError(f"Expected a single illustration anchor for lesson {n}")
     path.write_text(html, encoding="utf-8")
-

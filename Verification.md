@@ -1,6 +1,6 @@
 # Year 2 proof index
 
-Lean checks **274 named statements** in these six courses. Select a declaration to read its exact hypotheses and proof. Each lesson states the domain of the result. A finite calculation or a result over rational numbers has only the scope specified there.
+Lean checks **309 named statements** in these six courses. Select a declaration to read its exact hypotheses and proof. Each lesson states the domain of the result. A finite calculation or a result over rational numbers has only the scope specified there.
 
 Run `python tools/year2.py` from the project root. This builds the modules, checks the statement and solution labels, queries `#print axioms` and compares this index with the sources. The table records the transitive foundational dependencies reported by Lean. The check does not assess the English prose or any other collection of exercises.
 
@@ -173,54 +173,89 @@ Toolchain · `leanprover/lean4:v4.36.0`
 | 15 | Lemma | [`evenOddMass`](MathBooks/FiniteProbability.lean#L1143) | Classical.choice, Quot.sound, propext |
 | 15 | Workshop | [`flipHasNoLimit`](MathBooks/FiniteProbability.lean#L1169) | Classical.choice, Quot.sound, propext |
 
-## Complex Analysis
+## The Complex Plane
 
-42 proofs · SHA-256 of UTF-8 source with LF endings `f1cc987a6d389f8ae67f493cd8d793d05ffd10c761835670b8c2fc19bca6103b`
+77 proofs · SHA-256 of UTF-8 source with LF endings `aa38f0bb4cb57dddcccd2a82f9fcfb03afe3be533ddbdb1c2bfe414fd569568c`
 
 | Lesson | Kind | Declaration | Axioms |
 | ---: | --- | --- | --- |
-| 1 | Lemma | [`conjugateProduct`](MathBooks/ComplexPlane.lean#L60) | Classical.choice, Quot.sound, propext |
-| 1 | Theorem | [`productNorm`](MathBooks/ComplexPlane.lean#L72) | Classical.choice, Quot.sound, propext |
-| 1 | Exercise | [`parallelogram`](MathBooks/ComplexPlane.lean#L87) | Classical.choice, Quot.sound, propext |
-| 2 | Example | [`imaginaryUnit`](MathBooks/ComplexPlane.lean#L117) | Classical.choice, Quot.sound, propext |
-| 2 | Theorem | [`scaleDot`](MathBooks/ComplexPlane.lean#L133) | Classical.choice, Quot.sound, propext |
-| 2 | Exercise | [`scaleArea`](MathBooks/ComplexPlane.lean#L148) | Classical.choice, Quot.sound, propext |
-| 3 | Lemma | [`crMultiplier`](MathBooks/ComplexPlane.lean#L178) | Classical.choice, Quot.sound, propext |
-| 3 | Theorem | [`commuteTurn`](MathBooks/ComplexPlane.lean#L192) | Classical.choice, Quot.sound, propext |
-| 3 | Workshop | [`noConjugateMultiplier`](MathBooks/ComplexPlane.lean#L213) | Classical.choice, Quot.sound, propext |
-| 4 | Example | [`affine`](MathBooks/ComplexPlane.lean#L252) | Classical.choice, Quot.sound, propext |
-| 4 | Theorem | [`square`](MathBooks/ComplexPlane.lean#L272) | Classical.choice, Quot.sound, propext |
-| 4 | Exercise | [`translate`](MathBooks/ComplexPlane.lean#L295) | Classical.choice, Quot.sound, propext |
-| 5 | Lemma | [`horizontal`](MathBooks/ComplexPlane.lean#L325) | Classical.choice, Quot.sound, propext |
-| 5 | Lemma | [`vertical`](MathBooks/ComplexPlane.lean#L342) | Classical.choice, Quot.sound, propext |
-| 5 | Workshop | [`conjugationNowhere`](MathBooks/ComplexPlane.lean#L362) | Classical.choice, Quot.sound, propext |
-| 6 | Lemma | [`edgePrimitive`](MathBooks/ComplexPlane.lean#L410) | Classical.choice, Quot.sound, propext |
-| 6 | Theorem | [`primitive`](MathBooks/ComplexPlane.lean#L424) | Classical.choice, Quot.sound, propext |
-| 6 | Exercise | [`closedIntegral`](MathBooks/ComplexPlane.lean#L443) | Classical.choice, Quot.sound, propext |
-| 7 | Lemma | [`zeroResidue`](MathBooks/ComplexPlane.lean#L476) | Classical.choice, Quot.sound, propext |
-| 7 | Theorem | [`primitiveCriterion`](MathBooks/ComplexPlane.lean#L492) | Classical.choice, Quot.sound, propext |
-| 7 | Exercise | [`simplePole`](MathBooks/ComplexPlane.lean#L520) | Classical.choice, Quot.sound, propext |
-| 8 | Lemma | [`frequencyPair`](MathBooks/ComplexPlane.lean#L553) | Classical.choice, Quot.sound, propext |
-| 8 | Theorem | [`parsevalFour`](MathBooks/ComplexPlane.lean#L567) | Classical.choice, Quot.sound, propext |
-| 8 | Workshop | [`shiftFour`](MathBooks/ComplexPlane.lean#L585) | Classical.choice, Quot.sound, propext |
-| 9 | Lemma | [`crossDifference`](MathBooks/ComplexPlane.lean#L616) | Classical.choice, Quot.sound, propext |
-| 9 | Theorem | [`fractionalInjective`](MathBooks/ComplexPlane.lean#L630) | Classical.choice, Quot.sound, propext |
-| 9 | Exercise | [`realPole`](MathBooks/ComplexPlane.lean#L656) | Classical.choice, Quot.sound, propext |
-| 10 | Lemma | [`distanceGap`](MathBooks/ComplexPlane.lean#L687) | Classical.choice, Quot.sound, propext |
-| 10 | Theorem | [`discTest`](MathBooks/ComplexPlane.lean#L704) | Classical.choice, Quot.sound, propext |
-| 10 | Exercise | [`cayleyCenter`](MathBooks/ComplexPlane.lean#L731) | Classical.choice, Quot.sound, propext |
-| 11 | Lemma | [`oppositePeriod`](MathBooks/ComplexPlane.lean#L764) | Classical.choice, Quot.sound, propext |
-| 11 | Theorem | [`differencePeriod`](MathBooks/ComplexPlane.lean#L782) | Classical.choice, Quot.sound, propext |
-| 11 | Workshop | [`allPeriods`](MathBooks/ComplexPlane.lean#L800) | Classical.choice, Quot.sound, propext |
-| 12 | Lemma | [`lengthNonnegative`](MathBooks/ComplexPlane.lean#L830) | Classical.choice, Quot.sound, propext |
-| 12 | Theorem | [`reciprocalLaw`](MathBooks/ComplexPlane.lean#L853) | Classical.choice, Quot.sound, propext |
-| 12 | Exercise | [`denominatorPositive`](MathBooks/ComplexPlane.lean#L874) | Classical.choice, Quot.sound, propext |
-| 13 | Lemma | [`decayStep`](MathBooks/ComplexPlane.lean#L913) | Classical.choice, Quot.sound, propext |
-| 13 | Theorem | [`powerBound`](MathBooks/ComplexPlane.lean#L929) | Classical.choice, Quot.sound, propext |
-| 13 | Workshop | [`uniformDecay`](MathBooks/ComplexPlane.lean#L959) | Classical.choice, Quot.sound, propext |
-| 14 | Lemma | [`geometricIdentity`](MathBooks/ComplexPlane.lean#L1003) | Classical.choice, Quot.sound, propext |
-| 14 | Theorem | [`geometricError`](MathBooks/ComplexPlane.lean#L1023) | Classical.choice, Quot.sound, propext |
-| 14 | Exercise | [`geometricLimit`](MathBooks/ComplexPlane.lean#L1049) | Classical.choice, Quot.sound, propext |
+| 1 | Lemma | [`conjugateProduct`](MathBooks/ComplexPlane.lean#L71) | Classical.choice, Quot.sound, propext |
+| 1 | Theorem | [`productNorm`](MathBooks/ComplexPlane.lean#L83) | Classical.choice, Quot.sound, propext |
+| 1 | Exercise | [`parallelogram`](MathBooks/ComplexPlane.lean#L98) | Classical.choice, Quot.sound, propext |
+| 2 | Example | [`imaginaryUnit`](MathBooks/ComplexPlane.lean#L130) | Classical.choice, Quot.sound, propext |
+| 2 | Theorem | [`scaleDot`](MathBooks/ComplexPlane.lean#L146) | Classical.choice, Quot.sound, propext |
+| 2 | Exercise | [`scaleArea`](MathBooks/ComplexPlane.lean#L161) | Classical.choice, Quot.sound, propext |
+| 3 | Lemma | [`crMultiplier`](MathBooks/ComplexPlane.lean#L196) | Classical.choice, Quot.sound, propext |
+| 3 | Theorem | [`commuteTurn`](MathBooks/ComplexPlane.lean#L210) | Classical.choice, Quot.sound, propext |
+| 3 | Workshop | [`noConjugateMultiplier`](MathBooks/ComplexPlane.lean#L231) | Classical.choice, Quot.sound, propext |
+| 4 | Example | [`affine`](MathBooks/ComplexPlane.lean#L274) | Classical.choice, Quot.sound, propext |
+| 4 | Theorem | [`square`](MathBooks/ComplexPlane.lean#L294) | Classical.choice, Quot.sound, propext |
+| 4 | Exercise | [`translate`](MathBooks/ComplexPlane.lean#L317) | Classical.choice, Quot.sound, propext |
+| 5 | Lemma | [`horizontal`](MathBooks/ComplexPlane.lean#L352) | Classical.choice, Quot.sound, propext |
+| 5 | Lemma | [`vertical`](MathBooks/ComplexPlane.lean#L369) | Classical.choice, Quot.sound, propext |
+| 5 | Workshop | [`conjugationNowhere`](MathBooks/ComplexPlane.lean#L389) | Classical.choice, Quot.sound, propext |
+| 6 | Lemma | [`edgePrimitive`](MathBooks/ComplexPlane.lean#L442) | Classical.choice, Quot.sound, propext |
+| 6 | Theorem | [`primitive`](MathBooks/ComplexPlane.lean#L456) | Classical.choice, Quot.sound, propext |
+| 6 | Exercise | [`closedIntegral`](MathBooks/ComplexPlane.lean#L475) | Classical.choice, Quot.sound, propext |
+| 7 | Lemma | [`zeroResidue`](MathBooks/ComplexPlane.lean#L512) | Classical.choice, Quot.sound, propext |
+| 7 | Theorem | [`primitiveCriterion`](MathBooks/ComplexPlane.lean#L528) | Classical.choice, Quot.sound, propext |
+| 7 | Exercise | [`simplePole`](MathBooks/ComplexPlane.lean#L556) | Classical.choice, Quot.sound, propext |
+| 8 | Lemma | [`frequencyPair`](MathBooks/ComplexPlane.lean#L595) | Classical.choice, Quot.sound, propext |
+| 8 | Theorem | [`parsevalFour`](MathBooks/ComplexPlane.lean#L609) | Classical.choice, Quot.sound, propext |
+| 8 | Workshop | [`shiftFour`](MathBooks/ComplexPlane.lean#L627) | Classical.choice, Quot.sound, propext |
+| 9 | Lemma | [`crossDifference`](MathBooks/ComplexPlane.lean#L658) | Classical.choice, Quot.sound, propext |
+| 9 | Theorem | [`fractionalInjective`](MathBooks/ComplexPlane.lean#L672) | Classical.choice, Quot.sound, propext |
+| 9 | Exercise | [`realPole`](MathBooks/ComplexPlane.lean#L698) | Classical.choice, Quot.sound, propext |
+| 10 | Lemma | [`distanceGap`](MathBooks/ComplexPlane.lean#L734) | Classical.choice, Quot.sound, propext |
+| 10 | Theorem | [`discTest`](MathBooks/ComplexPlane.lean#L751) | Classical.choice, Quot.sound, propext |
+| 10 | Exercise | [`cayleyCenter`](MathBooks/ComplexPlane.lean#L778) | Classical.choice, Quot.sound, propext |
+| 11 | Lemma | [`oppositePeriod`](MathBooks/ComplexPlane.lean#L815) | Classical.choice, Quot.sound, propext |
+| 11 | Theorem | [`differencePeriod`](MathBooks/ComplexPlane.lean#L833) | Classical.choice, Quot.sound, propext |
+| 11 | Workshop | [`allPeriods`](MathBooks/ComplexPlane.lean#L851) | Classical.choice, Quot.sound, propext |
+| 12 | Lemma | [`lengthNonnegative`](MathBooks/ComplexPlane.lean#L885) | Classical.choice, Quot.sound, propext |
+| 12 | Theorem | [`reciprocalLaw`](MathBooks/ComplexPlane.lean#L908) | Classical.choice, Quot.sound, propext |
+| 12 | Exercise | [`denominatorPositive`](MathBooks/ComplexPlane.lean#L929) | Classical.choice, Quot.sound, propext |
+| 13 | Lemma | [`decayStep`](MathBooks/ComplexPlane.lean#L972) | Classical.choice, Quot.sound, propext |
+| 13 | Theorem | [`powerBound`](MathBooks/ComplexPlane.lean#L988) | Classical.choice, Quot.sound, propext |
+| 13 | Workshop | [`uniformDecay`](MathBooks/ComplexPlane.lean#L1018) | Classical.choice, Quot.sound, propext |
+| 14 | Lemma | [`geometricIdentity`](MathBooks/ComplexPlane.lean#L1066) | Classical.choice, Quot.sound, propext |
+| 14 | Theorem | [`geometricError`](MathBooks/ComplexPlane.lean#L1086) | Classical.choice, Quot.sound, propext |
+| 14 | Exercise | [`geometricLimit`](MathBooks/ComplexPlane.lean#L1112) | Classical.choice, Quot.sound, propext |
+| 15 | Lemma | [`embedAdd`](MathBooks/ComplexPlane.lean#L1163) | Classical.choice, Quot.sound, propext |
+| 15 | Theorem | [`embedMul`](MathBooks/ComplexPlane.lean#L1177) | Classical.choice, Quot.sound, propext |
+| 15 | Example | [`embedLength`](MathBooks/ComplexPlane.lean#L1191) | Classical.choice, Quot.sound, propext |
+| 15 | Exercise | [`embedInjective`](MathBooks/ComplexPlane.lean#L1208) | Classical.choice, Quot.sound, propext |
+| 16 | Theorem | [`polarCoordinates`](MathBooks/ComplexPlane.lean#L1240) | Classical.choice, Quot.sound, propext |
+| 16 | Lemma | [`addAngles`](MathBooks/ComplexPlane.lean#L1254) | Classical.choice, Quot.sound, propext |
+| 16 | Example | [`nthTurn`](MathBooks/ComplexPlane.lean#L1269) | Classical.choice, Quot.sound, propext |
+| 16 | Workshop | [`fourthRoots`](MathBooks/ComplexPlane.lean#L1287) | Classical.choice, Quot.sound, propext |
+| 17 | Example | [`complexSquare`](MathBooks/ComplexPlane.lean#L1322) | Classical.choice, Quot.sound, propext |
+| 17 | Theorem | [`exponentialSlope`](MathBooks/ComplexPlane.lean#L1339) | Classical.choice, Quot.sound, propext |
+| 17 | Exercise | [`squareExponential`](MathBooks/ComplexPlane.lean#L1358) | Classical.choice, Quot.sound, propext |
+| 17 | Example | [`originFlat`](MathBooks/ComplexPlane.lean#L1371) | Classical.choice, Quot.sound, propext |
+| 18 | Lemma | [`recoverLog`](MathBooks/ComplexPlane.lean#L1396) | Classical.choice, Quot.sound, propext |
+| 18 | Theorem | [`principalStrip`](MathBooks/ComplexPlane.lean#L1411) | Classical.choice, Quot.sound, propext |
+| 18 | Proposition | [`logSlope`](MathBooks/ComplexPlane.lean#L1429) | Classical.choice, Quot.sound, propext |
+| 18 | Workshop | [`logProductFailure`](MathBooks/ComplexPlane.lean#L1444) | Classical.choice, Quot.sound, propext |
+| 19 | Lemma | [`complexGap`](MathBooks/ComplexPlane.lean#L1472) | Classical.choice, Quot.sound, propext |
+| 19 | Theorem | [`cayleyDisc`](MathBooks/ComplexPlane.lean#L1489) | Classical.choice, Quot.sound, propext |
+| 19 | Exercise | [`cayleyOnto`](MathBooks/ComplexPlane.lean#L1509) | Classical.choice, Quot.sound, propext |
+| 20 | Theorem | [`wholeDiscSeries`](MathBooks/ComplexPlane.lean#L1559) | Classical.choice, Quot.sound, propext |
+| 20 | Corollary | [`seriesCriterion`](MathBooks/ComplexPlane.lean#L1573) | Classical.choice, Quot.sound, propext |
+| 20 | Exercise | [`boundarySeries`](MathBooks/ComplexPlane.lean#L1588) | Classical.choice, Quot.sound, propext |
+| 20 | Workshop | [`imaginaryRatio`](MathBooks/ComplexPlane.lean#L1605) | Classical.choice, Quot.sound, propext |
+| 21 | Lemma | [`simplePoleIntegral`](MathBooks/ComplexPlane.lean#L1643) | Classical.choice, Quot.sound, propext |
+| 21 | Theorem | [`laurentMoment`](MathBooks/ComplexPlane.lean#L1658) | Classical.choice, Quot.sound, propext |
+| 21 | Exercise | [`noPolePrimitive`](MathBooks/ComplexPlane.lean#L1680) | Classical.choice, Quot.sound, propext |
+| 22 | Theorem | [`discIntegralZero`](MathBooks/ComplexPlane.lean#L1726) | Classical.choice, Quot.sound, propext |
+| 22 | Theorem | [`cauchyFormula`](MathBooks/ComplexPlane.lean#L1750) | Classical.choice, Quot.sound, propext |
+| 22 | Workshop | [`shiftedExample`](MathBooks/ComplexPlane.lean#L1768) | Classical.choice, Quot.sound, propext |
+| 23 | Theorem | [`boundaryMean`](MathBooks/ComplexPlane.lean#L1795) | Classical.choice, Quot.sound, propext |
+| 23 | Theorem | [`cauchyDerivative`](MathBooks/ComplexPlane.lean#L1812) | Classical.choice, Quot.sound, propext |
+| 23 | Exercise | [`derivativeBound`](MathBooks/ComplexPlane.lean#L1831) | Classical.choice, Quot.sound, propext |
+| 24 | Lemma | [`boundedSlopeZero`](MathBooks/ComplexPlane.lean#L1863) | Classical.choice, Quot.sound, propext |
+| 24 | Theorem | [`liouville`](MathBooks/ComplexPlane.lean#L1883) | Classical.choice, Quot.sound, propext |
+| 24 | Workshop | [`denseEntireImage`](MathBooks/ComplexPlane.lean#L1903) | Classical.choice, Quot.sound, propext |
 
 ## Numerical Linear Algebra
 

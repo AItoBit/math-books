@@ -4,6 +4,7 @@ from html import escape, unescape
 from pathlib import Path
 import re
 
+from complex_index import guide
 from complex_figures import NOTES, illustrate
 from year2 import HEADING, inspect, read
 
@@ -39,7 +40,7 @@ nav{display:flex;flex-wrap:wrap;gap:.8em}section{border-bottom:1px solid #c6d4d8
             '<p>To reproduce the checks with Lean 4.36.0, run '
             '<code>python tools/year2.py</code> from the repository root.</p><nav>']
     page.extend(f'<a href="#chapter-{h[1]}">{h[1]}</a>' for h in chapters)
-    page.append('</nav>')
+    page.extend(['</nav>', guide(entries)])
     for h in chapters:
         n = int(h[1])
         page.append(f'<section id="chapter-{n}"><h2>{n}. {escape(h[2])}</h2>'
@@ -49,7 +50,7 @@ nav{display:flex;flex-wrap:wrap;gap:.8em}section{border-bottom:1px solid #c6d4d8
             if e.lesson != n:
                 continue
             axioms = ", ".join(deps[f"MathBooks.ComplexPlane.{e.name}"]) or "none"
-            page.append(f'<li>{e.kind} · <a href="{SOURCE}#L{e.line}">'
+            page.append(f'<li id="{e.name}">{e.kind} · <a href="{SOURCE}#L{e.line}">'
                         f'<code>{escape(e.name)}</code></a><small>{escape(axioms)}</small></li>')
         page.append('</ul><a href="#">Back to top</a></section>')
     page.append('</main></body></html>')
@@ -70,4 +71,3 @@ def check(chapters):
                 or counts["proof"] + practice != len(wanted)
                 or chapter.count('class="plane-figure"') != int(n in NOTES)):
             raise ValueError(f"Check reader content in complex lesson {n}: {counts}")
-

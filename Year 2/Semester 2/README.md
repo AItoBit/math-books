@@ -29,11 +29,11 @@ The 24 lessons include 77 named results, with 15 exercises and 10 workshops. Eve
 | 17. Derivatives in every direction | [Read](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=17) | [p. 29](ComplexPlane.pdf#page=29) | [Source](../../MathBooks/ComplexPlane.lean#L1298) |
 | 18. Choosing a logarithm | [Read](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=18) | [p. 30](ComplexPlane.pdf#page=30) | [Source](../../MathBooks/ComplexPlane.lean#L1376) |
 | 19. The Cayley map in both directions | [Read](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=19) | [p. 32](ComplexPlane.pdf#page=32) | [Source](../../MathBooks/ComplexPlane.lean#L1451) |
-| 20. The exact disc of convergence | [Read](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=20) | [p. 34](ComplexPlane.pdf#page=34) | [Source](../../MathBooks/ComplexPlane.lean#L1532) |
-| 21. Integrating Laurent monomials | [Read](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=21) | [p. 36](ComplexPlane.pdf#page=36) | [Source](../../MathBooks/ComplexPlane.lean#L1619) |
-| 22. Cauchy’s integral formula | [Read](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=22) | [p. 38](ComplexPlane.pdf#page=38) | [Source](../../MathBooks/ComplexPlane.lean#L1691) |
-| 23. Circle averages and derivative bounds | [Read](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=23) | [p. 40](ComplexPlane.pdf#page=40) | [Source](../../MathBooks/ComplexPlane.lean#L1779) |
-| 24. Liouville’s theorem and dense images | [Read](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=24) | [p. 41](ComplexPlane.pdf#page=41) | [Source](../../MathBooks/ComplexPlane.lean#L1847) |
+| 20. The exact disc of convergence | [Read](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=20) | [p. 33](ComplexPlane.pdf#page=33) | [Source](../../MathBooks/ComplexPlane.lean#L1532) |
+| 21. Integrating Laurent monomials | [Read](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=21) | [p. 35](ComplexPlane.pdf#page=35) | [Source](../../MathBooks/ComplexPlane.lean#L1619) |
+| 22. Cauchy’s integral formula | [Read](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=22) | [p. 37](ComplexPlane.pdf#page=37) | [Source](../../MathBooks/ComplexPlane.lean#L1691) |
+| 23. Circle averages and derivative bounds | [Read](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=23) | [p. 39](ComplexPlane.pdf#page=39) | [Source](../../MathBooks/ComplexPlane.lean#L1779) |
+| 24. Liouville’s theorem and dense images | [Read](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/?chapter=24) | [p. 40](ComplexPlane.pdf#page=40) | [Source](../../MathBooks/ComplexPlane.lean#L1847) |
 
 ## [Numerical Linear Algebra](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/)
 

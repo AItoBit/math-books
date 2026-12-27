@@ -1531,7 +1531,7 @@ theorem cayleyOnto (w : ℂ) (hw : ‖w‖ < 1) :
 /-!
 ## 20. The exact disc of convergence
 
-[Page 34](books/ComplexPlane.pdf#page=34)
+[Page 33](books/ComplexPlane.pdf#page=33)
 
 Scope. The ratio is an arbitrary complex number. We decide convergence
 at each point, including every point of the boundary. The result asserts
@@ -1618,7 +1618,7 @@ theorem imaginaryRatio :
 /-!
 ## 21. Integrating Laurent monomials
 
-[Page 36](books/ComplexPlane.pdf#page=36)
+[Page 35](books/ComplexPlane.pdf#page=35)
 
 Scope. All circles have positive radius and are traversed once anticlockwise.
 We integrate individual integer powers with complex coefficients. Passing
@@ -1690,7 +1690,7 @@ theorem noPolePrimitive (c : ℂ) {R : ℝ} (hR : 0 < R) :
 /-!
 ## 22. Cauchy’s integral formula
 
-[Page 38](books/ComplexPlane.pdf#page=38)
+[Page 37](books/ComplexPlane.pdf#page=37)
 
 Scope. The open disc `Metric.ball c R` consists of points with `|z−c| < R`.
 The hypothesis `DiffContOnCl` means complex differentiability on this disc
@@ -1778,7 +1778,7 @@ theorem shiftedExample :
 /-!
 ## 23. Circle averages and derivative bounds
 
-[Page 40](books/ComplexPlane.pdf#page=40)
+[Page 39](books/ComplexPlane.pdf#page=39)
 
 Scope. The hypotheses on the disc are those of lesson 22. The average
 uses uniform angle. The derivative estimate uses only a boundary bound.
@@ -1846,7 +1846,7 @@ theorem derivativeBound {f : ℂ → ℂ} {c : ℂ} {R M : ℝ} (hR : 0 < R)
 /-!
 ## 24. Liouville’s theorem and dense images
 
-[Page 41](books/ComplexPlane.pdf#page=41)
+[Page 40](books/ComplexPlane.pdf#page=40)
 
 Scope. An entire function is holomorphic on all of `ℂ`. A global bound
 uses one constant everywhere. A separate bound for each disc would not

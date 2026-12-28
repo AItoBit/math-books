@@ -2,7 +2,7 @@
 
 Run at the repo root with LEAN=/path/to/lean python tools/research_editions.py.
 Requires Lean 4.36.0, Python 3.11, ReportLab, PyMuPDF and DejaVu fonts.
-F15 reuses the historical print and EPUB editions. F16 uses its audited authoring draft.
+F15 reuses the historical print and EPUB editions. F16 uses its audited authoring draft. F18 uses its XeLaTeX renderer.
 """
 from pathlib import Path
 from research_proofs import proof_index
@@ -513,6 +513,9 @@ def build(code):
     dest,src,n=source(code)
     pdf=dest/(code+".pdf")
     epub=dest/(code+".epub")
+    if code == "F18":
+        subprocess.run([sys.executable, str(dest/"publish.py")], cwd=ROOT, check=True)
+        return
     if code=="F15":
         pdf.write_bytes((LIB/"F15/draft/print/F15.pdf").read_bytes())
         epub.write_bytes((LIB/"F15/draft/F15.epub").read_bytes())

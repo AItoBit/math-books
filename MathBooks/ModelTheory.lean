@@ -1602,8 +1602,211 @@ theorem graphEntails_refuted_at_isomorphic_copy {G : Digraph.{u}} {H : Digraph.{
   intro consequence
   exact fails ((graphSentence_holds_iff_of_surjective f onto p).mpr (consequence G model))
 
-end MathBooks.ModelTheory
 
+/-!
+# Which sentences survive an embedding?
+
+An induced subgraph can lose an edge when one endpoint is removed.
+It cannot acquire an edge between the vertices it keeps. This difference
+predicts how two sentences behave. Having an edge persists when we
+enlarge a graph by an embedding. Having no edges persists when we pass
+to an induced subgraph. Both claims depend on which vertices can be
+chosen as witnesses, and both extend to formulas with parameters.
+
+A formula is quantifier-free if it is built from equality and edge
+atoms using negation and conjunction. We record this syntactic
+condition as a predicate on the scoped formulas from the previous
+chapter. There is a rule for each permitted constructor. In particular,
+there is no rule for an existential binder.
+-/
+
+inductive ScopedGraphFormula.QuantifierFree : {n : Nat} → ScopedGraphFormula n → Prop
+  | eq {n} (i j : Fin n) : QuantifierFree (.eq i j)
+  | edge {n} (i j : Fin n) : QuantifierFree (.edge i j)
+  | neg {n} {p : ScopedGraphFormula n} :
+      QuantifierFree p → QuantifierFree (.neg p)
+  | conj {n} {p q : ScopedGraphFormula n} :
+      QuantifierFree p → QuantifierFree q → QuantifierFree (.conj p q)
+
+/-!
+**Lemma.** A quantifier-free formula has the same truth value at an
+assignment and at its image under a graph embedding.
+
+**Proof.** Induct on the construction of the quantifier-free formula.
+For equality, injectivity reflects equality and congruence preserves it.
+For an edge atom, use the defining condition on the embedding. The two
+Boolean operations preserve equivalences: negate the equivalence for
+the operand, or combine the equivalences for the two conjuncts.
+-/
+
+theorem ScopedGraphFormula.QuantifierFree.eval_iff_embedding
+    {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H)
+    {n : Nat} {p : ScopedGraphFormula n} (hp : p.QuantifierFree)
+    (s : Fin n → G.Carrier) :
+    p.eval H (fun i => f.map (s i)) ↔ p.eval G s := by
+  induction hp with
+  | eq i j => exact ⟨fun h => f.injective h, fun h => congrArg f.map h⟩
+  | edge i j => exact f.edge_iff (s i) (s j)
+  | neg hp ih => exact not_congr ih
+  | conj hp hq ihp ihq => exact and_congr ihp ihq
+
+/-!
+## Existential truth moves to the larger graph
+
+A formula in the existential fragment consists of a possibly empty
+prefix of existential quantifiers followed by a quantifier-free
+formula. Negation is allowed in the final formula. It does not wrap
+an existential binder inside that formula.
+
+**Theorem.** An embedding carries truth of an existential formula
+at a source assignment to truth at its image.
+
+**Proof.** Induct on the prefix. With no binders, apply the
+quantifier-free lemma. If the first binder has witness x, choose its
+image as the target witness. The assignment identity from the
+preceding chapter identifies the two ways to transport the longer
+assignment. The induction hypothesis then supplies truth of the body.
+-/
+
+inductive ScopedGraphFormula.Existential : {n : Nat} → ScopedGraphFormula n → Prop
+  | matrix {n} {p : ScopedGraphFormula n} : p.QuantifierFree → Existential p
+  | bind {n} {p : ScopedGraphFormula (n + 1)} : Existential p → Existential (.ex p)
+
+theorem ScopedGraphFormula.Existential.eval_of_embedding
+    {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H)
+    {n : Nat} {p : ScopedGraphFormula n} (hp : p.Existential)
+    (s : Fin n → G.Carrier) :
+    p.eval G s → p.eval H (fun i => f.map (s i)) := by
+  induction hp with
+  | matrix h => exact (h.eval_iff_embedding f s).mpr
+  | bind h ih =>
+    rintro ⟨x, hx⟩
+    refine ⟨f.map x, ?_⟩
+    rw [← map_scoped_extend f.map s x]
+    exact ih (Fin.cases x s) hx
+
+/-!
+## Universal truth moves to the smaller graph
+
+A universal binder is expressed as the negation of an existential
+counterexample. If its body is true at every vertex, a counterexample
+is impossible. Conversely, if there is no counterexample, classical
+reasoning shows that the body holds at each vertex. This also handles
+an empty carrier, where there is no possible counterexample.
+
+A universal formula consists of a possibly empty prefix of universal
+binders followed by a quantifier-free formula. For an embedding,
+universal truth in the target gives universal truth in the source.
+To see the inductive step, pick an arbitrary source vertex and apply
+the target's universal assertion at its image. Reflect the resulting
+body by induction, using the assignment identity once more.
+-/
+
+def ScopedGraphFormula.all {n : Nat} (p : ScopedGraphFormula (n + 1)) :
+    ScopedGraphFormula n :=
+  .neg (.ex (.neg p))
+
+theorem ScopedGraphFormula.eval_all_iff {G : Digraph.{u}} {n : Nat}
+    (p : ScopedGraphFormula (n + 1)) (s : Fin n → G.Carrier) :
+    p.all.eval G s ↔ ∀ x, p.eval G (Fin.cases x s) := by
+  constructor
+  · intro h x
+    exact Classical.byContradiction (fun hx => h ⟨x, hx⟩)
+  · intro h counterexample
+    obtain ⟨x, hx⟩ := counterexample
+    exact hx (h x)
+
+inductive ScopedGraphFormula.Universal : {n : Nat} → ScopedGraphFormula n → Prop
+  | matrix {n} {p : ScopedGraphFormula n} : p.QuantifierFree → Universal p
+  | bind {n} {p : ScopedGraphFormula (n + 1)} : Universal p → Universal p.all
+
+theorem ScopedGraphFormula.Universal.eval_of_embedding
+    {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H)
+    {n : Nat} {p : ScopedGraphFormula n} (hp : p.Universal)
+    (s : Fin n → G.Carrier) :
+    p.eval H (fun i => f.map (s i)) → p.eval G s := by
+  induction hp with
+  | matrix h => exact (h.eval_iff_embedding f s).mp
+  | bind h ih =>
+    intro target
+    apply (ScopedGraphFormula.eval_all_iff _ s).mpr
+    intro x
+    have hx := (ScopedGraphFormula.eval_all_iff _ _).mp target (f.map x)
+    rw [← map_scoped_extend f.map s x] at hx
+    exact ih (Fin.cases x s) hx
+
+/-!
+**Corollary.** If every requirement of a graph theory is universal,
+an induced subgraph of a model also models the theory. In context
+zero there are no values to transport. The source empty assignment
+maps to the target empty assignment, by equality of functions on
+Fin 0. Apply universal reflection to each required sentence.
+-/
+
+theorem graphModels_of_embedding_of_universal
+    {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H)
+    {T : GraphSentence → Prop} (universal : ∀ p, T p → p.Universal)
+    (model : GraphModels H T) : GraphModels G T := by
+  intro p hp
+  have eqEnv : (fun i : Fin 0 => f.map (Fin.elim0 i)) =
+      (Fin.elim0 : Fin 0 → H.Carrier) := by
+    funext i
+    exact Fin.elim0 i
+  apply (universal p hp).eval_of_embedding f Fin.elim0
+  rw [eqEnv]
+  exact model p hp
+
+/-!
+## Exercises and solutions
+
+**Exercise 1.** Which slot represents the first witness in the
+sentence “there exist x and y with an edge from x to y”? Identify its
+fragment and show that this truth need not reflect along embeddings.
+
+**Solution.** In the edge atom, x is in slot one and y is in slot zero.
+The two existential binders and the edge atom exhibit membership in
+the existential fragment. In the two-vertex arrow, false and true
+witness the sentence. The graph on a single isolated vertex embeds at
+false, but contains no edge. The condition on an embedding constrains
+only pairs of vertices in its image.
+
+**Exercise 2.** Show that the opposite direction also fails for
+universal formulas. Use the same embedding.
+
+**Solution.** Require every ordered pair to lack an edge, using two
+universal binders and a negated edge atom. This is universal. The
+isolated graph satisfies it, while the ordered pair false, true
+violates it in the arrow. Losing universal truth when adding vertices
+is consistent with reflecting that truth from a larger graph.
+-/
+
+def someEdgeSentence : GraphSentence := .ex (.ex (.edge 1 0))
+
+def noEdgesSentence : GraphSentence :=
+  (ScopedGraphFormula.all (ScopedGraphFormula.all (.neg (.edge 1 0))))
+
+theorem someEdge_exists_only_in_arrow :
+    someEdgeSentence.Existential ∧ someEdgeSentence.holds arrow ∧
+      ¬ someEdgeSentence.holds isolated := by
+  refine ⟨.bind (.bind (.matrix (.edge 1 0))), ⟨false, true, rfl, rfl⟩, ?_⟩
+  rintro ⟨x, y, h⟩
+  exact h
+
+theorem noEdges_holds_only_in_isolated :
+    noEdgesSentence.Universal ∧ noEdgesSentence.holds isolated ∧
+      ¬ noEdgesSentence.holds arrow := by
+  refine ⟨.bind (.bind (.matrix (.neg (.edge 1 0)))), ?_, ?_⟩
+  · apply (ScopedGraphFormula.eval_all_iff _ _).mpr
+    intro x
+    apply (ScopedGraphFormula.eval_all_iff _ _).mpr
+    intro y h
+    exact h
+  · intro h
+    have h₁ := (ScopedGraphFormula.eval_all_iff _ _).mp h false
+    have h₂ := (ScopedGraphFormula.eval_all_iff _ _).mp h₁ true
+    exact h₂ ⟨rfl, rfl⟩
+
+end MathBooks.ModelTheory
 #print axioms MathBooks.ModelTheory.ScopedGraphFormula.eval_iff_of_surjective
 #print axioms MathBooks.ModelTheory.graphSentence_holds_iff_of_surjective
 #print axioms MathBooks.ModelTheory.graphModels_iff_of_surjective

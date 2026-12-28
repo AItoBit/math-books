@@ -170,7 +170,7 @@ title = "Statistical Inference"
 title = "Proofs"
 
 [modules."MathBooks.ModelTheory"]
-title = "Model Theory — Chapters 1–7"
+title = "Model Theory — Chapters 1–9"
 
 [modules."MathBooks.ModelTheoryCourse"]
 title = "Model Theory — Course and Proof Companion"

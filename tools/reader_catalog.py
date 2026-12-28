@@ -10,7 +10,10 @@ GRADUATE_MODULES = {"ModelTheory": "F8-model-theory", "ModelTheoryCourse": "F8-m
 
 
 # Chapter previews are linked from the Verso landing page.
-PREVIEW_MODULES = {"Proofs": "F1/Proofs-Chapter-1"}
+PREVIEW_MODULES = {
+    "Proofs": "F1/Proofs-Chapter-1",
+    "UndergraduateLogic": "F2/Logic",
+}
 
 
 # The cover title and introduction are editorial. All navigational metadata

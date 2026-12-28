@@ -32,6 +32,7 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.LinearOptimization",
   "MathBooks.Verification",
   "MathBooks.Proofs",
+  "MathBooks.UndergraduateLogic",
   "MathBooks.Probability",
   "MathBooks.Topology",
   "MathBooks.Loops",
@@ -173,3 +174,6 @@ title = "Model Theory — Chapters 1–7"
 
 [modules."MathBooks.ModelTheoryCourse"]
 title = "Model Theory — Course and Proof Companion"
+
+[modules."MathBooks.UndergraduateLogic"]
+title = "Logic"

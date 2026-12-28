@@ -16,11 +16,14 @@ introduce arbitrary one-sorted signatures, establish atomic invariance,
 prove that isomorphisms preserve and reflect quantified truth, and
 define satisfaction and consequence for closed graph sentences. Chapter 9
 proves existential preservation and universal reflection under graph
-embeddings, with a counterexample for each converse.
+embeddings, with a counterexample for each converse. It also proves that
+negating an existential or universal prefix yields an equivalent formula in
+the opposite fragment. The current PDF preview has 39 pages.
 
 - [Lean 4 source](../../../MathBooks/ModelTheory.lean)
 - [PDF draft](ModelTheory.pdf)
 - [EPUB draft](ModelTheory.epub)
+- [Proof correspondence inventory](ProofInventory.md)
 - [Editorial standards](../../EDITORIAL.md)
 
 The remaining development includes theories over arbitrary signatures, compactness,

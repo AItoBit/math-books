@@ -1489,6 +1489,11 @@ theorem vertex_and_no_loop_satisfiable :
     obtain ⟨x, hx⟩ := (loopSentence_holds_iff isolated).mp h
     exact hx
 
+theorem isolated_refutes_every_vertex_has_loop :
+    ¬ GraphSentence.holds isolated (.neg (.ex (.neg (.edge 0 0)))) := by
+  intro everyVertex
+  exact everyVertex ⟨(), fun edge => edge⟩
+
 /-!
 ## Transporting theories along graph isomorphisms
 
@@ -1806,8 +1811,116 @@ theorem noEdges_holds_only_in_isolated :
     have h₂ := (ScopedGraphFormula.eval_all_iff _ _).mp h₁ true
     exact h₂ ⟨rfl, rfl⟩
 
+
+/-!
+## Negating a quantifier prefix
+
+“The graph has no edges” and “the graph has an edge” describe the
+same test with opposite outcomes. The first property has a universal
+prefix and the second has an existential prefix. The difference comes
+from how a negation crosses a binder: to refute that every vertex works,
+find a vertex that fails; to refute that some vertex works, show that
+every vertex fails. In both cases leave the order of the bound variables
+unchanged. Only the kind of each binder and the sign of the final
+quantifier-free matrix change.
+
+**Theorem.** Given an existential formula in context n, there is a
+universal formula in the same context whose truth is equivalent to
+failure of the given formula. One formula works uniformly for all
+graphs in the chosen carrier universe and all assignments.
+
+**Proof.** Induct on the existential prefix. At the matrix, ordinary
+negation remains quantifier-free and gives exactly the desired truth
+condition. At a binder, take the universal formula supplied by induction
+for the body and bind its new variable universally. If the original
+existential is false, no assignment extended by one vertex can satisfy
+its body. Each extension therefore satisfies the new body. Conversely,
+if the new body holds for every vertex, any witness for the original
+existential contradicts the equivalence at that witness. The graph and
+assignment enter only after the new formula has been chosen.
+-/
+
+theorem ScopedGraphFormula.Existential.negation_universal
+    {n : Nat} {p : ScopedGraphFormula n} (hp : p.Existential) :
+    ∃ q : ScopedGraphFormula n, q.Universal ∧
+      ∀ (G : Digraph.{u}) (s : Fin n → G.Carrier), q.eval G s ↔ ¬ p.eval G s := by
+  induction hp with
+  | matrix h =>
+    exact ⟨_, .matrix (.neg h), fun _ _ => Iff.rfl⟩
+  | bind h ih =>
+    obtain ⟨q, hq, equiv⟩ := ih
+    refine ⟨q.all, .bind hq, fun G s => ?_⟩
+    rw [ScopedGraphFormula.eval_all_iff]
+    constructor
+    · intro hforall hex
+      obtain ⟨x, hx⟩ := hex
+      exact (equiv G (Fin.cases x s)).mp (hforall x) hx
+    · intro hnot x
+      exact (equiv G (Fin.cases x s)).mpr (fun hx => hnot ⟨x, hx⟩)
+
+/-!
+**Theorem.** Given a universal formula in context n, there is an
+existential formula in that context whose truth is equivalent to
+failure of the given formula, uniformly in the graph and assignment.
+
+**Proof.** At the matrix again take its negation. At a universal
+binder, the induction hypothesis identifies failure of the body at a
+particular vertex with truth of the new body there. A witness for the
+new existential formula is therefore a counterexample to the original
+universal. For the reverse implication, suppose there is no such witness.
+Then for every vertex the original body cannot fail, since a failure
+would give a witness via the induction hypothesis. Classical
+double-negation elimination yields truth of the original body at each
+vertex, contradicting failure of the universal formula.
+-/
+
+theorem ScopedGraphFormula.Universal.negation_existential
+    {n : Nat} {p : ScopedGraphFormula n} (hp : p.Universal) :
+    ∃ q : ScopedGraphFormula n, q.Existential ∧
+      ∀ (G : Digraph.{u}) (s : Fin n → G.Carrier), q.eval G s ↔ ¬ p.eval G s := by
+  induction hp with
+  | matrix h =>
+    exact ⟨_, .matrix (.neg h), fun _ _ => Iff.rfl⟩
+  | @bind n p hp ih =>
+    obtain ⟨q, hq, equiv⟩ := ih
+    refine ⟨.ex q, .bind hq, fun G s => ?_⟩
+    change (∃ x, q.eval G (Fin.cases x s)) ↔ ¬ p.all.eval G s
+    rw [ScopedGraphFormula.eval_all_iff]
+    constructor
+    · rintro ⟨x, hx⟩ hforall
+      exact (equiv G (Fin.cases x s)).mp hx (hforall x)
+    · intro hnot
+      apply Classical.byContradiction
+      intro noWitness
+      apply hnot
+      intro x
+      exact Classical.byContradiction (fun hn =>
+        noWitness ⟨x, (equiv G (Fin.cases x s)).mpr hn⟩)
+
+/-!
+**Exercise.** Prove that having an edge and having no edges are
+complementary in every graph, including the empty graph.
+
+**Solution.** A witness pair for the edge contradicts the assertion
+that every pair fails the edge test. Conversely, if there is no witness
+pair, pick any two vertices. An edge between them would give a witness
+pair, so the edge test must fail. The second argument also establishes
+the assertion when there is no pair to choose, because the nested
+universal is then vacuously true.
+-/
+
+theorem noEdges_holds_iff_not_someEdge (G : Digraph.{u}) :
+    noEdgesSentence.holds G ↔ ¬ someEdgeSentence.holds G := by
+  constructor
+  · intro h
+    rintro ⟨x, y, hedge⟩
+    have hx := (ScopedGraphFormula.eval_all_iff _ _).mp h x
+    exact (ScopedGraphFormula.eval_all_iff _ _).mp hx y hedge
+  · intro h
+    apply (ScopedGraphFormula.eval_all_iff _ _).mpr
+    intro x
+    apply (ScopedGraphFormula.eval_all_iff _ _).mpr
+    intro y hedge
+    exact h ⟨x, y, hedge⟩
+
 end MathBooks.ModelTheory
-#print axioms MathBooks.ModelTheory.ScopedGraphFormula.eval_iff_of_surjective
-#print axioms MathBooks.ModelTheory.graphSentence_holds_iff_of_surjective
-#print axioms MathBooks.ModelTheory.graphModels_iff_of_surjective
-#print axioms MathBooks.ModelTheory.graphEntails_refuted_at_isomorphic_copy

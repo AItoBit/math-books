@@ -1,6 +1,6 @@
-Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-3d93589d914dc77e1f4e5c9a10b45cc6c58e7d00c875e02f46fb460cee130312
-Checked declarations: 13
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+9a2667b24d701f019844444449a29b2693a93347cfa404779898a5e553d82e2a
+Checked declarations: 429
 'F23.sectionLaw' does not depend on any axioms
 'F23.itinerary' does not depend on any axioms
 'F23.comparison' does not depend on any axioms
@@ -14,3 +14,419 @@ Checked declarations: 13
 'F23.fromFibers' does not depend on any axioms
 'F23.toFibers' does not depend on any axioms
 'F23.total' does not depend on any axioms
+'F23.depReverse' does not depend on any axioms
+'F23.depJoin' does not depend on any axioms
+'F23.depLiftEnd' does not depend on any axioms
+'F23.depPairCriterion' does not depend on any axioms
+'F23.depOneFiber' depends on axioms: [propext]
+'F23.depRecord' does not depend on any axioms
+'F23.depLostEntry' depends on axioms: [propext]
+'F23.depMapChain' does not depend on any axioms
+'F23.depNatural' does not depend on any axioms
+'F23.depReadEdge' does not depend on any axioms
+'F23.depContext' does not depend on any axioms
+'F23.depTwoReturns' does not depend on any axioms
+'F23.depPatch' does not depend on any axioms
+'F23.depUnequalReturns' does not depend on any axioms
+'F23.depByValues' depends on axioms: [Quot.sound]
+'F23.depExtRound' depends on axioms: [Quot.sound]
+'F23.depWeakExt' depends on axioms: [Quot.sound]
+'F23.depTranslate' depends on axioms: [Quot.sound]
+'F23.depReindex' depends on axioms: [Quot.sound]
+'F23.depTransportDomain' does not depend on any axioms
+'F23.depTransportEndo' depends on axioms: [Quot.sound]
+'F23.depWithPoint' does not depend on any axioms
+'F23.depNativeLevel' does not depend on any axioms
+'F23.depSeparate' does not depend on any axioms
+'F23.depAllSealed' depends on axioms: [Quot.sound]
+'F23.depSupportRule' depends on axioms: [Quot.sound]
+'F23.depConstantTest' depends on axioms: [Quot.sound]
+'F23.depNoRecovery' depends on axioms: [Quot.sound]
+'F23.depPairSeal' depends on axioms: [Quot.sound]
+'F23.depCancellation' does not depend on any axioms
+'F23.depUniquePreimage' does not depend on any axioms
+'F23.depTwoCertificates' depends on axioms: [Quot.sound]
+'F23.depImageProjection' depends on axioms: [Quot.sound]
+'F23.depImageFactor' depends on axioms: [Quot.sound]
+'F23.depDiagonal' depends on axioms: [Quot.sound]
+'F23.depForced' depends on axioms: [Quot.sound]
+'F23.depBased' does not depend on any axioms
+'F23.depRecenter' does not depend on any axioms
+'F23.depProjected' does not depend on any axioms
+'F23.depComparison' does not depend on any axioms
+'F23.depEnough' does not depend on any axioms
+'F23.depCriterion' does not depend on any axioms
+'F23.depObstruction' depends on axioms: [propext]
+'F23.depAtOrigin' does not depend on any axioms
+'F23.depRecoverSection' depends on axioms: [Quot.sound]
+'F23.depIndependent' depends on axioms: [Quot.sound]
+'F23.depDetect' does not depend on any axioms
+'F23.depCombinedRule' does not depend on any axioms
+'F23.depPropositional' depends on axioms: [propext]
+'F23.depBooleanFailure' depends on axioms: [propext]
+'F23.uaTwoReports' does not depend on any axioms
+'F23.uaThinProjection' does not depend on any axioms
+'F23.uaKeepInput' does not depend on any axioms
+'F23.uaAgainst' does not depend on any axioms
+'F23.uaTwoChoices' does not depend on any axioms
+'F23.uaDiscreteValue' does not depend on any axioms
+'F23.uaSectionOnly' does not depend on any axioms
+'F23.uaDetect' does not depend on any axioms
+'F23.uaTriangleAt' does not depend on any axioms
+'F23.uaIntegerFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.uaRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.uaIncompatible' does not depend on any axioms
+'F23.uaExtensionLaw' does not depend on any axioms
+'F23.uaUniqueExtension' depends on axioms: [Quot.sound]
+'F23.uaLogical' does not depend on any axioms
+'F23.uaFixedTarget' does not depend on any axioms
+'F23.uaRetract' does not depend on any axioms
+'F23.uaReturnSection' does not depend on any axioms
+'F23.uaWeakConclusion' does not depend on any axioms
+'F23.uaPairOutputs' does not depend on any axioms
+'F23.uaNoFixed' does not depend on any axioms
+'F23.uaNoChoice' does not depend on any axioms
+'F23.uaLabelledChoice' does not depend on any axioms
+'F23.uaCentralizer' depends on axioms: [Quot.sound]
+'F23.uaAllMaps' depends on axioms: [Quot.sound]
+'F23.uaSubtypeLaw' does not depend on any axioms
+'F23.uaMapLift' depends on axioms: [Quot.sound]
+'F23.uaMarkMatters' does not depend on any axioms
+'F23.uaRestrictIso' does not depend on any axioms
+'F23.grpCancelTail' does not depend on any axioms
+'F23.grpCancelHead' does not depend on any axioms
+'F23.grpReverseUnique' does not depend on any axioms
+'F23.grpDoubleTurn' does not depend on any axioms
+'F23.grpReverseOrder' does not depend on any axioms
+'F23.grpConjProduct' does not depend on any axioms
+'F23.grpConjUndo' does not depend on any axioms
+'F23.grpActReturn' does not depend on any axioms
+'F23.grpActRecover' does not depend on any axioms
+'F23.grpActSolve' does not depend on any axioms
+'F23.grpDifference' depends on axioms: [propext]
+'F23.grpRoutes' depends on axioms: [propext]
+'F23.grpMapSection' does not depend on any axioms
+'F23.grpReflectSection' does not depend on any axioms
+'F23.grpOnto' does not depend on any axioms
+'F23.grpDetect' does not depend on any axioms
+'F23.grpCriterion' depends on axioms: [Classical.choice]
+'F23.grpGivenCenters' does not depend on any axioms
+'F23.grpIsoExt' depends on axioms: [Quot.sound]
+'F23.grpReadPath' depends on axioms: [Quot.sound]
+'F23.grpStationary' depends on axioms: [propext, Quot.sound]
+'F23.grpIsoLaws' depends on axioms: [Quot.sound]
+'F23.grpIsoReturns' depends on axioms: [Quot.sound]
+'F23.grpBeta' depends on axioms: [Quot.sound]
+'F23.grpUniverse' depends on axioms: [Quot.sound]
+'F23.grpTagRun' depends on axioms: [Quot.sound]
+'F23.grpTagPoint' depends on axioms: [Quot.sound]
+'F23.grpJoinCert' does not depend on any axioms
+'F23.grpReturnCert' does not depend on any axioms
+'F23.grpLiftRoute' does not depend on any axioms
+'F23.grpProjectInjective' does not depend on any axioms
+'F23.grpStabilizer' does not depend on any axioms
+'F23.grpPointedUniverse' depends on axioms: [Quot.sound]
+'F23.grpYonedaEval' does not depend on any axioms
+'F23.grpYonedaBuild' does not depend on any axioms
+'F23.grpYonedaUnique' depends on axioms: [Quot.sound]
+'F23.grpDiaryCenter' does not depend on any axioms
+'F23.grpFromOrigin' does not depend on any axioms
+'F23.grpBasedElim' does not depend on any axioms
+'F23.grpBasedUnique' depends on axioms: [Quot.sound]
+'F23.grpOpposite' does not depend on any axioms
+'F23.grpBitClass' depends on axioms: [Quot.sound]
+'F23.grpLoopCount' depends on axioms: [Quot.sound]
+'F23.grpParity' depends on axioms: [Quot.sound]
+'F23.grpMarkedLoop' depends on axioms: [Quot.sound]
+'F23.grpNoLabel' does not depend on any axioms
+'F23.grpDifferentInputs' depends on axioms: [Quot.sound]
+'F23.grpUnitAuto' depends on axioms: [Quot.sound]
+'F23.grpTooFew' depends on axioms: [Quot.sound]
+'F23.grpTooMany' depends on axioms: [Quot.sound]
+'F23.grpCountTrap' depends on axioms: [Quot.sound]
+'F23.grpEvaluationWorks' depends on axioms: [Quot.sound]
+'F23.grpSectionTest' depends on axioms: [Quot.sound]
+'F23.grpEvalFixed' does not depend on any axioms
+'F23.grpRouteChoices' depends on axioms: [propext, Quot.sound]
+'F23.grpGlue' depends on axioms: [propext]
+'F23.grpReglue' depends on axioms: [Quot.sound]
+'F23.grpDescent' depends on axioms: [propext, Quot.sound]
+'F23.grpShiftFixed' depends on axioms: [propext]
+'F23.grpDetermine' depends on axioms: [Quot.sound]
+'F23.strCancel' does not depend on any axioms
+'F23.strIsoExt' depends on axioms: [Quot.sound]
+'F23.strSquare' depends on axioms: [Quot.sound]
+'F23.strMissingLabel' does not depend on any axioms
+'F23.strScale' does not depend on any axioms
+'F23.strLibrary' depends on axioms: [propext, Quot.sound]
+'F23.strFixed' does not depend on any axioms
+'F23.strTableTest' depends on axioms: [propext, Quot.sound]
+'F23.strDecoder' depends on axioms: [propext, Quot.sound]
+'F23.strRebracket' depends on axioms: [propext, Quot.sound]
+'F23.strSemiTest' depends on axioms: [propext, Quot.sound]
+'F23.strOneUnit' does not depend on any axioms
+'F23.strUnitImage' does not depend on any axioms
+'F23.strNonunital' does not depend on any axioms
+'F23.strRoundTrips' depends on axioms: [Quot.sound]
+'F23.strActionIso' depends on axioms: [Quot.sound]
+'F23.strProduct' does not depend on any axioms
+'F23.strLiftComp' does not depend on any axioms
+'F23.strReverseTest' depends on axioms: [Quot.sound]
+'F23.strDescent' depends on axioms: [Quot.sound]
+'F23.strRestrict' does not depend on any axioms
+'F23.strOnlyForward' does not depend on any axioms
+'F23.strPrinciple' does not depend on any axioms
+'F23.strSemiAction' depends on axioms: [propext, Quot.sound]
+'F23.strSemiPaths' depends on axioms: [propext, Quot.sound]
+'F23.strTwoLoops' does not depend on any axioms
+'F23.strClockAction' depends on axioms: [propext, Quot.sound]
+'F23.strSeparate' does not depend on any axioms
+'F23.strOrbit' does not depend on any axioms
+'F23.strInitial' depends on axioms: [Quot.sound]
+'F23.strRigid' depends on axioms: [Quot.sound]
+'F23.strInvisible' does not depend on any axioms
+'F23.strFuture' does not depend on any axioms
+'F23.strLostBit' does not depend on any axioms
+'F23.strKernelMap' does not depend on any axioms
+'F23.strFactor' does not depend on any axioms
+'F23.strReadMap' does not depend on any axioms
+'F23.strIndependent' depends on axioms: [Quot.sound]
+'F23.strExistence' depends on axioms: [Classical.choice, Quot.sound]
+'F23.strClockInverse' does not depend on any axioms
+'F23.strReturnMap' does not depend on any axioms
+'F23.strClassify' depends on axioms: [Classical.choice, Quot.sound]
+'F23.strUniqueClock' depends on axioms: [Classical.choice, Quot.sound]
+'F23.strQuotReading' depends on axioms: [Quot.sound]
+'F23.strRealize' depends on axioms: [propext, Quot.sound]
+'F23.strHiddenState' depends on axioms: [propext]
+'F23.strIterate' does not depend on any axioms
+'F23.strPeriod' depends on axioms: [Quot.sound]
+'F23.strStepIso' depends on axioms: [Quot.sound]
+'F23.strReachSym' does not depend on any axioms
+'F23.strSymmetry' depends on axioms: [Classical.choice, Quot.sound]
+'F23.strAbelian' depends on axioms: [Quot.sound]
+'F23.strNoShift' depends on axioms: [Quot.sound]
+'F23.cirJoin' does not depend on any axioms
+'F23.cirCancel' does not depend on any axioms
+'F23.cirDetour' does not depend on any axioms
+'F23.cirUndo' depends on axioms: [propext]
+'F23.cirRecover' depends on axioms: [propext]
+'F23.cirParityTest' does not depend on any axioms
+'F23.cirTranslation' depends on axioms: [propext]
+'F23.cirAdditive' depends on axioms: [propext]
+'F23.cirNegative' depends on axioms: [propext, Quot.sound]
+'F23.cirObservers' depends on axioms: [propext, Quot.sound]
+'F23.cirUniqueTrace' depends on axioms: [propext]
+'F23.cirBadTrace' depends on axioms: [propext]
+'F23.cirCopies' depends on axioms: [propext, Quot.sound]
+'F23.cirAttain' depends on axioms: [propext, Quot.sound]
+'F23.cirHeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.cirSound' does not depend on any axioms
+'F23.cirInvariant' depends on axioms: [propext]
+'F23.cirSeparate' depends on axioms: [propext, Quot.sound]
+'F23.cirOneStep' depends on axioms: [propext, Quot.sound]
+'F23.cirNormal' depends on axioms: [propext, Quot.sound]
+'F23.cirClassify' depends on axioms: [propext, Quot.sound]
+'F23.cirAllTests' depends on axioms: [propext, Quot.sound]
+'F23.cirCoordinates' depends on axioms: [propext, Quot.sound]
+'F23.cirProduct' depends on axioms: [propext, Quot.sound]
+'F23.cirExchange' depends on axioms: [propext, Quot.sound]
+'F23.cirActionLaw' depends on axioms: [propext, Quot.sound]
+'F23.cirBackwards' does not depend on any axioms
+'F23.cirEquivRun' does not depend on any axioms
+'F23.cirFreeOrbit' depends on axioms: [propext, Quot.sound]
+'F23.cirDeck' depends on axioms: [propext, Quot.sound]
+'F23.cirFixed' does not depend on any axioms
+'F23.cirNoSection' depends on axioms: [propext, Quot.sound]
+'F23.cirInRange' depends on axioms: [propext, Quot.sound]
+'F23.cirReductionLaw' depends on axioms: [propext, Quot.sound]
+'F23.cirFiniteLift' depends on axioms: [propext, Quot.sound]
+'F23.cirClosed' depends on axioms: [propext, Quot.sound]
+'F23.cirReach' depends on axioms: [propext, Quot.sound]
+'F23.cirNecessary' depends on axioms: [propext, Quot.sound]
+'F23.cirNested' depends on axioms: [propext]
+'F23.cirDialMap' depends on axioms: [propext, Quot.sound]
+'F23.cirTwoDials' depends on axioms: [propext, Quot.sound]
+'F23.cirResidueTest' depends on axioms: [propext, Quot.sound]
+'F23.catIsomExt' does not depend on any axioms
+'F23.catNativeSkeletal' does not depend on any axioms
+'F23.catNativeUnique' does not depend on any axioms
+'F23.catNativeBuild' does not depend on any axioms
+'F23.catOneObject' depends on axioms: [Quot.sound]
+'F23.catMoveDomain' does not depend on any axioms
+'F23.catNatExt' depends on axioms: [Quot.sound]
+'F23.catGeneric' does not depend on any axioms
+'F23.catYoneda' depends on axioms: [Quot.sound]
+'F23.catInduceMap' does not depend on any axioms
+'F23.catEmbedding' depends on axioms: [Quot.sound]
+'F23.catRecoverIso' does not depend on any axioms
+'F23.catThinIso' does not depend on any axioms
+'F23.catAntiTest' does not depend on any axioms
+'F23.catMutualLaws' does not depend on any axioms
+'F23.catRankSame' does not depend on any axioms
+'F23.catRankFailure' does not depend on any axioms
+'F23.catObserve' does not depend on any axioms
+'F23.catBadReport' does not depend on any axioms
+'F23.catClosed' does not depend on any axioms
+'F23.catLowerYoneda' does not depend on any axioms
+'F23.catProfileOrder' does not depend on any axioms
+'F23.catProfileEqual' depends on axioms: [propext, Quot.sound]
+'F23.catCompleteAnti' depends on axioms: [propext, Quot.sound]
+'F23.catWeak' does not depend on any axioms
+'F23.catExtraObject' does not depend on any axioms
+'F23.catRankImage' depends on axioms: [propext, Quot.sound]
+'F23.catWellDefined' depends on axioms: [propext, Quot.sound]
+'F23.catOnImages' depends on axioms: [Quot.sound]
+'F23.catOrderOnImages' does not depend on any axioms
+'F23.catCheckMono' does not depend on any axioms
+'F23.catDescendBeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.catExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.catUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.catNoRetraction' depends on axioms: [propext, Quot.sound]
+'F23.catUnitTest' depends on axioms: [propext, Quot.sound]
+'F23.catOrderInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.catTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.catMapComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.catComposeComplete' depends on axioms: [Quot.sound]
+'F23.torCoordinates' does not depend on any axioms
+'F23.torFree' does not depend on any axioms
+'F23.torStationary' does not depend on any axioms
+'F23.torTriangle' does not depend on any axioms
+'F23.torReversal' does not depend on any axioms
+'F23.torRegularLaws' does not depend on any axioms
+'F23.torAfter' does not depend on any axioms
+'F23.torBasedMap' does not depend on any axioms
+'F23.torReconstruct' depends on axioms: [Quot.sound]
+'F23.torMeasure' depends on axioms: [Quot.sound]
+'F23.torAutomatic' depends on axioms: [Quot.sound]
+'F23.torBackward' does not depend on any axioms
+'F23.torConjugate' does not depend on any axioms
+'F23.torArrowExt' depends on axioms: [Quot.sound]
+'F23.torConnected' depends on axioms: [Quot.sound]
+'F23.torChosenOrigin' depends on axioms: [Quot.sound]
+'F23.torTranslation' does not depend on any axioms
+'F23.torDeloop' depends on axioms: [Quot.sound]
+'F23.torPointedLoop' depends on axioms: [Quot.sound]
+'F23.torTransfer' does not depend on any axioms
+'F23.torCocycleLaw' does not depend on any axioms
+'F23.torReverseRoute' does not depend on any axioms
+'F23.torReadBack' does not depend on any axioms
+'F23.torZeroTest' does not depend on any axioms
+'F23.torCorrection' does not depend on any axioms
+'F23.torModels' does not depend on any axioms
+'F23.torChooseModel' depends on axioms: [Classical.choice]
+'F23.torExtendGauge' depends on axioms: [Quot.sound]
+'F23.torReadGauge' does not depend on any axioms
+'F23.torUnitValues' depends on axioms: [Quot.sound]
+'F23.torGaugeIso' depends on axioms: [Classical.choice, Quot.sound]
+'F23.torComposeGauge' does not depend on any axioms
+'F23.torMatching' does not depend on any axioms
+'F23.torPropagate' does not depend on any axioms
+'F23.torSpreadLaw' does not depend on any axioms
+'F23.torSingleRoom' depends on axioms: [Quot.sound]
+'F23.torHolonomy' depends on axioms: [Quot.sound]
+'F23.torNoSection' depends on axioms: [Quot.sound]
+'F23.torDistinctBundles' depends on axioms: [Quot.sound]
+'F23.logiRearrange' depends on axioms: [Quot.sound]
+'F23.logiEvidence' depends on axioms: [Quot.sound]
+'F23.logiFromPicker' does not depend on any axioms
+'F23.logiTwoKeys' does not depend on any axioms
+'F23.logiChooseFiber' does not depend on any axioms
+'F23.logiChoiceIff' does not depend on any axioms
+'F23.logiNoKeys' depends on axioms: [Quot.sound]
+'F23.logiBit' does not depend on any axioms
+'F23.logiStableLaws' does not depend on any axioms
+'F23.logiTwice' does not depend on any axioms
+'F23.logiClassicalIff' does not depend on any axioms
+'F23.logiFound' depends on axioms: [propext]
+'F23.logiAbsent' depends on axioms: [propext, Quot.sound]
+'F23.logiBounded' depends on axioms: [propext, Quot.sound]
+'F23.logiOrder' depends on axioms: [propext]
+'F23.logiIgnore' does not depend on any axioms
+'F23.logiWeaker' does not depend on any axioms
+'F23.logiAtUnit' does not depend on any axioms
+'F23.logiPrepend' does not depend on any axioms
+'F23.logiHedberg' does not depend on any axioms
+'F23.logiDecisions' does not depend on any axioms
+'F23.logiLoopTest' does not depend on any axioms
+'F23.logiMeet' does not depend on any axioms
+'F23.logiCoincide' depends on axioms: [propext, Quot.sound]
+'F23.logiRead' depends on axioms: [propext, Quot.sound]
+'F23.logiPairIff' depends on axioms: [propext, Quot.sound]
+'F23.logiSubsetChoice' does not depend on any axioms
+'F23.logiOverlap' does not depend on any axioms
+'F23.logiDiaconescu' depends on axioms: [propext, Quot.sound]
+'F23.logiSingleMap' depends on axioms: [propext, Quot.sound]
+'F23.logiWithTest' does not depend on any axioms
+'F23.clsSortPack' does not depend on any axioms
+'F23.clsBackOver' does not depend on any axioms
+'F23.clsPackSort' does not depend on any axioms
+'F23.clsMapExt' depends on axioms: [Quot.sound]
+'F23.clsRepair' does not depend on any axioms
+'F23.clsMapEquiv' depends on axioms: [Quot.sound]
+'F23.clsComposeMaps' does not depend on any axioms
+'F23.clsSquare' does not depend on any axioms
+'F23.clsPullPoint' does not depend on any axioms
+'F23.clsPullback' depends on axioms: [Quot.sound]
+'F23.clsLiftUnique' depends on axioms: [Quot.sound]
+'F23.clsPullFiber' does not depend on any axioms
+'F23.clsPaste' does not depend on any axioms
+'F23.clsPullId' depends on axioms: [Quot.sound]
+'F23.clsGenericSquare' does not depend on any axioms
+'F23.clsDisplay' does not depend on any axioms
+'F23.clsRequestExt' depends on axioms: [Quot.sound]
+'F23.clsGenericPull' depends on axioms: [Quot.sound]
+'F23.clsClassify' does not depend on any axioms
+'F23.clsNativeGap' does not depend on any axioms
+'F23.clsIsoExt' depends on axioms: [Quot.sound]
+'F23.clsPayload' does not depend on any axioms
+'F23.clsRecoverPair' does not depend on any axioms
+'F23.clsRecoverInv' does not depend on any axioms
+'F23.clsPathComparison' depends on axioms: [Quot.sound]
+'F23.clsPathCompose' does not depend on any axioms
+'F23.clsExchangeFound' depends on axioms: [Quot.sound]
+'F23.clsSubstitution' does not depend on any axioms
+'F23.modlMapping' depends on axioms: [Quot.sound]
+'F23.modlGenerators' depends on axioms: [Quot.sound]
+'F23.modlCompose' depends on axioms: [propext, Quot.sound]
+'F23.modlIdentity' depends on axioms: [Quot.sound]
+'F23.modlRecognize' depends on axioms: [Quot.sound]
+'F23.modlSupportClosure' depends on axioms: [Quot.sound]
+'F23.modlTwoPoint' depends on axioms: [Quot.sound]
+'F23.modlLift' depends on axioms: [Quot.sound]
+'F23.modlCoverTest' does not depend on any axioms
+'F23.modlEmbeddingTest' depends on axioms: [Quot.sound]
+'F23.modlLeftClass' depends on axioms: [Quot.sound]
+'F23.modlRightClass' depends on axioms: [Quot.sound]
+'F23.modlCompare' depends on axioms: [Quot.sound]
+'F23.modlImageUnique' depends on axioms: [Quot.sound]
+'F23.modlPullExt' does not depend on any axioms
+'F23.modlUniversal' depends on axioms: [Quot.sound]
+'F23.modlFiberChange' does not depend on any axioms
+'F23.modlPullCover' depends on axioms: [Quot.sound]
+'F23.modlPullEmbed' does not depend on any axioms
+'F23.modlHitCover' depends on axioms: [Quot.sound]
+'F23.modlImageChange' depends on axioms: [Quot.sound]
+'F23.modlComparisonUnique' depends on axioms: [Quot.sound]
+'F23.modlGlobalTest' depends on axioms: [Quot.sound]
+'F23.modlCoverInverted' depends on axioms: [Quot.sound]
+'F23.modlBlind' depends on axioms: [Quot.sound]
+'F23.modlProbe' depends on axioms: [Classical.choice, Quot.sound]
+'F23.modlStableTest' depends on axioms: [Classical.choice, Quot.sound]
+'F23.modlRecover' depends on axioms: [Classical.choice, Quot.sound]
+'F23.modlDisjoint' depends on axioms: [Quot.sound]
+'F23.modlNotLex' depends on axioms: [Quot.sound]
+'F23.boxUnique' does not depend on any axioms
+'F23.boxAct' does not depend on any axioms
+'F23.boxPaste' does not depend on any axioms
+'F23.boxTwoBits' depends on axioms: [Quot.sound]
+'F23.glueObservation' does not depend on any axioms
+'F23.glueEnd' depends on axioms: [Quot.sound]
+'F23.glueCommon' depends on axioms: [Quot.sound]
+'F23.glueMiddle' depends on axioms: [Quot.sound]
+'F23.seenIso' depends on axioms: [Quot.sound]
+'F23.seenArrow' depends on axioms: [Quot.sound]
+'F23.seenBit' depends on axioms: [propext, Quot.sound]
+'F23.seenThree' does not depend on any axioms
+'F23.seenOmitOne' depends on axioms: [Quot.sound]
+'F23.seenPostprocess' does not depend on any axioms

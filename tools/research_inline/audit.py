@@ -36,9 +36,9 @@ def check(src):
         results[name] = deps
     report = {"source_sha256": hashlib.sha256(src.encode()).hexdigest(),
               "lean": expected, "theorems":len(names), "dependencies":results}
-    Path("audit.json").write_text(json.dumps(report, indent=2) + "\n")
+    Path("audit.json").write_text(json.dumps(report, indent=2) + "\n", newline="\n")
     print(f"Lean {expected} checked {len(results)} declarations")
-    Path("axioms.txt").write_text(ver+"\n"+report["source_sha256"]+f"\nChecked declarations: {len(names)}\n"+run.stdout)
+    Path("axioms.txt").write_text(ver+"\n"+report["source_sha256"]+f"\nChecked declarations: {len(names)}\n"+run.stdout, newline="\n")
     return report
 
 if __name__ == "__main__":

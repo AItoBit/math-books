@@ -1,7 +1,7 @@
 {
-  "source_sha256": "3d93589d914dc77e1f4e5c9a10b45cc6c58e7d00c875e02f46fb460cee130312",
+  "source_sha256": "9a2667b24d701f019844444449a29b2693a93347cfa404779898a5e553d82e2a",
   "lean": "4.36.0",
-  "theorems": 13,
+  "theorems": 429,
   "dependencies": {
     "F23.sectionLaw": [],
     "F23.itinerary": [],
@@ -24,6 +24,926 @@
     ],
     "F23.fromFibers": [],
     "F23.toFibers": [],
-    "F23.total": []
+    "F23.total": [],
+    "F23.depReverse": [],
+    "F23.depJoin": [],
+    "F23.depLiftEnd": [],
+    "F23.depPairCriterion": [],
+    "F23.depOneFiber": [
+      "propext"
+    ],
+    "F23.depRecord": [],
+    "F23.depLostEntry": [
+      "propext"
+    ],
+    "F23.depMapChain": [],
+    "F23.depNatural": [],
+    "F23.depReadEdge": [],
+    "F23.depContext": [],
+    "F23.depTwoReturns": [],
+    "F23.depPatch": [],
+    "F23.depUnequalReturns": [],
+    "F23.depByValues": [
+      "Quot.sound"
+    ],
+    "F23.depExtRound": [
+      "Quot.sound"
+    ],
+    "F23.depWeakExt": [
+      "Quot.sound"
+    ],
+    "F23.depTranslate": [
+      "Quot.sound"
+    ],
+    "F23.depReindex": [
+      "Quot.sound"
+    ],
+    "F23.depTransportDomain": [],
+    "F23.depTransportEndo": [
+      "Quot.sound"
+    ],
+    "F23.depWithPoint": [],
+    "F23.depNativeLevel": [],
+    "F23.depSeparate": [],
+    "F23.depAllSealed": [
+      "Quot.sound"
+    ],
+    "F23.depSupportRule": [
+      "Quot.sound"
+    ],
+    "F23.depConstantTest": [
+      "Quot.sound"
+    ],
+    "F23.depNoRecovery": [
+      "Quot.sound"
+    ],
+    "F23.depPairSeal": [
+      "Quot.sound"
+    ],
+    "F23.depCancellation": [],
+    "F23.depUniquePreimage": [],
+    "F23.depTwoCertificates": [
+      "Quot.sound"
+    ],
+    "F23.depImageProjection": [
+      "Quot.sound"
+    ],
+    "F23.depImageFactor": [
+      "Quot.sound"
+    ],
+    "F23.depDiagonal": [
+      "Quot.sound"
+    ],
+    "F23.depForced": [
+      "Quot.sound"
+    ],
+    "F23.depBased": [],
+    "F23.depRecenter": [],
+    "F23.depProjected": [],
+    "F23.depComparison": [],
+    "F23.depEnough": [],
+    "F23.depCriterion": [],
+    "F23.depObstruction": [
+      "propext"
+    ],
+    "F23.depAtOrigin": [],
+    "F23.depRecoverSection": [
+      "Quot.sound"
+    ],
+    "F23.depIndependent": [
+      "Quot.sound"
+    ],
+    "F23.depDetect": [],
+    "F23.depCombinedRule": [],
+    "F23.depPropositional": [
+      "propext"
+    ],
+    "F23.depBooleanFailure": [
+      "propext"
+    ],
+    "F23.uaTwoReports": [],
+    "F23.uaThinProjection": [],
+    "F23.uaKeepInput": [],
+    "F23.uaAgainst": [],
+    "F23.uaTwoChoices": [],
+    "F23.uaDiscreteValue": [],
+    "F23.uaSectionOnly": [],
+    "F23.uaDetect": [],
+    "F23.uaTriangleAt": [],
+    "F23.uaIntegerFace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.uaRepair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.uaIncompatible": [],
+    "F23.uaExtensionLaw": [],
+    "F23.uaUniqueExtension": [
+      "Quot.sound"
+    ],
+    "F23.uaLogical": [],
+    "F23.uaFixedTarget": [],
+    "F23.uaRetract": [],
+    "F23.uaReturnSection": [],
+    "F23.uaWeakConclusion": [],
+    "F23.uaPairOutputs": [],
+    "F23.uaNoFixed": [],
+    "F23.uaNoChoice": [],
+    "F23.uaLabelledChoice": [],
+    "F23.uaCentralizer": [
+      "Quot.sound"
+    ],
+    "F23.uaAllMaps": [
+      "Quot.sound"
+    ],
+    "F23.uaSubtypeLaw": [],
+    "F23.uaMapLift": [
+      "Quot.sound"
+    ],
+    "F23.uaMarkMatters": [],
+    "F23.uaRestrictIso": [],
+    "F23.grpCancelTail": [],
+    "F23.grpCancelHead": [],
+    "F23.grpReverseUnique": [],
+    "F23.grpDoubleTurn": [],
+    "F23.grpReverseOrder": [],
+    "F23.grpConjProduct": [],
+    "F23.grpConjUndo": [],
+    "F23.grpActReturn": [],
+    "F23.grpActRecover": [],
+    "F23.grpActSolve": [],
+    "F23.grpDifference": [
+      "propext"
+    ],
+    "F23.grpRoutes": [
+      "propext"
+    ],
+    "F23.grpMapSection": [],
+    "F23.grpReflectSection": [],
+    "F23.grpOnto": [],
+    "F23.grpDetect": [],
+    "F23.grpCriterion": [
+      "Classical.choice"
+    ],
+    "F23.grpGivenCenters": [],
+    "F23.grpIsoExt": [
+      "Quot.sound"
+    ],
+    "F23.grpReadPath": [
+      "Quot.sound"
+    ],
+    "F23.grpStationary": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.grpIsoLaws": [
+      "Quot.sound"
+    ],
+    "F23.grpIsoReturns": [
+      "Quot.sound"
+    ],
+    "F23.grpBeta": [
+      "Quot.sound"
+    ],
+    "F23.grpUniverse": [
+      "Quot.sound"
+    ],
+    "F23.grpTagRun": [
+      "Quot.sound"
+    ],
+    "F23.grpTagPoint": [
+      "Quot.sound"
+    ],
+    "F23.grpJoinCert": [],
+    "F23.grpReturnCert": [],
+    "F23.grpLiftRoute": [],
+    "F23.grpProjectInjective": [],
+    "F23.grpStabilizer": [],
+    "F23.grpPointedUniverse": [
+      "Quot.sound"
+    ],
+    "F23.grpYonedaEval": [],
+    "F23.grpYonedaBuild": [],
+    "F23.grpYonedaUnique": [
+      "Quot.sound"
+    ],
+    "F23.grpDiaryCenter": [],
+    "F23.grpFromOrigin": [],
+    "F23.grpBasedElim": [],
+    "F23.grpBasedUnique": [
+      "Quot.sound"
+    ],
+    "F23.grpOpposite": [],
+    "F23.grpBitClass": [
+      "Quot.sound"
+    ],
+    "F23.grpLoopCount": [
+      "Quot.sound"
+    ],
+    "F23.grpParity": [
+      "Quot.sound"
+    ],
+    "F23.grpMarkedLoop": [
+      "Quot.sound"
+    ],
+    "F23.grpNoLabel": [],
+    "F23.grpDifferentInputs": [
+      "Quot.sound"
+    ],
+    "F23.grpUnitAuto": [
+      "Quot.sound"
+    ],
+    "F23.grpTooFew": [
+      "Quot.sound"
+    ],
+    "F23.grpTooMany": [
+      "Quot.sound"
+    ],
+    "F23.grpCountTrap": [
+      "Quot.sound"
+    ],
+    "F23.grpEvaluationWorks": [
+      "Quot.sound"
+    ],
+    "F23.grpSectionTest": [
+      "Quot.sound"
+    ],
+    "F23.grpEvalFixed": [],
+    "F23.grpRouteChoices": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.grpGlue": [
+      "propext"
+    ],
+    "F23.grpReglue": [
+      "Quot.sound"
+    ],
+    "F23.grpDescent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.grpShiftFixed": [
+      "propext"
+    ],
+    "F23.grpDetermine": [
+      "Quot.sound"
+    ],
+    "F23.strCancel": [],
+    "F23.strIsoExt": [
+      "Quot.sound"
+    ],
+    "F23.strSquare": [
+      "Quot.sound"
+    ],
+    "F23.strMissingLabel": [],
+    "F23.strScale": [],
+    "F23.strLibrary": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.strFixed": [],
+    "F23.strTableTest": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.strDecoder": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.strRebracket": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.strSemiTest": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.strOneUnit": [],
+    "F23.strUnitImage": [],
+    "F23.strNonunital": [],
+    "F23.strRoundTrips": [
+      "Quot.sound"
+    ],
+    "F23.strActionIso": [
+      "Quot.sound"
+    ],
+    "F23.strProduct": [],
+    "F23.strLiftComp": [],
+    "F23.strReverseTest": [
+      "Quot.sound"
+    ],
+    "F23.strDescent": [
+      "Quot.sound"
+    ],
+    "F23.strRestrict": [],
+    "F23.strOnlyForward": [],
+    "F23.strPrinciple": [],
+    "F23.strSemiAction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.strSemiPaths": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.strTwoLoops": [],
+    "F23.strClockAction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.strSeparate": [],
+    "F23.strOrbit": [],
+    "F23.strInitial": [
+      "Quot.sound"
+    ],
+    "F23.strRigid": [
+      "Quot.sound"
+    ],
+    "F23.strInvisible": [],
+    "F23.strFuture": [],
+    "F23.strLostBit": [],
+    "F23.strKernelMap": [],
+    "F23.strFactor": [],
+    "F23.strReadMap": [],
+    "F23.strIndependent": [
+      "Quot.sound"
+    ],
+    "F23.strExistence": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "F23.strClockInverse": [],
+    "F23.strReturnMap": [],
+    "F23.strClassify": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "F23.strUniqueClock": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "F23.strQuotReading": [
+      "Quot.sound"
+    ],
+    "F23.strRealize": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.strHiddenState": [
+      "propext"
+    ],
+    "F23.strIterate": [],
+    "F23.strPeriod": [
+      "Quot.sound"
+    ],
+    "F23.strStepIso": [
+      "Quot.sound"
+    ],
+    "F23.strReachSym": [],
+    "F23.strSymmetry": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "F23.strAbelian": [
+      "Quot.sound"
+    ],
+    "F23.strNoShift": [
+      "Quot.sound"
+    ],
+    "F23.cirJoin": [],
+    "F23.cirCancel": [],
+    "F23.cirDetour": [],
+    "F23.cirUndo": [
+      "propext"
+    ],
+    "F23.cirRecover": [
+      "propext"
+    ],
+    "F23.cirParityTest": [],
+    "F23.cirTranslation": [
+      "propext"
+    ],
+    "F23.cirAdditive": [
+      "propext"
+    ],
+    "F23.cirNegative": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirObservers": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirUniqueTrace": [
+      "propext"
+    ],
+    "F23.cirBadTrace": [
+      "propext"
+    ],
+    "F23.cirCopies": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirAttain": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirHeights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirSound": [],
+    "F23.cirInvariant": [
+      "propext"
+    ],
+    "F23.cirSeparate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirOneStep": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirNormal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirClassify": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirAllTests": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirCoordinates": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirProduct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirExchange": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirActionLaw": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirBackwards": [],
+    "F23.cirEquivRun": [],
+    "F23.cirFreeOrbit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirDeck": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirFixed": [],
+    "F23.cirNoSection": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirInRange": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirReductionLaw": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirFiniteLift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirClosed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirReach": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirNecessary": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirNested": [
+      "propext"
+    ],
+    "F23.cirDialMap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirTwoDials": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.cirResidueTest": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.catIsomExt": [],
+    "F23.catNativeSkeletal": [],
+    "F23.catNativeUnique": [],
+    "F23.catNativeBuild": [],
+    "F23.catOneObject": [
+      "Quot.sound"
+    ],
+    "F23.catMoveDomain": [],
+    "F23.catNatExt": [
+      "Quot.sound"
+    ],
+    "F23.catGeneric": [],
+    "F23.catYoneda": [
+      "Quot.sound"
+    ],
+    "F23.catInduceMap": [],
+    "F23.catEmbedding": [
+      "Quot.sound"
+    ],
+    "F23.catRecoverIso": [],
+    "F23.catThinIso": [],
+    "F23.catAntiTest": [],
+    "F23.catMutualLaws": [],
+    "F23.catRankSame": [],
+    "F23.catRankFailure": [],
+    "F23.catObserve": [],
+    "F23.catBadReport": [],
+    "F23.catClosed": [],
+    "F23.catLowerYoneda": [],
+    "F23.catProfileOrder": [],
+    "F23.catProfileEqual": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.catCompleteAnti": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.catWeak": [],
+    "F23.catExtraObject": [],
+    "F23.catRankImage": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.catWellDefined": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.catOnImages": [
+      "Quot.sound"
+    ],
+    "F23.catOrderOnImages": [],
+    "F23.catCheckMono": [],
+    "F23.catDescendBeta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.catExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.catUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.catNoRetraction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.catUnitTest": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.catOrderInverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.catTwice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.catMapComplete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.catComposeComplete": [
+      "Quot.sound"
+    ],
+    "F23.torCoordinates": [],
+    "F23.torFree": [],
+    "F23.torStationary": [],
+    "F23.torTriangle": [],
+    "F23.torReversal": [],
+    "F23.torRegularLaws": [],
+    "F23.torAfter": [],
+    "F23.torBasedMap": [],
+    "F23.torReconstruct": [
+      "Quot.sound"
+    ],
+    "F23.torMeasure": [
+      "Quot.sound"
+    ],
+    "F23.torAutomatic": [
+      "Quot.sound"
+    ],
+    "F23.torBackward": [],
+    "F23.torConjugate": [],
+    "F23.torArrowExt": [
+      "Quot.sound"
+    ],
+    "F23.torConnected": [
+      "Quot.sound"
+    ],
+    "F23.torChosenOrigin": [
+      "Quot.sound"
+    ],
+    "F23.torTranslation": [],
+    "F23.torDeloop": [
+      "Quot.sound"
+    ],
+    "F23.torPointedLoop": [
+      "Quot.sound"
+    ],
+    "F23.torTransfer": [],
+    "F23.torCocycleLaw": [],
+    "F23.torReverseRoute": [],
+    "F23.torReadBack": [],
+    "F23.torZeroTest": [],
+    "F23.torCorrection": [],
+    "F23.torModels": [],
+    "F23.torChooseModel": [
+      "Classical.choice"
+    ],
+    "F23.torExtendGauge": [
+      "Quot.sound"
+    ],
+    "F23.torReadGauge": [],
+    "F23.torUnitValues": [
+      "Quot.sound"
+    ],
+    "F23.torGaugeIso": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "F23.torComposeGauge": [],
+    "F23.torMatching": [],
+    "F23.torPropagate": [],
+    "F23.torSpreadLaw": [],
+    "F23.torSingleRoom": [
+      "Quot.sound"
+    ],
+    "F23.torHolonomy": [
+      "Quot.sound"
+    ],
+    "F23.torNoSection": [
+      "Quot.sound"
+    ],
+    "F23.torDistinctBundles": [
+      "Quot.sound"
+    ],
+    "F23.logiRearrange": [
+      "Quot.sound"
+    ],
+    "F23.logiEvidence": [
+      "Quot.sound"
+    ],
+    "F23.logiFromPicker": [],
+    "F23.logiTwoKeys": [],
+    "F23.logiChooseFiber": [],
+    "F23.logiChoiceIff": [],
+    "F23.logiNoKeys": [
+      "Quot.sound"
+    ],
+    "F23.logiBit": [],
+    "F23.logiStableLaws": [],
+    "F23.logiTwice": [],
+    "F23.logiClassicalIff": [],
+    "F23.logiFound": [
+      "propext"
+    ],
+    "F23.logiAbsent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.logiBounded": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.logiOrder": [
+      "propext"
+    ],
+    "F23.logiIgnore": [],
+    "F23.logiWeaker": [],
+    "F23.logiAtUnit": [],
+    "F23.logiPrepend": [],
+    "F23.logiHedberg": [],
+    "F23.logiDecisions": [],
+    "F23.logiLoopTest": [],
+    "F23.logiMeet": [],
+    "F23.logiCoincide": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.logiRead": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.logiPairIff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.logiSubsetChoice": [],
+    "F23.logiOverlap": [],
+    "F23.logiDiaconescu": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.logiSingleMap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.logiWithTest": [],
+    "F23.clsSortPack": [],
+    "F23.clsBackOver": [],
+    "F23.clsPackSort": [],
+    "F23.clsMapExt": [
+      "Quot.sound"
+    ],
+    "F23.clsRepair": [],
+    "F23.clsMapEquiv": [
+      "Quot.sound"
+    ],
+    "F23.clsComposeMaps": [],
+    "F23.clsSquare": [],
+    "F23.clsPullPoint": [],
+    "F23.clsPullback": [
+      "Quot.sound"
+    ],
+    "F23.clsLiftUnique": [
+      "Quot.sound"
+    ],
+    "F23.clsPullFiber": [],
+    "F23.clsPaste": [],
+    "F23.clsPullId": [
+      "Quot.sound"
+    ],
+    "F23.clsGenericSquare": [],
+    "F23.clsDisplay": [],
+    "F23.clsRequestExt": [
+      "Quot.sound"
+    ],
+    "F23.clsGenericPull": [
+      "Quot.sound"
+    ],
+    "F23.clsClassify": [],
+    "F23.clsNativeGap": [],
+    "F23.clsIsoExt": [
+      "Quot.sound"
+    ],
+    "F23.clsPayload": [],
+    "F23.clsRecoverPair": [],
+    "F23.clsRecoverInv": [],
+    "F23.clsPathComparison": [
+      "Quot.sound"
+    ],
+    "F23.clsPathCompose": [],
+    "F23.clsExchangeFound": [
+      "Quot.sound"
+    ],
+    "F23.clsSubstitution": [],
+    "F23.modlMapping": [
+      "Quot.sound"
+    ],
+    "F23.modlGenerators": [
+      "Quot.sound"
+    ],
+    "F23.modlCompose": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.modlIdentity": [
+      "Quot.sound"
+    ],
+    "F23.modlRecognize": [
+      "Quot.sound"
+    ],
+    "F23.modlSupportClosure": [
+      "Quot.sound"
+    ],
+    "F23.modlTwoPoint": [
+      "Quot.sound"
+    ],
+    "F23.modlLift": [
+      "Quot.sound"
+    ],
+    "F23.modlCoverTest": [],
+    "F23.modlEmbeddingTest": [
+      "Quot.sound"
+    ],
+    "F23.modlLeftClass": [
+      "Quot.sound"
+    ],
+    "F23.modlRightClass": [
+      "Quot.sound"
+    ],
+    "F23.modlCompare": [
+      "Quot.sound"
+    ],
+    "F23.modlImageUnique": [
+      "Quot.sound"
+    ],
+    "F23.modlPullExt": [],
+    "F23.modlUniversal": [
+      "Quot.sound"
+    ],
+    "F23.modlFiberChange": [],
+    "F23.modlPullCover": [
+      "Quot.sound"
+    ],
+    "F23.modlPullEmbed": [],
+    "F23.modlHitCover": [
+      "Quot.sound"
+    ],
+    "F23.modlImageChange": [
+      "Quot.sound"
+    ],
+    "F23.modlComparisonUnique": [
+      "Quot.sound"
+    ],
+    "F23.modlGlobalTest": [
+      "Quot.sound"
+    ],
+    "F23.modlCoverInverted": [
+      "Quot.sound"
+    ],
+    "F23.modlBlind": [
+      "Quot.sound"
+    ],
+    "F23.modlProbe": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "F23.modlStableTest": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "F23.modlRecover": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "F23.modlDisjoint": [
+      "Quot.sound"
+    ],
+    "F23.modlNotLex": [
+      "Quot.sound"
+    ],
+    "F23.boxUnique": [],
+    "F23.boxAct": [],
+    "F23.boxPaste": [],
+    "F23.boxTwoBits": [
+      "Quot.sound"
+    ],
+    "F23.glueObservation": [],
+    "F23.glueEnd": [
+      "Quot.sound"
+    ],
+    "F23.glueCommon": [
+      "Quot.sound"
+    ],
+    "F23.glueMiddle": [
+      "Quot.sound"
+    ],
+    "F23.seenIso": [
+      "Quot.sound"
+    ],
+    "F23.seenArrow": [
+      "Quot.sound"
+    ],
+    "F23.seenBit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.seenThree": [],
+    "F23.seenOmitOne": [
+      "Quot.sound"
+    ],
+    "F23.seenPostprocess": []
   }
 }

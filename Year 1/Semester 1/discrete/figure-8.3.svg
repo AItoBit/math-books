@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 135" role="img">
+<title>A comparison budget for eight entries split into equal halves.</title>
+<rect width="514" height="135" fill="#edf5f2"/>
+<path d="M171.0 18L93.5 52" stroke="#143449" stroke-width="1.6"/>
+<path d="M171.0 18L248.5 52" stroke="#143449" stroke-width="1.6"/>
+<circle cx="171.0" cy="18" r="11" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="171.0" y="22" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">7</text>
+<text x="412" y="22" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">1 × 7 = 7</text>
+<path d="M93.5 52L54.75 86" stroke="#143449" stroke-width="1.6"/>
+<path d="M93.5 52L132.25 86" stroke="#143449" stroke-width="1.6"/>
+<circle cx="93.5" cy="52" r="11" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="93.5" y="56" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">3</text>
+<path d="M248.5 52L209.75 86" stroke="#143449" stroke-width="1.6"/>
+<path d="M248.5 52L287.25 86" stroke="#143449" stroke-width="1.6"/>
+<circle cx="248.5" cy="52" r="11" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="248.5" y="56" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">3</text>
+<text x="412" y="56" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">2 × 3 = 6</text>
+<path d="M54.75 86L35.375 120" stroke="#143449" stroke-width="1.6"/>
+<path d="M54.75 86L74.125 120" stroke="#143449" stroke-width="1.6"/>
+<circle cx="54.75" cy="86" r="11" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="54.75" y="90" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">1</text>
+<path d="M132.25 86L112.875 120" stroke="#143449" stroke-width="1.6"/>
+<path d="M132.25 86L151.625 120" stroke="#143449" stroke-width="1.6"/>
+<circle cx="132.25" cy="86" r="11" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="132.25" y="90" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">1</text>
+<path d="M209.75 86L190.375 120" stroke="#143449" stroke-width="1.6"/>
+<path d="M209.75 86L229.125 120" stroke="#143449" stroke-width="1.6"/>
+<circle cx="209.75" cy="86" r="11" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="209.75" y="90" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">1</text>
+<path d="M287.25 86L267.875 120" stroke="#143449" stroke-width="1.6"/>
+<path d="M287.25 86L306.625 120" stroke="#143449" stroke-width="1.6"/>
+<circle cx="287.25" cy="86" r="11" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="287.25" y="90" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">1</text>
+<text x="412" y="90" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">4 × 1 = 4</text>
+<circle cx="35.375" cy="120" r="5" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<circle cx="74.125" cy="120" r="5" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<circle cx="112.875" cy="120" r="5" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<circle cx="151.625" cy="120" r="5" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<circle cx="190.375" cy="120" r="5" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<circle cx="229.125" cy="120" r="5" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<circle cx="267.875" cy="120" r="5" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<circle cx="306.625" cy="120" r="5" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="412" y="124" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">Total cost 17</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 96" role="img">
+<title>The upper row names the first leaf reached by each three-bit string below.</title>
+<rect width="514" height="96" fill="#edf5f2"/>
+<circle cx="40" cy="57" r="17" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="40" y="61" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">000</text>
+<text x="40" y="23" text-anchor="middle" fill="#006b65" font-size="12" font-family="sans-serif" font-weight="600">0</text>
+<circle cx="102" cy="57" r="17" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="102" y="61" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">001</text>
+<text x="102" y="23" text-anchor="middle" fill="#006b65" font-size="12" font-family="sans-serif" font-weight="600">0</text>
+<circle cx="164" cy="57" r="17" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="164" y="61" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">010</text>
+<text x="164" y="23" text-anchor="middle" fill="#006b65" font-size="12" font-family="sans-serif" font-weight="600">0</text>
+<circle cx="226" cy="57" r="17" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="226" y="61" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">011</text>
+<text x="226" y="23" text-anchor="middle" fill="#006b65" font-size="12" font-family="sans-serif" font-weight="600">0</text>
+<circle cx="288" cy="57" r="17" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="288" y="61" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">100</text>
+<text x="288" y="23" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">10</text>
+<circle cx="350" cy="57" r="17" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="350" y="61" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">101</text>
+<text x="350" y="23" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">10</text>
+<circle cx="412" cy="57" r="17" fill="#9d432e" stroke="#9d432e" stroke-width="1.4"/>
+<text x="412" y="61" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">110</text>
+<text x="412" y="23" text-anchor="middle" fill="#9d432e" font-size="12" font-family="sans-serif" font-weight="600">11</text>
+<circle cx="474" cy="57" r="17" fill="#9d432e" stroke="#9d432e" stroke-width="1.4"/>
+<text x="474" y="61" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">111</text>
+<text x="474" y="23" text-anchor="middle" fill="#9d432e" font-size="12" font-family="sans-serif" font-weight="600">11</text>
+</svg>

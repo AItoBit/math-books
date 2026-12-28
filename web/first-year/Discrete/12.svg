@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
-<title>A half adder records the sum modulo two in the low output. Only the last row sends a carry to the next position.</title>
+<title>Each input is a Bool. XOR computes a bit. The assertion that this bit equals the low output is a proposition, tested here in order 00, 01, 10, 11.</title>
 <rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
 <text x="80.0" y="32" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">x</text>
 <text x="184.0" y="32" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">y</text>

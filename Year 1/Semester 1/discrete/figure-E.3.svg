@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 114" role="img">
+<title>A vertical mark separates the first three cells. Only one domino can cross that boundary.</title>
+<rect width="514" height="114" fill="#edf5f2"/>
+<rect x="29" y="18" width="71" height="22" fill="#143449"/>
+<rect x="103" y="18" width="34" height="22" fill="#006b65"/>
+<rect x="140" y="18" width="71" height="22" fill="#143449"/>
+<rect x="214" y="18" width="71" height="22" fill="#143449"/>
+<text x="396" y="33" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">3 × 5 = 15</text>
+<rect x="29" y="66" width="71" height="22" fill="#143449"/>
+<rect x="103" y="66" width="71" height="22" fill="#143449"/>
+<rect x="177" y="66" width="34" height="22" fill="#006b65"/>
+<rect x="214" y="66" width="71" height="22" fill="#143449"/>
+<text x="396" y="81" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">2 × 3 = 6</text>
+<path d="M138.5 4L138.5 8" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 11L138.5 15" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 18L138.5 22" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 25L138.5 29" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 32L138.5 36" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 39L138.5 43" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 46L138.5 50" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 53L138.5 57" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 60L138.5 64" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 67L138.5 71" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 74L138.5 78" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 81L138.5 85" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 88L138.5 92" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 95L138.5 99" stroke="#9d432e" stroke-width="2"/>
+<path d="M138.5 102L138.5 106" stroke="#9d432e" stroke-width="2"/>
+</svg>

@@ -1,18 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 86" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 90" role="img">
 <title>Two yes-or-no questions give at most four terminal answers.</title>
-<rect width="514" height="86" fill="#edf5f2"/>
+<rect width="514" height="90" fill="#edf5f2"/>
 <path d="M135 10L75 35" stroke="#143449" stroke-width="1.6"/>
 <circle cx="135" cy="10" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="105.0" y="19.5" text-anchor="middle" fill="#9d432e" font-size="10" font-family="sans-serif" font-weight="600">0</text>
 <path d="M135 10L195 35" stroke="#143449" stroke-width="1.6"/>
 <circle cx="135" cy="10" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="165.0" y="19.5" text-anchor="middle" fill="#9d432e" font-size="10" font-family="sans-serif" font-weight="600">1</text>
 <path d="M75 35L45 62" stroke="#143449" stroke-width="1.6"/>
 <circle cx="75" cy="35" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="60.0" y="45.5" text-anchor="middle" fill="#9d432e" font-size="10" font-family="sans-serif" font-weight="600">0</text>
 <path d="M75 35L105 62" stroke="#143449" stroke-width="1.6"/>
 <circle cx="75" cy="35" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="90.0" y="45.5" text-anchor="middle" fill="#9d432e" font-size="10" font-family="sans-serif" font-weight="600">1</text>
 <path d="M195 35L165 62" stroke="#143449" stroke-width="1.6"/>
 <circle cx="195" cy="35" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="180.0" y="45.5" text-anchor="middle" fill="#9d432e" font-size="10" font-family="sans-serif" font-weight="600">0</text>
 <path d="M195 35L225 62" stroke="#143449" stroke-width="1.6"/>
 <circle cx="195" cy="35" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="210.0" y="45.5" text-anchor="middle" fill="#9d432e" font-size="10" font-family="sans-serif" font-weight="600">1</text>
+<text x="16" y="14" text-anchor="middle" fill="#006b65" font-size="10" font-family="sans-serif" font-weight="600">0</text>
+<text x="16" y="39" text-anchor="middle" fill="#006b65" font-size="10" font-family="sans-serif" font-weight="600">1</text>
+<text x="16" y="66" text-anchor="middle" fill="#006b65" font-size="10" font-family="sans-serif" font-weight="600">2</text>
 <circle cx="45" cy="62" r="9" fill="#143449" stroke="#143449" stroke-width="1.4"/>
 <text x="45" y="66" text-anchor="middle" fill="#ffffff" font-size="10" font-family="sans-serif" font-weight="600">00</text>
 <circle cx="105" cy="62" r="9" fill="#143449" stroke="#143449" stroke-width="1.4"/>

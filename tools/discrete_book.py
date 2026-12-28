@@ -18,6 +18,14 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+def figure_id(caption):
+    """Tables and drawings have unique keys even when a lesson uses several."""
+    match = re.match(r"Figure ([A-Z0-9]+(?:[.][0-9R]+)?[a-z]?)[.] ", caption)
+    if not match:
+        raise ValueError(caption)
+    return match[1]
+
+
 def stream():
     """Each record is (kind, body, chapter, lesson, qualified theorem name)."""
     text = SOURCE.read_text(encoding="utf-8")
@@ -80,5 +88,5 @@ def chapters():
 
 def chapter_file(i):
     blocks = chapters()
-    indices = [4, 5, 8, 13, 14, 15] if i == 15 else [i]
+    indices = [4, 5, 6, 8, 13, 14, 15] if i == 15 else [i]
     return "import Std\n\n" + "".join(blocks[k-1] for k in indices)

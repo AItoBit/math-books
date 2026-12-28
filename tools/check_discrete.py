@@ -5,12 +5,12 @@ import shutil
 import subprocess
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from discrete_book import ROOT, SOURCE, MAP, REPORT, DIR, PDF, TABLES, stream, digest
+from discrete_book import ROOT, SOURCE, MAP, REPORT, DIR, PDF, TABLES, stream, digest, figure_id
 
 WORK = ROOT / ".lake/build/discrete-standalone"
 FILE = WORK.parent / "Discrete.zip"
 PACKAGE = """name = "discrete"
-version = "3.0.0"
+version = "4.0.0"
 defaultTargets = ["Discrete"]
 
 [[lean_lib]]
@@ -44,11 +44,15 @@ def verify():
     loc = iter((m[1],1+stripped.count("\n",0,m.start())) for m in re.finditer(r"^theorem (\w+)",stripped,re.M))
     rows, figures, pointers, hints = {}, [], [1], set()
     exercises = {}
+    solved = set()
+    stated = 0
     pending = None
     cursor = 0
     for kind, body, chapter, lesson, name in stream():
         if kind in {"result", "exercise"}:
-            needle = body.split()[0] + " "
+            if pending or exercises:
+                raise ValueError(f"Unfinished proof before {body}")
+            stated += 1
             if kind == "exercise":
                 needle = body.split(" · ")[0] + " · "
             elif " · " not in body:
@@ -59,14 +63,23 @@ def verify():
             item = dict(statement=1+src.count("\n",0,cursor+1), title=body.split(" · ")[-1],
                         number=body.split()[1] if kind=="exercise" else lesson)
             if kind == "exercise":
+                if item["number"] in solved:
+                    raise ValueError(f"Duplicate exercise {body}")
                 exercises[item["number"]] = item
+                hinted = False
             else:
                 pending = item
                 explained = False
         if kind == "argument":
+            if pending is None or explained:
+                raise ValueError(f"Unexpected argument {body}")
             explained = True
         if kind == "answer":
-            pending = exercises.pop(body.split()[1].rstrip("."))
+            number = body.split()[1].rstrip(".")
+            if not exercises or not hinted or number not in exercises:
+                raise ValueError(f"Missing question or hint for {number}")
+            pending = exercises.pop(number)
+            solved.add(number)
             explained = True
         if kind == "chapter":
             pointers.append(meta["chapters"][str(chapter)])
@@ -75,9 +88,14 @@ def verify():
         if kind == "verify":
             pointers.append(meta["verify"])
         if kind == "table":
-            figures.append(lesson)
-            assert body.endswith(TABLES[lesson]["caption"])
+            tag = figure_id(body)
+            figures.append(tag)
+            if body != f'Figure {tag}. {TABLES[tag]["caption"]}':
+                raise ValueError(f"Caption mismatch for {tag}")
         if kind == "hint":
+            if not exercises or hinted:
+                raise ValueError(f"Unexpected hint {body}")
+            hinted = True
             hints.add(body)
         if kind in {"result","exercise"}:
             role = body.split()[0].rstrip(".")
@@ -97,7 +115,12 @@ def verify():
     links = [int(x) for x in re.findall(r"books/Discrete\.pdf#page=(\d+)",src)]
     if pointers != links or min(links)<1 or max(links)>meta["pages"]:
         raise ValueError("Print and source links disagree")
-    if len(rows)!=412 or len(hints)!=188 or len(meta["lessons"])!=94 or \
+    expected = {f"{lesson}.{k}" for lesson in meta["lessons"] for k in (1, 2)}
+    if solved != expected or solved != set(meta["exercises"]) or solved != set(meta["answers"]):
+        raise ValueError("Exercise identifiers disagree with the PDF map")
+    if stated != len(rows) or len(figures) != len(TABLES) or set(figures) != set(meta["figures"]):
+        raise ValueError("Unmatched statements or figures")
+    if len(rows)!=520 or len(hints)!=188 or len(meta["lessons"])!=94 or \
             sum(r["role"]=="Exercise" for r in rows.values())!=188 or \
             next(loc,None) or set(rows)!=set(meta["declarations"]) or set(figures)!=set(TABLES):
         raise ValueError("Incomplete discrete course")
@@ -132,7 +155,9 @@ def verify():
     web = ROOT / "web/first-year/Discrete"
     obj=dict(toolchain=(ROOT/"lean-toolchain").read_text().strip(),pages=meta["pages"],
              chapters=len(meta["chapters"]),lessons=len(meta["lessons"]),figures=len(TABLES)+len(meta["chapters"]),
-             exercises=len(hints),kernelReplay=True,declarations=rows,
+             exercises=len(solved),kernelReplay=True,declarations=rows,
+             coverage=dict(englishStatements=stated,matchedProofs=len(rows),
+                           exercisesWithHintAndSolution=len(solved)),
              sha256=digest(SOURCE),hashes={p.name:digest(p) for p in (SOURCE,PDF,MAP,DIR/"figures.json",*sorted(DIR.glob("figure-*.svg")),web/"captions.json",*sorted(web.glob("*.svg")))})
     REPORT.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     shutil.copyfile(REPORT,WORK/"Verification.json")

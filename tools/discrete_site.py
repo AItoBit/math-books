@@ -1,11 +1,12 @@
 """Stage the same Discrete Mathematics source for browser reading, EPUB and Verso."""
-from html import escape
+from html import escape, unescape
 import json
 import re
 import shutil
 from check_discrete import FILE
-from discrete_book import DIR, SOURCE, stream, chapter_file, REPORT, MAP, TABLES
+from discrete_book import DIR, SOURCE, stream, chapter_file, REPORT, MAP, TABLES, figure_id
 from reader_text import _listing
+from discrete_figures import PREREQUISITES
 
 
 def table(lesson, *, verso=False):
@@ -40,6 +41,10 @@ def reader_sections(folder):
                                      f'alt="{caption}"/><figcaption>{caption}</figcaption></figure>')
     sections[7].append('<p><a href="verification/Discrete/workshop.html">Probability workshop · '
                        'Where do the flags come from?</a></p>')
+    for tag, title, prior in PREREQUISITES:
+        chapter = int(prior.split(".")[0])
+        sections[15].append(f'<p class="note"><a href="read/discrete/15/#lesson-{tag}">{tag} · {title}</a>'
+                            f' · <a href="read/discrete/{chapter}/#lesson-{prior}">Review §{prior}</a></p>')
     for k,p,n,lesson,name in stream():
         out = sections[n]
         t = escape(p)
@@ -54,15 +59,26 @@ def reader_sections(folder):
             else:
                 out.append(f"<h2>{t}</h2>")
         elif k=="table":
-            out.append(table(lesson))
+            out.append(table(figure_id(p)))
         elif k=="code":
             out.append(_listing(p))
+            if name:
+                pg=meta["declarations"][name]
+                out.append(f'<p class="note"><a href="verification/Discrete/#{name}">Check {name.split(".")[-1]}</a>'
+                           f' · <a href="books/Discrete.pdf#page={pg}">Proof in print, p. {pg}</a></p>')
         elif k in {"result","exercise","workshop"}:
             role=k if k!="result" else p.split()[0].strip(".").lower()
-            out.append(f'<p class="{role}"><strong>{t}</strong></p>')
+            anchor = ""
+            if k=="exercise":
+                number = p.split()[1]
+                anchor = f' id="exercise-{number}"'
+            out.append(f'<p class="{role}"{anchor}><strong>{t}</strong></p>')
         elif k in {"argument","hint","answer"}:
             label, body=t.split(". ",1)
             role={"answer":"solution","hint":"hint","argument":"proof"}[k]
+            if k=="answer":
+                pg=meta["answers"][number]
+                body += f' <a href="books/Discrete.pdf#page={pg}">Solution in print, p. {pg}</a>'
             out.append(f'<details class="{role}"><summary>{label}</summary><p>{body}</p></details>')
         else:
             out.append(f'<p class="{k}">{t}</p>')
@@ -84,6 +100,10 @@ def stage(out, report):
              '<title>Proof index · Discrete Mathematics</title><link rel="stylesheet" href="../../books.css">',
              '<main class="proof-index"><a href="../../read/discrete/">← Discrete Mathematics</a>',
              '<h1>Proof index</h1>',
+             '<p>Fourth edition · Every numbered exercise, theorem, lemma and worked example has an English '
+             'argument and a named proof. Select the name for Lean or the title for the corresponding text. '
+             'For example, <a href="#MathBooks.Discrete.S13_1.exactScan">exactScan</a> proves both directions '
+             'of recognition for every word. A test on a few inputs would establish less.</p>',
              '<p><a href="workshop.html">Additional proof workshop on conditional probability</a></p>',
              f'<p>{report["lessons"]} lessons · {report["exercises"]} exercises · '
              f'{len(report["declarations"])} checked declarations · {escape(report["toolchain"])}</p>',
@@ -112,7 +132,7 @@ def stage(out, report):
             index.append(f'<h3 id="lesson-{lesson}"><a href="../../read/discrete/{n}/#lesson-{lesson}">'
                          f'{escape(lessons[lesson])}</a></h3><dl>')
             current=lesson
-        index.append(f'<dt><a href="{src}#L{row["line"]}"><code>{escape(name)}</code></a></dt>'
+        index.append(f'<dt id="{name}"><a href="{src}#L{row["line"]}"><code>{escape(name)}</code></a></dt>'
                      f'<dd><a href="{src}#L{row["statement"]}">{row["role"]} · {escape(row["title"])}</a> · <a href="../../books/Discrete.pdf#page={pg}">p. {pg}</a>'
                      f' · {", ".join(row["axioms"]) or "No axioms"}</dd>')
     (dest/"index.html").write_text("\n".join(index+["</dl></main></html>"]),encoding="utf-8")
@@ -121,9 +141,29 @@ def stage(out, report):
     raw=re.sub(r"<!-- discrete:start -->.*?<!-- discrete:end -->","",raw,flags=re.S)
     for file in DIR.glob("figure-*.svg"):
         shutil.copyfile(file,out/"books"/("discrete-"+file.name))
-    for lesson in TABLES:
-        pattern = r"(<p>Figure "+re.escape(lesson)+r"\. [^<]+</p>)"
-        raw,count=re.subn(pattern,lambda m: m[0]+"<!-- discrete:start -->"+table(lesson,verso=True)+"<!-- discrete:end -->",raw)
-        if count!=1:
-            raise ValueError(f"Check Verso figure {lesson} ({count})")
-    verso.write_text(raw,encoding="utf-8")
+    verso.write_text(illustrate(raw),encoding="utf-8")
+
+
+def illustrate(raw):
+    """Attach each figure once. Verso can line-wrap or mark up a caption."""
+    seen = set()
+
+    def render(match):
+        paragraph = match[0]
+        if "Figure" not in paragraph:
+            return paragraph
+        visible = unescape(re.sub(r"<[^>]+>", "", paragraph))
+        caption = " ".join(visible.split())
+        if not caption.startswith("Figure "):
+            return paragraph
+        tag = figure_id(caption)
+        if tag not in TABLES or tag in seen:
+            raise ValueError(f"Unexpected or repeated Verso figure {tag}")
+        seen.add(tag)
+        return (paragraph + "<!-- discrete:start -->" + table(tag, verso=True)
+                + "<!-- discrete:end -->")
+
+    html = re.sub(r"<p\b[^>]*>.*?</p\s*>", render, raw, flags=re.S)
+    if seen != TABLES.keys():
+        raise ValueError(f"Missing Verso figures: {sorted(TABLES.keys() - seen)}")
+    return html

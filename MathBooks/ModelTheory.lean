@@ -1,5 +1,8 @@
 import Lean
 
+set_option doc.verso.suggestions false
+set_option warningAsError true
+
 /-!
 # Model Theory
 
@@ -307,5 +310,49 @@ theorem false_has_no_incoming_edge :
     ¬ (FirstOrder.ex (.edge 0 1)).eval arrow (fun _ => false) := by
   rintro ⟨_, _, h⟩
   cases h
+
+/-!
+## Composing elementary embeddings
+
+Consider a chain of structures G, H and K with elementary embeddings f
+from G into H and g from H into K. Fix a formula and an assignment in G.
+Translate its parameters along f and then along g. Elementarity of g
+identifies truth in K with truth in H. Elementarity of f identifies truth
+in H with truth in G. The resulting equivalence is exactly the condition
+for the composite to be elementary. The same argument applies to formulas
+with no free variables, whenever an assignment exists.
+
+For an example, suppose a formula asserts that two given vertices have a
+common successor. A witness in K might lie outside both images. The two
+elementarity hypotheses still guarantee that a witness exists in G.
+They need not send the particular witness in K back into G.
+-/
+
+theorem Embedding.isElementary_comp
+    {G : Digraph.{u}} {H : Digraph.{v}} {K : Digraph.{w}}
+    {f : Embedding G H} {g : Embedding H K}
+    (hf : f.IsElementary) (hg : g.IsElementary) :
+    (g.comp f).IsElementary := by
+  intro s p
+  exact (hg (fun i => f.map (s i)) p).trans (hf s p)
+
+/-!
+**Exercise.** Suppose g is elementary and the composite g after f is
+elementary. Deduce that f is elementary, even when g is not surjective.
+
+**Solution.** Start with truth in H at the image assignment. Use
+elementarity of g in the direction from H to K, then elementarity of the
+composite from K to G. Each comparison is an equivalence, so the chain
+also runs in reverse. Surjectivity is unnecessary because the first
+comparison concerns assignments already in H and their images in K.
+-/
+
+theorem Embedding.isElementary_of_comp
+    {G : Digraph.{u}} {H : Digraph.{v}} {K : Digraph.{w}}
+    {f : Embedding G H} {g : Embedding H K}
+    (hg : g.IsElementary) (hgf : (g.comp f).IsElementary) :
+    f.IsElementary := by
+  intro s p
+  exact (hg (fun i => f.map (s i)) p).symm.trans (hgf s p)
 
 end MathBooks.ModelTheory

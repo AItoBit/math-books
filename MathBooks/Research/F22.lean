@@ -4386,7 +4386,8 @@ def failTable (x : Nat → Record) (g : Record) (a : Nat) : Table :=
 theorem flag_zero {f : Record} (h : Falling f) (g : Record) (n : Nat) :
     flag f g n = 0 ↔ Quiet f g n := by
   rw [endpoints h]
-  simp [flag,reach]
+  unfold flag reach
+  split <;> simp_all
 
 theorem flag_cost {f : Record} (h : Falling f) (g : Record) (n : Nat) :
     flag f g n + f (reach g n) ≤ f n := by
@@ -4505,5 +4506,261 @@ theorem worst_rows (N : Nat) :
     simp [delay] at e
   · intro i l j lo _
     simp [delay,show ¬ j ≤ i by omega,show ¬ N ≤ i by omega]
+
+/-!
+## 33. Which functionals have a uniform bound?
+
+### A small language for interrogation
+
+Consider a device with access to an infinite stream of answers. It asks about a digit of its choice. Depending on the answer it may finish or ask another question. If we possess a finite description of every branch as a finite tree, we can compute two different numbers from it. One bounds the output. The other says how much of the input fixes the output.
+
+The distinction is easy to miss. A procedure which reads the millionth digit and reports zero or one has a tiny output bound. Another procedure can output a million while ignoring its input entirely. Looking at the size of the answer tells us little about the amount of access.
+
+Definition 33.1. A dialogue is either a numerical answer or a query at position i with a continuation for false and a continuation for true. Running the dialogue consults only the chosen branch. Its ceiling takes the maximum of the two output ceilings. Its horizon also includes the queried position plus one, because prefixes of length i exclude position i.
+
+Figure 17. The first query asks for position two. The false branch immediately returns seven. The true branch asks for position nine, then returns one or four. The output ceiling is seven and the horizon is ten.
+-/
+
+inductive Dialogue where
+  | answer (n : Nat)
+  | ask (i : Nat) (left right : Dialogue)
+
+def listen (x : Stream) : Dialogue → Nat
+  | .answer n => n
+  | .ask i l r => if x i then listen x r else listen x l
+
+def ceiling : Dialogue → Nat
+  | .answer n => n
+  | .ask _ l r => max (ceiling l) (ceiling r)
+
+def horizon : Dialogue → Nat
+  | .answer _ => 0
+  | .ask i l r => max (i+1) (max (horizon l) (horizon r))
+
+/-!
+Theorem 33.2. Every dialogue has a uniform numerical bound and a uniform prefix of dependence given by the two structural calculations.
+
+Proof. Induct on the dialogue. An answer is constant. A query returns a value from a subtree and each such value is bounded by its own ceiling, hence by their maximum. For dependence, agreement through the horizon includes the queried position. Both executions choose the same subtree. Their inputs agree through its horizon as well. Invoke the corresponding induction hypothesis.
+
+This is a small example of an extraction theorem proved by induction on syntax. Its input is a derivation-like object, the finite tree. Its conclusion holds for every evaluation of that object. We have no clause here for arbitrary recursion at higher type.
+-/
+
+theorem listen_limit (x : Stream) (t : Dialogue) : listen x t ≤ ceiling t := by
+  induction t with
+  | answer n => exact Nat.le_refl _
+  | ask i l r a b =>
+    rw [listen,ceiling]
+    split <;> omega
+
+theorem listen_local (x y : Stream) (t : Dialogue)
+    (h : AgreeDigits (horizon t) x y) : listen x t = listen y t := by
+  induction t with
+  | answer n => rfl
+  | ask i l r a b =>
+    rw [horizon] at h
+    have e := h i (by omega)
+    have left := a (fun j v => h j (by omega))
+    have right := b (fun j v => h j (by omega))
+    rw [listen,listen,e,left,right]
+
+/-!
+### Composing two dialogues
+
+Proposition 33.3. A dialogue may select a second dialogue by its numerical result. Substitute the continuation at every answer leaf. Running the combined tree on an input x agrees with first running the initial tree, then running the selected continuation on that same x.
+
+Proof. A leaf is the substitution rule. At a query either continuation of the first tree may be taken, but the same queried value selects the branch before and after substitution. Use the appropriate induction hypothesis. This construction models sequential interaction with a shared input, so it can exploit facts learned by the first stage.
+-/
+
+def substitute (f : Nat → Dialogue) : Dialogue → Dialogue
+  | .answer n => f n
+  | .ask i l r => .ask i (substitute f l) (substitute f r)
+
+theorem substitute_run (x : Stream) (t : Dialogue) (f : Nat → Dialogue) :
+    listen x (substitute f t) = listen x (f (listen x t)) := by
+  induction t with
+  | answer n => rfl
+  | ask i l r a b =>
+    rw [substitute, listen, listen x (.ask i l r)]
+    split <;> assumption
+
+/-!
+Exercise 33.4. Show that the computed output ceiling can exceed every actual answer by an arbitrarily large amount. Can the computed horizon also be unnecessarily large?
+
+Hint. Query the same coordinate twice along one branch. Put the high result on an inconsistent path.
+
+Solution. Ask for digit i. If it is false return zero. If it is true ask again and put the large answer on the false continuation. No stream makes that transition. The actual function is constant zero, yet the ceiling is the proposed high answer and the horizon is i+1. Both can be increased without changing the function.
+-/
+
+def unreachable (i B : Nat) : Dialogue :=
+  .ask i (.answer 0) (.ask i (.answer B) (.answer 0))
+
+theorem loose_tree (i B : Nat) :
+    ceiling (unreachable i B) = B ∧ horizon (unreachable i B) = i+1 ∧
+    ∀ x, listen x (unreachable i B) = 0 := by
+  refine ⟨by simp [unreachable,ceiling],by simp [unreachable,horizon],?_⟩
+  intro x
+  cases e : x i <;> simp [unreachable,listen,e]
+
+/-!
+Exercise 33.5. Use the tree in Figure 17 to show its computed horizon cannot be shortened, even by one. Give two explicit inputs forcing the difference.
+
+Hint. Make position two true on both streams. Change position nine alone.
+
+Solution. Start with a stream true exactly at two. On the second stream add a true digit at nine. They agree at all indices strictly below nine and return one and four respectively. Thus every prefix length below ten is too small. The constantly false stream also realizes the ceiling seven.
+-/
+
+def displayedTree : Dialogue :=
+  .ask 2 (.answer 7) (.ask 9 (.answer 1) (.answer 4))
+
+theorem sharp_tree :
+    horizon displayedTree = 10 ∧ ceiling displayedTree = 7 ∧
+    listen (fun _ => false) displayedTree = 7 ∧
+    ∃ x y, AgreeDigits 9 x y ∧ listen x displayedTree = 1 ∧
+      listen y displayedTree = 4 := by
+  let x := fun i : Nat => decide (i = 2)
+  let y := fun i : Nat => decide (i = 2 ∨ i = 9)
+  refine ⟨by decide,by decide,rfl,x,y,?_,rfl,rfl⟩
+  intro i l
+  simp [x,y,show i ≠ 9 by omega]
+
+/-!
+## 34. From local witnesses to a uniform limit
+
+### The hidden compactness step
+
+A proof concerning an infinite binary sequence may find a witness after reading only a finite prefix, with a different prefix for each sequence. At first sight this sounds just like the dialogues of the previous chapter. There is a substantial difference. We are given no single finite tree serving all inputs.
+
+For a concrete example suppose an experimenter keeps extending a binary reading until a test succeeds. Each successful test comes with a certificate covering all streams sharing the observed prefix. What turns these local certificates into a uniform stopping estimate?
+
+We first give a conditional argument which isolates the missing principle. It will be followed by an entirely explicit extraction when we actually possess a dialogue. A prefix here is represented by a sample stream and a length. This avoids having to convert between finite lists and infinite streams.
+
+Definition 34.1. A predicate P on samples and lengths is a bar if every sample eventually meets it. It is local if its value at length k depends only on the first k digits. We additionally call it persistent if a positive test remains positive at larger lengths on the same stream. A fan principle for these data asserts that every local persistent bar holds everywhere at some common level.
+-/
+
+abbrev BarTest := Stream → Nat → Prop
+
+def LocalTest (P : BarTest) : Prop :=
+  ∀ x y n, AgreeDigits n x y → P x n → P y n
+
+def Persistent (P : BarTest) : Prop :=
+  ∀ x m n, m ≤ n → P x m → P x n
+
+def Meets (P : BarTest) : Prop := ∀ x, ∃ n, P x n
+
+def FanPrinciple : Prop :=
+  ∀ P : BarTest, LocalTest P → Persistent P → Meets P → ∃ n, ∀ x, P x n
+
+/-!
+### Choosing what a positive test means
+
+Theorem 34.2. Assume the fan principle. Let R(x,i) express a successful witness. Suppose that for each x there are a length m and a witness i working for every y agreeing with x through length m. Then the witnesses i admit a common numerical bound.
+
+Proof. Introduce P(x,n) saying there exists i ≤ n working on the entire cylinder of streams agreeing with x through length n. This simultaneously bounds the witness and its scope of dependence. If x and y agree there, every stream agreeing with y there agrees with x there, so the very same witness works. Persistence follows because increasing n only shrinks the cylinder and enlarges the allowed range of i. Given m and i from the premise, their maximum makes P true. Apply the assumed fan principle and at each x specialize the uniform condition to the sample itself.
+
+The maximum is important. A finite bound on the lengths of certificates is not literally a bound on the numerical values written inside those certificates. We built both quantities into the test before applying the principle.
+-/
+
+def certified (R : Stream → Nat → Prop) : BarTest :=
+  fun x n => ∃ i, i ≤ n ∧ ∀ y, AgreeDigits n x y → R y i
+
+theorem certificate_local (R : Stream → Nat → Prop) :
+    LocalTest (certified R) := by
+  rintro x y n xy ⟨i,le,h⟩
+  exact ⟨i,le,fun z yz => h z (digits_trans n x y z xy yz)⟩
+
+theorem certificate_grows (R : Stream → Nat → Prop) :
+    Persistent (certified R) := by
+  rintro x m n le ⟨i,l,h⟩
+  exact ⟨i,Nat.le_trans l le,fun y a => h y (digits.weaken le a)⟩
+
+theorem uniform_certificate (fan : FanPrinciple) (R : Stream → Nat → Prop)
+    (localData : ∀ x, ∃ m i, ∀ y, AgreeDigits m x y → R y i) :
+    ∃ B, ∀ x, ∃ i, i ≤ B ∧ R x i := by
+  have met : Meets (certified R) := by
+    intro x
+    obtain ⟨m,i,h⟩ := localData x
+    exact ⟨max m i,i,by omega,fun y e => h y (digits.weaken (Nat.le_max_left _ _) e)⟩
+  obtain ⟨n,all⟩ := fan _ (certificate_local R) (certificate_grows R) met
+  refine ⟨n,?_⟩
+  intro x
+  obtain ⟨i,l,h⟩ := all x
+  exact ⟨i,l,h x (digits.self _ _)⟩
+
+/-!
+### Eliminating the compactness assumption in a special case
+
+Proposition 34.3. Suppose a dialogue t produces a successful witness for every stream. Then the maximum of its ceiling and horizon is a uniform level for the certificate test. The ceiling alone is an upper bound on the witnesses.
+
+Proof. At x take the actual answer. It is bounded by the ceiling. At any y agreeing through the proposed level the dialogue returns the same answer, which works by the assumed correctness at y. This calculation requires no general fan principle. We pay for the structural tree that has been supplied instead.
+-/
+
+theorem dialogue_certificate (t : Dialogue) (R : Stream → Nat → Prop)
+    (ok : ∀ x, R x (listen x t)) (x : Stream) :
+    certified R x (max (ceiling t) (horizon t)) := by
+  refine ⟨listen x t,Nat.le_trans (listen_limit x t) (Nat.le_max_left _ _),?_⟩
+  intro y e
+  have v := listen_local x y t (digits.weaken (Nat.le_max_right _ _) e)
+  rw [v]
+  exact ok y
+
+/-!
+Exercise 34.4. Recover the fan principle from the assertion that every relation with the stated local witness property has bounded witnesses. Where is persistence used?
+
+Hint. Take the relation to be the bar test itself. A hit at an earlier level can then be moved to the common bound.
+
+Solution. Each stream meets the bar at some n. By locality that very n works on its cylinder, giving the local witness property. The assumed assertion bounds the resulting hits by B. Persistence propagates each hit to B, yielding one level of success for all streams.
+-/
+
+def BoundedWitnesses : Prop :=
+  ∀ R : Stream → Nat → Prop,
+    (∀ x, ∃ m i, ∀ y, AgreeDigits m x y → R y i) →
+    ∃ B, ∀ x, ∃ i, i ≤ B ∧ R x i
+
+theorem bar_equivalence : FanPrinciple ↔ BoundedWitnesses := by
+  constructor
+  · exact fun h R d => uniform_certificate h R d
+  · intro h P loc up met
+    have data : ∀ x, ∃ m i, ∀ y, AgreeDigits m x y → P y i := by
+      intro x
+      obtain ⟨i,hit⟩ := met x
+      exact ⟨i,i,fun y e => loc x y i e hit⟩
+    obtain ⟨B,b⟩ := h P data
+    refine ⟨B,?_⟩
+    intro x
+    obtain ⟨i,l,v⟩ := b x
+    exact up x i B l v
+
+/-!
+Exercise 34.5. Remove locality. Give a persistent test met by every stream but having no common successful level.
+
+Hint. Allow a positive answer either because the entire stream is false or because a true digit has already been seen.
+
+Solution. An all-false stream succeeds immediately. For any other stream use a position with a true digit and move one beyond it. Success persists in both cases. To refute uniformity at n use a stream whose only true digit is at position n. It has the prefix of the all-false stream through length n but fails there, exhibiting the missing locality.
+-/
+
+def remoteTest : BarTest := fun x n =>
+  (∀ j, x j = false) ∨ ∃ j, j < n ∧ x j = true
+
+theorem remote_bar : Persistent remoteTest ∧ Meets remoteTest ∧
+    ¬ (∃ n, ∀ x, remoteTest x n) := by
+  refine ⟨?_,?_,?_⟩
+  · rintro x m n le (f | ⟨i,l,e⟩)
+    · exact Or.inl f
+    · exact Or.inr ⟨i,by omega,e⟩
+  · intro x
+    by_cases hit : ∃ j, x j = true
+    · obtain ⟨j,e⟩ := hit
+      exact ⟨j+1,Or.inr ⟨j,by omega,e⟩⟩
+    · refine ⟨0,Or.inl ?_⟩
+      intro j
+      cases e : x j with
+      | false => rfl
+      | true => exact False.elim (hit ⟨j,e⟩)
+  · rintro ⟨n,h⟩
+    rcases h (fun i => decide (i = n)) with no | ⟨i,l,e⟩
+    · have a := no n
+      simp at a
+    · have v : i = n := of_decide_eq_true e
+      omega
 
 end F22

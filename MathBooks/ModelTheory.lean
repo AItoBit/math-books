@@ -1489,7 +1489,114 @@ theorem vertex_and_no_loop_satisfiable :
     obtain ⟨x, hx⟩ := (loopSentence_holds_iff isolated).mp h
     exact hx
 
+
+/-!
+# A witness criterion for arbitrary signatures
+
+A group embedding respects products and inverses. Yet the equation
+expressing that a parameter has a square root can have a solution
+in the larger group and none in the smaller one. The same obstruction
+appeared for successors in graphs: operations change the atomic
+formulas, while quantifiers still ask for witnesses.
+
+Fix structures M and N and a map h from M to N. Say the image has
+*witness closure* if, whenever a formula with parameters from the
+image has a witness in N, it also has a witness of the form h(x).
+The replacement may differ from the witness we found first.
+-/
+
+def LanguageFormula.WitnessClosure {L : Signature.{u, v}}
+    {A : Type w} {B : Type z}
+    (N : Interpretation L B) (h : A → B) : Prop :=
+  ∀ (s : Nat → A) (p : LanguageFormula L),
+    (∃ y, p.eval N (extend (fun i => h (s i)) y)) →
+      ∃ x, p.eval N (extend (fun i => h (s i)) (h x))
+
+/-!
+**Theorem.** An embedding with witness closure transports the truth of
+every formula.
+
+**Proof.** In the atomic case use the term transport theorem and the
+embedding hypotheses. Negation and conjunction follow from the
+induction hypotheses. For an existential formula, map a source witness
+in one direction. In the other direction, witness closure replaces a
+target witness by an image point, and induction reflects the truth of
+the body at that point. For a universal formula, restrict a target
+assertion to the image. Conversely, if the body fails somewhere in the
+target, apply witness closure to its negation. Induction reflects this
+failure to the source and contradicts the source universal assertion.
+-/
+
+theorem LanguageFormula.eval_iff_of_witnessClosure
+    {L : Signature.{u, v}} {A : Type w} {B : Type z}
+    {M : Interpretation L A} {N : Interpretation L B} (h : A → B)
+    (injective : ∀ {x y}, h x = h y → x = y)
+    (preserves : ∀ f xs, h (M.func f xs) = N.func f (fun i => h (xs i)))
+    (relates : ∀ r xs, N.rel r (fun i => h (xs i)) ↔ M.rel r xs)
+    (closed : LanguageFormula.WitnessClosure N h)
+    (s : Nat → A) (p : LanguageFormula L) :
+    p.eval N (fun i => h (s i)) ↔ p.eval M s := by
+  classical
+  induction p generalizing s with
+  | atom p => exact Atomic.eval_iff h injective preserves relates s p
+  | neg p ih => exact not_congr (ih s)
+  | conj p q ihp ihq => exact and_congr (ihp s) (ihq s)
+  | ex p ih =>
+    change (∃ y, p.eval N (extend (fun i => h (s i)) y)) ↔
+      ∃ x, p.eval M (extend s x)
+    constructor
+    · intro existsTarget
+      obtain ⟨x, hy⟩ := closed s p existsTarget
+      rw [← map_extend h s x] at hy
+      exact ⟨x, (ih (extend s x)).mp hy⟩
+    · rintro ⟨x, hx⟩
+      refine ⟨h x, ?_⟩
+      rw [← map_extend h s x]
+      exact (ih (extend s x)).mpr hx
+  | all p ih =>
+    change (∀ y, p.eval N (extend (fun i => h (s i)) y)) ↔
+      ∀ x, p.eval M (extend s x)
+    constructor
+    · intro ht x
+      have hx := ht (h x)
+      rw [← map_extend h s x] at hx
+      exact (ih (extend s x)).mp hx
+    · intro hs y
+      apply Classical.byContradiction
+      intro fails
+      have witness : ∃ b, (LanguageFormula.neg p).eval N
+          (extend (fun i => h (s i)) b) := ⟨y, fails⟩
+      obtain ⟨x, hx⟩ := closed s (.neg p) witness
+      change ¬ p.eval N (extend (fun i => h (s i)) (h x)) at hx
+      rw [← map_extend h s x] at hx
+      exact hx ((ih (extend s x)).mpr (hs x))
+
+/-!
+**Exercise.** Prove the converse. Why must the hypothesis apply both to
+the existential formula and to its body?
+
+**Solution.** Start with a witness in N. Reflect the existential
+formula and take a witness in M. Transport the truth of its body
+under the extended assignment. The identity for extended assignments
+then shows that the image of this source witness works in N.
+-/
+
+theorem LanguageFormula.witnessClosure_of_eval_iff
+    {L : Signature.{u, v}} {A : Type w} {B : Type z}
+    {M : Interpretation L A} {N : Interpretation L B} (h : A → B)
+    (elementary : ∀ (s : Nat → A) (p : LanguageFormula L),
+      p.eval N (fun i => h (s i)) ↔ p.eval M s) :
+    LanguageFormula.WitnessClosure N h := by
+  intro s p target
+  obtain ⟨x, hx⟩ := (elementary s (.ex p)).mp target
+  refine ⟨x, ?_⟩
+  rw [← map_extend h s x]
+  exact (elementary (extend s x) p).mpr hx
+
 end MathBooks.ModelTheory
 
 #print axioms MathBooks.ModelTheory.graphEntails_iff_unsatisfiable_negation
 #print axioms MathBooks.ModelTheory.vertex_and_no_loop_satisfiable
+
+#print axioms MathBooks.ModelTheory.LanguageFormula.eval_iff_of_witnessClosure
+#print axioms MathBooks.ModelTheory.LanguageFormula.witnessClosure_of_eval_iff

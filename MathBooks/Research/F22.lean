@@ -645,7 +645,9 @@ theorem two_programs :
     intro i j h
     unfold smallDrop
     split <;> split <;> omega
-  exact ⟨rfl, rfl, (accept_iff fall (fun _ => 1) 0 4).mpr (by decide),
+  have computed : locate (fun i => smallDrop i / 4)
+      (fun _ => 1) 0 2 = 1 := by decide
+  exact ⟨rfl, computed, (accept_iff fall (fun _ => 1) 0 4).mpr (by decide),
     (accept_iff fall (fun _ => 1) 1 4).mpr (by decide)⟩
 
 theorem no_width (f g : Nat → Nat) (n : Nat) :
@@ -849,7 +851,8 @@ theorem no_counter_iff {X Y : Type} (R : X → Y → Prop) :
     NoCounter R ↔ UniformWitness R := by
   refine ⟨?_, submit⟩
   intro win
-  by_contra no
+  apply Classical.byContradiction
+  intro no
   have bad : ∀ x, ∃ y, ¬ R x y := by
     intro x
     exact Classical.not_forall.mp (fun h => no ⟨x, h⟩)
@@ -1069,5 +1072,442 @@ theorem cut_associates {X Y U V S T I J : Type}
     let k := composeReduction r (composeReduction s t)
     l.forward x = k.forward x ∧ l.back x j = k.back x j :=
   ⟨rfl, rfl⟩
+
+/-!
+## 8. Spending a premise twice
+
+### One witness, two questions
+
+The previous chapter routed one question backwards along a chain. A different problem appears when the same intermediate result is used twice. Suppose one calculation needs A(x,y) and another needs A(x,z). Both calculations use the same witness x. A solution of A can of course answer both questions. A reduction must arrange for just one successful answer at the premise to guarantee both conclusions.
+
+This is the computational issue behind contraction in an interpretation with a single challenge. If the questions can be ordered by strength, it may be possible to ask a stronger one that settles both. Otherwise we may have to test one of the challenges ourselves. The distinction affects the hypotheses and the cost of the extracted program.
+
+Definition 8.1. The duplicated problem has the same witnesses as A. Its challenge is a pair of original questions, and the response is successful when both answers are successful. A merger takes x and two challenges to one challenge whose success at x implies both original successes.
+
+A natural example asks the respondent to certify all observations up to a date. Questions are ordered by their dates. A certificate at the later date implies both earlier certificates. The merging operation works without inspecting the contents of any certificate.
+-/
+
+def twice {X Y : Type} (A : X → Y → Prop)
+    (x : X) (p : Y × Y) : Prop := A x p.1 ∧ A x p.2
+
+def Merges {X Y : Type} (A : X → Y → Prop)
+    (m : X → Y → Y → Y) : Prop :=
+  ∀ x y z, A x (m x y z) → A x y ∧ A x z
+
+def duplicate {X Y : Type} {A : X → Y → Prop}
+    (m : X → Y → Y → Y) (h : Merges A m) :
+    Reduction A (twice A) where
+  forward x := x
+  back x p := m x p.1 p.2
+  correct x p := h x p.1 p.2
+
+theorem deadline_merge :
+    Merges deadline (fun _ y z => max y z) := by
+  intro x y z h
+  change max y z ≤ x at h
+  exact ⟨Nat.le_trans (Nat.le_max_left _ _) h,
+    Nat.le_trans (Nat.le_max_right _ _) h⟩
+
+/-!
+### A merger using a decision procedure
+
+Proposition 8.2. For any relation A admitting a correct Boolean test, the following merger works. If the first test succeeds, return the second question. If the first test fails, return the first question.
+
+Proof. In the success branch the test has already provided evidence for the first answer. Success against the returned question supplies the missing second answer. In the failure branch success against the returned question contradicts the test result, so that the implication is valid. More constructively, if either question can defeat the witness then the selected question defeats it as well. Indeed, if the selected question were answered successfully, we would have both successes.
+
+The branch that deliberately returns a losing question may look perverse. The merger is working on behalf of the challenger. It should preserve a defect, not hide it. The implication in the definition expresses the same requirement from the point of view of a successful respondent.
+-/
+
+def pickQuestion {X Y : Type} (test : X → Y → Bool)
+    (x : X) (y z : Y) : Y := if test x y then z else y
+
+theorem pick_merges {X Y : Type} (A : X → Y → Prop)
+    (test : X → Y → Bool) (spec : ∀ x y, test x y = true ↔ A x y) :
+    Merges A (pickQuestion test) := by
+  intro x y z
+  unfold pickQuestion
+  split
+  · intro good
+    exact ⟨(spec x y).mp (by assumption), good⟩
+  · intro good
+    have hit := (spec x y).mpr good
+    contradiction
+
+theorem defect_survives {X Y : Type} {A : X → Y → Prop}
+    {m : X → Y → Y → Y} (ok : Merges A m) (x : X) (y z : Y)
+    (bad : ¬ A x y ∨ ¬ A x z) : ¬ A x (m x y z) := by
+  intro hit
+  obtain ⟨a, b⟩ := ok x y z hit
+  exact bad.elim (fun h => h a) (fun h => h b)
+
+/-!
+### Finite lists and the cost of contraction
+
+Theorem 8.3. A merger suffices to compress any finite list of challenges into one challenge, provided we are also given a default challenge. A successful response to the compression solves the entire list and the default.
+
+Proof. Compress the empty list to the default. For a nonempty list, first compress the remaining questions. Merge the first question with that answer. Success yields the first answer and success on the compressed remainder. Induction gives every remaining answer and the default. This formulation works even when the space of questions has no preferred initial member. The caller supplies that member explicitly.
+
+An ordered merger such as maximum combines k submitted questions with k applications of the binary operation when a default is used. The decision merger may be even cheaper if a failing test near the front causes an implementation to stop early. The mathematical guarantee of compression does not specify an evaluation strategy for a programming language.
+-/
+
+def compress {X Y : Type} (m : X → Y → Y → Y)
+    (x : X) (d : Y) : List Y → Y
+  | [] => d
+  | y :: ys => m x y (compress m x d ys)
+
+theorem all_questions {X Y : Type} {A : X → Y → Prop}
+    {m : X → Y → Y → Y} (ok : Merges A m)
+    (x : X) (d : Y) (ys : List Y)
+    (good : A x (compress m x d ys)) :
+    A x d ∧ ∀ y, y ∈ ys → A x y := by
+  induction ys with
+  | nil => exact ⟨good, by simp⟩
+  | cons y ys ih =>
+    obtain ⟨first, rest⟩ := ok x y (compress m x d ys) good
+    obtain ⟨base, tail⟩ := ih rest
+    refine ⟨base, ?_⟩
+    intro u hu
+    rcases List.mem_cons.mp hu with eq | mem
+    · subst u
+      exact first
+    · exact tail u mem
+
+/-!
+Exercise 8.4. Let success be equality between a bit witness and a bit challenge. Can a merger of the two distinct bit challenges be chosen independently of the witness? Show also that a merger is available when it may inspect the witness.
+
+Hint. If the merger has already selected a bit, give that bit as the witness.
+
+Solution. An independent merger outputs a fixed bit on the ordered pair false, true. Use that output as the witness. The merged question succeeds and would force the witness equal to two distinct bits. In contrast a merger with access to x can select a question using the equality test of Proposition 8.2. The counterexample singles out a dependence on the witness and says nothing against decidability of the test.
+-/
+
+theorem witness_needed :
+    (¬ ∃ m : Bool → Bool → Bool,
+      Merges (fun x y : Bool => x = y) (fun _ => m)) ∧
+    (∃ m, Merges (fun x y : Bool => x = y) m) := by
+  constructor
+  · rintro ⟨m, ok⟩
+    obtain ⟨a, b⟩ := ok (m false true) false true rfl
+    exact Bool.false_ne_true (a.symm.trans b)
+  · exact ⟨_, pick_merges _ (fun x y => decide (x = y))
+      (fun _ _ => by simp)⟩
+
+/-!
+Exercise 8.5. Show that testing offsets by their maximum is unsound for arbitrary records. Prove that the same merger is sound for falling records.
+
+Hint. Reuse the isolated middle point of Exercise 6.6. In the second part use a complete window of the larger duration.
+
+Solution. For the isolated spike, challenge a start of zero with offsets one and two. The larger offset passes and the smaller one fails. On a falling sequence the larger endpoint certifies every interior point, including both requested offsets. The second argument does not require us to decide which particular challenge fails.
+-/
+
+theorem offsets_need_order :
+    ¬ Merges (offsetTest solitary) (fun _ y z => max y z) := by
+  intro h
+  have bad : 1 = 0 := (h 0 1 2 rfl).1
+  omega
+
+theorem offsets_merge {f : Record} (fall : Falling f) :
+    Merges (offsetTest f) (fun _ y z => max y z) := by
+  intro n y z h
+  have a := (endpoints fall (fun _ => max y z) n).mpr h
+  exact ⟨a (n+y) (by omega) (Nat.add_le_add_left (Nat.le_max_left _ _) n),
+    a (n+z) (by omega) (Nat.add_le_add_left (Nat.le_max_right _ _) n)⟩
+
+/-!
+## 9. From negative evidence to executable search
+
+### What a contradiction buys
+
+A common proof begins by supposing that no candidate works. It derives a contradiction, closes the proof and moves on. A reader interested in computation should pause at that last line. Which candidates did the contradiction use? Can their success be tested? Is there a way to learn a successful candidate before appealing to a general logical principle?
+
+For a proposition P write its double negation as the assertion that a refutation of P yields a contradiction. A proof of P always gives such evidence. In intuitionistic reasoning the converse is a separate property. We first treat stable propositions, then use a bounded search to obtain the stability required for one particular existential assertion.
+
+Definition 9.1. A proposition is stable under double negation if its double negation implies the proposition itself.
+
+Lemma 9.2. Every decidable proposition is stable. A negation is stable without any decision procedure. If every member of a family is stable, the universal assertion over that family is stable as well.
+
+Proof. Decide the proposition. The positive case is settled, while the negative case contradicts double negation. Next suppose we cannot refute a negation. Given evidence for the original assertion we could refute that negation by applying it to the evidence. This would be a contradiction. Finally, fix an arbitrary index in the family. A refutation at that one index would refute the universal assertion. Double negation of the latter therefore gives double negation at the chosen index. Use stability there.
+
+Lean allows classical arguments, but the following terms make the distinctions visible. Only the first lemma receives an explicit decision operation. In particular the argument for universal quantification does not attempt to enumerate the indices.
+-/
+
+def StableProp (P : Prop) : Prop := (¬ ¬ P) → P
+
+theorem stable_if_decided (P : Prop) [Decidable P] : StableProp P := by
+  intro nn
+  by_cases h : P
+  · exact h
+  · exact (nn h).elim
+
+theorem stable_not (P : Prop) : StableProp (¬ P) :=
+  fun nn p => nn (fun np => np p)
+
+theorem stable_all {X : Type} (P : X → Prop)
+    (h : ∀ x, StableProp (P x)) : StableProp (∀ x, P x) :=
+  fun nn x => h x (fun fail => nn (fun all => fail (all x)))
+
+/-!
+### An interpreter for a finite disjunction
+
+Suppose a proof rules out the failure of every candidate up to B. We do not need an argument deciding an unbounded existential statement. We need a test on individual candidates and B as data. The following search returns a natural number even on unsuccessful inputs. It tries the largest candidate first, so on a successful input it returns the greatest witness. On a failure it returns zero. Distinguishing a real zero from this default requires looking at the test once more.
+
+Definition 9.3. The descending search at bound zero returns zero. At a successor bound it returns the bound if the test there is true and otherwise continues at its predecessor.
+
+Proposition 9.4. Its return value is within the bound. Whenever a candidate i at most the bound passes, the return value passes and is at least i.
+
+Proof. The range assertion follows by induction since a recursive call has smaller bound. For the success assertion, at zero the supplied candidate must be zero. At a positive bound successful inspection of the last candidate settles both requirements. Otherwise i cannot be the last candidate. It belongs to the smaller search interval, so induction applies.
+
+The second assertion deliberately keeps i in the conclusion. From a proof only of success one cannot infer that the procedure favors the latest available witness. This extra order property costs a single inequality in the induction.
+-/
+
+def scan (test : Nat → Bool) : Nat → Nat
+  | 0 => 0
+  | b+1 => if test (b+1) then b+1 else scan test b
+
+theorem scan_bound (p : Nat → Bool) (b : Nat) : scan p b ≤ b := by
+  induction b with
+  | zero => exact Nat.le_refl _
+  | succ b ih =>
+    rw [scan]
+    split <;> omega
+
+theorem scan_wins (p : Nat → Bool) (b i : Nat)
+    (le : i ≤ b) (hit : p i = true) :
+    p (scan p b) = true ∧ i ≤ scan p b := by
+  induction b with
+  | zero =>
+    have e : i = 0 := by omega
+    subst i
+    exact ⟨hit, Nat.le_refl _⟩
+  | succ b ih =>
+    rw [scan]
+    split
+    · exact ⟨by assumption, le⟩
+    · rename_i fail
+      have ne : i ≠ b+1 := by
+        intro e
+        subst i
+        exact fail hit
+      exact ih (by omega)
+
+/-!
+Theorem 9.5. Suppose it is impossible that every candidate at most b fails the Boolean test. Then the descending search returns a passing candidate at most b.
+
+Proof. The range is already known. If the returned bit were false, any passing input at most b would contradict Proposition 9.4. Thus every input in the range would fail, contrary to the assumption. Decidability of the returned bit converts this argument to evidence that the bit is true.
+
+The program contains neither the negative premise nor a proof object. It requires only the test and the bound. In particular two completely different proofs of impossibility lead to the same answer from this program, provided that they justify the same two inputs.
+-/
+
+theorem mined_disjunction (p : Nat → Bool) (b : Nat)
+    (no : ¬ ∀ i, i ≤ b → p i ≠ true) :
+    scan p b ≤ b ∧ p (scan p b) = true := by
+  refine ⟨scan_bound p b, stable_if_decided _ ?_⟩
+  intro fail
+  exact no (fun i le h => fail (scan_wins p b i le h).1)
+
+/-!
+### Choosing a search strategy
+
+Exercise 9.6. For the Boolean test accepting zero and four only, compute the returns at bounds three and nine. Compare the first answer with the return at bound three for a test that always rejects. What auxiliary bit makes the result unambiguous?
+
+Hint. The number zero is itself a legitimate witness. Pair the number with its test value.
+
+Solution. Bound three gives zero and bound nine gives four. The rejecting test also returns zero at three. Reapplying the test to the selected number distinguishes success from failure. In general the extra bit is true precisely when some candidate within the bound passes, by Proposition 9.4 and the range assertion.
+-/
+
+def twoHits (i : Nat) : Bool := decide (i = 0 ∨ i = 4)
+
+theorem scan_examples :
+    scan twoHits 3 = 0 ∧ scan twoHits 9 = 4 ∧
+    scan (fun _ => false) 3 = 0 ∧ twoHits 0 = true := by decide
+
+theorem scan_verdict (p : Nat → Bool) (b : Nat) :
+    p (scan p b) = true ↔ ∃ i, i ≤ b ∧ p i = true := by
+  constructor
+  · exact fun h => ⟨_, scan_bound p b, h⟩
+  · rintro ⟨i, le, hit⟩
+    exact (scan_wins p b i le hit).1
+
+/-!
+Exercise 9.7. Turn the bound of Theorem 2.2 into a second program for the falling record. This time search over test indices in descending order. Show that the result is the last quiet test among the first b plus one tests. Do not assume the record remains quiet after an earlier success.
+
+Hint. The Boolean test should compare endpoints of the window at the candidate walk position.
+
+Solution. For each index compute its walk position and compare the two readings. The endpoint lemma identifies success with quietness. Theorem 2.2 supplies a passing index at most b. Apply the success assertion for the scan, then use the endpoint lemma again at its return value. For any other quiet index at most b, use it as the supplied witness in the same assertion. This proves maximality without any persistence assumption.
+-/
+
+def isQuietAt (f g : Record) (a k : Nat) : Bool :=
+  let n := walk g a k
+  decide (f (n+g n) = f n)
+
+theorem quiet_bit {f : Record} (h : Falling f)
+    (g : Record) (a k : Nat) :
+    isQuietAt f g a k = true ↔ Quiet f g (walk g a k) := by
+  unfold isQuietAt
+  simp only [decide_eq_true_eq, endpoints h]
+
+theorem last_quiet {f : Record} (h : Falling f)
+    (g : Record) (a b : Nat) (cap : f a ≤ b) :
+    let k := scan (isQuietAt f g a) b
+    k ≤ b ∧ Quiet f g (walk g a k) ∧
+      ∀ j, j ≤ b → Quiet f g (walk g a j) → j ≤ k := by
+  intro k
+  obtain ⟨i, le, ok⟩ := budget h g b a cap
+  have hit := (quiet_bit h g a i).mpr ok
+  refine ⟨scan_bound _ _, (quiet_bit h g a k).mp
+    (scan_wins _ b i le hit).1, ?_⟩
+  intro j lj q
+  exact (scan_wins _ b j lj ((quiet_bit h g a j).mpr q)).2
+
+/-!
+## 10. Majorants and the cost of feedback
+
+### When pointwise domination fails
+
+A reviewer promises never to request a duration larger than the number printed in a public table G at the same starting date. To provision a data file for b failed tests one might run the walk with the public table. A longer first jump seems to allow for everything a shorter jump can do. The difficulty is that it changes the address at which the table is consulted next.
+
+Counterexample 10.1. There exist two pointwise ordered duration rules for which the smaller rule takes the walk farther in two steps.
+
+Proof. Give the smaller rule duration one at zero, one hundred at one and zero elsewhere. The larger rule agrees at positive indices but gives two at zero. The first walk visits zero, one and one hundred and one. The second visits zero, two and two again. The skipped address contains the only large duration.
+
+Figure 5. The longer first jump bypasses the exceptional table entry. The horizontal scale changes after position two. Numbers above the arrows show the durations used.
+-/
+
+def detour (b n : Nat) : Nat :=
+  if n = 0 then b else if n = 1 then 100 else 0
+
+theorem skipped_address :
+    (∀ n, detour 1 n ≤ detour 2 n) ∧
+      walk (detour 1) 0 2 = 101 ∧ walk (detour 2) 0 2 = 2 := by
+  refine ⟨?_, rfl, rfl⟩
+  intro n
+  unfold detour
+  split <;> omega
+
+/-!
+### Enlarging both the argument and the answer
+
+Definition 10.2. A monotone majorant G for g is nondecreasing and satisfies g(i) at most G(j) whenever i is at most j. Define the envelope of g at n to be the largest value of g on the first n plus one arguments.
+
+At type zero, which here means natural numbers, the order used in majorization is the familiar numerical order. At a function type the input itself may be replaced by a majorant. This is why we require comparison across different arguments. Strong majorization at higher types also controls how the proposed majorant behaves on ordered inputs. We use only the explicit low-type clauses needed below.
+
+Lemma 10.3. The envelope is a monotone majorant. Every monotone majorant dominates it pointwise.
+
+Proof. The recursion starts with g at zero. At each next index the maximum retains the whole preceding bound and includes the value at the new index. Thus for i at most j, g(i) is below the envelope at j, by induction on j. To prove minimality compare against any common bound on the finite prefix. Both constituents of each maximum are below that bound. Apply this argument with the proposed majorant at the final index. It also proves the monotonicity of the envelope by taking a longer prefix as the source of the bound.
+
+The operative difference from an arbitrary coarse bound is minimality. At a particular j the envelope throws away no information needed to dominate all earlier queries. There can still be slack because a single walk may never visit most of those addresses.
+-/
+
+def Nondecreasing (g : Record) : Prop := ∀ i j, i ≤ j → g i ≤ g j
+
+def Major (g G : Record) : Prop :=
+  Nondecreasing G ∧ ∀ i j, i ≤ j → g i ≤ G j
+
+def envelope (g : Record) : Record
+  | 0 => g 0
+  | n+1 => max (envelope g n) (g (n+1))
+
+theorem prefix_in (g : Record) (i n : Nat) (h : i ≤ n) :
+    g i ≤ envelope g n := by
+  induction n with
+  | zero =>
+    have e : i = 0 := by omega
+    subst i
+    exact Nat.le_refl _
+  | succ n ih =>
+    rw [envelope]
+    by_cases e : i = n+1
+    · rw [e]
+      exact Nat.le_max_right _ _
+    · exact Nat.le_trans (ih (by omega)) (Nat.le_max_left _ _)
+
+theorem prefix_out (g : Record) (n b : Nat)
+    (h : ∀ i, i ≤ n → g i ≤ b) : envelope g n ≤ b := by
+  induction n with
+  | zero => exact h 0 (Nat.le_refl _)
+  | succ n ih =>
+    rw [envelope]
+    have a := ih (fun i hi => h i (by omega))
+    have c := h (n+1) (Nat.le_refl _)
+    omega
+
+theorem envelope_major (g : Record) : Major g (envelope g) := by
+  refine ⟨?_, prefix_in g⟩
+  intro i j h
+  exact prefix_out g i _ (fun k le => prefix_in g k j (by omega))
+
+theorem envelope_least {g G : Record} (h : Major g G) (n : Nat) :
+    envelope g n ≤ G n :=
+  prefix_out g n _ (fun i hi => h.2 i n hi)
+
+/-!
+### A bound for an adaptive address
+
+Theorem 10.4. If G majorizes g, the walk for g started at a and run for i steps ends no later than the walk for G started at A and run for j steps, whenever a is at most A and i is at most j.
+
+Proof. First compare the walks after the same number of steps. The initial comparison is given. If the positions are ordered, the cross-argument inequality bounds the duration at the first position by the public duration at the second position. Add the inequalities for positions and durations. After this induction, extend the public walk alone from i steps to j steps using Lemma 2.5.
+
+A higher-type view treats the walk as a functional that takes an entire table, an initial position and a step count. The same recursion on majorized inputs bounds the output. The additional monotonicity required of the majorizing functional follows by applying the comparison to ordered majorant inputs.
+-/
+
+theorem walk_major {g G : Record} (h : Major g G)
+    {a A i j : Nat} (start : a ≤ A) (steps : i ≤ j) :
+    walk g a i ≤ walk G A j := by
+  have same : ∀ k, walk g a k ≤ walk G A k := by
+    intro k
+    induction k with
+    | zero => exact start
+    | succ k ih =>
+      rw [walk, walk]
+      exact Nat.add_le_add ih (h.2 _ _ ih)
+  exact Nat.le_trans (same i) (walk_mono G A i j steps)
+
+/-!
+Exercise 10.5. Find the envelope of the larger table of Counterexample 10.1 and compute the new upper bound on the two-step positions of both walks. How much slack does the larger table itself incur?
+
+Hint. Reaching address two no longer loses the value stored at address one.
+
+Solution. The envelope starts at two and stays at one hundred from address one onward. Its first jump lands at two and its second at one hundred and two. The two actual two-step positions are one hundred and one and two. The walk originally used as an upper bound is now overestimated by one hundred.
+-/
+
+theorem detour_envelope (n : Nat) :
+    envelope (detour 2) (n+1) = 100 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [envelope, ih]
+    have h : detour 2 (n+1+1) = 0 := by
+      unfold detour
+      simp
+    rw [h]
+    rfl
+
+theorem repaired_bound :
+    envelope (detour 2) 0 = 2 ∧
+    walk (envelope (detour 2)) 0 2 = 102 ∧
+    walk (envelope (detour 2)) 0 2 - walk (detour 2) 0 2 = 100 :=
+  ⟨rfl, rfl, rfl⟩
+
+/-!
+Exercise 10.6. Show that taking an envelope twice has the same pointwise result as taking it once. Give a necessary and sufficient condition for a table already to equal its envelope.
+
+Hint. Use prefix minimality for one inequality and the last member of the prefix for the other.
+
+Solution. Any nondecreasing table majorizes itself. Minimality puts its envelope below it, and inclusion of the last member gives the reverse inequality. Apply the result to an envelope, which is nondecreasing. Conversely, replacing a table by its equal envelope transfers monotonicity to the table.
+-/
+
+theorem fixed_envelope (g : Record) :
+    (∀ n, envelope g n = g n) ↔ Nondecreasing g := by
+  constructor
+  · intro eq i j le
+    have h := prefix_in g i j le
+    rw [eq] at h
+    exact h
+  · intro mono n
+    exact Nat.le_antisymm (envelope_least (g := g) (G := g)
+      ⟨mono, mono⟩ n) (prefix_in g n n (Nat.le_refl _))
+
+theorem twice_envelope (g : Record) (n : Nat) :
+    envelope (envelope g) n = envelope g n :=
+  (fixed_envelope _).mpr (envelope_major g).1 n
 
 end F22

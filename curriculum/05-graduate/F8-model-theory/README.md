@@ -4,7 +4,7 @@
 
 [450-page study edition](edition/ModelTheory.pdf) · [EPUB](edition/ModelTheory.epub) · [Standalone Lean](edition/ModelTheory.lean) · [Verso continuation](../../../MathBooks/ModelTheoryCourse.lean) · [Scope and verification](edition/)
 
-This edition adds a mathematical guide to 34 Mathlib modules, a self-contained Lean proof of graph compactness and worked exercises. The accompanying sources and their original licenses are identified separately.
+This edition adds a mathematical guide to 34 Mathlib modules, a self-contained Lean proof of graph compactness, and a formal finite-bound elimination theorem for dense orders, with worked exercises. The accompanying sources and their original licenses are identified separately.
 
 ## Opening manuscript in development
 

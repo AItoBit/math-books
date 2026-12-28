@@ -47,16 +47,16 @@
     121
   ],
   "proofs": {
-    "Basic": 126,
-    "LanguageMap": 146,
-    "Syntax": 159,
-    "Semantics": 181,
-    "Encoding": 208,
-    "Substructures": 216,
-    "FinitelyGenerated": 239,
-    "ElementaryMaps": 247,
-    "Definability": 255,
-    "ElementarySubstructures": 272,
+    "Basic": 129,
+    "LanguageMap": 148,
+    "Syntax": 161,
+    "Semantics": 183,
+    "Encoding": 210,
+    "Substructures": 218,
+    "FinitelyGenerated": 241,
+    "ElementaryMaps": 249,
+    "Definability": 256,
+    "ElementarySubstructures": 273,
     "Bundled": 278,
     "Quotients": 283,
     "Ultraproducts": 285,
@@ -82,5 +82,5 @@
     "Arithmetic.Presburger.Semilinear.Basic": 421,
     "Arithmetic.Presburger.Definability": 441
   },
-  "course_end": 125
+  "course_end": 128
 }

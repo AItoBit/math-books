@@ -1,5 +1,7 @@
 # Rebuild the inline research drafts
 
+For **F22, Proof Mining**, the same command now delegates to the [edition-specific renderer and checks](../../curriculum/06-research/F22/README.md). Install XeLaTeX, its standard packages and DejaVu fonts for that volume. The remaining setup and audit notes describe the original inline editions.
+
 The sources are Lean 4 modules with native Verso module documentation. Read each English proof or worked solution immediately above the complete Lean declaration. The renderer handles the subset of module markup used by these five books. It makes an additional HTML reading copy locally. This is separate from the public site build.
 
 From the repository root, select the Lean version in `lean-toolchain` and install the three pinned Python packages. The print layout uses Lora, IBM Plex Sans and DejaVu TrueType fonts. Arrange their regular and bold files at the relative paths in [fonts.sha256](fonts.sha256). Set RESEARCH_FONTS to the containing directory if it differs from the default. The hashes identify the precise font versions used for this printing.
@@ -20,4 +22,4 @@ Run in a clean checkout. Edit only the corresponding manuscript under `MathBooks
 
 Each marked claim must have an English argument followed by one named theorem in order. Local proof steps are listed under their parent declaration. The auditor accepts only the standard dependencies propext, Classical.choice and Quot.sound. The PDF check compares body text and code in chapter order after whitespace normalization, verifies page bounds, destinations and bookmarks, and measures actual length. The EPUB check parses XML, resolves file references, checks the spine and compares every paragraph and complete code block against the source. HTML blocks are checked in the same pass.
 
-These checks are designed for this collection's markup. They cannot certify the interpretation of prose or find every unmarked mathematical claim. Those require editorial review. None of the five drafts meets its target length. Do not release them from this build.
+These checks are designed for this collection's markup. They cannot certify the interpretation of prose or find every unmarked mathematical claim. Those require editorial review. The four original short drafts remain below their target lengths. Do not release them from this build.

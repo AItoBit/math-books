@@ -212,6 +212,9 @@ def stage(root, out, books):
             section = f"#r{chapter}" if chapter else ""
             study = (f'<a href="{targets["Read"]}F18.html{section}">Illustrated reader</a>'
                      if code == "F18" and standalone.is_file() else "")
+            if code == "F22" and standalone.is_file():
+                anchor = f"#ch{chapter}" if chapter else ""
+                study = f'<a href="{targets["Read"]}F22.html{anchor}">Illustrated reader</a>'
             return (f'<a href="{targets["PDF"]}">PDF</a>'
                     f'<a href="{targets["EPUB"]}" download>EPUB</a>'
                     f'<a href="{targets["Verso"]}">Verso</a>'

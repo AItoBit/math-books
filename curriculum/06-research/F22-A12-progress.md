@@ -6,7 +6,7 @@ These five manuscripts are in development. Page counts include the cover and con
 
 | Code | Title | Status | PDF pages / goal | Source | Editions | Checks |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| F22 | [Proof Mining](F22/) | Draft | 15 / 350 | [Source](../../MathBooks/Research/F22.lean) | [PDF](F22/F22.pdf) · [EPUB](F22/F22.epub) · [Verso](F22/F22.lean) | [13](F22/proofs.md) |
+| F22 | [Proof Mining](F22/) | Draft | 350 / 350 | [Source](../../MathBooks/Research/F22.lean) | [PDF](F22/F22.pdf) · [EPUB](F22/F22.epub) · [Verso](F22/F22.lean) | [271](F22/proofs.md) |
 | F23 | [Univalent Foundations](F23/) | Draft | 14 / 400 | [Source](../../MathBooks/Research/F23.lean) | [PDF](F23/F23.pdf) · [EPUB](F23/F23.epub) · [Verso](F23/F23.lean) | [13](F23/proofs.md) |
 | F24 | [Large-Scale Formalization](F24/) | Draft | 15 / 400 | [Source](../../MathBooks/Research/F24.lean) | [PDF](F24/F24.pdf) · [EPUB](F24/F24.epub) · [Verso](F24/F24.lean) | [13](F24/proofs.md) |
 | F25 | [Tensor Categories](F25/) | Draft | 13 / 400 | [Source](../../MathBooks/Research/F25.lean) | [PDF](F25/F25.pdf) · [EPUB](F25/F25.epub) · [Verso](F25/F25.lean) | [13](F25/proofs.md) |
@@ -14,7 +14,7 @@ These five manuscripts are in development. Page counts include the cover and con
 
 ## Remaining work
 
-- **F22** The finite search argument covers discrete falling sequences. General metric estimates and proof interpretations remain open editorial work.
+- **F22** [Working edition 2](F22/) includes the challenge calculus, quantitative fixed point and Fejér arguments, finite probability and compactness. See the [review boundaries](F22/STATUS.md) before release.
 - **F23** The native equality experiment identifies a limitation of the ambient theory. A semantics for higher paths and a treatment of univalent universes are still outstanding.
 - **F24** The dependency model is conditional on a local contract. Connecting it to real elaborator traces and library-scale case studies remains to be done.
 - **F25** The product model and multiplicity calculations do not give a construction of a linear tensor category. Coherence in general and the realization problem remain.

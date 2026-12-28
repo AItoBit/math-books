@@ -4580,7 +4580,7 @@ theorem substitute_run (x : Stream) (t : Dialogue) (f : Nat → Dialogue) :
   induction t with
   | answer n => rfl
   | ask i l r a b =>
-    rw [substitute, listen, listen x (.ask i l r)]
+    simp only [substitute, listen]
     split <;> assumption
 
 /-!
@@ -4762,5 +4762,299 @@ theorem remote_bar : Persistent remoteTest ∧ Meets remoteTest ∧
       simp at a
     · have v : i = n := of_decide_eq_true e
       omega
+
+/-!
+## 35. Finite choice and the return of a witness
+
+### How much of an opponent must be assembled?
+
+We began the logical part of this book by replacing a witness that defeats every challenge by a response to a single function supplying challenges. A bounded version of this move has an important converse. It tells us when finitely many possible responses suffice to recover one genuine witness. This will also identify exactly why the transformation failed to give a uniform last-change date.
+
+Let R(i,j) mean that witness i survives objection j. Suppose that for every function g choosing one objection for each witness there is an i ≤ B with R(i,g(i)). The bound B is fixed before g. Can the successful i be made independent of g?
+
+Theorem 35.1. The bounded response property is equivalent, classically, to the existence of some i ≤ B that survives all objections.
+
+Proof. One universal winner suffices against every selection of objections. For the converse assume each candidate i ≤ B has at least one defeating objection. Build a table of objections by induction on B. For zero, use the objection to zero at all addresses. Given a table for the smaller bound, overwrite only the new address with the objection to the new candidate. Its earlier entries remain unchanged. Applying the bounded response property to this completed table contradicts its construction.
+
+Only finitely many choices are combined. We still use classical reasoning to pass from failure of universal success at i to an actual objection. For a finite decidable matrix those objections could instead be obtained by search.
+-/
+
+def BoundedReply (R : Nat → Nat → Prop) (B : Nat) : Prop :=
+  ∀ g : Record, ∃ i, i ≤ B ∧ R i (g i)
+
+theorem assemble_objections (R : Nat → Nat → Prop) (B : Nat)
+    (bad : ∀ i, i ≤ B → ∃ j, ¬ R i j) :
+    ∃ g : Record, ∀ i, i ≤ B → ¬ R i (g i) := by
+  induction B with
+  | zero =>
+    obtain ⟨j,h⟩ := bad 0 (Nat.le_refl _)
+    refine ⟨fun _ => j,?_⟩
+    intro i l
+    rw [show i = 0 by omega]
+    exact h
+  | succ B ih =>
+    obtain ⟨g,a⟩ := ih (fun i l => bad i (by omega))
+    obtain ⟨j,h⟩ := bad (B+1) (Nat.le_refl _)
+    refine ⟨fun i => if i = B+1 then j else g i,?_⟩
+    intro i l
+    by_cases e : i = B+1
+    · subst i
+      simpa using h
+    · simpa [e] using a i (by omega)
+
+theorem bounded_reply_iff (R : Nat → Nat → Prop) (B : Nat) :
+    BoundedReply R B ↔ ∃ i, i ≤ B ∧ ∀ j, R i j := by
+  constructor
+  · intro h
+    apply Classical.byContradiction
+    intro no
+    have bad : ∀ i, i ≤ B → ∃ j, ¬ R i j := by
+      intro i l
+      apply Classical.byContradiction
+      intro none
+      apply no
+      refine ⟨i,l,?_⟩
+      intro j
+      apply Classical.byContradiction
+      exact fun v => none ⟨j,v⟩
+    obtain ⟨g,d⟩ := assemble_objections R B bad
+    obtain ⟨i,l,hg⟩ := h g
+    exact d i l hg
+  · rintro ⟨i,l,w⟩ g
+    exact ⟨i,l,w _⟩
+
+/-!
+### What happens if the bound sees the opponent?
+
+Proposition 35.2. For every delayed drop there is a successful response to each duration rule bounded by its first duration. No single B works as a response bound for this entire family against all duration rules.
+
+Proof. Use the one-unit search for the positive assertion. For a proposed common bound take the delay B and challenge each i by the same duration B+1. At each permitted i the left value is one and the right value is zero. This defeats the bounded response property directly. Equivalently the preceding theorem would have supplied a permanent start below or at B, which is impossible.
+
+The variable which invalidates the converse is visible in the expression g(0). A function of the opponent was the cost of getting rid of the dependence on the unknown record.
+-/
+
+theorem reply_price (b : Nat) (g : Record) :
+    ∃ i, i ≤ g 0 ∧ offsetTest (delay b) i (g i) := by
+  obtain ⟨i,l,w⟩ := all_delays b 0 g
+  have e : delay b (i+g i) = delay b i :=
+    w (i+g i) i (by omega) (Nat.le_refl _) (Nat.le_refl _) (by unfold reach; omega)
+  exact ⟨i,l,e⟩
+
+theorem price_cannot_vanish (B : Nat) :
+    ¬ BoundedReply (offsetTest (delay B)) B := by
+  intro h
+  obtain ⟨i,l,e⟩ := h (fun _ => B+1)
+  change delay B (i+(B+1)) = delay B i at e
+  simp [delay,l,show ¬ i+(B+1) ≤ B by omega] at e
+
+/-!
+### A second use of the finite table
+
+Exercise 35.3. Restrict objections to values at most D. Show that it suffices to answer functions whose entire range lies below or at D to obtain a single candidate that survives all such objections.
+
+Hint. Transform an unrestricted objection j into the smaller of j and D before using the previous theorem.
+
+Solution. Replace R(i,j) by R(i,min(j,D)). Every opponent for the new relation yields a bounded opponent for the original one by truncation. Obtain a universal winner for the new relation and specialize to j ≤ D. There the truncation changes nothing.
+-/
+
+theorem limited_opposition (R : Nat → Nat → Prop) (B D : Nat)
+    (play : ∀ g : Record, (∀ i, g i ≤ D) →
+      ∃ i, i ≤ B ∧ R i (g i)) :
+    ∃ i, i ≤ B ∧ ∀ j, j ≤ D → R i j := by
+  let A := fun i j => R i (min j D)
+  have h : BoundedReply A B :=
+    fun g => play (fun i => min (g i) D) (fun _ => Nat.min_le_right _ _)
+  obtain ⟨i,l,w⟩ := (bounded_reply_iff A B).mp h
+  refine ⟨i,l,?_⟩
+  intro j le
+  have v : R i (min j D) := w j
+  rw [Nat.min_eq_left le] at v
+  exact v
+
+/-!
+Exercise 35.4. In a two-by-two matrix take R(i,j) to mean equality. Compare success against every constant Boolean objection with success against every function taking values zero and one.
+
+Hint. Once an opponent sees i it can submit the opposite bit.
+
+Solution. A single constant objection j ≤ 1 is answered by i = j. Against a varying function use the opponent that sends zero to one and all other numbers to zero. It defeats both available candidates. The order in which a value is submitted can matter even on the smallest nontrivial domain.
+-/
+
+theorem two_by_two :
+    (∀ j : Nat, j ≤ 1 → ∃ i, i ≤ 1 ∧ i = j) ∧
+    ∃ g : Record, (∀ i, g i ≤ 1) ∧ ∀ i, i ≤ 1 → i ≠ g i := by
+  refine ⟨fun j l => ⟨j,l,rfl⟩,fun i => if i = 0 then 1 else 0,?_,?_⟩
+  · intro i
+    change (if i = 0 then 1 else 0) ≤ 1
+    split <;> omega
+  · intro i _
+    change i ≠ if i = 0 then 1 else 0
+    split <;> omega
+
+/-!
+## 36. The price of forgetting the request
+
+### A final quantifier test
+
+We can now answer a question left open by the original recorder. Suppose a proof gives a bound independent of the input record and the duration rule. Does this still describe a finite-window phenomenon? For all-pairs windows it gives exactly a tail bound. In fact one can test only constant durations, as long as the same bound works for every one of them.
+
+Theorem 36.1. Fix k and B. A tail comparison at level k from B is equivalent to the following assertion. For each duration d, there is some start at most B on whose window of length d every pair passes the comparison.
+
+Proof. A good tail provides the same start B every time. For the converse take arbitrary times i and j at least B. Request the constant duration max(i,j). The answer may move with this request, but it cannot move beyond B. Its left endpoint therefore precedes both i and j, and its right endpoint reaches both of them. Read their comparison from this window.
+
+Unlike the finite objection argument, the proof requires no classical reasoning. The all-pairs property is inherited by subintervals, so one duration can protect the entire finite region of interest. For an arbitrary relation R on an index and an objection, the two-by-two matrix in Chapter 35 rules out this simplification.
+-/
+
+def CommonAt {X : Type} (S : Scale X) (x : Nat → X) (k B : Nat) : Prop :=
+  ∀ d, ∃ n, n ≤ B ∧ Window S x k n (n+d)
+
+theorem recover_tail {X : Type} (S : Scale X) (x : Nat → X) (k B : Nat) :
+    Tail S x k B ↔ CommonAt S x k B := by
+  constructor
+  · intro h d
+    exact ⟨B,Nat.le_refl _,fun i j a _ b _ => h i j a b⟩
+  · intro h i j a b
+    obtain ⟨n,l,w⟩ := h (max i j)
+    exact w i j (by omega) (by omega) (by omega) (by omega)
+
+/-!
+Corollary 36.2. A supplied rate F gives a tail modulus M whenever the values of F on constant requests are bounded by M at each precision.
+
+Proof. Use F on each constant request and compose the upper bounds. Invoke the preceding equivalence. This criterion refers to the actual numerical rate supplied. One particularly wasteful rate may be unbounded even when the sequence has a very short tail modulus.
+-/
+
+theorem bounded_constants {X : Type} {S : Scale X} {x : Nat → X}
+    {F : Rate} (h : MetaRate S x F) (M : Record)
+    (b : ∀ k d, F k (fun _ => d) ≤ M k) : Modulus S x M := by
+  intro k
+  apply (recover_tail S x k (M k)).mpr
+  intro d
+  obtain ⟨n,l,w⟩ := h k (fun _ => d)
+  exact ⟨n,Nat.le_trans l (b k d),w⟩
+
+/-!
+### An optimal price on the original family
+
+A tempting guess is that g(0) is the smallest uniform bound for all delayed drops whenever durations are positive. If g(0) is ten and every positive date has duration one, could a delay always be answered by date one? A drop after day one defeats both the initial window and the window at one. A drop at a later date no longer defeats the short second window. In fact a bound of two works. Every duration in this example is positive. The defect is assuming a single drop can defeat all the shorter windows simultaneously.
+
+Theorem 36.3. A uniform bound B works exactly when there is some n ≤ B whose right endpoint is at most B. In particular the optimal bound for a constant duration d is d. The initial duration alone is always sufficient and may be wasteful.
+
+Proof. For necessity take the delay B. Every permitted start has value one, so a quiet endpoint must still be at or before B. For sufficiency fix a start n with right endpoint at most B. On a delay b ≥ B this very n succeeds. For a smaller delay start at b+1, which is at most B. The record is permanently zero there. For constant duration d an endpoint through B exists precisely when d ≤ B, since the earliest endpoint is d.
+
+Figure 18. With duration ten at zero and one elsewhere, the least endpoint is two. A drop after day one defeats both starts through one. A later drop leaves the window from one to two untouched.
+-/
+
+def Works (g : Record) (B : Nat) : Prop :=
+  ∀ b, ∃ n, n ≤ B ∧ Quiet (delay b) g n
+
+theorem optimal_price (g : Record) (B : Nat) :
+    Works g B ↔ ∃ n, n ≤ B ∧ reach g n ≤ B := by
+  constructor
+  · intro h
+    obtain ⟨n,l,w⟩ := h B
+    have e : delay B (reach g n) = delay B n :=
+      w (reach g n) (by unfold reach; omega) (Nat.le_refl _)
+    refine ⟨n,l,?_⟩
+    by_cases r : reach g n ≤ B
+    · exact r
+    · simp [delay,l,r] at e
+  · rintro ⟨n,l,u⟩ b
+    unfold reach at u
+    by_cases le : B ≤ b
+    · refine ⟨n,l,?_⟩
+      intro i _ right
+      simp [delay,show i ≤ b by omega,show n ≤ b by omega]
+    · refine ⟨b+1,by omega,?_⟩
+      intro i left _
+      simp [delay,show ¬ i ≤ b by omega]
+
+theorem constant_price (d B : Nat) :
+    Works (fun _ => d) B ↔ d ≤ B := by
+  rw [optimal_price]
+  constructor
+  · rintro ⟨n,_,u⟩
+    change n+d ≤ B at u
+    omega
+  · intro le
+    exact ⟨0,Nat.zero_le _,by change 0+d ≤ B; omega⟩
+
+def expensiveStart (n : Nat) : Nat := if n = 0 then 10 else 1
+
+theorem cheap_second :
+    Works expensiveStart 2 ∧ ¬ Works expensiveStart 1 := by
+  rw [optimal_price,optimal_price]
+  refine ⟨⟨1,by decide,by decide⟩,?_⟩
+  rintro ⟨n,l,r⟩
+  unfold reach expensiveStart at r
+  split at r <;> omega
+
+/-!
+### A final extraction
+
+Exercise 36.4. Turn the optimal price criterion into a finite minimization algorithm for a fixed g. You may use g(0) as the initial candidate. Prove both sufficiency and minimality.
+
+Hint. Minimize the absolute endpoint, not the duration. No date beyond g(0) can improve the minimum.
+
+Solution. Define the running minimum of endpoints through b. Inductively it is attained at some position through b and bounded by every endpoint through b. Stop at b = g(0). The attaining position cannot exceed its own endpoint, so the optimum works. If a competing bound B is at most g(0), use its successful endpoint in the scanned region. Otherwise the endpoint at zero alone beats B.
+-/
+
+def bestEnd (g : Record) : Record
+  | 0 => reach g 0
+  | i+1 => min (bestEnd g i) (reach g (i+1))
+
+theorem best_spec (g : Record) (b : Nat) :
+    (∃ i, i ≤ b ∧ reach g i = bestEnd g b) ∧
+    ∀ i, i ≤ b → bestEnd g b ≤ reach g i := by
+  induction b with
+  | zero =>
+    refine ⟨⟨0,Nat.le_refl _,rfl⟩,?_⟩
+    intro i le
+    rw [show i = 0 by omega]
+    exact Nat.le_refl _
+  | succ b ih =>
+    rw [bestEnd]
+    constructor
+    · obtain ⟨i,l,e⟩ := ih.1
+      by_cases h : bestEnd g b ≤ reach g (b+1)
+      · exact ⟨i,by omega,by omega⟩
+      · exact ⟨b+1,Nat.le_refl _,by omega⟩
+    · intro i le
+      by_cases h : i = b+1
+      · rw [h]
+        exact Nat.min_le_right _ _
+      · exact Nat.le_trans (Nat.min_le_left _ _) (ih.2 i (by omega))
+
+theorem minimum_price (g : Record) :
+    Works g (bestEnd g (g 0)) ∧ ∀ B, Works g B → bestEnd g (g 0) ≤ B := by
+  obtain ⟨⟨i,_,e⟩,low⟩ := best_spec g (g 0)
+  constructor
+  · apply (optimal_price _ _).mpr
+    refine ⟨i,?_,Nat.le_of_eq e⟩
+    rw [← e]
+    unfold reach
+    omega
+  · intro B ok
+    obtain ⟨n,l,u⟩ := (optimal_price _ _).mp ok
+    by_cases a : B ≤ g 0
+    · exact Nat.le_trans (low n (by omega)) u
+    · have z := low 0 (Nat.zero_le _)
+      unfold reach at z
+      omega
+
+/-!
+Exercise 36.5. How can a rate with unbounded values on constant requests coexist with a tail modulus of zero?
+
+Hint. A rate may overestimate arbitrarily. Choose a sequence that needs no observations.
+
+Solution. On a constant sequence every window works from zero. Return the initial duration as the bound anyway. On constant requests this number ranges over all natural numbers. Thus estimates of a supplied algorithm and optimal prices answer different mathematical questions. This is why the final minimization theorem contained a lower bound as well as an upper one.
+-/
+
+theorem wasteful_rate :
+    let x : Record := fun _ => 1
+    let F : Rate := fun _ g => g 0
+    Modulus (exactScale Nat) x (fun _ => 0) ∧
+    MetaRate (exactScale Nat) x F ∧
+    ∀ B, ∃ d, B < F 0 (fun _ => d) := by
+  exact ⟨fun _ _ _ _ _ => rfl,fun _ _ => ⟨0,Nat.zero_le _,fun _ _ _ _ _ _ => rfl⟩,
+    fun B => ⟨B+1,Nat.lt_succ_self _⟩⟩
 
 end F22

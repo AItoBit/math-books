@@ -1130,7 +1130,7 @@ candidate is a subset of it and hence affordable.
 
 Here is a finite implementation. At a single stage the test uses
 one integer comparison at the candidate height. The theorem
-one_budget_check justifies using that comparison. The proof of
+The single budget lemma justifies using that comparison. The proof of
 transparency below uses the explicit condition that each proposed
 prefix union fits.
 -/
@@ -2199,7 +2199,7 @@ the mass of a word dominate the masses of its two extensions.
 That would be a different, tree-based convention.
 
 For a prefix-free machine M add the weights of all successful
-programs producing x. Call the result m_M(x). The sum over
+programs producing x. Call the result m(M,x). The sum over
 outputs is at most one by Kraft's inequality. Dovetailing the
 computations and adding a weight just once at discovery gives
 a lower semicomputable semimeasure. Missing mass represents
@@ -2230,18 +2230,18 @@ simulating this one allocation machine.
 ### Theorem 16.3. The coding theorem
 
 For the fixed optimal prefix-free machine U, the values K(x)
-and minus log m_U(x) differ by a bounded additive amount.
+and minus log m(U,x) differ by a bounded additive amount.
 
-Indeed the mass of a shortest program alone gives m_U(x) at
+Indeed the mass of a shortest program alone gives m(U,x) at
 least 2 to the power minus K(x). Taking negative logarithms
 reverses this inequality. The other direction is Lemma 16.2
-with the particular semimeasure m_U. Every word has at least
+with the particular semimeasure m(U,·). Every word has at least
 one program under U, so the logarithm is always defined.
 
 It follows that for each lower semicomputable discrete semimeasure
-m there is a positive constant c such that m_U(x) is at least
+m there is a positive constant c such that m(U,x) is at least
 c times m(x) for all x. Combine Lemma 16.2 for m with the
-shortest-program contribution in m_U and exponentiate. At a
+shortest-program contribution in m(U,·) and exponentiate. At a
 zero mass the desired comparison is automatic.
 
 ### A finite calculation with the same charges
@@ -2305,7 +2305,7 @@ digits nevertheless pass every Martin-Löf test.
 
 Let Ω be the sum of 2 to the power minus the program length over
 the domain of our universal prefix-free machine U. Equivalently
-sum m_U(x) over all outputs. A random input stream has some
+sum m(U,x) over all outputs. A random input stream has some
 successful prefix exactly on the disjoint union of these program
 cylinders, so Ω is the probability of this event. The domain is
 nonempty, and Kraft bounds Ω by one. Finite-stage sums Ω(s)
@@ -2761,7 +2761,7 @@ even and odd coordinates. Converting in either direction is
 effective. From a rectangle to a union of cylinders, fill the
 unconstrained positions in all possible ways.
 
-For an open set G of pairs write G_X for its section at X,
+For an open set G of pairs write G(X) for its section at X,
 the set of Y with the pair in G. Enumerating rectangles and
 checking the first prefix with oracle X makes this an effectively
 open set relative to X whenever G is effectively open.
@@ -2796,7 +2796,7 @@ theorem reassemble (z : Stream) : weave (evens z) (odds z) = z := by
 ### Lemma 21.2. Expensive sections are rare
 
 Let G be an effectively open set of pairs with measure at most
-2 to the power minus 2n. The X for which the measure of G_X is
+2 to the power minus 2n. The X for which the measure of G(X) is
 strictly above 2 to the power minus n form a uniformly effectively
 open set of measure at most 2 to the power minus n.
 
@@ -2981,7 +2981,9 @@ theorem parse_failures {W : Nat → Event} {P : Event}
   | succ k ih =>
     have hx : ¬ P x := by
       have h := miss 0
-      simpa [dropBits] using h
+      have e : dropBits 0 x = x := funext (fun i => congrArg x (Nat.zero_add i))
+      rw [e] at h
+      exact h
     obtain ⟨a, ha⟩ := witness x hx
     refine ⟨a, ha, ih _ ?_⟩
     intro i
@@ -3261,8 +3263,8 @@ amount and cannot separate the two limits.
 theorem block_endpoint {bad t : Nat} (h : bad ≤ t) (k : Nat) :
     (k+1)*bad ≤ t + k*t := by
   have g := Nat.mul_le_mul_left (k+1) h
-  rw [Nat.add_mul, Nat.one_mul] at g
-  omega
+  rw [Nat.add_mul k 1 t, Nat.one_mul, Nat.add_comm (k*t) t] at g
+  exact g
 
 /-!
 ## 25. Choosing the law

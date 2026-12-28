@@ -158,6 +158,124 @@ theorem eliminateFiniteInterval {A : Type} (r : A → A → Prop)
       · exact step z b y right lt
 
 /-!
+## What if there is no bound on one side?
+
+Take the rational constraints 7 < z and 11 < z, with no upper bound.
+There is no pair of bounds to compare, and a witness such as 12 exists.
+In the nonpositive rational numbers the constraint 0 < z would fail.
+An upper endpoint can therefore obstruct a witness even in a dense order.
+The missing condition here is that every point has a strictly greater point.
+For an upper list with no lower bounds, we need the corresponding condition
+in the opposite direction.
+
+**Lemma.** Let r be transitive, with any two elements strictly comparable
+unless they are equal. Assume a nonempty domain and assume each point has
+a strictly greater point. Then every finite list has a point strictly above
+all its entries.
+
+**Proof.** For the empty list choose any point. For a head a and a tail,
+induction supplies a witness w for the tail. If a precedes w, then w
+serves again. If a equals w, take a point above w. If w precedes a,
+take a point above a. Transitivity shows that every tail entry precedes
+the new point in the last two cases.
+-/
+
+theorem existsBeyondBounds {A : Type} [Nonempty A] (r : A → A → Prop)
+    (step : ∀ x y z, r x y → r y z → r x z)
+    (linear : ∀ x y, r x y ∨ x = y ∨ r y x)
+    (unbounded : ∀ x, ∃ y, r x y) (bounds : List A) :
+    ∃ z, ∀ x ∈ bounds, r x z := by
+  induction bounds with
+  | nil =>
+    obtain ⟨z⟩ := ‹Nonempty A›
+    exact ⟨z, fun _ h => False.elim (List.not_mem_nil h)⟩
+  | cons a tail ih =>
+    obtain ⟨w, hw⟩ := ih
+    rcases linear a w with aw | eq | wa
+    · refine ⟨w, ?_⟩
+      intro x hx
+      rcases List.mem_cons.mp hx with rfl | hx
+      · exact aw
+      · exact hw x hx
+    · subst a
+      obtain ⟨z, wz⟩ := unbounded w
+      refine ⟨z, ?_⟩
+      intro x hx
+      rcases List.mem_cons.mp hx with rfl | hx
+      · exact wz
+      · exact step x w z (hw x hx) wz
+    · obtain ⟨z, az⟩ := unbounded a
+      refine ⟨z, ?_⟩
+      intro x hx
+      rcases List.mem_cons.mp hx with rfl | hx
+      · exact az
+      · exact step x w z (hw x hx) (step w a z wa az)
+
+/-!
+**Theorem.** In a nonempty dense strict linear order without endpoints,
+a point strictly between two finite lists of bounds exists if and only if
+every lower entry precedes every upper entry. The lists may be empty.
+
+**Proof.** Every witness yields the comparisons by transitivity. If both
+lists are nonempty, the finite interval theorem selects a witness between
+the greatest lower entry and the least upper entry. If the upper list is
+empty, the preceding lemma yields a point above the lower list. If the
+lower list is empty, apply that lemma in the reversed order to obtain a
+point below the upper list. With two empty lists either application gives
+a point because the domain is nonempty.
+-/
+
+theorem eliminateBounds {A : Type} [Nonempty A] (r : A → A → Prop)
+    (step : ∀ x y z, r x y → r y z → r x z)
+    (linear : ∀ x y, r x y ∨ x = y ∨ r y x)
+    (dense : ∀ x y, r x y → ∃ z, r x z ∧ r z y)
+    (above : ∀ x, ∃ y, r x y) (below : ∀ x, ∃ y, r y x)
+    (lower upper : List A) :
+    (∃ z, (∀ a ∈ lower, r a z) ∧ (∀ b ∈ upper, r z b)) ↔
+    (∀ a ∈ lower, ∀ b ∈ upper, r a b) := by
+  constructor
+  · rintro ⟨z, left, right⟩ a ha b hb
+    exact step a z b (left a ha) (right b hb)
+  · intro comparisons
+    cases lower with
+    | nil =>
+      have reverseLinear : ∀ x y, r y x ∨ x = y ∨ r x y := by
+        intro x y
+        rcases linear x y with xy | eq | yx
+        · exact Or.inr (Or.inr xy)
+        · exact Or.inr (Or.inl eq)
+        · exact Or.inl yx
+      obtain ⟨z, hz⟩ := existsBeyondBounds (fun x y => r y x)
+        (fun x y z xy yz => step z y x yz xy) reverseLinear below upper
+      exact ⟨z, fun _ ha => False.elim (List.not_mem_nil ha), hz⟩
+    | cons a rest =>
+      cases upper with
+      | nil =>
+        obtain ⟨z, hz⟩ := existsBeyondBounds r step linear above (a :: rest)
+        exact ⟨z, hz, fun _ hb => False.elim (List.not_mem_nil hb)⟩
+      | cons b more =>
+        exact (eliminateFiniteInterval r step linear dense a b rest more).mpr comparisons
+
+/-!
+**Exercise.** A finite lower list contains a point a. The same point
+occurs in the upper list. Show that no strict witness can exist, even if
+the domain itself has no endpoints. This also explains why the weak
+comparisons proposed in the preceding exercise are insufficient.
+
+**Solution.** If there were a witness z, membership in the two lists
+would give a before z and z before a. Their composition contradicts
+irreflexivity at a.
+-/
+
+theorem noWitnessAtSharedBound {A : Type} (r : A → A → Prop)
+    (step : ∀ x y z, r x y → r y z → r x z)
+    (irrefl : ∀ x, ¬ r x x) (lower upper : List A)
+    (a : A) (ha : a ∈ lower) (hb : a ∈ upper) :
+    ¬ ∃ z, (∀ x ∈ lower, r x z) ∧ (∀ y ∈ upper, r z y) := by
+  rintro ⟨z, left, right⟩
+  exact irrefl a (step a z a (left a ha) (right a hb))
+
+/-!
 ## Types, saturation and counting
 
 A complete one-type records the formulas in one variable, with parameters from a fixed set, true of a possible element in an elementary extension. Two elements have the same type if every such test agrees. A type is realized in a given structure if one of its elements passes exactly the recorded tests. In a saturated structure, types over small parameter sets have realizations already inside it. More precisely, for an infinite cardinal κ, one calls a structure κ-saturated when it realizes every complete one-type over subsets of size less than κ.

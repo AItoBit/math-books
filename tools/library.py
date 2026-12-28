@@ -174,6 +174,12 @@ def resources(b, chapter=0):
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
+    elif m == "LinearOptimization":
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        if chapter:
+            links.append(f'<a href="Chapter.lean" download="Optimization{chapter}.lean">Lean through this lesson</a>')
+        links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
+        links.append(f'<a href="{root}verification/{m}/{m}.zip">Standalone project</a>')
     elif m == "AbstractAlgebra":
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
@@ -411,6 +417,9 @@ def build(out: Path, books: dict):
             check_reader(chapters)
         if module == "LinearAlgebra":
             intro, chapters = reader_sections(here, intro, chapters)
+        elif module == "LinearOptimization":
+            import optimization_site
+            optimization_site.check_reader(chapters)
         elif module == "Operators":
             operators.check_reader(chapters)
         elif module == "AbstractAlgebra":

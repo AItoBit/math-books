@@ -61,7 +61,7 @@ BOOKS = {
     "FiniteProbability": ("FiniteProbability.pdf", finite_site.EDITION["pages"], len(finite_site.EDITION["chapters"])),
     "ComplexPlane": ("ComplexPlane.pdf", 42, 24),
     "NumericalLinearAlgebra": ("NumericalLinearAlgebra.pdf", 20, 15),
-    "LinearOptimization": ("LinearOptimization.pdf", 19, 13),
+    "LinearOptimization": ("LinearOptimization.pdf", 55, 25),
     "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 231, 24),
     "FunctionalAnalysis": ("FunctionalAnalysis_Lean4.pdf", 151, 16),
     "NonlinearDynamics": ("NonlinearDynamics_Lean4.pdf", 161, 15),
@@ -204,6 +204,8 @@ def verify():
 
 
 if __name__ == "__main__":
+    import optimization_site
+    optimization_site.check_source()
     if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     finite_checks = finite_site.preflight()
@@ -242,6 +244,7 @@ if __name__ == "__main__":
     complex_analysis_site.stage(OUT, fourth_year["ComplexAnalysis"])
     algebra_site.stage(OUT, second_year)
     complex_site.stage(OUT, second_year)
+    optimization_site.stage(OUT)
     stage_courses(OUT, report)
     sampling_site.stage(OUT, sampling, BOOKS["SamplingTechniques"])
     linear_site.stage(OUT, linear_report)

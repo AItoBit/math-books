@@ -615,7 +615,8 @@ at every fixed horizon.
 
 theorem unreachable_target (g : Game) (ok : fair g) (a h : Nat)
     (tooHigh : capital g * 2^h < a) : ever a g h = 0 := by
-  by_contra hne
+  apply Classical.byContradiction
+  intro hne
   have one : 1 ≤ ever a g h := by omega
   have lo := Nat.mul_le_mul_left a one
   rw [Nat.mul_one] at lo
@@ -1620,7 +1621,8 @@ holds without a positivity assumption.
 
 theorem small_crowd {vs : List Nat} {k r : Nat}
     (cheap : vs.sum < k*r) : crowded k vs < r := by
-  by_contra h
+  apply Classical.byContradiction
+  intro h
   have lo : r ≤ crowded k vs := by omega
   exact Nat.not_le_of_lt cheap
     (Nat.le_trans (Nat.mul_le_mul_left k lo) (incidence vs k))

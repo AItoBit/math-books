@@ -91,7 +91,36 @@ def jacket(b, prefix=""):
             f'alt="{escape(b["short"])} cover"></span>')
 
 
-def shelf(books):
+def additional_editions(out):
+    editions = (
+        ("Model Theory", "Graduate study edition",
+         "MathBooks/ModelTheoryCourse/", "books/ModelTheory/", "ModelTheory",
+         "books/ModelTheory/"),
+        ("Numbers to 100", "Elementary · opening chapter draft",
+         "MathBooks/Elementary/S1/", "books/S1/", "NumbersTo100",
+         "MathBooks/Elementary/S1/"),
+    )
+    rows = []
+    for title, description, verso, folder, stem, reader in editions:
+        targets = (
+            ("Read", reader),
+            ("Verso", verso),
+            ("PDF", folder + stem + ".pdf"),
+            ("EPUB", folder + stem + ".epub"),
+            ("Lean", folder + stem + ".lean"),
+        )
+        if not all((out / (url + "index.html" if url.endswith("/") else url)).is_file()
+                   for _, url in targets):
+            continue
+        links = " · ".join(f'<a href="../{url}">{label}</a>' for label, url in targets)
+        rows.append(f"<li><strong>{title}</strong> · {description}<br>{links}</li>")
+    if not rows:
+        return ""
+    return ('<section aria-labelledby="additional-editions"><h2 id="additional-editions">'
+            'Elementary and graduate editions</h2><ul>' + "".join(rows) + '</ul></section>')
+
+
+def shelf(books, out):
     cards = []
     total = sum(len(b["chapters"]) for b in books)
     years = sorted({b['year'] for b in books})
@@ -131,7 +160,8 @@ def shelf(books):
 <input type="search" aria-label="Search books or chapters" placeholder="Search books or chapters" autocomplete="off"></label>
 </div>
 <p class="empty" hidden>No matches in this selection. <button type="button">Show all books</button></p>
-<ul class="shelf">{"".join(cards)}</ul>''', "library")
+<ul class="shelf">{"".join(cards)}</ul>
+{additional_editions(out)}''', "library")
 
 
 def contents(b, current=0):
@@ -474,7 +504,7 @@ def build(out: Path, books: dict):
         edition_link(origin, f"read/{slug(module)}/", "Read by chapter")
     plan = shelf_dir / "curriculum" / "index.html"
     write(plan, curriculum.render(ROOT, volumes, slug))
-    write(shelf_dir / "index.html", shelf(volumes))
+    write(shelf_dir / "index.html", shelf(volumes, out))
     LinkCheck(plan)
     edition_link(out / "index.html", "read/", "Browse the illustrated library")
     for path in [shelf_dir / "index.html", *pages]:

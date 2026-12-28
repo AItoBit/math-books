@@ -16,6 +16,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 import fitz
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
@@ -138,7 +139,7 @@ def inline(text, web=False):
     s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
     s = re.sub(r"^(Proof|Solution|Hint|Example|Exercise|Scope)\. ", r"<b>\1.</b> ", s)
     if not web:
-        s = re.sub(r"([⋯⦃⦄])", r'<font name="UI">\1</font>',s)
+        s = re.sub(r"([⋯⦃⦄⟦⟧])", r'<font name="UI">\1</font>',s)
     return s
 
 
@@ -222,6 +223,10 @@ def cover(c,code,title):
     label(c,M,76,"FOUNDATIONS     /     LEAN 4",10,"Label",cream)
     label(c,M,50,"English working edition",10,"UI",cream)
     label(c,W-M,50,"DECEMBER 2026",9,"UI",gold,True)
+
+
+def normalized(text):
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC",text.replace("**","")))
 
 
 def print_book(code,parts,n,out):
@@ -348,6 +353,16 @@ def print_book(code,parts,n,out):
         c.showPage();c.save()
     with fitz.open(out) as pdf:
         assert len(pdf[1].get_links())==len(parts)*2
+        boundary=positions["c0"]-1
+        def extract(lo,hi):
+            return normalized("".join(pdf[j].get_text(clip=fitz.Rect(40,43,W-40,H-42))
+                                      for j in range(lo,hi)))
+        prose, listing = extract(2,boundary), extract(boundary,len(pdf))
+        for part in parts:
+            for _,t in part["text"]:
+                assert normalized(t) in prose,(code,"Missing text",t[:64])
+            for block in part["lean"]:
+                assert normalized(block) in listing,(code,"Missing code",block[:64])
         for p in pdf:
             for w in p.get_text("words"):
                 assert w[2] <= W-24 and w[0]>=24,(code,p.number,w)
@@ -431,6 +446,9 @@ padding-left:.6em;line-height:1.4;font-size:.85em}li{margin-bottom:.6em}"""
                     if ref:
                         assert "EPUB/"+ref in z.namelist(),(code,ref)
         for i,part in enumerate(parts):
+            article=ET.fromstring(z.read(f"EPUB/r{i}.xhtml"))
+            contents=normalized("".join(article.itertext()))
+            assert all(normalized(t) in contents for _,t in part["text"])
             tree=ET.fromstring(z.read(f"EPUB/c{i}.xhtml"))
             assert [e.text for e in tree.findall(".//{*}code")]==part["lean"]
 

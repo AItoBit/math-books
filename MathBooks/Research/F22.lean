@@ -3901,7 +3901,7 @@ theorem price_one (g : Record) :
     induction i with
     | zero => rfl
     | succ j ih => simp [envelope, ih]
-  simp [schedule, advance, instantHit, e, Nat.max_def]
+  simp [schedule, advance, instantHit, e]
 
 /-!
 Exercise 28.5. On the advancing front, compute the first four labels at length two and the pair returned by the bounded search using quota four. Why is a repetition forced particularly early?
@@ -4225,5 +4225,285 @@ theorem depth_mono : Nondecreasing depth := by
 theorem log_cap (k n d D : Nat) (le : d ≤ D) :
     logControl k n d ≤ k+2+depth D :=
   Nat.add_le_add_left (depth_mono d D le) _
+
+/-!
+## 31. A common date for most observers
+
+### A finite probability problem
+
+Each row of a laboratory notebook is a possible history. Each column records whether one proposed window fails in that history. A one means failure and a zero means success. Choose a row uniformly from a nonempty list of N histories. If a column contains e failures, the chance that it fails is e divided by N. This elementary model lets us study the exchange of a date and an exceptional set without importing a theory of integration.
+
+Suppose each row has at most b failures, but the failures can be in different columns. We seek one column with fewer than q failing rows. The good column must be chosen before the random history is revealed. Selecting the first successful column in each row does not solve that problem.
+
+Example 31.1. Consider four histories and three candidate dates. The first two histories fail only at the first date. The third fails only at the second, and the last only at the third. Each row has one failure. Every date fails somewhere. Nevertheless two dates have only one failure each.
+
+Figure 16. Counting by rows gives four marked cells. Counting by columns gives two, one and one. The shaded column is a valid choice for tolerance fewer than two failures.
+
+### Finite interchange from first principles
+
+Lemma 31.2. For any table of natural charges, the sum of the row totals equals the sum of the column totals.
+
+Proof. Use the mass operation of Chapter 21 to sum an initial segment. First prove that the sum of a pointwise sum is the sum of the two totals. This is induction on the number of entries, regrouping the last two terms. Then induct on the number of rows. Adding one row increases the vector of column totals by exactly that row. Apply the pointwise result. Neither integrability nor a passage to a limit is involved.
+-/
+
+def total (n : Nat) (x : Record) : Nat := mass x 0 n
+
+theorem total_next (n : Nat) (x : Record) :
+    total (n+1) x = total n x + x n := by
+  simp [total,mass]
+
+theorem total_const (n b : Nat) : total n (fun _ => b) = n*b := by
+  induction n with
+  | zero => simp [total,mass]
+  | succ n ih => rw [total_next,ih,Nat.succ_mul]
+
+theorem total_add (n : Nat) (x y : Record) :
+    total n (fun i => x i + y i) = total n x + total n y := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [total_next,total_next n x,total_next n y,ih]
+    change total n x + total n y + (x n + y n) =
+      total n x + x n + (total n y + y n)
+    omega
+
+abbrev Table := Nat → Nat → Nat
+
+theorem interchange (a : Table) (N T : Nat) :
+    total N (fun i => total T (a i)) =
+      total T (fun j => total N (fun i => a i j)) := by
+  induction N with
+  | zero =>
+    change 0 = total T (fun _ => 0)
+    rw [total_const,Nat.mul_zero]
+  | succ N ih =>
+    rw [total_next,ih]
+    have e : (fun j => total (N+1) (fun i => a i j)) =
+        (fun j => total N (fun i => a i j) + a N j) := by
+      funext j
+      rw [total_next]
+    rw [e]
+    exact (total_add T (fun j => total N (fun i => a i j)) (a N)).symm
+
+/-!
+### The strict budget
+
+Theorem 31.3. Assume the row total is bounded by b for every row under consideration. If Tq > Nb, one of the first T columns has total strictly below q.
+
+Proof. If each column had total at least q, then summing over columns would give at least Tq. The row estimate sums to at most Nb. Interchange contradicts the strict inequality. We have obtained a deterministic conclusion. Interpreting unit charges as indicators turns it into a probability estimate.
+
+For the four histories above take T = 3, q = 2 and b = 1. We compare six with four. A column with fewer than two failures exists and hence the probability of failure at that date is at most one quarter. For q = 1 we compare three with four, so the argument makes no promise. Indeed there is no perfect column.
+-/
+
+theorem total_order (n : Nat) (x y : Record) (le : ∀ i, i < n → x i ≤ y i) :
+    total n x ≤ total n y := by
+  induction n with
+  | zero => exact Nat.le_refl 0
+  | succ n ih =>
+    rw [total_next,total_next]
+    exact Nat.add_le_add (ih (fun i h => le i (by omega))) (le n (by omega))
+
+theorem few_exceptions (a : Table) (N T b q : Nat)
+    (rows : ∀ i, i < N → total T (a i) ≤ b)
+    (room : N*b < T*q) :
+    ∃ j, j < T ∧ total N (fun i => a i j) < q := by
+  apply Classical.byContradiction
+  intro no
+  have u := total_order N (fun i => total T (a i)) (fun _ => b) rows
+  have l := total_order T (fun _ => q)
+    (fun j => total N (fun i => a i j))
+    (fun j hj => Nat.le_of_not_lt (fun e => no ⟨j,hj,e⟩))
+  rw [total_const,interchange] at u
+  rw [total_const] at l
+  exact (Nat.not_le.mpr room) (Nat.le_trans l u)
+
+/-!
+Exercise 31.4. Encode the four histories and check all column counts. Then test replacing strict budget slack by equality on the two by two identity table.
+
+Hint. Encode each row by its unique failure column. For equality request a column with no failures.
+
+Solution. The first table yields the vector two, one, one. In the identity table both row sums equal one and both column sums equal one. With two dates, two rows and q = b = 1 the budgets agree. The proposed conclusion of fewer than one failure is false in each column.
+-/
+
+def notebook (i j : Nat) : Nat := if i-1 = j then 1 else 0
+
+theorem notebook_totals :
+    [0,1,2,3].map (fun i => total 3 (notebook i)) = [1,1,1,1] ∧
+    [0,1,2].map (fun j => total 4 (fun i => notebook i j)) = [2,1,1] := by decide
+
+def identityTable (i j : Nat) : Nat := if i = j then 1 else 0
+
+theorem no_slack :
+    (∀ i, i < 2 → total 2 (identityTable i) = 1) ∧
+    ∀ j, j < 2 → total 2 (fun i => identityTable i j) = 1 := by
+  constructor <;> intro i h <;>
+    rcases (show i = 0 ∨ i = 1 by omega) with e | e <;> rw [e] <;> rfl
+
+/-!
+Exercise 31.5. Remove the common row bound and allow a separate price for every history. Which part of the proof changes?
+
+Hint. Keep the column lower bound unchanged.
+
+Solution. Compare the row totals to the vector of prices and sum. If this sum is strictly less than Tq, the same contradiction applies. Replacing every price by the maximum is a possible loss. For example a single expensive history affects the sum only once.
+-/
+
+theorem varied_prices (a : Table) (N T q : Nat) (b : Record)
+    (rows : ∀ i, i < N → total T (a i) ≤ b i)
+    (room : total N b < T*q) :
+    ∃ j, j < T ∧ total N (fun i => a i j) < q := by
+  apply Classical.byContradiction
+  intro no
+  have u := total_order N (fun i => total T (a i)) b rows
+  have l := total_order T (fun _ => q)
+    (fun j => total N (fun i => a i j))
+    (fun j hj => Nat.le_of_not_lt (fun e => no ⟨j,hj,e⟩))
+  rw [interchange] at u
+  rw [total_const] at l
+  exact (Nat.not_le.mpr room) (Nat.le_trans l u)
+
+/-!
+## 32. A finite probabilistic extraction
+
+### The exceptional set depends on the window
+
+Let the N histories be falling records with possibly different starting heights. A window is bad for a history when it contains a change in that record. Given a positive tolerance q in numbers of histories, we want a start where fewer than q histories are bad. We do not ask for a fixed exceptional set that works for all future challenges.
+
+For a proposed duration rule use the familiar walk. A column now stands for a test number j. Its physical date is the j-th walk address. In each row a failure spends a unit of the row’s initial height. This gives exactly the table required in the preceding chapter.
+
+Definition 32.1. The flag at date n is zero when the endpoint readings agree and one otherwise. The failure table at test j is the column of flags evaluated at the j-th address.
+
+Lemma 32.2. On a falling record, a zero flag means a quiet window. The sum of the first T flags along a walk plus the reading at the next address is bounded by the reading at the initial address.
+
+Proof. The first assertion is the endpoint criterion together with the two cases in the definition of the flag. For the second, start at T = 0. At each successor step the endpoint reading is at most the starting reading. If the two differ, integrality makes the drop at least one, paying for the new flag. The last observation at stage T becomes the first observation at the next stage.
+-/
+
+def flag (f g : Record) (n : Nat) : Nat :=
+  if f (reach g n) = f n then 0 else 1
+
+def failTable (x : Nat → Record) (g : Record) (a : Nat) : Table :=
+  fun i j => flag (x i) g (walk g a j)
+
+theorem flag_zero {f : Record} (h : Falling f) (g : Record) (n : Nat) :
+    flag f g n = 0 ↔ Quiet f g n := by
+  rw [endpoints h]
+  simp [flag,reach]
+
+theorem flag_cost {f : Record} (h : Falling f) (g : Record) (n : Nat) :
+    flag f g n + f (reach g n) ≤ f n := by
+  have le := h n (reach g n) (by unfold reach; omega)
+  unfold flag
+  split <;> omega
+
+theorem flag_sum {f : Record} (h : Falling f) (g : Record) (a T : Nat) :
+    total T (fun j => flag f g (walk g a j)) + f (walk g a T) ≤ f a := by
+  induction T with
+  | zero => simp [walk,total,mass]
+  | succ T ih =>
+    rw [total_next]
+    let n := walk g a T
+    have d := flag_cost h g n
+    change total T (fun j => flag f g (walk g a j)) +
+      flag f g n + f (reach g n) ≤ f a
+    unfold n at *
+    omega
+
+/-!
+### A column of low risk
+
+Theorem 32.3. Let B be the sum of the initial heights at a. Let q be positive. Among the first B divided by q, rounded down, plus one tests there is a date with fewer than q failing histories. Its start is at most the walk address of index B divided by q, rounded down.
+
+Proof. The mass estimate bounds each row by its initial height. Use the varying-price theorem. To check its strict hypothesis, split B into q times its quotient and a remainder below q. Increasing the quotient by one therefore purchases a strictly larger budget. The returned test has index below that increased quotient. Monotonicity of the walk gives the promised bound on its date.
+
+For ten equally weighted histories of initial height one and an allowance of at most two bad histories, take q = 3. Four tests suffice. The estimate for a perfectly good column would use eleven tests. For the growing duration rule these two estimates place the last candidate dates at seven and 1023 respectively.
+-/
+
+theorem next_multiple (B q : Nat) (pos : 0 < q) :
+    B < (B/q+1)*q := by
+  have e := Nat.mod_add_div B q
+  have r := Nat.mod_lt B pos
+  rw [Nat.succ_mul,Nat.mul_comm (B/q) q]
+  omega
+
+def stockSum (x : Nat → Record) (N a : Nat) : Nat :=
+  total N (fun i => x i a)
+
+theorem risk_bound (x : Nat → Record) (N a q : Nat) (pos : 0 < q)
+    (fall : ∀ i, i < N → Falling (x i)) (g : Record) :
+    ∃ n, a ≤ n ∧ n ≤ walk g a (stockSum x N a / q) ∧
+      total N (fun i => flag (x i) g n) < q := by
+  let B := stockSum x N a
+  let T := B/q+1
+  have rows : ∀ i, i < N → total T (failTable x g a i) ≤ x i a := by
+    intro i l
+    have h := flag_sum (fall i l) g a T
+    exact Nat.le_trans (Nat.le_add_right _ _) h
+  obtain ⟨j,l,r⟩ := varied_prices (failTable x g a) N T q
+    (fun i => x i a) rows (next_multiple B q pos)
+  have u : j ≤ B/q := Nat.le_of_lt_succ l
+  exact ⟨walk g a j, walk_mono g a 0 j (Nat.zero_le _),
+    walk_mono g a j _ u,r⟩
+
+theorem risk_prices :
+    walk growing 0 (10/3) = 7 ∧ walk growing 0 (10/1) = 1023 := by
+  have a := growing_walk 3
+  have b := growing_walk 10
+  change walk growing 0 3 = 7 ∧ walk growing 0 10 = 1023
+  omega
+
+/-!
+### Interpreting the probability statement
+
+For a nonempty uniform sample the fraction of failing histories is its count divided by N. The theorem is expressed in counts so that strictness is exact and there is no rounding of real numbers. To demand strictly less than a tenth with N = 100 take q = 10. For at most a tenth take q = 11. For histories having positive integer weights one may repeat a row once per unit weight and interpret the new denominator as total weight. If weights are arbitrary real numbers or the sample is infinite, the finite argument alone is insufficient.
+
+Exercise 32.4. Realize the failure table of Chapter 31 by falling histories and a common walk. Is there a single history whose removal makes all three candidate dates work perfectly?
+
+Hint. Delay the drop in row i until just after i−1 using truncated subtraction. Inspect the first two rows.
+
+Solution. On the unit walk each endpoint comparison sees exactly the drop at its own left date. Each row therefore matches the previous table at all indices. Rows zero and one both fail at the first date, so removing only one row cannot suffice. At the other two dates the offending rows are different again.
+-/
+
+theorem unit_walk (j : Nat) : walk (fun _ => 1) 0 j = j := by
+  induction j with
+  | zero => rfl
+  | succ j ih => rw [walk,ih]
+
+def histories (i : Nat) : Record := delay (i-1)
+
+theorem realized (i j : Nat) :
+    failTable histories (fun _ => 1) 0 i j = notebook i j := by
+  unfold failTable
+  rw [unit_walk]
+  change (if delay (i-1) (j+1) = delay (i-1) j then 0 else 1) = notebook i j
+  rcases (show j < i-1 ∨ j = i-1 ∨ i-1 < j by omega) with l | l | l
+  · simp [notebook,delay,show j+1 ≤ i-1 by omega,show j ≤ i-1 by omega,show i-1 ≠ j by omega]
+  · rw [l]
+    simp [notebook,delay]
+  · simp [notebook,delay,show ¬ j+1 ≤ i-1 by omega,show ¬ j ≤ i-1 by omega,show i-1 ≠ j by omega]
+
+theorem one_not_enough (r : Nat) :
+    ∃ i, i < 4 ∧ i ≠ r ∧ notebook i 0 = 1 := by
+  by_cases h : r = 0
+  · exact ⟨1,by decide,by omega,rfl⟩
+  · exact ⟨0,by decide,Ne.symm h,rfl⟩
+
+/-!
+Exercise 32.5. Make the budget sharp for a whole family of unit walks. Give each of N rows exactly one failure and make the first N columns all fail somewhere. Which value of q do you use?
+
+Hint. Synchronize the date of the single failure in row i with the column index i.
+
+Solution. Set row i to delay i. Request a perfect column with q equal to one. Then every start j below N is defeated by row j. The total initial height is N. At date N all rows under consideration have already changed. The theorem gives exactly this last date as the uniform bound.
+-/
+
+theorem worst_rows (N : Nat) :
+    stockSum delay N 0 = N ∧
+    (∀ j, j < N → ¬ Quiet (delay j) (fun _ => 1) j) ∧
+    ∀ i, i < N → Quiet (delay i) (fun _ => 1) N := by
+  refine ⟨?_,?_,?_⟩
+  · simp [stockSum,delay,total_const]
+  · intro j _ h
+    have e := h (j+1) (by omega) (Nat.le_refl _)
+    simp [delay] at e
+  · intro i l j lo _
+    simp [delay,show ¬ j ≤ i by omega,show ¬ N ≤ i by omega]
 
 end F22

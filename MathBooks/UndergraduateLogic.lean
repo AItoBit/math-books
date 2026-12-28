@@ -292,6 +292,181 @@ classical proof system, we will investigate which variables an
 assignment actually needs and how to search valuations finitely.
 -/
 
+
+/-!
+## Finite truth tables
+
+An assignment gives a Boolean value to every natural-numbered variable.
+A formula such as the implication from variable zero to variable one
+needs only two inputs, even though its assignment has infinitely many.
+To decide whether the formula is valid, we need to know which finite
+part of the assignment suffices and whether our table covers every
+choice for that part.
+
+### A bound on the relevant variables
+
+Define the *width* of a formula to be one more than its greatest
+variable index, or zero if it contains no variables. A variable at
+index i needs a prefix of length i + 1. Falsity needs no inputs,
+and a connective containing two subformulas needs a prefix large
+enough for both. The resulting bound can include unused variables.
+For instance, a formula mentioning only variable three has width
+four, even if variables zero, one, and two never appear.
+-/
+
+def Formula.width : Formula → Nat
+  | .var i => i + 1
+  | .bot => 0
+  | .conj p q => max p.width q.width
+  | .imp p q => max p.width q.width
+
+/-!
+**Prefix lemma.** If two assignments agree at each index below the
+width of a formula, the formula has the same value under both.
+
+**Proof.** Induct on the formula. A variable's own index is less than
+its index plus one, so agreement gives its value directly. Falsity
+always has the same value. In a conjunction or implication, the
+width of each operand is at most the width of the whole formula.
+Restrict the agreement hypothesis to each smaller bound and use the
+induction hypotheses. The Boolean operation therefore receives
+the same two input values under either assignment.
+-/
+
+theorem Formula.eval_eq_of_agree (p : Formula) (s t : Nat → Bool)
+    (agree : ∀ i, i < p.width → s i = t i) :
+    p.eval s = p.eval t := by
+  induction p with
+  | var i => exact agree i (Nat.lt_succ_self i)
+  | bot => rfl
+  | conj p q hp hq =>
+    have left := hp (fun i hi => agree i (Nat.lt_of_lt_of_le hi
+      (Nat.le_max_left p.width q.width)))
+    have right := hq (fun i hi => agree i (Nat.lt_of_lt_of_le hi
+      (Nat.le_max_right p.width q.width)))
+    simp only [Formula.eval, left, right]
+  | imp p q hp hq =>
+    have left := hp (fun i hi => agree i (Nat.lt_of_lt_of_le hi
+      (Nat.le_max_left p.width q.width)))
+    have right := hq (fun i hi => agree i (Nat.lt_of_lt_of_le hi
+      (Nat.le_max_right p.width q.width)))
+    simp only [Formula.eval, left, right]
+
+/-!
+### Enumerating the rows
+
+A row of length zero can be represented by the assignment that is
+false everywhere. Its values are irrelevant to the empty prefix.
+To construct rows of length n + 1, take each row of length n
+twice, prepending false in one copy and true in the other. Prepending
+means that slot zero gets the new bit and the old value at i moves
+to i + 1.
+
+For two slots the resulting prefixes, in list order, are
+false–false, false–true, true–false, and true–true.
+Read each pair from slot zero to slot one. In particular, the
+third row falsifies the claim that variable zero implies variable one.
+-/
+
+def prependBit (head : Bool) (tail : Nat → Bool) : Nat → Bool
+  | 0 => head
+  | i + 1 => tail i
+
+def rows : Nat → List (Nat → Bool)
+  | 0 => [fun _ => false]
+  | n + 1 => (rows n).map (prependBit false) ++ (rows n).map (prependBit true)
+
+/-!
+**Coverage lemma.** Given an assignment and a width n, some row of
+the table agrees with that assignment below n.
+
+**Proof.** For width zero, take the sole row. There are no relevant
+indices. For width n + 1, drop the first bit of the assignment
+and apply induction to the tail. Prepend the dropped bit to the
+resulting row. The row occurs in the false block or the true
+block according to the first bit. Its value at zero is correct
+by construction. Agreement at a successor index follows from
+the tail agreement, since each successor less than n + 1
+comes from an index less than n.
+-/
+
+theorem rows_cover (n : Nat) (s : Nat → Bool) :
+    ∃ row ∈ rows n, ∀ i, i < n → row i = s i := by
+  induction n generalizing s with
+  | zero =>
+    refine ⟨fun _ => false, List.Mem.head _, ?_⟩
+    intro i hi
+    exact (Nat.not_lt_zero i hi).elim
+  | succ n ih =>
+    obtain ⟨tail, member, agree⟩ := ih (fun i => s (i + 1))
+    refine ⟨prependBit (s 0) tail, ?_, ?_⟩
+    · change prependBit (s 0) tail ∈
+        (rows n).map (prependBit false) ++ (rows n).map (prependBit true)
+      apply List.mem_append.mpr
+      cases h : s 0 with
+      | false => exact Or.inl (List.mem_map.mpr ⟨tail, member, rfl⟩)
+      | true => exact Or.inr (List.mem_map.mpr ⟨tail, member, rfl⟩)
+    · intro i hi
+      cases i with
+      | zero => rfl
+      | succ i => exact agree i (Nat.lt_of_succ_lt_succ hi)
+
+/-!
+### A validity test and why it works
+
+The test `checkValid` evaluates the formula at each row for its
+width. It returns true if every evaluation is true.
+
+**Correctness theorem.** The test returns true exactly when the
+formula is valid under all assignments.
+
+**Proof.** If the test returns true, fix an arbitrary assignment.
+Find a row agreeing with it by the coverage lemma. The row's
+evaluation is true because it passed the test. The prefix lemma
+transfers that result to the arbitrary assignment. Conversely,
+if the formula is valid, every row is itself an assignment,
+so each evaluation in the test is true.
+-/
+
+def checkValid (p : Formula) : Bool :=
+  (rows p.width).all (fun s => p.eval s)
+
+theorem checkValid_eq_true_iff (p : Formula) :
+    checkValid p = true ↔ Valid p := by
+  unfold checkValid
+  rw [List.all_eq_true]
+  constructor
+  · intro tested s
+    obtain ⟨row, member, agree⟩ := rows_cover p.width s
+    exact (p.eval_eq_of_agree row s agree).symm.trans (tested row member)
+  · intro valid row _
+    exact valid row
+
+/-!
+### Worked exercise: distinguish two conditionals
+
+**Exercise.** Use the test on the implication from variable zero
+to itself, and on the implication from variable zero to variable one.
+Explain the result of each computation.
+
+**Solution.** The first test has two rows. Under false the antecedent
+makes the implication true, and under true the consequent makes it
+true. The second test has four rows. The row assigning true to zero
+and false to one makes the implication false, so the conjunction of
+the four test results is false. Lean's `rfl` checks both reductions
+using the definitions of the table and of evaluation.
+
+The truth-table test is a finite semantic procedure. Soundness of
+natural deduction explains why a countervaluation rules out a
+derivation. The test alone does not turn a table of true rows into
+a derivation in the rules already introduced.
+-/
+
+theorem checkValid_examples :
+    checkValid (.imp (.var 0) (.var 0)) = true ∧
+      checkValid (.imp (.var 0) (.var 1)) = false :=
+  ⟨rfl, rfl⟩
+
 end Undergraduate.Logic
 
 #print axioms Undergraduate.Logic.eval_subst
@@ -299,3 +474,7 @@ end Undergraduate.Logic
 #print axioms Undergraduate.Logic.Derives.sound
 #print axioms Undergraduate.Logic.chain_derivation
 #print axioms Undergraduate.Logic.no_converse_derivation
+#print axioms Undergraduate.Logic.Formula.eval_eq_of_agree
+#print axioms Undergraduate.Logic.rows_cover
+#print axioms Undergraduate.Logic.checkValid_eq_true_iff
+#print axioms Undergraduate.Logic.checkValid_examples

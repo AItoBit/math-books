@@ -5,6 +5,7 @@ from math import cos, sin, pi, exp
 from html import escape
 from fourier_figures import PANELS, panel
 from curves_figures import PLATES as CURVES, plate
+import loops_figures
 
 INK, SEA, RUST, GRID = "#153744", "#08736e", "#ae4229", "#c5d8d7"
 FIGURES = {
@@ -79,6 +80,9 @@ def plates(module):
         models = json.loads((MODELS / "figures.json").read_text(encoding="utf-8"))
         for chapter, desc in models.items():
             result[int(chapter)] = (f"Probability{chapter}", *desc)
+    if module == "Loops":
+        for chapter, desc in loops_figures.PANELS.items():
+            result[chapter] = (f"LoopsCh{chapter}", *desc)
     for (m, chapter), desc in PLATES.items():
         if m == module:
             result[chapter] = (m + str(chapter), *desc)
@@ -318,6 +322,8 @@ def drawing(module):
             label(x+dx,y+dy,s)
         label(105,88,'4y ≥ 3x',RUST)
         label(234,95,'4y ≤ 3x',SEA)
+    elif module.startswith("LoopsCh"):
+        loops_figures.draw(int(module[7:]), line, dot, label, INK, SEA, RUST, GRID)
     elif module == "ProbabilityPanel":
         label(18, 19, "Stage")
         label(379, 19, "Point")
@@ -363,7 +369,7 @@ def drawing(module):
         label(45,14,"On the torus")
         label(216,14,"Lift to the plane")
         label(205,137,"(0,0)")
-        label(404,20,"(2,1)")
+        label(412,20,"(2,1)")
     elif module == "EquationsPanel":
         for x0,a in ((20,-2),(247,2)):
             line([(x0,20),(x0,126),(x0+180,126)],INK,1)
@@ -491,7 +497,7 @@ def drawing(module):
             label(57,121-48*n,str(n))
         label(63,132,"0")
         label(345,132,"time 1")
-        label(103,21,"Lifted angle")
+        label(103,21,"Height in turns")
     elif module == "Equations18":
         line([(44, 72), (408, 72)], INK, 1)
         for x, name in [(55, "0"), (210, "π/2"), (365, "π")]:
@@ -590,6 +596,8 @@ def svg(module):
         return (MODELS / (match[2] + ".svg")).read_text(encoding="utf-8")
     if module.startswith("FourierCh"):
         title, desc = PANELS[int(module[9:])]
+    elif module.startswith("LoopsCh"):
+        title, desc = loops_figures.PANELS[int(module[7:])]
     elif match:
         title, desc = PLATES[match[1],int(match[2])]
     else:

@@ -1,26 +1,40 @@
-import Std
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+@[expose] public section
+
+noncomputable section
 namespace MathBooks.SamplingTechniques
 
 /-!
 # Sampling Techniques
 
-Year 4 · Semester 2 · 113 pages · [Open book](books/SamplingTechniques.pdf#page=1)
+Year 4 · Semester 2 · [Open the book](books/SamplingTechniques.pdf#page=1) · [Study offline or by topic](study/SamplingTechniques/) · [Lean source](study/SamplingTechniques/SamplingTechniques.lean)
 
-[Study mode](study/SamplingTechniques/) · [Executable Lean file](study/SamplingTechniques/SamplingTechniques.lean) · [Source and verification](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean)
+Three farms produce two, four and nine tonnes. You can measure only two. How could the same sample give both an estimate and an honest account of its uncertainty? Work out the field sheet in 2.8 and return to it in 13.5. Along the way you will see why a design that permits an unbiased total may rule out an unbiased estimate of its variance.
 
-The 90 numbered entries below include their English arguments and Lean listings.
-The complete source was checked with Lean 4.28 and Mathlib. The additional
-live proofs use the standard library of this web edition. Choose study mode
-for the illustrated reader with collapsible solutions.
+*Prerequisites.* Bring elementary algebra and finite sums. A sum over an empty set is zero. A fixed population has no sampling randomness of its own. Each probability below belongs to a stated selection or response procedure.
+
+*Reading routes.* Follow 1–4 and 13 for uncertainty, 1–5 and 8–10 for planning fieldwork, 1–2 and 6–7 and 12 for auxiliary information, or 1–2 and 9–12 for survey response. Each exercise has a hint, a solution and an executable proof.
 
  * [Contents](books/SamplingTechniques.pdf#page=3)
  * [Study routes](books/SamplingTechniques.pdf#page=5)
  * [Verification record](books/SamplingTechniques.pdf#page=6)
  * [Reading guide](books/SamplingTechniques.pdf#page=7)
+ * [Workshop directory](books/SamplingTechniques.pdf#page=125)
+ * [Subject index](books/SamplingTechniques.pdf#page=126)
 -/
 
 /-!
@@ -35,18 +49,12 @@ A finite population $`U` consists of units with fixed values $`y_i`. A design ha
 An estimator is design unbiased for a target $`\theta` when $`E_pT=\theta`. We keep randomness in the selection procedure. Some algebraic results hold for any real weights, so the proofs request normalization only where it is used.
 
 *Scope.* Finite sums over possible samples. Population values stay fixed.
-
- * [Lemma 1.1 · Repeating a constant](books/SamplingTechniques.pdf#page=9)
- * [Exercise 1.2 · Changing units](books/SamplingTechniques.pdf#page=10)
- * [Theorem 1.3 · Combining two readings](books/SamplingTechniques.pdf#page=11)
- * [Theorem 1.4 · Interchanging samples and units](books/SamplingTechniques.pdf#page=12)
- * [Example 1.5 · Three equally likely outcomes](books/SamplingTechniques.pdf#page=13)
- * [Exercise 1.6 · Average signed error](books/SamplingTechniques.pdf#page=14)
- * [Workshop 1.7 · Blending two estimators](books/SamplingTechniques.pdf#page=15)
 -/
 
 /-!
 ### Lemma 1.1 — Repeating a constant
+
+[Open page 9](books/SamplingTechniques.pdf#page=9) · [Study this result](study/SamplingTechniques/?page=9)
 
 Suppose $`\sum_s p_s=1`. A rule reports the same number $`c` on every outcome. Show its design expectation equals $`c`.
 
@@ -54,13 +62,11 @@ Suppose $`\sum_s p_s=1`. A rule reports the same number $`c` on every outcome. S
 
 $$`\sum_s p_sc=\left(\sum_s p_s\right)c=1\cdot c=c.`
 
-This computation works for a positive, negative or zero constant. Only the sum of the weights matters here.
+This computation works for a positive, negative or zero constant. Only the sum of the weights matters here. For instance, weights 2 and minus 1 also preserve constants, yet cannot be probabilities.
 
 *Reading note.* Applying the result with $`c=1` gives a quick check on a proposed table of probabilities. The expected value of a guaranteed unit payment must be one.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=9) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L50)
-
-```
 section
 variable {Ω U : Type*} [Fintype Ω] [Fintype U]
 
@@ -69,11 +75,11 @@ def designMean (p t : Ω → ℝ) : ℝ := ∑ s, p s * t s
 lemma meanConstant (p : Ω → ℝ) (hp : ∑ s, p s = 1) (c : ℝ) :
     designMean p (fun _ => c) = c := by
   rw [designMean, ← Finset.sum_mul, hp, one_mul]
-```
--/
 
 /-!
 ### Exercise 1.2 — Changing units
+
+[Open page 10](books/SamplingTechniques.pdf#page=10) · [Study this result](study/SamplingTechniques/?page=10)
 
 If $`a` is a fixed real number and $`T` an estimator, show $`E_p(aT)=aE_pT`.
 
@@ -86,20 +92,18 @@ $$`E_p(aT)=\sum_s a(p_sT_s)=a\sum_s p_sT_s=aE_pT.`
 A fixed conversion factor therefore has the same effect before and after averaging over samples.
 
 *Reading note.* If $`a` depends on the selected sample, there is no common factor to take outside the sum. A ratio with an estimated denominator needs a separate analysis.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=10) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L75)
-
-```
 theorem designScale (p t : Ω → ℝ) (a : ℝ) :
     designMean p (fun s => a * t s) = a * designMean p t := by
   unfold designMean
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun _ _ => mul_left_comm _ _ _
-```
--/
 
 /-!
 ### Theorem 1.3 — Combining two readings
+
+[Open page 11](books/SamplingTechniques.pdf#page=11) · [Study this result](study/SamplingTechniques/?page=11)
 
 For estimators $`T,V` on the same finite design, prove $`E_p(T+V)=E_pT+E_pV`.
 
@@ -110,19 +114,17 @@ $$`\sum_s(p_sT_s+p_sV_s)=\sum_s p_sT_s+\sum_s p_sV_s.`
 The two sums on the right are precisely the two design expectations.
 
 *Reading note.* The two readings may come from the same sampled households. Additivity of expectation requires no independence between them.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=11) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L95)
-
-```
 theorem designAdd (p t u : Ω → ℝ) :
     designMean p (fun s => t s + u s) =
       designMean p t + designMean p u := by
   simp only [designMean, mul_add, Finset.sum_add_distrib]
-```
--/
 
 /-!
 ### Theorem 1.4 — Interchanging samples and units
+
+[Open page 12](books/SamplingTechniques.pdf#page=12) · [Study this result](study/SamplingTechniques/?page=12)
 
 A unit $`i` contributes $`X_i(s)` on outcome $`s`. Show that
 
@@ -133,20 +135,18 @@ $$`E_p\left(\sum_{i\in U}X_i\right)=\sum_{i\in U}E_pX_i.`
 Adding down each column first gives $`E_pX_i` for unit $`i`. Adding these column sums gives the right side. Both procedures count every entry once, so they agree.
 
 *Reading note.* This rearrangement will turn a sum over many possible samples into a calculation with one inclusion probability per unit.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=12) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L114)
-
-```
 theorem meanAcrossUnits (p : Ω → ℝ) (x : U → Ω → ℝ) :
     designMean p (fun s => ∑ i, x i s) =
       ∑ i, designMean p (x i) := by
   simp only [designMean, Finset.mul_sum]
   exact Finset.sum_comm
-```
--/
 
 /-!
 ### Example 1.5 — Three equally likely outcomes
+
+[Open page 13](books/SamplingTechniques.pdf#page=13) · [Study this result](study/SamplingTechniques/?page=13)
 
 A design has three possible outcomes numbered $`0,1,2`, each with probability $`1/3`. Compute the expectation of an arbitrary rule $`T`.
 
@@ -157,21 +157,19 @@ $$`E_pT=\tfrac13 T_0+\tfrac13 T_1+\tfrac13 T_2=\frac{T_0+T_1+T_2}{3}.`
 The simplification follows by factoring out the common coefficient. The formal calculation expands a finite sum indexed by the three labels.
 
 *Reading note.* For reports $`8,10,15` the expectation is $`11`. A design expectation need not be one of the numbers that a particular draw can produce.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=13) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L134)
-
-```
 def equiprobableThree (_ : Fin 3) : ℝ := 1/3
 
 theorem threeOutcomes (t : Fin 3 → ℝ) :
     designMean equiprobableThree t = (t 0 + t 1 + t 2) / 3 := by
   simp [designMean, equiprobableThree, Fin.sum_univ_succ]
   ring
-```
--/
 
 /-!
 ### Exercise 1.6 — Average signed error
+
+[Open page 14](books/SamplingTechniques.pdf#page=14) · [Study this result](study/SamplingTechniques/?page=14)
 
 Assume $`\sum_s p_s=1`. Show that $`T` is unbiased for $`\theta` if and only if $`E_p(T-\theta)=0`.
 
@@ -184,10 +182,8 @@ $$`E_p(T-\theta)=\sum_s p_sT_s-\sum_s p_s\theta=E_pT-\theta.`
 The final step uses normalization of the probabilities. The resulting difference vanishes exactly when $`E_pT=\theta`, the defining condition for unbiasedness.
 
 *Reading note.* Signed errors can cancel. Even a perfectly unbiased rule may report values far from the target on individual samples.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=14) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L157)
-
-```
 def designUnbiased (p t : Ω → ℝ) (θ : ℝ) := designMean p t = θ
 
 theorem zeroMeanError (p t : Ω → ℝ) (hp : ∑ s, p s = 1) (θ : ℝ) :
@@ -197,11 +193,11 @@ theorem zeroMeanError (p t : Ω → ℝ) (hp : ∑ s, p s = 1) (θ : ℝ) :
   unfold designMean at h
   simp only [designUnbiased, designMean, mul_sub,
     Finset.sum_sub_distrib, h, sub_eq_zero]
-```
--/
 
 /-!
 ### Workshop 1.7 — Blending two estimators
+
+[Open page 15](books/SamplingTechniques.pdf#page=15) · [Study this result](study/SamplingTechniques/?page=15)
 
 Two rules $`T,V` are unbiased for the same target $`\theta`. Show that $`aT+(1-a)V` is unbiased for every fixed real $`a`.
 
@@ -214,10 +210,8 @@ $$`aE_pT+(1-a)E_pV=a\theta+(1-a)\theta=\theta.`
 The first equality uses the two given unbiasedness conditions. The second follows because the coefficients sum to one. Hence the combined rule is unbiased.
 
 *Reading note.* For $`a=1/2` this averages two reports on the same sample. Whether it reduces error depends on how those reports vary together. Selecting $`a` after looking at the sample would require a new argument.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=15) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L183)
-
-```
 theorem blendEstimates (p t u : Ω → ℝ) (θ a : ℝ)
     (ht : designUnbiased p t θ) (hu : designUnbiased p u θ) :
     designUnbiased p (fun s => a * t s + (1-a) * u s) θ := by
@@ -225,13 +219,42 @@ theorem blendEstimates (p t u : Ω → ℝ) (θ a : ℝ)
   rw [designAdd, designScale, designScale, ht, hu]
   ring
 end
-```
+
+/-!
+### Theorem 1.8 — Separating bias from variance
+
+[Open page 16](books/SamplingTechniques.pdf#page=16) · [Study this result](study/SamplingTechniques/?page=16)
+
+Let $`m=E_p T` under a normalized design. For any fixed target $`\theta` show that the mean squared error is the sum of the variance and squared bias.
+
+$$`E_p[(T-\theta)^2]=E_p[(T-m)^2]+(m-\theta)^2.`
+
+*Proof.* Write the error as $`(T-m)+(m-\theta)`. After squaring, the first term averages to the variance. The cross term averages to $`2(m-\theta)(E_p T-m)=0`. The remaining term is constant, so its average is the same constant. This is where normalization enters.
+
+*Reading note.* If a device always returns the same wrong answer, its variance is zero. Its entire risk comes from the squared bias. This is why a precision calculation alone cannot settle questions about nonresponse in Chapter 11.
 -/
+
+theorem biasVariance {Ω : Type*} [Fintype Ω] (p t : Ω → ℝ)
+    (hp : ∑ s, p s = 1) (m θ : ℝ) (hm : designMean p t = m) :
+    designMean p (fun s => (t s - θ)^2) =
+      designMean p (fun s => (t s - m)^2) + (m - θ)^2 := by
+  have he : designMean p (fun s => t s - m) = 0 := by
+    unfold designMean at *
+    simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hm, hp]
+    ring
+  have h (s : Ω) : (t s - θ)^2 =
+      (t s - m)^2 + (2*(m-θ))*(t s-m) + (m-θ)^2 := by ring
+  simp only [h]
+  rw [designAdd p (fun s => (t s - m)^2 + (2*(m-θ))*(t s-m))
+    (fun _ => (m-θ)^2), meanConstant _ hp]
+  rw [designAdd p (fun s => (t s-m)^2)
+    (fun s => (2*(m-θ))*(t s-m)),
+    designScale p (fun s => t s-m), he, mul_zero, add_zero]
 
 /-!
 ## 2. Simple random samples
 
-[Open page 16](books/SamplingTechniques.pdf#page=16) · [Study this chapter](study/SamplingTechniques/?page=16)
+[Open page 17](books/SamplingTechniques.pdf#page=17) · [Study this chapter](study/SamplingTechniques/?page=17)
 
 Three farms are listed on a register. We can visit two by drawing the label of the farm to leave out. This way of drawing pairs gives a useful test case for a general question. How should the observed total be expanded to represent all the farms?
 
@@ -240,28 +263,12 @@ Write $`U` for the population of $`N>0` units. A simple random sample without re
 We isolate two consequences of simple random sampling, fixed size and equal inclusion probabilities. The general identities use these conditions explicitly. For the three farms we verify them by listing all outcomes.
 
 *Scope.* Finite designs. Equal inclusion is a hypothesis except in the explicit example.
-
- * [Exercise 2.1 · Counting the sample twice](books/SamplingTechniques.pdf#page=17)
- * [Theorem 2.2 · Inclusion under symmetry](books/SamplingTechniques.pdf#page=18)
- * [Theorem 2.3 · Expected sample total](books/SamplingTechniques.pdf#page=19)
- * [Theorem 2.4 · Expanding the observed total](books/SamplingTechniques.pdf#page=20)
- * [Example 2.5 · Selecting two of three](books/SamplingTechniques.pdf#page=21)
- * [Exercise 2.6 · Estimating the three-farm total](books/SamplingTechniques.pdf#page=22)
- * [Workshop 2.7 · Unequal chances of selection](books/SamplingTechniques.pdf#page=23)
 -/
-
-/-!
-### Live proof 2
-
-Enumerate the three possible pairs from a population of three. Adding their totals counts each population value exactly twice, giving a denominator-free check on the mean calculation.
--/
-
-theorem allThreePairs (a b c : Int) :
-    (a + b) + (a + c) + (b + c) = 2 * (a + b + c) := by
-  omega
 
 /-!
 ### Exercise 2.1 — Counting the sample twice
+
+[Open page 18](books/SamplingTechniques.pdf#page=18) · [Study this result](study/SamplingTechniques/?page=18)
 
 In a normalized design every outcome has $`\sum_i I_i(s)=n`. Prove $`\sum_i\pi_i=n`.
 
@@ -272,10 +279,8 @@ In a normalized design every outcome has $`\sum_i I_i(s)=n`. Prove $`\sum_i\pi_i
 Replacing $`E_pI_i` by $`\pi_i` yields the asserted equality.
 
 *Reading note.* The inclusion probabilities need not sum to one. When two units are selected on every outcome they sum to two because each outcome contributes to two inclusion events.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=17) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L217)
-
-```
 section
 variable {Ω U : Type*} [Fintype Ω] [Fintype U]
 
@@ -285,11 +290,11 @@ theorem inclusionMass (p : Ω → ℝ) (I : U → Ω → ℝ)
   rw [← meanAcrossUnits]
   simp only [hs]
   exact meanConstant p hp n
-```
--/
 
 /-!
 ### Theorem 2.2 — Inclusion under symmetry
+
+[Open page 19](books/SamplingTechniques.pdf#page=19) · [Study this result](study/SamplingTechniques/?page=19)
 
 In a fixed size design of size $`n` on $`N>0` units, assume each unit has the same inclusion probability $`a`. Prove $`a=n/N`.
 
@@ -298,10 +303,8 @@ In a fixed size design of size $`n` on $`N>0` units, assume each unit has the sa
 For a simple random sample the assumed equality follows by exchanging the labels of two units. This sends samples containing the first bijectively to samples containing the second while preserving probabilities.
 
 *Reading note.* The proof only needs equality of the marginal probabilities. Different designs can have the same sampling fraction and very different probabilities of selecting particular pairs.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=18) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L239)
-
-```
 theorem commonInclusion (p : Ω → ℝ) (I : U → Ω → ℝ)
     (hp : ∑ s, p s = 1) (n a : ℝ) (hs : ∀ s, ∑ i, I i s = n)
     (ha : ∀ i, designMean p (I i) = a)
@@ -309,11 +312,11 @@ theorem commonInclusion (p : Ω → ℝ) (I : U → Ω → ℝ)
   have h := inclusionMass p I hp n hs
   simp only [ha, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at h
   exact (eq_div_iff hN).mpr ((mul_comm _ _).trans h)
-```
--/
 
 /-!
 ### Theorem 2.3 — Expected sample total
+
+[Open page 20](books/SamplingTechniques.pdf#page=20) · [Study this result](study/SamplingTechniques/?page=20)
 
 For any finite design show $`E_pD_y=\sum_i y_i\pi_i` where $`D_y=\sum_i y_i I_i`.
 
@@ -324,10 +327,8 @@ $$`E_pD_y=\sum_i E_p(y_iI_i)=\sum_i y_iE_pI_i.`
 Each $`y_i` is a fixed population value and can leave the expectation. The remaining factor is the inclusion probability by definition.
 
 *Reading note.* No product of indicators occurs in this calculation. Pairwise inclusion will enter when we consider squared errors.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=19) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L261)
-
-```
 def drawnTotal (I : U → Ω → ℝ) (y : U → ℝ) (s : Ω) :=
   ∑ i, y i * I i s
 
@@ -337,11 +338,11 @@ theorem expectedDraw (p : Ω → ℝ) (I : U → Ω → ℝ) (y : U → ℝ) :
   unfold drawnTotal
   rw [meanAcrossUnits]
   simp only [designScale]
-```
--/
 
 /-!
 ### Theorem 2.4 — Expanding the observed total
+
+[Open page 21](books/SamplingTechniques.pdf#page=21) · [Study this result](study/SamplingTechniques/?page=21)
 
 Suppose all units have the same positive inclusion probability $`a`. Prove that $`D_y/a` is unbiased for the population total $`Y`.
 
@@ -352,10 +353,8 @@ $$`E_pD_y=\sum_i y_i a=a\sum_i y_i=aY.`
 Multiplying the sample total by the fixed factor $`1/a` multiplies its expectation by the same factor. Since $`a\ne0`, cancellation gives $`E_p(D_y/a)=Y`.
 
 *Reading note.* Under simple random sampling with $`n>0`, the expansion factor is $`N/n`. Dividing the expanded total by $`N` gives the ordinary sample mean as an unbiased estimate of the population mean.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=20) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L285)
-
-```
 theorem expandedDraw (p : Ω → ℝ) (I : U → Ω → ℝ)
     (y : U → ℝ) (a : ℝ) (ha : a ≠ 0)
     (h : ∀ i, designMean p (I i) = a) :
@@ -363,11 +362,11 @@ theorem expandedDraw (p : Ω → ℝ) (I : U → Ω → ℝ)
   rw [designUnbiased, designScale, expectedDraw]
   simp only [h, ← Finset.sum_mul]
   field_simp
-```
--/
 
 /-!
 ### Example 2.5 — Selecting two of three
+
+[Open page 22](books/SamplingTechniques.pdf#page=22) · [Study this result](study/SamplingTechniques/?page=22)
 
 Omit a uniformly chosen label $`s\in\{0,1,2\}` and include every other label. Verify the sample size and each inclusion probability.
 
@@ -376,10 +375,8 @@ Omit a uniformly chosen label $`s\in\{0,1,2\}` and include every other label. Ve
 Fix a label $`i`. Its indicator is zero on the single outcome $`s=i` and one on the two remaining outcomes. Averaging the three readings gives $`(0+1+1)/3=2/3` for every label.
 
 *Reading note.* The code checks all three column counts and all three row averages in the indicator table.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=21) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L305)
-
-```
 def omitOne (i s : Fin 3) : ℝ := if i = s then 0 else 1
 
 theorem threePairs :
@@ -389,11 +386,11 @@ theorem threePairs :
   norm_num [omitOne, show (2 : Fin 3) ≠ 0 by decide,
     show (2 : Fin 3) ≠ 1 by decide, show (0 : Fin 3) ≠ 2 by decide,
     show (1 : Fin 3) ≠ 2 by decide]
-```
--/
 
 /-!
 ### Exercise 2.6 — Estimating the three-farm total
+
+[Open page 23](books/SamplingTechniques.pdf#page=23) · [Study this result](study/SamplingTechniques/?page=23)
 
 For three arbitrary values $`y_0,y_1,y_2` and a uniformly chosen pair, prove that three halves of the observed total is unbiased for $`y_0+y_1+y_2`.
 
@@ -404,20 +401,18 @@ For three arbitrary values $`y_0,y_1,y_2` and a uniformly chosen pair, prove tha
 Equivalently, the three pair totals add to $`2(y_0+y_1+y_2)`. Scaling this sum by $`3/2` and then dividing by the three outcomes gives the population total.
 
 *Reading note.* Unbiasedness holds with no restriction on the magnitudes or signs of the three population values.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=22) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L329)
-
-```
 theorem pairEstimate (y : Fin 3 → ℝ) :
     designUnbiased equiprobableThree
       (fun s => (3/2) * drawnTotal omitOne y s) (∑ i, y i) := by
   rw [show (3:ℝ)/2 = (2/3 : ℝ)⁻¹ by norm_num]
   exact expandedDraw _ _ _ _ (by norm_num) threePairs.2
-```
--/
 
 /-!
 ### Workshop 2.7 — Unequal chances of selection
+
+[Open page 24](books/SamplingTechniques.pdf#page=24) · [Study this result](study/SamplingTechniques/?page=24)
 
 For a finite design with $`\pi_i>0` for every unit, show that $`\widehat Y=\sum_i I_i y_i/\pi_i` is unbiased for $`Y`.
 
@@ -429,11 +424,9 @@ $$`E_p\widehat Y=\sum_i (y_i/\pi_i)\pi_i=\sum_i y_i=Y.`
 
 Each cancellation is legal because its own denominator is positive. Different units may have completely different probabilities.
 
-*Reading note.* A unit with zero inclusion probability cannot contribute to any sample. Its unknown value cannot be recovered for arbitrary populations by inverse weighting.
+*Reading note.* Under a probability design, a unit with zero inclusion probability is absent from every outcome of positive probability. Its unknown value cannot be recovered for arbitrary populations by inverse weighting.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=23) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L351)
-
-```
 theorem inverseWeighted (p : Ω → ℝ) (I : U → Ω → ℝ)
     (y : U → ℝ) (h : ∀ i, designMean p (I i) ≠ 0) :
     designUnbiased p
@@ -441,34 +434,45 @@ theorem inverseWeighted (p : Ω → ℝ) (I : U → Ω → ℝ)
   rw [designUnbiased, expectedDraw]
   exact Finset.sum_congr rfl fun i _ => div_mul_cancel₀ _ (h i)
 end
-```
+
+/-!
+### Example 2.8 — A field sheet for three farms
+
+[Open page 25](books/SamplingTechniques.pdf#page=25) · [Study this result](study/SamplingTechniques/?page=25)
+
+Farms A, B and C harvest $`2,4,9` tonnes. Draw one of the pairs AB, AC and BC with equal chances. Check the mean and squared error of the expanded total.
+
+*Solution.* Multiply each measured sum by $`3/2`. For AB this gives $`9`, for AC it gives $`33/2` and for BC it gives $`39/2`. Adding the three reports gives $`45`. Divide by three to recover the target $`15`. The errors are $`-6,3/2,9/2`. Squaring before averaging gives $`39/2` square tonnes.
+
+*Reading note.* If AB is drawn, the estimate misses by six tonnes despite the rule being unbiased. To report a population mean, divide each estimate by three. The squared errors then shrink by a factor of nine. Keep this field sheet for Chapter 13.
 -/
+
+theorem farmSheet :
+    let a : ℝ := (2+4)*3/2
+    let b : ℝ := (2+9)*3/2
+    let c : ℝ := (4+9)*3/2
+    (a+b+c)/3 = 15 ∧
+    ((a-15)^2 + (b-15)^2 + (c-15)^2)/3 = 39/2 := by
+  norm_num
 
 /-!
 ## 3. Variance without replacement
 
-[Open page 24](books/SamplingTechniques.pdf#page=24) · [Study this chapter](study/SamplingTechniques/?page=24)
+[Open page 26](books/SamplingTechniques.pdf#page=26) · [Study this chapter](study/SamplingTechniques/?page=26)
 
 Visiting every unit gives the exact population mean. A formula for sampling error should therefore fall to zero as the sample reaches the full population. We will locate that cancellation inside a calculation with pairs of inclusion indicators.
 
 Let $`N>1`, $`1\le n\le N` and $`\mu=N^{-1}\sum_i y_i`. Put $`z_i=y_i-\mu`, so $`\sum_i z_i=0`. Define $`Q=\sum_i z_i^2` and $`S^2=Q/(N-1)`. Write $`D_z=\sum_i z_i I_i`. In a fixed size sample the sample mean error is $`D_z/n`. Its expected square is the variance when the sample mean is unbiased.
 
-For simple random sampling, the single inclusion probability is $`a=n/N`. Conditional on including one specified unit, the other $`n-1` draws form a uniform subset of the remaining $`N-1` units. Thus distinct units have joint probability $`b=n(n-1)/(N(N-1))`. We use these moments explicitly and verify them in a three-unit design.
+For simple random sampling, the single inclusion probability is $`a=n/N`. Conditional on including one specified unit, the other $`n-1` draws form a uniform subset of the remaining $`N-1` units. Thus distinct units have joint probability $`b=n(n-1)/(N(N-1))`. First use the moments as inputs. Then derive them from symmetry in 3.9 and recover the variance of the actual sample mean in 3.11.
 
-*Scope.* General formulas assume stated inclusion moments. The three-unit case is checked.
-
- * [Lemma 3.1 · The diagonal moment](books/SamplingTechniques.pdf#page=25)
- * [Example 3.2 · All nine products of indicators](books/SamplingTechniques.pdf#page=26)
- * [Theorem 3.3 · Multiplying a total by a random reading](books/SamplingTechniques.pdf#page=27)
- * [Theorem 3.4 · Cancelling the common contribution](books/SamplingTechniques.pdf#page=28)
- * [Exercise 3.5 · Squaring the centred total](books/SamplingTechniques.pdf#page=29)
- * [Exercise 3.6 · Extracting the correction factor](books/SamplingTechniques.pdf#page=30)
- * [Theorem 3.7 · Variance of the sample mean](books/SamplingTechniques.pdf#page=31)
- * [Workshop 3.8 · Auditing a small design](books/SamplingTechniques.pdf#page=32)
+*Scope.* Fixed size and pair symmetry lead to the variance formula in 3.11.
 -/
 
 /-!
 ### Lemma 3.1 — The diagonal moment
+
+[Open page 27](books/SamplingTechniques.pdf#page=27) · [Study this result](study/SamplingTechniques/?page=27)
 
 If $`I` has only the values zero and one, show that $`E_p(I^2)=E_p I`.
 
@@ -477,10 +481,8 @@ If $`I` has only the values zero and one, show that $`E_p(I^2)=E_p I`.
 Their weighted sums must agree. In particular $`E_p(I_iI_i)=\pi_i`, the single inclusion probability.
 
 *Reading note.* A repeated index in a double sum needs special treatment. Its contribution involves the probability of inclusion once, since the same event occurs in both factors.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=25) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L383)
-
-```
 section
 variable {Ω U : Type*} [Fintype Ω] [Fintype U]
 
@@ -490,11 +492,11 @@ lemma indicatorSquare (p t : Ω → ℝ)
   congr 1
   funext s
   rcases ht s with h | h <;> simp [h]
-```
--/
 
 /-!
 ### Example 3.2 — All nine products of indicators
+
+[Open page 28](books/SamplingTechniques.pdf#page=28) · [Study this result](study/SamplingTechniques/?page=28)
 
 Omit a uniformly chosen label from three units and include the remaining pair. Compute $`E_p(I_iI_j)` for every ordered pair of labels.
 
@@ -507,10 +509,8 @@ $$`E_p(I_iI_j)=\tfrac13+\mathbf 1_{\{i=j\}}\bigl(\tfrac23-\tfrac13\bigr).`
 The indicator here tests equality of labels. The code checks the full table of nine expectations.
 
 *Reading note.* The joint probability $`1/3` is smaller than the product $`4/9` of the two marginal probabilities.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=26) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L409)
-
-```
 theorem pairMoment :
     ∀ i j, designMean equiprobableThree
       (fun s => omitOne i s * omitOne j s) =
@@ -519,11 +519,11 @@ theorem pairMoment :
   norm_num [omitOne, show (2 : Fin 3) ≠ 0 by decide,
     show (2 : Fin 3) ≠ 1 by decide, show (0 : Fin 3) ≠ 2 by decide,
     show (1 : Fin 3) ≠ 2 by decide]
-```
--/
 
 /-!
 ### Theorem 3.3 — Multiplying a total by a random reading
+
+[Open page 29](books/SamplingTechniques.pdf#page=29) · [Study this result](study/SamplingTechniques/?page=29)
 
 Let $`T` be any estimator on the same design as $`D_z=\sum_i z_iI_i`. Prove $`E_p(D_zT)=\sum_i z_i E_p(I_iT)`.
 
@@ -534,21 +534,19 @@ $$`D_z(s)T_s=\sum_i z_i\bigl(I_i(s)T_s\bigr).`
 Taking design expectations permits the finite sum to move outside. The $`z_i` are fixed population values, so each also moves outside its expectation. The product $`I_iT` remains inside.
 
 *Reading note.* No independence has been assumed. In particular, we can take $`T` to be an indicator from the very sample used to calculate $`D_z`.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=27) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L432)
-
-```
 theorem totalProduct (p t : Ω → ℝ) (I : U → Ω → ℝ) (z : U → ℝ) :
     designMean p (fun s => drawnTotal I z s * t s) =
       ∑ i, z i * designMean p (fun s => I i s * t s) := by
   simp only [drawnTotal, Finset.sum_mul, mul_assoc]
   rw [meanAcrossUnits]
   simp only [designScale]
-```
--/
 
 /-!
 ### Theorem 3.4 — Cancelling the common contribution
+
+[Open page 30](books/SamplingTechniques.pdf#page=30) · [Study this result](study/SamplingTechniques/?page=30)
 
 Suppose $`\sum_i z_i=0` and $`E_p(I_iI_j)=b+\mathbf1_{\{i=j\}}(a-b)`. Prove $`E_p(D_z I_j)=z_j(a-b)` for each $`j`.
 
@@ -559,10 +557,8 @@ $$`E_p(D_zI_j)=b\sum_i z_i+(a-b)\sum_i z_i\mathbf1_{\{i=j\}}.`
 The first piece vanishes by centring. In the second piece only the summand with $`i=j` survives, so the remaining value is $`(a-b)z_j`.
 
 *Reading note.* Writing the diagonal probability as $`b+(a-b)` lets us cancel one complete population sum without explicitly listing all distinct pairs.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=28) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L453)
-
-```
 variable [DecidableEq U]
 
 theorem centredRow (p : Ω → ℝ) (I : U → Ω → ℝ) (z : U → ℝ)
@@ -573,12 +569,12 @@ theorem centredRow (p : Ω → ℝ) (I : U → Ω → ℝ) (z : U → ℝ)
   rw [totalProduct]
   simp only [h, mul_add, Finset.sum_add_distrib, ← Finset.sum_mul,
     hz, zero_mul, zero_add, mul_ite, mul_zero, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
-```
--/
+    Finset.mem_univ, ite_true]
 
 /-!
 ### Exercise 3.5 — Squaring the centred total
+
+[Open page 31](books/SamplingTechniques.pdf#page=31) · [Study this result](study/SamplingTechniques/?page=31)
 
 Suppose $`\sum_i z_i=0` and the inclusion moments equal $`a` on the diagonal and $`b` off the diagonal. Prove $`E_p(D_z^2)=(a-b)\sum_i z_i^2`.
 
@@ -591,10 +587,8 @@ $$`E_p(D_z^2)=\sum_i z_i E_p(I_iD_z).`
 Multiplication commutes, so the preceding calculation identifies each expectation with $`z_i(a-b)`. The resulting sum is $`\sum_i z_i^2(a-b)`. Factoring out the common coefficient proves the identity.
 
 *Reading note.* Expanding one copy at a time avoids manipulating a long double sum and identifies where the joint moment enters.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=29) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L481)
-
-```
 theorem centredSecond (p : Ω → ℝ) (I : U → Ω → ℝ) (z : U → ℝ)
     (hz : ∑ i, z i = 0) (a b : ℝ)
     (h : ∀ i j, designMean p (fun s => I i s * I j s) =
@@ -607,11 +601,11 @@ theorem centredSecond (p : Ω → ℝ) (I : U → Ω → ℝ) (z : U → ℝ)
   intro i _
   simp_rw [mul_comm (I i _) (drawnTotal I z _)]
   rw [centredRow p I z hz a b h, mul_assoc]
-```
--/
 
 /-!
 ### Exercise 3.6 — Extracting the correction factor
+
+[Open page 32](books/SamplingTechniques.pdf#page=32) · [Study this result](study/SamplingTechniques/?page=32)
 
 For $`N>1`, $`n>0` and any $`Q`, simplify
 
@@ -626,10 +620,8 @@ $$`\frac{Q(N-n)}{nN(N-1)}=\left(1-\frac nN\right)\frac{Q/(N-1)}{n}.`
 The cancellation uses $`n>0`, and $`N>1` keeps both remaining denominators positive.
 
 *Reading note.* The factor $`1-n/N` becomes zero at a census. For a small sampling fraction it is close to one.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=30) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L512)
-
-```
 theorem correctionIdentity (N n Q : ℝ) (hN : 1 < N) (hn : 0 < n) :
     (1/n)^2 * (Q * (n/N - n*(n-1)/(N*(N-1)))) =
       (1 - n/N) * (Q/(N-1)) / n := by
@@ -637,11 +629,11 @@ theorem correctionIdentity (N n Q : ℝ) (hN : 1 < N) (hn : 0 < n) :
   have hm : 0 < N - 1 := by linarith
   field_simp
   ring
-```
--/
 
 /-!
-### Theorem 3.7 — Variance of the sample mean
+### Theorem 3.7 — A centered second moment
+
+[Open page 33](books/SamplingTechniques.pdf#page=33) · [Study this result](study/SamplingTechniques/?page=33)
 
 Let $`N>1`, $`n>0`, $`\sum_i z_i=0`, with diagonal inclusion moments $`a=n/N` and distinct moments $`b=n(n-1)/(N(N-1))`. Then
 
@@ -652,10 +644,8 @@ $$`E_p[(D_z/n)^2]=(1-n/N)\frac{S^2}{n}.`
 Substitute the prescribed probabilities and apply the correction identity. Since $`S^2=Q/(N-1)`, the result follows.
 
 *Reading note.* With fixed size $`n` and $`z_i=y_i-\mu`, this is the variance of the unbiased sample mean. The formal equality only needs the indicated moments and centring.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=31) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L534)
-
-```
 theorem correctedMean (p : Ω → ℝ) (I : U → Ω → ℝ) (z : U → ℝ)
     (hz : ∑ i, z i = 0) (N n : ℝ) (hN : 1 < N) (hn : 0 < n)
     (h : ∀ i j, designMean p (fun s => I i s * I j s) =
@@ -667,11 +657,11 @@ theorem correctedMean (p : Ω → ℝ) (I : U → Ω → ℝ) (z : U → ℝ)
   simp only [e (drawnTotal I z _)]
   rw [designScale, centredSecond p I z hz _ _ h]
   exact correctionIdentity N n _ hN hn
-```
--/
 
 /-!
 ### Workshop 3.8 — Auditing a small design
+
+[Open page 34](books/SamplingTechniques.pdf#page=34) · [Study this result](study/SamplingTechniques/?page=34)
 
 Three centred values $`z_0,z_1,z_2` sum to zero. A uniformly chosen pair is averaged. Prove its expected squared mean is $`\sum_i z_i^2/12`.
 
@@ -682,10 +672,8 @@ Three centred values $`z_0,z_1,z_2` sum to zero. A uniformly chosen pair is aver
 For a direct check, omitting $`i` leaves total $`-z_i` by centring. Averaging the three squared means $`z_i^2/4` also gives $`Q/12`.
 
 *Reading note.* The calculation verifies the general result in a design whose probabilities were computed from the actual outcomes.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=32) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L560)
-
-```
 theorem checkThreeVariance (z : Fin 3 → ℝ) (hz : ∑ i, z i = 0) :
     designMean equiprobableThree (fun s => (drawnTotal omitOne z s / 2)^2) =
       (∑ i, z i ^ 2)/12 := by
@@ -695,13 +683,138 @@ theorem checkThreeVariance (z : Fin 3 → ℝ) (hz : ∑ i, z i = 0) :
   rw [designScale, m]
   ring
 end
-```
+
+/-!
+### Theorem 3.9 — Pair probabilities from symmetry
+
+[Open page 35](books/SamplingTechniques.pdf#page=35) · [Study this result](study/SamplingTechniques/?page=35)
+
+Let $`|U|=N>1`. Binary indicators select exactly $`n` units on each draw. Each unit has inclusion probability $`n/N` and all distinct pairs have the same joint probability $`b`. Determine the full table of product moments.
+
+*Proof.* Fix $`j`. When $`j` is selected, it has exactly $`n-1` partners. Otherwise it has none. Equivalently, sum the row including its diagonal and use Lemma 3.1 there.
+
+$$`n E_p I_j=E_p\bigl((\sum_i I_i)I_j\bigr)=n/N+(N-1)b.`
+
+Subtract $`n/N` and divide by $`N-1`. Thus $`b=n(n-1)/(N(N-1))` off the diagonal, while diagonal entries equal $`n/N`.
+
+*Scope.* Pair symmetry matters. Equal marginal probabilities alone do not specify an individual pair.
 -/
+
+section
+variable {Ω U : Type*} [Fintype Ω] [Fintype U]
+variable (p : Ω → ℝ) (I : U → Ω → ℝ) (N n : ℝ)
+
+theorem symmetricPairs [DecidableEq U] (b : ℝ)
+    (hc : (Fintype.card U : ℝ) = N) (hN : 1 < N)
+    (hi : ∀ i s, I i s = 0 ∨ I i s = 1)
+    (hs : ∀ s, ∑ i, I i s = n)
+    (ha : ∀ i, designMean p (I i) = n/N)
+    (hb : ∀ i j, i ≠ j →
+      designMean p (fun s => I i s * I j s) = b) (i j : U) :
+    designMean p (fun s => I i s * I j s) =
+      n*(n-1)/(N*(N-1)) +
+        (if i = j then n/N - n*(n-1)/(N*(N-1)) else 0) := by
+  have row (k : U) : designMean p (fun s => I k s * I j s) =
+      b + (if k = j then n/N - b else 0) := by
+    by_cases h : k = j
+    · subst k
+      rw [indicatorSquare _ _ (hi j), ha, ite_eq_left rfl]
+      ring
+    rw [hb k j h, ite_eq_right h, add_zero]
+  have e := totalProduct p (I j) I (fun _ => 1)
+  simp only [drawnTotal, one_mul, hs, designScale, ha, row,
+    Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
+    Finset.card_univ, hc, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at e
+  have hpos : 0 < N := by linarith
+  have hsub : 0 < N - 1 := by linarith
+  have eq : b = n*(n-1)/(N*(N-1)) := by
+    field_simp at e ⊢
+    linarith
+  rw [row, eq]
+
+/-!
+### Lemma 3.10 — Centring an observed mean
+
+[Open page 36](books/SamplingTechniques.pdf#page=36) · [Study this result](study/SamplingTechniques/?page=36)
+
+Let $`N=|U|>1`, $`n>0`, $`\mu=\sum_i y_i/N` and $`M=D_y/n`. Assume fixed size $`n` and common inclusion $`n/N`. Show that $`M` is unbiased, $`z_i=y_i-\mu` sum to zero and $`M-\mu=D_z/n` on each draw.
+
+*Proof.* Theorem 2.3 gives $`E_p D_y=(n/N)\sum_i y_i=n\mu`. Dividing by $`n` gives $`E_p M=\mu`. In the population, subtracting $`\mu` from every value removes $`N\mu=\sum_i y_i`. On the sample it removes exactly $`n\mu`.
+
+$$`D_z=\sum_i(y_i-\mu)I_i=D_y-\mu\sum_i I_i=D_y-n\mu.`
+
+Now divide by $`n` to get the claimed error.
+
+*Scope.* The first calculation uses marginal inclusion. The last uses fixed sample size on every outcome.
+-/
+
+def surveyMean (y : U → ℝ) (s : Ω) := drawnTotal I y s / n
+
+theorem centreSample (y : U → ℝ) (μ : ℝ)
+    (hc : (Fintype.card U : ℝ) = N) (hN : 1 < N) (hn : 0 < n)
+    (hμ : μ = (∑ i, y i)/N) (hs : ∀ s, ∑ i, I i s = n)
+    (ha : ∀ i, designMean p (I i) = n/N) :
+    designMean p (surveyMean I n y) = μ ∧
+    (∑ i, (y i - μ)) = 0 ∧
+    ∀ s, surveyMean I n y s - μ =
+      drawnTotal I (fun i => y i - μ) s / n := by
+  have hp : 0 < N := by linarith
+  refine ⟨?_, ?_, ?_⟩
+  · have eq : surveyMean I n y =
+        fun s => n⁻¹ * drawnTotal I y s := by
+      funext s
+      rw [surveyMean, div_eq_inv_mul]
+    rw [eq, designScale, expectedDraw, hμ]
+    simp only [ha, ← Finset.sum_mul]
+    field_simp
+  · rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+      nsmul_eq_mul, hc, hμ, mul_div_cancel₀ _ hp.ne', sub_self]
+  · intro s
+    simp only [surveyMean, drawnTotal, sub_mul, Finset.sum_sub_distrib,
+      ← Finset.mul_sum, hs]
+    field_simp
+
+/-!
+### Theorem 3.11 — Variance from a fixed sample size
+
+[Open page 37](books/SamplingTechniques.pdf#page=37) · [Study this result](study/SamplingTechniques/?page=37)
+
+Let $`N=|U|>1` and let $`\mu` be the population mean. A normalized design selects exactly $`n>0` units per draw with binary indicators. Assume equal inclusion across units and equal joint inclusion across distinct pairs. For $`M=D_y/n`, prove
+
+$$`\operatorname{Var}_p(M)=E_p[(M-E_p M)^2]=(1-n/N)\frac{\sum_i(y_i-\mu)^2}{n(N-1)}.`
+
+*Proof.* Theorem 2.2 fixes the common inclusion probability at $`n/N`. By Lemma 3.10, the error about the design mean is exactly $`D_z/n` for $`z_i=y_i-\mu`, with $`\sum_i z_i=0`. Theorem 3.9 supplies the product moments required by Theorem 3.7. Applying it gives the displayed variance.
+
+*Scope.* Binary indicators and fixed size are essential alongside the two symmetries. The algebra also holds for normalized signed weights, where the second moment need not be a variance.
+-/
+
+def designVariance (t : Ω → ℝ) :=
+  designMean p (fun s => (t s - designMean p t)^2)
+
+theorem sampleMeanVariance (y : U → ℝ) (μ a b : ℝ)
+    (hc : (Fintype.card U : ℝ) = N) (hN : 1 < N) (hn : 0 < n)
+    (hμ : μ = (∑ i, y i)/N) (hp : ∑ s, p s = 1)
+    (hi : ∀ i s, I i s = 0 ∨ I i s = 1)
+    (hs : ∀ s, ∑ i, I i s = n)
+    (ha : ∀ i, designMean p (I i) = a)
+    (hb : ∀ i j, i ≠ j →
+      designMean p (fun s => I i s * I j s) = b) :
+    designVariance p (surveyMean I n y) =
+      (1 - n/N) * ((∑ i, (y i - μ)^2)/(N-1)) / n := by
+  classical
+  have ea := commonInclusion p I hp n a hs ha (by rw [hc]; linarith)
+  rw [hc] at ea
+  have ha' (i : U) := (ha i).trans ea
+  obtain ⟨avg, zero, err⟩ := centreSample p I N n y μ hc hN hn hμ hs ha'
+  simp only [designVariance, avg, err]
+  exact correctedMean p I _ zero N n hN hn
+    (symmetricPairs p I N n b hc hN hi hs ha' hb)
+end
 
 /-!
 ## 4. Proportions and sample size
 
-[Open page 33](books/SamplingTechniques.pdf#page=33) · [Study this chapter](study/SamplingTechniques/?page=33)
+[Open page 38](books/SamplingTechniques.pdf#page=38) · [Study this chapter](study/SamplingTechniques/?page=38)
 
 A register holds one hundred records. A survey team wants to estimate the proportion with a particular feature and keep the standard error at most $`0.05`. The unknown proportion affects the variance, so how can the team choose a sample size before seeing a single record?
 
@@ -710,18 +823,12 @@ Use a simple random sample without replacement from $`N>1` units. Code the featu
 We will derive the risk function $`R(N,n,P)=(N-n)P(1-P)/(n(N-1))`. Treat $`P` as a continuous planning parameter in $`[0,1]` to obtain a conservative requirement. The final choice of $`n` must be a positive integer no larger than $`N`.
 
 *Scope.* Simple random sampling. The target controls standard error.
-
- * [Theorem 4.1 · Spread of a binary population](books/SamplingTechniques.pdf#page=34)
- * [Lemma 4.2 · The most variable proportion](books/SamplingTechniques.pdf#page=35)
- * [Exercise 4.3 · Simplifying the proportion variance](books/SamplingTechniques.pdf#page=36)
- * [Exercise 4.4 · Applying the worst case](books/SamplingTechniques.pdf#page=37)
- * [Theorem 4.5 · Solving for the required size](books/SamplingTechniques.pdf#page=38)
- * [Example 4.6 · Fifty or fifty-one records](books/SamplingTechniques.pdf#page=39)
- * [Workshop 4.7 · A plan for every proportion](books/SamplingTechniques.pdf#page=40)
 -/
 
 /-!
 ### Theorem 4.1 — Spread of a binary population
+
+[Open page 39](books/SamplingTechniques.pdf#page=39) · [Study this result](study/SamplingTechniques/?page=39)
 
 For $`N` binary values $`y_i` with $`\sum_i y_i=NP`, prove
 
@@ -734,10 +841,8 @@ $$`\sum_i(y_i-P)^2=(1-2P)NP+NP^2=NP(1-P).`
 The constant $`P^2` contributes once per population unit, accounting for its coefficient $`N`.
 
 *Reading note.* This calculation uses the binary coding. A variable taking the values zero and two would require a different second moment.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=34) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L598)
-
-```
 section
 variable {U : Type*} [Fintype U]
 
@@ -749,11 +854,11 @@ theorem binarySpread (y : U → ℝ) (hy : ∀ i, y i = 0 ∨ y i = 1)
   simp only [e, Finset.sum_add_distrib, ← Finset.sum_mul, h,
     Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   ring
-```
--/
 
 /-!
 ### Lemma 4.2 — The most variable proportion
+
+[Open page 40](books/SamplingTechniques.pdf#page=40) · [Study this result](study/SamplingTechniques/?page=40)
 
 Prove $`P(1-P)\le1/4` for every real $`P`.
 
@@ -764,17 +869,15 @@ $$`\frac14-P(1-P)=P^2-P+\frac14=\left(P-\frac12\right)^2.`
 The last expression is nonnegative, so the asserted inequality follows. Equality requires the square to vanish and occurs at $`P=1/2`.
 
 *Reading note.* An odd population size precludes an exact half of the population having the feature. Optimizing over the entire interval $`[0,1]` still gives a valid upper bound in that case.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=35) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L624)
-
-```
 theorem binaryMaximum (P : ℝ) : P*(1-P) ≤ 1/4 :=
   by nlinarith [sq_nonneg (P - 1/2)]
-```
--/
 
 /-!
 ### Exercise 4.3 — Simplifying the proportion variance
+
+[Open page 41](books/SamplingTechniques.pdf#page=41) · [Study this result](study/SamplingTechniques/?page=41)
 
 Starting with the finite population correction for a sample mean, simplify $`(1-n/N)NP(1-P)/(n(N-1))` for $`N>1` and $`n>0`.
 
@@ -787,10 +890,8 @@ $$`R(N,n,P)=\frac{N-n}{n(N-1)}P(1-P).`
 The cancellation is legitimate since $`N>1`. The variance is zero at $`n=N` or whenever every unit has the same binary value.
 
 *Reading note.* The entire dependence on the unknown population proportion is now isolated in the factor $`P(1-P)`.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=36) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L643)
-
-```
 def propRisk (N n P : ℝ) := (N-n) / (n*(N-1)) * (P*(1-P))
 
 theorem binaryCorrection (N n P : ℝ) (hN : 1 < N) (hn : 0 < n) :
@@ -799,11 +900,11 @@ theorem binaryCorrection (N n P : ℝ) (hN : 1 < N) (hn : 0 < n) :
   have hm : 0 < N - 1 := by linarith
   unfold propRisk
   field_simp
-```
--/
 
 /-!
 ### Exercise 4.4 — Applying the worst case
+
+[Open page 42](books/SamplingTechniques.pdf#page=42) · [Study this result](study/SamplingTechniques/?page=42)
 
 Given $`N>1` and $`0<n\le N`, show $`R(N,n,P)\le R(N,n,1/2)`.
 
@@ -814,10 +915,8 @@ Given $`N>1` and $`0<n\le N`, show $`R(N,n,P)\le R(N,n,1/2)`.
 Multiplying $`P(1-P)\le1/4` by this ratio preserves the inequality. The right side becomes $`R(N,n,1/2)` because $`(1/2)(1-1/2)=1/4`. The argument includes the census case, where both sides are zero.
 
 *Reading note.* The restriction $`n\le N` is needed for this comparison. It is intrinsic to sampling without replacement.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=37) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L666)
-
-```
 theorem worstCaseRisk (N n P : ℝ) (hN : 1 < N)
     (hn : 0 < n) (hs : n ≤ N) :
     propRisk N n P ≤ propRisk N n (1/2) := by
@@ -826,11 +925,11 @@ theorem worstCaseRisk (N n P : ℝ) (hN : 1 < N)
     exact binaryMaximum P
   · exact div_nonneg (sub_nonneg.mpr hs)
       (mul_nonneg hn.le (sub_nonneg.mpr hN.le))
-```
--/
 
 /-!
 ### Theorem 4.5 — Solving for the required size
+
+[Open page 43](books/SamplingTechniques.pdf#page=43) · [Study this result](study/SamplingTechniques/?page=43)
 
 For $`N>1` and $`n>0` show that
 
@@ -843,10 +942,8 @@ $$`N\le n\bigl(1+4(N-1)e^2\bigr).`
 The parenthesis is positive because $`N>1` and the square is nonnegative. Division yields the stated threshold. Each step is reversible.
 
 *Reading note.* For a standard error tolerance $`e\ge0`, requiring the variance to be at most $`e^2` is equivalent to requiring standard error at most $`e`.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=38) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L691)
-
-```
 theorem riskThreshold (N n e : ℝ) (hN : 1 < N) (hn : 0 < n) :
     propRisk N n (1/2) ≤ e^2 ↔ N / (1 + 4*(N-1)*e^2) ≤ n := by
   have hm : 0 < N-1 := by linarith
@@ -855,11 +952,11 @@ theorem riskThreshold (N n e : ℝ) (hN : 1 < N) (hn : 0 < n) :
   rw [div_le_iff₀ hd]
   rw [div_mul_eq_mul_div, div_le_iff₀ (mul_pos hn hm)]
   constructor <;> intro h <;> linarith
-```
--/
 
 /-!
 ### Example 4.6 — Fifty or fifty-one records
+
+[Open page 44](books/SamplingTechniques.pdf#page=44) · [Study this result](study/SamplingTechniques/?page=44)
 
 For $`N=100`, compare sample sizes $`50` and $`51` at $`P=1/2` with target variance $`(1/20)^2`.
 
@@ -868,19 +965,17 @@ For $`N=100`, compare sample sizes $`50` and $`51` at $`P=1/2` with target varia
 At size $`51` the risk becomes $`49/(4\cdot51\cdot99)=49/20196`. This is below $`1/400` since $`49\cdot400=19600<20196`. Thus size $`51` meets the target.
 
 *Reading note.* The real threshold is $`100/1.99`, slightly more than fifty. Rounding down would violate the requested precision.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=39) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L712)
-
-```
 theorem hundredPlan :
     propRisk 100 50 (1/2) > (1/20)^2 ∧
     propRisk 100 51 (1/2) ≤ (1/20)^2 := by
   norm_num [propRisk]
-```
--/
 
 /-!
 ### Workshop 4.7 — A plan for every proportion
+
+[Open page 45](books/SamplingTechniques.pdf#page=45) · [Study this result](study/SamplingTechniques/?page=45)
 
 Assume $`N>1` and $`0<n\le N`. Prove that $`R(N,n,P)\le e^2` for every $`P\in[0,1]` exactly when $`n\ge N/(1+4(N-1)e^2)`.
 
@@ -891,10 +986,8 @@ Assume $`N>1` and $`0<n\le N`. Prove that $`R(N,n,P)\le e^2` for every $`P\in[0,
 Conversely, the lower bound ensures $`R(N,n,1/2)\le e^2`. Every other proportion has risk no greater by the worst case comparison, so the requirement holds uniformly.
 
 *Reading note.* Taking the ceiling produces the smallest integer satisfying this continuous planning criterion. A probability guarantee on the realized error would require an additional argument.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=40) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L731)
-
-```
 theorem conservativePlan (N n e : ℝ) (hN : 1 < N)
     (hn : 0 < n) (hs : n ≤ N) :
     (∀ P : ℝ, 0 ≤ P → P ≤ 1 → propRisk N n P ≤ e^2) ↔
@@ -903,33 +996,25 @@ theorem conservativePlan (N n e : ℝ) (hN : 1 < N)
   exact ⟨fun h => h (1/2) (by norm_num) (by norm_num),
     fun h P _ _ => (worstCaseRisk N n P hN hn hs).trans h⟩
 end
-```
--/
 
 /-!
 ## 5. Stratified allocation
 
-[Open page 41](books/SamplingTechniques.pdf#page=41) · [Study this chapter](study/SamplingTechniques/?page=41)
+[Open page 46](books/SamplingTechniques.pdf#page=46) · [Study this chapter](study/SamplingTechniques/?page=46)
 
 A survey covers two regions with very different variation in income. Giving each region a sample proportional to its population is simple. Can we reduce variance by assigning more interviews to the region where incomes are more dispersed?
 
 A stratification divides the population into disjoint groups called strata, together covering all units. Stratum $`h` has size $`N_h`, population mean $`\mu_h` and weight $`W_h=N_h/N`, where $`N=\sum_h N_h`. Combine stratum estimates $`T_h` as $`\sum_h W_hT_h`. Their design averages refer to the joint randomization across the strata.
 
-For two strata with uncorrelated errors, simple random samples of sizes $`m,n` give a variance with variable part $`A^2/m+B^2/n`, where $`A=W_1S_1` and $`B=W_2S_2`. Here $`S_h` is the stratum standard deviation computed with divisor $`N_h-1`. We will derive the allocation rule by making a square vanish.
+For two strata with uncorrelated errors, simple random samples of sizes $`m,n` give a variance with variable part $`A^2/m+B^2/n`, where $`A=W_1S_1` and $`B=W_2S_2`. Here $`S_h` is the stratum standard deviation computed with divisor $`N_h-1`. Use this divisor only for $`N_h>1`. Take a singleton stratum in full and give it zero sampling variance. The allocation rule below minimizes over continuous positive sizes. Check integer sizes and stratum capacities separately.
 
 *Scope.* Finite strata. Two-stratum allocation uses equal costs and positive sizes.
-
- * [Theorem 5.1 · Combining unbiased stratum estimates](books/SamplingTechniques.pdf#page=42)
- * [Exercise 5.2 · Why population weights appear](books/SamplingTechniques.pdf#page=43)
- * [Theorem 5.3 · Adding stratum errors](books/SamplingTechniques.pdf#page=44)
- * [Theorem 5.4 · The exact cost of imbalance](books/SamplingTechniques.pdf#page=45)
- * [Exercise 5.5 · A bound for every split](books/SamplingTechniques.pdf#page=46)
- * [Example 5.6 · Reassigning five interviews](books/SamplingTechniques.pdf#page=47)
- * [Workshop 5.7 · Choosing the best allocation](books/SamplingTechniques.pdf#page=48)
 -/
 
 /-!
 ### Theorem 5.1 — Combining unbiased stratum estimates
+
+[Open page 47](books/SamplingTechniques.pdf#page=47) · [Study this result](study/SamplingTechniques/?page=47)
 
 Suppose $`E_pT_h=\mu_h` for each of finitely many strata. For fixed real weights $`W_h`, prove $`\sum_h W_hT_h` is unbiased for $`\sum_h W_h\mu_h`.
 
@@ -940,10 +1025,8 @@ $$`E_p\left(\sum_h W_hT_h\right)=\sum_h W_h E_pT_h=\sum_h W_h\mu_h.`
 The last equality substitutes the given stratum means one at a time. This is precisely unbiasedness for the stated target.
 
 *Reading note.* Dependence between stratum estimates has no effect on this calculation. To compute their combined variance, we must also consider their joint errors.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=42) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L766)
-
-```
 section
 variable {Ω H : Type*} [Fintype Ω] [Fintype H]
 
@@ -953,11 +1036,11 @@ theorem stratifiedUnbiased (p : Ω → ℝ) (w m : H → ℝ) (t : H → Ω → 
   unfold designUnbiased at *
   rw [meanAcrossUnits]
   simp only [designScale, h]
-```
--/
 
 /-!
 ### Exercise 5.2 — Why population weights appear
+
+[Open page 48](books/SamplingTechniques.pdf#page=48) · [Study this result](study/SamplingTechniques/?page=48)
 
 For stratum sizes $`N_h` with positive total $`N`, verify that the weighted mean $`\sum_h(N_h/N)\mu_h` equals the sum of all stratum totals divided by $`N`.
 
@@ -970,19 +1053,17 @@ $$`\frac{\sum_h N_h\mu_h}{N}=\sum_h\frac{N_h\mu_h}{N}=\sum_h\frac{N_h}{N}\mu_h.`
 This is exactly the weighted target from the preceding theorem.
 
 *Reading note.* A design can deliberately oversample a small stratum. Its population weight stays fixed even when its share of interviews increases.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=43) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L792)
-
-```
 theorem combineTotals (N m : H → ℝ) (T : ℝ) :
     ∑ i, (N i / T) * m i = (∑ i, N i * m i) / T := by
   rw [Finset.sum_div]
   exact Finset.sum_congr rfl fun _ _ => div_mul_eq_mul_div _ _ _
-```
--/
 
 /-!
 ### Theorem 5.3 — Adding stratum errors
+
+[Open page 49](books/SamplingTechniques.pdf#page=49) · [Study this result](study/SamplingTechniques/?page=49)
 
 Two signed estimation errors $`X,Y` have $`E_p(XY)=0`. Show for fixed $`a,b` that
 
@@ -993,10 +1074,8 @@ $$`E_p[(aX+bY)^2]=a^2E_p(X^2)+b^2E_p(Y^2).`
 For unbiased stratum estimates the signed errors have mean zero. In that case the assumed zero product moment is exactly zero covariance.
 
 *Reading note.* Applying the finite population correction separately to two strata gives $`A^2(1/m-1/N_1)+B^2(1/n-1/N_2)`. Only the terms involving $`m,n` change as interviews are reallocated.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=44) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L811)
-
-```
 theorem uncoupledRisk (p x y : Ω → ℝ) (a b : ℝ)
     (h : designMean p (fun s => x s * y s) = 0) :
     designMean p (fun s => (a * x s + b * y s)^2) =
@@ -1005,11 +1084,11 @@ theorem uncoupledRisk (p x y : Ω → ℝ) (a b : ℝ)
   have e (u v : ℝ) : (a*u + b*v)^2 =
       (a^2*u^2 + b^2*v^2) + (2*a*b)*(u*v) := by ring
   simp only [e, designAdd, designScale, h, mul_zero, add_zero]
-```
--/
 
 /-!
 ### Theorem 5.4 — The exact cost of imbalance
+
+[Open page 50](books/SamplingTechniques.pdf#page=50) · [Study this result](study/SamplingTechniques/?page=50)
 
 For $`m,n>0` and real $`A,B`, prove the identity
 
@@ -1022,21 +1101,19 @@ $$`A^2n(m+n)+B^2m(m+n)-mn(A+B)^2.`
 Expand the last square. The terms $`A^2mn` and $`B^2mn` cancel, leaving $`A^2n^2-2ABmn+B^2m^2`. This factors as $`(An-Bm)^2`, proving the formula.
 
 *Reading note.* The expression isolates the effect of the split at a fixed total $`m+n`. It also shows precisely which relation makes the gap zero.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=45) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L836)
-
-```
 theorem allocationGap (A B m n : ℝ) (hm : 0 < m) (hn : 0 < n) :
     A^2/m + B^2/n - (A+B)^2/(m+n) =
       (A*n-B*m)^2/(m*n*(m+n)) := by
   have ht := add_pos hm hn
   field_simp
   ring
-```
--/
 
 /-!
 ### Exercise 5.5 — A bound for every split
+
+[Open page 51](books/SamplingTechniques.pdf#page=51) · [Study this result](study/SamplingTechniques/?page=51)
 
 For positive $`m,n`, show $`A^2/m+B^2/n\ge(A+B)^2/(m+n)`.
 
@@ -1047,19 +1124,17 @@ For positive $`m,n`, show $`A^2/m+B^2/n\ge(A+B)^2/(m+n)`.
 The numerator is a square of a real number and is nonnegative. The denominator is a product of positive numbers. Therefore the difference is nonnegative and the claimed inequality follows.
 
 *Reading note.* The lower bound depends on the total interview count alone once $`A` and $`B` are fixed. To prove an allocation optimal it suffices to attain this bound.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=46) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L857)
-
-```
 theorem allocationMinimum (A B m n : ℝ) (hm : 0 < m) (hn : 0 < n) :
     (A+B)^2/(m+n) ≤ A^2/m + B^2/n := by
   rw [← sub_nonneg, allocationGap A B m n hm hn]
   exact div_nonneg (sq_nonneg _) (by positivity)
-```
--/
 
 /-!
 ### Example 5.6 — Reassigning five interviews
+
+[Open page 52](books/SamplingTechniques.pdf#page=52) · [Study this result](study/SamplingTechniques/?page=52)
 
 Take $`A=2` and $`B=1`. Compare the variable variance terms for splits $`(20,10)` and $`(15,15)` of thirty interviews.
 
@@ -1068,17 +1143,15 @@ Take $`A=2` and $`B=1`. Compare the variable variance terms for splits $`(20,10)
 The correction terms $`-A^2/N_1-B^2/N_2` are the same in both calculations. They cancel when comparing the two variances.
 
 *Reading note.* The improving split satisfies $`2\cdot10=1\cdot20`, exactly the condition that makes the squared imbalance zero.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=47) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L874)
-
-```
 theorem allocationExample :
     (2:ℝ)^2/20 + 1^2/10 < 2^2/15 + 1^2/15 := by norm_num
-```
--/
 
 /-!
 ### Workshop 5.7 — Choosing the best allocation
+
+[Open page 53](books/SamplingTechniques.pdf#page=53) · [Study this result](study/SamplingTechniques/?page=53)
 
 Suppose $`m,n>0` satisfy $`An=Bm`. For every other positive split $`u,v` with $`u+v=m+n`, prove $`A^2/m+B^2/n\le A^2/u+B^2/v`.
 
@@ -1089,10 +1162,8 @@ Suppose $`m,n>0` satisfy $`An=Bm`. For every other positive split $`u,v` with $`
 For positive $`A,B` this prescribes $`m/n=A/B=N_1S_1/(N_2S_2)`. The resulting split is the two-stratum Neyman allocation.
 
 *Reading note.* Feasible interview counts must be integers within stratum capacities. The theorem covers any feasible split satisfying the exact ratio. If the ratio is unattainable, compare nearby feasible choices.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=48) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L891)
-
-```
 theorem neymanAllocation (A B m n : ℝ) (hm : 0 < m) (hn : 0 < n)
     (h : A*n = B*m) (u v : ℝ) (hu : 0 < u) (hv : 0 < v)
     (ht : u+v = m+n) : A^2/m+B^2/n ≤ A^2/u+B^2/v := by
@@ -1101,13 +1172,11 @@ theorem neymanAllocation (A B m n : ℝ) (hm : 0 < m) (hn : 0 < n)
   rw [sub_eq_zero.mp e, ← ht]
   exact allocationMinimum A B u v hu hv
 end
-```
--/
 
 /-!
 ## 6. Ratio estimation
 
-[Open page 49](books/SamplingTechniques.pdf#page=49) · [Study this chapter](study/SamplingTechniques/?page=49)
+[Open page 54](books/SamplingTechniques.pdf#page=54) · [Study this chapter](study/SamplingTechniques/?page=54)
 
 A register gives the total acreage farmed in a district. We visit a sample of farms and measure acreage and harvest together. Multiplying the district acreage by the sample harvest per acre seems natural. The method is exact under a common yield per acre, yet a population of two farms already shows how design bias can arise.
 
@@ -1116,19 +1185,12 @@ Write $`X` for a known auxiliary population total and $`Y` for the target total.
 For a finite design let $`s` index the possible samples and let $`w_s` be their probabilities. The design bias of $`R` is $`\sum_s w_sR_s-Y`. When a result requires unbiased input totals we use expanded estimates and state the relevant expectation explicitly.
 
 *Scope.* Ratio estimates of totals. Each observed denominator must be nonzero.
-
- * [Lemma 6.1 · The error as an expanded residual](books/SamplingTechniques.pdf#page=50)
- * [Theorem 6.2 · A line through the origin](books/SamplingTechniques.pdf#page=51)
- * [Lemma 6.3 · Changing acreage units](books/SamplingTechniques.pdf#page=52)
- * [Example 6.4 · Two farms with unequal yields](books/SamplingTechniques.pdf#page=53)
- * [Exercise 6.5 · When two farms suffice](books/SamplingTechniques.pdf#page=54)
- * [Exercise 6.6 · The effect of a fixed intercept](books/SamplingTechniques.pdf#page=55)
- * [Lemma 6.7 · A correction to an initial estimate](books/SamplingTechniques.pdf#page=56)
- * [Workshop 6.8 · Locating the source of bias](books/SamplingTechniques.pdf#page=57)
 -/
 
 /-!
 ### Lemma 6.1 — The error as an expanded residual
+
+[Open page 55](books/SamplingTechniques.pdf#page=55) · [Study this result](study/SamplingTechniques/?page=55)
 
 If $`X\ne0` and $`x\ne0`, prove that
 
@@ -1137,10 +1199,8 @@ $$`R-Y=\frac Xx\left(y-\frac YX x\right).`
 *Proof.* Let $`b=Y/X` be the true population yield. The harvest predicted at the observed acreage under this yield is $`bx`. Expand the difference $`y-bx` by the factor $`X/x`. The first term becomes $`Xy/x=R`. In the second term the two copies of $`x` cancel, leaving $`Xb=Y`. Subtraction gives the equation.
 
 *Reading note.* This is a diagnostic identity. The unknown population yield appears in the explanation of the error. Computing the estimator only requires the register total and sample readings.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=50) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L924)
-
-```
 section
 variable {ι : Type*}
 
@@ -1151,11 +1211,11 @@ lemma ratioError (X Y x y : ℝ) (hX : X ≠ 0) (hx : x ≠ 0) :
   unfold ratioFit
   field_simp
 
-```
--/
 
 /-!
 ### Theorem 6.2 — A line through the origin
+
+[Open page 56](books/SamplingTechniques.pdf#page=56) · [Study this result](study/SamplingTechniques/?page=56)
 
 Let $`S` be a finite sample with $`y_i=b x_i` for each sampled unit and $`\sum_{i\in S}x_i\ne0`. Show that its ratio estimate is $`bX`.
 
@@ -1166,10 +1226,8 @@ $$`\sum_{i\in S}y_i=b\sum_{i\in S}x_i.`
 Dividing by the nonzero auxiliary sum recovers $`b`. Multiplying this sample ratio by the register total gives $`bX`. In particular, if the proportionality holds throughout the population, summing over the entire population yields $`Y=bX`, and the estimate is exact for every admissible sample.
 
 *Reading note.* Proportionality only on the visited farms determines the reported value. Proportionality throughout the population justifies equating it with the district harvest.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=51) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L949)
-
-```
 theorem ratioThroughOrigin (s : Finset ι) (x y : ι → ℝ)
     (X b : ℝ) (h : ∀ i ∈ s, y i = b * x i)
     (hx : ∑ i ∈ s, x i ≠ 0) :
@@ -1178,11 +1236,11 @@ theorem ratioThroughOrigin (s : Finset ι) (x y : ι → ℝ)
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl h
   rw [ratioFit, e, mul_div_cancel_right₀ _ hx, mul_comm]
-```
--/
 
 /-!
 ### Lemma 6.3 — Changing acreage units
+
+[Open page 57](books/SamplingTechniques.pdf#page=57) · [Study this result](study/SamplingTechniques/?page=57)
 
 For $`c\ne0`, prove that replacing $`X,x` by $`cX,cx` leaves the ratio estimate unchanged whenever $`x\ne0`.
 
@@ -1193,19 +1251,17 @@ $$`(cX)\frac{y}{cx}=X\frac yx.`
 The common conversion factor cancels because both readings were converted consistently. The two nonzero assumptions ensure the old and new denominators are legitimate.
 
 *Reading note.* A unit conversion changes the numerical yield per unit and the reported district acreage in opposite directions. A conversion applied to just one of the two acreage totals would generally alter the result.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=52) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L972)
-
-```
 theorem ratioUnitChange (X x y c : ℝ) (hc : c ≠ 0) (hx : x ≠ 0) :
     ratioFit (c * X) (c * x) y = ratioFit X x y := by
   unfold ratioFit
   field_simp
-```
--/
 
 /-!
 ### Example 6.4 — Two farms with unequal yields
+
+[Open page 58](books/SamplingTechniques.pdf#page=58) · [Study this result](study/SamplingTechniques/?page=58)
 
 Farms have $`(x_i,y_i)=(1,1)` and $`(3,6)`. Select one farm uniformly. Compute the design bias of the ratio estimate for total harvest.
 
@@ -1216,18 +1272,16 @@ $$`\frac{4+8}{2}-7=-1.`
 The method therefore underestimates by one unit on average for this design. The larger farm supplies three quarters of the district acreage but only half the probability of determining the observed yield.
 
 *Reading note.* The calculation disproves a blanket claim of unbiasedness even with positive auxiliary values and a uniform sampling design.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=53) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L991)
-
-```
 theorem unequalRatioBias :
     (ratioFit 4 1 1 + ratioFit 4 3 6) / 2 - 7 = -1 := by
   norm_num [ratioFit]
-```
--/
 
 /-!
 ### Exercise 6.5 — When two farms suffice
+
+[Open page 59](books/SamplingTechniques.pdf#page=59) · [Study this result](study/SamplingTechniques/?page=59)
 
 Two farms have nonzero acreages $`u,v` and yields $`a,b`. Select one uniformly. Prove that the ratio estimate has bias $`(v-u)(a-b)/2`.
 
@@ -1240,20 +1294,18 @@ $$`\frac{ua+ub+va+vb-2au-2bv}{2}=\frac{(v-u)(a-b)}2.`
 Thus in this particular two-farm experiment equal acreages or equal yields suffice for unbiasedness. The factorization also shows that at least one of these equalities is necessary.
 
 *Reading note.* The signs of the acreage and yield contrasts reveal the direction of the bias.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=54) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1011)
-
-```
 theorem twoRatioBias (u v a b : ℝ) (hu : u ≠ 0) (hv : v ≠ 0) :
     (ratioFit (u + v) u (a * u) + ratioFit (u + v) v (b * v)) / 2 -
       (a * u + b * v) = (v - u) * (a - b) / 2 := by
   simp only [ratioFit, mul_div_cancel_right₀ _ hu, mul_div_cancel_right₀ _ hv]
   ring
-```
--/
 
 /-!
 ### Exercise 6.6 — The effect of a fixed intercept
+
+[Open page 60](books/SamplingTechniques.pdf#page=60) · [Study this result](study/SamplingTechniques/?page=60)
 
 Suppose the sample harvest is $`na+bx` and the population harvest is $`Na+bX`, where $`n,N` count farms and $`x\ne0`. Find the ratio error.
 
@@ -1266,21 +1318,19 @@ $$`X\frac{na+bx}{x}=\frac{nXa}{x}+bX.`
 Subtracting $`Na+bX` cancels the slope contribution. What remains is $`a(nX/x-N)`. This equals zero whenever the intercept vanishes or when the acreage expansion carries the sample count to the population count.
 
 *Reading note.* A perfect straight-line relation with a nonzero intercept can still leave error. The acreage expansion has no automatic reason to reproduce a count of farms.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=55) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1033)
-
-```
 theorem ratioIntercept (X x a b n N : ℝ) (hx : x ≠ 0) :
     ratioFit X x (n * a + b * x) - (N * a + b * X) =
     a * (n * X / x - N) := by
   unfold ratioFit
   field_simp
   ring
-```
--/
 
 /-!
 ### Lemma 6.7 — A correction to an initial estimate
+
+[Open page 61](books/SamplingTechniques.pdf#page=61) · [Study this result](study/SamplingTechniques/?page=61)
 
 Show that the ratio estimate can be written as $`R=y+(y/x)(X-x)` for $`x\ne0`.
 
@@ -1291,20 +1341,18 @@ $$`y+\frac yx(X-x)=y+\frac yx X-\frac yx x.`
 The last term subtracts exactly $`y` because $`x\ne0`. The only remaining term is $`Xy/x`, the ratio estimate. When $`x=X` the correction vanishes.
 
 *Reading note.* This form links ratio estimation with linear adjustment. The multiplier $`y/x` varies with the sample, a fact that affects its design expectation.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=56) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1054)
-
-```
 theorem ratioCalibration (X x y : ℝ) (hx : x ≠ 0) :
     ratioFit X x y = y + (y / x) * (X - x) := by
   unfold ratioFit
   field_simp
   ring
-```
--/
 
 /-!
 ### Workshop 6.8 — Locating the source of bias
+
+[Open page 62](books/SamplingTechniques.pdf#page=62) · [Study this result](study/SamplingTechniques/?page=62)
 
 On a finite design assume $`\sum_s w_s y_s=Y` and $`x_s\ne0` for every outcome. Show
 
@@ -1315,10 +1363,8 @@ $$`\sum_s w_sR_s-Y=-\sum_s w_s(x_s-X)\frac{y_s}{x_s}.`
 *Solution.* Subtraction under the finite sum gives $`\sum_s w_s(R_s-y_s)`. By the correction formula each difference equals $`(y_s/x_s)(X-x_s)`. Reverse the subtraction inside the parentheses, take the common minus sign outside and collect the factors. This proves the claimed identity.
 
 *Reading note.* If also $`\sum_s w_s x_s=X`, the right side is minus the covariance of the expanded auxiliary estimate and the sample ratio. Unbiased component estimates alone do not control this covariance.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=57) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1074)
-
-```
 theorem ratioBiasIdentity (s : Finset ι) (w x y : ι → ℝ) (X Y : ℝ)
     (hu : ∑ i ∈ s, w i * y i = Y) (hx : ∀ i ∈ s, x i ≠ 0) :
     (∑ i ∈ s, w i * ratioFit X (x i) (y i)) - Y =
@@ -1329,13 +1375,11 @@ theorem ratioBiasIdentity (s : Finset ι) (w x y : ι → ℝ) (X Y : ℝ)
   rw [ratioCalibration _ _ _ (hx i hi)]
   ring
 end
-```
--/
 
 /-!
 ## 7. Difference and regression estimation
 
-[Open page 58](books/SamplingTechniques.pdf#page=58) · [Study this chapter](study/SamplingTechniques/?page=58)
+[Open page 63](books/SamplingTechniques.pdf#page=63) · [Study this chapter](study/SamplingTechniques/?page=63)
 
 A register and a fresh survey both give estimates of the same auxiliary total. If the sample overstates that total by fifteen units, how much should we subtract from the estimate of the target? Correcting one for one is the difference method. Regression adjustment lets the response to a one-unit discrepancy have a different size.
 
@@ -1344,19 +1388,12 @@ Write $`X` for the known auxiliary total, $`Y` for the target, and $`x_s,y_s` fo
 Define $`u_s=x_s-X` and $`v_s=y_s-Y`. The mean squared error is the design average of $`(D_b-Y)^2`. Three moments of the two initial errors will determine the entire risk curve. This supplies a precise criterion for comparing slopes independently of the appearance of a fitted line.
 
 *Scope.* Finite designs. Unbiasedness uses a fixed slope and unbiased initial estimates.
-
- * [Lemma 7.1 · Removing part of the error](books/SamplingTechniques.pdf#page=59)
- * [Theorem 7.2 · A fixed slope preserves unbiasedness](books/SamplingTechniques.pdf#page=60)
- * [Example 7.3 · Two corrections to the same reading](books/SamplingTechniques.pdf#page=61)
- * [Exercise 7.4 · Preserving a common intercept](books/SamplingTechniques.pdf#page=62)
- * [Exercise 7.5 · A data-dependent slope can introduce bias](books/SamplingTechniques.pdf#page=63)
- * [Theorem 7.6 · The risk curve](books/SamplingTechniques.pdf#page=64)
- * [Lemma 7.7 · Completing the risk square](books/SamplingTechniques.pdf#page=65)
- * [Workshop 7.8 · Choosing a unique optimal adjustment](books/SamplingTechniques.pdf#page=66)
 -/
 
 /-!
 ### Lemma 7.1 — Removing part of the error
+
+[Open page 64](books/SamplingTechniques.pdf#page=64) · [Study this result](study/SamplingTechniques/?page=64)
 
 For $`D_b=y+b(X-x)`, prove $`D_b-Y=(y-Y)-b(x-X)`.
 
@@ -1365,10 +1402,8 @@ For $`D_b=y+b(X-x)`, prove $`D_b-Y=(y-Y)-b(x-X)`.
 The signs are worth checking with a positive slope. If the sample overstates the known total, $`x-X` is positive. The adjustment then reduces the reported target. A sample below the register total instead receives an increase.
 
 *Reading note.* This identity will let us analyze squared error by working with just two centered readings.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=59) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1109)
-
-```
 section
 variable {ι : Type*}
 
@@ -1378,11 +1413,11 @@ lemma regResidual (X Y x y b : ℝ) :
     regFit X x y b - Y = (y - Y) - b * (x - X) := by
   unfold regFit
   ring
-```
--/
 
 /-!
 ### Theorem 7.2 — A fixed slope preserves unbiasedness
+
+[Open page 65](books/SamplingTechniques.pdf#page=65) · [Study this result](study/SamplingTechniques/?page=65)
 
 Suppose $`\sum_s w_s=1`, $`\sum_s w_s x_s=X` and $`\sum_s w_s y_s=Y`. For every fixed $`b`, show $`\sum_s w_s D_{b,s}=Y`.
 
@@ -1392,11 +1427,9 @@ $$`\sum_s w_s D_{b,s}=\sum_s w_s y_s+b\left(X\sum_s w_s-\sum_s w_s x_s\right).`
 
 Substitution of the stated expectations turns the right side into $`Y+b(X-X)=Y`. No particular relationship between the two initial errors is needed for this mean calculation.
 
-*Reading note.* The choice of slope will affect squared error. The proof of unbiasedness only used that the slope stays fixed across samples.
+*Reading note.* The choice of slope will affect squared error. Unbiasedness here uses normalized weights, two unbiased inputs and a slope fixed across samples.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=60) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1133)
-
-```
 theorem fixedSlopeUnbiased (s : Finset ι) (w x y : ι → ℝ) (X Y b : ℝ)
     (hw : ∑ i ∈ s, w i = 1) (hx : ∑ i ∈ s, w i * x i = X)
     (hy : ∑ i ∈ s, w i * y i = Y) :
@@ -1411,11 +1444,11 @@ theorem fixedSlopeUnbiased (s : Finset ι) (w x y : ι → ℝ) (X Y b : ℝ)
       rw [Finset.sum_add_distrib, ← Finset.mul_sum,
         Finset.sum_sub_distrib, ← Finset.sum_mul, hw, hx, hy]
       ring
-```
--/
 
 /-!
 ### Example 7.3 — Two corrections to the same reading
+
+[Open page 66](books/SamplingTechniques.pdf#page=66) · [Study this result](study/SamplingTechniques/?page=66)
 
 With $`X=120`, $`x=135` and $`y=183`, compare the difference estimate with the adjustment using slope two.
 
@@ -1424,18 +1457,16 @@ With $`X=120`, $`x=135` and $`y=183`, compare the difference estimate with the a
 Another way to read the first calculation is to keep the target-minus-auxiliary difference $`183-135=48` and add it to the known total $`120`. This gives the same $`168`.
 
 *Reading note.* One realized sample cannot decide which rule has smaller mean squared error. That comparison depends on the errors over every possible sample.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=61) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1160)
-
-```
 theorem knownDifference :
     regFit 120 135 183 1 = 168 ∧ regFit 120 135 183 2 = 153 := by
   norm_num [regFit]
-```
--/
 
 /-!
 ### Exercise 7.4 — Preserving a common intercept
+
+[Open page 67](books/SamplingTechniques.pdf#page=67) · [Study this result](study/SamplingTechniques/?page=67)
 
 Suppose $`y=a+bx`. Verify that using slope $`b` produces the value $`a+bX` for any $`x`.
 
@@ -1448,19 +1479,17 @@ $$`D_b=a+bx+b(X-x)=a+bx+bX-bx=a+bX.`
 The contribution depending on the observed $`x` cancels. In particular, if the same linear relation gives the population target $`Y=a+bX`, the adjustment recovers it exactly.
 
 *Reading note.* Here $`a` is an intercept on the scale of the estimates. A per-unit intercept first needs to be put on the appropriate total scale.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=62) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1180)
-
-```
 theorem commonIntercept (X x a b : ℝ) :
     regFit X x (a + b * x) b = a + b * X := by
   unfold regFit
   ring
-```
--/
 
 /-!
 ### Exercise 7.5 — A data-dependent slope can introduce bias
+
+[Open page 68](books/SamplingTechniques.pdf#page=68) · [Study this result](study/SamplingTechniques/?page=68)
 
 Two equally likely outcomes have $`(x,y)=(1,4)` and $`(3,4)`. Take $`X=2`, $`Y=4` and let $`b=x`. Compute the bias of the adjusted estimator.
 
@@ -1471,18 +1500,16 @@ Two equally likely outcomes have $`(x,y)=(1,4)` and $`(3,4)`. Take $`X=2`, $`Y=4
 The initial readings have means $`2` and $`4` as required for unbiasedness. The changing slope weights the two corrections unequally. Pulling that slope outside the expectation would have lost this effect.
 
 *Reading note.* The example isolates dependence on the selected sample as the source of the failed fixed-slope argument.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=63) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1199)
-
-```
 theorem randomSlopeBias :
     (regFit 2 1 4 1 + regFit 2 3 4 3) / 2 - 4 = -1 := by
   norm_num [regFit]
-```
--/
 
 /-!
 ### Theorem 7.6 — The risk curve
+
+[Open page 69](books/SamplingTechniques.pdf#page=69) · [Study this result](study/SamplingTechniques/?page=69)
 
 Put $`V=\sum_s w_sv_s^2`, $`C=\sum_s w_su_sv_s`, $`U=\sum_s w_su_s^2`. Show that the mean squared error of the adjusted rule is $`L(b)=V-2bC+b^2U`.
 
@@ -1493,10 +1520,8 @@ $$`w_s(v_s-bu_s)^2=w_sv_s^2-2b\,w_su_sv_s+b^2w_su_s^2.`
 Sum across the design. Distributivity separates the three finite sums and the common multipliers $`2b` and $`b^2` can be taken outside. The resulting moments are exactly $`V,C,U` in that order.
 
 *Reading note.* This derivation uses raw second moments of the errors. No centering by their own means or unbiasedness assumption is required.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=64) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1217)
-
-```
 theorem regRisk (s : Finset ι) (w u v : ι → ℝ) (b : ℝ) :
     (∑ i ∈ s, w i * (v i - b * u i) ^ 2) =
     (∑ i ∈ s, w i * v i ^ 2) - 2 * b * (∑ i ∈ s, w i * u i * v i)
@@ -1506,11 +1531,11 @@ theorem regRisk (s : Finset ι) (w u v : ι → ℝ) (b : ℝ) :
   apply Finset.sum_congr rfl
   intro i _
   ring
-```
--/
 
 /-!
 ### Lemma 7.7 — Completing the risk square
+
+[Open page 70](books/SamplingTechniques.pdf#page=70) · [Study this result](study/SamplingTechniques/?page=70)
 
 Let $`U\ne0`. Prove $`L(b)-L(C/U)=U(b-C/U)^2`, where $`L(b)=V-2bC+b^2U`.
 
@@ -1520,11 +1545,9 @@ $$`L(b)-L(C/U)=Ub^2-2bC+C^2/U.`
 
 Expanding $`U(b-C/U)^2` gives exactly those three terms. The algebra is valid for any nonzero $`U`. In the design interpretation $`U` is a sum of squares with nonnegative weights.
 
-*Reading note.* This expression reports the cost of using a slope away from the optimum and how rapidly that cost grows.
+*Reading note.* A unique minimum requires $`U>0`. If $`U=0` under nonnegative design weights, the auxiliary error vanishes on every positive-mass outcome. Then $`C=0` and all slopes give the same risk.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=65) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1241)
-
-```
 def regLoss (V C U b : ℝ) : ℝ := V - 2 * b * C + b ^ 2 * U
 
 theorem regGap (V C U b : ℝ) (h : U ≠ 0) :
@@ -1533,11 +1556,11 @@ theorem regGap (V C U b : ℝ) (h : U ≠ 0) :
   unfold regLoss
   field_simp
   ring
-```
--/
 
 /-!
 ### Workshop 7.8 — Choosing a unique optimal adjustment
+
+[Open page 71](books/SamplingTechniques.pdf#page=71) · [Study this result](study/SamplingTechniques/?page=71)
 
 For $`U>0` show that $`L(b)\le L(C/U)` holds exactly when $`b=C/U`.
 
@@ -1548,10 +1571,8 @@ For $`U>0` show that $`L(b)\le L(C/U)` holds exactly when $`b=C/U`.
 Thus the slope $`C/U` uniquely minimizes the loss among fixed slopes. Matching the difference estimator with this optimum would require $`C=U`.
 
 *Reading note.* The optimum uses moments of the full design. Estimating these moments from the selected sample brings back the issue of data-dependent slopes.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=66) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1264)
-
-```
 theorem regOptimal (V C U b : ℝ) (h : 0 < U) :
     regLoss V C U b ≤ regLoss V C U (C / U) ↔ b = C / U := by
   rw [← sub_nonpos, regGap V C U b h.ne']
@@ -1562,54 +1583,33 @@ theorem regOptimal (V C U b : ℝ) (h : 0 < U) :
   · rintro rfl
     simp
 end
-```
--/
 
 /-!
 ## 8. Systematic sampling
 
-[Open page 67](books/SamplingTechniques.pdf#page=67) · [Study this chapter](study/SamplingTechniques/?page=67)
+[Open page 72](books/SamplingTechniques.pdf#page=72) · [Study this chapter](study/SamplingTechniques/?page=72)
 
 A register holds twelve units. Starting at a position chosen uniformly from the first three, an interviewer visits every third unit. This is convenient in the field. But what if the list repeats the same three kinds of units in the same order? An entire sample could then consist of just one kind.
 
 Suppose the population size is $`km` with positive integers $`k,m`. Write position $`i+kj` in zero-based numbering as cell $`(i,j)`, where $`0\le i<k` and $`0\le j<m`. Each position has a unique such expression by division with remainder. Write $`y_{ij}` for its value, $`R_i=\sum_j y_{ij}` for a start total, and $`T=\sum_iR_i` for the population total.
 
-Draw one start $`i` uniformly. This selects the whole row and reports $`\widehat T_i=kR_i`. The formulas use finite sets of starts and columns and real scaling factors. For the design interpretation take exactly $`k` starts. The ordering of the rows reveals how spacing affects precision.
+Draw one start $`i` uniformly. This selects the whole row and reports $`\widehat T_i=kR_i`. The formulas use finite sets of starts and columns and real scaling factors. For the design interpretation take exactly $`k` starts. Permuting entire rows preserves the distribution. Moving individual units between rows can change the row totals and hence the variance.
 
 *Scope.* Random start with equal row lengths. Population size is a multiple of spacing.
-
- * [Theorem 8.1 · Every position contributes once](books/SamplingTechniques.pdf#page=68)
- * [Theorem 8.2 · Spread across starts](books/SamplingTechniques.pdf#page=69)
- * [Lemma 8.3 · Locking onto a periodic signal](books/SamplingTechniques.pdf#page=70)
- * [Example 8.4 · Twelve positions and three starts](books/SamplingTechniques.pdf#page=71)
- * [Exercise 8.5 · Perfect balance](books/SamplingTechniques.pdf#page=72)
- * [Exercise 8.6 · Which trend survives subtraction](books/SamplingTechniques.pdf#page=73)
- * [Corollary 8.7 · Pairing complementary starts](books/SamplingTechniques.pdf#page=74)
- * [Workshop 8.8 · Auditing a two-start design](books/SamplingTechniques.pdf#page=75)
 -/
-
-/-!
-### Live proof 8
-
-Two possible starts give an unbiased total when each start total is doubled. Summing the two resulting estimates gives twice the population total.
--/
-
-theorem alternatingStarts (a b c d : Int) :
-    2 * (a + c) + 2 * (b + d) = 2 * (a + b + c + d) := by
-  omega
 
 /-!
 ### Theorem 8.1 — Every position contributes once
+
+[Open page 73](books/SamplingTechniques.pdf#page=73) · [Study this result](study/SamplingTechniques/?page=73)
 
 With $`k` equally likely starts the expanded total is unbiased. Equivalently, $`\sum_i k R_i/k=T` with division applied to the entire sum.
 
 *Proof.* Sum the expanded readings over all starts. The common expansion factor comes outside, giving $`k\sum_iR_i`. Dividing by $`k` for the uniform average cancels it, leaving the sum of all row totals. Every population position occurs in exactly one row, so the resulting sum equals $`T`.
 
 *Reading note.* The finite-sum identity only requires $`k\ne0`. Its interpretation as an expectation also uses the fact that the number of equally likely starts is $`k`.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=68) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1297)
-
-```
 section
 variable {ι κ : Type*}
 
@@ -1621,11 +1621,11 @@ theorem randomStartTotal (r : Finset ι) (s : Finset κ) (y : ι → κ → ℝ)
     (∑ i ∈ r, sysTotal k s y i) / k = ∑ i ∈ r, ∑ j ∈ s, y i j := by
   unfold sysTotal
   rw [← Finset.mul_sum, mul_div_cancel_left₀ _ hk]
-```
--/
 
 /-!
 ### Theorem 8.2 — Spread across starts
+
+[Open page 74](books/SamplingTechniques.pdf#page=74) · [Study this result](study/SamplingTechniques/?page=74)
 
 Prove that the design mean squared error satisfies
 
@@ -1636,10 +1636,8 @@ $$`\frac1k\sum_i(\widehat T_i-T)^2=k\sum_i(R_i-T/k)^2.`
 The centering value $`T/k` is the mean of the start totals, since they sum to $`T`. Unbiasedness identifies the left side with the variance of the estimator.
 
 *Reading note.* Variation within a single start is absent from this formula. The decisive quantity is how much the totals change as the starting position changes.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=69) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1323)
-
-```
 theorem systematicSpread (r : Finset ι) (s : Finset κ) (y : ι → κ → ℝ)
     (k T : ℝ) (hk : k ≠ 0) :
     (∑ i ∈ r, (sysTotal k s y i - T) ^ 2) / k =
@@ -1650,11 +1648,11 @@ theorem systematicSpread (r : Finset ι) (s : Finset κ) (y : ι → κ → ℝ)
   unfold sysTotal
   field_simp
 
-```
--/
 
 /-!
 ### Lemma 8.3 — Locking onto a periodic signal
+
+[Open page 75](books/SamplingTechniques.pdf#page=75) · [Study this result](study/SamplingTechniques/?page=75)
 
 Suppose $`y_{ij}=a_i` at every column $`j`. For any start $`i` and $`m` columns, show that $`\widehat T_i=kma_i`.
 
@@ -1663,18 +1661,16 @@ Suppose $`y_{ij}=a_i` at every column $`j`. For any start $`i` and $`m` columns,
 The estimator thus projects the selected phase onto the entire population. Taking more columns increases the count of observations but provides no additional information about the values at other phases.
 
 *Reading note.* Every observed value in such a sample is equal. A zero spread within this sample can coexist with large differences between possible start totals.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=70) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1346)
-
-```
 theorem phaseEffect (s : Finset κ) (a : ι → ℝ) (i : ι) (k : ℝ) :
     sysTotal k s (fun p _ => a p) i = k * s.card * a i := by
   simp [sysTotal, mul_assoc]
-```
--/
 
 /-!
 ### Example 8.4 — Twelve positions and three starts
+
+[Open page 76](books/SamplingTechniques.pdf#page=76) · [Study this result](study/SamplingTechniques/?page=76)
 
 Repeat the pattern $`0,3,6` four times and sample every third position. List the three estimates and calculate their mean squared error for the total $`36`.
 
@@ -1685,10 +1681,8 @@ Their deviations from the target are $`-36,0,36`. Averaging their squares gives
 $$`\frac{1296+0+1296}{3}=864.`
 
 *Reading note.* The mean of the estimates is exactly $`36`. Unbiasedness is compatible with substantial uncertainty when only one start is used.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=71) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1364)
-
-```
 theorem threeStarts :
     let a : Fin 3 → ℝ := fun i => if i = 0 then 0 else
       if i = 1 then 3 else 6
@@ -1697,11 +1691,11 @@ theorem threeStarts :
       ((T 0 - 36)^2 + (T 1 - 36)^2 + (T 2 - 36)^2) / 3 = 864 := by
   norm_num [sysTotal, Finset.sum_const,
     show (2 : Fin 3) ≠ 0 by decide, show (2 : Fin 3) ≠ 1 by decide]
-```
--/
 
 /-!
 ### Exercise 8.5 — Perfect balance
+
+[Open page 77](books/SamplingTechniques.pdf#page=77) · [Study this result](study/SamplingTechniques/?page=77)
 
 Suppose every start total equals $`T/k`. Prove that every reported estimate equals $`T`.
 
@@ -1712,20 +1706,18 @@ Suppose every start total equals $`T/k`. Prove that every reported estimate equa
 This condition is stronger than requiring the average of all the estimates to be correct. It removes the entire variation across starts. Individual entries may differ considerably as long as their row totals agree.
 
 *Reading note.* When the population can be ordered using auxiliary information, balancing auxiliary row totals can be a useful aim. The calculation is exact for balanced target totals.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=72) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1387)
-
-```
 theorem balancedStarts (s : Finset κ) (y : ι → κ → ℝ) (k T : ℝ)
     (hk : k ≠ 0) (h : ∀ i, ∑ j ∈ s, y i j = T / k) (i : ι) :
     sysTotal k s y i = T := by
   rw [sysTotal, h]
   field_simp
-```
--/
 
 /-!
 ### Exercise 8.6 — Which trend survives subtraction
+
+[Open page 78](books/SamplingTechniques.pdf#page=78) · [Study this result](study/SamplingTechniques/?page=78)
 
 Suppose $`y_{ij}=a_i+b_j`. Find the difference between estimates from starts $`i` and $`\ell`.
 
@@ -1738,10 +1730,8 @@ $$`\widehat T_i-\widehat T_\ell=km(a_i-a_\ell).`
 Thus even an arbitrarily large common column trend cancels in a start comparison. The phase differences remain fully visible.
 
 *Reading note.* A linear trend in position $`i+kj` fits this model by splitting its starting offset from the progression along the row.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=73) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1409)
-
-```
 theorem affineRows (s : Finset κ) (a : ι → ℝ) (b : κ → ℝ)
     (i l : ι) (k : ℝ) :
     sysTotal k s (fun p j => a p + b j) i -
@@ -1749,11 +1739,11 @@ theorem affineRows (s : Finset κ) (a : ι → ℝ) (b : κ → ℝ)
     k * s.card * (a i - a l) := by
   simp [sysTotal, Finset.sum_add_distrib]
   ring
-```
--/
 
 /-!
 ### Corollary 8.7 — Pairing complementary starts
+
+[Open page 79](books/SamplingTechniques.pdf#page=79) · [Study this result](study/SamplingTechniques/?page=79)
 
 Suppose the paired rows satisfy $`\sum_j(y_{ij}+y_{\ell j})=2T/k`. Prove that the average of their two estimates is $`T`.
 
@@ -1764,21 +1754,19 @@ $$`\frac{kR_i+kR_\ell}{2}=\frac{k}{2}(R_i+R_\ell)=T.`
 A large positive error in one start is exactly offset by the negative error in its partner. Either start alone may still be inaccurate.
 
 *Reading note.* The condition concerns the sum over columns. Complementarity at each individual column would be sufficient, but the result only needs aggregate balance.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=74) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1431)
-
-```
 theorem parallelStarts (s : Finset κ) (y : ι → κ → ℝ) (i l : ι)
     (k T : ℝ) (h : ∑ j ∈ s, (y i j + y l j) = 2 * T / k)
     (hk : k ≠ 0) : (sysTotal k s y i + sysTotal k s y l) / 2 = T := by
   unfold sysTotal
   rw [← mul_add, ← Finset.sum_add_distrib, h]
   field_simp
-```
--/
 
 /-!
 ### Workshop 8.8 — Auditing a two-start design
+
+[Open page 80](books/SamplingTechniques.pdf#page=80) · [Study this result](study/SamplingTechniques/?page=80)
 
 Two equally likely starts have totals $`u,v`. Express the mean squared error of the expanded estimate using only their difference.
 
@@ -1791,22 +1779,18 @@ $$`\frac{(2u-(u+v))^2+(2v-(u+v))^2}{2}=(u-v)^2.`
 The result is zero precisely at equal row totals. Doubling a fixed nonzero row contrast multiplies the mean squared error by four.
 
 *Reading note.* For a proposed ordering whose values are known in a pilot population, this contrast gives a direct check on the spacing.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=75) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1454)
-
-```
 theorem twoPhaseMSE (u v : ℝ) :
     ((2 * u - (u + v)) ^ 2 + (2 * v - (u + v)) ^ 2) / 2 =
       (u - v) ^ 2 := by
   ring
 end
-```
--/
 
 /-!
 ## 9. Clusters of unequal sizes
 
-[Open page 76](books/SamplingTechniques.pdf#page=76) · [Study this chapter](study/SamplingTechniques/?page=76)
+[Open page 81](books/SamplingTechniques.pdf#page=81) · [Study this chapter](study/SamplingTechniques/?page=81)
 
 A survey chooses a classroom and interviews everyone in it. Does the average of classroom means describe the typical pupil? A small classroom contributes one classroom mean just as a large one does. The population of pupils gives the larger classroom more weight. We need to distinguish these two ways of choosing what counts equally.
 
@@ -1815,19 +1799,12 @@ Partition a finite population into nonempty clusters indexed by $`i`. Write $`m_
 Choose a single cluster with probabilities $`p_i>0` summing to one. We observe its entire contents. A design with probability proportional to size uses $`p_i=m_i/M`. The calculations allow general real weights and state the extra positivity or nonzero conditions needed for division and comparison.
 
 *Scope.* One cluster is selected and fully observed. Sizes and probabilities are known.
-
- * [Lemma 9.1 · Reconstructing the unit mean](books/SamplingTechniques.pdf#page=77)
- * [Theorem 9.2 · Bias from equal classroom weights](books/SamplingTechniques.pdf#page=78)
- * [Example 9.3 · Four pupils in two groups](books/SamplingTechniques.pdf#page=79)
- * [Theorem 9.4 · Expanding a single cluster total](books/SamplingTechniques.pdf#page=80)
- * [Exercise 9.5 · Checking the size probabilities](books/SamplingTechniques.pdf#page=81)
- * [Exercise 9.6 · Why the raw cluster mean now works](books/SamplingTechniques.pdf#page=82)
- * [Lemma 9.7 · A formula for cluster risk](books/SamplingTechniques.pdf#page=83)
- * [Workshop 9.8 · A zero-risk design](books/SamplingTechniques.pdf#page=84)
 -/
 
 /-!
 ### Lemma 9.1 — Reconstructing the unit mean
+
+[Open page 82](books/SamplingTechniques.pdf#page=82) · [Study this result](study/SamplingTechniques/?page=82)
 
 For $`M\ne0`, express the population mean as a weighted sum of the cluster means.
 
@@ -1838,10 +1815,8 @@ $$`\frac{\sum_i m_i u_i}{M}=\sum_i\frac{m_i}{M}u_i.`
 The weights are the proportions of the population in the respective clusters. In particular, a cluster with twice as many pupils receives twice as much weight in a pupil average.
 
 *Reading note.* This identity uses a partition of the population for its interpretation. Overlapping groups would count some units more than once.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=77) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1486)
-
-```
 section
 variable {ι : Type*}
 
@@ -1852,11 +1827,11 @@ lemma clusterTotal (s : Finset ι) (m u : ι → ℝ)
   apply Finset.sum_congr rfl
   intro i _
   field_simp
-```
--/
 
 /-!
 ### Theorem 9.2 — Bias from equal classroom weights
+
+[Open page 83](books/SamplingTechniques.pdf#page=83) · [Study this result](study/SamplingTechniques/?page=83)
 
 Two clusters have sizes $`m,n` and means $`a,b`. Select one uniformly and report its mean. Prove that the design bias for the unit mean is
 
@@ -1867,20 +1842,18 @@ $$`\frac{(n-m)(a-b)}{2(m+n)}.`
 The numerator becomes $`(a+b)(m+n)-2ma-2nb`. Collect the terms involving $`a` and $`b` separately to obtain $`(n-m)a-(n-m)b`. Factoring gives the displayed expression.
 
 *Reading note.* Both a size contrast and a mean contrast are needed for bias in this two-cluster example.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=78) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1511)
-
-```
 theorem clusterBias (m n a b : ℝ) (h : m + n ≠ 0) :
     (a + b) / 2 - (m * a + n * b) / (m + n) =
     (n - m) * (a - b) / (2 * (m + n)) := by
   field_simp
   ring
-```
--/
 
 /-!
 ### Example 9.3 — Four pupils in two groups
+
+[Open page 84](books/SamplingTechniques.pdf#page=84) · [Study this result](study/SamplingTechniques/?page=84)
 
 One group contains a single pupil with score two. Another contains three pupils whose mean is ten. Compare the equal-group mean with the individual mean.
 
@@ -1891,18 +1864,16 @@ $$`(1\cdot2+3\cdot10)/(1+3)=8.`
 The equally weighted group mean is two points lower. Only one pupil is in the lower-scoring group, yet a uniform draw gives that group half the chance of determining the reported mean.
 
 *Reading note.* Both numbers summarize the same population. Their interpretations differ because a group and an individual supply different units of averaging.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=79) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1531)
-
-```
 theorem unevenGroups :
     ((2 : ℝ) + 10) / 2 = 6 ∧ (1 * 2 + 3 * 10 : ℝ) / (1 + 3) = 8 := by
   norm_num
-```
--/
 
 /-!
 ### Theorem 9.4 — Expanding a single cluster total
+
+[Open page 85](books/SamplingTechniques.pdf#page=85) · [Study this result](study/SamplingTechniques/?page=85)
 
 Select cluster $`i` with positive probability $`p_i` and report $`t_i/p_i`. Show that the design expectation equals $`T`.
 
@@ -1911,21 +1882,19 @@ Select cluster $`i` with positive probability $`p_i` and report $`t_i/p_i`. Show
 Summing these contributions over all possible draws gives $`\sum_i t_i=T`. The estimate is unbiased for the population total regardless of the relationship between size and mean.
 
 *Reading note.* Clusters of small probability receive a large expansion. Their influence on squared error is worth checking before implementing a design.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=80) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1547)
-
-```
 theorem inverseProbability (s : Finset ι) (p t : ι → ℝ)
     (hp : ∀ i ∈ s, p i ≠ 0) :
     ∑ i ∈ s, p i * (t i / p i) = ∑ i ∈ s, t i := by
   apply Finset.sum_congr rfl
   intro i hi
   exact mul_div_cancel₀ _ (hp i hi)
-```
--/
 
 /-!
 ### Exercise 9.5 — Checking the size probabilities
+
+[Open page 86](books/SamplingTechniques.pdf#page=86) · [Study this result](study/SamplingTechniques/?page=86)
 
 Assuming $`M=\sum_i m_i\ne0`, show that the size weights $`m_i/M` sum to one.
 
@@ -1938,19 +1907,17 @@ $$`\sum_i m_i/M=\left(\sum_i m_i\right)/M=M/M=1.`
 The last division is legitimate by the nonzero assumption. In the survey setting each size is strictly positive and the population is nonempty, so every weight is positive as well. Together these facts make a valid distribution on the clusters.
 
 *Reading note.* To implement the design, one can pick a uniformly random pupil from a complete register and visit that pupil's group. Exactly $`m_i` register entries lead to cluster $`i`.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=81) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1570)
-
-```
 theorem sizeSelection (s : Finset ι) (m : ι → ℝ)
     (M : ℝ) (hm : ∑ i ∈ s, m i = M) (hM : M ≠ 0) :
     ∑ i ∈ s, m i / M = 1 := by
   rw [← Finset.sum_div, hm, div_self hM]
-```
--/
 
 /-!
 ### Exercise 9.6 — Why the raw cluster mean now works
+
+[Open page 87](books/SamplingTechniques.pdf#page=87) · [Study this result](study/SamplingTechniques/?page=87)
 
 When a cluster of size $`m` and mean $`u` is selected with probability $`m/M`, simplify its inverse-probability total estimate divided by $`M`. Assume $`m,M>0`.
 
@@ -1961,18 +1928,16 @@ When a cluster of size $`m` and mean $`u` is selected with probability $`m/M`, s
 Thus the cluster mean itself is the expanded estimate of the population mean under this design. The preceding unbiasedness argument for totals applies, since all the selection probabilities are positive. Dividing by the fixed population size preserves the expectation calculation.
 
 *Reading note.* Size weighting has already occurred at selection. Applying a second size weight to the reported mean would change the estimator.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=82) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1589)
-
-```
 theorem sizeMean (m u M : ℝ) (hm : m ≠ 0) (hM : M ≠ 0) :
     (m * u) / (m / M) / M = u := by
   field_simp
-```
--/
 
 /-!
 ### Lemma 9.7 — A formula for cluster risk
+
+[Open page 88](books/SamplingTechniques.pdf#page=88) · [Study this result](study/SamplingTechniques/?page=88)
 
 For positive selection probabilities, prove this identity for the design mean squared error of the expanded total.
 
@@ -1981,10 +1946,8 @@ $$`\sum_i p_i(t_i/p_i-T)^2=\sum_i\frac{(t_i-p_iT)^2}{p_i}`
 *Proof.* The error in cluster $`i` equals $`(t_i-p_i T)/p_i`. Squaring divides the squared discrepancy by $`p_i^2`. Multiplication by the design probability cancels one factor in this denominator, giving $`(t_i-p_iT)^2/p_i`. Summing proves the identity.
 
 *Reading note.* When the discrepancy $`t_i-p_iT` is held fixed, small selection probability magnifies its contribution. Matching probabilities to totals would reduce these discrepancies.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=83) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1605)
-
-```
 theorem clusterRisk (s : Finset ι) (p t : ι → ℝ) (T : ℝ)
     (h : ∀ i ∈ s, p i ≠ 0) :
     (∑ i ∈ s, p i * (t i / p i - T) ^ 2) =
@@ -1993,11 +1956,11 @@ theorem clusterRisk (s : Finset ι) (p t : ι → ℝ) (T : ℝ)
   intro i hi
   have hp := h i hi
   field_simp
-```
--/
 
 /-!
 ### Workshop 9.8 — A zero-risk design
+
+[Open page 89](books/SamplingTechniques.pdf#page=89) · [Study this result](study/SamplingTechniques/?page=89)
 
 Suppose $`p_i>0` for every cluster. Show that the expanded total has zero mean squared error exactly when $`t_i=p_iT` for every $`i`.
 
@@ -2008,10 +1971,8 @@ Suppose $`p_i>0` for every cluster. Show that the expanded total has zero mean s
 Conversely those equalities make every numerator zero, so their sum is zero. In particular, if all cluster means equal a common value $`u`, then $`T=Mu` and the size probabilities give $`p_iT=m_i u=t_i`.
 
 *Reading note.* This is a benchmark for assessing an available size measure. The design generally has to be chosen before the cluster totals are observed.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=84) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1628)
-
-```
 theorem exactPps (s : Finset ι) (p t : ι → ℝ) (T : ℝ)
     (hp : ∀ i ∈ s, 0 < p i) :
     (∑ i ∈ s, p i * (t i / p i - T) ^ 2) = 0 ↔
@@ -2025,13 +1986,11 @@ theorem exactPps (s : Finset ι) (p t : ι → ℝ) (T : ℝ)
   intro hi
   simp [div_eq_zero_iff, (hp i hi).ne', sub_eq_zero]
 end
-```
--/
 
 /-!
 ## 10. Two-stage sampling
 
-[Open page 85](books/SamplingTechniques.pdf#page=85) · [Study this chapter](study/SamplingTechniques/?page=85)
+[Open page 90](books/SamplingTechniques.pdf#page=90) · [Study this chapter](study/SamplingTechniques/?page=90)
 
 A register lists schools and their sizes. Visiting a whole selected school may still exceed the budget. A second draw inside that school reduces the fieldwork, but what extra uncertainty does it introduce? A tree with probabilities on both levels lets us trace the change one branch at a time.
 
@@ -2040,19 +1999,12 @@ Choose a first-stage unit $`i` from a finite set with probabilities $`p_i`. Cond
 Let $`z_{ij}` be the estimate reported at the selected leaf. Its conditional mean is $`a_i=\sum_{j\in R_i}q_{ij}z_{ij}`. For a fixed target $`t`, we will split the overall mean squared error into variation inside selected units and error remaining in their conditional means.
 
 *Scope.* Finite two-stage designs. Divisions require positive probabilities.
-
- * [Lemma 10.1 · Total probability at the leaves](books/SamplingTechniques.pdf#page=86)
- * [Theorem 10.2 · Averaging in stages](books/SamplingTechniques.pdf#page=87)
- * [Theorem 10.3 · One leaf estimates the total](books/SamplingTechniques.pdf#page=88)
- * [Exercise 10.4 · Uniform selection through unequal groups](books/SamplingTechniques.pdf#page=89)
- * [Example 10.5 · A selected pupil with score ten](books/SamplingTechniques.pdf#page=90)
- * [Exercise 10.6 · Centering within a branch](books/SamplingTechniques.pdf#page=91)
- * [Lemma 10.7 · Moving the center of a squared error](books/SamplingTechniques.pdf#page=92)
- * [Workshop 10.8 · Separating the two sources of error](books/SamplingTechniques.pdf#page=93)
 -/
 
 /-!
 ### Lemma 10.1 — Total probability at the leaves
+
+[Open page 91](books/SamplingTechniques.pdf#page=91) · [Study this result](study/SamplingTechniques/?page=91)
 
 Given $`\sum_i p_i=1` and $`\sum_{j\in R_i}q_{ij}=1` for every $`i`, prove $`\sum_i\sum_{j\in R_i}p_iq_{ij}=1`.
 
@@ -2063,10 +2015,8 @@ $$`\sum_{j\in R_i}p_iq_{ij}=p_i\sum_{j\in R_i}q_{ij}=p_i.`
 Sum this equality over the first-stage choices. Their probabilities sum to one, so the complete list of leaf probabilities is normalized.
 
 *Reading note.* The conditional lists may have different lengths. Each list must exhaust the possibilities under its own first-stage choice.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=86) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1668)
-
-```
 section
 variable {ι κ : Type*}
 
@@ -2078,11 +2028,11 @@ lemma jointMass (s : Finset ι) (r : ι → Finset κ)
   apply Finset.sum_congr rfl
   intro i hi
   rw [← Finset.mul_sum, hq i hi, mul_one]
-```
--/
 
 /-!
 ### Theorem 10.2 — Averaging in stages
+
+[Open page 92](books/SamplingTechniques.pdf#page=92) · [Study this result](study/SamplingTechniques/?page=92)
 
 For arbitrary estimates $`z_{ij}` show that the full design expectation equals the average of the conditional means.
 
@@ -2093,10 +2043,8 @@ $$`\sum_i\sum_{j\in R_i}p_iq_{ij}z_{ij}=\sum_i p_i\sum_{j\in R_i}q_{ij}z_{ij}.`
 The expression inside the final sum has an immediate interpretation. It is the expected report if the first-stage outcome is already known and the second draw has yet to take place.
 
 *Reading note.* The finite-sum calculation uses no independence assumption. The conditional probabilities can depend on the chosen first-stage unit.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=87) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1694)
-
-```
 theorem nestedMean (s : Finset ι) (r : ι → Finset κ)
     (p : ι → ℝ) (q z : ι → κ → ℝ) :
     (∑ i ∈ s, ∑ j ∈ r i, p i * q i j * z i j) =
@@ -2104,13 +2052,13 @@ theorem nestedMean (s : Finset ι) (r : ι → Finset κ)
   apply Finset.sum_congr rfl
   intro i _
   simp only [Finset.mul_sum, mul_assoc]
-```
--/
 
 /-!
 ### Theorem 10.3 — One leaf estimates the total
 
-Suppose each leaf corresponds to one population unit with value $`y_{ij}` and all branch probabilities are positive. Prove that $`z_{ij}=y_{ij}/(p_iq_{ij})` is unbiased for $`\sum_i\sum_{j\in R_i}y_{ij}`.
+[Open page 93](books/SamplingTechniques.pdf#page=93) · [Study this result](study/SamplingTechniques/?page=93)
+
+Suppose the leaves are in one-to-one correspondence with the population units, with values $`y_{ij}` and all branch probabilities are positive. Prove that $`z_{ij}=y_{ij}/(p_iq_{ij})` is unbiased for $`\sum_i\sum_{j\in R_i}y_{ij}`.
 
 *Proof.* Within a fixed first-stage branch, the contribution of leaf $`j` to the full design average is
 
@@ -2119,10 +2067,8 @@ $$`p_iq_{ij}\,\frac{y_{ij}}{p_iq_{ij}}=y_{ij}.`
 The product in the denominator is nonzero because both individual probabilities are positive. Summing over the branch gives its total. Summing over the branches gives the population total because each unit corresponds to one leaf.
 
 *Reading note.* Expansion by the conditional probability alone would miss the chance of reaching this branch. The Lean proof applies the one-draw cancellation identity separately within each branch.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=88) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1716)
-
-```
 theorem twoStageTotal (s : Finset ι) (r : ι → Finset κ)
     (p : ι → ℝ) (q y : ι → κ → ℝ)
     (hp : ∀ i ∈ s, p i ≠ 0)
@@ -2134,11 +2080,11 @@ theorem twoStageTotal (s : Finset ι) (r : ι → Finset κ)
   intro i hi
   exact inverseProbability _ _ _ (fun j hj =>
     mul_ne_zero (hp i hi) (hq i hi j hj))
-```
--/
 
 /-!
 ### Exercise 10.4 — Uniform selection through unequal groups
+
+[Open page 94](books/SamplingTechniques.pdf#page=94) · [Study this result](study/SamplingTechniques/?page=94)
 
 A school with $`m` pupils is selected with probability $`m/M` from a population of $`M` pupils. Then one of its pupils is drawn uniformly. Find that pupil's joint probability and the total estimate from score $`y`.
 
@@ -2151,18 +2097,16 @@ $$`\frac mM\cdot\frac1m=\frac1M.`
 Every pupil therefore has the same chance of selection. The inverse-probability estimate divides the selected score by $`1/M` and hence equals $`My`. Both formulas have lost their dependence on the school size.
 
 *Reading note.* The second-stage draw has balanced out the unequal first-stage probabilities. Selecting schools uniformly instead would give pupils in smaller schools higher individual chances.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=89) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1744)
-
-```
 theorem equalLeaf (m M y : ℝ) (hm : m ≠ 0) (hM : M ≠ 0) :
     (m / M) * (1 / m) = 1 / M ∧ y / ((m / M) * (1 / m)) = M * y := by
   constructor <;> field_simp
-```
--/
 
 /-!
 ### Example 10.5 — A selected pupil with score ten
+
+[Open page 95](books/SamplingTechniques.pdf#page=95) · [Study this result](study/SamplingTechniques/?page=95)
 
 In a population of four pupils the school of three pupils is selected with probability $`3/4`. A particular pupil in it scores ten. Compute the probability of drawing this pupil after uniform selection inside the school and the resulting estimate of total score.
 
@@ -2173,19 +2117,17 @@ $$`10/(1/4)=40.`
 The reported total describes one outcome. The actual total also depends on the scores of the other pupils, which remain unobserved on this visit.
 
 *Reading note.* The score ten should be divided by the probability of the individual leaf. Other pupils with an identical score would still be distinct leaves.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=90) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1762)
-
-```
 theorem leafExample :
     (3 / 4 : ℝ) * (1 / 3) = 1 / 4 ∧
     (10 : ℝ) / ((3 / 4) * (1 / 3)) = 40 := by
   norm_num
-```
--/
 
 /-!
 ### Exercise 10.6 — Centering within a branch
+
+[Open page 96](books/SamplingTechniques.pdf#page=96) · [Study this result](study/SamplingTechniques/?page=96)
 
 In a branch write $`q_j` for the probabilities, $`z_j` for the readings and $`a=\sum_j q_jz_j` for their mean. Prove $`\sum_j q_j(z_j-a)=0`.
 
@@ -2198,20 +2140,18 @@ $$`\sum_j q_jz_j-\sum_j q_ja=a-a\sum_j q_j.`
 The conditional probabilities on this branch sum to one. Hence the final expression is $`a-a=0`. This proof works in each branch separately, even if the means differ from one branch to another.
 
 *Reading note.* The residual is centered by its own conditional mean. Subtracting the overall mean instead would usually leave a nonzero branch average.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=91) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1783)
-
-```
 lemma stageResidual (r : Finset κ) (q z : κ → ℝ) (a : ℝ)
     (hq : ∑ j ∈ r, q j = 1) (ha : ∑ j ∈ r, q j * z j = a) :
     ∑ j ∈ r, q j * (z j - a) = 0 := by
   simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hq, ha]
   ring
-```
--/
 
 /-!
 ### Lemma 10.7 — Moving the center of a squared error
+
+[Open page 97](books/SamplingTechniques.pdf#page=97) · [Study this result](study/SamplingTechniques/?page=97)
 
 For normalized weights $`q_j` and mean $`a=\sum_j q_jz_j` prove that
 
@@ -2222,10 +2162,8 @@ $$`\sum_j q_j(z_j-t)^2=\sum_jq_j(z_j-a)^2+(a-t)^2.`
 The remaining terms are the squared deviations from the branch mean with their own conditional weights. Combining the contributions proves the formula.
 
 *Reading note.* This identity uses a fixed target $`t` and does not require the branch mean to equal it.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=92) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1803)
-
-```
 theorem stageShift (r : Finset κ) (q z : κ → ℝ) (a t : ℝ)
     (hq : ∑ j ∈ r, q j = 1) (ha : ∑ j ∈ r, q j * z j = a) :
     (∑ j ∈ r, q j * (z j - t) ^ 2) =
@@ -2240,11 +2178,11 @@ theorem stageShift (r : Finset κ) (q z : κ → ℝ) (a t : ℝ)
   rw [e, Finset.sum_add_distrib, Finset.sum_add_distrib,
     ← Finset.mul_sum, ← Finset.sum_mul, E, hq]
   ring
-```
--/
 
 /-!
 ### Workshop 10.8 — Separating the two sources of error
+
+[Open page 98](books/SamplingTechniques.pdf#page=98) · [Study this result](study/SamplingTechniques/?page=98)
 
 For normalized branch probabilities and conditional means $`a_i`, prove the decomposition
 
@@ -2257,10 +2195,8 @@ $$`{}=\sum_i p_i\sum_j q_{ij}(z_{ij}-a_i)^2+\sum_i p_i(a_i-t)^2.`
 *Solution.* Use the tower identity with readings $`(z_{ij}-t)^2`. In each branch the previous lemma splits the conditional mean squared error into its variance plus $`(a_i-t)^2`. Multiply this identity by $`p_i` and sum over the branches. Distributing the outer sum gives the result.
 
 *Reading note.* Replacing the second draw by the exact conditional mean would eliminate the first term. The second term would remain.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=93) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1834)
-
-```
 theorem twoStageRisk (s : Finset ι) (r : ι → Finset κ) (t : ℝ)
     (p a : ι → ℝ) (q z : ι → κ → ℝ)
     (hq : ∀ i ∈ s, ∑ j ∈ r i, q i j = 1)
@@ -2274,43 +2210,25 @@ theorem twoStageRisk (s : Finset ι) (r : ι → Finset κ) (t : ℝ)
   intro i hi
   rw [stageShift _ _ _ _ _ (hq i hi) (ha i hi), mul_add]
 end
-```
--/
 
 /-!
 ## 11. Nonresponse and bias
 
-[Open page 94](books/SamplingTechniques.pdf#page=94) · [Study this chapter](study/SamplingTechniques/?page=94)
+[Open page 99](books/SamplingTechniques.pdf#page=99) · [Study this chapter](study/SamplingTechniques/?page=99)
 
 Eight of every ten sampled households send back a questionnaire. Their average score is sixty. How much could the overall mean differ? A response rate tells us how much weight is missing. To understand the direction and size of the error we also need information about the missing households.
 
-First fix the groups. Write $`r` for the responding fraction, $`a` for the respondent mean and $`b` for the missing group mean. Their combined mean is $`M(r,a,b)=ra+(1-r)b`. If a group has zero size its placeholder mean carries zero weight. The gap for a realized split is a descriptive error.
+First fix the groups. Write $`r` for the responding fraction, $`a` for the respondent mean and $`b` for the missing group mean. Their combined mean is $`M(r,a,b)=ra+(1-r)b`. With no respondents, $`a` is only a placeholder. With full response the same holds for $`b`. Neither empty group has an observed mean. The gap for a realized split is a descriptive error.
 
 For a repeated selection or response procedure, let $`p_s` be the probability of outcome $`s` and $`E_p` its expectation. The design bias of an estimator $`T` for $`\theta` is $`E_pT-\theta`. We will distinguish this average quantity from the realized gap and prove a follow-up correction.
 
 *Scope.* Fixed group means for sensitivity analysis. Design expectations for follow-up.
-
- * [Lemma 11.1 · The respondent gap](books/SamplingTechniques.pdf#page=95)
- * [Exercise 11.2 · When does the gap vanish?](books/SamplingTechniques.pdf#page=96)
- * [Example 11.3 · An eighty percent response](books/SamplingTechniques.pdf#page=97)
- * [Theorem 11.4 · A range for the missing mean](books/SamplingTechniques.pdf#page=98)
- * [Exercise 11.5 · Width of the sensitivity interval](books/SamplingTechniques.pdf#page=99)
- * [Theorem 11.6 · Bias of the unadjusted total](books/SamplingTechniques.pdf#page=100)
- * [Workshop 11.7 · Following up missing units](books/SamplingTechniques.pdf#page=101)
 -/
-
-/-!
-### Live proof 11
-
-Four fifths of the sample respond with a mean of sixty. The remaining fifth has a mean of forty. Multiplying the overall mean equation by five yields a unique integer answer.
--/
-
-theorem responseExample (m : Nat) (h : 5 * m = 4 * 60 + 40) :
-    m = 56 := by
-  omega
 
 /-!
 ### Lemma 11.1 — The respondent gap
+
+[Open page 100](books/SamplingTechniques.pdf#page=100) · [Study this result](study/SamplingTechniques/?page=100)
 
 For fixed respondent fraction $`r` and group means $`a,b`, prove
 
@@ -2318,24 +2236,22 @@ $$`a-M(r,a,b)=(1-r)(a-b).`
 
 *Proof.* Substitute the definition of the combined mean. The difference is $`a-ra-(1-r)b`. Factor the first two terms as $`(1-r)a`. A second factorization gives $`(1-r)(a-b)`.
 
-For $`0\le r\le1` the multiplier is nonnegative. Thus when the missing group has a smaller mean, the respondent mean can overstate the overall mean. Reversing the ordering reverses the direction of the gap.
+For $`0<r<1` the multiplier is positive, so the gap has the sign of $`a-b`. At full response the gap is zero. At zero response a respondent mean cannot be reported.
 
 *Reading note.* The response rate alone cannot give the sign of the error. The contrast between group means supplies that information.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=95) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1874)
-
-```
 def responseMixture (r a b : ℝ) := r*a + (1-r)*b
 
 theorem responseGap (r a b : ℝ) :
     a - responseMixture r a b = (1-r)*(a-b) := by
   unfold responseMixture
   ring
-```
--/
 
 /-!
 ### Exercise 11.2 — When does the gap vanish?
+
+[Open page 101](books/SamplingTechniques.pdf#page=101) · [Study this result](study/SamplingTechniques/?page=101)
 
 Show that $`a=M(r,a,b)` if and only if $`r=1` or $`a=b`.
 
@@ -2346,19 +2262,17 @@ Show that $`a=M(r,a,b)` if and only if $`r=1` or $`a=b`.
 These are precisely $`r=1` and $`a=b`. Each condition also suffices by substitution into the product.
 
 *Reading note.* Complete response removes the missing contribution. With incomplete response, identical group means would also suffice, although the missing mean is generally unknown.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=96) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1895)
-
-```
 theorem responseExact (r a b : ℝ) :
     a = responseMixture r a b ↔ r = 1 ∨ a = b := by
   rw [← sub_eq_zero, responseGap, mul_eq_zero,
     sub_eq_zero, sub_eq_zero, eq_comm (a := 1)]
-```
--/
 
 /-!
 ### Example 11.3 — An eighty percent response
+
+[Open page 102](books/SamplingTechniques.pdf#page=102) · [Study this result](study/SamplingTechniques/?page=102)
 
 Suppose $`r=4/5`, the respondent mean is $`60` and the missing group mean is $`40`. Compute the overall mean and the discrepancy of the respondent mean.
 
@@ -2367,19 +2281,17 @@ Suppose $`r=4/5`, the respondent mean is $`60` and the missing group mean is $`4
 The gap identity provides a second check. The difference between group means is twenty points and the missing group accounts for one fifth of the population. Their product equals four.
 
 *Reading note.* In a real survey the value forty might come from an intensive follow-up study or be a hypothetical scenario. The response count by itself does not establish it.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=97) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1912)
-
-```
 theorem responseExample :
     responseMixture (4/5) 60 40 = 56 ∧
     60 - responseMixture (4/5) 60 40 = 4 := by
   norm_num [responseMixture]
-```
--/
 
 /-!
-### Theorem 11.4 — A range for the missing mean
+### Theorem 11.4 — A range for the overall mean
+
+[Open page 103](books/SamplingTechniques.pdf#page=103) · [Study this result](study/SamplingTechniques/?page=103)
 
 Suppose $`r\le1` and $`L\le b\le U`. Show that
 
@@ -2390,10 +2302,8 @@ $$`M(r,a,L)\le M(r,a,b)\le M(r,a,U).`
 If $`r=1`, all three quantities are $`a`. Otherwise larger possible missing means move the combined mean upward.
 
 *Reading note.* For a score bounded between zero and one hundred, taking those endpoints gives bounds that need no estimate of the missing group mean.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=98) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1931)
-
-```
 theorem missingRange (r a b L U : ℝ) (hr : r ≤ 1) (hb : L ≤ b)
     (hu : b ≤ U) :
     responseMixture r a L ≤ responseMixture r a b ∧
@@ -2401,11 +2311,11 @@ theorem missingRange (r a b L U : ℝ) (hr : r ≤ 1) (hb : L ≤ b)
   have h := sub_nonneg.mpr hr
   exact ⟨add_le_add_right (mul_le_mul_of_nonneg_left hb h) _,
     add_le_add_right (mul_le_mul_of_nonneg_left hu h) _⟩
-```
--/
 
 /-!
 ### Exercise 11.5 — Width of the sensitivity interval
+
+[Open page 104](books/SamplingTechniques.pdf#page=104) · [Study this result](study/SamplingTechniques/?page=104)
 
 Given a range $`[L,U]` for the missing mean, prove that the endpoints for the overall mean differ by $`(1-r)(U-L)`.
 
@@ -2418,19 +2328,17 @@ $$`M(r,a,U)-M(r,a,L)=(1-r)U-(1-r)L=(1-r)(U-L).`
 The width is the product of the missing fraction and the original range width. Holding that range fixed, halving the missing fraction halves the resulting uncertainty interval.
 
 *Reading note.* This interval describes sensitivity to assumptions about the missing mean. It does not have a confidence level attached to it.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=99) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1955)
-
-```
 theorem sensitivityWidth (r a L U : ℝ) :
     responseMixture r a U - responseMixture r a L = (1-r)*(U-L) := by
   unfold responseMixture
   ring
-```
--/
 
 /-!
 ### Theorem 11.6 — Bias of the unadjusted total
+
+[Open page 105](books/SamplingTechniques.pdf#page=105) · [Study this result](study/SamplingTechniques/?page=105)
 
 Let $`R_i(s)` indicate whether unit $`i` is observed. For fixed values $`y_i`, compute the bias of the observed total $`D_y=\sum_i y_iR_i` for $`Y=\sum_i y_i`.
 
@@ -2441,10 +2349,8 @@ $$`E_pD_y-Y=\sum_i(y_i\rho_i-y_i)=\sum_i y_i(\rho_i-1).`
 For nonnegative values and observation probabilities at most one, every contribution to this bias is nonpositive.
 
 *Reading note.* The calculation concerns a total in which unobserved values contribute zero. A respondent mean has a random denominator and needs a different calculation.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=100) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1974)
-
-```
 section
 variable {Ω U : Type*} [Fintype Ω] [Fintype U]
 
@@ -2453,11 +2359,11 @@ theorem missingTotal (p : Ω → ℝ) (R : U → Ω → ℝ) (y : U → ℝ) :
       ∑ i, y i * (designMean p (R i) - 1) := by
   rw [expectedDraw, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun _ _ => by ring
-```
--/
 
 /-!
 ### Workshop 11.7 — Following up missing units
+
+[Open page 106](books/SamplingTechniques.pdf#page=106) · [Study this result](study/SamplingTechniques/?page=106)
 
 Fix $`r,a,b`. A follow-up design with normalized probabilities yields an estimator $`T` unbiased for the missing mean $`b`. Prove $`M(r,a,T)` is unbiased for the overall mean $`M(r,a,b)`.
 
@@ -2470,10 +2376,8 @@ $$`E_p[ra+(1-r)T]=ra+(1-r)E_pT=ra+(1-r)b.`
 This is exactly the target mean, proving the claim. The given follow-up unbiasedness is used only in the second equality.
 
 *Reading note.* A simple random subsample of the missing group with complete follow-up supplies such a mean estimator. Continuing nonresponse would need separate treatment.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=101) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L1999)
-
-```
 theorem followUp (p t : Ω → ℝ) (r a b : ℝ) (hp : ∑ s, p s = 1)
     (h : designUnbiased p t b) :
     designUnbiased p (fun s => responseMixture r a (t s))
@@ -2482,33 +2386,25 @@ theorem followUp (p t : Ω → ℝ) (r a b : ℝ) (hp : ∑ s, p s = 1)
   unfold responseMixture
   rw [designAdd, meanConstant p hp, designScale, h]
 end
-```
--/
 
 /-!
 ## 12. Calibration and unequal inclusion
 
-[Open page 102](books/SamplingTechniques.pdf#page=102) · [Study this chapter](study/SamplingTechniques/?page=102)
+[Open page 107](books/SamplingTechniques.pdf#page=107) · [Study this chapter](study/SamplingTechniques/?page=107)
 
 Two units have different chances of selection. How much weight must each observed value receive if the estimated total is to be unbiased for every possible pair of values? A second question arises when the survey has a known auxiliary total. Can we use that information to correct the estimate on each realized sample?
 
 Use a finite population $`U` with study values $`y_i` and auxiliary values $`x_i`. Let $`I_i` be the inclusion indicators of a design with probabilities $`p_s` and write $`\pi_i=E_p I_i`. For fixed weights $`w_i` write $`D_w(y)=\sum_i I_iw_i y_i`, and denote the population totals by $`Y=\sum_i y_i` and $`X=\sum_i x_i`.
 
-Calibration asks that an estimation rule reproduce a known auxiliary total. We will study an additive adjustment with fixed coefficient and distinguish exact agreement on a realized sample from unbiasedness across repeated draws.
+Calibration asks that a rule reproduce the known auxiliary total. With coefficient one, the adjustment in 12.4 does this on every draw for the auxiliary variable. Section 12.6 proves a different property for any fixed coefficient under its weight assumptions, namely unbiasedness over repeated draws.
 
 *Scope.* Fixed weights and coefficients. Any joint observation probability is specified.
-
- * [Lemma 12.1 · Bias from arbitrary weights](books/SamplingTechniques.pdf#page=103)
- * [Theorem 12.2 · Unbiased for every population](books/SamplingTechniques.pdf#page=104)
- * [Example 12.3 · One unequal draw](books/SamplingTechniques.pdf#page=105)
- * [Exercise 12.4 · Hitting the auxiliary total](books/SamplingTechniques.pdf#page=106)
- * [Exercise 12.5 · Working with residuals](books/SamplingTechniques.pdf#page=107)
- * [Theorem 12.6 · Unbiased difference adjustment](books/SamplingTechniques.pdf#page=108)
- * [Workshop 12.7 · Correcting selection and response](books/SamplingTechniques.pdf#page=109)
 -/
 
 /-!
 ### Lemma 12.1 — Bias from arbitrary weights
+
+[Open page 108](books/SamplingTechniques.pdf#page=108) · [Study this result](study/SamplingTechniques/?page=108)
 
 For fixed weights $`w_i` and values $`y_i`, show
 
@@ -2519,10 +2415,8 @@ $$`E_pD_w(y)-Y=\sum_i(w_i\pi_i-1)y_i.`
 The identity keeps the contribution from each unit separate. Opposite signs could cancel for one particular set of values even when some weight factors are incorrect.
 
 *Reading note.* If $`w_i\pi_i=1` for every $`i`, the bias vanishes for all populations. We next show why these equations are forced by that stronger requirement.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=103) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L2034)
-
-```
 section
 variable {Ω U : Type*} [Fintype Ω] [Fintype U]
 
@@ -2531,11 +2425,11 @@ theorem weightBias (p : Ω → ℝ) (I : U → Ω → ℝ) (w y : U → ℝ) :
       ∑ i, (w i * designMean p (I i) - 1) * y i := by
   rw [expectedDraw, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun _ _ => by ring
-```
--/
 
 /-!
 ### Theorem 12.2 — Unbiased for every population
+
+[Open page 109](books/SamplingTechniques.pdf#page=109) · [Study this result](study/SamplingTechniques/?page=109)
 
 A fixed weight rule $`D_w` is unbiased for every vector of study values exactly when $`w_i\pi_i=1` for every unit.
 
@@ -2544,10 +2438,8 @@ A fixed weight rule $`D_w` is unbiased for every vector of study values exactly 
 Conversely, if $`w_i\pi_i=1` holds throughout the population, every term of the bias sum is zero for every choice of $`y`. This proves universal unbiasedness.
 
 *Reading note.* For positive inclusion probabilities the equations determine each weight uniquely as $`1/\pi_i`. The conclusion applies to fixed weights in the stated class of estimators.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=104) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L2055)
-
-```
 theorem universalWeights [DecidableEq U] (p : Ω → ℝ) (I : U → Ω → ℝ)
     (w : U → ℝ) :
     (∀ y : U → ℝ, designUnbiased p
@@ -2561,11 +2453,11 @@ theorem universalWeights [DecidableEq U] (p : Ω → ℝ) (I : U → Ω → ℝ)
   · intro h y
     rw [designUnbiased, ← sub_eq_zero, weightBias]
     simp [h]
-```
--/
 
 /-!
 ### Example 12.3 — One unequal draw
+
+[Open page 110](books/SamplingTechniques.pdf#page=110) · [Study this result](study/SamplingTechniques/?page=110)
 
 Select the first unit with probability $`1/4` and the second with probability $`3/4`. Their values are $`a,b`. Prove that reporting $`4a` in the first case and $`4b/3` in the second is unbiased for $`a+b`.
 
@@ -2576,21 +2468,19 @@ $$`\tfrac14(4a)+\tfrac34(4b/3)=a+b.`
 Each selected value contributes its full population value after averaging. The rarer selection receives a larger multiplier, exactly compensating for how seldom it appears.
 
 *Reading note.* If the first unit carries a large value, the occasional report $`4a` can be very large. An unbiased total can still have substantial variance.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=105) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L2083)
-
-```
 def unequalTwo (s : Fin 2) : ℝ := if s = 0 then 1/4 else 3/4
 
 theorem unequalDraw (a b : ℝ) :
     designUnbiased unequalTwo (fun s => if s = 0 then 4*a else 4*b/3)
       (a+b) := by
   simp [designUnbiased, designMean, unequalTwo, Fin.sum_univ_succ]
-```
--/
 
 /-!
 ### Exercise 12.4 — Hitting the auxiliary total
+
+[Open page 111](books/SamplingTechniques.pdf#page=111) · [Study this result](study/SamplingTechniques/?page=111)
 
 For known $`X=\sum_i x_i` and fixed $`c`, put $`A_c(y)=D_w(y)+c(X-D_w(x))`. Show $`A_1(x)=X` on every sample.
 
@@ -2603,10 +2493,8 @@ $$`D_w(x)+(X-D_w(x))=X.`
 The same weighted total appears with opposite signs in the two terms. Thus it cancels for every outcome, without averaging over the design. No assumption on the initial weights is needed.
 
 *Reading note.* This is an exact calibration check on the auxiliary variable. It alone says nothing about accuracy on an unrelated study variable.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=106) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L2106)
-
-```
 def adjustedTotal (I : U → Ω → ℝ) (w x y : U → ℝ) (c : ℝ) (s : Ω) :=
   drawnTotal I (fun i => w i * y i) s +
     c * ((∑ i, x i) - drawnTotal I (fun i => w i * x i) s)
@@ -2616,11 +2504,11 @@ theorem auxiliaryExact (I : U → Ω → ℝ) (w x : U → ℝ) (s : Ω) :
     adjustedTotal I w x x 1 s = ∑ i, x i := by
   unfold adjustedTotal
   ring
-```
--/
 
 /-!
 ### Exercise 12.5 — Working with residuals
+
+[Open page 112](books/SamplingTechniques.pdf#page=112) · [Study this result](study/SamplingTechniques/?page=112)
 
 Write $`A_c(y)=D_w(y)+c(X-D_w(x))`. Prove that $`A_c(y)=cX+D_w(y-cx)` for every sample.
 
@@ -2633,10 +2521,8 @@ $$`I_iw_i y_i-c I_iw_i x_i=I_iw_i(y_i-cx_i).`
 Summing yields the weighted total of the residuals $`y_i-cx_i`. Restoring $`cX` proves the identity.
 
 *Reading note.* A well chosen coefficient can make the residuals small. This identity explains why a reliable auxiliary total may help control sampling error.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=107) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L2132)
-
-```
 omit [Fintype Ω] in
 theorem residualIdentity (I : U → Ω → ℝ) (w x y : U → ℝ)
     (c : ℝ) (s : Ω) :
@@ -2646,11 +2532,11 @@ theorem residualIdentity (I : U → Ω → ℝ) (w x y : U → ℝ)
   simp only [Finset.mul_sum, ← Finset.sum_sub_distrib,
     ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun _ _ => by ring
-```
--/
 
 /-!
 ### Theorem 12.6 — Unbiased difference adjustment
+
+[Open page 113](books/SamplingTechniques.pdf#page=113) · [Study this result](study/SamplingTechniques/?page=113)
 
 Assume a normalized design with fixed $`w_i\pi_i=1` for all units. For any fixed $`c`, show that $`A_c(y)` is unbiased for $`Y`.
 
@@ -2663,10 +2549,8 @@ $$`E_pA_c(y)=cX+\sum_i(y_i-cx_i)=cX+Y-cX=Y.`
 This proves the claim without requiring a perfect relationship between the study variable and the auxiliary variable.
 
 *Reading note.* If the coefficient is estimated from the selected sample, the residual vector is random. The same unbiasedness proof cannot simply be reused.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=108) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L2158)
-
-```
 theorem adjustedUnbiased (p : Ω → ℝ) (I : U → Ω → ℝ)
     (hp : ∑ s, p s = 1) (w x y : U → ℝ) (c : ℝ)
     (hw : ∀ i, w i * designMean p (I i) = 1) :
@@ -2678,11 +2562,11 @@ theorem adjustedUnbiased (p : Ω → ℝ) (I : U → Ω → ℝ)
   rw [designAdd, meanConstant p hp, h, Finset.sum_sub_distrib,
     ← Finset.mul_sum]
   ring
-```
--/
 
 /-!
 ### Workshop 12.7 — Correcting selection and response
+
+[Open page 114](books/SamplingTechniques.pdf#page=114) · [Study this result](study/SamplingTechniques/?page=114)
 
 Let $`J_i` indicate observation after sampling and response. Given positive factors $`\pi_i,r_i` satisfying $`E_p J_i=\pi_i r_i`, prove $`\sum_i J_i y_i/(\pi_i r_i)` is unbiased for $`Y`.
 
@@ -2695,10 +2579,8 @@ $$`E_p\sum_i\frac{J_i y_i}{\pi_i r_i}=\sum_i\frac{y_i}{\pi_i r_i}E_pJ_i=\sum_i y
 The formula uses the joint probability. Taking $`r_i` as response probability conditional on selection allows response to depend on the selection process.
 
 *Reading note.* Estimated response probabilities introduce an extra source of uncertainty. The proof assumes the stated probabilities are known.
+-/
 
-[Study the solution](study/SamplingTechniques/?page=109) · [Checked declaration](https://github.com/AItoBit/mathematics/blob/81ee5f33ae811bb22cd63d38332f8f13b6e6aa3d/Verso/SamplingTechniques.lean#L2186)
-
-```
 theorem responseWeights (p : Ω → ℝ) (J : U → Ω → ℝ)
     (π r y : U → ℝ) (hπ : ∀ i, π i ≠ 0) (hr : ∀ i, r i ≠ 0)
     (h : ∀ i, designMean p (J i) = π i * r i) :
@@ -2709,7 +2591,241 @@ theorem responseWeights (p : Ω → ℝ) (J : U → Ω → ℝ)
     exact mul_ne_zero (hπ i) (hr i)
   simpa only [h] using inverseWeighted p J y k
 end
-```
+
+/-!
+## 13. Estimating uncertainty from one sample
+
+[Open page 115](books/SamplingTechniques.pdf#page=115) · [Study this chapter](study/SamplingTechniques/?page=115)
+
+An agency publishes a weighted total. The editor asks how much the estimate might vary across samples. Chapter 3 used the entire population to compute a variance. Here the unobserved values are precisely what we lack. Can we estimate the variance using only observations from the selected sample?
+
+Write $`I_i` for inclusion, $`\pi_i=E_p I_i` and $`\pi_{ij}=E_p(I_iI_j)`. Put $`z_i=y_i/\pi_i` and $`T=\sum_i I_i z_i`. The target is $`Y=\sum_i y_i`. The point estimate needs each unit to have a chance. A second moment also involves pairs. We sum over ordered pairs, including the diagonal, so that no factor of two is missing.
+
+*Scope.* Known inclusion probabilities and a fixed finite population. Joint inclusion is essential in 13.4. Sections 13.7 and 13.8 explore its failure.
 -/
+
+/-!
+### Lemma 13.1 — A second moment counts ordered pairs
+
+[Open page 116](books/SamplingTechniques.pdf#page=116) · [Study this result](study/SamplingTechniques/?page=116)
+
+For fixed coefficients $`z_i`, show that $`E_p[(\sum_i I_i z_i)^2]=\sum_i\sum_j \pi_{ij}z_i z_j`.
+
+*Proof.* Multiply two copies of the sum, using a fresh index for the second copy. The term in row $`i` and column $`j` is $`(I_i I_j)(z_i z_j)`. Average over samples first, holding $`i,j` fixed. The coefficient $`z_i z_j` comes out of the expectation. Add the results over both indices. A diagonal term has expectation $`\pi_i z_i^2` when the indicator is binary.
+
+*Reading note.* An ordered pair and its reverse occupy different cells. A diagonal cell occurs only once.
+-/
+
+section
+variable {Ω U : Type*} [Fintype Ω] [Fintype U]
+
+def joint (p : Ω → ℝ) (I : U → Ω → ℝ) (i j : U) :=
+  designMean p (fun s => I i s * I j s)
+
+theorem secondMomentPairs (p : Ω → ℝ) (I : U → Ω → ℝ) (z : U → ℝ) :
+    designMean p (fun s => drawnTotal I z s ^ 2) =
+      ∑ i, ∑ j, joint p I i j * (z i * z j) := by
+  simp only [designMean, drawnTotal, joint, pow_two,
+    Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j _
+  apply Finset.sum_congr rfl
+  intro s _
+  ring
+
+/-!
+### Lemma 13.2 — Centering at the design mean
+
+[Open page 117](books/SamplingTechniques.pdf#page=117) · [Study this result](study/SamplingTechniques/?page=117)
+
+For a normalized design and a rule with $`E_p T=Y`, prove $`E_p[(T-Y)^2]=E_p[T^2]-Y^2`.
+
+*Proof.* Expand the square before averaging. The middle term contributes $`-2Y E_p T=-2Y^2`. The last term contributes $`Y^2\sum_s p_s=Y^2`. Their sum is $`-Y^2`. No sign assumption on the reported values enters the calculation.
+
+*Reading note.* Subtract the square of a fixed target only after establishing unbiasedness.
+-/
+
+theorem centeredMoment (p t : Ω → ℝ) (Y : ℝ)
+    (hp : ∑ s, p s = 1) (ht : designMean p t = Y) :
+    designMean p (fun s => (t s - Y)^2) =
+      designMean p (fun s => t s ^ 2) - Y ^ 2 := by
+  have e := biasVariance p t hp Y 0 ht
+  simp only [sub_zero] at e
+  rw [e, add_sub_cancel_right]
+
+/-!
+### Exercise 13.3 — Observe a pair and expand it
+
+[Open page 118](books/SamplingTechniques.pdf#page=118) · [Study this result](study/SamplingTechniques/?page=118)
+
+Let $`a_{ij}` be any fixed table and suppose every $`\pi_{ij}>0`. Show that summing $`a_{ij}/\pi_{ij}` over the ordered pairs in the sample estimates $`\sum_{ij}a_{ij}` without bias.
+
+*Hint.* Fix one cell. What is the probability that you can read it?
+
+*Solution.* Cell $`(i,j)` contributes $`I_i I_j a_{ij}/\pi_{ij}`. Its expected value is $`\pi_{ij}a_{ij}/\pi_{ij}=a_{ij}`. Use the interchange of finite sums twice, first for the rows and then for their columns.
+
+*Reading note.* For real weights the algebra only requires nonzero joint moments. For inclusion probabilities this amounts to strict positivity.
+-/
+
+def pairEstimator (p : Ω → ℝ) (I : U → Ω → ℝ) (a : U → U → ℝ) (s : Ω) :=
+  ∑ i, ∑ j, (I i s * I j s) * (a i j / joint p I i j)
+
+theorem pairExpansion (p : Ω → ℝ) (I : U → Ω → ℝ) (a : U → U → ℝ)
+    (h : ∀ i j, joint p I i j ≠ 0) :
+    designMean p (pairEstimator p I a) = ∑ i, ∑ j, a i j := by
+  unfold pairEstimator
+  rw [meanAcrossUnits p (fun i s => ∑ j,
+    (I i s * I j s) * (a i j / joint p I i j))]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [meanAcrossUnits p (fun j s =>
+    (I i s * I j s) * (a i j / joint p I i j))]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [designMean, ← mul_assoc, ← Finset.sum_mul]
+  simpa only [joint, designMean, mul_assoc] using
+    mul_div_cancel₀ (a i j) (h i j)
+
+/-!
+### Theorem 13.4 — A variance estimator for a weighted total
+
+[Open page 119](books/SamplingTechniques.pdf#page=119) · [Study this result](study/SamplingTechniques/?page=119)
+
+Assume a normalized design, positive unit and joint inclusion probabilities and fixed $`y_i`. Prove that the pair estimator of 13.3 applied to $`a_{ij}=\pi_{ij}z_i z_j-y_i y_j` is unbiased for the design variance of the inverse-probability total.
+
+*Proof.* First use 2.7 to identify the design mean as $`Y`. By 13.2 the variance equals $`E_p[T^2]-Y^2`. The first term is the sum of $`\pi_{ij}z_i z_j` by 13.1. The second is the sum of $`y_i y_j` by multiplication. Subtract cell by cell. Exercise 13.3 now replaces the population double sum with an unbiased sample double sum.
+
+*Reading note.* A field team needs only the observed values and the design probabilities for observed pairs. The population total occurs in the target of the proof, never in the computed statistic.
+-/
+
+theorem varianceFromPairs (p : Ω → ℝ) (I : U → Ω → ℝ) (y : U → ℝ)
+    (hp : ∑ s, p s = 1) (hi : ∀ i, designMean p (I i) ≠ 0)
+    (h : ∀ i j, joint p I i j ≠ 0) :
+    let z := fun i => y i / designMean p (I i)
+    designMean p (pairEstimator p I (fun i j =>
+      joint p I i j * (z i * z j) - y i * y j)) =
+    designMean p (fun s => (drawnTotal I z s - ∑ i, y i)^2) := by
+  intro z
+  rw [pairExpansion _ _ _ h, centeredMoment _ _ _ hp
+    (inverseWeighted p I y hi), secondMomentPairs]
+  have hy : (∑ i, y i)^2 = ∑ i, ∑ j, y i * y j := by
+    rw [pow_two, Finset.sum_mul]
+    simp only [Finset.mul_sum]
+  simp only [Finset.sum_sub_distrib, hy, z]
+
+end
+
+/-!
+### Example 13.5 — One pair of farms
+
+[Open page 120](books/SamplingTechniques.pdf#page=120) · [Study this result](study/SamplingTechniques/?page=120)
+
+Take two of three farms uniformly. Their values are $`2,4,9`. Estimate the variance of the sample mean on each possible pair using $`(a-b)^2/12`. Compare the average with the actual variance.
+
+*Solution.* The three estimates are $`4/12,49/12,25/12`. They average to $`13/6`. The sample means are $`3,11/2,13/2`. Subtract the population mean $`5`, square and average to obtain $`(4+1/4+9/4)/3=13/6`. Even a perfectly unbiased variance estimator changes substantially from draw to draw.
+
+*Reading note.* To connect 13.4 to this calculation, use $`\pi_i=2/3` and $`\pi_{ij}=1/3` for distinct units. The two diagonal terms contribute $`3(a^2+b^2)/4` and the two other cells contribute $`-3ab/2`. Divide the resulting $`3(a-b)^2/4` by nine to convert total variance to mean variance.
+-/
+
+theorem farmVariance :
+    ((2-4:ℝ)^2/12 + (2-9:ℝ)^2/12 + (4-9:ℝ)^2/12)/3 = 13/6 ∧
+    ((3-5:ℝ)^2 + (11/2-5:ℝ)^2 + (13/2-5:ℝ)^2)/3 = 13/6 := by
+  norm_num
+
+/-!
+### Exercise 13.6 — Where the twelve comes from
+
+[Open page 121](books/SamplingTechniques.pdf#page=121) · [Study this result](study/SamplingTechniques/?page=121)
+
+For arbitrary farm values $`a,b,c` let $`m=(a+b+c)/3`. Prove the mean squared error of the three equally likely pair means equals the average of the three estimates in 13.5 with those values substituted.
+
+*Hint.* Put the deviations over a common denominator of six.
+
+*Solution.* For the pair $`(a,b)` the numerator is $`a+b-2c`. Form the other two by rotation. On summing the three squared numerators each square has coefficient six and each mixed product has coefficient minus six. This is three times the sum of the three squared pair differences. Dividing by $`36` and averaging gives the divisor $`12` inside the average.
+
+*Reading note.* Every label occurs twice, so the pair mean is unbiased and this risk is its variance.
+-/
+
+theorem pairMeanRisk (a b c : ℝ) :
+    let m := (a+b+c)/3
+    (((a+b)/2-m)^2 + ((a+c)/2-m)^2 + ((b+c)/2-m)^2)/3 =
+      ((a-b)^2/12 + (a-c)^2/12 + (b-c)^2/12)/3 := by
+  dsimp
+  ring
+
+/-!
+### Lemma 13.7 — An interaction that one draw misses
+
+[Open page 122](books/SamplingTechniques.pdf#page=122) · [Study this result](study/SamplingTechniques/?page=122)
+
+Draw one of two units with equal probability. Their values are $`a,b`. Show that the expanded total has variance $`(a-b)^2`. Show also that the alternating sum of this variance on populations $`(0,0),(1,1),(0,1),(1,0)`, with signs $`+,+,-,-`, is nonzero.
+
+*Proof.* The total is $`a+b`. The two estimates are $`2a` and $`2b`. Their errors are opposites, hence the bias vanishes and both squared errors equal $`(a-b)^2`. The four variances in order are zero, zero, one and one, giving an alternating sum of minus two.
+
+*Reading note.* The obstruction comes from the mixed product $`ab`. It cannot be observed when the two units never occur together.
+-/
+
+def singletonRisk (a b : ℝ) :=
+  ((2*a-(a+b))^2 + (2*b-(a+b))^2)/2
+
+theorem singletonInteraction (a b : ℝ) :
+    (2*a+2*b)/2 = a+b ∧ singletonRisk a b = (a-b)^2 ∧
+    singletonRisk 0 0 + singletonRisk 1 1 -
+      singletonRisk 0 1 - singletonRisk 1 0 = -2 := by
+  unfold singletonRisk
+  constructor
+  · ring
+  constructor
+  · ring
+  · norm_num
+
+/-!
+### Workshop 13.8 — Can any rule work with a single observation?
+
+[Open page 123](books/SamplingTechniques.pdf#page=123) · [Study this result](study/SamplingTechniques/?page=123)
+
+Suppose the analyst sees the sampled label and its value. Can two functions $`f,g` of the observed value, one for each label, give a variance estimator unbiased for every two-unit population under the design of 13.7?
+
+*Hint.* Compare four populations using the same two functions. Keep the labels fixed while the values change.
+
+*Solution.* Assume the functions exist. The expected report is $`(f(a)+g(b))/2`. Add its values at $`(0,0)` and $`(1,1)`, then subtract its values at $`(0,1)` and $`(1,0)`. Each function value occurs once with each sign, giving zero. By 13.7 the required answer is minus two. This contradiction rules out every such pair of functions.
+
+*Reading note.* The total can be estimated without bias here. To estimate its variance without bias on every population, the analyst would need a different design or additional information.
+-/
+
+theorem noSingletonVariance :
+    ¬ ∃ f g : ℝ → ℝ, ∀ a b, (f a + g b)/2 = singletonRisk a b := by
+  rintro ⟨f, g, h⟩
+  have bad := (singletonInteraction 0 0).2.2
+  rw [← h, ← h, ← h, ← h] at bad
+  linarith
+
+/-!
+### Example 13.9 — A negative estimate of a variance
+
+[Open page 124](books/SamplingTechniques.pdf#page=124) · [Study this result](study/SamplingTechniques/?page=124)
+
+For values $`(1,1)`, assign probabilities $`1/10,2/5,2/5,1/10` to the empty sample, the two singletons and the full sample, respectively. Check the variance estimate in 13.4 for a full sample. Compare its design average with the actual variance.
+
+*Solution.* Both marginal probabilities are $`1/2`, so both expanded values equal two. A diagonal cell contributes $`4-1/(1/2)=2`. Each off-diagonal cell contributes $`4-1/(1/10)=-6`. The full sample therefore gives $`-8`. The empty sample gives zero and each singleton gives two. The average is $`4/5`.
+
+The four totals are $`0,2,2,4`. Their mean is two and their squared deviations are $`4,0,0,4`, giving the same average $`4/5`.
+
+*Reading note.* A variance is nonnegative. Its unbiased estimator can be negative, so a real square root is not always available. Even when it exists, the square root need not be unbiased for the standard error.
+-/
+
+theorem negativeEstimate :
+    let d : ℝ := 4 - 1/(1/2)
+    let e : ℝ := 4 - 1/(1/10)
+    let both := 2*d + 2*e
+    both = -8 ∧
+    2/5*d + 2/5*d + 1/10*both = 4/5 ∧
+    (0 + 2/5*2 + 2/5*2 + 1/10*4 : ℝ) = 2 ∧
+    ((0-2:ℝ)^2/10 + (4-2:ℝ)^2/10) = 4/5 := by
+  norm_num
 
 end MathBooks.SamplingTechniques

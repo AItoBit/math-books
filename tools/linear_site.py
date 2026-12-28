@@ -219,6 +219,21 @@ def reading_links(prose, chapter):
     expected = {key for key in EDITION["statements"] if key.split()[1].startswith(f"{chapter}.")}
     if seen != expected:
         raise ValueError(f"Missing reader anchors in chapter {chapter}: {expected ^ seen}")
+    # Keep question numbers stable across the reader, print edition and proof records.
+    numbers = sorted((key.split()[1] for key in seen if key.startswith("Exercise ")),
+                     key=lambda number: int(number.split(".")[1]))
+    links = []
+    for pos, number in enumerate(numbers):
+        label = number
+        if chapter in {3, 4, 5, 10, 23, 32, 40} or chapter >= 41:
+            if pos == 0:
+                label += " · Diagnostic"
+            elif pos == len(numbers)-1:
+                label += " · Transfer"
+        links.append(f'<a href="#exercise-{number}">{label}</a>')
+    prose = ('<details class="page-list"><summary>Jump to an exercise · '
+             f'{len(links)} problems</summary><nav class="links" aria-label="Exercises">'
+             + " ".join(links) + "</nav></details>" + prose)
     return re.sub(r'<summary>Lean 4 · (\w+)</summary>',
                   r'<summary>Lean 4 · \1</summary><a class="proof-record" '
                   r'href="../../../verification/LinearAlgebra/#decl-\1">View proof record</a>', prose)

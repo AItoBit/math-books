@@ -3588,7 +3588,8 @@ theorem splitSS {m : ℕ} (x : Fin m → ℝ) (hm : 0 < m) :
     ← Finset.sum_mul, ← Finset.mul_sum, Finset.sum_const,
     Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, div_pow,
     Real.sq_sqrt (Nat.cast_nonneg m)]
-  field_simp <;> ring
+  field_simp
+  ring
 
 /-!
 Lemma 7.16. Put the average on the first axis
@@ -3672,7 +3673,7 @@ theorem firstAndTail (n : ℕ) :
       ((gaussianReal 0 1).prod (chiSq n))
       ((gaussianReal 0 1).prod (normals n)) := by
     refine ⟨(measurable_id.prodMap hq).aemeasurable, ?_⟩
-    haveI : IsProbabilityMeasure (normals n) := by
+    have : IsProbabilityMeasure (normals n) := by
       unfold normals
       infer_instance
     rw [← Measure.map_prod_map _ _ measurable_id hq, Measure.map_id]
@@ -3729,7 +3730,9 @@ theorem standardRow {m : ℕ} (X : Fin m → Ω → ℝ) (μ σ : ℝ)
     exact (pow_ne_zero 2 hs.ne') hh
   have h (i : Fin m) : HasLaw (fun ω ↦ (X i ω - μ) / σ)
       (gaussianReal 0 1) P := by
-    simpa only [sub_self, zero_div, div_self hv] using
+    have hunit : (⟨σ^2, sq_nonneg σ⟩ : ℝ≥0) /
+        NNReal.mk (σ^2) (sq_nonneg σ) = 1 := div_self hv
+    simpa only [sub_self, zero_div, hunit] using
       gaussianReal_div_const (gaussianReal_sub_const (hg i) μ) σ
   exact (hi.comp (fun _ x ↦ (x - μ) / σ)
     (by fun_prop)).hasLaw_pi (μ := fun _ ↦ gaussianReal 0 1) h
@@ -3755,13 +3758,13 @@ theorem changeUnits {m : ℕ} (x : Fin m → ℝ) (μ σ : ℝ)
       Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     field_simp
   apply Prod.ext
-  · simp only [Prod.fst]
+  · simp only
     unfold zSum average
     rw [← Finset.sum_div, Finset.sum_sub_distrib, Finset.sum_const,
       Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
       C05.normalizeMean _ _ _ _ (Nat.cast_nonneg m)]
     exact div_eq_inv_mul _ _
-  · simp only [Prod.snd]
+  · simp only
     unfold residualSS
     rw [Finset.sum_div, ha]
     apply Finset.sum_congr rfl
@@ -3803,7 +3806,7 @@ theorem variancePivot {n : ℕ} (X : Fin (n+1) → Ω → ℝ) (μ σ : ℝ)
       (gaussianReal μ ⟨σ^2, sq_nonneg σ⟩) P) :
     HasLaw (fun ω ↦ residualSS (fun i ↦ X i ω) / σ^2)
       (chiSq n) P := by
-  haveI : IsProbabilityMeasure (chiSq n) := by
+  have : IsProbabilityMeasure (chiSq n) := by
     unfold chiSq normals
     infer_instance
   have hp : HasLaw Prod.snd (chiSq n)
@@ -3821,11 +3824,13 @@ Proof. A sum of squares is at least the square of its first coordinate. A standa
 
 theorem positiveChi {n : ℕ} (hn : 0 < n) :
     ∀ᵐ u ∂chiSq n, 0 < u := by
-  haveI : NullSingletonClass (gaussianReal 0 1) :=
+  have : NullSingletonClass (gaussianReal 0 1) :=
     nullSingletonClass_gaussianReal one_ne_zero
   let k : Fin n := ⟨0,hn⟩
   unfold chiSq normals
-  rw [ae_map_iff (by fun_prop) measurableSet_Ioi]
+  have hq : Measurable (fun x : Fin n → ℝ ↦ ∑ i, x i ^ 2) := by
+    fun_prop
+  rw [ae_map_iff hq.aemeasurable measurableSet_Ioi]
   filter_upwards [Measure.ae_eval_ne
     (fun _ : Fin n ↦ gaussianReal 0 1) k 0] with x hx
   exact lt_of_lt_of_le (sq_pos_of_ne_zero hx)
@@ -3869,7 +3874,7 @@ Take independent normal samples of sizes r + 1 and s + 1, each with positive pop
 Proof. Apply Theorem 7.23 separately to each row. Each standardized residual energy uses only its own row, so independence of the rows gives a product of chi-square laws. Divide the two energies by r and s respectively and take their ratio. By definition this gives the F law. If the population variances are equal the common factor cancels. The result concerns exact normal sampling, while the Welch approximation in Section 7.2 answers a different question.
 -/
 
-theorem fisherPivot {r s : ℕ} (hr : 0 < r) (hs : 0 < s)
+theorem fisherPivot {r s : ℕ} (_hr : 0 < r) (_hs : 0 < s)
     (X : Fin (r+1) → Ω → ℝ) (Y : Fin (s+1) → Ω → ℝ)
     (a b u v : ℝ) (hu : 0 < u) (hv : 0 < v)
     (ix : iIndepFun X P) (iy : iIndepFun Y P)

@@ -149,30 +149,54 @@ class Links(HTMLParser):
 
 
 def verify_first_semester_listings(out):
-    """Catch dropped Lean commands in the reading site and in each EPUB chapter."""
+    """Compare statements and proof bodies, including repeated local names."""
     from collections import Counter
     from html import unescape
 
     def listings(page):
         code = re.findall(r"<pre><code>(.*?)</code></pre>", page, re.S)
-        return Counter(re.findall(r"^theorem\s+([\w']+)", unescape("\n".join(code)), re.M))
+        return unescape("\n".join(code))
+
+    def compact(text):
+        return "".join(text.split())
+
+    def proof(lines, first, name):
+        start = first - 1
+        if not re.match(r"^theorem\s+" + re.escape(name) + r"(?=\s|:|$)", lines[start]):
+            raise ValueError(f"Stale source location for {name} on line {first}")
+        # The three literate sources keep their commands at column zero.
+        end = first
+        while end < len(lines):
+            line = lines[end]
+            if line.strip() and not line.startswith((" ", "\t", "|", "--")):
+                break
+            end += 1
+        return compact("\n".join(lines[start:end]))
 
     for module, slug in (("LinearAlgebra", "linear-algebra"), ("Discrete", "discrete"),
                          ("Statistics", "statistics")):
         report = out / "verification" / module / "verification.json"
         records = json.loads(report.read_text(encoding="utf-8"))["declarations"]
+        source = (ROOT / "MathBooks" / f"{module}.lean").read_text(encoding="utf-8").splitlines()
         directory = out / "read" / slug
         with ZipFile(directory / f"{module}.epub") as epub:
             for number in range(1, BOOKS[module][2] + 1):
-                expected = Counter(name.split(".")[-1] for name, row in records.items()
-                                   if row["chapter"] == number)
+                items = {name: row for name, row in records.items() if row["chapter"] == number}
+                expected = Counter(name.split(".")[-1] for name in items)
+                bodies = {name: proof(source, row["line"], name.split(".")[-1])
+                          for name, row in items.items()}
                 reader = (directory / str(number) / "index.html").read_text(encoding="utf-8")
                 ebook = epub.read(f"EPUB/part-{number}.xhtml").decode("utf-8")
                 for format_name, page in (("HTML", reader), ("EPUB", ebook)):
-                    found = listings(page)
+                    text = listings(page)
+                    found = Counter(re.findall(r"^theorem\s+([\w']+)", text, re.M))
                     if found != expected:
                         raise ValueError(f"{module} {number} {format_name} listings: "
                                          f"missing {expected - found}, extra {found - expected}")
+                    rendered = compact(text)
+                    for name, body in bodies.items():
+                        if body not in rendered:
+                            raise ValueError(f"{module} {number} {format_name}: changed proof {name}")
         print(f"{module}: {len(records)} listings matched in both HTML and EPUB")
 
 

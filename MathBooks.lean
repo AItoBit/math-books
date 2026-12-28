@@ -19,6 +19,7 @@ import MathBooks.ComplexPlane
 import MathBooks.NumericalLinearAlgebra
 import MathBooks.LinearOptimization
 import MathBooks.Verification
+import MathBooks.Proofs
 
 import MathBooks.Probability
 import MathBooks.Topology
@@ -55,6 +56,10 @@ Choose Study mode to open the exercises, hints, solutions and downloadable sourc
 
 The third-year courses pair each result with an English argument and a named Lean
 proof. Try a workshop and check its assumptions in the [proof index](verification/).
+
+## Curriculum previews
+
+ * Proofs (F1), chapter 1 · [Verso](MathBooks/Proofs/) · [EPUB](previews/F1/Proofs-Chapter-1.epub) · [PDF](previews/F1/Proofs-Chapter-1.pdf)
 
 ## Year 1 · Semester 1
 

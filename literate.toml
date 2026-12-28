@@ -30,6 +30,7 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.NumericalLinearAlgebra",
   "MathBooks.LinearOptimization",
   "MathBooks.Verification",
+  "MathBooks.Proofs",
   "MathBooks.Probability",
   "MathBooks.Topology",
   "MathBooks.Loops",
@@ -157,3 +158,6 @@ title = "Operations Research"
 
 [modules."MathBooks.Inference"]
 title = "Statistical Inference"
+
+[modules."MathBooks.Proofs"]
+title = "Proofs"

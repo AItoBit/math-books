@@ -334,6 +334,11 @@ if __name__ == "__main__":
     stage_reader()
     finite_site.stage(OUT, finite_checks)
     library.build(OUT, BOOKS)
+    preview = OUT / "previews/F1"
+    preview.mkdir(parents=True, exist_ok=True)
+    for extension in ("epub", "pdf"):
+        filename = f"Proofs-Chapter-1.{extension}"
+        shutil.copyfile(ROOT / "curriculum/04-undergraduate/F1" / filename, preview / filename)
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)
     check_linear.check_downloads(OUT)

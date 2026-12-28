@@ -193,6 +193,42 @@ def cover():
             dot(*p)
             name(p[0],p[1]+14 if p[1]>300 else p[1]-24,t)
         caption='The pentagon  /  Two routes between opposite associations'
+    elif code == 'A22':
+        pts = [(113,184),(283,408),(453,184)]
+        for i, point in enumerate(pts):
+            edge(point, pts[(i+1)%3])
+            dot(*point, gold, 8)
+        caption = 'Three incompatible pairs  /  Local support on a triangle'
+    elif code == 'A23':
+        edge((70,267),(496,267))
+        for i in range(7):
+            x = 91+64*i
+            dot(x,267,gold if i>3 else pale)
+            name(x,228,str(i-3))
+        caption = 'The positive cone of the integers with their usual order'
+    elif code == 'A24':
+        edge((82,274),(484,274))
+        edge((82,320),(484,320),gold)
+        for i in range(9):
+            x = 82+i*50
+            dot(x,274,pale,3.5)
+            name(x,236,str(i-4))
+        caption = 'The integer line  /  The radius-four ball for unit steps'
+    elif code == 'A25':
+        pts = [(158,172),(408,172),(408,408),(158,408)]
+        for i, point in enumerate(pts):
+            edge(point, pts[(i+1)%4],gold if i<2 else pale)
+            dot(*point,gold,8)
+        caption = 'A grid square  /  Different geodesics between opposite corners'
+    elif code == 'A26':
+        pts = [(95,178),(230,392),(365,178)]
+        for i, point in enumerate(pts):
+            edge(point, pts[(i+1)%3])
+            dot(*point,gold,7)
+            name(point[0],point[1]-27,str(i))
+        dot(478,277,gold,7)
+        name(478,248,'Infinity')
+        caption = 'Three affine points in a cycle  /  Infinity is fixed'
     else:
         for i in range(3):
             for j in range(3):

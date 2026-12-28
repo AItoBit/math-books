@@ -1,0 +1,10 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+fea0631e8c8b54f7564ec42e5dccf377dcf2d71ad5133c2220eb70fb1765c6e9
+Checked declarations: 7
+'A22.supported' depends on axioms: [propext]
+'A22.inconsistent' depends on axioms: [propext]
+'A22.residualFeasible' depends on axioms: [propext]
+'A22.survives' does not depend on any axioms
+'A22.twoRounds' depends on axioms: [propext, Quot.sound]
+'A22.propagation' depends on axioms: [propext]
+'A22.closedTriple' depends on axioms: [propext]

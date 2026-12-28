@@ -1,0 +1,23 @@
+{
+  "code": "A24",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 9,
+  "chapters": 3,
+  "starts": {
+    "Asymptotic Group Theory": 3,
+    "1. Word length on the line": 4,
+    "2. Comparing finite sets of moves": 6,
+    "3. Counting the points in a ball": 8
+  },
+  "pdf_internal_links": 12,
+  "solved_exercises": 3,
+  "lean_theorems": 7,
+  "sha256": {
+    "A24.lean": "063ab0028ad0b740ab9185c475d8be11a505466beb1d02fc2faf54dfa15b9b64",
+    "audit.json": "124c489a0d0e2f0cbc15d264549e4fbec15fe47120a852551a4cab1b0fe2bf6f",
+    "A24.pdf": "58fce43ee4c9e193d0910d9e7aa3131d1de4f73eabcdb32e1830e9afae6916ae",
+    "A24.epub": "afed0c2d616c46e059ee1f08604c3f28b18959f83a6f2c6bf638b11b4ef38204",
+    "A24.html": "96dec6014620891f602d7dbd3db4f6c14116f10583a4b04f342d0c2dc3611176"
+  }
+}

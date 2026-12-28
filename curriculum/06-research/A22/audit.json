@@ -1,0 +1,27 @@
+{
+  "source_sha256": "fea0631e8c8b54f7564ec42e5dccf377dcf2d71ad5133c2220eb70fb1765c6e9",
+  "lean": "4.36.0",
+  "theorems": 7,
+  "dependencies": {
+    "A22.supported": [
+      "propext"
+    ],
+    "A22.inconsistent": [
+      "propext"
+    ],
+    "A22.residualFeasible": [
+      "propext"
+    ],
+    "A22.survives": [],
+    "A22.twoRounds": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A22.propagation": [
+      "propext"
+    ],
+    "A22.closedTriple": [
+      "propext"
+    ]
+  }
+}

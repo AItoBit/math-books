@@ -1,0 +1,26 @@
+{
+  "source_sha256": "c606bde2caa61d67b418e2c9bd242358aa5a8d13c37164478939ccb0dccc8920",
+  "lean": "4.36.0",
+  "theorems": 6,
+  "dependencies": {
+    "A23.fromCone": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A23.reverseCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A23.advances": [],
+    "A23.toggleObstruction": [],
+    "A23.recover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A23.sameComparison": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1331,4 +1331,96 @@ theorem vertex_does_not_entail_loop :
   obtain ⟨x, hx⟩ := (loopSentence_holds_iff isolated).mp (consequence isolated model)
   exact hx
 
+/-!
+## Adding assumptions and discharging them
+
+Suppose every model of a theory T satisfies p. Adding requirements to T
+cannot produce a countermodel to p. A model of the enlarged theory
+already satisfies T and therefore satisfies p. This is monotonicity of
+semantic consequence. It concerns the set of required sentences, so adding
+requirements narrows the class of models while expanding the set of
+consequences.
+
+An intermediate theory can also serve as a bridge. Suppose each sentence
+required by S follows from T, and q follows from S. A model of T then
+satisfies every requirement of S, so it satisfies q. This is semantic cut.
+No finiteness assumption on either theory is needed.
+-/
+
+theorem graphEntails_mono {T S : GraphSentence → Prop} {p : GraphSentence}
+    (includes : ∀ r, T r → S r) (hp : GraphEntails.{u} T p) :
+    GraphEntails.{u} S p := by
+  intro G model
+  exact hp G (fun r hr => model r (includes r hr))
+
+theorem graphEntails_cut {T S : GraphSentence → Prop} {q : GraphSentence}
+    (bridge : ∀ p, S p → GraphEntails.{u} T p)
+    (hq : GraphEntails.{u} S q) : GraphEntails.{u} T q := by
+  intro G model
+  exact hq G (fun p hp => bridge p hp G model)
+
+/-!
+### The semantic deduction theorem
+
+Write the material conditional as the negation of the conjunction of
+p with the negation of q. If the conditional holds and p holds, assuming
+that q fails gives the forbidden conjunction. Classical double-negation
+elimination then yields q. Conversely, if p implies q, that conjunction
+would assert both q and its negation.
+
+Now fix a theory T. To derive the conditional from T, take a model of T
+and suppose that p holds in it. This model meets the extra requirement p,
+so any consequence q of the enlarged theory holds there. In the other
+direction, a model of the enlarged theory already satisfies T and p.
+Apply the conditional in that model to obtain q.
+-/
+
+def graphConditional (p q : GraphSentence) : GraphSentence :=
+  .neg (.conj p (.neg q))
+
+theorem graphConditional_holds_iff (G : Digraph.{u}) (p q : GraphSentence) :
+    (graphConditional p q).holds G ↔ (p.holds G → q.holds G) := by
+  change (¬ (p.holds G ∧ ¬ q.holds G)) ↔ (p.holds G → q.holds G)
+  exact ⟨fun h hp => Classical.byContradiction (fun hq => h ⟨hp, hq⟩),
+    fun h hbad => hbad.2 (h hbad.1)⟩
+
+theorem graphEntails_deduction (T : GraphSentence → Prop) (p q : GraphSentence) :
+    GraphEntails.{u} (fun r => T r ∨ r = p) q ↔
+      GraphEntails.{u} T (graphConditional p q) := by
+  constructor
+  · intro consequence G model
+    apply (graphConditional_holds_iff G p q).mpr
+    intro hp
+    apply consequence G
+    intro r hr
+    rcases hr with hr | rfl
+    · exact model r hr
+    · exact hp
+  · intro consequence G model
+    have conditional := consequence G (fun r hr => model r (Or.inl hr))
+    exact (graphConditional_holds_iff G p q).mp conditional (model p (Or.inr rfl))
+
+/-!
+**Exercise.** Show that the conditional “if there is a loop, there is a
+vertex” holds in every graph, including the empty graph.
+
+**Solution.** The earlier consequence from the loop assumption supplies
+the premise of the deduction theorem with the empty theory. Thus the
+conditional holds in every model of the empty theory. Every graph is such
+a model, since the empty theory has no required sentences.
+-/
+
+theorem loop_conditional_valid (G : Digraph.{u}) :
+    (graphConditional loopSentence vertexSentence).holds G := by
+  have consequence : GraphEntails.{u} (fun r => False ∨ r = loopSentence)
+      vertexSentence := by
+    apply graphEntails_mono _ loop_entails_vertex
+    intro r hr
+    exact Or.inr hr
+  exact ((graphEntails_deduction (fun _ => False) loopSentence vertexSentence).mp
+    consequence) G (fun _ h => h.elim)
+
 end MathBooks.ModelTheory
+
+#print axioms MathBooks.ModelTheory.graphEntails_deduction
+#print axioms MathBooks.ModelTheory.loop_conditional_valid

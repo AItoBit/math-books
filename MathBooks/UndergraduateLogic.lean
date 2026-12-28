@@ -467,6 +467,169 @@ theorem checkValid_examples :
       checkValid (.imp (.var 0) (.var 1)) = false :=
   ⟨rfl, rfl⟩
 
+
+/-!
+## Reusing derivations
+
+Suppose an earlier argument derives q from p, and a later
+argument derives r from q. To combine them into an argument from
+p to r, replace each appeal to q in the later argument with the
+earlier derivation. There is a complication. The later argument
+might use q inside a subproof that has temporarily assumed
+another formula. The earlier derivation must still work in that
+larger context.
+
+### Adding assumptions
+
+Say the context Δ *contains* Γ when every formula occurring in
+Γ also occurs in Δ. This condition is about membership. For
+example, the list containing q and then p contains the list
+containing p twice, even though the order and multiplicity
+differ.
+
+**Weakening theorem.** If Γ derives p and Δ contains Γ,
+then Δ derives p.
+
+**Proof.** Induct on the derivation. For an assumption, use the
+containment hypothesis to find the same formula in Δ.
+Conjunction introduction and its two elimination rules,
+implication elimination, and falsity elimination are obtained
+by applying the same rule to the transferred subderivations.
+
+For implication introduction, write a for the temporarily
+assumed antecedent. The enlarged target context with head a
+contains the enlarged original context with head a. Indeed,
+a is in the new head, and each formula in the original tail
+lies in the target tail. Apply induction in these enlarged
+contexts, then discharge a by implication introduction.
+-/
+
+theorem Derives.weaken {Γ : List Formula} {p : Formula}
+    (d : Derives Γ p) (Δ : List Formula)
+    (contains : ∀ q ∈ Γ, q ∈ Δ) : Derives Δ p := by
+  induction d generalizing Δ with
+  | assumption member => exact .assumption (contains _ member)
+  | conjIntro dp dq hp hq => exact .conjIntro (hp Δ contains) (hq Δ contains)
+  | conjLeft d ih => exact .conjLeft (ih Δ contains)
+  | conjRight d ih => exact .conjRight (ih Δ contains)
+  | @impIntro Γ a p d ih =>
+    apply Derives.impIntro
+    apply ih
+    intro q member
+    rcases List.mem_cons.mp member with rfl | inTail
+    · exact List.Mem.head _
+    · exact List.Mem.tail _ (contains q inTail)
+  | impElim dp dq hp hq => exact .impElim (hp Δ contains) (hq Δ contains)
+  | botElim d ih => exact .botElim (ih Δ contains)
+
+/-!
+**Exercise.** Why can one drop a repeated copy from the head
+of an assumption list? Show that any derivation from the context
+beginning with two copies of a followed by Γ is also a
+derivation from the context beginning with just one copy of a
+followed by Γ.
+
+**Solution.** Each assumption in the original context is either
+a or a member of Γ. Either copy of a is covered by the single
+head of the new context. A member of Γ remains in the tail.
+Thus the new context contains the original, and weakening applies.
+The Lean proof checks the two membership splits explicitly.
+-/
+
+theorem Derives.contractHead {Γ : List Formula} {a p : Formula}
+    (d : Derives (a :: a :: Γ) p) : Derives (a :: Γ) p := by
+  apply d.weaken
+  intro q member
+  rcases List.mem_cons.mp member with rfl | rest
+  · exact List.Mem.head _
+  · exact rest
+
+/-!
+### Replacing assumptions with proofs
+
+Weakening replaces an assumption by an appeal to the same
+assumption in a different list. We can do more. If every original
+assumption has a derivation in Δ, use those derivations wherever
+the original proof appealed to an assumption.
+
+**Replacement theorem.** Suppose Γ derives p, and Δ derives
+each member of Γ. Then Δ derives p.
+
+**Proof.** Induct on the derivation. At an assumption, use the
+supplied derivation of that member. For conjunction introduction,
+conjunction elimination, implication elimination, and falsity
+elimination, apply induction to the premises and use the same
+rule. For implication introduction, suppose a is the temporary
+assumption. In the target context headed by a, derive a by
+assumption. For any member of the old tail, weaken its supplied
+derivation by adding a. These derivations give all the
+replacements for the enlarged source context. Induction yields
+the consequent in the enlarged target context, and implication
+introduction discharges a.
+
+The weakening step is needed because the replacement proofs were
+given in Δ, whereas the induction hypothesis for the subproof
+needs replacements in the context with a added to Δ.
+-/
+
+theorem Derives.replace {Γ : List Formula} {p : Formula}
+    (d : Derives Γ p) (Δ : List Formula)
+    (provide : ∀ q ∈ Γ, Derives Δ q) : Derives Δ p := by
+  induction d generalizing Δ with
+  | assumption member => exact provide _ member
+  | conjIntro dp dq hp hq => exact .conjIntro (hp Δ provide) (hq Δ provide)
+  | conjLeft d ih => exact .conjLeft (ih Δ provide)
+  | conjRight d ih => exact .conjRight (ih Δ provide)
+  | @impIntro Γ a p d ih =>
+    apply Derives.impIntro
+    apply ih
+    intro q member
+    rcases List.mem_cons.mp member with rfl | inTail
+    · exact .assumption (List.Mem.head _)
+    · exact (provide q inTail).weaken (a :: Δ) (fun r hr => List.Mem.tail _ hr)
+  | impElim dp dq hp hq => exact .impElim (hp Δ provide) (hq Δ provide)
+  | botElim d ih => exact .botElim (ih Δ provide)
+
+/-!
+**Cut corollary.** If Γ derives a, and the context with a added
+to Γ derives p, then Γ derives p.
+
+**Proof.** Apply replacement to the second derivation, with Γ
+as the target context. At the head use the given derivation of
+a. In the tail use the assumption rule. This supplies all the
+required replacements. Here cut is an admissible operation on
+derivations, obtained from the given rules.
+-/
+
+theorem Derives.cut {Γ : List Formula} {a p : Formula}
+    (da : Derives Γ a) (dp : Derives (a :: Γ) p) : Derives Γ p := by
+  apply dp.replace
+  intro q member
+  rcases List.mem_cons.mp member with rfl | inTail
+  · exact da
+  · exact .assumption inTail
+
+/-!
+### Worked exercise: use a proved conjunction
+
+**Exercise.** Suppose Γ derives both p and q. In the context
+with p ∧ q added, derive q ∧ p by projecting and pairing. Then
+use cut to derive q ∧ p from Γ.
+
+**Solution.** Conjunction introduction gives a derivation of
+p ∧ q in Γ. In the larger context, derive p ∧ q by assumption.
+Project q on the right and p on the left, then pair them in that
+order. Cut with the first derivation replaces the temporary
+appeal to p ∧ q. The result uses only the original context.
+-/
+
+theorem Derives.swapConjViaCut {Γ : List Formula} {p q : Formula}
+    (dp : Derives Γ p) (dq : Derives Γ q) : Derives Γ (.conj q p) := by
+  have pair : Derives Γ (.conj p q) := .conjIntro dp dq
+  have assumed : Derives (.conj p q :: Γ) (.conj p q) :=
+    .assumption (List.Mem.head _)
+  exact pair.cut (.conjIntro (.conjRight assumed) (.conjLeft assumed))
+
 end Undergraduate.Logic
 
 #print axioms Undergraduate.Logic.eval_subst
@@ -478,3 +641,8 @@ end Undergraduate.Logic
 #print axioms Undergraduate.Logic.rows_cover
 #print axioms Undergraduate.Logic.checkValid_eq_true_iff
 #print axioms Undergraduate.Logic.checkValid_examples
+#print axioms Undergraduate.Logic.Derives.weaken
+#print axioms Undergraduate.Logic.Derives.contractHead
+#print axioms Undergraduate.Logic.Derives.replace
+#print axioms Undergraduate.Logic.Derives.cut
+#print axioms Undergraduate.Logic.Derives.swapConjViaCut

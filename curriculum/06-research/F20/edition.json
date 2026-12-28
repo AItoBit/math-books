@@ -1,0 +1,24 @@
+{
+  "code": "F20",
+  "title": "Reverse Mathematics",
+  "status": "draft",
+  "language": "en",
+  "pdf_pages": 107,
+  "target_pdf_pages": 400,
+  "chapters": 17,
+  "exercises": 33,
+  "solutions": 33,
+  "named_proofs": 161,
+  "objects": 109,
+  "numbered_items": 89,
+  "formal_coverage": "Partial. See STATUS.md and the closing guide in Chapter 17.",
+  "sha256": {
+    "F20.lean": "692507e276cb63772f1ea89f92360ef82bf76f2ab8443ac819de722af3c7e739",
+    "F20.pdf": "81b7f010d7aab5c6cd8175b681c37744307634b64b3bf2e703d76aca521ddb69",
+    "F20.epub": "8a1493f2c395e8053b44fbe60e40c47bbf97b4c7ecc228cfa1d1d364577f17af",
+    "F20.html": "6a14fa9dbfca9fe8e9b825bdb6534cc7ab936310cfe6cd67b1dbc2491484117f",
+    "axioms.txt": "fa0684798eb7c6e90a3ce6106a8c04873d9e20bd4128ead0fd6aa0ea6f55f889",
+    "proofs.md": "126210ddaefdd90608684926592ab84e52851feffc2f6d324ea5b2b18b220c6e",
+    "results.json": "61e02ff6f0438b3de0dbbcb7e785bfba00c7a3a69febbc2e317f26ce210c9ed2"
+  }
+}

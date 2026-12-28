@@ -10,6 +10,17 @@ The expanded working edition in [#58](https://github.com/AItoBit/math-books/pull
 
 [Authoring source and build](../../../library/06-research/foundations/F16/draft/) · [Solved exercises](../../../library/06-research/foundations/F16/draft/practice.md) · [Argument coverage](../../../library/06-research/foundations/F16/draft/proof-index.md) · [Page map and digests](../../../library/06-research/foundations/F16/draft/edition.json)
 
+## Choose a reading path
+
+**Prerequisite.** [F9 · Forcing](../../05-graduate/volumes.csv) is the catalogued prerequisite. Before the generic-ultrapower chapters, review forcing conditions, dense sets, names and the distinction between a ground model and its generic extension. The first route develops the measure and ultrapower tools used in the second.
+
+| Route | Read in order | Question to keep in view |
+| --- | --- | --- |
+| Measurability and constructibility | [Complete ultrafilters](F16.pdf#page=13) → [ultrapowers and Łoś’s theorem](F16.pdf#page=34) → [collapse and constructibility](F16.pdf#page=53) → [Scott’s theorem](F16.pdf#page=75) | Where does the argument pass from the type-level ultrapower to an assertion about the universe? |
+| From forcing to ideal games | [Direct limits and comparison](F16.pdf#page=219) → [ideals and generic ultrapowers](F16.pdf#page=277) → [ideal games](F16.pdf#page=428) | Which steps require the generic extension, and which are consequences of the stated hypotheses on the quotient? |
+
+The [public reader](https://aitobit.github.io/math-books/read/research/f16/) provides chapter navigation and downloads. The [rendered Verso edition](https://aitobit.github.io/math-books/MathBooks/Research/F16/) lets you read the literate module online. To verify a particular argument, start with the argument coverage index above, follow the named declaration to the proof index and compare the informal hypotheses with the Lean statement. For example, the Lean development proves Łoś’s theorem for the language with equality and one binary relation. The proper-class collapse used in the discussion of Scott’s theorem is presented in prose.
+
 ## Inside this edition
 
 - Opening question
@@ -108,3 +119,4 @@ lean -Ddoc.verso=true -DwarningAsError=true F16.lean
 ```
 
 The adjacent report records the source digest and the axiom dependencies of every named theorem and lemma. Results apply under the hypotheses in the formal statements.
+

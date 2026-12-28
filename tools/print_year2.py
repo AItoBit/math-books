@@ -272,6 +272,9 @@ def algebra_index(c, title, accent, entries, at, first, start):
 
 
 def print_book(module, preview=False):
+    if module == "LinearOptimization":
+        from print_optimization import print_book as print_optimization
+        return print_optimization(preview)
     if module == "Manifolds":
         raise ValueError("Run book.py in Year 2/Semester 1/manifolds for the combined course")
     if module == "FiniteProbability":

@@ -327,21 +327,21 @@
     }
   },
   "StochasticProcesses": {
-    "pages": 39,
+    "pages": 59,
     "chapters": [
-      3,
-      7,
+      5,
       11,
-      14,
       17,
-      20,
-      23,
-      26,
-      30,
-      34
+      22,
+      27,
+      31,
+      36,
+      40,
+      45,
+      50
     ],
-    "verification": 37,
-    "source": "061fa88725cdd6a8eb1b6c7e89cfdf420f07b27bb0c972630e8c5120b4ce2201",
-    "pdf": "79c83c686c466ed9b8f5b9c37d5264f85bf4a677d783fa76499e950698dc116c"
+    "verification": 55,
+    "source": "8f22b0216968735c5effb62c48a2709cdd4396f4a650c7ebd614ab57c7b297ae",
+    "pdf": "ec7bb05358a3e654f2459922f3795eaf482bfe300ae2a34af39f98eb122c1e9b"
   }
 }

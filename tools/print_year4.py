@@ -10,6 +10,9 @@ import json
 from pathlib import Path
 import re
 import textwrap
+from unittest.mock import patch
+
+from reportlab.pdfbase import ttfonts
 
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
@@ -31,7 +34,7 @@ TITLES = {
     "SmoothManifolds": "How does velocity change with coordinates?",
     "ComplexAnalysis": "What does one complex derivative determine?",
     "MeasureIntegration": "When does the integral commute with a limit?",
-    "StochasticProcesses": "What can the past tell us about the next jump?",
+    "StochasticProcesses": "What can we predict from the arrivals so far?",
 }
 
 
@@ -95,11 +98,31 @@ def parse(text):
                     yield "code", block.strip()
 
 
+def unicode_map(fontname, subset):
+    # ReportLab 4.4 emits a five-digit code point for non-BMP glyphs. PDF
+    # readers expect the destination to be UTF-16BE, including surrogate pairs.
+    cmap = original_map(fontname, subset)
+    for cp in subset:
+        if cp > 0xFFFF:
+            encoded = chr(cp).encode("utf-16-be").hex().upper()
+            cmap = cmap.replace(f"<{cp:04X}>", f"<{encoded}>")
+    return cmap
+
+
+original_map = ttfonts.makeToUnicodeCMap
+
+
 class Edition:
     def __init__(self, module, text, dest, first=None):
         self.module = module
         self.title = COURSES[module][0]
         self.items = list(parse(text))
+        if module == "StochasticProcesses":
+            # Keep mathematical declarations intact. The section delimiters and local
+            # imports are available in the linked executable module.
+            self.items = [(k, v) for k, v in self.items if k != "code" or
+                          not re.match(r"^(?:section|end|open|variable)\b", v)]
+
         if module == "ComplexAnalysis":
             # Module setup stays in the downloadable source. Keep all declarations.
             self.items = [(k, v) for k, v in self.items
@@ -219,7 +242,7 @@ class Edition:
         self.put(R, self.y, str(self.ref.get("verify", "")), "SansB", 11.5, TEAL, True)
         self.c.linkRect("", "verify", (L, self.y - 6, R, self.y + 13), thickness=0)
         self.y -= 23
-        if self.module == "ComplexAnalysis":
+        if self.module in {"ComplexAnalysis", "StochasticProcesses"}:
             self.put(L + 37, self.y, "Subject index", "SansB", 12, TEAL)
             self.put(R, self.y, str(self.ref.get("subjects", "")), "SansB", 11.5, TEAL, True)
             self.c.linkRect("", "subjects", (L, self.y - 6, R, self.y + 13), thickness=0)
@@ -242,8 +265,26 @@ class Edition:
             self.anchor("routes", "Study routes and notation")
         self.title_line("How to read this book")
 
+    def illustration(self, name):
+        lines = flow(CAPTIONS[name], R - L, "Sans", 10.5)
+        self.need(224 + 14 * len(lines))
+        self.c.saveState()
+        self.c.translate(L, self.y - 202)
+        Plate(self.c, name).draw(SEMESTER / "figures" / (name + ".svg"))
+        self.c.restoreState()
+        self.y -= 219
+        for line in lines:
+            self.put(L, self.y, line, "Sans", 10.5, MUTED)
+            self.y -= 14
+        self.y -= 9
+
     def prose(self, v):
         if v.startswith("Scope"):
+            return
+        if v == "Four questions to ask of a theorem":
+            self.need(50)
+            self.put(L, self.y, v, "SansB", 13, TEAL)
+            self.y -= 24
             return
         v = v.replace(chr(96), "")
         label = next((k for k in KEYS if v.startswith(k + ". ")), "")
@@ -310,10 +351,27 @@ class Edition:
         self.title_line("Verification")
         proofs = sum(k in ("theorem", "lemma") for _, k, _, _ in self.index)
         self.prose(f"The index covers {proofs} named proofs and {len(self.index)-proofs} supporting declarations in MathBooks.{self.module}. Each entry points to the first line of its Lean block. Definitions specify objects and constructions. Only entries marked theorem or lemma count as proofs.")
+        if self.module == "StochasticProcesses":
+            self.prose("Use Lean 4.36.0 and the pinned Mathlib. The printed blocks omit section delimiters, open commands and shared variables. The executable chapter context is in the complete module. Select the link below to read or download it.")
+            self.put(L, self.y, "Open the complete Lean source →", "SansB", 11.5, TEAL)
+            self.c.linkURL("https://github.com/AItoBit/math-books/blob/main/MathBooks/StochasticProcesses.lean",
+                           (L, self.y - 4, L + 190, self.y + 12), thickness=0)
+            self.y -= 23
+            self.put(L, self.y, "Check dependencies for each entry →", "SansB", 11.5, TEAL)
+            self.c.linkURL("https://aitobit.github.io/math-books/verification/StochasticProcesses/",
+                           (L, self.y - 4, L + 210, self.y + 12), thickness=0)
+            self.y -= 23
         self.prose("From the repository root, run the following commands with the pinned Lean toolchain. The audit asks Lean for the type and transitive axiom dependencies of each declaration across all five courses.")
         self.code("lake build MathBooks." + self.module + "\npython tools/year4.py")
         self.prose("The audit accepts propext, Classical.choice and Quot.sound. It checks the formal statements. Diagrams, motivation and the correspondence between a statement and its explanation require mathematical reading. Consult the scope note at the foot of each chapter page.")
-        for n, k, name, p in self.index:
+        for pos, (n, k, name, p) in enumerate(self.index):
+            if self.module == "StochasticProcesses" and (pos == 0 or self.y - 17 < self.floor):
+                self.need(40)
+                self.put(L, self.y, "Ch.", "SansB", 9, MUTED)
+                self.put(L + 27, self.y, "Kind", "SansB", 9, MUTED)
+                self.put(L + 83, self.y, "Declaration", "SansB", 9, MUTED)
+                self.put(R, self.y, "Page", "SansB", 9, MUTED, True)
+                self.y -= 19
             self.need(17)
             self.put(L, self.y, f"{n:02}", "SansB", 10, TEAL)
             self.put(L + 27, self.y, k, "Sans", 10, MUTED)
@@ -335,6 +393,12 @@ class Edition:
                 if self.module == smooth.MODULE and n in smooth.CAPTIONS:
                     smooth.diagram(self, flow)
             elif kind == "text":
+                if self.module == "StochasticProcesses":
+                    from stochastic_site import ILLUSTRATIONS
+                    if self.n in ILLUSTRATIONS:
+                        name, phrase = ILLUSTRATIONS[self.n]
+                        if phrase in v:
+                            self.illustration(name)
                 if self.module == smooth.MODULE:
                     # Keep each closing question near its proof, including section closers.
                     if v.startswith(("Workshop. Could a continuously", "Workshop. Move from p",
@@ -349,6 +413,41 @@ class Edition:
                 self.code(v)
             self.c.bookmarkPage(f"p{self.p}")
         self.verification()
+        if self.module == "StochasticProcesses":
+            self.page("Subject index")
+            self.anchor("subjects", "Subject index")
+            self.title_line("Subject index")
+            entries = [
+                ("Bayes’ rule", "bayes"), ("Bridge, maximum variance", "bridge_variance_peak"),
+                ("Brownian time inversion", "inverted_marginal"),
+                ("Chapman–Kolmogorov equation", "chapman_kolmogorov"),
+                ("Clock rate, necessary and sufficient condition", "clock_rate_criterion"),
+                ("Coupling and stochastic order", "stochastic_of_coupling"),
+                ("Delay, comparison of two queues", "delay_order"),
+                ("Detailed balance", "detailed_balance_stationary"),
+                ("Epochs, simultaneous arrivals", "bracket_unique"),
+                ("Generating function", "poisson_pgf"),
+                ("Inventory, normalization of a row", "inventory_transition_sum"),
+                ("Lindley recursion", "lindley_reflected_walk"),
+                ("Marginal laws and dependence", "marginal_order_does_not_order_sums"),
+                ("Martingale, one-step criterion", "martingale_of_one_step"),
+                ("Memorylessness", "exponential_memoryless"),
+                ("Optional sampling", "bounded_optional_sampling"),
+                ("Poisson splitting, conditional events", "conditioned_poisson_events"),
+                ("Renewal reward per unit time", "completed_reward_rate"),
+                ("Size bias", "poisson_size_bias"),
+                ("Strong law of large numbers", "strong_law"),
+                ("Tail integral", "mean_from_tail"),
+                ("Variance, equality case", "variance_bound_equality"),
+                ("Zero successes, approximation error", "independent_zero_count_error"),
+            ]
+            pages = {name: p for _, _, name, p in self.index}
+            for term, name in entries:
+                p = pages[name]
+                self.put(L, self.y, term)
+                self.put(R, self.y, str(p), "SansB", 11, TEAL, True)
+                self.c.linkRect("", f"p{p}", (L, self.y - 6, R, self.y + 12), thickness=0)
+                self.y -= 25
         if self.module == "ComplexAnalysis":
             self.page("Subject index")
             self.anchor("subjects", "Subject index")
@@ -406,7 +505,12 @@ class Edition:
                 self.y -= 18
         if self.module == "ComplexAnalysis":
             ref["subjects"] = self.p
-        self.c.save()
+        if self.module == "StochasticProcesses":
+            ref["subjects"] = self.p
+            with patch.object(ttfonts, "makeToUnicodeCMap", unicode_map):
+                self.c.save()
+        else:
+            self.c.save()
         return ref
 
 

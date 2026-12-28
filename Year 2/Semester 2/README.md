@@ -59,22 +59,34 @@ The 24 lessons include 77 named results, with 15 exercises and 10 workshops. Eve
 
 ## [Linear Optimization](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/)
 
-[19 pages](LinearOptimization.pdf) · [Lean source](../../MathBooks/LinearOptimization.lean)
+[55 pages](LinearOptimization.pdf) · [Reader](https://aitobit.github.io/math-books/read/linear-optimization/) · [Lean source](../../MathBooks/LinearOptimization.lean) · [Proof index](https://aitobit.github.io/math-books/verification/LinearOptimization/)
 
 | Chapter | Verso | PDF | Lean |
 | --- | --- | --- | --- |
-| 1. Choosing a production plan | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=1) | [p. 3](LinearOptimization.pdf#page=3) | [Source](../../MathBooks/LinearOptimization.lean#L23) |
-| 2. Turning a fitting problem into inequalities | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=2) | [p. 4](LinearOptimization.pdf#page=4) | [Source](../../MathBooks/LinearOptimization.lean#L82) |
-| 3. Projecting away a variable | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=3) | [p. 5](LinearOptimization.pdf#page=5) | [Source](../../MathBooks/LinearOptimization.lean#L142) |
-| 4. Half-planes and convex combinations | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=4) | [p. 6](LinearOptimization.pdf#page=6) | [Source](../../MathBooks/LinearOptimization.lean#L202) |
-| 5. Tight constraints and vertices | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=5) | [p. 7](LinearOptimization.pdf#page=7) | [Source](../../MathBooks/LinearOptimization.lean#L276) |
-| 6. Recession and unbounded profit | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=6) | [p. 8](LinearOptimization.pdf#page=8) | [Source](../../MathBooks/LinearOptimization.lean#L334) |
-| 7. Adding inequalities and pricing resources | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=7) | [p. 10](LinearOptimization.pdf#page=10) | [Source](../../MathBooks/LinearOptimization.lean#L421) |
-| 8. Certificates of inconsistency | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=8) | [p. 12](LinearOptimization.pdf#page=12) | [Source](../../MathBooks/LinearOptimization.lean#L502) |
-| 9. Complementary slackness | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=9) | [p. 13](LinearOptimization.pdf#page=13) | [Source](../../MathBooks/LinearOptimization.lean#L566) |
-| 10. Two simplex pivots | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=10) | [p. 14](LinearOptimization.pdf#page=14) | [Source](../../MathBooks/LinearOptimization.lean#L643) |
-| 11. The value of another hour | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=11) | [p. 15](LinearOptimization.pdf#page=15) | [Source](../../MathBooks/LinearOptimization.lean#L703) |
-| 12. Protecting a plan against uncertainty | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=12) | [p. 17](LinearOptimization.pdf#page=17) | [Source](../../MathBooks/LinearOptimization.lean#L777) |
-| 13. A zero-sum game | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=13) | [p. 18](LinearOptimization.pdf#page=18) | [Source](../../MathBooks/LinearOptimization.lean#L842) |
+| 1. Choosing a production plan | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=1) | [p. 4](LinearOptimization.pdf#page=4) | [Source](../../MathBooks/LinearOptimization.lean#L28) |
+| 2. Turning a fitting problem into inequalities | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=2) | [p. 6](LinearOptimization.pdf#page=6) | [Source](../../MathBooks/LinearOptimization.lean#L87) |
+| 3. Projecting away a variable | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=3) | [p. 8](LinearOptimization.pdf#page=8) | [Source](../../MathBooks/LinearOptimization.lean#L152) |
+| 4. Half-planes and convex combinations | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=4) | [p. 10](LinearOptimization.pdf#page=10) | [Source](../../MathBooks/LinearOptimization.lean#L212) |
+| 5. Tight constraints and vertices | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=5) | [p. 12](LinearOptimization.pdf#page=12) | [Source](../../MathBooks/LinearOptimization.lean#L291) |
+| 6. Recession and unbounded profit | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=6) | [p. 14](LinearOptimization.pdf#page=14) | [Source](../../MathBooks/LinearOptimization.lean#L349) |
+| 7. Adding inequalities and pricing resources | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=7) | [p. 16](LinearOptimization.pdf#page=16) | [Source](../../MathBooks/LinearOptimization.lean#L436) |
+| 8. Certificates of inconsistency | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=8) | [p. 18](LinearOptimization.pdf#page=18) | [Source](../../MathBooks/LinearOptimization.lean#L522) |
+| 9. Complementary slackness | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=9) | [p. 20](LinearOptimization.pdf#page=20) | [Source](../../MathBooks/LinearOptimization.lean#L586) |
+| 10. Two simplex pivots | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=10) | [p. 22](LinearOptimization.pdf#page=22) | [Source](../../MathBooks/LinearOptimization.lean#L663) |
+| 11. The value of another hour | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=11) | [p. 24](LinearOptimization.pdf#page=24) | [Source](../../MathBooks/LinearOptimization.lean#L728) |
+| 12. Protecting a plan against uncertainty | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=12) | [p. 26](LinearOptimization.pdf#page=26) | [Source](../../MathBooks/LinearOptimization.lean#L803) |
+| 13. A zero-sum game | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=13) | [p. 28](LinearOptimization.pdf#page=28) | [Source](../../MathBooks/LinearOptimization.lean#L868) |
+| 14. A finite list of bounds | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=14) | [p. 30](LinearOptimization.pdf#page=30) | [Source](../../MathBooks/LinearOptimization.lean#L933) |
+| 15. Elimination and a theorem of alternatives | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=15) | [p. 32](LinearOptimization.pdf#page=32) | [Source](../../MathBooks/LinearOptimization.lean#L999) |
+| 16. Attainment and a matching price | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=16) | [p. 34](LinearOptimization.pdf#page=34) | [Source](../../MathBooks/LinearOptimization.lean#L1079) |
+| 17. Finite sums and a change of order | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=17) | [p. 36](LinearOptimization.pdf#page=36) | [Source](../../MathBooks/LinearOptimization.lean#L1146) |
+| 18. Weak duality in any finite dimension | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=18) | [p. 38](LinearOptimization.pdf#page=38) | [Source](../../MathBooks/LinearOptimization.lean#L1228) |
+| 19. When the two accounts agree | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=19) | [p. 40](LinearOptimization.pdf#page=40) | [Source](../../MathBooks/LinearOptimization.lean#L1332) |
+| 20. A primal and dual pair for every budget | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=20) | [p. 42](LinearOptimization.pdf#page=42) | [Source](../../MathBooks/LinearOptimization.lean#L1422) |
+| 21. What changes when the selling price moves? | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=21) | [p. 44](LinearOptimization.pdf#page=44) | [Source](../../MathBooks/LinearOptimization.lean#L1516) |
+| 22. A transportation table | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=22) | [p. 46](LinearOptimization.pdf#page=46) | [Source](../../MathBooks/LinearOptimization.lean#L1588) |
+| 23. Flows and cuts | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=23) | [p. 48](LinearOptimization.pdf#page=48) | [Source](../../MathBooks/LinearOptimization.lean#L1665) |
+| 24. A pivot with no motion | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=24) | [p. 50](LinearOptimization.pdf#page=50) | [Source](../../MathBooks/LinearOptimization.lean#L1740) |
+| 25. When crates must be whole | [Read](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/?chapter=25) | [p. 52](LinearOptimization.pdf#page=52) | [Source](../../MathBooks/LinearOptimization.lean#L1814) |
 
 [Proof index and axiom checks](../../Verification.md)

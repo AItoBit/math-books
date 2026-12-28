@@ -25,9 +25,10 @@ namespace MathBooks.StochasticProcesses
 
 [Open the book](books/StochasticProcesses.pdf#page=1)
 
-Imagine a queue at a ticket counter. The arrival count, the number waiting and the delay of
-the next customer are three different processes. Which observations describe the future, and
-when do long averages hide short bursts of activity?
+At noon a clerk has served twelve customers. Can we tell how long the thirteenth will wait?
+The count omits when people came and how long service took. We will follow three records
+of the same system, the arrivals, the gaps between them and the unfinished work. Changing
+the record changes which questions we can answer.
 
 Reading routes. Follow Chapters 1–3, 7 and 9 for arrivals, queues and comparisons. Follow
 Chapters 1 and 4–6 for transition rules and stopping. Chapter 8 treats Gaussian motion and
@@ -40,17 +41,79 @@ measurable function of the outcome. Its law assigns each measurable set the prob
 the value lies there. Expectation means integration with respect to the probability measure.
 Almost surely means except on an event of probability zero. A process is a family of random
 variables indexed by time. Fixing an outcome gives a path.
+
+Reading the proofs. Read each question and hint with the solution covered. Check the boundary
+case before opening the proof. In a Lean statement, the arguments in parentheses, braces or brackets supply the
+data and assumptions. The expression after the last binder gives the goal. The notation
+∀ᵐ means almost everywhere, and 𝓝 m denotes the neighborhoods of m. The final index links
+the names in the proofs to their pages.
+
+A first pass through the notation. We write Ω for the set of possible outcomes and μ
+for the probability measure. The symbol ω stands for one outcome. Think of X as a table
+with one row for each outcome and one column for each time. Reading a column gives a
+random variable. Reading across a row gives a path. Xₙ(ω) is a single entry.
+
+Suppose two customers can each arrive early or late. Before observing either one,
+the only events we can decide are the empty event and the whole space. Once we have
+seen the first customer, the four outcomes split into two pairs. A σ-algebra is a
+family of events containing the whole space and closed under complements and
+countable unions. At this stage the observable events are exactly the unions of the
+two pairs. We cannot yet select just the outcome “early, late.”
+
+An indicator of an event takes value one inside the event and zero outside it. Thus an
+expectation of an indicator reads off the probability of the event. In a finite table,
+conditional expectation given a partition replaces each entry by the weighted average
+within its cell, provided that cell has positive mass. These two observations explain the
+tests used to define conditional expectation in Chapter 6.
+
+Four questions to ask of a theorem
+
+Which quantities are fixed? The duration of an observation window may be specified
+before any experiment. The number of arrivals in it is random.
+
+Which data are available? A rule using only observations so far can choose when to
+stop. Choosing the time of the last arrival of the day generally requires looking ahead.
+
+Which type of conclusion do we need? A comparison on every path survives any choice
+of probabilities. Equality of two distributions leaves open how the variables are coupled.
+The difference drives the examples in Chapters 7 and 9.
+
+Where does the proof use a limit? A probability statement at each fixed time may
+require an additional argument before it holds simultaneously at every time. In Chapter
+8 we calculate Gaussian laws at specified times and algebraic identities for covariance
+kernels. Continuity of whole paths is a separate question.
+
+Background. We use sequences, series, finite matrices and integration. In the proofs
+below an integrable variable has finite mean absolute value. An integral over a product
+of spaces may be taken in either order for a nonnegative measurable integrand by
+Tonelli's theorem. For limits of dominated functions we use dominated convergence,
+which permits passage under the integral when a single integrable function bounds
+the absolute values and convergence holds almost everywhere.
 -/
 
 /-!
 ## 1. Conditioning, tails and moments
 
-[Read chapter 1](books/StochasticProcesses.pdf#page=3)
+[Read chapter 1](books/StochasticProcesses.pdf#page=5)
 
 For an event B of positive probability, conditioning on B restricts the sample space to B and
 renormalizes by its probability. In Lean probabilities are extended nonnegative numbers. The
 conditioning formulas below use Mathlib's convention that conditioning on a null event gives
 the zero measure.
+
+For a finite model put a nonnegative weight on each outcome, with weights summing to one.
+The probability of an event is the sum of its weights. Expectation multiplies each outcome's
+weight by its value before summing. The variance is the mean squared distance from the mean.
+Expanding the square gives the second moment minus the square of the mean.
+
+A first distinction. Knowing that service has lasted ten minutes is an event. Knowing
+everything observed up to minute ten is a collection of events. We start with the first
+question and return to the second in Chapter 6.
+
+With four equally likely tickets numbered 1 to 4, let A mean a number at most two
+and B mean a number at least two. Only ticket 2 passes both tests. Among the three
+tickets in B, one passes A. Among the two in A, one passes B. The two conditional
+probabilities are different. Weight each by the size of its group and both give 1/4.
 -/
 
 section
@@ -84,8 +147,8 @@ theorem total_probability (μ : Measure Ω) [IsProbabilityMeasure μ] {B : Set �
     μ[A|B] * μ B + μ[A|Bᶜ] * μ Bᶜ = μ A := cond_add_cond_compl_eq hB μ
 
 /-!
-Exercise. Express the conditional probability of A given B using the reverse conditional
-probability.
+Exercise. For measurable events A and B, express the conditional probability of A given B
+using the reverse conditional probability. Include null events under the convention above.
 
 Hint. Write the mass of the intersection in two orders.
 
@@ -98,6 +161,21 @@ theorem bayes (μ : Measure Ω) [IsProbabilityMeasure μ] {A B : Set Ω}
     (hA : MeasurableSet A) (hB : MeasurableSet B) :
     μ[A|B] = (μ B)⁻¹ * μ[B|A] * μ A :=
   cond_eq_inv_mul_cond_mul hB hA μ
+
+/-!
+Example. A fair coin pays two units on heads and zero on tails. Compute the mean
+from the masses and from the area under the strict upper tail.
+
+Proof. The payouts contribute zero and one to the mean. For nonnegative heights
+below two, only heads clears the threshold. At two the inequality is strict and
+neither outcome clears it. The rectangle has width two and height one half, so
+its area is one. An endpoint has zero length. This also explains why the integral
+in the next result can exclude zero.
+-/
+
+theorem two_point_mean :
+    (0 : ℝ) / 2 + 2 / 2 = 1 ∧ (2 - (0 : ℝ)) * (1 / 2) = 1 := by
+  norm_num
 
 /-!
 Theorem. The mean of a nonnegative integrable variable equals the area under its upper tail.
@@ -147,7 +225,8 @@ theorem bounded_variance_from_moments (a m q : ℝ) (h : q ≤ a * m) :
     q - m ^ 2 ≤ a ^ 2 / 4 := by nlinarith [sq_nonneg (m - a / 2)]
 
 /-!
-Workshop. Bound the variance of a variable taking values between zero and a almost surely.
+Workshop. Suppose X and its square are integrable on a probability space and X lies between
+zero and a almost surely. Show that its variance is at most a²/4.
 
 Hint. Multiply the upper bound by the nonnegative variable.
 
@@ -168,11 +247,11 @@ theorem bounded_variance (μ : Measure Ω) [IsProbabilityMeasure μ]
 /-!
 Exercise. Solve the first-step equation a = p + (1 − p)a² when p differs from one.
 
-Hint. One is always a root.
+Hint. One is always a root. Look for a linear factor after removing that root.
 
 Solution. Move all terms to one side and factor as (a − 1)((1 − p)a − p). A zero product
-forces a = 1 or a = p/(1 − p). Choosing the actual hitting probability may require additional
-boundary information.
+forces a = 1 or a = p/(1 − p). Conversely, substituting either value makes the product zero. A
+boundary condition may be needed to select the actual hitting probability.
 -/
 
 theorem hitting_equation_roots (p a : ℝ) (hp : p ≠ 1)
@@ -184,6 +263,20 @@ theorem hitting_equation_roots (p a : ℝ) (hp : p ≠ 1)
   · right
     apply (eq_div_iff (sub_ne_zero.mpr (Ne.symm hp))).mpr
     linarith
+
+/-!
+Lemma. Both candidates solve the first-step equation for p different from one.
+
+Proof. Substitution of one gives p + 1 − p. For the other candidate clear the nonzero
+denominator 1 − p and collect terms.
+-/
+
+theorem hitting_equation_converse (p a : ℝ) (hp : p ≠ 1)
+    (ha : a = 1 ∨ a = p / (1 - p)) : a = p + (1 - p) * a ^ 2 := by
+  rcases ha with rfl | rfl
+  · ring
+  · have hd : 1 - p ≠ 0 := sub_ne_zero.mpr hp.symm
+    field_simp; ring
 
 /-!
 Example. The quadratic x(k − x) satisfies the fair nearest-neighbor waiting-time recurrence.
@@ -201,16 +294,34 @@ Theorem. For pairwise independent, identically distributed real variables with f
 first moment, the sample averages converge to the mean almost surely.
 
 Proof. For nonnegative variables truncate each at its own index, setting higher values to
-zero. The tail integral gives a finite sum of alteration probabilities, so almost surely only
-finitely many alterations occur. On geometrically growing sample sizes Chebyshev and pairwise
+zero. Number the observations from one. The sum of the probabilities that X exceeds
+its index is bounded by the integral of the decreasing tail. The probability of any
+alteration after index n is at most the tail of this series by the union bound. It tends
+to zero, so almost surely only finitely many alterations occur. On geometrically growing sample sizes Chebyshev and pairwise
 independence bound the sum of centered deviation probabilities by a constant times the sum
 over positive i of the truncated second moment divided by i². For each value x the
 corresponding bound is x² times the tail sum of reciprocal squares starting at the first
-positive integer at least x, bounded by a constant times x. Integrate to obtain finiteness.
-Along these sizes the centered averages therefore tend to zero almost surely. The means of the
-truncated variables converge to the original mean. Trap intermediate partial sums between
-neighboring ones and take a countable sequence of growth ratios decreasing to one. Apply the
-result separately to the positive and negative parts.
+positive integer at least x, bounded by 2x. Indeed, for k the first such integer the tail is at most
+1/k² + 1/k by integrating from k to infinity. Multiply by x² and use x ≤ k.
+Integrate to obtain finiteness.
+For clarity, fix a ratio b greater than one and use sample sizes equal to the integer
+parts of successive powers of b. Each centered average has variance bounded by the
+sum of the truncated second moments up to that size divided by the size squared,
+because distinct centered terms have zero cross moment. The reciprocal squares of
+the sample sizes at least i have a geometric tail bounded by a constant depending on b
+times 1/i². This gives the preceding sum after exchanging nonnegative terms.
+
+For each positive rational tolerance, the sum of the deviation probabilities is finite.
+The union-bound argument just used eliminates infinitely many deviations. Take the
+countable intersection over tolerances. The expectations of the truncated variables
+tend to the original mean by dominated convergence, hence their averages do too.
+The finitely many alterations vanish after division by the increasing sample size.
+
+Between consecutive sample sizes, nonnegativity puts the partial sum between its
+two neighboring values. Dividing by the opposite endpoints bounds the lower and upper
+limits by the mean divided and multiplied by b, respectively. Take a countable sequence
+of ratios decreasing to one. Finally apply the result separately to the positive and
+negative parts and subtract their limits. Lean uses Mathlib's strong law in this form.
 -/
 
 theorem strong_law (μ : Measure Ω) (X : ℕ → Ω → ℝ)
@@ -221,8 +332,37 @@ theorem strong_law (μ : Measure Ω) (X : ℕ → Ω → ℝ)
   strong_law_ae_real X hi hd hs
 
 /-!
-Scope. Conditioning uses events. The first-step calculations solve equations. The strong law
-concerns actual random variables and uses Mathlib's pairwise-independent theorem.
+Exercise. When is the variance estimate sharp? For real moments m and q with q ≤ am,
+show that equality holds precisely when m = a/2 and q = am.
+
+Hint. Recover both sources of slack in the proof.
+
+Solution. The gap is (am − q) + (m − a/2)². Both terms are nonnegative, so a zero
+gap forces both to vanish. Conversely those two equalities make the gap zero.
+This tells us exactly where to look for extreme distributions before simulating them.
+
+For a positive a, assign equal mass to zero and a. The first moment is a/2 and
+the second is a²/2. Their combination gives variance a²/4, so a smaller universal
+upper bound would fail even on a two-point space.
+-/
+
+theorem variance_bound_equality (a m q : ℝ) (h : q ≤ a * m) :
+    q - m ^ 2 = a ^ 2 / 4 ↔ m = a / 2 ∧ q = a * m := by
+  constructor
+  · intro he
+    have hz : (m - a / 2) ^ 2 = 0 := by
+      nlinarith [sq_nonneg (m - a / 2)]
+    have hm := sub_eq_zero.mp (sq_eq_zero_iff.mp hz)
+    refine ⟨hm, ?_⟩
+    rw [hm] at he ⊢
+    linarith
+  · rintro ⟨hm, hq⟩
+    rw [hq, hm]
+    ring
+
+/-!
+Scope. The variance bound uses moments. The recurrence solves an equation. The strong law
+uses Mathlib for pairwise independent random variables.
 -/
 
 end
@@ -230,12 +370,21 @@ end
 /-!
 ## 2. Poisson arrivals and splitting
 
-[Read chapter 2](books/StochasticProcesses.pdf#page=7)
+[Read chapter 2](books/StochasticProcesses.pdf#page=11)
 
 A homogeneous Poisson count process begins at zero, has independent increments on disjoint
 time intervals and assigns a Poisson law of mean rate times duration to each increment. The
 mass at n for mean r is exp(−r) times the nth power of r divided by n factorial. The
 nonnegative parameter r may equal zero.
+
+Two variables are independent if each pair of measurable tests, one on each variable,
+has joint probability equal to the product of the probabilities. For a count, testing
+singletons isolates a mass. The probability generating function weights the mass at n by
+z raised to n and sums. A convolution instead sums over all pairs with a prescribed total.
+
+Read the cover as one observed path. A jump at the left endpoint is already in the old
+count. A jump at the right endpoint is included in the new one. The difference counts the
+arrivals in that half-open interval. A single observed path cannot test independence.
 -/
 
 section
@@ -276,6 +425,20 @@ theorem no_arrival (r : ℝ≥0) : poissonPMFReal r 0 = Real.exp (-(r : ℝ)) :=
   simp [poissonPMFReal]
 
 /-!
+Example. A desk receives two requests per hour on average. Under the homogeneous
+Poisson model, what is the chance of a quiet half hour?
+
+Proof. Multiply the hourly rate by the duration in hours. The parameter is one,
+so the probability is exp(−1). Measuring time in minutes gives the same parameter
+because thirty times the rate 2/60 is still one.
+-/
+
+theorem quiet_half_hour :
+    (2 : ℝ) * (1 / 2) = 1 ∧ 30 * ((2 : ℝ) / 60) = 1 ∧
+      poissonPMFReal 1 0 = Real.exp (-1) := by
+  norm_num [no_arrival]
+
+/-!
 Exercise. Express the chance of no arrival over two successive intervals as a product of the
 two shorter chances.
 
@@ -291,10 +454,14 @@ theorem no_arrival_add (r : ℝ≥0) (s t : ℝ≥0) :
   simp only [no_arrival, NNReal.coe_mul, NNReal.coe_add, mul_add, neg_add, Real.exp_add]
 
 /-!
-Lemma. Conditional on still waiting at time s, the probability of waiting an additional time t
-is exp(−rt).
+Lemma. For nonnegative rate r and times s and t, conditional on still waiting at time s,
+the chance of waiting another t is exp(−rt). A zero rate means no arrival at any finite
+time. The ratio identity holds for all real inputs.
 
-Proof. Divide the survival probability over the total interval by the positive survival
+Proof. If T is the first arrival time, T > u means that the count at u is zero.
+For nonnegative t, waiting past s + t implies waiting past s. The intersection
+in the conditional probability therefore reduces to the longer wait.
+Divide the survival probability over the total interval by the positive survival
 probability up to s. The common exponential factor cancels.
 -/
 
@@ -343,12 +510,14 @@ theorem poisson_superposition_mass (a b : ℝ≥0) (n : ℕ) :
     _ = _ := by rw [← add_pow]; simp only [poissonPMFReal, NNReal.coe_add]; ring
 
 /-!
-Workshop. Two independent counters have respective mean parameters a and b, with a + b
-positive. Given a total n, find the probability that k came from the first counter.
+Workshop. Two independent Poisson counters have respective means a and b with a + b
+positive. Given a total n and 0 ≤ k ≤ n, find the chance that k came from the first.
 
 Hint. Divide the joint mass by the total mass from convolution.
 
-Solution. Cancel the common exponential and n factorial. Split the nth power of the total rate
+Solution. The event that the total is n and the first count is k forces the second
+count to be n − k. Independence makes the joint mass a product. The total has positive
+mass because the rate sum is positive. Cancel the common exponential and n factorial. Split the nth power of the total rate
 into powers k and n − k. The resulting binomial expression has success parameter a/(a + b). At
 the endpoints one of the powers may have exponent zero, which is why the calculation avoids
 division by an individual rate.
@@ -373,6 +542,9 @@ to exp(r(z − 1)) for every real z.
 
 Proof. Absorb the power of z into the rate power. The series becomes the exponential series at
 rz multiplied by exp(−r). Combine the exponentials.
+
+Set z equal to one to recover total mass one. At zero, the zeroth power is one
+and every higher power vanishes, leaving precisely the mass at zero.
 -/
 
 theorem poisson_pgf (r : ℝ≥0) (z : ℝ) :
@@ -401,8 +573,71 @@ theorem independent_counts {Ω : Type*} [MeasurableSpace Ω] {P : MeasureTheory.
   hi.hasLaw_add_poissonMeasure hx hy
 
 /-!
-Scope. The distributional superposition theorem above uses independence. The conditional
-calculation concerns ratios of masses and requires a positive total rate.
+Example. Two independent Poisson counters have means two and one. Given a total of three, what is the
+conditional mass for exactly two arrivals at the first counter?
+
+Proof. Three choices locate the single arrival at the second counter. Each choice
+contributes two factors of two thirds and one of one third. Their sum is four ninths.
+In the formal computation we evaluate the ratio proved in the workshop.
+-/
+
+theorem split_three_arrivals :
+    poissonPMFReal 2 2 * poissonPMFReal 1 1 / poissonPMFReal (2 + 1) 3 = 4 / 9 := by
+  rw [poisson_conditioned_count 2 1 (by norm_num) (n := 3) (k := 2) (by decide)]
+  norm_num [Nat.choose]
+
+/-!
+Exercise. Can we divide by the total mass if the two rates vanish?
+
+Hint. Separate a zero total from a positive total.
+
+Solution. At rate zero the exponential is one. A positive power of zero vanishes
+and the zeroth power equals one. Thus only a zero total has a positive denominator.
+-/
+
+theorem zero_rate_mass (n : ℕ) :
+    poissonPMFReal 0 n = if n = 0 then 1 else 0 := by
+  cases n <;> simp [poissonPMFReal]
+
+/-!
+Theorem. For independent Poisson variables X and Y, with rates a and b of positive sum,
+condition on X + Y = n. For k ≤ n the chance of X = k is the binomial mass with n
+trials and success probability a/(a + b). Assume X measurable.
+
+Proof. The conditioning set intersected with X = k is exactly the intersection of
+X = k and Y = n − k. Apply independence to these two singleton tests. Transfer all three
+masses to their respective laws, using superposition for the denominator. The splitting
+identity evaluates the remaining quotient.
+-/
+
+open scoped ProbabilityTheory
+
+theorem conditioned_poisson_events {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] {X Y : Ω → ℕ} {a b : ℝ≥0}
+    (hi : IndepFun X Y P) (hx : HasLaw X (poissonMeasure a) P)
+    (hy : HasLaw Y (poissonMeasure b) P) (hm : Measurable X)
+    (h : 0 < a + b) {n k : ℕ} (hk : k ≤ n) :
+    (P[X ⁻¹' {k} | (X + Y) ⁻¹' {n}]).toReal =
+      (n.choose k : ℝ) * ((a : ℝ) / (↑(a + b) : ℝ)) ^ k *
+        ((b : ℝ) / (↑(a + b) : ℝ)) ^ (n - k) := by
+  have mass {Z : Ω → ℕ} {r : ℝ≥0} (hz : HasLaw Z (poissonMeasure r) P) (i : ℕ) :
+      (P (Z ⁻¹' {i})).toReal = poissonPMFReal r i := by
+    exact (hz.measureReal_eq (p := fun j => j = i)
+      (measurableSet_singleton i)).trans (poisson_mass_eq r i)
+  have he : (X + Y) ⁻¹' {n} ∩ X ⁻¹' {k} = X ⁻¹' {k} ∩ Y ⁻¹' {n - k} := by
+    ext ω
+    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff, Pi.add_apply]
+    omega
+  rw [cond_apply' (hm (measurableSet_singleton k)), he,
+    hi.measure_inter_preimage_eq_mul _ _ (measurableSet_singleton k)
+      (measurableSet_singleton (n - k)), ENNReal.toReal_mul, ENNReal.toReal_inv,
+    ENNReal.toReal_mul, mass hx, mass hy, mass (independent_counts hi hx hy),
+    mul_comm, ← div_eq_mul_inv]
+  exact poisson_conditioned_count a b h hk
+
+/-!
+Scope. The conditional law uses independent Poisson variables, measurable X and positive
+total rate. The zero-rate case is a separate mass calculation.
 -/
 
 end
@@ -410,12 +645,17 @@ end
 /-!
 ## 3. Renewals viewed through their epochs
 
-[Read chapter 3](books/StochasticProcesses.pdf#page=11)
+[Read chapter 3](books/StochasticProcesses.pdf#page=17)
 
 Let X₀, X₁ and so on be successive nonnegative durations on a fixed path. Epoch Sₙ is the sum
 of the first n durations, starting with the empty sum zero. A count N at time t records the
 last epoch no later than t. The count exists whenever the sequence eventually exceeds t and
 the starting epoch has occurred.
+
+A renewal model usually takes independent durations with the same law. On a given
+path we only need the order of the epochs. A limit at infinity means that every positive
+tolerance holds from some index onward. A sequence tends to positive infinity if it
+eventually exceeds each fixed bound. In the formal proofs atTop specifies this direction.
 -/
 
 section
@@ -475,11 +715,31 @@ theorem count_epoch_equivalences (S : ℕ → ℝ) (hS : Monotone S)
     omega
 
 /-!
+Example. Can a count skip a value? Take durations 2, 0 and 3. At time two
+the count is already two.
+
+Proof. The epochs are 0, 2, 2 and 5. The first and second completions coincide,
+so the interval from the first to the second is empty. The next interval includes
+its left endpoint. Thus the count jumps from zero to two.
+-/
+
+theorem simultaneous_completions :
+    let a : ℝ := 2
+    let b := a + 0
+    let c := b + 3
+    ¬ (a ≤ 2 ∧ 2 < b) ∧ (b ≤ 2 ∧ 2 < c) := by
+  norm_num
+
+/-!
 Example. Sum survival probabilities 1, p, p² and so on for a continuation chance p between
 zero and one, excluding one.
 
 Proof. The finite sum multiplied by 1 − p equals one minus the next power. That power tends to
 zero, giving the reciprocal of 1 − p.
+
+If K counts continuations before failure, the chance of at least n continuations
+is pⁿ. This sum begins with the certain event at n = 0. It counts the initial
+trial too, giving the mean of K + 1. Subtract one to get p/(1 − p) for K.
 -/
 
 theorem defective_renewal_tail_mean {p : ℝ} (hp : 0 ≤ p) (hq : p < 1) :
@@ -505,8 +765,9 @@ theorem uniform_renewal_sum (t : ℝ) :
   linarith
 
 /-!
-Theorem. If average cycle duration tends to nonzero m, average reward tends to r and the count
-tends to infinity, their ratio evaluated at the current count tends to r/m.
+Theorem. Let T and R be the average duration and average reward per cycle. If T tends to
+nonzero m, R tends to r and N tends to infinity, then R(N)/T(N) tends to r/m. The denominator
+here refers to completed cycles. Calendar time also includes a partly completed cycle.
 
 Proof. Compose each converging sequence with the count. The denominator tends to a nonzero
 number, so continuity of division gives the claimed ratio.
@@ -559,8 +820,48 @@ theorem renewal_rate_from_epoch_limit (S : ℕ → ℝ) (N : ℝ → ℕ) {m : �
   simpa only [one_div, inv_div] using hmid.inv₀ hm.ne'
 
 /-!
-Scope. These limits concern individual paths satisfying the displayed hypotheses. The reward
-ratio counts completed cycles and leaves any unfinished-cycle reward separate.
+Theorem. Suppose the epoch averages converge to a positive m, N(t) tends to infinity as t tends to
+infinity and the counts bracket each nonnegative time. If C(n) is the cumulative reward at the
+nth epoch and C(n)/n tends to r, then C(N(t))/t tends to r/m.
+
+Proof. Eventually N(t) is positive. Multiply the average reward C(N(t))/N(t) by the
+rate N(t)/t. The two factors converge to r and 1/m by composition and the preceding
+workshop. Cancelling N(t) gives the calendar-time quotient. Rewards earned after the
+last completed cycle are excluded from C.
+-/
+
+theorem completed_reward_rate (S C : ℕ → ℝ) (N : ℝ → ℕ) {m r : ℝ} (hm : 0 < m)
+    (hS : Tendsto (fun n : ℕ => S n / (n : ℝ)) atTop (𝓝 m))
+    (hC : Tendsto (fun n : ℕ => C n / (n : ℝ)) atTop (𝓝 r))
+    (hN : Tendsto N atTop atTop)
+    (hb : ∀ t, 0 ≤ t → S (N t) ≤ t ∧ t < S (N t + 1)) :
+    Tendsto (fun t => C (N t) / t) atTop (𝓝 (r / m)) := by
+  have h := (hC.comp hN).mul (renewal_rate_from_epoch_limit S N hm hS hN hb)
+  rw [show r / m = r * (1 / m) by ring]
+  apply h.congr'
+  filter_upwards [hN.eventually (eventually_gt_atTop 0)] with t ht
+  have hn : (N t : ℝ) ≠ 0 := by exact_mod_cast ht.ne'
+  simp only [Function.comp_apply]
+  exact div_mul_div_cancel₀ hn
+
+/-!
+Exercise. Can two different counts bracket the same time if a duration is zero?
+
+Hint. Apply the exact-count equivalence to the second candidate.
+
+Solution. Monotonicity puts every earlier epoch on the completed side and every later
+epoch beyond the observation time. The strict right inequality selects the last epoch,
+including all simultaneous arrivals.
+-/
+
+theorem bracket_unique (S : ℕ → ℝ) (hs : Monotone S) {i j : ℕ} {t : ℝ}
+    (hi : S i ≤ t ∧ t < S (i + 1)) (hj : S j ≤ t ∧ t < S (j + 1)) :
+    i = j :=
+  (count_epoch_equivalences S hs i j t hi.1 hi.2).2.2.mpr hj
+
+/-!
+Scope. These are pathwise limits. Completed reward per unit of clock time uses the
+epoch bracket. A reward earned inside an unfinished cycle needs its own estimate.
 -/
 
 end
@@ -568,11 +869,17 @@ end
 /-!
 ## 4. Finite Markov chains and inventory
 
-[Read chapter 4](books/StochasticProcesses.pdf#page=14)
+[Read chapter 4](books/StochasticProcesses.pdf#page=22)
 
 A Markov chain updates its state using probabilities determined by the current state. On a
 finite state set use a matrix P whose entry in row i and column j is the one-step probability
 from i to j. A stochastic matrix has nonnegative entries and rows summing to one.
+
+Condition on the entire observed history up to a time. The Markov property says the
+next-state probabilities depend only on the present state. We also take the same rule
+at each time. If the present distribution is the row vector π, its next mass at j is
+the sum over i of π(i)P(i,j). A distribution is stationary if these sums reproduce π.
+A stationary chain can still move at every step.
 -/
 
 section
@@ -583,6 +890,23 @@ variable {S : Type*} [Fintype S]
 
 def RowStochastic (P : Matrix S S ℝ) : Prop :=
   (∀ i j, 0 ≤ P i j) ∧ ∀ i, ∑ j, P i j = 1
+
+/-!
+Example. From state zero move to one with probability 1/4. From one return
+to zero with probability 1/2. Starting at zero, what is the probability of being
+at one after two steps? Which initial mixture stays the same?
+
+Proof. Remaining at zero and then moving has probability 3/16. Moving first
+and then staying at one has probability 1/8. The routes are disjoint, giving
+5/16. For equilibrium the mass flowing each way must agree. Two parts at zero
+for every one at one achieve this because the forward probability is half the
+reverse probability. Dividing by three normalizes the weights.
+-/
+
+theorem two_state_routes :
+    (3 : ℝ) / 4 * (1 / 4) + 1 / 4 * (1 / 2) = 5 / 16 ∧
+    (2 : ℝ) / 3 * (1 / 4) = 1 / 3 * (1 / 2) ∧ (2 : ℝ) / 3 + 1 / 3 = 1 := by
+  norm_num
 
 /-!
 Lemma. The product of two stochastic matrices is stochastic.
@@ -621,11 +945,13 @@ theorem stochastic_pow [DecidableEq S] {P : Matrix S S ℝ} (hP : RowStochastic 
   | succ n ih => simpa only [pow_succ] using stochastic_mul ih hP
 
 /-!
-Theorem. A transition in m + n steps splits as a sum over possible intermediate states of the
+Theorem. For a homogeneous chain, a transition in m + n steps splits as a sum over possible intermediate states of the
 products of the two transition probabilities.
 
-Proof. The power at m + n factors as the product of the two powers. Matrix multiplication is
-exactly the sum over intermediate states.
+Proof. In zero steps the transition matrix is the identity. Conditioning on the first
+intermediate state and applying the Markov property multiplies the current matrix by P
+at each step. Induction therefore gives the nth power. The formal identity below splits
+the power at m + n by matrix multiplication and holds for every square matrix.
 -/
 
 theorem chapman_kolmogorov [DecidableEq S] (P : Matrix S S ℝ) (m n : ℕ) (i j : S) :
@@ -717,8 +1043,63 @@ theorem inventory_transition_positive (D : Finset ℕ) (p : ℕ → ℝ) (s S x 
   simp only [inventoryTransition, he, Finset.sum_ite_eq']
 
 /-!
-Scope. Matrix laws concern finite state sets. The inventory calculation accepts arbitrary
-finite weights and identifies the additional assumptions giving a probability model.
+Lemma. Write b for the supply after the reorder decision. A target j above b has
+transition mass zero for every choice of weights.
+
+Proof. Each demand leaves b minus d units, with the result clipped at zero. This
+quantity never exceeds b, so every summand for j vanishes.
+-/
+
+theorem inventory_transition_above (D : Finset ℕ) (p : ℕ → ℝ) (s S x j : ℕ)
+    (hj : (if x < s then S else x) < j) : inventoryTransition D p s S x j = 0 := by
+  unfold inventoryTransition
+  refine Finset.sum_eq_zero fun d _ => ite_eq_right ?_
+  exact ne_of_lt (lt_of_le_of_lt (Nat.sub_le _ d) hj)
+
+/-!
+Lemma. Nonnegative demand weights on D give nonnegative transition masses at every
+target, including zero.
+
+Proof. For each demand the summand is either its nonnegative weight or zero. A finite
+sum of such terms is nonnegative.
+-/
+
+theorem inventory_transition_nonneg (D : Finset ℕ) (p : ℕ → ℝ) (s S x j : ℕ)
+    (hp : ∀ d ∈ D, 0 ≤ p d) : 0 ≤ inventoryTransition D p s S x j := by
+  unfold inventoryTransition
+  refine Finset.sum_nonneg fun d hd => ?_
+  split
+  · exact hp d hd
+  · exact le_rfl
+
+/-!
+Theorem. If the demand weights sum to one on D, the transition masses from stock x
+sum to one over the targets 0 through b, inclusive.
+
+Proof. Expand the mass at each target as a sum over demands. Exchange the two finite
+sums. For fixed demand d, its remaining stock is a natural number at most b. Exactly
+one target therefore receives its weight p(d). This remains true when several large
+demands all lead to zero, since each demand contributes once. Summing over d gives
+one. Together with nonnegativity for a demand law and the zero mass above b, this
+establishes that each row is a probability distribution.
+-/
+
+theorem inventory_transition_sum (D : Finset ℕ) (p : ℕ → ℝ) (s S x : ℕ)
+    (ht : ∑ d ∈ D, p d = 1) :
+    ∑ j ∈ Finset.range ((if x < s then S else x) + 1),
+      inventoryTransition D p s S x j = 1 := by
+  unfold inventoryTransition
+  rw [Finset.sum_comm]
+  refine Eq.trans (Finset.sum_congr rfl ?_) ht
+  intro d _
+  have hm : stockAfterDemand s S x d ∈
+      Finset.range ((if x < s then S else x) + 1) :=
+    Finset.mem_range.mpr (Nat.lt_succ_of_le (Nat.sub_le _ d))
+  rw [Finset.sum_ite_eq, ite_eq_left hm]
+
+/-!
+Scope. The matrix identities are finite. The inventory row is a probability law for
+nonnegative demand weights summing to one, with excess demand lost.
 -/
 
 end
@@ -726,13 +1107,22 @@ end
 /-!
 ## 5. Continuous time and uniformization
 
-[Read chapter 5](books/StochasticProcesses.pdf#page=17)
+[Read chapter 5](books/StochasticProcesses.pdf#page=27)
 
 A finite-state generator Q records jump rates away from the diagonal. Each off-diagonal entry
 is nonnegative. The diagonal is minus the total departure rate, making each row sum zero.
 Choose a clock rate ν strictly positive and at least every departure rate. At a clock tick use
 the transition matrix I + Q/ν. A diagonal transition means that the clock rang but the state
 did not change.
+
+The word rate matters. A departure rate is probability per unit time in a short-time
+limit. It can exceed one. The clock matrix converts rates into probabilities by dividing
+by a large enough number and assigning unused probability to a self-transition. Chapters
+4 and 5 use the same row convention. In continuous time global balance means πQ = 0.
+
+To see the connection, expand the jth entry of π times the clock matrix.
+The identity term contributes πⱼ and the rate term contributes (πQ)ⱼ/ν.
+Thus a vanishing rate term leaves the distribution unchanged at every tick.
 -/
 
 section
@@ -746,6 +1136,22 @@ def IsGenerator (Q : Matrix S S ℝ) : Prop :=
 
 noncomputable def uniformized [DecidableEq S] (Q : Matrix S S ℝ) (ν : ℝ) : Matrix S S ℝ :=
   fun i j => (if i = j then 1 else 0) + Q i j / ν
+
+/-!
+Example. Consider a generator with rows (−2, 2) and (1, −1). What goes
+wrong with a clock running at one tick per unit time?
+
+Proof. The first diagonal entry would be 1 − 2 = −1. Doubling the rate gives
+rows (0, 1) and (1/2, 1/2). One part at zero balances two parts at one. Starting
+with weights (1/3, 2/3), half the mass at one moves back to zero. The remaining
+mass at one joins all the mass from zero, restoring the initial weights.
+-/
+
+theorem two_state_clock :
+    (1 : ℝ) - 2 / 1 < 0 ∧ (1 : ℝ) - 2 / 2 = 0 ∧
+    (2 : ℝ) / 3 * (1 / 2) = 1 / 3 ∧
+    (1 : ℝ) / 3 + 2 / 3 * (1 - 1 / 2) = 2 / 3 := by
+  norm_num
 
 /-!
 Theorem. The proposed transition matrix is stochastic.
@@ -876,6 +1282,43 @@ theorem stationary_conditional_mass [DecidableEq S] (B : Finset S) (π : S → �
       π i / (∑ j ∈ B, π j) := by simp [hi]
 
 /-!
+Exercise. If the clock is set too slowly for a single state i, can the matrix still
+describe a transition? Suppose ν is positive and less than the departure rate at i.
+
+Hint. Inspect the probability of staying at i.
+
+Solution. The diagonal entry is one plus Q(i,i)/ν. Since Q(i,i) is less than −ν,
+this entry is negative. A stochastic matrix must have nonnegative entries in every row.
+-/
+
+theorem clock_too_slow [DecidableEq S] (Q : Matrix S S ℝ) (i : S)
+    {ν : ℝ} (hν : 0 < ν) (hi : ν < -Q i i) :
+    ¬ RowStochastic (uniformized Q ν) := by
+  intro h
+  have hd := h.1 i i
+  simp only [uniformized, ite_true] at hd
+  have hn : Q i i / ν < -1 := (div_lt_iff₀ hν).mpr (by linarith)
+  linarith
+
+/-!
+Theorem. With a positive clock rate, a generator gives a stochastic clock matrix
+exactly when the clock dominates all departure rates.
+
+Proof. If a departure rate were larger, the preceding exercise would contradict
+stochasticity. For the reverse implication apply the row and diagonal calculation
+at the start of this chapter. Equality is permitted, giving zero chance of a fictitious
+jump at a fastest state.
+-/
+
+theorem clock_rate_criterion [DecidableEq S] {Q : Matrix S S ℝ} (hQ : IsGenerator Q)
+    {ν : ℝ} (hν : 0 < ν) :
+    RowStochastic (uniformized Q ν) ↔ ∀ i, -Q i i ≤ ν := by
+  constructor
+  · intro hs i
+    exact le_of_not_gt fun h => clock_too_slow Q i hν h hs
+  · exact uniformized_stochastic hQ hν
+
+/-!
 Scope. The chapter verifies the clock matrix, balance identities and a return bound under
 composition. Constructing a continuous-time path process needs further arguments.
 -/
@@ -885,13 +1328,19 @@ end
 /-!
 ## 6. Martingales and bounded stopping
 
-[Read chapter 6](books/StochasticProcesses.pdf#page=20)
+[Read chapter 6](books/StochasticProcesses.pdf#page=31)
 
 A filtration is an increasing sequence of σ-algebras describing information available at each
 time. An adapted process uses only current information. Conditional expectation is a
 measurable prediction preserving the integrals on every event known at the conditioning time.
 A martingale is integrable and its later value conditional on earlier information equals the
 earlier value almost surely. A submartingale allows the prediction to be larger.
+
+At time n the information is denoted by 𝓕 n. Knowing whether a random time has already
+occurred is weaker than knowing its final value. A stopping time τ must make the event
+τ ≤ n observable at time n for every n. A bound by N is uniform over all outcomes.
+For conditional expectations the tower rule follows by testing both sides on each event
+in the smaller σ-algebra. Both integrals agree there with that of the original variable.
 -/
 
 section
@@ -901,6 +1350,21 @@ open scoped Topology ENNReal BigOperators
 
 variable {Ω : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω}
   {𝓕 : Filtration ℕ m} {X : ℕ → Ω → ℝ}
+
+/-!
+Example. Start at zero and add one for heads or subtract one for tails on each
+of two independent fair tosses. Predict the final value after the first toss.
+
+Proof. After heads the two possible final values are two and zero, so their
+average is one. After tails they are zero and minus two, averaging minus one.
+Before the first toss these two predictions average to zero. The prediction at
+each node is exactly the current position.
+-/
+
+theorem fair_walk_predictions :
+    ((2 : ℝ) + 0) / 2 = 1 ∧ ((0 : ℝ) - 2) / 2 = -1 ∧
+    ((1 : ℝ) + (-1)) / 2 = 0 := by
+  norm_num
 
 /-!
 Theorem. For an adapted integrable real process, checking the martingale identity just one
@@ -918,8 +1382,7 @@ theorem martingale_of_one_step [IsProbabilityMeasure μ]
   martingale_nat ha hi h
 
 /-!
-Theorem. A stopping time announces whether it has occurred by n using only information
-available by n. If two stopping times are ordered and the later one is bounded by a fixed
+Theorem. If two stopping times are ordered and the later one is bounded by a fixed
 natural number, a martingale has the same expectation at both.
 
 Proof. The difference of stopped values is the finite sum of increments multiplied by the
@@ -947,6 +1410,14 @@ fixed rational interval by a constant depending on its endpoints and the moment 
 infinitely many crossings have probability zero. Taking the countable union over rational
 intervals excludes differing lower and upper limits. Fatou's lemma for absolute values
 excludes infinite limits. The formal proof uses Mathlib's convergence theorem.
+
+The distinction between two modes of convergence is essential. On independent
+fair tosses start with one unit, double on heads and lose everything on tails.
+After n tosses the capital is 2ⁿ with probability 2⁻ⁿ and zero otherwise. At each
+node the possible next fortunes are twice the current capital and zero, with
+average equal to the current capital. Its mean stays one. The probability of
+surviving forever is at most 2⁻ⁿ for every n, hence zero. Almost every path
+therefore tends to zero, while the mean absolute distance to zero remains one.
 -/
 
 theorem submartingale_convergence [IsProbabilityMeasure μ]
@@ -1010,8 +1481,7 @@ theorem random_walk_exponential_step (p q : ℝ) (hp : p ≠ 0) (hq : q ≠ 0)
 /-!
 Lemma. Evaluate the exponential bound exp(−θa + θ²V/2) at θ = a/V for V nonzero.
 
-Proof. Substitute and combine the terms over 2V. The exponent is −a²/(2V). For positive V this
-is also the minimizer's value by completing the square.
+Proof. Substitute and combine the terms over 2V. The exponent is −a²/(2V). The next exercise justifies the minimizing choice for positive V.
 -/
 
 theorem azuma_exponent (a V : ℝ) (hV : V ≠ 0) :
@@ -1022,9 +1492,34 @@ theorem azuma_exponent (a V : ℝ) (hV : V ≠ 0) :
   ring
 
 /-!
-Scope. Optional sampling uses bounded stopping times. The final calculations verify the
-displayed moment and exponent identities. They are separate from existence of a branching
-model or a tail inequality.
+Exercise. Prove that the candidate parameter a/V gives a global minimum for the
+exponential expression when V is positive. Is there another minimizer?
+
+Hint. Compare exponents first and keep the remainder as a square.
+
+Solution. Subtract the value at a/V from the exponent at θ. The difference is
+V times (θ − a/V)² divided by two. This is nonnegative and vanishes exactly at
+θ = a/V. Strict increase of the exponential preserves both conclusions.
+-/
+
+theorem exponent_minimum (a θ V : ℝ) (hv : 0 < V) :
+    Real.exp (-(a ^ 2 / (2 * V))) ≤ Real.exp (-θ * a + θ ^ 2 * V / 2) ∧
+    (Real.exp (-(a ^ 2 / (2 * V))) = Real.exp (-θ * a + θ ^ 2 * V / 2) ↔
+      θ = a / V) := by
+  have hd : -θ * a + θ ^ 2 * V / 2 - -(a ^ 2 / (2 * V)) =
+      (V / 2) * (θ - a / V) ^ 2 := by
+    field_simp
+    ring
+  rw [Real.exp_le_exp, Real.exp_eq_exp]
+  constructor
+  · rw [← sub_nonneg, hd]
+    positivity
+  · rw [eq_comm, ← sub_eq_zero, hd, mul_eq_zero,
+      or_iff_right (by positivity : V / 2 ≠ 0), sq_eq_zero_iff, sub_eq_zero]
+
+/-!
+Scope. Stopping is bounded. The exponent is minimized for positive V. The calculation
+does not supply the probabilistic hypotheses of a concentration inequality.
 -/
 
 end
@@ -1032,11 +1527,21 @@ end
 /-!
 ## 7. Walks, drift and a reflected queue
 
-[Read chapter 7](books/StochasticProcesses.pdf#page=23)
+[Read chapter 7](books/StochasticProcesses.pdf#page=36)
 
 The walk Sₙ is the sum of the first n real increments. A walk can go below zero. Workload
 cannot, so a queue replaces each negative update by zero. The difference between the two
 descriptions is recorded by the running minimum.
+
+For a single server, think of X as work brought by the current customer minus the time
+until the next arrival. When the difference is negative the server may become idle.
+A convenient comparison uses two queues with the same arrival times. We will ask what
+a change of service requirements does to their delays, one arrival at a time.
+
+Compare net inputs −2, 3 with 3, −2. Both walks end at one. Their minima,
+including the starting zero, are −2 and zero respectively. Clipping after each
+step leaves workloads three and one. Adding a third input of −3 to the first
+walk takes it back to its earlier minimum, emptying the queue.
 -/
 
 section
@@ -1055,6 +1560,19 @@ n.
 
 theorem walk_succ (X : ℕ → ℝ) (n : ℕ) :
     walk X (n + 1) = walk X n + X n := Finset.sum_range_succ X n
+
+/-!
+Example. Why does reflection remember order even when the endpoint does not?
+
+Proof. In the first ordering an idle server cannot save the unused two units.
+The queue starts afresh for the positive increment. In the second ordering that
+same spare capacity removes two units of work already waiting.
+-/
+
+theorem clipping_depends_on_order :
+    (-2 : ℝ) + 3 = 3 + (-2) ∧ max 0 (max 0 (-2 : ℝ) + 3) = 3 ∧
+      max 0 (max 0 (3 : ℝ) - 2) = 1 ∧ max 0 ((3 : ℝ) - 3) = 0 := by
+  norm_num [max_def]
 
 /-!
 Exercise. Reverse the first n increments. What happens to the endpoint?
@@ -1076,7 +1594,8 @@ strictly positive mean tends to positive infinity almost surely.
 
 Proof. The strong law makes the sample average converge to the mean almost surely. On every
 such path the average eventually exceeds half that mean. Multiplying by the positive step
-count gives a lower bound increasing without limit.
+count gives Sₙ ≥ nm/2 for all sufficiently large n, which tends to infinity.
+The first index where the bound persists can depend on the path.
 -/
 
 theorem walk_positive_drift {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
@@ -1159,6 +1678,39 @@ theorem adjustment_root_positive (θ m : ℝ) (hθ : θ ≠ 0) (hm : m < 0)
   exact (not_lt_of_ge hJensen) hp
 
 /-!
+Exercise. Two empty queues see respective net inputs X and Y. Suppose X never exceeds
+Y at the same step. Compare the delays after any number of steps.
+
+Hint. Try to preserve the inequality under a single update, even if one server is idle.
+
+Solution. Both delays start at zero. If the smaller queue has no more work before a step,
+adding the ordered net inputs preserves the inequality. Taking the maximum with zero
+preserves it again. Induction gives the comparison on the entire path.
+-/
+
+theorem delay_order {X Y : ℕ → ℝ} (h : ∀ i, X i ≤ Y i) (n : ℕ) :
+    delay X n ≤ delay Y n := by
+  induction n with
+  | zero => simp [delay]
+  | succ n ih =>
+    rw [delay, delay]
+    exact max_le_max le_rfl (add_le_add ih (h n))
+
+/-!
+Example. Let the successive net inputs be 2, −5 and 4. Compute the endpoint, the lowest
+level and the workload after the third step.
+
+Proof. The walk visits 0, 2, −3 and 1. Its minimum is −3. The second update empties the
+queue, and the final one leaves four units. Subtracting the minimum from the endpoint
+also gives four. The example uses no distributional assumptions.
+-/
+
+theorem three_customer_queue :
+    let X : ℕ → ℝ := fun i => if i = 0 then 2 else if i = 1 then -5 else 4
+    walk X 3 = 1 ∧ runningMin X 3 = -3 ∧ delay X 3 = 4 := by
+  norm_num [runningMin, delay, walk, Finset.sum_range_succ, min_def, max_def]
+
+/-!
 Scope. The queue identity holds for every real increment path. Only the drift result requires
 distributional assumptions. The final lemma takes the exponential bound as a hypothesis.
 -/
@@ -1168,13 +1720,21 @@ end
 /-!
 ## 8. Brownian scaling and bridges
 
-[Read chapter 8](books/StochasticProcesses.pdf#page=26)
+[Read chapter 8](books/StochasticProcesses.pdf#page=40)
 
 Standard Brownian motion starts at zero, has continuous paths and independent centered
 Gaussian increments whose variance equals elapsed time. Its covariance at s and t is the
 earlier of the two times, since only the increment shared by both positions contributes. A
 bridge subtracts a linear interpolation to the terminal value so that both endpoints are
 pinned.
+
+A centered Gaussian of variance t has mean zero. When t is positive its density at
+a displacement u is exp(−u²/(2t)) divided by the square root of 2πt. When t is zero,
+all its mass is at zero. A marginal describes one time. Covariance is the expectation
+of the product of the centered variables. The diagonal of the covariance kernel is the
+variance. For s ≤ t, write the later value as the earlier value plus a centered independent
+increment. Its product with the earlier value has zero mean for the increment term,
+leaving the variance s. This is why a minimum appears throughout the chapter.
 -/
 
 section
@@ -1325,6 +1885,53 @@ theorem ou_covariance (a s t : ℝ) (ha : 0 ≤ a) (hst : s ≤ t) :
   ring
 
 /-!
+Exercise. Where is the bridge most variable? On the unit interval prove that the diagonal
+of its covariance kernel lies between zero and one quarter. Find the equality case at the
+upper end.
+
+Hint. Compare the variance with the square of the distance from the midpoint.
+
+Solution. Substituting s = t gives t − t². The product t(1 − t) is nonnegative. Subtracting
+it from one quarter leaves (t − 1/2)², which vanishes exactly at the midpoint. The bridge
+has no spread at the ends. Contrast this with the increasing variance of free motion.
+-/
+
+theorem bridge_variance_peak (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1) :
+    0 ≤ min t t - t * t ∧ min t t - t * t ≤ 1 / 4 ∧
+      (min t t - t * t = 1 / 4 ↔ t = 1 / 2) := by
+  rw [min_self]
+  have hid : 1 / 4 - (t - t * t) = (t - 1 / 2) ^ 2 := by ring
+  refine ⟨by nlinarith [mul_nonneg h0 (sub_nonneg.mpr h1)], ?_, ?_⟩
+  · nlinarith [sq_nonneg (t - 1 / 2)]
+  · rw [eq_comm, ← sub_eq_zero, hid, sq_eq_zero_iff, sub_eq_zero]
+
+/-!
+Example. Check both endpoints directly on the diagonal of the bridge kernel.
+
+Proof. At zero both terms vanish. At one both terms equal one, so they cancel.
+-/
+
+theorem bridge_at_endpoints :
+    (min (0 : ℝ) 0 - 0 * 0 = 0) ∧ (min (1 : ℝ) 1 - 1 * 1 = 0) := by
+  norm_num
+
+/-!
+Example. Does knowing the law at each time determine how two observations
+move together? Compare Brownian motion with the process that uses a single
+standard normal Z and returns √t times Z at time t.
+
+Proof. Both variables at time t are centered normal with variance t. For Brownian
+motion the covariance at times one and four is the earlier time, one. The other
+process uses Z and 2Z. Their covariance is twice the variance of Z, hence two.
+The scalar calculation below isolates the obstruction. The marginal description
+alone cannot determine the joint law.
+-/
+
+theorem covariance_contrast :
+    min (1 : ℝ) 4 = 1 ∧ (1 : ℝ) * 2 * 1 = 2 ∧ min (1 : ℝ) 4 ≠ 1 * 2 * 1 := by
+  norm_num [min_def]
+
+/-!
 Scope. These are Gaussian marginal laws and identities for covariance kernels. They do not
 construct continuous sample paths or deduce path-space equivalence from marginal laws.
 -/
@@ -1334,12 +1941,21 @@ end
 /-!
 ## 9. Ordering distributions by their tails
 
-[Read chapter 9](books/StochasticProcesses.pdf#page=30)
+[Read chapter 9](books/StochasticProcesses.pdf#page=45)
 
 Write X below Y in stochastic order if for every real threshold t the probability that X
 exceeds t is at most the corresponding probability for Y. A coupling realizes two variables on
 one probability space while preserving their respective laws. A pointwise comparison on that
 space is often easier than comparing distributions directly.
+
+A strict upper tail excludes an atom exactly at the threshold. In the threshold experiment
+later in the chapter a value equal to the threshold is counted as a success. The two
+conventions agree by complementation. Keep track of which side gets the endpoint.
+
+For a zero-one variable the strict tail is one below zero, the success probability
+from zero up to but excluding one, and zero thereafter. Two such variables with
+success chances 1/4 and 3/4 are ordered throughout. The only interval on which
+the tails differ has length one.
 -/
 
 section
@@ -1460,6 +2076,24 @@ noncomputable def successes (U : ℕ → ℝ) (p : ℝ) (n : ℕ) : ℕ :=
   ∑ i ∈ Finset.range n, if U i ≤ p then 1 else 0
 
 /-!
+Example. Feed the values 0.2, 0.8, 0.4 to two counters, one with threshold
+0.4 and the other with threshold 0.8. How often do they accept?
+
+Proof. The lower counter accepts the first and last values. Its successive totals
+are 0, 1, 1, 2, starting with the empty prefix. The upper counter accepts all three.
+Equality counts on both occasions, so its final total is three.
+-/
+
+theorem threshold_trace :
+    let U : ℕ → ℝ := fun i => if i = 0 then 1 / 5 else if i = 1 then 4 / 5 else 2 / 5
+    successes U (2 / 5) 3 = 2 ∧ successes U (4 / 5) 3 = 3 := by
+  have three (f : ℕ → ℕ) :
+      ∑ i ∈ Finset.range 3, f i = f 0 + f 1 + f 2 := by
+    rw [Finset.sum_range_succ f 2, Finset.sum_range_succ f 1, Finset.sum_range_one]
+  simp only [successes, three]
+  norm_num
+
+/-!
 Lemma. Raising the threshold cannot decrease the count.
 
 Proof. Every accepted index remains accepted at the larger threshold. A rejected index
@@ -1491,6 +2125,28 @@ theorem successes_mono_trials (U : ℕ → ℝ) (p : ℝ) :
   omega
 
 /-!
+Exercise. With the same inputs, raise the threshold from p to q and increase the number
+of trials from m to n. Can the old count exceed the new count? Can the new count exceed n?
+
+Hint. Make one change at a time. Then bound each indicator.
+
+Solution. At m trials use threshold monotonicity. At the new threshold use monotonicity
+in the number of trials. Finally replace every indicator by one. Summing n ones yields n.
+These comparisons hold even for tied inputs and for an empty initial sample.
+-/
+
+theorem coupled_count_bounds (U : ℕ → ℝ) {p q : ℝ} (hp : p ≤ q)
+    {m n : ℕ} (hm : m ≤ n) :
+    successes U p m ≤ successes U q n ∧ successes U q n ≤ n := by
+  refine ⟨(successes_mono_parameter U m hp).trans (successes_mono_trials U q hm), ?_⟩
+  unfold successes
+  calc
+    _ ≤ ∑ _i ∈ Finset.range n, (1 : ℕ) := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      split <;> simp
+    _ = n := by simp
+
+/-!
 Scope. The coupling statements assume an existing joint realization. The two-point count shows
 exactly why separate marginal information cannot determine the law of a sum.
 -/
@@ -1500,12 +2156,24 @@ end
 /-!
 ## 10. How accurate is a rare-event approximation?
 
-[Read chapter 10](books/StochasticProcesses.pdf#page=34)
+[Read chapter 10](books/StochasticProcesses.pdf#page=50)
 
 Let g be a test function of a count. The Poisson distribution satisfies a shift identity
 relating the count-weighted expectation of g to the expectation of g at the next integer. This
 identity supplies a benchmark when the count has a different law. A separate calculation gives
 a quantitative bound for the event of observing zero successes.
+
+A Bernoulli trial has outcomes zero and one. If the success probability is p, its mean
+is p. Adding the means gives the parameter for the comparison Poisson law. Independence
+enters when we multiply failure probabilities. The distinction matters for rare events
+triggered by the same underlying cause.
+
+Here is a test of the independence assumption. Toss two fair independent bits
+and take their parity as a third bit. The four equally likely triples are 000,
+011, 101 and 110. Each pair takes each possible pair of values once. Yet the
+chance of three zeros is 1/4, twice the product of the three individual chances.
+Pairwise independence is sufficient for the strong law in Chapter 1. Here we
+will need mutual independence.
 -/
 
 section
@@ -1529,7 +2197,7 @@ theorem poisson_size_bias_mass (r : ℝ≥0) (n : ℕ) :
 
 /-!
 Theorem. If the shifted weighted test series is summable, the expectation of the Poisson count
-times g of that count equals the rate times the expectation of g at the count plus one.
+times g of that count satisfies E(N g(N)) = r E(g(N + 1)).
 
 Proof. The count-weighted term at zero vanishes. At the remaining indices use the mass
 recurrence with n + 1 in place of the count. The resulting tail is a scalar multiple of the
@@ -1554,6 +2222,20 @@ theorem poisson_size_bias (r : ℝ≥0) (g : ℕ → ℝ)
   exact ht.symm
 
 /-!
+Example. Recover the mean of a Poisson count directly from its shift identity.
+
+Proof. Choose g constantly one. The shifted series is the sum of the masses,
+which converges to one by Chapter 2. Thus the right side equals r and the
+left side is the mean. No division by the rate occurs, even at zero.
+-/
+
+theorem poisson_first_moment (r : ℝ≥0) :
+    (∑' n : ℕ, (n : ℝ) * poissonPMFReal r n) = (r : ℝ) := by
+  have h := poisson_size_bias r (fun _ => 1)
+    (by simpa only [mul_one] using (poisson_normalized r).summable)
+  simpa only [mul_one, (poisson_normalized r).tsum_eq] using h
+
+/-!
 Exercise. Form a test statistic of mean zero from the two expectations.
 
 Hint. Use the same function g in both sums.
@@ -1571,16 +2253,22 @@ theorem poisson_stein_identity (r : ℝ≥0) (g : ℕ → ℝ)
 /-!
 Workshop. For independent Bernoulli trials with individual success probabilities pᵢ, compare
 the probability of zero successes with the Poisson zero-count mass of the same mean. Show that
-the Poisson value is larger by at most the sum of the pᵢ².
+the Poisson value is at least as large and differs by at most the sum of the pᵢ².
 
 Hint. Compare a single failure factor 1 − p with exp(−p). Then insert one trial at a time.
 
-Solution. The tangent line inequality gives 1 − p ≤ exp(−p). For p in the unit interval the
-exponential remainder estimate bounds their difference by p². For the empty family both
+Solution. The tangent line inequality gives 1 − p ≤ exp(−p). Applied at p it also gives
+exp(−p) ≤ 1/(1 + p). Subtracting 1 − p gives p²/(1 + p) as an upper bound, hence at most
+p². Lean uses the equivalent local estimate from the exponential remainder theorem. For the empty family both
 products are one. On inserting a trial, split the new error into the local error times the old
 exponential product plus the new failure factor times the old error. All factors multiplying
 errors lie between zero and one. The new error is therefore nonnegative and increases by at
 most p². Induct over the finite family.
+
+For two independent trials of success probability 1/10, the failure product is
+81/100. The Poisson mass at zero is exp(−1/5), about 0.81873. The excess is
+about 0.00873, below the guaranteed bound 2/100. The sum of squares is useful
+even when evaluating the exponential would be inconvenient.
 -/
 
 theorem zero_count_error {ι : Type*} (s : Finset ι) (p : ι → ℝ)
@@ -1618,14 +2306,75 @@ theorem zero_count_error {ι : Type*} (s : Finset ι) (p : ι → ℝ)
           (by simpa using hu))⟩
 
 /-!
-Scope. The estimate controls the single zero-count event. The shift identity requires the
-stated summability hypothesis. No bound on total variation is asserted.
+Exercise. Let the events in a mutually independent family mark successes. For any
+finite selection, express the probability of no successes as a product.
+
+Hint. Ask which events the result of a single trial can distinguish.
+
+Solution. The success count is zero exactly when every selected trial fails.
+The σ-algebra generated by one success event contains its complement, the
+failure event for that trial. Mutual independence
+applies to these failure events, so the probability of their intersection is
+the product of their probabilities. Each factor is one minus the success
+probability. With no trials, the intersection is the whole sample space and
+the empty product is one.
+-/
+
+theorem zero_success_probability {Ω ι : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (A : ι → Set Ω)
+    (hA : ∀ i, MeasurableSet (A i)) (hi : iIndepSet A μ) (s : Finset ι) :
+    μ.real (⋂ i ∈ s, (A i)ᶜ) = ∏ i ∈ s, (1 - μ.real (A i)) := by
+  have he : μ (⋂ i ∈ s, (A i)ᶜ) = ∏ i ∈ s, μ ((A i)ᶜ) := by
+    apply (iIndepSet_iff A μ).mp hi s (f := fun i => (A i)ᶜ)
+    intro i _
+    exact (MeasurableSpace.measurableSet_generateFrom
+      (Set.mem_singleton (A i))).compl
+  rw [measureReal_def, he, ENNReal.toReal_prod]
+  exact Finset.prod_congr rfl fun i _ => probReal_compl_eq_one_sub (hA i)
+
+/-!
+Theorem. For the same finite selection, put λ equal to the sum of its success
+probabilities. Subtract the chance of no successes from the Poisson mass at
+zero with mean λ. This difference lies between zero and the sum of the squared
+success probabilities.
+
+Proof. Substitute the product just proved. Each probability lies between zero and
+one since each event is contained in the whole space. The product estimate now
+applies, including when a trial succeeds with certainty.
+-/
+
+theorem independent_zero_count_error {Ω ι : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (A : ι → Set Ω)
+    (hA : ∀ i, MeasurableSet (A i)) (hi : iIndepSet A μ) (s : Finset ι) :
+    0 ≤ Real.exp (-(∑ i ∈ s, μ.real (A i))) - μ.real (⋂ i ∈ s, (A i)ᶜ) ∧
+      Real.exp (-(∑ i ∈ s, μ.real (A i))) - μ.real (⋂ i ∈ s, (A i)ᶜ) ≤
+        ∑ i ∈ s, μ.real (A i) ^ 2 := by
+  rw [zero_success_probability μ A hA hi s]
+  apply zero_count_error s (fun i => μ.real (A i))
+  intro i _
+  refine ⟨measureReal_nonneg, ?_⟩
+  simpa only [probReal_univ] using
+    (measureReal_mono (μ := μ) (Set.subset_univ (A i)))
+
+/-!
+Return to the counter. Counts alone give no service times, so even an exact Poisson law
+for arrivals cannot tell us the delay of the next customer. With a homogeneous Poisson
+model the chance of no arrival during the next t units of time is exp(−rt), independently
+of counts on earlier disjoint intervals. To predict waiting for service we must also
+model the work brought by each arrival. Chapter 7 shows how the resulting net inputs
+determine a workload path. The observation, the model and the prediction play different
+roles in this answer.
+-/
+
+/-!
+Scope. The bound concerns zero successes under mutual independence. The shift identity
+assumes summability. A bound for every event would require another argument.
 -/
 
 end
 
 /-!
-[Check the declaration index](books/StochasticProcesses.pdf#page=37)
+[Check the declaration index](books/StochasticProcesses.pdf#page=55)
 
 -/
 

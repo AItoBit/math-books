@@ -102,8 +102,8 @@ _COVERS = {
     "LinearOptimization": (
         "Linear Optimization",
         "A feasible production plan comes with a second question about its optimality. "
-        "Combine inequalities to price scarce resources, follow simplex pivots and "
-        "construct certificates that rule out a better plan.",
+        "Follow the same factory through two simplex pivots, changing budgets and matrix duality. "
+        "Test a shipment, certify a maximum flow and compare whole crates with fractional ones.",
     ),
     "Probability": (
         "Probability and Measure",
@@ -211,9 +211,9 @@ _COVERS = {
     ),
     "StochasticProcesses": (
         "Stochastic Processes",
-        "A stream of arrivals can be studied through the gaps between events or the "
-        "number seen by a given time. Compare Poisson processes, renewals and Markov "
-        "chains before exploring stopping rules and Brownian bridges.",
+        "How long will the next customer wait? Follow arrivals, service and workload "
+        "through ten chapters. Derive conditional Poisson counts, compare queues, "
+        "and find when a Brownian bridge has the greatest variance.",
     ),
 }
 

@@ -16,6 +16,8 @@ Select a **book title** below to open its Verso page. Study mode in Years 3 and 
 
 [Calculus II](https://aitobit.github.io/math-books/read/calculus/) pairs [194 formal results](https://aitobit.github.io/math-books/verification/Calculus/) with English arguments. The [practice booklet](https://aitobit.github.io/math-books/read/calculus-practice/) links all 73 exercises to their solutions.
 
+[Review the 253-page Discrete Mathematics edition](reviews/Discrete-253-d92c705.md) for proof directions, edge cases and worked revisions. The [earlier 213-page audit](reviews/Discrete-213-fd23d63.md) follows the pagination at `fd23d63`.
+
 [Page-by-page review of the 213-page Discrete Mathematics edition](reviews/Discrete-213-linear-edition.md)
 
 [Editorial reviews](reviews/README.md) cover all 428 pages of the two preceding editions of Discrete Mathematics and Calculus II.
@@ -50,9 +52,11 @@ The page reviews of [Physics](reviews/Physics.md) and [Discrete Mathematics](rev
 
 [Browse the proofs in The Complex Plane](https://aitobit.github.io/math-books/verification/ComplexPlane/). The first fourteen lessons work with Gaussian rationals and formal coefficients. The remaining lessons use the full complex field, from polar coordinates and the principal logarithm to the circle integral and Liouville’s theorem.
 
-The six courses contain **118 lessons, 618 named proofs and 362 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
+The six courses contain **130 lessons, 653 named proofs and 398 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises. See the [verification page](https://aitobit.github.io/math-books/MathBooks/Verification/) and the [proof index](Verification.md).
 
 [Finite Probability · course guide](Year%202/Semester%201/README.md#finite-probability) includes 62 pages, 22 lessons and 114 named proofs. Browse the [proof index](https://aitobit.github.io/math-books/verification/FiniteProbability/) or [download the standalone Lean project](https://aitobit.github.io/math-books/verification/FiniteProbability/FiniteProbability.zip).
+
+[Linear Optimization](https://aitobit.github.io/math-books/read/linear-optimization/) develops 25 lessons from the first feasible plan to matrix duality, transportation, network flows and integer constraints. Browse the [74 proofs](https://aitobit.github.io/math-books/verification/LinearOptimization/) or [download the standalone Lean project](https://aitobit.github.io/math-books/verification/LinearOptimization/LinearOptimization.zip).
 
 ### [Semester 1](Year%202/Semester%201)
 
@@ -97,6 +101,8 @@ In [Numerical Analysis](https://aitobit.github.io/math-books/read/numerical/), f
 
 [Smooth Manifolds](https://aitobit.github.io/math-books/read/smooth-manifolds/) follows the velocity of a curve through 22 chapters on charts, flows, forms and symmetry. The [declaration index](https://aitobit.github.io/math-books/verification/SmoothManifolds/) distinguishes 117 proofs from 19 definitions and constructions. Each chapter pairs an English argument with its complete Lean source.
 
+[Stochastic Processes](https://aitobit.github.io/math-books/read/stochastic-processes/) follows arrivals, service and waiting through ten chapters. The [proof index](https://aitobit.github.io/math-books/verification/StochasticProcesses/) links 106 named results and 13 definitions to their source lines and axiom dependencies. See the page reviews of [Stochastic Processes](reviews/Stochastic-Processes-39.md) and [Discrete Mathematics](reviews/Discrete-Mathematics-213.md) for the editions reviewed and their original pagination.
+
 [Semester 1](Year%204/Semester%201)
 
 ### [Semester 2](Year%204/Semester%202)
@@ -120,7 +126,7 @@ The second edition of [Nonlinear Dynamics and Chaos](https://aitobit.github.io/m
 
 The [Verso library](MathBooks.lean) contains 34 books and practice volumes. The [chapter index](CHAPTERS.md) links each chapter to its reader and Lean source. The four Year 4 volumes with offline study projects pair each numbered result with an English argument and a checked Lean declaration. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
-The five additional Year 4 courses include 339 named proofs and 53 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
+For the five additional Year 4 courses, see the [chapter index](CHAPTERS.md) and [declaration reports](https://aitobit.github.io/math-books/year4-axioms.json). Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
 ## Build the web edition
 
@@ -223,14 +229,16 @@ python tools/build.py
 
 [The declaration report](Year%201/Semester%202/physics/verification.json) records the source lines, printed listings and axiom dependencies. Running the check without `--update` compares the working edition against that report.
 
-### Rebuild the Year 2 PDFs
+### Rebuild Linear Optimization on its own
 
-For Analysis on Manifolds, follow the [XeLaTeX build](Year%202/Semester%201/manifolds/README.md). For the other five courses install ReportLab 4.4.9 and put the regular and semibold TTFs of Source Sans 3 and Source Serif 4, plus JuliaMono Regular, in a font directory. The filenames are listed in [the typesetter](tools/print_year2.py). Then run
+Use the [Verso manuscript](MathBooks/LinearOptimization.lean) for the English lessons and the checked proofs. The print tool needs the Year 2 fonts listed above. Generate the PDF and page map first, then refresh both linked indexes.
 
 ~~~sh
-python tools/print_year2.py --fonts /path/to/fonts
-python tools/year2.py --update
-python tools/build.py
+python3 tools/print_year2.py --fonts /path/to/fonts LinearOptimization
+python3 tools/catalog.py
+python3 tools/year2.py --update
+python3 tools/optimization_site.py
+python3 tools/build.py
 ~~~
 
-Review the page links and the proof index after a change. The ordinary web build uses the committed PDFs and does not require fonts or ReportLab.
+For a quick check with the pinned Lean release, run `lean -Ddoc.verso=true MathBooks/LinearOptimization.lean`. The online lesson downloads include all earlier lessons so that every file has the definitions and proofs it uses.

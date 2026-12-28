@@ -4,11 +4,11 @@ This inventory covers named theorems in the opening manuscript. The section colu
 
 ## Scope of this check
 
-Declaration presence and kernel checks do not establish that every written argument is represented or that every prose statement has exactly the same hypotheses. The new preservation examples were checked directly against their accompanying prose, as were quantifier duality and the isolated-vertex exercise. The earlier prose still needs a statement-by-statement coverage review, as do the separate study edition and its exercises. The opening manuscript and the study edition do not constitute a complete proof-by-proof edition of the volume.
+Declaration presence and kernel checks do not establish that every written argument is represented or that every prose statement has exactly the same hypotheses. The homomorphism preservation theorem, its closed-sentence corollary and both new exercises were matched to their prose statements. Earlier checks also matched the embedding preservation examples, quantifier duality, and the isolated-vertex exercise. The earlier prose still needs a statement-by-statement coverage review, as do the separate study edition and its exercises. The opening manuscript and the study edition do not constitute a complete proof-by-proof edition of the volume.
 
 | Prose section | Lean declaration | Standard axioms |
 | --- | --- | --- |
-| An injective edge-preserving map | [`identity_preserves_edges_without_reflecting`](../../../MathBooks/ModelTheory.lean#L61) | None |
+| What does an embedding preserve? | [`identity_preserves_edges_without_reflecting`](../../../MathBooks/ModelTheory.lean#L61) | None |
 | From atomic observations to formulas | [`quantifierFree_iff`](../../../MathBooks/ModelTheory.lean#L115) | None |
 | The boundary at existential quantifiers | [`source_has_no_successor`](../../../MathBooks/ModelTheory.lean#L159) | None |
 | The boundary at existential quantifiers | [`image_has_successor`](../../../MathBooks/ModelTheory.lean#L164) | propext |
@@ -72,3 +72,7 @@ Declaration presence and kernel checks do not establish that every written argum
 | When quantifiers alternate | [`everyVertexHasSuccessor_holds_iff`](../../../MathBooks/ModelTheory.lean#L1963) | Classical.choice, Quot.sound, propext |
 | Truth can fail when the graph grows | [`successor_truth_can_fail_in_extension`](../../../MathBooks/ModelTheory.lean#L1992) | Classical.choice, Quot.sound, propext |
 | Exercise: truth can fail when the graph shrinks | [`successor_truth_can_fail_in_subgraph`](../../../MathBooks/ModelTheory.lean#L2029) | Classical.choice, Quot.sound, propext |
+| Positive existential formulas | [`ScopedGraphFormula.PositiveExistential.eval_of_hom`](../../../MathBooks/ModelTheory.lean#L2099) | Quot.sound, propext |
+| Positive existential formulas | [`GraphSentence.holds_of_hom_of_positiveExistential`](../../../MathBooks/ModelTheory.lean#L2124) | Quot.sound, propext |
+| Exercises and solutions | [`twoEdgeWalk_holds_of_hom`](../../../MathBooks/ModelTheory.lean#L2154) | Quot.sound, propext |
+| Exercises and solutions | [`loop_truth_need_not_reflect_along_hom`](../../../MathBooks/ModelTheory.lean#L2176) | propext |

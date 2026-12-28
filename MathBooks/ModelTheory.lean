@@ -2038,4 +2038,147 @@ theorem successor_truth_can_fail_in_subgraph :
   · intro h
     exact source_has_no_successor ((everyVertexHasSuccessor_holds_iff _).mp h ())
 
+
+/-!
+# What survives a graph homomorphism?
+
+An embedding compares the edge relations in both directions and
+keeps distinct vertices distinct. Sometimes an application asks
+for less. To show that there is a directed walk of length two,
+we only need each of its two edges to remain an edge. The map
+may identify vertices, and the image graph may have edges absent
+from the original graph.
+
+A graph homomorphism is a function on vertices taking every edge
+to an edge. Every embedding is a homomorphism: use the
+source-to-target direction of the edge equivalence. For example,
+the arrow graph maps to a single vertex with a loop. The two ends
+of its edge become the endpoints of that loop.
+
+## Positive existential formulas
+
+In our graph language, take the fragment built from equality and
+edge atoms using conjunction and existential quantification. We
+call these formulas positive existential here. The fragment
+contains no disjunction because we are working with conjunctive
+queries. A walk of length two is an example; a requirement that
+the three vertices be distinct would need negated equality.
+
+**Theorem.** Let a graph homomorphism carry an assignment to a
+target graph. Any formula in this fragment that holds at the
+source assignment also holds at the transported assignment.
+
+**Proof.** Induct on the fragment derivation. Equality is carried
+forward by applying the map to both sides. The edge case is
+exactly the homomorphism property. For a conjunction use
+induction on both clauses. At an existential binder take the image
+of a source witness. Extending the assignment and then applying
+the map agrees with applying the map first and extending it by
+the image witness, by the assignment lemma in the chapter on
+closed sentences. Induction now gives truth of the body.
+-/
+
+structure DigraphHom (G : Digraph.{u}) (H : Digraph.{v}) where
+  map : G.Carrier → H.Carrier
+  map_edge : ∀ {x y}, G.edge x y → H.edge (map x) (map y)
+
+def Embedding.toDigraphHom {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) : DigraphHom G H where
+  map := f.map
+  map_edge h := (f.edge_iff _ _).mpr h
+
+inductive ScopedGraphFormula.PositiveExistential :
+    {n : Nat} → ScopedGraphFormula n → Prop
+  | eq {n} (i j : Fin n) : PositiveExistential (.eq i j)
+  | edge {n} (i j : Fin n) : PositiveExistential (.edge i j)
+  | conj {n} {p q : ScopedGraphFormula n} :
+      PositiveExistential p → PositiveExistential q → PositiveExistential (.conj p q)
+  | ex {n} {p : ScopedGraphFormula (n + 1)} :
+      PositiveExistential p → PositiveExistential (.ex p)
+
+theorem ScopedGraphFormula.PositiveExistential.eval_of_hom
+    {G : Digraph.{u}} {H : Digraph.{v}} (f : DigraphHom G H)
+    {n : Nat} {p : ScopedGraphFormula n} (hp : p.PositiveExistential)
+    (s : Fin n → G.Carrier) :
+    p.eval G s → p.eval H (fun i => f.map (s i)) := by
+  induction hp with
+  | eq i j => exact congrArg f.map
+  | edge i j => exact f.map_edge
+  | conj hp hq ihp ihq =>
+    rintro ⟨h1, h2⟩
+    exact ⟨ihp s h1, ihq s h2⟩
+  | ex hp ih =>
+    rintro ⟨x, hx⟩
+    refine ⟨f.map x, ?_⟩
+    rw [← map_scoped_extend f.map s x]
+    exact ih (Fin.cases x s) hx
+
+/-!
+**Corollary.** Truth of a positive existential sentence is
+preserved by a homomorphism. Apply the theorem in context zero.
+The image of the empty assignment is the empty assignment:
+if the two functions differed, there would have to be a slot
+where they differ, but there are no slots.
+-/
+
+theorem GraphSentence.holds_of_hom_of_positiveExistential
+    {G : Digraph.{u}} {H : Digraph.{v}} (f : DigraphHom G H)
+    {p : GraphSentence} (hp : p.PositiveExistential) (h : p.holds G) :
+    p.holds H := by
+  have eqEnv : (fun i : Fin 0 => f.map (Fin.elim0 i)) =
+      (Fin.elim0 : Fin 0 → H.Carrier) := by
+    funext i
+    exact Fin.elim0 i
+  have target := hp.eval_of_hom f Fin.elim0 h
+  rw [eqEnv] at target
+  exact target
+
+/-!
+## Exercises and solutions
+
+**Exercise 1.** Express the existence of a directed walk of
+length two as a closed formula in the fragment and show that
+the property is preserved by every graph homomorphism.
+
+**Solution.** Bind the start, middle and end vertices in that
+order. At the matrix they occupy slots two, one and zero,
+respectively. Conjoin the edge from two to one and the edge
+from one to zero. This matrix belongs to the fragment by the two
+edge rules and the conjunction rule. Apply the existential rule
+three times and use the closed-sentence corollary.
+-/
+
+def twoEdgeWalk : GraphSentence :=
+  .ex (.ex (.ex (.conj (.edge 2 1) (.edge 1 0))))
+
+theorem twoEdgeWalk_holds_of_hom {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : DigraphHom G H) (h : twoEdgeWalk.holds G) : twoEdgeWalk.holds H :=
+  GraphSentence.holds_of_hom_of_positiveExistential f
+    (.ex (.ex (.ex (.conj (.edge 2 1) (.edge 1 0))))) h
+
+/-!
+**Exercise 2.** Find a homomorphism along which truth of a
+positive existential sentence fails to reflect.
+
+**Solution.** Map both vertices of the arrow graph to the
+single vertex of the loop graph. The target loop witnesses
+the sentence saying that a loop exists. In the arrow graph
+an edge must start at false and end at true. If an edge were
+a loop, its source and target would be equal, forcing false
+to equal true. The witness therefore has no counterpart in the
+source, even though the homomorphism reaches every target vertex.
+-/
+
+def arrowCollapse : DigraphHom arrow oneLoop where
+  map _ := ()
+  map_edge _ := True.intro
+
+theorem loop_truth_need_not_reflect_along_hom :
+    loopSentence.PositiveExistential ∧ loopSentence.holds oneLoop ∧
+      ¬ loopSentence.holds arrow := by
+  refine ⟨.ex (.edge 0 0), ⟨(), True.intro⟩, ?_⟩
+  rintro ⟨x, hx⟩
+  have impossible : false = true := hx.1.symm.trans hx.2
+  cases impossible
+
 end MathBooks.ModelTheory

@@ -1420,7 +1420,76 @@ theorem loop_conditional_valid (G : Digraph.{u}) :
   exact ((graphEntails_deduction (fun _ => False) loopSentence vertexSentence).mp
     consequence) G (fun _ h => h.elim)
 
+
+/-!
+## Finding countermodels by adding a negation
+
+A theory is satisfiable if some graph models it. In this section all
+graphs are taken from a fixed carrier universe. An unsatisfiable theory
+entails every sentence, since there is no model in which any conclusion
+could fail. Thus an entailment may hold for two different reasons:
+its models force the conclusion, or there are no models at all.
+
+To test whether T entails p, add the negation of p to T. Any model of
+the enlarged theory is exactly a countermodel to the original
+entailment. Indeed, the enlarged theory requires each sentence of T
+and also the negation of p. Conversely, a model of T in which p is
+false satisfies that extra requirement.
+
+**Proof of the entailment criterion.** If T entails p, a model of the
+enlargement would satisfy both p and its negation. If the enlargement
+is unsatisfiable, take any model of T. Assuming p false in that model
+would produce a model of the enlargement. Classical reasoning then
+gives p. The proof therefore separates the construction of a
+countermodel from the classical step that rules out failure.
+-/
+
+def GraphSatisfiable (T : GraphSentence → Prop) : Prop :=
+  ∃ G : Digraph.{u}, GraphModels G T
+
+theorem graphEntails_iff_unsatisfiable_negation (T : GraphSentence → Prop)
+    (p : GraphSentence) :
+    GraphEntails.{u} T p ↔
+      ¬ GraphSatisfiable.{u} (fun r => T r ∨ r = .neg p) := by
+  constructor
+  · intro entails ⟨G, enlarged⟩
+    have hp := entails G (fun r hr => enlarged r (Or.inl hr))
+    have hn : ¬ p.holds G := enlarged (.neg p) (Or.inr rfl)
+    exact hn hp
+  · intro impossible G model
+    apply Classical.byContradiction
+    intro hn
+    apply impossible
+    refine ⟨G, ?_⟩
+    intro r hr
+    rcases hr with hr | rfl
+    · exact model r hr
+    · exact hn
+
+/-!
+**Exercise.** In the universe of ordinary small types, show that
+requiring a vertex and forbidding loops gives a satisfiable theory.
+Explain why the same example cannot satisfy a requirement that every
+vertex carry a loop.
+
+**Solution.** Use the graph with a single isolated vertex. Its carrier
+contains the unique element of the unit type, so the vertex sentence
+holds. By definition its edge relation is always false, so a loop
+witness is impossible. A requirement that every vertex carry a loop
+would in particular require a loop at that unique vertex.
+-/
+
+theorem vertex_and_no_loop_satisfiable :
+    GraphSatisfiable.{0} (fun r => r = vertexSentence ∨ r = .neg loopSentence) := by
+  refine ⟨isolated, ?_⟩
+  intro r hr
+  rcases hr with rfl | rfl
+  · exact (vertexSentence_holds_iff isolated).mpr ⟨()⟩
+  · intro h
+    obtain ⟨x, hx⟩ := (loopSentence_holds_iff isolated).mp h
+    exact hx
+
 end MathBooks.ModelTheory
 
-#print axioms MathBooks.ModelTheory.graphEntails_deduction
-#print axioms MathBooks.ModelTheory.loop_conditional_valid
+#print axioms MathBooks.ModelTheory.graphEntails_iff_unsatisfiable_negation
+#print axioms MathBooks.ModelTheory.vertex_and_no_loop_satisfiable

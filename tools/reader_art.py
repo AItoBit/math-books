@@ -15,7 +15,7 @@ COLORS = ("214d58", "91422d", "233f6b", "396051", "773645",
           "81432f", "295768", "3e5b3e", "3f467b")
 
 
-def illustration(module):
+def illustration(module, research=False):
     art = []
     rng = Random(module)
 
@@ -192,6 +192,84 @@ def illustration(module):
         else:
             line([(47, 224), (203, 61), (356, 212)], FOIL, 3)
             dot((203, 61), 7)
+    elif module == "F15":
+        for j in range(12):
+            center = polar(j*pi/6, 70)
+            curve(lambda t: polar(t*2*pi, 70, *center))
+            dot(center, 4)
+        curve(lambda t: polar(t*2*pi, 140), color=FOIL, width=3)
+    elif module == "F16":
+        for j in range(9):
+            for k in range(9):
+                point = (72+j*32, 288-k*32)
+                dot(point, 6 if j == k else 3, FOIL if j == k else CREAM, 1 if j <= k else .4)
+            line([(72+j*32, 288), (72+j*32, 32)], opacity=.4)
+            line([(72, 32+j*32), (328, 32+j*32)], opacity=.4)
+        line([(72, 288), (328, 32)], FOIL, 3)
+    elif module in {"F17", "F20"}:
+        spans = [(33, 367)]
+        for j in range(6):
+            y = 35+50*j
+            children = []
+            for left, right in spans:
+                mid = (left+right)/2
+                cut = (right-left)/(3 if module == "F17" else 2)
+                for a, b in ((left, left+cut), (right-cut, right)):
+                    if j < 5:
+                        line([(mid, y), ((a+b)/2, y+50)], CREAM, 1.6, .52)
+                    children.append((a, b))
+                if module == "F17":
+                    line([(left, y), (right, y)], FOIL, 6)
+                else:
+                    dot((mid, y), 8-j, FOIL if left == 33 else CREAM)
+            spans = children
+    elif module == "F18":
+        for j in range(-8, 9):
+            curve(lambda t: (42+316*t, 170+13*j-105*(2*t-1)**2*(j/9+.5)))
+        for j in range(-4, 5):
+            dot((200+39.5*j, 170-52.5*(j/4)**2), 5)
+    elif module == "F19":
+        for j in range(10):
+            for k in range(10):
+                x, y = 74+j*28, 34+k*28
+                line([(x-9, y), (x+9, y)], FOIL if j >= k else CREAM, 16, .85 if j >= k else .23)
+    elif module == "F21":
+        for j in range(15):
+            y = 160
+            points = [(32, y)]
+            for k in range(48):
+                y = min(290, max(30, y+rng.choice([-12, 12])))
+                points.append((39+7*k, y))
+            line(points, FOIL if j == 14 else CREAM, 3 if j == 14 else 1.3, 1 if j == 14 else .46)
+        dot(points[-1], 6)
+    elif module == "F22":
+        for j in range(8):
+            x, y = 35+19*j, 32+15*j
+            line([(x,y), (400-x,y), (400-x,320-y), (x,320-y), (x,y)], FOIL if j%3 == 0 else CREAM, 2)
+        dot((200,160), 6)
+    elif module == "F23":
+        for i in range(17):
+            curve(lambda t: (200+144*cos(2*pi*t), 160+(30+i*6)*sin(2*pi*t)),
+                  color=FOIL if i%8 == 0 else CREAM)
+        dot((56,160), 7)
+        dot((344,160), 7)
+    elif module in {"F24", "F25", "A12"}:
+        rows = {"F24": [1, 4, 7, 3, 1], "F25": [4, 2, 1, 2, 4], "A12": [1, 3, 6, 3, 1]}[module]
+        last = []
+        for i, n in enumerate(rows):
+            points = [(200+(j-(n-1)/2)*min(100, 310/n), 35+62*i) for j in range(n)]
+            for k, p in enumerate(last):
+                for j, q in enumerate(points):
+                    if module != "F25" or j == k//2 or k == j//2:
+                        line([p, q], FOIL if k == 0 else CREAM, 1.9)
+            for point in points:
+                dot(point, 7, FOIL if i%2 == 0 else CREAM)
+            last = points
+    elif research:
+        lobes = rng.randint(3, 8)
+        for i in range(10):
+            curve(lambda t: polar(2*pi*t, 104+37*sin(2*pi*t*lobes+i*.3)),
+                  color=FOIL if i == 0 else CREAM)
     else:
         raise ValueError(f"Missing illustration for {module}")
     return "".join(art)
@@ -200,6 +278,9 @@ def illustration(module):
 def cover(book, position):
     """Make a standalone, resizable front cover for both HTML and EPUB."""
     title = book["short"]
+    research = "target" in book
+    badge = escape(book["module"]) if research else f"{position:02}"
+    caption = "RESEARCH   /   WORKING DRAFT" if research else f"YEAR {book['year']}   /   SEMESTER {book['semester']}"
     color = "#" + COLORS[(position-1) % len(COLORS)]
     lines = []
     for word in title.split():
@@ -221,10 +302,10 @@ def cover(book, position):
 <g fill="{CREAM}" font-family="Georgia, serif">
 <g font-family="Arial, sans-serif" font-weight="bold" letter-spacing="3.1">
 <text x="44" y="58" font-size="16">MATH BOOKS</text>
-<text x="438" y="58" font-size="19" text-anchor="end" fill="{FOIL}">{position:02}</text>
+<text x="438" y="58" font-size="19" text-anchor="end" fill="{FOIL}">{badge}</text>
 </g>
 <path d="M44 79 H436 M44 597 H436" stroke="{CREAM}" opacity=".57"/>
-<g transform="translate(40 85)" stroke-linejoin="round" stroke-linecap="round">{illustration(book["module"])}</g>
+<g transform="translate(40 85)" stroke-linejoin="round" stroke-linecap="round">{illustration(book["module"], research)}</g>
 <g font-weight="bold">{label}</g>
-<text x="44" y="637" font-size="16" letter-spacing="2.8" font-family="Arial, sans-serif">YEAR {book['year']}   /   SEMESTER {book['semester']}</text>
+<text x="44" y="637" font-size="16" letter-spacing="2.8" font-family="Arial, sans-serif">{caption}</text>
 </g></svg>'''

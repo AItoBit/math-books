@@ -78,9 +78,14 @@ article{grid-template-columns:3.3em 1fr;gap:.35rem}aside{grid-column:2}nav butto
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const {volumes, books, projects, paths, levels, shelves} = JSON.parse($("data").textContent);
+const {volumes, books, projects, paths, levels, shelves, research} = JSON.parse($("data").textContent);
 const labels = ["Elementary", "Middle school", "High school", "Undergraduate", "Graduate / master's", "Research"];
 const label = level => labels[levels.indexOf(level)];
+for (const [code, book] of Object.entries(research)) {
+  books[code] = book;
+  volumes[code].books.push(code);
+}
+const draftLabel = book => "Research draft · " + book.pages + " / " + book.target + " pages";
 const topics = Object.values(volumes);
 for (const level of levels) $("level").add(new Option(label(level), level));
 for (const [code, name] of Object.entries(shelves)) $("shelf").add(new Option(code+" · "+name, code));
@@ -112,7 +117,8 @@ function readingOrder(v) {
 function folder(parent, record) {
   const a = create("a", "GitHub folder ↗", parent);
   a.className = "folder";
-  a.href = "https://github.com/AItoBit/math-books/tree/main/library/" + record.folder;
+  a.href = "https://github.com/AItoBit/math-books/tree/main/" +
+    (research[record.code] ? "curriculum/06-research/" + record.code : "library/" + record.folder);
 }
 function formats(parent, book) {
   const group = create("div", "", parent);
@@ -146,6 +152,7 @@ function topic(v) {
   folder(body, v);
   for (const key of v.books) {
     create("a", books[key].title, side).href = books[key].href;
+    if (research[key]) create("small", draftLabel(books[key]), side);
     formats(side, books[key]);
   }
   if (!v.books.length) create("small", "No local book linked", side);
@@ -156,7 +163,7 @@ function show() {
   url.search = "";
   if (view !== "topics") url.searchParams.set("view", view);
   for (const id of view === "paths" ? ["path"] : ["search", "level", "shelf"]) {
-    if ($(id).value && !(view === "books" && id === "level")) url.searchParams.set(id, $(id).value);
+    if ($(id).value) url.searchParams.set(id, $(id).value);
   }
   try { history.replaceState(null, "", url); } catch {}
   $("result").replaceChildren();
@@ -185,9 +192,9 @@ function show() {
     message = $("result").childElementCount+" book ideas · Proposals for future writing";
   } else if (view === "books") {
     for (const [key, book] of Object.entries(books)) {
-      const codes = topics.filter(v => v.books.includes(key) && v.code.startsWith(s)).map(v => v.code);
+      const codes = topics.filter(v => v.books.includes(key) && (!l || v.level === l) && v.code.startsWith(s)).map(v => v.code);
       if (!codes.length || !matches(book.title, codes)) continue;
-      const [, side] = row(codes[0], book.title, "Related topics: "+codes.join(", "));
+      const [, side] = row(codes[0], book.title, research[key] ? draftLabel(book) : "Related topics: "+codes.join(", "));
       formats(side, book);
     }
     message = $("result").childElementCount+" available books";
@@ -205,7 +212,7 @@ function switchView(next, initial = false) {
     btn.setAttribute("aria-pressed", String(btn.dataset.view === next));
   $("filters").hidden = next === "paths";
   $("pick").hidden = next !== "paths";
-  $("level-label").hidden = next === "books";
+  $("level-label").hidden = false;
   $("search").value = $("level").value = $("shelf").value = "";
   $("path").selectedIndex = 0;
   if (initial) {

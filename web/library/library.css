@@ -302,3 +302,15 @@ summary::marker { font-size: .85em }
 .discrete-table :is(th,td) { text-align: left; padding: .5em .7em; border-bottom: 1px solid currentColor; }
 .discrete-table thead { background: #153449; color: white; }
 .discrete-table caption { font-size: .92em; padding: .5em 0; caption-side: bottom; text-align: left; }
+
+/* Research is a separate filter from the four degree years. */
+.library .tabs { flex-wrap: wrap; column-gap: clamp(.9rem,2.3vw,2.3rem); row-gap: 0 }
+.volume[data-year="research"] .byline { color: var(--accent); line-height: 1.5 }
+@media (max-width: 890px) {
+  .library .filters { align-items: stretch; flex-direction: column-reverse; gap: .25rem }
+  .library .search { width: 100% }
+  .library .tabs { justify-content: space-between; column-gap: .4rem }
+}
+@media (max-width: 379px) {
+  .library .tabs { justify-content: start; column-gap: 1.15rem }
+}

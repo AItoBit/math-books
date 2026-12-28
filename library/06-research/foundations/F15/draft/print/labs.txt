@@ -1,0 +1,197 @@
+A line hidden in two circles
+Cajori moves between a geometric condition and an equation. Follow the direction of that move. When does he explain how to get back from the algebra to every point of the original locus?
+Find all integer points equidistant from $(-2,0)$ and $(2,0)$. Can a squared-distance equation accidentally enlarge this locus?
+Both distances are nonnegative, so squaring preserves and reflects equality. The two squared distances have the same quadratic part. Subtracting leaves $8x=0$, hence $x=0$. Conversely the two squares agree for every $y$ on this line. The theorem records both directions after the conversion to squared distances.
+Using only the implication toward $x=0$ would also be consistent with an empty locus. The reverse implication certifies that every point on the proposed line works.
+---
+An increment survives cancellation
+Find the place where the text divides by a symbol printed as zero. Separate the exact polynomial identity from the claim about what happens as the increment vanishes.
+Expand the change in $x^3$ under translation by $h$. Keep the remainder and show exactly where division would enter a calculus argument.
+Distributivity produces three terms containing one $h$, three containing two, and one containing three. The constant term cancels. Factoring one copy of $h$ proves the statement even at $h=0$. Over the reals the quotient for $h\ne0$ is $3x^2+3xh+h^2$. Its limit at zero is $3x^2$ by continuity.
+The Lean proof treats the polynomial identity over the integers. The limit uses a topology and an additional argument. Replacing $h$ by zero before cancellation loses the coefficient we seek.
+---
+Summing before taking a limit
+Watch the switches between calculation with finitely many terms and claims about infinite expansions. Find a passage where an extra justification would be needed to take a limit.
+If $T_n=1+\cdots+n$, prove $2T_n=n(n+1)$ without dividing by two.
+Start with $T_0=0$. Adding the next term to each of two copies contributes $2(n+1)$. Thus the induction hypothesis transforms the new total into $n(n+1)+2(n+1)=(n+1)(n+2)$. The recursive definition tells Lean exactly which sum to unfold.
+Pairing an increasing row with a decreasing row gives a second proof. All $n$ columns have sum $n+1$. This explains the factor two geometrically and also handles the empty row.
+---
+Two drawings of one point
+Descriptive geometry has an inverse problem. Ask which measurements survive a projection, then ask which of the surviving data can be matched across drawings.
+A front view records $(x,y)$ and a side view records $(y,z)$. Can two different triples produce the same ordered pair of views?
+Equality of the front pairs gives equality of the first two coordinates. The side pairs give the last two. Coordinatewise equality reconstructs the triples. The proof works even for three different coordinate types, since no metric information is involved.
+For existence, the copies of $y$ must agree. The views $(2,3)$ and $(4,5)$ cannot come from any point. The theorem proves uniqueness given the points, leaving that compatibility question separate.
+---
+A potential on a grid
+Look for the occurrence of the potential equation. What kind of measurement would be sufficient to test a proposed solution locally if all observations lay on an integer grid?
+For $f(x,y)=x^2-y^2$, show that the sum at the four axial neighbours equals four times the central value.
+A symmetric pair in the horizontal direction contributes $2f(x,y)+2$. The vertical pair contributes $2f(x,y)-2$. Their offsets cancel. This is a discrete analogue of the cancellation of the two pure second derivatives.
+Replace the minus sign with a plus sign. The offsets now add to four. A plot with circular symmetry can therefore fail the mean-value test, while a saddle passes.
+---
+Dating a beginning
+Smith deliberately chooses the boundaries of his subject. Read his opening definition twice, once as a reader of pure mathematics and once as a historian of instruments.
+A catalogue includes events on or after its opening year. If $a\le e<b$, what changes when the opening year moves from $a$ to $b$?
+Membership in the first list follows from the left inequality. Membership in the second would put $b$ at or before $e$, contradicting the right inequality. The result formalizes the selection rule alone. It cannot choose the historically useful boundary.
+Try $a=1600$, $e=1637$ and $b=1700$, using the publication of Descartes's \emph{La Géométrie}. A work can disappear from a catalogue even though the evidence about its date is unchanged.
+---
+A residue obstruction
+Smith arranges many results by author. Rearrange a paragraph by proof technique, beginning with the information that is lost when an integer is replaced by its remainder.
+Determine the possible residues of natural-number squares modulo four.
+Write $n=2q+r$ where $r$ is zero or one. Expansion gives $n^2=4(q^2+qr)+r^2$. The first term vanishes modulo four. Both answers occur, at zero and at one.
+In the code the equality from division is rewritten only on the left. A global rewrite would also replace the occurrences inside $q$ and $r$, creating a harder expression for no mathematical gain.
+---
+A rational candidate for a radical
+Smith groups several constructions of the real numbers around 1872. Compare the question of constructing a number system with that of ruling out one representation inside a smaller system.
+Show that $m^2=2n^2$ is impossible if at least one of $m,n$ is odd.
+An odd $m$ gives an odd square, impossible on the right. For odd $n$ the right side is two modulo four, excluded by the previous laboratory. A positive rational representation of $\sqrt{2}$ in lowest terms would supply just such a pair.
+The premise is weaker than coprimality. For example $(3,9)$ satisfies the premise. Lean uses the obstruction for every pair in that larger class. The passage from an arbitrary rational to a reduced fraction is separate.
+---
+Multiplication turns into length
+When Smith introduces modulus and direction, try to recover their algebraic content without choosing a branch for an angle. Which part survives over the integers?
+Prove the product of two sums of two squares is again a sum of two squares. Supply the two new coordinates.
+Take $ac-bd$ and $ad+bc$, the real and imaginary parts of a product. The cross terms in their squares are opposite. The four remaining terms group into the claimed product. Squared length avoids any need for square roots in the code.
+With $(a,b)=(1,2)$ and $(c,d)=(2,3)$ the answer is $(-4,7)$. Its squared length is $65=5\cdot13$. Changing the sign convention in just one coordinate would spoil the cancellation.
+---
+The order of two turns
+Read the discussion of abandoned algebraic laws with a specific question in mind. What operation could retain an inverse and an identity while failing to commute?
+Let $I$ rotate the first two coordinates by a quarter turn and $J$ rotate the last two. Find a vector on which their two compositions differ.
+At $(1,0,0)$ the map $J$ acts trivially, so applying $I$ second yields $(0,1,0)$. Applying $I$ first gives that same intermediate vector, which $J$ takes to $(0,0,1)$. Equality of functions would imply equality on this input.
+This is an example in the rotation group. It illustrates the order issue behind quaternion multiplication without identifying rotations with individual quaternions.
+---
+Coefficients forget the ordering
+At which point in Smith's account does the question change from locating roots to describing what can be known about them without solving the equation?
+Show that the sum and product of two integers determine the coefficients of the monic quadratic they generate.
+Multiplying $(x-r)(x-s)$ gives $x^2-rx-sx+rs$. Group the middle terms. Interchanging $r$ and $s$ fixes both coefficients. Substituting either value for $x$ gives a zero directly from the factored form.
+With $r=s$ the same identity produces a repeated root. A method that divides by $r-s$ along the way would require a separate argument for that case.
+---
+One inverse or two
+In a permutation calculation the order of composition matters. Write a letter beside each of Smith's operations indicating which input it acts on first.
+Suppose $g$ undoes $f$ on the left and $h$ undoes $f$ on the right. Prove the two inverse candidates agree everywhere.
+Fix $x$. The right inverse law lets us replace $x$ in $g(x)$ by $f(h(x))$. The left inverse law at $h(x)$ then simplifies the result to $h(x)$. Function extensionality assembles the pointwise equalities.
+No finiteness assumption is used. On natural numbers the successor has a left inverse given by truncated predecessor, yet it has no right inverse since zero is missing from its image.
+---
+Area survives a row operation
+Track the passage from a recipe for solving simultaneous equations to the treatment of the determinant as an object with its own transformation laws.
+Add $t$ times the second row of a two-by-two matrix to the first. Prove that the signed determinant stays fixed.
+Expand $(a+tc)d-(b+td)c$. The two extra products are $tcd$ and $tdc$ with opposite signs. Commutativity cancels them. The proof also works when the determinant is zero.
+If both rows are changed simultaneously by adding the other original row, they become identical. That operation has determinant zero and cannot be justified by two successive applications of this lemma.
+---
+An invariant under translation
+The word quantic is an older term for a homogeneous polynomial. Dehomogenize a binary quadratic by setting its second variable to one and track a change of origin.
+Show that the discriminant of $ax^2+bx+c$ survives the substitution $x=u+t$.
+The three new coefficients in descending order are $a$, $2at+b$ and $at^2+bt+c$. In the discriminant the terms in $t^2$ cancel, as do those in $t$. Only $b^2-4ac$ remains.
+The identity is polynomial, so it remains valid at $a=0$. The usual interpretation in terms of two quadratic roots requires the leading coefficient to be nonzero.
+---
+An index off by one
+Check Smith's formula for the gamma integral at small positive integers. Historical texts reward numerical checks even when the surrounding discussion is entirely qualitative.
+Define the positive integer values $G(n+1)=n!$. Show that $G(n+2)=(n+1)G(n+1)$ and find a value where $G(n)$ differs from $n!$.
+Unfold the definitions. Both sides reduce to the same product, which is why reflexivity suffices. At $n=3$ the values are $2$ and $6$. Analytically, integration by parts lowers the exponent by one and gives the missing shift.
+The zero entry is an arbitrary totalization for this discrete model. The integral diverges at zero. The Lean theorem concerns positive arguments throughout.
+---
+One initial condition
+A differential equation can prescribe change without prescribing position. Locate the extra information a historical solution uses to pick one member of a family.
+Two integer sequences start together and have equal forward differences at every time. Show they coincide.
+At zero use the shared initial condition. Suppose the values at $n$ agree. Each next value is its current value plus its increment, so the next values agree. Induction gives equality at every time, then function extensionality gives equality of sequences.
+Dropping the initial value leaves the constant sequences zero and one as a counterexample. This argument uses a discrete clock. A continuous uniqueness theorem needs its own hypotheses.
+---
+Keep the last term
+Where Smith speaks of the scientific investigation of a series, ask which remainder had previously been discarded and under what assumptions it actually vanishes.
+For the first $n$ powers beginning with $1$, prove the finite geometric identity even when the ratio is one.
+The empty sum gives zero on both sides. Adding $x^n$ changes the product by $x^n-x^{n+1}$. The old remainder cancels exactly, exposing the next one. At $x=1$ the identity reduces to $0=0$.
+Division by $1-x$ would lose that case. For a real ratio with absolute value less than one a separate limit argument removes $x^n$. Lean checks the finite identity over the integers.
+---
+Factoring through an absolute value
+Many classifications of functions begin by finding inputs that the function cannot distinguish. Try this first with the two signs of an integer.
+If $f$ has the same value at $x$ and $-x$, prove that it can be evaluated as a function of the natural number $|x|$.
+For a natural $k$, let $g(k)$ be $f$ evaluated at its nonnegative integer representative. Nonnegative inputs need no argument. A negative integer has the form $-(k+1)$, and evenness replaces it by $k+1$. This defines a single function on all the sign classes.
+Conversely $|x|=|-x|$ makes every such composite even. The construction is a small example of descending a function to a quotient.
+---
+A least-squares identity
+Smith moves from games of chance to errors of observation. Find where a probabilistic explanation is being offered for a rule that can also be derived by algebra.
+Two observations are $a$ and $b$. Split twice the sum of squared residuals at a proposed fit $t$ into a fixed term and a square that depends on $t$.
+Expansion gives $(a-b)^2+(2t-a-b)^2$. For real inputs the second square is smallest precisely at the mean. For integer inputs and odd $a+b$, the closest attainable values of $2t-a-b$ are $-1$ and $1$, so the two nearest integers tie.
+With observations $2$ and $5$, the fits $3$ and $4$ each cost five. The Lean identity is exact. Choosing a domain is what changes the optimization conclusion.
+---
+A line through a known point
+Recover a parametrization by starting at a known point, drawing a variable line through it and looking for a second intersection. Account for the point the parameter misses.
+Show that $(1-t^2,2t,1+t^2)$ satisfies the Pythagorean equation for every integer $t$.
+Expanding the first square produces $-2t^2$, which combines with $4t^2$ to give $2t^2$. The result is the square of $1+t^2$. Dividing both coordinates by this positive number yields a rational point on the unit circle.
+The line $y=t(x+1)$ recovers the formula. It misses $(-1,0)$ as a second point for every finite slope. Integer slopes alone also miss rational points such as $(3/5,4/5)$.
+---
+Projective coordinates
+When a construction is described through lines, check whether its answer depends on the representative chosen for a point. Where does a zero coordinate cause trouble?
+A proportionality test for $(a,b)$ and $(c,d)$ is $ad=bc$. Prove that rescaling the first pair preserves the test.
+Associativity moves the scalar outside each product. Replace $ad$ with $bc$ and the two sides coincide. No division occurs, so the identity survives even when one coordinate vanishes.
+At $k=0$ the output pair is zero, which cannot represent a projective point. The implication still holds as algebra. For a genuine projective rescaling impose $k\ne0$ and start with a nonzero pair.
+---
+The midpoint in a square
+Try to express a geometric equality twice, once by comparing triangles and once by writing vectors from the midpoint. Which terms encode the choice of origin?
+Prove $(a+b)^2+(a-b)^2=2(a^2+b^2)$ and explain its planar interpretation.
+Expand the two squares. Their mixed terms have opposite signs. Apply the resulting identity separately to both coordinates of two planar vectors and add. The squared lengths of the two diagonals of a parallelogram sum to twice the sum of the squared lengths of adjacent sides.
+If $a$ is the vector from a midpoint to a vertex and $\pm b$ are the half-base vectors, the same equation gives the median formula for a triangle.
+---
+Parallel within a family
+Before changing an axiom, name the objects over which it quantifies. Restricting the class of lines can make a difficult geometric statement look automatic.
+Within the family $y=x+b$, show that two graphs on the integer grid have no common point precisely when their intercepts differ.
+If the intercepts agree then the two values at zero agree. Conversely equality at any one input cancels the common summand $x$ and forces the intercepts to agree. These arguments prove the two implications.
+Compare $y=0$ with $y=2x+1$. On the integer grid they are disjoint despite different slopes. The result for one family cannot establish a parallel postulate for the whole grid.
+---
+A theorem in translation
+Smith closes by discussing publications, travel and collected works. A modern analogue is the transfer of a proof between two mathematical representations.
+Let an encoding $f$ have a decoder $g$ with $g(f(a))=a$. If every decoded value has property $P$, prove that every original value has it.
+Apply the universal assumption to the particular code $f(a)$. This gives $P(g(f(a)))$. Rewrite by the decoding law. There is no need for every possible code to be used.
+If an encoding erases signs by taking absolute values, a decoder returning the nonnegative representative cannot recover all original integers. The missing hypothesis is precisely the step where the formal proof would stop.
+---
+How much does induction add?
+Read Poincaré's worked addition proof beside the source below. Distinguish a step that merely expands a definition from one that invokes the theorem for an earlier input.
+Reconstruct associativity of natural-number addition by induction on the last summand without quoting the library theorem.
+At zero both terms reduce to $a+b$. In the successor step addition by a successor reduces to the successor of a sum. Applying the successor function to the induction hypothesis therefore produces exactly the required equality.
+The same script would be less direct for induction on the first variable. The asymmetry comes from the recursive definition of addition, even though the resulting mathematical law applies to all triples.
+---
+Two shortest routes
+Separate Poincaré's discussion of shortest paths from his treatment of lines. Examine a geometry where the customary identification of the two needs care.
+On the unit square grid, find two different intermediate lattice points for a shortest axial walk from $(0,0)$ to $(1,1)$.
+Any such walk must change each coordinate by one, hence has length at least two. Both $(1,0)$ and $(0,1)$ lie in the square and have coordinate sum one. Each is one step from either endpoint. The code supplies both witnesses and checks those coordinate constraints.
+These walks share their endpoints. In the Euclidean plane the direct diagonal is shorter than either. The example changes the allowed motion and does not model hyperbolic geometry.
+---
+The last observed case
+Poincaré distinguishes the discovery of a pattern from its deductive control. Ask how long an incorrect conjecture could survive if observations were its only test.
+Given any cutoff $N$, construct two functions on natural numbers that agree through $N$ and disagree immediately afterward.
+Take the zero function and a switch that returns zero through $N$ and one afterward. Every observation in the stated range agrees. Evaluating the switch at $N+1$ selects its other branch, so the two functions differ.
+This argument exploits the absence of a restriction on the function class. Two polynomials of degree at most $d$ over a field agreeing at $d+1$ distinct points coincide, by the root bound for their difference.
+---
+A rule that survives iteration
+Poincaré predicts links between fields. A precise way to recognize one is to check whether translating a step of a process agrees with stepping after translation.
+Suppose $f(s(x))=t(f(x))$ for every $x$. What happens to two successive applications of $s$?
+Apply the given equation first at $s(x)$, then at $x$ inside the outer application of $t$. The result is $t(t(f(x)))$. The proof uses a preservation law twice and assumes nothing about inverses.
+For example, take $s(x)=x+1$, $f(x)=2x$ and $t(y)=y+2$ on integers. Two steps in the original process become a displacement of four after translation.
+---
+Testing a guessed factor
+Poincaré describes an idea emerging unexpectedly and then being checked deliberately. Try to guess the factors below before expanding anything.
+Factor $(a+b+c)^3-a^3-b^3-c^3$. How could the symmetry guide the guess?
+Setting $b=-a$ annihilates the expression. Symmetry suggests all three pairwise sums as factors. Their product already has degree three. Evaluation at $(1,1,1)$ gives $24$ on the left and $8$ for the product, suggesting the coefficient three. Expansion verifies the identity.
+The evaluation determines the coefficient only once the factorization shape has been justified. Lean checks the final identity directly, independently of the heuristic that produced it.
+---
+The missing predicate
+Hilbert's first problem concerns the size of the continuum. Start with the more elementary question of whether a set can list all of its own subsets.
+Given a family of predicates indexed by $A$, show that some predicate on $A$ is absent from the family.
+Assume all predicates occur. Form the predicate that rejects $a$ just when row $a$ accepts $a$. If that predicate is row $i$, then row $i$ accepts $i$ exactly when it does not. Either implication now leads to a contradiction.
+This is Cantor's diagonal obstruction. It rules out a surjection to the power set. It leaves unanswered the existence of intermediate cardinalities, the distinction crucial to reading Hilbert.
+---
+One instance and a uniform method
+In problem 10 underline the words asking for a method for arbitrary input. Which parts of a proof for one equation would have to become uniform?
+Does $6a+10b=7$ have an integer solution? State an obstruction that covers every candidate at once.
+Both summands on the left are divisible by two. Their sum is even and seven is odd. This gives an immediate contradiction, implemented here by the integer arithmetic tactic. Testing a long list of pairs would leave infinitely many possibilities.
+For $6a+10b=8$ the same obstruction disappears and $(3,-1)$ works. The argument addresses a linear example. Hilbert's question ranges over polynomials of unrestricted degree.
+---
+A certificate made of squares
+Problem 17 asks for a representation of nonnegative expressions. First examine a case where polynomial squares themselves supply the certificate.
+Prove that $x^2+2xy+2y^2$ is nonnegative for all integers $x,y$, even when the cross term is negative.
+Complete the square to obtain $(x+y)^2+y^2$. For any integer, either the number or its negative is nonnegative. Multiplying that representative by itself gives the same square. Adding two nonnegative squares proves the claim.
+The only zero has both $y=0$ and $x+y=0$. The argument proves this concrete form is a sum of squares and makes no general assertion about representations of arbitrary polynomials.
+---
+The interior answers to the boundary
+Read problem 20 for the relation between prescribed boundary data and interior behaviour. A four-point chain already separates uniqueness from existence.
+Fix endpoints $a,b$ and suppose each interior value $u,v$ equals the average of its neighbours. What values can the interior take?
+Writing the average equations without division gives $2u=a+v$ and $2v=u+b$. Eliminate $v$ to get $3u=2a+b$ and eliminate $u$ to get $3v=a+2b$. These equations force at most one solution.
+For endpoints $0$ and $1$ the real solution is $(1/3,2/3)$ and there is no integer solution. For $0$ and $3$ the integer pair $(1,2)$ works. The code proves the necessary equations.

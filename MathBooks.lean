@@ -1,3 +1,5 @@
+import MathBooks.ModelTheory
+import MathBooks.ModelTheoryCourse
 import MathBooks.AlgebraicTopology
 import MathBooks.FunctionalAnalysis
 import MathBooks.NonlinearDynamics
@@ -21,6 +23,7 @@ import MathBooks.LinearOptimization
 import MathBooks.Verification
 import MathBooks.Proofs
 
+import MathBooks.Research.F15
 import MathBooks.Probability
 import MathBooks.Topology
 import MathBooks.Loops
@@ -60,6 +63,11 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 ## Curriculum previews
 
  * Proofs (F1), chapter 1 · [Verso](MathBooks/Proofs/) · [EPUB](previews/F1/Proofs-Chapter-1.epub) · [PDF](previews/F1/Proofs-Chapter-1.pdf)
+
+## Graduate curriculum previews
+
+ * [Model Theory](MathBooks/ModelTheory/) — Relational embeddings, elementarity, back-and-forth, and satisfaction in arbitrary signatures, with [PDF](books/ModelTheory.pdf) and [EPUB](books/ModelTheory.epub)
+ * [Model Theory — course and proof companion](MathBooks/ModelTheoryCourse/) — [read online](books/ModelTheory/), [450-page PDF](books/ModelTheory/ModelTheory.pdf), [EPUB](books/ModelTheory/ModelTheory.epub) and [Lean source](books/ModelTheory/ModelTheory.lean)
 
 ## Year 1 · Semester 1
 
@@ -129,5 +137,9 @@ a declaration index. The scope notes give the hypotheses and limits of each form
  * [Measure and Integration](MathBooks/MeasureIntegration/) — From tagged sums to probability
  * [Smooth Manifolds](MathBooks/SmoothManifolds/) — Coordinates, flows and differential forms
  * [Stochastic Processes](MathBooks/StochasticProcesses/) — Counting, Markov chains and martingales
+
+## Research · Foundations
+
+ * [History of Modern Mathematics](MathBooks/Research/F15/) — 33 solved laboratories with [400-page sourcebook](books/F15.pdf), [EPUB](books/F15.epub) and [Lean 4](books/F15.lean)
 
 -/

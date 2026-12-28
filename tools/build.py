@@ -36,6 +36,7 @@ import algebra_site
 import finite_site
 import complex_site
 import third_year
+from reader_catalog import PREVIEW_MODULES
 from study_site import stage_courses
 import json
 
@@ -107,6 +108,10 @@ def stage_reader():
 def stage_sources():
     books = OUT / "books"
     books.mkdir(parents=True, exist_ok=True)
+    history = ROOT / "library/06-research/foundations/F15/draft"
+    shutil.copyfile(history / "print/F15.pdf", books / "F15.pdf")
+    shutil.copyfile(history / "F15.epub", books / "F15.epub")
+    shutil.copyfile(ROOT / "MathBooks/Research/F15.lean", books / "F15.lean")
     for module, (filename, _, _) in BOOKS.items():
         year = 2 if module in year2.SEMESTERS else (4 if module in STUDY or module in year4.COURSES else 1)
         source, = ROOT.glob(f"Year {year}/Semester */{filename}")
@@ -311,6 +316,14 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    preview = ROOT / "curriculum/05-graduate/F8-model-theory"
+    for extension in ("pdf", "epub"):
+        name = f"ModelTheory.{extension}"
+        shutil.copyfile(preview / name, OUT / "books" / name)
+    study = OUT / "books" / "ModelTheory"
+    study.mkdir(parents=True, exist_ok=True)
+    for name in ("index.html", "ModelTheory.pdf", "ModelTheory.epub", "ModelTheory.lean", "audit.json"):
+        shutil.copyfile(preview / "edition" / name, study / name)
     algebraic_topology.publish(OUT, topology_report)
     manifolds_site.stage(OUT, second_year)
     import complex_analysis_site
@@ -334,11 +347,12 @@ if __name__ == "__main__":
     stage_reader()
     finite_site.stage(OUT, finite_checks)
     library.build(OUT, BOOKS)
-    preview = OUT / "previews/F1"
-    preview.mkdir(parents=True, exist_ok=True)
-    for extension in ("epub", "pdf"):
-        filename = f"Proofs-Chapter-1.{extension}"
-        shutil.copyfile(ROOT / "curriculum/04-undergraduate/F1" / filename, preview / filename)
+    for edition in PREVIEW_MODULES.values():
+        destination = OUT / "previews" / edition
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        for extension in (".epub", ".pdf"):
+            source = ROOT / "curriculum" / "04-undergraduate" / edition
+            shutil.copyfile(source.with_suffix(extension), destination.with_suffix(extension))
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)
     check_linear.check_downloads(OUT)

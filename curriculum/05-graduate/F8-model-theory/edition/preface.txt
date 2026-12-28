@@ -1,0 +1,25 @@
+# Model Theory
+
+## How to use this volume
+
+Suppose you enlarge a graph. Every old edge remains, every missing edge between old vertices is still missing, and yet a statement about an old vertex becomes true for the first time. What can a formula see that the old drawing cannot? This question will take us from a single arrow to the distinction between an embedding and an elementary embedding. The same distinction eventually lets us build models much larger than the ones we started with.
+
+Start with the mathematics. In the opening chapters the argument in words comes before its Lean rendering. You can read the prose straight through. In the second part we change from directed graphs to general languages, and then to examples drawn from order, algebra and arithmetic. Each chapter has a corresponding source in the proof companion. After that tour we prove Łoś's theorem and compactness for graph formulas from the ground up, including the construction of a fine ultrafilter. The closing workshops return to three points at which a hidden quantifier could change the answer.
+
+## Mathematical conventions
+
+A set is a collection of objects. The expression x ∈ A means that x belongs to A. The empty set has no elements. A subset of A contains only elements of A. Intersection requires simultaneous membership and union requires membership in at least one set. A family indexed by I supplies one object for each i ∈ I. A tuple is an ordered family, so repetitions matter. A relation on ordered pairs declares which pairs are related. It need not treat its two coordinates symmetrically.
+
+A function assigns one output to every input. A function is injective when equal outputs force equal inputs and surjective when every target element occurs as an output. A bijection has both properties. Two sets have the same cardinality if there is a bijection between them. A countable set has at most as many elements as the natural numbers, which start at zero. In arguments about infinite sets we use classical logic and choice.
+
+## Statements, witnesses and notation
+
+A proposition is a statement that can be true or false. An implication P → Q rules out the case in which P is true and Q is false. Equivalence P ↔ Q means both implications. Negation ¬P denies P, conjunction P ∧ Q requires both statements and disjunction P ∨ Q allows either or both. To prove ∀ x, P x, reason about an arbitrary x. To prove ∃ x, P x, supply an x and a proof of its property. For instance, the claim that every natural number has a larger one allows the witness to depend on the input. It gives no single natural number larger than every other one.
+
+Our first examples sometimes allow an empty carrier. An environment assigning a vertex to every natural number exists only in a nonempty graph. In particular, statements universally quantified over such environments are vacuous in an empty graph. The general discussion of models of theories uses nonempty carriers unless it explicitly says otherwise. This distinction matters for quantified formulas.
+
+## The first Lean listing
+
+Lean treats a type as a domain of objects. Writing x followed by a colon and a type declares x to belong to it. Prop is the type of propositions. A structure groups data and laws into named fields. A definition introduces a construction and a theorem supplies a term of the asserted proposition. In a proof introduced by the word by, intro takes a hypothesis, exact supplies a proof, and cases splits a definition into its possible forms. The instruction rfl closes an equality when both sides reduce to the same expression. Induction treats the constructors of a recursively built object and supplies earlier cases for its immediate parts.
+
+The compiled teaching file and the Mathlib readings play different roles. The former develops our graph examples, the compactness proof and the workshops. The latter are credited library sources for general signatures and applications. They are reproduced in their original order within each module. Their line numbers let you recover a definition without reading every implementation detail. Results quoted from those modules belong to the named Mathlib authors.

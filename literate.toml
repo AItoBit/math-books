@@ -13,6 +13,7 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
 
 [order_children]
 "MathBooks" = [
+  "MathBooks.Research.F15",
   "MathBooks.Discrete",
   "MathBooks.LinearAlgebra",
   "MathBooks.RealAnalysis",
@@ -49,10 +50,15 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.MeasureIntegration",
   "MathBooks.SmoothManifolds",
   "MathBooks.StochasticProcesses",
+  "MathBooks.ModelTheory",
+  "MathBooks.ModelTheoryCourse",
 ]
 
 [modules."MathBooks"]
 title = "Math Books"
+
+[modules."MathBooks.Research.F15"]
+title = "History of Modern Mathematics — Lean laboratories"
 
 [modules."MathBooks.Discrete"]
 title = "Discrete Mathematics"
@@ -161,3 +167,9 @@ title = "Statistical Inference"
 
 [modules."MathBooks.Proofs"]
 title = "Proofs"
+
+[modules."MathBooks.ModelTheory"]
+title = "Model Theory — Chapters 1–7"
+
+[modules."MathBooks.ModelTheoryCourse"]
+title = "Model Theory — Course and Proof Companion"

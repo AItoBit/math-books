@@ -167,7 +167,13 @@ python tools/check_discrete.py
 
 The [additional workshops](Year%201/workshops) include the finite model behind the optical sorter, the independent three-toss experiment and fourteen problems about solutions, rank and operators. The build checks their 25 declarations separately. Read the [sorter](https://aitobit.github.io/math-books/verification/Discrete/workshop.html), [coin](https://aitobit.github.io/math-books/verification/Calculus/workshop.html) and [linear maps](https://aitobit.github.io/math-books/verification/LinearAlgebra/workshop.html) workshops online.
 
-Linear Algebra, Discrete Mathematics and Statistics contain 2,088 named Lean proofs, including auxiliary results. The three books offer 1,134 solved exercises. Their proof indexes connect English claims to the printed pages, Lean declarations and axiom dependencies. The [Discrete Mathematics guide](Year%201/Semester%201/discrete/README.md) includes instructions for replaying the standalone project.
+Linear Algebra, Discrete Mathematics and Statistics contain 2,196 named Lean proofs, including auxiliary results. The three books offer 1,134 solved exercises. Their proof indexes connect English claims to the printed pages, Lean declarations and axiom dependencies. The [Discrete Mathematics guide](Year%201/Semester%201/discrete/README.md) includes instructions for replaying the standalone project.
+
+After building the site, run [the print check](tools/check_first_semester_print.py) with PyMuPDF installed. It compares the complete Lean listings with the indexed PDF pages, checks the 142 references in the Statistics practice booklet and verifies the totals above.
+
+~~~sh
+python tools/check_first_semester_print.py
+~~~
 
 [Statistics](MathBooks/Statistics.lean) proves the central limit theorem for the standardized sample mean and convergence of its probabilities at every real threshold (5.14–5.16). The observations are independent and identically distributed with finite second moment and strictly positive variance. The conclusions concern a limit. They give no fixed-sample error bound. Section 7.4 derives the chi-square, Student and F sampling laws for independent Gaussian observations. Theorems 7.29–7.31 prove the expectation identities for sample and pooled variances without assuming Gaussian observations. Numerical values of supplied quantiles are treated as inputs. The [print sources and numerical laboratories](Year%201/Semester%201/Statistics_Print_Sources.zip) include 17 datasets, checks and the matched practice booklet sources.
 

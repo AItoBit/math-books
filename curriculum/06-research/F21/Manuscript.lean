@@ -1151,7 +1151,7 @@ theorem screen_pass {n : Nat} {a b : Alarm}
     (ok : Within n (joinAlarm a b)) :
     screen n a b = joinAlarm a b := by
   unfold screen
-  exact if_pos ((one_budget_check _ _).mp ok)
+  exact ite_eq_left ((one_budget_check _ _).mp ok)
 
 def filtered (n : Nat) (a : Alarm) : List Alarm → Alarm
   | [] => a
@@ -1373,4 +1373,811 @@ no effect.
 theorem warnings_example :
     crowded 2 [4,0,0,0,0,0,0,0] = 1 ∧
     crowded 2 [2,2,0,0,0,0,0,0] = 2 := by decide
+
+/-!
+## 10. A law for an individual sequence
+
+The phrase almost surely in a probability textbook tells us how
+large the exceptional set is. It does not specify a program that
+covers that set. We now build such a cover for a familiar limit
+and identify the numerical estimate that makes it work.
+
+### Definition 10.1. A signed walk
+
+Give a one the value one and a zero the value minus one. Let S(n)
+be the sum of the first n values, starting from zero. If there
+are h ones then S(n) equals 2h minus n. For positive n, the
+distance between the empirical frequency of ones and one half is
+the absolute value of S(n) divided by 2n.
+
+A tempting plan uses the second moment. Its expectation is n.
+For positive rational δ the event that the absolute sum exceeds
+δn has probability at most 1/(δ²n). The series of these upper
+bounds diverges. That does not prove the probabilities themselves
+have divergent sum. It tells us to improve the estimate.
+
+### Lemma 10.2. The fourth moment
+
+For independent fair signs the expected value of S(n)² is n,
+and that of S(n)⁴ is 3n² minus 2n.
+
+Proof. Pair each initial history with its two continuations.
+Their sums are s plus one and s minus one. The average of their
+squares is s² plus one. For fourth powers the odd terms cancel,
+leaving s⁴ plus 6s² plus one. Average again over the histories.
+Starting from zero the second moment increases by one at every
+step. The fourth moment consequently increases by 6n plus one
+at the step from n to n plus one. The proposed formula starts
+at zero and has exactly this difference.
+
+In the code the identities are over integers. The function fourth
+encodes the recurrence after averaging. This representation keeps
+the sign of the walk while making the induction purely algebraic.
+-/
+
+theorem second_pair (s : Int) :
+    (s+1)^2 + (s-1)^2 = 2*(s^2+1) := by
+  grind only
+
+theorem fourth_pair (s : Int) :
+    (s+1)^4 + (s-1)^4 = 2*(s^4 + 6*s^2 + 1) := by
+  grind only
+
+def fourth : Nat → Int
+  | 0 => 0
+  | n+1 => fourth n + 6*(n : Int) + 1
+
+theorem fourth_formula (n : Nat) :
+    fourth n = 3*(n : Int)^2 - 2*(n : Int) := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [fourth, ih, Int.natCast_succ]
+    grind only
+
+/-!
+### Theorem 10.3. The effective strong law
+
+For every Martin-Löf random binary sequence the frequency of ones
+tends to one half.
+
+Proof. Fix a positive integer d. At positive time n report all
+length n strings with d times the absolute sum strictly larger
+than n. This is a finite decidable list uniformly in n. On that
+event the fourth power of d times the sum exceeds n⁴. Integrating
+and applying Lemma 10.2 bounds its measure by 3d⁴/n². The sum
+over n converges. For n at least two compare 1/n² with
+1/(n−1) minus 1/n and telescope.
+
+By Theorem 9.2 a random sequence belongs to only finitely many
+of these events. Eventually its frequency error is at most
+1/(2d). Given any positive tolerance choose d large enough to
+put this quantity below it. The required stage may depend on d
+and on the individual sequence. The proof gives no uniform stage
+valid for every random sequence.
+
+### Exercise 10.4. The balanced but predictable walk
+
+Level 2. Show that the alternating sequence beginning with zero
+satisfies the frequency conclusion and still fails a Martin-Löf
+test. Can the failure be witnessed at every level by a single
+word?
+
+Hint. Pair the signs, then use the forecast from Chapter 2.
+
+Solution. Each adjacent pair starting at an even position sums
+to zero. The signed sums at even times are zero and those at odd
+times are minus one. The frequency error is at most 1/(2n).
+The sequence is computable, so printing its first n bits gives
+a one-word test of the required measure. Its signed walk stays
+bounded and it fails every level of that test. The recursion in
+the code records the same cancellation two steps at a time.
+-/
+
+def alternating : Stream := fun i => decide (i % 2 = 1)
+
+def walk (x : Stream) : Nat → Int
+  | 0 => 0
+  | n+1 => walk x n + if x n then 1 else -1
+
+theorem alternating_walk (n : Nat) :
+    walk alternating (2*n) = 0 ∧
+      walk alternating (2*n+1) = -1 := by
+  have step (k : Nat) :
+      walk alternating (2*k+1) = walk alternating (2*k) - 1 := by
+    rw [walk]
+    have h : alternating (2*k) = false := by
+      simp [alternating]
+    rw [h]
+    simp
+    <;> omega
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [step (n+1)]
+    have h : alternating (2*n+1) = true := by
+      unfold alternating
+      simp only [decide_eq_true_eq]
+      omega
+    rw [Nat.mul_succ, walk, ih.2, h]
+    decide
+
+theorem alternating_fails :
+    ∀ n, rings (predict alternating n) alternating :=
+  (caught_iff _ _).mpr rfl
+
+/-!
+## 11. Which observations may we keep?
+
+A claim of frequency one half is sensitive to the way we select
+the data. Keep only the ones and every retained bit is one.
+Keep every second bit and an independent fair source stays fair.
+A distinction between rules chosen before and after observing
+the current bit will enter the proof.
+
+### Theorem 11.1. Normality in base two
+
+In a Martin-Löf random sequence every fixed word of positive
+length b has limiting frequency 2 to the power minus b among
+all starting positions, including overlapping occurrences.
+
+Proof. Fix the word and a residue r between zero and b minus
+one. The windows of length b starting at r, r+b, r+2b and so on
+are disjoint. Their occurrence indicators are independent, each
+of mean p equal to 2 to the power minus b. Subtract p from each
+indicator. The centered variables have mean zero and absolute
+value at most one.
+
+Expand the fourth power of the sum of m centered variables.
+Any term containing an index just once has expectation zero by
+independence. At most m fourth powers and six terms for each
+unordered pair of different indices remain. Their total expected
+value is at most m plus 3m(m−1), at most 3m². As in Chapter 10,
+for each fixed positive rational tolerance the deviation events
+have summable probabilities. These events are uniformly clopen
+with computable descriptions because p is rational and a finite
+prefix determines all the windows under discussion. Thus the
+frequency in each residue class tends to p.
+
+Take a common stage for the finitely many residue classes. For
+all sufficiently large totals the sample in every class has
+passed its own stage. The overall frequency is a weighted average
+of the class frequencies, with nonnegative weights summing to
+one, so it lies within the same tolerance. No independence of
+overlapping windows was used.
+
+### Proposition 11.2. Computable changes of coordinates
+
+Let f be a total computable injection of the natural numbers into
+themselves. If X is Martin-Löf random, then the sequence with bit
+i equal to X at position f(i) is Martin-Löf random.
+
+Proof. To pull a cylinder of length n back to the original space,
+compute the n positions. For n positive let h exceed their maximum.
+Exactly n different positions are constrained, leaving h minus n
+free. List the corresponding words at length h. At n zero use the
+whole space. This proves effective openness and preservation of
+cylinder measures. For a finite union, first refine to disjoint
+cylinders at one common length. Their preimages remain disjoint.
+An increasing union of finite stages proves the claim for an
+open set. Pulling back a test now gives a test that would catch X.
+
+The formal calculation below records how predicates are pulled
+back and how a reduction sends failure of a test in one space
+to failure in another. The construction of the enumerator and
+its measure estimate are the mathematical inputs above.
+-/
+
+def pull (f : Stream → Stream) (T : Test) : Test :=
+  fun n x => T n (f x)
+
+def PreservesRows (W V : Nat → Test) (f : Stream → Stream) : Prop :=
+  ∀ j, ∃ i, W i = pull f (V j)
+
+theorem avoids_image {W V : Nat → Test} {f : Stream → Stream}
+    (p : PreservesRows W V f) {x : Stream} (ok : Avoids W x) :
+    Avoids V (f x) := by
+  intro j bad
+  obtain ⟨i, h⟩ := p j
+  apply ok i
+  rw [h]
+  exact bad
+
+def selectBits (f : Nat → Nat) (x : Stream) : Stream :=
+  fun i => x (f i)
+
+theorem pull_composition (f g : Stream → Stream) (T : Test) :
+    pull g (pull f T) = pull (fun x => f (g x)) T := rfl
+
+theorem free_positions (h n : Nat) (ok : n ≤ h) :
+    2^n * 2^(h-n) = 2^h := by
+  rw [← Nat.pow_add, Nat.add_sub_of_le ok]
+
+/-!
+### Exercise 11.3. A repeated coordinate
+
+Level 3. Drop injectivity and use f constantly zero. Determine
+the probability of pulling back the word 01 and then the word 00.
+Give a single effective test catching all possible output streams.
+
+Hint. An output can only be one of two constant streams. Reserve
+one extra bit of precision for their union.
+
+Solution. The first preimage is empty. The second requires only
+that the first bit be zero, of probability one half. At level n
+list the two constant words of length n plus one. These cylinders
+are disjoint and their combined probability is 2 to the power
+minus n. The output belongs to the appropriate cylinder at every
+level. The proof in Lean uses the joined alarms and checks their
+budget even without needing disjointness.
+-/
+
+def constantsTest (n : Nat) :=
+  joinAlarm (predict (fun _ => false) (n+1))
+            (predict (fun _ => true) (n+1))
+
+theorem repeat_caught (x : Stream) (n : Nat) :
+    rings (constantsTest n) (selectBits (fun _ => 0) x) := by
+  rw [constantsTest, rings_join, correct_bits, correct_bits]
+  unfold selectBits
+  cases h : x 0 <;> simp [h]
+
+theorem constants_price (n k : Nat) :
+    2^n * hits (constantsTest n) (n+1+k) ≤ 2^(n+1+k) := by
+  unfold constantsTest
+  apply Nat.le_trans (Nat.mul_le_mul_left _ (hits_join _ _ _))
+  rw [prediction_count, prediction_count, Nat.pow_add, Nat.pow_succ]
+  exact Nat.le_of_eq (by rw [← Nat.two_mul, Nat.mul_assoc])
+
+/-!
+## 12. Capital that can be approximated
+
+The fair games of Chapter 3 had finite descriptions and exact
+capital labels. An infinite betting strategy presents two new
+questions. What does it mean for it to succeed, and how much of
+its capital must a computer be able to recognize?
+
+### Definition 12.1. Supermartingales
+
+A nonnegative supermartingale assigns a finite nonnegative real
+d(u) to each word u. The sum of the two child values is at most
+twice the parent value. Equality at every node defines a martingale.
+We say d succeeds on X when its values on prefixes of X are
+unbounded. A lower semicomputable strategy provides, uniformly
+in u, increasing rational approximations to the values. Thus strict
+crossing above a rational threshold can be recognized. Equality
+with the threshold may remain undecided.
+
+### Lemma 12.2. An infinite maximal inequality
+
+For any positive a, the probability that d ever strictly exceeds
+a is at most d at the empty word divided by a.
+
+Proof. At descendants through depth h below a given node consider
+the conditional probability of crossing, starting at that node.
+Multiply by a. If already above the threshold the product is a,
+at most the current value. If below or equal with no steps left,
+the product is zero. Otherwise average the two child estimates.
+The supermartingale inequality bounds their average by the parent
+capital. Induction on h proves the finite bound without requiring
+a common denominator. The increasing union over h gives the claim.
+
+### Theorem 12.3. The betting characterization
+
+A sequence is Martin-Löf random exactly when no nonnegative
+lower semicomputable supermartingale succeeds on it.
+
+Proof. Suppose such a strategy succeeds. Choose a positive integer
+B larger than its initial value. At level n enumerate each word
+at which a lower approximation exceeds B times 2^n. This is a
+uniform enumeration. Lemma 12.2 bounds the measure at level n by
+2 to the power minus n. Unbounded capital triggers every level.
+
+Conversely, suppose X belongs to all levels of a Martin-Löf test.
+For level n define d(n,u) to be the conditional probability of that
+level given the prefix u. It equals 2 raised to the length of u
+times the measure of the intersection of the level with C(u).
+Splitting C(u) into its two children gives exact fairness. Finite
+approximations from below to the intersection measure are available
+uniformly in n and u. Sum these martingales over all n starting
+at zero. At u the sum is at most two times 2 raised to its length,
+since the original level measures sum to at most two. In particular
+the capital is finite. Summing the nonnegative fairness identities
+gives fairness, and increasing finite partial approximations give
+lower semicomputability.
+
+For each level containing X a prefix of X lies entirely inside
+the level. At that prefix and all later prefixes its conditional
+probability is one. Choose a common prefix long enough for any
+given finite number of levels. The total capital from then onward
+is at least their number. We have actually constructed a strategy
+tending to infinity on every captured sequence.
+
+### Lemma 12.4. Synchronizing permanent gains
+
+The quantifiers in the last argument deserve a separate proof.
+Suppose each account eventually pays at every later time. For
+each m there is a stage after which all accounts below m pay.
+Induct on m. Use time zero at m zero. At a successor take the
+maximum of the old threshold and the one for the new account.
+This lemma does not require a computable threshold.
+-/
+
+def Permanent (P : Nat → Nat → Prop) : Prop :=
+  ∀ i, ∃ s, ∀ t, s ≤ t → P i t
+
+theorem synchronized_gain {P : Nat → Nat → Prop} (h : Permanent P)
+    (m : Nat) : ∃ s, ∀ t, s ≤ t → ∀ i, i < m → P i t := by
+  induction m with
+  | zero =>
+    refine ⟨0, ?_⟩
+    intro t ht i hi
+    omega
+  | succ m ih =>
+    obtain ⟨s, hs⟩ := ih
+    obtain ⟨r, hr⟩ := h m
+    refine ⟨max s r, ?_⟩
+    intro t ht i hi
+    by_cases e : i = m
+    · rw [e]
+      exact hr t (by omega)
+    · exact hs t (by omega) i (by omega)
+
+theorem rising_capital {P : Nat → Nat → Prop} {v : Nat → Nat}
+    (h : Permanent P)
+    (credit : ∀ m t, (∀ i, i < m → P i t) → m ≤ v t) :
+    ∀ m, ∃ s, ∀ t, s ≤ t → m ≤ v t := by
+  intro m
+  obtain ⟨s, hs⟩ := synchronized_gain h m
+  exact ⟨s, fun t ht => credit m t (hs t ht)⟩
+
+/-!
+### Exercise 12.5. Fleeting gains
+
+Level 3. Suppose each account pays at least once. Can we still
+deduce simultaneous payment of the first two accounts? Give a
+counterexample and explain which step of the betting proof protects
+it against this failure.
+
+Hint. Assign each account its own time and no other.
+
+Solution. Let account i pay exactly at time i. Every account pays,
+yet accounts zero and one never pay together. Taking a maximum
+of payment times would be invalid. In the test construction,
+containment of a cylinder in an open set persists under further
+extension of the prefix. This persistence gives the stronger
+eventual hypothesis used in synchronized_gain.
+-/
+
+theorem fleeting :
+    ∃ P : Nat → Nat → Prop,
+      (∀ i, ∃ t, P i t) ∧ ¬ ∃ t, P 0 t ∧ P 1 t := by
+  refine ⟨fun i t => i = t, fun i => ⟨i,rfl⟩, ?_⟩
+  rintro ⟨t, h, k⟩
+  omega
+
+/-!
+## 13. Allocating descriptions online
+
+A stream of requests asks for fresh binary words of specified lengths.
+The words already issued may never be changed. Can we guarantee
+success when the total Kraft weight of the requests is at most one?
+
+### Definition 13.1. A coding request
+
+A request consists of a nonnegative integer length and a finite
+output word. To honor it, issue a new input of that length with the
+given output. The issued inputs must be prefix-free. Repeated
+outputs are harmless. Repeated inputs are forbidden. Each occurrence
+of a request, including an exact repetition, incurs its own weight.
+
+If all lengths were known and finite in number, one could sort them
+and allocate consecutive dyadic intervals from the left. At each
+step all earlier interval sizes would be integer multiples of the
+next size. The next start would therefore be correctly aligned.
+Waiting to sort an infinite enumeration would defeat the purpose.
+
+### Theorem 13.2. The Kraft–Chaitin construction
+
+For any c.e. list of requests of total weight at most one there
+is a prefix-free partial computable machine honoring them all.
+The construction is uniform in the enumeration.
+
+Proof. Maintain a finite collection of free words. Their cylinders
+are disjoint and form the complement of the cylinders already
+issued. Maintain also that no two free words have the same length.
+Start with just the empty word free.
+
+For a request of length n, choose a longest free word of length
+at most n. Remove it. If its length is n, issue it. Otherwise
+extend it by zeros until the required length is reached and issue
+that extension. At each extension put the unused child ending
+in one back on the free list.
+
+The new free words have one length each, starting immediately after
+the selected length and ending at n. None of these lengths was
+previously free because the chosen eligible word was longest.
+Splitting a cylinder partitions it exactly. Consequently the free
+cylinders remain disjoint, cover the unused portion, and have
+distinct lengths. The new issued cylinder lies inside the unused
+portion and therefore cannot be comparable with any earlier word.
+
+It remains to prove that an eligible word exists. Just before
+payment the unused measure is at least the cost of the pending
+request. If all free lengths exceeded n, the finite free list would
+contain at most one word at each of the lengths n plus one through
+some finite maximum. Its total weight would be strictly smaller
+than 2 to the power minus n by the finite geometric series. An empty
+list gives the same contradiction. This proves success at every
+finite stage.
+
+To run the machine on a given string, simulate the enumeration and
+the allocations. Return the assigned output when the string is
+issued. On any unissued input this simulation runs forever. This is
+a partial algorithm and its domain is exactly the prefix-free list
+of issued inputs.
+
+### Lemma 13.3. The last unit of free space
+
+Measure the price of the requested word in units at a horizon k
+levels deeper. Its price is 2^k units. A collection with at most
+one smaller slot at each of those k levels occupies at most 2^k
+minus one units. The function fineSpace reads a flag for each
+successive depth. When the horizon is extended by one, previous
+units double and the new flag contributes at most one. Inductively
+the previous deficit therefore doubles before the final flag
+can consume a single unit.
+
+The second identity prices a split. Splitting a node through k
+further levels leaves siblings of total price slots k and a final
+unit. The proof records the exact arithmetic used by the algorithm.
+The representation of arbitrary machine enumerations remains outside
+this calculation.
+-/
+
+def fineSpace (used : Nat → Bool) : Nat → Nat
+  | 0 => 0
+  | k+1 => 2 * fineSpace used k + if used k then 1 else 0
+
+theorem too_fine (used : Nat → Bool) (k : Nat) :
+    fineSpace used k < 2^k := by
+  induction k with
+  | zero => decide
+  | succ k ih =>
+    rw [fineSpace, Nat.pow_succ]
+    split <;> omega
+
+theorem eligible_slot {used : Nat → Bool} {k free : Nat}
+    (canPay : 2^k ≤ free) : free ≠ fineSpace used k := by
+  have h := too_fine used k
+  omega
+
+theorem split_price (k scale : Nat) :
+    scale * slots k + scale = scale * 2^k := by
+  rw [← remaining_slot, Nat.mul_add, Nat.mul_one]
+
+/-!
+### Exercise 13.4. Why take the longest eligible word?
+
+Level 3. Process lengths three, three, one. Show that a rule always
+choosing a shortest eligible free word can fail despite a legal
+budget, and give the correct allocation.
+
+Hint. Draw both halves of the root after issuing 000. If the next
+choice touches the other half, can either half be issued intact?
+
+Solution. After 000 the free list is 1, 01, 001. Taking 1 next
+can issue 100, leaving both halves occupied. Neither length-one
+word is now available. The proper rule chooses 001 for the second
+request and can still issue 1 for the third. The weight is six
+eighths. The next check certifies both lists of lengths and the
+relevant free-space obstruction for the bad allocation.
+-/
+
+theorem wrong_choice :
+    bill 3 [3,3,1] = 6 ∧ bill 3 [2,3,2,3] = 6 ∧
+    (∀ d ∈ [2,3,2,3], 1 < (d : Nat)) ∧
+    (1 : Nat) ∈ [1,2] := by decide
+
+/-!
+## 14. The cost of naming an output
+
+A short description has meaning only in a language. A language
+designed around one favorite string can give it a one-bit name.
+The question is what happens when a single language has to compete
+with every algorithm at once.
+
+### Definition 14.1. Two kinds of complexity
+
+A machine is a partial computable function from binary words to
+binary words. Its complexity of x is the least length of an input
+on which it outputs x. If no such input exists we regard the value
+as infinite. A prefix-free machine has prefix-free domain. The
+restriction is on successful inputs, not on the outputs.
+
+Fix effective enumerations of all machines and of all prefix-free
+machines. For the latter start from the former, dovetail halting
+computations, and keep a newly seen input only if incomparable
+with all previously kept inputs. Ignore repeated discoveries of
+an input. This produces only prefix-free domains and leaves
+already prefix-free machines unchanged. It also gives an effective
+simulation by waiting for an accepted input.
+
+### Theorem 14.2. Invariance
+
+There exists a prefix-free machine U such that for every prefix-free
+machine M there is a constant c with complexity under U at most
+complexity under M plus c on every output of M.
+
+Proof. Read a row index e in unary as e ones followed by a zero.
+Feed the remaining input to row e. Different row headers are
+incomparable. Within one row, comparability would give comparable
+successful inputs to its prefix-free machine. The simulator is thus
+prefix-free. Every successful description in row e is lengthened by
+exactly e plus one. Apply this to a shortest one.
+
+The same simulation without filtering gives an optimal plain machine,
+whose domain need not be prefix-free. Fix simulators of these forms.
+Write K(x) for the prefix-free complexity and C(x) for the plain
+complexity. Simulating the identity gives a finite plain complexity
+for every word. A prefix-free printer can read the length in unary
+followed by exactly that many bits, rejecting excess input. Thus K
+is finite too. Any two optimal machines of the same kind give
+complexities differing by at most a constant. Apply each optimality
+property to the other machine and take the larger of the two costs.
+
+For statements up to a bounded additive term we write O(1). Unless
+explicitly stated, the term is independent of the word and of its
+length. It may depend on a fixed algorithm. Changing that algorithm
+with the input would invalidate the notation.
+
+### Proposition 14.3. Bounded changes of complexity
+
+Define the bounded-deficiency property of a stream to mean that
+some constant b makes every prefix length n at most its complexity
+plus b. If a complexity comparison charges at most c extra bits
+to translate from L to K, then a lower bound using K transfers to
+L by adding c to the deficiency allowance. Comparisons in both
+directions give equivalence. This is the arithmetic behind
+machine independence of the next chapter.
+-/
+
+abbrev Profile := Stream → Nat → Nat
+
+def Incompressible (K : Profile) (x : Stream) : Prop :=
+  ∃ b : Nat, ∀ n, n ≤ K x n + b
+
+def Overhead (K L : Profile) (c : Nat) : Prop :=
+  ∀ x n, K x n ≤ L x n + c
+
+theorem combine_costs {K L M : Profile} {c d : Nat}
+    (h : Overhead K L c) (g : Overhead L M d) :
+    Overhead K M (c+d) := by
+  intro x n
+  have a := h x n
+  have b := g x n
+  omega
+
+theorem lower_transfer {K L : Profile} {c : Nat}
+    (h : Overhead K L c) {x : Stream} (ok : Incompressible K x) :
+    Incompressible L x := by
+  obtain ⟨b, hb⟩ := ok
+  refine ⟨c+b, ?_⟩
+  intro n
+  have a := hb n
+  have u := h x n
+  omega
+
+theorem invariant {K L : Profile} {c d : Nat}
+    (h : Overhead K L c) (g : Overhead L K d) (x : Stream) :
+    Incompressible K x ↔ Incompressible L x :=
+  ⟨lower_transfer h, lower_transfer g⟩
+
+/-!
+### Theorem 14.4. Why shortest descriptions cannot be computed
+
+The function K is upper semicomputable and uncomputable.
+
+Proof. Run all computations in parallel. Whenever a shorter
+description of the given word appears, lower the current upper
+bound. We may start from the explicit printer bound above.
+Eventually a shortest program appears. There need be no signal
+that the current record is final.
+
+Fewer than 2^m programs have length strictly below m. Hence some
+word of length m has K at least m. If K were computable, the
+lexicographically first such word would be a computable function
+of m. A self-delimiting description of m suffices to output it.
+For example encode the binary expansion of m plus one by giving
+its length in unary followed by its bits. The total length is
+at most twice the integer part of log(m+1) plus three. Add a
+fixed simulation cost. This is less than m for sufficiently
+large m, contradicting the choice of the word. One can see the
+last comparison simply by taking m through powers of two.
+
+### Exercise 14.5. A machine chosen after the data
+
+Level 2. For each positive n, suppose an observer is allowed to
+choose a new machine giving one specified n-bit word an empty
+description. Does invariance give a uniform constant for those
+machines? Give a numerical obstruction using the lower bound
+for an incompressible n-bit word.
+
+Hint. First choose a word of complexity at least n and only
+then define the favorite-output machine.
+
+Solution. Its empty description has length zero. A constant c
+covering this machine on its favorite output must be at least n.
+Taking n equal to c plus one defeats a proposed uniform c.
+This does not contradict Theorem 14.2, where the machine was
+chosen before the constant. The arithmetic below also counts
+the plain programs shorter than m using the recurrence of
+Chapter 8.
+-/
+
+theorem short_inputs (m : Nat) : slots m < 2^m := by
+  have h := remaining_slot m
+  omega
+
+theorem no_global_header (c : Nat) :
+    ∃ n : Nat, ∀ L : Nat, n ≤ L → ¬ L ≤ 0+c := by
+  refine ⟨c+1, ?_⟩
+  intro L h
+  omega
+
+/-!
+## 15. Randomness and incompressible prefixes
+
+We can now ask whether the length of a shortest program, with
+no visible probability calculation, detects the same exceptional
+sequences as a universal test.
+
+### Theorem 15.1. Levin–Schnorr
+
+A sequence X is Martin-Löf random if and only if there is a
+constant b such that for every n the prefix of length n has
+prefix-free complexity at least n minus b.
+
+Proof of the first implication. For each natural b list the
+cylinders of words u with a description p satisfying
+
+length(p) + b < length(u).
+
+A halting computation is positive evidence, so one enumeration
+works uniformly for all b. Charge the cylinder to its program.
+Each charge is at most 2 to the power minus b times the weight
+of that program. A program has a single output, and the domain
+of U is prefix-free. Its total weight is at most one. Indeed
+every finite subset has weight at most one by the finite Kraft
+inequality, and the full nonnegative sum is the supremum of the
+finite sums. Overlaps only decrease the measure of the union.
+Thus these levels form a Martin-Löf test. Escaping one level
+gives the claimed lower bound for every prefix.
+
+### The disjoint enumeration problem
+
+For the reverse implication a small union has to be turned into
+a small sum. The words in the enumeration of an open set need not
+be prefix-free. Throwing away a newly issued word whenever an old
+word extends it would lose part of the set.
+
+When a new word arrives, subtract the finite union already covered
+from its cylinder. The difference is clopen. At a common depth
+at least all the relevant lengths, list just the words extending
+the new one that have no earlier listed prefix. They are pairwise
+incomparable and disjoint from every previously emitted cylinder.
+At the end of this update the union agrees exactly with the
+original stage. Iteration gives a c.e. prefix-free list with
+precisely the desired union, uniformly in the input enumeration.
+
+### Proof of the reverse implication
+
+Suppose a test catches X. At each even level 2k with k positive,
+disjointize that level by the preceding algorithm. For each
+emitted word u ask for a description of u of length equal to
+its length minus k. This is nonnegative. A single cylinder
+contained in that level has measure at most 2 to the power
+minus 2k, so the word has length at least 2k.
+
+The combined request weight at level 2k is the measure of that
+level multiplied by 2^k, hence at most 2 to the power minus k.
+Summing over k starting at one costs at most one. Even if the
+same output is requested on many levels, the total cost just
+computed already includes those repetitions. Theorem 13.2 gives
+one prefix-free machine for all levels. Let c be its simulation
+cost in U.
+
+For every k a prefix u of X appears at that level and has K at
+most its length minus k plus c. Choosing k greater than b plus
+c contradicts any proposed deficiency allowance b. This proves
+the converse.
+
+### Proposition 15.2. An interface between the two arguments
+
+For a profile of natural costs define the short-description test
+at b by existence of a prefix whose cost plus b falls below its
+length. A stream escapes this test at some level exactly when it
+is incompressible in the bounded-deficiency sense.
+
+The abstract equivalence below takes two inputs. The family must
+contain the short-description test. Every captured path must
+permit arbitrarily large savings with a fixed compiler cost.
+The two mathematical arguments just given supply these inputs
+for the actual machines and tests. Keeping them as hypotheses
+distinguishes the logical composition from the effective coding
+theorem itself.
+-/
+
+def shorts (K : Profile) : Test :=
+  fun b x => ∃ n, K x n + b < n
+
+def Savings (K : Profile) (x : Stream) : Prop :=
+  ∃ c : Nat, ∀ k : Nat, 0 < k →
+    ∃ n, k ≤ n ∧ K x n ≤ n-k+c
+
+theorem shorts_exact (K : Profile) (x : Stream) :
+    Incompressible K x ↔ ¬ Captures (shorts K) x := by
+  constructor
+  · rintro ⟨b,h⟩ bad
+    obtain ⟨n,small⟩ := bad b
+    exact Nat.not_lt_of_ge (h n) small
+  · intro ok
+    apply Classical.byContradiction
+    intro h
+    apply ok
+    intro b
+    unfold shorts
+    apply Classical.byContradiction
+    intro no
+    apply h
+    refine ⟨b, ?_⟩
+    intro n
+    exact Nat.le_of_not_gt (fun lt => no ⟨n,lt⟩)
+
+theorem savings_break_bound {K : Profile} {x : Stream}
+    (s : Savings K x) : ¬ Incompressible K x := by
+  obtain ⟨c,h⟩ := s
+  rintro ⟨b,lower⟩
+  obtain ⟨n,le,small⟩ := h (b+c+1) (by omega)
+  have big := lower n
+  omega
+
+theorem coding_criterion {W : Nat → Test} {K : Profile}
+    (test : ∃ i, W i = shorts K)
+    (code : ∀ e x, Captures (W e) x → Savings K x)
+    (x : Stream) : Avoids W x ↔ Incompressible K x := by
+  constructor
+  · intro ok
+    obtain ⟨i,hi⟩ := test
+    apply (shorts_exact K x).mpr
+    rw [← hi]
+    exact ok i
+  · intro inc e caught
+    exact savings_break_bound (code e x caught) inc
+
+/-!
+### Exercise 15.3. Recovering the lost bits
+
+Level 4. A proposed description at level 2k has length n minus k
+and the simulator spends c further bits. Give a value of k that
+defeats a deficiency allowance b, including the boundary case
+b and c both zero. Why must the proof know that n is at least k?
+
+Hint. Rearrange the desired strict inequality before subtracting
+natural numbers.
+
+Solution. We want n minus k plus c plus b strictly below n.
+Choose k equal to b plus c plus one. This works even for zero
+overhead. Without the size condition, subtraction in the natural
+numbers stops at zero. For example at n zero and k one the
+supposed shorter length would also be zero. The cylinder budget
+in the proof gives the stronger condition n at least 2k.
+-/
+
+theorem saving_margin {n b c k : Nat}
+    (room : 2*k ≤ n) (gap : b+c < k) :
+    n-k+c+b < n := by omega
+
+theorem saturated_subtraction :
+    ¬ (0 : Nat) - 1 < 0 := by decide
 end F21

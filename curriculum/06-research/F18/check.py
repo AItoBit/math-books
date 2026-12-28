@@ -34,3 +34,6 @@ if (folder.parents[2]/'MathBooks/Research/F18.lean').read_text(encoding='utf-8')
     raise ValueError('F18 authoring source and reading copy differ')
 if (folder/'axioms.txt').read_text(encoding='utf-8') != report:
     raise ValueError('Stale F18 axiom audit')
+
+# Check the expanded manuscript before refreshing the published copies.
+subprocess.run(['python3', str(folder/'preflight.py')], check=True)

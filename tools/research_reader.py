@@ -16,6 +16,20 @@ FOLDER = Path("curriculum/06-research")
 CHAPTER = re.compile(r"^#{1,2} (\d+)\. (.+)$", re.M)
 
 
+QUESTIONS = {
+    "F17": "If changing one binary digit must change the color of a sequence, can we choose two Borel color classes?",
+    "F18": "How many rational points of bounded height can a parabola contain?",
+    "F19": "How much order can a single formula encode? Test it on a finite sample, then exchange the roles of the variables.",
+    "F20": "A machine reads one bit at a time and eventually flashes on every input. Must there be a common deadline?",
+    "F21": "A gambler chooses a strategy before the first toss. How often can the resulting fortune cross a fixed threshold?",
+    "F22": "An instrument reports a sequence of natural numbers that never increases. When can we safely stop recording?",
+    "F23": "If we swap two boxes and carry their labels along, what information must an identification preserve?",
+    "F24": "After a definition changes, which proofs can we reuse? Trace the dependencies and test the conditions on a certificate.",
+    "F25": "Why can we erase parentheses in a product of four factors? Follow both routes around the pentagon.",
+    "A12": "Which scores on pairs of points survive every simultaneous relabeling? Start with three points and two swaps.",
+}
+
+
 def catalogue(root):
     """Discover real editions in CSV order. Ignore planning rows and empty folders."""
     directory = root / FOLDER
@@ -100,6 +114,8 @@ def verso_sources(root):
     anchor = '"MathBooks" = [\n'
     if toml.count(anchor) != 1:
         raise ValueError("Cannot locate the Verso book order")
+    first = '  "MathBooks.Research.F15",\n'
+    anchor = anchor+first if anchor+first in toml else anchor
     toml = toml.replace(anchor, anchor+"".join(entries))+"\n"+"\n\n".join(titles)+"\n"
     changes = {index: ("".join(imports)+lean).encode(), config: toml.encode(), **generated}
     try:
@@ -168,11 +184,11 @@ def stage(root, out, books):
         names = book["chapters"]
         if len(chapters) != len(names) or not all(chapters):
             raise ValueError(f"Missing chapter body in {code}")
-        note = "The proofs below cover the stated Lean results. The manuscript is still under review."
+        note = escape(QUESTIONS.get(code, "Open the introduction for the starting problem and notation."))
         if code == "F15":
             note = "Read all 33 Lean laboratories here. The PDF and EPUB also include the historical readings and essays."
         if code == "F16":
-            note = ('Some arguments about classes, forcing and ordinals are only partly formalized. '
+            note = ('Can the least measurable cardinal move? Some arguments about classes, forcing and ordinals are only partly formalized. '
                     '<a href="https://github.com/AItoBit/math-books/blob/main/library/06-research/foundations/'
                     'F16/draft/proof-index.md">Review proof coverage</a>.')
 
@@ -204,7 +220,7 @@ def stage(root, out, books):
 <div class="large">{jacket(book)}</div><div class="book-main">
 <div class="byline">Research · {code} · Working draft</div>
 <h1>{title}</h1><p class="count">{stats}</p><p class="blurb">{note}</p>
-<div class="actions"><a class="primary" href="1/">Start reading →</a></div>
+<div class="links actions"><a class="primary" href="1/">Start reading →</a></div>
 <nav class="links references" aria-label="Editions">{formats("../../")}</nav>
 <details class="preface"><summary>Introduction and notation</summary><div class="prose">{intro}</div></details>
 <h2>{heading}</h2>{toc()}</div></div>'''
@@ -218,7 +234,7 @@ def stage(root, out, books):
 <details class="toc" open><summary>Contents</summary><nav aria-label="Chapters">{toc(j)}</nav></details></aside>
 <article data-book="{code}" data-number="{j}">
 <div class="byline">Research draft · {heading} {j} of {len(names)}</div>
-<h1>{escape(name)}</h1><nav class="links references" aria-label="Editions">{formats("../../../")}</nav>
+<h1>{escape(name)}</h1><nav class="links chapter-tools" aria-label="Editions">{formats("../../../")}</nav>
 <div class="prose">{fragment}</div><nav class="pager">{prev}{nxt}</nav></article></div>'''
             write(dest / str(j) / "index.html", page(name, stats, body, "reading", trail("../../../"), 3))
         for path in [dest / "index.html", *(dest / str(j) / "index.html" for j in range(1, len(names)+1))]:

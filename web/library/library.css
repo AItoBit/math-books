@@ -311,6 +311,11 @@ summary::marker { font-size: .85em }
   .library .search { width: 100% }
   .library .tabs { justify-content: space-between; column-gap: .4rem }
 }
-@media (max-width: 379px) {
-  .library .tabs { justify-content: start; column-gap: 1.15rem }
+@media (max-width: 357px) {
+  .library .tabs { display: grid; grid-template-columns: repeat(3, 1fr) }
 }
+.library .shelf + section, .library section + section {
+  margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule)
+}
+.library section a, .book-main .blurb a { color: var(--teal); text-decoration: underline }
+.library section li { margin: .65rem 0 }

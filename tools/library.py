@@ -154,7 +154,7 @@ def research_cards(research, base=""):
 <a class="front" href="{to}" aria-hidden="true" tabindex="-1">{jacket(book, to)}</a>
 <div class="byline">Research <span>·</span> {code} <span>·</span> Draft</div>
 <h2><a href="{to}">{title}</a></h2>
-<p class="count">{book['length']} / {book['target']} pages · {book['proofs']} checked results</p>
+<p class="count">{book['length']} / {book['target']} pages · {book['proofs']} checks</p>
 <div class="links"><a class="read" href="{to}">Read{ARROW}</a>
 <a href="{urls['PDF']}">PDF</a><a href="{urls['EPUB']}" download>EPUB</a>
 <a href="{urls['Verso']}">Verso</a></div>

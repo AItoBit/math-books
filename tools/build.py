@@ -282,6 +282,7 @@ def verify():
 
 
 if __name__ == "__main__":
+    subprocess.run(["python3", "curriculum/06-research/F20/check.py"], cwd=ROOT, check=True)
     import optimization_site
     optimization_site.check_source()
     if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):

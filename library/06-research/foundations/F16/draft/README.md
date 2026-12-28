@@ -1,37 +1,46 @@
 # F16 · Large Cardinals and Inner Models
 
-**English working draft · 140 of 450 PDF pages · 24 chapters · 46 solved exercises · 188 Lean theorems**
+**English working draft · 450 of 450 PDF pages · 84 chapters · 166 solved exercises · 639 Lean theorems**
 
 [PDF](print/F16.pdf) · [EPUB 3](F16.epub) · [Offline HTML](F16.html) · [Lean 4 with Verso](proofs/F16.lean) · [Proof index](proof-index.md) · [Practice index](practice.md) · [Axiom audit](proofs/audit.json) · [Build record](edition.json) · [Series status](progress.md)
 
 Why would a rule about intersections prevent every set from being constructible? The opening chapters follow the identity function from a color test to the first ordinal moved by an elementary embedding. Chapter 14 answers the question with Scott's theorem. Chapters 15–21 investigate what can be recovered by changing the index set, combining two measures and reflecting stationary sets. Chapters 22–24 return to the inner model and explain how it can contain every subset of κ while omitting the normal measure used to construct it.
 
+The next four parts follow fine measures, iteration maps, ideal quotients and partition relations. The closing chapters build a directed system from finite supports, compare the collapses of elementary hulls and use a game to study precipitousness.
+
 ## Reading the draft
 
-| PDF | Mathematical thread |
-| --- | --- |
-| 3–5 | The question, prerequisites and Lean notation |
-| 6–26 | Complete ultrafilters, small covers, strong limits, diagonal intersections and pair colorings |
-| 27–45 | Ultrapowers, the first new point, descending sequences and Łoś's theorem |
-| 46–67 | Bounded absoluteness, collapse, definitions with parameters and the hierarchy L |
-| 68–80 | Set-like class ultrapowers, the critical point and Scott's theorem |
-| 81–92 | Normalization, pushforwards and elementary comparison maps |
-| 93–104 | Ordered products, noncommuting votes and external iteration |
-| 105–120 | Clubs, regularity of initial segments, inaccessibles and stationary reflection |
-| 121–138 | Closure under sequences, agreement through the next rank and the Mitchell relation |
-| 139–140 | Further reading and the extent of the formalization |
+The seven parts in the PDF contents link directly to one another. Each chapter can be opened from its part. The EPUB presents all proofs inline, and the HTML version lets you expand the code for each argument.
 
-The curriculum lists F9 (Forcing) as the prerequisite. These chapters introduce the tools they use from classical set theory. They require familiarity with mathematical proofs and elementary logic. The HTML edition lets readers unfold each Lean block independently.
+| Pages | Mathematical thread |
+| --- | --- |
+| 9–12 | The question, notation and reading paths |
+| 13–33 | Complete ultrafilters, strong limits and pair colorings |
+| 34–52 | Ultrapowers, descending sequences and Łoś's theorem |
+| 53–74 | Bounded absoluteness, collapse and constructibility |
+| 75–89 | Class ultrapowers, the critical point and Scott's theorem |
+| 90–102 | Normalization, pushforwards and comparison maps |
+| 103–114 | Ordered products, transposition and iteration |
+| 115–132 | Stationary sets and reflection |
+| 133–150 | Agreement through the next rank and the Mitchell relation |
+| 151–218 | Fine measures, compactness and supercompactness |
+| 219–276 | Direct limits, elementary maps and a counterexample to external iteration |
+| 277–343 | Ideals, forcing and generic ultrapowers |
+| 344–385 | Ineffability, partition relations, indiscernibility and elementary shifts |
+| 386–405 | Coherent measures on finite supports and comparison maps |
+| 406–427 | Countable elementary hulls and their transitive collapses |
+| 428–446 | Ideal games, strategy trees and tactics |
+| 447–450 | Reading notes, further references and scope of verification |
 
 ## Proof coverage
 
-The [proof index](proof-index.md) links 69 numbered results and 46 exercises to both the English statements and checked Lean declarations. At least 32 items still require additional formalization, including the interpretation of class constructions in ZFC. Several background arguments are unnumbered. The index distinguishes these obligations from the number of declarations that compile. Every proof must ultimately have its complete checked code printed immediately after the English argument across all formats. The draft remains open until those obligations have been discharged.
+The [argument index](proof-index.md) links 352 numbered items, including 166 exercises, to the corresponding English statements and Lean declarations. It flags at least 39 partial formalizations. Each [compiled declaration](../../../../../curriculum/06-research/F16/proofs.md) has a source location, a PDF page and an EPUB chapter. A declaration can prove one step in a larger argument. The proof count therefore does not measure coverage of the prose.
 
 ## Scope of verification
 
 The authoritative text and code are in [one module](proofs/F16.lean). Lean checks the type-level proofs, including formula semantics for equality and one binary relation, the full induction for Łoś's theorem in that language, normalization of countably complete free ultrafilters, the product isomorphism and the stationary reflection argument with explicit hypotheses. The English proofs explain how to specialize these results.
 
-The existence of the proper-class collapse, construction of L in ZFC, and application of the least-measurable formula to the universe are set-theoretic arguments in prose. The conditional theorems in the Scott namespace isolate specific logical steps. In Chapter 24 the recursion and the impossibility of representing every decision by initial segments are checked in Lean. The identification of traces with subsets of κ after the collapse is proved in English. No existence of large cardinals is postulated by the Lean source. This is a developing first part. Further work on the hierarchy of large cardinals, inner models with measures, internal iterations, comparison and fine structure remains before release.
+The existence of the proper-class collapse, construction of L in ZFC, and application of the least-measurable formula to the universe are set-theoretic arguments in prose. The conditional theorems in the Scott namespace isolate specific logical steps. In Chapter 24 the recursion and the impossibility of representing every decision by initial segments are checked in Lean. The identification of traces with subsets of κ after the collapse is proved in English. No existence of large cardinals is postulated by the Lean source. The later parts verify type-level constructions with explicit hypotheses. In particular the existence of generic extensions, some ordinal arguments about clubs, and the interpretation of an elementary map of the universe still need formal justification. The PDF has reached the requested length. This edition remains under mathematical review.
 
 ## Rebuild from this directory
 

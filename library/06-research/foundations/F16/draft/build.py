@@ -163,11 +163,11 @@ def check_print(starts,count):
                 dest=link["page"]
                 dest=int(dest) if isinstance(dest,str) else dest+1
                 assert 1<=dest<=count
-                if p.number!=1:assert dest==2
+                if p.number>=starts[0]-1:assert dest==2
                 links+=1
-        assert links==len(starts)+count-1
+        assert links==len(starts)+count-1+len(printbook.parts)**2
         for (t,blocks),a,b in zip(chapters,starts,starts[1:]+[count+1]):
-            body=''.join(pdf[i].get_text(clip=fitz.Rect(33,48,534,695)) for i in range(a-1,b-1))
+            body=''.join(pdf[i].get_text(clip=fitz.Rect(31,48,printbook.W-31,printbook.H-50)) for i in range(a-1,b-1))
             expected=t+''.join(plain(x)+''.join(re.findall(r'\]\((https?://.*?)\)',x)) for k,x in blocks)
             assert clean(body)==clean(expected), (t,len(clean(body)),len(clean(expected)))
     return links
@@ -181,6 +181,7 @@ if __name__=="__main__":
     check_digital()
     starts,n=printbook.render(chapters)
     links=check_print(starts,n)
+    assert n==450, n
     exercise_count=practice.index(source,a)
     proof_index.index(source,a)
     report={"code":"F16","status":"draft","target_pdf_pages":450,"pdf_pages":n,

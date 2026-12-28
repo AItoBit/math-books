@@ -28,7 +28,10 @@ def prepare():
     notes=[]; body=[]; toc=[]
     for i,(g,(r,a,key)) in enumerate(zip(groups,readings),1):
         title,note,question,answer,more=g.splitlines()
-        lo,hi=begin[i-1]+2,begin[i]-1
+        lo,hi=begin[i-1]+2,begin[i]
+        # Trim only blank separators. The last region ends at the proof itself.
+        while hi>=lo and not code[hi-1].strip():
+            hi-=1
         assert code[lo-2]=='-- %02d'%i and code[hi-1]
         label='lab%02d'%i
         if i in (1,6,25,30):toc.append(r'\minor{'+a+'}')

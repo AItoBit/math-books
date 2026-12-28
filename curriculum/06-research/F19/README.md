@@ -1,12 +1,12 @@
 # F19 · Stability and Neostability
 
-[PDF](F19.pdf) · [EPUB](F19.epub) · [Lean 4 with Verso](F19.lean) · [Axiom report](axioms.txt) · [Research library](../)
+[PDF](F19.pdf) · [EPUB](F19.epub) · [Lean 4 with Verso](F19.lean) · [Proof index](proofs.md) · [Axiom report](axioms.txt) · [Research library](../)
 
-**Working edition** · 15 PDF pages · 400 planned pages · 22 checked declarations
+**Working edition** · 14 PDF pages · 400 planned pages · 22 checked declarations
 
 How a relation records order, which samples it can shatter and what changes under transposition.
 
-[Authoring source](../../../MathBooks/Research/F19.lean). The PDF and EPUB put the English chapters first and collect the corresponding Lean listings at the end.
+[Authoring source](../../../MathBooks/Research/F19.lean). The PDF and EPUB interleave the explanation and the full Lean listings in source order.
 
 ## Inside this edition
 

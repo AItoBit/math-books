@@ -43,14 +43,9 @@ gaps={
     "Exercise 14.2":"Complement closure gives the subsets. Derive the internal witness and contradiction.",
     "Exercise 14.3":"The proof takes level inclusion and agreement upon exhaustion as inputs.",
     "Corollary 15.4":"Interpret the type-level normal witness on the cardinal with its ordinal order.",
-    "Exercise 15.2":"Formalize the nonuniqueness example for the empty relation.",
-    "Exercise 18.2":"Add the Boolean-array counterexample when commutation fails.",
-    "Exercise 19.1":"Derive unboundedness from stationarity and the tail examples.",
-    "Exercise 19.2":"Add the singleton and the concrete first limit instance.",
     "Theorem 20.3":"Construct the cardinal size function and prove the recognition hypothesis for strongly inaccessible ordinals.",
     "Exercise 20.2":"Specialize to the set of inaccessibles and prove the contrast with stationarity.",
     "Exercise 21.1":"Instantiate the large target by the inaccessible cardinals.",
-    "Exercise 21.2":"Prove failure of unrestricted simultaneous reflection for the tail sequence.",
     "Theorem 22.3":"The representative and internal restriction laws are inputs. Derive both in the class ultrapower.",
     "Exercise 22.2":"Establish the small-domain specialization after collapse.",
     "Proposition 23.1":"Use rank recursion to establish the small-image hypothesis for the entire region.",
@@ -59,12 +54,25 @@ gaps={
     "Exercise 23.2":"Formalize transfer of a well-order and the agreement on cardinal bounds.",
     "Theorem 24.1":"The diagonal contradiction and quotient obstruction are checked. Connect the actual class collapse to the subset coding.",
     "Lemma 24.2":"Pass from the coordinate intersection test to the collapsed ordinal κ.",
+    "Corollary 26.3":"Specialize both bounds to ordinal cardinal arithmetic.",
+    "Theorem 34.2":"Construct the elementary map of the universe and its transitive target from the measure.",
+    "Theorem 35.3":"Relate the checked transport and storage operations to the class collapse, its ordinal lengths and external sequence closure.",
+    "Theorem 36.3":"Verify all size bounds and the ordinal interpretation of the mixture in ZFC.",
+    "Theorem 55.1":"Interpret the old sequences and genericity interface in a forcing extension.",
+    "Theorem 56.2":"Justify all witness choices inside the ground model in the class interpretation.",
+    "Theorem 57.1":"Derive the forcing and decision assumptions in the intended models.",
+    "Theorem 58.2":"Derive the indexing and recursion from the cardinal saturation bound.",
+    "Proposition 58.3":"Construct the disjoint deciding maximal antichain at arbitrary cardinality.",
+    "Proposition 59.2":"Prove the needed ordinal club and diagonal intersection laws.",
+    "Theorem 60.1":"Identify the ordinal in the transitive collapse of the generic ultrapower.",
+    "Theorem 83.2":"Complete the forcing interpretation of the partition criterion in Chapter 57."
 }
 def index(src,audit):
-    declarations={m[1]:src.count('\n',0,m.start())+1 for m in
-        re.finditer(r'^(?:theorem|def|lemma) (\w+)',src,re.M)}
+    declarations={}
+    for m in re.finditer(r'^(?:theorem|def|lemma) (\w+)',src,re.M):
+        declarations.setdefault(m[1],[]).append((m.start(),src.count('\n',0,m.start())+1))
     checked={name.rsplit('.',1)[1] for name in audit['dependencies']}
-    matches=list(re.finditer(r'^\*\*((?:Proposition|Lemma|Corollary|Theorem|Exercise) \d+\.\d+)',src,re.M))
+    matches=list(re.finditer(r'^\*\*((?:Proposition|Lemma|Corollary|Theorem|Exercise|Example|Counterexample) \d+\.\d+)',src,re.M))
     keys=[m[1] for m in matches]
     assert len(keys)==len(set(keys)) and (gaps.keys()|special.keys())<=set(keys)
     with fitz.open("print/F16.pdf") as pdf:
@@ -84,7 +92,12 @@ def index(src,audit):
         block=src[m.end():matches[i+1].start() if i+1<len(matches) else len(src)].split('\n# ')[0]
         names=special[key].split() if key in special else re.findall(r'^theorem (\w+)',block,re.M)
         assert names and set(names)<=checked|{'push','product','liftRel'},(key,names)
-        links=", ".join(f"[{name}](proofs/F16.lean#L{declarations[name]})" for name in names)
+        def location(name):
+            # A short name may also occur in another chapter under a different namespace.
+            if key in special:
+                return declarations[name][0][1]
+            return next(line for pos,line in declarations[name] if m.end()<=pos<m.end()+len(block))
+        links=", ".join(f"[{name}](proofs/F16.lean#L{location(name)})" for name in names)
         line=src.count("\n",0,m.start())+1
         candidates=[j+1 for j,t in enumerate(pages) if re.search(re.escape(key)+r"(?: · |\. )",t)]
         # An earlier paragraph may have a forward reference. Match the leading sentence.
@@ -103,7 +116,7 @@ def index(src,audit):
         ("Bounding a short list by its common upper tail",["boundByTails"]),
         ("Unions of small sets before a limit stage",["smallUnion"]),
         ("Recovering subsets by intersection",["recover"])]:
-        output.append("- "+topic+" · "+", ".join(f"[{n}](proofs/F16.lean#L{declarations[n]})" for n in refs))
+        output.append("- "+topic+" · "+", ".join(f"[{n}](proofs/F16.lean#L{declarations[n][0][1]})" for n in refs))
     output+=["","Outstanding background includes the construction of ordinals, foundational recursion, "
         "the syntax-coding argument, the finite examples and the translation of the proper-class proofs into a precise formal setting."]
     Path("proof-index.md").write_text("\n".join(output)+"\n")

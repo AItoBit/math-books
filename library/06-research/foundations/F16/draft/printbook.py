@@ -16,7 +16,7 @@ for name,where in [('Serif','artifacts/lora/Lora_400Regular'),('Title','artifact
     path=str(root/(where+'.ttf'))
     cm[name]=ReadFont(path).getBestCmap()
     pm.registerFont(TTFont(name,path))
-W,H=566.93,748.35
+W,H=540,746
 ink='#132E41';teal='#00695F';rust='#A34522';light='#EAF5F3';gray='#456372'
 symbols=Counter()
 @lru_cache(None)
@@ -62,7 +62,7 @@ def page(title='',sub='',book=None):
     C.bookmarkPage(target(n))
     if book:C.addOutlineEntry(book,target(n),0)
     if n>1:
-        printtext(40,H-33,title,'Bold',9,teal,lim=330)
+        printtext(40,H-33,title,'Bold',9,teal,lim=314)
         printtext(W-40,H-33,sub,'Sans',9,gray,True,142)
         rule(40,H-43,W-40,H-43,'#ADCBC6')
         printtext(40,28,'F16    /    LARGE CARDINALS      •      CONTENTS','Bold',8.5,teal)
@@ -89,7 +89,7 @@ def styled(t):
     line=[]; x=0
     for w,f,s,c in words:
         advance=width(w,f,s)
-        if x+advance>445:
+        if x+advance>430:
             yield line
             x=0;line=[]
         line.append((x,w,f,s,c))
@@ -98,16 +98,16 @@ def styled(t):
 
 def pages(title,blocks):
     rows=[]
-    for l in wrap(title,'Title',22,445):
+    for l in wrap(title,'Title',22,430):
         rows.append(('title',l,29))
     rows.append(('gap','',10))
     for kind,t in blocks:
         if kind=='code':
             for line in t.splitlines():
-                assert width(line,'Mono',8.7)<449, line
+                assert width(line,'Mono',8.45)<435, line
                 rows.append((kind,line,12.5 if line else 6.5))
         elif kind=='head':
-            for l in wrap(t,'Bold',14,442):
+            for l in wrap(t,'Bold',14,430):
                 rows.append((kind,l,20))
         else:
             for line in styled(t):
@@ -153,8 +153,8 @@ def cover():
     printtext(49,H-50,"RESEARCH MATHEMATICS     /     FOUNDATIONS",'Bold',10,pale)
     printtext(W-49,H-50,'F16','Bold',15,gold,True)
     rule(49,H-66,W-49,H-66,'#518482')
-    printtext(47,H-143,'Large Cardinals','Title',46,paper)
-    printtext(47,H-197,'and Inner Models','Title',46,paper)
+    printtext(47,H-143,'Large Cardinals','Title',44,paper)
+    printtext(47,H-197,'and Inner Models','Title',44,paper)
     printtext(50,H-237,'Measures, elementary embeddings and constructibility','Sans',16,pale)
     # The constant rows and the distinguished identity function.
     for row in range(9):
@@ -171,10 +171,27 @@ def cover():
     printtext(W-49,45,'LEAN 4     +     VERSO','Bold',10,paper,True)
     C.showPage()
 
+parts=[
+  (0, "Measures and constructibility",
+   "Why does the first ordinal moved by an ultrapower prevent every set from being constructible?"),
+  (15, "Normality and reflection",
+   "Change the index set of a measure. Which parts of the original ultrapower can the new one still see?"),
+  (25, "Fine measures and compactness",
+   "Can a collection of small, mutually inconsistent choices still determine a global solution by voting?"),
+  (37, "Iterations and their limits",
+   "Every stage can be well founded while the direct limit has an infinite descending chain. Which hypotheses prevent this?"),
+  (49, "Ideals and generic ultrapowers",
+   "How does choosing a cell from each old partition control the functions that enter a generic ultrapower?"),
+  (61, "Partitions and indiscernibles",
+   "When does shifting a sequence of parameters preserve the truth of formulas with arbitrary quantifiers?"),
+  (73, "Extenders, hulls and ideal games",
+   "Compare three ways to recover missing information from small supports, a countable list of names or an infinite play."),
+]
+
 def render(chapters):
     global C
     course=[pages(t,b) for t,b in chapters]
-    starts=[];start=3
+    starts=[];start=2+len(parts)
     for group in course:
         starts.append(start);start+=len(group)
     Path('print').mkdir(exist_ok=True)
@@ -182,33 +199,44 @@ def render(chapters):
     C.setTitle('Large Cardinals and Inner Models • F16 • Working draft')
     C.setAuthor('AItoBit / Mathematics Library')
     cover()
-    page('F16     /     FOUNDATIONS','WORKING DRAFT',book='Contents')
-    printtext(58,H-85,'Contents','Title',26)
-    printtext(59,H-112,'Select a title to open a chapter. The footer returns here.','Sans',11,gray)
-    for i,((title,_),n) in enumerate(zip(chapters,starts)):
-        y=H-151-i*531/(len(chapters)-1)
-        label='Introduction' if not i else title
-        printtext(59,y,label,'Serif',12.9,ink,lim=W-160)
-        printtext(W-59,y,str(n),'Bold',12,teal,True)
-        rule(59,y-9,W-59,y-9,'#D1DFDC',.4)
-        link(53,y-9,W-51,y+17,n)
-    C.showPage()
+    for j,(lo,heading,question) in enumerate(parts):
+        hi=parts[j+1][0] if j+1<len(parts) else len(chapters)
+        page('CONTENTS     /     '+str(j+1)+' OF '+str(len(parts)),
+             'SELECT A PART',book='Contents' if j==0 else None)
+        for k,(_,_,_) in enumerate(parts):
+            x=48+k*61.5
+            C.setFillColor(HexColor(teal if k==j else light))
+            C.rect(x,H-85,55,24,fill=1,stroke=0)
+            printtext(x+11,H-77,'PART '+str(k+1),'Bold',10,
+                      '#FFFFFF' if k==j else teal)
+            link(x,H-85,x+55,H-61,k+2)
+        printtext(49,H-126,heading,'Title',22,lim=W-95)
+        for n,line in enumerate(wrap(question,'Serif',12,W-104)):
+            printtext(50,H-154-17*n,line,'Serif',12,gray)
+        for i in range(lo,hi):
+            y=H-221-(i-lo)*min(38,425/max(1,hi-lo-1))
+            label='Introduction' if not i else chapters[i][0]
+            printtext(50,y,label,'Serif',12.7,ink,lim=W-143)
+            printtext(W-50,y,str(starts[i]),'Bold',12,teal,True)
+            rule(50,y-9,W-50,y-9,'#D1DFDC',.4)
+            link(47,y-9,W-48,y+17,starts[i])
+        C.showPage()
     for j,((title,_),group) in enumerate(zip(chapters,course)):
         assert C.getPageNumber()==starts[j]
         for k,rows in enumerate(group):
             page(title,'F16     /     WORKING DRAFT',None if k else title)
             y=H-70
             for kind,t,h in rows:
-                if kind=='title':printtext(60,y-12,t,'Title',22)
-                elif kind=='head':printtext(60,y-5,t,'Bold',14,teal)
+                if kind=='title':printtext(55,y-12,t,'Title',22)
+                elif kind=='head':printtext(55,y-5,t,'Bold',14,teal)
                 elif kind=='text':
-                    for x,w,ft,sz,col in t:printtext(60+x,y-5,w,ft,sz,col)
+                    for x,w,ft,sz,col in t:printtext(55+x,y-5,w,ft,sz,col)
                 elif kind=='url':
-                    printtext(60,y-3,t,'Sans',10,teal)
-                    C.linkURL(t,(60,y-7,60+width(t,'Sans',10),y+8),thickness=0)
+                    printtext(55,y-3,t,'Sans',10,teal)
+                    C.linkURL(t,(55,y-7,55+width(t,'Sans',10),y+8),thickness=0)
                 elif kind=='code':
-                    C.setFillColor(HexColor(light));C.rect(52,y-h+5,W-104,h+.2,fill=1,stroke=0)
-                    printtext(61,y-4,t,'Mono',8.7,style(t))
+                    C.setFillColor(HexColor(light));C.rect(47,y-h+5,446,h+.2,fill=1,stroke=0)
+                    printtext(55,y-4,t,'Mono',8.45,style(t))
                 y-=h
             C.showPage()
     C.save()

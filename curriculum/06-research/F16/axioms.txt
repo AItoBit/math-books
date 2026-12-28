@@ -1,7 +1,7 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-F16.lean   SHA256 ccd33af18e7893421d5031ddb7e00d5ff0781761e8204d957f59e49d55e3fd41
+F16.lean   SHA256 17b2d55f35c2a4da6a6dc2b281efa90be51ea8eae7e0a90accdc6534d9a1c46a
 Lean documentation mode: Verso
-Checked declarations: 188
+Checked declarations: 639
 Observed dependencies: Classical.choice, Quot.sound, propext
 
 'LargeCardinals.Measure.hasPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -117,6 +117,8 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Measure.samePush' depends on axioms: [propext, Quot.sound]
 'LargeCardinals.Measure.constantWins' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.identityMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.emptyHasNoEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.twoMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.factorRow' depends on axioms: [propext, Quot.sound]
 'LargeCardinals.Measure.factorInjective' depends on axioms: [propext, Quot.sound]
 'LargeCardinals.Measure.factorDiagonal' depends on axioms: [propext, Quot.sound]
@@ -153,13 +155,17 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Measure.turnInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.turnOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.turnRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.transposeFails' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.largeStable' does not depend on any axioms
 'LargeCardinals.Measure.largeAccum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.largeClub' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.stationaryOfLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.stationaryDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.closedDiagonal' does not depend on any axioms
+'LargeCardinals.Measure.stationarilyUnbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.deletingLimit' does not depend on any axioms
+'LargeCardinals.Measure.noSingletonLimit' does not depend on any axioms
+'LargeCardinals.Measure.firstLimit' depends on axioms: [propext]
 'LargeCardinals.Measure.boundByTails' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.fixedLengthSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.noShortCofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -171,6 +177,7 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Measure.reflectStationary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.commonReflection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.diagonalReflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.noTotalReflection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.evaluateRow' depends on axioms: [propext, Quot.sound]
 'LargeCardinals.Measure.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.determined' depends on axioms: [propext, Quot.sound]
@@ -192,3 +199,447 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Measure.presentAllowed' does not depend on any axioms
 'LargeCardinals.Measure.editedVote' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.alwaysYes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.jointCone' does not depend on any axioms
+'LargeCardinals.Fine.containsWindow' does not depend on any axioms
+'LargeCardinals.Fine.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.missingName' does not depend on any axioms
+'LargeCardinals.Fine.freeWindows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.tooManyCones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.fineSmall' does not depend on any axioms
+'LargeCardinals.Fine.forcedPoint' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.compress' does not depend on any axioms
+'LargeCardinals.Fine.countPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.manyRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.omittedFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.measurableFromWindows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.twoBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.holesHigh' does not depend on any axioms
+'LargeCardinals.Fine.windowsFromOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.sameWindow' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.down' does not depend on any axioms
+'LargeCardinals.Fine.projectTwice' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.twiceOnSets' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.fineImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.defaultImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.projectImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.noLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.measureOnAnswers' depends on axioms: [Classical.choice]
+'LargeCardinals.Fine.familiesIff' depends on axioms: [Classical.choice]
+'LargeCardinals.Fine.extendFilter' depends on axioms: [Classical.choice]
+'LargeCardinals.Fine.transWindow' does not depend on any axioms
+'LargeCardinals.Fine.filtersIff' depends on axioms: [Classical.choice]
+'LargeCardinals.Fine.extendsCones' does not depend on any axioms
+'LargeCardinals.Fine.smallCoverImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.matchOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.testAtLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.solveTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.inspectPair' does not depend on any axioms
+'LargeCardinals.Fine.pointComplete' depends on axioms: [Classical.choice]
+'LargeCardinals.Fine.ruleSupported' does not depend on any axioms
+'LargeCardinals.Fine.rulesLocal' does not depend on any axioms
+'LargeCardinals.Fine.puzzlesIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.patternFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.globalFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.longMeet' does not depend on any axioms
+'LargeCardinals.Fine.transferLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.emptySlots' depends on axioms: [Quot.sound]
+'LargeCardinals.Fine.sentencesTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.commonModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.movingNeighbor' depends on axioms: [propext]
+'LargeCardinals.Fine.oversizedMeet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.selectValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.selectedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.branchFromBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.branchOnWindows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.glueNodes' depends on axioms: [Classical.choice]
+'LargeCardinals.Fine.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.uniqueSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.normalFromDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.diagFromNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.unaryClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.binaryClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.finiteClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.noLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.recognizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.recognizedUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.normalFromRecognition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.insideRows' depends on axioms: [propext]
+'LargeCardinals.Fine.oldInside' depends on axioms: [propext]
+'LargeCardinals.Fine.noExtras' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.exactCriterion' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.normalProject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.superDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.forgetNormal' does not depend on any axioms
+'LargeCardinals.Fine.extraPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.compressNormal' does not depend on any axioms
+'LargeCardinals.Fine.recoverNormal' does not depend on any axioms
+'LargeCardinals.Fine.derivedComplete' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.coverFine' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.exactNormal' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.coverSize' does not depend on any axioms
+'LargeCardinals.Fine.atSeedInjective' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.accessibleOnly' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.readAny' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.storeSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.sameStorage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.bitsCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.transportIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.embeddingAndStorage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.readAlong' does not depend on any axioms
+'LargeCardinals.Fine.uniqueReading' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.mixComplete' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.mixFine' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Fine.mixNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.normalImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.includedWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.composeDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.passAllTargets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.composeFine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.constantMixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Fine.principalMixture' depends on axioms: [propext, Quot.sound]
+'Iteration.System.equalityAbove' does not depend on any axioms
+'Iteration.System.sameTest' does not depend on any axioms
+'Iteration.System.threeStages' does not depend on any axioms
+'Iteration.System.equivalentSurj' does not depend on any axioms
+'Iteration.System.compareNames' does not depend on any axioms
+'Iteration.System.namesTrans' does not depend on any axioms
+'Iteration.System.hasName' does not depend on any axioms
+'Iteration.System.compareAt' depends on axioms: [propext, Quot.sound]
+'Iteration.System.commute' depends on axioms: [propext, Quot.sound]
+'Iteration.System.faithful' depends on axioms: [propext, Quot.sound]
+'Iteration.System.finalStage' depends on axioms: [propext, Quot.sound]
+'Iteration.System.cofinalName' depends on axioms: [propext, Quot.sound]
+'Iteration.System.Diagram.edgeAt' depends on axioms: [propext, Quot.sound]
+'Iteration.System.Diagram.edgeBetween' depends on axioms: [propext, Quot.sound]
+'Iteration.System.finiteNames' depends on axioms: [propext, Quot.sound]
+'Iteration.System.Diagram.limitExt' depends on axioms: [propext, Quot.sound]
+'Iteration.System.Diagram.limitInitial' depends on axioms: [propext, Quot.sound]
+'Iteration.System.Cocone.foldAt' does not depend on any axioms
+'Iteration.System.Cocone.forced' depends on axioms: [Quot.sound]
+'Iteration.System.Cocone.foldOnto' does not depend on any axioms
+'Iteration.System.Cocone.foldInj' depends on axioms: [propext, Quot.sound]
+'Iteration.System.Cocone.foldEdge' depends on axioms: [propext, Quot.sound]
+'Iteration.System.Cocone.agreeOnTail' depends on axioms: [propext, Quot.sound]
+'Iteration.System.Cocone.foldPost' depends on axioms: [Quot.sound]
+'Iteration.System.Cocone.postCriterion' depends on axioms: [propext, Quot.sound]
+'Iteration.System.Diagram.intoLimit' depends on axioms: [propext, Quot.sound]
+'Iteration.System.Diagram.oldPredecessor' depends on axioms: [propext, Quot.sound]
+'Iteration.System.Diagram.cancelElementary' depends on axioms: [propext]
+'Iteration.System.Diagram.elementaryFold' depends on axioms: [propext, Quot.sound]
+'Iteration.Shift.newBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.Shift.failsDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.Shift.coordinate' depends on axioms: [propext, Quot.sound]
+'Iteration.Shift.separates' depends on axioms: [propext, Quot.sound]
+'Iteration.Shift.hitsAll' depends on axioms: [propext, Quot.sound]
+'Iteration.Shift.coordinateInj' depends on axioms: [propext, Quot.sound]
+'Iteration.Shift.coordinateSurj' depends on axioms: [propext, Quot.sound]
+'Iteration.Shift.coordinateOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.Shift.freshSupport' depends on axioms: [propext, Quot.sound]
+'Iteration.Shift.uniqueSupport' depends on axioms: [propext, Quot.sound]
+'Iteration.Shift.successorDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.Shift.limitDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.accessibleStops' does not depend on any axioms
+'Iteration.noChain' does not depend on any axioms
+'Iteration.fromNoChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.System.countableNames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.System.Diagram.boundedLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.System.Diagram.unboundedSequence' does not depend on any axioms
+'Iteration.System.Diagram.earlierGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.System.Diagram.cofinalGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.liftAccess' does not depend on any axioms
+'Iteration.pullAccess' does not depend on any axioms
+'Iteration.System.Diagram.fullLimit' depends on axioms: [propext, Quot.sound]
+'Iteration.System.Diagram.rankLimit' does not depend on any axioms
+'Iteration.System.Diagram.safeRegion' depends on axioms: [propext, Quot.sound]
+'Iteration.System.Diagram.rankCharacterization' depends on axioms: [propext, Quot.sound]
+'Iteration.Trace.markedAt' depends on axioms: [propext, Quot.sound]
+'Iteration.Trace.settledAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.Trace.settledInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.Trace.settledOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.Trace.exactCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.Trace.successorCopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.Trace.copiesIncrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.Trace.insideCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.Trace.markedAccess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.Ladder.start' depends on axioms: [propext, Quot.sound]
+'Iteration.Ladder.last' depends on axioms: [propext, Quot.sound]
+'Iteration.Ladder.one' depends on axioms: [propext, Quot.sound]
+'Iteration.Ladder.splitMove' depends on axioms: [propext, Quot.sound]
+'Iteration.Ladder.moveInj' depends on axioms: [propext, Quot.sound]
+'Iteration.Ladder.moveRel' depends on axioms: [propext, Quot.sound]
+'Iteration.Ladder.stepEdge' depends on axioms: [propext, Quot.sound]
+'Iteration.Ladder.allMoves' depends on axioms: [propext, Quot.sound]
+'Iteration.Ladder.allLegs' depends on axioms: [propext, Quot.sound]
+'Iteration.Ladder.badLimit' depends on axioms: [propext, Quot.sound]
+'Iteration.Ladder.noRanking' depends on axioms: [propext, Quot.sound]
+'Iteration.External.groundComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.trackInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.tracksMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.existsIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.elementarySteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.elementaryMaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.finiteWellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.aboveTracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.chooseLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.freshSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.principalSeed' depends on axioms: [propext, Quot.sound]
+'Iteration.External.principalTails' does not depend on any axioms
+'Iteration.External.seedDrops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.sequenceDrops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.illFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.externalRepetition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.seedDirection' depends on axioms: [propext]
+'Iteration.cannotDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.groundAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.aboveGround' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iteration.External.failedComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.negligible' does not depend on any axioms
+'Ideals.Ideal.somePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.enlarge' does not depend on any axioms
+'Ideals.Ideal.calendarTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.incompatibleDays' does not depend on any axioms
+'Ideals.Ideal.discardBeginning' depends on axioms: [propext, Quot.sound]
+'Ideals.Ideal.parity' depends on axioms: [propext, Quot.sound]
+'Ideals.Ideal.bigSpace' does not depend on any axioms
+'Ideals.Ideal.bigUp' does not depend on any axioms
+'Ideals.Ideal.bigCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.cutByBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.bigPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.localBig' does not depend on any axioms
+'Ideals.Ideal.testBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.twoRestrictions' does not depend on any axioms
+'Ideals.Ideal.belowOf' does not depend on any axioms
+'Ideals.Ideal.selfBelow' does not depend on any axioms
+'Ideals.Ideal.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.upward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.swapSame' does not depend on any axioms
+'Ideals.Ideal.chainSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.sameClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.antiClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.zeroTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.actualPart' does not depend on any axioms
+'Ideals.Ideal.agreeBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.sameOfAgree' does not depend on any axioms
+'Ideals.Ideal.belowCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.cupBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.boundUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.closureFromBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.compatibleTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.denseAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.keepAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.densePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.makeGlobal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.routeSpace' does not depend on any axioms
+'Ideals.Ideal.routeCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.routeBig' does not depend on any axioms
+'Ideals.Ideal.routeDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.laterBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.listHits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.answerHits' does not depend on any axioms
+'Ideals.Ideal.denseOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.escapeEarlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.finiteBound' depends on axioms: [propext, Quot.sound]
+'Ideals.Ideal.countableNotPredense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.predenseTest' does not depend on any axioms
+'Ideals.Ideal.predenseCovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.takesMember' does not depend on any axioms
+'Ideals.Ideal.uniqueMember' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.weakenCompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.coverPredense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.parentIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.denseAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.oldIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.denseColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.oldColor' does not depend on any axioms
+'Ideals.Ideal.noColorDemand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.relativeColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.extensionColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.changeNames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.readRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.witnessName' does not depend on any axioms
+'Ideals.Ideal.descentNames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.missingTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.takenDescent' does not depend on any axioms
+'Ideals.Ideal.noRealization' does not depend on any axioms
+'Ideals.Ideal.chosenPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.exactDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.trimPart' does not depend on any axioms
+'Ideals.Ideal.trimDisjoint' does not depend on any axioms
+'Ideals.Ideal.trimPreserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.realizeSeparated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.denseFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.stableDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.supremumByCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.repairChild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.detectBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.pressFromNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.normalFromPress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.clubWitnesses' depends on axioms: [Classical.choice]
+'Ideals.Ideal.nonstationaryClosed' depends on axioms: [Classical.choice]
+'Ideals.Ideal.nonstationaryNormal' depends on axioms: [Classical.choice]
+'Ideals.Ideal.leastNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.denseRegressive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.takesRegressive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.localNormal' does not depend on any axioms
+'Ideals.Ideal.injectiveObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.identityAbove' does not depend on any axioms
+'Ideals.Ideal.identityPredecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.comparePull' does not depend on any axioms
+'Ideals.Ideal.faithfulPull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.seedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.preservePredense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.factorEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.factorRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Consensus.correctVote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Consensus.ineffable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Consensus.voteUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Consensus.eraseInvisible' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Consensus.recoverDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Consensus.glueCriterion' does not depend on any axioms
+'LargeCardinals.Consensus.stationaryFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Consensus.leastGlue' does not depend on any axioms
+'LargeCardinals.Consensus.isolatedLast' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.member' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.rebase' depends on axioms: [propext]
+'LargeCardinals.Partition.orientation' does not depend on any axioms
+'LargeCardinals.Partition.distinct' depends on axioms: [propext]
+'LargeCardinals.Partition.continuation' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.fixedArity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.shrink' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.twoLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.experiments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.truthPalette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.indiscernibles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.changeLanguage' does not depend on any axioms
+'LargeCardinals.Partition.namesSeparate' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.noAllNames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.startRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.windowLength' does not depend on any axioms
+'LargeCardinals.Partition.beforeWindow' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.goodWindow' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.slide' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.slidingMoves' does not depend on any axioms
+'LargeCardinals.Partition.evenRun' does not depend on any axioms
+'LargeCardinals.Partition.transferTest' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.compareNames' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.observeFunctions' does not depend on any axioms
+'LargeCardinals.Partition.takeWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.twoSupports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.descend' depends on axioms: [Classical.choice]
+'LargeCardinals.Partition.imageTest' does not depend on any axioms
+'LargeCardinals.Partition.descentUnique' depends on axioms: [Quot.sound]
+'LargeCardinals.Partition.fixedName' does not depend on any axioms
+'LargeCardinals.Partition.successorExample' depends on axioms: [propext]
+'LargeCardinals.Partition.elementaryNames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.forgetQuantifiers' depends on axioms: [propext]
+'LargeCardinals.Partition.composeElementary' depends on axioms: [propext]
+'LargeCardinals.Partition.namedTransfer' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.shiftCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.parameterMoves' does not depend on any axioms
+'LargeCardinals.Partition.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Partition.fresh' depends on axioms: [propext]
+'LargeCardinals.Partition.extendPattern' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.patternTruth' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.pureMaps' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.properExample' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.constantObservation' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Partition.shiftExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Towers.restrictName' depends on axioms: [propext]
+'LargeCardinals.Towers.listDecision' depends on axioms: [propext]
+'LargeCardinals.Towers.lowerClosure' does not depend on any axioms
+'LargeCardinals.Towers.commonVote' does not depend on any axioms
+'LargeCardinals.Towers.carryRow' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.carryInj' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.ownStage' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.carryTwice' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.carryFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Towers.carryRelation' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.carryGround' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.carryIdentity' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.square' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.forwardEquality' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.sameTrans' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.equalAt' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.enterInj' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.enterCarry' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.hasName' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.relationAt' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.compareAt' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.gather' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.enterFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Towers.groundAt' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.groundFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Towers.compareValue' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.compareUnique' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.compareFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Towers.comparisonRange' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Towers.limitNoDescent' depends on axioms: [propext, Quot.sound]
+'SmallWorld.test' depends on axioms: [propext, Quot.sound]
+'SmallWorld.gapWitness' depends on axioms: [propext]
+'SmallWorld.smallerExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.witnessPoint' depends on axioms: [propext]
+'SmallWorld.uniqueInPart' depends on axioms: [propext]
+'SmallWorld.Codes.earlierBand' depends on axioms: [propext, Quot.sound]
+'SmallWorld.Codes.pairEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.Codes.applyTwo' does not depend on any axioms
+'SmallWorld.Codes.formulaInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.Codes.rowInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.Codes.repeatedCode' depends on axioms: [propext]
+'SmallWorld.Codes.arityInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.Codes.objectRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.Term.sameTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.Selection.includes' depends on axioms: [propext]
+'SmallWorld.Selection.closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.Selection.fulfills' depends on axioms: [propext]
+'SmallWorld.Selection.elementaryHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.Selection.countHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.Selection.downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.Selection.least' depends on axioms: [propext]
+'SmallWorld.Selection.extendList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.Selection.sameHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.restrictWellFounded' does not depend on any axioms
+'SmallWorld.readyToCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallWorld.Copy.upInj' does not depend on any axioms
+'SmallWorld.Copy.embedInj' does not depend on any axioms
+'SmallWorld.Copy.embedRange' does not depend on any axioms
+'SmallWorld.Copy.reentry' depends on axioms: [propext, Quot.sound]
+'SmallWorld.Copy.triangle' does not depend on any axioms
+'SmallWorld.Copy.uniqueMap' depends on axioms: [Quot.sound]
+'SmallWorld.Copy.comparisonInj' does not depend on any axioms
+'SmallWorld.Copy.comparisonElementary' depends on axioms: [propext, Quot.sound]
+'SmallWorld.Copy.inclusionForced' does not depend on any axioms
+'SmallWorld.Copy.comparisonChain' depends on axioms: [Quot.sound]
+'SmallWorld.Copy.comparisonSelf' depends on axioms: [Quot.sound]
+'SmallWorld.Copy.ontoCriterion' does not depend on any axioms
+'Ideals.Ideal.moveInside' does not depend on any axioms
+'Ideals.Ideal.sameSurvivors' does not depend on any axioms
+'Ideals.Ideal.staysInside' does not depend on any axioms
+'Ideals.Ideal.persistentPoint' does not depend on any axioms
+'Ideals.Ideal.legalDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.deletionWins' does not depend on any axioms
+'Ideals.Ideal.findChild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.updateExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.playPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.cellVictory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.startExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.rankedVictory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.possibleDense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.maximalAnswers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.winningTree' does not depend on any axioms
+'Ideals.Ideal.separateFamilies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.replyTest' depends on axioms: [Quot.sound]
+'Ideals.Ideal.lowerGivesCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.chooseInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.secureTactic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.tacticDefeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.fixedTactic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.automaticIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideals.Ideal.everyTactic' depends on axioms: [propext, Classical.choice, Quot.sound]

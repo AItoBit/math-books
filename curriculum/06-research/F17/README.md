@@ -1,12 +1,12 @@
 # F17 · Descriptive Set Theory and Borel Combinatorics
 
-[PDF](F17.pdf) · [EPUB](F17.epub) · [Lean 4 with Verso](F17.lean) · [Axiom report](axioms.txt) · [Research library](../)
+[PDF](F17.pdf) · [EPUB](F17.epub) · [Lean 4 with Verso](F17.lean) · [Proof index](proofs.md) · [Axiom report](axioms.txt) · [Research library](../)
 
-**Working edition** · 26 PDF pages · 400 planned pages · 50 checked declarations
+**Working edition** · 25 PDF pages · 400 planned pages · 50 checked declarations
 
 How changing one coordinate separates ordinary coloring from coloring by Borel sets.
 
-[Authoring source](../../../MathBooks/Research/F17.lean). The PDF and EPUB put the English chapters first and collect the corresponding Lean listings at the end.
+[Authoring source](../../../MathBooks/Research/F17.lean). The PDF and EPUB interleave the explanation and the full Lean listings in source order.
 
 ## Inside this edition
 

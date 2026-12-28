@@ -1,12 +1,12 @@
 # F21 · Algorithmic Randomness
 
-[PDF](F21.pdf) · [EPUB](F21.epub) · [Lean 4 with Verso](F21.lean) · [Axiom report](axioms.txt) · [Research library](../)
+[PDF](F21.pdf) · [EPUB](F21.epub) · [Lean 4 with Verso](F21.lean) · [Proof index](proofs.md) · [Axiom report](axioms.txt) · [Research library](../)
 
 **Working edition** · 18 PDF pages · 350 planned pages · 24 checked declarations
 
 How to count first alarms, control a gambler’s maximum and price a finite event exactly.
 
-[Authoring source](../../../MathBooks/Research/F21.lean). The PDF and EPUB put the English chapters first and collect the corresponding Lean listings at the end.
+[Authoring source](../../../MathBooks/Research/F21.lean). The PDF and EPUB interleave the explanation and the full Lean listings in source order.
 
 ## Inside this edition
 

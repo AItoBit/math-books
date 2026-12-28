@@ -2,7 +2,7 @@
 
 Run at the repo root with LEAN=/path/to/lean python tools/research_editions.py.
 Requires Lean 4.36.0, Python 3.11, ReportLab, PyMuPDF and DejaVu fonts.
-F15 reuses the historical print and EPUB editions. F16 uses its audited authoring draft. F18 uses its XeLaTeX renderer.
+F15 reuses the historical print and EPUB editions. F16 uses its audited authoring draft. F18 and F21 use their own XeLaTeX renderers.
 """
 from pathlib import Path
 from research_proofs import proof_index
@@ -45,7 +45,7 @@ notes = {
     "F18": "How convex pieces constrain observations and how rational points accumulate on a parabola.",
     "F19": "How a relation records order, which samples it can shatter and what changes under transposition.",
     "F20": "How to pass between binary trees, finite tests and uniform bounds while keeping track of the assumptions.",
-    "F21": "How to count first alarms, control a gambler’s maximum and price a finite event exactly.",
+    "F21": "Tests, bets and description lengths, from finite alarms through van Lambalgen’s theorem and effective dimension.",
 }
 themes = {"F16":"234659", "F17":"104945", "F18":"543856",
           "F19":"234264", "F20":"673528", "F21":"273B4B"}
@@ -513,7 +513,7 @@ def build(code):
     dest,src,n=source(code)
     pdf=dest/(code+".pdf")
     epub=dest/(code+".epub")
-    if code == "F18":
+    if code in {"F18", "F21"}:
         subprocess.run([sys.executable, str(dest/"publish.py")], cwd=ROOT, check=True)
         return
     if code=="F15":

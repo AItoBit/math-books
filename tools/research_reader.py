@@ -21,7 +21,7 @@ QUESTIONS = {
     "F18": "Why does a parabola defeat a counting bound? Follow the determinant method from rational gaps to modular lifts.",
     "F19": "How much order can a single formula encode? Test it on a finite sample, then exchange the roles of the variables.",
     "F20": "A machine reads one bit at a time and eventually flashes on every input. Must there be a common deadline?",
-    "F21": "A gambler chooses a strategy before the first toss. How often can the resulting fortune cross a fixed threshold?",
+    "F21": "Can the bits of a halting probability be random? Compare tests, betting and the shortest descriptions of a single sequence.",
     "F22": "An instrument reports a sequence of natural numbers that never increases. When can we safely stop recording?",
     "F23": "If we swap two boxes and carry their labels along, what information must an identification preserve?",
     "F24": "After a definition changes, which proofs can we reuse? Trace the dependencies and test the conditions on a certificate.",
@@ -70,12 +70,13 @@ def catalogue(root):
                     name = f"{code}.{suffix}"
                     if hashlib.sha256((folder / name).read_bytes()).hexdigest() != info["sha256"][name]:
                         raise ValueError(f"Stale research edition: {name}")
-                if code == "F18":
-                    for name in ("reading.md", "studies.md", "guide.tsv", "glossary.tsv",
-                                 "layout.tex", "figures.py", "publish.py", "check.py",
-                                 "examples.py", "registry.json", "axioms.txt"):
+                if code in {"F18", "F21"}:
+                    extra = ("reading.md", "studies.md") if code == "F18" else ("seminar.md", "scope.tsv", "EXERCISES.md")
+                    for name in (*extra, "guide.tsv", "glossary.tsv", "layout.tex",
+                                 "figures.py", "publish.py", "check.py", "examples.py",
+                                 "registry.json", "axioms.txt"):
                         if hashlib.sha256((folder/name).read_bytes()).hexdigest() != info["sha256"][name]:
-                            raise ValueError(f"Stale F18 dependency: {name}")
+                            raise ValueError(f"Stale {code} dependency: {name}")
             headings = CHAPTER.findall(source.decode("utf-8"))
             if not headings or [int(n) for n, _ in headings] != list(range(1, len(headings)+1)):
                 raise ValueError(f"Check the chapter sequence in {code}")
@@ -210,8 +211,8 @@ def stage(root, out, books):
         def formats(prefix, chapter=None):
             targets = editions(book, prefix)
             section = f"#r{chapter}" if chapter else ""
-            study = (f'<a href="{targets["Read"]}F18.html{section}">Illustrated reader</a>'
-                     if code == "F18" and standalone.is_file() else "")
+            study = (f'<a href="{targets["Read"]}{code}.html{section}">Illustrated reader</a>'
+                     if code in {"F18", "F21"} and standalone.is_file() else "")
             return (f'<a href="{targets["PDF"]}">PDF</a>'
                     f'<a href="{targets["EPUB"]}" download>EPUB</a>'
                     f'<a href="{targets["Verso"]}">Verso</a>'

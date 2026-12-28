@@ -286,6 +286,7 @@ if __name__ == "__main__":
     subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/F18/check.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/F18/examples.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/F21/check.py")], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/F21/examples.py")], cwd=ROOT, check=True)
     import optimization_site
     optimization_site.check_source()
     if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):

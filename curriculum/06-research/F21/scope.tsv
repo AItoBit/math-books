@@ -1,0 +1,52 @@
+1.3|The budget sums for a full list and an early horizon. The prefix interpretation uses the given tree.
+1.4|The unused capacity equation and a one-fork counterexample. Minimality follows from inspecting the two terminal constructors.
+2.3|Every path can be hit with a forecast chosen from it. The computability restriction is an additional condition on tests.
+2.4|The contradiction from a disputed coordinate before the deadline. The equality-at-deadline example is explained in words.
+3.2|Fairness of the staking strategy and a sharp eight-unit example. The reading of integer counts as probabilities uses the fair law.
+3.3|The vanishing crossing count under a strict bound. See also the equality example in 3.2.
+4.3|The buyer’s initial capital, fairness and pathwise payoff. Use all three lemmas together.
+4.4|Additivity of the pathwise payouts. The contrasting pair of opposite bets is illustrative.
+5.4|The delayed all-accepting tree and its complement at horizon zero.
+5.5|The pointwise intersection identity. Detection times are discussed using the earlier delayed tree.
+6.4|Arbitrarily late first ones. The claim about the open union and its measure requires the infinite-space argument.
+6.5|A common finite witness for two devices. The discussion of the countable extension is in prose.
+7.4|The gap separating the two possible digit ranges. The reduction to an undecidable set is informal.
+7.5|The cross-product identity for a fixed resolved tree. The warning about future enumeration concerns a changing tree.
+8.4|Nesting and equivalence of capture. Closure of uniformly effective events under finite intersections is used separately.
+8.5|Monotone escape for a nested family. The ordinary test with one empty level is a written example.
+9.4|Visit counts on the specified finite sample.
+9.5|The contradiction with total expenditure for any list and natural threshold, including zero.
+10.4|The exact signed walk and capture by the matching predictor. Computability of that predictor follows by construction.
+10.5|The fourth-moment inequality with its equality criterion. The one-step value follows by specialization.
+11.3|Capture of the repeated coordinate and the finite price bound. Their interpretation as a uniform test uses computability.
+11.4|The selector identity and injectivity. The numerical example checks the order of composition.
+12.5|A family with one payment per account and no joint payment for two specified accounts. Persistence in the construction is explained separately.
+12.6|Incompatibility of the global ceiling with permanence and the displayed credit hypothesis.
+13.4|The two bills and available lengths. Actual assignment of the three words is a worked trace.
+13.5|The all-occupied recurrence and exact shortfall at every finite depth.
+14.5|The finite count and the impossibility of a uniform numerical allowance. The parameterized machines are constructed in prose.
+14.6|One maximum of two overheads suffices in both directions for the two profiles.
+15.3|The arithmetic of the saving, including the obstruction caused by truncated subtraction.
+15.4|Transfer with a strict witness. The equality-only profile illustrates why the comparison must be strict.
+16.4|The first strict threshold, scaled finite charges and the next unit. The infinite geometric sum is calculated in the text.
+16.5|The exact decomposition of a finite ladder into two scaled pieces.
+17.4|The inclusive endpoint counterexample in integer units.
+17.5|Exclusion of the sum of two large unseen items. Their disjointness is a premise of the mass calculation.
+18.4|A counterexample to combining incompatible numerical bounds. The sufficient synchronization condition is in the earlier chain lemma.
+18.5|The same-clock substitution for arbitrary functions. A cofinal sequence is a separate requirement for convergence.
+19.4|An empty level precludes capture. Uniform price noncomputability requires the undecidability argument.
+19.5|Simultaneous upper bounds and incompatibility of both maximal positive errors.
+20.3|Masking twice restores the stream. Computability of a fixed finite modification and transport of tests use the text.
+20.4|Cancellation under the same mask. Different masks and computability are discussed after the algebraic argument.
+21.4|Diagonal capture and the power-of-two count. A relative test and existence of a random marginal are additional inputs.
+21.5|Equality of joins is equivalent to equality of coordinates. The uneven cylinder partition is a finite illustration.
+22.3|Extraction of a later visit and an explicit stream beginning with a failed visit.
+22.4|Removing the last witness under the recursive definition. No hypothesis on the lengths is used.
+23.3|Reconstruction in both directions for a supplied seed. Measure preservation follows from the finite fiber count in the text.
+23.4|The equivalence under a common difference stream. The two distinct constant inputs give the converse warning.
+24.4|The endpoint proportion bound after multiplying out the denominator. Density and both limiting arguments remain informal.
+24.5|Transfer of bounded deficiency through a decoding comparison and a uniform deletion bound.
+25.4|Scaling the price allowance and escape at one small level. Extension to open sets and the mixture law are treated in prose.
+25.5|The product identity and invariance under exchanging blocks. The stopping-time distinction is illustrated using one bit.
+26.4|A relative observer capturing the target contradicts lowness. The actual oracle test is explained in the text and uses Chapter 20.
+26.5|Addition of the two uniform costs. The complement map is an example of a translator supplying the recoding premise.

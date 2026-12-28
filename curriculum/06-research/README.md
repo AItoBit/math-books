@@ -18,7 +18,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | F18 | [O-Minimality and Diophantine Geometry](F18/) | 400 | 153 | [PDF](F18/F18.pdf) | [EPUB](F18/F18.epub) | [Lean 4](F18/F18.lean) | [119](F18/axioms.txt) |
 | F19 | [Stability and Neostability](F19/) | 400 | 14 | [PDF](F19/F19.pdf) | [EPUB](F19/F19.epub) | [Lean 4](F19/F19.lean) | [22](F19/axioms.txt) |
 | F20 | [Reverse Mathematics](F20/) | 400 | 25 | [PDF](F20/F20.pdf) | [EPUB](F20/F20.epub) | [Lean 4](F20/F20.lean) | [46](F20/axioms.txt) |
-| F21 | [Algorithmic Randomness](F21/) | 350 | 18 | [PDF](F21/F21.pdf) | [EPUB](F21/F21.epub) | [Lean 4](F21/F21.lean) | [24](F21/axioms.txt) |
+| F21 | [Algorithmic Randomness](F21/) | 350 | 350 | [PDF](F21/F21.pdf) | [EPUB](F21/F21.epub) | [Lean 4](F21/F21.lean) | [149](F21/axioms.txt) |
 | F22 | [Proof Mining](F22/) | 350 | 15 | [PDF](F22/F22.pdf) | [EPUB](F22/F22.epub) | [Lean 4](F22/F22.lean) | [13](F22/axioms.txt) |
 | F23 | [Univalent Foundations](F23/) | 400 | 14 | [PDF](F23/F23.pdf) | [EPUB](F23/F23.epub) | [Lean 4](F23/F23.lean) | [13](F23/axioms.txt) |
 | F24 | [Large-Scale Formalization](F24/) | 400 | 15 | [PDF](F24/F24.pdf) | [EPUB](F24/F24.epub) | [Lean 4](F24/F24.lean) | [13](F24/axioms.txt) |

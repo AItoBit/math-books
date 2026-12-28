@@ -107,6 +107,10 @@ def stage_reader():
 def stage_sources():
     books = OUT / "books"
     books.mkdir(parents=True, exist_ok=True)
+    history = ROOT / "library/06-research/foundations/F15/draft"
+    shutil.copyfile(history / "print/F15.pdf", books / "F15.pdf")
+    shutil.copyfile(history / "F15.epub", books / "F15.epub")
+    shutil.copyfile(ROOT / "MathBooks/Research/F15.lean", books / "F15.lean")
     for module, (filename, _, _) in BOOKS.items():
         year = 2 if module in year2.SEMESTERS else (4 if module in STUDY or module in year4.COURSES else 1)
         source, = ROOT.glob(f"Year {year}/Semester */{filename}")

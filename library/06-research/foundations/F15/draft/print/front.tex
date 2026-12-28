@@ -1,0 +1,53 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{History of Modern Mathematics}{cover}
+\noindent\makebox[0pt][l]{\hspace*{-20mm}\raisebox{\dimexpr\topskip+21mm-\paperheight\relax}[0pt][0pt]{\includegraphics[width=\paperwidth,height=\paperheight]{cover.pdf}}}
+\clearpage
+\pdfbookmark[1]{How to read this book}{guide}
+\kicker{F15\qquad / \qquad EDITORIAL INTRODUCTION}
+\bighead{What counted as modern?}
+\noindent A symbol printed as zero sits in the denominator of an argument in the second reading. If you were to copy it into a proof assistant, what exactly would you ask the machine to prove? The answer depends on what you think the author was doing. Reading closely comes before checking.
+
+\minor{Four views of the same change}
+Florian Cajori follows people, letters and problems. David Eugene Smith divides mathematics into subjects. Henri Poincaré asks how mathematical work feels from within. David Hilbert looks forward by naming difficulties. Their accounts overlap. That overlap makes it possible to catch a change of emphasis that a single continuous narrative would hide.
+
+\minor{Two kinds of evidence}
+A letter can support a claim that someone knew an argument at a particular time. A calculation can support a claim that the argument works. Neither settles the other question. The laboratories reconstruct a small mathematical claim suggested by each reading. Their definitions use present-day conventions. No theorem declaration authenticates a date or a priority claim.
+
+\minor{Where to start}
+For a first seminar, read Cajori's account of increments, work Lab 02, then read Poincaré on induction and work Lab 25. For a second, compare Smith's algebra with Hilbert's questions, then follow the essays after Lab 33. Each green page reference links to its destination. The footer returns to the contents.
+\clearpage
+\hypertarget{contents}{}\pdfbookmark[1]{Readings and laboratories}{toc}
+\kicker{CONTENTS\qquad / \qquad 1 OF 2}\bighead{Readings and laboratories}
+\newcommand\rowitem[5]{\noindent\hbox to\linewidth{\textcolor{rust}{\sffamily\bfseries #1}\hspace{8pt}\hyperref[#4]{#2}\hfil\pageref{#4}}\par\nobreak
+\noindent\hspace*{22pt}\hbox to\dimexpr\linewidth-22pt\relax{\sffamily\small\hyperref[#5]{#3}\hfil Lab \pageref{#5}}\par\vskip2pt}
+{\fontsize{10}{11.2}\selectfont\setlength{\parskip}{0pt}\input{contents}}
+\clearpage
+\kicker{READER'S GUIDE\qquad / \qquad TEXTS}
+\bighead{Whose words are these?}
+\noindent The green questions are editorial. The prose following each question is a historical selection. Each running head gives the author. A note marked \emph{Editorial note} supplies a clarification. Other footnotes belong to the texts or their translators. The laboratories and closing essays are new.
+\minor{1--5\quad Florian Cajori}
+\emph{A History of Mathematics}, Macmillan, 1909 printing of the text first issued in the 1890s. Selections from the sections on modern Europe and recent times. Bracketed numbers lead to the author's \hyperref[refs]{reference list on page \pageref*{refs}}. The two calculus figures accompany the corresponding passages.
+\minor{6--24\quad David Eugene Smith}
+\emph{History of Modern Mathematics}, fourth enlarged edition, 1906. The introductory and subject articles and the final survey are included. The separate bibliography and preliminary material are omitted.
+\minor{25--29\quad Henri Poincaré}
+\emph{The Foundations of Science}, translated by George Bruce Halsted, The Science Press, 1913. The selections come from \emph{Science and Hypothesis} I and III, \emph{The Value of Science} I and \emph{Science and Method}, book I, II and III.
+\minor{30--33\quad David Hilbert}
+\emph{Mathematical Problems}, translated by Mary Winston Newson, \emph{Bulletin of the American Mathematical Society} 8 (1902), 437--479. These selections cover the introduction and problems 1 through 22 of the published text. Problem 23 is omitted.
+\clearpage
+\kicker{READER'S GUIDE\qquad / \qquad PROOFS}
+\bighead{Running the reconstructions}
+\noindent Open \texttt{History.lean} beside the PDF. Each two-digit comment starts one laboratory. The listings are consecutive excerpts from the same file. Run it as a whole so that Lab 08 has the square-residue lemma proved in Lab 07.
+
+\minor{One small experiment}
+In Lab 25, the equality sign is part of the statement. The term \texttt{rfl} proves the zero case because adding zero computes directly. In the successor case the same attempt would leave two distinct expressions. The induction hypothesis bridges them. The function \texttt{congrArg} carries equality through the successor operation.
+
+\minor{Checking a change}
+With Lean 4.36.0 installed, run the following command from the source directory. Only the standard library is imported.
+\begin{Verbatim}[fontsize=\small]
+lean -DwarningAsError=true History.lean
+\end{Verbatim}
+Append \texttt{\#print axioms History.diagonal} to inspect the dependencies of the diagonal proof. For all 34 results see \texttt{axioms.txt}. The reports distinguish proofs requiring no axioms from proofs using standard principles such as propositional extensionality. The file introduces no axioms.
+
+\minor{Reading beyond the selections}
+\hyperref[essays]{Eight essays, page \pageref*{essays}}, follow questions into the twentieth and twenty-first centuries. The \hyperref[editions]{source notes, page \pageref*{editions}}, specify the texts and further reading. The \hyperref[subject]{index, page \pageref*{subject}}, gives direct access to selected names and topics.
+\clearpage

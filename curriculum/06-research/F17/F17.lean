@@ -994,4 +994,171 @@ other spaces or obtaining a general graph dichotomy requires further
 arguments.
 -/
 
+/-!
+## 6. Moving a coloring along a map
+
+Suppose a map f sends every edge of a graph R to an edge of S. A
+coloring c of S then gives a coloring of R by assigning x the color
+c (f x). If adjacent vertices in R acquired the same color, their
+images would be adjacent vertices of S with the same color, a
+contradiction. This is the direction in which colorings travel:
+toward the domain of the edge-preserving map.
+
+For Borel colorings we need control over inverse images. The new
+class of color i is the inverse image of the old class of color i.
+If f has Borel inverse images of Borel sets, each new class is
+Borel. Thus an obstruction in R transfers toward S, in the
+opposite direction from a coloring. This gives a reusable method:
+construct the map by examining edges, then verify its regularity
+by examining inverse images.
+
+### Exercise
+
+A graph has a three-coloring with all three colors in use. Give a
+reason why a pullback along an edge-preserving map can use fewer colors.
+
+### Solution
+
+A color class can miss the range of the map. It then has empty
+inverse image. In particular, a map from a single edge to two
+adjacent vertices uses just the colors of those two vertices.
+The empty inverse image is open and hence Borel.
+-/
+
+def GraphColoring {K : Type} (R : Stream → Stream → Prop) (c : Stream → K) : Prop :=
+  ∀ x y, R x y → c x ≠ c y
+
+def BorelPreimages (f : Stream → Stream) : Prop :=
+  ∀ A : Region, Borel A → Borel (fun x => A (f x))
+
+theorem graphColoring_pullback {K : Type} {R S : Stream → Stream → Prop}
+    {f : Stream → Stream} {c : Stream → K}
+    (mapEdge : ∀ x y, R x y → S (f x) (f y))
+    (color : GraphColoring S c) : GraphColoring R (fun x => c (f x)) :=
+  fun x y edge => color (f x) (f y) (mapEdge x y edge)
+
+theorem borelColoring_pullback {K : Type} {R S : Stream → Stream → Prop}
+    {f : Stream → Stream} {c : Stream → K}
+    (mapEdge : ∀ x y, R x y → S (f x) (f y))
+    (regular : BorelPreimages f) (color : GraphColoring S c)
+    (classes : ∀ i, Borel (fun x => c x = i)) :
+    GraphColoring R (fun x => c (f x)) ∧
+      ∀ i, Borel (fun x => c (f x) = i) :=
+  ⟨graphColoring_pullback mapEdge color, fun i => regular _ (classes i)⟩
+
+/-!
+## 7. Testing regularity on open sets
+
+A continuous map has open inverse images of open sets. This suffices
+for Borel inverse images. Indeed, membership in the inverse image
+of the complement of A means that the image point does not belong
+to A. Membership in the inverse image of a countable union means
+that there is an index whose set contains the image point. Thus
+inverse images preserve complements and countable unions. Induct on
+the construction of a Borel set: the open case uses continuity,
+and the two remaining cases apply these identities.
+
+### Worked example
+
+Prefix each stream with a zero. Two input streams agreeing below m
+produce output streams that also agree below m. The outputs agree
+at zero by construction. At coordinate j+1 below m agreement
+follows from input agreement at j. If the image of x belongs to an
+open set, choose a cylinder of length m around the image contained
+in the set. All inputs in the cylinder of length m around x then
+have images in the chosen output cylinder.
+
+### Exercise
+
+Give a continuous map of Cantor space whose image of an open set
+is not open.
+
+### Solution
+
+Use the constant map to the all-zero stream. Each inverse image
+is empty or the whole space. The image of the whole space is a
+singleton. Every cylinder around the all-zero stream contains a
+stream with a one after the prescribed prefix, so this singleton
+contains no neighborhood of its point.
+-/
+
+theorem borel_preimages_of_open (f : Stream → Stream)
+    (continuous : ∀ U : Region, OpenSet U → OpenSet (fun x => U (f x))) :
+    BorelPreimages f := by
+  intro A h
+  induction h with
+  | opened op => exact Borel.opened (continuous _ op)
+  | complement _ ih => exact Borel.complement ih
+  | union A _ ih => exact Borel.union (fun i x => A i (f x)) ih
+
+def prefixZero (x : Stream) : Stream
+  | 0 => false
+  | n + 1 => x n
+
+theorem prefixZero_agrees {x y : Stream} {m : Nat} (h : Agree m x y) :
+    Agree m (prefixZero x) (prefixZero y) := by
+  intro i hi
+  cases i with
+  | zero => rfl
+  | succ i => exact h i (by omega)
+
+theorem prefixZero_open (U : Region) (h : OpenSet U) :
+    OpenSet (fun x => U (prefixZero x)) := by
+  intro x hx
+  obtain ⟨m, inside⟩ := h (prefixZero x) hx
+  exact ⟨m, fun y hy => inside (prefixZero y) (prefixZero_agrees hy)⟩
+
+theorem prefixZero_borel : BorelPreimages prefixZero :=
+  borel_preimages_of_open prefixZero prefixZero_open
+
+
+/-!
+## 8. Deleting the first move
+
+Let the target graph permit flips at positive coordinates only. The
+initial-zero map sends a flip at coordinate k to the flip at k+1
+of the image stream. At zero both sides of this identity are zero.
+At a positive coordinate j+1, the flip on either side changes the
+bit precisely when j equals k. This proves equality at each
+coordinate and therefore equality of streams.
+
+If the target had a countable Borel coloring, compose it with the
+initial-zero map. The identity makes the composite proper for the
+full flip graph. The inverse-image theorem makes the new color
+classes Borel. Chapter 5 would then give a bound for all natural
+numbers, impossible because a proposed bound m does not exceed m.
+
+### Exercise
+
+Why does deleting all but the zeroth move give a different result?
+
+### Solution
+
+Color a stream by its zeroth bit. The only permitted move exchanges
+the two colors, and each color class is a cylinder of length one.
+The two cases illustrate why the earlier criterion distinguishes
+a bounded set of moves from an unbounded one.
+-/
+
+theorem prefixZero_flip (x : Stream) (k : Nat) :
+    prefixZero (flip k x) = flip (k + 1) (prefixZero x) := by
+  funext i
+  cases i with
+  | zero => simp [prefixZero, flip]
+  | succ i => simp [prefixZero, flip]
+
+theorem positive_moves_obstruction :
+    ¬ (∃ c : Stream → Nat, Allowed (fun k => 0 < k) c ∧
+      ∀ i, Borel (fun x => c x = i)) := by
+  rintro ⟨c, good, classes⟩
+  have pulled : Allowed (fun _ => True) (fun x => c (prefixZero x)) := by
+    intro x k _
+    change c (prefixZero x) ≠ c (prefixZero (flip k x))
+    rw [prefixZero_flip]
+    exact good (prefixZero x) (k + 1) (by omega)
+  obtain ⟨m, bound⟩ := (bounded_criterion (fun _ => True)).mp
+    ⟨_, pulled, fun i => prefixZero_borel _ (classes i)⟩
+  exact (Nat.lt_irrefl m) (bound m True.intro)
+
+
 end F17

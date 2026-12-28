@@ -1,6 +1,6 @@
 # F17 · Proof index
 
-All 50 named theorem and lemma bodies below occur in full in both reading editions, in Lean source order. Select a name for the code or the page number for the printed proof. The last column gives the file in the EPUB spine.
+All 58 named theorem and lemma bodies below occur in full in both reading editions, in Lean source order. Select a name for the code or the page number for the printed proof. The last column gives the file in the EPUB spine.
 
 Signatures use the local notation and variables of the linked section. The [Lean audit](axioms.txt) records the dependencies of each declaration. Text identity checks do not establish that all informal arguments have been formalized.
 
@@ -56,3 +56,11 @@ Signatures use the local notation and variables of the linked section. The [Lean
 | [F17.neither_regular](F17.lean#L900)<br><code>theorem neither_regular (b : Bool) : ¬ BP (fun x =&gt; paint x = b)</code> | [23](F17.pdf#page=23) | `r5.xhtml` |
 | [F17.parity_agrees](F17.lean#L939)<br><code>theorem parity_agrees {x y : Stream} (z : Stream) (m : Nat) (h : Agree m x y) : parity x z m = parity y z m</code> | [23](F17.pdf#page=23) | `r5.xhtml` |
 | [F17.bounded_criterion](F17.lean#L947)<br><code>theorem bounded_criterion (J : Nat → Prop) : (∃ c : Stream → Nat, Allowed J c ∧ ∀ i, Borel (fun x =&gt; c x = i)) ↔ ∃ m, ∀ k, J k → k &lt; m := by constructor · rintro ⟨c, good, reg⟩ apply Classical.byContradiction intro unbounded have small (i : Nat) : Meager (fun x =&gt; c x = i)</code> | [24](F17.pdf#page=24) | `r5.xhtml` |
+| [F17.graphColoring_pullback](F17.lean#L1034)<br><code>theorem graphColoring_pullback {K : Type} {R S : Stream → Stream → Prop} {f : Stream → Stream} {c : Stream → K} (mapEdge : ∀ x y, R x y → S (f x) (f y)) (color : GraphColoring S c) : GraphColoring R (fun x =&gt; c (f x))</code> | [25](F17.pdf#page=25) | `r6.xhtml` |
+| [F17.borelColoring_pullback](F17.lean#L1040)<br><code>theorem borelColoring_pullback {K : Type} {R S : Stream → Stream → Prop} {f : Stream → Stream} {c : Stream → K} (mapEdge : ∀ x y, R x y → S (f x) (f y)) (regular : BorelPreimages f) (color : GraphColoring S c) (classes : ∀ i, Borel (fun x =&gt; c x = i)) : GraphColoring R (fun x =&gt; c (f x)) ∧ ∀ i, Borel (fun x =&gt; c (f x) = i)</code> | [26](F17.pdf#page=26) | `r6.xhtml` |
+| [F17.borel_preimages_of_open](F17.lean#L1085)<br><code>theorem borel_preimages_of_open (f : Stream → Stream) (continuous : ∀ U : Region, OpenSet U → OpenSet (fun x =&gt; U (f x))) : BorelPreimages f</code> | [27](F17.pdf#page=27) | `r7.xhtml` |
+| [F17.prefixZero_agrees](F17.lean#L1098)<br><code>theorem prefixZero_agrees {x y : Stream} {m : Nat} (h : Agree m x y) : Agree m (prefixZero x) (prefixZero y)</code> | [27](F17.pdf#page=27) | `r7.xhtml` |
+| [F17.prefixZero_open](F17.lean#L1105)<br><code>theorem prefixZero_open (U : Region) (h : OpenSet U) : OpenSet (fun x =&gt; U (prefixZero x))</code> | [27](F17.pdf#page=27) | `r7.xhtml` |
+| [F17.prefixZero_borel](F17.lean#L1111)<br><code>theorem prefixZero_borel : BorelPreimages prefixZero</code> | [27](F17.pdf#page=27) | `r7.xhtml` |
+| [F17.prefixZero_flip](F17.lean#L1143)<br><code>theorem prefixZero_flip (x : Stream) (k : Nat) : prefixZero (flip k x) = flip (k + 1) (prefixZero x)</code> | [28](F17.pdf#page=28) | `r8.xhtml` |
+| [F17.positive_moves_obstruction](F17.lean#L1150)<br><code>theorem positive_moves_obstruction : ¬ (∃ c : Stream → Nat, Allowed (fun k =&gt; 0 &lt; k) c ∧ ∀ i, Borel (fun x =&gt; c x = i)) := by rintro ⟨c, good, classes⟩ have pulled : Allowed (fun _ =&gt; True) (fun x =&gt; c (prefixZero x))</code> | [29](F17.pdf#page=29) | `r8.xhtml` |

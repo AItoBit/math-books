@@ -6,7 +6,7 @@ set_option warningAsError true
 /-!
 # Model Theory
 
-This preview opens volume F8 with two chapters on relational embeddings and first-order satisfaction.
+This preview opens volume F8 with chapters on relational embeddings, first-order satisfaction, and the witness test for elementarity.
 The graduate curriculum allocates 450 pages to the completed volume.
 
 # Relational embeddings
@@ -355,4 +355,129 @@ theorem Embedding.isElementary_of_comp
   intro s p
   exact (hg (fun i => f.map (s i)) p).symm.trans (hgf s p)
 
+
+/-!
+# The witness test for elementarity
+
+The isolated vertex fails to be an elementary substructure of the arrow
+graph because the target has a successor that cannot be replaced by
+a source vertex. The Tarski–Vaught test turns this observation into a
+criterion. It demands a replacement only when the target has a witness
+for a first-order formula with parameters from the source.
+
+There is an important distinction between an arbitrary witness and a
+replacement. A replacement need only satisfy the same formula; it need
+not map to the particular witness we started with. Surjectivity gives a
+preimage for every target vertex. The witness condition asks only for
+enough vertices to meet definable existence assertions.
+-/
+
+def Embedding.WitnessClosed {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) : Prop :=
+  ∀ (s : Nat → G.Carrier) (p : FirstOrder),
+    (∃ y, p.eval H (extend (fun i => f.map (s i)) y)) →
+      ∃ x, p.eval H (extend (fun i => f.map (s i)) (f.map x))
+
+/-!
+**Theorem (Tarski–Vaught test for the graph language).** An embedding is
+elementary exactly when it satisfies the witness condition.
+
+**Proof.** For necessity, reflect the target existential assertion into
+the source by elementarity. Choose its source witness. Apply elementarity
+again, this time to the body with the witness in the assignment, to see
+that its image satisfies the body in the target.
+
+For sufficiency, induct on formulas, varying the assignment. Atoms use
+the embedding axioms, while negation and conjunction follow from their
+induction hypotheses. If an existential holds in the target, replace its
+witness by the image of a source element. Reflect the body at that element
+by induction. The other direction maps a source witness and uses
+induction to preserve the body.
+
+A target universal assertion restricts to images of source elements,
+where induction reflects its body. For the reverse direction, suppose
+the body holds for every source value but fails for a target value.
+Apply witness closure to the *negation* of the body. The replacement
+would contradict the source universal assertion by induction. Lean uses
+classical reasoning for this last step.
+-/
+
+theorem Embedding.isElementary_iff_witnessClosed {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) : f.IsElementary ↔ f.WitnessClosed := by
+  classical
+  constructor
+  · intro elementary s p h
+    obtain ⟨x, hx⟩ := (elementary s (.ex p)).mp h
+    refine ⟨x, ?_⟩
+    rw [← map_extend f.map s x]
+    exact (elementary (extend s x) p).mpr hx
+  · intro closed s p
+    induction p generalizing s with
+    | equal i j =>
+      exact ⟨fun h => f.injective h, fun h => congrArg f.map h⟩
+    | edge i j =>
+      exact f.edge_iff (s i) (s j)
+    | neg p ih =>
+      exact not_congr (ih s)
+    | conj p q ihp ihq =>
+      exact and_congr (ihp s) (ihq s)
+    | ex p ih =>
+      change (∃ y, p.eval H (extend (fun i => f.map (s i)) y)) ↔
+        ∃ x, p.eval G (extend s x)
+      constructor
+      · intro h
+        obtain ⟨x, hx⟩ := closed s p h
+        rw [← map_extend f.map s x] at hx
+        exact ⟨x, (ih (extend s x)).mp hx⟩
+      · rintro ⟨x, hx⟩
+        refine ⟨f.map x, ?_⟩
+        rw [← map_extend f.map s x]
+        exact (ih (extend s x)).mpr hx
+    | all p ih =>
+      change (∀ y, p.eval H (extend (fun i => f.map (s i)) y)) ↔
+        ∀ x, p.eval G (extend s x)
+      constructor
+      · intro h x
+        have hx := h (f.map x)
+        rw [← map_extend f.map s x] at hx
+        exact (ih (extend s x)).mp hx
+      · intro h y
+        apply Classical.byContradiction
+        intro hy
+        have counterexample : ∃ z, (FirstOrder.neg p).eval H
+            (extend (fun i => f.map (s i)) z) := ⟨y, hy⟩
+        obtain ⟨x, hx⟩ := closed s (.neg p) counterexample
+        change ¬ p.eval H (extend (fun i => f.map (s i)) (f.map x)) at hx
+        rw [← map_extend f.map s x] at hx
+        exact hx ((ih (extend s x)).mpr (h x))
+
+/-!
+## Worked exercise: apply the witness test directly
+
+**Exercise.** Use the edge from false to true to disprove witness closure
+for the isolated-vertex embedding. Specify the formula *inside* the
+existential quantifier.
+
+**Hint.** Index zero is reserved for the candidate witness. Which index
+names the old vertex?
+
+**Solution.** Let every old index name the unique source vertex. In the
+extended target environment the body `edge 1 0` is true with witness
+true. A witness in the image would have to be false, so the body would
+require an edge from false to false. The only edge from false ends at
+true, giving a contradiction.
+-/
+
+theorem isolatedIntoArrow_not_witnessClosed : ¬ isolatedIntoArrow.WitnessClosed := by
+  intro closed
+  have witness : ∃ y, (FirstOrder.edge 1 0).eval arrow
+      (extend (fun _ => isolatedIntoArrow.map ()) y) :=
+    ⟨true, rfl, rfl⟩
+  obtain ⟨x, hx⟩ := closed (fun _ => ()) (.edge 1 0) witness
+  have impossible : false = true := hx.2
+  cases impossible
+
 end MathBooks.ModelTheory
+
+#print axioms MathBooks.ModelTheory.Embedding.isElementary_iff_witnessClosed
+#print axioms MathBooks.ModelTheory.isolatedIntoArrow_not_witnessClosed

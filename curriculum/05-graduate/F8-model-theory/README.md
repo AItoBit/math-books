@@ -1,15 +1,16 @@
 # Model Theory
 
-F8 in the graduate curriculum has a 450-page target. This two-chapter preview
-introduces relational embeddings, proves invariance of quantifier-free formulas,
-and shows how an existential formula distinguishes an embedding from an
-elementary embedding. It then develops first-order satisfaction with indexed
-variables and proves isomorphism invariance for the full graph language.
+F8 in the graduate curriculum has a target of 450 print pages. The current
+three-chapter draft covers relational embeddings, first-order satisfaction,
+and the Tarski–Vaught witness test for elementary embeddings. It develops
+all three chapters in the language of directed graphs, with worked proofs
+and solved exercises.
 
 - [Lean 4 source](../../../MathBooks/ModelTheory.lean)
-- [PDF preview](ModelTheory.pdf)
-- [EPUB preview](ModelTheory.epub)
+- [PDF draft](ModelTheory.pdf)
+- [EPUB draft](ModelTheory.epub)
+- [Editorial standards](../../EDITORIAL.md)
 
-A full volume would develop signatures and satisfaction, elementary
-substructures and diagrams, compactness, Löwenheim–Skolem theorems, types and
-saturation, quantifier elimination, and introductory classification theory.
+Subsequent chapters will generalize from graph languages to arbitrary
+first-order signatures, then develop compactness, the Löwenheim–Skolem
+theorems, types and saturation, and quantifier elimination.

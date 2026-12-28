@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import unittest
 
-from curriculum import ROOT, graduate_editions, load, render, validate
+from curriculum import ROOT, graduate_editions, load, model_theory_draft_links, render, validate
 from reader_catalog import catalogue, slug
 
 
@@ -83,31 +83,31 @@ class CurriculumTests(unittest.TestCase):
         payload = page.split('id="data">', 1)[1].split("</script>", 1)[0]
         links = json.loads(payload)["books"]
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertEqual(links.keys(), {book["module"] for book in self.books} | graduate_editions().keys())
+        graduate_keys = {f"graduate-{edition['code']}" for edition in graduate_editions(ROOT)}
+        if "graduate-F8" in graduate_keys:
+            graduate_keys.add("graduate-F8-draft")
+        self.assertEqual(links.keys(), {book["module"] for book in self.books} | graduate_keys)
         for book in self.books:
             record = links[book["module"]]
             self.assertTrue(record["href"].startswith("../"))
             self.assertIn("/read/" + record["href"][3:] + ")", readme)
 
-    def test_graduate_books_use_staged_editions(self):
+    def test_model_theory_editions_on_both_shelves(self):
         from urllib.parse import urljoin
         from library import graduate_shelf
 
         base = "https://aitobit.github.io/math-books/read/"
-        shelf = graduate_shelf()
+        shelf = graduate_shelf(graduate_editions(ROOT))
         html = render(ROOT, self.books, slug)
         data = json.loads(html.split('id="data">', 1)[1].split("</script>", 1)[0])
-        self.assertEqual(data["volumes"]["F8"]["books"], ["ModelTheory", "ModelTheoryCourse"])
+        self.assertEqual(data["volumes"]["F8"]["books"], ["graduate-F8", "graduate-F8-draft"])
         self.assertEqual(data["volumes"]["F9"]["books"], [])
-        for module, book in graduate_editions(base).items():
-            card = graduate_editions()[module]
-            catalogue = data["books"][module]
-            for label, expected in book["editions"].items():
-                self.assertIn(f'href="{card["editions"][label]}"', shelf)
-                self.assertEqual(urljoin(base, card["editions"][label]), expected)
-                self.assertEqual(urljoin(base + "curriculum/", catalogue["editions"][label]), expected)
-        self.assertIn("opening manuscript (draft)", shelf)
-        self.assertEqual(data["books"]["ModelTheoryCourse"]["editions"]["PDF"],
+        self.assertIn("Opening manuscript (draft)", shelf)
+        for label, href in model_theory_draft_links("../").items():
+            self.assertIn(f'href="{href}"', shelf)
+            catalog_link = data["books"]["graduate-F8-draft"]["editions"][label]
+            self.assertEqual(urljoin(base, href), urljoin(base + "curriculum/", catalog_link))
+        self.assertEqual(data["books"]["graduate-F8"]["editions"]["PDF"],
                          "../../books/ModelTheory/ModelTheory.pdf")
 
     def test_detects_cycle_without_relying_on_path_membership(self):

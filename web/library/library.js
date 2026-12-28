@@ -78,9 +78,10 @@
       block.append(button);
     }
   }
-  if (!one(".shelf")) return;
+  const filters = one(".filters");
+  if (!filters || !one(".shelf")) return;
 
-  const input = one("input[type=search]");
+  const input = filters.querySelector("input[type=search]");
   const tabs = Array.from(document.querySelectorAll(".tabs button"));
   const cards = Array.from(document.querySelectorAll(".volume"));
   const summary = one("#stats").textContent;
@@ -143,7 +144,7 @@
     filter();
     input.focus();
   };
-  one(".filters").hidden = false;
+  filters.hidden = false;
   filter(false);
   resume();
   addEventListener("pageshow", resume);

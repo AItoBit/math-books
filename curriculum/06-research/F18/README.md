@@ -1,6 +1,6 @@
 # F18 · O-Minimality and Diophantine Geometry
 
-**DRAFT** · Research mathematics · English · 94 of 400 PDF pages · 26 chapters
+**DRAFT** · Research mathematics · English · 153 of 400 PDF pages · 26 chapters
 
 [PDF](F18.pdf) · [EPUB](F18.epub) · [Illustrated HTML](F18.html) · [Verso and Lean 4](F18.lean) · [Exercise and proof audit](STATUS.md) · [Research catalog](../)
 
@@ -19,7 +19,7 @@ The book starts with a finite observation problem and a certified rational searc
 
 F8 **Model Theory** provides formulas and definable families. G7 **Algebraic Varieties** supplies polynomial loci and dimension. T7 **Modular Forms** supplies the upper half-plane and the modular function in the later chapters. The introduction lists the calculus and algebra prerequisites.
 
-The illustrated editions add [notes on reading the proofs](reading.md), eight diagrams and a [glossary](glossary.tsv). Read the problem before following its solution link. The [proof index](proofs.md) connects each checked declaration to its printed page and its EPUB chapter. The [source audit](axioms.txt) identifies the exact input. See the [editorial plan](PLAN.md) and [outstanding proof obligations](STATUS.md) for the limits of this edition.
+The illustrated editions add [notes on reading the proofs](reading.md), [26 case studies](studies.md), twelve diagrams, a [guide to proof methods](guide.tsv) and a [glossary](glossary.tsv). Read the problem before following its solution link. The [proof index](proofs.md) connects each checked declaration to its printed page and its EPUB chapter. The [source audit](axioms.txt) identifies the exact input. See the [editorial plan](PLAN.md) and [outstanding proof obligations](STATUS.md) for the limits of this edition.
 
 ## Reproduce the edition
 

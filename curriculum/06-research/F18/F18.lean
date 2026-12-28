@@ -2643,6 +2643,273 @@ theorem absence_not_reflected :
   ⟨fun _ => True, fun _ => False, fun _ _ => trivial, id, trivial⟩
 
 /-!
+### Definition 23.3. Counting a whole family at once
+
+We can separate the counting argument from the geometry that
+produces the covers. For an index set I, let F assign a natural
+number F i T to each parameter i and each natural height T. One
+example takes i to be a polynomial coefficient vector and F i T
+to count the rational points surviving the intersection in the
+preceding proof. The parameters themselves may be real.
+
+A power estimate of order k, for k positive, means that some
+natural A works simultaneously for every i and every T at least
+one in the inequality
+
+(F i T)^k ≤ A T.
+
+We say that F has subpower growth if it admits a power estimate
+of every positive integral order. Dependence of A on k is allowed.
+For example, a family with at most seven points in every fiber
+has A equal to seven to the power k. Requiring a single A for
+all k would already exclude the constant count two, by taking
+T equal to one.
+
+Why use this convention? A uniform real bound C times T^(1/k)
+gives the displayed inequality on raising to the kth power and
+rounding C^k up. Conversely, given a positive ε, choose a positive
+integer k with 1/k at most ε. Taking a kth root gives an upper
+bound with constant A^(1/k) and exponent 1/k. Increasing the
+exponent to ε preserves the inequality because T is at least
+one. In a rational point count with integral heights we may also
+replace a real threshold by its integer part. No fractional powers
+are needed inside the induction below.
+
+The qualification about integral heights is important. For an
+arbitrary real-valued height the count at the rounded-down threshold
+may omit points. Rounding up instead always gives an upper bound
+for a nested search, at the cost of replacing T by at most twice T
+when T is at least one.
+-/
+
+def PowerEstimate {I : Type} (F : I → Nat → Nat) (k : Nat) : Prop :=
+  ∃ A : Nat, ∀ i T, 0 < T → F i T ^ k ≤ A * T
+
+def Subpower {I : Type} (F : I → Nat → Nat) : Prop :=
+  ∀ k : Nat, 0 < k → PowerEstimate F k
+
+def UniformCap {I : Type} (F : I → Nat → Nat) : Prop :=
+  ∃ B : Nat, ∀ i T, 0 < T → F i T ≤ B
+
+theorem cap_subpower {I : Type} {F : I → Nat → Nat}
+    (h : UniformCap F) : Subpower F := by
+  obtain ⟨B, hB⟩ := h
+  intro k _
+  refine ⟨B^k, ?_⟩
+  intro i T pos
+  have b := Nat.mul_le_mul_left (B^k) (show 1 ≤ T from pos)
+  rw [Nat.mul_one] at b
+  exact Nat.le_trans (Nat.pow_le_pow_left (hB i T pos) k) b
+
+/-!
+### Lemma 23.4. Doubling the order pays for a product
+
+Suppose x and y are natural numbers with x^(2k) at most A T
+and y^(2k) at most B T. Then
+
+(xy)^k ≤ (A + B) T.
+
+A direct multiplication of the two assumptions puts T² on the
+right. Taking a square root would work but would take us outside
+the arithmetic of natural numbers. Instead compare the factors.
+If x is at most y then xy is at most y² and its kth power is at
+most y^(2k). The other ordering gives the bound x^(2k). In fact
+the larger of A and B suffices. The sum avoids a case distinction
+in the constant used later.
+
+For example, with k equal to two, T equal to 81, x equal to
+three and y equal to six, the fourth powers are 81 and 1296.
+We can take A equal to one and B equal to sixteen. The square
+of the product is 324. The estimate deliberately leaves slack.
+What matters is that only one factor of T remains on the right.
+-/
+
+theorem product_estimate {x y A B T k : Nat}
+    (hx : x^(2*k) ≤ A*T) (hy : y^(2*k) ≤ B*T) :
+    (x*y)^k ≤ (A+B)*T := by
+  rw [Nat.pow_mul, Nat.pow_two] at hx hy
+  rw [Nat.add_mul]
+  rcases Nat.le_total x y with h | h
+  · have m := Nat.pow_le_pow_left (Nat.mul_le_mul_right y h) k
+    exact Nat.le_trans m (Nat.le_trans hy (by omega))
+  · have m := Nat.pow_le_pow_left (Nat.mul_le_mul_left x h) k
+    exact Nat.le_trans m (Nat.le_trans hx (by omega))
+
+/-!
+### A bound from the largest child
+
+Fix a parent count F, a function R bounding the number of pieces
+and a family G of possible counts on a piece. For each i and T
+with positive count suppose there is some child j for which
+
+F i T ≤ R i T times G j T.
+
+In the geometric argument one obtains this inequality as follows.
+Enumerate the pieces, keeping their repetitions. Assign every
+point to the first piece that covers it. Within a piece the free
+coordinates distinguish the assigned points. Its assigned count
+therefore does not exceed the corresponding projected count.
+A finite nonempty list of projected counts has a largest entry.
+It can be found by retaining the larger of the first two entries
+and repeating until only one remains. Multiplying that entry by
+the length of the list bounds the sum.
+
+There is no need to select a favorite child for the entire proof.
+The maximizing j may vary with both i and T. A child need not
+even exist when F i T vanishes. The first alternative in the
+definition handles this case, including an empty index type J.
+
+For a fixed k, a power estimate of order 2k for R and another
+of order 2k for G give one of order k for F. Choose the two
+constants before inspecting i and T. The zero case is immediate
+since k is positive. In the other case take the particular j
+and apply Lemma 23.4 with the two chosen constants.
+-/
+
+def DominatedByCover {I J : Type}
+    (F R : I → Nat → Nat) (G : J → Nat → Nat) : Prop :=
+  ∀ i T, 0 < T →
+    F i T = 0 ∨ ∃ j, F i T ≤ R i T * G j T
+
+theorem estimate_from_cover {I J : Type}
+    {F R : I → Nat → Nat} {G : J → Nat → Nat} {k : Nat}
+    (pos : 0 < k) (r : PowerEstimate R (2*k))
+    (g : PowerEstimate G (2*k)) (h : DominatedByCover F R G) :
+    PowerEstimate F k := by
+  obtain ⟨A, hA⟩ := r
+  obtain ⟨B, hB⟩ := g
+  refine ⟨A+B, ?_⟩
+  intro i T ht
+  rcases h i T ht with z | ⟨j, hj⟩
+  · rw [z, Nat.zero_pow pos]
+    exact Nat.zero_le _
+  · exact Nat.le_trans (Nat.pow_le_pow_left hj k)
+      (product_estimate (hA i T ht) (hB j T ht))
+
+/-!
+### Theorem 23.5. An induction on the depth of a cover
+
+Here is the precise numerical theorem used by a descent through
+ambient dimensions. At depth zero require a uniform cap. At
+depth n plus one, for every positive order k, require a piece
+bound R satisfying a power estimate of order 2k, a family G of
+depth n, and domination by this cover in the preceding sense.
+Then a family of any finite depth has subpower growth.
+
+Both R and the entire family G may change when we change k.
+For instance, a smaller desired exponent calls for polynomials of
+higher degree. That changes the dimension of the coefficient space.
+To describe this honestly we allow even the index type J to be
+chosen after k. The cap at a leaf must still hold uniformly over
+the chosen index type.
+
+Proof. At depth zero use the kth power of the cap. Suppose the
+assertion holds for every index type at depth n. To prove the
+estimate at order k choose the cover supplied at that order.
+The induction hypothesis for its family G gives an estimate at
+every order, in particular at 2k. The assumed estimate for R is
+already at that order. Apply the preceding product argument.
+This proves the required estimate for the arbitrarily chosen k.
+
+A useful diagnostic is to follow a request for order five through
+a depth-three cover. The three piece bounds are asked for orders
+ten, twenty and forty. The leaf cap is raised to the fortieth
+power. Feeding only order five into all three levels would not
+justify the conclusion. In the next proof the type and the family
+are introduced after induction precisely to allow the induction
+hypothesis to work for the new family.
+-/
+
+def CoverDepth : Nat → (I : Type) → (I → Nat → Nat) → Prop
+  | 0, _, F => UniformCap F
+  | n+1, I, F => ∀ k : Nat, 0 < k →
+      ∃ (J : Type) (R : I → Nat → Nat) (G : J → Nat → Nat),
+        PowerEstimate R (2*k) ∧ CoverDepth n J G ∧ DominatedByCover F R G
+
+theorem subpower_of_depth (n : Nat) :
+    ∀ (I : Type) (F : I → Nat → Nat), CoverDepth n I F → Subpower F := by
+  induction n with
+  | zero =>
+    intro I F h
+    rw [CoverDepth] at h
+    exact cap_subpower h
+  | succ n ih =>
+    intro I F h k pos
+    rw [CoverDepth] at h
+    obtain ⟨J, R, G, r, lower, cover⟩ := h k pos
+    have g := ih J G lower
+    exact estimate_from_cover pos r (g (2*k) (by omega)) cover
+
+/-!
+The hypothesis is useful only if it can be supplied for the
+family at hand. In Theorem 23.1 the depth decreases when a
+hypersurface cell is mapped to its free coordinates. One may
+pad unused coordinates by zeros so every child in one step lives
+in the same smaller space. Zero coordinates preserve the height
+bound for T at least one. A finite choice of coordinate projections
+can be carried as an additional parameter.
+
+A cover by A times T^(1/(2k)) equations with at most M cells
+per equation gives the required power estimate for the actual
+number R of pieces. Its constant may be taken to be the least
+integer at least (AM)^(2k). Thus the arithmetic proof above
+accepts the form of control delivered by the geometric theorem.
+Constructing such a cover from a definable set remains the
+separate parameterization and determinant problem.
+
+### Exercise 23.6. A maximum that escapes every fixed parameter
+
+Level 4. For nonnegative integers i let G i T be the smaller of
+i and T. Show that each individual counting function has subpower
+growth with i fixed. Disprove the uniform conclusion. Finally
+show that with just one piece at each height the parent count T
+is dominated by this family.
+
+Hint. In the proposed estimate of order two, let the parameter
+move with the height. Choose the height after the constant.
+
+### Solution 23.6
+
+For fixed i, the cap i works at all heights. We use a one-element
+index type to express this as a family with no varying parameter.
+For a uniform estimate at order two, let A be a proposed constant,
+take T equal to A plus one and choose i equal to T. The required
+inequality is T² at most A T, contradicting T positive and larger
+than A. For the parent, choose that same parameter T at every
+height. The count on its only piece is exactly T. This example
+shows why proving a separate estimate for each projected
+intersection would leave a gap in the dimension induction.
+-/
+
+theorem fixed_child (i : Nat) :
+    Subpower (fun (_ : Unit) (T : Nat) => min i T) := by
+  apply cap_subpower
+  refine ⟨i, ?_⟩
+  intro _ T _
+  change min i T ≤ i
+  omega
+
+theorem escaping_maximum :
+    ¬ Subpower (fun (i T : Nat) => min i T) := by
+  intro h
+  obtain ⟨A, bound⟩ := h 2 (by decide)
+  have b := bound (A+1) (A+1) (by omega)
+  change min (A+1) (A+1) ^ 2 ≤ A * (A+1) at b
+  rw [show min (A+1) (A+1) = A+1 by omega, Nat.pow_two] at b
+  exact Nat.not_lt_of_ge b (Nat.mul_lt_mul_of_pos_right
+    (Nat.lt_succ_self A) (by omega))
+
+theorem one_moving_piece :
+    DominatedByCover (fun (_ : Unit) T => T)
+      (fun _ _ => 1) (fun (i T : Nat) => min i T) := by
+  intro _ T _
+  right
+  refine ⟨T, ?_⟩
+  change T ≤ 1 * min T T
+  omega
+
+
+/-!
 ## 24. Algebraic entries and rational coefficient vectors
 
 Consider the graph of a positive square root. At an integer argument
@@ -2880,6 +3147,198 @@ loss of uniformity.
 theorem moving_constant (n r : Nat) : n^(r+1) ≤ n * n^r := by
   rw [Nat.pow_succ, Nat.mul_comm]
   exact Nat.le_refl _
+
+/-!
+### Theorem 26.4. From subpower growth to bounded complexity
+
+The comparison in Proposition 26.2 has a useful consequence that
+does not require rational powers or a choice of real logarithm.
+Suppose F is a family of counts with subpower growth as defined
+in Chapter 23. Fix natural constants A, B, q and a positive
+integer p. Consider any positive complexity n and any parameter
+i and positive height H for which
+
+H ≤ A n^q   and   n ≤ B (F i H)^p.
+
+Then n is bounded by a constant depending only on the family and
+the four fixed constants. It is harmless for the parameter and
+the height to have been chosen in response to n.
+
+The second inequality can encode an orbit lower bound. If there
+are at least c times the pth root of n distinct counted points,
+where c is positive and independent of n, take B to be the least
+integer at least the reciprocal of c^p. One must still prove that
+the points are distinct, of controlled height and in the required
+part of the fiber. A lower bound for an orbit in a different space
+does not automatically give this inequality.
+
+Proof. Set k equal to p(q + 1). Request the power estimate for
+this k and fix its constant C. Write N for F i H. Raising the
+second inequality to the power q plus one gives
+
+n^(q + 1) ≤ B^(q + 1) N^k.
+
+Now N^k is at most C H, hence at most C A n^q. Combining the
+inequalities and cancelling the positive factor n^q gives
+
+n ≤ B^(q + 1) C A.
+
+All operations used in this step preserve inequalities on natural
+numbers. In particular, the power on B is essential. A frequent
+mistake is to raise N to the required power while leaving its
+coefficient unchanged.
+
+There are two different ways to choose the exponent in the same
+problem. In Exercise 26.3 the real argument used order twelve.
+For p equal to two and q equal to three the present method uses
+order eight. The latter still gives a strict gain, since three
+eighths is below one half. Neither bound must be numerically
+better. The constants at orders eight and twelve can be different.
+-/
+
+theorem raise_orbit_bound {n B N p q : Nat} (lower : n ≤ B*N^p) :
+    n^(q+1) ≤ B^(q+1)*N^(p*(q+1)) := by
+  have h := Nat.pow_le_pow_left lower (q+1)
+  rw [Nat.mul_pow] at h
+  rw [Nat.pow_mul]
+  exact h
+
+theorem orbit_from_estimate {n N H A B C p q : Nat} (pos : 0 < n)
+    (height : H ≤ A*n^q) (lower : n ≤ B*N^p)
+    (upper : N^(p*(q+1)) ≤ C*H) :
+    n ≤ B^(q+1)*(C*A) := by
+  have h := raise_orbit_bound (q := q) lower
+  have h1 := Nat.le_trans upper (Nat.mul_le_mul_left C height)
+  have h2 := Nat.mul_le_mul_left (B^(q+1)) h1
+  rw [← Nat.mul_assoc C A, ← Nat.mul_assoc] at h2
+  exact orbit_comparison pos h h2
+
+theorem bounded_complexity {I : Type} {F : I → Nat → Nat}
+    (slow : Subpower F) (A B p q : Nat) (hp : 0 < p) :
+    ∃ D : Nat, ∀ (i : I) (n H : Nat), 0 < n → 0 < H →
+      H ≤ A*n^q → n ≤ B*(F i H)^p → n ≤ D := by
+  have hk : 0 < p*(q+1) := Nat.mul_pos hp (Nat.succ_pos q)
+  obtain ⟨C, countAt⟩ := slow (p*(q+1)) hk
+  refine ⟨B^(q+1)*(C*A), ?_⟩
+  intro i n H hn hH hh lower
+  exact orbit_from_estimate hn hh lower (countAt i H hH)
+
+/-!
+### Corollary 26.5. A conditional arithmetic criterion
+
+Suppose an index i and a height H can be assigned to each
+object in an arithmetic problem. Assume a cover of fixed depth
+as in Theorem 23.5 for the counts, and the two numerical
+inequalities of Theorem 26.4 for every object, with positive
+heights and complexities. Then all complexities are bounded.
+
+Proof. Theorem 23.5 supplies subpower growth. Apply Theorem 26.4
+before selecting an object. The same bound works for all possible
+choices of the assigned parameter and height. Thus one could
+equally well have assumed that a suitable assignment exists
+separately for each object. This order of reasoning avoids any
+need to construct a global selection function.
+
+There is one last step between a bound on complexity and
+finiteness. Each fixed complexity must account for only finitely
+many objects. For reduced triples of Chapter 22 the coefficient
+bounds put every triple with bounded discriminant inside an
+explicit finite box. In a different problem, an invariant can
+have infinite fibers. Assigning complexity one to every natural
+number already shows why a complexity bound alone cannot imply
+finiteness.
+-/
+
+theorem arithmetic_criterion {I X : Type} {F : I → Nat → Nat}
+    {depth : Nat} (cover : CoverDepth depth I F)
+    (complexity : X → Nat) (A B p q : Nat) (hp : 0 < p)
+    (data : ∀ x, 0 < complexity x ∧ ∃ (i : I) (H : Nat),
+      0 < H ∧ H ≤ A*(complexity x)^q ∧
+      complexity x ≤ B*(F i H)^p) :
+    ∃ D : Nat, ∀ x, complexity x ≤ D := by
+  have slow := subpower_of_depth depth I F cover
+  obtain ⟨D, bound⟩ := bounded_complexity slow A B p q hp
+  refine ⟨D, ?_⟩
+  intro x
+  obtain ⟨pos, i, H, hH, hh, lower⟩ := data x
+  exact bound i (complexity x) H pos hH hh lower
+
+/-!
+### Exercise 26.6. A finite list after the complexity bound
+
+Level 4. Suppose that for each natural number m we are given a
+finite list of objects containing every object of complexity m.
+Given a bound D on complexity, produce one finite list containing
+every object. No equality test on objects is available. Explain
+why no such test is needed.
+
+Hint. Work with a bound of the form m less than s. Start with
+s equal to zero. In the step to s plus one there is just one
+new list to append.
+
+### Solution 26.6
+
+Define the list for a strict cutoff of zero to be empty. For a
+cutoff of s plus one append the list at complexity s to the list
+already constructed for cutoff s. To prove completeness fix an
+object below the new cutoff. If its complexity is s the new list
+contains it. Otherwise its complexity is below s and induction
+puts it in the old list. There is no base case to check for an
+object below zero. Use cutoff D plus one to include the last
+possible complexity.
+
+An object may appear more than once. Testing and removing repeated
+entries would matter for an exact enumeration like the one in
+Chapter 3. Here we only need a surjection from a finite set of
+positions, so any number of repetitions is acceptable. The proof
+uses a membership statement in either side of an append, with no
+decision procedure for equality on X.
+-/
+
+def gatherBelow {X : Type} (rowsAt : Nat → List X) : Nat → List X
+  | 0 => []
+  | s+1 => gatherBelow rowsAt s ++ rowsAt s
+
+theorem gather_complete {X : Type} (rowsAt : Nat → List X)
+    (s m : Nat) (x : X) (lt : m < s) (mem : x ∈ rowsAt m) :
+    x ∈ gatherBelow rowsAt s := by
+  induction s with
+  | zero => omega
+  | succ s ih =>
+    rw [gatherBelow, List.mem_append]
+    by_cases eq : m = s
+    · right
+      rw [← eq]
+      exact mem
+    · exact Or.inl (ih (by omega))
+
+theorem finite_from_rows {X : Type} (complexity : X → Nat)
+    (rowsAt : Nat → List X) (includeAll : ∀ x, x ∈ rowsAt (complexity x))
+    (bounded : ∃ D : Nat, ∀ x, complexity x ≤ D) :
+    ∃ all : List X, ∀ x, x ∈ all := by
+  obtain ⟨D, h⟩ := bounded
+  exact ⟨gatherBelow rowsAt (D+1), fun x =>
+    gather_complete rowsAt (D+1) (complexity x) x
+      (Nat.lt_succ_of_le (h x)) (includeAll x)⟩
+
+/-!
+The two arguments fit together without any assumption about
+how efficiently one lists the fibers. Supply the bound from
+the arithmetic criterion to the final argument of finite_from_rows.
+The result is a list covering the entire collection. If the
+original orbit or counting estimate supplies only the existence
+of a constant, then this proof supplies only the existence of
+a list. It need not give an executable method for finding that
+constant.
+
+The distinction is visible in the order of the quantifiers.
+A proof that some D works is already sufficient for finiteness.
+The search in Chapter 3, by contrast, accepts a specified height
+and computes its exact answer. Passing from qualitative finiteness
+to effective determination requires enough information to feed
+a numerical bound into such a search.
+-/
+
 
 /-!
 ### From a proof on paper to a formal project

@@ -70,6 +70,12 @@ def catalogue(root):
                     name = f"{code}.{suffix}"
                     if hashlib.sha256((folder / name).read_bytes()).hexdigest() != info["sha256"][name]:
                         raise ValueError(f"Stale research edition: {name}")
+                if code == "F18":
+                    for name in ("reading.md", "studies.md", "guide.tsv", "glossary.tsv",
+                                 "layout.tex", "figures.py", "publish.py", "check.py",
+                                 "examples.py", "registry.json", "axioms.txt"):
+                        if hashlib.sha256((folder/name).read_bytes()).hexdigest() != info["sha256"][name]:
+                            raise ValueError(f"Stale F18 dependency: {name}")
             headings = CHAPTER.findall(source.decode("utf-8"))
             if not headings or [int(n) for n, _ in headings] != list(range(1, len(headings)+1)):
                 raise ValueError(f"Check the chapter sequence in {code}")
@@ -201,9 +207,10 @@ def stage(root, out, books):
                             f'<span>{j:02}</span>{escape(name)}</a></li>')
             return '<ol class="chapters">'+"".join(rows)+'</ol>'
 
-        def formats(prefix):
+        def formats(prefix, chapter=None):
             targets = editions(book, prefix)
-            study = (f'<a href="{targets["Read"]}F18.html">Illustrated reader</a>'
+            section = f"#r{chapter}" if chapter else ""
+            study = (f'<a href="{targets["Read"]}F18.html{section}">Illustrated reader</a>'
                      if code == "F18" and standalone.is_file() else "")
             return (f'<a href="{targets["PDF"]}">PDF</a>'
                     f'<a href="{targets["EPUB"]}" download>EPUB</a>'
@@ -236,7 +243,7 @@ def stage(root, out, books):
 <details class="toc" open><summary>Contents</summary><nav aria-label="Chapters">{toc(j)}</nav></details></aside>
 <article data-book="{code}" data-number="{j}">
 <div class="byline">Research draft · {heading} {j} of {len(names)}</div>
-<h1>{escape(name)}</h1><nav class="links chapter-tools" aria-label="Editions">{formats("../../../")}</nav>
+<h1>{escape(name)}</h1><nav class="links chapter-tools" aria-label="Editions">{formats("../../../", j)}</nav>
 <div class="prose">{fragment}</div><nav class="pager">{prev}{nxt}</nav></article></div>'''
             write(dest / str(j) / "index.html", page(name, stats, body, "reading", trail("../../../"), 3))
         for path in [dest / "index.html", *(dest / str(j) / "index.html" for j in range(1, len(names)+1))]:

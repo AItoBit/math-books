@@ -19,6 +19,12 @@ captions = {
   19: ('The cost of using more monomials', 'The covering exponent decreases with degree, while the required number of columns grows quadratically. The markers show degree 78.'),
   22: ('Two reduced quadratic parameters', 'The shaded portion belongs to the standard modular domain. The points of discriminant −23 have different real parts and heights in the half-plane.'),
 }
+captions.update({
+  6: ('One height and several degrees', 'At height 64 the cutoff remains two for degrees four, five and six. Each step up the vertical scale doubles the denominator.'),
+  12: ('Eliminating the vertical coordinate', 'On the left the integer one works at three quarters, while no integer works at one. On the right the highlighted root satisfies both conditions. Its projection omits both endpoints.'),
+  14: ('A common cell decomposition', 'The two vertical cuts isolate the crossings at zero and one. The shaded region between the graphs has three open bands.'),
+  23: ('Pointwise versus uniform growth', 'Every fixed parameter eventually gives a constant count. Allowing the parameter to follow the height produces the rising diagonal.'),
+})
 def render(dest):
     plt.rcParams.update({'font.family':'DejaVu Sans', 'font.size':9.0, 'axes.spines.top':False,
       'axes.spines.right':False,'axes.edgecolor':'#82969b','axes.linewidth':.65,'xtick.color':'#223849',
@@ -108,3 +114,60 @@ def render(dest):
     ax.set_axis_off();fig.patch.set_facecolor('#203847')
     fig.savefig(dest/'arc.pdf',bbox_inches='tight',pad_inches=0,transparent=True,metadata={'CreationDate':None})
     plt.close(fig)
+
+    fig,ax=axes(1.95)
+    degree=np.arange(1,10)
+    limits=np.array([max(k for k in range(1,65) if k**int(d)<=64) for d in degree])
+    ax.bar(degree,limits,color=[A,G,G,G,G,G,C,C,C],width=.58)
+    for j,q in zip(degree,limits):
+        ax.text(j,q*1.12,str(q),fontsize=9,ha='center')
+    ax.set_yscale('log',base=2)
+    ax.set(xticks=degree,xlabel='Degree',ylim=(.65,120),yticks=[1,2,4,8,16,32,64],
+           yticklabels=['1','2','4','8','16','32','64'],ylabel='Last denominator')
+    finish(fig,6)
+    fig,(ax,ay)=plt.subplots(1,2,figsize=(6.15,2.35),gridspec_kw={'wspace':.33})
+    x=np.linspace(0,2,250)
+    ax.fill_between(x,x**2,2*x,color='#d2e9e6')
+    ax.plot(x,x**2,color=G);ax.plot(x,2*x,color=C)
+    for X in (.75,1.):
+        ax.vlines(X,0,2*X,color=A,lw=1,ls='--')
+    ax.scatter([.75],[1],s=29,c=A,zorder=5)
+    ax.scatter([0,2,1,1],[0,4,1,2],s=29,edgecolors=A,facecolors='white',zorder=4)
+    ax.text(1.54,2,'x²',color=G);ax.text(.36,1.45,'2x',color=C)
+    ax.set(xlim=(-.12,2.15),ylim=(-.14,4.23),xticks=[0,.75,1,2],xticklabels=['0','¾','1','2'])
+    ax.set_title('An open strip',fontsize=9)
+    x=np.linspace(-.6,1.8,250)
+    ay.plot(x,x,color=C); ay.plot(x*x,x,color=G)
+    ay.plot([0,1],[0,0],color=A,lw=2.4)
+    ay.scatter([0,1],[0,0],s=25,facecolors='white',edgecolors=A,zorder=4)
+    ay.scatter([0,1],[0,1],s=28,facecolors='white',edgecolors=G,zorder=4)
+    y=np.linspace(0,1,151)
+    ay.plot(y*y,y,color=A,lw=2.6,zorder=3)
+    ay.set(xlim=(-.35,1.9),ylim=(-.5,1.8),xticks=[0,.5,1,1.5])
+    ay.set_title('A shared witness',fontsize=9)
+    for a in (ax,ay):a.set_xlabel('x');a.set_ylabel('y',rotation=0)
+    finish(fig,12)
+    fig,ax=axes(2.62)
+    for x in [np.linspace(-.7,0,91),np.linspace(0,1,91),np.linspace(1,1.61,91)]:
+        ax.fill_between(x,x,x*x,color='#d8ebe7')
+        ax.plot(x,x,color=C,lw=1.8)
+        ax.plot(x,x*x,color=G,lw=1.8)
+    ax.vlines([0,1],-.77,2.65,color='#778790',ls='--',lw=1)
+    ax.scatter([0,1],[0,1],color=A,s=30,zorder=5)
+    ax.text(-.49,.52,'y = x²',color=G)
+    ax.text(1.18,.79,'y = x',color=C)
+    ax.set(xlim=(-.7,1.61),ylim=(-.77,2.65),xticks=[-.5,0,.5,1,1.5],xlabel='Base coordinate',ylabel='Fiber coordinate')
+    finish(fig,14)
+    fig,(ax,ay)=plt.subplots(1,2,figsize=(6.1,2.15),gridspec_kw={'wspace':.28})
+    t=np.arange(1,21)
+    for i,c in ((3,'#97633b'),(7,C),(12,G)):
+        ax.plot(t,np.minimum(t,i),color=c,label=f'i = {i}',lw=1.5)
+    ax.legend(fontsize=8,frameon=False,loc='upper left')
+    ax.set_title('Fixed parameters',fontsize=9)
+    ay.plot(t,t,color=A,lw=2)
+    for i in (3,7,12):
+        ay.plot(t,np.minimum(t,i),color='#788a98',lw=.85,ls='--')
+    ay.set_title('A parameter chosen at each height',fontsize=9)
+    for a in (ax,ay):a.set(xlim=(1,20),ylim=(0,21),xticks=[1,5,10,15,20],xlabel='Height')
+    ax.set_ylabel('Count')
+    finish(fig,23)

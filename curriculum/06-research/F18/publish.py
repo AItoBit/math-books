@@ -45,6 +45,24 @@ for i,note in enumerate(notes[2::2],1):
     blocks=parts[i][1]
     idx=next((k for k,b in enumerate(blocks) if b[1]=='Annotated reading'),len(blocks))
     blocks[idx:idx]=fields
+cases=re.split(r'^## (\d+)\. ',(D/'studies.md').read_text(),flags=re.M)
+studies={}
+for n,text in zip(cases[1::2],cases[2::2]):
+    i=int(n)
+    title,*prose=text.strip().split('\n\n')
+    studies[i]=title
+    blocks=parts[i][1]
+    idx=next((k for k,b in enumerate(blocks) if b[1]=='Annotated reading'),len(blocks))
+    items=[('heading','Case study / '+title)]+[('heading',a[4:]) if a.startswith('### ') else ('p',a) for a in prose]
+    blocks[idx:idx]=items
+more={6:'computing a single numerator',12:'when recovering all possible x.',
+      14:'more work to do.',23:'would leave a gap'}
+for i,key in more.items():
+    where=parts[i][1]
+    first=next(k for k,(kind,t) in enumerate(where) if kind=='p' and key in t)
+    cap,desc=figures.captions[i]
+    where.insert(first+1,('figure',f'Figure {i}.1. {cap}. {desc}'))
+fig_after.update(more)
 def esc(t):
     return ''.join({'_':r'\_', '#':r'\#','%':r'\%', '&':r'\&','{':r'\{','}':r'\}',
                     '$':r'\$', '^':r'\char94{}','⦃':r'{\sffamily ⦃}','⦄':r'{\sffamily ⦄}'}.get(c,c) for c in t)
@@ -55,6 +73,13 @@ def rich(t):
     out=re.sub(r'^(Hint|Solution|Proof|Level [1-6])\. ',r'\\textbf{\\textcolor{jade}{\1.}} ',out)
     return out
 eqs={
+ '(F i T)^k':r'F(i,T)^k\leq A\,T.',
+ '(xy)^k':r'(xy)^k\leq (A+B)\,T.',
+ 'F i T ≤ R':r'F(i,T)\leq R(i,T)\,G(j,T).',
+ 'H ≤ A n^q':r'H\leq A n^q \qquad \mathrm{and}\qquad n\leq B\, F(i,H)^p.',
+ 'n^(q + 1)':r'n^{q+1}\leq B^{q+1}N^k.',
+ 'n ≤ B^(q + 1)':r'n\leq B^{q+1}C A.',
+ '(M/2)(b':r'\frac{M}{2}(b-a)(c-a)(c-b).',
  'd u + b v':r'du+bv=d(bp-aq)+b(cq-dp)=q(bc-ad)=q.',
  'p^i r^j': r'p^i r^j q^{d-i}s^{d-j}.',
  'm! B^m':r'm!\,B^m L^{m(m-1)/2}.',
@@ -67,6 +92,17 @@ eqs={
 }
 glossary=[s.split('\t') for s in (D/'glossary.tsv').read_text().strip().splitlines()]
 exlist=re.findall(r'^### (?:Exercise|Workshop) (\d+\.\d+)\. (.+)$',src,re.M)
+outline=dict(re.findall(r'^### ((?:Definition|Lemma|Theorem|Proposition|Corollary|Example|Application) (\d+\.\d+)\. .*)$',src,re.M))
+outline={n:t for t,n in outline.items()}
+guide={}
+for row in (D/'guide.tsv').read_text().splitlines():
+    n,method,proofs,note=row.split('|')
+    assert n in outline and n not in guide
+    related=proofs.split() if proofs!='-' else []
+    assert all(re.search(r'^(?:theorem|lemma|def|inductive|abbrev) '+nm+r'\b',src,re.M) for nm in related)
+    guide[n]=dict(method=method,related=related,scope=note)
+assert list(outline)==list(guide)
+introguide='Choose a title to return to a statement. Follow a code name to see the precise hypotheses and conclusion checked by Lean. A calculation can be one step of a longer argument. The notes below distinguish the steps and identify those that rely on geometric or analytic input.'
 def typeset(out):
     lines=[]
     put=lines.append
@@ -74,10 +110,10 @@ def typeset(out):
     put(r'{\fontsize{10.2}{13.6}\selectfont\setlength{\parskip}{3.1pt}')
     for i,(title,_) in enumerate(parts):
         put(r'\rowref{\textbf{%02d}\quad %s}{c%d}'%(i,esc(title),i))
-    put(r'\rowref{Glossary and subject index}{glossary}\rowref{Exercises and solutions}{activities}')
+    put(r'\rowref{Case studies and illustrations}{map}\rowref{Results and proof methods}{methods}\rowref{Glossary and subject index}{glossary}\rowref{Exercises and solutions}{activities}')
     put(r'\rowref{Lean declaration index}{proofindex}}')
     for i,(title,bs) in enumerate(parts):
-        start = r'\clearpage' if i in (0,1,5,15,23) else r'\par\Needspace{365pt}\vspace{18pt}'
+        start = r'\clearpage' if i in (0,1,5,15) else r'\par\Needspace{365pt}\vspace{18pt}'
         put(start+r'\phantomsection\label{c%d}\pdfbookmark[1]{%s}{chap%d}'%(i,esc(title),i))
         group=next(text for begin,text in [(23,'Counting in families'),(21,'Arithmetic applications'),(18,'The determinant method'),(15,'Gaps and heights'),(11,'Definable sets and fibers'),(5,'Searches and comparisons'),(1,'The line and the parabola'),(0,'Orientation')] if i>=begin)
         put(r'\markboth{%s}{}'%(esc(group)))
@@ -93,28 +129,52 @@ def typeset(out):
                 put(r'\kicker{\hyperref[q'+exercise+']{PROBLEM '+exercise+'}}')
                 exercise=None
             if k=='heading':
-                if t.startswith('Reading the proof'):
+                if t.startswith('Case study / '):
+                    put(r'\par\Needspace{156pt}\phantomsection\label{case'+str(i)+r'}\pdfbookmark[2]{'+esc(studies[i])+r'}{casestudy'+str(i)+r'}\medskip\kicker{CASE STUDY}\nobreak{\bfseries\fontsize{15}{18}\selectfont\color{ink}\raggedright '+esc(t.split(' / ')[-1])+r'\par}\nobreak')
+                elif t.startswith('Reading the proof'):
                     put(r'\par\Needspace{128pt}\medskip\kicker{READING THE PROOF}\nobreak{\sffamily\bfseries\fontsize{12}{15.5}\selectfont\color{ink}\raggedright '+esc(t.split(' / ')[-1])+r'\par}\nobreak')
                 else:
                     tt=esc(t)
+                    mref=re.match(r'(?:Definition|Lemma|Theorem|Proposition|Corollary|Example|Application) (\d+\.\d+)\.',t)
+                    if mref:put(r'\Needspace{90pt}\phantomsection\label{result'+mref[1]+'}')
                     if exercise and match: tt+=(r' {\scriptsize\hyperref[a'+exercise+']{[solution]}}')
                     put(r'\topic{%s}'%tt)
             elif k=='p':
                 eq=next((v for a,v in eqs.items() if t.startswith(a) and len(t)<125),None)
                 put((r'\[%s\]'%eq if eq else rich(t))+r'\par')
             elif k=='figure':
-                put(r'\par\medskip\noindent\begin{minipage}{\linewidth}\centering')
+                put(r'\par\medskip\noindent\begin{minipage}{\linewidth}\phantomsection\label{figure'+str(i)+r'}\centering')
                 put(r'\includegraphics[width=.90\linewidth]{fig%d.pdf}\par\smallskip'%i)
                 put(r'{\raggedright\sffamily\fontsize{9.2}{12}\selectfont\color{ink} %s\par}\end{minipage}\par\medskip'%esc(t))
             else:
                 code=t.splitlines()
                 put(r'\par\Needspace{%dpt}\smallskip\begingroup\setlength{\parskip}{0pt}\ttfamily\fontsize{8.15}{11.35}\selectfont'%min(340,11.5*len(code)+6))
                 for l in code:
-                    m=re.match(r'^(theorem|lemma) (\w+)',l)
+                    m=re.match(r'^(theorem|lemma|def|inductive|abbrev) (\w+)',l)
                     if m: put(r'\phantomsection\label{lean:%s}'%m[2])
                     color='jade' if re.match(r'^(theorem|def|inductive|abbrev|lemma)\b',l) else 'ink'
                     put(r'\noindent\hbox{\color{%s}%s}\par'%(color,line(l)))
                 put(r'\endgroup\smallskip')
+    put(r'\clearpage\phantomsection\label{map}\pdfbookmark[1]{Case studies and illustrations}{caseindex}\markboth{Case studies and illustrations}{}')
+    put(r'\kicker{REFERENCE}\bighead{Case studies and illustrations}')
+    put(r'{\fontsize{9.4}{11.35}\selectfont\setlength{\parskip}{1.4pt}')
+    put(r'\textbf{Studies in proof and computation}\par')
+    for i,t in studies.items():
+        put(r'\rowref{\textbf{%02d}\quad %s}{case%d}'%(i,esc(t),i))
+    put(r'\medskip\textbf{Illustrations}\par')
+    for i,(t,desc) in sorted(figures.captions.items()):
+        put(r'\rowref{\textbf{%02d}\quad %s}{figure%d}'%(i,esc(t),i))
+    put('}')
+    put(r'\clearpage\phantomsection\label{methods}\pdfbookmark[1]{Results and proof methods}{results}\markboth{Results and proof methods}{}')
+    put(r'\kicker{REFERENCE}\bighead{Results and proof methods}')
+    put(esc(introguide)+r'\par')
+    for n,t in outline.items():
+        row=guide[n]
+        put(r'\par\Needspace{112pt}\medskip{\sffamily\bfseries\raggedright\hyperref[result'+n+']{'+esc(t)+r'}\quad\textcolor{clay}{\small p. \pageref*{result'+n+r'}}\par}\nobreak')
+        put(r'\textit{'+esc(row['method'])+r'}. '+esc(row['scope'])+r'\par\nobreak')
+        if row['related']:
+            names=[r'\hyperref[lean:'+nm+']{'+esc(nm)+'}' for nm in row['related']]
+            put(r'{\ttfamily\fontsize{9}{12}\selectfont\raggedright '+r' \quad '.join(names)+r'\par}')
     put(r'\clearpage\phantomsection\label{glossary}\pdfbookmark[1]{Glossary and subject index}{terms}\markboth{Glossary and subject index}{}')
     put(r'\kicker{REFERENCE}\bighead{Glossary and subject index}')
     for term,number,definition in glossary:
@@ -167,32 +227,40 @@ def digital(out):
 <title>{escape(title)}</title><link rel="stylesheet" href="book.css" type="text/css"/></head><body>{body}</body></html>'''
     with fitz.open(D/'F18.pdf') as doc:
         cover=doc[0].get_pixmap(matrix=fitz.Matrix(1.8,1.8)).tobytes('png')
-        guide=''
+        cover_blurb=''
         for line0 in (D/'layout.tex').read_text().split('A question of scale}')[1].split(r'\clearpage')[0].splitlines():
-            if line0.startswith(r'\topic'):guide+='<h2>'+escape(line0[7:-1])+'</h2>'
-            elif line0.startswith('{'):guide+='<p>AItoBit Mathematics Series. '+escape(line0.split('} ',1)[1].rstrip('}'))+'</p>'
-            elif line0.strip():guide+='<p>'+escape(line0)+'</p>'
+            if line0.startswith(r'\topic'):cover_blurb+='<h2>'+escape(line0[7:-1])+'</h2>'
+            elif line0.startswith('{'):cover_blurb+='<p>AItoBit Mathematics Series. '+escape(line0.split('} ',1)[1].rstrip('}'))+'</p>'
+            elif line0.strip():cover_blurb+='<p>'+escape(line0)+'</p>'
     imgs={'cover.png':cover,**{f'fig{i}.png':(out/f'fig{i}.png').read_bytes() for i in fig_after}}
     page('front',name,f'<img class="cover" src="cover.png" alt="{name}"/>')
     def chapter(i):return f'{i}. '+parts[i][0] if i else parts[i][0]
     links=''.join(f'<li><a href="r{i}.xhtml">{escape(chapter(i))}</a></li>' for i in range(len(parts)))
     page('toc','Contents',f'<h1>{name}</h1><p class="label">F18 · Research mathematics · Working draft</p>'+
-         f'<nav epub:type="toc"><h2>Contents</h2><ol>{links}<li><a href="terms.xhtml">Glossary and subject index</a></li><li><a href="tasks.xhtml">Exercises and solutions</a></li><li><a href="index.xhtml">Lean declaration index</a></li></ol></nav>'+guide)
+         f'<nav epub:type="toc"><h2>Contents</h2><ol>{links}<li><a href="map.xhtml">Case studies and illustrations</a></li><li><a href="methods.xhtml">Results and proof methods</a></li><li><a href="terms.xhtml">Glossary and subject index</a></li><li><a href="tasks.xhtml">Exercises and solutions</a></li><li><a href="index.xhtml">Lean declaration index</a></li></ol></nav>'+cover_blurb)
     index={}
+    coded={}
     for i,(title,blocks) in enumerate(parts):
         article=f'<p class="label">F18 · {i:02} / 26</p><h1>{escape(chapter(i))}</h1>'
         exercise=None
         for j,(k,t) in enumerate(blocks):
             ids=f'id="s{i}-{j}"'
             if k=='code':
+                m=re.match(r'(?:theorem|lemma|def|inductive|abbrev) (\w+)',t)
+                if m:
+                    coded[m[1]]=i
+                    ids=f'id="lean-{m[1]}"'
                 m=re.match(r'(?:theorem|lemma) (\w+)',t)
                 if m:
                     ids=f'id="lean-{m[1]}"'
                     index[m[1]]=i
                 article+=f'<pre {ids}><code>{escape(t)}</code></pre>'
             elif k=='figure':
-                article+=f'<figure><img src="fig{i}.png" alt="{escape(figures.captions[i][1])}"/><figcaption>{escape(t)}</figcaption></figure>'
+                article+=f'<figure id="figure-{i}"><img src="fig{i}.png" alt="{escape(figures.captions[i][1])}"/><figcaption>{escape(t)}</figcaption></figure>'
             elif k=='heading':
+                mref=re.match(r'(?:Definition|Lemma|Theorem|Proposition|Corollary|Example|Application) (\d+\.\d+)\.',t)
+                if mref:ids=f'id="result-{mref[1]}"'
+                if t.startswith('Case study / '):ids=f'id="case-{i}"'
                 m=re.match(r'(Exercise|Workshop) (\d+\.\d+)',t)
                 if m:
                     exercise=m[2]
@@ -216,6 +284,18 @@ def digital(out):
         if i>0:nav.append(f'<a href="r{i-1}.xhtml">Previous</a>')
         if i+1<len(parts):nav.append(f'<a href="r{i+1}.xhtml">Next</a>')
         page('r'+str(i),chapter(i),article+'<nav>'+' · '.join(nav)+'</nav>')
+    page('map','Case studies and illustrations','<h1>Case studies and illustrations</h1><h2>Studies in proof and computation</h2><ul>'+
+         ''.join(f'<li><a href="r{i}.xhtml#case-{i}">{i}. {escape(t)}</a></li>' for i,t in studies.items())+
+         '</ul><h2>Illustrations</h2><ul>'+''.join(f'<li><a href="r{i}.xhtml#figure-{i}">{i}. {escape(t)}</a></li>' for i,(t,d) in sorted(figures.captions.items()))+
+         '</ul><p><a href="toc.xhtml">Contents</a></p>')
+    results='<h1>Results and proof methods</h1><p>'+escape(introguide)+'</p>'
+    for n,t in outline.items():
+        row=guide[n]
+        results+=f'<h2><a href="r{n.split(".")[0]}.xhtml#result-{n}">{escape(t)}</a></h2>'
+        results+='<p><em>'+escape(row['method'])+'.</em> '+escape(row['scope'])+'</p>'
+        if row['related']:
+            results+='<p>'+' · '.join(f'<a href="r{coded[nm]}.xhtml#lean-{nm}"><code>{nm}</code></a>' for nm in row['related'])+'</p>'
+    page('methods','Results and proof methods',results+'<p><a href="toc.xhtml">Contents</a></p>')
     page('terms','Glossary and subject index','<h1>Glossary and subject index</h1><dl>'+
         ''.join(f'<dt><a href="r{i}.xhtml">{escape(term)} · Chapter {i}</a></dt><dd>{escape(desc)}</dd>' for term,i,desc in glossary)+
         '</dl><p><a href="toc.xhtml">Contents</a></p>')
@@ -230,13 +310,23 @@ def digital(out):
                      (' properties="nav"' if k=='toc' else '')+'/>' for k in entries)
     manifest+=''.join(f'<item id="art{i}" href="{k}" media-type="image/png"'+
                       (' properties="cover-image"' if k=='cover.png' else '')+'/>' for i,k in enumerate(imgs))
+    navmap=''
+    for k,(fid,xhtml) in enumerate(list(entries.items())[1:],1):
+        title=ET.fromstring(xhtml).find('.//{*}title').text
+        navmap+=f'<navPoint id="pt{k}" playOrder="{k}"><navLabel><text>{escape(title)}</text></navLabel><content src="{fid}.xhtml"/></navPoint>'
+    ncx=f'''<?xml version="1.0" encoding="UTF-8"?>
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">
+<head><meta name="dtb:uid" content="urn:aitobit:math-books:F18:draft"/><meta name="dtb:depth" content="1"/>
+<meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head>
+<docTitle><text>{name}</text></docTitle><navMap>{navmap}</navMap></ncx>'''
+    manifest+='<item href="toc.ncx" id="ncx" media-type="application/x-dtbncx+xml"/>'
     spine=''.join(f'<itemref idref="{k}"/>' for k in entries)
     opf=f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">urn:aitobit:math-books:F18:draft</dc:identifier>
 <dc:language>en</dc:language><dc:title>{name}</dc:title><dc:creator>AItoBit</dc:creator>
 <meta property="dcterms:modified">2026-12-28T00:00:00Z</meta></metadata>
-<manifest>{manifest}<item id="css" href="book.css" media-type="text/css"/></manifest><spine>{spine}</spine></package>'''
+<manifest>{manifest}<item id="css" href="book.css" media-type="text/css"/></manifest><spine toc="ncx">{spine}</spine></package>'''
     container='''<?xml version="1.0" encoding="UTF-8"?>
 <container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles>
 <rootfile full-path="EPUB/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'''
@@ -249,6 +339,7 @@ def digital(out):
         put('META-INF/container.xml',container)
         put('EPUB/content.opf',opf)
         put('EPUB/book.css',CSS)
+        put('EPUB/toc.ncx',ncx)
         for k,s in entries.items():put('EPUB/'+k+'.xhtml',s)
         for k,b in imgs.items():put('EPUB/'+k,b)
     html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -299,7 +390,8 @@ def check_readers():
         assert z.testzip() is None
         assert z.namelist()[0]=='mimetype' and z.getinfo('mimetype').compress_type==ZIP_STORED
         assert z.read('mimetype')==b'application/epub+zip'
-        trees={k:ET.fromstring(z.read(k)) for k in z.namelist() if k.endswith(('.xhtml','.xml','.opf'))}
+        trees={k:ET.fromstring(z.read(k)) for k in z.namelist() if k.endswith(('.xhtml','.xml','.opf','.ncx'))}
+        assert len(trees["EPUB/toc.ncx"].findall(".//{*}navPoint"))==33
         for k,root in trees.items():
             ids=[e.get('id') for e in root.iter() if 'id' in e.attrib]
             assert len(ids)==len(set(ids))
@@ -330,7 +422,7 @@ def check_readers():
                 assert 15<x0<x1<p.rect.width-15 and 12<y0<y1<p.rect.height-12,(i,x0,y0,x1,y1)
             assert p.get_pixmap(matrix=fitz.Matrix(.65,.65)).width>300
         assert len(set(contents))==len(pdf)
-        assert count_links>=len(parts)+1+len(decls)+54
+        assert count_links>=len(parts)+1+len(decls)+2*len(exlist)+len(studies)+len(guide)
         whole=''.join(contents)
         cursor=0
         for block in expected:
@@ -347,6 +439,8 @@ def record():
     report=(D/'axioms.txt').read_text()
     assert hashlib.sha256(src.encode()).hexdigest() in report
     assert src==(ROOT/'MathBooks/Research/F18.lean').read_text()
+    assert sorted(studies)==list(range(1,len(parts)))
+    assert sorted(figures.captions)==sorted(fig_after)
     assert proof_index(D,write=True)==len(decls)
     pages=check_readers()
     proof_pages=dict(re.findall(r'\| \[(F18\.\w+)\].*?\| \[(\d+)\]',(D/'proofs.md').read_text()))
@@ -364,8 +458,9 @@ def record():
              'cubic_rows compare_small checkpoint_unit no_common_threshold overlap_indices parabolaDet_example '
              'veto disjoint_sections shadow_stack eventual_direction first_gap_height fifth_plateau '
              'unit_lift equality_obstruction tenth_budget cover_length unique_residue discriminant_examples '
-             'descend_absence rescale_iff imaginary_numerator moving_constant').split()
-    assert len(matches)==len(methods)==27 and set(methods)<=set(names)
+             'descend_absence escaping_maximum rescale_iff imaginary_numerator moving_constant finite_from_rows').split()
+    assert len(matches)==len(methods)==29 and set(methods)<=set(names)
+    assert len({m[1] for m in matches})==len(matches)==len({m[2] for m in matches})
     exercises=[]
     for i,(m,method) in enumerate(zip(matches,methods)):
         rest=src[m.end():matches[i+1].start() if i+1<len(matches) else len(src)]
@@ -373,17 +468,17 @@ def record():
         assert answer and 'Hint.' in rest[:answer.start()] and 'Level ' in rest[:answer.start()]
         exercises.append(dict(id=m[1],title=m[2],level=int(re.search(r'Level (\d)',rest)[1]),
             line=src.count('\n',0,m.start())+1,solution_line=src.count('\n',0,m.end()+answer.start())+1,
-            related_declaration='F18.'+method,match='partial or illustrative' if i in (0,3,4,9,17,22,25,26) else 'review required'))
+            related_declaration='F18.'+method,match='partial or illustrative' if i in (0,3,4,9,17,22,26,27) else 'review required'))
     items=[]
     for m in re.finditer(r'^### (Definition|Lemma|Theorem|Proposition|Corollary|Example|Application) (\d+\.\d+)\. (.*)$',src,re.M):
-        items.append(dict(id=m[2],title=m[3],category=m[1],line=src.count('\n',0,m.start())+1))
+        items.append(dict(id=m[2],title=m[3],category=m[1],guide=guide[m[2]],line=src.count('\n',0,m.start())+1))
     inventory=dict(results=results,exercises=exercises,numbered_text_items=items,
         chapters=[dict(number=i,title=t,headings=[v for k,v in bs if k=='heading']) for i,(t,bs) in enumerate(parts) if i],
-        glossary=glossary,figures=figures.captions,limitations='local_refs are syntactic references. See STATUS.md for additional informal obligations. Neither a complete obligation count nor semantic equivalence is asserted.')
+        case_studies=studies,glossary=glossary,figures=figures.captions,limitations='local_refs are syntactic references. See STATUS.md for additional informal obligations. Neither a complete obligation count nor semantic equivalence is asserted.')
     (D/'registry.json').write_text(json.dumps(inventory,ensure_ascii=False,indent=2)+'\n')
-    paths=['F18.'+s for s in ('lean','pdf','epub','html')]+['reading.md','glossary.tsv','layout.tex','figures.py','publish.py','registry.json','axioms.txt']
+    paths=['F18.'+s for s in ('lean','pdf','epub','html')]+['reading.md','studies.md','guide.tsv','glossary.tsv','layout.tex','figures.py','examples.py','check.py','publish.py','registry.json','axioms.txt']
     edition=dict(code='F18',title=name,status='draft',pdf_pages=pages,target_pdf_pages=400,
-                 chapters=len(parts)-1,declarations=len(decls),exercises=len(matches),figures=len(figures.captions),
+                 chapters=len(parts)-1,declarations=len(decls),exercises=len(matches),figures=len(figures.captions),case_studies=len(studies),
                  sha256={k:hashlib.sha256((D/k).read_bytes()).hexdigest() for k in paths})
     (D/'edition.json').write_text(json.dumps(edition,indent=2)+'\n')
     print('Registered',len(items),'numbered items,',len(results),'Lean results and',len(exercises),'solved exercises')

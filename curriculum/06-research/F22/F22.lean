@@ -3539,4 +3539,401 @@ theorem fejer_numbers :
     fejerRate C additiveHit χ 0 growing = 14 ∧
     fejerRate C additiveHit χ 0 (fun _ => 0) = 3 := by decide
 
+/-!
+## 26. Checking the local Fejér estimate
+
+### A nonexpansive step and an approximate fixed point
+
+A general extraction is only as useful as the hypotheses we can establish in a concrete problem. In Chapter 25 the least familiar input was the local estimate. How can it be proved when the iteration is given by a map f and the tests concern its residual?
+
+Begin with a scale at which two close links remain close at the same precision. Examples include the exact scale and agreement of observations through a specified number of digits. Such a scale satisfies the analogue of the ultrametric triangle inequality. Assume f preserves nearness at every level. We call this nonexpansiveness in the scale.
+
+Lemma 26.1. If p is near f(p) at level l, an orbit that comes near p at level l stays near it at all later dates.
+
+Proof. Induct from the time of entry. From closeness of the current point to p obtain closeness of the next point to f(p) by nonexpansiveness. Reverse the residual link and concatenate without loss. The level stays unchanged for an arbitrarily long iteration. A metric triangle inequality with a loss at each step would not justify this proof.
+-/
+
+def TransitiveScale {X : Type} (S : Scale X) : Prop :=
+  ∀ k a b c, S.near k a b → S.near k b c → S.near k a c
+
+def Nonexpansive {X : Type} (S : Scale X) (f : X → X) : Prop :=
+  ∀ k a b, S.near k a b → S.near k (f a) (f b)
+
+theorem preserve_ball {X : Type} {S : Scale X} {f : X → X}
+    (tr : TransitiveScale S) (ne : Nonexpansive S f)
+    (a p : X) (l n : Nat) (res : Residual S f l p)
+    (inside : S.near l (orbit f a n) p) (i : Nat) (le : n ≤ i) :
+    S.near l (orbit f a i) p := by
+  induction i with
+  | zero =>
+    have e : n = 0 := by omega
+    rw [e] at inside
+    exact inside
+  | succ i ih =>
+    by_cases e : n = i+1
+    · rw [e] at inside
+      exact inside
+    · exact tr l _ _ _ (ne l _ _ (ih (by omega))) (S.flip res)
+
+/-!
+### Two consequences at different strengths
+
+Proposition 26.2. The residual tests are nested. Under the preceding assumptions, χ(k,n,d) = k+1 gives local Fejér control on every orbit.
+
+Proof. Weaken a finer residual to obtain a coarser one. For the local estimate weaken the starting comparison by one level. The candidate passes precisely the residual test needed by the lemma at this level. The upper endpoint is never used. We have proved a stronger invariant than was requested.
+-/
+
+theorem residual_nested {X : Type} (S : Scale X) (f : X → X) :
+    Nested (Residual S f) := fun _ _ _ le h => S.weaken le h
+
+def fixedControl : Control := fun k _ _ => k+1
+
+theorem ultrametric_fejer {X : Type} {S : Scale X} {f : X → X}
+    (tr : TransitiveScale S) (ne : Nonexpansive S f) (a : X) :
+    Fejer S (orbit f a) (Residual S f) fixedControl := by
+  intro k n d p res start i l _
+  exact preserve_ball tr ne a p (k+1) n res
+    (S.weaken (Nat.le_succ _) start) i l
+
+/-!
+Theorem 26.3. Assume H supplies sufficiently late approximate fixed points along the orbit. A collision modulus now yields the schedule bound. In this special case H(k,0) already supplies a tail modulus, independently of the cover.
+
+Proof. The first conclusion follows by substitution into the general theorem. For the second, choose a date n by H(k,0) and put p equal to the orbit point at n. Reflexivity gives entry to the ball. Every later point stays there at level k. Any two points beyond H(k,0) can be joined through p with no loss. This direct argument exposes a substantial improvement. We only needed an approximate fixed point once at each level.
+
+Compare the roles of the approximate point in the two arguments. The general proof needed one point close to a possibly different earlier iterate. Here the point itself can serve as the starting iterate. Compactness had been paying for a comparison that reflexivity gives for free.
+-/
+
+theorem two_orbit_bounds {X : Type} {S : Scale X} {f : X → X}
+    {a : X} {H : Nat → Nat → Nat} {C : Record}
+    (tr : TransitiveScale S) (ne : Nonexpansive S f)
+    (hit : HitBound (Residual S f) (orbit f a) H)
+    (cover : CollisionMod S C) :
+    MetaRate S (orbit f a) (fejerRate C H fixedControl) ∧
+    Modulus S (orbit f a) (fun k => H k 0) := by
+  refine ⟨fejer_rate (residual_nested S f) hit (ultrametric_fejer tr ne a) cover, ?_⟩
+  intro k i j li lj
+  obtain ⟨n,_,u,res⟩ := hit k 0
+  have stay := preserve_ball tr ne a (orbit f a n) k n res (S.self _ _)
+  exact tr k _ _ _ (stay i (Nat.le_trans u li)) (S.flip (stay j (Nat.le_trans u lj)))
+
+/-!
+Exercise 26.4. On the exact scale, verify transitivity and nonexpansiveness for an arbitrary map. Can a nontrivial two-cycle satisfy the residual hitting assumption?
+
+Hint. The residual test on an exact scale is literal equality with the next point. Test the Boolean negation map.
+
+Solution. Transitivity is equality transitivity. Any function preserves equality by congruence. Negation has no Boolean fixed point, so an alleged hit at level zero yields a contradiction by inspecting the value reached at that date. Finiteness and nonexpansiveness alone do not buy even one residual hit.
+-/
+
+theorem exact_laws {X : Type} (f : X → X) :
+    TransitiveScale (exactScale X) ∧ Nonexpansive (exactScale X) f :=
+  ⟨fun _ _ _ _ e d => Eq.trans e d,fun _ _ _ e => congrArg f e⟩
+
+theorem cycle_misses (H : Nat → Nat → Nat) :
+    ¬ HitBound (Residual (exactScale Bool) Bool.not) (orbit Bool.not true) H := by
+  intro hit
+  obtain ⟨i,_,_,e⟩ := hit 0 0
+  change orbit Bool.not true i = Bool.not (orbit Bool.not true i) at e
+  cases h : orbit Bool.not true i <;> simp [h] at e
+
+/-!
+Exercise 26.5. Prove that every contracting step is nonexpansive. Which of the two orbit bounds above can be recovered for a contraction even if the scale lacks transitivity?
+
+Hint. Forget one digit after applying the step. For the second question recall the direct orbit argument.
+
+Solution. The step delivers precision k+1 from k and weakening gives k. On a bounded scale the direct contraction proof of Chapter 20 gives a tail modulus and hence a metastability rate without any covering estimate. It is the rate k itself. This conclusion does not assert that every possible hitting bound works unchanged on a general scale.
+-/
+
+theorem contraction_comparison {X : Type} {S : Scale X} {f : X → X}
+    (base : BoundedScale S) (step : Contracting S f) (a : X) :
+    Nonexpansive S f ∧ Modulus S (orbit f a) (fun k => k) ∧
+    MetaRate S (orbit f a) (fun k _ => k) :=
+  ⟨fun k p q e => S.weaken (Nat.le_succ _) (step k p q e),
+    orbit_modulus base step a,ignore_time (orbit_modulus base step a)⟩
+
+/-!
+## 27. An infinite example made of digits
+
+### Building the space
+
+Take an infinite line of switches. Reading a switch costs one unit. Two configurations agree at precision k if the first k switches have the same settings in both. We index switches from zero, so precision zero asks for no reading. An observer interested in position 37 needs precision 38.
+
+The model is useful for three reasons. It has infinitely many different points. It allows completely explicit covering numbers, despite this infinitude. Finally a fixed point can be constructed one digit at a time. The same example will test the roles of completeness, covering and computability in the previous chapters.
+
+Definition 27.1. A stream is a function from the natural numbers to Boolean values. Prefix agreement at k is pointwise equality at indices strictly below k.
+
+Proposition 27.2. Prefix agreement is a bounded, separating, transitive scale.
+
+Proof. Equality at each coordinate gives reflexivity, reversal and transitivity. To weaken accuracy restrict to a shorter prefix. The two-link scale rule follows by comparing both links at each coordinate in the shorter prefix. At level zero the set of required coordinates is empty. For separation choose accuracy i+1 to obtain equality at any specified coordinate i and apply function extensionality.
+-/
+
+abbrev Stream := Nat → Bool
+
+def AgreeDigits (k : Nat) (x y : Stream) : Prop :=
+  ∀ i, i < k → x i = y i
+
+def digits : Scale Stream where
+  near := AgreeDigits
+  self := fun _ _ _ _ => rfl
+  flip := fun h i l => (h i l).symm
+  weaken := fun le h i l => h i (Nat.lt_of_lt_of_le l le)
+  join := fun h d i l =>
+    (h i (Nat.lt_succ_of_lt l)).trans (d i (Nat.lt_succ_of_lt l))
+
+theorem digits_bounded : BoundedScale digits := by
+  intro a b i h
+  omega
+
+theorem digits_trans : TransitiveScale digits :=
+  fun _ _ _ _ e d i l => (e i l).trans (d i l)
+
+theorem digits_separate : Separates digits := by
+  intro a b h
+  funext i
+  exact h (i+1) i (Nat.lt_succ_self _)
+
+/-!
+### Constructing the limit without choosing a subsequence
+
+Theorem 27.3. Given a sequence x of streams with Cauchy modulus M, define p(i) to be the i-th digit of x at time M(i+1). Then x converges to p with the same modulus M. In particular the scale is fast complete.
+
+Proof. Fix k, a date n ≥ M(k) and a coordinate i < k. We want to compare x(n) with x(M(i+1)) at coordinate i. There is a small trap. The modulus need not be nondecreasing. Instead choose the later of M(k) and M(i+1) as an intermediate date. The comparison at precision k reaches that date from n, and the comparison at i+1 reaches the defining date for p(i). Transitivity of equality at the single digit finishes the proof.
+
+Figure 13. The third digit uses accuracy three. Even if its entry date is later than the entry date for accuracy five, one common later reading links the two tests. Both tests include coordinate two.
+-/
+
+def diagonalStream (x : Nat → Stream) (M : Record) : Stream :=
+  fun i => x (M (i+1)) i
+
+theorem stream_limit {x : Nat → Stream} {M : Record} (h : Modulus digits x M) :
+    ConvergesBy digits x (diagonalStream x M) M := by
+  intro k n le i lt
+  let t := max (M k) (M (i+1))
+  have a := h k n t le (Nat.le_max_left _ _)
+  have b := h (i+1) t (M (i+1)) (Nat.le_max_right _ _) (Nat.le_refl _)
+  exact (a i lt).trans (b i (Nat.lt_succ_self _))
+
+theorem digits_complete : FastComplete digits := by
+  intro x h
+  exact ⟨diagonalStream x (fun k => k), fun k => ⟨k,stream_limit h k⟩⟩
+
+/-!
+### An operator with a visible answer
+
+Let prepend(b,x) write b in the first position and move every old switch one place to the right. The operation cannot read an old digit until the output request has passed position zero. It is therefore a contraction. Starting with all switches off and repeatedly inserting an on switch, a front of ones advances one place per step. No finite iterate is the limiting stream. There is no conflict with convergence because every fixed finite prefix eventually agrees.
+
+Example 27.4. Prepending a fixed digit contracts the prefix scale. Its unique fixed point is the constant stream of that digit, approached from every initial stream with the identity modulus.
+
+Proof. Separate coordinate zero from a successor coordinate. Zero always agrees. At a successor use the previous coordinate of the inputs. Prepending to the constant stream preserves that stream by inspection. The uniqueness and speed conclusions now follow from Chapter 20.
+-/
+
+def prepend (b : Bool) (x : Stream) : Stream
+  | 0 => b
+  | i+1 => x i
+
+theorem prepend_step (b : Bool) : Contracting digits (prepend b) := by
+  intro k a c h i l
+  cases i with
+  | zero => rfl
+  | succ j => exact h j (by omega)
+
+theorem prepend_fixed (b : Bool) : prepend b (fun _ => b) = (fun _ => b) := by
+  funext i
+  cases i <;> rfl
+
+theorem prepend_limit (b : Bool) (x : Stream) :
+    ConvergesBy digits (orbit (prepend b) x) (fun _ => b) (fun k => k) ∧
+    ∀ p, prepend b p = p → (fun _ => b) = p :=
+  ⟨fixed_speed digits_bounded (prepend_step b) x _ (prepend_fixed b),
+   fun _ h => fixed_unique digits_bounded digits_separate
+     (prepend_step b) (prepend_fixed b) h⟩
+
+/-!
+Exercise 27.5. Show that the identity modulus is optimal for the orbit inserting true into the constantly false seed. In particular no finite iterate is the limit.
+
+Hint. Read the switch just beyond the advancing front.
+
+Solution. At time n the switch with index n is still false. This is true initially and the recursion for prepending turns the successor claim into the previous one. Accuracy k at a date n < k would compare this very switch with true. An equality of the entire streams gives the same impossible comparison.
+-/
+
+def front : Nat → Stream := orbit (prepend true) (fun _ => false)
+
+theorem next_false (n : Nat) : front n n = false := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact ih
+
+theorem optimal_digits (n k : Nat) (l : n < k) :
+    ¬ digits.near k (front n) (fun _ => true) ∧ front n ≠ (fun _ => true) := by
+  have bad : front n n ≠ true := by simp [next_false]
+  exact ⟨fun h => bad (h n l),fun e => bad (congrFun e n)⟩
+
+/-!
+Exercise 27.6. Remove the first digit instead. Derive a precision requirement for this operation, and exhibit a failure of nonexpansiveness.
+
+Hint. An output request for the first k positions reaches input position k.
+
+Solution. Asking for k+1 input digits covers every requested successor coordinate. For failure at level one take two streams beginning with false and followed respectively by constant false and constant true. Deletion exposes the disagreement at the very first coordinate.
+-/
+
+def deleteHead (x : Stream) : Stream := fun i => x (i+1)
+
+theorem deletion_price :
+    UniformMap digits digits deleteHead (fun k => k+1) ∧
+    ¬ Nonexpansive digits deleteHead := by
+  constructor
+  · intro k a b h i l
+    exact h (i+1) (by omega)
+  · intro ne
+    let a : Stream := fun _ => false
+    let b := prepend false (fun _ => true)
+    have e : digits.near 1 a b := by
+      intro i l
+      rw [show i = 0 by omega]
+      rfl
+    have v : false = true := ne 1 a b e 0 (by decide)
+    cases v
+
+/-!
+## 28. Pricing finite information
+
+### Naming a prefix with one natural number
+
+For the stream of Chapter 27 choose a prefix length k. Reading it gives one of two possibilities at every position. A binary label for that prefix supplies a concrete instance of the codebook used earlier. We build the label by reading from left to right, doubling the accumulated value and adding the next digit. In particular, leading zero digits matter to the interpretation even though the integer label discards them. The length must be supplied separately.
+
+Definition 28.1. The label of the empty prefix is zero. Append a false digit by doubling the label and a true digit by doubling and adding one.
+
+Lemma 28.2. The label at length k is strictly below 2 to the power k. Labels agree at that length exactly when all k digits agree.
+
+Proof. At each successor the largest new label is twice the old maximum plus one, still strictly below twice its old upper bound. To recover a prefix from equal labels, distinguish the two possible last digits of each. Unequal last digits give unequal parities. Equal ones allow cancellation and division by two. The induction hypothesis handles the earlier digits. Conversely two agreeing prefixes have the same shorter label and the same last digit. Append them.
+
+The label two has different meanings at lengths two and three. The respective readings are true then false, and false then true then false. Equating those labels would not justify even one common digit. The specific length in the soundness statement prevents this mistake.
+-/
+
+def bitVal (b : Bool) : Nat := if b then 1 else 0
+
+def labelOf (x : Stream) : Record
+  | 0 => 0
+  | k+1 => 2 * labelOf x k + bitVal (x k)
+
+theorem label_range (x : Stream) (k : Nat) : labelOf x k < 2^k := by
+  induction k with
+  | zero => simp [labelOf]
+  | succ k ih =>
+    rw [labelOf,Nat.pow_succ]
+    unfold bitVal
+    split <;> omega
+
+theorem last_bit {a b : Nat} {p q : Bool}
+    (e : 2*a + bitVal p = 2*b + bitVal q) : a = b ∧ p = q := by
+  cases p <;> cases q <;> simp [bitVal] at * <;> omega
+
+theorem label_exact (x y : Stream) (k : Nat) :
+    labelOf x k = labelOf y k ↔ AgreeDigits k x y := by
+  induction k with
+  | zero =>
+    constructor
+    · intro _ i h
+      omega
+    · intro _
+      rfl
+  | succ k ih =>
+    rw [labelOf,labelOf]
+    constructor
+    · intro e i l
+      obtain ⟨same,bit⟩ := last_bit e
+      by_cases eq : i = k
+      · rw [eq]
+        exact bit
+      · exact ih.mp same i (by omega)
+    · intro h
+      have d := ih.mpr (fun i l => h i (by omega))
+      rw [d,h k (Nat.lt_succ_self k)]
+
+/-!
+### Sampling an arbitrary family
+
+Theorem 28.3. Any list of 2 to the power k plus one streams contains an ordered pair of distinct positions whose streams agree on their first k digits. The comparison requires no knowledge of digits beyond k−1.
+
+Proof. Package the computed labels as a codebook. Apply the pair theorem. The recursion for the labels at k uses only smaller indices, as also confirmed by the reverse direction of the label lemma. The bound counts positions in the sample. Each position may separately require k switch observations to obtain its label.
+
+An implementation which recomputes each label every time a pair is tested may make many more observations. Storing one label per position before the pair search caps the number of digit reads at the number of positions times k. This last statement describes a proposed implementation, not an operation count for Lean evaluation.
+-/
+
+def streamBook : Codebook digits where
+  quota := fun k => 2^k
+  color := fun k x => labelOf x k
+  limit := fun k x => label_range x k
+  sound := fun k x y => (label_exact x y k).mp
+
+theorem stream_cover : CollisionMod digits (fun k => 2^k) :=
+  quota_mod streamBook
+
+theorem stream_search (x : Nat → Stream) (k : Nat) :
+    let p := closePair streamBook k x
+    p.1 < p.2 ∧ p.2 ≤ 2^k ∧ AgreeDigits k (x p.1) (x p.2) :=
+  close_pair_spec streamBook k x
+
+/-!
+### Recovering a concrete estimate from the general theorem
+
+Example 28.4. Apply the Fejér theorem to prepending true with its residual tests. The hitting estimate can take the larger of the requested precision and the starting date. Use collision quota 2 to the power k at level k. What is the bound for requested precision one?
+
+The demand is constantly two. The collision request is at precision three, so its quota is eight. The first ceiling is two, then each advance adds one. The seventh ceiling is eight. Direct comparison to the fixed point, or the orbit modulus, gives a tail estimate of one. This experiment separates the cost of the general reduction from the intrinsic cost of the problem.
+-/
+
+def instantHit (l a : Nat) : Nat := max l a
+
+theorem prefix_fejer (x : Stream) :
+    MetaRate digits (orbit (prepend true) x)
+      (fejerRate (fun k => 2^k) instantHit fixedControl) := by
+  have ne := (contraction_comparison digits_bounded (prepend_step true) x).1
+  apply fejer_rate (residual_nested digits (prepend true)) _
+    (ultrametric_fejer digits_trans ne x) stream_cover
+  intro l a
+  exact ⟨max l a, Nat.le_max_right _ _, Nat.le_refl _,
+    approximate_fixed digits_bounded (prepend_step true) x l _ (Nat.le_max_left _ _)⟩
+
+theorem price_one (g : Record) :
+    fejerRate (fun k => 2^k) instantHit fixedControl 1 g = 8 := by
+  rfl
+
+/-!
+Exercise 28.5. On the advancing front, compute the first four labels at length two and the pair returned by the bounded search using quota four. Why is a repetition forced particularly early?
+
+Hint. The search scans from the largest index. The front stops changing within the observed prefix after only two steps.
+
+Solution. The labels at times zero through three are zero, two, three, three. At time four the label is still three. The implementation takes the largest right endpoint admitting a mate, then the largest earlier mate. It therefore returns positions three and four, although two and three also work.
+-/
+
+theorem front_pair :
+    [0,1,2,3].map (fun i => labelOf (front i) 2) = [0,2,3,3] ∧
+      closePair streamBook 2 front = (3,4) := by decide
+
+/-!
+Exercise 28.6. Replace each digit of a stream by the opposite digit. Find a modulus in both directions and prove that the operation is its own inverse. Does the original collision quota still work for the transformed sample?
+
+Hint. A bitwise operation reads the same coordinate it writes.
+
+Solution. Agreement of input bits implies agreement after negation. Double negation on Boolean values is the identity, so the same requirement k also works backwards. The cover proof applies to every sample, and in particular to the transformed one. The same pair of positions that worked before transformation still works.
+-/
+
+def complementDigits (x : Stream) : Stream := fun i => !(x i)
+
+theorem complement_involution (x : Stream) :
+    complementDigits (complementDigits x) = x := by
+  funext i
+  simp [complementDigits]
+
+theorem complement_near (k : Nat) (x y : Stream) :
+    digits.near k (complementDigits x) (complementDigits y) ↔
+      digits.near k x y := by
+  have ne : Nonexpansive digits complementDigits :=
+    fun _ _ _ h i l => congrArg Bool.not (h i l)
+  constructor
+  · intro h
+    have v := ne k _ _ h
+    rw [complement_involution,complement_involution] at v
+    exact v
+  · exact ne k x y
+
 end F22

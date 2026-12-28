@@ -129,11 +129,20 @@ def graduate_shelf(editions):
             f'<a href="{escape(href, quote=True)}">{label}</a>'
             for label, href in links.items()
         )
+        draft = ""
+        if edition["code"] == "F8":
+            draft_links = curriculum.model_theory_draft_links("../")
+            draft_downloads = "".join(
+                f'<a href="{escape(href, quote=True)}" aria-label="Opening manuscript · {label}">{label}</a>'
+                for label, href in draft_links.items()
+            )
+            draft = ('<h4>Opening manuscript (draft)</h4>'
+                     f'<div class="links">{draft_downloads}</div>')
         articles.append(
             f'<article><h3><a href="{escape(links["Read"], quote=True)}">'
             f'{edition["code"]} · {title}</a></h3>'
             f'<p class="count">{escape(edition["status"])} · {edition["pages"]} PDF pages</p>'
-            f'<div class="links">{downloads}</div></article>'
+            f'<div class="links">{downloads}</div>{draft}</article>'
         )
     if not articles:
         return ""

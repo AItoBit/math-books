@@ -160,6 +160,15 @@ def graduate_editions(root, base="../"):
     return [registered[code] for code in volumes if code in registered]
 
 
+def model_theory_draft_links(site_root):
+    return {
+        "Verso": site_root + "MathBooks/ModelTheory/",
+        "PDF": site_root + "books/ModelTheory.pdf",
+        "EPUB": site_root + "books/ModelTheory.epub",
+        "Lean": "https://github.com/AItoBit/math-books/blob/main/MathBooks/ModelTheory.lean",
+    }
+
+
 def render(root, books, slug, base="../"):
     data = load(root, books)
     for group in ("volumes", "projects"):
@@ -168,6 +177,20 @@ def render(root, books, slug, base="../"):
     for module, title in data["books"].items():
         links = editions(module, slug, base)
         data["books"][module] = dict(title=title, href=links["Read"], editions=links)
+    site_root = base.removesuffix("read/") if base.endswith("/read/") else base + "../"
+    for edition in graduate_editions(root, site_root):
+        code = edition["code"]
+        key = f"graduate-{code}"
+        links = edition["links"]
+        data["books"][key] = dict(title=edition["title"] + " · " + edition["status"],
+                                  href=links["Read"], editions=links)
+        data["volumes"][code]["books"].append(key)
+        if code == "F8":
+            draft = model_theory_draft_links(site_root)
+            draft_key = "graduate-F8-draft"
+            data["books"][draft_key] = dict(title=edition["title"] + " · opening manuscript (draft)",
+                                            href=draft["Verso"], editions=draft)
+            data["volumes"][code]["books"].append(draft_key)
     template = (root / "web/curriculum.html").read_text(encoding="utf-8")
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     return template.replace("@@HOME@@", escape(base, quote=True)).replace("@@DATA@@", body)

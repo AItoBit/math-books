@@ -5057,4 +5057,118 @@ theorem wasteful_rate :
   exact ⟨fun _ _ _ _ _ => rfl,fun _ _ => ⟨0,Nat.zero_le _,fun _ _ _ _ _ _ => rfl⟩,
     fun B => ⟨B+1,Nat.lt_succ_self _⟩⟩
 
+/-!
+### Coda · Reading a proof for its data
+
+Imagine a collaborator sends the following outline. A decreasing energy gives approximate solutions. Compactness gives a convergent subsequence. A Fejér inequality forces convergence of the full sequence. The collaborator needs to know how many steps of a computation to budget for a numerical experiment.
+
+Begin by writing down what the experiment can certify. If it knows an exact solution and can compare to it, a distance estimate may be appropriate. More often the exact solution is the unknown of the experiment. It may still be possible to check that a residual is small. The statement that a point has small residual and the statement that it is near a solution deserve separate lines. Chapter 19 gave an example where a distinguished exact solution exists and competitors escape every bounded region while passing increasingly accurate tests. Substituting distance to the solution for the residual would change the problem.
+
+If the request concerns stability of the iterates, ask about the observation horizon. In a simulation a fixed number of future readings might suffice. Then Exercise 29.4 offers a short route which bypasses the cover. In another experiment the chosen starting index is itself the scale of the next observation. A request for every pair of readings from n through 2n has duration n. Now a fixed cap is unavailable. It would be circular to use a cap equal to an unknown successful date. Chapter 25 gives a construction that permits the duration to be evaluated only at previously bounded arguments.
+
+Next annotate each sentence of the outline with a numerical question. For the energy argument, how much loss follows a failure? Is every step charged? If many steps have zero charge, a total energy bound alone leaves the time between charges open. One possible answer is a divergence rate as in Chapter 21. Another is a bound on the number of indices skipped before a charged step. These answers are measured in different units. The first is a length sufficient to collect a given mass, while the second is a delay before a single payment.
+
+For the compactness step, inspect what the next line of the argument actually consumes. A common use is to get one point near another. The list of candidates prepared in Chapter 24 is designed to make every later sample sufficiently accurate for the earlier samples. It is only because of that preparation that an arbitrary collision in the list is useful. Sending a raw segment of the original orbit to a cover could produce a pair which has nothing to do with approximate solutions.
+
+For the Fejér step, copy the precise inequality, including its domain. An estimate valid only at exact solutions cannot be applied to the candidate list. Look for a proof that can tolerate an approximate point. The orbit calculation developed in Chapters 29 and 30 is an illustration of how to do this. Keep the estimate on two moving points separate from the estimate on the drift of the candidate. They use different inputs. Only the drift depends on how long the experiment will last.
+
+At the end of this process write the candidate rate on a clean sheet. Circle every symbol that still refers to the actual orbit. If a symbol remains because the initial energy varies, the correct statement may be uniform over a ball of bounded initial energy. If it remains because a center was selected from an unknown cover, ask whether the proof used anything beyond a bound on the number of centers. If a rate is supplied for a class of spaces, identify which of its arguments vary from space to space. The word uniform has meaning only after this list is fixed.
+
+### A proof-theoretic reading of the calculation
+
+There are three kinds of explanation for a rate in this volume. The first gives explicit mathematics. A potential descends, a sample repeats, or a finite search stops. The second accounts for the order of data. One map turns a proposed solution into the next proposal, while another turns a later objection into an earlier obligation. The third concerns systematic translation of proofs in formal systems. It asks in advance which parameters can remain in a bound extracted from an entire class of arguments.
+
+The first two kinds have been developed through examples here. To move to the third, begin with the issue of logical form. In the simplest pattern the target is a claim that for each input x there is an integer n passing a decidable test. An upper bound and a procedure to decide the test already give an integer by finite search. Change the target so that a proposed n must pass an infinite family of tests. A numerical bound on n no longer supplies a decision procedure for each candidate. The apparent similarity of the two sentences hides a change in the work performed by the witness.
+
+The no-counterexample interpretation suggests asking how a challenge could refute a proposed answer. In the finite window problem a challenge can be a duration function. At each proposed date the opponent names how much future behavior should be defended. The resulting order is universal in the challenger, existential in the responding date. For a fixed input classical equivalence can recover a qualitative conclusion. The data of a uniform bound can nevertheless be different. Theorem 36.1 shows how removing the challenge from the bound can silently demand the strength of a tail estimate.
+
+In a functional interpretation, start with statements already presented as relations between witnesses and challenges. The clause for implication used in Chapter 7 does two jobs. It builds the positive witness of the conclusion. It also decides which challenge to submit to the premise. Keeping just the positive map can make an argument look computationally simpler by discarding the work of making it correct. The two jobs interact when a premise is used more than once. Chapter 8 isolates the issue by asking for a single challenge which protects two uses. A maximum is available in ordered examples. Elsewhere testing one obligation may be necessary. For formulas whose matrices are not decidable that last operation would need its own justification.
+
+A negative translation is relevant when the source is classical. An interpretation designed for an intuitionistic proof cannot simply be applied to every classical inference without explanation. Chapter 9 looked at the last step in a small setting. A double negation can be removed for a decidable proposition and a bounded search can make a particular existential statement decidable. In a larger theory one must specify the translation of formulas, prove that axioms are respected, prove the rules sound under the translation and identify the computational type of the extracted terms. Those are substantive metatheorems. The logical exercises in this book describe components a reader can recognize inside such proofs.
+
+Majorization is a second step that often follows extraction. An extracted term can use an object in ways that the user cannot evaluate. A second term can bound its numerical behavior using less information. Chapter 10 used a prefix maximum to dominate argument shifts at the first function type. At higher types the comparison has to say how related inputs are sent to related outputs. An assertion of monotonicity on one chosen input is insufficient. For analytic types a suitable comparison may also carry information such as the distance from a designated base point. These choices are part of the formulation of a metatheorem. They determine what kind of uniformity a corollary can inherit.
+
+The dialogue calculation in Chapter 33 gives a useful rehearsal for reading a soundness proof. Its syntax is small enough to enumerate every constructor. Its interpretation gives the run on an arbitrary stream. Its two bounding operations are defined on the same syntax. The correctness statements are proved by induction over all possible trees. This explains the force of the word systematic in proof mining. Having the derivation available supplies structure that may be invisible in a bare statement about input and output.
+
+### Comparing bounds in a seminar
+
+A useful seminar presentation of a paper has three boards. On the first put the original theorem and its precise hypotheses. On the second put the extracted statement with every bound named and every parameter typed. On the third put one instance small enough to compute. Leave room under each board for a failure caused by removing one hypothesis.
+
+For the first board of the orbit example, decide whether the map has a fixed point, whether the space is complete and whether it is totally bounded. These hypotheses answer different questions. The Cauchy statement at the end of Chapter 30 is phrased in a scale and asks for explicit covering and hitting data. An exact fixed point is absent from that statement. Completeness enters the fixed point construction of Chapter 20 at one specific line. The two results have different outputs. One cannot infer from the absence of completeness in a window estimate that there is an actual limit in the space.
+
+For the second board, write the arguments in the order they become known. Start with k and g. Determine the cover quota at level k+2. The quota fixes the number of advances. In a single advance the current ceiling determines the range of earlier dates, hence a finite maximum of demands. That maximum is fed to the hitting estimate together with the next eligible date. At no point does evaluation of the rate query a precomputed list of successful candidate dates. The distinction between the proof of the bound and its evaluation is now visible to the audience.
+
+For the third board use the prefix example. Calculate one collision with the small label search. Then erase the observed colors and repeat the numerical calculation with only their quota. Finally compare with the orbit proof for a contracting map. The three calculations provide different evidence. The first identifies a pair, the second bounds a start before evaluating the orbit, and the third exploits a stronger hypothesis to dispense with the cover. A fair comparison states which inputs are held constant.
+
+To test improvement claims, keep a list of operations that can reverse an inequality. Replacing a duration by a larger duration moves the next address of a walk. Replacing an accuracy request by a stronger one changes the argument to a hitting bound. Replacing a selected witness by a numerical ceiling loses any special property of that witness beyond its size. Whenever an argument does one of these things, identify the monotonicity law, maximum or separate invariant that repairs it.
+
+There is also a difference between simplifying a formula and improving an estimate in practice. A prefix maximum may make a proof compositional while requiring many evaluations of the original function. A general schedule may return a compact expression whose numerical value is enormous. The number of nested iterations, the largest observation address, the amount of storage and the count of oracle calls measure different aspects of cost. A reader planning a computation should ask for the one relevant to the application.
+
+### Four directions for further investigation
+
+The following are seminar projects. They are invitations to investigate variants of the arguments. They carry no claim that a problem is open in the literature.
+
+Project A. Replace the path of consecutive links in Chapter 30 by links with different available precisions. A bracketing is legal if the precision remaining at the two children of every join suffices for the advertised parent precision. Compare a balanced bracketing and a bracketing that keeps a single low-precision link near the root. A useful first experiment records, for each interval of links, the best level obtainable from its possible last splits. State precisely what information the calculation needs about the individual links. Compare it to a bound based on the weakest link.
+
+Project B. For histories of falling records, allow each history to carry its own integer weight and its own initial budget. Decide whether the exceptional allowance should count the number of histories or their weight. Compare paying for a complete repeated row with paying its weight directly in a column calculation. The finite table argument suggests an expression for the bound. The mathematical work is to formulate it and prove that it corresponds to the proposed sampling convention, especially when zero weights occur.
+
+Project C. In the dialogue chapter the ceiling scan visits unreachable leaves. Design a traversal carrying the partial assignment imposed by earlier queries. When a query has already been answered on the current branch, descend only into the consistent subtree. Describe how an assignment on the visited addresses can be extended to a stream. The target is a procedure returning a stream realizing the largest reachable answer. Compare the time needed to find the exact maximum with the time needed for the original structural bound.
+
+Project D. Return to the delayed recorder. For a fixed challenge we minimized a single endpoint when the height was at most one. With two possible drops a would-be opponent has to place at most two changes so that every proposed window sees one of them. Study the resulting problem of meeting finite families of intervals. Include singletons carefully because a duration-zero request is always quiet. Distinguish a lower bound against a particular walk from a lower bound against every choice of a successful date. This is a useful problem on which to practice stating the game before optimizing a strategy.
+
+### Reading routes and notation
+
+For a first reading in analysis, work Chapters 1 through 4 before Chapter 16. Use one sequence, one accuracy and one duration function throughout the comparison. Then read Chapters 17 through 21, followed by Chapters 23 through 26. Consult Chapter 10 for the finite maximum and Chapter 22 for the collision proof. The nonexpansive calculations in Chapters 29 and 30 are the natural stopping point for this route.
+
+For a first reading in logic, begin with Chapters 6 through 10 after the recorder example. Compare the challenge maps in Chapter 7 with the prefix calculations of Chapter 12. Read Chapters 33 through 36 together. Return to Chapter 25 and identify which choices survive in the numerical result. The distinction between a proof with a given finite syntax and a statement about every infinite input is especially important here.
+
+For a computational reading, begin by tracing the recursion in Chapters 2 and 3 on paper. Compare first-success and last-success search in Chapters 4 and 9. Continue with the adversarial record of Chapter 11 and the pair search in Chapter 22. Then run the small stream and risk examples of Chapters 28 and 32. To test a modified algorithm, preserve its original specification long enough to see whether the new program still proves the same claim.
+
+The symbols change roles with the problem. In the recorder calculation b measures integer credit, a is an initial date, g is a duration function and n is a proposed start. The absolute endpoint is reach(g,n). The walk index counts comparisons already passed over. In the scale calculations k is the requested output precision and l often denotes a test level at the input. A larger number means a stricter precision requirement. A larger date need not mean a longer duration.
+
+The principal bounding objects have different argument lists. A modulus M reads a precision. A rate F reads both a precision and a duration function. A hitting bound H reads a test level and a starting date. A collision modulus C reads a precision and counts the largest allowed sample index, starting from zero. A local control χ reads a precision, a date and a duration. To follow an application, keep their argument lists visible while expanding one definition at a time.
+
+The Lean section of each problem can be used as a statement check. Compare the variables after the theorem name with the data in the question. Braces indicate implicit arguments which Lean may infer from later data. The declaration after the final colon specifies what is proved. The term after the definition sign is the proof, sometimes given as a sequence of tactics. In a conjunction the projections numbered one and two recover the left and right components. An existential witness introduced by a proof term belongs to the logical statement. To evaluate a calculation, use the corresponding function definition with numerical inputs.
+
+### Annotated bibliography
+
+Ulrich Kohlenbach and Paulo B. Oliva. Proof Mining: A Systematic Way of Analysing Proofs in Mathematics. BRICS Report Series 9(31), 2002. DOI 10.7146/brics.v9i31.21746.
+
+Start with this survey for the questions that motivate the subject. While reading its examples, mark the qualitative existence statement, the quantitative result and the additional information supplied to the extraction. Compare those three entries with the data in Chapters 1 and 19. The survey supplies context for the method. The recorder and stream calculations in this volume have their own specifications.
+
+Ulrich Kohlenbach. Applied Proof Theory: Proof Interpretations and their Use in Mathematics. Springer, 2008. DOI 10.1007/978-3-540-77533-1.
+
+Use the monograph for formal treatments of proof interpretations, majorization and the logical background to applications in analysis. Our witness and challenge calculus isolates a few operations one can study separately. When moving to the full theory, check the formal language, the class of formulas interpreted and the principles available in the target system. These determine what a soundness result actually asserts.
+
+Philipp Gerhardy and Ulrich Kohlenbach. General Logical Metatheorems for Functional Analysis. BRICS Report Series 12(21), 2005. DOI 10.7146/brics.v12i21.21887.
+
+This is the next step after the discussion of uniformity. Compare the parameters of an analytic statement with the quantities on which an extracted bound is permitted to depend. Pay particular attention to how objects in a mathematical space are represented. A bare assertion that all inputs are bounded does not describe the relevant majorization relation.
+
+Jeremy Avigad, Philipp Gerhardy and Henry Towsner. Local stability of ergodic averages. Preprint, first submitted 2007. arXiv 0706.1512.
+
+Read this as an application of local stability in analysis. Set out the observation interval in the authors’ notation before translating it into a start and a duration. The ergodic averages require analytic estimates beyond the elementary falling records used in the opening chapters. The paper is an opportunity to see which features of the logical reformulation persist when elementary monotonicity is unavailable.
+
+Jeremy Avigad and Jason Rute. Oscillation and the mean ergodic theorem for uniformly convex Banach spaces. Preprint, 2012. arXiv 1203.4124.
+
+Compare the treatment of oscillations with the abstract event chains in Chapter 13. In a fluctuation count, which indices are compared, whether the indices are strictly ordered and which scale defines a fluctuation all affect the translation to a window statement. The geometric estimates responsible for bounds in uniformly convex spaces are additional mathematics beyond the chain lemma.
+
+Ulrich Kohlenbach, Laurențiu Leuștean and Adriana Nicolae. Quantitative results on Fejér monotone sequences. Preprint, 2014, revised 2015. arXiv 1412.5563.
+
+This is the central comparison for Chapters 23 through 26. Locate the quantitative forms of total boundedness, approximate solution data and the Fejér condition. Translate the precision convention before comparing numerical bounds. Our schedule treats a specialized two-link scale and a particular sufficient local estimate. The more general hypotheses and applications of the paper are independent reading.
+
+Liviu Păunescu and Andrei Sipoş. A proof-theoretic metatheorem for tracial von Neumann algebras. Preprint, 2022. arXiv 2209.01797.
+
+For a research seminar, use this as a case study in changing the mathematical structures handled by a metatheorem. First identify the objects that must be represented. Then separate the requirements of the representation from the form of the theorem to which extraction applies. The specialized operator algebra background is unnecessary for the proofs in this book.
+
+Morenikeji Neri and Thomas Powell. A quantitative Robbins-Siegmund theorem. Preprint, 2024, revised 2025. arXiv 2410.15986.
+
+Read after the chapters on error reserves and finite probability. The comparison is instructive precisely because a counting argument on a finite notebook does not establish a result for general stochastic processes. Look for the way probabilistic information enters the hypotheses, the order of the accuracy and exceptional probability parameters, and the kind of quantitative conclusion that is obtained.
+
+### Returning to the laboratory
+
+The recorder is still running. We have learned enough to give the engineer several answers. If she needs a date after which there will never be a change, the single delayed drop explains why a fixed observation budget can fail. If she has a finite calibration request, the walk supplies a deadline and the search supplies a certificate. If temporary errors are permitted, their unspent allowance belongs in the calculation. If many histories must be served together, the permitted number of exceptions changes the price.
+
+The most informative line in that answer may be the list of inputs. A successful extraction lets the engineer see which measurements would sharpen the result, which unknown quantities can safely be left out and which promise would require a different theorem.
+-/
+
 end F22

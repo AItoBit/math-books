@@ -1,5 +1,5 @@
 """Stage the same Discrete Mathematics source for browser reading, EPUB and Verso."""
-from html import escape
+from html import escape, unescape
 import json
 import re
 import shutil
@@ -141,9 +141,29 @@ def stage(out, report):
     raw=re.sub(r"<!-- discrete:start -->.*?<!-- discrete:end -->","",raw,flags=re.S)
     for file in DIR.glob("figure-*.svg"):
         shutil.copyfile(file,out/"books"/("discrete-"+file.name))
-    for lesson in TABLES:
-        pattern = r"(<p>Figure "+re.escape(lesson)+r"\. (?:(?!</p>).)+</p>)"
-        raw,count=re.subn(pattern,lambda m: m[0]+"<!-- discrete:start -->"+table(lesson,verso=True)+"<!-- discrete:end -->",raw)
-        if count!=1:
-            raise ValueError(f"Check Verso figure {lesson} ({count})")
-    verso.write_text(raw,encoding="utf-8")
+    verso.write_text(illustrate(raw),encoding="utf-8")
+
+
+def illustrate(raw):
+    """Attach each figure once. Verso can line-wrap or mark up a caption."""
+    seen = set()
+
+    def render(match):
+        paragraph = match[0]
+        if "Figure" not in paragraph:
+            return paragraph
+        visible = unescape(re.sub(r"<[^>]+>", "", paragraph))
+        caption = " ".join(visible.split())
+        if not caption.startswith("Figure "):
+            return paragraph
+        tag = figure_id(caption)
+        if tag not in TABLES or tag in seen:
+            raise ValueError(f"Unexpected or repeated Verso figure {tag}")
+        seen.add(tag)
+        return (paragraph + "<!-- discrete:start -->" + table(tag, verso=True)
+                + "<!-- discrete:end -->")
+
+    html = re.sub(r"<p\b[^>]*>.*?</p\s*>", render, raw, flags=re.S)
+    if seen != TABLES.keys():
+        raise ValueError(f"Missing Verso figures: {sorted(TABLES.keys() - seen)}")
+    return html

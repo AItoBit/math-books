@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>A24 &#183; Asymptotic Group Theory &#183; Draft</title><style>
+body{font:1.13em/1.65 Georgia,serif;max-width:42em;margin:0 auto;padding:1em 4% 3em;color:#142e41;background:#fffcf6}
+h1{font-size:2em;line-height:1.15;letter-spacing:-.02em;margin:1.6em 0 .9em}
+h2,nav,summary,.meta{font-family:system-ui,sans-serif;color:#00685e}
+h2{margin:2em 0 .4em;font-size:1.2em;line-height:1.3}
+h1,h2,summary{break-after:avoid}
+a{color:#00685e;text-underline-offset:.18em}
+p{margin:.76em 0;orphans:2;widows:2}
+strong{color:#943b20}
+nav ol{padding:0;list-style:none}
+nav li{border-bottom:1px solid #cadbd7;padding:.46em 0}
+pre{font:.81em/1.5 monospace;padding:.95em;background:#eaf5f3;color:#112e40;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.meta,summary{font-size:.75em;letter-spacing:.065em;font-weight:bold}
+section{padding-top:1em;border-top:1px solid #adcac8}
+summary{cursor:pointer}
+details{margin:1em 0;padding:.5em .8em;border-left:.25em solid #88bdb5;background:#eaf5f3}
+details pre{padding:0}
+.end{margin:3em 0 1em;border-top:1px solid #adcac8;padding-top:.6em;font:.9em/1.4 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){body{background:#132e41;color:#edf5f6}h2,a,.meta,summary{color:#89dbce}strong{color:#f4b476}details,pre{color:#edf5f6;background:#203f54}}
+</style></head><body><nav id="contents"><p class="meta">A24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Asymptotic Group Theory</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. Word length on the line</a></li><li><a href="#part2">2. Comparing finite sets of moves</a></li></ol></nav><section id="part0"><p class="meta">A24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Asymptotic Group Theory</h1>
+<p>A traveller on the integer line can take one step to the right or one step to the left. If the budget is ten steps, exactly the integers between minus ten and ten are accessible. Suppose the traveller also receives a key that moves two steps in one use. Some distances change immediately. What aspects of the growth of accessible places depend on the chosen moves?</p>
+<h2>Lean preamble</h2>
+<pre><code>import Std
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option warningAsError true
+
+namespace A24</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part1">Next &#8594;</a></div></section><section id="part1"><p class="meta">A24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>1. Word length on the line</h1>
+<p>Use addition as the group operation. A move is either plus one or minus one. A word is a finite list of moves. Start at zero and apply the moves in sequence. Its value is their sum, and its length is the number of moves. A ball of radius r is the set of integer values of words of length at most r.</p>
+<p>We first show that taking detours cannot put a word beyond its length. Then we obtain a word reaching every point inside those bounds. The first part estimates all words. The second constructs a single word for each target.</p>
+<pre><code>def step (b : Bool) : Int := if b then 1 else -1
+
+def value : List Bool → Int
+  | [] =&gt; 0
+  | b :: w =&gt; step b + value w
+
+def InBall (r : Nat) (z : Int) : Prop :=
+  ∃ w, w.length ≤ r ∧ value w = z</code></pre>
+<p><strong>Lemma 1.1 · Movement bound.</strong> For every word of length n, its value lies between minus n and n.</p>
+<p><strong>Proof.</strong> The empty word has value zero. For a nonempty word use the bound for its tail. Its head changes the value by one in the direction it specifies. The new value is therefore at least minus the tail length minus one and at most the tail length plus one. These are precisely the bounds at the new length.</p>
+<pre><code>theorem bound (w : List Bool) :
+    -(w.length : Int) ≤ value w ∧ value w ≤ (w.length : Int) := by
+  induction w with
+  | nil =&gt; exact ⟨by decide, by decide⟩
+  | cons b w ih =&gt;
+    cases b &lt;;&gt; simp only [value, step, Bool.false_eq_true, ite_false, ite_true,
+      List.length_cons, Int.natCast_succ] &lt;;&gt; omega</code></pre>
+<p><strong>Lemma 1.2 · Straight words.</strong> Repeating the positive move n times gives length n and value n. Repeating the negative move n times gives length n and value minus n.</p>
+<p><strong>Proof.</strong> At zero both lists are empty. Adding a repeated positive move increases the length and the value by one. Adding a repeated negative move increases the length by one and decreases the value by one. The assertions follow together by induction.</p>
+<pre><code>theorem straight (n : Nat) :
+    (List.replicate n true).length = n ∧ value (List.replicate n true) = n ∧
+    (List.replicate n false).length = n ∧
+    value (List.replicate n false) = -(n : Int) := by
+  induction n with
+  | zero =&gt; exact ⟨rfl,rfl,rfl,rfl⟩
+  | succ n ih =&gt;
+    simp only [List.replicate_succ, List.length_cons, value, step,
+      Bool.false_eq_true, ite_false, ite_true, ih.1, ih.2.1, ih.2.2.1, ih.2.2.2]
+    refine ⟨trivial, ?_, trivial, ?_⟩ &lt;;&gt; omega</code></pre>
+<p><strong>Exercise 1.3 · Exact ball.</strong> Prove that an integer belongs to the radius r ball if and only if it is between minus r and r.</p>
+<p><strong>Solution.</strong> An accessible integer is bounded by the chosen word&#x27;s length and hence by r. For the converse, a nonnegative z is the integer corresponding to its natural part, written z.toNat in Lean. Its straight positive word has length at most r by the upper bound. For a negative z the same construction applied to minus z gives a natural length bounded by r using the lower bound. Use a negative straight word of that length. The case z equal to zero uses the empty word.</p>
+<pre><code>theorem exactBall (r : Nat) (z : Int) :
+    InBall r z ↔ -(r : Int) ≤ z ∧ z ≤ (r : Int) := by
+  constructor
+  · rintro ⟨w,hw,rfl⟩
+    have h := bound w
+    omega
+  · rintro ⟨lower,upper⟩
+    by_cases nonnegative : 0 ≤ z
+    · have h := straight z.toNat
+      exact ⟨_, by rw [h.1]; omega, by rw [h.2.1]; omega⟩
+    · have h := straight (-z).toNat
+      exact ⟨_, by rw [h.2.2.1]; omega, by rw [h.2.2.2]; omega⟩</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part2">Next &#8594;</a></div></section><section id="part2"><p class="meta">A24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>2. Comparing finite sets of moves</h1>
+<p>We now let a word store its actual integer moves. A finite list S supplies the allowed moves. S can contain duplicates. Membership, rather than multiplicity in that list, determines the words. We consider right-to-left and left-to-right comparisons between two lists only when compatible hypotheses are available.</p>
+<p>A target z is reachable in n moves or fewer if some word of length at most n, with every entry allowed, has sum z. Suppose each move in S admits a replacement word over T of length at most L. We want one longer budget that works for every S word. The order of replacement is simple in the additive group of integers. We will still concatenate the replacement words in the original order, which prepares the proof for noncommuting moves.</p>
+<pre><code>def Allowed (S : List Int) (r : Nat) (z : Int) : Prop :=
+  ∃ w : List Int, w.length ≤ r ∧ (∀ x ∈ w, x ∈ S) ∧ w.sum = z</code></pre>
+<p><strong>Theorem 2.1 · Comparing word budgets.</strong> If every move in S is reachable over T with budget L, every value reachable over S with budget r is reachable over T with budget r times L.</p>
+<p><strong>Proof.</strong> Unpack an S word. Prove by induction on the word that it can be replaced at cost at most its length times L. The empty list replaces itself. For a nonempty list, replace its first move by the hypothesis and its tail by induction. Concatenate the two replacement lists. Membership in the concatenation is membership in one of its parts, so all entries belong to T. The sum is the sum of the first move and the original tail, by the two replacement identities. The lengths add, and their combined bound is L plus the tail length times L. Enlarge the resulting bound using the original length estimate.</p>
+<pre><code>theorem replacement (S T : List Int) (L r : Nat) (z : Int)
+    (moves : ∀ a ∈ S, Allowed T L a) (old : Allowed S r z) :
+    Allowed T (r*L) z := by
+  obtain ⟨w,len,mem,rfl⟩ := old
+  have expand : ∀ v : List Int, (∀ a ∈ v, a ∈ S) →
+      Allowed T (v.length*L) v.sum := by
+    intro v
+    induction v with
+    | nil =&gt; exact fun _ =&gt; ⟨[], by simp, by simp, rfl⟩
+    | cons a v ih =&gt;
+      intro h
+      obtain ⟨front,lf,mf,sf⟩ := moves a (h a (by simp))
+      obtain ⟨tail,lt,mt,st⟩ := ih (fun b hb =&gt; h b (by simp [hb]))
+      refine ⟨front ++ tail, ?_, ?_, ?_⟩
+      · rw [List.length_append, List.length_cons, Nat.succ_mul]
+        omega
+      · intro b hb
+        rcases List.mem_append.mp hb with hb | hb
+        · exact mf b hb
+        · exact mt b hb
+      · rw [List.sum_append, sf, st, List.sum_cons]
+  obtain ⟨v,hv,mv,sv⟩ := expand w mem
+  exact ⟨v, Nat.le_trans hv (Nat.mul_le_mul_right L len), mv, sv⟩</code></pre>
+<p><strong>Exercise 2.2 · Allowing jumps of two.</strong> Let S consist of one, minus one, two and minus two. Let T consist of one and minus one. Show that whatever can be reached with r moves of S can be reached with at most twice r moves of T.</p>
+<p><strong>Solution.</strong> Replace one and minus one by the corresponding single move. Replace two by two copies of the positive move and minus two by two copies of the negative move. Each replacement has the correct sum and uses at most two moves. The theorem converts the local bound of two into the desired global bound. This argument gives a budget comparison without assuming the replacement of a whole word is shortest.</p>
+<pre><code>theorem jumps (r : Nat) (z : Int) (h : Allowed [1,-1,2,-2] r z) :
+    Allowed [1,-1] (r*2) z := by
+  apply replacement _ _ 2 r z _ h
+  intro a ha
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at ha
+  rcases ha with rfl | rfl | rfl | rfl
+  · exact ⟨[1], by decide, by simp, rfl⟩
+  · exact ⟨[-1], by decide, by simp, rfl⟩
+  · exact ⟨[1,1], by decide, by simp, rfl⟩
+  · exact ⟨[-1,-1], by decide, by simp, rfl⟩
+
+end A24</code></pre>
+<div class="end"><a href="#contents">Contents</a></div></section></body></html>

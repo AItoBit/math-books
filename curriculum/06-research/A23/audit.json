@@ -1,0 +1,18 @@
+{
+  "source_sha256": "edb88f94df83f8448ce460957ccfff7be7642af2017cab0dd882336ad30b841b",
+  "lean": "4.36.0",
+  "theorems": 4,
+  "dependencies": {
+    "A23.fromCone": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A23.reverseCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A23.advances": [],
+    "A23.toggleObstruction": []
+  }
+}

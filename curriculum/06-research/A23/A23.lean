@@ -76,4 +76,53 @@ theorem reverseCone :
     change y-x < 0 ↔ y < x
     omega
 
+/-!
+# 2. An obstruction from periodicity
+
+Suppose that repeatedly applying a translation eventually returns to the starting point. Could that translation move some point strictly forward in an invariant order? Each step would then move forward by the same order comparison, so returning would contradict irreflexivity.
+
+We formulate this argument for a type G with an addition operation and a distinguished zero. Think of these as the operations of an additive group. The proof will use only the order comparison, translation invariance in one direction, and the recursively specified sequence of steps. Its hypotheses therefore apply in an additive group without introducing a group law as a local axiom.
+-/
+
+def travel {G : Type} (add : G → G → G) (zero g : G) : Nat → G
+  | 0 => zero
+  | n+1 => add (travel add zero g n) g
+
+/-!
+**Lemma 2.1 · Strict advance.** If a strict transitive comparison is preserved by adding g on the right, and the first point strictly precedes the next point, then each point of the walk precedes its successor. Every positive step number lies strictly above the start.
+
+**Proof.** The first adjacent comparison is given. From each adjacent comparison, add g to both points to get the next one. Induction proves all adjacent comparisons. A second induction starts with the comparison between step zero and step one. Compose the comparison from zero to the current point with the adjacent comparison at that point. This produces the required comparison from the start to every later point.
+-/
+
+theorem advances {G : Type} (add : G → G → G) (zero g : G)
+    (lt : G → G → Prop) (trans : ∀ x y z, lt x y → lt y z → lt x z)
+    (shift : ∀ x y, lt x y → lt (add x g) (add y g))
+    (start : lt zero (add zero g)) :
+    (∀ n, lt (travel add zero g n) (travel add zero g (n+1))) ∧
+    (∀ n, lt zero (travel add zero g (n+1))) := by
+  have adjacent : ∀ n, lt (travel add zero g n) (travel add zero g (n+1)) := by
+    intro n
+    induction n with
+    | zero => exact start
+    | succ n ih => exact shift _ _ ih
+  refine ⟨adjacent, ?_⟩
+  intro n
+  induction n with
+  | zero => exact start
+  | succ n ih => exact trans _ _ _ ih (adjacent (n+1))
+
+/-!
+**Exercise 2.2 · A switch cannot be increasing in a total invariant order.** On the Booleans use exclusive or as addition and false as zero. Assume an irreflexive transitive comparison, a comparison in one direction between the two distinct values, and preservation by right addition of true. Derive a contradiction.
+
+**Solution.** Adding true exchanges the two values. Whichever comparison was given, adding true gives its reverse. Composing gives that the first point precedes itself, contradicting irreflexivity. This is the smallest example of the obstruction. The sequence beginning at false moves to true and returns immediately.
+-/
+
+theorem toggleObstruction (lt : Bool → Bool → Prop)
+    (refl : ∀ x, ¬ lt x x) (trans : ∀ x y z, lt x y → lt y z → lt x z)
+    (total : lt false true ∨ lt true false)
+    (shift : ∀ x y, lt x y → lt (x ^^ true) (y ^^ true)) : False := by
+  rcases total with forward | backward
+  · exact refl false (trans _ _ _ forward (shift _ _ forward))
+  · exact refl true (trans _ _ _ backward (shift _ _ backward))
+
 end A23

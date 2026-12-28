@@ -1,0 +1,22 @@
+{
+  "code": "A23",
+  "status": "draft",
+  "target_pdf_pages": 300,
+  "pdf_pages": 7,
+  "chapters": 2,
+  "starts": {
+    "Orderable Groups": 3,
+    "1. A cone determines an order": 4,
+    "2. An obstruction from periodicity": 6
+  },
+  "pdf_internal_links": 9,
+  "solved_exercises": 2,
+  "lean_theorems": 4,
+  "sha256": {
+    "A23.lean": "edb88f94df83f8448ce460957ccfff7be7642af2017cab0dd882336ad30b841b",
+    "audit.json": "bee0fdf12e1e9f54d03cd134b3d2df78ce72137e4fec9e133f4d623341f91391",
+    "A23.pdf": "0ffef3adf46796643c584f10b0cfb5b943b61b92679f773097b8c85231ca2866",
+    "A23.epub": "0929ca1e87fbc7047411967005e795b8b4e2391de30d52801dbe282deb4807dc",
+    "A23.html": "701beef0f59b8dcf872762ffd6b490bfcd35c4aa9f614916371840a3495024f0"
+  }
+}

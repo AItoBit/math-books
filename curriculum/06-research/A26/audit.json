@@ -1,0 +1,20 @@
+{
+  "source_sha256": "a4f2bad10d68d472edc78036ca490375e1741aff4572ab7e02fcb7f902b3a0f2",
+  "lean": "4.36.0",
+  "theorems": 4,
+  "dependencies": {
+    "A26.orderThree": [
+      "Quot.sound"
+    ],
+    "A26.fixed": [
+      "Quot.sound"
+    ],
+    "A26.commonFixed": [
+      "Quot.sound"
+    ],
+    "A26.mean": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

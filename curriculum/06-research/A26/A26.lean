@@ -72,4 +72,75 @@ theorem fixed (w : Column) :
     | two => exact h01.trans h12
     | infinity => rfl
 
+/-!
+# 2. A second generator
+
+The first matrix fixes infinity. To move between infinity and an affine point use the determinant-one matrix that sends a coordinate pair (a,b) to the pair (-b,a). It exchanges zero and infinity. On a nonzero affine coordinate it acts as negative reciprocal. In the field with three elements, this interchanges one and two. Name that permutation turn and use V for the corresponding pullback operator.
+
+A column fixed by both U and V should be unchanged throughout the orbit that these operations generate. We can compare this expectation directly with the equations on coefficients. It matters that the second matrix joins infinity to the orbit of the first, irrespective of how it permutes the other points.
+-/
+
+def turn : P1 → P1
+  | zero => infinity
+  | one => two
+  | two => one
+  | infinity => zero
+
+def V (w : Column) : Column := fun p => w (turn p)
+
+/-!
+**Theorem 2.1 · Common fixed columns.** A column is fixed by both U and V exactly when it is constant on the four projective points.
+
+**Proof.** U forces the three affine values to be equal. Evaluate V at zero. Since turn sends zero to infinity, the fixed column has equal values at infinity and zero. Choose the value at zero as the common constant. Conversely if every entry has the same value then evaluating at any moved point has that value as well. Equality at each point gives both operator equalities. This is an orbit argument carried out on four coordinates.
+-/
+
+theorem commonFixed (w : Column) :
+    U w = w ∧ V w = w ↔ ∃ k : Int, ∀ p, w p = k := by
+  constructor
+  · intro h
+    obtain ⟨h01,h12⟩ := (fixed w).mp h.1
+    refine ⟨w zero, ?_⟩
+    intro p
+    cases p with
+    | zero => rfl
+    | one => exact h01.symm
+    | two => exact (h01.trans h12).symm
+    | infinity => exact congrFun h.2 zero
+  · rintro ⟨k,h⟩
+    constructor <;> funext p
+    · exact (h (shift p)).trans (h p).symm
+    · exact (h (turn p)).trans (h p).symm
+
+/-!
+We can now ask when a column splits as a common fixed column and a fluctuation having total zero. Write total for the sum of its four entries.
+-/
+
+def total (w : Column) : Int := w zero + w one + w two + w infinity
+
+def Decomposes (w : Column) : Prop :=
+  ∃ (u r : Column), U u = u ∧ V u = u ∧ total r = 0 ∧
+    ∀ p, w p = u p + r p
+
+/-!
+**Exercise 2.2 · When can we subtract a mean?** Show that a decomposition of this kind over the integers exists exactly when the total is an integer multiple of four.
+
+**Solution.** In any decomposition, the common fixed column has some constant value k by the theorem. Its total is four times k. The residual contributes zero, so the total of the original is four times k. Conversely, given such a k, take the constant column k and subtract k from the original entry at each point. The constant is fixed by both operators and the residual has zero total because four copies of k were removed. Their pointwise sum recovers the original. The divisibility condition is an integral obstruction to taking a mean, even though the permutation action is defined without division.
+-/
+
+theorem mean (w : Column) : Decomposes w ↔ ∃ k : Int, total w = 4*k := by
+  constructor
+  · rintro ⟨u,r,hu,hv,hr,hw⟩
+    obtain ⟨k,hk⟩ := (commonFixed u).mp ⟨hu,hv⟩
+    refine ⟨k, ?_⟩
+    simp only [total] at hr ⊢
+    simp only [hw, hk]
+    omega
+  · rintro ⟨k,hk⟩
+    refine ⟨fun _ => k, fun p => w p-k, rfl, rfl, ?_, ?_⟩
+    · simp only [total] at hk ⊢
+      omega
+    · intro p
+      change w p = k + (w p - k)
+      omega
+
 end A26

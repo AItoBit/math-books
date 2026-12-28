@@ -1,0 +1,29 @@
+{
+  "source_sha256": "69a0710f320c30c390917d3035af9f346fb67444293ad7d5c079fc98ad25a05a",
+  "lean": "4.36.0",
+  "theorems": 5,
+  "dependencies": {
+    "A24.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A24.straight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A24.exactBall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A24.replacement": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A24.jumps": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

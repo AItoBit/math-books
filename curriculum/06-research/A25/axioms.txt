@@ -1,0 +1,7 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+03033dc50088e179851bebfd57e18e7e61ef53e6575b43bc958e4a965ed85eb3
+Checked declarations: 4
+'A25.lineThin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A25.farCorner' does not depend on any axioms
+'A25.sides' depends on axioms: [propext, Quot.sound]
+'A25.unbounded' depends on axioms: [propext, Quot.sound]

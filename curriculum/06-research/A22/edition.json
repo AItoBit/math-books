@@ -1,0 +1,22 @@
+{
+  "code": "A22",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 7,
+  "chapters": 2,
+  "starts": {
+    "Constraint Satisfaction": 3,
+    "1. Support and simultaneous choice": 4,
+    "2. Shrinking domains safely": 6
+  },
+  "pdf_internal_links": 9,
+  "solved_exercises": 2,
+  "lean_theorems": 5,
+  "sha256": {
+    "A22.lean": "c0737e59c0a1606d61b39403d6d3697e069fd6e2a1d5e6ec9b4924e973f99373",
+    "audit.json": "2804a62463d6c81655b26d07c29fb31330b21730744942ae55c9a4b4a7f30100",
+    "A22.pdf": "feaf4ba43b14ca4faa18f0f8c2ce5b92b5274ec8359d22ccf6f400440e5f6a5a",
+    "A22.epub": "d63795610d4655c1df3e737916f9ce1de0fcc16b065ac1183162823f119ddce5",
+    "A22.html": "470757db11f236814c7dfa296f737b9ac7999ddb23f83c3b251b32ddb75c2e0d"
+  }
+}

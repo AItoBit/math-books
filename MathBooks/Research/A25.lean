@@ -59,4 +59,44 @@ theorem farCorner :
   change 1 = 1 ∧ 1 = 1 ∧ 2 = 2 ∧ 2 = 2 ∧ ¬ 3 = 1 ∧ ¬ 3 = 1
   decide
 
+/-!
+# 2. Width grows with the square
+
+The single square establishes a defect of one. Hyperbolicity concerns a uniform bound on defects, so a single counterexample to zero thinness does not settle it. We scale the construction instead.
+
+For n a natural number, use the corners x at the origin, y at height n on the vertical axis and z at n in both coordinates. The third side can follow the bottom of the square and then the right edge, while the first two sides follow the left and top. Let p be the bottom right corner. To measure its distance from the other sides, we first describe the two sides by a coordinate that they cannot change.
+-/
+
+/-!
+**Lemma 2.1 · A side stays on its line.** If q belongs to the metric interval from the origin to the point at height n on the vertical axis, its first coordinate is zero. If q belongs to the interval from that point to the top right corner of the square, its second coordinate is n.
+
+**Proof.** For the vertical interval the first coordinate contributes twice its displacement from zero. The contributions from the second coordinate sum to at least n, since the signed changes sum to n and taking absolute values cannot make the sum smaller. A shortest route has total length n, forcing the horizontal contribution to vanish. For the horizontal interval the first coordinate contributes at least n. The second coordinate contributes twice its absolute displacement from n, which therefore vanishes. The code expands the truncated differences in each case.
+-/
+
+theorem sides (n : Nat) (q : Point) :
+    (OnInterval (0,0) (0,n) q → q.1 = 0) ∧
+    (OnInterval (0,n) (n,n) q → q.2 = n) := by
+  rcases q with ⟨a,b⟩
+  constructor <;> intro h <;> simp [OnInterval, dist] at h ⊢ <;> omega
+
+/-!
+**Exercise 2.2 · No uniform bound for these triangles.** Given any integer radius R measured in nonnegative edge lengths, find a triangle and a point on one metric interval more than R away from every point of both of the other intervals.
+
+**Solution.** Choose n equal to R plus one. The bottom right corner p is at distance n from the origin and n from z. Those distances sum to the origin-to-z distance, so p lies on that side. A point on the left side has first coordinate zero and hence is at horizontal distance n from p. A point on the top side has second coordinate n and hence is at vertical distance n. The other coordinate can only increase each estimate. This gives triangles in the grid with unbounded thickness, even if the other sides are allowed their entire metric intervals.
+-/
+
+theorem unbounded (radius : Nat) :
+    ∃ x y z p : Point, OnInterval x z p ∧
+      ∀ q, OnInterval x y q ∨ OnInterval y z q → radius < dist p q := by
+  let n := radius+1
+  refine ⟨(0,0), (0,n), (n,n), (n,0), ?_, ?_⟩
+  · simp [OnInterval, dist]
+  · rintro ⟨a,b⟩ (left | top)
+    · have eq := (sides n (a,b)).1 left
+      simp [dist, show a = 0 from eq, n]
+      omega
+    · have eq := (sides n (a,b)).2 top
+      simp [dist, show b = n from eq, n]
+      omega
+
 end A25

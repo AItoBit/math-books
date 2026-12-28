@@ -1,0 +1,8 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+69a0710f320c30c390917d3035af9f346fb67444293ad7d5c079fc98ad25a05a
+Checked declarations: 5
+'A24.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A24.straight' depends on axioms: [propext, Quot.sound]
+'A24.exactBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A24.replacement' depends on axioms: [propext, Quot.sound]
+'A24.jumps' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>A25 &#183; Hyperbolic and Cubulated Groups &#183; Draft</title><style>
+body{font:1.13em/1.65 Georgia,serif;max-width:42em;margin:0 auto;padding:1em 4% 3em;color:#142e41;background:#fffcf6}
+h1{font-size:2em;line-height:1.15;letter-spacing:-.02em;margin:1.6em 0 .9em}
+h2,nav,summary,.meta{font-family:system-ui,sans-serif;color:#00685e}
+h2{margin:2em 0 .4em;font-size:1.2em;line-height:1.3}
+h1,h2,summary{break-after:avoid}
+a{color:#00685e;text-underline-offset:.18em}
+p{margin:.76em 0;orphans:2;widows:2}
+strong{color:#943b20}
+nav ol{padding:0;list-style:none}
+nav li{border-bottom:1px solid #cadbd7;padding:.46em 0}
+pre{font:.81em/1.5 monospace;padding:.95em;background:#eaf5f3;color:#112e40;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.meta,summary{font-size:.75em;letter-spacing:.065em;font-weight:bold}
+section{padding-top:1em;border-top:1px solid #adcac8}
+summary{cursor:pointer}
+details{margin:1em 0;padding:.5em .8em;border-left:.25em solid #88bdb5;background:#eaf5f3}
+details pre{padding:0}
+.end{margin:3em 0 1em;border-top:1px solid #adcac8;padding-top:.6em;font:.9em/1.4 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){body{background:#132e41;color:#edf5f6}h2,a,.meta,summary{color:#89dbce}strong{color:#f4b476}details,pre{color:#edf5f6;background:#203f54}}
+</style></head><body><nav id="contents"><p class="meta">A25 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Hyperbolic and Cubulated Groups</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. Thin triangles and a square</a></li><li><a href="#part2">2. Width grows with the square</a></li></ol></nav><section id="part0"><p class="meta">A25 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Hyperbolic and Cubulated Groups</h1>
+<p>Imagine walking along a railway whose stations are numbered by integers. The shortest route between two stations uses all the stations between them, in order. If three stations are chosen, the middle one cancels the need for a triangular detour. Now take two such lines and allow horizontal and vertical movement. A shortest route has many possible turns. This change, visible in a square grid, already separates two fundamental phenomena.</p>
+<h2>Lean preamble</h2>
+<pre><code>import Std
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option warningAsError true
+
+namespace A25</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part1">Next &#8594;</a></div></section><section id="part1"><p class="meta">A25 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>1. Thin triangles and a square</h1>
+<p>In an integer grid the distance between two vertices is the sum of the absolute changes in their two coordinates. A vertex belongs to the metric interval between x and z if the sum of its distance from x and its distance to z equals the distance from x to z. On the line we use the usual interval predicate, permitting either order of endpoints.</p>
+<p>Say that three chosen sides form a zero-thin triangle if every vertex on any one side lies on one of the other two. The line has this behavior. The grid allows choices of sides that do not. We will treat vertex sets, with no claim here about points inside a geometric edge.</p>
+<pre><code>def Between (x z p : Int) : Prop := (x ≤ p ∧ p ≤ z) ∨ (z ≤ p ∧ p ≤ x)</code></pre>
+<p><strong>Theorem 1.1 · Thinness on the line.</strong> For any three integers x, y and z, every point of the interval from x to z lies in the interval from x to y or the interval from y to z.</p>
+<p><strong>Proof.</strong> First suppose x is at most the given point and the point is at most z. If the point is at most y, use the interval from x to y. Otherwise y lies below it and the interval from y to z works. In the reverse orientation the point lies between z and x. If y lies below it, use the interval from y to x, which is the same set as the one from x to y. Otherwise it lies between z and y. Since the three endpoints were arbitrary, the result works for every choice of a side.</p>
+<pre><code>theorem lineThin (x y z p : Int) (h : Between x z p) :
+    Between x y p ∨ Between y z p := by
+  unfold Between at *
+  omega</code></pre>
+<h2>The grid with unit squares</h2>
+<p>Take vertices with natural coordinates for the computations in this lesson. The distance in a coordinate is the sum of the two truncated differences in opposite directions. One of the two differences vanishes, so this is the absolute difference. A shortest path here is a list of adjacent vertices whose length in edges equals the distance between its endpoints. The witness below uses the metric interval condition and explicit unit length steps.</p>
+<pre><code>abbrev Point := Nat × Nat
+
+def dist (a b : Point) : Nat := a.1-b.1 + (b.1-a.1) + (a.2-b.2) + (b.2-a.2)
+
+def OnInterval (a b p : Point) : Prop := dist a p + dist p b = dist a b</code></pre>
+<p><strong>Exercise 1.2 · Choose the far corner.</strong> Put x at the origin, y one step above it and z one step to the right of y. Show that the two-step path from x to z through the remaining corner is shortest. Check that this corner is outside the metric intervals of the two other sides.</p>
+<p><strong>Solution.</strong> Let p be the corner immediately to the right of x. It is one step from x and one step from z, whose distance from each other is two. Therefore its route realizes the distance. The side from x to y has length one, whereas going through p to y requires one plus two steps. The side from y to z also has length one, whereas going through p requires two plus one. The corner is absent from both other sides. This example distinguishes a zero-thin line from the square even before we quantify how far a point can be from the other sides.</p>
+<pre><code>theorem farCorner :
+    let x : Point := (0,0)
+    let y : Point := (0,1)
+    let z : Point := (1,1)
+    let p : Point := (1,0)
+    dist x p = 1 ∧ dist p z = 1 ∧ dist x z = 2 ∧
+      OnInterval x z p ∧ ¬ OnInterval x y p ∧ ¬ OnInterval y z p := by
+  change 1 = 1 ∧ 1 = 1 ∧ 2 = 2 ∧ 2 = 2 ∧ ¬ 3 = 1 ∧ ¬ 3 = 1
+  decide</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part2">Next &#8594;</a></div></section><section id="part2"><p class="meta">A25 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>2. Width grows with the square</h1>
+<p>The single square establishes a defect of one. Hyperbolicity concerns a uniform bound on defects, so a single counterexample to zero thinness does not settle it. We scale the construction instead.</p>
+<p>For n a natural number, use the corners x at the origin, y at height n on the vertical axis and z at n in both coordinates. The third side can follow the bottom of the square and then the right edge, while the first two sides follow the left and top. Let p be the bottom right corner. To measure its distance from the other sides, we first describe the two sides by a coordinate that they cannot change.</p>
+<p><strong>Lemma 2.1 · A side stays on its line.</strong> If q belongs to the metric interval from the origin to the point at height n on the vertical axis, its first coordinate is zero. If q belongs to the interval from that point to the top right corner of the square, its second coordinate is n.</p>
+<p><strong>Proof.</strong> For the vertical interval the first coordinate contributes twice its displacement from zero. The contributions from the second coordinate sum to at least n, since the signed changes sum to n and taking absolute values cannot make the sum smaller. A shortest route has total length n, forcing the horizontal contribution to vanish. For the horizontal interval the first coordinate contributes at least n. The second coordinate contributes twice its absolute displacement from n, which therefore vanishes. The code expands the truncated differences in each case.</p>
+<pre><code>theorem sides (n : Nat) (q : Point) :
+    (OnInterval (0,0) (0,n) q → q.1 = 0) ∧
+    (OnInterval (0,n) (n,n) q → q.2 = n) := by
+  rcases q with ⟨a,b⟩
+  constructor &lt;;&gt; intro h &lt;;&gt; simp [OnInterval, dist] at h ⊢ &lt;;&gt; omega</code></pre>
+<p><strong>Exercise 2.2 · No uniform bound for these triangles.</strong> Given any integer radius R measured in nonnegative edge lengths, find a triangle and a point on one metric interval more than R away from every point of both of the other intervals.</p>
+<p><strong>Solution.</strong> Choose n equal to R plus one. The bottom right corner p is at distance n from the origin and n from z. Those distances sum to the origin-to-z distance, so p lies on that side. A point on the left side has first coordinate zero and hence is at horizontal distance n from p. A point on the top side has second coordinate n and hence is at vertical distance n. The other coordinate can only increase each estimate. This gives triangles in the grid with unbounded thickness, even if the other sides are allowed their entire metric intervals.</p>
+<pre><code>theorem unbounded (radius : Nat) :
+    ∃ x y z p : Point, OnInterval x z p ∧
+      ∀ q, OnInterval x y q ∨ OnInterval y z q → radius &lt; dist p q := by
+  let n := radius+1
+  refine ⟨(0,0), (0,n), (n,n), (n,0), ?_, ?_⟩
+  · simp [OnInterval, dist]
+  · rintro ⟨a,b⟩ (left | top)
+    · have eq := (sides n (a,b)).1 left
+      simp [dist, show a = 0 from eq, n]
+      omega
+    · have eq := (sides n (a,b)).2 top
+      simp [dist, show b = n from eq, n]
+      omega
+
+end A25</code></pre>
+<div class="end"><a href="#contents">Contents</a></div></section></body></html>

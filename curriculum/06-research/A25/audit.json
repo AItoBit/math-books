@@ -1,0 +1,21 @@
+{
+  "source_sha256": "03033dc50088e179851bebfd57e18e7e61ef53e6575b43bc958e4a965ed85eb3",
+  "lean": "4.36.0",
+  "theorems": 4,
+  "dependencies": {
+    "A25.lineThin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A25.farCorner": [],
+    "A25.sides": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A25.unbounded": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

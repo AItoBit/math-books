@@ -1221,4 +1221,114 @@ theorem hasTwoElements_eval_iff {A : Type w} (s : Nat → A) :
     hasTwoElements.eval (emptyInterpretation A) s ↔ ∃ x y : A, x ≠ y :=
   Iff.rfl
 
+
+/-!
+# Closed sentences and theories
+
+A sentence has no free variables. Its truth should make sense even when
+there are no elements available to fill a variable slot. Our earlier
+semantics accepts a total assignment from the natural numbers. That
+interface cannot evaluate a sentence directly on an empty carrier,
+because it would require a value for index zero before the formula
+has introduced any variable.
+
+For the graph language we can enforce the context in the type of each
+formula. With n available slots, a variable belongs to Fin n, the
+indices from zero through n minus one. An existential quantifier takes
+a body with one more slot and returns a formula in the original context.
+The extension puts the chosen vertex in slot zero. The old entries
+occupy the successor slots. A formula in context zero is a sentence.
+
+For example, a loop can be expressed by quantifying one vertex and
+testing the edge from slot zero to itself. Writing an edge atom directly
+in context zero would instead require an impossible index in Fin 0.
+-/
+
+inductive ScopedGraphFormula : Nat → Type where
+  | eq {n} : Fin n → Fin n → ScopedGraphFormula n
+  | edge {n} : Fin n → Fin n → ScopedGraphFormula n
+  | neg {n} : ScopedGraphFormula n → ScopedGraphFormula n
+  | conj {n} : ScopedGraphFormula n → ScopedGraphFormula n → ScopedGraphFormula n
+  | ex {n} : ScopedGraphFormula (n + 1) → ScopedGraphFormula n
+
+def ScopedGraphFormula.eval (G : Digraph.{u}) :
+    {n : Nat} → ScopedGraphFormula n → (Fin n → G.Carrier) → Prop
+  | _, .eq i j, s => s i = s j
+  | _, .edge i j, s => G.edge (s i) (s j)
+  | _, .neg p, s => ¬ p.eval G s
+  | _, .conj p q, s => p.eval G s ∧ q.eval G s
+  | _, .ex p, s => ∃ x, p.eval G (Fin.cases x s)
+
+abbrev GraphSentence := ScopedGraphFormula 0
+
+def GraphSentence.holds (G : Digraph.{u}) (p : GraphSentence) : Prop :=
+  p.eval G Fin.elim0
+
+/-!
+## Two sentences that test the semantics
+
+The sentence saying there is a vertex binds a variable and compares it
+with itself. Given a vertex, reflexivity verifies the body. Conversely,
+a proof of satisfaction already contains the required vertex. Thus the
+sentence is equivalent to nonemptiness.
+
+The loop sentence uses exactly the same binder, but its body checks an
+edge instead of equality. The evaluation rule gives a witness exactly
+when some vertex has a loop. On an empty graph both existential sentences
+are false. Their negations are true.
+-/
+
+def vertexSentence : GraphSentence := .ex (.eq 0 0)
+
+def loopSentence : GraphSentence := .ex (.edge 0 0)
+
+theorem vertexSentence_holds_iff (G : Digraph.{u}) :
+    vertexSentence.holds G ↔ Nonempty G.Carrier := by
+  exact ⟨fun ⟨x, _⟩ => ⟨x⟩, fun ⟨x⟩ => ⟨x, rfl⟩⟩
+
+theorem loopSentence_holds_iff (G : Digraph.{u}) :
+    loopSentence.holds G ↔ ∃ x, G.edge x x :=
+  Iff.rfl
+
+/-!
+## Models and semantic consequence
+
+A graph theory specifies which sentences are required. A model satisfies
+each required sentence. Semantic consequence means that every model of
+the theory satisfies the proposed conclusion. In Lean we fix a universe
+for the carriers of the graphs being tested.
+
+**Exercise.** Show that the theory requiring a loop entails that the graph
+is nonempty. Then show that the theory requiring nonemptiness does not
+entail a loop.
+
+**Solution.** In a model of the first theory choose a loop witness. That
+witness is itself a vertex. For the reverse implication, use the graph
+with one isolated vertex. It satisfies the nonemptiness requirement,
+but its sole vertex has no loop. One countermodel suffices to refute
+semantic consequence.
+-/
+
+def GraphModels (G : Digraph.{u}) (T : GraphSentence → Prop) : Prop :=
+  ∀ p, T p → p.holds G
+
+def GraphEntails (T : GraphSentence → Prop) (p : GraphSentence) : Prop :=
+  ∀ G : Digraph.{u}, GraphModels G T → p.holds G
+
+theorem loop_entails_vertex :
+    GraphEntails.{u} (fun p => p = loopSentence) vertexSentence := by
+  intro G model
+  obtain ⟨x, _⟩ := (loopSentence_holds_iff G).mp (model loopSentence rfl)
+  exact (vertexSentence_holds_iff G).mpr ⟨x⟩
+
+theorem vertex_does_not_entail_loop :
+    ¬ GraphEntails.{0} (fun p => p = vertexSentence) loopSentence := by
+  intro consequence
+  have model : GraphModels isolated (fun p => p = vertexSentence) := by
+    intro p hp
+    subst p
+    exact (vertexSentence_holds_iff isolated).mpr ⟨()⟩
+  obtain ⟨x, hx⟩ := (loopSentence_holds_iff isolated).mp (consequence isolated model)
+  exact hx
+
 end MathBooks.ModelTheory

@@ -50,7 +50,7 @@ BOOKS = {
     "Discrete": ("Discrete_Mathematics_with_Lean_4.pdf", json.loads(check_discrete.MAP.read_text(encoding="utf-8"))["pages"], 15),
     "LinearAlgebra": ("Linear_Algebra.pdf", check_linear.EDITION["pages"], check_linear.COUNT),
     "RealAnalysis": ("One_Variable_Real_Analysis.pdf", 273, 16),
-    "Statistics": ("Statistics_with_Lean_4.pdf", 200, 17),
+    "Statistics": ("Statistics_with_Lean_4.pdf", 256, 17),
     "StatisticsPractice": ("Statistics_Practice.pdf", 42, 17),
     "Calculus": ("Calculus_II_Lean4.pdf", 216, 15),
     "CalculusPractice": ("Calculus_II_Practice.pdf", 18, 15),
@@ -168,6 +168,58 @@ def check_loop_listings(out, chapters):
                     raise ValueError(f"Loops chapter {i} missing from {label}: {sorted(expected - found)}")
 
 
+def verify_first_semester_listings(out):
+    """Compare statements and proof bodies, including repeated local names."""
+    from collections import Counter
+    from html import unescape
+
+    def listings(page):
+        code = re.findall(r"<pre><code>(.*?)</code></pre>", page, re.S)
+        return unescape("\n".join(code))
+
+    def compact(text):
+        return "".join(text.split())
+
+    def proof(lines, first, name):
+        start = first - 1
+        if not re.match(r"^theorem\s+" + re.escape(name) + r"(?=\s|:|$)", lines[start]):
+            raise ValueError(f"Stale source location for {name} on line {first}")
+        # The three literate sources keep their commands at column zero.
+        end = first
+        while end < len(lines):
+            line = lines[end]
+            if line.strip() and not line.startswith((" ", "\t", "|", "--")):
+                break
+            end += 1
+        return compact("\n".join(lines[start:end]))
+
+    for module, slug in (("LinearAlgebra", "linear-algebra"), ("Discrete", "discrete"),
+                         ("Statistics", "statistics")):
+        report = out / "verification" / module / "verification.json"
+        records = json.loads(report.read_text(encoding="utf-8"))["declarations"]
+        source = (ROOT / "MathBooks" / f"{module}.lean").read_text(encoding="utf-8").splitlines()
+        directory = out / "read" / slug
+        with ZipFile(directory / f"{module}.epub") as epub:
+            for number in range(1, BOOKS[module][2] + 1):
+                items = {name: row for name, row in records.items() if row["chapter"] == number}
+                expected = Counter(name.split(".")[-1] for name in items)
+                bodies = {name: proof(source, row["line"], name.split(".")[-1])
+                          for name, row in items.items()}
+                reader = (directory / str(number) / "index.html").read_text(encoding="utf-8")
+                ebook = epub.read(f"EPUB/part-{number}.xhtml").decode("utf-8")
+                for format_name, page in (("HTML", reader), ("EPUB", ebook)):
+                    text = listings(page)
+                    found = Counter(re.findall(r"^theorem\s+([\w']+)", text, re.M))
+                    if found != expected:
+                        raise ValueError(f"{module} {number} {format_name} listings: "
+                                         f"missing {expected - found}, extra {found - expected}")
+                    rendered = compact(text)
+                    for name, body in bodies.items():
+                        if body not in rendered:
+                            raise ValueError(f"{module} {number} {format_name}: changed proof {name}")
+        print(f"{module}: {len(records)} listings matched in both HTML and EPUB")
+
+
 def verify():
     home = Links(OUT / "index.html")
     if "MathBooks/Verification/" not in home.links or not (OUT / "MathBooks/Verification/index.html").is_file():
@@ -283,6 +335,7 @@ if __name__ == "__main__":
     finite_site.stage(OUT, finite_checks)
     library.build(OUT, BOOKS)
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
+    verify_first_semester_listings(OUT)
     check_linear.check_downloads(OUT)
     verify()
     print(f"Serve {OUT} over HTTP to read the books.")

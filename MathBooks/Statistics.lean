@@ -1,3 +1,6 @@
+import Mathlib.Probability.Distributions.Gaussian.Multivariate
+import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+import Mathlib.Probability.HasLaw
 import Mathlib.Probability.CentralLimitTheorem
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -16,7 +19,7 @@ namespace MathBooks.Statistics
 /-!
 # Statistics with Lean 4
 
-Year 1 · Semester 1 · 200 pages · [Open book](books/Statistics.pdf#page=1)
+Year 1 · Semester 1 · 256 pages · [Open book](books/Statistics.pdf#page=1)
 
  * [Contents · 2](books/Statistics.pdf#page=2)
  * [How to study a statistical claim · 3](books/Statistics.pdf#page=3)
@@ -25,9 +28,36 @@ Year 1 · Semester 1 · 200 pages · [Open book](books/Statistics.pdf#page=1)
 
 What is the unit of observation? How did it enter the sample? What would have been different under another assignment? Return to these questions before choosing a formula. Try the linked practice problems before opening the worked solutions.
 
-Scope. Each of the 259 numbered items has a statement, an English argument and a Lean declaration. The 142 exercises share the numbering of the print edition. A calculation with a supplied critical value checks the calculation. The distributional assumptions and the suitability of the study design require their own justification. Section 5.2 ends with the central limit theorem for the sample mean and its threshold probabilities.
+Scope. Each of the 282 numbered items has a statement, an English argument and a Lean declaration. The 142 exercises share the numbering of the print edition. A calculation with a supplied critical value checks the calculation. The distributional assumptions and the suitability of the study design require their own justification. Chapter 5 ends with the central limit theorem for the sample mean and its threshold probabilities. Section 7.4 derives the exact chi-square, Student and F laws for Gaussian samples.
 
-[Proof index and build evidence](verification/Statistics/) · [Exercise directory](books/Statistics.pdf#page=193)
+[Proof index and build evidence](verification/Statistics/) · [Exercise directory](books/Statistics.pdf#page=245)
+-/
+
+
+/-!
+## Before Chapter 1
+
+[First reading route](books/Statistics.pdf#page=6)
+
+### What does a proof certify?
+
+A waiting-time record can settle a question about twelve completed jobs. It takes an argument about which jobs entered the record to extend that answer to next week. In this course each formal statement marks the precise claim that survives once its assumptions have been fixed.
+
+### Choose a route through the data
+
+Start with the guided proof or the laboratory waits in Section 1.1. The four laboratories after Chapter 17 follow denominators, sampling decisions, model predictions and resampling. For a first self-test, try Exercise 1.13 on rounding before starting the chapter review with Exercise 1.14.
+
+### Three minutes for whom?
+
+In Example 3.2 the individual changes are −4 and −2 minutes. Their mean is −3, yet neither possible assignment yields a contrast of −3. Keep that distinction in mind when reading estimates. For mathematical preparation, review limits before Section 5.2, derivatives of logarithms before Section 8.2 and matrix multiplication before Section 11.1.
+
+### Before and after sampling
+
+Before a test, X counts the passes and X/n is random. After 80 passes in 100 trials, its observed value is 0.80. The cumulative distribution function F(x) = P(X ≤ x) instead asks how often a count reaches at most x. In Lean, 2 − 5 equals 0 in Nat and −3 in Int. Choose a signed type for differences.
+
+### An empty confidence set
+
+Read pivotInterval in Theorem 6.1 with x = 4, s = 2 and z = −1. An absolute value cannot be at most −1. The endpoint test asks for 6 ≤ u ≤ 2, which also fails for every u. The equivalence survives because both conditions are false. A central confidence procedure uses a positive cutoff.
 -/
 
 namespace C01
@@ -37,12 +67,12 @@ open Finset
 /-!
 ## 1. Distributions and measurement
 
-[Read pages 6–16](books/Statistics.pdf#page=6) · [Practice](MathBooks/StatisticsPractice/?chapter=1)
+[Read pages 7–19](books/Statistics.pdf#page=7) · [Practice](MathBooks/StatisticsPractice/?chapter=1)
 
- * [1.1 Reading a distribution from a graph · 7](books/Statistics.pdf#page=7)
- * [1.2 Center, spread and resistance · 10](books/Statistics.pdf#page=10)
- * [1.3 Density curves and the normal model · 13](books/Statistics.pdf#page=13)
- * [Chapter 1 exercises · 15](books/Statistics.pdf#page=15)
+ * [1.1 Reading a distribution from a graph · 8](books/Statistics.pdf#page=8)
+ * [1.2 Center, spread and resistance · 11](books/Statistics.pdf#page=11)
+ * [1.3 Density curves and the normal model · 15](books/Statistics.pdf#page=15)
+ * [Chapter 1 exercises · 18](books/Statistics.pdf#page=18)
 
 A laboratory promises to start a job within ten minutes. The manager reports a mean wait below eight minutes. A visitor remembers waiting twenty-six. Both reports can be accurate. To assess the promise, we need to know how waits vary and what fraction meet the deadline. The unit of observation matters too. A visitor who submits five jobs contributes five waiting times to a job-level study but only one visit to a visitor-level study.
 
@@ -116,6 +146,8 @@ Exercise 1.3. Combining unequal bins
 
 Two adjacent bins have widths $`u,v>0` and heights $`a,b` with $`a\le b`. Show that their area-preserving merged height $`(ua+vb)/(u+v)` lies in $`[a,b]`.
 
+Hint. Multiply each proposed bound by the total width and cancel the matching rectangle on both sides.
+
 Solution. The merged rectangle has width $`u+v`. Multiplying the lower bound by this positive width leaves the requirement $`va\le vb`. The upper bound reduces to $`ua\le ub`. Both hold by multiplying the assumed order by a positive width. An unweighted average of the heights generally changes the area when the widths differ.
 -/
 
@@ -134,6 +166,8 @@ Exercise 1.4. A gap hidden by sorting
 
 The time series $`(2,2,9,9)` and $`(2,9,2,9)` have the same histogram at every common set of bin boundaries. Compute the sum of absolute successive changes for each series.
 
+Hint. Keep the original order and list the three jumps in each sequence before taking absolute values.
+
 Solution. Each data set contains two copies of each value. The first path jumps only once, giving $`0+7+0=7`. The second path jumps at every step, giving $`7+7+7=21`. A process engineer trying to assess how often a machine switches states would lose the most important feature by retaining only frequencies.
 -/
 
@@ -141,6 +175,25 @@ theorem temporalVariation :
     (|(2 : ℝ) - 2| + |9 - 2| + |9 - 9| = 7) ∧
     (|(9 : ℝ) - 2| + |2 - 9| + |9 - 2| = 21) := by
   norm_num
+
+
+/-!
+#### Two rectangles with the same area
+
+One job lies in the five-minute bin starting at 10 and one in the fifteen-minute bin starting at 15. Their densities are 1/60 and 1/180 per minute. Multiplying each height by its width gives 1/12. At the other end of the plot, two jobs share a wait of 3 minutes and two share a wait of 5.
+
+#### Read the queue from left to right
+
+In bin order the widths are 5, 5, 5 and 15 minutes. The heights are 1/15, 1/10, 1/60 and 1/180 per minute. The last two stems each have a single leaf, 0 on stem 1 and 6 on stem 2. The denominator here is twelve completed jobs. A job still waiting after ten minutes already counts as a miss in a deadline study.
+
+#### Recover the deadline from the log
+
+Disjoint bins covering every job count each record exactly once. Nonnegative counts then give nonnegative areas summing to one. The first ten recorded waits fall below 10. The next is exactly 10 and the last is 26. Moving the boundary from “below” to “at most” therefore adds one job, the count used in the formal calculation.
+
+#### What merging hides
+
+Combining the two rightmost bins gives width 20 and area 2/12, hence height 1/120 per minute. The merged bar cannot locate the two waits. Sorting loses a different kind of information. The paths 2, 2, 9, 9 and 2, 9, 2, 9 each spend two observations at each level, yet one switches once and the other switches three times.
+-/
 
 /-!
 ### 1.2 · Center, spread and resistance
@@ -153,7 +206,7 @@ The sample variance and standard deviation for $`n\ge2` are
 
 $$`s^2=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar x)^2,\qquad s=\sqrt{s^2}.`
 
-Once the mean is known, the first $`n-1` deviations determine the last. This constraint explains the loss of one degree of freedom. Under independent sampling from a common population with finite variance, the divisor $`n-1` makes $`s^2` unbiased for that variance. For a complete finite population described on its own terms, the mean squared deviation instead uses $`n`.
+Once the mean is known, the first $`n-1` deviations determine the last. This constraint explains the loss of one degree of freedom. Under independent sampling from a common population with finite variance, the divisor $`n-1` makes $`s^2` unbiased for that variance. See [Theorem 7.30](books/Statistics.pdf#page=125). For a complete finite population described on its own terms, the mean squared deviation instead uses $`n`.
 
 Use the median and IQR for a resistant description of skewed data. Pair the mean with the standard deviation for approximately symmetric data without extreme tails. For a change of units $`y_i=a+bx_i`, the mean becomes $`a+b\bar x` and the standard deviation becomes $`|b|s`. Translation disappears when we subtract the new mean.
 -/
@@ -225,6 +278,8 @@ Exercise 1.8. A variance from summary totals
 
 The job log has $`\sum x_i=88` and $`\sum x_i^2=1094`. Calculate the mean and sample variance from these totals.
 
+Hint. Subtract twelve times the squared mean from the sum of squares before choosing the variance divisor.
+
 Solution. Divide 88 by 12 to get $`22/3` minutes. The squared loss about the mean equals $`1094-12(22/3)^2=1346/3`. Eleven degrees of freedom give $`s^2=1346/33` square minutes. The standard deviation of about $`6.39` minutes is relatively large because the wait of 26 enters through a squared deviation.
 -/
 
@@ -238,6 +293,8 @@ Exercise 1.9. Updating a running mean
 
 A file of size $`n>0` has mean $`m`. A new record $`x` arrives. Prove that the updated mean is $`m+(x-m)/(n+1)`, and that it rises exactly when $`x>m`.
 
+Hint. Write the old total as nm and subtract the old mean from the updated fraction.
+
 Solution. The existing total is $`nm`. Write $`nm+x=(n+1)m+(x-m)`, then divide by the new count. The update has the sign of $`x-m` because $`n+1` is positive. This formula requires retaining only the count and mean. Rounding the mean after each arrival can nevertheless accumulate error.
 -/
 
@@ -250,6 +307,21 @@ theorem updateMean (m x n : ℝ) (hn : 0 < n) :
     ring
   · rw [lt_div_iff₀ hp]
     constructor <;> intro h <;> linarith
+
+
+/-!
+#### Two occurrences of the same wait
+
+The two jobs lasting 3 minutes each contribute 3 − 22/3 to the sum of deviations. Indexing jobs preserves both contributions. For the complete list, divide squared loss by twelve to describe a uniformly chosen record. For a sample from a larger population, the pairwise argument in Section 7.1 explains how division by eleven removes bias under independent sampling with common mean and variance.
+
+#### Uniqueness and the upper whisker
+
+With at least one observation, every center t different from the mean m incurs an extra n(m − t)² > 0. Thus the mean uniquely minimizes squared loss. The boxplot answers a different question. Its upper fence is 16 minutes, as queueFence verifies. Scanning the original values shows that 10 is the largest one inside that fence, so the whisker ends there.
+
+#### A thirteenth job
+
+After a wait of 16 minutes, the total rises from 88 to 104 and the mean becomes 104/13 = 8. The update formula gives the same answer because the positive integer 12 is an admissible real weight. Rounding the old mean to 7.3 first would reconstruct a total of 87.6 and produce a new mean near 7.97.
+-/
 
 /-!
 ### 1.3 · Density curves and the normal model
@@ -309,6 +381,8 @@ Exercise 1.12. Locating the peak
 
 Prove that the normal density divided by its value at $`\mu` is at most one, with equality precisely when $`x=\mu`. Use the ratio $`\exp(-((x-\mu)/\sigma)^2/2)` and $`\sigma>0`.
 
+Hint. Compare the exponent with zero and identify when its squared term can vanish.
+
 Solution. The square is nonnegative, so the exponent cannot be positive. The exponential function is increasing and equals one at zero. Equality forces the squared standard score to vanish. A nonzero scale then forces $`x-\mu=0`. Conversely the exponent at $`x=\mu` is zero, which gives the claimed equality.
 -/
 
@@ -326,6 +400,8 @@ Exercise 1.13. Two tails and rounding error
 
 Assume a symmetric continuous model with left-tail value $`p` at a positive cutoff and $`1-p` at its negative. Suppose $`|p-0.975|\le0.0005`. Bound the discrepancy between the central probability and $`0.95`.
 
+Hint. Subtract the lower cumulative probability from the upper one, then collect terms involving the rounding error.
+
 Solution. Subtract the two cumulative probabilities to obtain $`2p-1`. Subtracting $`0.95` gives $`2(p-0.975)`. The absolute error is at most twice the tabulation error, hence at most $`0.001`. This bound concerns only rounding at the specified cutoff. It leaves uncertainty about the model itself untouched.
 -/
 
@@ -333,6 +409,17 @@ theorem centralRounding (p : ℝ) (h : |p - 975/1000| ≤ 5/10000) :
     |(p - (1-p)) - 95/100| ≤ 1/1000 := by
   rw [abs_le] at h ⊢
   constructor <;> linarith
+
+
+/-!
+#### The left tail of a waiting-time model
+
+For a uniform time on \[0, 10\], the rectangle of height 0.1 over \[2, 5\] has area 0.3. A curved density uses an integral to measure the same kind of area. A normal model fitted to the queue puts roughly Φ(−7.33/6.39), about 13%, below zero. This impossible region gives a reason to reconsider the model even before drawing a quantile plot.
+
+#### Cancel the height at the peak
+
+The normal density at its mean equals the common factor 1/(σ√(2π)), since the exponential there is one. Dividing by that height leaves the exponential in normalPeak. At a distance of 1.5 standard deviations the ratio is exp(−1.125), about 0.325. The area beyond the same upper cutoff is about 0.0668. A relative height and a tail area answer different questions.
+-/
 
 /-!
 ### Chapter review
@@ -344,6 +431,8 @@ Return to the choice of a summary. Squared deviations gave the mean a precise op
 Exercise 1.14. Why the middle observation works
 
 Let $`a\le b\le c`. Show that replacing $`b` by any $`t` as the center of the three observations cannot reduce their total absolute deviation.
+
+Hint. Bound the sum of the two outer distances using the triangle inequality before adding the middle distance.
 
 Solution. At $`b`, the two outer distances add to $`c-a`, and the middle distance vanishes. At $`t`, the two outer distances alone sum to at least $`|c-a|` by the triangle inequality. Adding the nonnegative middle distance proves the comparison. The same pairing idea works for a longer ordered sample by pairing observations from opposite ends.
 -/
@@ -361,6 +450,8 @@ theorem medianLoss (a b c t : ℝ) (hab : a ≤ b) (hbc : b ≤ c) :
 Exercise 1.15. A distribution-free tail bound
 
 Let $`I` be a finite set of observations. Given $`d>0`, show that the number with $`|x_i-m|\ge d`, multiplied by $`d^2`, cannot exceed $`\sum_{i\in I}(x_i-m)^2`.
+
+Hint. Restrict the sum to records beyond the threshold and bound each retained squared deviation from below.
 
 Solution. Restrict the squared loss to records meeting the threshold. On each such record the loss is at least $`d^2`. Adding back the nonnegative losses from the omitted records only increases the sum. Thus the count is bounded by the total squared loss divided by $`d^2`. With $`m=\bar x` the numerator becomes $`(n-1)s^2` for a sample of size at least two.
 -/
@@ -380,6 +471,17 @@ theorem tailBound {ι : Type} (I : Finset ι) (x : ι → ℝ)
     _ ≤ _ := sum_le_sum_of_subset_of_nonneg (filter_subset _ I)
       (by intros; exact sq_nonneg _)
 
+
+/-!
+#### The full set of medians
+
+The tabulated range 0.9745 to 0.9755 gives central probabilities from 0.949 to 0.951. Either endpoint attains the stated error bound. For the absolute-loss problem, pair the smallest observation with the largest, then work inward. Each pair pays its minimum whenever the center lies between its endpoints. With an even sample these intervals intersect in the closed interval between the two middle observations.
+
+#### Count first, then divide
+
+For the queue, set m = 22/3 and d = 15 minutes. The squared loss is 1346/3, so at most 1346/675 < 2 observations can lie at least 15 minutes from the mean. The count is an integer and the wait of 26 minutes qualifies. Exactly one job does. Exercise 4.16 replaces equal record weights with probability weights.
+-/
+
 end C01
 
 namespace C02
@@ -389,15 +491,15 @@ open Finset
 /-!
 ## 2. Relationships between variables
 
-[Read pages 17–34](books/Statistics.pdf#page=17) · [Practice](MathBooks/StatisticsPractice/?chapter=2)
+[Read pages 20–40](books/Statistics.pdf#page=20) · [Practice](MathBooks/StatisticsPractice/?chapter=2)
 
- * [2.1 Scatterplots and local patterns · 18](books/Statistics.pdf#page=18)
- * [2.2 Correlation and its limits · 20](books/Statistics.pdf#page=20)
- * [2.3 Least squares and prediction · 23](books/Statistics.pdf#page=23)
- * [2.4 When a line misleads · 26](books/Statistics.pdf#page=26)
- * [2.5 Two-way tables and reversals · 28](books/Statistics.pdf#page=28)
- * [2.6 From association to a causal question · 31](books/Statistics.pdf#page=31)
- * [Chapter 2 exercises · 33](books/Statistics.pdf#page=33)
+ * [2.1 Scatterplots and local patterns · 21](books/Statistics.pdf#page=21)
+ * [2.2 Correlation and its limits · 24](books/Statistics.pdf#page=24)
+ * [2.3 Least squares and prediction · 27](books/Statistics.pdf#page=27)
+ * [2.4 When a line misleads · 30](books/Statistics.pdf#page=30)
+ * [2.5 Two-way tables and reversals · 33](books/Statistics.pdf#page=33)
+ * [2.6 From association to a causal question · 36](books/Statistics.pdf#page=36)
+ * [Chapter 2 exercises · 38](books/Statistics.pdf#page=38)
 
 A team benchmarking a program records both the size of each batch and the seconds needed to process it. A plot of run times alone cannot tell the team how long the next batch will take. The pairing of sizes and times carries the information they need. The same issue arises when departments compare completion rates and discover that they receive quite different mixes of work.
 
@@ -466,6 +568,8 @@ Exercise 2.3. A diagnostic for curvature
 
 For the curve $`f(x)=x^2`, prove that the three-point average at $`x-h,x,x+h` exceeds $`f(x)` by $`2h^2/3` whenever $`h\ne0`.
 
+Hint. Expand the two outer squares together and track which terms change sign when h changes sign.
+
 Solution. Expanding the outer squares gives opposite linear terms $`-2xh` and $`2xh`. The two terms in $`h^2` have the same sign and survive averaging. The positive excess doubles twice when the spacing doubles. Thus a wider neighborhood can increase systematic distortion even while reducing short-scale noise.
 -/
 
@@ -483,12 +587,29 @@ Exercise 2.4. The cost of breaking pairs
 
 Two records have $`x_1<x_2` and $`y_1<y_2`. Prove that the sum of cross-products for the original pairs is strictly larger than it is after exchanging their two responses.
 
+Hint. Subtract the exchanged cross-products from the original sum and factor by the difference in inputs.
+
 Solution. Subtract the sum for the exchanged pairing from the original sum. The result factors as $`(x_2-x_1)(y_2-y_1)`. Both factors are positive. Neither marginal list changes, yet the cross-product changes strictly. The next section uses this quantity after centering to measure linear association.
 -/
 
 theorem exchange (x₁ x₂ y₁ y₂ : ℝ) (hx : x₁ < x₂) (hy : y₁ < y₂) :
     x₁*y₂ + x₂*y₁ < x₁*y₁ + x₂*y₂ := by
   linarith [mul_pos (sub_pos.mpr hx) (sub_pos.mpr hy)]
+
+
+/-!
+#### Read a residual in seconds
+
+At 400 records the line predicts 1.1 + 2.3 × 4 = 10.3 seconds. Start at that height and move down to the observed 8 seconds. The signed movement is 8 − 10.3 = −2.3 seconds. A new run at the same size can give a different residual, even if the fitted line stays fixed.
+
+#### A straight line shifted by smoothing
+
+On the line y = x, take the three adjacent sampled inputs 1, 2 and 6. Their average response is 3, one unit above the response at the middle input. The right gap is four times the left gap. Replacing 6 by 3 equalizes the gaps and puts the average back at 2.
+
+#### Two ways to see smoothing error
+
+The three interior means 6, 22/3 and 31/3 rise even though the raw time falls from 9 to 8. The endpoints have no two-sided neighborhood. For the curve y = x² the excess at spacing 1 is 2/3. At spacing 2 it is 8/3, so doubling the spacing quadruples this distortion.
+-/
 
 /-!
 ### 2.2 · Correlation and its limits
@@ -558,6 +679,8 @@ Exercise 2.7. A perfect rule with zero correlation
 
 Take $`x=(-1,0,1)` and $`y=x^2` componentwise. Compute the centered cross-product and verify that the two sums of squares are positive.
 
+Hint. Center the response column first, then compare the contributions from the two outer observations.
+
 Solution. The means are 0 and $`2/3`. Centering gives $`v=(1/3,-2/3,1/3)`. Multiplying by the centered inputs gives cancelling outer terms and a zero middle term. The sums of squares are 2 and $`2/3`, so the denominator is positive and the correlation is zero even though every response is determined by the input.
 -/
 
@@ -573,6 +696,8 @@ Exercise 2.8. Changing a measurement scale
 
 Let $`A,B>0` denote squared lengths and $`C` the cross-product. A positive scale factor $`k` applied to the first centered column replaces $`A,C` by $`k^2A,kC`. Prove that the correlation is unchanged.
 
+Hint. Pull the square of the positive scale factor out of the denominator’s square root.
+
 Solution. The new denominator is $`\sqrt{k^2AB}=k\sqrt{AB}` because $`k` is positive. Its factor $`k` cancels the one in the numerator. In contrast, the covariance retains the factor. For example, changing time from seconds to milliseconds multiplies covariance by one thousand without changing correlation.
 -/
 
@@ -582,6 +707,21 @@ theorem positiveScale (A B C k : ℝ) (ha : 0 < A) (hb : 0 < B)
   have hs := Real.sqrt_pos_of_pos (mul_pos ha hb)
   rw [mul_assoc, Real.sqrt_mul (sq_nonneg k), Real.sqrt_sq hk.le]
   field_simp
+
+
+/-!
+#### Why exchanging responses matters
+
+Expanding the centered products gives Sxy = Σ(xy) − n times the product of the two column means. Exchanging two responses leaves both means fixed, so the change in Sxy equals the change in the raw cross-product sum. The benchmark gives Sxy = 23. Its sample covariance divides by 5 − 1 and equals 23/4.
+
+#### When correlation reaches its bounds
+
+Put t = Sxy/Sxx. The sum of the squared components of v − tu is Syy − Sxy²/Sxx, so Sxy² ≤ Sxx Syy. Equality forces every square to vanish. With positive spread in both columns, this means v = tu with a nonzero t. Its sign determines whether the correlation is 1 or −1.
+
+#### A change of direction
+
+For x equal to −1, 0 and 1, the responses 1, 0 and 1 give a U with zero centered cross-product. Changing all three responses to 1 instead makes the correlation undefined. When both spreads are positive, multiplying one column by k < 0 multiplies its standard deviation by the absolute value of k. The resulting correlation changes sign.
+-/
 
 /-!
 ### 2.3 · Least squares and prediction
@@ -665,6 +805,8 @@ Exercise 2.12. Explaining a fraction of variation
 
 Assume $`A,B>0`. Prove that the fractional loss reduction from $`B` to $`B-C^2/A` is the squared correlation $`(C/\sqrt{AB})^2`.
 
+Hint. Divide the absolute loss reduction by B before squaring the expression for correlation.
+
 Solution. The absolute reduction is $`C^2/A`. Divide by $`B` to get $`C^2/(AB)`. Since $`AB` is positive, the square of its square root is $`AB`. The resulting fraction is the square of the normalized cross-product. For the benchmark it is $`529/620`, about $`85.3\%` of the total squared variation.
 -/
 
@@ -679,6 +821,8 @@ Exercise 2.13. Reversing the axes
 
 For $`A,B>0` and $`C^2<AB`, show that the product of the two slopes $`C/A` and $`C/B` is strictly less than one.
 
+Hint. Put the product over one denominator and check its sign before comparing with one.
+
 Solution. The product simplifies to $`C^2/(AB)`. The denominator is positive, so comparing with one is equivalent to the supplied strict inequality. Thus exchanging predictor and response does not give the inverse fitted line in this case. The two regressions minimize different sums of squared errors.
 -/
 
@@ -686,6 +830,21 @@ theorem reversedFit (A B C : ℝ) (ha : 0 < A) (hb : 0 < B)
     (h : C^2 < A*B) : (C/A)*(C/B) < 1 := by
   rw [div_mul_div_comm, div_lt_iff₀ (mul_pos ha hb), one_mul, ← pow_two]
   exact h
+
+
+/-!
+#### Complete the square in the slope
+
+For Sxx > 0, the loss equals Syy − Sxy²/Sxx + Sxx(b − Sxy/Sxx)². Only the last term changes with b, and it vanishes at exactly one slope. Theorem 1.6 already fixed the best intercept for each slope. If Syy is also positive, dividing the reduction Sxy²/Sxx by Syy recovers the squared correlation of Exercise 2.12.
+
+#### How much does a round slope cost?
+
+Suppose the team rounds the fitted slope to 2 seconds per hundred records and refits the intercept to keep the line through (3, 8). Its new intercept is 2. The total squared loss rises by 10(2 − 2.3)² = 0.9 square seconds. At size 4 the prediction falls to 10 seconds, so the residual there actually shrinks in magnitude.
+
+#### Two regressions through one point
+
+Time on size has slope 23/10. Size on time has slope 23/62. Their product is 529/620, below one, so solving the first fitted equation for size would give a different prediction from fitting the second regression. Theorem 2.5 supplies the bound C² ≤ AB that makes the algebraic fraction C²/(AB) a genuine share of variation.
+-/
 
 /-!
 ### 2.4 · When a line misleads
@@ -746,6 +905,8 @@ Exercise 2.16. A forced residual property
 
 Let $`\sum_i u_i=\sum_i v_i=0`. Show that $`\sum_i(v_i-bu_i)=0` for every slope $`b`. What does this tell us about the diagnostic value of a zero residual sum?
 
+Hint. Split the sum into two centered totals and try a deliberately poor slope.
+
 Solution. Pull the scalar $`b` outside the sum to get $`0-b\cdot0=0`. Even a deliberately poor slope has this property when the line passes through the pair of sample means. A residual plot asks the stronger empirical question of whether departures show structure across input values.
 -/
 
@@ -759,6 +920,8 @@ Exercise 2.17. The restricted range effect
 
 In a signal-plus-noise model with unit slope, input variance $`V` and uncorrelated noise of variance $`D>0`, squared correlation equals $`V/(V+D)`. For $`0<U<V`, prove the ratio falls if the input variance changes from $`V` to $`U` with noise held fixed.
 
+Hint. Cross-multiply using the positive denominators and cancel the common product of the two input variances.
+
 Solution. The covariance of input and response equals the input variance, while the response variance is $`V+D`. This gives the stated model formula. Cross-multiplying the two ratios cancels $`UV`, leaving $`UD<VD`. The conclusion depends on the noise variance and lack of correlation being preserved under the restriction.
 -/
 
@@ -766,6 +929,17 @@ theorem rangeEffect (U V D : ℝ) (hu : 0 < U) (hv : U < V)
     (hd : 0 < D) : U/(U+D) < V/(V+D) := by
   rw [div_lt_div_iff₀ (add_pos hu hd) (add_pos (hu.trans hv) hd)]
   linarith [mul_lt_mul_of_pos_right hv hd]
+
+
+/-!
+#### The cost of a new predictor position
+
+At size 5 the leverage is 1/5 + 4/10 = 0.6. For a new point at offsets d and q, shifting all old coordinates adds ndq/(n + 1)² to the cross-product because both old centered sums vanish. The new point adds n²dq/(n + 1)². Together these terms give ndq/(n + 1), including its sign.
+
+#### A point beyond the observed range
+
+The old line predicts 24.1 seconds at size 10, placing the new observation 18.1 seconds below the prediction. The refitted slope falls to about 0.223 seconds per hundred records. For comparison, a horizontal line through the original mean gives residuals −4, −3, 1, 0 and 6. Their sum is zero despite the obvious trend.
+-/
 
 /-!
 ### 2.5 · Two-way tables and reversals
@@ -828,6 +1002,8 @@ Exercise 2.20. An independence check without division
 
 Consider a two-by-two count table with rows $`(a,b)` and $`(c,d)` of positive totals. Show that the first-column conditional proportions are equal exactly when $`ad=bc`.
 
+Hint. Write the conditional rates using their row totals and expand both sides after cross-multiplication.
+
 Solution. Multiply $`a/(a+b)=c/(c+d)` by the two positive row totals. Expanding yields $`ac+ad=ac+bc`. Cancel $`ac`. Every step is reversible. This checks exact equality in a finite table. Sampling variability means a population model of independence need not produce exact sample equality.
 -/
 
@@ -841,12 +1017,29 @@ Exercise 2.21. Recovering a hidden workload
 
 Suppose a system succeeds with probability $`0.9` on easy jobs and $`0.2` on hard jobs. Its mixture success probability is $`0.27`. Determine the only possible easy-job weight $`w`.
 
+Hint. Express the mixture as the hard-job rate plus the easy-job share times the rate difference.
+
 Solution. Write the mixture probability as $`0.9w+0.2(1-w)=0.2+0.7w`. Subtracting $`0.2` leaves $`0.7w=0.07`, hence $`w=0.1`. Substitution recovers $`0.27`. The two distinct class probabilities make the weight identifiable from this exact mixture equation.
 -/
 
 theorem inferWeight (w : ℝ) :
     (9/10)*w + (2/10)*(1-w) = 27/100 ↔ w = 1/10 := by
   constructor <;> intro h <;> linarith
+
+
+/-!
+#### Two ways to change a comparison
+
+For Y = X + E with uncorrelated noise, Cov(X,Y) = V and Var(Y) = V + D. Hence squared correlation is V/(V + D) when V > 0. In the workload table, combining strata instead changes the weights. The success and failure counts are (27, 73) for A and (73, 27) for B. These totals discard the difficulty labels.
+
+#### Keep the workload fixed
+
+System A historically receives 10% easy jobs and B receives 90%. Under a common easy-job share w, their rates become 0.2 + 0.7w and 0.1 + 0.7w. The difference stays at 0.1 even at w = 0 or w = 1. At w = 0.5 the two rates are 0.55 and 0.45.
+
+#### When a mixture cannot be recovered
+
+The count table needs nonnegative entries and positive row totals. Cross-multiplication uses only the positivity of the totals. A second kind of division appears in the workload problem, where the difference between the two class rates is essential. If both were 0.27, every easy-job weight between zero and one would produce 0.27, leaving the workload unidentified.
+-/
 
 /-!
 ### 2.6 · From association to a causal question
@@ -900,6 +1093,8 @@ Exercise 2.24. Bounding the missing comparison
 
 Return to the two observed times 8 and 10. Let the missing B time $`u` and the missing A time $`v` both lie in $`[0,20]`. Find sharp bounds on the average effect.
 
+Hint. Write the effect as a function of both missing times and inspect the signs of their coefficients.
+
 Solution. The effect is $`(8-u+v-10)/2`. It decreases with $`u` and increases with $`v`. The minimum occurs at $`(20,0)` and is $`-11`. The maximum occurs at $`(0,20)` and is 9. Both choices obey the constraints, so a tighter bound requires new information.
 -/
 
@@ -917,6 +1112,8 @@ Exercise 2.25. Sensitivity to selection
 
 An observed mean gap is $`-3` minutes. If the magnitude of the baseline difference is at most 2 minutes, prove that the effect in the A group must be between $`-5` and $`-1` minutes.
 
+Hint. Isolate the treatment effect by subtracting the baseline gap, then consider both extremes of that gap.
+
 Solution. Let $`e` be the effect and $`s` the baseline gap. By the decomposition, $`e+s=-3`. The interval $`-2\le s\le2` implies $`-5\le -3-s\le-1`. The sign is robust to selection within this assumed bound. Whether the bound itself is credible requires knowledge of job assignment.
 -/
 
@@ -924,6 +1121,17 @@ theorem selectionSensitivity (e s : ℝ) (h : e+s = -3) (hs : |s| ≤ 2) :
     -5 ≤ e ∧ e ≤ -1 := by
   rw [abs_le] at hs
   constructor <;> linarith
+
+
+/-!
+#### Who is included in the causal effect?
+
+Write T = 1 for a job routed to A. Among these jobs, m11 is the observed mean and m10 is the mean they would have had on B. Their difference describes the effect for jobs actually routed to A. Averaging over all jobs also requires the unobserved mean under A for those routed to B.
+
+#### Watch the missing cells
+
+Write each job’s times in the order (A, B). The first world gives (8, 12) and (6, 10). The second gives (8, 4) and (14, 10). Only the first entry for job one and the second entry for job two are observed. Setting the missing entries to 20 and 0 attains the lower bound −11. Reversing them attains 9.
+-/
 
 /-!
 ### Chapter review
@@ -935,6 +1143,8 @@ Choose the comparison that answers the question. In regression, normal equations
 Exercise 2.26. Certifying a least-squares fit
 
 Suppose a candidate line has residuals $`e_i` satisfying $`\sum_i e_i=0` and $`\sum_i x_i e_i=0`. Prove that changing its intercept by $`a` and slope by $`b` can never decrease the sum of squared residuals.
+
+Hint. Expand the new residual squares and separate the terms involving the two given zero sums.
 
 Solution. The new residual is $`e_i-(a+bx_i)`. Subtract the old squared loss from the new and sum. The cross terms give $`-2a\sum_i e_i-2b\sum_i x_i e_i`, both zero. What remains is $`\sum_i(a+bx_i)^2\ge0`. This proof even allows all input values to coincide, in which case uniqueness of the fitted coefficients can fail.
 -/
@@ -960,6 +1170,8 @@ Exercise 2.27. How different must the workloads be?
 
 Keep the rate pairs $`(0.9,0.2)` and $`(0.8,0.1)` from the two-system example. Let $`u` and $`v` be the proportions of easy work for A and B respectively. Find the precise condition for A's overall rate to be lower.
 
+Hint. Express each overall rate as a linear function of its own easy-job share before comparing them.
+
 Solution. The rates simplify to $`0.2+0.7u` and $`0.1+0.7v`. Rearranging the strict inequality gives $`v-u>1/7`. Equality produces a tie. The result quantifies how much imbalance is required to reverse a ten-percentage-point advantage within every difficulty class.
 -/
 
@@ -967,6 +1179,17 @@ theorem reversalThreshold (u v : ℝ) :
     (9/10)*u + (2/10)*(1-u) < (8/10)*v + (1/10)*(1-v) ↔
       1/7 < v-u := by
   constructor <;> intro h <;> linarith
+
+
+/-!
+#### Check both normal equations
+
+The fitted residuals in size order are 0.6, −0.7, 1, −2.3 and 1.4 seconds. They add to zero. Weighting them by size gives 0.6 − 1.4 + 3 − 9.2 + 7 = 0. Equality after a coefficient change requires a + bx = 0 at every observed x. Two distinct sizes force b = 0 and then a = 0.
+
+#### Draw the reversal region
+
+Place A’s easy-job share u on the horizontal axis and B’s share v on the vertical axis of a unit square. The tie line runs from (0, 1/7) to (6/7, 1). Above it B leads. Below it A leads. The observed point (0.1, 0.9) lies above the line. Every equal-mix point lies below it.
+-/
 
 end C02
 
@@ -977,13 +1200,13 @@ open Finset
 /-!
 ## 3. Designing a study
 
-[Read pages 35–47](books/Statistics.pdf#page=35) · [Practice](MathBooks/StatisticsPractice/?chapter=3)
+[Read pages 41–55](books/Statistics.pdf#page=41) · [Practice](MathBooks/StatisticsPractice/?chapter=3)
 
- * [3.1 Experiments and random assignment · 36](books/Statistics.pdf#page=36)
- * [3.2 Samples and populations · 38](books/Statistics.pdf#page=38)
- * [3.3 What varies across samples · 41](books/Statistics.pdf#page=41)
- * [3.4 Ethics, consent and disclosure · 44](books/Statistics.pdf#page=44)
- * [Chapter 3 exercises · 46](books/Statistics.pdf#page=46)
+ * [3.1 Experiments and random assignment · 42](books/Statistics.pdf#page=42)
+ * [3.2 Samples and populations · 45](books/Statistics.pdf#page=45)
+ * [3.3 What varies across samples · 48](books/Statistics.pdf#page=48)
+ * [3.4 Ethics, consent and disclosure · 51](books/Statistics.pdf#page=51)
+ * [Chapter 3 exercises · 54](books/Statistics.pdf#page=54)
 
 A laboratory is considering a new interface. Its fastest assistants volunteer first, and the mean completion time in the pilot falls. A supervisor wants to know whether the interface saves time, whether other assistants can expect the same benefit, and whether individual records can be shared. These are three different questions. Random assignment, probability sampling and a responsible data policy address different parts of the problem.
 
@@ -1048,6 +1271,8 @@ Exercise 3.3. A biased coin
 
 Let the two possible contrasts be $`d` and $`e`. If the first occurs with probability $`p`, show that the expected contrast differs from the fair-coin target by $`(p-1/2)(d-e)`. Compute the discrepancy for $`p=3/4`, $`d=-12` and $`e=6`.
 
+Hint. Subtract the equally weighted average from the new expectation and group terms by contrast.
+
 Solution. Subtract $`(d+e)/2` from $`pd+(1-p)e` and collect the two coefficients. In the pilot the discrepancy is $`(1/4)(-18)=-4.5` minutes. The unequal assignment overweights the more favorable contrast. A naive unweighted difference now misses the finite-pair target on average.
 -/
 
@@ -1061,6 +1286,8 @@ Exercise 3.4. Why match similar units
 
 Let $`d=a_1-b_0`, $`e=b_1-a_0` and $`m=(d+e)/2`. Express the randomization variance entirely in terms of the two assistants' average potential times.
 
+Hint. Write both deviations from the midpoint using the difference between the two possible contrasts.
+
 Solution. The deviations are $`(d-e)/2` and its negative. Their mean square is $`(d-e)^2/4`. Now $`d-e=(a_1+a_0)-(b_1+b_0)`. Thus the variance equals the squared difference between the two assistants' average potential times. Matching on predictive baseline measurements tries to make this unknown difference small.
 -/
 
@@ -1071,6 +1298,21 @@ theorem matchPrecision (a₁ a₀ b₁ b₀ : ℝ) :
     ((d-m)^2+(e-m)^2)/2 = ((a₁+a₀)/2-(b₁+b₀)/2)^2 := by
   dsimp
   ring
+
+
+/-!
+#### A mean outside the set of outcomes
+
+The volunteer pilot favors fast assistants before any treatment comparison begins. In the randomized pair, a fair coin instead puts probability 1/2 on −12 minutes and 1/2 on 6 minutes. Their midpoint −3 is the expected contrast. A single assignment has probability zero of producing that midpoint, even though the design is unbiased.
+
+#### Trace a coin flip through the table
+
+On heads we observe A’s new time 10 and B’s old time 22. On tails we observe B’s new time 20 and A’s old time 14. This reasoning treats the four times as fixed and assumes each assistant’s time is unaffected by the other’s assignment. In matchedExpectation the new outcome comes first for each person.
+
+#### Which denominator belongs to this variance?
+
+Both deviations from −3 have magnitude 9. The two possible assignments exhaust the randomization distribution, so each squared deviation receives weight 1/2. Estimating variance from two sampled observations would be a different task. With probability 3/4 on the first assignment the expected contrast instead becomes (3/4)(−12) + (1/4)6 = −7.5 minutes.
+-/
 
 /-!
 ### 3.2 · Samples and populations
@@ -1129,6 +1371,8 @@ Exercise 3.7. Two stages of selection
 
 One facility is selected with probability $`2/5`. Conditional on selecting it, three of its twelve workers are sampled uniformly without replacement. Find a given worker's overall inclusion probability and reciprocal weight.
 
+Hint. Follow the path through facility selection and then through conditional worker selection before inverting its probability.
+
 Solution. The conditional inclusion probability is $`3/12`. The worker cannot enter the sample through any other facility. Multiply $`2/5` by $`3/12` to obtain $`1/10`, then invert to obtain 10. The multiplication uses a conditional probability and requires no claim of independence between stages.
 -/
 
@@ -1142,6 +1386,8 @@ Exercise 3.8. How much can nonresponse change a rate?
 
 A census request goes to 100 workers. Of 80 respondents, 48 favor a change. With no assumptions about the 20 missing answers, bound the fraction in favor among all 100 and calculate the respondent-only rate.
 
+Hint. Let the number of missing supporters vary from zero to twenty while keeping the workforce denominator fixed.
+
 Solution. Let $`k` count the missing favorable answers. Then $`0\le k\le20`, and the full fraction is $`(48+k)/100`. Setting $`k` to either endpoint gives $`0.48` and $`0.68`. The respondents alone give $`0.60`. A majority among respondents therefore does not determine whether a majority exists in the frame.
 -/
 
@@ -1151,6 +1397,21 @@ theorem missingVotes (k : ℝ) (hk : 0 ≤ k) (hk' : k ≤ 20) :
   constructor
   · norm_num
   · constructor <;> linarith
+
+
+/-!
+#### Equal chances for people and pairs
+
+The average potential times are 12 and 21 minutes, giving a randomization variance of (12 − 21)² = 81. Now consider four people A, B, C and D. A simple random sample of two gives probability 1/6 to each of AB, AC, AD, BC, BD and CD. Choosing only AB or CD gives each person the same inclusion chance but rules out four pairs.
+
+#### Two estimates from one sample
+
+Day workers constitute 0.5 of the sample and 0.8 of the workforce. The day-minus-night mean gap is −10 minutes. Multiplying gives (0.5 − 0.8)(−10) = 3 minutes, exactly the difference between the raw estimate of 17 and the weighted estimate of 14. The true workforce mean remains unknown because most workers were never timed.
+
+#### A majority among all workers
+
+Each worker belongs to one facility, so inclusion follows a single path with probability (2/5)(3/12) = 1/10. In the census example, a majority requires at least 51 favorable votes. With 48 already recorded, three missing supporters suffice. The 21 possible integer counts of missing supporters yield rates from 0.48 to 0.68 in steps of 0.01.
+-/
 
 /-!
 ### 3.3 · What varies across samples
@@ -1165,7 +1426,7 @@ Here $`\theta` is the target. An unbiased estimator has $`m=\theta`. Its standar
 
 Mean squared error averages $`(t_s-\theta)^2` over the sampling distribution. It penalizes both systematic displacement and dispersion. Enlarging a probability sample usually reduces the dispersion of a mean. It does little to repair an absent stratum or a faulty measurement rule. Even an unbiased design can deliver a poor estimate on one draw.
 
-For a simple random sample without replacement, write $`S^2` for the population sum of squared deviations divided by $`N-1`, with $`N>1`. The variance of the sample mean is $`(1-n/N)S^2/n`. The finite population correction $`1-n/N` becomes negligible when the sampling fraction is small. A census removes this source of randomness, though measurement and processing errors can remain.
+For a simple random sample without replacement, write $`S^2` for the population sum of squared deviations divided by $`N-1`, with $`N>1`. The variance of the sample mean is $`(1-n/N)S^2/n`. The finite population correction $`1-n/N` approaches one as the sampling fraction tends to zero. A census removes this source of randomness, though measurement and processing errors can remain.
 -/
 
 /-!
@@ -1224,6 +1485,8 @@ Exercise 3.11. A biased rule can have smaller squared error
 
 Estimator A is unbiased with variance 9. Estimator B has bias 2 and variance 3. Compare their mean squared errors and find the exact range of possible biases $`b` for which B would still win at variance 3.
 
+Hint. Add the squared bias to the variance of each rule, then replace the second bias by a variable.
+
 Solution. A has mean squared error 9. B has mean squared error $`3+2^2=7`. For arbitrary bias $`b`, the strict comparison requires $`3+b^2<9`, or $`b^2<6`. Equivalently $`|b|<\sqrt 6`. A choice based on squared error alone can favor a less variable but biased procedure.
 -/
 
@@ -1240,6 +1503,8 @@ Exercise 3.12. The value of one correct match
 
 For positive $`M,n,k` show that increasing the observed overlap from $`k` to $`k+1` reduces $`Mn/k` by $`Mn/(k(k+1))`. Verify the reduction is positive.
 
+Hint. Factor out the product of the two list sizes before subtracting the reciprocal overlaps.
+
 Solution. Use the common denominator $`k(k+1)` and subtract $`Mnk` from $`Mn(k+1)`. The numerator remaining is $`Mn`, positive by assumption. With $`M=40,n=30`, the reduction from overlap 2 to 3 is 200 devices. Matching accuracy matters most when few records link the lists.
 -/
 
@@ -1251,6 +1516,21 @@ theorem overlapChange (M n k : ℝ) (hM : 0 < M) (hn : 0 < n)
   · field_simp
     ring
   · positivity
+
+
+/-!
+#### Why sampling without replacement helps
+
+Randomly order the N population values, where N > 1. Each draw has variance V = (N − 1)S²/N, and distinct draws share covariance c. The total is fixed, so its covariance with the first draw is V + (N − 1)c = 0. Thus c = −S²/N. For 1 ≤ n ≤ N, dividing nV + n(n − 1)c by n² gives (1 − n/N)S²/n.
+
+#### Where the weights enter
+
+The pairs (4, 8), (4, 12) and (8, 12) produce means 6, 8 and 10, each with weight 1/3. The weighted deviations from 8 cancel. This is the weighted version of Lemma 1.5 and explains the missing cross term in the error decomposition. Nonnegative weights ensure that the average of squared deviations really is nonnegative.
+
+#### What one matched record changes
+
+For lists of sizes 40 and 30, two shared records suggest 1200/2 = 600 devices. A third shared record changes the estimate to 1200/3 = 400. The comparison requires room for one more match in both lists. In the bias calculation, both endpoint biases ±√6 give squared error 9, so the strict improvement excludes both endpoints.
+-/
 
 /-!
 ### 3.4 · Ethics, consent and disclosure
@@ -1305,6 +1585,8 @@ Exercise 3.15. Rounding both means
 
 In the dashboard example suppose the two reported means are rounded, with each absolute rounding error at most $`1/2` minute. Bound the absolute error of the reconstructed value relative to its true value.
 
+Hint. Multiply each rounding error by its group size before applying the triangle inequality to their difference.
+
 Solution. Write the rounding errors as $`e` and $`f`. The reconstructed value has error $`5e-4f`. The triangle inequality gives $`|5e-4f|\le5|e|+4|f|\le9/2` minutes. Rounding weakens exact reconstruction, yet an interval of possible times can still be revealing.
 -/
 
@@ -1318,6 +1600,8 @@ Exercise 3.16. Replacing a single bounded record
 
 A release reports a mean for $`n>0` records. All records lie in $`[0,M]`. If one value $`x` changes to $`y` and the other records have total $`T`, bound the absolute change in the mean by $`M/n`.
 
+Hint. Subtract the two means over a common denominator and locate the largest possible separation of the replaced values.
+
 Solution. Subtract the two means to cancel $`T`. The remaining absolute change is $`|x-y|/n`. Since $`0\le x,y\le M`, the difference lies in $`[-M,M]`. Divide by the positive count. This bound measures sensitivity to replacement. It supplies no guarantee against identification from other information.
 -/
 
@@ -1327,6 +1611,17 @@ theorem replaceSensitivity (n M T x y : ℝ) (hn : 0 < n)
   rw [← sub_div, abs_div, abs_of_pos hn, div_le_div_iff_of_pos_right hn,
     abs_le]
   constructor <;> linarith
+
+
+/-!
+#### Decide what a release reveals
+
+Before collecting times, separate the person inviting volunteers from the supervisor assigning shifts. Tell participants who can link a record to a worker and when that link will be removed. Before publishing, compare the proposed summary with every earlier release. A pair of exact means can reveal a single time when the retained people and their measurements are identical in both reports.
+
+#### How large can a rounding error become?
+
+Let e and f be the reported means minus their exact values for the groups of five and four. The reported difference of totals is 26 minutes and its error is 5e − 4f. With half-minute rounding errors the hidden time must lie between 21.5 and 30.5 minutes. This bound assigns no probability to positions within the interval.
+-/
 
 /-!
 ### Chapter review
@@ -1338,6 +1633,8 @@ A credible study links an estimand to a sampling or assignment mechanism and ant
 Exercise 3.17. Unbiased totals with unequal inclusion probabilities
 
 Let $`S` index possible samples with probabilities $`p_s`, and $`I` index population units with values $`x_i`. Let $`z_{si}` indicate whether sample $`s` includes $`i` and suppose $`\sum_s p_s z_{si}=\pi_i>0` for each unit. Prove that $`\sum_i z_{si} x_i/\pi_i` has expectation $`\sum_i x_i`.
+
+Hint. Exchange the finite sums so that the inclusion indicators for each fixed population unit appear together.
 
 Solution. Multiply the estimated total for each sample by its probability, then interchange the two finite sums. The contribution for unit $`i` becomes $`(\sum_s p_s z_{si})x_i/\pi_i=x_i`. Adding over the population proves the claim without requiring independent inclusion. The formal identity works for any real weights satisfying the stated marginal equations, so it includes zero-one indicators.
 -/
@@ -1359,6 +1656,8 @@ Exercise 3.18. Two blocks of unequal size
 
 The new-minus-old contrasts for blocks of sizes 2 and 8 are $`a` and $`b`. Derive the difference between the equal-block average and the worker-weighted average. Find a sharp upper bound for its absolute value if $`|a-b|\le10`.
 
+Hint. Put both averages over a denominator of ten and collect the coefficient of each block contrast.
+
 Solution. The gap is $`(a+b)/2-(2a+8b)/10=3(a-b)/10`. Its absolute value is at most 3. Taking $`a=10,b=0` attains 3, so the bound is sharp. Treating each block as equally important and treating each worker as equally important correspond to different policy objectives.
 -/
 
@@ -1373,6 +1672,17 @@ theorem blockWeights (a b : ℝ) (h : |a-b| ≤ 10) :
     constructor <;> linarith
   · norm_num
 
+
+/-!
+#### Two weights with different jobs
+
+Replacing 0 by M attains the largest possible change M/n in the released mean. For unequal sampling, suppose exactly one of two workers is drawn, with probabilities 1/4 and 3/4. The estimated total is either 4x or 4y/3. Averaging over the draw gives x + y. Positive selection probabilities let both workers contribute despite their unequal chances.
+
+#### A change of sign from weighting
+
+Suppose the smaller block has a contrast of 6 minutes and the larger block a contrast of −2. Equal block weights give (6 − 2)/2 = 2 minutes. Equal worker weights give (2 × 6 − 8 × 2)/10 = −0.4 minutes. The resulting gap of 2.4 minutes lies below the sharp bound of 3.
+-/
+
 end C03
 
 namespace C04
@@ -1382,14 +1692,14 @@ open Finset
 /-!
 ## 4. Probability and random variation
 
-[Read pages 48–59](books/Statistics.pdf#page=48) · [Practice](MathBooks/StatisticsPractice/?chapter=4)
+[Read pages 56–69](books/Statistics.pdf#page=56) · [Practice](MathBooks/StatisticsPractice/?chapter=4)
 
- * [4.1 Randomness and repeated trials · 49](books/Statistics.pdf#page=49)
- * [4.2 Building a probability model · 51](books/Statistics.pdf#page=51)
- * [4.3 Random variables and their distributions · 53](books/Statistics.pdf#page=53)
- * [4.4 Expectation, variance and concentration · 55](books/Statistics.pdf#page=55)
- * [4.5 Conditioning, trees and Bayes' rule · 57](books/Statistics.pdf#page=57)
- * [Chapter 4 exercises · 59](books/Statistics.pdf#page=59)
+ * [4.1 Randomness and repeated trials · 57](books/Statistics.pdf#page=57)
+ * [4.2 Building a probability model · 59](books/Statistics.pdf#page=59)
+ * [4.3 Random variables and their distributions · 61](books/Statistics.pdf#page=61)
+ * [4.4 Expectation, variance and concentration · 63](books/Statistics.pdf#page=63)
+ * [4.5 Conditioning, trees and Bayes' rule · 66](books/Statistics.pdf#page=66)
+ * [Chapter 4 exercises · 68](books/Statistics.pdf#page=68)
 
 A sensor flags a tiny fraction of parts. A technician asks how often a defective part triggers an alarm. The line manager asks how often an alarm actually means a defect. Both questions use the same four counts, yet the answers can differ by an order of magnitude.
 
@@ -1447,6 +1757,8 @@ Exercise 4.3. A deterministic bound
 
 If $`m,x\in[0,1]` and $`n>0`, show that the absolute change in the mean is at most $`1/(n+1)`.
 
+Hint. Use the single-observation update and bound the distance between two numbers in the unit interval.
+
 Solution. The largest separation of two points of the unit interval is one. Apply the update identity and divide the inequality $`|x-m|\leq 1` by the positive denominator. This bound holds even when observations are dependent.
 -/
 
@@ -1466,12 +1778,29 @@ Exercise 4.4. An ordered run
 
 Under independent trials with alarm probability $`1/5`, compare the probabilities of the specific sequences AAQQ and AQAQ, where Q means quiet. Compute their common probability.
 
+Hint. Write one factor per trial and count how often each probability appears in either product.
+
 Solution. Multiply the four conditional probabilities along each path. Independence lets us use $`1/5` for A and $`4/5` for Q at every step. Reordering two factors leaves the product unchanged. An event allowing any order with two alarms would contain six such paths.
 -/
 
 theorem twoPatterns :
     (1/5:ℚ)^2*(4/5)^2 = 16/625 ∧
     (1/5:ℚ)*(4/5)*(1/5)*(4/5) = 16/625 := by norm_num
+
+
+/-!
+#### Two questions about the same ninety parts
+
+Among 100 defective parts, 90 raise an alarm. Among 585 alarms, 90 identify a defective part. The first fraction is 0.90 and the second is about 0.154. Dividing the first by the second cancels the shared numerator, leaving 585/100 = 5.85. Only the second denominator describes what a technician encounters after hearing an alarm.
+
+#### How a running fraction remembers the past
+
+For alarms coded 1 and quiet checks coded 0, consider 1, 0, 0, 1. The successive fractions are 1, 1/2, 1/3 and 1/2. Every fraction contains the first alarm. Exercise 1.9 gives the update for one observation. For an empty block, the factor k = 0 makes the update vanish regardless of its placeholder frequency.
+
+#### One path or six?
+
+With one observation appended, a previous mean of 0 and a new observation of 1 attain the upper change bound 1/(n + 1). For four independent checks the two-alarm paths are AAQQ, AQAQ, AQQA, QAAQ, QAQA and QQAA. Each has probability 16/625. Allowing all six orders raises the probability to 96/625.
+-/
 
 /-!
 ### 4.2 · Building a probability model
@@ -1492,7 +1821,7 @@ Theorem 4.5. Inclusion and exclusion on four cells
 
 Using the four-cell notation, prove the addition rule and compute the union as the complement of the fourth cell.
 
-Proof. Adding the margins counts cell $`a` twice and cells $`b,c` once. Removing one $`a` gives $`a+b+c`. Normalization then replaces this last sum by $`1-d`. The identities only require normalization, so the algebra also applies to signed weights with total one.
+Proof. Adding the margins counts cell $`a` twice and cells $`b,c` once. Removing one $`a` gives $`a+b+c`. Normalization then replaces this last sum by $`1-d`. Scope. A total of one suffices for the identities. Probabilities also require nonnegative weights.
 -/
 
 theorem unionCells (a b c d : ℝ) (h : a+b+c+d=1) :
@@ -1526,6 +1855,8 @@ Exercise 4.7. The smallest possible overlap
 
 Suppose the margins are $`0.7` and $`0.6`. With nonnegative mass in neither event, prove that at least $`0.3` lies in both.
 
+Hint. Compare the sum of the two margins with the largest possible union probability.
+
 Solution. The union has mass $`1-d\leq1`. The sum of the two margins is $`1.3`. Their difference from the union equals the overlap, so the latter is $`0.3+d`. Taking $`d=0` gives the sharp boundary.
 -/
 
@@ -1538,11 +1869,24 @@ Exercise 4.8. Independence survives a complement
 
 If the masses of $`A`, $`B` and their intersection are $`p,q,r` with $`r=pq`, prove $`P(A\cap B^c)=p(1-q)` by computing $`p-r`.
 
+Hint. Partition A according to whether B occurs and substitute the independent intersection probability.
+
 Solution. Split $`A` into the part shared with $`B` and the part outside $`B`. Subtraction gives $`p-r=p-pq`. Factor $`p`. This argument also works when either margin is zero, where a conditional probability might be undefined.
 -/
 
 theorem independentComplement (p q r : ℝ) (h : r=p*q) :
     p-r = p*(1-q) := by rw [h]; ring
+
+
+/-!
+#### Which cells overlap?
+
+The scratch and dent counts give 8 parts with both flaws, 22 with only a scratch, 14 with only a dent and 156 with neither. On four equally likely binary strings, a first digit of 1 and a second digit of 1 are independent because their overlap has mass 1/4. A first digit of 1 and a first digit of 0 are disjoint.
+
+#### The entire range of possible overlap
+
+List masses in the order both, A alone, B alone, neither. The table (0.3, 0.4, 0.3, 0) attains the lower bound. At the other end the overlap cannot exceed the smaller margin 0.6, and (0.6, 0.1, 0, 0.3) attains it. Mixing these tables in any proportion preserves both margins and fills every intermediate value.
+-/
 
 /-!
 ### 4.3 · Random variables and their distributions
@@ -1593,6 +1937,8 @@ Exercise 4.11. Endpoints of a discrete interval
 
 A count has probabilities $`0.4,0.5,0.1` at $`0,1,2`. Find $`P(0<X\leq2)` and $`P(0\leq X\leq2)`.
 
+Hint. List the allowed counts for each event and underline the atom at the lower endpoint.
+
 Solution. The strict lower endpoint discards the atom of mass $`0.4`. Thus the first probability is $`0.5+0.1=0.6`. The second includes all three atoms and sums to one.
 -/
 
@@ -1604,10 +1950,23 @@ Exercise 4.12. Immediate service
 
 If $`p=1/4` of requests finish instantly and $`2/3` of the rest finish within one second, compute the probability of completion within one second.
 
+Hint. Separate immediate completions from delayed ones and weight the conditional fraction by the delayed share.
+
 Solution. The immediate path contributes $`1/4`. The delayed path is entered with probability $`3/4`, so it contributes $`(3/4)(2/3)=1/2`. Add these disjoint contributions to get $`3/4`.
 -/
 
 theorem immediate : (1/4:ℚ)+(1-1/4)*(2/3) = 3/4 := by norm_num
+
+
+/-!
+#### Four outcomes, three counts
+
+The strings 00, 01, 10 and 11 produce counts 0, 1, 1 and 2. Equal weights on the strings give masses 1/4, 1/2 and 1/4 on the counts. For a ≤ b, subtracting F(a) from F(b) removes every outcome at or below a. A positive change of scale preserves exactly which endpoint is excluded.
+
+#### Two ways a distribution can jump
+
+For the count in Exercise 4.11, F is zero below 0, then jumps to 0.4 at 0, to 0.9 at 1 and to 1 at 2. For the server, F is also zero below 0 but jumps to 1/4 at 0. The remaining requests contribute (3/4)(2/3) by one second, giving F(1) = 3/4.
+-/
 
 /-!
 ### 4.4 · Expectation, variance and concentration
@@ -1628,7 +1987,7 @@ Theorem 4.13. The second moment formula
 
 For any finite set of indices $`s`, weights of total one and weighted mean $`m`, prove that the weighted sum of squared deviations is the weighted second moment minus $`m^2`.
 
-Proof. Expand each term as $`w_i x_i^2-2m(w_i x_i)+m^2w_i`. Sum the three pieces separately. The second piece sums to $`-2m^2` by the definition of the mean and the third to $`m^2` by normalization. The calculation remains valid for signed weights, though a variance interpretation requires nonnegative weights.
+Proof. Expand each term as $`w_i x_i^2-2m(w_i x_i)+m^2w_i`. Sum the three pieces separately. The second piece sums to $`-2m^2` by the definition of the mean and the third to $`m^2` by normalization. Scope. The algebra permits signed weights. Nonnegative weights are required for an interpretation as variance.
 -/
 
 theorem secondMoment (s : Finset ℕ) (w x : ℕ → ℝ) (m : ℝ)
@@ -1668,6 +2027,8 @@ Exercise 4.15. A Bernoulli variance
 
 For a zero-one variable with probability $`p` of one, reduce its weighted squared deviations to $`p(1-p)`.
 
+Hint. Write the squared deviations at zero and one separately and multiply each by its probability.
+
 Solution. Its mean is $`p`. At one the squared deviation is $`(1-p)^2` and at zero it is $`p^2`. Both weighted terms have factor $`p(1-p)`. The factors left over add to $`(1-p)+p=1`.
 -/
 
@@ -1678,6 +2039,8 @@ theorem bernoulliVariance (p : ℝ) :
 Exercise 4.16. Prove the finite Chebyshev bound
 
 Take $`t>0`, nonnegative weights $`w_i` and a center $`m`. Let $`J_i` indicate $`|x_i-m|\geq t`. Prove $`\sum w_iJ_i\leq\sum w_i(x_i-m)^2/t^2`.
+
+Hint. Multiply by the positive squared threshold, then compare individual summands inside and outside the tail.
 
 Solution. Multiply the desired inequality by $`t^2>0` and distribute through the sum. Outside the tail the left summand vanishes. Inside it, square the nonnegative inequality $`t\leq|x_i-m|` and multiply by $`w_i`. Sum the inequalities. Choosing weights of total one and the mean for $`m` gives the probability statement.
 -/
@@ -1696,6 +2059,17 @@ theorem finiteChebyshev (s : Finset ℕ) (w x : ℕ → ℝ) (m t : ℝ)
     simpa only [sq_abs] using pow_le_pow_left₀ ht.le h 2
   · rw [mul_zero, zero_mul]
     exact mul_nonneg (hw i hi) (sq_nonneg _)
+
+
+/-!
+#### Dependence without covariance
+
+Expanding the product of centered variables gives Cov(X,Y) = E\[XY\] − E\[X\]E\[Y\]. Give equal probability to −1, 0 and 1 for X, and set Y = X². Both E\[X\] and E\[X³\] vanish, so the covariance is zero. Yet observing Y = 0 determines X exactly. The two outer outcomes both give Y = 1 and their weights add.
+
+#### Check a variance two ways
+
+A recheck costing 12 with probability 1/4 has mean 3. Averaging squared deviations gives (1/4)81 + (3/4)9 = 27, matching the raw-moment calculation 36 − 9. More generally, the Bernoulli polynomial identity holds for any real p. Interpreting its two coefficients as probabilities requires 0 ≤ p ≤ 1.
+-/
 
 /-!
 ### 4.5 · Conditioning, trees and Bayes' rule
@@ -1750,6 +2124,8 @@ Exercise 4.19. When does evidence raise the prior?
 
 For $`0<p<1` and $`q=sp+f(1-p)>0`, prove that $`sp/q>p` exactly when $`s>f`.
 
+Hint. Clear the alarm probability and substitute its two contributions before factoring the difference.
+
 Solution. Multiply by $`q`. The difference $`sp-pq` factors as $`p(1-p)(s-f)`. Since $`p(1-p)` is strictly positive, the sign depends only on the contrast $`s-f`. The conclusion applies to every interior prevalence.
 -/
 
@@ -1765,11 +2141,24 @@ Exercise 4.20. A quiet result
 
 Using the sensor counts, find the fraction of unflagged parts that are defective.
 
+Hint. Subtract alarms separately from defective and sound totals before forming the denominator for quiet parts.
+
 Solution. Ten of the 100 defective parts escaped detection. Of 9,900 sound parts, 9,405 remained quiet. The conditional denominator is $`10+9405=9415`, giving $`10/9415=2/1883`. The low fraction can coexist with a substantial number of missed defects at high production volumes.
 -/
 
 theorem quiet : (100-90:ℚ)/((100-90)+(9900-495))=2/1883 := by
   norm_num
+
+
+/-!
+#### Follow the branches before reversing them
+
+First split the parts by defect status, with probabilities 0.01 and 0.99. Splitting both branches again by alarm gives masses 0.009 and 0.001 for defective parts, then 0.0495 and 0.9405 for sound parts. A missing branch would have zero mass. A proposed alarm rate there could describe a hypothetical mechanism, though the observed conditional ratio would have denominator zero.
+
+#### What a second alarm tells us
+
+The false-alarm rate among sound parts is 495/9900 = 0.05. One alarm raises the defect probability from 0.01 to 2/13. Suppose both passes have the same rates and the alarms are independent conditional on defect status. Among defective parts the chance of two alarms is then 0.9². A persistent optical artifact could defeat that multiplication rule.
+-/
 
 /-!
 ### Chapter review
@@ -1781,6 +2170,8 @@ The same weighted sum can represent an event probability, a long-run cost or a s
 Exercise 4.21. The variance hidden by pooling
 
 Two lines have weights $`p,1-p`, means $`a,b` and variances $`u,v`. Show that the pooled second moment minus the squared pooled mean equals $`pu+(1-p)v+p(1-p)(a-b)^2`.
+
+Hint. Recover each line’s second moment from its variance and mean before averaging the two moments.
 
 Solution. Line second moments are $`u+a^2` and $`v+b^2`. Weight these first. Subtract the square of $`pa+(1-p)b` and collect the coefficients of $`a^2,ab,b^2`. They are $`p(1-p),-2p(1-p),p(1-p)`. The resulting between-line term persists even if both within-line variances vanish.
 -/
@@ -1794,6 +2185,8 @@ Exercise 4.22. A decision after an alarm
 
 Inspecting a flagged part costs 4 units and eliminates a possible loss of 30 for a defect. With conditional probability $`r` of a defect, derive the strict break-even inequality and decide for $`r=2/13`.
 
+Hint. Write the expected cost of skipping inspection by weighting the loss by the posterior defect probability.
+
 Solution. With no inspection the expected loss is $`30r`. Inspecting has smaller expected loss precisely when $`4<30r`, or $`r>2/15`. The posterior $`2/13` exceeds that threshold. The conclusion depends on the specified costs and on inspection removing all defect loss.
 -/
 
@@ -1802,6 +2195,13 @@ theorem decision (r : ℝ) :
   constructor
   · constructor <;> intro h <;> linarith
   · norm_num
+
+
+/-!
+#### Inspect or release?
+
+Ten defective parts remain among 9,415 quiet parts. The fraction 10/9415 describes a quiet part, whereas 10/100 describes the chance of missing a defect. For a flagged part the expected saving from inspection is 30(2/13) − 4 = 8/13 cost units. At a posterior probability of 2/15, the two actions have equal expected cost.
+-/
 
 end C04
 
@@ -1812,11 +2212,11 @@ open Finset Filter Topology
 /-!
 ## 5. Sampling distributions
 
-[Read pages 60–68](books/Statistics.pdf#page=60) · [Practice](MathBooks/StatisticsPractice/?chapter=5)
+[Read pages 70–81](books/Statistics.pdf#page=70) · [Practice](MathBooks/StatisticsPractice/?chapter=5)
 
- * [5.1 Counts and sample proportions · 61](books/Statistics.pdf#page=61)
- * [5.2 How a sample mean varies · 65](books/Statistics.pdf#page=65)
- * [Chapter 5 exercises · 67](books/Statistics.pdf#page=67)
+ * [5.1 Counts and sample proportions · 71](books/Statistics.pdf#page=71)
+ * [5.2 How a sample mean varies · 75](books/Statistics.pdf#page=75)
+ * [Chapter 5 exercises · 78](books/Statistics.pdf#page=78)
 
 Imagine running a line for one hundred parts, recording the number of alarms, then restarting the experiment with another hundred. A histogram of the hundred indicator values inside one run has only two bars. A histogram of the counts across runs can have many. A sampling distribution describes the second experiment.
 
@@ -1940,6 +2340,8 @@ Exercise 5.6. A finite lot
 
 A lot of ten contains two defective units. Draw three uniformly without replacement. Compute the probability of exactly one defective unit from the subset formula.
 
+Hint. Choose the defective unit and the two sound units separately, then count all possible triples.
+
 Solution. Choose one of the two defective units and two of the eight sound ones. There are $`2\cdot28=56` favorable subsets and $`\binom{10}{3}=120` subsets in total. The resulting probability is $`7/15`.
 -/
 
@@ -1952,6 +2354,8 @@ Exercise 5.7. Choosing the corrected boundary
 
 For 100 independent trials with $`p=0.2`, compute the corrected standardized boundary for $`P(K\leq23)`.
 
+Hint. Locate the right edge of the bar centered at 23 before subtracting the expected count.
+
 Solution. The mean is 20 and the variance is $`100(0.2)(0.8)=16`. The event ends at the right edge of the bar centered at 23. Subtract 20 from $`23.5` and divide by four. The answer $`0.875` is the argument to the Normal CDF, not the desired probability itself.
 -/
 
@@ -1962,6 +2366,29 @@ theorem corrected :
     norm_num
   rw [h]
   norm_num
+
+
+/-!
+#### The vertical scale matters
+
+For 100 independent checks with flag probability 0.2 the count has mean 20 and standard deviation 4. Each bar has width one, so its height equals its probability mass. The smooth curve is a density. To approximate the probability of at most 23 flags, take the area under that curve to the left of the bar edge at 23.5.
+
+#### Count the feasible successes
+
+From N objects containing M successes, a draw of n distinct objects needs k successes and n − k failures. These counts fit the inventory precisely when max(0, n − (N − M)) ≤ k ≤ min(n, M), with 0 ≤ M, n ≤ N. For a binomial count, standardizing by its deviation requires n > 0 and 0 < p < 1.
+
+#### Mark one success first
+
+With three positions and two successes there are three choices of the successful pair and two choices of the marked member. Choosing the mark first gives three choices, followed by two remaining positions for the other success. Both methods count six marked pairs. Removing the mark changes k to k − 1 only after the zero-success term has vanished.
+
+#### Locate the tallest bar
+
+Dividing consecutive binomial masses cancels the factorials except for (n − k)/(k + 1). The extra success and missing failure contribute p/(1 − p). With five checks and p = 1/5 the first two ratios are 5/4 and 1/2, and the ratios keep decreasing. One flag is the unique mode. With zero checks the count and its variance are both zero.
+
+#### A boundary and its area
+
+Starting with mass 0.8 raised to the hundredth power, multiply the mass at k by (100 − k)/(4(k + 1)) to obtain the next. Summing from 0 through 23 gives about 0.810913. The normal approximation Φ(0.875) gives about 0.809213. The boundary calculation is exact. The two displayed probabilities are rounded numerical evaluations.
+-/
 
 /-!
 ### 5.2 · How a sample mean varies
@@ -2024,6 +2451,8 @@ Exercise 5.10. A conservative design
 
 Under independence with variance 25, Chebyshev gives $`P(|\bar X-\mu|\geq2)\leq25/(4n)`. Find the exact threshold on positive $`n` making the bound at most $`0.05`.
 
+Hint. Replace the decimal target by a fraction and multiply through by the positive sample size.
+
 Solution. Multiply by $`4n>0`. The condition becomes $`25\leq n/5`, so $`n\geq125`. This is a guarantee from one inequality. The actual probability can be smaller, so the design may be conservative.
 -/
 
@@ -2037,6 +2466,8 @@ Exercise 5.11. A concentration limit
 
 Let $`e_n` be nonnegative and at most $`C/(n+1)` for every natural $`n`. Prove $`e_n\to0`. Apply this to a fixed-tolerance tail bound with $`C=\sigma^2/t^2`.
 
+Hint. Compare the sequence with zero and a shifted reciprocal sequence, keeping the tolerance fixed.
+
 Solution. The reciprocal sequence $`C/n` tends to zero at infinity. Shifting its index by one preserves the limit. The constant lower bound zero also tends to zero, so squeezing proves the claim. The Lean proof takes the Chebyshev bound as input. This gives convergence in probability without identifying a limiting shape.
 -/
 
@@ -2047,6 +2478,17 @@ theorem concentration (e : ℕ → ℝ) (C : ℝ)
   simpa only [Function.comp_def, Nat.cast_add, Nat.cast_one] using
     (tendsto_const_div_atTop_nhds_zero_nat C).comp
       (tendsto_add_atTop_nat 1)
+
+
+/-!
+#### When the normal law is exact
+
+For independent normal observations, subtract the common mean and divide by the positive standard deviation. Each standardized observation has characteristic function exp(−t²/2). At t/√n the n factors multiply to exp(−t²/2) for every positive n. Uniqueness of characteristic functions therefore gives an exact standard normal law for the standardized mean. The central limit theorem reaches the same law asymptotically under weaker assumptions.
+
+#### How much precision does a machine buy?
+
+With sixteen readings the standard error is √10, about 3.16 units, compared with 5/4 = 1.25 under independence. In Exercise 5.10, suppose instead that independent readings share a common mean and variance 25. At 124 readings the bound 25/496 exceeds 0.05. At 125 it equals 0.05, establishing the first acceptable integer size.
+-/
 
 /-!
 ### Chapter review
@@ -2059,13 +2501,15 @@ Exercise 5.12. The worst proportion variance
 
 For a positive sample size $`n`, show $`p(1-p)/n\leq1/(4n)`, with equality precisely at $`p=1/2`.
 
+Hint. Complete the square in the numerator and identify the value of p that eliminates the squared term.
+
 Solution. Complete the square to get $`1/4-p(1-p)=(p-1/2)^2`. Division by $`n>0` preserves the bound. Equality forces the square to be zero, hence $`p=1/2`. This supplies a worst-case design value when the success probability is unknown.
 -/
 
 theorem worst (n p : ℝ) (hn : 0 < n) :
     p*(1-p)/n ≤ 1/(4*n) ∧ (p*(1-p)/n=1/(4*n) ↔ p=1/2) := by
   rw [show (1:ℝ)/(4*n)=1/4/n by field_simp, div_le_div_iff_of_pos_right hn,
-    div_left_inj' hn.ne']
+    div_left_inj₀ hn.ne']
   constructor
   · nlinarith [sq_nonneg (p-1/2)]
   · constructor
@@ -2081,6 +2525,8 @@ Exercise 5.13. The cost of ignoring clusters
 
 For a block of $`n>0` readings with individual variance $`v>0` and common correlation $`\rho`, compute the ratio of the actual variance of their mean to the independent benchmark $`v/n`. Set $`c=\rho v`.
 
+Hint. Count the ordered pairs of distinct readings, substitute the common covariance and factor out the marginal variance.
+
 Solution. Insert $`\rho v` for the pair covariance. Factor $`nv` from the numerator of the variance formula. Dividing by $`v/n` cancels the scale and leaves $`1+(n-1)\rho`. For positive correlation this ratio grows with block size, explaining why new independent blocks can be more useful than more readings in one block.
 -/
 
@@ -2093,6 +2539,8 @@ open scoped Real
 
 /-!
 #### From the law of a sum to the probability of a threshold
+
+[Read the CLT proof in print](books/Statistics.pdf#page=79)
 
 Lemma 5.14. Changing the normalization
 
@@ -2110,7 +2558,7 @@ theorem normalizeMean (n s m d : ℝ) (hn : 0 ≤ n) :
       · simp [h]
       by_cases hd : d = 0
       · simp [hd]
-      field_simp <;> ring
+      field_simp
     _ = _ := by rw [Real.sq_sqrt hn]
 
 /-!
@@ -2123,7 +2571,7 @@ Proof. Put Wᵢ = (Xᵢ − m)/d. Finite second moment implies integrability. Li
 The normalized sum of the Wᵢ converges in distribution to a standard Gaussian by the centered, unit-variance central limit theorem in Mathlib. Its characteristic-function argument uses the expansion at zero with quadratic term −t²/2. Independence raises the characteristic function at t/√n to the nth power, whose limit is exp(−t²/2). The continuity theorem identifies the limiting law. Summing the centered observations and applying Lemma 5.14 gives exactly the statistic in our claim.
 -/
 
-set_option maxHeartbeats 500000 in
+set_option maxHeartbeats 500000
 theorem sampleMeanCLT {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ}
     (h₂ : MemLp (X 0) 2 P) (hv : 0 < Var[X 0; P])
@@ -2170,7 +2618,7 @@ Under the hypotheses of Theorem 5.15, for every fixed real z the probability tha
 Proof. The boundary of this half-line consists of the single point z. The standard Gaussian has a density, so the boundary has probability zero. The continuity-set implication of the portmanteau theorem now converts weak convergence into convergence of the probabilities. Evaluating a pushforward on the half-line gives precisely the event stated in the theorem. No continuity of the finite-sample distributions is required.
 -/
 
-set_option maxHeartbeats 500000 in
+
 theorem centralLimitTheorem {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ}
     (h₂ : MemLp (X 0) 2 P) (hv : 0 < Var[X 0; P])
@@ -2196,6 +2644,17 @@ theorem centralLimitTheorem {Ω : Type*} [MeasurableSpace Ω]
   simp_rw [event] at lim'
   exact (ENNReal.tendsto_toReal (measure_ne_top (gaussianReal 0 1) (Set.Iic z))).comp lim'
 
+
+/-!
+#### From an error bound to a limit
+
+Fix a tolerance t > 0. Let e(n) be the probability that the mean of n + 1 independent observations misses their common mean by at least t. With common variance σ², Chebyshev gives e(n) ≤ C/(n + 1), where C = σ²/t². For any ε > 0, taking n + 1 > C/ε makes e(n) < ε. This controls fixed errors without identifying the rescaled distribution.
+
+#### Which correlations are possible?
+
+For n ≥ 2, the variance of a sum cannot be negative, so 1 + (n − 1)ρ ≥ 0. The variance of a pairwise difference is 2v(1 − ρ) ≥ 0. Thus −1/(n − 1) ≤ ρ ≤ 1. The machine’s ρ = 9/25 gives a variance multiplier of 6.4 and precision equivalent to 16/6.4 = 2.5 independent readings. A single reading needs no pairwise correlation.
+-/
+
 end C05
 
 namespace C06
@@ -2203,13 +2662,13 @@ namespace C06
 /-!
 ## 6. Confidence, tests and decisions
 
-[Read pages 69–80](books/Statistics.pdf#page=69) · [Practice](MathBooks/StatisticsPractice/?chapter=6)
+[Read pages 82–95](books/Statistics.pdf#page=82) · [Practice](MathBooks/StatisticsPractice/?chapter=6)
 
- * [6.1 Estimating with confidence · 70](books/Statistics.pdf#page=70)
- * [6.2 Testing a proposed value · 72](books/Statistics.pdf#page=72)
- * [6.3 What a small p-value leaves unresolved · 75](books/Statistics.pdf#page=75)
- * [6.4 Power and the cost of a decision · 77](books/Statistics.pdf#page=77)
- * [Chapter 6 exercises · 79](books/Statistics.pdf#page=79)
+ * [6.1 Estimating with confidence · 83](books/Statistics.pdf#page=83)
+ * [6.2 Testing a proposed value · 86](books/Statistics.pdf#page=86)
+ * [6.3 What a small p-value leaves unresolved · 89](books/Statistics.pdf#page=89)
+ * [6.4 Power and the cost of a decision · 92](books/Statistics.pdf#page=92)
+ * [Chapter 6 exercises · 94](books/Statistics.pdf#page=94)
 
 A clock manufacturer calibrates a new production line. Positive errors mean that the clock runs ahead. On 100 independently sampled units the mean error after one hour is $`1.2` milliseconds. A long record of measurements suggests a standard deviation of $`4` milliseconds. Would another sample give exactly the same mean? Would a customer notice the difference? Should the company stop the line?
 
@@ -2279,6 +2738,8 @@ Exercise 6.3. A precision budget
 
 For positive target $`d`, positive real sample size parameter $`n` and nonnegative product $`a=z\sigma`, prove that $`a/\sqrt n\le d` holds if and only if $`(a/d)^2\le n`.
 
+Hint. Isolate the square root of the sample size and check that both sides are nonnegative before squaring.
+
 Solution. Move $`\sqrt n` across the inequality and divide by $`d`. This gives $`a/d\le\sqrt n`. Both sides are nonnegative, so squaring preserves and reflects order. The right side squared is $`n`. Round the bound up and take at least one observation, even when the multiplier vanishes.
 -/
 
@@ -2295,6 +2756,8 @@ Exercise 6.4. An integer boundary
 
 The clock team wants a margin at most $`0.5` ms with the same $`z` and $`\sigma`. Prove that $`246` units achieve the goal and $`245` fail.
 
+Hint. Compare the exact squared planning threshold with both candidate integers before rounding any standard errors.
+
 Solution. The real lower bound is $`(1.96\cdot 4/0.5)^2=245.8624`. The previous equivalence gives both conclusions without rounding any square roots. Rounding the planning bound down would miss the promised precision even though a displayed margin rounded to a single decimal could look adequate.
 -/
 
@@ -2304,6 +2767,21 @@ theorem clockBudget :
   rw [requiredSize _ _ _ (by norm_num) (by norm_num) (by norm_num),
       requiredSize _ _ _ (by norm_num) (by norm_num) (by norm_num)]
   norm_num
+
+
+/-!
+#### What the clock diagram assumes
+
+The interval describes the mean error after one hour for a sample of 100 independent clocks. Its nominal 95% level treats the historical spread of 4 milliseconds as known and uses a normal sampling law. If the spread must be estimated from these same clocks, the reference distribution changes. Section 7.1 explains how the estimated denominator enters the calculation.
+
+#### Hold the mean fixed
+
+Imagine a true mean of 1 millisecond and repeated intervals with margin 0.784. Samples centered at 0.4 and 1.2 cover that mean, while a sample centered at 2.0 misses it. With 0 < α < 1 the normal pivot supplies the coverage probability. Theorem 6.1 converts its event into an interval. Under the iid assumptions in Section 5.2 that probability is approached as sample size grows.
+
+#### How close is the rounded cutoff?
+
+Under the exact standard normal law, symmetry gives coverage 2Φ(1.96) − 1, approximately 0.950004. The small departure from 0.95 comes from rounding the quantile. The observed interval \[0.416, 1.984\] milliseconds is one outcome of the procedure. Its half-width is 0.784 milliseconds, which is almost twice the standard error of the mean.
+-/
 
 /-!
 ### 6.2 · Testing a proposed value
@@ -2360,6 +2838,8 @@ Exercise 6.7. Direction can change a decision
 
 For an observed positive statistic suppose the symmetric continuous null gives upper-tail probability $`0.032`. Determine the two-sided probability and both decisions at $`0.05`.
 
+Hint. Reflect the observed statistic across zero and identify the disjoint tail of equal probability.
+
 Solution. The opposite tail has the same probability and is disjoint from the first. Doubling yields $`0.064`. A prespecified upper-tail test rejects, while the two-sided test retains the null. The arithmetic uses the supplied tail probability, so it does not depend on numerical integration of a density.
 -/
 
@@ -2373,6 +2853,8 @@ Exercise 6.8. Resolution of an exact test
 
 There are $`M>0` equally probable assignments. If at least one assignment counts toward the tail and $`M<20`, prove that the tail proportion exceeds $`0.05`.
 
+Hint. Start with the smallest possible positive tail count and compare its proportion with one twentieth.
+
 Solution. Write the tail count as $`k\ge1`. Since $`0.05 M<1\le k`, dividing by $`M` gives the strict inequality. Thus even a uniquely most extreme observation does not suffice at this level. The proof covers all real weights satisfying the stated bounds, hence integer counts as well.
 -/
 
@@ -2380,6 +2862,21 @@ theorem resolution (M k : ℝ) (hM : 0 < M) (hu : M < 20)
     (hk : 1 ≤ k) : 0.05 < k / M := by
   apply (lt_div_iff₀ hM).2
   linarith
+
+
+/-!
+#### Which tail contains the evidence?
+
+The planning inequality gives 245 < 245.8624 < 246, so the first admissible integer is 246. To test a proposed mean, let z be the observed standardized difference. A lower alternative uses Φ(z), an upper alternative uses 1 − Φ(z), and a two-sided alternative doubles the smaller tail. Choose the alternative before calculating z.
+
+#### Test a clock at the endpoint
+
+At the lower endpoint 0.416, the standardized discrepancy is (1.2 − 0.416)/0.4 = 1.96. A rule requiring a strict excess retains this value. Negating the two simultaneous endpoint inequalities allows either endpoint to fail. For the proposed means 0 and 1 millisecond the approximate two-sided p-values are 0.0027 and 0.6171, respectively.
+
+#### The first attainable 5% tail
+
+An exact enumeration includes the observed assignment, so its integer tail count k satisfies 1 ≤ k ≤ M. The lower bound alone gives k/M ≥ 1/M. At M = 20 and k = 1 the p-value equals 0.05 exactly. A rule using p ≤ 0.05 rejects, while a rule using p < 0.05 retains the null.
+-/
 
 /-!
 ### 6.3 · What a small p-value leaves unresolved
@@ -2439,6 +2936,8 @@ Exercise 6.11. Two dependent alarms
 
 Two alarms have null probabilities $`a` and $`b`, and overlap probability $`c\ge0`. If $`a\le0.02` and $`b\le0.03`, bound the probability of their union.
 
+Hint. Write the union as the sum of the two margins minus their overlap.
+
 Solution. The union has probability $`a+b-c`, since outcomes in both alarms were counted twice. Subtracting a nonnegative amount can only decrease the sum. The two budgets add to $`0.05`. This calculation permits perfectly coincident alarms whenever their actual probabilities agree.
 -/
 
@@ -2452,6 +2951,8 @@ Exercise 6.12. Significant yet within tolerance
 
 For a mean offset estimate $`0.12` ms with margin $`0.03` ms, show that the full interval excludes zero and lies within the engineering tolerance $`[-0.2,0.2]`.
 
+Hint. Check the lower endpoint against zero and the upper endpoint against the positive tolerance.
+
 Solution. Any covered value is at least $`0.09` and at most $`0.15` ms. The lower bound is positive and the upper bound is below $`0.2`. Thus every value retained by this interval meets the specified mean tolerance. An individual-unit tolerance would require additional information about the spread.
 -/
 
@@ -2461,6 +2962,17 @@ theorem tolerance (u : ℝ) (hl : 0.12 - 0.03 ≤ u)
   constructor
   · linarith
   · constructor <;> linarith
+
+
+/-!
+#### Count false rejections one outcome at a time
+
+For each outcome, let R count rejections of true nulls. The indicator of any false rejection is at most R, even when several tests reject together. Taking expectations bounds the chance of any false rejection by the sum of their probabilities. With ten tests and only six true nulls, a budget of 0.005 each bounds that chance by 0.03.
+
+#### What dependence can change
+
+Ten independent tests of size 0.05 under true nulls give a chance near 0.4013 of some rejection. Ten copies of the same rejection event give 0.05. The union bound of 0.50 covers both cases. For the two-alarm example, disjoint alarms of probabilities 0.02 and 0.03 attain 0.05, whereas two identical 0.02 alarms have union probability 0.02.
+-/
 
 /-!
 ### 6.4 · Power and the cost of a decision
@@ -2518,6 +3030,8 @@ Exercise 6.15. Choosing a rule by expected cost
 
 At prevalence $`0.1`, take false stop cost $`1` and miss cost $`10`. Compare rules with $`(\alpha,\beta)` equal to $`(0.02,0.10)` and $`(0.05,0.05)`.
 
+Hint. Weight false stops by the centered share and misses by the shifted share before applying their respective costs.
+
 Solution. The first rule costs $`0.9(0.02)+0.1(10)(0.10)=0.118` per line. The second costs $`0.9(0.05)+0.1(10)(0.05)=0.095`. The second rule costs less under these assumptions despite the larger false rejection probability. This ranking excludes any difference in measurement costs.
 -/
 
@@ -2531,6 +3045,8 @@ Exercise 6.16. Locating the crossover
 
 With the same costs and rules, determine exactly when the second rule has lower expected cost as prevalence $`p` varies from zero to one.
 
+Hint. Subtract the first rule’s cost from the second’s and collect the coefficient of prevalence.
+
 Solution. Subtract the first cost from the second. The additional false stop cost is $`0.03(1-p)` and the savings on misses are $`0.5p`. The second rule wins when $`0.03<0.53p`, or $`p>3/53`. This algebraic equivalence holds for all real $`p`, with a frequency interpretation on the unit interval.
 -/
 
@@ -2538,6 +3054,17 @@ theorem costThreshold (p : ℝ) :
     (1 - p) * 0.05 + p * 10 * 0.05 <
       (1 - p) * 0.02 + p * 10 * 0.10 ↔ 3 / 53 < p := by
   constructor <;> intro h <;> linarith
+
+
+/-!
+#### Decide when to stop the line
+
+The interval \[0.09, 0.15\] excludes zero while lying wholly within the tolerance from −0.2 to 0.2 milliseconds. Suppose instead that stopping is required for a harmful positive offset δ. Under that alternative the sample mean is normal with mean δ and standard error s. Achieving the desired power requires Φ(c − δ/s) ≤ β. Increasing δ/s moves the threshold left and makes misses less likely.
+
+#### Complete the expected outcomes
+
+Among the 900 centered lines, expect 18 false stops and 882 correct continuations. Among the 100 shifted lines, expect 90 correct stops and 10 misses. For a fixed positive shift, greater precision lowers the standardized miss threshold. The standard normal density is positive on every interval of positive length, so lowering that threshold strictly reduces the miss probability.
+-/
 
 /-!
 ### Chapter review
@@ -2549,6 +3076,8 @@ Estimation, testing and decision rules share a sampling distribution but use it 
 Exercise 6.17. Allowing for a bounded calibration bias
 
 Suppose the sampling error obeys $`|x-(u+b)|\le m`, where $`u` is the target and $`|b|\le B` is an unknown bias. Show that $`[x-(m+B),x+(m+B)]` contains $`u`.
+
+Hint. Express the error relative to the target as the sum of sampling error and calibration bias.
 
 Solution. The measurement estimates $`u+b`. Its lower and upper limits are $`x-m` and $`x+m`. Subtract $`b` from both, allowing the unfavorable sign at each endpoint. The lower limit can move down by at most $`B`, and the upper limit can move up by at most $`B`. Even as $`m` tends to zero, this guarantee retains uncertainty from the bias.
 -/
@@ -2565,7 +3094,9 @@ Exercise 6.18. Meeting two planning requirements
 
 For $`\sigma,d,\delta,n>0` and $`z,c,q\ge0`, prove that margin $`z\sigma/\sqrt n\le d` and power requirement $`(c+q)\sigma/\sqrt n\le\delta` hold together exactly when $`n` reaches the larger of the two sample size bounds.
 
-Solution. Use the precision equivalence first with multiplier $`z\sigma` and tolerance $`d`. Then use it with multiplier $`(c+q)\sigma` and tolerance $`\delta`. Round the larger bound up and take at least one unit. For a one-sided normal test, $`q=\Phi^{-1}(1-\beta)` is nonnegative when the desired power $`1-\beta` is at least one half.
+Hint. Apply the precision equivalence separately to each requirement using the appropriate multiplier and target.
+
+Solution. Use the precision equivalence first with multiplier $`z\sigma` and tolerance $`d`. Then use it with multiplier $`(c+q)\sigma` and tolerance $`\delta`. For an integer design, round the larger bound up and take at least one unit. If both multipliers vanish, every positive real size works and there is no least positive real size. For a one-sided normal test, $`q=\Phi^{-1}(1-\beta)` is nonnegative when the desired power $`1-\beta` is at least one half.
 -/
 
 theorem jointDesign (σ d δ n z c q : ℝ)
@@ -2577,6 +3108,17 @@ theorem jointDesign (σ d δ n z c q : ℝ)
       requiredSize _ _ _ (mul_nonneg (add_nonneg hc hq) hs.le) he hn,
       max_le_iff]
 
+
+/-!
+#### A crossing of two costs
+
+At prevalence p the first rule costs 0.02 + 0.98p per line and the second costs 0.05 + 0.45p. Their difference, second minus first, is 0.03 − 0.53p. It vanishes at 3/53. At p = 0.1 the costs are 0.118 and 0.095, so the second rule saves an expected 23 cost units per thousand lines.
+
+#### A limit to what more clocks can fix
+
+Allow a calibration bias of up to 0.2 milliseconds in either direction. Starting at 1.2 with a sampling margin of 0.784 gives a total allowance of 0.984 and an interval \[0.216, 2.184\]. More clocks can shrink the sampling margin. Even a perfectly measured production average would leave the possible true mean between 1.0 and 1.4 if the measured average were 1.2.
+-/
+
 end C06
 
 namespace C07
@@ -2584,14 +3126,16 @@ namespace C07
 /-!
 ## 7. Comparing means and spreads
 
-[Read pages 81–91](books/Statistics.pdf#page=81) · [Practice](MathBooks/StatisticsPractice/?chapter=7)
+[Read pages 96–126](books/Statistics.pdf#page=96) · [Practice](MathBooks/StatisticsPractice/?chapter=7)
 
- * [7.1 One mean and matched pairs · 82](books/Statistics.pdf#page=82)
- * [7.2 Independent groups and the Welch procedure · 85](books/Statistics.pdf#page=85)
- * [7.3 Spread, robustness and planning · 88](books/Statistics.pdf#page=88)
- * [Chapter 7 exercises · 90](books/Statistics.pdf#page=90)
+ * [7.1 One mean and matched pairs · 97](books/Statistics.pdf#page=97)
+ * [7.2 Independent groups and the Welch procedure · 101](books/Statistics.pdf#page=101)
+ * [7.3 Spread, robustness and planning · 104](books/Statistics.pdf#page=104)
+ * [Chapter 7 exercises · 106](books/Statistics.pdf#page=106)
+ * [7.4 Where the reference laws come from · 109](books/Statistics.pdf#page=109)
+ * [7.5 Why the divisor is one less · 123](books/Statistics.pdf#page=123)
 
-Five devices run the same task under an old scheduler and a new one. The reductions in running time, measured as old minus new, are $`1,2,2,3,2` milliseconds. Is there evidence of an improvement? The repeated measurement on each device is valuable because slow devices tend to remain slow under either scheduler. Breaking the pairs loses that information.
+Five devices run the same task under an old scheduler and a new one. The reductions in running time, measured as old minus new, are $`1,2,2,3,2` milliseconds. Is there evidence of an improvement? A device may be slow under both schedulers. Pairing controls for a shared device effect. Estimate the variability of the five differences before deciding whether the design improved precision.
 
 This chapter replaces a known population spread with a sample estimate. We work first with the five differences, then change the design to two independent groups. We finish by investigating spread itself and by asking how many measurements each group deserves.
 -/
@@ -2663,7 +3207,7 @@ theorem pairedRuns :
 /-!
 #### What the denominator estimates
 
-For independent observations with common mean $`\mu` and variance $`\sigma^2`, each difference $`X_i-X_j` with $`i\ne j` has mean zero and variance $`2\sigma^2`. Thus each off-diagonal squared difference has expectation $`2\sigma^2`. The $`n` diagonal differences vanish. Taking expectations in the pairwise identity gives $`n(n-1)2\sigma^2` for the sum on the left. Dividing by $`2n(n-1)` gives $`E(S^2)=\sigma^2`. This argument requires finite variance and does not require normality.
+For independent observations with common mean $`\mu` and variance $`\sigma^2`, each difference $`X_i-X_j` with $`i\ne j` has mean zero and variance $`2\sigma^2`. Thus each off-diagonal squared difference has expectation $`2\sigma^2`. The $`n` diagonal differences vanish. Taking expectations in the pairwise identity gives $`n(n-1)2\sigma^2` for the sum on the left. Dividing by $`2n(n-1)` gives $`E(S^2)=\sigma^2`. See [Theorem 7.30](books/Statistics.pdf#page=125) for a second proof under finite variance, without normality.
 -/
 
 /-!
@@ -2674,6 +3218,8 @@ Reading note. When spread is estimated, use the reference law appropriate to the
 Exercise 7.3. Why pairing can help
 
 Let $`u_i,v_i` be the centered old and new times. Expand $`\sum_i(u_i-v_i)^2` into two sums of squares and a cross product. Prove the paired sum is strictly smaller than the sum of the two separate sums when $`\sum_i u_iv_i>0`.
+
+Hint. Expand the squared difference observation by observation and inspect the sign of the summed cross term.
 
 Solution. The square of each difference equals $`u_i^2+v_i^2-2u_iv_i`. Sum this identity and take the factor $`2` outside the final sum. A strictly positive cross product therefore lowers the result. Dividing by a common positive degrees-of-freedom factor preserves the comparison of spread estimates.
 -/
@@ -2700,6 +3246,8 @@ Exercise 7.4. Sensitivity to one extreme run
 
 Replace the single reduction of $`3` by $`13`, keeping the other four. Compute the new mean, sample variance and squared statistic against zero. Is the statistic above the same squared cutoff?
 
+Hint. Update the total first, then recompute every deviation about the changed mean before forming the statistic.
+
 Solution. The sum increases by $`10`, taking the mean from $`2` to $`4`. The new squared deviations total $`9+3(4)+81=102`. Thus $`s^2=25.5` and $`t^2=16/(25.5/5)=160/51`, below $`2.776^2`. A larger observed mean now gives weaker standardized evidence. The extreme run calls for an investigation of the measurement process.
 -/
 
@@ -2709,6 +3257,25 @@ theorem extremeRun :
     (4 : ℝ) ^ 2 / (25.5 / 5) = 160 / 51 ∧
     (160 : ℝ) / 51 < 2.776 ^ 2 := by
   norm_num
+
+
+/-!
+#### How to read one pair
+
+Suppose the first device takes 13 milliseconds with the old scheduler and 12 with the new one. Its point would be at 1 millisecond, because a positive old-minus-new difference means improvement. A device taking 103 and 102 milliseconds gives the same difference. The five independent devices supply five observations for the comparison, each formed from two times.
+
+#### Why the denominator has n − 1 degrees of freedom
+
+For iid normal observations with positive variance, standardize the sample vector and choose the first axis along the vector of all ones. The joint density depends only on squared length, so the rotated coordinates remain independent standard normals. The first coordinate gives the standardized mean. The other n − 1 squared coordinates sum to the residual chi-square statistic. If all observed differences coincide, report the common value and the undefined t ratio.
+
+#### Recover the sign after squaring
+
+Among 1, 2, 2, 3 and 2, six unordered pairs have gap 1 and one has gap 2. Doubling for both orders gives 2(6 + 4) = 20. Dividing by 2 × 5 × 4 gives variance 0.5. The squared statistic is 40 and the mean reduction is positive, so the signed statistic is +√40, about 6.32.
+
+#### Pairing can also increase variation
+
+Take centered old times −1 and 1, with new times 1 and −1. The cross-product sum is −2. The two separate sums of squares add to 4, while the paired differences −2 and 2 have squared sum 8. A positive centered cross-product lowers the paired spread relative to the combined separate sums. Independence across pairs plays a separate role in estimating its sampling variance.
+-/
 
 /-!
 ### 7.2 · Independent groups and the Welch procedure
@@ -2768,6 +3335,8 @@ Exercise 7.7. A lower bound for Welch degrees of freedom
 
 Assume $`0<r\le s`, $`a,b\ge0` and $`D=a^2/r+b^2/s>0`. Prove $`r\le(a+b)^2/D`.
 
+Hint. Multiply D by the smaller degrees of freedom and use the fact that r/s ≤ 1.
+
 Solution. Multiplying $`D` by $`r` gives $`a^2+(r/s)b^2\le a^2+b^2`. The nonnegative cross term $`2ab` shows that this last quantity is at most $`(a+b)^2`. Divide by the positive denominator. Swapping the groups shows that the smaller of the two individual degrees of freedom is always a lower bound.
 -/
 
@@ -2788,6 +3357,8 @@ Exercise 7.8. Equal sizes and two standard errors
 
 Both groups have the same size $`n>1` and sample variances $`u,v`. Prove that the pooled and Welch formulas give the same estimated variance of the difference.
 
+Hint. Cancel the common degrees-of-freedom weight in the pooled variance before multiplying by the reciprocal sample sizes.
+
 Solution. The common degrees-of-freedom weight is $`n-1`. It cancels from the pooled estimate, leaving $`(u+v)/2`. The multiplier on this estimate is $`2/n`, giving $`(u+v)/n=u/n+v/n`. Equal standard errors do not guarantee equal interval widths because the critical values may differ.
 -/
 
@@ -2798,6 +3369,21 @@ theorem sameSize (u v n : ℝ) (hn : 1 < n) :
   have hn' : 0 < n := by linarith
   field_simp
   ring
+
+
+/-!
+#### Why Welch uses fractional degrees of freedom
+
+For normal samples, each estimated variance contribution has variance twice its squared population counterpart divided by its own degrees of freedom. Independence lets these variances add. A scaled chi-square variable with mean M and ν degrees of freedom has variance 2M²/ν. Matching these moments and inserting the sample contributions a and b gives ν = (a + b)²/(a²/r + b²/s).
+
+#### Finish the laboratory comparison
+
+The observed difference is 3 milliseconds and the estimated standard error is √3 milliseconds. Thus t ≈ 1.732. At ν ≈ 17.753 the 97.5th percentile is about 2.103, giving an approximate 95% interval \[−0.643, 6.643\] milliseconds. The upper bound on ν becomes equality exactly when sa = rb, because the squared remainder then vanishes.
+
+#### Same error, different cutoffs
+
+In the laboratory example, 9 ≤ 1296/73 ≤ 25 as the two bounds predict. For a balanced comparison with five observations per group and sample variances 1 and 4, either standard error is √((1 + 4)/5) = 1. Welch uses 100/17 degrees of freedom, while pooling uses 8. The two confidence intervals therefore use different multipliers.
+-/
 
 /-!
 ### 7.3 · Spread, robustness and planning
@@ -2857,6 +3443,8 @@ Exercise 7.11. A common change of units
 
 Suppose the two sample variances are $`u,v` with $`v>0`. Show their ratio is unchanged when both measurements are multiplied by a common nonzero factor $`k`.
 
+Hint. Find how each centered deviation scales, then square the scale factor before comparing the two variances.
+
 Solution. Multiplying all observations by $`k` multiplies centered deviations by $`k` and variances by $`k^2`. Cancel the shared positive factor from $`(k^2u)/(k^2v)`. Even a change reversing the direction of the measurement axis has no effect on a variance ratio.
 -/
 
@@ -2869,6 +3457,8 @@ Exercise 7.12. An allocation experiment
 
 The two anticipated standard deviations are $`6` and $`3` ms. With $`60` independent observations available, compare the variance of the estimated mean difference under allocations $`(30,30)` and $`(40,20)`.
 
+Hint. Square the anticipated standard deviations before dividing each variance by its assigned sample size.
+
 Solution. The balanced allocation gives $`36/30+9/30=1.5`. The second gives $`36/40+9/20=1.35`. Moving ten observations to the more variable group reduces variance by $`0.15`, or $`10\%`. Standard error falls by a smaller percentage since it is the square root of variance.
 -/
 
@@ -2877,6 +3467,17 @@ theorem allocationExample :
     (36 : ℝ) / 40 + 9 / 20 = 1.35 ∧
     ((1.5 : ℝ) - 1.35) / 1.5 = 0.1 := by
   norm_num
+
+
+/-!
+#### Why reversing a ratio swaps the tails
+
+Let U and V be independent chi-square variables with r and s degrees of freedom. The ratio (U/r)/(V/s) defines the F law with ordered degrees r and s. Its reciprocal exchanges those degrees and reverses the order of positive cutoffs. With sample sizes at least two, each group supplies at least one degree of freedom for this comparison.
+
+#### Return to the original units
+
+Taking square roots of \[0.9, 5.625\] yields approximately \[0.949, 2.372\] for the ratio of standard deviations. Both intervals include 1, the value for equal spreads. Swapping the groups gives the variance-ratio interval \[1/5.625, 1/0.9\]. These limits illustrate a transformation of the supplied cutoffs and carry no independently specified confidence level.
+-/
 
 /-!
 ### Chapter review
@@ -2890,6 +3491,8 @@ Exercise 7.13. Optimal allocation by completing a square
 For positive group sizes $`m,n` and spreads $`a,b`, prove
 
 $$`\frac{a^2}{m}+\frac{b^2}{n}-\frac{(a+b)^2}{m+n} =\frac{(an-bm)^2}{mn(m+n)}\ge0.`
+
+Hint. Clear the positive denominator and look for the middle term of a squared difference.
 
 Solution. Multiply through by $`mn(m+n)`. The terms $`a^2mn` and $`b^2mn` cancel, leaving $`a^2n^2-2abmn+b^2m^2`. This is the claimed square. The denominator is positive. For fixed $`m+n` and positive spreads, equality is attained at $`m/n=a/b` when continuous sizes are allowed.
 -/
@@ -2909,6 +3512,8 @@ Exercise 7.14. When ignoring pairs doubles the variance estimate
 
 In a paired model let each marginal variance be $`v>0` and covariance $`v/2`. For $`n>0` independent pairs, compare the independence formula $`2v/n` with the paired variance $`(2v-2(v/2))/n`. Prove that the former is twice the latter and that the paired variance is positive.
 
+Hint. Compute the variance of one within-pair difference before dividing by the number of independent pairs.
+
 Solution. Subtract twice the covariance from the sum of the marginal variances. This gives $`2v-v=v`. Averaging across the independent pairs divides by $`n`, giving positive variance $`v/n`. Dropping the covariance term would report $`2v/n`, twice as much. The calculation requires a specified covariance. Marginal summaries alone cannot determine it.
 -/
 
@@ -2919,6 +3524,511 @@ theorem covarianceCost (v n : ℝ) (hv : 0 < v) (hn : 0 < n) :
   · ring
   · exact div_pos (by linarith) hn
 
+
+/-!
+#### Where to put the extra observations
+
+With a fixed total of 60 and positive spreads 6 and 3, the squared penalty vanishes exactly when 6n = 3m. Hence m = 2n and the optimum is (40, 20). Relative to equal allocation, variance falls by 10%. The reduction in standard error is 1 − √0.9, about 5.13%.
+
+#### The sign of the covariance
+
+With marginal variance 4, covariance 2 and eight independent pairs, the paired mean difference has variance 2(4 − 2)/8 = 0.5. Ignoring pairing gives 1. Its standard error is therefore inflated by a factor of √2. Changing the covariance to −2 gives the paired variance 1.5, and now the independence calculation understates uncertainty.
+-/
+
+/-!
+### 7.4 · Where the reference laws come from
+
+Why does a sample of six observations contribute only five degrees of freedom? Think of the observations as a point in six dimensions. Moving along the line of constant vectors changes the average and leaves every difference unchanged. Moving perpendicular to that line leaves the average fixed. A normal sample lets us turn this geometry into an exact statement about probabilities.
+
+Write N = n + 1. For a vector x write A for its average, Q for its sum of squared deviations from A and Z for its sum divided by √N. All sums below run over the observed coordinates. Lean numbers them from 0. We first work in standard units.
+
+Definition. The chi-square law with n degrees of freedom is the distribution of the sum of squares of n independent standard normals. For an independent standard normal G and chi-square variable U with n degrees of freedom, Student's t law is the distribution of G divided by √(U/n). For independent chi-square variables U and V with r and s degrees of freedom, the F law is the distribution of (U/r)/(V/s). These definitions specify measures on the real line. We will derive the sample statistics that have those laws.
+-/
+
+open MeasureTheory ProbabilityTheory WithLp
+open scoped Real NNReal RealInnerProductSpace
+
+set_option maxHeartbeats 800000
+
+noncomputable def average {m : ℕ} (x : Fin m → ℝ) : ℝ :=
+  (∑ i, x i) / m
+
+noncomputable def residualSS {m : ℕ} (x : Fin m → ℝ) : ℝ :=
+  ∑ i, (x i - average x)^2
+
+noncomputable def zSum {m : ℕ} (x : Fin m → ℝ) : ℝ :=
+  (∑ i, x i) / √(m : ℝ)
+
+noncomputable def normals (m : ℕ) : Measure (Fin m → ℝ) :=
+  Measure.pi (fun _ ↦ gaussianReal 0 1)
+
+noncomputable def chiSq (n : ℕ) : Measure ℝ :=
+  (normals n).map (fun x ↦ ∑ i, (x i)^2)
+
+noncomputable def studentLaw (n : ℕ) : Measure ℝ :=
+  ((gaussianReal 0 1).prod (chiSq n)).map
+    (fun p ↦ p.1 / √(p.2 / n))
+
+noncomputable def fisherLaw (r s : ℕ) : Measure ℝ :=
+  ((chiSq r).prod (chiSq s)).map
+    (fun p ↦ (p.1 / r) / (p.2 / s))
+
+/-!
+Lemma 7.15. A sum of squares splits in two
+
+For a nonempty row, the total squared length equals the squared standardized sum plus the residual sum of squares.
+
+Proof. Expand each squared deviation. The mixed terms sum to minus twice A times the total, and the constant terms sum to N times A squared. Since the total is NA, the net correction is minus N times A squared. This is exactly the negative of Z squared.
+-/
+
+theorem splitSS {m : ℕ} (x : Fin m → ℝ) (hm : 0 < m) :
+    zSum x ^ 2 + residualSS x = ∑ i, x i ^ 2 := by
+  have h : (m : ℝ) ≠ 0 := by positivity
+  unfold residualSS average zSum
+  simp only [sub_sq, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    ← Finset.sum_mul, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, div_pow,
+    Real.sq_sqrt (Nat.cast_nonneg m)]
+  field_simp
+  ring
+
+/-!
+Lemma 7.16. Put the average on the first axis
+
+There is a linear isometry of N-dimensional space taking every row x to a row whose first coordinate is Z.
+
+Proof. The constant vector u with entries 1/√N has squared length N/N = 1. The first coordinate vector e has the same length. Reflect across the hyperplane perpendicular to u minus e. This carries u to e, including the case u = e when the reflection is the identity. Preservation of inner products makes the new first coordinate equal to the inner product of u with x, namely Z.
+-/
+
+theorem meanAxis (n : ℕ) :
+    ∃ R : EuclideanSpace ℝ (Fin (n+1)) ≃ₗᵢ[ℝ]
+        EuclideanSpace ℝ (Fin (n+1)),
+      ∀ x : Fin (n+1) → ℝ, (R (toLp 2 x)) 0 = zSum x := by
+  let u : EuclideanSpace ℝ (Fin (n+1)) :=
+    toLp 2 (fun _ ↦ (√((n+1 : ℕ) : ℝ))⁻¹)
+  let e : EuclideanSpace ℝ (Fin (n+1)) :=
+    EuclideanSpace.single 0 1
+  have hu : ‖u‖ ^ 2 = 1 := by
+    rw [EuclideanSpace.real_norm_sq_eq]
+    change (∑ _ : Fin (n+1), (√((n+1 : ℕ) : ℝ))⁻¹ ^ 2) = 1
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul, inv_pow, Real.sq_sqrt (by positivity)]
+    exact mul_inv_cancel₀ (by positivity)
+  have he : ‖e‖ = 1 := by simp [e, EuclideanSpace.single]
+  have h : ‖u‖ = ‖e‖ := by
+    rw [he, ← Real.sqrt_sq (norm_nonneg u), hu, Real.sqrt_one]
+  let R := (Submodule.span ℝ {u - e}).orthogonal.reflection
+  have hr : R u = e := Submodule.reflection_sub h
+  refine ⟨R, fun x ↦ ?_⟩
+  have hi := R.inner_map_map u (toLp 2 x)
+  rw [hr] at hi
+  unfold e at hi
+  rw [EuclideanSpace.inner_single_left] at hi
+  simpa [u, PiLp.inner_apply, zSum, div_eq_mul_inv,
+    Finset.sum_mul, mul_comm] using hi
+
+/-!
+Lemma 7.17. Rotating a normal row preserves its law
+
+An orthogonal change of coordinates of an independent standard normal row again gives an independent standard normal row.
+
+Proof. The joint density is a constant times the exponential of minus half the squared length. An orthogonal map preserves that length and has absolute determinant one. Thus the change of variables preserves the density. In Lean we use the equivalent invariance of the standard Gaussian measure under a linear isometry, transporting the row into Euclidean space and back.
+-/
+
+theorem rotateNormals {m : ℕ}
+    (R : EuclideanSpace ℝ (Fin m) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin m)) :
+    HasLaw (fun x : Fin m → ℝ ↦ ofLp (R (toLp 2 x)))
+      (normals m) (normals m) := by
+  have ha : HasLaw (toLp 2 : (Fin m → ℝ) → EuclideanSpace ℝ (Fin m))
+      (stdGaussian _) (normals m) :=
+    ⟨by fun_prop, map_pi_eq_stdGaussian⟩
+  have hb : HasLaw R (stdGaussian _) (stdGaussian _) :=
+    ⟨by fun_prop, stdGaussian_map R⟩
+  have hc : HasLaw (ofLp : EuclideanSpace ℝ (Fin m) → (Fin m → ℝ))
+      (normals m) (stdGaussian _) := by
+    refine ⟨by fun_prop, ?_⟩
+    rw [← ha.map_eq, Measure.map_map (by fun_prop) (by fun_prop)]
+    exact Measure.map_id
+  exact hc.fun_comp (hb.fun_comp ha)
+
+/-!
+Lemma 7.18. The first coordinate and the remaining energy
+
+In a standard normal row the first coordinate and the sum of squares of the other n coordinates have the product of a standard normal law and a chi-square law with n degrees of freedom.
+
+Proof. Splitting a product of N probability measures after the first factor gives a normal variable independent of a row of length n. Sum the squares in that second row. This measurable transformation leaves the first factor alone. The second factor becomes the chi-square measure by its definition.
+-/
+
+theorem firstAndTail (n : ℕ) :
+    HasLaw (fun x : Fin (n+1) → ℝ ↦
+      (x 0, ∑ j : Fin n, x (j.succ) ^ 2))
+      ((gaussianReal 0 1).prod (chiSq n)) (normals (n+1)) := by
+  let q : (Fin n → ℝ) → ℝ := fun x ↦ ∑ i, x i ^ 2
+  have hq : Measurable q := by unfold q; fun_prop
+  have hs : HasLaw (fun x : Fin (n+1) → ℝ ↦
+      (x 0, fun j : Fin n ↦ x j.succ))
+      ((gaussianReal 0 1).prod (normals n)) (normals (n+1)) :=
+    (measurePreserving_piFinSuccAbove
+      (fun _ : Fin (n+1) ↦ gaussianReal 0 1) 0).hasLaw
+  have hm : HasLaw (Prod.map (id : ℝ → ℝ) q)
+      ((gaussianReal 0 1).prod (chiSq n))
+      ((gaussianReal 0 1).prod (normals n)) := by
+    refine ⟨(measurable_id.prodMap hq).aemeasurable, ?_⟩
+    have : IsProbabilityMeasure (normals n) := by
+      unfold normals
+      infer_instance
+    rw [← Measure.map_prod_map _ _ measurable_id hq, Measure.map_id]
+    rfl
+  exact hm.fun_comp hs
+
+/-!
+Theorem 7.19. A normal mean is independent of residual variation
+
+For a standard normal sample of size n + 1 the pair (Z,Q) has the product of a standard normal law and a chi-square law with n degrees of freedom.
+
+Proof. Use the rotation in Lemma 7.16. Its output has the original law by Lemma 7.17. The first squared coordinate is Z squared. Subtract it from the unchanged total squared length. Lemma 7.15 identifies the remainder as Q. Now apply Lemma 7.18. The product in the conclusion proves independence as well as identifying both distributions.
+-/
+
+theorem normalDecomposition (n : ℕ) :
+    HasLaw (fun x : Fin (n+1) → ℝ ↦ (zSum x, residualSS x))
+      ((gaussianReal 0 1).prod (chiSq n)) (normals (n+1)) := by
+  obtain ⟨R,hR⟩ := meanAxis n
+  apply ((firstAndTail n).fun_comp (rotateNormals R)).congr
+  refine Filter.Eventually.of_forall fun x ↦ ?_
+  apply Prod.ext
+  · exact (hR x).symm
+  · have h := congrArg (fun t : ℝ ↦ t^2) (R.norm_map (toLp 2 x))
+    dsimp only at h
+    rw [EuclideanSpace.real_norm_sq_eq, EuclideanSpace.real_norm_sq_eq,
+      Fin.sum_univ_succ, hR x] at h
+    exact add_left_cancel ((splitSS x (Nat.succ_pos n)).trans h.symm)
+
+/-!
+#### Back to measured data
+
+Suppose now that the readings have common mean μ and standard deviation σ, with σ positive. A reading of 14 with μ = 10 and σ = 2 becomes 2 in standard units. The same change of units acts on every coordinate. We must track both the probability law and the algebra of the observed data.
+-/
+
+variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+  [IsProbabilityMeasure P]
+
+/-!
+Lemma 7.20. Standardizing the observations
+
+Subtracting the common mean and dividing by the positive standard deviation turns independent Gaussian readings into a row of independent standard normals.
+
+Proof. Translation subtracts μ from the mean and preserves the variance. Scaling by 1/σ divides the variance by σ squared, giving one. Each new coordinate depends measurably on its own original coordinate, so independence is preserved. Hence the joint law is the product of the marginal laws.
+-/
+
+theorem standardRow {m : ℕ} (X : Fin m → Ω → ℝ) (μ σ : ℝ)
+    (hs : 0 < σ) (hi : iIndepFun X P)
+    (hg : ∀ i, HasLaw (X i)
+      (gaussianReal μ (NNReal.mk (σ^2) (sq_nonneg σ))) P) :
+    HasLaw (fun ω i ↦ (X i ω - μ) / σ) (normals m) P := by
+  have hv : NNReal.mk (σ^2) (sq_nonneg σ) ≠ 0 := by
+    intro h
+    have hh : σ^2 = 0 := congrArg (fun v : NNReal ↦ (v : ℝ)) h
+    exact (pow_ne_zero 2 hs.ne') hh
+  have h (i : Fin m) : HasLaw (fun ω ↦ (X i ω - μ) / σ)
+      (gaussianReal 0 1) P := by
+    simpa only [sub_self, zero_div, div_self hv] using
+      gaussianReal_div_const (gaussianReal_sub_const (hg i) μ) σ
+  exact (hi.comp (fun _ x ↦ (x - μ) / σ)
+    (by fun_prop)).hasLaw_pi (μ := fun _ ↦ gaussianReal 0 1) h
+
+/-!
+Lemma 7.21. How centering and scaling change the two statistics
+
+For a row of length m, standardization changes Z into √m times the difference of the original average and μ, divided by σ. It changes Q into the original Q divided by σ squared.
+
+Proof. Summation subtracts m copies of μ and division by σ factors out. Lemma 5.14 puts the result in the required form. The average transforms by the same affine rule as each reading. Subtracting that average cancels μ, so each residual is divided by σ and every square by σ squared.
+-/
+
+theorem changeUnits {m : ℕ} (x : Fin m → ℝ) (μ σ : ℝ)
+    (hm : 0 < m) (hs : 0 < σ) :
+    (zSum (fun i ↦ (x i - μ) / σ),
+      residualSS (fun i ↦ (x i - μ) / σ)) =
+    (√(m : ℝ) * (average x - μ) / σ, residualSS x / σ^2) := by
+  have h : (m : ℝ) ≠ 0 := by positivity
+  have ha : average (fun i ↦ (x i - μ) / σ) =
+      (average x - μ) / σ := by
+    unfold average
+    rw [← Finset.sum_div, Finset.sum_sub_distrib, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    field_simp
+  apply Prod.ext
+  · simp only
+    unfold zSum average
+    rw [← Finset.sum_div, Finset.sum_sub_distrib, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      C05.normalizeMean _ _ _ _ (Nat.cast_nonneg m)]
+    exact div_eq_inv_mul _ _
+  · simp only
+    unfold residualSS
+    rw [Finset.sum_div, ha]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [← sub_div, sub_sub_sub_cancel_right, div_pow]
+
+/-!
+Theorem 7.22. The joint sampling law in the original units
+
+Under independent Gaussian sampling, the standardized sample mean and the residual sum of squares divided by σ squared are independent, with standard normal and chi-square laws respectively. The latter has one fewer degree of freedom than the sample size.
+
+Proof. Standardize all readings by Lemma 7.20. Apply the product law of Theorem 7.19 to that row. The two components agree pointwise with the stated statistics by Lemma 7.21. In particular, independence here follows from the normal model. An arbitrary sample with zero covariance between two statistics need not give this product law.
+-/
+
+theorem jointSampling {n : ℕ} (X : Fin (n+1) → Ω → ℝ) (μ σ : ℝ)
+    (hs : 0 < σ) (hi : iIndepFun X P)
+    (hg : ∀ i, HasLaw (X i)
+      (gaussianReal μ (NNReal.mk (σ^2) (sq_nonneg σ))) P) :
+    HasLaw (fun ω ↦
+      (√((n+1 : ℕ) : ℝ) * (average (fun i ↦ X i ω) - μ) / σ,
+        residualSS (fun i ↦ X i ω) / σ^2))
+      ((gaussianReal 0 1).prod (chiSq n)) P := by
+  apply ((normalDecomposition n).fun_comp
+    (standardRow X μ σ hs hi hg)).congr
+  exact Filter.Eventually.of_forall fun ω ↦
+    (changeUnits (fun i ↦ X i ω) μ σ (Nat.succ_pos n) hs).symm
+
+/-!
+Theorem 7.23. The chi-square pivot for variance
+
+In a normal sample of size n + 1, the residual sum of squares divided by the population variance has the chi-square law with n degrees of freedom. For n positive the numerator is n times the unbiased sample variance.
+
+Proof. Project the product law of Theorem 7.22 onto its second coordinate. Integrating out the first coordinate contributes one, the total mass of the standard normal law. The remaining distribution is precisely the chi-square law.
+-/
+
+theorem variancePivot {n : ℕ} (X : Fin (n+1) → Ω → ℝ) (μ σ : ℝ)
+    (hs : 0 < σ) (hi : iIndepFun X P)
+    (hg : ∀ i, HasLaw (X i)
+      (gaussianReal μ (NNReal.mk (σ^2) (sq_nonneg σ))) P) :
+    HasLaw (fun ω ↦ residualSS (fun i ↦ X i ω) / σ^2)
+      (chiSq n) P := by
+  have : IsProbabilityMeasure (chiSq n) := by
+    unfold chiSq normals
+    infer_instance
+  have hp : HasLaw Prod.snd (chiSq n)
+      ((gaussianReal 0 1).prod (chiSq n)) :=
+    measurePreserving_snd.hasLaw
+  exact hp.fun_comp (jointSampling X μ σ hs hi hg)
+
+/-!
+Lemma 7.24. The denominator is positive almost surely
+
+With at least one degree of freedom the chi-square distribution gives probability one to the positive half-line.
+
+Proof. A sum of squares is at least the square of its first coordinate. A standard normal has a density, so that coordinate equals zero with probability zero. Outside this null event the first square is strictly positive. This justifies ordinary division in the sampling statements even though Lean defines division by zero.
+-/
+
+theorem positiveChi {n : ℕ} (hn : 0 < n) :
+    ∀ᵐ u ∂chiSq n, 0 < u := by
+  have : NullSingletonClass (gaussianReal 0 1) :=
+    nullSingletonClass_gaussianReal one_ne_zero
+  let k : Fin n := ⟨0,hn⟩
+  unfold chiSq normals
+  have hq : Measurable (fun x : Fin n → ℝ ↦ ∑ i, x i ^ 2) := by
+    fun_prop
+  rw [ae_map_iff hq.aemeasurable measurableSet_Ioi]
+  filter_upwards [Measure.ae_eval_ne
+    (fun _ : Fin n ↦ gaussianReal 0 1) k 0] with x hx
+  exact lt_of_lt_of_le (sq_pos_of_ne_zero hx)
+    (Finset.single_le_sum (f := fun i ↦ (x i)^2)
+      (fun i _ ↦ sq_nonneg _) (Finset.mem_univ k))
+
+/-!
+Theorem 7.25. Student's exact one-sample law
+
+For n + 1 independent normal observations with n positive, divide √(n + 1) times the difference of the sample mean and μ by the sample standard deviation. The result has Student's t law with n degrees of freedom.
+
+Proof. Write S squared for Q/n. By Theorem 7.22 the standardized mean is independent of Q divided by σ squared. Divide the first component by the square root of the second component divided by n. The denominator equals S/σ because σ is positive. The two factors 1/σ cancel, leaving an observable statistic once the proposed mean is specified. Lemma 7.24 excludes a vanishing denominator almost surely.
+-/
+
+theorem studentPivot {n : ℕ} (hn : 0 < n)
+    (X : Fin (n+1) → Ω → ℝ) (μ σ : ℝ)
+    (hs : 0 < σ) (hi : iIndepFun X P)
+    (hg : ∀ i, HasLaw (X i)
+      (gaussianReal μ (NNReal.mk (σ^2) (sq_nonneg σ))) P) :
+    HasLaw (fun ω ↦
+      √((n+1 : ℕ) : ℝ) * (average (fun i ↦ X i ω) - μ) /
+        √(residualSS (fun i ↦ X i ω) / n)) (studentLaw n) P := by
+  have ht : HasLaw (fun p : ℝ × ℝ ↦ p.1 / √(p.2 / n))
+      (studentLaw n) ((gaussianReal 0 1).prod (chiSq n)) :=
+    hasLaw_map (by fun_prop)
+  apply (ht.fun_comp (jointSampling X μ σ hs hi hg)).congr
+  refine Filter.Eventually.of_forall fun ω ↦ ?_
+  dsimp only
+  have hq : 0 ≤ residualSS (fun i ↦ X i ω) / n := by
+    unfold residualSS
+    exact div_nonneg (Finset.sum_nonneg fun i _ ↦ sq_nonneg _)
+      (Nat.cast_pos.mpr hn).le
+  rw [div_right_comm (residualSS _) (σ^2), Real.sqrt_div hq,
+    Real.sqrt_sq hs.le, div_div_div_cancel_right₀ hs.ne']
+
+/-!
+Theorem 7.26. Fisher's exact law for two independent samples
+
+Take independent normal samples of sizes r + 1 and s + 1, each with positive population spread. Divide each unbiased sample variance by its own population variance. Their ratio has the F law with ordered degrees of freedom r and s. The order records which sample is in the numerator.
+
+Proof. Apply Theorem 7.23 separately to each row. Each standardized residual energy uses only its own row, so independence of the rows gives a product of chi-square laws. Divide the two energies by r and s respectively and take their ratio. By definition this gives the F law. If the population variances are equal the common factor cancels. The result concerns exact normal sampling, while the Welch approximation in Section 7.2 answers a different question.
+-/
+
+theorem fisherPivot {r s : ℕ} (_hr : 0 < r) (_hs : 0 < s)
+    (X : Fin (r+1) → Ω → ℝ) (Y : Fin (s+1) → Ω → ℝ)
+    (a b u v : ℝ) (hu : 0 < u) (hv : 0 < v)
+    (ix : iIndepFun X P) (iy : iIndepFun Y P)
+    (gx : ∀ i, HasLaw (X i) (gaussianReal a ⟨u^2, sq_nonneg u⟩) P)
+    (gy : ∀ i, HasLaw (Y i) (gaussianReal b ⟨v^2, sq_nonneg v⟩) P)
+    (hxy : IndepFun (fun ω i ↦ X i ω) (fun ω i ↦ Y i ω) P) :
+    HasLaw (fun ω ↦ (residualSS (fun i ↦ X i ω) / u^2 / r) /
+      (residualSS (fun i ↦ Y i ω) / v^2 / s)) (fisherLaw r s) P := by
+  have mx : Measurable (fun x : Fin (r+1) → ℝ ↦ residualSS x / u^2) := by
+    unfold residualSS average
+    fun_prop
+  have my : Measurable (fun y : Fin (s+1) → ℝ ↦ residualSS y / v^2) := by
+    unfold residualSS average
+    fun_prop
+  have hp := (hxy.comp mx my).hasLaw_prod
+    (variancePivot X a u hu ix gx) (variancePivot Y b v hv iy gy)
+  have hf : HasLaw (fun p : ℝ × ℝ ↦ (p.1 / r) / (p.2 / s))
+      (fisherLaw r s) ((chiSq r).prod (chiSq s)) :=
+    hasLaw_map (by fun_prop)
+  exact hf.fun_comp hp
+
+/-!
+Example 7.27. A two-reading check
+
+Take the readings 2 and 6 with population mean 3 and standard deviation 2. Find the average, the residual energy and the square of the Student statistic.
+
+Solution. Their average is 4 and the residual sum of squares is 8. The standardized mean is √2/2 and the standardized residual energy is 2. Their Student ratio is 1/2. In two dimensions the first axis is the diagonal and the other axis records the difference. Squaring removes the sign of that difference. This small example makes the single remaining degree of freedom visible.
+-/
+
+theorem twoReadings :
+    let x : Fin 2 → ℝ := ![2,6]
+    average x = 4 ∧ residualSS x = 8 ∧
+      2 * (average x - 3)^2 / residualSS x = (1/2 : ℝ)^2 := by
+  norm_num [residualSS, average, Fin.sum_univ_two]
+
+/-!
+### 7.5 · Why the divisor is one less than the sample size
+
+Suppose a technician estimates the variability of a sensor. The true baseline is unknown, so she measures deviations from the observed average. Fitting the baseline makes the readings look closer together. How much variation does this remove on average?
+
+We now drop the Gaussian assumption. In a row of m observations let μ be their common expectation and v their common variance. Assume finite second moments and independence within the row. Write T for the sum of the readings. We will compute the expected value of Q by subtracting the mean component of the total squared length. This also explains the pooled denominator used in Chapter 12.
+
+Lemma 7.28. The second moment of the total
+
+The expected square of T is m times the common variance plus the square of m times the common mean.
+
+Proof. A finite sum of square-integrable observations is square-integrable. Each term is integrable, so linearity gives E(T) = mμ. Independence eliminates every covariance between distinct observations. Thus Var(T) = mv. Add the square of E(T) to the variance to recover the second moment. Only the variance step uses independence.
+-/
+
+theorem totalMoment {m : ℕ} (X : Fin m → Ω → ℝ) (μ v : ℝ)
+    (h2 : ∀ i, MemLp (X i) 2 P) (hi : iIndepFun X P)
+    (hm : ∀ i, P[X i] = μ) (hv : ∀ i, Var[X i; P] = v) :
+    P[(∑ i, X i)^2] = m * v + (m * μ)^2 := by
+  have ht : MemLp (∑ i, X i) 2 P :=
+    memLp_finsetSum' _ (fun i _ ↦ h2 i)
+  have htMean : P[∑ i, X i] = m * μ := by
+    simp only [Finset.sum_apply]
+    rw [integral_finsetSum _ (f := X)
+      (fun i _ ↦ (h2 i).integrable (by simp))]
+    simp [hm]
+  have htVar : Var[∑ i, X i; P] = m * v := by
+    rw [IndepFun.variance_sum (fun i _ ↦ h2 i)
+      (fun _ _ _ _ hij ↦ hi.indepFun hij)]
+    simp [hv]
+  rw [variance_eq_sub ht, htMean] at htVar
+  exact sub_eq_iff_eq_add.mp htVar
+
+/-!
+Theorem 7.29. Expected residual variation
+
+For a nonempty row, the residual sum of squares Q is integrable and has expectation (m − 1)v.
+
+Proof. Each square has expectation v + μ², so the total squared length has expectation m(v + μ²). By Lemma 7.15 the fitted component has squared length T²/m. Lemma 7.28 gives its expectation as v + mμ². Both quantities are integrable by the second moment assumption, so we can subtract their expectations. The terms containing μ cancel, leaving (m − 1)v. In particular one observation leaves zero residual variation.
+-/
+
+theorem residualExpectation {m : ℕ} (h : 0 < m)
+    (X : Fin m → Ω → ℝ) (μ v : ℝ) (h2 : ∀ i, MemLp (X i) 2 P)
+    (hi : iIndepFun X P) (hm : ∀ i, P[X i] = μ)
+    (hv : ∀ i, Var[X i; P] = v) :
+    Integrable (fun ω ↦ residualSS (fun i ↦ X i ω)) P ∧
+    (∫ ω, residualSS (fun i ↦ X i ω) ∂P) = (m - 1 : ℝ) * v := by
+  have hn : (m : ℝ) ≠ 0 := by positivity
+  have ht : MemLp (∑ i, X i) 2 P :=
+    memLp_finsetSum' _ (fun i _ ↦ h2 i)
+  have hs (i : Fin m) : Integrable (fun ω ↦ X i ω ^ 2) P :=
+    (h2 i).integrable_sq
+  have ht2 : Integrable (fun ω ↦ ((∑ i, X i) ω)^2 / m) P :=
+    ht.integrable_sq.div_const _
+  have he : (fun ω ↦ residualSS (fun i ↦ X i ω)) =
+      fun ω ↦ (∑ i, (X i ω)^2) - ((∑ i, X i) ω)^2 / m := by
+    funext ω
+    have a := splitSS (fun i ↦ X i ω) h
+    unfold zSum at a
+    rw [div_pow, Real.sq_sqrt (Nat.cast_nonneg m)] at a
+    rw [Finset.sum_apply]
+    linarith only [a]
+  have hr (i : Fin m) : (∫ ω, (X i ω)^2 ∂P) = v + μ^2 := by
+    have a := hv i
+    rw [variance_eq_sub (h2 i), hm i] at a
+    exact sub_eq_iff_eq_add.mp a
+  have hb := integrable_finsetSum Finset.univ
+    (f := fun i ω ↦ (X i ω)^2) (fun i _ ↦ hs i)
+  rw [he]
+  refine ⟨hb.sub ht2, ?_⟩
+  rw [integral_sub hb ht2, integral_div,
+    integral_finsetSum _ (f := fun i ω ↦ (X i ω)^2) (fun i _ ↦ hs i)]
+  have ha := totalMoment X μ v h2 hi hm hv
+  simp only [Pi.pow_apply] at ha
+  simp only [hr, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul, ha]
+  field_simp
+  ring
+
+/-!
+Theorem 7.30. Unbiased sample variance
+
+With at least two observations, dividing Q by m − 1 gives an estimator whose expectation is v.
+
+Proof. The divisor is a fixed positive number. Pull it out of the integral. Theorem 7.29 evaluates the remaining expectation as (m − 1)v, so the factor cancels. Using m instead would multiply the target by (m − 1)/m. The distinction matters most for small samples.
+-/
+
+theorem unbiasedSampleVariance {m : ℕ} (h : 1 < m)
+    (X : Fin m → Ω → ℝ) (μ v : ℝ) (h2 : ∀ i, MemLp (X i) 2 P)
+    (hi : iIndepFun X P) (hm : ∀ i, P[X i] = μ)
+    (hv : ∀ i, Var[X i; P] = v) :
+    (∫ ω, residualSS (fun i ↦ X i ω) / (m - 1 : ℝ) ∂P) = v := by
+  have hgt : (1 : ℝ) < m := by exact_mod_cast h
+  have hn : (m : ℝ) - 1 ≠ 0 := sub_ne_zero.mpr hgt.ne'
+  rw [integral_div,
+    (residualExpectation (zero_lt_one.trans h) X μ v h2 hi hm hv).2]
+  exact mul_div_cancel_left₀ v hn
+
+/-!
+Theorem 7.31. Pooling groups with different means
+
+Suppose k nonempty groups have a common variance v and independently sampled observations within each group. Let N be the total number of observations and W the sum of the k residual sums of squares. Then E(W) = (N − k)v. The group means and group sizes may differ.
+
+Proof. Apply Theorem 7.29 to each group separately. A group of size m contributes (m − 1)v in expectation, regardless of its mean. Summing these contributions subtracts exactly k fitted means from the total count. This addition of expectations does not require independence between groups. When N exceeds k, dividing by N − k therefore gives an unbiased pooled estimator. A distributional statement about an analysis-of-variance test requires further assumptions.
+-/
+
+theorem pooledExpectation {k : ℕ} (m : Fin k → ℕ)
+    (h : ∀ j, 0 < m j) (X : (j : Fin k) → Fin (m j) → Ω → ℝ)
+    (μ : Fin k → ℝ) (v : ℝ) (h2 : ∀ j i, MemLp (X j i) 2 P)
+    (hi : ∀ j, iIndepFun (X j) P) (hm : ∀ j i, P[X j i] = μ j)
+    (hv : ∀ j i, Var[X j i; P] = v) :
+    (∫ ω, ∑ j, residualSS (fun i ↦ X j i ω) ∂P) =
+      ((∑ j, (m j : ℝ)) - k) * v := by
+  have hg (j : Fin k) :=
+    residualExpectation (h j) (X j) (μ j) v (h2 j) (hi j) (hm j) (hv j)
+  rw [integral_finsetSum _ (f := fun j ω ↦
+    residualSS (fun i ↦ X j i ω)) (fun j _ ↦ (hg j).1)]
+  simp only [fun j ↦ (hg j).2, ← Finset.sum_mul,
+    Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul, mul_one]
+
 end C07
 
 namespace C08
@@ -2926,11 +4036,11 @@ namespace C08
 /-!
 ## 8. Estimating success rates
 
-[Read pages 92–98](books/Statistics.pdf#page=92) · [Practice](MathBooks/StatisticsPractice/?chapter=8)
+[Read pages 127–135](books/Statistics.pdf#page=127) · [Practice](MathBooks/StatisticsPractice/?chapter=8)
 
- * [8.1 One binary outcome · 93](books/Statistics.pdf#page=93)
- * [8.2 Absolute and relative differences · 95](books/Statistics.pdf#page=95)
- * [Chapter 8 exercises · 97](books/Statistics.pdf#page=97)
+ * [8.1 One binary outcome · 128](books/Statistics.pdf#page=128)
+ * [8.2 Absolute and relative differences · 131](books/Statistics.pdf#page=131)
+ * [Chapter 8 exercises · 133](books/Statistics.pdf#page=133)
 
 Two firmware versions face the same qualification test. Version A passes on $`80` of $`100` devices, version B on $`60` of $`100` different devices. Each device is classified once. The team wants an estimate of the pass probability under each version and of the improvement from switching versions.
 
@@ -2956,7 +4066,7 @@ Theorem 8.1. The worst case for planning
 
 For every real $`p`, prove $`p(1-p)\le1/4` and characterize equality. Explain how the bound helps when planning a survey without a preliminary estimate.
 
-Proof. Complete the square to get $`1/4-p(1-p)=(p-1/2)^2`. The right side is nonnegative, vanishing exactly at $`p=1/2`. Consequently $`z/(2\sqrt n)` bounds the planned normal margin for any true proportion. This worst-case calculation protects the nominal margin, leaving sampling bias and the quality of the approximation as separate questions.
+Proof. Apply Exercise 5.12 with a single trial. The variance bound is sharp only at $`p=1/2`. Consequently $`z/(2\sqrt n)` bounds the planned normal margin for any true proportion. This worst-case calculation protects the nominal margin, leaving sampling bias and the quality of the approximation as separate questions.
 -/
 
 theorem maxVariance (p : ℝ) :
@@ -3007,6 +4117,8 @@ Exercise 8.3. A boundary observation
 
 All eight devices in a pilot pass. Show the unadjusted estimated variance is zero. Compute the plus-four proportion and its estimated variance.
 
+Hint. Update both the pass count and the trial count before calculating the adjusted plug-in variance.
+
 Solution. The original estimate is $`1`, with zero plug-in variance. After adding two passes and two failures, the rate is $`10/12=5/6`. Its adjusted plug-in variance is $`(5/6)(1/6)/12=5/432`. The adjusted method now gives a nonzero margin, although eight observations still warrant caution.
 -/
 
@@ -3023,6 +4135,8 @@ Let $`n>0`, $`w\ge0`. Prove the score inequality $`n(h-p)^2\le w p(1-p)` is equi
 
 $$`[(n+w)p-(nh+w/2)]^2\le w[nh(1-h)+w/4].`
 
+Hint. Subtract the proposed right side from the squared expression and factor out the positive quantity n + w.
+
 Solution. Subtract the proposed right side from the square. Expand and collect equal powers of $`p`. The difference factors as $`(n+w)[n(h-p)^2-wp(1-p)]`. Its sign is the sign of the bracket because the first factor is positive. For $`0\le h\le1`, taking square roots of the nonnegative bound and dividing by $`n+w` now gives the stated center and half-width.
 -/
 
@@ -3033,6 +4147,21 @@ theorem wilsonSquare (n w h p : ℝ) (hn : 0 < n) (hw : 0 ≤ w) :
   have hp := add_pos_of_pos_of_nonneg hn hw
   rw [← mul_le_mul_iff_right₀ hp]
   constructor <;> intro H <;> nlinarith
+
+
+/-!
+#### Equal percentages, different precision
+
+At 4 passes in 5 tests the plug-in standard error is √(0.16/5), about 0.179. At 80 in 100 it is 0.04. A common observed percentage can hide more than a fourfold difference in estimated uncertainty. For firmware A and B the observed gap compares distinct groups. A causal interpretation also requires a credible assignment design.
+
+#### Which proportion enters the denominator?
+
+For a proposed rate p0 strictly between zero and one, the score statistic is the observed rate minus p0, divided by √(p0(1 − p0)/n). Under 100 trials with p0 = 0.98, only two failures are expected, even if twenty occurred. Inverting exact binomial tests retains the candidate rates whose tails pass the chosen test. Discrete counts can make the resulting coverage conservative.
+
+#### Eight successes and no failures
+
+With eight passes and z = 2, the score inequality becomes 8(1 − p)² ≤ 4p(1 − p). The endpoint p = 1 qualifies directly. For p < 1, cancellation gives p ≥ 2/3. The Wilson interval \[2/3, 1\] has midpoint 5/6 and half-width 1/6. The plus-four construction shares that midpoint but has half-width 2√(5/432).
+-/
 
 /-!
 ### 8.2 · Absolute and relative differences
@@ -3101,6 +4230,8 @@ Exercise 8.7. What changes when the event is reversed?
 
 Use the firmware data to compute the pass ratio and the failure ratio, each with B in the denominator. Show that the signed differences are opposites and interpret their magnitudes.
 
+Hint. Keep B as the reference group while replacing each pass rate by its complement.
+
 Solution. For passes the ratio is $`0.8/0.6=4/3`. For failures it is $`0.2/0.4=1/2`. Thus the failure rate is halved in A, although the pass rate increases by one third. Subtracting complements reverses the sign of the difference while preserving its magnitude of $`0.2`.
 -/
 
@@ -3115,6 +4246,8 @@ Exercise 8.8. The effect of a common adjustment
 
 Suppose each group has size $`n>0` with counts $`x,y`. Show that adding one success and one failure to both groups multiplies the observed rate difference by $`n/(n+2)`, strictly between zero and one.
 
+Hint. Subtract the two adjusted counts before dividing and compare the old and new denominators.
+
 Solution. The adjusted difference has numerator $`(x+1)-(y+1)=x-y` over a common denominator of $`n+2`. Factor it as $`n/(n+2)` times the original difference $`(x-y)/n`. The factor is positive and less than one, so a nonzero difference shrinks toward zero without changing sign.
 -/
 
@@ -3127,6 +4260,17 @@ theorem adjustedGap (x y n : ℝ) (hn : 0 < n) :
   field_simp
   ring
 
+
+/-!
+#### From a square to two endpoints
+
+For 0 ≤ h ≤ 1 and w ≥ 0, let D be the nonnegative square root of w(nh(1 − h) + w/4). The squared inequality places (n + w)p between nh + w/2 − D and nh + w/2 + D. Dividing by the positive n + w gives the two limits. The undivided inequality lets us test 0 and 1 without dividing by zero.
+
+#### Report the size of the firmware gap
+
+The unpooled 95% interval is 0.20 ± 1.96√0.004, approximately \[0.076, 0.324\]. Expressed in percentage points, the limits are 7.6 and 32.4. The score calculation adds (0.8 − 0.6)²/200 = 0.0002 to the variance used for that interval. At equal sample sizes this correction vanishes precisely when the observed rates agree.
+-/
+
 /-!
 ### Chapter review
 
@@ -3137,6 +4281,8 @@ The same observations support several effect scales, but the sampling design res
 Exercise 8.9. A guaranteed planning bound for two groups
 
 Without preliminary estimates of the two success rates $`a,b`, prove that the variance of the difference for independent groups of equal size $`n>0` is at most $`1/(2n)`. Show equality at $`a=b=1/2`.
+
+Hint. Apply the single-proportion variance bound to each independent group before adding the contributions.
 
 Solution. Both Bernoulli variances are bounded by $`1/4`. Sum their bounds and divide by the common group size to get $`1/(2n)`. At the central probabilities both individual bounds are attained simultaneously, so no smaller uniform upper bound is possible under this design.
 -/
@@ -3156,6 +4302,8 @@ Exercise 8.10. The pooled rate is a weighted mean
 
 For group sizes $`m,n>0` with observed rates $`a\le b`, prove that the pooled rate $`(ma+nb)/(m+n)` lies in $`[a,b]`. Identify exactly when it equals the simple average.
 
+Hint. Subtract each endpoint from the pooled rate, then clear denominators in the comparison with the simple average.
+
 Solution. Subtract $`a` from the pooled rate to get $`n(b-a)/(m+n)\ge0`. Subtract the pooled rate from $`b` to obtain $`m(b-a)/(m+n)\ge0`. For equality with $`(a+b)/2`, multiply by $`2(m+n)` and factor the result as $`(m-n)(a-b)=0`. Thus equal sizes or equal rates suffice and exhaust the possibilities.
 -/
 
@@ -3173,6 +4321,17 @@ theorem pooledBetween (a b m n : ℝ) (hm : 0 < m) (hn : 0 < n)
         ← mul_eq_zero]
     constructor <;> intro h <;> nlinarith
 
+
+/-!
+#### Which outcome is in the numerator?
+
+With B as the reference group, the pass rates 0.8 and 0.6 give a ratio of 4/3. Reversing the groups would give 3/4. Reversing the outcome instead gives failure rates 0.2 and 0.4, hence a ratio of 1/2. Adding one pass and one failure to each sample changes the pass-rate difference from 0.20 to 20/102, about 0.1961.
+
+#### Plan for two uncertain proportions
+
+To keep the nominal 95% normal margin at most 0.05, require 1.96/√(2n) ≤ 0.05. Squaring gives n ≥ 768.32, so plan for 769 independent devices per group. When pooling unequal samples later, weight their rates by their sizes, just as merged histogram heights in Exercise 1.3 were weighted by bin widths.
+-/
+
 end C08
 
 namespace C09
@@ -3180,12 +4339,12 @@ namespace C09
 /-!
 ## 9. Counts, independence and fit
 
-[Read pages 99–110](books/Statistics.pdf#page=99) · [Practice](MathBooks/StatisticsPractice/?chapter=9)
+[Read pages 136–147](books/Statistics.pdf#page=136) · [Practice](MathBooks/StatisticsPractice/?chapter=9)
 
- * [9.1 Testing a relationship between categories · 100](books/Statistics.pdf#page=100)
- * [9.2 How the sampling model enters a table · 103](books/Statistics.pdf#page=103)
- * [9.3 Goodness of fit for a single distribution · 106](books/Statistics.pdf#page=106)
- * [Chapter 9 exercises · 109](books/Statistics.pdf#page=109)
+ * [9.1 Testing a relationship between categories · 137](books/Statistics.pdf#page=137)
+ * [9.2 How the sampling model enters a table · 140](books/Statistics.pdf#page=140)
+ * [9.3 Goodness of fit for a single distribution · 143](books/Statistics.pdf#page=143)
+ * [Chapter 9 exercises · 146](books/Statistics.pdf#page=146)
 
 The pass rates in Chapter 8 can be arranged in a table. Think of one row for each firmware version and one column for each outcome. The same layout can accommodate a third version or break failures down by cause. A single difference between proportions can no longer describe all the discrepancies.
 
@@ -3244,7 +4403,7 @@ theorem firmwareTable :
 /-!
 #### Several studies of one association
 
-Before merging tables across laboratories, check whether their versions, workloads and sample compositions match. A fixed-effect meta-analysis of independent estimates $`d_j` with known variances $`v_j>0` uses weights $`1/v_j`. A weighted mean may be interpretable under a common-effect model even when a pooled table is distorted by different laboratory mixes.
+Before merging tables across laboratories, check whether their versions, workloads and sample compositions match. Compare the two site-specific differences as a sensitivity check before pooling.
 -/
 
 /-!
@@ -3255,6 +4414,8 @@ Reading note. Independence predicts a table from the margins. The chi-square sta
 Exercise 9.3. A cell contribution bounds its discrepancy
 
 For observed $`O` and expected $`E>0`, show that $`(O-E)^2/E\le k` is equivalent to $`(O-E)^2\le kE`. For $`E=25` and $`k=4`, deduce $`15\le O\le35` from this bound.
+
+Hint. Clear the positive expected count before taking square roots of the bound on squared deviation.
 
 Solution. Multiply by the positive denominator to obtain the equivalent inequality. At the specified values, $`(O-25)^2\le100`. Thus $`|O-25|\le10` and adding $`25` to the corresponding signed bounds gives the desired interval. The resulting limit concerns one contribution, with no adjustment for examining multiple cells.
 -/
@@ -3274,12 +4435,33 @@ Exercise 9.4. Doubling every count
 
 If both the observation $`O` and its fitted count $`E>0` are multiplied by $`t>0`, show that their Pearson contribution is multiplied by $`t`. What if the larger table simply duplicates the original records?
 
+Hint. Track the scale factor separately in the squared numerator and denominator, then reconsider the number of independent units.
+
 Solution. The new numerator is $`[t(O-E)]^2=t^2(O-E)^2`. Dividing by $`tE` leaves one factor $`t`. This calculation holds cell by cell. Duplicating records therefore doubles the computed statistic while adding no independent observations. Treating copies as new units would invalidate the reference calculation.
 -/
 
 theorem scaleCell (O E t : ℝ) (he : 0 < E) (ht : 0 < t) :
     (t * O - t * E) ^ 2 / (t * E) = t * ((O - E) ^ 2 / E) := by
   field_simp
+
+
+/-!
+#### One free contrast or two?
+
+Relative to a common fitted pass rate of 0.70, the observed-minus-expected counts are +10 and −10 for A, then −10 and +10 for B. Once the margins are known, the first discrepancy fixes all three others. Adding a third firmware version leaves two independent numerical choices, since its pass discrepancy must cancel the sum of the first two.
+
+#### What the margins force
+
+With the firmware margins fixed, let x be the number of A passes. The other cells must be 100 − x, 140 − x and x − 40, so 40 ≤ x ≤ 100. Raw deviations within each row cancel. Dividing them by √70 and √30 generally breaks that cancellation. An impossible cell imposed by design would require a new count of free choices.
+
+#### Recover a direction from a squared statistic
+
+The uncorrected Pearson statistic 200/21 is also the square of the pooled score from Example 8.6. A chi-square reference with one degree of freedom gives an approximate upper-tail probability of 0.00203. Squaring removes the sign. Returning to the observed rates shows that A exceeds B by 20 percentage points, the effect whose uncertainty was estimated in Section 8.2.
+
+#### Where the cutoff lands
+
+With an expected count of 25, observations of 15 and 35 both contribute 100/25 = 4. Moving from 35 to 36 raises the contribution to 121/25. Duplicating the table with O = 35 and doubling its expected count also raises the contribution, to 8, even though we have learned nothing about a new unit.
+-/
 
 /-!
 ### 9.2 · How the sampling model enters a table
@@ -3347,6 +4529,8 @@ Exercise 9.7. Residuals determine the observed gap
 
 For $`m,n>0`, prove that the two pass residuals with fitted rate $`(x+y)/(m+n)` sum to zero. Derive the identity $`x/m-y/n=d(1/m+1/n)` with $`d=x-m(x+y)/(m+n)`.
 
+Hint. Subtract the pooled rate from each observed proportion and express both differences using row residuals.
+
 Solution. Adding the residuals gives $`x+y-(m+n)(x+y)/(m+n)=0`. Thus $`x=mp+d` and $`y=np-d`. Divide by the respective row sizes and subtract. The common rate cancels, leaving $`d/m+d/n`. This supplies the remaining algebraic step in the score comparison.
 -/
 
@@ -3363,6 +4547,8 @@ Exercise 9.8. A signed risk difference from the table
 
 In a table with rows $`(a,b)` and $`(c,d)` and positive row totals, express the first-column risk difference as a single fraction with numerator $`ad-bc`.
 
+Hint. Multiply each numerator by the opposite row total and identify the product that cancels.
+
 Solution. Use common denominator $`(a+b)(c+d)`. The numerator becomes $`a(c+d)-c(a+b)`. The terms $`ac` and $`ca` cancel, leaving $`ad-bc`. Since the denominator is positive, the sign of this cross-product difference tells which group has the higher first-column rate. The denominator converts that signed quantity to a signed difference in probability units.
 -/
 
@@ -3371,6 +4557,21 @@ theorem riskDifference (a b c d : ℝ)
     a / (a + b) - c / (c + d) = (a * d - b * c) / ((a + b) * (c + d)) := by
   field_simp
   ring
+
+
+/-!
+#### What did the experiment fix?
+
+A single random sample fixes its size and tests independence. Separate row samples fix their sizes and test equality of response distributions. Conditioning on both margins leaves eight row-A positions to fill from twelve passing and eight failing devices. Under uniform allocation, the chance of j passes is C(12,j) C(8,8−j)/C(20,8) for j from 0 to 8, where C counts unordered selections.
+
+#### A signed measure of association
+
+The pooled rate is 3/5 and the first pass residual is 6 − 8(3/5) = 6/5. Exercise 9.7 recovers the gap 1/4, so the squared score is (1/4)² divided by (3/5)(2/5)(1/8 + 1/12), giving 5/4. Phi is the correlation of the row-A and pass indicators. Their covariance is 6/20 − (2/5)(3/5) = 3/50, and both variances equal 6/25. Thus phi is +1/4.
+
+#### Reconstructing the sign
+
+For the two rows (6,2) and (6,6), cross multiplication gives (36−12)/(8·12) = 1/4. Exchanging the rows reverses the numerator while leaving the denominator unchanged. Positive row totals justify the division in the formal identity. Nonnegative entries also ensure that each fraction being compared lies between zero and one.
+-/
 
 /-!
 ### 9.3 · Goodness of fit for a single distribution
@@ -3444,6 +4645,8 @@ Exercise 9.11. A shortcut for Pearson calculations
 
 Prove that for $`E>0`, $`(O-E)^2/E=O^2/E-2O+E`. Explain the shortcut obtained when observed and expected totals both equal $`N`.
 
+Hint. Expand the squared discrepancy before dividing, then collect the linear terms across all cells.
+
 Solution. Expand the square and divide each term by $`E`. Positivity allows the cancellation in the last two terms. Summing the identity over cells then replaces $`-2\sum O+\sum E` by $`-N`. This leads to $`\sum O^2/E-N`, which can lose numerical precision when the fit is nearly exact.
 -/
 
@@ -3457,6 +4660,8 @@ Exercise 9.12. A small exact tail
 
 Two independent trials have equal probabilities of success and failure. For success counts $`0,1,2` show the Pearson statistics against equal probabilities are respectively $`2,0,2`. Compute the exact upper-tail probability for an observed count of zero.
 
+Hint. List all four ordered outcomes and include every outcome tied with the observed Pearson statistic.
+
 Solution. Each category has expected count $`1`. For success count $`x`, the two residuals are $`x-1` and $`1-x`. Adding their squares gives the three stated values. Two of the four equally probable ordered outcomes, two successes or two failures, have statistic at least $`2`. Their total weight is $`2/4=1/2`. Grouped by success count $`0,1,2`, the three binomial weights are $`1/4,2/4,1/4`. The formal sum includes exactly the terms whose statistic reaches $`2`.
 -/
 
@@ -3469,6 +4674,21 @@ theorem twoTrials :
         (if x = 1 then 2 / 4 else 1 / 4 : ℝ) else 0) = 1 / 2 := by
   norm_num [Finset.sum_insert]
 
+
+/-!
+#### What fitting costs
+
+Consider category probabilities q, q and 1−2q, with 0 < q < 1/2. For counts (2,1,1) the probability is 4!/(2! 1! 1!) times q³(1−2q). Once the first two counts are known the last is fixed by the total. Fitting the combined share of the first two categories gives 2q = 3/4. Only their split remains free, leaving one asymptotic reference degree of freedom.
+
+#### Reading the routing discrepancy
+
+A chi-square variable with two degrees of freedom has density exp(−x/2)/2 for x ≥ 0. Integrating from 3.9 to infinity gives exp(−1.95), about 0.142. This approximation agrees with the comparison to 5.991 in the critical-value table. The calculation in Lean treats the printed cutoff as an exact decimal input.
+
+#### Two meanings of an extreme outcome
+
+Write the equally likely ordered outcomes as FF, FS, SF and SS, where S denotes success. Their Pearson scores are 2, 0, 0 and 2. A lower tail through zero successes contains only FF, giving 1/4. An upper tail through score 2 contains both FF and SS, giving 1/2. The scientific question determines which ordering to use.
+-/
+
 /-!
 ### Chapter review
 
@@ -3479,6 +4699,8 @@ The arithmetic of cell discrepancies is shared across sampling designs. To decid
 Exercise 9.13. A global shortcut
 
 For arbitrary finite tables with positive fitted counts and both totals equal to $`N`, prove the summed shortcut from the cell identity above.
+
+Hint. Sum the cell identity over the table and substitute the two known totals separately.
 
 Solution. Apply the cell identity within the sum. Split the three terms by linearity and pull the factor $`2` outside the observed sum. Substitute the two total constraints. The last two terms combine to $`-2N+N=-N`. Only positivity and the matching totals are needed.
 -/
@@ -3503,6 +4725,8 @@ Let $`u,v` be two raw residuals and $`a,b>0` their expected counts. Characterize
 
 $$`\frac{u^2}{a}+\frac{v^2}{b}-\frac{(u+v)^2}{a+b} =\frac{(bu-av)^2}{ab(a+b)}\ge0.`
 
+Hint. Combine the three fractions over a positive common denominator and test when the squared numerator vanishes.
+
 Solution. Subtract the merged contribution from the two individual contributions and clear $`ab(a+b)`. The numerator becomes $`b^2u^2-2abuv+a^2v^2`, the square displayed. Pooling thus cannot increase the statistic when fitted counts are also pooled. No discrepancy is lost exactly when the two residuals have equal ratios to their expected counts.
 -/
 
@@ -3522,6 +4746,17 @@ theorem mergingLoss (u v a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
       sq_eq_zero_iff, sub_eq_zero, div_eq_div_iff ha.ne' hb.ne',
       mul_comm b, mul_comm a v]
 
+
+/-!
+#### Why the totals matter
+
+The routing shortcut gives 66²/60 + 30²/40 + 24²/20 = 123.9. Subtracting the common total of 120 recovers 3.9. If the observed total is M and the fitted total is N, summing the cell identity gives a correction of N−2M. The two total hypotheses in the last rewrite are exactly what reduces this correction to −N.
+
+#### What the pooled count hides
+
+Take expected counts 10 and 10 and observations 14 and 6. The individual contributions total 16/10 + 16/10 = 3.2, yet the merged count matches its expectation exactly. Equal relative discrepancies, as in 12 and 12 against those same expectations, preserve the statistic. When categories merge, recompute the reference degrees of freedom before comparing tail probabilities.
+-/
+
 end C09
 
 namespace C10
@@ -3531,11 +4766,11 @@ open Finset
 /-!
 ## 10. Regression inference and prediction
 
-[Read pages 111–118](books/Statistics.pdf#page=111) · [Practice](MathBooks/StatisticsPractice/?chapter=10)
+[Read pages 148–157](books/Statistics.pdf#page=148) · [Practice](MathBooks/StatisticsPractice/?chapter=10)
 
- * [10.1 Fitting a line and quantifying uncertainty · 112](books/Statistics.pdf#page=112)
- * [10.2 Decomposing variation and testing a slope · 116](books/Statistics.pdf#page=116)
- * [Chapter 10 exercises · 118](books/Statistics.pdf#page=118)
+ * [10.1 Fitting a line and quantifying uncertainty · 149](books/Statistics.pdf#page=149)
+ * [10.2 Decomposing variation and testing a slope · 153](books/Statistics.pdf#page=153)
+ * [Chapter 10 exercises · 156](books/Statistics.pdf#page=156)
 
 A sensor sits on a test bench. Five settings of a dial give five readings. The technician wants a calibration line, the engineer wants a plausible range for tomorrow's reading, and a reviewer wants to know whether changing the setting makes any detectable difference. They can all use one fit. They cannot all use the same interval.
 
@@ -3626,6 +4861,8 @@ Exercise 10.3. Two intervals at one setting
 
 For the bench fit at $`x_0=2`, compute the estimated variances for the fitted mean and a prediction error. Give each as an exact fraction.
 
+Hint. Evaluate leverage at the central setting and identify the extra variance contributed by an independent future reading.
+
 Solution. The residual variance estimate is $`4/3`. At the central setting the distance term vanishes, leaving $`h=1/5`. Multiplying $`4/3` by $`1/5` and $`6/5` gives $`4/15` and $`8/5`. The intervals are centered at $`14` and their half-widths are the square roots of these answers times the same critical value.
 -/
 
@@ -3639,6 +4876,8 @@ Exercise 10.4. Where is the line most precise?
 
 Let $`u` be the reciprocal sample size, $`m` the mean input and $`A>0` its centered sum of squares. Show that $`u+(x-m)^2/A` is at least $`u`, with equality exactly at $`x=m`.
 
+Hint. Isolate the squared distance term and ask when dividing by a positive quantity can give zero.
+
 Solution. A squared distance is nonnegative. Dividing by a positive constant preserves the inequality. Equality forces the quotient to vanish and hence its numerator to vanish. A squared distance can vanish only at the center. This argument also applies if the mean input lies between two settings that were actually measured.
 -/
 
@@ -3646,6 +4885,29 @@ theorem minimum_leverage (x m A u : ℝ) (h : 0 < A) :
     u ≤ u + (x-m)^2/A ∧ (u + (x-m)^2/A = u ↔ x = m) := by
   refine ⟨le_add_of_nonneg_right (div_nonneg (sq_nonneg _) h.le), ?_⟩
   simp [div_eq_zero_iff, h.ne', sub_eq_zero]
+
+
+/-!
+#### Which prediction carries more noise?
+
+In Figure 10.1 the fitted line is 10 + 2x, so at x = 2 both predictions equal 14. A new measurement adds fresh instrument noise to the uncertainty in the fitted mean. This gives the wider band. Pointwise coverage concerns a setting selected in advance. Covering the entire line in one experiment is a different requirement.
+
+#### From squared loss to a slope test
+
+Let u and v denote mean input and response. The intercept contributes n(a + bu − v)² to the loss because centered deviations sum to zero. Minimizing gives a = v − bu. For positive Sxx, weighting errors by centered inputs divided by Sxx gives slope variance σ²/Sxx. Under Gaussian sampling with n > 2, the residual sum of squares divided by σ² is chi-square with n−2 degrees and independent of the slope.
+
+#### The missing covariance terms
+
+The n constant terms sum to one. The remaining terms sum to zero because the inputs were centered. In the variance of the weighted sum every mixed covariance vanishes by independence, leaving σ² times the sum of squared weights computed in the theorem. A fresh observation has zero covariance with each old reading. Subtracting the fitted mean from it therefore adds σ² to the prediction variance.
+
+#### Why every perturbation costs error
+
+The fitted residuals are 1, −1, 0, −1 and 1. Their sum is zero, and their dot product with the centered settings is −2 + 1 + 0 − 1 + 2 = 0. Thus a change in height at x = 2 and a change in slope incur separate squared penalties. The height is a + 2b, so zero penalties force b = 2 and a = 10.
+
+#### Putting the intervals in response units
+
+For the central setting, the three-degree Student multiplier is about 3.182. Multiplying it by √(4/15) gives a margin of about 1.64 for the fitted mean. Multiplying it by √(8/5) gives about 4.03 for one future reading. The corresponding 95% intervals are \[12.36, 15.64\] and \[9.97, 18.03\], each centered at 14.
+-/
 
 /-!
 ### 10.2 · Decomposing variation and testing a slope
@@ -3696,6 +4958,8 @@ Exercise 10.7. Two tests in one
 
 For a slope $`b`, residual scale $`s>0` and $`A=S_{xx}>0`, prove that the square of the slope statistic against zero is the regression $`F` statistic.
 
+Hint. Replace the slope standard error by the residual scale divided by the square root of input variation.
+
 Solution. Squaring $`b/(s/\sqrt A)` gives $`b^2/(s^2/A)`. Use $`(\sqrt A)^2=A` and cancel the two nested denominators to get $`b^2A/s^2`. The argument uses the scale itself, so it remains valid without first rounding a standard error.
 -/
 
@@ -3709,6 +4973,8 @@ Exercise 10.8. Correlation from the table
 
 Suppose $`q` is the explained fraction, $`T>0` is total variation and $`d>0` is the residual degrees of freedom. If $`0\le q<1`, express $`F` in terms of $`q` and $`d` only.
 
+Hint. Write the explained and residual sums as complementary fractions of the same total before forming their ratio.
+
 Solution. Regression accounts for $`qT` and residuals account for $`(1-q)T`. Divide the latter by $`d` before forming the ratio. Cancellation of $`T` leaves $`dq/(1-q)`. Substituting $`q=r^2` gives the square of the correlation statistic.
 -/
 
@@ -3717,6 +4983,17 @@ theorem ratio_from_share (T d q : ℝ) (hT : 0 < T) (hd : 0 < d)
     q*T / ((1-q)*T/d) = d*q/(1-q) := by
   have hp := sub_pos.mpr hq.2
   field_simp
+
+
+/-!
+#### Deriving the two zero sums
+
+Write each residual as centered response minus fitted slope b times centered input. Its sum vanishes. Multiplying by the centered input and summing gives Sxy − b Sxx = 0 by the slope formula. Restoring the input mean adds that mean times the zero residual sum. These two equations cancel the mixed term in the partition. A perfect fit has zero residual scale, so the usual finite t and F ratios require separate treatment.
+
+#### Reading the sensor table
+
+The regression row has sum of squares 40 on one degree of freedom, hence mean square 40. Error contributes 4 on three degrees, hence mean square 4/3. The total is 44 on four degrees. The ratio 30 exceeds the 5% cutoff 10.13 for (1,3) degrees. The signed slope statistic is +√30 because the fitted line rises.
+-/
 
 /-!
 ### Chapter review
@@ -3728,6 +5005,8 @@ The same observations support estimation, comparison and prediction. A useful au
 Exercise 10.9. Changing input units
 
 Let $`x'=u+vx` with $`v\ne0`. Prove that transforming the intercept and slope to $`a-bu/v` and $`b/v` preserves each fitted value. Also show that the contribution $`b^2A` to explained variation is unchanged when the centered sum of squares becomes $`v^2 A`.
+
+Hint. Substitute the transformed input into the new fitted line and track the scale of its centered deviations.
 
 Solution. Solving the unit conversion gives $`x=(x'-u)/v`. Substitution in $`a+bx` produces the transformed line. Centering cancels the translation and leaves each centered input multiplied by $`v`. The squared scale factor on $`A` cancels the reciprocal square on the slope, even for a scale reversal.
 -/
@@ -3745,6 +5024,8 @@ Exercise 10.10. A dial that never moves
 
 Suppose every observation is taken at setting $`m`. Construct a distinct slope giving exactly the same residual for every reading $`y`. Explain the obstacle to inference.
 
+Hint. Increase the slope by one unit and adjust the intercept to keep the fitted height at m fixed.
+
 Solution. Add a nonzero amount $`t` to the slope and subtract $`tm` from the intercept. The two changes cancel at $`m`. Thus every squared residual, and hence the whole objective, stays fixed. The design has $`S_{xx}=0` and the readings identify only a mean at the common setting. Repeating that setting cannot resolve the slope.
 -/
 
@@ -3756,6 +5037,34 @@ theorem fixed_input (m a b t : ℝ) (ht : t ≠ 0) :
   · intro y
     ring
 
+/-!
+Theorem 10.11. Orthogonality cancels the entire cross term
+
+On a finite set of observations suppose the residuals sum to zero and their products with the inputs also sum to zero. Then the sum of twice the product of each residual with the centered fitted value b times the difference between the input and m is zero, for every b and m.
+
+Proof. Expand each term as a multiple of the input times the residual minus a multiple of the residual itself. Move each constant outside the sum and use the two normal equations. This supplies the summation step in Lemma 10.5.
+-/
+
+theorem centeredCross {ι : Type*} (I : Finset ι) (x e : ι → ℝ) (b m : ℝ)
+    (h₀ : ∑ i ∈ I, e i = 0) (h₁ : ∑ i ∈ I, x i * e i = 0) :
+    ∑ i ∈ I, 2*b*(x i-m)*e i = 0 := by
+  calc
+    _ = ∑ i ∈ I, (2*b*(x i*e i) - (2*b*m)*e i) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    _ = 0 := by
+      rw [Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum, h₀, h₁]
+      ring
+
+
+
+/-!
+#### Two lines that agree at one setting
+
+Take m = 2. Both the line 10 + 2x and the line 8 + 3x predict 14 there, yet at x = 4 their predictions are 18 and 20. In general the shift in prediction is t(x−m). Observations confined to m can estimate the mean at m while leaving every prediction away from it dependent on the chosen slope.
+-/
+
 end C10
 
 namespace C11
@@ -3763,11 +5072,11 @@ namespace C11
 /-!
 ## 11. Multiple regression
 
-[Read pages 119–125](books/Statistics.pdf#page=119) · [Practice](MathBooks/StatisticsPractice/?chapter=11)
+[Read pages 158–166](books/Statistics.pdf#page=158) · [Practice](MathBooks/StatisticsPractice/?chapter=11)
 
- * [11.1 Partial slopes and model comparisons · 120](books/Statistics.pdf#page=120)
- * [11.2 A throughput experiment · 122](books/Statistics.pdf#page=122)
- * [Chapter 11 exercises · 124](books/Statistics.pdf#page=124)
+ * [11.1 Partial slopes and model comparisons · 159](books/Statistics.pdf#page=159)
+ * [11.2 A throughput experiment · 162](books/Statistics.pdf#page=162)
+ * [Chapter 11 exercises · 164](books/Statistics.pdf#page=164)
 
 A laboratory tests two switches on an instrument. Each switch can change throughput, and switching both together might do more than the sum of their individual changes. A table of pairwise correlations cannot answer every question about this design. We need to say what is being held fixed, what else enters the model, and what residual pattern would argue for a different model.
 
@@ -3836,6 +5145,8 @@ Exercise 11.3. Omitting a related variable
 
 Suppose the first normal equation is $`Ab+Bc=U` with $`A>0`. Express the difference between the single-predictor slope $`U/A` and the adjusted slope $`b`. Under what condition is this difference positive?
 
+Hint. Substitute the full normal equation for U and use positivity of A to determine the sign.
+
 Solution. Subtract $`Ab` from $`U` before dividing by $`A`. The resulting gap is $`Bc/A`. Because $`A>0`, the gap is positive exactly when $`B` and $`c` have the same nonzero sign. Both a relation between the predictors and a contribution from the omitted predictor are needed for a shift.
 -/
 
@@ -3854,6 +5165,8 @@ Exercise 11.4. Which model has the larger adjusted score?
 
 A full model has $`d>0` residual degrees of freedom and residual sum $`E>0`. Its reduced model has $`d+q` degrees and sum $`R`, with $`q>0`. Prove $`E/d<R/(d+q)` exactly when the partial $`F` statistic exceeds one.
 
+Hint. Cross-multiply the two mean squares and group the reduction in residual sum on one side.
+
 Solution. Since all denominators are positive, the first inequality becomes $`E(d+q)<Rd`. Rearrange it as $`Eq<(R-E)d`, then divide by $`dq`. This says the mean reduction per extra predictor exceeds the full residual mean square. For fixed $`n` and $`T>0`, adjusted $`R^2=1-(\mathrm{SSE}/d)/(T/(n-1))` therefore increases precisely at this threshold. One is generally a different threshold from a prespecified significance cutoff.
 -/
 
@@ -3863,6 +5176,21 @@ theorem adjusted_score (E R d q : ℝ)
   rw [one_lt_div (div_pos he hd)]
   rw [div_lt_div_iff₀ hd (add_pos hd hq), div_lt_div_iff₀ hd hq]
   constructor <;> intro h <;> nlinarith
+
+
+/-!
+#### Reading the two switch effects
+
+At z = −1 the mean throughput climbs from 16 to 20 batches per hour. At z = 1 it climbs from 18 to 26. The changes are 4 and 8. Two replicate runs contribute to each mean. At x = −1 both pairs include a reading of 17, so their small horizontal marks overlap in the figure.
+
+#### What rank means in this experiment
+
+Rows (1,−1,−1) and (1,1,1) encode two runs with their switches locked together. The last two columns agree, so moving a coefficient from one to the other preserves the fit. Full column rank rules out such changes. In the normal equations the transpose takes dot products of each column with the residual vector. The partial F comparison requires independent linear restrictions and a positive error mean square under the Gaussian model.
+
+#### Accounting for the sign reversal
+
+Here the single-predictor slope is 0.3 and the adjusted slope is −0.5. Their difference is 0.8, exactly the product of the fitted z slope, 1, and B/A = 8/10. The common movement of the two predictors accounts for the shift. A causal interpretation would also need a study design that supports changing x while holding z fixed.
+-/
 
 /-!
 ### 11.2 · A throughput experiment
@@ -3920,6 +5248,8 @@ Exercise 11.7. The interaction test
 
 Using the four fitted cell means, compute the residual sum of the expanded model and the partial $`F` statistic for adding $`xz` to the additive model.
 
+Hint. Find the two deviations around each observed cell mean and count the additional fitted coefficients.
+
 Solution. Each observation differs from its fitted cell mean by one in absolute value. Thus eight squared residuals contribute $`8`. The expanded model uses four coefficients and leaves four residual degrees of freedom. Adding the interaction removes $`8` units of error for a one-degree-of-freedom cost, giving $`F=8/(8/4)=4`.
 -/
 
@@ -3933,6 +5263,8 @@ Exercise 11.8. Decoding a conditional comparison
 
 At an arbitrary $`z`, calculate the fitted change when $`x` moves from low to high under the expanded model. Evaluate it at both observed levels of $`z`.
 
+Hint. Hold z fixed and collect the terms containing x before subtracting low from high.
+
 Solution. Subtract the prediction at $`x=-1` from the one at $`x=1`. The common terms cancel and both the main slope and the interaction acquire a factor of two. The result $`6+2z` gives $`4` at low $`z` and $`8` at high $`z`. Quoting the marginal change of $`6` hides this variation.
 -/
 
@@ -3940,6 +5272,17 @@ theorem switch_change (z : ℝ) :
     (20+3+2*z+z) - (20-3+2*z-z) = 6+2*z ∧
     (6+2*(-1) : ℝ) = 4 ∧ (6+2*1 : ℝ) = 8 := by
   exact ⟨by ring, by norm_num, by norm_num⟩
+
+
+/-!
+#### Recovering the balanced fit
+
+In table order the product column reads 1, −1, −1, 1. Its dot product with the cell means is 16−18−20+26 = 4. Dividing by four gives the interaction coefficient 1. Applying the same operation to the columns for the intercept, x and z gives 20, 3 and 2. The grouped table preserves these calculations but loses chronological order, so drift requires the original run log.
+
+#### Testing the additive model
+
+In the order (1,x,z,xz), the four rows are (1,−1,−1,1), (1,−1,1,−1), (1,1,−1,−1) and (1,1,1,1). Repeating every row doubles the squared norm. The additive comparison tests whether both switch slopes vanish, with reference degrees of freedom (2,5) under the Gaussian additive model. A systematic xz pattern challenges that model and motivates the next comparison.
+-/
 
 /-!
 ### Chapter review
@@ -3951,6 +5294,8 @@ Adjustment can clarify a comparison, leave it unchanged, or make it impossible t
 Exercise 11.9. Certifying the entire fitted surface
 
 Suppose we perturb the fitted coefficients of $`1,x,z,xz` by $`a,b,c,d`. With residuals $`-1,1` at the original cell fits, show that the total squared error becomes $`8+8(a^2+b^2+c^2+d^2)`.
+
+Hint. Pair the two opposite residuals within each cell before summing over the four switch combinations.
 
 Solution. For any cell perturbation $`u`, the two residuals become $`-1-u,1-u`. Their squared sum is $`2+2u^2`. Sum this identity over four cells. The constant contributes $`8` and twice the balanced-column identity gives the rest. The result certifies that a change in one coefficient cannot be compensated by changing another.
 -/
@@ -3967,6 +5312,8 @@ Exercise 11.10. Locked switches
 
 If every observed row has $`z=x`, construct a family of additive models with identical fitted values on those rows. Compute the difference between predictions from the shifted and original models at $`(x,z)=(1,-1)`.
 
+Hint. Transfer an arbitrary amount from one slope to the other, then evaluate the change where the switches disagree.
+
 Solution. Move $`t` units from the $`z` coefficient to the $`x` coefficient. The prediction changes by $`t(x-z)`, which vanishes on the measured rows and equals $`2t` at the unmeasured setting. Hence even a perfect in-sample fit cannot settle that prediction without information separating the switches.
 -/
 
@@ -3978,6 +5325,17 @@ theorem locked (a b c t : ℝ) :
     ring
   · ring
 
+
+/-!
+#### What four residual degrees can tell us
+
+The interaction statistic 4 falls below the 5% cutoff 7.71 on (1,4) degrees of freedom. Only two runs per cell inform the error estimate, so considerable uncertainty remains about the difference between the two switch effects. The formula 6 + 2z is defined for all real z. The experimental switches support direct comparisons only at −1 and 1.
+
+#### When a coefficient can move freely
+
+In the balanced design, the increase in squared error is eight times a sum of four squares. Equality with the minimum forces every perturbation to vanish. In the locked design, increasing the x slope by one and decreasing the z slope by one preserves every observed prediction. At (1,−1) the two changes reinforce one another and increase predicted throughput by two.
+-/
+
 end C11
 
 namespace C12
@@ -3987,11 +5345,11 @@ open Finset
 /-!
 ## 12. One-way analysis of variance
 
-[Read pages 126–133](books/Statistics.pdf#page=126) · [Practice](MathBooks/StatisticsPractice/?chapter=12)
+[Read pages 167–175](books/Statistics.pdf#page=167) · [Practice](MathBooks/StatisticsPractice/?chapter=12)
 
- * [12.1 Separating group effects from noise · 127](books/Statistics.pdf#page=127)
- * [12.2 Contrasts and simultaneous comparisons · 130](books/Statistics.pdf#page=130)
- * [Chapter 12 exercises · 132](books/Statistics.pdf#page=132)
+ * [12.1 Separating group effects from noise · 168](books/Statistics.pdf#page=168)
+ * [12.2 Contrasts and simultaneous comparisons · 171](books/Statistics.pdf#page=171)
+ * [Chapter 12 exercises · 174](books/Statistics.pdf#page=174)
 
 Nine test panels receive one of three protective coatings. Each panel is exposed to abrasion until its coating fails. The factory would like to know whether average lifetime differs among the products. The design engineer has a more specific question. Does the experimental coating outlast the average of the two established products?
 
@@ -4073,6 +5431,8 @@ Exercise 12.3. Two unequal group sizes
 
 For $`n,m>0` and $`g=(na+mb)/(n+m)`, derive the formula for $`B` used in the two-group comparison.
 
+Hint. Express each group mean minus the weighted grand mean as a multiple of the difference between group means.
+
 Solution. Subtract $`g` from $`a` and $`b` with common denominator $`n+m`. This gives $`m(a-b)/(n+m)` and $`-n(a-b)/(n+m)`. Weighting the squares by $`n,m` leaves numerator $`nm(m+n)(a-b)^2`. Cancel one copy of the positive total size.
 -/
 
@@ -4088,6 +5448,8 @@ Exercise 12.4. The variance behind a pooled estimate
 
 Two groups of sizes $`4` and $`10` have sample variances $`9` and $`1` in squared hours. Find the pooled estimate and compare it with the unweighted average of the variances.
 
+Hint. Recover each within-group sum of squares by multiplying its variance by its own residual degrees of freedom.
+
 Solution. The within-group sums are $`(4-1)9=27` and $`(10-1)1=9`. Dividing their sum by the total $`12` residual degrees of freedom gives $`3`. The unweighted average is $`5`. The larger, less variable group carries more weight here. A variance ratio of nine also warrants examining whether pooling is appropriate.
 -/
 
@@ -4095,6 +5457,25 @@ theorem pooled_variance :
     ((4-1)*9+(10-1)*1 : ℝ)/(4+10-2) = 3 ∧
     (3 : ℝ) < (9+1)/2 := by
   norm_num
+
+
+/-!
+#### A question decided before seeing the plot
+
+Call C the experimental coating and A and B the established products. Assume random assignment of three independent panels per coating and complete observation of every failure time. The means in hours are 8, 10 and 15, with grand mean 11. The engineer can specify C versus the average of A and B in advance. The omnibus test asks about any departure from equal means.
+
+#### Why pooling estimates the noise
+
+For m independent observations, expected squared error about their true mean totals mσ². Centering at the sample mean subtracts m times the variance of that mean, or σ². Summing leaves (N−k)σ² by [Theorem 7.31](books/Statistics.pdf#page=126). Under the Gaussian null the between-group and within-group projections are orthogonal. Their squared lengths divided by σ² are independent chi-square variables with k−1 and N−k degrees. Dividing each by its degrees and taking their ratio gives the F law.
+
+#### From one group to the whole table
+
+Apply the within-group identity at the grand mean. Group A contributes 2 + 3·9 = 29, B contributes 2 + 3·1 = 5, and C contributes 2 + 3·16 = 50. Summing recovers total variation 84 = 6 + 78. The observed F of 39 exceeds the 5% cutoff 5.14 for two numerator and six denominator degrees of freedom.
+
+#### Why the larger group gets more weight
+
+The two sample variances carry weights 3/12 and 9/12 because estimating each group mean costs one degree of freedom. Pooling gives (3/12)·9 + (9/12)·1 = 3 squared hours and a standard deviation of √3 hours. Equal weighting gives 5 squared hours. If a common variance is implausible, the Welch comparison in Section 7.2 keeps the group contributions separate.
+-/
 
 /-!
 ### 12.2 · Contrasts and simultaneous comparisons
@@ -4162,6 +5543,8 @@ Exercise 12.7. Splitting an error budget
 
 There are three pairwise comparisons and a two-sided family error budget of $`0.05`. What tail probability should each Bonferroni interval use? Verify that the six tails exhaust the budget.
 
+Hint. Allocate the family budget equally across comparisons before dividing each allowance between its two tails.
+
 Solution. There are six tails, each allocated $`(1/20)/6=1/120`. Summing these allocations gives $`1/20`. Since the events may overlap, the sum is an upper bound on the chance of any failure. No independence of pairwise comparisons is required.
 -/
 
@@ -4174,12 +5557,25 @@ Exercise 12.8. Changing the contrast scale
 
 If all weights are multiplied by $`k\ne0`, a contrast estimate $`L` becomes $`kL` and its estimated variance $`V>0` becomes $`k^2V`. Prove that the squared statistic against zero is unchanged.
 
+Hint. Square the rescaled contrast before inserting the transformed variance into the denominator.
+
 Solution. The numerator acquires the same factor $`k^2` as the variance. Cancellation gives $`L^2/V`. For example, the contrast with weights $`(-1,-1,2)` has the same two-sided test as the engineer's comparison. A negative multiplier reverses the signed comparison and would require care in a one-sided test.
 -/
 
 theorem rescale_contrast (k L V : ℝ) (hk : k ≠ 0) (hV : 0 < V) :
     (k*L)^2/(k^2*V) = L^2/V := by
   field_simp
+
+
+/-!
+#### A confidence interval for a family
+
+Independent mean estimates have zero covariance, so each contributes its variance times the square of its contrast weight. Taking the square root after pooling gives the standard error. For positive pooled spread, subtract and add the appropriate Student quantile times this error. With m planned two-sided intervals, assigning α/(2m) per tail bounds the probability of any miss by the sum of all 2m tail probabilities, at most α.
+
+#### Reporting the gain in hours
+
+With six error degrees of freedom, the 95% interval for the single prespecified contrast is 6 ± 2.447/√2 hours, approximately \[4.27, 7.73\]. The signed t statistic is positive, while squaring it loses the direction of improvement. Extending the claim to all three pairwise comparisons changes the critical level. The six tail allocations in Exercise 12.7 sum to the family budget.
+-/
 
 /-!
 ### Chapter review
@@ -4193,6 +5589,8 @@ Exercise 12.9. Two contrasts span the between-group variation
 For equally sized groups with means $`a,b,c`, common size $`n` and $`g=(a+b+c)/3`, show
 
 $$`n\big[(a-g)^2+(b-g)^2+(c-g)^2\big] =\tfrac n2(b-a)^2+\tfrac{2n}3\big(c-(a+b)/2\big)^2.`
+
+Hint. Center the first two means at their midpoint, then measure that midpoint’s distance from the grand mean.
 
 Solution. Let $`m=(a+b)/2`. The first two squared distances add to $`(b-a)^2/2+2(m-g)^2`. Since $`g=(2m+c)/3`, the remaining expression $`2(m-g)^2+(c-g)^2` is $`2(c-m)^2/3`. Multiply by the common size. The two directions isolate the established products and the improvement over their average.
 -/
@@ -4209,6 +5607,8 @@ Exercise 12.10. Which comparison drives the result?
 
 For the three coating means, find the two contributions in the preceding identity and the fraction of $`B` attributable to the comparison involving C.
 
+Hint. Evaluate each squared contrast with its sample-size coefficient before dividing the second contribution by the between-group total.
+
 Solution. The established products differ by two hours, contributing $`(3/2)2^2=6`. The new coating differs from their average by six hours, contributing $`2\cdot 6^2=72`. These sum to $`78`, of which $`72/78=12/13` is in the second direction. This is a partition of the observed group variation. It says nothing about the proportion of individual panels that benefit.
 -/
 
@@ -4218,6 +5618,17 @@ theorem variation_share :
     (72 : ℝ)/(6+72) = 12/13 := by
   norm_num
 
+
+/-!
+#### What orthogonality buys
+
+The coefficient vectors (−1,1,0) and (−1/2,−1/2,1) have dot product 1/2 − 1/2 + 0 = 0. With equal group sizes and independent group means of equal variance, the covariance of the two estimated contrasts is this dot product times their common mean variance. Joint normality then makes the estimates independent. Unequal group sizes change the covariance weights.
+
+#### How the two contrasts recover the omnibus test
+
+The contrast contributions are 6 and 72. Dividing their sum by two degrees of freedom and the error mean square of one gives 39. The fraction 72/78 = 12/13 describes how much of the observed variation between group means lies in the second direction. Each panel receives only one coating, so the data never show its lifetime under both treatments.
+-/
+
 end C12
 
 namespace C13
@@ -4225,11 +5636,11 @@ namespace C13
 /-!
 ## 13. Two-way analysis of variance
 
-[Read pages 134–141](books/Statistics.pdf#page=134) · [Practice](MathBooks/StatisticsPractice/?chapter=13)
+[Read pages 176–184](books/Statistics.pdf#page=176) · [Practice](MathBooks/StatisticsPractice/?chapter=13)
 
- * [13.1 Main effects and interactions · 135](books/Statistics.pdf#page=135)
- * [13.2 Inference in a replicated factorial design · 138](books/Statistics.pdf#page=138)
- * [Chapter 13 exercises · 140](books/Statistics.pdf#page=140)
+ * [13.1 Main effects and interactions · 177](books/Statistics.pdf#page=177)
+ * [13.2 Inference in a replicated factorial design · 180](books/Statistics.pdf#page=180)
+ * [Chapter 13 exercises · 183](books/Statistics.pdf#page=183)
 
 A process engineer can change the material and the operating temperature. Testing each change separately would seem economical. Yet if a temperature increase benefits one material and hurts another, the average temperature effect can be zero while the choice matters for every run. A factorial experiment deliberately crosses the two factors so that each material is tested at both temperatures.
 
@@ -4245,7 +5656,7 @@ $$`Y_{ijk}=\mu+\alpha_i+\beta_j+\gamma_{ij}+\epsilon_{ijk}.`
 
 Here $`\mu` is the equally weighted grand mean of population cell means. The main effect $`\alpha_i` is the difference of the $`i`th row mean from the grand mean. Define $`\beta_j` similarly for columns. The interaction $`\gamma_{ij}` is the departure of cell $`(i,j)` from the additive prediction $`\mu+\alpha_i+\beta_j`. This convention fixes the parameters uniquely. Main effects each sum to zero over their levels. Interactions sum to zero along every row and column.
 
-For a concrete design let rows denote two materials A and B, and columns low and high temperature. Two independent runs yield the following amounts of usable product per batch.
+For a concrete design let rows denote two materials A and B, and columns low and high temperature. Two independent runs per cell, eight runs in total, yield the following amounts of usable product per batch.
 
 $$`\begin{array}{c|cc|c} &\text{low}&\text{high}&\text{row mean}\\ \hline \text{material A}&7,9&9,11&9\\ \text{material B}&13,15&11,13&13\\ \hline \text{column mean}&11&11&11 \end{array}`
 
@@ -4300,6 +5711,8 @@ Exercise 13.3. The interaction checkerboard
 
 Suppose the four interaction terms $`p,q,r,s` sum to zero along each row and column. Show that $`q=r=-p`, $`s=p`, and that the difference of within-row changes is $`-4p`.
 
+Hint. Use the first row and first column to express both neighbors of p before finding the opposite corner.
+
 Solution. The first row forces $`q=-p`. The first column forces $`r=-p`. The second row then gives $`s=p`. Substitution into $`(q-p)-(s-r)` gives $`-4p`. Only one free number remains among the four interactions. The fourth constraint follows from the other three.
 -/
 
@@ -4313,6 +5726,8 @@ Exercise 13.4. Reweighting the production mix
 
 If the share of material A is $`w` and the remaining share uses B at both temperatures, determine when the weighted change in yield is positive.
 
+Hint. Weight the two within-material changes by their shares before solving the resulting linear inequality.
+
 Solution. Weight the two changes $`2` and $`-2` by $`w` and $`1-w`. The weighted change is $`4w-2`. It vanishes at equal shares and is positive precisely above one half. This calculation changes the target population while keeping the fitted cell means fixed.
 -/
 
@@ -4320,6 +5735,25 @@ theorem production_mix (w : ℝ) :
     w*2 + (1-w)*(-2) = 4*w-2 ∧
     (0 < w*2 + (1-w)*(-2) ↔ 1/2 < w) := by
   exact ⟨by ring, by constructor <;> intro h <;> linarith⟩
+
+
+/-!
+#### When opposing changes cancel
+
+Both marginal temperature means are 11. Moving from low to high temperature changes the observed mean by +2 for A and −2 for B. The gap between materials shrinks from six units to two. The lines could remain separated throughout the tested range and still display interaction because it is the change in that gap that matters.
+
+#### One interaction from eight runs
+
+Two independent runs in each of four cells give eight observations. The sample cell means in row order are 8, 10, 14 and 12. At low temperature for material A, the additive estimate is the row mean plus the column mean minus the grand mean, or 9 + 11 − 11 = 9. The observed mean 8 therefore gives an estimated interaction of −1.
+
+#### Changing the scale of additivity
+
+Starting from the observed means 8, 10 and 14, equal temperature changes would predict a final mean of 14 + (10−8) = 16. The recorded mean is 12. In another experiment the four means 1, 2, 3 and 6 have increments 1 and 3. Taking logarithms of these means makes both increments log 2 because both ratios equal two.
+
+#### Three constraints determine the fourth
+
+Adding the two zero row sums gives a zero grand total. Subtracting the first column sum leaves the second column sum, which must also vanish. In the production mix, a share w represents a probability between zero and one and must apply at both temperatures to compare the same target population. At w = 3/4 the fitted change is 4(3/4) − 2 = 1.
+-/
 
 /-!
 ### 13.2 · Inference in a replicated factorial design
@@ -4385,6 +5819,8 @@ Exercise 13.7. Three ratios from one denominator
 
 Find the three test statistics in the material experiment and identify their reference degrees of freedom.
 
+Hint. Convert each effect sum of squares to a mean square and use the same residual denominator for all three.
+
 Solution. Each tested source uses one degree of freedom. Error has $`2\cdot2(2-1)=4` and its mean square is $`8/4=2`. Divide $`32,0,8` by this value to get $`16,0,4`. For each test the corresponding null reference is $`F_{1,4}`. The material comparison is the strongest of the three on this scale.
 -/
 
@@ -4400,6 +5836,8 @@ Exercise 13.8. A standard error for the difference of changes
 
 With estimated residual variance $`2` and two independent runs per cell, compute the estimated variance of $`(m_{12}-m_{11})-(m_{22}-m_{21})`. Compare the squared statistic for zero interaction with the table.
 
+Hint. First compute the variance of one cell mean and then square each coefficient in the interaction contrast.
+
 Solution. Each cell mean has estimated variance $`2/2=1`. The contrast has four weights of magnitude one. Independence lets us add the four variances to obtain $`4`, corresponding to standard error $`2`. The estimated difference is $`4`, so the squared statistic is $`4^2/4=4`, agreeing with the interaction test.
 -/
 
@@ -4407,6 +5845,17 @@ theorem difference_test :
     4*(2/2 : ℝ) = 4 ∧
     ((10-8 : ℝ)-(12-14))^2/(4*(2/2)) = 8/(8/4) := by
   norm_num
+
+
+/-!
+#### Why the components add
+
+Write a response minus the grand mean as the sum of its row effect, column effect, interaction and within-cell residual. In a fixed row the mixed sum of row effect times interaction is that row effect times the sum of its interactions, hence zero. Column terms cancel in the same way. Each cell’s residuals sum to zero. The resulting total has abr−1 degrees of freedom.
+
+#### Completing the factorial table
+
+For material, temperature and interaction the sums of squares are 32, 0 and 8, each on one degree of freedom. Error contributes 8 on four degrees, giving the common divisor 2. The ratios are 16, 0 and 4. Only material exceeds 7.71, the 5% cutoff for an individual test. Simultaneous claims about the three effects require an explicit family error rule.
+-/
 
 /-!
 ### Chapter review
@@ -4418,6 +5867,8 @@ Factorial designs connect regression, contrasts and ANOVA. The last two problems
 Exercise 13.9. An interaction sum from one contrast
 
 In a balanced two-by-two design let $`D=(b-a)-(d-c)` for cell means in row order. Derive the entire interaction sum of squares as $`rD^2/4`.
+
+Hint. Subtract both marginal means from each cell mean, add the grand mean back and compare the four remainders.
 
 Solution. Subtract the row mean and column mean from each cell mean, then add back the grand mean. The four results are $`-D/4,D/4,D/4,-D/4`. Squaring and summing gives $`4D^2/16`. Multiplication by the common replication count yields the desired formula. It also explains why the sign convention for $`D` does not change the test.
 -/
@@ -4435,6 +5886,8 @@ Exercise 13.10. Budgeting for independent error
 
 A balanced design has three materials and four temperatures. Find the least positive integer replication count that provides at least $`25` error degrees of freedom. Give the run count and verify minimality for all smaller counts.
 
+Hint. Count the cells and express the residual degrees of freedom contributed by each in terms of replication.
+
 Solution. There are twelve cells, so the error degrees of freedom are $`12(r-1)`. With three replicates the count is only $`24`. Four give $`36` and require $`48` independent runs. Solving the integer inequality shows every count below four misses the target, even though a single additional observation in an unbalanced design could change the budget.
 -/
 
@@ -4444,6 +5897,17 @@ theorem run_budget (r : ℕ) :
   · omega
   · rfl
 
+
+/-!
+#### How uncertainty changes the conclusion
+
+For the first cell, subtracting its row and column means and restoring the grand mean gives (a−b−c+d)/4 = −D/4. The other cells alternate signs, so two runs per cell and D = 4 give interaction sum 8. The signed statistic is 4/2 = 2. A 95% interval for the change contrast is 4 ± 2.776·2, spanning zero.
+
+#### The price of keeping a design balanced
+
+Twelve occupied cells use twelve parameters in the full cell-means model. Three runs per cell give 36−12 = 24 error degrees of freedom. Adding one independent run in one cell reaches 25 with 37 observations. Keeping all cell sizes equal requires 48 observations and gives 36 error degrees. With unequal cell sizes the fit must account for the different weights.
+-/
+
 end C13
 
 namespace C14
@@ -4451,11 +5915,11 @@ namespace C14
 /-!
 ## 14. Logistic regression
 
-[Read pages 142–149](books/Statistics.pdf#page=142) · [Practice](MathBooks/StatisticsPractice/?chapter=14)
+[Read pages 185–193](books/Statistics.pdf#page=185) · [Practice](MathBooks/StatisticsPractice/?chapter=14)
 
- * [14.1 From a binary outcome to a fitted probability · 143](books/Statistics.pdf#page=143)
- * [14.2 Inference and adjusted odds ratios · 146](books/Statistics.pdf#page=146)
- * [Chapter 14 exercises · 148](books/Statistics.pdf#page=148)
+ * [14.1 From a binary outcome to a fitted probability · 186](books/Statistics.pdf#page=186)
+ * [14.2 Inference and adjusted odds ratios · 189](books/Statistics.pdf#page=189)
+ * [Chapter 14 exercises · 192](books/Statistics.pdf#page=192)
 
 An inspector checks components on two production lines. On the original line 6 of 30 fail inspection. On the new line 12 of 24 fail. The manager hears that failure is four times as likely on the new line. That statement mixes up two measures. The observed probabilities have ratio $`2.5`, while the observed odds have ratio $`4`.
 
@@ -4557,6 +6021,8 @@ Exercise 14.4. A change of several units
 
 A linear predictor moves from $`\eta` to $`\eta+h\beta`. Prove that the odds ratio equals $`\exp(h\beta)` regardless of the initial predictor.
 
+Hint. Express both odds as exponentials and subtract their exponents when taking the ratio.
+
 Solution. The odds at a given predictor are its exponential. Apply the exponential addition rule to the numerator. The factor $`\exp\eta` is strictly positive and cancels. In particular a two-unit change squares the one-unit odds ratio in an additive logistic model without interactions.
 -/
 
@@ -4570,6 +6036,8 @@ Exercise 14.5. Converting an odds multiplier back to risk
 
 Suppose the baseline probability is $`p\in(0,1)` and the odds are multiplied by $`k>0`. Express the new probability directly in terms of $`p` and $`k` and evaluate it for $`p=1/10`, $`k=4`.
 
+Hint. Multiply the original odds first, then recover probability by dividing the new odds by one plus those odds.
+
 Solution. The new odds are $`kp/(1-p)`. Use $`o/(1+o)` to return to a probability and multiply numerator and denominator by $`1-p`. This gives $`kp/(1-p+kp)`. For the stated baseline the answer is $`4/13`, illustrating why multiplying the original risk by four would give the wrong forecast.
 -/
 
@@ -4580,6 +6048,25 @@ theorem odds_to_risk (p k : ℝ) (hp : 0 < p) (hp' : p < 1) (hk : 0 < k) :
   constructor
   · field_simp
   · norm_num
+
+
+/-!
+#### Two denominators for the same event
+
+On the original line 6 fail and 24 pass. On the new line 12 fail and 12 pass. The failure probability rises by 30 percentage points. Risks use all inspected units, giving a ratio of 2.5. Odds use passing units as the denominator, giving a ratio of 4. The two plotted log odds are −log 4 and 0.
+
+#### The return trip from probability to log odds
+
+Take 0 < p < 1 and set η = log(p/(1−p)). The odds are positive, so exp η = p/(1−p). Dividing this by 1 + p/(1−p) returns p. Equivalently, log p = η − log(1 + exp η) and log(1−p) = −log(1 + exp η). Weighting these by k failures and m−k passes gives the log likelihood up to a constant.
+
+#### Why the maximizer is unique
+
+For u > 0 the derivative of u−1−log u is 1−1/u, negative below one and positive above one. The minimum zero occurs only at one. Thus for 0 < p < 1 and 0 < q < 1 the bound in Lemma 14.2 is strict whenever p differs from q. Fitting each group at its observed fraction gives intercept −log 4 and slope 0 − (−log 4) = log 4.
+
+#### A fixed odds multiplier at two starting risks
+
+Starting at 1/10, multiplying the odds by four gives probability 4/13 and risk ratio 40/13. Starting at 1/5 gives probability 1/2 and risk ratio 5/2. In general the risk ratio is k/(1−p+kp). For k > 1 this fraction decreases as p increases, even though the multiplier on the odds remains fixed.
+-/
 
 /-!
 ### 14.2 · Inference and adjusted odds ratios
@@ -4639,6 +6126,8 @@ Exercise 14.8. An interaction and a conditional effect
 
 For $`\eta=a+bx+cz+dxz`, compute the odds ratio comparing $`x=1` with $`x=0` at a fixed value of $`z`.
 
+Hint. Subtract the predictor at zero from the predictor at one while holding z fixed.
+
 Solution. At $`x=0` the linear predictor is $`a+cz`. At $`x=1` it is $`a+b+cz+dz`. Subtracting cancels both common terms. The odds ratio is $`\exp(b+dz)`. The simple report $`\exp b` therefore applies at $`z=0`, or at every $`z` when the interaction vanishes.
 -/
 
@@ -4653,12 +6142,25 @@ Exercise 14.9. A joint test
 
 A full model with six coefficients has maximized log likelihood $`-83.5`. A nested model with three coefficients has value $`-89.25`. Find the likelihood-ratio statistic and degrees of freedom for three independent restrictions.
 
+Hint. Subtract the reduced log likelihood from the full one before applying the likelihood-ratio multiplier.
+
 Solution. The log likelihood increases by $`5.75`. Double the increase to obtain $`11.5`. The difference in model dimensions is three, so the regular asymptotic reference law is chi-square with three degrees of freedom. This comparison presumes both models used the same observations and likelihood conventions.
 -/
 
 theorem nested_likelihood :
     2*((-83.5 : ℝ)-(-89.25)) = 11.5 ∧ (6-3 : ℕ) = 3 := by
   norm_num
+
+
+/-!
+#### Deriving the four-count approximation
+
+For one group the derivative of logit at p is 1/\[p(1−p)\]. Multiplying its square by the binomial proportion variance p(1−p)/m gives the first-order variance approximation 1/\[mp(1−p)\]. With f failures and r passes, substitute m = f+r and p = f/m to obtain 1/f + 1/r for positive counts. The two independent groups contribute additively to the variance of their log-odds difference.
+
+#### An interval for the odds multiplier
+
+The fitted log odds ratio is log 4. Taking the exponential of log 4 ± 1.96√(3/8) gives an approximate 95% interval from 1.20 to 13.28. The lower endpoint excludes one, but the upper endpoint leaves considerable uncertainty about the size of the effect. Exercise 14.10 checks the sign of the lower log bound without rounding logarithms.
+-/
 
 /-!
 ### Chapter review
@@ -4670,6 +6172,8 @@ Return to the line comparison. A formal proof can certify which side of a thresh
 Exercise 14.10. Certifying the lower endpoint without rounded logs
 
 Prove that $`\exp(\log4-1.96\sqrt{3/8})>1`. Use $`\log t\le t-1` and the exact inequality $`(8/7)^{10}<4`.
+
+Hint. Apply the logarithm bound to 7/8 and use the given tenth-power comparison to bound log 4 from below.
 
 Solution. Apply the tangent bound to $`7/8`. It gives $`\log(8/7)\ge1/8` after reversing the sign. Thus $`\log4>10\log(8/7)\ge5/4`. The earlier squared-margin comparison puts the margin below $`5/4`. Subtraction leaves a positive number, so its exponential exceeds one. This proves exclusion of the null for this particular approximate interval.
 -/
@@ -4696,6 +6200,8 @@ Exercise 14.11. Equal conditional ratios and a different marginal ratio
 
 Two equally common strata have baseline risks $`1/5,1/2`. The comparison group has risks $`1/3,2/3` with the same stratum weights. Compute both conditional odds ratios and the marginal odds ratio.
 
+Hint. Compute odds separately inside each stratum, but average risks before converting to odds for the marginal comparison.
+
 Solution. In the first stratum the odds rise from $`1/4` to $`1/2`, and in the second from $`1` to $`2`. Both ratios equal two. The averaged probabilities are $`7/20` and $`1/2`, hence the marginal odds are $`7/13` and $`1`. Their ratio is $`13/7` despite equal stratum weights. This phenomenon is called noncollapsibility.
 -/
 
@@ -4704,6 +6210,34 @@ theorem marginal_odds :
     odds (1/3)/odds (1/5) = 2 ∧ odds (2/3)/odds (1/2) = 2 ∧
     odds ((1/3+2/3)/2)/odds ((1/5+1/2)/2) = 13/7 := by
   norm_num
+
+/-!
+Theorem 14.12. Returning from log odds to probability
+
+For a probability strictly between zero and one, the logistic function evaluated at its log odds returns the original probability.
+
+Proof. Both p and its complement are positive. Exponentiating the logarithm therefore restores their ratio. Adding one to the odds gives the reciprocal of the complement. Division by that reciprocal yields p. Together with Theorem 14.1 this proves both inverse identities.
+-/
+
+theorem logisticAfterLogit (p : ℝ) (hp : 0 < p) (hu : p < 1) :
+    Real.exp (Real.log (p/(1-p))) / (1 + Real.exp (Real.log (p/(1-p)))) = p := by
+  have hc : 0 < 1-p := sub_pos.mpr hu
+  rw [Real.exp_log (div_pos hp hc)]
+  apply (div_eq_iff (by positivity : 1 + p/(1-p) ≠ 0)).2
+  field_simp
+  ring
+
+
+
+/-!
+#### Two different threshold checks
+
+For three restrictions the 5% chi-square cutoff is about 7.815, below the likelihood-ratio statistic 11.5. That calibration uses large-sample theory. For the odds interval, the tenth power of 8 is 1,073,741,824, less than four times the tenth power of 7, or 1,129,900,996. Together with Example 14.7 this certifies the endpoint comparison for the selected multiplier, independently of how accurately the interval covers its target.
+
+#### Which operation comes first?
+
+An equal-weight average of the two conditional odds ratios is (2+2)/2 = 2. For the population comparison, average the risks in each group first. Baseline risk (1/5 + 1/2)/2 = 7/20 gives odds 7/13. Comparison risk (1/3 + 2/3)/2 = 1/2 gives odds 1. Dividing gives 13/7. This difference persists even with identical stratum weights.
+-/
 
 end C14
 
@@ -4714,12 +6248,12 @@ open Finset
 /-!
 ## 15. Rank-based tests
 
-[Read pages 150–159](books/Statistics.pdf#page=150) · [Practice](MathBooks/StatisticsPractice/?chapter=15)
+[Read pages 194–206](books/Statistics.pdf#page=194) · [Practice](MathBooks/StatisticsPractice/?chapter=15)
 
- * [15.1 The Wilcoxon rank sum test · 151](books/Statistics.pdf#page=151)
- * [15.2 The Wilcoxon signed rank test · 153](books/Statistics.pdf#page=153)
- * [15.3 The Kruskal–Wallis test · 156](books/Statistics.pdf#page=156)
- * [Chapter 15 exercises · 158](books/Statistics.pdf#page=158)
+ * [15.1 The Wilcoxon rank sum test · 195](books/Statistics.pdf#page=195)
+ * [15.2 The Wilcoxon signed rank test · 198](books/Statistics.pdf#page=198)
+ * [15.3 The Kruskal–Wallis test · 201](books/Statistics.pdf#page=201)
+ * [Chapter 15 exercises · 204](books/Statistics.pdf#page=204)
 
 One service desk handles a complicated request that takes an hour. Every other request takes only minutes. The hour is real and matters to someone planning staff capacity. A second question, whether one desk tends to be faster than another, can be approached by comparing the order of the times. Moving the largest time still farther away has no effect on its rank.
 
@@ -4737,7 +6271,7 @@ For distinct values, the null mean and variance are
 
 $$`E(W)=m(N+1)/2,\qquad \operatorname{Var}(W)=mn(N+1)/12.`
 
-At larger sample sizes with both groups well represented, a Normal approximation standardizes $`W` by these quantities. For an integer lower tail through $`w`, a continuity correction uses $`w+1/2`. With ties, use the actual pooled rank variance and the appropriate lattice or permute labels directly.
+At larger sample sizes with both groups well represented, a Normal approximation standardizes $`W` by these quantities. For an integer lower tail through $`w`, a continuity correction uses $`w+1/2`. Tied observations occupying ranks 2 and 3 both receive 2.5. A half-integer sum is now possible, so a unit-step correction needs justification. Permute the observed midranks to obtain the exact tail.
 
 Ranks discard distances. A pooled or Welch $`t` procedure addresses a mean difference, while this test uses relative ordering. Interpreting it specifically as a test of equal locations requires additional structure such as distributions that differ only by a shift. Equal medians alone do not ensure exchangeability.
 -/
@@ -4792,6 +6326,8 @@ Exercise 15.3. A tie in the middle
 
 Suppose A now has waits $`2,3,5` and B has $`5,8,11`. Compute the two rank sums, the corresponding $`U` for A, and the total of the ranks.
 
+Hint. Assign each wait of five the average of its two occupied ranks before summing within groups.
+
 Solution. The fives share ranks three and four, each receiving $`7/2`. A has sum $`1+2+7/2=13/2` and B has $`7/2+5+6=29/2`. Subtract $`6` from A's sum to get $`U=1/2`. Only the tied comparison contributes. The two sums still total $`21`. In a permutation calculation the two fives occupy distinct positions.
 -/
 
@@ -4805,6 +6341,8 @@ Exercise 15.4. The variance reduction from distinct draws
 
 A uniform rank from $`1,\ldots,N` has variance $`V=(N^2-1)/12`. Two distinct draws without replacement have covariance $`-V/(N-1)`. For $`N>1`, simplify the variance $`mV-m(m-1)V/(N-1)` of their $`m`-draw sum.
 
+Hint. Factor out mV and simplify the remaining fraction before inserting the formula for a uniform rank variance.
+
 Solution. The covariance formula follows from exchangeability and the constant total rank sum. Taking its covariance with any one draw gives $`0=V+(N-1)\operatorname{Cov}`. In the variance of a sum there are $`m` diagonal terms and $`m(m-1)` ordered off-diagonal terms. Factor $`mV` and cancel $`N-1` against the factor in $`N^2-1`. The result is $`m(N-m)(N+1)/12`.
 -/
 
@@ -4815,6 +6353,21 @@ theorem rank_variance (m N : ℝ) (hN : 1 < N) :
   dsimp
   field_simp
   ring
+
+
+/-!
+#### Choosing the comparison before ranking
+
+Independent queues permit label exchanges under the common-distribution null. Repeated visits by the same customers would require a paired analysis. The orange bars in Figure 15.1 represent two of twenty assignments. Replacing the longest wait of one hour by two hours leaves its rank unchanged, yet adds an hour of work to the staffing calculation.
+
+#### Why subtract a triangular number?
+
+For two nonempty groups, each A rank counts one plus all smaller values and half the other ties. Within A each unordered pair contributes exactly one point, even when tied. The m initial points and m(m−1)/2 pair contributions total m(m+1)/2. Subtracting them leaves the A–B comparison count, with half credit for each cross-group tie.
+
+#### Reflecting the six ranks
+
+Replace each selected rank r by 7−r. This bijection sends a three-rank sum W to 21−W, so the two selections with sums at most 7 correspond to two with sums at least 14. Counting both tails gives 4/20. With tied waits, keep the two observations of five minutes distinct when assigning labels, even though each receives rank 3.5.
+-/
 
 /-!
 ### 15.2 · The Wilcoxon signed rank test
@@ -4867,6 +6420,8 @@ Exercise 15.7. Midranks and a discarded zero
 
 The centered differences are $`0,-2,2,4`. Under the stated zero convention calculate $`W_+`, the null mean and the null variance.
 
+Hint. Discard the zero before ranking magnitudes and assign both tied magnitudes their common midrank.
+
 Solution. Remove the zero. The two absolute twos receive rank $`3/2` and the four receives rank $`3`. One of the tied observations and the four are positive, so $`W_+=9/2`. Half the rank sum is $`3`. A quarter of the squared-rank sum is $`(9/4+9/4+9)/4=27/8`. Using the untied formula would miss the variance reduction.
 -/
 
@@ -4880,6 +6435,8 @@ Exercise 15.8. A limit on attainable evidence
 
 With five nonzero differences of distinct magnitudes, find the smallest possible two-sided exact probability under the doubled-tail convention. Can a test at $`5\%` reject without extra randomization?
 
+Hint. Count all sign patterns and ask how many place every difference on the same specified side.
+
 Solution. Only the all-positive and all-negative assignments attain the two endpoints. Their total mass is $`2/32=1/16`, which already exceeds $`1/20`. Every less extreme score adds more assignments to the tails. Thus no observation with five nonzero pairs can reach the conventional $`5\%` threshold in this test.
 -/
 
@@ -4888,6 +6445,21 @@ theorem endpoint_mass :
       (fun s => s == 0 || s == 15)).length = 2 ∧
     (1/20 : ℝ) < 2/32 := by
   exact ⟨by decide, by norm_num⟩
+
+
+/-!
+#### Why the variance falls without replacement
+
+Permute N distinct ranks uniformly and take the first m, with 1 ≤ m ≤ N and N > 1. The covariance of one draw with the fixed total is zero, so every other draw contributes −V/(N−1). For N = 6 and m = 3 this gives 3(35/12) − 6(35/12)/5 = 21/4. Paired data instead begin with differences, such as 8−5 = 3 minutes saved.
+
+#### Pairing the two tails
+
+For independent differences symmetric about zero, conditioning on nonzero magnitudes leaves each sign equally likely. Reversing all five signs pairs a score of 14 with 1 and a score of 15 with 0. Each of these four scores occurs for one assignment, so the two-sided probability is 4/32. The arithmetic reflection alone would still hold under biased signs, but the weights would change.
+
+#### Eight assignments and five scores
+
+The ranks 1.5, 1.5 and 3 give sorted subset sums 0, 1.5, 1.5, 3, 3, 4.5, 4.5 and 6. At the center, doubling the smaller inclusive tail gives more than one, so cap the result at one. With six distinct nonzero pairs, the most extreme two assignments have combined mass 2/64 = 1/32, making a 5% rejection attainable.
+-/
 
 /-!
 ### 15.3 · The Kruskal--Wallis test
@@ -4904,7 +6476,9 @@ $$`C=1-\frac{\sum_\ell(t_\ell^3-t_\ell)}{N^3-N},`
 
 where $`t_\ell` is the size of each tie block. An all-tied sample has $`C=0` and contains no rank separation. Conditional permutation with observed midranks handles ties directly.
 
-A rejection points to some difference in distributions. To speak specifically of location shifts, justify a common distributional shape. Show each group's original observations and report interpretable comparisons with an adjustment if many are examined. For repeated measurements of the same units across conditions, unrestricted exchange across groups discards the pairing. A blocked rank procedure such as Friedman's test may be appropriate.
+A rejection points to some difference in distributions. To speak specifically of location shifts, justify a common distributional shape. Show each group's original observations and report interpretable comparisons with an adjustment if many are examined.
+
+Design note. If each of ten operators tries three tools, rank the three times within each operator. Under a randomized order with exchangeable responses under the null, permute the tool labels within each operator. This is the blocking principle behind the Friedman test.
 -/
 
 /-!
@@ -4952,6 +6526,8 @@ Exercise 15.11. Counting the queue allocations
 
 How many assignments put nine distinct ranks into three labeled groups of three each? Generalize the count to three labeled groups of equal size $`n` using a product of two choices.
 
+Hint. Choose the first group’s ranks from the full set and the second group’s ranks from those remaining.
+
 Solution. Select $`n` of the $`3n` ranks for the first group and $`n` of the remaining $`2n` for the second. The last group is determined. The product is $`\binom{3n}n\binom{2n}n`. At $`n=3` the factors are $`84` and $`20`, giving $`1680` assignments. There is no division by $`3!` because the three queues have distinct labels.
 -/
 
@@ -4967,6 +6543,8 @@ Exercise 15.12. A tie correction with two blocks
 
 Three groups have midranks $`(1.5,1.5,3)`, $`(4,5,6)` and $`(8,8,8)`. Compute $`C` and the corrected statistic using their uncorrected value $`H=36/5`.
 
+Hint. Identify the two tie block sizes and sum their cubic corrections before adjusting the statistic.
+
 Solution. The group rank sums remain $`6,15,24`, giving the same uncorrected value as before. The two tie blocks contribute $`2^3-2=6` and $`3^3-3=24`. The denominator is $`9^3-9=720`, hence $`C=1-30/720=23/24`. Divide by that factor to obtain $`864/115`. This correction scales for the reduced spread of the assigned ranks.
 -/
 
@@ -4974,6 +6552,17 @@ theorem tie_adjustment :
     (1 : ℝ)-((2^3-2)+(3^3-3))/(9^3-9) = 23/24 ∧
     (36/5 : ℝ)/(23/24) = 864/115 := by
   norm_num
+
+
+/-!
+#### Where the tie correction comes from
+
+For two or more nonempty groups, replacing t consecutive ranks by their average removes their sum of squared deviations from that average. Translation leaves this loss unchanged, so use ranks 1 through t. Their square sum minus t times the squared mean is t(t+1)(2t+1)/6 − t(t+1)²/4 = (t³−t)/12. When every observation ties, all group means coincide and every assignment scores zero. Dividing by the zero correction is undefined.
+
+#### Checking the two queue calculations
+
+Each nonempty group contributes its squared rank total divided by its size to the raw sum. Here that sum is (36+225+576)/3 = 279. Subtracting nine times the squared grand mean gives 279−225 = 54. Scaling by 12/90 converts the subtraction into 30 and the centered sum into 36/5. Exercise 15.14 finds the exact tail for that value.
+-/
 
 /-!
 ### Chapter review
@@ -4985,6 +6574,8 @@ Choosing a rank statistic is only part of the analysis. The probabilities come f
 Exercise 15.13. The gain from uncrossing two ranks
 
 Two equal-sized groups have rank totals $`A\le B`. A rank in the first exceeds one in the second by $`d>0`. Prove that exchanging them strictly increases the sum of squared totals.
+
+Hint. Decrease the smaller total by d and increase the larger by d before expanding both squares.
 
 Solution. After exchange the totals are $`A-d` and $`B+d`. Subtracting the old sum of squares yields $`2d(B-A+d)`, positive even when $`A=B`. With equal group sizes, the raw-total version of $`H` therefore increases. This gives a way to identify the most extreme allocations without listing all the permutations.
 -/
@@ -5002,6 +6593,8 @@ Exercise 15.14. An exact upper tail with no approximation
 
 For the three queues, show that only assignments of three consecutive rank blocks attain the maximum $`H`. Compute the exact upper-tail probability from the number of such assignments.
 
+Hint. Order the groups by rank total and use the preceding exchange argument to rule out crossings at a maximum.
+
 Solution. Order the three groups by increasing rank total. If any earlier group holds a larger rank than a later group, the preceding swap strictly increases $`H`. A maximizing allocation can have no such inversion. Its groups must therefore occupy ranks $`1`--$`3`, $`4`--$`6` and $`7`--$`9`. All six assignments of these blocks have identical scores, and the observed data are one of them. The exact probability is $`6/1680=1/280`. The code checks the full finite count by enumerating the first two disjoint groups and recovering the third total by subtraction.
 -/
 
@@ -5015,6 +6608,34 @@ theorem extreme_queues :
     (6 : ℝ)/1680 = 1/280 := by
   refine ⟨?_, ?_, by norm_num⟩ <;> decide
 
+/-!
+Example 15.15. Proving that the queue threshold is maximal
+
+For three labeled groups of three distinct ranks each, allocated from one through nine, verify that no sum of squared rank totals exceeds the value from the three consecutive blocks.
+
+Solution. Enumerate the first triple, then choose the second from the unused ranks. The third total is the remainder of 45. Compare every resulting score to the score of the blocks with totals 6, 15 and 24. This explains why all six allocations in the inclusive tail of Exercise 15.14 are ties at the maximum.
+-/
+
+theorem queueMaximum :
+    let ranks : List ℕ := [1,2,3,4,5,6,7,8,9]
+    (ranks.sublistsLen 3).all (fun a =>
+      ((ranks.filter (fun i => !(a.contains i))).sublistsLen 3).all
+        (fun b => decide (a.sum^2+b.sum^2+(45-a.sum-b.sum)^2 ≤ 6^2+15^2+24^2))) =
+      true := by
+  decide
+
+
+
+/-!
+#### Why the second choice has six positions
+
+Suppose the first queue receives ranks 1, 4 and 9. Order the remaining ranks as 2, 3, 5, 6, 7 and 8. Choosing positions 1, 3 and 6 now assigns ranks 2, 5 and 8 to the second queue. This ordered relabeling gives a bijection for every first selection. The unchosen ranks determine the third queue, giving 84·20 labeled allocations.
+
+#### Identifying all maximizers
+
+For three groups of size three, H equals 12/(9·10·3) times the sum of squared rank totals, minus 30. The observed threshold is 6² + 15² + 24² = 837. A maximum exists because the allocation set is finite. Sorting groups by total and applying the swap inequality rules out every inversion, forcing three consecutive blocks. Their six labelings attain 837, so none can exceed it.
+-/
+
 end C15
 
 namespace C16
@@ -5022,14 +6643,14 @@ namespace C16
 /-!
 ## 16. Bootstrap and permutation methods
 
-[Read pages 160–172](books/Statistics.pdf#page=160) · [Practice](MathBooks/StatisticsPractice/?chapter=16)
+[Read pages 207–221](books/Statistics.pdf#page=207) · [Practice](MathBooks/StatisticsPractice/?chapter=16)
 
- * [16.1 Constructing a bootstrap distribution · 161](books/Statistics.pdf#page=161)
- * [16.2 Standard errors and studentization · 163](books/Statistics.pdf#page=163)
- * [16.3 Accuracy, small samples and extremes · 165](books/Statistics.pdf#page=165)
- * [16.4 From a resampling law to an interval · 167](books/Statistics.pdf#page=167)
- * [16.5 Permutation tests and exchangeability · 169](books/Statistics.pdf#page=169)
- * [Chapter 16 exercises · 171](books/Statistics.pdf#page=171)
+ * [16.1 Constructing a bootstrap distribution · 208](books/Statistics.pdf#page=208)
+ * [16.2 Standard errors and studentization · 210](books/Statistics.pdf#page=210)
+ * [16.3 Accuracy, small samples and extremes · 212](books/Statistics.pdf#page=212)
+ * [16.4 From a resampling law to an interval · 214](books/Statistics.pdf#page=214)
+ * [16.5 Permutation tests and exchangeability · 217](books/Statistics.pdf#page=217)
+ * [Chapter 16 exercises · 219](books/Statistics.pdf#page=219)
 
 Three jobs take 2, 4 and 9 minutes. If we could repeat the study, how much might the mean change? A bootstrap treats the empirical distribution as a temporary population. Each resample imitates the act of sampling from it. A permutation test asks a different question about what might have happened under a particular null hypothesis.
 
@@ -5086,6 +6707,8 @@ Exercise 16.3. A missing long job
 
 Find the conditional probability that a resample omits the nine-minute observation entirely.
 
+Hint. Find the probability of avoiding the long job in one draw and use independence across resampled positions.
+
 Solution. At each draw two of the three indices avoid the long job. Because draws are independent, the probability of avoiding it three times is $`(2/3)^3=8/27`. Equivalently eight of the 27 index strings use only the other two observations.
 -/
 
@@ -5096,12 +6719,29 @@ Exercise 16.4. Exact resampling variance
 
 For two data points $`a,b` compute the average squared deviation of the four resample means about the original mean.
 
+Hint. List both mixed orders separately and compare their means with the midpoint of the two original observations.
+
 Solution. Two resample means are the original mean. The other deviations are $`(a-b)/2` and its negative. Averaging the four squared deviations gives $`(a-b)^2/8`. This is a population variance of the conditional distribution, so the denominator is four.
 -/
 
 theorem resampleVar (a b : ℝ) :
     ((a-(a+b)/2)^2+0+0+(b-(a+b)/2)^2)/4=(a-b)^2/8 := by
   ring
+
+
+/-!
+#### Why two bars have different heights
+
+The sample (2,2,9) has mean 13/3 and three distinct orderings. The sample (2,4,9) has mean 5 and six orderings. Each ordered triple has mass 1/27, so the second bar has twice the first bar’s mass. The C16 laboratory lists totals for all bars. The bar at 9 marks a hard boundary because no resample can contain a longer job.
+
+#### Two observations can share one value
+
+Suppose the jobs are 2, 2 and 9 minutes. Each index has probability 1/3, giving a two-minute result probability 2/3 on each draw. Among three draws there are eight index strings producing only twos. The bootstrap calculation conditions on the observed jobs. Averaging over all resampled means recovers the original mean even if the study systematically excluded slow jobs.
+
+#### Counting a complete law or estimating it
+
+Of the 27 equally likely job triples, eight omit the nine-minute job and nineteen retain it. These complementary events account for all the mass. Likewise, four ordered pairs define an entire two-draw distribution, so its variance averages four squared deviations. With B independent simulated replicates and B ≥ 2, estimating spread around the simulated mean instead uses divisor B−1.
+-/
 
 /-!
 ### 16.2 · Standard errors and studentization
@@ -5140,7 +6780,7 @@ theorem jobVariance : (((2-5:ℚ)^2+(4-5)^2+(9-5)^2)/3)/3=26/9 := by
 /-!
 #### A nested computation
 
-When no analytic $`s^*` is available, a second level of resampling within each first-level sample can estimate it. With $`B` outer and $`M` inner samples, the inner loop alone needs $`BM` statistic evaluations. Examine tiny denominators before trusting the extremes of the resulting ratios.
+When no analytic $`s^*` is available, a second level of resampling within each first-level sample can estimate it. With $`B` outer and $`M` inner samples, the inner loop alone needs $`BM` statistic evaluations. In the three-job example all three draws agree in three of the 27 ordered resamples. The estimated standard error then vanishes with probability 1/9, so studentization fails on those draws.
 -/
 
 /-!
@@ -5151,6 +6791,8 @@ Reading note. A bootstrap standard error describes the spread of replicate stati
 Exercise 16.7. A skewed reference law
 
 Use $`t=12`, $`s=2`, $`l=-1.4` and $`u=2.1` to compute the studentized interval.
+
+Hint. Solve the standardized inequalities for the unknown target, watching which quantile determines the lower endpoint.
 
 Solution. The lower endpoint is $`12-2.1(2)=7.8`. The upper endpoint is $`12-(-1.4)(2)=14.8`. The two endpoint distances from 12 differ because the pivot quantiles are asymmetric.
 -/
@@ -5164,6 +6806,8 @@ Exercise 16.8. How much smaller?
 
 Let $`S` be the sum of squared deviations and $`n>1`. Show that $`(S/n)/n` is $`(n-1)/n` times $`(S/(n-1))/n`.
 
+Hint. Multiply the usual variance estimate by the proposed factor and cancel the common positive divisor.
+
 Solution. Insert the factor and cancel $`n-1`. The hypothesis guarantees that neither denominator vanishes. The equality also holds for a constant sample where $`S=0`, even though a ratio between the two variances would then be undefined.
 -/
 
@@ -5172,6 +6816,17 @@ theorem varianceFactor (S n : ℝ) (hn : 1 < n) :
   have h : n-1 ≠ 0 := by linarith
   have hp : 0 < n := by linarith
   field_simp
+
+
+/-!
+#### How often the pivot fails
+
+For the jobs 2, 4 and 9, the constant triples (2,2,2), (4,4,4) and (9,9,9) each have zero sample spread. Dividing that spread by √3 gives a zero estimated standard error, leaving the studentized statistic undefined in 3/27 = 1/9 of all resamples. Silently dropping them would replace the original resampling distribution by one conditional on positive spread.
+
+#### Comparing distances and scales
+
+The studentized interval reaches 4.2 units below 12 and 2.8 above it. The upper pivot quantile sets the larger downward distance. For a sample mean with n > 1 the bootstrap variance factor (n−1)/n becomes √((n−1)/n) on the standard-error scale. A constant sample gives two zero standard errors, so a ratio of their values is undefined.
+-/
 
 /-!
 ### 16.3 · Accuracy, small samples and extremes
@@ -5226,6 +6881,8 @@ Exercise 16.11. Median of three
 
 In resampling three distinct ordered observations, compute the probability that the smallest becomes the median.
 
+Hint. Count the resamples containing exactly two copies of the minimum separately from the all-minimum resample.
+
 Solution. The smallest must appear at least twice. With exactly two copies there are three choices for the other position, and two possible larger values there. All three copies give one more string. Thus $`7` of $`27` strings qualify.
 -/
 
@@ -5237,11 +6894,24 @@ Exercise 16.12. The middle mass
 
 By symmetry the largest value also becomes the median with probability $`7/27`. Find the mass at the original middle value and check that all three masses sum to one.
 
+Hint. Subtract the combined probability of the two extreme medians from the total probability.
+
 Solution. Subtract both extreme masses from one. The result is $`13/27`, less than half. The three probabilities sum to one. The median of the bootstrap distribution is still the original middle observation, since its cumulative mass crosses one half there.
 -/
 
 theorem medianCenter :
     1-2*(7/27:ℚ)=13/27 ∧ (7+13+7:ℚ)/27=1 := by norm_num
+
+
+/-!
+#### What a larger simulation can settle
+
+For a positive integer B and probability q, the event-frequency variance reaches 1/(4B) at q = 1/2. More resamples reduce that simulation error. A unique observed maximum, however, reappears with probability approaching 1−exp(−1), about 0.632, as the original sample size grows. No increase in B can produce a resampled value above the observed maximum.
+
+#### A zero count can hide uncertainty
+
+With zero successes in ten independent Bernoulli trials, the probability of the data is the tenth power of 1−p. Setting this equal to 0.05 gives the exact one-sided 95% upper limit 1−exp(log(0.05)/10), about 0.259. For the bootstrap median example, the cumulative mass instead jumps from 7/27 to 20/27 at the middle value. That jump determines the median despite an atom smaller than one half.
+-/
 
 /-!
 ### 16.4 · From a resampling law to an interval
@@ -5297,6 +6967,8 @@ Exercise 16.15. A support violation
 
 For an observed correlation $`0.9` and bootstrap percentile endpoints $`0.6,0.98`, compute the basic endpoints and show that the upper one is unattainable.
 
+Hint. Reflect the percentile limits around the observed correlation, reversing their order before checking feasibility.
+
 Solution. The reflected lower endpoint is $`1.8-0.98=0.82`. The upper endpoint is $`1.8-0.6=1.2`, which exceeds the maximum correlation of one. Reflection has preserved length while leaving the parameter space.
 -/
 
@@ -5309,11 +6981,24 @@ Exercise 16.16. No adjustment
 
 When $`z_0=a=0`, simplify the BCa argument for any real Normal score $`z`.
 
+Hint. Substitute the two zero adjustments into the denominator before simplifying the remaining Normal score.
+
 Solution. The denominator is one, the numerator is $`z` and the external shift is zero. Applying the Normal CDF therefore recovers the original level for $`z=\Phi^{-1}(p)` and $`0<p<1`. Lean checks the simplification before the CDF is applied.
 -/
 
 theorem noAdjustment (z : ℝ) :
     0+(0+z)/(1-0*(0+z))=z := by ring
+
+
+/-!
+#### Which transformations preserve percentiles?
+
+For 27 sorted replicates the nearest-rank 25th percentile uses position 7 because 27/4 = 6.75. Applying a strictly increasing function to each replicate statistic preserves that position. Transforming raw observations before taking a mean can change the statistic itself. In the BCa calculation, if all or none of the replicates fall below the estimate, the bias correction has no finite Normal quantile.
+
+#### A jackknife calculation for the jobs
+
+Deleting 2, 4 and 9 in turn gives means 6.5, 5.5 and 3. Their average is 5, so the signed differences are −1.5, −0.5 and 2. The cubes sum to 4.5 and the squares to 6.5, giving acceleration 4.5/(6·6.5√6.5), about 0.0453. In the correlation exercise, clipping the upper endpoint to one alters the width while retaining the same feasible correlations.
+-/
 
 /-!
 ### 16.5 · Permutation tests and exchangeability
@@ -5368,6 +7053,8 @@ Exercise 16.19. A one-sided alternative
 
 For the six differences above, the prespecified alternative favors shorter times on A. Compute the lower-tail count and its exact probability at the observed value $`-5`.
 
+Hint. Mark every assignment difference at or below the observed value, retaining ties and repeated outcomes.
+
 Solution. Only one difference is at most $`-5`, including the observed assignment. The signed test has probability $`1/6`. Choosing the favorable direction after examining the data would change the procedure.
 -/
 
@@ -5382,6 +7069,8 @@ Exercise 16.20. Monte Carlo resolution
 
 For $`B\geq0` and $`0\leq r\leq B`, prove $`0<(r+1)/(B+1)\leq1`.
 
+Hint. Add one to all three parts of the count inequality before dividing by the positive denominator.
+
 Solution. Both numerator and denominator are positive. Adding one to the upper bound $`r\leq B` supplies the upper inequality after division. The algebra even applies to nonnegative real weights satisfying the same order conditions.
 -/
 
@@ -5391,6 +7080,17 @@ theorem rankRange (B r : ℝ) (hb : 0 ≤ B) (hr : 0 ≤ r) (hu : r ≤ B) :
   · positivity
   · rw [div_le_iff₀ (by linarith : 0 < B+1)]
     linarith
+
+
+/-!
+#### Why the observed assignment counts
+
+Choose the two jobs for A uniformly among six pairs and subtract the B mean from the A mean. Under the null, if the observed and B simulated statistics are exchangeable and distinct, the observed rank is uniform among B+1 positions. Counting tied values as equally extreme can only enlarge the inclusive tail. The smallest fraction is 1/(B+1). Exhaustive enumeration already includes the observed pair.
+
+#### One set of allocations, two questions
+
+The six signed differences arise in complementary pairs. Selecting (1,2) for A gives −5, while selecting (5,8) gives +5. The other complementary pairs give ±2 and ±1. The absolute tail includes both extremes and the prespecified lower tail includes only −5. Choosing the smaller tail after observing the sign would allow either extreme to count as favorable.
+-/
 
 /-!
 ### Chapter review
@@ -5402,6 +7102,8 @@ An exact enumeration can expose a limitation hidden in a large simulation. Use t
 Exercise 16.21. A percentile interval from all 27 resamples
 
 Using nearest ranks for $`0.025` and $`0.975`, find the two endpoint ranks and the corresponding mean interval for $`2,4,9`. Check the rank inequalities and the means of the extreme strings.
+
+Hint. Multiply each quantile level by 27 and round upward before identifying the corresponding ordered resample means.
 
 Solution. The products $`27(0.025)` and $`27(0.975)` lie in $`(0,1]` and $`(26,27]`. Thus we need the first and last ordered means. Every draw is between two and nine, so the all-two and all-nine strings attain the extremes. This gives $`[2,9]`. The label of the nominal procedure does not guarantee its coverage for this tiny sample.
 -/
@@ -5416,6 +7118,8 @@ Exercise 16.22. Can a simulated test reach the target?
 
 No simulated statistic exceeds or ties the observed statistic. Derive a necessary and sufficient condition on $`B\geq0` for the inclusive fraction to be at most $`0.001`.
 
+Hint. Set the simulated tail count to zero and express the target as one thousandth before cross-multiplication.
+
 Solution. With $`r=0` the fraction is $`1/(B+1)`. Multiplying by the positive denominator gives $`1000\leq B+1`, hence $`B\geq999`. This is a threshold for numerical resolution. Stable estimation near the cutoff may need many more replicates.
 -/
 
@@ -5424,6 +7128,33 @@ theorem resolution (B : ℝ) (h : 0 ≤ B) :
   rw [div_le_iff₀ (by linarith : 0 < B+1)]
   constructor <;> intro t <;> linarith
 
+/-!
+Example 16.23. Exhausting the bootstrap population
+
+For three draws with replacement from 2, 4 and 9, check the number of ordered samples, the bounds on their totals and the frequency of mean five.
+
+Solution. Loop over the three choices at each of the three positions. Each of the 27 totals lies between 6 and 27. Equality at the ends requires three copies of the corresponding endpoint. Total 15 occurs exactly six times, once for each permutation of the three different observations.
+-/
+
+theorem bootstrapPopulation :
+    let xs : List ℕ := [2,4,9]
+    let totals := xs.flatMap fun a => xs.flatMap fun b => xs.map fun c => a+b+c
+    totals.length = 27 ∧ totals.count 6 = 1 ∧ totals.count 27 = 1 ∧
+    totals.count 15 = 6 ∧ totals.all (fun s => decide (6 ≤ s ∧ s ≤ 27)) = true := by
+  decide
+
+
+
+/-!
+#### Bounding all twenty-seven means
+
+Every entry of an ordered triple belongs to the interval \[2,9\]. Its sum therefore lies between 6 and 27, so every mean lies between 2 and 9. The triples (2,2,2) and (9,9,9) attain the bounds. Since the nearest ranks are 1 and 27, these same bounds are the percentile endpoints. Their derivation needs no assumption about the unseen population range.
+
+#### One extra tie changes the budget
+
+With no simulated exceedance or tie, B = 998 gives 1/999, just above 0.001. At B = 999 the fraction reaches 0.001, but one tie raises it to 0.002. More generally, if r simulated statistics reach or exceed the observed value, multiplying by the positive denominator shows that the target is met exactly when B ≥ 1000(r+1)−1.
+-/
+
 end C16
 
 namespace C17
@@ -5431,17 +7162,17 @@ namespace C17
 /-!
 ## 17. Process control and capability
 
-[Read pages 173–184](books/Statistics.pdf#page=173) · [Practice](MathBooks/StatisticsPractice/?chapter=17)
+[Read pages 222–236](books/Statistics.pdf#page=222) · [Practice](MathBooks/StatisticsPractice/?chapter=17)
 
- * [17.1 Monitoring location and spread · 174](books/Statistics.pdf#page=174)
- * [17.2 Designing a chart and responding to signals · 176](books/Statistics.pdf#page=176)
- * [17.3 Capability relative to specifications · 179](books/Statistics.pdf#page=179)
- * [17.4 Charts for a proportion nonconforming · 181](books/Statistics.pdf#page=181)
- * [Chapter 17 exercises · 183](books/Statistics.pdf#page=183)
+ * [17.1 Monitoring location and spread · 223](books/Statistics.pdf#page=223)
+ * [17.2 Designing a chart and responding to signals · 226](books/Statistics.pdf#page=226)
+ * [17.3 Capability relative to specifications · 229](books/Statistics.pdf#page=229)
+ * [17.4 Charts for a proportion nonconforming · 232](books/Statistics.pdf#page=232)
+ * [Chapter 17 exercises · 234](books/Statistics.pdf#page=234)
 
 A machine cuts spacers for an instrument. The target length is $`50` mm, and the customer accepts individual lengths from $`42` to $`58` mm. A stable historical run had mean $`50` mm and individual standard deviation $`2` mm. Every hour an operator measures four consecutive spacers and records their mean and spread.
 
-One hourly mean reaches $`54` mm. Every spacer in that subgroup could still meet the customer's specification. Should the operator investigate? We will separate evidence of a process change from the question of whether a stable process can meet specifications, then adapt the monitoring strategy to defect counts.
+One hourly mean reaches $`54` mm. Every spacer in that subgroup could still meet the customer's specification. Should the operator investigate? We will separate evidence of a process change from the question of whether a stable process can meet specifications, then adapt the monitoring strategy to counts of nonconforming units.
 -/
 
 /-!
@@ -5518,6 +7249,8 @@ Exercise 17.3. A fourfold increase in subgroup size
 
 Show that replacing subgroup size $`n>0` by $`4n` halves the distance from the center to either control limit at unchanged individual spread $`\sigma`.
 
+Hint. Factor the square root of the new subgroup size before comparing the two margins.
+
 Solution. Use $`\sqrt{4n}=2\sqrt n`. Dividing $`3\sigma` by the new denominator gives half its original value. A smaller persistent shift can now move a subgroup mean beyond a limit, but each subgroup requires four times as many measurements.
 -/
 
@@ -5534,6 +7267,8 @@ Exercise 17.4. What the mean conceals
 
 Compare subgroups $`(49,49,51,51)` and $`(46,46,54,54)`. Verify their equal means and the ratio of their sample variances.
 
+Hint. Center both groups at their common midpoint and compare the magnitudes of their deviations before squaring.
+
 Solution. Both subgroups are symmetric about $`50` mm, so each mean is $`50`. In the first group the four squared deviations are $`1` each. In the second they are $`16` each. Dividing both totals by $`3` leaves a variance ratio of $`16`. A mean chart alone would plot both observations at its center.
 -/
 
@@ -5543,6 +7278,21 @@ theorem hiddenSpread :
     ((2 * (46 - 50 : ℝ) ^ 2 + 2 * (54 - 50) ^ 2) / 3) /
       ((2 * (49 - 50) ^ 2 + 2 * (51 - 50) ^ 2) / 3) = 16 := by
   norm_num
+
+
+/-!
+#### A chart can signal when every unit passes
+
+Four spacers measuring 53, 54, 54 and 55 mm all meet the customer limits of 42 and 58 mm. Their mean is 54 mm, above the chart’s dashed upper limit of 53 mm. The dashed lower limit is 47 mm. These lines monitor the behavior of subgroup means, while the customer evaluates single spacers.
+
+#### Calibrating two different charts
+
+A Normal mean chart with known parameters assigns probability 2(1−Φ(3)) ≈ 0.0027 to strict crossings. For a separate spread chart take four readings per subgroup, individual σ = 2 mm and 0.025 in each tail. The three-degree chi-square quantiles 0.216 and 9.348 give standard deviation limits near 0.54 and 3.53 mm. This spread chart has a different alarm rate by design.
+
+#### Keeping the subgroup label
+
+Subgroup 10 has mean 52 mm and subgroup 11 has mean 52.5 mm. Neither signals. Subgroup 12 reaches 54 mm and signals. A mean of exactly 53 mm would still be on the boundary under the strict rule. Recording both the subgroup number and value lets an investigator recover the production time even when several means coincide.
+-/
 
 /-!
 ### 17.2 · Designing a chart and responding to signals
@@ -5604,6 +7354,8 @@ Exercise 17.7. Four chances to stop the line
 
 Assume independent alarms with probability $`0.01` per inspection. Compute the chance of at least one alarm in four inspections and compare with the union bound.
 
+Hint. Calculate the probability of four quiet inspections first, then compare its complement with the sum of alarm probabilities.
+
 Solution. The probability of four quiet inspections is $`0.99^4`. Its complement is $`0.03940399`. The union bound $`4(0.01)=0.04` is slightly larger because the sum of the four marginal probabilities counts some joint outcomes more than once.
 -/
 
@@ -5617,12 +7369,29 @@ Exercise 17.8. A one-sided run in either direction
 
 For eight independent continuous observations with common median $`m`, suppose each side has probability $`1/2`. Compute the probability that all eight fall on the same side.
 
+Hint. Separate the all-above and all-below events and calculate the probability of one specified direction.
+
 Solution. The all-above event has probability $`(1/2)^8` and so does the all-below event. They are disjoint, giving total $`2(1/2)^8=1/128`. This calculation concerns one prespecified block of eight. Successive overlapping blocks share seven observations and require a different waiting-time calculation.
 -/
 
 theorem sameSide :
     (1 / 2 : ℝ) ^ 8 + (1 / 2 : ℝ) ^ 8 = 1 / 128 := by
   norm_num
+
+
+/-!
+#### Six means require five rises
+
+Read the subgroup means in chronological order from subgroup 7 through subgroup 12. The five successive differences are 1, 0.5, 0.5, 0.5 and 1.5 mm. Every difference is positive. Requiring six positive differences would need seven observations, and the preceding step from 50.5 down to 50 mm would break that longer run.
+
+#### A hundred opportunities to signal
+
+At a per-check probability of 0.0027, the probability of at least one false alarm in 100 independent checks is one minus the hundredth power of 0.9973, about 0.237. The union bound gives 100·0.0027 = 0.27. It remains valid for dependent checks if each marginal probability stays at most 0.0027, even when multiplying quiet-check probabilities would be unjustified.
+
+#### Two overlapping windows
+
+In nine independent fair signs, consider the first eight and the last eight. Each window has probability 1/128 of having all signs agree. Both windows qualify together exactly when all nine signs agree, with probability 2/512 = 1/256. Inclusion and exclusion give 2/128 − 1/256 = 3/256 for at least one signal. Multiplying the marginal probabilities would understate their overlap.
+-/
 
 /-!
 ### 17.3 · Capability relative to specifications
@@ -5689,9 +7458,11 @@ Reading note. Capability compares individual variation with external limits. The
 -/
 
 /-!
-Exercise 17.11. A necessary and sufficient condition
+Exercise 17.11. Centers meeting a capability target
 
 For a target $`k` and $`\sigma>0`, prove that $`C_{pk}\ge k` exactly when $`L+3k\sigma\le\mu\le U-3k\sigma`.
+
+Hint. Replace the lower bound on the minimum by two simultaneous inequalities and clear the positive scale.
 
 Solution. A minimum reaches a target only if both of its arguments do. Multiplying both inequalities by $`3\sigma` preserves order. Moving the other terms to the appropriate side gives the two limits on the mean. If these limits cross, recentering alone cannot achieve the target.
 -/
@@ -5708,6 +7479,8 @@ Exercise 17.12. Feasible centers on the spacer line
 
 Find every mean meeting $`C_{pk}\ge1` for the spacer limits and $`\sigma=2` mm.
 
+Hint. Insert the spacer specification limits into the two inequalities from the preceding exercise before solving for the mean.
+
 Solution. Each specification must be at least $`3\sigma=6` mm from the mean. The lower restriction gives $`\mu\ge42+6=48`. The upper one gives $`\mu\le58-6=52`. Both endpoints are included because the capability requirement is weak.
 -/
 
@@ -5716,6 +7489,17 @@ theorem spacerCenters (μ : ℝ) :
       48 ≤ μ ∧ μ ≤ 52 := by
   rw [allowedCenters _ _ _ _ _ (by norm_num)]
   norm_num
+
+
+/-!
+#### The nearer specification limit
+
+With limits 42 and 58 mm, the midpoint 50 mm lies eight millimeters from either boundary. Moving to 54 leaves only four millimeters before the upper limit. Moving farther to 60 makes the signed upper margin −2 mm and Cpk negative. The capability interpretation requires ordered limits and a stable process whose individual spread can be estimated.
+
+#### Can recentering alone succeed?
+
+An acceptable center exists exactly when L + 3kσ ≤ U − 3kσ. Rearrangement gives 6kσ ≤ U−L, or k ≤ Cp. At σ = 2 mm and k = 1.5 the spacer limits require a mean at least 51 and at most 49 mm. There is no such mean. Reducing the spread to at most 16/9 mm restores feasibility.
+-/
 
 /-!
 ### 17.4 · Charts for a proportion nonconforming
@@ -5777,6 +7561,8 @@ Exercise 17.15. The denominator matters
 
 The first period has $`1` nonconforming unit among $`10`. The next has $`9` among $`190`. Compute the pooled rate and compare it with the unweighted average of the two rates.
 
+Hint. Combine the two failure counts and both inspection totals separately before comparing with equal period weights.
+
 Solution. The pooled rate is $`10/200=0.05`. Averaging the two fractions gives $`(1/10+9/190)/2=7/95`, which exceeds $`0.05`. The smaller period has the higher rate, so giving the two periods equal weight increases its influence.
 -/
 
@@ -5791,6 +7577,8 @@ Exercise 17.16. Computing the alarm from counts
 
 Let $`n>0` and $`u` be an upper limit. Prove $`u<x/n` exactly when $`nu<x`. For $`u=0.073` and $`n=80`, verify that five failures remain below the limit and six cross it.
 
+Hint. Clear the positive inspection count and locate the resulting threshold between consecutive whole failure counts.
+
 Solution. Multiply the rate comparison by $`n` to get the count comparison. Here $`nu=5.84`, which lies between five and six. The smallest integer count that crosses is therefore six. This method avoids rounding the plotted rate before comparing it with the limit.
 -/
 
@@ -5799,6 +7587,17 @@ theorem countAlarm (u x n : ℝ) (hn : 0 < n) :
     (5 : ℝ) / 80 < 0.073 ∧ (0.073 : ℝ) < 6 / 80 := by
   rw [lt_div_iff₀ hn, mul_comm u]
   norm_num
+
+
+/-!
+#### Converting a rate limit to a count
+
+For n inspected units and upper limit u, the first signaling count is floor(nu) + 1. Here floor(nu) is the largest integer no greater than nu. At u = 1 a signal would require n+1 failures, an impossible outcome. Estimating the baseline rate from earlier inspections adds uncertainty because a new baseline sample can change the limits.
+
+#### Calculating the actual alarm probability
+
+For 100 independent classifications with nonconforming probability 0.1, the strict limits signal at zero failures or at least twenty. Adding those two binomial probabilities gives approximately 0.002005. Clipping a negative lower limit to zero preserves a strict decision for every attainable count. With an inclusive rule the same change would create a new alarm at zero.
+-/
 
 /-!
 ### Chapter review
@@ -5810,6 +7609,8 @@ When a chart signals, ask whether the measurement system, subgroup structure or 
 Exercise 17.17. A variance floor under changing conditions
 
 Assume the conditional binomial model with a random period rate of mean $`p` and variance $`v`. Given $`E[P(1-P)]=p(1-p)-v`, prove that the sum of the expected conditional variance and the variance of the conditional mean equals $`p(1-p)/n+(1-1/n)v` for $`n>0`. Show it is at least $`v` when $`v\le p(1-p)`.
+
+Hint. Divide the expected conditional Bernoulli variance by n, add the period variance and isolate the excess above v.
 
 Solution. The two components in the variance decomposition are $`[p(1-p)-v]/n` and $`v`. Expanding and grouping the two terms containing $`v` proves the formula. The first component is nonnegative by the bound on $`v`, giving the lower bound. More observations within a period cannot compensate for uncontrolled changes between periods.
 -/
@@ -5827,6 +7628,8 @@ Exercise 17.18. Planning for a specified shift
 
 Suppose the mean shifts upward by $`\delta>0`. Show that the new expected subgroup mean lies strictly above the old upper limit exactly when $`n>(3\sigma/\delta)^2` for $`\sigma,n>0`. Evaluate the bound for $`\delta=2` and $`\sigma=2` mm.
 
+Hint. Subtract the old center from the shifted mean and the upper limit, then check positivity before squaring.
+
 Solution. Cancel the old center. The remaining comparison $`3\sigma/\sqrt n<\delta` is equivalent to $`3\sigma/\delta<\sqrt n` because both denominators are positive. Square the positive sides. At the stated parameters the threshold is $`9`, so the smallest integer size is $`10`. This condition concerns the expected point. A random subgroup can still land inside the limits.
 -/
 
@@ -5841,22 +7644,127 @@ theorem shiftPlanning (m δ σ n : ℝ)
   rw [add_lt_add_iff_left, div_lt_iff₀ (Real.sqrt_pos.mpr hn)]
   exact h.symm
 
+/-!
+Example 17.19. Keeping the time of an alarm
+
+Which one-based index signals on the spacer line when the limits are 47 and 53 millimeters?
+
+Solution. Double all observations and limits to use integer arithmetic. Pair each value with an index starting at one. Strict comparison leaves the pair consisting of 108 and 12, so the twelfth subgroup is the only signal. The index is retained even if a measurement occurs twice.
+-/
+
+theorem alarmLocation :
+    let data : List ℕ := [98,101,99,102,98,101,100,102,103,104,105,108]
+    (data.zipIdx 1).filter (fun u => decide (u.1 < 94 ∨ 106 < u.1)) =
+      [(108,12)] := by
+  decide
+
+/-!
+Lemma 17.20. The smallest feasible integer
+
+In the shift design of Exercise 17.18 the strict lower bound nine gives smallest feasible subgroup size ten.
+
+Proof. Ten exceeds nine. Every natural number strictly above nine is at least the successor of nine. Equality at nine is insufficient because the chart uses strict crossings.
+-/
+
+theorem smallestShiftGroup :
+    9 < (10 : ℕ) ∧ ∀ n : ℕ, 9 < n → 10 ≤ n := by
+  exact ⟨by decide, fun _ h => h⟩
+
+
+/-!
+#### Which population receives equal weight?
+
+Selecting a unit uniformly from all 200 inspections gives weights 10/200 and 190/200 to the two periods. The weighted average (10/200)(1/10) + (190/200)(9/190) equals 0.05. Selecting a period uniformly first and a unit uniformly within it gives 7/95. Both values are valid for their respective selection rules.
+
+#### What a crossing in expectation means
+
+Since E(P²) = v + p², subtracting it from E(P) gives E\[P(1−P)\] = p(1−p)−v. With independent Normal readings and an upward mean shift δ, standardizing the old upper limit under the new mean gives upper alarm probability Φ(δ√n/σ−3). At δ = σ = 2, the smallest integer greater than nine is ten. The chance of signaling is then only about 0.564.
+-/
+
 end C17
 
 /-!
 ## Further reading and reference
 
- * [Four data laboratories · 185](books/Statistics.pdf#page=185)
- * [Sampling and testing laboratory · 186](books/Statistics.pdf#page=186)
- * [Models laboratory · 187](books/Statistics.pdf#page=187)
- * [Resampling and monitoring laboratory · 188](books/Statistics.pdf#page=188)
- * [Choosing a procedure · 189](books/Statistics.pdf#page=189)
- * [Probability and critical-value tables · 190](books/Statistics.pdf#page=190)
- * [Student and chi-square quantiles · 191](books/Statistics.pdf#page=191)
- * [F quantiles · 192](books/Statistics.pdf#page=192)
- * [Exercise and solution directory · 193](books/Statistics.pdf#page=193)
- * [Subject index · 198](books/Statistics.pdf#page=198)
- * [Sources, data and verification · 200](books/Statistics.pdf#page=200)
+ * [Four data laboratories · 237](books/Statistics.pdf#page=237)
+ * [Sampling and testing laboratory · 238](books/Statistics.pdf#page=238)
+ * [Models laboratory · 239](books/Statistics.pdf#page=239)
+ * [Resampling and monitoring laboratory · 240](books/Statistics.pdf#page=240)
+ * [Choosing a procedure · 241](books/Statistics.pdf#page=241)
+ * [Probability and critical-value tables · 242](books/Statistics.pdf#page=242)
+ * [Student and chi-square quantiles · 243](books/Statistics.pdf#page=243)
+ * [F quantiles · 244](books/Statistics.pdf#page=244)
+ * [Exercise and solution directory · 245](books/Statistics.pdf#page=245)
+ * [Subject index · 250](books/Statistics.pdf#page=250)
+ * [Sources, data and verification · 252](books/Statistics.pdf#page=252)
+
+### Field notes
+
+[Field notes in print](books/Statistics.pdf#page=253)
+
+#### Reproducing the deadline decision
+
+In the laboratory source directory, run “python -m pip install -r requirements.txt” and then “python labs.py”. The first four cases use data/C01.csv through data/C04.csv. In the first file, compare the count strictly below ten with the count at most ten. The required 90% of twelve jobs rounds up to eleven. The single job at ten minutes changes whether the service meets its promise.
+
+#### Checking the numerical reference law
+
+For the binomial count, standardizing 23 and 23.5 gives (23−20)/4 = 0.75 and (23.5−20)/4 = 0.875. The Normal CDF at those inputs is about 0.773373 and 0.809213. For the firmware comparison the unrounded equality is X² = z² = 200/21. Squaring a standard Normal variable gives the one-degree chi-square law, explaining the matching two-sided and upper-tail calculations.
+
+#### Changing the prediction target
+
+At the central dial setting the common multiplier 3.182446 acts on standard errors √(4/15) for the mean and √(8/5) for one reading. Their ratio, future reading to mean, is √6. A different target also changes the material comparison. Weighting the two changes equally gives zero, while a production mix with 75% material A gives 0.75·2 + 0.25·(−2) = 1.
+
+#### How large is the simulation discrepancy?
+
+The default NumPy random generator with seed 216 draws 27,000 independent triples with replacement. The reported empirical variance uses divisor 27,000. The Monte Carlo standard error of their average mean is √((26/9)/27000) ≈ 0.0103, so the observed deviation of about 0.0245 is roughly 2.4 such errors. Reusing the seed reproduces this particular deviation. Independent seeds reveal its variation.
+
+#### When the design changes the method
+
+For adjustment, check the design matrix rank in Section 11.1. Interpret an interaction in Section 13.1 and test it with replication in Section 13.2. For ranks use Section 15.1 for two independent groups, 15.2 for pairs and 15.3 for several independent groups. Before choosing bootstrap endpoints in Section 16.4, identify the independent unit to resample.
+
+#### Reading both tails from a single entry
+
+At row 1.9 and column .06 the entry is 0.9750. Thus the upper tail at 1.96 and the lower tail at −1.96 are each about 0.0250. The central area between these two cutoffs is about 0.9500. For a very small upper tail, evaluate the survival function directly to avoid subtracting a rounded value from one.
+
+#### Same row, different distributions
+
+At three degrees of freedom the Student column .975 gives 3.182 for a central 95% interval, while the chi-square column .95 gives 7.815 for an upper 5% test. A Welch calculation can yield fractional degrees. For 7.5 degrees, evaluating the Student quantile at probability 0.975 in software gives approximately 2.333, between the entries for seven and eight.
+
+#### Exchanging numerator and denominator
+
+The coating test uses column 2 and row 6, giving 5.14 for the upper 5% cutoff. A two-sided 5% variance-ratio test needs the 0.025 and 0.975 quantiles. The reciprocal of an F variable exchanges its two degrees of freedom. Thus the lower cutoff is one divided by the 0.975 quantile with the degrees swapped. Obtain these quantiles separately with a numerical inverse CDF.
+
+#### Finding a first exercise
+
+Theorem 1.1 and Example 1.2 precede Exercise 1.3, so the first problem in the question-only Statistics practice booklet is numbered 1.3. Follow its directory entry to the worked solution. Before opening it, decide which histogram quantity should survive merging bins. The preserved quantity is their combined area, obtained by adding the two original areas.
+
+#### A sequence of proof exercises
+
+Start with Exercise 4.16 and isolate the terms whose squared deviation reaches the threshold. In Exercise 5.11 let the resulting upper bound shrink with sample size. Exercise 6.17 adds a bounded calibration bias that need not shrink. For a second route, prove the degrees-of-freedom bound in Exercise 7.7 and compare the two standard errors in Exercise 7.8.
+
+#### Following a rate or a slope
+
+Exercise 8.10 writes a pooled proportion as a weighted mean. Exercise 9.7 recovers the signed difference from one residual, and Exercise 9.8 recovers it from four counts. For a design challenge compare Exercises 10.10 and 11.10. A fixed input and two locked predictors each allow different coefficients to produce exactly the same observed fits.
+
+#### Contrasts, intervals and exact tails
+
+Exercises 12.9 and 13.9 express variation as weighted squared contrasts. In Exercise 14.10 the challenge is to certify an interval endpoint without rounding logarithms. Exercise 14.11 then distinguishes the common conditional odds ratio from the marginal one. Finish with Exercise 15.14, where finite enumeration and a rank-exchange argument explain the same extreme tail.
+
+#### A capstone on attainable probabilities
+
+Use Exercises 16.20 and 16.22 to find the smallest reported probability for a fixed simulation budget. Compare it with the chance of at least one alarm in Exercises 17.7 and 17.8. For a computational check, use laboratory C16 to recover the interval in Exercise 16.21 and C17 to locate the first alarm. Exercise 17.11 characterizes centers meeting a capability target.
+
+#### From additivity to fixed margins
+
+Additivity in Section 13.1 and degrees of freedom in Section 13.2 describe complementary aspects of a factorial fit. Calibration of probabilities appears in Section 14.2. The bias-corrected and accelerated interval, abbreviated BCa, appears in Section 16.4. For fixed margins and Fisher’s exact test see Section 9.2. Exchangeability connects the label assignments in Sections 15.1 and 16.5.
+
+#### From matched pairs to zero differences
+
+For matched pairs, Section 7.1 analyzes the mean difference and Section 15.2 uses signed ranks. Exercise 15.7 shows how removing a zero difference affects the ranks. For logistic regression, see separation in Section 14.1 and noncollapsibility in Exercise 14.11. The Tukey–Kramer comparison for unequal group sizes appears in Section 12.2.
+
+#### Reading a verification record
+
+At the repository root, run “lake build MathBooks.Statistics” using the pinned toolchain. Find the item in the proof index and compare its full hypotheses and conclusion with the printed argument. Section 7.4 derives the reference laws for independent Gaussian samples. Check the sampling assumptions before interpreting a tabulated cutoff.
 -/
 
 end MathBooks.Statistics

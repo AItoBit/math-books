@@ -25,6 +25,7 @@ body:has(.proof-index) { background:var(--paper); }
 .proof-index dl { display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .proof-index :is(dt,dd) { border-top:1px solid var(--rule); padding:.45rem 0; margin:0; }
 .proof-index dd { font-size:.86rem; }
+.proof-index pre { overflow-x:auto; }
 @media (max-width:640px) {
   .proof-index dl { display:block; }
   .proof-index dd { border:0; padding:0 0 .45rem; }

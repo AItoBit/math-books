@@ -1,10 +1,10 @@
 # Model Theory
 
 F8 in the graduate curriculum has a target of 450 print pages. The current
-three-chapter draft covers relational embeddings, first-order satisfaction,
-and the Tarski–Vaught witness test for elementary embeddings. It develops
-all three chapters in the language of directed graphs, with worked proofs
-and solved exercises.
+four-chapter draft covers relational embeddings, first-order satisfaction,
+the Tarski–Vaught witness test for elementary embeddings, and bounded
+back-and-forth invariance. Each chapter uses directed graphs and includes
+worked proofs and solved exercises.
 
 - [Lean 4 source](../../../MathBooks/ModelTheory.lean)
 - [PDF draft](ModelTheory.pdf)

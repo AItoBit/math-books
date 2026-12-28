@@ -6,7 +6,7 @@ set_option warningAsError true
 /-!
 # Model Theory
 
-This preview opens volume F8 with chapters on relational embeddings, first-order satisfaction, and the witness test for elementarity.
+This preview opens volume F8 with chapters on relational embeddings, first-order satisfaction, the witness test for elementarity, and bounded back-and-forth arguments.
 The graduate curriculum allocates 450 pages to the completed volume.
 
 # Relational embeddings
@@ -578,8 +578,166 @@ theorem exists_edge_ignores_assignment (G : Digraph.{u})
   change i < 0 at hi
   exact (Nat.not_lt_zero i hi).elim
 
-end MathBooks.ModelTheory
 
-#print axioms MathBooks.ModelTheory.Embedding.isElementary_iff_witnessClosed
-#print axioms MathBooks.ModelTheory.isolatedIntoArrow_not_witnessClosed
-#print axioms MathBooks.ModelTheory.FirstOrder.eval_iff_of_agree_below
+/-!
+# Back and forth
+
+An isomorphism settles every first-order question at once. But a formula
+with only a few nested quantifiers can inspect only a few additional
+vertices along any branch of its syntax. We can compare structures at
+this smaller scale by asking whether each choice of a new vertex can be
+matched in the other structure.
+
+**Quantifier rank.** Atoms have rank zero. Negation leaves the rank
+unchanged. Conjunction takes the maximum of the two ranks: a conjunction
+tests both parts on the same assignment, starting each part from that
+assignment. An existential or universal quantifier adds one. For example,
+“every vertex has a successor” has rank two, while the conjunction of
+two assertions about named vertices has rank zero.
+
+We build a relation on pairs of assignments. At every depth the assignments
+must agree on equality and edges. At positive depth they must satisfy
+two extension conditions. For each vertex chosen in the left graph there
+must be a matching vertex on the right, and for each vertex chosen on the
+right there must be one on the left. The extended assignments then have to
+satisfy the relation at one smaller depth. The matching vertex can depend
+on both current assignments and on the vertex just chosen.
+-/
+
+def FirstOrder.rank : FirstOrder → Nat
+  | .equal _ _ => 0
+  | .edge _ _ => 0
+  | .neg p => p.rank
+  | .conj p q => max p.rank q.rank
+  | .ex p => p.rank + 1
+  | .all p => p.rank + 1
+
+def AtomicAgreement {G : Digraph.{u}} {H : Digraph.{v}}
+    (s : Nat → G.Carrier) (t : Nat → H.Carrier) : Prop :=
+  (∀ i j, (s i = s j) ↔ (t i = t j)) ∧
+  (∀ i j, G.edge (s i) (s j) ↔ H.edge (t i) (t j))
+
+def BackAndForth (G : Digraph.{u}) (H : Digraph.{v}) :
+    Nat → (Nat → G.Carrier) → (Nat → H.Carrier) → Prop
+  | 0, s, t => AtomicAgreement (G := G) (H := H) s t
+  | n + 1, s, t =>
+    AtomicAgreement (G := G) (H := H) s t ∧
+    (∀ x, ∃ y, BackAndForth G H n (extend s x) (extend t y)) ∧
+    (∀ y, ∃ x, BackAndForth G H n (extend s x) (extend t y))
+
+theorem atomicAgreement_of_backAndForth {G : Digraph.{u}} {H : Digraph.{v}}
+    {n : Nat} {s : Nat → G.Carrier} {t : Nat → H.Carrier}
+    (h : BackAndForth G H n s t) :
+    AtomicAgreement (G := G) (H := H) s t := by
+  cases n with
+  | zero => exact h
+  | succ n => exact h.1
+
+/-!
+**Theorem.** Assignments that satisfy the back-and-forth conditions for
+n more choices agree on every formula of rank at most n.
+
+**Proof.** Induct on the formula with arbitrary assignments and arbitrary n.
+Atomic agreement supplies both directions in the base cases. Negation uses
+the equivalence given by induction. In a conjunction, each conjunct has
+rank at most that of the whole. For an existential formula, n is positive.
+Take a witness on whichever side satisfies the existential, match it by
+the relevant extension condition, and apply induction to its body. The
+body has rank at most n minus one. For a universal formula, start with
+an arbitrary vertex on the side where the universal statement must be
+proved. Match that vertex on the side where the universal statement is
+known, then transport truth of the body back to the chosen vertex.
+-/
+
+theorem FirstOrder.eval_iff_of_backAndForth
+    {G : Digraph.{u}} {H : Digraph.{v}}
+    (p : FirstOrder) {n : Nat} {s : Nat → G.Carrier} {t : Nat → H.Carrier}
+    (h : BackAndForth G H n s t) (bound : p.rank ≤ n) :
+    p.eval G s ↔ p.eval H t := by
+  induction p generalizing n s t with
+  | equal i j => exact (atomicAgreement_of_backAndForth h).1 i j
+  | edge i j => exact (atomicAgreement_of_backAndForth h).2 i j
+  | neg p ih =>
+    exact not_congr (ih h bound)
+  | conj p q ihp ihq =>
+    exact and_congr (ihp h (Nat.le_trans (Nat.le_max_left _ _) bound))
+      (ihq h (Nat.le_trans (Nat.le_max_right _ _) bound))
+  | ex p ih =>
+    cases n with
+    | zero => exact False.elim (Nat.not_succ_le_zero _ bound)
+    | succ n =>
+      change (∃ x, p.eval G (extend s x)) ↔ ∃ y, p.eval H (extend t y)
+      have depth : p.rank ≤ n := Nat.le_of_succ_le_succ bound
+      constructor
+      · rintro ⟨x, hx⟩
+        obtain ⟨y, hxy⟩ := h.2.1 x
+        exact ⟨y, (ih hxy depth).mp hx⟩
+      · rintro ⟨y, hy⟩
+        obtain ⟨x, hxy⟩ := h.2.2 y
+        exact ⟨x, (ih hxy depth).mpr hy⟩
+  | all p ih =>
+    cases n with
+    | zero => exact False.elim (Nat.not_succ_le_zero _ bound)
+    | succ n =>
+      change (∀ x, p.eval G (extend s x)) ↔ ∀ y, p.eval H (extend t y)
+      have depth : p.rank ≤ n := Nat.le_of_succ_le_succ bound
+      constructor
+      · intro hall y
+        obtain ⟨x, hxy⟩ := h.2.2 y
+        exact (ih hxy depth).mp (hall x)
+      · intro hall x
+        obtain ⟨y, hxy⟩ := h.2.1 x
+        exact (ih hxy depth).mpr (hall y)
+
+/-!
+**Worked example.** Compare the isolated graph with the Boolean arrow
+graph from Chapter 1. Assign every variable to the unique vertex on the
+left and to false on the right. These assignments agree on all atoms:
+every variable equals every other, and neither named vertex has a loop.
+One more choice exposes a difference. The right-hand player chooses true,
+which is the endpoint of an edge from false. The only response on the left
+has no edge from the previously named vertex. Equivalently, the formula
+with rank one that asks for a successor distinguishes these assignments.
+-/
+
+theorem isolated_arrow_round_zero :
+    BackAndForth isolated arrow 0 (fun _ => ()) (fun _ => false) := by
+  refine ⟨fun _ _ => ⟨fun _ => rfl, fun _ => rfl⟩, ?_⟩
+  intro i j
+  change False ↔ (false = false ∧ false = true)
+  exact ⟨False.elim, fun h => Bool.noConfusion h.2⟩
+
+theorem isolated_arrow_not_round_one :
+    ¬ BackAndForth isolated arrow 1 (fun _ => ()) (fun _ => false) := by
+  intro h
+  have agree := hasOutgoingEdge.eval_iff_of_backAndForth h (by decide)
+  exact source_has_no_successor (agree.mpr image_has_successor)
+
+/-!
+**Exercise.** Prove that every pair satisfying the conditions for n + 1
+choices also satisfies them for n choices. Why is it insufficient to
+take only the atomic-agreement component when n is positive?
+
+**Solution.** Induct on n, keeping the two assignments arbitrary. For
+n equal to zero, atomic agreement is the whole requirement. At a successor,
+retain atomic agreement and use the existing two extension conditions to
+select matching vertices. The induction hypothesis reduces the depth
+required of each extended pair. Atomic agreement alone does not provide
+any matching witnesses, as the Boolean arrow example demonstrates.
+-/
+
+theorem BackAndForth.weaken {G : Digraph.{u}} {H : Digraph.{v}}
+    {n : Nat} {s : Nat → G.Carrier} {t : Nat → H.Carrier}
+    (h : BackAndForth G H (n + 1) s t) : BackAndForth G H n s t := by
+  induction n generalizing s t with
+  | zero => exact h.1
+  | succ n ih =>
+    refine ⟨h.1, ?_, ?_⟩
+    · intro x
+      obtain ⟨y, hxy⟩ := h.2.1 x
+      exact ⟨y, ih hxy⟩
+    · intro y
+      obtain ⟨x, hxy⟩ := h.2.2 y
+      exact ⟨x, ih hxy⟩
+
+end MathBooks.ModelTheory

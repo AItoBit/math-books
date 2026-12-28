@@ -477,7 +477,109 @@ theorem isolatedIntoArrow_not_witnessClosed : ¬ isolatedIntoArrow.WitnessClosed
   have impossible : false = true := hx.2
   cases impossible
 
+/-!
+## A formula uses only finitely many parameters
+
+An environment assigns a value to every natural-number index, even when
+a formula mentions only two indices. To prove that the extra values do
+not affect truth, give each formula a *parameter bound*. For an atom,
+take one plus its largest index. Negation keeps the bound, and a
+conjunction takes the larger of its two bounds. For a quantifier, index
+zero in the body is assigned by the quantifier, and each remaining
+index refers to an index one smaller in the original environment.
+Subtract one from the bound of the body, with subtraction truncated
+at zero.
+
+For example, the body of “vertex zero has a successor” is the atom
+with indices one and zero. Its bound is two. The existential quantifier
+reduces the bound to one. Likewise, quantifying over the two indices of
+an edge atom gives a sentence whose bound is zero.
+
+**Parameter agreement lemma.** If two environments agree on all indices
+strictly below the parameter bound, the formula has the same truth
+value in both.
+
+**Proof.** Induct on the formula. The two indices of an atom lie below
+its bound, so substitute the two agreeing values. For a negation apply
+the induction hypothesis to its body. For a conjunction restrict
+agreement to each component's bound. For a quantifier, extend the two
+environments with the same value. They now agree at index zero.
+A positive index in the bound of the body has the form k + 1, where k
+is below the original parameter bound, so they agree there as well.
+Apply the induction hypothesis with this extended agreement. An
+existential witness therefore works in both environments, and the two
+universal assertions agree at every possible value.
+-/
+
+def FirstOrder.parameterBound : FirstOrder → Nat
+  | .equal i j | .edge i j => max i j + 1
+  | .neg p => p.parameterBound
+  | .conj p q => max p.parameterBound q.parameterBound
+  | .ex p | .all p => p.parameterBound - 1
+
+private theorem extend_agree_below {A : Type u} {s t : Nat → A}
+    {n : Nat} (agree : ∀ i < n - 1, s i = t i) (a : A) :
+    ∀ i < n, extend s a i = extend t a i := by
+  intro i hi
+  cases i with
+  | zero => rfl
+  | succ i => exact agree i (by omega)
+
+theorem FirstOrder.eval_iff_of_agree_below (p : FirstOrder) (G : Digraph.{u})
+    (s t : Nat → G.Carrier) (agree : ∀ i < p.parameterBound, s i = t i) :
+    p.eval G s ↔ p.eval G t := by
+  induction p generalizing s t with
+  | equal i j =>
+    change ∀ k < max i j + 1, s k = t k at agree
+    change (s i = s j) ↔ (t i = t j)
+    rw [agree i (by omega), agree j (by omega)]
+  | edge i j =>
+    change ∀ k < max i j + 1, s k = t k at agree
+    change G.edge (s i) (s j) ↔ G.edge (t i) (t j)
+    rw [agree i (by omega), agree j (by omega)]
+  | neg p ih =>
+    exact not_congr (ih s t agree)
+  | conj p q ihp ihq =>
+    change ∀ i < max p.parameterBound q.parameterBound, s i = t i at agree
+    exact and_congr
+      (ihp s t (fun i hi => agree i (by omega)))
+      (ihq s t (fun i hi => agree i (by omega)))
+  | ex p ih =>
+    change (∃ a, p.eval G (extend s a)) ↔ ∃ a, p.eval G (extend t a)
+    constructor
+    · rintro ⟨a, ha⟩
+      exact ⟨a, (ih _ _ (extend_agree_below agree a)).mp ha⟩
+    · rintro ⟨a, ha⟩
+      exact ⟨a, (ih _ _ (extend_agree_below agree a)).mpr ha⟩
+  | all p ih =>
+    change (∀ a, p.eval G (extend s a)) ↔ ∀ a, p.eval G (extend t a)
+    exact ⟨fun h a => (ih _ _ (extend_agree_below agree a)).mp (h a),
+      fun h a => (ih _ _ (extend_agree_below agree a)).mpr (h a)⟩
+
+/-!
+**Exercise.** Show that the sentence “there is at least one edge” has
+the same truth value under any two starting assignments in the same
+graph.
+
+**Solution.** Use two existential quantifiers over the atom with
+indices one and zero. Its parameter bound is zero, so the agreement
+hypothesis has no cases. The result concerns assignments that exist.
+With an empty carrier there is no assignment from the natural numbers,
+so this lemma alone does not supply a semantics of sentences on empty
+graphs.
+-/
+
+theorem exists_edge_ignores_assignment (G : Digraph.{u})
+    (s t : Nat → G.Carrier) :
+    (FirstOrder.ex (.ex (.edge 1 0))).eval G s ↔
+      (FirstOrder.ex (.ex (.edge 1 0))).eval G t := by
+  apply FirstOrder.eval_iff_of_agree_below
+  intro i hi
+  change i < 0 at hi
+  exact (Nat.not_lt_zero i hi).elim
+
 end MathBooks.ModelTheory
 
 #print axioms MathBooks.ModelTheory.Embedding.isElementary_iff_witnessClosed
 #print axioms MathBooks.ModelTheory.isolatedIntoArrow_not_witnessClosed
+#print axioms MathBooks.ModelTheory.FirstOrder.eval_iff_of_agree_below

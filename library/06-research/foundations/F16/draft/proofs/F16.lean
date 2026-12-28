@@ -1,5 +1,6 @@
 import Std
 
+set_option doc.verso true
 set_option doc.verso.suggestions false
 set_option warningAsError true
 
@@ -12,7 +13,7 @@ Imagine a library in which every object has a description. The library grows by 
 
 The words “has a description” need care. If a parameter could be the very set we wanted, we would have gained nothing. If formulas could be infinitely long, we could name too many objects at once. The precise construction, using finite formulas and parameters from the previous stage, gives Gödel's constructible universe L.
 
-Now consider a quite different experiment. Choose an infinite set of indices. Make a rule that assigns each subset either zero or one. Give the whole set one and every singleton zero. Demand that the intersection of any sufficiently short list of sets of value one again have value one. A successful rule of the strength we shall specify makes its underlying cardinal measurable.
+Now consider a quite different experiment. Choose an infinite set of indices. Make a rule that assigns each subset either zero or one. Give the whole set one and every singleton zero. Demand that the intersection of any sufficiently short list of sets of value one again have value one. For measurability we will also require the two sides of every division into a set and its complement to receive opposite values. The size of the index set is its cardinality. A rule with all these properties, on an uncountable set and with “short” meaning strictly smaller than that set, witnesses measurability of its cardinality.
 
 One question is about definitions, the other about intersections. The link is a map. From a measure we shall build a new universe and a map into it that preserves the truth of every first-order formula. The map moves the measured cardinal upward. If every set were constructible, the new universe would have to be the old one. But a truth-preserving map from a universe to itself must fix anything uniquely described without parameters. Apply this to the least measurable cardinal. The contradiction is Scott's theorem.
 
@@ -24,7 +25,7 @@ It will take some work to see why a rule about subsets can make an ordinal move.
 
 ## Working conventions
 
-We reason in classical set theory with the axiom of choice, abbreviated ZFC. We use induction, functions and elementary logic. We recall the particular set-theoretic tools when they enter. You can read these chapters without a course in forcing. The later use of proper classes is shorthand for definitions and arguments about sets, one formula at a time.
+We reason in Zermelo–Fraenkel set theory with the axiom of choice, abbreviated ZFC. Separation forms a subset by testing a formula on an existing set. Replacement collects the outputs of a definable function on a set. Choice selects one element from each member of a set of nonempty sets. We use induction, functions and elementary logic. We recall the particular set-theoretic tools when they enter. You can read these chapters without a course in forcing. A class is a collection specified by a formula, possibly with parameters. A proper class is one that is too large to be a set. For example, if there were a set of all sets, forming the subset of its members which do not belong to themselves would produce a set belonging to itself exactly when it does not. We use proper classes as shorthand for definitions and arguments about sets, one formula at a time.
 
 Read the paragraphs before each listing as an independent argument. A Lean block then makes a particular claim precise. In the code a type I supplies a domain, a term i of type I is an element, and a predicate I → Prop represents a subset by its membership test. The expression ∀ i, P i means that every input passes the test. The expression ∃ i, P i asks for one successful input. An arrow between propositions expresses implication. The symbol ↔ asks for both directions. A pair of angle brackets often supplies the two halves of a proof or a witness with its justification.
 
@@ -248,7 +249,17 @@ theorem closedOfColors {J : Type v} (defaultColor : J)
 /-!
 ## Counting on a set rather than an ordinal
 
-An injection sends distinct inputs to distinct outputs. We say a set J is smaller than I when it injects into I but I does not inject into J. With choice any two sets can be compared this way. Their sizes are equal precisely when they are in bijection. In particular, the absence of an injection from I into J suffices to say that J is smaller in our classical setting.
+A function is a rule with exactly one output for each input in its domain. An injection sends distinct inputs to distinct outputs. A surjection reaches every member of its stated target. A bijection is both. A countable set has an injection into the natural numbers, which start at zero here. An uncountable set has no such injection. The power set of a set consists of all its subsets.
+
+A strict linear order compares any two distinct elements in one direction, never relates an element to itself and is transitive. Transitivity here means that an earlier point remains earlier when we move the later one further along. A well-order is a strict linear order in which every nonempty subset has a least element. The integers with their usual order fail this test, while the natural numbers pass it.
+
+An ordinal is a transitive set well ordered by membership. Here transitive means that every member of a member is again a member. Thus the members of an ordinal are exactly its predecessors. For example the first three ordinals are the empty set, the singleton consisting of the empty set, and the pair of those first two ordinals. We write α < β for membership between ordinals. A cardinal is an ordinal that is in bijection with no smaller ordinal. We use the least ordinal in bijection with a set to represent its size.
+
+Why can we compare sizes using ordinals? We use the well-ordering form of choice, which allows a well-order on any set. Replace each point, in order, by the set of the replacements of its predecessors. This identifies the given order with an ordinal. Chapters 6 and 10 give the uniqueness and recursion arguments. Among all ordinals in bijection with our set, take the least, searching only as far as this first example. Ordinals are comparable by inclusion. Indeed two well-orders agree under successive matching of their least unused points until one is exhausted. If the matching stopped with points on both sides, their least unused points would extend it. For ordinals the matched points are equal by induction, since each is the set of all preceding points.
+
+The successor of an ordinal α is formed by adjoining α itself to α. A nonzero ordinal that is not a successor is a limit. The supremum of a set of ordinals is their union, because the union contains each of them as a subset and is contained in any common upper bound. To prove a claim by ordinal induction, prove it at a stage assuming it at every smaller stage. Any counterexample would give a least one by looking no further than the given counterexample. At that least one the induction step rules out failure.
+
+ We say a set J is smaller than I when it injects into I but I does not inject into J. With choice any two sets can be compared this way. Their sizes are equal precisely when they are in bijection. In particular, the absence of an injection from I into J suffices to say that J is smaller in our classical setting.
 
 For an uncountable cardinal κ, a κ-complete ultrafilter is closed under intersections indexed by every set of size strictly below κ. We call κ measurable when there is a nonprincipal κ-complete ultrafilter on κ. The adjective uncountable is part of the definition. On a countably infinite set closure under fewer than countably many intersections would just mean closure under finite intersections.
 
@@ -324,9 +335,7 @@ theorem relabel {J : Type v} {K : Type u} (closed : U.ClosedUnder J)
 
 Think of a floor tiled with rectangles. A countable supply of finite tiles might cover a countable floor. Can a short list of pieces, each smaller than κ, cover a measurable κ? The answer would be immediate if the pieces all had a fixed small bound and we knew how cardinal multiplication behaved. The interesting case is when their sizes keep rising toward κ.
 
-An ordinal is a transitive set well ordered by membership. Here transitive means that every member of a member is again a member. Thus the members of an ordinal are exactly its predecessors. For example the first three ordinals are the empty set, the singleton consisting of the empty set, and the pair of those first two ordinals. We write α < β for membership between ordinals. A cardinal is an ordinal that is in bijection with no smaller ordinal. By choice every set has a cardinal as its size.
-
-A subset of an infinite cardinal κ is unbounded in κ if for every α below κ it contains an element greater than α. The least size of such a subset is the cofinality of κ. We call κ regular if this least size is κ. For comparison, take an increasing sequence of infinite cardinals and its supremum. If each is strictly smaller than the next, the sequence is countable and unbounded in that supremum. The supremum is singular, meaning its cofinality is smaller than itself.
+A subset of an infinite cardinal κ is unbounded in κ if for every α below κ it contains an element greater than α. The least size of such a subset is the cofinality of κ. We call κ regular if this least size is κ. For comparison, take a sequence indexed by the natural numbers of strictly increasing infinite cardinals and form its supremum. This supremum is a cardinal. A bijection to any smaller ordinal would inject some term larger than that ordinal into it, contradicting the size of the term. The sequence is countable and unbounded in that supremum. The supremum is singular, meaning its cofinality is smaller than itself.
 
 **Theorem 3.1.** A measurable cardinal is regular.
 
@@ -747,7 +756,7 @@ theorem firstNew (r : I → I → Prop) :
 /-!
 ## Recovering the original order
 
-A well-order is a linear order for which every nonempty subset has a least element. Its order type is the unique ordinal isomorphic to it. To see the uniqueness, an isomorphism between two ordinals has to send zero to zero, and each later point to the set of images of its predecessors. Induction therefore makes it the identity wherever it is defined. Existence follows by that same recursive assignment of a set to each point of the well-order.
+Recall the well-orders of Chapter 2. Two orders are isomorphic when a bijection preserves and reflects the comparison of points. The order type of a well-order is the unique ordinal isomorphic to it. To see the uniqueness, an isomorphism between two ordinals has to send zero to zero, and each later point to the set of images of its predecessors. Induction therefore makes it the identity wherever it is defined. Existence follows by that same recursive assignment of a set to each point of the well-order.
 
 **Corollary 6.2.** For a normal measure on κ, the predecessors of the identity class in the ultrapower of κ have order type κ.
 
@@ -1685,7 +1694,7 @@ end Construction
 
 Return to the diagonal map of Chapter 5. We now want to take the ultrapower of V itself, using membership. The temptation is to write down the collection of all functions from κ into V, quotient it, and apply Chapter 10. Each function is a set. Their collection is a proper class. Worse, the collection of representatives equivalent to a given function can be a proper class too. Before applying the collapse argument we must say what the points of our structure actually are.
 
-Here are the relevant background conventions. The axioms of ZF allow pairing, union, power sets, the empty set and an inductive infinite set. Extensionality identifies sets by their members. Separation forms subsets by a formula, and Replacement collects the outputs of a definable functional rule on a set. Foundation permits induction down membership. Choice, added to obtain ZFC, allows selections from set-indexed families of nonempty sets. Nothing here supplies a simultaneous choice from every nonempty class.
+Recall the background conventions. The axioms of ZF allow pairing, union, power sets, the empty set and an inductive infinite set. Extensionality identifies sets by their members. Separation forms subsets by a formula, and Replacement collects the outputs of a definable functional rule on a set. Foundation permits induction down membership. Choice, added to obtain ZFC, allows selections from set-indexed families of nonempty sets. Nothing here supplies a simultaneous choice from every nonempty class.
 
 Each set x has a rank, the supremum of the successors of the ranks of its members. This recursion is legitimate by Foundation applied to the transitive closure of x. That closure is a set, formed by taking all finite iterations of union starting with a set containing x. Induction gives that x belongs to V at the successor of its rank. Consequently the sets of any one rank are contained in a set.
 
@@ -1731,7 +1740,7 @@ The truth of Foundation inside a structure is not enough to establish its extern
 
 **Proposition 13.2.** If U is countably complete, the class of codes with lifted membership collapses to a transitive class M. The diagonal map followed by that collapse is an elementary map j from V to M.
 
-**Proof.** An infinite descending sequence of codes would admit a sequence of representatives since each code is a nonempty set. Intersect the countably many success sets of consecutive membership tests as in Theorem 7.1. At a single coordinate we get a descending membership sequence of sets, contrary to Foundation applied to the range of that sequence.
+**Proof.** An infinite descending sequence of codes would have a sequence of representatives since each code is a nonempty set. Intersect the countably many success sets of consecutive membership tests as in Theorem 7.1. At a single coordinate we get a descending membership sequence of sets, contrary to Foundation applied to the range of that sequence.
 
 From any fixed point collect its predecessors, then their predecessors, and continue for all finite depths. Each layer is a set by Lemma 13.1, Replacement and Union. Their union together with the original point is a downward closed set. Its relation is well founded by the preceding argument and the equivalence in Chapter 7. It is extensional since no predecessors are omitted. Collapse this set as in Chapter 10. For any two such domains the collapse maps agree on their intersection by the uniqueness argument. Hence the value of a point is independent of the domain used.
 
@@ -1881,15 +1890,51 @@ theorem omitted {D : Type v} (level : D → A) (E : A → A → Prop)
 
 **Exercise 14.1 · Test the parameters.** In the structure with two points and an empty binary relation, describe one point uniquely using a parameter. Explain how a map preserving all formulas can still move that point.
 
+**Hint.** Compare the original parameter with its image under the swap.
+
 **Solution.** Use the formula saying that the input equals the parameter. Take the parameter to be the first point. Interchanging the two points preserves equality and the empty relation. It also preserves every formula by the induction in Chapter 11. The new parameter is the second point, so uniqueness holds at both ends without fixing the original point. The computation in Lemma 14.1 would try to apply uniqueness with two different parameters.
 
-**Exercise 14.2 · A converse that needs care.** A student concludes that no measure on κ in V can belong to the inner model M used above. Justify the conclusion for any measure witnessing measurability of κ in V. It is not enough to repeat that the two models calculate power sets differently.
+The two tests in this calculation are the equality formula with its original parameter and the same formula with the parameter interchanged. Each has a unique solution. The solutions differ.
+-/
+
+theorem movingName (b : Bool) :
+    ((Formula.eq (n := 2) 0 1).holds (fun _ _ : Bool => False)
+      (Fin.cases b (fun _ => false)) ↔ b = false) ∧
+    ((Formula.eq (n := 2) 0 1).holds (fun _ _ : Bool => False)
+      (Fin.cases b (fun _ => true)) ↔ b = true) ∧
+    false ≠ true :=
+  ⟨Iff.rfl, Iff.rfl, by decide⟩
+
+/-!
+**Exercise 14.2 · A missing witness.** Prove that every witness in V to the measurability of the least measurable κ lies outside the corresponding inner model M in the proof of Theorem 14.2. Simply observing that power sets can differ between inner models will not settle the question.
 
 **Hint.** Suppose such a measure belongs to M. First determine what this implies for subsets of κ that it declares large. Then consider their complements.
 
 **Solution.** If U belongs to M, every member of U belongs to M by transitivity. Every subset of κ in V is either a member of U or the complement in κ of a member of U. In the second case Separation in M constructs that complement correctly. Thus all those subsets are in M. The ordinal κ is still an uncountable cardinal there, since a counterexample bijection in M would also be one in V. The ultrafilter tests are now correct in M. For completeness, every internal short sequence is an actual short sequence, and its intersection computed in M is the actual intersection by the bounded membership test. Thus M would recognize U as a witness, a contradiction. This reasoning says nothing about arbitrary ultrafilters which lack the stated completeness or freeness.
 
+Here is the subset calculation in isolation. The predicate inside represents those subsets present in the smaller world. Closure under relative complements and access to every winning set suffice.
+-/
+
+theorem allSubsets (U : Measure A) (inside : (A → Prop) → Prop)
+    (wins : ∀ X, U.large X → inside X)
+    (complement : ∀ X, inside X → inside (fun a => ¬ X a)) :
+    ∀ X, inside X := by
+  classical
+  intro X
+  by_cases big : U.large X
+  · exact wins X big
+  · have h := complement _ (wins _ ((U.neg X).mpr big))
+    have e : (fun a => ¬ ¬ X a) = X := by
+      funext a
+      apply propext
+      exact Classical.not_not
+    rw [e] at h
+    exact h
+
+/-!
 **Exercise 14.3 · Locate a missing level.** In the abstract setting of the last theorem, suppose in addition that every object of the ambient domain belongs to some stage. Derive the contradiction without first choosing a missing object.
+
+**Hint.** Apply the last lemma of Chapter 12 to the transitive part.
 
 **Solution.** For an arbitrary x use a stage containing it. The stage is internal, and transitivity gives membership of x in M. This proves the antecedent of agreement. The old test now forces the new test to succeed at a, contradicting leastness at b. The conclusion uses no induction because stage membership was already given.
 -/
@@ -1904,4 +1949,1116 @@ theorem incompatible {D : Type v} (level : D → A) (E : A → A → Prop)
   exact newLeast.2 a moved ((agree all a).mp old)
 
 end Scott
+
+
+/-!
+# 15. Finding a normal measure
+
+## A map that changes the vote
+
+At the end of Chapter 13 the identity function left us with a small mystery. Its class collapses to an ordinal at least κ and below j κ. For a normal measure that ordinal is exactly κ. If we begin with any witness to measurability, can we rearrange the votes so that the identity lands at the earliest possible place?
+
+To see what rearrangement means, let U be an ultrafilter on I and let g map I into J. Put a rule W on J by declaring a subset B large for W precisely when the set of indices whose g-value belongs to B is large for U. We call W the pushforward of U by g. In the example of a principal vote at 3, mapping a natural number to its parity moves the vote to odd. Every preimage of a set that contains odd contains 3, and every preimage of a set missing odd misses 3.
+
+**Proposition 15.1.** The pushforward is an ultrafilter. It inherits closure under intersections of each size for which U has that closure. It is free exactly when no fiber of g is large.
+
+**Proof.** The preimage of the whole space is the whole space. Preimages preserve inclusions, commute with complements, and turn intersections into intersections of preimages, even for an infinite family. This proves the first two assertions by applying the corresponding laws of U. The preimage of a singleton is the corresponding fiber, proving the last assertion. In particular, pushing by a constant can destroy freeness, despite preserving completeness.
+-/
+
+namespace Measure
+
+universe w
+
+variable {I : Type u} {J : Type v} (U : Measure I)
+
+def push (g : I → J) : Measure J where
+  large B := U.large (fun i => B (g i))
+  full := U.full
+  up h a := U.up (fun i => h (g i)) a
+  meet a b := U.meet a b
+  neg B := U.neg (fun i => B (g i))
+
+theorem pushClosed {K : Type w} (g : I → J) (h : U.ClosedUnder K) :
+    (U.push g).ClosedUnder K :=
+  fun A large => h (fun k i => A k (g i)) large
+
+theorem pushFree (g : I → J) :
+    (U.push g).Free ↔ ∀ a, U.pack g ≠ U.diag a := by
+  constructor
+  · intro free a eq
+    exact free a ((U.samePoint _ _).mp eq)
+  · intro h a fiber
+    exact h a ((U.samePoint _ _).mpr fiber)
+
+/-!
+## Minimal does not mean least
+
+We need a way to find a good function without guessing its values. Call a point of the ultrapower new when it is different from every constant class. Identity provides a new point if U is free. Our plan is to find a new point whose predecessors are all old.
+
+For a relation R and a subset S, an element of S is minimal in S when no element of S lies strictly below it in R. If two isolated points have no arrows, both are minimal, and neither is below the other. To speak of the least element uses additional order structure. The calculation about regressive functions will need minimality alone.
+
+**Lemma 15.2.** For a relation with no infinite descent, every nonempty subset contains a minimal point, assuming choice.
+
+**Proof.** Suppose otherwise. From each member of the subset choose another member below it. The chosen predecessor now defines a function on the subset. Start with any member and iterate the function. At every step we descend, contradicting the hypothesis. Choosing the function before iterating keeps the recursion on the natural numbers entirely ordinary.
+
+The subtype in the proof stores a point together with evidence of membership. In particular the predecessor operation cannot leave the chosen subset. The equality defining the next term of the sequence is built into recursion.
+-/
+
+theorem minimalPoint {A : Type v} {r : A → A → Prop} (wf : NoDescent r)
+    (S : A → Prop) (start : ∃ a, S a) :
+    ∃ a, S a ∧ ∀ b, r b a → ¬ S b := by
+  classical
+  obtain ⟨a, ha⟩ := start
+  apply Classical.byContradiction
+  intro none
+  have lower (x : Subtype S) : ∃ y : Subtype S, r y.val x.val := by
+    apply Classical.byContradiction
+    intro bad
+    exact none ⟨x.val, x.property, fun b h hb => bad ⟨⟨b, hb⟩, h⟩⟩
+  obtain ⟨step, drops⟩ := Classical.skolem.mp lower
+  let chain : Nat → Subtype S := fun n =>
+    Nat.rec (motive := fun _ => Subtype S) ⟨a, ha⟩ (fun _ x => step x) n
+  exact wf (fun n => (chain n).val) (fun n => drops (chain n))
+
+/-!
+## Replacing the identity
+
+**Theorem 15.3 · Normalization.** Let U be a free, countably complete ultrafilter on I. Let r be a relation on I with no infinite descent. Some function g from I to I pushes U to a free ultrafilter satisfying diagonal intersection for r.
+
+**Proof.** Chapter 7 transfers absence of infinite descent to the lifted relation on the ultrapower of I. Apply Lemma 15.2 to the new points. Choose a representative g of a minimal new point. By Proposition 15.1 its pushforward W is free.
+
+Let f point strictly backward on a W-large set. Translate this statement into the language of U. For a U-large set of indices i, the point f applied to g i is below g i. Thus the class of the composite lies below the class of g. By minimality it is old. Consequently on a U-large set this composite has some fixed value a. The definition of W translates that back to saying that f has value a on a W-large set. We have proved pressing down. The equivalence in Chapter 4 gives diagonal intersection.
+
+Notice where completeness was spent. It supplied the minimal new point. After that single use, the proof consists entirely of changing between three descriptions of the same large sets.
+-/
+
+theorem normalize (r : I → I → Prop) (ground : NoDescent r)
+    (free : U.Free) (countable : U.ClosedUnder Nat) :
+    ∃ g : I → I, (U.push g).Free ∧ (U.push g).Diagonal r := by
+  classical
+  let fresh := fun z : U.Power I => ∀ a : I, z ≠ U.diag a
+  have start : ∃ z, fresh z := ⟨U.pack (fun i => i), U.identityIsNew free⟩
+  obtain ⟨z, hz, minimal⟩ :=
+    minimalPoint (U.descentTransfer countable ground) fresh start
+  obtain ⟨g, rfl⟩ := U.representative z
+  refine ⟨g, (U.pushFree g).mpr hz, (U.push g).diagonalOfPress ?_⟩
+  intro f reg
+  have below : U.liftRel r (U.pack (fun i => f (g i))) (U.pack g) :=
+    (U.relationTest r _ _).mpr reg
+  apply Classical.byContradiction
+  intro noFiber
+  apply minimal _ below
+  intro a eq
+  exact noFiber ⟨a, (U.samePoint _ _).mp eq⟩
+
+/-!
+## From uncountability to countable completeness
+
+**Corollary 15.4.** Every measurable cardinal carries a normal measure.
+
+**Proof.** Apply Theorem 15.3 with the ordinal order. The natural numbers have smaller cardinality by uncountability, so the starting measure is countably complete. The new measure is free and normal, and it remains κ-complete by Proposition 15.1. This proves the conclusion without assuming that a given witness was normal.
+
+For the type formulation we lift the natural numbers to the same universe as I. This merely changes their type label. If there were an injection into the lifted copy, forgetting the label would give an injection into the natural numbers. For an intersection indexed by natural numbers, put the same sets at the corresponding lifted indices, apply completeness there, and read off the result.
+-/
+
+theorem countableOfData (data : U.MeasurableData) : U.ClosedUnder Nat := by
+  have small : Small I (ULift.{u} Nat) := by
+    intro f inj
+    apply data.uncountable (fun i => (f i).down)
+    intro a b h
+    exact inj (ULift.ext h)
+  intro A big
+  have h := data.complete _ small (fun n => A n.down) (fun n => big n.down)
+  exact U.up (fun _ all n => all ⟨n⟩) h
+
+theorem normalWitness (data : U.MeasurableData)
+    (r : I → I → Prop) (ground : NoDescent r) :
+    ∃ g : I → I, (U.push g).MeasurableData ∧ (U.push g).Diagonal r := by
+  obtain ⟨g, free, normal⟩ :=
+    U.normalize r ground data.free (U.countableOfData data)
+  exact ⟨g, ⟨data.uncountable, free,
+    fun _ small => U.pushClosed g (data.complete _ small)⟩, normal⟩
+
+
+/-!
+## Exercises with solutions
+
+**Exercise 15.1 · Losing the index.** Give an index map for which pushing the measure forward would destroy freeness. What happens if the representative is changed on a small set?
+
+**Hint.** Try a map with a one-point range. Decide whether the vote can detect the exceptional indices.
+
+**Solution.** Map every index to a fixed a. The singleton of a has the whole domain as preimage, so its pushforward is principal. Changing the values on a small set does not help. Each preimage agrees with the original preimage off that set, so it receives the same vote by the replacement rule of Chapter 1. More generally the pushforward depends only on the class of the function.
+-/
+
+theorem samePush (g h : I → J) (eq : U.pack g = U.pack h) (B : J → Prop) :
+    (U.push g).large B ↔ (U.push h).large B :=
+  U.replaceOn ((U.samePoint _ _).mp eq) (fun _ e => by rw [e])
+
+/-!
+**Exercise 15.2 · A measure that needs no change.** Assume U is free and normal. Show that the identity class is already minimal among new points. Does this show it is the unique minimal point for every relation r?
+
+**Hint.** Translate an arrow into the identity class back into a comparison at individual indices.
+
+**Solution.** A predecessor is represented by some f regressive on a large set. Normality makes f constant on a large set, so it is old. The identity class is new by freeness. For the empty relation every point is minimal. In that case take a free ultrafilter on the natural numbers as given. Both identity and successor have singleton or empty fibers and hence give new points. They never agree, so they give distinct ones. The relation, not the cardinality of the underlying set, is responsible for the failure of uniqueness.
+-/
+
+theorem identityMinimal (r : I → I → Prop) (d : U.Diagonal r)
+    (z : U.Power I) (below : U.liftRel r z (U.pack (fun i => i))) :
+    ∃ a, z = U.diag a := by
+  obtain ⟨f, rfl⟩ := U.representative z
+  obtain ⟨a, ha⟩ := U.pressOfDiagonal d f ((U.relationTest r _ _).mp below)
+  exact ⟨a, (U.samePoint _ _).mpr ha⟩
+
+/-!
+# 16. Two ultrapowers and one comparison
+
+## The arrow goes backward
+
+Normalization produced a second ultrafilter. What became of the elementary map attached to the first one? We can answer without choosing collapse maps and without mentioning ordinals. Fix a nonempty structure A with a binary relation E. Let g send I to J and let W be the pushforward of U by g.
+
+A point of the ultrapower by W has a representative f from J to A. To get a point of the ultrapower by U, precompose f with g. The resulting function sends i to f applied to g i. Denote the induced map on classes by k. It goes from the W structure to the U structure, in the direction opposite to the map on indices.
+
+For example, let g read only the first coordinate of a pair. A row indexed by first coordinates becomes an array which is constant across each row of fixed first coordinate. This may seem to leave out much of the original array space. The actual question is how much survives after identifying arrays that agree on a large set.
+
+**Proposition 16.1.** The map k is well defined and injective. It sends the diagonal copy of each object to its diagonal copy and the identity class on J to the class of g.
+
+**Proof.** Two functions f and h agree on a W-large set exactly when the preimage of their agreement set is U-large. That preimage is the agreement set of the composites. The forward implication makes k well defined and the reverse proves injectivity. Precomposing a constant leaves the value unchanged. Precomposing the identity returns g.
+-/
+
+variable {A : Type w}
+
+def factor (g : I → J) : (U.push g).Power A → U.Power A :=
+  Quotient.lift (fun f => U.pack (fun i => f (g i))) (by
+    intro f h e
+    exact (U.samePoint _ _).mpr e)
+
+theorem factorRow (g : I → J) (f : J → A) :
+    U.factor g ((U.push g).pack f) = U.pack (fun i => f (g i)) := rfl
+
+theorem factorInjective (g : I → J) :
+    Function.Injective (U.factor (A := A) g) := by
+  intro x y eq
+  obtain ⟨f, rfl⟩ := (U.push g).representative x
+  obtain ⟨h, rfl⟩ := (U.push g).representative y
+  rw [factorRow, factorRow] at eq
+  exact ((U.push g).samePoint f h).mpr ((U.samePoint _ _).mp eq)
+
+theorem factorDiagonal (g : I → J) (a : A) :
+    U.factor g ((U.push g).diag a) = U.diag a := rfl
+
+theorem factorSeed (g : I → J) :
+    U.factor g ((U.push g).pack (fun j => j)) = U.pack g := rfl
+
+/-!
+## All formulas, including those with witnesses
+
+**Theorem 16.2.** The comparison k is elementary for the language of Chapter 8.
+
+**Proof.** Choose a representing function for every entry of a finite tuple in the W ultrapower. For a fixed formula let B consist of all j in J where the formula holds of the column at j. By Łoś's theorem the formula holds of the tuple precisely when B is W-large. The columns for the image tuple at indices i are the original columns at g i. Consequently the success set for the image tuple is precisely the preimage of B. It is U-large exactly when B is W-large. Apply Łoś's theorem once more, this time in the U ultrapower.
+
+In particular, if a witness exists on the U side for parameters in the image of k, a witness can be found in the image. This does not require pulling back the particular witness first presented to us. The distinction matters whenever k misses a point.
+-/
+
+theorem factorElementary {n : Nat} (g : I → J) (E : A → A → Prop)
+    (d : A) (p : Formula n) (t : Fin n → (U.push g).Power A) :
+    p.holds (U.liftRel E) (fun a => U.factor g (t a)) ↔
+      p.holds ((U.push g).liftRel E) t := by
+  obtain ⟨s, hs⟩ := Classical.skolem.mp (fun a => (U.push g).representative (t a))
+  have eq : (U.push g).classes s = t := funext hs
+  rw [← eq]
+  exact (U.los E d p (fun a i => s a (g i))).trans
+    (((U.push g).los E d p s).symm)
+
+/-!
+## Exactly when information is lost
+
+A left inverse of g is a function h from J to I with h applied to g i equal to i. For a left inverse modulo U we require this equality only on a U-large set.
+
+**Theorem 16.3.** The following conditions are equivalent. First, the comparison on the domain I reaches the identity class. Second, g has a left inverse modulo U. Third, g is injective on some U-large set. When these conditions hold the comparison is onto for every domain A.
+
+**Proof.** Reaching the identity means some h from J to I has composite with g equal to the identity on a large set, exactly the second condition. On that set the equality of two g-values forces equality of the original indices after application of h. This gives the third condition.
+
+Conversely, suppose g is injective on a large set S. For each value in its image on S, return its unique preimage there. Elsewhere return a fixed point of S, which exists because S is large. This supplies a left inverse modulo U, and therefore a preimage for the identity class. For an arbitrary function f on I, take the class of the function on J sending j to f applied to h j. Its image under the comparison agrees with f wherever h undoes g, so it represents precisely the desired point.
+
+A useful feature of this proof is that the test uses one carefully chosen point in one ultrapower. Surjectivity everywhere follows from that test.
+-/
+
+def Undo (g : I → J) : Prop := ∃ h : J → I, U.large (fun i => h (g i) = i)
+
+def Thin (g : I → J) : Prop :=
+  ∃ S, U.large S ∧ ∀ a b, S a → S b → g a = g b → a = b
+
+theorem reachesIdentity (g : I → J) :
+    (∃ z, U.factor g z = U.pack (fun i => i)) ↔ U.Undo g := by
+  constructor
+  · rintro ⟨z, eq⟩
+    obtain ⟨h, rfl⟩ := (U.push g).representative z
+    rw [factorRow] at eq
+    exact ⟨h, (U.samePoint _ _).mp eq⟩
+  · rintro ⟨h, good⟩
+    exact ⟨(U.push g).pack h, (U.samePoint _ _).mpr good⟩
+
+theorem undoIffThin (g : I → J) : U.Undo g ↔ U.Thin g := by
+  classical
+  constructor
+  · rintro ⟨h, good⟩
+    exact ⟨_, good, fun _ _ ha hb e => ha.symm.trans ((congrArg h e).trans hb)⟩
+  · rintro ⟨S, big, inj⟩
+    obtain ⟨d, _⟩ := U.hasPoint big
+    let h (j : J) := if e : ∃ a, S a ∧ g a = j then e.choose else d
+    refine ⟨h, U.up ?_ big⟩
+    intro i si
+    have ex : ∃ a, S a ∧ g a = g i := ⟨i, si, rfl⟩
+    unfold h
+    rw [dite_eq_left ex]
+    exact inj _ _ ex.choose_spec.1 si ex.choose_spec.2
+
+theorem ontoFactor (g : I → J) (undo : U.Undo g) (x : U.Power A) :
+    ∃ z, U.factor g z = x := by
+  obtain ⟨f, rfl⟩ := U.representative x
+  obtain ⟨h, good⟩ := undo
+  refine ⟨(U.push g).pack (fun j => f (h j)), ?_⟩
+  rw [factorRow]
+  exact (U.samePoint _ _).mpr (U.up (fun _ e => congrArg f e) good)
+
+
+/-!
+## Exercises with solutions
+
+**Exercise 16.1 · A missing point.** Suppose U is free and g is constant with value a. Describe the range of k on the domain I and give a point outside that range.
+
+**Hint.** What remains of a function after precomposition with a constant?
+
+**Solution.** Every composite has constant value f a, so every image point is old. Every old point is hit by a constant row. The identity class is new because all its fibers are singletons. It therefore lies outside the range. For a principal starting vote the last argument would fail.
+-/
+
+theorem constantMiss (free : U.Free) (a : J)
+    (z : (U.push (fun _ => a)).Power I) :
+    U.factor (fun _ => a) z ≠ U.pack (fun i => i) := by
+  obtain ⟨f, rfl⟩ := (U.push (fun _ => a)).representative z
+  exact (U.identityIsNew free (f a)).symm
+
+/-!
+**Exercise 16.2 · A dichotomy for normal measures.** Let U be normal for a strict linear order. Show that every function g on the indices is either constant on a large set or injective on a large set. Deduce that a free pushforward gives a surjective comparison on every domain. Could the two alternatives both hold for a free U?
+
+**Hint.** Color a pair according to whether the two values of g agree. The order is used to compare any two distinct indices.
+
+**Solution.** Chapter 4 supplies a large homogeneous set H. If the common color is agreement, choose a point a of H. Every member of H either equals a or is comparable with a in one direction, so its value equals g a. Otherwise two distinct points of H cannot share a value, since the earlier and later points would then receive the agreement color. This proves the dichotomy. The first outcome makes the pushforward principal. For a free pushforward the second outcome must hold and Theorem 16.3 applies.
+
+If both outcomes held, intersect the two large sets. The intersection is large but has at most one point. Taking a point in it, upward closure would make that singleton large, contrary to freeness. The proof below assumes only that distinct points can be compared in at least one direction.
+-/
+
+theorem constantOrThin (r : I → I → Prop) (d : U.Diagonal r)
+    (compare : ∀ a b, a = b ∨ r a b ∨ r b a) (g : I → J) :
+    (∃ j, U.large (fun i => g i = j)) ∨ U.Thin g := by
+  classical
+  obtain ⟨H, big, color, same⟩ :=
+    U.homogeneousPairs d (fun a b => g a = g b)
+  by_cases c : color
+  · obtain ⟨a, ha⟩ := U.hasPoint big
+    left
+    refine ⟨g a, U.up ?_ big⟩
+    intro b hb
+    rcases compare b a with e | h | h
+    · exact congrArg g e
+    · exact (same b a hb ha h).mpr c
+    · exact ((same a b ha hb h).mpr c).symm
+  · right
+    refine ⟨H, big, ?_⟩
+    intro a b ha hb eq
+    rcases compare a b with e | h | h
+    · exact e
+    · exact False.elim (c ((same a b ha hb h).mp eq))
+    · exact False.elim (c ((same b a hb ha h).mp eq.symm))
+
+theorem normalFactorOnto (r : I → I → Prop) (d : U.Diagonal r)
+    (compare : ∀ a b, a = b ∨ r a b ∨ r b a) (g : I → J)
+    (free : (U.push g).Free) (x : U.Power A) :
+    ∃ z, U.factor g z = x := by
+  rcases U.constantOrThin r d compare g with ⟨j, fiber⟩ | thin
+  · exact False.elim (free j fiber)
+  · exact U.ontoFactor g ((U.undoIffThin g).mpr thin) x
+
+/-!
+**Exercise 16.3 · Two successive changes of index.** Push first along g from I to J and then along h from J to K. Compare the two resulting maps on ultrapowers with the comparison for the composite.
+
+**Hint.** Take the preimage of a single test set in two steps, then repeat with one representative.
+
+**Solution.** A subset of K is large after the two changes exactly when its preimage under h has large preimage under g. This is the preimage under the composite. For a representative f on K, both ways of moving back produce the function sending i to f applied to h applied to g i. The order of the two comparison maps reverses the order of the index maps. This explains why keeping track of source and target mattered throughout the chapter.
+-/
+
+theorem twoChanges {K : Type v} (g : I → J) (h : J → K)
+    (x : ((U.push g).push h).Power A) :
+    U.factor g ((U.push g).factor h x) = U.factor (fun i => h (g i)) x := by
+  obtain ⟨f, rfl⟩ := ((U.push g).push h).representative x
+  rfl
+
+
+/-!
+# 17. Taking two votes in succession
+
+## Rows before columns
+
+Chapter 16 left open a natural question about a projection. If the index consists of a pair and we remember only one coordinate, is the lost coordinate really lost in the ultrapower? To answer we need an ultrafilter on pairs. There is a particularly useful construction in which we can see exactly what each coordinate contributes.
+
+Take ultrafilters U on I and W on J. To test a subset S of the Cartesian product, first fix i and ask W whether the row of j with the pair (i,j) in S is large. Collect the rows receiving a yes. If this collection is large for U, declare S large. Call the resulting rule the ordered product of U and W, with U outside. It is also called the Fubini product. Thinking of the large-set test as a quantifier, we have put one quantifier inside another.
+
+Suppose first U is principal at i₀. The decision reduces to the decision of W on row i₀. If instead W is principal at j₀, only the column j₀ matters. With both principal we test just the pair (i₀,j₀). It is tempting to conclude from these examples that voting by columns first will always produce the same result. Infinite index sets have a surprise in store.
+
+**Proposition 17.1.** The ordered product is an ultrafilter. Its projections recover the two original ultrafilters.
+
+**Proof.** Every row of the whole space wins. Increasing the tested subset increases every row, so the set of winning rows can only grow. In an intersection a row wins exactly when both original rows win. Apply the same intersection law to the outer vote. Complementing the subset reverses every row vote, and complementing the collection of winning rows reverses the outer vote.
+
+A test restricted to the first coordinate gives either a full or an empty row for each i, according to the truth of the test at i. The outer vote is therefore exactly U applied to that test. A test restricted to the second coordinate gives the same row for every i. Its inner answer survives the outer vote unchanged.
+-/
+
+def product (W : Measure J) : Measure (I × J) where
+  large S := U.large (fun i => W.large (fun j => S (i,j)))
+  full := (U.constant _).mpr W.full
+  up h a := U.up (fun i hi => W.up (fun j => h (i,j)) hi) a
+  meet a b := U.up (fun _ h => W.meet h.1 h.2) (U.meet a b)
+  neg S := by
+    change U.large (fun i => W.large (fun j => ¬ S (i,j))) ↔
+      ¬ U.large (fun i => W.large (fun j => S (i,j)))
+    simp only [W.neg, U.neg]
+
+theorem firstVote (W : Measure J) (S : I → Prop) :
+    ((U.product W).push Prod.fst).large S ↔ U.large S := by
+  change U.large (fun i => W.large (fun _ => S i)) ↔ U.large S
+  simp only [W.constant]
+
+theorem secondVote (W : Measure J) (S : J → Prop) :
+    ((U.product W).push Prod.snd).large S ↔ W.large S :=
+  U.constant (W.large S)
+
+/-!
+## How much completeness survives?
+
+**Theorem 17.2.** For each index set K, the product is closed under K-indexed intersections if and only if both factors are.
+
+**Proof.** Push a closed product along either projection and use Chapter 15 and Proposition 17.1. For the converse let each of the given sets win the product vote. For each test, the rows winning that test form a U-large set. By closure of U we can restrict to a single U-large set of rows on which every test wins. Within each such row, apply closure of W to the columns. The intersection wins there, and hence on a U-large set of rows. This is exactly a product vote for the intersection.
+
+The order of these two uses of completeness is important. We did not demand that one collection of columns work simultaneously for every winning row. Each row can keep its own large subset of columns.
+-/
+
+theorem productClosed (W : Measure J) (K : Type w) :
+    (U.product W).ClosedUnder K ↔ U.ClosedUnder K ∧ W.ClosedUnder K := by
+  constructor
+  · intro h
+    constructor
+    · intro B big
+      exact (U.firstVote W _).mp
+        ((U.product W).pushClosed Prod.fst h B
+          (fun k => (U.firstVote W _).mpr (big k)))
+    · intro B big
+      exact (U.secondVote W _).mp
+        ((U.product W).pushClosed Prod.snd h B
+          (fun k => (U.secondVote W _).mpr (big k)))
+  · rintro ⟨outer, inner⟩ B big
+    have rows := outer (fun k i => W.large (fun j => B k (i,j))) big
+    exact U.up (fun i hi => inner (fun k j => B k (i,j)) hi) rows
+
+/-!
+## A triangle that distinguishes the order
+
+Let the two factors now be the same free κ-complete measure on a measurable cardinal κ. Take the subset of the square where the first coordinate is strictly below the second. Every row contains a final segment and wins. Each column is a bounded initial segment and loses. The two possible orders of voting give opposite answers.
+
+**Proposition 17.3.** Suppose r is an asymmetric relation and for each i the set of j with r i j is large. The product of U with itself declares the relation large and its transpose small.
+
+**Proof.** All rows win by assumption. In the transposed test each row is disjoint from the corresponding original row by asymmetry. No such row can win. Equivalently the entire transposed set lies in the complement of an already winning set. For the ordinal order the assumption follows from uniformity, since the complement of a final segment has smaller cardinality.
+-/
+
+theorem triangle (r : I → I → Prop) (tails : ∀ i, U.large (r i))
+    (asym : ∀ i j, r i j → ¬ r j i) :
+    (U.product U).large (fun z => r z.1 z.2) ∧
+      ¬ (U.product U).large (fun z => r z.2 z.1) := by
+  have front : (U.product U).large (fun z => r z.1 z.2) :=
+    U.up (fun i _ => tails i) U.full
+  refine ⟨front, ?_⟩
+  intro back
+  obtain ⟨z, h, k⟩ := (U.product U).hasPoint ((U.product U).meet front back)
+  exact asym _ _ h k
+
+/-!
+## When can the order be reversed?
+
+**Theorem 17.4.** If U is closed under intersections indexed by J, the two orders of voting agree for every subset of I times J. No completeness assumption on W beyond the ultrafilter laws is required.
+
+**Proof.** For a test S mark a column j when U declares that column large. The simultaneous decisions of Proposition 3.2 give a U-large set of rows matching this entire pattern. On those rows the answer of W is fixed. It is precisely the answer of W on the set of marked columns. The outer vote of U therefore returns that answer, which is also obtained by testing columns with U first.
+
+For instance, a countably complete vote on one axis commutes with an arbitrary vote on an axis indexed by the natural numbers. In the triangular counterexample both axes have size κ. Closure at that particular size is exactly what Exercise 2.1 ruled out.
+-/
+
+theorem commute (W : Measure J) (h : U.ClosedUnder J) (S : I × J → Prop) :
+    (U.product W).large S ↔ (W.product U).large (fun z => S (z.2,z.1)) := by
+  let pattern := fun j => U.large (fun i => S (i,j))
+  have good : U.large (fun i => ∀ j, S (i,j) ↔ pattern j) :=
+    h _ (fun j => U.agreesWithVote (fun i => S (i,j)))
+  change U.large (fun i => W.large (fun j => S (i,j))) ↔ W.large pattern
+  refine Iff.trans (U.replaceOn good ?_) (U.constant (W.large pattern))
+  intro i hi
+  exact W.replaceOn W.full (fun j _ => hi j)
+
+/-!
+## Exercises with solutions
+
+**Exercise 17.1 · An invisible graph.** Assume W is free. Prove that the graph of any function from I into J is small in the product. Deduce that the comparison obtained from the first projection misses the class of the second projection on the domain J.
+
+**Hint.** Describe a representative in the range of that comparison without using the word quotient.
+
+**Solution.** The graph has exactly one point in each row, so every row loses. An image representative must depend on the first coordinate alone. If its value is f i, the set where it agrees with the second projection is the graph of f. That set is small, ruling out equality of classes. Thus even a surjective map on index sets may induce a comparison missing a point.
+-/
+
+theorem graphSmall (W : Measure J) (free : W.Free) (f : I → J) :
+    ¬ (U.product W).large (fun z => z.2 = f z.1) := by
+  intro big
+  obtain ⟨i, row⟩ := U.hasPoint (A := fun i => W.large (fun j => j = f i)) big
+  exact free _ row
+
+theorem lostCoordinate (W : Measure J) (free : W.Free)
+    (z : ((U.product W).push Prod.fst).Power J) :
+    (U.product W).factor Prod.fst z ≠ (U.product W).pack Prod.snd := by
+  obtain ⟨f, rfl⟩ := ((U.product W).push Prod.fst).representative z
+  rw [factorRow]
+  intro eq
+  exact U.graphSmall W free f (((U.product W).samePoint _ _).mp eq.symm)
+
+/-!
+**Exercise 17.2 · Recovering a column.** If W is principal at b, show that the first projection comparison is onto on every domain. Identify a left inverse modulo the product.
+
+**Hint.** Send a first coordinate back to the one pair whose second coordinate is b.
+
+**Solution.** The proposed map returns (i,b). Its composite after projection agrees with the identity throughout the column with second coordinate b. The product declares that column large by Proposition 17.1. Hence the projection has a left inverse modulo the product. Theorem 16.3 gives surjectivity. Together with Exercise 17.1 this gives an exact criterion, since an ultrafilter which is not free contains a singleton.
+-/
+
+theorem regainCoordinate (W : Measure J) (b : J) (point : W.large (fun j => j = b))
+    (x : (U.product W).Power A) :
+    ∃ z, (U.product W).factor Prod.fst z = x := by
+  apply (U.product W).ontoFactor
+  refine ⟨fun i => (i,b), ?_⟩
+  have col := (U.secondVote W (fun j => j = b)).mpr point
+  exact (U.product W).up (fun z h => Prod.ext rfl (Eq.symm h)) col
+
+
+/-!
+# 18. Reading a product as an iteration
+
+## Two descriptions of the same array
+
+Start with a structure A carrying a binary relation E. There are now two ways to use our pair of ultrafilters. We may form the ultrapower on the whole grid by the product of U with W. Or we may first take the ultrapower by W and use the resulting structure as the domain for an ultrapower by U. To see why these yield the same structure, imagine a spreadsheet with entries in A. The first construction regards the spreadsheet as one function. The second regards it as a list of rows, each already considered up to W-agreement.
+
+One subtlety deserves attention. Two spreadsheets can agree on a large set without having a large rectangle of agreement. Take the triangle of Chapter 17. It is large. Yet no rectangle with both sides large can be contained in it. A point in the intersection of the two sides would put a diagonal pair into the rectangle. The correct test permits the large set of columns to change with the row.
+
+**Lemma 18.1 · The row test.** Two arrays represent the same point of the product ultrapower exactly when the functions assigning to each row its W-class represent the same point of the iterated ultrapower.
+
+**Proof.** Equality of the two points on the right requires a U-large set of indices where the two row classes are equal. At a fixed index i, equality of the rows as classes requires a W-large set of columns where the two entries agree. The combination of these two tests is precisely the definition of product largeness for the set of agreeing pairs.
+
+The code uses the name rows for this intermediate function. The statement of the lemma compares equality before and after taking classes twice.
+-/
+
+def rows (W : Measure J) (f : I × J → A) : I → W.Power A :=
+  fun i => W.pack (fun j => f (i,j))
+
+theorem rowTest (W : Measure J) (f h : I × J → A) :
+    (U.product W).pack f = (U.product W).pack h ↔
+      U.pack (rows W f) = U.pack (rows W h) := by
+  rw [(U.product W).samePoint, U.samePoint]
+  exact U.replaceOn U.full (fun i _ => (W.samePoint _ _).symm)
+
+/-!
+## The comparison is a bijection
+
+**Proposition 18.2.** Sending an array class to the class of its row classes defines a bijection from the product ultrapower to the iterated ultrapower.
+
+**Proof.** Lemma 18.1 gives well-definedness in one direction and injectivity in the other. For surjectivity take a point on the iterated side. Choose a representative s assigning a W-class to each i. For each i choose a function representing s i. Now assemble one array by taking its entry at (i,j) to be the value at j of the chosen function at i. Its row classes are precisely the values of s. Thus its image is the given point.
+
+This is a useful place to audit choice. Selecting a representative for one specified point uses the definition of the quotient. Selecting representatives simultaneously for all the rows uses choice for an I-indexed family. We neither specify a canonical selection nor need one for the definition of the forward map.
+-/
+
+def byRows (W : Measure J) : (U.product W).Power A → U.Power (W.Power A) :=
+  Quotient.lift (fun f => U.pack (rows W f)) (by
+    intro f h e
+    exact (U.rowTest W f h).mp (((U.product W).samePoint f h).mpr e))
+
+theorem byRowsPack (W : Measure J) (f : I × J → A) :
+    U.byRows W ((U.product W).pack f) = U.pack (rows W f) := rfl
+
+theorem rowsInjective (W : Measure J) :
+    Function.Injective (U.byRows (A := A) W) := by
+  intro x y h
+  obtain ⟨f, rfl⟩ := (U.product W).representative x
+  obtain ⟨g, rfl⟩ := (U.product W).representative y
+  exact (U.rowTest W f g).mpr h
+
+theorem rowsOnto (W : Measure J) (z : U.Power (W.Power A)) :
+    ∃ x, U.byRows W x = z := by
+  obtain ⟨s, rfl⟩ := U.representative z
+  obtain ⟨f, hf⟩ := Classical.skolem.mp (fun i => W.representative (s i))
+  refine ⟨(U.product W).pack (fun z => f z.1 z.2), ?_⟩
+  rw [byRowsPack]
+  exact congrArg U.pack (funext hf)
+
+/-!
+## Transport of the structure
+
+**Theorem 18.3.** The bijection of Proposition 18.2 is an isomorphism for the indicated lifted relations. Under it, the diagonal map for the product becomes the diagonal into the W ultrapower followed by the diagonal into the U ultrapower of that structure.
+
+**Proof.** Choose representatives f and h on the grid. In the iterated structure their images are related when, on a U-large set of rows, the row of f is related to the row of h in the W ultrapower. At each such row, the set of columns whose entries satisfy E must be W-large. This is the product test for E on the grid. For a constant array every row has the same constant class. Its image is therefore constant with that class as its value.
+
+By the isomorphism argument of Chapter 11 all formulas have matching truth values at corresponding tuples. In the formal proof the comparison of relations reduces to the definitions after choosing representatives. The short proof is an advantage of keeping both votes in their original order.
+-/
+
+theorem rowsRelation (W : Measure J) (E : A → A → Prop)
+    (x y : (U.product W).Power A) :
+    U.liftRel (W.liftRel E) (U.byRows W x) (U.byRows W y) ↔
+      (U.product W).liftRel E x y := by
+  obtain ⟨f, rfl⟩ := (U.product W).representative x
+  obtain ⟨g, rfl⟩ := (U.product W).representative y
+  exact Iff.rfl
+
+theorem rowsDiagonal (W : Measure J) (a : A) :
+    U.byRows W ((U.product W).diag a) = U.diag (W.diag a) := rfl
+
+/-!
+## What the iteration does and does not say
+
+Our second step takes all functions from I to the first ultrapower that are available in the surrounding universe. In the theory of inner models a different instruction often occurs. The second ultrapower is formed inside the first model, using a measure belonging to that model and only the functions that model contains. The distinction affects the domain, the measure and the proof of well-foundedness. No identification of these two instructions has been assumed here.
+
+One conclusion does transfer immediately to the external construction. If both measures are countably complete and the original relation has no infinite descent, the iterated relation has none either. Apply Theorem 7.1 first to W and then to U. Alternatively apply Theorem 17.2 with the natural numbers, transfer absence of descent to the product and use the isomorphism. In both arguments the two levels of completeness are visible.
+-/
+
+theorem twoSteps (W : Measure J) (hu : U.ClosedUnder Nat)
+    (hw : W.ClosedUnder Nat) (E : A → A → Prop) (base : NoDescent E) :
+    NoDescent (U.liftRel (W.liftRel E)) :=
+  U.descentTransfer hu (W.descentTransfer hw base)
+
+/-!
+## Exercises with solutions
+
+**Exercise 18.1 · Two surviving parameters.** In the grid with both axes I and both measures U, locate the two coordinate classes after applying the row map. Which one is constant as an outer class?
+
+**Hint.** Freeze the first index i and write down the two resulting rows.
+
+**Solution.** The first projection gives the constant row i. Its image assigns to i the old point named by i in the inner ultrapower. The second projection gives the identity row regardless of i. Its image is the outer constant whose value is the inner identity class. If U is free, the first image is not outer constant. Its representing function is injective by Proposition 5.2, and every fiber of an injection is empty or a singleton.
+-/
+
+theorem firstRows :
+    U.byRows U ((U.product U).pack Prod.fst) =
+      U.pack (fun i => U.diag i) := rfl
+
+theorem secondRows :
+    U.byRows U ((U.product U).pack Prod.snd) =
+      U.diag (U.pack (fun i => i)) := rfl
+
+theorem varyingRows (free : U.Free) (a : U.Power I) :
+    U.pack (fun i => U.diag i) ≠ U.diag a := by
+  intro h
+  have big := (U.samePoint (fun i => U.diag i) (fun _ => a)).mp h
+  obtain ⟨i, hi⟩ := U.hasPoint big
+  exact free i (U.up (fun _ hj => U.diagInjective (hj.trans hi.symm)) big)
+
+/-!
+**Exercise 18.2 · Reordering the two steps.** If U is closed under J-indexed intersections, show that transposing arrays gives an isomorphism between the product structures formed in the two orders. Which part of the proof breaks in the triangular example?
+
+**Hint.** Test equality of arrays and the relation on arrays separately, using Theorem 17.4 twice.
+
+**Solution.** The agreement set of transposed arrays is the transpose of their agreement set. By commutation the two receive the same vote. This gives well-definedness and injectivity. Every array in the opposite order has a preimage by transposing it, so the map is onto. The same vote computation on the set of pairs whose entries are related shows preservation and reflection of the lifted relation.
+
+For the triangle, choose two arrays of zeros and ones. Let one be constantly zero and let the other be zero exactly on the triangle. They agree in the original product. Their transposes disagree on a large set, so transposition does not even define a map on classes in that case. The counterexample concerns this proposed map. It does not rule out a different isomorphism.
+-/
+
+def turn (W : Measure J) (h : U.ClosedUnder J) :
+    (U.product W).Power A → (W.product U).Power A :=
+  Quotient.lift (fun f => (W.product U).pack (fun z => f (z.2,z.1))) (by
+    intro f g he
+    exact ((W.product U).samePoint _ _).mpr
+      ((U.commute W h (fun z => f z = g z)).mp he))
+
+theorem turnInjective (W : Measure J) (h : U.ClosedUnder J) :
+    Function.Injective (U.turn (A := A) W h) := by
+  intro x y eq
+  obtain ⟨f, rfl⟩ := (U.product W).representative x
+  obtain ⟨g, rfl⟩ := (U.product W).representative y
+  exact ((U.product W).samePoint f g).mpr
+    ((U.commute W h (fun z => f z = g z)).mpr
+      (((W.product U).samePoint (fun z => f (z.2,z.1))
+        (fun z => g (z.2,z.1))).mp eq))
+
+theorem turnOnto (W : Measure J) (h : U.ClosedUnder J)
+    (z : (W.product U).Power A) : ∃ x, U.turn W h x = z := by
+  obtain ⟨f, rfl⟩ := (W.product U).representative z
+  exact ⟨(U.product W).pack (fun z => f (z.2,z.1)), rfl⟩
+
+theorem turnRelation (W : Measure J) (h : U.ClosedUnder J)
+    (E : A → A → Prop) (x y : (U.product W).Power A) :
+    (W.product U).liftRel E (U.turn W h x) (U.turn W h y) ↔
+      (U.product W).liftRel E x y := by
+  obtain ⟨f, rfl⟩ := (U.product W).representative x
+  obtain ⟨g, rfl⟩ := (U.product W).representative y
+  exact (U.commute W h (fun z => E (f z) (g z))).symm
+
+
+/-!
+# 19. What a normal measure must see
+
+## The difference between frequent and unavoidable
+
+We have spent two chapters combining ultrafilters. Return now to a single normal measure on an uncountable cardinal κ. How much can we say about its large sets without knowing which normal measure was chosen? One answer comes from a notion of largeness defined entirely by the order on κ.
+
+A subset C of κ is unbounded when there is a member of C strictly above any prescribed bound below κ. Say a nonzero ordinal δ below κ is a limit point of C if for every β below δ there is a member of C strictly between β and δ. Such a δ cannot be a successor. We call C closed in κ if all its limit points below κ are members. A closed unbounded subset is called a club. A subset S of κ is stationary if it meets every club.
+
+For example, the ordinals above a fixed bound form a club. Their limit points are above the bound too. The set of successor ordinals is unbounded, but it misses the club of nonzero limit ordinals. To see that this last club is unbounded when κ is regular and uncountable, start above any given bound and take successive successors countably many times. Their supremum is below κ by regularity, and is a nonzero limit. Closedness follows because a limit point is itself a nonzero limit. Thus meeting every tail and meeting every club are genuinely different demands.
+
+## Closing an ordinal under a function
+
+For a function f from κ to κ, say that δ is closed under f if f sends every ordinal below δ to an ordinal below δ. The value of f at δ is deliberately left unrestricted.
+
+**Lemma 19.1.** Suppose U is normal and every upper tail is large. For every function f the set of δ closed under f is large.
+
+**Proof.** For each β require the eventual index to lie above f β. This is a large set by the tail hypothesis. The diagonal intersection imposes at δ exactly those requirements indexed by β below δ. This is the closure condition. Normality gives the result.
+
+The tail hypothesis holds for a witness to measurability, since a bounded set of ordinals below a cardinal has smaller cardinality. We keep it separate so that the same proof applies to other ordered domains.
+-/
+
+def Tails (r : I → I → Prop) : Prop := ∀ i, U.large (r i)
+
+def Stable (r : I → I → Prop) (f : I → I) (a : I) : Prop :=
+  ∀ b, r b a → r (f b) a
+
+theorem largeStable (r : I → I → Prop) (d : U.Diagonal r)
+    (tails : U.Tails r) (f : I → I) : U.large (Stable r f) :=
+  d (fun b => r (f b)) (fun b => tails (f b))
+
+/-!
+## From closure under a function to closure of a set
+
+**Proposition 19.2.** For every unbounded set S, its set of limit points is large under a normal measure with large upper tails.
+
+**Proof.** For every β choose a point f β in S strictly above β. A nonzero δ closed under f is a limit point of S. Indeed, for any β below δ, the point f β is above β and below δ. The nonzero condition costs nothing. Restrict to an upper tail above one fixed index, so that all remaining indices have a predecessor. Now apply Lemma 19.1.
+
+**Corollary 19.3.** Every club belongs to the measure, and every large set is stationary.
+
+**Proof.** A club contains the set of its limit points, so upward closure proves the first assertion. A large set and a club have a large intersection. That intersection has a point, proving the second assertion.
+
+The definitions below use “has a predecessor” in place of “nonzero”. This convention gives the same condition for ordinals. It also prevents an empty initial segment from passing a universal test by accident.
+-/
+
+def UnboundedIn (r : I → I → Prop) (S : I → Prop) :=
+  ∀ b, ∃ c, S c ∧ r b c
+
+def Accum (r : I → I → Prop) (S : I → Prop) (a : I) :=
+  (∃ b, r b a) ∧ ∀ b, r b a → ∃ c, S c ∧ r b c ∧ r c a
+
+def Club (r : I → I → Prop) (C : I → Prop) :=
+  UnboundedIn r C ∧ ∀ a, Accum r C a → C a
+
+def Stationary (r : I → I → Prop) (S : I → Prop) :=
+  ∀ C, Club r C → ∃ a, S a ∧ C a
+
+theorem largeAccum (r : I → I → Prop) (d : U.Diagonal r) (tails : U.Tails r)
+    (S : I → Prop) (unbounded : UnboundedIn r S) : U.large (Accum r S) := by
+  obtain ⟨f, hf⟩ := Classical.skolem.mp unbounded
+  obtain ⟨b, _⟩ := U.hasPoint U.full
+  refine U.up ?_ (U.meet (tails b) (U.largeStable r d tails f))
+  intro a ha
+  exact ⟨⟨b, ha.1⟩, fun x e => ⟨f x, (hf x).1, (hf x).2, ha.2 x e⟩⟩
+
+theorem largeClub (r : I → I → Prop) (d : U.Diagonal r) (tails : U.Tails r)
+    (C : I → Prop) (club : Club r C) : U.large C :=
+  U.up club.2 (U.largeAccum r d tails C club.1)
+
+theorem stationaryOfLarge (r : I → I → Prop) (d : U.Diagonal r)
+    (tails : U.Tails r) {S : I → Prop} (big : U.large S) :
+    Stationary r S :=
+  fun C club => U.hasPoint (U.meet big (U.largeClub r d tails C club))
+
+/-!
+## Exercises with solutions
+
+**Exercise 19.1 · A diagonal collection of clubs.** For each β below κ let Cβ be a club. Show that the set D of δ belonging to Cβ for every β below δ is stationary. Prove also that D is closed. Which parts use the measure?
+
+**Hint.** First get stationarity from the previous corollary. Then fix a limit point of D and just one earlier test. For closedness you will have to meet two lower bounds at once.
+
+**Solution.** Each club is large. Normality makes D large, and Corollary 19.3 makes D stationary. Now let δ be a limit point of D and fix β below δ. For every γ below δ find a point of D strictly between the larger of β and γ and δ. This point lies in Cβ and exceeds γ. Hence δ is a limit point of Cβ, so it lies in Cβ. This holds for every β below δ, giving δ in D. This last argument needs only the order and closedness. Finally a stationary set meets every tail, so D is unbounded as well.
+
+For the abstract proof of closedness it suffices that two predecessors of a point have a common bound below the point in the precise sense that every higher point above that bound exceeds both. On ordinals their maximum works.
+-/
+
+def DiagSet (r : I → I → Prop) (C : I → I → Prop) (a : I) :=
+  ∀ b, r b a → C b a
+
+theorem stationaryDiagonal (r : I → I → Prop) (d : U.Diagonal r)
+    (tails : U.Tails r) (C : I → I → Prop) (club : ∀ b, Club r (C b)) :
+    Stationary r (DiagSet r C) :=
+  U.stationaryOfLarge r d tails (d C (fun b => U.largeClub r d tails _ (club b)))
+
+theorem closedDiagonal (r : I → I → Prop)
+    (bound : ∀ a b c, r b a → r c a →
+      ∃ m, r m a ∧ ∀ t, r m t → r b t ∧ r c t)
+    (C : I → I → Prop) (club : ∀ b, Club r (C b))
+    (a : I) (ha : Accum r (DiagSet r C) a) : DiagSet r C a := by
+  intro b hb
+  apply (club b).2
+  refine ⟨ha.1, ?_⟩
+  intro c hc
+  obtain ⟨m, hm, top⟩ := bound a b c hb hc
+  obtain ⟨t, ht, mt, ta⟩ := ha.2 m hm
+  exact ⟨t, ht b (top t mt).1, (top t mt).2, ta⟩
+
+/-!
+**Exercise 19.2 · A closed set that is too small.** Is a closed set necessarily large? Can a large set fail to be closed?
+
+**Hint.** Consider a singleton, then remove a single limit point from the whole domain.
+
+**Solution.** A singleton has no limit points. A point at or below its member cannot be approached from below by the singleton. Above that member, use the member itself as a bound. Thus the singleton is closed, yet it is small for a free measure. Conversely remove the first infinite ordinal from the whole uncountable cardinal. The result is large since its complement is a singleton, but it still contains every finite ordinal. The missing ordinal remains a limit point.
+
+In the second calculation any limit point of the whole domain works. Its lower witnesses survive deletion because a strictly earlier point cannot be the deleted point.
+-/
+
+theorem deletingLimit (r : I → I → Prop) (irr : ∀ a, ¬ r a a)
+    (free : U.Free) (a : I) (limit : Accum r (fun _ => True) a) :
+    U.large (fun b => b ≠ a) ∧ Accum r (fun b => b ≠ a) a := by
+  refine ⟨(U.neg _).mpr (free a), limit.1, ?_⟩
+  intro b hb
+  obtain ⟨c, _, bc, ca⟩ := limit.2 b hb
+  exact ⟨c, fun e => irr a (e ▸ ca), bc, ca⟩
+
+
+/-!
+# 20. A measurable cardinal looks below itself
+
+## Finding smaller inaccessible cardinals
+
+Chapter 3 showed that a measurable cardinal κ is regular and a strong limit. We can now ask for more. How often does that combination recur below κ? We will prove that the strongly inaccessible cardinals below κ form a stationary subset. In fact they belong to every normal measure on κ. If the original witness to measurability was not normal, Chapter 15 supplies a normal one.
+
+There are two separate difficulties. At a smaller ordinal a we have to bound the sizes of power sets of smaller ordinals. We must also rule out a short list that approaches a from below. Power sets will be handled by closure under a single function. A hypothetical short list, on the other hand, might be chosen differently at every ordinal. Pressing down will turn those many lists into one.
+
+## How to recognize a short list
+
+For an ordinal a, a sequence of length b in a is a function assigning an ordinal below a to each c below b. Call it cofinal when for every d below a some entry is at least d. We allow equality to handle successor ordinals correctly. A sequence of length one whose only entry is the last point is cofinal in a nonzero successor. At a limit the present definition is equivalent to requiring an entry strictly above each bound, by applying the test at its successor.
+
+A cofinal sequence in a is short if its length b is strictly below a. An infinite ordinal without a short cofinal sequence must be a cardinal. Indeed a bijection from any smaller ordinal onto it would supply a short cofinal sequence. Once it is a cardinal, absence of short cofinal sequences says precisely that it is regular.
+
+Here is the uniform bound we need at κ. Fix b below κ and a list of ordinals g c below κ for c below b. For each entry take its strict upper tail. There are fewer than κ tails, so some ordinal d lies in all of them. Every entry is strictly below d. That is the one place in the coming argument where we need a bound for many constants at once.
+
+Lists are written as total functions with their unused entries ignored. At a candidate a, a length b below a specifies exactly which entries matter. The entry bound and the cofinality condition are separate fields of the test.
+-/
+
+def Reaches (r : I → I → Prop) (a b : I) (f : I → I) : Prop :=
+  (∀ c, r c b → r (f c) a) ∧
+  (∀ d, r d a → ∃ c, r c b ∧ ¬ r (f c) d)
+
+def ShortCofinal (r : I → I → Prop) (a : I) : Prop :=
+  ∃ b, r b a ∧ ∃ f, Reaches r a b f
+
+def BoundsLists (r : I → I → Prop) :=
+  ∀ b (g : I → I), ∃ d, ∀ c, r c b → r (g c) d
+
+theorem boundByTails (r : I → I → Prop) (tails : U.Tails r)
+    (closed : ∀ b, U.ClosedUnder (Subtype (fun c => r c b))) :
+    BoundsLists r := by
+  intro b g
+  have high := closed b (fun c => r (g c.val)) (fun c => tails (g c.val))
+  obtain ⟨d, hd⟩ := U.hasPoint high
+  exact ⟨d, fun c hc => hd ⟨c, hc⟩⟩
+
+/-!
+## Holding the length fixed
+
+**Lemma 20.1.** Fix b. Under normality, large upper tails and the bound for lists just proved, the ordinals admitting a cofinal sequence of length b cannot form a large set.
+
+**Proof.** Suppose they did. For each successful a choose such a sequence fₐ. Fill the other rows with arbitrary values. For each c below b, the function taking a to the c-th entry of its row is regressive on the large set of successful rows. Press down to obtain a value g c and a large set of rows on which the entry is g c. Choose these values simultaneously and extend g arbitrarily outside b.
+
+There is a subtle quantifier change here. Every column has a large set of good rows, but a proof about cofinality needs a row on which every relevant column is good. For c outside b impose no test. Diagonal intersection gives a large set of a that pass the tests for all c below a. Restrict also to a above b. Now every relevant test is passed because c below b implies c below a.
+
+Choose d above all the g c for c below b by the bound for lists. Choose a successful row in the diagonal intersection above both b and d. Every entry of that row before b is below d, even though d is below a. This contradicts cofinality at d.
+
+The selection lemma from Chapter 8 will keep the proof readable. When a relation has witnesses on a large set of inputs and the output domain is inhabited, we can choose a total function satisfying the relation on a large set. This is the forward implication of the witness calculation in Chapter 8.
+-/
+
+theorem fixedLengthSmall (r : I → I → Prop)
+    (trans : ∀ a b c, r a b → r b c → r a c)
+    (diag : U.Diagonal r) (tails : U.Tails r) (bounds : BoundsLists r) (b : I) :
+    ¬ U.large (fun a => ∃ f, Reaches r a b f) := by
+  classical
+  intro many
+  obtain ⟨rowsAt, works⟩ :=
+    (U.chooseRow (fun _ : I => b) (fun a f => Reaches r a b f)).mp many
+  have column (c : I) :
+      ∃ v, U.large (fun a => r c b → rowsAt a c = v) := by
+    by_cases hc : r c b
+    · have lower : U.large (fun a => r (rowsAt a c) a) :=
+        U.up (fun _ e => e.1 c hc) works
+      obtain ⟨v, big⟩ := U.pressOfDiagonal diag (fun a => rowsAt a c) lower
+      exact ⟨v, U.up (fun _ e _ => e) big⟩
+    · exact ⟨b, U.up (fun _ _ h => False.elim (hc h)) U.full⟩
+  obtain ⟨g, good⟩ := Classical.skolem.mp column
+  obtain ⟨d, hd⟩ := bounds b g
+  have together := diag (fun c a => r c b → rowsAt a c = g c) good
+  obtain ⟨a, ha, matchRow, ba, da⟩ := U.hasPoint
+    (U.meet works (U.meet together (U.meet (tails b) (tails d))))
+  obtain ⟨c, cb, failure⟩ := ha.2 d da
+  have eq := matchRow c (trans _ _ _ cb ba) cb
+  exact failure (eq.symm ▸ hd c cb)
+
+/-!
+## Letting the length vary
+
+**Theorem 20.2.** Under the same hypotheses the ordinals without a short cofinal sequence form a large set.
+
+**Proof.** Otherwise, on a large set choose a length b witnessing a short cofinal sequence at a. This length is strictly below a. Pressing down makes it constant on a large subset. We then have a large set of rows admitting cofinal sequences of that one length, contrary to Lemma 20.1. The argument presses down twice, first on lengths and then, inside the lemma, on entries.
+
+There is an instructive failure at length a itself. The identity list is always cofinal. Its length as a function of a is never regressive, so the first use of pressing down cannot even begin.
+-/
+
+theorem noShortCofinal (r : I → I → Prop)
+    (trans : ∀ a b c, r a b → r b c → r a c)
+    (diag : U.Diagonal r) (tails : U.Tails r) (bounds : BoundsLists r) :
+    U.large (fun a => ¬ ShortCofinal r a) := by
+  apply (U.neg _).mpr
+  intro many
+  obtain ⟨d, _⟩ := U.hasPoint U.full
+  obtain ⟨len, works⟩ :=
+    (U.chooseRow d (fun a b => r b a ∧ ∃ f, Reaches r a b f)).mp many
+  have reg : U.large (fun a => r (len a) a) := U.up (fun _ e => e.1) works
+  obtain ⟨b, fixed⟩ := U.pressOfDiagonal diag len reg
+  apply U.fixedLengthSmall r trans diag tails bounds b
+  refine U.up ?_ (U.meet works fixed)
+  intro a ha
+  exact ha.2 ▸ ha.1.2
+
+/-!
+## Closing under the power set sizes
+
+**Theorem 20.3.** Every normal measure on a measurable cardinal κ concentrates on strongly inaccessible cardinals. In particular the strongly inaccessible cardinals below κ form a stationary set.
+
+**Proof.** To each ordinal β below κ assign the cardinality of the power set of β, viewed as an ordinal. This defines a function from κ to κ. Indeed β has cardinality less than κ, and a bijection of β with its cardinal induces a bijection on power sets by taking images. Apply the strong limit property of κ proved in Chapter 3.
+
+Intersect three large sets. The first is the tail above ω. The second consists of points closed under the power set size function, by Lemma 19.1. The third consists of points without a short cofinal sequence, by Theorem 20.2 and the list bound. Each point in this intersection is a cardinal by the bijection argument, is uncountable by the first condition and regular by the third. For every smaller cardinal the power set size is strictly below our point by the second condition. Hence this point is strongly inaccessible. Corollary 19.3 proves stationarity.
+
+An uncountable regular cardinal with a stationary set of strongly inaccessible cardinals below it is called Mahlo in the convention used here. Such a cardinal is itself a strong limit, since for any smaller cardinal we can choose a strongly inaccessible cardinal strictly between it and the original one and bound the power set size there. We have proved that every measurable cardinal is Mahlo.
+
+In the formal theorem the function sizeAt is arbitrary. The interpretation by power set sizes uses the set-theoretic argument just given. The relation represents ordinal comparison, the chosen low point represents ω, and target stands for the desired class of points. Its introduction rule in the last hypothesis makes the interpretation explicit.
+-/
+
+theorem stationaryStages (r : I → I → Prop)
+    (trans : ∀ a b c, r a b → r b c → r a c)
+    (diag : U.Diagonal r) (tails : U.Tails r)
+    (closed : ∀ b, U.ClosedUnder (Subtype (fun c => r c b)))
+    (low : I) (sizeAt : I → I) (target : I → Prop)
+    (recognize : ∀ a, r low a → Stable r sizeAt a → ¬ ShortCofinal r a → target a) :
+    U.large target ∧ Stationary r target := by
+  have regular := U.noShortCofinal r trans diag tails
+    (U.boundByTails r tails closed)
+  have big : U.large target :=
+    U.up (fun a e => recognize a e.1 e.2.1 e.2.2)
+      (U.meet (tails low) (U.meet (U.largeStable r diag tails sizeAt) regular))
+  exact ⟨big, U.stationaryOfLarge r diag tails big⟩
+
+/-!
+## Exercises with solutions
+
+**Exercise 20.1 · A sharp length bound.** Prove that the identity list reaches a at length a for any irreflexive relation. Why would this spoil an attempt to allow the same length in the definition of a short cofinal sequence?
+
+**Hint.** When asked to reach the bound d use the entry at d itself.
+
+**Solution.** Every relevant entry is below a by its own index condition. For d below a take c equal to d. Irreflexivity says the entry is not strictly below d. Thus allowing equality of lengths would give a short cofinal sequence at every point, including those that are regular.
+-/
+
+theorem ownLength (r : I → I → Prop) (irr : ∀ d, ¬ r d d) (a : I) :
+    Reaches r a a (fun c => c) :=
+  ⟨fun _ h => h, fun d h => ⟨d, h, irr d⟩⟩
+
+/-!
+**Exercise 20.2 · One more reflection.** Let S be any large set for a normal measure on κ. Prove that on a large set of strongly inaccessible a, the set of members of S below a is unbounded in a. Apply this when S itself consists of the strongly inaccessible cardinals. Does the conclusion alone give stationarity of the smaller sections?
+
+**Hint.** Meet each upper tail with S, and then apply Proposition 19.2. Compare the answer with the example of successor ordinals in Chapter 19.
+
+**Solution.** Because S meets each upper tail, S is unbounded. Its limit points form a large set. Intersect that set with the large set in Theorem 20.3. At any point a of the intersection the very definition of a limit point gives unboundedness of the section. Taking S to consist of the strongly inaccessible cardinals yields strongly inaccessible limits of strongly inaccessible cardinals on a large set. The argument only handles unboundedness. Unboundedness by itself does not imply stationarity, as the successor example shows. Proving stationarity of these particular sections would require an additional argument about clubs in a.
+-/
+
+theorem reflectUnbounded (r : I → I → Prop) (d : U.Diagonal r) (tails : U.Tails r)
+    (S T : I → Prop) (big : U.large S) (target : U.large T) :
+    U.large (fun a => T a ∧ Accum r S a) := by
+  have unbounded : UnboundedIn r S := fun b => U.hasPoint (U.meet big (tails b))
+  exact U.meet target (U.largeAccum r d tails S unbounded)
+
+
+/-!
+# 21. Reflecting stationarity
+
+## A family of local objections
+
+At the end of Chapter 20 we found many points where a large set is unbounded below the point. Let us return to the harder question left open there. A set S reflects at an ordinal a if its intersection with a is stationary in a. This means every club of a meets S below a. We will be interested in uncountable regular a, though the tests make sense on other initial segments.
+
+**Theorem 21.1.** If U is a normal measure on κ and S is stationary in κ, then the set of a below κ at which S reflects belongs to U.
+
+The hypothesis on S is weaker than in the exercise. We do not assume that U considers S large. This is why simply intersecting with S is not going to work.
+
+Suppose reflection fails at many a. Each such a supplies a local objection, a club Cₐ in a missing S. We would like to build a single club in κ missing S. Taking a union is unhelpful, since the clubs live on different domains and their union can acquire new limit points. Instead we will ask the measure to decide membership of each possible ordinal separately.
+
+For a family Cₐ define its limit C by putting ξ in C when the set of a with ξ in Cₐ is large. No assumption is made about the rows outside the large set of successful objections. The entire proof turns on showing that this limit is a club.
+
+The formal definition of a local club requires that every member be below a, that every bound below a be exceeded by a member, and that all limit points below a belong to the club. Since each member is already below a, the reflection test can use S directly.
+-/
+
+def LocalClub (r : I → I → Prop) (a : I) (C : I → Prop) :=
+  (∀ c, C c → r c a) ∧ (∀ b, r b a → ∃ c, C c ∧ r b c) ∧
+    ∀ b, r b a → Accum r C b → C b
+
+def Reflects (r : I → I → Prop) (S : I → Prop) (a : I) :=
+  ∀ C, LocalClub r a C → ∃ b, S b ∧ C b
+
+def voted (C : I → I → Prop) (b : I) := U.large (fun a => C a b)
+
+/-!
+## Why the limit keeps moving upward
+
+**Lemma 21.2.** If a large set of rows are local clubs, then their limit is unbounded.
+
+**Proof.** Fix a proposed bound β below κ. On a large set of a the row is a club and a exceeds β. Choose a point f a in that row strictly above β. Choose arbitrary values elsewhere. The selected point lies below a on the successful rows, so pressing down makes f constant with value γ on a large set. Intersect that set with the successful rows. It witnesses membership of γ in the limit, and any one index in the intersection shows that γ exceeds β.
+
+This argument needs one use of normality for each proposed bound. It never needs to intersect the resulting κ many large sets. The witnesses to unboundedness may live on quite different sets of rows.
+-/
+
+theorem votedUnbounded (r : I → I → Prop) (diag : U.Diagonal r)
+    (tails : U.Tails r) (C : I → I → Prop)
+    (good : U.large (fun a => LocalClub r a (C a))) :
+    UnboundedIn r (U.voted C) := by
+  intro b
+  have available : U.large (fun a => ∃ c, C a c ∧ r b c ∧ r c a) := by
+    refine U.up ?_ (U.meet good (tails b))
+    intro a ha
+    obtain ⟨c, hc, bc⟩ := ha.1.2.1 b ha.2
+    exact ⟨c, hc, bc, ha.1.1 c hc⟩
+  obtain ⟨f, hits⟩ :=
+    (U.chooseRow b (fun a c => C a c ∧ r b c ∧ r c a)).mp available
+  have small : U.large (fun a => r (f a) a) := U.up (fun _ e => e.2.2) hits
+  obtain ⟨c, fixed⟩ := U.pressOfDiagonal diag f small
+  have many : U.large (fun a => C a c ∧ r b c) := by
+    refine U.up ?_ (U.meet hits fixed)
+    intro a h
+    rw [← h.2]
+    exact ⟨h.1.1, h.1.2.1⟩
+  obtain ⟨_, _, bc⟩ := U.hasPoint many
+  exact ⟨c, U.up (fun _ h => h.1) many, bc⟩
+
+/-!
+## Why the limit stays closed
+
+**Lemma 21.3.** Under the same hypotheses the limit is closed.
+
+**Proof.** Let δ be a limit point of the limit C. A first approach is to choose, for each β below δ, a point of C between β and δ. Each of those chosen points occurs in a large set of rows. Intersect the fewer than κ resulting large sets, and restrict also to successful rows with a above δ. Then δ is a limit point of every such row. By local closedness δ belongs to each of them. This is exactly membership of δ in C.
+
+We can save even the explicit appeal to short intersections. For every ordinal ξ ask that the row contain ξ whenever ξ belongs to C. This requirement is large by definition of C. In the diagonal intersection every point of C below the row index is present. At rows beyond δ this includes every witness needed at δ. The following proof uses this version.
+-/
+
+theorem votedClosed (r : I → I → Prop) (trans : ∀ a b c, r a b → r b c → r a c)
+    (diag : U.Diagonal r) (tails : U.Tails r) (C : I → I → Prop)
+    (good : U.large (fun a => LocalClub r a (C a))) (x : I)
+    (limit : Accum r (U.voted C) x) : U.voted C x := by
+  classical
+  have test (b : I) : U.large (fun a => U.voted C b → C a b) := by
+    by_cases h : U.voted C b
+    · exact U.up (fun _ e _ => e) (show U.large (fun a => C a b) from h)
+    · exact U.up (fun _ _ e => False.elim (h e)) U.full
+  have matched := diag (fun b a => U.voted C b → C a b) test
+  refine U.up ?_ (U.meet good (U.meet (tails x) matched))
+  intro a ha
+  apply ha.1.2.2 x ha.2.1
+  refine ⟨limit.1, ?_⟩
+  intro b bx
+  obtain ⟨c, hc, bc, cx⟩ := limit.2 b bx
+  exact ⟨c, ha.2.2 c (trans c x a cx ha.2.1) hc, bc, cx⟩
+
+/-!
+## From a single global point back to the rows
+
+**Proof of Theorem 21.1.** If the reflecting points did not form a large set, their complement would be large. On that complement select clubs missing S. Use empty rows elsewhere. Lemmas 21.2 and 21.3 show that the limit of these clubs is a club. Stationarity of S supplies an element b common to S and the limit. A large set of rows contain b. Some such row must also be a successful objection. That row meets S at b, a contradiction.
+
+The last use of the ultrafilter law is easy to overlook. Ruling out a large set of objections would in an arbitrary filter show only that reflecting points meet every large set. For an ultrafilter the complement decision upgrades this to largeness.
+-/
+
+theorem reflectStationary (r : I → I → Prop)
+    (trans : ∀ a b c, r a b → r b c → r a c)
+    (diag : U.Diagonal r) (tails : U.Tails r) (S : I → Prop)
+    (stationary : Stationary r S) : U.large (Reflects r S) := by
+  classical
+  apply Classical.byContradiction
+  intro no
+  have bad : U.large (fun a => ∃ C, LocalClub r a C ∧ ¬ ∃ b, S b ∧ C b) := by
+    refine U.up ?_ ((U.neg _).mpr no)
+    intro a failure
+    obtain ⟨C, notImp⟩ := Classical.not_forall.mp failure
+    exact ⟨C, Classical.byContradiction
+      (fun h => notImp (fun l => False.elim (h l))),
+      fun e => notImp (fun _ => e)⟩
+  obtain ⟨C, rowsBad⟩ := (U.chooseRow (fun _ : I => False)
+    (fun a D => LocalClub r a D ∧ ¬ ∃ b, S b ∧ D b)).mp bad
+  have good : U.large (fun a => LocalClub r a (C a)) :=
+    U.up (fun _ h => h.1) rowsBad
+  have club : Club r (U.voted C) :=
+    ⟨U.votedUnbounded r diag tails C good, U.votedClosed r trans diag tails C good⟩
+  obtain ⟨b, sb, win⟩ := stationary _ club
+  have hit : U.large (fun a => C a b) := win
+  obtain ⟨_, h, hb⟩ := U.hasPoint (U.meet rowsBad hit)
+  exact h.2 ⟨b, sb, hb⟩
+
+/-!
+## Exercises with solutions
+
+**Exercise 21.1 · A common point of reflection.** Let fewer than κ stationary subsets of κ be given. Prove that they all reflect at a single strongly inaccessible cardinal below κ. Prove also that the point can be required to exceed any fixed bound.
+
+**Hint.** Use completeness on the sets of reflecting points, even when the stationary sets themselves are disjoint.
+
+**Solution.** Each set of reflecting points belongs to U by Theorem 21.1. Intersect these sets using completeness, then intersect with the strongly inaccessible cardinals from Theorem 20.3 and with the specified upper tail. The result is large, hence nonempty. Any member answers the question. This includes the empty family, whose common reflection requirement is vacuous.
+-/
+
+theorem commonReflection (r : I → I → Prop)
+    (trans : ∀ a b c, r a b → r b c → r a c)
+    (diag : U.Diagonal r) (tails : U.Tails r) (complete : U.ClosedUnder J)
+    (S : J → I → Prop) (stat : ∀ j, Stationary r (S j))
+    (T : I → Prop) (big : U.large T) (b : I) :
+    ∃ a, T a ∧ r b a ∧ ∀ j, Reflects r (S j) a := by
+  have each := fun j => U.reflectStationary r trans diag tails (S j) (stat j)
+  exact U.hasPoint (U.meet big (U.meet (tails b)
+    (complete (fun j => Reflects r (S j)) each)))
+
+/-!
+**Exercise 21.2 · A sequence as long as κ.** For each ordinal β below κ let Sβ be stationary. Find a strongly inaccessible a such that every Sβ with β below a reflects at a. Why can we not demand this for every β below κ simultaneously?
+
+**Hint.** Use diagonal intersection for existence. For failure of the stronger assertion, let each Sβ start late.
+
+**Solution.** Apply diagonal intersection to the large sets of reflection points. Intersect the result with the large set of strongly inaccessible cardinals and choose a member a. The diagonal test at a makes exactly the required promises. For the stronger assertion take Sβ to be the strict tail above β. Such a tail is large and hence stationary. At any proposed strongly inaccessible a, the set indexed by a has empty intersection with a. It cannot be stationary there because the whole initial segment is a club in that limit ordinal.
+-/
+
+theorem diagonalReflection (r : I → I → Prop)
+    (trans : ∀ a b c, r a b → r b c → r a c)
+    (diag : U.Diagonal r) (tails : U.Tails r)
+    (S : I → I → Prop) (stat : ∀ j, Stationary r (S j))
+    (T : I → Prop) (big : U.large T) :
+    ∃ a, T a ∧ ∀ j, r j a → Reflects r (S j) a :=
+  U.hasPoint (U.meet big (diag (fun j => Reflects r (S j))
+    (fun j => U.reflectStationary r trans diag tails (S j) (stat j))))
+
+end Measure
+end LargeCardinals
+
+/-!
+# Reading notes and conventions
+
+## Following the arguments in the literature
+
+The construction in Chapters 5 through 8 works for an arbitrary binary relation. To compare it with accounts of measurable cardinals, specialize that relation to membership. Our word “large” means membership in an ultrafilter. In a discussion of a general filter, meeting every large set can be weaker than being large. For an ultrafilter these tests coincide by the complement law.
+
+Kameryn J. Williams, [MATH655 Lecture Notes, Part 1.1, Measurable Cardinals](https://juliakw.net/teaching/2019/math655/part1.1.pdf). Compare Proposition 41 with Chapters 4 and 6, and Exercises 42 and 43 with Chapter 15. To see how the two constructions there fit together, represent κ in the collapsed ultrapower by g. Membership of κ in j X means precisely that the preimage of X under g belongs to the original measure. Thus the vote defined from the embedding and the pushforward agree on every subset of κ.
+
+Andrew Marks, [Set Theory](https://math.berkeley.edu/~marks/notes/set_theory_notes_4.pdf). Sections 18 through 20 develop the background for Chapters 9 through 12. Compare Lemma 20.7 with the agreement of levels in Theorem 12.3. In Section 23, Lemma 23.8 and Theorem 23.11 give the critical point computation and Scott's theorem. When reading the latter, mark every occurrence of the word measurable with the world where its quantifiers are evaluated.
+
+## The scope of the formal arguments
+
+The Lean development starts with ordinary types and predicates. Its quotient is a quotient of a type of functions. Every time we move to the whole universe, a separate mathematical argument accounts for the size change. In particular the class construction in Chapter 13, the existence and absoluteness of the constructible hierarchy in ZFC and the interpretation of measurability as a first-order formula are arguments in the text. The formal results on those topics state their structural hypotheses explicitly.
+
+A useful test of the distinction is the surjectivity result in Exercise 16.2. Its proof applies to a relation comparing all distinct indices, to a diagonally closed ultrafilter and to a map with free pushforward. No cardinal existence principle is required for that implication. Producing an uncountable cardinal with its own free, sufficiently complete measure is an entirely different assertion.
+-/
 

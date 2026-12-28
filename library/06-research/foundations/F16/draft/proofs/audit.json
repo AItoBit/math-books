@@ -1,0 +1,625 @@
+{
+  "source_sha256": "3598ddc90252cff98f33ea1d843d24977bf8c3ea266c5d4b7444dd837a8c2220",
+  "lean": "4.36.0",
+  "theorems": 154,
+  "dependencies": {
+    "LargeCardinals.Measure.hasPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.noEmpty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.replaceOn": [],
+    "LargeCardinals.Measure.constant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.both": [],
+    "LargeCardinals.Measure.either": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.principalAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.twoPoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.oneColor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.uniqueColor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.closedOfColors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.avoidsRange": [],
+    "LargeCardinals.Measure.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.strictBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.relabel": [],
+    "LargeCardinals.Measure.missesUnion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.noSmallCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.regularity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.columnPattern": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.noEncoding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.strongLimit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.diagonalCoding": [],
+    "LargeCardinals.Measure.largeMember": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.pressOfDiagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.diagonalOfPress": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.agreesWithVote": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.homogeneousPairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.earlierOnly": [],
+    "LargeCardinals.Measure.manyColors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.samePoint": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.relationTest": [
+      "propext"
+    ],
+    "LargeCardinals.Measure.diagInjective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.diagRelation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.representative": [],
+    "LargeCardinals.Measure.noNewPoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.atPointEvaluation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.identityIsNew": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.aboveConstants": [
+      "propext"
+    ],
+    "LargeCardinals.Measure.firstNew": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.segmentAtIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.missedPredecessor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.principalDiagonal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.descentTransfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.escapeFinite": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.escapes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.naturalsDescendFinitely": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.countableCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.noExtraNaturals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.columnStep": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.classesStep": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.chooseRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.los": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.elementary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.successorMeaning": [
+      "propext"
+    ],
+    "LargeCardinals.Measure.reflectSuccessor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Worlds.searchMeaning": [
+      "propext"
+    ],
+    "LargeCardinals.Worlds.extendImage": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Worlds.absolute": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Worlds.upward": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Worlds.pairInitial": [
+      "propext"
+    ],
+    "LargeCardinals.Worlds.failsDownward": [
+      "propext"
+    ],
+    "LargeCardinals.Worlds.subsetAbsolute": [],
+    "LargeCardinals.Worlds.collapseInjective": [],
+    "LargeCardinals.Worlds.collapseInitial": [],
+    "LargeCardinals.Worlds.collapseUnique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Worlds.rigid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Worlds.twoRoots": [],
+    "LargeCardinals.Definitions.everything": [
+      "propext"
+    ],
+    "LargeCardinals.Definitions.singleton": [
+      "propext"
+    ],
+    "LargeCardinals.Definitions.visiblePart": [
+      "propext"
+    ],
+    "LargeCardinals.Definitions.complement": [
+      "propext"
+    ],
+    "LargeCardinals.Definitions.intersectSameTuple": [
+      "propext"
+    ],
+    "LargeCardinals.Definitions.invariance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Definitions.transport": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Definitions.swapInvariant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Definitions.noNamedPoint": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Definitions.missingSubset": [],
+    "LargeCardinals.Construction.disjunction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Construction.listedMeaning": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Construction.listedDefinable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Construction.successorTransitive": [],
+    "LargeCardinals.Construction.limitTransitive": [],
+    "LargeCardinals.Construction.matchingStages": [
+      "Quot.sound"
+    ],
+    "LargeCardinals.Construction.noOmissions": [],
+    "LargeCardinals.Measure.repair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.smallTarget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.oldPredecessor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.firstGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Scott.fixed": [],
+    "LargeCardinals.Scott.fixedFormula": [
+      "propext"
+    ],
+    "LargeCardinals.Scott.disagreement": [],
+    "LargeCardinals.Scott.omitted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Scott.movingName": [
+      "propext"
+    ],
+    "LargeCardinals.Scott.allSubsets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Scott.incompatible": [],
+    "LargeCardinals.Measure.pushClosed": [],
+    "LargeCardinals.Measure.pushFree": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.minimalPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.normalize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.countableOfData": [],
+    "LargeCardinals.Measure.normalWitness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.samePush": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.identityMinimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.factorRow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.factorInjective": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.factorDiagonal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.factorSeed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.factorElementary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.reachesIdentity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.undoIffThin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.ontoFactor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.constantMiss": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.constantOrThin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.normalFactorOnto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.twoChanges": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.firstVote": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.secondVote": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.productClosed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.triangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.commute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.graphSmall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.lostCoordinate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.regainCoordinate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.rowTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.byRowsPack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.rowsInjective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.rowsOnto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.rowsRelation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.rowsDiagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.twoSteps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.firstRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.secondRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.varyingRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.turnInjective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.turnOnto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.turnRelation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.largeStable": [],
+    "LargeCardinals.Measure.largeAccum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.largeClub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.stationaryOfLarge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.stationaryDiagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.closedDiagonal": [],
+    "LargeCardinals.Measure.deletingLimit": [],
+    "LargeCardinals.Measure.boundByTails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.fixedLengthSmall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.noShortCofinal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.stationaryStages": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.ownLength": [],
+    "LargeCardinals.Measure.reflectUnbounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.votedUnbounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.votedClosed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.reflectStationary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.commonReflection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.diagonalReflection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

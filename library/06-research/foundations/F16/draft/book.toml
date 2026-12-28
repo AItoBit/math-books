@@ -2,4 +2,5 @@ code = "F16"
 title = "Large Cardinals and Inner Models"
 language = "en"
 status = "draft"
-pages = 450
+target_pages = 450
+pages = 118

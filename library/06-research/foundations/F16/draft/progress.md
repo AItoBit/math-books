@@ -1,0 +1,19 @@
+# Research series · F16 authoring checkpoint
+
+Snapshot of 28 December 2026. The [ordered CSV](https://github.com/AItoBit/math-books/blob/2d1d3b91c9682cf7c12506133d7bb7c5fcec3810/curriculum/06-research/volumes.csv) has 137 rows from F15 to X15. Its blob is `e920a45c4217540053ef806fd96a5456557332da`. A generated directory is only a subject entry. The evidence below consists of actual manuscripts.
+
+| Row | Book | Working PDF / target | Evidence and remaining work |
+| --- | --- | ---: | --- |
+| 1 | F15 · History of Modern Mathematics | 400 / 400 | [#51](https://github.com/AItoBit/math-books/pull/51) merged from [the series branch](https://github.com/AItoBit/math-books/tree/research/english-lean4-f15-series). [The sourcebook](https://github.com/AItoBit/math-books/tree/4d310cebc5e2d83641e62628159bce70b64833a5/library/06-research/foundations/F15/draft) still needs editorial development into a continuous textbook. |
+| 2 | F16 · Large Cardinals and Inner Models | 118 / 450 | [#52](https://github.com/AItoBit/math-books/pull/52) merged at chapter 14. The [continuation branch](https://github.com/AItoBit/math-books/tree/research/f16-normal-measures-and-reflection/library/06-research/foundations/F16/draft) extends the same manuscript through chapter 21. [Latest PR for this branch](https://github.com/AItoBit/math-books/pulls?q=is%3Apr+head%3Aresearch%2Ff16-normal-measures-and-reflection). The draft still needs 332 pages of substantive development and release review. |
+| 3 | F17 · Descriptive Set Theory and Borel Combinatorics | 26 / 400 | [Manuscript](https://github.com/AItoBit/math-books/blob/134ff8a07620f10f01d914b594862b16ee1f4ee0/MathBooks/Research/F17.lean) in #57, partial. |
+| 4 | F18 · O-Minimality and Diophantine Geometry | 19 / 400 | [Manuscript](https://github.com/AItoBit/math-books/blob/134ff8a07620f10f01d914b594862b16ee1f4ee0/MathBooks/Research/F18.lean) in #57, partial. |
+| 5 | F19 · Stability and Neostability | 15 / 400 | [Manuscript](https://github.com/AItoBit/math-books/blob/134ff8a07620f10f01d914b594862b16ee1f4ee0/MathBooks/Research/F19.lean) in #57, partial. |
+| 6 | F20 · Reverse Mathematics | 26 / 400 | [Manuscript](https://github.com/AItoBit/math-books/blob/134ff8a07620f10f01d914b594862b16ee1f4ee0/MathBooks/Research/F20.lean) in #57, partial. |
+| 7 | F21 · Algorithmic Randomness | 18 / 350 | [Manuscript](https://github.com/AItoBit/math-books/blob/134ff8a07620f10f01d914b594862b16ee1f4ee0/MathBooks/Research/F21.lean) in #57, partial. |
+
+The figures for F17–F21 are from the [staged catalog](https://github.com/AItoBit/math-books/blob/134ff8a07620f10f01d914b594862b16ee1f4ee0/curriculum/06-research/README.md) in [#57](https://github.com/AItoBit/math-books/pull/57), [branch](https://github.com/AItoBit/math-books/tree/research/f17-f21-foundations). Its F16 snapshot is explicitly based on [the earlier 14 chapters](https://github.com/AItoBit/math-books/commit/5cbd1eb842a344977bf56229a9c70cc2b41dc4a7). That copy records 72 pages and 93 theorems. It is an older rendering of the same work. Maintain the authoring source in this directory and coordinate a refresh of the staged snapshot before release.
+
+No research title in this checkpoint is certified as a final public edition. The [public reader](https://aitobit.github.io/math-books/read/) and [main](https://github.com/AItoBit/math-books/tree/main) must both be checked before assigning that status. The first candidate after these seven is **F22 · Proof Mining** (350 pages), subject to a fresh branch and manuscript check. Rows 8–137 have no working edition in the cited catalog snapshot.
+
+The graduate F8 volume is outside this CSV. [#49](https://github.com/AItoBit/math-books/pull/49), [#53](https://github.com/AItoBit/math-books/pull/53) and [#56](https://github.com/AItoBit/math-books/pull/56) have merged. Coordinate with the graduate work before reviewing that edition. It has priority for reassessment once every research title has been started.

@@ -1,0 +1,42 @@
+{
+  "code": "F16",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 118,
+  "chapters": 21,
+  "starts": {
+    "Large Cardinals and Inner Models": 3,
+    "1. Deciding which sets are large": 6,
+    "2. How many decisions can coexist?": 11,
+    "3. The two obstructions to measurability": 17,
+    "4. One constraint for each earlier stage": 21,
+    "5. Building an ultrapower": 26,
+    "6. What normality means inside the quotient": 30,
+    "7. Detecting a descending staircase": 33,
+    "8. Passing a formula through a quotient": 38,
+    "9. The boundary of a transitive world": 44,
+    "10. Giving each point its set of predecessors": 50,
+    "11. Subsets made by definitions": 55,
+    "12. From a single definition to L": 60,
+    "13. The ultrapower of the universe": 66,
+    "14. The least measurable cardinal": 72,
+    "15. Finding a normal measure": 78,
+    "16. Two ultrapowers and one comparison": 84,
+    "17. Taking two votes in succession": 90,
+    "18. Reading a product as an iteration": 95,
+    "19. What a normal measure must see": 101,
+    "20. A measurable cardinal looks below itself": 106,
+    "21. Reflecting stationarity": 112,
+    "Reading notes and conventions": 117
+  },
+  "pdf_internal_links": 140,
+  "solved_exercises": 40,
+  "lean_theorems": 154,
+  "sha256": {
+    "proofs/F16.lean": "3598ddc90252cff98f33ea1d843d24977bf8c3ea266c5d4b7444dd837a8c2220",
+    "proofs/audit.json": "812592776dbc34b22e4f5a769b3b1d3a1c7ae0d3be40f751c1b91fa6a92c658a",
+    "print/F16.pdf": "b9b8108d38a527aa401b2ac09a421118e218eef5e23407a0babb8a4d3f6de5a0",
+    "F16.epub": "791bd107d7a6204e598924e622ba21426683891b8e242fce2597478af4f17c1a",
+    "F16.html": "5fac2bbfb3c6d4245d958007e035593dfa75bca9985717b8daf7686095647d4b"
+  }
+}

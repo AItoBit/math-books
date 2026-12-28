@@ -1,5 +1,5 @@
 {
-  "pages": 238,
+  "pages": 252,
   "figures": {
     "1": "The last bin is three times as wide as the first. Its area represents one job out of twelve. The marks along the baseline locate individual waits.",
     "2": "The vertical segments are residuals. The fitted line uses all five runs, including the batch at the far right.",
@@ -410,410 +410,449 @@
     "MathBooks.Statistics.C07.covarianceCost": {
       "page": 107
     },
-    "MathBooks.Statistics.C08.maxVariance": {
+    "MathBooks.Statistics.C07.splitSS": {
       "page": 110
     },
-    "MathBooks.Statistics.C08.firmwareA": {
+    "MathBooks.Statistics.C07.meanAxis": {
       "page": 111
     },
-    "MathBooks.Statistics.C08.perfectPilot": {
-      "page": 111
-    },
-    "MathBooks.Statistics.C08.wilsonSquare": {
+    "MathBooks.Statistics.C07.rotateNormals": {
       "page": 112
     },
-    "MathBooks.Statistics.C08.poolingGap": {
+    "MathBooks.Statistics.C07.firstAndTail": {
       "page": 113
     },
-    "MathBooks.Statistics.C08.firmwareGap": {
+    "MathBooks.Statistics.C07.normalDecomposition": {
       "page": 114
     },
-    "MathBooks.Statistics.C08.reversedEvent": {
-      "page": 114
-    },
-    "MathBooks.Statistics.C08.adjustedGap": {
+    "MathBooks.Statistics.C07.standardRow": {
       "page": 115
     },
-    "MathBooks.Statistics.C08.planTwo": {
+    "MathBooks.Statistics.C07.changeUnits": {
       "page": 116
     },
-    "MathBooks.Statistics.C08.pooledBetween": {
-      "page": 116
+    "MathBooks.Statistics.C07.jointSampling": {
+      "page": 117
     },
-    "MathBooks.Statistics.C09.fittedMargin": {
+    "MathBooks.Statistics.C07.variancePivot": {
+      "page": 118
+    },
+    "MathBooks.Statistics.C07.positiveChi": {
       "page": 119
     },
-    "MathBooks.Statistics.C09.firmwareTable": {
+    "MathBooks.Statistics.C07.studentPivot": {
       "page": 120
     },
-    "MathBooks.Statistics.C09.cellBound": {
+    "MathBooks.Statistics.C07.fisherPivot": {
       "page": 121
     },
-    "MathBooks.Statistics.C09.scaleCell": {
-      "page": 121
+    "MathBooks.Statistics.C07.twoReadings": {
+      "page": 122
     },
-    "MathBooks.Statistics.C09.pearsonScore": {
-      "page": 123
-    },
-    "MathBooks.Statistics.C09.fixedTable": {
-      "page": 123
-    },
-    "MathBooks.Statistics.C09.residualGap": {
+    "MathBooks.Statistics.C08.maxVariance": {
       "page": 124
     },
-    "MathBooks.Statistics.C09.riskDifference": {
-      "page": 124
+    "MathBooks.Statistics.C08.firmwareA": {
+      "page": 125
     },
-    "MathBooks.Statistics.C09.perfectFit": {
+    "MathBooks.Statistics.C08.perfectPilot": {
+      "page": 125
+    },
+    "MathBooks.Statistics.C08.wilsonSquare": {
       "page": 126
     },
-    "MathBooks.Statistics.C09.routing": {
-      "page": 126
-    },
-    "MathBooks.Statistics.C09.pearsonShortcut": {
+    "MathBooks.Statistics.C08.poolingGap": {
       "page": 127
     },
-    "MathBooks.Statistics.C09.twoTrials": {
-      "page": 127
-    },
-    "MathBooks.Statistics.C09.globalShortcut": {
+    "MathBooks.Statistics.C08.firmwareGap": {
       "page": 128
     },
-    "MathBooks.Statistics.C09.mergingLoss": {
+    "MathBooks.Statistics.C08.reversedEvent": {
+      "page": 128
+    },
+    "MathBooks.Statistics.C08.adjustedGap": {
       "page": 129
     },
-    "MathBooks.Statistics.C10.prediction_weights": {
-      "page": 132
+    "MathBooks.Statistics.C08.planTwo": {
+      "page": 130
     },
-    "MathBooks.Statistics.C10.bench_loss": {
+    "MathBooks.Statistics.C08.pooledBetween": {
+      "page": 130
+    },
+    "MathBooks.Statistics.C09.fittedMargin": {
       "page": 133
     },
-    "MathBooks.Statistics.C10.central_variances": {
+    "MathBooks.Statistics.C09.firmwareTable": {
       "page": 134
     },
-    "MathBooks.Statistics.C10.minimum_leverage": {
-      "page": 134
+    "MathBooks.Statistics.C09.cellBound": {
+      "page": 135
     },
-    "MathBooks.Statistics.C10.cross_term": {
-      "page": 136
+    "MathBooks.Statistics.C09.scaleCell": {
+      "page": 135
     },
-    "MathBooks.Statistics.C10.bench_table": {
-      "page": 136
-    },
-    "MathBooks.Statistics.C10.slope_test_square": {
+    "MathBooks.Statistics.C09.pearsonScore": {
       "page": 137
     },
-    "MathBooks.Statistics.C10.ratio_from_share": {
+    "MathBooks.Statistics.C09.fixedTable": {
       "page": 137
     },
-    "MathBooks.Statistics.C10.input_units": {
+    "MathBooks.Statistics.C09.residualGap": {
       "page": 138
     },
-    "MathBooks.Statistics.C10.fixed_input": {
+    "MathBooks.Statistics.C09.riskDifference": {
       "page": 138
     },
-    "MathBooks.Statistics.C10.centeredCross": {
-      "page": 139
+    "MathBooks.Statistics.C09.perfectFit": {
+      "page": 140
     },
-    "MathBooks.Statistics.C11.partial_slopes": {
+    "MathBooks.Statistics.C09.routing": {
+      "page": 140
+    },
+    "MathBooks.Statistics.C09.pearsonShortcut": {
       "page": 141
     },
-    "MathBooks.Statistics.C11.adjusted_sign": {
+    "MathBooks.Statistics.C09.twoTrials": {
+      "page": 141
+    },
+    "MathBooks.Statistics.C09.globalShortcut": {
       "page": 142
     },
-    "MathBooks.Statistics.C11.slope_shift": {
-      "page": 142
-    },
-    "MathBooks.Statistics.C11.adjusted_score": {
+    "MathBooks.Statistics.C09.mergingLoss": {
       "page": 143
     },
-    "MathBooks.Statistics.C11.coded_norm": {
-      "page": 144
-    },
-    "MathBooks.Statistics.C11.both_switches": {
-      "page": 145
-    },
-    "MathBooks.Statistics.C11.interaction_test": {
-      "page": 145
-    },
-    "MathBooks.Statistics.C11.switch_change": {
+    "MathBooks.Statistics.C10.prediction_weights": {
       "page": 146
     },
-    "MathBooks.Statistics.C11.throughput_loss": {
+    "MathBooks.Statistics.C10.bench_loss": {
       "page": 147
+    },
+    "MathBooks.Statistics.C10.central_variances": {
+      "page": 148
+    },
+    "MathBooks.Statistics.C10.minimum_leverage": {
+      "page": 148
+    },
+    "MathBooks.Statistics.C10.cross_term": {
+      "page": 150
+    },
+    "MathBooks.Statistics.C10.bench_table": {
+      "page": 150
+    },
+    "MathBooks.Statistics.C10.slope_test_square": {
+      "page": 151
+    },
+    "MathBooks.Statistics.C10.ratio_from_share": {
+      "page": 151
+    },
+    "MathBooks.Statistics.C10.input_units": {
+      "page": 152
+    },
+    "MathBooks.Statistics.C10.fixed_input": {
+      "page": 152
+    },
+    "MathBooks.Statistics.C10.centeredCross": {
+      "page": 153
+    },
+    "MathBooks.Statistics.C11.partial_slopes": {
+      "page": 155
+    },
+    "MathBooks.Statistics.C11.adjusted_sign": {
+      "page": 156
+    },
+    "MathBooks.Statistics.C11.slope_shift": {
+      "page": 156
+    },
+    "MathBooks.Statistics.C11.adjusted_score": {
+      "page": 157
+    },
+    "MathBooks.Statistics.C11.coded_norm": {
+      "page": 158
+    },
+    "MathBooks.Statistics.C11.both_switches": {
+      "page": 159
+    },
+    "MathBooks.Statistics.C11.interaction_test": {
+      "page": 159
+    },
+    "MathBooks.Statistics.C11.switch_change": {
+      "page": 160
+    },
+    "MathBooks.Statistics.C11.throughput_loss": {
+      "page": 161
     },
     "MathBooks.Statistics.C11.locked": {
-      "page": 147
+      "page": 161
     },
     "MathBooks.Statistics.C12.group_partition": {
-      "page": 151
-    },
-    "MathBooks.Statistics.C12.coating_table": {
-      "page": 151
-    },
-    "MathBooks.Statistics.C12.two_groups": {
-      "page": 152
-    },
-    "MathBooks.Statistics.C12.pooled_variance": {
-      "page": 152
-    },
-    "MathBooks.Statistics.C12.contrast_origin": {
-      "page": 154
-    },
-    "MathBooks.Statistics.C12.durability_contrast": {
-      "page": 154
-    },
-    "MathBooks.Statistics.C12.six_tails": {
-      "page": 155
-    },
-    "MathBooks.Statistics.C12.rescale_contrast": {
-      "page": 155
-    },
-    "MathBooks.Statistics.C12.orthogonal_partition": {
-      "page": 156
-    },
-    "MathBooks.Statistics.C12.variation_share": {
-      "page": 156
-    },
-    "MathBooks.Statistics.C13.additive_iff": {
-      "page": 160
-    },
-    "MathBooks.Statistics.C13.temperature_gap": {
-      "page": 160
-    },
-    "MathBooks.Statistics.C13.checkerboard": {
-      "page": 161
-    },
-    "MathBooks.Statistics.C13.production_mix": {
-      "page": 161
-    },
-    "MathBooks.Statistics.C13.degrees": {
-      "page": 163
-    },
-    "MathBooks.Statistics.C13.yield_table": {
-      "page": 163
-    },
-    "MathBooks.Statistics.C13.yield_ratios": {
-      "page": 164
-    },
-    "MathBooks.Statistics.C13.difference_test": {
-      "page": 164
-    },
-    "MathBooks.Statistics.C13.interaction_ss": {
       "page": 165
     },
-    "MathBooks.Statistics.C13.run_budget": {
+    "MathBooks.Statistics.C12.coating_table": {
+      "page": 165
+    },
+    "MathBooks.Statistics.C12.two_groups": {
       "page": 166
     },
-    "MathBooks.Statistics.C14.inverse_logit": {
+    "MathBooks.Statistics.C12.pooled_variance": {
+      "page": 166
+    },
+    "MathBooks.Statistics.C12.contrast_origin": {
       "page": 168
     },
-    "MathBooks.Statistics.C14.likelihood_bound": {
+    "MathBooks.Statistics.C12.durability_contrast": {
+      "page": 168
+    },
+    "MathBooks.Statistics.C12.six_tails": {
       "page": 169
     },
-    "MathBooks.Statistics.C14.inspection_ratios": {
+    "MathBooks.Statistics.C12.rescale_contrast": {
       "page": 169
     },
-    "MathBooks.Statistics.C14.odds_multiplier": {
+    "MathBooks.Statistics.C12.orthogonal_partition": {
       "page": 170
     },
-    "MathBooks.Statistics.C14.odds_to_risk": {
+    "MathBooks.Statistics.C12.variation_share": {
       "page": 170
     },
-    "MathBooks.Statistics.C14.interval_null": {
-      "page": 172
-    },
-    "MathBooks.Statistics.C14.wald_margin": {
-      "page": 172
-    },
-    "MathBooks.Statistics.C14.adjusted_odds": {
-      "page": 173
-    },
-    "MathBooks.Statistics.C14.nested_likelihood": {
-      "page": 173
-    },
-    "MathBooks.Statistics.C14.lower_endpoint": {
+    "MathBooks.Statistics.C13.additive_iff": {
       "page": 174
     },
-    "MathBooks.Statistics.C14.marginal_odds": {
+    "MathBooks.Statistics.C13.temperature_gap": {
+      "page": 174
+    },
+    "MathBooks.Statistics.C13.checkerboard": {
       "page": 175
     },
-    "MathBooks.Statistics.C14.logisticAfterLogit": {
+    "MathBooks.Statistics.C13.production_mix": {
       "page": 175
     },
-    "MathBooks.Statistics.C15.label_count": {
+    "MathBooks.Statistics.C13.degrees": {
       "page": 177
     },
-    "MathBooks.Statistics.C15.wait_distribution": {
+    "MathBooks.Statistics.C13.yield_table": {
+      "page": 177
+    },
+    "MathBooks.Statistics.C13.yield_ratios": {
       "page": 178
     },
-    "MathBooks.Statistics.C15.tied_waits": {
+    "MathBooks.Statistics.C13.difference_test": {
+      "page": 178
+    },
+    "MathBooks.Statistics.C13.interaction_ss": {
       "page": 179
     },
-    "MathBooks.Statistics.C15.rank_variance": {
-      "page": 179
+    "MathBooks.Statistics.C13.run_budget": {
+      "page": 180
     },
-    "MathBooks.Statistics.C15.sign_reflection": {
-      "page": 181
-    },
-    "MathBooks.Statistics.C15.paired_tails": {
-      "page": 181
-    },
-    "MathBooks.Statistics.C15.tied_signs": {
+    "MathBooks.Statistics.C14.inverse_logit": {
       "page": 182
     },
-    "MathBooks.Statistics.C15.endpoint_mass": {
-      "page": 182
+    "MathBooks.Statistics.C14.likelihood_bound": {
+      "page": 183
     },
-    "MathBooks.Statistics.C15.rank_partition": {
+    "MathBooks.Statistics.C14.inspection_ratios": {
+      "page": 183
+    },
+    "MathBooks.Statistics.C14.odds_multiplier": {
       "page": 184
     },
-    "MathBooks.Statistics.C15.queue_scores": {
+    "MathBooks.Statistics.C14.odds_to_risk": {
       "page": 184
     },
-    "MathBooks.Statistics.C15.queue_allocations": {
-      "page": 185
-    },
-    "MathBooks.Statistics.C15.tie_adjustment": {
-      "page": 185
-    },
-    "MathBooks.Statistics.C15.swap_gain": {
+    "MathBooks.Statistics.C14.interval_null": {
       "page": 186
     },
-    "MathBooks.Statistics.C15.extreme_queues": {
+    "MathBooks.Statistics.C14.wald_margin": {
+      "page": 186
+    },
+    "MathBooks.Statistics.C14.adjusted_odds": {
       "page": 187
     },
-    "MathBooks.Statistics.C15.queueMaximum": {
+    "MathBooks.Statistics.C14.nested_likelihood": {
       "page": 187
     },
-    "MathBooks.Statistics.C16.unbiasedPair": {
-      "page": 190
+    "MathBooks.Statistics.C14.lower_endpoint": {
+      "page": 188
     },
-    "MathBooks.Statistics.C16.jobEnumeration": {
-      "page": 190
+    "MathBooks.Statistics.C14.marginal_odds": {
+      "page": 189
     },
-    "MathBooks.Statistics.C16.omitted": {
+    "MathBooks.Statistics.C14.logisticAfterLogit": {
+      "page": 189
+    },
+    "MathBooks.Statistics.C15.label_count": {
       "page": 191
     },
-    "MathBooks.Statistics.C16.resampleVar": {
-      "page": 191
-    },
-    "MathBooks.Statistics.C16.studentized": {
+    "MathBooks.Statistics.C15.wait_distribution": {
       "page": 192
     },
-    "MathBooks.Statistics.C16.jobVariance": {
-      "page": 192
-    },
-    "MathBooks.Statistics.C16.skewed": {
+    "MathBooks.Statistics.C15.tied_waits": {
       "page": 193
     },
-    "MathBooks.Statistics.C16.varianceFactor": {
+    "MathBooks.Statistics.C15.rank_variance": {
       "page": 193
     },
-    "MathBooks.Statistics.C16.simulation": {
-      "page": 194
-    },
-    "MathBooks.Statistics.C16.maxAtom": {
+    "MathBooks.Statistics.C15.sign_reflection": {
       "page": 195
     },
-    "MathBooks.Statistics.C16.medianLow": {
+    "MathBooks.Statistics.C15.paired_tails": {
       "page": 195
     },
-    "MathBooks.Statistics.C16.medianCenter": {
-      "page": 195
+    "MathBooks.Statistics.C15.tied_signs": {
+      "page": 196
     },
-    "MathBooks.Statistics.C16.reflection": {
-      "page": 197
+    "MathBooks.Statistics.C15.endpoint_mass": {
+      "page": 196
     },
-    "MathBooks.Statistics.C16.shifted": {
-      "page": 197
-    },
-    "MathBooks.Statistics.C16.correlationRange": {
+    "MathBooks.Statistics.C15.rank_partition": {
       "page": 198
     },
-    "MathBooks.Statistics.C16.noAdjustment": {
+    "MathBooks.Statistics.C15.queue_scores": {
       "page": 198
     },
-    "MathBooks.Statistics.C16.groupSum": {
+    "MathBooks.Statistics.C15.queue_allocations": {
       "page": 199
     },
-    "MathBooks.Statistics.C16.allocations": {
+    "MathBooks.Statistics.C15.tie_adjustment": {
+      "page": 199
+    },
+    "MathBooks.Statistics.C15.swap_gain": {
       "page": 200
     },
-    "MathBooks.Statistics.C16.lowerTail": {
-      "page": 200
-    },
-    "MathBooks.Statistics.C16.rankRange": {
+    "MathBooks.Statistics.C15.extreme_queues": {
       "page": 201
     },
-    "MathBooks.Statistics.C16.extremeRanks": {
-      "page": 202
+    "MathBooks.Statistics.C15.queueMaximum": {
+      "page": 201
     },
-    "MathBooks.Statistics.C16.resolution": {
-      "page": 202
+    "MathBooks.Statistics.C16.unbiasedPair": {
+      "page": 204
     },
-    "MathBooks.Statistics.C16.bootstrapPopulation": {
-      "page": 203
+    "MathBooks.Statistics.C16.jobEnumeration": {
+      "page": 204
     },
-    "MathBooks.Statistics.C17.chartSignal": {
+    "MathBooks.Statistics.C16.omitted": {
       "page": 205
     },
-    "MathBooks.Statistics.C17.spacerAlarms": {
+    "MathBooks.Statistics.C16.resampleVar": {
+      "page": 205
+    },
+    "MathBooks.Statistics.C16.studentized": {
       "page": 206
     },
-    "MathBooks.Statistics.C17.halfWidth": {
+    "MathBooks.Statistics.C16.jobVariance": {
+      "page": 206
+    },
+    "MathBooks.Statistics.C16.skewed": {
       "page": 207
     },
-    "MathBooks.Statistics.C17.hiddenSpread": {
+    "MathBooks.Statistics.C16.varianceFactor": {
       "page": 207
     },
-    "MathBooks.Statistics.C17.finiteAlarm": {
+    "MathBooks.Statistics.C16.simulation": {
+      "page": 208
+    },
+    "MathBooks.Statistics.C16.maxAtom": {
       "page": 209
     },
-    "MathBooks.Statistics.C17.risingRun": {
+    "MathBooks.Statistics.C16.medianLow": {
       "page": 209
     },
-    "MathBooks.Statistics.C17.fourChances": {
-      "page": 210
+    "MathBooks.Statistics.C16.medianCenter": {
+      "page": 209
     },
-    "MathBooks.Statistics.C17.sameSide": {
-      "page": 210
+    "MathBooks.Statistics.C16.reflection": {
+      "page": 211
     },
-    "MathBooks.Statistics.C17.capabilityPenalty": {
+    "MathBooks.Statistics.C16.shifted": {
+      "page": 211
+    },
+    "MathBooks.Statistics.C16.correlationRange": {
       "page": 212
     },
-    "MathBooks.Statistics.C17.spacerCapability": {
+    "MathBooks.Statistics.C16.noAdjustment": {
       "page": 212
     },
-    "MathBooks.Statistics.C17.allowedCenters": {
+    "MathBooks.Statistics.C16.groupSum": {
       "page": 213
     },
-    "MathBooks.Statistics.C17.spacerCenters": {
-      "page": 213
-    },
-    "MathBooks.Statistics.C17.clippedLimits": {
+    "MathBooks.Statistics.C16.allocations": {
       "page": 214
     },
-    "MathBooks.Statistics.C17.rateChart": {
+    "MathBooks.Statistics.C16.lowerTail": {
+      "page": 214
+    },
+    "MathBooks.Statistics.C16.rankRange": {
       "page": 215
     },
-    "MathBooks.Statistics.C17.unequalPeriods": {
-      "page": 215
-    },
-    "MathBooks.Statistics.C17.countAlarm": {
+    "MathBooks.Statistics.C16.extremeRanks": {
       "page": 216
     },
-    "MathBooks.Statistics.C17.varianceFloor": {
+    "MathBooks.Statistics.C16.resolution": {
+      "page": 216
+    },
+    "MathBooks.Statistics.C16.bootstrapPopulation": {
       "page": 217
+    },
+    "MathBooks.Statistics.C17.chartSignal": {
+      "page": 219
+    },
+    "MathBooks.Statistics.C17.spacerAlarms": {
+      "page": 220
+    },
+    "MathBooks.Statistics.C17.halfWidth": {
+      "page": 221
+    },
+    "MathBooks.Statistics.C17.hiddenSpread": {
+      "page": 221
+    },
+    "MathBooks.Statistics.C17.finiteAlarm": {
+      "page": 223
+    },
+    "MathBooks.Statistics.C17.risingRun": {
+      "page": 223
+    },
+    "MathBooks.Statistics.C17.fourChances": {
+      "page": 224
+    },
+    "MathBooks.Statistics.C17.sameSide": {
+      "page": 224
+    },
+    "MathBooks.Statistics.C17.capabilityPenalty": {
+      "page": 226
+    },
+    "MathBooks.Statistics.C17.spacerCapability": {
+      "page": 226
+    },
+    "MathBooks.Statistics.C17.allowedCenters": {
+      "page": 227
+    },
+    "MathBooks.Statistics.C17.spacerCenters": {
+      "page": 227
+    },
+    "MathBooks.Statistics.C17.clippedLimits": {
+      "page": 228
+    },
+    "MathBooks.Statistics.C17.rateChart": {
+      "page": 229
+    },
+    "MathBooks.Statistics.C17.unequalPeriods": {
+      "page": 229
+    },
+    "MathBooks.Statistics.C17.countAlarm": {
+      "page": 230
+    },
+    "MathBooks.Statistics.C17.varianceFloor": {
+      "page": 231
     },
     "MathBooks.Statistics.C17.shiftPlanning": {
-      "page": 217
+      "page": 231
     },
     "MathBooks.Statistics.C17.alarmLocation": {
-      "page": 218
+      "page": 232
     },
     "MathBooks.Statistics.C17.smallestShiftGroup": {
-      "page": 218
+      "page": 232
     }
   },
   "chapters": [
@@ -824,15 +863,15 @@
     70,
     82,
     96,
-    109,
-    118,
-    130,
-    140,
-    149,
-    158,
-    167,
-    176,
-    189,
-    204
+    123,
+    132,
+    144,
+    154,
+    163,
+    172,
+    181,
+    190,
+    203,
+    218
   ]
 }

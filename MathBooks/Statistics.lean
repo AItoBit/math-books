@@ -1,3 +1,6 @@
+import Mathlib.Probability.Distributions.Gaussian.Multivariate
+import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+import Mathlib.Probability.HasLaw
 import Mathlib.Probability.CentralLimitTheorem
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -16,7 +19,7 @@ namespace MathBooks.Statistics
 /-!
 # Statistics with Lean 4
 
-Year 1 · Semester 1 · 238 pages · [Open book](books/Statistics.pdf#page=1)
+Year 1 · Semester 1 · 252 pages · [Open book](books/Statistics.pdf#page=1)
 
  * [Contents · 2](books/Statistics.pdf#page=2)
  * [How to study a statistical claim · 3](books/Statistics.pdf#page=3)
@@ -25,9 +28,9 @@ Year 1 · Semester 1 · 238 pages · [Open book](books/Statistics.pdf#page=1)
 
 What is the unit of observation? How did it enter the sample? What would have been different under another assignment? Return to these questions before choosing a formula. Try the linked practice problems before opening the worked solutions.
 
-Scope. Each of the 265 numbered items has a statement, an English argument and a Lean declaration. The 142 exercises share the numbering of the print edition. A calculation with a supplied critical value checks the calculation. The distributional assumptions and the suitability of the study design require their own justification. Chapter 5 ends with the central limit theorem for the sample mean and its threshold probabilities.
+Scope. Each of the 278 numbered items has a statement, an English argument and a Lean declaration. The 142 exercises share the numbering of the print edition. A calculation with a supplied critical value checks the calculation. The distributional assumptions and the suitability of the study design require their own justification. Chapter 5 ends with the central limit theorem for the sample mean and its threshold probabilities. Section 7.4 derives the exact chi-square, Student and F laws for Gaussian samples.
 
-[Proof index and build evidence](verification/Statistics/) · [Exercise directory](books/Statistics.pdf#page=227)
+[Proof index and build evidence](verification/Statistics/) · [Exercise directory](books/Statistics.pdf#page=241)
 -/
 
 
@@ -3123,12 +3126,13 @@ namespace C07
 /-!
 ## 7. Comparing means and spreads
 
-[Read pages 96–108](books/Statistics.pdf#page=96) · [Practice](MathBooks/StatisticsPractice/?chapter=7)
+[Read pages 96–122](books/Statistics.pdf#page=96) · [Practice](MathBooks/StatisticsPractice/?chapter=7)
 
  * [7.1 One mean and matched pairs · 97](books/Statistics.pdf#page=97)
  * [7.2 Independent groups and the Welch procedure · 101](books/Statistics.pdf#page=101)
  * [7.3 Spread, robustness and planning · 104](books/Statistics.pdf#page=104)
  * [Chapter 7 exercises · 106](books/Statistics.pdf#page=106)
+ * [7.4 Where the reference laws come from · 109](books/Statistics.pdf#page=109)
 
 Five devices run the same task under an old scheduler and a new one. The reductions in running time, measured as old minus new, are $`1,2,2,3,2` milliseconds. Is there evidence of an improvement? A device may be slow under both schedulers. Pairing controls for a shared device effect. Estimate the variability of the five differences before deciding whether the design improved precision.
 
@@ -3530,6 +3534,377 @@ With a fixed total of 60 and positive spreads 6 and 3, the squared penalty vanis
 With marginal variance 4, covariance 2 and eight independent pairs, the paired mean difference has variance 2(4 − 2)/8 = 0.5. Ignoring pairing gives 1. Its standard error is therefore inflated by a factor of √2. Changing the covariance to −2 gives the paired variance 1.5, and now the independence calculation understates uncertainty.
 -/
 
+/-!
+### 7.4 · Where the reference laws come from
+
+Why does a sample of six observations contribute only five degrees of freedom? Think of the observations as a point in six dimensions. Moving along the line of constant vectors changes the average and leaves every difference unchanged. Moving perpendicular to that line leaves the average fixed. A normal sample lets us turn this geometry into an exact statement about probabilities.
+
+Write N = n + 1. For a vector x write A for its average, Q for its sum of squared deviations from A and Z for its sum divided by √N. All sums below run over the observed coordinates. Lean numbers them from 0. We first work in standard units.
+
+Definition. The chi-square law with n degrees of freedom is the distribution of the sum of squares of n independent standard normals. For an independent standard normal G and chi-square variable U with n degrees of freedom, Student's t law is the distribution of G divided by √(U/n). For independent chi-square variables U and V with r and s degrees of freedom, the F law is the distribution of (U/r)/(V/s). These definitions specify measures on the real line. We will derive the sample statistics that have those laws.
+-/
+
+open MeasureTheory ProbabilityTheory WithLp
+open scoped Real NNReal RealInnerProductSpace
+
+set_option maxHeartbeats 800000
+
+noncomputable def average {m : ℕ} (x : Fin m → ℝ) : ℝ :=
+  (∑ i, x i) / m
+
+noncomputable def residualSS {m : ℕ} (x : Fin m → ℝ) : ℝ :=
+  ∑ i, (x i - average x)^2
+
+noncomputable def zSum {m : ℕ} (x : Fin m → ℝ) : ℝ :=
+  (∑ i, x i) / √(m : ℝ)
+
+noncomputable def normals (m : ℕ) : Measure (Fin m → ℝ) :=
+  Measure.pi (fun _ ↦ gaussianReal 0 1)
+
+noncomputable def chiSq (n : ℕ) : Measure ℝ :=
+  (normals n).map (fun x ↦ ∑ i, (x i)^2)
+
+noncomputable def studentLaw (n : ℕ) : Measure ℝ :=
+  ((gaussianReal 0 1).prod (chiSq n)).map
+    (fun p ↦ p.1 / √(p.2 / n))
+
+noncomputable def fisherLaw (r s : ℕ) : Measure ℝ :=
+  ((chiSq r).prod (chiSq s)).map
+    (fun p ↦ (p.1 / r) / (p.2 / s))
+
+/-!
+Lemma 7.15. A sum of squares splits in two
+
+For a nonempty row, the total squared length equals the squared standardized sum plus the residual sum of squares.
+
+Proof. Expand each squared deviation. The mixed terms sum to minus twice A times the total, and the constant terms sum to N times A squared. Since the total is NA, the net correction is minus N times A squared. This is exactly the negative of Z squared.
+-/
+
+theorem splitSS {m : ℕ} (x : Fin m → ℝ) (hm : 0 < m) :
+    zSum x ^ 2 + residualSS x = ∑ i, x i ^ 2 := by
+  have h : (m : ℝ) ≠ 0 := by positivity
+  unfold residualSS average zSum
+  simp only [sub_sq, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    ← Finset.sum_mul, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, div_pow,
+    Real.sq_sqrt (Nat.cast_nonneg m)]
+  field_simp <;> ring
+
+/-!
+Lemma 7.16. Put the average on the first axis
+
+There is a linear isometry of N-dimensional space taking every row x to a row whose first coordinate is Z.
+
+Proof. The constant vector u with entries 1/√N has squared length N/N = 1. The first coordinate vector e has the same length. Reflect across the hyperplane perpendicular to u minus e. This carries u to e, including the case u = e when the reflection is the identity. Preservation of inner products makes the new first coordinate equal to the inner product of u with x, namely Z.
+-/
+
+theorem meanAxis (n : ℕ) :
+    ∃ R : EuclideanSpace ℝ (Fin (n+1)) ≃ₗᵢ[ℝ]
+        EuclideanSpace ℝ (Fin (n+1)),
+      ∀ x : Fin (n+1) → ℝ, (R (toLp 2 x)) 0 = zSum x := by
+  let u : EuclideanSpace ℝ (Fin (n+1)) :=
+    toLp 2 (fun _ ↦ (√((n+1 : ℕ) : ℝ))⁻¹)
+  let e : EuclideanSpace ℝ (Fin (n+1)) :=
+    EuclideanSpace.single 0 1
+  have hu : ‖u‖ ^ 2 = 1 := by
+    rw [EuclideanSpace.real_norm_sq_eq]
+    change (∑ _ : Fin (n+1), (√((n+1 : ℕ) : ℝ))⁻¹ ^ 2) = 1
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul, inv_pow, Real.sq_sqrt (by positivity)]
+    exact mul_inv_cancel₀ (by positivity)
+  have he : ‖e‖ = 1 := by simp [e, EuclideanSpace.single]
+  have h : ‖u‖ = ‖e‖ := by
+    rw [he, ← Real.sqrt_sq (norm_nonneg u), hu, Real.sqrt_one]
+  let R := (Submodule.span ℝ {u - e}).orthogonal.reflection
+  have hr : R u = e := Submodule.reflection_sub h
+  refine ⟨R, fun x ↦ ?_⟩
+  have hi := R.inner_map_map u (toLp 2 x)
+  rw [hr] at hi
+  unfold e at hi
+  rw [EuclideanSpace.inner_single_left] at hi
+  simpa [u, PiLp.inner_apply, zSum, div_eq_mul_inv,
+    Finset.sum_mul, mul_comm] using hi
+
+/-!
+Lemma 7.17. Rotating a normal row preserves its law
+
+An orthogonal change of coordinates of an independent standard normal row again gives an independent standard normal row.
+
+Proof. The joint density is a constant times the exponential of minus half the squared length. An orthogonal map preserves that length and has absolute determinant one. Thus the change of variables preserves the density. In Lean we use the equivalent invariance of the standard Gaussian measure under a linear isometry, transporting the row into Euclidean space and back.
+-/
+
+theorem rotateNormals {m : ℕ}
+    (R : EuclideanSpace ℝ (Fin m) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin m)) :
+    HasLaw (fun x : Fin m → ℝ ↦ ofLp (R (toLp 2 x)))
+      (normals m) (normals m) := by
+  have ha : HasLaw (toLp 2 : (Fin m → ℝ) → EuclideanSpace ℝ (Fin m))
+      (stdGaussian _) (normals m) :=
+    ⟨by fun_prop, map_pi_eq_stdGaussian⟩
+  have hb : HasLaw R (stdGaussian _) (stdGaussian _) :=
+    ⟨by fun_prop, stdGaussian_map R⟩
+  have hc : HasLaw (ofLp : EuclideanSpace ℝ (Fin m) → (Fin m → ℝ))
+      (normals m) (stdGaussian _) := by
+    refine ⟨by fun_prop, ?_⟩
+    rw [← ha.map_eq, Measure.map_map (by fun_prop) (by fun_prop)]
+    exact Measure.map_id
+  exact hc.fun_comp (hb.fun_comp ha)
+
+/-!
+Lemma 7.18. The first coordinate and the remaining energy
+
+In a standard normal row the first coordinate and the sum of squares of the other n coordinates have the product of a standard normal law and a chi-square law with n degrees of freedom.
+
+Proof. Splitting a product of N probability measures after the first factor gives a normal variable independent of a row of length n. Sum the squares in that second row. This measurable transformation leaves the first factor alone. The second factor becomes the chi-square measure by its definition.
+-/
+
+theorem firstAndTail (n : ℕ) :
+    HasLaw (fun x : Fin (n+1) → ℝ ↦
+      (x 0, ∑ j : Fin n, x (j.succ) ^ 2))
+      ((gaussianReal 0 1).prod (chiSq n)) (normals (n+1)) := by
+  let q : (Fin n → ℝ) → ℝ := fun x ↦ ∑ i, x i ^ 2
+  have hq : Measurable q := by unfold q; fun_prop
+  have hs : HasLaw (fun x : Fin (n+1) → ℝ ↦
+      (x 0, fun j : Fin n ↦ x j.succ))
+      ((gaussianReal 0 1).prod (normals n)) (normals (n+1)) :=
+    (measurePreserving_piFinSuccAbove
+      (fun _ : Fin (n+1) ↦ gaussianReal 0 1) 0).hasLaw
+  have hm : HasLaw (Prod.map (id : ℝ → ℝ) q)
+      ((gaussianReal 0 1).prod (chiSq n))
+      ((gaussianReal 0 1).prod (normals n)) := by
+    refine ⟨(measurable_id.prodMap hq).aemeasurable, ?_⟩
+    haveI : IsProbabilityMeasure (normals n) := by
+      unfold normals
+      infer_instance
+    rw [← Measure.map_prod_map _ _ measurable_id hq, Measure.map_id]
+    rfl
+  exact hm.fun_comp hs
+
+/-!
+Theorem 7.19. A normal mean is independent of residual variation
+
+For a standard normal sample of size n + 1 the pair (Z,Q) has the product of a standard normal law and a chi-square law with n degrees of freedom.
+
+Proof. Use the rotation in Lemma 7.16. Its output has the original law by Lemma 7.17. The first squared coordinate is Z squared. Subtract it from the unchanged total squared length. Lemma 7.15 identifies the remainder as Q. Now apply Lemma 7.18. The product in the conclusion proves independence as well as identifying both distributions.
+-/
+
+theorem normalDecomposition (n : ℕ) :
+    HasLaw (fun x : Fin (n+1) → ℝ ↦ (zSum x, residualSS x))
+      ((gaussianReal 0 1).prod (chiSq n)) (normals (n+1)) := by
+  obtain ⟨R,hR⟩ := meanAxis n
+  apply ((firstAndTail n).fun_comp (rotateNormals R)).congr
+  refine Filter.Eventually.of_forall fun x ↦ ?_
+  apply Prod.ext
+  · exact (hR x).symm
+  · have h := congrArg (fun t : ℝ ↦ t^2) (R.norm_map (toLp 2 x))
+    dsimp only at h
+    rw [EuclideanSpace.real_norm_sq_eq, EuclideanSpace.real_norm_sq_eq,
+      Fin.sum_univ_succ, hR x] at h
+    exact add_left_cancel ((splitSS x (Nat.succ_pos n)).trans h.symm)
+
+/-!
+#### Back to measured data
+
+Suppose now that the readings have common mean μ and standard deviation σ, with σ positive. A reading of 14 with μ = 10 and σ = 2 becomes 2 in standard units. The same change of units acts on every coordinate. We must track both the probability law and the algebra of the observed data.
+-/
+
+variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+  [IsProbabilityMeasure P]
+
+/-!
+Lemma 7.20. Standardizing the observations
+
+Subtracting the common mean and dividing by the positive standard deviation turns independent Gaussian readings into a row of independent standard normals.
+
+Proof. Translation subtracts μ from the mean and preserves the variance. Scaling by 1/σ divides the variance by σ squared, giving one. Each new coordinate depends measurably on its own original coordinate, so independence is preserved. Hence the joint law is the product of the marginal laws.
+-/
+
+theorem standardRow {m : ℕ} (X : Fin m → Ω → ℝ) (μ σ : ℝ)
+    (hs : 0 < σ) (hi : iIndepFun X P)
+    (hg : ∀ i, HasLaw (X i)
+      (gaussianReal μ ⟨σ^2, sq_nonneg σ⟩) P) :
+    HasLaw (fun ω i ↦ (X i ω - μ) / σ) (normals m) P := by
+  have hv : (⟨σ^2, sq_nonneg σ⟩ : ℝ≥0) ≠ 0 := by
+    intro h
+    have hh : σ^2 = 0 := congrArg (fun v : ℝ≥0 ↦ (v : ℝ)) h
+    exact (pow_ne_zero 2 hs.ne') hh
+  have h (i : Fin m) : HasLaw (fun ω ↦ (X i ω - μ) / σ)
+      (gaussianReal 0 1) P := by
+    simpa only [sub_self, zero_div, div_self hv] using
+      gaussianReal_div_const (gaussianReal_sub_const (hg i) μ) σ
+  exact (hi.comp (fun _ x ↦ (x - μ) / σ)
+    (by fun_prop)).hasLaw_pi (μ := fun _ ↦ gaussianReal 0 1) h
+
+/-!
+Lemma 7.21. How centering and scaling change the two statistics
+
+For a row of length m, standardization changes Z into √m times the difference of the original average and μ, divided by σ. It changes Q into the original Q divided by σ squared.
+
+Proof. Summation subtracts m copies of μ and division by σ factors out. Lemma 5.14 puts the result in the required form. The average transforms by the same affine rule as each reading. Subtracting that average cancels μ, so each residual is divided by σ and every square by σ squared.
+-/
+
+theorem changeUnits {m : ℕ} (x : Fin m → ℝ) (μ σ : ℝ)
+    (hm : 0 < m) (hs : 0 < σ) :
+    (zSum (fun i ↦ (x i - μ) / σ),
+      residualSS (fun i ↦ (x i - μ) / σ)) =
+    (√(m : ℝ) * (average x - μ) / σ, residualSS x / σ^2) := by
+  have h : (m : ℝ) ≠ 0 := by positivity
+  have ha : average (fun i ↦ (x i - μ) / σ) =
+      (average x - μ) / σ := by
+    unfold average
+    rw [← Finset.sum_div, Finset.sum_sub_distrib, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    field_simp
+  apply Prod.ext
+  · simp only [Prod.fst]
+    unfold zSum average
+    rw [← Finset.sum_div, Finset.sum_sub_distrib, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      C05.normalizeMean _ _ _ _ (Nat.cast_nonneg m)]
+    exact div_eq_inv_mul _ _
+  · simp only [Prod.snd]
+    unfold residualSS
+    rw [Finset.sum_div, ha]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [← sub_div, sub_sub_sub_cancel_right, div_pow]
+
+/-!
+Theorem 7.22. The joint sampling law in the original units
+
+Under independent Gaussian sampling, the standardized sample mean and the residual sum of squares divided by σ squared are independent, with standard normal and chi-square laws respectively. The latter has one fewer degree of freedom than the sample size.
+
+Proof. Standardize all readings by Lemma 7.20. Apply the product law of Theorem 7.19 to that row. The two components agree pointwise with the stated statistics by Lemma 7.21. In particular, independence here follows from the normal model. An arbitrary sample with zero covariance between two statistics need not give this product law.
+-/
+
+theorem jointSampling {n : ℕ} (X : Fin (n+1) → Ω → ℝ) (μ σ : ℝ)
+    (hs : 0 < σ) (hi : iIndepFun X P)
+    (hg : ∀ i, HasLaw (X i)
+      (gaussianReal μ ⟨σ^2, sq_nonneg σ⟩) P) :
+    HasLaw (fun ω ↦
+      (√((n+1 : ℕ) : ℝ) * (average (fun i ↦ X i ω) - μ) / σ,
+        residualSS (fun i ↦ X i ω) / σ^2))
+      ((gaussianReal 0 1).prod (chiSq n)) P := by
+  apply ((normalDecomposition n).fun_comp
+    (standardRow X μ σ hs hi hg)).congr
+  exact Filter.Eventually.of_forall fun ω ↦
+    (changeUnits (fun i ↦ X i ω) μ σ (Nat.succ_pos n) hs).symm
+
+/-!
+Theorem 7.23. The chi-square pivot for variance
+
+In a normal sample of size n + 1, the residual sum of squares divided by the population variance has the chi-square law with n degrees of freedom. For n positive the numerator is n times the unbiased sample variance.
+
+Proof. Project the product law of Theorem 7.22 onto its second coordinate. Integrating out the first coordinate contributes one, the total mass of the standard normal law. The remaining distribution is precisely the chi-square law.
+-/
+
+theorem variancePivot {n : ℕ} (X : Fin (n+1) → Ω → ℝ) (μ σ : ℝ)
+    (hs : 0 < σ) (hi : iIndepFun X P)
+    (hg : ∀ i, HasLaw (X i)
+      (gaussianReal μ ⟨σ^2, sq_nonneg σ⟩) P) :
+    HasLaw (fun ω ↦ residualSS (fun i ↦ X i ω) / σ^2)
+      (chiSq n) P := by
+  haveI : IsProbabilityMeasure (chiSq n) := by
+    unfold chiSq normals
+    infer_instance
+  have hp : HasLaw Prod.snd (chiSq n)
+      ((gaussianReal 0 1).prod (chiSq n)) :=
+    measurePreserving_snd.hasLaw
+  exact hp.fun_comp (jointSampling X μ σ hs hi hg)
+
+/-!
+Lemma 7.24. The denominator is positive almost surely
+
+With at least one degree of freedom the chi-square distribution gives probability one to the positive half-line.
+
+Proof. A sum of squares is at least the square of its first coordinate. A standard normal has a density, so that coordinate equals zero with probability zero. Outside this null event the first square is strictly positive. This justifies ordinary division in the sampling statements even though Lean defines division by zero.
+-/
+
+theorem positiveChi {n : ℕ} (hn : 0 < n) :
+    ∀ᵐ u ∂chiSq n, 0 < u := by
+  haveI : NullSingletonClass (gaussianReal 0 1) :=
+    nullSingletonClass_gaussianReal one_ne_zero
+  let k : Fin n := ⟨0,hn⟩
+  unfold chiSq normals
+  rw [ae_map_iff (by fun_prop) measurableSet_Ioi]
+  filter_upwards [Measure.ae_eval_ne
+    (fun _ : Fin n ↦ gaussianReal 0 1) k 0] with x hx
+  exact lt_of_lt_of_le (sq_pos_of_ne_zero hx)
+    (Finset.single_le_sum (f := fun i ↦ (x i)^2)
+      (fun i _ ↦ sq_nonneg _) (Finset.mem_univ k))
+
+/-!
+Theorem 7.25. Student's exact one-sample law
+
+For n + 1 independent normal observations with n positive, divide √(n + 1) times the difference of the sample mean and μ by the sample standard deviation. The result has Student's t law with n degrees of freedom.
+
+Proof. Write S squared for Q/n. By Theorem 7.22 the standardized mean is independent of Q divided by σ squared. Divide the first component by the square root of the second component divided by n. The denominator equals S/σ because σ is positive. The two factors 1/σ cancel, leaving an observable statistic once the proposed mean is specified. Lemma 7.24 excludes a vanishing denominator almost surely.
+-/
+
+theorem studentPivot {n : ℕ} (hn : 0 < n)
+    (X : Fin (n+1) → Ω → ℝ) (μ σ : ℝ)
+    (hs : 0 < σ) (hi : iIndepFun X P)
+    (hg : ∀ i, HasLaw (X i)
+      (gaussianReal μ ⟨σ^2, sq_nonneg σ⟩) P) :
+    HasLaw (fun ω ↦
+      √((n+1 : ℕ) : ℝ) * (average (fun i ↦ X i ω) - μ) /
+        √(residualSS (fun i ↦ X i ω) / n)) (studentLaw n) P := by
+  have ht : HasLaw (fun p : ℝ × ℝ ↦ p.1 / √(p.2 / n))
+      (studentLaw n) ((gaussianReal 0 1).prod (chiSq n)) :=
+    hasLaw_map (by fun_prop)
+  apply (ht.fun_comp (jointSampling X μ σ hs hi hg)).congr
+  refine Filter.Eventually.of_forall fun ω ↦ ?_
+  dsimp only
+  have hq : 0 ≤ residualSS (fun i ↦ X i ω) / n := by
+    unfold residualSS
+    exact div_nonneg (Finset.sum_nonneg fun i _ ↦ sq_nonneg _)
+      (Nat.cast_pos.mpr hn).le
+  rw [div_right_comm (residualSS _) (σ^2), Real.sqrt_div hq,
+    Real.sqrt_sq hs.le, div_div_div_cancel_right₀ hs.ne']
+
+/-!
+Theorem 7.26. Fisher's exact law for two independent samples
+
+Take independent normal samples of sizes r + 1 and s + 1, each with positive population spread. Divide each unbiased sample variance by its own population variance. Their ratio has the F law with ordered degrees of freedom r and s. The order records which sample is in the numerator.
+
+Proof. Apply Theorem 7.23 separately to each row. Each standardized residual energy uses only its own row, so independence of the rows gives a product of chi-square laws. Divide the two energies by r and s respectively and take their ratio. By definition this gives the F law. If the population variances are equal the common factor cancels. The result concerns exact normal sampling, while the Welch approximation in Section 7.2 answers a different question.
+-/
+
+theorem fisherPivot {r s : ℕ} (hr : 0 < r) (hs : 0 < s)
+    (X : Fin (r+1) → Ω → ℝ) (Y : Fin (s+1) → Ω → ℝ)
+    (a b u v : ℝ) (hu : 0 < u) (hv : 0 < v)
+    (ix : iIndepFun X P) (iy : iIndepFun Y P)
+    (gx : ∀ i, HasLaw (X i) (gaussianReal a ⟨u^2, sq_nonneg u⟩) P)
+    (gy : ∀ i, HasLaw (Y i) (gaussianReal b ⟨v^2, sq_nonneg v⟩) P)
+    (hxy : IndepFun (fun ω i ↦ X i ω) (fun ω i ↦ Y i ω) P) :
+    HasLaw (fun ω ↦ (residualSS (fun i ↦ X i ω) / u^2 / r) /
+      (residualSS (fun i ↦ Y i ω) / v^2 / s)) (fisherLaw r s) P := by
+  have mx : Measurable (fun x : Fin (r+1) → ℝ ↦ residualSS x / u^2) := by
+    unfold residualSS average
+    fun_prop
+  have my : Measurable (fun y : Fin (s+1) → ℝ ↦ residualSS y / v^2) := by
+    unfold residualSS average
+    fun_prop
+  have hp := (hxy.comp mx my).hasLaw_prod
+    (variancePivot X a u hu ix gx) (variancePivot Y b v hv iy gy)
+  have hf : HasLaw (fun p : ℝ × ℝ ↦ (p.1 / r) / (p.2 / s))
+      (fisherLaw r s) ((chiSq r).prod (chiSq s)) :=
+    hasLaw_map (by fun_prop)
+  exact hf.fun_comp hp
+
+/-!
+Example 7.27. A two-reading check
+
+Take the readings 2 and 6 with population mean 3 and standard deviation 2. Find the average, the residual energy and the square of the Student statistic.
+
+Solution. Their average is 4 and the residual sum of squares is 8. The standardized mean is √2/2 and the standardized residual energy is 2. Their Student ratio is 1/2. In two dimensions the first axis is the diagonal and the other axis records the difference. Squaring removes the sign of that difference. This small example makes the single remaining degree of freedom visible.
+-/
+
+theorem twoReadings :
+    let x : Fin 2 → ℝ := ![2,6]
+    average x = 4 ∧ residualSS x = 8 ∧
+      2 * (average x - 3)^2 / residualSS x = (1/2 : ℝ)^2 := by
+  norm_num [residualSS, average, Fin.sum_univ_two]
+
 end C07
 
 namespace C08
@@ -3537,11 +3912,11 @@ namespace C08
 /-!
 ## 8. Estimating success rates
 
-[Read pages 109–117](books/Statistics.pdf#page=109) · [Practice](MathBooks/StatisticsPractice/?chapter=8)
+[Read pages 123–131](books/Statistics.pdf#page=123) · [Practice](MathBooks/StatisticsPractice/?chapter=8)
 
- * [8.1 One binary outcome · 110](books/Statistics.pdf#page=110)
- * [8.2 Absolute and relative differences · 113](books/Statistics.pdf#page=113)
- * [Chapter 8 exercises · 115](books/Statistics.pdf#page=115)
+ * [8.1 One binary outcome · 124](books/Statistics.pdf#page=124)
+ * [8.2 Absolute and relative differences · 127](books/Statistics.pdf#page=127)
+ * [Chapter 8 exercises · 129](books/Statistics.pdf#page=129)
 
 Two firmware versions face the same qualification test. Version A passes on $`80` of $`100` devices, version B on $`60` of $`100` different devices. Each device is classified once. The team wants an estimate of the pass probability under each version and of the improvement from switching versions.
 
@@ -3840,12 +4215,12 @@ namespace C09
 /-!
 ## 9. Counts, independence and fit
 
-[Read pages 118–129](books/Statistics.pdf#page=118) · [Practice](MathBooks/StatisticsPractice/?chapter=9)
+[Read pages 132–143](books/Statistics.pdf#page=132) · [Practice](MathBooks/StatisticsPractice/?chapter=9)
 
- * [9.1 Testing a relationship between categories · 119](books/Statistics.pdf#page=119)
- * [9.2 How the sampling model enters a table · 122](books/Statistics.pdf#page=122)
- * [9.3 Goodness of fit for a single distribution · 125](books/Statistics.pdf#page=125)
- * [Chapter 9 exercises · 128](books/Statistics.pdf#page=128)
+ * [9.1 Testing a relationship between categories · 133](books/Statistics.pdf#page=133)
+ * [9.2 How the sampling model enters a table · 136](books/Statistics.pdf#page=136)
+ * [9.3 Goodness of fit for a single distribution · 139](books/Statistics.pdf#page=139)
+ * [Chapter 9 exercises · 142](books/Statistics.pdf#page=142)
 
 The pass rates in Chapter 8 can be arranged in a table. Think of one row for each firmware version and one column for each outcome. The same layout can accommodate a third version or break failures down by cause. A single difference between proportions can no longer describe all the discrepancies.
 
@@ -4267,11 +4642,11 @@ open Finset
 /-!
 ## 10. Regression inference and prediction
 
-[Read pages 130–139](books/Statistics.pdf#page=130) · [Practice](MathBooks/StatisticsPractice/?chapter=10)
+[Read pages 144–153](books/Statistics.pdf#page=144) · [Practice](MathBooks/StatisticsPractice/?chapter=10)
 
- * [10.1 Fitting a line and quantifying uncertainty · 131](books/Statistics.pdf#page=131)
- * [10.2 Decomposing variation and testing a slope · 135](books/Statistics.pdf#page=135)
- * [Chapter 10 exercises · 138](books/Statistics.pdf#page=138)
+ * [10.1 Fitting a line and quantifying uncertainty · 145](books/Statistics.pdf#page=145)
+ * [10.2 Decomposing variation and testing a slope · 149](books/Statistics.pdf#page=149)
+ * [Chapter 10 exercises · 152](books/Statistics.pdf#page=152)
 
 A sensor sits on a test bench. Five settings of a dial give five readings. The technician wants a calibration line, the engineer wants a plausible range for tomorrow's reading, and a reviewer wants to know whether changing the setting makes any detectable difference. They can all use one fit. They cannot all use the same interval.
 
@@ -4573,11 +4948,11 @@ namespace C11
 /-!
 ## 11. Multiple regression
 
-[Read pages 140–148](books/Statistics.pdf#page=140) · [Practice](MathBooks/StatisticsPractice/?chapter=11)
+[Read pages 154–162](books/Statistics.pdf#page=154) · [Practice](MathBooks/StatisticsPractice/?chapter=11)
 
- * [11.1 Partial slopes and model comparisons · 141](books/Statistics.pdf#page=141)
- * [11.2 A throughput experiment · 144](books/Statistics.pdf#page=144)
- * [Chapter 11 exercises · 146](books/Statistics.pdf#page=146)
+ * [11.1 Partial slopes and model comparisons · 155](books/Statistics.pdf#page=155)
+ * [11.2 A throughput experiment · 158](books/Statistics.pdf#page=158)
+ * [Chapter 11 exercises · 160](books/Statistics.pdf#page=160)
 
 A laboratory tests two switches on an instrument. Each switch can change throughput, and switching both together might do more than the sum of their individual changes. A table of pairwise correlations cannot answer every question about this design. We need to say what is being held fixed, what else enters the model, and what residual pattern would argue for a different model.
 
@@ -4846,11 +5221,11 @@ open Finset
 /-!
 ## 12. One-way analysis of variance
 
-[Read pages 149–157](books/Statistics.pdf#page=149) · [Practice](MathBooks/StatisticsPractice/?chapter=12)
+[Read pages 163–171](books/Statistics.pdf#page=163) · [Practice](MathBooks/StatisticsPractice/?chapter=12)
 
- * [12.1 Separating group effects from noise · 150](books/Statistics.pdf#page=150)
- * [12.2 Contrasts and simultaneous comparisons · 153](books/Statistics.pdf#page=153)
- * [Chapter 12 exercises · 156](books/Statistics.pdf#page=156)
+ * [12.1 Separating group effects from noise · 164](books/Statistics.pdf#page=164)
+ * [12.2 Contrasts and simultaneous comparisons · 167](books/Statistics.pdf#page=167)
+ * [Chapter 12 exercises · 170](books/Statistics.pdf#page=170)
 
 Nine test panels receive one of three protective coatings. Each panel is exposed to abrasion until its coating fails. The factory would like to know whether average lifetime differs among the products. The design engineer has a more specific question. Does the experimental coating outlast the average of the two established products?
 
@@ -5137,11 +5512,11 @@ namespace C13
 /-!
 ## 13. Two-way analysis of variance
 
-[Read pages 158–166](books/Statistics.pdf#page=158) · [Practice](MathBooks/StatisticsPractice/?chapter=13)
+[Read pages 172–180](books/Statistics.pdf#page=172) · [Practice](MathBooks/StatisticsPractice/?chapter=13)
 
- * [13.1 Main effects and interactions · 159](books/Statistics.pdf#page=159)
- * [13.2 Inference in a replicated factorial design · 162](books/Statistics.pdf#page=162)
- * [Chapter 13 exercises · 165](books/Statistics.pdf#page=165)
+ * [13.1 Main effects and interactions · 173](books/Statistics.pdf#page=173)
+ * [13.2 Inference in a replicated factorial design · 176](books/Statistics.pdf#page=176)
+ * [Chapter 13 exercises · 179](books/Statistics.pdf#page=179)
 
 A process engineer can change the material and the operating temperature. Testing each change separately would seem economical. Yet if a temperature increase benefits one material and hurts another, the average temperature effect can be zero while the choice matters for every run. A factorial experiment deliberately crosses the two factors so that each material is tested at both temperatures.
 
@@ -5416,11 +5791,11 @@ namespace C14
 /-!
 ## 14. Logistic regression
 
-[Read pages 167–175](books/Statistics.pdf#page=167) · [Practice](MathBooks/StatisticsPractice/?chapter=14)
+[Read pages 181–189](books/Statistics.pdf#page=181) · [Practice](MathBooks/StatisticsPractice/?chapter=14)
 
- * [14.1 From a binary outcome to a fitted probability · 168](books/Statistics.pdf#page=168)
- * [14.2 Inference and adjusted odds ratios · 171](books/Statistics.pdf#page=171)
- * [Chapter 14 exercises · 174](books/Statistics.pdf#page=174)
+ * [14.1 From a binary outcome to a fitted probability · 182](books/Statistics.pdf#page=182)
+ * [14.2 Inference and adjusted odds ratios · 185](books/Statistics.pdf#page=185)
+ * [Chapter 14 exercises · 188](books/Statistics.pdf#page=188)
 
 An inspector checks components on two production lines. On the original line 6 of 30 fail inspection. On the new line 12 of 24 fail. The manager hears that failure is four times as likely on the new line. That statement mixes up two measures. The observed probabilities have ratio $`2.5`, while the observed odds have ratio $`4`.
 
@@ -5749,12 +6124,12 @@ open Finset
 /-!
 ## 15. Rank-based tests
 
-[Read pages 176–188](books/Statistics.pdf#page=176) · [Practice](MathBooks/StatisticsPractice/?chapter=15)
+[Read pages 190–202](books/Statistics.pdf#page=190) · [Practice](MathBooks/StatisticsPractice/?chapter=15)
 
- * [15.1 The Wilcoxon rank sum test · 177](books/Statistics.pdf#page=177)
- * [15.2 The Wilcoxon signed rank test · 180](books/Statistics.pdf#page=180)
- * [15.3 The Kruskal–Wallis test · 183](books/Statistics.pdf#page=183)
- * [Chapter 15 exercises · 186](books/Statistics.pdf#page=186)
+ * [15.1 The Wilcoxon rank sum test · 191](books/Statistics.pdf#page=191)
+ * [15.2 The Wilcoxon signed rank test · 194](books/Statistics.pdf#page=194)
+ * [15.3 The Kruskal–Wallis test · 197](books/Statistics.pdf#page=197)
+ * [Chapter 15 exercises · 200](books/Statistics.pdf#page=200)
 
 One service desk handles a complicated request that takes an hour. Every other request takes only minutes. The hour is real and matters to someone planning staff capacity. A second question, whether one desk tends to be faster than another, can be approached by comparing the order of the times. Moving the largest time still farther away has no effect on its rank.
 
@@ -6144,14 +6519,14 @@ namespace C16
 /-!
 ## 16. Bootstrap and permutation methods
 
-[Read pages 189–203](books/Statistics.pdf#page=189) · [Practice](MathBooks/StatisticsPractice/?chapter=16)
+[Read pages 203–217](books/Statistics.pdf#page=203) · [Practice](MathBooks/StatisticsPractice/?chapter=16)
 
- * [16.1 Constructing a bootstrap distribution · 190](books/Statistics.pdf#page=190)
- * [16.2 Standard errors and studentization · 192](books/Statistics.pdf#page=192)
- * [16.3 Accuracy, small samples and extremes · 194](books/Statistics.pdf#page=194)
- * [16.4 From a resampling law to an interval · 196](books/Statistics.pdf#page=196)
- * [16.5 Permutation tests and exchangeability · 199](books/Statistics.pdf#page=199)
- * [Chapter 16 exercises · 201](books/Statistics.pdf#page=201)
+ * [16.1 Constructing a bootstrap distribution · 204](books/Statistics.pdf#page=204)
+ * [16.2 Standard errors and studentization · 206](books/Statistics.pdf#page=206)
+ * [16.3 Accuracy, small samples and extremes · 208](books/Statistics.pdf#page=208)
+ * [16.4 From a resampling law to an interval · 210](books/Statistics.pdf#page=210)
+ * [16.5 Permutation tests and exchangeability · 213](books/Statistics.pdf#page=213)
+ * [Chapter 16 exercises · 215](books/Statistics.pdf#page=215)
 
 Three jobs take 2, 4 and 9 minutes. If we could repeat the study, how much might the mean change? A bootstrap treats the empirical distribution as a temporary population. Each resample imitates the act of sampling from it. A permutation test asks a different question about what might have happened under a particular null hypothesis.
 
@@ -6663,13 +7038,13 @@ namespace C17
 /-!
 ## 17. Process control and capability
 
-[Read pages 204–218](books/Statistics.pdf#page=204) · [Practice](MathBooks/StatisticsPractice/?chapter=17)
+[Read pages 218–232](books/Statistics.pdf#page=218) · [Practice](MathBooks/StatisticsPractice/?chapter=17)
 
- * [17.1 Monitoring location and spread · 205](books/Statistics.pdf#page=205)
- * [17.2 Designing a chart and responding to signals · 208](books/Statistics.pdf#page=208)
- * [17.3 Capability relative to specifications · 211](books/Statistics.pdf#page=211)
- * [17.4 Charts for a proportion nonconforming · 214](books/Statistics.pdf#page=214)
- * [Chapter 17 exercises · 216](books/Statistics.pdf#page=216)
+ * [17.1 Monitoring location and spread · 219](books/Statistics.pdf#page=219)
+ * [17.2 Designing a chart and responding to signals · 222](books/Statistics.pdf#page=222)
+ * [17.3 Capability relative to specifications · 225](books/Statistics.pdf#page=225)
+ * [17.4 Charts for a proportion nonconforming · 228](books/Statistics.pdf#page=228)
+ * [Chapter 17 exercises · 230](books/Statistics.pdf#page=230)
 
 A machine cuts spacers for an instrument. The target length is $`50` mm, and the customer accepts individual lengths from $`42` to $`58` mm. A stable historical run had mean $`50` mm and individual standard deviation $`2` mm. Every hour an operator measures four consecutive spacers and records their mean and spread.
 
@@ -7187,21 +7562,21 @@ end C17
 /-!
 ## Further reading and reference
 
- * [Four data laboratories · 219](books/Statistics.pdf#page=219)
- * [Sampling and testing laboratory · 220](books/Statistics.pdf#page=220)
- * [Models laboratory · 221](books/Statistics.pdf#page=221)
- * [Resampling and monitoring laboratory · 222](books/Statistics.pdf#page=222)
- * [Choosing a procedure · 223](books/Statistics.pdf#page=223)
- * [Probability and critical-value tables · 224](books/Statistics.pdf#page=224)
- * [Student and chi-square quantiles · 225](books/Statistics.pdf#page=225)
- * [F quantiles · 226](books/Statistics.pdf#page=226)
- * [Exercise and solution directory · 227](books/Statistics.pdf#page=227)
- * [Subject index · 232](books/Statistics.pdf#page=232)
- * [Sources, data and verification · 234](books/Statistics.pdf#page=234)
+ * [Four data laboratories · 233](books/Statistics.pdf#page=233)
+ * [Sampling and testing laboratory · 234](books/Statistics.pdf#page=234)
+ * [Models laboratory · 235](books/Statistics.pdf#page=235)
+ * [Resampling and monitoring laboratory · 236](books/Statistics.pdf#page=236)
+ * [Choosing a procedure · 237](books/Statistics.pdf#page=237)
+ * [Probability and critical-value tables · 238](books/Statistics.pdf#page=238)
+ * [Student and chi-square quantiles · 239](books/Statistics.pdf#page=239)
+ * [F quantiles · 240](books/Statistics.pdf#page=240)
+ * [Exercise and solution directory · 241](books/Statistics.pdf#page=241)
+ * [Subject index · 246](books/Statistics.pdf#page=246)
+ * [Sources, data and verification · 248](books/Statistics.pdf#page=248)
 
 ### Field notes
 
-[Field notes in print](books/Statistics.pdf#page=235)
+[Field notes in print](books/Statistics.pdf#page=249)
 
 #### Reproducing the deadline decision
 
@@ -7265,7 +7640,7 @@ For matched pairs, Section 7.1 analyzes the mean difference and Section 15.2 use
 
 #### Reading a verification record
 
-At the repository root, run “lake build MathBooks.Statistics” using the pinned toolchain. Find the item in the proof index and compare its full hypotheses and conclusion with the printed argument. A numerical comparison with a tabulated Student, chi-square or F cutoff still requires a separate justification of the sampling law.
+At the repository root, run “lake build MathBooks.Statistics” using the pinned toolchain. Find the item in the proof index and compare its full hypotheses and conclusion with the printed argument. Section 7.4 derives the reference laws for independent Gaussian samples. Check the sampling assumptions before interpreting a tabulated cutoff.
 -/
 
 end MathBooks.Statistics

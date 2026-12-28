@@ -45,7 +45,7 @@ Linear Algebra includes seven reading routes, 804 solved exercises and a
 [proof index](verification/LinearAlgebra/). Discrete Mathematics includes [412 proofs](verification/Discrete/).
 Calculus II pairs [194 statements and proofs](verification/Calculus/) with 73 practice problems.
 The [Geometry proof index](verification/Geometry/) covers 177 results across 47 sections.
-Statistics has [265 numbered results](verification/Statistics/), including 142 solved exercises.
+Statistics has [278 numbered results](verification/Statistics/), including 142 solved exercises.
 The second-semester [course on vector spaces and tensors](read/operators/)
 includes 72 lessons, nine workshops and a [proof index](verification/Operators/)
 for all 369 results. Physics offers 48 chapters with 96 exercises,

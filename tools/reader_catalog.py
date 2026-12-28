@@ -30,7 +30,7 @@ _COVERS = {
     "Statistics": (
         "Statistics",
         "A study starts with a choice about what to measure and whom to observe. "
-        "Follow 265 numbered results, including 142 solved exercises, from sampling variation "
+        "Follow 278 numbered results, including 142 solved exercises, from sampling variation "
         "to regression, resampling methods and the monitoring of a process.",
     ),
     "StatisticsPractice": (

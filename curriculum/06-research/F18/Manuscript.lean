@@ -2781,7 +2781,7 @@ theorem estimate_from_cover {I J : Type}
   refine ⟨A+B, ?_⟩
   intro i T ht
   rcases h i T ht with z | ⟨j, hj⟩
-  · rw [z, Nat.zero_pow (by omega : k ≠ 0)]
+  · rw [z, Nat.zero_pow pos]
     exact Nat.zero_le _
   · exact Nat.le_trans (Nat.pow_le_pow_left hj k)
       (product_estimate (hA i T ht) (hB j T ht))

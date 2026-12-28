@@ -1,0 +1,64 @@
+\documentclass[11pt,twoside,openany]{book}
+\usepackage[paperwidth=158mm,paperheight=232mm,inner=20mm,outer=18mm,top=21mm,bottom=21mm,headheight=15pt,headsep=10pt,footskip=30pt]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,graphicx,xcolor,fancyhdr,fancyvrb}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.83]
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{182F42}
+\definecolor{sea}{HTML}{00675E}
+\definecolor{rust}{HTML}{9B411F}
+\definecolor{pale}{HTML}{EDF5F3}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={Math Books},pdftitle={F15 | History of Modern Mathematics}]{hyperref}
+\usepackage{bookmark}
+\setlength\parindent{1.2em}
+\setlength\parskip{0.8pt plus .2pt}
+\setlength\emergencystretch{2em}
+\raggedbottom
+\widowpenalty=8000 \clubpenalty=8000
+\newcommand\seriesname{History of Modern Mathematics}
+\def\who{Research edition}
+\def\wherein{Reader's guide}
+\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\small\color{sea}\who}
+\fancyhead[RE,LO]{\sffamily\small\color{ink}\wherein}
+\fancyfoot[LE,RO]{\large\sffamily\bfseries\color{ink}\thepage}
+\fancyfoot[RE,LO]{\footnotesize\sffamily\hyperlink{contents}{F15 \enspace/\enspace CONTENTS}}
+\renewcommand{\headrulewidth}{0.35pt}
+\pagestyle{fancy}
+\newcommand\kicker[1]{\par\noindent{\sffamily\bfseries\small\color{rust}#1}\par\nobreak}
+\newcommand\bighead[1]{\vspace{5pt}{\raggedright\parindent=0pt\bfseries\color{ink}\fontsize{21}{24}\selectfont #1\par}\nobreak\vspace{10pt}}
+\newcommand\minor[1]{\par\medskip\noindent{\sffamily\bfseries\color{sea}#1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand\reading[4]{\clearpage\def\who{#3}\def\wherein{#2}\setcounter{footnote}{0}
+\pdfbookmark[1]{#1. #2}{#4}\phantomsection\label{#4}\kicker{READING\enspace #1\qquad / \qquad\MakeUppercase{#3}}\bighead{#2}
+\ifcsname note#1\endcsname{\parindent=0pt\color{sea}\sffamily\csname note#1\endcsname\par}\vspace{10pt}\fi
+\noindent\input{#4}\par}
+\newcommand\BookRef[1]{\par\smallskip\noindent\hypertarget{b#1}{\textcolor{sea}{\textbf{[#1]}}}\enspace}
+\newcommand\Reference[2][]{\textsuperscript{\hyperlink{b#2}{[#2]}}}
+\newcommand\DPtypo[2]{#2}
+\newcommand\DPnote[1]{}
+\newcommand\Change[2]{#2}
+\newcommand\Addendlabel[1]{}
+\newcommand\Ger[1]{#1}
+\newcommand\Fre[1]{#1}
+\newcommand\Lat[1]{#1}
+\newcommand\Ita[1]{#1}
+\newcommand{\Fstr}[1][8pt]{\rule{0pt}{#1}}
+\newcommand\ie{i.e.\ }
+\DeclareMathOperator{\omn}{omn.}
+\newlength\TmpLen
+\newcommand\ednote[1]{\footnote{\textsf{\textbf{Editorial note.} #1}}}
+\newcommand\notefor[2]{\expandafter\def\csname note#1\endcsname{#2}}
+\input{notes}
+\begin{document}\color{ink}
+\input{front}
+\input{size}
+\input{readings}
+\clearpage\def\wherein{Cited works}\def\who{Florian Cajori}
+\pdfbookmark[1]{Cajori's references}{refs}\phantomsection\label{refs}
+\kicker{SOURCE KEY\qquad / \qquad READINGS 1--5}\bighead{Cajori's references}
+{\noindent\small These are the entries cited in the five selections, with the numbers Cajori assigned them. His asterisk marks histories he used extensively. The raised numbers in the text link here.\par\medskip}
+{\small\input{references}}
+\clearpage
+\input{after}
+\end{document}

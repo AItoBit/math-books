@@ -20,6 +20,7 @@ import MathBooks.NumericalLinearAlgebra
 import MathBooks.LinearOptimization
 import MathBooks.Verification
 
+import MathBooks.Research.F15
 import MathBooks.Probability
 import MathBooks.Topology
 import MathBooks.Loops
@@ -124,5 +125,9 @@ a declaration index. The scope notes give the hypotheses and limits of each form
  * [Measure and Integration](MathBooks/MeasureIntegration/) — From tagged sums to probability
  * [Smooth Manifolds](MathBooks/SmoothManifolds/) — Coordinates, flows and differential forms
  * [Stochastic Processes](MathBooks/StochasticProcesses/) — Counting, Markov chains and martingales
+
+## Research · Foundations
+
+ * [History of Modern Mathematics](MathBooks/Research/F15/) — 33 solved laboratories with [400-page sourcebook](books/F15.pdf), [EPUB](books/F15.epub) and [Lean 4](books/F15.lean)
 
 -/

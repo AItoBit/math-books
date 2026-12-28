@@ -1,6 +1,6 @@
 # F15 · History of Modern Mathematics
 
-[English PDF](print/F15.pdf) · [Lean 4](proofs/History.lean) · [Axiom report](proofs/axioms.txt) · [Research plan](../../../../../curriculum/06-research/volumes.csv)
+[English EPUB](F15.epub) · [Verso laboratories](../../../../../MathBooks/Research/F15.lean) · [English PDF](print/F15.pdf) · [Lean 4](proofs/History.lean) · [Axiom report](proofs/axioms.txt) · [Research plan](../../../../../curriculum/06-research/volumes.csv)
 
 This 400-page historical sourcebook includes 33 paired readings and laboratories, 34 proved declarations, eight closing essays and a linked index. This is a working edition. Its scope is the history of ideas in the selected texts. It does not claim global coverage or formal verification of historical attributions.
 
@@ -16,6 +16,12 @@ python print/build.py
 ~~~
 
 The build derives the listings directly from the Lean source. Run cover.py with ReportLab to redraw the cover. The index is a selective concordance of the first 390 pages. Run make_index.py on a new content.pdf and check the page map after reflow.
+
+## Digital edition
+
+Run `python digital.py` from this directory with Pandoc 3, pdftoppm, Python 3 with lxml and Lean 4.36.0. The script prepares F15.epub and HistoryVerso.lean. The latter is the source checked into MathBooks/Research/F15.lean. These laboratories contain the same declarations as proofs/History.lean. Compile them as alternative presentations, since both define the same names.
+
+The EPUB places each worked laboratory immediately after its reading, includes the eight essays, references and editorial notes, and uses reflowable MathML. Its contents replace the printed page index. The family diagram is transcribed in words. The digital build checks chapter links, compiles all 34 declarations with Verso enabled, and compares every displayed code block with the actual Lean proof.
 
 ## Historical sources
 

@@ -1579,9 +1579,11 @@ theorem triangle_mono {m n : Nat} (h : m ≤ n) :
   | zero =>
     have e : m = 0 := by omega
     rw [e]
+    exact Nat.le_refl _
   | succ n ih =>
     by_cases e : m = n+1
     · rw [e]
+      exact Nat.le_refl _
     · have a := ih (by omega)
       rw [triangular]
       omega
@@ -1615,16 +1617,16 @@ Proof. The first point has position zero. A move down the current diagonal prese
 It would have been insufficient to prove only that successive positions differ by one. A schedule starting at (0,1) has this property and loses precisely the first pair. The initial equation enters the argument before induction, while the no-collision argument belongs to the inverse direction.
 -/
 
-def advance : Nat × Nat → Nat × Nat
+def nextPair : Nat × Nat → Nat × Nat
   | (i,0) => (0,i+1)
   | (i,s+1) => (i+1,s)
 
 def visit : Nat → Nat × Nat
   | 0 => (0,0)
-  | t+1 => advance (visit t)
+  | t+1 => nextPair (visit t)
 
 theorem position_step (p : Nat × Nat) :
-    position (advance p).1 (advance p).2 = position p.1 p.2 + 1 := by
+    position (nextPair p).1 (nextPair p).2 = position p.1 p.2 + 1 := by
   obtain ⟨i,s⟩ := p
   cases s with
   | zero =>
@@ -1687,6 +1689,7 @@ theorem lost_origin :
   let R : Ledger := fun i s => i = 0 ∧ s = 0
   refine ⟨R, ⟨0, rfl, rfl⟩, fun t => 2*t+1, ?_, ?_, ?_⟩
   · intro a b h
+    change 2*a+1 = 2*b+1 at h
     omega
   · intro t
     have miss : ¬ InitialDot R (visitRow (t+1)) (visitCol (t+1)) := by
@@ -1700,6 +1703,7 @@ theorem lost_origin :
     unfold ticket
     rw [ite_eq_right miss]
   · rintro ⟨t, h⟩
+    change 2*t+1 = 0 at h
     omega
 
 /-!
@@ -1780,7 +1784,7 @@ Theorem 11.12. In the stream formulation the global two-coloring principle is eq
 
 Proof. Theorem 10.1 gives the forward construction from a path principle. Conversely, for incompatible ledgers use the network just defined. Lemma 11.11 supplies all finite colorings. Apply the global principle. For each red report the pair bound permits both edges of its path. For each blue report it permits all three edges. Reading the coloring on these vertices gives the wiring equations from Chapter 10. Comparing each terminal to the hub gives a separator. Theorem 9.6 converts separation to the desired path principle. □
 
-The term network_reads below only needs a coloring. The incompatibility premise has already done its job in the proof of finite colorability. If we move that premise into the decoder, we lose sight of which half of the argument actually needs it.
+The decoding proof below only needs a coloring. The incompatibility premise has already done its job in the proof of finite colorability. If we move that premise into the decoder, we lose sight of which half of the argument actually needs it.
 -/
 
 theorem network_reads {R S : Ledger} {x : Stream}
@@ -2459,7 +2463,7 @@ theorem patch_overlap {r : Edges} {F : Rule}
   intro j ih dj ej n
   obtain ⟨dx, eqx⟩ := p j dj
   obtain ⟨ey, eqy⟩ := q j ej
-  have a := past X Y j (fun k h => ih k (dx k h) (ey k h))
+  have a := past X Y j (fun k h => ih k h (dx k h) (ey k h))
   exact (eqx n).trans ((a n).trans (eqy n).symm)
 
 theorem combined_agrees {r : Edges} {F : Rule}

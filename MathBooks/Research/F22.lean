@@ -413,6 +413,101 @@ theorem tight (b : Nat) :
     omega
 
 /-!
+### The cost of returning a witness
+
+The program can be called on any pair of sequences, whether the required monotonicity holds or not. Its totality is a fact about recursion on fuel. The guarantee that it returns a quiet start is a separate fact about its inputs. A third question is how much of each input has actually been inspected.
+
+Imagine that each endpoint reading must be ordered from an archive. One invoice is charged per comparison. Reusing the right endpoint of a failed comparison as the next left endpoint can save a second reading, but even without that optimization the number of comparisons is a useful measure. We can instrument the program by making a second function report the number of failed comparisons before it returns.
+
+Definition 3.3. The failure count of a search is zero on empty fuel or on a successful comparison. In any other case it is one plus the count of the restarted search with one fewer unit of fuel.
+
+The function below mirrors the control flow of the original program. We will relate the outputs by a theorem. Having the same shape of recursion would not by itself rule out advancing to the wrong date.
+-/
+
+def failures (f g : Nat → Nat) (a : Nat) : Nat → Nat
+  | 0 => 0
+  | b+1 => if f (a + g a) = f a then 0
+      else failures f g (a + g a) b + 1
+
+theorem walk_restart (g : Nat → Nat) (a k : Nat) :
+    walk g (a+g a) k = walk g a (k+1) := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    change walk g (a+g a) k + g (walk g (a+g a) k) =
+      walk g a (k+1) + g (walk g a (k+1))
+    rw [ih]
+
+/-!
+Proposition 3.4. For all inputs the failure count is at most the initial fuel. The returned position is exactly the position of the walk at that count.
+
+Proof. Induct on fuel. With no fuel or with equal endpoints the count is zero and the search returns the initial point. Otherwise apply the induction hypothesis to the restarted computation. Increasing its count by one retains the bound, since the original computation had one more unit of fuel. To identify its position, observe that restarting at the first endpoint and taking k steps gives exactly the same position as taking k plus one steps from the original start. The two walks agree initially after this shift, and the update preserves equality.
+
+A proof of safety usually discards this information. For example it could prove the existence of some quiet date at most a large bound without tying that date to the particular implementation. Keeping the output equation lets us pass later improvements in the bound to the very same program.
+-/
+
+theorem measured (f g : Nat → Nat) (a b : Nat) :
+    failures f g a b ≤ b ∧
+    locate f g a b = walk g a (failures f g a b) := by
+  induction b generalizing a with
+  | zero => exact ⟨Nat.le_refl _, rfl⟩
+  | succ b ih =>
+    rw [failures, locate]
+    by_cases h : f (a+g a) = f a
+    · rw [ite_eq_left h, ite_eq_left h]
+      exact ⟨Nat.zero_le _, rfl⟩
+    · rw [ite_eq_right h, ite_eq_right h]
+      obtain ⟨le, eq⟩ := ih (a+g a)
+      exact ⟨Nat.succ_le_succ le, eq.trans (walk_restart g a _)⟩
+
+/-!
+### The invariant left over at the end
+
+Lemma 3.5. For a falling record, add the final reading at the returned position to the number of failures. The sum is at most the reading at the start, even if the initial fuel was insufficient.
+
+Proof. There is no expense on a return without a failed comparison. At a failed comparison the new reading is strictly smaller, since it cannot rise and the two values are unequal. Apply the inequality to the remaining computation and charge its one new failure to the gap between the two readings. The proof covers the zero-fuel branch without assuming that the final reading vanishes.
+
+Take this as an accounting identity with slack. In the accelerating example a failure may cost several units of height while adding only one to the count. This is why both sides of the inequality can be informative.
+-/
+
+theorem remaining_credit {f : Nat → Nat} (fall : Falling f)
+    (g : Nat → Nat) (a b : Nat) :
+    f (locate f g a b) + failures f g a b ≤ f a := by
+  induction b generalizing a with
+  | zero => exact Nat.le_refl _
+  | succ b ih =>
+    rw [failures, locate]
+    by_cases h : f (a+g a) = f a
+    · rw [ite_eq_left h, ite_eq_left h]
+      exact Nat.le_refl _
+    · rw [ite_eq_right h, ite_eq_right h]
+      have c := ih (a+g a)
+      have d := fall a (a+g a) (by omega)
+      omega
+
+/-!
+Exercise 3.6. Give an execution on which the count is strictly smaller than the initial height, the terminal reading is zero and more fuel would leave the result unchanged. Explain the last assertion for an arbitrary amount of extra fuel.
+
+Hint. Arrange that a single step crosses the entire descending part of the record.
+
+Solution. Let the record be the remaining height from four and let every duration be six. At zero the comparison fails because the readings are four and zero. At six the reading is already zero. With no fuel left the search returns six. With any positive fuel left the readings at six and twelve agree, so it also returns six. The count is one in both cases and the unused height is three.
+-/
+
+theorem saved_work (extra : Nat) :
+    let f := remaining 4
+    let g := fun _ : Nat => 6
+    Falling f ∧ f 0 = 4 ∧ locate f g 0 (extra+1) = 6 ∧
+      f 6 = 0 ∧ failures f g 0 (extra+1) = 1 := by
+  intro f g
+  have dec : Falling f := by
+    intro i j h
+    change 4-j ≤ 4-i
+    omega
+  refine ⟨dec, rfl, ?_, rfl, ?_⟩
+  · cases extra <;> rfl
+  · cases extra <;> rfl
+
+/-!
 ## 4. A coarser instrument
 
 ### When a measurement has finite resolution
@@ -466,6 +561,98 @@ theorem alarm (d : Nat) (hd : 1 < d) :
   refine ⟨d, d-1, by omega, by omega, ?_⟩
   rw [Nat.div_self (by omega), Nat.div_eq_of_lt (by omega)]
   decide
+
+/-!
+### Searching at the right resolution
+
+In a quality-control experiment, refusing a sample can be expensive. The bin test sometimes refuses a perfectly good interval. If this merely delayed the guarantee we could tolerate it, but an engineer who needs the first acceptable test on the walk has a legitimate objection. Try to remove the bins from the test while retaining their excellent bound on the number of failures.
+
+Definition 4.4. A start is acceptable at resolution d when the initial reading is strictly less than the reading at each point in the window plus d. The direct search compares the initial reading with the last reading plus d. It returns immediately on success and otherwise restarts at the last point.
+
+If the record falls, the last reading is the smallest in the window. This proves that the endpoint test is both necessary and sufficient. In particular we will never need to decide a predicate universally quantified over the entire window.
+-/
+
+def Accept (f g : Nat → Nat) (n d : Nat) : Prop :=
+  ∀ i, n ≤ i → i ≤ n + g n → f n < f i + d
+
+def direct (f g : Nat → Nat) (d a : Nat) : Nat → Nat
+  | 0 => a
+  | k+1 => if f a < f (a+g a) + d then a
+      else direct f g d (a+g a) k
+
+theorem accept_iff {f : Nat → Nat} (fall : Falling f)
+    (g : Nat → Nat) (n d : Nat) :
+    Accept f g n d ↔ f n < f (n+g n) + d := by
+  constructor
+  · exact fun h => h _ (by omega) (Nat.le_refl _)
+  · intro h i _ hi
+    have b := fall i _ hi
+    omega
+
+/-!
+Theorem 4.5. Suppose the record falls and d is positive. The direct search succeeds with fuel equal to the quotient of the starting height by d. More generally fuel b suffices whenever the starting height is strictly below the product of b plus one with d.
+
+Proof. At zero fuel the entire initial reading is smaller than d, so every later reading automatically satisfies the strict test. Otherwise compare the endpoints. If the comparison succeeds, use the endpoint criterion. If it fails, the next reading plus d is no greater than the first reading. Subtract one d from the upper bound on the initial reading. This gives the strict bound needed for the next call. Finally write the original reading as a product plus a remainder. A remainder smaller than d places it strictly below the next multiple.
+
+Pay attention to the change of invariant. It is easier to reason about a linear decrease by d than about a quotient getting smaller. In the formal proof the multiplication by d is expanded at the newest successor only. The remainder of the arithmetic is linear.
+-/
+
+theorem direct_safe {f : Nat → Nat} (fall : Falling f)
+    (g : Nat → Nat) (d a b : Nat) (h : f a < (b+1)*d) :
+    Accept f g (direct f g d a b) d := by
+  induction b generalizing a with
+  | zero =>
+    rw [Nat.one_mul] at h
+    rw [direct, accept_iff fall]
+    omega
+  | succ b ih =>
+    rw [direct]
+    split
+    · exact (accept_iff fall _ _ _).mpr (by assumption)
+    · rw [Nat.succ_mul] at h
+      exact ih _ (by omega)
+
+theorem direct_quotient {f : Nat → Nat} (fall : Falling f)
+    (g : Nat → Nat) (d a : Nat) (pos : 0 < d) :
+    Accept f g (direct f g d a (f a / d)) d := by
+  apply direct_safe fall
+  have idn := Nat.mod_add_div (f a) d
+  have small := Nat.mod_lt (f a) pos
+  rw [Nat.succ_mul, Nat.mul_comm (f a / d) d]
+  omega
+
+/-!
+### An experiment that separates two programs
+
+Figure 3. At bin width four the readings eight and seven occupy different bins. The direct test accepts a drop of one. The quotient test continues to the next pair.
+
+Exercise 4.6. Use a record displaying eight at zero and seven at all subsequent times. Compute the returned dates of the direct search and the bin search for unit durations and fuel two. Then explain what goes wrong with the specification when d is zero.
+
+Hint. At the second comparison the two endpoints lie in one bin. To refute a zero tolerance test, look at the left endpoint itself.
+
+Solution. The direct comparison checks that eight is less than eleven and returns zero. The quotients at zero and one are two and one, so the bin search advances to one. The next pair has equal quotients. Both returned windows satisfy the original strict tolerance. At width zero the first reading would have to be strictly below itself, even on a constant sequence. No implementation can meet that condition.
+-/
+
+def smallDrop (n : Nat) : Nat := if n = 0 then 8 else 7
+
+theorem two_programs :
+    let g := fun _ : Nat => 1
+    direct smallDrop g 4 0 2 = 0 ∧
+    locate (fun i => smallDrop i / 4) g 0 2 = 1 ∧
+    Accept smallDrop g 0 4 ∧ Accept smallDrop g 1 4 := by
+  intro g
+  have fall : Falling smallDrop := by
+    intro i j h
+    unfold smallDrop
+    split <;> split <;> omega
+  exact ⟨rfl, rfl, (accept_iff fall (fun _ => 1) 0 4).mpr (by decide),
+    (accept_iff fall (fun _ => 1) 1 4).mpr (by decide)⟩
+
+theorem no_width (f g : Nat → Nat) (n : Nat) :
+    ¬ Accept f g n 0 := by
+  intro h
+  have e := h n (Nat.le_refl _) (by omega)
+  omega
 
 /-!
 ## 5. Making two clocks agree
@@ -536,5 +723,351 @@ theorem synchronize {f h : Nat → Nat} (hf : Falling f) (hh : Falling h)
     exact qf i lo (Nat.le_trans hi (Nat.add_le_add_left (Nat.le_max_left _ _) _))
   · intro i lo hi
     exact qh i lo (Nat.le_trans hi (Nat.add_le_add_left (Nat.le_max_right _ _) _))
+
+/-!
+### How many devices can one proof handle?
+
+A laboratory buys a third sensor. Can the engineer simply apply the two-clock result twice? At the first application the sum behaves like one record, so the answer is yes if we retain that sum. Retaining only the first successful date would reintroduce the very synchronization problem we began with.
+
+A list is convenient because its length can be specified by the customer. For a list of records add the readings at a fixed date. The empty sum is zero. Define a joint certificate by requiring quietness for every member of the list. Repeating a sensor in the list charges its height twice. The conclusion will still be true but the bound can become worse.
+
+Proposition 5.4. For any finite list of falling records, the sum falls. A quiet certificate for the sum at a given date is equivalent to a joint certificate at that date.
+
+Proof. Removing the first record leaves a shorter list. Apply induction to obtain fallingness of its sum and add the inequality for the first record. For the certificate split the sum into the first record and the shorter sum. Lemma 5.2 gives the first certificate and a certificate for the shorter sum. Apply induction again. In the empty case zero is constant and there are no obligations. The reverse implication puts the same two pieces back together.
+
+The list below has functions as entries. The recursive predicate on it avoids any requirement that equality between two arbitrary functions be decidable. At a nonempty list it asks for one fact and the corresponding family of facts on the tail.
+-/
+
+abbrev Record := Nat → Nat
+
+def sumAt : List Record → Record
+  | [] => fun _ => 0
+  | f :: fs => fun i => f i + sumAt fs i
+
+def Each (P : Record → Prop) : List Record → Prop
+  | [] => True
+  | f :: fs => P f ∧ Each P fs
+
+theorem sum_falls (fs : List Record) (ok : Each Falling fs) :
+    Falling (sumAt fs) := by
+  induction fs with
+  | nil => exact fun _ _ _ => Nat.le_refl _
+  | cons f fs ih =>
+    exact fun i j h => Nat.add_le_add (ok.1 i j h) (ih ok.2 i j h)
+
+theorem sum_quiet (fs : List Record) (ok : Each Falling fs)
+    (g : Record) (n : Nat) :
+    Quiet (sumAt fs) g n ↔ Each (fun f => Quiet f g n) fs := by
+  induction fs with
+  | nil => exact ⟨fun _ => trivial, fun _ _ _ _ => rfl⟩
+  | cons f fs ih =>
+    change Quiet (fun i => f i + sumAt fs i) g n ↔
+      Quiet f g n ∧ Each (fun u => Quiet u g n) fs
+    rw [splitQuiet ok.1 (sum_falls fs ok.2), ih ok.2]
+
+/-!
+Corollary 5.5. The search on the sum, fueled by the initial sum, returns a joint quiet window. Its date lies between the initial date and the walk at the initial sum.
+
+Proof. Safety follows from Theorem 3.1 applied to the sum. Split the certificate by Proposition 5.4. Proposition 3.4 for the instrumented search identifies its return date with a walk position, and Lemma 2.5 locates that position between the stated endpoints. The number of records enters the bound only through their total initial height.
+-/
+
+theorem joint_search (fs : List Record) (ok : Each Falling fs)
+    (g : Record) (a : Nat) :
+    let b := sumAt fs a
+    let n := locate (sumAt fs) g a b
+    (a ≤ n ∧ n ≤ walk g a b) ∧ Each (fun f => Quiet f g n) fs := by
+  intro b n
+  constructor
+  · obtain ⟨bound, eq⟩ := measured (sumAt fs) g a b
+    obtain ⟨lo, hi, _⟩ := walk_bounds g a _ b bound
+    unfold n
+    rw [eq]
+    exact ⟨lo, hi⟩
+  · exact (sum_quiet fs ok g n).mp
+      (safe (sum_falls fs ok) g a b (Nat.le_refl _))
+
+/-!
+### Compensation and its consequences
+
+Exercise 5.6. A technician checks that the total of two readings never changes and then concludes that both readings are individually constant. Produce an example with nonnegative readings where each sensor changes during the very first unit window. Identify the exact inequality that fails in Lemma 5.2.
+
+Hint. Transfer one unit from the first reading to the second while keeping their sum fixed.
+
+Solution. Give the first sensor the delayed drop at zero. The second shows zero initially and one ever afterwards. Their sum is always one. Both components change at the first step. For the second sensor the later value is larger than its starting value. Thus the upper bound used to prevent compensation in the splitting argument is missing.
+-/
+
+def rise (i : Nat) : Nat := if i = 0 then 0 else 1
+
+theorem compensation :
+    (∀ i, delay 0 i + rise i = 1) ∧ ¬ Falling rise ∧
+    ¬ Quiet (delay 0) (fun _ => 1) 0 ∧
+    ¬ Quiet rise (fun _ => 1) 0 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro i
+    unfold delay rise
+    split <;> split <;> omega
+  · intro h
+    have bad : 1 ≤ 0 := h 0 1 (by decide)
+    omega
+  · intro h
+    have bad : 0 = 1 := h 1 (by decide) (by decide)
+    omega
+  · intro h
+    have bad : 1 = 0 := h 1 (by decide) (by decide)
+    omega
+
+/-!
+## 6. Who chooses the challenge?
+
+### Reading a proof as a negotiation
+
+A scientist places a single number n in a sealed envelope. A reviewer can ask any question y after opening it. The rule R(n,y) says that the answer survives the question. A single envelope works if some n survives every y. Change the experiment. Ask the reviewer to submit a complete rule H in advance, specifying a question H(n) for each possible number in the envelope. Now it suffices to produce n that survives H(n). The new experiment has a different sequence of moves.
+
+Definition 6.1. For a relation R between potential witnesses and challenges, a uniform witness is an x for which R(x,y) holds for every y. The no-counterexample condition asks, for every function H from witnesses to challenges, for some x satisfying R(x,H(x)).
+
+The challenge rule may be extremely discontinuous. We impose no computability convention on a quantified function unless this is stated. Later we ask whether the proof uses the function through a finite collection of evaluations. Reading a statement over all functions as a claim only about algorithms could invalidate a reversal.
+
+Theorem 6.2. A uniform witness implies the no-counterexample condition. Conversely, in classical logic with choice, the no-counterexample condition gives a uniform witness.
+
+Proof. In the first direction, submit the same witness against every rule. For the converse suppose there is no uniform witness. For each x there must be a challenge that defeats x, since otherwise x would be uniform. Select one defeating challenge for each x and call the resulting rule H. The no-counterexample condition gives an x surviving the challenge specifically selected to defeat it. This contradiction proves existence.
+
+Keep the two directions apart. Given a uniform witness as data, the forward operation simply ignores the challenge. The reverse argument formed an entire defeating function under a negative supposition. It does not describe a procedure for converting a routine that wins individual games into a data value working against every challenge.
+-/
+
+def UniformWitness {X Y : Type} (R : X → Y → Prop) : Prop :=
+  ∃ x, ∀ y, R x y
+
+def NoCounter {X Y : Type} (R : X → Y → Prop) : Prop :=
+  ∀ H : X → Y, ∃ x, R x (H x)
+
+theorem submit {X Y : Type} {R : X → Y → Prop}
+    (a : UniformWitness R) : NoCounter R := by
+  obtain ⟨x, h⟩ := a
+  exact fun H => ⟨x, h (H x)⟩
+
+theorem no_counter_iff {X Y : Type} (R : X → Y → Prop) :
+    NoCounter R ↔ UniformWitness R := by
+  refine ⟨?_, submit⟩
+  intro win
+  by_contra no
+  have bad : ∀ x, ∃ y, ¬ R x y := by
+    intro x
+    exact Classical.not_forall.mp (fun h => no ⟨x, h⟩)
+  let H := fun x => Classical.choose (bad x)
+  obtain ⟨x, good⟩ := win H
+  exact Classical.choose_spec (bad x) good
+
+/-!
+### Applying the interpretation
+
+Let the challenge to a date n be an offset k. The examiner wants to compare f at n plus k with f at n. If every offset is harmless then n is permanent. A challenge rule assigning an offset to each date looks exactly like a duration function. Yet it asks for agreement only at the far endpoint. A quiet window asks for agreement at all intermediate points as well.
+
+Lemma 6.3. On an arbitrary record, a uniform witness to the offset relation is equivalent to a permanent date. For a falling record, an individual successful response to a duration rule is equivalent to a quiet window.
+
+Proof. A permanent date passes every offset test. For the other direction, write an arbitrary later index j as n plus the offset j minus n. This identity requires the assumption that n is at most j. The assertion about one duration follows from the endpoint lemma of Chapter 2. It uses fallingness even though the assertion about uniform witnesses did not.
+-/
+
+def offsetTest (f : Record) (n k : Nat) : Prop := f (n+k) = f n
+
+theorem uniform_offset (f : Record) :
+    UniformWitness (offsetTest f) ↔ ∃ n, Permanent f n := by
+  constructor
+  · rintro ⟨n, h⟩
+    refine ⟨n, ?_⟩
+    intro j le
+    have e : f (n+(j-n)) = f n := h (j-n)
+    rw [show n+(j-n) = j by omega] at e
+    exact e
+  · rintro ⟨n, p⟩
+    exact ⟨n, fun k => p (n+k) (by omega)⟩
+
+theorem one_response {f : Record} (fall : Falling f)
+    (g : Record) (n : Nat) :
+    offsetTest f n (g n) ↔ Quiet f g n :=
+  (endpoints fall g n).symm
+
+/-!
+### A functional with a visible bound
+
+Theorem 6.4. Given a falling sequence, a bound b on its initial reading and a challenge function H, the program of Chapter 3 returns a successful response no larger than the bth position of the walk driven by H.
+
+Proof. Apply the safety theorem to obtain quietness at the returned date. In particular the response succeeds at the far endpoint. The measured execution theorem supplies an index at most b, and monotonicity of the walk bounds the returned date. The upper bound uses H and b alone. The successful date still depends on f.
+
+The independence of the upper bound from the whole sequence is the mathematical output to notice. The proof of Theorem 6.2 by itself does not reveal such an independence. We obtained it by looking inside the argument for the original example. General proof interpretations provide a systematic context for such transformations, with precise restrictions on the proof language and the formulas to which the conclusions apply.
+-/
+
+theorem respond {f : Record} (fall : Falling f) (b : Nat)
+    (cap : f 0 ≤ b) (H : Record) :
+    let n := locate f H 0 b
+    n ≤ walk H 0 b ∧ offsetTest f n (H n) := by
+  intro n
+  refine ⟨?_, (one_response fall H n).mpr (safe fall H 0 b cap)⟩
+  obtain ⟨le, e⟩ := measured f H 0 b
+  unfold n
+  rw [e]
+  exact walk_mono H 0 _ b le
+
+/-!
+Exercise 6.5. Show that replacing the function challenge by a single constant challenge can destroy the reverse implication of Theorem 6.2. Use two possible witnesses and two possible challenges.
+
+Hint. For a fixed challenge let the witness copy it. Let the moving challenge reverse this choice.
+
+Solution. Take bits and let success mean equality. For each constant bit one can submit that very bit. Against the function interchanging zero and one every possible submission fails. This example distinguishes two possible weakenings of a universal quantifier. A single challenge cannot inspect the candidate. A challenge function can.
+-/
+
+theorem constant_test_trap :
+    (∀ y : Bool, ∃ x : Bool, x = y) ∧
+    ¬ NoCounter (fun x y : Bool => x = y) := by
+  refine ⟨fun y => ⟨y, rfl⟩, ?_⟩
+  intro win
+  obtain ⟨x, e⟩ := win (fun b => !b)
+  cases x <;> contradiction
+
+/-!
+Exercise 6.6. Keep the offset relation but remove fallingness. Produce a record whose response at offset two from zero succeeds although the corresponding whole window fails.
+
+Hint. Make the middle observation the only exceptional one.
+
+Solution. Use a record that reads one at time one and zero elsewhere. Both endpoints read zero. Index one is inside the window and has the wrong value. Monotonicity was buying control over the unqueried interior.
+-/
+
+def solitary (j : Nat) : Nat := if j = 1 then 1 else 0
+
+theorem middle_matters :
+    offsetTest solitary 0 2 ∧ ¬ Quiet solitary (fun _ => 2) 0 := by
+  refine ⟨rfl, ?_⟩
+  intro q
+  have h : 1 = 0 := q 1 (by decide) (by decide)
+  omega
+
+/-!
+## 7. A calculus of witnesses and challenges
+
+### The backward part of an implication
+
+Suppose a colleague supplies a method that proposes a witness to a claim A. You have to defend a consequence B. It is natural to turn the colleague’s witness x into a witness u for B. Now a referee disputes u by asking a question v. What question should be sent to your colleague?
+
+We isolate one clause of a functional interpretation. It is often associated with Gödel’s Dialectica interpretation. Our mathematical objects in this chapter are already relations with a designated positive and negative input. We will prove facts about the operations on them. This approach leaves the translation of an entire proof system to the literature and puts each use of a witness in plain view.
+
+Definition 7.1. A problem A is represented here by a relation on a witness space X and a challenge space Y. A solution x survives every challenge. For a second relation B on U and V, a reduction from A to B consists of a forward map F from X to U and a backward map G taking x and v to a member of Y. The obligation is that success of x against G(x,v) implies success of F(x) against v.
+
+Figure 4. A proposed witness travels from left to right. A question to the last claim travels back using the earlier witness. The middle witness must be computed before the middle challenge can be translated.
+
+The direction convention fixes which implication the maps justify. Some authors use the word reduction with the opposite orientation. Here we start with evidence for the premise and end with evidence for the consequence. Testing the types is more reliable than remembering a convention.
+-/
+
+def Solves {X Y : Type} (A : X → Y → Prop) (x : X) : Prop :=
+  ∀ y, A x y
+
+structure Reduction {X Y U V : Type}
+    (A : X → Y → Prop) (B : U → V → Prop) where
+  forward : X → U
+  back : X → V → Y
+  correct : ∀ x v, A x (back x v) → B (forward x) v
+
+/-!
+Lemma 7.2. A reduction sends every solution of the premise to a solution of the conclusion. For each single failed challenge at the conclusion it also gives a failed challenge at the premise.
+
+Proof. Given v, ask the premise for success against G(x,v). Apply the obligation. In the second assertion suppose the translated question were answered successfully. The same obligation contradicts the known failure at the conclusion. This direction uses a particular failed challenge. It does not search for a failure among all challenges.
+-/
+
+theorem transport {X Y U V : Type} {A : X → Y → Prop}
+    {B : U → V → Prop} (r : Reduction A B) (x : X)
+    (h : Solves A x) : Solves B (r.forward x) :=
+  fun v => r.correct x v (h (r.back x v))
+
+theorem return_failure {X Y U V : Type} {A : X → Y → Prop}
+    {B : U → V → Prop} (r : Reduction A B) (x : X) (v : V)
+    (h : ¬ B (r.forward x) v) : ¬ A x (r.back x v) :=
+  fun p => h (r.correct x v p)
+
+/-!
+### Eliminating an intermediate claim
+
+Theorem 7.3. Given reductions from A to B and from B to C, one can construct a reduction from A to C. Its backward map sends a challenge to C through the second backward map using the intermediate witness, then through the first backward map using the original witness.
+
+Proof. Write r and s for the reductions. Fix x and a last question z. Set u to the first forward image of x. Set v to the question that s asks of u when challenged by z. The premise for the composite says that x answers the question returned by r on v. Correctness of r gives B(u,v), exactly the premise needed by s at z. Its conclusion is C at the composite forward image of x. Since z was arbitrary, the pointwise obligation holds.
+
+This is a small computational form of cut elimination. The intermediate assertion B has disappeared from the interface of the result. The code still evaluates its intermediate witness in order to route a challenge. Abbreviating that witness once in an implementation can save work when its computation is expensive.
+-/
+
+def identityReduction {X Y : Type} (A : X → Y → Prop) :
+    Reduction A A where
+  forward x := x
+  back _ y := y
+  correct _ _ h := h
+
+def composeReduction {X Y U V S T : Type}
+    {A : X → Y → Prop} {B : U → V → Prop} {C : S → T → Prop}
+    (r : Reduction A B) (s : Reduction B C) : Reduction A C where
+  forward x := s.forward (r.forward x)
+  back x t := r.back x (s.back (r.forward x) t)
+  correct x t h :=
+    s.correct (r.forward x) t
+      (r.correct x (s.back (r.forward x) t) h)
+
+theorem cut_solution {X Y U V S T : Type}
+    {A : X → Y → Prop} {B : U → V → Prop} {C : S → T → Prop}
+    (r : Reduction A B) (s : Reduction B C)
+    (x : X) (ok : Solves A x) :
+    Solves C (s.forward (r.forward x)) :=
+  transport (composeReduction r s) x ok
+
+/-!
+### A test for a proposed translation
+
+Example 7.4. A proposed time x must exceed every possible observation date y in the weak sense y at most x. A new protocol proposes x plus three and faces a challenge v. Return the challenge v minus three to the old protocol. In natural number arithmetic a successful response implies v is at most x plus three, including the case where v was below three. Two successive allowances of three and five transport challenge eleven to three.
+
+There is no finite solution to the unrestricted deadline problem. This makes it a useful diagnostic. If we had asked only for a map that preserves solutions, every map would work vacuously. The pointwise condition here can be tested even on a witness that fails some other challenge. We can also restrict challenges to a finite horizon so that solutions exist. The local arithmetic of the translation is unchanged.
+-/
+
+def deadline (x y : Nat) : Prop := y ≤ x
+
+def allowance (d : Nat) : Reduction deadline deadline where
+  forward x := x+d
+  back _ y := y-d
+  correct := by
+    intro x y h
+    change y-d ≤ x at h
+    change y ≤ x+d
+    omega
+
+theorem two_allowances :
+    let r := composeReduction (allowance 3) (allowance 5)
+    r.forward 3 = 11 ∧ r.back 3 11 = 3 ∧
+    deadline 3 (r.back 3 11) ∧ deadline (r.forward 3) 11 :=
+  ⟨rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩
+
+/-!
+Exercise 7.5. Keep the forward map adding d, but replace the backward map by the constant zero. Give a witness and final challenge refuting correctness for each d.
+
+Hint. Choose the first challenge beyond the proposed new date. The old challenge is harmless for every witness.
+
+Solution. Use witness zero and question d plus one. The original question zero is answered successfully because zero is at most zero. The forward image is d, which loses to d plus one. The failure would have gone undetected by a test of solution preservation alone.
+-/
+
+theorem wrong_back (d : Nat) :
+    ∃ x v, deadline x 0 ∧ ¬ deadline ((allowance d).forward x) v := by
+  refine ⟨0, d+1, Nat.le_refl _, ?_⟩
+  change ¬ d+1 ≤ 0+d
+  omega
+
+/-!
+Exercise 7.6. Compose three reductions with different intermediate spaces. Prove that the two parenthesizations give the same final witness and return exactly the same first challenge. Do this without using equality of proof objects.
+
+Hint. Name the intermediate witnesses in order. Now read the three backward calls from the end of that list.
+
+Solution. The first witness is sent successively through r, s and t under either parenthesization. A final challenge is passed to t with the image under s after r. Its answer is passed to s with the image under r. The result goes to r with the original witness. Unfolding the projections leaves literally the same expressions in both cases. The correctness proofs do not occur in these computations.
+-/
+
+theorem cut_associates {X Y U V S T I J : Type}
+    {A : X → Y → Prop} {B : U → V → Prop}
+    {C : S → T → Prop} {D : I → J → Prop}
+    (r : Reduction A B) (s : Reduction B C) (t : Reduction C D)
+    (x : X) (j : J) :
+    let l := composeReduction (composeReduction r s) t
+    let k := composeReduction r (composeReduction s t)
+    l.forward x = k.forward x ∧ l.back x j = k.back x j :=
+  ⟨rfl, rfl⟩
 
 end F22

@@ -706,4 +706,210 @@ predicates and reduced integer pairs. It does not assume a theorem
 about all definable sets in the real field.
 -/
 
+/-!
+## 5. An enumerator for every power graph
+
+On the graph y = x^d over the unit interval, a reduced starting
+fraction p/q has graph height q^d when d is positive. Chapter 2
+explains why the powered fraction is reduced. Using a fraction
+that has not first been reduced could cause the height filter to
+reject a point that belongs in the answer.
+
+We can enumerate these points without an integer root routine.
+Generate every reduced starting fraction with denominator at most
+the height bound T and keep just the fractions satisfying q^d ≤ T.
+If the filter accepts a fraction, its graph height is at most T.
+Conversely, a fraction of acceptable graph height has q ≤ q^d,
+since q is positive and d is at least one. It was therefore in
+the initial list, and it survives the filter. Filtering a list
+without duplicates cannot add a duplicate.
+
+This algorithm is a specification that makes the arithmetic
+conditions visible. Its first list may contain many rows that
+the height test later discards. An implementation can use an
+exact root bound instead, provided it proves the same membership
+criterion.
+
+### Exercise
+
+For d equal to three and T equal to 27, which denominators enter?
+How many points are there?
+
+### Solution
+
+The denominators are 1, 2 and 3. The rows are respectively
+0 and 1, then 1/2, then 1/3 and 2/3. The five fractions all qualify.
+The next possible denominator is 4, whose cube exceeds 27.
+-/
+
+def powerSearch (d T : Nat) : List Pair :=
+  (rows T).filter (fun x => decide (x.2 ^ d ≤ T))
+
+theorem powerSearch_exact (d T : Nat) (x : Pair) (hd : 1 ≤ d) :
+    x ∈ powerSearch d T ↔ Reduced x ∧ graphHeight x d ≤ T := by
+  simp only [powerSearch, List.mem_filter, decide_eq_true_eq, mem_rows]
+  constructor
+  · rintro ⟨⟨h, _⟩, ht⟩
+    exact ⟨h, by simpa only [height_power h hd] using ht⟩
+  · rintro ⟨h, ht⟩
+    rw [height_power h hd] at ht
+    have lower := Nat.pow_le_pow_right h.1 hd
+    rw [Nat.pow_one] at lower
+    exact ⟨⟨h, Nat.le_trans lower ht⟩, ht⟩
+
+theorem powerSearch_nodup (d T : Nat) : (powerSearch d T).Nodup :=
+  (rows_nodup T).filter _
+
+theorem cubic_at_twenty_seven : (powerSearch 3 27).length = 5 := by decide
+
+/-!
+## 6. Two ways to compare height searches
+
+Fix the exponent and increase the height bound. Any fraction
+satisfying the old bound satisfies the new one. To compare
+individual fractions it suffices to use the exact membership
+theorem. No statement about the implementation order of the
+two lists is needed.
+
+Now fix the height bound and increase the positive exponent.
+For a denominator q at least one, the sequence q^d is
+nondecreasing in d. The set of admissible starting fractions
+can only shrink. We compare starting fractions here. The
+points of two power graphs have different second coordinates
+in general, so the comparison of their starting fractions
+does not assert inclusion of the graphs.
+
+### Exercise
+
+Compare the parabola and the cubic at height 8. Give a fraction
+that occurs on one search but not the other, or explain why
+none exists.
+
+### Solution
+
+The parabola admits denominators at most 2 because 3 squared
+exceeds 8. The cubic also admits denominators at most 2
+because 2 cubed is 8 and 3 cubed exceeds it. The starting
+fractions coincide. At height 9 the searches differ:
+1/3 qualifies for the parabola and fails for the cubic.
+-/
+
+theorem powerSearch_height_mono {d T U : Nat} {x : Pair}
+    (hd : 1 ≤ d) (hTU : T ≤ U) (hx : x ∈ powerSearch d T) :
+    x ∈ powerSearch d U := by
+  obtain ⟨h, bound⟩ := (powerSearch_exact d T x hd).mp hx
+  exact (powerSearch_exact d U x hd).mpr ⟨h, Nat.le_trans bound hTU⟩
+
+theorem powerSearch_degree_anti {d e T : Nat} {x : Pair}
+    (hd : 1 ≤ d) (hde : d ≤ e) (hx : x ∈ powerSearch e T) :
+    x ∈ powerSearch d T := by
+  have he := Nat.le_trans hd hde
+  obtain ⟨h, bound⟩ := (powerSearch_exact e T x he).mp hx
+  rw [height_power h he] at bound
+  apply (powerSearch_exact d T x hd).mpr
+  refine ⟨h, ?_⟩
+  rw [height_power h hd]
+  exact Nat.le_trans (Nat.pow_le_pow_right h.1 hde) bound
+
+/-!
+## 7. Measuring growth with explicit witnesses
+
+At height q^d a power graph contains the rational point
+starting at 1/q, for every positive q. The useful feature is
+that the witnesses can be compared by their denominators,
+and 1/q is reduced without any extra condition on q.
+
+More generally, at height N^d the search returns exactly the
+starting fractions in the first N denominator rows, provided
+d is positive. If q ≤ N, raising both sides to a positive
+power preserves the inequality. If q exceeds N, the
+inequality between the powers is strict. The description is
+valid at N equal to zero as well: no fraction has denominator
+zero, and at a positive degree the height bound is then zero.
+
+The integer powers therefore give convenient checkpoints.
+They permit exact comparisons across different exponents
+while keeping the same set of starting fractions. Between
+checkpoints no new row appears until the next denominator
+satisfies the height condition.
+-/
+
+theorem powerSearch_at_power (d N : Nat) (x : Pair) (hd : 1 ≤ d) :
+    x ∈ powerSearch d (N ^ d) ↔ x ∈ rows N := by
+  rw [powerSearch_exact _ _ _ hd, mem_rows]
+  constructor
+  · rintro ⟨h, bound⟩
+    rw [height_power h hd] at bound
+    refine ⟨h, Nat.le_of_not_gt ?_⟩
+    intro lt
+    exact (Nat.not_lt_of_ge bound) (Nat.pow_lt_pow_left lt (by omega))
+  · rintro ⟨h, bound⟩
+    refine ⟨h, ?_⟩
+    rw [height_power h hd]
+    exact Nat.pow_le_pow_left bound d
+
+
+/-!
+## 8. One threshold for finitely many tests
+
+The first chapter gives a tail on which a single test of a
+monotone sample has constant truth value. A finite family of
+tests can use one threshold. For each test take a threshold
+beyond which its truth value agrees with its value at that
+threshold. For two tests take the maximum of their thresholds.
+For finitely many tests, take the maximum recursively. On the
+common tail the complete pattern of answers is constant.
+
+Why does a test with no occurrences on its tail also fit this
+argument? The threshold itself lies on the tail. Its answer is
+false, so every later answer is equivalent to it. This explains
+why the common threshold statement can use equivalence rather
+than presenting a separate list of true and false cases.
+
+### Exercise
+
+Does the conclusion extend to a sequence of countably many
+tests if every test eventually settles?
+
+### Solution
+
+For each k take the test that succeeds exactly at k. The kth
+test is false from k+1 onward. For any proposed common
+threshold a, the test indexed by a succeeds at a and fails
+at a+1. The full pattern of answers never stabilizes. This
+shows where finiteness is used in the maximum construction.
+-/
+
+theorem settles_constant {P : Nat → Prop} (h : Settles P) :
+    ∃ a, ∀ j, a ≤ j → (P j ↔ P a) := by
+  rcases h with ⟨a, yes⟩ | ⟨a, no⟩
+  · exact ⟨a, fun j hj => ⟨fun _ => yes a (Nat.le_refl _), fun _ => yes j hj⟩⟩
+  · exact ⟨a, fun j hj => ⟨fun hit => False.elim (no j hj hit),
+      fun hit => False.elim (no a (Nat.le_refl _) hit)⟩⟩
+
+theorem finite_tests_settle (tests : List (Nat → Prop))
+    (h : ∀ P ∈ tests, Settles P) :
+    ∃ a, ∀ P ∈ tests, ∀ j, a ≤ j → (P j ↔ P a) := by
+  induction tests with
+  | nil => simp
+  | cons P tests ih =>
+    obtain ⟨a, first⟩ := settles_constant (h P (by simp))
+    obtain ⟨b, rest⟩ := ih (fun Q hQ => h Q (by simp [hQ]))
+    let t := max a b
+    have ha : a ≤ t := Nat.le_max_left _ _
+    have hb : b ≤ t := Nat.le_max_right _ _
+    refine ⟨t, ?_⟩
+    intro Q hQ j hj
+    rcases List.mem_cons.mp hQ with same | later
+    · subst Q
+      exact (first j (Nat.le_trans ha hj)).trans (first t ha).symm
+    · exact (rest Q later j (Nat.le_trans hb hj)).trans (rest Q later t hb).symm
+
+theorem no_common_threshold :
+    ¬ ∃ a : Nat, ∀ k j : Nat, a ≤ j → (j = k ↔ a = k) := by
+  rintro ⟨a, h⟩
+  have absurd := (h a (a + 1) (by omega)).mpr rfl
+  omega
+
+
 end F18

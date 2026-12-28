@@ -2,7 +2,7 @@
 
 [PDF](F18.pdf) · [EPUB](F18.epub) · [Lean 4 with Verso](F18.lean) · [Proof index](proofs.md) · [Axiom report](axioms.txt) · [Research library](../)
 
-**Working edition** · 18 PDF pages · 400 planned pages · 26 checked declarations
+**Working edition** · 23 PDF pages · 400 planned pages · 35 checked declarations
 
 How convex pieces constrain observations and how rational points accumulate on a parabola.
 
@@ -15,6 +15,10 @@ How convex pieces constrain observations and how rational points accumulate on a
 - 2. A height for the parabola
 - 3. A list with a proof of completeness
 - 4. When an arc defeats a counting bound
+- 5. An enumerator for every power graph
+- 6. Two ways to compare height searches
+- 7. Measuring growth with explicit witnesses
+- 8. One threshold for finitely many tests
 
 ## Check the source
 
@@ -25,3 +29,26 @@ lean -Ddoc.verso=true -DwarningAsError=true F18.lean
 ```
 
 The adjacent report records the source digest and the axiom dependencies of every named theorem and lemma. Results apply under the hypotheses in the formal statements.
+
+## Prerequisites and plan for the 400-page edition
+
+The catalog lists F8 Model Theory, G7 Algebraic Varieties and T7
+Modular Forms. Use F8 for structures and definability, G7 for
+dimension and algebraic examples, and T7 for the planned arithmetic
+applications involving modular functions.
+
+| Part | Target pages | Contents |
+| --- | ---: | --- |
+| I | 65 | Ordered structures, definability, monotonicity and one-dimensional examples |
+| II | 70 | Cells, dimension, definable maps and semialgebraic sets |
+| III | 65 | Rational height, exact enumeration and counting on algebraic arcs |
+| IV | 80 | Parametrization, determinant estimates and the Pila–Wilkie theorem |
+| V | 65 | From rational-point bounds to Diophantine problems and modular examples |
+| VI | 40 | Worked problems, formalization coverage and further reading |
+| Front and back matter | 15 | Notation, bibliographic notes and index |
+| Total | 400 | Planned length |
+
+This working edition develops elementary material from Parts I and III.
+The Lean audit covers finite decompositions, reduced fractions and
+exact height searches. Parts II and IV–VI remain planned. For the
+general counting theorem see [Pila and Wilkie (2006)](https://doi.org/10.1215/S0012-7094-06-13336-7).

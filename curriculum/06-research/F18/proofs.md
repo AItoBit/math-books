@@ -1,6 +1,6 @@
 # F18 · Proof index
 
-All 26 named theorem and lemma bodies below occur in full in both reading editions, in Lean source order. Select a name for the code or the page number for the printed proof. The last column gives the file in the EPUB spine.
+All 35 named theorem and lemma bodies below occur in full in both reading editions, in Lean source order. Select a name for the code or the page number for the printed proof. The last column gives the file in the EPUB spine.
 
 Signatures use the local notation and variables of the linked section. The [Lean audit](axioms.txt) records the dependencies of each declaration. Text identity checks do not establish that all informal arguments have been formalized.
 
@@ -32,3 +32,12 @@ Signatures use the local notation and variables of the linked section. The [Lean
 | [F18.rows_bounds](F18.lean#L619)<br><code>theorem rows_bounds (n : Nat) (hn : 1 ≤ n) : n + 1 ≤ (rows n).length ∧ (rows n).length ≤ n * n + 1</code> | [16](F18.pdf#page=16) | `r4.xhtml` |
 | [F18.count_bounds](F18.lean#L632)<br><code>theorem count_bounds (T : Nat) (hT : 1 ≤ T) : Nat.sqrt T + 1 ≤ count T ∧ count T ≤ T + 1</code> | [17](F18.pdf#page=17) | `r4.xhtml` |
 | [F18.beats_fourth_root](F18.lean#L667)<br><code>theorem beats_fourth_root (C B : Nat) : ∃ s : Nat, B ≤ s ^ 4 ∧ C * s &lt; count (s ^ 4) := by let s := C + B + 1 have hs : 1 ≤ s := by omega have hT : s ≤ s ^ 4 := by have h := Nat.pow_le_pow_right hs (show 1 ≤ 4 by decide) rw [Nat.pow_one] at h exact h have hsquare : s * s ≤ Nat.sqrt (s ^ 4)</code> | [18](F18.pdf#page=18) | `r4.xhtml` |
+| [F18.powerSearch_exact](F18.lean#L748)<br><code>theorem powerSearch_exact (d T : Nat) (x : Pair) (hd : 1 ≤ d) : x ∈ powerSearch d T ↔ Reduced x ∧ graphHeight x d ≤ T</code> | [20](F18.pdf#page=20) | `r5.xhtml` |
+| [F18.powerSearch_nodup](F18.lean#L760)<br><code>theorem powerSearch_nodup (d T : Nat) : (powerSearch d T).Nodup</code> | [20](F18.pdf#page=20) | `r5.xhtml` |
+| [F18.cubic_at_twenty_seven](F18.lean#L763)<br><code>theorem cubic_at_twenty_seven : (powerSearch 3 27).length = 5</code> | [20](F18.pdf#page=20) | `r5.xhtml` |
+| [F18.powerSearch_height_mono](F18.lean#L797)<br><code>theorem powerSearch_height_mono {d T U : Nat} {x : Pair} (hd : 1 ≤ d) (hTU : T ≤ U) (hx : x ∈ powerSearch d T) : x ∈ powerSearch d U</code> | [21](F18.pdf#page=21) | `r6.xhtml` |
+| [F18.powerSearch_degree_anti](F18.lean#L803)<br><code>theorem powerSearch_degree_anti {d e T : Nat} {x : Pair} (hd : 1 ≤ d) (hde : d ≤ e) (hx : x ∈ powerSearch e T) : x ∈ powerSearch d T</code> | [21](F18.pdf#page=21) | `r6.xhtml` |
+| [F18.powerSearch_at_power](F18.lean#L837)<br><code>theorem powerSearch_at_power (d N : Nat) (x : Pair) (hd : 1 ≤ d) : x ∈ powerSearch d (N ^ d) ↔ x ∈ rows N</code> | [22](F18.pdf#page=22) | `r7.xhtml` |
+| [F18.settles_constant](F18.lean#L883)<br><code>theorem settles_constant {P : Nat → Prop} (h : Settles P) : ∃ a, ∀ j, a ≤ j → (P j ↔ P a)</code> | [23](F18.pdf#page=23) | `r8.xhtml` |
+| [F18.finite_tests_settle](F18.lean#L890)<br><code>theorem finite_tests_settle (tests : List (Nat → Prop)) (h : ∀ P ∈ tests, Settles P) : ∃ a, ∀ P ∈ tests, ∀ j, a ≤ j → (P j ↔ P a)</code> | [23](F18.pdf#page=23) | `r8.xhtml` |
+| [F18.no_common_threshold](F18.lean#L908)<br><code>theorem no_common_threshold : ¬ ∃ a : Nat, ∀ k j : Nat, a ≤ j → (j = k ↔ a = k)</code> | [23](F18.pdf#page=23) | `r8.xhtml` |

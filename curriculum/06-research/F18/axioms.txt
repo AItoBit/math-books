@@ -1,7 +1,7 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-F18.lean   SHA256 7bbb63cf5dc90584b0b2b2a28f6dcfc36db21b37061e2eb83f5f8b099c6c44cf
+F18.lean   SHA256 236883db0241519f75aa4256a56a6be6820fbe1d0a576c430ad9ed882a8eebe1
 Lean documentation mode: Verso
-Checked declarations: 26
+Checked declarations: 35
 Observed dependencies: Classical.choice, Quot.sound, propext
 
 'F18.trace_pieces' does not depend on any axioms
@@ -30,3 +30,12 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'F18.rows_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F18.count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F18.beats_fourth_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.powerSearch_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.powerSearch_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.cubic_at_twenty_seven' does not depend on any axioms
+'F18.powerSearch_height_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.powerSearch_degree_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.powerSearch_at_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.settles_constant' does not depend on any axioms
+'F18.finite_tests_settle' depends on axioms: [propext, Quot.sound]
+'F18.no_common_threshold' depends on axioms: [propext, Quot.sound]

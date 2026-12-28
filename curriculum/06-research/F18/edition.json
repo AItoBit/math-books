@@ -1,0 +1,24 @@
+{
+  "code": "F18",
+  "title": "O-Minimality and Diophantine Geometry",
+  "status": "draft",
+  "pdf_pages": 94,
+  "target_pdf_pages": 400,
+  "chapters": 26,
+  "declarations": 106,
+  "exercises": 27,
+  "figures": 8,
+  "sha256": {
+    "F18.lean": "c1d76b793b54da61e5e38dae316b5bf58bca73cfeaa41dc923b0887e03d36206",
+    "F18.pdf": "afd17a2ca9029b9e18f6112f10cbca2957e5e27f2f53fbd99e53b2af896aa3a6",
+    "F18.epub": "ce069b4b71227d6747b4d1da68bed4948ed12d065270b82da6236437d63e2c79",
+    "F18.html": "d5015ddcd727a557c6b16987c5b71480803fe5a5ce53ee44c28cb7cd1cceb346",
+    "reading.md": "5338162a58d4453cd7708acbaf11f7aaad384516af8ab22ff4ef1941ebecea7f",
+    "glossary.tsv": "6efb101cb6723094ce28ee9ff40317f0b13dba16f0d311f37b63de0ee4ce53a7",
+    "layout.tex": "5f429bb3a91ab2c0895e705a6161676f2db444b797d38a806a0fd3ea03b50170",
+    "figures.py": "b0c339f80bbbfac50183d981c89c8529a70b04f7d121b5b7d737b3b1a51e6a72",
+    "publish.py": "7315cd8654bfd8e537d61619bcc2c11ab6bf282c8c1ab2cb062f97df389f3f0f",
+    "registry.json": "9a642d8ef20f56ac321e3baca0c5a7a1c7f983400ee5b37b2cedea9f6f9dfbef",
+    "axioms.txt": "4f8abe4bcfb4fb289c5b69f84349bcf32c3d28421dcab1458a0750fc156274ac"
+  }
+}

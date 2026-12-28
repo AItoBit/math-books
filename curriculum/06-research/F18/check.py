@@ -6,8 +6,6 @@ from pathlib import Path
 
 folder = Path(__file__).resolve().parent
 src = (folder / 'F18.lean').read_text(encoding='utf-8')
-if (folder / 'Manuscript.lean').exists():
-    src = (folder / 'Manuscript.lean').read_text(encoding='utf-8')
 version = subprocess.check_output(['lean','--version'], text=True).strip()
 if 'version 4.36.0,' not in version:
     raise RuntimeError(version)
@@ -32,5 +30,7 @@ report = (version+'\nF18.lean   SHA256 '+hashlib.sha256(src.encode()).hexdigest(
           '\nLean documentation mode: Verso\nChecked declarations: '+str(len(names))+
           '\nObserved dependencies: '+', '.join(sorted(used))+'\n\n'+proc.stdout.strip()+'\n')
 print('F18-AUDIT-BEGIN\n'+report+'F18-AUDIT-END',flush=True)
-if not (folder / 'Manuscript.lean').exists() and (folder/'axioms.txt').read_text() != report:
+if (folder.parents[2]/'MathBooks/Research/F18.lean').read_text(encoding='utf-8') != src:
+    raise ValueError('F18 authoring source and reading copy differ')
+if (folder/'axioms.txt').read_text(encoding='utf-8') != report:
     raise ValueError('Stale F18 axiom audit')

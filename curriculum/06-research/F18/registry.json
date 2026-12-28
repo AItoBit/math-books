@@ -1,0 +1,2342 @@
+{
+  "results": [
+    {
+      "declaration": "F18.trace_pieces",
+      "chapter": 1,
+      "line": 118,
+      "pdf_page": 7,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.convex_settles",
+      "chapter": 1,
+      "line": 150,
+      "pdf_page": 8,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.pieces_settle",
+      "chapter": 1,
+      "line": 181,
+      "pdf_page": 8,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "convex_settles"
+      ]
+    },
+    {
+      "declaration": "F18.sampled_tail",
+      "chapter": 1,
+      "line": 194,
+      "pdf_page": 8,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "trace_pieces",
+        "pieces_settle"
+      ]
+    },
+    {
+      "declaration": "F18.alternating_obstruction",
+      "chapter": 1,
+      "line": 219,
+      "pdf_page": 9,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "sampled_tail"
+      ]
+    },
+    {
+      "declaration": "F18.reversing_observer",
+      "chapter": 1,
+      "line": 242,
+      "pdf_page": 10,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.reduced_unique",
+      "chapter": 2,
+      "line": 305,
+      "pdf_page": 12,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.power_reduced",
+      "chapter": 2,
+      "line": 361,
+      "pdf_page": 13,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.unit_height",
+      "chapter": 2,
+      "line": 365,
+      "pdf_page": 13,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.height_power",
+      "chapter": 2,
+      "line": 369,
+      "pdf_page": 13,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "power_reduced",
+        "unit_height"
+      ]
+    },
+    {
+      "declaration": "F18.reduce_first",
+      "chapter": 2,
+      "line": 394,
+      "pdf_page": 13,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.square_cutoff",
+      "chapter": 2,
+      "line": 414,
+      "pdf_page": 14,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.parabola_cutoff",
+      "chapter": 2,
+      "line": 426,
+      "pdf_page": 14,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "height_power",
+        "square_cutoff"
+      ]
+    },
+    {
+      "declaration": "F18.mem_row",
+      "chapter": 3,
+      "line": 472,
+      "pdf_page": 16,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.row_nodup",
+      "chapter": 3,
+      "line": 483,
+      "pdf_page": 16,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.mem_rows",
+      "chapter": 3,
+      "line": 506,
+      "pdf_page": 17,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "mem_row"
+      ]
+    },
+    {
+      "declaration": "F18.search_exact",
+      "chapter": 3,
+      "line": 528,
+      "pdf_page": 17,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "parabola_cutoff",
+        "mem_rows"
+      ]
+    },
+    {
+      "declaration": "F18.rows_nodup",
+      "chapter": 3,
+      "line": 553,
+      "pdf_page": 18,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "mem_row",
+        "row_nodup",
+        "mem_rows"
+      ]
+    },
+    {
+      "declaration": "F18.search_nodup",
+      "chapter": 3,
+      "line": 565,
+      "pdf_page": 18,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "rows_nodup"
+      ]
+    },
+    {
+      "declaration": "F18.search_unique",
+      "chapter": 3,
+      "line": 568,
+      "pdf_page": 18,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "reduced_unique",
+        "search_exact"
+      ]
+    },
+    {
+      "declaration": "F18.small_search",
+      "chapter": 3,
+      "line": 589,
+      "pdf_page": 19,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "square_cutoff"
+      ]
+    },
+    {
+      "declaration": "F18.row_bounds",
+      "chapter": 4,
+      "line": 633,
+      "pdf_page": 20,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "mem_row"
+      ]
+    },
+    {
+      "declaration": "F18.length_step",
+      "chapter": 4,
+      "line": 645,
+      "pdf_page": 20,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.rows_bounds",
+      "chapter": 4,
+      "line": 669,
+      "pdf_page": 21,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "row_bounds",
+        "length_step"
+      ]
+    },
+    {
+      "declaration": "F18.count_bounds",
+      "chapter": 4,
+      "line": 682,
+      "pdf_page": 21,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "square_cutoff",
+        "rows_bounds"
+      ]
+    },
+    {
+      "declaration": "F18.beats_fourth_root",
+      "chapter": 4,
+      "line": 717,
+      "pdf_page": 22,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "square_cutoff",
+        "count_bounds"
+      ]
+    },
+    {
+      "declaration": "F18.powerSearch_exact",
+      "chapter": 5,
+      "line": 800,
+      "pdf_page": 25,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "height_power",
+        "mem_rows"
+      ]
+    },
+    {
+      "declaration": "F18.powerSearch_nodup",
+      "chapter": 5,
+      "line": 812,
+      "pdf_page": 25,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "rows_nodup"
+      ]
+    },
+    {
+      "declaration": "F18.cubic_rows",
+      "chapter": 5,
+      "line": 815,
+      "pdf_page": 25,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.cubic_at_twenty_seven",
+      "chapter": 5,
+      "line": 818,
+      "pdf_page": 25,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.powerSearch_height_mono",
+      "chapter": 6,
+      "line": 854,
+      "pdf_page": 26,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "powerSearch_exact"
+      ]
+    },
+    {
+      "declaration": "F18.powerSearch_degree_anti",
+      "chapter": 6,
+      "line": 860,
+      "pdf_page": 27,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "height_power",
+        "powerSearch_exact"
+      ]
+    },
+    {
+      "declaration": "F18.powerSearch_at_power",
+      "chapter": 7,
+      "line": 894,
+      "pdf_page": 28,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "height_power",
+        "mem_rows",
+        "powerSearch_exact"
+      ]
+    },
+    {
+      "declaration": "F18.checkpoint_unit",
+      "chapter": 7,
+      "line": 926,
+      "pdf_page": 29,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "mem_rows",
+        "powerSearch_at_power"
+      ]
+    },
+    {
+      "declaration": "F18.zero_checkpoint",
+      "chapter": 7,
+      "line": 931,
+      "pdf_page": 29,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "powerSearch_at_power"
+      ]
+    },
+    {
+      "declaration": "F18.settles_constant",
+      "chapter": 8,
+      "line": 969,
+      "pdf_page": 30,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.finite_tests_settle",
+      "chapter": 8,
+      "line": 976,
+      "pdf_page": 31,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "settles_constant"
+      ]
+    },
+    {
+      "declaration": "F18.no_common_threshold",
+      "chapter": 8,
+      "line": 994,
+      "pdf_page": 31,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.convex_inter",
+      "chapter": 9,
+      "line": 1039,
+      "pdf_page": 33,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.convex_inter_pieces",
+      "chapter": 9,
+      "line": 1043,
+      "pdf_page": 33,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "convex_inter"
+      ]
+    },
+    {
+      "declaration": "F18.pieces_inter",
+      "chapter": 9,
+      "line": 1060,
+      "pdf_page": 34,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "convex_inter_pieces"
+      ]
+    },
+    {
+      "declaration": "F18.overlap_indices",
+      "chapter": 9,
+      "line": 1105,
+      "pdf_page": 34,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.parabolaDet_factor",
+      "chapter": 10,
+      "line": 1154,
+      "pdf_page": 36,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.parabolaDet_nonzero",
+      "chapter": 10,
+      "line": 1159,
+      "pdf_page": 36,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "parabolaDet_factor"
+      ]
+    },
+    {
+      "declaration": "F18.parabolaDet_example",
+      "chapter": 10,
+      "line": 1167,
+      "pdf_page": 36,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.one_piece",
+      "chapter": 11,
+      "line": 1201,
+      "pdf_page": 37,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.union_pieces",
+      "chapter": 11,
+      "line": 1209,
+      "pdf_page": 38,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.before_convex",
+      "chapter": 11,
+      "line": 1254,
+      "pdf_page": 38,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.after_convex",
+      "chapter": 11,
+      "line": 1258,
+      "pdf_page": 38,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.outside_cut",
+      "chapter": 11,
+      "line": 1262,
+      "pdf_page": 39,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.convex_complement",
+      "chapter": 11,
+      "line": 1274,
+      "pdf_page": 39,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "one_piece",
+        "union_pieces",
+        "before_convex",
+        "after_convex",
+        "outside_cut"
+      ]
+    },
+    {
+      "declaration": "F18.pieces_complement",
+      "chapter": 11,
+      "line": 1298,
+      "pdf_page": 39,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "pieces_inter",
+        "one_piece",
+        "convex_complement"
+      ]
+    },
+    {
+      "declaration": "F18.veto",
+      "chapter": 11,
+      "line": 1334,
+      "pdf_page": 40,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "pieces_settle",
+        "pieces_inter",
+        "pieces_complement"
+      ]
+    },
+    {
+      "declaration": "F18.odd_veto",
+      "chapter": 11,
+      "line": 1338,
+      "pdf_page": 40,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "reversing_observer"
+      ]
+    },
+    {
+      "declaration": "F18.shadow_or",
+      "chapter": 12,
+      "line": 1381,
+      "pdf_page": 41,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.shadow_and",
+      "chapter": 12,
+      "line": 1391,
+      "pdf_page": 41,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.disjoint_sections",
+      "chapter": 12,
+      "line": 1413,
+      "pdf_page": 42,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.discrete_strip",
+      "chapter": 12,
+      "line": 1438,
+      "pdf_page": 42,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.dense_strip",
+      "chapter": 12,
+      "line": 1447,
+      "pdf_page": 43,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.fiber_bound",
+      "chapter": 13,
+      "line": 1521,
+      "pdf_page": 45,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.fiber_exact",
+      "chapter": 13,
+      "line": 1531,
+      "pdf_page": 46,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.shadow_stack",
+      "chapter": 13,
+      "line": 1571,
+      "pdf_page": 47,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "fiber_exact"
+      ]
+    },
+    {
+      "declaration": "F18.repeated_graph",
+      "chapter": 13,
+      "line": 1580,
+      "pdf_page": 47,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.reverse_trace",
+      "chapter": 14,
+      "line": 1622,
+      "pdf_page": 49,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.shift_back",
+      "chapter": 14,
+      "line": 1653,
+      "pdf_page": 49,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.eventual_direction",
+      "chapter": 14,
+      "line": 1667,
+      "pdf_page": 50,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "pieces_settle",
+        "sampled_tail",
+        "reverse_trace",
+        "shift_back"
+      ]
+    },
+    {
+      "declaration": "F18.cross_balance",
+      "chapter": 15,
+      "line": 1724,
+      "pdf_page": 52,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.denominator_barrier",
+      "chapter": 15,
+      "line": 1731,
+      "pdf_page": 52,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "cross_balance"
+      ]
+    },
+    {
+      "declaration": "F18.mediant_between",
+      "chapter": 15,
+      "line": 1739,
+      "pdf_page": 52,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.split_neighbors",
+      "chapter": 15,
+      "line": 1761,
+      "pdf_page": 52,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.first_gap_height",
+      "chapter": 15,
+      "line": 1788,
+      "pdf_page": 53,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "height_power",
+        "denominator_barrier"
+      ]
+    },
+    {
+      "declaration": "F18.cutoff_iff",
+      "chapter": 16,
+      "line": 1829,
+      "pdf_page": 55,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.cutoff_unique",
+      "chapter": 16,
+      "line": 1841,
+      "pdf_page": 55,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "cutoff_iff"
+      ]
+    },
+    {
+      "declaration": "F18.certified_rows",
+      "chapter": 16,
+      "line": 1845,
+      "pdf_page": 55,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "height_power",
+        "mem_rows",
+        "powerSearch_exact",
+        "cutoff_iff"
+      ]
+    },
+    {
+      "declaration": "F18.fifth_plateau",
+      "chapter": 16,
+      "line": 1876,
+      "pdf_page": 56,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "certified_rows"
+      ]
+    },
+    {
+      "declaration": "F18.compare_small",
+      "chapter": 16,
+      "line": 1893,
+      "pdf_page": 56,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "certified_rows"
+      ]
+    },
+    {
+      "declaration": "F18.lift_factor",
+      "chapter": 17,
+      "line": 1940,
+      "pdf_page": 57,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.lift_nonzero",
+      "chapter": 17,
+      "line": 1945,
+      "pdf_page": 57,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "lift_factor"
+      ]
+    },
+    {
+      "declaration": "F18.unit_lift",
+      "chapter": 17,
+      "line": 1971,
+      "pdf_page": 58,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.least_lift",
+      "chapter": 17,
+      "line": 1975,
+      "pdf_page": 58,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "unit_lift"
+      ]
+    },
+    {
+      "declaration": "F18.integer_squeeze",
+      "chapter": 18,
+      "line": 2044,
+      "pdf_page": 60,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.triangle_squeeze",
+      "chapter": 18,
+      "line": 2052,
+      "pdf_page": 60,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "integer_squeeze"
+      ]
+    },
+    {
+      "declaration": "F18.equality_obstruction",
+      "chapter": 18,
+      "line": 2075,
+      "pdf_page": 61,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.column_identity",
+      "chapter": 19,
+      "line": 2172,
+      "pdf_page": 64,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.exponent_identity",
+      "chapter": 19,
+      "line": 2176,
+      "pdf_page": 64,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "column_identity"
+      ]
+    },
+    {
+      "declaration": "F18.beat_reciprocal",
+      "chapter": 19,
+      "line": 2181,
+      "pdf_page": 64,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.tenth_budget",
+      "chapter": 19,
+      "line": 2203,
+      "pdf_page": 65,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.cover_length",
+      "chapter": 20,
+      "line": 2314,
+      "pdf_page": 68,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.kills_iff",
+      "chapter": 21,
+      "line": 2353,
+      "pdf_page": 69,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.order_bound",
+      "chapter": 21,
+      "line": 2362,
+      "pdf_page": 69,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "unit_height",
+        "kills_iff"
+      ]
+    },
+    {
+      "declaration": "F18.two_coordinates",
+      "chapter": 21,
+      "line": 2367,
+      "pdf_page": 69,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.unique_residue",
+      "chapter": 21,
+      "line": 2424,
+      "pdf_page": 71,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.boundary_duplicate",
+      "chapter": 21,
+      "line": 2429,
+      "pdf_page": 71,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.reduced_form_bound",
+      "chapter": 22,
+      "line": 2471,
+      "pdf_page": 73,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.sharp_form",
+      "chapter": 22,
+      "line": 2482,
+      "pdf_page": 73,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.discriminant_examples",
+      "chapter": 22,
+      "line": 2508,
+      "pdf_page": 74,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.descend_absence",
+      "chapter": 23,
+      "line": 2636,
+      "pdf_page": 78,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.absence_not_reflected",
+      "chapter": 23,
+      "line": 2641,
+      "pdf_page": 78,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.rescale_linear",
+      "chapter": 24,
+      "line": 2712,
+      "pdf_page": 80,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.rescale_iff",
+      "chapter": 24,
+      "line": 2716,
+      "pdf_page": 80,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "rescale_linear"
+      ]
+    },
+    {
+      "declaration": "F18.zero_rescale",
+      "chapter": 24,
+      "line": 2727,
+      "pdf_page": 80,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.imaginary_numerator",
+      "chapter": 25,
+      "line": 2797,
+      "pdf_page": 82,
+      "lean_source": "F18.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.inversion_signs",
+      "chapter": 25,
+      "line": 2801,
+      "pdf_page": 82,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.orbit_comparison",
+      "chapter": 26,
+      "line": 2841,
+      "pdf_page": 84,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.no_exponent_gap",
+      "chapter": 26,
+      "line": 2849,
+      "pdf_page": 84,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F18.moving_constant",
+      "chapter": 26,
+      "line": 2880,
+      "pdf_page": 84,
+      "lean_source": "F18.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1.4",
+      "title": "A forbidden predicate",
+      "level": 3,
+      "line": 200,
+      "solution_line": 209,
+      "related_declaration": "F18.alternating_obstruction",
+      "match": "partial or illustrative"
+    },
+    {
+      "id": "1.5",
+      "title": "Why monotonicity matters",
+      "level": 2,
+      "line": 229,
+      "solution_line": 236,
+      "related_declaration": "F18.reversing_observer",
+      "match": "review required"
+    },
+    {
+      "id": "2.4",
+      "title": "A misleading computation",
+      "level": 1,
+      "line": 379,
+      "solution_line": 387,
+      "related_declaration": "F18.reduce_first",
+      "match": "review required"
+    },
+    {
+      "id": "3.4",
+      "title": "A plateau and a jump",
+      "level": 2,
+      "line": 573,
+      "solution_line": 580,
+      "related_declaration": "F18.small_search",
+      "match": "partial or illustrative"
+    },
+    {
+      "id": "4.3",
+      "title": "Testing a fourth-root estimate",
+      "level": 4,
+      "line": 691,
+      "solution_line": 702,
+      "related_declaration": "F18.beats_fourth_root",
+      "match": "partial or illustrative"
+    },
+    {
+      "id": "5.1",
+      "title": "The third power",
+      "level": 2,
+      "line": 783,
+      "solution_line": 790,
+      "related_declaration": "F18.cubic_rows",
+      "match": "review required"
+    },
+    {
+      "id": "6.1",
+      "title": "Two consecutive heights",
+      "level": 2,
+      "line": 837,
+      "solution_line": 845,
+      "related_declaration": "F18.compare_small",
+      "match": "review required"
+    },
+    {
+      "id": "7.1",
+      "title": "The missing denominator",
+      "level": 2,
+      "line": 910,
+      "solution_line": 918,
+      "related_declaration": "F18.checkpoint_unit",
+      "match": "review required"
+    },
+    {
+      "id": "8.1",
+      "title": "A moving exception",
+      "level": 3,
+      "line": 953,
+      "solution_line": 960,
+      "related_declaration": "F18.no_common_threshold",
+      "match": "review required"
+    },
+    {
+      "id": "9.1",
+      "title": "Four possible overlaps",
+      "level": 2,
+      "line": 1023,
+      "solution_line": 1031,
+      "related_declaration": "F18.overlap_indices",
+      "match": "partial or illustrative"
+    },
+    {
+      "id": "10.1",
+      "title": "The sign of the area",
+      "level": 2,
+      "line": 1137,
+      "solution_line": 1144,
+      "related_declaration": "F18.parabolaDet_example",
+      "match": "review required"
+    },
+    {
+      "id": "11.4",
+      "title": "A sensor with a veto",
+      "level": 2,
+      "line": 1314,
+      "solution_line": 1324,
+      "related_declaration": "F18.veto",
+      "match": "review required"
+    },
+    {
+      "id": "12.3",
+      "title": "Two full shadows",
+      "level": 2,
+      "line": 1397,
+      "solution_line": 1404,
+      "related_declaration": "F18.disjoint_sections",
+      "match": "review required"
+    },
+    {
+      "id": "13.4",
+      "title": "Recover a fiber without choosing a branch",
+      "level": 3,
+      "line": 1553,
+      "solution_line": 1562,
+      "related_declaration": "F18.shadow_stack",
+      "match": "review required"
+    },
+    {
+      "id": "14.2",
+      "title": "A finite warm-up",
+      "level": 3,
+      "line": 1634,
+      "solution_line": 1643,
+      "related_declaration": "F18.eventual_direction",
+      "match": "review required"
+    },
+    {
+      "id": "15.4",
+      "title": "The first new point on the parabola",
+      "level": 4,
+      "line": 1771,
+      "solution_line": 1779,
+      "related_declaration": "F18.first_gap_height",
+      "match": "review required"
+    },
+    {
+      "id": "16.3",
+      "title": "An interval with no admissions",
+      "level": 3,
+      "line": 1858,
+      "solution_line": 1867,
+      "related_declaration": "F18.fifth_plateau",
+      "match": "review required"
+    },
+    {
+      "id": "17.2",
+      "title": "Minimum nonzero area",
+      "level": 4,
+      "line": 1952,
+      "solution_line": 1962,
+      "related_declaration": "F18.unit_lift",
+      "match": "partial or illustrative"
+    },
+    {
+      "id": "18.3",
+      "title": "Failure at equality",
+      "level": 2,
+      "line": 2058,
+      "solution_line": 2066,
+      "related_declaration": "F18.equality_obstruction",
+      "match": "review required"
+    },
+    {
+      "id": "19.4",
+      "title": "A strict exponent budget",
+      "level": 3,
+      "line": 2186,
+      "solution_line": 2194,
+      "related_declaration": "F18.tenth_budget",
+      "match": "review required"
+    },
+    {
+      "id": "20.4",
+      "title": "A cover with overlap",
+      "level": 3,
+      "line": 2295,
+      "solution_line": 2304,
+      "related_declaration": "F18.cover_length",
+      "match": "review required"
+    },
+    {
+      "id": "21.2",
+      "title": "Boundary duplication",
+      "level": 2,
+      "line": 2408,
+      "solution_line": 2416,
+      "related_declaration": "F18.unique_residue",
+      "match": "review required"
+    },
+    {
+      "id": "22.3",
+      "title": "Two lifts at discriminant 23",
+      "level": 3,
+      "line": 2488,
+      "solution_line": 2497,
+      "related_declaration": "F18.discriminant_examples",
+      "match": "partial or illustrative"
+    },
+    {
+      "id": "23.2",
+      "title": "A one-way implication",
+      "level": 4,
+      "line": 2616,
+      "solution_line": 2626,
+      "related_declaration": "F18.descend_absence",
+      "match": "review required"
+    },
+    {
+      "id": "24.3",
+      "title": "A redundant parameter",
+      "level": 3,
+      "line": 2694,
+      "solution_line": 2703,
+      "related_declaration": "F18.rescale_iff",
+      "match": "review required"
+    },
+    {
+      "id": "25.3",
+      "title": "An orientation test",
+      "level": 3,
+      "line": 2777,
+      "solution_line": 2786,
+      "related_declaration": "F18.imaginary_numerator",
+      "match": "partial or illustrative"
+    },
+    {
+      "id": "26.3",
+      "title": "Recover the missing exponent",
+      "level": 5,
+      "line": 2856,
+      "solution_line": 2868,
+      "related_declaration": "F18.moving_constant",
+      "match": "partial or illustrative"
+    }
+  ],
+  "numbered_text_items": [
+    {
+      "id": "1.1",
+      "title": "Sampling preserves a finite decomposition",
+      "category": "Lemma",
+      "line": 106
+    },
+    {
+      "id": "1.2",
+      "title": "The last colour of a single piece",
+      "category": "Lemma",
+      "line": 130
+    },
+    {
+      "id": "1.3",
+      "title": "Eventual constancy",
+      "category": "Theorem",
+      "line": 168
+    },
+    {
+      "id": "2.1",
+      "title": "No rational number is counted twice",
+      "category": "Proposition",
+      "line": 285
+    },
+    {
+      "id": "2.2",
+      "title": "Measuring a rational point",
+      "category": "Definition",
+      "line": 317
+    },
+    {
+      "id": "2.3",
+      "title": "The power law",
+      "category": "Theorem",
+      "line": 341
+    },
+    {
+      "id": "2.5",
+      "title": "The exact search radius",
+      "category": "Corollary",
+      "line": 401
+    },
+    {
+      "id": "3.1",
+      "title": "Reading a single row",
+      "category": "Lemma",
+      "line": 460
+    },
+    {
+      "id": "3.2",
+      "title": "Soundness and completeness",
+      "category": "Theorem",
+      "line": 491
+    },
+    {
+      "id": "3.3",
+      "title": "No duplicates, even as rational numbers",
+      "category": "Theorem",
+      "line": 538
+    },
+    {
+      "id": "4.2",
+      "title": "Two elementary bounds",
+      "category": "Theorem",
+      "line": 650
+    },
+    {
+      "id": "11.1",
+      "title": "Joining presentations",
+      "category": "Lemma",
+      "line": 1188
+    },
+    {
+      "id": "11.2",
+      "title": "The complement of a convex predicate",
+      "category": "Proposition",
+      "line": 1227
+    },
+    {
+      "id": "11.3",
+      "title": "Boolean closure on observation times",
+      "category": "Theorem",
+      "line": 1284
+    },
+    {
+      "id": "12.1",
+      "title": "Fibers and shadows",
+      "category": "Definition",
+      "line": 1361
+    },
+    {
+      "id": "12.2",
+      "title": "Distribution over a union",
+      "category": "Lemma",
+      "line": 1370
+    },
+    {
+      "id": "12.4",
+      "title": "Eliminating a witness in a strip",
+      "category": "Proposition",
+      "line": 1422
+    },
+    {
+      "id": "13.1",
+      "title": "Cylindrical cells",
+      "category": "Definition",
+      "line": 1471
+    },
+    {
+      "id": "13.2",
+      "title": "A fold",
+      "category": "Example",
+      "line": 1490
+    },
+    {
+      "id": "13.3",
+      "title": "A finite list of partial graphs",
+      "category": "Theorem",
+      "line": 1500
+    },
+    {
+      "id": "14.1",
+      "title": "Reversing the inequalities",
+      "category": "Lemma",
+      "line": 1613
+    },
+    {
+      "id": "15.1",
+      "title": "Oriented neighbors",
+      "category": "Definition",
+      "line": 1686
+    },
+    {
+      "id": "15.2",
+      "title": "The denominator barrier",
+      "category": "Theorem",
+      "line": 1695
+    },
+    {
+      "id": "15.3",
+      "title": "The child intervals",
+      "category": "Corollary",
+      "line": 1752
+    },
+    {
+      "id": "16.1",
+      "title": "A cutoff certificate",
+      "category": "Definition",
+      "line": 1808
+    },
+    {
+      "id": "16.2",
+      "title": "Certified enumeration",
+      "category": "Theorem",
+      "line": 1814
+    },
+    {
+      "id": "16.4",
+      "title": "Reconciling two earlier searches",
+      "category": "Application",
+      "line": 1884
+    },
+    {
+      "id": "17.1",
+      "title": "The integral lift of a parabola point",
+      "category": "Proposition",
+      "line": 1913
+    },
+    {
+      "id": "18.1",
+      "title": "An estimate using two applications of Rolle",
+      "category": "Lemma",
+      "line": 1998
+    },
+    {
+      "id": "18.2",
+      "title": "A strict integral test",
+      "category": "Proposition",
+      "line": 2027
+    },
+    {
+      "id": "19.1",
+      "title": "The evaluation matrix",
+      "category": "Lemma",
+      "line": 2090
+    },
+    {
+      "id": "19.2",
+      "title": "A divided difference estimate",
+      "category": "Lemma",
+      "line": 2114
+    },
+    {
+      "id": "19.3",
+      "title": "A polynomial cover for a smooth chart",
+      "category": "Theorem",
+      "line": 2141
+    },
+    {
+      "id": "20.1",
+      "title": "The algebraic part",
+      "category": "Definition",
+      "line": 2215
+    },
+    {
+      "id": "20.2",
+      "title": "What is left on a plane algebraic curve",
+      "category": "Lemma",
+      "line": 2233
+    },
+    {
+      "id": "20.3",
+      "title": "The plane curve estimate",
+      "category": "Theorem",
+      "line": 2271
+    },
+    {
+      "id": "21.1",
+      "title": "The denominator detects the order",
+      "category": "Proposition",
+      "line": 2335
+    },
+    {
+      "id": "22.1",
+      "title": "An imaginary quadratic parameter",
+      "category": "Definition",
+      "line": 2442
+    },
+    {
+      "id": "22.2",
+      "title": "Reduction controls the coefficients",
+      "category": "Lemma",
+      "line": 2455
+    },
+    {
+      "id": "23.1",
+      "title": "Pila–Wilkie, uniform rational form",
+      "category": "Theorem",
+      "line": 2548
+    },
+    {
+      "id": "24.1",
+      "title": "A coefficient height",
+      "category": "Definition",
+      "line": 2653
+    },
+    {
+      "id": "24.2",
+      "title": "The bounded-degree extension",
+      "category": "Theorem",
+      "line": 2663
+    },
+    {
+      "id": "25.1",
+      "title": "Special conditions in products of j-lines",
+      "category": "Definition",
+      "line": 2738
+    },
+    {
+      "id": "25.2",
+      "title": "A relation upstairs",
+      "category": "Example",
+      "line": 2756
+    },
+    {
+      "id": "26.1",
+      "title": "Infinite sets with slow counting",
+      "category": "Example",
+      "line": 2813
+    },
+    {
+      "id": "26.2",
+      "title": "A comparison with integer exponents",
+      "category": "Proposition",
+      "line": 2831
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "What can happen near the end of a line?",
+      "headings": [
+        "A test with a moving observer",
+        "Lemma 1.1. Sampling preserves a finite decomposition",
+        "Lemma 1.2. The last colour of a single piece",
+        "Theorem 1.3. Eventual constancy",
+        "Exercise 1.4. A forbidden predicate",
+        "Exercise 1.5. Why monotonicity matters",
+        "Reading the proof / What is being inducted on?"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "A height for the parabola",
+      "headings": [
+        "A change of question",
+        "Proposition 2.1. No rational number is counted twice",
+        "Definition 2.2. Measuring a rational point",
+        "Theorem 2.3. The power law",
+        "Exercise 2.4. A misleading computation",
+        "Corollary 2.5. The exact search radius",
+        "Reading the proof / Two independent numerical checks"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "A list with a proof of completeness",
+      "headings": [
+        "Building the search one row at a time",
+        "Lemma 3.1. Reading a single row",
+        "Theorem 3.2. Soundness and completeness",
+        "Theorem 3.3. No duplicates, even as rational numbers",
+        "Exercise 3.4. A plateau and a jump",
+        "Reading the proof / Three different tests of correctness"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "When an arc defeats a counting bound",
+      "headings": [
+        "The price of adding a denominator",
+        "Theorem 4.2. Two elementary bounds",
+        "Workshop 4.3. Testing a fourth-root estimate",
+        "Reading note. Which part should a theorem count?",
+        "Reading the proof / Finding the witness before estimating the count"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "An enumerator for every power graph",
+      "headings": [
+        "Exercise 5.1. The third power",
+        "Solution 5.1",
+        "Reading the proof / From a filter to a mathematical predicate"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Two ways to compare height searches",
+      "headings": [
+        "Exercise 6.1. Two consecutive heights",
+        "Solution 6.1",
+        "Reading the proof / How to read a reversed inclusion"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Measuring growth with explicit witnesses",
+      "headings": [
+        "Exercise 7.1. The missing denominator",
+        "Solution 7.1",
+        "Reading the proof / A proof that avoids expanding a list"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "One threshold for finitely many tests",
+      "headings": [
+        "Exercise 8.1. A moving exception",
+        "Solution 8.1",
+        "Reading the proof / What a finite maximum buys"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Intersecting two finite decompositions",
+      "headings": [
+        "Exercise 9.1. Four possible overlaps",
+        "Solution 9.1",
+        "Reading the proof / Two uses of distribution"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "A determinant test on the parabola",
+      "headings": [
+        "Exercise 10.1. The sign of the area",
+        "Solution 10.1",
+        "Reading the proof / Checking a factorization by changing the row order"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Two cuts for one missing interval",
+      "headings": [
+        "Lemma 11.1. Joining presentations",
+        "Proposition 11.2. The complement of a convex predicate",
+        "Theorem 11.3. Boolean closure on observation times",
+        "Exercise 11.4. A sensor with a veto",
+        "Solution 11.4",
+        "Reading the proof / Deciding which side is empty"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "What projection forgets",
+      "headings": [
+        "Definition 12.1. Fibers and shadows",
+        "Lemma 12.2. Distribution over a union",
+        "Exercise 12.3. Two full shadows",
+        "Solution 12.3",
+        "Proposition 12.4. Eliminating a witness in a strip",
+        "Reading the proof / Witnesses and the order of operations"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Cells and a uniform bound",
+      "headings": [
+        "Definition 13.1. Cylindrical cells",
+        "Example 13.2. A fold",
+        "Theorem 13.3. A finite list of partial graphs",
+        "Consequence for definable families",
+        "Exercise 13.4. Recover a fiber without choosing a branch",
+        "Solution 13.4",
+        "Reading the proof / Why the list keeps repeated values"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Dimension and the direction of travel",
+      "headings": [
+        "The monotonicity theorem and an elementary consequence",
+        "Lemma 14.1. Reversing the inequalities",
+        "Exercise 14.2. A finite warm-up",
+        "Solution 14.2",
+        "Reading the proof / Identifying a genuine reversal"
+      ]
+    },
+    {
+      "number": 15,
+      "title": "The first fraction inside a gap",
+      "headings": [
+        "Definition 15.1. Oriented neighbors",
+        "Theorem 15.2. The denominator barrier",
+        "Corollary 15.3. The child intervals",
+        "Exercise 15.4. The first new point on the parabola",
+        "Solution 15.4",
+        "Reading the proof / Keeping the cancellation visible"
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Certifying the last row without a real root",
+      "headings": [
+        "Definition 16.1. A cutoff certificate",
+        "Theorem 16.2. Certified enumeration",
+        "Exercise 16.3. An interval with no admissions",
+        "Solution 16.3",
+        "Application 16.4. Reconciling two earlier searches",
+        "Reading the proof / A small certificate for a large search"
+      ]
+    },
+    {
+      "number": 17,
+      "title": "Clearing a determinant one row at a time",
+      "headings": [
+        "Proposition 17.1. The integral lift of a parabola point",
+        "Exercise 17.2. Minimum nonzero area",
+        "Solution 17.2",
+        "A warning about coordinate heights",
+        "Reading the proof / The significance of a signed answer"
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Small intervals and large denominators",
+      "headings": [
+        "Lemma 18.1. An estimate using two applications of Rolle",
+        "Proposition 18.2. A strict integral test",
+        "Exercise 18.3. Failure at equality",
+        "Solution 18.3",
+        "Reading the proof / Locating the strict comparison"
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Trading degree for a smaller exponent",
+      "headings": [
+        "Lemma 19.1. The evaluation matrix",
+        "Lemma 19.2. A divided difference estimate",
+        "Theorem 19.3. A polynomial cover for a smooth chart",
+        "Exercise 19.4. A strict exponent budget",
+        "Solution 19.4",
+        "Reading the proof / Reading the exponent from the matrix"
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Which points survive an algebraic cover?",
+      "headings": [
+        "Definition 20.1. The algebraic part",
+        "Lemma 20.2. What is left on a plane algebraic curve",
+        "Theorem 20.3. The plane curve estimate",
+        "Exercise 20.4. A cover with overlap",
+        "Solution 20.4",
+        "Reading the proof / Separating two uniform bounds"
+      ]
+    },
+    {
+      "number": 21,
+      "title": "From a torsion point to many rational lifts",
+      "headings": [
+        "Proposition 21.1. The denominator detects the order",
+        "The orbit comparison",
+        "Exercise 21.2. Boundary duplication",
+        "Solution 21.2",
+        "Reading the proof / Why the order is a useful height bound"
+      ]
+    },
+    {
+      "number": 22,
+      "title": "Quadratic parameters in a modular domain",
+      "headings": [
+        "Definition 22.1. An imaginary quadratic parameter",
+        "Lemma 22.2. Reduction controls the coefficients",
+        "Exercise 22.3. Two lifts at discriminant 23",
+        "Solution 22.3",
+        "Why the modular argument needs a different count",
+        "Reading the proof / Which hypotheses matter for reduction?"
+      ]
+    },
+    {
+      "number": 23,
+      "title": "Induction in the ambient dimension",
+      "headings": [
+        "Theorem 23.1. Pila–Wilkie, uniform rational form",
+        "A reduction using the uniform hypersurface theorem",
+        "Exercise 23.2. A one-way implication",
+        "Solution 23.2",
+        "Reading the proof / Tracing the same point through induction"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Algebraic entries and rational coefficient vectors",
+      "headings": [
+        "Definition 24.1. A coefficient height",
+        "Theorem 24.2. The bounded-degree extension",
+        "Why finite fibers are insufficient",
+        "Exercise 24.3. A redundant parameter",
+        "Solution 24.3",
+        "Reading the proof / Two kinds of normalization"
+      ]
+    },
+    {
+      "number": 25,
+      "title": "The exceptional set has geometry",
+      "headings": [
+        "Definition 25.1. Special conditions in products of j-lines",
+        "Example 25.2. A relation upstairs",
+        "Exercise 25.3. An orientation test",
+        "Solution 25.3",
+        "Reading the proof / Where integrality ends"
+      ]
+    },
+    {
+      "number": 26,
+      "title": "An audit of the counting argument",
+      "headings": [
+        "Example 26.1. Infinite sets with slow counting",
+        "Proposition 26.2. A comparison with integer exponents",
+        "Exercise 26.3. Recover the missing exponent",
+        "Solution 26.3",
+        "From a proof on paper to a formal project",
+        "Reading the proof / Checking a claimed application",
+        "Annotated reading"
+      ]
+    }
+  ],
+  "glossary": [
+    [
+      "Algebraic part",
+      "20",
+      "The union of all connected positive-dimensional semialgebraic sets contained in X. Real parameters are allowed. An arc may contribute its endpoints."
+    ],
+    [
+      "Band",
+      "13",
+      "A cylindrical cell in which the last coordinate ranges over an open interval depending continuously on the preceding coordinates. A band adds one free coordinate."
+    ],
+    [
+      "Bounded-degree count",
+      "24",
+      "A count in which a fixed integer bounds the algebraic degrees of the coordinates while a separate variable bounds their heights."
+    ],
+    [
+      "Cell",
+      "13",
+      "A piece constructed recursively from a point or interval by forming a graph or an open band. The ordering of the coordinates is part of the construction."
+    ],
+    [
+      "Coefficient height",
+      "24",
+      "The maximum absolute coefficient of the primitive integral minimal polynomial with positive leading coefficient. A multiple of that polynomial is a poor substitute."
+    ],
+    [
+      "Compatible decomposition",
+      "13",
+      "A partition into cells such that each designated set is a union of whole cells. A cell may belong to more than one designated set."
+    ],
+    [
+      "Connectedness",
+      "4",
+      "The impossibility of separating a set into two disjoint nonempty subsets that are both open relative to it. In the counting theorem this condition applies to each witness."
+    ],
+    [
+      "Convexity in an order",
+      "1",
+      "A membership test that is true everywhere between any two of its successful positions. This notion uses no addition or multiplication."
+    ],
+    [
+      "Coordinate height",
+      "2",
+      "The maximum of the individual heights of a tuple. Separate reduced denominators need not divide the largest one."
+    ],
+    [
+      "Cross difference",
+      "15",
+      "For a/b followed by c/d the signed integer bc minus ad. Its sign agrees with the order of the fractions when both denominators are positive."
+    ],
+    [
+      "Cutoff",
+      "16",
+      "The final permitted denominator, certified by a weak lower comparison and a strict upper comparison with consecutive powers."
+    ],
+    [
+      "Definability",
+      "1",
+      "Description by a first-order formula in the specified structure. Unless stated otherwise, parameters are allowed. The ambient structure matters."
+    ],
+    [
+      "Dimension",
+      "14",
+      "The largest number of coordinates giving a projection with nonempty interior, with a separate convention for the empty set."
+    ],
+    [
+      "Discriminant",
+      "22",
+      "For an integral quadratic form with coefficients a, b and c this is b² minus 4ac. Chapter 22 uses D for its absolute value in the negative-discriminant case."
+    ],
+    [
+      "Divided difference",
+      "19",
+      "A coefficient in the Newton interpolation basis at distinct nodes. In the determinant estimate the leading coefficient on each initial set of nodes is controlled by a derivative."
+    ],
+    [
+      "Evaluation matrix",
+      "19",
+      "The matrix with points indexing rows and chosen functions indexing columns. Its right kernel records linear combinations vanishing at every sampled point."
+    ],
+    [
+      "Fiber",
+      "12",
+      "All witnesses in the final coordinate for one fixed base point. The possible absence of a witness distinguishes a partial graph from a total graph."
+    ],
+    [
+      "Graph height",
+      "2",
+      "The height of the tuple consisting of the parameter and its image. Keeping the original parameter matters for a constant function."
+    ],
+    [
+      "Height",
+      "2",
+      "For a rational in reduced form with positive denominator, the maximum of the absolute numerator and denominator. At zero it is one."
+    ],
+    [
+      "Hypersurface",
+      "23",
+      "Here the zero set of a nonzero polynomial. Its use in the proof is to reduce the ambient number of free coordinates."
+    ],
+    [
+      "Isolated point",
+      "20",
+      "A point with a neighborhood meeting the set only there. The word always refers to a specified set, which may itself be an intersection."
+    ],
+    [
+      "Killing integer",
+      "21",
+      "A positive multiple index sending a point of a group to the identity. The least such index, when it exists, is the order."
+    ],
+    [
+      "Lift",
+      "21",
+      "A representative of a point under a map onto a quotient. Chapter 17 also uses the term for replacing affine coordinates by a scaled integral row."
+    ],
+    [
+      "Mediant",
+      "15",
+      "The fraction formed from two given fractions by adding their numerators and adding their denominators. Its location depends on the chosen representatives."
+    ],
+    [
+      "Monotonicity",
+      "14",
+      "For an observation sequence, weak order preservation or reversal allows pauses. For real definable functions the partition theorem separates the constant and strictly monotone cases."
+    ],
+    [
+      "O-minimality",
+      "1",
+      "The condition that every definable subset of the ordered real line is a finite union of points and intervals. It applies even to formulas with quantified variables."
+    ],
+    [
+      "Orbit",
+      "21",
+      "The set of distinct images of a point under a group action. Counting the acting elements would overcount images when the stabilizer is nontrivial."
+    ],
+    [
+      "Parameterization",
+      "19",
+      "A map used to cover a set by images of simple domains. The determinant argument controls derivatives of a chosen finite order on these domains."
+    ],
+    [
+      "Primitive form",
+      "22",
+      "An integral quadratic form with no common divisor greater than one among its coefficients. This removes the ambiguity from multiplying all coefficients by an integer."
+    ],
+    [
+      "Projection",
+      "12",
+      "The operation of retaining selected coordinates. In logic it corresponds to quantifying existentially over the omitted coordinates."
+    ],
+    [
+      "Reduced pair",
+      "2",
+      "A positive denominator and a coprime numerator in the chosen interval. The formal predicate in this volume restricts to the closed unit interval."
+    ],
+    [
+      "Semialgebraic set",
+      "4",
+      "A finite Boolean combination of polynomial equalities and inequalities with real coefficients. In the counting argument it serves as a geometric witness."
+    ],
+    [
+      "Shadow",
+      "12",
+      "The set of base points with at least one witness. Shadows of two relations can overlap even when the relations themselves are disjoint."
+    ],
+    [
+      "Singular modulus",
+      "25",
+      "A value of the modular invariant j at a point of the upper half-plane satisfying a quadratic equation over the rationals."
+    ],
+    [
+      "Special subvariety",
+      "25",
+      "In products of j-lines an irreducible component of a locus cut out by fixed singular moduli and modular relations."
+    ],
+    [
+      "Stabilization",
+      "1",
+      "Existence of a starting index after which the truth value is constant. Each test may have its own starting index unless uniformity is established."
+    ],
+    [
+      "Torsion",
+      "21",
+      "The property of being killed by some positive integer. A lattice quotient identifies torsion with rational coordinates in a lattice basis."
+    ],
+    [
+      "Transcendental part",
+      "20",
+      "The points of X outside its algebraic part. The adjective concerns the geometry of X around those points. A surviving point can have rational coordinates."
+    ],
+    [
+      "Uniform bound",
+      "23",
+      "A single bound whose constants work across every member of a prescribed family. Record which parameters are fixed before the constant is chosen."
+    ],
+    [
+      "Vandermonde determinant",
+      "10",
+      "The determinant for consecutive powers beginning with one. With the rows in parameter order, the three-row factorization uses the later parameter minus the earlier one for each pair."
+    ]
+  ],
+  "figures": {
+    "1": [
+      "A monotone observation path",
+      "Two shaded time intervals record visits. Once time 8 is past, the sample remains outside."
+    ],
+    "3": [
+      "Height and the square cutoff",
+      "The count includes both endpoints at height 1. New denominator rows arrive at squares, with a jump of two at height 16."
+    ],
+    "9": [
+      "Four intersections, two survivors",
+      "Only the interval from 1 to 5 in B meets A. Dots mark included endpoints."
+    ],
+    "13": [
+      "The fold over zero",
+      "For the equation y² = x the vertical fibers at x equal to −1, 0 and 1 have zero, one and two points."
+    ],
+    "15": [
+      "Opening a Farey gap",
+      "The mediant is the first new parameter between 1/3 and 1/2. Its position is not the midpoint of the gap."
+    ],
+    "17": [
+      "The unit lift",
+      "Three successive parameters give an integral determinant of one. The right panel magnifies the difference between the chord and the parabola."
+    ],
+    "19": [
+      "The cost of using more monomials",
+      "The covering exponent decreases with degree, while the required number of columns grows quadratically. The markers show degree 78."
+    ],
+    "22": [
+      "Two reduced quadratic parameters",
+      "The shaded portion belongs to the standard modular domain. The points of discriminant −23 have different real parts and heights in the half-plane."
+    ]
+  },
+  "limitations": "local_refs are syntactic references. See STATUS.md for additional informal obligations. Neither a complete obligation count nor semantic equivalence is asserted."
+}

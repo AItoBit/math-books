@@ -1,0 +1,57 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[paperwidth=7.5in,paperheight=10in,inner=59bp,outer=55bp,top=60bp,bottom=59bp,headheight=15pt,headsep=16bp,footskip=31bp]{geometry}
+\usepackage{fontspec,xcolor,graphicx,fancyhdr,needspace,hyperref}
+\setmainfont{DejaVu Serif}[Ligatures=NoCommon]
+\setsansfont{DejaVu Sans}[Ligatures=NoCommon]
+\setmonofont{DejaVu Sans Mono}[Ligatures=NoCommon]
+\definecolor{ink}{HTML}{203847}
+\definecolor{jade}{HTML}{05675E}
+\definecolor{clay}{HTML}{9B492D}
+\definecolor{mist}{HTML}{D9ECE6}
+\definecolor{sand}{HTML}{F5D19E}
+\hypersetup{pdftitle={O-Minimality and Diophantine Geometry},pdfauthor={AItoBit},colorlinks=true,linkcolor=jade,urlcolor=jade,bookmarksopen=false}
+\setlength{\parskip}{5.8pt}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\bfseries\color{jade}\fontsize{8.2}{10}\selectfont F18\quad / \quad RESEARCH}
+\fancyhead[LO,RE]{\sffamily\color{ink}\fontsize{8.3}{10}\selectfont\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\sffamily\bfseries\color{jade}\thepage}
+\fancyfoot[LO,RE]{\sffamily\color{ink}\fontsize{8.3}{10}\selectfont AItoBit \quad / \quad Mathematics with Lean 4 \qquad\textcolor{clay}{Working draft}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\raggedbottom
+\hyphenpenalty=350 \righthyphenmin=3 \lefthyphenmin=3 \widowpenalty=10000 \clubpenalty=10000 \emergencystretch=3em
+\newcommand{\kicker}[1]{{\sffamily\bfseries\color{jade}\fontsize{9}{12}\selectfont #1\par}\nobreak}
+\newcommand{\bighead}[1]{{\bfseries\fontsize{22}{26}\selectfont\raggedright #1\par}\nobreak\medskip}
+\newcommand{\topic}[1]{\par\Needspace{84pt}\vspace{6pt}{\sffamily\bfseries\fontsize{12}{15.5}\selectfont\color{jade}\raggedright #1\par}\nobreak}
+\newcommand{\rowref}[2]{\hyperref[#2]{#1\hfill\pageref*{#2}}\par}
+\newcommand{\booktitle}{O-Minimality and Diophantine Geometry}
+\begin{document}
+\thispagestyle{empty}\pagecolor{ink}\color{white}
+{\sffamily\bfseries\fontsize{11}{13}\selectfont\color{sand} AItoBit\hfill RESEARCH MATHEMATICS\quad / \quad F18\par}
+\vspace{32pt}
+{\fontsize{33}{39}\selectfont\bfseries O-Minimality and\\ Diophantine\\ Geometry\par}
+\vspace{12pt}
+{\sffamily\fontsize{13.2}{18}\selectfont\color{mist} From a rational point on a parabola\\ to the Pila–Wilkie counting theorem\par}
+\vfill
+\includegraphics[width=\linewidth]{arc.pdf}
+\vfill
+{\sffamily\color{sand}\bfseries LEAN 4 \quad / \quad VERSO \hfill WORKING DRAFT\par}
+\clearpage\nopagecolor\color{ink}
+\fontsize{10.9}{15.45}\selectfont
+\markboth{Reading guide}{}
+\pdfbookmark[1]{Reading guide}{guide}
+\kicker{F18\quad / \quad ENGLISH RESEARCH EDITION}
+\bighead{A question of scale}
+Why can the entire search at height 15 fit in one line, yet defeat every fourth-root bound? The answer depends on two different orders. The natural order of the parameters tells us where the next point will appear. The order by height tells us when it can appear. In Chapters 15 and 17 the two orders meet in an integer determinant.
+\topic{How to work with this edition}
+Read the mathematical argument before the code. For an exercise, hide the solution, write out the quantifiers and find a witness or a bound. Check that the proposed witness also works at an endpoint. Compare your proof with the exact type of the corresponding Lean result. In a seminar, ask a second reader to name the first input used without proof.
+\topic{What the formal results cover}
+The proof index records the declarations checked in the accompanying Lean module. The analytic estimates, o-minimal structure theorems and arithmetic applications include proofs on paper and attributed inputs beyond the current formalization. A formal calculation inside an application certifies only the statement displayed with it.
+\topic{About this edition}
+The cover shows the points on the closed unit parabola whose reduced parameter denominators are at most twelve. Each vertical line marks the corresponding parameter. The point sizes decrease with denominator.
+
+{\small\textbf{AItoBit Mathematics Series.} Research volume F18, December 2026. Distributed with the project under its GNU GPL version 3 license. Corrections should identify the chapter and the statement or Lean declaration. The index refers to this edition only.}
+\clearpage
+\input{body.tex}
+\end{document}

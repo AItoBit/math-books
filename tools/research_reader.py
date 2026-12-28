@@ -18,7 +18,7 @@ CHAPTER = re.compile(r"^#{1,2} (\d+)\. (.+)$", re.M)
 
 QUESTIONS = {
     "F17": "If changing one binary digit must change the color of a sequence, can we choose two Borel color classes?",
-    "F18": "How many rational points of bounded height can a parabola contain?",
+    "F18": "Why does a parabola defeat a counting bound? Follow the determinant method from rational gaps to modular lifts.",
     "F19": "How much order can a single formula encode? Test it on a finite sample, then exchange the roles of the variables.",
     "F20": "A machine reads one bit at a time and eventually flashes on every input. Must there be a common deadline?",
     "F21": "A gambler chooses a strategy before the first toss. How often can the resulting fortune cross a fixed threshold?",
@@ -203,11 +203,13 @@ def stage(root, out, books):
 
         def formats(prefix):
             targets = editions(book, prefix)
+            study = (f'<a href="{targets["Read"]}F18.html">Illustrated reader</a>'
+                     if code == "F18" and standalone.is_file() else "")
             return (f'<a href="{targets["PDF"]}">PDF</a>'
                     f'<a href="{targets["EPUB"]}" download>EPUB</a>'
                     f'<a href="{targets["Verso"]}">Verso</a>'
                     f'<a href="{targets["Read"]}{code}.lean" download>Lean 4 source</a>'
-                    f'<a href="{SOURCE}{code}/proofs.md">Proof index ↗</a>')
+                    f'<a href="{SOURCE}{code}/proofs.md">Proof index ↗</a>{study}')
 
         def trail(prefix):
             return (f'<nav class="crumbs" aria-label="Breadcrumb">'

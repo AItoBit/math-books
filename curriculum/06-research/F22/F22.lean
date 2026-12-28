@@ -2523,4 +2523,398 @@ theorem shorter_bill :
   intro k g
   exact ⟨0, Nat.zero_le _, fun _ _ _ _ _ _ => rfl⟩
 
+/-!
+## 18. Two clocks and a common window
+
+### The second question determines the first
+
+Two observers provide separate rates F and G for the sequences x and y. The analyst needs a single interval on which both pass their tests. The sequence x may wander arbitrarily after any good block. A successful start reported by y could fall exactly where x becomes unreliable. Taking the larger of two bounds would solve the problem for tail moduli. For finite windows it leaves a gap.
+
+Suppose x proposes the date n and promises to stay accurate as long as we now ask. Use Chapter 17 to ask y for a start at least n. The second start m is bounded by b = L(G,k,g,n). Our proposal to x must cover m + g(m). We know b before we know m. The prefix maximum of g through b does not depend on the unknown m. Thus b + envelope(g,b) suffices as an absolute endpoint. Subtract n to quote a duration.
+
+Figure 9. The outer comparison starts at n. The inner rate supplies a start somewhere between n and b. Extending through b plus the largest duration seen up to b covers even a very long request made before b.
+
+Definition 18.1. The outer request depends on the inner rate. The combined bound first bounds the outer start and then takes the prefix maximum of the possible inner bounds up to that point.
+-/
+
+def outer (G : Rate) (k : Nat) (g : Record) : Record :=
+  fun n => let b := lateBound G k g n
+           b + envelope g b - n
+
+def together (F G : Rate) : Rate :=
+  fun k g => envelope (lateBound G k g) (F k (outer G k g))
+
+theorem fits_outer (G : Rate) (k : Nat) (g : Record) (n m : Nat)
+    (u : m ≤ lateBound G k g n) :
+    reach g m ≤ reach (outer G k g) n := by
+  have h := prefix_in g _ _ u
+  let b := lateBound G k g n
+  change m + g m ≤ n + (b + envelope g b - n)
+  unfold b
+  omega
+
+/-!
+### Two uses of a finite maximum
+
+Theorem 18.2. The combined bound is a rate for simultaneous success, even with unrelated precision scales and arbitrary dependence of the rates on their request functions.
+
+Proof. Take n from F with the outer request. Take m from G after time n. The first prefix maximum covers the right endpoint m + g(m), so the x window restricts to the y window. The second prefix maximum bounds m because n is below the outer bound. The first maximum concerns the user’s durations. The second concerns the estimate obtained from G. They solve different problems and neither argument assumes monotonicity in the rate functionals.
+-/
+
+theorem joint_window {X Y : Type} {S : Scale X} {T : Scale Y}
+    {x : Nat → X} {y : Nat → Y} {F G : Rate}
+    (r : MetaRate S x F) (s : MetaRate T y G) (k : Nat) (g : Record) :
+    ∃ m, m ≤ together F G k g ∧ Window S x k m (reach g m) ∧
+      Window T y k m (reach g m) := by
+  obtain ⟨n, u, a⟩ := r k (outer G k g)
+  obtain ⟨m, l, v, b⟩ := after_time s k g n
+  have le := prefix_in (lateBound G k g) _ _ u
+  exact ⟨m, Nat.le_trans v le,
+    restrict_window a l (fits_outer G k g n m v), b⟩
+
+/-!
+### Returning a reusable object
+
+Corollary 18.3. Put the coordinatewise scale on a product. Pairing the signals produces a sequence with the combined rate.
+
+Proof. Check each scale law one coordinate at a time. Every pair of indices in the joint window gives one comparison in each coordinate. Package them as a conjunction. We may now apply the uniform map argument to the product. For instance, in a numerical application a uniform estimate for the subtraction map turns this into a rate for the difference.
+-/
+
+def pairScale {X Y : Type} (S : Scale X) (T : Scale Y) :
+    Scale (X × Y) where
+  near := fun k p q => S.near k p.1 q.1 ∧ T.near k p.2 q.2
+  self := fun k p => ⟨S.self k p.1, T.self k p.2⟩
+  flip := fun h => ⟨S.flip h.1, T.flip h.2⟩
+  weaken := fun le h => ⟨S.weaken le h.1, T.weaken le h.2⟩
+  join := fun h d => ⟨S.join h.1 d.1, T.join h.2 d.2⟩
+
+theorem pair_rate {X Y : Type} {S : Scale X} {T : Scale Y}
+    {x : Nat → X} {y : Nat → Y} {F G : Rate}
+    (r : MetaRate S x F) (s : MetaRate T y G) :
+    MetaRate (pairScale S T) (fun n => (x n,y n)) (together F G) := by
+  intro k g
+  obtain ⟨m, l, a, b⟩ := joint_window r s k g
+  exact ⟨m, l, fun i j h e p q =>
+    ⟨a i j h e p q, b i j h e p q⟩⟩
+
+/-!
+Exercise 18.4. Take two exact signals dropping just after zero and just after one. Show that for constant duration one both have a successful start at most one, yet there is no joint success that early. Compute a joint success.
+
+Hint. The set of early successes of the first signal is a singleton. Inspect the second signal there.
+
+Solution. The first signal is already at zero by date one. The second stays high from zero to one and then changes. Thus the separate early starts are one and zero. At zero the first signal changes and at one the second changes. From two onward both are zero.
+-/
+
+theorem separate_success :
+    let g : Record := fun _ => 1
+    Quiet (delay 0) g 1 ∧ Quiet (delay 1) g 0 ∧
+    (∀ n, n ≤ 1 → ¬ (Quiet (delay 0) g n ∧ Quiet (delay 1) g n)) ∧
+    Quiet (delay 0) g 2 ∧ Quiet (delay 1) g 2 := by
+  intro g
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro i l _
+    simp [delay, show ¬ i ≤ 0 by omega]
+  · intro i _ u
+    change i ≤ 0+1 at u
+    simp [delay, show i ≤ 1 by omega]
+  · rintro n le ⟨a,b⟩
+    have e := a (n+1) (by omega) (Nat.le_refl _)
+    have f := b (n+1) (by omega) (Nat.le_refl _)
+    unfold delay at e f
+    split at e <;> split at e <;> split at f <;> split at f <;> omega
+  · intro i l _
+    simp [delay, show ¬ i ≤ 0 by omega]
+  · intro i l _
+    simp [delay, show ¬ i ≤ 1 by omega]
+
+/-!
+Exercise 18.5. Assume x has a genuine tail modulus M. Remove one search and both prefix maxima from the bound.
+
+Hint. The first signal can make a promise of unlimited duration after M(k).
+
+Solution. Ask y for a window starting no earlier than M(k). Every index in that window is in the good tail of x. The sole bound left is L(G,k,g,M(k)). In an application the distinction between the two input contracts can save a large iteration.
+-/
+
+theorem one_tail {X Y : Type} {S : Scale X} {T : Scale Y}
+    {x : Nat → X} {y : Nat → Y} {M : Record} {G : Rate}
+    (r : Modulus S x M) (s : MetaRate T y G) :
+    MetaRate (pairScale S T) (fun n => (x n,y n))
+      (fun k g => lateBound G k g (M k)) := by
+  intro k g
+  obtain ⟨m, l, u, b⟩ := after_time s k g (M k)
+  refine ⟨m,u,?_⟩
+  intro i j a c d e
+  exact ⟨r k i j (by omega) (by omega), b i j a c d e⟩
+
+/-!
+## 19. Uniqueness with a price
+
+### Asking a qualitative proof for a number
+
+A sequence of approximate solutions is often shown to converge by arguing that every cluster point must solve the problem and there can be only one solution. The argument uses compactness to produce cluster points. It also hides the accuracy needed to tell two approximate solutions apart. What can we conclude if this second piece of information is given explicitly?
+
+Model the assertions of adequacy by a family A indexed by precision. An exact solution passes every test. A numerical test might require the residual of an equation to have size at most two to the power −l. In a feasibility problem test l could require the first l inequalities to be satisfied to a prescribed tolerance.
+
+Definition 19.1. A modulus of uniqueness U makes every two points passing test U(k) close at level k. An approximation rate R makes every term after R(l) pass test l. Neither definition presupposes that there is an exact solution.
+-/
+
+abbrev Tests (X : Type) := Nat → X → Prop
+
+def Exact {X : Type} (A : Tests X) (p : X) : Prop := ∀ l, A l p
+
+def UniqueMod {X : Type} (S : Scale X) (A : Tests X) (U : Record) :
+    Prop := ∀ k p q, A (U k) p → A (U k) q → S.near k p q
+
+def EventuallyPass {X : Type} (A : Tests X) (x : Nat → X)
+    (R : Record) : Prop := ∀ l n, R l ≤ n → A l (x n)
+
+def ConvergesBy {X : Type} (S : Scale X) (x : Nat → X) (p : X)
+    (M : Record) : Prop := ∀ k n, M k ≤ n → S.near k (x n) p
+
+/-!
+Theorem 19.2. A modulus of uniqueness and an approximation rate give a Cauchy modulus k ↦ R(U(k)). With a specified exact solution p the very same expression gives convergence to p. When the scale separates points the exact solution is unique.
+
+Proof. Given two sufficiently late indices, both pass U(k). The uniqueness estimate compares them directly, without any intermediate point. For convergence use the same test on a single late index and p. For uniqueness substitute two exact solutions at each k and apply separation. None of these arguments constructs an exact solution.
+-/
+
+theorem price_cauchy {X : Type} {S : Scale X} {A : Tests X}
+    {U R : Record} {x : Nat → X} (u : UniqueMod S A U)
+    (r : EventuallyPass A x R) : Modulus S x (fun k => R (U k)) :=
+  fun k i j a b => u k _ _ (r _ i a) (r _ j b)
+
+theorem price_limit {X : Type} {S : Scale X} {A : Tests X}
+    {U R : Record} {x : Nat → X} {p : X} (u : UniqueMod S A U)
+    (r : EventuallyPass A x R) (sol : Exact A p) :
+    ConvergesBy S x p (fun k => R (U k)) :=
+  fun k i a => u k _ _ (r _ i a) (sol _)
+
+theorem only_solution {X : Type} {S : Scale X} {A : Tests X}
+    {U : Record} (sep : Separates S) (u : UniqueMod S A U)
+    {p q : X} (s : Exact A p) (t : Exact A q) : p = q :=
+  sep p q (fun k => u k p q (s _) (t _))
+
+/-!
+### A counterexample on an unbounded search space
+
+Counterexample 19.3. Even nested tests with exactly one common solution can lack a modulus of uniqueness. At level l accept zero and every natural number strictly larger than l. Use the exact scale.
+
+Proof. Zero passes all tests. A positive number fails the test at its own index. Nevertheless any proposed cost for precision zero accepts both zero and the proposed cost plus one. These are distinct. The problem is an escaping sequence of competitors. No fixed competitor survives all tests, but at every finite level some competitor survives.
+-/
+
+def escaping : Tests Nat := fun l n => n = 0 ∨ l < n
+
+theorem escape_exact (n : Nat) : Exact escaping n ↔ n = 0 := by
+  constructor
+  · intro h
+    have v : n = 0 ∨ n < n := h n
+    omega
+  · intro e l
+    exact Or.inl e
+
+theorem escape_nested (i j n : Nat) (le : i ≤ j)
+    (h : escaping j n) : escaping i n := by
+  unfold escaping at *
+  omega
+
+theorem escape_cost (U : Record) : ¬ UniqueMod (exactScale Nat) escaping U := by
+  intro u
+  have e : 0 = U 0 + 1 :=
+    u 0 0 (U 0+1) (Or.inl rfl) (Or.inr (Nat.lt_succ_self _))
+  omega
+
+/-!
+### Choosing a center and losing a level
+
+Exercise 19.4. Suppose each passing point at test V(k) is near a fixed p at level k. Obtain a modulus of uniqueness. Is exactness of p necessary?
+
+Hint. Form a two-link comparison at the next precision.
+
+Solution. Points passing V(k+1) each reach p at level k+1. Reverse the second link and join. The center need not pass any test. All that matters is the estimate for points that do pass.
+-/
+
+theorem center_unique {X : Type} {S : Scale X} {A : Tests X}
+    (p : X) (V : Record)
+    (c : ∀ k q, A (V k) q → S.near k q p) :
+    UniqueMod S A (fun k => V (k+1)) := by
+  intro k a b h d
+  exact S.join (c (k+1) a h) (S.flip (c (k+1) b d))
+
+/-!
+Exercise 19.5. A computation promises passing points only throughout a finite requested window. Preserve the dependence on the duration function. Then apply the result to the finite restriction of the escaping example.
+
+Hint. Replace both uses of a tail guarantee by membership in a common block. On a domain bounded by B take test B.
+
+Solution. Ask the approximate solver for a window of points passing U(k). The uniqueness estimate compares any two indices inside. For the restricted example add the bound n ≤ B to each test. At test B the only accepted point is zero, so a constant precision requirement B works for every k. The bound on the search space has become an argument of the cost.
+-/
+
+def PassRate {X : Type} (A : Tests X) (x : Nat → X) (F : Rate) : Prop :=
+  ∀ l g, ∃ n, n ≤ F l g ∧
+    ∀ i, n ≤ i → i ≤ reach g n → A l (x i)
+
+theorem finite_unique {X : Type} {S : Scale X} {A : Tests X}
+    {U : Record} {F : Rate} {x : Nat → X}
+    (u : UniqueMod S A U) (r : PassRate A x F) :
+    MetaRate S x (fun k g => F (U k) g) := by
+  intro k g
+  obtain ⟨n,b,h⟩ := r (U k) g
+  exact ⟨n,b,fun i j l e a d => u k _ _ (h i l e) (h j a d)⟩
+
+theorem bounded_escape (B : Nat) :
+    UniqueMod (exactScale Nat) (fun l n => n ≤ B ∧ escaping l n)
+      (fun _ => B) := by
+  intro k i j a b
+  change i = j
+  change i ≤ B ∧ escaping B i at a
+  change j ≤ B ∧ escaping B j at b
+  unfold escaping at a b
+  omega
+
+/-!
+## 20. Iterating a contraction
+
+### One application buys one level
+
+How far along a fixed point iteration must we travel before two readings agree to precision k? In a bounded metric space of diameter at most one, a map reducing distances by a factor of one half buys one binary digit at each application. There is a short proof which compares whole orbits. It bypasses the usual geometric sum of distances between consecutive iterates.
+
+Definition 20.1. A bounded scale has universal agreement at level zero. A contracting step sends every pair near at k to a pair near at k+1. Its orbit from a begins at a and applies the step once more at each successor.
+
+Theorem 20.2. On a bounded scale with a contracting step, every orbit has Cauchy modulus k ↦ k.
+
+Proof. At level zero every pair works. Suppose the assertion holds at level k. Given i and j at least k+1, both are successors. Their predecessors are at least k. Use the previous assertion there and apply the step simultaneously. This accounts for the gain of one. The induction concerns precision, even though the conclusion compares arbitrary times.
+
+Figure 10. Both dates move together. With dates four and seven at precision three, moving back three times leaves dates one and four at precision zero. Returning along the arrows recovers the desired accuracy.
+-/
+
+def BoundedScale {X : Type} (S : Scale X) : Prop := ∀ a b, S.near 0 a b
+
+def Contracting {X : Type} (S : Scale X) (f : X → X) : Prop :=
+  ∀ k a b, S.near k a b → S.near (k+1) (f a) (f b)
+
+def orbit {X : Type} (f : X → X) (a : X) : Nat → X
+  | 0 => a
+  | n+1 => f (orbit f a n)
+
+theorem orbit_modulus {X : Type} {S : Scale X} {f : X → X}
+    (base : BoundedScale S) (step : Contracting S f) (a : X) :
+    Modulus S (orbit f a) (fun k => k) := by
+  intro k
+  induction k with
+  | zero => exact fun _ _ _ _ => base _ _
+  | succ k ih =>
+    intro i j l u
+    change k+1 ≤ i at l
+    change k+1 ≤ j at u
+    rw [show i = (i-1)+1 by omega, show j = (j-1)+1 by omega]
+    exact step k _ _ (ih (i-1) (j-1) (by omega) (by omega))
+
+/-!
+### The missing existence assumption
+
+A Cauchy sequence may have no limit in the chosen space. One must say where completeness is used. For our exact purpose it is enough that a limit exists for sequences having the particular modulus just obtained. We will formulate this as an explicit hypothesis. This separation is useful when working with a dense subspace where calculations are easy but the desired fixed point lives in a completion.
+
+Proposition 20.3. Let p be a limit of the orbit in the sense that at each level k the orbit is eventually near p. Then p is fixed if the scale separates points.
+
+Proof. Fix k. Choose a date far enough for both the level k estimate and the level k+1 estimate. Its successor is near p at k+1. The contracting step also makes that successor near f(p) at k+1. Reverse the link to f(p) and join. This makes f(p) near p at k, completing the separation argument.
+-/
+
+def Tends {X : Type} (S : Scale X) (x : Nat → X) (p : X) : Prop :=
+  ∀ k, ∃ a, ∀ n, a ≤ n → S.near k (x n) p
+
+def FastComplete {X : Type} (S : Scale X) : Prop :=
+  ∀ x, Modulus S x (fun k => k) → ∃ p, Tends S x p
+
+theorem orbit_fixed {X : Type} {S : Scale X} {f : X → X}
+    {a p : X} (sep : Separates S) (step : Contracting S f)
+    (h : Tends S (orbit f a) p) : f p = p := by
+  apply sep
+  intro k
+  obtain ⟨n, e⟩ := h k
+  obtain ⟨m, d⟩ := h (k+1)
+  have b := step k _ _ (e (max n m) (by omega))
+  have c := d (max n m + 1) (by omega)
+  exact S.join (S.flip b) c
+
+/-!
+Theorem 20.4. On a separating bounded scale with fast completeness, from any seed we obtain a fixed point, unique among all fixed points. The orbit is near it at precision k from time k on.
+
+Proof. Apply completeness to the Cauchy modulus and then the preceding result to the limit. To see uniqueness compare two fixed points. They agree at zero. Each application of the map increases the precision and leaves the points unchanged. For the rate, repeat the induction comparing an arbitrary sufficiently late iterate with a fixed point. This last step avoids losing a level in a triangle inequality involving the limit.
+-/
+
+theorem fixed_unique {X : Type} {S : Scale X} {f : X → X}
+    (base : BoundedScale S) (sep : Separates S) (step : Contracting S f)
+    {p q : X} (hp : f p = p) (hq : f q = q) : p = q := by
+  apply sep
+  intro k
+  induction k with
+  | zero => exact base _ _
+  | succ k ih =>
+    have v := step _ _ _ ih
+    rw [hp, hq] at v
+    exact v
+
+theorem fixed_speed {X : Type} {S : Scale X} {f : X → X}
+    (base : BoundedScale S) (step : Contracting S f) (a p : X)
+    (hp : f p = p) : ConvergesBy S (orbit f a) p (fun k => k) := by
+  intro k
+  induction k with
+  | zero => exact fun _ _ => base _ _
+  | succ k ih =>
+    intro n l
+    change k+1 ≤ n at l
+    have e := step _ _ _ (ih (n-1) (by omega))
+    rw [hp] at e
+    rw [show n = (n-1)+1 by omega]
+    exact e
+
+theorem fixed_point {X : Type} {S : Scale X} {f : X → X}
+    (base : BoundedScale S) (sep : Separates S) (complete : FastComplete S)
+    (step : Contracting S f) (a : X) :
+    ∃ p, f p = p ∧ (∀ q, f q = q → p = q) ∧
+      ConvergesBy S (orbit f a) p (fun k => k) := by
+  obtain ⟨p, h⟩ := complete _ (orbit_modulus base step a)
+  have hp := orbit_fixed sep step h
+  exact ⟨p,hp,fun _ hq => fixed_unique base sep step hp hq,
+    fixed_speed base step a p hp⟩
+
+/-!
+Exercise 20.5. Obtain a rate for the fixed point residual of an orbit without assuming completeness or separation.
+
+Hint. The two readings at times n and n+1 occur in the same tail.
+
+Solution. At times n ≥ k the Cauchy estimate applies to n and n+1. By the recursion equation the latter is the image of the former. Thus passing a residual test at precision k costs at most k steps whether or not the ambient space contains the fixed point.
+-/
+
+def Residual {X : Type} (S : Scale X) (f : X → X) : Tests X :=
+  fun k x => S.near k x (f x)
+
+theorem approximate_fixed {X : Type} {S : Scale X} {f : X → X}
+    (base : BoundedScale S) (step : Contracting S f) (a : X) :
+    EventuallyPass (Residual S f) (orbit f a) (fun k => k) := by
+  intro k n le
+  exact orbit_modulus base step a k n (n+1) le (Nat.le_succ_of_le le)
+
+/-!
+Exercise 20.6. Show that dropping separation destroys the uniqueness conclusion, even with fast completeness.
+
+Hint. Use a scale that discards all observations.
+
+Solution. On the natural numbers declare every comparison successful. Every sequence converges to zero in this sense and every map is contracting. The identity fixes both zero and one. The precision index has lost the ability to tell points apart.
+-/
+
+def blind : Scale Nat where
+  near := fun _ _ _ => True
+  self := fun _ _ => trivial
+  flip := fun _ => trivial
+  weaken := fun _ _ => trivial
+  join := fun _ _ => trivial
+
+theorem blind_limit :
+    FastComplete blind ∧ BoundedScale blind ∧
+    Contracting blind (fun i => i) ∧ ¬ Separates blind ∧
+    ∃ a b : Nat, a ≠ b ∧ id a = a ∧ id b = b := by
+  refine ⟨fun _ _ => ⟨0, fun _ => ⟨0, fun _ _ => trivial⟩⟩,
+    fun _ _ => trivial, fun _ _ _ _ => trivial, ?_, 0, 1, by decide, rfl, rfl⟩
+  intro sep
+  exact Nat.zero_ne_one (sep 0 1 (fun _ => trivial))
+
 end F22

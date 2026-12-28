@@ -245,4 +245,71 @@ theorem alarm (d : Nat) (hd : 1 < d) :
   rw [Nat.div_self (by omega), Nat.div_eq_of_lt (by omega)]
   decide
 
+
+/-!
+# 5. Making two clocks agree
+
+A laboratory with two instruments needs both readings to be quiet on the very same interval. Running the search separately returns two candidate windows. If the windows are disjoint, a quiet reading on one says little about the other. Even the tempting rule of taking the later start needs justification.
+
+**Counterexample 5.1 · Staggered failures.** With unit durations, there are two falling sequences starting at one for which locate with fuel one returns zero and one respectively, yet the first sequence fails the test at the later start.
+
+**Proof.** Delay the first drop through time one and the second through time zero. The first instrument reads one at both zero and one, so its search returns zero. The second changes during that comparison, and its search moves to one with no fuel left. At one the first instrument still reads one, but at two it reads zero. The earlier success did not persist.
+-/
+
+theorem staggered :
+    ∃ f h : Nat → Nat, Falling f ∧ Falling h ∧ f 0 = 1 ∧ h 0 = 1 ∧
+      locate f (fun _ => 1) 0 1 = 0 ∧ locate h (fun _ => 1) 0 1 = 1 ∧
+      ¬ Quiet f (fun _ => 1) 1 := by
+  obtain ⟨hf, f0, _⟩ := movable 1
+  obtain ⟨hh, h0, _⟩ := movable 0
+  refine ⟨delay 1, delay 0, hf, hh, f0, h0, rfl, rfl, ?_⟩
+  rw [endpoints hf]
+  decide
+
+/-!
+## A potential shared by both instruments
+
+A potential is a numerical quantity chosen to measure the progress of a search. Here we want every failed joint test to lower the potential, independently of which instrument was responsible. Use the sum of the two readings. The hidden danger in a sum is compensation. A rise in one term could mask a fall in the other. Our hypotheses rule out precisely that behavior.
+
+**Lemma 5.2 · Splitting a certificate.** For two falling sequences f and h, a quiet window for their sum is equivalent to a quiet window at the same start and duration for each separately.
+
+**Proof.** Fix a point of the window. Both of its readings are bounded above by the corresponding starting readings. If either were strictly smaller, the sum would be strictly smaller too. Equality of sums thus forces the two individual equalities at that point. In the reverse direction simply add the two equalities at each point. The upper bounds are needed only for the forward argument.
+-/
+
+theorem splitQuiet {f h : Nat → Nat} (hf : Falling f) (hh : Falling h)
+    (g : Nat → Nat) (n : Nat) :
+    Quiet (fun i => f i + h i) g n ↔ Quiet f g n ∧ Quiet h g n := by
+  constructor
+  · intro q
+    constructor <;> intro i lo hi <;>
+      have eq : f i + h i = f n + h n := q i lo hi
+    all_goals
+      have first := hf n i lo
+      have second := hh n i lo
+      omega
+  · rintro ⟨q,r⟩ i lo hi
+    change f i + h i = f n + h n
+    rw [q i lo hi, r i lo hi]
+
+/-!
+**Exercise 5.3 · Two duration requests.** Let falling f and h be given together with possibly different duration rules g and u. Start a walk at a, taking the larger requested duration at each step. Show that by index f at a plus h at a there is a common start at which each instrument passes its own test.
+
+**Solution.** The sum falls by addition of the two order inequalities. Apply Theorem 2.2 to this sum with the larger-duration rule and the exact initial sum as budget. Split the resulting quiet certificate by Lemma 5.2. For the first instrument each point requested by g lies within the longer interval, since g is at most the maximum. Restrict the second certificate using the corresponding bound for u. Both restrictions retain the same left endpoint.
+-/
+
+theorem synchronize {f h : Nat → Nat} (hf : Falling f) (hh : Falling h)
+    (g u : Nat → Nat) (a : Nat) :
+    let v := fun n => max (g n) (u n)
+    ∃ k, k ≤ f a + h a ∧ Quiet f g (walk v a k) ∧ Quiet h u (walk v a k) := by
+  intro v
+  have fall : Falling (fun i => f i + h i) :=
+    fun i j e => Nat.add_le_add (hf i j e) (hh i j e)
+  obtain ⟨k, hk, q⟩ := budget fall v (f a + h a) a (Nat.le_refl _)
+  obtain ⟨qf,qh⟩ := (splitQuiet hf hh v _).mp q
+  refine ⟨k, hk, ?_, ?_⟩
+  · intro i lo hi
+    exact qf i lo (Nat.le_trans hi (Nat.add_le_add_left (Nat.le_max_left _ _) _))
+  · intro i lo hi
+    exact qh i lo (Nat.le_trans hi (Nat.add_le_add_left (Nat.le_max_right _ _) _))
+
 end F22

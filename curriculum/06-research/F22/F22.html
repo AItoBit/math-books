@@ -17,7 +17,7 @@ details{margin:1em 0;padding:.5em .8em;border-left:.25em solid #88bdb5;backgroun
 details pre{padding:0}
 .end{margin:3em 0 1em;border-top:1px solid #adcac8;padding-top:.6em;font:.9em/1.4 system-ui,sans-serif}
 @media(prefers-color-scheme:dark){body{background:#132e41;color:#edf5f6}h2,a,.meta,summary{color:#89dbce}strong{color:#f4b476}details,pre{color:#edf5f6;background:#203f54}}
-</style></head><body><nav id="contents"><p class="meta">F22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Proof Mining</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. The last change</a></li><li><a href="#part2">2. Trading a tail for a window</a></li><li><a href="#part3">3. Extracting a program</a></li><li><a href="#part4">4. A coarser instrument</a></li></ol></nav><section id="part0"><p class="meta">F22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Proof Mining</h1>
+</style></head><body><nav id="contents"><p class="meta">F22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Proof Mining</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. The last change</a></li><li><a href="#part2">2. Trading a tail for a window</a></li><li><a href="#part3">3. Extracting a program</a></li><li><a href="#part4">4. A coarser instrument</a></li><li><a href="#part5">5. Making two clocks agree</a></li></ol></nav><section id="part0"><p class="meta">F22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Proof Mining</h1>
 <p>Imagine receiving a stream of natural numbers from a laboratory. The readings never rise. The engineer wants to switch off the recorder as soon as the last change has occurred. What information would justify pressing the button?</p>
 <p>Proof mining studies how to recover quantitative information from arguments. Our test case turns on the order in which an observer and an experimenter make their choices. Keep a pencil beside you and draw a vertical stroke whenever a choice is made. Moving one stroke across another can change the problem completely.</p>
 <p>We count zero among the natural numbers. We use ordinary inequalities, including equality at both ends of an interval. A sequence is a function on the natural numbers. Each claim is followed by a machine proof, which can be skipped on a first reading.</p>
@@ -188,7 +188,54 @@ def walk (g : Nat → Nat) (a : Nat) : Nat → Nat
     ∃ x y : Nat, y &lt; x ∧ x &lt; y + d ∧ x/d ≠ y/d := by
   refine ⟨d, d-1, by omega, by omega, ?_⟩
   rw [Nat.div_self (by omega), Nat.div_eq_of_lt (by omega)]
-  decide
+  decide</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part5">Next &#8594;</a></div></section><section id="part5"><p class="meta">F22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>5. Making two clocks agree</h1>
+<p>A laboratory with two instruments needs both readings to be quiet on the very same interval. Running the search separately returns two candidate windows. If the windows are disjoint, a quiet reading on one says little about the other. Even the tempting rule of taking the later start needs justification.</p>
+<p><strong>Counterexample 5.1 · Staggered failures.</strong> With unit durations, there are two falling sequences starting at one for which locate with fuel one returns zero and one respectively, yet the first sequence fails the test at the later start.</p>
+<p><strong>Proof.</strong> Delay the first drop through time one and the second through time zero. The first instrument reads one at both zero and one, so its search returns zero. The second changes during that comparison, and its search moves to one with no fuel left. At one the first instrument still reads one, but at two it reads zero. The earlier success did not persist.</p>
+<pre><code>theorem staggered :
+    ∃ f h : Nat → Nat, Falling f ∧ Falling h ∧ f 0 = 1 ∧ h 0 = 1 ∧
+      locate f (fun _ =&gt; 1) 0 1 = 0 ∧ locate h (fun _ =&gt; 1) 0 1 = 1 ∧
+      ¬ Quiet f (fun _ =&gt; 1) 1 := by
+  obtain ⟨hf, f0, _⟩ := movable 1
+  obtain ⟨hh, h0, _⟩ := movable 0
+  refine ⟨delay 1, delay 0, hf, hh, f0, h0, rfl, rfl, ?_⟩
+  rw [endpoints hf]
+  decide</code></pre>
+<h2>A potential shared by both instruments</h2>
+<p>A potential is a numerical quantity chosen to measure the progress of a search. Here we want every failed joint test to lower the potential, independently of which instrument was responsible. Use the sum of the two readings. The hidden danger in a sum is compensation. A rise in one term could mask a fall in the other. Our hypotheses rule out precisely that behavior.</p>
+<p><strong>Lemma 5.2 · Splitting a certificate.</strong> For two falling sequences f and h, a quiet window for their sum is equivalent to a quiet window at the same start and duration for each separately.</p>
+<p><strong>Proof.</strong> Fix a point of the window. Both of its readings are bounded above by the corresponding starting readings. If either were strictly smaller, the sum would be strictly smaller too. Equality of sums thus forces the two individual equalities at that point. In the reverse direction simply add the two equalities at each point. The upper bounds are needed only for the forward argument.</p>
+<pre><code>theorem splitQuiet {f h : Nat → Nat} (hf : Falling f) (hh : Falling h)
+    (g : Nat → Nat) (n : Nat) :
+    Quiet (fun i =&gt; f i + h i) g n ↔ Quiet f g n ∧ Quiet h g n := by
+  constructor
+  · intro q
+    constructor &lt;;&gt; intro i lo hi &lt;;&gt;
+      have eq : f i + h i = f n + h n := q i lo hi
+    all_goals
+      have first := hf n i lo
+      have second := hh n i lo
+      omega
+  · rintro ⟨q,r⟩ i lo hi
+    change f i + h i = f n + h n
+    rw [q i lo hi, r i lo hi]</code></pre>
+<p><strong>Exercise 5.3 · Two duration requests.</strong> Let falling f and h be given together with possibly different duration rules g and u. Start a walk at a, taking the larger requested duration at each step. Show that by index f at a plus h at a there is a common start at which each instrument passes its own test.</p>
+<p><strong>Solution.</strong> The sum falls by addition of the two order inequalities. Apply Theorem 2.2 to this sum with the larger-duration rule and the exact initial sum as budget. Split the resulting quiet certificate by Lemma 5.2. For the first instrument each point requested by g lies within the longer interval, since g is at most the maximum. Restrict the second certificate using the corresponding bound for u. Both restrictions retain the same left endpoint.</p>
+<pre><code>theorem synchronize {f h : Nat → Nat} (hf : Falling f) (hh : Falling h)
+    (g u : Nat → Nat) (a : Nat) :
+    let v := fun n =&gt; max (g n) (u n)
+    ∃ k, k ≤ f a + h a ∧ Quiet f g (walk v a k) ∧ Quiet h u (walk v a k) := by
+  intro v
+  have fall : Falling (fun i =&gt; f i + h i) :=
+    fun i j e =&gt; Nat.add_le_add (hf i j e) (hh i j e)
+  obtain ⟨k, hk, q⟩ := budget fall v (f a + h a) a (Nat.le_refl _)
+  obtain ⟨qf,qh⟩ := (splitQuiet hf hh v _).mp q
+  refine ⟨k, hk, ?_, ?_⟩
+  · intro i lo hi
+    exact qf i lo (Nat.le_trans hi (Nat.add_le_add_left (Nat.le_max_left _ _) _))
+  · intro i lo hi
+    exact qh i lo (Nat.le_trans hi (Nat.add_le_add_left (Nat.le_max_right _ _) _))
 
 end F22</code></pre>
 <div class="end"><a href="#contents">Contents</a></div></section></body></html>

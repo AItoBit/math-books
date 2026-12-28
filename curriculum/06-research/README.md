@@ -17,11 +17,11 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | F19 | [Stability and Neostability](F19/) | 400 | 15 | [PDF](F19/F19.pdf) | [EPUB](F19/F19.epub) | [Lean 4](F19/F19.lean) | [22](F19/axioms.txt) |
 | F20 | [Reverse Mathematics](F20/) | 400 | 26 | [PDF](F20/F20.pdf) | [EPUB](F20/F20.epub) | [Lean 4](F20/F20.lean) | [46](F20/axioms.txt) |
 | F21 | [Algorithmic Randomness](F21/) | 350 | 18 | [PDF](F21/F21.pdf) | [EPUB](F21/F21.epub) | [Lean 4](F21/F21.lean) | [24](F21/axioms.txt) |
-| F22 | [Proof Mining](F22/) | 350 | 12 | [PDF](F22/F22.pdf) | [EPUB](F22/F22.epub) | [Lean 4](F22/F22.lean) | [10](F22/axioms.txt) |
-| F23 | [Univalent Foundations](F23/) | 400 | 11 | [PDF](F23/F23.pdf) | [EPUB](F23/F23.epub) | [Lean 4](F23/F23.lean) | [10](F23/axioms.txt) |
-| F24 | [Large-Scale Formalization](F24/) | 400 | 12 | [PDF](F24/F24.pdf) | [EPUB](F24/F24.epub) | [Lean 4](F24/F24.lean) | [10](F24/axioms.txt) |
-| F25 | [Tensor Categories](F25/) | 400 | 11 | [PDF](F25/F25.pdf) | [EPUB](F25/F25.epub) | [Lean 4](F25/F25.lean) | [10](F25/axioms.txt) |
-| A12 | [Geometric Representation Theory](A12/) | 450 | 13 | [PDF](A12/A12.pdf) | [EPUB](A12/A12.epub) | [Lean 4](A12/A12.lean) | [10](A12/axioms.txt) |
+| F22 | [Proof Mining](F22/) | 350 | 15 | [PDF](F22/F22.pdf) | [EPUB](F22/F22.epub) | [Lean 4](F22/F22.lean) | [13](F22/axioms.txt) |
+| F23 | [Univalent Foundations](F23/) | 400 | 14 | [PDF](F23/F23.pdf) | [EPUB](F23/F23.epub) | [Lean 4](F23/F23.lean) | [13](F23/axioms.txt) |
+| F24 | [Large-Scale Formalization](F24/) | 400 | 15 | [PDF](F24/F24.pdf) | [EPUB](F24/F24.epub) | [Lean 4](F24/F24.lean) | [13](F24/axioms.txt) |
+| F25 | [Tensor Categories](F25/) | 400 | 13 | [PDF](F25/F25.pdf) | [EPUB](F25/F25.epub) | [Lean 4](F25/F25.lean) | [13](F25/axioms.txt) |
+| A12 | [Geometric Representation Theory](A12/) | 450 | 16 | [PDF](A12/A12.pdf) | [EPUB](A12/A12.epub) | [Lean 4](A12/A12.lean) | [13](A12/axioms.txt) |
 | A22 | Constraint Satisfaction | 400 | — | — | — | — | — |
 | A23 | Orderable Groups | 300 | — | — | — | — | — |
 | A24 | Asymptotic Group Theory | 400 | — | — | — | — | — |

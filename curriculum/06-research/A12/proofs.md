@@ -139,3 +139,44 @@ theorem hearing (K L : Kernel) (hs : Commutes K s) (ht : Commutes K t)
 - Checked inside [A12.hearing / hk](A12.lean#L272) · `:= (correspondence K).mpr ⟨hs,ht⟩`
 - Checked inside [A12.hearing / hl](A12.lean#L273) · `:= (correspondence L).mpr ⟨ls,lt⟩`
 - Checked inside [A12.hearing / off](A12.lean#L275) · `: K a b = L a b`
+
+## Theorem 5.1 · Two kinds of response.
+
+The neighbor operator doubles a column exactly when it is constant. It negates a column exactly when its mass is zero.
+
+Checked inline · 5. Separating the constant direction · PDF code p. 15 · EPUB c5.xhtml · [A12.responses](A12.lean#L303)
+
+```lean
+theorem responses (w : Weights) :
+    ((∀ i, N w i = 2 * w i) ↔ ∃ k, ∀ i, w i = k) ∧
+    ((∀ i, N w i = -w i) ↔ mass w = 0)
+```
+
+- Checked inside [A12.responses / balance](A12.lean#L306) · `(i : X) : N w i + w i = mass w`
+- Checked inside [A12.responses / atA](A12.lean#L313) · `:= balance a`
+- Checked inside [A12.responses / atI](A12.lean#L314) · `:= balance i`
+- Checked inside [A12.responses / atA](A12.lean#L321) · `:= balance a`
+- Checked inside [A12.responses / atI](A12.lean#L325) · `:= balance i`
+
+## Theorem 5.2 · The divisibility criterion.
+
+A splitting exists exactly when the mass is three times some integer.
+
+Checked inline · 5. Separating the constant direction · PDF code p. 16 · EPUB c5.xhtml · [A12.criterion](A12.lean#L343)
+
+```lean
+theorem criterion (w : Weights) : Splits w ↔ ∃ k : Int, mass w = 3 * k
+```
+
+
+## Exercise 5.3 · A failed projection.
+
+Give a column that does not split, then show that tripling any integer column always gives one that splits.
+
+Checked inline · 5. Separating the constant direction · PDF code p. 16 · EPUB c5.xhtml · [A12.obstruction](A12.lean#L364)
+
+```lean
+theorem obstruction :
+    (∃ w, ¬ Splits w) ∧ ∀ w : Weights, Splits (fun i => 3 * w i)
+```
+

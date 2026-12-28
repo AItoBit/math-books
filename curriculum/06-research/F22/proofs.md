@@ -139,3 +139,48 @@ theorem alarm (d : Nat) (hd : 1 < d) :
     ∃ x y : Nat, y < x ∧ x < y + d ∧ x/d ≠ y/d
 ```
 
+
+## Counterexample 5.1 · Staggered failures.
+
+With unit durations, there are two falling sequences starting at one for which locate with fuel one returns zero and one respectively, yet the first sequence fails the test at the later start.
+
+Checked inline · 5. Making two clocks agree · PDF code p. 13 · EPUB c5.xhtml · [F22.staggered](F22.lean#L259)
+
+```lean
+theorem staggered :
+    ∃ f h : Nat → Nat, Falling f ∧ Falling h ∧ f 0 = 1 ∧ h 0 = 1 ∧
+      locate f (fun _ => 1) 0 1 = 0 ∧ locate h (fun _ => 1) 0 1 = 1 ∧
+      ¬ Quiet f (fun _ => 1) 1
+```
+
+
+## Lemma 5.2 · Splitting a certificate.
+
+For two falling sequences f and h, a quiet window for their sum is equivalent to a quiet window at the same start and duration for each separately.
+
+Checked inline · 5. Making two clocks agree · PDF code p. 14 · EPUB c5.xhtml · [F22.splitQuiet](F22.lean#L279)
+
+```lean
+theorem splitQuiet {f h : Nat → Nat} (hf : Falling f) (hh : Falling h)
+    (g : Nat → Nat) (n : Nat) :
+    Quiet (fun i => f i + h i) g n ↔ Quiet f g n ∧ Quiet h g n
+```
+
+- Checked inside [F22.splitQuiet / eq](F22.lean#L285) · `: f i + h i = f n + h n`
+- Checked inside [F22.splitQuiet / first](F22.lean#L287) · `:= hf n i lo`
+- Checked inside [F22.splitQuiet / second](F22.lean#L288) · `:= hh n i lo`
+
+## Exercise 5.3 · Two duration requests.
+
+Let falling f and h be given together with possibly different duration rules g and u. Start a walk at a, taking the larger requested duration at each step. Show that by index f at a plus h at a there is a common start at which each instrument passes its own test.
+
+Checked inline · 5. Making two clocks agree · PDF code p. 15 · EPUB c5.xhtml · [F22.synchronize](F22.lean#L300)
+
+```lean
+theorem synchronize {f h : Nat → Nat} (hf : Falling f) (hh : Falling h)
+    (g u : Nat → Nat) (a : Nat) :
+    let v := fun n => max (g n) (u n)
+    ∃ k, k ≤ f a + h a ∧ Quiet f g (walk v a k) ∧ Quiet h u (walk v a k)
+```
+
+- Checked inside [F22.synchronize / fall](F22.lean#L305) · `: Falling (fun i => f i + h i)`

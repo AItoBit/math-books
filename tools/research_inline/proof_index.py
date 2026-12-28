@@ -12,7 +12,7 @@ def index(src, audit, chapters):
         pages = [p.get_text() for p in pdf]
     for i,(chapter,blocks) in enumerate(chapters):
         for j,(kind,t) in enumerate(blocks):
-            if kind!="text" or not re.match(r"^\*\*(Theorem|Lemma|Proposition|Exercise|Example|Corollary) ", t):
+            if kind!="text" or not re.match(r"^\*\*(Theorem|Lemma|Proposition|Exercise|Example|Counterexample|Corollary) ", t):
                 continue
             exercise = t.startswith("**Exercise")
             exercises += int(exercise)
@@ -35,9 +35,9 @@ def index(src, audit, chapters):
             lines += [f"## {label}", "", statement.strip(), "",
                 f"Checked inline · {chapter} · PDF code p. {where[0]} · EPUB c{i}.xhtml · [{qualified}]({code}.lean#L{line})", "",
                 "```lean", sig, "```", ""]
-            for local in re.finditer(r"(?m)^[ \t]*have (\w+) (.*)",proof):
+            for local in re.finditer(r"(?m)^[ \t]*(?:· )?have (\w+) (.*)",proof):
                 n = line + proof[:local.start(1)].count("\n")
-                label = proof[local.start(2):].split(" := ",1)[0].strip()
+                label = proof[local.start(2):].split(" :=",1)[0].strip()
                 if local[2].startswith(":="):
                     label=local[2]
                     for tail in proof[local.end():].splitlines()[1:]:

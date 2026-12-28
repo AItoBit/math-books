@@ -126,3 +126,46 @@ theorem cancelOnly :
 
 - Checked inside [F25.cancelOnly / uniq](F25.lean#L217) · `:= (fibers (R q).1 (R q).2).2`
 - Checked inside [F25.cancelOnly / impossible](F25.lean#L220) · `:= (fibers 1 0).1.mp h`
+
+## Lemma 5.1 · The dimension equation.
+
+If d satisfies the three requirements, the square of d at X is one plus d at X.
+
+Checked inline · 5. Testing a proposed dimension · PDF code p. 12 · EPUB c5.xhtml · [F25.dimensionEquation](F25.lean#L243)
+
+```lean
+theorem dimensionEquation (d : Mult → Nat) (h : Dimension d) :
+    d X * d X = 1 + d X
+```
+
+
+## Theorem 5.2 · An integral obstruction.
+
+No natural-valued function on the multiplicity pairs satisfies all three dimension requirements.
+
+Checked inline · 5. Testing a proposed dimension · PDF code p. 13 · EPUB c5.xhtml · [F25.noDimension](F25.lean#L253)
+
+```lean
+theorem noDimension : ¬ ∃ d, Dimension d
+```
+
+- Checked inside [F25.noDimension / eq](F25.lean#L255) · `:= dimensionEquation d h`
+- Checked inside [F25.noDimension / options](F25.lean#L258) · `: n = 0 ∨ n = 1`
+- Checked inside [F25.noDimension / lower](F25.lean#L264) · `:= Nat.mul_le_mul_right n (show 2 ≤ n by omega)`
+
+## Exercise 5.3 · The cost of forgetting the unit.
+
+Suppose an assignment respects sums and products but has value zero at I. Determine the assignment everywhere. Then show that the identically zero assignment really does respect these two operations.
+
+Checked inline · 5. Testing a proposed dimension · PDF code p. 13 · EPUB c5.xhtml · [F25.zeroCase](F25.lean#L273)
+
+```lean
+theorem zeroCase :
+    (∀ d : Mult → Nat, d I = 0 →
+      (∀ p q, d (add p q) = d p + d q) →
+      (∀ p q, d (fuse p q) = d p * d q) → ∀ p, d p = 0) ∧
+    (let z := fun _ : Mult => 0
+     z I = 0 ∧ (∀ p q, z (add p q) = z p + z q) ∧
+       (∀ p q, z (fuse p q) = z p * z q))
+```
+

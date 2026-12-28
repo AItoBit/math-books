@@ -222,4 +222,62 @@ theorem survives (e : Iso Bool Bool) (swap : e.go = Bool.not)
     · exact h
     · exact h.symm
 
+
+/-!
+# 5. When every fiber is contractible
+
+Imagine that for each input we are given an output together with a reason why it is the only possible one. How much data does this give us? The answer depends on the form of the word given. An assertion that something exists and a package that contains it have different uses in Lean.
+
+A contraction of a type consists of a center and an identification of the center with each point. We call a type equipped with this data contractible. For a function f from U to V the fiber over y is the type of inputs x equipped with a proof that f x equals y. The dot notation val and property projects the input and its proof from this subtype. These are ordinary Lean subtypes with proposition-valued equality.
+-/
+
+structure Contraction (T : Type u) where
+  center : T
+  reach : ∀ x, center = x
+
+def Fiber (f : U → V) (y : V) := {x : U // f x = y}
+
+/-!
+**Theorem 5.1 · Extracting the return trip.** Given a function f and a specified contraction of each fiber, there exists an isomorphism with forward map f.
+
+**Proof.** At y return the input stored in the center over y. The proof packaged with that center says exactly that applying f after returning gives y. For the other direction, start with x and inspect the fiber over f x. It contains x with its reflexive certificate. The contraction identifies the center with this particular point. Projecting the equality to the input coordinate proves that returning after applying f gives x. Both directions use supplied data, without a choice of unspecified witnesses.
+-/
+
+theorem fromFibers (f : U → V) (c : ∀ y, Contraction (Fiber f y)) :
+    ∃ e : Iso U V, e.go = f := by
+  refine ⟨⟨f, fun y => (c y).center.val, ?_, ?_⟩, rfl⟩
+  · intro x
+    exact congrArg Subtype.val ((c (f x)).reach ⟨x,rfl⟩)
+  · intro y
+    exact (c y).center.property
+
+/-!
+**Proposition 5.2 · Contracting the fiber of an isomorphism.** For any isomorphism e and point y, the fiber of its forward map over y has a contraction centered at the backward image of y with the right inverse certificate.
+
+**Proof.** Take the specified center. A second point in the fiber consists of an x with a proof that the forward image of x is y. Replace y by that image in the first coordinate of the center. The left inverse law then gives x. Equality of input coordinates suffices for equality of these subtype elements, since the remaining fields are proofs of propositions in Lean. This final step is specific to the chosen presentation of fibers.
+-/
+
+theorem toFibers (e : Iso U V) (y : V) :
+    ∃ c : Contraction (Fiber e.go y), c.center = ⟨e.back y, e.right y⟩ := by
+  refine ⟨⟨⟨e.back y, e.right y⟩, ?_⟩, rfl⟩
+  rintro ⟨x,h⟩
+  apply Subtype.ext
+  change e.back y = x
+  rw [← h, e.left]
+
+/-!
+**Exercise 5.3 · The total space.** A dependent pair consists of an index and an element of the fiber at that index. Suppose a type U has a contraction and every type B x has a contraction. Build a contraction of the type of all dependent pairs with first coordinate in U and second coordinate in B at that first coordinate.
+
+**Solution.** Use the base center as the first coordinate and the center above it as the second. To reach an arbitrary pair, first identify its base coordinate with the base center. Equality induction changes the type of the second coordinate along with the first. Now both second coordinates lie in the very same fiber. Apply its contraction and map that equality into dependent pairs with the first coordinate fixed. Direct comparison of the two second coordinates before the base change would be ill-typed in general.
+-/
+
+theorem total (B : U → Type v) (c : Contraction U)
+    (d : ∀ x, Contraction (B x)) :
+    ∃ t : Contraction (Sigma B), t.center = ⟨c.center,(d c.center).center⟩ := by
+  refine ⟨⟨⟨c.center,(d c.center).center⟩, ?_⟩, rfl⟩
+  rintro ⟨x,b⟩
+  have h := c.reach x
+  cases h
+  exact congrArg (Sigma.mk c.center) ((d c.center).reach b)
+
 end F23

@@ -1,6 +1,6 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-206bbf3c84bc613741a2fa0fe7e56601618296352dd4236566e89436f8c8e815
-Checked declarations: 10
+ab134d554849d503a0f656be59547ddcca2e6676bf11d07456abe59e73769ffd
+Checked declarations: 13
 'F22.movable' depends on axioms: [propext, Quot.sound]
 'F22.defeat' depends on axioms: [propext, Quot.sound]
 'F22.endpoints' depends on axioms: [propext, Quot.sound]
@@ -11,3 +11,6 @@ Checked declarations: 10
 'F22.resolution' depends on axioms: [propext, Quot.sound]
 'F22.tolerance' depends on axioms: [propext, Quot.sound]
 'F22.alarm' depends on axioms: [propext, Quot.sound]
+'F22.staggered' depends on axioms: [propext, Quot.sound]
+'F22.splitQuiet' depends on axioms: [propext, Quot.sound]
+'F22.synchronize' depends on axioms: [propext, Quot.sound]

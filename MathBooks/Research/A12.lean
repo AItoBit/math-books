@@ -276,4 +276,103 @@ theorem hearing (K L : Kernel) (hs : Commutes K s) (ht : Commutes K t)
   funext i j
   rw [positions K hk i j, positions L hl i j, d, off]
 
+
+/-!
+# 5. Separating the constant direction
+
+The counting model makes every contribution visible. It hides cancellation. To study a column with one positive entry and one negative entry we now allow integer weights. Integers are enough to see both the benefit of subtraction and a new difficulty, namely division by the number of flags.
+
+Write mass for the sum of the three weights. Let N be the neighbor operator. At a given flag it returns the sum of the weights at the other two. This is the integer version of using the off-diagonal table T from Chapter 3. A constant column gives the same weight to each point.
+-/
+
+abbrev Weights := X → Int
+
+def mass (w : Weights) := w a + w b + w c
+
+def N (w : Weights) : Weights
+  | a => w b + w c
+  | b => w a + w c
+  | c => w a + w b
+
+/-!
+**Theorem 5.1 · Two kinds of response.** The neighbor operator doubles a column exactly when it is constant. It negates a column exactly when its mass is zero.
+
+**Proof.** At each point the neighbor sum plus the weight at that point is the total mass. This follows by rearranging the three terms. If all outputs are doubled inputs, the mass is three times each input. Equal triples of integers have equal entries, so the column is constant. Conversely two neighbors of the same weight contribute twice that weight. For the second assertion the displayed sum is zero at every point precisely when the neighbor sum is the negative of the weight. Reading it at a single point suffices to recover zero mass.
+-/
+
+theorem responses (w : Weights) :
+    ((∀ i, N w i = 2 * w i) ↔ ∃ k, ∀ i, w i = k) ∧
+    ((∀ i, N w i = -w i) ↔ mass w = 0) := by
+  have balance (i : X) : N w i + w i = mass w := by
+    cases i <;> simp only [N, mass] <;> omega
+  constructor
+  · constructor
+    · intro h
+      refine ⟨w a, ?_⟩
+      intro i
+      have atA := balance a
+      have atI := balance i
+      rw [h] at atA atI
+      omega
+    · rintro ⟨k,h⟩ i
+      cases i <;> simp only [N, h] <;> omega
+  · constructor
+    · intro h
+      have atA := balance a
+      rw [h] at atA
+      omega
+    · intro h i
+      have atI := balance i
+      omega
+
+/-!
+## Which columns split?
+
+A splitting means expressing w at every point as the same integer k plus a residual column of mass zero. The residual should capture the fluctuations. The requirement that k be an integer is deliberate.
+-/
+
+def Splits (w : Weights) : Prop :=
+  ∃ (k : Int) (r : Weights), mass r = 0 ∧ ∀ i, w i = k + r i
+
+/-!
+**Theorem 5.2 · The divisibility criterion.** A splitting exists exactly when the mass is three times some integer.
+
+**Proof.** Add the decomposition at a, b and c. The constant contributes three copies of k and the residual contributes zero. Conversely choose k with three times k equal to the mass. Subtract k from each weight to obtain the residual. Its mass is the old mass minus three copies of k, hence zero. Adding k back recovers w point by point.
+-/
+
+theorem criterion (w : Weights) : Splits w ↔ ∃ k : Int, mass w = 3 * k := by
+  constructor
+  · rintro ⟨k,r,zero,h⟩
+    refine ⟨k, ?_⟩
+    unfold mass at *
+    rw [h,h,h]
+    omega
+  · rintro ⟨k,h⟩
+    refine ⟨k,fun i => w i - k,?_,?_⟩
+    · simp only [mass] at *
+      omega
+    · intro i
+      change w i = k + (w i - k)
+      omega
+
+/-!
+**Exercise 5.3 · A failed projection.** Give a column that does not split, then show that tripling any integer column always gives one that splits.
+
+**Solution.** Concentrate one unit at a. Its mass is one, which lies strictly between the consecutive multiples zero and three. The criterion excludes a splitting. In contrast, adding three copies of any column triples its mass by distributivity. In the criterion take the original mass as the new constant weight. Thus the factor three has a concrete origin in the size of the flag space.
+-/
+
+theorem obstruction :
+    (∃ w, ¬ Splits w) ∧ ∀ w : Weights, Splits (fun i => 3 * w i) := by
+  constructor
+  · refine ⟨fun i => if i = a then 1 else 0, ?_⟩
+    rw [criterion]
+    rintro ⟨k,h⟩
+    simp [mass] at h
+    omega
+  · intro w
+    rw [criterion]
+    refine ⟨mass w, ?_⟩
+    simp only [mass]
+    omega
+
 end A12

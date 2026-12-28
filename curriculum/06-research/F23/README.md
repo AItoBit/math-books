@@ -1,6 +1,6 @@
 # F23 · Univalent Foundations
 
-**Working draft** · 11 of 400 PDF pages · 4 chapters · 10 checked results including 4 worked exercises.
+**Working draft** · 14 of 400 PDF pages · 5 chapters · 13 checked results including 5 worked exercises.
 
 [PDF](F23.pdf) · [EPUB](F23.epub) · [Verso](F23.lean) · [HTML](F23.html) · [Source](../../../MathBooks/Research/F23.lean)
 
@@ -12,6 +12,7 @@
 - 2. A loop and a swap
 - 3. Keeping track of a point
 - 4. An identity principle for predicates
+- 5. When every fiber is contractible
 
 ## Scope
 

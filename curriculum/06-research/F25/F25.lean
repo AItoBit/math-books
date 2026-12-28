@@ -220,4 +220,68 @@ theorem cancelOnly :
     have impossible := (fibers 1 0).1.mp h
     omega
 
+
+/-!
+# 5. Testing a proposed dimension
+
+A way to compress multiplicity data is to assign a single number to each pair. We ask for a dimension that sends the unit to one, turns direct sum into addition and turns fusion into multiplication. These are conditions on a function. They do not require any construction of a category realizing the rule.
+
+Start by asking for values in the natural numbers. This is what one might expect if each label were to stand for an ordinary finite-dimensional vector space and the operations were to have their usual effects on dimension. We will test the proposal before trying to assign a single vector space.
+-/
+
+structure Dimension (d : Mult → Nat) : Prop where
+  unit : d I = 1
+  sum : ∀ p q, d (add p q) = d p + d q
+  product : ∀ p q, d (fuse p q) = d p * d q
+
+/-!
+**Lemma 5.1 · The dimension equation.** If d satisfies the three requirements, the square of d at X is one plus d at X.
+
+**Proof.** Read the product requirement backwards to write the square as the dimension of the fusion of X with itself. The table in Chapter 3 identifies this pair with the sum of I and X. Apply the sum requirement and replace the dimension of I by one.
+-/
+
+theorem dimensionEquation (d : Mult → Nat) (h : Dimension d) :
+    d X * d X = 1 + d X := by
+  rw [← h.product, (table X).2.2, h.sum, h.unit]
+
+/-!
+**Theorem 5.2 · An integral obstruction.** No natural-valued function on the multiplicity pairs satisfies all three dimension requirements.
+
+**Proof.** Put n equal to the proposed value at X. For n zero or one its square cannot be one larger than n, by direct computation. Otherwise n is at least two. Multiplying this bound by n gives a square at least twice n, and twice n exceeds n plus one in this range. All cases contradict the dimension equation. This excludes the specified numerical target. It says nothing against assigning values in a larger number system.
+-/
+
+theorem noDimension : ¬ ∃ d, Dimension d := by
+  rintro ⟨d,h⟩
+  have eq := dimensionEquation d h
+  generalize d X = n at eq
+  by_cases small : n ≤ 1
+  · have options : n = 0 ∨ n = 1 := by omega
+    rcases options with h0 | h1
+    · rw [h0] at eq
+      simp at eq
+    · rw [h1] at eq
+      simp at eq
+  · have lower := Nat.mul_le_mul_right n (show 2 ≤ n by omega)
+    omega
+
+/-!
+**Exercise 5.3 · The cost of forgetting the unit.** Suppose an assignment respects sums and products but has value zero at I. Determine the assignment everywhere. Then show that the identically zero assignment really does respect these two operations.
+
+**Solution.** Multiply any pair on the left by I. The result is unchanged by the table. Its assigned number must also be zero times the old number, hence zero. Conversely the constant zero assignment sends every direct sum to zero, which equals zero plus zero, and every fusion to zero, which equals zero times zero. Dropping the normalization therefore allows a degenerate assignment.
+-/
+
+theorem zeroCase :
+    (∀ d : Mult → Nat, d I = 0 →
+      (∀ p q, d (add p q) = d p + d q) →
+      (∀ p q, d (fuse p q) = d p * d q) → ∀ p, d p = 0) ∧
+    (let z := fun _ : Mult => 0
+     z I = 0 ∧ (∀ p q, z (add p q) = z p + z q) ∧
+       (∀ p q, z (fuse p q) = z p * z q)) := by
+  constructor
+  · intro d unit _ mul p
+    calc
+      d p = d (fuse I p) := congrArg d (table p).1.symm
+      _ = 0 := by rw [mul, unit, Nat.zero_mul]
+  · exact ⟨rfl, fun _ _ => rfl, fun _ _ => rfl⟩
+
 end F25

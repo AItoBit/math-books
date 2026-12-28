@@ -1,6 +1,6 @@
 # F25 · Tensor Categories
 
-**Working draft** · 11 of 400 PDF pages · 4 chapters · 10 checked results including 4 worked exercises.
+**Working draft** · 13 of 400 PDF pages · 5 chapters · 13 checked results including 5 worked exercises.
 
 [PDF](F25.pdf) · [EPUB](F25.epub) · [Verso](F25.lean) · [HTML](F25.html) · [Source](../../../MathBooks/Research/F25.lean)
 
@@ -12,6 +12,7 @@
 - 2. A string that will not straighten
 - 3. Multiplicities and a fusion rule
 - 4. Recovering a missing factor
+- 5. Testing a proposed dimension
 
 ## Scope
 

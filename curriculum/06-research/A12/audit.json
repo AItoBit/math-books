@@ -1,7 +1,7 @@
 {
-  "source_sha256": "f8ce4fc99fceacc30a66c3e17fee5e5c006866684325898eb46bf9dd235e4ba8",
+  "source_sha256": "2ab345e5dc198bea3a1f9514e61759448c5362eaa449bef9e8aebb41202bade8",
   "lean": "4.36.0",
-  "theorems": 10,
+  "theorems": 13,
   "dependencies": {
     "A12.positions": [
       "propext"
@@ -22,6 +22,18 @@
       "propext"
     ],
     "A12.hearing": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.responses": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.criterion": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.obstruction": [
       "Quot.sound",
       "propext"
     ]

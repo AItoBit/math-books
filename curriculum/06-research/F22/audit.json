@@ -1,7 +1,7 @@
 {
-  "source_sha256": "206bbf3c84bc613741a2fa0fe7e56601618296352dd4236566e89436f8c8e815",
+  "source_sha256": "ab134d554849d503a0f656be59547ddcca2e6676bf11d07456abe59e73769ffd",
   "lean": "4.36.0",
-  "theorems": 10,
+  "theorems": 13,
   "dependencies": {
     "F22.movable": [
       "Quot.sound",
@@ -41,6 +41,18 @@
       "propext"
     ],
     "F22.alarm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.staggered": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.splitQuiet": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.synchronize": [
       "Quot.sound",
       "propext"
     ]

@@ -1,6 +1,6 @@
 # A12 · Geometric Representation Theory
 
-**Working draft** · 13 of 450 PDF pages · 4 chapters · 10 checked results including 4 worked exercises.
+**Working draft** · 16 of 450 PDF pages · 5 chapters · 13 checked results including 5 worked exercises.
 
 [PDF](A12.pdf) · [EPUB](A12.epub) · [Verso](A12.lean) · [HTML](A12.html) · [Source](../../../MathBooks/Research/A12.lean)
 
@@ -12,6 +12,7 @@
 - 2. The three flags
 - 3. Counting intermediate flags
 - 4. From a table to an operator
+- 5. Separating the constant direction
 
 ## Scope
 

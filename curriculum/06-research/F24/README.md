@@ -1,6 +1,6 @@
 # F24 · Large-Scale Formalization
 
-**Working draft** · 12 of 400 PDF pages · 4 chapters · 10 checked results including 4 worked exercises.
+**Working draft** · 15 of 400 PDF pages · 5 chapters · 13 checked results including 5 worked exercises.
 
 [PDF](F24.pdf) · [EPUB](F24.epub) · [Verso](F24.lean) · [HTML](F24.html) · [Source](../../../MathBooks/Research/F24.lean)
 
@@ -12,6 +12,7 @@
 - 2. What a clean certificate needs
 - 3. A finite rebuild schedule
 - 4. Auditing a conservative dependency graph
+- 5. Combining independent edits
 
 ## Scope
 

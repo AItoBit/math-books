@@ -233,4 +233,75 @@ theorem extra :
     (fun _ _ edge _ => False.elim edge) true h
   cases conflict
 
+
+/-!
+# 5. Combining independent edits
+
+Two teams change different parts of a library. Each has computed the consequences of its edits against yesterday's dependency graph. May the release engineer take the union of the two reports? The phrase against yesterday's graph is doing real work. First we will insist that both analyses and the combined analysis use one fixed graph.
+
+The union of two predicates holds at a node when at least one predicate holds there. An edit need not have a unique owner. If both teams changed a declaration, that declaration belongs to both seed sets.
+
+**Theorem 5.1 · Union of reports.** For a fixed dependency relation and any two edit predicates, a declaration is affected by their union exactly when it is affected by at least one of the two edits separately.
+
+**Proof.** For the forward direction induct on the combined history. At its seed, inspect the disjunction and assign the history to the indicated team. For an extension, extend the history of whichever team the induction supplied. Conversely, take a history from either team. Each of its seeds also belongs to the combined set and all its steps are legal there. Least propagation applied to each team separately embeds its report into the combined one.
+-/
+
+theorem reports (u : D → D → Prop) (e f : D → Prop) (x : D) :
+    Affected u (fun y => e y ∨ f y) x ↔ Affected u e x ∨ Affected u f x := by
+  constructor
+  · intro h
+    induction h with
+    | seed change =>
+      cases change with
+      | inl a => exact Or.inl (.seed a)
+      | inr b => exact Or.inr (.seed b)
+    | step edge _ ih =>
+      exact ih.imp (fun a => .step edge a) (fun b => .step edge b)
+  · rintro (h | h)
+    · exact least _ (fun _ a => .seed (Or.inl a))
+        (fun _ _ edge prev => .step edge prev) x h
+    · exact least _ (fun _ b => .seed (Or.inr b))
+        (fun _ _ edge prev => .step edge prev) x h
+
+/-!
+**Proposition 5.2 · Restarting at the report.** On the same graph, starting a new propagation with all affected nodes as seeds gives exactly the original affected region.
+
+**Proof.** The old region contains every new seed by the definition of the new seed set. It is closed under every edge by the extension rule. Least propagation bounds the restarted report by the old one. Conversely any old history now counts as a seed, which gives the reverse inclusion immediately.
+-/
+
+theorem restart (u : D → D → Prop) (e : D → Prop) (x : D) :
+    Affected u (Affected u e) x ↔ Affected u e x := by
+  constructor
+  · exact least _ (fun _ h => h) (fun _ _ edge h => .step edge h) x
+  · exact fun h => .seed h
+
+/-!
+**Exercise 5.3 · The graph changes too.** Give two graphs on the natural numbers with the same single edit at zero. Find a node missed by both separate reports and reached when the edge relations are united.
+
+**Solution.** In the first graph only one uses zero. In the second only two uses one. The collection of numbers at most one is closed for the first graph and contains zero. For the second graph the singleton zero is closed, because its sole edge requires a marked one. Least propagation excludes two from each separate report. In the union start at zero, extend through the first edge to one and then through the second to two. The combined history switches graphs halfway along the path. This is exactly what a union of reports computed on different graphs can miss.
+-/
+
+theorem mixed :
+    let u := fun x y : Nat => x = 1 ∧ y = 0
+    let v := fun x y : Nat => x = 2 ∧ y = 1
+    let e := fun x : Nat => x = 0
+    ¬ Affected u e 2 ∧ ¬ Affected v e 2 ∧
+      Affected (fun x y => u x y ∨ v x y) e 2 := by
+  intro u v e
+  constructor
+  · intro h
+    have bound := least (fun x => x ≤ 1)
+      (fun x (hx : x = 0) => by omega)
+      (fun x y (edge : u x y) _ => Nat.le_of_eq edge.1) 2 h
+    omega
+  constructor
+  · intro h
+    have eq := least e (fun _ hx => hx)
+      (fun _ y (edge : v _ y) (hy : y = 0) =>
+        False.elim (Nat.zero_ne_one (hy.symm.trans edge.2))) 2 h
+    change 2 = 0 at eq
+    omega
+  · exact .step (y := 1) (.inr ⟨rfl,rfl⟩)
+      (.step (y := 0) (.inl ⟨rfl,rfl⟩) (.seed rfl))
+
 end F24

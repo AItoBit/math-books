@@ -1,6 +1,6 @@
 # F22 · Proof Mining
 
-**Working draft** · 12 of 350 PDF pages · 4 chapters · 10 checked results including 4 worked exercises.
+**Working draft** · 15 of 350 PDF pages · 5 chapters · 13 checked results including 5 worked exercises.
 
 [PDF](F22.pdf) · [EPUB](F22.epub) · [Verso](F22.lean) · [HTML](F22.html) · [Source](../../../MathBooks/Research/F22.lean)
 
@@ -12,6 +12,7 @@
 - 2. Trading a tail for a window
 - 3. Extracting a program
 - 4. A coarser instrument
+- 5. Making two clocks agree
 
 ## Scope
 

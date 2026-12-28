@@ -1,7 +1,7 @@
 {
-  "source_sha256": "b7359fba77bebb1d8315ca9495f4ff88cb3d9f448b8133c02c738ea508c08c4c",
+  "source_sha256": "2bab53fecca36ea3b98f8f8149104d32666df49a08be94b321e58ee497c73e32",
   "lean": "4.36.0",
-  "theorems": 10,
+  "theorems": 13,
   "dependencies": {
     "F25.pentagon": [
       "Quot.sound"
@@ -31,6 +31,16 @@
     "F25.cancelOnly": [
       "Classical.choice",
       "Quot.sound",
+      "propext"
+    ],
+    "F25.dimensionEquation": [
+      "propext"
+    ],
+    "F25.noDimension": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.zeroCase": [
       "propext"
     ]
   }

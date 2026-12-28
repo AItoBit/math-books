@@ -17,7 +17,7 @@ details{margin:1em 0;padding:.5em .8em;border-left:.25em solid #88bdb5;backgroun
 details pre{padding:0}
 .end{margin:3em 0 1em;border-top:1px solid #adcac8;padding-top:.6em;font:.9em/1.4 system-ui,sans-serif}
 @media(prefers-color-scheme:dark){body{background:#132e41;color:#edf5f6}h2,a,.meta,summary{color:#89dbce}strong{color:#f4b476}details,pre{color:#edf5f6;background:#203f54}}
-</style></head><body><nav id="contents"><p class="meta">F24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Large-Scale Formalization</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. From edit to rebuild</a></li><li><a href="#part2">2. What a clean certificate needs</a></li><li><a href="#part3">3. A finite rebuild schedule</a></li><li><a href="#part4">4. Auditing a conservative dependency graph</a></li></ol></nav><section id="part0"><p class="meta">F24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Large-Scale Formalization</h1>
+</style></head><body><nav id="contents"><p class="meta">F24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Large-Scale Formalization</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. From edit to rebuild</a></li><li><a href="#part2">2. What a clean certificate needs</a></li><li><a href="#part3">3. A finite rebuild schedule</a></li><li><a href="#part4">4. Auditing a conservative dependency graph</a></li><li><a href="#part5">5. Combining independent edits</a></li></ol></nav><section id="part0"><p class="meta">F24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Large-Scale Formalization</h1>
 <p>A maintainer changes the definition of a graph. Several hundred proofs still have exactly the same text. Which certificates can the maintainer safely carry over to tomorrow&#x27;s build?</p>
 <p>We will turn that question into two separate problems. The first is combinatorial. How far can an edit travel? The second is logical. Under which hypotheses does a certificate outside that region still certify the right thing? Keeping the questions separate makes it possible to audit a build rule independently of a particular compiler.</p>
 <p>We assume familiarity with predicates and implication. A predicate on a type assigns a proposition to each of its elements. We represent a collection by its membership predicate, so inclusion means implication at every element. An inductively defined predicate is introduced by rules for building evidence. Induction examines how that evidence was built.</p>
@@ -173,7 +173,59 @@ def Ranked (uses : D → D → Prop) (r : D → Nat) : Prop :=
   intro h
   have conflict := least (fun x =&gt; x = false) (fun _ z =&gt; z)
     (fun _ _ edge _ =&gt; False.elim edge) true h
-  cases conflict
+  cases conflict</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part5">Next &#8594;</a></div></section><section id="part5"><p class="meta">F24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>5. Combining independent edits</h1>
+<p>Two teams change different parts of a library. Each has computed the consequences of its edits against yesterday&#x27;s dependency graph. May the release engineer take the union of the two reports? The phrase against yesterday&#x27;s graph is doing real work. First we will insist that both analyses and the combined analysis use one fixed graph.</p>
+<p>The union of two predicates holds at a node when at least one predicate holds there. An edit need not have a unique owner. If both teams changed a declaration, that declaration belongs to both seed sets.</p>
+<p><strong>Theorem 5.1 · Union of reports.</strong> For a fixed dependency relation and any two edit predicates, a declaration is affected by their union exactly when it is affected by at least one of the two edits separately.</p>
+<p><strong>Proof.</strong> For the forward direction induct on the combined history. At its seed, inspect the disjunction and assign the history to the indicated team. For an extension, extend the history of whichever team the induction supplied. Conversely, take a history from either team. Each of its seeds also belongs to the combined set and all its steps are legal there. Least propagation applied to each team separately embeds its report into the combined one.</p>
+<pre><code>theorem reports (u : D → D → Prop) (e f : D → Prop) (x : D) :
+    Affected u (fun y =&gt; e y ∨ f y) x ↔ Affected u e x ∨ Affected u f x := by
+  constructor
+  · intro h
+    induction h with
+    | seed change =&gt;
+      cases change with
+      | inl a =&gt; exact Or.inl (.seed a)
+      | inr b =&gt; exact Or.inr (.seed b)
+    | step edge _ ih =&gt;
+      exact ih.imp (fun a =&gt; .step edge a) (fun b =&gt; .step edge b)
+  · rintro (h | h)
+    · exact least _ (fun _ a =&gt; .seed (Or.inl a))
+        (fun _ _ edge prev =&gt; .step edge prev) x h
+    · exact least _ (fun _ b =&gt; .seed (Or.inr b))
+        (fun _ _ edge prev =&gt; .step edge prev) x h</code></pre>
+<p><strong>Proposition 5.2 · Restarting at the report.</strong> On the same graph, starting a new propagation with all affected nodes as seeds gives exactly the original affected region.</p>
+<p><strong>Proof.</strong> The old region contains every new seed by the definition of the new seed set. It is closed under every edge by the extension rule. Least propagation bounds the restarted report by the old one. Conversely any old history now counts as a seed, which gives the reverse inclusion immediately.</p>
+<pre><code>theorem restart (u : D → D → Prop) (e : D → Prop) (x : D) :
+    Affected u (Affected u e) x ↔ Affected u e x := by
+  constructor
+  · exact least _ (fun _ h =&gt; h) (fun _ _ edge h =&gt; .step edge h) x
+  · exact fun h =&gt; .seed h</code></pre>
+<p><strong>Exercise 5.3 · The graph changes too.</strong> Give two graphs on the natural numbers with the same single edit at zero. Find a node missed by both separate reports and reached when the edge relations are united.</p>
+<p><strong>Solution.</strong> In the first graph only one uses zero. In the second only two uses one. The collection of numbers at most one is closed for the first graph and contains zero. For the second graph the singleton zero is closed, because its sole edge requires a marked one. Least propagation excludes two from each separate report. In the union start at zero, extend through the first edge to one and then through the second to two. The combined history switches graphs halfway along the path. This is exactly what a union of reports computed on different graphs can miss.</p>
+<pre><code>theorem mixed :
+    let u := fun x y : Nat =&gt; x = 1 ∧ y = 0
+    let v := fun x y : Nat =&gt; x = 2 ∧ y = 1
+    let e := fun x : Nat =&gt; x = 0
+    ¬ Affected u e 2 ∧ ¬ Affected v e 2 ∧
+      Affected (fun x y =&gt; u x y ∨ v x y) e 2 := by
+  intro u v e
+  constructor
+  · intro h
+    have bound := least (fun x =&gt; x ≤ 1)
+      (fun x (hx : x = 0) =&gt; by omega)
+      (fun x y (edge : u x y) _ =&gt; Nat.le_of_eq edge.1) 2 h
+    omega
+  constructor
+  · intro h
+    have eq := least e (fun _ hx =&gt; hx)
+      (fun _ y (edge : v _ y) (hy : y = 0) =&gt;
+        False.elim (Nat.zero_ne_one (hy.symm.trans edge.2))) 2 h
+    change 2 = 0 at eq
+    omega
+  · exact .step (y := 1) (.inr ⟨rfl,rfl⟩)
+      (.step (y := 0) (.inl ⟨rfl,rfl⟩) (.seed rfl))
 
 end F24</code></pre>
 <div class="end"><a href="#contents">Contents</a></div></section></body></html>

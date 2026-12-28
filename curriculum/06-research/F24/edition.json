@@ -2,23 +2,24 @@
   "code": "F24",
   "status": "draft",
   "target_pdf_pages": 400,
-  "pdf_pages": 12,
-  "chapters": 4,
+  "pdf_pages": 15,
+  "chapters": 5,
   "starts": {
     "Large-Scale Formalization": 3,
     "1. From edit to rebuild": 4,
     "2. What a clean certificate needs": 6,
     "3. A finite rebuild schedule": 8,
-    "4. Auditing a conservative dependency graph": 11
+    "4. Auditing a conservative dependency graph": 11,
+    "5. Combining independent edits": 13
   },
-  "pdf_internal_links": 16,
-  "solved_exercises": 4,
-  "lean_theorems": 10,
+  "pdf_internal_links": 20,
+  "solved_exercises": 5,
+  "lean_theorems": 13,
   "sha256": {
-    "F24.lean": "30b9e18e67a559aaa240af985eb0405b768efdcf315b4bf4ac70de16f1395a06",
-    "audit.json": "2fcbf284c3a384bf8123d024a8f67589e5e244a0eda66d9f28e31cb3f97cc11b",
-    "F24.pdf": "c650ceeccf3139862723f516646909f9f7fe9b6c80a4ea4a1d21912dd54d0ea7",
-    "F24.epub": "4234aca9968ed99db61898e9f7008d30c4987c12b1b3ea4e293343c55a418b37",
-    "F24.html": "f7cf63716ae61a693432d5219143db1f2309cceacf2b4fd4a0e4c890aaa0b4ce"
+    "F24.lean": "4b301eb1ffb5addefdaebbba4cf3d8e108de53e1b75274ade839f29dfa8ec68b",
+    "audit.json": "700ac99d89f545f886c4cfcaac6e901e2d72c983ff4ca153c2eacbd6cfd06627",
+    "F24.pdf": "e09565c72edb62ed4e7a20f1fe676af755b083ce93380c42281f14439d4261e7",
+    "F24.epub": "c841d7c12436639c7ab7f4a3195716569ce2254db4d4e0af9cd2bdd365a8f86b",
+    "F24.html": "ce97b5b3df6eed8084623f70e918eaae3fb56cf65b7694caababb12e54f92a68"
   }
 }

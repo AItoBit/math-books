@@ -6,11 +6,11 @@ These five manuscripts are in development. Page counts include the cover and con
 
 | Code | Title | Status | PDF pages / goal | Source | Editions | Checks |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| F22 | [Proof Mining](F22/) | Draft | 12 / 350 | [Source](../../MathBooks/Research/F22.lean) | [PDF](F22/F22.pdf) · [EPUB](F22/F22.epub) · [Verso](F22/F22.lean) | [10](F22/proofs.md) |
-| F23 | [Univalent Foundations](F23/) | Draft | 11 / 400 | [Source](../../MathBooks/Research/F23.lean) | [PDF](F23/F23.pdf) · [EPUB](F23/F23.epub) · [Verso](F23/F23.lean) | [10](F23/proofs.md) |
-| F24 | [Large-Scale Formalization](F24/) | Draft | 12 / 400 | [Source](../../MathBooks/Research/F24.lean) | [PDF](F24/F24.pdf) · [EPUB](F24/F24.epub) · [Verso](F24/F24.lean) | [10](F24/proofs.md) |
-| F25 | [Tensor Categories](F25/) | Draft | 11 / 400 | [Source](../../MathBooks/Research/F25.lean) | [PDF](F25/F25.pdf) · [EPUB](F25/F25.epub) · [Verso](F25/F25.lean) | [10](F25/proofs.md) |
-| A12 | [Geometric Representation Theory](A12/) | Draft | 13 / 450 | [Source](../../MathBooks/Research/A12.lean) | [PDF](A12/A12.pdf) · [EPUB](A12/A12.epub) · [Verso](A12/A12.lean) | [10](A12/proofs.md) |
+| F22 | [Proof Mining](F22/) | Draft | 15 / 350 | [Source](../../MathBooks/Research/F22.lean) | [PDF](F22/F22.pdf) · [EPUB](F22/F22.epub) · [Verso](F22/F22.lean) | [13](F22/proofs.md) |
+| F23 | [Univalent Foundations](F23/) | Draft | 14 / 400 | [Source](../../MathBooks/Research/F23.lean) | [PDF](F23/F23.pdf) · [EPUB](F23/F23.epub) · [Verso](F23/F23.lean) | [13](F23/proofs.md) |
+| F24 | [Large-Scale Formalization](F24/) | Draft | 15 / 400 | [Source](../../MathBooks/Research/F24.lean) | [PDF](F24/F24.pdf) · [EPUB](F24/F24.epub) · [Verso](F24/F24.lean) | [13](F24/proofs.md) |
+| F25 | [Tensor Categories](F25/) | Draft | 13 / 400 | [Source](../../MathBooks/Research/F25.lean) | [PDF](F25/F25.pdf) · [EPUB](F25/F25.epub) · [Verso](F25/F25.lean) | [13](F25/proofs.md) |
+| A12 | [Geometric Representation Theory](A12/) | Draft | 16 / 450 | [Source](../../MathBooks/Research/A12.lean) | [PDF](A12/A12.pdf) · [EPUB](A12/A12.epub) · [Verso](A12/A12.lean) | [13](A12/proofs.md) |
 
 ## Remaining work
 

@@ -128,3 +128,41 @@ theorem survives (e : Iso Bool Bool) (swap : e.go = Bool.not)
     (P : Bool → Prop) : push e P = P ↔ (P false ↔ P true)
 ```
 
+
+## Theorem 5.1 · Extracting the return trip.
+
+Given a function f and a specified contraction of each fiber, there exists an isomorphism with forward map f.
+
+Checked inline · 5. When every fiber is contractible · PDF code p. 13 · EPUB c5.xhtml · [F23.fromFibers](F23.lean#L246)
+
+```lean
+theorem fromFibers (f : U → V) (c : ∀ y, Contraction (Fiber f y)) :
+    ∃ e : Iso U V, e.go = f
+```
+
+
+## Proposition 5.2 · Contracting the fiber of an isomorphism.
+
+For any isomorphism e and point y, the fiber of its forward map over y has a contraction centered at the backward image of y with the right inverse certificate.
+
+Checked inline · 5. When every fiber is contractible · PDF code p. 13 · EPUB c5.xhtml · [F23.toFibers](F23.lean#L260)
+
+```lean
+theorem toFibers (e : Iso U V) (y : V) :
+    ∃ c : Contraction (Fiber e.go y), c.center = ⟨e.back y, e.right y⟩
+```
+
+
+## Exercise 5.3 · The total space.
+
+A dependent pair consists of an index and an element of the fiber at that index. Suppose a type U has a contraction and every type B x has a contraction. Build a contraction of the type of all dependent pairs with first coordinate in U and second coordinate in B at that first coordinate.
+
+Checked inline · 5. When every fiber is contractible · PDF code p. 14 · EPUB c5.xhtml · [F23.total](F23.lean#L274)
+
+```lean
+theorem total (B : U → Type v) (c : Contraction U)
+    (d : ∀ x, Contraction (B x)) :
+    ∃ t : Contraction (Sigma B), t.center = ⟨c.center,(d c.center).center⟩
+```
+
+- Checked inside [F23.total / h](F23.lean#L279) · `:= c.reach x`

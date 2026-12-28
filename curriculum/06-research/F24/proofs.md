@@ -140,3 +140,45 @@ theorem extra :
 ```
 
 - Checked inside [F24.extra / conflict](F24.lean#L232) · `:= least (fun x => x = false) (fun _ z => z) (fun _ _ edge _ => False.elim edge) true h`
+
+## Theorem 5.1 · Union of reports.
+
+For a fixed dependency relation and any two edit predicates, a declaration is affected by their union exactly when it is affected by at least one of the two edits separately.
+
+Checked inline · 5. Combining independent edits · PDF code p. 14 · EPUB c5.xhtml · [F24.reports](F24.lean#L249)
+
+```lean
+theorem reports (u : D → D → Prop) (e f : D → Prop) (x : D) :
+    Affected u (fun y => e y ∨ f y) x ↔ Affected u e x ∨ Affected u f x
+```
+
+
+## Proposition 5.2 · Restarting at the report.
+
+On the same graph, starting a new propagation with all affected nodes as seeds gives exactly the original affected region.
+
+Checked inline · 5. Combining independent edits · PDF code p. 14 · EPUB c5.xhtml · [F24.restart](F24.lean#L272)
+
+```lean
+theorem restart (u : D → D → Prop) (e : D → Prop) (x : D) :
+    Affected u (Affected u e) x ↔ Affected u e x
+```
+
+
+## Exercise 5.3 · The graph changes too.
+
+Give two graphs on the natural numbers with the same single edit at zero. Find a node missed by both separate reports and reached when the edge relations are united.
+
+Checked inline · 5. Combining independent edits · PDF code p. 15 · EPUB c5.xhtml · [F24.mixed](F24.lean#L284)
+
+```lean
+theorem mixed :
+    let u := fun x y : Nat => x = 1 ∧ y = 0
+    let v := fun x y : Nat => x = 2 ∧ y = 1
+    let e := fun x : Nat => x = 0
+    ¬ Affected u e 2 ∧ ¬ Affected v e 2 ∧
+      Affected (fun x y => u x y ∨ v x y) e 2
+```
+
+- Checked inside [F24.mixed / bound](F24.lean#L293) · `:= least (fun x => x ≤ 1) (fun x (hx : x = 0) => by omega) (fun x y (edge : u x y) _ => Nat.le_of_eq edge.1) 2 h`
+- Checked inside [F24.mixed / eq](F24.lean#L299) · `:= least e (fun _ hx => hx) (fun _ y (edge : v _ y) (hy : y = 0) => False.elim (Nat.zero_ne_one (hy.symm.trans edge.2))) 2 h`

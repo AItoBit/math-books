@@ -17,7 +17,7 @@ details{margin:1em 0;padding:.5em .8em;border-left:.25em solid #88bdb5;backgroun
 details pre{padding:0}
 .end{margin:3em 0 1em;border-top:1px solid #adcac8;padding-top:.6em;font:.9em/1.4 system-ui,sans-serif}
 @media(prefers-color-scheme:dark){body{background:#132e41;color:#edf5f6}h2,a,.meta,summary{color:#89dbce}strong{color:#f4b476}details,pre{color:#edf5f6;background:#203f54}}
-</style></head><body><nav id="contents"><p class="meta">A12 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Geometric Representation Theory</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. What survives relabeling?</a></li><li><a href="#part2">2. The three flags</a></li><li><a href="#part3">3. Counting intermediate flags</a></li><li><a href="#part4">4. From a table to an operator</a></li></ol></nav><section id="part0"><p class="meta">A12 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Geometric Representation Theory</h1>
+</style></head><body><nav id="contents"><p class="meta">A12 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Geometric Representation Theory</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. What survives relabeling?</a></li><li><a href="#part2">2. The three flags</a></li><li><a href="#part3">3. Counting intermediate flags</a></li><li><a href="#part4">4. From a table to an operator</a></li><li><a href="#part5">5. Separating the constant direction</a></li></ol></nav><section id="part0"><p class="meta">A12 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Geometric Representation Theory</h1>
 <p>Draw three points on a sheet of paper. Give an assistant permission to exchange the first two points or the last two. Suppose an observer scores each ordered pair of points, and the scores never change when the assistant moves both entries together. How many numbers should the observer write down?</p>
 <p>Our route into geometric representation theory begins with relative position. A flag records nested subspaces. Two flags have a relative position that survives a simultaneous change of coordinates. We will first study this question in a finite configuration, where we can see every entry of the table. Later we will connect the table to lines in a plane and to operators that count paths.</p>
 <p>We assume familiarity with functions and natural numbers, including zero. An ordered pair distinguishes the source from the target. A kernel here is just an assignment of a natural number to each ordered pair. Keeping counts nonnegative lets us study incidence before introducing scalar subtraction.</p>
@@ -206,7 +206,79 @@ def spike (j : X) : Column := fun k =&gt; if k = j then 1 else 0</code></pre>
   simp only [readEntry] at d e
   have off : K a b = L a b := (hk.1 a b).symm.trans (e.trans (hl.1 a b))
   funext i j
-  rw [positions K hk i j, positions L hl i j, d, off]
+  rw [positions K hk i j, positions L hl i j, d, off]</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part5">Next &#8594;</a></div></section><section id="part5"><p class="meta">A12 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>5. Separating the constant direction</h1>
+<p>The counting model makes every contribution visible. It hides cancellation. To study a column with one positive entry and one negative entry we now allow integer weights. Integers are enough to see both the benefit of subtraction and a new difficulty, namely division by the number of flags.</p>
+<p>Write mass for the sum of the three weights. Let N be the neighbor operator. At a given flag it returns the sum of the weights at the other two. This is the integer version of using the off-diagonal table T from Chapter 3. A constant column gives the same weight to each point.</p>
+<pre><code>abbrev Weights := X → Int
+
+def mass (w : Weights) := w a + w b + w c
+
+def N (w : Weights) : Weights
+  | a =&gt; w b + w c
+  | b =&gt; w a + w c
+  | c =&gt; w a + w b</code></pre>
+<p><strong>Theorem 5.1 · Two kinds of response.</strong> The neighbor operator doubles a column exactly when it is constant. It negates a column exactly when its mass is zero.</p>
+<p><strong>Proof.</strong> At each point the neighbor sum plus the weight at that point is the total mass. This follows by rearranging the three terms. If all outputs are doubled inputs, the mass is three times each input. Equal triples of integers have equal entries, so the column is constant. Conversely two neighbors of the same weight contribute twice that weight. For the second assertion the displayed sum is zero at every point precisely when the neighbor sum is the negative of the weight. Reading it at a single point suffices to recover zero mass.</p>
+<pre><code>theorem responses (w : Weights) :
+    ((∀ i, N w i = 2 * w i) ↔ ∃ k, ∀ i, w i = k) ∧
+    ((∀ i, N w i = -w i) ↔ mass w = 0) := by
+  have balance (i : X) : N w i + w i = mass w := by
+    cases i &lt;;&gt; simp only [N, mass] &lt;;&gt; omega
+  constructor
+  · constructor
+    · intro h
+      refine ⟨w a, ?_⟩
+      intro i
+      have atA := balance a
+      have atI := balance i
+      rw [h] at atA atI
+      omega
+    · rintro ⟨k,h⟩ i
+      cases i &lt;;&gt; simp only [N, h] &lt;;&gt; omega
+  · constructor
+    · intro h
+      have atA := balance a
+      rw [h] at atA
+      omega
+    · intro h i
+      have atI := balance i
+      omega</code></pre>
+<h2>Which columns split?</h2>
+<p>A splitting means expressing w at every point as the same integer k plus a residual column of mass zero. The residual should capture the fluctuations. The requirement that k be an integer is deliberate.</p>
+<pre><code>def Splits (w : Weights) : Prop :=
+  ∃ (k : Int) (r : Weights), mass r = 0 ∧ ∀ i, w i = k + r i</code></pre>
+<p><strong>Theorem 5.2 · The divisibility criterion.</strong> A splitting exists exactly when the mass is three times some integer.</p>
+<p><strong>Proof.</strong> Add the decomposition at a, b and c. The constant contributes three copies of k and the residual contributes zero. Conversely choose k with three times k equal to the mass. Subtract k from each weight to obtain the residual. Its mass is the old mass minus three copies of k, hence zero. Adding k back recovers w point by point.</p>
+<pre><code>theorem criterion (w : Weights) : Splits w ↔ ∃ k : Int, mass w = 3 * k := by
+  constructor
+  · rintro ⟨k,r,zero,h⟩
+    refine ⟨k, ?_⟩
+    unfold mass at *
+    rw [h,h,h]
+    omega
+  · rintro ⟨k,h⟩
+    refine ⟨k,fun i =&gt; w i - k,?_,?_⟩
+    · simp only [mass] at *
+      omega
+    · intro i
+      change w i = k + (w i - k)
+      omega</code></pre>
+<p><strong>Exercise 5.3 · A failed projection.</strong> Give a column that does not split, then show that tripling any integer column always gives one that splits.</p>
+<p><strong>Solution.</strong> Concentrate one unit at a. Its mass is one, which lies strictly between the consecutive multiples zero and three. The criterion excludes a splitting. In contrast, adding three copies of any column triples its mass by distributivity. In the criterion take the original mass as the new constant weight. Thus the factor three has a concrete origin in the size of the flag space.</p>
+<pre><code>theorem obstruction :
+    (∃ w, ¬ Splits w) ∧ ∀ w : Weights, Splits (fun i =&gt; 3 * w i) := by
+  constructor
+  · refine ⟨fun i =&gt; if i = a then 1 else 0, ?_⟩
+    rw [criterion]
+    rintro ⟨k,h⟩
+    simp [mass] at h
+    omega
+  · intro w
+    rw [criterion]
+    refine ⟨mass w, ?_⟩
+    simp only [mass]
+    omega
 
 end A12</code></pre>
 <div class="end"><a href="#contents">Contents</a></div></section></body></html>

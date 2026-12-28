@@ -1,0 +1,25 @@
+{
+  "code": "F23",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 14,
+  "chapters": 5,
+  "starts": {
+    "Univalent Foundations": 3,
+    "1. Moving between fibers": 4,
+    "2. A loop and a swap": 6,
+    "3. Keeping track of a point": 8,
+    "4. An identity principle for predicates": 10,
+    "5. When every fiber is contractible": 12
+  },
+  "pdf_internal_links": 19,
+  "solved_exercises": 5,
+  "lean_theorems": 13,
+  "sha256": {
+    "F23.lean": "3d93589d914dc77e1f4e5c9a10b45cc6c58e7d00c875e02f46fb460cee130312",
+    "audit.json": "41d88d7d1a6ebf4220f2358a40a01c44f68db273e8a4b2d43157990985773783",
+    "F23.pdf": "dda7d5d065aaeb6cdc8bd11d692ae10d2c358ff7f5af13a4c4964b5c1fc75573",
+    "F23.epub": "52e6c290cd77b556da7b0dd2ccfe0c0ef435da5e94d5ac3f58ed8a8d9678c2ae",
+    "F23.html": "3e8d6d6808f6158fa4e2f6d1262b00cb0f11fd240ad398f375a6563a9e17a5c1"
+  }
+}

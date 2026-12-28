@@ -1,0 +1,41 @@
+{
+  "source_sha256": "2ab345e5dc198bea3a1f9514e61759448c5362eaa449bef9e8aebb41202bade8",
+  "lean": "4.36.0",
+  "theorems": 13,
+  "dependencies": {
+    "A12.positions": [
+      "propext"
+    ],
+    "A12.realize": [],
+    "A12.shortLine": [],
+    "A12.coordinates": [],
+    "A12.actions": [],
+    "A12.closed": [
+      "propext"
+    ],
+    "A12.quadratic": [],
+    "A12.readEntry": [
+      "propext"
+    ],
+    "A12.correspondence": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.hearing": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.responses": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.criterion": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.obstruction": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

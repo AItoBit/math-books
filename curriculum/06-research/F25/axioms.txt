@@ -1,0 +1,16 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2bab53fecca36ea3b98f8f8149104d32666df49a08be94b321e58ee497c73e32
+Checked declarations: 13
+'F25.pentagon' depends on axioms: [Quot.sound]
+'F25.triangle' depends on axioms: [Quot.sound]
+'F25.rigidity' does not depend on any axioms
+'F25.noPartners' does not depend on any axioms
+'F25.table' depends on axioms: [propext]
+'F25.associative' depends on axioms: [propext]
+'F25.recurrence' depends on axioms: [propext]
+'F25.change' depends on axioms: [propext]
+'F25.fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.cancelOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.dimensionEquation' depends on axioms: [propext]
+'F25.noDimension' depends on axioms: [propext, Quot.sound]
+'F25.zeroCase' depends on axioms: [propext]

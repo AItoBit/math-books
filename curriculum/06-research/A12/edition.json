@@ -1,0 +1,25 @@
+{
+  "code": "A12",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 16,
+  "chapters": 5,
+  "starts": {
+    "Geometric Representation Theory": 3,
+    "1. What survives relabeling?": 4,
+    "2. The three flags": 6,
+    "3. Counting intermediate flags": 9,
+    "4. From a table to an operator": 11,
+    "5. Separating the constant direction": 14
+  },
+  "pdf_internal_links": 21,
+  "solved_exercises": 5,
+  "lean_theorems": 13,
+  "sha256": {
+    "A12.lean": "2ab345e5dc198bea3a1f9514e61759448c5362eaa449bef9e8aebb41202bade8",
+    "audit.json": "73999f01038681ffd5e597316c1683f5df13dc4d89fe6496d495c309e34ecd4e",
+    "A12.pdf": "af90b425ffc72b25c80166028ad346925186808f7967c339896d91107d33a458",
+    "A12.epub": "c15849472385f98329d7b381300626cdcc4d47b6669b74f1a0cce521472f9616",
+    "A12.html": "d58eb7d928a32d545a4c2cba19370f99f1ae75ab7964e431ee8a1d20a781ec50"
+  }
+}

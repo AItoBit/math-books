@@ -1,0 +1,60 @@
+{
+  "source_sha256": "ab134d554849d503a0f656be59547ddcca2e6676bf11d07456abe59e73769ffd",
+  "lean": "4.36.0",
+  "theorems": 13,
+  "dependencies": {
+    "F22.movable": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.defeat": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.endpoints": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.budget": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.elapsed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.safe": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.tight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.resolution": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.tolerance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.alarm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.staggered": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.splitQuiet": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.synchronize": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -475,6 +475,17 @@ class LinkCheck(HTMLParser):
             raise ValueError(f"Broken reference {dest} from {self.path}")
 
 
+def stage_shelf(out, volumes):
+    """Publish both landing pages before checking the research readers' return links."""
+    shelf_dir = out / "read"
+    plan = shelf_dir / "curriculum" / "index.html"
+    write(plan, curriculum.render(ROOT, volumes, slug))
+    research = research_reader.catalogue(ROOT)
+    write(shelf_dir / "index.html", shelf(volumes, curriculum.graduate_editions(ROOT), research))
+    research_reader.stage(ROOT, out, research)
+    LinkCheck(plan)
+
+
 def build(out: Path, books: dict):
     """Use only the staged Verso outputs, so the two editions stay in sync."""
     volumes = catalogue(ROOT)
@@ -555,12 +566,7 @@ def build(out: Path, books: dict):
             if z.testzip() or z.read("mimetype") != b"application/epub+zip":
                 raise ValueError(f"Unreadable EPUB for {module}")
         edition_link(origin, f"read/{slug(module)}/", "Read by chapter")
-    plan = shelf_dir / "curriculum" / "index.html"
-    write(plan, curriculum.render(ROOT, volumes, slug))
-    research = research_reader.catalogue(ROOT)
-    research_reader.stage(ROOT, out, research)
-    write(shelf_dir / "index.html", shelf(volumes, curriculum.graduate_editions(ROOT), research))
-    LinkCheck(plan)
+    stage_shelf(out, volumes)
     edition_link(out / "index.html", "read/", "Browse the illustrated library")
     for path in [shelf_dir / "index.html", *pages]:
         LinkCheck(path)

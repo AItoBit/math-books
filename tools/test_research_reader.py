@@ -17,15 +17,16 @@ ROOT = library.ROOT
 def render_fixture(out, books):
     """Stub only the native Verso outputs. CI builds and checks the real pages."""
     library.write(out / "index.html", "<h1>Math Books</h1>")
-    library.write(out / "read/index.html", "<h1>Reader</h1>")
-    library.write(out / "read/curriculum/index.html", "<h1>Curriculum</h1>")
     for book in books:
         library.write(out / "MathBooks/Research" / book["module"] / "index.html", "<h1>Test</h1>")
     shutil.copytree(ROOT / "web/library", out / "read/assets", dirs_exist_ok=True)
     library.write(out / "read/assets/mark.svg", library.ICON)
     for name in ("books.css", "reader.js"):
         shutil.copyfile(ROOT / "web" / name, out / name)
-    research.stage(ROOT, out, books)
+    courses = library.catalogue(ROOT)
+    for book in courses:
+        book["length"] = book["pages"][-1]
+    library.stage_shelf(out, courses)
 
 
 class ResearchTests(unittest.TestCase):
@@ -40,6 +41,9 @@ class ResearchTests(unittest.TestCase):
             codes = [b["module"] for b in self.books]
             self.assertEqual(codes[:12], [f"F{i}" for i in range(15, 26)] + ["A12"])
             self.assertEqual(len(codes), len(set(codes)))
+            home = (out / "read/index.html").read_text()
+            self.assertEqual(re.findall(r'data-year="research" data-book="([^"]+)"', home), codes)
+            self.assertIn('href="research/"', home)
             shelf = (out / "read/research/index.html").read_text()
             self.assertEqual(re.findall(r'data-book="([^"]+)"', shelf), codes)
             for book in self.books:

@@ -9,6 +9,13 @@ import re
 GRADUATE_MODULES = {"ModelTheory": "F8-model-theory", "ModelTheoryCourse": "F8-model-theory/edition"}
 
 
+# Chapter previews are linked from the Verso landing page.
+PREVIEW_MODULES = {
+    "Proofs": "F1/Proofs-Chapter-1",
+    "UndergraduateLogic": "F2/Logic",
+}
+
+
 # The cover title and introduction are editorial. All navigational metadata
 # comes from the same material as the printed books and the Verso edition.
 _COVERS = {
@@ -274,6 +281,11 @@ def catalogue(root: Path) -> list[dict]:
             "README.md", "ModelTheory.pdf", "ModelTheory.epub"
         )):
             raise ValueError(f"Incomplete graduate volume {module}")
+        sources.remove(module)
+    for module, path in PREVIEW_MODULES.items():
+        preview = root / "curriculum" / "04-undergraduate" / path
+        if module not in sources or not all(preview.with_suffix(ext).is_file() for ext in (".pdf", ".epub")):
+            raise ValueError(f"Incomplete undergraduate preview {module}")
         sources.remove(module)
     if sorted(modules) != sorted(sources):
         raise ValueError("Each Lean volume needs exactly one linked README entry")

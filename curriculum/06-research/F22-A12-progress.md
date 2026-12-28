@@ -8,7 +8,7 @@ These five manuscripts are in development. Page counts include the cover and con
 | --- | --- | --- | ---: | --- | --- | ---: |
 | F22 | [Proof Mining](F22/) | Draft | 15 / 350 | [Source](../../MathBooks/Research/F22.lean) | [PDF](F22/F22.pdf) · [EPUB](F22/F22.epub) · [Verso](F22/F22.lean) | [13](F22/proofs.md) |
 | F23 | [Univalent Foundations](F23/) | Draft | 14 / 400 | [Source](../../MathBooks/Research/F23.lean) | [PDF](F23/F23.pdf) · [EPUB](F23/F23.epub) · [Verso](F23/F23.lean) | [13](F23/proofs.md) |
-| F24 | [Large-Scale Formalization](F24/) | Draft | 15 / 400 | [Source](../../MathBooks/Research/F24.lean) | [PDF](F24/F24.pdf) · [EPUB](F24/F24.epub) · [Verso](F24/F24.lean) | [13](F24/proofs.md) |
+| F24 | [Large-Scale Formalization](F24/) | Draft | 400 / 400 | [Source](../../MathBooks/Research/F24.lean) | [PDF](F24/F24.pdf) · [EPUB](F24/F24.epub) · [Verso](F24/F24.lean) | [407](F24/proofs.md) |
 | F25 | [Tensor Categories](F25/) | Draft | 13 / 400 | [Source](../../MathBooks/Research/F25.lean) | [PDF](F25/F25.pdf) · [EPUB](F25/F25.epub) · [Verso](F25/F25.lean) | [13](F25/proofs.md) |
 | A12 | [Geometric Representation Theory](A12/) | Draft | 16 / 450 | [Source](../../MathBooks/Research/A12.lean) | [PDF](A12/A12.pdf) · [EPUB](A12/A12.epub) · [Verso](A12/A12.lean) | [13](A12/proofs.md) |
 
@@ -16,7 +16,7 @@ These five manuscripts are in development. Page counts include the cover and con
 
 - **F22** The finite search argument covers discrete falling sequences. General metric estimates and proof interpretations remain open editorial work.
 - **F23** The native equality experiment identifies a limitation of the ambient theory. A semantics for higher paths and a treatment of univalent universes are still outstanding.
-- **F24** The dependency model is conditional on a local contract. Connecting it to real elaborator traces and library-scale case studies remains to be done.
+- **F24** Chapters 18 and 90–92 now include a measured term graph and a reproducible Lake experiment. The comparison contract is conditional. Independent review of prose, proof correspondence and transfer to larger projects remains open.
 - **F25** The product model and multiplicity calculations do not give a construction of a linear tensor category. Coherence in general and the realization problem remain.
 - **A12** The incidence calculation treats a finite flag space. The geometric constructions with sheaves and larger flag varieties are still to come.
 

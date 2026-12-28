@@ -27,9 +27,10 @@ def index(src, audit, chapters):
             name = proof.split()[1]
             qualified = code+"."+name
             found.append(qualified)
-            start = src.index("theorem "+name)
+            declaration = re.compile(r"^theorem " + re.escape(name) + r"(?=\s|$)", re.M)
+            start = declaration.search(src).start()
             line = src[:start].count("\n")+1
-            where = [p+1 for p,s in enumerate(pages) if "theorem "+name in s]
+            where = [p+1 for p,s in enumerate(pages) if declaration.search(s)]
             assert len(where)==1, name
             sig = proof.split(" := by",1)[0]
             lines += [f"## {label}", "", statement.strip(), "",
@@ -48,5 +49,5 @@ def index(src, audit, chapters):
             lines += [""]
     assert found==list(audit["dependencies"])
     assert len(found)==len(re.findall(r"(?m)^\*\*(?:Proof|Solution)\.\*\*",src))
-    Path("proofs.md").write_text("\n".join(lines))
+    Path("proofs.md").write_text("\n".join(lines).rstrip()+"\n", newline="\n")
     return exercises

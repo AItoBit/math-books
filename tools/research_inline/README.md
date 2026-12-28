@@ -20,4 +20,20 @@ Run in a clean checkout. Edit only the corresponding manuscript under `MathBooks
 
 Each marked claim must have an English argument followed by one named theorem in order. Local proof steps are listed under their parent declaration. The auditor accepts only the standard dependencies propext, Classical.choice and Quot.sound. The PDF check compares body text and code in chapter order after whitespace normalization, verifies page bounds, destinations and bookmarks, and measures actual length. The EPUB check parses XML, resolves file references, checks the spine and compares every paragraph and complete code block against the source. HTML blocks are checked in the same pass.
 
-These checks are designed for this collection's markup. They cannot certify the interpretation of prose or find every unmarked mathematical claim. Those require editorial review. None of the five drafts meets its target length. Do not release them from this build.
+These checks are designed for this collection's markup. They cannot certify the interpretation of prose or find every unmarked mathematical claim. Those require editorial review. The F24 working edition meets its page goal. Review status is recorded per volume.
+
+## F24 · Large-Scale Formalization
+
+From the root of an LF checkout with Lean 4.36.0 on PATH and the fonts and Python packages above, run the following. Use Python 3.10 or later and set PYTHONUTF8=1 on Windows.
+
+```sh
+python tools/research_inline/build.py F24
+cd curriculum/06-research/F24
+epubcheck F24.epub
+python trace.py > regenerated.tsv
+diff -u references.tsv regenerated.tsv
+```
+
+EPUBCheck is a separate validation step. The renderer uses ReportLab and the book's own Verso paragraphs, Lean declarations and figure captions. Each figure is keyed by chapter in [f24_figures.json](f24_figures.json). The geometry in [diagrams.py](diagrams.py) is shared between print and SVG. Native Verso contains the textual descriptions. The Python build also compares the ordered text and code blocks across reading formats. The optional trace uses an additional inspection import in memory. The original proof audit runs without it.
+
+The repository site is built with `python tools/build.py` from a full checkout. It adds the research sources temporarily via `tools/research_reader.py` for the native Verso build. For a separate small project, follow the [Lake lab](../../curriculum/06-research/F24/Lab/README.md).

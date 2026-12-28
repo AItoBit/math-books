@@ -1,0 +1,174 @@
+{
+ "1": [
+  "Reading an edge",
+  "A change at the definition can reach the final proof by two different intermediate results. Arrows point from a prerequisite to a user throughout this picture.",
+  "diamond",
+  "Definition",
+  "Lemma A",
+  "Lemma B",
+  "Final proof"
+ ],
+ "5": [
+  "Switching graphs",
+  "Reading left to right gives the history missing from both individual analyses of Exercise 5.3. Each edge label names the graph that contributed it.",
+  "chain",
+  "0",
+  "1",
+  "2",
+  "first graph",
+  "second graph"
+ ],
+ "8": [
+  "Projection to files",
+  "An edge from a user to its prerequisite induces an import between their files. Both vertical arrows apply the file assignment.",
+  "square",
+  "user x",
+  "input y",
+  "file of x",
+  "file of y",
+  "uses",
+  "file",
+  "file",
+  "imports"
+ ],
+ "17": [
+  "Two routes to the target",
+  "An edit goes from zero to three along either branch. A checked comparison at one interrupts only the upper branch.",
+  "diamond",
+  "0",
+  "1",
+  "2",
+  "3"
+ ],
+ "18": [
+  "A proof with two inputs",
+  "The two chains of direct proof references share their last user. Here the arrows run from a result to its client.",
+  "join",
+  "least",
+  "boundary",
+  "simulate",
+  "reuse",
+  "conservative"
+ ],
+ "28": [
+  "Changing carrier",
+  "Writing a closed computation in the new coordinates requires a conversion of the argument and a conversion of the result. Here T is the new predicate and f maps old values to new ones.",
+  "square",
+  "T",
+  "pullback T",
+  "new closure",
+  "old closure",
+  "pull back by f",
+  "close",
+  "close",
+  "pull back by f"
+ ],
+ "38": [
+  "The reification obligation",
+  "The left and right terms must be connected to evaluations of the actual syntax trees before equality of those evaluations proves the desired goal.",
+  "square",
+  "left term",
+  "right term",
+  "eval s",
+  "eval t",
+  "goal",
+  "identify",
+  "identify",
+  "proved equality"
+ ],
+ "47": [
+  "A new local binding",
+  "The same old values remain accessible one place farther down the table. The saved value enters at the front.",
+  "push",
+  "v 0",
+  "v 1",
+  "v 2",
+  "saved"
+ ],
+ "59": [
+  "Stability of the decisions",
+  "The two routes through the square apply the same two jobs in reverse orders. Its lower right corner can be given a single name once the hypotheses of Theorem 59.3 hold.",
+  "square",
+  "e",
+  "after i",
+  "after j",
+  "common result",
+  "run i",
+  "run j",
+  "run j",
+  "run i"
+ ],
+ "68": [
+  "Two inherited operations",
+  "Starting with the plan, one can extract a stepping operation through either refinement. The type of the answer alone cannot decide whether the two values agree.",
+  "diamond",
+  "DiaPlan",
+  "DiaFaithful",
+  "DiaGrowing",
+  "DiaStep"
+ ],
+ "74": [
+  "Overlapping deletions",
+  "At a single key the newest element is on the left. Removing either superseded value first still permits a common result.",
+  "diamond",
+  "[a, b, c]",
+  "[a, c]",
+  "[a, b]",
+  "[a]"
+ ],
+ "78": [
+  "Translation of a product",
+  "The lower product takes the upgraded arguments in reverse order. Dropping this reversal changes the action on a client.",
+  "square",
+  "(f, g)",
+  "old product",
+  "(new g, new f)",
+  "new product",
+  "compose",
+  "swap",
+  "upgrade",
+  "compose"
+ ],
+ "82": [
+  "One period",
+  "The same space occurs in all three positions. Applying both differentials in succession gives zero, which places boundaries among cycles.",
+  "chain",
+  "X",
+  "X",
+  "X",
+  "d",
+  "d"
+ ],
+ "84": [
+  "Descending a map",
+  "Moving down takes a cycle to its class. Equality of the two routes is the computation rule that clients should use.",
+  "square",
+  "cycles of C",
+  "cycles of B",
+  "H of C",
+  "H of B",
+  "onCycles f",
+  "class",
+  "class",
+  "onH f"
+ ],
+ "88": [
+  "Two round trips",
+  "The thin round trip is strict on bits. The wide round trip becomes the identity on classes by a homotopy.",
+  "chain",
+  "wide",
+  "thin",
+  "wide",
+  "compress",
+  "decode"
+ ],
+ "90": [
+  "An import diamond",
+  "Follow the arrows from the root to its imports. Both branches read the step module. The repeated prefix F24Lab is suppressed on the three imported names.",
+  "diamond",
+  "F24Lab",
+  "Twice",
+  "Pair",
+  "Step"
+ ]
+}

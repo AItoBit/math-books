@@ -1,0 +1,6 @@
+name = "f24-lab"
+defaultTargets = ["F24Lab"]
+
+[[lean_lib]]
+name = "F24Lab"
+leanOptions = { warningAsError = true }

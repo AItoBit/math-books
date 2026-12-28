@@ -69,8 +69,95 @@ theorem eliminateInterval {A : Type} (r : A → A → Prop)
 
 **Solution.** Expand a failed strict comparison into equality or the reverse comparison. Similarly replace a disequality by the two possible strict comparisons. Remove reflexive comparisons according to their truth value. Each remaining conjunction either specifies the new point by an equality, in which case substitute that value throughout, or gives finitely many strict upper and lower bounds. Conditions that omit the new variable can be kept unchanged.
 
-When both lists are nonempty require every lower bound to be below every upper bound. These finitely many comparisons suffice by taking a greatest lower entry and a least upper entry and using density. A single nonempty list is handled by the absence of endpoints. With both lists empty use nonemptiness. The resulting disjunction is quantifier-free. Negation converts universal quantification to the existential case. Induction from the innermost binder eliminates all quantifiers. The code above proves the two-lower-bound step of this written argument.
+When both lists are nonempty require every lower bound to be below every upper bound. These finitely many comparisons suffice by taking a greatest lower entry and a least upper entry and using density. A single nonempty list is handled by the absence of endpoints. With both lists empty use nonemptiness. The resulting disjunction is quantifier-free. Negation converts universal quantification to the existential case. Induction from the innermost binder eliminates all quantifiers. The next result formalizes the finite two-sided case. The other cases in this solution explain how that result fits into elimination for the full order language.
 
+## From two inequalities to arbitrarily many
+
+The choice of witness should be uniform in the length of the lists. In the rational order, require a point above 1, 3 and 2 and below 9 and 5. The tightest lower bound is 3 and the tightest upper bound is 5, so 4 works. Repetitions change neither conclusion. A list is useful here because a formula can repeat a parameter and because we can prove statements about lists by induction.
+
+Write r for the strict comparison and use the relation x ≤ y defined by x = y or r x y. Transitivity of r gives transitivity of this auxiliary relation. Totality says that for any two elements at least one dominates the other. In a nonempty list a maximum can be chosen from the entries themselves. To see this, start with the head as the maximum of a singleton. If the tail is nonempty, compare the head with a maximum of the tail. When the head dominates that maximum, transitivity makes the head dominate every tail entry. Otherwise the tail maximum dominates the entire list. The same argument in the reversed relation finds a minimum.
+
+**Theorem.** Given two nonempty lists of strict lower and upper bounds, a common witness exists exactly when every lower entry precedes every upper entry.
+
+**Proof.** Transitivity through a witness gives each requested comparison. In the reverse direction take a maximum lower entry and a minimum upper entry. Both are drawn from their own lists, so the comparisons give a strict inequality between them. Density supplies a point between these two selected entries. Every lower entry either equals the maximum or lies strictly before it. In the latter case use transitivity to reach the witness. Every upper entry either equals the minimum or lies strictly after it, so the same reasoning applies on that side.
+
+**Exercise.** Explain why replacing strict pairwise comparisons by weak ones is insufficient, even when neither list is empty and the order is dense.
+
+**Solution.** Use the singleton list containing 0 on both sides. Their weak comparison holds by equality. A strict witness would satisfy 0 < z < 0 and transitivity would give 0 < 0, contradicting irreflexivity.
+
+The Lean proof isolates the list argument from order theory. The helper only needs a transitive, total relation and returns an entry together with the evidence that it dominates the list. In the theorem we use it once for the weak comparison and once for its reverse.
+-/
+
+theorem listDominatingEntry {A : Type} (le : A → A → Prop)
+    (trans : ∀ x y z, le x y → le y z → le x z)
+    (total : ∀ x y, le x y ∨ le y x) (head : A) (tail : List A) :
+    ∃ m, m ∈ head :: tail ∧ ∀ a ∈ head :: tail, le a m := by
+  induction tail generalizing head with
+  | nil =>
+    have reflexive : le head head := (total head head).elim id id
+    refine ⟨head, List.mem_cons_self, ?_⟩
+    intro a ha
+    have same : a = head := List.mem_singleton.mp ha
+    simpa [same] using reflexive
+  | cons next rest ih =>
+    obtain ⟨m, hm, dominates⟩ := ih next
+    rcases total head m with h | h
+    · refine ⟨m, List.mem_cons_of_mem _ hm, ?_⟩
+      intro a ha
+      rcases List.mem_cons.mp ha with eq | mem
+      · simpa [eq] using h
+      · exact dominates a mem
+    · refine ⟨head, List.mem_cons_self, ?_⟩
+      intro a ha
+      rcases List.mem_cons.mp ha with eq | mem
+      · subst a
+        exact (total head head).elim id id
+      · exact trans a m head (dominates a mem) h
+
+theorem eliminateFiniteInterval {A : Type} (r : A → A → Prop)
+    (step : ∀ x y z, r x y → r y z → r x z)
+    (linear : ∀ x y, r x y ∨ x = y ∨ r y x)
+    (dense : ∀ x y, r x y → ∃ z, r x z ∧ r z y)
+    (lo hi : A) (lower upper : List A) :
+    (∃ z, (∀ a ∈ lo :: lower, r a z) ∧
+      (∀ b ∈ hi :: upper, r z b)) ↔
+    (∀ a ∈ lo :: lower, ∀ b ∈ hi :: upper, r a b) := by
+  let weak := fun x y => (x : A) = y ∨ r x y
+  have weakTrans : ∀ x y z, weak x y → weak y z → weak x z := by
+    intro x y z hxy hyz
+    rcases hxy with eq | hxy
+    · cases eq
+      exact hyz
+    rcases hyz with eq | hyz
+    · cases eq
+      exact Or.inr hxy
+    · exact Or.inr (step x y z hxy hyz)
+  have weakTotal : ∀ x y, weak x y ∨ weak y x := by
+    intro x y
+    rcases linear x y with xy | eq | yx
+    · exact Or.inl (Or.inr xy)
+    · exact Or.inl (Or.inl eq)
+    · exact Or.inr (Or.inr yx)
+  constructor
+  · rintro ⟨z, left, right⟩ a ha b hb
+    exact step a z b (left a ha) (right b hb)
+  · intro comparisons
+    obtain ⟨a, ha, greatest⟩ := listDominatingEntry weak weakTrans weakTotal lo lower
+    obtain ⟨b, hb, least⟩ := listDominatingEntry (fun x y => weak y x)
+      (fun x y z hxy hyz => weakTrans z y x hyz hxy)
+      (fun x y => (weakTotal x y).symm) hi upper
+    obtain ⟨z, left, right⟩ := dense a b (comparisons a ha b hb)
+    refine ⟨z, ?_, ?_⟩
+    · intro x hx
+      rcases greatest x hx with eq | lt
+      · simpa [eq] using left
+      · exact step x a z lt left
+    · intro y hy
+      rcases least y hy with eq | lt
+      · simpa [eq] using right
+      · exact step z b y right lt
+
+/-!
 ## Types, saturation and counting
 
 A complete one-type records the formulas in one variable, with parameters from a fixed set, true of a possible element in an elementary extension. Two elements have the same type if every such test agrees. A type is realized in a given structure if one of its elements passes exactly the recorded tests. In a saturated structure, types over small parameter sets have realizations already inside it. More precisely, for an infinite cardinal κ, one calls a structure κ-saturated when it realizes every complete one-type over subsets of size less than κ.

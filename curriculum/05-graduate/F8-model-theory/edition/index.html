@@ -987,7 +987,74 @@ theorem finiteEvidence {M I : Type} (req : I → M → Prop) (goal : M → Prop)
       obtain ⟨z, hz, hc⟩ := dense a c ha
       exact ⟨z, hz, hz, hc⟩
     · obtain ⟨z, hz, hc⟩ := dense a c ha
-      exact ⟨z, hz, step b a z h hz, hc⟩</code></pre></details><p><strong>Exercise.</strong> Eliminate one existential quantifier in an arbitrary formula of the pure strict order language, assuming the inner formula has no quantifiers.</p><p><strong>Hint.</strong> Put the Boolean combination in disjunctive normal form and distribute the quantifier across its finite disjunction.</p><p><strong>Solution.</strong> Expand a failed strict comparison into equality or the reverse comparison. Similarly replace a disequality by the two possible strict comparisons. Remove reflexive comparisons according to their truth value. Each remaining conjunction either specifies the new point by an equality, in which case substitute that value throughout, or gives finitely many strict upper and lower bounds. Conditions that omit the new variable can be kept unchanged.</p><p>When both lists are nonempty require every lower bound to be below every upper bound. These finitely many comparisons suffice by taking a greatest lower entry and a least upper entry and using density. A single nonempty list is handled by the absence of endpoints. With both lists empty use nonemptiness. The resulting disjunction is quantifier-free. Negation converts universal quantification to the existential case. Induction from the innermost binder eliminates all quantifiers. The code above proves the two-lower-bound step of this written argument.</p><h2>Types, saturation and counting</h2><p>A complete one-type records the formulas in one variable, with parameters from a fixed set, true of a possible element in an elementary extension. Two elements have the same type if every such test agrees. A type is realized in a given structure if one of its elements passes exactly the recorded tests. In a saturated structure, types over small parameter sets have realizations already inside it. More precisely, for an infinite cardinal κ, one calls a structure κ-saturated when it realizes every complete one-type over subsets of size less than κ.</p><p>In the rationals the infinitely many conditions saying that the new element exceeds each integer are finitely satisfiable. No rational realizes them. By compactness with the elementary diagram there is an elementary extension containing such an element. The set of integer parameters is countable. This example obstructs saturation over countable parameter sets, while saying nothing against saturation over finite sets.</p><p><strong>Counting principle.</strong> Suppose every profile in a family has a witness. If two profiles receive the same witness, then they agree at each test, since a test has one truth value at that witness. Extensionality makes the profiles equal. The lemma below concerns a chosen realization map. Asking whether such a map exists is a separate mathematical problem.</p><details class="lean"><summary>Lean 4</summary><pre><code>theorem distinctProfiles {M I P : Type} (truth : I → M → Prop)
+      exact ⟨z, hz, step b a z h hz, hc⟩</code></pre></details><p><strong>Exercise.</strong> Eliminate one existential quantifier in an arbitrary formula of the pure strict order language, assuming the inner formula has no quantifiers.</p><p><strong>Hint.</strong> Put the Boolean combination in disjunctive normal form and distribute the quantifier across its finite disjunction.</p><p><strong>Solution.</strong> Expand a failed strict comparison into equality or the reverse comparison. Similarly replace a disequality by the two possible strict comparisons. Remove reflexive comparisons according to their truth value. Each remaining conjunction either specifies the new point by an equality, in which case substitute that value throughout, or gives finitely many strict upper and lower bounds. Conditions that omit the new variable can be kept unchanged.</p><p>When both lists are nonempty require every lower bound to be below every upper bound. These finitely many comparisons suffice by taking a greatest lower entry and a least upper entry and using density. A single nonempty list is handled by the absence of endpoints. With both lists empty use nonemptiness. The resulting disjunction is quantifier-free. Negation converts universal quantification to the existential case. Induction from the innermost binder eliminates all quantifiers. The next result formalizes the finite two-sided case. The other cases in this solution explain how that result fits into elimination for the full order language.</p><h2>From two inequalities to arbitrarily many</h2><p>The choice of witness should be uniform in the length of the lists. In the rational order, require a point above 1, 3 and 2 and below 9 and 5. The tightest lower bound is 3 and the tightest upper bound is 5, so 4 works. Repetitions change neither conclusion. A list is useful here because a formula can repeat a parameter and because we can prove statements about lists by induction.</p><p>Write r for the strict comparison and use the relation x ≤ y defined by x = y or r x y. Transitivity of r gives transitivity of this auxiliary relation. Totality says that for any two elements at least one dominates the other. In a nonempty list a maximum can be chosen from the entries themselves. To see this, start with the head as the maximum of a singleton. If the tail is nonempty, compare the head with a maximum of the tail. When the head dominates that maximum, transitivity makes the head dominate every tail entry. Otherwise the tail maximum dominates the entire list. The same argument in the reversed relation finds a minimum.</p><p><strong>Theorem.</strong> Given two nonempty lists of strict lower and upper bounds, a common witness exists exactly when every lower entry precedes every upper entry.</p><p><strong>Proof.</strong> Transitivity through a witness gives each requested comparison. In the reverse direction take a maximum lower entry and a minimum upper entry. Both are drawn from their own lists, so the comparisons give a strict inequality between them. Density supplies a point between these two selected entries. Every lower entry either equals the maximum or lies strictly before it. In the latter case use transitivity to reach the witness. Every upper entry either equals the minimum or lies strictly after it, so the same reasoning applies on that side.</p><p><strong>Exercise.</strong> Explain why replacing strict pairwise comparisons by weak ones is insufficient, even when neither list is empty and the order is dense.</p><p><strong>Solution.</strong> Use the singleton list containing 0 on both sides. Their weak comparison holds by equality. A strict witness would satisfy 0 &lt; z &lt; 0 and transitivity would give 0 &lt; 0, contradicting irreflexivity.</p><p>The Lean proof isolates the list argument from order theory. The helper only needs a transitive, total relation and returns an entry together with the evidence that it dominates the list. In the theorem we use it once for the weak comparison and once for its reverse.</p><details class="lean"><summary>Lean 4</summary><pre><code>theorem listDominatingEntry {A : Type} (le : A → A → Prop)
+    (trans : ∀ x y z, le x y → le y z → le x z)
+    (total : ∀ x y, le x y ∨ le y x) (head : A) (tail : List A) :
+    ∃ m, m ∈ head :: tail ∧ ∀ a ∈ head :: tail, le a m := by
+  induction tail generalizing head with
+  | nil =&gt;
+    have reflexive : le head head := (total head head).elim id id
+    refine ⟨head, List.mem_cons_self, ?_⟩
+    intro a ha
+    have same : a = head := List.mem_singleton.mp ha
+    simpa [same] using reflexive
+  | cons next rest ih =&gt;
+    obtain ⟨m, hm, dominates⟩ := ih next
+    rcases total head m with h | h
+    · refine ⟨m, List.mem_cons_of_mem _ hm, ?_⟩
+      intro a ha
+      rcases List.mem_cons.mp ha with eq | mem
+      · simpa [eq] using h
+      · exact dominates a mem
+    · refine ⟨head, List.mem_cons_self, ?_⟩
+      intro a ha
+      rcases List.mem_cons.mp ha with eq | mem
+      · subst a
+        exact (total head head).elim id id
+      · exact trans a m head (dominates a mem) h
+
+theorem eliminateFiniteInterval {A : Type} (r : A → A → Prop)
+    (step : ∀ x y z, r x y → r y z → r x z)
+    (linear : ∀ x y, r x y ∨ x = y ∨ r y x)
+    (dense : ∀ x y, r x y → ∃ z, r x z ∧ r z y)
+    (lo hi : A) (lower upper : List A) :
+    (∃ z, (∀ a ∈ lo :: lower, r a z) ∧
+      (∀ b ∈ hi :: upper, r z b)) ↔
+    (∀ a ∈ lo :: lower, ∀ b ∈ hi :: upper, r a b) := by
+  let weak := fun x y =&gt; (x : A) = y ∨ r x y
+  have weakTrans : ∀ x y z, weak x y → weak y z → weak x z := by
+    intro x y z hxy hyz
+    rcases hxy with eq | hxy
+    · cases eq
+      exact hyz
+    rcases hyz with eq | hyz
+    · cases eq
+      exact Or.inr hxy
+    · exact Or.inr (step x y z hxy hyz)
+  have weakTotal : ∀ x y, weak x y ∨ weak y x := by
+    intro x y
+    rcases linear x y with xy | eq | yx
+    · exact Or.inl (Or.inr xy)
+    · exact Or.inl (Or.inl eq)
+    · exact Or.inr (Or.inr yx)
+  constructor
+  · rintro ⟨z, left, right⟩ a ha b hb
+    exact step a z b (left a ha) (right b hb)
+  · intro comparisons
+    obtain ⟨a, ha, greatest⟩ := listDominatingEntry weak weakTrans weakTotal lo lower
+    obtain ⟨b, hb, least⟩ := listDominatingEntry (fun x y =&gt; weak y x)
+      (fun x y z hxy hyz =&gt; weakTrans z y x hyz hxy)
+      (fun x y =&gt; (weakTotal x y).symm) hi upper
+    obtain ⟨z, left, right⟩ := dense a b (comparisons a ha b hb)
+    refine ⟨z, ?_, ?_⟩
+    · intro x hx
+      rcases greatest x hx with eq | lt
+      · simpa [eq] using left
+      · exact step x a z lt left
+    · intro y hy
+      rcases least y hy with eq | lt
+      · simpa [eq] using right
+      · exact step z b y right lt</code></pre></details><h2>Types, saturation and counting</h2><p>A complete one-type records the formulas in one variable, with parameters from a fixed set, true of a possible element in an elementary extension. Two elements have the same type if every such test agrees. A type is realized in a given structure if one of its elements passes exactly the recorded tests. In a saturated structure, types over small parameter sets have realizations already inside it. More precisely, for an infinite cardinal κ, one calls a structure κ-saturated when it realizes every complete one-type over subsets of size less than κ.</p><p>In the rationals the infinitely many conditions saying that the new element exceeds each integer are finitely satisfiable. No rational realizes them. By compactness with the elementary diagram there is an elementary extension containing such an element. The set of integer parameters is countable. This example obstructs saturation over countable parameter sets, while saying nothing against saturation over finite sets.</p><p><strong>Counting principle.</strong> Suppose every profile in a family has a witness. If two profiles receive the same witness, then they agree at each test, since a test has one truth value at that witness. Extensionality makes the profiles equal. The lemma below concerns a chosen realization map. Asking whether such a map exists is a separate mathematical problem.</p><details class="lean"><summary>Lean 4</summary><pre><code>theorem distinctProfiles {M I P : Type} (truth : I → M → Prop)
     (profile : P → I → Prop) (choose : P → M)
     (realizes : ∀ p i, truth i (choose p) ↔ profile p i)
     (separates : ∀ p q, (∀ i, profile p i ↔ profile q i) → p = q) :
@@ -995,7 +1062,7 @@ theorem finiteEvidence {M I : Type} (req : I → M → Prop) (goal : M → Prop)
   intro p q e
   apply separates
   intro i
-  rw [← realizes, ← realizes, e]</code></pre></details><p><strong>Exercise.</strong> How many complete one-types are there over a countably infinite subset A in the pure equality theory of infinite sets? How does this compare with the rational order over all rational parameters?</p><p><strong>Hint.</strong> Compare a new point with every named element. In an order, think about a cut.</p><p><strong>Solution.</strong> In pure equality, eliminating a bound variable means either substituting a forced value or avoiding finitely many forbidden values. An infinite domain always permits the second choice. Thus a point is described completely by being one of the named elements or by being different from all of them. The last possibility is consistent by compactness. There are countably many types.</p><p>For the rational order, each irrational real defines a different cut of the rationals. Every finite set of its strict comparisons holds at some rational. Compactness of the elementary diagram supplies a realization in an elementary extension. Distinct cuts differ on a rational comparison. This gives at least continuum many types. There are only countably many formulas with rational parameters, so their sets number at most continuum many. This contrast is the starting point of stability theory. A complete theory in a countable language is called omega-stable if over each countable parameter set it has at most countably many complete one-types. The preceding calculations separate the two examples.</p><details class="lean"><summary>Lean 4</summary><pre><code>end ModelTheoryWorkshop</code></pre></details><p class="foot"><a href="#c43">Previous</a> &#160; · &#160; <a href="#toc">Contents</a> &#160; · &#160; <a href="#credits">Sources and license</a></p></article><article id="proof-Basic" tabindex="-1"><div class="meta">Proof companion · Print page 126</div><h1>Mathlib.ModelTheory.Basic</h1><p><a href="#c8">Return to What a language can observe</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+  rw [← realizes, ← realizes, e]</code></pre></details><p><strong>Exercise.</strong> How many complete one-types are there over a countably infinite subset A in the pure equality theory of infinite sets? How does this compare with the rational order over all rational parameters?</p><p><strong>Hint.</strong> Compare a new point with every named element. In an order, think about a cut.</p><p><strong>Solution.</strong> In pure equality, eliminating a bound variable means either substituting a forced value or avoiding finitely many forbidden values. An infinite domain always permits the second choice. Thus a point is described completely by being one of the named elements or by being different from all of them. The last possibility is consistent by compactness. There are countably many types.</p><p>For the rational order, each irrational real defines a different cut of the rationals. Every finite set of its strict comparisons holds at some rational. Compactness of the elementary diagram supplies a realization in an elementary extension. Distinct cuts differ on a rational comparison. This gives at least continuum many types. There are only countably many formulas with rational parameters, so their sets number at most continuum many. This contrast is the starting point of stability theory. A complete theory in a countable language is called omega-stable if over each countable parameter set it has at most countably many complete one-types. The preceding calculations separate the two examples.</p><details class="lean"><summary>Lean 4</summary><pre><code>end ModelTheoryWorkshop</code></pre></details><p class="foot"><a href="#c43">Previous</a> &#160; · &#160; <a href="#toc">Contents</a> &#160; · &#160; <a href="#credits">Sources and license</a></p></article><article id="proof-Basic" tabindex="-1"><div class="meta">Proof companion · Print page 129</div><h1>Mathlib.ModelTheory.Basic</h1><p><a href="#c8">Return to What a language can observe</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson, Jesse Michael Han, Floris van Doorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Jesse Michael Han, Floris van Doorn
@@ -1834,7 +1901,7 @@ theorem toFun_inducedStructureEquiv_Symm (e : M ≃ N) :
   rfl
 
 end Equiv
-</code></pre><p><a href="#c8">Return to What a language can observe</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-LanguageMap" tabindex="-1"><div class="meta">Proof companion · Print page 146</div><h1>Mathlib.ModelTheory.LanguageMap</h1><p><a href="#c9">Return to Forgetting a name and adding it back</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c8">Return to What a language can observe</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-LanguageMap" tabindex="-1"><div class="meta">Proof companion · Print page 148</div><h1>Mathlib.ModelTheory.LanguageMap</h1><p><a href="#c9">Return to Forgetting a name and adding it back</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson, Jesse Michael Han, Floris van Doorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Jesse Michael Han, Floris van Doorn
@@ -2370,7 +2437,7 @@ end WithConstants
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c9">Return to Forgetting a name and adding it back</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Syntax" tabindex="-1"><div class="meta">Proof companion · Print page 159</div><h1>Mathlib.ModelTheory.Syntax</h1><p><a href="#c10">Return to Building expressions without looking at a model</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c9">Return to Forgetting a name and adding it back</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Syntax" tabindex="-1"><div class="meta">Proof companion · Print page 161</div><h1>Mathlib.ModelTheory.Syntax</h1><p><a href="#c10">Return to Building expressions without looking at a model</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson, Jesse Michael Han, Floris van Doorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Jesse Michael Han, Floris van Doorn
@@ -3285,7 +3352,7 @@ end Cardinality
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c10">Return to Building expressions without looking at a model</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Semantics" tabindex="-1"><div class="meta">Proof companion · Print page 181</div><h1>Mathlib.ModelTheory.Semantics</h1><p><a href="#c11">Return to From a tree to a truth value</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c10">Return to Building expressions without looking at a model</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Semantics" tabindex="-1"><div class="meta">Proof companion · Print page 183</div><h1>Mathlib.ModelTheory.Semantics</h1><p><a href="#c11">Return to From a tree to a truth value</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson, Jesse Michael Han, Floris van Doorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Jesse Michael Han, Floris van Doorn
@@ -4443,7 +4510,7 @@ end ElementarilyEquivalent
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c11">Return to From a tree to a truth value</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Encoding" tabindex="-1"><div class="meta">Proof companion · Print page 208</div><h1>Mathlib.ModelTheory.Encoding</h1><p><a href="#c12">Return to Counting the possible questions</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c11">Return to From a tree to a truth value</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Encoding" tabindex="-1"><div class="meta">Proof companion · Print page 210</div><h1>Mathlib.ModelTheory.Encoding</h1><p><a href="#c12">Return to Counting the possible questions</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -4775,7 +4842,7 @@ end BoundedFormula
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c12">Return to Counting the possible questions</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Substructures" tabindex="-1"><div class="meta">Proof companion · Print page 216</div><h1>Mathlib.ModelTheory.Substructures</h1><p><a href="#c13">Return to Closing a set under the available operations</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c12">Return to Counting the possible questions</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Substructures" tabindex="-1"><div class="meta">Proof companion · Print page 218</div><h1>Mathlib.ModelTheory.Substructures</h1><p><a href="#c13">Return to Closing a set under the available operations</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Gabin Kolly
@@ -5764,7 +5831,7 @@ end Substructure
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c13">Return to Closing a set under the available operations</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-FinitelyGenerated" tabindex="-1"><div class="meta">Proof companion · Print page 239</div><h1>Mathlib.ModelTheory.FinitelyGenerated</h1><p><a href="#c14">Return to How many choices determine a map?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c13">Return to Closing a set under the available operations</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-FinitelyGenerated" tabindex="-1"><div class="meta">Proof companion · Print page 241</div><h1>Mathlib.ModelTheory.FinitelyGenerated</h1><p><a href="#c14">Return to How many choices determine a map?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -6097,7 +6164,7 @@ instance Substructure.instCountable_fg_substructures_of_countable [Countable M] 
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c14">Return to How many choices determine a map?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-ElementaryMaps" tabindex="-1"><div class="meta">Proof companion · Print page 247</div><h1>Mathlib.ModelTheory.ElementaryMaps</h1><p><a href="#c15">Return to Recording the truth about a tuple</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c14">Return to How many choices determine a map?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-ElementaryMaps" tabindex="-1"><div class="meta">Proof companion · Print page 249</div><h1>Mathlib.ModelTheory.ElementaryMaps</h1><p><a href="#c15">Return to Recording the truth about a tuple</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -6414,7 +6481,7 @@ theorem realize_term_substructure {α : Type*} {S : L.Substructure M} (v : α �
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c15">Return to Recording the truth about a tuple</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Definability" tabindex="-1"><div class="meta">Proof companion · Print page 255</div><h1>Mathlib.ModelTheory.Definability</h1><p><a href="#c16">Return to Which sets can a formula pick out?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c15">Return to Recording the truth about a tuple</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Definability" tabindex="-1"><div class="meta">Proof companion · Print page 256</div><h1>Mathlib.ModelTheory.Definability</h1><p><a href="#c16">Return to Which sets can a formula pick out?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -7121,7 +7188,7 @@ theorem TermDefinable₁.comp_termDefinable {f : M → M} {g : (α → M) → M}
   hf.termDefinable.comp fun _ ↦ hg
 
 end Set
-</code></pre><p><a href="#c16">Return to Which sets can a formula pick out?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-ElementarySubstructures" tabindex="-1"><div class="meta">Proof companion · Print page 272</div><h1>Mathlib.ModelTheory.ElementarySubstructures</h1><p><a href="#c17">Return to Meeting every definable demand</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c16">Return to Which sets can a formula pick out?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-ElementarySubstructures" tabindex="-1"><div class="meta">Proof companion · Print page 273</div><h1>Mathlib.ModelTheory.ElementarySubstructures</h1><p><a href="#c17">Return to Meeting every definable demand</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -14281,7 +14348,7 @@ theorem mul_not_definable : ¬ A.Definable presburger {v : Fin 3 → ℕ | v 0 =
     grind
 
 end FirstOrder.Language.presburger
-</code></pre><p><a href="#c41">Return to The sentence that addition cannot express</a> · <a href="#credits">Attribution and license</a></p></article><article id="credits" tabindex="-1"><h1>Sources and license</h1><p>The course develops first-order logic through directed graphs, general signatures, model constructions and applications. Lean 4.36.0 checks the 56 named theorems in the teaching file, including the theorem on compactness for graph formulas. The library readings are separate works. A discussion in words may specialize a library theorem or give an informal argument.</p><p>The proof companion reproduces 34 Mathlib.ModelTheory modules from leanprover-community/mathlib4, version v4.36.0. The original copyright, authorship and license notices appear at the start of each source. Line wrapping adapts to the display. The following license applies to those modules.</p><p><a href="#toc">Contents</a></p><pre><code>                                 Apache License
+</code></pre><p><a href="#c41">Return to The sentence that addition cannot express</a> · <a href="#credits">Attribution and license</a></p></article><article id="credits" tabindex="-1"><h1>Sources and license</h1><p>The course develops first-order logic through directed graphs, general signatures, model constructions and applications. Lean 4.36.0 checks the 58 named theorems in the teaching file, including the theorem on compactness for graph formulas. The library readings are separate works. A discussion in words may specialize a library theorem or give an informal argument.</p><p>The proof companion reproduces 34 Mathlib.ModelTheory modules from leanprover-community/mathlib4, version v4.36.0. The original copyright, authorship and license notices appear at the start of each source. Line wrapping adapts to the display. The following license applies to those modules.</p><p><a href="#toc">Contents</a></p><pre><code>                                 Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
 

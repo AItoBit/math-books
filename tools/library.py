@@ -123,6 +123,19 @@ def shelf(books):
 <a href="curriculum/">Subjects and reading paths</a>
 <a href="{REPO}/tree/main/library">Book folders ↗</a></nav></div>
 <a id="resume" hidden>Continue reading</a></div>
+<section aria-labelledby="graduate-heading">
+<h2 id="graduate-heading">Graduate mathematics</h2>
+<h3>Model Theory</h3>
+<p>Study edition with a Mathlib proof companion. The opening manuscript is available in Verso.</p>
+<nav class="catalogue-links" aria-label="Model Theory editions">
+<a href="../books/ModelTheory/">Read online</a>
+<a href="../books/ModelTheory/ModelTheory.pdf">PDF</a>
+<a href="../books/ModelTheory/ModelTheory.epub">EPUB</a>
+<a href="../MathBooks/ModelTheoryCourse/">Verso</a>
+<a href="../books/ModelTheory/ModelTheory.lean">Lean source</a>
+<a href="../MathBooks/ModelTheory/">Verso opening manuscript</a>
+</nav>
+</section>
 <div class="filters" hidden>
 <div class="tabs" role="group" aria-label="Filter by year">
 <button type="button" data-year="" aria-pressed="true">All books</button>{filters}</div>

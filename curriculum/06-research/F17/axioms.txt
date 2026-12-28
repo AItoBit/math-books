@@ -1,0 +1,56 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+F17.lean   SHA256 25966e70b859725c856bda78f066aca6f0fc4a7ed521ce1abcc73efa2a428f7d
+Lean documentation mode: Verso
+Checked declarations: 50
+Observed dependencies: Classical.choice, Quot.sound, propext
+
+'F17.same' does not depend on any axioms
+'F17.reverse' does not depend on any axioms
+'F17.nest' does not depend on any axioms
+'F17.moves' depends on axioms: [propext]
+'F17.twice' depends on axioms: [propext, Quot.sound]
+'F17.preserve' depends on axioms: [propext]
+'F17.late' depends on axioms: [propext, Quot.sound]
+'F17.nowhere_continuous' depends on axioms: [propext, Quot.sound]
+'F17.tail_self' does not depend on any axioms
+'F17.tail_symm' does not depend on any axioms
+'F17.tail_trans' depends on axioms: [propext, Quot.sound]
+'F17.tail_flip' depends on axioms: [propext, Quot.sound]
+'F17.walk_iff_tail' depends on axioms: [propext, Quot.sound]
+'F17.stable' does not depend on any axioms
+'F17.parity_flip' depends on axioms: [propext, Quot.sound]
+'F17.inhabited_class' does not depend on any axioms
+'F17.origin_spec' depends on axioms: [Classical.choice]
+'F17.origin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.paint_at' depends on axioms: [Classical.choice]
+'F17.proper_paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.dense_class' depends on axioms: [propext, Quot.sound]
+'F17.two_tails' depends on axioms: [propext, Quot.sound]
+'F17.meager_constant' depends on axioms: [propext, Quot.sound]
+'F17.meager_zero' depends on axioms: [propext, Quot.sound]
+'F17.finite_thin' depends on axioms: [propext, Quot.sound]
+'F17.meager_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.smaller' does not depend on any axioms
+'F17.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.nested_limit' depends on axioms: [propext, Quot.sound]
+'F17.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.both_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.closed_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.class_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.thin_meager' does not depend on any axioms
+'F17.open_bp' does not depend on any axioms
+'F17.interior_open' does not depend on any axioms
+'F17.boundary_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.complement_bp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.union_bp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.borel_bp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.edge_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.flip_thin' depends on axioms: [propext, Quot.sound]
+'F17.flip_meager' depends on axioms: [propext, Quot.sound]
+'F17.edges_at_all_late_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.independent_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.no_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.no_borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.neither_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.parity_agrees' depends on axioms: [propext, Quot.sound]
+'F17.bounded_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]

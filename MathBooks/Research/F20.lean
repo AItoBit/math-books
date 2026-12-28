@@ -1358,7 +1358,7 @@ A global coloring now exists. Put i in the separator precisely when v(i) has the
 
 Figure 2. An even path forces equal endpoint colors and an odd path forces different ones. Internal vertices are private to a report. Color names may be exchanged simultaneously.
 
-The formal argument below checks the parity calculation and the extraction from a coloring indexed by named vertices. The construction of the number coding and the extension of finite districts above remain separate obligations.
+The formal argument below checks the parity calculation and the extraction from a coloring indexed by named vertices. Chapter 11 returns to the coding and the finite districts after constructing the enumeration of pairs.
 -/
 
 theorem two_steps {a b c : Bool} (u : a ≠ b) (v : b ≠ c) : a = c := by
@@ -1545,6 +1545,299 @@ theorem tiny_family :
     exact ⟨fun i => U (2*i), fun i => h (2*i), fun _ => Iff.rfl⟩
   · rintro ⟨U, h, e⟩
     exact h 0 ((e 0).mpr ⟨0, rfl, rfl⟩)
+
+/-!
+### An executable enumeration
+
+We have used two facts about the diagonal schedule. Let us now implement it, without leaving either fact as a hypothesis. Imagine a pencil moving from the top of each diagonal to its rightmost point. From (i,s + 1) it moves to (i + 1,s). From (i,0) it returns to (0,i + 1). This update uses no division, unbounded search or test on the ledger.
+
+Let T(0) be zero and T(d + 1) be T(d) + d + 1. Since diagonal d has d + 1 entries, T(d) is the number of points on all earlier diagonals. Define the position of (i,s) to be T(i + s) + i. For instance the pair (2,3) has position seventeen, since five complete diagonals account for fifteen visits before the two steps within diagonal five.
+
+Lemma 11.6. The sum of the coordinates of a point is at most its position. Equal positions determine equal points.
+
+Proof. Each step in T increases its value by at least one, so T(d) is at least d. A point of diagonal d lies between T(d) and T(d) + d inclusive. The next diagonal starts at the very next integer, and T is increasing. Thus equal positions imply equal sums of coordinates. Subtracting their common starting value identifies the first coordinates. Subtraction from the common sum then identifies the second coordinates. □
+
+The proof below separates the order of the intervals from their lengths. The tactic omega can use the values of T at different arguments as unknown numbers, but it needs us to supply the recurrence and monotonicity. It cannot infer that a newly defined function is increasing.
+-/
+
+def triangular : Nat → Nat
+  | 0 => 0
+  | d+1 => triangular d + d + 1
+
+def position (i s : Nat) : Nat := triangular (i+s) + i
+
+theorem triangle_lower (d : Nat) : d ≤ triangular d := by
+  induction d with
+  | zero => exact Nat.le_refl 0
+  | succ d ih =>
+    rw [triangular]
+    omega
+
+theorem triangle_mono {m n : Nat} (h : m ≤ n) :
+    triangular m ≤ triangular n := by
+  induction n with
+  | zero =>
+    have e : m = 0 := by omega
+    rw [e]
+  | succ n ih =>
+    by_cases e : m = n+1
+    · rw [e]
+    · have a := ih (by omega)
+      rw [triangular]
+      omega
+
+theorem position_bound (i s : Nat) : i+s ≤ position i s := by
+  unfold position
+  have h := triangle_lower (i+s)
+  omega
+
+theorem diagonal_order {i s j t : Nat} (h : i+s < j+t) :
+    position i s < position j t := by
+  have a := triangle_mono (m := i+s+1) (n := j+t) (by omega)
+  rw [triangular] at a
+  unfold position
+  omega
+
+theorem position_unique {i s j t : Nat} (e : position i s = position j t) :
+    i = j ∧ s = t := by
+  have a : ¬ i+s < j+t := fun h => (Nat.ne_of_lt (diagonal_order h)) e
+  have b : ¬ j+t < i+s := fun h => (Nat.ne_of_lt (diagonal_order h)) e.symm
+  have k : i+s = j+t := by omega
+  unfold position at e
+  rw [k] at e
+  omega
+
+/-!
+Proposition 11.7. The point visited at time t has position t. The schedule visits every pair exactly once.
+
+Proof. The first point has position zero. A move down the current diagonal preserves the sum and increments the first coordinate. A return from (i,0) changes the position from T(i) + i to T(i + 1), another increment by one. Induction proves the first assertion. Two visits to the same pair must therefore have equal times. Conversely, at the computed position of any given pair, the visited pair has that same position. Lemma 11.6 forces it to be the given pair. □
+
+It would have been insufficient to prove only that successive positions differ by one. A schedule starting at (0,1) has this property and loses precisely the first pair. The initial equation enters the argument before induction, while the no-collision argument belongs to the inverse direction.
+-/
+
+def advance : Nat × Nat → Nat × Nat
+  | (i,0) => (0,i+1)
+  | (i,s+1) => (i+1,s)
+
+def visit : Nat → Nat × Nat
+  | 0 => (0,0)
+  | t+1 => advance (visit t)
+
+theorem position_step (p : Nat × Nat) :
+    position (advance p).1 (advance p).2 = position p.1 p.2 + 1 := by
+  obtain ⟨i,s⟩ := p
+  cases s with
+  | zero =>
+    change position 0 (i+1) = position i 0 + 1
+    simp [position, triangular]
+  | succ s =>
+    change position (i+1) s = position i (s+1) + 1
+    unfold position
+    rw [show i+1+s = i+(s+1) by omega]
+    omega
+
+theorem visit_time (t : Nat) : position (visit t).1 (visit t).2 = t := by
+  induction t with
+  | zero => rfl
+  | succ t ih => rw [visit, position_step, ih]
+
+theorem visit_once (a b : Nat) (h : (visit a).1 = (visit b).1)
+    (k : (visit a).2 = (visit b).2) : a = b := by
+  have e := visit_time a
+  rw [h, k, visit_time] at e
+  exact e.symm
+
+theorem visit_all (i s : Nat) :
+    ∃ t, (visit t).1 = i ∧ (visit t).2 = s :=
+  ⟨position i s, position_unique (visit_time (position i s))⟩
+
+/-!
+### Discharging the schedule hypotheses
+
+Corollary 11.8. For every ledger there is an injective function whose range contains twice i exactly when the ledger has a dot on row i.
+
+Proof. Run the ticket rule at the two coordinates of the point just constructed. Proposition 11.7 supplies the uniqueness hypothesis for injectivity and the coverage hypothesis for decoding. Hence a single function satisfies both requirements. Each test on the given ledger examines only the current entry and earlier columns of that row. □
+
+The pairing functions are executable. The general theorem quantifies over arbitrary predicates, so the ticket rule itself uses classical decisions in Lean. When given data as bits, a bounded loop can perform the indicated test. This distinction matters when using a proof as an algorithm.
+-/
+
+def visitRow (t : Nat) : Nat := (visit t).1
+def visitCol (t : Nat) : Nat := (visit t).2
+
+theorem injective_directory (R : Ledger) :
+    ∃ f : Clock, (∀ a b, f a = f b → a = b) ∧
+      ∀ i, (∃ t, f t = 2*i) ↔ Seen R i :=
+  ⟨ticket R visitRow visitCol,
+    ticket_injective R visitRow visitCol visit_once,
+    ticket_decodes R visitRow visitCol visit_all⟩
+
+/-!
+Exercise 11.9. A technician starts the schedule one step late. Find a ledger for which the resulting ticket function remains injective but reports an incorrect directory. Explain why the error persists even after an arbitrarily long run.
+
+Hint. Inspect the only position that precedes every visit in the altered schedule.
+
+Solution. Put the only dot at (0,0). Its position is zero. The shifted schedule is still injective on pairs, since equality of visits at a + 1 and b + 1 gives a + 1 equal to b + 1. But no positive time visits the origin. Each output is an odd filler, and the required number zero never occurs. The event on row zero is present from the start and remains undetected at every later time. □
+-/
+
+theorem lost_origin :
+    ∃ R : Ledger, Seen R 0 ∧
+      ∃ f : Clock, (∀ a b, f a = f b → a = b) ∧
+        (∀ t, f t = ticket R (fun k => visitRow (k+1))
+          (fun k => visitCol (k+1)) t) ∧ ¬ ∃ t, f t = 0 := by
+  let R : Ledger := fun i s => i = 0 ∧ s = 0
+  refine ⟨R, ⟨0, rfl, rfl⟩, fun t => 2*t+1, ?_, ?_, ?_⟩
+  · intro a b h
+    omega
+  · intro t
+    have miss : ¬ InitialDot R (visitRow (t+1)) (visitCol (t+1)) := by
+      intro q
+      have h : position (visitRow (t+1)) (visitCol (t+1)) = t+1 :=
+        visit_time (t+1)
+      have e : visitRow (t+1) = 0 ∧ visitCol (t+1) = 0 := q.1
+      rw [e.1, e.2] at h
+      change 0 = t+1 at h
+      omega
+    unfold ticket
+    rw [ite_eq_right miss]
+  · rintro ⟨t, h⟩
+    omega
+
+/-!
+### Returning to the graph with bounded vertex names
+
+The graph in Chapter 10 used a private vertex for a particular pair of numbers. We can now remove the dependence on an unspecified naming convention. Use zero for the hub, 3i + 1 for terminal i, and 3t + 2 and 3t + 3 for the two private vertices of the pair at position t. The last residue class starts at three, leaving the hub free.
+
+Here is a useful audit of the representation. On input of potential endpoints a and b we should decide adjacency using only finitely many queries with a bound known before any query. Every edge in our graph has at least one private endpoint. By Lemma 11.6 its report coordinates satisfy i + s at most t, and t is smaller than that endpoint. A search over i + s at most a + b will find every relevant report. The guard in the next definition is logically redundant on genuine edges. It makes the cost of reading the graph explicit.
+
+Example 11.10. A red report for row one on day two has position seven. The path has names 0, 23, 4. A blue report for row zero on day three has position six and gives names 0, 20, 21, 1. These paths meet only at zero. A finite district ending at vertex twenty may see the beginning of the second path without either of its remaining edges. The assignment must work even in such an incomplete district.
+-/
+
+def terminal (i : Nat) : Nat := 3*i+1
+def innerU (i s : Nat) : Nat := 3*position i s+2
+def innerW (i s : Nat) : Nat := 3*position i s+3
+
+theorem sample_names :
+    innerU 1 2 = 23 ∧ terminal 1 = 4 ∧
+    innerU 0 3 = 20 ∧ innerW 0 3 = 21 ∧ terminal 0 = 1 := by
+  decide
+
+def network (R S : Ledger) : Edges :=
+  fun a b => ∃ i s, i+s ≤ a+b ∧
+    ((a = 0 ∧ b = innerU i s ∧ (R i s ∨ S i s)) ∨
+     (a = innerU i s ∧ b = terminal i ∧ R i s) ∨
+     (a = innerU i s ∧ b = innerW i s ∧ S i s) ∨
+     (a = innerW i s ∧ b = terminal i ∧ S i s))
+
+/-!
+Lemma 11.11. Each district below n has a proper coloring if the red and blue ledgers are incompatible.
+
+Proof. Choose a legal word for the square of side 2n + 1 from Lemma 9.2. Give the hub zero, the first private vertices one and the second private vertices zero. Give terminal i the complement of the chosen bit i. If an edge is present in this district, both its report coordinates lie below 2n + 1 by the guard. Thus at a red terminal the complement is zero. At a blue terminal it is one. The two remaining types of edge have fixed colors zero and one in some order. Every edge is properly colored. □
+
+Notice why it is safe to set colors on infinitely many names in the description. For the finite assertion we only need to write down the first n colors. The formula specifies their values by reading a finite word. No answers at later stages have been anticipated. Different districts may use incompatible legal words.
+-/
+
+def paint (x : Stream) (v : Nat) : Bool :=
+  if v % 3 = 1 then !(x (v/3)) else decide (v % 3 = 2)
+
+theorem paint_terminal (x : Stream) (i : Nat) :
+    paint x (terminal i) = !(x i) := by
+  unfold paint terminal
+  rw [ite_eq_left (show (3*i+1) % 3 = 1 by omega)]
+  rw [show (3*i+1) / 3 = i by omega]
+
+theorem paint_first (x : Stream) (i s : Nat) :
+    paint x (innerU i s) = true := by
+  unfold paint innerU
+  rw [ite_eq_right (show ¬ (3*position i s+2) % 3 = 1 by omega)]
+  exact decide_eq_true (by omega)
+
+theorem paint_second (x : Stream) (i s : Nat) :
+    paint x (innerW i s) = false := by
+  unfold paint innerW
+  rw [ite_eq_right (show ¬ (3*position i s+3) % 3 = 1 by omega)]
+  exact decide_eq_false (by omega)
+
+theorem network_finite {R S : Ledger} (d : Exclusive R S) :
+    EveryLevel (district (network R S)) := by
+  intro n
+  obtain ⟨x, hx⟩ := request_levels d (2*n+1)
+  refine ⟨paint x, ?_⟩
+  rintro a b ha hb ⟨i, s, bound, edges⟩
+  have q := hx i (by omega) s (by omega)
+  rcases edges with ⟨rfl, rfl, _⟩ | ⟨rfl, rfl, redEntry⟩ |
+    ⟨rfl, rfl, _⟩ | ⟨rfl, rfl, blueEntry⟩
+  · rw [paint_first]
+    exact Bool.false_ne_true
+  · rw [paint_first, paint_terminal, q.1 redEntry]
+    exact Ne.symm Bool.false_ne_true
+  · rw [paint_first, paint_second]
+    exact Ne.symm Bool.false_ne_true
+  · rw [paint_second, paint_terminal, q.2 blueEntry]
+    exact Bool.false_ne_true
+
+/-!
+Theorem 11.12. In the stream formulation the global two-coloring principle is equivalent to weak König’s lemma.
+
+Proof. Theorem 10.1 gives the forward construction from a path principle. Conversely, for incompatible ledgers use the network just defined. Lemma 11.11 supplies all finite colorings. Apply the global principle. For each red report the pair bound permits both edges of its path. For each blue report it permits all three edges. Reading the coloring on these vertices gives the wiring equations from Chapter 10. Comparing each terminal to the hub gives a separator. Theorem 9.6 converts separation to the desired path principle. □
+
+The term network_reads below only needs a coloring. The incompatibility premise has already done its job in the proof of finite colorability. If we move that premise into the decoder, we lose sight of which half of the argument actually needs it.
+-/
+
+theorem network_reads {R S : Ledger} {x : Stream}
+    (ok : Proper (network R S) x) :
+    Wiring R S (x 0) (fun i => x (terminal i))
+      (fun i s => x (innerU i s)) (fun i s => x (innerW i s)) := by
+  intro i s
+  have h := position_bound i s
+  have u : i+s ≤ innerU i s := by
+    unfold innerU
+    omega
+  have w : i+s ≤ innerW i s := by
+    unfold innerW
+    omega
+  have firstEdge : R i s ∨ S i s → x 0 ≠ x (innerU i s) :=
+    fun q => ok _ _ ⟨i, s, by omega, .inl ⟨rfl, rfl, q⟩⟩
+  constructor
+  · intro a
+    exact ⟨firstEdge (.inl a),
+      ok _ _ ⟨i, s, by omega, .inr (.inl ⟨rfl, rfl, a⟩)⟩⟩
+  · intro b
+    exact ⟨firstEdge (.inr b),
+      ok _ _ ⟨i, s, by omega, .inr (.inr (.inl ⟨rfl, rfl, b⟩))⟩,
+      ok _ _ ⟨i, s, by omega, .inr (.inr (.inr ⟨rfl, rfl, b⟩))⟩⟩
+
+def GraphPrinciple : Prop :=
+  ∀ E, EveryLevel (district E) → ∃ x, Proper E x
+
+theorem separation_of_graph (g : GraphPrinciple) : Separation := by
+  intro R S d
+  obtain ⟨x, h⟩ := g (network R S) (network_finite d)
+  exact ⟨fun i => decide (x 0 = x (terminal i)),
+    read_colors (network_reads h)⟩
+
+theorem graph_equivalence : GraphPrinciple ↔ WKL :=
+  ⟨fun g => wkl_of_separation (separation_of_graph g), color_graph⟩
+
+/-!
+Exercise 11.13. Change the network so that it uses a single private vertex u(i) for all reports on row i. A red report still requires the edge from u(i) to the terminal. Show that deciding those edges already decides an arbitrary projection, even if the blue ledger is empty.
+
+Hint. Query the second edge of the red path. Which part of its name could bound the day of a report?
+
+Solution. Given any ledger R, put its rows on the red side and leave the blue side empty. The pair consisting of the fixed u(i) and the terminal is an edge precisely if there exists a day s with R(i,s). Reading this edge for each i gives the projection of R by a bounded substitution in the edge set. Hence a uniform existence claim for these collapsed graphs would already grant projection. The names of the original private vertices kept exactly the information that prevented this circularity. □
+-/
+
+def collapsed (R : Ledger) : Edges :=
+  fun a b => ∃ i s, a = 3*i+2 ∧ b = terminal i ∧ R i s
+
+theorem collapsed_projection (R : Ledger) (i : Nat) :
+    collapsed R (3*i+2) (terminal i) ↔ Seen R i := by
+  constructor
+  · rintro ⟨j, s, e, _, h⟩
+    have q : i = j := by omega
+    subst j
+    exact ⟨s, h⟩
+  · rintro ⟨s, h⟩
+    exact ⟨i, s, rfl, rfl, h⟩
 
 /-!
 ## 12. When a sequence of sets settles
@@ -2129,6 +2422,165 @@ theorem sharp_height (k : Nat) :
     omega
 
 /-!
+### Constructing a history from partial solutions
+
+Return to Proposition 16.2. Given a rule that reads only earlier stages, how could one construct a solution without choosing an enumeration of the stages? Listing them in increasing order with a natural-number counter already fails on an order with one stage after all the natural numbers.
+
+We now work in the full universe of predicates. The argument deliberately spends a resource that we have been tracking since Chapter 7. We take the union of all partial solutions. In a restricted second-order universe this union may be unavailable. Following the proof identifies both the benefit and the price of the construction.
+
+Definition 16.6. A patch consists of a domain D of stages and a table X. Whenever j belongs to D, every predecessor of j belongs to D and the jth column of X satisfies the rule. No constraint is placed on a column outside D. A stage is covered if it belongs to the domain of some patch. The union table U has an entry at (j,n) if some patch with j in its domain has that entry.
+
+Why include a domain? An all-zero column is an answer to a problem. A missing column means that a problem has not yet received an answer. One cannot infer from the bits of a column alone which situation holds. The empty domain and a completed empty column could give exactly the same observed table.
+-/
+
+def Patch (r : Edges) (F : Rule) (D : Nat → Prop) (X : Ledger) : Prop :=
+  ∀ j, D j → (∀ k, r k j → D k) ∧ (∀ n, X j n ↔ F X j n)
+
+def covered (r : Edges) (F : Rule) (j : Nat) : Prop :=
+  ∃ D X, Patch r F D X ∧ D j
+
+def combined (r : Edges) (F : Rule) : Ledger :=
+  fun j n => ∃ D X, Patch r F D X ∧ D j ∧ X j n
+
+/-!
+Lemma 16.7. Assume induction along the relation and dependence only on predecessors. Any two patches agree on their overlap. The union table agrees with every patch on its domain.
+
+Proof. Fix two patches. Induct on j with the conditional statement that if both domains contain j then their jth columns agree. When the condition holds, every predecessor belongs to both domains, so the induction hypothesis gives agreement there. The rule has equivalent answers at j and the patch equations transfer that agreement to the two columns.
+
+A positive entry of a patch on its own domain supplies a witness for membership in the union. Conversely, a positive entry in the union is witnessed by another patch containing that stage. Agreement on the overlap transfers the entry back. This second direction rules out a spurious one in a column that the first patch set to zero. □
+-/
+
+theorem patch_overlap {r : Edges} {F : Rule}
+    (ind : InductionAlong r) (past : EarlierOnly r F)
+    {D E : Nat → Prop} {X Y : Ledger}
+    (p : Patch r F D X) (q : Patch r F E Y) :
+    ∀ j, D j → E j → ∀ n, X j n ↔ Y j n := by
+  apply ind (fun j => D j → E j → ∀ n, X j n ↔ Y j n)
+  intro j ih dj ej n
+  obtain ⟨dx, eqx⟩ := p j dj
+  obtain ⟨ey, eqy⟩ := q j ej
+  have a := past X Y j (fun k h => ih k (dx k h) (ey k h))
+  exact (eqx n).trans ((a n).trans (eqy n).symm)
+
+theorem combined_agrees {r : Edges} {F : Rule}
+    (ind : InductionAlong r) (past : EarlierOnly r F)
+    {D : Nat → Prop} {X : Ledger} (p : Patch r F D X)
+    {j : Nat} (dj : D j) (n : Nat) : combined r F j n ↔ X j n := by
+  constructor
+  · rintro ⟨E, Y, q, ej, h⟩
+    exact (patch_overlap ind past q p j ej dj n).mp h
+  · exact fun h => ⟨D, X, p, dj, h⟩
+
+/-!
+Lemma 16.8. Under the same hypotheses, the union table is a patch on the domain of all covered stages.
+
+Proof. At a covered stage choose a witnessing patch. That very patch witnesses coverage of every predecessor. By Lemma 16.7 its table agrees with the union at those predecessors, so the two inputs give equivalent outputs at the stage in question. The union also agrees with its witness at the stage itself. Passing through the rule equation for that witness gives the required equation for the union. □
+
+The proof chooses a witness after fixing a stage. It makes no simultaneous choice of witnesses for every stage. The union was already specified by an existential condition. This distinction between collecting truth values and collecting witnesses is the reason the proof works so smoothly.
+-/
+
+theorem combined_patch {r : Edges} {F : Rule}
+    (ind : InductionAlong r) (past : EarlierOnly r F) :
+    Patch r F (covered r F) (combined r F) := by
+  rintro j ⟨D, X, p, dj⟩
+  obtain ⟨closed, eq⟩ := p j dj
+  refine ⟨fun k h => ⟨D, X, p, closed k h⟩, ?_⟩
+  intro n
+  have e := past (combined r F) X j
+    (fun k hk => combined_agrees ind past p (closed k hk))
+  exact (combined_agrees ind past p dj n).trans
+    ((eq n).trans (e n).symm)
+
+/-!
+### The missing stage argument
+
+Lemma 16.9. If a patch omits j but covers every predecessor of j, then it extends to a patch containing j. This step needs only the dependence condition.
+
+Proof. Adjoin j to the domain. At j use the column obtained by applying the rule to the old table. Retain all other columns. Every predecessor of an old stage belongs to the old domain, so none is j. Every predecessor of j belongs to the old domain by hypothesis. The new and old tables therefore agree on the predecessors of every stage in the enlarged domain. The rule gives the same answer on either input, which is exactly the equation needed at the new stage and preserves all equations at old ones. □
+
+It is worth isolating the middle assertion. For any included stage, the predecessors lie in the old domain. This is stronger than closure of the enlarged domain. We can use it once to prove closure and again to prove that the rule has received equivalent input.
+-/
+
+def adjoinColumn (F : Rule) (X : Ledger) (j : Nat) : Ledger :=
+  fun k n => if k = j then F X j n else X k n
+
+theorem patch_step {r : Edges} {F : Rule} (past : EarlierOnly r F)
+    {D : Nat → Prop} {X : Ledger} (p : Patch r F D X)
+    {j : Nat} (miss : ¬ D j) (ready : ∀ k, r k j → D k) :
+    Patch r F (fun k => D k ∨ k = j) (adjoinColumn F X j) := by
+  intro k hk
+  have before : ∀ i, r i k → D i := by
+    rcases hk with old | e
+    · exact (p k old).1
+    · rw [e]
+      exact ready
+  refine ⟨fun i h => .inl (before i h), ?_⟩
+  intro n
+  have same : ∀ i, r i k → ∀ m, adjoinColumn F X j i m ↔ X i m := by
+    intro i h m
+    have ne : i ≠ j := fun e => miss (e ▸ before i h)
+    unfold adjoinColumn
+    rw [ite_eq_right ne]
+  refine Iff.trans ?_ (past (adjoinColumn F X j) X k same n).symm
+  unfold adjoinColumn
+  rcases hk with old | e
+  · have ne : k ≠ j := fun a => miss (a ▸ old)
+    rw [ite_eq_right ne]
+    exact (p k old).2 n
+  · subst k
+    rw [ite_eq_left (show j = j from rfl)]
+
+/-!
+Theorem 16.10. In the full universe of predicates, induction along the relation and dependence only on earlier stages imply existence of a history. The history is unique up to agreement on all entries.
+
+Proof. Induct on j to show that it is covered. Suppose all its predecessors are covered. If j were missing, apply Lemma 16.9 to the patch of Lemma 16.8. The new patch would witness coverage of the missing stage, a contradiction. Thus every stage is covered. Lemma 16.8 now supplies the desired equation for the entire union table. Proposition 16.2 gives uniqueness. □
+-/
+
+theorem coverage {r : Edges} {F : Rule}
+    (ind : InductionAlong r) (past : EarlierOnly r F) :
+    ∀ j, covered r F j := by
+  apply ind (covered r F)
+  intro j ih
+  by_cases h : covered r F j
+  · exact h
+  · exact ⟨_, _, patch_step past (combined_patch ind past) h ih,
+      Or.inr rfl⟩
+
+theorem full_history {r : Edges} {F : Rule}
+    (ind : InductionAlong r) (past : EarlierOnly r F) :
+    ∃ X, Solves F X ∧ ∀ Y, Solves F Y → ∀ j n, X j n ↔ Y j n := by
+  have solution : Solves F (combined r F) :=
+    fun j => (combined_patch ind past j (coverage ind past j)).2
+  exact ⟨combined r F, solution, fun _ y => unique_history ind past solution y⟩
+
+/-!
+### The logical cost of the union
+
+In a coded problem with an arithmetical rule, the assertion that D and X form a patch is arithmetical relative to D and X. The assertion that some such D and X contain a particular entry begins with two existential set quantifiers. Even if every equation in the rule is elementary, the union operation can introduce a higher level of quantification than any equation used to define a single column.
+
+This calculation explains why Theorem 16.10 does not establish arithmetical transfinite recursion in RCA₀. One also has to inspect the induction premise. The proof of coverage applies it to a condition about the existence of sets. We used the full induction principle in the ambient logic. In a formal subsystem, availability of the union and legitimacy of the induction step are separate questions.
+
+Exercise 16.11. Let the unique predecessor of j be j + 1. Let a rule copy the predecessor column, so that the answer at (j,n) is the entry at (j + 1,n). Does the dependence condition hold? Determine whether a solution must be unique, and identify a predicate refuting induction along this relation.
+
+Hint. Begin with two constant tables. For induction try a predicate that fails at every stage.
+
+Solution. Agreement on all predecessors includes agreement at j + 1, so the dependence condition holds. The constantly false and constantly true tables both solve the equation, and they disagree at (0,0). Take the predicate false at every stage. Its induction step is valid because the premise would assert false at j + 1. Its universal conclusion is false. The missing ingredient is precisely induction along the relation. □
+-/
+
+def backwards : Edges := fun k j => k = j+1
+def nextColumn : Rule := fun X j n => X (j+1) n
+
+theorem backwards_dependence : EarlierOnly backwards nextColumn :=
+  fun _ _ j h => h (j+1) rfl
+
+theorem backwards_histories :
+    Solves nextColumn blank ∧ Solves nextColumn (fun _ _ => True) ∧
+    ¬ InductionAlong backwards := by
+  refine ⟨fun _ _ => Iff.rfl, fun _ _ => Iff.rfl, ?_⟩
+  intro h
+  exact h (fun _ => False) (fun j ih => ih (j+1) rfl) 0
+
+/-!
 ## 17. A seminar in proof repair
 
 ### Compactness and its hypotheses
@@ -2353,9 +2805,9 @@ When comparing a proposed new reversal with these examples, begin by naming the 
 
 ### Scope of the formal proofs
 
-The stream arguments in Chapters 1 to 6 use a full space of functions. Chapters 7 to 10 include formal proofs for the race criterion, word arithmetic, pruning, separation in both directions for the stream model, the path-to-coloring direction and the logical effect of wiring. Decoding finite vertex names and the formal syntax of comprehension remain outside these proofs.
+The stream arguments in Chapters 1 to 6 use a full space of functions. Chapters 7 to 10 include formal proofs for the race criterion, word arithmetic, pruning, separation in both directions for the stream model, the path-to-coloring direction and the logical effect of wiring. The end of Chapter 11 completes the formal graph reduction by using numbered vertices. The formal syntax of comprehension remains outside these proofs.
 
-Chapters 11 to 14 verify the injection argument for a schedule with the stated properties, the family-relative projection equivalence, the tail certificate and the extraction from homogeneous triples. Coding the diagonal schedule, assembling arithmetical satisfaction sets, constructing a real by grids, the rational weight calculation and the translation to restricted induction are mathematical arguments in prose. Chapters 15 and 16 verify the diagonal contradiction given a reporting relation, uniqueness given induction and the finite-height calculations. They do not construct the model of computable sets inside Lean or derive the strength of the higher systems. Several illustrative computations and the background classifications are also outside the formal coverage.
+Chapters 11 to 14 verify the enumeration of pairs, injection and decoding arguments, the family-relative projection equivalence, the tail certificate and the extraction from homogeneous triples. Assembling arithmetical satisfaction sets, constructing a real by grids, the rational weight calculation and the translation to restricted induction are mathematical arguments in prose. Chapters 15 and 16 verify the diagonal contradiction given a reporting relation, existence and uniqueness of a history in the full universe given induction and earlier dependence, and the finite-height calculations. They do not construct the model of computable sets inside Lean or derive the strength of the higher systems. Several illustrative computations and the background classifications are also outside the formal coverage.
 
 ### Glossary and reading guide
 

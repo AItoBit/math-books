@@ -1,7 +1,7 @@
 {
-  "source_sha256": "4b301eb1ffb5addefdaebbba4cf3d8e108de53e1b75274ade839f29dfa8ec68b",
+  "source_sha256": "7aca79f18888b7b18680dcd7a864cc9ea70f64d90d8c3014d991856c41fe3f33",
   "lean": "4.36.0",
-  "theorems": 13,
+  "theorems": 407,
   "dependencies": {
     "F24.least": [],
     "F24.boundary": [],
@@ -25,6 +25,967 @@
     "F24.mixed": [
       "Quot.sound",
       "propext"
-    ]
+    ],
+    "F24.splice": [],
+    "F24.origin": [],
+    "F24.manyReports": [],
+    "F24.twoOwners": [],
+    "F24.chainRoute": [],
+    "F24.sliceEdge": [],
+    "F24.prune": [],
+    "F24.sliceReuse": [],
+    "F24.liftFile": [],
+    "F24.fileClean": [],
+    "F24.eraseLoops": [],
+    "F24.crossFiles": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.recoverMember": [],
+    "F24.exactFiles": [],
+    "F24.allSaturated": [],
+    "F24.singletonFiles": [],
+    "F24.reviewReport": [],
+    "F24.kept": [],
+    "F24.quietRound": [],
+    "F24.localExcuses": [],
+    "F24.scanLaw": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.scanSpec": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.runSpec": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.duplicateRead": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.countRetained": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.countNew": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.room": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.finiteRound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.probeLaw": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.tenHigh": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.rowLaw": [
+      "Quot.sound"
+    ],
+    "F24.earlyWrite": [],
+    "F24.shieldSound": [],
+    "F24.hasShield": [],
+    "F24.unavoidable": [],
+    "F24.minimumShield": [],
+    "F24.rankReady": [],
+    "F24.localReview": [],
+    "F24.fanReady": [
+      "propext"
+    ],
+    "F24.fanUnranked": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.compareClean": [],
+    "F24.compareBoth": [],
+    "F24.compareIff": [],
+    "F24.weakerFails": [],
+    "F24.liveBound": [],
+    "F24.verifiedCut": [],
+    "F24.moreStops": [],
+    "F24.bypass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.inputRank": [
+      "propext"
+    ],
+    "F24.sampleHit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.sampleMiss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.inlined": [],
+    "F24.apiThrough": [],
+    "F24.apiExt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiTestMeet": [],
+    "F24.apiSwapMeet": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiFixedEq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiLeast": [],
+    "F24.apiSubstitute": [],
+    "F24.apiUniversalEscape": [],
+    "F24.apiPassUnit": [],
+    "F24.apiPassMono": [],
+    "F24.apiPassJoin": [],
+    "F24.apiRecover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiEmptyIntersection": [],
+    "F24.apiInduct": [],
+    "F24.apiPresentation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiFixedStable": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiLeftGen": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiMultStable": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiSpine": [],
+    "F24.apiAddOutput": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiNoZero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiOnlyZero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiWeaken": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiSupport": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiAtStage": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiEventually": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiAdj": [],
+    "F24.apiImageMono": [],
+    "F24.apiImageComp": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiDetectCollision": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiToTests": [],
+    "F24.apiToProofs": [],
+    "F24.apiPipeline": [],
+    "F24.apiOpPreserves": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiExactCriterion": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiStableImage": [],
+    "F24.apiGenImage": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiAgreeGen": [],
+    "F24.apiDisagree": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiMoveUnit": [],
+    "F24.apiMoveMono": [],
+    "F24.apiMoveJoin": [],
+    "F24.apiMoveSquare": [
+      "Quot.sound"
+    ],
+    "F24.apiNormalClass": [],
+    "F24.apiClassEq": [
+      "Quot.sound"
+    ],
+    "F24.apiNormalFixed": [],
+    "F24.apiClassNormal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiNormalInj": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiTheoryInd": [],
+    "F24.apiMergeTest": [
+      "propext"
+    ],
+    "F24.apiSeparate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiMergeClosed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiMixedFacts": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiRedundant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiExchangeIff": [],
+    "F24.apiCollapse": [],
+    "F24.apiMustExchange": [],
+    "F24.apiCompositeFixed": [],
+    "F24.apiBothTests": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiTrigger": [],
+    "F24.apiFireLaws": [],
+    "F24.apiGoodOrder": [
+      "propext"
+    ],
+    "F24.apiBadOrder": [],
+    "F24.apiNoReverse": [],
+    "F24.apiCombineClass": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiCombineComm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiCombineIdem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiCombineAssoc": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiDuplicateBoundary": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiImageAbsorb": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiDescend": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiTranslateClass": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiTranslateComp": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiImageEither": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.apiMigrateMerge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certSeven": [],
+    "F24.certAssign": [],
+    "F24.certBoth": [],
+    "F24.certParse": [],
+    "F24.certRepeated": [],
+    "F24.certSeam": [],
+    "F24.certMeaning": [],
+    "F24.certReflect": [],
+    "F24.certRecord": [
+      "propext"
+    ],
+    "F24.certComplete": [
+      "propext"
+    ],
+    "F24.certTestLaw": [
+      "propext"
+    ],
+    "F24.certFailure": [
+      "propext"
+    ],
+    "F24.certConstant": [],
+    "F24.certClient": [
+      "propext"
+    ],
+    "F24.certCall": [
+      "propext"
+    ],
+    "F24.certAbstract": [
+      "propext"
+    ],
+    "F24.certTables": [
+      "propext"
+    ],
+    "F24.certWaiting": [],
+    "F24.certSuffix": [
+      "propext"
+    ],
+    "F24.certEntry": [
+      "propext"
+    ],
+    "F24.certSameTest": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certBuilder": [
+      "Quot.sound"
+    ],
+    "F24.certTight": [
+      "propext"
+    ],
+    "F24.certLength": [
+      "propext"
+    ],
+    "F24.certQuadratic": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certOtherCharge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certSubVal": [],
+    "F24.certInstance": [
+      "propext"
+    ],
+    "F24.certSubComp": [],
+    "F24.certNegative": [],
+    "F24.certRecover": [
+      "propext"
+    ],
+    "F24.certLift": [],
+    "F24.certExtract": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certLocal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certErase": [],
+    "F24.certZigzag": [],
+    "F24.certDerSound": [],
+    "F24.certDerLift": [],
+    "F24.certForbidden": [
+      "propext"
+    ],
+    "F24.certUnpack": [],
+    "F24.certJoinPack": [],
+    "F24.certNormalize": [],
+    "F24.certCalculus": [
+      "propext"
+    ],
+    "F24.certTwice": [],
+    "F24.certMoved": [
+      "propext"
+    ],
+    "F24.certAction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certActionTest": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certAmbiguous": [
+      "propext"
+    ],
+    "F24.certScripts": [
+      "propext"
+    ],
+    "F24.certTrace": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certMeet": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certFirstMeeting": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certBadMeet": [
+      "propext"
+    ],
+    "F24.certCheckpoint": [
+      "propext"
+    ],
+    "F24.certShift": [],
+    "F24.certPushMap": [
+      "Quot.sound"
+    ],
+    "F24.certExpandLaw": [
+      "Quot.sound"
+    ],
+    "F24.certPlanWord": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certDescription": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certGrowth": [
+      "propext"
+    ],
+    "F24.certLarge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certBound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certMapTree": [],
+    "F24.certMapPlan": [
+      "Quot.sound"
+    ],
+    "F24.certWeightLaw": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certReject": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certSameSize": [],
+    "F24.certBridge": [
+      "Quot.sound"
+    ],
+    "F24.certService": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certConsume": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certRefactor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certServiceWitness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.certRegression": [
+      "propext"
+    ],
+    "F24.teamOrder": [],
+    "F24.teamRecover": [
+      "Quot.sound"
+    ],
+    "F24.teamViewTest": [
+      "propext"
+    ],
+    "F24.teamHidden": [
+      "Quot.sound"
+    ],
+    "F24.teamFront": [
+      "propext"
+    ],
+    "F24.teamBack": [
+      "propext"
+    ],
+    "F24.teamIntegrable": [
+      "propext"
+    ],
+    "F24.teamFork": [],
+    "F24.teamLeast": [
+      "propext"
+    ],
+    "F24.teamUniversal": [
+      "propext"
+    ],
+    "F24.teamSymm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamPairwise": [
+      "propext"
+    ],
+    "F24.teamAssoc": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamDelete": [],
+    "F24.teamFrame": [
+      "propext"
+    ],
+    "F24.teamConstant": [
+      "propext"
+    ],
+    "F24.teamAgain": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamInterrupted": [],
+    "F24.teamAction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamIdentity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamTwoTests": [
+      "propext"
+    ],
+    "F24.teamFaithful": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamNoRecord": [
+      "Quot.sound"
+    ],
+    "F24.teamChanged": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamReconstruct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamNecessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamUnique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamCriterion": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamReplay": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamDetect": [
+      "propext"
+    ],
+    "F24.teamReviseDelete": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamLocalChecks": [],
+    "F24.teamSkew": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamPreserve": [
+      "propext"
+    ],
+    "F24.teamMissingRead": [],
+    "F24.teamStable": [
+      "propext"
+    ],
+    "F24.teamSeparate": [],
+    "F24.teamSquare": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamOverestimate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamCut": [],
+    "F24.teamPlanSound": [],
+    "F24.teamAdvance": [],
+    "F24.teamCounts": [],
+    "F24.teamLength": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamSlide": [
+      "propext"
+    ],
+    "F24.teamSerial": [
+      "propext"
+    ],
+    "F24.teamAnyWeave": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamReport": [],
+    "F24.teamQuantify": [],
+    "F24.teamWitnesses": [],
+    "F24.teamNegative": [],
+    "F24.teamLinkCut": [],
+    "F24.teamJoint": [],
+    "F24.teamResidual": [],
+    "F24.teamReplace": [],
+    "F24.teamVacuous": [],
+    "F24.teamMutual": [
+      "propext"
+    ],
+    "F24.teamEntry": [],
+    "F24.teamGuarded": [],
+    "F24.teamBounded": [],
+    "F24.teamCollect": [],
+    "F24.teamCompleteReview": [],
+    "F24.teamTransferReview": [],
+    "F24.teamRobust": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.teamAppend": [],
+    "F24.teamReverse": [],
+    "F24.teamClient": [],
+    "F24.teamRelease": [],
+    "F24.teamDirected": [],
+    "F24.diaOrbitAdd": [],
+    "F24.diaTicks": [],
+    "F24.diaBatches": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.diaReports": [],
+    "F24.diaSimulate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.diaSeparate": [],
+    "F24.diaClockLaws": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.diaMismatch": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.diaPriorities": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.diaPointwise": [],
+    "F24.diaAtFive": [],
+    "F24.diaExt": [
+      "Quot.sound"
+    ],
+    "F24.diaOtherGrows": [],
+    "F24.diaAlignedEq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.diaAlignedOrbit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.diaMoveVal": [],
+    "F24.diaMoveComp": [],
+    "F24.diaMoveBack": [],
+    "F24.diaCurrentSquare": [],
+    "F24.diaBridge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.diaByConstruction": [],
+    "F24.diaDirectSlot": [],
+    "F24.diaOldParents": [],
+    "F24.diaProofChoice": [],
+    "F24.diaLeastTick": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.diaUpgradeOrbit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.simpLabHit": [],
+    "F24.simpLabMiss": [],
+    "F24.simpLabReadBack": [
+      "propext"
+    ],
+    "F24.simpLabReadRev": [],
+    "F24.simpLabClash": [],
+    "F24.simpLabShadow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.simpLabSelf": [
+      "Quot.sound"
+    ],
+    "F24.simpLabSwap": [
+      "Quot.sound"
+    ],
+    "F24.simpLabScoped": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.simpLabBuried": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.simpLabPeak": [],
+    "F24.simpLabInvariant": [],
+    "F24.simpLabReach": [],
+    "F24.simpLabConfluent": [],
+    "F24.simpLabWrongWay": [],
+    "F24.simpLabObserve": [],
+    "F24.simpLabAt": [],
+    "F24.simpLabAdapt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.simpLabBranches": [],
+    "F24.simpLabPass": [],
+    "F24.simpLabBridge": [
+      "Quot.sound"
+    ],
+    "F24.simpLabLogHit": [
+      "Quot.sound"
+    ],
+    "F24.simpLabLogMiss": [
+      "Quot.sound"
+    ],
+    "F24.simpLabLogShadow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.simpLabLogDifferent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.simpLabMigrated": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.portExt": [
+      "Quot.sound"
+    ],
+    "F24.portAssoc": [],
+    "F24.portFixture": [],
+    "F24.portGap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.portRound": [],
+    "F24.portReverse": [
+      "Quot.sound"
+    ],
+    "F24.portSubstitute": [
+      "Quot.sound"
+    ],
+    "F24.portImpossible": [
+      "Quot.sound"
+    ],
+    "F24.portDirectLaw": [
+      "Quot.sound"
+    ],
+    "F24.portProductAppend": [],
+    "F24.portConvert": [
+      "propext"
+    ],
+    "F24.portSaved": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.portTwice": [],
+    "F24.portCommute": [
+      "Quot.sound"
+    ],
+    "F24.portSplit": [],
+    "F24.portPowers": [
+      "Quot.sound"
+    ],
+    "F24.portAccident": [
+      "Quot.sound"
+    ],
+    "F24.portTags": [],
+    "F24.portFlatLaw": [],
+    "F24.portSuffix": [
+      "propext"
+    ],
+    "F24.portCutover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.portRolling": [
+      "propext"
+    ],
+    "F24.diffRight": [],
+    "F24.diffMiddle": [],
+    "F24.diffZero": [],
+    "F24.diffZeroAgain": [],
+    "F24.homRefl": [],
+    "F24.homSymm": [],
+    "F24.homTrans": [],
+    "F24.clsEq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.clsBoundary": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.cycleImage": [],
+    "F24.witnessImage": [],
+    "F24.onHCls": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.onHUnique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.onCyclesComp": [],
+    "F24.onHComp": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.onHId": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.onHSquare": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.deformCycle": [],
+    "F24.invariantH": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.recoverClass": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.noLoss": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.wideCycle": [
+      "propext"
+    ],
+    "F24.wideBoundary": [
+      "propext"
+    ],
+    "F24.firstBit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.packAfter": [
+      "propext"
+    ],
+    "F24.slideLaw": [
+      "propext"
+    ],
+    "F24.slideAdd": [
+      "propext"
+    ],
+    "F24.migration": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.translated": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.bitTest": [
+      "propext"
+    ],
+    "F24.classifyBit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.impossibleDisplay": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.twoTests": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.labLevels": [
+      "propext"
+    ],
+    "F24.labLocal": [
+      "propext"
+    ],
+    "F24.labSpec": [],
+    "F24.labInitial": [],
+    "F24.labNumeral": [],
+    "F24.labPair": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.labContract": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.labOther": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.labRecover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.replaceModels": [],
+    "F24.refineModels": [],
+    "F24.noGlobalModel": [],
+    "F24.shiftDegree": [],
+    "F24.zeroMatters": [
+      "propext"
+    ],
+    "F24.linkedDegrees": [],
+    "F24.transferTest": [],
+    "F24.oneOmission": [],
+    "F24.fullTransfer": []
   }
 }

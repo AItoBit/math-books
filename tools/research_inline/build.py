@@ -3,7 +3,7 @@ from pathlib import Path
 import re, html, json, zipfile, hashlib
 import xml.etree.ElementTree as ET
 import fitz
-import audit, printbook, proof_index, uuid
+import audit, printbook, proof_index, uuid, diagrams
 from config import code, title, target, src
 
 source=src.read_text()
@@ -77,7 +77,7 @@ def content(i,web=False):
             listing='<pre><code>'+esc(para)+'</code></pre>'
 
             parts.append(listing)
-        elif k=='text':parts.append(f'<p>{markup(para)}</p>')
+        elif k=='text':parts.append(diagrams.svg(para)+f'<p>{markup(para)}</p>')
         else:parts.append(f'<h2>{esc(para)}</h2>')
     back="#contents" if web else "nav.xhtml"
     end=f'<a href="{back}">Contents</a>'
@@ -89,7 +89,7 @@ def content(i,web=False):
 
 def navigation(web=False):
     tag='id="contents"' if web else 'epub:type="toc" id="contents"'
-    out=[f'<nav {tag}><p class="meta">{code} &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>{title}</h1><ol>']
+    out=[f'<p class="meta">{code} &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><nav {tag}><h1>{title}</h1><ol>']
     for i,(t,_) in enumerate(chapters):
         href=f"#part{i}" if web else f"c{i}.xhtml"
         out.append(f'<li><a href="{href}">{esc(t) if i else "Introduction"}</a></li>')
@@ -103,16 +103,21 @@ def publish_draft():
     Path(code+".html").write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"/>'
          '<meta name="viewport" content="width=device-width,initial-scale=1"/>'
          f'<title>{code} &#183; {title} &#183; Draft</title><style>{css}</style></head><body>'+navigation(True)+
-         ''.join(content(i,True) for i in range(len(chapters)))+'</body></html>')
+         ''.join(content(i,True) for i in range(len(chapters)))+'</body></html>', newline='\n')
     files={"mimetype":"application/epub+zip",
         "META-INF/container.xml":'<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="EPUB/book.opf" media-type="application/oebps-package+xml"/></rootfiles></container>',
         "EPUB/nav.xhtml":xhtml(title,navigation()),"EPUB/book.css":css}
     items=['<item id="contents" href="nav.xhtml" properties="nav" media-type="application/xhtml+xml"/>',
            '<item id="css" href="book.css" media-type="text/css"/>']
+    if code == "F24":
+        with fitz.open(code+".pdf") as pdf:
+            files['EPUB/cover.png']=pdf[0].get_pixmap(matrix=fitz.Matrix(2,2)).tobytes("png")
+        items.append('<item id="cover" href="cover.png" properties="cover-image" media-type="image/png"/>')
     spine=['<itemref idref="contents"/>']
     for i,(t,_) in enumerate(chapters):
         files[f'EPUB/c{i}.xhtml']=xhtml(t,content(i))
-        items.append(f'<item id="c{i}" href="c{i}.xhtml" media-type="application/xhtml+xml"/>')
+        props=' properties="svg"' if '<svg ' in files[f'EPUB/c{i}.xhtml'] else ''
+        items.append(f'<item id="c{i}" href="c{i}.xhtml" media-type="application/xhtml+xml"{props}/>')
         spine.append(f'<itemref idref="c{i}"/>')
     files['EPUB/book.opf']=f'''<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en">
@@ -124,7 +129,8 @@ def publish_draft():
     with zipfile.ZipFile(code+".epub","w") as z:
         for name,data in files.items():
             info=zipfile.ZipInfo(name,(2026,12,28,0,0,0))
-            z.writestr(info,data.encode(),compress_type=zipfile.ZIP_STORED if name=='mimetype' else zipfile.ZIP_DEFLATED)
+            info.create_system=3
+            z.writestr(info,data if isinstance(data,bytes) else data.encode(),compress_type=zipfile.ZIP_STORED if name=='mimetype' else zipfile.ZIP_DEFLATED)
 
 def plain(t):
     return re.sub(r'\[([^]]+)\]\((https://[^)]+)\)',r'\1',t).replace("**","")
@@ -143,6 +149,7 @@ def check_digital():
                 if ref and not ref.startswith("https://"):assert "EPUB/"+ref in z.namelist()
         opf=trees["EPUB/book.opf"]
         manifest={n.attrib['id']:n.attrib['href'] for n in opf.findall('.//{*}item')}
+        assert all("EPUB/"+href in z.namelist() for href in manifest.values())
         assert [manifest[node.get("idref")] for node in opf.findall('.//{*}itemref')]==['nav.xhtml']+[f'c{i}.xhtml' for i in range(len(chapters))]
         for i,(t,blocks) in enumerate(chapters):
             for section in (web.find(f'.//section[@id="part{i}"]'),trees[f'EPUB/c{i}.xhtml'].find('.//{*}section')):
@@ -153,7 +160,7 @@ def check_digital():
 def check_print(starts,count):
     def clean(t):return re.sub(r'\s','',t)
     with fitz.open(code+".pdf") as pdf:
-        assert len(pdf)==count and [x[2] for x in pdf.get_toc()]==[1,2]+starts
+        assert len(pdf)==count and [x[2] for x in pdf.get_toc()]==list(range(1,starts[0]))+starts
         links=0
         for p in pdf:
             assert p.get_text().strip()
@@ -164,12 +171,22 @@ def check_print(starts,count):
                 dest=link["page"]
                 dest=int(dest) if isinstance(dest,str) else dest+1
                 assert 1<=dest<=count
-                if p.number!=1:assert dest==2
+                if p.number+1 >= starts[0]:
+                    chapter=max(i for i,n in enumerate(starts) if n<=p.number+1)
+                    assert dest==2+chapter//printbook.contents_size
+                elif p.number:
+                    assert 2<=dest<starts[0] or dest in starts
                 links+=1
-        assert links==len(starts)+count-1
+        toc_pages=starts[0]-2
+        assert links==len(starts)+count-1+toc_pages*(toc_pages-1)
         for (t,blocks),a,b in zip(chapters,starts,starts[1:]+[count+1]):
             body=''.join(pdf[i].get_text(clip=fitz.Rect(33,48,534,695)) for i in range(a-1,b-1))
-            expected=t+''.join(plain(x)+''.join(re.findall(r'\]\((https?://.*?)\)',x)) for k,x in blocks)
+            expected=t
+            for k,x in blocks:
+                figure=diagrams.drawing(x)
+                if figure:
+                    expected+=''.join(label for _,_,label in figure[0])
+                expected+=plain(x)+''.join(re.findall(r'\]\((https?://.*?)\)',x))
             assert clean(body)==clean(expected), (t,len(clean(body)),len(clean(expected)))
     return links
 
@@ -178,9 +195,9 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 if __name__=="__main__":
     assert __debug__, "Run without Python optimization"
     a=audit.check(source)
+    starts,n=printbook.render(chapters)
     publish_draft()
     check_digital()
-    starts,n=printbook.render(chapters)
     links=check_print(starts,n)
     exercise_count=proof_index.index(source,a,chapters)
     report={"code":code,"status":"draft","target_pdf_pages":target,"pdf_pages":n,
@@ -188,6 +205,6 @@ if __name__=="__main__":
        "pdf_internal_links":links,"solved_exercises":exercise_count,
        "lean_theorems":a["theorems"], "sha256":{f:sha(f) for f in
           (code+".lean","audit.json",code+".pdf",code+".epub",code+".html")}}
-    Path('edition.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+    Path('edition.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n', newline='\n')
     print(n,"PDF pages;",links,"internal links; EPUB/HTML and PDF contents matched")
 

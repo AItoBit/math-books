@@ -91,6 +91,24 @@ def jacket(b, prefix=""):
             f'alt="{escape(b["short"])} cover"></span>')
 
 
+def graduate_shelf():
+    editions = []
+    for book in curriculum.graduate_editions().values():
+        title = escape(book["title"])
+        links = []
+        for label, href in book["editions"].items():
+            download = " download" if label == "EPUB" else ""
+            links.append(f'<a href="{escape(href, quote=True)}"'
+                         f' aria-label="{title} · {escape(label)}"{download}>{escape(label)}</a>')
+        editions.append(f'<h3><a href="{escape(book["href"], quote=True)}">{title}</a></h3>'
+                        f'<div class="links">{"".join(links)}</div>')
+    return f'''<section id="graduate-books" aria-labelledby="graduate-title">
+<h2 id="graduate-title">Graduate books</h2>
+{"".join(editions)}
+<p><a href="curriculum/?level=graduate">Graduate curriculum and prerequisites{ARROW}</a></p>
+</section>'''
+
+
 def shelf(books):
     cards = []
     total = sum(len(b["chapters"]) for b in books)
@@ -119,10 +137,12 @@ def shelf(books):
 <div><h1>Mathematics library</h1>
 <p id="stats" role="status">{len(books)} books · {total} chapters · {len(years)} years</p>
 <nav class="catalogue-links" aria-label="Browse the collection">
+<a href="#graduate-books">Graduate books</a>
 <a href="curriculum/?view=books">All editions</a>
 <a href="curriculum/">Subjects and reading paths</a>
 <a href="{REPO}/tree/main/library">Book folders ↗</a></nav></div>
 <a id="resume" hidden>Continue reading</a></div>
+{graduate_shelf()}
 <div class="filters" hidden>
 <div class="tabs" role="group" aria-label="Filter by year">
 <button type="button" data-year="" aria-pressed="true">All books</button>{filters}</div>

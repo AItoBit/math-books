@@ -137,6 +137,35 @@ def editions(module, slug, base="https://aitobit.github.io/math-books/read/"):
             "EPUB": reader + module + ".epub", "Verso": root + f"MathBooks/{module}/"}
 
 
+def graduate_editions(base="./"):
+    """The F8 downloads are staged by tools/build.py beside the Verso output."""
+    root = base.removesuffix("read/") if base.endswith("/read/") else base + "../"
+    study = root + "books/ModelTheory/"
+    return {
+        "ModelTheory": {
+            "title": "Model Theory · opening manuscript (draft)",
+            "href": root + "MathBooks/ModelTheory/",
+            "editions": {
+                "Verso": root + "MathBooks/ModelTheory/",
+                "PDF": root + "books/ModelTheory.pdf",
+                "EPUB": root + "books/ModelTheory.epub",
+                "Lean source": "https://github.com/AItoBit/math-books/blob/main/MathBooks/ModelTheory.lean",
+            },
+        },
+        "ModelTheoryCourse": {
+            "title": "Model Theory · study edition and proof companion",
+            "href": study,
+            "editions": {
+                "Read": study,
+                "Verso": root + "MathBooks/ModelTheoryCourse/",
+                "PDF": study + "ModelTheory.pdf",
+                "EPUB": study + "ModelTheory.epub",
+                "Lean source": study + "ModelTheory.lean",
+            },
+        },
+    }
+
+
 def render(root, books, slug, base="../"):
     data = load(root, books)
     for group in ("volumes", "projects"):
@@ -145,6 +174,9 @@ def render(root, books, slug, base="../"):
     for module, title in data["books"].items():
         links = editions(module, slug, base)
         data["books"][module] = dict(title=title, href=links["Read"], editions=links)
+    graduate = graduate_editions(base)
+    data["volumes"]["F8"]["books"].extend(graduate)
+    data["books"].update(graduate)
     template = (root / "web/curriculum.html").read_text(encoding="utf-8")
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     return template.replace("@@HOME@@", escape(base, quote=True)).replace("@@DATA@@", body)

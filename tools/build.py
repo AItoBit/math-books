@@ -299,6 +299,7 @@ if __name__ == "__main__":
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(ROOT / "editorial/check_proofs.py")], cwd=ROOT, check=True)
     with research_reader.verso_sources(ROOT):
         subprocess.run(["lake", "build"], cwd=ROOT, check=True)
         sampling = sampling_site.audit(BOOKS["SamplingTechniques"][2])

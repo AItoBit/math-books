@@ -1,0 +1,40 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+F15.lean   SHA256 55680661c356ce88d28da26b40d47a36e8489eb2548c1ba86a2f2fc2be610886
+Lean documentation mode: Verso
+Checked declarations: 34
+Observed dependencies: Classical.choice, Quot.sound, propext
+
+'History.locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.twiceTri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.twoViews' depends on axioms: [propext]
+'History.saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.twoStarts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.squaresModFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.noReducedRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.complexNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.turnsDoNotCommute' does not depend on any axioms
+'History.splitQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.inverseUnique' depends on axioms: [Quot.sound]
+'History.shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.recurrence' does not depend on any axioms
+'History.shifted' does not depend on any axioms
+'History.discreteUniqueness' depends on axioms: [propext, Quot.sound]
+'History.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.evenFactors' does not depend on any axioms
+'History.fitTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.lineCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.projectiveScale' depends on axioms: [propext]
+'History.median' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.parallelLines' depends on axioms: [propext]
+'History.translateProof' does not depend on any axioms
+'History.regroup' does not depend on any axioms
+'History.taxicab' does not depend on any axioms
+'History.finiteEvidence' depends on axioms: [propext]
+'History.naturality' does not depend on any axioms
+'History.checkCandidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.diagonal' does not depend on any axioms
+'History.noWitness' depends on axioms: [propext, Quot.sound]
+'History.positiveForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'History.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]

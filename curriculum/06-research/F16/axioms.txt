@@ -1,0 +1,99 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+F16.lean   SHA256 08f183217c41a993c1f466a140a8c64c3ba35df731cada94db2005870ce964d5
+Lean documentation mode: Verso
+Checked declarations: 93
+Observed dependencies: Classical.choice, Quot.sound, propext
+
+'LargeCardinals.Measure.hasPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.noEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.replaceOn' does not depend on any axioms
+'LargeCardinals.Measure.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.both' does not depend on any axioms
+'LargeCardinals.Measure.either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.principalAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.twoPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.oneColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.uniqueColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.closedOfColors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.avoidsRange' does not depend on any axioms
+'LargeCardinals.Measure.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.strictBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.relabel' does not depend on any axioms
+'LargeCardinals.Measure.missesUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.noSmallCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.columnPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.noEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.strongLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.diagonalCoding' does not depend on any axioms
+'LargeCardinals.Measure.largeMember' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.pressOfDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.diagonalOfPress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.agreesWithVote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.homogeneousPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.earlierOnly' does not depend on any axioms
+'LargeCardinals.Measure.manyColors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.samePoint' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.relationTest' depends on axioms: [propext]
+'LargeCardinals.Measure.diagInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.diagRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.representative' does not depend on any axioms
+'LargeCardinals.Measure.noNewPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.atPointEvaluation' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.identityIsNew' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.aboveConstants' depends on axioms: [propext]
+'LargeCardinals.Measure.firstNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.segmentAtIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.missedPredecessor' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.principalDiagonal' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.descentTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.escapeFinite' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.escapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.naturalsDescendFinitely' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.countableCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.noExtraNaturals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.columnStep' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.classesStep' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.chooseRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.los' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.successorMeaning' depends on axioms: [propext]
+'LargeCardinals.Measure.reflectSuccessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Worlds.searchMeaning' depends on axioms: [propext]
+'LargeCardinals.Worlds.extendImage' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Worlds.absolute' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Worlds.upward' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Worlds.pairInitial' depends on axioms: [propext]
+'LargeCardinals.Worlds.failsDownward' depends on axioms: [propext]
+'LargeCardinals.Worlds.subsetAbsolute' does not depend on any axioms
+'LargeCardinals.Worlds.collapseInjective' does not depend on any axioms
+'LargeCardinals.Worlds.collapseInitial' does not depend on any axioms
+'LargeCardinals.Worlds.collapseUnique' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Worlds.rigid' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Worlds.twoRoots' does not depend on any axioms
+'LargeCardinals.Definitions.everything' depends on axioms: [propext]
+'LargeCardinals.Definitions.singleton' depends on axioms: [propext]
+'LargeCardinals.Definitions.visiblePart' depends on axioms: [propext]
+'LargeCardinals.Definitions.complement' depends on axioms: [propext]
+'LargeCardinals.Definitions.intersectSameTuple' depends on axioms: [propext]
+'LargeCardinals.Definitions.invariance' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Definitions.transport' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Definitions.swapInvariant' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Definitions.noNamedPoint' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Definitions.missingSubset' does not depend on any axioms
+'LargeCardinals.Construction.disjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Construction.listedMeaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Construction.listedDefinable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Construction.successorTransitive' does not depend on any axioms
+'LargeCardinals.Construction.limitTransitive' does not depend on any axioms
+'LargeCardinals.Construction.matchingStages' depends on axioms: [Quot.sound]
+'LargeCardinals.Construction.noOmissions' does not depend on any axioms
+'LargeCardinals.Measure.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.smallTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.oldPredecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.firstGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Scott.fixed' does not depend on any axioms
+'LargeCardinals.Scott.fixedFormula' depends on axioms: [propext]
+'LargeCardinals.Scott.disagreement' does not depend on any axioms
+'LargeCardinals.Scott.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Scott.incompatible' does not depend on any axioms

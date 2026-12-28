@@ -1,0 +1,28 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+F19.lean   SHA256 58c4e79b30c4caa5efc5cbb68e9b26c3bb7d32fddb35480efa9375bd74167d73
+Lean documentation mode: Verso
+Checked declarations: 22
+Observed dependencies: Classical.choice, Quot.sound, propext
+
+'F19.ladder_separates' does not depend on any axioms
+'F19.equality_stable' depends on axioms: [propext]
+'F19.one_equality' depends on axioms: [propext, Quot.sound]
+'F19.ladder_of_shattering' depends on axioms: [Classical.choice]
+'F19.stable_nip' depends on axioms: [Classical.choice]
+'F19.member_shatters' does not depend on any axioms
+'F19.member_not_nip' does not depend on any axioms
+'F19.member_unstable' depends on axioms: [Classical.choice]
+'F19.nested_omits_pair' depends on axioms: [propext]
+'F19.threshold_nip' depends on axioms: [propext]
+'F19.threshold_unstable' does not depend on any axioms
+'F19.threshold_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F19.restrict_sample' does not depend on any axioms
+'F19.threshold_bound' depends on axioms: [propext]
+'F19.transpose_ladder' depends on axioms: [propext]
+'F19.transpose_stable' depends on axioms: [propext]
+'F19.address_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F19.dual_shattering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F19.dual_nip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F19.transpose_nip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F19.sample_stable' does not depend on any axioms
+'F19.sample_nip' does not depend on any axioms

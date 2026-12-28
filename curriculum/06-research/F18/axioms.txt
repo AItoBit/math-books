@@ -1,0 +1,32 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+F18.lean   SHA256 7bbb63cf5dc90584b0b2b2a28f6dcfc36db21b37061e2eb83f5f8b099c6c44cf
+Lean documentation mode: Verso
+Checked declarations: 26
+Observed dependencies: Classical.choice, Quot.sound, propext
+
+'F18.trace_pieces' does not depend on any axioms
+'F18.convex_settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.pieces_settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.sampled_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.alternating_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.reversing_observer' depends on axioms: [propext, Quot.sound]
+'F18.reduced_unique' depends on axioms: [propext, Quot.sound]
+'F18.power_reduced' depends on axioms: [propext, Quot.sound]
+'F18.unit_height' does not depend on any axioms
+'F18.height_power' depends on axioms: [propext, Quot.sound]
+'F18.reduce_first' does not depend on any axioms
+'F18.square_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.parabola_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.mem_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.row_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.mem_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.search_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.rows_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.search_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.search_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.small_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.length_step' depends on axioms: [propext]
+'F18.rows_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.beats_fourth_root' depends on axioms: [propext, Classical.choice, Quot.sound]

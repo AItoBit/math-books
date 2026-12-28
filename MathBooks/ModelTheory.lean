@@ -1489,7 +1489,122 @@ theorem vertex_and_no_loop_satisfiable :
     obtain ⟨x, hx⟩ := (loopSentence_holds_iff isolated).mp h
     exact hx
 
+/-!
+## Transporting theories along graph isomorphisms
+
+Two graphs can be described with different vertex names and still have
+the same structure. An embedding that is surjective changes only those
+names. For example, reverse the names of the two vertices in the graph
+with a single directed edge, and relabel the edges accordingly. Then the
+renaming is an isomorphism. Merely reversing the edge while keeping the
+vertex map fixed would not satisfy the edge condition for an embedding.
+
+We now prove that this kind of renaming preserves the truth of scoped
+formulas. The result includes closed sentences on the empty graph. In
+context zero the two environments agree because there is no variable
+index at which they could differ. No default vertex is needed.
+
+**Assignment lemma.** Transporting an environment extended by a
+witness gives the environment obtained by transporting the old
+entries and then extending with the transported witness. At index zero
+both sides give the image of the witness. At a successor index they
+give the image of the same old entry.
+
+**Invariance theorem.** Induct on the formula, with the environment
+left arbitrary. Equality uses injectivity and the fact that functions
+send equal arguments to equal results. The edge case uses the two
+directions of the embedding's edge condition. Negation and conjunction
+follow by applying the equivalences for their immediate subformulas.
+For an existential formula, map a source witness forward. In the reverse
+direction use surjectivity to choose a preimage of the target witness.
+In both directions the assignment lemma permits the induction hypothesis
+to be applied to the body.
+-/
+
+private theorem map_scoped_extend {A : Type u} {B : Type v} {n : Nat}
+    (f : A → B) (s : Fin n → A) (x : A) :
+    (fun i => f (Fin.cases x s i)) = Fin.cases (f x) (fun i => f (s i)) := by
+  funext i
+  refine Fin.cases ?_ (fun j => ?_) i
+  · rfl
+  · rfl
+
+theorem ScopedGraphFormula.eval_iff_of_surjective {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) (onto : ∀ y, ∃ x, f.map x = y)
+    {n : Nat} (p : ScopedGraphFormula n) (s : Fin n → G.Carrier) :
+    p.eval H (fun i => f.map (s i)) ↔ p.eval G s := by
+  induction p with
+  | eq i j => exact ⟨fun h => f.injective h, fun h => congrArg f.map h⟩
+  | edge i j => exact f.edge_iff (s i) (s j)
+  | neg p ih =>
+    change (¬ p.eval H (fun i => f.map (s i))) ↔ ¬ p.eval G s
+    exact ⟨fun h hp => h ((ih s).mpr hp), fun h hp => h ((ih s).mp hp)⟩
+  | conj p q ihp ihq => exact and_congr (ihp s) (ihq s)
+  | ex p ih =>
+    change (∃ y, p.eval H (Fin.cases y (fun i => f.map (s i)))) ↔
+      ∃ x, p.eval G (Fin.cases x s)
+    constructor
+    · rintro ⟨y, hy⟩
+      obtain ⟨x, rfl⟩ := onto y
+      rw [← map_scoped_extend f.map s x] at hy
+      exact ⟨x, (ih (Fin.cases x s)).mp hy⟩
+    · rintro ⟨x, hx⟩
+      refine ⟨f.map x, ?_⟩
+      rw [← map_scoped_extend f.map s x]
+      exact (ih (Fin.cases x s)).mpr hx
+
+/-!
+**Corollary.** Isomorphic graphs satisfy the same graph sentences, and
+therefore model exactly the same theories. To prove the first claim,
+apply invariance with the unique environment on zero slots. To prove
+the second, take an arbitrary required sentence and use the first claim.
+The argument has no restriction on the number of required sentences.
+-/
+
+theorem graphSentence_holds_iff_of_surjective {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) (onto : ∀ y, ∃ x, f.map x = y) (p : GraphSentence) :
+    p.holds H ↔ p.holds G := by
+  have eqEnv : (fun i : Fin 0 => f.map (Fin.elim0 i)) =
+      (Fin.elim0 : Fin 0 → H.Carrier) := by
+    funext i
+    exact Fin.elim0 i
+  have invariant := p.eval_iff_of_surjective f onto Fin.elim0
+  rw [eqEnv] at invariant
+  exact invariant
+
+theorem graphModels_iff_of_surjective {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) (onto : ∀ y, ∃ x, f.map x = y) (T : GraphSentence → Prop) :
+    GraphModels H T ↔ GraphModels G T := by
+  constructor
+  · intro model p hp
+    exact (graphSentence_holds_iff_of_surjective f onto p).mp (model p hp)
+  · intro model p hp
+    exact (graphSentence_holds_iff_of_surjective f onto p).mpr (model p hp)
+
+/-!
+**Exercise.** Let an embedding be surjective. If its source satisfies
+T and its target fails p, prove that the source itself refutes the
+claim that T entails p. The target may live in a different carrier
+universe from the source.
+
+**Solution.** Transport failure of p from the target to the source:
+if p held in the source, isomorphism invariance would make it true in
+the target. Now the source models T and fails p, so use it as a
+countermodel in its own universe. There is no need to move a graph
+between universes.
+-/
+
+theorem graphEntails_refuted_at_isomorphic_copy {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) (onto : ∀ y, ∃ x, f.map x = y)
+    {T : GraphSentence → Prop} {p : GraphSentence}
+    (model : GraphModels G T) (fails : ¬ p.holds H) :
+    ¬ GraphEntails.{u} T p := by
+  intro consequence
+  exact fails ((graphSentence_holds_iff_of_surjective f onto p).mpr (consequence G model))
+
 end MathBooks.ModelTheory
 
-#print axioms MathBooks.ModelTheory.graphEntails_iff_unsatisfiable_negation
-#print axioms MathBooks.ModelTheory.vertex_and_no_loop_satisfiable
+#print axioms MathBooks.ModelTheory.ScopedGraphFormula.eval_iff_of_surjective
+#print axioms MathBooks.ModelTheory.graphSentence_holds_iff_of_surjective
+#print axioms MathBooks.ModelTheory.graphModels_iff_of_surjective
+#print axioms MathBooks.ModelTheory.graphEntails_refuted_at_isomorphic_copy

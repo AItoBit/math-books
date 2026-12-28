@@ -164,6 +164,8 @@ class Book:
         self.diagrams = plates(module)
         self.practice = []
         self.seen = {}
+        self.constructions = {}
+        self.loops_practice = {}
         self.sec = "Reading routes"
 
     def new(self):
@@ -171,7 +173,7 @@ class Book:
         self.y = 74
 
     def need(self,h):
-        if self.y+h > (783 if self.module == "Inference" else 800):
+        if self.y+h > {"Loops": 785, "Inference": 783}.get(self.module, 800):
             self.new()
 
     def emit(self,*op):
@@ -187,6 +189,8 @@ class Book:
             return
         text = " ".join(text.split())
         mat = re.match(r"^(Lemma|Theorem|Exercise|Example|Solution|Proof|Scope|Hint|Workshop|Definition|Corollary|Reading routes|Conventions|Prerequisites|Notation|Proposition)\. ",text)
+        if self.module == "Loops" and not mat:
+            mat = re.match(r"^(Reading note)\. ",text)
         tag = mat[1] if mat else ""
         if tag:
             text = text[mat.end():]
@@ -208,6 +212,8 @@ class Book:
                 reserve = {"Exercise": 105, "Workshop": 105, "Hint": 62,
                            "Lemma": 62, "Theorem": 62, "Example": 62, "Corollary": 62}.get(tag, 0)
             self.need(min(height + reserve, 565))
+        if self.module == "Loops" and tag in {"Exercise", "Workshop"}:
+            self.loops_practice.setdefault(self.ch, []).append((tag, len(self.pages)))
         if tag == "Scope":
             self.scope[self.ch] = len(self.pages)
         if tag:
@@ -250,6 +256,9 @@ class Book:
             self.y += 2
             for line in block:
                 name = re.match(r"^(?:theorem|lemma) ([^\s(:{]+)",line)
+                obj = re.match(r"^(?:noncomputable )?(?:def|abbrev|inductive) ([^\s(:{]+)", line)
+                if self.module == "Loops" and obj:
+                    self.constructions[obj[1]] = len(self.pages)
                 if name:
                     self.results[name[1]] = len(self.pages)
                 self.text(LEFT+2,self.y,line,MONO,size,SEA if name else INK)
@@ -295,7 +304,23 @@ class Book:
                     trial.code(chunk)
                 if len(trial.pages) == 1 and (trial.y <= 610 or "Scope." in block):
                     self.need(trial.y - 74 - 5)
-            for part in paragraphs:
+            for j,part in enumerate(paragraphs):
+                if self.module == "Loops" and re.match(r"^(Theorem|Exercise|Example|Lemma|Workshop|Proposition|Corollary)\. ",part):
+                    # Reserve enough space for a short argument and its Lean listing.
+                    group = []
+                    for para in paragraphs[j:]:
+                        if group and re.match(r"^(Theorem|Exercise|Example|Lemma|Workshop|Proposition|Corollary)\. ", para):
+                            break
+                        group.append(para)
+                    height = sum(26 + 15.6*len(list(wrap(para, BODY, 11.6, WIDTH-14))) for para in group)
+                    if len(group) + j == len(paragraphs):
+                        code = blocks[idx+1].strip()
+                        extra = 12 * sum(max(1, (len(l)+94)//95) for l in code.splitlines()) + 26
+                        if height + extra <= 490:
+                            height += extra
+                    if height > 485:
+                        height = 60 + sum(26 + 15.6*len(list(wrap(para, BODY, 11.6, WIDTH-14))) for para in group[:2])
+                    self.need(min(height, 485))
                 if part.startswith("# "):
                     continue
                 if part.startswith("## "):
@@ -360,6 +385,8 @@ class Book:
                 self.text(x,y,topic,BODY,11.8)
                 self.text(x+214,y,str(self.starts[chapter]),BOLD,11,SEA)
                 self.emit("link",x,y-16,236,23,self.starts[chapter])
+        if self.module == "Loops":
+            self.loops_reference()
         self.sec = "Declaration index"
         self.idx = len(self.pages)+1
         sheets = (len(self.results)+67)//68
@@ -409,6 +436,8 @@ class Book:
         self.text(LEFT,94,"Verification",TITLE,25)
         self.y = 138
         self.para(f"This volume contains {len(self.results)} named results in {len(self.chapters)} chapters. The shaded blocks reproduce the Lean declarations and their proofs. The English arguments explain the mathematics. Lean checks the formal statements, including every explicit assumption, with the imported library.")
+        if self.module == "Loops":
+            self.para(f"The subject guide lists {len(self.constructions)} constructions separately. The audit checks these too. The product and circle isomorphisms are constructions, so they contribute no extra theorems to the headline total.")
         self.para("In the project root run the following commands. The first fetches compiled dependencies. The second checks the library. The third asks Lean to list axiom dependencies for every indexed result across both semesters.")
         for cmd in ["lake exe cache get","lake build","python tools/third_year.py"]:
             self.text(LEFT,self.y,cmd,MONO,10,SEA)
@@ -438,6 +467,20 @@ class Book:
             self.text(LEFT,self.y+40,"aitobit.github.io/math-books/verification/#Equations",SANS,11,SEA)
             for offset, path in [(21, "read/equations/"), (40, "verification/#Equations")]:
                 self.emit("web", LEFT, self.y+offset-12, 280, 15, "https://aitobit.github.io/math-books/"+path)
+        if self.module == "Loops":
+            self.y += 74
+            self.para("To check this volume alone after fetching dependencies, run lake build MathBooks.Loops. For a full audit use the commands above. If you have only this PDF, follow the source link to obtain the repository.")
+            self.text(LEFT,self.y,"Open the source module",BOLD,11,SEA)
+            self.emit("web",LEFT,self.y-13,158,17,"https://github.com/AItoBit/math-books/blob/main/MathBooks/Loops.lean")
+            self.text(240,self.y,"Inspect the axiom report",BOLD,11,SEA)
+            self.emit("web",240,self.y-13,160,17,"https://aitobit.github.io/math-books/verification/#Loops")
+            self.y+=31
+            self.text(LEFT,self.y,"Source SHA-256   "+hashlib.sha256(src.encode()).hexdigest(),MONO,8.25,DIM)
+            for dep in json.loads((ROOT / "lake-manifest.json").read_text())["packages"]:
+                if dep["name"] in ("mathlib", "verso"):
+                    self.y+=15
+                    self.text(LEFT,self.y,dep["name"].ljust(16)+dep["rev"],MONO,8.25,DIM)
+            assert self.y < 800 and len(self.pages) == self.ver
         self.sec = "Contents"
         self.pages[1]=(0,self.sec,self.pages[1][2])
         rest = self.pages[2:]
@@ -449,6 +492,8 @@ class Book:
             rows.append(("", "Subject index", self.subjects))
         if self.module == "Equations":
             rows.append(("","Subject index",self.subject))
+        if self.module == "Loops":
+            rows.extend([("", "Practice by chapter", self.work), ("", "Subjects and constructions", self.guide)])
         rows.extend([("","Declaration index",self.idx),("","Verification",self.ver)])
         if self.module == "Inference":
             rows.insert(-1, ("","Subject index",self.subject))
@@ -461,6 +506,53 @@ class Book:
             self.emit("link",LEFT,y-18,WIDTH,min(30, 585 // (len(rows)-1)),page)
         self.pages+=rest
         self.pages[0]=(0,self.title,self.pages[0][2])
+
+    def loops_reference(self):
+        self.sec = "Practice by chapter"
+        self.new()
+        self.work = len(self.pages)
+        self.text(LEFT,92,self.sec,TITLE,25)
+        self.text(LEFT,127,"Choose a problem. E marks an exercise and W a workshop. Each link opens the question.",SANS,11,DIM)
+        self.text(LEFT,147,"Try a proof before uncovering the hint. In study mode the hint and solution open separately.",SANS,11,DIM)
+        for i,ch in enumerate(self.chapters,1):
+            y = 193+50*(i-1)
+            self.emit("box",LEFT,y-22,WIDTH,.7,GRID)
+            self.text(LEFT,y,f"{i:02}",BOLD,11,RUST)
+            self.text(LEFT+32,y,ch["heading"],TITLE,13)
+            for j,(tag,p) in enumerate(self.loops_practice[i]):
+                assert j < 8
+                x = LEFT+32+j*58
+                self.text(x,y+17,f"{tag[0]}{j+1}  ·  p. {p}",SANS,10,SEA)
+                self.emit("link",x,y+5,53,16,p)
+        self.sec = "Subjects and constructions"
+        self.new()
+        self.guide = len(self.pages)
+        self.text(LEFT,92,self.sec,TITLE,25)
+        self.text(LEFT,127,"Follow a topic to its chapter, or choose a Lean construction below to inspect its definition.",SANS,11,DIM)
+        subjects = [
+            ("Affine loops and winding",1),("Base point, change of",8),("Circle complement",2),
+            ("Compatibility on overlaps",3),("Contractibility",7),("Covering, comparison of",5),
+            ("Deck transformations",10),("Disk, no retraction",11),("Edges, paired",4),
+            ("Fiber transport",9),("Forest extension",6),("Free basis",12),
+            ("Homotopy of maps",7),("Index of a subgroup",12),("Lifting criterion",10),
+            ("Monodromy",10),("Path lifting",9),("Pointed equivalence",5),
+            ("Product of spaces",11),("Pushout of groups",3),("Quotient topology",4),
+            ("Retractions",8),("Spanning trees",6),("Torus, two models",11)]
+        for col,entries in enumerate((subjects[:12],subjects[12:])):
+            for i,(name,ch) in enumerate(entries):
+                x,y = LEFT+258*col,167+22*i
+                self.text(x,y,name,BODY,11.4)
+                self.text(x+208,y,str(self.starts[ch]),BOLD,11,SEA)
+                self.emit("link",x,y-14,230,18,self.starts[ch])
+        self.text(LEFT,467,"Lean constructions",TITLE,19)
+        self.text(LEFT,492,"Includes equivalences, auxiliary types and maps. Named theorems have a separate index.",SANS,11,DIM)
+        entries = sorted(self.constructions.items(), key=lambda e:e[0].lower())
+        rows = (len(entries)+1)//2
+        for i,(name,p) in enumerate(entries):
+            x,y = LEFT+258*(i//rows),527+21*(i%rows)
+            self.text(x,y,name,MONO,min(9,203/width(name,MONO,1)),SEA)
+            self.text(x+208,y,str(p),BOLD,11)
+            self.emit("link",x,y-14,230,18,p)
 
     def save(self):
         dest=ROOT/"Year 3"/f'Semester {self.info["semester"]}'/(self.module+".pdf")
@@ -503,7 +595,8 @@ class Book:
         page_notes = {}
         for pg,(ch,title,ops) in enumerate(self.pages,1):
             pdf.bookmarkPage(f"p{pg}")
-            if pg in [1,2,3,self.idx,self.ver,getattr(self, "subjects", None),getattr(self,"subject",None)] or pg in self.starts.values():
+            if (pg in [1,2,3,self.idx,self.ver,getattr(self,"subject",None),getattr(self,"subjects",None)] or pg in self.starts.values()
+                    or (self.module == "Loops" and pg in [self.work, self.guide])):
                 pdf.addOutlineEntry((f"{ch}. " if ch else "")+title, f"p{pg}")
             if pg==1:
                 box(0,0,W,H,"#f6f7f2")
@@ -525,10 +618,15 @@ class Book:
                     txt(LEFT,y+58,"SECOND EDITION      /      ENGLISH PROOFS AND LEAN 4",BOLD,11,RUST)
                 box(LEFT,390,WIDTH,213,"#ffffff")
                 figure(419)
-                label = "HAUSDORFF SEPARATION    /    CHAPTER 4" if self.module == "Topology" else "FIGURE  1    /    "+FIGURES[self.module][1].upper()
-                txt(LEFT,636,label,BOLD,10,RUST)
-                if self.module == "Topology":
-                    txt(LEFT,665,"Two distinct points lie in disjoint open neighborhoods.",BODY,13,DIM)
+                if self.module == "Loops":
+                    txt(LEFT,636,"ONE TURN OR TWO?     /     CHAPTER 1",BOLD,10,RUST)
+                    txt(LEFT,664,"The path closes on the circle. Where does its lift end?",BODY,15)
+                    txt(LEFT,700,"SECOND EDITION     /     DECEMBER 2026     /     LEAN 4.36.0",BOLD,10,SEA)
+                else:
+                    label = "HAUSDORFF SEPARATION    /    CHAPTER 4" if self.module == "Topology" else "FIGURE  1    /    "+FIGURES[self.module][1].upper()
+                    txt(LEFT,636,label,BOLD,10,RUST)
+                    if self.module == "Topology":
+                        txt(LEFT,665,"Two distinct points lie in disjoint open neighborhoods.",BODY,13,DIM)
                 if self.edition:
                     question = ("How many cuts guarantee the requested accuracy?" if self.module == "Numerical"
                                 else "How can one plan rule out every better rival?")
@@ -579,8 +677,13 @@ class Book:
                         "Least squares at the three fixed inputs −1, 0 and 1.",
                     ][ch-1]
                     txt(LEFT,801,"SCOPE    /    "+scope,SANS,9.3,DIM)
+                if ch and self.module == "Loops":
+                    from loops_figures import LIMITS as LOOPS_LIMITS
+                    txt(LEFT,802,LOOPS_LIMITS[ch-1],SANS,9,DIM)
                 box(LEFT,808,WIDTH,.7,GRID)
                 for x,s,p in [(LEFT,"Contents",2),(116,"Index",self.idx),(157,"Verification",self.ver)]:
+                    if self.module == "Loops" and pg == p:
+                        s,p = ("Subjects",self.guide)
                     txt(x,829,s,BOLD,10,SEA)
                     link(x,813,36 if s == "Index" else 56,21,p)
                 if ch:
@@ -611,6 +714,9 @@ class Book:
                         page_notes[str(pg)] = note
                         txt(LEFT,849,"SCOPE",BOLD,8.9,RUST)
                         txt(LEFT+40,849,note,SANS,min(9.8,(WIDTH-41)/width(note,SANS,1)),DIM)
+                if self.module == "Loops" and ch:
+                    txt(391,829,"Practice",BOLD,10,SEA)
+                    link(390,813,60,21,self.work)
                 txt(512,829,f"{pg} / {len(self.pages)}",BOLD,10)
             pdf.showPage()
         pdf.save()
@@ -628,6 +734,8 @@ class Book:
             route["declarations"] = self.results
             route["scope"] = list(self.scope.values())
             route["notes"] = {str(i): LIMITS[ch-1] for i,(ch,_,_) in enumerate(self.pages,1) if ch}
+        if self.module == "Loops":
+            route.update(theorems=self.results, constructions=self.constructions, practice=self.work, subjects=self.guide)
         maps = ROOT / "tools/print-map"
         maps.mkdir(exist_ok=True)
         (maps/(self.module+".json")).write_text(json.dumps(route,indent=2)+"\n",encoding="utf-8")

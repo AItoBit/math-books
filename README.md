@@ -72,7 +72,9 @@ The six courses contain **118 lessons, 618 named proofs and 362 pages**. Each le
 
 [Differential Geometry of Curves and Surfaces](https://aitobit.github.io/math-books/read/curves/) now has 17 chapters, 144 results and ten figures. The [proof and page guide](Year%203/Semester%202/Curves-guide.md) links each declaration to the PDF and the Lean manuscript.
 
-These nine English volumes cover **168 chapters and 1383 named Lean proofs**. Each of the 272 exercises and 163 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
+These nine English volumes cover **168 chapters and 1410 named Lean proofs**. Each of the 293 exercises and 164 workshops has a hint, a written solution and a formal proof. [Reading routes](Year%203) · [Offline study project](Year%203/Year3_Study_Project.zip) · [Proof index](https://aitobit.github.io/math-books/verification/)
+
+The second edition of [Loops, Surfaces and Coverings](https://aitobit.github.io/math-books/read/loops/) follows a loop from the circle to the sewn square. It includes 35 exercises, 13 workshops and a [subject index](Year%203/Semester%201/Loops.pdf#page=77). Read the page reviews for [Loops](reviews/Loops.md), [Discrete Mathematics, third edition](reviews/Discrete-253-classroom.md) and [the preceding edition](reviews/Loops-Discrete-213.md).
 
 ### [Semester 1](Year%203/Semester%201)
 

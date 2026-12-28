@@ -1,7 +1,7 @@
 {
-  "source_sha256": "2bab53fecca36ea3b98f8f8149104d32666df49a08be94b321e58ee497c73e32",
+  "source_sha256": "8e735fb3ebf29995df507e73200cc32751e14fee0cba866568d2a165c42f1400",
   "lean": "4.36.0",
-  "theorems": 13,
+  "theorems": 290,
   "dependencies": {
     "F25.pentagon": [
       "Quot.sound"
@@ -41,6 +41,720 @@
       "propext"
     ],
     "F25.zeroCase": [
+      "propext"
+    ],
+    "F25.linInterchange": [],
+    "F25.linNatAssoc": [
+      "Quot.sound"
+    ],
+    "F25.linProducts": [],
+    "F25.linScalarComm": [],
+    "F25.linImpossible": [],
+    "F25.linWordLaw": [
+      "propext"
+    ],
+    "F25.linDrop": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linPositive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linDescent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linBudget": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linSignTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linSignGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linSubstLaw": [
+      "propext"
+    ],
+    "F25.linFree": [
+      "Quot.sound"
+    ],
+    "F25.linSubstComp": [
+      "propext"
+    ],
+    "F25.linRetract": [],
+    "F25.linColumnEq": [],
+    "F25.linAssemble": [
+      "Quot.sound"
+    ],
+    "F25.linThird": [],
+    "F25.linOuterAdd": [
+      "propext"
+    ],
+    "F25.linRows": [
+      "propext"
+    ],
+    "F25.linReadout": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linAlternator": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linMixed": [
+      "propext"
+    ],
+    "F25.linKronId": [],
+    "F25.linKronMul": [
+      "propext"
+    ],
+    "F25.linArrayLaw": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linOffDiagonal": [],
+    "F25.linBackwards": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linMatrixUnit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linMatrixAssoc": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linCupUnique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linShear": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linLost": [
+      "propext"
+    ],
+    "F25.linTransposeEq": [],
+    "F25.linSquare": [],
+    "F25.linMono": [],
+    "F25.linZeroFiber": [],
+    "F25.linChainSquare": [
+      "propext"
+    ],
+    "F25.linCompare": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linMirrorJoin": [
+      "propext"
+    ],
+    "F25.linMirrorTwice": [
+      "propext"
+    ],
+    "F25.linCyclic": [
+      "propext"
+    ],
+    "F25.linTraceBasis": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linLoopProduct": [
+      "propext"
+    ],
+    "F25.linSuper": [],
+    "F25.linSignedFailure": [],
+    "F25.linConjComp": [
+      "propext"
+    ],
+    "F25.linFixed": [
+      "Quot.sound"
+    ],
+    "F25.linIntertwineComp": [
+      "Quot.sound"
+    ],
+    "F25.linDiagonal": [
+      "Quot.sound"
+    ],
+    "F25.linAvgAction": [],
+    "F25.linAvgRetract": [],
+    "F25.linAvgStable": [
+      "Quot.sound"
+    ],
+    "F25.linNoMid": [],
+    "F25.linShearAction": [],
+    "F25.linExactPlane": [],
+    "F25.linShearFixed": [],
+    "F25.linNoSection": [],
+    "F25.linZeroLift": [
+      "Quot.sound"
+    ],
+    "F25.linOrbitChange": [],
+    "F25.fusSimpleTests": [
+      "propext"
+    ],
+    "F25.fusBlindSpot": [],
+    "F25.fusRows": [
+      "propext"
+    ],
+    "F25.fusOneBlock": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusDifference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusCommonLift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusSignedProduct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusOutside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusReflection": [],
+    "F25.fusBendLeft": [],
+    "F25.fusBendRight": [],
+    "F25.fusCyclic": [],
+    "F25.fusTwoHands": [
+      "Quot.sound"
+    ],
+    "F25.fusActionOrder": [
+      "Quot.sound"
+    ],
+    "F25.fusSymmetry": [],
+    "F25.fusReadUnit": [],
+    "F25.fusPositiveList": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusUnitBudget": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusLengthBound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusTwoBudget": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusTranslation": [],
+    "F25.fusGroupDual": [],
+    "F25.fusPointedSwap": [],
+    "F25.fusOriented": [],
+    "F25.fusOrthogonal": [],
+    "F25.fusSignAction": [],
+    "F25.fusPlaneChannels": [],
+    "F25.fusPlaneFiber": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusRegularPlane": [],
+    "F25.fusBasisAction": [
+      "propext"
+    ],
+    "F25.fusAnyParameter": [
+      "propext"
+    ],
+    "F25.fusTwoSteps": [],
+    "F25.fusIntegerTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusStepImage": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusIntRec": [
+      "propext"
+    ],
+    "F25.fusAlternate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusCassini": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusPowerSample": [],
+    "F25.fusThreeLeaves": [],
+    "F25.fusUnitPaths": [],
+    "F25.fusThreePaths": [],
+    "F25.fusMirrorVertex": [],
+    "F25.fusReduce": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusColumns": [],
+    "F25.fusInvolution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusOtherRoot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusConjugateBlock": [],
+    "F25.fusBalanced": [],
+    "F25.fusPentagon": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusWrongMove": [],
+    "F25.fusBends": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusLoopValue": [],
+    "F25.fusSquareGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusFinalBound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdMissing": [],
+    "F25.brdTotal": [
+      "propext"
+    ],
+    "F25.brdRegular": [
+      "propext"
+    ],
+    "F25.brdShift": [
+      "propext"
+    ],
+    "F25.brdSuperpose": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdOpposite": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdConstant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdNormalize": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdBoundary": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdUnitGauge": [
+      "propext"
+    ],
+    "F25.brdSecondDelta": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdCompose": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdSignTest": [
+      "propext"
+    ],
+    "F25.brdPentList": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdGaugeOdd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdNoGauge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdSnakeRule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdCup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdRescale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdForgetCriterion": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdSplitRight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdSplitLeft": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdReverse": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdHexTests": [
+      "propext"
+    ],
+    "F25.brdSuperLaw": [
+      "propext"
+    ],
+    "F25.brdWord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdMixed": [],
+    "F25.brdOnlySign": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdFour": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdComparison": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdSymmetry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdMirror": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdBraid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdLastPair": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdMoves": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdPeriod": [
+      "propext"
+    ],
+    "F25.brdPlaneHex": [],
+    "F25.brdPlaneTest": [],
+    "F25.brdCentralizers": [],
+    "F25.brdLost": [
+      "propext"
+    ],
+    "F25.brdPolarize": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdPlaneBalance": [],
+    "F25.brdTwistList": [
+      "propext"
+    ],
+    "F25.brdDimension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdRows": [],
+    "F25.brdInversion": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdVerlinde": [],
+    "F25.brdTranslate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdGaussPlane": [],
+    "F25.brdHadSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdCube": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdConjugate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.algSupport": [],
+    "F25.algGaugeSign": [],
+    "F25.algOddSquare": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.algEvenField": [],
+    "F25.algFreeLinear": [],
+    "F25.algFreeInverse": [
+      "Quot.sound"
+    ],
+    "F25.algFreeUnique": [
+      "Quot.sound"
+    ],
+    "F25.algFreeNatural": [],
+    "F25.algBalance": [],
+    "F25.algBalanceUnique": [
+      "Quot.sound"
+    ],
+    "F25.algVanish": [],
+    "F25.algBalanceCount": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.algUndo": [],
+    "F25.algMoveInjective": [],
+    "F25.algOrbits": [],
+    "F25.algOrbitColor": [],
+    "F25.algRepresentatives": [],
+    "F25.algNoFixed": [
+      "propext"
+    ],
+    "F25.algTwoChoices": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.algRephase": [],
+    "F25.algEndSupport": [],
+    "F25.algEndAssoc": [
+      "propext"
+    ],
+    "F25.algEndUnit": [
+      "propext"
+    ],
+    "F25.algEndFailure": [],
+    "F25.algRegular": [
+      "Quot.sound"
+    ],
+    "F25.algReverse": [
+      "Quot.sound"
+    ],
+    "F25.algFaithful": [],
+    "F25.algOrderWitness": [],
+    "F25.algLeftOrder": [],
+    "F25.algDiagonal": [],
+    "F25.algAtPoint": [
+      "Quot.sound"
+    ],
+    "F25.algRankWitness": [],
+    "F25.ctrCombined": [],
+    "F25.ctrSquares": [],
+    "F25.ctrPasting": [
+      "propext"
+    ],
+    "F25.ctrBadMap": [],
+    "F25.ctrForced": [],
+    "F25.ctrMult": [],
+    "F25.ctrActionLaw": [],
+    "F25.ctrStabilizer": [
+      "propext"
+    ],
+    "F25.ctrRestore": [],
+    "F25.ctrCocycle": [],
+    "F25.ctrNewTarget": [],
+    "F25.ctrOrbitSize": [
+      "propext"
+    ],
+    "F25.ctrInventory": [],
+    "F25.ctrPairFiber": [],
+    "F25.ctrPairAction": [
+      "propext"
+    ],
+    "F25.ctrBlindSpot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.ctrRead": [],
+    "F25.ctrOneProbe": [],
+    "F25.ctrInversion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.ctrImpossible": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linCopyLaw": [],
+    "F25.linCopyTriple": [],
+    "F25.linCopySum": [],
+    "F25.linAbsorb": [
+      "Quot.sound"
+    ],
+    "F25.linConvUnique": [],
+    "F25.linConvReverse": [],
+    "F25.linConvIdentify": [],
+    "F25.linAntiAction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linSlTwo": [
+      "Quot.sound"
+    ],
+    "F25.linCommutatorTrace": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linWedgeTrace": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linWedgeKilled": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.linOrbitArrow": [],
+    "F25.linRecover": [],
+    "F25.linDistinguish": [],
+    "F25.linRegularProduct": [],
+    "F25.linSweedlerRep": [
+      "Quot.sound"
+    ],
+    "F25.linTwistedAction": [
+      "Quot.sound"
+    ],
+    "F25.linNoLiftSweedler": [
+      "propext"
+    ],
+    "F25.linFlipFails": [],
+    "F25.linSkewNil": [],
+    "F25.fusRightProjector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusTwoIdempotents": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusAdjacentTwo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusOrderWitness": [],
+    "F25.fusRotateProjectors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusDisjoint": [],
+    "F25.fusSquareLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusAdjacentThree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusThirdVanishes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusThirdLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusLastCompression": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusFourthZero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.brdIsoList": [],
+    "F25.brdPerpLine": [],
+    "F25.brdBadCoset": [],
+    "F25.brdSurvive": [],
+    "F25.brdSection": [],
+    "F25.brdCosets": [],
+    "F25.brdDescend": [],
+    "F25.brdBalanceDegree": [],
+    "F25.brdTwoLifts": [],
+    "F25.brdDiagonalTest": [],
+    "F25.brdGraphTest": [],
+    "F25.brdGraphProduct": [],
+    "F25.fusShearDifference": [],
+    "F25.fusMustContain": [],
+    "F25.fusOverSimple": [],
+    "F25.fusTwoLifts": [],
+    "F25.fusBothProbes": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusHomTable": [],
+    "F25.fusProbeRange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusPeriodic": [],
+    "F25.fusAbsorptionLaw": [
+      "propext"
+    ],
+    "F25.fusProjectiveTests": [
+      "propext"
+    ],
+    "F25.fusLengthProduct": [
+      "propext"
+    ],
+    "F25.fusSplitImage": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.fusTestLimit": [
       "propext"
     ]
   }

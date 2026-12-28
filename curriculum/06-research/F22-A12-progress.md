@@ -9,7 +9,7 @@ These five manuscripts are in development. Page counts include the cover and con
 | F22 | [Proof Mining](F22/) | Draft | 15 / 350 | [Source](../../MathBooks/Research/F22.lean) | [PDF](F22/F22.pdf) · [EPUB](F22/F22.epub) · [Verso](F22/F22.lean) | [13](F22/proofs.md) |
 | F23 | [Univalent Foundations](F23/) | Draft | 14 / 400 | [Source](../../MathBooks/Research/F23.lean) | [PDF](F23/F23.pdf) · [EPUB](F23/F23.epub) · [Verso](F23/F23.lean) | [13](F23/proofs.md) |
 | F24 | [Large-Scale Formalization](F24/) | Draft | 400 / 400 | [Source](../../MathBooks/Research/F24.lean) | [PDF](F24/F24.pdf) · [EPUB](F24/F24.epub) · [Verso](F24/F24.lean) | [407](F24/proofs.md) |
-| F25 | [Tensor Categories](F25/) | Draft | 13 / 400 | [Source](../../MathBooks/Research/F25.lean) | [PDF](F25/F25.pdf) · [EPUB](F25/F25.epub) · [Verso](F25/F25.lean) | [13](F25/proofs.md) |
+| F25 | [Tensor Categories](F25/) | Draft | 400 / 400 | [Source](../../MathBooks/Research/F25.lean) | [PDF](F25/F25.pdf) · [EPUB](F25/F25.epub) · [Verso](F25/F25.lean) | [290](F25/proofs.md) |
 | A12 | [Geometric Representation Theory](A12/) | Draft | 16 / 450 | [Source](../../MathBooks/Research/A12.lean) | [PDF](A12/A12.pdf) · [EPUB](A12/A12.epub) · [Verso](A12/A12.lean) | [13](A12/proofs.md) |
 
 ## Remaining work
@@ -17,7 +17,7 @@ These five manuscripts are in development. Page counts include the cover and con
 - **F22** The finite search argument covers discrete falling sequences. General metric estimates and proof interpretations remain open editorial work.
 - **F23** The native equality experiment identifies a limitation of the ambient theory. A semantics for higher paths and a treatment of univalent universes are still outstanding.
 - **F24** Chapters 18 and 90–92 now include a measured term graph and a reproducible Lake experiment. The comparison contract is conditional. Independent review of prose, proof correspondence and transfer to larger projects remains open.
-- **F25** The product model and multiplicity calculations do not give a construction of a linear tensor category. Coherence in general and the realization problem remain.
+- **F25** The 400-page working edition constructs the Fibonacci example, compares associators and studies modules, centers and nonsemisimple examples. Independent mathematical and editorial review remains, particularly for the passage from checked models to general categorical arguments.
 - **A12** The incidence calculation treats a finite flag space. The geometric constructions with sheaves and larger flag varieties are still to come.
 
 The source catalogue is unchanged at Git blob `e920a45c4217540053ef806fd96a5456557332da`. The first seven entries already had working copies at selection. See [#51](https://github.com/AItoBit/math-books/pull/51), [#52](https://github.com/AItoBit/math-books/pull/52), [#57](https://github.com/AItoBit/math-books/pull/57) and the separate F16 work in [#58](https://github.com/AItoBit/math-books/pull/58). Existing editions, including [F8](https://github.com/AItoBit/math-books/pull/49), still require their own inline coverage review before release under this standard.

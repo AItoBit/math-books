@@ -3,7 +3,8 @@ from pathlib import Path
 import re, html, json, zipfile, hashlib
 import xml.etree.ElementTree as ET
 import fitz
-import audit, printbook, proof_index, uuid, diagrams
+import audit, printbook, proof_index, uuid
+from printbook import diagrams
 from config import code, title, target, src
 
 source=src.read_text()
@@ -109,7 +110,7 @@ def publish_draft():
         "EPUB/nav.xhtml":xhtml(title,navigation()),"EPUB/book.css":css}
     items=['<item id="contents" href="nav.xhtml" properties="nav" media-type="application/xhtml+xml"/>',
            '<item id="css" href="book.css" media-type="text/css"/>']
-    if code == "F24":
+    if code in {"F24", "F25"}:
         with fitz.open(code+".pdf") as pdf:
             files['EPUB/cover.png']=pdf[0].get_pixmap(matrix=fitz.Matrix(2,2)).tobytes("png")
         items.append('<item id="cover" href="cover.png" properties="cover-image" media-type="image/png"/>')
@@ -180,7 +181,7 @@ def check_print(starts,count):
         toc_pages=starts[0]-2
         assert links==len(starts)+count-1+toc_pages*(toc_pages-1)
         for (t,blocks),a,b in zip(chapters,starts,starts[1:]+[count+1]):
-            body=''.join(pdf[i].get_text(clip=fitz.Rect(33,48,534,695)) for i in range(a-1,b-1))
+            body=''.join(pdf[i].get_text(clip=fitz.Rect(33,48,534,695)*printbook.scale) for i in range(a-1,b-1))
             expected=t
             for k,x in blocks:
                 figure=diagrams.drawing(x)

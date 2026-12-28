@@ -1,6 +1,6 @@
-Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-2bab53fecca36ea3b98f8f8149104d32666df49a08be94b321e58ee497c73e32
-Checked declarations: 13
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+8e735fb3ebf29995df507e73200cc32751e14fee0cba866568d2a165c42f1400
+Checked declarations: 290
 'F25.pentagon' depends on axioms: [Quot.sound]
 'F25.triangle' depends on axioms: [Quot.sound]
 'F25.rigidity' does not depend on any axioms
@@ -14,3 +14,280 @@ Checked declarations: 13
 'F25.dimensionEquation' depends on axioms: [propext]
 'F25.noDimension' depends on axioms: [propext, Quot.sound]
 'F25.zeroCase' depends on axioms: [propext]
+'F25.linInterchange' does not depend on any axioms
+'F25.linNatAssoc' depends on axioms: [Quot.sound]
+'F25.linProducts' does not depend on any axioms
+'F25.linScalarComm' does not depend on any axioms
+'F25.linImpossible' does not depend on any axioms
+'F25.linWordLaw' depends on axioms: [propext]
+'F25.linDrop' depends on axioms: [propext, Quot.sound]
+'F25.linPositive' depends on axioms: [propext, Quot.sound]
+'F25.linDescent' depends on axioms: [propext, Quot.sound]
+'F25.linBudget' depends on axioms: [propext, Quot.sound]
+'F25.linSignTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.linSignGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.linSubstLaw' depends on axioms: [propext]
+'F25.linFree' depends on axioms: [Quot.sound]
+'F25.linSubstComp' depends on axioms: [propext]
+'F25.linRetract' does not depend on any axioms
+'F25.linColumnEq' does not depend on any axioms
+'F25.linAssemble' depends on axioms: [Quot.sound]
+'F25.linThird' does not depend on any axioms
+'F25.linOuterAdd' depends on axioms: [propext]
+'F25.linRows' depends on axioms: [propext]
+'F25.linReadout' depends on axioms: [propext, Quot.sound]
+'F25.linAlternator' depends on axioms: [propext, Quot.sound]
+'F25.linMixed' depends on axioms: [propext]
+'F25.linKronId' does not depend on any axioms
+'F25.linKronMul' depends on axioms: [propext]
+'F25.linArrayLaw' depends on axioms: [propext, Quot.sound]
+'F25.linOffDiagonal' does not depend on any axioms
+'F25.linBackwards' depends on axioms: [propext, Quot.sound]
+'F25.linMatrixUnit' depends on axioms: [propext, Quot.sound]
+'F25.linMatrixAssoc' depends on axioms: [propext, Quot.sound]
+'F25.linCupUnique' depends on axioms: [propext, Quot.sound]
+'F25.linShear' depends on axioms: [propext, Quot.sound]
+'F25.linLost' depends on axioms: [propext]
+'F25.linTransposeEq' does not depend on any axioms
+'F25.linSquare' does not depend on any axioms
+'F25.linMono' does not depend on any axioms
+'F25.linZeroFiber' does not depend on any axioms
+'F25.linChainSquare' depends on axioms: [propext]
+'F25.linCompare' depends on axioms: [propext, Quot.sound]
+'F25.linMirrorJoin' depends on axioms: [propext]
+'F25.linMirrorTwice' depends on axioms: [propext]
+'F25.linCyclic' depends on axioms: [propext]
+'F25.linTraceBasis' depends on axioms: [propext, Quot.sound]
+'F25.linLoopProduct' depends on axioms: [propext]
+'F25.linSuper' does not depend on any axioms
+'F25.linSignedFailure' does not depend on any axioms
+'F25.linConjComp' depends on axioms: [propext]
+'F25.linFixed' depends on axioms: [Quot.sound]
+'F25.linIntertwineComp' depends on axioms: [Quot.sound]
+'F25.linDiagonal' depends on axioms: [Quot.sound]
+'F25.linAvgAction' does not depend on any axioms
+'F25.linAvgRetract' does not depend on any axioms
+'F25.linAvgStable' depends on axioms: [Quot.sound]
+'F25.linNoMid' does not depend on any axioms
+'F25.linShearAction' does not depend on any axioms
+'F25.linExactPlane' does not depend on any axioms
+'F25.linShearFixed' does not depend on any axioms
+'F25.linNoSection' does not depend on any axioms
+'F25.linZeroLift' depends on axioms: [Quot.sound]
+'F25.linOrbitChange' does not depend on any axioms
+'F25.fusSimpleTests' depends on axioms: [propext]
+'F25.fusBlindSpot' does not depend on any axioms
+'F25.fusRows' depends on axioms: [propext]
+'F25.fusOneBlock' depends on axioms: [propext, Quot.sound]
+'F25.fusDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusCommonLift' depends on axioms: [propext, Quot.sound]
+'F25.fusSignedProduct' depends on axioms: [propext, Quot.sound]
+'F25.fusOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusReflection' does not depend on any axioms
+'F25.fusBendLeft' does not depend on any axioms
+'F25.fusBendRight' does not depend on any axioms
+'F25.fusCyclic' does not depend on any axioms
+'F25.fusTwoHands' depends on axioms: [Quot.sound]
+'F25.fusActionOrder' depends on axioms: [Quot.sound]
+'F25.fusSymmetry' does not depend on any axioms
+'F25.fusReadUnit' does not depend on any axioms
+'F25.fusPositiveList' depends on axioms: [propext, Quot.sound]
+'F25.fusUnitBudget' depends on axioms: [propext, Quot.sound]
+'F25.fusLengthBound' depends on axioms: [propext, Quot.sound]
+'F25.fusTwoBudget' depends on axioms: [propext, Quot.sound]
+'F25.fusTranslation' does not depend on any axioms
+'F25.fusGroupDual' does not depend on any axioms
+'F25.fusPointedSwap' does not depend on any axioms
+'F25.fusOriented' does not depend on any axioms
+'F25.fusOrthogonal' does not depend on any axioms
+'F25.fusSignAction' does not depend on any axioms
+'F25.fusPlaneChannels' does not depend on any axioms
+'F25.fusPlaneFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusRegularPlane' does not depend on any axioms
+'F25.fusBasisAction' depends on axioms: [propext]
+'F25.fusAnyParameter' depends on axioms: [propext]
+'F25.fusTwoSteps' does not depend on any axioms
+'F25.fusIntegerTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusStepImage' depends on axioms: [propext, Quot.sound]
+'F25.fusIntRec' depends on axioms: [propext]
+'F25.fusAlternate' depends on axioms: [propext, Quot.sound]
+'F25.fusCassini' depends on axioms: [propext, Quot.sound]
+'F25.fusPowerSample' does not depend on any axioms
+'F25.fusThreeLeaves' does not depend on any axioms
+'F25.fusUnitPaths' does not depend on any axioms
+'F25.fusThreePaths' does not depend on any axioms
+'F25.fusMirrorVertex' does not depend on any axioms
+'F25.fusReduce' depends on axioms: [propext, Quot.sound]
+'F25.fusColumns' does not depend on any axioms
+'F25.fusInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusOtherRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusConjugateBlock' does not depend on any axioms
+'F25.fusBalanced' does not depend on any axioms
+'F25.fusPentagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusWrongMove' does not depend on any axioms
+'F25.fusBends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusLoopValue' does not depend on any axioms
+'F25.fusSquareGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusFinalBound' depends on axioms: [propext, Quot.sound]
+'F25.brdMissing' does not depend on any axioms
+'F25.brdTotal' depends on axioms: [propext]
+'F25.brdRegular' depends on axioms: [propext]
+'F25.brdShift' depends on axioms: [propext]
+'F25.brdSuperpose' depends on axioms: [propext, Quot.sound]
+'F25.brdOpposite' depends on axioms: [propext, Quot.sound]
+'F25.brdConstant' depends on axioms: [propext, Quot.sound]
+'F25.brdNormalize' depends on axioms: [propext, Quot.sound]
+'F25.brdBoundary' depends on axioms: [propext, Quot.sound]
+'F25.brdUnitGauge' depends on axioms: [propext]
+'F25.brdSecondDelta' depends on axioms: [propext, Quot.sound]
+'F25.brdCompose' depends on axioms: [propext, Quot.sound]
+'F25.brdSignTest' depends on axioms: [propext]
+'F25.brdPentList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.brdGaugeOdd' depends on axioms: [propext, Quot.sound]
+'F25.brdNoGauge' depends on axioms: [propext, Quot.sound]
+'F25.brdSnakeRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.brdCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.brdRescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.brdForgetCriterion' depends on axioms: [propext, Quot.sound]
+'F25.brdSplitRight' depends on axioms: [propext, Quot.sound]
+'F25.brdSplitLeft' depends on axioms: [propext, Quot.sound]
+'F25.brdReverse' depends on axioms: [propext, Quot.sound]
+'F25.brdHexTests' depends on axioms: [propext]
+'F25.brdSuperLaw' depends on axioms: [propext]
+'F25.brdWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.brdMixed' does not depend on any axioms
+'F25.brdOnlySign' depends on axioms: [propext, Quot.sound]
+'F25.brdFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.brdComparison' depends on axioms: [propext, Quot.sound]
+'F25.brdSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.brdMirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.brdBraid' depends on axioms: [propext, Quot.sound]
+'F25.brdLastPair' depends on axioms: [propext, Quot.sound]
+'F25.brdMoves' depends on axioms: [propext, Quot.sound]
+'F25.brdPeriod' depends on axioms: [propext]
+'F25.brdPlaneHex' does not depend on any axioms
+'F25.brdPlaneTest' does not depend on any axioms
+'F25.brdCentralizers' does not depend on any axioms
+'F25.brdLost' depends on axioms: [propext]
+'F25.brdPolarize' depends on axioms: [propext, Quot.sound]
+'F25.brdPlaneBalance' does not depend on any axioms
+'F25.brdTwistList' depends on axioms: [propext]
+'F25.brdDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.brdRows' does not depend on any axioms
+'F25.brdInversion' depends on axioms: [propext, Quot.sound]
+'F25.brdVerlinde' does not depend on any axioms
+'F25.brdTranslate' depends on axioms: [propext, Quot.sound]
+'F25.brdGaussPlane' does not depend on any axioms
+'F25.brdHadSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.brdCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.brdConjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.algSupport' does not depend on any axioms
+'F25.algGaugeSign' does not depend on any axioms
+'F25.algOddSquare' depends on axioms: [propext, Quot.sound]
+'F25.algEvenField' does not depend on any axioms
+'F25.algFreeLinear' does not depend on any axioms
+'F25.algFreeInverse' depends on axioms: [Quot.sound]
+'F25.algFreeUnique' depends on axioms: [Quot.sound]
+'F25.algFreeNatural' does not depend on any axioms
+'F25.algBalance' does not depend on any axioms
+'F25.algBalanceUnique' depends on axioms: [Quot.sound]
+'F25.algVanish' does not depend on any axioms
+'F25.algBalanceCount' depends on axioms: [propext, Quot.sound]
+'F25.algUndo' does not depend on any axioms
+'F25.algMoveInjective' does not depend on any axioms
+'F25.algOrbits' does not depend on any axioms
+'F25.algOrbitColor' does not depend on any axioms
+'F25.algRepresentatives' does not depend on any axioms
+'F25.algNoFixed' depends on axioms: [propext]
+'F25.algTwoChoices' depends on axioms: [propext, Quot.sound]
+'F25.algRephase' does not depend on any axioms
+'F25.algEndSupport' does not depend on any axioms
+'F25.algEndAssoc' depends on axioms: [propext]
+'F25.algEndUnit' depends on axioms: [propext]
+'F25.algEndFailure' does not depend on any axioms
+'F25.algRegular' depends on axioms: [Quot.sound]
+'F25.algReverse' depends on axioms: [Quot.sound]
+'F25.algFaithful' does not depend on any axioms
+'F25.algOrderWitness' does not depend on any axioms
+'F25.algLeftOrder' does not depend on any axioms
+'F25.algDiagonal' does not depend on any axioms
+'F25.algAtPoint' depends on axioms: [Quot.sound]
+'F25.algRankWitness' does not depend on any axioms
+'F25.ctrCombined' does not depend on any axioms
+'F25.ctrSquares' does not depend on any axioms
+'F25.ctrPasting' depends on axioms: [propext]
+'F25.ctrBadMap' does not depend on any axioms
+'F25.ctrForced' does not depend on any axioms
+'F25.ctrMult' does not depend on any axioms
+'F25.ctrActionLaw' does not depend on any axioms
+'F25.ctrStabilizer' depends on axioms: [propext]
+'F25.ctrRestore' does not depend on any axioms
+'F25.ctrCocycle' does not depend on any axioms
+'F25.ctrNewTarget' does not depend on any axioms
+'F25.ctrOrbitSize' depends on axioms: [propext]
+'F25.ctrInventory' does not depend on any axioms
+'F25.ctrPairFiber' does not depend on any axioms
+'F25.ctrPairAction' depends on axioms: [propext]
+'F25.ctrBlindSpot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.ctrRead' does not depend on any axioms
+'F25.ctrOneProbe' does not depend on any axioms
+'F25.ctrInversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.ctrImpossible' depends on axioms: [propext, Quot.sound]
+'F25.linCopyLaw' does not depend on any axioms
+'F25.linCopyTriple' does not depend on any axioms
+'F25.linCopySum' does not depend on any axioms
+'F25.linAbsorb' depends on axioms: [Quot.sound]
+'F25.linConvUnique' does not depend on any axioms
+'F25.linConvReverse' does not depend on any axioms
+'F25.linConvIdentify' does not depend on any axioms
+'F25.linAntiAction' depends on axioms: [propext, Quot.sound]
+'F25.linSlTwo' depends on axioms: [Quot.sound]
+'F25.linCommutatorTrace' depends on axioms: [propext, Quot.sound]
+'F25.linWedgeTrace' depends on axioms: [propext, Quot.sound]
+'F25.linWedgeKilled' depends on axioms: [propext, Quot.sound]
+'F25.linOrbitArrow' does not depend on any axioms
+'F25.linRecover' does not depend on any axioms
+'F25.linDistinguish' does not depend on any axioms
+'F25.linRegularProduct' does not depend on any axioms
+'F25.linSweedlerRep' depends on axioms: [Quot.sound]
+'F25.linTwistedAction' depends on axioms: [Quot.sound]
+'F25.linNoLiftSweedler' depends on axioms: [propext]
+'F25.linFlipFails' does not depend on any axioms
+'F25.linSkewNil' does not depend on any axioms
+'F25.fusRightProjector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusTwoIdempotents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusAdjacentTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusOrderWitness' does not depend on any axioms
+'F25.fusRotateProjectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusDisjoint' does not depend on any axioms
+'F25.fusSquareLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusAdjacentThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusThirdVanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusThirdLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusLastCompression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusFourthZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.brdIsoList' does not depend on any axioms
+'F25.brdPerpLine' does not depend on any axioms
+'F25.brdBadCoset' does not depend on any axioms
+'F25.brdSurvive' does not depend on any axioms
+'F25.brdSection' does not depend on any axioms
+'F25.brdCosets' does not depend on any axioms
+'F25.brdDescend' does not depend on any axioms
+'F25.brdBalanceDegree' does not depend on any axioms
+'F25.brdTwoLifts' does not depend on any axioms
+'F25.brdDiagonalTest' does not depend on any axioms
+'F25.brdGraphTest' does not depend on any axioms
+'F25.brdGraphProduct' does not depend on any axioms
+'F25.fusShearDifference' does not depend on any axioms
+'F25.fusMustContain' does not depend on any axioms
+'F25.fusOverSimple' does not depend on any axioms
+'F25.fusTwoLifts' does not depend on any axioms
+'F25.fusBothProbes' depends on axioms: [propext, Quot.sound]
+'F25.fusHomTable' does not depend on any axioms
+'F25.fusProbeRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.fusPeriodic' does not depend on any axioms
+'F25.fusAbsorptionLaw' depends on axioms: [propext]
+'F25.fusProjectiveTests' depends on axioms: [propext]
+'F25.fusLengthProduct' depends on axioms: [propext]
+'F25.fusSplitImage' depends on axioms: [propext, Quot.sound]
+'F25.fusTestLimit' depends on axioms: [propext]

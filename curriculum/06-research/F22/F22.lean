@@ -1510,4 +1510,486 @@ theorem twice_envelope (g : Record) (n : Nat) :
     envelope (envelope g) n = envelope g n :=
   (fixed_envelope _).mpr (envelope_major g).1 n
 
+/-!
+## 11. Sharpness beyond a unit clock
+
+### Finding the adversary’s schedule
+
+A universal upper bound becomes more useful when we know what can force it. Take unit durations and a falling record beginning at b. The staircase of Chapter 3 can force b failures. What happens if the duration itself changes with the candidate? Waiting longer may cover many possible drops in one comparison. An adversary who knows the duration rule can move the drops.
+
+Fix a start a, a budget b and a rule g. Write t(k) for the kth position of the walk. To force a failure at t(k) one can put a drop immediately after t(k). The next challenge should be different from this one. Thus a necessary proviso is that the first b durations along the walk be positive. No positivity is needed at the final test.
+
+The construction is easiest to verify recursively. Given a positive budget place one unit of height on the entire initial segment through a. Add the record designed for the next starting point with one less unit available. Before the first drop the future record still contains its full stock of changes. At the next start our single extra unit has disappeared.
+
+Definition 11.1. The adversarial record for zero budget is the zero function. At budget b plus one it is the sum of the delayed drop through a and the adversarial record of budget b beginning at a plus g(a).
+-/
+
+def adversary (g : Record) (a : Nat) : Nat → Record
+  | 0 => fun _ => 0
+  | b+1 => fun i =>
+      delay a i + adversary g (a+g a) b i
+
+def PositiveRun (g : Record) (a b : Nat) : Prop :=
+  ∀ k, k < b → 0 < g (walk g a k)
+
+/-!
+Lemma 11.2. The adversarial record is falling, and every reading up to and including the start equals its budget.
+
+Proof. Both assertions are immediate for the empty sum. At a successor, add the order inequalities for the first delayed record and the recursively constructed remainder. At an index at most a the first contribution is one. The second record begins at a date at least a, so its entire budget is still present by induction. The induction used here is independent of positivity. Even a clock that never advances gives a legitimate falling record.
+-/
+
+theorem opponent_falls (g : Record) (a b : Nat) :
+    Falling (adversary g a b) := by
+  induction b generalizing a with
+  | zero => exact fun _ _ _ => Nat.le_refl _
+  | succ b ih =>
+    intro i j h
+    exact Nat.add_le_add ((movable a).1 i j h)
+      (ih (a+g a) i j h)
+
+theorem full_stock (g : Record) (a b i : Nat) (h : i ≤ a) :
+    adversary g a b i = b := by
+  induction b generalizing a with
+  | zero => rfl
+  | succ b ih =>
+    rw [adversary, ih (a+g a) (by omega)]
+    have e : delay a i = 1 := by simp [delay,h]
+    omega
+
+/-!
+### Reading the stock at every address
+
+Lemma 11.3. If the first b durations on the walk are positive, the reading at position k is b minus k for every k at most b.
+
+Proof. Induct on b with arbitrary starting point. The zero case is constant. In the successor case the initial reading follows from Lemma 11.2. At a later test with index k plus one, shift to the restarted walk. The positivity assumption shifts to the first b tests there. The new start exceeds the old start, so every point on that restarted walk has already lost the first contribution. The remainder contributes b minus k by induction. This equals the required difference.
+
+A subtle point is that a delay placed at a date has value one at that date. If the duration had been zero the first restarted position would still be a and the extra contribution would remain. That is the only place where strict advance is required.
+-/
+
+theorem rest_positive {g : Record} {a b : Nat}
+    (h : PositiveRun g a (b+1)) : PositiveRun g (a+g a) b := by
+  intro k hk
+  rw [walk_restart]
+  exact h (k+1) (by omega)
+
+theorem stock_at_test (g : Record) (a b k : Nat)
+    (pos : PositiveRun g a b) (hk : k ≤ b) :
+    adversary g a b (walk g a k) = b-k := by
+  induction b generalizing a k with
+  | zero => simp [adversary]
+  | succ b ih =>
+    cases k with
+    | zero => exact full_stock g a (b+1) a (Nat.le_refl _)
+    | succ k =>
+      have initial : 0 < g a := pos 0 (by omega)
+      have le : a+g a ≤ walk g (a+g a) k :=
+        walk_mono g (a+g a) 0 k (Nat.zero_le _)
+      have gone : delay a (walk g (a+g a) k) = 0 := by
+        unfold delay
+        split <;> omega
+      rw [← walk_restart, adversary, gone,
+        ih _ k (rest_positive pos) (by omega)]
+      omega
+
+/-!
+Theorem 11.4. Under the same positivity hypothesis, every test of index strictly below b fails on the adversarial record and test b succeeds. Thus b is the best uniform bound on the first successful walk index for the specified duration rule.
+
+Proof. At an earlier test the two endpoint readings are consecutive decreasing natural numbers by Lemma 11.3. The endpoint criterion excludes success. At test b the reading is zero, so fallingness forces zero throughout the remaining tail. The upper bound for all records is Theorem 2.2. A single record attaining the bound establishes optimality.
+
+The qualification about walk indices is essential. A different strategy might question the instrument at dates lying strictly inside one of our chosen windows. This theorem alone gives no lower bound against such strategies.
+-/
+
+theorem worst_case (g : Record) (a b : Nat) (pos : PositiveRun g a b) :
+    let f := adversary g a b
+    (∀ k, k < b → ¬ Quiet f g (walk g a k)) ∧
+    Quiet f g (walk g a b) := by
+  intro f
+  have fall : Falling f := opponent_falls g a b
+  constructor
+  · intro k hk q
+    have e : f (walk g a (k+1)) = f (walk g a k) :=
+      (endpoints fall _ _).mp q
+    unfold f at e
+    rw [stock_at_test g a b (k+1) pos (by omega),
+      stock_at_test g a b k pos (by omega)] at e
+    omega
+  · intro i lo _
+    have z : f (walk g a b) = 0 := by
+      unfold f
+      rw [stock_at_test g a b b pos (Nat.le_refl _)]
+      omega
+    have e := fall _ i lo
+    omega
+
+/-!
+### Designing a worst-case trace
+
+Figure 6. Four delayed drops are attached to the successive starts zero, one, three and seven. The walk reaches fifteen before the first successful comparison, even though the stock has been empty since day eight.
+
+Exercise 11.5. For the growing duration rule derive an exact formula for the walk from zero. Use it to compute the sharp walk position for a budget of four and compare it with the earliest date at which the adversarial record is permanently zero.
+
+Hint. Add one to the new and old positions before looking for a recurrence. The last drop occurs immediately after the fourth starting date.
+
+Solution. If the current position is t, the next is twice t plus one. Adding one gives twice the old augmented position. The augmented initial position is one, so after k steps it is two to the power k. Test four therefore starts at fifteen. The last delay ends at seven. The value at seven is one and the value at eight is zero. Fallingness excludes an earlier permanent zero and makes eight permanent. This is a lower bound for a particular search path, not a prediction of the last drop from the initial height alone.
+-/
+
+theorem growing_walk (k : Nat) : walk growing 0 k + 1 = 2^k := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [walk, Nat.pow_succ]
+    unfold growing
+    omega
+
+theorem final_drop :
+    let f := adversary growing 0 4
+    walk growing 0 4 = 15 ∧ f 7 = 1 ∧
+    (∀ i, i < 8 → 0 < f i) ∧ ∀ i, 8 ≤ i → f i = 0 := by
+  intro f
+  have fall : Falling f := opponent_falls _ _ _
+  have one : f 7 = 1 := rfl
+  have zero : f 8 = 0 := rfl
+  refine ⟨rfl, one, ?_, ?_⟩
+  · intro i h
+    have a := fall i 7 (by omega)
+    omega
+  · intro i h
+    have a := fall 8 i h
+    omega
+
+/-!
+Exercise 11.6. Suppose the duration at test j is zero. Show that the sharp bound on the first successful index can never exceed j, regardless of the budget. If all earlier durations are positive and b is at least j, prove sharpness at j among records with initial reading at most b.
+
+Hint. Use an adversary with only j units of stock.
+
+Solution. The window at j is a singleton and therefore quiet for every record. Construct the adversarial record for j tests. Its initial reading is j by Lemma 11.2 and is within the permitted bound. Theorem 11.4 excludes every earlier test. Neither argument requires any information about the rule after the stalled position.
+-/
+
+theorem stopped_walk (g : Record) (a b j : Nat) (le : j ≤ b)
+    (pos : PositiveRun g a j) (stop : g (walk g a j) = 0) :
+    (∀ f, Quiet f g (walk g a j)) ∧
+    ∃ f, Falling f ∧ f a ≤ b ∧ ∀ k, k < j → ¬ Quiet f g (walk g a k) := by
+  refine ⟨fun f => (zero_duration f g _ stop).1,
+    adversary g a j, opponent_falls _ _ _, ?_,
+    (worst_case g a j pos).1⟩
+  rw [full_stock _ _ _ _ (Nat.le_refl _)]
+  exact le
+
+/-!
+## 12. How much of the input was used?
+
+### Asking the archive for a finite file
+
+The search on an infinite record poses an engineering question. Imagine a preprocessing service that must download a finite file before going offline. It knows the initial date, the fuel and the duration rule. It cannot ask the archive for another sample after seeing the first measurement. Which part of the record should it request?
+
+A safe answer is the entire prefix through the last possible return date. We will prove something stronger. Only positions of the walk need be included, and on a particular execution one can stop at the last position actually visited. This last fact is an example of a local modulus of dependence. The set of queries may itself depend on the answers.
+
+Definition 12.1. Two records agree through h if they take the same values on all dates from zero through h. They agree on a walk through index b if they agree at every position visited at the first b plus one indices of that walk.
+
+A prefix condition uses consecutive dates. A walk condition uses a conveniently described finite set which can be very sparse. These should be kept distinct from a bound on running time in a machine model. A single operation on an enormous integer might itself be expensive.
+-/
+
+def PrefixAgree (f u : Record) (h : Nat) : Prop :=
+  ∀ i, i ≤ h → f i = u i
+
+def WalkAgree (f u g : Record) (a b : Nat) : Prop :=
+  ∀ k, k ≤ b → f (walk g a k) = u (walk g a k)
+
+theorem prefix_walk {f u : Record} (g : Record) (a b : Nat)
+    (h : PrefixAgree f u (walk g a b)) : WalkAgree f u g a b :=
+  fun k le => h _ (walk_mono g a k b le)
+
+theorem shift_log {f u g : Record} {a b : Nat}
+    (h : WalkAgree f u g a (b+1)) : WalkAgree f u g (a+g a) b := by
+  intro k hk
+  rw [walk_restart]
+  exact h (k+1) (by omega)
+
+/-!
+### A theorem about the program itself
+
+Theorem 12.2. If two records agree on the walk through the fuel index, the search returns the same date on both. It also makes the same number of failed comparisons. The records need not be falling.
+
+Proof. With zero fuel both outputs are fixed. At a positive fuel level the records agree at indices zero and one of the current walk. The first comparison therefore gives the same verdict. Success leaves identical outputs. On failure the two calls start again at the same right endpoint, with equal reduced fuel. The remaining records still agree along the shorter walk, by shifting each requested index up by one. Apply induction and increment both counts.
+
+The two functions being compared accept whole infinite records as arguments. The theorem says that replacing one of those arguments outside the listed queries cannot be detected by either output. It gives an information bound even when no conclusion about quietness is justified.
+-/
+
+theorem same_execution (f u g : Record) (a b : Nat)
+    (h : WalkAgree f u g a b) :
+    locate f g a b = locate u g a b ∧
+    failures f g a b = failures u g a b := by
+  induction b generalizing a with
+  | zero => exact ⟨rfl, rfl⟩
+  | succ b ih =>
+    have l : f a = u a := h 0 (by omega)
+    have r : f (a+g a) = u (a+g a) := h 1 (by omega)
+    obtain ⟨eq, count⟩ := ih _ (shift_log h)
+    rw [locate, locate, failures, failures, l, r, eq, count]
+    exact ⟨rfl, rfl⟩
+
+/-!
+Lemma 12.3. Every returned date is at least the starting date. In particular, for a positive fuel call, the right endpoint of its first comparison is no greater than the right endpoint of the final returned window.
+
+Proof. By Proposition 3.4 the returned date is a position of the walk, so it lies above the start. For the second assertion consider the first branch. On success the endpoints coincide. On failure the right endpoint of the first comparison becomes the next starting date. The first assertion bounds that date by the final start, which in turn cannot exceed its own right endpoint. Monotonicity of the duration rule is unnecessary.
+-/
+
+theorem starts_later (f g : Record) (a b : Nat) :
+    a ≤ locate f g a b := by
+  rw [(measured f g a b).2]
+  exact walk_mono g a 0 _ (Nat.zero_le _)
+
+def reach (g : Record) (n : Nat) : Nat := n+g n
+
+theorem first_inside (f g : Record) (a b : Nat) :
+    a+g a ≤ reach g (locate f g a (b+1)) := by
+  rw [locate]
+  split
+  · exact Nat.le_refl _
+  · have le := starts_later f g (a+g a) b
+    unfold reach
+    omega
+
+/-!
+### A smaller certificate for a particular run
+
+Theorem 12.4. Fix the first record f. The prefix through the right endpoint of its returned window suffices to determine the return date of the search for any other record using the same parameters.
+
+Proof. Induct on fuel. The zero-fuel case reads nothing. For a positive call, Lemma 12.3 puts both initial observations within the specified prefix. Thus the second run makes the same branch decision as the first. On failure the prefix needed for the recursive invocation is precisely the one supplied, since the initial call returns the recursive answer. The induction hypothesis now equates the two recursive results.
+
+A point often missed on first reading is that the prefix is computed from f only. One does not have to know the return date for the replacement record in order to verify the premise. The asymmetry gives this theorem its practical use when caching a previously certified computation.
+-/
+
+theorem observed_prefix (f u g : Record) (a b : Nat)
+    (h : PrefixAgree f u (reach g (locate f g a b))) :
+    locate f g a b = locate u g a b := by
+  induction b generalizing a with
+  | zero => rfl
+  | succ b ih =>
+    have e := first_inside f g a b
+    have l := h a (by omega)
+    have r := h (a+g a) e
+    by_cases hit : f (a+g a) = f a
+    · have good : u (a+g a) = u a := r.symm.trans (hit.trans l)
+      rw [locate, locate, ite_eq_left hit, ite_eq_left good]
+    · have miss : u (a+g a) ≠ u a :=
+        fun q => hit (r.trans (q.trans l.symm))
+      rw [locate, ite_eq_right hit] at h
+      rw [locate, locate, ite_eq_right hit, ite_eq_right miss]
+      exact ih _ h
+
+/-!
+Exercise 12.5. Can the prefix in Theorem 12.4 always be shortened to end at the returned start itself? Use two falling inputs and sufficient fuel.
+
+Hint. Arrange success of the first input at the very first comparison.
+
+Solution. Take the constant one record and the record dropping after zero. For unit duration and fuel one the constant input returns zero. Both records agree through zero. On the dropping input the first comparison fails and the program advances to one. The missing query is precisely the right endpoint of the successful window of the first record.
+-/
+
+theorem start_is_short :
+    let f : Record := fun _ => 1
+    let g : Record := fun _ => 1
+    Falling f ∧ Falling (delay 0) ∧
+      PrefixAgree f (delay 0) (locate f g 0 1) ∧
+      locate f g 0 1 = 0 ∧ locate (delay 0) g 0 1 = 1 := by
+  intro f g
+  refine ⟨fun _ _ _ => Nat.le_refl _, (movable 0).1, ?_, rfl, rfl⟩
+  intro i h
+  change i ≤ 0 at h
+  have e : i = 0 := by omega
+  subst i
+  rfl
+
+/-!
+Exercise 12.6. Call an estimator local at the constant one record if some prefix of that record determines the estimator’s output. Show that no such estimator can give a permanent date for every falling record starting at one.
+
+Hint. The proposed date may lie outside the prefix. Put the drop beyond both the prefix and the proposed date.
+
+Solution. Let h be a horizon of dependence and n the estimator’s answer on the constant record. Delay the single drop through the larger of h and n. The estimator sees an indistinguishable prefix and must again return n. At n the reading is still one. The date immediately after the chosen maximum has reading zero, contradicting permanence. The argument never assumes a common horizon of dependence for all records.
+-/
+
+def LocalAtOne (E : Record → Nat) : Prop :=
+  ∃ h, ∀ f, PrefixAgree (fun _ => 1) f h →
+    E f = E (fun _ => 1)
+
+theorem estimator_obstruction (E : Record → Nat) (locality : LocalAtOne E) :
+    ∃ f, Falling f ∧ f 0 = 1 ∧ ¬ Permanent f (E f) := by
+  obtain ⟨h, same⟩ := locality
+  let n := E (fun _ => 1)
+  let b := max h n
+  have left : h ≤ b := Nat.le_max_left _ _
+  have right : n ≤ b := Nat.le_max_right _ _
+  have key : E (delay b) = n := by
+    apply same
+    intro i hi
+    exact (ite_eq_left (show i ≤ b by omega)).symm
+  obtain ⟨fall, init, _⟩ := movable b
+  refine ⟨delay b, fall, init, ?_⟩
+  rw [key]
+  intro p
+  have e := p (b+1) (by omega)
+  simp [delay, right] at e
+
+/-!
+## 13. Counting fluctuations instead of steps
+
+### Why a potential can be too expensive
+
+Consider an oscillating signal. The value at an earlier endpoint may equal the value at the later one because the signal completed a full excursion. The endpoint test of Chapter 2 is then unreliable. Instead suppose we have an estimate on the number of successive disjoint intervals in which the signal can make an excursion of a prescribed size. The estimate could come from an argument about variation, from a geometric inequality or from counting switches.
+
+A fluctuation is best represented for now by a predicate Bad(a,b). In an application it can mean that there are two points between a and b with distance exceeding the desired tolerance. The count concerns intervals, independently of the work required to recognize a bad interval. Separating these issues allows us to derive a metastability bound even for inputs on which a comparison is hard to decide exactly.
+
+Definition 13.1. A chain of length k starting no earlier than a consists of k bad intervals. Each left endpoint is at least the previous right endpoint and each interval has ordered endpoints. The empty chain is permitted. A cap b rules out a chain of length b plus one starting anywhere at or after zero.
+
+Allowing a shared endpoint makes the definition match the original walk. A source that controls only strictly separated intervals needs a small adjustment. We will do that adjustment explicitly.
+-/
+
+abbrev Event := Nat → Nat → Prop
+
+def Chain (B : Event) (a : Nat) : Nat → Prop
+  | 0 => True
+  | k+1 => ∃ i j, a ≤ i ∧ i ≤ j ∧ B i j ∧ Chain B j k
+
+def Cap (B : Event) (b : Nat) : Prop := ¬ Chain B 0 (b+1)
+
+theorem start_earlier {B : Event} {a d k : Nat}
+    (le : a ≤ d) (h : Chain B d k) : Chain B a k := by
+  cases k with
+  | zero => trivial
+  | succ k =>
+    obtain ⟨i, j, hi, ij, bad, rest⟩ := h
+    exact ⟨i, j, Nat.le_trans le hi, ij, bad, rest⟩
+
+/-!
+### A short extraction from a negative theorem
+
+Lemma 13.2. If the first k tests of a walk are bad then they supply a chain of length k starting at the initial position.
+
+Proof. With no tests take the empty chain. Otherwise use the first window as its head. Its right endpoint is the initial date of the restarted walk. The assumption about the remaining tests shifts along that walk by the restart identity. Apply induction there and attach the first interval.
+
+Theorem 13.3. Given a cap b, every walk has a test of index at most b whose interval is not bad. Its starting date is at most the position of the walk after b steps.
+
+Proof. If no such index existed, each of the first b plus one windows would be bad. The lemma would give a forbidden chain starting at the initial date and hence also a chain starting no earlier than zero. Once an index exists, the numerical inequality follows by monotonicity.
+
+The proof is a finite contradiction. It does not inspect the structure of a bad event or even assume that it is upward closed under enlarging the interval. For an executable search supply a Boolean test and apply Chapter 9 to the finite disjunction.
+-/
+
+theorem chain_from_walk (B : Event) (g : Record) (a k : Nat)
+    (allBad : ∀ t, t < k →
+      B (walk g a t) (reach g (walk g a t))) : Chain B a k := by
+  induction k generalizing a with
+  | zero => trivial
+  | succ k ih =>
+    refine ⟨a, a+g a, Nat.le_refl _, by omega,
+      allBad 0 (by omega), ih (a+g a) ?_⟩
+    intro t ht
+    rw [walk_restart]
+    exact allBad (t+1) (by omega)
+
+theorem from_cap {B : Event} {b : Nat} (cap : Cap B b)
+    (g : Record) (a : Nat) :
+    ∃ k, k ≤ b ∧ walk g a k ≤ walk g a b ∧
+      ¬ B (walk g a k) (reach g (walk g a k)) := by
+  apply Classical.byContradiction
+  intro no
+  apply cap
+  apply start_earlier (Nat.zero_le a)
+  apply chain_from_walk B g
+  intro k hk
+  apply Classical.byContradiction
+  intro ok
+  have le : k ≤ b := by omega
+  exact no ⟨k, le, walk_mono g a k b le, ok⟩
+
+/-!
+### Charging a chain to a quantity that falls
+
+Proposition 13.4. Suppose a potential P falls throughout time and strictly decreases across each ordered bad interval. Every chain of length k after date a consumes at least k units of P(a). In particular P(0) is a cap.
+
+Proof. Induct on the chain length. The empty case costs zero. If the first interval runs from i to j, the remainder costs at most P(j) by induction. Strict decrease gives at least one additional unit between i and j. The potential at a is at least P(i), so it covers both costs. This last comparison is often omitted. A chain can skip dates, and an uncontrolled rise in a gap could pay repeatedly for the same drop.
+
+Figure 7. Two bad intervals are separated by a gap. The first ends with three units left and the second starts with two. The unused unit in the gap cannot finance another failure.
+-/
+
+theorem chain_charge (B : Event) (P : Record) (down : Falling P)
+    (pay : ∀ i j, i ≤ j → B i j → P j < P i)
+    (a k : Nat) (chain : Chain B a k) : k ≤ P a := by
+  induction k generalizing a with
+  | zero => exact Nat.zero_le _
+  | succ k ih =>
+    obtain ⟨i, j, hi, ij, bad, rest⟩ := chain
+    have left := down a i hi
+    have spent := pay i j ij bad
+    have next := ih j rest
+    omega
+
+theorem potential_cap (B : Event) (P : Record) (down : Falling P)
+    (pay : ∀ i j, i ≤ j → B i j → P j < P i) :
+    Cap B (P 0) := by
+  intro h
+  have le := chain_charge B P down pay 0 _ h
+  omega
+
+/-!
+Exercise 13.5. Replace the chain rule by the requirement that each next start be strictly after the last endpoint. Given a cap under this convention, obtain a bound with a modified walk. Identify exactly the extra time spent per failure.
+
+Hint. Keep the requested window unchanged but begin the next test one date later.
+
+Solution. Use the duration g(n) plus one to advance the walk, but test the interval ending at n plus g(n). A failure now occupies the enlarged interval in the chain calculation. Define a transformed event on endpoints i and j to assert that j is larger than i and the original event holds from i through j minus one. Chains of transformed events are precisely the strictly separated chains when the latter store the first allowed restart time. Apply Theorem 13.3 to this transformed event. The new step adds exactly one to the current requested duration. The total date difference between two adaptive walks need not be the number of steps.
+-/
+
+def Spaced (B : Event) (a : Nat) : Nat → Prop
+  | 0 => True
+  | k+1 => ∃ i j, a ≤ i ∧ i ≤ j ∧ B i j ∧ Spaced B (j+1) k
+
+def pad (B : Event) : Event := fun i j => i < j ∧ B i (j-1)
+
+theorem pad_chain (B : Event) (a k : Nat) :
+    Chain (pad B) a k ↔ Spaced B a k := by
+  induction k generalizing a with
+  | zero => exact Iff.rfl
+  | succ k ih =>
+    constructor
+    · rintro ⟨i, j, hi, _, ⟨lt, event⟩, tail⟩
+      refine ⟨i, j-1, hi, by omega, event, ?_⟩
+      rw [show j-1+1 = j by omega]
+      exact (ih j).mp tail
+    · rintro ⟨i, j, hi, ij, bad, tail⟩
+      exact ⟨i, j+1, hi, by omega, ⟨by omega, bad⟩,
+        (ih (j+1)).mpr tail⟩
+
+theorem spaced_bound (B : Event) (b : Nat)
+    (cap : ¬ Spaced B 0 (b+1)) (g : Record) (a : Nat) :
+    let u := fun n => g n + 1
+    ∃ n, n ≤ walk u a b ∧ ¬ B n (reach g n) := by
+  intro u
+  have c : Cap (pad B) b := fun h => cap ((pad_chain B 0 _).mp h)
+  obtain ⟨k, _, le, good⟩ := from_cap c u a
+  refine ⟨_, le, ?_⟩
+  intro bad
+  have eq : reach u (walk u a k) = reach g (walk u a k)+1 := by
+    unfold reach u
+    omega
+  apply good
+  rw [eq]
+  exact ⟨by unfold reach; omega, by simpa only [Nat.add_sub_cancel] using bad⟩
+
+/-!
+Exercise 13.6. Can the shared-endpoint convention give a cap to an event that holds on a singleton interval? Give a proof for every proposed finite cap.
+
+Hint. The same singleton can follow itself.
+
+Solution. A bad interval from t to t may be concatenated with any chain starting at t. Induction beginning with the empty chain provides every finite length there. Moving the initial lower bound to zero yields the contradiction. Consequently a cap automatically rules out bad zero-duration requests.
+-/
+
+theorem singleton_disaster (B : Event) (t : Nat) (bad : B t t)
+    (b : Nat) : ¬ Cap B b := by
+  have many : ∀ k, Chain B t k := by
+    intro k
+    induction k with
+    | zero => trivial
+    | succ k ih =>
+      exact ⟨t, t, Nat.le_refl _, Nat.le_refl _, bad, ih⟩
+  exact fun c => c (start_earlier (Nat.zero_le _) (many (b+1)))
+
 end F22

@@ -1,15 +1,16 @@
 # Model Theory
 
-F8 in the graduate curriculum has a target of 450 print pages. The
-current six-chapter draft introduces relational embeddings, first-order
-satisfaction, and the Tarski–Vaught test for elementary embeddings. It
-then explores back-and-forth systems, finite structures, and arbitrary one-sorted signatures. It proves that embeddings
-preserve and reflect atomic truth, including equality between nested terms.
+F8 in the graduate curriculum has a target of 450 print pages. This
+seven-chapter draft starts with relational embeddings and satisfaction
+for graphs. It develops the Tarski–Vaught test, finite elementary
+extensions and bounded back-and-forth. The final two draft chapters
+introduce arbitrary one-sorted signatures, establish atomic invariance,
+and prove that isomorphisms preserve and reflect quantified truth.
 
 - [Lean 4 source](../../../MathBooks/ModelTheory.lean)
 - [PDF draft](ModelTheory.pdf)
 - [EPUB draft](ModelTheory.epub)
 - [Editorial standards](../../EDITORIAL.md)
 
-The next chapter will extend the semantics over arbitrary signatures
-from atomic formulas to connectives and quantifiers.
+The remaining development includes closed sentences, theories, compactness,
+the Löwenheim–Skolem theorems, types and saturation, and quantifier elimination.

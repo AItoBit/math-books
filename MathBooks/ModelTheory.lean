@@ -6,8 +6,9 @@ set_option warningAsError true
 /-!
 # Model Theory
 
-This preview opens volume F8 with chapters on relational embeddings, first-order satisfaction, the witness test for elementarity, finite structures, signatures, and bounded
-back-and-forth arguments.
+This draft opens volume F8 with relational embeddings, graph formulas,
+elementary extensions, back-and-forth arguments, and first-order
+satisfaction for arbitrary one-sorted signatures.
 The graduate curriculum allocates 450 pages to the completed volume.
 
 # Relational embeddings
@@ -1069,10 +1070,155 @@ theorem collapse_changes_atomic_truth :
     change false = true at h
     cases h
 
+/-!
+# Quantification in an arbitrary signature
+
+The preceding chapter tells us how to evaluate the expression $x\cdot x=x$
+once we know the value of $x$. A formula can also ask whether *every* value
+of $x$ has this property, or whether *some* value of $x$ violates it. The
+operations in the signature still determine how terms are evaluated. The
+quantifiers determine which assignments must be tested.
+
+We keep the graph chapter's indexing convention. Under a quantifier the
+chosen value occupies slot zero. Each old variable moves up by one slot.
+For instance, in the assertion that every element has a right inverse,
+the inverse is chosen by the inner existential quantifier and occupies
+slot zero. The element chosen by the outer universal quantifier occupies
+slot one inside that existential body. To write the assertion in a group
+signature, compare the product of slots one and zero with the identity
+constant. Interchanging the slots states the corresponding left-inverse
+condition.
+
+The code below uses total environments. These suffice for the invariance
+theorem, which takes an environment as a hypothesis. A later treatment of
+sentences can use an empty context to discuss closed truth directly.
+-/
+
+inductive LanguageFormula (L : Signature.{u, v}) where
+  | atom : Atomic L → LanguageFormula L
+  | neg : LanguageFormula L → LanguageFormula L
+  | conj : LanguageFormula L → LanguageFormula L → LanguageFormula L
+  | ex : LanguageFormula L → LanguageFormula L
+  | all : LanguageFormula L → LanguageFormula L
+
+def LanguageFormula.eval {L : Signature.{u, v}} {A : Type w}
+    (M : Interpretation L A) (s : Nat → A) : LanguageFormula L → Prop
+  | .atom p => p.eval M s
+  | .neg p => ¬ p.eval M s
+  | .conj p q => p.eval M s ∧ q.eval M s
+  | .ex p => ∃ x, p.eval M (extend s x)
+  | .all p => ∀ x, p.eval M (extend s x)
+
+/-!
+## Truth transported by an isomorphism
+
+An isomorphism is a bijection that respects the operations and preserves
+and reflects the named relations. Different presentations of the same
+structure can have different carriers. For instance, a set with a single
+distinguished element may be written using a mark on an actual set or
+using an abstract constant symbol. An isomorphism must carry the marked
+element to the interpretation of the constant. In general, every
+operation output and relation test must agree after transport.
+
+**Theorem.** A first-order formula has the same truth value at an
+assignment and at the assignment transported by an isomorphism.
+
+**Proof.** Induct on the formula, with the assignment arbitrary. Atoms
+use atomic invariance. Negation and conjunction apply the induction
+hypotheses to their immediate constituents.
+
+For an existential formula, a source witness maps to a target witness.
+In the other direction, surjectivity gives a preimage of the target
+witness. The induction hypothesis applies in either case because
+transporting an extended assignment agrees with extending the transported
+assignment by the image of the witness.
+
+For a universal formula, target truth implies source truth by testing
+the target formula at the image of an arbitrary source element. For the
+converse, lift each target element to a source element and apply the
+induction hypothesis. The two quantifier cases use the same identity
+for extended assignments.
+-/
+
+theorem LanguageFormula.eval_iff_of_isomorphism
+    {L : Signature.{u, v}} {A : Type w} {B : Type z}
+    {M : Interpretation L A} {N : Interpretation L B} (h : A → B)
+    (injective : ∀ {x y}, h x = h y → x = y)
+    (surjective : ∀ y, ∃ x, h x = y)
+    (preserves : ∀ f xs, h (M.func f xs) = N.func f (fun i => h (xs i)))
+    (relates : ∀ r xs, N.rel r (fun i => h (xs i)) ↔ M.rel r xs)
+    (s : Nat → A) (p : LanguageFormula L) :
+    p.eval N (fun i => h (s i)) ↔ p.eval M s := by
+  induction p generalizing s with
+  | atom p => exact Atomic.eval_iff h injective preserves relates s p
+  | neg p ih => exact not_congr (ih s)
+  | conj p q ihp ihq => exact and_congr (ihp s) (ihq s)
+  | ex p ih =>
+    change (∃ y, p.eval N (extend (fun i => h (s i)) y)) ↔
+      ∃ x, p.eval M (extend s x)
+    constructor
+    · rintro ⟨y, hy⟩
+      obtain ⟨x, rfl⟩ := surjective y
+      rw [← map_extend h s x] at hy
+      exact ⟨x, (ih (extend s x)).mp hy⟩
+    · rintro ⟨x, hx⟩
+      refine ⟨h x, ?_⟩
+      rw [← map_extend h s x]
+      exact (ih (extend s x)).mpr hx
+  | all p ih =>
+    change (∀ y, p.eval N (extend (fun i => h (s i)) y)) ↔
+      ∀ x, p.eval M (extend s x)
+    constructor
+    · intro ht x
+      have hx := ht (h x)
+      rw [← map_extend h s x] at hx
+      exact (ih (extend s x)).mp hx
+    · intro hs y
+      obtain ⟨x, rfl⟩ := surjective y
+      rw [← map_extend h s x]
+      exact (ih (extend s x)).mpr (hs x)
+
+/-!
+## Worked exercise: a sentence that counts to two
+
+**Exercise.** Construct a sentence using equality alone that distinguishes
+a singleton from a two-element set. Explain why the inclusion of a
+singleton into the two-element set preserves and reflects atomic formulas
+but fails to preserve and reflect all formulas.
+
+**Hint.** Use two existential quantifiers. Which index refers to the
+first witness in the body of the second quantifier?
+
+**Solution.** Ask for two unequal elements. After both choices, the most
+recent witness occupies slot zero and the first occupies slot one.
+Over the Booleans choose false and true. Over a singleton both witnesses
+are the unique element, so the inequality fails. The inclusion is
+injective, so it preserves and reflects equalities. The signature here
+has no operations or named relations, so there are no other atomic
+conditions on the inclusion. The new sentence uses neither of its
+original environment's values.
+-/
+
+def hasTwoElements : LanguageFormula emptySignature :=
+  .ex (.ex (.neg (.atom (.equal (.var 1) (.var 0)))))
+
+theorem hasTwoElements_bool (s : Nat → Bool) :
+    hasTwoElements.eval (emptyInterpretation Bool) s := by
+  refine ⟨false, true, ?_⟩
+  intro h
+  change false = true at h
+  cases h
+
+theorem not_hasTwoElements_unit (s : Nat → Unit) :
+    ¬ hasTwoElements.eval (emptyInterpretation Unit) s := by
+  rintro ⟨x, y, h⟩
+  change x ≠ y at h
+  cases x
+  cases y
+  exact h rfl
+
+theorem hasTwoElements_eval_iff {A : Type w} (s : Nat → A) :
+    hasTwoElements.eval (emptyInterpretation A) s ↔ ∃ x y : A, x ≠ y :=
+  Iff.rfl
+
 end MathBooks.ModelTheory
-
-#print axioms MathBooks.ModelTheory.Term.eval_map
-#print axioms MathBooks.ModelTheory.Atomic.eval_iff
-#print axioms MathBooks.ModelTheory.collapse_changes_atomic_truth
-
-

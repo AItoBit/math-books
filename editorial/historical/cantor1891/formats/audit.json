@@ -1,0 +1,28 @@
+{
+  "segments": 38,
+  "folios": [
+    75,
+    76,
+    77,
+    78
+  ],
+  "formulas_per_language": 104,
+  "declarations": 10,
+  "pages": 15,
+  "inputs": {
+    "historical/cantor1891/edition.json": "91ac059a9904fff67c3d2cdc748d9c3bdca1fa30851424a29b6a0e1b8114e68f",
+    "historical/cantor1891/results.json": "229447ae4982884f3833f1a71e3e6575b6ea623840f5dda84f0944db0a8e497b",
+    "historical/cantor1891/Diagonal.lean": "092d99fef1ec61eb62755a2a07cd1040d2d7bd197f8dc7f4a1570cfb094072ea",
+    "templates/cantor.tex": "1ad3dd6e4b6e57adfb3733a3d66c7daecc8b7146eeb660e796cdd6817f769d5a",
+    "templates/parallel.html": "6fb8323c0c87dc34c654fa3bbd3e3fd20d0beb28f8d6c7ec010075de0dab8335",
+    "historical.py": "ce29ede22aa0eaa55dcea1c65e5ef84fcb1fc2194b394d7885bb035a10a42990"
+  },
+  "outputs": {
+    "Cantor.pdf": "c52bcde6ddb42a46bada9c018390a6c4b7d0476814513151db0c8f5cd23e6660",
+    "Cantor.epub": "edec948a752a1adc402607e7bb07cc9ce284bcbfcd950b66b3da8661a1a8c19f",
+    "index.html": "95feed670aac425676d29e1a394f7590f8a99d251f3c458d0d943c77740615cb",
+    "Cantor-pdfLaTeX.zip": "98600c49873f67764803a9ae039dfa3b41d73908ce562e72ec72a471e8385769",
+    "Cantor.bib": "cb47d74928dbcbf25102abf79aaec021352ac318546817cf37f51a506bf41721",
+    "deposit.json": "8b1151d1ac2791bc2101ff9a071110067f702d6bea50c0cd582a4e7b303fe1e4"
+  }
+}

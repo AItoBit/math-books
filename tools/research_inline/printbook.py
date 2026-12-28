@@ -7,7 +7,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics as pm
 from reportlab.pdfbase.ttfonts import TTFont
 from fontTools.ttLib import TTFont as ReadFont
-import math, re, tensor_figures as diagrams
+import math, re
 from functools import lru_cache
 from itertools import groupby
 from collections import Counter
@@ -18,12 +18,21 @@ for name,where in [('Serif','artifacts/lora/Lora_400Regular'),('Title','artifact
     cm[name]=ReadFont(path).getBestCmap()
     pm.registerFont(TTFont(name,path))
 W,H=566.93,748.35
-# Use a compact trim size for F25. All dimensions below use the same
-# design grid, including links, vector figures and text extraction.
-long_book = code == "F25"
-scale = .765 if long_book else 1
-body, lead, mono, code_lead = (16.4, 24.95, 11.1, 17.5) if long_book else (12.45, 18.5, 8.7, 12.5)
-contents_size = 19 if long_book else 20
+# Both long editions use wider code blocks. Only F25 scales the design
+# grid, including links, vector figures and text extraction, to a smaller trim.
+long_book = code in {"F24", "F25"}
+compact = code == "F25"
+scale = .765 if compact else 1
+contents_size = 19 if compact else 20
+if compact:
+    import tensor_figures as diagrams
+else:
+    import diagrams
+
+body, lead, mono, code_lead = {
+    "F24": (14.4, 21, 9.5, 14.0),
+    "F25": (16.4, 24.95, 11.1, 17.5),
+}.get(code, (12.45, 18.5, 8.7, 12.5))
 
 ink='#132E41';teal='#00695F';rust='#A34522';light='#EAF5F3';gray='#456372'
 symbols=Counter()
@@ -64,9 +73,9 @@ def rule(x,y,x2,y2,col=teal,lw=.5):
     C.setStrokeColor(HexColor(col));C.setLineWidth(lw);C.line(x,y,x2,y2)
 def target(n):return 'p'+str(n)
 def link(x,y,x2,y2,n):
-    C.linkRect('',target(n),(x,y,x2,y2),relative=1,thickness=0)
+    C.linkRect('',target(n),(x,y,x2,y2),relative=int(compact),thickness=0)
 def page(title='',sub='',book=None,contents=2):
-    C.scale(scale,scale)
+    if compact: C.scale(scale,scale)
     n=C.getPageNumber()
     C.bookmarkPage(target(n))
     if book:C.addOutlineEntry(book,target(n),0)
@@ -116,8 +125,8 @@ def pages(title,blocks):
                 assert width(line,'Mono',mono)<(478 if long_book else 449), line
                 rows.append((kind,line,code_lead if line else 6.5))
         elif kind=='head':
-            for l in wrap(t,'Bold',17 if long_book else 14,442):
-                rows.append((kind,l,25 if long_book else 20))
+            for l in wrap(t,'Bold',17 if compact else 14,442):
+                rows.append((kind,l,25 if compact else 20))
         else:
             figure=diagrams.drawing(t)
             if figure:rows.append(('figure',figure,158))
@@ -145,9 +154,9 @@ def pages(title,blocks):
                 if p>1 and before[0]=='text' and rows[p-2][0]=='gap':penalty+=80
                 if p+1<len(rows) and after[0]=='text' and rows[p+1][0]=='gap':penalty+=80
                 if after[0]=='url':penalty+=120
-                if long_book and p+2<len(rows) and after[0]=='text' and rows[p+1][0]=='url':penalty+=70
-                if long_book and before[0]=='text' and after[0]=='code':penalty+=50
-                if long_book and before[0]=='code' and after[0]=='code' and before[1]:penalty+=45
+                if compact and p+2<len(rows) and after[0]=='text' and rows[p+1][0]=='url':penalty+=70
+                if compact and before[0]=='text' and after[0]=='code':penalty+=50
+                if compact and before[0]=='code' and after[0]=='code' and before[1]:penalty+=45
                 if any(r[0]=='code' and r[1].startswith("namespace ") for r in rows[max(0,p-2):p]):penalty+=150
                 if p>1 and rows[p-2][0]=='text' and not before[1] and after[0]=='text':penalty=0
                 if before[0]=='code' and before[1].endswith((' by','where','→',':=')): penalty+=95
@@ -170,7 +179,7 @@ def cover():
     label,second,subtitle = art[code]
     printtext(47,H-143,label,'Title',46,paper,lim=W-96)
     if second:printtext(47,H-197,second,'Title',46,paper,lim=W-96)
-    printtext(50,H-195 if long_book else H-237,subtitle,'Sans',16,pale,lim=W-100)
+    printtext(50,H-195 if compact else H-237,subtitle,'Sans',16,pale,lim=W-100)
     def dot(x,y,color=gold,size=5):
         C.setFillColor(HexColor(color))
         C.circle(x,y,size,fill=1,stroke=0)
@@ -282,7 +291,7 @@ def render(chapters):
             n=starts[i]
             y=H-151-(i-first)*min(51,531/max(1,last-first-1))
             label='Introduction' if not i else chapters[i][0]
-            printtext(59,y,label,'Serif',14.3 if long_book else 12.9,ink,lim=W-160)
+            printtext(59,y,label,'Serif',14.3 if compact else 12.9,ink,lim=W-160)
             printtext(W-59,y,str(n),'Bold',12,teal,True)
             rule(59,y-9,W-59,y-9,'#D1DFDC',.4)
             link(53,y-9,W-51,y+17,n)
@@ -294,12 +303,14 @@ def render(chapters):
             y=H-70
             for kind,t,h in rows:
                 if kind=='title':printtext(60,y-12,t,'Title',22)
-                elif kind=='head':printtext(60,y-5,t,'Bold',17 if long_book else 14,teal)
+                elif kind=='head':printtext(60,y-5,t,'Bold',17 if compact else 14,teal)
                 elif kind=='figure':
                     labels,arrows=t
                     C.setFillColor(HexColor(light))
                     C.rect(60,y-142,444,142,fill=1,stroke=0)
-                    for x1,y1,x2,y2 in arrows:
+                    # F25 paths already include their arrowheads.
+                    segments = arrows if code == "F25" else diagrams.lines(arrows)
+                    for x1,y1,x2,y2 in segments:
                         rule(60+x1,y-y1,60+x2,y-y2,teal,1.6)
                     for x,d,label in labels:
                         printtext(60+x-width(label,'Bold',14)/2,y-d-5,label,'Bold',14)
@@ -307,11 +318,11 @@ def render(chapters):
                     for x,w,ft,sz,col in t:printtext(60+x,y-5,w,ft,sz,col)
                 elif kind=='url':
                     printtext(60,y-3,t,'Sans',10,teal)
-                    C.linkURL(t,(60,y-7,60+width(t,'Sans',10),y+8),relative=1,thickness=0)
+                    C.linkURL(t,(60,y-7,60+width(t,'Sans',10),y+8),relative=int(compact),thickness=0)
                 elif kind=='code':
                     C.setFillColor(HexColor(light));pad=39 if long_book else 52
                     C.rect(pad,y-h+5,W-2*pad,h+.2,fill=1,stroke=0)
-                    printtext(46 if long_book else 61,y-6 if long_book else y-4,t,'Mono',mono,style(t))
+                    printtext(46 if long_book else 61,y-6 if compact else y-4,t,'Mono',mono,style(t))
                 y-=h
             C.showPage()
     C.save()

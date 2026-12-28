@@ -1,0 +1,423 @@
+{
+  "id": "cantor1891",
+  "author": "Georg Cantor",
+  "byline": "Von Georg Cantor (Halle a. S.).",
+  "title": {
+    "de": "Ueber eine elementare Frage der Mannigfaltigkeitslehre",
+    "en": "On an elementary question in set theory",
+    "es": "Sobre una cuestión elemental de teoría de conjuntos"
+  },
+  "journal": "Jahresbericht der Deutschen Mathematiker-Vereinigung",
+  "volume": 1,
+  "year": 1891,
+  "print_year": 1892,
+  "imprint": "Berlin, Georg Reimer, 1892",
+  "pages": [
+    75,
+    76,
+    77,
+    78
+  ],
+  "date_note": "The paper belongs to the Halle meeting of 1891. Volume 1 covers 1890–91 and bears the imprint 1892.",
+  "abstract": {
+    "en": "Can a list contain every infinite sequence of two letters? Cantor reads the diagonal, changes each letter and obtains a sequence missing from the list. He then lets a whole interval index the rows and shows why cardinalities have no maximum.",
+    "es": "¿Puede una lista contener todas las sucesiones infinitas de dos letras? Cantor lee la diagonal, cambia cada letra y obtiene una sucesión que falta en la lista. Después usa un intervalo entero como conjunto de índices y explica por qué las cardinalidades carecen de máximo."
+  },
+  "sources": [
+    {
+      "label": "Printed pages 75–78",
+      "url": "https://uvasrg.github.io/docs/cantor-proof.pdf",
+      "note": "Facsimile hosted by the University of Virginia Security Research Group. Read the right page of spread 1, both pages of spread 2 and the left page of spread 3."
+    },
+    {
+      "label": "Volume 1, University of Illinois copy",
+      "url": "https://archive.org/details/jahresberichtder1218deut",
+      "note": "Title page, meeting record and public-domain statement. The machine-readable text also records the page breaks."
+    },
+    {
+      "label": "One Page Papers, German text",
+      "url": "https://github.com/vodhash/one-page-papers/blob/master/papers/mathematics/cantor-diagonal/text.md",
+      "note": "Public-domain transcription used for the German text. Its source is the Illinois copy. The formulas were set anew in LaTeX."
+    },
+    {
+      "label": "One Page Papers, source record",
+      "url": "https://github.com/vodhash/one-page-papers/blob/master/papers/mathematics/cantor-diagonal/meta.yaml",
+      "note": "Provenance, transcription choices and rights for the German text."
+    },
+    {
+      "label": "Georg Cantor, MacTutor",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/",
+      "note": "University of St Andrews. Biographical dates, 1845–1918."
+    },
+    {
+      "label": "German Copyright Act, § 64",
+      "url": "https://www.gesetze-im-internet.de/urhg/__64.html",
+      "note": "The ordinary term runs for 70 years after the author’s death."
+    }
+  ],
+  "rights": "Cantor’s German text is in the public domain in Germany. He died in 1918. The Illinois copy is also marked public domain by the Internet Archive. This edition reproduces no scan, poster design or third-party translation.",
+  "credits": "Georg Cantor wrote the German article. OpenAI ChatGPT prepared the aligned transcription from the public-domain text, compared it with the facsimile and wrote the English and Spanish translations and the commentary. No human review is claimed.",
+  "witnesses": [
+    {
+      "repository": "vodhash/one-page-papers",
+      "path": "papers/mathematics/cantor-diagonal/text.md",
+      "git_blob": "41648005e785556cb76577551aef83471a22a466"
+    },
+    {
+      "repository": "uvasrg/uvasrg.github.io",
+      "path": "docs/cantor-proof.pdf",
+      "git_blob": "8a39c11dc2cb4fdd85073ea58057b59f287339a8"
+    }
+  ],
+  "editorial": [
+    {
+      "en": "The page numbers refer to the journal. The sentences at the ends of pages 75, 76 and 77 continue on the next page. Running heads and breaks inside words have been removed. The byline is recorded separately. The German spelling is retained, while letters in formulas use modern mathematical type.",
+      "es": "La numeración corresponde a la revista. Las frases al pie de las páginas 75, 76 y 77 continúan en la página siguiente. Se omiten las cabeceras y se unen las palabras partidas a fin de línea. La firma se registra aparte. Se conserva la ortografía alemana y se usa tipografía matemática moderna en las fórmulas."
+    },
+    {
+      "en": "The Illinois OCR loses several displays on page 76. The facsimile confirms the two subscripts on each diagonal entry, the order of the arguments on page 77 and both inclusive endpoints of the interval. The dotted lines preserve the omission of infinitely many rows.",
+      "es": "El reconocimiento óptico del ejemplar de Illinois pierde varias fórmulas de la página 76. En el facsímil se confirmaron los dos subíndices de cada entrada diagonal, el orden de los argumentos en la página 77 y la inclusión de ambos extremos del intervalo. Las filas de puntos indican que se omiten infinitas filas."
+    },
+    {
+      "en": "The positive indices are explicit in the opening list. We read later references to integer indices in that sense. A simply infinite sequence has one entry per positive integer and may repeat entries. A single-valued function associates a unique output with each input and can take the same value twice.",
+      "es": "La lista inicial explicita los índices positivos. Así interpretamos las posteriores menciones a índices enteros. Una sucesión simplemente infinita tiene un término por cada entero positivo y admite repeticiones. Una función unívoca asigna a cada argumento un único valor y puede repetirlo."
+    }
+  ],
+  "glossary": [
+    {
+      "de": "Mannigfaltigkeit",
+      "en": "set",
+      "es": "conjunto"
+    },
+    {
+      "de": "Inbegriff",
+      "en": "collection",
+      "es": "colección"
+    },
+    {
+      "de": "Mächtigkeit",
+      "en": "cardinality",
+      "es": "cardinalidad"
+    },
+    {
+      "de": "Reihe",
+      "en": "sequence",
+      "es": "sucesión"
+    },
+    {
+      "de": "Charakter",
+      "en": "symbol",
+      "es": "símbolo"
+    },
+    {
+      "de": "gegenseitig eindeutig",
+      "en": "one-to-one in both directions",
+      "es": "biunívoco"
+    },
+    {
+      "de": "eindeutige Function",
+      "en": "single-valued function",
+      "es": "función unívoca"
+    },
+    {
+      "de": "Specialisirung",
+      "en": "fixing a parameter",
+      "es": "fijación de un parámetro"
+    },
+    {
+      "de": "wohlgeordnete Menge",
+      "en": "well-ordered set",
+      "es": "conjunto bien ordenado"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "C75.01",
+      "page": 75,
+      "de": "In dem Aufsatze, betitelt: Ueber eine Eigenschaft des Inbegriffs aller reellen algebraischen Zahlen (Journ. für Math. Bd. 77, S. 258), findet sich wohl zum ersten Male ein Beweis für den Satz, dass es unendliche Mannigfaltigkeiten giebt, die sich nicht gegenseitig eindeutig auf die Gesamtheit aller endlichen ganzen Zahlen $1,2,3,\\ldots,\\nu,\\ldots$ beziehen lassen, oder, wie ich mich auszudrücken pflege, die nicht die Mächtigkeit der Zahlenreihe $1,2,3,\\ldots,\\nu,\\ldots$ haben. Aus dem in § 2 Bewiesenen folgt nämlich ohne weiteres, dass beispielsweise die Gesamtheit aller reellen Zahlen eines beliebigen Intervalles $(\\alpha\\ldots\\beta)$ sich nicht in der Reihenform:",
+      "en": "The paper entitled On a property of the collection of all real algebraic numbers (Journ. für Math., vol. 77, p. 258) contains what is probably the first proof of the theorem that there are infinite sets which cannot be put into one-to-one correspondence with the totality of the finite positive integers $1,2,3,\\ldots,\\nu,\\ldots$, or, as I usually say, which do not have the cardinality of the sequence of numbers $1,2,3,\\ldots,\\nu,\\ldots$. Indeed, it follows at once from what was proved in § 2 that, given any interval $(\\alpha\\ldots\\beta)$, for example, no sequence of the form",
+      "es": "En el artículo titulado Sobre una propiedad de la colección de todos los números algebraicos reales (Journ. für Math., vol. 77, p. 258) se encuentra probablemente la primera demostración del teorema de que hay conjuntos infinitos que no se pueden poner en correspondencia biunívoca con la totalidad de los enteros positivos finitos $1,2,3,\\ldots,\\nu,\\ldots$ o que, como suelo decir, no tienen la cardinalidad de la sucesión de números $1,2,3,\\ldots,\\nu,\\ldots$. En efecto, de lo demostrado en el § 2 se sigue de inmediato que, dado, por ejemplo, un intervalo cualquiera $(\\alpha\\ldots\\beta)$, ninguna sucesión de la forma"
+    },
+    {
+      "id": "C75.02",
+      "page": 75,
+      "de": "$$\\omega_1,\\quad \\omega_2,\\quad \\ldots,\\quad \\omega_\\nu,\\quad \\ldots$$",
+      "en": "$$\\omega_1,\\quad \\omega_2,\\quad \\ldots,\\quad \\omega_\\nu,\\quad \\ldots$$",
+      "es": "$$\\omega_1,\\quad \\omega_2,\\quad \\ldots,\\quad \\omega_\\nu,\\quad \\ldots$$"
+    },
+    {
+      "id": "C75.03",
+      "page": 75,
+      "de": "vorstellen lässt.",
+      "en": "can exhaust the real numbers in that interval.",
+      "es": "puede agotar los números reales de ese intervalo."
+    },
+    {
+      "id": "C75.04",
+      "page": 75,
+      "de": "Es lässt sich aber von jenem Satze ein viel einfacherer Beweis liefern, der unabhängig von der Betrachtung der Irrationalzahlen ist.",
+      "en": "Yet the theorem admits a much simpler proof, one that makes no use of irrational numbers.",
+      "es": "Pero cabe dar de ese teorema una demostración mucho más sencilla, independiente de toda consideración sobre los números irracionales."
+    },
+    {
+      "id": "C75.05",
+      "page": 75,
+      "de": "Sind nämlich $m$ und $w$ irgend zwei einander ausschliessende Charaktere, so betrachten wir einen Inbegriff $M$ von Elementen:",
+      "en": "Let $m$ and $w$ be any two mutually exclusive symbols, and consider a collection $M$ of elements",
+      "es": "Sean $m$ y $w$ dos símbolos cualesquiera que se excluyen mutuamente. Consideremos una colección $M$ de elementos"
+    },
+    {
+      "id": "C75.06",
+      "page": 75,
+      "de": "$$E=(x_1,x_2,\\ldots,x_\\nu,\\ldots),$$",
+      "en": "$$E=(x_1,x_2,\\ldots,x_\\nu,\\ldots),$$",
+      "es": "$$E=(x_1,x_2,\\ldots,x_\\nu,\\ldots),$$"
+    },
+    {
+      "id": "C76.01",
+      "page": 76,
+      "de": "welche von unendlich vielen Coordinaten $x_1,x_2,\\ldots,x_\\nu,\\ldots$ abhängen, wo jede dieser Coordinaten entweder $m$ oder $w$ ist. $M$ sei die Gesamtheit aller Elemente $E$.",
+      "en": "which depend on infinitely many coordinates $x_1,x_2,\\ldots,x_\\nu,\\ldots$, each of which is either $m$ or $w$. Let $M$ be the totality of all such elements $E$.",
+      "es": "que dependen de infinitas coordenadas $x_1,x_2,\\ldots,x_\\nu,\\ldots$, cada una de las cuales es $m$ o bien $w$. Sea $M$ la totalidad de los elementos $E$ así formados."
+    },
+    {
+      "id": "C76.02",
+      "page": 76,
+      "de": "Zu den Elementen von $M$ gehören beispielsweise die folgenden drei:",
+      "en": "Among the elements of $M$ are, for example, these three:",
+      "es": "Entre los elementos de $M$ figuran, por ejemplo, estos tres:"
+    },
+    {
+      "id": "C76.03",
+      "page": 76,
+      "de": "$$\\begin{aligned} E^{\\mathrm{I}}&=(m,m,m,m,\\ldots), \\\\ E^{\\mathrm{II}}&=(w,w,w,w,\\ldots), \\\\ E^{\\mathrm{III}}&=(m,w,m,w,\\ldots). \\end{aligned}$$",
+      "en": "$$\\begin{aligned} E^{\\mathrm{I}}&=(m,m,m,m,\\ldots), \\\\ E^{\\mathrm{II}}&=(w,w,w,w,\\ldots), \\\\ E^{\\mathrm{III}}&=(m,w,m,w,\\ldots). \\end{aligned}$$",
+      "es": "$$\\begin{aligned} E^{\\mathrm{I}}&=(m,m,m,m,\\ldots), \\\\ E^{\\mathrm{II}}&=(w,w,w,w,\\ldots), \\\\ E^{\\mathrm{III}}&=(m,w,m,w,\\ldots). \\end{aligned}$$"
+    },
+    {
+      "id": "C76.04",
+      "page": 76,
+      "de": "Ich behaupte nun, dass eine solche Mannigfaltigkeit $M$ nicht die Mächtigkeit der Reihe $1,2,\\ldots,\\nu,\\ldots$ hat.",
+      "en": "I now claim that a set $M$ of this kind does not have the cardinality of the sequence $1,2,\\ldots,\\nu,\\ldots$.",
+      "es": "Afirmo ahora que un conjunto $M$ de esta índole no tiene la cardinalidad de la sucesión $1,2,\\ldots,\\nu,\\ldots$."
+    },
+    {
+      "id": "C76.05",
+      "page": 76,
+      "de": "Dies geht aus folgendem Satze hervor:",
+      "en": "The next theorem proves the claim.",
+      "es": "Así se desprende del siguiente teorema."
+    },
+    {
+      "id": "C76.06",
+      "page": 76,
+      "de": "„Ist $E_1,E_2,\\ldots,E_\\nu,\\ldots$ irgend eine einfach unendliche Reihe von Elementen der Mannigfaltigkeit $M$, so giebt es stets ein Element $E_0$ von $M$, welches mit keinem $E_\\nu$ übereinstimmt.“",
+      "en": "“Given any simply infinite sequence $E_1,E_2,\\ldots,E_\\nu,\\ldots$ of elements of the set $M$, there is always an element $E_0$ of $M$ that agrees with none of the $E_\\nu$.”",
+      "es": "«Dada cualquier sucesión simplemente infinita $E_1,E_2,\\ldots,E_\\nu,\\ldots$ de elementos del conjunto $M$, siempre hay un elemento $E_0$ de $M$ que no coincide con ninguno de los $E_\\nu$»."
+    },
+    {
+      "id": "C76.07",
+      "page": 76,
+      "de": "Zum Beweise sei:",
+      "en": "For the proof, write",
+      "es": "Para demostrarlo, escribamos"
+    },
+    {
+      "id": "C76.08",
+      "page": 76,
+      "de": "$$\\begin{aligned} E_1&=(a_{1,1},a_{1,2},\\ldots,a_{1,\\nu},\\ldots), \\\\ E_2&=(a_{2,1},a_{2,2},\\ldots,a_{2,\\nu},\\ldots), \\\\ &\\phantom{=}\\cdots\\quad\\cdots\\quad\\cdots\\quad\\cdots \\\\ E_\\mu&=(a_{\\mu,1},a_{\\mu,2},\\ldots,a_{\\mu,\\nu},\\ldots). \\\\ &\\phantom{=}\\cdots\\quad\\cdots\\quad\\cdots\\quad\\cdots \\end{aligned}$$",
+      "en": "$$\\begin{aligned} E_1&=(a_{1,1},a_{1,2},\\ldots,a_{1,\\nu},\\ldots), \\\\ E_2&=(a_{2,1},a_{2,2},\\ldots,a_{2,\\nu},\\ldots), \\\\ &\\phantom{=}\\cdots\\quad\\cdots\\quad\\cdots\\quad\\cdots \\\\ E_\\mu&=(a_{\\mu,1},a_{\\mu,2},\\ldots,a_{\\mu,\\nu},\\ldots). \\\\ &\\phantom{=}\\cdots\\quad\\cdots\\quad\\cdots\\quad\\cdots \\end{aligned}$$",
+      "es": "$$\\begin{aligned} E_1&=(a_{1,1},a_{1,2},\\ldots,a_{1,\\nu},\\ldots), \\\\ E_2&=(a_{2,1},a_{2,2},\\ldots,a_{2,\\nu},\\ldots), \\\\ &\\phantom{=}\\cdots\\quad\\cdots\\quad\\cdots\\quad\\cdots \\\\ E_\\mu&=(a_{\\mu,1},a_{\\mu,2},\\ldots,a_{\\mu,\\nu},\\ldots). \\\\ &\\phantom{=}\\cdots\\quad\\cdots\\quad\\cdots\\quad\\cdots \\end{aligned}$$"
+    },
+    {
+      "id": "C76.09",
+      "page": 76,
+      "de": "Hier sind die $a_{\\mu,\\nu}$ in bestimmter Weise $m$ oder $w$. Es werde nun eine Reihe $b_1,b_2,\\ldots,b_\\nu,\\ldots$, so definirt, dass $b_\\nu$ auch nur gleich $m$ oder $w$ und von $a_{\\nu,\\nu}$ verschieden sei.",
+      "en": "Here each $a_{\\mu,\\nu}$ has a definite value, $m$ or $w$. Now define a sequence $b_1,b_2,\\ldots,b_\\nu,\\ldots$ in such a way that $b_\\nu$ too can only be $m$ or $w$ and differs from $a_{\\nu,\\nu}$.",
+      "es": "Cada $a_{\\mu,\\nu}$ tiene aquí un valor determinado, $m$ o $w$. Definamos ahora una sucesión $b_1,b_2,\\ldots,b_\\nu,\\ldots$ de modo que cada término $b_\\nu$ sea $m$ o $w$ y difiera de $a_{\\nu,\\nu}$."
+    },
+    {
+      "id": "C76.10",
+      "page": 76,
+      "de": "Ist also $a_{\\nu,\\nu}=m$, so ist $b_\\nu=w$, und ist $a_{\\nu,\\nu}=w$, so ist $b_\\nu=m$.",
+      "en": "Thus if $a_{\\nu,\\nu}=m$, then $b_\\nu=w$, and if $a_{\\nu,\\nu}=w$, then $b_\\nu=m$.",
+      "es": "Así pues, si $a_{\\nu,\\nu}=m$, entonces $b_\\nu=w$, y si $a_{\\nu,\\nu}=w$, entonces $b_\\nu=m$."
+    },
+    {
+      "id": "C76.11",
+      "page": 76,
+      "de": "Betrachten wir alsdann das Element:",
+      "en": "If we now consider the element",
+      "es": "Si consideramos ahora el elemento"
+    },
+    {
+      "id": "C76.12",
+      "page": 76,
+      "de": "$$E_0=(b_1,b_2,b_3,\\ldots)$$",
+      "en": "$$E_0=(b_1,b_2,b_3,\\ldots)$$",
+      "es": "$$E_0=(b_1,b_2,b_3,\\ldots)$$"
+    },
+    {
+      "id": "C76.13",
+      "page": 76,
+      "de": "von $M$, so sieht man ohne weiteres, dass die Gleichung:",
+      "en": "of $M$, we see at once that the equation",
+      "es": "de $M$, vemos de inmediato que la igualdad"
+    },
+    {
+      "id": "C76.14",
+      "page": 76,
+      "de": "$$E_0=E_\\mu$$",
+      "en": "$$E_0=E_\\mu$$",
+      "es": "$$E_0=E_\\mu$$"
+    },
+    {
+      "id": "C76.15",
+      "page": 76,
+      "de": "für keinen positiven ganzzahligen Wert von $\\mu$ erfüllt sein kann, da sonst für das betreffende $\\mu$ und für alle ganzzahligen Werte von $\\nu$:",
+      "en": "cannot hold for any positive integer $\\mu$. Otherwise, for that $\\mu$ and for every integer $\\nu$, we would have",
+      "es": "no se puede cumplir para ningún entero positivo $\\mu$. De lo contrario, para ese $\\mu$ y para todo valor entero de $\\nu$ tendríamos"
+    },
+    {
+      "id": "C76.16",
+      "page": 76,
+      "de": "$$b_\\nu=a_{\\mu,\\nu},$$",
+      "en": "$$b_\\nu=a_{\\mu,\\nu},$$",
+      "es": "$$b_\\nu=a_{\\mu,\\nu},$$"
+    },
+    {
+      "id": "C76.17",
+      "page": 76,
+      "de": "also auch im besondern:",
+      "en": "and hence in particular",
+      "es": "y, en particular,"
+    },
+    {
+      "id": "C76.18",
+      "page": 76,
+      "de": "$$b_\\mu=a_{\\mu,\\mu}$$",
+      "en": "$$b_\\mu=a_{\\mu,\\mu}$$",
+      "es": "$$b_\\mu=a_{\\mu,\\mu}$$"
+    },
+    {
+      "id": "C76.19",
+      "page": 76,
+      "de": "wäre, was durch die Definition von $b_\\nu$ ausgeschlossen ist. Aus diesem Satze folgt unmittelbar, dass die Gesamtheit aller Elemente von $M$ sich nicht in die Reihenform: $E_1,E_2,\\ldots,E_\\nu,\\ldots$ bringen lässt, da wir sonst vor dem Widerspruch stehen würden, dass ein Ding $E_0$ sowohl Element von $M$, wie auch nicht Element von $M$ wäre.",
+      "en": "which the definition of $b_\\nu$ rules out. It follows immediately from this theorem that one cannot arrange all the elements of $M$ in a sequence $E_1,E_2,\\ldots,E_\\nu,\\ldots$. Otherwise we should face the contradiction that a thing $E_0$ would both be an element of $M$ and fail to be an element of $M$.",
+      "es": "lo cual queda excluido por la definición de $b_\\nu$. De este teorema se sigue inmediatamente que no se puede disponer la totalidad de los elementos de $M$ en una sucesión $E_1,E_2,\\ldots,E_\\nu,\\ldots$. De lo contrario llegaríamos a la contradicción de que un mismo objeto $E_0$ sería a la vez elemento de $M$ y ajeno a $M$."
+    },
+    {
+      "id": "C76.20",
+      "page": 76,
+      "de": "Dieser Beweis erscheint nicht nur wegen seiner grossen Einfachheit,",
+      "en": "This proof seems remarkable for its great simplicity,",
+      "es": "Esta demostración me parece digna de atención por su gran sencillez,"
+    },
+    {
+      "id": "C77.01",
+      "page": 77,
+      "de": "sondern namentlich auch aus dem Grunde bemerkenswert, weil das darin befolgte Princip sich ohne weiteres auf den allgemeinen Satz ausdehnen lässt, dass die Mächtigkeiten wohldefinirter Mannigfaltigkeiten kein Maximum haben oder, was dasselbe ist, dass jeder gegebenen Mannigfaltigkeit $L$ eine andere $M$ an die Seite gestellt werden kann, welche von stärkerer Mächtigkeit ist als $L$.",
+      "en": "and especially because the principle it uses extends at once to the general theorem that the cardinalities of well-defined sets have no maximum. Equivalently, alongside any given set $L$ one can place another set $M$ of greater cardinality than $L$.",
+      "es": "y, sobre todo, porque el principio en que se funda se extiende sin más al teorema general de que las cardinalidades de los conjuntos bien definidos carecen de máximo. Dicho de otro modo, junto a cualquier conjunto dado $L$ se puede colocar otro $M$ de cardinalidad mayor que $L$."
+    },
+    {
+      "id": "C77.02",
+      "page": 77,
+      "de": "Sei beispielsweise $L$ ein Linearcontinuum, etwa der Inbegriff aller reellen Zahlgrössen $z$, die $\\geqq 0$ und $\\leqq 1$ sind.",
+      "en": "Take $L$, for example, to be a linear continuum, say the collection of all real numbers $z$ that are $\\geqq 0$ and $\\leqq 1$.",
+      "es": "Sea $L$, por ejemplo, un continuo lineal, digamos la colección de todos los números reales $z$ que son $\\geqq 0$ y $\\leqq 1$."
+    },
+    {
+      "id": "C77.03",
+      "page": 77,
+      "de": "Man verstehe unter $M$ den Inbegriff aller eindeutigen Functionen $f(x)$, welche nur die beiden Werte $0$ oder $1$ annehmen, während $x$ alle reellen Werte, die $\\geqq 0$ und $\\leqq 1$ sind, durchläuft.",
+      "en": "Let $M$ stand for the collection of all single-valued functions $f(x)$ that take only the values $0$ or $1$ as $x$ runs through all real values that are $\\geqq 0$ and $\\leqq 1$.",
+      "es": "Entendamos por $M$ la colección de todas las funciones unívocas $f(x)$ que solo toman los valores $0$ o $1$ cuando $x$ recorre todos los valores reales que son $\\geqq 0$ y $\\leqq 1$."
+    },
+    {
+      "id": "C77.04",
+      "page": 77,
+      "de": "Dass $M$ keine kleinere Mächtigkeit hat als $L$, folgt daraus, dass sich Teilmengen von $M$ angeben lassen, welche dieselbe Mächtigkeit haben, wie $L$, z. B. die Teilmenge, welche aus allen Functionen von $x$ besteht, die für einen einzigen Wert $x_0$ von $x$ den Wert $1$, für alle andern Werte von $x$ den Wert $0$ haben.",
+      "en": "That $M$ has cardinality at least as great as $L$ follows because one can exhibit subsets of $M$ of the same cardinality as $L$. Take, for example, the subset consisting of all functions of $x$ that, for a single value $x_0$ of $x$, take the value $1$ and, for all other values of $x$, take the value $0$.",
+      "es": "Que la cardinalidad de $M$ es al menos tan grande como la de $L$ se sigue de que podemos señalar subconjuntos de $M$ con la misma cardinalidad que $L$. Sirva de ejemplo el subconjunto formado por todas las funciones de $x$ que, para un único valor $x_0$ de $x$, toman el valor $1$ y, para todos los demás valores de $x$, el valor $0$."
+    },
+    {
+      "id": "C77.05",
+      "page": 77,
+      "de": "Es hat aber auch $M$ nicht gleiche Mächtigkeit mit $L$, da sich sonst die Mannigfaltigkeit $M$ in gegenseitig eindeutige Beziehung zu der Veränderlichen $z$ bringen liesse, und es könnte $M$ in der Form einer eindeutigen Function der beiden Veränderlichen $x$ und $z$:",
+      "en": "Nor does $M$ have the same cardinality as $L$. For otherwise the set $M$ could be put into one-to-one correspondence with the variable $z$, and one could represent $M$ by a single-valued function of the two variables $x$ and $z$,",
+      "es": "Tampoco tiene $M$ la misma cardinalidad que $L$. Si la tuviera, se podría poner el conjunto $M$ en correspondencia biunívoca con la variable $z$ y se podría representar $M$ mediante una función unívoca de las dos variables $x$ y $z$,"
+    },
+    {
+      "id": "C77.06",
+      "page": 77,
+      "de": "$$\\varphi(x,z)$$",
+      "en": "$$\\varphi(x,z)$$",
+      "es": "$$\\varphi(x,z)$$"
+    },
+    {
+      "id": "C77.07",
+      "page": 77,
+      "de": "gedacht werden, so dass durch jede Specialisirung von $z$ ein Element $f(x)=\\varphi(x,z)$ von $M$ erhalten wird und auch umgekehrt jedes Element $f(x)$ von $M$ aus $\\varphi(x,z)$ durch eine einzige bestimmte Specialisirung von $z$ hervorgeht. Dies führt aber zu einem Widerspruch. Denn versteht man unter $g(x)$ diejenige eindeutige Function von $x$, welche nur die Werte $0$ oder $1$ annimmt und für jeden Wert von $x$ von $\\varphi(x,x)$ verschieden ist, so ist einerseits $g(x)$ ein Element von $M$, andererseits kann $g(x)$ durch keine Specialisirung $z=z_0$ aus $\\varphi(x,z)$ hervorgehen, weil $\\varphi(z_0,z_0)$ von $g(z_0)$ verschieden ist.",
+      "en": "in such a way that fixing any value of $z$ gives an element $f(x)=\\varphi(x,z)$ of $M$ and, conversely, every element $f(x)$ of $M$ arises from $\\varphi(x,z)$ by fixing a unique value of $z$. But this leads to a contradiction. Indeed, let $g(x)$ denote the single-valued function of $x$ that takes only the values $0$ or $1$ and differs, at each value of $x$, from $\\varphi(x,x)$. Then $g(x)$ is an element of $M$. Yet $g(x)$ cannot arise by fixing any value $z=z_0$ in $\\varphi(x,z)$, since $\\varphi(z_0,z_0)$ differs from $g(z_0)$.",
+      "es": "de tal modo que cada elección de $z$ dé un elemento $f(x)=\\varphi(x,z)$ de $M$ y que, a la inversa, cada elemento $f(x)$ de $M$ se obtenga de $\\varphi(x,z)$ al fijar un único valor de $z$. Pero esto conduce a una contradicción. En efecto, entendamos por $g(x)$ la función unívoca de $x$ que solo toma los valores $0$ o $1$ y que, para cada valor de $x$, difiere de $\\varphi(x,x)$. Por una parte, $g(x)$ es un elemento de $M$. Por otra, $g(x)$ no puede obtenerse al fijar ningún valor $z=z_0$ en $\\varphi(x,z)$, pues $\\varphi(z_0,z_0)$ difiere de $g(z_0)$."
+    },
+    {
+      "id": "C77.08",
+      "page": 77,
+      "de": "Ist somit die Mächtigkeit von $M$ weder kleiner noch gleich derjenigen von $L$, so folgt, dass sie grösser ist als die Mächtigkeit von $L$. (Vgl. Crelle’s Journal, Bd. 84 S. 242.)",
+      "en": "Since the cardinality of $M$ is neither less than nor equal to that of $L$, it follows that it is greater than the cardinality of $L$. (See Crelle’s Journal, vol. 84, p. 242.)",
+      "es": "Como la cardinalidad de $M$ no es menor ni igual que la de $L$, se sigue que es mayor que la cardinalidad de $L$. (Véase el Journal de Crelle, vol. 84, p. 242.)"
+    },
+    {
+      "id": "C77.09",
+      "page": 77,
+      "de": "Ich habe bereits in den „Grundlagen einer allgemeinen Mannigfaltigkeitslehre“ (Leipzig 1883; Math. Annalen Bd. 21) durch ganz andere Hülfsmittel gezeigt, dass die Mächtigkeiten kein Maximum haben; dort wurde sogar bewiesen, dass der Inbegriff aller Mächtigkeiten, wenn wir letztere ihrer Grösse nach geordnet denken, eine „wohlgeordnete Menge“ bildet, so dass es in der Natur zu jeder Mächtigkeit eine nächst grössere",
+      "en": "In my Foundations of a general theory of sets (Leipzig, 1883, Math. Annalen, vol. 21), I have already shown by entirely different means that cardinalities have no maximum. Indeed, I proved there that the collection of all cardinalities, when we think of them as ordered by size, forms a “well-ordered set”, so that for each cardinality there is in nature a next greater one",
+      "es": "En mis Fundamentos de una teoría general de conjuntos (Leipzig, 1883, Math. Annalen, vol. 21) ya mostré por medios enteramente distintos que las cardinalidades carecen de máximo. Allí demostré incluso que la colección de todas las cardinalidades, si las pensamos ordenadas por su magnitud, forma un «conjunto bien ordenado», de modo que a cada cardinalidad le corresponde en la naturaleza otra inmediatamente mayor"
+    },
+    {
+      "id": "C78.01",
+      "page": 78,
+      "de": "giebt, aber auch auf jede ohne Ende steigende Menge von Mächtigkeiten eine nächst grössere folgt.",
+      "en": "and likewise every endlessly increasing set of cardinalities is followed by a next greater one.",
+      "es": "y también a todo conjunto de cardinalidades que crecen sin fin le sigue otra inmediatamente mayor."
+    },
+    {
+      "id": "C78.02",
+      "page": 78,
+      "de": "Die „Mächtigkeiten“ repräsentiren die einzige und notwendige Verallgemeinerung der endlichen „Cardinalzahlen“, sie sind nichts anderes als die actual-unendlich-grossen Cardinalzahlen, und es kommt ihnen dieselbe Realität und Bestimmtheit zu, wie jenen; nur dass die gesetzmässigen Beziehungen unter ihnen, die auf sie bezügliche „Zahlentheorie“ zum Teil eine andersartige ist, wie im Gebiete des Endlichen.",
+      "en": "The “cardinalities” represent the unique and necessary generalization of the finite “cardinal numbers”. They are the actually infinite cardinal numbers, and they possess the same reality and definiteness as the finite ones. Only the laws governing their mutual relations, the “number theory” that concerns them, differ in part from those that hold in the finite realm.",
+      "es": "Las «cardinalidades» representan la única y necesaria generalización de los «números cardinales» finitos. Son los números cardinales infinitos en acto y les corresponde la misma realidad y determinación que a aquellos. Solo que las leyes que rigen sus relaciones, la «teoría de números» que a ellos se refiere, son en parte de índole distinta a las del ámbito finito."
+    },
+    {
+      "id": "C78.03",
+      "page": 78,
+      "de": "Die weitere Erschliessung dieses Feldes ist Aufgabe der Zukunft.",
+      "en": "It falls to the future to explore this field further.",
+      "es": "Seguir explorando este campo es tarea del porvenir."
+    }
+  ],
+  "commentary": [
+    {
+      "page": 75,
+      "en": "Why use letters? Binary expansions of real numbers have a trap. The strings 0.0111… and 0.1000… in base two denote the same number, since the tail sums to one half. Cantor works with sequences themselves. One differing coordinate settles inequality, without any convention about expansions.",
+      "es": "¿Por qué letras? Las escrituras 0,0111… y 0,1000… en base dos representan el mismo número, pues la cola suma un medio. Cantor trabaja con las sucesiones mismas. Una coordenada distinta basta para probar la desigualdad sin adoptar ningún convenio sobre expansiones."
+    },
+    {
+      "page": 76,
+      "en": "Take the three example sequences in the order printed. Their first three diagonal entries are m, w, m. The new row starts w, m, w. It misses the first row at coordinate 1, the second at 2 and the third at 3. Whatever the fourth row is, its own fourth entry tells us what to change. The proof gives a rule for every coordinate at once.",
+      "es": "Tomemos las tres sucesiones de ejemplo en el orden impreso. Las primeras entradas diagonales son m, w, m. La nueva fila empieza por w, m, w. Difiere de la primera fila en la coordenada 1, de la segunda en la 2 y de la tercera en la 3. Sea cual sea la cuarta fila, su cuarta entrada indica qué cambiar. La demostración da de una vez una regla para cada coordenada."
+    },
+    {
+      "page": 77,
+      "en": "Fix an arbitrary set of indices. Sending each index to the indicator of its singleton is injective. For any proposed listing of all binary functions, change the value of each function at its own index. The resulting function escapes every row, even if the listing has repetitions. An injection back to the indices would give a listing by decoding each used index and assigning the zero function to unused ones. This proves strict growth.",
+      "es": "Fijemos un conjunto de índices cualquiera. Asignar a cada índice la indicatriz del conjunto formado solo por él da una inyección. Ante cualquier lista propuesta de todas las funciones binarias, cambiamos el valor de cada función en su propio índice. La nueva función escapa a cada fila, aunque haya repeticiones. Una inyección en sentido inverso proporcionaría una lista al decodificar los índices usados y asignar la función cero a los demás. Así se prueba el crecimiento estricto."
+    },
+    {
+      "page": 78,
+      "en": "Is the larger cardinal the very next one? The proof only shows strict growth. It leaves open the possibility of intermediate sizes. In modern ZFC the cardinals form a proper class. If a set contained all cardinals, its union would bound them, and the power set of that union would have greater cardinality than the bound. The closing historical claims therefore need to be read separately from the diagonal proof.",
+      "es": "¿Es el cardinal mayor precisamente el siguiente? La demostración solo prueba el crecimiento estricto y deja abierta la posibilidad de tamaños intermedios. En la teoría moderna ZFC los cardinales forman una clase propia. Si un conjunto contuviese todos los cardinales, su unión los acotaría y el conjunto de las partes de esa unión tendría cardinalidad mayor que la cota. Conviene, pues, distinguir las afirmaciones históricas del cierre de lo probado por el argumento diagonal."
+    }
+  ]
+}

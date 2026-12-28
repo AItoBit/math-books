@@ -285,6 +285,7 @@ if __name__ == "__main__":
     import sys
     subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/F18/check.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/F18/examples.py")], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/F20/check.py")], cwd=ROOT, check=True)
     import optimization_site
     optimization_site.check_source()
     if catalog.catalog() != (ROOT / "CHAPTERS.md").read_text(encoding="utf-8"):
@@ -299,6 +300,8 @@ if __name__ == "__main__":
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(ROOT / "editorial/test_editorial.py")], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(ROOT / "editorial/check_proofs.py")], cwd=ROOT, check=True)
     with research_reader.verso_sources(ROOT):
         subprocess.run(["lake", "build"], cwd=ROOT, check=True)
         sampling = sampling_site.audit(BOOKS["SamplingTechniques"][2])
@@ -357,6 +360,10 @@ if __name__ == "__main__":
         for extension in (".epub", ".pdf"):
             source = ROOT / "curriculum" / "04-undergraduate" / edition
             shutil.copyfile(source.with_suffix(extension), destination.with_suffix(extension))
+    if not (OUT / "MathBooks/CantorDiagonal/index.html").is_file():
+        raise ValueError("Missing historical Verso companion")
+    subprocess.run([sys.executable, str(ROOT / "editorial/pipeline.py"), "--site",
+                    "--out", str(OUT / "read/editions")], cwd=ROOT, check=True)
     library.build(OUT, BOOKS)
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)

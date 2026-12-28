@@ -1,6 +1,6 @@
-Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-4b301eb1ffb5addefdaebbba4cf3d8e108de53e1b75274ade839f29dfa8ec68b
-Checked declarations: 13
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+7aca79f18888b7b18680dcd7a864cc9ea70f64d90d8c3014d991856c41fe3f33
+Checked declarations: 407
 'F24.least' does not depend on any axioms
 'F24.boundary' does not depend on any axioms
 'F24.reuse' does not depend on any axioms
@@ -14,3 +14,397 @@ Checked declarations: 13
 'F24.reports' does not depend on any axioms
 'F24.restart' does not depend on any axioms
 'F24.mixed' depends on axioms: [propext, Quot.sound]
+'F24.splice' does not depend on any axioms
+'F24.origin' does not depend on any axioms
+'F24.manyReports' does not depend on any axioms
+'F24.twoOwners' does not depend on any axioms
+'F24.chainRoute' does not depend on any axioms
+'F24.sliceEdge' does not depend on any axioms
+'F24.prune' does not depend on any axioms
+'F24.sliceReuse' does not depend on any axioms
+'F24.liftFile' does not depend on any axioms
+'F24.fileClean' does not depend on any axioms
+'F24.eraseLoops' does not depend on any axioms
+'F24.crossFiles' depends on axioms: [propext, Quot.sound]
+'F24.recoverMember' does not depend on any axioms
+'F24.exactFiles' does not depend on any axioms
+'F24.allSaturated' does not depend on any axioms
+'F24.singletonFiles' does not depend on any axioms
+'F24.reviewReport' does not depend on any axioms
+'F24.kept' does not depend on any axioms
+'F24.quietRound' does not depend on any axioms
+'F24.localExcuses' does not depend on any axioms
+'F24.scanLaw' depends on axioms: [propext, Quot.sound]
+'F24.scanSpec' depends on axioms: [propext, Quot.sound]
+'F24.runSpec' depends on axioms: [propext, Quot.sound]
+'F24.duplicateRead' depends on axioms: [propext, Quot.sound]
+'F24.countRetained' depends on axioms: [propext, Quot.sound]
+'F24.countNew' depends on axioms: [propext, Quot.sound]
+'F24.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.finiteRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.probeLaw' depends on axioms: [propext, Quot.sound]
+'F24.tenHigh' depends on axioms: [propext, Quot.sound]
+'F24.rowLaw' depends on axioms: [Quot.sound]
+'F24.earlyWrite' does not depend on any axioms
+'F24.shieldSound' does not depend on any axioms
+'F24.hasShield' does not depend on any axioms
+'F24.unavoidable' does not depend on any axioms
+'F24.minimumShield' does not depend on any axioms
+'F24.rankReady' does not depend on any axioms
+'F24.localReview' does not depend on any axioms
+'F24.fanReady' depends on axioms: [propext]
+'F24.fanUnranked' depends on axioms: [propext, Quot.sound]
+'F24.compareClean' does not depend on any axioms
+'F24.compareBoth' does not depend on any axioms
+'F24.compareIff' does not depend on any axioms
+'F24.weakerFails' does not depend on any axioms
+'F24.liveBound' does not depend on any axioms
+'F24.verifiedCut' does not depend on any axioms
+'F24.moreStops' does not depend on any axioms
+'F24.bypass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.inputRank' depends on axioms: [propext]
+'F24.sampleHit' depends on axioms: [propext, Quot.sound]
+'F24.sampleMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.inlined' does not depend on any axioms
+'F24.apiThrough' does not depend on any axioms
+'F24.apiExt' depends on axioms: [propext, Quot.sound]
+'F24.apiTestMeet' does not depend on any axioms
+'F24.apiSwapMeet' depends on axioms: [propext, Quot.sound]
+'F24.apiFixedEq' depends on axioms: [propext, Quot.sound]
+'F24.apiLeast' does not depend on any axioms
+'F24.apiSubstitute' does not depend on any axioms
+'F24.apiUniversalEscape' does not depend on any axioms
+'F24.apiPassUnit' does not depend on any axioms
+'F24.apiPassMono' does not depend on any axioms
+'F24.apiPassJoin' does not depend on any axioms
+'F24.apiRecover' depends on axioms: [propext, Quot.sound]
+'F24.apiEmptyIntersection' does not depend on any axioms
+'F24.apiInduct' does not depend on any axioms
+'F24.apiPresentation' depends on axioms: [propext, Quot.sound]
+'F24.apiFixedStable' depends on axioms: [propext, Quot.sound]
+'F24.apiLeftGen' depends on axioms: [propext, Quot.sound]
+'F24.apiMultStable' depends on axioms: [propext, Quot.sound]
+'F24.apiSpine' does not depend on any axioms
+'F24.apiAddOutput' depends on axioms: [propext, Quot.sound]
+'F24.apiNoZero' depends on axioms: [propext, Quot.sound]
+'F24.apiOnlyZero' depends on axioms: [propext, Quot.sound]
+'F24.apiWeaken' depends on axioms: [propext, Quot.sound]
+'F24.apiSupport' depends on axioms: [propext, Quot.sound]
+'F24.apiAtStage' depends on axioms: [propext, Quot.sound]
+'F24.apiEventually' depends on axioms: [propext, Quot.sound]
+'F24.apiAdj' does not depend on any axioms
+'F24.apiImageMono' does not depend on any axioms
+'F24.apiImageComp' depends on axioms: [propext, Quot.sound]
+'F24.apiDetectCollision' depends on axioms: [propext, Quot.sound]
+'F24.apiToTests' does not depend on any axioms
+'F24.apiToProofs' does not depend on any axioms
+'F24.apiPipeline' does not depend on any axioms
+'F24.apiOpPreserves' depends on axioms: [propext, Quot.sound]
+'F24.apiExactCriterion' depends on axioms: [propext, Quot.sound]
+'F24.apiStableImage' does not depend on any axioms
+'F24.apiGenImage' depends on axioms: [propext, Quot.sound]
+'F24.apiAgreeGen' does not depend on any axioms
+'F24.apiDisagree' depends on axioms: [propext, Quot.sound]
+'F24.apiMoveUnit' does not depend on any axioms
+'F24.apiMoveMono' does not depend on any axioms
+'F24.apiMoveJoin' does not depend on any axioms
+'F24.apiMoveSquare' depends on axioms: [Quot.sound]
+'F24.apiNormalClass' does not depend on any axioms
+'F24.apiClassEq' depends on axioms: [Quot.sound]
+'F24.apiNormalFixed' does not depend on any axioms
+'F24.apiClassNormal' depends on axioms: [propext, Quot.sound]
+'F24.apiNormalInj' depends on axioms: [propext, Quot.sound]
+'F24.apiTheoryInd' does not depend on any axioms
+'F24.apiMergeTest' depends on axioms: [propext]
+'F24.apiSeparate' depends on axioms: [propext, Quot.sound]
+'F24.apiMergeClosed' depends on axioms: [propext, Quot.sound]
+'F24.apiMixedFacts' depends on axioms: [propext, Quot.sound]
+'F24.apiRedundant' depends on axioms: [propext, Quot.sound]
+'F24.apiExchangeIff' does not depend on any axioms
+'F24.apiCollapse' does not depend on any axioms
+'F24.apiMustExchange' does not depend on any axioms
+'F24.apiCompositeFixed' does not depend on any axioms
+'F24.apiBothTests' depends on axioms: [propext, Quot.sound]
+'F24.apiTrigger' does not depend on any axioms
+'F24.apiFireLaws' does not depend on any axioms
+'F24.apiGoodOrder' depends on axioms: [propext]
+'F24.apiBadOrder' does not depend on any axioms
+'F24.apiNoReverse' does not depend on any axioms
+'F24.apiCombineClass' depends on axioms: [propext, Quot.sound]
+'F24.apiCombineComm' depends on axioms: [propext, Quot.sound]
+'F24.apiCombineIdem' depends on axioms: [propext, Quot.sound]
+'F24.apiCombineAssoc' depends on axioms: [propext, Quot.sound]
+'F24.apiDuplicateBoundary' depends on axioms: [propext, Quot.sound]
+'F24.apiImageAbsorb' depends on axioms: [propext, Quot.sound]
+'F24.apiDescend' depends on axioms: [propext, Quot.sound]
+'F24.apiTranslateClass' depends on axioms: [propext, Quot.sound]
+'F24.apiTranslateComp' depends on axioms: [propext, Quot.sound]
+'F24.apiImageEither' depends on axioms: [propext, Quot.sound]
+'F24.apiMigrateMerge' depends on axioms: [propext, Quot.sound]
+'F24.certSeven' does not depend on any axioms
+'F24.certAssign' does not depend on any axioms
+'F24.certBoth' does not depend on any axioms
+'F24.certParse' does not depend on any axioms
+'F24.certRepeated' does not depend on any axioms
+'F24.certSeam' does not depend on any axioms
+'F24.certMeaning' does not depend on any axioms
+'F24.certReflect' does not depend on any axioms
+'F24.certRecord' depends on axioms: [propext]
+'F24.certComplete' depends on axioms: [propext]
+'F24.certTestLaw' depends on axioms: [propext]
+'F24.certFailure' depends on axioms: [propext]
+'F24.certConstant' does not depend on any axioms
+'F24.certClient' depends on axioms: [propext]
+'F24.certCall' depends on axioms: [propext]
+'F24.certAbstract' depends on axioms: [propext]
+'F24.certTables' depends on axioms: [propext]
+'F24.certWaiting' does not depend on any axioms
+'F24.certSuffix' depends on axioms: [propext]
+'F24.certEntry' depends on axioms: [propext]
+'F24.certSameTest' depends on axioms: [propext, Quot.sound]
+'F24.certBuilder' depends on axioms: [Quot.sound]
+'F24.certTight' depends on axioms: [propext]
+'F24.certLength' depends on axioms: [propext]
+'F24.certQuadratic' depends on axioms: [propext, Quot.sound]
+'F24.certOtherCharge' depends on axioms: [propext, Quot.sound]
+'F24.certSubVal' does not depend on any axioms
+'F24.certInstance' depends on axioms: [propext]
+'F24.certSubComp' does not depend on any axioms
+'F24.certNegative' does not depend on any axioms
+'F24.certRecover' depends on axioms: [propext]
+'F24.certLift' does not depend on any axioms
+'F24.certExtract' depends on axioms: [propext, Quot.sound]
+'F24.certLocal' depends on axioms: [propext, Quot.sound]
+'F24.certErase' does not depend on any axioms
+'F24.certZigzag' does not depend on any axioms
+'F24.certDerSound' does not depend on any axioms
+'F24.certDerLift' does not depend on any axioms
+'F24.certForbidden' depends on axioms: [propext]
+'F24.certUnpack' does not depend on any axioms
+'F24.certJoinPack' does not depend on any axioms
+'F24.certNormalize' does not depend on any axioms
+'F24.certCalculus' depends on axioms: [propext]
+'F24.certTwice' does not depend on any axioms
+'F24.certMoved' depends on axioms: [propext]
+'F24.certAction' depends on axioms: [propext, Quot.sound]
+'F24.certActionTest' depends on axioms: [propext, Quot.sound]
+'F24.certAmbiguous' depends on axioms: [propext]
+'F24.certScripts' depends on axioms: [propext]
+'F24.certTrace' depends on axioms: [propext, Quot.sound]
+'F24.certMeet' depends on axioms: [propext, Quot.sound]
+'F24.certFirstMeeting' depends on axioms: [propext, Quot.sound]
+'F24.certBadMeet' depends on axioms: [propext]
+'F24.certCheckpoint' depends on axioms: [propext]
+'F24.certShift' does not depend on any axioms
+'F24.certPushMap' depends on axioms: [Quot.sound]
+'F24.certExpandLaw' depends on axioms: [Quot.sound]
+'F24.certPlanWord' depends on axioms: [propext, Quot.sound]
+'F24.certDescription' depends on axioms: [propext, Quot.sound]
+'F24.certGrowth' depends on axioms: [propext]
+'F24.certLarge' depends on axioms: [propext, Quot.sound]
+'F24.certBound' depends on axioms: [propext, Quot.sound]
+'F24.certMapTree' does not depend on any axioms
+'F24.certMapPlan' depends on axioms: [Quot.sound]
+'F24.certWeightLaw' depends on axioms: [propext, Quot.sound]
+'F24.certReject' depends on axioms: [propext, Quot.sound]
+'F24.certSameSize' does not depend on any axioms
+'F24.certBridge' depends on axioms: [Quot.sound]
+'F24.certService' depends on axioms: [propext, Quot.sound]
+'F24.certConsume' depends on axioms: [propext, Quot.sound]
+'F24.certRefactor' depends on axioms: [propext, Quot.sound]
+'F24.certServiceWitness' depends on axioms: [propext, Quot.sound]
+'F24.certRegression' depends on axioms: [propext]
+'F24.teamOrder' does not depend on any axioms
+'F24.teamRecover' depends on axioms: [Quot.sound]
+'F24.teamViewTest' depends on axioms: [propext]
+'F24.teamHidden' depends on axioms: [Quot.sound]
+'F24.teamFront' depends on axioms: [propext]
+'F24.teamBack' depends on axioms: [propext]
+'F24.teamIntegrable' depends on axioms: [propext]
+'F24.teamFork' does not depend on any axioms
+'F24.teamLeast' depends on axioms: [propext]
+'F24.teamUniversal' depends on axioms: [propext]
+'F24.teamSymm' depends on axioms: [propext, Quot.sound]
+'F24.teamPairwise' depends on axioms: [propext]
+'F24.teamAssoc' depends on axioms: [propext, Quot.sound]
+'F24.teamDelete' does not depend on any axioms
+'F24.teamFrame' depends on axioms: [propext]
+'F24.teamConstant' depends on axioms: [propext]
+'F24.teamAgain' depends on axioms: [propext, Quot.sound]
+'F24.teamInterrupted' does not depend on any axioms
+'F24.teamAction' depends on axioms: [propext, Quot.sound]
+'F24.teamIdentity' depends on axioms: [propext, Quot.sound]
+'F24.teamTwoTests' depends on axioms: [propext]
+'F24.teamFaithful' depends on axioms: [propext, Quot.sound]
+'F24.teamNoRecord' depends on axioms: [Quot.sound]
+'F24.teamChanged' depends on axioms: [propext, Quot.sound]
+'F24.teamReconstruct' depends on axioms: [propext, Quot.sound]
+'F24.teamNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.teamUnique' depends on axioms: [propext, Quot.sound]
+'F24.teamCriterion' depends on axioms: [propext, Quot.sound]
+'F24.teamReplay' depends on axioms: [propext, Quot.sound]
+'F24.teamDetect' depends on axioms: [propext]
+'F24.teamReviseDelete' depends on axioms: [propext, Quot.sound]
+'F24.teamLocalChecks' does not depend on any axioms
+'F24.teamSkew' depends on axioms: [propext, Quot.sound]
+'F24.teamPreserve' depends on axioms: [propext]
+'F24.teamMissingRead' does not depend on any axioms
+'F24.teamStable' depends on axioms: [propext]
+'F24.teamSeparate' does not depend on any axioms
+'F24.teamSquare' depends on axioms: [propext, Quot.sound]
+'F24.teamOverestimate' depends on axioms: [propext, Quot.sound]
+'F24.teamCut' does not depend on any axioms
+'F24.teamPlanSound' does not depend on any axioms
+'F24.teamAdvance' does not depend on any axioms
+'F24.teamCounts' does not depend on any axioms
+'F24.teamLength' depends on axioms: [propext, Quot.sound]
+'F24.teamSlide' depends on axioms: [propext]
+'F24.teamSerial' depends on axioms: [propext]
+'F24.teamAnyWeave' depends on axioms: [propext, Quot.sound]
+'F24.teamReport' does not depend on any axioms
+'F24.teamQuantify' does not depend on any axioms
+'F24.teamWitnesses' does not depend on any axioms
+'F24.teamNegative' does not depend on any axioms
+'F24.teamLinkCut' does not depend on any axioms
+'F24.teamJoint' does not depend on any axioms
+'F24.teamResidual' does not depend on any axioms
+'F24.teamReplace' does not depend on any axioms
+'F24.teamVacuous' does not depend on any axioms
+'F24.teamMutual' depends on axioms: [propext]
+'F24.teamEntry' does not depend on any axioms
+'F24.teamGuarded' does not depend on any axioms
+'F24.teamBounded' does not depend on any axioms
+'F24.teamCollect' does not depend on any axioms
+'F24.teamCompleteReview' does not depend on any axioms
+'F24.teamTransferReview' does not depend on any axioms
+'F24.teamRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.teamAppend' does not depend on any axioms
+'F24.teamReverse' does not depend on any axioms
+'F24.teamClient' does not depend on any axioms
+'F24.teamRelease' does not depend on any axioms
+'F24.teamDirected' does not depend on any axioms
+'F24.diaOrbitAdd' does not depend on any axioms
+'F24.diaTicks' does not depend on any axioms
+'F24.diaBatches' depends on axioms: [propext, Quot.sound]
+'F24.diaReports' does not depend on any axioms
+'F24.diaSimulate' depends on axioms: [propext, Quot.sound]
+'F24.diaSeparate' does not depend on any axioms
+'F24.diaClockLaws' depends on axioms: [propext, Quot.sound]
+'F24.diaMismatch' depends on axioms: [propext, Quot.sound]
+'F24.diaPriorities' depends on axioms: [propext, Quot.sound]
+'F24.diaPointwise' does not depend on any axioms
+'F24.diaAtFive' does not depend on any axioms
+'F24.diaExt' depends on axioms: [Quot.sound]
+'F24.diaOtherGrows' does not depend on any axioms
+'F24.diaAlignedEq' depends on axioms: [propext, Quot.sound]
+'F24.diaAlignedOrbit' depends on axioms: [propext, Quot.sound]
+'F24.diaMoveVal' does not depend on any axioms
+'F24.diaMoveComp' does not depend on any axioms
+'F24.diaMoveBack' does not depend on any axioms
+'F24.diaCurrentSquare' does not depend on any axioms
+'F24.diaBridge' depends on axioms: [propext, Quot.sound]
+'F24.diaByConstruction' does not depend on any axioms
+'F24.diaDirectSlot' does not depend on any axioms
+'F24.diaOldParents' does not depend on any axioms
+'F24.diaProofChoice' does not depend on any axioms
+'F24.diaLeastTick' depends on axioms: [propext, Quot.sound]
+'F24.diaUpgradeOrbit' depends on axioms: [propext, Quot.sound]
+'F24.simpLabHit' does not depend on any axioms
+'F24.simpLabMiss' does not depend on any axioms
+'F24.simpLabReadBack' depends on axioms: [propext]
+'F24.simpLabReadRev' does not depend on any axioms
+'F24.simpLabClash' does not depend on any axioms
+'F24.simpLabShadow' depends on axioms: [propext, Quot.sound]
+'F24.simpLabSelf' depends on axioms: [Quot.sound]
+'F24.simpLabSwap' depends on axioms: [Quot.sound]
+'F24.simpLabScoped' depends on axioms: [propext, Quot.sound]
+'F24.simpLabBuried' depends on axioms: [propext, Quot.sound]
+'F24.simpLabPeak' does not depend on any axioms
+'F24.simpLabInvariant' does not depend on any axioms
+'F24.simpLabReach' does not depend on any axioms
+'F24.simpLabConfluent' does not depend on any axioms
+'F24.simpLabWrongWay' does not depend on any axioms
+'F24.simpLabObserve' does not depend on any axioms
+'F24.simpLabAt' does not depend on any axioms
+'F24.simpLabAdapt' depends on axioms: [propext, Quot.sound]
+'F24.simpLabBranches' does not depend on any axioms
+'F24.simpLabPass' does not depend on any axioms
+'F24.simpLabBridge' depends on axioms: [Quot.sound]
+'F24.simpLabLogHit' depends on axioms: [Quot.sound]
+'F24.simpLabLogMiss' depends on axioms: [Quot.sound]
+'F24.simpLabLogShadow' depends on axioms: [propext, Quot.sound]
+'F24.simpLabLogDifferent' depends on axioms: [propext, Quot.sound]
+'F24.simpLabMigrated' depends on axioms: [propext, Quot.sound]
+'F24.portExt' depends on axioms: [Quot.sound]
+'F24.portAssoc' does not depend on any axioms
+'F24.portFixture' does not depend on any axioms
+'F24.portGap' depends on axioms: [propext, Quot.sound]
+'F24.portRound' does not depend on any axioms
+'F24.portReverse' depends on axioms: [Quot.sound]
+'F24.portSubstitute' depends on axioms: [Quot.sound]
+'F24.portImpossible' depends on axioms: [Quot.sound]
+'F24.portDirectLaw' depends on axioms: [Quot.sound]
+'F24.portProductAppend' does not depend on any axioms
+'F24.portConvert' depends on axioms: [propext]
+'F24.portSaved' depends on axioms: [propext, Quot.sound]
+'F24.portTwice' does not depend on any axioms
+'F24.portCommute' depends on axioms: [Quot.sound]
+'F24.portSplit' does not depend on any axioms
+'F24.portPowers' depends on axioms: [Quot.sound]
+'F24.portAccident' depends on axioms: [Quot.sound]
+'F24.portTags' does not depend on any axioms
+'F24.portFlatLaw' does not depend on any axioms
+'F24.portSuffix' depends on axioms: [propext]
+'F24.portCutover' depends on axioms: [propext, Quot.sound]
+'F24.portRolling' depends on axioms: [propext]
+'F24.diffRight' does not depend on any axioms
+'F24.diffMiddle' does not depend on any axioms
+'F24.diffZero' does not depend on any axioms
+'F24.diffZeroAgain' does not depend on any axioms
+'F24.homRefl' does not depend on any axioms
+'F24.homSymm' does not depend on any axioms
+'F24.homTrans' does not depend on any axioms
+'F24.clsEq' depends on axioms: [propext, Quot.sound]
+'F24.clsBoundary' depends on axioms: [propext, Quot.sound]
+'F24.cycleImage' does not depend on any axioms
+'F24.witnessImage' does not depend on any axioms
+'F24.onHCls' depends on axioms: [propext, Quot.sound]
+'F24.onHUnique' depends on axioms: [propext, Quot.sound]
+'F24.onCyclesComp' does not depend on any axioms
+'F24.onHComp' depends on axioms: [propext, Quot.sound]
+'F24.onHId' depends on axioms: [propext, Quot.sound]
+'F24.onHSquare' depends on axioms: [propext, Quot.sound]
+'F24.deformCycle' does not depend on any axioms
+'F24.invariantH' depends on axioms: [propext, Quot.sound]
+'F24.recoverClass' depends on axioms: [propext, Quot.sound]
+'F24.noLoss' depends on axioms: [propext, Quot.sound]
+'F24.wideCycle' depends on axioms: [propext]
+'F24.wideBoundary' depends on axioms: [propext]
+'F24.firstBit' depends on axioms: [propext, Quot.sound]
+'F24.packAfter' depends on axioms: [propext]
+'F24.slideLaw' depends on axioms: [propext]
+'F24.slideAdd' depends on axioms: [propext]
+'F24.migration' depends on axioms: [propext, Quot.sound]
+'F24.translated' depends on axioms: [propext, Quot.sound]
+'F24.bitTest' depends on axioms: [propext]
+'F24.classifyBit' depends on axioms: [propext, Quot.sound]
+'F24.impossibleDisplay' depends on axioms: [propext, Quot.sound]
+'F24.twoTests' depends on axioms: [propext, Quot.sound]
+'F24.labLevels' depends on axioms: [propext]
+'F24.labLocal' depends on axioms: [propext]
+'F24.labSpec' does not depend on any axioms
+'F24.labInitial' does not depend on any axioms
+'F24.labNumeral' does not depend on any axioms
+'F24.labPair' depends on axioms: [propext, Quot.sound]
+'F24.labContract' depends on axioms: [propext, Quot.sound]
+'F24.labOther' depends on axioms: [propext, Quot.sound]
+'F24.labRecover' depends on axioms: [propext, Quot.sound]
+'F24.replaceModels' does not depend on any axioms
+'F24.refineModels' does not depend on any axioms
+'F24.noGlobalModel' does not depend on any axioms
+'F24.shiftDegree' does not depend on any axioms
+'F24.zeroMatters' depends on axioms: [propext]
+'F24.linkedDegrees' does not depend on any axioms
+'F24.transferTest' does not depend on any axioms
+'F24.oneOmission' does not depend on any axioms
+'F24.fullTransfer' does not depend on any axioms

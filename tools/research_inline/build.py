@@ -3,7 +3,8 @@ from pathlib import Path
 import re, html, json, zipfile, hashlib
 import xml.etree.ElementTree as ET
 import fitz
-import audit, printbook, proof_index, uuid, tensor_figures as diagrams
+import audit, printbook, proof_index, uuid
+from printbook import diagrams
 from config import code, title, target, src
 
 source=src.read_text()
@@ -109,7 +110,7 @@ def publish_draft():
         "EPUB/nav.xhtml":xhtml(title,navigation()),"EPUB/book.css":css}
     items=['<item id="contents" href="nav.xhtml" properties="nav" media-type="application/xhtml+xml"/>',
            '<item id="css" href="book.css" media-type="text/css"/>']
-    if code == "F25":
+    if code in {"F24", "F25"}:
         with fitz.open(code+".pdf") as pdf:
             files['EPUB/cover.png']=pdf[0].get_pixmap(matrix=fitz.Matrix(2,2)).tobytes("png")
         items.append('<item id="cover" href="cover.png" properties="cover-image" media-type="image/png"/>')

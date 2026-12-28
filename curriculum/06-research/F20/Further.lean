@@ -565,4 +565,829 @@ theorem wkl_of_separation (sep : Separation) : WKL := by
 theorem separation_equivalence : WKL ↔ Separation :=
   ⟨separation_of_wkl, wkl_of_separation⟩
 
+/-!
+## 10. A switchboard drawn as a graph
+
+### Finite coloring tables
+
+A town records which pairs of radio stations interfere. Only two frequencies are available. Each finite district has a valid assignment. Is there a single assignment for all the stations?
+
+For our purposes a graph is a set of pairs of natural numbers. The order in a recorded pair is immaterial to the coloring rule. A proper coloring assigns opposite bits to the endpoints of every edge. A loop makes even a district with one vertex impossible to color. Repeating an edge changes no condition.
+
+Theorem 10.1. Weak König’s lemma implies that if every finite initial district of a countable graph is properly two-colorable then the whole graph is properly two-colorable.
+
+Proof. Keep precisely those strings of length n assigning distinct colors along all edges with endpoints below n. Agreement preserves both endpoint colors. Shortening removes constraints. Every level is inhabited by the premise, and a path satisfies the edge from i to j by stage i + j + 1. All the queries for membership in the tree are bounded by n, so this proof works in RCA₀ with weak König’s lemma. □
+-/
+
+abbrev Edges := Nat → Nat → Prop
+
+def district (E : Edges) : Test :=
+  fun n x => ∀ i j, i < n → j < n → E i j → x i ≠ x j
+
+def Proper (E : Edges) (x : Stream) : Prop :=
+  ∀ i j, E i j → x i ≠ x j
+
+theorem district_tree (E : Edges) : Tree (district E) := by
+  constructor
+  · intro n x y a
+    constructor
+    · intro h i j hi hj e
+      rw [← a i hi, ← a j hj]
+      exact h i j hi hj e
+    · intro h i j hi hj e
+      rw [a i hi, a j hj]
+      exact h i j hi hj e
+  · intro m n x le h i j hi hj
+    exact h i j (Nat.lt_of_lt_of_le hi le) (Nat.lt_of_lt_of_le hj le)
+
+theorem color_graph (w : WKL) (E : Edges)
+    (finite : EveryLevel (district E)) : ∃ x, Proper E x := by
+  obtain ⟨x, p⟩ := w _ (district_tree E) finite
+  exact ⟨x, fun i j => p (i+j+1) i j (by omega) (by omega)⟩
+
+/-!
+### Why a direct edge is dangerous
+
+For the reverse implication start with two incompatible ledgers. A first attempt joins a common hub to station i whenever a red report for i ever occurs. But the word “ever” requires the very unbounded search we are trying to avoid. Instead attach a path whose interior vertices carry the stage of the report. Adjacency can then be decided by reading the vertex names.
+
+Theorem 10.2. Over RCA₀, the two-coloring assertion of Theorem 10.1 implies separation.
+
+Proof. Use one hub h and terminals v(i). For each pair i,s reserve fresh internal vertices u(i,s) and w(i,s). For a red report join h to u and u to v. For a blue report join h to u, u to w and w to v. Use no other edges. The names are tagged tuples, for example a tag from zero to three followed by a pairing code. Thus an edge test with an internal endpoint determines both i and s. It checks the other name and reads one ledger entry. No direct edge joins hub and terminal.
+
+Take a finite district. Look at the finitely many pairs named by its internal vertices. Complete each corresponding path, if present, even if some of its vertices fall outside the district. Give the hub zero. Give terminal i zero if a selected red report concerns it and one otherwise. Every selected blue report then has terminal one by incompatibility. Color u one and w zero wherever they are needed. Every district edge lies on one of these completed paths, so restriction gives a valid finite coloring. The search for selected reports is bounded by the list of district vertices.
+
+A global coloring now exists. Put i in the separator precisely when v(i) has the same color as h. Two successive changes restore the hub color, and three changes reverse it. Every red request is therefore accepted and every blue one rejected. The separator is defined by comparing two bits of a given set, which is bounded comprehension. □
+
+Figure 2. An even path forces equal endpoint colors and an odd path forces different ones. Internal vertices are private to a report. Color names may be exchanged simultaneously.
+
+The formal argument below checks the parity calculation and the extraction from a coloring indexed by named vertices. The construction of the number coding and the extension of finite districts above remain separate obligations.
+-/
+
+theorem two_steps {a b c : Bool} (u : a ≠ b) (v : b ≠ c) : a = c := by
+  cases a <;> cases b <;> cases c <;> simp_all
+
+theorem three_steps {a b c d : Bool}
+    (u : a ≠ b) (v : b ≠ c) (w : c ≠ d) : a ≠ d :=
+  fun e => w ((two_steps u v).symm.trans e)
+
+def Wiring (R S : Ledger) (h : Bool) (v : Stream)
+    (u w : Nat → Nat → Bool) : Prop :=
+  ∀ i s, (R i s → h ≠ u i s ∧ u i s ≠ v i) ∧
+    (S i s → h ≠ u i s ∧ u i s ≠ w i s ∧ w i s ≠ v i)
+
+theorem read_colors {R S : Ledger} {h : Bool} {v : Stream}
+    {u w : Nat → Nat → Bool} (ok : Wiring R S h v u w) :
+    Separates R S (fun i => decide (h = v i)) := by
+  intro i
+  constructor
+  · rintro ⟨s, r⟩
+    obtain ⟨a, b⟩ := (ok i s).1 r
+    exact decide_eq_true (two_steps a b)
+  · rintro ⟨s, b⟩
+    obtain ⟨p, q, t⟩ := (ok i s).2 b
+    exact decide_eq_false (three_steps p q t)
+
+/-!
+Exercise 10.3. Starting with a separator and a chosen hub color, construct all three remaining color functions of the wiring. Explain the freedom at a terminal with no requests.
+
+Hint. Work backwards along the path of length two. The internal vertex next to the hub has the opposite color, whatever the report says.
+
+Solution. Color each terminal with the hub color for a one in the separator and with its opposite for a zero. Give u the opposite of the hub color and w the hub color. On red paths the last edge joins the opposite color to the hub color. On blue paths it joins the hub color to its opposite. At an unrequested terminal no path constrains the color, agreeing with the two possible choices of the separator there. □
+-/
+
+theorem wire_colors {R S : Ledger} {x : Stream}
+    (ok : Separates R S x) (h : Bool) :
+    Wiring R S h (fun i => if x i then h else !h)
+      (fun _ _ => !h) (fun _ _ => h) := by
+  intro i s
+  constructor
+  · intro r
+    have e := (ok i).1 ⟨s, r⟩
+    cases h <;> simp [e]
+  · intro b
+    have e := (ok i).2 ⟨s, b⟩
+    cases h <;> simp [e]
+
+/-!
+### Testing the number of colors
+
+Exercise 10.4. Why does the same decoding argument fail with three colors? Can the obstruction appear on a single red path?
+
+Hint. Choose the two endpoint colors first. Count how many colors are forbidden at the middle vertex.
+
+Solution. Give the hub color 0 and the terminal color 2. The middle vertex can take 1. Both edges have different endpoint colors, yet the red path has failed to enforce equality. The calculation singles out the use of the two-element palette in the proof of Theorem 10.2. It says nothing by itself about the strength of the three-color theorem. □
+-/
+
+theorem third_color : ∃ a b c : Nat,
+    a < 3 ∧ b < 3 ∧ c < 3 ∧ a ≠ b ∧ b ≠ c ∧ a ≠ c :=
+  ⟨0, 1, 2, by decide⟩
+
+/-!
+## 11. A directory for the range
+
+### Projection over numbers
+
+A separator could assign either answer to an unreported switch. Now require a zero for every item that never appears. The object sought is precisely the projection of a two-dimensional record onto its item coordinate. For a function f on the natural numbers, put a dot in row i and column s when f(s) equals i. The nonempty rows form the range of f.
+
+Definition 11.1. ACA₀ extends the base by comprehension for all arithmetical formulas, allowing set parameters. An arithmetical formula can quantify over numbers with any fixed finite pattern of alternating quantifiers. A formula quantifying over possible sets of rows is a different matter.
+
+Theorem 11.2. Over RCA₀ the following assertions are equivalent to arithmetical comprehension. One may form the projection of every set of number pairs. One may form the range of every total number function. One may form the range of every injective total number function.
+
+Proof. Arithmetical comprehension gives projection by the formula saying that some column contains a dot. Projection applied to the graph of any function with coordinates interchanged gives its range. The assertion for every function includes the injective case.
+
+Here is the difficult direction. Suppose only that injections have ranges. Enumerate the pairs of natural numbers exactly once along successive diagonals of constant sum, in increasing order of first coordinate on each diagonal. At time t decode the pair i,s. If there is a dot at that pair and no dot earlier in row i, output 2i. In all other cases output 2t + 1. Only s earlier entries of the row need inspection. The diagonal at sum d begins at d(d + 1)/2, and searching d up to t finds the unique diagonal containing t. Thus this is a total function with a graph in the base.
+
+Two odd outputs coincide only at equal times. An odd and an even output never coincide. Two equal even outputs must come from the same row, and each claims the least witness of that row, hence from the same pair and time. The function is injective. Given its range, test membership of 2i. A positive answer arose from a real dot. Conversely the least column containing a dot produces 2i at the corresponding time. This yields projection.
+
+To pass from projection to the whole scheme, argue externally by induction on a fixed arithmetical formula. For its free number variables use one tuple code. Atomic satisfaction sets exist by bounded comprehension relative to the given set parameters. Intersections and complements handle conjunction and negation. An existential number quantifier projects away the final coordinate after recoding the tuple. A universal number quantifier is negated existential negation. The construction uses finitely many sets for each fixed formula and yields its extension. It asserts no single satisfaction set for all arithmetical formulas at once. □
+
+### A trace of the injection
+
+Example 11.3. Put dots at pairs (1,0), (1,1) and (0,2) only. The first six pairs are (0,0), (0,1), (1,0), (0,2), (1,1), (2,0). They give outputs 1, 3, 2, 0, 9, 11. The later dot in row 1 gets the filler 9. Answering with 2 again would have destroyed injectivity. Even outputs 0 and 2 identify exactly rows 0 and 1.
+
+In the Lean model the scheduling functions are explicit parameters. The first hypothesis allows recovery of the time from a pair. The second guarantees that every pair is reached. The proof of injectivity uses only the first. The recovery of all positive answers uses only the second. Separating the two requirements explains which proof would break for a schedule with skipped days.
+-/
+
+def InitialDot (R : Ledger) (i s : Nat) : Prop :=
+  R i s ∧ ∀ t, t < s → ¬ R i t
+
+theorem initial_unique {R : Ledger} {i s t : Nat}
+    (a : InitialDot R i s) (b : InitialDot R i t) : s = t :=
+  Nat.le_antisymm (Nat.le_of_not_gt (fun h => a.2 t h b.1))
+    (Nat.le_of_not_gt (fun h => b.2 s h a.1))
+
+theorem initial_exists {R : Ledger} {i : Nat} (h : Seen R i) :
+    ∃ s, InitialDot R i s := by
+  obtain ⟨s, hs, least⟩ := least_witness (R i) h
+  exact ⟨s, hs, fun t lt ht => Nat.not_lt_of_ge (least t ht) lt⟩
+
+abbrev Clock := Nat → Nat
+
+noncomputable def ticket (R : Ledger) (row col : Clock) (t : Nat) : Nat := by
+  classical
+  exact if InitialDot R (row t) (col t) then 2 * row t else 2 * t + 1
+
+theorem ticket_injective (R : Ledger) (row col : Clock)
+    (once : ∀ a b, row a = row b → col a = col b → a = b)
+    (a b : Nat) (e : ticket R row col a = ticket R row col b) : a = b := by
+  unfold ticket at e
+  split at e <;> split at e
+  · rename_i ha hb
+    have eq : row a = row b := by omega
+    rw [eq] at ha
+    exact once a b eq (initial_unique ha hb)
+  · omega
+  · omega
+  · omega
+
+theorem ticket_decodes (R : Ledger) (row col : Clock)
+    (allPairs : ∀ i s, ∃ t, row t = i ∧ col t = s) (i : Nat) :
+    (∃ t, ticket R row col t = 2 * i) ↔ Seen R i := by
+  constructor
+  · rintro ⟨t, ht⟩
+    unfold ticket at ht
+    split at ht
+    · rename_i h
+      have e : row t = i := by omega
+      rw [← e]
+      exact ⟨col t, h.1⟩
+    · omega
+  · intro h
+    obtain ⟨s, hs⟩ := initial_exists h
+    obtain ⟨t, a, b⟩ := allPairs i s
+    refine ⟨t, ?_⟩
+    unfold ticket
+    rw [a, b, if_pos hs]
+
+/-!
+### The parameter that prevents a false reversal
+
+If we represent a set merely by a Lean predicate, the projection is already a predicate. That observation cannot measure closure. To express the issue, let A be a family of admissible sets and D a family of admissible ledgers. Require an actual member of A agreeing pointwise with the proposed answer. We call this relative projection. The families may be small and need not be models of any axioms.
+
+Proposition 11.4. Assume A is closed under reading even positions in the sense that, for each member U, some member agrees with i ↦ U(2i). If each ticket function of an admissible ledger has a range in A and the schedule reaches every pair, then relative projection holds.
+
+Proof. For the given ledger take its admissible ticket range. Apply the even-position operation to this set. The resulting member of A agrees with the desired projection by the two implications in the ticket calculation. This proof needs neither an equality of predicates nor closure of A under replacing a predicate by an equivalent one. □
+-/
+
+abbrev Family := (Nat → Prop) → Prop
+
+def Represents (A : Family) (P : Nat → Prop) : Prop :=
+  ∃ U, A U ∧ ∀ i, U i ↔ P i
+
+def Projects (A : Family) (D : Ledger → Prop) : Prop :=
+  ∀ R, D R → Represents A (Seen R)
+
+theorem tickets_project (A : Family) (D : Ledger → Prop) (row col : Clock)
+    (allPairs : ∀ i s, ∃ t, row t = i ∧ col t = s)
+    (evens : ∀ U, A U → Represents A (fun i => U (2*i)))
+    (ranges : ∀ R, D R →
+      Represents A (fun k => ∃ t, ticket R row col t = k)) :
+    Projects A D := by
+  intro R hr
+  obtain ⟨U, hu, e⟩ := ranges R hr
+  obtain ⟨V, hv, f⟩ := evens U hu
+  exact ⟨V, hv, fun i => (f i).trans ((e (2*i)).trans
+    (ticket_decodes R row col allPairs i))⟩
+
+/-!
+Exercise 11.5. Can a family closed under even positions fail to represent a projection? Supply a counterexample in which the ledger has only one dot.
+
+Hint. Try a family with a unique set. Check closure for every member of that family.
+
+Solution. Take the family of predicates false at every input. Reading even positions again gives a predicate false everywhere. Place the sole dot at (0,0). Any representative of its projection would contain zero, contradicting membership in the family. Thus the range hypothesis in Proposition 11.4 carries real information. This family is deliberately too small to model RCA₀. □
+-/
+
+def emptyOnly : Family := fun U => ∀ i, ¬ U i
+
+theorem tiny_family :
+    (∀ U, emptyOnly U → Represents emptyOnly (fun i => U (2*i))) ∧
+    ¬ Represents emptyOnly (Seen (fun i s => i = 0 ∧ s = 0)) := by
+  constructor
+  · intro U h
+    exact ⟨fun i => U (2*i), fun i => h (2*i), fun _ => Iff.rfl⟩
+  · rintro ⟨U, h, e⟩
+    exact h 0 ((e 0).mpr ⟨0, rfl, rfl⟩)
+
+/-!
+## 12. When a sequence of sets settles
+
+### Two ways to ask for the limit
+
+At the end of day s write down the set of all items seen so far. On each row the display changes at most once. Even if we can prove this separately for every row, do we have the final display as a set?
+
+Definition 12.1. A table B(i,s) is increasing if an entry true on day s remains true on all later days. A limit set U agrees eventually with each row. For every i there must exist a stage n such that for all s at least n, B(i,s) is equivalent to membership of i in U. A modulus assigns such a stage to each i. A single common stage would be a much stronger request.
+
+Figure 3. Three rows of an increasing table. The first report in each row changes zero to one permanently. A finite display of zeros cannot certify that a row will stay zero.
+
+Example 12.2. Set B(i,s) to true exactly when i is at most s. Every row becomes true. A modulus is the identity function. No finite stage gives the final column, since at stage n even the row n + 1 still displays zero. Observe that the final set itself, the full set of numbers, has a particularly simple description.
+-/
+
+def Rising (B : Ledger) : Prop :=
+  ∀ i s t, s ≤ t → B i s → B i t
+
+def RowLimit (B : Ledger) (U : Nat → Prop) : Prop :=
+  ∀ i, ∃ n, ∀ s, n ≤ s → (B i s ↔ U i)
+
+def stair : Ledger := fun i s => i ≤ s
+
+theorem stair_limit :
+    Rising stair ∧ RowLimit stair (fun _ => True) ∧
+    ¬ ∃ s, ∀ i, stair i s := by
+  refine ⟨fun _ _ _ le h => Nat.le_trans h le, ?_, ?_⟩
+  · exact fun i => ⟨i, fun _ h => ⟨fun _ => trivial, fun _ => h⟩⟩
+  · rintro ⟨s, h⟩
+    exact Nat.not_succ_le_self s (h (s+1))
+
+/-!
+### A characterization that still works in a small family
+
+Lemma 12.3. For an increasing table B, a predicate U is a row limit exactly when U agrees with the projection of B.
+
+Proof. Fix a row and choose a stage of final agreement. If the item is in U, the entry at that very stage witnesses the projection. Conversely a positive entry at any stage persists to the larger of that stage and the stage of agreement. Thus it forces membership in U. For the reverse implication split into the case of a positive witness and the case of none. In the first case agreement holds from that witness onwards. In the second, agreement holds from zero. We used a separate case split for each row, with no simultaneous selection of stages. □
+
+For an arbitrary ledger R let the cumulative table at row i on day s record whether any entry has occurred by then. Its projection is the original projection, since a report witnesses its own deadline and a successful deadline contains a report.
+-/
+
+theorem rising_criterion {B : Ledger} (inc : Rising B) (U : Nat → Prop) :
+    RowLimit B U ↔ ∀ i, U i ↔ Seen B i := by
+  constructor
+  · intro lim i
+    obtain ⟨n, hn⟩ := lim i
+    constructor
+    · exact fun u => ⟨n, (hn n (Nat.le_refl n)).mpr u⟩
+    · rintro ⟨s, hs⟩
+      exact (hn (n+s) (by omega)).mp (inc i s (n+s) (by omega) hs)
+  · intro e i
+    by_cases a : Seen B i
+    · have u := (e i).mpr a
+      obtain ⟨s, hs⟩ := a
+      exact ⟨s, fun t h => ⟨fun _ => u, fun _ => inc i s t h hs⟩⟩
+    · refine ⟨0, ?_⟩
+      intro t _
+      exact ⟨fun h => (a ⟨t, h⟩).elim, fun u => (a ((e i).mp u)).elim⟩
+
+theorem cumulative_rising (R : Ledger) : Rising (ByDay R) := by
+  rintro _ _ _ le ⟨s, hs, h⟩
+  exact ⟨s, Nat.le_trans hs le, h⟩
+
+theorem cumulative_seen (R : Ledger) (i : Nat) :
+    Seen (ByDay R) i ↔ Seen R i :=
+  ⟨fun ⟨_, s, _, h⟩ => ⟨s, h⟩, fun ⟨s, h⟩ => ⟨s, s, Nat.le_refl s, h⟩⟩
+
+/-!
+Theorem 12.4. For any family A of sets and any family D of tables closed under the cumulative operation, relative projection is equivalent to existence in A of row limits for all increasing tables in D.
+
+Proof. Under projection choose the representing set for the given increasing table and use Lemma 12.3. In the opposite direction take an arbitrary table in D, form its cumulative table and take its limit in A. Lemma 12.3 and the calculation of the cumulative projection show that this very set represents the original projection. □
+
+In the usual second-order formulation the cumulative operation is a bounded search on a given set of pairs. By Theorem 11.2, over RCA₀ existence of all these row limits is therefore equivalent to ACA₀. Notice how little change is needed in each row. One change already suffices.
+-/
+
+def HasLimits (A : Family) (D : Ledger → Prop) : Prop :=
+  ∀ B, D B → Rising B → ∃ U, A U ∧ RowLimit B U
+
+theorem limit_equivalence (A : Family) (D : Ledger → Prop)
+    (closed : ∀ R, D R → D (ByDay R)) :
+    Projects A D ↔ HasLimits A D := by
+  constructor
+  · intro proj B hb inc
+    obtain ⟨U, hu, e⟩ := proj B hb
+    exact ⟨U, hu, (rising_criterion inc U).mpr e⟩
+  · intro lim R hr
+    obtain ⟨U, hu, h⟩ := lim _ (closed R hr) (cumulative_rising R)
+    have e := (rising_criterion (cumulative_rising R) U).mp h
+    exact ⟨U, hu, fun i => (e i).trans (cumulative_seen R i)⟩
+
+/-!
+### A modulus is an answer to a search problem
+
+Exercise 12.5. For an arbitrary ledger prove that a proposed day function g settles every cumulative row exactly when each positive row has a witness no later than g(i).
+
+Hint. If a witness appears after the proposed deadline, compare that later day with the deadline itself. For the converse, any later positive entry certifies that the row is positive.
+
+Solution. Suppose the value at the deadline agrees with every later value. A witness on day s makes the cumulative entry at day g(i) + s positive. Agreement brings it back to the deadline. Conversely, from the deadline to a later day use monotonicity. From a later positive entry obtain a witness at some day, then use the promised bound for that row. The result says nothing about the location of the last report in a row with infinitely many entries. □
+-/
+
+def SettlesRows (B : Ledger) (g : Clock) : Prop :=
+  ∀ i s, g i ≤ s → (B i (g i) ↔ B i s)
+
+theorem modulus_criterion (R : Ledger) (g : Clock) :
+    SettlesRows (ByDay R) g ↔ ∀ i, Seen R i → ByDay R i (g i) := by
+  constructor
+  · rintro h i ⟨s, hs⟩
+    exact (h i (g i+s) (by omega)).mpr ⟨s, by omega, hs⟩
+  · intro h i s le
+    refine ⟨cumulative_rising R i (g i) s le, ?_⟩
+    rintro ⟨t, _, ht⟩
+    exact h i ⟨t, ht⟩
+
+/-!
+Exercise 12.6. Drop the closure assumption in Theorem 12.4. Construct a table family and a set family for which limits of increasing members exist but projection fails. Include an increasing member so that the positive assertion is tested.
+
+Hint. Combine the blank ledger with an entry that disappears. Use the family from Exercise 11.5.
+
+Solution. Admit only the blank ledger and the ledger containing just (0,0). The latter decreases between days zero and one on row zero. The blank ledger has the empty limit. Its companion projects onto the singleton containing zero, which is excluded. The cumulative table of the companion would have retained its entry forever. □
+-/
+
+def pulse : Ledger := fun i s => i = 0 ∧ s = 0
+
+theorem closure_matters :
+    let D := fun B : Ledger => B = blank ∨ B = pulse
+    HasLimits emptyOnly D ∧ ¬ Projects emptyOnly D := by
+  constructor
+  · intro B hb inc
+    rcases hb with rfl | rfl
+    · exact ⟨fun _ => False, fun _ h => h,
+        fun _ => ⟨0, fun _ _ => Iff.rfl⟩⟩
+    · have h := inc 0 0 1 (by decide) ⟨rfl, rfl⟩
+      exact (Nat.one_ne_zero h.2).elim
+  · intro p
+    exact tiny_family.2 (p pulse (.inr rfl))
+
+/-!
+## 13. Reading a set from a real number
+
+### A convergent sequence as storage
+
+Can a single real limit store infinitely many answers? A direct attempt writes the answer to question i as the ith binary digit. An infinite string of trailing ones can carry into an earlier place. Worse, deciding exactly on which side of a rational boundary an unknown real lies may require unlimited precision. We shall avoid the digit question altogether by looking at the unused part of a positive sum.
+
+A code for a real will mean rational approximations q(k) with a certified error at most 2 to the power −k. One can work entirely with rationals by requiring the inequalities between approximants with the sum of their two error allowances. An assertion about the real lying strictly above a rational r is witnessed by some q(k) minus its error exceeding r. Strict comparison in the other direction is similar. In the argument below x denotes the value of a code, and inequalities with a positive margin can always be tested by these rational witnesses.
+
+Theorem 13.1. Over RCA₀, every increasing sequence of rationals in the unit interval having a real limit is equivalent, as a universal principle, to ACA₀. Increasing here allows equality. The limit assertion includes convergence and requires no rate as part of its output.
+
+### The upper bound by a rational grid
+
+Proof of the forward application of ACA₀. Given a sequence a(s), use arithmetical comprehension to record, for every k and every j from zero to 2 to the power k, whether some term is at least j divided by 2 to the power k. Take the greatest successful j at each precision and let q(k) be the corresponding grid point. Zero always succeeds. A term reaches q(k). All terms are below q(k) plus one grid width, by maximality or by the original bound when the top grid point is reached.
+
+For any two precisions a term reaching either lower endpoint must obey the upper bound from the other precision. Hence the endpoints differ by at most the larger mesh width. These inequalities give a real code. From the first term reaching q(k), every subsequent term lies between q(k) and q(k) plus one mesh width. The coded real lies in the same closed interval by the inequalities at arbitrarily fine precisions. Given an error tolerance choose a smaller mesh. This proves convergence. □
+
+Example 13.2. For a(s) equal to one minus 2 to the power −s, the grid of width one eighth has greatest reached point seven eighths. The value one is an upper bound that no term reaches. Using “greatest reached” rather than “greatest possible upper bound” is essential here.
+
+### The reverse direction by a tail estimate
+
+Proof of the reversal. Given a ledger R, let the weight of row i be w(i) = 1 / 2 to the power (i + 1). At stage s sum the weights of rows i at most s for which a dot has appeared by day s. There are no repeated contributions from a row. Each partial sum is a rational computed by a bounded rectangle search. The sequence is increasing, and the sum of the first s + 1 weights is one minus 2 to the power −(s + 1). This identity follows from the initial half and the fact that the next weight halves the remaining gap.
+
+Assume the sequence has a real limit x. To decide row i, search for s at least i with x strictly less than a(s) + w(i). Convergence ensures success. The comparison has a finite rational witness, so a search over pairs of stage and precision terminates. Check row i up to the successful stage. If no dot is found, a future dot would add at least w(i) to a(s). An increasing sequence cannot exceed its limit. Indeed any positive excess would persist forever, violating convergence with a tolerance less than that excess. This contradiction certifies the negative answer.
+
+For a precise comprehension audit, a dot at some day is a positive existential certificate. A successful stage with no dot by then, together with the precision witness, is a negative existential certificate. Exactly one exists by the preceding argument. Lemma 7.1 and Δ₁⁰ comprehension now give the projection. Theorem 11.2 finishes the reversal. □
+
+Figure 4. A certified upper estimate below a(s) + w(i) blocks a new contribution of weight w(i). Equality at the upper endpoint would still permit the contribution.
+
+### The margin in numbers
+
+Take row 2, of weight one eighth. Suppose a(5) is five eighths and q(6) is forty-five sixty-fourths. The error allowance is one sixty-fourth. The upper estimate is forty-six sixty-fourths, while the threshold is forty-eight sixty-fourths. If row 2 has not appeared by day five, it cannot appear later. With estimate forty-eight sixty-fourths the strict certificate would be lost. One must continue searching.
+
+The next lemma verifies the step after denominators have been cleared. Quantities a, u and w are the scaled partial sum, upper estimate and weight. A late arrival would give a later sum b at least a + w while b is at most u. This contradicts the strict certificate. The abstract version that follows accepts any reliable test for a small remaining tail. It isolates which hypotheses are needed for the directory. Neither declaration constructs the real code.
+-/
+
+theorem strict_margin {a b u w : Nat}
+    (upper : b ≤ u) (small : u < a + w) : ¬ a + w ≤ b := by
+  omega
+
+theorem scaled_example :
+    45 + 1 < 5 * 8 + 8 ∧ ¬ (48 < 5 * 8 + 8) := by decide
+
+def TailTest (R C : Ledger) : Prop :=
+  (∀ i, ∃ s, C i s) ∧
+  ∀ i s, C i s → ¬ ByDay R i s → ∀ t, s < t → ¬ R i t
+
+def negativeReport (R C : Ledger) : Ledger :=
+  fun i s => C i s ∧ ¬ ByDay R i s
+
+theorem tail_directory {R C : Ledger} (h : TailTest R C) :
+    TotalRace R (negativeReport R C) ∧ Exclusive R (negativeReport R C) := by
+  constructor
+  · intro i
+    obtain ⟨s, hs⟩ := h.1 i
+    by_cases a : ByDay R i s
+    · obtain ⟨t, _, ht⟩ := a
+      exact .inl ⟨t, ht⟩
+    · exact .inr ⟨s, hs, a⟩
+  · rintro i ⟨t, ht⟩ ⟨s, c, no⟩
+    by_cases le : t ≤ s
+    · exact no ⟨t, le, ht⟩
+    · exact h.2 i s c no t (Nat.lt_of_not_ge le) ht
+
+/-!
+Exercise 13.3. Replace the strict test u less than a + w by a weak one. Construct an increasing sequence with one late jump showing why the resulting negative answer may be wrong.
+
+Hint. Let the upper estimate be the exact final value. Use the smallest positive integer weight after clearing denominators.
+
+Solution. Take the sequence 0, 1, 1, 1 and so on. At time zero the upper estimate 1 is at most 0 + 1, yet the entire weight appears at time one. The weak certificate is consistent with the jump. The scaled witness below verifies monotonicity, the upper bound, equality at the threshold and the jump. □
+-/
+
+def oneJump (s : Nat) : Nat := if s = 0 then 0 else 1
+
+theorem weak_margin_fails :
+    (∀ s t, s ≤ t → oneJump s ≤ oneJump t) ∧
+    (∀ s, oneJump s ≤ 1) ∧
+    1 ≤ oneJump 0 + 1 ∧ oneJump 0 + 1 ≤ oneJump 1 := by
+  refine ⟨?_, ?_, by decide⟩
+  · intro s t h
+    unfold oneJump
+    split <;> split <;> omega
+  · intro s
+    unfold oneJump
+    split <;> decide
+
+/-!
+## 14. Why the third coordinate matters
+
+### A coloring built from changes
+
+Ramsey’s theorem for triples and two colors says that for every assignment of one of two colors to each increasing triple of natural numbers, there is an unbounded set all of whose increasing triples have the same color. Unbounded means that above each number there is another member. Such a set is called homogeneous. The triples in the conclusion need not be consecutive members.
+
+Imagine watching the cumulative table in Chapter 12 with a movable screen. The first coordinate a chooses the rows with indices below a. The next two coordinates b and c choose observation times. Color the triple white if the two columns agree on all visible rows, and black if they differ somewhere on that screen. The test uses only finite information.
+
+Example 14.1. Suppose row 0 first changes at day 7, row 1 never changes, and row 2 first changes at day 9. Triple (2,5,8) is black because of row 0. Triple (2,8,10) is white because row 2 lies just outside its screen. Triple (3,8,10) is black. A wider view changes the verdict even on the same time interval.
+
+Figure 5. In the window from day eight to day ten, the change on row two is visible precisely when the screen includes that row.
+
+### A finite screen eventually stabilizes
+
+Lemma 14.2. For a fixed number a of rows there is a stage after which all their cumulative entries stay constant.
+
+Proof in ordinary mathematics. With empty screen take zero. Once a stage works for the first a rows, ask whether the next row has any entry. If none, retain the stage. If there is an entry, take the larger of its day and the previous stage. In each case the new row stays fixed, and all earlier rows retain their property. □
+
+An induction warning is crucial. Existence of a stage that works forever need not be a Σ₁⁰ formula. To justify the lemma over RCA₀ instead count how many visible rows have become positive by day s. The count is nondecreasing and at most a. If every day had a later day with a strictly larger count, Σ₁⁰ induction on j would give a day with count at least j for each j up to a + 1. The first day suffices at j equal to zero. For the step take the larger count guaranteed by hypothesis. The conclusion at a + 1 is impossible. Thus some day has no later increase, and no new positive entry can appear because that would raise the count. □
+
+The Lean code implements the ordinary induction and isolates the bounded-count contradiction in a second proof. The latter takes a natural-valued count as input.
+-/
+
+def Still (B : Ledger) (a b c : Nat) : Prop :=
+  ∀ i, i < a → (B i b ↔ B i c)
+
+theorem finite_screen (R : Ledger) (a : Nat) :
+    ∃ n, ∀ b c, n ≤ b → n ≤ c → Still (ByDay R) a b c := by
+  induction a with
+  | zero =>
+    exact ⟨0, fun _ _ _ _ i hi => (Nat.not_lt_zero i hi).elim⟩
+  | succ a ih =>
+    obtain ⟨n, fixed⟩ := ih
+    have row := (rising_criterion (cumulative_rising R)
+      (Seen (ByDay R))).mpr (fun _ => Iff.rfl)
+    obtain ⟨m, stable⟩ := row a
+    refine ⟨n+m, ?_⟩
+    intro b c hb hc i hi
+    by_cases e : i = a
+    · subst i
+      exact (stable b (by omega)).trans (stable c (by omega)).symm
+    · exact fixed b c (by omega) (by omega) i (by omega)
+
+theorem bounded_count (f : Clock) (a : Nat) (bound : ∀ s, f s ≤ a) :
+    ∃ s, ∀ t, s ≤ t → f t ≤ f s := by
+  apply Classical.byContradiction
+  intro none
+  have grow : ∀ s, ∃ t, f s < f t := by
+    intro s
+    apply Classical.byContradiction
+    intro h
+    exact none ⟨s, fun t _ => Nat.le_of_not_gt (fun e => h ⟨t, e⟩)⟩
+  have high : ∀ j, ∃ s, j ≤ f s := by
+    intro j
+    induction j with
+    | zero => exact ⟨0, Nat.zero_le _⟩
+    | succ j ih =>
+      obtain ⟨s, h⟩ := ih
+      obtain ⟨t, e⟩ := grow s
+      exact ⟨t, by omega⟩
+  obtain ⟨s, h⟩ := high (a+1)
+  exact Nat.not_succ_le_self a (Nat.le_trans h (bound s))
+
+/-!
+### Decoding the homogeneous set
+
+Theorem 14.3. Over RCA₀ the two-color Ramsey principle for triples implies ACA₀.
+
+Proof. Color the triples for an arbitrary ledger as above and take an unbounded homogeneous set H. Fix any a in H. By Lemma 14.2 there are two successive observation times in H past a and past stabilization of that screen. Their triple with a is white. Thus all triples from H are white.
+
+For item i find a in H above i and b in H above a. Declare i present if it has been reported by day b. A positive answer is genuine. If any report ever occurs, take c in H past b and past that report. The entry is positive by day c. Whiteness transfers it back to b, since i is below a. Hence this bounded lookup is exact. Taking the first available a and b is a terminating relative search, so its graph and the answer set exist by Δ₁⁰ comprehension. This gives projection and Theorem 11.2 applies. □
+
+There are two distinct uses of infinitude. Two distant observations force the common color, while a fresh observation beyond an arbitrary witness certifies a fixed earlier decision. In particular the argument never computes the stabilization stage as a function of a.
+
+The Lean proof treats a color as a proposition P. Homogeneity asserts that each comparison is equivalent to P. The first proof produces a term of P. The second can then use it at any three chosen indices. The last declaration makes the search for the first two members explicit through a supplied successor operation.
+-/
+
+def Cofinal (H : Nat → Prop) : Prop := ∀ n, ∃ a, H a ∧ n < a
+
+def MonoTriples (B : Ledger) (H : Nat → Prop) (P : Prop) : Prop :=
+  ∀ a b c, H a → H b → H c → a < b → b < c → (Still B a b c ↔ P)
+
+theorem white {R : Ledger} {H : Nat → Prop} {P : Prop}
+    (inf : Cofinal H) (hom : MonoTriples (ByDay R) H P) : P := by
+  obtain ⟨a, ha, _⟩ := inf 0
+  obtain ⟨n, fixed⟩ := finite_screen R a
+  obtain ⟨b, hb, ab⟩ := inf (a+n)
+  obtain ⟨c, hc, bc⟩ := inf b
+  exact (hom a b c ha hb hc (by omega) bc).mp
+    (fixed b c (by omega) (by omega))
+
+theorem triple_lookup {R : Ledger} {H : Nat → Prop} {P : Prop}
+    (inf : Cofinal H) (hom : MonoTriples (ByDay R) H P)
+    {i a b : Nat} (ha : H a) (hb : H b) (ia : i < a) (ab : a < b) :
+    Seen R i ↔ ByDay R i b := by
+  constructor
+  · rintro ⟨s, hs⟩
+    obtain ⟨c, hc, h⟩ := inf (b+s)
+    have e := (hom a b c ha hb hc ab (by omega)).mpr (white inf hom)
+    exact (e i ia).mpr ⟨s, by omega, hs⟩
+  · rintro ⟨s, _, hs⟩
+    exact ⟨s, hs⟩
+
+theorem triple_modulus {R : Ledger} {H : Nat → Prop} {P : Prop}
+    (hom : MonoTriples (ByDay R) H P) (nextH : Clock)
+    (step : ∀ i, H (nextH i) ∧ i < nextH i) :
+    SettlesRows (ByDay R) (fun i => nextH (nextH i)) := by
+  have inf : Cofinal H := fun i => ⟨nextH i, step i⟩
+  apply (modulus_criterion _ _).mpr
+  intro i
+  exact (triple_lookup inf hom (step i).1 (step (nextH i)).1
+    (step i).2 (step (nextH i)).2).mp
+
+/-!
+Exercise 14.4. Replace the movable screen by the first k rows once and for all. Can a homogeneous set for this modified test bound the first report of row k by its second observation past k? Give a counterexample even with all natural numbers as the homogeneous set.
+
+Hint. Arrange a single late report in the first invisible row.
+
+Solution. Place a single dot at (k,k + 3). Every comparison below k is white. Using the ordinary next number twice yields k + 2, before the dot. Therefore no positive answer is visible by the proposed deadline. The moving first coordinate permits arbitrarily large screens in the original proof. □
+-/
+
+def hiddenRow (k : Nat) : Ledger := fun i s => i = k ∧ s = k + 3
+
+theorem fixed_screen_fails (k : Nat) :
+    (∀ b c, Still (ByDay (hiddenRow k)) k b c) ∧
+    Seen (hiddenRow k) k ∧ ¬ ByDay (hiddenRow k) k (k+2) := by
+  refine ⟨?_, ⟨k+3, rfl, rfl⟩, ?_⟩
+  · intro b c i hi
+    have no : ∀ t, ¬ ByDay (hiddenRow k) i t := by
+      rintro _ ⟨_, _, e, _⟩
+      exact Nat.ne_of_lt hi e
+    exact ⟨fun h => (no b h).elim, fun h => (no c h).elim⟩
+  · rintro ⟨s, le, _, e⟩
+    omega
+
+/-!
+### The boundary at pairs
+
+For comparison, we use two external classification results. For fixed exponent three and two colors the converse to Theorem 14.3 holds by the ordinary arithmetical-comprehension proof of Ramsey’s theorem. For exponent two the analogous reversal to ACA₀ fails. See Simpson, Chapter III, and Seetapun and Slaman in the reading guide. The difference cannot be deduced just by counting the variables in a coloring. Failure of one construction, as in Exercise 14.4, does not prove a nonimplication. To establish a nonimplication one needs a different method.
+
+## 15. A model with a missing path
+
+### The computable sets as a test universe
+
+If we have a proof that uses a path, how can we tell whether a completely different proof might avoid the path axiom? We construct a structure satisfying the base axioms in which the conclusion fails. Soundness of ordinary logic then rules out every proposed derivation in the base.
+
+Here we use the elementary computability convention that programs have natural number indices and can be simulated for a specified number of steps. Every program computing a total bit function occurs somewhere in this enumeration. Some other indices fail to halt or output a nonbit. This is a convention about the ambient theory of computation. There is no effective enumeration consisting of all and only the total computable bit functions.
+
+Let REC have ordinary natural numbers and all computable sets. It satisfies the arithmetic axioms and induction since the numbers are standard. Consider an instance of Δ₁⁰ comprehension with computable parameters in this structure. Simulate the positive existential search and the search for a counterexample to the universal description in parallel. Bounded matrices are decidable relative to the parameters. By agreement exactly one search succeeds. The resulting characteristic function is total computable, so its set belongs to REC. Thus REC is an ω-model of RCA₀.
+
+### The diagonal switch
+
+Theorem 15.1. There is an infinite computable binary tree with no computable path. Consequently RCA₀ does not prove weak König’s lemma.
+
+Proof. At switch e simulate program e on input e. Issue a red request if the program halts with zero, a blue request if it halts with one. A report on day s means that the indicated halt has occurred by stage s. Halting outputs are final, so a switch cannot have both kinds of report. Both ledgers are computable by bounded simulation.
+
+Take the request tree of Chapter 9. Its test uses a finite square, so membership is computable. Each depth has a legal word by Lemma 9.2. If a computable path x existed, choose an index e computing x. A zero at e generates a red request forcing x(e) to be one. A one generates a blue request forcing zero. Both cases contradict Lemma 9.3. The tree and its finite witnesses belong to REC, while none of its paths do. Soundness yields the claim. □
+
+The full universe contains paths through this tree by Chapter 4. Its path construction tests whether an entire subtree remains viable. The diagonal calculation tells us why a total algorithm for making those choices on this tree would fail.
+
+In Lean, the relation out e b means that program e returns bit b on its own index. We take determinism and correct reporting as explicit hypotheses. The proof covers the contradiction and the infinite path-free-in-the-given-family conclusion. It does not implement a universal machine or the soundness theorem.
+-/
+
+abbrev Output := Nat → Bool → Prop
+
+def Reports (out : Output) (R S : Ledger) : Prop :=
+  ∀ e, (Seen R e ↔ out e false) ∧ (Seen S e ↔ out e true)
+
+def Indexed (out : Output) (x : Stream) : Prop := ∃ e, out e (x e)
+
+theorem diagonal {out : Output} {R S : Ledger} {x : Stream}
+    (report : Reports out R S) (p : Path (requests R S) x) :
+    ¬ Indexed out x := by
+  rintro ⟨e, he⟩
+  have h := (request_path R S x).mp p e
+  cases b : x e with
+  | false =>
+    rw [b] at he
+    exact Bool.false_ne_true (b.symm.trans (h.1 ((report e).1.mpr he)))
+  | true =>
+    rw [b] at he
+    exact Bool.false_ne_true ((h.2 ((report e).2.mpr he)).symm.trans b)
+
+theorem missing_path {out : Output} {R S : Ledger}
+    (report : Reports out R S) (unique : ∀ e, out e false → ¬ out e true) :
+    Tree (requests R S) ∧ EveryLevel (requests R S) ∧
+    ∀ x, Indexed out x → ¬ Path (requests R S) x := by
+  have d : Exclusive R S := by
+    intro i r s
+    exact unique i ((report i).1.mp r) ((report i).2.mp s)
+  exact ⟨request_tree R S, request_levels d, fun _ h p => diagonal report p h⟩
+
+/-!
+### What the model sees as a cover
+
+Exercise 15.2. Let T be the tree just constructed. Consider the set of all words outside T. Explain why it covers every computable stream and has no uniform bound even when only computable streams are tested.
+
+Hint. For a proposed deadline, use a single word from that level. You are allowed to use a new stream for each deadline.
+
+Solution. A computable stream with no marked prefix would be a computable path. On the other hand, a word at depth N can be continued by zeros. That computable stream avoids the marks through N by closure of the tree. The argument needs no computable choice of one infinite path. In the formal statement the availability of representatives at each depth is supplied explicitly. □
+-/
+
+def Leaves (T : Test) : Test := fun n x => ¬ T n x
+
+theorem relative_cover (A : Stream → Prop) (T : Test)
+    (tree : Tree T) (finite : ∀ n, ∃ x, A x ∧ T n x)
+    (absent : ∀ x, A x → ¬ Path T x) :
+    (∀ x, A x → ∃ n, Leaves T n x) ∧
+    ¬ ∃ n, ∀ x, A x → Hit (Leaves T) n x := by
+  constructor
+  · intro x hx
+    have h : ¬ ∀ n, T n x := absent x hx
+    exact Classical.not_forall.mp h
+  · rintro ⟨n, bound⟩
+    obtain ⟨x, hx, h⟩ := finite n
+    obtain ⟨i, hi, fail⟩ := bound x hx
+    exact fail (tree.down hi h)
+
+/-!
+Exercise 15.3. Could a single total computable table enumerate every computable bit stream as one of its rows? Explain the difference between this request and the enumeration used in Theorem 15.1.
+
+Hint. Complement the diagonal and ask at which row the new stream is listed.
+
+Solution. For a total computable table f, the stream whose ith bit is the opposite of f(i,i) is computable. At position i it differs from row i, so no row equals it. The enumeration of programs avoids the contradiction because simulation may never return an answer. A total table of finite stage outcomes is possible only if it allows an additional outcome for unfinished computations. □
+-/
+
+theorem no_row (f : Nat → Stream) (i : Nat) :
+    (fun j => !(f j j)) ≠ f i := by
+  intro h
+  have bad : (!(f i i)) = f i i := congrFun h i
+  cases e : f i i <;> simp [e] at bad
+
+/-!
+## 16. When a recursion needs a history
+
+### A whole column at a time
+
+Compare two requests. First, starting with a given relation, perform an arithmetical operation seven times. Second, supply one set of pairs whose nth column contains the result of the nth iteration for every n. The first request can be unrolled into seven applications of arithmetical comprehension. There is no last application at which this unrolling assembles the second output.
+
+For a sharper example, take the Turing jump of a set X. This is the set of indices of programs that halt on their own index when allowed membership queries to X. Halting relative to an available oracle is witnessed by a finite computation record. Checking that record uses only finitely many queries to the oracle. Thus a single jump is available by arithmetical comprehension. Iterating to any fixed finite height uses one more comprehension step at each stage. The request for a single code containing all these columns is known as the ω-jump problem.
+
+A countable strict linear order comes with a domain of numbers and an irreflexive transitive comparison that orders every two distinct members. A descending sequence has each next term strictly earlier than its predecessor. A well-order in second-order arithmetic is such a linear order for which there is no coded infinite descending sequence. As in Chapter 15, availability of codes matters.
+
+Definition 16.1. An arithmetical recursion on a given well-order builds a set H of pairs. For each index j the fiber H(j) consists of the numbers satisfying a fixed arithmetical rule with access to j, allowed parameters and the restriction of H to indices strictly before j. At an initial index the restriction is empty. At a limit index it contains all earlier columns with their labels. ATR₀ adds the existence of such a hierarchy for each arithmetical rule and each coded well-order.
+
+### Does the rule determine the answer?
+
+It helps to distinguish dependence on an earlier column from dependence on the stage currently being defined. A rule inspecting its own answer could demand the negation of that answer, or permit every answer. Earlier columns must be the only part of the history that can affect the next decision.
+
+Proposition 16.2. Suppose a relation admits induction on its predecessors and a rule gives equivalent answers whenever two histories agree at every predecessor of the queried index. Any two solutions of that rule agree everywhere.
+
+Proof. For each index j let the induction assertion say that the two jth columns agree at every number. At j assume the assertion for all predecessors. The dependence condition makes the rule return equivalent answers at j for every number. The defining equations of the two solutions identify their respective columns with those answers. This proves the assertion at j. Induction finishes the argument. □
+
+In the following model the stage and number appear in that order. The induction hypothesis is a premise about a relation in the ambient logic. In a weak system one must justify the particular induction instance. Uniqueness by itself constructs no solution.
+-/
+
+abbrev Rule := Ledger → Nat → Nat → Prop
+
+def InductionAlong (r : Edges) : Prop :=
+  ∀ P : Nat → Prop, (∀ j, (∀ k, r k j → P k) → P j) → ∀ j, P j
+
+def EarlierOnly (r : Edges) (F : Rule) : Prop :=
+  ∀ X Y j, (∀ k, r k j → ∀ n, X k n ↔ Y k n) →
+    ∀ n, F X j n ↔ F Y j n
+
+def Solves (F : Rule) (X : Ledger) : Prop :=
+  ∀ j n, X j n ↔ F X j n
+
+theorem unique_history {r : Edges} {F : Rule} {X Y : Ledger}
+    (ind : InductionAlong r) (past : EarlierOnly r F)
+    (sx : Solves F X) (sy : Solves F Y) : ∀ j n, X j n ↔ Y j n := by
+  apply ind (fun j => ∀ n, X j n ↔ Y j n)
+  intro j prev n
+  exact (sx j n).trans ((past X Y j prev n).trans (sy j n).symm)
+
+/-!
+Exercise 16.3. Give a rule reading the current column with no solution, and another with two distinct solutions. Does the choice of the earlier order rescue either example?
+
+Hint. Consider the operations of complement and identity on a single answer.
+
+Solution. In the first case request a bit exactly when it is absent. At the initial coordinate either value contradicts the defining equivalence. In the second case copy the current answer. The empty and full tables solve this rule and differ at (0,0). The rules never consult the order, so changing it leaves the obstruction untouched. □
+-/
+
+theorem self_negation : ¬ ∃ X, Solves (fun Y j n => ¬ Y j n) X := by
+  rintro ⟨X, h⟩
+  have e : X 0 0 ↔ ¬ X 0 0 := h 0 0
+  have no : ¬ X 0 0 := fun a => (e.mp a) a
+  exact no (e.mpr no)
+
+theorem self_copy :
+    ∃ X Y, Solves (fun Z => Z) X ∧ Solves (fun Z => Z) Y ∧ X ≠ Y := by
+  refine ⟨blank, (fun _ _ => True), fun _ _ => Iff.rfl,
+    fun _ _ => Iff.rfl, ?_⟩
+  intro e
+  have h : blank 0 0 := by rw [e]; trivial
+  exact h
+
+/-!
+### A well-founded tree with arbitrarily high levels
+
+So far every tree was binary. Consider now the tree of finite strictly descending lists of natural numbers. At level n we can take n, n − 1, down to 1, with the empty list for n equal to zero. Yet an infinite branch beginning with a value a would require its value at position i plus i to be at most a. This follows by induction because each strict decrease costs at least one. Position a + 1 is impossible.
+
+This example cannot contradict weak König’s lemma. The first entry can be any natural number. Every child of the root has bounded remaining height, but those bounds increase without a common ceiling. Compare the maximum argument in Lemma 4.3.
+
+Definition 16.4. A Π₁¹ formula has a universal block of set quantifiers followed by an arithmetical matrix. The system Π₁¹-CA₀ allows comprehension for these formulas. Given a coded sequence of trees on natural numbers, the assertion that the tree at index i has no infinite branch quantifies universally over proposed branch codes. Whether a given code describes a total sequence with all prefixes in that tree is an arithmetical condition. The scheme therefore gives the set of indices of well-founded trees in the sequence. It does not require us to output paths for the remaining trees.
+-/
+
+def DescendsTo (x : Clock) (n : Nat) : Prop :=
+  ∀ i, i + 1 < n → x (i+1) < x i
+
+theorem descending_levels (n : Nat) :
+    ∃ x, DescendsTo x n := by
+  refine ⟨fun i => n - i, ?_⟩
+  intro i hi
+  change n - (i+1) < n - i
+  omega
+
+theorem no_descent (x : Clock) : ¬ ∀ i, x (i+1) < x i := by
+  intro h
+  have cap : ∀ i, x i + i ≤ x 0 := by
+    intro i
+    induction i with
+    | zero => exact Nat.le_refl _
+    | succ i ih =>
+      have step := h i
+      omega
+  have bad := cap (x 0 + 1)
+  omega
+
+/-!
+Exercise 16.5. Assume a descending list has n entries and its first entry is at most k. Find the sharp uniform upper bound for n, including the possibility that n is zero.
+
+Hint. Restrict the proof of the impossibility of an infinite descent to positions actually in the list.
+
+Solution. At each position i below n the entry plus i is at most k, by induction from the first entry. If n exceeded k + 1, the position k + 1 would violate this inequality. The list k, k − 1, down to zero attains k + 1 entries. For the empty list the inequality has no conditions to check. The Lean convention extends a finite list arbitrarily after its last position and takes zero at the initial position for a possible empty witness. □
+-/
+
+theorem sharp_height (k : Nat) :
+    (∀ x n, DescendsTo x n → x 0 ≤ k → n ≤ k+1) ∧
+    (∃ x, DescendsTo x (k+1) ∧ x 0 ≤ k) := by
+  constructor
+  · intro x n down first
+    have cap : ∀ i, i < n → x i + i ≤ k := by
+      intro i
+      induction i with
+      | zero => exact fun _ => first
+      | succ i ih =>
+        intro h
+        have prev := ih (by omega)
+        have step := down i h
+        omega
+    by_cases h : k+1 < n
+    · have bad := cap (k+1) h
+      omega
+    · exact Nat.le_of_not_gt h
+  · refine ⟨fun i => k-i, ?_, Nat.le_refl _⟩
+    intro i hi
+    change k - (i+1) < k - i
+    omega
+
 end F20

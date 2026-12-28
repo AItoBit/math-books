@@ -480,9 +480,12 @@ def index():
             n=re.search(r"Checked declarations: (\d+)",t)[1]
         summary.append((code,pages,n))
     bycode={code:(pages,n) for code,pages,n in summary}
+    records=[f"[{p.stem.removesuffix('-progress')} working notes]({p.name})"
+             for p in sorted(DIR.glob("*-progress.md"))]
     rows=["# Research mathematics", "",
           "[Source catalogue](volumes.csv) · [Reading paths](../../library/PATHS.md) · "
           "[Rebuild the working editions](../../tools/research_editions.py)", "",
+          *([" · ".join(records),""] if records else []),
           f"The catalogue lists {len(catalog)} subjects in reading order. "
           f"{len(summary)} have English working copies in this directory. "
           "PDF page counts are measured from the files. The target column is the planned length. "
@@ -543,7 +546,7 @@ def build(code):
         origin+="\n\n## Inside this edition\n\n"+"\n".join("- "+p["title"] for p in parts)
     with fitz.open(pdf) as doc:
         count=len(doc)
-    assert proof_index(dest)==n
+    assert proof_index(dest,write=True)==n
     page=f"""# {code} · {catalog[code]['title']}
 
 [PDF]({code}.pdf) · [EPUB]({code}.epub) · [Lean 4 with Verso]({code}.lean) · [Proof index](proofs.md) · [Axiom report](axioms.txt) · [Research library](../)
@@ -567,6 +570,10 @@ The adjacent report records the source digest and the axiom dependencies of ever
 
 
 if __name__=="__main__":
+    if not __debug__:
+        raise RuntimeError("Run edition checks without Python optimization")
     for code in (sys.argv[1:] or ["F15",*notes]):
+        if code not in {"F15", *notes}:
+            raise ValueError(f"Use the volume's own authoring build for {code}")
         build(code)
     index()

@@ -37,7 +37,7 @@ def declarations(src):
     assert not scope
 
 
-def proof_index(dest):
+def proof_index(dest, *, write=False):
     code=dest.name
     path=dest/(code+".lean")
     src=path.read_text(encoding="utf-8")
@@ -84,10 +84,19 @@ def proof_index(dest):
         cell=escape(sig).replace("|","&#124;")
         out.append(f"| [{name}]({path.name}#L{line})<br><code>{cell}</code> | "
                    f"[{page}]({code}.pdf#page={page}) | `{part}` |")
-    (dest/"proofs.md").write_text("\n".join(out)+"\n",encoding="utf-8")
+    index = dest / "proofs.md"
+    generated = "\n".join(out)+"\n"
+    if write:
+        index.write_text(generated,encoding="utf-8")
+    elif index.is_file() and index.read_text(encoding="utf-8").startswith(f"# {code} · Proof index\n"):
+        assert index.read_text(encoding="utf-8")==generated, f"Stale proof index in {code}"
     return len(rows)
 
 
 if __name__=="__main__":
+    # Editions with their own editorial index can use the same checks without
+    # losing the English statements and explanatory notes in that index.
+    if not __debug__:
+        raise RuntimeError("Run proof checks without Python optimization")
     for dest in sorted((Path(__file__).resolve().parents[1]/"curriculum/06-research").glob("*/axioms.txt")):
         print(dest.parent.name,proof_index(dest.parent))

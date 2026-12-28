@@ -1,0 +1,195 @@
+@@ Algebra.Ring.Basic | The two meanings of addition
+
+What does x + y mean before we know what x and y are? Write the expression on a card, then imagine handing it to two readers. One works in the integers, the other in arithmetic modulo five. Both assign three to x and four to y. The first reports seven, the second two. They read exactly the same instruction.
+
+The language of rings has five function symbols. Addition and multiplication take two inputs, negation takes one, and zero and one take none. Equality is available from logic. A term is a finite tree built by applying the symbols to variables and smaller terms. For example, the root of −(x + y) is negation, its child is addition, and its leaves are variables. Merely possessing five operations imposes no algebraic laws on a structure.
+
+## The interpretation of a sum
+
+Let v assign elements of a structure R to the variables. Write val(t) for the value of t under v. Suppose that the operations interpreting our five symbols agree with the named operations on R. Lean records this agreement in CompatibleRing. Then val(s + t) = val(s) + val(t) for any terms s and t. This is FirstOrder.Ring.realize_add.
+
+To prove it, apply the evaluation rule at the root. Construct the ordered pair whose first entry is val(s) and whose second entry is val(t). The root instructs us to apply the interpretation of the binary addition symbol to that pair. Compatibility identifies this operation with addition on R in exactly that order. This proves the equation. The argument never interchanges the inputs and hence requires no commutativity.
+
+## Exercise
+
+Are x + 0 and x the same term if we intend to study rings? As a hint, try identifying the root of each tree before choosing a structure.
+
+The first tree has an addition node at the root. The second consists of one variable. They are distinct pieces of syntax. In a ring they take the same value at every assignment because zero is a right identity. This gap between syntax and algebra suggests a useful question. Can we deliberately identify expressions using the laws of commutative rings, then recover a term when we need to write a formula?
+
+@@ Algebra.Ring.FreeCommRing | Choosing a term for a polynomial
+
+How many instructions can compute the same polynomial? In a commutative ring the expressions (x + 1)(x + 1) and x² + x + x + 1 agree on every input. Their trees look quite different. We want to move in both directions between trees and polynomials without having to prescribe one preferred spelling for every polynomial.
+
+The free commutative ring on a set A of variables is the ring of formal polynomials in those variables with integer coefficients. Each polynomial uses only finitely many variables. Write X(a) for the generator indexed by a. An assignment v from A into a commutative ring R determines a unique ring homomorphism from the free ring to R taking X(a) to v(a). Call this map lift(v). It evaluates polynomials by substitution. A ring homomorphism here preserves zero, one, addition, multiplication and negation.
+
+## A choice that survives evaluation
+
+For every polynomial p we can choose a term t whose value under every compatible assignment v is lift(v)(p). The evaluation identity is FirstOrder.Ring.realize_termOfFreeCommRing.
+
+Begin in the free ring itself, assigning X(a) to a. Each variable represents its generator. The term −1 represents the negative unit. Sums and products of represented elements are represented by the corresponding sums and products of their terms. These operations suffice because multiplying −1 by itself gives one, addition gives all positive integers, and multiplication by −1 supplies negatives. Thus a term representing p exists. Choose one.
+
+Apply lift(v) to the value of the chosen term in the free ring. Induction on the tree lets us move the homomorphism through every operation, including both constants. At a variable a we obtain v(a). What remains is exactly the evaluation of the chosen term in R. The construction guarantees existence while leaving the shape of the chosen tree unspecified.
+
+## Exercise
+
+Can two different polynomials agree on every input in a particular field? Try the field with two elements.
+
+Yes. At both zero and one, the polynomial X² − X evaluates to zero. Its coefficient at degree two is one, whereas that of the zero polynomial is zero. Equality as functions in one structure can therefore identify more expressions than equality in the free ring.
+
+@@ Algebra.Ring.Definability | Describing common zeros
+
+Can the language of rings describe a circle when its radius is supplied by the reader? Over the real field, the equation x² + y² = r² does so once r is named. If we are given only the coefficient c = −r², the equation x² + y² + c = 0 works just as well. The parameters available to a formula matter.
+
+Let K be a field. A subset of the tuples over K is definable over a set A of parameters if one formula describes membership using constants from A alongside the ordinary language symbols. The support of a polynomial consists of the monomials with nonzero coefficients. Each monomial is determined by its exponents, only finitely many of which are nonzero.
+
+## From a family of equations to one formula
+
+For a finite set S of polynomials over K, the common zero set of the ideal generated by S is definable over the coefficients occurring on their supports. The precise declaration is FirstOrder.Ring.mvPolynomial_zeroLocus_definable.
+
+An ideal generated by S consists of finite sums of products h times p, where h is any polynomial and p belongs to S. A tuple annihilating every generator annihilates every such sum. Conversely, each generator belongs to the ideal. Hence it suffices to test the given generators.
+
+For each p in S, write its finitely many nonzero monomials with separate variables in place of their coefficients. This yields an integer polynomial in the original variables and the new ones. Choose a term representing it by the preceding construction. Substitute the named coefficients for the new variables. Equate the result to zero and take the conjunction over S. The evaluation identity shows that a tuple satisfies this single formula exactly when every generator vanishes. Both uses of finiteness are essential to this construction.
+
+## Exercise
+
+Over any field impose x + y = 1 and xy = 0. Determine the common zero set. For a hint, examine what multiplication by a nonzero element can do.
+
+If x is nonzero, multiplication by its inverse forces y = 0 and then x = 1. If x is zero, y = 1 follows immediately. Both resulting pairs satisfy the equations. For an empty family of equations the conjunction is true and every tuple qualifies. The inverse used in our argument raises a new question about the language itself.
+
+@@ Algebra.Field.Basic | A field without a division symbol
+
+How can a language with no division symbol distinguish the integers from the rationals? Ask whether every nonzero x admits some y with xy = 1. In the rationals the answer is yes. In the integers the choice x = 2 defeats every candidate y. A quantifier has done the work we might have expected a new symbol to perform.
+
+A field is a commutative ring with distinct zero and one in which every nonzero element has a multiplicative inverse. The formal theory presents this familiar definition economically. Its nine sentences express additive associativity, a left additive identity, left additive cancellation by negation, multiplicative associativity and commutativity, a left multiplicative identity, existence of inverses away from zero, left distributivity and the existence of two distinct elements.
+
+## Recognizing the axioms
+
+For operations compatible with the ring language, satisfaction of each of these sentences is equivalent to its corresponding algebraic assertion. See FirstOrder.Field.FieldAxiom.realize_toSentence_iff_toProp.
+
+The proof considers the nine choices. For each of the seven identities, evaluating the outer universal quantifiers supplies an arbitrary tuple of elements. Evaluation of the two terms uses the compatibility rules, and logical equality says that the two resulting elements coincide. Universal quantification gives precisely the identity for every tuple. In the inverse sentence the outer variable supplies x. When x is zero the implication is true. Otherwise the inner quantifier requires an element y whose product with x is one. Finally, the two existential quantifiers in the last sentence supply a pair, and negated equality says that its entries differ. Each interpretation can be read in reverse.
+
+To package such a model as a field in Lean, fieldOfModelField chooses an inverse for each nonzero element and assigns zero as the inverse of zero. This last assignment makes the operation total. It does not imply that zero times its assigned inverse equals one.
+
+## Exercise
+
+Why include the last sentence? Try a carrier with just one element.
+
+There is only one possible value for every operation. All identities are true. No input is different from zero, so the inverse requirement holds vacuously. Only the demand for two distinct elements excludes this structure. In a genuine field we can therefore count repeated sums of one without the first sum already collapsing to zero.
+
+@@ Algebra.Field.CharP | Counting copies of one
+
+What can a sentence about a single numeral reveal? Add one to itself six times. The answer is zero in the fields of two and three elements. An observation about six alone cannot tell those fields apart. The missing information is the first positive time that the running sum returns to zero.
+
+Write n·1 for the sum of n copies of one, starting with the empty sum zero. The characteristic of a field is the least positive n with n·1 = 0, or zero if no such n exists. In positive characteristic p, division with remainder by p shows that n·1 = 0 exactly when p divides n. Indeed, the multiple of p contributes zero and a positive remainder would contradict minimality if it also vanished.
+
+## Three cases for the theory
+
+For a field K with its compatible language structure, K satisfies fieldOfChar(p) exactly when its characteristic is p. This is FirstOrder.Field.charP_iff_model_fieldOfChar.
+
+First note that a positive characteristic must be prime. It cannot be one in a field. If the first vanishing sum had length ab with both factors strictly between one and ab, the product of the two shorter nonzero sums would vanish. A field has no zero divisors, since a nonzero factor can be cancelled using its inverse.
+
+For prime p the theory adds the one sentence p·1 = 0. By divisibility the positive characteristic must divide p, so it equals p. Conversely characteristic p ensures this sentence. For p = 0 the theory adds q·1 ≠ 0 for every prime q. These sentences exclude every possible positive characteristic, and all hold in characteristic zero. For any remaining p the theory includes a contradiction, which agrees with the impossibility just proved.
+
+## Exercise
+
+Could a finite selection of the prime exclusions in the zero case suffice? For a hint, multiply all the primes mentioned and add one.
+
+Any prime divisor r of the resulting integer differs from each chosen prime. For the empty selection use two. The field of residues modulo r satisfies every chosen exclusion while having positive characteristic. Thus this particular infinite list cannot be replaced by a finite sublist. The same finite dependence will soon allow whole sentences to pass from one characteristic to many others.
+
+@@ Algebra.Field.IsAlgClosed | Which sentences survive a change of characteristic?
+
+Consider the assertion that every element has a square root. It fails in the rational field, yet holds in every algebraically closed field. A field is algebraically closed if every nonconstant polynomial in one variable over it has a root. Division by the leading coefficient reduces the test to monic polynomials, those whose leading coefficient is one. For each positive degree n, quantify over the n remaining coefficients and ask for a root. The resulting list together with fieldOfChar(p) forms ACF(p).
+
+## Transfer across primes
+
+For a fixed sentence in the language of rings, ACF(0) entails it exactly when ACF(p) entails it for infinitely many primes p. The result appears as FirstOrder.Field.ACF_zero_realize_iff_infinite_ACF_prime_realize.
+
+First suppose the entailment holds in characteristic zero. Compactness supplies a finite set of axioms that already entails the sentence. To see this, add the negation to the theory and extract a finite unsatisfiable subset. The field laws and monic root requirements in that subset hold in every algebraically closed field. Only finitely many prime exclusions remain. Every prime outside that finite list therefore gives the desired entailment.
+
+For the converse we need completeness of ACF(0). Here is why the categoricity argument applies. Algebraic closures of the rationals provide models. All models are infinite because over a finite field the product of the linear factors X − a over all elements a, plus one, has no root. In an uncountable model, a transcendence basis has the cardinality of the field. Indeed, the field is algebraic over the rational function field on the basis, with at most countably many elements per finite choice of variables. Matching two bases of equal size identifies the rational function fields, and uniqueness of algebraic closure extends that identification. Thus two models disagreeing on a sentence would have isomorphic uncountable elementary extensions of equal size by upward Löwenheim–Skolem, a contradiction.
+
+If ACF(0) fails to entail the sentence, it consequently entails its negation. The first argument then leaves at most finitely many primes where the original sentence can hold, since ACF(p) has a model in the algebraic closure of the prime field.
+
+## Exercise
+
+Can the exceptional primes depend on the sentence? Choose a prime r and examine r·1 ≠ 0.
+
+This sentence holds in characteristic zero and fails in exactly characteristic r among the primes. Varying r places any selected prime among the exceptions. The requirement to fix the sentence before varying the characteristic is indispensable.
+
+@@ Arithmetic.Presburger.Basic | Arithmetic with addition alone
+
+What survives if we remove multiplication from our instructions? On the natural numbers, including zero, the expression x + x + x still gives three times x. The variable appears three times because three was fixed when we wrote the expression. There is no comparable recipe that repeats a symbol y times when y itself is an input.
+
+The Presburger language considered here has constants zero and one and one binary function, addition. Equality belongs to logic. We work in the standard natural numbers with their usual operations. A numeral is a shorthand for a term built by starting at zero and adding one the specified number of times. For instance, the formula saying that x equals y + y for some y defines the even numbers. The quantifier permits a description of a set using an auxiliary variable that the reader cannot see in the answer.
+
+## Terms with a fixed coefficient
+
+For a fixed natural number n, define n copies of a term t recursively. Zero copies give the zero term, and each further copy adds one occurrence of t. At any assignment the resulting term evaluates to the sum of n copies of the value of t. The result is called realize_nsmul in the presburger namespace. Its formal statement allows any additive monoid with a specified one. Such a monoid has associative addition and a neutral element zero.
+
+The proof is induction on n. At zero both sides are zero. Assume the assertion for n. Evaluation of the new addition node gives the value of the shorter expression plus the value of t. By the induction hypothesis this is exactly n copies followed by one more copy, as required.
+
+## Exercise
+
+Define the relation x ≤ y and the property that x leaves remainder two on division by three. The language contains neither the order relation nor a remainder operation. Think of what a witness could record.
+
+For the relation ask for a natural z satisfying x + z = y. This gives precisely the nonnegative difference when x ≤ y. For the remainder ask for a natural z with x = z + z + z + 1 + 1. Division with remainder shows that every desired x occurs, and the displayed expression ensures that every solution leaves remainder two. The solutions of the second problem form a progression. Higher-dimensional analogues organize the next argument.
+
+@@ Arithmetic.Presburger.Semilinear.Defs | A geometry of repeating patterns
+
+Which points can be reached from (1, 2) by repeatedly taking either of the steps (2, 0) and (1, 1)? Choosing the first step m times and the second n times gives (1 + 2m + n, 2 + n). Every such pair occurs, and the order of the steps has no effect.
+
+In a finite power of the natural numbers, a linear set consists of a base vector plus all nonnegative integer combinations of a fixed finite family of vectors called periods. The family may be empty, giving just the base. A semilinear set is a finite union of linear sets. This definition includes the empty union. Coordinate projection preserves linearity because projecting the base and periods gives exactly the projected combinations. It therefore preserves semilinearity as well.
+
+## The one-dimensional test
+
+Nat.isSemilinearSet_iff_ultimately_periodic identifies the semilinear subsets of the natural numbers. Membership must repeat with some positive period p from some threshold k onward. In symbols, for every x ≥ k, membership of x is equivalent to membership of x + p.
+
+To see this, take one linear set. If every generator is zero, it is a singleton. Otherwise choose a positive generator d. For each residue modulo d attained by the set, select its least element in that residue class. Adding d repeatedly stays in the set and covers every larger number of that class. Thus the set is a finite union of progressions. A common positive multiple of all their steps works beyond every starting point and every exceptional singleton. With no progressions take period one. The same reasoning handles any finite union.
+
+Conversely, suppose we have k and p. Keep the finitely many members below k as singletons. For each member in the interval from k through k + p − 1, include the progression starting there with step p. Repeated application of the membership equivalence, together with division of x − k by p, proves exact coverage.
+
+## Exercise
+
+Describe the set generated from zero by steps four and six. Use residues modulo four.
+
+The least attained numbers in the two even classes are zero and six. All generators are even, so no odd class occurs. The progressions beginning at zero and six with step four yield zero and every even number at least four. Period two works from four onward. The period need not be among the original steps.
+
+@@ Arithmetic.Presburger.Semilinear.Basic | When descriptions overlap
+
+What happens when two witnesses have to work for the same point? A number of the form 1 + 4m can also be of the form 3 + 6n. Reducing the equality modulo six gives 4m congruent to two, so m has remainder two modulo three. The common numbers form the progression 9 + 12t. In several dimensions we need a systematic version of this calculation.
+
+## Recording each step as a column
+
+The matrix description in Nat.isLinearSet_iff_exists_matrix says that a linear set is exactly a set of vectors b + Ax as x ranges over natural coefficient vectors of some fixed finite length. To prove this, put a finite list of period vectors into the columns of A and let b be the base. Each row of the matrix product computes the sum of the corresponding coordinates weighted by the step counts. Every choice of counts gives an allowed point and every allowed sum determines a choice of counts. Conversely, use the columns of any such matrix as generators. Repeated columns can be combined by adding their coefficients. With no columns the product is zero.
+
+For two descriptions b + Ax and c + By, the shared points come from solutions of b + Ax = c + By. The general linear equation theorem in this chapter establishes semilinearity of those solutions. Its proof exploits the following closure property. If z, z + u and z + v solve an affine equation, then so does z + u + v. Indeed, adding the last two equalities and cancelling the equality at z proves the assertion. Here the variables of the two descriptions are collected into one tuple z.
+
+The chapter also proves closure under set difference. A useful consequence is IsSemilinearSet.compl. In a finitely generated commutative monoid the whole space is linear, with base zero and the given generators as periods. Taking its difference with the specified semilinear set proves the complement assertion. Finite powers of the natural numbers qualify because the coordinate unit vectors generate them.
+
+## Exercise
+
+Find the intersection of (m, 2m) with (1 + n, 2 + n) as m and n range independently over natural numbers. Use equality of first coordinates to eliminate m.
+
+Substitution gives 2 + 2n = 2 + n, forcing n = 0 and m = 1. The intersection is the singleton containing (1, 2). Its matrix description needs no columns.
+
+@@ Arithmetic.Presburger.Definability | The sentence that addition cannot express
+
+Could quantifiers compensate for the missing multiplication symbol? Suppose a formula described all triples (z, x, y) with z = xy. Repeating the same input in its last two places would give a formula for z = x². Asking whether some such x exists would then describe all squares. The increasing gaps between squares will force a contradiction.
+
+## Translating formulas into sets
+
+In a finite power of the natural numbers the definable sets in our language are exactly the semilinear sets. This is definable_iff_isSemilinearSet in the presburger namespace. Allowing natural numbers as parameters leaves the conclusion unchanged.
+
+For one direction write a linear set as b + Ax. Use an existential variable for each step count and one equation for each output coordinate. The entries of A are fixed coefficients, so repeated addition expresses each equation. Finite disjunction describes a finite union. Even the constants can be written as numerals.
+
+For the reverse direction observe by induction that each term evaluates to a constant plus a sum of fixed natural multiples of variables. A variable has one coefficient equal to one, a constant has all coefficients zero, and addition adds the corresponding coefficients. Atomic equalities thus give semilinear sets by the linear equation result. Negation takes complements, conjunction takes intersections, and existential quantification projects away the coordinate of the witness. Each operation preserves semilinearity. Universal quantification is negation of an existential counterexample. Induction on formulas now concludes the proof.
+
+## Why multiplication fails
+
+By the one-dimensional test, the hypothetical set of squares would repeat with period p greater than zero above a threshold k. Choose n at least as large as both k and p. Since n² is a square above or at the threshold, n² + p must be another square. But the next square is n² + 2n + 1, strictly greater than n² + p. This contradiction proves mul_not_definable.
+
+## Exercise
+
+Can an infinite definable subset of the naturals have arbitrarily long gaps between consecutive members? Try using a single member above the threshold.
+
+No. Every member beyond the threshold has another member exactly p steps later. Its next member is therefore at most p steps away. Only finitely many smaller members remain, so the largest of their successive gaps and p gives a global bound. This conclusion concerns infinite sets in the standard natural numbers with addition alone.

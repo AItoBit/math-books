@@ -48,6 +48,8 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.MeasureIntegration",
   "MathBooks.SmoothManifolds",
   "MathBooks.StochasticProcesses",
+  "MathBooks.ModelTheory",
+  "MathBooks.ModelTheoryCourse",
 ]
 
 [modules."MathBooks"]
@@ -157,3 +159,9 @@ title = "Operations Research"
 
 [modules."MathBooks.Inference"]
 title = "Statistical Inference"
+
+[modules."MathBooks.ModelTheory"]
+title = "Model Theory — Chapters 1–7"
+
+[modules."MathBooks.ModelTheoryCourse"]
+title = "Model Theory — Course and Proof Companion"

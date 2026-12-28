@@ -311,6 +311,14 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    preview = ROOT / "curriculum/05-graduate/F8-model-theory"
+    for extension in ("pdf", "epub"):
+        name = f"ModelTheory.{extension}"
+        shutil.copyfile(preview / name, OUT / "books" / name)
+    study = OUT / "books" / "ModelTheory"
+    study.mkdir(parents=True, exist_ok=True)
+    for name in ("index.html", "ModelTheory.pdf", "ModelTheory.epub", "ModelTheory.lean", "audit.json"):
+        shutil.copyfile(preview / "edition" / name, study / name)
     algebraic_topology.publish(OUT, topology_report)
     manifolds_site.stage(OUT, second_year)
     import complex_analysis_site

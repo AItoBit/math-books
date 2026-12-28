@@ -16,7 +16,8 @@ from zipfile import ZipFile
 
 from reader_art import cover
 import curriculum
-from reader_catalog import catalogue, slug
+from csv import DictReader
+from reader_catalog import PREVIEW_MODULES, catalogue, slug
 from reader_epub import write_epub
 from reader_text import sections
 from linear_site import reader_sections
@@ -94,6 +95,31 @@ def jacket(b, prefix=""):
             f'alt="{escape(b["short"])} cover"></span>')
 
 
+def undergraduate_previews():
+    """Link the drafts whose files are staged by the site build."""
+    with (ROOT / "curriculum/04-undergraduate/volumes.csv").open(encoding="utf-8", newline="") as source:
+        titles = {row["code"]: row["title"] for row in DictReader(source)}
+    rows = []
+    for module, edition in PREVIEW_MODULES.items():
+        code = edition.split("/", 1)[0]
+        label = escape(f"{code} · {titles[code]}")
+        prefix = f"../previews/{edition}"
+        rows.append(
+            f'<li><strong>{label}</strong> · '
+            f'<a href="../MathBooks/{module}/">Verso</a> · '
+            f'<a href="{prefix}.pdf">PDF</a> · '
+            f'<a href="{prefix}.epub" download>EPUB</a> · '
+            f'<a href="{SRC}{module}.lean">Lean source</a></li>'
+        )
+    return (
+        '<section aria-labelledby="undergraduate-previews">'
+        '<h2 id="undergraduate-previews">Undergraduate drafts</h2>'
+        f'<ul>{"".join(rows)}</ul>'
+        f'<p><a href="{REPO}/tree/main/curriculum/04-undergraduate">'
+        'Undergraduate catalogue and edition status</a></p></section>'
+    )
+
+
 def shelf(books):
     cards = []
     total = sum(len(b["chapters"]) for b in books)
@@ -127,6 +153,7 @@ def shelf(books):
 <a href="research/">Research drafts</a>
 <a href="{REPO}/tree/main/library">Book folders ↗</a></nav></div>
 <a id="resume" hidden>Continue reading</a></div>
+{undergraduate_previews()}
 <div class="filters" hidden>
 <div class="tabs" role="group" aria-label="Filter by year">
 <button type="button" data-year="" aria-pressed="true">All books</button>{filters}</div>

@@ -1,6 +1,6 @@
 {
   "source": "F20.lean",
-  "sha256": "005c73bf01d8c9e5c8462683c1a8cacd70553726011c4faac67c4ac881510979",
+  "sha256": "692507e276cb63772f1ea89f92360ef82bf76f2ab8443ac819de722af3c7e739",
   "namespace": "F20",
   "guide": "Lines are one-based. Related names and earlier textual references are reading aids. Consult the Lean statement for exact scope.",
   "chapters": [
@@ -285,163 +285,193 @@
           "line": 1501,
           "title": "The parameter that prevents a false reversal",
           "page": 53
+        },
+        {
+          "line": 1550,
+          "title": "An executable enumeration",
+          "page": 55
+        },
+        {
+          "line": 1657,
+          "title": "Discharging the schedule hypotheses",
+          "page": 58
+        },
+        {
+          "line": 1710,
+          "title": "Returning to the graph with bounded vertex names",
+          "page": 59
         }
       ]
     },
     {
       "number": 12,
       "title": "When a sequence of sets settles",
-      "page": 55,
+      "page": 64,
       "sections": [
         {
-          "line": 1552,
+          "line": 1849,
           "title": "Two ways to ask for the limit",
-          "page": 55
+          "page": 64
         },
         {
-          "line": 1580,
+          "line": 1877,
           "title": "A characterization that still works in a small family",
-          "page": 56
+          "page": 65
         },
         {
-          "line": 1639,
+          "line": 1936,
           "title": "A modulus is an answer to a search problem",
-          "page": 57
+          "page": 66
         }
       ]
     },
     {
       "number": 13,
       "title": "Reading a set from a real number",
-      "page": 60,
+      "page": 69,
       "sections": [
         {
-          "line": 1687,
+          "line": 1984,
           "title": "A convergent sequence as storage",
-          "page": 60
+          "page": 69
         },
         {
-          "line": 1695,
+          "line": 1992,
           "title": "The upper bound by a rational grid",
-          "page": 60
+          "page": 69
         },
         {
-          "line": 1703,
+          "line": 2000,
           "title": "The reverse direction by a tail estimate",
-          "page": 61
+          "page": 70
         },
         {
-          "line": 1713,
+          "line": 2010,
           "title": "The margin in numbers",
-          "page": 62
+          "page": 71
         }
       ]
     },
     {
       "number": 14,
       "title": "Why the third coordinate matters",
-      "page": 64,
+      "page": 73,
       "sections": [
         {
-          "line": 1773,
+          "line": 2070,
           "title": "A coloring built from changes",
-          "page": 64
+          "page": 73
         },
         {
-          "line": 1783,
+          "line": 2080,
           "title": "A finite screen eventually stabilizes",
-          "page": 65
+          "page": 74
         },
         {
-          "line": 1835,
+          "line": 2132,
           "title": "Decoding the homogeneous set",
-          "page": 66
+          "page": 75
         },
         {
-          "line": 1907,
+          "line": 2204,
           "title": "The boundary at pairs",
-          "page": 68
+          "page": 77
         }
       ]
     },
     {
       "number": 15,
       "title": "A model with a missing path",
-      "page": 69,
+      "page": 78,
       "sections": [
         {
-          "line": 1913,
+          "line": 2210,
           "title": "The computable sets as a test universe",
-          "page": 69
+          "page": 78
         },
         {
-          "line": 1921,
+          "line": 2218,
           "title": "The diagonal switch",
-          "page": 69
+          "page": 78
         },
         {
-          "line": 1964,
+          "line": 2261,
           "title": "What the model sees as a cover",
-          "page": 71
+          "page": 80
         }
       ]
     },
     {
       "number": 16,
       "title": "When a recursion needs a history",
-      "page": 73,
+      "page": 82,
       "sections": [
         {
-          "line": 2006,
+          "line": 2303,
           "title": "A whole column at a time",
-          "page": 73
+          "page": 82
         },
         {
-          "line": 2016,
+          "line": 2313,
           "title": "Does the rule determine the answer?",
-          "page": 74
+          "page": 83
         },
         {
-          "line": 2069,
+          "line": 2366,
           "title": "A well-founded tree with arbitrarily high levels",
-          "page": 75
+          "page": 84
+        },
+        {
+          "line": 2429,
+          "title": "Constructing a history from partial solutions",
+          "page": 86
+        },
+        {
+          "line": 2499,
+          "title": "The missing stage argument",
+          "page": 88
+        },
+        {
+          "line": 2561,
+          "title": "The logical cost of the union",
+          "page": 90
         }
       ]
     },
     {
       "number": 17,
       "title": "A seminar in proof repair",
-      "page": 78,
+      "page": 92,
       "sections": [
         {
-          "line": 2134,
+          "line": 2590,
           "title": "Compactness and its hypotheses",
-          "page": 78
+          "page": 92
         },
         {
-          "line": 2224,
+          "line": 2680,
           "title": "Reports, omissions and deadlines",
-          "page": 80
+          "page": 94
         },
         {
-          "line": 2315,
+          "line": 2771,
           "title": "A final reversal",
-          "page": 83
+          "page": 97
         },
         {
-          "line": 2348,
+          "line": 2804,
           "title": "What the reductions teach",
-          "page": 84
+          "page": 98
         },
         {
-          "line": 2354,
+          "line": 2810,
           "title": "Scope of the formal proofs",
-          "page": 84
+          "page": 98
         },
         {
-          "line": 2360,
+          "line": 2816,
           "title": "Glossary and reading guide",
-          "page": 85
+          "page": 99
         }
       ]
     }
@@ -1058,9 +1088,12 @@
         "two_steps",
         "three_steps",
         "Wiring",
-        "read_colors"
+        "read_colors",
+        "network_finite",
+        "network_reads",
+        "separation_of_graph"
       ],
-      "scope": "Parity and decoding under the wiring hypotheses. The coding of the countable graph is in prose."
+      "scope": "See the numbered graph, finite district colorings and decoding in Theorem 11.12. Internal derivability is outside the Lean model."
     },
     {
       "id": "10.3",
@@ -1122,9 +1155,12 @@
         "ticket",
         "ticket_injective",
         "ticket_decodes",
-        "tickets_project"
+        "tickets_project",
+        "visit_once",
+        "visit_all",
+        "injective_directory"
       ],
-      "scope": "Injection and range under a schedule. Construction of the schedule and formula induction are in prose."
+      "scope": "The schedule and injection are proved through Corollary 11.8. The induction on arithmetical formulas remains in prose."
     },
     {
       "id": "11.3",
@@ -1172,13 +1208,142 @@
       ]
     },
     {
+      "id": "11.6",
+      "category": "Lemma",
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "line": 1556,
+      "statement": "The sum of the coordinates of a point is at most its position. Equal positions determine equal points.",
+      "page": 55,
+      "related_lean": [
+        "triangular",
+        "position",
+        "triangle_lower",
+        "triangle_mono",
+        "position_bound",
+        "diagonal_order",
+        "position_unique"
+      ]
+    },
+    {
+      "id": "11.7",
+      "category": "Proposition",
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "line": 1613,
+      "statement": "The point visited at time t has position t. The schedule visits every pair exactly once.",
+      "page": 56,
+      "related_lean": [
+        "nextPair",
+        "visit",
+        "position_step",
+        "visit_time",
+        "visit_once",
+        "visit_all"
+      ]
+    },
+    {
+      "id": "11.8",
+      "category": "Corollary",
+      "chapter": 11,
+      "section": "Discharging the schedule hypotheses",
+      "line": 1659,
+      "statement": "For every ledger there is an injective function whose range contains twice i exactly when the ledger has a dot on row i.",
+      "page": 58,
+      "related_lean": [
+        "visitRow",
+        "visitCol",
+        "injective_directory"
+      ]
+    },
+    {
+      "id": "11.9",
+      "category": "Exercise",
+      "chapter": 11,
+      "section": "Discharging the schedule hypotheses",
+      "line": 1677,
+      "statement": "A technician starts the schedule one step late. Find a ledger for which the resulting ticket function remains injective but reports an incorrect directory. Explain why the error persists even after an arbitrarily long run.",
+      "level": 3,
+      "hint": 1679,
+      "solution": 1681,
+      "page": 58,
+      "solution_page": 58,
+      "related_lean": [
+        "lost_origin"
+      ]
+    },
+    {
+      "id": "11.10",
+      "category": "Example",
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "line": 1716,
+      "statement": "A red report for row one on day two has position seven. The path has names 0, 23, 4. A blue report for row zero on day three has position six and gives names 0, 20, 21, 1. These paths meet only at zero. A finite district ending at vertex twenty may see the beginning of the second path without either of its remaining edges. The assignment must work even in such an incomplete district.",
+      "page": 59,
+      "related_lean": [
+        "terminal",
+        "innerU",
+        "innerW",
+        "sample_names",
+        "network"
+      ]
+    },
+    {
+      "id": "11.11",
+      "category": "Lemma",
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "line": 1736,
+      "statement": "Each district below n has a proper coloring if the red and blue ledgers are incompatible.",
+      "page": 60,
+      "related_lean": [
+        "paint",
+        "paint_terminal",
+        "paint_first",
+        "paint_second",
+        "network_finite"
+      ]
+    },
+    {
+      "id": "11.12",
+      "category": "Theorem",
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "line": 1783,
+      "statement": "In the stream formulation the global two-coloring principle is equivalent to weak König’s lemma.",
+      "page": 61,
+      "related_lean": [
+        "network_reads",
+        "GraphPrinciple",
+        "separation_of_graph",
+        "graph_equivalence"
+      ]
+    },
+    {
+      "id": "11.13",
+      "category": "Exercise",
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "line": 1826,
+      "statement": "Change the network so that it uses a single private vertex u(i) for all reports on row i. A red report still requires the edge from u(i) to the terminal. Show that deciding those edges already decides an arbitrary projection, even if the blue ledger is empty.",
+      "level": 4,
+      "hint": 1828,
+      "solution": 1830,
+      "page": 62,
+      "solution_page": 62,
+      "related_lean": [
+        "collapsed",
+        "collapsed_projection"
+      ]
+    },
+    {
       "id": "12.1",
       "category": "Definition",
       "chapter": 12,
       "section": "Two ways to ask for the limit",
-      "line": 1556,
+      "line": 1853,
       "statement": "A table B(i,s) is increasing if an entry true on day s remains true on all later days. A limit set U agrees eventually with each row. For every i there must exist a stage n such that for all s at least n, B(i,s) is equivalent to membership of i in U. A modulus assigns such a stage to each i. Compare the staggered transitions in Figure 3. A single common stage would be a much stronger request.",
-      "page": 55,
+      "page": 64,
       "related_lean": [
         "Rising",
         "RowLimit"
@@ -1189,9 +1354,9 @@
       "category": "Example",
       "chapter": 12,
       "section": "Two ways to ask for the limit",
-      "line": 1560,
+      "line": 1857,
       "statement": "Set B(i,s) to true exactly when i is at most s. Every row becomes true. A modulus is the identity function. No finite stage gives the final column, since at stage n even the row n + 1 still displays zero. Observe that the final set itself, the full set of numbers, has a particularly simple description.",
-      "page": 55,
+      "page": 64,
       "related_lean": [
         "stair",
         "stair_limit"
@@ -1202,9 +1367,9 @@
       "category": "Lemma",
       "chapter": 12,
       "section": "A characterization that still works in a small family",
-      "line": 1582,
+      "line": 1879,
       "statement": "For an increasing table B, a predicate U is a row limit exactly when U agrees with the projection of B.",
-      "page": 56,
+      "page": 65,
       "related_lean": [
         "rising_criterion",
         "cumulative_rising",
@@ -1216,9 +1381,9 @@
       "category": "Theorem",
       "chapter": 12,
       "section": "A characterization that still works in a small family",
-      "line": 1616,
+      "line": 1913,
       "statement": "For any family A of sets and any family D of tables closed under the cumulative operation, relative projection is equivalent to existence in A of row limits for all increasing tables in D.",
-      "page": 57,
+      "page": 66,
       "related_lean": [
         "HasLimits",
         "limit_equivalence"
@@ -1229,13 +1394,13 @@
       "category": "Exercise",
       "chapter": 12,
       "section": "A modulus is an answer to a search problem",
-      "line": 1641,
+      "line": 1938,
       "statement": "For an arbitrary ledger prove that a proposed day function g settles every cumulative row exactly when each positive row has a witness no later than g(i).",
       "level": 3,
-      "hint": 1643,
-      "solution": 1645,
-      "page": 57,
-      "solution_page": 58,
+      "hint": 1940,
+      "solution": 1942,
+      "page": 66,
+      "solution_page": 67,
       "related_lean": [
         "SettlesRows",
         "modulus_criterion"
@@ -1246,13 +1411,13 @@
       "category": "Exercise",
       "chapter": 12,
       "section": "A modulus is an answer to a search problem",
-      "line": 1662,
+      "line": 1959,
       "statement": "Drop the closure assumption in Theorem 12.4. Construct a table family and a set family for which limits of increasing members exist but projection fails. Include an increasing member so that the positive assertion is tested.",
       "level": 4,
-      "hint": 1664,
-      "solution": 1666,
-      "page": 58,
-      "solution_page": 58,
+      "hint": 1961,
+      "solution": 1963,
+      "page": 67,
+      "solution_page": 67,
       "related_lean": [
         "pulse",
         "closure_matters"
@@ -1263,9 +1428,9 @@
       "category": "Theorem",
       "chapter": 13,
       "section": "A convergent sequence as storage",
-      "line": 1693,
+      "line": 1990,
       "statement": "Over RCA₀ the following principle is equivalent to ACA₀. Every increasing sequence of rationals in the unit interval has a real limit. Increasing here allows equality. The limit assertion includes convergence and requires no rate as part of its output.",
-      "page": 60,
+      "page": 69,
       "related_lean": [
         "strict_margin",
         "TailTest",
@@ -1279,9 +1444,9 @@
       "category": "Example",
       "chapter": 13,
       "section": "The upper bound by a rational grid",
-      "line": 1701,
+      "line": 1998,
       "statement": "For a(s) equal to one minus 2 to the power −s, the grid of width one eighth has greatest reached point seven eighths. The value one is an upper bound that no term reaches. For this construction we need a term actually witnessing the chosen lower endpoint.",
-      "page": 61,
+      "page": 70,
       "related_lean": [],
       "scope": "Grid computation in prose."
     },
@@ -1290,13 +1455,13 @@
       "category": "Exercise",
       "chapter": 13,
       "section": "The margin in numbers",
-      "line": 1749,
+      "line": 2046,
       "statement": "Replace the strict test u less than a + w by a weak one. Construct an increasing sequence with one late jump showing why the resulting negative answer may be wrong.",
       "level": 2,
-      "hint": 1751,
-      "solution": 1753,
-      "page": 63,
-      "solution_page": 63,
+      "hint": 2048,
+      "solution": 2050,
+      "page": 72,
+      "solution_page": 72,
       "related_lean": [
         "oneJump",
         "weak_margin_fails"
@@ -1307,9 +1472,9 @@
       "category": "Example",
       "chapter": 14,
       "section": "A coloring built from changes",
-      "line": 1779,
+      "line": 2076,
       "statement": "In Figure 5 suppose row 0 first changes at day 7, row 1 never changes, and row 2 first changes at day 9. Triple (2,5,8) is black because of row 0. Triple (2,8,10) is white because row 2 lies just outside its screen. Triple (3,8,10) is black. A wider view changes the verdict even on the same time interval.",
-      "page": 64,
+      "page": 73,
       "related_lean": []
     },
     {
@@ -1317,9 +1482,9 @@
       "category": "Lemma",
       "chapter": 14,
       "section": "A finite screen eventually stabilizes",
-      "line": 1785,
+      "line": 2082,
       "statement": "For a fixed number a of rows there is a stage after which all their cumulative entries stay constant.",
-      "page": 65,
+      "page": 74,
       "related_lean": [
         "Still",
         "finite_screen",
@@ -1332,9 +1497,9 @@
       "category": "Theorem",
       "chapter": 14,
       "section": "Decoding the homogeneous set",
-      "line": 1837,
+      "line": 2134,
       "statement": "Over RCA₀ the two-color Ramsey principle for triples implies ACA₀.",
-      "page": 66,
+      "page": 75,
       "related_lean": [
         "Cofinal",
         "MonoTriples",
@@ -1349,13 +1514,13 @@
       "category": "Exercise",
       "chapter": 14,
       "section": "Decoding the homogeneous set",
-      "line": 1885,
+      "line": 2182,
       "statement": "Replace the movable screen by the first k rows once and for all. Can a homogeneous set for this modified test bound the first report of row k by its second observation past k? Give a counterexample even with all natural numbers as the homogeneous set.",
       "level": 3,
-      "hint": 1887,
-      "solution": 1889,
-      "page": 67,
-      "solution_page": 67,
+      "hint": 2184,
+      "solution": 2186,
+      "page": 76,
+      "solution_page": 76,
       "related_lean": [
         "hiddenRow",
         "fixed_screen_fails"
@@ -1366,9 +1531,9 @@
       "category": "Theorem",
       "chapter": 15,
       "section": "The diagonal switch",
-      "line": 1923,
+      "line": 2220,
       "statement": "There is an infinite computable binary tree with no computable path. Consequently RCA₀ does not prove weak König’s lemma.",
-      "page": 69,
+      "page": 78,
       "related_lean": [
         "Output",
         "Reports",
@@ -1383,13 +1548,13 @@
       "category": "Exercise",
       "chapter": 15,
       "section": "What the model sees as a cover",
-      "line": 1966,
+      "line": 2263,
       "statement": "Let T be the tree just constructed. Consider the set of all words outside T. Explain why it covers every computable stream and has no uniform bound even when only computable streams are tested.",
       "level": 4,
-      "hint": 1968,
-      "solution": 1970,
-      "page": 71,
-      "solution_page": 71,
+      "hint": 2265,
+      "solution": 2267,
+      "page": 80,
+      "solution_page": 80,
       "related_lean": [
         "Leaves",
         "relative_cover"
@@ -1401,13 +1566,13 @@
       "category": "Exercise",
       "chapter": 15,
       "section": "What the model sees as a cover",
-      "line": 1990,
+      "line": 2287,
       "statement": "Could a single total computable table enumerate every computable bit stream as one of its rows? Explain the difference between this request and the enumeration used in Theorem 15.1.",
       "level": 2,
-      "hint": 1992,
-      "solution": 1994,
-      "page": 71,
-      "solution_page": 71,
+      "hint": 2289,
+      "solution": 2291,
+      "page": 80,
+      "solution_page": 80,
       "related_lean": [
         "no_row"
       ],
@@ -1418,9 +1583,9 @@
       "category": "Definition",
       "chapter": 16,
       "section": "A whole column at a time",
-      "line": 2014,
+      "line": 2311,
       "statement": "An arithmetical recursion on a given well-order builds a set H of pairs. For each index j the fiber H(j) consists of the numbers satisfying a fixed arithmetical rule with access to j, allowed parameters and the restriction of H to indices strictly before j. At an initial index the restriction is empty. At a limit index it contains all earlier columns with their labels. ATR₀ adds the existence of such a hierarchy for each arithmetical rule and each coded well-order.",
-      "page": 73,
+      "page": 82,
       "related_lean": [
         "Rule",
         "EarlierOnly",
@@ -1433,9 +1598,9 @@
       "category": "Proposition",
       "chapter": 16,
       "section": "Does the rule determine the answer?",
-      "line": 2020,
+      "line": 2317,
       "statement": "Suppose a relation admits induction on its predecessors and a rule gives equivalent answers whenever two histories agree at every predecessor of the queried index. Any two solutions of that rule agree everywhere.",
-      "page": 74,
+      "page": 83,
       "related_lean": [
         "Rule",
         "InductionAlong",
@@ -1449,13 +1614,13 @@
       "category": "Exercise",
       "chapter": 16,
       "section": "Does the rule determine the answer?",
-      "line": 2047,
+      "line": 2344,
       "statement": "Give a rule reading the current column with no solution, and another with two distinct solutions. Does the choice of the earlier order rescue either example?",
       "level": 2,
-      "hint": 2049,
-      "solution": 2051,
-      "page": 75,
-      "solution_page": 75,
+      "hint": 2346,
+      "solution": 2348,
+      "page": 84,
+      "solution_page": 84,
       "related_lean": [
         "self_negation",
         "self_copy"
@@ -1466,9 +1631,9 @@
       "category": "Definition",
       "chapter": 16,
       "section": "A well-founded tree with arbitrarily high levels",
-      "line": 2075,
+      "line": 2372,
       "statement": "A Π₁¹ formula has a universal block of set quantifiers followed by an arithmetical matrix. The system Π₁¹-CA₀ allows comprehension for these formulas. Given a coded sequence of trees on natural numbers, the assertion that the tree at index i has no infinite branch quantifies universally over proposed branch codes. Whether a given code describes a total sequence with all prefixes in that tree is an arithmetical condition. The scheme therefore gives the set of indices of well-founded trees in the sequence. It does not require us to output paths for the remaining trees.",
-      "page": 76,
+      "page": 85,
       "related_lean": [
         "DescendsTo",
         "descending_levels",
@@ -1481,15 +1646,99 @@
       "category": "Exercise",
       "chapter": 16,
       "section": "A well-founded tree with arbitrarily high levels",
-      "line": 2101,
+      "line": 2398,
       "statement": "Assume a descending list has n entries and its first entry is at most k. Find the sharp uniform upper bound for n, including the possibility that n is zero.",
       "level": 3,
-      "hint": 2103,
-      "solution": 2105,
-      "page": 76,
-      "solution_page": 76,
+      "hint": 2400,
+      "solution": 2402,
+      "page": 85,
+      "solution_page": 85,
       "related_lean": [
         "sharp_height"
+      ]
+    },
+    {
+      "id": "16.6",
+      "category": "Definition",
+      "chapter": 16,
+      "section": "Constructing a history from partial solutions",
+      "line": 2435,
+      "statement": "A patch consists of a domain D of stages and a table X. Whenever j belongs to D, every predecessor of j belongs to D and the jth column of X satisfies the rule. No constraint is placed on a column outside D. A stage is covered if it belongs to the domain of some patch. The union table U has an entry at (j,n) if some patch with j in its domain has that entry.",
+      "page": 86,
+      "related_lean": [
+        "Patch",
+        "covered",
+        "combined"
+      ]
+    },
+    {
+      "id": "16.7",
+      "category": "Lemma",
+      "chapter": 16,
+      "section": "Constructing a history from partial solutions",
+      "line": 2450,
+      "statement": "Assume induction along the relation and dependence only on predecessors. Any two patches agree on their overlap. The union table agrees with every patch on its domain.",
+      "page": 87,
+      "related_lean": [
+        "patch_overlap",
+        "combined_agrees"
+      ]
+    },
+    {
+      "id": "16.8",
+      "category": "Lemma",
+      "chapter": 16,
+      "section": "Constructing a history from partial solutions",
+      "line": 2479,
+      "statement": "Under the same hypotheses, the union table is a patch on the domain of all covered stages.",
+      "page": 88,
+      "related_lean": [
+        "combined_patch"
+      ]
+    },
+    {
+      "id": "16.9",
+      "category": "Lemma",
+      "chapter": 16,
+      "section": "The missing stage argument",
+      "line": 2501,
+      "statement": "If a patch omits j but covers every predecessor of j, then it extends to a patch containing j. This step needs only the dependence condition.",
+      "page": 88,
+      "related_lean": [
+        "adjoinColumn",
+        "patch_step"
+      ]
+    },
+    {
+      "id": "16.10",
+      "category": "Theorem",
+      "chapter": 16,
+      "section": "The missing stage argument",
+      "line": 2538,
+      "statement": "In the full universe of predicates, induction along the relation and dependence only on earlier stages imply existence of a history. The history is unique up to agreement on all entries.",
+      "page": 89,
+      "related_lean": [
+        "coverage",
+        "full_history"
+      ]
+    },
+    {
+      "id": "16.11",
+      "category": "Exercise",
+      "chapter": 16,
+      "section": "The logical cost of the union",
+      "line": 2567,
+      "statement": "Let the unique predecessor of j be j + 1. Let a rule copy the predecessor column, so that the answer at (j,n) is the entry at (j + 1,n). Does the dependence condition hold? Determine whether a solution must be unique, and identify a predicate refuting induction along this relation.",
+      "level": 3,
+      "hint": 2569,
+      "solution": 2571,
+      "page": 90,
+      "solution_page": 90,
+      "related_lean": [
+        "backwards",
+        "nextColumn",
+        "backwards_dependence",
+        "backwards_histories"
       ]
     },
     {
@@ -1497,13 +1746,13 @@
       "category": "Exercise",
       "chapter": 17,
       "section": "Compactness and its hypotheses",
-      "line": 2138,
+      "line": 2594,
       "statement": "An engineer has a deadline M for a test B and a deadline N for a test C. She proposes to wait until both lamps have flashed. Can she give a deadline for that task? Explain why requiring a simultaneous flash changes the problem.",
       "level": 2,
-      "hint": 2140,
-      "solution": 2142,
-      "page": 78,
-      "solution_page": 78,
+      "hint": 2596,
+      "solution": 2598,
+      "page": 92,
+      "solution_page": 92,
       "related_lean": [
         "history_meeting",
         "disjoint_times"
@@ -1514,13 +1763,13 @@
       "category": "Exercise",
       "chapter": 17,
       "section": "Compactness and its hypotheses",
-      "line": 2163,
+      "line": 2619,
       "statement": "Suppose B and C are local bars with identical first-flash times on every input. Must the original lamps agree at every stage? Determine exactly which histories must agree.",
       "level": 3,
-      "hint": 2165,
-      "solution": 2167,
-      "page": 78,
-      "solution_page": 79,
+      "hint": 2621,
+      "solution": 2623,
+      "page": 92,
+      "solution_page": 93,
       "related_lean": [
         "history_first",
         "histories_agree",
@@ -1532,13 +1781,13 @@
       "category": "Exercise",
       "chapter": 17,
       "section": "Compactness and its hypotheses",
-      "line": 2190,
+      "line": 2646,
       "statement": "A proposed simplifier replaces every test P with its core twice. Show that the second application has no effect. Characterize the tests already equal to their core pointwise.",
       "level": 3,
-      "hint": 2192,
-      "solution": 2194,
-      "page": 79,
-      "solution_page": 79,
+      "hint": 2648,
+      "solution": 2650,
+      "page": 93,
+      "solution_page": 93,
       "related_lean": [
         "core_twice",
         "fixed_core"
@@ -1549,13 +1798,13 @@
       "category": "Exercise",
       "chapter": 17,
       "section": "Compactness and its hypotheses",
-      "line": 2211,
+      "line": 2667,
       "statement": "Every level of a tree has exactly one word. Does the path obtained from weak König’s lemma depend on which choices the construction makes?",
       "level": 2,
-      "hint": 2213,
-      "solution": 2215,
-      "page": 80,
-      "solution_page": 80,
+      "hint": 2669,
+      "solution": 2671,
+      "page": 94,
+      "solution_page": 94,
       "related_lean": [
         "sole_path"
       ]
@@ -1565,13 +1814,13 @@
       "category": "Exercise",
       "chapter": 17,
       "section": "Reports, omissions and deadlines",
-      "line": 2226,
+      "line": 2682,
       "statement": "A referee proposes to replace separation by unique separation. Under incompatibility and existence of a separator, characterize exactly when there is only one separator.",
       "level": 4,
-      "hint": 2228,
-      "solution": 2230,
-      "page": 80,
-      "solution_page": 80,
+      "hint": 2684,
+      "solution": 2686,
+      "page": 94,
+      "solution_page": 94,
       "related_lean": [
         "unique_separator"
       ]
@@ -1581,13 +1830,13 @@
       "category": "Exercise",
       "chapter": 17,
       "section": "Reports, omissions and deadlines",
-      "line": 2259,
+      "line": 2715,
       "statement": "The rule for settling increasing rows in Chapter 12 gives a separate deadline for every row. Show that for any finite screen there is a single deadline obtained by taking successive maxima. Give a proof that uses the modulus and never asks whether a row has a positive entry.",
       "level": 4,
-      "hint": 2261,
-      "solution": 2263,
-      "page": 81,
-      "solution_page": 81,
+      "hint": 2717,
+      "solution": 2719,
+      "page": 95,
+      "solution_page": 95,
       "related_lean": [
         "screenBound",
         "screen_dominates",
@@ -1599,13 +1848,13 @@
       "category": "Exercise",
       "chapter": 17,
       "section": "Reports, omissions and deadlines",
-      "line": 2289,
+      "line": 2745,
       "statement": "If two arbitrary tables have identical projections, must they have the same settling functions? Can they have different limits even when both have limits?",
       "level": 3,
-      "hint": 2291,
-      "solution": 2293,
-      "page": 82,
-      "solution_page": 82,
+      "hint": 2747,
+      "solution": 2749,
+      "page": 96,
+      "solution_page": 96,
       "related_lean": [
         "pulse_test"
       ]
@@ -1615,13 +1864,13 @@
       "category": "Exercise",
       "chapter": 17,
       "section": "A final reversal",
-      "line": 2317,
+      "line": 2773,
       "statement": "Suppose an oracle returns a function g such that every positive row of a ledger has some report by g(i). Conversely suppose an oracle gives the exact directory. Derive each output from the other over the base, paying attention to what happens on silent rows.",
       "level": 5,
-      "hint": 2319,
-      "solution": 2321,
-      "page": 83,
-      "solution_page": 83,
+      "hint": 2775,
+      "solution": 2777,
+      "page": 97,
+      "solution_page": 97,
       "related_lean": [
         "directory_of_bound",
         "dayFrom",
@@ -2399,12 +2648,157 @@
       ]
     },
     {
-      "name": "Rising",
+      "name": "triangular",
       "kind": "def",
       "line": 1563,
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "page": 55,
+      "references": []
+    },
+    {
+      "name": "position",
+      "kind": "def",
+      "line": 1567,
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "page": 55,
+      "references": [
+        "triangular"
+      ]
+    },
+    {
+      "name": "nextPair",
+      "kind": "def",
+      "line": 1620,
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "page": 57,
+      "references": []
+    },
+    {
+      "name": "visit",
+      "kind": "def",
+      "line": 1624,
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "page": 57,
+      "references": [
+        "nextPair"
+      ]
+    },
+    {
+      "name": "visitRow",
+      "kind": "def",
+      "line": 1666,
+      "chapter": 11,
+      "section": "Discharging the schedule hypotheses",
+      "page": 58,
+      "references": [
+        "visit"
+      ]
+    },
+    {
+      "name": "visitCol",
+      "kind": "def",
+      "line": 1667,
+      "chapter": 11,
+      "section": "Discharging the schedule hypotheses",
+      "page": 58,
+      "references": [
+        "visit"
+      ]
+    },
+    {
+      "name": "terminal",
+      "kind": "def",
+      "line": 1719,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "page": 60,
+      "references": []
+    },
+    {
+      "name": "innerU",
+      "kind": "def",
+      "line": 1720,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "page": 60,
+      "references": [
+        "position"
+      ]
+    },
+    {
+      "name": "innerW",
+      "kind": "def",
+      "line": 1721,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "page": 60,
+      "references": [
+        "position"
+      ]
+    },
+    {
+      "name": "network",
+      "kind": "def",
+      "line": 1728,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "page": 60,
+      "references": [
+        "Ledger",
+        "Edges",
+        "terminal",
+        "innerU",
+        "innerW"
+      ]
+    },
+    {
+      "name": "paint",
+      "kind": "def",
+      "line": 1743,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "page": 60,
+      "references": [
+        "Stream"
+      ]
+    },
+    {
+      "name": "GraphPrinciple",
+      "kind": "def",
+      "line": 1813,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "page": 62,
+      "references": [
+        "EveryLevel",
+        "district",
+        "Proper"
+      ]
+    },
+    {
+      "name": "collapsed",
+      "kind": "def",
+      "line": 1833,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "page": 63,
+      "references": [
+        "Ledger",
+        "Edges",
+        "terminal"
+      ]
+    },
+    {
+      "name": "Rising",
+      "kind": "def",
+      "line": 1860,
       "chapter": 12,
       "section": "Two ways to ask for the limit",
-      "page": 55,
+      "page": 64,
       "references": [
         "Ledger"
       ]
@@ -2412,10 +2806,10 @@
     {
       "name": "RowLimit",
       "kind": "def",
-      "line": 1566,
+      "line": 1863,
       "chapter": 12,
       "section": "Two ways to ask for the limit",
-      "page": 55,
+      "page": 64,
       "references": [
         "Ledger"
       ]
@@ -2423,10 +2817,10 @@
     {
       "name": "stair",
       "kind": "def",
-      "line": 1569,
+      "line": 1866,
       "chapter": 12,
       "section": "Two ways to ask for the limit",
-      "page": 56,
+      "page": 65,
       "references": [
         "Ledger"
       ]
@@ -2434,10 +2828,10 @@
     {
       "name": "HasLimits",
       "kind": "def",
-      "line": 1623,
+      "line": 1920,
       "chapter": 12,
       "section": "A characterization that still works in a small family",
-      "page": 57,
+      "page": 66,
       "references": [
         "Ledger",
         "Family",
@@ -2448,10 +2842,10 @@
     {
       "name": "SettlesRows",
       "kind": "def",
-      "line": 1648,
+      "line": 1945,
       "chapter": 12,
       "section": "A modulus is an answer to a search problem",
-      "page": 58,
+      "page": 67,
       "references": [
         "Ledger",
         "Clock"
@@ -2460,10 +2854,10 @@
     {
       "name": "pulse",
       "kind": "def",
-      "line": 1669,
+      "line": 1966,
       "chapter": 12,
       "section": "A modulus is an answer to a search problem",
-      "page": 58,
+      "page": 67,
       "references": [
         "Ledger"
       ]
@@ -2471,10 +2865,10 @@
     {
       "name": "TailTest",
       "kind": "def",
-      "line": 1727,
+      "line": 2024,
       "chapter": 13,
       "section": "The margin in numbers",
-      "page": 62,
+      "page": 71,
       "references": [
         "Ledger",
         "ByDay"
@@ -2483,10 +2877,10 @@
     {
       "name": "negativeReport",
       "kind": "def",
-      "line": 1731,
+      "line": 2028,
       "chapter": 13,
       "section": "The margin in numbers",
-      "page": 62,
+      "page": 71,
       "references": [
         "Ledger",
         "ByDay"
@@ -2495,19 +2889,19 @@
     {
       "name": "oneJump",
       "kind": "def",
-      "line": 1756,
+      "line": 2053,
       "chapter": 13,
       "section": "The margin in numbers",
-      "page": 63,
+      "page": 72,
       "references": []
     },
     {
       "name": "Still",
       "kind": "def",
-      "line": 1794,
+      "line": 2091,
       "chapter": 14,
       "section": "A finite screen eventually stabilizes",
-      "page": 65,
+      "page": 74,
       "references": [
         "Ledger"
       ]
@@ -2515,19 +2909,19 @@
     {
       "name": "Cofinal",
       "kind": "def",
-      "line": 1848,
+      "line": 2145,
       "chapter": 14,
       "section": "Decoding the homogeneous set",
-      "page": 67,
+      "page": 76,
       "references": []
     },
     {
       "name": "MonoTriples",
       "kind": "def",
-      "line": 1850,
+      "line": 2147,
       "chapter": 14,
       "section": "Decoding the homogeneous set",
-      "page": 67,
+      "page": 76,
       "references": [
         "Ledger",
         "Still"
@@ -2536,10 +2930,10 @@
     {
       "name": "hiddenRow",
       "kind": "def",
-      "line": 1892,
+      "line": 2189,
       "chapter": 14,
       "section": "Decoding the homogeneous set",
-      "page": 68,
+      "page": 77,
       "references": [
         "Ledger"
       ]
@@ -2547,19 +2941,19 @@
     {
       "name": "Output",
       "kind": "abbrev",
-      "line": 1934,
+      "line": 2231,
       "chapter": 15,
       "section": "The diagonal switch",
-      "page": 70,
+      "page": 79,
       "references": []
     },
     {
       "name": "Reports",
       "kind": "def",
-      "line": 1936,
+      "line": 2233,
       "chapter": 15,
       "section": "The diagonal switch",
-      "page": 70,
+      "page": 79,
       "references": [
         "Ledger",
         "Seen",
@@ -2569,10 +2963,10 @@
     {
       "name": "Indexed",
       "kind": "def",
-      "line": 1939,
+      "line": 2236,
       "chapter": 15,
       "section": "The diagonal switch",
-      "page": 70,
+      "page": 79,
       "references": [
         "Stream",
         "Output"
@@ -2581,10 +2975,10 @@
     {
       "name": "Leaves",
       "kind": "def",
-      "line": 1973,
+      "line": 2270,
       "chapter": 15,
       "section": "What the model sees as a cover",
-      "page": 71,
+      "page": 80,
       "references": [
         "Test"
       ]
@@ -2592,10 +2986,10 @@
     {
       "name": "Rule",
       "kind": "abbrev",
-      "line": 2027,
+      "line": 2324,
       "chapter": 16,
       "section": "Does the rule determine the answer?",
-      "page": 74,
+      "page": 83,
       "references": [
         "Ledger"
       ]
@@ -2603,10 +2997,10 @@
     {
       "name": "InductionAlong",
       "kind": "def",
-      "line": 2029,
+      "line": 2326,
       "chapter": 16,
       "section": "Does the rule determine the answer?",
-      "page": 74,
+      "page": 83,
       "references": [
         "Edges"
       ]
@@ -2614,10 +3008,10 @@
     {
       "name": "EarlierOnly",
       "kind": "def",
-      "line": 2032,
+      "line": 2329,
       "chapter": 16,
       "section": "Does the rule determine the answer?",
-      "page": 74,
+      "page": 83,
       "references": [
         "Edges",
         "Rule"
@@ -2626,10 +3020,10 @@
     {
       "name": "Solves",
       "kind": "def",
-      "line": 2036,
+      "line": 2333,
       "chapter": 16,
       "section": "Does the rule determine the answer?",
-      "page": 74,
+      "page": 83,
       "references": [
         "Ledger",
         "Rule"
@@ -2638,21 +3032,95 @@
     {
       "name": "DescendsTo",
       "kind": "def",
-      "line": 2078,
+      "line": 2375,
       "chapter": 16,
       "section": "A well-founded tree with arbitrarily high levels",
-      "page": 76,
+      "page": 85,
       "references": [
         "Clock"
       ]
     },
     {
+      "name": "Patch",
+      "kind": "def",
+      "line": 2440,
+      "chapter": 16,
+      "section": "Constructing a history from partial solutions",
+      "page": 87,
+      "references": [
+        "Ledger",
+        "Edges",
+        "Rule"
+      ]
+    },
+    {
+      "name": "covered",
+      "kind": "def",
+      "line": 2443,
+      "chapter": 16,
+      "section": "Constructing a history from partial solutions",
+      "page": 87,
+      "references": [
+        "Edges",
+        "Rule",
+        "Patch"
+      ]
+    },
+    {
+      "name": "combined",
+      "kind": "def",
+      "line": 2446,
+      "chapter": 16,
+      "section": "Constructing a history from partial solutions",
+      "page": 87,
+      "references": [
+        "Ledger",
+        "Edges",
+        "Rule",
+        "Patch"
+      ]
+    },
+    {
+      "name": "adjoinColumn",
+      "kind": "def",
+      "line": 2508,
+      "chapter": 16,
+      "section": "The missing stage argument",
+      "page": 89,
+      "references": [
+        "Ledger",
+        "Rule"
+      ]
+    },
+    {
+      "name": "backwards",
+      "kind": "def",
+      "line": 2574,
+      "chapter": 16,
+      "section": "The logical cost of the union",
+      "page": 90,
+      "references": [
+        "Edges"
+      ]
+    },
+    {
+      "name": "nextColumn",
+      "kind": "def",
+      "line": 2575,
+      "chapter": 16,
+      "section": "The logical cost of the union",
+      "page": 90,
+      "references": [
+        "Rule"
+      ]
+    },
+    {
       "name": "screenBound",
       "kind": "def",
-      "line": 2266,
+      "line": 2722,
       "chapter": 17,
       "section": "Reports, omissions and deadlines",
-      "page": 81,
+      "page": 95,
       "references": [
         "Clock"
       ]
@@ -2660,10 +3128,10 @@
     {
       "name": "dayFrom",
       "kind": "def",
-      "line": 2329,
+      "line": 2785,
       "chapter": 17,
       "section": "A final reversal",
-      "page": 83,
+      "page": 97,
       "references": [
         "Ledger",
         "Seen",
@@ -3973,12 +4441,301 @@
         "Represents",
         "emptyOnly"
       ],
-      "page": 54
+      "page": 55
+    },
+    {
+      "name": "triangle_lower",
+      "kind": "theorem",
+      "line": 1569,
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "references": [
+        "triangular"
+      ],
+      "page": 56
+    },
+    {
+      "name": "triangle_mono",
+      "kind": "theorem",
+      "line": 1576,
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "references": [
+        "triangular"
+      ],
+      "page": 56
+    },
+    {
+      "name": "position_bound",
+      "kind": "theorem",
+      "line": 1591,
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "references": [
+        "triangle_lower",
+        "position"
+      ],
+      "page": 56
+    },
+    {
+      "name": "diagonal_order",
+      "kind": "theorem",
+      "line": 1596,
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "references": [
+        "triangle_mono",
+        "triangular",
+        "position"
+      ],
+      "page": 56
+    },
+    {
+      "name": "position_unique",
+      "kind": "theorem",
+      "line": 1603,
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "references": [
+        "diagonal_order",
+        "position"
+      ],
+      "page": 56
+    },
+    {
+      "name": "position_step",
+      "kind": "theorem",
+      "line": 1628,
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "references": [
+        "triangular",
+        "position",
+        "nextPair"
+      ],
+      "page": 57
+    },
+    {
+      "name": "visit_time",
+      "kind": "theorem",
+      "line": 1641,
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "references": [
+        "position_step",
+        "position",
+        "visit"
+      ],
+      "page": 57
+    },
+    {
+      "name": "visit_once",
+      "kind": "theorem",
+      "line": 1646,
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "references": [
+        "visit_time",
+        "visit"
+      ],
+      "page": 57
+    },
+    {
+      "name": "visit_all",
+      "kind": "theorem",
+      "line": 1652,
+      "chapter": 11,
+      "section": "An executable enumeration",
+      "references": [
+        "position_unique",
+        "visit_time",
+        "position",
+        "visit"
+      ],
+      "page": 58
+    },
+    {
+      "name": "injective_directory",
+      "kind": "theorem",
+      "line": 1669,
+      "chapter": 11,
+      "section": "Discharging the schedule hypotheses",
+      "references": [
+        "ticket_injective",
+        "ticket_decodes",
+        "visit_once",
+        "visit_all",
+        "Ledger",
+        "Seen",
+        "Clock",
+        "ticket",
+        "visitRow",
+        "visitCol"
+      ],
+      "page": 58
+    },
+    {
+      "name": "lost_origin",
+      "kind": "theorem",
+      "line": 1684,
+      "chapter": 11,
+      "section": "Discharging the schedule hypotheses",
+      "references": [
+        "visit_time",
+        "Ledger",
+        "Seen",
+        "InitialDot",
+        "Clock",
+        "ticket",
+        "position",
+        "visitRow",
+        "visitCol"
+      ],
+      "page": 59
+    },
+    {
+      "name": "sample_names",
+      "kind": "theorem",
+      "line": 1723,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "references": [
+        "terminal",
+        "innerU",
+        "innerW"
+      ],
+      "page": 60
+    },
+    {
+      "name": "paint_terminal",
+      "kind": "theorem",
+      "line": 1746,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "references": [
+        "Stream",
+        "terminal",
+        "paint"
+      ],
+      "page": 60
+    },
+    {
+      "name": "paint_first",
+      "kind": "theorem",
+      "line": 1752,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "references": [
+        "Stream",
+        "position",
+        "innerU",
+        "paint"
+      ],
+      "page": 61
+    },
+    {
+      "name": "paint_second",
+      "kind": "theorem",
+      "line": 1758,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "references": [
+        "Stream",
+        "position",
+        "innerW",
+        "paint"
+      ],
+      "page": 61
+    },
+    {
+      "name": "network_finite",
+      "kind": "theorem",
+      "line": 1764,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "references": [
+        "request_levels",
+        "paint_terminal",
+        "paint_first",
+        "paint_second",
+        "EveryLevel",
+        "Ledger",
+        "Exclusive",
+        "district",
+        "network",
+        "paint"
+      ],
+      "page": 61
+    },
+    {
+      "name": "network_reads",
+      "kind": "theorem",
+      "line": 1790,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "references": [
+        "position_bound",
+        "Stream",
+        "Ledger",
+        "Proper",
+        "Wiring",
+        "terminal",
+        "innerU",
+        "innerW",
+        "network"
+      ],
+      "page": 62
+    },
+    {
+      "name": "separation_of_graph",
+      "kind": "theorem",
+      "line": 1816,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "references": [
+        "read_colors",
+        "network_finite",
+        "network_reads",
+        "Separation",
+        "terminal",
+        "network",
+        "GraphPrinciple"
+      ],
+      "page": 62
+    },
+    {
+      "name": "graph_equivalence",
+      "kind": "theorem",
+      "line": 1822,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "references": [
+        "wkl_of_separation",
+        "color_graph",
+        "separation_of_graph",
+        "WKL",
+        "GraphPrinciple"
+      ],
+      "page": 62
+    },
+    {
+      "name": "collapsed_projection",
+      "kind": "theorem",
+      "line": 1836,
+      "chapter": 11,
+      "section": "Returning to the graph with bounded vertex names",
+      "references": [
+        "Ledger",
+        "Seen",
+        "terminal",
+        "collapsed"
+      ],
+      "page": 63
     },
     {
       "name": "stair_limit",
       "kind": "theorem",
-      "line": 1571,
+      "line": 1868,
       "chapter": 12,
       "section": "Two ways to ask for the limit",
       "references": [
@@ -3986,12 +4743,12 @@
         "RowLimit",
         "stair"
       ],
-      "page": 56
+      "page": 65
     },
     {
       "name": "rising_criterion",
       "kind": "theorem",
-      "line": 1589,
+      "line": 1886,
       "chapter": 12,
       "section": "A characterization that still works in a small family",
       "references": [
@@ -4000,12 +4757,12 @@
         "Rising",
         "RowLimit"
       ],
-      "page": 56
+      "page": 65
     },
     {
       "name": "cumulative_rising",
       "kind": "theorem",
-      "line": 1607,
+      "line": 1904,
       "chapter": 12,
       "section": "A characterization that still works in a small family",
       "references": [
@@ -4013,12 +4770,12 @@
         "ByDay",
         "Rising"
       ],
-      "page": 57
+      "page": 66
     },
     {
       "name": "cumulative_seen",
       "kind": "theorem",
-      "line": 1611,
+      "line": 1908,
       "chapter": 12,
       "section": "A characterization that still works in a small family",
       "references": [
@@ -4026,12 +4783,12 @@
         "Seen",
         "ByDay"
       ],
-      "page": 57
+      "page": 66
     },
     {
       "name": "limit_equivalence",
       "kind": "theorem",
-      "line": 1626,
+      "line": 1923,
       "chapter": 12,
       "section": "A characterization that still works in a small family",
       "references": [
@@ -4044,12 +4801,12 @@
         "Projects",
         "HasLimits"
       ],
-      "page": 57
+      "page": 66
     },
     {
       "name": "modulus_criterion",
       "kind": "theorem",
-      "line": 1651,
+      "line": 1948,
       "chapter": 12,
       "section": "A modulus is an answer to a search problem",
       "references": [
@@ -4060,12 +4817,12 @@
         "Clock",
         "SettlesRows"
       ],
-      "page": 58
+      "page": 67
     },
     {
       "name": "closure_matters",
       "kind": "theorem",
-      "line": 1671,
+      "line": 1968,
       "chapter": 12,
       "section": "A modulus is an answer to a search problem",
       "references": [
@@ -4077,30 +4834,30 @@
         "HasLimits",
         "pulse"
       ],
-      "page": 59
+      "page": 68
     },
     {
       "name": "strict_margin",
       "kind": "theorem",
-      "line": 1720,
+      "line": 2017,
       "chapter": 13,
       "section": "The margin in numbers",
       "references": [],
-      "page": 62
+      "page": 71
     },
     {
       "name": "scaled_example",
       "kind": "theorem",
-      "line": 1724,
+      "line": 2021,
       "chapter": 13,
       "section": "The margin in numbers",
       "references": [],
-      "page": 62
+      "page": 71
     },
     {
       "name": "tail_directory",
       "kind": "theorem",
-      "line": 1734,
+      "line": 2031,
       "chapter": 13,
       "section": "The margin in numbers",
       "references": [
@@ -4111,23 +4868,23 @@
         "TailTest",
         "negativeReport"
       ],
-      "page": 62
+      "page": 71
     },
     {
       "name": "weak_margin_fails",
       "kind": "theorem",
-      "line": 1758,
+      "line": 2055,
       "chapter": 13,
       "section": "The margin in numbers",
       "references": [
         "oneJump"
       ],
-      "page": 63
+      "page": 72
     },
     {
       "name": "finite_screen",
       "kind": "theorem",
-      "line": 1797,
+      "line": 2094,
       "chapter": 14,
       "section": "A finite screen eventually stabilizes",
       "references": [
@@ -4138,23 +4895,23 @@
         "ByDay",
         "Still"
       ],
-      "page": 65
+      "page": 74
     },
     {
       "name": "bounded_count",
       "kind": "theorem",
-      "line": 1814,
+      "line": 2111,
       "chapter": 14,
       "section": "A finite screen eventually stabilizes",
       "references": [
         "Clock"
       ],
-      "page": 66
+      "page": 75
     },
     {
       "name": "white",
       "kind": "theorem",
-      "line": 1853,
+      "line": 2150,
       "chapter": 14,
       "section": "Decoding the homogeneous set",
       "references": [
@@ -4164,12 +4921,12 @@
         "Cofinal",
         "MonoTriples"
       ],
-      "page": 67
+      "page": 76
     },
     {
       "name": "triple_lookup",
       "kind": "theorem",
-      "line": 1862,
+      "line": 2159,
       "chapter": 14,
       "section": "Decoding the homogeneous set",
       "references": [
@@ -4180,12 +4937,12 @@
         "Cofinal",
         "MonoTriples"
       ],
-      "page": 67
+      "page": 76
     },
     {
       "name": "triple_modulus",
       "kind": "theorem",
-      "line": 1874,
+      "line": 2171,
       "chapter": 14,
       "section": "Decoding the homogeneous set",
       "references": [
@@ -4198,12 +4955,12 @@
         "Cofinal",
         "MonoTriples"
       ],
-      "page": 67
+      "page": 76
     },
     {
       "name": "fixed_screen_fails",
       "kind": "theorem",
-      "line": 1894,
+      "line": 2191,
       "chapter": 14,
       "section": "Decoding the homogeneous set",
       "references": [
@@ -4212,12 +4969,12 @@
         "Still",
         "hiddenRow"
       ],
-      "page": 68
+      "page": 77
     },
     {
       "name": "diagonal",
       "kind": "theorem",
-      "line": 1941,
+      "line": 2238,
       "chapter": 15,
       "section": "The diagonal switch",
       "references": [
@@ -4230,12 +4987,12 @@
         "Reports",
         "Indexed"
       ],
-      "page": 70
+      "page": 79
     },
     {
       "name": "missing_path",
       "kind": "theorem",
-      "line": 1954,
+      "line": 2251,
       "chapter": 15,
       "section": "The diagonal switch",
       "references": [
@@ -4252,12 +5009,12 @@
         "Reports",
         "Indexed"
       ],
-      "page": 70
+      "page": 79
     },
     {
       "name": "relative_cover",
       "kind": "theorem",
-      "line": 1975,
+      "line": 2272,
       "chapter": 15,
       "section": "What the model sees as a cover",
       "references": [
@@ -4268,23 +5025,23 @@
         "Path",
         "Leaves"
       ],
-      "page": 71
+      "page": 80
     },
     {
       "name": "no_row",
       "kind": "theorem",
-      "line": 1997,
+      "line": 2294,
       "chapter": 15,
       "section": "What the model sees as a cover",
       "references": [
         "Stream"
       ],
-      "page": 72
+      "page": 81
     },
     {
       "name": "unique_history",
       "kind": "theorem",
-      "line": 2039,
+      "line": 2336,
       "chapter": 16,
       "section": "Does the rule determine the answer?",
       "references": [
@@ -4295,68 +5052,200 @@
         "EarlierOnly",
         "Solves"
       ],
-      "page": 74
+      "page": 83
     },
     {
       "name": "self_negation",
       "kind": "theorem",
-      "line": 2054,
+      "line": 2351,
       "chapter": 16,
       "section": "Does the rule determine the answer?",
       "references": [
         "Solves"
       ],
-      "page": 75
+      "page": 84
     },
     {
       "name": "self_copy",
       "kind": "theorem",
-      "line": 2060,
+      "line": 2357,
       "chapter": 16,
       "section": "Does the rule determine the answer?",
       "references": [
         "blank",
         "Solves"
       ],
-      "page": 75
+      "page": 84
     },
     {
       "name": "descending_levels",
       "kind": "theorem",
-      "line": 2081,
+      "line": 2378,
       "chapter": 16,
       "section": "A well-founded tree with arbitrarily high levels",
       "references": [
         "DescendsTo"
       ],
-      "page": 76
+      "page": 85
     },
     {
       "name": "no_descent",
       "kind": "theorem",
-      "line": 2088,
+      "line": 2385,
       "chapter": 16,
       "section": "A well-founded tree with arbitrarily high levels",
       "references": [
         "Clock"
       ],
-      "page": 76
+      "page": 85
     },
     {
       "name": "sharp_height",
       "kind": "theorem",
-      "line": 2108,
+      "line": 2405,
       "chapter": 16,
       "section": "A well-founded tree with arbitrarily high levels",
       "references": [
         "DescendsTo"
       ],
-      "page": 77
+      "page": 86
+    },
+    {
+      "name": "patch_overlap",
+      "kind": "theorem",
+      "line": 2457,
+      "chapter": 16,
+      "section": "Constructing a history from partial solutions",
+      "references": [
+        "Ledger",
+        "Edges",
+        "Rule",
+        "InductionAlong",
+        "EarlierOnly",
+        "Patch"
+      ],
+      "page": 87
+    },
+    {
+      "name": "combined_agrees",
+      "kind": "theorem",
+      "line": 2469,
+      "chapter": 16,
+      "section": "Constructing a history from partial solutions",
+      "references": [
+        "patch_overlap",
+        "Ledger",
+        "Edges",
+        "Rule",
+        "InductionAlong",
+        "EarlierOnly",
+        "Patch",
+        "combined"
+      ],
+      "page": 87
+    },
+    {
+      "name": "combined_patch",
+      "kind": "theorem",
+      "line": 2486,
+      "chapter": 16,
+      "section": "Constructing a history from partial solutions",
+      "references": [
+        "combined_agrees",
+        "Edges",
+        "Rule",
+        "InductionAlong",
+        "EarlierOnly",
+        "Patch",
+        "covered",
+        "combined"
+      ],
+      "page": 88
+    },
+    {
+      "name": "patch_step",
+      "kind": "theorem",
+      "line": 2511,
+      "chapter": 16,
+      "section": "The missing stage argument",
+      "references": [
+        "Ledger",
+        "Edges",
+        "Rule",
+        "EarlierOnly",
+        "Patch",
+        "adjoinColumn"
+      ],
+      "page": 89
+    },
+    {
+      "name": "coverage",
+      "kind": "theorem",
+      "line": 2543,
+      "chapter": 16,
+      "section": "The missing stage argument",
+      "references": [
+        "combined_patch",
+        "patch_step",
+        "Edges",
+        "Rule",
+        "InductionAlong",
+        "EarlierOnly",
+        "covered"
+      ],
+      "page": 89
+    },
+    {
+      "name": "full_history",
+      "kind": "theorem",
+      "line": 2553,
+      "chapter": 16,
+      "section": "The missing stage argument",
+      "references": [
+        "unique_history",
+        "combined_patch",
+        "coverage",
+        "Edges",
+        "Rule",
+        "InductionAlong",
+        "EarlierOnly",
+        "Solves",
+        "combined"
+      ],
+      "page": 90
+    },
+    {
+      "name": "backwards_dependence",
+      "kind": "theorem",
+      "line": 2577,
+      "chapter": 16,
+      "section": "The logical cost of the union",
+      "references": [
+        "EarlierOnly",
+        "backwards",
+        "nextColumn"
+      ],
+      "page": 91
+    },
+    {
+      "name": "backwards_histories",
+      "kind": "theorem",
+      "line": 2580,
+      "chapter": 16,
+      "section": "The logical cost of the union",
+      "references": [
+        "blank",
+        "InductionAlong",
+        "Solves",
+        "backwards",
+        "nextColumn"
+      ],
+      "page": 91
     },
     {
       "name": "history_meeting",
       "kind": "theorem",
-      "line": 2145,
+      "line": 2601,
       "chapter": 17,
       "section": "Compactness and its hypotheses",
       "references": [
@@ -4364,24 +5253,24 @@
         "Hit",
         "Bounds"
       ],
-      "page": 78
+      "page": 92
     },
     {
       "name": "disjoint_times",
       "kind": "theorem",
-      "line": 2154,
+      "line": 2610,
       "chapter": 17,
       "section": "Compactness and its hypotheses",
       "references": [
         "Bar",
         "Bounds"
       ],
-      "page": 78
+      "page": 92
     },
     {
       "name": "history_first",
       "kind": "theorem",
-      "line": 2170,
+      "line": 2626,
       "chapter": 17,
       "section": "Compactness and its hypotheses",
       "references": [
@@ -4392,12 +5281,12 @@
         "Bar",
         "firstFlash"
       ],
-      "page": 79
+      "page": 93
     },
     {
       "name": "histories_agree",
       "kind": "theorem",
-      "line": 2177,
+      "line": 2633,
       "chapter": 17,
       "section": "Compactness and its hypotheses",
       "references": [
@@ -4408,24 +5297,24 @@
         "Bar",
         "firstFlash"
       ],
-      "page": 79
+      "page": 93
     },
     {
       "name": "redundant_flash",
       "kind": "theorem",
-      "line": 2182,
+      "line": 2638,
       "chapter": 17,
       "section": "Compactness and its hypotheses",
       "references": [
         "Test",
         "Local"
       ],
-      "page": 79
+      "page": 93
     },
     {
       "name": "core_twice",
       "kind": "theorem",
-      "line": 2197,
+      "line": 2653,
       "chapter": 17,
       "section": "Compactness and its hypotheses",
       "references": [
@@ -4433,24 +5322,24 @@
         "Test",
         "Core"
       ],
-      "page": 79
+      "page": 93
     },
     {
       "name": "fixed_core",
       "kind": "theorem",
-      "line": 2202,
+      "line": 2658,
       "chapter": 17,
       "section": "Compactness and its hypotheses",
       "references": [
         "Test",
         "Core"
       ],
-      "page": 80
+      "page": 94
     },
     {
       "name": "sole_path",
       "kind": "theorem",
-      "line": 2218,
+      "line": 2674,
       "chapter": 17,
       "section": "Compactness and its hypotheses",
       "references": [
@@ -4459,12 +5348,12 @@
         "Agree",
         "Path"
       ],
-      "page": 80
+      "page": 94
     },
     {
       "name": "unique_separator",
       "kind": "theorem",
-      "line": 2233,
+      "line": 2689,
       "chapter": 17,
       "section": "Reports, omissions and deadlines",
       "references": [
@@ -4474,24 +5363,24 @@
         "TotalRace",
         "Separates"
       ],
-      "page": 81
+      "page": 95
     },
     {
       "name": "screen_dominates",
       "kind": "theorem",
-      "line": 2270,
+      "line": 2726,
       "chapter": 17,
       "section": "Reports, omissions and deadlines",
       "references": [
         "Clock",
         "screenBound"
       ],
-      "page": 82
+      "page": 96
     },
     {
       "name": "common_screen",
       "kind": "theorem",
-      "line": 2280,
+      "line": 2736,
       "chapter": 17,
       "section": "Reports, omissions and deadlines",
       "references": [
@@ -4502,12 +5391,12 @@
         "Still",
         "screenBound"
       ],
-      "page": 82
+      "page": 96
     },
     {
       "name": "pulse_test",
       "kind": "theorem",
-      "line": 2296,
+      "line": 2752,
       "chapter": 17,
       "section": "Reports, omissions and deadlines",
       "references": [
@@ -4518,12 +5407,12 @@
         "SettlesRows",
         "pulse"
       ],
-      "page": 82
+      "page": 96
     },
     {
       "name": "directory_of_bound",
       "kind": "theorem",
-      "line": 2324,
+      "line": 2780,
       "chapter": 17,
       "section": "A final reversal",
       "references": [
@@ -4532,12 +5421,12 @@
         "ByDay",
         "Clock"
       ],
-      "page": 83
+      "page": 97
     },
     {
       "name": "bound_of_directory",
       "kind": "theorem",
-      "line": 2335,
+      "line": 2791,
       "chapter": 17,
       "section": "A final reversal",
       "references": [
@@ -4547,7 +5436,7 @@
         "ByDay",
         "dayFrom"
       ],
-      "page": 83
+      "page": 97
     }
   ]
 }

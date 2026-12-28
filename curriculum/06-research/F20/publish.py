@@ -134,6 +134,8 @@ plain=re.sub(r'/-!.*?-/', '', src,flags=re.S)
 assert strip(''.join(s for p in parts for k,s,_ in p['items'] if k=='code'))==strip(plain)
 assert not re.search(r'\b(sorry|admit|axiom|native_decide|unsafe|sorryAx)\b',plain)
 levels=[2,1,3,3,3,3,2,1,2,4,3,3,2,3,3,4,2,3,4,2,2,3,2,3,3,2,4,4,3,5]
+levels[22:22]=[3]
+levels[14:14]=[3,4]
 theorems=[]; definitions=[]; results=[]; problems=[]; anchors={}; sec={};labels={}
 numbered=r'^(Lemma|Theorem|Proposition|Corollary|Example|Definition|Exercise) (\d+\.\d+)\. '
 for ch,p in enumerate(parts):
@@ -450,7 +452,7 @@ assert proof_index(BASE,write=True)==len(theorems)
 with fitz.open('F20.pdf') as doc:
     pagecount=len(doc)
     assert all(p.get_text().strip() for p in doc)
-    assert all(0<=t['page']<pagecount for p in doc for t in p.get_links() if t['kind']==fitz.LINK_GOTO)
+    assert all(0<=t['page']<pagecount for p in doc for t in p.get_links() if t['kind'] in (fitz.LINK_GOTO,fitz.LINK_NAMED))
 aux=(out/'F20.aux').read_text()
 pages={a:int(b) for a,b in re.findall(r'\\newlabel\{([^}]+)\}\{\{[^}]*\}\{(\d+)\}',aux)}
 for entry in definitions+theorems:
@@ -461,23 +463,24 @@ for entry in definitions+theorems:
             if q['line']<entry['line'] and re.search(r'\b'+q['name']+r'\b',code)]
 # Some discussions span several adjacent numbered items.
 spans={
+ '10.2':['two_steps','three_steps','Wiring','read_colors','network_finite','network_reads','separation_of_graph'],
  '9.1':['Separates'], '9.3':['request_path'],
  '9.4':['Separation','separation_of_wkl'],
  '9.6':['route','live_table','childCode','deeper','same_depth','room','productive',
         'live_word','put_code','live_child','rejected','rejection','walk','directions',
         'walk_code','wkl_of_separation','separation_equivalence'],
  '9.7':['strict_conflict','weak_ties'],
- '11.2':['InitialDot','initial_unique','initial_exists','Clock','ticket','ticket_injective','ticket_decodes','tickets_project'],
+ '11.2':['InitialDot','initial_unique','initial_exists','Clock','ticket','ticket_injective','ticket_decodes','tickets_project','visit_once','visit_all','injective_directory'],
  '11.3':['ticket'], '12.1':['Rising','RowLimit'], '12.2':['stair','stair_limit'],
  '13.1':['strict_margin','TailTest','negativeReport','tail_directory'],
  '13.2':[], '16.1':['Rule','EarlierOnly','Solves']}
 scope={
  '8.3':'Locality and survival. The internal comprehension analysis is in prose.',
  '9.6':'Stream separation implies the path principle. The proof in the base theory is in prose.',
- '10.2':'Parity and decoding under the wiring hypotheses. The coding of the countable graph is in prose.',
+ '10.2':'See the numbered graph, finite district colorings and decoding in Theorem 11.12. Internal derivability is outside the Lean model.',
  '10.3':'The local coloring constraints. The global assignment uses the prose construction.',
  '11.1':'Definition of an external formal system.',
- '11.2':'Injection and range under a schedule. Construction of the schedule and formula induction are in prose.',
+ '11.2':'The schedule and injection are proved through Corollary 11.8. The induction on arithmetical formulas remains in prose.',
  '11.3':'The worked trace illustrates the ticket rule.',
  '13.1':'Margin arithmetic and conditional recovery. The grid and rational construction are in prose.',
  '13.2':'Grid computation in prose.',

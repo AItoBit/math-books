@@ -1,7 +1,7 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-F20.lean   SHA256 005c73bf01d8c9e5c8462683c1a8cacd70553726011c4faac67c4ac881510979
+F20.lean   SHA256 692507e276cb63772f1ea89f92360ef82bf76f2ab8443ac819de722af3c7e739
 Lean documentation mode: Verso
-Checked declarations: 133
+Checked declarations: 161
 Observed dependencies: Classical.choice, Quot.sound, propext
 
 'F20.shorten' does not depend on any axioms
@@ -96,6 +96,26 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'F20.ticket_decodes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.tickets_project' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.tiny_family' does not depend on any axioms
+'F20.triangle_lower' depends on axioms: [propext, Quot.sound]
+'F20.triangle_mono' depends on axioms: [propext, Quot.sound]
+'F20.position_bound' depends on axioms: [propext, Quot.sound]
+'F20.diagonal_order' depends on axioms: [propext, Quot.sound]
+'F20.position_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.position_step' depends on axioms: [propext, Quot.sound]
+'F20.visit_time' depends on axioms: [propext, Quot.sound]
+'F20.visit_once' depends on axioms: [propext, Quot.sound]
+'F20.visit_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.injective_directory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.lost_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.sample_names' does not depend on any axioms
+'F20.paint_terminal' depends on axioms: [propext, Quot.sound]
+'F20.paint_first' depends on axioms: [propext, Quot.sound]
+'F20.paint_second' depends on axioms: [propext, Quot.sound]
+'F20.network_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.network_reads' depends on axioms: [propext, Quot.sound]
+'F20.separation_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.graph_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.collapsed_projection' depends on axioms: [propext, Quot.sound]
 'F20.stair_limit' does not depend on any axioms
 'F20.rising_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.cumulative_rising' does not depend on any axioms
@@ -123,6 +143,14 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'F20.descending_levels' depends on axioms: [propext, Quot.sound]
 'F20.no_descent' depends on axioms: [propext, Quot.sound]
 'F20.sharp_height' depends on axioms: [propext, Quot.sound]
+'F20.patch_overlap' does not depend on any axioms
+'F20.combined_agrees' does not depend on any axioms
+'F20.combined_patch' does not depend on any axioms
+'F20.patch_step' does not depend on any axioms
+'F20.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.full_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.backwards_dependence' does not depend on any axioms
+'F20.backwards_histories' does not depend on any axioms
 'F20.history_meeting' depends on axioms: [propext]
 'F20.disjoint_times' depends on axioms: [propext, Quot.sound]
 'F20.history_first' depends on axioms: [propext, Classical.choice, Quot.sound]

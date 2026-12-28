@@ -7,7 +7,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics as pm
 from reportlab.pdfbase.ttfonts import TTFont
 from fontTools.ttLib import TTFont as ReadFont
-import math, re
+import math, re, tensor_figures as diagrams
 from functools import lru_cache
 from itertools import groupby
 from collections import Counter
@@ -18,6 +18,13 @@ for name,where in [('Serif','artifacts/lora/Lora_400Regular'),('Title','artifact
     cm[name]=ReadFont(path).getBestCmap()
     pm.registerFont(TTFont(name,path))
 W,H=566.93,748.35
+# Use a compact trim size for F25. All dimensions below use the same
+# design grid, including links, vector figures and text extraction.
+long_book = code == "F25"
+scale = .765 if long_book else 1
+body, lead, mono, code_lead = (16.4, 24.95, 11.1, 17.5) if long_book else (12.45, 18.5, 8.7, 12.5)
+contents_size = 19 if long_book else 20
+
 ink='#132E41';teal='#00695F';rust='#A34522';light='#EAF5F3';gray='#456372'
 symbols=Counter()
 @lru_cache(None)
@@ -57,8 +64,9 @@ def rule(x,y,x2,y2,col=teal,lw=.5):
     C.setStrokeColor(HexColor(col));C.setLineWidth(lw);C.line(x,y,x2,y2)
 def target(n):return 'p'+str(n)
 def link(x,y,x2,y2,n):
-    C.linkRect('',target(n),(x,y,x2,y2),relative=0,thickness=0)
-def page(title='',sub='',book=None):
+    C.linkRect('',target(n),(x,y,x2,y2),relative=1,thickness=0)
+def page(title='',sub='',book=None,contents=2):
+    C.scale(scale,scale)
     n=C.getPageNumber()
     C.bookmarkPage(target(n))
     if book:C.addOutlineEntry(book,target(n),0)
@@ -67,7 +75,7 @@ def page(title='',sub='',book=None):
         printtext(W-40,H-33,sub,'Sans',9,gray,True,142)
         rule(40,H-43,W-40,H-43,'#ADCBC6')
         printtext(40,28,f'{code}    /    RESEARCH MATHEMATICS    •    CONTENTS','Bold',8.5,teal)
-        link(37,20,252,41,2)
+        link(37,20,252,41,contents)
         printtext(W-40,26,str(n),'Bold',12,ink,True)
 def style(s):
     t=s.lstrip()
@@ -80,17 +88,17 @@ def styled(t):
     # Use the actual typeface widths for a lead-in even when it wraps.
     label=re.match(r'^\*\*(.*?)\*\*',t)
     if label:
-        words=[(w,'Bold',12.05,teal if label[1].startswith(('Solution','Proof','Hint')) else rust)
+        words=[(w,'Bold',body - .4 if long_book else 12.05,teal if label[1].startswith(('Solution','Proof','Hint')) else rust)
                for w in label[1].split()]
         t=t[label.end():]
     else:
         words=[]
     t=re.sub(r'\[(.*?)\]\((.*?)\)',r'\1',t).replace('**','')
-    words.extend((w,'Serif',12.45,ink) for w in t.split())
+    words.extend((w,'Serif',body,ink) for w in t.split())
     line=[]; x=0
     for w,f,s,c in words:
         advance=width(w,f,s)
-        if x+advance>445:
+        if x+advance>445 and line:
             yield line
             x=0;line=[]
         line.append((x,w,f,s,c))
@@ -105,14 +113,16 @@ def pages(title,blocks):
     for kind,t in blocks:
         if kind=='code':
             for line in t.splitlines():
-                assert width(line,'Mono',8.7)<449, line
-                rows.append((kind,line,12.5 if line else 6.5))
+                assert width(line,'Mono',mono)<(478 if long_book else 449), line
+                rows.append((kind,line,code_lead if line else 6.5))
         elif kind=='head':
-            for l in wrap(t,'Bold',14,442):
-                rows.append((kind,l,20))
+            for l in wrap(t,'Bold',17 if long_book else 14,442):
+                rows.append((kind,l,25 if long_book else 20))
         else:
+            figure=diagrams.drawing(t)
+            if figure:rows.append(('figure',figure,158))
             for line in styled(t):
-                rows.append(('text',line,18.5))
+                rows.append(('text',line,lead))
             for url in re.findall(r'\]\((https?://.*?)\)',t):
                 rows.append(('url',url,17))
         rows.append(('gap','',9 if kind!='head' else 5))
@@ -131,10 +141,13 @@ def pages(title,blocks):
                 if d>capacity or cum[-1]-cum[p]>(n-i)*capacity:return 1e6
                 before,after=rows[p-1],rows[p]
                 penalty=0 if (not before[1] or not after[1]) else 35
-                if before[0]=='head' or (p>1 and rows[p-2][0]=='head'):penalty+=220
+                if before[0] in ('head','figure') or (p>1 and rows[p-2][0] in ('head','figure')):penalty+=220
                 if p>1 and before[0]=='text' and rows[p-2][0]=='gap':penalty+=80
                 if p+1<len(rows) and after[0]=='text' and rows[p+1][0]=='gap':penalty+=80
                 if after[0]=='url':penalty+=120
+                if long_book and p+2<len(rows) and after[0]=='text' and rows[p+1][0]=='url':penalty+=70
+                if long_book and before[0]=='text' and after[0]=='code':penalty+=50
+                if long_book and before[0]=='code' and after[0]=='code' and before[1]:penalty+=45
                 if any(r[0]=='code' and r[1].startswith("namespace ") for r in rows[max(0,p-2):p]):penalty+=150
                 if p>1 and rows[p-2][0]=='text' and not before[1] and after[0]=='text':penalty=0
                 if before[0]=='code' and before[1].endswith((' by','where','→',':=')): penalty+=95
@@ -157,7 +170,7 @@ def cover():
     label,second,subtitle = art[code]
     printtext(47,H-143,label,'Title',46,paper,lim=W-96)
     if second:printtext(47,H-197,second,'Title',46,paper,lim=W-96)
-    printtext(50,H-237,subtitle,'Sans',16,pale,lim=W-100)
+    printtext(50,H-195 if long_book else H-237,subtitle,'Sans',16,pale,lim=W-100)
     def dot(x,y,color=gold,size=5):
         C.setFillColor(HexColor(color))
         C.circle(x,y,size,fill=1,stroke=0)
@@ -187,12 +200,12 @@ def cover():
         for i,p in enumerate(pts):dot(*p,gold if i in (1,3,4,5) else pale,9)
         caption='Prerequisites on the left  /  A single edit and its downstream users'
     elif code=='F25':
-        pts=[(283,418),(463,320),(394,175),(172,175),(103,320)]
+        pts=[(283,460),(463,349),(394,188),(172,188),(103,349)]
         for i,p in enumerate(pts):edge(p,pts[(i+1)%5],gold if i<2 else pale)
         for p,t in zip(pts,['((ab)c)d','(ab)(cd)','a(b(cd))','a((bc)d)','(a(bc))d']):
             dot(*p)
             name(p[0],p[1]+14 if p[1]>300 else p[1]-24,t)
-        caption='The pentagon  /  Two routes between opposite associations'
+        caption='The pentagon  /  Two routes from ((ab)c)d to a(b(cd))'
     elif code == 'A22':
         pts = [(113,184),(283,408),(453,184)]
         for i, point in enumerate(pts):
@@ -245,40 +258,60 @@ def cover():
 def render(chapters):
     global C
     course=[pages(t,b) for t,b in chapters]
-    starts=[];start=3
+    toc_pages=math.ceil(len(chapters)/contents_size)
+    starts=[];start=2+toc_pages
     for group in course:
         starts.append(start);start+=len(group)
-    C=canvas.Canvas(code+'.pdf',pagesize=(W,H),pageCompression=1,invariant=1)
+    C=canvas.Canvas(code+'.pdf',pagesize=(W*scale,H*scale),pageCompression=1,invariant=1)
     C.setTitle(f'{book_title} • {code} • Working draft')
     C.setAuthor('AItoBit / Mathematics Library')
     cover()
-    page(f'{code}     /     {area}','WORKING DRAFT',book='Contents')
-    printtext(58,H-85,'Contents','Title',26)
-    printtext(59,H-112,'Select a title to open a chapter. The footer returns here.','Sans',11,gray)
-    for i,((title,_),n) in enumerate(zip(chapters,starts)):
-        y=H-151-i*min(51,531/(len(chapters)-1))
-        label='Introduction' if not i else title
-        printtext(59,y,label,'Serif',12.9,ink,lim=W-160)
-        printtext(W-59,y,str(n),'Bold',12,teal,True)
-        rule(59,y-9,W-59,y-9,'#D1DFDC',.4)
-        link(53,y-9,W-51,y+17,n)
-    C.showPage()
+    for toc in range(toc_pages):
+        first=toc*contents_size
+        last=min(first+contents_size,len(chapters))
+        heading='Contents' if not toc else f'Contents · {toc+1}'
+        page(f'{code}     /     {area}','WORKING DRAFT',book=heading)
+        printtext(58,H-85,heading,'Title',26)
+        printtext(59,H-112,'Select a title to open a chapter. The footer returns here.','Sans',11,gray)
+        for ix in range(toc_pages):
+            if toc_pages==1:break
+            x=W-58-28*(toc_pages-ix)
+            printtext(x,H-110,str(ix+1),'Bold',13,rust if ix==toc else teal)
+            if ix!=toc:link(x-6,H-116,x+15,H-94,2+ix)
+        for i in range(first,last):
+            n=starts[i]
+            y=H-151-(i-first)*min(51,531/max(1,last-first-1))
+            label='Introduction' if not i else chapters[i][0]
+            printtext(59,y,label,'Serif',14.3 if long_book else 12.9,ink,lim=W-160)
+            printtext(W-59,y,str(n),'Bold',12,teal,True)
+            rule(59,y-9,W-59,y-9,'#D1DFDC',.4)
+            link(53,y-9,W-51,y+17,n)
+        C.showPage()
     for j,((title,_),group) in enumerate(zip(chapters,course)):
         assert C.getPageNumber()==starts[j]
         for k,rows in enumerate(group):
-            page(title,f'{code}     /     WORKING DRAFT',None if k else title)
+            page(title,f'{code}     /     WORKING DRAFT',None if k else title,2+j//contents_size)
             y=H-70
             for kind,t,h in rows:
                 if kind=='title':printtext(60,y-12,t,'Title',22)
-                elif kind=='head':printtext(60,y-5,t,'Bold',14,teal)
+                elif kind=='head':printtext(60,y-5,t,'Bold',17 if long_book else 14,teal)
+                elif kind=='figure':
+                    labels,arrows=t
+                    C.setFillColor(HexColor(light))
+                    C.rect(60,y-142,444,142,fill=1,stroke=0)
+                    for x1,y1,x2,y2 in arrows:
+                        rule(60+x1,y-y1,60+x2,y-y2,teal,1.6)
+                    for x,d,label in labels:
+                        printtext(60+x-width(label,'Bold',14)/2,y-d-5,label,'Bold',14)
                 elif kind=='text':
                     for x,w,ft,sz,col in t:printtext(60+x,y-5,w,ft,sz,col)
                 elif kind=='url':
                     printtext(60,y-3,t,'Sans',10,teal)
-                    C.linkURL(t,(60,y-7,60+width(t,'Sans',10),y+8),thickness=0)
+                    C.linkURL(t,(60,y-7,60+width(t,'Sans',10),y+8),relative=1,thickness=0)
                 elif kind=='code':
-                    C.setFillColor(HexColor(light));C.rect(52,y-h+5,W-104,h+.2,fill=1,stroke=0)
-                    printtext(61,y-4,t,'Mono',8.7,style(t))
+                    C.setFillColor(HexColor(light));pad=39 if long_book else 52
+                    C.rect(pad,y-h+5,W-2*pad,h+.2,fill=1,stroke=0)
+                    printtext(46 if long_book else 61,y-6 if long_book else y-4,t,'Mono',mono,style(t))
                 y-=h
             C.showPage()
     C.save()

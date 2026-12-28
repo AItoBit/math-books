@@ -20,4 +20,15 @@ Run in a clean checkout. Edit only the corresponding manuscript under `MathBooks
 
 Each marked claim must have an English argument followed by one named theorem in order. Local proof steps are listed under their parent declaration. The auditor accepts only the standard dependencies propext, Classical.choice and Quot.sound. The PDF check compares body text and code in chapter order after whitespace normalization, verifies page bounds, destinations and bookmarks, and measures actual length. The EPUB check parses XML, resolves file references, checks the spine and compares every paragraph and complete code block against the source. HTML blocks are checked in the same pass.
 
-These checks are designed for this collection's markup. They cannot certify the interpretation of prose or find every unmarked mathematical claim. Those require editorial review. None of the five drafts meets its target length. Do not release them from this build.
+These checks are designed for this collection's markup. They cannot certify the interpretation of prose or find every unmarked mathematical claim. Those require editorial review. F25 reaches its planned length. All five remain working editions. Do not release them from this build.
+
+## F25 · Tensor Categories
+
+Use Python 3.10 or later, an LF checkout, and the Lean and font versions specified above. Set PYTHONUTF8=1 on Windows. The F25 build alone can be run from the repository root.
+
+```sh
+python tools/research_inline/build.py F25
+epubcheck curriculum/06-research/F25/F25.epub
+```
+
+The second command is an independent EPUBCheck installation. The PDF uses a compact page size, four linked contents pages and running links back to the corresponding contents page. The EPUB embeds the print cover. [The figure definitions](tensor_figures.py) use the chapter number in the bold Figure label to draw the same geometry in PDF, HTML and EPUB. Native Verso displays the textual description in the module. Review captions together with diagrams when moving or renumbering chapters. The [site builder](../research_reader.py) reads the matching curriculum source and the research index.

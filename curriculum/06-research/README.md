@@ -22,7 +22,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | F22 | [Proof Mining](F22/) | 350 | 15 | [PDF](F22/F22.pdf) | [EPUB](F22/F22.epub) | [Lean 4](F22/F22.lean) | [13](F22/axioms.txt) |
 | F23 | [Univalent Foundations](F23/) | 400 | 14 | [PDF](F23/F23.pdf) | [EPUB](F23/F23.epub) | [Lean 4](F23/F23.lean) | [13](F23/axioms.txt) |
 | F24 | [Large-Scale Formalization](F24/) | 400 | 15 | [PDF](F24/F24.pdf) | [EPUB](F24/F24.epub) | [Lean 4](F24/F24.lean) | [13](F24/axioms.txt) |
-| F25 | [Tensor Categories](F25/) | 400 | 13 | [PDF](F25/F25.pdf) | [EPUB](F25/F25.epub) | [Lean 4](F25/F25.lean) | [13](F25/axioms.txt) |
+| F25 | [Tensor Categories](F25/) | 400 | 400 | [PDF](F25/F25.pdf) | [EPUB](F25/F25.epub) | [Lean 4](F25/F25.lean) | [290](F25/axioms.txt) |
 | A12 | [Geometric Representation Theory](A12/) | 450 | 16 | [PDF](A12/A12.pdf) | [EPUB](A12/A12.epub) | [Lean 4](A12/A12.lean) | [13](A12/axioms.txt) |
 | A22 | [Constraint Satisfaction](A22/) | 400 | 9 | [PDF](A22/A22.pdf) | [EPUB](A22/A22.epub) | [Lean 4](A22/A22.lean) | [7](A22/axioms.txt) |
 | A23 | [Orderable Groups](A23/) | 300 | 9 | [PDF](A23/A23.pdf) | [EPUB](A23/A23.epub) | [Lean 4](A23/A23.lean) | [6](A23/axioms.txt) |

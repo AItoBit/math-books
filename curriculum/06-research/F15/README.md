@@ -1,6 +1,6 @@
 # F15 · History of Modern Mathematics
 
-[PDF](F15.pdf) · [EPUB](F15.epub) · [Lean 4 with Verso](F15.lean) · [Axiom report](axioms.txt) · [Research library](../)
+[PDF](F15.pdf) · [EPUB](F15.epub) · [Lean 4 with Verso](F15.lean) · [Proof index](proofs.md) · [Axiom report](axioms.txt) · [Research library](../)
 
 **Working edition** · 400 PDF pages · 400 planned pages · 34 checked declarations
 

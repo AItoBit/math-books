@@ -1,0 +1,16 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+4b301eb1ffb5addefdaebbba4cf3d8e108de53e1b75274ade839f29dfa8ec68b
+Checked declarations: 13
+'F24.least' does not depend on any axioms
+'F24.boundary' does not depend on any axioms
+'F24.reuse' does not depend on any axioms
+'F24.circular' does not depend on any axioms
+'F24.sound' does not depend on any axioms
+'F24.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.missed' depends on axioms: [propext, Quot.sound]
+'F24.simulate' does not depend on any axioms
+'F24.conservative' does not depend on any axioms
+'F24.extra' does not depend on any axioms
+'F24.reports' does not depend on any axioms
+'F24.restart' does not depend on any axioms
+'F24.mixed' depends on axioms: [propext, Quot.sound]

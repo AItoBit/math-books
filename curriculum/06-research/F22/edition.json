@@ -1,0 +1,25 @@
+{
+  "code": "F22",
+  "status": "draft",
+  "target_pdf_pages": 350,
+  "pdf_pages": 15,
+  "chapters": 5,
+  "starts": {
+    "Proof Mining": 3,
+    "1. The last change": 4,
+    "2. Trading a tail for a window": 6,
+    "3. Extracting a program": 9,
+    "4. A coarser instrument": 11,
+    "5. Making two clocks agree": 13
+  },
+  "pdf_internal_links": 20,
+  "solved_exercises": 5,
+  "lean_theorems": 13,
+  "sha256": {
+    "F22.lean": "ab134d554849d503a0f656be59547ddcca2e6676bf11d07456abe59e73769ffd",
+    "audit.json": "8a6f419ab8a12c333f9bb28d95a9daf5b9d6700f90dad5c2702cfc366ef8b18f",
+    "F22.pdf": "680b44229176407dc5d16b953c63d13d48d4bdf3c9e06519d77b07b89bd9887b",
+    "F22.epub": "671f7cad2580e8556adccf33991e8bd62ba1aba0bec55562d9c1a6dec19f8700",
+    "F22.html": "4e055313ac8b1cf134712f50f1ec42565151ed65118c41b25f2f11d8928e2345"
+  }
+}

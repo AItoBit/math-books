@@ -1,12 +1,12 @@
 # F18 · O-Minimality and Diophantine Geometry
 
-[PDF](F18.pdf) · [EPUB](F18.epub) · [Lean 4 with Verso](F18.lean) · [Axiom report](axioms.txt) · [Research library](../)
+[PDF](F18.pdf) · [EPUB](F18.epub) · [Lean 4 with Verso](F18.lean) · [Proof index](proofs.md) · [Axiom report](axioms.txt) · [Research library](../)
 
-**Working edition** · 19 PDF pages · 400 planned pages · 26 checked declarations
+**Working edition** · 18 PDF pages · 400 planned pages · 26 checked declarations
 
 How convex pieces constrain observations and how rational points accumulate on a parabola.
 
-[Authoring source](../../../MathBooks/Research/F18.lean). The PDF and EPUB put the English chapters first and collect the corresponding Lean listings at the end.
+[Authoring source](../../../MathBooks/Research/F18.lean). The PDF and EPUB interleave the explanation and the full Lean listings in source order.
 
 ## Inside this edition
 

@@ -1,0 +1,36 @@
+{
+  "source_sha256": "ffd9b1a790a63cf011e0b48ff6e10cfe902cfaf7f3d72e98200fa811d4e41364",
+  "lean": "4.36.0",
+  "theorems": 7,
+  "dependencies": {
+    "A25.lineThin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A25.farCorner": [],
+    "A25.sides": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A25.unbounded": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A25.medianLine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A25.intervalCoordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A25.medianGrid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -2,15 +2,17 @@
 
 Run at the repo root with LEAN=/path/to/lean python tools/research_editions.py.
 Requires Lean 4.36.0, Python 3.11, ReportLab, PyMuPDF and DejaVu fonts.
-F15 reuses the historical print and EPUB editions. F16 is a snapshot.
+F15 reuses the historical print and EPUB editions. F16 uses its audited authoring draft.
 """
 from pathlib import Path
+from research_proofs import proof_index
 from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
 import csv
 import hashlib
 import io
+import json
 import math
 import os
 import re
@@ -95,19 +97,27 @@ def source(code):
     dest.mkdir(exist_ok=True)
     target = dest / (code+".lean")
     canonical = ROOT / "MathBooks/Research" / target.name
-    if code != "F16" and canonical.exists():
+    if code == "F16":
+        draft = LIB / code / "draft"
+        record = json.loads((draft / "edition.json").read_text(encoding="utf-8"))
+        for path in ("proofs/F16.lean", "print/F16.pdf", "F16.epub"):
+            if hashlib.sha256((draft / path).read_bytes()).hexdigest() != record["sha256"][path]:
+                raise ValueError(f"Rebuild the F16 authoring draft before copying {path}")
+        canonical = draft / "proofs" / target.name
+    if canonical.exists():
         target.write_bytes(canonical.read_bytes())
     src = target.read_text(encoding="utf-8")
     return dest, src, verify(code, target, src)
 
 
 def parse(code, src):
-    parts = [{"title":"Opening question", "text":[], "lean":[]}]
+    parts = [{"title":"Opening question", "text":[], "lean":[], "flow":[]}]
     title = catalog[code]["title"]
     for i, block in enumerate(re.split(r"/-!(.*?)-/", src, flags=re.S)):
         if i % 2 == 0:
             if block.strip():
                 parts[-1]["lean"].append(block.strip("\n"))
+                parts[-1]["flow"].append(("code",block.strip("\n")))
             continue
         for p in re.split(r"\n\s*\n", block.strip()):
             line = " ".join(p.split())
@@ -116,11 +126,13 @@ def parse(code, src):
             if line == "# "+title:
                 continue
             if re.match(r"^#{1,2} [0-9]+\. ",line):
-                parts.append(dict(title=line.split(" ",1)[1],text=[],lean=[]))
+                parts.append(dict(title=line.split(" ",1)[1],text=[],lean=[],flow=[]))
             elif line.startswith("#"):
                 parts[-1]["text"].append(("heading",line.lstrip("# ")))
+                parts[-1]["flow"].append(parts[-1]["text"][-1])
             else:
                 parts[-1]["text"].append(("p",line))
+                parts[-1]["flow"].append(parts[-1]["text"][-1])
     assert all(part["text"] for part in parts) and len(parts)>1
     return parts
 
@@ -266,7 +278,7 @@ def print_book(code,parts,n,out):
         for i,part in enumerate(parts):
             label(c,M,y,part["title"],min(9.8,290*10/pdfmetrics.stringWidth(part["title"],"UI",10)),"UI",ink)
             for section,x in (("r",W-M-54),("c",W-M)):
-                dest=section+str(i)
+                dest=(section if part["lean"] else "r")+str(i)
                 if final:
                     label(c,x,y,str(positions[dest]),10,"Label",sea,True)
                     c.linkRect("",dest,(x-24,y-5,x+5,y+13),relative=0,thickness=0)
@@ -274,7 +286,7 @@ def print_book(code,parts,n,out):
             y-=18 if len(parts)>10 else 32
         y-=13
         for s in [
-            "Read the English chapters in sequence. The two columns above open the explanation and the corresponding Lean listing. Each listing continues the same source file.",
+            "The first column opens the text and the second jumps to its first Lean block. Proofs appear in reading order, as in the checked source file.",
             f"This draft contains {n} checked theorem and lemma declarations. The separate axiom report records their dependencies. The checks concern the displayed formal statements. The text identifies any broader mathematical context.",
             f"The complete edition is planned for {catalog[code]['pages']} pages. This working copy contains the chapters listed above."]:
             p=para(s,9.6,13.1,"Text",muted)
@@ -311,32 +323,30 @@ def print_book(code,parts,n,out):
                 y-=22
             mark("r"+str(i),part["title"])
             y=write(para(escape(part["title"]),19,24,"Text",sea),y,100)
-            for kind,t in part["text"]:
+            font=7.8
+            dx=pdfmetrics.stringWidth("a","Code",font)
+            first=True
+            for kind,t in part["flow"]:
                 if kind=="heading":
                     if y<155:
                         y=nextpage()
                     y=write(para(inline(t),12,16,"Label",ink),y-6,62)
-                else:
+                    continue
+                if kind=="p":
                     y=write(para(inline(t),11.15,16.3),y)
-
-        section="LEAN 4    /    SOURCE"
-        y=nextpage()
-        font=7.8
-        dx=pdfmetrics.stringWidth("a","Code",font)
-        for i,part in enumerate(parts):
-            if y<170:
-                y=nextpage()
-            if i:
-                y-=10
-            mark("c"+str(i),"Lean · "+part["title"])
-            y=write(para(escape(part["title"]),13,17,"Label",sea),y,36)
-            for block in part["lean"]:
+                    continue
+                block=t
                 for chunk in block.split("\n\n"):
                     lines=chunk.splitlines()
                     if not lines:
                         continue
                     if y-11.3*len(lines)<53 and (len(lines)<32 or y<155):
                         y=nextpage()
+                    if first:
+                        if y<66:
+                            y=nextpage()
+                        mark("c"+str(i),"Lean · "+part["title"])
+                        first=False
                     for line in lines:
                         if y<66:
                             y=nextpage()
@@ -350,19 +360,16 @@ def print_book(code,parts,n,out):
                             f="UI" if token[0] in ("⦃","⦄") else "Code"
                             label(c,M+token.start()*dx,y,token[0],font,f,sea if tag else ink)
                     y-=6
+            if first:
+                # A reading-only chapter has no Lean destination.
+                assert not part["lean"]
+                positions["c"+str(i)]=positions["r"+str(i)]
         c.showPage();c.save()
     with fitz.open(out) as pdf:
         assert len(pdf[1].get_links())==len(parts)*2
-        boundary=positions["c0"]-1
-        def extract(lo,hi):
-            return normalized("".join(pdf[j].get_text(clip=fitz.Rect(40,43,W-40,H-42))
-                                      for j in range(lo,hi)))
-        prose, listing = extract(2,boundary), extract(boundary,len(pdf))
-        for part in parts:
-            for _,t in part["text"]:
-                assert normalized(t) in prose,(code,"Missing text",t[:64])
-            for block in part["lean"]:
-                assert normalized(block) in listing,(code,"Missing code",block[:64])
+        full=normalized("".join(p.get_text(clip=fitz.Rect(40,43,W-40,H-42)) for p in list(pdf)[2:]))
+        expected=normalized("".join(part["title"]+"".join(t for _,t in part["flow"]) for part in parts))
+        assert full==expected,(code,"Print order/content mismatch",len(full),len(expected))
         for p in pdf:
             for w in p.get_text("words"):
                 assert w[2] <= W-24 and w[0]>=24,(code,p.number,w)
@@ -384,25 +391,20 @@ def digital(code,parts,n,pdf,target):
     links=[]
     for idx,part in enumerate(parts):
         name=escape(part["title"])
-        links.append(f'<li><a href="r{idx}.xhtml">{name}</a> · <a href="c{idx}.xhtml">Lean</a></li>')
+        links.append(f'<li><a href="r{idx}.xhtml">{name}</a></li>')
     page("toc","Contents",f"""<h1>{title}</h1>
 <p>{code} · Working edition · {n} checked declarations</p>
 <p>{escape(notes[code])}</p>
 <nav epub:type="toc" id="contents"><h2>Contents</h2><ol>{''.join(links)}</ol></nav>
-<p>Read the English text in order or open each chapter’s Lean listing.
+<p>The English arguments and Lean proofs follow the same order as in the source file.
 The formal results have the scope of their stated hypotheses.</p>""")
     for i,part in enumerate(parts):
         name=escape(part["title"])
         article="".join(f"<h2>{inline(t,True)}</h2>" if k=="heading"
-            else f"<p>{inline(t,True)}</p>" for k,t in part["text"])
-        page("r"+str(i),part["title"],f"""<p class="mark">{code} · Reading</p>
-<h1>{name}</h1>{article}<p><a href="c{i}.xhtml">Read the Lean proofs</a>
- · <a href="toc.xhtml">Contents</a></p>""")
-    for i,part in enumerate(parts):
-        blocks="".join("<pre><code>"+escape(block)+"</code></pre>" for block in part["lean"])
-        page("c"+str(i),"Lean · "+part["title"],f"""<p class="mark">{code} · Lean 4.36.0</p>
-<h1>{escape(part['title'])}</h1><p><a href="r{i}.xhtml">Return to the text</a></p>
-{blocks}<p><a href="toc.xhtml">Contents</a></p>""")
+            else "<pre><code>"+escape(t)+"</code></pre>" if k=="code"
+            else f"<p>{inline(t,True)}</p>" for k,t in part["flow"])
+        page("r"+str(i),part["title"],f"""<p class="mark">{code} · Reading with Lean 4</p>
+<h1>{name}</h1>{article}<p><a href="toc.xhtml">Contents</a></p>""")
     manifest=[]
     for k in entries:
         nav=' properties="nav"' if k=="toc" else ""
@@ -449,8 +451,9 @@ padding-left:.6em;line-height:1.4;font-size:.85em}li{margin-bottom:.6em}"""
             article=ET.fromstring(z.read(f"EPUB/r{i}.xhtml"))
             contents=normalized("".join(article.itertext()))
             assert all(normalized(t) in contents for _,t in part["text"])
-            tree=ET.fromstring(z.read(f"EPUB/c{i}.xhtml"))
-            assert [e.text for e in tree.findall(".//{*}code")]==part["lean"]
+            assert [e.text for e in article.findall(".//{*}code")]==part["lean"]
+            nodes=list(article.find("{*}body"))[2:-1]
+            assert [normalized("".join(e.itertext())) for e in nodes]==[normalized(t) for _,t in part["flow"]]
 
 
 def index():
@@ -477,9 +480,12 @@ def index():
             n=re.search(r"Checked declarations: (\d+)",t)[1]
         summary.append((code,pages,n))
     bycode={code:(pages,n) for code,pages,n in summary}
+    records=[f"[{p.stem.removesuffix('-progress')} working notes]({p.name})"
+             for p in sorted(DIR.glob("*-progress.md"))]
     rows=["# Research mathematics", "",
           "[Source catalogue](volumes.csv) · [Reading paths](../../library/PATHS.md) · "
           "[Rebuild the working editions](../../tools/research_editions.py)", "",
+          *([" · ".join(records),""] if records else []),
           f"The catalogue lists {len(catalog)} subjects in reading order. "
           f"{len(summary)} have English working copies in this directory. "
           "PDF page counts are measured from the files. The target column is the planned length. "
@@ -514,25 +520,36 @@ def build(code):
                 "The Verso text covers the mathematical laboratories. Historical attributions "
                 "are outside the scope of the Lean checks. "
                 "[Editorial and source notes](../../../library/06-research/foundations/F15/draft/README.md).")
+    elif code=="F16":
+        draft = LIB / code / "draft"
+        pdf.write_bytes((draft / "print" / pdf.name).read_bytes())
+        epub.write_bytes((draft / epub.name).read_bytes())
+        origin=(notes[code]+" The remaining parts develop fine measures, direct limits, "
+                "generic ultrapowers, finite partitions, extenders, elementary hulls and ideal games.\n\n"
+                "The expanded working edition in [#58](https://github.com/AItoBit/math-books/pull/58) "
+                "has reached its PDF target. Some arguments about classes, forcing and ordinal "
+                "arithmetic still have partial formalizations.\n\n"
+                "[Authoring source and build](../../../library/06-research/foundations/F16/draft/) · "
+                "[Solved exercises](../../../library/06-research/foundations/F16/draft/practice.md) · "
+                "[Argument coverage](../../../library/06-research/foundations/F16/draft/proof-index.md) · "
+                "[Page map and digests](../../../library/06-research/foundations/F16/draft/edition.json)")
+        titles = re.findall(r"^# (.+)$", src, re.M)
+        origin+="\n\n## Inside this edition\n\n- Opening question\n"
+        origin+="\n".join("- "+title for title in titles[1:])
     else:
         parts=parse(code,src)
         print_book(code,parts,n,pdf)
         digital(code,parts,n,pdf,epub)
         origin=notes[code]+"\n\n"
-        if code=="F16":
-            origin+=("This is a reading snapshot of [the draft in PR 52]"
-                     "(https://github.com/AItoBit/math-books/pull/52) at "
-                     "[5cbd1eb](https://github.com/AItoBit/math-books/commit/5cbd1eb842a344977bf56229a9c70cc2b41dc4a7). "
-                     "The development distinguishes formal conditional results from set-theoretic arguments in prose.")
-        else:
-            origin+=f"[Authoring source](../../../MathBooks/Research/{code}.lean). "
-            origin+="The PDF and EPUB put the English chapters first and collect the corresponding Lean listings at the end."
+        origin+=f"[Authoring source](../../../MathBooks/Research/{code}.lean). "
+        origin+="The PDF and EPUB interleave the explanation and the full Lean listings in source order."
         origin+="\n\n## Inside this edition\n\n"+"\n".join("- "+p["title"] for p in parts)
     with fitz.open(pdf) as doc:
         count=len(doc)
+    assert proof_index(dest,write=True)==n
     page=f"""# {code} · {catalog[code]['title']}
 
-[PDF]({code}.pdf) · [EPUB]({code}.epub) · [Lean 4 with Verso]({code}.lean) · [Axiom report](axioms.txt) · [Research library](../)
+[PDF]({code}.pdf) · [EPUB]({code}.epub) · [Lean 4 with Verso]({code}.lean) · [Proof index](proofs.md) · [Axiom report](axioms.txt) · [Research library](../)
 
 **Working edition** · {count} PDF pages · {catalog[code]['pages']} planned pages · {n} checked declarations
 
@@ -553,6 +570,10 @@ The adjacent report records the source digest and the axiom dependencies of ever
 
 
 if __name__=="__main__":
+    if not __debug__:
+        raise RuntimeError("Run edition checks without Python optimization")
     for code in (sys.argv[1:] or ["F15",*notes]):
+        if code not in {"F15", *notes}:
+            raise ValueError(f"Use the volume's own authoring build for {code}")
         build(code)
     index()

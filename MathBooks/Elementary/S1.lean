@@ -228,4 +228,124 @@ example : 2 < 10 - (2 : Nat) ∧ 5 = 10 - (5 : Nat) ∧
     10 - (8 : Nat) < 8 := by
   decide
 
+/-!
+# Every loose stick has a place
+
+## Taking all the bundles you can
+
+Start with 58 sticks. Take ten at a time: after five bundles, eight
+sticks are still loose. There are too few left to make a sixth
+bundle. Write 58 as five tens and eight ones.
+
+For any count, the **quotient by ten** is the number of full bundles
+made when we take all the tens we can. The **remainder after division
+by ten** is the number of loose sticks. It is always smaller than ten.
+Lean writes these two operations as `n / 10` and `n % 10`.
+
+**Why the count is recovered.** As each bundle is made, ten sticks
+move from the loose pile into a bundle. When the process stops, every
+stick is either in one of the full bundles or among the leftovers.
+Returning all the bundled sticks and the leftovers to the tray gives
+the original count. In Lean, the division algorithm for natural
+numbers gives the equation. The remainder bound says the loose pile
+cannot fill a further bundle.
+-/
+
+theorem bundle_quotient_remainder (n : Nat) :
+    bundled (n / 10) (n % 10) = n ∧ n % 10 < 10 := by
+  refine ⟨?_, Nat.mod_lt n (by decide)⟩
+  exact Nat.div_add_mod n 10
+
+theorem bundle_fifty_eight :
+    58 / (10 : Nat) = 5 ∧ 58 % (10 : Nat) = 8 := by
+  decide
+
+/-!
+## Why the digits are forced
+
+A tray contains four bundles and three loose sticks. Could it also
+contain three bundles and thirteen loose sticks? The counts agree,
+but the second report has more than nine loose sticks. Regrouping the
+extra ten leaves four bundles and three loose sticks again.
+
+**Theorem.** When both reports leave fewer than ten loose sticks,
+equal totals force both the bundle counts and the loose counts to
+agree.
+
+**Proof.** Suppose one report names fewer bundles than the other.
+By the comparison rule it must describe a strictly smaller total,
+even if it has more loose sticks. This contradicts equality. The
+same argument excludes more bundles. Hence the bundle counts are the
+same. Remove the same bundled count from each total. The two loose
+counts are then equal.
+-/
+
+theorem bundle_digits_unique {a b x y : Nat} (hx : x < 10) (hy : y < 10)
+    (same : bundled a x = bundled b y) : a = b ∧ x = y := by
+  have eqTens : a = b := by
+    by_cases hab : a < b
+    · have ltCount := fewer_tens (y := y) hab hx
+      omega
+    · by_cases hba : b < a
+      · have ltCount := fewer_tens (y := x) hba hy
+        omega
+      · omega
+  subst b
+  unfold bundled at same
+  exact ⟨rfl, Nat.add_left_cancel same⟩
+
+/-!
+## A boundary check at one hundred
+
+**Question.** A child writes “10 tens, zero ones” for 100. Another
+child says that the tens digit cannot be 10. Can both children be
+right?
+
+**Solution.** Yes. There are ten full bundles of ten and no leftovers.
+The bundle count is 10, which takes two digits to write. To display
+the number with three places, group the ten bundles into a hundred.
+Every number below 100 needs at most nine full bundles. If such a
+number had ten or more bundles, its bundled sticks alone would
+already reach 100. The leftover sticks could only add to that count.
+-/
+
+theorem tens_below_hundred (n : Nat) (hn : n < 100) : n / 10 < 10 := by
+  have recovered := (bundle_quotient_remainder n).1
+  unfold bundled at recovered
+  omega
+
+theorem bundle_one_hundred :
+    100 / (10 : Nat) = 10 ∧ 100 % (10 : Nat) = 0 ∧ bundled 10 0 = 100 := by
+  decide
+
+/-!
+## Practice with reports
+
+**1. A zero in the ones place.** A note says “six full bundles and
+no loose sticks.” Write the total and then find the quotient and
+remainder. Explain why 6 would be the wrong numeral for that total.
+
+**Solution.** Each bundle contains ten sticks. The total is sixty.
+Sixty divided into tens gives six full groups and nothing left.
+The numeral 6 represents just six loose sticks.
+
+**2. A report that needs regrouping.** Two trays are supposed to have
+the same number of sticks. One label says “two full bundles and
+fourteen loose sticks.” The other says “three full bundles and four
+loose sticks.” Which label records the count after all the tens have
+been made?
+
+**Solution.** The totals agree because ten of the loose sticks in the
+first tray can become a new bundle. The second label is the one that
+describes the fully bundled tray. Four loose sticks do not make ten.
+-/
+
+theorem sixty_report :
+    bundled 6 0 = 60 ∧ 60 / (10 : Nat) = 6 ∧ 60 % (10 : Nat) = 0 ∧ 6 ≠ 60 := by
+  decide
+
+theorem regroup_fourteen :
+    bundled 2 14 = bundled 3 4 ∧ 4 < (10 : Nat) := by
+  exact ⟨regroup 2 4, by decide⟩
+
 end MathBooks.NumbersTo100

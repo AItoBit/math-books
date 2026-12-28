@@ -1,0 +1,23 @@
+{
+  "code": "A26",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 10,
+  "chapters": 3,
+  "starts": {
+    "Representations of Finite Groups of Lie Type": 3,
+    "1. The action of a unipotent matrix": 4,
+    "2. A second generator": 6,
+    "3. The subspace of zero mass": 9
+  },
+  "pdf_internal_links": 13,
+  "solved_exercises": 3,
+  "lean_theorems": 6,
+  "sha256": {
+    "A26.lean": "081f7a0aa0b265af88bf00fe39b109dc284f7e9c0373806ab2ea2aac49d39a6f",
+    "audit.json": "a1c1d9cacce4a9ea45c71a70dc604ead2df050d7ea09452aef54a0ff2d589e8f",
+    "A26.pdf": "c08af8fc877140970d0007b75c0f51676a8c530f4a54fb8a651bf4f076863641",
+    "A26.epub": "3f7534a627ab4306bca97c223be1ee6fb5601c25a527505e11b113ada7a7435c",
+    "A26.html": "b47b5ac895210a7b909782d2f073e318d3f14aa0d33db57cf6d56cf1d51c2026"
+  }
+}

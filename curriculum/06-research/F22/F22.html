@@ -1,0 +1,241 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>F22 &#183; Proof Mining &#183; Draft</title><style>
+body{font:1.13em/1.65 Georgia,serif;max-width:42em;margin:0 auto;padding:1em 4% 3em;color:#142e41;background:#fffcf6}
+h1{font-size:2em;line-height:1.15;letter-spacing:-.02em;margin:1.6em 0 .9em}
+h2,nav,summary,.meta{font-family:system-ui,sans-serif;color:#00685e}
+h2{margin:2em 0 .4em;font-size:1.2em;line-height:1.3}
+h1,h2,summary{break-after:avoid}
+a{color:#00685e;text-underline-offset:.18em}
+p{margin:.76em 0;orphans:2;widows:2}
+strong{color:#943b20}
+nav ol{padding:0;list-style:none}
+nav li{border-bottom:1px solid #cadbd7;padding:.46em 0}
+pre{font:.81em/1.5 monospace;padding:.95em;background:#eaf5f3;color:#112e40;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.meta,summary{font-size:.75em;letter-spacing:.065em;font-weight:bold}
+section{padding-top:1em;border-top:1px solid #adcac8}
+summary{cursor:pointer}
+details{margin:1em 0;padding:.5em .8em;border-left:.25em solid #88bdb5;background:#eaf5f3}
+details pre{padding:0}
+.end{margin:3em 0 1em;border-top:1px solid #adcac8;padding-top:.6em;font:.9em/1.4 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){body{background:#132e41;color:#edf5f6}h2,a,.meta,summary{color:#89dbce}strong{color:#f4b476}details,pre{color:#edf5f6;background:#203f54}}
+</style></head><body><nav id="contents"><p class="meta">F22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Proof Mining</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. The last change</a></li><li><a href="#part2">2. Trading a tail for a window</a></li><li><a href="#part3">3. Extracting a program</a></li><li><a href="#part4">4. A coarser instrument</a></li><li><a href="#part5">5. Making two clocks agree</a></li></ol></nav><section id="part0"><p class="meta">F22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Proof Mining</h1>
+<p>Imagine receiving a stream of natural numbers from a laboratory. The readings never rise. The engineer wants to switch off the recorder as soon as the last change has occurred. What information would justify pressing the button?</p>
+<p>Proof mining studies how to recover quantitative information from arguments. Our test case turns on the order in which an observer and an experimenter make their choices. Keep a pencil beside you and draw a vertical stroke whenever a choice is made. Moving one stroke across another can change the problem completely.</p>
+<p>We count zero among the natural numbers. We use ordinary inequalities, including equality at both ends of an interval. A sequence is a function on the natural numbers. Each claim is followed by a machine proof, which can be skipped on a first reading.</p>
+<h2>Lean preamble</h2>
+<pre><code>import Std
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option warningAsError true
+
+namespace F22</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part1">Next &#8594;</a></div></section><section id="part1"><p class="meta">F22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>1. The last change</h1>
+<p>Call a sequence falling when any later value is at most any earlier value. A permanent certificate at time n says that all readings from n onward equal the reading at n. Our first family of experiments has a single control parameter b. The instrument shows one through time b and zero thereafter.</p>
+<pre><code>def Falling (f : Nat → Nat) : Prop :=
+  ∀ i j, i ≤ j → f j ≤ f i
+
+def Permanent (f : Nat → Nat) (n : Nat) : Prop :=
+  ∀ j, n ≤ j → f j = f n
+
+def delay (b i : Nat) : Nat := if i ≤ b then 1 else 0</code></pre>
+<p><strong>Example 1.1 · A movable drop.</strong> For every b the delayed sequence falls, starts at one and has a permanent certificate at b plus one.</p>
+<p><strong>Proof.</strong> When the later index is at most b, both indices display one. Otherwise the later value is zero and cannot exceed the earlier reading. Zero as an index is always on the first side. Every index from b plus one onward is on the second side.</p>
+<pre><code>theorem movable (b : Nat) :
+    Falling (delay b) ∧ delay b 0 = 1 ∧ Permanent (delay b) (b+1) := by
+  refine ⟨?_, by simp [delay], ?_⟩
+  · intro i j h
+    unfold delay
+    split &lt;;&gt; split &lt;;&gt; omega
+  · intro j h
+    simp [delay, show ¬ j ≤ b by omega]</code></pre>
+<p><strong>Exercise 1.2 · The quantifier trap.</strong> Given any proposed bound b, produce a falling sequence starting at one for which no time at most b carries a permanent certificate. Allow the observer to inspect the entire sequence before selecting that time.</p>
+<p><strong>Solution.</strong> Choose the delay equal to the proposed bound. Every permitted choice n still displays one. Challenge its certificate with the same later index b plus one, regardless of n. The certificate equates zero with one. The failure therefore persists even with perfect hindsight.</p>
+<pre><code>theorem defeat (b : Nat) :
+    ∃ f, Falling f ∧ f 0 = 1 ∧ ∀ n, n ≤ b → ¬ Permanent f n := by
+  obtain ⟨hf, h0, _⟩ := movable b
+  refine ⟨delay b, hf, h0, ?_⟩
+  intro n hn cert
+  have h := cert (b+1) (by omega)
+  simp [delay, hn] at h</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part2">Next &#8594;</a></div></section><section id="part2"><p class="meta">F22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>2. Trading a tail for a window</h1>
+<p>Instead of asking when the recording can stop forever, let the engineer specify a test. For any starting time n the engineer chooses a duration g n. We must find a time n for which every reading from n through n plus g n agrees with the first. The function g is given before we nominate n. It need not be increasing or bounded. This finite challenge is called metastability here.</p>
+<p>Picture two hands moving along the recording. The left hand holds a candidate start. The right hand reaches out by the requested duration. If the window fails, slide the left hand to the old position of the right hand and try again. Define the walk from a by recording successive positions of the left hand. The walk is indexed by test number, starting at zero.</p>
+<pre><code>def Quiet (f g : Nat → Nat) (n : Nat) : Prop :=
+  ∀ i, n ≤ i → i ≤ n + g n → f i = f n
+
+def walk (g : Nat → Nat) (a : Nat) : Nat → Nat
+  | 0 =&gt; a
+  | k+1 =&gt; walk g a k + g (walk g a k)</code></pre>
+<p><strong>Lemma 2.1 · Two observations.</strong> For a falling sequence f, the window at n is quiet exactly when its endpoints have equal readings.</p>
+<p><strong>Proof.</strong> If it is quiet, apply the definition at the right endpoint. Conversely take an index in the interval. Its reading lies below or at the first reading and above or at the last one. When the bounds coincide there is only one possible value. This is the step that permits a cheap test even for a very long window.</p>
+<pre><code>theorem endpoints {f : Nat → Nat} (h : Falling f) (g : Nat → Nat)
+    (n : Nat) : Quiet f g n ↔ f (n + g n) = f n := by
+  constructor
+  · intro q
+    exact q _ (by omega) (by omega)
+  · intro eq i lo hi
+    have := h n i lo
+    have := h i _ hi
+    omega</code></pre>
+<p><strong>Theorem 2.2 · A budget for failed tests.</strong> Suppose f falls and its reading at a is at most b. For every duration rule g, some test with index at most b on the walk from a is quiet.</p>
+<p><strong>Proof.</strong> Induct on the budget with the start still free. At budget zero the first reading is zero. The right endpoint cannot be lower, so the first test succeeds. At budget b plus one compare the endpoints. Equality finishes at test zero. Otherwise the right reading is strictly lower, hence at most b. Start the induction there. To avoid any implicit change of indexing, we prove within this step that the restarted walk at index k is the original walk at index k plus one. At zero both positions are the first right endpoint. Advancing equal positions by the same duration preserves equality. Thus the successful test supplied by induction costs just one more test in the original numbering.</p>
+<pre><code>theorem budget {f : Nat → Nat} (h : Falling f) (g : Nat → Nat)
+    (b a : Nat) (bound : f a ≤ b) :
+    ∃ k, k ≤ b ∧ Quiet f g (walk g a k) := by
+  induction b generalizing a with
+  | zero =&gt;
+    refine ⟨0, Nat.le_refl _, (endpoints h g a).mpr ?_⟩
+    have := h a (a + g a) (by omega)
+    omega
+  | succ b ih =&gt;
+    by_cases e : f (a + g a) = f a
+    · exact ⟨0, Nat.zero_le _, (endpoints h g a).mpr e⟩
+    have := h a (a + g a) (by omega)
+    obtain ⟨k, hk, q⟩ := ih (a + g a) (by omega)
+    have shift (j : Nat) : walk g (a + g a) j = walk g a (j+1) := by
+      induction j with
+      | zero =&gt; rfl
+      | succ j hj =&gt;
+        change walk g (a + g a) j + g (walk g (a + g a) j) =
+          walk g a (j+1) + g (walk g a (j+1))
+        rw [hj]
+    exact ⟨k+1, by omega, shift k ▸ q⟩</code></pre>
+<p><strong>Exercise 2.3 · The price of a long test.</strong> Suppose every duration is at most L. Under the hypotheses of Theorem 2.2 give a quiet start between a and a plus b times L, including both ends.</p>
+<p><strong>Solution.</strong> The walk begins at a. At each step its position increases by a nonnegative amount at most L. Induction therefore places the kth position between a and a plus k times L. Choose the successful index from the theorem and enlarge its upper bound using the nonnegativity of L. The estimate concerns clock time, whereas the theorem counted failures.</p>
+<pre><code>theorem elapsed {f g : Nat → Nat} (h : Falling f) (L b a : Nat)
+    (duration : ∀ n, g n ≤ L) (bound : f a ≤ b) :
+    ∃ n, a ≤ n ∧ n ≤ a + b * L ∧ Quiet f g n := by
+  have pos (k : Nat) : a ≤ walk g a k ∧ walk g a k ≤ a + k * L := by
+    induction k with
+    | zero =&gt; simp [walk]
+    | succ k ih =&gt;
+      have := duration (walk g a k)
+      rw [walk, Nat.succ_mul]
+      omega
+  obtain ⟨k, hk, q⟩ := budget h g b a bound
+  exact ⟨_, (pos k).1, Nat.le_trans (pos k).2
+    (Nat.add_le_add_left (Nat.mul_le_mul_right L hk) a), q⟩</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part3">Next &#8594;</a></div></section><section id="part3"><p class="meta">F22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>3. Extracting a program</h1>
+<p>The existence statement lives in the logical part of Lean. To run a search we specify a function returning data, then prove a contract for it. Give it fuel for b failed tests. When fuel reaches zero the program returns the current start without consulting the instrument. That line deserves scrutiny. It is the only branch that can return a position without evidence from two measurements.</p>
+<pre><code>def locate (f g : Nat → Nat) (a : Nat) : Nat → Nat
+  | 0 =&gt; a
+  | b+1 =&gt; if f (a + g a) = f a then a else locate f g (a + g a) b</code></pre>
+<p><strong>Theorem 3.1 · Safety of the unchecked return.</strong> For falling f, any rule g and any initial reading at most the fuel, the position returned by locate is quiet.</p>
+<p><strong>Proof.</strong> Keep the inequality between the reading and the fuel as the induction invariant. At zero fuel the reading must vanish. Fallingness forces the value at the far endpoint to vanish too. With positive fuel a successful comparison justifies the return by Lemma 2.1. A failed comparison consumes one unit of fuel and reduces the reading by at least one, so the recursive call satisfies the same invariant. Its return is safe by induction.</p>
+<pre><code>theorem safe {f : Nat → Nat} (h : Falling f) (g : Nat → Nat)
+    (a b : Nat) (bound : f a ≤ b) : Quiet f g (locate f g a b) := by
+  induction b generalizing a with
+  | zero =&gt;
+    have := h a (a + g a) (by omega)
+    exact (endpoints h g a).mpr (by omega)
+  | succ b ih =&gt;
+    rw [locate]
+    split
+    · exact (endpoints h g a).mpr (by assumption)
+    · have := h a (a + g a) (by omega)
+      exact ih _ (by omega)</code></pre>
+<p><strong>Exercise 3.2 · A sharp failure.</strong> For each b, find a falling input starting at b plus one on which fuel b fails with unit durations. Show that the very next unit window succeeds.</p>
+<p><strong>Solution.</strong> Use a staircase, subtracting the time from b plus one with subtraction truncated at zero. At every start up to b the next reading is one smaller. More precisely, with r units left at position n and n plus r equal to b, the program returns b. For r zero this follows from the invariant. Otherwise the failed comparison advances n and decreases r, preserving the sum. At b the readings are one and zero. At b plus one and thereafter they are zero.</p>
+<pre><code>theorem tight (b : Nat) :
+    ∃ f, Falling f ∧ f 0 = b+1 ∧ locate f (fun _ =&gt; 1) 0 b = b ∧
+      ¬ Quiet f (fun _ =&gt; 1) (locate f (fun _ =&gt; 1) 0 b) ∧
+      Quiet f (fun _ =&gt; 1) (b+1) := by
+  let f := fun n : Nat =&gt; b+1-n
+  have h : Falling f := by intro i j hij; unfold f; omega
+  have run (r n : Nat) (e : n+r = b) :
+      locate f (fun _ =&gt; 1) n r = b := by
+    induction r generalizing n with
+    | zero =&gt; exact e
+    | succ r ih =&gt;
+      rw [locate, ite_eq_right (show f (n+1) ≠ f n by unfold f; omega)]
+      exact ih _ (by omega)
+  refine ⟨f,h,rfl,run b 0 (by omega),?_,?_⟩
+  · rw [run b 0 (by omega), endpoints h]
+    unfold f
+    omega
+  · rw [endpoints h]
+    unfold f
+    omega</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part4">Next &#8594;</a></div></section><section id="part4"><p class="meta">F22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>4. A coarser instrument</h1>
+<p>The budget in Chapter 2 pays for every single decrease. Suppose now that the instrument reports millimeters and our tolerance is ten millimeters. A sequence may spend many tests dropping just one millimeter at a time. Can we pay in units of tolerance without making any assumption about when those drops occur?</p>
+<p>Choose a positive integer d. Divide readings into bins by taking the quotient on division by d. The desired conclusion for a window is that the first reading exceeds each later reading by strictly less than d. We will avoid truncated subtraction by adding d to the later reading.</p>
+<p><strong>Lemma 4.1 · Recovering resolution.</strong> If natural numbers x and y have the same quotient on division by positive d, then x is strictly less than y plus d.</p>
+<p><strong>Proof.</strong> Write x as d times its quotient plus its remainder, and do the same for y. Replace the quotient for x by the one for y. The remainder of x is strictly below d, and the remainder of y is nonnegative. Adding the common multiple gives the required strict inequality.</p>
+<pre><code>theorem resolution (x y d : Nat) (hd : 0 &lt; d) (same : x/d = y/d) :
+    x &lt; y + d := by
+  have dx := Nat.mod_add_div x d
+  have dy := Nat.mod_add_div y d
+  have small := Nat.mod_lt x hd
+  rw [same] at dx
+  omega</code></pre>
+<p><strong>Theorem 4.2 · Tolerance budget.</strong> Let f fall, let d be positive and begin the walk at a with any duration rule g. There is a test of index at most the quotient of f at a by d such that, for every point i of its window starting at n, the reading at n is strictly below the reading at i plus d.</p>
+<p><strong>Proof.</strong> Replace f by its sequence of quotients. Division by a fixed positive number preserves weak order, so the quotient sequence falls. Apply the budget theorem to that sequence with its actual initial value. The walk itself uses only a and g, so no conversion of indices is needed. In the successful window each quotient equals the initial quotient of that window. Apply the resolution lemma, placing the first reading on its left.</p>
+<pre><code>theorem tolerance {f : Nat → Nat} (h : Falling f) (g : Nat → Nat)
+    (a d : Nat) (hd : 0 &lt; d) :
+    ∃ k, k ≤ f a / d ∧
+      ∀ i, walk g a k ≤ i → i ≤ walk g a k + g (walk g a k) →
+        f (walk g a k) &lt; f i + d := by
+  have bins : Falling (fun i =&gt; f i / d) := by
+    intro i j hij
+    exact Nat.div_le_div_right (h i j hij)
+  obtain ⟨k, hk, q⟩ := budget bins g (f a / d) a (Nat.le_refl _)
+  refine ⟨k, hk, ?_⟩
+  intro i lo hi
+  exact resolution _ _ _ hd (q i lo hi).symm</code></pre>
+<p><strong>Exercise 4.3 · A false alarm.</strong> For every d greater than one, find two readings with a drop smaller than d that nevertheless cross a bin boundary. Explain why the search can therefore reject an acceptable pair of endpoints.</p>
+<p><strong>Solution.</strong> Choose d followed by d minus one. The drop is exactly one. The first quotient is one and the second is zero. A comparison of bins rejects the pair even though it meets the tolerance. Thus the proof extracted a sufficient test for acceptance, and optimizing the first acceptable time would be a different problem.</p>
+<pre><code>theorem alarm (d : Nat) (hd : 1 &lt; d) :
+    ∃ x y : Nat, y &lt; x ∧ x &lt; y + d ∧ x/d ≠ y/d := by
+  refine ⟨d, d-1, by omega, by omega, ?_⟩
+  rw [Nat.div_self (by omega), Nat.div_eq_of_lt (by omega)]
+  decide</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part5">Next &#8594;</a></div></section><section id="part5"><p class="meta">F22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>5. Making two clocks agree</h1>
+<p>A laboratory with two instruments needs both readings to be quiet on the very same interval. Running the search separately returns two candidate windows. If the windows are disjoint, a quiet reading on one says little about the other. Even the tempting rule of taking the later start needs justification.</p>
+<p><strong>Counterexample 5.1 · Staggered failures.</strong> With unit durations, there are two falling sequences starting at one for which locate with fuel one returns zero and one respectively, yet the first sequence fails the test at the later start.</p>
+<p><strong>Proof.</strong> Delay the first drop through time one and the second through time zero. The first instrument reads one at both zero and one, so its search returns zero. The second changes during that comparison, and its search moves to one with no fuel left. At one the first instrument still reads one, but at two it reads zero. The earlier success did not persist.</p>
+<pre><code>theorem staggered :
+    ∃ f h : Nat → Nat, Falling f ∧ Falling h ∧ f 0 = 1 ∧ h 0 = 1 ∧
+      locate f (fun _ =&gt; 1) 0 1 = 0 ∧ locate h (fun _ =&gt; 1) 0 1 = 1 ∧
+      ¬ Quiet f (fun _ =&gt; 1) 1 := by
+  obtain ⟨hf, f0, _⟩ := movable 1
+  obtain ⟨hh, h0, _⟩ := movable 0
+  refine ⟨delay 1, delay 0, hf, hh, f0, h0, rfl, rfl, ?_⟩
+  rw [endpoints hf]
+  decide</code></pre>
+<h2>A potential shared by both instruments</h2>
+<p>A potential is a numerical quantity chosen to measure the progress of a search. Here we want every failed joint test to lower the potential, independently of which instrument was responsible. Use the sum of the two readings. The hidden danger in a sum is compensation. A rise in one term could mask a fall in the other. Our hypotheses rule out precisely that behavior.</p>
+<p><strong>Lemma 5.2 · Splitting a certificate.</strong> For two falling sequences f and h, a quiet window for their sum is equivalent to a quiet window at the same start and duration for each separately.</p>
+<p><strong>Proof.</strong> Fix a point of the window. Both of its readings are bounded above by the corresponding starting readings. If either were strictly smaller, the sum would be strictly smaller too. Equality of sums thus forces the two individual equalities at that point. In the reverse direction simply add the two equalities at each point. The upper bounds are needed only for the forward argument.</p>
+<pre><code>theorem splitQuiet {f h : Nat → Nat} (hf : Falling f) (hh : Falling h)
+    (g : Nat → Nat) (n : Nat) :
+    Quiet (fun i =&gt; f i + h i) g n ↔ Quiet f g n ∧ Quiet h g n := by
+  constructor
+  · intro q
+    constructor &lt;;&gt; intro i lo hi &lt;;&gt;
+      have eq : f i + h i = f n + h n := q i lo hi
+    all_goals
+      have first := hf n i lo
+      have second := hh n i lo
+      omega
+  · rintro ⟨q,r⟩ i lo hi
+    change f i + h i = f n + h n
+    rw [q i lo hi, r i lo hi]</code></pre>
+<p><strong>Exercise 5.3 · Two duration requests.</strong> Let falling f and h be given together with possibly different duration rules g and u. Start a walk at a, taking the larger requested duration at each step. Show that by index f at a plus h at a there is a common start at which each instrument passes its own test.</p>
+<p><strong>Solution.</strong> The sum falls by addition of the two order inequalities. Apply Theorem 2.2 to this sum with the larger-duration rule and the exact initial sum as budget. Split the resulting quiet certificate by Lemma 5.2. For the first instrument each point requested by g lies within the longer interval, since g is at most the maximum. Restrict the second certificate using the corresponding bound for u. Both restrictions retain the same left endpoint.</p>
+<pre><code>theorem synchronize {f h : Nat → Nat} (hf : Falling f) (hh : Falling h)
+    (g u : Nat → Nat) (a : Nat) :
+    let v := fun n =&gt; max (g n) (u n)
+    ∃ k, k ≤ f a + h a ∧ Quiet f g (walk v a k) ∧ Quiet h u (walk v a k) := by
+  intro v
+  have fall : Falling (fun i =&gt; f i + h i) :=
+    fun i j e =&gt; Nat.add_le_add (hf i j e) (hh i j e)
+  obtain ⟨k, hk, q⟩ := budget fall v (f a + h a) a (Nat.le_refl _)
+  obtain ⟨qf,qh⟩ := (splitQuiet hf hh v _).mp q
+  refine ⟨k, hk, ?_, ?_⟩
+  · intro i lo hi
+    exact qf i lo (Nat.le_trans hi (Nat.add_le_add_left (Nat.le_max_left _ _) _))
+  · intro i lo hi
+    exact qh i lo (Nat.le_trans hi (Nat.add_le_add_left (Nat.le_max_right _ _) _))
+
+end F22</code></pre>
+<div class="end"><a href="#contents">Contents</a></div></section></body></html>

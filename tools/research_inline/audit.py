@@ -1,0 +1,45 @@
+"""Check the actual Verso source in Lean, then query every theorem in one environment."""
+from pathlib import Path
+from config import root, code as book
+import hashlib, re, subprocess, json
+
+def check(src):
+    ver = subprocess.check_output(["lean", "--version"], text=True).strip()
+    expected = (root/"lean-toolchain").read_text().strip().split(":v")[1]
+    assert f"version {expected}," in ver, ver
+    code = re.sub(r"(?s)/-!.*?-/", "", src)
+    assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|opaque|native_decide|extern)\b", code)
+    assert re.findall(r"^import (.*)$", code, re.M) == ["Std"]
+    stack, names = [], []
+    for op, identifier in re.findall(r"^(namespace|end|theorem|lemma) ([\w.]+)", code, re.M):
+        if op == "namespace":
+            stack.append(identifier)
+        elif op == "end":
+            assert stack.pop() == identifier
+        else:
+            names.append(".".join(stack + [identifier]))
+    assert names and not stack and len(set(names)) == len(names)
+    assert len(names) == len(re.findall(r"\b(?:theorem|lemma)\b",code))
+    args = ["lean", "-Ddoc.verso=true", "-DwarningAsError=true"]
+    subprocess.run(args + [book+".lean"], check=True)
+    probe = src + "\n" + "".join(f"#print axioms {name}\n" for name in names)
+    run = subprocess.run(args + ["--stdin"], input=probe, text=True, capture_output=True)
+    if run.returncode:
+        raise RuntimeError(run.stderr + run.stdout)
+    results = {}
+    for name in names:
+        hits = re.findall("^'" + re.escape(name) +
+            r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",run.stdout,re.M)
+        assert len(hits)==1, (name, hits)
+        deps = sorted(item.strip() for item in hits[0].split(",") if item.strip())
+        assert set(deps) <= {"Classical.choice", "propext", "Quot.sound"}, (name,deps)
+        results[name] = deps
+    report = {"source_sha256": hashlib.sha256(src.encode()).hexdigest(),
+              "lean": expected, "theorems":len(names), "dependencies":results}
+    Path("audit.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(f"Lean {expected} checked {len(results)} declarations")
+    Path("axioms.txt").write_text(ver+"\n"+report["source_sha256"]+f"\nChecked declarations: {len(names)}\n"+run.stdout)
+    return report
+
+if __name__ == "__main__":
+    check(Path(book+".lean").read_text())

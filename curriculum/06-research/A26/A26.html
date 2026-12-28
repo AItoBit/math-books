@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>A26 &#183; Representations of Finite Groups of Lie Type &#183; Draft</title><style>
+body{font:1.13em/1.65 Georgia,serif;max-width:42em;margin:0 auto;padding:1em 4% 3em;color:#142e41;background:#fffcf6}
+h1{font-size:2em;line-height:1.15;letter-spacing:-.02em;margin:1.6em 0 .9em}
+h2,nav,summary,.meta{font-family:system-ui,sans-serif;color:#00685e}
+h2{margin:2em 0 .4em;font-size:1.2em;line-height:1.3}
+h1,h2,summary{break-after:avoid}
+a{color:#00685e;text-underline-offset:.18em}
+p{margin:.76em 0;orphans:2;widows:2}
+strong{color:#943b20}
+nav ol{padding:0;list-style:none}
+nav li{border-bottom:1px solid #cadbd7;padding:.46em 0}
+pre{font:.81em/1.5 monospace;padding:.95em;background:#eaf5f3;color:#112e40;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.meta,summary{font-size:.75em;letter-spacing:.065em;font-weight:bold}
+section{padding-top:1em;border-top:1px solid #adcac8}
+summary{cursor:pointer}
+details{margin:1em 0;padding:.5em .8em;border-left:.25em solid #88bdb5;background:#eaf5f3}
+details pre{padding:0}
+.end{margin:3em 0 1em;border-top:1px solid #adcac8;padding-top:.6em;font:.9em/1.4 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){body{background:#132e41;color:#edf5f6}h2,a,.meta,summary{color:#89dbce}strong{color:#f4b476}details,pre{color:#edf5f6;background:#203f54}}
+</style></head><body><nav id="contents"><p class="meta">A26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Representations of Finite Groups of Lie Type</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. The action of a unipotent matrix</a></li><li><a href="#part2">2. A second generator</a></li><li><a href="#part3">3. The subspace of zero mass</a></li></ol></nav><section id="part0"><p class="meta">A26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Representations of Finite Groups of Lie Type</h1>
+<p>Start with the projective line over the field with three elements. Its points are three affine coordinates and a point at infinity. The elementary matrices that add one coordinate to another act by permutations. When we assign a coordinate to every point and let those permutations reorder the coordinates, we obtain a first model of a representation.</p>
+<h2>Lean preamble</h2>
+<pre><code>import Std
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option warningAsError true
+
+namespace A26</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part1">Next &#8594;</a></div></section><section id="part1"><p class="meta">A26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>1. The action of a unipotent matrix</h1>
+<p>Write the affine point x as the line through the vector with coordinates x and one. Write infinity for the line through the vector with coordinates one and zero. We will use only the upper triangular matrix that adds the second coordinate to the first and leaves the second unchanged. On an affine point this adds one to x, using arithmetic modulo three. It fixes infinity. In the code we name each point directly, so its action is given by four clauses.</p>
+<p>A column is an assignment of an integer to each point. Pulling a column back by a permutation means that at each point we read the old column at the moved point. Let U be the operation on columns corresponding to the given matrix. The pointwise notation is useful because we will compare columns by their value at every point.</p>
+<pre><code>inductive P1 where
+  | zero | one | two | infinity
+  deriving DecidableEq
+
+open P1
+
+def shift : P1 → P1
+  | zero =&gt; one
+  | one =&gt; two
+  | two =&gt; zero
+  | infinity =&gt; infinity
+
+abbrev Column := P1 → Int
+
+def U (w : Column) : Column := fun p =&gt; w (shift p)</code></pre>
+<p><strong>Theorem 1.1 · An element of order three.</strong> Applying U three times returns every column to itself. Neither a single application nor two applications fix every column.</p>
+<p><strong>Proof.</strong> At each of the three affine points, the shift passes through the other two and returns to the first. At infinity every shift is trivial. Thus at any point the value after three operations is the original value. To distinguish the first and second powers from the identity, use the column with a one at zero and a zero elsewhere. At zero both powers read a zero, whereas the original column reads one. The same single column witnesses both strict inequalities.</p>
+<pre><code>theorem orderThree :
+    (∀ w, U (U (U w)) = w) ∧
+      ∃ w, U w ≠ w ∧ U (U w) ≠ w := by
+  constructor
+  · intro w
+    funext p
+    cases p &lt;;&gt; rfl
+  · refine ⟨fun p =&gt; if p = zero then 1 else 0, ?_, ?_⟩
+    all_goals
+      intro h
+      have atZero : (0 : Int) = 1 := congrFun h zero
+      exact (by decide : (0 : Int) ≠ 1) atZero</code></pre>
+<p><strong>Exercise 1.2 · Fixed columns.</strong> Show that a column is fixed by U exactly when its three affine values are equal. Explain what the theorem requires at infinity.</p>
+<p><strong>Solution.</strong> Evaluating a fixed column at zero identifies the values at one and zero, and evaluating at one identifies those at two and one. For the converse check each point. At zero and one use the two equalities in reverse. At two use their composition to compare the value at zero with that at two. At infinity both sides just evaluate the same column at infinity, so no equation with an affine value is required. This describes the space fixed by the indicated element. Other matrices can impose additional conditions.</p>
+<pre><code>theorem fixed (w : Column) :
+    U w = w ↔ w zero = w one ∧ w one = w two := by
+  constructor
+  · intro h
+    exact ⟨(congrFun h zero).symm, (congrFun h one).symm⟩
+  · rintro ⟨h01,h12⟩
+    funext p
+    cases p with
+    | zero =&gt; exact h01.symm
+    | one =&gt; exact h12.symm
+    | two =&gt; exact h01.trans h12
+    | infinity =&gt; rfl</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part2">Next &#8594;</a></div></section><section id="part2"><p class="meta">A26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>2. A second generator</h1>
+<p>The first matrix fixes infinity. To move between infinity and an affine point use the determinant-one matrix that sends a coordinate pair (a,b) to the pair (-b,a). It exchanges zero and infinity. On a nonzero affine coordinate it acts as negative reciprocal. In the field with three elements, this interchanges one and two. Name that permutation turn and use V for the corresponding pullback operator.</p>
+<p>A column fixed by both U and V should be unchanged throughout the orbit that these operations generate. We can compare this expectation directly with the equations on coefficients. It matters that the second matrix joins infinity to the orbit of the first, irrespective of how it permutes the other points.</p>
+<pre><code>def turn : P1 → P1
+  | zero =&gt; infinity
+  | one =&gt; two
+  | two =&gt; one
+  | infinity =&gt; zero
+
+def V (w : Column) : Column := fun p =&gt; w (turn p)</code></pre>
+<p><strong>Theorem 2.1 · Common fixed columns.</strong> A column is fixed by both U and V exactly when it is constant on the four projective points.</p>
+<p><strong>Proof.</strong> U forces the three affine values to be equal. Evaluate V at zero. Since turn sends zero to infinity, the fixed column has equal values at infinity and zero. Choose the value at zero as the common constant. Conversely if every entry has the same value then evaluating at any moved point has that value as well. Equality at each point gives both operator equalities. This is an orbit argument carried out on four coordinates.</p>
+<pre><code>theorem commonFixed (w : Column) :
+    U w = w ∧ V w = w ↔ ∃ k : Int, ∀ p, w p = k := by
+  constructor
+  · intro h
+    obtain ⟨h01,h12⟩ := (fixed w).mp h.1
+    refine ⟨w zero, ?_⟩
+    intro p
+    cases p with
+    | zero =&gt; rfl
+    | one =&gt; exact h01.symm
+    | two =&gt; exact (h01.trans h12).symm
+    | infinity =&gt; exact congrFun h.2 zero
+  · rintro ⟨k,h⟩
+    constructor &lt;;&gt; funext p
+    · exact (h (shift p)).trans (h p).symm
+    · exact (h (turn p)).trans (h p).symm</code></pre>
+<p>We can now ask when a column splits as a common fixed column and a fluctuation having total zero. Write total for the sum of its four entries.</p>
+<pre><code>def total (w : Column) : Int := w zero + w one + w two + w infinity
+
+def Decomposes (w : Column) : Prop :=
+  ∃ (u r : Column), U u = u ∧ V u = u ∧ total r = 0 ∧
+    ∀ p, w p = u p + r p</code></pre>
+<p><strong>Exercise 2.2 · When can we subtract a mean?</strong> Show that a decomposition of this kind over the integers exists exactly when the total is an integer multiple of four.</p>
+<p><strong>Solution.</strong> In any decomposition, the common fixed column has some constant value k by the theorem. Its total is four times k. The residual contributes zero, so the total of the original is four times k. Conversely, given such a k, take the constant column k and subtract k from the original entry at each point. The constant is fixed by both operators and the residual has zero total because four copies of k were removed. Their pointwise sum recovers the original. The divisibility condition is an integral obstruction to taking a mean, even though the permutation action is defined without division.</p>
+<pre><code>theorem mean (w : Column) : Decomposes w ↔ ∃ k : Int, total w = 4*k := by
+  constructor
+  · rintro ⟨u,r,hu,hv,hr,hw⟩
+    obtain ⟨k,hk⟩ := (commonFixed u).mp ⟨hu,hv⟩
+    refine ⟨k, ?_⟩
+    simp only [total] at hr ⊢
+    simp only [hw, hk]
+    omega
+  · rintro ⟨k,hk⟩
+    refine ⟨fun _ =&gt; k, fun p =&gt; w p-k, rfl, rfl, ?_, ?_⟩
+    · simp only [total] at hk ⊢
+      omega
+    · intro p
+      change w p = k + (w p - k)
+      omega</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part3">Next &#8594;</a></div></section><section id="part3"><p class="meta">A26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>3. The subspace of zero mass</h1>
+<p>The full space of columns contains the constant direction. It also contains the columns of total zero. We can distinguish these two constructions by the transformations they respect. Constant columns are fixed pointwise. A column of total zero can move nontrivially, while remaining in the same collection.</p>
+<p>The total is a sum over all projective points. Pullback reorders that sum. This gives an invariant map from columns to integers carrying the trivial action, in which every operation acts as the identity. We verify the two generator equalities directly.</p>
+<p><strong>Proposition 3.1 · The total is preserved.</strong> The operations U and V each preserve the total of every column.</p>
+<p><strong>Proof.</strong> U cycles the first three summands and keeps the fourth. V exchanges the first and fourth and exchanges the middle two. Addition of integers is commutative and associative, so either rearrangement has the same total. Each point occurs exactly once in the original and the moved list of terms.</p>
+<pre><code>theorem totalInvariant (w : Column) :
+    total (U w) = total w ∧ total (V w) = total w := by
+  constructor &lt;;&gt; simp only [total,U,V,shift,turn] &lt;;&gt; omega</code></pre>
+<p><strong>Exercise 3.2 · An invariant collection with a moving point.</strong> Show that the zero-mass columns are carried into themselves by both generators. Exhibit one zero-mass column that is moved by both generators.</p>
+<p><strong>Solution.</strong> After applying either generator the total retains its old value, so zero remains zero. For a witness use the column taking one at zero, minus one at one, and zero at the other points. Its total is zero. Evaluating U of the column at zero reads minus one, while V at zero reads the value at infinity, which is zero. Both differ from the original value one at zero. This separates invariance of a space from invariance of each of its elements.</p>
+<pre><code>theorem zeroMassMoves :
+    (∀ w, total w = 0 → total (U w) = 0 ∧ total (V w) = 0) ∧
+    ∃ w, total w = 0 ∧ U w ≠ w ∧ V w ≠ w := by
+  constructor
+  · intro w h
+    exact ⟨(totalInvariant w).1.trans h, (totalInvariant w).2.trans h⟩
+  · let w : Column := fun p =&gt;
+      match p with
+      | zero =&gt; 1
+      | one =&gt; -1
+      | _ =&gt; 0
+    refine ⟨w,rfl,?_,?_⟩
+    · intro h
+      have h&#x27; : (-1 : Int) = 1 := congrFun h zero
+      omega
+    · intro h
+      have h&#x27; : (0 : Int) = 1 := congrFun h zero
+      omega
+
+end A26</code></pre>
+<div class="end"><a href="#contents">Contents</a></div></section></body></html>

@@ -1,0 +1,253 @@
+"""Publish the checked research manuscripts without counting them as degree courses."""
+from contextlib import contextmanager
+import csv
+import hashlib
+from html import escape
+import json
+from pathlib import Path
+import re
+import shutil
+from zipfile import ZipFile
+
+from reader_text import _listing
+
+SOURCE = "https://github.com/AItoBit/math-books/blob/main/curriculum/06-research/"
+FOLDER = Path("curriculum/06-research")
+CHAPTER = re.compile(r"^#{1,2} (\d+)\. (.+)$", re.M)
+
+
+QUESTIONS = {
+    "F17": "If changing one binary digit must change the color of a sequence, can we choose two Borel color classes?",
+    "F18": "How many rational points of bounded height can a parabola contain?",
+    "F19": "How much order can a single formula encode? Test it on a finite sample, then exchange the roles of the variables.",
+    "F20": "A machine reads one bit at a time and eventually flashes on every input. Must there be a common deadline?",
+    "F21": "A gambler chooses a strategy before the first toss. How often can the resulting fortune cross a fixed threshold?",
+    "F22": "An instrument reports a sequence of natural numbers that never increases. When can we safely stop recording?",
+    "F23": "If we swap two boxes and carry their labels along, what information must an identification preserve?",
+    "F24": "After a definition changes, which proofs can we reuse? Trace the dependencies and test the conditions on a certificate.",
+    "F25": "Why can we erase parentheses in a product of four factors? Follow both routes around the pentagon.",
+    "A12": "Which scores on pairs of points survive every simultaneous relabeling? Start with three points and two swaps.",
+}
+
+
+def catalogue(root):
+    """Discover real editions in CSV order. Ignore planning rows and empty folders."""
+    directory = root / FOLDER
+    index = (directory / "README.md").read_text(encoding="utf-8")
+    records = {}
+    for line in index.splitlines():
+        if line.startswith("| "):
+            cells = [v.strip() for v in line.strip("|").split("|")]
+            if len(cells) == 8 and cells[3].isdigit():
+                records[cells[0]] = int(cells[3])
+    result = []
+    with (directory / "volumes.csv").open(encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            code = row["code"]
+            if code not in records:
+                continue
+            if not re.fullmatch(r"[A-Z][1-9][0-9]*", code):
+                raise ValueError(f"Invalid research code {code}")
+            folder = directory / code
+            source = (folder / f"{code}.lean").read_bytes()
+            audit = (folder / "axioms.txt").read_text(encoding="utf-8")
+            count = re.search(r"Checked declarations: (\d+)", audit)
+            if (not count or not int(count[1]) or hashlib.sha256(source).hexdigest() not in audit
+                    or not (folder / "proofs.md").is_file()):
+                raise ValueError(f"Missing or stale research proof record for {code}")
+            with (folder / f"{code}.pdf").open("rb") as pdf:
+                if pdf.read(5) != b"%PDF-" or records[code] < 1:
+                    raise ValueError(f"Invalid PDF for {code}")
+            with ZipFile(folder / f"{code}.epub") as epub:
+                if epub.testzip() or epub.read("mimetype") != b"application/epub+zip":
+                    raise ValueError(f"Invalid EPUB for {code}")
+            if (folder / "edition.json").is_file():
+                info = json.loads((folder / "edition.json").read_text(encoding="utf-8"))
+                if (info["code"] != code or info["status"] != "draft" or info["pdf_pages"] != records[code]
+                        or info["target_pdf_pages"] != int(row["pages"])):
+                    raise ValueError(f"Stale research metadata for {code}")
+                for suffix in ("html", "lean", "epub", "pdf"):
+                    name = f"{code}.{suffix}"
+                    if hashlib.sha256((folder / name).read_bytes()).hexdigest() != info["sha256"][name]:
+                        raise ValueError(f"Stale research edition: {name}")
+            headings = CHAPTER.findall(source.decode("utf-8"))
+            if not headings or [int(n) for n, _ in headings] != list(range(1, len(headings)+1)):
+                raise ValueError(f"Check the chapter sequence in {code}")
+            result.append(dict(module=code, title=row["title"], short=row["title"],
+                               length=records[code], target=int(row["pages"]),
+                               proofs=int(count[1]), chapters=[title for _, title in headings]))
+    return result
+
+
+def editions(book, base):
+    code = book["module"]
+    guide = f"{base}research/{code.lower()}/"
+    root = base.removesuffix("read/") if base.endswith("/read/") else base + "../"
+    return {"Read": guide, "PDF": f"{guide}{code}.pdf",
+            "EPUB": f"{guide}{code}.epub", "Verso": f"{root}MathBooks/Research/{code}/"}
+
+
+@contextmanager
+def verso_sources(root):
+    """Extend the Lake build with the current working editions, then restore its inputs."""
+    books = catalogue(root)
+    index, config = root / "MathBooks.lean", root / "literate.toml"
+    original = {path: path.read_bytes() for path in (index, config)}
+    lean, toml = (original[p].decode("utf-8") for p in (index, config))
+    generated = {}
+    imports, entries, titles = [], [], []
+    for book in books:
+        code = book["module"]
+        module = f"MathBooks.Research.{code}"
+        data = (root / FOLDER / code / f"{code}.lean").read_bytes()
+        target = root / "MathBooks/Research" / f"{code}.lean"
+        if target.exists():
+            if target.read_bytes() != data:
+                raise ValueError(f"Conflicting sources for {module}")
+        else:
+            generated[target] = data
+        if f"import {module}\n" not in lean:
+            imports.append(f"import {module}\n")
+        if f'[modules."{module}"]' not in toml:
+            titles.append(f'[modules."{module}"]\ntitle = '+json.dumps(book["title"]+" · Draft", ensure_ascii=False))
+            entries.append(f'  "{module}",\n')
+    anchor = '"MathBooks" = [\n'
+    if toml.count(anchor) != 1:
+        raise ValueError("Cannot locate the Verso book order")
+    first = '  "MathBooks.Research.F15",\n'
+    anchor = anchor+first if anchor+first in toml else anchor
+    toml = toml.replace(anchor, anchor+"".join(entries))+"\n"+"\n\n".join(titles)+"\n"
+    changes = {index: ("".join(imports)+lean).encode(), config: toml.encode(), **generated}
+    try:
+        for path, data in changes.items():
+            if path in generated:
+                with path.open("xb") as handle:
+                    handle.write(data)
+            else:
+                path.write_bytes(data)
+        yield
+    finally:
+        for path, data in changes.items():
+            if path.exists() and path.read_bytes() == data:
+                if path in original:
+                    path.write_bytes(original[path])
+                else:
+                    path.unlink()
+
+
+def paragraphs(source):
+    """Split only at numbered Verso headings. Keep the Lean commands in place."""
+    parts = [[]]
+    for i, block in enumerate(re.split(r"/-!(.*?)-/", source, flags=re.S)):
+        if not block.strip():
+            continue
+        if i % 2 == 0:
+            parts[-1].append(_listing(block.strip("\n")))
+            continue
+        for para in re.split(r"\n\s*\n", block.strip()):
+            text = " ".join(para.split())
+            if CHAPTER.fullmatch(text):
+                parts.append([])
+            elif text.startswith("# ") and len(parts) == 1:
+                continue
+            elif text.startswith("#"):
+                parts[-1].append(f'<h2>{escape(text.lstrip("# "))}</h2>')
+            else:
+                body = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escape(text))
+                body = re.sub(r"\[([^]]+)\]\((https://[^)]+)\)", r'<a href="\2">\1</a>', body)
+                parts[-1].append(f"<p>{body}</p>")
+    return ["\n".join(part) for part in parts]
+
+
+def stage(root, out, books):
+    from library import LinkCheck, edition_link, jacket, page, research_cards, write
+    from reader_art import cover
+    for i, book in enumerate(books):
+        code = book["module"]
+        source = root / FOLDER / code
+        dest = out / "read/research" / code.lower()
+        title = escape(book["title"])
+        origin = out / "MathBooks/Research" / code / "index.html"
+        if not origin.is_file():
+            raise FileNotFoundError(f"Missing native Verso edition for {code}")
+        edition_link(origin, f"read/research/{code.lower()}/", "Read the working edition by chapter")
+        write(dest / "cover.svg", cover(book, i+1))
+        for suffix in ("epub", "lean", "pdf"):
+            name = f"{code}.{suffix}"
+            shutil.copyfile(source / name, dest / name)
+        # Retain previously published single-file editions and their URLs.
+        standalone = source / f"{code}.html"
+        if standalone.is_file():
+            shutil.copyfile(standalone, dest / standalone.name)
+            LinkCheck(dest / standalone.name)
+        intro, *chapters = paragraphs((source / (code+".lean")).read_text(encoding="utf-8"))
+        names = book["chapters"]
+        if len(chapters) != len(names) or not all(chapters):
+            raise ValueError(f"Missing chapter body in {code}")
+        note = escape(QUESTIONS.get(code, "Open the introduction for the starting problem and notation."))
+        if code == "F15":
+            note = "Read all 33 Lean laboratories here. The PDF and EPUB also include the historical readings and essays."
+        if code == "F16":
+            note = ('Can the least measurable cardinal move? Some arguments about classes, forcing and ordinals are only partly formalized. '
+                    '<a href="https://github.com/AItoBit/math-books/blob/main/library/06-research/foundations/'
+                    'F16/draft/proof-index.md">Review proof coverage</a>.')
+
+        def toc(current=0):
+            rows = []
+            for j, name in enumerate(names, 1):
+                prefix = "../" if current else ""
+                active = ' aria-current="page"' if j == current else ""
+                rows.append(f'<li><a href="{prefix}{j}/" data-page="{j}"{active}>'
+                            f'<span>{j:02}</span>{escape(name)}</a></li>')
+            return '<ol class="chapters">'+"".join(rows)+'</ol>'
+
+        def formats(prefix):
+            targets = editions(book, prefix)
+            return (f'<a href="{targets["PDF"]}">PDF</a>'
+                    f'<a href="{targets["EPUB"]}" download>EPUB</a>'
+                    f'<a href="{targets["Verso"]}">Verso</a>'
+                    f'<a href="{targets["Read"]}{code}.lean" download>Lean 4 source</a>'
+                    f'<a href="{SOURCE}{code}/proofs.md">Proof index ↗</a>')
+
+        def trail(prefix):
+            return (f'<nav class="crumbs" aria-label="Breadcrumb">'
+                    f'<a href="{prefix}?level=research">Research</a>'
+                    f'<a href="{prefix}research/{code.lower()}/">{code}</a></nav>')
+
+        heading = "Laboratories" if code == "F15" else "Chapters"
+        stats = f'{len(names)} {heading.lower()} · {book["length"]} of {book["target"]} pages · {book["proofs"]} checked declarations'
+        body = f'''<div class="book-info" data-book="{code}">
+<div class="large">{jacket(book)}</div><div class="book-main">
+<div class="byline">Research · {code} · Working draft</div>
+<h1>{title}</h1><p class="count">{stats}</p><p class="blurb">{note}</p>
+<div class="links actions"><a class="primary" href="1/">Start reading →</a></div>
+<nav class="links references" aria-label="Editions">{formats("../../")}</nav>
+<details class="preface"><summary>Introduction and notation</summary><div class="prose">{intro}</div></details>
+<h2>{heading}</h2>{toc()}</div></div>'''
+        write(dest / "index.html", page(book["title"], stats, body, "guide", trail("../../"), 2))
+        for j, (name, fragment) in enumerate(zip(names, chapters), 1):
+            prev = f'<a rel="prev" href="../{j-1}/">← Previous</a>' if j > 1 else '<a href="../">← Contents</a>'
+            nxt = (f'<a rel="next" href="../{j+1}/">Next →</a>' if j < len(names)
+                   else '<a href="../../../?level=research">Research library →</a>')
+            heading = "Laboratory" if code == "F15" else "Chapter"
+            body = f'''<div class="chapter-layout"><aside><a class="book-name" href="../">{title}</a>
+<details class="toc" open><summary>Contents</summary><nav aria-label="Chapters">{toc(j)}</nav></details></aside>
+<article data-book="{code}" data-number="{j}">
+<div class="byline">Research draft · {heading} {j} of {len(names)}</div>
+<h1>{escape(name)}</h1><nav class="links chapter-tools" aria-label="Editions">{formats("../../../")}</nav>
+<div class="prose">{fragment}</div><nav class="pager">{prev}{nxt}</nav></article></div>'''
+            write(dest / str(j) / "index.html", page(name, stats, body, "reading", trail("../../../"), 3))
+        for path in [dest / "index.html", *(dest / str(j) / "index.html" for j in range(1, len(names)+1))]:
+            LinkCheck(path)
+
+    index = out / "read/research/index.html"
+    body = f'''<div class="shelf-heading"><div>
+<h1>Research drafts</h1>
+<p>{len(books)} working editions · Page counts show current length and target.</p>
+<nav class="catalogue-links" aria-label="Research navigation">
+<a href="../?level=research">Search books and chapters</a>
+<a href="../curriculum/?level=research">All research topics</a></nav></div></div>
+<ul class="shelf">{"".join(research_cards(books, "../"))}</ul>'''
+    write(index, page("Research drafts", "Working editions from the research mathematics catalogue.",
+                      body, "library", depth=1))
+    LinkCheck(index)

@@ -1,11 +1,11 @@
 # Undergraduate mathematics
 
-The table follows the 54 titles in [volumes.csv](volumes.csv). The target is the page count of the requested edition. Available material includes 26 entries with an existing edition or related course and one four-page draft. Each linked folder gives the edition title, files, and available formats.
+The table follows the 54 titles in [volumes.csv](volumes.csv). The target is the page count of the requested edition. Available material includes 26 entries with an existing edition or related course and two chapter drafts. Each linked folder gives the edition title, files, and available formats.
 
 | Code | Title | Target pages | Available PDF pages | Status |
 | --- | --- | ---: | ---: | --- |
 | [F1](F1/) | Proofs | 363 | 4 | Chapter draft |
-| F2 | Logic | 400 | — | Pending |
+| [F2](F2/) | Logic | 400 | 2 | Chapter draft |
 | F3 | Set Theory | 350 | — | Pending |
 | F4 | Formal Mathematics | 367 | — | Pending |
 | F5 | Computability | 400 | — | Pending |

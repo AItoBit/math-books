@@ -1,0 +1,16 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2ab345e5dc198bea3a1f9514e61759448c5362eaa449bef9e8aebb41202bade8
+Checked declarations: 13
+'A12.positions' depends on axioms: [propext]
+'A12.realize' does not depend on any axioms
+'A12.shortLine' does not depend on any axioms
+'A12.coordinates' does not depend on any axioms
+'A12.actions' does not depend on any axioms
+'A12.closed' depends on axioms: [propext]
+'A12.quadratic' does not depend on any axioms
+'A12.readEntry' depends on axioms: [propext]
+'A12.correspondence' depends on axioms: [propext, Quot.sound]
+'A12.hearing' depends on axioms: [propext, Quot.sound]
+'A12.responses' depends on axioms: [propext, Quot.sound]
+'A12.criterion' depends on axioms: [propext, Quot.sound]
+'A12.obstruction' depends on axioms: [propext, Quot.sound]

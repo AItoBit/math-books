@@ -137,6 +137,38 @@ def editions(module, slug, base="https://aitobit.github.io/math-books/read/"):
             "EPUB": reader + module + ".epub", "Verso": root + f"MathBooks/{module}/"}
 
 
+def graduate_editions(root, base="../"):
+    """Return graduate editions in curriculum order with their deployed links."""
+    folder = root / "curriculum" / "05-graduate"
+    volumes = {v["code"]: v for v in rows(folder / "volumes.csv", "code title year pages prerequisites")}
+    registered = {}
+    for row in rows(folder / "editions.csv", "code files verso status"):
+        code, files, verso, status = (row[field] for field in ("code", "files", "verso", "status"))
+        if (code not in volumes or code in registered or not status.strip()
+                or not all(re.fullmatch(r"[A-Z][A-Za-z0-9]*", name) for name in (files, verso))):
+            raise ValueError(f"Invalid graduate edition for {code}")
+        reader = f"{base}books/{files}/"
+        registered[code] = {
+            **volumes[code], "status": status, "links": {
+                "Read": reader,
+                "PDF": reader + files + ".pdf",
+                "EPUB": reader + files + ".epub",
+                "Verso": f"{base}MathBooks/{verso}/",
+                "Lean": reader + files + ".lean",
+            },
+        }
+    return [registered[code] for code in volumes if code in registered]
+
+
+def model_theory_draft_links(site_root):
+    return {
+        "Verso": site_root + "MathBooks/ModelTheory/",
+        "PDF": site_root + "books/ModelTheory.pdf",
+        "EPUB": site_root + "books/ModelTheory.epub",
+        "Lean": "https://github.com/AItoBit/math-books/blob/main/MathBooks/ModelTheory.lean",
+    }
+
+
 def render(root, books, slug, base="../"):
     data = load(root, books)
     for group in ("volumes", "projects"):
@@ -145,6 +177,26 @@ def render(root, books, slug, base="../"):
     for module, title in data["books"].items():
         links = editions(module, slug, base)
         data["books"][module] = dict(title=title, href=links["Read"], editions=links)
+    import research_reader
+    data["research"] = {}
+    for book in research_reader.catalogue(root):
+        links = research_reader.editions(book, base)
+        data["research"][book["module"]] = dict(title=book["title"], href=links["Read"],
+                                                 editions=links, pages=book["length"], target=book["target"])
+    site_root = base.removesuffix("read/") if base.endswith("/read/") else base + "../"
+    for edition in graduate_editions(root, site_root):
+        code = edition["code"]
+        key = f"graduate-{code}"
+        links = edition["links"]
+        data["books"][key] = dict(title=edition["title"] + " · " + edition["status"],
+                                  href=links["Read"], editions=links)
+        data["volumes"][code]["books"].append(key)
+        if code == "F8":
+            draft = model_theory_draft_links(site_root)
+            draft_key = "graduate-F8-draft"
+            data["books"][draft_key] = dict(title=edition["title"] + " · opening manuscript (draft)",
+                                            href=draft["Verso"], editions=draft)
+            data["volumes"][code]["books"].append(draft_key)
     template = (root / "web/curriculum.html").read_text(encoding="utf-8")
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     return template.replace("@@HOME@@", escape(base, quote=True)).replace("@@DATA@@", body)

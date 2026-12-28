@@ -19,5 +19,11 @@ with TemporaryDirectory() as tmp:
     with fitz.open(d/'book.pdf') as pdf:
         if len(pdf)!=400 or any('??' in p.get_text() or not p.get_text().strip() for p in pdf):
             raise ValueError('Check page count, text and references')
+        text = "".join("".join(p.get_text() for p in pdf).split())
+        source = (proofs/"History.lean").read_text().split("\nend History")[0]
+        for proof in source.split("\ntheorem ")[1:]:
+            block = "theorem " + proof.split("\n--")[0].strip()
+            if "".join(block.split()) not in text:
+                raise ValueError("Missing full proof in PDF: "+block.splitlines()[0])
     copy2(d/'book.pdf',root/'F15.pdf')
     copy2(d/'axioms.txt',proofs/'axioms.txt')

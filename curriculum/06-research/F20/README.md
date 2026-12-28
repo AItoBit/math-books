@@ -1,12 +1,12 @@
 # F20 · Reverse Mathematics
 
-[PDF](F20.pdf) · [EPUB](F20.epub) · [Lean 4 with Verso](F20.lean) · [Axiom report](axioms.txt) · [Research library](../)
+[PDF](F20.pdf) · [EPUB](F20.epub) · [Lean 4 with Verso](F20.lean) · [Proof index](proofs.md) · [Axiom report](axioms.txt) · [Research library](../)
 
-**Working edition** · 26 PDF pages · 400 planned pages · 46 checked declarations
+**Working edition** · 25 PDF pages · 400 planned pages · 46 checked declarations
 
 How to pass between binary trees, finite tests and uniform bounds while keeping track of the assumptions.
 
-[Authoring source](../../../MathBooks/Research/F20.lean). The PDF and EPUB put the English chapters first and collect the corresponding Lean listings at the end.
+[Authoring source](../../../MathBooks/Research/F20.lean). The PDF and EPUB interleave the explanation and the full Lean listings in source order.
 
 ## Inside this edition
 

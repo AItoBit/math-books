@@ -2,29 +2,33 @@
 
 [Source catalogue](volumes.csv) · [Reading paths](../../library/PATHS.md) · [Rebuild the working editions](../../tools/research_editions.py)
 
-The catalogue lists 137 subjects in reading order. 7 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+[F22–F25 and A12 · drafts and proof coverage](F22-A12-progress.md)
+
+[A22–A26 · drafts and proof coverage](A22-A26-progress.md)
+
+The catalogue lists 137 subjects in reading order. 17 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
 | Code | Subject | Target | PDF pages | PDF | EPUB | Verso | Checks |
 | --- | --- | ---: | ---: | --- | --- | --- | ---: |
 | F15 | [History of Modern Mathematics](F15/) | 400 | 400 | [PDF](F15/F15.pdf) | [EPUB](F15/F15.epub) | [Lean 4](F15/F15.lean) | [34](F15/axioms.txt) |
-| F16 | [Large Cardinals and Inner Models](F16/) | 450 | 72 | [PDF](F16/F16.pdf) | [EPUB](F16/F16.epub) | [Lean 4](F16/F16.lean) | [93](F16/axioms.txt) |
-| F17 | [Descriptive Set Theory and Borel Combinatorics](F17/) | 400 | 26 | [PDF](F17/F17.pdf) | [EPUB](F17/F17.epub) | [Lean 4](F17/F17.lean) | [50](F17/axioms.txt) |
-| F18 | [O-Minimality and Diophantine Geometry](F18/) | 400 | 19 | [PDF](F18/F18.pdf) | [EPUB](F18/F18.epub) | [Lean 4](F18/F18.lean) | [26](F18/axioms.txt) |
-| F19 | [Stability and Neostability](F19/) | 400 | 15 | [PDF](F19/F19.pdf) | [EPUB](F19/F19.epub) | [Lean 4](F19/F19.lean) | [22](F19/axioms.txt) |
-| F20 | [Reverse Mathematics](F20/) | 400 | 26 | [PDF](F20/F20.pdf) | [EPUB](F20/F20.epub) | [Lean 4](F20/F20.lean) | [46](F20/axioms.txt) |
+| F16 | [Large Cardinals and Inner Models](F16/) | 450 | 450 | [PDF](F16/F16.pdf) | [EPUB](F16/F16.epub) | [Lean 4](F16/F16.lean) | [639](F16/axioms.txt) |
+| F17 | [Descriptive Set Theory and Borel Combinatorics](F17/) | 400 | 25 | [PDF](F17/F17.pdf) | [EPUB](F17/F17.epub) | [Lean 4](F17/F17.lean) | [50](F17/axioms.txt) |
+| F18 | [O-Minimality and Diophantine Geometry](F18/) | 400 | 18 | [PDF](F18/F18.pdf) | [EPUB](F18/F18.epub) | [Lean 4](F18/F18.lean) | [26](F18/axioms.txt) |
+| F19 | [Stability and Neostability](F19/) | 400 | 14 | [PDF](F19/F19.pdf) | [EPUB](F19/F19.epub) | [Lean 4](F19/F19.lean) | [22](F19/axioms.txt) |
+| F20 | [Reverse Mathematics](F20/) | 400 | 25 | [PDF](F20/F20.pdf) | [EPUB](F20/F20.epub) | [Lean 4](F20/F20.lean) | [46](F20/axioms.txt) |
 | F21 | [Algorithmic Randomness](F21/) | 350 | 18 | [PDF](F21/F21.pdf) | [EPUB](F21/F21.epub) | [Lean 4](F21/F21.lean) | [24](F21/axioms.txt) |
-| F22 | Proof Mining | 350 | — | — | — | — | — |
-| F23 | Univalent Foundations | 400 | — | — | — | — | — |
-| F24 | Large-Scale Formalization | 400 | — | — | — | — | — |
-| F25 | Tensor Categories | 400 | — | — | — | — | — |
-| A12 | Geometric Representation Theory | 450 | — | — | — | — | — |
-| A22 | Constraint Satisfaction | 400 | — | — | — | — | — |
-| A23 | Orderable Groups | 300 | — | — | — | — | — |
-| A24 | Asymptotic Group Theory | 400 | — | — | — | — | — |
-| A25 | Hyperbolic and Cubulated Groups | 450 | — | — | — | — | — |
-| A26 | Representations of Finite Groups of Lie Type | 450 | — | — | — | — | — |
+| F22 | [Proof Mining](F22/) | 350 | 15 | [PDF](F22/F22.pdf) | [EPUB](F22/F22.epub) | [Lean 4](F22/F22.lean) | [13](F22/axioms.txt) |
+| F23 | [Univalent Foundations](F23/) | 400 | 14 | [PDF](F23/F23.pdf) | [EPUB](F23/F23.epub) | [Lean 4](F23/F23.lean) | [13](F23/axioms.txt) |
+| F24 | [Large-Scale Formalization](F24/) | 400 | 15 | [PDF](F24/F24.pdf) | [EPUB](F24/F24.epub) | [Lean 4](F24/F24.lean) | [13](F24/axioms.txt) |
+| F25 | [Tensor Categories](F25/) | 400 | 13 | [PDF](F25/F25.pdf) | [EPUB](F25/F25.epub) | [Lean 4](F25/F25.lean) | [13](F25/axioms.txt) |
+| A12 | [Geometric Representation Theory](A12/) | 450 | 16 | [PDF](A12/A12.pdf) | [EPUB](A12/A12.epub) | [Lean 4](A12/A12.lean) | [13](A12/axioms.txt) |
+| A22 | [Constraint Satisfaction](A22/) | 400 | 9 | [PDF](A22/A22.pdf) | [EPUB](A22/A22.epub) | [Lean 4](A22/A22.lean) | [7](A22/axioms.txt) |
+| A23 | [Orderable Groups](A23/) | 300 | 9 | [PDF](A23/A23.pdf) | [EPUB](A23/A23.epub) | [Lean 4](A23/A23.lean) | [6](A23/axioms.txt) |
+| A24 | [Asymptotic Group Theory](A24/) | 400 | 9 | [PDF](A24/A24.pdf) | [EPUB](A24/A24.epub) | [Lean 4](A24/A24.lean) | [7](A24/axioms.txt) |
+| A25 | [Hyperbolic and Cubulated Groups](A25/) | 450 | 10 | [PDF](A25/A25.pdf) | [EPUB](A25/A25.epub) | [Lean 4](A25/A25.lean) | [7](A25/axioms.txt) |
+| A26 | [Representations of Finite Groups of Lie Type](A26/) | 450 | 10 | [PDF](A26/A26.pdf) | [EPUB](A26/A26.epub) | [Lean 4](A26/A26.lean) | [6](A26/axioms.txt) |
 | A27 | The Homological Conjectures | 400 | — | — | — | — | — |
 | A28 | Tensor Rank | 350 | — | — | — | — | — |
 | A29 | Noncommutative Projective Geometry | 400 | — | — | — | — | — |

@@ -254,6 +254,10 @@ def _chapters(root: Path, module: str, year: int) -> tuple[list[str], list[int],
     return titles, pages, lines
 
 
+def slug(module):
+    return re.sub(r"(?<!^)(?=[A-Z])", "-", module).lower()
+
+
 def catalogue(root: Path) -> list[dict]:
     """Return one record per README book, with one-based PDF and source positions."""
     readme = (root / "README.md").read_text(encoding="utf-8")

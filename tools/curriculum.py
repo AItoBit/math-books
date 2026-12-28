@@ -1,0 +1,141 @@
+"""Validate the reading plan and build a standalone index alongside the reader."""
+
+import argparse
+import csv
+from html import escape
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+LEVELS = ("elementary", "middle", "high", "undergraduate", "graduate", "research")
+SHELVES = {
+    "S": "School", "F": "Foundations", "A": "Algebra", "N": "Analysis",
+    "G": "Geometry and topology", "T": "Number theory", "D": "Discrete mathematics",
+    "P": "Probability and statistics", "C": "Computation and applications", "X": "Frontiers",
+}
+
+
+def rows(file, fields):
+    with file.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != fields.split():
+            raise ValueError(f"{file}: expected {fields}")
+        for row in reader:
+            if None in row or None in row.values():
+                raise ValueError(f"{file}:{reader.line_num}: malformed row")
+            yield row
+
+
+def validate(volumes, paths):
+    """Check ordering, including same-level prerequisites and the school exception."""
+    done = set()
+    active = set()
+
+    def visit(code):
+        if code in done:
+            return
+        if code in active:
+            raise ValueError(f"Prerequisite cycle through {code}")
+        active.add(code)
+        v = volumes[code]
+        for dep in v["requires"]:
+            if dep not in volumes:
+                raise ValueError(f"{code}: unknown prerequisite {dep}")
+            other = volumes[dep]
+            if (LEVELS.index(other["level"]), other["year"]) > (LEVELS.index(v["level"]), v["year"]):
+                raise ValueError(f"{code}: prerequisite {dep} comes later")
+            visit(dep)
+        active.remove(code)
+        done.add(code)
+
+    for code in volumes:
+        visit(code)
+
+    for path in paths:
+        seen = set()
+        for code in path["sequence"]:
+            if code not in volumes or code in seen:
+                raise ValueError(f"Invalid or repeated code {code} in {path['title']}")
+            for dep in volumes[code]["requires"]:
+                if dep not in seen and not (path["id"] != "0" and dep.startswith("S")):
+                    raise ValueError(f"{path['title']}: {dep} must precede {code}")
+            seen.add(code)
+
+
+def load(root, books):
+    folder = root / "curriculum"
+    volumes = {}
+    for index, level in enumerate(LEVELS, 1):
+        source = folder / f"{index:02}-{level}" / "volumes.csv"
+        for row in rows(source, "code title year pages prerequisites"):
+            code = row["code"]
+            if (not re.fullmatch(r"[A-Z][1-9]\d*", code) or code[0] not in SHELVES
+                    or code in volumes or not row["title"].strip()):
+                raise ValueError(f"{source}: invalid or repeated volume {code}")
+            year = int(row["year"] or 0)
+            if (year not in (range(1, 5) if level == "undergraduate" else (0,))
+                    or int(row["pages"]) < 1 or (code.startswith("X") and level != "research")):
+                raise ValueError(f"{code}: invalid level, year or page budget")
+            volumes[code] = dict(code=code, title=row["title"], level=level, year=year,
+                                 pages=int(row["pages"]), requires=row["prerequisites"].split(),
+                                 books=[], projects=[])
+    paths = list(rows(folder / "paths.csv", "id title sequence"))
+    if len({p["id"] for p in paths}) != len(paths):
+        raise ValueError("Duplicate path ID")
+    for p in paths:
+        p["sequence"] = p["sequence"].split()
+        if not p["sequence"]:
+            raise ValueError(f"Empty path {p['id']}")
+    validate(volumes, paths)
+
+    available = {b["module"]: b["short"] for b in books}
+    linked = set()
+    for row in rows(folder / "library.csv", "module topics"):
+        name = row["module"]
+        if name not in available or name in linked or not row["topics"].split():
+            raise ValueError(f"Invalid curriculum mapping for {name}")
+        linked.add(name)
+        for code in row["topics"].split():
+            if code not in volumes:
+                raise ValueError(f"{name}: unknown topic {code}")
+            volumes[code]["books"].append(name)
+    if available.keys() != linked:
+        raise ValueError(f"Map new reader books in curriculum/library.csv: {sorted(available.keys() - linked)}")
+
+    projects = {}
+    for row in rows(folder / "projects.csv", "id level topic title reading"):
+        key = row["id"]
+        url = urlsplit(row["reading"])
+        if (key in projects or not re.fullmatch(r"E\d+", key) or not row["title"].strip()
+                or row["level"] not in LEVELS or row["topic"] not in volumes
+                or url.scheme != "https" or not url.netloc):
+            raise ValueError(f"Invalid project {key}")
+        projects[key] = row
+        volumes[row["topic"]]["projects"].append(key)
+    return dict(volumes=volumes, paths=paths, projects=projects, shelves=SHELVES,
+                levels=LEVELS, books=available)
+
+
+def render(root, books, slug, base="../"):
+    data = load(root, books)
+    data["books"] = {m: dict(title=t, href=base + slug(m) + "/")
+                     for m, t in data["books"].items()}
+    template = (root / "web/curriculum.html").read_text(encoding="utf-8")
+    body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    return template.replace("@@HOME@@", escape(base, quote=True)).replace("@@DATA@@", body)
+
+
+if __name__ == "__main__":
+    from reader_catalog import catalogue
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="write a standalone HTML preview")
+    args = parser.parse_args()
+    books = catalogue(ROOT)
+    data = load(ROOT, books)
+    print(" · ".join(f"{len(data[k])} {k}" for k in ("volumes", "paths", "projects", "books")))
+    if args.output:
+        from reader_catalog import slug
+        args.output.write_text(render(ROOT, books, slug, "https://aitobit.github.io/math-books/read/"),
+                               encoding="utf-8")

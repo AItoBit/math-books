@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curriculum and reading paths · Math Books</title>
+<style>
+:root{color-scheme:light dark;--paper:#fffef9;--ink:#142d3b;--muted:#4d646d;--accent:#006660;--rule:#ccd9d7;--tint:#e7f3ec}
+@media(prefers-color-scheme:dark){:root{--paper:#12242d;--ink:#f3f4eb;--muted:#bdced1;--accent:#8bdfcf;--rule:#475d65;--tint:#1a393d}}
+*{box-sizing:border-box}
+body{max-width:1100px;margin:auto;padding:0 4% 2em;color:var(--ink);background:var(--paper);font:16px/1.5 Arial,sans-serif}
+header,nav,.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem}
+header{padding:1.1em 0;border-bottom:1px solid var(--rule)}
+h1,h2{font:normal clamp(2rem,5vw,3.6rem)/1.1 Georgia,serif;letter-spacing:-.03em;margin:.65em 0 .25em}
+h2{font-size:1.6rem}
+p{max-width:47rem;margin:.4em 0 1em}
+a,button{color:var(--accent);text-underline-offset:3px}
+button,select,input{font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:5px;padding:.54em .7em;min-width:0}
+button,summary{cursor:pointer}
+button:hover,summary:hover{color:var(--accent);text-decoration:underline}
+nav{justify-content:start;gap:4px;margin:1.6em 0 1em}
+nav button{border:0;font-weight:600}
+button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+select{padding:.25rem .4rem;font-family:Arial,sans-serif;line-height:1.35}label{color:var(--muted);font-size:.84rem;font-weight:600;min-width:0}
+input,select{height:2.85rem;font-size:1rem;width:100%;display:block;margin-top:.35em;font-weight:400}
+#filters{display:grid;grid-template-columns:1.1fr 1fr 1.25fr;gap:.8em}
+#pick{max-width:500px}
+.bar{font-size:.93rem;color:var(--muted);padding:1em 0}
+#clear,.link{background:transparent;border:0;text-decoration:underline;color:var(--accent);padding:.12em}
+#result{border-top:2px solid var(--ink)}
+article{padding:1em 0;display:grid;grid-template-columns:5em 1fr minmax(155px,24%);gap:10px;border-bottom:1px solid var(--rule)}
+article>div{min-width:0;overflow-wrap:anywhere}
+strong{font:700 1.17rem/1.3 Georgia,serif}
+small,footer{font-size:.86rem;color:var(--muted)}
+small{display:block;margin-top:4px}
+code{color:var(--accent);font-size:1.03rem;font-weight:600}
+aside a{display:block;margin-bottom:.3rem}
+aside{font-size:.93rem}
+summary{color:var(--accent);font-size:.93rem;margin-top:.5em}
+details{margin-top:.25em}
+details[open]{background:var(--tint);padding:.7rem 1rem;border-radius:4px}
+details[open] summary{margin-top:0}
+details li{font-size:.91rem;margin:.2em 0}
+footer{margin:2.5em 0} [hidden]{display:none!important}
+@media(max-width:700px){#filters{grid-template-columns:1fr 1fr}#search-label{grid-column:1/-1}
+article{grid-template-columns:3.3em 1fr;gap:.35rem}aside{grid-column:2}nav button{font-size:.92rem}ol{padding-left:1.3em}}
+</style>
+<header><a href="@@HOME@@">← Math Books</a><span>Curriculum · 2027–2030</span></header>
+<main>
+<h1>What to read next</h1>
+<p id="intro">Explore the curriculum by subject or follow a reading path. Links to Math Books identify related material. A link does not imply full coverage of a topic.</p>
+<noscript>To search, enable JavaScript. The <a href="https://github.com/AItoBit/math-books/tree/main/curriculum">CSV tables</a> can also be read directly.</noscript>
+<nav aria-label="View">
+<button data-view="topics" aria-pressed="true">All topics</button>
+<button data-view="books" aria-pressed="false">Available books</button>
+<button data-view="paths" aria-pressed="false">Reading paths</button>
+<button data-view="projects" aria-pressed="false">Book ideas</button>
+</nav>
+<div id="filters">
+<label id="search-label">Search<input type="search" id="search" placeholder="Title or code, e.g. A1"></label>
+<label id="level-label">Entry level<select id="level"><option value="">All levels</option></select></label>
+<label>Shelf<select id="shelf"><option value="">All subjects</option></select></label>
+</div>
+<label id="pick" hidden>Reading path<select id="path"></select></label>
+<div class="bar"><span id="stats" role="status"></span><button id="clear">Reset view</button></div>
+<section id="result" aria-label="Selection"></section>
+</main>
+<footer>
+<p>Page counts are planning estimates. University paths assume the school sequence. The suggested years in the curriculum can differ from a book’s semester in Math Books.</p>
+<p>Topic and path metadata adapted from <a href="https://github.com/tamnd/math3-handbook/tree/4f6f20eb11971ed42544a5669eb60639ec756c79">Math 3.0 by Duc-Tam Nguyen</a> under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. This index adds local reading links and separate editorial proposals.</p>
+<a href="#intro">Back to filters ↑</a>
+</footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {volumes, books, projects, paths, levels, shelves} = JSON.parse($("data").textContent);
+const labels = ["Elementary", "Middle school", "High school", "Undergraduate", "Graduate / master's", "Research"];
+const label = level => labels[levels.indexOf(level)];
+const topics = Object.values(volumes);
+for (const level of levels) $("level").add(new Option(label(level), level));
+for (const [code, name] of Object.entries(shelves)) $("shelf").add(new Option(code+" · "+name, code));
+for (const p of paths) $("path").add(new Option(p.title, p.id));
+const create = (tag, text, parent) => {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.append(el);
+  return el;
+};
+function row(code, title, meta) {
+  const card = create("article", "", $("result"));
+  create("code", code, card);
+  const body = create("div", "", card);
+  create("strong", title, body);
+  create("small", meta, body);
+  return [body, create("aside", "", card)];
+}
+function readingOrder(v) {
+  const seen = new Set();
+  function include(code) {
+    if (seen.has(code) || (code.startsWith("S") && !v.code.startsWith("S"))) return;
+    volumes[code].requires.forEach(include);
+    seen.add(code);
+  }
+  v.requires.forEach(include);
+  return [...seen];
+}
+function topic(v) {
+  const year = v.year ? " · Year " + v.year : "";
+  const [body, side] = row(v.code, v.title, label(v.level) + year + " · " + shelves[v.code[0]]);
+  create("small", "Direct prerequisites: " + (v.requires.join(", ") || "none"), body);
+  const order = readingOrder(v);
+  if (order.length) {
+    const detail = create("details", "", body);
+    create("summary", "Prior reading (" + order.length + ")", detail);
+    detail.ontoggle = () => {
+      if (!detail.open || detail.querySelector("ol")) return;
+      const list = create("ol", "", detail);
+      for (const code of order) create("li", code+" · "+volumes[code].title, list);
+    };
+  }
+  if (v.projects.length) {
+    const detail = create("details", "", body);
+    create("summary", "Related book ideas ("+v.projects.length+")", detail);
+    for (const id of v.projects) create("small", id+" · "+projects[id].title, detail);
+  }
+  for (const key of v.books) create("a", books[key].title, side).href = books[key].href;
+  if (!v.books.length) create("small", "No local book linked", side);
+}
+let view = "topics";
+function show() {
+  $("result").replaceChildren();
+  const q = $("search").value.trim().toLowerCase();
+  const l = $("level").value, s = $("shelf").value;
+  const codeQuery = /^[a-z][0-9]+$/.test(q);
+  const matches = (title, ids) => !q || ids.includes(q.toUpperCase()) ||
+    (!codeQuery && title.toLowerCase().includes(q));
+  let message = "";
+  if (view === "paths") {
+    const p = paths.find(p => p.id === $("path").value);
+    const items = p.sequence.map(code => volumes[code]);
+    items.forEach(topic);
+    const pages = items.reduce((sum, v) => sum + v.pages, 0);
+    message = items.length+" topics · "+pages.toLocaleString("en-US")+" planned pages · "+
+      Math.ceil(pages/10)+" days at 10 pages per day";
+  } else if (view === "projects") {
+    for (const idea of Object.values(projects)) {
+      if ((l && idea.level !== l) || !idea.topic.startsWith(s) ||
+          !matches(idea.title, [idea.id, idea.topic])) continue;
+      const v = volumes[idea.topic];
+      const [, side] = row(idea.id, idea.title, label(idea.level)+" · Related topic: "+v.code+" · "+v.title);
+      create("a", "Background reading ↗", side).href = idea.reading;
+    }
+    message = $("result").childElementCount+" book ideas · Proposals for future writing";
+  } else if (view === "books") {
+    for (const [key, book] of Object.entries(books)) {
+      const codes = topics.filter(v => v.books.includes(key) && v.code.startsWith(s)).map(v => v.code);
+      if (!codes.length || !matches(book.title, codes)) continue;
+      const [, side] = row(codes[0], book.title, "Related topics: "+codes.join(", "));
+      create("a", "Open book →", side).href = book.href;
+    }
+    message = $("result").childElementCount+" available books";
+  } else {
+    const items = topics.filter(v => (!l || l === v.level) && v.code.startsWith(s) && matches(v.title, [v.code]));
+    items.forEach(topic);
+    message = items.length+" topics · "+items.filter(v => v.books.length).length+" with local reading";
+  }
+  $("stats").textContent = message;
+  if (!$("result").childElementCount) create("p", "No matches. Try a broader selection.", $("result"));
+}
+function switchView(next) {
+  view = next;
+  for (const btn of document.querySelectorAll("[data-view]"))
+    btn.setAttribute("aria-pressed", String(btn.dataset.view === next));
+  $("filters").hidden = next === "paths";
+  $("pick").hidden = next !== "paths";
+  $("level-label").hidden = next === "books";
+  $("search").value = $("level").value = $("shelf").value = "";
+  $("path").selectedIndex = 0;
+  show();
+}
+for (const btn of document.querySelectorAll("[data-view]")) btn.onclick = () => switchView(btn.dataset.view);
+$("clear").onclick = () => switchView(view);
+$("search").oninput = show;
+for (const key of ["level","shelf","path"]) $(key).onchange = show;
+show();
+</script>
+</html>

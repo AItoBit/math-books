@@ -12,7 +12,8 @@ from urllib.parse import urlsplit, unquote
 from zipfile import ZipFile
 
 from reader_art import cover
-from reader_catalog import catalogue
+import curriculum
+from reader_catalog import catalogue, slug
 from reader_epub import write_epub
 from reader_text import sections
 from linear_site import reader_sections
@@ -27,10 +28,6 @@ ICON = '''<svg viewBox="0 0 36 32" width="36" height="32" fill="none" stroke="cu
 <path d="M6 9q5 0 9 3m-9 2q5 0 9 3m-9 2q5 0 9 3M22 22l7-12m-7 0 7 12m-6-4h5"/>
 </svg>'''
 ARROW = '<span aria-hidden="true"> →</span>'
-
-
-def slug(module):
-    return re.sub(r"(?<!^)(?=[A-Z])", "-", module).lower()
 
 
 def write(path, text):
@@ -120,7 +117,8 @@ def shelf(books):
     return page("Mathematics library", f"Read {len(books)} mathematics books in English with Lean 4 proofs.",
                 f'''<div class="shelf-heading">
 <div><h1>Mathematics library</h1>
-<p id="stats" role="status">{len(books)} books · {total} chapters · {len(years)} years</p></div>
+<p id="stats" role="status">{len(books)} books · {total} chapters · {len(years)} years</p>
+<a href="curriculum/">Explore subjects and reading paths</a></div>
 <a id="resume" hidden>Continue reading</a></div>
 <div class="filters" hidden>
 <div class="tabs" role="group" aria-label="Filter by year">
@@ -471,7 +469,10 @@ def build(out: Path, books: dict):
             if z.testzip() or z.read("mimetype") != b"application/epub+zip":
                 raise ValueError(f"Unreadable EPUB for {module}")
         edition_link(origin, f"read/{slug(module)}/", "Read by chapter")
+    plan = shelf_dir / "curriculum" / "index.html"
+    write(plan, curriculum.render(ROOT, volumes, slug))
     write(shelf_dir / "index.html", shelf(volumes))
+    LinkCheck(plan)
     edition_link(out / "index.html", "read/", "Browse the illustrated library")
     for path in [shelf_dir / "index.html", *pages]:
         LinkCheck(path)

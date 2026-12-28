@@ -3,7 +3,7 @@
 from pathlib import Path
 import re
 
-from library import slug
+from reader_catalog import slug
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://aitobit.github.io/math-books/"

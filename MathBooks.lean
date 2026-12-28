@@ -1,3 +1,4 @@
+import MathBooks.UndergraduateLogic
 import MathBooks.ModelTheory
 import MathBooks.ModelTheoryCourse
 import MathBooks.AlgebraicTopology

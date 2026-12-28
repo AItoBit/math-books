@@ -1552,7 +1552,7 @@ theorem full_stock (g : Record) (a b i : Nat) (h : i ≤ a) :
   induction b generalizing a with
   | zero => rfl
   | succ b ih =>
-    rw [adversary, ih (a+g a) (by omega)]
+    simp only [adversary, ih (a+g a) (by omega)]
     have e : delay a i = 1 := by simp [delay,h]
     omega
 
@@ -1587,7 +1587,8 @@ theorem stock_at_test (g : Record) (a b k : Nat)
       have gone : delay a (walk g (a+g a) k) = 0 := by
         unfold delay
         split <;> omega
-      rw [← walk_restart, adversary, gone,
+      rw [← walk_restart]
+      simp only [adversary, gone,
         ih _ k (rest_positive pos) (by omega)]
       omega
 
@@ -1638,7 +1639,7 @@ theorem growing_walk (k : Nat) : walk growing 0 k + 1 = 2^k := by
   | zero => rfl
   | succ k ih =>
     rw [walk, Nat.pow_succ]
-    unfold growing
+    unfold growing at *
     omega
 
 theorem final_drop :
@@ -1822,7 +1823,7 @@ theorem estimator_obstruction (E : Record → Nat) (locality : LocalAtOne E) :
   have key : E (delay b) = n := by
     apply same
     intro i hi
-    exact (ite_eq_left (show i ≤ b by omega)).symm
+    simp [delay, show i ≤ b by omega]
   obtain ⟨fall, init, _⟩ := movable b
   refine ⟨delay b, fall, init, ?_⟩
   rw [key]
@@ -1991,5 +1992,266 @@ theorem singleton_disaster (B : Event) (t : Nat) (bad : B t t)
     | succ k ih =>
       exact ⟨t, t, Nat.le_refl _, Nat.le_refl _, bad, ih⟩
   exact fun c => c (start_earlier (Nat.zero_le _) (many (b+1)))
+
+/-!
+## 14. Paying for upward errors
+
+### Moving a term to the other side
+
+An iteration in exact arithmetic may decrease a quantity at every step. With approximate data, each step can be worse by an error. For a simple experiment suppose the measured loss begins at five. It climbs to seven, drops to four, climbs to five, then reaches two. There are two rises. The largest has size two. Which number should enter a proof of stability?
+
+Let the remaining allowance for upward errors start at three and decline through one, one, zero, zero. Add the two columns. The successive totals are eight, eight, five, five, two. The allowance can overestimate the actual error. It must fall by at least the cost of a rise when one occurs. A fresh grant of two at every step would completely change the question.
+
+Definition 14.1. A reserve r for a record x is falling and satisfies the one step balance x(i+1) + r(i+1) ≤ x(i) + r(i). Balances are checked locally. Define the compensated record by pointwise addition.
+
+Lemma 14.2. The compensated record falls on arbitrary intervals. A strict net drop in x forces a strict drop in the compensated record.
+
+Proof. Keep the left endpoint fixed and induct on the right one. An interval ending at its own left endpoint needs no balance condition. Otherwise compose the last balance with the preceding comparison. For strictness use the separate inequality on the reserves. Merely knowing the sum falls would allow the reserve to increase when x drops.
+-/
+
+def Reserve (x r : Record) : Prop := Falling r ∧
+  ∀ i, x (i+1) + r (i+1) ≤ x i + r i
+
+def paid (x r : Record) : Record := fun i => x i + r i
+
+theorem local_global (u : Record) (h : ∀ i, u (i+1) ≤ u i) :
+    Falling u := by
+  intro i j le
+  induction j with
+  | zero =>
+    have e : i = 0 := by omega
+    rw [e]
+    exact Nat.le_refl _
+  | succ j ih =>
+    by_cases a : i = j+1
+    · rw [a]
+      exact Nat.le_refl _
+    · exact Nat.le_trans (h j) (ih (by omega))
+
+theorem paid_falls {x r : Record} (h : Reserve x r) :
+    Falling (paid x r) := local_global _ h.2
+
+theorem net_strict {x r : Record} (h : Reserve x r)
+    {i j : Nat} (le : i ≤ j) (drop : x j < x i) :
+    paid x r j < paid x r i :=
+  Nat.add_lt_add_of_lt_of_le drop (h.1 i j le)
+
+/-!
+### Detecting an excursion with equal endpoints
+
+A net decrease is an easy event to count. It misses a trip from four to five and back to four. Our target is stronger. We want the uncorrected record to be constant throughout a requested interval.
+
+Theorem 14.3. If r is a reserve for x, put P(i) = x(i) + 2r(i). A change in either direction between i and j forces P(j) < P(i). Consequently any event recording a departure from the left value anywhere in a closed interval has cap x(0) + 2r(0).
+
+Proof. Write P as the sum of the compensated record and one more copy of the reserve. Both terms fall. Equality at the ends implies equality of each term. Cancel the equal reserves from the compensated readings to recover equality of x. For an interior departure, first obtain a strict comparison at the point of departure. The potential cannot recover before the interval ends. Apply the potential lemma of Chapter 13.
+
+The extra copy prices an upward move even when the compensated record stays exactly level. Its coefficient is dictated by our demand for exact constancy in both directions.
+-/
+
+def stock (x r : Record) : Record := fun i => paid x r i + r i
+
+def Excursion (x : Record) : Event :=
+  fun i j => ∃ t, i ≤ t ∧ t ≤ j ∧ x t ≠ x i
+
+theorem stock_falls {x r : Record} (h : Reserve x r) :
+    Falling (stock x r) := by
+  intro i j le
+  exact Nat.add_le_add (paid_falls h i j le) (h.1 i j le)
+
+theorem price_change {x r : Record} (h : Reserve x r)
+    (i j : Nat) (le : i ≤ j) (ne : x j ≠ x i) :
+    stock x r j < stock x r i := by
+  have a := paid_falls h i j le
+  have b := h.1 i j le
+  unfold stock paid at *
+  omega
+
+theorem excursion_cap {x r : Record} (h : Reserve x r) :
+    Cap (Excursion x) (stock x r 0) := by
+  apply potential_cap _ _ (stock_falls h)
+  rintro i j _ ⟨t, l, u, ne⟩
+  exact Nat.lt_of_le_of_lt (stock_falls h t j u)
+    (price_change h i t l ne)
+
+/-!
+### The actual data of a bound
+
+Corollary 14.4. Starting at a, a quiet interval begins by test number x(0) + 2r(0) on the walk for g.
+
+Proof. Apply the cap to the excursion event. On a successful window any unequal observation supplies the missing excursion and contradicts success. No decision procedure for the reserve is used to evaluate the bound once its initial estimate is supplied.
+-/
+
+theorem noise_bound {x r : Record} (h : Reserve x r)
+    (g : Record) (a : Nat) :
+    ∃ n, n ≤ walk g a (x 0 + 2*r 0) ∧ Quiet x g n := by
+  obtain ⟨_, _, le, no⟩ := from_cap (excursion_cap h) g a
+  rw [show stock x r 0 = x 0 + 2*r 0 by unfold stock paid; omega] at le
+  refine ⟨_, le, ?_⟩
+  intro t l u
+  apply Classical.byContradiction
+  exact fun ne => no ⟨t, l, u, ne⟩
+
+/-!
+Exercise 14.5. Show that one copy of the reserve really can undercount changes. Use a single pulse at time one with one unit in reserve at time zero. Compute the first successful duration-one window.
+
+Hint. Spend the entire reserve on the way up. It need never increase again.
+
+Solution. The compensated record is one through time one, then zero. With one copy the initial credit is one. Neither zero nor one starts a quiet unit window. Two does. The example meets the local balance at every index and uses the preexisting solitary record.
+-/
+
+def pulseReserve (n : Nat) : Nat := if n = 0 then 1 else 0
+
+theorem pulse_balance : Reserve solitary pulseReserve := by
+  constructor
+  · intro i j le
+    unfold pulseReserve
+    split <;> split <;> omega
+  · intro i
+    unfold solitary pulseReserve
+    split <;> split <;> split <;> split <;> omega
+
+theorem pulse_cost :
+    paid solitary pulseReserve 0 = 1 ∧
+    (∀ n, n ≤ 1 → ¬ Quiet solitary (fun _ => 1) n) ∧
+    Quiet solitary (fun _ => 1) 2 := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro n le ok
+    have e := ok (n+1) (by omega) (Nat.le_refl _)
+    unfold solitary at e
+    split at e <;> split at e <;> omega
+  · intro i l _
+    simp [solitary, show i ≠ 1 by omega]
+
+/-!
+Exercise 14.6. An instrument supplies a cumulative cost C and a total allowance M. Assume C is nondecreasing, C ≤ M and x(i+1) + C(i) ≤ x(i) + C(i+1). Reconstruct a reserve. Where is the global bound needed?
+
+Hint. Take an unspent balance. Check that neither subtraction has been truncated.
+
+Solution. Use M − C(i). On any interval, larger cumulative cost leaves less money. For a step, replace both subtractions by genuine differences using the two upper bounds. Cancelling M yields the given inequality. Dropping the upper bounds could leave a zero balance while new costs continue to accumulate.
+-/
+
+theorem unspent (x c : Record) (M : Nat) (inc : Nondecreasing c)
+    (limit : ∀ i, c i ≤ M)
+    (step : ∀ i, x (i+1) + c i ≤ x i + c (i+1)) :
+    Reserve x (fun i => M - c i) := by
+  constructor
+  · intro i j le
+    have := inc i j le
+    omega
+  · intro i
+    have l := limit i
+    have u := limit (i+1)
+    have s := step i
+    omega
+
+/-!
+## 15. A finite grid for monotone convergence
+
+### Recovering the role of the supremum
+
+Consider an increasing sequence in the unit interval. A traditional convergence proof chooses the supremum s, takes a point within ε of s, and traps all later points between those two numbers. Ask the proof to price its second step. For a sequence that jumps from zero to one at an unspecified date, no advance estimate for getting within one half of s follows from boundedness alone.
+
+At one fixed resolution the supremum plays two roles. It excludes unlimited further improvement and it names a target. Keep the first role. Divide the interval into a finite number of bands. A move of at least one full band must change the band index. A successful comparison then certifies stability without locating a limiting value.
+
+Definition 15.1. A grid for a relation R on the observations of x assigns each time n a rank u(n) at most H. The ranks are nondecreasing. Equal ranks must imply R between the corresponding observations in their stated order. We ask for all ordered pairs, so the good windows do not depend on symmetry of R.
+
+Example 15.2. At mesh one quarter the indices of 0, 0.24, 0.25, 0.49, 0.99 and 1 are 0, 0, 1, 1, 3 and 4 using the integer part of four times the reading. The singleton at one matters for a strict inequality. Putting both 0.75 and 1 in the same last cell would allow a difference of exactly one quarter. For these six observations one can do all arithmetic in hundredths. Here are the exact checks.
+-/
+
+def Grid {X : Type} (R : X → X → Prop) (x : Nat → X)
+    (u : Record) (H : Nat) : Prop :=
+  (∀ n, u n ≤ H) ∧ Nondecreasing u ∧
+  ∀ i j, u i = u j → R (x i) (x j)
+
+theorem hundredths :
+    [0,24,25,49,99,100].map (fun n : Nat => n/25) =
+      [0,0,1,1,3,4] ∧ ¬ (100 < 75 + 25) := by decide
+
+/-!
+### Counting only available improvements
+
+Theorem 15.3. If a grid is available, there is a start n between a and walk(g,a,H − u(a)) inclusive with every pair in the requested window related by R.
+
+Proof. Apply the falling budget to the unused ranks H − u(i). At time a the unused stock is H − u(a). Constancy of the stock across the window implies equality of any two ranks, because neither exceeds H. Invoke the cell condition. Even if the ranks cannot be computed, a known bound H suffices to replace the stock in the numerical estimate.
+
+The argument deliberately retains the information at a. If a pilot run has already reached band 91 out of 100 then a further nine failed comparisons suffice. Replacing nine by a hundred may be expensive for growing requests.
+-/
+
+def Block {X : Type} (R : X → X → Prop) (x : Nat → X)
+    (n m : Nat) : Prop :=
+  ∀ i j, n ≤ i → i ≤ m → n ≤ j → j ≤ m → R (x i) (x j)
+
+theorem unused {u : Record} (inc : Nondecreasing u) (H : Nat) :
+    Falling (fun i => H - u i) := by
+  intro i j h
+  have := inc i j h
+  omega
+
+/-!
+### Starting from the existing search
+
+A convenient witness is the output of the original search on the unused ranks. Its correctness and location were proved separately. Combining the two arguments here displays the actual procedure and identifies exactly what must be known to execute it.
+-/
+
+theorem grid_bound {X : Type} {R : X → X → Prop}
+    {x : Nat → X} {u : Record} {H : Nat}
+    (d : Grid R x u H) (g : Record) (a : Nat) :
+    ∃ n, a ≤ n ∧ n ≤ walk g a (H-u a) ∧
+      Block R x n (reach g n) := by
+  let f : Record := fun i => H-u i
+  let b := H-u a
+  have q : Quiet f g (locate f g a b) :=
+    safe (unused d.2.1 H) g a b (Nat.le_refl _)
+  obtain ⟨le, eq⟩ := measured f g a b
+  refine ⟨_, starts_later f g a b, ?_, ?_⟩
+  · rw [eq]
+    exact walk_mono g a _ b le
+  · intro i j l r s t
+    apply d.2.2
+    have e := (q i l r).trans (q j s t).symm
+    have v := d.1 i
+    have w := d.1 j
+    unfold f at e
+    omega
+
+/-!
+Exercise 15.4. Remove all mention of the starting rank from the bound. Need g be nondecreasing? Explain precisely which monotonicity is used.
+
+Hint. Freeze the request before comparing walks.
+
+Solution. The rank saving only shortens the number of steps. Earlier stages of one walk never lie farther along than later stages. Both occurrences of g are identical. No comparison of durations at different arguments is invoked.
+-/
+
+theorem grid_uniform {X : Type} {R : X → X → Prop}
+    {x : Nat → X} {u : Record} {H : Nat}
+    (d : Grid R x u H) (g : Record) (a : Nat) :
+    ∃ n, n ≤ walk g a H ∧ Block R x n (reach g n) := by
+  obtain ⟨n, _, le, q⟩ := grid_bound d g a
+  exact ⟨n, Nat.le_trans le (walk_mono g a _ _ (by omega)), q⟩
+
+/-!
+Exercise 15.5. Supply the entire grid for an increasing sequence of natural readings bounded by M with a positive bin width w. Use the strict two-sided tolerance in addition form. What goes wrong with the same conclusion for width zero?
+
+Hint. Divide M and the readings by the same positive integer. Consult the division lemma of Chapter 4 twice.
+
+Solution. Take rank x(i) divided by w with the remainder discarded. Monotonicity of division gives the bound M divided by w as well as monotonicity of rank. In one cell each reading is strictly below the other plus w, by using the resolution lemma in the two possible orders. Width zero would require a number to be strictly smaller than itself on the diagonal.
+-/
+
+def CloseUnits (w i j : Nat) : Prop := i < j+w ∧ j < i+w
+
+theorem integer_grid (x : Record) (M w : Nat) (pos : 0 < w)
+    (inc : Nondecreasing x) (limit : ∀ i, x i ≤ M) :
+    Grid (CloseUnits w) x (fun i => x i / w) (M/w) := by
+  refine ⟨fun i => Nat.div_le_div_right (limit i),
+    fun i j h => Nat.div_le_div_right (inc i j h), ?_⟩
+  intro i j eq
+  have p := resolution (x i) (x j) w pos eq
+  have q := resolution (x j) (x i) w pos eq.symm
+  unfold CloseUnits
+  omega
+
+theorem zero_bin (i : Nat) : ¬ CloseUnits 0 i i := by
+  unfold CloseUnits
+  omega
 
 end F22

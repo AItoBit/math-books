@@ -146,4 +146,86 @@ theorem successor_of_ninety_nine : bundled 9 9 + 1 = bundled 10 0 := by
 
 example : bundled 10 0 = 100 := rfl
 
+/-!
+# Reading a number line
+
+A number line puts numbers in order from left to right. Draw eleven
+equally spaced marks. Label the first mark 30 and the last 40. Each
+space between neighboring marks stands for one step. There are eleven
+marks, but only ten spaces. Test this distinction on a shorter line
+from 30 to 32. It has three marks and two spaces.
+
+A number is **between** two other numbers on the line if it is strictly
+to the right of the first and strictly to the left of the second. The
+endpoints themselves are excluded. Thus 35 is between 30 and 40, while
+30 is one of the endpoints.
+
+## Finding the missing labels
+
+**Worked example.** What numbers are strictly between 46 and 50?
+Start one step after 46, at 47. Then take one step at a time until
+the next step would land at 50. The complete list is 47, 48, and 49.
+
+**Why these are all the answers.** A whole number greater than 46
+must be at least 47. A whole number less than 50 must be at most 49.
+The interval from 47 to 49 contains just its two endpoints and 48.
+Lean expresses all three possibilities using “or,” written `∨`.
+-/
+
+theorem between_46_and_50 (n : Nat) :
+    46 < n ∧ n < 50 ↔ n = 47 ∨ n = 48 ∨ n = 49 := by
+  omega
+
+/-!
+**Practice.** A child says 79 is between 78 and 80, and another child
+says there must be a second answer because the interval has two steps.
+Who is right?
+
+**Solution.** The first child is right. The two steps go from 78 to 79
+and from 79 to 80. There is only one interior mark. A whole number
+strictly above 78 is at least 79, and one strictly below 80 is at most
+79. Both conditions hold exactly at 79.
+-/
+
+theorem between_two_steps (start n : Nat) :
+    start < n ∧ n < start + 2 ↔ n = start + 1 := by
+  omega
+
+/-!
+## Comparing distances to neighboring tens
+
+A **distance** on a number line is a count of spaces. From 60 to 64
+there are four spaces, and from 64 to 70 there are six. Hence 64 is
+closer to 60. From 60 to 65 and from 65 to 70 there are five spaces
+each. In that case the distances tie.
+
+Suppose we start at a multiple of ten and move right by a number of
+steps from zero through ten. The distance back to the start is the
+number of steps taken. The distance onward to the next ten is ten
+minus the steps already taken. These distances are equal exactly
+when each is five. Below five, twice the steps taken is below ten.
+Above five, twice the steps taken is above ten. That gives the two
+strict comparisons as well as the tie.
+-/
+
+theorem compare_distances_to_tens (steps : Nat) (h : steps ≤ 10) :
+    (steps < 10 - steps ↔ steps < 5) ∧
+    (steps = 10 - steps ↔ steps = 5) ∧
+    (10 - steps < steps ↔ 5 < steps) := by
+  omega
+
+/-!
+**Practice.** Look at 92, 95, and 98 between 90 and 100. Which is
+closer to 90, which is closer to 100, and which is equally far from
+both?
+
+**Solution.** The steps from 90 are two, five, and eight. Two is below
+five, so 92 is closer to 90. Five is the midpoint, so 95 is equally
+far from both. Eight is above five, so 98 is closer to 100.
+-/
+
+example : 2 < 10 - (2 : Nat) ∧ 5 = 10 - (5 : Nat) ∧
+    10 - (8 : Nat) < 8 := by
+  decide
+
 end MathBooks.NumbersTo100

@@ -1,8 +1,8 @@
 # S1 · Numbers to 100
 
-Opening chapter draft for an English elementary mathematics textbook.
+Working draft for an English elementary mathematics textbook.
 Counting, place value, regrouping, and comparison lead to the first
-hundred. Worked exercises accompany the exposition and Lean checks.
+hundred. Number lines and distances to neighboring tens follow. Worked exercises accompany the exposition and Lean checks.
 
 - [Standalone Lean manuscript](NumbersTo100.lean)
 - [PDF draft](NumbersTo100.pdf)

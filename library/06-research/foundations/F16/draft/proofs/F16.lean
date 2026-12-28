@@ -3041,6 +3041,429 @@ theorem diagonalReflection (r : I → I → Prop)
   U.hasPoint (U.meet big (diag (fun j => Reflects r (S j))
     (fun j => U.reflectStationary r trans diag tails (S j) (stat j))))
 
+
+/-!
+# 22. How much of a sequence survives?
+
+## Reading old coordinates
+
+Return to the embedding j from V into the transitive class M of Chapter 13. Its critical point is κ. We know M must omit sets if κ is the least measurable. Which sets can it possibly omit? Could it be missing a sequence of its own members, even a sequence with only κ terms?
+
+To prepare for this question let U be an ultrafilter on I and let J label a family of coordinates. An array f assigns to each i in I a function from J to A. We can first take the class of the whole array and then read the coordinate b by taking the class of the function sending i to f i b. Call this operation evaluation at b. The ordered list of evaluations, one for each b in J, is the restriction to old coordinates.
+
+**Proposition 22.1.** Evaluation at a fixed coordinate is well defined. Every J-indexed family of points of the ultrapower of A arises by evaluation of one array class.
+
+**Proof.** On a large set where the rows of two arrays agree as functions, their values agree at any specified input. This proves the first assertion. For the second, let x be the proposed family. For each b choose a representative function for x b. At i make a row whose value at b is the value of that representative at i. Reading the assembled array at b returns the very representative chosen for x b. No completeness is needed to assemble the array.
+-/
+
+def evaluate (b : J) : U.Power (J → A) → U.Power A :=
+  Quotient.lift (fun f => U.pack (fun i => f i b)) (by
+    intro f g h
+    apply (U.samePoint _ _).mpr
+    have eq : U.large (fun i => f i = g i) := h
+    exact U.up (fun _ e => congrFun e b) eq)
+
+theorem evaluateRow (b : J) (f : I → J → A) :
+    U.evaluate b (U.pack f) = U.pack (fun i => f i b) := rfl
+
+theorem assemble (x : J → U.Power A) :
+    ∃ z : U.Power (J → A), ∀ b, U.evaluate b z = x b := by
+  obtain ⟨f, hf⟩ := Classical.skolem.mp (fun b => U.representative (x b))
+  exact ⟨U.pack (fun i b => f b i), hf⟩
+
+/-!
+## Is the whole row determined?
+
+**Theorem 22.2.** If U is closed under J-indexed intersections, the old coordinates determine the array class. Conversely, if they determine every array class with truth values as entries, then U is closed under J-indexed intersections.
+
+**Proof.** Choose representatives f and g for two classes. For each coordinate b the set where their values at b agree is large. Intersect these sets. On the resulting large set every coordinate agrees, so the rows are equal as functions. This gives equality of the classes.
+
+Conversely let B be a J-indexed family of large subsets of I. At row i enter the truth value of membership of i in B b at coordinate b. Compare this array with the one whose entries are all true. Each fixed coordinate agrees on a large set by hypothesis on B. If that determines the array class, there must be a large set of indices on which each entire row is true. That is the required intersection.
+
+In the converse the entries have Lean type Prop. Propositional extensionality allows us to identify a true proposition with True. Function extensionality then identifies rows by all their entries in the forward direction.
+-/
+
+theorem determined (closed : U.ClosedUnder J) (x y : U.Power (J → A))
+    (eq : ∀ b, U.evaluate b x = U.evaluate b y) : x = y := by
+  obtain ⟨f, rfl⟩ := U.representative x
+  obtain ⟨g, rfl⟩ := U.representative y
+  have pointwise (b : J) : U.large (fun i => f i b = g i b) :=
+    (U.samePoint (fun i => f i b) (fun i => g i b)).mp (eq b)
+  exact (U.samePoint _ _).mpr
+    (U.up (fun _ all => funext all) (closed _ pointwise))
+
+theorem closedOfDetermined
+    (unique : ∀ x y : U.Power (J → Prop),
+      (∀ b, U.evaluate b x = U.evaluate b y) → x = y) :
+    U.ClosedUnder J := by
+  intro B large
+  let f := fun i b => B b i
+  let g := fun (_ : I) (_ : J) => True
+  have eq : U.pack f = U.pack g := by
+    apply unique
+    intro b
+    rw [evaluateRow, evaluateRow]
+    exact (U.samePoint _ _).mpr
+      (U.up (fun _ h => propext ⟨fun _ => trivial, fun _ => h⟩) (large b))
+  refine U.up ?_ ((U.samePoint _ _).mp eq)
+  intro i e b
+  change f i b
+  rw [e]
+  exact True.intro
+
+/-!
+## Closure of the inner model
+
+**Theorem 22.3.** Let U witness measurability of κ. Every sequence in V of length κ whose terms belong to the collapsed ultrapower M is itself a member of M.
+
+**Proof.** For each ξ below κ choose a representative fξ of the point xξ in the given sequence. This selection is legitimate in V. The inverse collapse gives a unique code for each term. Replacement collects those codes and each is a nonempty set of representatives by Chapter 13. Choice selects one function from each code.
+
+At every index i form the function with domain κ that sends ξ to fξ evaluated at i. The array F of these functions is a set in V by Replacement. In the ultrapower the class of F represents a function with domain j κ. This follows by applying Łoś's theorem to the assertion that each row is a function on κ. Evaluation at j ξ returns exactly xξ by the column calculation. For every ξ below κ, j ξ equals ξ. The resulting function in M thus agrees with the given sequence at every ordinal below κ.
+
+Finally κ belongs to M, and M can restrict a function to that set by Separation. Because M is transitive, the restricted graph has precisely the ordered pairs we want. It is the original sequence. This last restriction is essential. We built a function on j κ but wanted a function on κ.
+
+Here is a consequence worth pausing over. At exactly the length where uniqueness of the array class can fail, existence of the restricted sequence still holds. The two assertions answer quite different questions.
+
+## Exercises with solutions
+
+**Exercise 22.1 · An undetectable entry.** Let U be free on I and put J equal to I. Exhibit two distinct array classes of truth values agreeing at every old coordinate.
+
+**Hint.** Place one false entry in each row and let the column of that entry vary with the row.
+
+**Solution.** Compare the array of all true entries with the one having a false entry precisely on the diagonal. Any given column disagrees at one singleton, so the column classes agree. Every row disagrees at its own index, so the array classes differ. A new coordinate, represented by the identity function, detects the discrepancy.
+-/
+
+theorem hiddenEntry (free : U.Free) :
+    ∃ x y : U.Power (I → Prop), x ≠ y ∧
+      ∀ b, U.evaluate b x = U.evaluate b y := by
+  let f := fun i b : I => i ≠ b
+  let g := fun (_ _ : I) => True
+  refine ⟨U.pack f, U.pack g, ?_, ?_⟩
+  · intro eq
+    obtain ⟨i, e⟩ := U.hasPoint ((U.samePoint _ _).mp eq)
+    have fail : f i i := by rw [e]; exact True.intro
+    exact fail rfl
+  · intro b
+    rw [evaluateRow, evaluateRow]
+    exact (U.samePoint _ _).mpr
+      (U.up (fun _ h => propext ⟨fun _ => trivial, fun _ => h⟩)
+        ((U.neg _).mpr (free b)))
+
+/-!
+**Exercise 22.2 · Shorter sequences.** Show that every sequence of members of M of length α below κ belongs to M. Give a direct argument using the array construction. Where did normality enter either version?
+
+**Hint.** Identify the domain of the resulting function after collapse. For α equal to zero there are no representatives to select.
+
+**Solution.** Assemble the rows on the domain α. After collapse the domain is j α, which is α itself. Each coordinate is fixed, so no final restriction is necessary. For zero this gives the empty function. The calculation requires the critical point computation and choice of representatives, and neither argument assumes normality. In the abstract setting of Proposition 22.1, whenever closure at the index type holds there is even a unique array class for the specified coordinates.
+-/
+
+theorem uniqueAssembly (closed : U.ClosedUnder J) (x : J → U.Power A) :
+    ∃ z : U.Power (J → A), (∀ b, U.evaluate b z = x b) ∧
+      ∀ y, (∀ b, U.evaluate b y = x b) → y = z := by
+  obtain ⟨z, hz⟩ := U.assemble x
+  exact ⟨z, hz, fun y hy => U.determined closed y z
+    (fun b => (hy b).trans (hz b).symm)⟩
+
+
+/-!
+# 23. The first ranks of the inner model
+
+## What else must be in M?
+
+Let U be a free κ-complete ultrafilter witnessing the measurability of κ, with j and M as in Chapter 13. Every subset X of κ belongs to M. Indeed its characteristic function, with values zero and one, is a sequence of members of M of length κ. Chapter 22 puts the sequence in M, and Separation there recovers X as the coordinates where the value is one.
+
+There is a shorter proof, and it reveals a wider pattern. The ordinal κ belongs to M, as does j X. For every ξ below κ, membership of ξ in X is equivalent to membership of j ξ in j X. Since j ξ is ξ, we recover X by intersecting j X with κ. The one intersection discards whatever happens at the new coordinates.
+
+Here is the general principle. A point x is fixed by j when j x equals x. If j preserves and reflects membership and fixes every member of a set B, then every subset X of B equals the intersection of B with j X. In this calculation j need not fix B as an object, and generally does not fix X either.
+-/
+
+end Measure
+
+namespace Ranks
+
+variable {D : Type u} (E : D → D → Prop) (j : D → D)
+
+def Within (B X : D) : Prop := ∀ x, E x X → E x B
+
+theorem recover (reflects : ∀ a b, E (j a) (j b) ↔ E a b) (B X : D)
+    (fixed : ∀ x, E x B → j x = x) (sub : Within E B X) (z : D) :
+    E z X ↔ E z B ∧ E z (j X) := by
+  constructor
+  · intro hx
+    have hb := sub z hx
+    have hj := (reflects z X).mpr hx
+    rw [fixed z hb] at hj
+    exact ⟨hb, hj⟩
+  · rintro ⟨hb, hj⟩
+    apply (reflects z X).mp
+    rw [fixed z hb]
+    exact hj
+
+/-!
+## The rank bound behind the proof
+
+Recall Vα from Chapter 12. The set Vκ consists exactly of sets of rank below κ. We claim that Vα has cardinality below κ for every α below κ.
+
+**Proof.** The claim holds at zero. At a successor it follows from the strong limit property of κ. At a limit λ below κ, take the union of the earlier stages. Here is a way to justify the size bound without using a formula for infinite cardinal multiplication. If the union had size at least κ, choose an injection of κ into it. The preimage of each earlier stage under this injection has smaller size than κ. These preimages cover κ and there are fewer than κ of them. This contradicts the small-cover obstruction of Theorem 3.1. This proof works for any union of fewer than κ sets of smaller size.
+
+**Proposition 23.1.** The map j fixes every member of Vκ.
+
+**Proof.** Induct on rank. The set x under consideration has rank α below κ. It is a subset of Vα and therefore has size less than κ. By the old-predecessor argument of Chapter 13 every member of j x is j y for some y in x. By induction each such y is fixed. Conversely every y in x belongs to j x by the same fixedness and elementarity. Extensionality gives equality.
+
+This is the rigidity argument of Chapter 10 on a restricted domain. The hypothesis called smallImage below says that the image of a point in the domain has exactly the images of its predecessors as members. It is a conclusion of completeness for the small sets just considered. Stating it for all sets without the size restriction would incorrectly force κ to be fixed.
+-/
+
+theorem fixedRegion (wf : WellFounded E) (ext : Worlds.Extensional E)
+    (region : D → Prop) (down : Construction.TransitivePart E region)
+    (smallImage : ∀ a, region a → ∀ z, E z (j a) ↔ ∃ b, E b a ∧ j b = z)
+    (a : D) (ha : region a) : j a = a := by
+  suffices all : ∀ x, region x → j x = x from all a ha
+  intro x
+  apply wf.induction x
+  intro y ih hy
+  apply ext
+  intro z
+  rw [smallImage y hy z]
+  constructor
+  · rintro ⟨b, hb, rfl⟩
+    rw [ih b hb (down b y hb hy)]
+    exact hb
+  · intro hz
+    exact ⟨z, hz, ih z hz (down z y hz hy)⟩
+
+/-!
+## One level farther
+
+**Theorem 23.2.** The two worlds have the same cumulative hierarchy through the stage immediately after κ.
+
+**Proof.** By Proposition 23.1 every set in Vκ lies in M, since every image of j does. A set in M has the same rank there and in V. To see this, induct on membership. Its members are exactly the same, their ranks agree by induction, and the supremum of their successor ranks is computed by the same union of ordinals. Thus the set which M computes as its κ-th stage is exactly Vκ. In particular Vκ itself belongs to M.
+
+Now apply the intersection calculation to an arbitrary subset X of Vκ. The bounding set Vκ is in M, as is j X. Separation in M forms their intersection and transitivity gives the correct answer. Hence every such X is in M. Conversely any set M regards as a subset of Vκ really is one by bounded absoluteness. The two power sets coincide. These are exactly the two stages immediately after κ.
+
+There is a useful distinction here between having each element of a collection and containing the collection as a set. We proved that M has the correct stage at κ by comparing ranks, then used the fact that this stage is an internal set. An arbitrary subclass of M with only members in M might fail to be a set of M.
+
+The next result makes the final separation step explicit. The closure hypothesis provides an internal object realizing the intersection. Extensionality identifies it with X.
+-/
+
+theorem subsetsInside (ext : Worlds.Extensional E)
+    (reflects : ∀ a b, E (j a) (j b) ↔ E a b)
+    (M : D → Prop) (image : ∀ x, M (j x))
+    (inter : ∀ a b, M a → M b → ∃ c, M c ∧ ∀ z, E z c ↔ E z a ∧ E z b)
+    (B : D) (bound : M B) (fixed : ∀ x, E x B → j x = x)
+    (X : D) (sub : Within E B X) : M X := by
+  obtain ⟨c, hc, desc⟩ := inter B (j X) bound (image X)
+  have eq : c = X := ext c X (fun z =>
+    (desc z).trans (recover E j reflects B X fixed sub z).symm)
+  exact eq ▸ hc
+
+/-!
+## Exercises with solutions
+
+**Exercise 23.1 · An image larger than its original.** Interpret the intersection formula first with X equal to κ and then with X a subset of κ. Why would replacing the formula by j X equals X be wrong? Give a criterion using the identity class for a difference to occur.
+
+**Hint.** The identity class lies in j κ and its membership in j X can be tested on the original indices.
+
+**Solution.** With X equal to κ, intersecting j κ with κ simply gives κ, since j κ is strictly larger. For an arbitrary X the same intersection recovers exactly the old members of X. The collapsed identity class is at least κ, so is outside X. It lies in j X exactly when the set of indices belonging to X is large. Thus a large X always gains a new member. The formal calculation below checks the difference once a point outside the bound is supplied.
+-/
+
+theorem gainsPoint (B X z : D) (sub : Within E B X)
+    (outside : ¬ E z B) (gained : E z (j X)) : j X ≠ X := by
+  intro same
+  rw [same] at gained
+  exact outside (sub z gained)
+
+/-!
+**Exercise 23.2 · The next cardinal.** Let κ⁺ denote the least cardinal greater than κ. Prove that κ⁺ is the same in M and V. You may first show that every ordinal of size at most κ in V is seen to have size at most κ in M.
+
+**Hint.** Transport its order to a subset of κ and recover the ordinal by a collapse inside M. Explain why the transported relation belongs to M.
+
+**Solution.** In V choose an injection from the ordinal α into κ. Let D be its range and transfer the well-order to D. Both D and the transferred relation belong to M. Indeed D is a subset of κ and each ordered pair of ordinals below κ has rank below κ, since its rank is bounded by the larger ordinal plus a fixed finite number. Thus the relation is a subset of Vκ, and Theorem 23.2 applies.
+
+Every nonempty subset of D in M has the same least element under that order as it has in V. Hence M regards the order as a well-order. It constructs an isomorphism from D onto an ordinal by the recursion of Chapter 10. In V this is still an isomorphism because its domain, range and comparisons can all be checked on the same sets. Uniqueness of order type identifies the ordinal with α. Therefore M sees an injection of α into κ.
+
+Conversely an injection in M remains an injection in V, so no larger ordinal is accidentally counted as small. The two worlds agree on which ordinals have size at most κ, and hence on the first one which does not. The code checks this final least-element argument using two predicates for smallness.
+-/
+
+theorem sameBoundary (linear : ∀ a b, E a b ∨ a = b ∨ E b a)
+    (P Q : D → Prop) (agree : ∀ x, P x ↔ Q x) (a b : D)
+    (left : Scott.Least E (fun x => ¬ P x) a)
+    (right : Scott.Least E (fun x => ¬ Q x) b) : a = b := by
+  rcases linear a b with ab | eq | ba
+  · exact False.elim (right.2 a ab (fun qa => left.1 ((agree a).mpr qa)))
+  · exact eq
+  · exact False.elim (left.2 b ba (fun pb => right.1 ((agree b).mp pb)))
+
+end Ranks
+
+namespace Measure
+variable {I : Type u} (U : Measure I)
+
+
+/-!
+# 24. A measure outside its own ultrapower
+
+## A collection of subsets
+
+Every subset of κ is in the inner model M, and the power set of κ computed inside M is the actual power set. A measure U is a subset of that power set. Does M contain U?
+
+In Exercise 14.2 we answered the question for a measure on the least measurable cardinal. There the decisive fact was that M saw no measurable cardinal before j κ. When κ is an arbitrary measurable cardinal, that argument is unavailable. M could regard κ itself as measurable, witnessed by a different measure. We need an argument capable of distinguishing one particular measure from all the others.
+
+**Theorem 24.1.** If U is a normal measure on a measurable cardinal κ, then U does not belong to the transitive collapse of the ultrapower of V by U.
+
+We will prove this by making one subset of κ whose membership in U cannot be predicted from its initial segments. There are two ingredients. First we must find a way to represent each actual subset of κ by a row of short initial segments. Then we must solve a recursion in which a decision at an index can refer to all preceding decisions but cannot refer to itself.
+
+## Representing a subset by its initial segments
+
+For a subset X of κ let its trace at α be the intersection of X with α. In particular the trace at α carries no information about whether α itself belongs to X.
+
+**Lemma 24.2.** The class of the function sending α to the trace of X at α collapses to X.
+
+**Proof.** Before collapse, taking the intersection of the constant class of X with the identity class gives the class of these traces. Indeed a point represented by f belongs to the latter exactly when on a large set of indices α the value f α belongs both to X and to α. By the binary intersection law this is equivalent to the two separate membership tests. After collapse the intersection is therefore j X intersected with the ordinal represented by identity. Normality identifies this ordinal with κ by Chapter 6 and the critical point calculation. Chapter 23 now says that the intersection is X.
+
+The code checks the coordinate calculation for an arbitrary relation E. The operation cut is assumed to give an intersection with respect to E. In the application this operation is set intersection.
+-/
+
+variable {D : Type v}
+
+theorem traceTest (E : D → D → Prop) (cut : D → D → D)
+    (law : ∀ a b x, E x (cut a b) ↔ E x a ∧ E x b)
+    (X : D) (index : I → D) (z : U.Power D) :
+    U.liftRel E z (U.pack (fun i => cut X (index i))) ↔
+      U.liftRel E z (U.diag X) ∧ U.liftRel E z (U.pack index) := by
+  obtain ⟨f, rfl⟩ := U.representative z
+  exact (U.replaceOn U.full (fun i _ => law X (index i) (f i))).trans
+    (U.both (fun i => E (f i) X) (fun i => E (f i) (index i)))
+
+/-!
+## What a representative of the measure would do
+
+Suppose U itself belonged to M. Choose a function F whose class collapses to U. We do not need the values F α to be measures. Each is a set, so we can ask whether the trace of an arbitrary X at α belongs to F α. Call the answer the prediction at α.
+
+The lifted membership test and Lemma 24.2 now imply the following equivalence for every subset X of κ. The set X belongs to U exactly when the set of indices α predicting yes for X belongs to U. In other words the original ultrafilter vote on X is recovered by a vote on predictions made using only the past of X.
+
+Try this on three stages. At stage zero the predictor sees only the empty history. Suppose it answers yes, and we deliberately record no. At the next stage the history is still the empty set of selected indices, though the stage label is now one. Suppose that predictor answers no. We record yes. The predictor at stage two now sees precisely the singleton of one. Whatever answer it gives we can still record the opposite. Nothing we record changes an earlier predictor's input.
+
+## The recursion that defeats every prediction
+
+Let r be a well-founded relation on a type I. A prediction rule assigns to each i a test of a subset of I. At i we give it the subset of earlier indices where our final record is true. No regularity of these tests is needed. They can be arbitrary functions of their input.
+
+**Lemma 24.3.** There is a record X such that for every i, membership of i in X is the negation of the prediction made at i using the earlier part of X.
+
+**Proof.** By well-founded recursion, at i first form the subset of the predecessors already marked true. Apply the test at i to this subset and record the opposite. The earlier values are available by the recursion hypothesis. If two proposed records disagreed, take a minimal point of disagreement. They would give the test there identical inputs and hence would record the same answer. This also proves uniqueness.
+
+The Lean recursor supplies a function on predecessors, with a proof of the comparison required at each input. The conditional below returns false outside those predecessors. This makes the input an ordinary predicate on all of I while keeping the use of the recursive function legitimate.
+-/
+
+def past (r : I → I → Prop) (X : I → Prop) (i : I) : I → Prop :=
+  fun k => r k i ∧ X k
+
+theorem opposite (r : I → I → Prop) (wf : WellFounded r)
+    (predict : I → (I → Prop) → Prop) :
+    ∃ X, ∀ i, X i ↔ ¬ predict i (past r X i) := by
+  classical
+  let step := fun (i : I) (prev : ∀ k, r k i → Prop) =>
+    ¬ predict i (fun k => if h : r k i then prev k h else False)
+  let X : I → Prop := wf.fix step
+  refine ⟨X, ?_⟩
+  intro i
+  have eq : X i = step i (fun k _ => X k) := WellFounded.fix_eq wf step i
+  have mask : (fun k => if _ : r k i then X k else False) = past r X i := by
+    funext k
+    by_cases e : r k i
+    · simp [past, e]
+    · simp [past, e]
+  rw [eq]
+  change (¬ predict i (fun k => if _ : r k i then X k else False)) ↔ _
+  rw [mask]
+
+theorem oppositeUnique (r : I → I → Prop) (wf : WellFounded r)
+    (predict : I → (I → Prop) → Prop) (X Y : I → Prop)
+    (hx : ∀ i, X i ↔ ¬ predict i (past r X i))
+    (hy : ∀ i, Y i ↔ ¬ predict i (past r Y i)) : X = Y := by
+  funext i
+  apply wf.induction i
+  intro j prev
+  have e : past r X j = past r Y j := by
+    funext k
+    apply propext
+    exact ⟨fun h => ⟨h.1, (prev k h.1) ▸ h.2⟩,
+      fun h => ⟨h.1, (prev k h.1).symm ▸ h.2⟩⟩
+  exact propext ((hx j).trans (by rw [e]; exact (hy j).symm))
+
+/-!
+## The contradiction
+
+**Proof of Theorem 24.1.** Apply Lemma 24.3 to the ordinal order below κ with the test at α asking whether the supplied set belongs to F α. Let X be the resulting record. The set of indices predicting yes is exactly the complement of X in κ. Yet the representation of U would give the same vote to X and this set of predictions. An ultrafilter gives opposite votes to complementary sets. This contradiction shows that no such representative F exists.
+
+Where was normality needed? Only in Lemma 24.2, to give the identity class the prescribed collapse. The impossibility of recovering every vote from predictions about past values is a theorem about any ultrafilter and any well-founded relation. The following proof verifies this general conclusion.
+-/
+
+theorem noPastVote (r : I → I → Prop) (wf : WellFounded r)
+    (predict : I → (I → Prop) → Prop) :
+    ¬ ∀ X, U.large X ↔ U.large (fun i => predict i (past r X i)) := by
+  intro recovers
+  obtain ⟨X, oppositeAt⟩ := opposite r wf predict
+  let Y := fun i => predict i (past r X i)
+  have eq : U.large X ↔ ¬ U.large Y :=
+    (U.replaceOn U.full (fun i _ => oppositeAt i)).trans (U.neg Y)
+  have bad : U.large Y ↔ ¬ U.large Y := (recovers X).symm.trans eq
+  have no : ¬ U.large Y := fun h => bad.mp h h
+  exact no (bad.mpr no)
+
+/-!
+To connect this obstruction directly to a quotient, suppose each subset has a code in a domain D with a relation E. Present a subset X in the quotient by the row of codes of its traces. No point of the quotient can have exactly the winning rows as its predecessors among these tests. Indeed a representative f of such a point would predict at i by testing the supplied code against f i. This gives the prohibited recovery rule. The identification of these trace rows with the actual subsets of κ after collapse remains the set-theoretic argument of Lemma 24.2.
+-/
+
+theorem noRepresentative (r : I → I → Prop) (wf : WellFounded r)
+    (code : (I → Prop) → D) (E : D → D → Prop) (z : U.Power D) :
+    ¬ ∀ X, U.large X ↔ U.liftRel E (U.pack (fun i => code (past r X i))) z := by
+  obtain ⟨f, rfl⟩ := U.representative z
+  exact U.noPastVote r wf (fun i S => E (code S) (f i))
+
+/-!
+## A first comparison of measures
+
+For two normal measures W and U on the same cardinal, say W is below U in the Mitchell relation when W belongs to the transitive ultrapower by U. Theorem 24.1 proves irreflexivity of this relation. This is one part of understanding its order structure. Irreflexivity alone cannot imply well-foundedness, as the usual strict order on the integers reminds us.
+
+Suppose W is below U. Every subset of κ has already survived the passage to M. Since W is a member of M, the argument of Exercise 14.2 makes it an internal witness to measurability. Under this hypothesis M sees κ as measurable, despite being unable to contain the original U. The contrast with the least measurable cardinal explains why identifying a specific missing measure was necessary.
+
+## Exercises with solutions
+
+**Exercise 24.1 · Permit a glance at the present.** Change the rule so that the predictor at i can also see the decision at i. Construct a predictor recovering every vote, for every ultrafilter.
+
+**Hint.** The predictor may ignore all strictly earlier entries.
+
+**Solution.** Ask whether i belongs to the supplied record. If the input includes the present entry this reproduces X point by point. Hence it reproduces its vote. Trying to form the opposite record now requires the decision at i to be the negation of itself. The recursive argument fails exactly where the comparison ceases to be strict.
+-/
+
+def throughNow (r : I → I → Prop) (X : I → Prop) (i k : I) :=
+  (r k i ∨ k = i) ∧ X k
+
+theorem presentAllowed (r : I → I → Prop) :
+    ∃ predict : I → (I → Prop) → Prop, ∀ X,
+      U.large X ↔ U.large (fun i => predict i (throughNow r X i)) := by
+  refine ⟨fun i input => input i, ?_⟩
+  intro X
+  exact U.replaceOn U.full (fun _ _ =>
+    ⟨fun h => ⟨Or.inr rfl, h⟩, fun h => h.2⟩)
+
+/-!
+**Exercise 24.2 · Predicting on a large set.** Suppose a fixed family of predictions recovers the vote correctly whenever X is large. Is the argument of Theorem 24.1 alone sufficient to refute this weaker claim? What if recovery is required for all X but the predictions are changed arbitrarily off a fixed large set of indices?
+
+**Hint.** First consider the constant yes predictor. For the second question recall the replacement principle of Chapter 1.
+
+**Solution.** A predictor that always answers yes has a large set of yes answers for every large X. The weaker claim is true for that predictor. For the opposite record in the diagonal argument, X is empty. It lies outside the promised domain of correctness. On the other hand, editing predictions off a fixed large set never changes the vote for any input. If the edited predictions recovered all votes, the original ones would too. This contradicts the theorem even if the edited values themselves used the whole record.
+-/
+
+theorem editedVote (r : I → I → Prop) (wf : WellFounded r)
+    (predict : I → (I → Prop) → Prop)
+    (editor : (I → Prop) → I → Prop) (S : I → Prop) (big : U.large S)
+    (same : ∀ X i, S i → (editor X i ↔ predict i (past r X i))) :
+    ¬ ∀ X, U.large X ↔ U.large (editor X) := by
+  intro works
+  exact U.noPastVote r wf predict (fun X =>
+    (works X).trans (U.replaceOn big (same X)))
+
 end Measure
 end LargeCardinals
 
@@ -3051,7 +3474,7 @@ end LargeCardinals
 
 The construction in Chapters 5 through 8 works for an arbitrary binary relation. To compare it with accounts of measurable cardinals, specialize that relation to membership. Our word “large” means membership in an ultrafilter. In a discussion of a general filter, meeting every large set can be weaker than being large. For an ultrafilter these tests coincide by the complement law.
 
-Kameryn J. Williams, [MATH655 Lecture Notes, Part 1.1, Measurable Cardinals](https://juliakw.net/teaching/2019/math655/part1.1.pdf). Compare Proposition 41 with Chapters 4 and 6, and Exercises 42 and 43 with Chapter 15. To see how the two constructions there fit together, represent κ in the collapsed ultrapower by g. Membership of κ in j X means precisely that the preimage of X under g belongs to the original measure. Thus the vote defined from the embedding and the pushforward agree on every subset of κ.
+Kameryn J. Williams, [MATH655 Lecture Notes, Part 1.1, Measurable Cardinals](https://juliakw.net/teaching/2019/math655/part1.1.pdf). Compare Proposition 31 with the sequence and rank arguments in Chapters 22 and 23, Proposition 41 with Chapters 4 and 6, and Exercises 42 and 43 with Chapter 15. To see how the two constructions there fit together, represent κ in the collapsed ultrapower by g. Membership of κ in j X means precisely that the preimage of X under g belongs to the original measure. Thus the vote defined from the embedding and the pushforward agree on every subset of κ.
 
 Andrew Marks, [Set Theory](https://math.berkeley.edu/~marks/notes/set_theory_notes_4.pdf). Sections 18 through 20 develop the background for Chapters 9 through 12. Compare Lemma 20.7 with the agreement of levels in Theorem 12.3. In Section 23, Lemma 23.8 and Theorem 23.11 give the critical point computation and Scott's theorem. When reading the latter, mark every occurrence of the word measurable with the world where its quantifiers are evaluated.
 

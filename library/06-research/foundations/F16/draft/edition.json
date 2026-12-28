@@ -2,8 +2,8 @@
   "code": "F16",
   "status": "draft",
   "target_pdf_pages": 450,
-  "pdf_pages": 118,
-  "chapters": 21,
+  "pdf_pages": 135,
+  "chapters": 24,
   "starts": {
     "Large Cardinals and Inner Models": 3,
     "1. Deciding which sets are large": 6,
@@ -27,16 +27,19 @@
     "19. What a normal measure must see": 101,
     "20. A measurable cardinal looks below itself": 106,
     "21. Reflecting stationarity": 112,
-    "Reading notes and conventions": 117
+    "22. How much of a sequence survives?": 117,
+    "23. The first ranks of the inner model": 122,
+    "24. A measure outside its own ultrapower": 127,
+    "Reading notes and conventions": 134
   },
-  "pdf_internal_links": 140,
-  "solved_exercises": 40,
-  "lean_theorems": 154,
+  "pdf_internal_links": 160,
+  "solved_exercises": 46,
+  "lean_theorems": 172,
   "sha256": {
-    "proofs/F16.lean": "3598ddc90252cff98f33ea1d843d24977bf8c3ea266c5d4b7444dd837a8c2220",
-    "proofs/audit.json": "812592776dbc34b22e4f5a769b3b1d3a1c7ae0d3be40f751c1b91fa6a92c658a",
-    "print/F16.pdf": "b9b8108d38a527aa401b2ac09a421118e218eef5e23407a0babb8a4d3f6de5a0",
-    "F16.epub": "791bd107d7a6204e598924e622ba21426683891b8e242fce2597478af4f17c1a",
-    "F16.html": "5fac2bbfb3c6d4245d958007e035593dfa75bca9985717b8daf7686095647d4b"
+    "proofs/F16.lean": "384bba8cc2a04a7ddd4091b5c92c96b38eafbd63e03f3d3479254faa0fdcfc63",
+    "proofs/audit.json": "8e6a3ca59dc9620b1f946d7f821ecddd18831a7a0ed53d576455bd30908fccbe",
+    "print/F16.pdf": "2d3630b3b7d64a4d905a93716ce2a1efe6e92ab4b0a7f6d8aeeeb38032ea6659",
+    "F16.epub": "1f7a28c8079007b743173f287ca1c3b515f27723f0290543b0d7da66ebe9ea64",
+    "F16.html": "f51d522c00e082173128d9fb79c684c975e3984f8560678745258aa45ff7daa1"
   }
 }

@@ -1,7 +1,7 @@
 {
-  "source_sha256": "3598ddc90252cff98f33ea1d843d24977bf8c3ea266c5d4b7444dd837a8c2220",
+  "source_sha256": "384bba8cc2a04a7ddd4091b5c92c96b38eafbd63e03f3d3479254faa0fdcfc63",
   "lean": "4.36.0",
-  "theorems": 154,
+  "theorems": 172,
   "dependencies": {
     "LargeCardinals.Measure.hasPoint": [
       "Classical.choice",
@@ -617,6 +617,68 @@
       "propext"
     ],
     "LargeCardinals.Measure.diagonalReflection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.evaluateRow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.assemble": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.determined": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.closedOfDetermined": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.hiddenEntry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.uniqueAssembly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Ranks.recover": [],
+    "LargeCardinals.Ranks.fixedRegion": [
+      "propext"
+    ],
+    "LargeCardinals.Ranks.subsetsInside": [],
+    "LargeCardinals.Ranks.gainsPoint": [],
+    "LargeCardinals.Ranks.sameBoundary": [],
+    "LargeCardinals.Measure.traceTest": [
+      "propext"
+    ],
+    "LargeCardinals.Measure.opposite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.oppositeUnique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.noPastVote": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.noRepresentative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.presentAllowed": [],
+    "LargeCardinals.Measure.editedVote": [
       "Classical.choice",
       "Quot.sound",
       "propext"

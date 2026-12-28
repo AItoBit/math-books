@@ -44,3 +44,9 @@ Try a recognition question to test a definition, then a proof to combine ideas. 
 | [20.2 · One more reflection](proofs/F16.lean#L2873) | Challenge | [p. 111](print/F16.pdf#page=111) | [reflectUnbounded](proofs/F16.lean#L2880) |
 | [21.1 · A common point of reflection](proofs/F16.lean#L3010) | Proof | [p. 115](print/F16.pdf#page=115) | [commonReflection](proofs/F16.lean#L3017) |
 | [21.2 · A sequence as long as κ](proofs/F16.lean#L3028) | Challenge | [p. 116](print/F16.pdf#page=116) | [diagonalReflection](proofs/F16.lean#L3035) |
+| [22.1 · An undetectable entry](proofs/F16.lean#L3129) | Recognition | [p. 120](print/F16.pdf#page=120) | [hiddenEntry](proofs/F16.lean#L3136) |
+| [22.2 · Shorter sequences](proofs/F16.lean#L3153) | Proof | [p. 121](print/F16.pdf#page=121) | [uniqueAssembly](proofs/F16.lean#L3160) |
+| [23.1 · An image larger than its original](proofs/F16.lean#L3262) | Recognition | [p. 125](print/F16.pdf#page=125) | [gainsPoint](proofs/F16.lean#L3269) |
+| [23.2 · The next cardinal](proofs/F16.lean#L3276) | Challenge | [p. 126](print/F16.pdf#page=126) | [sameBoundary](proofs/F16.lean#L3287) |
+| [24.1 · Permit a glance at the present](proofs/F16.lean#L3432) | Recognition | [p. 132](print/F16.pdf#page=132) | [presentAllowed](proofs/F16.lean#L3442) |
+| [24.2 · Predicting on a large set](proofs/F16.lean#L3451) | Challenge | [p. 133](print/F16.pdf#page=133) | [editedVote](proofs/F16.lean#L3458) |

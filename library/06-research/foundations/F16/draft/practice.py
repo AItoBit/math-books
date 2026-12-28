@@ -3,8 +3,8 @@ import re
 from pathlib import Path
 import fitz
 
-warm=set("1.1 1.2 2.1 3.1 4.1 5.1 6.2 8.1 9.2 10.2 13.1 14.1 15.1 16.1 17.2 19.2 20.1".split())
-challenge=set("4.2 7.1 10.1 11.2 14.2 16.2 17.1 18.2 19.1 20.2 21.2".split())
+warm=set("1.1 1.2 2.1 3.1 4.1 5.1 6.2 8.1 9.2 10.2 13.1 14.1 15.1 16.1 17.2 19.2 20.1 22.1 23.1 24.1".split())
+challenge=set("4.2 7.1 10.1 11.2 14.2 16.2 17.1 18.2 19.1 20.2 21.2 23.2 24.2".split())
 
 def index(src,audit):
     guide=["# F16 · Practice by chapter","",

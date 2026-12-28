@@ -1,0 +1,709 @@
+import Std
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option warningAsError true
+
+namespace F18
+
+/-!
+# O-Minimality and Diophantine Geometry
+
+A line of ink can touch every vertical line just once and still pass
+through many rational points. Consider the arc y = x² for 0 ≤ x ≤ 1.
+Where should we look for its rational points? Can a finite search
+certify that it has found every point below a given height?
+
+Our first tool will be a restriction on the shapes that can appear
+along a line. Our second will be a way to measure the arithmetic
+complexity of a point. A useful distinction will emerge. The set of
+parameters may be a single interval even when the number of points
+visible at different heights changes in sharp jumps.
+
+## 1. What can happen near the end of a line?
+
+### A test with a moving observer
+
+Paint some points of the real line blue. An observer reads the colours
+at times 0, 1, 2, ... while moving to the right. The observer can
+pause or jump. If the blue set is a single interval, a record of
+blue, white, blue in that order is impossible. The middle position
+lies between the other two.
+
+Call a subset of an ordered set convex when it contains every point
+between any two of its members. This use of convexity needs only order.
+Empty sets, singletons and intervals with any choice of endpoints are
+convex. Two separated intervals need not have convex union.
+
+A structure on the ordered real line specifies the functions and
+relations allowed in a formula, along with the order. A set is
+definable if a formula describes membership. We allow real parameters
+and quantification over the whole line. An expansion of the ordered
+real field is o-minimal if every definable subset of the line is a
+finite union of points and intervals. This is a condition on all
+formulas, including formulas with quantifiers.
+
+For the next argument, knowing that our particular set is a finite
+union of convex pieces suffices. We represent a subset by its
+membership predicate. A finite decomposition begins with the empty
+predicate and adjoins one convex piece at a time. Neither disjointness
+nor an ordering of the pieces is required.
+-/
+
+def Convex {X : Type} [LE X] (S : X → Prop) : Prop :=
+  ∀ ⦃x y z : X⦄, x ≤ y → y ≤ z → S x → S z → S y
+
+inductive Pieces {X : Type} [LE X] : (X → Prop) → Prop where
+  | empty : Pieces (fun _ : X => False)
+  | join {A B : X → Prop} :
+      Convex A → Pieces B → Pieces (fun x => A x ∨ B x)
+
+/-!
+### Lemma 1.1. Sampling preserves a finite decomposition
+
+Let S be a finite union of convex sets and let u be a nondecreasing
+sequence of positions. The set of indices n for which u(n) belongs
+to S is a finite union of convex sets of natural numbers.
+
+Proof. For a single piece A, suppose i ≤ j ≤ k and both u(i) and u(k)
+belong to A. Then u(i) ≤ u(j) ≤ u(k), so u(j) belongs to A. For the
+union, repeat this argument for each piece. An empty union gives no
+indices. This proof places no definability requirement on the observer.
+-/
+
+theorem trace_pieces {X : Type} [LE X] {S : X → Prop}
+    (h : Pieces S) (u : Nat → X) (hu : ∀ i j, i ≤ j → u i ≤ u j) :
+    Pieces (fun i => S (u i)) := by
+  induction h with
+  | empty => exact Pieces.empty
+  | @join A B hA _ ih =>
+    apply Pieces.join (A := fun i => A (u i)) (B := fun i => B (u i))
+    · intro i j k hij hjk hi hk
+      exact hA (hu i j hij) (hu j k hjk) hi hk
+    · exact ih
+
+/-!
+### Lemma 1.2. The last colour of a single piece
+
+A convex set of observation times either contains every sufficiently
+late time or misses every sufficiently late time.
+
+Proof. Suppose first that for every n there is a later or equal
+observation in the set. Choose one such time a starting from zero.
+For any j ≥ a choose another such time k ≥ j. Convexity puts j between
+two visits, so the whole tail starting at a is blue. If the supposition
+fails, some n has no visit at or after n. The entire tail is white.
+
+The two alternatives have opposite quantifier patterns. Having a visit
+after each starting time is initially weaker than having every time
+after a single starting time be a visit. Convexity supplies the missing
+implication.
+-/
+
+def Settles (P : Nat → Prop) : Prop :=
+  (∃ a, ∀ j, a ≤ j → P j) ∨ (∃ a, ∀ j, a ≤ j → ¬ P j)
+
+theorem convex_settles {P : Nat → Prop} (h : Convex P) : Settles P := by
+  by_cases hfar : ∀ n, ∃ k, n ≤ k ∧ P k
+  · obtain ⟨a, _, ha⟩ := hfar 0
+    left
+    refine ⟨a, ?_⟩
+    intro j hj
+    obtain ⟨k, hjk, hk⟩ := hfar j
+    exact h hj hjk ha hk
+  · right
+    apply Classical.byContradiction
+    intro hn
+    apply hfar
+    intro n
+    apply Classical.byContradiction
+    intro hnone
+    exact hn ⟨n, fun j hj hp => hnone ⟨j, hj, hp⟩⟩
+
+/-!
+### Theorem 1.3. Eventual constancy
+
+The colour seen by any nondecreasing observer of a finite union of
+convex pieces is eventually constant.
+
+Proof. Apply Lemma 1.1. The empty union stays white. On adjoining a
+piece, a blue tail for either the new piece or the previous union
+makes the enlarged union blue there. If both tails are white, take
+the larger of their two starting indices. Both sets are then absent
+from that point on. Induction over the finite decomposition finishes
+the proof.
+-/
+
+theorem pieces_settle {P : Nat → Prop} (h : Pieces P) : Settles P := by
+  induction h with
+  | empty => exact Or.inr ⟨0, fun _ _ hf => hf⟩
+  | join hA _ ih =>
+    rcases convex_settles hA with ⟨a, ha⟩ | ⟨a, ha⟩
+    · exact Or.inl ⟨a, fun j hj => Or.inl (ha j hj)⟩
+    rcases ih with ⟨b, hb⟩ | ⟨b, hb⟩
+    · exact Or.inl ⟨b, fun j hj => Or.inr (hb j hj)⟩
+    · right
+      refine ⟨max a b, ?_⟩
+      intro j hj
+      exact fun h => h.elim (ha j (by omega)) (hb j (by omega))
+
+theorem sampled_tail {X : Type} [LE X] {S : X → Prop}
+    (h : Pieces S) (u : Nat → X) (hu : ∀ i j, i ≤ j → u i ≤ u j) :
+    Settles (fun i => S (u i)) :=
+  pieces_settle (trace_pieces h u hu)
+
+/-!
+### Exercise 1.4. A forbidden predicate
+
+Suppose S is visited at every even time and missed at every odd time.
+Show that S cannot have a finite convex decomposition if the observer
+moves monotonically. Apply this to an expansion of the real field in
+which the set of nonnegative integers is definable.
+
+Hint. Start at the alleged stabilisation time a. Test 2a and 2a + 1.
+
+Solution. Both test times are at least a. The miss at the odd time rules out a
+blue tail and the even visit rules out a white tail. This contradicts
+Theorem 1.3. On the real line take u(n) = n/2. Its even positions are
+integers and its odd positions lie strictly between consecutive
+integers. Thus the indicated expansion fails o-minimality.
+
+The formal result below takes the two observations as hypotheses. It
+therefore applies to the same sampling pattern on any ordered set.
+-/
+
+theorem alternating_obstruction {X : Type} [LE X] {S : X → Prop}
+    (u : Nat → X) (hu : ∀ i j, i ≤ j → u i ≤ u j)
+    (he : ∀ n, S (u (2 * n))) (ho : ∀ n, ¬ S (u (2 * n + 1))) :
+    ¬ Pieces S := by
+  intro h
+  rcases sampled_tail h u hu with ⟨a, ha⟩ | ⟨a, ha⟩
+  · exact ho a (ha (2 * a + 1) (by omega))
+  · exact ha (2 * a) (by omega) (he a)
+
+/-!
+### Exercise 1.5. Why monotonicity matters
+
+Find a single convex set of natural numbers and a moving observer for which
+the colours alternate forever.
+
+Solution. Use the singleton containing zero. Observe the position
+n modulo two at time n. The singleton is convex by antisymmetry, and
+the two positions are zero and one. The transition from time one to
+time two moves backwards, exactly where the proof of Lemma 1.1 breaks.
+-/
+
+theorem reversing_observer :
+    Convex (fun x : Nat => x = 0) ∧ ¬ Settles (fun n => n % 2 = 0) := by
+  constructor
+  · intro x y z _ hy _ hz
+    omega
+  · intro h
+    rcases h with ⟨a, ha⟩ | ⟨a, ha⟩
+    · have hbad := ha (2 * a + 1) (by omega)
+      omega
+    · exact ha (2 * a) (by omega) (by omega)
+
+/-!
+## 2. A height for the parabola
+
+### A change of question
+
+We have used o-minimality to limit the behaviour of a set on a line.
+Now project the arc y = x², 0 ≤ x ≤ 1, onto its first coordinate.
+Its image is the entire closed interval. What remains of this simple
+picture when we ask for rational coordinates?
+
+A rational number in the unit interval can be written as p/q with
+integers 0 ≤ p ≤ q and q > 0. We call the pair reduced if the greatest
+common divisor of p and q is one. Dividing both entries by their
+greatest common divisor gives such a pair. Indeed any further common
+divisor c would make c times the original divisor a divisor of both
+original entries. Maximality forces c = 1.
+
+The two endpoints deserve attention. Zero is represented by 0/1
+because the greatest common divisor of 0 and q is q. The only reduced
+pair with equal entries is 1/1. We work with natural numbers, including
+zero. A pair need not be reduced merely because it has been written
+with a slash.
+-/
+
+abbrev Pair := Nat × Nat
+
+def Reduced (x : Pair) : Prop :=
+  0 < x.2 ∧ x.1 ≤ x.2 ∧ Nat.Coprime x.1 x.2
+
+def Same (x y : Pair) : Prop := x.1 * y.2 = y.1 * x.2
+
+/-!
+### Proposition 2.1. No rational number is counted twice
+
+If two reduced unit-interval pairs have the same value, then their
+numerators agree and their denominators agree.
+
+Proof. Write the pairs as (p,q) and (r,s). The equality ps = rq
+shows that q divides ps. Since q and p are coprime, Euclid's lemma
+gives q dividing s. Interchange the pairs to get s dividing q.
+Positivity now gives q = s, and cancellation gives p = r.
+
+For a quick derivation of the divisibility step, the Euclidean algorithm
+expresses 1 as up + vq for some integers u and v. Multiplying by s
+expresses s as a sum of two multiples of q. The identity itself follows
+by replacing a pair a,b with b and the remainder a minus a multiple
+of b. This keeps the same integer linear combinations and decreases
+the positive divisor until the remainder vanishes. The last nonzero
+divisor is the greatest common divisor. The Lean library packages this
+divisibility argument in the coprimality API.
+-/
+
+theorem reduced_unique {x y : Pair} (hx : Reduced x) (hy : Reduced y)
+    (he : Same x y) : x = y := by
+  unfold Same at he
+  have hq : x.2 ∣ y.2 := hx.2.2.symm.dvd_of_dvd_mul_left
+    (he.symm ▸ Nat.dvd_mul_left x.2 y.1)
+  have hs : y.2 ∣ x.2 := hy.2.2.symm.dvd_of_dvd_mul_left
+    (he ▸ Nat.dvd_mul_left y.2 x.1)
+  have e := Nat.dvd_antisymm hq hs
+  rw [← e] at he
+  exact Prod.ext (Nat.eq_of_mul_eq_mul_right hx.1 he) e
+
+/-!
+### Definition 2.2. Measuring a rational point
+
+The height of a nonnegative rational number is the larger entry in its
+reduced pair. The height of a point is the larger of its two coordinate
+heights. In particular we first reduce each coordinate separately.
+
+For x = 2/3 the square is 4/9. The point (2/3, 4/9) has height 9.
+Both denominators divide 9 in this example. For a general pair of
+coordinates, taking the larger denominator and taking the least common
+denominator are different conventions. For example, the coordinatewise
+height of (1/2, 1/3) is 3 and its least common denominator is 6.
+
+We evaluate the same formulas on raw pairs for computation. We may
+interpret the answer as a rational height only after checking reduction.
+-/
+
+def rawHeight (x : Pair) : Nat := max x.1 x.2
+
+def powerPair (x : Pair) (d : Nat) : Pair := (x.1 ^ d, x.2 ^ d)
+
+def graphHeight (x : Pair) (d : Nat) : Nat :=
+  max (rawHeight x) (rawHeight (powerPair x d))
+
+/-!
+### Theorem 2.3. The power law
+
+Let x = p/q be reduced in the unit interval. For an integer d ≥ 1
+the point (x, x to the power d) has height exactly q to the power d.
+
+Proof. The powers of p and q remain coprime. Otherwise a prime dividing
+both powers would divide both bases. To see the key implication, if
+a prime fails to divide a base, it is coprime to that base. Repeated
+application of Euclid's lemma would force the prime to divide one if
+it divided a positive power. Also, every integer greater than one
+has a prime divisor, since its smallest divisor greater than one
+must be prime.
+
+The powered numerator is at most the powered denominator because
+p ≤ q. Thus the two coordinate heights are q and q to the power d.
+The latter is at least q since q ≥ 1 and d ≥ 1. This proves the
+formula. At d = 0 we would keep the original height q, so the
+assumption on d is essential.
+-/
+
+theorem power_reduced {x : Pair} (h : Reduced x) (d : Nat) :
+    Reduced (powerPair x d) :=
+  ⟨Nat.pow_pos h.1, Nat.pow_le_pow_left h.2.1 d, h.2.2.pow d d⟩
+
+theorem unit_height {x : Pair} (h : Reduced x) :
+    rawHeight x = x.2 :=
+  Nat.max_eq_right h.2.1
+
+theorem height_power {x : Pair} {d : Nat} (h : Reduced x) (hd : 1 ≤ d) :
+    graphHeight x d = x.2 ^ d := by
+  unfold graphHeight
+  rw [unit_height h, unit_height (power_reduced h d)]
+  apply Nat.max_eq_right
+  have hq := Nat.pow_le_pow_right h.1 hd
+  rw [Nat.pow_one] at hq
+  exact hq
+
+/-!
+### Exercise 2.4. A misleading computation
+
+Two programmes test whether the point with parameter 4/6 has height
+at most 10 on the parabola. One squares immediately. The other
+reduces first. Predict their answers and identify the invalid step.
+
+Solution. Direct squaring produces 16/36 and a raw maximum of 36.
+Reduction gives 2/3 and then 4/9, so the point qualifies at height 9.
+The first computation used the height formula outside its domain.
+The two input pairs represent the same coordinate, but only the
+second pair meets the coprimality hypothesis.
+-/
+
+theorem reduce_first :
+    Same (4, 6) (2, 3) ∧ ¬ Reduced (4, 6) ∧ Reduced (2, 3) ∧
+    graphHeight (4, 6) 2 = 36 ∧ graphHeight (2, 3) 2 = 9 := by
+  unfold Same Reduced graphHeight rawHeight powerPair Nat.Coprime
+  decide
+
+/-!
+### Corollary 2.5. The exact search radius
+
+Let T be a nonnegative integer. For a reduced parameter p/q the point
+on the parabola has height at most T exactly when q is at most the
+integer square root of T.
+
+Proof. Write N for the integer square root. It satisfies N² ≤ T and
+T < (N + 1)². If q ≤ N then q² ≤ N² ≤ T. If q > N then
+q² ≥ (N + 1)² > T. Apply Theorem 2.3 with d = 2. In particular,
+there is no change between heights 9 and 15. All new admissions at
+height 16 must have denominator four.
+-/
+
+theorem square_cutoff (q T : Nat) : q * q ≤ T ↔ q ≤ Nat.sqrt T := by
+  constructor
+  · intro h
+    by_cases he : q ≤ Nat.sqrt T
+    · exact he
+    · have hb := Nat.mul_self_le_mul_self (show (Nat.sqrt T).succ ≤ q by
+        omega)
+      have ht := Nat.lt_succ_sqrt T
+      omega
+  · intro h
+    exact Nat.le_trans (Nat.mul_self_le_mul_self h) (Nat.sqrt_le T)
+
+theorem parabola_cutoff {x : Pair} (h : Reduced x) (T : Nat) :
+    graphHeight x 2 ≤ T ↔ x.2 ≤ Nat.sqrt T := by
+  rw [height_power h (by decide), Nat.pow_two]
+  exact square_cutoff x.2 T
+
+/-!
+## 3. A list with a proof of completeness
+
+### Building the search one row at a time
+
+At denominator one we keep both 0/1 and 1/1. At denominator two
+we keep 1/2. At denominator three we keep 1/3 and 2/3. At denominator
+four, the middle candidate 2/4 would repeat 1/2, so we retain only
+1/4 and 3/4. The order in this list records when each parameter first
+becomes affordable.
+
+Let row(q) consist of the pairs (p,q) obtained by running p from zero
+through q and keeping those with gcd(p,q) = 1. We use only positive
+denominators in the search. Begin with an empty list at bound zero,
+then append a row each time the denominator bound increases by one.
+A complete search at height T stops at the integer square root of T.
+-/
+
+def row (q : Nat) : List Pair :=
+  ((List.range (q + 1)).filter (fun p => Nat.gcd p q == 1)).map
+    (fun p => (p, q))
+
+def rows : Nat → List Pair
+  | 0 => []
+  | n + 1 => rows n ++ row (n + 1)
+
+def search (T : Nat) : List Pair := rows (Nat.sqrt T)
+
+/-!
+### Lemma 3.1. Reading a single row
+
+A pair (p,s) occurs in row(q) exactly when s = q, p ≤ s and p,s are
+coprime. The row itself has no repeated entry.
+
+Proof. The range of length q + 1 ends at q. The filter enforces
+coprimality. Attaching q as a second coordinate preserves the first
+coordinate, so it cannot identify two different surviving numerators.
+The original range has no repetitions, and neither can a filtered
+sublist.
+-/
+
+theorem mem_row (x : Pair) (q : Nat) :
+    x ∈ row q ↔ x.2 = q ∧ x.1 ≤ x.2 ∧ Nat.Coprime x.1 x.2 := by
+  rw [row, List.mem_map]
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    obtain ⟨hr, hg⟩ := List.mem_filter.mp hp
+    exact ⟨rfl, Nat.le_of_lt_succ (List.mem_range.mp hr), eq_of_beq hg⟩
+  · rintro ⟨rfl, he, hg⟩
+    exact ⟨x.1, List.mem_filter.mpr
+      ⟨List.mem_range.mpr (Nat.lt_succ_of_le he), beq_iff_eq.mpr hg⟩, rfl⟩
+
+theorem row_nodup (q : Nat) : (row q).Nodup := by
+  unfold row List.Nodup
+  rw [List.pairwise_map]
+  apply List.Pairwise.imp _ (List.Pairwise.filter _ List.nodup_range)
+  intro a b hab h
+  exact hab (congrArg Prod.fst h)
+
+/-!
+### Theorem 3.2. Soundness and completeness
+
+A pair belongs to the list through denominator N precisely if it is
+reduced in our unit-interval convention and its denominator is at most
+N. Consequently the height search contains exactly the reduced
+parameters on the arc of height at most T.
+
+Proof. A positive denominator cannot be at most zero. For the step
+from N to N + 1, separate pairs whose denominator is at most N from
+those whose denominator equals N + 1. The first group is already
+present by induction and the second is exactly the new row by
+Lemma 3.1. Both groups satisfy the new bound. This proves the two
+directions together. Use Corollary 2.5 for the second assertion.
+-/
+
+theorem mem_rows (x : Pair) (n : Nat) :
+    x ∈ rows n ↔ Reduced x ∧ x.2 ≤ n := by
+  induction n with
+  | zero =>
+    constructor
+    · intro hm
+      exact False.elim (List.not_mem_nil hm)
+    · rintro ⟨h, hx⟩
+      have hp := h.1
+      omega
+  | succ n ih =>
+    rw [rows, List.mem_append, ih, mem_row]
+    unfold Reduced
+    constructor
+    · rintro (⟨h, hn⟩ | ⟨he, hp, hg⟩)
+      · exact ⟨h, by omega⟩
+      · exact ⟨⟨by omega, hp, hg⟩, by omega⟩
+    · rintro ⟨⟨hq, hp, hg⟩, hn⟩
+      by_cases h : x.2 ≤ n
+      · exact Or.inl ⟨⟨hq, hp, hg⟩, h⟩
+      · exact Or.inr ⟨by omega, hp, hg⟩
+
+theorem search_exact (x : Pair) (T : Nat) :
+    x ∈ search T ↔ Reduced x ∧ graphHeight x 2 ≤ T := by
+  rw [search, mem_rows]
+  constructor
+  · rintro ⟨h, he⟩
+    exact ⟨h, (parabola_cutoff h T).mpr he⟩
+  · rintro ⟨h, he⟩
+    exact ⟨h, (parabola_cutoff h T).mp he⟩
+
+/-!
+### Theorem 3.3. No duplicates, even as rational numbers
+
+The height search has no repeated pair. If two of its entries
+represent the same rational number then those entries are equal.
+
+Proof. Induct over the row bound. At each step the old list has
+distinct entries by induction. The new row has distinct entries by
+Lemma 3.1. A pair common to both would have a denominator at most N
+and equal to N + 1. This proves the first assertion. For the second,
+Theorem 3.2 supplies the two reduction hypotheses of Proposition 2.1.
+
+This distinction matters. A list containing (1,2) and (2,4) could
+pass a test for distinct pairs and give a false count of points.
+-/
+
+theorem rows_nodup (n : Nat) : (rows n).Nodup := by
+  induction n with
+  | zero => exact List.nodup_nil
+  | succ n ih =>
+    rw [rows, List.nodup_append]
+    refine ⟨ih, row_nodup _, ?_⟩
+    intro x hx y hy he
+    subst y
+    have h := ((mem_rows x n).mp hx).2
+    have k := ((mem_row x (n + 1)).mp hy).1
+    omega
+
+theorem search_nodup (T : Nat) : (search T).Nodup :=
+  rows_nodup _
+
+theorem search_unique {x y : Pair} {T : Nat}
+    (hx : x ∈ search T) (hy : y ∈ search T) (he : Same x y) : x = y :=
+  reduced_unique ((search_exact x T).mp hx).1 ((search_exact y T).mp hy).1 he
+
+/-!
+### Exercise 3.4. A plateau and a jump
+
+Write down the search at heights 0, 15 and 16. Which of these lists
+would change if the arc excluded its endpoints?
+
+Solution. At zero the list is empty. At 15 the bound is three, so
+the entries are 0/1, 1/1, 1/2, 1/3 and 2/3. At 16 append 1/4 and
+3/4. Excluding the endpoints deletes the first two entries whenever
+the bound reaches one. Indeed 0/q and q/q are reduced only for q = 1.
+
+The next checks compute the three closed-arc lists exactly. Their
+correctness as mathematical answers uses the general theorems above.
+-/
+
+theorem small_search :
+    search 0 = [] ∧
+    search 15 = [(0, 1), (1, 1), (1, 2), (1, 3), (2, 3)] ∧
+    search 16 = search 15 ++ [(1, 4), (3, 4)] := by
+  have h0 : Nat.sqrt 0 = 0 := by
+    have := (square_cutoff 1 0).mpr
+    omega
+  have h15 : Nat.sqrt 15 = 3 := by
+    have h := (square_cutoff 3 15).mp (by decide)
+    have k := (square_cutoff 4 15).mpr
+    omega
+  have h16 : Nat.sqrt 16 = 4 := by
+    have h := (square_cutoff 4 16).mp (by decide)
+    have k := (square_cutoff 5 16).mpr
+    omega
+  unfold search
+  rw [h0, h15, h16]
+  decide
+
+/-!
+## 4. When an arc defeats a counting bound
+
+### The price of adding a denominator
+
+Let A(N) denote the length of the list through denominator N. Let
+P(T) denote the number of rational points of height at most T on our
+closed arc. By Theorems 3.2 and 3.3, P(T) equals A(N) at the integer
+square root N of T. Our next question concerns growth as T increases.
+An exact algorithm can answer a particular instance. It takes an
+inequality valid at every height to settle a proposed growth law.
+
+Proposition 4.1. At denominator q ≥ 1 the new row has between one
+and q + 1 entries, inclusive. Its length is the exact increase in
+A when we go from q minus one to q.
+
+Proof. The entry 1/q survives because one is coprime to every q.
+For the upper bound we started with q + 1 numerators. Filtering can
+only reduce that number. The formula for the increase follows by
+taking lengths in the append operation. At q = 1 both endpoints are
+present, so replacing q + 1 by q would fail here.
+-/
+
+def count (T : Nat) : Nat := (search T).length
+
+theorem row_bounds {q : Nat} (hq : 1 ≤ q) :
+    1 ≤ (row q).length ∧ (row q).length ≤ q + 1 := by
+  constructor
+  · have hm : (1, q) ∈ row q :=
+      (mem_row (1, q) q).mpr ⟨rfl, hq, Nat.coprime_one_left q⟩
+    exact List.length_pos_of_mem hm
+  · unfold row
+    rw [List.length_map]
+    apply Nat.le_trans (List.length_filter_le _ _)
+    rw [List.length_range]
+    exact Nat.le_refl _
+
+theorem length_step (n : Nat) :
+    (rows (n + 1)).length = (rows n).length + (row (n + 1)).length := by
+  rw [rows, List.length_append]
+
+/-!
+### Theorem 4.2. Two elementary bounds
+
+For every integer N ≥ 1 we have N + 1 ≤ A(N) ≤ N² + 1.
+Consequently, for T ≥ 1 the count P(T) lies between the integer
+square root of T plus one and T + 1.
+
+Proof. At N = 1 there are precisely two points. For the lower bound
+add the first surviving point of each successive row. For the upper
+bound compare two increments. Raising the bound from N to N + 1 costs
+at most N + 2 new entries. The proposed ceiling rises by 2N + 1.
+Since N ≥ 1, the ceiling rises at least as fast as the count.
+This proves the inequalities by induction. Substitute the integer
+square root of T and use its defining inequality N² ≤ T.
+
+One can improve these estimates by studying how often two integers
+are coprime. The next question can already be answered with the
+lower bound alone.
+-/
+
+theorem rows_bounds (n : Nat) (hn : 1 ≤ n) :
+    n + 1 ≤ (rows n).length ∧ (rows n).length ≤ n * n + 1 := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    cases n with
+    | zero => decide
+    | succ n =>
+      have h := ih (by omega)
+      have r := row_bounds (q := n + 1 + 1) (by omega)
+      rw [length_step, Nat.succ_mul, Nat.mul_succ]
+      omega
+
+theorem count_bounds (T : Nat) (hT : 1 ≤ T) :
+    Nat.sqrt T + 1 ≤ count T ∧ count T ≤ T + 1 := by
+  have hn := (square_cutoff 1 T).mp hT
+  have h := rows_bounds _ hn
+  have hsq := Nat.sqrt_le T
+  unfold count search
+  omega
+
+/-!
+### Workshop 4.3. Testing a fourth-root estimate
+
+A colleague predicts that the count on every definable plane curve
+is at most C times the fourth root of T for all sufficiently large
+heights T. Here C can depend on the curve. Give a counterexample
+that survives both the unknown constant and an unknown starting
+threshold B.
+
+Hint. Test the prediction at fourth powers and work backwards
+from the denominator bound.
+
+Solution. Use the same parabola. It is definable by a polynomial
+equality and two inequalities in the ordered real field. First take
+C and B to be natural numbers. Choose s = C + B + 1 and take T to
+be the fourth power of s. Certainly T ≥ B. Every denominator up
+to s² qualifies because its square is at most T. The lower bound
+therefore gives at least s² + 1 points. But the proposed estimate
+allows just Cs points, strictly fewer since s > C. Taking integer
+ceilings of real constants can only weaken the proposed estimate,
+so the argument also rules out real constants.
+
+The order of the quantifiers matters. We had to construct the height
+after being told the constant and threshold. One large count at a
+preselected height would have been inconclusive.
+-/
+
+theorem beats_fourth_root (C B : Nat) :
+    ∃ s : Nat, B ≤ s ^ 4 ∧ C * s < count (s ^ 4) := by
+  let s := C + B + 1
+  have hs : 1 ≤ s := by omega
+  have hT : s ≤ s ^ 4 := by
+    have h := Nat.pow_le_pow_right hs (show 1 ≤ 4 by decide)
+    rw [Nat.pow_one] at h
+    exact h
+  have hsquare : s * s ≤ Nat.sqrt (s ^ 4) := by
+    apply (square_cutoff _ _).mp
+    rw [show 4 = 2 * 2 from rfl, Nat.pow_mul, Nat.pow_two, Nat.pow_two]
+    exact Nat.le_refl _
+  have hlo := (count_bounds (s ^ 4) (by omega)).1
+  have hlt := Nat.mul_lt_mul_of_pos_right (show C < s by omega) hs
+  exact ⟨s, by omega, by omega⟩
+
+/-!
+### Reading note. Which part should a theorem count?
+
+A semialgebraic set is obtained from polynomial equalities and
+inequalities by finite Boolean combinations. A set is connected if
+it cannot be partitioned into two nonempty relatively open subsets.
+For counting purposes the algebraic part of a set is the union of
+its connected positive-dimensional semialgebraic subsets. A point
+on a semialgebraic arc belongs to this part even when it is an endpoint.
+
+Our parabola segment is itself such an arc. Projection onto the first
+coordinate and the continuous map x ↦ (x, x²) identify it with the
+closed unit interval. Removing the algebraic part therefore removes
+the entire example. This explains why a counting statement for the
+remaining points can coexist with Workshop 4.3.
+
+For the theorem that makes this distinction precise, see Jonathan
+Pila and A. J. Wilkie, The rational points of a definable set,
+Duke Mathematical Journal 133 (2006), 591–616. The present chapters
+prove the elementary sampling and counting results above. The general
+counting theorem and the o-minimality of the real field are separate
+results. In particular, the Lean development uses explicit order
+predicates and reduced integer pairs. It does not assume a theorem
+about all definable sets in the real field.
+-/
+
+end F18

@@ -1,0 +1,147 @@
+# Research mathematics
+
+[Source catalogue](volumes.csv) · [Reading paths](../../library/PATHS.md) · [Rebuild the working editions](../../tools/research_editions.py)
+
+The catalogue lists 137 subjects in reading order. 7 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+
+Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
+
+| Code | Subject | Target | PDF pages | PDF | EPUB | Verso | Checks |
+| --- | --- | ---: | ---: | --- | --- | --- | ---: |
+| F15 | [History of Modern Mathematics](F15/) | 400 | 400 | [PDF](F15/F15.pdf) | [EPUB](F15/F15.epub) | [Lean 4](F15/F15.lean) | [34](F15/axioms.txt) |
+| F16 | [Large Cardinals and Inner Models](F16/) | 450 | 135 | [PDF](F16/F16.pdf) | [EPUB](F16/F16.epub) | [Lean 4](F16/F16.lean) | [172](F16/axioms.txt) |
+| F17 | [Descriptive Set Theory and Borel Combinatorics](F17/) | 400 | 26 | [PDF](F17/F17.pdf) | [EPUB](F17/F17.epub) | [Lean 4](F17/F17.lean) | [50](F17/axioms.txt) |
+| F18 | [O-Minimality and Diophantine Geometry](F18/) | 400 | 19 | [PDF](F18/F18.pdf) | [EPUB](F18/F18.epub) | [Lean 4](F18/F18.lean) | [26](F18/axioms.txt) |
+| F19 | [Stability and Neostability](F19/) | 400 | 15 | [PDF](F19/F19.pdf) | [EPUB](F19/F19.epub) | [Lean 4](F19/F19.lean) | [22](F19/axioms.txt) |
+| F20 | [Reverse Mathematics](F20/) | 400 | 26 | [PDF](F20/F20.pdf) | [EPUB](F20/F20.epub) | [Lean 4](F20/F20.lean) | [46](F20/axioms.txt) |
+| F21 | [Algorithmic Randomness](F21/) | 350 | 18 | [PDF](F21/F21.pdf) | [EPUB](F21/F21.epub) | [Lean 4](F21/F21.lean) | [24](F21/axioms.txt) |
+| F22 | Proof Mining | 350 | — | — | — | — | — |
+| F23 | Univalent Foundations | 400 | — | — | — | — | — |
+| F24 | Large-Scale Formalization | 400 | — | — | — | — | — |
+| F25 | Tensor Categories | 400 | — | — | — | — | — |
+| A12 | Geometric Representation Theory | 450 | — | — | — | — | — |
+| A22 | Constraint Satisfaction | 400 | — | — | — | — | — |
+| A23 | Orderable Groups | 300 | — | — | — | — | — |
+| A24 | Asymptotic Group Theory | 400 | — | — | — | — | — |
+| A25 | Hyperbolic and Cubulated Groups | 450 | — | — | — | — | — |
+| A26 | Representations of Finite Groups of Lie Type | 450 | — | — | — | — | — |
+| A27 | The Homological Conjectures | 400 | — | — | — | — | — |
+| A28 | Tensor Rank | 350 | — | — | — | — | — |
+| A29 | Noncommutative Projective Geometry | 400 | — | — | — | — | — |
+| A30 | Cluster Algebras | 400 | — | — | — | — | — |
+| A31 | Quantum Groups | 450 | — | — | — | — | — |
+| A32 | Derived Categories | 400 | — | — | — | — | — |
+| A33 | Trace Methods | 400 | — | — | — | — | — |
+| N18 | Nonlinear Dispersive and Wave Equations | 450 | — | — | — | — | — |
+| N21 | Optimal Transport | 400 | — | — | — | — | — |
+| N30 | Mathematical Fluid Dynamics | 450 | — | — | — | — | — |
+| N31 | Kinetic Theory | 400 | — | — | — | — | — |
+| N32 | Nonlinear Elliptic and Parabolic Regularity | 400 | — | — | — | — | — |
+| N33 | Free Boundary Problems | 400 | — | — | — | — | — |
+| N34 | Minimal Surfaces and Min-Max Theory | 400 | — | — | — | — | — |
+| N35 | Mean Field Games | 400 | — | — | — | — | — |
+| N36 | Restriction, Kakeya and Decoupling | 450 | — | — | — | — | — |
+| N37 | Pointwise Convergence and Time-Frequency Analysis | 400 | — | — | — | — | — |
+| N38 | Painlevé Equations and Riemann-Hilbert Problems | 400 | — | — | — | — | — |
+| N39 | Rational Approximation | 350 | — | — | — | — | — |
+| N40 | Inverse Problems | 400 | — | — | — | — | — |
+| N41 | Holomorphic Dynamics | 400 | — | — | — | — | — |
+| N42 | Smooth Ergodic Theory and Rigidity | 400 | — | — | — | — | — |
+| N43 | Ergodic Ramsey Theory | 400 | — | — | — | — | — |
+| N44 | Classification of C*-Algebras | 400 | — | — | — | — | — |
+| N45 | Von Neumann Algebras and Rigidity | 400 | — | — | — | — | — |
+| N46 | Asymptotic Geometric Analysis | 400 | — | — | — | — | — |
+| N47 | Random and Quasi-Periodic Schrödinger Operators | 400 | — | — | — | — | — |
+| N48 | Quantum Chaos and Scattering Resonances | 400 | — | — | — | — | — |
+| N49 | Noncommutative Geometry | 400 | — | — | — | — | — |
+| N50 | Pluripotential Theory and Complex Monge-Ampère Equations | 400 | — | — | — | — | — |
+| N51 | Amenability and Property (T) | 350 | — | — | — | — | — |
+| N52 | Harmonic Measure and Rectifiability | 400 | — | — | — | — | — |
+| G20 | Geometric Flows | 450 | — | — | — | — | — |
+| G21 | Gauge Theory | 450 | — | — | — | — | — |
+| G22 | Birational Geometry | 400 | — | — | — | — | — |
+| G23 | Stacks and Moduli | 450 | — | — | — | — | — |
+| G30 | Lattices and Rigidity | 450 | — | — | — | — | — |
+| G31 | Hyperbolic 3-Manifolds | 450 | — | — | — | — | — |
+| G32 | Knot Homology | 400 | — | — | — | — | — |
+| G33 | Diffeomorphism Groups | 400 | — | — | — | — | — |
+| G34 | Homotopy Groups of Spheres | 450 | — | — | — | — | — |
+| G35 | Equivariant Homotopy Theory | 400 | — | — | — | — | — |
+| G36 | Floer Theory | 450 | — | — | — | — | — |
+| G37 | Hodge Theory | 450 | — | — | — | — | — |
+| G38 | Enumerative Geometry | 400 | — | — | — | — | — |
+| G39 | Tropical Geometry | 400 | — | — | — | — | — |
+| G40 | K-Stability | 400 | — | — | — | — | — |
+| G41 | Comparison Geometry | 450 | — | — | — | — | — |
+| G42 | Asymptotic Convex Geometry | 400 | — | — | — | — | — |
+| G43 | Set-Theoretic Topology | 350 | — | — | — | — | — |
+| G44 | Minimal Surfaces and Scalar Curvature | 400 | — | — | — | — | — |
+| T9 | Sieve Methods | 400 | — | — | — | — | — |
+| T12 | Galois Representations | 450 | — | — | — | — | — |
+| T13 | Rational Points | 450 | — | — | — | — | — |
+| T14 | p-adic Hodge Theory | 450 | — | — | — | — | — |
+| T15 | Iwasawa Theory | 400 | — | — | — | — | — |
+| T17 | Automorphic L-Functions | 450 | — | — | — | — | — |
+| T18 | The Riemann Zeta Function | 400 | — | — | — | — | — |
+| T19 | The Circle Method | 400 | — | — | — | — | — |
+| T20 | Arithmetic Statistics | 400 | — | — | — | — | — |
+| T21 | Heights and Unlikely Intersections | 400 | — | — | — | — | — |
+| T22 | Transcendence and Periods | 400 | — | — | — | — | — |
+| D10 | Structural Graph Theory | 400 | — | — | — | — | — |
+| D17 | Ramsey Theory | 350 | — | — | — | — | — |
+| D18 | Random Graphs | 400 | — | — | — | — | — |
+| D19 | Designs and Decompositions | 350 | — | — | — | — | — |
+| D20 | Linear Extensions and Order Dimension | 350 | — | — | — | — | — |
+| D21 | Higher-Order Fourier Analysis | 400 | — | — | — | — | — |
+| D22 | Spectral Graph Theory and Expanders | 400 | — | — | — | — | — |
+| D23 | Incidence Geometry and the Polynomial Method | 350 | — | — | — | — | — |
+| D24 | Circuit and Proof Complexity | 400 | — | — | — | — | — |
+| D25 | Probabilistically Checkable Proofs | 400 | — | — | — | — | — |
+| D26 | Fine-Grained Complexity | 350 | — | — | — | — | — |
+| P9 | Random Matrices | 400 | — | — | — | — | — |
+| P10 | Percolation and Lattice Models | 400 | — | — | — | — | — |
+| P11 | Stochastic PDE | 400 | — | — | — | — | — |
+| P12 | Schramm-Loewner Evolution and Liouville Quantum Gravity | 400 | — | — | — | — | — |
+| P13 | Interacting Particles and KPZ Universality | 400 | — | — | — | — | — |
+| P14 | Mixing Times | 350 | — | — | — | — | — |
+| P15 | High-Dimensional Statistics | 450 | — | — | — | — | — |
+| P16 | Causal Inference | 400 | — | — | — | — | — |
+| P17 | Bayesian Nonparametrics | 400 | — | — | — | — | — |
+| P18 | Distribution-Free Inference | 350 | — | — | — | — | — |
+| P19 | Modern Coding Theory | 400 | — | — | — | — | — |
+| C16 | Quantum Field Theory | 450 | — | — | — | — | — |
+| C25 | Finite Element Exterior Calculus | 400 | — | — | — | — | — |
+| C26 | Randomized Numerical Linear Algebra | 350 | — | — | — | — | — |
+| C27 | Uncertainty Quantification | 400 | — | — | — | — | — |
+| C28 | Scientific Machine Learning | 400 | — | — | — | — | — |
+| C29 | Theory of Deep Learning | 450 | — | — | — | — | — |
+| C30 | Topological Data Analysis | 400 | — | — | — | — | — |
+| C31 | First-Order Methods | 400 | — | — | — | — | — |
+| C32 | Semidefinite Programming and Sums of Squares | 400 | — | — | — | — | — |
+| C33 | Integer Programming | 400 | — | — | — | — | — |
+| C34 | Mechanism Design | 400 | — | — | — | — | — |
+| C35 | Model Uncertainty and Rough Volatility | 400 | — | — | — | — | — |
+| C36 | Mathematics of Evolution | 400 | — | — | — | — | — |
+| C37 | Reinforcement Learning | 400 | — | — | — | — | — |
+| C38 | Quantum Computation | 450 | — | — | — | — | — |
+| C39 | Quantum Many-Body Systems | 450 | — | — | — | — | — |
+| C40 | Black Hole Stability | 450 | — | — | — | — | — |
+| C41 | Mathematics of Materials | 400 | — | — | — | — | — |
+| C42 | Electromagnetic Waves and Photonics | 400 | — | — | — | — | — |
+| C43 | Celestial Mechanics | 400 | — | — | — | — | — |
+| C44 | Geophysical Fluid Dynamics | 400 | — | — | — | — | — |
+| X1 | Higher Categories | 450 | — | — | — | — | — |
+| X2 | Derived Algebraic Geometry | 400 | — | — | — | — | — |
+| X3 | The Langlands Program | 500 | — | — | — | — | — |
+| X4 | Geometric Langlands | 450 | — | — | — | — | — |
+| X5 | Mirror Symmetry | 450 | — | — | — | — | — |
+| X6 | Condensed Mathematics | 400 | — | — | — | — | — |
+| X7 | Topological Field Theory | 400 | — | — | — | — | — |
+| X8 | Homogeneous Dynamics | 400 | — | — | — | — | — |
+| X9 | Motives | 400 | — | — | — | — | — |
+| X10 | Chromatic Homotopy Theory | 400 | — | — | — | — | — |
+| X11 | Combinatorial Hodge Theory | 400 | — | — | — | — | — |
+| X12 | Quantum Topology | 400 | — | — | — | — | — |
+| X13 | Mathematics and Machine Learning | 400 | — | — | — | — | — |
+| X14 | Arithmetic Quantum Chaos | 400 | — | — | — | — | — |
+| X15 | Vertex Algebras and Moonshine | 400 | — | — | — | — | — |

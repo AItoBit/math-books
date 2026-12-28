@@ -1,0 +1,30 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+F21.lean   SHA256 5d4e685c10794a81e233607d9e115a56dbfa97a25c7488956b0a719ca3acda61
+Lean documentation mode: Verso
+Checked declarations: 24
+Observed dependencies: Quot.sound, propext
+
+'F21.six_histories' does not depend on any axioms
+'F21.capacity' depends on axioms: [propext, Quot.sound]
+'F21.bill_append' depends on axioms: [propext]
+'F21.bill_shift' depends on axioms: [propext]
+'F21.accounting' depends on axioms: [propext, Quot.sound]
+'F21.finite_kraft' depends on axioms: [propext, Quot.sound]
+'F21.full_example' does not depend on any axioms
+'F21.early_bill' does not depend on any axioms
+'F21.first_step' depends on axioms: [propext]
+'F21.correct_bits' depends on axioms: [propext, Quot.sound]
+'F21.prediction_count' depends on axioms: [propext]
+'F21.prediction_budget' depends on axioms: [propext]
+'F21.caught_iff' depends on axioms: [propext, Quot.sound]
+'F21.retrospective' depends on axioms: [propext, Quot.sound]
+'F21.maximal_bound' depends on axioms: [propext]
+'F21.opening' does not depend on any axioms
+'F21.stake_fair' does not depend on any axioms
+'F21.sharp_eight' does not depend on any axioms
+'F21.same_count' depends on axioms: [propext]
+'F21.crossing_budget' depends on axioms: [propext]
+'F21.crossing_bill' depends on axioms: [propext, Quot.sound]
+'F21.price' depends on axioms: [propext]
+'F21.fair_price' depends on axioms: [propext]
+'F21.payoff' depends on axioms: [propext]

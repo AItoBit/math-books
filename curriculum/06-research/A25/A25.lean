@@ -80,7 +80,7 @@ theorem sides (n : Nat) (q : Point) :
   constructor <;> intro h <;> simp [OnInterval, dist] at h ⊢ <;> omega
 
 /-!
-**Exercise 2.2 · No uniform bound for these triangles.** Given any integer radius R measured in nonnegative edge lengths, find a triangle and a point on one metric interval more than R away from every point of both of the other intervals.
+**Exercise 2.2 · No uniform bound for these triangles.** Given any nonnegative integer radius R measured in edges, find a triangle and a point on one metric interval more than R away from every point of both of the other intervals.
 
 **Solution.** Choose n equal to R plus one. The bottom right corner p is at distance n from the origin and n from z. Those distances sum to the origin-to-z distance, so p lies on that side. A point on the left side has first coordinate zero and hence is at horizontal distance n from p. A point on the top side has second coordinate n and hence is at vertical distance n. The other coordinate can only increase each estimate. This gives triangles in the grid with unbounded thickness, even if the other sides are allowed their entire metric intervals.
 -/
@@ -98,5 +98,70 @@ theorem unbounded (radius : Nat) :
     · have eq := (sides n (a,b)).2 top
       simp [dist, show b = n from eq, n]
       omega
+
+/-!
+# 3. A point shared by all three intervals
+
+The grid did not have uniformly thin triangles. It does have another useful feature. For three points, there is one vertex in all three metric intervals. Those intervals permit every possible shortest route, so the shared point need not lie on a particular path chosen in a thinness test.
+
+We use the median of three natural numbers. It is the middle value when the three numbers are arranged in order, retaining repetitions. The definition below first compares the first two inputs. It then uses the third to locate the middle. This construction is applied separately in the two coordinates.
+-/
+
+def NatBetween (a b p : Nat) : Prop := (a ≤ p ∧ p ≤ b) ∨ (b ≤ p ∧ p ≤ a)
+
+def middle (a b c : Nat) : Nat :=
+  if a ≤ b then
+    if b ≤ c then b else if a ≤ c then c else a
+  else
+    if a ≤ c then a else if b ≤ c then c else b
+
+/-!
+**Lemma 3.1 · Three intervals on a line.** A natural number lies between each pair among a, b and c exactly when it is their median.
+
+**Proof.** Compare a with b. In the first order, compare c with b, then with a if needed. In the other order, compare c with a, then with b if needed. In each resulting ordering the two intervals joining neighboring values meet at the middle value only. The interval joining the extremes contains it. This argument also applies with equalities, because the intervals include their endpoints.
+-/
+
+theorem medianLine (a b c p : Nat) :
+    (NatBetween a b p ∧ NatBetween b c p ∧ NatBetween c a p) ↔
+      p = middle a b c := by
+  unfold NatBetween middle
+  split <;> split <;> (try split) <;> omega
+
+/-!
+**Lemma 3.2 · Intervals in the grid.** A point belongs to the metric interval between two grid vertices exactly when each of its coordinates lies between the corresponding endpoint coordinates.
+
+**Proof.** In one coordinate, if the intermediate coordinate is between the endpoints then the changes are in one direction, and their absolute lengths add to the direct length. Going outside instead creates a positive excursion that is counted twice, once outward and once on returning. Thus the sum of lengths in each coordinate is at least the direct length, with equality exactly between the endpoints. Since the grid distance is the sum of the two lengths, there can be no cancellation between excursions. Both coordinates must attain equality. The formal check expands the two truncated differences expressing each absolute difference.
+-/
+
+theorem intervalCoordinates (x y p : Point) :
+    OnInterval x y p ↔ NatBetween x.1 y.1 p.1 ∧ NatBetween x.2 y.2 p.2 := by
+  rcases x with ⟨a,b⟩
+  rcases y with ⟨c,d⟩
+  rcases p with ⟨i,j⟩
+  simp only [OnInterval, NatBetween, dist]
+  omega
+
+/-!
+**Exercise 3.3 · Coordinate-wise median.** For any three grid vertices show that their three metric intervals meet in exactly one point.
+
+**Solution.** Apply the interval criterion to each pair of vertices. Any common point must have each coordinate in the three corresponding intervals of the line. Each coordinate is therefore forced to its separate median. Conversely, choose the pair of those medians. The line lemma puts each coordinate between each pair of endpoint coordinates, so the grid lemma places the constructed point in all three intervals. Equality of both coordinates gives uniqueness.
+-/
+
+theorem medianGrid (x y z : Point) :
+    ∃ p, (OnInterval x y p ∧ OnInterval y z p ∧ OnInterval z x p) ∧
+      ∀ q, OnInterval x y q → OnInterval y z q → OnInterval z x q → q = p := by
+  let a := middle x.1 y.1 z.1
+  let b := middle x.2 y.2 z.2
+  have one := (medianLine x.1 y.1 z.1 a).mpr rfl
+  have two := (medianLine x.2 y.2 z.2 b).mpr rfl
+  refine ⟨(a,b), ⟨(intervalCoordinates _ _ _).mpr ⟨one.1,two.1⟩,
+    (intervalCoordinates _ _ _).mpr ⟨one.2.1,two.2.1⟩,
+    (intervalCoordinates _ _ _).mpr ⟨one.2.2,two.2.2⟩⟩, ?_⟩
+  intro q xy yz zx
+  have hxy := (intervalCoordinates _ _ _).mp xy
+  have hyz := (intervalCoordinates _ _ _).mp yz
+  have hzx := (intervalCoordinates _ _ _).mp zx
+  exact Prod.ext ((medianLine _ _ _ _).mp ⟨hxy.1,hyz.1,hzx.1⟩)
+    ((medianLine _ _ _ _).mp ⟨hxy.2,hyz.2,hzx.2⟩)
 
 end A25

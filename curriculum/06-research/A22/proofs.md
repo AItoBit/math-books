@@ -68,3 +68,32 @@ theorem twoRounds :
 ```
 
 - Checked inside [A22.twoRounds / hy1](A22.lean#L144) · `: y = 1`
+
+## Theorem 3.1 · Propagation along a walk.
+
+If f solves the unlike constraints, then at the end of any valid walk it has the value obtained by applying negation to the starting value once per edge.
+
+Checked inline · 3. Finding a small obstruction without trying all values · PDF code p. 9 · EPUB c3.xhtml · [A22.propagation](A22.lean#L184)
+
+```lean
+theorem propagation {V : Type} {edge : V → V → Prop}
+    (f : V → Bool) (h : Solution edge unlike f) (walk : List V) (x : V)
+    (valid : Chain edge x walk) : f (finish x walk) = flip (f x) walk.length
+```
+
+- Checked inside [A22.propagation / distinct](A22.lean#L191) · `: f x ≠ f y`
+- Checked inside [A22.propagation / next](A22.lean#L192) · `: f y = !(f x)`
+
+## Exercise 3.2 · Closed walks of length three.
+
+Let any directed walk of length three return to its starting vertex. Prove that its edges alone obstruct a solution to the unlike constraints even in a larger graph.
+
+Checked inline · 3. Finding a small obstruction without trying all values · PDF code p. 9 · EPUB c3.xhtml · [A22.closedTriple](A22.lean#L203)
+
+```lean
+theorem closedTriple {V : Type} {edge : V → V → Prop} (x : V) (walk : List V)
+    (valid : Chain edge x walk) (size : walk.length = 3)
+    (returns : finish x walk = x) : ¬ ∃ f, Solution edge unlike f
+```
+
+- Checked inside [A22.closedTriple / eq](A22.lean#L207) · `:= propagation f h walk x valid`

@@ -89,7 +89,7 @@ def travel {G : Type} (add : G → G → G) (zero g : G) : Nat → G
   | n+1 => add (travel add zero g n) g
 
 /-!
-**Lemma 2.1 · Strict advance.** If a strict transitive comparison is preserved by adding g on the right, and the first point strictly precedes the next point, then each point of the walk precedes its successor. Every positive step number lies strictly above the start.
+**Lemma 2.1 · Strict advance.** If a transitive comparison is preserved by adding g on the right, and the first point strictly precedes the next point, then each point of the walk precedes its successor. Every positive step number lies strictly above the start.
 
 **Proof.** The first adjacent comparison is given. From each adjacent comparison, add g to both points to get the next one. Induction proves all adjacent comparisons. A second induction starts with the comparison between step zero and step one. Compose the comparison from zero to the current point with the adjacent comparison at that point. This produces the required comparison from the start to every later point.
 -/
@@ -124,5 +124,51 @@ theorem toggleObstruction (lt : Bool → Bool → Prop)
   rcases total with forward | backward
   · exact refl false (trans _ _ _ forward (shift _ _ forward))
   · exact refl true (trans _ _ _ backward (shift _ _ backward))
+
+/-!
+# 3. The order is recoverable from its cone
+
+The cone construction is also a way to store an order. Given a strict comparison R on the integers that is preserved and reflected by translations, its cone consists of the integers d for which zero precedes d. A sample of all comparisons with one fixed point should then suffice to reconstruct the others.
+
+**Theorem 3.1 · The comparison at zero determines the order.** Suppose R is irreflexive, transitive, total on distinct points and invariant under translations. Then the predicate R zero is a cone and Before for that cone agrees with R at every pair.
+
+**Proof.** Irreflexivity at zero excludes zero. If zero precedes both a and b, translate the comparison from zero to b by a. This gives a preceding a plus b, so zero precedes the sum by transitivity. For nonzero d, totality compares zero and d. If d precedes zero, translate their comparison by minus d to see zero preceding minus d. Finally compare x with y and translate by minus x. The new endpoints are zero and y minus x. Invariance gives equivalence in both directions.
+-/
+
+theorem recover (R : Int → Int → Prop)
+    (irrefl : ∀ x, ¬ R x x) (trans : ∀ x y z, R x y → R y z → R x z)
+    (total : ∀ x y, x ≠ y → R x y ∨ R y x)
+    (shift : ∀ x y t, R (x+t) (y+t) ↔ R x y) :
+    Cone (R 0) ∧ ∀ x y, Before (R 0) x y ↔ R x y := by
+  refine ⟨⟨irrefl 0, ?_, ?_⟩, ?_⟩
+  · intro a b ha hb
+    have h := (shift 0 b a).mpr hb
+    rw [show 0+a = a by omega, show b+a = a+b by omega] at h
+    exact trans 0 a _ ha h
+  · intro d h
+    rcases total 0 d (by omega) with h | h
+    · exact .inl h
+    · have h' := (shift d 0 (-d)).mpr h
+      rw [show d + -d = 0 by omega, show 0 + -d = -d by omega] at h'
+      exact .inr h'
+  · intro x y
+    change R 0 (y-x) ↔ R x y
+    have h := shift x y (-x)
+    rwa [show x + -x = 0 by omega, show y + -x = y-x by omega] at h
+
+/-!
+**Exercise 3.2 · Testing equality of orders.** Suppose R and S are translation invariant. If their cones at zero agree pointwise, prove that every comparison in R agrees with its counterpart in S. The argument requires no totality or transitivity.
+
+**Solution.** Translate an arbitrary pair x and y by minus x in each comparison. The two comparisons reduce to asking whether zero precedes y minus x in the respective relations. Apply the hypothesis at that difference and undo the translations. The equivalence compares the whole relations even though the input compares only one row of each relation.
+-/
+
+theorem sameComparison (R S : Int → Int → Prop)
+    (r : ∀ x y t, R (x+t) (y+t) ↔ R x y)
+    (s : ∀ x y t, S (x+t) (y+t) ↔ S x y)
+    (base : ∀ d, R 0 d ↔ S 0 d) (x y : Int) : R x y ↔ S x y := by
+  have hr := r x y (-x)
+  have hs := s x y (-x)
+  rw [show x + -x = 0 by omega, show y + -x = y-x by omega] at hr hs
+  exact hr.symm.trans ((base (y-x)).trans hs)
 
 end A23

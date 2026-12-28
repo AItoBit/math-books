@@ -2,21 +2,22 @@
   "code": "A25",
   "status": "draft",
   "target_pdf_pages": 450,
-  "pdf_pages": 7,
-  "chapters": 2,
+  "pdf_pages": 10,
+  "chapters": 3,
   "starts": {
     "Hyperbolic and Cubulated Groups": 3,
     "1. Thin triangles and a square": 4,
-    "2. Width grows with the square": 6
+    "2. Width grows with the square": 6,
+    "3. A point shared by all three intervals": 8
   },
-  "pdf_internal_links": 9,
-  "solved_exercises": 2,
-  "lean_theorems": 4,
+  "pdf_internal_links": 13,
+  "solved_exercises": 3,
+  "lean_theorems": 7,
   "sha256": {
-    "A25.lean": "03033dc50088e179851bebfd57e18e7e61ef53e6575b43bc958e4a965ed85eb3",
-    "audit.json": "ee5d8590536bf83b052d35c71bc9b95c88cf1db836de24ace3fdbd723099bb91",
-    "A25.pdf": "96d1a800f1d5f73603605d1ce56495caddb3c6e98e06dfda7b17ce6e38f328b2",
-    "A25.epub": "5317f49dc7dfdf2226dbe815ee5aeec55fa3e922a8a99240845c2f6112b061b0",
-    "A25.html": "54d4517b2bba81f7efdd2649538396d38860261aef7b6cfc60cd854d97300a0a"
+    "A25.lean": "ffd9b1a790a63cf011e0b48ff6e10cfe902cfaf7f3d72e98200fa811d4e41364",
+    "audit.json": "3e9136047973ff7061ebfc5aad01706df040c6f0df5660da6c82a04cd6f72d38",
+    "A25.pdf": "9a03b8c9caf5ac61c5e18883cef0faa3a93d39fb52adac57ec42afafff3ef7b2",
+    "A25.epub": "61e675d4b4d270272648bbde31e1416ccf70a00a5471254cf8aea6ecf7e3439c",
+    "A25.html": "f62ba859e2afda4c24df7612346fd51a37651560f772f6ad14d73333e0336669"
   }
 }

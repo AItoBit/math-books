@@ -135,4 +135,51 @@ theorem jumps (r : Nat) (z : Int) (h : Allowed [1,-1,2,-2] r z) :
   · exact ⟨[1,1], by decide, by simp, rfl⟩
   · exact ⟨[-1,-1], by decide, by simp, rfl⟩
 
+/-!
+# 3. Counting the points in a ball
+
+A growth function counts different group elements of bounded word length. Counting words would give a different quantity. Many words have the same value, and allowing a short detour can generate a large supply of words without finding any new endpoint. We will count endpoints by giving them consecutive labels.
+
+In Lean, Fin n is the type of natural numbers less than n. A value of BoundBall r consists of an integer and a proof that it is reachable. The proof field is irrelevant to equality of these values. A pair of inverse functions between the types supplies an exact count, rather than an upper estimate based on a possibly redundant enumeration.
+-/
+
+def BoundBall (r : Nat) := {z : Int // InBall r z}
+
+/-!
+**Theorem 3.1 · Consecutive labels.** The ball of radius r admits a bijection with the labels from zero through twice r, inclusive. Sending a label j to j minus r and sending a ball point z to the natural number z plus r are inverse functions.
+
+**Proof.** The bounds on j imply that j minus r lies between minus r and r. The exact ball characterization makes that a member of the ball. For a ball point z, the characterization puts z plus r between zero and twice r. Since it is nonnegative, conversion to a natural number preserves its value, and it is a valid label. The inverse checks are arithmetic. Starting from z we add and subtract r. Starting from j we subtract and add r within the integers, then recover the original label since it was already natural. Proof fields add no information to either inverse check.
+-/
+
+theorem labels (r : Nat) :
+    ∃ into : Fin (2*r+1) → BoundBall r, ∃ out : BoundBall r → Fin (2*r+1),
+      (∀ j, (into j).val = (j.val : Int) - r) ∧
+      (∀ z, (out z).val = (z.val + r).toNat) ∧
+      (∀ j, out (into j) = j) ∧ (∀ z, into (out z) = z) := by
+  let into (j : Fin (2*r+1)) : BoundBall r :=
+    ⟨(j.val : Int)-r, (exactBall r _).mpr (by have := j.isLt; omega)⟩
+  let out (z : BoundBall r) : Fin (2*r+1) :=
+    ⟨(z.val + r).toNat, by have := (exactBall r _).mp z.property; omega⟩
+  refine ⟨into, out, fun _ => rfl, fun _ => rfl, ?_, ?_⟩
+  · intro j
+    apply Fin.ext
+    change (((j.val : Int)-r)+r).toNat = j.val
+    omega
+  · intro z
+    apply Subtype.ext
+    change (((z.val+r).toNat : Nat) : Int) - r = z.val
+    have := (exactBall r _).mp z.property
+    omega
+
+/-!
+**Exercise 3.2 · Points that have just appeared.** For a radius r plus one, identify the points in its ball that are outside the radius r ball.
+
+**Solution.** By the interval description, membership in the larger ball bounds z between minus r minus one and r plus one. Nonmembership in the smaller ball says that z is strictly below minus r or strictly above r. Integers have no points between successive integers, so either extreme is forced. Each extreme belongs to the large interval and fails one of the smaller inequalities.
+-/
+
+theorem newPoints (r : Nat) (z : Int) :
+    InBall (r+1) z ∧ ¬ InBall r z ↔ z = -(r : Int)-1 ∨ z = (r : Int)+1 := by
+  rw [exactBall, exactBall]
+  omega
+
 end A24

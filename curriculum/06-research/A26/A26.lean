@@ -143,4 +143,47 @@ theorem mean (w : Column) : Decomposes w ↔ ∃ k : Int, total w = 4*k := by
       change w p = k + (w p - k)
       omega
 
+/-!
+# 3. The subspace of zero mass
+
+The full space of columns contains the constant direction. It also contains the columns of total zero. We can distinguish these two constructions by the transformations they respect. Constant columns are fixed pointwise. A column of total zero can move nontrivially, while remaining in the same collection.
+
+The total is a sum over all projective points. Pullback reorders that sum. This gives an invariant map from columns to integers carrying the trivial action, in which every operation acts as the identity. We verify the two generator equalities directly.
+-/
+
+/-!
+**Proposition 3.1 · The total is preserved.** The operations U and V each preserve the total of every column.
+
+**Proof.** U cycles the first three summands and keeps the fourth. V exchanges the first and fourth and exchanges the middle two. Addition of integers is commutative and associative, so either rearrangement has the same total. Each point occurs exactly once in the original and the moved list of terms.
+-/
+
+theorem totalInvariant (w : Column) :
+    total (U w) = total w ∧ total (V w) = total w := by
+  constructor <;> simp only [total,U,V,shift,turn] <;> omega
+
+/-!
+**Exercise 3.2 · An invariant collection with a moving point.** Show that the zero-mass columns are carried into themselves by both generators. Exhibit one zero-mass column that is moved by both generators.
+
+**Solution.** After applying either generator the total retains its old value, so zero remains zero. For a witness use the column taking one at zero, minus one at one, and zero at the other points. Its total is zero. Evaluating U of the column at zero reads minus one, while V at zero reads the value at infinity, which is zero. Both differ from the original value one at zero. This separates invariance of a space from invariance of each of its elements.
+-/
+
+theorem zeroMassMoves :
+    (∀ w, total w = 0 → total (U w) = 0 ∧ total (V w) = 0) ∧
+    ∃ w, total w = 0 ∧ U w ≠ w ∧ V w ≠ w := by
+  constructor
+  · intro w h
+    exact ⟨(totalInvariant w).1.trans h, (totalInvariant w).2.trans h⟩
+  · let w : Column := fun p =>
+      match p with
+      | zero => 1
+      | one => -1
+      | _ => 0
+    refine ⟨w,rfl,?_,?_⟩
+    · intro h
+      have h' : (-1 : Int) = 1 := congrFun h zero
+      omega
+    · intro h
+      have h' : (0 : Int) = 1 := congrFun h zero
+      omega
+
 end A26

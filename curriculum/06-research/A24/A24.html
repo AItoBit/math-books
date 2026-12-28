@@ -17,7 +17,7 @@ details{margin:1em 0;padding:.5em .8em;border-left:.25em solid #88bdb5;backgroun
 details pre{padding:0}
 .end{margin:3em 0 1em;border-top:1px solid #adcac8;padding-top:.6em;font:.9em/1.4 system-ui,sans-serif}
 @media(prefers-color-scheme:dark){body{background:#132e41;color:#edf5f6}h2,a,.meta,summary{color:#89dbce}strong{color:#f4b476}details,pre{color:#edf5f6;background:#203f54}}
-</style></head><body><nav id="contents"><p class="meta">A24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Asymptotic Group Theory</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. Word length on the line</a></li><li><a href="#part2">2. Comparing finite sets of moves</a></li></ol></nav><section id="part0"><p class="meta">A24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Asymptotic Group Theory</h1>
+</style></head><body><nav id="contents"><p class="meta">A24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Asymptotic Group Theory</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. Word length on the line</a></li><li><a href="#part2">2. Comparing finite sets of moves</a></li><li><a href="#part3">3. Counting the points in a ball</a></li></ol></nav><section id="part0"><p class="meta">A24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Asymptotic Group Theory</h1>
 <p>A traveller on the integer line can take one step to the right or one step to the left. If the budget is ten steps, exactly the integers between minus ten and ten are accessible. Suppose the traveller also receives a key that moves two steps in one use. Some distances change immediately. What aspects of the growth of accessible places depend on the chosen moves?</p>
 <h2>Lean preamble</h2>
 <pre><code>import Std
@@ -114,7 +114,38 @@ def InBall (r : Nat) (z : Int) : Prop :=
   · exact ⟨[1], by decide, by simp, rfl⟩
   · exact ⟨[-1], by decide, by simp, rfl⟩
   · exact ⟨[1,1], by decide, by simp, rfl⟩
-  · exact ⟨[-1,-1], by decide, by simp, rfl⟩
+  · exact ⟨[-1,-1], by decide, by simp, rfl⟩</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part3">Next &#8594;</a></div></section><section id="part3"><p class="meta">A24 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>3. Counting the points in a ball</h1>
+<p>A growth function counts different group elements of bounded word length. Counting words would give a different quantity. Many words have the same value, and allowing a short detour can generate a large supply of words without finding any new endpoint. We will count endpoints by giving them consecutive labels.</p>
+<p>In Lean, Fin n is the type of natural numbers less than n. A value of BoundBall r consists of an integer and a proof that it is reachable. The proof field is irrelevant to equality of these values. A pair of inverse functions between the types supplies an exact count, rather than an upper estimate based on a possibly redundant enumeration.</p>
+<pre><code>def BoundBall (r : Nat) := {z : Int // InBall r z}</code></pre>
+<p><strong>Theorem 3.1 · Consecutive labels.</strong> The ball of radius r admits a bijection with the labels from zero through twice r, inclusive. Sending a label j to j minus r and sending a ball point z to the natural number z plus r are inverse functions.</p>
+<p><strong>Proof.</strong> The bounds on j imply that j minus r lies between minus r and r. The exact ball characterization makes that a member of the ball. For a ball point z, the characterization puts z plus r between zero and twice r. Since it is nonnegative, conversion to a natural number preserves its value, and it is a valid label. The inverse checks are arithmetic. Starting from z we add and subtract r. Starting from j we subtract and add r within the integers, then recover the original label since it was already natural. Proof fields add no information to either inverse check.</p>
+<pre><code>theorem labels (r : Nat) :
+    ∃ into : Fin (2*r+1) → BoundBall r, ∃ out : BoundBall r → Fin (2*r+1),
+      (∀ j, (into j).val = (j.val : Int) - r) ∧
+      (∀ z, (out z).val = (z.val + r).toNat) ∧
+      (∀ j, out (into j) = j) ∧ (∀ z, into (out z) = z) := by
+  let into (j : Fin (2*r+1)) : BoundBall r :=
+    ⟨(j.val : Int)-r, (exactBall r _).mpr (by have := j.isLt; omega)⟩
+  let out (z : BoundBall r) : Fin (2*r+1) :=
+    ⟨(z.val + r).toNat, by have := (exactBall r _).mp z.property; omega⟩
+  refine ⟨into, out, fun _ =&gt; rfl, fun _ =&gt; rfl, ?_, ?_⟩
+  · intro j
+    apply Fin.ext
+    change (((j.val : Int)-r)+r).toNat = j.val
+    omega
+  · intro z
+    apply Subtype.ext
+    change (((z.val+r).toNat : Nat) : Int) - r = z.val
+    have := (exactBall r _).mp z.property
+    omega</code></pre>
+<p><strong>Exercise 3.2 · Points that have just appeared.</strong> For a radius r plus one, identify the points in its ball that are outside the radius r ball.</p>
+<p><strong>Solution.</strong> By the interval description, membership in the larger ball bounds z between minus r minus one and r plus one. Nonmembership in the smaller ball says that z is strictly below minus r or strictly above r. Integers have no points between successive integers, so either extreme is forced. Each extreme belongs to the large interval and fails one of the smaller inequalities.</p>
+<pre><code>theorem newPoints (r : Nat) (z : Int) :
+    InBall (r+1) z ∧ ¬ InBall r z ↔ z = -(r : Int)-1 ∨ z = (r : Int)+1 := by
+  rw [exactBall, exactBall]
+  omega
 
 end A24</code></pre>
 <div class="end"><a href="#contents">Contents</a></div></section></body></html>

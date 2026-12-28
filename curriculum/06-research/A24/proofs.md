@@ -49,7 +49,7 @@ theorem exactBall (r : Nat) (z : Int) :
 
 If every move in S is reachable over T with budget L, every value reachable over S with budget r is reachable over T with budget r times L.
 
-Checked inline · 2. Comparing finite sets of moves · PDF code p. 6 · EPUB c2.xhtml · [A24.replacement](A24.lean#L97)
+Checked inline · 2. Comparing finite sets of moves · PDF code p. 7 · EPUB c2.xhtml · [A24.replacement](A24.lean#L97)
 
 ```lean
 theorem replacement (S T : List Int) (L r : Nat) (z : Int)
@@ -68,5 +68,32 @@ Checked inline · 2. Comparing finite sets of moves · PDF code p. 7 · EPUB c2.
 ```lean
 theorem jumps (r : Nat) (z : Int) (h : Allowed [1,-1,2,-2] r z) :
     Allowed [1,-1] (r*2) z
+```
+
+
+## Theorem 3.1 · Consecutive labels.
+
+The ball of radius r admits a bijection with the labels from zero through twice r, inclusive. Sending a label j to j minus r and sending a ball point z to the natural number z plus r are inverse functions.
+
+Checked inline · 3. Counting the points in a ball · PDF code p. 9 · EPUB c3.xhtml · [A24.labels](A24.lean#L154)
+
+```lean
+theorem labels (r : Nat) :
+    ∃ into : Fin (2*r+1) → BoundBall r, ∃ out : BoundBall r → Fin (2*r+1),
+      (∀ j, (into j).val = (j.val : Int) - r) ∧
+      (∀ z, (out z).val = (z.val + r).toNat) ∧
+      (∀ j, out (into j) = j) ∧ (∀ z, into (out z) = z)
+```
+
+
+## Exercise 3.2 · Points that have just appeared.
+
+For a radius r plus one, identify the points in its ball that are outside the radius r ball.
+
+Checked inline · 3. Counting the points in a ball · PDF code p. 9 · EPUB c3.xhtml · [A24.newPoints](A24.lean#L180)
+
+```lean
+theorem newPoints (r : Nat) (z : Int) :
+    InBall (r+1) z ∧ ¬ InBall r z ↔ z = -(r : Int)-1 ∨ z = (r : Int)+1
 ```
 

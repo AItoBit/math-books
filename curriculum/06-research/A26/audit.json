@@ -1,7 +1,7 @@
 {
-  "source_sha256": "a4f2bad10d68d472edc78036ca490375e1741aff4572ab7e02fcb7f902b3a0f2",
+  "source_sha256": "081f7a0aa0b265af88bf00fe39b109dc284f7e9c0373806ab2ea2aac49d39a6f",
   "lean": "4.36.0",
-  "theorems": 4,
+  "theorems": 6,
   "dependencies": {
     "A26.orderThree": [
       "Quot.sound"
@@ -13,6 +13,14 @@
       "Quot.sound"
     ],
     "A26.mean": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A26.totalInvariant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A26.zeroMassMoves": [
       "Quot.sound",
       "propext"
     ]

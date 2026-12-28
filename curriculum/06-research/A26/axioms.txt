@@ -1,7 +1,9 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-a4f2bad10d68d472edc78036ca490375e1741aff4572ab7e02fcb7f902b3a0f2
-Checked declarations: 4
+081f7a0aa0b265af88bf00fe39b109dc284f7e9c0373806ab2ea2aac49d39a6f
+Checked declarations: 6
 'A26.orderThree' depends on axioms: [Quot.sound]
 'A26.fixed' depends on axioms: [Quot.sound]
 'A26.commonFixed' depends on axioms: [Quot.sound]
 'A26.mean' depends on axioms: [propext, Quot.sound]
+'A26.totalInvariant' depends on axioms: [propext, Quot.sound]
+'A26.zeroMassMoves' depends on axioms: [propext, Quot.sound]

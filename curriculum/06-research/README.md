@@ -24,11 +24,11 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | F24 | [Large-Scale Formalization](F24/) | 400 | 15 | [PDF](F24/F24.pdf) | [EPUB](F24/F24.epub) | [Lean 4](F24/F24.lean) | [13](F24/axioms.txt) |
 | F25 | [Tensor Categories](F25/) | 400 | 13 | [PDF](F25/F25.pdf) | [EPUB](F25/F25.epub) | [Lean 4](F25/F25.lean) | [13](F25/axioms.txt) |
 | A12 | [Geometric Representation Theory](A12/) | 450 | 16 | [PDF](A12/A12.pdf) | [EPUB](A12/A12.epub) | [Lean 4](A12/A12.lean) | [13](A12/axioms.txt) |
-| A22 | [Constraint Satisfaction](A22/) | 400 | 7 | [PDF](A22/A22.pdf) | [EPUB](A22/A22.epub) | [Lean 4](A22/A22.lean) | [5](A22/axioms.txt) |
-| A23 | [Orderable Groups](A23/) | 300 | 7 | [PDF](A23/A23.pdf) | [EPUB](A23/A23.epub) | [Lean 4](A23/A23.lean) | [4](A23/axioms.txt) |
-| A24 | [Asymptotic Group Theory](A24/) | 400 | 7 | [PDF](A24/A24.pdf) | [EPUB](A24/A24.epub) | [Lean 4](A24/A24.lean) | [5](A24/axioms.txt) |
-| A25 | [Hyperbolic and Cubulated Groups](A25/) | 450 | 7 | [PDF](A25/A25.pdf) | [EPUB](A25/A25.epub) | [Lean 4](A25/A25.lean) | [4](A25/axioms.txt) |
-| A26 | [Representations of Finite Groups of Lie Type](A26/) | 450 | 8 | [PDF](A26/A26.pdf) | [EPUB](A26/A26.epub) | [Lean 4](A26/A26.lean) | [4](A26/axioms.txt) |
+| A22 | [Constraint Satisfaction](A22/) | 400 | 9 | [PDF](A22/A22.pdf) | [EPUB](A22/A22.epub) | [Lean 4](A22/A22.lean) | [7](A22/axioms.txt) |
+| A23 | [Orderable Groups](A23/) | 300 | 9 | [PDF](A23/A23.pdf) | [EPUB](A23/A23.epub) | [Lean 4](A23/A23.lean) | [6](A23/axioms.txt) |
+| A24 | [Asymptotic Group Theory](A24/) | 400 | 9 | [PDF](A24/A24.pdf) | [EPUB](A24/A24.epub) | [Lean 4](A24/A24.lean) | [7](A24/axioms.txt) |
+| A25 | [Hyperbolic and Cubulated Groups](A25/) | 450 | 10 | [PDF](A25/A25.pdf) | [EPUB](A25/A25.epub) | [Lean 4](A25/A25.lean) | [7](A25/axioms.txt) |
+| A26 | [Representations of Finite Groups of Lie Type](A26/) | 450 | 10 | [PDF](A26/A26.pdf) | [EPUB](A26/A26.epub) | [Lean 4](A26/A26.lean) | [6](A26/axioms.txt) |
 | A27 | The Homological Conjectures | 400 | — | — | — | — | — |
 | A28 | Tensor Rank | 350 | — | — | — | — | — |
 | A29 | Noncommutative Projective Geometry | 400 | — | — | — | — | — |

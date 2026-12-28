@@ -2,21 +2,22 @@
   "code": "A23",
   "status": "draft",
   "target_pdf_pages": 300,
-  "pdf_pages": 7,
-  "chapters": 2,
+  "pdf_pages": 9,
+  "chapters": 3,
   "starts": {
     "Orderable Groups": 3,
     "1. A cone determines an order": 4,
-    "2. An obstruction from periodicity": 6
+    "2. An obstruction from periodicity": 6,
+    "3. The order is recoverable from its cone": 8
   },
-  "pdf_internal_links": 9,
-  "solved_exercises": 2,
-  "lean_theorems": 4,
+  "pdf_internal_links": 12,
+  "solved_exercises": 3,
+  "lean_theorems": 6,
   "sha256": {
-    "A23.lean": "edb88f94df83f8448ce460957ccfff7be7642af2017cab0dd882336ad30b841b",
-    "audit.json": "bee0fdf12e1e9f54d03cd134b3d2df78ce72137e4fec9e133f4d623341f91391",
-    "A23.pdf": "0ffef3adf46796643c584f10b0cfb5b943b61b92679f773097b8c85231ca2866",
-    "A23.epub": "0929ca1e87fbc7047411967005e795b8b4e2391de30d52801dbe282deb4807dc",
-    "A23.html": "701beef0f59b8dcf872762ffd6b490bfcd35c4aa9f614916371840a3495024f0"
+    "A23.lean": "c606bde2caa61d67b418e2c9bd242358aa5a8d13c37164478939ccb0dccc8920",
+    "audit.json": "9c4895a957c01fbe1e9101876f90481b6c5857540aeb4faecde687eefbe45d5f",
+    "A23.pdf": "75491011465fde9e654fcbae695b560ebf0abc54aa1d2528968d7f658165f2f3",
+    "A23.epub": "7ff61e97cbb8279a5890350f59c15abc1dbfbee77832f1e5f2c00664660b3770",
+    "A23.html": "913e607fc25bcd6299eb59b0ab5565cbe8cc016d58dbd452da218c39f3ee1d05"
   }
 }

@@ -6,11 +6,11 @@ The page counts come from the generated PDFs. The Verso source and the two porta
 
 | Code | Title | Pages / target | Status | Reading files | Proofs |
 | --- | --- | ---: | --- | --- | ---: |
-| A22 | [Constraint Satisfaction](A22/) | 7 / 400 | Draft | [PDF](A22/A22.pdf) · [EPUB](A22/A22.epub) · [Verso](A22/A22.lean) | [5](A22/proofs.md) |
-| A23 | [Orderable Groups](A23/) | 7 / 300 | Draft | [PDF](A23/A23.pdf) · [EPUB](A23/A23.epub) · [Verso](A23/A23.lean) | [4](A23/proofs.md) |
-| A24 | [Asymptotic Group Theory](A24/) | 7 / 400 | Draft | [PDF](A24/A24.pdf) · [EPUB](A24/A24.epub) · [Verso](A24/A24.lean) | [5](A24/proofs.md) |
-| A25 | [Hyperbolic and Cubulated Groups](A25/) | 7 / 450 | Draft | [PDF](A25/A25.pdf) · [EPUB](A25/A25.epub) · [Verso](A25/A25.lean) | [4](A25/proofs.md) |
-| A26 | [Representations of Finite Groups of Lie Type](A26/) | 8 / 450 | Draft | [PDF](A26/A26.pdf) · [EPUB](A26/A26.epub) · [Verso](A26/A26.lean) | [4](A26/proofs.md) |
+| A22 | [Constraint Satisfaction](A22/) | 9 / 400 | Draft | [PDF](A22/A22.pdf) · [EPUB](A22/A22.epub) · [Verso](A22/A22.lean) | [7](A22/proofs.md) |
+| A23 | [Orderable Groups](A23/) | 9 / 300 | Draft | [PDF](A23/A23.pdf) · [EPUB](A23/A23.epub) · [Verso](A23/A23.lean) | [6](A23/proofs.md) |
+| A24 | [Asymptotic Group Theory](A24/) | 9 / 400 | Draft | [PDF](A24/A24.pdf) · [EPUB](A24/A24.epub) · [Verso](A24/A24.lean) | [7](A24/proofs.md) |
+| A25 | [Hyperbolic and Cubulated Groups](A25/) | 10 / 450 | Draft | [PDF](A25/A25.pdf) · [EPUB](A25/A25.epub) · [Verso](A25/A25.lean) | [7](A25/proofs.md) |
+| A26 | [Representations of Finite Groups of Lie Type](A26/) | 10 / 450 | Draft | [PDF](A26/A26.pdf) · [EPUB](A26/A26.epub) · [Verso](A26/A26.lean) | [6](A26/proofs.md) |
 
 ## Build
 

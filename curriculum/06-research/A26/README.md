@@ -1,6 +1,6 @@
 # A26 · Representations of Finite Groups of Lie Type
 
-**Working draft** · 8 of 450 PDF pages · 2 chapters · 4 Lean results including 2 worked exercises.
+**Working draft** · 10 of 450 PDF pages · 3 chapters · 6 Lean results including 3 worked exercises.
 
 [PDF](A26.pdf) · [EPUB](A26.epub) · [Verso](A26.lean) · [HTML](A26.html) · [Canonical source](../../../MathBooks/Research/A26.lean)
 
@@ -10,6 +10,7 @@
 
 - 1. The action of a unipotent matrix
 - 2. A second generator
+- 3. The subspace of zero mass
 
 The projective action of two elementary determinant-one matrices and the integral obstruction to subtracting a mean.
 

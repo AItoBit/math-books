@@ -153,4 +153,59 @@ theorem twoRounds :
     change true = c at eq'
     exact Bool.noConfusion (eq'.trans (hc rfl))
 
+/-!
+# 3. Finding a small obstruction without trying all values
+
+A graph can contain an inconsistent piece even when most variables are unconstrained. The triangle proof found a contradiction from just three constraints. The same pattern can be recognized in an arbitrary instance by temporarily following a list of constraints.
+
+We keep two values and the relation different. A walk is represented by its start and a list of subsequent vertices. The predicate Chain checks every consecutive pair in the list, including the first edge from the start. We use finish to read the final vertex, using the start itself for an empty list. Finally flip applies Boolean negation once per index. We will connect the parity of the walk to the values chosen by a solution.
+-/
+
+def Chain {V : Type} (edge : V → V → Prop) : V → List V → Prop
+  | _, [] => True
+  | x, y :: ys => edge x y ∧ Chain edge y ys
+
+def finish {V : Type} : V → List V → V
+  | x, [] => x
+  | _, y :: ys => finish y ys
+
+def flip (b : Bool) : Nat → Bool
+  | 0 => b
+  | n+1 => flip (!b) n
+
+def unlike {V : Type} (_ _ : V) (a b : Bool) : Prop := a ≠ b
+
+/-!
+**Theorem 3.1 · Propagation along a walk.** If f solves the unlike constraints, then at the end of any valid walk it has the value obtained by applying negation to the starting value once per edge.
+
+**Proof.** Induct on the list of subsequent vertices with the start allowed to vary. For the empty walk, both expressions read the value at the starting point. For a nonempty walk, the chosen values at the first two vertices must differ. With two values the next one has to be the negation of the first. Apply the induction hypothesis to the remaining walk starting at the second vertex. Substituting the first step into that expression produces precisely the recursive prescription for the whole walk.
+-/
+
+theorem propagation {V : Type} {edge : V → V → Prop}
+    (f : V → Bool) (h : Solution edge unlike f) (walk : List V) (x : V)
+    (valid : Chain edge x walk) : f (finish x walk) = flip (f x) walk.length := by
+  induction walk generalizing x with
+  | nil => rfl
+  | cons y ys ih =>
+    obtain ⟨first,rest⟩ := valid
+    have distinct : f x ≠ f y := h x y first
+    have next : f y = !(f x) := by
+      cases a : f x <;> cases b : f y <;> simp [a,b] at distinct ⊢
+    change f (finish y ys) = flip (!(f x)) ys.length
+    rw [ih y rest, next]
+
+/-!
+**Exercise 3.2 · Closed walks of length three.** Let any directed walk of length three return to its starting vertex. Prove that its edges alone obstruct a solution to the unlike constraints even in a larger graph.
+
+**Solution.** If a solution existed, propagation along the walk would give the starting value with three negations applied. Checking false and true shows that three negations exchange them. The endpoint is the start, so the two unlike values would have to be equal. Notice that the witness uses a closed walk and does not require an assumption about which other edges or vertices exist.
+-/
+
+theorem closedTriple {V : Type} {edge : V → V → Prop} (x : V) (walk : List V)
+    (valid : Chain edge x walk) (size : walk.length = 3)
+    (returns : finish x walk = x) : ¬ ∃ f, Solution edge unlike f := by
+  rintro ⟨f,h⟩
+  have eq := propagation f h walk x valid
+  rw [returns, size] at eq
+  cases q : f x <;> rw [q] at eq <;> contradiction
+
 end A22

@@ -17,7 +17,7 @@ details{margin:1em 0;padding:.5em .8em;border-left:.25em solid #88bdb5;backgroun
 details pre{padding:0}
 .end{margin:3em 0 1em;border-top:1px solid #adcac8;padding-top:.6em;font:.9em/1.4 system-ui,sans-serif}
 @media(prefers-color-scheme:dark){body{background:#132e41;color:#edf5f6}h2,a,.meta,summary{color:#89dbce}strong{color:#f4b476}details,pre{color:#edf5f6;background:#203f54}}
-</style></head><body><nav id="contents"><p class="meta">A26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Representations of Finite Groups of Lie Type</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. The action of a unipotent matrix</a></li><li><a href="#part2">2. A second generator</a></li></ol></nav><section id="part0"><p class="meta">A26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Representations of Finite Groups of Lie Type</h1>
+</style></head><body><nav id="contents"><p class="meta">A26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Representations of Finite Groups of Lie Type</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. The action of a unipotent matrix</a></li><li><a href="#part2">2. A second generator</a></li><li><a href="#part3">3. The subspace of zero mass</a></li></ol></nav><section id="part0"><p class="meta">A26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Representations of Finite Groups of Lie Type</h1>
 <p>Start with the projective line over the field with three elements. Its points are three affine coordinates and a point at infinity. The elementary matrices that add one coordinate to another act by permutations. When we assign a coordinate to every point and let those permutations reorder the coordinates, we obtain a first model of a representation.</p>
 <h2>Lean preamble</h2>
 <pre><code>import Std
@@ -123,6 +123,34 @@ def Decomposes (w : Column) : Prop :=
       omega
     · intro p
       change w p = k + (w p - k)
+      omega</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part3">Next &#8594;</a></div></section><section id="part3"><p class="meta">A26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>3. The subspace of zero mass</h1>
+<p>The full space of columns contains the constant direction. It also contains the columns of total zero. We can distinguish these two constructions by the transformations they respect. Constant columns are fixed pointwise. A column of total zero can move nontrivially, while remaining in the same collection.</p>
+<p>The total is a sum over all projective points. Pullback reorders that sum. This gives an invariant map from columns to integers carrying the trivial action, in which every operation acts as the identity. We verify the two generator equalities directly.</p>
+<p><strong>Proposition 3.1 · The total is preserved.</strong> The operations U and V each preserve the total of every column.</p>
+<p><strong>Proof.</strong> U cycles the first three summands and keeps the fourth. V exchanges the first and fourth and exchanges the middle two. Addition of integers is commutative and associative, so either rearrangement has the same total. Each point occurs exactly once in the original and the moved list of terms.</p>
+<pre><code>theorem totalInvariant (w : Column) :
+    total (U w) = total w ∧ total (V w) = total w := by
+  constructor &lt;;&gt; simp only [total,U,V,shift,turn] &lt;;&gt; omega</code></pre>
+<p><strong>Exercise 3.2 · An invariant collection with a moving point.</strong> Show that the zero-mass columns are carried into themselves by both generators. Exhibit one zero-mass column that is moved by both generators.</p>
+<p><strong>Solution.</strong> After applying either generator the total retains its old value, so zero remains zero. For a witness use the column taking one at zero, minus one at one, and zero at the other points. Its total is zero. Evaluating U of the column at zero reads minus one, while V at zero reads the value at infinity, which is zero. Both differ from the original value one at zero. This separates invariance of a space from invariance of each of its elements.</p>
+<pre><code>theorem zeroMassMoves :
+    (∀ w, total w = 0 → total (U w) = 0 ∧ total (V w) = 0) ∧
+    ∃ w, total w = 0 ∧ U w ≠ w ∧ V w ≠ w := by
+  constructor
+  · intro w h
+    exact ⟨(totalInvariant w).1.trans h, (totalInvariant w).2.trans h⟩
+  · let w : Column := fun p =&gt;
+      match p with
+      | zero =&gt; 1
+      | one =&gt; -1
+      | _ =&gt; 0
+    refine ⟨w,rfl,?_,?_⟩
+    · intro h
+      have h&#x27; : (-1 : Int) = 1 := congrFun h zero
+      omega
+    · intro h
+      have h&#x27; : (0 : Int) = 1 := congrFun h zero
       omega
 
 end A26</code></pre>

@@ -1,7 +1,9 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-edb88f94df83f8448ce460957ccfff7be7642af2017cab0dd882336ad30b841b
-Checked declarations: 4
+c606bde2caa61d67b418e2c9bd242358aa5a8d13c37164478939ccb0dccc8920
+Checked declarations: 6
 'A23.fromCone' depends on axioms: [propext, Quot.sound]
 'A23.reverseCone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A23.advances' does not depend on any axioms
 'A23.toggleObstruction' does not depend on any axioms
+'A23.recover' depends on axioms: [propext, Quot.sound]
+'A23.sameComparison' depends on axioms: [propext, Quot.sound]

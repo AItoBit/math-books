@@ -1,7 +1,7 @@
 {
-  "source_sha256": "69a0710f320c30c390917d3035af9f346fb67444293ad7d5c079fc98ad25a05a",
+  "source_sha256": "063ab0028ad0b740ab9185c475d8be11a505466beb1d02fc2faf54dfa15b9b64",
   "lean": "4.36.0",
-  "theorems": 5,
+  "theorems": 7,
   "dependencies": {
     "A24.bound": [
       "Classical.choice",
@@ -22,6 +22,16 @@
       "propext"
     ],
     "A24.jumps": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A24.labels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A24.newPoints": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ]

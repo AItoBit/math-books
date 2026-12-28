@@ -17,7 +17,7 @@ details{margin:1em 0;padding:.5em .8em;border-left:.25em solid #88bdb5;backgroun
 details pre{padding:0}
 .end{margin:3em 0 1em;border-top:1px solid #adcac8;padding-top:.6em;font:.9em/1.4 system-ui,sans-serif}
 @media(prefers-color-scheme:dark){body{background:#132e41;color:#edf5f6}h2,a,.meta,summary{color:#89dbce}strong{color:#f4b476}details,pre{color:#edf5f6;background:#203f54}}
-</style></head><body><nav id="contents"><p class="meta">A25 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Hyperbolic and Cubulated Groups</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. Thin triangles and a square</a></li><li><a href="#part2">2. Width grows with the square</a></li></ol></nav><section id="part0"><p class="meta">A25 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Hyperbolic and Cubulated Groups</h1>
+</style></head><body><nav id="contents"><p class="meta">A25 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Hyperbolic and Cubulated Groups</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. Thin triangles and a square</a></li><li><a href="#part2">2. Width grows with the square</a></li><li><a href="#part3">3. A point shared by all three intervals</a></li></ol></nav><section id="part0"><p class="meta">A25 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Hyperbolic and Cubulated Groups</h1>
 <p>Imagine walking along a railway whose stations are numbered by integers. The shortest route between two stations uses all the stations between them, in order. If three stations are chosen, the middle one cancels the need for a triangular detour. Now take two such lines and allow horizontal and vertical movement. A shortest route has many possible turns. This change, visible in a square grid, already separates two fundamental phenomena.</p>
 <h2>Lean preamble</h2>
 <pre><code>import Std
@@ -65,7 +65,7 @@ def OnInterval (a b p : Point) : Prop := dist a p + dist p b = dist a b</code></
     (OnInterval (0,n) (n,n) q → q.2 = n) := by
   rcases q with ⟨a,b⟩
   constructor &lt;;&gt; intro h &lt;;&gt; simp [OnInterval, dist] at h ⊢ &lt;;&gt; omega</code></pre>
-<p><strong>Exercise 2.2 · No uniform bound for these triangles.</strong> Given any integer radius R measured in nonnegative edge lengths, find a triangle and a point on one metric interval more than R away from every point of both of the other intervals.</p>
+<p><strong>Exercise 2.2 · No uniform bound for these triangles.</strong> Given any nonnegative integer radius R measured in edges, find a triangle and a point on one metric interval more than R away from every point of both of the other intervals.</p>
 <p><strong>Solution.</strong> Choose n equal to R plus one. The bottom right corner p is at distance n from the origin and n from z. Those distances sum to the origin-to-z distance, so p lies on that side. A point on the left side has first coordinate zero and hence is at horizontal distance n from p. A point on the top side has second coordinate n and hence is at vertical distance n. The other coordinate can only increase each estimate. This gives triangles in the grid with unbounded thickness, even if the other sides are allowed their entire metric intervals.</p>
 <pre><code>theorem unbounded (radius : Nat) :
     ∃ x y z p : Point, OnInterval x z p ∧
@@ -79,7 +79,51 @@ def OnInterval (a b p : Point) : Prop := dist a p + dist p b = dist a b</code></
       omega
     · have eq := (sides n (a,b)).2 top
       simp [dist, show b = n from eq, n]
-      omega
+      omega</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part3">Next &#8594;</a></div></section><section id="part3"><p class="meta">A25 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>3. A point shared by all three intervals</h1>
+<p>The grid did not have uniformly thin triangles. It does have another useful feature. For three points, there is one vertex in all three metric intervals. Those intervals permit every possible shortest route, so the shared point need not lie on a particular path chosen in a thinness test.</p>
+<p>We use the median of three natural numbers. It is the middle value when the three numbers are arranged in order, retaining repetitions. The definition below first compares the first two inputs. It then uses the third to locate the middle. This construction is applied separately in the two coordinates.</p>
+<pre><code>def NatBetween (a b p : Nat) : Prop := (a ≤ p ∧ p ≤ b) ∨ (b ≤ p ∧ p ≤ a)
+
+def middle (a b c : Nat) : Nat :=
+  if a ≤ b then
+    if b ≤ c then b else if a ≤ c then c else a
+  else
+    if a ≤ c then a else if b ≤ c then c else b</code></pre>
+<p><strong>Lemma 3.1 · Three intervals on a line.</strong> A natural number lies between each pair among a, b and c exactly when it is their median.</p>
+<p><strong>Proof.</strong> Compare a with b. In the first order, compare c with b, then with a if needed. In the other order, compare c with a, then with b if needed. In each resulting ordering the two intervals joining neighboring values meet at the middle value only. The interval joining the extremes contains it. This argument also applies with equalities, because the intervals include their endpoints.</p>
+<pre><code>theorem medianLine (a b c p : Nat) :
+    (NatBetween a b p ∧ NatBetween b c p ∧ NatBetween c a p) ↔
+      p = middle a b c := by
+  unfold NatBetween middle
+  split &lt;;&gt; split &lt;;&gt; (try split) &lt;;&gt; omega</code></pre>
+<p><strong>Lemma 3.2 · Intervals in the grid.</strong> A point belongs to the metric interval between two grid vertices exactly when each of its coordinates lies between the corresponding endpoint coordinates.</p>
+<p><strong>Proof.</strong> In one coordinate, if the intermediate coordinate is between the endpoints then the changes are in one direction, and their absolute lengths add to the direct length. Going outside instead creates a positive excursion that is counted twice, once outward and once on returning. Thus the sum of lengths in each coordinate is at least the direct length, with equality exactly between the endpoints. Since the grid distance is the sum of the two lengths, there can be no cancellation between excursions. Both coordinates must attain equality. The formal check expands the two truncated differences expressing each absolute difference.</p>
+<pre><code>theorem intervalCoordinates (x y p : Point) :
+    OnInterval x y p ↔ NatBetween x.1 y.1 p.1 ∧ NatBetween x.2 y.2 p.2 := by
+  rcases x with ⟨a,b⟩
+  rcases y with ⟨c,d⟩
+  rcases p with ⟨i,j⟩
+  simp only [OnInterval, NatBetween, dist]
+  omega</code></pre>
+<p><strong>Exercise 3.3 · Coordinate-wise median.</strong> For any three grid vertices show that their three metric intervals meet in exactly one point.</p>
+<p><strong>Solution.</strong> Apply the interval criterion to each pair of vertices. Any common point must have each coordinate in the three corresponding intervals of the line. Each coordinate is therefore forced to its separate median. Conversely, choose the pair of those medians. The line lemma puts each coordinate between each pair of endpoint coordinates, so the grid lemma places the constructed point in all three intervals. Equality of both coordinates gives uniqueness.</p>
+<pre><code>theorem medianGrid (x y z : Point) :
+    ∃ p, (OnInterval x y p ∧ OnInterval y z p ∧ OnInterval z x p) ∧
+      ∀ q, OnInterval x y q → OnInterval y z q → OnInterval z x q → q = p := by
+  let a := middle x.1 y.1 z.1
+  let b := middle x.2 y.2 z.2
+  have one := (medianLine x.1 y.1 z.1 a).mpr rfl
+  have two := (medianLine x.2 y.2 z.2 b).mpr rfl
+  refine ⟨(a,b), ⟨(intervalCoordinates _ _ _).mpr ⟨one.1,two.1⟩,
+    (intervalCoordinates _ _ _).mpr ⟨one.2.1,two.2.1⟩,
+    (intervalCoordinates _ _ _).mpr ⟨one.2.2,two.2.2⟩⟩, ?_⟩
+  intro q xy yz zx
+  have hxy := (intervalCoordinates _ _ _).mp xy
+  have hyz := (intervalCoordinates _ _ _).mp yz
+  have hzx := (intervalCoordinates _ _ _).mp zx
+  exact Prod.ext ((medianLine _ _ _ _).mp ⟨hxy.1,hyz.1,hzx.1⟩)
+    ((medianLine _ _ _ _).mp ⟨hxy.2,hyz.2,hzx.2⟩)
 
 end A25</code></pre>
 <div class="end"><a href="#contents">Contents</a></div></section></body></html>

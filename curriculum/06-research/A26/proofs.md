@@ -52,3 +52,28 @@ Checked inline · 2. A second generator · PDF code p. 8 · EPUB c2.xhtml · [A2
 theorem mean (w : Column) : Decomposes w ↔ ∃ k : Int, total w = 4*k
 ```
 
+
+## Proposition 3.1 · The total is preserved.
+
+The operations U and V each preserve the total of every column.
+
+Checked inline · 3. The subspace of zero mass · PDF code p. 9 · EPUB c3.xhtml · [A26.totalInvariant](A26.lean#L160)
+
+```lean
+theorem totalInvariant (w : Column) :
+    total (U w) = total w ∧ total (V w) = total w
+```
+
+
+## Exercise 3.2 · An invariant collection with a moving point.
+
+Show that the zero-mass columns are carried into themselves by both generators. Exhibit one zero-mass column that is moved by both generators.
+
+Checked inline · 3. The subspace of zero mass · PDF code p. 10 · EPUB c3.xhtml · [A26.zeroMassMoves](A26.lean#L170)
+
+```lean
+theorem zeroMassMoves :
+    (∀ w, total w = 0 → total (U w) = 0 ∧ total (V w) = 0) ∧
+    ∃ w, total w = 0 ∧ U w ≠ w ∧ V w ≠ w
+```
+

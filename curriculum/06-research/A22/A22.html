@@ -17,7 +17,7 @@ details{margin:1em 0;padding:.5em .8em;border-left:.25em solid #88bdb5;backgroun
 details pre{padding:0}
 .end{margin:3em 0 1em;border-top:1px solid #adcac8;padding-top:.6em;font:.9em/1.4 system-ui,sans-serif}
 @media(prefers-color-scheme:dark){body{background:#132e41;color:#edf5f6}h2,a,.meta,summary{color:#89dbce}strong{color:#f4b476}details,pre{color:#edf5f6;background:#203f54}}
-</style></head><body><nav id="contents"><p class="meta">A22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Constraint Satisfaction</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. Support and simultaneous choice</a></li><li><a href="#part2">2. Shrinking domains safely</a></li></ol></nav><section id="part0"><p class="meta">A22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Constraint Satisfaction</h1>
+</style></head><body><nav id="contents"><p class="meta">A22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Constraint Satisfaction</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. Support and simultaneous choice</a></li><li><a href="#part2">2. Shrinking domains safely</a></li><li><a href="#part3">3. Finding a small obstruction without trying all values</a></li></ol></nav><section id="part0"><p class="meta">A22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Constraint Satisfaction</h1>
 <p>Three seminars need rooms for the same hour. Each pair of seminars shares an attendee, so each pair must be placed in different rooms. There are only two rooms. Looking at any one pair produces a feasible arrangement. Can those arrangements be made to agree?</p>
 <p>A constraint satisfaction problem begins with variables, possible values for each variable, and relations that say which combinations are permitted. We use binary constraints, which involve two variables at a time. An assignment chooses one value for each variable. A solution must satisfy every relation on the same assignment. The example above emphasizes the words same assignment.</p>
 <h2>Lean preamble</h2>
@@ -120,7 +120,46 @@ def domain (x : Nat) (b : Bool) : Prop := x = 2 → b = false</code></pre>
     obtain ⟨c,hc,eq&#x27;⟩ := hb.2 2 (Or.inr ⟨rfl,rfl⟩)
     change domain 2 c at hc
     change true = c at eq&#x27;
-    exact Bool.noConfusion (eq&#x27;.trans (hc rfl))
+    exact Bool.noConfusion (eq&#x27;.trans (hc rfl))</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part3">Next &#8594;</a></div></section><section id="part3"><p class="meta">A22 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>3. Finding a small obstruction without trying all values</h1>
+<p>A graph can contain an inconsistent piece even when most variables are unconstrained. The triangle proof found a contradiction from just three constraints. The same pattern can be recognized in an arbitrary instance by temporarily following a list of constraints.</p>
+<p>We keep two values and the relation different. A walk is represented by its start and a list of subsequent vertices. The predicate Chain checks every consecutive pair in the list, including the first edge from the start. We use finish to read the final vertex, using the start itself for an empty list. Finally flip applies Boolean negation once per index. We will connect the parity of the walk to the values chosen by a solution.</p>
+<pre><code>def Chain {V : Type} (edge : V → V → Prop) : V → List V → Prop
+  | _, [] =&gt; True
+  | x, y :: ys =&gt; edge x y ∧ Chain edge y ys
+
+def finish {V : Type} : V → List V → V
+  | x, [] =&gt; x
+  | _, y :: ys =&gt; finish y ys
+
+def flip (b : Bool) : Nat → Bool
+  | 0 =&gt; b
+  | n+1 =&gt; flip (!b) n
+
+def unlike {V : Type} (_ _ : V) (a b : Bool) : Prop := a ≠ b</code></pre>
+<p><strong>Theorem 3.1 · Propagation along a walk.</strong> If f solves the unlike constraints, then at the end of any valid walk it has the value obtained by applying negation to the starting value once per edge.</p>
+<p><strong>Proof.</strong> Induct on the list of subsequent vertices with the start allowed to vary. For the empty walk, both expressions read the value at the starting point. For a nonempty walk, the chosen values at the first two vertices must differ. With two values the next one has to be the negation of the first. Apply the induction hypothesis to the remaining walk starting at the second vertex. Substituting the first step into that expression produces precisely the recursive prescription for the whole walk.</p>
+<pre><code>theorem propagation {V : Type} {edge : V → V → Prop}
+    (f : V → Bool) (h : Solution edge unlike f) (walk : List V) (x : V)
+    (valid : Chain edge x walk) : f (finish x walk) = flip (f x) walk.length := by
+  induction walk generalizing x with
+  | nil =&gt; rfl
+  | cons y ys ih =&gt;
+    obtain ⟨first,rest⟩ := valid
+    have distinct : f x ≠ f y := h x y first
+    have next : f y = !(f x) := by
+      cases a : f x &lt;;&gt; cases b : f y &lt;;&gt; simp [a,b] at distinct ⊢
+    change f (finish y ys) = flip (!(f x)) ys.length
+    rw [ih y rest, next]</code></pre>
+<p><strong>Exercise 3.2 · Closed walks of length three.</strong> Let any directed walk of length three return to its starting vertex. Prove that its edges alone obstruct a solution to the unlike constraints even in a larger graph.</p>
+<p><strong>Solution.</strong> If a solution existed, propagation along the walk would give the starting value with three negations applied. Checking false and true shows that three negations exchange them. The endpoint is the start, so the two unlike values would have to be equal. Notice that the witness uses a closed walk and does not require an assumption about which other edges or vertices exist.</p>
+<pre><code>theorem closedTriple {V : Type} {edge : V → V → Prop} (x : V) (walk : List V)
+    (valid : Chain edge x walk) (size : walk.length = 3)
+    (returns : finish x walk = x) : ¬ ∃ f, Solution edge unlike f := by
+  rintro ⟨f,h⟩
+  have eq := propagation f h walk x valid
+  rw [returns, size] at eq
+  cases q : f x &lt;;&gt; rw [q] at eq &lt;;&gt; contradiction
 
 end A22</code></pre>
 <div class="end"><a href="#contents">Contents</a></div></section></body></html>

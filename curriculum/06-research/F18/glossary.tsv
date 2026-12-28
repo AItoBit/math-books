@@ -1,0 +1,46 @@
+Algebraic part	20	The union of all connected positive-dimensional semialgebraic sets contained in X. Real parameters are allowed. An arc may contribute its endpoints.
+Band	13	A cylindrical cell in which the last coordinate ranges over an open interval depending continuously on the preceding coordinates. A band adds one free coordinate.
+Bounded-degree count	24	A count in which a fixed integer bounds the algebraic degrees of the coordinates while a separate variable bounds their heights.
+Cell	13	A piece constructed recursively from a point or interval by forming a graph or an open band. The ordering of the coordinates is part of the construction.
+Coefficient height	24	The maximum absolute coefficient of the primitive integral minimal polynomial with positive leading coefficient. A multiple of that polynomial is a poor substitute.
+Compatible decomposition	13	A partition into cells such that each designated set is a union of whole cells. A cell may belong to more than one designated set.
+Complexity	26	A positive integer assigned to an object, such as its order or absolute discriminant. A bounded value yields finiteness only with control of the fibers.
+Connectedness	4	The impossibility of separating a set into two disjoint nonempty subsets that are both open relative to it. In the counting theorem this condition applies to each witness.
+Convexity in an order	1	A membership test that is true everywhere between any two of its successful positions. This notion uses no addition or multiplication.
+Coordinate height	2	The maximum of the individual heights of a tuple. Separate reduced denominators need not divide the largest one.
+Cover depth	23	The number of recursive counting steps before reaching families with a uniform cap. The auxiliary families may depend on the requested exponent.
+Cross difference	15	For a/b followed by c/d the signed integer bc minus ad. Its sign agrees with the order of the fractions when both denominators are positive.
+Cutoff	16	The final permitted denominator, certified by a weak lower comparison and a strict upper comparison with consecutive powers.
+Definability	1	Description by a first-order formula in the specified structure. Unless stated otherwise, parameters are allowed. The ambient structure matters.
+Dimension	14	The largest number of coordinates giving a projection with nonempty interior, with a separate convention for the empty set.
+Discriminant	22	For an integral quadratic form with coefficients a, b and c this is b² minus 4ac. Chapter 22 uses D for its absolute value in the negative-discriminant case.
+Divided difference	19	A coefficient in the Newton interpolation basis at distinct nodes. In the determinant estimate the leading coefficient on each initial set of nodes is controlled by a derivative.
+Domination by a cover	23	At a positive count one may bound the total by the number of pieces times the count on a suitable child. The child may change with the height.
+Evaluation matrix	19	The matrix with points indexing rows and chosen functions indexing columns. Its right kernel records linear combinations vanishing at every sampled point.
+Fiber	12	All witnesses in the final coordinate for one fixed base point. The possible absence of a witness distinguishes a partial graph from a total graph.
+Graph height	2	The height of the tuple consisting of the parameter and its image. Keeping the original parameter matters for a constant function.
+Height	2	For a rational in reduced form with positive denominator, the maximum of the absolute numerator and denominator. At zero it is one.
+Hypersurface	23	Here the zero set of a nonzero polynomial. Its use in the proof is to reduce the ambient number of free coordinates.
+Isolated point	20	A point with a neighborhood meeting the set only there. The word always refers to a specified set, which may itself be an intersection.
+Killing integer	21	A positive multiple index sending a point of a group to the identity. The least such index, when it exists, is the order.
+Lift	21	A representative of a point under a map onto a quotient. Chapter 17 also uses the term for replacing affine coordinates by a scaled integral row.
+Mediant	15	The fraction formed from two given fractions by adding their numerators and adding their denominators. Its location depends on the chosen representatives.
+Monotonicity	14	For an observation sequence, weak order preservation or reversal allows pauses. For real definable functions the partition theorem separates the constant and strictly monotone cases.
+O-minimality	1	The condition that every definable subset of the ordered real line is a finite union of points and intervals. It applies even to formulas with quantified variables.
+Orbit	21	The set of distinct images of a point under a group action. Counting the acting elements would overcount images when the stabilizer is nontrivial.
+Parameterization	19	A map used to cover a set by images of simple domains. The determinant argument controls derivatives of a chosen finite order on these domains.
+Power estimate	23	An inequality bounding the kth power of the count by a constant times the height. For a family the constant must work for all parameters.
+Primitive form	22	An integral quadratic form with no common divisor greater than one among its coefficients. This removes the ambiguity from multiplying all coefficients by an integer.
+Projection	12	The operation of retaining selected coordinates. In logic it corresponds to quantifying existentially over the omitted coordinates.
+Reduced pair	2	A positive denominator and a coprime numerator in the chosen interval. The formal predicate in this volume restricts to the closed unit interval.
+Semialgebraic set	4	A finite Boolean combination of polynomial equalities and inequalities with real coefficients. In the counting argument it serves as a geometric witness.
+Shadow	12	The set of base points with at least one witness. Shadows of two relations can overlap even when the relations themselves are disjoint.
+Singular modulus	25	A value of the modular invariant j at a point of the upper half-plane satisfying a quadratic equation over the rationals.
+Special subvariety	25	In products of j-lines an irreducible component of a locus cut out by fixed singular moduli and modular relations.
+Stabilization	1	Existence of a starting index after which the truth value is constant. Each test may have its own starting index unless uniformity is established.
+Subpower growth	23	Power estimates of every positive integer order. The constant may vary with the order.
+Torsion	21	The property of being killed by some positive integer. A lattice quotient identifies torsion with rational coordinates in a lattice basis.
+Transcendental part	20	The points of X outside its algebraic part. The adjective concerns the geometry of X around those points. A surviving point can have rational coordinates.
+Uniform bound	23	A single bound whose constants work across every member of a prescribed family. Record which parameters are fixed before the constant is chosen.
+Uniform cap	23	A single finite upper bound on all the counts in a family, independent of both parameter and height.
+Vandermonde determinant	10	The determinant for consecutive powers beginning with one. With the rows in parameter order, the three-row factorization uses the later parameter minus the earlier one for each pair.

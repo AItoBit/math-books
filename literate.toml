@@ -1,7 +1,9 @@
 landing_page = "MathBooks"
 docstrings_as_text = true
 show_imports = false
-hide_commands = ["namespace", "end", "open", "set_option"]
+# A scoped set_option ... in owns the entire following declaration.
+# Hiding that command also removes its proof from Verso, the reader and EPUB.
+hide_commands = ["namespace", "end", "open"]
 extra_css = ["web/books.css"]
 extra_js = ["web/reader.js"]
 

@@ -149,6 +149,25 @@ class Links(HTMLParser):
             self.links.append(dict(attrs).get("href", ""))
 
 
+def check_loop_listings(out, chapters):
+    """Require the checked declarations in the code of each published chapter."""
+    import reader_text
+
+    root = out / "read/loops"
+    # Parse the actual Verso commands, excluding hover text and tactic states.
+    _, *verso = reader_text.sections(out / "MathBooks/Loops/index.html")
+    with ZipFile(root / "Loops.epub") as epub:
+        for i, (chapter, fragment) in enumerate(zip(chapters, verso, strict=True), 1):
+            expected = set(chapter["names"] + chapter["constructions"])
+            html = (root / str(i) / "index.html").read_text(encoding="utf-8")
+            xhtml = epub.read(f"EPUB/part-{i}.xhtml").decode("utf-8")
+            for label, body in (("Verso", fragment), ("reader", html), ("EPUB", xhtml)):
+                code = re.findall(r"<pre><code>(.*?)</code></pre>", body, re.S)
+                found = {m[1] for block in code if (m := reader_text._DECLARATION.search(block))}
+                if expected - found:
+                    raise ValueError(f"Loops chapter {i} missing from {label}: {sorted(expected - found)}")
+
+
 def verify():
     home = Links(OUT / "index.html")
     if "MathBooks/Verification/" not in home.links or not (OUT / "MathBooks/Verification/index.html").is_file():
@@ -263,6 +282,7 @@ if __name__ == "__main__":
     stage_reader()
     finite_site.stage(OUT, finite_checks)
     library.build(OUT, BOOKS)
+    check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     check_linear.check_downloads(OUT)
     verify()
     print(f"Serve {OUT} over HTTP to read the books.")

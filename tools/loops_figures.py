@@ -143,18 +143,99 @@ def draw(n, line, dot, label, ink, sea, rust, grid):
         raise ValueError(n)
 
 
-# Each print folio links to the full chapter note directly below this reminder.
-LIMITS = [
-    "Winding uses based loops and a positive period. The lift takes values in the real line.",
-    "The boundary is a round level set. At radius zero the interior disappears.",
-    "The overlap data consist of group homomorphisms. Extension requires agreement.",
-    "The two pairs of opposite edges are glued in matching coordinate directions.",
-    "Pointed comparisons keep both the projection and the chosen point fixed.",
-    "The edge counts use finite simple graphs and spanning trees.",
-    "For paths keep endpoints fixed. For maps check whether a base point is prescribed.",
-    "Transport depends on the chosen connecting path. Retractions use one inverse identity.",
-    "Path lifting starts at a chosen point in the initial fiber. Check surjectivity separately.",
-    "The lifting test uses the specified base points. Existence also requires hypotheses on the domain.",
-    "Both models describe the torus. Integer pairs classify based loops up to homotopy.",
-    "Freeness allows infinite index. The numerical generator bound assumes finite index.",
-]
+# Anchor each reminder to a declaration or to a chapter opening without a listing.
+# Repagination must never silently move a note onto an unrelated argument.
+PAGE_NOTES = {
+    # Chapter 1
+    1: "A full turn ends at its starting point on the circle. Its lift can end a whole period away.",
+    "turns_from_lift": "Divide the displacement of a continuous real lift by the positive period. Keep the base point fixed.",
+    "turns_product": "In a group product travel along the right factor first. Reversing a loop negates its winding.",
+    "three_then_back_two": "Compare affine loops at the same starting point and with the same positive period.",
+    "unique_affine_representative": "The integer is unique. A loop class can contain many paths with different speeds.",
+    # Chapter 2
+    "radius_barrier": "The norm is continuous on the whole set. Preconnectedness suffices for the radius barrier.",
+    "path_crosses_circle": "A path from inside to outside hits the boundary even if it crosses that boundary more than once.",
+    "outside_paths": "Move radially to a common larger circle before changing direction. This keeps the path outside.",
+    "outside_component": "A point with norm strictly greater than the radius belongs to the exterior component.",
+    "exactly_two_components": "A positive radius gives two nonempty regions. The boundary itself has been removed.",
+    "punctured_plane_paths": "At radius zero the deleted set is a single point. The complement is path connected.",
+    # Chapter 3
+    3: "Gluing groups requires a specified map from the common group into each factor.",
+    "overlap_agrees": "An extension must give the same value to every image of the same common element.",
+    "obstruct_gluing": "One conflicting element rules out an extension. Agreement must hold on the entire overlap.",
+    "common_part_survives": "A left inverse for each structure map lets us recover the common group inside the glued group.",
+    # Chapter 4
+    "opposite_edges": "Pair opposite sides at equal parameter values. Reversing one side changes the identifications.",
+    "corner_diagonal": "A continuous map descends precisely when it takes equal values on each pair of identified edges.",
+    "first_coordinate_obstructed": "Projection onto the quotient preserves compactness and path connectedness by surjectivity.",
+    "ends_determine_residue": "Two distinct numbers in the unit interval that agree modulo one must be the two endpoints.",
+    "sewn_square_is_torus": "The continuous bijection goes from the compact quotient to the Hausdorff product of circles.",
+    # Chapter 5
+    5: "The chosen points must project to the same point of the base before comparing subgroups.",
+    "agree_at_one_point": "Uniqueness propagates agreement from one point across a preconnected domain.",
+    "subgroup_inclusion": "A map commuting with the projections yields subgroup inclusion when it preserves the marked point.",
+    "map_of_inclusion": "To construct the lift from inclusion, the source is path connected and locally path connected.",
+    "pointed_classification": "Equality of the two subgroups gives lifts in both directions. Uniqueness identifies their composites.",
+    "deck_orbit_criterion": "The deck transformation must send the first marked point to the second within the same fiber.",
+    # Chapter 6
+    "extend_forest": "A spanning tree uses every vertex. Extending a forest requires a connected ambient graph.",
+    "unique_tree_path": "In a finite tree the edge count is one less than the vertex count. Use the same vertex set throughout.",
+    "choice_independent": "The chosen tree can change which edges are chords while leaving their number unchanged.",
+    "no_chords_iff_tree": "With a spanning tree fixed, zero chords means that the tree already contains every edge.",
+    "scaled_chords": "The scaling formula assumes both edge and vertex counts have the indicated common factor.",
+    "doubled_four_vertex_count": "Doubling four vertices and five edges gives eight vertices and ten edges. A spanning tree uses seven.",
+    # Chapter 7
+    7: "For a homotopy of paths the two endpoints stay fixed throughout the deformation.",
+    "deformation_relations": "Concatenation is associative on homotopy classes. The parametrized paths can have different speeds.",
+    "path_unit_inverse": "To cancel a common final path, append its reverse and use the homotopies for units and inverses.",
+    "simultaneous_deformation": "A contraction moves every point continuously at once. Its individual tracks give paths.",
+    "into_contractible": "A contractible source lets each map deform to a constant. Join the two constants in the target.",
+    "retract_has_contraction": "For maps out of the interval, path connectedness of the target lets the endpoint values move.",
+    # Chapter 8
+    "paths_in_simple_space": "Simple connectedness identifies classes of paths with the same pair of endpoints.",
+    "plane_maps": "The crossed axes share a star center even though some segments between their points leave the set.",
+    "star_simple": "Changing the base point uses a chosen connecting path. Another choice can give a different map.",
+    "induced_identity": "The base point for the second induced map is the image of the first base point.",
+    "retract_induced_injective": "On fundamental groups the section is injective and the retraction is surjective.",
+    "graph_and_projection": "Projecting the graph of a continuous function to its first coordinate recovers the input.",
+    # Chapter 9
+    "covering_is_open_and_continuous": "The covering convention allows empty fibers. Openness and continuity alone do not imply surjectivity.",
+    "covering_fiber_discrete": "Restrict the total space to the full preimage. Surjectivity of the original map passes to this restriction.",
+    "power_cover": "For the power covering the natural exponent is nonzero. A chosen initial value specifies the lift.",
+    "half_turn_lift": "The lift of one turn under squaring that starts at 1 ends at −1. It does not close.",
+    "unique_homotopy_lift": "A lift of a homotopy requires a continuous lift of the whole initial map.",
+    "concatenate_lifts": "Concatenating lifts requires matching endpoints upstairs as well as matching projections.",
+    "covering_endpoint_bijection": "Reverse transport inverts forward transport. Both paths in the return test share their endpoints.",
+    # Chapter 10
+    10: "A loop at the base point permutes the fiber by taking each starting point to its lifted endpoint.",
+    "covering_endpoint_surjective": "Endpoint transport reaches every target in a path connected total space. The target fiber can be empty.",
+    "monodromy_fixed_iff_induced_range": "A loop class fixes the chosen point precisely when it belongs to the induced subgroup at that point.",
+    "induced_range_le_of_lift": "A pointed lift sends loops to loops upstairs. This gives the necessary subgroup inclusion.",
+    "lifting_criterion": "The converse lifting test uses a path connected and locally path connected domain.",
+    "simple_base_homeomorphism": "Over a simply connected base a path connected total space gives a single sheet.",
+    "covering_with_section": "A continuous square root on the whole circle would give a section of the squaring map.",
+    "universal_pair": "Evaluating a deck transformation requires one marked point. Injectivity follows from lift uniqueness.",
+    "universal_deck_evaluation_surjective": "For a simply connected, locally path connected total space every point of the fiber is attained.",
+    # Chapter 11
+    11: "Track the base point when comparing the fundamental groups of the circle, the disk and the torus.",
+    "circle_not_retract_of_simply_connected": "A retraction would inject the nontrivial circle group into the trivial group of the ambient space.",
+    "disk_no_retraction": "The disk includes its boundary. A retraction to the circle would fix every boundary point.",
+    "torus_winding_classification": "Two integer windings classify based loop classes in the product of two circles.",
+    "torus_three_turns": "A homeomorphism transports loops and their base point. Its inverse transports them back.",
+    "sewn_square_fundamental_group": "The group calculation now applies to the sewn square at every chosen point of the quotient.",
+    # Chapter 12
+    12: "A subgroup of a free group can be free even when its index is infinite.",
+    "subgroup_of_free_is_free": "The freeness theorem does not require a finite set of generators for the ambient group.",
+    "subgroup_has_free_basis": "A finite generating set and finite index give finitely many Schreier generators.",
+    "finite_index_subgroup_rank_bound": "Index three and two generators give an upper bound of six. A smaller set might suffice.",
+    "erase_first_letter": "Erasing the first generator leaves the second generator and distinguishes all its integer powers.",
+    "first_generator_has_infinite_index": "Distinct powers of the second generator give distinct cosets of the subgroup generated by the first.",
+}
+
+
+def scope_notes(starts, results, constructions, text_pages):
+    by_anchor = {**starts, **results, **constructions}
+    notes = {by_anchor[key]: text for key, text in PAGE_NOTES.items()}
+    if set(notes) != text_pages or len(notes) != len(PAGE_NOTES):
+        raise ValueError("Check Loops page notes after repagination")
+    return notes

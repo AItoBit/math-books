@@ -557,6 +557,13 @@ class Book:
     def save(self):
         dest=ROOT/"Year 3"/f'Semester {self.info["semester"]}'/(self.module+".pdf")
         dest.parent.mkdir(parents=True,exist_ok=True)
+        if self.module == "Loops":
+            from loops_figures import scope_notes
+            text_pages = {i for i, (ch, _, _) in enumerate(self.pages, 1) if ch}
+            loops_notes = scope_notes(self.starts, self.results, self.constructions, text_pages)
+            for pg, note in loops_notes.items():
+                if width(note, SANS, 9) > WIDTH:
+                    raise ValueError(f"Shorten the Loops note on page {pg}")
         pdf=Canvas(str(dest),pagesize=(W,H),pageCompression=1,invariant=1)
         pdf.setTitle(self.title)
         pdf.setAuthor("Mathematics Degree")
@@ -678,8 +685,7 @@ class Book:
                     ][ch-1]
                     txt(LEFT,801,"SCOPE    /    "+scope,SANS,9.3,DIM)
                 if ch and self.module == "Loops":
-                    from loops_figures import LIMITS as LOOPS_LIMITS
-                    txt(LEFT,802,LOOPS_LIMITS[ch-1],SANS,9,DIM)
+                    txt(LEFT,802,loops_notes[pg],SANS,9,DIM)
                 box(LEFT,808,WIDTH,.7,GRID)
                 for x,s,p in [(LEFT,"Contents",2),(116,"Index",self.idx),(157,"Verification",self.ver)]:
                     if self.module == "Loops" and pg == p:

@@ -211,13 +211,20 @@ def resources(b, chapter=0):
                 '<a href="https://github.com/AItoBit/math-books/blob/main/Year%203/Semester%201/'
                 'Equations.md">Statements and proofs</a>',
             ])
+    elif m == "FunctionalAnalysis":
+        pg = b["pages"][chapter - 1] if chapter else b["pages"][0]
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        links.extend([f'<a href="{root}study/{m}/?page={pg}">Study mode</a>',
+                      f'<a href="{root}verification/{m}/{anchor}">Proof index</a>',
+                      f'<a href="{root}verification/{m}/{m}.zip">Complete Lean project</a>',
+                      f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>'])
     elif m == "AlgebraicTopology":
         pg = b['pages'][chapter-1] if chapter else b['pages'][0]
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.extend([f'<a href="{root}study/{m}/?page={pg}">Study mode</a>',
                       f'<a href="{root}verification/{m}/{anchor}">Proof index</a>',
                       f'<a href="{root}verification/{m}/{m}_Project.zip">Complete Lean project</a>'])
-    elif m in {"NonlinearDynamics", "FunctionalAnalysis", "SamplingTechniques"}:
+    elif m in {"NonlinearDynamics", "SamplingTechniques"}:
         pg = b['pages'][chapter-1] if chapter else b['pages'][0]
         links.append(f'<a href="{root}study/{m}/?page={pg}">Study mode</a>')
     if m == "SamplingTechniques":
@@ -260,6 +267,9 @@ def guide(b, intro):
             notes += (f'<details><summary>{escape(label)}</summary><p>{escape(goal)}</p>'
                       f'<ol>{links}</ol></details>')
         notes += '</section>'
+    if m == "FunctionalAnalysis":
+        from functional_analysis import study_routes
+        notes += study_routes(b["chapters"])
     if m == "LinearAlgebra":
         from linear_site import ROUTES
         routes = []
@@ -417,6 +427,9 @@ def build(out: Path, books: dict):
             check_reader(chapters)
         if module == "LinearAlgebra":
             intro, chapters = reader_sections(here, intro, chapters)
+        elif module == "FunctionalAnalysis":
+            from functional_analysis import illustrate
+            chapters = illustrate(out, chapters)
         elif module == "LinearOptimization":
             import optimization_site
             optimization_site.check_reader(chapters)

@@ -168,9 +168,9 @@ _COVERS = {
     ),
     "FunctionalAnalysis": (
         "Functional Analysis",
-        "A contraction on a complete metric space has a fixed point. From this "
-        "starting point, study bounded operators, extension of functionals and "
-        "orthogonal projections before investigating the spectrum of an operator.",
+        "How reliable is a numerical approximation? Start with contractions on "
+        "nonempty complete spaces. Follow the error through projections, compact "
+        "operators and diagonal maps in 17 chapters with 130 Lean proofs.",
     ),
     "NonlinearDynamics": (
         "Nonlinear Dynamics",

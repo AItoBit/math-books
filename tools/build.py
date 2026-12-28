@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 import year4
 import sampling_site
 import algebraic_topology
+import functional_analysis
 import check_linear
 import first_courses
 import first_site
@@ -63,7 +64,7 @@ BOOKS = {
     "NumericalLinearAlgebra": ("NumericalLinearAlgebra.pdf", 20, 15),
     "LinearOptimization": ("LinearOptimization.pdf", 55, 25),
     "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 231, 24),
-    "FunctionalAnalysis": ("FunctionalAnalysis_Lean4.pdf", 151, 16),
+    "FunctionalAnalysis": ("FunctionalAnalysis_Lean4.pdf", functional_analysis.PAGES, functional_analysis.CHAPTERS),
     "NonlinearDynamics": ("NonlinearDynamics_Lean4.pdf", 161, 15),
     "SamplingTechniques": ("SamplingTechniques_Lean4.pdf", 128, 13),
 }
@@ -71,7 +72,7 @@ BOOKS = {
 # Only stage the reviewed reader and its matching source from each pinned archive.
 STUDY = {
     "AlgebraicTopology": "62fde9b2a8afa777c638af856d847c8de86bf6154b6a62eeb37b37fc1c2d50f2",
-    "FunctionalAnalysis": "f1aed39b92c18108cee1182f423211690abac3168bb51d3cc703e171f4590498",
+    "FunctionalAnalysis": "87bdfaa6ee756248612836418b10e335316e91855c76c188750730b1516698c5",
     "NonlinearDynamics": "72f19d703a738c2088919e23f13b92ee4034bd549a9db7dc5d0a171818e2b1ad",
     "SamplingTechniques": "5789283c4227e066636b786256ca39864343d09c6bb5d8b8de5e4863bfc67d44",
 }
@@ -146,6 +147,25 @@ class Links(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag == "a":
             self.links.append(dict(attrs).get("href", ""))
+
+
+def check_loop_listings(out, chapters):
+    """Require the checked declarations in the code of each published chapter."""
+    import reader_text
+
+    root = out / "read/loops"
+    # Parse the actual Verso commands, excluding hover text and tactic states.
+    _, *verso = reader_text.sections(out / "MathBooks/Loops/index.html")
+    with ZipFile(root / "Loops.epub") as epub:
+        for i, (chapter, fragment) in enumerate(zip(chapters, verso, strict=True), 1):
+            expected = set(chapter["names"] + chapter["constructions"])
+            html = (root / str(i) / "index.html").read_text(encoding="utf-8")
+            xhtml = epub.read(f"EPUB/part-{i}.xhtml").decode("utf-8")
+            for label, body in (("Verso", fragment), ("reader", html), ("EPUB", xhtml)):
+                code = re.findall(r"<pre><code>(.*?)</code></pre>", body, re.S)
+                found = {m[1] for block in code if (m := reader_text._DECLARATION.search(block))}
+                if expected - found:
+                    raise ValueError(f"Loops chapter {i} missing from {label}: {sorted(expected - found)}")
 
 
 def verify_first_semester_listings(out):
@@ -266,7 +286,7 @@ if __name__ == "__main__":
                                   year4.source("SamplingTechniques").read_text(encoding="utf-8"), re.M)
     modules = sorted(set(sampling_imports) | set(year4.dependencies()) | set(third_year.dependencies())
                      | set(algebraic_topology.dependencies())
-                     | set(year2.dependencies())
+                     | set(year2.dependencies()) | set(functional_analysis.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
@@ -282,6 +302,7 @@ if __name__ == "__main__":
     report = third_year.audit()
     fourth_year = year4.audit()
     topology_report = year4.check("AlgebraicTopology", 24)
+    functional_analysis.audit()
     if os.name == "nt":
         # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro
         # needs LEAN_EXPORTING for its two functions to appear in the DLL.
@@ -296,6 +317,7 @@ if __name__ == "__main__":
     complex_analysis_site.stage(OUT, fourth_year["ComplexAnalysis"])
     algebra_site.stage(OUT, second_year)
     complex_site.stage(OUT, second_year)
+    functional_analysis.stage(OUT)
     optimization_site.stage(OUT)
     stage_courses(OUT, report)
     sampling_site.stage(OUT, sampling, BOOKS["SamplingTechniques"])
@@ -312,6 +334,7 @@ if __name__ == "__main__":
     stage_reader()
     finite_site.stage(OUT, finite_checks)
     library.build(OUT, BOOKS)
+    check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)
     check_linear.check_downloads(OUT)
     verify()

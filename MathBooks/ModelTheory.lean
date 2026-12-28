@@ -6,7 +6,7 @@ set_option warningAsError true
 /-!
 # Model Theory
 
-This preview opens volume F8 with chapters on relational embeddings, first-order satisfaction, the witness test for elementarity, finite structures, and bounded
+This preview opens volume F8 with chapters on relational embeddings, first-order satisfaction, the witness test for elementarity, finite structures, signatures, and bounded
 back-and-forth arguments.
 The graduate curriculum allocates 450 pages to the completed volume.
 
@@ -896,4 +896,183 @@ theorem BackAndForth.weaken {G : Digraph.{u}} {H : Digraph.{v}}
       obtain ⟨x, hxy⟩ := h.2.2 y
       exact ⟨x, ih hxy⟩
 
+
+/-!
+# Signatures, terms, and atomic formulas
+
+Why can an embedding of graphs be checked by comparing edges, while an
+embedding of rings also has to respect addition? The graph language
+contains a relation symbol. The ring language also contains function
+symbols that can build new expressions from existing ones. For example,
+the assertion that an element is idempotent involves the term formed by
+multiplying the element by itself, followed by an equality test.
+
+A one-sorted signature lists its function symbols and its relation
+symbols. Each symbol has a finite arity, the number of arguments it
+takes. A constant is a function symbol of arity zero. We let equality
+belong to the logic itself, so it is always interpreted as equality of
+elements. For example, the usual language of rings has two binary
+function symbols for addition and multiplication, one unary function
+symbol for additive inverse, two constants, and no relation symbols.
+The ring laws would be additional assertions about that signature.
+-/
+
+structure Signature where
+  Func : Type u
+  Rel : Type v
+  funcArity : Func → Nat
+  relArity : Rel → Nat
+
+structure Interpretation (L : Signature.{u, v}) (A : Type w) where
+  func : (f : L.Func) → (Fin (L.funcArity f) → A) → A
+  rel : (r : L.Rel) → (Fin (L.relArity r) → A) → Prop
+
+/-!
+An interpretation specifies an operation for each function symbol and a
+predicate for each relation symbol. The type `Fin n → A` represents an
+ordered tuple of length n. In particular there is exactly one empty
+tuple, so a nullary function picks a single value. A nullary relation
+instead picks a proposition. We keep the carrier separate from the
+interpretation so the same carrier can support several structures.
+
+A term is a variable or an application of a function symbol to a tuple
+of smaller terms. To evaluate a term, read the value of a variable from
+the assignment, or evaluate the argument terms before applying the
+interpreted operation. No relation symbol occurs inside a term.
+-/
+
+inductive Term (L : Signature.{u, v}) where
+  | var : Nat → Term L
+  | app (f : L.Func) : (Fin (L.funcArity f) → Term L) → Term L
+
+def Term.eval {L : Signature.{u, v}} {A : Type w}
+    (M : Interpretation L A) (s : Nat → A) : Term L → A
+  | .var i => s i
+  | .app f args => M.func f (fun i => (args i).eval M s)
+
+/-!
+## Transporting the value of a term
+
+Suppose a map h from the carrier of M to the carrier of N respects each
+basic operation. That is, applying h to the output of an operation of M
+gives the same result as applying the corresponding operation of N to
+the images of the inputs. Must it respect a nested expression such as
+the product of x + 1 and y + 1?
+
+**Theorem.** Evaluation of every term commutes with such a map.
+
+**Proof.** A variable has the claimed value by the definition of the
+transported assignment. For an application, first commute the map with
+the basic operation at the root of the term. For each argument position,
+the induction hypothesis identifies the mapped value of that argument
+with its value under the transported assignment. Pointwise equality
+identifies the whole argument tuple. The proof also covers constants,
+whose argument tuple has no positions.
+-/
+
+universe z
+
+theorem Term.eval_map {L : Signature.{u, v}} {A : Type w} {B : Type z}
+    {M : Interpretation L A} {N : Interpretation L B} (h : A → B)
+    (preserves : ∀ f xs, h (M.func f xs) = N.func f (fun i => h (xs i)))
+    (s : Nat → A) (t : Term L) :
+    h (t.eval M s) = t.eval N (fun i => h (s i)) := by
+  induction t with
+  | var i => rfl
+  | app f args ih =>
+    change h (M.func f (fun i => (args i).eval M s)) =
+      N.func f (fun i => (args i).eval N (fun j => h (s j)))
+    rw [preserves]
+    exact congrArg (N.func f) (funext ih)
+
+/-!
+## Atomic truth and injectivity
+
+An atomic formula either equates two terms or applies a relation symbol
+to a tuple of terms. An embedding must respect the basic operations,
+preserve and reflect the basic relations, and be injective.
+
+**Theorem.** Atomic formulas have the same truth value under a source
+assignment and its image under an embedding.
+
+**Proof.** For equality, the term theorem identifies each target term
+value with the image of the corresponding source value. Equal source
+values have equal images by congruence. Equal images have equal source
+values by injectivity. For a relation, use the term theorem at each
+argument position, then apply preservation and reflection for the
+relation symbol at that tuple.
+-/
+
+inductive Atomic (L : Signature.{u, v}) where
+  | equal : Term L → Term L → Atomic L
+  | rel (r : L.Rel) : (Fin (L.relArity r) → Term L) → Atomic L
+
+def Atomic.eval {L : Signature.{u, v}} {A : Type w}
+    (M : Interpretation L A) (s : Nat → A) : Atomic L → Prop
+  | .equal t q => t.eval M s = q.eval M s
+  | .rel r args => M.rel r (fun i => (args i).eval M s)
+
+theorem Atomic.eval_iff {L : Signature.{u, v}} {A : Type w} {B : Type z}
+    {M : Interpretation L A} {N : Interpretation L B} (h : A → B)
+    (inj : ∀ {x y}, h x = h y → x = y)
+    (preserves : ∀ f xs, h (M.func f xs) = N.func f (fun i => h (xs i)))
+    (relates : ∀ r xs, N.rel r (fun i => h (xs i)) ↔ M.rel r xs)
+    (s : Nat → A) (p : Atomic L) :
+    p.eval N (fun i => h (s i)) ↔ p.eval M s := by
+  cases p with
+  | equal t q =>
+    change (t.eval N (fun i => h (s i)) = q.eval N (fun i => h (s i))) ↔
+      t.eval M s = q.eval M s
+    rw [← Term.eval_map h preserves s t, ← Term.eval_map h preserves s q]
+    exact ⟨inj, congrArg h⟩
+  | rel r args =>
+    change N.rel r (fun i => (args i).eval N (fun j => h (s j))) ↔
+      M.rel r (fun i => (args i).eval M s)
+    have tupleEq :
+        (fun i => (args i).eval N (fun j => h (s j))) =
+          (fun i => h ((args i).eval M s)) :=
+      funext (fun i => (Term.eval_map h preserves s (args i)).symm)
+    rw [tupleEq]
+    exact relates r _
+
+/-!
+**Exercise.** Show that a map can respect all operations and preserve and
+reflect all named relations but still lose atomic information when it is
+noninjective.
+
+**Solution.** Use the empty signature, with neither operations nor named
+relations. The map from Booleans to the one-element set automatically
+meets the conditions about symbols, since there are none. Assign false
+to variable zero and true to variable one. Their values are unequal
+in the source. In the target they are equal. The example explains why
+equality, although supplied by the logic rather than the signature,
+requires a separate condition on embeddings.
+-/
+
+def emptySignature : Signature where
+  Func := Empty
+  Rel := Empty
+  funcArity := Empty.elim
+  relArity := Empty.elim
+
+def emptyInterpretation (A : Type w) : Interpretation emptySignature A where
+  func f := nomatch f
+  rel r := nomatch r
+
+theorem collapse_changes_atomic_truth :
+    (Atomic.equal (.var 0) (.var 1)).eval (emptyInterpretation Unit) (fun _ => ()) ∧
+      ¬ (Atomic.equal (.var 0) (.var 1)).eval (emptyInterpretation Bool)
+        (fun i => i != 0) := by
+  constructor
+  · rfl
+  · intro h
+    change false = true at h
+    cases h
+
 end MathBooks.ModelTheory
+
+#print axioms MathBooks.ModelTheory.Term.eval_map
+#print axioms MathBooks.ModelTheory.Atomic.eval_iff
+#print axioms MathBooks.ModelTheory.collapse_changes_atomic_truth
+
+

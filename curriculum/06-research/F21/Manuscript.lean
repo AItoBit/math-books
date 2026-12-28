@@ -286,6 +286,81 @@ theorem unresolved_fork :
     bill 0 (lengths (fork stop quiet)) + 1 ≠ 2^0 := by decide
 
 /-!
+### Reading the proof / What the recursive argument generalizes
+
+In the fork case the information available to each child is one bit
+shorter. An induction hypothesis that speaks only about the original h
+will therefore be unusable. Look at the words “generalizing h” in the
+proof. They arrange for each child to arrive with a statement valid at
+every horizon. The parent can specialize it after inspecting h.
+
+There are two distinct reasons for a count of zero. A quiet node has no
+accepting extension. A fork with no remaining bit has no verdict yet.
+In a finite count the two answers agree. In a proof about infinite
+paths they behave differently. When a later lemma assumes that the
+height has been reached, find the point where this distinction
+disappears.
+
+As a check, try proving the accounting identity with the list of depths
+replaced by a set. A fork with two immediate stops defeats it. Both
+stops have depth one, and both must be paid for.
+
+### Case study / A codebook with a missing quarter
+
+A transmitter is allowed to send any of four messages. It proposes the
+words 00, 010, 011 and 10. A receiver reads from the left and stops as
+soon as a word is complete. How much room is left for a fifth message?
+To make the question operational, suppose the first four assignments
+are permanent and the receiver may not be told where a message ends.
+
+### Reading a common denominator off the tree
+
+At depth three the first word occupies 000 and 001. The next two occupy
+one place each. The last occupies 100 and 101. Of the eight possible
+histories the only unused pair is 110 and 111. Each has probability one
+eighth. They have a common parent, so the fifth message can be sent as
+11. The receiver still knows exactly where to stop.
+
+One can reach the same answer from the lengths alone for the total
+unused price. The four charges are one quarter, one eighth, one eighth
+and one quarter. They sum to three quarters. That calculation does not
+identify the free parent. Knowing the exact pattern of occupied cells
+was essential for assigning the new word without moving old ones.
+
+### A second arrangement with the same lengths
+
+Keep the first and last messages at 00 and 10. Change the two
+length-three assignments to 010 and 110. Now the unused histories are
+011 and 111. Again their total price is one quarter. This time no fifth
+word of length two fits. The candidate 00 is taken, 01 has an occupied
+descendant, 10 is taken and 11 has an occupied descendant.
+
+The fifth message can still be represented by 011 if one is willing to
+spend a third bit. If the original assignments can be rearranged, the
+first codebook shows exactly how to achieve the shorter goal. Thus we
+have three different optimization problems. One asks for a bound on
+total price. One asks for an extension of a particular partial code.
+One permits a redesign of the whole code.
+
+### Testing the accounting identity
+
+Return to the original arrangement and extend the horizon to five. A
+length-two assignment now uses eight histories, and a length-three
+assignment uses four. There are twenty-four accepted histories, leaving
+eight. Both arrangements have this count. The fifth word 11 in the
+first arrangement fills precisely those eight histories. In the second
+arrangement a fifth word 011 fills four.
+
+For a practical check, imagine receiving 011000. In the first
+arrangement the receiver announces the third message after three bits
+and starts afresh with 000. In the second arrangement, before the
+extension, no prefix of the received stream is recognized. These
+distinct outcomes occur despite identical lists of lengths. Information
+about where the price is spent will return when we study online
+allocation in Chapter 13.
+-/
+
+/-!
 ## 2. Predictions chosen in advance
 
 Suppose a forecaster supplies a stream p of guesses, one bit for each
@@ -448,6 +523,86 @@ theorem clashing_forecasts {p q x : Stream} {i n : Nat}
   have u := (correct_bits p x n).mp hp i early
   have v := (correct_bits q x n).mp hq i early
   exact disagree (u.symm.trans v)
+
+/-!
+### Reading the proof / Order of play in a universal statement
+
+The proof of unique capture lets you choose any stream whatsoever as
+the forecast. In particular the term obtained by substituting the
+target itself is well typed. Its existence does not settle whether a
+program, described without an oracle for the target, can print that
+forecast.
+
+There are three objects here. A finite word can always be built into a
+program. A sequence of programs, one for each length, can exist with no
+effective method of producing its nth member. A single algorithm that
+computes all those words consistently would compute the infinite
+stream. The third object is the one that threatens randomness.
+
+The formal statement about a retrospective forecast exposes the
+difference. Replace the forecast variable by the target and try to
+write down the finite data a program would need in order to do the same
+for all lengths. The obstruction arises before one estimates a
+probability.
+
+### Case study / The cost of choosing among forecasters
+
+A group of eight forecasters submits sealed predictions for the next
+twenty tosses. The organizer will publish the name of anyone who gets
+all twenty right. If a forecaster succeeds, is the event as surprising
+as a specified person succeeding? The difference can be calculated
+exactly, without assuming that the forecasters have independent ideas.
+
+### The submitted list
+
+Suppose the eight envelopes contain five distinct words. Two
+forecasters predict all heads, three predict the alternating pattern
+beginning with tails, and the other three make distinct predictions
+different from both favorites. Exactly five histories of length twenty
+trigger the announcement. Its fair probability is five divided by
+1,048,576. Adding eight separate prices overcharges for the repeated
+guesses.
+
+Treating the outcomes for different forecasters as independent gives
+another wrong answer. Two distinct complete predictions cannot both
+win. Two identical predictions always win or lose together. Counting
+distinct histories resolves both dependencies at once.
+
+If only the upper bound of eight entries is known, a conservative
+charge is eight divided by 2^20, or one part in 2^17. The freedom to
+choose a winner from the list has used at most three bits of evidence.
+If the organizer asks instead for twenty-three correct tosses, the
+longer horizon restores the original twenty-bit charge.
+
+### A family that grows with the horizon
+
+Let a computable procedure print at most 2^k candidates of length n+k
+when given n and k. A union over that finite list costs at most two to
+the power minus n. Repeating this construction with a computable choice
+of k for each n gives a legitimate sequence of test levels. Distinct
+levels need not use related predictions.
+
+The same proof works if candidates arrive over time with a promised
+bound on their total number. One need not wait until all arrive. Print
+their cylinders as they come. A filter can even discard every distinct
+prediction beyond the prescribed quota, leaving valid lists untouched.
+This is a small instance of the screening operation in Chapter 8.
+
+### When the event changes after the tosses
+
+Suppose the organizer is allowed to open a ninth envelope after the
+experiment and write the observed string into it. For every possible
+history the revised rule now announces a winner. Computing the price of
+the ninth word conditionally on its being fixed would value a different
+experiment.
+
+A subtler version records one successful letter at each length and
+exhibits that collection afterwards. Each letter is finite. The issue
+is whether one procedure could have generated the whole collection
+under the allowed information rules. The difference between producing
+one successful word and producing a uniform sequence of small events is
+precisely what makes infinite tests informative.
+-/
 
 /-!
 ## 3. A gambler who can stop
@@ -621,6 +776,81 @@ theorem unreachable_target (g : Game) (ok : fair g) (a h : Nat)
   have lo := Nat.mul_le_mul_left a one
   rw [Nat.mul_one] at lo
   exact Nat.not_le_of_lt tooHigh (Nat.le_trans lo (maximal_bound g ok a h))
+
+/-!
+### Reading the proof / Why the induction tests the parent first
+
+In a game that has already reached the threshold, every continuation
+counts as a success. A later loss cannot erase the crossing. An
+induction which immediately descends to the children risks computing
+the probability of success at settlement, a different quantity.
+
+The parent-first convention also handles the bank constructor. A bank
+is not a new toss with only one outcome. It represents a fortune
+carried unchanged through all remaining tosses. At a winning bank there
+are still two possible values of each unused bit. This explains the
+full factor 2^h.
+
+In the inductive step add the two child inequalities before using
+fairness. Taking a maximum of their right sides would throw away the
+compensation between the good and the bad branch. With the sum in place
+the factor of two from the fairness equation becomes exactly the extra
+factor needed at the parent horizon.
+
+### Case study / All the way to three dollars
+
+A gambler begins with one dollar and bets a dollar on a fair coin
+whenever the fortune is one or two dollars. At zero the gambler is
+ruined. At three the gambler cashes out. Determine the chance of
+reaching three. The target is deliberately not a power of two. A fixed
+finite horizon can approximate the answer but can never make the
+success probability exactly one third.
+
+### Looking at the first two tosses
+
+The outcome loss on the first toss causes ruin and has probability one
+half. Two wins cause success and have probability one quarter. A win
+followed by a loss returns the gambler to one dollar and has
+probability one quarter. The game can therefore start over with its
+original rules on that last event. Future bits have their original law
+because the first two were the only bits inspected.
+
+Let p be the probability of ever reaching three. Decomposing by these
+possibilities gives p = 1/4 + p/4. Multiplying by four and rearranging
+yields p = 1/3. The maximal inequality gives exactly this upper bound
+from the starting fortune and threshold. The recurrence explains how
+equality becomes possible in the limit.
+
+### Solving before taking a limit
+
+After two tosses the probability of success is one quarter. After four
+it is one quarter plus one sixteenth. After six it is 21/64. At horizon
+2m the eligible histories consist of k returns followed by two wins,
+for k from zero through m−1, and then arbitrary unused bits. The total
+price is the sum of 4 to the power minus j for j from one through m.
+
+Multiplying that sum by four and subtracting the original sum leaves
+one minus 4 to the power minus m. The finite probability is therefore
+this last expression divided by three. The missing third of the
+remaining price is the value of access to the game after m inconclusive
+returns. The formula also shows why equality never arrives at a finite
+horizon.
+
+### A separate audit by expected capital
+
+At time 2m the only unresolved fortune is one dollar. Its probability
+is 4 to the power minus m. Successful histories have three dollars, and
+all others have zero. Add the expected payouts. Three times the
+probability of success plus the probability of an unresolved account
+equals one, exactly the initial stake.
+
+If the cashier confiscates unresolved balances at the deadline, the
+expected payout becomes strictly less than one. The crossing
+probabilities remain the same. A maximal bound can still hold after
+this change, but the accounting identity for the terminal fortune
+changes. It is worth checking which version of the contract a proposed
+proof actually prices.
+-/
 
 /-!
 ## 4. Two descriptions of the same rare event
@@ -806,6 +1036,79 @@ theorem add_payouts (p q h : Nat) (a : Alarm) (x : Stream) :
   cases e : seen a h x <;> simp [Nat.add_mul]
 
 /-!
+### Reading the proof / Read the two translations in opposite directions
+
+Start with a capital tree. The stopping alarm retains the fact of a
+crossing and discards almost everything else, including the amount of
+any overshoot. To travel in the other direction the buyer chooses a new
+prize. There is no reason to expect the original capital tree back.
+
+What does survive? At a sufficiently long horizon the buyer pays that
+prize on precisely the histories accepted by the alarm. Its initial
+cost is determined by their count. The pair of calculations identifies
+a common numerical quantity even when many different strategies have
+the same first-crossing event.
+
+Follow the scale factor through the recursive call in the purchase
+construction. Each child has half as many possible suffixes. Doubling
+the scale at the child preserves a prize expressed in units of the
+original horizon. Forgetting to double it would halve the actual payout
+at each inspected bit.
+
+### Case study / Pricing a pattern before the deadline
+
+A customer wants eight dollars if the word 01 occurs somewhere in the
+first three tosses. The two possible starting positions overlap.
+Construct a trading strategy that pays exactly eight on success and
+zero otherwise. In this finite market we can work backwards from the
+specified terminal values.
+
+### Reducing the event to first reports
+
+A report at the second toss occurs on the prefix 01. If that report was
+missed, a report at the third toss can occur on 001 or 101. These three
+words form a prefix-free list. The prices add to one half, so a claim
+paying eight has initial value four.
+
+List the eight terminal words in increasing order. The payouts for 000,
+001, 010 and 011 are zero, eight, eight and eight. The payouts for 100,
+101, 110 and 111 are zero, eight, zero and zero. This list offers a
+check on the earlier event calculation. It also gives the raw data for
+a completely different construction.
+
+### Trading backwards
+
+At depth two the four fortunes are the averages of successive pairs of
+payouts. They are four at 00, eight at 01, four at 10 and zero at 11.
+At depth one the two values are six and two. The root has value four.
+At any node a stake equal to half the difference of its two child
+values on the better-paying child realizes both specified fortunes. The
+stake cannot exceed the parent value because the lesser child value is
+nonnegative.
+
+Thus at the root stake two on zero. A win leaves six. Stake two of that
+six on one, obtaining either eight and a banked success or four with a
+last opportunity. A first loss instead leaves two. Stake both on zero
+to reach four or lose the entire account. Any four-dollar node at depth
+two requires one to win, so stake the full four on one there.
+
+### Why this particular claim is unambiguous
+
+All terminal values are prescribed. Fairness forces their parent
+values, and induction forces every earlier value. In this complete
+binary market the capital process of a replicating fair strategy is
+unique. Equivalent ways of carrying cash or announcing that trading has
+stopped need not give identical data structures.
+
+Compare a bet on an occurrence of 00. Its two positions can both
+succeed on 000. Adding their individual probabilities would give one
+half, yet the union has only three favorable words. The correct price
+for the revised eight-dollar claim is three. Backwards averaging
+automatically handles this overlap as long as each successful terminal
+history receives just one payout.
+-/
+
+/-!
 ## 5. Combining evidence without paying twice
 
 An instrument reports 010, then 01, then 010 again. If each
@@ -989,6 +1292,85 @@ theorem meet_criterion (a b : Alarm) (x : Stream) :
     · exact h hb
 
 /-!
+### Reading the proof / Meaning and time of a decision
+
+A tempting simplification is to replace a fork with two equal children
+by that common child. If both children are stops this preserves the
+complete event. If the common child is itself a test of the next bit,
+deleting the fork moves the tested coordinate one place to the left.
+Even eventual membership can change.
+
+For instance, a fork whose two children each check for zero reads the
+second bit. Replacing it by a single child checks the first bit. The
+stream beginning 10 distinguishes them. This is why induction on the
+tree keeps track of the remaining input as well as the number of steps.
+
+The theorem on union is deliberately pointwise. It tells us that no
+path is lost or invented by merging. To estimate a finite-stage bill,
+use the accompanying count inequality with its actual horizon. Two
+devices with equal accepted sets can give different early counts.
+
+### Case study / A detector that corrects its earlier report
+
+A small instrument emits prefixes whenever it discovers a region of
+interest. The first report is 0110. The next is 010. A calibration then
+permits the broader report 01. Later the instrument says 0110 again and
+finally reports 110. A downstream counter should record the measure
+currently covered and be able to explain how the answer changed.
+
+### Two legitimate records of the same event
+
+One useful record is a short prefix-free list representing the union so
+far. The initial list contains just 0110. Adjoining 010 produces two
+incomparable words. Adjoining 01 now removes both earlier entries,
+since each lies below the new word. The repeated report changes
+nothing. The final record is 01 and 110.
+
+The corresponding prices in sixteenths are one, three, four, four and
+six. The first two short entries disappeared when the third report
+arrived. A scientist trying to audit a historical log might object to a
+procedure that erases evidence. There is another record which never
+erases an entry.
+
+Keep the previously issued cylinders and add only the uncovered part of
+each report. At the third step expand 01 to the four words 0100, 0101,
+0110 and 0111. Of these the first two are covered by 010 and the third
+by 0110. Add only 0111. The complete permanent log reads 0110, 010,
+0111 and 110. Summing their four prices gives six sixteenths again.
+
+### What each observer may infer
+
+The first record can become much shorter as reports get broader. It
+works well for deciding whether a proposed finite cylinder has been
+covered by the reports already received. One can perform a finite union
+computation on that record at any time.
+
+The second record works well as the domain of a prefix-free machine. If
+the machine has already halted on 0110 and 010, changing its mind about
+those inputs is impossible. The new word 0111 is compatible with
+neither of them, so the enlarged machine remains prefix-free. The
+permanent representation is the one we will need for coding.
+
+Neither record decides that the final price is six sixteenths until a
+separate promise says that the enumeration is over. The stream of
+reports could still enlarge the event.
+
+### A check by changing the order
+
+If 01 had arrived first, the next three reports about its descendants
+would have contributed nothing in either representation. At the end the
+permanent record would have used just two entries. The difference in
+computation is substantial even though the union is unchanged.
+
+There is no contradiction with uniqueness of a minimal description of a
+clopen set by maximal cylinders. To obtain that description, collapse
+all full pairs of siblings and discard subsumed descendants. The
+resulting maximal cylinders depend only on the event. A permanent
+chronological record obeys the extra constraint that every past
+allocation must survive.
+-/
+
+/-!
 ## 6. Open events and a finite witness
 
 Imagine listing words for an entire lifetime. The list might
@@ -1161,6 +1543,85 @@ theorem common_time (a b : Alarm) (x : Stream)
     seen_later b x k _ (Nat.le_max_right _ _) bk⟩
 
 /-!
+### Reading the proof / The algorithm hidden in compactness
+
+Given a growing list of cylinders, it is possible to search for a
+finite subcover of a specified cylinder. At each stage inspect the
+finitely many words seen so far. Expand them and the cylinder under
+investigation to a common length, then check an inclusion of finite
+sets. A positive result ends the search.
+
+In the proof by a bad branch, the question about a child points in the
+opposite direction. The assertion that there is no finite cover is a
+statement about every future stage. Failing to find a cover during the
+present search gives no certificate of that assertion.
+
+Compactness connects the two questions. If coverage is true, a finite
+search eventually knows. It still need not know when to stop looking in
+a negative instance. Keep this distinction in mind in Chapter 23, where
+a search for empty fibers succeeds for precisely this reason.
+
+### Case study / Waiting for the first one
+
+An observer watches an infinite stream until a one appears. A report is
+issued at that instant. Which paths ever produce a report? Which finite
+observations settle the question either way? The example is elementary
+enough to compute exactly and subtle enough to separate openness,
+compactness and probability one.
+
+### A price approaching one
+
+A first one at position j, counting from zero, is described by j zeros
+followed by a one. These cylinders are pairwise disjoint. By the time h
+bits have been inspected there is just one silent word of length h, the
+string of h zeros. The probability of silence at that horizon is
+therefore two to the power minus h.
+
+An all-zero stream remains silent forever. Its singleton has
+probability zero since it is contained in every silent cylinder. The
+open reporting event has measure one. Yet it has no finite subcover
+from the displayed family of first-one cylinders. For any finite list,
+put the first one strictly after all its listed positions. This
+produces a stream in the event missed by every selected cylinder.
+
+Why did compactness fail to supply a finite subcover? The reporting
+event is an open subset of the compact ambient space. It omits the very
+point approached by streams beginning with longer and longer runs of
+zeros. It is not closed.
+
+### Adding one report restores compactness
+
+Fix a positive integer m. Supplement the first-one family by the
+cylinder of m leading zeros. The enlarged family covers the whole
+space. The first m first-one cylinders together with this extra
+cylinder constitute a finite subcover. In fact each of those m+1
+cylinders is indispensable among the available choices. The extra
+cylinder is required for the all-zero stream. A stream with exactly one
+one at a position less than m lies in precisely its own first-one
+cylinder among all the available sets.
+
+A concrete case with m equal to three uses 1, 01, 001 and 000. The
+corresponding masses are one half, one quarter, one eighth and one
+eighth. At horizon three all eight histories are settled. The
+assignments form a complete finite decision tree.
+
+### The waiting time of a typical path
+
+Let T count the bits read through the first one. For finite T its value
+equals the number of nonnegative integers h for which T exceeds h.
+Taking expectations by increasing finite sums gives the sum over h of
+the silence probabilities. This geometric series sums to two. The
+exceptional all-zero path has infinite waiting time and zero mass.
+
+Thus a very small expected runtime is compatible with an infinite
+execution. Even among terminating inputs no finite common deadline
+exists. These facts matter when a program is described as a
+transformation of streams. An almost surely terminating procedure can
+fail to define a total continuous map. Chapter 23 will make explicit
+use of totality.
+-/
+
+/-!
 ## 7. Measuring an enumeration
 
 An open event can have a very short description as an enumeration
@@ -1199,9 +1660,8 @@ their measures are the finite-stage measures. Countable additivity
 identifies their limit with the measure of the union.
 
 For the converse, let rational numbers q(s) increase to the target.
-Replace them by their maxima with zero. At depth s take the first
-integer part of 2^s times q(s) cylinders in lexicographic order.
-More explicitly, take exactly floor(2^s q(s)) cylinders. Every
+Replace them by their maxima with zero. At depth s take exactly floor(2^s q(s))
+cylinders from the beginning of the lexicographic list. Every
 previously taken cylinder has both children among the new ones.
 Indeed doubling the old integer part gives at most the new integer
 part. The difference between q(s) and the stage measure is less
@@ -1306,6 +1766,85 @@ theorem horizon_price (a : Alarm) (h k : Nat) (ok : height a ≤ h) :
     hits a (h+k) * 2^h = hits a h * 2^(h+k) := by
   rw [refine_hits a h k ok, Nat.pow_add]
   ac_rfl
+
+/-!
+### Reading the proof / How much precision a stage buys
+
+A numerator reported at horizon twelve can look enormous next to one
+reported at horizon five. The two counts have different units. Bring
+the earlier tree to horizon twelve before asking how many genuinely new
+histories have appeared.
+
+For a fixed finished tree the refinement identity answers the question
+for every later horizon at once. For a growing enumeration, apply that
+identity only after freezing the current finite union. It does not
+authorize moving the time at which new words are admitted.
+
+The distinction has an algorithmic consequence. A lower approximation
+certifies a strict excess as soon as it is large enough. An upper bound
+on the limiting value usually requires an invariant, such as a price
+check on every addition. Observing many successive identical finite
+estimates cannot supply that invariant.
+
+### Case study / A price that remembers a computation
+
+Number the programs of a fixed model by the nonnegative integers. For
+each index i prepare the word consisting of 2i+1 ones followed by zero.
+Its length is 2i+2. Report its cylinder when program i halts on input
+i. We can dovetail these simulations, so this is a genuine effectively
+open set. What would an accurate price oracle reveal?
+
+### A base-four ledger
+
+The words are incomparable. A shorter word ends in zero where every
+longer word still has a one. Each halting index adds 4 to the power
+minus (i+1) to the price. Even if all indices contributed, the total
+would be just one third.
+
+Let a be the actual price. Suppose one could approximate a to arbitrary
+prescribed accuracy. Start with index zero. If it contributes, a is at
+least one quarter. If it does not, even all later terms together add at
+most one twelfth. The interval between these alternatives has positive
+length. An approximation within one twenty-fourth decides on which side
+of one sixth the true price lies.
+
+Now suppose the decisions through index i−1 have been made. Subtract
+those known contributions exactly. Let w be the weight assigned to i.
+In the absence of i the remaining price is at most w/3. In its presence
+the remainder is at least w. Approximate the remainder within w/6 and
+compare with 2w/3. The error cannot carry either alternative across
+this boundary. By induction an algorithm for the price would decide the
+diagonal halting set.
+
+### What the argument says about a given precision
+
+To recover the first k decisions it suffices to request an error
+smaller than one sixth of the weight at index k−1. For five decisions,
+the smallest weight is 1/1024. An estimate within 1/8192 is already
+accurate enough, since 1/8192 is smaller than 1/6144. Earlier
+subtractions are exact dyadic operations, so this same estimate can be
+reused at all five steps.
+
+The estimates are expensive in bits because the code deliberately
+leaves space between successive significant positions. That expense
+buys robustness against the entire unknown tail. At no stage does the
+decoder need to determine whether a particular infinite expansion ends
+in a string of zeros or of maximal digits.
+
+### A warning about speed
+
+The open event has a perfectly good increasing sequence of computable
+rational approximations. At stage s add the contributions discovered in
+the first s steps of a conventional dovetailing. Each individual
+contribution eventually appears if it is owed. A computable convergence
+rate, however, would give the forbidden price algorithm.
+
+The geometric decay controls contributions from large indices. It says
+nothing about how late a small index can first contribute. Confusing
+index with discovery time is exactly the mistake the example was
+designed to expose. A delay in one of the earliest computations can
+outweigh the entire remainder of the series.
+-/
 
 /-!
 ## 8. One test for all programs
@@ -1500,6 +2039,86 @@ theorem permanent_escape (T : Test) (x : Stream) {m n : Nat}
   fun hit => escape (fun i hi => hit i (Nat.le_trans hi order))
 
 /-!
+### Reading the proof / Who certifies the universal observer?
+
+The routing lemma alone would work for a family containing arbitrarily
+malicious proposals. Feed it a row that reports the empty word at every
+level. The routed union then captures everything. A bare implication
+from capture by one row to capture by the union gives no protection
+against this defect.
+
+Go back to the filter. It judges the price of the union with what has
+been admitted, so repetition and overlap do not exhaust the allowance.
+If a genuine row is being simulated, every such finite union lies in
+its intended final set. No honest report can be refused.
+
+There are thus two distinct uses of the budget. It makes the
+enumeration safe for every program, and it proves transparency on valid
+programs. Only after both checks should one use the abstract
+equivalence about a family that contains its own universal row.
+
+### Case study / A trial run of a universal filter
+
+Build a level with price limit one quarter. The standard geometric
+allocation gives program zero one eighth of the whole space, program
+one one sixteenth, program two one thirty-second, and so on. Watch what
+happens along the first row, where we can work in thirty-seconds.
+
+### Five proposals at the first row
+
+The first proposed word is 00000. One unit is accepted. The second is
+0000, so the union now occupies two units. The third is 00001, already
+covered by the second. It passes, leaving the count at two.
+
+The fourth proposed word is 10. That word alone would cost eight units.
+Joining it with the existing event would cost ten, above the four-unit
+allowance. Refuse this extension. The fifth proposal is 0001, which is
+disjoint from 0000 and costs two units. It fits. Together the accepted
+words cover exactly 000, of price one eighth.
+
+This order tests three features of the algorithm. A broader word may
+safely absorb earlier words. Redundancy spends nothing. Rejecting a
+particular excessive report need not disable later legitimate
+additions. An implementation using permanent suspension after overflow
+would have different behavior on this invalid row, though it could
+still preserve every fully valid row.
+
+### How a legitimate row survives
+
+For any fixed valid program and a fixed level demanded of it, let V be
+the full event that its enumeration will eventually describe. Every
+finite collection of its reports lies in V. The filter begins with the
+empty set. If the previous accepted union is a subset of V, then
+adjoining the next true report still gives a subset of V. Its price is
+therefore within the allowance for that level.
+
+This argument requires no algorithm for computing the final price of V.
+Knowledge of the upper bound in the mathematical proof is enough. The
+program itself only compares the finite proposed union with a rational
+allowance.
+
+### Checking the global arithmetic
+
+At the level under discussion the first three rows together can cost at
+most seven thirty-seconds. The remaining rows together have exactly one
+thirty-second available. Even if no two rows overlap, the entire union
+costs at most eight thirty-seconds. Any actual overlap gives a saving.
+
+To see how capture moves between level numbers, suppose a target fails
+every level of program two. At the universal level numbered two it is
+covered via level five of that program. At universal level three the
+same program contributes its level six. In both cases the shift is
+three. The target need never exhibit any relation between the witness
+words at those two levels.
+
+This construction gives a universal test whose price is bounded
+uniformly. Determining the exact unused portion at every level would be
+another matter. The filter detects overspending at a finite stage. It
+has no mechanism for announcing that a program will never again propose
+a new cylinder.
+-/
+
+/-!
 ## 9. Finitely many mistakes
 
 A weather station issues warnings of many different sizes. Their
@@ -1626,6 +2245,85 @@ theorem small_crowd {vs : List Nat} {k r : Nat}
   have lo : r ≤ crowded k vs := by omega
   exact Nat.not_le_of_lt cheap
     (Nat.le_trans (Nat.mul_le_mul_left k lo) (incidence vs k))
+
+/-!
+### Reading the proof / What the integer B knows
+
+Suppose a uniformly enumerable sequence of events has finite total
+price, with no known algorithm for computing the sum. In the proof one
+chooses a natural number B strictly larger than that sum. The test
+designer can use B as a constant in a program. Why is this legitimate?
+
+For a fixed event enumeration the conclusion is existence of a test.
+There exists a suitable integer, and each particular integer can be
+represented by finite code. The proof gives an effective procedure in
+the enumeration and this extra integer. It gives no general way to
+recover B from an index promised to have finite total charge.
+
+Contrast that single choice with choosing, for every n, an uncomputed
+cutoff beyond which the price is below two to the power minus n. A
+whole sequence of cutoffs cannot simply be inserted into one finite
+program. The visit-count construction is what avoids that stronger
+requirement.
+
+### Case study / An infinite list in which order hides the tail
+
+Imagine a sequence of events indexed by stages of a simulation. At each
+stage a new group of programs is discovered to have halted. We issue
+one warning for each such program. Can a sequence of warnings whose
+total charge is finite be turned into an ordinary test without knowing
+how slowly the last significant warning may arrive?
+
+### First an example where cutoffs work
+
+For j positive let the jth warning be the cylinder of j zeros. The
+total charge is one. The sum of all charges after stage n is two to the
+power minus n. Consequently the union of the warnings after that stage
+is a valid nth level. In fact the union is just the first remaining
+cylinder, with half the stated upper bound.
+
+A sequence visited infinitely often lies in every one of these tail
+unions. Conversely membership in every tail union gives arbitrarily
+late visits. This direct construction is easy because the order
+provides a known rate at which the total future cost shrinks.
+
+### Then a computable list with an inaccessible cutoff
+
+At stage s simulate the first s programs on their own indices for s
+steps and identify the indices newly seen to halt. At the first
+discovery of index i, issue the cylinder of i+1 zeros. Treat each stage
+as a finite list with its individual charges preserved. The total is at
+most one, since each index contributes at most once.
+
+A computable rule returning a stage after which the sum is strictly
+less than two to the power minus n would decide diagonal halting. Given
+i, ask for n equal to i+1. If program i has not appeared by that stage
+it cannot appear later. Its contribution alone would violate the strict
+tail estimate. Thus a naive attempt to find a cheap tail by waiting for
+the right stage asks for too much.
+
+There is a peculiarity of this example. All the nonempty warnings
+contain the all-zero stream and no other stream belongs to infinitely
+many of them. We could catch that stream with the elementary forecast
+test. A general construction should not need to identify the
+exceptional streams beforehand.
+
+### The visit test uses no future information
+
+For level n wait for evidence of at least 2^n visits. A finite
+collection of such warnings can be intersected by a finite computation
+on their words. Enumerate every intersection of the required number of
+distinct warning occurrences. Distinct occurrences are important, since
+equal events can be charged more than once.
+
+At any finite stage integrate the number of visits. Its integral is the
+sum of the prices paid so far, hence at most one. On the threshold
+event the integrand is at least 2^n. This gives the price bound for
+that stage. Continuity from below passes it to the full enumeration. A
+stream receiving infinitely many warnings reaches each prescribed
+threshold after finitely many visits. Neither the construction nor its
+proof needs to know when the last expensive warning arrives.
+-/
 
 /-!
 ## 10. A law for an individual sequence
@@ -1789,6 +2487,81 @@ theorem fourth_ceiling (n : Nat) :
   · constructor <;> intro h <;> omega
 
 /-!
+### Reading the proof / Which equalities are probabilistic?
+
+The fourth-power expansion in Lean is an integer identity true for
+every value of the partial sum. Averaging the two possible increments
+uses fairness. Substituting the second moment of the earlier walk uses
+its own induction. These are three separate steps, although all may
+appear on a single line of a probability calculation.
+
+The first step survives a change of law. Under a biased coin the next
+two signs no longer have equal probabilities, so their odd terms need
+not cancel. Centering the increment and counting possible surviving
+terms, as in Chapter 25, supplies another route.
+
+There is a second logical change from finite moments to a statement
+about one infinite sequence. The effective open description of a
+deviation makes a summable estimate usable as a Solovay test. The
+numerical fourth moment alone would give a measure-one law without
+spelling out the effective exceptional set.
+
+### Case study / A second route through square times
+
+The fourth moment controls all sample sizes at once. There is a useful
+alternative proof of the strong law using only the second moment. It
+works by looking at carefully chosen times and then bounding what a
+path can do between them. The method makes clear why the spacing of a
+subsequence can matter twice.
+
+### The estimate at a sparse set of times
+
+Let S(n) be the sum of the first n independent fair signs. For fixed
+rational e greater than zero the probability that the absolute value of
+S(n) exceeds en is at most 1 divided by e²n. Indeed on that event the
+square exceeds e²n², and its expectation over the whole space is n.
+
+This upper bound has a divergent sum over n. At times n = k², however,
+the bound is 1 divided by e²k². Its sum over positive k is finite. Each
+deviation event at a square time is clopen uniformly in k, so the
+Solovay criterion applies. On a Martin-Löf random path the ratios
+S(k²)/k² tend to zero. To see the convergence explicitly, apply the
+argument to every positive reciprocal integer e.
+
+### Filling the gaps without probability
+
+Fix n between k² and (k+1)², taking the upper endpoint as excluded.
+There are at most 2k increments after k². Each has absolute value one.
+The triangle inequality gives an upper bound of |S(k²)| + 2k on |S(n)|.
+For k positive divide by n, then enlarge the right side by replacing
+the denominator by k².
+
+The first contribution tends to zero by the result at the square times.
+The second is at most 2/k. This proves convergence along the full
+sequence. No independence or effective enumeration is used in this
+interpolation step. It holds on any path for which the ratios at the
+square times tend to zero.
+
+### Why powers of two would be a poor substitute
+
+At n = 2^k the probability estimates are even easier to sum. But two
+successive times have a gap as large as the smaller time. An arbitrary
+path can use half that gap to run in one direction and the rest to
+return.
+
+Begin with a pair of opposite signs, so S(2) is zero. In each interval
+after time 2^k, for k at least one, append 2^(k−1) positive signs
+followed by the same number of negative signs. Every sampled sum is
+zero. At the midpoint the partial sum divided by the elapsed time is
+one third. The ratios therefore fail to converge to zero.
+
+The successful square-time proof balances two requirements. The
+estimates must be summable along the chosen times, and the gaps must be
+negligible relative to those times. Finding such a balance is often
+easier than proving a stronger probability bound directly.
+-/
+
+/-!
 ## 11. Which observations may we keep?
 
 A claim of frequency one half is sensitive to the way we select
@@ -1938,6 +2711,80 @@ theorem select_twice (f g : Nat → Nat) (x : Stream)
     selectBits g (selectBits f x) = selectBits (fun i => f (g i)) x ∧
     ∀ i j, f (g i) = f (g j) → i = j :=
   ⟨rfl, fun i j h => hg i j (hf _ _ h)⟩
+
+/-!
+### Reading the proof / The danger of picking winners
+
+To verify that the selected coordinates have the fair law, fix the
+output word before counting input choices. Find a horizon covering all
+the requested coordinates. The injection hypothesis ensures that
+exactly as many distinct positions are fixed as there are output bits.
+
+A rule saying “keep the next one” produces a very different count. The
+next position depends on the data and its value has already been
+inspected. Many input prefixes can lead to the same all-one output. One
+cannot use the free-position calculation without first conditioning on
+the way those positions were chosen.
+
+This distinction leaves room for other valid selection principles with
+their own hypotheses. The proposition here is intentionally about
+predetermined computable injections. Its proof never invokes a general
+theorem concerning adaptive sampling.
+
+### Case study / A sequence that passes one frequency test too easily
+
+The repeated block 0011 gives zeros and ones in exactly equal
+proportions over each complete period. A skeptical observer counts
+pairs instead. The cyclic pairs are 00, 01, 11 and 10. Every binary
+pair appears exactly once per period. Can the sequence now be
+distinguished from a typical fair sequence by a short statistical test?
+
+### Triples and a boundary correction
+
+The four cyclic triples are 001, 011, 110 and 100. The triple 000 never
+appears. In a truly random sequence it must have limiting frequency one
+eighth. A count of triples detects the discrepancy immediately at the
+level of a limiting law.
+
+For finite samples use all starting positions whose entire window is
+contained in the observed prefix. At length twelve the ten triples
+start at positions zero through nine. The first two cyclic triples
+occur three times each and the remaining two occur twice each.
+Completeness of the final window matters for a finite count. For
+arbitrary length n, omitting the last two incomplete starts affects the
+normalized count by at most two divided by n.
+
+### A test that needs no limiting argument
+
+Inspect the disjoint triples starting at positions 0, 3, 6 and so on.
+The probability that the first m such triples all avoid 000 is (7/8)^m,
+since seven of the eight words are allowed in each block. This is a
+computable rational. For each n choose m by increasing it from zero
+until the product is at most two to the power minus n.
+
+For example at level one the first successful m is six. The fifth power
+of 7/8 is 16807/32768, still above one half. The sixth is
+117649/262144, below one half. The observed periodic stream passes
+through every one of these exceptional sets, so the test captures it.
+This test catches many other streams as well. It does not have the
+entire period built into it.
+
+### Predetermined reading can expose the pattern
+
+There is a simpler transformation. Keep positions 0, 4, 8 and so on.
+The selected stream is all zeros. The map from output indices to input
+positions is an injection fixed independently of the data. The
+conservation result of this chapter then refutes randomness of the
+original stream.
+
+These three arguments inspect different evidence. One compares limiting
+block frequencies. One gives an explicit computable sequence of
+shrinking events. One turns the observed data into an easily predicted
+sequence by a permissible change of coordinates. The examples also
+explain why checking a fixed finite menu of statistics cannot settle a
+universal definition. Even a sequence with a very short description can
+be designed to balance some chosen frequencies exactly.
+-/
 
 /-!
 ## 12. Capital that can be approximated
@@ -2096,6 +2943,82 @@ theorem bounded_accounts {P : Nat → Nat → Prop} {v : Nat → Nat}
   omega
 
 /-!
+### Reading the proof / The cost of replacing a maximum by a sum
+
+Two gamblers may each succeed at a different time on a given path. The
+maximum of their fortunes looks like a convenient combined strategy.
+But a choice of the winning gambler made after each toss need not obey
+the supermartingale inequality.
+
+A sum of nonnegative accounts does obey it, provided the total initial
+capital is finite. At each fixed node the value of an account is at
+most its initial capital times two to the depth. This common finite
+factor controls the entire sum at that node. It also explains why the
+whole strategy need not have a uniform bound independent of depth.
+
+Permanence then lets you freeze a finite list of gains. Ask for a
+common time only for the first m accounts. Sending m to infinity is a
+statement about the sequence of such requests. There is no single
+finite time by which infinitely many gains must have arrived.
+
+### Case study / The account that buys every leading zero
+
+For each positive j buy a ticket paying one unit if the first j bits
+are zero. Its purchase price is two to the power minus j. Buying the
+whole sequence of tickets costs one. What happens to the combined
+portfolio along a path? This example allows us to calculate the
+infinite sum exactly at every node.
+
+### Before a one has appeared
+
+Suppose k zeros have been observed. The tickets numbered one through k
+have settled in our favor and are kept in the bank. Their combined
+value is k. For a ticket numbered j greater than k, the remaining
+requirement is j−k further zeros. Its conditional price is two to the
+power minus (j−k).
+
+Summing those conditional prices gives one. The combined fortune at
+this node is therefore k+1. At the root this returns the purchase
+price. If the next bit is zero, the new fortune is k+2. If the next bit
+is one, every remaining ticket expires worthless, leaving the banked k.
+Their average is k+1. Fairness is visible without any interchange of
+infinite sums.
+
+### After the first one
+
+If the first one occurs at position k, the ultimate fortune is k and
+stays there. In particular a one as the very first bit loses
+everything. The only path on which capital is unbounded is the all-zero
+stream. On that exceptional path capital grows linearly, even though
+the cost of predicting each additional zero from the root falls
+geometrically.
+
+Compare the all-or-nothing bettor who reinvests the entire fortune each
+time in zero. On the exceptional path the latter grows exponentially. A
+single one reduces that strategy to zero, whereas the ticket portfolio
+retains all its earlier gains. A statement of unbounded success alone
+distinguishes neither rate of growth nor the protection afforded by
+past savings.
+
+### Pricing the first crossing
+
+For any integer target a at least two, the portfolio first reaches a
+after a−1 initial zeros. Its probability of ever reaching the target is
+two to the power minus (a−1). For a equal to two this is one half,
+attaining the maximal inequality. For a equal to five it is one
+sixteenth, well below the bound one fifth.
+
+One more computation checks the accounting over all finite stopping
+times. At depth h the unresolved all-zero path contributes (h+1)/2^h to
+the expected capital. The paths whose first one occurred at k less than
+h contribute k divided by 2^(k+1), summed over those k. Together they
+give one, as one can also verify by induction on h. The unresolved
+contribution vanishes in the limit. Thus the terminal payouts on the
+paths that eventually see a one account for the entire initial
+expectation, despite the extraordinary behavior on the remaining path.
+-/
+
+/-!
 ## 13. Allocating descriptions online
 
 A stream of requests asks for fresh binary words of specified lengths.
@@ -2245,6 +3168,85 @@ theorem all_fine (k : Nat) :
     rw [fineSpace, Nat.pow_succ]
     change 2 * fineSpace (fun _ => true) k + 1 + 1 = 2^k * 2
     omega
+
+/-!
+### Reading the proof / The resource that cannot be moved
+
+A request for one word of length k needs all the capacity of a single
+cylinder of that length. Enough total measure in disconnected fragments
+will not suffice. Two free cylinders of length k+1, sitting in
+different parents, have the correct total mass but cannot serve the
+request.
+
+The algorithm keeps an ordered inventory of free words with at most one
+of each length. When a word is split to reach depth k, the new siblings
+have lengths strictly between the chosen length and k, including k.
+Choosing the longest eligible word ensures that none of these lengths
+is already occupied in the free inventory.
+
+The integer lemma measures the worst case if all free words were too
+long. At a finite stage there is a finest occupied scale. Clearing
+denominators at that scale exposes the last missing unit. The estimate
+need not have a fixed positive gap independent of the stage.
+
+### Case study / Six requests and an irrevocable choice
+
+An online allocator receives requests for lengths 3, 3, 2, 4, 4 and 3,
+in that order. Each successful answer must be a fresh word. A word once
+issued cannot be withdrawn, and no answer may extend a previous one. We
+will run the longest-eligible rule by hand, always continuing down a
+zero child when a split is needed.
+
+### The inventory after each allocation
+
+The first request consumes 000. The free words are 001, 01 and 1. For
+the second request choose 001 itself. No split is needed. For the third
+choose 01, leaving only 1. Exactly one half of the original space
+remains, all in one cylinder.
+
+To satisfy the fourth request split 1 three times. Allocate 1000 and
+put 1001, 101 and 11 into the free inventory. For the fifth request
+take 1001. The sixth now fits exactly in 101. The inventory contains
+just 11. Check the total charge in sixteenths. The six prices are 2, 2,
+4, 1, 1 and 2, totaling twelve. The remaining four units form a single
+depth-two cylinder, in agreement with the inventory.
+
+A seventh request of length two would fit. An eighth request of any
+finite length after that seventh allocation would fail. This conclusion
+uses the actual inventory, although the total price alone would be
+sufficient to rule out the eighth request.
+
+### Changing one decision
+
+Return to the moment just after allocating 000. To serve the second
+length-three request, suppose we choose 1 and split it down to 100,
+though 001 is already available. The free words now include 001, 01,
+101 and 11. Two of the slots have depth two and two have depth three.
+The one-per-depth invariant is gone.
+
+A continuation of the request stream with a single request of length
+one has total charge three quarters. Yet neither possible length-one
+word can be used, since 000 and 100 occupy descendants on opposite
+sides. An allocator that had chosen 001 would have kept the entire
+right half free. This shorter continuation is a diagnostic for the
+wrong decision. It does not claim that the original six requests must
+fail under that decision.
+
+### Turning records into programs
+
+Now attach an output label to each request. To run the resulting
+partial machine on a particular finite input, simulate the allocations
+until the exact input is issued and then print its attached label. An
+input never issued can wait forever. Equality of finite words is
+decidable at each step, so no question about future allocations has to
+be settled.
+
+The order of requests can depend on discoveries made by other
+computations. What must be supplied effectively is the enumeration of
+requests. Their total price bound is a mathematical invariant of that
+enumeration. The allocator is never asked to decide whether an
+arbitrary infinite stream will respect the bound.
+-/
 
 /-!
 ## 14. The cost of naming an output
@@ -2423,6 +3425,83 @@ theorem common_overhead {K L : Profile} {c d : Nat}
     omega
 
 /-!
+### Reading the proof / Uniformity of a compiler header
+
+An optimal machine can simulate any one fixed partial computable
+machine at a constant additive cost. The corresponding quantifiers let
+a critic choose a machine first. The compiler can then choose a header,
+and that same header must work for every input to that machine.
+
+A table of special interpreters indexed by the desired output word
+reverses the important order. The ordinary theorem still applies to
+each interpreter, but its constant might already be long enough to
+describe that word. A family of very short descriptions measured on
+different machines gives no uniform saving.
+
+The formal cost profiles allow one to test the arithmetic separately.
+An inequality between two profiles is an input to the proof, so any
+claim about a particular interpreter still has to explain how a program
+on one machine is turned into a program on the other.
+
+### Case study / Which programs are allowed to end here?
+
+Consider the following device for printing a natural number. Given a
+positive integer n, take its binary representation beginning with a one
+and delete that initial one. Feed the remaining word to a decoder that
+puts the one back. The resulting code is admirably short. The price of
+that economy is easiest to see by trying to read two consecutive
+messages.
+
+### A plain decoder
+
+The numbers 1, 2, 3, 4 and 5 have respective descriptions given by the
+empty word, 0, 1, 00 and 01. Every finite string is the description of
+exactly one positive integer. If the decoder is handed a finite input
+as a completed object, it knows its length and the scheme works.
+
+A stream beginning 01 might instead be interpreted as the single code
+for 5 or as consecutive codes for 2 and 3. The empty code causes even
+worse ambiguities. No amount of later reading resolves which boundaries
+were intended. In particular, using all finite strings as a prefix-free
+domain is impossible. At each length the Kraft sum would already
+contribute one.
+
+### A length that announces itself
+
+Let l be the length of the plain description. Send l ones, a zero, then
+the l description bits. The receiver can now find the boundary. The
+length is 2l+1. At fixed l there are 2^l messages, with combined weight
+two to the power minus (l+1). Summing over l from zero gives one. This
+code is complete in measure. The infinite sequence of ones still
+prevents a first delimiter from ever arriving.
+
+Can the overhead be reduced for large messages? Encode the positive
+integer l+1 using the just-constructed prefix code for positive
+integers and then supply the l literal bits. The decoder first obtains
+l+1, subtracts one and reads exactly l further bits. For l equal to
+100, the number 101 has seven binary digits. Deleting the first leaves
+six. Its prefix description therefore uses thirteen bits. The new
+message costs 113 bits in total, compared with 201 before.
+
+### Compilers and finite measurements
+
+There is no contradiction between a 113-bit description on this device
+and a longer shortest description on some other specified machine. The
+invariance theorem offers an upper bound containing a simulation
+constant. At a single short length that constant can dominate the
+saving. The useful comparison is the growth of the overhead as l
+increases.
+
+For a fixed output convention, both machines are genuine prefix-free
+printers. One yields a linear overhead and the other a logarithmic
+overhead. The latter upper bound is enough when divided by the length
+in Chapter 24. It cannot be replaced by a bounded overhead for every
+word of every length. Adding one constant c to all plain literal
+lengths would still charge 2 to the power minus c at each length, and
+the sum would diverge.
+-/
+
+/-!
 ## 15. Randomness and incompressible prefixes
 
 We can now ask whether the length of a shortest program, with
@@ -2501,8 +3580,8 @@ contain the short-description test. Every captured path must
 permit arbitrarily large savings with a fixed compiler cost.
 The two mathematical arguments just given supply these inputs
 for the actual machines and tests. Keeping them as hypotheses
-distinguishes the logical composition from the effective coding
-theorem itself.
+distinguishes the logical composition from the proof of the effective
+coding theorem itself.
 -/
 
 def shorts (K : Profile) : Test :=
@@ -2605,6 +3684,85 @@ theorem translate_deficit {K L : Profile} {c : Nat}
   obtain ⟨n, small⟩ := bad
   have e := h x n
   exact ⟨n, by omega⟩
+
+/-!
+### Reading the proof / Keeping three constants apart
+
+In the direction from short descriptions to an exceptional set, the
+allowance is the level of the test. In the other direction one chooses
+a saving to be requested from the coding construction. A third number
+pays for simulating the resulting machine. It is fixed only after the
+whole request procedure has been specified.
+
+If the compiler were rebuilt for each desired saving, its overhead
+might grow equally fast. The point of summing requests over all levels
+is to build one machine with one overhead. Once that machine is fixed,
+the proof can ask for a saving larger than any proposed deficiency
+bound plus the overhead.
+
+There is also an endpoint detail. The witness that a cost is too small
+is a strict inequality. The formal proof asks for one extra bit when it
+combines the constants. Replacing the final strict comparison with
+equality would be compatible with bounded deficiency.
+
+### Case study / Building the short descriptions in reverse
+
+A failure of randomness is given to us as a test, a sequence of open
+covers. A failure of incompressibility asks for particular finite
+descriptions. We can watch part of the conversion using a miniature
+collection of test levels. The numbers below are actual request lengths
+before the cost of a universal interpreter has been added.
+
+### One level on a common grid
+
+At level four suppose the enumeration lists 001010, 001011 and then
+00101. The last cylinder is exactly the union of the first two. The
+entire event has price 1/32, below the level allowance of 1/16. A
+permanent disjoint enumeration records the two length-six words and
+adds nothing for the last report.
+
+Use level 2k with k equal to two. Request a description shorter by k
+for each retained word. This gives two requests of length four and
+total charge 1/8. The original event cost 1/32. Saving two bits has
+multiplied its charge by four. Even if the full original allowance had
+been spent, the new charge would be at most 1/4.
+
+If we had issued a request for every incoming report without removing
+overlap, the same event could have incurred unlimited cost merely
+through repetition. A price bound on a union is insufficient to control
+an arbitrary list describing that union.
+
+### A second level and a common machine
+
+At level six suppose the only word is 00101001. Its length is eight, so
+k equal to three gives a request of length five. The new charge is
+1/32. It does not matter that a word at the earlier level is its
+prefix. The prefix-free condition is imposed on descriptions, while the
+requested outputs are free to extend each other.
+
+For every positive k the entire level 2k after shortening costs at most
+two to the power minus k. Hence the combined requests cost at most one.
+This is exactly the setting of the online allocation construction. For
+a path entering all the original levels there is a retained witness at
+every selected level. Once the interpreter overhead c is accounted for,
+the saving at that witness is at least k−c.
+
+### Where a small sample can mislead
+
+Suppose the fixed simulation overhead happened to be ten bits. Neither
+of the numerical levels above would provide a useful saving on the
+universal machine. For a proposed deficiency bound of twenty bits,
+choose k equal to thirty-one. The relevant test level is sixty-two.
+Every cylinder represented there has length at least sixty-two since
+its own measure cannot exceed the whole level allowance.
+
+A requested length shorter by thirty-one is therefore legitimate and
+leaves a net saving of at least twenty-one after compilation. This
+exceeds the proposed bound. The proof does not give a uniform finite
+length at which every nonrandom path first looks compressible. The
+length of the witness also depends on when a suitable prefix enters the
+test.
+-/
 
 /-!
 ## 16. When many programs say the same thing
@@ -2743,6 +3901,82 @@ theorem two_ladders (m n : Nat) :
   rw [Nat.pow_add, ← ladder_cost n, Nat.mul_add, Nat.mul_one] at h
   have g := ladder_cost m
   omega
+
+/-!
+### Reading the proof / Why one threshold is insufficient
+
+An approximation can cross a provisional threshold long before it
+approaches its final value. If the first request for an output were its
+only request, it might be far too expensive in bits. Later discoveries
+can show that a much shorter description is warranted.
+
+At each newly crossed threshold we therefore make a fresh request.
+Count the requests for an individual output in order of size of their
+weights. Their total cost is controlled by the largest weight because
+the smaller weights form a geometric series. Repetitions at a single
+threshold would destroy that control.
+
+The strict comparison also avoids the need to recognize equality
+between a lower semicomputable real and a rational. If the final value
+is exactly a threshold, use the next smaller one. The loss of one bit
+is uniform and can be absorbed into the coding constant.
+
+### Case study / Twelve programs for one output
+
+A machine has a prefix-free domain containing twelve programs of length
+six, all printing the same word x. A further program of length three
+prints y. Assume these are its only successes. The shortest program for
+y is much shorter. How much probability do the two outputs receive, and
+what can a second machine exploit about that distribution?
+
+### Constructing an actual domain
+
+Use 000 as the program for y. Reserve for x the first twelve six-bit
+words beginning with one in lexicographic order. There are thirty-two
+candidate words under that prefix, so twelve fit easily. No selected
+word extends 000. The cylinder price of y is one eighth. The combined
+price of x is twelve sixty-fourths, or three sixteenths. More mass goes
+to x even though its shortest program on this machine is three bits
+longer.
+
+The domain has total mass five sixteenths. The remaining input streams
+need never cause a halt. Thus the output law derived from a random
+input is a semimeasure on the finite output words. Normalizing it by
+the success probability would answer a conditional question and can be
+algorithmically troublesome if the success probability is unknown.
+
+### Changing the available description lengths
+
+For x the dyadic thresholds 1/8, 1/16 and all smaller ones are strictly
+crossed. The largest is 1/8. The request rule of Lemma 16.2 charges
+half each crossed threshold, so the first requested length is four. All
+the requests for x together cost 1/8. For y the amount is exactly 1/8.
+The strict crossing rule starts instead at 1/16, producing a first
+requested length of five and a total charge of 1/16.
+
+These requests give a new machine. It can make the heavily supported x
+cheaper even though no single original program was so short. The price
+for y in the new construction is worse than its original shortest
+description. The new machine was designed to achieve a uniform upper
+bound in terms of mass, without knowing an optimal program for any
+particular output.
+
+### The role of universality
+
+Let the twelve programs be replaced by all the length-l words beginning
+with one, with a fixed output x. Their aggregate probability is always
+one half while their common length l can grow without bound. On these
+individual machines no constant uniform across the family relates their
+shortest lengths to the negative logarithm of that mass.
+
+The coding theorem concerns the fixed optimal machine. Any effective
+procedure turning a lower approximation into short requests can be
+simulated there at a fixed overhead. In the opposite direction the
+shortest successful program is already a summand of the universal mass.
+Both comparisons concern the same output and the same optimal reference
+machine. That common reference is what the family of finite examples
+lacks.
+-/
 
 /-!
 ## 17. A random number defined by a program
@@ -2893,6 +4127,86 @@ theorem two_unseen {lo w paid total a b : Nat}
   intro h
   have small := no_unseen past hi h
   omega
+
+/-!
+### Reading the proof / Who supplies the upper endpoint?
+
+An increasing enumeration of halting programs supplies lower
+approximations to Ω. It does not tell us when the approximation is
+close to the final value. The extra information in this chapter is a
+true initial segment of the binary expansion of Ω.
+
+That segment supplies a dyadic interval of known width. When the lower
+approximation enters the interval, every unseen program has weight
+strictly below its width. The existence of an entry time uses the fact
+that Ω is strictly above the left endpoint. This is where ruling out a
+dyadic halting probability matters.
+
+The decoder used in the proof can be partial on false prefixes. A
+proposed interval above Ω may never be reached. The complexity
+comparison only needs the decoder to work on each genuine prefix.
+Totalizing it with an arbitrary finite timeout would require a separate
+reason that the timeout is sound.
+
+### Case study / Four digits and a halting ledger
+
+Suppose a source of correct information tells us that the first four
+binary digits after the point of a certain non-dyadic halting
+probability are 1011. This is a hypothetical input to the decoding
+argument. We have made no computation of the actual initial digits of a
+particular universal machine. The information places the probability
+strictly between 11/16 and 12/16.
+
+### Reading lower approximations
+
+Use units of one sixty-fourth for the following few observations. The
+lower endpoint is 44 units and the upper endpoint is 48. Imagine that
+the mass of discovered halting programs has reached 40 units. An unseen
+program of length four would weigh four units. The current observations
+still allow that much mass, so it would be premature to stop.
+
+At 43 units the difference from the upper endpoint is five. A
+length-four success could still arrive. At 44 units the true remaining
+mass is strictly smaller than four, and the possibility disappears. A
+longer program might easily appear. For example a length-six program
+would add only one unit. This shows both the power and the exact
+limitation of the supplied digits.
+
+There is no need for the partial sum to hit 44 exactly. A jump from 43
+to 45 would also justify stopping. The simulation only checks whether
+the lower endpoint has been reached or exceeded.
+
+### Naming an omitted word
+
+Once that stage arrives, every program of length at most four that will
+ever halt has already halted. To build the missing output for the
+incompressibility proof, look only at programs of lengths zero through
+three. There are at most fifteen inputs before imposing any domain
+restrictions, while there are sixteen words of length four. Cross off a
+word only if one of those inputs actually prints it. Repeated outputs
+never remove an extra candidate.
+
+One can now choose the first remaining word in lexicographic order. Its
+shortest description on the given machine has length at least four. At
+such a tiny length the interpreter cost may swallow the resulting lower
+bound on the cost of 1011. The useful fact is that the decoding
+algorithm uses the length of its input to determine the grid, so a
+single program handles the entire family of lengths.
+
+### Why the information cannot be extracted by inspection
+
+Suppose we had seen exactly the same 44 units without being handed the
+four digits. The observed sum certifies a lower bound. It would be
+consistent with the numerical data for the final probability to exceed
+12/16. A statement that a long interval had passed without further
+discoveries would not change this arithmetic.
+
+The decoding proof uses information already contained in the correct
+digits. It does not infer those digits from a finite run of the
+machine. Turning that proof around to obtain a general digit algorithm
+would provide answers to finite halting problems at every length, which
+is precisely what universality rules out.
+-/
 
 /-!
 ## 18. Comparing two left-c.e. approximations
@@ -3046,6 +4360,87 @@ theorem retime {a b : Nat → Nat} {c : Nat}
   fun t => h (s t)
 
 /-!
+### Reading the proof / A comparison of tails is a comparison of schedules
+
+Consider an approximation which releases its next increment at each
+even stage and a second copy that releases it at the preceding odd
+stage. They converge to the same real. Immediately after an odd stage
+their remaining errors may be very different. Reading off successive
+constants from such snapshots can misrepresent the intended
+reducibility.
+
+The synchronization proof chooses stages using a rational comparison
+which can actually be tested. When the common limit is irrational,
+every rational approximation to it from below is strictly short of the
+limit. Waiting for another approximation to pass it is justified.
+
+If an approximation has already reached a rational limit, waiting for a
+strict increase could last forever. The endpoint argument changes the
+approximations being used. It is legitimate because the definition asks
+for some pair of witnessing schedules. It would be illegitimate for a
+statement about two schedules specified in advance.
+
+### Case study / Two clocks and an exact exchange rate
+
+A price rises toward one. At stage s one account displays 1−1/2^s and
+another displays 1−1/2^(2s). Both have entirely computable values. Both
+converge to the same computable real. Can the first account’s remaining
+error be bounded by a constant times the second account’s error?
+
+### Matching the displayed stages
+
+At stage zero both errors equal one. At stage one they equal one half
+and one quarter. At stage four the errors are one sixteenth and one
+two-hundred-and-fifty-sixth. Their ratio is 2^s. No fixed constant can
+bound that ratio at the displayed stages.
+
+Now compare stage 2t of the first account with stage t of the second.
+Both errors are exactly 2 to the power minus 2t. A computable
+reindexing makes the comparison valid with constant one. It also
+preserves monotonicity and convergence, since the new stage numbers
+increase without bound.
+
+The example shows why a fixed pair of clocks cannot be used to disprove
+an existential reducibility on real numbers. It also provides a way of
+checking the stage substitution in the formal proof. The left
+inequality must be moved to the chosen new stage in its entirety.
+Moving only its right-hand term would silently strengthen the premise.
+
+### An exchange rate from a reserved prefix
+
+A different example comes from machines. Suppose a simulator reserves
+the prefix 110 for an independent machine M, using exactly the inputs
+110 followed by programs of M on that part of its domain. The
+contribution from each successful M-program is multiplied by one
+eighth. If the remaining programs of M have aggregate mass r, their
+undiscovered share of the simulator has mass r/8 when the discoveries
+are synchronized.
+
+Other parts of the simulator may have additional undiscovered
+successes. They can only increase the remaining simulator mass. Thus r
+is at most eight times that remaining mass. The direction is worth
+checking. If the simulator still has error one thousandth, the
+simulated portion can carry at most eight thousandths before rescaling.
+An equally small error for M would give no such bound on the unrelated
+rows of the simulator.
+
+### What synchronization asks of a program
+
+When directly building the two enumerations we can mark an M discovery
+and its corresponding simulator discovery during the same stage. If
+instead an external enumeration of one side is prescribed, discovery
+times can disagree. Waiting for a specific finite list to appear is
+possible when its appearance is guaranteed. A bound based on two
+unrelated current partial sums need not survive that change.
+
+The stage-by-stage identity in the integer model reflects the reserved
+part and the unassigned remainder. For infinite sums, take an
+increasing sequence of finite portions or use the measure of the
+disjoint domain pieces. The common factor is exactly the price of the
+reserved prefix.
+-/
+
+/-!
 ## 19. When a probability must be computable
 
 The universal test can absorb all failing programs because its
@@ -3170,6 +4565,85 @@ theorem shared_error {x y a b H e : Nat}
     (stopAt : H ≤ a+b+e) :
     x ≤ a+e ∧ y ≤ b+e ∧
     (0 < e → x = a+e → y ≠ b+e) := by omega
+
+/-!
+### Reading the proof / Actual prices versus allowances
+
+An upper bound on the whole level of a test provides no effective
+estimate of how much of the allowance remains unspent. For a computable
+price we can approximate that total as closely as desired. Combined
+with lower estimates of the portions inside and outside a cylinder,
+this gives an effective upper estimate on either portion.
+
+Notice the order of operations. First choose the cylinder, which
+determines the factor by which division will amplify errors. Then
+request a sufficiently precise approximation. Finally wait for both
+lower approximations together to come close to the upper estimate. A
+fixed amount of absolute precision would deteriorate along deeper
+cylinders.
+
+The same issue occurs with infinite sums of computable functions. A
+proof of convergence for each individual input may supply no stopping
+rule for a desired error. In the betting construction the geometric
+upper bound on the remaining accounts furnishes the extra information.
+
+### Case study / When can the cashier close the books?
+
+Fix the cylinder C of words beginning 010. It has fair price one
+eighth. A program enumerates an open event G, and an independent
+procedure certifies that the final price of G is exactly 5/16. We want
+a conditional price for G given C, accurate within 1/32. How fine must
+the enumeration become before an observer can answer?
+
+### Accounting in two columns
+
+Use units of 1/1024. There are 128 units in C and 320 units in the
+entire event G. At a particular stage the enumeration has certified 75
+units in C and 237 outside C. There are eight unaccounted units. The
+true inside price is between 75 and 83 units. The conditional price
+therefore lies between 75/128 and 83/128.
+
+That interval has width 1/16. Its midpoint has error at most 1/32. If a
+strict tolerance is requested, or if we want to return the lower
+endpoint, more information may be needed. Suppose the certified counts
+later become 77 and 240. Only three units remain. The conditional price
+is now between 77/128 and 80/128, so even returning the lower endpoint
+has error strictly below 1/32.
+
+The second increase outside the cylinder was as useful for bounding its
+inside price as an increase within it. This is the operational content
+of knowing the total. Without the certified 320, the column for the
+outside would deliver much less information.
+
+### Replacing an exact total by an algorithm
+
+Suppose we can request arbitrarily accurate rational bounds for the
+price of G. Request an upper estimate whose excess is less than one
+half of the desired unconditional tolerance. Keep it fixed. Enumerate
+the two columns until the difference between the upper estimate and the
+combined lower count is smaller than the full tolerance.
+
+The search terminates because the counts converge to the true price and
+the upper estimate leaves a strict margin. Multiplying the
+unconditional tolerance by eight after division by the price of C
+yields the requested conditional accuracy. A cylinder of length l would
+require multiplying by 2^l instead.
+
+### Separating two kinds of effective convergence
+
+The conditional-price calculation has just dealt with one event. In the
+proof of the implication from computable randomness to Schnorr
+randomness, many such conditional prices are added. To obtain an
+algorithm for that sum, first find an effective cutoff for the
+remaining accounts at the current node. Then use the present procedure
+for each of the finitely many accounts retained.
+
+A known price algorithm for each level separately would be insufficient
+if we had no way to select the algorithm from the level number.
+Uniformity supplies one common implementation. The bound on the tail
+tells it how many calls to make. These two different pieces of
+information give a finite answer to the cashier’s question.
+-/
 
 /-!
 ## 20. What an oracle can reveal
@@ -3297,6 +4771,84 @@ theorem cancel_mask (m x y : Stream) (h : flipMask m x = flipMask m y) :
   have g := congrArg (flipMask m) h
   rw [double_flip, double_flip] at g
   exact g
+
+/-!
+### Reading the proof / Finite use and a finite oracle
+
+A terminating oracle computation makes only finitely many queries,
+possibly at very large indices. A long enough prefix of the oracle
+contains every answer on that particular run. The same program, asked
+for a longer output, may use a much longer prefix.
+
+A fixed finite string of advice can be included in the program itself.
+The finite-use property does not make an infinite oracle equivalent to
+such advice. Doing so would require a single finite bound covering all
+relevant runs or an effective way to reconstruct the needed answers.
+
+To read the simulation lemma, take one test on the weaker side. Find a
+test on the stronger side producing exactly its levels. Avoidance of
+the latter implies avoidance of the former. The quantifier order allows
+a different simulating index for each test. For actual program
+translations the text explains how that index is obtained.
+
+### Case study / An oracle that answers only when asked
+
+An oracle program is asked for one output bit. It first reads oracle
+coordinate zero. If that bit is zero it returns coordinate two. If that
+bit is one it returns coordinate ten. The program terminates on every
+oracle. Its output is computable relative to the oracle, but a program
+using no oracle would have to describe a whole family of possible
+answers.
+
+### From adaptive queries to an open set
+
+The output is one precisely on the union of two events. In the first,
+coordinate zero is zero and coordinate two is one. In the second,
+coordinate zero is one and coordinate ten is one. The first event is
+the union of two length-three cylinders. The second is the union of 512
+length-eleven cylinders. The two events are disjoint because the first
+coordinate differs.
+
+Their prices are each one quarter. The combined event has fair price
+one half. The number of cylinders is a poor guide to the cost when
+their lengths differ. The 512 longer descriptions cost exactly as much
+as the two shorter ones.
+
+To generate an open description from the program, simulate it on finite
+oracle words. If the program asks a question beyond the given word,
+suspend that simulation. Whenever an output one appears, report the
+word as a cylinder. The eventual output on any extension is the same
+since all questions already answered retain their values.
+
+### An unbounded use with a partial answer
+
+Change the program. Search for the first one, and when it is found at
+position j return the bit at position 2j+1. A successful computation
+uses finitely many bits. There is no common finite bound on the
+queries, and the all-zero oracle causes divergence.
+
+For each j the first-one condition fixes j+1 coordinates. The extra
+question falls strictly beyond those coordinates and contributes a
+further factor of one half to the probability of output one. The total
+is the sum over j of two to the power minus (j+2), namely one half.
+Output zero has the same probability. The two open events together omit
+the single divergent oracle.
+
+### Why totality can give more
+
+For a fixed output bit, suppose instead that a computation halts on
+every oracle. The cylinders witnessing termination cover Cantor space.
+A finite subcover exists. The longest prefix in such a subcover bounds
+all queries needed for that bit. One can even search for the bound by
+dovetailing the finite simulations and checking finite coverage.
+
+This calculation is performed separately for each output position. The
+bound for one position need not bound any later positions. An oracle
+program copying its input demonstrates that distinction with the
+simplest possible sequence of uses. The query needed for output
+position j is exactly at j, and the required prefix lengths tend to
+infinity.
+-/
 
 /-!
 ## 21. Random pairs and sections
@@ -3487,6 +5039,83 @@ theorem weave_equal (x y u v : Stream) :
     rfl
 
 /-!
+### Reading the proof / Two directions, two obstacles
+
+When a pair fails an ordinary test, one would like to hold its first
+coordinate fixed. A small open set of pairs can have a huge section at
+a few first coordinates. The averaging argument bounds those
+exceptional coordinates. Randomness of the first coordinate gives a
+cutoff beyond which the sections under consideration are small.
+
+In the opposite direction one begins with an oracle test valid for a
+particular first coordinate. The proposed algorithm may overspend on
+other oracles. Clipping makes all sections safe while leaving every
+contribution at the intended oracle unchanged.
+
+These repairs are distinct. One discards a finite initial part of a
+family after identifying a good first coordinate. The other modifies a
+procedure on all oracles before projecting its reports into product
+space. Keeping the source and target tests on separate lines helps
+prevent a circular use of relative randomness.
+
+### Case study / A table of expensive sections
+
+A product event is revealed by a list of pairs of two-bit words. The
+current list is (00,00), (00,01), (01,00), (01,10) and (10,01). Imagine
+the first word as a column label and the second as a row label. There
+are sixteen cells of equal fair price.
+
+### Reading the table by columns
+
+Five occupied cells give product probability 5/16. At the
+first-coordinate word 00 the conditional price in the second coordinate
+is one half. At 01 it is again one half. At 10 the price is one
+quarter, and at 11 it is zero. Their average is 5/16, as expected.
+
+Consider the event that the section price is strictly above one
+quarter. It consists of two columns and therefore costs one half.
+Counting a section with price exactly one quarter would additionally
+include 10. The new total would be three quarters. That difference at
+equality is especially important when a section price can only be
+approximated from below.
+
+Suppose a sixth report, (10,11), arrives. The column 10 now crosses the
+threshold, and its entire cylinder can be reported. One need never
+withdraw an earlier report since the sections grow as cells are added.
+
+### A finite version of clipping
+
+Start again with the original five proposals, in their displayed order.
+For each first-coordinate word allow a section of price at most one
+quarter. Admit the first report at 00 and refuse the second. Admit the
+first at 01 and refuse the next. Admit the sole report at 10. No report
+arrives for 11. The accepted union has three cells and price 3/16,
+below the required one quarter.
+
+A section that would have respected the allowance throughout is
+unchanged. This property is stronger than the statement that the
+resulting event has sufficiently small total measure. The proof for
+relative tests must protect the section belonging to the actual oracle,
+even while other sections are overflowing.
+
+### Moving beyond a fixed table
+
+Actual reports need not use equal lengths in either coordinate. When a
+new rectangle arrives, split the cells of the current table until every
+earlier and proposed boundary is visible. A former column can become
+several narrower columns. The previous accepted portions must be copied
+to every descendant, since each extension of that first-coordinate word
+has inherited the old information.
+
+Now the finite computation can judge the price of each new section
+separately. Some subcolumns may have room for the proposal while others
+do not. A rule rejecting the entire rectangle because one subcolumn was
+full could delete a valid report at the intended oracle. Subdivision is
+the part of the finite picture that makes the clipping argument work
+for arbitrary oracle uses.
+-/
+
+/-!
 ## 22. Finding a good tail
 
 A closed set can have positive probability and contain no computable
@@ -3634,6 +5263,75 @@ theorem shorten_parse (W : Nat → Event) (k : Nat) (x : Stream) :
   | succ k ih =>
     rintro ⟨a, ha, h⟩
     exact ⟨a, ha, ih _ h⟩
+
+/-!
+### Reading the proof / A return time need not be computable
+
+Suppose an effectively closed set consists entirely of random
+sequences. Given the bits of X, one may discover that a proposed tail
+has fallen outside the set when a forbidden prefix appears. Recognizing
+that the tail will stay inside forever is a different question.
+
+The proof of recurrence makes use of the negative discoveries. Under
+the supposition that every tail misses, each search for a bad block
+succeeds in finite time. Concatenating those certificates produces
+exponentially small open covers. If a particular search waits forever,
+the supposition itself was false.
+
+This proof shows that a visit exists and that visits occur arbitrarily
+late. It does not extract the first time of a visit by a computable
+stopping rule. The formal parsing lemma is phrased with the negative
+hypothesis for precisely this reason.
+
+### Case study / Visits to a class with two bad words
+
+Let the complement of P be the union of the cylinders of 0 and 11.
+These are disjoint. Their combined price is three quarters, leaving P
+equal to the cylinder of 10. We can see the recurrence proof in motion
+by asking when a stream presents a tail beginning with 10.
+
+### Parsing a sample stream
+
+Take the stream beginning 011001110. The first attempted visit fails on
+the word 0. Delete it. The next failure consumes 11. Two more failures
+each consume a single zero. The next failure consumes 11. The remaining
+visible tail begins 10, giving a visit at position seven.
+
+The parsing rule considered starting positions 0, 1, 3, 4, 5 and 7. It
+skipped positions two and six. This is deliberate. To prove that some
+tail visits P it is enough to exhibit a particular successful search.
+We are not trying to determine every visit or their first occurrence.
+
+### The price after two failed attempts
+
+Two consecutive bad words yield exactly the concatenations 00, 011, 110
+and 1111. Their lengths are two, three, three and four. At horizon four
+they cover four, two, two and one histories respectively. The total
+nine out of sixteen agrees with the square of three quarters.
+
+Each new failure multiplies the price by three quarters. After eight
+failures the price is 6561/65536, just above one tenth. After nine it
+is 19683/262144, less than one tenth. If one wants a dyadic allowance
+of 1/16, nine failures are insufficient and ten suffice. The comparison
+can be made by multiplying integers. A logarithm is convenient for
+estimating the count, but it is unnecessary for an effective search.
+
+### Why variable lengths cause no collision
+
+Each concatenation has a unique first constituent because 0 and 11 are
+incomparable. The rest of the parse is then forced. In contrast, if one
+adds the redundant word 00 to the bad list, the event of one failure is
+unchanged. The same word 000 can now arise from both ordered pairs
+(0,00) and (00,0). A sum over ordered pairs would count the same
+cylinder twice.
+
+For a general effectively open complement, the disjointization
+procedure supplies the needed prefix-free list. The words can now have
+unbounded lengths. No bound on the number of bits consumed by ten
+failures follows from a bound on their probability. What remains
+effective is the listing of all ten-word concatenations and the
+geometric estimate on their total price.
+-/
 
 /-!
 ## 23. Can randomness come from nowhere?
@@ -3798,6 +5496,82 @@ theorem seed_criterion (x y : Stream) (h : differences x = differences y) :
     exact e.symm
 
 /-!
+### Reading the proof / Where compactness enters the inverse problem
+
+Fix an output cylinder. The condition that every possible preimage
+either fails the input requirement or misses the cylinder is an
+assertion about an entire infinite space. It becomes enumerable because
+both kinds of exclusion are open and together have a finite subcover
+when they cover everything.
+
+The second use of compactness is quieter. If a particular output is
+absent from the image of a closed input set, some cylinder about it is
+already absent. The image is compact and therefore closed in Cantor
+space. Without this fact a point could be approached by admissible
+images while having no admissible preimage.
+
+Together the two statements turn a set-theoretic observation about
+fibers into an effective test on outputs. The Lean implication gives
+the final preimage once an output has escaped this test. It leaves the
+topological work visible in the text.
+
+### Case study / Throwing away the seed
+
+A binary data logger stores the difference between successive bits and
+discards the initial bit. It records 11010. Can a reader recover what
+went into the logger? To answer, write the exclusive or operation as
+addition modulo two. The transformation emits one exactly when the
+input changes.
+
+### A pair of reconstructions
+
+Start with zero. The first recorded one flips the state to one, and the
+next one restores zero. A zero keeps it there, a one takes it to one,
+and the final zero leaves it there. The six bits are 010011. Start
+instead with one. Every resulting state is reversed, giving 101100.
+
+This pair really does give all the possibilities. After the seed is
+fixed, each next state is determined by the preceding one and the
+indicated difference. The argument works for outputs of any finite
+length and for infinite outputs. A word of length n has exactly two
+inverse words of length n+1. Their combined probability under fair
+inputs is precisely the fair price of the output cylinder.
+
+### A statement about complexity
+
+Write u for an input prefix of length n+1 and v for the resulting n
+differences. A fixed program can take u and print v. Thus K(v) is at
+most K(u) plus a constant. To go the other way supply one seed bit
+followed by a self-delimiting description of v. Read the bit and decode
+the rest. The domain stays prefix-free because descriptions that start
+differently are incomparable, and those with the same seed inherit
+prefix-freeness.
+
+It follows that K(u) is at most K(v) plus one plus a fixed constant.
+The costs of corresponding prefixes therefore differ by a bounded
+amount. Since the lengths themselves differ by one, bounded deficiency
+transfers in either direction. For this particular map every inverse of
+a random output is random.
+
+### A comparison with projection
+
+The conclusion about every inverse fails dramatically for the map
+keeping only even coordinates. Given a random output Y, weave Y with
+the all-zero sequence. This input maps to Y. A test on its odd bits
+detects an initial run of zeros of every length, so the input fails
+randomness. The lifting theorem still guarantees some random input
+giving Y.
+
+For the difference logger, the missing information is one fixed choice
+at the beginning. For projection, infinitely many new choices become
+necessary as the output grows. Any computable procedure relative to Y
+that supplies all these missing bits would make the odd component
+predictable to an observer with oracle Y. The theorem on pairs explains
+why a lifting proof for projection cannot generally work by such a
+procedure.
+-/
+
+/-!
 ## 24. Information per bit
 
 Incompressibility has so far meant a bounded loss. A sequence can
@@ -3942,6 +5716,85 @@ theorem bounded_deletion {K : Profile} {x z : Stream} {c B : Nat}
   have u := hb n
   have v := few n
   omega
+
+/-!
+### Reading the proof / The direction of extraction
+
+A decoder from the modified sequence Z back to the retained bits of R
+gives an upper bound on the complexity of those R bits in terms of the
+cost of Z. Since the R bits are hard to describe, the inequality forces
+a lower bound on the cost of Z. Reversing the decoder would give the
+opposite inequality.
+
+For the upper estimate the decoder needs to know the full length n of Z
+in order to insert the correct number of prescribed bits. Charging a
+self-delimiting description of n is safe. Charging an additional
+logarithmic term at every insertion would be unnecessarily expensive.
+
+The limiting argument divides the bounds by positive n before passing
+to subsequences. No appeal to a single limiting density is hidden here.
+A lower and upper rate can genuinely disagree, as the alternating
+long-block construction demonstrates.
+
+### Case study / Two retained bits in every five
+
+Start with a Martin-Löf random sequence R. Divide a blank output tape
+into consecutive groups of five positions. Use the first and fourth
+positions of each group for fresh bits of R and put zeros in the
+remaining positions. We will compute the information rate of the result
+and compare it with the frequency of ones.
+
+### Exact finite lengths
+
+For n equal to 5q+r, where r lies between zero and four, the number of
+retained bits is 2q plus one if r is at least one and a further one if
+r is four. The successive corrections for r equal to zero, one, two,
+three and four are therefore 0, 1, 1, 1 and 2. At n equal to 23 the
+output has used nine bits, and at n equal to 24 it has used ten.
+
+On complete groups the decoder can recover two data bits for each five
+output symbols. On an incomplete group it simply stops at the last
+visible symbol. A fixed machine performs this extraction for every
+prefix length. Hence a description of the output yields a description
+of the appropriate R prefix at a fixed extra cost.
+
+In the other direction a self-delimiting code for n tells the printer
+how many bits to read and where to insert the zeros. The two price
+bounds place both dimensions at two fifths. The correction due to a
+partial block is bounded. The cost of specifying n is logarithmic and
+vanishes after division by n.
+
+### A frequency statistic sees something else
+
+On the first 5q positions the number of ones is exactly the number
+among the first 2q bits of R. Chapter 10 gives a limiting fraction one
+half in those 2q bits. The fraction relative to 5q therefore tends to
+one fifth. An incomplete final group changes the numerator by at most
+two and the denominator by at most four. The same limit holds along the
+whole sequence.
+
+Compare this stream with a typical sequence for a Bernoulli law of
+parameter one fifth. The one-bit frequencies agree. But the diluted
+sequence has no ones at positions numbered two within each group. A
+Bernoulli sequence would be very unlikely to satisfy this many
+constraints.
+
+### Testing the distinction under the biased law
+
+For the first m groups require a zero at the second position of each
+group. These are distinct coordinates, and their joint probability
+under the specified biased law is (4/5)^m. It decreases effectively to
+zero. Given a level n search for an m making this power at most two to
+the power minus n. The resulting clopen test catches every output of
+the dilution procedure.
+
+This example fixes three quantities independently enough to distinguish
+them. The frequency measures the proportion of ones. The complexity
+rate measures the number of incompressible data bits per output symbol.
+The test uses the positions at which the symbols are allowed to occur.
+Only the last piece of evidence was needed to reject the biased
+independent model.
+-/
 
 /-!
 ## 25. Choosing the law
@@ -4113,6 +5966,80 @@ theorem weight_append (a b : Nat) (u v : List Bool) :
 theorem weight_rotate (a b : Nat) (u v : List Bool) :
     weight a b (u ++ v) = weight a b (v ++ u) := by
   rw [weight_append, weight_append, Nat.mul_comm]
+
+/-!
+### Reading the proof / Exact arithmetic and an irrational bias
+
+With rational bias a divided by a+b, a word of length n has a
+natural-number numerator over the known denominator (a+b)^n. The split
+identity is a finite calculation. It remains valid algebraically when a
+or b vanishes, although the ratios of probabilities used later may
+cease to be defined.
+
+For a computable irrational bias the correct replacement for an exact
+equality test is a search for evidence of a strict inequality. Suppose
+a word has empirical fraction r and the tolerance is e. Compute
+enclosing intervals for the parameter. Report the word once the whole
+interval lies outside the closed interval from r−e to r+e.
+
+When the true deviation is exactly e, this procedure may wait forever.
+The event uses a strict comparison, so no report is owed at that
+endpoint. This is the operational reason for the shape of the event in
+the proof.
+
+### Case study / Betting at the wrong odds
+
+A forecaster offers odds appropriate to a fair coin. An observer
+believes the probability of one is three quarters and uses the
+likelihood ratio as capital. Another observer believes the probability
+is one quarter. They each start with one unit. What will three ones
+followed by a zero do to their accounts?
+
+### Inspecting the route and the destination
+
+The first account multiplies by three halves after a one and by one
+half after a zero. After 1110 its successive values are 3/2, 9/4, 27/8
+and 27/16. The second account interchanges the multipliers. Its values
+are 1/2, 1/4, 1/8 and 3/16. Both strategies are fair under the offered
+law because their two possible multipliers average to one.
+
+On 0111 the first account instead goes through 1/2, 3/4, 9/8 and 27/16.
+The final amount agrees with the first calculation. A rule that cashes
+out on reaching three units would have settled on the third toss of
+1110 but would never have settled in the four tosses of 0111. Final
+likelihood and a first-crossing decision answer different questions.
+
+### A deterministic long-run calculation
+
+On a prefix of length n containing j ones, the first account is worth
+3^j divided by 2^n. Take the base-two logarithm and divide by n. The
+result is (j/n) log 3 minus one. Whenever the empirical frequency tends
+to three quarters, the limiting rate is positive. To verify the sign
+without decimals, multiply by four. The comparison becomes log 27
+greater than log 16.
+
+At limiting frequency one half the rate is negative, since 3 is less
+than 4. Thus on every fair Martin-Löf random sequence this particular
+account tends to zero exponentially. The strategy is fair at each step
+even though its capital usually shrinks under that law. The expectation
+at any given finite horizon is kept at one by rarer histories with
+large payoffs.
+
+### Looking at the second observer
+
+If the frequency tends to three quarters, the second account has
+logarithmic rate one quarter times log 3 minus one. This is negative
+since 3 is less than 16. A mixture putting half the initial unit in
+each account still grows without bound on such a sequence because the
+first subaccount alone eventually dominates every fixed target.
+
+Both accounts are computable. The first therefore supplies an explicit
+witness against computable randomness for the fair law on every
+sequence with frequency three quarters. No estimate of a convergence
+rate for the empirical frequency is needed. Once a strictly positive
+logarithmic rate has been proved, unbounded growth follows from the
+definition of a limit.
+-/
 
 /-!
 ## 26. How little can a prefix say?
@@ -4293,6 +6220,85 @@ theorem recode_trivial {K : Profile} {x y : Stream}
   omega
 
 /-!
+### Reading the proof / Two ways of being uninformative
+
+K-triviality tests what one can say economically about the oracle's own
+prefixes. Lowness for randomness tests whether access to the oracle
+reveals a successful statistical attack on some previously random
+sequence. The quantifiers in the second property range over completely
+different objects.
+
+There is an easy overlap. For a computable oracle a short description
+of a length generates the corresponding prefix. In addition every
+oracle query can be replaced by an ordinary terminating calculation.
+These are independent explanations of the two properties in that
+special case.
+
+The argument using self-observation establishes another overlap, this
+time in the negative direction. Random sequences cannot have either
+property. Two classes can share both positive and negative examples and
+still differ elsewhere. The cited equivalence is precisely the result
+that closes this logical gap.
+
+### Case study / The price of a very simple prefix
+
+Take A to be the all-zero sequence. The first n symbols carry no new
+choice of symbols once n is known. Yet specifying the entire word of
+zeros to a machine is different from requesting an endless supply of
+zeros. The machine must halt after exactly the requested number.
+
+### Two fixed translators
+
+A printer takes a program for the natural number n, simulates it to
+completion, then emits n zeros and stops. Every valid program for n is
+a valid input to this printer. The domain stays prefix-free, and the
+universal interpreter adds one fixed overhead. This bounds the
+complexity of the zero word by K(n) plus a constant.
+
+Another printer runs any description producing a finite word, counts
+its symbols and writes the integer in the fixed notation. This shows
+that K(n) is at most the cost of the zero word plus a possibly
+different constant. Neither printer needs to know whether its input was
+shortest. We use shortest inputs only when deducing inequalities about
+the minima.
+
+One consequence can be surprising. The complexities of the zero words
+cannot stay bounded. Below any fixed length there are only finitely
+many programs, and each halting program has one output. There are
+infinitely many distinct zero words. In fact for any proposed bound
+only finitely many of those words can meet it.
+
+### Special lengths can still be cheap
+
+Now let n run through powers 2^k. A printer supplied with k can compute
+n and emit the desired word. Its overhead is independent of k. Even a
+simple self-delimiting description of k thus yields an upper bound
+growing only logarithmically in k, which is itself the logarithm of n.
+These very cheap lengths do not make a single fixed description
+sufficient for all n.
+
+The same reasoning applies to the initial segments of any computable
+stream. The string of zeros is a useful example because nothing in the
+data distracts from the cost of specifying where to stop.
+
+### What changes for a noncomputable set?
+
+In the argument above the first printer was constructed from one
+algorithm computing the stream. The definition of K-triviality is a
+statement about lengths of descriptions. It does not give a procedure
+mapping a shortest description of n to a description of the correct
+prefix. Even finding a shortest description of n uniformly would be a
+substantial demand.
+
+The distinction explains why trying to prove computability by
+enumerating all short candidate descriptions is unpromising. There may
+be several possible outputs, some candidates can run forever, and an
+upper bound on the length alone need not choose the correct one. The
+final chapter’s reference to lowness points to a more delicate analysis
+of what a low-information oracle can actually do.
+-/
+
+/-!
 ### Annotated reading
 
 Per Martin-Löf, The definition of random sequences, Information
@@ -4305,7 +6311,7 @@ André Nies, Computability and Randomness, Oxford University Press,
 Use it after Chapters 17 to 23 to place the examples among the
 degree-theoretic results.
 
-Alexander Shen, Around Kolmogorov complexity, basic notions and
+Alexander Shen, Around Kolmogorov complexity: basic notions and
 results, arXiv 1504.04955. Compare the counting and coding proofs
 with Chapters 13 to 16. Track carefully when a delimiter must be
 paid for.
@@ -4320,8 +6326,8 @@ Jack H. Lutz, The dimensions of individual strings and sequences,
 arXiv cs/0203017. For the connection between information density
 and the gambling definition of dimension, read alongside Chapter
 24. For the upper limiting quantity see Athreya, Hitchcock, Lutz
-and Mayordomo, Effective strong dimension in algorithmic information
-and computational complexity, arXiv cs/0211025.
+and Mayordomo, Effective Strong Dimension, Algorithmic Information,
+and Computational Complexity, arXiv cs/0211025.
 
 André Nies, Lowness properties and randomness, Advances in
 Mathematics 197 (2005), 274–305. A source for the equivalence

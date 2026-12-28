@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SEMESTER = ROOT / "Year 4" / "Semester 2"
 COURSES = {
     "TopologySeminar": ("Algebraic Topology · proof seminar", 5),
-    "ComplexAnalysis": ("Complex Analysis", 8),
+    "ComplexAnalysis": ("Complex Analysis", 13),
     "MeasureIntegration": ("Measure and Integration", 12),
     "SmoothManifolds": ("Smooth Manifolds", 22),
     "StochasticProcesses": ("Stochastic Processes", 10),

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>The higher success probability gives the higher strict tail. At threshold one neither variable clears the threshold.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M120.00 185.00L120.00 21.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<path d="M335.00 185.00L335.00 21.00" stroke="#C4D7DC" stroke-width="1.2"/>
+<text x="27" y="178" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<path d="M335.00 174.00L444.00 174.00" stroke="#162F43" stroke-width="2.4"/>
+<circle cx="335" cy="174" r="4" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="27" y="143" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">1/4</text>
+<path d="M120.00 139.00L335.00 139.00" stroke="#B6432C" stroke-width="2.4"/>
+<circle cx="120" cy="139" r="4" stroke="#B6432C" stroke-width="1.2" fill="#B6432C"/>
+<circle cx="335" cy="139" r="4" stroke="#B6432C" stroke-width="1.2" fill="#F3F7F6"/>
+<text x="27" y="73" font-family="sans-serif" font-size="12" fill="#006D68" font-weight="600" text-anchor="middle">3/4</text>
+<path d="M120.00 69.00L335.00 69.00" stroke="#006D68" stroke-width="2.4"/>
+<circle cx="120" cy="69" r="4" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="335" cy="69" r="4" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<text x="27" y="38" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<path d="M47.00 34.00L120.00 34.00" stroke="#162F43" stroke-width="2.4"/>
+<circle cx="120" cy="34" r="4" stroke="#162F43" stroke-width="1.2" fill="#F3F7F6"/>
+<text x="120" y="200" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<text x="335" y="200" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<text x="441" y="200" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">t</text>
+<text x="227" y="59" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">P(Y &gt; t)</text>
+<text x="227" y="129" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">P(X &gt; t)</text>
+</svg>

@@ -15,6 +15,12 @@ W, H, L, R = 612, 842, 49, 563
 INK, TEAL, CLAY, MUTED = "#122e42", "#00665e", "#963f28", "#425d6c"
 TINT, MIST, RULE, WHITE = "#edf6f2", "#f2f5f7", "#c5d6d3", "#ffffff"
 GLOSSARY = {
+    "Balanced parentheses, exact test":"13.1", "Binary search":"3.R", "Cuts, reachable vertices":"10.4",
+    "Euler invariant":"10.7", "Formal power series":"8.4", "Generating function, tilings":"8.R",
+    "Handshake lemma":"10.R", "Inclusion and exclusion":"8.5", "Null event, nonempty":"7.2",
+    "Pigeonhole principle, compression":"E.4", "Positive allocations":"6.5", "Product automaton":"13.4",
+    "Tape update":"13.5", "Transducer":"13.2", "Walk, closed-set criterion":"10.4",
+    "XOR, selector":"12.2", "XOR, NAND implementation":"12.3", "Zero prefixes":"13.R",
     "Asymptotic upper bounds":"3.2", "Basis columns":"2.6", "Bijection":"6.5", "Binary length":"B",
     "Boolean matrices":"9.3", "Candidate interval":"3.R", "Cantor’s theorem":"2.5", "Cancellation":"A",
     "Collision of prefix states":"E.6", "Combinations":"6.3", "Compiler correctness":"5.R",
@@ -37,7 +43,7 @@ GLOSSARY = {
 class Print:
     def __init__(self):
         self.c = Canvas(str(PDF), pagesize=(W,H), invariant=True, pageCompression=1)
-        self.c.setTitle("Discrete Mathematics with Lean 4 · Second edition")
+        self.c.setTitle("Discrete Mathematics with Lean 4 · Third edition")
         self.c.setAuthor("AItoBit")
         self.c.setSubject("A first course in proof, counting, graphs and computation")
         self.n = 0
@@ -101,7 +107,7 @@ class Print:
         self.c.bookmarkPage(key,fit="FitH",top=H-min(self.y-33,706))
         self.c.addOutlineEntry(title,key,level=level,closed=True)
 
-    def cover(self):
+    def cover(self,ref):
         self.page()
         self.box(0,0,W,H,INK)
         self.put(L,68,"AItoBit     /     UNDERGRADUATE MATHEMATICS","SansB",12,"#98e2ca")
@@ -118,14 +124,15 @@ class Print:
                         if (side==1 and k<n) or (side==-1 and k>0):
                             self.c.setStrokeColor(HexColor("#366076"))
                             self.c.line(x,H-y+13,x+side*26.5,H-y+25)
-                self.c.setFillColor(HexColor("#98e2ca" if k==1 else "#f2f4ec"))
+                self.c.setFillColor(HexColor("#98e2ca" if (n,k) in [(3,0),(3,1),(4,1)] else "#f2f4ec"))
                 self.c.circle(x,H-y,13,stroke=0,fill=1)
                 s=str(comb(n,k))
                 self.put(x-width(s,"SansB",12)/2,y+4,s,"SansB",12,INK)
+        self.put(L,664,"Each interior entry adds its two parents. In green, 1 + 3 = 4.","Sans",12,"#98e2ca")
         self.put(L,700,"Why does each row sum to twice the previous one?","Body",16,WHITE)
-        self.put(L,726,"Follow the count in Section 6.4   →","SansB",12,"#98e2ca")
+        self.put(L,726,f"Follow the count in Section 6.4, page {ref.get('lessons',{}).get('6.4',0)}   →","SansB",12,"#98e2ca")
         self.link(L,684,R,736,"s6.4")
-        self.put(L,790,"SECOND EDITION     /     DECEMBER 2026","SansB",11,"#98e2ca")
+        self.put(L,790,"THIRD EDITION     /     DECEMBER 2026","SansB",11,"#98e2ca")
         self.put(R,790,"Lean 4.36.0   ·   Std","Sans",11,WHITE,True)
 
     def contents(self,ref):
@@ -133,11 +140,11 @@ class Print:
         self.mark("contents","Contents")
         self.put(L,96,"Contents","Body",30)
         self.put(L,128,"Select a chapter. The subject index also links directly to individual lessons.","Sans",12,MUTED)
-        rows=[("00","First proof, notation and study routes","guide",3)]
-        rows += [(f"{i:02}",t,f"c{i}",ref.get("chapters",{}).get(i,0)) for i,t in self.titles.items()]
+        rows=[("00","Notation and first proof","guide",3),("","Choose a route","routes",ref.get("routes",0))]
+        rows += [(f"{i:02}",t+{14:"  ·  A, B and C",15:"  ·  E.1 to E.6"}.get(i,""),f"c{i}",ref.get("chapters",{}).get(i,0)) for i,t in self.titles.items()]
         rows += [("","Verification and project files","verify",ref.get("verify",0)),("","Subject index","index",ref.get("index",0))]
         for j,(num,t,key,p) in enumerate(rows):
-            y=169+j*31
+            y=160+j*29
             self.put(L,y,num,"SansB",12,TEAL)
             self.put(L+39,y,t,"Body",13)
             self.put(R,y,str(p),"SansB",12,TEAL,True)
@@ -149,7 +156,7 @@ class Print:
     def format(self,k,p):
         if k=="table":
             fig=TABLES[p.split()[1][:-1]]
-            return 25*len(fig["cells"])+14*len(flow(p,R-L,"Sans",10.9))+21,None
+            return discrete_diagrams.height(p.split()[1][:-1])+14*len(flow(p,R-L,"Sans",10.9))+21,None
         if k=="code":
             lines=[]
             for row in p.expandtabs(2).splitlines():
@@ -186,7 +193,7 @@ class Print:
             assert all(len(r)==len(rows[0]) for r in rows)
             if lesson in discrete_diagrams.DIAGRAMS:
                 discrete_diagrams.draw(self.c,L,H-y,lesson)
-                y+=25*len(rows)
+                y+=discrete_diagrams.height(lesson)
             else:
                 ws=[max(width(cell,"SansB",11.1)for cell in col)+24 for col in zip(*rows)]
                 w=[z+(R-L-sum(ws))/len(ws) for z in ws]
@@ -216,6 +223,7 @@ class Print:
 
     def body(self):
         items=self.items
+        current_question = ""
         for i,item in enumerate(items):
             k,p,n,lesson,name=item
             if k=="scope":
@@ -235,6 +243,8 @@ class Print:
                 self.draw("text","Download the Lean project from the footer. Extract the archive and open the directory containing lakefile.toml. With Lean installed, run lake build from this directory. Open Discrete.lean at Section 1.1. The first proof has the following form.",0,"","")
                 self.draw("code",next(t for r,t,_,_,q in items if q=="MathBooks.Discrete.S1_1.pack"),0,"","")
             if n==0 and p.startswith("First course."):
+                self.loc["routes"]=self.n
+                self.mark("routes","Choose a route",1)
                 self.draw("workshop","Choose a route",0,"","")
             # Keep each statement, its English proof and corresponding listing together.
             j=i+1
@@ -247,6 +257,12 @@ class Print:
                         break
                 if k=="lesson" and j<len(items) and items[j][0]=="table":
                     j+=1
+            if k=="workshop" and j<len(items) and items[j][0]=="result":
+                j+=1
+                while j<len(items) and items[j][0] in {"text","argument","code"}:
+                    j+=1
+                    if items[j-1][0]=="code":
+                        break
             if k=="answer" and j<len(items):
                 while j<len(items) and items[j][0] in ("takeaway","text"):
                     j+=1
@@ -261,15 +277,20 @@ class Print:
                 self.loc["lessons"][lesson]=self.n
                 self.index[p.split(" · ",1)[1]]=lesson
                 self.mark("s"+lesson,p,1)
-            if k=="exercise" and lesson not in self.loc["practice"]:
-                self.loc["practice"][lesson]=self.n
-                self.c.bookmarkPage("q"+lesson,fit="FitH",top=H-self.y+24)
-            if k=="answer" and p.startswith("Solution "+lesson+".1."):
-                self.c.bookmarkPage("a"+lesson,fit="FitH",top=H-self.y+24)
             if k=="exercise":
-                self.link(L,self.y,R,self.y+h,"a"+lesson)
+                current_question=p.split()[1]
+                self.loc["practice"].setdefault(lesson,self.n)
+                self.c.bookmarkPage("q"+current_question,fit="FitH",top=H-self.y+24)
+            if k in {"exercise","hint"}:
+                self.link(L,self.y,R,self.y+h,"a"+current_question)
             if k=="answer":
-                self.link(L,self.y,R,self.y+h,"q"+lesson)
+                number=p.split()[1].rstrip(".")
+                self.c.bookmarkPage("a"+number,fit="FitH",top=H-self.y+24)
+                self.link(L,self.y,R,self.y+h,"q"+number)
+            if n==0 and k=="text":
+                for prefix,dest in [("First course.","1.1"),("Computing route.","1.1"),("Proof route.","1.4")]:
+                    if p.startswith(prefix):
+                        self.link(L,self.y,R,self.y+h,"s"+dest)
             self.draw(k,p,n,lesson,name)
             if k=="chapter":
                 caption = CAPTIONS["Discrete"] = discrete_figures.CAP[n]
@@ -283,7 +304,7 @@ class Print:
                     self.put(L,self.y+11,text,"Sans",11.2,MUTED)
                     self.y += 15
                 self.y += 14
-                svg = MAP.parent / f"Discrete-{n}.svg"
+                svg = SOURCE.parents[1] / "web/first-year/Discrete" / f"{n}.svg"
                 svg.write_text("\n".join(plate.svg+["</svg>"])+"\n",encoding="utf-8")
             if self.y>self.limit+2:
                 raise ValueError((self.n,self.y,p[:35]))
@@ -304,7 +325,9 @@ class Print:
                     self.mark("index","Subject index")
                     self.loc['index']=self.n
                 self.put(L,91,"Subject index","Body",25)
-                self.put(L,121,"Select an entry to return to the lesson. Page numbers refer to this edition.","Sans",11.6,MUTED)
+                self.put(L,121,"Select a term to open its lesson.","Sans",11.6,MUTED)
+                self.put(R,121,"Verification and downloads   →","SansB",11.6,TEAL,True)
+                self.link(R-180,105,R,128,"verify")
             x=L+265*((j%64)//32)
             y=153+19*(j%32)
             z=min(10.65,215/width(title,"Sans",1))
@@ -318,7 +341,7 @@ class Print:
 
 def build(ref):
     edition=Print()
-    edition.cover()
+    edition.cover(ref)
     edition.contents(ref)
     edition.body()
     return edition.finish()
@@ -328,6 +351,8 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("fonts",type=Path)
     fonts(cli.parse_args().fonts)
+    (SOURCE.parents[1] / "web/first-year/Discrete/captions.json").write_text(
+        json.dumps(discrete_figures.CAP,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     ref=build({})
     if build(ref)!=ref:
         raise ValueError("Print pagination changed on the second pass")

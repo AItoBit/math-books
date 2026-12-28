@@ -18,7 +18,7 @@ _COVERS = {
         "Linear Algebra",
         "How many unknowns can five equations determine? Start with row operations, "
         "then use kernels and rank to explain the answer. Follow seven reading routes "
-        "through 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints, solutions "
+        "through 120 chapters, 72 workshops, 80 practice labs and 804 exercises with hints, solutions "
         "and Lean 4 proofs.",
     ),
     "RealAnalysis": (
@@ -71,9 +71,9 @@ _COVERS = {
     ),
     "Manifolds": (
         "Analysis on Manifolds",
-        "A change of coordinates can straighten a level set or reverse an orientation. "
-        "Track the effect on tangent vectors, covectors and integrals, then see interior "
-        "edges cancel in a proof of Stokes’ theorem on a fan of triangles.",
+        "Why does reversing a path change work but leave its length alone? "
+        "Build 14 models, then explore 44 units on differentiation, integration, "
+        "forms and geometry. Follow the signs from a triangle to a surface patch.",
     ),
     "AbstractAlgebra": (
         "Abstract Algebra",
@@ -83,15 +83,15 @@ _COVERS = {
     ),
     "FiniteProbability": (
         "Finite Probability",
-        "Assign weights to finitely many observations and ask how new evidence changes "
-        "the resulting law. Conditional means and variance bounds lead to repeated "
-        "measurements, waiting times and the evolution of a two-state chain.",
+        "Eight of ten defective parts trigger an alarm. How often does an alarm mean a defect? "
+        "Work through conditional probability, squared error, binomial trials, the weak law "
+        "and the long-run behavior of a two-state chain. Each lesson download includes the earlier proofs.",
     ),
     "ComplexPlane": (
         "The Complex Plane",
-        "Multiplication by a complex number combines a rotation and a change of scale. "
-        "Starting from this geometry, compare directional derivatives, integrate along "
-        "polygonal paths and map the upper half-plane onto the disc.",
+        "Why does a trip around a circle detect a pole? Begin with rotations and "
+        "rational pairs. Work through logarithms, the Cayley map and geometric series "
+        "to recover a holomorphic function from its boundary values.",
     ),
     "NumericalLinearAlgebra": (
         "Numerical Linear Algebra",
@@ -102,44 +102,45 @@ _COVERS = {
     "LinearOptimization": (
         "Linear Optimization",
         "A feasible production plan comes with a second question about its optimality. "
-        "Combine inequalities to price scarce resources, follow simplex pivots and "
-        "construct certificates that rule out a better plan.",
+        "Follow the same factory through two simplex pivots, changing budgets and matrix duality. "
+        "Test a shipment, certify a maximum flow and compare whole crates with fractional ones.",
     ),
     "Probability": (
         "Probability and Measure",
-        "Can two instruments agree almost surely at each observation time and still "
-        "produce different records? Countable unions, measurable functions and limits "
-        "of integrals reveal how the choice of observation times affects the answer.",
+        "Can two detectors agree at each fixed time and still give different records? "
+        "Explore measures, sample means, the central limit theorem and martingales in "
+        "Chapters 1–19. Start at Chapter 20 for a first course in models and probability.",
     ),
     "Topology": (
         "General Topology",
-        "Starting with open sets and closure, investigate which features of a space "
-        "survive continuous maps and arbitrary products. Separation, compactness and countability "
-        "help explain when a topology admits a metric.",
+        "When does a continuous bijection have a continuous inverse? Follow "
+        "the argument from open sets to compactness, quotient maps and the "
+        "uniform estimates that make one radius work everywhere.",
     ),
     "Loops": (
-        "Loops and Coverings",
-        "Count the turns of a loop, lift a path to another space and build a surface "
-        "by identifying edges of a square. These constructions relate the geometry "
-        "of covering spaces to subgroups of the fundamental group.",
+        "Loops, Surfaces and Coverings",
+        "How can two walks finish at the same point yet differ by a full turn? "
+        "Lift a loop to the line, sew a square into a torus and use two winding "
+        "numbers to classify its loops. Each chapter pairs a diagram with worked "
+        "problems and Lean proofs.",
     ),
     "Equations": (
         "Differential Equations",
-        "A slope field prescribes local motion, while observations at the boundary can "
-        "restrict an entire solution. Compare oscillators, population models and heat "
-        "flow using integrating factors, eigenvectors and energy estimates.",
+        "Can two photographs determine the motion of a spring? Study initial data, "
+        "forcing, heat flow and stability, then classify the endpoint readings and "
+        "see why even a smooth equation can run out of time.",
     ),
     "Curves": (
         "Curves and Surfaces",
-        "A curve bends in space, and a surface normal turns as the point of observation "
-        "moves. Calculations on rolling rims, spherical grids and quadrics connect these "
-        "changes to measurements made within the surface.",
+        "Can speed alone distinguish a straight line from a circle? Recover a curve "
+        "from its turning, follow a geodesic toward a pole and find out why the "
+        "curvature of a ring torus cancels over one full turn.",
     ),
     "Fourier": (
         "Fourier Analysis",
-        "A plucked string produces many frequencies at once. Follow the amplitudes "
-        "and phases of its overtones into mean square reconstruction, then compare "
-        "Fourier analysis on a circle, a line and a finite group.",
+        "Which overtones disappear when a string is plucked a third of the way along? "
+        "Compare sharp cutoffs with Cesàro means, identify tones that give identical "
+        "samples and prove when a noisy filtered signal can be recovered reliably.",
     ),
     "Numerical": (
         "Numerical Analysis",
@@ -155,15 +156,15 @@ _COVERS = {
     ),
     "Inference": (
         "Statistical Inference",
-        "How much of a sample must we retain to estimate an unknown parameter? "
-        "Finite models connect data reduction and squared loss to hypothesis tests, "
+        "Which records should trigger an alarm? Work out exactly how much power a test can buy. "
+        "Follow a pair of observations through sufficiency, estimation, testing, "
         "confidence coverage, consistency and the geometry of least squares.",
     ),
     "AlgebraicTopology": (
         "Algebraic Topology",
-        "Continuous deformation preserves information that can be recorded in a group. "
+        "Can a loop shrink to a point? "
         "Follow paths and winding numbers into chains, cycles and boundaries, then "
-        "study how maps act on homology and how cochains multiply.",
+        "lift continuous loops to the real line and compute the fundamental group of the circle.",
     ),
     "FunctionalAnalysis": (
         "Functional Analysis",
@@ -173,45 +174,46 @@ _COVERS = {
     ),
     "NonlinearDynamics": (
         "Nonlinear Dynamics",
-        "A small change in a parameter can create an equilibrium or destroy its "
-        "stability. Phase portraits and discrete iterations trace these changes "
-        "through bifurcations, periodic orbits and the binary shift.",
+        "When can two different histories produce the same observation? Follow one "
+        "guided calculation in each of 15 illustrated chapters. Try 30 exercises and "
+        "15 workshops with hints, full solutions and links to all 119 Lean proofs.",
     ),
     "SamplingTechniques": (
         "Sampling Techniques",
-        "Choosing a sample determines which observations carry the most weight. "
-        "Compare simple random, stratified and cluster designs, calculate the variance of "
-        "estimators and examine how nonresponse can distort an estimate.",
+        "Three farms, two visits and a question about uncertainty. Derive the finite population "
+        "correction, plan fieldwork and adjust for missing responses. The final chapter shows "
+        "how to estimate variance from one sample and when that is impossible.",
     ),
     "TopologySeminar": (
         "Topology Proof Seminar",
-        "Two ways of joining cubes explain why higher homotopy groups commute. "
-        "This five-part seminar builds toward that argument through deformations, "
-        "path classes, exact sequences and the evaluation of cochains on chains.",
+        "When does a round trip count as standing still? "
+        "Cancel paths, normalize a triangle and prove that higher loops commute. "
+        "Work through fourteen exercises and five workshops with complete Lean proofs.",
     ),
     "ComplexAnalysis": (
         "Complex Analysis",
-        "What information about an analytic function can a circular contour recover? "
-        "Conformal maps, locally uniform convergence and the submean inequality "
-        "connect that question to the behavior of functions on discs and periodic lattices.",
+        "Can values on a circle determine every derivative inside? Follow Cauchy’s "
+        "formula from geometric series to residues. Then use the maximum principle "
+        "to prove uniqueness from boundary data, then study open images and polynomial roots.",
     ),
     "MeasureIntegration": (
         "Measure and Integration",
-        "Passing a limit through an integral requires control of the integrands. "
-        "Beginning with tagged sums, investigate domination, product measures "
-        "and densities, then apply norm estimates to Fourier analysis and probability.",
+        "A counter moves one box to the right at each tick. Every box eventually "
+        "stays empty. Where did the mass go? Follow this question from simple functions "
+        "to dominated convergence, then study product measures, densities, "
+        "Fourier analysis and the strong law in twelve workshops.",
     ),
     "SmoothManifolds": (
         "Smooth Manifolds",
-        "Compatible coordinate charts let us differentiate on a space without "
-        "choosing a global coordinate system. Tangent maps, vector fields and "
-        "differential forms lead to flows, periods, foliations and symplectic geometry.",
+        "How can a curved orbit become a straight line? Follow the velocity of a "
+        "parabola through coordinate changes, then use a flow to find a conserved "
+        "quantity. Study covectors, periods and symplectic pairings in 22 chapters.",
     ),
     "StochasticProcesses": (
         "Stochastic Processes",
-        "A stream of arrivals can be studied through the gaps between events or the "
-        "number seen by a given time. Compare Poisson processes, renewals and Markov "
-        "chains before exploring stopping rules and Brownian bridges.",
+        "How long will the next customer wait? Follow arrivals, service and workload "
+        "through ten chapters. Derive conditional Poisson counts, compare queues, "
+        "and find when a Brownian bridge has the greatest variance.",
     ),
 }
 

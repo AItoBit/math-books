@@ -5977,7 +5977,7 @@ $$`C=1-\frac{\sum_\ell(t_\ell^3-t_\ell)}{N^3-N},`
 
 where $`t_\ell` is the size of each tie block. An all-tied sample has $`C=0` and contains no rank separation. Conditional permutation with observed midranks handles ties directly.
 
-A rejection points to some difference in distributions. To speak specifically of location shifts, justify a common distributional shape. Show each group's original observations and report interpretable comparisons with an adjustment if many are examined. 
+A rejection points to some difference in distributions. To speak specifically of location shifts, justify a common distributional shape. Show each group's original observations and report interpretable comparisons with an adjustment if many are examined.
 
 Design note. If each of ten operators tries three tools, rank the three times within each operator. Under a randomized order with exchangeable responses under the null, permute the tool labels within each operator. This is the blocking principle behind the Friedman test.
 -/

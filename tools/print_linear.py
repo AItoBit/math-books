@@ -259,7 +259,7 @@ class Linear(Edition):
         c.restoreState()
         self.put(L,141,"I    First course   ·   Chapters 1–40","SansB",14,mint)
         self.put(L,119,"II   Advanced introductions   ·   Chapters 41–120","SansB",14,mint)
-        self.put(L,91,"120 chapters   ·   72 workshops   ·   80 practice labs","SansB",15,white)
+        self.put(L,91,f"120 chapters   ·   72 workshops   ·   80 practice labs   ·   {self.tally['Exercise']} exercises","SansB",13,white)
         self.put(L,55,"AItoBit     /     December 2026     /     GPL-3.0","Sans",11,mint)
         self.put(R,55,"github.com/AItoBit/math-books","Sans",10,white,True)
         c.linkURL(SITE,(335,45,R,70),relative=0,thickness=0)
@@ -578,7 +578,8 @@ class Linear(Edition):
             entries.append((n,subject+" ("+label+")",pg))
         for t,n in ALIASES.items():
             if t not in self.titles.values():
-                entries.append((n,t,self.found[f"ch{n}"]))
+                key = "Theorem 17.1" if t == "Rank–nullity theorem" else f"ch{n}"
+                entries.append((n,t,self.found[key]))
         for key,terms in {
             "ch0":["Characteristic of a field","Finite field","Induction","Polynomial ring"],
             "appA":["Compactness","Continuity","Heine–Borel","Norm","Rayleigh quotient, variation"],

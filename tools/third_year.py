@@ -1,6 +1,7 @@
 """Index the third-year books and check every named result with Lean."""
 from pathlib import Path
 import json
+from hashlib import sha256
 import re
 import subprocess
 
@@ -50,7 +51,18 @@ def inventory():
                 if not re.search(r"^Hint\. .*?^Solution\. .*?^-/\s*.*?^(?:theorem|lemma) ",
                                  activity, re.M | re.S):
                     raise ValueError(f"Missing hint, solution or Lean proof in {module} {number}")
-            chapters.append({"heading": heading, "names": names})
+            chapter = {"heading": heading, "names": names}
+            if module == "Loops":
+                chapter["constructions"] = re.findall(
+                    r"^(?:noncomputable )?(?:def|abbrev|inductive) ([\w']+)", code, re.M)
+                # Check that every practice item has its own solution and named proof.
+                for part in activities:
+                    before, sep, after = part.partition("-/")
+                    if (not sep or len(re.findall(r"^Hint\. ", before, re.M)) != 1
+                            or len(re.findall(r"^Solution\. ", before, re.M)) != 1
+                            or not re.search(r"^(?:theorem|lemma) ", after.split("/-!")[0], re.M)):
+                        raise ValueError(f"Unpaired activity in {module} {number}")
+            chapters.append(chapter)
         code = re.sub(r"--.*", "", re.sub(r"/-.*?-/", "", text, flags=re.S))
         if re.search(r"\b(sorry|admit|sorryAx|axiom|unsafe|native_decide|example|opaque)\b", code):
             raise ValueError(f"Unverified or anonymous result in {module}")
@@ -65,16 +77,19 @@ def audit():
     books = inventory()
     names = [f"MathBooks.{m}.{n}" for m, b in books.items()
              for c in b["chapters"] for n in c["names"]]
-    if len(set(names)) != len(names):
+    constructions = [f"MathBooks.Loops.{n}" for c in books["Loops"]["chapters"]
+                     for n in c["constructions"]]
+    all_names = names + constructions
+    if len(set(all_names)) != len(all_names):
         raise ValueError("Duplicate declaration")
     src = "\n".join([f"import MathBooks.{m}" for m in books] +
-                    [f"#print axioms {n}" for n in names])
+                    [f"#print axioms {n}" for n in all_names])
     proc = subprocess.run(["lake", "env", "lean", "--stdin"], input=src + "\n",
                           capture_output=True, encoding="utf-8", cwd=ROOT)
     if proc.returncode:
         raise RuntimeError(proc.stderr + proc.stdout)
     deps = {}
-    for name in names:
+    for name in all_names:
         match = re.search(r"'" + re.escape(name) +
                           r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
                           proc.stdout)
@@ -84,14 +99,26 @@ def audit():
         if set(used) - STANDARD:
             raise ValueError(f"{name} uses additional axioms {used}")
         deps[name] = used
-    data = {"toolchain": (ROOT / "lean-toolchain").read_text().strip(),
+    # Make the axiom audit inspectable directly in a CI log, even before Pages deploys.
+    for module, volume in books.items():
+        groups = {}
+        for chapter in volume["chapters"]:
+            for name in chapter["names"] + chapter.get("constructions", []):
+                used = tuple(deps[f"MathBooks.{module}.{name}"])
+                groups.setdefault(used, []).append(name)
+        for group, results in groups.items():
+            print(f"{module} [{', '.join(group) or 'none'}] {' '.join(results)}", flush=True)
+    digest = sha256((ROOT / "MathBooks/Loops.lean").read_text(encoding="utf-8").encode()).hexdigest()
+    print(f"Loops source {digest}")
+    data = {"loops_source": digest, "toolchain": (ROOT / "lean-toolchain").read_text().strip(),
             "mathlib": next(p["rev"] for p in json.loads(
                 (ROOT / "lake-manifest.json").read_text())["packages"] if p["name"] == "mathlib"),
-            "books": books, "axioms": deps}
+            "books": books, "axioms": {n: deps[n] for n in names},
+            "constructions": {n: deps[n] for n in constructions}}
     dest = ROOT / ".lake/build/third-year.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Checked {len(deps)} declarations in {len(books)} volumes. Report in {dest}")
+    print(f"Checked {len(names)} results and {len(constructions)} constructions in {len(books)} volumes. Report in {dest}")
     return data
 
 

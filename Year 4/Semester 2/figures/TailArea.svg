@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>A payment of zero or two yields a tail rectangle of height one half and width two. The filled points locate the jumps.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<rect x="84" y="104" width="280" height="70" fill="#A7DCD1"/>
+<path d="M84.00 182.00L84.00 18.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M57.00 174.00L446.00 174.00" stroke="#162F43" stroke-width="1.2"/>
+<path d="M84.00 104.00L364.00 104.00" stroke="#006D68" stroke-width="2.4"/>
+<path d="M364.00 174.00L442.00 174.00" stroke="#006D68" stroke-width="2.4"/>
+<circle cx="84" cy="104" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<circle cx="364" cy="104" r="4" stroke="#006D68" stroke-width="1.2" fill="#F3F7F6"/>
+<circle cx="364" cy="174" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
+<text x="56" y="108" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">1/2</text>
+<text x="56" y="38" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<text x="84" y="198" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<text x="364" y="198" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">2</text>
+<text x="438" y="198" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">t</text>
+<text x="218" y="144" font-family="sans-serif" font-size="16" fill="#162F43" font-weight="600" text-anchor="middle">Area = 2 × 1/2 = 1</text>
+<text x="221" y="80" font-family="sans-serif" font-size="15" fill="#006D68" font-weight="600" text-anchor="middle">P(X &gt; t)</text>
+</svg>

@@ -1,42 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="520" height="191.70249" viewBox="0 0 520 191.70249">
-<rect width="100%" height="100%" fill="white"/>
-<defs>
-<clipPath id="clip_1">
-<path transform="matrix(1,0,0,-1,-46,622)" d="M46 430.29753H566V622H46Z" clip-rule="evenodd"/>
-</clipPath>
-<path id="font_2_40" d="M.2290039 0H.07699585V.6982422H.40699769C.45033265 .6982422 .48783366 .6889038 .51950076 .67022708 .5511678 .6515503 .57566836 .6253662 .5930023 .5916748 .6103363 .5579834 .6190033 .5191243 .6190033 .47509767 .6190033 .43107096 .6103363 .39237977 .5930023 .35902406 .57566836 .32566834 .5511678 .29948426 .51950076 .2804718 .48783366 .26145936 .45033265 .25195313 .40699769 .25195313H.2290039V0M.2290039 .5662384V.3839569H.38900758C.40433757 .3839569 .41733299 .3866272 .42799378 .39196778 .43866477 .39730836 .44700114 .40515138 .45300294 .41549684 .45900474 .42585246 .46200563 .43837486 .46200563 .45306397V.49713136C.46200563 .5124919 .45900474 .525177 .45300294 .53518679 .44700114 .5452067 .43866477 .55288699 .42799378 .55822756 .41733299 .5635681 .40433757 .5662384 .38900758 .5662384H.2290039Z"/>
-<path id="font_2_41" d="M.54200747-.05958557V-.18359375H.44799806C.3940023-.18359375 .3546702-.17131043 .33000184-.14674378 .30533348-.122177127 .29299928-.086624149 .29299928-.04008484V-.011962891C.24366252-.0025634766 .20065816 .017074585 .1639862 .046951295 .12732442 .07683817 .09916178 .11679077 .07949829 .16680908 .059834798 .21683757 .05000305 .276769 .05000305 .3466034 .05000305 .42650859 .06266785 .49331666 .08799744 .5470276 .1133372 .6007487 .14916992 .6413727 .1954956 .66889956 .24183147 .6964366 .29566447 .7102051 .35699464 .7102051 .41899619 .7102051 .47299705 .6964366 .5189972 .66889956 .5649974 .6413727 .60066226 .6007487 .6259918 .5470276 .6513316 .49331666 .66400149 .4265035 .66400149 .34658814 .66400149 .2787679 .65466818 .22017925 .6360016 .17082215 .617335 .12147522 .59099838 .08169047 .5569916 .051467897 .522995 .021255494 .48233033 .0011138916 .43499757-.008956909V-.05958557H.54200747M.35699464 .11804199C.3876648 .11804199 .41383363 .12495422 .4355011 .13877869 .45716859 .15260315 .47383628 .17266338 .48550416 .19895935 .49717204 .22525533 .503006 .25694276 .503006 .2940216V.3992157C.503006 .4369761 .49717204 .4688314 .48550416 .4947815 .47383628 .52074179 .45716859 .54063418 .4355011 .5544586 .41383363 .5682831 .3876648 .5751953 .35699464 .5751953 .32699586 .5751953 .30099488 .5682831 .2789917 .5544586 .2569987 .54063418 .24016826 .52074179 .22850037 .4947815 .21683248 .4688314 .21099854 .4369761 .21099854 .3992157V.2940216C.21099854 .25694276 .21683248 .22525533 .22850037 .19895935 .24016826 .17266338 .2569987 .15260315 .2789917 .13877869 .30099488 .12495422 .32699586 .11804199 .35699464 .11804199Z"/>
-<path id="font_2_8" d="M0 0Z"/>
-<path id="font_2_3" d="M.8049927 .3491516 .56599429 .1101532 .48599244 .19015503 .54600527 .2501526 .58999636 .28814698 .5890045 .29214479 .5090027 .28814698H.09500122V.41015626H.5090027L.5890045 .40615846 .58999636 .41015626 .54600527 .44815064 .48599244 .5081482 .56599429 .58815 .8049927 .3491516Z"/>
-<path id="font_3_34" d="M.17700196 0H.09300232V.6982422H.5090027V.62423709H.17700196V.39041139H.47999574V.31640626H.17700196V0Z"/>
-<path id="font_3_48" d="M.55000308 .62423709H.32800294V0H.2440033V.62423709H.022003174V.6982422H.55000308V.62423709Z"/>
-</defs>
-<g clip-path="url(#clip_1)">
-<path transform="matrix(1,0,0,-1,-46,622)" d="M49 438H563V615H49Z" fill="#f0f6f5" fill-rule="evenodd"/>
-<use data-text="P" xlink:href="#font_2_40" transform="matrix(12,0,0,-12,137.7307,40.599977)" fill="#006b66"/>
-<use data-text="Q" xlink:href="#font_2_41" transform="matrix(12,0,0,-12,255.716,40.599977)" fill="#006b66"/>
-<use data-text="P" xlink:href="#font_2_40" transform="matrix(12,0,0,-12,361.8813,40.599977)" fill="#006b66"/>
-<use data-text=" " xlink:href="#font_2_8" transform="matrix(12,0,0,-12,369.7533,40.599977)" fill="#006b66"/>
-<use data-text="&#x2192;" xlink:href="#font_2_3" transform="matrix(12,0,0,-12,372.5853,40.599977)" fill="#006b66"/>
-<use data-text=" " xlink:href="#font_2_8" transform="matrix(12,0,0,-12,383.38529,40.599977)" fill="#006b66"/>
-<use data-text="Q" xlink:href="#font_2_41" transform="matrix(12,0,0,-12,386.2173,40.599977)" fill="#006b66"/>
-<path transform="matrix(1,0,0,-1,-46,622)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#cadad9" d="M128.5 570.8H483.5"/>
-<use data-text="F" xlink:href="#font_3_34" transform="matrix(12,0,0,-12,138.3127,69.79999)" fill="#172f44"/>
-<use data-text="F" xlink:href="#font_3_34" transform="matrix(12,0,0,-12,256.646,69.79999)" fill="#172f44"/>
-<use data-text="T" xlink:href="#font_3_48" transform="matrix(12,0,0,-12,374.9013,69.79999)" fill="#172f44"/>
-<path transform="matrix(1,0,0,-1,-46,622)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#cadad9" d="M128.5 541.6H483.5"/>
-<use data-text="F" xlink:href="#font_3_34" transform="matrix(12,0,0,-12,138.3127,99)" fill="#172f44"/>
-<use data-text="T" xlink:href="#font_3_48" transform="matrix(12,0,0,-12,256.568,99)" fill="#172f44"/>
-<use data-text="T" xlink:href="#font_3_48" transform="matrix(12,0,0,-12,374.9013,99)" fill="#172f44"/>
-<path transform="matrix(1,0,0,-1,-46,622)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#cadad9" d="M128.5 512.4H483.5"/>
-<path transform="matrix(1,0,0,-1,-46,622)" d="M128.5 483.2H483.5V512.4H128.5Z" fill="#ffe5d1" fill-rule="evenodd"/>
-<use data-text="T" xlink:href="#font_3_48" transform="matrix(12,0,0,-12,138.2347,128.20001)" fill="#172f44"/>
-<use data-text="F" xlink:href="#font_3_34" transform="matrix(12,0,0,-12,256.646,128.20001)" fill="#172f44"/>
-<use data-text="F" xlink:href="#font_3_34" transform="matrix(12,0,0,-12,374.9793,128.20001)" fill="#172f44"/>
-<path transform="matrix(1,0,0,-1,-46,622)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#cadad9" d="M128.5 483.2H483.5"/>
-<use data-text="T" xlink:href="#font_3_48" transform="matrix(12,0,0,-12,138.2347,157.4)" fill="#172f44"/>
-<use data-text="T" xlink:href="#font_3_48" transform="matrix(12,0,0,-12,256.568,157.4)" fill="#172f44"/>
-<use data-text="T" xlink:href="#font_3_48" transform="matrix(12,0,0,-12,374.9013,157.4)" fill="#172f44"/>
-<path transform="matrix(1,0,0,-1,-46,622)" stroke-width=".65" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#cadad9" d="M128.5 454H483.5"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>A false premise never breaks the promise. In the highlighted row the premise holds and the conclusion fails.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="132.0" y="32" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">P</text>
+<text x="236.0" y="32" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">Q</text>
+<text x="340.0" y="32" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">P implies Q</text>
+<rect x="82.0" y="47" width="100" height="30" fill="#006D68"/>
+<text x="132.0" y="67" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">0</text>
+<rect x="186.0" y="47" width="100" height="30" fill="#006D68"/>
+<text x="236.0" y="67" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">0</text>
+<rect x="290.0" y="47" width="100" height="30" fill="#006D68"/>
+<text x="340.0" y="67" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
+<rect x="82.0" y="83" width="100" height="30" fill="#006D68"/>
+<text x="132.0" y="103" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">0</text>
+<rect x="186.0" y="83" width="100" height="30" fill="#006D68"/>
+<text x="236.0" y="103" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
+<rect x="290.0" y="83" width="100" height="30" fill="#006D68"/>
+<text x="340.0" y="103" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
+<rect x="82.0" y="119" width="100" height="30" fill="#B6432C"/>
+<text x="132.0" y="139" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
+<rect x="186.0" y="119" width="100" height="30" fill="#B6432C"/>
+<text x="236.0" y="139" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">0</text>
+<rect x="290.0" y="119" width="100" height="30" fill="#B6432C"/>
+<text x="340.0" y="139" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">0</text>
+<rect x="82.0" y="155" width="100" height="30" fill="#006D68"/>
+<text x="132.0" y="175" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
+<rect x="186.0" y="155" width="100" height="30" fill="#006D68"/>
+<text x="236.0" y="175" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
+<rect x="290.0" y="155" width="100" height="30" fill="#006D68"/>
+<text x="340.0" y="175" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
 </svg>

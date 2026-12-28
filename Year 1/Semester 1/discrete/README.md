@@ -1,6 +1,6 @@
 # Discrete Mathematics with Lean 4
 
-Second edition · Year 1, Semester 1 · December 2026
+Third edition · Year 1, Semester 1 · December 2026
 
 [Read the course](https://aitobit.github.io/math-books/read/discrete/) · [Verso](https://aitobit.github.io/math-books/MathBooks/Discrete/) · [Print edition](../Discrete_Mathematics_with_Lean_4.pdf) · [EPUB](https://aitobit.github.io/math-books/read/discrete/Discrete.epub) · [Lean project](https://aitobit.github.io/math-books/verification/Discrete/Discrete.zip) · [Proof index](https://aitobit.github.io/math-books/verification/Discrete/)
 
@@ -10,9 +10,15 @@ Start at 1.1 with the two ways of passing a pair of assumptions. In each lesson 
 
 There are 13 core chapters, three mathematical appendices collected in Chapter 14, and six extensions in Chapter 15. The last chapter download includes Chapters 4, 5, 8, 13 and 14 for its prerequisites. Each chapter file can be checked on its own with Lean 4.36.0 and Std.
 
-The edition contains 94 lessons, 188 solved exercises, 25 tables, 24 diagrams in print and 399 named proofs. The workshops include both inverse maps for separator words, exact generation of tilings, feasible joint probabilities and the order on components. The Euler counting argument is conditional on the stated moves. The parent-chain argument checks termination. Minimum-cost tree comparisons are for a triangle.
+The edition contains 94 lessons, 188 solved exercises, 26 tables, 24 diagrams and 412 named proofs. The workshops include inverse maps for separator words, the reduction from positive to unrestricted tray loads, exact generation of tilings, feasible joint probabilities, the order on components, two constructions of a separating cut and a complete test for the grammar of balanced parentheses. The Euler counting argument is conditional on the stated moves. The parent-chain argument checks termination. Minimum-cost tree comparisons are for a triangle.
 
 To explore the link between counting and recurrences, open [Section 8.1](https://aitobit.github.io/math-books/read/discrete/8/#lesson-8.1) and then [Section E.3](https://aitobit.github.io/math-books/read/discrete/15/#lesson-E.3). The [Chapter 15 Lean download](https://aitobit.github.io/math-books/read/discrete/15/Chapter.lean) contains both the tiling count and the proof of its Fibonacci formula.
+
+## Follow a proof across lessons
+
+* **Count allocations.** Section 6.5 distinguishes three steps. The separator construction codes trays by words. The recurrence counts the words. The two maps in `positiveBijection` explain why reserving one tile in every tray leaves an equivalent problem. Try an empty tray to see where positivity matters.
+* **Test a route.** Compare `appendTrip` in 9.4 with `appendEdge` in 10.4. One walk type takes its last edge apart while the other exposes its first edge. Use `cut` and `reachableCut` on a graph with one isolated vertex to see why two valid certificates may disagree.
+* **Recognize a word.** Start with `evenSize` in 13.1. Try `)(` and `((` to see why length alone cannot recognize the language. Read `skip` and `parse` to see both implications in `exactScan`. Compare the equal-count test in 13.R, which ignores order.
 
 ## Check the standalone project
 
@@ -28,9 +34,9 @@ The audit prints every type and axiom dependency. Kernel replay checks the compi
 
 ## Maintain the edition
 
-The [literate source](../../../MathBooks/Discrete.lean) contains the text and all Lean declarations. Each lesson has its own namespace. Figure captions and tabular data are in [figures.json](figures.json). The print renderer also draws the diagrams as SVG for web and EPUB publication.
+The [literate source](../../../MathBooks/Discrete.lean) contains the text and all Lean declarations. Each lesson has its own namespace. Figure captions and tabular data are in [figures.json](figures.json). The print renderer also draws each diagram as an SVG for web and EPUB publication. The 15 chapter openers and captions are in [web/first-year/Discrete](../../../web/first-year/Discrete).
 
-To change the text or figures, run these commands from the repository root with ReportLab 4.4.9 and the font directory described in [print_year4.py](../../../tools/print_year4.py).
+To change the text or figures, run these commands from the repository root with ReportLab 4.4.10 and the font directory described in [print_year4.py](../../../tools/print_year4.py).
 
 ```sh
 python3 tools/print_discrete.py /path/to/print-fonts

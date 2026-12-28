@@ -34,16 +34,16 @@
     "cells": [
       [
         "Row",
-        "Column 0",
-        "Column 1"
+        "Column false",
+        "Column true"
       ],
       [
-        "0",
+        "false",
         "yes",
         "no"
       ],
       [
-        "1",
+        "true",
         "no",
         "yes"
       ]
@@ -113,12 +113,12 @@
       ],
       [
         "Source",
-        "A",
-        "B",
-        "A",
-        "B",
-        "A",
-        "B"
+        "Left",
+        "Right",
+        "Left",
+        "Right",
+        "Left",
+        "Right"
       ],
       [
         "Index",
@@ -128,6 +128,15 @@
         "1",
         "2",
         "2"
+      ],
+      [
+        "Reading",
+        "L(0)",
+        "R(0)",
+        "L(1)",
+        "R(1)",
+        "L(2)",
+        "R(2)"
       ]
     ]
   },
@@ -164,12 +173,14 @@
     "caption": "The wheel repeats its track after five steps.",
     "cells": [
       [
-        "Time mod 5",
+        "Step",
         "0",
         "1",
         "2",
         "3",
-        "4"
+        "4",
+        "5",
+        "6"
       ],
       [
         "Position",
@@ -177,12 +188,14 @@
         "6",
         "12",
         "3",
-        "9"
+        "9",
+        "0",
+        "6"
       ]
     ]
   },
   "4.5": {
-    "caption": "Only the stride-three row visits all eight banks in this window.",
+    "caption": "At base zero, stride three visits every bank once. Stride two repeats after four lanes.",
     "cells": [
       [
         "Lane",
@@ -220,7 +233,7 @@
     ]
   },
   "5.2": {
-    "caption": "Each column can be extended by adding three.",
+    "caption": "Each row stays in one residue class. The first runs from 8 to 11 to 14.",
     "cells": [
       [
         "Start",
@@ -538,6 +551,12 @@
         "1",
         "7",
         "7"
+      ],
+      [
+        "Total",
+        "",
+        "",
+        "17"
       ]
     ]
   },
@@ -705,7 +724,7 @@
     ]
   },
   "11.2": {
-    "caption": "A binary interview of depth four cannot distinguish twenty outcomes.",
+    "caption": "Two yes-or-no questions give at most four terminal answers.",
     "cells": [
       [
         "Depth",
@@ -814,7 +833,7 @@
     ]
   },
   "12.R": {
-    "caption": "A carry runs through three positions when adding one to seven.",
+    "caption": "Add one to seven starting at position zero. The last carry has weight eight, giving the binary output 1000.",
     "cells": [
       [
         "Position",
@@ -880,7 +899,7 @@
     ]
   },
   "13.R": {
-    "caption": "A collision before the common suffix would make the two final decisions identical.",
+    "caption": "A common suffix gives 0011 and 00011. A collision makes their required opposite verdicts impossible.",
     "cells": [
       [
         "Prefix",
@@ -907,6 +926,12 @@
         "Binary",
         "Floor log",
         "Digits"
+      ],
+      [
+        "1",
+        "1",
+        "0",
+        "1"
       ],
       [
         "7",
@@ -967,6 +992,41 @@
         "i",
         "j + i",
         "Reject"
+      ]
+    ]
+  },
+  "1.R": {
+    "caption": "One excludes the final row, where both signals fire.",
+    "cells": [
+      [
+        "A",
+        "B",
+        "A or B",
+        "One A B"
+      ],
+      [
+        "false",
+        "false",
+        "false",
+        "false"
+      ],
+      [
+        "true",
+        "false",
+        "true",
+        "true"
+      ],
+      [
+        "false",
+        "true",
+        "true",
+        "true"
+      ],
+      [
+        "true",
+        "true",
+        "true",
+        "false"
       ]
     ]
   }

@@ -7,7 +7,7 @@ CAP = {
     4: "In one period, the clock with residue 2 modulo 5 and the clock with residue 3 modulo 7 agree once, at 17.",
     5: "Adding an L-shaped border of seven cells changes a three-by-three square into a four-by-four square. Count the corner once.",
     6: "Choose the first bit and then the second. Every path produces a different mask and every two-bit mask has a path.",
-    7: "On two independent fair dice the eleven highlighted outcomes have at least one six. The corner belongs to both events.",
+    7: "Two independent fair dice give 36 ordered pairs. Row six and column six meet at one outcome. Both 36 − 25 and 6 + 6 − 1 give eleven hits.",
     8: "A strip of length four has five tilings by units and dominoes. Three begin with a unit and two begin with a domino.",
     9: "The requests (6,4) and (2,9) are incomparable. Their least common upper bound takes the larger entry in each coordinate.",
     10: "A direct road costs nine. The two legs through station 1 cost seven together. Labels d give lower bounds measured from station 0.",
@@ -68,6 +68,15 @@ def paint(p, n):
             for y in range(m):
                 p.rect(155+step*x,24+step*y,step-2,step-2,
                        RUST if x==y==m-1 else TEAL if max(x,y)==m-1 else LIGHT)
+        if n==7:
+            for i in range(6):
+                p.label((167+step*i,8),str(i+1),INK,12)
+                p.label((142,31+step*i),str(i+1),INK,12)
+                p.label((167+step*i,31+5*step),'×','#FFFFFF',14)
+                if i<5:
+                    p.label((167+step*5,31+step*i),'×','#FFFFFF',14)
+            p.label((86,127),'Die 1',INK,12)
+            p.label((384,75),'Die 2 →',INK,12)
         p.label((86,100),'3² + 7' if n==5 else '25 misses',INK,16)
         p.label((384,100),'4²' if n==5 else '11 hits',TEAL,16)
     elif n in (6,11):

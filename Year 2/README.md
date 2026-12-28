@@ -1,6 +1,6 @@
 # Year 2
 
-The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises.
+The six courses contain **130 lessons, 653 named proofs and 398 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises.
 
 [All books](../README.md) · [How to verify](https://aitobit.github.io/math-books/MathBooks/Verification/) · [Proof index](../Verification.md)
 
@@ -8,10 +8,10 @@ The six courses contain **89 lessons, 274 named proofs and 131 pages**. Each les
 
 - **Analysis on Manifolds** ([Verso page](https://aitobit.github.io/math-books/MathBooks/Manifolds/)) ([PDF](Semester%201/Manifolds.pdf)) ([Lean source](../MathBooks/Manifolds.lean))
 - **Abstract Algebra** ([Verso page](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/)) ([PDF](Semester%201/AbstractAlgebra.pdf)) ([Lean source](../MathBooks/AbstractAlgebra.lean))
-- **Probability** ([Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/)) ([PDF](Semester%201/FiniteProbability.pdf)) ([Lean source](../MathBooks/FiniteProbability.lean))
+- **Finite Probability** ([Verso page](https://aitobit.github.io/math-books/MathBooks/FiniteProbability/)) ([PDF](Semester%201/FiniteProbability.pdf)) ([Lean source](../MathBooks/FiniteProbability.lean))
 
 ### [Semester 2](Semester%202)
 
-- **Complex Analysis** ([Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/)) ([PDF](Semester%202/ComplexPlane.pdf)) ([Lean source](../MathBooks/ComplexPlane.lean))
+- **The Complex Plane** ([Verso page](https://aitobit.github.io/math-books/MathBooks/ComplexPlane/)) ([PDF](Semester%202/ComplexPlane.pdf)) ([Lean source](../MathBooks/ComplexPlane.lean))
 - **Numerical Linear Algebra** ([Verso page](https://aitobit.github.io/math-books/MathBooks/NumericalLinearAlgebra/)) ([PDF](Semester%202/NumericalLinearAlgebra.pdf)) ([Lean source](../MathBooks/NumericalLinearAlgebra.lean))
 - **Linear Optimization** ([Verso page](https://aitobit.github.io/math-books/MathBooks/LinearOptimization/)) ([PDF](Semester%202/LinearOptimization.pdf)) ([Lean source](../MathBooks/LinearOptimization.lean))

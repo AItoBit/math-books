@@ -1,26 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="520" height="191.70249" viewBox="0 0 520 191.70249">
-<rect width="100%" height="100%" fill="white"/>
-<defs>
-<clipPath id="clip_1">
-<path transform="matrix(1,0,0,-1,-46,622)" d="M46 430.29753H566V622H46Z" clip-rule="evenodd"/>
-</clipPath>
-<path id="font_2_17" d="M.5509949 .12600708V0H.057006837V.13699341L.27200318 .32107545C.31133018 .354421 .33865867 .38293458 .35398866 .4066162 .36932884 .43029786 .3769989 .45681254 .3769989 .48616029V.50016787C.3769989 .5268402 .36732994 .5468445 .34799195 .56018069 .32866416 .57352706 .30766807 .5802002 .28500367 .5802002 .2523295 .5802002 .22732544 .5705312 .20999146 .55119326 .19266765 .5318654 .18033855 .50886538 .17300415 .482193L.042007448 .53219607C.052668256 .5648702 .0688324 .5945384 .09049988 .62120059 .11216736 .6478729 .14033509 .66937258 .17500305 .68569949 .20967102 .70203658 .25100199 .7102051 .29899598 .7102051 .3496653 .7102051 .39266459 .70103457 .42799378 .6826935 .46333314 .6643626 .4903361 .6395213 .5090027 .60816958 .52766928 .576828 .53700259 .5408223 .53700259 .5001526 .53700259 .46013389 .52849838 .42462159 .51148989 .39361573 .49449159 .36260987 .47182719 .3339335 .4434967 .30758668 .41516624 .28125 .38433329 .25474549 .35099793 .22807312L.22099304 .12600708H.5509949Z"/>
-<path id="font_2_18" d="M.19700623 .421875H.2619934C.29932658 .421875 .3264923 .42905174 .3434906 .44340516 .36049906 .45776878 .3690033 .47564189 .3690033 .49702455V.5040283C.3690033 .52941897 .3606669 .5497945 .34399415 .565155 .32733155 .58051559 .30433146 .5881958 .2749939 .5881958 .2469991 .5881958 .22066753 .58102926 .19599915 .56669619 .17133077 .5523631 .15032959 .5318654 .1329956 .50520327L.039001466 .5932007C.056996664 .61653646 .07699585 .63687136 .09899902 .6542053 .1210022 .6715393 .14666748 .6852061 .17599488 .6952057 .20533245 .70520529 .24000041 .7102051 .27999879 .7102051 .32999674 .7102051 .37349449 .7025299 .41049195 .68717959 .4474996 .6718292 .47616578 .65030929 .49649049 .6226196 .5168254 .59493 .5269928 .56239828 .5269928 .5250244 .5269928 .48031617 .51382449 .4446157 .4874878 .41792298 .4611613 .39123027 .42999778 .37454734 .3939972 .36787416V.36187745C.42200218 .35720826 .44683839 .3477122 .46850587 .33338929 .49017335 .31906639 .5073395 .3002421 .5200043 .2769165 .53266909 .2535909 .53900149 .22593689 .53900149 .19395447 .53900149 .15263367 .52783206 .11648051 .50549319 .085494998 .48316447 .05450948 .4521637 .030517579 .41249085 .013519287 .37282817-.0034688314 .32666526-.011962891 .27400209-.011962891 .22666931-.011962891 .18666585-.00579834 .1539917 .0065307619 .12132772 .018870036 .09399414 .035369874 .07199097 .056030275 .049997968 .076700847 .031336469 .09869894 .01600647 .122024539L.1269989 .20802307C.1423289 .17935689 .1613261 .15585836 .18399048 .13752747 .20666504 .11919657 .2366689 .11003113 .27400209 .11003113 .30799867 .11003113 .33449809 .11868795 .35350038 .13600159 .37250266 .1533254 .38200379 .17631023 .38200379 .20495606V.21095276C.38200379 .23958843 .37117005 .26106773 .34950257 .27539063 .32783509 .28971354 .29799906 .296875 .2599945 .296875H.19700623V.421875Z"/>
-</defs>
-<g clip-path="url(#clip_1)">
-<path transform="matrix(1,0,0,-1,-46,622)" d="M49 438H563V615H49Z" fill="#f0f6f5" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,-46,622)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#506578" d="M190 570H418"/>
-<path transform="matrix(1,0,0,-1,-46,622)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#506578" d="M418 570V482"/>
-<path transform="matrix(1,0,0,-1,-46,622)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#506578" d="M418 482H190"/>
-<path transform="matrix(1,0,0,-1,-46,622)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#506578" d="M190 482V570"/>
-<path transform="matrix(1,0,0,-1,-46,622)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#ac421c" d="M418 570 190 482"/>
-<path transform="matrix(1,0,0,-1,-46,622)" d="M206 570C206 578.8366 198.8366 586 190 586 181.1634 586 174 578.8366 174 570 174 561.1634 181.1634 554 190 554 198.8366 554 206 561.1634 206 570" fill="#006b66" fill-rule="evenodd"/>
-<use data-text="2" xlink:href="#font_2_17" transform="matrix(11.5,0,0,-11.5,140.55,56)" fill="#ffffff"/>
-<path transform="matrix(1,0,0,-1,-46,622)" d="M434 570C434 578.8366 426.8366 586 418 586 409.1634 586 402 578.8366 402 570 402 561.1634 409.1634 554 418 554 426.8366 554 434 561.1634 434 570" fill="#006b66" fill-rule="evenodd"/>
-<use data-text="3" xlink:href="#font_2_18" transform="matrix(11.5,0,0,-11.5,368.55,56)" fill="#ffffff"/>
-<path transform="matrix(1,0,0,-1,-46,622)" d="M434 482C434 490.8366 426.8366 498 418 498 409.1634 498 402 490.8366 402 482 402 473.1634 409.1634 466 418 466 426.8366 466 434 473.1634 434 482" fill="#006b66" fill-rule="evenodd"/>
-<use data-text="2" xlink:href="#font_2_17" transform="matrix(11.5,0,0,-11.5,368.55,144)" fill="#ffffff"/>
-<path transform="matrix(1,0,0,-1,-46,622)" d="M206 482C206 490.8366 198.8366 498 190 498 181.1634 498 174 490.8366 174 482 174 473.1634 181.1634 466 190 466 198.8366 466 206 473.1634 206 482" fill="#006b66" fill-rule="evenodd"/>
-<use data-text="3" xlink:href="#font_2_18" transform="matrix(11.5,0,0,-11.5,140.55,144)" fill="#ffffff"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>A direct road costs nine. The two legs through station 1 cost seven together. Labels d give lower bounds measured from station 0.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<path d="M77.00 153.00L236.00 47.00" stroke="#006D68" stroke-width="2"/>
+<text x="156.5" y="90.0" font-family="sans-serif" font-size="16" fill="#006D68" font-weight="600" text-anchor="middle">3</text>
+<path d="M236.00 47.00L395.00 153.00" stroke="#006D68" stroke-width="2"/>
+<text x="315.5" y="90.0" font-family="sans-serif" font-size="16" fill="#006D68" font-weight="600" text-anchor="middle">4</text>
+<path d="M77.00 153.00L395.00 153.00" stroke="#B6432C" stroke-width="2"/>
+<text x="236.0" y="143.0" font-family="sans-serif" font-size="16" fill="#B6432C" font-weight="600" text-anchor="middle">9</text>
+<circle cx="77" cy="153" r="16" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="77" y="158" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">0</text>
+<text x="77" y="188" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">d = 0</text>
+<circle cx="236" cy="47" r="16" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="236" y="52" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
+<text x="236" y="82" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">d = 3</text>
+<circle cx="395" cy="153" r="16" stroke="#162F43" stroke-width="1.2" fill="#162F43"/>
+<text x="395" y="158" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">2</text>
+<text x="395" y="188" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">d = 7</text>
 </svg>

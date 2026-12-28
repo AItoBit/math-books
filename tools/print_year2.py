@@ -7,6 +7,9 @@ from functools import lru_cache
 from itertools import combinations
 from pathlib import Path
 import argparse
+import json
+from hashlib import sha256
+import algebra_figures as algebra
 import re
 
 from reportlab.pdfbase import pdfmetrics as fm
@@ -16,6 +19,8 @@ from reportlab.lib.colors import HexColor
 
 from year2 import DOC, HEADING, LINK, ROOT, SEMESTERS, THEOREM, inspect, read
 from year2_figures import diagram
+import complex_figures
+import complex_index
 
 W, H, L, R = 600, 840, 50, 550
 INK, MUTED, RULE, MIST = "#142D3A", "#405968", "#D6E1E3", "#F2F6F7"
@@ -101,6 +106,19 @@ def codebox(c, top, text, scale, accent):
 
 def draw_group(c, y, group, scale, accent):
     for kind, body in group:
+        if kind == "algebra-figure":
+            if c:
+                c.saveState()
+                c.translate(L+38, y-191)
+                c.scale(.9, .9)
+                algebra.draw(c, body)
+                c.restoreState()
+            y = paragraph(c, L+16, y-199, f"Figure {body}. {algebra.FIGURES[body]}",
+                          "ui", 10.6, R-L-32, 13, MUTED) - 13
+            continue
+        if kind == "figure":
+            y = complex_figures.print_figure(c, y, body, paragraph, label)
+            continue
         if kind == "code":
             y = codebox(c, y, body, scale, accent)
             continue
@@ -188,12 +206,90 @@ def bookmark(c, key, heading):
     c.addOutlineEntry(heading, key)
 
 
+def algebra_index(c, title, accent, entries, at, first, start):
+    """Provide an entry point by topic, then link each declaration to its proof."""
+    bookmark(c, "index", "Subject index and verification")
+    nav(c, title, start, accent)
+    label(c, L, 744, "Subject index and verification", "title", 25)
+    y = paragraph(c, L, 721, "Choose a topic to return to its lesson. The following two pages "
+                  "link each Lean name to the statement, argument and formal proof on its printed page.",
+                  "text", 11.6, R-L, 16)
+    topics = [("Action and stabilizer", 7), ("Affine map", 15), ("Bézout certificate", 9),
+              ("Cancellation", 1), ("Character", 17), ("Chinese remainder theorem", 9),
+              ("Coboundary", 16), ("Cohomology class", 16), ("Conjugation of pairs", 12),
+              ("Coset", 5), ("Crossed homomorphism", 15), ("Determinant", 18),
+              ("Exactness", 14), ("Fibre", 5), ("First isomorphism theorem", 6),
+              ("Fixed point", 12), ("Group", 1), ("Homomorphism", 4), ("Horner evaluation", 10),
+              ("Ideal of integers", 8), ("Inverse of a pair", 11), ("Kernel", 4),
+              ("Matrix representation", 17), ("Norm", 11), ("Normal subgroup", 4), ("Orbit", 7),
+              ("Projection", 13), ("Quotient", 6), ("Shear", 17), ("Subgroup test", 3),
+              ("Trace", 17), ("Vanishing criterion", 16)]
+    for j, (subject, lesson) in enumerate(topics):
+        x, top = L + (j // 16)*260, y-26-19*(j % 16)
+        label(c, x, top, subject, "ui", 11.5)
+        label(c, x+232, top, str(first[lesson-1]), "bold", 11, accent, "right")
+        c.linkRect("", f"s{lesson}", (x, top-4, x+235, top+13), thickness=0)
+    label(c, L, 320, "Check the proofs", "title", 19)
+    y = paragraph(c, L, 304, f"All {len(entries)} named results use Lean 4.36.0 and Std. "
+                  "Run the following commands at the repository root. The second compares the six "
+                  "second-year modules with Verification.md. Only --update rewrites that report.",
+                  "text", 11.5, R-L, 15.5)
+    y = codebox(c, y-7, "lake build MathBooks.AbstractAlgebra\npython tools/year2.py", 1, accent)
+    y = paragraph(c, L, y, "To check just this volume, download the standalone project below. "
+                  "Its Audit.lean queries every theorem. The kernel replay checks the formal terms. "
+                  "The English arguments and figures require separate mathematical review.",
+                  "text", 11.5, R-L, 15.5)
+    for j, (name, url) in enumerate([
+        ("Lean project", "https://aitobit.github.io/math-books/verification/AbstractAlgebra/AbstractAlgebra.zip"),
+        ("Proof dependencies", "https://aitobit.github.io/math-books/verification/AbstractAlgebra/"),
+        ("Read by lesson", "https://aitobit.github.io/math-books/read/abstract-algebra/")]):
+        x = L + 175*j
+        label(c, x, 111, name, "bold", 11, accent)
+        c.linkURL(url, (x, 106, x+140, 126), relative=0)
+    pairs = sorted(at.items(), key=lambda item: item[0].lower())
+    mid = (len(pairs)+1)//2
+    for i, batch in enumerate((pairs[:mid], pairs[mid:])):
+        key = f"proofs{i}"
+        heading = f"Proofs   /   {batch[0][0]} – {batch[-1][0]}"
+        label(c, L+255*i, 72, heading, "bold", 10.2, accent)
+        c.linkRect("", key, (L+255*i, 65, L+255*i+242, 87), thickness=0)
+    for i, batch in enumerate((pairs[:mid], pairs[mid:])):
+        c.showPage()
+        bookmark(c, f"proofs{i}", f"Proof index {i+1}")
+        nav(c, title, start+i+1, accent)
+        label(c, L, 743, "Proof index", "title", 25)
+        label(c, R, 744, f"{i+1}   /   2", "bold", 12, accent, "right")
+        label(c, L, 711, "Select a declaration to see the full proof and its hypotheses.", "ui", 12)
+        rows = (len(batch)+1)//2
+        for n, (name, pg) in enumerate(batch):
+            x, top = L + (n//rows)*258, 672 - 21.3*(n%rows)
+            label(c, x, top, name, "code", min(10, 202/width(name, "code", 1)))
+            label(c, x+230, top, str(pg), "bold", 11, accent, "right")
+            c.linkRect("", f"p{pg}", (x, top-5, x+232, top+14), thickness=0)
+        label(c, L, 66, f"Go to proof index {2-i}", "bold", 11, accent)
+        c.linkRect("", f"proofs{1-i}", (L, 62, L+176, 79), thickness=0)
+    c.showPage()
+
+
 def print_book(module, preview=False):
+    if module == "LinearOptimization":
+        from print_optimization import print_book as print_optimization
+        return print_optimization(preview)
+    if module == "Manifolds":
+        raise ValueError("Run book.py in Year 2/Semester 1/manifolds for the combined course")
+    if module == "FiniteProbability":
+        import sys
+        from print_finite import render
+        return render(sys.modules[__name__], preview)
     semester = SEMESTERS[module]
     src = read(module)
     entries = inspect(module, src)
     title, intro, lessons = sections(src)
     accent = ACCENTS[list(SEMESTERS).index(module)]
+    if module == "AbstractAlgebra":
+        fm.registerFont(TTFont("SansB", fm.getFont("bold").face.filename))
+        for i in algebra.FIGURES:
+            lessons[i-1][2].insert(0, [("algebra-figure", i)])
     directory = ROOT / f"Year 2/Semester {semester}"
     path = directory / (module + ".pdf")
     c = Canvas(str(path), pagesize=(W, H), invariant=1, pageCompression=1)
@@ -224,6 +320,8 @@ def print_book(module, preview=False):
     c.showPage()
     pages, first, at = [], [], {}
     for i, (heading, scope, groups) in enumerate(lessons, 1):
+        if module == "ComplexPlane" and i in complex_figures.NOTES:
+            groups.insert(0, [("figure", i)])
         first.append(3 + len(pages))
         for j, (blocks, factor) in enumerate(paginate(scope, groups, accent)):
             for block in blocks:
@@ -233,19 +331,24 @@ def print_book(module, preview=False):
                             at[name] = 3 + len(pages)
             pages.append((i, j, heading, scope, blocks, factor))
     assert set(at) == {e.name for e in entries}
-    end = 3 + len(pages)
+    last = 3 + len(pages) + int(module == "ComplexPlane")
+    algebra_book = module == "AbstractAlgebra"
+    end = last + 2 if algebra_book else last
     bookmark(c, "contents", "Contents and reading routes")
     nav(c, title, 2, accent)
     label(c, L, 742, "Contents and reading routes", "title", 26)
+    if module == "ComplexPlane":
+        label(c, R, 744, "Subject index  ›", "bold", 11, accent, "right")
+        c.linkRect("", "topics", (R-97, 736, R, 762), thickness=0)
     y = 714
     for p in intro.split("\n\n"):
         y = paragraph(c, L, y, p, "text", 11.6, R-L, 15.6) - 7
     y -= 18
     step = min(31, (y-67) / (len(lessons)+1))
-    if step < 20:
+    if step < (17 if module == "ComplexPlane" else 20):
         raise ValueError(f"{module}: shorten the introduction")
     for i, ((heading, _, _), pg) in enumerate(zip(lessons + [("Verification and proof index", "", [])],
-                                                  first + [end]), 1):
+                                                  first + [last]), 1):
         key = f"s{i}" if i <= len(lessons) else "index"
         c.line(L, y+step-8, R, y+step-8)
         label(c, L, y, f"{i:02}" if key != "index" else "A", "bold", 11, accent)
@@ -267,29 +370,37 @@ def print_book(module, preview=False):
         for group in blocks:
             y = draw_group(c, y, group, factor, accent)
         c.showPage()
-    bookmark(c, "index", "Verification and proof index")
-    nav(c, title, end, accent)
-    label(c, L, 745, "Verification and proof index", "title", 26)
-    y = paragraph(c, L, 722,
-                  f"The {len(entries)} statements below correspond to named theorems. Select a name to go "
-                  "to its proof. To check the entire book, run these commands from the repository root.",
-                  "text", 11.6, R-L, 15.5)
-    y = codebox(c, y-9, f"lake build MathBooks.{module}\npython tools/year2.py", 1, accent)
-    y = paragraph(c, L, y, "Lean 4.36.0 checks the declarations, including the worked examples and solutions. "
-                  "The second command checks the project and reports which foundational axioms each "
-                  "proof uses in Verification.md. The prose and diagrams explain the proofs. Lean "
-                  "checks the formal statements in their stated domains.", "text", 11.6, R-L, 15.5)
-    y -= 30
-    rows = (len(entries) + 1) // 2
-    step = min((y-69)/rows, 23)
-    assert step > 14
-    for n, (name, pg) in enumerate(sorted(at.items(), key=lambda item: item[0].lower())):
-        x = L + (n//rows) * 261
-        top = y - step * (n % rows)
-        label(c, x, top, name, "code", min(9.4, 208 / width(name, "code", 1)))
-        label(c, x+237, top, str(pg), "bold", 10.4, accent, "right")
-        c.linkRect("", f"p{pg}", (x, top-4, x+239, top+step-4), thickness=0)
-    c.showPage()
+    if algebra_book:
+        algebra_index(c, title, accent, entries, at, first, last)
+    else:
+        if module == "ComplexPlane":
+            bookmark(c, "topics", "Subject index and notation")
+            nav(c, title, end - 1, accent)
+            complex_index.print_topics(c, at, label, paragraph, accent)
+            c.showPage()
+        bookmark(c, "index", "Verification and proof index")
+        nav(c, title, end, accent)
+        label(c, L, 745, "Verification and proof index", "title", 26)
+        y = paragraph(c, L, 722,
+                      f"The {len(entries)} statements below correspond to named theorems. Select a name to go "
+                      "to its proof. To check the entire book, run these commands from the repository root.",
+                      "text", 11.6, R-L, 15.5)
+        y = codebox(c, y-9, f"lake build MathBooks.{module}\npython tools/year2.py", 1, accent)
+        y = paragraph(c, L, y, "Lean 4.36.0 checks the declarations, including the worked examples and solutions. "
+                      "The second command checks the project and reports which foundational axioms each "
+                      "proof uses in Verification.md. The prose and diagrams explain the proofs. Lean "
+                      "checks the formal statements in their stated domains.", "text", 11.6, R-L, 15.5)
+        y -= 30
+        rows = (len(entries) + 1) // 2
+        step = min((y-69)/rows, 23)
+        assert step > (12 if module == "ComplexPlane" else 14)
+        for n, (name, pg) in enumerate(sorted(at.items(), key=lambda item: item[0].lower())):
+            x = L + (n//rows) * 261
+            top = y - step * (n % rows)
+            label(c, x, top, name, "code", min(9.4, 208 / width(name, "code", 1)))
+            label(c, x+237, top, str(pg), "bold", 10.4, accent, "right")
+            c.linkRect("", f"p{pg}", (x, top-4, x+239, top+step-4), thickness=0)
+        c.showPage()
     c.save()
     print(module, end, "pages,", len(entries), "proofs", first)
     if not preview:
@@ -299,11 +410,17 @@ def print_book(module, preview=False):
         src = re.sub(r"^# .+\n", lambda m: m[0] + "\n" + link("Open book", 1)
                      + " · " + link("Reading routes", 2) + "\n", src, count=1, flags=re.M)
         src = HEADING.sub(lambda h: h[0] + "\n\n" + link(f"Page {first[int(h[1])-1]}", first[int(h[1])-1]), src)
-        src = re.sub(r"\nend MathBooks\.", "\n/-!\n" + link("Verification and proof index", end)
+        src = re.sub(r"\nend MathBooks\.", "\n/-!\n" + link("Verification and proof index", last)
                      + "\n-/\n\nend MathBooks.", src)
         src = re.sub(r"\n/-!\s*-/\n", "\n", src)
         src = re.sub(r"\n{3,}", "\n\n", src)
         (ROOT / "MathBooks" / (module+".lean")).write_text(src, encoding="utf-8", newline="\n")
+        if algebra_book:
+            metadata = dict(pages=end, chapters=first, proofs=at, verification=last,
+                            figures=algebra.FIGURES, sourceHash=sha256(src.encode()).hexdigest(),
+                            pdfHash=sha256(path.read_bytes()).hexdigest())
+            (algebra.ART / "edition.json").write_text(json.dumps(metadata, indent=2,
+                ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -313,6 +430,8 @@ if __name__ == "__main__":
     parser.add_argument("modules", nargs="*")
     args = parser.parse_args()
     for name, font in FONTS.items():
+        if name == "title" and not (args.fonts / (font+".ttf")).exists():
+            font = FONTS["text"]
         fm.registerFont(TTFont(name, str(args.fonts / (font + ".ttf"))))
-    for module in args.modules or SEMESTERS:
+    for module in args.modules or [m for m in SEMESTERS if m != "Manifolds"]:
         print_book(module, args.preview)

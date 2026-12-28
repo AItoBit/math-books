@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
+<title>Each pair of columns contains 00, 01, 10 and 11. The row with three failures occurs once among four equally likely rows.</title>
+<rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
+<text x="80" y="32" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">First bit</text>
+<text x="175" y="32" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">Second bit</text>
+<text x="284" y="32" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">Parity</text>
+<text x="393" y="32" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">Mass</text>
+<rect x="28" y="47" width="416" height="30" fill="#CFE8E2"/>
+<text x="80" y="67" font-family="sans-serif" font-size="15" fill="#006D68" font-weight="600" text-anchor="middle">0</text>
+<text x="175" y="67" font-family="sans-serif" font-size="15" fill="#006D68" font-weight="600" text-anchor="middle">0</text>
+<text x="284" y="67" font-family="sans-serif" font-size="15" fill="#006D68" font-weight="600" text-anchor="middle">0</text>
+<text x="393" y="67" font-family="sans-serif" font-size="15" fill="#006D68" font-weight="600" text-anchor="middle">1/4</text>
+<path d="M28.00 77.00L444.00 77.00" stroke="#C4D7DC" stroke-width="0.8"/>
+<text x="80" y="102" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<text x="175" y="102" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<text x="284" y="102" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<text x="393" y="102" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">1/4</text>
+<path d="M28.00 112.00L444.00 112.00" stroke="#C4D7DC" stroke-width="0.8"/>
+<text x="80" y="137" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<text x="175" y="137" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<text x="284" y="137" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<text x="393" y="137" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">1/4</text>
+<path d="M28.00 147.00L444.00 147.00" stroke="#C4D7DC" stroke-width="0.8"/>
+<text x="80" y="172" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<text x="175" y="172" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">1</text>
+<text x="284" y="172" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
+<text x="393" y="172" font-family="sans-serif" font-size="15" fill="#162F43" font-weight="600" text-anchor="middle">1/4</text>
+<path d="M28.00 182.00L444.00 182.00" stroke="#C4D7DC" stroke-width="0.8"/>
+</svg>

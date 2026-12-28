@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
-<title>One counting path. A filled dot includes the arrival at its time. From time 2 to time 6, the increment counts arrivals strictly after 2 and up to and including 6.</title>
+<title>Count arrivals in (2, 6]. A filled point gives the value at a jump. Can this single record tell us the waiting time until the next arrival?</title>
 <rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
 <rect x="138" y="21" width="184" height="159" fill="#DDEDEB"/>
 <path d="M46.00 180.00L46.00 20.00" stroke="#162F43" stroke-width="1.2"/>
@@ -13,6 +13,8 @@
 <text x="322" y="197" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">6</text>
 <text x="368" y="197" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">7</text>
 <text x="414" y="197" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">8</text>
+<path d="M138.00 180.00L138.00 124.00" stroke="#B6432C" stroke-width="1"/>
+<path d="M322.00 180.00L322.00 40.00" stroke="#B6432C" stroke-width="1"/>
 <text x="31" y="184" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">0</text>
 <path d="M46.00 180.00L92.00 180.00" stroke="#006D68" stroke-width="2.4"/>
 <circle cx="46" cy="180" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
@@ -36,5 +38,7 @@
 <text x="31" y="44" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">5</text>
 <path d="M322.00 40.00L441.60 40.00" stroke="#006D68" stroke-width="2.4"/>
 <circle cx="322" cy="40" r="3.5" stroke="#006D68" stroke-width="1.2" fill="#006D68"/>
-<text x="227" y="42" font-family="sans-serif" font-size="14" fill="#B6432C" font-weight="600" text-anchor="middle">N(6) − N(2) = 3</text>
+<text x="93" y="118" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">N(2) = 2</text>
+<text x="376" y="31" font-family="sans-serif" font-size="12" fill="#B6432C" font-weight="600" text-anchor="middle">N(6) = 5</text>
+<text x="219" y="40" font-family="sans-serif" font-size="15" fill="#B6432C" font-weight="600" text-anchor="middle">5 − 2 = 3</text>
 </svg>

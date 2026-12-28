@@ -211,9 +211,9 @@ _COVERS = {
     ),
     "StochasticProcesses": (
         "Stochastic Processes",
-        "A stream of arrivals can be studied through the gaps between events or the "
-        "number seen by a given time. Compare Poisson processes, renewals and Markov "
-        "chains before exploring stopping rules and Brownian bridges.",
+        "How long will the next customer wait? Follow arrivals, service and workload "
+        "through ten chapters. Derive conditional Poisson counts, compare queues, "
+        "and find when a Brownian bridge has the greatest variance.",
     ),
 }
 

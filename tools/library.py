@@ -185,7 +185,7 @@ def resources(b, chapter=0):
         if chapter:
             links.append(f'<a href="Chapter.lean" download="Lesson{chapter}.lean">Lean through lesson {chapter}</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.zip">Lean project</a>')
-    elif m in {"ComplexPlane", "MeasureIntegration", "TopologySeminar"}:
+    elif m in {"ComplexPlane", "MeasureIntegration", "TopologySeminar", "StochasticProcesses"}:
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
         links.append(f'<a href="{root}verification/{m}/{m}.lean" download>Download book .lean</a>')
@@ -321,6 +321,9 @@ def read_chapter(b, i, fragment):
     if b["year"] == 4 and m in {
                                  "SmoothManifolds", "StochasticProcesses"} and i == 1:
         prose = f'<figure><img src="../../../books/{m}.svg" alt="{escape(b["short"])} diagram"></figure>'+prose
+    if m == "StochasticProcesses":
+        from stochastic_site import illustrate
+        prose = illustrate(prose, i)
     if m == "LinearAlgebra":
         from linear_site import reading_links
         prose = reading_links(prose, i)
@@ -437,6 +440,9 @@ def build(out: Path, books: dict):
             target = here / str(i) / "index.html"
             write(target, read_chapter(b, i, section))
             pages.append(target)
+        if module == "StochasticProcesses":
+            from stochastic_site import stage
+            LinkCheck(stage(out, b))
         dest = here / (module + ".epub")
         write_epub(dest, out, module, b["title"], intro, list(zip(b["chapters"], chapters)), image)
         with ZipFile(dest) as z:

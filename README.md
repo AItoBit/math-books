@@ -97,6 +97,8 @@ In [Numerical Analysis](https://aitobit.github.io/math-books/read/numerical/), f
 
 [Smooth Manifolds](https://aitobit.github.io/math-books/read/smooth-manifolds/) follows the velocity of a curve through 22 chapters on charts, flows, forms and symmetry. The [declaration index](https://aitobit.github.io/math-books/verification/SmoothManifolds/) distinguishes 117 proofs from 19 definitions and constructions. Each chapter pairs an English argument with its complete Lean source.
 
+[Stochastic Processes](https://aitobit.github.io/math-books/read/stochastic-processes/) follows arrivals, service and waiting through ten chapters. The [proof index](https://aitobit.github.io/math-books/verification/StochasticProcesses/) links 106 named results and 13 definitions to their source lines and axiom dependencies. See the page reviews of [Stochastic Processes](reviews/Stochastic-Processes-39.md) and [Discrete Mathematics](reviews/Discrete-Mathematics-213.md) for the editions reviewed and their original pagination.
+
 [Semester 1](Year%204/Semester%201)
 
 ### [Semester 2](Year%204/Semester%202)
@@ -120,7 +122,7 @@ The second edition of [Nonlinear Dynamics and Chaos](https://aitobit.github.io/m
 
 The [Verso library](MathBooks.lean) contains 34 books and practice volumes. The [chapter index](CHAPTERS.md) links each chapter to its reader and Lean source. The four Year 4 volumes with offline study projects pair each numbered result with an English argument and a checked Lean declaration. The [semester directory](Year%204/Semester%202) contains the detailed evidence and chapter links.
 
-The five additional Year 4 courses include 339 named proofs and 53 supporting declarations. Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
+For the five additional Year 4 courses, see the [chapter index](CHAPTERS.md) and [declaration reports](https://aitobit.github.io/math-books/year4-axioms.json). Each chapter pairs an English explanation with the executable Lean code. The scope notes describe any extra assumptions and special cases.
 
 ## Build the web edition
 

@@ -1,0 +1,78 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=560pt,paperheight=770pt,hmargin=58pt,top=60pt,bottom=57pt,headheight=16pt,headsep=18pt,footskip=31pt]{geometry}
+\usepackage{fontspec,graphicx,xcolor,fancyhdr,needspace,tikz}
+\usepackage[unicode,hidelinks,pdftitle={Linear Algebra · A1 study edition},pdfsubject={Linear algebra with Lean 4},pdfauthor={AItoBit / Math Books}]{hyperref}
+\usepackage{bookmark}
+\setmainfont{DejaVu Serif}[Ligatures=NoCommon]
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Ligatures=NoCommon,RawFeature={-tlig}]
+\newfontfamily\mathtext{Noto Sans Math}
+\newfontfamily\extra{Noto Sans Symbols2}
+\newfontfamily\orth{Noto Sans Canadian Aboriginal}
+\definecolor{ink}{HTML}{142E40}
+\definecolor{muted}{HTML}{415F70}
+\definecolor{teal}{HTML}{006965}
+\definecolor{rust}{HTML}{9C432C}
+\definecolor{sea}{HTML}{7BE0C9}
+\definecolor{coral}{HTML}{FF9877}
+\definecolor{mist}{HTML}{CBDEDD}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\running}{Study edition}
+\newcommand{\toclink}{toc1}
+\fancyhead[L]{{\sffamily\bfseries\fontsize{8.2}{10}\selectfont\color{teal}\hyperlink{\toclink}{A1 \enspace / \enspace LINEAR ALGEBRA}}}
+\fancyhead[R]{{\sffamily\fontsize{8.6}{10}\selectfont\color{muted}\running}}
+\fancyfoot[L]{{\sffamily\fontsize{8}{10}\selectfont\color{teal}\hyperlink{\toclink}{Contents}\enspace\textcolor{mist}{|}\enspace\hyperlink{guide}{Study guide}}}
+\fancyfoot[R]{{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{ink}\thepage}}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\fontsize{8.8}{11}\selectfont\color{teal}#1\par}}
+\newcommand{\bigtitle}[1]{{\fontsize{22}{26}\selectfont\raggedright\color{ink}#1\par}\vskip 6pt}
+\newcommand{\subhead}[1]{\par\Needspace{73pt}\vskip 6pt{\raggedright\sffamily\bfseries\fontsize{12.8}{16}\selectfont\color{teal}#1\par}\nopagebreak}
+\newcommand{\lead}[2]{{\sffamily\bfseries\color{#1}#2}\enspace}
+\newcommand{\entry}[2]{\noindent\hyperlink{ch#1}{\makebox[30pt][l]{\color{teal}\sffamily\bfseries #1}#2\hfill\makebox[25pt][r]{\sffamily\pageref*{ch#1}}}\par}
+\newcommand{\code}[1]{\par\Needspace{#1pt}\begingroup\color{ink}\ttfamily\fontsize{8.5}{11.6}\selectfont\parskip=0pt\vskip 3pt}
+\newsavebox{\sourceline}
+\newcommand{\lineofcode}[1]{\sbox{\sourceline}{\strut #1}%
+\noindent\hbox to \linewidth{\color{teal}\vrule width 1.2pt height 8.6pt depth 3pt\hskip 7pt\color{ink}%
+\ifdim\wd\sourceline>435pt\resizebox{435pt}{!}{\usebox{\sourceline}}\else\usebox{\sourceline}\fi\hss}\par}
+\newcommand{\finishcode}{\par\endgroup\vskip 2pt}
+\newcommand{\fig}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}\hypertarget{fig#1}{}\centering
+  \includegraphics[width=.815\linewidth]{fig-#1.pdf}\par\vskip 5pt
+  \begin{minipage}{.9\linewidth}\raggedright\sffamily\fontsize{9.3}{12.7}\selectfont
+  \color{muted}\textcolor{teal}{\bfseries Figure #1.} #2\end{minipage}\end{minipage}\par\smallskip}
+\raggedbottom
+\emergencystretch=3em
+\clubpenalty=9000 \widowpenalty=9000
+\parindent=0pt
+\parskip=5.62pt
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1pt,y=1pt]
+  \fill[ink] (0,0) rectangle (560,770);
+  \draw[sea,line width=1pt] (58,678) -- (502,678);
+  \node[anchor=west,text=sea,inner sep=0pt] at (58,705) {\sffamily\bfseries A1 \quad / \quad UNDERGRADUATE MATHEMATICS};
+  \node[anchor=west,text=white,inner sep=0pt] at (54,595) {\fontsize{54}{64}\selectfont Linear Algebra};
+  \node[anchor=west,text=mist,inner sep=0pt] at (58,531) {\sffamily\fontsize{16}{22}\selectfont A study edition with Lean 4};
+  \begin{scope}
+    \clip (0,109) rectangle (560,490);
+    \foreach \i in {-8,-7,...,8}{
+       \draw[sea,opacity=.32,line width=.7pt] (274+55*\i-125,303+14*\i-265) -- (274+55*\i+125,303+14*\i+265);
+       \draw[sea,opacity=.32,line width=.7pt] (274+25*\i-330,303+53*\i-84) -- (274+25*\i+330,303+53*\i+84);
+    }
+    \fill[sea,opacity=.12] (194,236)--(359,278)--(434,437)--(269,395)--cycle;
+    \draw[sea,line width=1pt] (269,395)--(434,437)--(359,278);
+    \draw[coral,line width=3.2pt,->,>=stealth] (194,236)--(359,278);
+    \draw[sea,line width=3.2pt,->,>=stealth] (194,236)--(269,395);
+    \draw[white,line width=1.8pt,->,>=stealth] (194,236)--(434,437);
+    \fill[white] (194,236) circle (3.7pt);
+  \end{scope}
+  \node[anchor=west,text=white,inner sep=0pt] at (58,62) {\sffamily\bfseries AItoBit \quad / \quad Math Books};
+  \node[anchor=east,text=sea,inner sep=0pt] at (502,62) {\sffamily WORKING EDITION};
+\end{tikzpicture}
+\null\clearpage
+\hypertarget{guide}{}\bookmark[dest=guide,level=0]{Study guide}
+\tagline{HOW TO USE THIS EDITION}
+\bigtitle{From an equation to a proof}
+\fontsize{10.95}{15.15}\selectfont
+\input{course.tex}
+\end{document}

@@ -6,6 +6,8 @@ Search the library by book or chapter and filter by year. Choose a title for its
 
 Select a **book title** below to open its Verso page. Study mode in Years 3 and 4 includes hints, worked solutions and downloadable proofs.
 
+[Historical and study editions](editorial/) include a parallel German, Spanish and English reading of Cantor and a separate 560-page study edition of Linear Algebra with a Spanish companion. Both are under review.
+
 ## [Year 1](Year%201)
 
 [Linear Algebra](https://aitobit.github.io/math-books/read/linear-algebra/) includes 120 chapters, 72 workshops, 80 practice labs and 804 exercises with hints and solutions. Each chapter offers a Lean file with the imports and earlier results needed to run it in the pinned Mathlib environment. Explore the [proof index](https://aitobit.github.io/math-books/verification/LinearAlgebra/) for the Lean declarations and their dependencies. See the [reading guide](Year%201/Semester%201/linear-algebra/README.md) for worked examples and scope notes.

@@ -102,11 +102,14 @@ def verso_sources(root):
     lean, toml = (original[p].decode("utf-8") for p in (index, config))
     generated = {}
     imports, entries, titles = [], [], []
-    for book in books:
-        code = book["module"]
-        module = f"MathBooks.Research.{code}"
-        data = (root / FOLDER / code / f"{code}.lean").read_bytes()
-        target = root / "MathBooks/Research" / f"{code}.lean"
+    modules = [(f"MathBooks.Research.{b['module']}", b["title"]+" · Draft",
+                root / FOLDER / b["module"] / (b["module"]+".lean")) for b in books]
+    # Keep the canonical historical text beside its witnesses and print edition.
+    modules.append(("MathBooks.CantorDiagonal", "Georg Cantor · The missing row",
+                    root / "editorial/historical/cantor1891/Diagonal.lean"))
+    for module, title, manuscript in modules:
+        data = manuscript.read_bytes()
+        target = root.joinpath(*module.split(".")).with_suffix(".lean")
         if target.exists():
             if target.read_bytes() != data:
                 raise ValueError(f"Conflicting sources for {module}")
@@ -115,7 +118,7 @@ def verso_sources(root):
         if f"import {module}\n" not in lean:
             imports.append(f"import {module}\n")
         if f'[modules."{module}"]' not in toml:
-            titles.append(f'[modules."{module}"]\ntitle = '+json.dumps(book["title"]+" · Draft", ensure_ascii=False))
+            titles.append(f'[modules."{module}"]\ntitle = '+json.dumps(title, ensure_ascii=False))
             entries.append(f'  "{module}",\n')
     anchor = '"MathBooks" = [\n'
     if toml.count(anchor) != 1:

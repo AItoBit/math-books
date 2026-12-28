@@ -1,0 +1,12 @@
+{
+  "A1": {
+    "state": "Mathematical review",
+    "next": "Review the other 118 chapters against the formal statements. Recheck the four Chapter 17 edits in print.",
+    "review": "linear-review.md"
+  },
+  "H-CANTOR": {
+    "state": "Formalizing",
+    "next": "Inspect the Lean audit and confirm the transcription, attribution and distribution terms before release.",
+    "review": "cantor-review.md"
+  }
+}

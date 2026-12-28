@@ -18,7 +18,7 @@ _COVERS = {
         "Linear Algebra",
         "How many unknowns can five equations determine? Start with row operations, "
         "then use kernels and rank to explain the answer. Follow seven reading routes "
-        "through 120 chapters, 72 workshops, 80 practice labs and 629 exercises with hints, solutions "
+        "through 120 chapters, 72 workshops, 80 practice labs and 804 exercises with hints, solutions "
         "and Lean 4 proofs.",
     ),
     "RealAnalysis": (
@@ -118,10 +118,11 @@ _COVERS = {
         "uniform estimates that make one radius work everywhere.",
     ),
     "Loops": (
-        "Loops and Coverings",
-        "Count the turns of a loop, lift a path to another space and build a surface "
-        "by identifying edges of a square. These constructions relate the geometry "
-        "of covering spaces to subgroups of the fundamental group.",
+        "Loops, Surfaces and Coverings",
+        "How can two walks finish at the same point yet differ by a full turn? "
+        "Lift a loop to the line, sew a square into a torus and use two winding "
+        "numbers to classify its loops. Each chapter pairs a diagram with worked "
+        "problems and Lean proofs.",
     ),
     "Equations": (
         "Differential Equations",
@@ -179,9 +180,9 @@ _COVERS = {
     ),
     "SamplingTechniques": (
         "Sampling Techniques",
-        "Choosing a sample determines which observations carry the most weight. "
-        "Compare simple random, stratified and cluster designs, calculate the variance of "
-        "estimators and examine how nonresponse can distort an estimate.",
+        "Three farms, two visits and a question about uncertainty. Derive the finite population "
+        "correction, plan fieldwork and adjust for missing responses. The final chapter shows "
+        "how to estimate variance from one sample and when that is impossible.",
     ),
     "TopologySeminar": (
         "Topology Proof Seminar",

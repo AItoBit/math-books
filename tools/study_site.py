@@ -33,6 +33,8 @@ def stage_courses(out, data):
             different = {k: data["axioms"].get(k) for k in sorted(expected.keys() | data["axioms"].keys())
                          if expected.get(k) != data["axioms"].get(k)}
             raise ValueError(f"The study reader has stale axiom reports. Lean returned {different}")
+        if json.loads(archive.read("Year3/Loops-constructions.json")) != data["constructions"]:
+            raise ValueError("Refresh the Loops constructions in the study project")
         for m in books:
             file = "MathBooks/" + m + ".lean"
             raw = archive.read("Year3/" + file)
@@ -71,6 +73,11 @@ def stage_courses(out, data):
                 sha256(source.encode()).hexdigest() != route["source"] or
                 len(route["chapters"]) != len(chapters)):
             raise ValueError(f"Regenerate {m} with tools/print_courses.py")
+        if m == "Loops":
+            for key, group in (("theorems", "names"), ("constructions", "constructions")):
+                listed = [n for c in chapters for n in c[group]]
+                if list(route[key]) != listed or not all(1 < p < route["index"] for p in route[key].values()):
+                    raise ValueError("Refresh the Loops declaration map")
         shutil.copyfile(pdf, out / "books" / pdf.name)
         diagrams = plates(m)
         for key, _, _ in diagrams.values():
@@ -105,8 +112,8 @@ def stage_courses(out, data):
             for n in ch["names"]:
                 deps = data["axioms"]["MathBooks."+m+"."+n]
                 lookup = ""
-                if "declarations" in route:
-                    print_page = route["declarations"][n]
+                if "declarations" in route or m == "Loops":
+                    print_page = route["theorems" if m == "Loops" else "declarations"][n]
                     lookup = (f' · <a href="../books/{m}.pdf#page={print_page}">p. {print_page}</a>'
                               f' · <a href="https://github.com/AItoBit/math-books/blob/main/MathBooks/{m}.lean#L{lines[n]}">Lean L{lines[n]}</a>')
                 page.append(f'<dt id="{m}-{escape(n)}"><code>{escape(n)}</code>{lookup}</dt>'
@@ -126,6 +133,12 @@ def stage_courses(out, data):
                 key, title, desc = diagrams[i]
                 resources += (f'<figure class="study-figure"><img src="books/{key}.svg" '
                               f'alt="{escape(title)}"><figcaption>{escape(desc)}</figcaption></figure>')
+            if ch.get("constructions"):
+                page.append("<h4>Constructions checked separately</h4><dl>")
+                for name in ch["constructions"]:
+                    deps = data["constructions"]["MathBooks.Loops." + name]
+                    page.append(f'<dt><code>{escape(name)}</code></dt><dd>{", ".join(deps) or "None"}</dd>')
+                page.append("</dl>")
             return match[0] + "<!-- year3:start -->" + resources + "<!-- year3:end -->"
 
         html,count = re.subn(r"</h2>", annotate, html)

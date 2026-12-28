@@ -14,6 +14,7 @@ import tarfile
 from urllib.request import urlopen
 from urllib.parse import urlsplit
 import year4
+import sampling_site
 import algebraic_topology
 import check_linear
 import first_courses
@@ -64,7 +65,7 @@ BOOKS = {
     "AlgebraicTopology": ("AlgebraicTopology_Lean4.pdf", 231, 24),
     "FunctionalAnalysis": ("FunctionalAnalysis_Lean4.pdf", 151, 16),
     "NonlinearDynamics": ("NonlinearDynamics_Lean4.pdf", 161, 15),
-    "SamplingTechniques": ("SamplingTechniques_Lean4.pdf", 113, 12),
+    "SamplingTechniques": ("SamplingTechniques_Lean4.pdf", 128, 13),
 }
 
 # Only stage the reviewed reader and its matching source from each pinned archive.
@@ -72,7 +73,7 @@ STUDY = {
     "AlgebraicTopology": "62fde9b2a8afa777c638af856d847c8de86bf6154b6a62eeb37b37fc1c2d50f2",
     "FunctionalAnalysis": "f1aed39b92c18108cee1182f423211690abac3168bb51d3cc703e171f4590498",
     "NonlinearDynamics": "72f19d703a738c2088919e23f13b92ee4034bd549a9db7dc5d0a171818e2b1ad",
-    "SamplingTechniques": "f0583b3d4c0288e5a97ab7507750f26666aac304fde70aef1e2ab42df5a53bb6",
+    "SamplingTechniques": "5789283c4227e066636b786256ca39864343d09c6bb5d8b8de5e4863bfc67d44",
 }
 
 
@@ -209,13 +210,16 @@ if __name__ == "__main__":
         raise ValueError("Refresh the chapter index with python tools/catalog.py")
     finite_checks = finite_site.preflight()
     BOOKS.update(year4.books())
-    modules = sorted(set(year4.dependencies()) | set(third_year.dependencies())
+    sampling_imports = re.findall(r"^(?:public )?import (Mathlib[\w.]*)",
+                                  year4.source("SamplingTechniques").read_text(encoding="utf-8"), re.M)
+    modules = sorted(set(sampling_imports) | set(year4.dependencies()) | set(third_year.dependencies())
                      | set(algebraic_topology.dependencies())
                      | set(year2.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+    sampling = sampling_site.audit(BOOKS["SamplingTechniques"][2])
     first_courses.audit("Geometry")
     operator_report = operators.audit()
     year_one = first_year.audit()
@@ -242,6 +246,7 @@ if __name__ == "__main__":
     complex_site.stage(OUT, second_year)
     optimization_site.stage(OUT)
     stage_courses(OUT, report)
+    sampling_site.stage(OUT, sampling, BOOKS["SamplingTechniques"])
     linear_site.stage(OUT, linear_report)
     first_site.stage(OUT, "Geometry")
     first_year.stage(OUT, year_one, workshops)

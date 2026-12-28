@@ -77,10 +77,21 @@ def package(target, report=None):
              for c in b["chapters"] for n in c["names"]}
     if checked and (set(evidence) != names or any(set(a)-STANDARD for a in evidence.values())):
         raise ValueError("Incomplete or unexpected proof dependencies")
+    files.pop("Loops-constructions.json", None)
+    if checked:
+        extra = report["constructions"]
+        objects = {"MathBooks.Loops." + n for c in books["Loops"]["chapters"]
+                   for n in c["constructions"]}
+        if (set(extra) != objects or any(set(a) - STANDARD for a in extra.values())
+                or report["loops_source"] != sha256(
+                    (ROOT / "MathBooks/Loops.lean").read_text(encoding="utf-8").encode()).hexdigest()):
+            raise ValueError("Incomplete or outdated Loops report")
+        files["Loops-constructions.json"] = json.dumps(extra, indent=2).encode()
+        evidence = {**evidence, **extra}
     files.pop("axioms.json", None)
     if checked:
         files["axioms.json"] = json.dumps({n.removeprefix("MathBooks."): v
-                                           for n,v in evidence.items()}, indent=2).encode()
+                                           for n,v in report["axioms"].items()}, indent=2).encode()
     note = ("Dependencies below come from the Lean build of these sources." if checked else
             "Source edition. Run lake build and python tools/third_year.py to inspect dependencies. "
             "The published proof index reflects the last successful website build.")
@@ -117,11 +128,13 @@ def package(target, report=None):
             titles.append(title)
             deps.append(f'<h3><a href="#{m}/{j}">{escape(title)}</a></h3>')
             index += ["### " + title, ""]
-            for n in c["names"]:
+            for n in c["names"] + c.get("constructions", []):
                 if escape(n) not in pages[j]:
                     raise ValueError(f"Missing study proof {m}.{n}")
                 key = "MathBooks." + m + "." + n
                 text = (", ".join(evidence[key]) or "None") if checked else "Source line " + str(lines[n])
+                if n in c.get("constructions", []):
+                    text = "Construction · " + text
                 deps.append(f'<div class="dep"><code>{escape(n)}</code><small>{text}</small></div>')
                 index.append(f"- [`{n}`]({f}#L{lines[n]}) · {text}")
             index.append("")

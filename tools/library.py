@@ -220,6 +220,10 @@ def resources(b, chapter=0):
     elif m in {"NonlinearDynamics", "FunctionalAnalysis", "SamplingTechniques"}:
         pg = b['pages'][chapter-1] if chapter else b['pages'][0]
         links.append(f'<a href="{root}study/{m}/?page={pg}">Study mode</a>')
+    if m == "SamplingTechniques":
+        anchor = f"#chapter-{chapter}" if chapter else ""
+        links.append(f'<a href="{root}verification/{m}/{anchor}">Proof index</a>')
+        links.append(f'<a href="{root}verification/{m}/{m}.zip">Lean project</a>')
     if m == "NonlinearDynamics":
         anchor = f"#chapter-{chapter}" if chapter else ""
         links.extend([f'<a href="{root}verification/{m}/{anchor}">Proof index</a>',
@@ -399,6 +403,9 @@ def build(out: Path, books: dict):
             intro, *chapters = sections(origin)
         if module == "ComplexAnalysis":
             chapters = complex_analysis_site.illustrate(out, chapters)
+        if module == "SamplingTechniques":
+            from sampling_site import illustrate
+            chapters = illustrate(out, chapters)
         if module == "ComplexPlane":
             import complex_site
             complex_site.check(chapters)

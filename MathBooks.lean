@@ -41,7 +41,7 @@ import MathBooks.StochasticProcesses
 Choose a title to open its Verso edition. The chapter links open the
 corresponding pages of each book. Hover over a live tactic for its proof state.
 
-Linear Algebra includes seven reading routes, 629 solved exercises and a
+Linear Algebra includes seven reading routes, 804 solved exercises and a
 [proof index](verification/LinearAlgebra/). Discrete Mathematics includes [412 proofs](verification/Discrete/).
 Calculus II pairs [194 statements and proofs](verification/Calculus/) with 73 practice problems.
 The [Geometry proof index](verification/Geometry/) covers 177 results across 47 sections.

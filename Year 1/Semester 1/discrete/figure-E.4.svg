@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 88" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 93" role="img">
 <title>Deleting the middle label preserves the order of the four survivors.</title>
-<rect width="514" height="88" fill="#edf5f2"/>
+<rect width="514" height="93" fill="#edf5f2"/>
 <path d="M142 16L142 59" stroke="#143449" stroke-width="1.6"/>
 <circle cx="142" cy="59" r="11" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
 <text x="142" y="63" text-anchor="middle" fill="#ffffff" font-size="12" font-family="sans-serif" font-weight="600">0</text>
@@ -23,6 +23,8 @@
 <text x="376" y="63" text-anchor="middle" fill="#ffffff" font-size="12" font-family="sans-serif" font-weight="600">3</text>
 <circle cx="454" cy="16" r="11" fill="#143449" stroke="#143449" stroke-width="1.4"/>
 <text x="454" y="20" text-anchor="middle" fill="#ffffff" font-size="12" font-family="sans-serif" font-weight="600">4</text>
+<path d="M284 30L312 2" stroke="#143449" stroke-width="1.7"/>
+<path d="M284 2L312 30" stroke="#143449" stroke-width="1.7"/>
 <text x="59" y="20" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">Old label</text>
 <text x="59" y="63" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">New label</text>
 </svg>

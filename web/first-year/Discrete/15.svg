@@ -1,38 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
-<title>The strip counts start at Fibonacci index one. The equal initial values and the common recursion explain every subsequent match.</title>
+<title>Each row locates an earlier tool and its new use. In the PDF, select the first column for the extension or the last for a prerequisite.</title>
 <rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
-<text x="236" y="45" font-family="sans-serif" font-size="14" fill="#162F43" font-weight="600" text-anchor="middle">Strip length n</text>
-<rect x="58.0" y="62" width="41" height="30" fill="#162F43"/>
-<text x="78.5" y="82" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">0</text>
-<rect x="103.0" y="62" width="41" height="30" fill="#162F43"/>
-<text x="123.5" y="82" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
-<rect x="148.0" y="62" width="41" height="30" fill="#162F43"/>
-<text x="168.5" y="82" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">2</text>
-<rect x="193.0" y="62" width="41" height="30" fill="#162F43"/>
-<text x="213.5" y="82" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">3</text>
-<rect x="238.0" y="62" width="41" height="30" fill="#162F43"/>
-<text x="258.5" y="82" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">4</text>
-<rect x="283.0" y="62" width="41" height="30" fill="#162F43"/>
-<text x="303.5" y="82" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">5</text>
-<rect x="328.0" y="62" width="41" height="30" fill="#162F43"/>
-<text x="348.5" y="82" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">6</text>
-<rect x="373.0" y="62" width="41" height="30" fill="#162F43"/>
-<text x="393.5" y="82" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">7</text>
-<rect x="58.0" y="120" width="41" height="30" fill="#006D68"/>
-<text x="78.5" y="140" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
-<rect x="103.0" y="120" width="41" height="30" fill="#006D68"/>
-<text x="123.5" y="140" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">1</text>
-<rect x="148.0" y="120" width="41" height="30" fill="#006D68"/>
-<text x="168.5" y="140" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">2</text>
-<rect x="193.0" y="120" width="41" height="30" fill="#006D68"/>
-<text x="213.5" y="140" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">3</text>
-<rect x="238.0" y="120" width="41" height="30" fill="#006D68"/>
-<text x="258.5" y="140" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">5</text>
-<rect x="283.0" y="120" width="41" height="30" fill="#006D68"/>
-<text x="303.5" y="140" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">8</text>
-<rect x="328.0" y="120" width="41" height="30" fill="#006D68"/>
-<text x="348.5" y="140" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">13</text>
-<rect x="373.0" y="120" width="41" height="30" fill="#006D68"/>
-<text x="393.5" y="140" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">21</text>
-<text x="236" y="180" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">Tilings · F(n + 1)</text>
+<text x="56" y="32" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">E.1</text>
+<text x="235" y="32" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">A prime beyond a bound</text>
+<text x="412" y="32" font-family="sans-serif" font-size="13" fill="#B6432C" font-weight="600" text-anchor="middle">§4.3</text>
+<text x="56" y="62" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">E.2</text>
+<text x="235" y="62" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">Weighted Pascal sums</text>
+<text x="412" y="62" font-family="sans-serif" font-size="13" fill="#B6432C" font-weight="600" text-anchor="middle">§6.4</text>
+<text x="56" y="92" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">E.3</text>
+<text x="235" y="92" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">The shifted Fibonacci count</text>
+<text x="412" y="92" font-family="sans-serif" font-size="13" fill="#B6432C" font-weight="600" text-anchor="middle">§8.1</text>
+<text x="56" y="122" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">E.4</text>
+<text x="235" y="122" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">Compression and collision</text>
+<text x="412" y="122" font-family="sans-serif" font-size="13" fill="#B6432C" font-weight="600" text-anchor="middle">§6.2</text>
+<text x="56" y="152" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">E.5</text>
+<text x="235" y="152" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">The order of the bits</text>
+<text x="412" y="152" font-family="sans-serif" font-size="13" fill="#B6432C" font-weight="600" text-anchor="middle">§5.4</text>
+<text x="56" y="182" font-family="sans-serif" font-size="14" fill="#006D68" font-weight="600" text-anchor="middle">E.6</text>
+<text x="235" y="182" font-family="sans-serif" font-size="13" fill="#162F43" font-weight="600" text-anchor="middle">A short mistaken word</text>
+<text x="412" y="182" font-family="sans-serif" font-size="13" fill="#B6432C" font-weight="600" text-anchor="middle">§13.R</text>
 </svg>

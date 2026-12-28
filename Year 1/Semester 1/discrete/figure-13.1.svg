@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 122" role="img">
+<title>Two ways to generate four symbols. A node records the length of its word.</title>
+<rect width="514" height="122" fill="#edf5f2"/>
+<text x="119" y="20" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">wrap   (())   4</text>
+<path d="M119 27L119 44" stroke="#143449" stroke-width="1.6"/>
+<text x="119" y="60" text-anchor="middle" fill="#006b65" font-size="12" font-family="sans-serif" font-weight="600">wrap   ()   2</text>
+<path d="M119 66L119 84" stroke="#143449" stroke-width="1.6"/>
+<text x="119" y="103" text-anchor="middle" fill="#9d432e" font-size="12" font-family="sans-serif" font-weight="600">empty   0</text>
+<text x="379" y="20" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">join   ()()   4</text>
+<path d="M379 27L322 44" stroke="#143449" stroke-width="1.6"/>
+<text x="322" y="60" text-anchor="middle" fill="#006b65" font-size="12" font-family="sans-serif" font-weight="600">wrap   ()   2</text>
+<path d="M322 66L322 84" stroke="#143449" stroke-width="1.6"/>
+<text x="322" y="103" text-anchor="middle" fill="#9d432e" font-size="12" font-family="sans-serif" font-weight="600">empty   0</text>
+<path d="M379 27L436 44" stroke="#143449" stroke-width="1.6"/>
+<text x="436" y="60" text-anchor="middle" fill="#006b65" font-size="12" font-family="sans-serif" font-weight="600">wrap   ()   2</text>
+<path d="M436 66L436 84" stroke="#143449" stroke-width="1.6"/>
+<text x="436" y="103" text-anchor="middle" fill="#9d432e" font-size="12" font-family="sans-serif" font-weight="600">empty   0</text>
+</svg>

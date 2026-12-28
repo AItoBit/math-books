@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 210" role="img">
-<title>Two independent fair dice give 36 ordered pairs. Row six and column six meet at one outcome. Both 36 − 25 and 6 + 6 − 1 give eleven hits.</title>
+<title>The 36 equally weighted outcomes are ordered pairs, each with weight 1/36. Count the marked cells in two ways.</title>
 <rect x="0" y="0" width="472" height="210" fill="#F3F7F6"/>
 <rect x="155.0" y="161.0" width="25.0" height="25.0" fill="#C4D7DC"/>
 <rect x="155.0" y="134.0" width="25.0" height="25.0" fill="#C4D7DC"/>
@@ -60,8 +60,8 @@
 <text x="302.0" y="202" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">6</text>
 <text x="142" y="44.0" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">6</text>
 <text x="302.0" y="44.0" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">×</text>
-<text x="86" y="83" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">Die 1</text>
-<text x="384" y="135" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">Die 2 →</text>
-<text x="86" y="110" font-family="sans-serif" font-size="16" fill="#162F43" font-weight="600" text-anchor="middle">25 misses</text>
-<text x="384" y="110" font-family="sans-serif" font-size="16" fill="#006D68" font-weight="600" text-anchor="middle">11 hits</text>
+<text x="79" y="92" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">Die 1</text>
+<text x="383" y="92" font-family="sans-serif" font-size="12" fill="#162F43" font-weight="600" text-anchor="middle">Die 2</text>
+<text x="79" y="120" font-family="sans-serif" font-size="16" fill="#162F43" font-weight="600" text-anchor="middle">Rows</text>
+<text x="383" y="120" font-family="sans-serif" font-size="16" fill="#006D68" font-weight="600" text-anchor="middle">Columns</text>
 </svg>

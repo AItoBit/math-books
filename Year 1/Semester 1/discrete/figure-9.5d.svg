@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 96" role="img">
+<title>The classes of x and y both contain z. Their labels coincide, so they are one class.</title>
+<rect width="514" height="96" fill="#edf5f2"/>
+<circle cx="126" cy="48" r="45" fill="#edf5f2" stroke="#006b65" stroke-width="1.4"/>
+<circle cx="103" cy="52" r="4" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="103" y="40" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">x</text>
+<circle cx="149" cy="52" r="4" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="149" y="40" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">y</text>
+<circle cx="126" cy="52" r="4" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="126" y="40" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">z</text>
+<text x="343" y="36" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">One member z in both classes</text>
+<text x="343" y="60" text-anchor="middle" fill="#006b65" font-size="12" font-family="sans-serif" font-weight="600">[x] = [z] = [y]</text>
+</svg>

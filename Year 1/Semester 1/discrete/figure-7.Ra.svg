@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 127" role="img">
+<title>Fair bits trace a straight segment from zero variance to one. The middle point is independence.</title>
+<rect width="514" height="127" fill="#edf5f2"/>
+<path d="M48 98L315 98" stroke="#143449" stroke-width="1.6"/>
+<path d="M48 98L48 12" stroke="#143449" stroke-width="1.6"/>
+<path d="M48 98L300 15" stroke="#006b65" stroke-width="2.5"/>
+<circle cx="48" cy="98" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="48" y="116" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">0</text>
+<path d="M174 56.5L174 98" stroke="#143449" stroke-width="0.6"/>
+<path d="M48 56.5L174 56.5" stroke="#143449" stroke-width="0.6"/>
+<circle cx="174" cy="56.5" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="174" y="116" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">1/4</text>
+<path d="M300 15L300 98" stroke="#143449" stroke-width="0.6"/>
+<path d="M48 15L300 15" stroke="#143449" stroke-width="0.6"/>
+<circle cx="300" cy="15" r="4" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="300" y="116" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">1/2</text>
+<text x="28" y="20" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">1</text>
+<text x="25" y="60" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">1/2</text>
+<text x="406" y="38" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">Fair marginals</text>
+<text x="406" y="63" text-anchor="middle" fill="#006b65" font-size="12" font-family="sans-serif" font-weight="600">Variance = 2j</text>
+<text x="406" y="100" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">Joint weight j</text>
+</svg>

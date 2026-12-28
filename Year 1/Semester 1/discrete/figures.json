@@ -29,6 +29,71 @@
       ]
     ]
   },
+  "1.1a": {
+    "caption": "The same assignment tests both directions.",
+    "cells": [
+      [
+        "P → Q",
+        "Q → P"
+      ],
+      [
+        "false → true holds",
+        "true → false fails"
+      ]
+    ]
+  },
+  "1.2": {
+    "caption": "Only N is used. Cover the trigger clause and try each fault again.",
+    "cells": [
+      [
+        "From N and E",
+        "Shutter fault",
+        "Motor fault"
+      ],
+      [
+        "S and T",
+        "¬S contradicts S",
+        "¬T contradicts T"
+      ]
+    ]
+  },
+  "1.3": {
+    "caption": "The tags inl and inr record the selected alternative.",
+    "cells": [
+      [
+        "Input",
+        "Output"
+      ],
+      [
+        "⟨p, inl q⟩",
+        "inl ⟨p,q⟩"
+      ],
+      [
+        "⟨p, inr r⟩",
+        "inr ⟨p,r⟩"
+      ]
+    ]
+  },
+  "1.4": {
+    "caption": "On Empty no input can be supplied.",
+    "cells": [
+      [
+        "Challenge",
+        "Who chooses x?",
+        "Outcome"
+      ],
+      [
+        "∀ x, P x",
+        "The challenger",
+        "Vacuously true"
+      ],
+      [
+        "∃ x, P x",
+        "The prover",
+        "Impossible"
+      ]
+    ]
+  },
   "1.5": {
     "caption": "A diagonal offers every row a witness but no single column serves both rows.",
     "cells": [
@@ -46,6 +111,31 @@
         "true",
         "no",
         "yes"
+      ]
+    ]
+  },
+  "1.6": {
+    "caption": "The second premise is needed only when the first supplies P.",
+    "cells": [
+      [
+        "First premise",
+        "Second premise",
+        "Conclusion"
+      ],
+      [
+        "P",
+        "¬P",
+        "Contradiction"
+      ],
+      [
+        "P",
+        "R",
+        "Q ∨ R by R"
+      ],
+      [
+        "Q",
+        "Unused",
+        "Q ∨ R by Q"
       ]
     ]
   },
@@ -74,6 +164,81 @@
       ]
     ]
   },
+  "1.R": {
+    "caption": "One excludes the final row, where both signals fire.",
+    "cells": [
+      [
+        "A",
+        "B",
+        "A or B",
+        "One A B"
+      ],
+      [
+        "false",
+        "false",
+        "false",
+        "false"
+      ],
+      [
+        "true",
+        "false",
+        "true",
+        "true"
+      ],
+      [
+        "false",
+        "true",
+        "true",
+        "true"
+      ],
+      [
+        "true",
+        "true",
+        "true",
+        "false"
+      ]
+    ]
+  },
+  "2.1": {
+    "caption": "Agreement of the two tests depends on the specified universe.",
+    "cells": [
+      [
+        "n",
+        "n = 1",
+        "0 < n"
+      ],
+      [
+        "0",
+        "false",
+        "false"
+      ],
+      [
+        "1",
+        "true",
+        "true"
+      ]
+    ]
+  },
+  "2.2": {
+    "caption": "The two singletons are complementary on Bool.",
+    "cells": [
+      [
+        "Input",
+        "Map",
+        "Output"
+      ],
+      [
+        "true in S",
+        "→",
+        "0"
+      ],
+      [
+        "false in T",
+        "→",
+        "0"
+      ]
+    ]
+  },
   "2.3": {
     "caption": "Successor followed by truncated subtraction recovers the input.",
     "cells": [
@@ -91,11 +256,98 @@
         "1",
         "2",
         "1"
+      ]
+    ]
+  },
+  "2.4": {
+    "caption": "The five new cells form an L around the original four.",
+    "cells": [
+      [
+        "Row",
+        "Column 1",
+        "Column 2",
+        "Column 3"
+      ],
+      [
+        "1",
+        "Old",
+        "Old",
+        "New"
       ],
       [
         "2",
+        "Old",
+        "Old",
+        "New"
+      ],
+      [
         "3",
-        "2"
+        "New",
+        "New",
+        "New"
+      ]
+    ]
+  },
+  "2.5": {
+    "caption": "Complement only the marked diagonal entries. The row n tests k < n.",
+    "cells": [
+      [
+        "n against k",
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      [
+        "0",
+        "(0)",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "1",
+        "(0)",
+        "0",
+        "0"
+      ],
+      [
+        "2",
+        "1",
+        "1",
+        "(0)",
+        "0"
+      ],
+      [
+        "3",
+        "1",
+        "1",
+        "1",
+        "(0)"
+      ]
+    ]
+  },
+  "2.6": {
+    "caption": "Read each row in time order from left to right.",
+    "cells": [
+      [
+        "Product",
+        "Start",
+        "First action",
+        "Second action"
+      ],
+      [
+        "SP",
+        "(1,0)",
+        "P gives (1,0)",
+        "S gives (0,1)"
+      ],
+      [
+        "PS",
+        "(1,0)",
+        "S gives (0,1)",
+        "P gives (0,0)"
       ]
     ]
   },
@@ -140,56 +392,276 @@
       ]
     ]
   },
-  "3.R": {
-    "caption": "A cut at thirteen survives each of three probes.",
+  "2.Ra": {
+    "caption": "The domain of each identity fixes what it guarantees.",
     "cells": [
       [
-        "Candidates",
+        "Law",
+        "Domain",
+        "Composite"
+      ],
+      [
+        "recover",
+        "Stream pairs",
+        "separate after weave"
+      ],
+      [
+        "replay",
+        "Streams",
+        "weave after separate"
+      ]
+    ]
+  },
+  "3.1": {
+    "caption": "On the list 8, 3, 5, 3 a successful head test ends the run.",
+    "cells": [
+      [
+        "Key",
+        "Head 8",
+        "Next head 3",
+        "Result"
+      ],
+      [
+        "8",
+        "Match",
+        "Skipped",
+        "true"
+      ],
+      [
+        "3",
+        "Continue",
+        "Match",
+        "true"
+      ],
+      [
+        "4",
+        "Continue",
+        "Continue",
+        "false after 5 and 3"
+      ]
+    ]
+  },
+  "3.2": {
+    "caption": "Choose both witnesses before an input n is announced.",
+    "cells": [
+      [
+        "Estimate",
+        "Multiplier",
+        "Threshold"
+      ],
+      [
+        "f(n) ≤ 2g(n)",
+        "2",
+        "5"
+      ],
+      [
+        "g(n) ≤ 3h(n)",
+        "3",
+        "9"
+      ]
+    ]
+  },
+  "3.3": {
+    "caption": "Compare the key 9 with each marked head. A dash means no comparison.",
+    "cells": [
+      [
+        "List",
+        "1",
+        "2",
+        "3",
+        "4",
+        "Cost"
+      ],
+      [
+        "9,2,4,9",
+        "Hit",
+        "–",
+        "–",
+        "–",
+        "1"
+      ],
+      [
+        "2,4,7,9",
+        "Miss",
+        "Miss",
+        "Miss",
+        "Hit",
+        "4"
+      ],
+      [
+        "2,4,7,8",
+        "Miss",
+        "Miss",
+        "Miss",
+        "Miss",
+        "4"
+      ]
+    ]
+  },
+  "3.R": {
+    "caption": "The shaded candidates at the start of the chapter shrink to one cut.",
+    "cells": [
+      [
+        "Initial bounds",
         "Probe",
         "Reply",
-        "New bounds"
+        "New bounds",
+        "Left"
       ],
       [
         "8 to 15",
         "11",
         "true",
-        "12 to 15"
+        "12 to 15",
+        "2 probes"
       ],
       [
         "12 to 15",
         "13",
         "false",
-        "12 to 13"
+        "12 to 13",
+        "1 probe"
       ],
       [
         "12 to 13",
         "12",
         "true",
-        "13 to 13"
+        "13 to 13",
+        "0 probes"
+      ]
+    ]
+  },
+  "3.Ra": {
+    "caption": "Both candidates agree with the two replies.",
+    "cells": [
+      [
+        "Survivor",
+        "Probe at 2",
+        "Probe at 1",
+        "Role"
+      ],
+      [
+        "0",
+        "false",
+        "false",
+        "Returned bound"
+      ],
+      [
+        "1",
+        "false",
+        "false",
+        "Actual cut"
+      ]
+    ]
+  },
+  "4.2": {
+    "caption": "The leftmost digit is the head passed to value.",
+    "cells": [
+      [
+        "Place",
+        "Head",
+        "Second",
+        "Third",
+        "Fourth"
+      ],
+      [
+        "Bit",
+        "1",
+        "0",
+        "1",
+        "1"
+      ],
+      [
+        "Weight",
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      [
+        "Contribution",
+        "1",
+        "0",
+        "4",
+        "8"
+      ]
+    ]
+  },
+  "4.3": {
+    "caption": "Keep d arbitrary in both directions and let g = gcd(a,b).",
+    "cells": [
+      [
+        "Direction",
+        "Given",
+        "Required"
+      ],
+      [
+        "Forward",
+        "d divides g",
+        "d divides both a and b"
+      ],
+      [
+        "Reverse",
+        "d divides both a and b",
+        "d divides g"
       ]
     ]
   },
   "4.4": {
-    "caption": "The wheel repeats its track after five steps.",
+    "caption": "Five consecutive inputs give a complete residue cycle.",
     "cells": [
       [
-        "Step",
+        "x modulo 5",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      [
+        "6x modulo 15",
+        "0",
+        "6",
+        "12",
+        "3",
+        "9"
+      ]
+    ]
+  },
+  "4.5a": {
+    "caption": "Stride three is fixed while the starting bank changes.",
+    "cells": [
+      [
+        "Lane",
         "0",
         "1",
         "2",
         "3",
         "4",
         "5",
-        "6"
+        "6",
+        "7"
       ],
       [
-        "Position",
+        "Base 0",
         "0",
-        "6",
-        "12",
         "3",
-        "9",
+        "6",
+        "1",
+        "4",
+        "7",
+        "2",
+        "5"
+      ],
+      [
+        "Base 1",
+        "1",
+        "4",
+        "7",
+        "2",
+        "5",
         "0",
+        "3",
         "6"
       ]
     ]
@@ -232,26 +704,129 @@
       ]
     ]
   },
+  "4.6": {
+    "caption": "Reverse the order of the conversions on the return journey.",
+    "cells": [
+      [
+        "Journey",
+        "First arrow",
+        "Second arrow"
+      ],
+      [
+        "Encode",
+        "f from A to B",
+        "g from B to C"
+      ],
+      [
+        "Decode",
+        "v from C to B",
+        "u from B to A"
+      ]
+    ]
+  },
+  "4.R": {
+    "caption": "One period beginning at time zero. Mark the first shared entry.",
+    "cells": [
+      [
+        "Period",
+        "Event times in the first period of length 35"
+      ],
+      [
+        "5",
+        "2, 7, 12, 17, 22, 27, 32"
+      ],
+      [
+        "7",
+        "3, 10, 17, 24, 31"
+      ]
+    ]
+  },
   "5.2": {
     "caption": "Each row stays in one residue class. The first runs from 8 to 11 to 14.",
     "cells": [
       [
         "Start",
-        "8",
-        "9",
-        "10"
-      ],
-      [
         "One pack later",
-        "11",
-        "12",
-        "13"
+        "Two packs later"
       ],
       [
-        "Two packs later",
-        "14",
-        "15",
+        "8",
+        "11",
+        "14"
+      ],
+      [
+        "9",
+        "12",
+        "15"
+      ],
+      [
+        "10",
+        "13",
         "16"
+      ]
+    ]
+  },
+  "5.3": {
+    "caption": "Read each count as (tips, forks). The smaller fork changes sides and then returns.",
+    "cells": [
+      [
+        "Stage",
+        "Left",
+        "Right",
+        "Root"
+      ],
+      [
+        "Before",
+        "(1, 0)",
+        "(2, 1)",
+        "(3, 2)"
+      ],
+      [
+        "Once",
+        "(2, 1)",
+        "(1, 0)",
+        "(3, 2)"
+      ],
+      [
+        "Twice",
+        "(1, 0)",
+        "(2, 1)",
+        "(3, 2)"
+      ]
+    ]
+  },
+  "5.4": {
+    "caption": "Evaluation returns from the empty word up to the full three-bit word.",
+    "cells": [
+      [
+        "Remaining bits",
+        "Base",
+        "Contribution on return",
+        "Result"
+      ],
+      [
+        "1 0 1",
+        "3",
+        "9 × 9 × 3",
+        "243"
+      ],
+      [
+        "0 1",
+        "3",
+        "3 × 3",
+        "9"
+      ],
+      [
+        "1",
+        "3",
+        "1 × 1 × 3",
+        "3"
+      ],
+      [
+        "empty",
+        "3",
+        "initial value",
+        "1"
       ]
     ]
   },
@@ -259,9 +834,9 @@
     "caption": "The counter changes and the register changes. The total stays fixed.",
     "cells": [
       [
-        "Counter",
-        "Accumulator",
-        "Invariant"
+        "n decreases",
+        "a increases",
+        "a + 3n stays fixed"
       ],
       [
         "3",
@@ -343,6 +918,66 @@
       ]
     ]
   },
+  "6.3a": {
+    "caption": "Each diagonal entry counts a feasible request. One more place makes it impossible.",
+    "cells": [
+      [
+        "Demand",
+        "perm(n,k)",
+        "choose(n,k)",
+        "At n = 3"
+      ],
+      [
+        "k = n",
+        "n!",
+        "1",
+        "6 orders, 1 committee"
+      ],
+      [
+        "k = n + 1",
+        "0",
+        "0",
+        "0 orders, 0 committees"
+      ]
+    ]
+  },
+  "6.4a": {
+    "caption": "Add each column to obtain row four. The two endpoint zeros have different explanations.",
+    "cells": [
+      [
+        "Size",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      [
+        "Omit",
+        "1",
+        "3",
+        "3",
+        "1",
+        "0"
+      ],
+      [
+        "Include",
+        "0",
+        "1",
+        "3",
+        "3",
+        "1"
+      ],
+      [
+        "Total",
+        "1",
+        "4",
+        "6",
+        "4",
+        "1"
+      ]
+    ]
+  },
   "6.4": {
     "caption": "The totals on the cover double when an additional item becomes available.",
     "cells": [
@@ -413,6 +1048,135 @@
       ]
     ]
   },
+  "6.5a": {
+    "caption": "Read the word from its last symbol to its first. A final bar preserves a zero run.",
+    "cells": [
+      [
+        "Read from right",
+        "Unfinished count",
+        "Completed trays"
+      ],
+      [
+        "Start",
+        "0",
+        "empty"
+      ],
+      [
+        "Bar",
+        "0",
+        "0"
+      ],
+      [
+        "Tile",
+        "1",
+        "0"
+      ],
+      [
+        "Tile",
+        "2",
+        "0"
+      ],
+      [
+        "Bar",
+        "0",
+        "2, 0"
+      ],
+      [
+        "Tile",
+        "1",
+        "2, 0"
+      ]
+    ]
+  },
+  "6.5b": {
+    "caption": "Every free pair of tiles lies together in one tray or apart in two trays.",
+    "cells": [
+      [
+        "Free total 2",
+        "Add one per tray",
+        "Positive total 5"
+      ],
+      [
+        "(2,0,0)",
+        "→",
+        "(3,1,1)"
+      ],
+      [
+        "(1,1,0)",
+        "→",
+        "(2,2,1)"
+      ],
+      [
+        "(1,0,1)",
+        "→",
+        "(2,1,2)"
+      ],
+      [
+        "(0,2,0)",
+        "→",
+        "(1,3,1)"
+      ],
+      [
+        "(0,1,1)",
+        "→",
+        "(1,2,2)"
+      ],
+      [
+        "(0,0,2)",
+        "→",
+        "(1,1,3)"
+      ]
+    ]
+  },
+  "6.5c": {
+    "caption": "Both paths return the starting list. The forward map in positiveBijection is restore.",
+    "cells": [
+      [
+        "Input",
+        "First map",
+        "Middle list",
+        "Return map",
+        "Output"
+      ],
+      [
+        "Free",
+        "restore →",
+        "Positive",
+        "release →",
+        "Free"
+      ],
+      [
+        "Positive",
+        "release →",
+        "Free",
+        "restore →",
+        "Positive"
+      ]
+    ]
+  },
+  "6.R": {
+    "caption": "Conflicts removed equal a. Conflicts introduced equal b. An improvement requires b to be smaller.",
+    "cells": [
+      [
+        "Loads",
+        "Before",
+        "After",
+        "Saving a − b"
+      ],
+      [
+        "5, 2",
+        "10 + 1 = 11",
+        "6 + 3 = 9",
+        "4 − 2 = 2"
+      ],
+      [
+        "3, 2",
+        "3 + 1 = 4",
+        "1 + 3 = 4",
+        "2 − 2 = 0"
+      ]
+    ]
+  },
   "7.2": {
     "caption": "The intersection fixes the other three cells once both marginals are known.",
     "cells": [
@@ -439,6 +1203,58 @@
         "b",
         "1 − b",
         "1"
+      ]
+    ]
+  },
+  "7.2a": {
+    "caption": "Condition on B by keeping faces 4, 5 and 6. Two of the three retained faces also satisfy A.",
+    "cells": [
+      [
+        "Die face",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      [
+        "B, at least four",
+        "–",
+        "–",
+        "–",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      [
+        "A and B",
+        "–",
+        "–",
+        "–",
+        "yes",
+        "–",
+        "yes"
+      ]
+    ]
+  },
+  "7.2b": {
+    "caption": "The selected event contains the outcome true alone. Its weight is zero.",
+    "cells": [
+      [
+        "Outcome",
+        "Weight",
+        "Selected?"
+      ],
+      [
+        "false",
+        "1",
+        "No"
+      ],
+      [
+        "true",
+        "0",
+        "Yes"
       ]
     ]
   },
@@ -471,32 +1287,119 @@
       ]
     ]
   },
+  "7.4": {
+    "caption": "An indicator and its square have identical values at both outcomes.",
+    "cells": [
+      [
+        "Value X",
+        "Weight",
+        "X²",
+        "Squared deviation"
+      ],
+      [
+        "0",
+        "1 − p",
+        "0",
+        "p²"
+      ],
+      [
+        "1",
+        "p",
+        "1",
+        "(1 − p)²"
+      ]
+    ]
+  },
+  "7.Rb": {
+    "caption": "Read along a row to see how one event contributes to each weighted moment.",
+    "cells": [
+      [
+        "Outcome",
+        "Weight",
+        "Sum S",
+        "Sum squared"
+      ],
+      [
+        "Neither",
+        "1 − a − b + j",
+        "0",
+        "0"
+      ],
+      [
+        "A only",
+        "a − j",
+        "1",
+        "1"
+      ],
+      [
+        "B only",
+        "b − j",
+        "1",
+        "1"
+      ],
+      [
+        "Both",
+        "j",
+        "2",
+        "4"
+      ]
+    ]
+  },
   "7.R": {
     "caption": "Three pairs of fair bits have the same mean sum and different variances.",
     "cells": [
       [
-        "Pair",
-        "Joint success",
+        "Fair pair",
+        "Possible sums",
+        "Joint weight",
         "Mean",
         "Variance"
       ],
       [
         "Identical",
+        "0, 2",
         "1/2",
         "1",
         "1"
       ],
       [
         "Independent",
+        "0, 1, 2",
         "1/4",
         "1",
         "1/2"
       ],
       [
-        "Complementary",
+        "Opposite",
+        "1",
         "0",
         "1",
         "0"
+      ]
+    ]
+  },
+  "7.Ra": {
+    "caption": "Fair bits trace a straight segment from zero variance to one. The middle point is independence.",
+    "cells": [
+      [
+        "Joint weight j",
+        "Variance 2j",
+        "Pair"
+      ],
+      [
+        "0",
+        "0",
+        "Opposite"
+      ],
+      [
+        "1/4",
+        "1/2",
+        "Independent"
+      ],
+      [
+        "1/2",
+        "1",
+        "Identical"
       ]
     ]
   },
@@ -522,6 +1425,32 @@
         "5",
         "8",
         "13"
+      ]
+    ]
+  },
+  "8.2": {
+    "caption": "The first value alone leaves a choice. Compare the second entries of these two solutions.",
+    "cells": [
+      [
+        "Sequence",
+        "Index 0",
+        "Index 1",
+        "Index 2",
+        "Index 3"
+      ],
+      [
+        "Powers of 2",
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      [
+        "Powers of 3",
+        "1",
+        "3",
+        "9",
+        "27"
       ]
     ]
   },
@@ -557,6 +1486,137 @@
         "",
         "",
         "17"
+      ]
+    ]
+  },
+  "8.4": {
+    "caption": "The constant term survives because the shifted sequence starts with zero.",
+    "cells": [
+      [
+        "Degree",
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      [
+        "A",
+        "1",
+        "r",
+        "r²",
+        "r³"
+      ],
+      [
+        "rxA",
+        "0",
+        "r",
+        "r²",
+        "r³"
+      ],
+      [
+        "Difference",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "8.5": {
+    "caption": "Compare the totals in each row. The last row exposes the double count.",
+    "cells": [
+      [
+        "P",
+        "Q",
+        "Union",
+        "Intersection",
+        "P + Q",
+        "Union + intersection"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "0",
+        "1",
+        "0",
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+      ]
+    ]
+  },
+  "8.6": {
+    "caption": "Read down each five-day block. Day 15 carries both marks. A dash means a free day.",
+    "cells": [
+      [
+        "Day",
+        "Task",
+        "Day",
+        "Task",
+        "Day",
+        "Task"
+      ],
+      [
+        "1",
+        "–",
+        "6",
+        "A",
+        "11",
+        "–"
+      ],
+      [
+        "2",
+        "–",
+        "7",
+        "–",
+        "12",
+        "A"
+      ],
+      [
+        "3",
+        "A",
+        "8",
+        "–",
+        "13",
+        "–"
+      ],
+      [
+        "4",
+        "–",
+        "9",
+        "A",
+        "14",
+        "–"
+      ],
+      [
+        "5",
+        "B",
+        "10",
+        "B",
+        "15",
+        "A and B"
       ]
     ]
   },
@@ -605,6 +1665,73 @@
       ]
     ]
   },
+  "8.Ra": {
+    "caption": "The same tilings have a natural count and an integer coefficient. Read 12 as a square followed by a domino.",
+    "cells": [
+      [
+        "Length",
+        "Tilings in generator order",
+        "Natural count",
+        "Coefficient"
+      ],
+      [
+        "0",
+        "empty word",
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "11, 2",
+        "2",
+        "2"
+      ],
+      [
+        "3",
+        "111, 12, 21",
+        "3",
+        "3"
+      ],
+      [
+        "4",
+        "1111, 112, 121, 211, 22",
+        "5",
+        "5"
+      ]
+    ]
+  },
+  "9.1a": {
+    "caption": "The restriction deletes the zero row and column. The only remaining entry is a loop.",
+    "cells": [
+      [
+        "Start",
+        "To 0",
+        "To 1",
+        "Active?",
+        "Restricted row"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "No",
+        "Deleted"
+      ],
+      [
+        "1",
+        "0",
+        "1",
+        "Yes",
+        "1"
+      ]
+    ]
+  },
   "9.2": {
     "caption": "A join on the course alone invents the last two rows.",
     "cells": [
@@ -640,6 +1767,23 @@
       ]
     ]
   },
+  "9.5d": {
+    "caption": "The classes of x and y both contain z. Their labels coincide, so they are one class.",
+    "cells": [
+      [
+        "Member",
+        "x",
+        "z",
+        "y"
+      ],
+      [
+        "Label",
+        "L",
+        "L",
+        "L"
+      ]
+    ]
+  },
   "9.6": {
     "caption": "A machine that can run either job individually takes the larger entry in each column.",
     "cells": [
@@ -665,6 +1809,73 @@
       ]
     ]
   },
+  "9.6d": {
+    "caption": "Coordinatewise order. The highlighted corner is the least common upper bound.",
+    "cells": [
+      [
+        "Request",
+        "First",
+        "Second"
+      ],
+      [
+        "One",
+        "6",
+        "4"
+      ],
+      [
+        "Two",
+        "2",
+        "9"
+      ],
+      [
+        "Join",
+        "6",
+        "9"
+      ]
+    ]
+  },
+  "9.Rd": {
+    "caption": "Changing both representatives inserts a trip at each end. The two pictures illustrate separate examples.",
+    "cells": [
+      [
+        "Trip",
+        "Purpose"
+      ],
+      [
+        "A to B and back",
+        "a shared ticket"
+      ],
+      [
+        "u to x to y to v",
+        "two new endpoints"
+      ]
+    ]
+  },
+  "10.1a": {
+    "caption": "The inequality discards loops. The disjunction forgets orientation.",
+    "cells": [
+      [
+        "Reports",
+        "Different ends?",
+        "Near edge"
+      ],
+      [
+        "7 → 7",
+        "No",
+        "None"
+      ],
+      [
+        "7 → 8 only",
+        "Yes",
+        "7 and 8"
+      ],
+      [
+        "7 → 8 and 8 → 7",
+        "Yes",
+        "7 and 8"
+      ]
+    ]
+  },
   "10.2": {
     "caption": "Alternate sides on a five-cycle. The return would put the start on both sides.",
     "cells": [
@@ -685,6 +1896,146 @@
         "1",
         "0",
         "1"
+      ]
+    ]
+  },
+  "10.3a": {
+    "caption": "Use row and column order false, true. Swapping rows alone creates a loop.",
+    "cells": [
+      [
+        "Row",
+        "Up",
+        "Swap rows",
+        "Then swap columns"
+      ],
+      [
+        "false",
+        "0 1",
+        "0 0",
+        "0 0"
+      ],
+      [
+        "true",
+        "0 0",
+        "0 1",
+        "1 0"
+      ]
+    ]
+  },
+  "10.4d": {
+    "caption": "The short line marks the reachable set. The long line also includes z, which cannot reach y.",
+    "cells": [
+      [
+        "Set",
+        "Members"
+      ],
+      [
+        "Reachable",
+        "x"
+      ],
+      [
+        "Unable to reach y",
+        "x, z"
+      ]
+    ]
+  },
+  "10.4a": {
+    "caption": "With only y → x, the isolated vertex z separates the two cuts.",
+    "cells": [
+      [
+        "Vertex",
+        "Reachable from x",
+        "Unable to reach y"
+      ],
+      [
+        "x",
+        "Yes",
+        "Yes"
+      ],
+      [
+        "y",
+        "No",
+        "No"
+      ],
+      [
+        "z",
+        "No",
+        "Yes"
+      ]
+    ]
+  },
+  "10.5a": {
+    "caption": "Include the start in the vertex list. Only the four later visits emit edges.",
+    "cells": [
+      [
+        "Move",
+        "Directed edge",
+        "Vertex after move"
+      ],
+      [
+        "Start",
+        "None",
+        "0"
+      ],
+      [
+        "1",
+        "0 → 1",
+        "1"
+      ],
+      [
+        "2",
+        "1 → 0",
+        "0"
+      ],
+      [
+        "3",
+        "0 → 2",
+        "2"
+      ],
+      [
+        "4",
+        "2 → 0",
+        "0"
+      ]
+    ]
+  },
+  "10.6a": {
+    "caption": "Together the two certificates pin the optimum at seven.",
+    "cells": [
+      [
+        "Upper bound",
+        "Lower bound"
+      ],
+      [
+        "detour gives one route",
+        "feasible checks every road"
+      ],
+      [
+        "Cost 7 is attainable",
+        "Every route cost c satisfies 7 ≤ c"
+      ]
+    ]
+  },
+  "10.7a": {
+    "caption": "At the starting point 1 + 1 = 0 + 2. Each move raises both sides by one.",
+    "cells": [
+      [
+        "Move",
+        "Change in v",
+        "Change in e",
+        "Change in f"
+      ],
+      [
+        "Attach a leaf",
+        "+1",
+        "+1",
+        "0"
+      ],
+      [
+        "Split a face",
+        "0",
+        "+1",
+        "+1"
       ]
     ]
   },
@@ -723,6 +2074,89 @@
       ]
     ]
   },
+  "10.7b": {
+    "caption": "Each candidate exceeds its applicable edge limit by one.",
+    "cells": [
+      [
+        "Face bound",
+        "Vertices",
+        "Edges",
+        "Edge limit"
+      ],
+      [
+        "3f ≤ 2e",
+        "5",
+        "10",
+        "3v − 6 = 9"
+      ],
+      [
+        "4f ≤ 2e",
+        "6",
+        "9",
+        "2v − 4 = 8"
+      ]
+    ]
+  },
+  "10.8d": {
+    "caption": "The three conflicts on 0, 1 and 2 forbid two slots. The thick edge has equal endpoint colors.",
+    "cells": [
+      [
+        "Vertex",
+        "0",
+        "1",
+        "2"
+      ],
+      [
+        "Slot",
+        "0",
+        "1",
+        "0"
+      ]
+    ]
+  },
+  "10.Rd": {
+    "caption": "A loop contributes twice at 0. The parallel edges each contribute once at either end.",
+    "cells": [
+      [
+        "Vertex",
+        "0",
+        "1",
+        "2"
+      ],
+      [
+        "Degree",
+        "4",
+        "2",
+        "0"
+      ]
+    ]
+  },
+  "11.1a": {
+    "caption": "The new link contributes one child edge but leaves the excess of leaves over forks unchanged.",
+    "cells": [
+      [
+        "Tree",
+        "Leaves",
+        "Links",
+        "Forks",
+        "Edges"
+      ],
+      [
+        "One leaf",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "Link above leaf",
+        "1",
+        "1",
+        "0",
+        "1"
+      ]
+    ]
+  },
   "11.2": {
     "caption": "Two yes-or-no questions give at most four terminal answers.",
     "cells": [
@@ -743,6 +2177,35 @@
         "8",
         "16",
         "32"
+      ]
+    ]
+  },
+  "11.3a": {
+    "caption": "The root moves from the first position to the middle and then to the end.",
+    "cells": [
+      [
+        "Traversal",
+        "Visit 1",
+        "Visit 2",
+        "Visit 3"
+      ],
+      [
+        "Preorder",
+        "4 (root)",
+        "1",
+        "9"
+      ],
+      [
+        "Inorder",
+        "1",
+        "4 (root)",
+        "9"
+      ],
+      [
+        "Postorder",
+        "1",
+        "9",
+        "4 (root)"
       ]
     ]
   },
@@ -768,6 +2231,183 @@
         "Third",
         "3 + 7",
         "10"
+      ]
+    ]
+  },
+  "11.Rd": {
+    "caption": "The upper row names the first leaf reached by each three-bit string below.",
+    "cells": [
+      [
+        "Leaf",
+        "Extensions"
+      ],
+      [
+        "0",
+        "000,001,010,011"
+      ],
+      [
+        "10",
+        "100,101"
+      ],
+      [
+        "11",
+        "110,111"
+      ]
+    ]
+  },
+  "11.Ra": {
+    "caption": "Read each column down to count strings of a common length. The tree height is two.",
+    "cells": [
+      [
+        "First leaf",
+        "Budget 1",
+        "Budget 2",
+        "Budget 3"
+      ],
+      [
+        "0",
+        "0",
+        "00, 01",
+        "000, 001, 010, 011"
+      ],
+      [
+        "10",
+        "—",
+        "10",
+        "100, 101"
+      ],
+      [
+        "11",
+        "—",
+        "11",
+        "110, 111"
+      ],
+      [
+        "Total",
+        "1 of 2",
+        "4 of 4",
+        "8 of 8"
+      ]
+    ]
+  },
+  "12.1a": {
+    "caption": "Each column gives one function. Both inputs have to be tested.",
+    "cells": [
+      [
+        "Input",
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      [
+        "false",
+        "0",
+        "0",
+        "1",
+        "1"
+      ],
+      [
+        "true",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "Function",
+        "Constant 0",
+        "Identity",
+        "Negation",
+        "Constant 1"
+      ]
+    ]
+  },
+  "12.2a": {
+    "caption": "Only the matching indicator passes its coefficient.",
+    "cells": [
+      [
+        "Input",
+        "Indicator",
+        "Coefficient"
+      ],
+      [
+        "00",
+        "¬x ∧ ¬y",
+        "f(0,0)"
+      ],
+      [
+        "01",
+        "¬x ∧ y",
+        "f(0,1)"
+      ],
+      [
+        "10",
+        "x ∧ ¬y",
+        "f(1,0)"
+      ],
+      [
+        "11",
+        "x ∧ y",
+        "f(1,1)"
+      ]
+    ]
+  },
+  "12.3d": {
+    "caption": "For inputs 1 and 1 the common gate t feeds both branches and the inverter for carry. The low bit is NAND of u and v.",
+    "cells": [
+      [
+        "x",
+        "y",
+        "t",
+        "u",
+        "v",
+        "low",
+        "carry"
+      ],
+      [
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+      ]
+    ]
+  },
+  "12.3a": {
+    "caption": "The first gate feeds three later operations. This is a construction, with no minimality claim.",
+    "cells": [
+      [
+        "Signal",
+        "Inputs to NAND",
+        "Value at 11"
+      ],
+      [
+        "t",
+        "x, y",
+        "0"
+      ],
+      [
+        "u",
+        "x, t",
+        "1"
+      ],
+      [
+        "v",
+        "y, t",
+        "1"
+      ],
+      [
+        "Low",
+        "u, v",
+        "0"
+      ],
+      [
+        "Carry",
+        "t, t",
+        "1"
       ]
     ]
   },
@@ -869,14 +2509,102 @@
       ]
     ]
   },
-  "13.2": {
-    "caption": "From starting bit zero each change bit records whether the new input differs.",
+  "13.1": {
+    "caption": "Two ways to generate four symbols. A node records the length of its word.",
     "cells": [
       [
-        "Old state",
+        "Operation",
+        "Nested word",
+        "Length",
+        "Adjacent word",
+        "Length"
+      ],
+      [
+        "empty",
+        "ε",
+        "0",
+        "ε",
+        "0"
+      ],
+      [
+        "wrap",
+        "()",
+        "2",
+        "()",
+        "2"
+      ],
+      [
+        "last step",
+        "wrap → (())",
+        "4",
+        "join two copies → ()()",
+        "4"
+      ]
+    ]
+  },
+  "13.1a": {
+    "caption": "A failed operation differs from a successful scan with unmatched openings.",
+    "cells": [
+      [
+        "Word",
+        "Initial height",
+        "After one symbol",
+        "Final result"
+      ],
+      [
+        "()",
+        "0",
+        "1",
+        "some 0"
+      ],
+      [
+        ")(",
+        "0",
+        "failure",
+        "none"
+      ],
+      [
+        "((",
+        "0",
+        "1",
+        "some 2"
+      ]
+    ]
+  },
+  "13.1b": {
+    "caption": "The two directions need different starting evidence.",
+    "cells": [
+      [
+        "Given",
+        "Argument",
+        "Obtained"
+      ],
+      [
+        "Derivation of w",
+        "skip with ε at 0",
+        "scan w 0 = some 0"
+      ],
+      [
+        "scan w 0 = some 0",
+        "parse on input w",
+        "Completion 0 w = Balanced w"
+      ]
+    ]
+  },
+  "13.2": {
+    "caption": "Start both memories at zero. The recovered bit becomes the next memory in both runs.",
+    "cells": [
+      [
+        "Previous",
         "Input",
-        "Output",
-        "New state"
+        "Change",
+        "Reconstructed"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0"
       ],
       [
         "0",
@@ -898,6 +2626,106 @@
       ]
     ]
   },
+  "13.3": {
+    "caption": "The left fold processes the prefix first. An empty suffix performs no step.",
+    "cells": [
+      [
+        "Leg",
+        "Start",
+        "Read",
+        "State sequence",
+        "End"
+      ],
+      [
+        "prefix",
+        "0",
+        "10",
+        "1, 1",
+        "1"
+      ],
+      [
+        "suffix",
+        "1",
+        "11",
+        "0, 1",
+        "1"
+      ],
+      [
+        "empty suffix",
+        "1",
+        "ε",
+        "no transition",
+        "1"
+      ]
+    ]
+  },
+  "13.4": {
+    "caption": "Read 1101. Only the final row determines acceptance.",
+    "cells": [
+      [
+        "Prefix",
+        "Parity",
+        "Last bit",
+        "Both true?"
+      ],
+      [
+        "ε",
+        "0",
+        "0",
+        "No"
+      ],
+      [
+        "1",
+        "1",
+        "1",
+        "Yes"
+      ],
+      [
+        "11",
+        "0",
+        "1",
+        "No"
+      ],
+      [
+        "110",
+        "0",
+        "0",
+        "No"
+      ],
+      [
+        "1101",
+        "1",
+        "1",
+        "Yes"
+      ]
+    ]
+  },
+  "13.5": {
+    "caption": "The marked head changes coordinate while the written cell stays at zero.",
+    "cells": [
+      [
+        "Instant",
+        "Cell −1",
+        "Cell 0",
+        "Cell 1",
+        "Head"
+      ],
+      [
+        "Before",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "After writing 1 and moving left",
+        "0",
+        "1",
+        "0",
+        "−1"
+      ]
+    ]
+  },
   "13.R": {
     "caption": "A common suffix gives 0011 and 00011. A collision makes their required opposite verdicts impossible.",
     "cells": [
@@ -915,6 +2743,35 @@
         "000",
         "11",
         "No"
+      ]
+    ]
+  },
+  "13.Ra": {
+    "caption": "There are n available states and n + 1 arrivals. The repeated slot q identifies the two test prefixes.",
+    "cells": [
+      [
+        "Prefix length",
+        "Slot",
+        "Continuation",
+        "Required verdict"
+      ],
+      [
+        "0 through n",
+        "one of n slots",
+        "choose after collision",
+        "unknown until chosen"
+      ],
+      [
+        "i",
+        "q",
+        "i ones",
+        "accept"
+      ],
+      [
+        "j > i",
+        "q",
+        "i ones",
+        "reject"
       ]
     ]
   },
@@ -953,6 +2810,179 @@
       ]
     ]
   },
+  "Ba": {
+    "caption": "Two different questions about 1024.",
+    "cells": [
+      [
+        "Task",
+        "Largest label or value",
+        "Width"
+      ],
+      [
+        "Distinguish 1024 possible cuts",
+        "1023",
+        "10 bits"
+      ],
+      [
+        "Write the number 1024",
+        "1024",
+        "11 bits"
+      ]
+    ]
+  },
+  "C": {
+    "caption": "Follow 101 from the high end as in the preview. The difference doubles at each step.",
+    "cells": [
+      [
+        "Seed",
+        "After 1",
+        "After 10",
+        "After 101"
+      ],
+      [
+        "3",
+        "7",
+        "14",
+        "29"
+      ],
+      [
+        "0",
+        "1",
+        "2",
+        "5"
+      ],
+      [
+        "Difference",
+        "6",
+        "12",
+        "24"
+      ]
+    ]
+  },
+  "E.1": {
+    "caption": "One branch of strong induction on 12. Positivity excludes zero and bounds every divisor by the dividend.",
+    "cells": [
+      [
+        "Input",
+        "Divisor used",
+        "Why the recursive call is legal"
+      ],
+      [
+        "12",
+        "4",
+        "2 ≤ 4 and 4 < 12"
+      ],
+      [
+        "4",
+        "2",
+        "2 ≤ 2 and 2 < 4"
+      ],
+      [
+        "2",
+        "2",
+        "prime, no recursive call"
+      ]
+    ]
+  },
+  "E.1a": {
+    "caption": "Positivity gives N! + 1 ≥ 2, so factor applies. Suppose its prime witness p is at most N.",
+    "cells": [
+      [
+        "Integer",
+        "What forces divisibility by p?"
+      ],
+      [
+        "N! + 1",
+        "factor supplies p"
+      ],
+      [
+        "N!",
+        "covers and 0 < p ≤ N"
+      ],
+      [
+        "Difference 1",
+        "a divisor of both divides their difference"
+      ]
+    ]
+  },
+  "E.2": {
+    "caption": "The horizontal step on the first row is extend. The two upper cells feed the new diagonal.",
+    "cells": [
+      [
+        "Row",
+        "Column n",
+        "Column n + 1"
+      ],
+      [
+        "n",
+        "H(n,n)",
+        "→ y H(n,n), since C(n,n+1) = 0"
+      ],
+      [
+        "n + 1",
+        "H(n+1,n)",
+        "H(n+1,n+1) = (x + y) H(n,n)"
+      ]
+    ]
+  },
+  "E.3": {
+    "caption": "A vertical mark separates the first three cells. Only one domino can cross that boundary.",
+    "cells": [
+      [
+        "Case",
+        "Lengths left and right",
+        "Choices"
+      ],
+      [
+        "No crossing",
+        "3 and 4",
+        "F(4) F(5) = 15"
+      ],
+      [
+        "Crossing",
+        "2 and 3",
+        "F(3) F(4) = 6"
+      ]
+    ]
+  },
+  "E.3a": {
+    "caption": "The two counts begin together only after shifting the index.",
+    "cells": [
+      [
+        "Strip length n",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      [
+        "Tilings",
+        "1",
+        "1",
+        "2",
+        "3",
+        "5",
+        "8",
+        "13",
+        "21"
+      ],
+      [
+        "F(n + 1)",
+        "1",
+        "1",
+        "2",
+        "3",
+        "5",
+        "8",
+        "13",
+        "21"
+      ]
+    ]
+  },
   "E.4": {
     "caption": "Deleting the middle label preserves the order of the four survivors.",
     "cells": [
@@ -968,6 +2998,35 @@
         "0",
         "1",
         "2",
+        "3"
+      ]
+    ]
+  },
+  "E.5": {
+    "caption": "Keep the decoder fixed while reversing its argument. On the empty word all readings are zero.",
+    "cells": [
+      [
+        "Declaration",
+        "End read first",
+        "110",
+        "011"
+      ],
+      [
+        "S4_2.value",
+        "low",
+        "3",
+        "6"
+      ],
+      [
+        "S5_4.decode",
+        "low",
+        "3",
+        "6"
+      ],
+      [
+        "SC.run with seed zero",
+        "high",
+        "6",
         "3"
       ]
     ]
@@ -995,38 +3054,26 @@
       ]
     ]
   },
-  "1.R": {
-    "caption": "One excludes the final row, where both signals fire.",
+  "E.6a": {
+    "caption": "One machine and one common terminal state. A false equivalence means its verdict differs from the required truth value.",
     "cells": [
       [
-        "A",
-        "B",
-        "A or B",
-        "One A B"
+        "Common state",
+        "Wrong input",
+        "Actual",
+        "Required"
       ],
       [
-        "false",
-        "false",
-        "false",
-        "false"
+        "Accepts",
+        "j zeros, i ones",
+        "accept",
+        "reject"
       ],
       [
-        "true",
-        "false",
-        "true",
-        "true"
-      ],
-      [
-        "false",
-        "true",
-        "true",
-        "true"
-      ],
-      [
-        "true",
-        "true",
-        "true",
-        "false"
+        "Rejects",
+        "i zeros, i ones",
+        "reject",
+        "accept"
       ]
     ]
   }

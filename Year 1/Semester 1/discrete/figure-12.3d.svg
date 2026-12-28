@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 113" role="img">
+<title>For inputs 1 and 1 the common gate t feeds both branches and the inverter for carry. The low bit is NAND of u and v.</title>
+<rect width="514" height="113" fill="#edf5f2"/>
+<circle cx="55" cy="27" r="20" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="55" y="31" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">x=1</text>
+<circle cx="55" cy="85" r="20" fill="#006b65" stroke="#006b65" stroke-width="1.4"/>
+<text x="55" y="89" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">y=1</text>
+<circle cx="165" cy="56" r="20" fill="#9d432e" stroke="#9d432e" stroke-width="1.4"/>
+<text x="165" y="60" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">t=0</text>
+<circle cx="296" cy="27" r="20" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="296" y="31" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">u=1</text>
+<circle cx="296" cy="85" r="20" fill="#143449" stroke="#143449" stroke-width="1.4"/>
+<text x="296" y="89" text-anchor="middle" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="600">v=1</text>
+<path d="M76 27L144 53" stroke="#006b65" stroke-width="1.6"/>
+<path d="M144 53L137.32427659209372 53.6593307069537" stroke="#006b65" stroke-width="1.6"/>
+<path d="M144 53L139.46710138969325 48.05501969784719" stroke="#006b65" stroke-width="1.6"/>
+<path d="M76 85L144 59" stroke="#006b65" stroke-width="1.6"/>
+<path d="M144 59L139.46710138969325 63.94498030215281" stroke="#006b65" stroke-width="1.6"/>
+<path d="M144 59L137.32427659209372 58.3406692930463" stroke="#006b65" stroke-width="1.6"/>
+<path d="M77 24L274 24" stroke="#006b65" stroke-width="1.6"/>
+<path d="M274 24L268.0 27.0" stroke="#006b65" stroke-width="1.6"/>
+<path d="M274 24L268.0 21.0" stroke="#006b65" stroke-width="1.6"/>
+<path d="M77 87L274 87" stroke="#006b65" stroke-width="1.6"/>
+<path d="M274 87L268.0 90.0" stroke="#006b65" stroke-width="1.6"/>
+<path d="M274 87L268.0 84.0" stroke="#006b65" stroke-width="1.6"/>
+<path d="M186 53L274 31" stroke="#006b65" stroke-width="1.6"/>
+<path d="M274 31L268.90675187423705 35.365641250653994" stroke="#006b65" stroke-width="1.6"/>
+<path d="M274 31L267.451538124019 29.544786249782003" stroke="#006b65" stroke-width="1.6"/>
+<path d="M186 59L274 81" stroke="#006b65" stroke-width="1.6"/>
+<path d="M274 81L267.451538124019 82.45521375021801" stroke="#006b65" stroke-width="1.6"/>
+<path d="M274 81L268.90675187423705 76.634358749346" stroke="#006b65" stroke-width="1.6"/>
+<path d="M318 27L386 40" stroke="#006b65" stroke-width="1.6"/>
+<path d="M386 40L379.54340108741087 41.81998090153519" stroke="#006b65" stroke-width="1.6"/>
+<path d="M386 40L380.67005593121837 35.92670941084981" stroke="#006b65" stroke-width="1.6"/>
+<path d="M318 85L386 46" stroke="#006b65" stroke-width="1.6"/>
+<path d="M386 46L382.2877941963844 51.58744378688528" stroke="#006b65" stroke-width="1.6"/>
+<path d="M386 46L379.3027214883224 46.38270162923872" stroke="#006b65" stroke-width="1.6"/>
+<text x="440" y="46" text-anchor="middle" fill="#143449" font-size="12" font-family="sans-serif" font-weight="600">low = 0</text>
+<text x="440" y="87" text-anchor="middle" fill="#9d432e" font-size="12" font-family="sans-serif" font-weight="600">carry = 1</text>
+<text x="165" y="103" text-anchor="middle" fill="#9d432e" font-size="10" font-family="sans-serif" font-weight="600">carry = NAND(t,t)</text>
+</svg>

@@ -12,7 +12,7 @@ _COVERS = {
         "Discrete Mathematics",
         "Can five possible answers always be distinguished by two yes-or-no questions? "
         "Explore logic, algorithms, counting, graphs and machines in 94 lessons. "
-        "All 188 exercises have hints, worked solutions and Lean proofs.",
+        "The fourth edition includes 520 proofs and 188 exercises with hints and worked solutions.",
     ),
     "LinearAlgebra": (
         "Linear Algebra",

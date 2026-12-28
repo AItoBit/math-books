@@ -580,8 +580,8 @@ def build(out: Path, books: dict):
         edition_link(origin, f"read/{slug(module)}/", "Read by chapter")
     plan = shelf_dir / "curriculum" / "index.html"
     write(plan, curriculum.render(ROOT, volumes, slug))
-    stage_research_drafts(shelf_dir)
     write(shelf_dir / "index.html", shelf(volumes, curriculum.graduate_editions(ROOT)))
+    stage_research_drafts(shelf_dir)
     LinkCheck(plan)
     edition_link(out / "index.html", "read/", "Browse the illustrated library")
     for path in [shelf_dir / "index.html", *pages]:

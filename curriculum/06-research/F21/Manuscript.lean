@@ -255,6 +255,37 @@ theorem early_bill :
     hits t 1 = 0 ∧ bill 1 (lengths t) = 1 := by decide
 
 /-!
+### Exercise 1.4. Reading the unused capacity
+
+Level 2. An alarm is fully resolved at or before depth h. You
+are told that exactly m histories of length h escape. Give an
+equation for the cost of the list of stopping depths including
+the slack m. How does it change if the bound on the height is
+removed? Exhibit a shortest counterexample.
+
+Hint. Express the cost by the count of hits. At horizon zero a
+fork has no time to inspect a bit.
+
+Solution. The accounting identity replaces the bill by the hit
+count. Adding m now gives the entire capacity. If the alarm forks
+and stops on the left only, at horizon zero the sole empty history
+escapes. Its list of stopping depths contains one entry of value
+one. Natural subtraction truncates the exponent to zero and
+charges one unit. The alleged total is two while the capacity
+is one. The two trees of height zero cause no difficulty, so
+this counterexample has minimum height.
+-/
+
+theorem unused_capacity (a : Alarm) (h m : Nat)
+    (ok : height a ≤ h) (leftover : hits a h + m = 2^h) :
+    bill h (lengths a) + m = 2^h := by
+  rw [accounting a h ok, leftover]
+
+theorem unresolved_fork :
+    hits (fork stop quiet) 0 = 0 ∧
+    bill 0 (lengths (fork stop quiet)) + 1 ≠ 2^0 := by decide
+
+/-!
 ## 2. Predictions chosen in advance
 
 Suppose a forecaster supplies a stream p of guesses, one bit for each
@@ -387,6 +418,36 @@ no representation of programs or effective enumeration assumed.
 theorem retrospective (x : Stream) :
     ∃ p : Stream, ∀ n, rings (predict p n) x :=
   ⟨x, (caught_iff x x).mpr rfl⟩
+
+/-!
+### Exercise 2.4. Two forecasts disagree
+
+Level 2. At time i two forecasts give different answers.
+Could a single observation stream satisfy both predictions
+through the first n coordinates if i is less than n? Explain why
+the strict comparison is needed.
+
+Hint. Avoid reasoning about trees a second time. Apply the
+characterization of a successful prediction twice.
+
+Solution. Success for p identifies the observation at i with
+p at i. Success for q identifies the same observation with q
+at i. Reversing the first equality and composing it with the
+second contradicts the disagreement. When i equals n the observed
+prefix ends just before the disagreement. For example at n equal
+to zero the two constant forecasts accept every stream despite
+disagreeing at the initial coordinate. More generally agreement
+of both forecasts on the first n bits makes the stream p itself
+a common witness at that horizon.
+-/
+
+theorem clashing_forecasts {p q x : Stream} {i n : Nat}
+    (early : i < n) (disagree : p i ≠ q i) :
+    ¬ (rings (predict p n) x ∧ rings (predict q n) x) := by
+  rintro ⟨hp, hq⟩
+  have u := (correct_bits p x n).mp hp i early
+  have v := (correct_bits q x n).mp hq i early
+  exact disagree (u.symm.trans v)
 
 /-!
 ## 3. A gambler who can stop
@@ -527,6 +588,38 @@ theorem sharp_eight :
     ever 8 (stakeAll 1 3) 6 = 8 ∧
     8 * ever 8 (stakeAll 1 3) 6 = capital (stakeAll 1 3) * 2 ^ 6 :=
   by decide
+
+/-!
+### Exercise 3.3. When no branch can win
+
+Level 2. Start a fair game with c units. Set a threshold strictly
+larger than the entire capital obtained by summing c once for
+each possible history of length h. Show that the number of
+histories reaching this threshold is zero, even if the gambler
+may stop early.
+
+Hint. A positive integer count is at least one. Multiply this
+one by the proposed threshold.
+
+Solution. Write a for the target and M for the count. If M is
+positive, a is at most a times M. The maximal inequality then
+places a below or at c times 2^h, contradicting the strict
+hypothesis. Equality in the hypothesis would permit a single
+successful history. Starting at one and staking all on the same
+bit in each round gives that boundary case.
+
+This calculation is stronger than saying the probability is
+small. Discreteness supplies a smallest positive probability
+at every fixed horizon.
+-/
+
+theorem unreachable_target (g : Game) (ok : fair g) (a h : Nat)
+    (tooHigh : capital g * 2^h < a) : ever a g h = 0 := by
+  by_contra hne
+  have one : 1 ≤ ever a g h := by omega
+  have lo := Nat.mul_le_mul_left a one
+  rw [Nat.mul_one] at lo
+  exact Nat.not_le_of_lt tooHigh (Nat.le_trans lo (maximal_bound g ok a h))
 
 /-!
 ## 4. Two descriptions of the same rare event
@@ -688,6 +781,30 @@ been assumed.
 -/
 
 /-!
+### Exercise 4.4. Two contracts on the same event
+
+Level 2. Two finite alarm contracts use the same horizon h
+and differ only in their prize coefficients p and q. Prove
+pathwise that their combined payout equals the payout of the
+contract with coefficient p+q. Why would equal initial prices
+alone fail to prove this?
+
+Hint. Split according to whether the alarm was actually seen.
+To test the last question compare bets on opposite first bits.
+
+Solution. On a miss each contract pays zero. On a hit all three
+payouts have the common factor 2^h. Distribute that factor over
+addition. Contracts paying two on opposite first bits each cost
+one under the fair coin, yet their payouts differ on every path.
+Equality of expectations cannot replace an identity of functions.
+-/
+
+theorem add_payouts (p q h : Nat) (a : Alarm) (x : Stream) :
+    paid (buy (p+q) a h) x = paid (buy p a h) x + paid (buy q a h) x := by
+  simp only [payoff]
+  cases e : seen a h x <;> simp [Nat.add_mul]
+
+/-!
 ## 5. Combining evidence without paying twice
 
 An instrument reports 010, then 01, then 010 again. If each
@@ -838,6 +955,39 @@ theorem delayed_decision :
     simp [flipAlarm, rings]
 
 /-!
+### Exercise 5.5. Recovering intersection from two operations
+
+Level 2. Express the intersection of two alarm events using only
+the operations already defined. Prove the pointwise truth
+condition in both directions. Is the corresponding statement
+about the first time of detection automatic?
+
+Hint. Complement the union of the two complements. Remember
+that a time bound can end before the tree has been traversed.
+
+Solution. An input lies in the complement of that union precisely
+when neither input alarm fails. By classical logic it satisfies
+both alarms. This argument determines membership on complete
+streams. It gives no formula for the time of detection. Replacing
+an immediate stop by a fork with two stops preserves membership
+while delaying the earliest possible report by a bit.
+-/
+
+def meetAlarm (a b : Alarm) : Alarm :=
+  flipAlarm (joinAlarm (flipAlarm a) (flipAlarm b))
+
+theorem meet_criterion (a b : Alarm) (x : Stream) :
+    rings (meetAlarm a b) x ↔ rings a x ∧ rings b x := by
+  simp only [meetAlarm, rings_flip, rings_join]
+  constructor
+  · intro h
+    exact ⟨Classical.byContradiction (fun z => h (Or.inl z)),
+           Classical.byContradiction (fun z => h (Or.inr z))⟩
+  · rintro ⟨ha, hb⟩ (h | h)
+    · exact h ha
+    · exact h hb
+
+/-!
 ## 6. Open events and a finite witness
 
 Imagine listing words for an entire lifetime. The list might
@@ -982,6 +1132,34 @@ theorem arbitrarily_late (b : Nat) :
   simp [Nat.ne_of_lt hi]
 
 /-!
+### Exercise 6.5. Synchronizing two finite witnesses
+
+Level 2. Two separate devices eventually confirm membership of
+the same stream in their respective events. Show that there is
+one horizon by which both have done so. Give a condition under
+which the same argument could be used for a countable family.
+
+Hint. The second device need not confirm its event first.
+Take a symmetric expression in the two witness times.
+
+Solution. Take the maximum of the two witness times. Persistence
+of a positive report transfers each report to the maximum. In a
+countable family a common finite bound on some choice of witness
+times would be enough. Without that hypothesis the devices could
+wait for successively longer prefixes even on a single stream.
+The alarm that waits for precisely i bits and then always stops
+is an example for device i.
+-/
+
+theorem common_time (a b : Alarm) (x : Stream)
+    (ha : ∃ h, seen a h x = true) (hb : ∃ k, seen b k x = true) :
+    ∃ t, seen a t x = true ∧ seen b t x = true := by
+  obtain ⟨h, ah⟩ := ha
+  obtain ⟨k, bk⟩ := hb
+  exact ⟨max h k, seen_later a x h _ (Nat.le_max_left _ _) ah,
+    seen_later b x k _ (Nat.le_max_right _ _) bk⟩
+
+/-!
 ## 7. Measuring an enumeration
 
 An open event can have a very short description as an enumeration
@@ -1104,6 +1282,31 @@ theorem separated_digits (r a : Nat)
   omega
 
 /-!
+### Exercise 7.5. An exact comparison across horizons
+
+Level 3. One clerk quotes the price of an alarm of height at
+most h at horizon h. Another clerk quotes the price at h+k.
+Show directly that clearing the denominators in their two prices
+gives the same integer. Explain why this argument does not certify
+stabilization of an infinite enumeration.
+
+Hint. Rewrite both the later numerator and its denominator
+with a factor 2^k.
+
+Solution. The refinement lemma gives the factor in the later
+hit count. The power law gives the same factor in the total
+number of histories. Associativity and commutativity identify
+the cross products. The hypothesis fixes the alarm before k
+is varied. A new report about an effectively open event could
+enlarge the alarm itself at any later stage.
+-/
+
+theorem horizon_price (a : Alarm) (h k : Nat) (ok : height a ≤ h) :
+    hits a (h+k) * 2^h = hits a h * 2^(h+k) := by
+  rw [refine_hits a h k ok, Nat.pow_add]
+  ac_rfl
+
+/-!
 ## 8. One test for all programs
 
 The definition of Martin-Löf randomness in Chapter 2 quantifies
@@ -1129,8 +1332,8 @@ by Theorem 7.2. When the entire proposed event obeys the bound, each
 candidate is a subset of it and hence affordable.
 
 Here is a finite implementation. At a single stage the test uses
-one integer comparison at the candidate height. The theorem
-The single budget lemma justifies using that comparison. The proof of
+one integer comparison at the candidate height. The
+single budget lemma justifies using that comparison. The proof of
 transparency below uses the explicit condition that each proposed
 prefix union fits.
 -/
@@ -1273,6 +1476,29 @@ theorem nested_capture (T : Test) (x : Stream) :
   · exact fun h _ i _ => h i
 
 /-!
+### Exercise 8.5. No return after the first escape
+
+Level 2. A nested version of a test fails to catch x at level
+m. Show that it cannot catch x at any level n at least m.
+Find the exact implication used here and explain why it could
+fail for the original test.
+
+Hint. Work with the definition of the nested test, keeping an
+arbitrary earlier index i.
+
+Solution. A hit at n supplies membership at every index i at
+most n. In particular it supplies every membership required
+at level m, contrary to escape. For an unnested test take an
+empty level zero and the cylinder of 0 at level one. These
+levels satisfy their price limits, and a sequence starting with
+zero escapes the first and enters the second.
+-/
+
+theorem permanent_escape (T : Test) (x : Stream) {m n : Nat}
+    (order : m ≤ n) (escape : ¬ nested T m x) : ¬ nested T n x :=
+  fun hit => escape (fun i hi => hit i (Nat.le_trans hi order))
+
+/-!
 ## 9. Finitely many mistakes
 
 A weather station issues warnings of many different sizes. Their
@@ -1373,6 +1599,31 @@ no effect.
 theorem warnings_example :
     crowded 2 [4,0,0,0,0,0,0,0] = 1 ∧
     crowded 2 [2,2,0,0,0,0,0,0] = 2 := by decide
+
+/-!
+### Exercise 9.5. Excluding a crowd
+
+Level 2. Suppose a finite list of visit counts has total strictly
+below k times r. Prove that fewer than r positions have at least
+k visits. What if k is zero?
+
+Hint. Compare the cost of r crowded positions with the cost
+of the actual number of crowded positions.
+
+Solution. If at least r positions were crowded, multiplying by
+the nonnegative k and using the incidence inequality would
+place k times r at or below the total. This contradicts the
+strict hypothesis. At k equal to zero the hypothesis asks for
+a negative total. It is impossible, so the same implication
+holds without a positivity assumption.
+-/
+
+theorem small_crowd {vs : List Nat} {k r : Nat}
+    (cheap : vs.sum < k*r) : crowded k vs < r := by
+  by_contra h
+  have lo : r ≤ crowded k vs := by omega
+  exact Nat.not_le_of_lt cheap
+    (Nat.le_trans (Nat.mul_le_mul_left k lo) (incidence vs k))
 
 /-!
 ## 10. A law for an individual sequence
@@ -1507,6 +1758,35 @@ theorem alternating_fails :
   (caught_iff _ _).mpr rfl
 
 /-!
+### Exercise 10.5. A fourth-moment threshold
+
+Level 2. Fix a sample size n. Prove the numerical inequality
+needed to replace the fourth moment by three times n squared.
+Find exactly when this replacement loses nothing. Check the
+first positive sample size separately as a guard against a
+normalization error.
+
+Hint. Keep the signed integer type until the calculation is
+finished. Look at the term omitted from the exact formula.
+
+Solution. The formula of Lemma 10.2 subtracts twice n, a
+nonnegative number, from three times n squared. Thus equality
+requires twice n to be zero and holds at zero. For one step
+the fourth power is always one, whereas the replacement gives
+three. A probability estimate obtained by dividing by a fourth
+power may exceed one for small n. Such an estimate is weak,
+yet it remains a valid upper bound.
+-/
+
+theorem fourth_ceiling (n : Nat) :
+    fourth n ≤ 3*(n : Int)^2 ∧
+    (fourth n = 3*(n : Int)^2 ↔ n = 0) := by
+  rw [fourth_formula]
+  constructor
+  · omega
+  · constructor <;> intro h <;> omega
+
+/-!
 ## 11. Which observations may we keep?
 
 A claim of frequency one half is sensitive to the way we select
@@ -1628,6 +1908,34 @@ theorem constants_price (n k : Nat) :
   apply Nat.le_trans (Nat.mul_le_mul_left _ (hits_join _ _ _))
   rw [prediction_count, prediction_count, Nat.pow_add, Nat.pow_succ]
   exact Nat.le_of_eq (by rw [← Nat.two_mul, Nat.mul_assoc])
+
+/-!
+### Exercise 11.4. Selecting twice
+
+Level 2. Let f and g be injections from the natural numbers
+to themselves. First read positions selected by f, then apply
+g to the resulting stream. Determine the single selector with
+the same effect and prove that it is injective. Use two concrete
+maps to test the order of composition.
+
+Hint. The outer operation asks for a coordinate of the intermediate
+sequence. Follow that request back to the original sequence.
+
+Solution. Coordinate i of the final stream asks the intermediate
+stream for g(i), hence asks the original for f(g(i)). Equality
+of two requested coordinates first cancels f and then g.
+For f(i) equal to 2i and g(i) equal to i+1, the positions are
+2, 4, 6 and so on. Reversing the order would instead select
+1, 3, 5 and so on. Both selectors are computable whenever the
+two inputs are.
+-/
+
+theorem select_twice (f g : Nat → Nat) (x : Stream)
+    (hf : ∀ i j, f i = f j → i = j)
+    (hg : ∀ i j, g i = g j → i = j) :
+    selectBits g (selectBits f x) = selectBits (fun i => f (g i)) x ∧
+    ∀ i j, f (g i) = f (g j) → i = j :=
+  ⟨rfl, fun i j h => hg i j (hf _ _ h)⟩
 
 /-!
 ## 12. Capital that can be approximated
@@ -1757,6 +2065,35 @@ theorem fleeting :
   omega
 
 /-!
+### Exercise 12.6. A ceiling somewhere in the accounts
+
+Level 3. Suppose a capital sequence stays at or below B and that
+the first m accounts, whenever simultaneously active, guarantee
+capital at least m. Can every account become permanently active?
+
+Hint. Synchronize enough accounts to exceed the ceiling by
+exactly one unit. There is no need to determine their individual
+activation times.
+
+Solution. If every account eventually stayed active, the rising
+capital lemma applied to B+1 would give a time s from which
+capital was at least B+1. Evaluate the guarantee at s itself.
+This contradicts the ceiling. Note the logical strength of the
+conclusion. It rules out the collective permanence assumption
+without giving an algorithm for locating a failing account.
+-/
+
+theorem bounded_accounts {P : Nat → Nat → Prop} {v : Nat → Nat}
+    (B : Nat) (bound : ∀ t, v t ≤ B)
+    (credit : ∀ m t, (∀ i, i < m → P i t) → m ≤ v t) :
+    ¬ Permanent P := by
+  intro h
+  obtain ⟨s, hs⟩ := rising_capital h credit (B+1)
+  have hi := hs s (Nat.le_refl _)
+  have lo := bound s
+  omega
+
+/-!
 ## 13. Allocating descriptions online
 
 A stream of requests asks for fresh binary words of specified lengths.
@@ -1878,6 +2215,34 @@ theorem wrong_choice :
     bill 3 [3,3,1] = 6 ∧ bill 3 [2,3,2,3] = 6 ∧
     (∀ d ∈ [2,3,2,3], 1 < (d : Nat)) ∧
     (1 : Nat) ∈ [1,2] := by decide
+
+/-!
+### Exercise 13.5. Filling every fine slot
+
+Level 2. In the fine-space computation set every indicator to
+true. Show that the resulting sum is exactly one unit short
+of the first eligible slot at every depth. Explain why this
+prevents a stronger uniform bound.
+
+Hint. The recurrence doubles an old sum and adds one. Compare
+what happens to the missing unit.
+
+Solution. At depth zero there is no fine slot and one missing
+unit. If a sum s lacks one unit at depth k, doubling gives a
+shortfall of two at depth k+1. The newly included slot fills one
+of these two units. The new shortfall is exactly one. No bound
+with a uniform shortfall of two can hold, even at arbitrarily
+large finite depths.
+-/
+
+theorem all_fine (k : Nat) :
+    fineSpace (fun _ => true) k + 1 = 2^k := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [fineSpace, Nat.pow_succ]
+    change 2 * fineSpace (fun _ => true) k + 1 + 1 = 2^k * 2
+    omega
 
 /-!
 ## 14. The cost of naming an output
@@ -2024,6 +2389,36 @@ theorem no_global_header (c : Nat) :
   refine ⟨c+1, ?_⟩
   intro L h
   omega
+
+/-!
+### Exercise 14.6. One bound for two translators
+
+Level 2. Two machines admit simulations with overheads c and
+d in the two directions. Find a single constant bounding each
+cost by the other cost plus that constant. Work with natural
+number inequalities so that no difference can silently truncate.
+
+Hint. Both old constants must remain admissible. Addition of
+natural numbers preserves order.
+
+Solution. Use the larger of c and d. Increase the allowance
+on the right in each inequality to that maximum. There is no
+need to run the translators in sequence, which would incur
+the sum of their costs. The conclusion is uniform in the
+stream and the prefix length. Those variables may be chosen
+after the common allowance has been fixed.
+-/
+
+theorem common_overhead {K L : Profile} {c d : Nat}
+    (h : Overhead K L c) (g : Overhead L K d) :
+    Overhead K L (max c d) ∧ Overhead L K (max c d) := by
+  constructor
+  · intro x n
+    have u := h x n
+    omega
+  · intro x n
+    have u := g x n
+    omega
 
 /-!
 ## 15. Randomness and incompressible prefixes
@@ -2182,6 +2577,34 @@ theorem saturated_subtraction :
     ¬ (0 : Nat) - 1 < 0 := by decide
 
 /-!
+### Exercise 15.4. Translating a bad prefix
+
+Level 3. Suppose K costs at most c more bits than L on each
+prefix. A path has a short L-description at allowance b+c.
+Prove that the same prefix witnesses failure for K at allowance
+b. What happens if the original comparison is an equality with
+the length instead of a strict saving?
+
+Hint. Keep the witness in view. Reorder the three summands
+after applying the overhead bound.
+
+Solution. Choose the length n witnessing the short L-description.
+The K-cost plus b is bounded by the L-cost plus c plus b,
+which is strictly below n. The original witness works. At an
+endpoint the resulting inequality might be equality. With
+identical costs, zero overhead and a cost exactly n at every
+length, every prefix reaches the endpoint at allowance zero
+and none crosses it.
+-/
+
+theorem translate_deficit {K L : Profile} {c : Nat}
+    (h : Overhead K L c) (x : Stream) (b : Nat)
+    (bad : shorts L (b+c) x) : shorts K b x := by
+  obtain ⟨n, small⟩ := bad
+  have e := h x n
+  exact ⟨n, by omega⟩
+
+/-!
 ## 16. When many programs say the same thing
 
 A shortest program contributes a certain probability of producing
@@ -2293,6 +2716,31 @@ more unit out of 256.
 theorem eighth_example :
     2^(8-3) = (32 : Nat) ∧ 2^(8-4) < (32 : Nat) ∧
     bill 8 [5,6,7,8] = 15 ∧ ladder 4 + 1 = 16 := by decide
+
+/-!
+### Exercise 16.5. Adding two truncated ladders
+
+Level 2. Show that the first m steps of the dyadic ladder and
+a copy of the first n steps magnified by 2^m exactly tile the
+first m+n steps. Derive the identity without using subtraction.
+
+Hint. Add one unit to both sides. Absorb the unit into the
+first ladder, then factor out a common power.
+
+Solution. On the left the added unit completes the power 2^m.
+Combining that power with the second summand gives 2^m times
+one plus the n-step sum, with the latter two terms grouped.
+This is 2^m times 2^n. The right side also becomes that power
+by the ladder formula. Cancel one. In particular the argument
+also works if either part has no steps.
+-/
+
+theorem two_ladders (m n : Nat) :
+    ladder m + 2^m * ladder n = ladder (m+n) := by
+  have h := ladder_cost (m+n)
+  rw [Nat.pow_add, ← ladder_cost n, Nat.mul_add, Nat.mul_one] at h
+  have g := ladder_cost m
+  omega
 
 /-!
 ## 17. A random number defined by a program
@@ -2414,6 +2862,35 @@ binary expansion received attention.
 
 theorem inclusive_endpoint :
     ∃ z : Nat, z ≤ 10 ∧ 8+2 ≤ z := ⟨10, by decide⟩
+
+/-!
+### Exercise 17.5. Two items in an uncertainty interval
+
+Level 3. A remaining probability interval has width w in
+integer units. A partial sum has reached its left endpoint
+and the total is strictly below its right endpoint. Show
+that two unseen contributions, each at least half the width,
+cannot both remain. State the disjointness assumption needed
+to apply this to actual programs.
+
+Hint. Treat the sum of the two contributions as a single
+unseen item. Double all comparisons to avoid rounding.
+
+Solution. If both remain and their masses can be added, the
+unseen-item estimate puts their sum strictly below w. Doubling
+the lower bounds puts twice their sum at or above twice w, a
+contradiction. The programs must name distinct, disjoint input
+cylinders and neither must already be included in the stage
+sum. Two observations of the same computation do not qualify.
+-/
+
+theorem two_unseen {lo w paid total a b : Nat}
+    (past : lo ≤ paid) (hi : total < lo+w)
+    (largeA : w ≤ 2*a) (largeB : w ≤ 2*b) :
+    ¬ paid + (a+b) ≤ total := by
+  intro h
+  have small := no_unseen past hi h
+  omega
 
 /-!
 ## 18. Comparing two left-c.e. approximations
@@ -2541,6 +3018,32 @@ theorem unmatched_tails :
   ⟨9,9,1,1,by decide⟩
 
 /-!
+### Exercise 18.5. Changing the clock
+
+Level 2. Assume a fixed stagewise comparison of two nonnegative
+integer tails. Prove that substituting the same stage map in
+both tails preserves the constant, even when the map is not
+monotone. Explain where a genuine subsequence argument would
+need an extra condition.
+
+Hint. Separate the inequality at a particular time from any
+assertion about a limiting real.
+
+Solution. At time t apply the old comparison at the chosen
+stage s(t). Neither order nor growth is needed for this single
+inequality. To retain convergence to an intended limit under
+arbitrary convergent input sequences one needs s(t) to tend
+to infinity. The constant map zero might only see the first
+approximation. For a nondecreasing lower approximation one
+also usually chooses the new clock nondecreasing.
+-/
+
+theorem retime {a b : Nat → Nat} {c : Nat}
+    (h : TailControl a b c) (s : Nat → Nat) :
+    TailControl (fun t => a (s t)) (fun t => b (s t)) c :=
+  fun t => h (s t)
+
+/-!
 ## 19. When a probability must be computable
 
 The universal test can absorb all failing programs because its
@@ -2639,6 +3142,32 @@ were different questions.
 theorem empty_level {T : Test} {j : Nat}
     (empty : ∀ x, ¬ T j x) (x : Stream) : ¬ Captures T x :=
   fun bad => empty x (bad j)
+
+/-!
+### Exercise 19.5. A two-sided price trap
+
+Level 3. A disjoint pair of events has combined price at most
+H. Both prices are known from below, with estimates a and b.
+Suppose H is at most a+b+e. Show simultaneously that neither
+estimate is low by more than e. Can the two errors both equal
+e if e is positive?
+
+Hint. Keep both errors in their common sum. Bounding each
+separately can conceal the answer to the second question.
+
+Solution. Write the true prices as x and y. The sum of their
+nonnegative errors is at most e by the upper bound. Dropping
+either error gives the two individual conclusions. If both errors
+equaled e, their sum would reach twice e. This is impossible
+when e is positive. The result explains how a single stopping
+criterion can give information on both sides of a cylinder.
+-/
+
+theorem shared_error {x y a b H e : Nat}
+    (hx : a ≤ x) (hy : b ≤ y) (cost : x+y ≤ H)
+    (stopAt : H ≤ a+b+e) :
+    x ≤ a+e ∧ y ≤ b+e ∧
+    (0 < e → x = a+e → y ≠ b+e) := by omega
 
 /-!
 ## 20. What an oracle can reveal
@@ -2741,6 +3270,31 @@ theorem double_flip (m x : Stream) :
     flipMask m (flipMask m x) = x := by
   funext i
   cases h : m i <;> simp [flipMask, h]
+
+/-!
+### Exercise 20.4. Undoing a mask
+
+Level 2. Show that if two masked streams are equal under one
+fixed mask, the original streams agree. Argue separately why
+one cannot draw this conclusion if each stream uses its own
+mask. Where does computability enter?
+
+Hint. Apply the same operation to both sides of the equality.
+For the second part try two opposite constant streams.
+
+Solution. Applying the mask a second time restores each original
+stream by the involution law, hence they coincide. The all-zero
+stream with the all-zero mask and the all-one stream with the
+all-one mask both give zeros. Injectivity for a fixed mask is
+pure algebra. To turn the inverse into an ordinary algorithm
+for transforming tests, the mask must be available effectively.
+-/
+
+theorem cancel_mask (m x y : Stream) (h : flipMask m x = flipMask m y) :
+    x = y := by
+  have g := congrArg (flipMask m) h
+  rw [double_flip, double_flip] at g
+  exact g
 
 /-!
 ## 21. Random pairs and sections
@@ -2897,6 +3451,40 @@ theorem diagonal_price (n : Nat) :
   rw [← Nat.pow_add, Nat.two_mul]
 
 /-!
+### Exercise 21.5. Uniqueness of a pairing
+
+Level 2. Prove that two interleavings agree precisely when
+their respective components agree. Interpret the result for
+rectangles whose two coordinates have unequal prefix lengths.
+
+Hint. Apply the two coordinate projections separately. Then
+rebuild the interleaving by substitution.
+
+Solution. Equality of the interleavings survives application
+of either projection. The extraction lemma recovers the
+coordinates, proving necessity. Conversely substitute the
+coordinate equalities into the original expression. For a
+rectangle with prefix lengths two and one, three consecutive
+bits are fixed. For lengths one and two, the fixed positions
+are zero, one and three. The second rectangle corresponds to
+two length-four cylinders because position two is free.
+Uniqueness of a complete encoding does not imply that every
+partial specification is a single cylinder.
+-/
+
+theorem weave_equal (x y u v : Stream) :
+    weave x y = weave u v ↔ x = u ∧ y = v := by
+  constructor
+  · intro h
+    have a := congrArg evens h
+    have b := congrArg odds h
+    rw [(extract_pair x y).1, (extract_pair u v).1] at a
+    rw [(extract_pair x y).2, (extract_pair u v).2] at b
+    exact ⟨a,b⟩
+  · rintro ⟨rfl,rfl⟩
+    rfl
+
+/-!
 ## 22. Finding a good tail
 
 A closed set can have positive probability and contain no computable
@@ -3017,6 +3605,33 @@ theorem visits_late {x : Stream} {P : Event} {N : Nat}
 theorem late_only :
     ∃ x : Stream, x 0 = false ∧ ∀ i, dropBits (i+1) x 0 = true :=
   ⟨fun i => decide (0 < i), rfl, fun i => by simp [dropBits]⟩
+
+/-!
+### Exercise 22.4. Dropping the last certificate
+
+Level 3. Show directly from the recursive definition of blocks
+that k+1 successive witnesses imply k successive witnesses at
+the same starting point. Does the proof use positivity of the
+length of each witness?
+
+Hint. Dropping the first witness would change the starting
+point. Keep it and shorten the remaining parse by induction.
+
+Solution. For k zero there is nothing to verify. At a successor,
+keep the first certificate and its length a. The induction
+hypothesis applies to the remaining certificates at the tail
+beginning after a positions. Prepend the saved certificate to
+the shortened parse. Positivity plays no role in this implication.
+It matters when we require cuts to move strictly forward.
+-/
+
+theorem shorten_parse (W : Nat → Event) (k : Nat) (x : Stream) :
+    blocks W (k+1) x → blocks W k x := by
+  induction k generalizing x with
+  | zero => exact fun _ => True.intro
+  | succ k ih =>
+    rintro ⟨a, ha, h⟩
+    exact ⟨a, ha, ih _ h⟩
 
 /-!
 ## 23. Can randomness come from nowhere?
@@ -3152,6 +3767,35 @@ theorem unique_seed (x : Stream) :
     cases x i <;> cases x (i+1) <;> rfl
 
 /-!
+### Exercise 23.4. Inverting the difference map with one bit
+
+Level 3. Two streams have identical adjacent differences. Show
+that they agree exactly when their first bits agree. Why does
+equality of differences alone fail?
+
+Hint. Express each stream in terms of its seed and its differences.
+
+Solution. Equality of streams implies equality at zero by
+evaluation. Conversely reconstruct both inputs. The two
+reconstructions use the same bit and the same stream of
+differences and so they agree. Each reconstruction returns
+the original input. For the failure without a seed take the
+constant zero and constant one streams. Both have difference
+zero at every coordinate. This ambiguity persists even if
+the observer receives infinitely many differences.
+-/
+
+theorem seed_criterion (x y : Stream) (h : differences x = differences y) :
+    x = y ↔ x 0 = y 0 := by
+  constructor
+  · intro eq
+    rw [eq]
+  · intro seed
+    have e := unique_seed x
+    rw [h, seed, unique_seed] at e
+    exact e.symm
+
+/-!
 ## 24. Information per bit
 
 Incompressibility has so far meant a bounded loss. A sequence can
@@ -3265,6 +3909,37 @@ theorem block_endpoint {bad t : Nat} (h : bad ≤ t) (k : Nat) :
   have g := Nat.mul_le_mul_left (k+1) h
   rw [Nat.add_mul k 1 t, Nat.one_mul, Nat.add_comm (k*t) t] at g
   exact g
+
+/-!
+### Exercise 24.5. A bounded number of deleted bits
+
+Level 3. Strengthen the retention result under the hypothesis
+that the number of deleted positions is uniformly bounded.
+If a fixed decoder recovers the retained part of a stream with
+bounded deficiency, prove that the longer stream itself has
+bounded deficiency.
+
+Hint. Apply the extraction estimate before choosing the new
+constant. Distinguish a fixed maximum count from a zero density.
+
+Solution. Let d be the deficiency of the recovered stream and
+c the price of the decoder. The retention estimate bounds each
+original length by its description length plus the number of
+deletions and c+d. Replace the variable number of deletions by
+the given bound B. The resulting B+c+d is independent of the
+prefix length. A sublinear unbounded count, such as the square
+positions, cannot be absorbed by this argument.
+-/
+
+theorem bounded_deletion {K : Profile} {x z : Stream} {c B : Nat}
+    (hx : Incompressible K x) (m lost : Nat → Nat)
+    (sizes : ∀ n, m n + lost n = n) (few : ∀ n, lost n ≤ B)
+    (decode : ∀ n, K x (m n) ≤ K z n + c) : Incompressible K z := by
+  obtain ⟨b, hb⟩ := retained_bits hx m lost sizes decode
+  refine ⟨B+b, fun n => ?_⟩
+  have u := hb n
+  have v := few n
+  omega
 
 /-!
 ## 25. Choosing the law
@@ -3404,6 +4079,38 @@ theorem rescale_price {p q b n D : Nat}
 theorem atom_escapes {T : Test} {x : Stream} {k : Nat}
     (small : ¬ T k x) : ¬ Captures T x :=
   fun h => small (h k)
+
+/-!
+### Exercise 25.5. Reordering biased observations
+
+Level 3. Prove that the integer weight of the concatenation of
+two words is the product of their separate weights. Deduce
+invariance under exchanging the two whole blocks. Explain why
+a stopping rule might still distinguish them.
+
+Hint. Induct on the first word. In the recursive case use
+associativity before invoking commutativity at the end.
+
+Solution. For the empty first word the product begins with one.
+For a leading bit, take its factor a or b outside, apply the
+induction hypothesis to the remaining concatenation and reassociate.
+Exchanging the blocks exchanges the two factors, preserving
+their product. The common denominator is unchanged because
+the total length is the same. A rule stopping at the first
+one distinguishes 01 from 10 even though their final weights
+agree. Its time of stopping depends on order.
+-/
+
+theorem weight_append (a b : Nat) (u v : List Bool) :
+    weight a b (u ++ v) = weight a b u * weight a b v := by
+  induction u with
+  | nil => simp [weight]
+  | cons bit xs ih =>
+    cases bit <;> simp [weight, ih, Nat.mul_assoc]
+
+theorem weight_rotate (a b : Nat) (u v : List Bool) :
+    weight a b (u ++ v) = weight a b (v ++ u) := by
+  rw [weight_append, weight_append, Nat.mul_comm]
 
 /-!
 ## 26. How little can a prefix say?
@@ -3551,6 +4258,37 @@ theorem self_observation {W V : Nat → Test} {x : Stream}
   obtain ⟨i, hi⟩ := predicts
   intro low
   exact low x random i hi
+
+/-!
+### Exercise 26.5. Triviality under a fixed recoding
+
+Level 3. Let A be K-trivial, and suppose the prefix of B of
+length n can be described at a fixed extra cost from a shortest
+description of the prefix of A of the same length. Prove that
+B is K-trivial. Give an example and explain why an unbounded
+extra lookahead is a separate issue.
+
+Hint. Combine two upper bounds. Keep the integer being described
+by the baseline cost equal to n throughout.
+
+Solution. Take the K-triviality constant d for A and the recoding
+overhead c. The description length of the B prefix is at most
+the cost of naming n plus d+c. Bitwise complement is a fixed
+recoding of this kind. A transformation that requires a longer
+prefix of A gives a baseline cost for another length m. To
+conclude the same bound we then need to compare K(m) with
+K(n). A computable choice of m from n would suffice by the
+simulation argument.
+-/
+
+theorem recode_trivial {K : Profile} {x y : Stream}
+    {cost : Nat → Nat} {c : Nat} (h : TrivialAt K cost x)
+    (mapCost : ∀ n, K y n ≤ K x n + c) : TrivialAt K cost y := by
+  obtain ⟨d, hd⟩ := h
+  refine ⟨d+c, fun n => ?_⟩
+  have e := mapCost n
+  have f := hd n
+  omega
 
 /-!
 ### Annotated reading

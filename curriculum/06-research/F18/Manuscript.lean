@@ -20,7 +20,7 @@ complexity of a point. A useful distinction will emerge. The set of
 parameters may be a single interval even when the number of points
 visible at different heights changes in sharp jumps.
 
-### Preface and prerequisites
+## Preface and prerequisites
 
 This research course joins three subjects. Use F8, Model Theory, for
 formulas with parameters and their projections. G7, Algebraic Varieties,
@@ -46,7 +46,7 @@ script. Write down exactly what its hypotheses supply. In the later
 chapters several scripts check a discrete step of a larger proof.
 The remaining geometry and analysis are explicitly distinguished.
 
-### Notation and proof conventions
+## Notation and proof conventions
 
 Natural numbers include zero. We use p/q with positive q, and on
 the unit interval we use nonnegative p. The symbols T and N usually
@@ -199,7 +199,7 @@ theorem sampled_tail {X : Type} [LE X] {S : X → Prop}
 /-!
 ### Exercise 1.4. A forbidden predicate
 
-Suppose S is visited at every even time and missed at every odd time.
+Level 3. Suppose S is visited at every even time and missed at every odd time.
 Show that S cannot have a finite convex decomposition if the observer
 moves monotonically. Apply this to an expansion of the real field in
 which the set of nonnegative integers is definable.
@@ -228,10 +228,10 @@ theorem alternating_obstruction {X : Type} [LE X] {S : X → Prop}
 /-!
 ### Exercise 1.5. Why monotonicity matters
 
-Hint. Use a path that repeatedly returns to one point.
-
-Find a single convex set of natural numbers and a moving observer for which
+Level 2. Find a single convex set of natural numbers and a moving observer for which
 the colours alternate forever.
+
+Hint. Try a path that repeatedly returns to one point.
 
 Solution. Use the singleton containing zero. Observe the position
 n modulo two at time n. The singleton is convex by antisymmetry, and
@@ -378,7 +378,7 @@ theorem height_power {x : Pair} {d : Nat} (h : Reduced x) (hd : 1 ≤ d) :
 /-!
 ### Exercise 2.4. A misleading computation
 
-Two programmes test whether the point with parameter 4/6 has height
+Level 1. Two programmes test whether the point with parameter 4/6 has height
 at most 10 on the parabola. One squares immediately. The other
 reduces first. Predict their answers and identify the invalid step.
 
@@ -572,7 +572,7 @@ theorem search_unique {x y : Pair} {T : Nat}
 /-!
 ### Exercise 3.4. A plateau and a jump
 
-Write down the search at heights 0, 15 and 16. Which of these lists
+Level 2. Write down the search at heights 0, 15 and 16. Which of these lists
 would change if the arc excluded its endpoints?
 
 Hint. Include both entries of the first row when it is present.
@@ -690,7 +690,7 @@ theorem count_bounds (T : Nat) (hT : 1 ≤ T) :
 /-!
 ### Workshop 4.3. Testing a fourth-root estimate
 
-A colleague predicts that the count on every definable plane curve
+Level 4. A colleague predicts that the count on every definable plane curve
 is at most C times the fourth root of T for all sufficiently large
 heights T. Here C can depend on the curve. Give a counterexample
 that survives both the unknown constant and an unknown starting
@@ -782,7 +782,7 @@ criterion.
 
 ### Exercise 5.1. The third power
 
-For d equal to three and T equal to 27, which denominators enter?
+Level 2. For d equal to three and T equal to 27, which denominators enter?
 How many points are there?
 
 Hint. List just the rows whose cubed denominators pass the bound.
@@ -836,7 +836,7 @@ does not assert inclusion of the graphs.
 
 ### Exercise 6.1. Two consecutive heights
 
-Compare the parabola and the cubic at height 8. Give a fraction
+Level 2. Compare the parabola and the cubic at height 8. Give a fraction
 that occurs on one search but not the other, or explain why
 none exists.
 
@@ -952,7 +952,7 @@ than presenting a separate list of true and false cases.
 
 ### Exercise 8.1. A moving exception
 
-Does the conclusion extend to a sequence of countably many
+Level 3. Does the conclusion extend to a sequence of countably many
 tests if every test eventually settles?
 
 Hint. Assign each test exactly one successful time.
@@ -1022,7 +1022,7 @@ even though their union is convex.
 
 ### Exercise 9.1. Four possible overlaps
 
-Consider A given by the intervals from 0 to 2 and from 4 to 6,
+Level 2. Consider A given by the intervals from 0 to 2 and from 4 to 6,
 and B given by the intervals from 1 to 5 and from 7 to 8.
 Take all intervals closed. Compute the nonempty intersections.
 
@@ -1136,7 +1136,7 @@ variation of the functions sampled.
 
 ### Exercise 10.1. The sign of the area
 
-Compute the determinant for abscissas 0, 2 and 5 in that
+Level 2. Compute the determinant for abscissas 0, 2 and 5 in that
 order, and predict the result after exchanging 2 and 5.
 
 Hint. Count the factors whose orientation changes.
@@ -2121,7 +2121,7 @@ determinant has absolute value at most
 m! B^m L^(m(m − 1)/2).
 
 Proof. Repeated arguments give equal rows. Otherwise order the
-arguments t₁ through t_m. Interpolate each function at these
+arguments from the first through the last. Interpolate each function at these
 arguments in the Newton basis. The polynomial of index k is the
 product of x minus the first k arguments, starting with the
 constant one for k equal to zero. The evaluation matrix factors
@@ -2551,7 +2551,7 @@ Let X be a definable family of subsets of real n-space in a fixed
 o-minimal expansion of the real field. For every positive ε there
 is a constant C depending on the family and ε such that, for every
 parameter s and every T at least one, the number of rational points
-of height at most T in the transcendental part of X_s is at most
+of height at most T in the transcendental part of the fiber at s is at most
 C T^ε. The height of a reduced signed fraction is the maximum of
 the absolute numerator and positive denominator. For tuples take
 the largest coordinate height.
@@ -2850,6 +2850,7 @@ theorem no_exponent_gap (B r : Nat) :
     ∃ n N : Nat, B < n ∧ n^r ≤ N ∧ N ≤ 1 * n^r := by
   refine ⟨B + 1, (B + 1)^r, Nat.lt_succ_self _, Nat.le_refl _, ?_⟩
   rw [Nat.one_mul]
+  exact Nat.le_refl _
 
 /-!
 ### Exercise 26.3. Recover the missing exponent
@@ -2878,6 +2879,7 @@ loss of uniformity.
 
 theorem moving_constant (n r : Nat) : n^(r+1) ≤ n * n^r := by
   rw [Nat.pow_succ, Nat.mul_comm]
+  exact Nat.le_refl _
 
 /-!
 ### From a proof on paper to a formal project
@@ -2925,8 +2927,8 @@ Jonathan Pila, On the algebraic points of a definable set,
 Selecta Mathematica 15 (2009). The source for extending the count
 to algebraic coordinates of bounded degree in Chapter 24.
 
-Jonathan Pila, O-minimality and the André-Oort conjecture for
-complex affine n-space, Annals of Mathematics 173 (2011),
+Jonathan Pila, O-minimality and the André-Oort conjecture for Cⁿ,
+Annals of Mathematics 173 (2011),
 1779–1840. Consult the paper for the modular uniformization and
 special loci behind Chapters 22 and 25. DOI 10.4007/annals.2011.173.3.11.
 -/

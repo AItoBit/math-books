@@ -49,7 +49,7 @@ BOOKS = {
     "Discrete": ("Discrete_Mathematics_with_Lean_4.pdf", json.loads(check_discrete.MAP.read_text(encoding="utf-8"))["pages"], 15),
     "LinearAlgebra": ("Linear_Algebra.pdf", check_linear.EDITION["pages"], check_linear.COUNT),
     "RealAnalysis": ("One_Variable_Real_Analysis.pdf", 273, 16),
-    "Statistics": ("Statistics_with_Lean_4.pdf", 252, 17),
+    "Statistics": ("Statistics_with_Lean_4.pdf", 256, 17),
     "StatisticsPractice": ("Statistics_Practice.pdf", 42, 17),
     "Calculus": ("Calculus_II_Lean4.pdf", 216, 15),
     "CalculusPractice": ("Calculus_II_Practice.pdf", 18, 15),

@@ -19,7 +19,7 @@ namespace MathBooks.Statistics
 /-!
 # Statistics with Lean 4
 
-Year 1 · Semester 1 · 252 pages · [Open book](books/Statistics.pdf#page=1)
+Year 1 · Semester 1 · 256 pages · [Open book](books/Statistics.pdf#page=1)
 
  * [Contents · 2](books/Statistics.pdf#page=2)
  * [How to study a statistical claim · 3](books/Statistics.pdf#page=3)
@@ -28,9 +28,9 @@ Year 1 · Semester 1 · 252 pages · [Open book](books/Statistics.pdf#page=1)
 
 What is the unit of observation? How did it enter the sample? What would have been different under another assignment? Return to these questions before choosing a formula. Try the linked practice problems before opening the worked solutions.
 
-Scope. Each of the 278 numbered items has a statement, an English argument and a Lean declaration. The 142 exercises share the numbering of the print edition. A calculation with a supplied critical value checks the calculation. The distributional assumptions and the suitability of the study design require their own justification. Chapter 5 ends with the central limit theorem for the sample mean and its threshold probabilities. Section 7.4 derives the exact chi-square, Student and F laws for Gaussian samples.
+Scope. Each of the 282 numbered items has a statement, an English argument and a Lean declaration. The 142 exercises share the numbering of the print edition. A calculation with a supplied critical value checks the calculation. The distributional assumptions and the suitability of the study design require their own justification. Chapter 5 ends with the central limit theorem for the sample mean and its threshold probabilities. Section 7.4 derives the exact chi-square, Student and F laws for Gaussian samples.
 
-[Proof index and build evidence](verification/Statistics/) · [Exercise directory](books/Statistics.pdf#page=241)
+[Proof index and build evidence](verification/Statistics/) · [Exercise directory](books/Statistics.pdf#page=245)
 -/
 
 
@@ -206,7 +206,7 @@ The sample variance and standard deviation for $`n\ge2` are
 
 $$`s^2=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar x)^2,\qquad s=\sqrt{s^2}.`
 
-Once the mean is known, the first $`n-1` deviations determine the last. This constraint explains the loss of one degree of freedom. Under independent sampling from a common population with finite variance, the divisor $`n-1` makes $`s^2` unbiased for that variance. For a complete finite population described on its own terms, the mean squared deviation instead uses $`n`.
+Once the mean is known, the first $`n-1` deviations determine the last. This constraint explains the loss of one degree of freedom. Under independent sampling from a common population with finite variance, the divisor $`n-1` makes $`s^2` unbiased for that variance. See [Theorem 7.30](books/Statistics.pdf#page=125). For a complete finite population described on its own terms, the mean squared deviation instead uses $`n`.
 
 Use the median and IQR for a resistant description of skewed data. Pair the mean with the standard deviation for approximately symmetric data without extreme tails. For a change of units $`y_i=a+bx_i`, the mean becomes $`a+b\bar x` and the standard deviation becomes $`|b|s`. Translation disappears when we subtract the new mean.
 -/
@@ -2509,7 +2509,7 @@ Solution. Complete the square to get $`1/4-p(1-p)=(p-1/2)^2`. Division by $`n>0`
 theorem worst (n p : ℝ) (hn : 0 < n) :
     p*(1-p)/n ≤ 1/(4*n) ∧ (p*(1-p)/n=1/(4*n) ↔ p=1/2) := by
   rw [show (1:ℝ)/(4*n)=1/4/n by field_simp, div_le_div_iff_of_pos_right hn,
-    div_left_inj' hn.ne']
+    div_left_inj₀ hn.ne']
   constructor
   · nlinarith [sq_nonneg (p-1/2)]
   · constructor
@@ -3126,13 +3126,14 @@ namespace C07
 /-!
 ## 7. Comparing means and spreads
 
-[Read pages 96–122](books/Statistics.pdf#page=96) · [Practice](MathBooks/StatisticsPractice/?chapter=7)
+[Read pages 96–126](books/Statistics.pdf#page=96) · [Practice](MathBooks/StatisticsPractice/?chapter=7)
 
  * [7.1 One mean and matched pairs · 97](books/Statistics.pdf#page=97)
  * [7.2 Independent groups and the Welch procedure · 101](books/Statistics.pdf#page=101)
  * [7.3 Spread, robustness and planning · 104](books/Statistics.pdf#page=104)
  * [Chapter 7 exercises · 106](books/Statistics.pdf#page=106)
  * [7.4 Where the reference laws come from · 109](books/Statistics.pdf#page=109)
+ * [7.5 Why the divisor is one less · 123](books/Statistics.pdf#page=123)
 
 Five devices run the same task under an old scheduler and a new one. The reductions in running time, measured as old minus new, are $`1,2,2,3,2` milliseconds. Is there evidence of an improvement? A device may be slow under both schedulers. Pairing controls for a shared device effect. Estimate the variability of the five differences before deciding whether the design improved precision.
 
@@ -3206,7 +3207,7 @@ theorem pairedRuns :
 /-!
 #### What the denominator estimates
 
-For independent observations with common mean $`\mu` and variance $`\sigma^2`, each difference $`X_i-X_j` with $`i\ne j` has mean zero and variance $`2\sigma^2`. Thus each off-diagonal squared difference has expectation $`2\sigma^2`. The $`n` diagonal differences vanish. Taking expectations in the pairwise identity gives $`n(n-1)2\sigma^2` for the sum on the left. Dividing by $`2n(n-1)` gives $`E(S^2)=\sigma^2`. This argument requires finite variance and does not require normality.
+For independent observations with common mean $`\mu` and variance $`\sigma^2`, each difference $`X_i-X_j` with $`i\ne j` has mean zero and variance $`2\sigma^2`. Thus each off-diagonal squared difference has expectation $`2\sigma^2`. The $`n` diagonal differences vanish. Taking expectations in the pairwise identity gives $`n(n-1)2\sigma^2` for the sum on the left. Dividing by $`2n(n-1)` gives $`E(S^2)=\sigma^2`. See [Theorem 7.30](books/Statistics.pdf#page=125) for a second proof under finite variance, without normality.
 -/
 
 /-!
@@ -3722,18 +3723,16 @@ Proof. Translation subtracts μ from the mean and preserves the variance. Scalin
 theorem standardRow {m : ℕ} (X : Fin m → Ω → ℝ) (μ σ : ℝ)
     (hs : 0 < σ) (hi : iIndepFun X P)
     (hg : ∀ i, HasLaw (X i)
-      (gaussianReal μ ⟨σ^2, sq_nonneg σ⟩) P) :
+      (gaussianReal μ (NNReal.mk (σ^2) (sq_nonneg σ))) P) :
     HasLaw (fun ω i ↦ (X i ω - μ) / σ) (normals m) P := by
   have hv : NNReal.mk (σ^2) (sq_nonneg σ) ≠ 0 := by
     intro h
-    have hh : σ^2 = 0 := congrArg (fun v : ℝ≥0 ↦ (v : ℝ)) h
+    have hh : σ^2 = 0 := congrArg (fun v : NNReal ↦ (v : ℝ)) h
     exact (pow_ne_zero 2 hs.ne') hh
   have h (i : Fin m) : HasLaw (fun ω ↦ (X i ω - μ) / σ)
       (gaussianReal 0 1) P := by
-    have g := gaussianReal_div_const
-      (gaussianReal_sub_const (hg i) μ) σ
-    rw [← div_self hv]
-    simpa only [sub_self, zero_div] using g
+    simpa only [sub_self, zero_div, div_self hv] using
+      gaussianReal_div_const (gaussianReal_sub_const (hg i) μ) σ
   exact (hi.comp (fun _ x ↦ (x - μ) / σ)
     (by fun_prop)).hasLaw_pi (μ := fun _ ↦ gaussianReal 0 1) h
 
@@ -3782,7 +3781,7 @@ Proof. Standardize all readings by Lemma 7.20. Apply the product law of Theorem 
 theorem jointSampling {n : ℕ} (X : Fin (n+1) → Ω → ℝ) (μ σ : ℝ)
     (hs : 0 < σ) (hi : iIndepFun X P)
     (hg : ∀ i, HasLaw (X i)
-      (gaussianReal μ ⟨σ^2, sq_nonneg σ⟩) P) :
+      (gaussianReal μ (NNReal.mk (σ^2) (sq_nonneg σ))) P) :
     HasLaw (fun ω ↦
       (√((n+1 : ℕ) : ℝ) * (average (fun i ↦ X i ω) - μ) / σ,
         residualSS (fun i ↦ X i ω) / σ^2))
@@ -3803,7 +3802,7 @@ Proof. Project the product law of Theorem 7.22 onto its second coordinate. Integ
 theorem variancePivot {n : ℕ} (X : Fin (n+1) → Ω → ℝ) (μ σ : ℝ)
     (hs : 0 < σ) (hi : iIndepFun X P)
     (hg : ∀ i, HasLaw (X i)
-      (gaussianReal μ ⟨σ^2, sq_nonneg σ⟩) P) :
+      (gaussianReal μ (NNReal.mk (σ^2) (sq_nonneg σ))) P) :
     HasLaw (fun ω ↦ residualSS (fun i ↦ X i ω) / σ^2)
       (chiSq n) P := by
   have : IsProbabilityMeasure (chiSq n) := by
@@ -3849,7 +3848,7 @@ theorem studentPivot {n : ℕ} (hn : 0 < n)
     (X : Fin (n+1) → Ω → ℝ) (μ σ : ℝ)
     (hs : 0 < σ) (hi : iIndepFun X P)
     (hg : ∀ i, HasLaw (X i)
-      (gaussianReal μ ⟨σ^2, sq_nonneg σ⟩) P) :
+      (gaussianReal μ (NNReal.mk (σ^2) (sq_nonneg σ))) P) :
     HasLaw (fun ω ↦
       √((n+1 : ℕ) : ℝ) * (average (fun i ↦ X i ω) - μ) /
         √(residualSS (fun i ↦ X i ω) / n)) (studentLaw n) P := by
@@ -3910,6 +3909,126 @@ theorem twoReadings :
       2 * (average x - 3)^2 / residualSS x = (1/2 : ℝ)^2 := by
   norm_num [residualSS, average, Fin.sum_univ_two]
 
+/-!
+### 7.5 · Why the divisor is one less than the sample size
+
+Suppose a technician estimates the variability of a sensor. The true baseline is unknown, so she measures deviations from the observed average. Fitting the baseline makes the readings look closer together. How much variation does this remove on average?
+
+We now drop the Gaussian assumption. In a row of m observations let μ be their common expectation and v their common variance. Assume finite second moments and independence within the row. Write T for the sum of the readings. We will compute the expected value of Q by subtracting the mean component of the total squared length. This also explains the pooled denominator used in Chapter 12.
+
+Lemma 7.28. The second moment of the total
+
+The expected square of T is m times the common variance plus the square of m times the common mean.
+
+Proof. A finite sum of square-integrable observations is square-integrable. Each term is integrable, so linearity gives E(T) = mμ. Independence eliminates every covariance between distinct observations. Thus Var(T) = mv. Add the square of E(T) to the variance to recover the second moment. Only the variance step uses independence.
+-/
+
+theorem totalMoment {m : ℕ} (X : Fin m → Ω → ℝ) (μ v : ℝ)
+    (h2 : ∀ i, MemLp (X i) 2 P) (hi : iIndepFun X P)
+    (hm : ∀ i, P[X i] = μ) (hv : ∀ i, Var[X i; P] = v) :
+    P[(∑ i, X i)^2] = m * v + (m * μ)^2 := by
+  have ht : MemLp (∑ i, X i) 2 P :=
+    memLp_finsetSum' _ (fun i _ ↦ h2 i)
+  have htMean : P[∑ i, X i] = m * μ := by
+    simp only [Finset.sum_apply]
+    rw [integral_finsetSum _ (f := X)
+      (fun i _ ↦ (h2 i).integrable (by simp))]
+    simp [hm]
+  have htVar : Var[∑ i, X i; P] = m * v := by
+    rw [IndepFun.variance_sum (fun i _ ↦ h2 i)
+      (fun _ _ _ _ hij ↦ hi.indepFun hij)]
+    simp [hv]
+  rw [variance_eq_sub ht, htMean] at htVar
+  exact sub_eq_iff_eq_add.mp htVar
+
+/-!
+Theorem 7.29. Expected residual variation
+
+For a nonempty row, the residual sum of squares Q is integrable and has expectation (m − 1)v.
+
+Proof. Each square has expectation v + μ², so the total squared length has expectation m(v + μ²). By Lemma 7.15 the fitted component has squared length T²/m. Lemma 7.28 gives its expectation as v + mμ². Both quantities are integrable by the second moment assumption, so we can subtract their expectations. The terms containing μ cancel, leaving (m − 1)v. In particular one observation leaves zero residual variation.
+-/
+
+theorem residualExpectation {m : ℕ} (h : 0 < m)
+    (X : Fin m → Ω → ℝ) (μ v : ℝ) (h2 : ∀ i, MemLp (X i) 2 P)
+    (hi : iIndepFun X P) (hm : ∀ i, P[X i] = μ)
+    (hv : ∀ i, Var[X i; P] = v) :
+    Integrable (fun ω ↦ residualSS (fun i ↦ X i ω)) P ∧
+    (∫ ω, residualSS (fun i ↦ X i ω) ∂P) = (m - 1 : ℝ) * v := by
+  have hn : (m : ℝ) ≠ 0 := by positivity
+  have ht : MemLp (∑ i, X i) 2 P :=
+    memLp_finsetSum' _ (fun i _ ↦ h2 i)
+  have hs (i : Fin m) : Integrable (fun ω ↦ X i ω ^ 2) P :=
+    (h2 i).integrable_sq
+  have ht2 : Integrable (fun ω ↦ ((∑ i, X i) ω)^2 / m) P :=
+    ht.integrable_sq.div_const _
+  have he : (fun ω ↦ residualSS (fun i ↦ X i ω)) =
+      fun ω ↦ (∑ i, (X i ω)^2) - ((∑ i, X i) ω)^2 / m := by
+    funext ω
+    have a := splitSS (fun i ↦ X i ω) h
+    unfold zSum at a
+    rw [div_pow, Real.sq_sqrt (Nat.cast_nonneg m)] at a
+    rw [Finset.sum_apply]
+    linarith only [a]
+  have hr (i : Fin m) : (∫ ω, (X i ω)^2 ∂P) = v + μ^2 := by
+    have a := hv i
+    rw [variance_eq_sub (h2 i), hm i] at a
+    exact sub_eq_iff_eq_add.mp a
+  have hb := integrable_finsetSum Finset.univ
+    (f := fun i ω ↦ (X i ω)^2) (fun i _ ↦ hs i)
+  rw [he]
+  refine ⟨hb.sub ht2, ?_⟩
+  rw [integral_sub hb ht2, integral_div,
+    integral_finsetSum _ (f := fun i ω ↦ (X i ω)^2) (fun i _ ↦ hs i)]
+  have ha := totalMoment X μ v h2 hi hm hv
+  simp only [Pi.pow_apply] at ha
+  simp only [hr, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul, ha]
+  field_simp
+  ring
+
+/-!
+Theorem 7.30. Unbiased sample variance
+
+With at least two observations, dividing Q by m − 1 gives an estimator whose expectation is v.
+
+Proof. The divisor is a fixed positive number. Pull it out of the integral. Theorem 7.29 evaluates the remaining expectation as (m − 1)v, so the factor cancels. Using m instead would multiply the target by (m − 1)/m. The distinction matters most for small samples.
+-/
+
+theorem unbiasedSampleVariance {m : ℕ} (h : 1 < m)
+    (X : Fin m → Ω → ℝ) (μ v : ℝ) (h2 : ∀ i, MemLp (X i) 2 P)
+    (hi : iIndepFun X P) (hm : ∀ i, P[X i] = μ)
+    (hv : ∀ i, Var[X i; P] = v) :
+    (∫ ω, residualSS (fun i ↦ X i ω) / (m - 1 : ℝ) ∂P) = v := by
+  have hgt : (1 : ℝ) < m := by exact_mod_cast h
+  have hn : (m : ℝ) - 1 ≠ 0 := sub_ne_zero.mpr hgt.ne'
+  rw [integral_div,
+    (residualExpectation (zero_lt_one.trans h) X μ v h2 hi hm hv).2]
+  exact mul_div_cancel_left₀ v hn
+
+/-!
+Theorem 7.31. Pooling groups with different means
+
+Suppose k nonempty groups have a common variance v and independently sampled observations within each group. Let N be the total number of observations and W the sum of the k residual sums of squares. Then E(W) = (N − k)v. The group means and group sizes may differ.
+
+Proof. Apply Theorem 7.29 to each group separately. A group of size m contributes (m − 1)v in expectation, regardless of its mean. Summing these contributions subtracts exactly k fitted means from the total count. This addition of expectations does not require independence between groups. When N exceeds k, dividing by N − k therefore gives an unbiased pooled estimator. A distributional statement about an analysis-of-variance test requires further assumptions.
+-/
+
+theorem pooledExpectation {k : ℕ} (m : Fin k → ℕ)
+    (h : ∀ j, 0 < m j) (X : (j : Fin k) → Fin (m j) → Ω → ℝ)
+    (μ : Fin k → ℝ) (v : ℝ) (h2 : ∀ j i, MemLp (X j i) 2 P)
+    (hi : ∀ j, iIndepFun (X j) P) (hm : ∀ j i, P[X j i] = μ j)
+    (hv : ∀ j i, Var[X j i; P] = v) :
+    (∫ ω, ∑ j, residualSS (fun i ↦ X j i ω) ∂P) =
+      ((∑ j, (m j : ℝ)) - k) * v := by
+  have hg (j : Fin k) :=
+    residualExpectation (h j) (X j) (μ j) v (h2 j) (hi j) (hm j) (hv j)
+  rw [integral_finsetSum _ (f := fun j ω ↦
+    residualSS (fun i ↦ X j i ω)) (fun j _ ↦ (hg j).1)]
+  simp only [fun j ↦ (hg j).2, ← Finset.sum_mul,
+    Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul, mul_one]
+
 end C07
 
 namespace C08
@@ -3917,11 +4036,11 @@ namespace C08
 /-!
 ## 8. Estimating success rates
 
-[Read pages 123–131](books/Statistics.pdf#page=123) · [Practice](MathBooks/StatisticsPractice/?chapter=8)
+[Read pages 127–135](books/Statistics.pdf#page=127) · [Practice](MathBooks/StatisticsPractice/?chapter=8)
 
- * [8.1 One binary outcome · 124](books/Statistics.pdf#page=124)
- * [8.2 Absolute and relative differences · 127](books/Statistics.pdf#page=127)
- * [Chapter 8 exercises · 129](books/Statistics.pdf#page=129)
+ * [8.1 One binary outcome · 128](books/Statistics.pdf#page=128)
+ * [8.2 Absolute and relative differences · 131](books/Statistics.pdf#page=131)
+ * [Chapter 8 exercises · 133](books/Statistics.pdf#page=133)
 
 Two firmware versions face the same qualification test. Version A passes on $`80` of $`100` devices, version B on $`60` of $`100` different devices. Each device is classified once. The team wants an estimate of the pass probability under each version and of the improvement from switching versions.
 
@@ -4220,12 +4339,12 @@ namespace C09
 /-!
 ## 9. Counts, independence and fit
 
-[Read pages 132–143](books/Statistics.pdf#page=132) · [Practice](MathBooks/StatisticsPractice/?chapter=9)
+[Read pages 136–147](books/Statistics.pdf#page=136) · [Practice](MathBooks/StatisticsPractice/?chapter=9)
 
- * [9.1 Testing a relationship between categories · 133](books/Statistics.pdf#page=133)
- * [9.2 How the sampling model enters a table · 136](books/Statistics.pdf#page=136)
- * [9.3 Goodness of fit for a single distribution · 139](books/Statistics.pdf#page=139)
- * [Chapter 9 exercises · 142](books/Statistics.pdf#page=142)
+ * [9.1 Testing a relationship between categories · 137](books/Statistics.pdf#page=137)
+ * [9.2 How the sampling model enters a table · 140](books/Statistics.pdf#page=140)
+ * [9.3 Goodness of fit for a single distribution · 143](books/Statistics.pdf#page=143)
+ * [Chapter 9 exercises · 146](books/Statistics.pdf#page=146)
 
 The pass rates in Chapter 8 can be arranged in a table. Think of one row for each firmware version and one column for each outcome. The same layout can accommodate a third version or break failures down by cause. A single difference between proportions can no longer describe all the discrepancies.
 
@@ -4647,11 +4766,11 @@ open Finset
 /-!
 ## 10. Regression inference and prediction
 
-[Read pages 144–153](books/Statistics.pdf#page=144) · [Practice](MathBooks/StatisticsPractice/?chapter=10)
+[Read pages 148–157](books/Statistics.pdf#page=148) · [Practice](MathBooks/StatisticsPractice/?chapter=10)
 
- * [10.1 Fitting a line and quantifying uncertainty · 145](books/Statistics.pdf#page=145)
- * [10.2 Decomposing variation and testing a slope · 149](books/Statistics.pdf#page=149)
- * [Chapter 10 exercises · 152](books/Statistics.pdf#page=152)
+ * [10.1 Fitting a line and quantifying uncertainty · 149](books/Statistics.pdf#page=149)
+ * [10.2 Decomposing variation and testing a slope · 153](books/Statistics.pdf#page=153)
+ * [Chapter 10 exercises · 156](books/Statistics.pdf#page=156)
 
 A sensor sits on a test bench. Five settings of a dial give five readings. The technician wants a calibration line, the engineer wants a plausible range for tomorrow's reading, and a reviewer wants to know whether changing the setting makes any detectable difference. They can all use one fit. They cannot all use the same interval.
 
@@ -4953,11 +5072,11 @@ namespace C11
 /-!
 ## 11. Multiple regression
 
-[Read pages 154–162](books/Statistics.pdf#page=154) · [Practice](MathBooks/StatisticsPractice/?chapter=11)
+[Read pages 158–166](books/Statistics.pdf#page=158) · [Practice](MathBooks/StatisticsPractice/?chapter=11)
 
- * [11.1 Partial slopes and model comparisons · 155](books/Statistics.pdf#page=155)
- * [11.2 A throughput experiment · 158](books/Statistics.pdf#page=158)
- * [Chapter 11 exercises · 160](books/Statistics.pdf#page=160)
+ * [11.1 Partial slopes and model comparisons · 159](books/Statistics.pdf#page=159)
+ * [11.2 A throughput experiment · 162](books/Statistics.pdf#page=162)
+ * [Chapter 11 exercises · 164](books/Statistics.pdf#page=164)
 
 A laboratory tests two switches on an instrument. Each switch can change throughput, and switching both together might do more than the sum of their individual changes. A table of pairwise correlations cannot answer every question about this design. We need to say what is being held fixed, what else enters the model, and what residual pattern would argue for a different model.
 
@@ -5226,11 +5345,11 @@ open Finset
 /-!
 ## 12. One-way analysis of variance
 
-[Read pages 163–171](books/Statistics.pdf#page=163) · [Practice](MathBooks/StatisticsPractice/?chapter=12)
+[Read pages 167–175](books/Statistics.pdf#page=167) · [Practice](MathBooks/StatisticsPractice/?chapter=12)
 
- * [12.1 Separating group effects from noise · 164](books/Statistics.pdf#page=164)
- * [12.2 Contrasts and simultaneous comparisons · 167](books/Statistics.pdf#page=167)
- * [Chapter 12 exercises · 170](books/Statistics.pdf#page=170)
+ * [12.1 Separating group effects from noise · 168](books/Statistics.pdf#page=168)
+ * [12.2 Contrasts and simultaneous comparisons · 171](books/Statistics.pdf#page=171)
+ * [Chapter 12 exercises · 174](books/Statistics.pdf#page=174)
 
 Nine test panels receive one of three protective coatings. Each panel is exposed to abrasion until its coating fails. The factory would like to know whether average lifetime differs among the products. The design engineer has a more specific question. Does the experimental coating outlast the average of the two established products?
 
@@ -5347,7 +5466,7 @@ Call C the experimental coating and A and B the established products. Assume ran
 
 #### Why pooling estimates the noise
 
-For m independent observations, expected squared error about their true mean totals mσ². Centering at the sample mean subtracts m times the variance of that mean, or σ². Summing leaves (N−k)σ². Under the Gaussian null the between-group and within-group projections are orthogonal. Their squared lengths divided by σ² are independent chi-square variables with k−1 and N−k degrees. Dividing each by its degrees and taking their ratio gives the F law.
+For m independent observations, expected squared error about their true mean totals mσ². Centering at the sample mean subtracts m times the variance of that mean, or σ². Summing leaves (N−k)σ² by [Theorem 7.31](books/Statistics.pdf#page=126). Under the Gaussian null the between-group and within-group projections are orthogonal. Their squared lengths divided by σ² are independent chi-square variables with k−1 and N−k degrees. Dividing each by its degrees and taking their ratio gives the F law.
 
 #### From one group to the whole table
 
@@ -5517,11 +5636,11 @@ namespace C13
 /-!
 ## 13. Two-way analysis of variance
 
-[Read pages 172–180](books/Statistics.pdf#page=172) · [Practice](MathBooks/StatisticsPractice/?chapter=13)
+[Read pages 176–184](books/Statistics.pdf#page=176) · [Practice](MathBooks/StatisticsPractice/?chapter=13)
 
- * [13.1 Main effects and interactions · 173](books/Statistics.pdf#page=173)
- * [13.2 Inference in a replicated factorial design · 176](books/Statistics.pdf#page=176)
- * [Chapter 13 exercises · 179](books/Statistics.pdf#page=179)
+ * [13.1 Main effects and interactions · 177](books/Statistics.pdf#page=177)
+ * [13.2 Inference in a replicated factorial design · 180](books/Statistics.pdf#page=180)
+ * [Chapter 13 exercises · 183](books/Statistics.pdf#page=183)
 
 A process engineer can change the material and the operating temperature. Testing each change separately would seem economical. Yet if a temperature increase benefits one material and hurts another, the average temperature effect can be zero while the choice matters for every run. A factorial experiment deliberately crosses the two factors so that each material is tested at both temperatures.
 
@@ -5796,11 +5915,11 @@ namespace C14
 /-!
 ## 14. Logistic regression
 
-[Read pages 181–189](books/Statistics.pdf#page=181) · [Practice](MathBooks/StatisticsPractice/?chapter=14)
+[Read pages 185–193](books/Statistics.pdf#page=185) · [Practice](MathBooks/StatisticsPractice/?chapter=14)
 
- * [14.1 From a binary outcome to a fitted probability · 182](books/Statistics.pdf#page=182)
- * [14.2 Inference and adjusted odds ratios · 185](books/Statistics.pdf#page=185)
- * [Chapter 14 exercises · 188](books/Statistics.pdf#page=188)
+ * [14.1 From a binary outcome to a fitted probability · 186](books/Statistics.pdf#page=186)
+ * [14.2 Inference and adjusted odds ratios · 189](books/Statistics.pdf#page=189)
+ * [Chapter 14 exercises · 192](books/Statistics.pdf#page=192)
 
 An inspector checks components on two production lines. On the original line 6 of 30 fail inspection. On the new line 12 of 24 fail. The manager hears that failure is four times as likely on the new line. That statement mixes up two measures. The observed probabilities have ratio $`2.5`, while the observed odds have ratio $`4`.
 
@@ -6129,12 +6248,12 @@ open Finset
 /-!
 ## 15. Rank-based tests
 
-[Read pages 190–202](books/Statistics.pdf#page=190) · [Practice](MathBooks/StatisticsPractice/?chapter=15)
+[Read pages 194–206](books/Statistics.pdf#page=194) · [Practice](MathBooks/StatisticsPractice/?chapter=15)
 
- * [15.1 The Wilcoxon rank sum test · 191](books/Statistics.pdf#page=191)
- * [15.2 The Wilcoxon signed rank test · 194](books/Statistics.pdf#page=194)
- * [15.3 The Kruskal–Wallis test · 197](books/Statistics.pdf#page=197)
- * [Chapter 15 exercises · 200](books/Statistics.pdf#page=200)
+ * [15.1 The Wilcoxon rank sum test · 195](books/Statistics.pdf#page=195)
+ * [15.2 The Wilcoxon signed rank test · 198](books/Statistics.pdf#page=198)
+ * [15.3 The Kruskal–Wallis test · 201](books/Statistics.pdf#page=201)
+ * [Chapter 15 exercises · 204](books/Statistics.pdf#page=204)
 
 One service desk handles a complicated request that takes an hour. Every other request takes only minutes. The hour is real and matters to someone planning staff capacity. A second question, whether one desk tends to be faster than another, can be approached by comparing the order of the times. Moving the largest time still farther away has no effect on its rank.
 
@@ -6524,14 +6643,14 @@ namespace C16
 /-!
 ## 16. Bootstrap and permutation methods
 
-[Read pages 203–217](books/Statistics.pdf#page=203) · [Practice](MathBooks/StatisticsPractice/?chapter=16)
+[Read pages 207–221](books/Statistics.pdf#page=207) · [Practice](MathBooks/StatisticsPractice/?chapter=16)
 
- * [16.1 Constructing a bootstrap distribution · 204](books/Statistics.pdf#page=204)
- * [16.2 Standard errors and studentization · 206](books/Statistics.pdf#page=206)
- * [16.3 Accuracy, small samples and extremes · 208](books/Statistics.pdf#page=208)
- * [16.4 From a resampling law to an interval · 210](books/Statistics.pdf#page=210)
- * [16.5 Permutation tests and exchangeability · 213](books/Statistics.pdf#page=213)
- * [Chapter 16 exercises · 215](books/Statistics.pdf#page=215)
+ * [16.1 Constructing a bootstrap distribution · 208](books/Statistics.pdf#page=208)
+ * [16.2 Standard errors and studentization · 210](books/Statistics.pdf#page=210)
+ * [16.3 Accuracy, small samples and extremes · 212](books/Statistics.pdf#page=212)
+ * [16.4 From a resampling law to an interval · 214](books/Statistics.pdf#page=214)
+ * [16.5 Permutation tests and exchangeability · 217](books/Statistics.pdf#page=217)
+ * [Chapter 16 exercises · 219](books/Statistics.pdf#page=219)
 
 Three jobs take 2, 4 and 9 minutes. If we could repeat the study, how much might the mean change? A bootstrap treats the empirical distribution as a temporary population. Each resample imitates the act of sampling from it. A permutation test asks a different question about what might have happened under a particular null hypothesis.
 
@@ -7043,13 +7162,13 @@ namespace C17
 /-!
 ## 17. Process control and capability
 
-[Read pages 218–232](books/Statistics.pdf#page=218) · [Practice](MathBooks/StatisticsPractice/?chapter=17)
+[Read pages 222–236](books/Statistics.pdf#page=222) · [Practice](MathBooks/StatisticsPractice/?chapter=17)
 
- * [17.1 Monitoring location and spread · 219](books/Statistics.pdf#page=219)
- * [17.2 Designing a chart and responding to signals · 222](books/Statistics.pdf#page=222)
- * [17.3 Capability relative to specifications · 225](books/Statistics.pdf#page=225)
- * [17.4 Charts for a proportion nonconforming · 228](books/Statistics.pdf#page=228)
- * [Chapter 17 exercises · 230](books/Statistics.pdf#page=230)
+ * [17.1 Monitoring location and spread · 223](books/Statistics.pdf#page=223)
+ * [17.2 Designing a chart and responding to signals · 226](books/Statistics.pdf#page=226)
+ * [17.3 Capability relative to specifications · 229](books/Statistics.pdf#page=229)
+ * [17.4 Charts for a proportion nonconforming · 232](books/Statistics.pdf#page=232)
+ * [Chapter 17 exercises · 234](books/Statistics.pdf#page=234)
 
 A machine cuts spacers for an instrument. The target length is $`50` mm, and the customer accepts individual lengths from $`42` to $`58` mm. A stable historical run had mean $`50` mm and individual standard deviation $`2` mm. Every hour an operator measures four consecutive spacers and records their mean and spread.
 
@@ -7567,21 +7686,21 @@ end C17
 /-!
 ## Further reading and reference
 
- * [Four data laboratories · 233](books/Statistics.pdf#page=233)
- * [Sampling and testing laboratory · 234](books/Statistics.pdf#page=234)
- * [Models laboratory · 235](books/Statistics.pdf#page=235)
- * [Resampling and monitoring laboratory · 236](books/Statistics.pdf#page=236)
- * [Choosing a procedure · 237](books/Statistics.pdf#page=237)
- * [Probability and critical-value tables · 238](books/Statistics.pdf#page=238)
- * [Student and chi-square quantiles · 239](books/Statistics.pdf#page=239)
- * [F quantiles · 240](books/Statistics.pdf#page=240)
- * [Exercise and solution directory · 241](books/Statistics.pdf#page=241)
- * [Subject index · 246](books/Statistics.pdf#page=246)
- * [Sources, data and verification · 248](books/Statistics.pdf#page=248)
+ * [Four data laboratories · 237](books/Statistics.pdf#page=237)
+ * [Sampling and testing laboratory · 238](books/Statistics.pdf#page=238)
+ * [Models laboratory · 239](books/Statistics.pdf#page=239)
+ * [Resampling and monitoring laboratory · 240](books/Statistics.pdf#page=240)
+ * [Choosing a procedure · 241](books/Statistics.pdf#page=241)
+ * [Probability and critical-value tables · 242](books/Statistics.pdf#page=242)
+ * [Student and chi-square quantiles · 243](books/Statistics.pdf#page=243)
+ * [F quantiles · 244](books/Statistics.pdf#page=244)
+ * [Exercise and solution directory · 245](books/Statistics.pdf#page=245)
+ * [Subject index · 250](books/Statistics.pdf#page=250)
+ * [Sources, data and verification · 252](books/Statistics.pdf#page=252)
 
 ### Field notes
 
-[Field notes in print](books/Statistics.pdf#page=249)
+[Field notes in print](books/Statistics.pdf#page=253)
 
 #### Reproducing the deadline decision
 

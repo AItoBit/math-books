@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 # Number of main chapters, mathematical results and solved exercises.
-BOOKS = {"Statistics": (17, 278, 142)}
+BOOKS = {"Statistics": (17, 282, 142)}
 SEMESTER = ROOT / "Year 1" / "Semester 1"
 ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
 

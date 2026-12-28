@@ -2580,7 +2580,7 @@ theorem eliminateInterval {A : Type} (r : A → A → Prop)
 
 **Solution.** Expand a failed strict comparison into equality or the reverse comparison. Similarly replace a disequality by the two possible strict comparisons. Remove reflexive comparisons according to their truth value. Each remaining conjunction either specifies the new point by an equality, in which case substitute that value throughout, or gives finitely many strict upper and lower bounds. Conditions that omit the new variable can be kept unchanged.
 
-When both lists are nonempty require every lower bound to be below every upper bound. These finitely many comparisons suffice by taking a greatest lower entry and a least upper entry and using density. A single nonempty list is handled by the absence of endpoints. With both lists empty use nonemptiness. The resulting disjunction is quantifier-free. Negation converts universal quantification to the existential case. Induction from the innermost binder eliminates all quantifiers. The next result formalizes the finite two-sided case. The other cases in this solution explain how that result fits into elimination for the full order language.
+When both lists are nonempty require every lower bound to be below every upper bound. These finitely many comparisons suffice by taking a greatest lower entry and a least upper entry and using density. A single nonempty list is handled by the absence of endpoints. With both lists empty use nonemptiness. The resulting disjunction is quantifier-free. Negation converts universal quantification to the existential case. Induction from the innermost binder eliminates all quantifiers. The rest of this workshop formalizes witness elimination for lists of bounds and for finite disjunctions of normalized clauses. The conversion of arbitrary Boolean syntax to that normal form remains a separate step.
 
 ## From two inequalities to arbitrarily many
 
@@ -2785,6 +2785,141 @@ theorem noWitnessAtSharedBound {A : Type} (r : A → A → Prop)
     ¬ ∃ z, (∀ x ∈ lower, r x z) ∧ (∀ y ∈ upper, r z y) := by
   rintro ⟨z, left, right⟩
   exact irrefl a (step a z a (left a ha) (right a hb))
+
+/-!
+## Equalities determine the witness
+
+Consider a conjunction that requires 2 < z, z = 4 and z < 7. The equality
+tells us what to substitute for z. The resulting checks are 2 < 4 and 4 < 7.
+Adding z = 5 makes the same substitution fail that equality. This argument
+does not use density. Density becomes useful when inequalities leave
+the choice of z open.
+
+A normalized order clause records four kinds of requirements. A proposition
+called the side condition records tests that do not involve the witness.
+Three finite lists record the points that the witness must equal, precede,
+or follow. All parameters have already been interpreted as elements of the
+order. A witness satisfies the clause if the side condition is true, it equals
+every prescribed point, it lies above all lower bounds, and it lies below all
+upper bounds. Empty lists contribute no requirements.
+-/
+
+structure OrderClause (A : Type) where
+  side : Prop
+  pins : List A
+  lower : List A
+  upper : List A
+
+def OrderClause.Holds {A : Type} (c : OrderClause A)
+    (r : A → A → Prop) (z : A) : Prop :=
+  c.side ∧ (∀ a ∈ c.pins, z = a) ∧
+    (∀ a ∈ c.lower, r a z) ∧ (∀ b ∈ c.upper, r z b)
+
+def OrderClause.Checks {A : Type} (c : OrderClause A)
+    (r : A → A → Prop) : Prop :=
+  match c.pins with
+  | a :: _ => c.Holds r a
+  | [] => c.side ∧ (∀ a ∈ c.lower, ∀ b ∈ c.upper, r a b)
+
+/-!
+**Theorem.** Under the hypotheses of the finite bounds theorem, a
+normalized clause has a witness exactly when its checks hold. If the
+list of equalities is nonempty, the checks substitute the first pinned
+value throughout. Otherwise, the checks require the side condition and
+all the lower-to-upper comparisons.
+
+**Proof.** When there is a first pinned value a, every witness equals a
+because a belongs to the list. Substituting that equality in the
+hypothesis gives the checks. Conversely, if the checks hold, choose a.
+With an empty list of equalities, no equation constrains the witness.
+A witness gives the side condition and the pairwise comparisons via the
+finite bounds theorem. Given the side condition and those comparisons,
+the same theorem supplies a witness. The equality requirement is then
+vacuous.
+-/
+
+theorem OrderClause.exists_iff_checks {A : Type} [Nonempty A]
+    (r : A → A → Prop)
+    (step : ∀ x y z, r x y → r y z → r x z)
+    (linear : ∀ x y, r x y ∨ x = y ∨ r y x)
+    (dense : ∀ x y, r x y → ∃ z, r x z ∧ r z y)
+    (above : ∀ x, ∃ y, r x y) (below : ∀ x, ∃ y, r y x)
+    (c : OrderClause A) :
+    (∃ z, c.Holds r z) ↔ c.Checks r := by
+  unfold OrderClause.Checks
+  cases pinsEq : c.pins with
+  | nil =>
+    have bounds := eliminateBounds r step linear dense above below c.lower c.upper
+    constructor
+    · rintro ⟨z, h⟩
+      rcases h with ⟨side, _, left, right⟩
+      exact ⟨side, bounds.mp ⟨z, left, right⟩⟩
+    · rintro ⟨side, checks⟩
+      obtain ⟨z, left, right⟩ := bounds.mpr checks
+      refine ⟨z, side, ?_, left, right⟩
+      intro a ha
+      exact False.elim (List.not_mem_nil (pinsEq ▸ ha))
+  | cons a rest =>
+    constructor
+    · rintro ⟨z, h⟩
+      have mem : a ∈ c.pins := pinsEq.symm ▸ List.mem_cons_self
+      have equal : z = a := h.2.1 a mem
+      exact equal ▸ h
+    · intro h
+      exact ⟨a, h⟩
+
+/-!
+## Disjunctions of normalized clauses
+
+Suppose one branch of a formula requires z = a and a second requires z = b.
+The disjunction holds for some z whenever either branch has a witness.
+The witnesses need not satisfy both branches. The same reasoning applies
+to a finite list of normalized clauses.
+
+**Corollary.** Some point satisfies a member of a finite list of normalized
+order clauses if and only if some member passes its checks.
+
+**Proof.** A point and the clause it satisfies give a successful check
+for that very clause, by the previous theorem. Conversely choose a
+clause whose checks succeed and apply the reverse implication to obtain
+a witness for it. If the list is empty, neither side
+can provide a clause.
+-/
+
+theorem exists_disjunction_iff_checks {A : Type} [Nonempty A]
+    (r : A → A → Prop)
+    (step : ∀ x y z, r x y → r y z → r x z)
+    (linear : ∀ x y, r x y ∨ x = y ∨ r y x)
+    (dense : ∀ x y, r x y → ∃ z, r x z ∧ r z y)
+    (above : ∀ x, ∃ y, r x y) (below : ∀ x, ∃ y, r y x)
+    (clauses : List (OrderClause A)) :
+    (∃ z, ∃ c ∈ clauses, c.Holds r z) ↔
+    (∃ c ∈ clauses, c.Checks r) := by
+  constructor
+  · rintro ⟨z, c, hc, holds⟩
+    exact ⟨c, hc, (OrderClause.exists_iff_checks r step linear dense above below c).mp
+      ⟨z, holds⟩⟩
+  · rintro ⟨c, hc, checks⟩
+    obtain ⟨z, holds⟩ :=
+      (OrderClause.exists_iff_checks r step linear dense above below c).mpr checks
+    exact ⟨z, c, hc, holds⟩
+
+/-!
+**Exercise.** Two distinct points a and b both occur in the equality list
+of one clause. Prove that the clause has no witness in any structure,
+regardless of the comparison relation.
+
+**Solution.** A witness would equal a and would also equal b. Reversing
+the first equality and composing it with the second gives a = b, a
+contradiction. No hypothesis about the comparison relation is used.
+-/
+
+theorem OrderClause.noWitnessOfDistinctPins {A : Type} (c : OrderClause A)
+    (r : A → A → Prop) (a b : A)
+    (ha : a ∈ c.pins) (hb : b ∈ c.pins) (different : a ≠ b) :
+    ¬ ∃ z, c.Holds r z := by
+  rintro ⟨z, h⟩
+  exact different ((h.2.1 a ha).symm.trans (h.2.1 b hb))
 
 /-!
 ## Types, saturation and counting

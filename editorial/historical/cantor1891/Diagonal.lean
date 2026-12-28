@@ -27,9 +27,11 @@ theorem omitted (rows : I → I → Bool) (i : I) :
   intro equal
   exact differentAt rows i (congrFun equal i)
 
-theorem sequence (rows : ℕ → ℕ → Bool) :
-    ∃ b : ℕ → Bool, ∀ n, b ≠ rows n :=
-  ⟨missing rows, omitted rows⟩
+theorem sequence (rows : Nat → Nat → Bool) :
+    ∃ b : Nat → Bool, ∀ n, b ≠ rows n := by
+  refine ⟨@missing Nat rows, ?_⟩
+  intro n
+  exact @omitted Nat rows n
 
 /-!
 ## From sequences to arbitrary index sets
@@ -67,7 +69,7 @@ theorem noEncoding (encode : (I → Bool) → I) :
   refine ⟨encode f, ?_⟩
   have h : ∃ g, encode g = encode f := ⟨f, rfl⟩
   dsimp only [decode]
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact inj (Classical.choose_spec h)
 
 theorem strictGrowth (J : Type u) :

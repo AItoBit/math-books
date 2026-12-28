@@ -35,6 +35,11 @@ small{display:block;margin-top:4px}
 code{color:var(--accent);font-size:1.03rem;font-weight:600}
 aside a{display:block;margin-bottom:.3rem}
 aside{font-size:.93rem}
+.editions{display:flex;flex-wrap:wrap;gap:.25rem .7rem;margin:.15em 0 .55em}
+.editions a{margin:0;font-weight:600;padding:.17em 0}
+.editions a:first-child{color:var(--ink)}
+.folder{display:inline-block;margin-top:.5rem;font-size:.88rem}
+@media(min-width:701px){article{grid-template-columns:4em 1fr minmax(210px,26%)}}
 summary{color:var(--accent);font-size:.93rem;margin-top:.5em}
 details{margin-top:.25em}
 details[open]{background:var(--tint);padding:.7rem 1rem;border-radius:4px}
@@ -104,6 +109,21 @@ function readingOrder(v) {
   v.requires.forEach(include);
   return [...seen];
 }
+function folder(parent, record) {
+  const a = create("a", "GitHub folder ↗", parent);
+  a.className = "folder";
+  a.href = "https://github.com/AItoBit/math-books/tree/main/library/" + record.folder;
+}
+function formats(parent, book) {
+  const group = create("div", "", parent);
+  group.className = "editions";
+  for (const [label, href] of Object.entries(book.editions)) {
+    const a = create("a", label, group);
+    a.href = href;
+    a.setAttribute("aria-label", book.title + " · " + label);
+    if (label === "EPUB") a.download = "";
+  }
+}
 function topic(v) {
   const year = v.year ? " · Year " + v.year : "";
   const [body, side] = row(v.code, v.title, label(v.level) + year + " · " + shelves[v.code[0]]);
@@ -123,11 +143,22 @@ function topic(v) {
     create("summary", "Related book ideas ("+v.projects.length+")", detail);
     for (const id of v.projects) create("small", id+" · "+projects[id].title, detail);
   }
-  for (const key of v.books) create("a", books[key].title, side).href = books[key].href;
+  folder(body, v);
+  for (const key of v.books) {
+    create("a", books[key].title, side).href = books[key].href;
+    formats(side, books[key]);
+  }
   if (!v.books.length) create("small", "No local book linked", side);
 }
 let view = "topics";
 function show() {
+  const url = new URL(location.href);
+  url.search = "";
+  if (view !== "topics") url.searchParams.set("view", view);
+  for (const id of view === "paths" ? ["path"] : ["search", "level", "shelf"]) {
+    if ($(id).value && !(view === "books" && id === "level")) url.searchParams.set(id, $(id).value);
+  }
+  try { history.replaceState(null, "", url); } catch {}
   $("result").replaceChildren();
   const q = $("search").value.trim().toLowerCase();
   const l = $("level").value, s = $("shelf").value;
@@ -147,7 +178,8 @@ function show() {
       if ((l && idea.level !== l) || !idea.topic.startsWith(s) ||
           !matches(idea.title, [idea.id, idea.topic])) continue;
       const v = volumes[idea.topic];
-      const [, side] = row(idea.id, idea.title, label(idea.level)+" · Related topic: "+v.code+" · "+v.title);
+      const [body, side] = row(idea.id, idea.title, label(idea.level)+" · Related topic: "+v.code+" · "+v.title);
+      folder(body, idea);
       create("a", "Background reading ↗", side).href = idea.reading;
     }
     message = $("result").childElementCount+" book ideas · Proposals for future writing";
@@ -156,7 +188,7 @@ function show() {
       const codes = topics.filter(v => v.books.includes(key) && v.code.startsWith(s)).map(v => v.code);
       if (!codes.length || !matches(book.title, codes)) continue;
       const [, side] = row(codes[0], book.title, "Related topics: "+codes.join(", "));
-      create("a", "Open book →", side).href = book.href;
+      formats(side, book);
     }
     message = $("result").childElementCount+" available books";
   } else {
@@ -167,7 +199,7 @@ function show() {
   $("stats").textContent = message;
   if (!$("result").childElementCount) create("p", "No matches. Try a broader selection.", $("result"));
 }
-function switchView(next) {
+function switchView(next, initial = false) {
   view = next;
   for (const btn of document.querySelectorAll("[data-view]"))
     btn.setAttribute("aria-pressed", String(btn.dataset.view === next));
@@ -176,12 +208,22 @@ function switchView(next) {
   $("level-label").hidden = next === "books";
   $("search").value = $("level").value = $("shelf").value = "";
   $("path").selectedIndex = 0;
+  if (initial) {
+    const params = new URLSearchParams(location.search);
+    for (const id of ["search", "level", "shelf", "path"]) {
+      const value = params.get(id);
+      if (value && (id === "search" || [...$(id).options].some(o => o.value === value))) {
+        $(id).value = value;
+      }
+    }
+  }
   show();
 }
 for (const btn of document.querySelectorAll("[data-view]")) btn.onclick = () => switchView(btn.dataset.view);
 $("clear").onclick = () => switchView(view);
 $("search").oninput = show;
 for (const key of ["level","shelf","path"]) $(key).onchange = show;
-show();
+const requested = new URLSearchParams(location.search).get("view");
+switchView(["books", "paths", "projects"].includes(requested) ? requested : "topics", true);
 </script>
 </html>

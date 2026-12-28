@@ -4,6 +4,8 @@
 
 The curriculum is a subject index. It separates the 302 topics in the reference plan from books that can be opened here. Several local books can serve one topic, and a single book can contribute to several topics. A match indicates related reading only.
 
+[Explore the English book directories](../library/) or [start a manuscript](../library/AUTHORING.md). Each heading links to the published formats where available. After changing the tables, run `python tools/book_folders.py --write` and review the generated indexes.
+
 ## Six entry levels
 
 Open a table to browse its volumes. Use the subject letter to follow a field across levels. The web build also places a searchable index at `read/curriculum/`.

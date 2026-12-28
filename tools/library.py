@@ -118,7 +118,10 @@ def shelf(books):
                 f'''<div class="shelf-heading">
 <div><h1>Mathematics library</h1>
 <p id="stats" role="status">{len(books)} books · {total} chapters · {len(years)} years</p>
-<a href="curriculum/">Explore subjects and reading paths</a></div>
+<nav class="catalogue-links" aria-label="Browse the collection">
+<a href="curriculum/?view=books">All editions</a>
+<a href="curriculum/">Subjects and reading paths</a>
+<a href="{REPO}/tree/main/library">Book folders ↗</a></nav></div>
 <a id="resume" hidden>Continue reading</a></div>
 <div class="filters" hidden>
 <div class="tabs" role="group" aria-label="Filter by year">

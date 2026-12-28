@@ -2621,7 +2621,7 @@ theorem separate_success :
     have e := a (n+1) (by omega) (Nat.le_refl _)
     have f := b (n+1) (by omega) (Nat.le_refl _)
     unfold delay at e f
-    split at e <;> split at e <;> split at f <;> split at f <;> omega
+    split at e <;> split at e <;> split at f <;> omega
   · intro i l _
     simp [delay, show ¬ i ≤ 0 by omega]
   · intro i l _
@@ -2805,7 +2805,7 @@ theorem orbit_modulus {X : Type} {S : Scale X} {f : X → X}
     change k+1 ≤ i at l
     change k+1 ≤ j at u
     rw [show i = (i-1)+1 by omega, show j = (j-1)+1 by omega]
-    exact step k _ _ (ih (i-1) (j-1) (by omega) (by omega))
+    exact step k _ _ (ih (i-1) (j-1) (show k ≤ i-1 by omega) (show k ≤ j-1 by omega))
 
 /-!
 ### The missing existence assumption
@@ -2861,7 +2861,7 @@ theorem fixed_speed {X : Type} {S : Scale X} {f : X → X}
   | succ k ih =>
     intro n l
     change k+1 ≤ n at l
-    have e := step _ _ _ (ih (n-1) (by omega))
+    have e := step _ _ _ (ih (n-1) (show k ≤ n-1 by omega))
     rw [hp] at e
     rw [show n = (n-1)+1 by omega]
     exact e
@@ -2916,5 +2916,377 @@ theorem blind_limit :
     fun _ _ => trivial, fun _ _ _ _ => trivial, ?_, 0, 1, by decide, rfl, rfl⟩
   intro sep
   exact Nat.zero_ne_one (sep 0 1 (fun _ => trivial))
+
+/-!
+## 21. Finding small residuals by descent
+
+### A sum with the right endpoints
+
+A convergence proof often contains a sentence of the form “otherwise the energy would eventually be negative.” To recover a date, look for the last positive term discarded in the contradiction. It measures progress under the assumption that the target is still being missed.
+
+Let P be a nonnegative integer potential and w a record of nonnegative charges. A failed approximation test at time n costs at least w(n). We make no claim about a step following success. The price can be zero on some dates. To extract a bound we need a way to accumulate a specified amount of charge after a specified starting point.
+
+Definition 21.1. The mass of a block of length t from a is the sum of w at the t indices starting with a and ending just before a+t. A divergence rate D takes a start and a budget B and supplies a length whose mass strictly exceeds B.
+
+This convention avoids a common error. The last potential reading is at a+t. The last charged step begins at a+t−1. A length is neither a final date nor an extra iteration after the last charged step.
+-/
+
+def mass (w : Record) (a : Nat) : Nat → Nat
+  | 0 => 0
+  | t+1 => mass w a t + w (a+t)
+
+def DivergesBy (w : Record) (D : Nat → Nat → Nat) : Prop :=
+  ∀ a B, B < mass w a (D a B)
+
+def Descent (good : Nat → Prop) (P w : Record) : Prop :=
+  ∀ n, ¬ good n → P (n+1) + w n ≤ P n
+
+/-!
+Lemma 21.2. If every step in the block misses the target, then the final potential plus the mass is at most the initial potential.
+
+Proof. Use induction on length. The empty sum leaves the initial potential. Restrict the failure assumption to the shorter block. Its bound includes the potential at the beginning of the final step. Substitute the one-step estimate at that date and regroup the sum. The proof does not assume a uniform positive charge.
+-/
+
+theorem charge_block {p : Nat → Prop} {P w : Record}
+    (step : Descent p P w) (a t : Nat)
+    (miss : ∀ i, a ≤ i → i < a+t → ¬ p i) :
+    P (a+t) + mass w a t ≤ P a := by
+  induction t with
+  | zero => simp [mass]
+  | succ t ih =>
+    have h := ih (fun i l u => miss i l (by omega))
+    have d := step (a+t) (miss _ (by omega) (by omega))
+    rw [mass, show a+(t+1) = a+t+1 by omega]
+    omega
+
+/-!
+### From contradiction to a deadline
+
+Theorem 21.3. Assume P(a) ≤ B. Given a descent estimate and divergence rate, some successful test has index i with a ≤ i < a + D(a,B).
+
+Proof. If no test succeeds, the mass is at most P(a) by the lemma and nonnegativity of the final potential. The chosen length makes it greater than B. Contradiction. A decidable test can now be scanned on the finite interval. The price of the contradiction is the input B to the divergence rate.
+
+Suppose the divergence estimate instead guarantees a mass at least B. Feeding it the unchanged budget could allow equality, including a final potential of zero. Request B+1 in integer units. The analogous move in a continuous argument requires a strictly positive margin in the units used by the analysis.
+-/
+
+theorem descent_hit {p : Nat → Prop} {P w : Record}
+    {D : Nat → Nat → Nat} (step : Descent p P w) (div : DivergesBy w D)
+    (a B : Nat) (init : P a ≤ B) :
+    ∃ i, a ≤ i ∧ i < a + D a B ∧ p i := by
+  apply Classical.byContradiction
+  intro no
+  have d := charge_block step a (D a B)
+    (fun i l r h => no ⟨i,l,r,h⟩)
+  have v := div a B
+  omega
+
+/-!
+### Picking a sequence of approximate points
+
+Corollary 21.4. Let each precision l have its own potential, budget, weights and divergence rate. If its descent applies to failure of test l, every starting date a admits a passing point by a + D(l,a,B(l)).
+
+Proof. Fix the precision and apply the theorem with the corresponding data. Relax the strict upper bound to a weak one for later composition. This operation provides a numerical bound on the index. A selector which actually returns the index is a stronger input and will be tracked separately.
+-/
+
+def HitBound {X : Type} (A : Tests X) (x : Nat → X)
+    (H : Nat → Nat → Nat) : Prop :=
+  ∀ l a, ∃ i, a ≤ i ∧ i ≤ H l a ∧ A l (x i)
+
+theorem many_hits {X : Type} (A : Tests X) (x : Nat → X)
+    (P w : Nat → Record) (B : Record) (D : Nat → Nat → Nat → Nat)
+    (step : ∀ l, Descent (fun n => A l (x n)) (P l) (w l))
+    (div : ∀ l, DivergesBy (w l) (D l)) (init : ∀ l a, P l a ≤ B l) :
+    HitBound A x (fun l a => a + D l a (B l)) := by
+  intro l a
+  obtain ⟨i,lo,hi,h⟩ :=
+    descent_hit (step l) (div l) a (B l) (init l a)
+  exact ⟨i,lo,Nat.le_of_lt hi,h⟩
+
+/-!
+Exercise 21.5. Obtain the sharp length for a unit charge. Show on an explicit record that scanning one fewer position can fail.
+
+Hint. Start with B units of height and keep subtracting a unit until nothing remains.
+
+Solution. The mass is the length by induction, so B+1 steps work. For the threshold test B ≤ n take potential B−n and start at zero. Every failure pays exactly one. The first B tests fail and time B succeeds. This also handles the empty search when B is zero.
+-/
+
+theorem unit_mass (a t : Nat) : mass (fun _ => 1) a t = t := by
+  induction t with
+  | zero => rfl
+  | succ t ih => rw [mass, ih]
+
+theorem unit_div : DivergesBy (fun _ => 1) (fun _ B => B+1) := by
+  intro a B
+  rw [unit_mass]
+  omega
+
+theorem length_needed (B : Nat) :
+    Descent (fun n => B ≤ n) (remaining B) (fun _ => 1) ∧
+    (∀ n, n < B → ¬ B ≤ n) ∧ B ≤ B := by
+  refine ⟨?_, fun _ h => Nat.not_le.mpr h, Nat.le_refl _⟩
+  intro n h
+  change ¬ B ≤ n at h
+  change B - (n+1) + 1 ≤ B - n
+  omega
+
+/-!
+Exercise 21.6. A source gives divergence only from zero. Recover the two-input rate without assuming a bound on individual weights.
+
+Hint. Request enough to pay for the discarded prefix and compare the first N terms with the first a+N terms.
+
+Solution. Choose N by feeding the original rate the sum of the budget and the prefix mass through a−1. The mass up to a+N is at least the mass up to N. Splitting at a and cancelling the prefix leaves more than B in the next N terms. No optimization of N by subtraction is necessary.
+-/
+
+theorem mass_split (w : Record) (a t : Nat) :
+    mass w 0 (a+t) = mass w 0 a + mass w a t := by
+  induction t with
+  | zero => simp [mass]
+  | succ t ih =>
+    rw [show a+(t+1) = a+t+1 by omega, mass, ih, mass w a (t+1)]
+    simp [Nat.add_assoc]
+
+theorem shifted_mass (w E : Record) (h : ∀ B, B < mass w 0 (E B)) :
+    DivergesBy w (fun a B => E (B + mass w 0 a)) := by
+  intro a B
+  let N := E (B + mass w 0 a)
+  have v : B + mass w 0 a < mass w 0 N := h _
+  have inc : mass w 0 N ≤ mass w 0 (a+N) := by
+    rw [Nat.add_comm a N, mass_split]
+    omega
+  rw [mass_split] at inc
+  change B < mass w a N
+  omega
+
+/-!
+## 22. Repetition with a numerical ceiling
+
+### Why a finite cover can replace an infinite subsequence
+
+A compactness proof produces a convergent subsequence and then takes two sufficiently late members of it. Which consequence of convergence was actually used? If it was only a pair of nearby points, we can seek a repetition at one resolution. A finite cover becomes useful via its cardinality. We first isolate the counting argument.
+
+Theorem 22.1. Assign to the positions zero through m inclusive colors strictly below m. There exist two positions i < j ≤ m of equal color.
+
+Proof. Induct on the number of colors. With zero colors even the color at position zero violates its bound. Suppose there are m+1 colors. Look at the last position m+1. If an earlier position has its color we are done. Otherwise discard the last position. The surviving m+1 positions avoid the last color c. Compress their colors into the first m slots by moving color m to c and leaving the other colors fixed.
+
+If c equals m there are no surviving positions of color m. If c is smaller, moving m into its vacated slot creates no new equality. In either case a collision after compression is genuine before compression. The induction hypothesis provides the pair.
+
+Figure 11. With four colors and five positions, the last color is one. Earlier occurrences of three can move into slot one. The surviving collision of the two entries marked in gold was already present before the move.
+-/
+
+def foldColor (m c t : Nat) : Nat := if t = m then c else t
+
+theorem fold_small {m c t : Nat} (hc : c < m+1) (ht : t < m+1)
+    (ne : t ≠ c) : foldColor m c t < m := by
+  unfold foldColor
+  split <;> omega
+
+theorem fold_faithful {m c u v : Nat} (a : u ≠ c) (b : v ≠ c)
+    (e : foldColor m c u = foldColor m c v) : u = v := by
+  unfold foldColor at e
+  split at e <;> split at e <;> omega
+
+theorem collision (m : Nat) (f : Record) (h : ∀ i, i ≤ m → f i < m) :
+    ∃ i j, i < j ∧ j ≤ m ∧ f i = f j := by
+  induction m generalizing f with
+  | zero =>
+    have := h 0 (Nat.le_refl _)
+    omega
+  | succ m ih =>
+    by_cases dup : ∃ i, i ≤ m ∧ f i = f (m+1)
+    · obtain ⟨i, le, e⟩ := dup
+      exact ⟨i,m+1,by omega,Nat.le_refl _,e⟩
+    · have fresh : ∀ i, i ≤ m → f i ≠ f (m+1) :=
+        fun i l e => dup ⟨i,l,e⟩
+      let g := fun i => foldColor m (f (m+1)) (f i)
+      have small : ∀ i, i ≤ m → g i < m := by
+        intro i l
+        exact fold_small (h _ (Nat.le_refl _)) (h i (by omega)) (fresh i l)
+      obtain ⟨i,j,lt,le,eq⟩ := ih g small
+      exact ⟨i,j,lt,by omega,
+        fold_faithful (fresh i (by omega)) (fresh j le) eq⟩
+
+/-!
+### A checkable pair
+
+The counting proof is economical on paper. To execute a search we may prefer to test all earlier positions against a proposed right endpoint. A positive result needs only the two indices as certificate. For each j scan through j−1. A default answer at zero is harmless provided the final test checks the strict order. This last condition matters when j itself is zero.
+
+Proposition 22.2. The proposed right endpoint j admits an earlier mate if and only if the bounded search below it returns an index strictly below j with matching color.
+
+Proof. Given an earlier mate, its index lies at most j−1 and j is positive. The scan returns a true entry in this range. Conversely the tested output is itself a mate. Starting from the counting theorem we can do one more scan over j to give a fully executable pair search.
+-/
+
+def mate (f : Record) (j : Nat) : Nat :=
+  scan (fun i => decide (f i = f j)) (j-1)
+
+def matched (f : Record) (j : Nat) : Bool :=
+  decide (mate f j < j ∧ f (mate f j) = f j)
+
+theorem mate_spec (f : Record) (j : Nat) :
+    matched f j = true ↔ ∃ i, i < j ∧ f i = f j := by
+  unfold matched
+  rw [decide_eq_true_eq]
+  constructor
+  · exact fun h => ⟨_,h⟩
+  · rintro ⟨i,l,e⟩
+    let p := fun t => decide (f t = f j)
+    have ok : p i = true := by simp [p,e]
+    have w := (scan_wins p (j-1) i (by omega) ok).1
+    have u := scan_bound p (j-1)
+    change scan p (j-1) < j ∧ f (scan p (j-1)) = f j
+    exact ⟨by omega, of_decide_eq_true w⟩
+
+def findPair (f : Record) (m : Nat) : Nat × Nat :=
+  let j := scan (matched f) m
+  (mate f j, j)
+
+theorem pair_correct (m : Nat) (f : Record) (h : ∀ i, i ≤ m → f i < m) :
+    let p := findPair f m
+    p.1 < p.2 ∧ p.2 ≤ m ∧ f p.1 = f p.2 := by
+  obtain ⟨i,j,l,u,e⟩ := collision m f h
+  have hit := (mate_spec f j).mpr ⟨i,l,e⟩
+  have v := (scan_wins (matched f) m j u hit).1
+  have b := scan_bound (matched f) m
+  unfold matched at v
+  rw [decide_eq_true_eq] at v
+  exact ⟨v.1,b,v.2⟩
+
+/-!
+Exercise 22.3. Show that the price of m+1 positions cannot generally be reduced to m. Explain the distinction between color count and largest permitted color.
+
+Hint. Give the position its own name.
+
+Solution. At each of the first m positions use its index as its color. The index is strictly below m. Any collision would make two strictly ordered indices equal. Thus the extra position is essential even though the final position index in the theorem is only m.
+-/
+
+theorem injective_prefix (m : Nat) :
+    let f : Record := fun i => i
+    (∀ i, i < m → f i < m) ∧ ¬ ∃ i j, i < j ∧ j < m ∧ f i = f j := by
+  refine ⟨fun _ l => l, ?_⟩
+  rintro ⟨i,j,l,_,e⟩
+  exact (Nat.ne_of_lt l) e
+
+/-!
+Exercise 22.4. Run the search on the five positions of the diagram. What does a test at zero return? How would omitting the strict inequality invalidate the certificate?
+
+Hint. Give the positions colors three, zero, three, two and one.
+
+Solution. The only repeated color is three at indices zero and two. At position zero the candidate mate is also zero. The equality test accepts that comparison, but the order test fails. Without it the algorithm could report a match on a singleton list.
+-/
+
+def palette (i : Nat) : Nat :=
+  if i = 0 ∨ i = 2 then 3 else if i = 1 then 0 else if i = 3 then 2 else 1
+
+theorem palette_check :
+    findPair palette 4 = (0,2) ∧ mate palette 0 = 0 ∧
+    matched palette 0 = false := by decide
+
+/-!
+## 23. The numerical content of a cover
+
+### Resolving overlaps
+
+Suppose a space is covered by finitely many small sets. A point can belong to several sets, so the cover alone does not say which name to use. Any choice works for counting. For computation the difference matters. A list of well-defined membership tests need not give a decidable procedure for naming an arbitrary point.
+
+Definition 23.1. A codebook at scale S gives a number of colors at each precision, an assignment of one color to each point and a guarantee that equality of colors implies nearness at the requested precision. A collision modulus gives only the resulting assertion about arbitrary finite samples.
+
+Theorem 23.2. The quota in a codebook is a collision modulus. In fact, whenever colors can be evaluated the pair search of Chapter 22 returns an appropriate pair.
+
+Proof. Color each position by its sample’s assigned color. The quota certifies the range condition. The search returns two ordered positions in range with the same color. Read back the guarantee of the codebook. Taking the two projections of the computed pair proves the purely existential form.
+-/
+
+structure Codebook {X : Type} (S : Scale X) where
+  quota : Record
+  color : Nat → X → Nat
+  limit : ∀ k x, color k x < quota k
+  sound : ∀ k x y, color k x = color k y → S.near k x y
+
+def CollisionMod {X : Type} (S : Scale X) (C : Record) : Prop :=
+  ∀ k (x : Nat → X), ∃ i j, i < j ∧ j ≤ C k ∧ S.near k (x i) (x j)
+
+def closePair {X : Type} {S : Scale X} (c : Codebook S)
+    (k : Nat) (x : Nat → X) : Nat × Nat :=
+  findPair (fun i => c.color k (x i)) (c.quota k)
+
+theorem close_pair_spec {X : Type} {S : Scale X} (c : Codebook S)
+    (k : Nat) (x : Nat → X) :
+    let p := closePair c k x
+    p.1 < p.2 ∧ p.2 ≤ c.quota k ∧ S.near k (x p.1) (x p.2) := by
+  have h := pair_correct (c.quota k) (fun i => c.color k (x i))
+    (fun i _ => c.limit k (x i))
+  exact ⟨h.1,h.2.1,c.sound k _ _ h.2.2⟩
+
+theorem quota_mod {X : Type} {S : Scale X} (c : Codebook S) :
+    CollisionMod S c.quota := by
+  intro k x
+  exact ⟨(closePair c k x).1,(closePair c k x).2,close_pair_spec c k x⟩
+
+/-!
+### Reading the radius correctly
+
+A cover by balls of radius r provides a diameter bound of twice r. Using the radius as if it were the diameter loses a factor of two. We can see this even on the three points zero, one and two with ordinary distance. Both outer points lie within one of the middle point. Their distance is two.
+
+Proposition 23.3. Suppose at precision k the assigned center is near its point at level k+1. The center labels form a codebook at k.
+
+Proof. Equal labels name the same center. Reverse the second link and join through that center. The numerical quota is unchanged because we assumed a cover already chosen at the tighter precision.
+-/
+
+def ballBook {X : Type} (S : Scale X) (q : Record)
+    (p : Nat → Nat → X) (label : Nat → X → Nat)
+    (small : ∀ k x, label k x < q k)
+    (cover : ∀ k x, S.near (k+1) x (p k (label k x))) :
+    Codebook S where
+  quota := q
+  color := label
+  limit := small
+  sound := by
+    intro k a b eq
+    have l := cover k a
+    rw [eq] at l
+    exact S.join l (S.flip (cover k b))
+
+theorem radius_loss : 1 - 0 ≤ 1 ∧ 2 - 1 ≤ 1 ∧ ¬ 2 - 0 ≤ 1 := by decide
+
+/-!
+### When a modulus suffices
+
+The existential version is especially useful if a compactness argument supplies a bound but never identifies the cover. We can derive a numerical limit on the position of a good block even when the proof has no algorithm for comparing colors. In an application where block tests are decidable, use the limit to search for the block directly. Reconstructing a cover may then be a waste of work.
+
+Exercise 23.4. Push a collision modulus along a uniformly continuous function. Which extra hypothesis is needed for a modulus on the entire target space?
+
+Hint. Lift each proposed target sample to a source point before applying the known estimate.
+
+Solution. On the image we can choose preimages. To handle arbitrary target points by this argument assume surjectivity. Choose a preimage at each index. Apply the original modulus at the input precision u(k) and push the resulting comparison forward. Surjectivity is a sufficient lifting condition. The conclusion might hold independently of the map even in its absence.
+-/
+
+theorem quotient_mod {X Y : Type} {S : Scale X} {T : Scale Y}
+    {f : X → Y} {u C : Record} (d : UniformMap S T f u)
+    (onto : ∀ y, ∃ x, f x = y) (c : CollisionMod S C) :
+    CollisionMod T (fun k => C (u k)) := by
+  intro k y
+  let x := fun i => Classical.choose (onto (y i))
+  have eq : ∀ i, f (x i) = y i := fun i => Classical.choose_spec (onto (y i))
+  obtain ⟨i,j,l,r,h⟩ := c (u k) x
+  have v := d k _ _ h
+  rw [eq,eq] at v
+  exact ⟨i,j,l,r,v⟩
+
+/-!
+Exercise 23.5. Give a codebook on an exact scale with m points. Contrast this with the exact scale on all natural numbers.
+
+Hint. A member of Fin m already has a bounded natural value. In the infinite case use the sample enumerating its indices.
+
+Solution. Assign each finite point its underlying number. The defining property of a finite index gives the range proof, and equality of the underlying values gives equality of points. On the naturals the identity sample never repeats, contradicting any proposed modulus at level zero. No rate of increasing a proposed quota with k can fix this failure at a single level.
+-/
+
+def finiteBook (m : Nat) : Codebook (exactScale (Fin m)) where
+  quota := fun _ => m
+  color := fun _ x => x.val
+  limit := fun _ x => x.isLt
+  sound := fun _ _ _ e => Fin.ext e
+
+theorem infinite_exact (C : Record) : ¬ CollisionMod (exactScale Nat) C := by
+  intro h
+  obtain ⟨i,j,l,_,e⟩ := h 0 (fun i => i)
+  exact (Nat.ne_of_lt l) e
 
 end F22

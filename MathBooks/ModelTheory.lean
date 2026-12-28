@@ -3,8 +3,10 @@ import Lean
 /-!
 # Model Theory
 
-This preview opens volume F8 with a chapter on relational embeddings.
+This preview opens volume F8 with two chapters on relational embeddings and first-order satisfaction.
 The graduate curriculum allocates 450 pages to the completed volume.
+
+# Relational embeddings
 
 ## What does an embedding preserve?
 
@@ -154,5 +156,156 @@ theorem exists_iff_of_surjective {G : Digraph.{u}} {H : Digraph.{v}}
     obtain ⟨x, rfl⟩ := surj y
     exact ⟨x, (quantifierFree_iff f (fun _ => x) p).mp hy⟩
   · exact exists_forward f p
+
+
+/-!
+# First-order satisfaction
+
+## Binding and the semantics of first-order formulas
+
+The quantifier-free syntax used arbitrary variable names. We now use
+natural-number indices so that a quantifier can introduce a variable without
+choosing a fresh name. Index zero refers to the newest variable. When a
+binder introduces a value, the old value at index i moves to index i + 1.
+Thus, in a formula with two nested quantifiers, index one refers to the
+outer bound variable and index zero to the inner one.
+
+**Definition.** An environment supplies a vertex at each index. To evaluate
+an existential formula, extend the environment by each candidate vertex and
+ask whether some extension satisfies its body. Universal quantification
+uses the same extension rule and requires every candidate to satisfy the
+body. Atoms, conjunction and negation retain their earlier interpretations.
+-/
+
+inductive FirstOrder where
+  | equal : Nat → Nat → FirstOrder
+  | edge : Nat → Nat → FirstOrder
+  | neg : FirstOrder → FirstOrder
+  | conj : FirstOrder → FirstOrder → FirstOrder
+  | ex : FirstOrder → FirstOrder
+  | all : FirstOrder → FirstOrder
+
+def extend {A : Type u} (s : Nat → A) (a : A) : Nat → A
+  | 0 => a
+  | i + 1 => s i
+
+def FirstOrder.eval (G : Digraph.{u}) (s : Nat → G.Carrier) :
+    FirstOrder → Prop
+  | .equal i j => s i = s j
+  | .edge i j => G.edge (s i) (s j)
+  | .neg p => ¬ p.eval G s
+  | .conj p q => p.eval G s ∧ q.eval G s
+  | .ex p => ∃ x, p.eval G (extend s x)
+  | .all p => ∀ x, p.eval G (extend s x)
+
+/-!
+Extending an environment commutes with applying a map to its values.
+At zero both sides give the image of the new value. At a successor
+index both sides give the image of the corresponding old value. This
+identity lets us use the induction hypothesis under a quantifier.
+-/
+
+theorem map_extend {A : Type u} {B : Type v}
+    (f : A → B) (s : Nat → A) (x : A) :
+    (fun i => f (extend s x i)) = extend (fun i => f (s i)) (f x) := by
+  funext i
+  cases i <;> rfl
+
+/-!
+## Isomorphism invariance
+
+A surjective embedding is an isomorphism onto its target. Isomorphisms
+preserve and reflect the truth of every first-order formula with
+parameters transported along the map.
+
+**Proof.** Induct on the formula while keeping the environment arbitrary.
+Equality uses injectivity and congruence. Edges use the defining
+equivalence of an embedding. Negation and conjunction use the induction
+hypotheses for their children. For an existential formula, transport a
+source witness by applying the map, or use surjectivity to lift a target
+witness. For a universal formula, source truth implies target truth because
+each target value has a preimage. Conversely, instantiate the target
+hypothesis at the image of each source value. In each quantifier case,
+the environment identity above matches the assignments for the body.
+-/
+
+theorem firstOrder_iff_of_surjective {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) (surj : ∀ y, ∃ x, f.map x = y)
+    (s : Nat → G.Carrier) (p : FirstOrder) :
+    p.eval H (fun i => f.map (s i)) ↔ p.eval G s := by
+  induction p generalizing s with
+  | equal i j =>
+    exact ⟨fun h => f.injective h, fun h => congrArg f.map h⟩
+  | edge i j => exact f.edge_iff (s i) (s j)
+  | neg p ih =>
+    exact ⟨fun h hp => h ((ih s).mpr hp), fun h hp => h ((ih s).mp hp)⟩
+  | conj p q ihp ihq => exact and_congr (ihp s) (ihq s)
+  | ex p ih =>
+    change (∃ y, p.eval H (extend (fun i => f.map (s i)) y)) ↔
+      ∃ x, p.eval G (extend s x)
+    constructor
+    · rintro ⟨y, hy⟩
+      obtain ⟨x, rfl⟩ := surj y
+      rw [← map_extend f.map s x] at hy
+      exact ⟨x, (ih (extend s x)).mp hy⟩
+    · rintro ⟨x, hx⟩
+      refine ⟨f.map x, ?_⟩
+      rw [← map_extend f.map s x]
+      exact (ih (extend s x)).mpr hx
+  | all p ih =>
+    change (∀ y, p.eval H (extend (fun i => f.map (s i)) y)) ↔
+      ∀ x, p.eval G (extend s x)
+    constructor
+    · intro h x
+      have hx := h (f.map x)
+      rw [← map_extend f.map s x] at hx
+      exact (ih (extend s x)).mp hx
+    · intro h y
+      obtain ⟨x, rfl⟩ := surj y
+      rw [← map_extend f.map s x]
+      exact (ih (extend s x)).mpr (h x)
+
+/-!
+## Elementary embeddings and a graph-theoretic test
+
+An embedding is elementary if it preserves and reflects the truth of every
+first-order formula under every assignment. The isomorphism theorem
+establishes elementarity for a surjective embedding. For general embeddings,
+checking atoms is insufficient. The formula below tests whether a parameter
+has an outgoing edge. Once a witness is bound at index zero, the original
+parameter has index one. The atom must therefore use index one as its first
+argument and index zero as its second.
+
+**Exercise.** Explain what happens after interchanging the two indices.
+For the Boolean graph from the preceding chapter, evaluate both formulas at
+the image of the unique isolated vertex.
+
+**Solution.** The interchanged atom asks whether the parameter has an incoming
+edge. The parameter is false. There is an outgoing edge to true, while every
+edge of the graph ends at true. The outgoing-edge formula with this parameter
+is true and the incoming-edge formula with this parameter is false.
+-/
+
+def Embedding.IsElementary {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) : Prop :=
+  ∀ (s : Nat → G.Carrier) (p : FirstOrder),
+    p.eval H (fun i => f.map (s i)) ↔ p.eval G s
+
+theorem Embedding.isElementary_of_surjective {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) (surj : ∀ y, ∃ x, f.map x = y) :
+    f.IsElementary :=
+  firstOrder_iff_of_surjective f surj
+
+def hasOutgoingEdge : FirstOrder := .ex (.edge 1 0)
+
+theorem isolatedIntoArrow_not_elementary : ¬ isolatedIntoArrow.IsElementary := by
+  intro elementary
+  have h := (elementary (fun _ => ()) hasOutgoingEdge).mp image_has_successor
+  exact source_has_no_successor h
+
+theorem false_has_no_incoming_edge :
+    ¬ (FirstOrder.ex (.edge 0 1)).eval arrow (fun _ => false) := by
+  rintro ⟨_, _, h⟩
+  cases h
 
 end MathBooks.ModelTheory

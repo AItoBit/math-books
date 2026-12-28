@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://aitobit.github.io/math-books/"
 PAGES = SITE + "MathBooks/"
 READER = SITE + "read/"
+# These Verso modules do not yet have complete editions in the reader catalogue.
+PREVIEW_MODULES = {"ModelTheory"}
 
 
 def catalog():
@@ -49,7 +51,7 @@ def catalog():
             raise ValueError(f"No chapters found in {module}")
         rows.append("")
     if sorted(covered) != sorted(f.stem for f in (ROOT / "MathBooks").glob("*.lean")
-                                 if f.stem != "Verification"):
+                                 if f.stem != "Verification" and f.stem not in PREVIEW_MODULES):
         raise ValueError("Check that every Verso book has one row in the main README")
     return "\n".join(rows)
 

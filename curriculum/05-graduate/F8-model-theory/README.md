@@ -1,9 +1,10 @@
 # Model Theory
 
-F8 in the graduate curriculum has a 450-page target. This chapter preview
+F8 in the graduate curriculum has a 450-page target. This two-chapter preview
 introduces relational embeddings, proves invariance of quantifier-free formulas,
 and shows how an existential formula distinguishes an embedding from an
-elementary embedding.
+elementary embedding. It then develops first-order satisfaction with indexed
+variables and proves isomorphism invariance for the full graph language.
 
 - [Lean 4 source](../../../MathBooks/ModelTheory.lean)
 - [PDF preview](ModelTheory.pdf)

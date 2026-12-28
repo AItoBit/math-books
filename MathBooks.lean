@@ -59,7 +59,7 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 
 ## Graduate curriculum previews
 
- * [Model Theory](MathBooks/ModelTheory/) — Relational embeddings, with [PDF](books/ModelTheory.pdf) and [EPUB](books/ModelTheory.epub)
+ * [Model Theory](MathBooks/ModelTheory/) — Relational embeddings and first-order satisfaction, with [PDF](books/ModelTheory.pdf) and [EPUB](books/ModelTheory.epub)
 
 ## Year 1 · Semester 1
 

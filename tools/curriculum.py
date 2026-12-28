@@ -118,10 +118,33 @@ def load(root, books):
                 levels=LEVELS, books=available)
 
 
+def directory(record):
+    """Stable repository paths depend on codes, never on display titles."""
+    level = record["level"]
+    entry = f"{LEVELS.index(level) + 1:02}-{level}"
+    if "id" in record:
+        return f"proposals/{entry}/{record['id']}"
+    code = record["code"]
+    subject = SHELVES[code[0]].lower().replace(" ", "-")
+    return f"{entry}/{subject}/{code}"
+
+
+def editions(module, slug, base="https://aitobit.github.io/math-books/read/"):
+    """Use the same four targets in Markdown and in the web catalogue."""
+    root = base.removesuffix("read/") if base.endswith("/read/") else base + "../"
+    reader = base + slug(module) + "/"
+    return {"Read": reader, "PDF": root + f"books/{module}.pdf",
+            "EPUB": reader + module + ".epub", "Verso": root + f"MathBooks/{module}/"}
+
+
 def render(root, books, slug, base="../"):
     data = load(root, books)
-    data["books"] = {m: dict(title=t, href=base + slug(m) + "/")
-                     for m, t in data["books"].items()}
+    for group in ("volumes", "projects"):
+        for record in data[group].values():
+            record["folder"] = directory(record)
+    for module, title in data["books"].items():
+        links = editions(module, slug, base)
+        data["books"][module] = dict(title=title, href=links["Read"], editions=links)
     template = (root / "web/curriculum.html").read_text(encoding="utf-8")
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     return template.replace("@@HOME@@", escape(base, quote=True)).replace("@@DATA@@", body)

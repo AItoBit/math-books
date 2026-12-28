@@ -1,6 +1,8 @@
 """Run with python tools/test_curriculum.py from the repository root."""
 
 import json
+from pathlib import Path
+import re
 import unittest
 
 from curriculum import ROOT, load, render, validate
@@ -19,6 +21,60 @@ class CurriculumTests(unittest.TestCase):
         self.assertEqual(sum(row["pages"] for row in self.data["volumes"].values()), 123439)
         self.assertIn("LinearAlgebra", self.data["volumes"]["A1"]["books"])
         self.assertIn("E05", self.data["volumes"]["C3"]["projects"])
+
+    def test_all_editions_and_folders(self):
+        from urllib.parse import urljoin
+        from book_folders import LIB, pages, sync
+        from curriculum import directory, editions
+
+        files = pages(self.books, self.data)
+        sync(files)
+        for f, body in files.items():
+            for dest in re.findall(r'\]\(([^)]+)\)', body):
+                if not dest.startswith('https://'):
+                    target = LIB / f.parent / dest
+                    if target.is_dir():
+                        target /= "README.md"
+                    self.assertTrue(target.is_file(), (f, dest))
+        html = render(ROOT, self.books, slug)
+        dataset = json.loads(html.split('id="data">', 1)[1].split("</script>", 1)[0])
+        for key in ("volumes", "projects"):
+            for record in dataset[key].values():
+                self.assertEqual(record["folder"], directory(record))
+                self.assertIn(Path(record["folder"]) / "README.md", files)
+        index = files[Path("README.md")]
+        for module, book in dataset["books"].items():
+            links = book["editions"]
+            self.assertEqual(set(links), {"Read", "PDF", "EPUB", "Verso"})
+            self.assertEqual(book["href"], links["Read"])
+            expected = editions(module, slug)
+            for label, url in links.items():
+                actual = urljoin("https://aitobit.github.io/math-books/read/curriculum/", url)
+                self.assertEqual(actual, expected[label])
+                self.assertEqual(index.count(f"[{label}]({actual})"), 1)
+
+    def test_draft_keeps_manuscript(self):
+        import shutil
+        import subprocess
+        import sys
+        import tempfile
+        from book_folders import LIB
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "library"
+            shutil.copytree(LIB / "template", root / "template")
+            shutil.copyfile(LIB / "start.py", root / "start.py")
+            for folder in ("04-undergraduate/algebra/A1", "proposals/04-undergraduate/E05"):
+                p = root / folder
+                p.mkdir(parents=True)
+                shutil.copyfile(LIB / folder / "README.md", p / "README.md")
+                cmd = [sys.executable, root / "start.py", p.name]
+                subprocess.run(cmd, check=True, capture_output=True)
+                self.assertIn(f'code = "{p.name}"', (p / "draft/book.toml").read_text(encoding="utf-8"))
+                chapter = p / "draft/chapters/01.md"
+                chapter.write_text("Original work", encoding="utf-8")
+                self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
+                self.assertEqual(chapter.read_text(encoding="utf-8"), "Original work")
 
     def test_reader_links(self):
         page = render(ROOT, self.books, slug)

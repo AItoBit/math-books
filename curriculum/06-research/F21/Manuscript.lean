@@ -1746,7 +1746,7 @@ yet accounts zero and one never pay together. Taking a maximum
 of payment times would be invalid. In the test construction,
 containment of a cylinder in an open set persists under further
 extension of the prefix. This persistence gives the stronger
-eventual hypothesis used in synchronized_gain.
+eventual hypothesis used in the synchronization lemma.
 -/
 
 theorem fleeting :
@@ -1842,7 +1842,7 @@ def fineSpace (used : Nat → Bool) : Nat → Nat
 theorem too_fine (used : Nat → Bool) (k : Nat) :
     fineSpace used k < 2^k := by
   induction k with
-  | zero => decide
+  | zero => simp [fineSpace]
   | succ k ih =>
     rw [fineSpace, Nat.pow_succ]
     split <;> omega
@@ -2180,4 +2180,1411 @@ theorem saving_margin {n b c k : Nat}
 
 theorem saturated_subtraction :
     ¬ (0 : Nat) - 1 < 0 := by decide
+
+/-!
+## 16. When many programs say the same thing
+
+A shortest program contributes a certain probability of producing
+its output when input bits are fair. Could the combined weight of
+longer descriptions make that output arbitrarily more likely than
+its shortest description suggests? The answer depends on using a
+fixed optimal language.
+
+### Definition 16.1. Discrete semimeasures
+
+A discrete semimeasure assigns a nonnegative real m(x) to each
+finite word, with sum over all finite words at most one. These
+values concern separate outcomes. There is no requirement that
+the mass of a word dominate the masses of its two extensions.
+That would be a different, tree-based convention.
+
+For a prefix-free machine M add the weights of all successful
+programs producing x. Call the result m_M(x). The sum over
+outputs is at most one by Kraft's inequality. Dovetailing the
+computations and adding a weight just once at discovery gives
+a lower semicomputable semimeasure. Missing mass represents
+inputs on which no program is ever recognized.
+
+### Lemma 16.2. Turning mass into descriptions
+
+Let m be any lower semicomputable discrete semimeasure. Then
+K(x) is at most minus log m(x) plus a constant independent of
+x whenever m(x) is positive.
+
+Proof. For every x and every nonnegative k, issue one request
+of length k plus one when the approximation to m(x) strictly
+exceeds 2 to the power minus k. Keep a record so each pair
+issues at most one request. The strict comparison makes every
+true request eventually visible. For fixed x of positive mass
+let j be the first true exponent. The total price at this x is
+the geometric sum starting at 2 to the power minus (j+1), equal
+to 2 to the power minus j. This is strictly less than m(x).
+A zero mass gives no requests. The combined price is at most one.
+
+Theorem 13.2 gives a machine honoring the requests. The first
+true exponent is the integer part of minus log m(x) plus one,
+even at equality with a power of two. Its requested length is
+therefore at most minus log m(x) plus two. Add the fixed cost of
+simulating this one allocation machine.
+
+### Theorem 16.3. The coding theorem
+
+For the fixed optimal prefix-free machine U, the values K(x)
+and minus log m_U(x) differ by a bounded additive amount.
+
+Indeed the mass of a shortest program alone gives m_U(x) at
+least 2 to the power minus K(x). Taking negative logarithms
+reverses this inequality. The other direction is Lemma 16.2
+with the particular semimeasure m_U. Every word has at least
+one program under U, so the logarithm is always defined.
+
+It follows that for each lower semicomputable discrete semimeasure
+m there is a positive constant c such that m_U(x) is at least
+c times m(x) for all x. Combine Lemma 16.2 for m with the
+shortest-program contribution in m_U and exponentiate. At a
+zero mass the desired comparison is automatic.
+
+### A finite calculation with the same charges
+
+Scale all prices by 2^h and consider a threshold at level j no
+greater than h. The requests at lengths j plus one through h have
+total cost 2 to the power h minus j, less one unit. In the code
+the exponent is the whole difference. The identity follows by
+peeling off the largest term. The final unit is just the exact
+mass still available for the infinite tail.
+-/
+
+def ladder : Nat → Nat
+  | 0 => 0
+  | n+1 => 2^n + ladder n
+
+theorem ladder_cost (n : Nat) : ladder n + 1 = 2^n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [ladder, Nat.pow_succ]
+    omega
+
+theorem price_below_mass {mass j h : Nat}
+    (crossed : 2^(h-j) < mass) : ladder (h-j) + 1 < mass := by
+  rw [ladder_cost]
+  exact crossed
+
+/-!
+### Exercise 16.4. An exact threshold
+
+Level 3. Take m(x) equal to one eighth. What is the first
+threshold passed and what total mass is spent on x? What false
+inference would result from waiting for a lower approximation
+to equal one eighth?
+
+Hint. Consider approximations strictly below the limit at every
+finite stage.
+
+Solution. The first threshold strictly passed is one sixteenth,
+corresponding to k equal to four. The first description has length
+five. The infinite bill is one sixteenth. An increasing rational
+sequence may approach one eighth without ever attaining it, so
+equality need never be observed. At horizon eight the four issued
+lengths through eight cost fifteen units. The unseen tail is one
+more unit out of 256.
+-/
+
+theorem eighth_example :
+    2^(8-3) = (32 : Nat) ∧ 2^(8-4) < (32 : Nat) ∧
+    bill 8 [5,6,7,8] = 15 ∧ ladder 4 + 1 = 16 := by decide
+
+/-!
+## 17. A random number defined by a program
+
+The probability that a universal prefix-free machine ever finishes
+is specified by one finite mathematical definition. Its binary
+digits nevertheless pass every Martin-Löf test.
+
+### Definition 17.1. The halting probability
+
+Let Ω be the sum of 2 to the power minus the program length over
+the domain of our universal prefix-free machine U. Equivalently
+sum m_U(x) over all outputs. A random input stream has some
+successful prefix exactly on the disjoint union of these program
+cylinders, so Ω is the probability of this event. The domain is
+nonempty, and Kraft bounds Ω by one. Finite-stage sums Ω(s)
+give a computable increasing rational approximation.
+
+The choice of U matters. In our construction a fixed header
+simulates every program in a given prefix-free row. In particular
+a row can simulate an arbitrary ordinary algorithm on input e,
+using a self-delimiting encoding of e and halting precisely when
+the simulated algorithm halts. Deciding the domain of U would
+therefore decide the ordinary halting problem.
+
+### Lemma 17.2. The remaining mass test
+
+Once the difference between Ω and a stage sum is strictly less
+than 2 to the power minus n, every successful program of length
+at most n has been seen. An unseen such program would contribute
+at least the entire threshold.
+
+If Ω were computable, one could find that stage for any n.
+Compute a rational upper bound on Ω of error less than half the
+threshold, then wait until its gap above the stage sum is strictly
+less than the threshold. This terminates by convergence. It would
+decide the domain of U on an arbitrary input by taking n equal
+to its length. Hence Ω is uncomputable. In particular it is
+strictly below one and is not a dyadic rational.
+
+Given the first n binary digits of Ω, let q be the value of
+those digits followed by zeros. Non-dyadicity gives the strict
+inequalities
+
+q < Ω < q + 2^(−n).
+
+Wait until Ω(s) exceeds q. The remaining mass is then strictly
+less than the threshold. Notice that waiting for the next
+increase after seeing many quiet stages would give no comparable
+certificate.
+
+The following arithmetic form uses a common denominator. The
+total fits strictly below the next endpoint, while an omitted
+large item would move it to at least that endpoint. This is a
+finite implication. It does not represent Ω itself in Lean.
+-/
+
+theorem no_unseen {lo width paid total item : Nat}
+    (past : lo ≤ paid) (upper : total < lo+width)
+    (unseen : paid+item ≤ total) : item < width := by
+  omega
+
+theorem no_short_unseen {lo paid total d n h : Nat}
+    (past : lo ≤ paid) (upper : total < lo+2^(h-n))
+    (unseen : paid+2^(h-d) ≤ total) : n < d := by
+  have small := no_unseen past upper unseen
+  apply Nat.lt_of_not_ge
+  intro hd
+  exact Nat.not_le_of_gt small
+    (Nat.pow_le_pow_right (by decide : 0 < 2) (by omega))
+
+/-!
+### Theorem 17.3. Randomness of Ω
+
+From the first n digits compute an n-bit string y missing from
+the outputs of programs strictly shorter than n. Use the procedure
+above to settle the finite halting question, then choose the first
+missing word in lexicographic order. There are only 2^n minus one
+possible shorter programs and 2^n candidate words. Therefore
+K(y) is at least n.
+
+The map taking a digit string to this missing output is partial
+computable. On false guesses it may wait forever, which is
+permitted. Composing it with U on a shortest description of the
+true prefix gives a prefix-free machine, since its domain is a
+subset of the domain of U. Optimality gives a fixed c with K(y)
+at most the complexity of the prefix plus c. Thus the prefix
+complexity is at least n minus c for every n. Apply Theorem 15.1.
+
+The fixed compiler does not need a second input telling it n.
+It reads n from the length of the output of the first simulation.
+Paying for n separately would introduce an unbounded term and
+spoil this argument.
+-/
+
+theorem missing_output_transfer (K : Profile) (x : Stream)
+    (size : Nat → Nat) (c : Nat)
+    (missing : ∀ n, n ≤ size n)
+    (compute : ∀ n, size n ≤ K x n + c) :
+    Incompressible K x :=
+  ⟨c, fun n => Nat.le_trans (missing n) (compute n)⟩
+
+/-!
+### Exercise 17.4. The endpoint error
+
+Level 3. In a budget measured in sixteenths, the current total
+is eight and the certified upper endpoint is ten. Can we rule
+out an unseen item of size two when the endpoint is inclusive?
+What changes with a strict upper bound?
+
+Hint. Try putting exactly one item in the remaining gap.
+
+Solution. With an inclusive bound take the final total ten.
+An unseen item of size two fits exactly. A strict upper bound
+excludes it by Lemma 17.2. This distinction is why the true
+prefix interval and the possible ambiguity of a terminating
+binary expansion received attention.
+-/
+
+theorem inclusive_endpoint :
+    ∃ z : Nat, z ≤ 10 ∧ 8+2 ≤ z := ⟨10, by decide⟩
+
+/-!
+## 18. Comparing two left-c.e. approximations
+
+Two increasing rational sequences may each be extremely slow.
+Counting the number of steps they take is a poor comparison if
+one enumeration can simply be slowed down. Instead compare what
+remains unseen when corresponding stages have been reached.
+
+### Definition 18.1. Solovay reducibility
+
+For left-c.e. reals α and β, write α ≤S β if there are computable
+nondecreasing rational approximations a(s) and b(s) to them and
+a positive constant c such that for every s,
+
+α − a(s) ≤ c (β − b(s)).
+
+The choice of synchronized approximations is part of the witness.
+The numerical relation on particular tails is transitive when the
+middle approximation is literally shared. If the middle real has
+two presentations a synchronization argument is required.
+
+### Lemma 18.2. Synchronization
+
+Suppose the first comparison uses b(s) and the second uses
+b′(t) for the middle real β. If β is irrational, for each t
+one can effectively find an s at least t, no smaller than its
+previous chosen value, with b(s) greater than b′(t). Indeed
+b′(t) is rational and strictly less than β. Waiting for the
+strict comparison therefore terminates. Along the chosen stages
+the first remaining β-tail is at most the second one. Multiplying
+the two constants proves the composite comparison. The subsequence
+a(s) still approaches its target because s is at least t.
+
+If β is rational and α ≤S β, the first comparison gives an
+algorithm computing α. Fix the rational value β and an integer
+larger than the comparison constant. The error bound with this
+integer tends effectively below any requested tolerance by waiting
+for the computable rational difference β minus b(s) to be small
+enough. If the final target γ is irrational, synchronize a lower
+approximation of the computable α to be within a factor of its
+remaining γ-tail. At stage t wait until the given approximation
+to γ has risen strictly above its stage t value. The observed
+increase is positive and at most the original tail. Approximate
+α from below to error smaller than that increase, retaining the
+running maximum. This gives the desired comparison. If γ is
+rational, the definition as written needs special care.
+
+### The rational endpoint convention
+
+A constant approximation to a rational γ would force zero error
+at every corresponding stage. The comparison asks only for the
+existence of suitable approximations. Use γ minus 2 to the
+power minus t and approximate the computable α from below to
+that same precision. Running maxima preserve both monotonicity
+and the bound. This resolves the rational case and proves
+transitivity in the stated convention.
+
+### Theorem 18.3. A maximal source of approximation error
+
+Every left-c.e. real α between zero and one satisfies α ≤S Ω
+for the universal machine of Chapter 17.
+
+Proof. By Theorem 7.2 obtain an effective open event of measure
+α. Disjointize its enumeration as in Chapter 15. Let M be a
+machine halting exactly on the resulting prefix-free words,
+returning a fixed output. A fixed universal simulation header
+of length c embeds this domain in that of U, multiplying each
+program weight by 2 to the power minus c.
+
+Use the ordinary finite enumeration of halting programs for U.
+For the approximation to α, count exactly the M words whose
+simulations with this header have appeared so far. This is
+computable by scanning the finite domain already discovered and
+removing the fixed header from matching programs. Every word of
+M eventually appears in this simulation. The missing programs
+in the row still contribute their scaled weights to the missing
+mass of Ω, so the desired factor is 2^c.
+
+In this argument the header must give an actual simulation of
+the whole machine. The bare assertion that complexities of outputs
+are within a constant would say little about many different inputs
+all producing the same fixed output.
+-/
+
+def TailControl (a b : Nat → Nat) (c : Nat) : Prop :=
+  ∀ s, a s ≤ c * b s
+
+theorem tail_chain {a b d e : Nat → Nat} {c k : Nat}
+    (ab : TailControl a b c) (de : TailControl d e k)
+    (stage : Nat → Nat) (sync : ∀ t, b (stage t) ≤ d t) :
+    TailControl (fun t => a (stage t)) e (c*k) := by
+  intro t
+  have h := Nat.le_trans (sync t) (de t)
+  rw [Nat.mul_assoc]
+  exact Nat.le_trans (ab _) (Nat.mul_le_mul_left _ h)
+
+theorem included_tail {a b : Nat → Nat} {c : Nat}
+    (row : ∀ s, ∃ rest, a s + rest = 2^c * b s) :
+    TailControl a b (2^c) := by
+  intro s
+  obtain ⟨r,hr⟩ := row s
+  omega
+
+/-!
+### Exercise 18.4. Why a shared middle tail matters
+
+Level 3. Give numerical data with a at most b and d at most e
+but a greater than e, then identify a sufficient extra comparison.
+State why a counterexample at a single stage is not a proof
+against transitivity of the reducibility.
+
+Hint. Try two very different values of the two middle entries.
+
+Solution. Take a and b equal to nine and d and e equal to one.
+The missing comparison is b at most d, which permits ordinary
+transitivity. The definition permits us to change the stages and
+even the approximations. Failure of one choice has no force
+against an existential assertion about all possible choices.
+The Lean results here isolate the arithmetic on scaled tails.
+-/
+
+theorem unmatched_tails :
+    ∃ a b d e : Nat, a ≤ b ∧ d ≤ e ∧ e < a :=
+  ⟨9,9,1,1,by decide⟩
+
+/-!
+## 19. When a probability must be computable
+
+The universal test can absorb all failing programs because its
+measure need only be bounded. What happens if the observer must
+also supply an algorithm computing the actual amount spent?
+
+### Definition 19.1. Two intermediate requirements
+
+A Schnorr test is a Martin-Löf test whose level measures are
+uniformly computable reals. A sequence is Schnorr random if
+it escapes some level of every Schnorr test. A computable
+martingale here means a nonnegative fair strategy with uniformly
+computable real values. A sequence is computably random if none
+of these strategies has unbounded capital on it.
+
+One must be careful with the word uniformly. A sequence of
+rational probabilities can consist entirely of computable
+numbers without having a single algorithm giving the required
+approximations in terms of the index.
+
+### Lemma 19.2. Computing a section of a known price
+
+If an effectively open set G has computable measure, then the
+measure of its intersection with C(u) is computable uniformly
+in u, given the enumeration and the measure algorithm.
+
+Indeed approximate the measures inside C(u) and outside it from
+below. Their sum is the known total, so an upper bound for the
+total minus the current lower bound for the outside gives an upper
+bound for the inside. Wait until the inside bounds agree within
+the requested tolerance. The approximations converge to the same
+limit. The complement of the cylinder is clopen, which makes the
+outside enumeration possible.
+
+### Theorem 19.3. The implication chain
+
+Every Martin-Löf random sequence is computably random, and every
+computably random sequence is Schnorr random.
+
+Proof. A computable real-valued nonnegative martingale is lower
+semicomputable. Apply Theorem 12.3.
+
+For the second implication suppose that a Schnorr test captures
+X. Use the sum of conditional probabilities from Theorem 12.3.
+Each summand at a given word u is now computable uniformly in the
+word and level by Lemma 19.2. Let l be the length of u. The sum
+from level N onward is at most 2^l times the geometric tail
+starting at 2 to the power minus N. The bound equals
+2^(l+1−N).
+
+For precision 2 to the power minus k take N equal to l plus k
+plus two. The omitted part is at most half the available error.
+Approximate the first N terms each with error less than the
+other half divided by N. Their sum is within the requested
+precision. Hence the martingale is computable, and the original
+success argument is unchanged. Its existence contradicts
+computable randomness.
+
+This proof shows exactly why the earlier construction using
+arbitrary Martin-Löf tests need not supply a computable
+martingale. The geometric tail is still available. Individual
+conditional probabilities may have only lower approximations.
+-/
+
+theorem tail_precision (l k : Nat) :
+    2^(l+k+2) = 2^(l+1) * 2^(k+1) := by
+  rw [← Nat.pow_add, show l+k+2 = l+1+(k+1) by omega]
+
+theorem price_window {inside outside total a b hi err : Nat}
+    (split : inside + outside = total)
+    (left : a ≤ inside) (right : b ≤ outside)
+    (top : total ≤ hi) (close : hi ≤ a+b+err) :
+    a ≤ inside ∧ inside ≤ a+err := by omega
+
+/-!
+### Exercise 19.4. Cheap levels without uniform prices
+
+Level 4. Let A be a c.e. undecidable set. At level n report
+the cylinder of n zeros if n enters A, and otherwise report
+nothing. Is this a Schnorr test in its given presentation?
+Must the sequences caught by it fail Schnorr randomness?
+
+Hint. Approximate the level measure to a quarter of the full
+cylinder price. Then determine whether any sequence is caught.
+
+Solution. Each measure is either zero or the full cylinder price.
+An approximation to the indicated precision distinguishes these
+values by comparing with half the price. Uniform computation would
+therefore decide A. This presentation is not a Schnorr test.
+Because A omits at least one number, some level is empty. No
+sequence is caught, so the final implication is vacuous. The
+machine property of the test and the set of sequences captured
+were different questions.
+-/
+
+theorem empty_level {T : Test} {j : Nat}
+    (empty : ∀ x, ¬ T j x) (x : Stream) : ¬ Captures T x :=
+  fun bad => empty x (bad j)
+
+/-!
+## 20. What an oracle can reveal
+
+The list of permitted observers is part of a randomness statement.
+Allowing an observer to consult another sequence can make a
+previously typical-looking path perfectly predictable.
+
+### Definition 20.1. Relative tests
+
+An oracle program may ask for the bit of an auxiliary sequence A
+at any natural index. A finite computation makes only finitely many
+queries. It therefore runs identically with any oracle agreeing on
+a sufficiently long initial segment of A. This is a local statement
+about one terminating computation. It gives no single bound on the
+queries in an entire enumeration.
+
+A Martin-Löf test relative to A is a sequence of open sets enumerated
+uniformly using oracle A, with the ordinary numerical budgets.
+A sequence random relative to A escapes some level of every such
+test. One sometimes writes MLR(A) for this class.
+
+### Proposition 20.2. More information, fewer randoms
+
+If A is computable from B, every sequence random relative to B
+is random relative to A. Replace each query to A by the computation
+using B. Every finite successful enumeration step can be reproduced
+because that computation is total for oracle B. All the open events
+and their budgets are unchanged. Relative randomness in particular
+implies ordinary randomness. If A itself is computable, the two
+notions coincide.
+
+No sequence is random relative to itself. Its own oracle supplies
+the prediction at every position, giving the one-word tests of
+Chapter 2. The same argument works for every stream computable
+from the oracle. Even a random sequence can supply information
+that destroys its own relative randomness.
+
+The next code states test inclusion in terms of the actual events
+that the rows enumerate. It deliberately requires neither a
+one-to-one translation of indices nor a uniform cost in running
+time. It proves composition and the direction of the implication.
+-/
+
+def Simulates (strong weak : Nat → Test) : Prop :=
+  ∀ i, ∃ j, strong j = weak i
+
+theorem simulate_chain {A B C : Nat → Test}
+    (ab : Simulates A B) (bc : Simulates B C) : Simulates A C := by
+  intro i
+  obtain ⟨j, hj⟩ := bc i
+  obtain ⟨k, hk⟩ := ab j
+  exact ⟨k, hk.trans hj⟩
+
+theorem simulate_avoids {A B : Nat → Test} (ab : Simulates A B)
+    {x : Stream} (ok : Avoids A x) : Avoids B x := by
+  intro i hit
+  obtain ⟨j, hj⟩ := ab i
+  apply ok j
+  rw [hj]
+  exact hit
+
+def guessTest (x : Stream) : Test :=
+  fun n y => rings (predict x n) y
+
+theorem oracle_predicts {A : Nat → Test} {x : Stream}
+    (has : ∃ e, A e = guessTest x) : ¬ Avoids A x := by
+  obtain ⟨e, he⟩ := has
+  intro ok
+  apply ok e
+  rw [he]
+  exact (caught_iff x x).mpr rfl
+
+/-!
+### Exercise 20.3. Finite advice
+
+Level 3. Fix a finite list of exceptional coordinates and prescribe
+which ones should be flipped. Does applying this change to a
+Martin-Löf random sequence preserve randomness, even if the finite
+list was chosen by examining the sequence?
+
+Hint. For any one fixed finite list the transformation is computable
+and is its own inverse.
+
+Solution. The inverse image of a cylinder is a cylinder of the
+same length with the prescribed bits flipped. The transformation
+therefore pulls tests back to tests as in Chapter 11. Every finite
+list can be hardcoded into some algorithm. For any given sequence
+and the finite list actually chosen, the statement for that fixed
+algorithm applies. There need be no algorithm choosing the list
+uniformly. The same reasoning fails for an arbitrary infinite list.
+The involution below is valid for every mask. Computability of the
+mask is needed when translating test enumerations.
+-/
+
+def flipMask (m x : Stream) : Stream :=
+  fun i => if m i then !(x i) else x i
+
+theorem double_flip (m x : Stream) :
+    flipMask m (flipMask m x) = x := by
+  funext i
+  cases h : m i <;> simp [flipMask, h]
+
+/-!
+## 21. Random pairs and sections
+
+Let X and Y both be random. Is their interleaving necessarily
+random? The pair consisting of X twice suggests why the answer
+must involve dependence. The right extra condition is a relative
+randomness statement.
+
+### Definition 21.1. Joining two streams
+
+The join X ⊕ Y takes its even bits from X and its odd bits from Y,
+in order. We identify the space of pairs with the space of joins.
+A rectangle C(u) times C(v) prescribes distinct coordinates in
+the join and has measure 2 to the power minus the sum of the
+two lengths. A cylinder of joins gives a rectangle by separating
+even and odd coordinates. Converting in either direction is
+effective. From a rectangle to a union of cylinders, fill the
+unconstrained positions in all possible ways.
+
+For an open set G of pairs write G_X for its section at X,
+the set of Y with the pair in G. Enumerating rectangles and
+checking the first prefix with oracle X makes this an effectively
+open set relative to X whenever G is effectively open.
+-/
+
+def weave (x y : Stream) : Stream :=
+  fun n => if n % 2 = 0 then x (n/2) else y (n/2)
+
+def evens (z : Stream) : Stream := fun i => z (2*i)
+def odds (z : Stream) : Stream := fun i => z (2*i+1)
+
+theorem extract_pair (x y : Stream) :
+    evens (weave x y) = x ∧ odds (weave x y) = y := by
+  constructor
+  · funext i
+    change weave x y (2*i) = x i
+    rw [weave, show 2*i/2 = i by omega]
+    simp [show 2*i % 2 = 0 by omega]
+  · funext i
+    change weave x y (2*i+1) = y i
+    rw [weave, show (2*i+1)/2 = i by omega]
+    simp [show (2*i+1) % 2 = 1 by omega]
+
+theorem reassemble (z : Stream) : weave (evens z) (odds z) = z := by
+  funext i
+  unfold weave evens odds
+  split
+  · rw [show 2*(i/2) = i by omega]
+  · rw [show 2*(i/2)+1 = i by omega]
+
+/-!
+### Lemma 21.2. Expensive sections are rare
+
+Let G be an effectively open set of pairs with measure at most
+2 to the power minus 2n. The X for which the measure of G_X is
+strictly above 2 to the power minus n form a uniformly effectively
+open set of measure at most 2 to the power minus n.
+
+Proof. At each finite stage partition the first coordinate into
+cylinders of a common length sufficient for all rectangles seen.
+The section is constant on each cell and its measure is a finite
+dyadic computation. Report the cells on which the threshold is
+strictly exceeded. The finite-stage measure of G is the weighted
+average of all the section measures. Thus the fraction of expensive
+cells times the threshold is at most the stage measure. This gives
+the claimed bound. Increasing the stage increases the sections.
+A strict excess at the limit must already occur at some finite
+stage. Taking the increasing union proves both assertions.
+
+### Theorem 21.3. Van Lambalgen's theorem
+
+The join X ⊕ Y is Martin-Löf random exactly when X is random
+and Y is random relative to X.
+
+First suppose the two component conditions hold. If a test G
+caught the pair, apply Lemma 21.2 to its levels 2n. The expensive
+sections form a Solovay test on X because their measures sum
+to at most two. Hence there is an integer b after which all
+the sections at X obey their budgets. At relative level k use
+the section at X of level 2(k+b). The measure is at most
+2 to the power minus (k+b), which suffices. The fixed constant
+b can be included in an oracle program. This test catches Y,
+contradicting its relative randomness.
+
+Conversely suppose the join is random. Its even bits are random
+by Proposition 11.2. Suppose a relative test with oracle X caught
+Y. With other oracles its program might overspend. Run the
+filter of Lemma 8.1 separately for each oracle, so every section
+now has the correct bound and the section at X is unchanged.
+
+To see that this makes an ordinary effective enumeration of
+rectangles, simulate the filtered program with every finite
+oracle prefix in parallel. Suspend a simulation as soon as it asks
+an unanswered query. For each output made before suspension
+report the rectangle of that prefix and the output word. Any
+reported computation is valid for every extension. Conversely
+every actual finite output uses only finitely many oracle bits
+and therefore appears in one of these simulations. The sections
+of the resulting open set are exactly the filtered enumerations.
+
+At each level every section has the required numerical bound.
+The same finite partition and averaging argument as in Lemma 21.2
+bounds the measure of every finite collection of its rectangles,
+hence also the full union. This gives an ordinary test catching
+the pair, a contradiction.
+
+The code records the operation of dropping the finitely many
+uncontrolled levels. It also records the lossless coordinate
+change. The argument about oracle computations uses the finite
+use property from Chapter 20.
+-/
+
+def sectionAfter (G : Test) (x : Stream) (b : Nat) : Test :=
+  fun k y => G (2*(k+b)) (weave x y)
+
+theorem section_capture {G : Test} {x y : Stream}
+    (h : Captures G (weave x y)) (b : Nat) :
+    Captures (sectionAfter G x b) y :=
+  fun k => h (2*(k+b))
+
+theorem section_tail {P : Nat → Prop} {b : Nat}
+    (h : ∀ n, b ≤ n → P n) (k : Nat) :
+    P (k+b) ∧ 2^k ≤ (2^(k+b) : Nat) :=
+  ⟨h _ (by omega), Nat.pow_le_pow_right (by decide) (by omega)⟩
+
+/-!
+### Exercise 21.4. A diagonal of random marginals
+
+Level 3. Construct a test that catches every join of a sequence
+with itself. Give its exact measure. Why can each of the two
+subsequences nevertheless be random?
+
+Hint. Compare adjacent pairs up to the first n pairs and count
+the free bits.
+
+Solution. At length 2n require equality within each consecutive
+pair. Each pair has one free bit, leaving 2^n possibilities out
+of 2^(2n). Their measure is 2 to the power minus n. These lists
+are uniform in n. Choose a random X by Corollary 8.3. Both
+marginals of X ⊕ X equal X, but its second marginal is computable
+from the first and fails the relative requirement.
+-/
+
+def diagonal : Test :=
+  fun n z => ∀ i, i < n → evens z i = odds z i
+
+theorem diagonal_catches (x : Stream) : Captures diagonal (weave x x) := by
+  intro n i _
+  rw [(extract_pair x x).1, (extract_pair x x).2]
+
+theorem diagonal_price (n : Nat) :
+    (2^n : Nat) * 2^n = 2^(2*n) := by
+  rw [← Nat.pow_add, Nat.two_mul]
+
+/-!
+## 22. Finding a good tail
+
+A closed set can have positive probability and contain no computable
+sequence. For example remove one sufficiently small level of the
+universal test. Its complement is effectively closed, has large
+measure and consists entirely of random sequences. How can an
+individual random sequence find a member of a given positive class?
+
+### Lemma 22.1. Words that certify a missed visit
+
+Let P be effectively closed with positive fair measure. The open
+complement has a computably enumerable prefix-free presentation B.
+Let q be its measure. For k positive, the event of beginning with
+a concatenation of k words from B has measure q^k.
+
+Proof. Use the disjoint enumeration of Chapter 7. No member can be
+empty, since the complement has measure strictly below one. To
+compare two concatenations, compare the first words. If the two
+concatenations are compatible, these words are comparable and so
+equal. Strip them off and continue. At equal block counts we
+obtain identical decompositions. The cylinders are disjoint.
+Sum their masses, each the product of the masses of its k blocks.
+For finite sublists this is the distributive law. Exhaust B by
+finite sublists. Every k-tuple eventually appears, and continuity
+from below gives the asserted power. This includes the case of
+an empty B.
+
+The reason for asking about tails becomes visible here. Once a bad
+prefix is consumed, looking at the rest allows the very same family
+of witnesses to be used again.
+
+The following identity implements this change of origin. We number
+coordinates from zero, so deleting a word of length a and another
+of length b removes precisely a+b coordinates.
+-/
+
+def dropBits (a : Nat) (x : Stream) : Stream := fun i => x (a+i)
+
+theorem change_origin (a b : Nat) (x : Stream) :
+    dropBits b (dropBits a x) = dropBits (a+b) x := by
+  funext i
+  exact congrArg x (Nat.add_assoc a b i).symm
+
+/-!
+### Theorem 22.2. Kučera recurrence
+
+Every Martin-Löf random sequence X has a tail in P. Indeed
+arbitrarily late tails belong to P.
+
+Proof. Suppose that no tail belongs to P. Read a word from B at
+the beginning of X. Delete it and repeat. At each step the new
+tail belongs to the open complement, so a finite witness exists.
+For every k this gives a decomposition of the required kind.
+Choose a rational r with q < r < 1. Use successively larger k
+until r^k is at most two to the power minus n. For each n this
+finite search terminates. Enumerate the corresponding concatenations
+by dovetailing the enumeration of B with the finite product.
+Lemma 22.1 bounds the resulting level, and the levels catch X,
+a contradiction.
+
+The rational r may be fixed once for this particular P. The theorem
+does not require an algorithm extracting a strict upper bound on q
+from an arbitrary presentation of B. Finally, deleting any fixed
+number of bits is selection by a computable injection. Apply
+Chapter 11 and the result just proved to every such tail.
+
+In Lean, W a x says that a block of length a was witnessed at x.
+The implication formalized below separates existence of witnesses
+from both their enumeration and their price.
+-/
+
+def blocks (W : Nat → Event) : Nat → Event
+  | 0 => fun _ => True
+  | k+1 => fun x => ∃ a, W a x ∧ blocks W k (dropBits a x)
+
+theorem parse_failures {W : Nat → Event} {P : Event}
+    (witness : ∀ x, ¬ P x → ∃ a, W a x)
+    (k : Nat) (x : Stream) (miss : ∀ i, ¬ P (dropBits i x)) :
+    blocks W k x := by
+  induction k generalizing x with
+  | zero => exact True.intro
+  | succ k ih =>
+    have hx : ¬ P x := by
+      have h := miss 0
+      simpa [dropBits] using h
+    obtain ⟨a, ha⟩ := witness x hx
+    refine ⟨a, ha, ih _ ?_⟩
+    intro i
+    rw [change_origin]
+    exact miss _
+
+/-!
+### Exercise 22.3. An earlier visit can be lost
+
+Level 2. A colleague knows that every tail starting at or beyond
+an index N has some further tail in P. Extract a visit after any
+prescribed time m. Does the hypothesis force the starting point
+itself into P?
+
+Hint. Pay attention to the two independent offsets. Try the
+cylinder of sequences beginning with one.
+
+Solution. Start at N+m, and let b witness the further visit.
+The index N+m+b is at least m. For the converse take a single
+zero followed by ones. Every tail has a further tail beginning
+with one, yet the initial sequence begins with zero.
+-/
+
+theorem visits_late {x : Stream} {P : Event} {N : Nat}
+    (h : ∀ i, N ≤ i → ∃ b, P (dropBits b (dropBits i x)))
+    (m : Nat) : ∃ j, m ≤ j ∧ P (dropBits j x) := by
+  obtain ⟨b, hb⟩ := h (N+m) (by omega)
+  rw [change_origin] at hb
+  exact ⟨N+m+b, by omega, hb⟩
+
+theorem late_only :
+    ∃ x : Stream, x 0 = false ∧ ∀ i, dropBits (i+1) x 0 = true :=
+  ⟨fun i => decide (0 < i), rfl, fun i => by simp [dropBits]⟩
+
+/-!
+## 23. Can randomness come from nowhere?
+
+A computable map F on Cantor space is total here. Each output
+coordinate is produced after finitely many input queries. The map
+preserves fair measure when every output cylinder has preimage of
+the same measure. The condition extends to open sets by disjoint
+enumeration and countable additivity. Selection was our first
+example. Projection onto alternate bits forgets half the input.
+In what sense can we recover those missing bits?
+
+### Lemma 23.1. Testing whether a fiber has disappeared
+
+Let C be effectively closed. Its image under a total computable
+map is effectively closed, uniformly from the given descriptions.
+
+Proof. For an output word v, ask if its cylinder misses F(C).
+This happens precisely when the open complement of C together
+with the preimage of the complement of the cylinder covers the
+entire input space. Both sets are effectively open. The second
+can be enumerated by simulating the map on finite inputs until
+it emits a prefix incompatible with v. Enumerate finite stages
+of the union, expanding to a common horizon to check full coverage.
+Compactness proves that this procedure eventually detects every
+such cover.
+
+Run the search in parallel for all v. The reported cylinders cover
+the complement of F(C), because C is compact, F is continuous
+and its image is closed. In particular, failure of a search to
+finish gives no permission to report the corresponding cylinder.
+
+We first translate exclusion from a single fiber into a statement
+at every input. This is the set identity behind the cover search.
+-/
+
+def excluded (f : Stream → Stream) (U : Event) : Event :=
+  fun y => ¬ ∃ x, ¬ U x ∧ f x = y
+
+theorem fiber_criterion (f : Stream → Stream) (U : Event) (y : Stream) :
+    excluded f U y ↔ ∀ x, f x = y → U x := by
+  constructor
+  · intro h x hx
+    exact Classical.byContradiction (fun hn => h ⟨x, hn, hx⟩)
+  · rintro h ⟨x, hn, hx⟩
+    exact hn (h x hx)
+
+/-!
+### Theorem 23.2. Conservation and lifting
+
+For total computable F preserving fair measure, a sequence Y is
+Martin-Löf random exactly when there exists a Martin-Löf random
+X with F(X) = Y.
+
+Proof. If Y fails a test, pull the test back through F. Finite
+simulation enumerates the preimage of each cylinder. The measure
+bound is unchanged. Every preimage of Y fails this pulled-back
+test. This proves conservation.
+
+For lifting let U be a universal test and let C at level n be the
+complement of its nth level. Every point of C is random. By
+Lemma 23.1 the output set V at this level consisting of points
+outside F(C) is uniformly effectively open. Its preimage lies in
+the nth level of U, since an input in C witnesses membership of
+its output in F(C). Measure preservation therefore gives the
+required bound on V. A random Y escapes one such V. Unpacking
+the negation gives a random preimage.
+
+The proof never computes a random preimage from Y. For the
+projection onto the even bits, any uniformly computed completion
+would have odd bits computable relative to the even bits. Theorem
+21.3 on pairs rules that out.
+
+Here is the core implication for a specified level that the
+output escaped. Good denotes the property ensured by escaping
+the corresponding input level.
+-/
+
+theorem pull_exclusion (f : Stream → Stream) (U : Event) (x : Stream)
+    (bad : excluded f U (f x)) : U x :=
+  (fiber_criterion f U (f x)).mp bad x rfl
+
+theorem random_lift {f : Stream → Stream} {U Good : Event} {y : Stream}
+    (outside : ¬ excluded f U y) (cert : ∀ x, ¬ U x → Good x) :
+    ∃ x, Good x ∧ f x = y := by
+  have h : ∃ x, ¬ U x ∧ f x = y := Classical.byContradiction outside
+  obtain ⟨x, hx, hy⟩ := h
+  exact ⟨x, cert x hx, hy⟩
+
+/-!
+### Exercise 23.3. Overlapping differences
+
+Level 3. Let the ith output equal the exclusive or of input bits
+i and i+1. Prove preservation of fair measure without assuming
+that functions of overlapping blocks are independent. Describe
+every preimage of an infinite output.
+
+Hint. Keep one extra bit at the left and march forward.
+
+Solution. Fix a proposed output word of length n and choose an
+initial input bit b. The next input bit is the exclusive or of
+the previous one and the prescribed current output bit. By
+induction this determines the unique length n+1 input beginning
+with b and yielding that word. There are exactly two cylinders
+of length n+1, of combined measure two to the power minus n.
+The recursion continues without limit. Each choice of b yields
+a computable reconstruction relative to the output. In fact the
+two inputs are complements. This example admits a computable
+choice of preimage, unlike projection.
+-/
+
+def differences (x : Stream) : Stream :=
+  fun i => Bool.xor (x i) (x (i+1))
+
+def recover (b : Bool) (y : Stream) : Stream
+  | 0 => b
+  | i+1 => Bool.xor (recover b y i) (y i)
+
+theorem right_inverse (b : Bool) (y : Stream) :
+    differences (recover b y) = y := by
+  funext i
+  change Bool.xor (recover b y i) (Bool.xor (recover b y i) (y i)) = y i
+  cases recover b y i <;> cases y i <;> rfl
+
+theorem unique_seed (x : Stream) :
+    recover (x 0) (differences x) = x := by
+  funext i
+  induction i with
+  | zero => rfl
+  | succ i ih =>
+    rw [recover, ih]
+    unfold differences
+    cases x i <;> cases x (i+1) <;> rfl
+
+/-!
+## 24. Information per bit
+
+Incompressibility has so far meant a bounded loss. A sequence can
+lose one bit in each of a succession of very long blocks, making
+its cumulative loss unbounded while its rate of loss goes to zero.
+A second scale of measurement is useful.
+
+### Definition 24.1. Two effective dimensions
+
+For n positive take the ratio of K of the first n bits to n. Its
+limit inferior is the effective Hausdorff dimension of X, denoted
+dim X. Its limit superior is the effective packing dimension or
+strong dimension, denoted Dim X. Here we use the complexity
+characterizations as definitions. The equivalence with definitions
+in terms of effective covers or gales is a separate theorem.
+
+Both quantities lie between zero and one. To see the upper bound,
+name n by writing the length of the binary expansion of n+1 in
+unary, a delimiter, then that expansion. Append n literal bits.
+This decodes without an end marker and costs n plus twice the log
+of n+1 plus a constant, up to rounding. The excess divided by n
+vanishes. An additive change of universal machine also vanishes
+in both limits. By Chapter 15 a random sequence has both
+dimensions one.
+
+### Theorem 24.2. Dimension one permits infinitely many bets
+
+There is a sequence of dimension one which fails even a Schnorr test.
+
+Proof. Take a Martin-Löf random R. Count positions starting at
+one for this construction. Put zeros at positions 1, 4, 9, 16 and
+all later perfect squares, filling the remaining positions in
+order with the bits of R. Call the result Z. A test at level k
+can require that the first k reserved positions be zero. Its
+probability is exactly two to the power minus k, and it captures Z.
+
+From a prefix of Z of length n a fixed algorithm extracts the
+first m bits of R, where m is n minus the integer part of the
+square root of n. Apply the algorithm to the output of a shortest
+program for that prefix. The composed machine has prefix-free
+domain and therefore costs at most a fixed extra number of bits.
+Incompressibility of R gives K of the Z prefix at least m minus
+a constant independent of n. Divide by n and use the bound in
+Definition 24.1. Both limiting ratios are one.
+
+Deletion costs a constant for the entire operation. Charging the
+address of each deleted symbol would conceal the point of using
+a computable set of positions.
+-/
+
+theorem retained_bits {K : Profile} {x z : Stream} {c : Nat}
+    (randomBound : Incompressible K x)
+    (m lost : Nat → Nat) (splitN : ∀ n, m n + lost n = n)
+    (decode : ∀ n, K x (m n) ≤ K z n + c) :
+    ∃ b, ∀ n, n ≤ K z n + lost n + b := by
+  obtain ⟨d, hd⟩ := randomBound
+  refine ⟨c+d, fun n => ?_⟩
+  have h := hd (m n)
+  have e := splitN n
+  have f := decode n
+  omega
+
+/-!
+### Proposition 24.3. A formula for computable dilution
+
+Let D be an infinite computable set of positions. Fill it in order
+with bits of a random sequence R and fill its complement with
+zeros. Let d(n) count members of D among the first n positions.
+The resulting sequence has lower and upper dimensions equal to
+the lower and upper limits of d(n) divided by n, respectively.
+
+Proof. Extract the first d(n) bits as before. For the other
+inequality describe n by the self-delimiting code above, then
+supply exactly d(n) literal bits. A machine computes the pattern
+of positions from n and reconstructs the prefix. Thus complexity
+lies between d(n) minus a constant and d(n) plus a logarithmic
+term. Both errors vanish on division by n. Taking lower and
+upper limits separately gives the result, with no assumption
+that the density exists.
+-/
+
+theorem dilution_bounds {value kept cost loss n : Nat} (hn : 0 < n)
+    (lower : kept ≤ value + loss) (upper : value ≤ kept + cost) :
+    kept * n ≤ (value + loss) * n ∧
+    value * n ≤ (kept + cost) * n ∧ 0 < n*n :=
+  ⟨Nat.mul_le_mul_right n lower, Nat.mul_le_mul_right n upper,
+    Nat.mul_pos hn hn⟩
+
+/-!
+### Exercise 24.4. Two limits as far apart as possible
+
+Level 3. Construct a computable D making the two dimensions
+zero and one. Why does one long block of zeros fail to suffice?
+
+Hint. Choose the next block so that its length dominates the
+sum of all previous lengths by a growing factor.
+
+Solution. Start with one discarded position. At stage k, starting
+with k equal to one, let t be the length already assigned. Append
+k times t positions, retaining all of them for odd k and none for
+even k. At the end of a retained block the fraction discarded is
+at most one over k+1, and the reverse estimate holds at the end
+of a discarded block. These are two infinite subsequences of
+endpoints tending to infinity. Proposition 24.3 applies. Changing
+a finite block changes any sufficiently late count by a bounded
+amount and cannot separate the two limits.
+-/
+
+theorem block_endpoint {bad t : Nat} (h : bad ≤ t) (k : Nat) :
+    (k+1)*bad ≤ t + k*t := by
+  have g := Nat.mul_le_mul_left (k+1) h
+  rw [Nat.add_mul, Nat.one_mul] at g
+  omega
+
+/-!
+## 25. Choosing the law
+
+The Bernoulli law of parameter p assigns probability p to a one
+independently at each coordinate. An observed excess of ones can
+be evidence against the fair coin and entirely typical for the
+chosen law. Throughout this chapter p is a computable real strictly
+between zero and one.
+
+### Definition 25.1. Tests for a computable law
+
+A computable probability measure on Cantor space admits a uniform
+algorithm approximating each cylinder probability to any requested
+positive dyadic error. A Martin-Löf test for the law uses the same
+uniformly effectively open levels as before. Its probability bound
+at each level is evaluated under that law.
+
+A word with j ones in n places has Bernoulli probability
+p^j times (1−p)^(n−j). Multiplication of bounded computable reals
+is effective. In particular the cylinder probabilities are uniformly
+computable. For rational p = a divided by a+b, use numerator a for
+a one and b for a zero. Each additional bit multiplies the common
+denominator by a+b. The following computation checks consistency
+with the parent cylinder.
+-/
+
+def weight (a b : Nat) : List Bool → Nat
+  | [] => 1
+  | true :: xs => a * weight a b xs
+  | false :: xs => b * weight a b xs
+
+theorem split_weight (a b : Nat) (xs : List Bool) :
+    weight a b (true :: xs) + weight a b (false :: xs) =
+      (a+b) * weight a b xs := by
+  simp [weight, Nat.add_mul]
+
+/-!
+### Theorem 25.2. Randomness identifies a Bernoulli parameter
+
+On every random sequence for the law of parameter p, the fraction
+of ones tends to p. Thus distinct computable parameters have
+disjoint sets of random sequences.
+
+Proof. Center the indicator of a one by subtracting p. Write S
+for the sum of the first n centered indicators. Each has mean
+zero and absolute value at most one. In the fourth power of S,
+any term with an index occurring once has mean zero by
+independence. At most n terms have all four indices equal. For
+each pair of distinct indices there are six arrangements using
+each twice. Bounding every remaining expectation by one gives
+
+E(S^4) ≤ n + 3n(n−1) ≤ 3n².
+
+For a positive rational e, the probability of absolute deviation
+of the frequency from p by more than e is therefore at most
+3 divided by e^4 times n², with both factors in the denominator.
+These events are uniformly effectively open. For each finite word,
+approximate p until the strict inequality is certified. Equality
+may remain unresolved, exactly as required for this open event.
+The sum of the bounds over positive n converges. Apply the
+Solovay argument of Chapter 9 with this measure. That argument
+uses effective openness of multiple hits and a finite integer
+upper bound on the sum, both available here. Taking e successively
+equal to the reciprocals of positive integers gives convergence.
+Limits are unique.
+
+The integer identity below counts arrangements after ordering the
+two distinct indices. There are then three partitions of the four
+slots into two pairs. To see the bound, expand n as (n−1)+1.
+-/
+
+theorem surviving_terms (m : Nat) :
+    (m+1) + 3*((m+1)*m) ≤ 3*((m+1)*(m+1)) := by
+  rw [Nat.mul_add (m+1) m 1, Nat.mul_one]
+  omega
+
+/-!
+### Proposition 25.3. A likelihood ratio as a betting strategy
+
+Let q be another computable parameter strictly between zero and
+one. At a word u take the price of its cylinder under q divided
+by its price under p. These values form a nonnegative computable
+martingale under p, starting at one.
+
+Proof. Multiply the value at each child by its conditional
+probability under p. The conditional factor cancels the extra
+factor in the denominator, leaving the q probability of that
+child divided by the p probability of the parent. Add and use
+consistency of the q probabilities. Positivity allows effective
+division by searching for a positive lower bound on each given
+denominator. The empty word has both prices one.
+
+For example if p is one half and q is three quarters, the factors
+are three halves after a one and one half after a zero. On each
+block containing three ones and one zero, wealth is multiplied
+by 27 divided by 16. Order within that block changes the maximum
+wealth reached before the end.
+-/
+
+theorem likelihood_example :
+    weight 3 1 [true,true,true,false] = 27 ∧
+    weight 3 1 [false,true,true,true] = 27 ∧
+    (2:Nat)^4 < 27 := by decide
+
+/-!
+### Exercise 25.4. A uniformly bounded change of measure
+
+Level 3. Suppose computable laws P and Q satisfy Q(C) ≤ 2^b P(C)
+on every cylinder, for a fixed natural number b. Which random
+sequences are included in which? Show that inclusion may be strict.
+
+Hint. Write open sets as disjoint unions, then test a sequence
+failing a P-test against Q. For strictness add an atom to a law.
+
+Solution. The inequality extends to open sets by summation.
+Replace level n of a proposed Q-test by level n+b of the given
+P-test. The price under Q is within budget. A Q-random sequence
+must therefore be P-random. Take Q fair and P the half-and-half
+mixture of Q and the point mass on the all-zero sequence.
+Here b equals one. The atom is P-random since no level of price
+less than one half can contain it. It is computable and fails
+a Q-test.
+
+The numerator comparison below clears the denominators at the
+two levels. In the second declaration, k is the level at which
+the budget first excludes the atom.
+-/
+
+theorem rescale_price {p q b n D : Nat}
+    (dom : q ≤ 2^b * p) (budget : 2^(n+b) * p ≤ D) :
+    2^n * q ≤ D := by
+  have h := Nat.mul_le_mul_left (2^n) dom
+  rw [← Nat.mul_assoc, ← Nat.pow_add] at h
+  exact Nat.le_trans h budget
+
+theorem atom_escapes {T : Test} {x : Stream} {k : Nat}
+    (small : ¬ T k x) : ¬ Captures T x :=
+  fun h => small (h k)
+
+/-!
+## 26. How little can a prefix say?
+
+Length is itself information. From any finite word a fixed
+algorithm computes its length. So there is a lower bound on
+prefix complexity shared by every sequence, even one made up
+entirely of zeros. We finish by asking when this bound can be
+sharp at every length.
+
+### Definition 26.1. K-triviality
+
+Use a fixed computable binary notation for natural numbers with
+computable inverse. A sequence A is K-trivial if a constant b
+works for all n in the inequality
+
+K(A restricted to n) ≤ K(n) + b.
+
+The reverse inequality with an additive constant holds for all
+sequences. Feed a shortest description of the prefix to a machine
+which runs the description and then prints the length in the fixed
+notation. Its domain is prefix-free. Optimality pays the constant
+for changing machines. Either direction can use a different
+constant. Neither is allowed to depend on n.
+-/
+
+def TrivialAt (K : Profile) (cost : Nat → Nat) (x : Stream) : Prop :=
+  ∃ b, ∀ n, K x n ≤ cost n + b
+
+theorem trivial_transfer {K L : Profile} {c d : Nat} {x : Stream}
+    {f g : Nat → Nat} (h : TrivialAt K f x)
+    (compare : Overhead L K c) (num : ∀ n, f n ≤ g n + d) :
+    TrivialAt L g x := by
+  obtain ⟨b,hb⟩ := h
+  refine ⟨b+c+d, fun n => ?_⟩
+  have u := compare x n
+  have v := num n
+  have w := hb n
+  omega
+
+/-!
+### Proposition 26.2. Two extremes
+
+Every computable sequence is K-trivial. No K-trivial sequence
+is Martin-Löf random for fair measure.
+
+Proof. For a computable sequence A, decode a description of n
+and then compute the first n terms of A. This is one partial
+computable machine with prefix-free domain. Its fixed simulation
+cost gives the required constant.
+
+For the second claim assume both properties. Chapter 15 and the
+definition imply n ≤ K(n) + c for every n, for some c. Yet the
+integer code of Chapter 24 gives K(n) at most twice the logarithm
+of n+1 plus a fixed constant. The gap between n and this upper
+bound tends to infinity. Take n so large that the gap exceeds c.
+
+This proof uses only unbounded savings on integers. The code
+takes precisely that weaker hypothesis and combines the two
+constants before asking for a witness.
+-/
+
+theorem economical_output {K : Profile} {f : Nat → Nat}
+    {x : Stream} {b : Nat} (sim : ∀ n, K x n ≤ f n + b) :
+    TrivialAt K f x := ⟨b, sim⟩
+
+theorem incompatible_extremes {K : Profile} {f : Nat → Nat}
+    {x : Stream} (h : TrivialAt K f x)
+    (cheap : ∀ b, ∃ n, f n + b < n) : ¬ Incompressible K x := by
+  obtain ⟨a, ha⟩ := h
+  rintro ⟨c, hc⟩
+  obtain ⟨n, hn⟩ := cheap (a+c)
+  have u := ha n
+  have v := hc n
+  omega
+
+/-!
+### Definition 26.3. Lowness for randomness
+
+An oracle A is low for Martin-Löf randomness if every ordinary
+Martin-Löf random sequence remains random relative to A. The
+opposite inclusion always holds by ignoring the oracle. A
+computable oracle is low. Replace its queries by the ordinary
+algorithm computing its bits. The resulting enumeration produces
+the very same open sets with the same bounds.
+
+A deep theorem identifies the low oracles for Martin-Löf
+randomness with the K-trivial sets. See Nies, Lowness properties
+and randomness, in the reading notes. We use this as a cited result.
+Neither the construction of a noncomputable K-trivial set nor the
+full equivalence follows from the preceding estimates. The
+connection is striking because K-triviality bounds descriptions
+of A, while lowness concerns tests applied to every random input
+with A available as an auxiliary source of information.
+
+The Lean statement captures simulation in the computable case.
+Each inclusion is kept explicit, since only one is automatic for
+arbitrary oracles.
+-/
+
+theorem same_randoms {W V : Nat → Test}
+    (wv : Simulates W V) (vw : Simulates V W) (x : Stream) :
+    Avoids W x ↔ Avoids V x := by
+  constructor
+  · intro h i
+    obtain ⟨j, hj⟩ := wv i
+    rw [← hj]
+    exact h j
+  · intro h i
+    obtain ⟨j, hj⟩ := vw i
+    rw [← hj]
+    exact h j
+
+/-!
+### Exercise 26.4. An oracle that reveals itself
+
+Level 4. Show directly from tests that a random sequence cannot
+be low for randomness. Compare this argument with the proof
+using K-triviality. Which direction of the cited equivalence
+would suffice for a second proof?
+
+Hint. Give the relative test a target that it can predict without
+error. In the alternative argument start from the assumption
+of lowness.
+
+Solution. Take A itself as the target. The relative test at n
+prints the first n bits of A as its sole cylinder. The measure
+is exactly the allowed bound, and A belongs to every level.
+If A were low, randomness of A would force it to escape this very
+test. For the second proof it would be enough that lowness
+implies K-triviality, since Proposition 26.2 would then contradict
+randomness.
+
+The observer in the opening coin experiment gained an unfair
+advantage by choosing the target after seeing the outcome. In the
+language of this chapter a complete record of the outcome is an
+oracle. It turns every prefix into a successful prediction. The
+central question throughout has been which information was already
+available to the observer when the price was fixed.
+-/
+
+theorem self_observation {W V : Nat → Test} {x : Stream}
+    (random : Avoids W x) (predicts : ∃ i, Captures (V i) x) :
+    ¬ (∀ z, Avoids W z → Avoids V z) := by
+  obtain ⟨i, hi⟩ := predicts
+  intro low
+  exact low x random i hi
+
+/-!
+### Annotated reading
+
+Per Martin-Löf, The definition of random sequences, Information
+and Control 9 (1966), 602–619. Read the original construction
+after Chapter 8 and compare the way a test is indexed with our
+choice of a dyadic budget.
+
+André Nies, Computability and Randomness, Oxford University Press,
+2009. A reference for relativization, reducibilities and lowness.
+Use it after Chapters 17 to 23 to place the examples among the
+degree-theoretic results.
+
+Alexander Shen, Around Kolmogorov complexity, basic notions and
+results, arXiv 1504.04955. Compare the counting and coding proofs
+with Chapters 13 to 16. Track carefully when a delimiter must be
+paid for.
+
+Laurent Bienvenu, Peter Gács, Mathieu Hoyrup, Cristóbal Rojas and
+Alexander Shen, Algorithmic tests and randomness with respect to
+a class of measures, arXiv 1103.1529. Chapter 25 fixes one
+computable law. This article asks what can be done with a class
+of possible laws.
+
+Jack H. Lutz, The dimensions of individual strings and sequences,
+arXiv cs/0203017. For the connection between information density
+and the gambling definition of dimension, read alongside Chapter
+24. For the upper limiting quantity see Athreya, Hitchcock, Lutz
+and Mayordomo, Effective strong dimension in algorithmic information
+and computational complexity, arXiv cs/0211025.
+
+André Nies, Lowness properties and randomness, Advances in
+Mathematics 197 (2005), 274–305. A source for the equivalence
+discussed in Section 26.3. Separate the two implications on a
+first reading, marking the point at which one constant has to
+serve infinitely many lengths.
+-/
 end F21

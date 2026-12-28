@@ -1,4 +1,4 @@
-import Lean
+import Init
 
 set_option doc.verso.suggestions false
 set_option warningAsError true
@@ -6,7 +6,8 @@ set_option warningAsError true
 /-!
 # Model Theory
 
-This preview opens volume F8 with chapters on relational embeddings, first-order satisfaction, the witness test for elementarity, and bounded back-and-forth arguments.
+This preview opens volume F8 with chapters on relational embeddings, first-order satisfaction, the witness test for elementarity, finite structures, and bounded
+back-and-forth arguments.
 The graduate curriculum allocates 450 pages to the completed volume.
 
 # Relational embeddings
@@ -578,6 +579,161 @@ theorem exists_edge_ignores_assignment (G : Digraph.{u})
   change i < 0 at hi
   exact (Nat.not_lt_zero i hi).elim
 
+
+/-!
+# Finite structures and their elementary extensions
+
+## Naming all the vertices
+
+Let a graph have three vertices, named by parameters $a$, $b$ and $c$.
+Inside the graph the assertion “there is a vertex different from all of
+$a$, $b$ and $c$” is false. Add a fourth vertex and the assertion becomes
+true, regardless of which edges touch the new vertex. The obstruction is
+already visible in the equality part of the language.
+
+The same argument works with any finite list of parameters that covers
+the source carrier. The list may repeat a vertex. Repeating an inequality
+does not change its meaning, and an enumeration with repetitions is often
+easier to obtain than a bijection with a set of indices.
+
+We build the body of the assertion from a list of old environment indices.
+Index zero in the extended environment denotes the candidate vertex.
+Each old index $i$ has moved to $i+1$. Thus one conjunct compares index zero
+with index $i+1$. For the empty list we use the always-true atom that
+compares index zero with itself. At this point the candidate has already
+been assigned, so the atom has a value even when the list is empty.
+-/
+
+def FirstOrder.avoids : List Nat → FirstOrder
+  | [] => .equal 0 0
+  | i :: rest => .conj (.neg (.equal 0 (i + 1))) (avoids rest)
+
+/-!
+**Lemma.** With candidate $x$ in slot zero, the avoidance formula holds
+exactly when $x$ differs from the parameter at every listed old index.
+
+**Proof.** For an empty list there are no inequalities, and $x=x$ holds.
+For a nonempty list, the first conjunct states the inequality for the head.
+By induction the remaining conjuncts express all inequalities for the tail.
+Together these are precisely the inequalities for the whole list.
+-/
+
+theorem FirstOrder.eval_avoids_iff {G : Digraph.{u}} (s : Nat → G.Carrier)
+    (x : G.Carrier) (indices : List Nat) :
+    (avoids indices).eval G (extend s x) ↔ ∀ i ∈ indices, x ≠ s i := by
+  induction indices with
+  | nil =>
+    change x = x ↔ ∀ i ∈ ([] : List Nat), x ≠ s i
+    simp
+  | cons j rest ih =>
+    change (x ≠ s j ∧ (avoids rest).eval G (extend s x)) ↔
+      ∀ i ∈ j :: rest, x ≠ s i
+    rw [ih]
+    constructor
+    · intro h i hi
+      rcases List.mem_cons.mp hi with rfl | hi
+      · exact h.1
+      · exact h.2 i hi
+    · intro h
+      exact ⟨h j (List.mem_cons_self ..), fun i hi => h i (List.mem_cons_of_mem _ hi)⟩
+
+/-!
+## Why a finite graph has no proper elementary extension
+
+**Theorem.** Let the source of an elementary graph embedding have a finite,
+nonempty carrier. Then the embedding is surjective.
+
+**Proof.** Enumerate the carrier in a list. Extend this list to an
+environment by using a fixed source vertex at indices past the end.
+The indices in the list range from zero up to one less than its length.
+
+Suppose a target vertex has no preimage. It differs from the image of
+every listed source vertex, so it satisfies the avoidance formula in the
+target. By elementarity there is a source vertex satisfying the same
+formula with the source environment. The enumeration contains that vertex
+at some listed index. At this index the formula says the vertex differs
+from itself, which is impossible.
+
+The formal theorem takes the covering list and the fallback vertex
+explicitly. The fallback matters because the present syntax uses total
+environments on natural-number indices. The usual nonempty convention
+for first-order structures supplies such a vertex.
+-/
+
+theorem Embedding.surjective_of_finite_source {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) (elementary : f.IsElementary)
+    (vertices : List G.Carrier) (covers : ∀ x, x ∈ vertices) (fallback : G.Carrier) :
+    ∀ y : H.Carrier, ∃ x : G.Carrier, f.map x = y := by
+  classical
+  intro y
+  apply Classical.byContradiction
+  intro outside
+  let s : Nat → G.Carrier := fun i => vertices.getD i fallback
+  let indices := List.range vertices.length
+  have target : (FirstOrder.ex (.avoids indices)).eval H (fun i => f.map (s i)) := by
+    refine ⟨y, (FirstOrder.eval_avoids_iff _ _ _).mpr ?_⟩
+    intro i _ hy
+    exact outside ⟨s i, hy.symm⟩
+  obtain ⟨x, hx⟩ := (elementary s (.ex (.avoids indices))).mp target
+  obtain ⟨i, hi, hxi⟩ := List.mem_iff_getElem.mp (covers x)
+  have hs : s i = x := by
+    simp [s, List.getD, List.getElem?_eq_getElem hi, hxi]
+  exact (FirstOrder.eval_avoids_iff _ _ _).mp hx i (List.mem_range.mpr hi) hs.symm
+
+/-!
+**Exercise.** Suppose an embedding has a finite nonempty source. Show that
+it is elementary exactly when it is surjective. Then decide whether a graph
+on two vertices can embed elementarily into a graph on three vertices.
+
+**Solution.** Forwards, apply the finite-source theorem. Backwards, use
+isomorphism invariance from Chapter 2. In the two-versus-three case an
+embedding is injective, so its image contains exactly two vertices. The
+third vertex cannot have a preimage. Hence the embedding is not elementary,
+independently of the edges of either graph.
+
+**Scope note.** For an empty source, the current predicate quantifies over
+environments that do not exist. It is then vacuous. To treat the empty
+carrier as a full first-order structure one needs a semantics that can
+interpret closed sentences using the empty environment. This convention
+does not enter the finite-source theorem above.
+-/
+
+theorem Embedding.elementary_iff_surjective_of_finite_source
+    {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H)
+    (vertices : List G.Carrier) (covers : ∀ x, x ∈ vertices) (fallback : G.Carrier) :
+    f.IsElementary ↔ ∀ y : H.Carrier, ∃ x : G.Carrier, f.map x = y :=
+  ⟨fun h => f.surjective_of_finite_source h vertices covers fallback,
+    f.isElementary_of_surjective⟩
+
+/-!
+Here is the two-to-three example in Lean. The enlarged graph keeps the
+Boolean vertices as `some false` and `some true`, and uses `none` for
+the new isolated vertex. Its only edge is the old arrow. The inclusion
+is an embedding by construction. The conclusion follows by applying
+the finite-source theorem to the explicit two-element list.
+-/
+
+def arrowWithIsolated : Digraph where
+  Carrier := Option Bool
+  edge x y := x = some false ∧ y = some true
+
+def arrowIntoLarger : Embedding arrow arrowWithIsolated where
+  map := some
+  injective := Option.some.inj
+  edge_iff x y := by
+    change (some x = some false ∧ some y = some true) ↔ (x = false ∧ y = true)
+    exact ⟨fun h => ⟨Option.some.inj h.1, Option.some.inj h.2⟩,
+      fun h => ⟨congrArg some h.1, congrArg some h.2⟩⟩
+
+theorem arrowIntoLarger_not_elementary : ¬ arrowIntoLarger.IsElementary := by
+  intro elementary
+  have covers : ∀ b : Bool, b ∈ ([false, true] : List Bool) := by
+    intro b
+    cases b <;> simp
+  obtain ⟨b, hb⟩ := arrowIntoLarger.surjective_of_finite_source elementary
+    [false, true] covers false none
+  change some b = none at hb
+  cases hb
 
 /-!
 # Back and forth

@@ -1,0 +1,55 @@
+code,title,year,pages,prerequisites
+F1,Proofs,1,363,S24
+F2,Logic,2,400,F1
+F3,Set Theory,2,350,F1
+F4,Formal Mathematics,2,367,F1 A1
+F5,Computability,3,400,F2
+F6,Category Theory,3,450,A4 G1
+F7,Type Theory,3,435,F2 F4
+A1,Linear Algebra,1,560,S24
+A2,Advanced Linear Algebra,1,450,A1 N1
+A3,Groups,2,400,F1 A1
+A4,Rings,2,400,A2 A3
+A5,Galois Theory,3,400,A4
+A6,Modules,3,400,A2 A4
+A7,Commutative Algebra,4,450,A5 A6
+A8,Representations of Finite Groups,3,350,A6
+A9,Lie Algebras,4,450,A6
+N1,Calculus,1,550,F1
+N2,Multivariable Calculus,1,500,N1 A1
+N3,Real Analysis,2,464,N1
+N4,Ordinary Differential Equations,2,427,N2 N3 A2
+N5,Complex Analysis,2,450,N2 N3
+N6,Measure,3,450,N2 G1
+N7,Functional Analysis,3,450,N6 A2
+N8,Fourier Analysis,4,400,N5 N7
+N9,Partial Differential Equations,4,450,N4 N8
+N10,Dynamical Systems,3,429,N4 G1
+G1,Topology,2,400,N3 F3
+G2,Classical Geometry,2,350,A2 A3 G24
+G3,Curves and Surfaces,2,413,N2 A2
+G4,Manifolds,3,500,G1 A2 N2
+G5,Algebraic Topology,3,500,G1 A4
+G6,Riemann Surfaces,4,400,N5 G4 G5
+G7,Algebraic Varieties,4,467,A7 G1
+T1,Elementary Number Theory,2,350,F1
+T2,Algebraic Number Theory,4,450,T1 A7 N5
+T4,Elliptic Curves,3,400,T1 A5 N5
+D1,Discrete Mathematics,1,450,F1
+D2,Combinatorics,2,400,D1 A1
+D3,Graph Theory,2,400,D1 A1
+D4,Probabilistic Method,3,400,D3 P3
+D5,Coding Theory,4,350,D2 A5
+D11,Olympiad Combinatorics,1,350,D1
+D12,Algorithms,2,450,P1
+P1,Probability,1,450,N1 D1
+P2,Statistics,2,450,P1 N2 A2
+P3,Probability Theory,3,466,P1 N6
+P4,Stochastic Processes,4,455,P3
+C1,Numerical Analysis,2,400,N2 A2
+C3,Numerical Linear Algebra,3,400,C1
+C4,Optimization,3,450,N2 N3 A2
+C5,Data Analysis,3,400,P2 C3 C4 D3
+C6,Signal Processing,4,350,N8 C3 P1 C4
+C8,Classical Mechanics,4,400,N4 G4
+C9,Cryptography,4,518,T4 P1

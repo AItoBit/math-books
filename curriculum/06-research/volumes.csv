@@ -1,0 +1,138 @@
+code,title,year,pages,prerequisites
+F15,History of Modern Mathematics,,400,F12 F5 F6
+F16,Large Cardinals and Inner Models,,450,F9
+F17,Descriptive Set Theory and Borel Combinatorics,,400,F9 D3 N16
+F18,O-Minimality and Diophantine Geometry,,400,F8 G7 T7
+F19,Stability and Neostability,,400,F8 D7
+F20,Reverse Mathematics,,400,F13 G1
+F21,Algorithmic Randomness,,350,F5 P3
+F22,Proof Mining,,350,F13 N7
+F23,Univalent Foundations,,400,F10 F11 G10
+F24,Large-Scale Formalization,,400,F7 A10
+F25,Tensor Categories,,400,F14 A9
+A12,Geometric Representation Theory,,450,A11 G14
+A22,Constraint Satisfaction,,400,A14 D14
+A23,Orderable Groups,,300,G18 N10
+A24,Asymptotic Group Theory,,400,A15 D8
+A25,Hyperbolic and Cubulated Groups,,450,G17
+A26,Representations of Finite Groups of Lie Type,,450,A11 A15 G19
+A27,The Homological Conjectures,,400,A16 T14
+A28,Tensor Rank,,350,A9 G7 D14
+A29,Noncommutative Projective Geometry,,400,A18 G14
+A30,Cluster Algebras,,400,A19 G7
+A31,Quantum Groups,,450,A11 A20
+A32,Derived Categories,,400,G14
+A33,Trace Methods,,400,A13 X1
+N18,Nonlinear Dispersive and Wave Equations,,450,N22
+N21,Optimal Transport,,400,N17 P3 G8
+N30,Mathematical Fluid Dynamics,,450,N22
+N31,Kinetic Theory,,400,N22 P3
+N32,Nonlinear Elliptic and Parabolic Regularity,,400,N13 N17
+N33,Free Boundary Problems,,400,N20 N32
+N34,Minimal Surfaces and Min-Max Theory,,400,N17 N20 G8
+N35,Mean Field Games,,400,N21 P6
+N36,"Restriction, Kakeya and Decoupling",,450,N13
+N37,Pointwise Convergence and Time-Frequency Analysis,,400,N13 N16
+N38,Painlevé Equations and Riemann-Hilbert Problems,,400,N25
+N39,Rational Approximation,,350,N23 N29
+N40,Inverse Problems,,400,N19 N24
+N41,Holomorphic Dynamics,,400,N10 N29
+N42,Smooth Ergodic Theory and Rigidity,,400,N27 G12
+N43,Ergodic Ramsey Theory,,400,N16
+N44,Classification of C*-Algebras,,400,N14
+N45,Von Neumann Algebras and Rigidity,,400,N14 N16
+N46,Asymptotic Geometric Analysis,,400,P8 N20
+N47,Random and Quasi-Periodic Schrödinger Operators,,400,N12 N16
+N48,Quantum Chaos and Scattering Resonances,,400,N19 N27
+N49,Noncommutative Geometry,,400,N14 N28
+N50,Pluripotential Theory and Complex Monge-Ampère Equations,,400,N15 G15
+N51,Amenability and Property (T),,350,N26
+N52,Harmonic Measure and Rectifiability,,400,N20 N29
+G20,Geometric Flows,,450,G8 N11
+G21,Gauge Theory,,450,G11 G18 N11
+G22,Birational Geometry,,400,G14 G15
+G23,Stacks and Moduli,,450,G14 A11
+G30,Lattices and Rigidity,,450,G8 G17 A11 X8
+G31,Hyperbolic 3-Manifolds,,450,G6 G18
+G32,Knot Homology,,400,G21 A10
+G33,Diffeomorphism Groups,,400,G17 G28
+G34,Homotopy Groups of Spheres,,450,G10 G11
+G35,Equivariant Homotopy Theory,,400,G34
+G36,Floer Theory,,450,G9 G16 N11
+G37,Hodge Theory,,450,G14 G15
+G38,Enumerative Geometry,,400,G23
+G39,Tropical Geometry,,400,G14 G26
+G40,K-Stability,,400,G22
+G41,Comparison Geometry,,450,N21
+G42,Asymptotic Convex Geometry,,400,G26 P8
+G43,Set-Theoretic Topology,,350,F9 G27
+G44,Minimal Surfaces and Scalar Curvature,,400,G8 N20
+T9,Sieve Methods,,400,T3
+T12,Galois Representations,,450,T4 T6 T7 G19
+T13,Rational Points,,450,T10 T12
+T14,p-adic Hodge Theory,,450,T12
+T15,Iwasawa Theory,,400,T12 T16
+T17,Automorphic L-Functions,,450,T11
+T18,The Riemann Zeta Function,,400,T3 P9
+T19,The Circle Method,,400,T3 N13
+T20,Arithmetic Statistics,,400,T16 P1
+T21,Heights and Unlikely Intersections,,400,T8 T10
+T22,Transcendence and Periods,,400,T8 G14
+D10,Structural Graph Theory,,400,D7 G5
+D17,Ramsey Theory,,350,D7
+D18,Random Graphs,,400,D7 P4
+D19,Designs and Decompositions,,350,D5 D7
+D20,Linear Extensions and Order Dimension,,350,D13 D15
+D21,Higher-Order Fourier Analysis,,400,D8
+D22,Spectral Graph Theory and Expanders,,400,D16
+D23,Incidence Geometry and the Polynomial Method,,350,D7 G5
+D24,Circuit and Proof Complexity,,400,D9 D14
+D25,Probabilistically Checkable Proofs,,400,D9 D16
+D26,Fine-Grained Complexity,,350,D14 D15
+P9,Random Matrices,,400,P8 N5
+P10,Percolation and Lattice Models,,400,P4 N5
+P11,Stochastic PDE,,400,P6 N11
+P12,Schramm-Loewner Evolution and Liouville Quantum Gravity,,400,P6 P10
+P13,Interacting Particles and KPZ Universality,,400,P4 P9
+P14,Mixing Times,,350,P4 D3
+P15,High-Dimensional Statistics,,450,P7
+P16,Causal Inference,,400,P7
+P17,Bayesian Nonparametrics,,400,P4 P7
+P18,Distribution-Free Inference,,350,P7
+P19,Modern Coding Theory,,400,P5 D5
+C16,Quantum Field Theory,,450,C19 G11 G12
+C25,Finite Element Exterior Calculus,,400,C10 G4
+C26,Randomized Numerical Linear Algebra,,350,C3 P8
+C27,Uncertainty Quantification,,400,C10 C13
+C28,Scientific Machine Learning,,400,C10 C12
+C29,Theory of Deep Learning,,450,C12
+C30,Topological Data Analysis,,400,G5 C5 P3
+C31,First-Order Methods,,400,C17 P3
+C32,Semidefinite Programming and Sums of Squares,,400,C17 C7 G7
+C33,Integer Programming,,400,C7
+C34,Mechanism Design,,400,C21 C7
+C35,Model Uncertainty and Rough Volatility,,400,C22 N21
+C36,Mathematics of Evolution,,400,C23 P6
+C37,Reinforcement Learning,,400,C24 C12
+C38,Quantum Computation,,450,C14 D5 D14
+C39,Quantum Many-Body Systems,,450,C19 N14
+C40,Black Hole Stability,,450,C15 N18
+C41,Mathematics of Materials,,400,C18 N17
+C42,Electromagnetic Waves and Photonics,,400,C18 N19
+C43,Celestial Mechanics,,400,C20 G16
+C44,Geophysical Fluid Dynamics,,400,C20 N22
+X1,Higher Categories,,450,G10
+X2,Derived Algebraic Geometry,,400,X1 G23
+X3,The Langlands Program,,500,T11 T12
+X4,Geometric Langlands,,450,X2 X3 A12
+X5,Mirror Symmetry,,450,G15 G16 G23
+X6,Condensed Mathematics,,400,A10 N7 G13
+X7,Topological Field Theory,,400,X1 G18 C16 F25
+X8,Homogeneous Dynamics,,400,N16 G12 T8
+X9,Motives,,400,G19 A13
+X10,Chromatic Homotopy Theory,,400,X1 G11
+X11,Combinatorial Hodge Theory,,400,D13 G15 A12
+X12,Quantum Topology,,400,X7 A12 G21
+X13,Mathematics and Machine Learning,,400,F24 C12 D7
+X14,Arithmetic Quantum Chaos,,400,N48 T11 X8
+X15,Vertex Algebras and Moonshine,,400,T7 A8 C16

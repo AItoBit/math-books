@@ -1,0 +1,73 @@
+id,level,topic,title,reading
+E01,undergraduate,D8,Sidon Sets and Golomb Rulers,https://arxiv.org/abs/2605.03274
+E02,graduate,D23,The Polynomial Method over Finite Fields,https://arxiv.org/abs/1708.07263
+E03,graduate,D8,Entropy and Additive Structure,https://teorth.github.io/pfr/
+E04,undergraduate,D7,Erdős Problems with Checkable Proofs,https://arxiv.org/abs/2601.07421
+E05,undergraduate,C3,Linear Algebra for GPU Compilers,https://arxiv.org/abs/2505.23819
+E06,graduate,C29,Blockwise Attention under Memory Constraints,https://arxiv.org/abs/2205.14135
+E07,graduate,C3,Mixed Precision and Rounding Error,https://arxiv.org/abs/2612.05654
+E08,research,F24,Mathematical Verification of GPU Kernels,https://arxiv.org/abs/2612.05654
+E09,undergraduate,F4,From Mathematical Prose to Formal Proof,https://arxiv.org/abs/2611.33165
+E10,graduate,T2,Arithmetic Databases and Certificates,https://math.mit.edu/~roed/conferences/lean-lmfdb2/
+E11,undergraduate,F4,Verifying Exhaustive Search,https://www.dagstuhl.de/seminars/seminar-calendar/seminar-details/27081
+E12,graduate,F24,From Research Paper to Theorem Library,https://arxiv.org/abs/2611.33165
+E13,graduate,C29,The Dynamics of Transformers,https://arxiv.org/abs/2605.07772
+E14,undergraduate,A8,Symmetry and Equivariant Networks,https://arxiv.org/abs/1812.09902
+E15,graduate,P9,Random Matrices and Deep Networks,https://arxiv.org/abs/2203.14661
+E16,graduate,C12,"Information, Compression and Generalization",https://www.newton.ac.uk/event/mls/
+E17,undergraduate,N21,Optimal Transport from First Principles,https://www.newton.ac.uk/event/opt/
+E18,graduate,N21,Wasserstein Geometry,https://www.newton.ac.uk/event/opt/
+E19,graduate,N21,From Schrödinger Bridges to Sinkhorn Scaling,https://www.newton.ac.uk/event/opt/
+E20,research,C29,Diffusion Models and Flow Matching,https://simons.berkeley.edu/programs-events/research-programs
+E21,undergraduate,D22,The Spectrum of a Network,https://simons.berkeley.edu/programs/spectral-theory-beyond-graphs
+E22,research,D22,High-Dimensional Expanders,https://simons.berkeley.edu/programs-events/research-programs
+E23,undergraduate,D15,One-Pass Algorithms and Sketches,https://simons.berkeley.edu/programs-events/research-programs
+E24,graduate,C26,Randomized Numerical Linear Algebra,https://arxiv.org/abs/2002.01387
+E25,undergraduate,G39,Tropical Geometry through Pictures,https://www.claymath.org/events/new-trends-in-tropical-geometry/
+E26,graduate,X11,"Matroids, Log-Concavity and Hodge Theory",https://www.ias.edu/video/lorentzian-polynomials-and-matroids-over-triangular-hyperfields
+E27,graduate,G7,Distance to an Algebraic Variety,https://icerm.brown.edu/program/semester_program_workshop/sp-s27-w2
+E28,graduate,C32,Positive Polynomials and Sums of Squares,https://arxiv.org/abs/math/0211450
+E29,undergraduate,C30,The Shape of a Point Cloud,https://arxiv.org/abs/2603.12049
+E30,graduate,C30,Two-Parameter Persistence,https://arxiv.org/abs/2610.05441
+E31,undergraduate,G18,Knots and Computable Invariants,https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026
+E32,research,G36,From Mechanics to Symplectic Geometry,https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026
+E33,graduate,T18,"Primes, Random Matrices and Universality",https://www.simonsfoundation.org/news/simons-foundation-launches-collaboration-on-universal-statistics-in-number-theory/
+E34,research,F18,O-Minimality and Rational Points,https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026
+E35,research,T14,p-Adic Geometry and Perfectoid Spaces,https://arxiv.org/abs/2601.16557
+E36,research,X4,A Path to Geometric Langlands,https://arxiv.org/abs/2605.23167
+E37,graduate,N36,Kakeya from Lines to Tubes,https://arxiv.org/abs/2604.03416
+E38,graduate,N20,"Distances, Projections and Fractals",https://www.newton.ac.uk/event/fha/
+E39,research,N36,Decoupling and Exponential Sums,https://www.newton.ac.uk/event/fha/
+E40,research,N36,Wave Packets and Fourier Restriction,https://www.newton.ac.uk/event/fha/
+E41,graduate,N31,From Collisions to the Boltzmann Equation,https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026
+E42,research,N18,Wave Turbulence and Resonances,https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026
+E43,research,N30,Navier–Stokes and the Meaning of a Solution,https://arxiv.org/abs/2612.04720
+E44,graduate,C10,Computer-Assisted Proofs in Analysis,https://arxiv.org/abs/2612.04720
+E45,undergraduate,C38,Quantum Information with Matrices,https://arxiv.org/abs/2609.05157
+E46,graduate,P19,Quantum Codes and Homology,https://arxiv.org/abs/2609.01181
+E47,graduate,C39,Tensor Networks and Entanglement,https://www.ipam.ucla.edu/programs/long-programs/
+E48,research,C39,Geometry of the Many-Body Problem,https://www.ipam.ucla.edu/programs/long-programs/
+E49,undergraduate,D12,Parallel Sums and Reduction Trees,https://developer.nvidia.com/blog/controlling-floating-point-determinism-in-nvidia-cccl/
+E50,graduate,A17,Stability of Floating-Point Reductions,https://developer.nvidia.com/blog/controlling-floating-point-determinism-in-nvidia-cccl/
+E51,research,F24,Reproducible Arithmetic on GPUs,https://developer.nvidia.com/blog/controlling-floating-point-determinism-in-nvidia-cccl/
+E52,undergraduate,F2,Learning Logic through Countermodels,https://arxiv.org/abs/2606.31002
+E53,graduate,F13,Semantics and Proof Checker Correctness,https://arxiv.org/abs/2606.31002
+E54,research,F24,Semantic Equivalence of Lean Statements,https://arxiv.org/abs/2606.31002
+E55,undergraduate,D2,Counting Lattice Points in Polygons,https://arxiv.org/abs/2610.17988
+E56,graduate,G26,Polytopes and Ehrhart Reciprocity,https://arxiv.org/abs/2610.17988
+E57,research,X11,Equivariant Ehrhart Theory for Involutions,https://arxiv.org/abs/2610.17988
+E58,undergraduate,N4,Differential Equations with Error Control,https://arxiv.org/abs/2611.09038
+E59,graduate,C10,Residual Error Estimation for PDEs,https://arxiv.org/abs/2611.09038
+E60,research,C28,Certifying Neural Operators,https://arxiv.org/abs/2611.09038
+E61,undergraduate,T1,Partitions and Generating Functions,https://arxiv.org/abs/2602.10240
+E62,graduate,T7,Modular Forms through Their Coefficients,https://arxiv.org/abs/2602.10240
+E63,research,T12,Modular Congruences and Sturm Bounds,https://arxiv.org/abs/2602.10240
+E64,undergraduate,P2,Ranks and Prediction Intervals,https://arxiv.org/abs/2602.06297
+E65,graduate,P7,Finite-Sample Conformal Prediction,https://arxiv.org/abs/2602.06297
+E66,research,P18,Prediction under Adaptive Stopping,https://arxiv.org/abs/2602.06297
+E67,undergraduate,D3,Random Walks and Graph Distances,https://arxiv.org/abs/2606.09017
+E68,graduate,C17,Discrete Transport and Ollivier Curvature,https://arxiv.org/abs/2606.09017
+E69,research,G20,Ricci Flows on Weighted Graphs,https://arxiv.org/abs/2606.09017
+E70,undergraduate,P1,Open Paths in Random Networks,https://arxiv.org/abs/2604.14122
+E71,graduate,P8,Concentration and Influences in Percolation,https://arxiv.org/abs/2604.14122
+E72,research,P10,Random Walks on Critical Clusters,https://arxiv.org/abs/2604.14122

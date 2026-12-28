@@ -1,0 +1,35 @@
+module,topics
+Discrete,D1
+LinearAlgebra,A1
+RealAnalysis,N3 N1
+Statistics,P2
+StatisticsPractice,P2
+Calculus,N2
+CalculusPractice,N2
+Geometry,G2
+Operators,A2
+Physics,C8
+Manifolds,G4 N2
+AbstractAlgebra,A3 A4
+FiniteProbability,P1
+ComplexPlane,N5
+NumericalLinearAlgebra,C3
+LinearOptimization,C4
+Probability,P3 N6
+Topology,G1
+Loops,G5
+Equations,N4
+Curves,G3
+Fourier,N8
+Numerical,C1
+Operations,C7 C4
+Inference,P7 P2
+AlgebraicTopology,G5
+FunctionalAnalysis,N7
+NonlinearDynamics,N10
+SamplingTechniques,P2 P7
+TopologySeminar,G5
+ComplexAnalysis,N5
+MeasureIntegration,N6
+SmoothManifolds,G4
+StochasticProcesses,P4

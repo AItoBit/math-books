@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Georg Cantor · La fila ausente</title>
+<style>
+:root{color-scheme:light dark;--bg:#faf9f4;--text:#182d44;--sea:#07675c;--accent:#a1432c;--line:#ccd8d2;--tint:#e1f1eb}
+@media(prefers-color-scheme:dark){:root{--bg:#101e26;--text:#ebf3ef;--sea:#92ddcf;--accent:#ffb499;--line:#36535b;--tint:#203d3e}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0 auto;max-width:74rem;font:1.125rem/1.58 Georgia,serif;padding:0 4vw 3rem}a{color:var(--sea);text-underline-offset:.22em}
+header,nav,.small,button,summary{font:600 .92rem/1.5 system-ui,sans-serif}header,nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding:1rem 0;justify-content:space-between}header span,.small{color:var(--accent);letter-spacing:.06em}
+h1{font-size:clamp(2.5rem,6vw,5rem);font-weight:400;line-height:1;margin:1.4rem 0 .6rem}h2,h3{line-height:1.3;font-weight:500}h2{font-size:1.85rem;margin-top:2.5rem}h3{font-size:1.35rem}p{margin:.45rem 0 1rem}
+.intro{display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:2rem;padding:2.5rem 0 1.5rem}.intro p{max-width:36em}.sample{text-align:center;background:var(--tint);border-radius:8px;padding:1.25rem}
+button{background:var(--bg);color:var(--sea);border:1px solid var(--line);border-radius:6px;padding:.45rem .7rem;cursor:pointer}button[aria-pressed=true],button:hover{color:var(--bg);background:var(--sea)}
+nav{border-block:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2;padding:.65rem 0;gap:.7rem}
+nav a{padding:.2rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:2rem;border-top:1px solid var(--line);padding:.8rem 0 .2rem}.pair div{min-width:0;overflow-wrap:break-word}
+.pair div+div{border-inline-start:1px solid var(--line);padding-left:1.5rem}.pair:target{background:var(--tint)}
+section,[id]{scroll-margin-top:7rem}math[display=block]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.4rem 0}summary{cursor:pointer;color:var(--sea)}
+pre{overflow:auto;background:var(--tint);padding:1.15rem;font-size:.91rem}table{border-collapse:collapse;margin:1rem auto}td,th{padding:.35rem .6rem;text-align:left;border-bottom:1px solid var(--line)}
+.sample td,.sample th{font:1.4rem Georgia,serif;text-align:center;border:none}.sample button{min-width:42px;font:1.15rem Georgia,serif}.sample output{font-family:system-ui,sans-serif;font-size:.92rem}
+body[data-lang=es] .reading[lang=en],body[data-lang=en] .reading[lang=es]{display:none}
+details{border-top:1px solid var(--line);padding:1rem 0}footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font:1rem/1.5 system-ui,sans-serif}
+@media(max-width:740px){.intro,.pair{grid-template-columns:1fr;gap:.6rem}nav{gap:.4rem;font-size:.82rem}nav button{padding:.35rem}.pair div+div{border:none;padding:0;color:var(--sea)}.sample{padding:.5rem}body{font-size:1rem}td,th{padding:.25rem;overflow-wrap:anywhere}.pair [lang=de]{font-size:.94rem}.small{font-size:.82rem}}
+</style></head>
+<body data-lang="es">
+<header><strong>AItoBit &nbsp; / &nbsp; Historical Mathematics</strong><span>01 &nbsp; · &nbsp; GEORG CANTOR</span></header>
+<div class="intro"><div><span class="small">HALLE 1891 &nbsp; / &nbsp; BERLIN 1892</span>
+<h1>La fila ausente</h1>
+<h3 lang="de">Ueber eine elementare Frage der Mannigfaltigkeitslehre</h3>
+<p class="reading" lang="es">__ES__</p><p class="reading" lang="en">__EN__</p>
+<p class="small">DE &nbsp;·&nbsp; ES &nbsp;·&nbsp; EN &nbsp; / &nbsp; Lean 4</p>
+</div><div class="sample"><div class="small">DIAGONAL</div><table aria-label="Diagonal"><tbody id="grid"></tbody></table><output id="demo" aria-live="polite"></output></div></div>
+<nav aria-label="Lectura"><button data-lang="es" aria-pressed="true">DE + ES</button><button data-lang="en" aria-pressed="false">DE + EN</button>
+<a href="#p75">75</a><a href="#p76">76</a><a href="#p77">77</a><a href="#p78">78</a><a href="#notes">Notas</a><a href="#proofs">Lean 4</a><a href="#sources">Fuentes</a></nav>
+<main>__BODY__</main>
+<footer id="sources">__SOURCES__</footer>
+<script>
+const grid=document.querySelector('#grid'), demo=document.querySelector('#demo');
+const letters=['mmmm','wwww','mwmw','wwmm'].map(row=>Array.from(row));
+function draw(){
+ const en=document.body.dataset.lang==='en';
+ grid.replaceChildren();
+ for(let i=0;i<5;i++){
+  let tr=grid.insertRow();tr.insertCell().textContent=i===4?'E₀':'E'+'₁₂₃₄'[i];
+  for(let j=0;j<4;j++){
+   const cell=tr.insertCell();
+   if(i===4){cell.textContent=letters[j][j]==='m'?'w':'m';cell.style.color='var(--accent)'}
+   else if(i!==j){cell.textContent=letters[i][j]}
+   else{const b=document.createElement('button');b.textContent=letters[i][j];b.setAttribute('aria-label',(en?'Flip ':'Cambiar ')+(i+1)+', '+(j+1)+' · '+b.textContent);
+    b.onclick=()=>{letters[i][i]=letters[i][i]==='m'?'w':'m';draw();grid.querySelectorAll('button')[i].focus()};cell.append(b)}
+  }
+  tr.insertCell().textContent='…'
+ }
+ demo.textContent=en?'Change any diagonal letter. The last row always differs from each row above.':'Cambia una letra de la diagonal. La última fila siempre difiere de cada fila anterior.';
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ const target=[...document.querySelectorAll('.pair')].find(p=>p.getBoundingClientRect().top>=70);
+ const y=target?.getBoundingClientRect().top;
+ document.body.dataset.lang=b.dataset.lang;document.documentElement.lang=b.dataset.lang;
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ draw();if(target&&y<innerHeight)window.scrollBy(0,target.getBoundingClientRect().top-y)
+});draw();
+</script></body></html>

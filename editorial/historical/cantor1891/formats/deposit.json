@@ -1,0 +1,49 @@
+{
+  "status": "Draft for contributor review",
+  "category": "math.HO",
+  "historical_author": "Georg Cantor",
+  "title": "Ueber eine elementare Frage der Mannigfaltigkeitslehre · German text with English and Spanish AI translations and a Lean 4 companion",
+  "abstract": "Can a list contain every infinite sequence of two letters? Cantor reads the diagonal, changes each letter and obtains a sequence missing from the list. He then lets a whole interval index the rows and shows why cardinalities have no maximum. Parallel folio references link the three readings. A glossary, critical notes and a Lean 4 treatment distinguish the original argument from its modern extensions.",
+  "sources": [
+    {
+      "label": "Printed pages 75–78",
+      "url": "https://uvasrg.github.io/docs/cantor-proof.pdf",
+      "note": "Facsimile hosted by the University of Virginia Security Research Group. Read the right page of spread 1, both pages of spread 2 and the left page of spread 3."
+    },
+    {
+      "label": "Volume 1, University of Illinois copy",
+      "url": "https://archive.org/details/jahresberichtder1218deut",
+      "note": "Title page, meeting record and public-domain statement. The machine-readable text also records the page breaks."
+    },
+    {
+      "label": "One Page Papers, German text",
+      "url": "https://github.com/vodhash/one-page-papers/blob/master/papers/mathematics/cantor-diagonal/text.md",
+      "note": "Public-domain transcription used for the German text. Its source is the Illinois copy. The formulas were set anew in LaTeX."
+    },
+    {
+      "label": "One Page Papers, source record",
+      "url": "https://github.com/vodhash/one-page-papers/blob/master/papers/mathematics/cantor-diagonal/meta.yaml",
+      "note": "Provenance, transcription choices and rights for the German text."
+    },
+    {
+      "label": "Georg Cantor, MacTutor",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/",
+      "note": "University of St Andrews. Biographical dates, 1845–1918."
+    },
+    {
+      "label": "German Copyright Act, § 64",
+      "url": "https://www.gesetze-im-internet.de/urhg/__64.html",
+      "note": "The ordinary term runs for 70 years after the author’s death."
+    }
+  ],
+  "AI_disclosure": "Georg Cantor wrote the German article. OpenAI ChatGPT prepared the aligned transcription from the public-domain text, compared it with the facsimile and wrote the English and Spanish translations and the commentary. No human review is claimed.",
+  "contributors": [],
+  "distribution_license": null,
+  "source": "Cantor-pdfLaTeX.zip",
+  "review_before_deposit": [
+    "Check the proofs, translations and attribution",
+    "Confirm contributors, reuse rights and distribution license",
+    "Sign in with the submitting contributor's ORCID"
+  ],
+  "guidance": "https://hexagonmath.org/about"
+}

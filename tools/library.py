@@ -207,6 +207,7 @@ def shelf(books, graduate, research=()):
 <p id="stats" role="status">{stats}</p>
 <nav class="catalogue-links" aria-label="Browse the collection">
 <a href="curriculum/?view=books">All editions</a>
+<a href="editions/">Historical works and study editions</a>
 <a href="#undergraduate-previews">Undergraduate drafts</a>
 <a href="#graduate">Graduate books</a>
 <a href="curriculum/">Subjects and reading paths</a>

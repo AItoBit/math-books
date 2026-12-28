@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,array,booktabs,xcolor,fancyhdr}
+\usepackage[margin=27mm,top=29mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[unicode,colorlinks,linkcolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\definecolor{navy}{HTML}{182D44}
+\definecolor{sea}{HTML}{086961}
+\definecolor{ember}{HTML}{A1432C}
+\definecolor{frost}{HTML}{E8F3F0}
+\hypersetup{pdftitle={Georg Cantor | The missing row | La fila ausente},pdfauthor={Georg Cantor},pdfsubject={Historical edition in German, Spanish and English}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{4em}
+\raggedbottom\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{navy}AItoBit\quad / \quad Historical Mathematics}
+\fancyhead[R]{\sffamily\small\color{sea}\nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\small\color{sea}\hyperlink{start}{Index}\enspace /\enspace
+\hyperlink{de75}{DE}\quad\hyperlink{es75}{ES}\quad\hyperlink{en75}{EN}\quad
+\hyperlink{guide}{Notes}\quad\hyperlink{formal}{Lean 4}\quad\hyperlink{sources}{Sources}}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\small\color{ember}#1\par}}
+\newcommand{\heading}[1]{{\sffamily\bfseries\LARGE\color{navy}#1\par}\medskip}
+\newcommand{\folio}[1]{\par\medskip{\sffamily\small\color{sea}\bfseries
+\hyperlink{de#1}{DE}\quad\hyperlink{es#1}{ES}\quad\hyperlink{en#1}{EN}\quad
+\textcolor{ember}{\rule{18pt}{1pt}\qquad #1}\quad\hyperlink{note#1}{\normalfont\sffamily Notes}\par}\nopagebreak[4]}
+\newcommand{\sectionstart}[3]{\clearpage\hypertarget{#1}{}\bookmark[dest=#1,level=0]{#2}\markboth{#2}{}\eyebrow{#2}\heading{#3}}
+\newcommand{\cellmark}[1]{\colorbox{frost}{\strut\textcolor{sea}{\textbf{#1}}}}
+\begin{document}
+\color{navy}\thispagestyle{empty}\hypertarget{start}{}\bookmark[dest=start,level=0]{Georg Cantor}
+{\sffamily\bfseries AItoBit \hfill HISTORICAL MATHEMATICS \quad / \quad 01}\par
+\textcolor{sea}{\rule{\linewidth}{1.2pt}}
+\vspace{9mm}
+\eyebrow{GEORG CANTOR \quad / \quad HALLE 1891 \quad / \quad BERLIN 1892}
+\vspace{2mm}
+{\sffamily\bfseries\fontsize{36}{40}\selectfont La fila ausente\par}
+{\sffamily\fontsize{22}{28}\selectfont\color{sea} The missing row\par}
+\medskip
+{\large\itshape Ueber eine elementare Frage der Mannigfaltigkeitslehre\par}
+\vspace{4mm}
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lccccc@{}}
+$E^{\mathrm{I}}$ & \cellmark{$m$} & $m$ & $m$ & $m$ & $\cdots$\\
+$E^{\mathrm{II}}$ & $w$ & \cellmark{$w$} & $w$ & $w$ & $\cdots$\\
+$E^{\mathrm{III}}$ & $m$ & $w$ & \cellmark{$m$} & $w$ & $\cdots$\\ \midrule
+\textcolor{ember}{$E_0$} & \textcolor{ember}{$w$} & \textcolor{ember}{$m$} & \textcolor{ember}{$w$} & $?$ & $\cdots$
+\end{tabular}
+\end{center}
+\textbf{¿Qué letra irá en la cuarta casilla?} Depende de la cuarta fila. Mira su cuarta letra y elige la otra. Ese solo cambio excluye una fila entera. La misma regla vale en cada posición.
+\par
+\textbf{Which letter comes fourth?} Look at the fourth letter of the fourth row and pick the other one. That single change rules out an entire row. Repeat the rule at every position.
+\vfill
+\eyebrow{EDICIÓN DE ESTUDIO \quad / \quad REVIEW COPY}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+\hyperlink{de75}{Deutsch} & Originaltext & \hyperlink{de75}{75--78}\\
+\hyperlink{es75}{Español} & Traducción & \hyperlink{es75}{75--78}\\
+\hyperlink{en75}{English} & Translation & \hyperlink{en75}{75--78}\\
+\midrule
+\hyperlink{guide}{Comentario / Commentary} & \hyperlink{gloss}{Glosario / Glossary} & \hyperlink{formal}{Lean 4}\\
+\bottomrule
+\end{tabular*}
+\medskip
+{\small\color{sea}Los enlaces DE, ES y EN llevan a la misma página del original.\\
+Use DE, ES and EN beside each folio to switch languages. AI translations and notes.}
+%CONTENT%
+\end{document}

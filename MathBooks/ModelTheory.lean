@@ -43,6 +43,30 @@ structure Embedding (G : Digraph.{u}) (H : Digraph.{v}) where
   edge_iff : ∀ x y, H.edge (map x) (map y) ↔ G.edge x y
 
 /-!
+The example above uses the identity on the Boolean carrier. It is
+injective. Since the source has no edges, there is no source edge
+whose image could fail to be an edge. To rule out reflection, test
+the ordered pair false, true. The target edge exists, while the
+source relation declares the same pair false.
+-/
+
+def twoIsolatedVertices : Digraph where
+  Carrier := Bool
+  edge _ _ := False
+
+def arrow : Digraph where
+  Carrier := Bool
+  edge x y := x = false ∧ y = true
+
+theorem identity_preserves_edges_without_reflecting :
+    (∀ {x y : Bool}, id x = id y → x = y) ∧
+    (∀ x y, twoIsolatedVertices.edge x y → arrow.edge (id x) (id y)) ∧
+    ¬ (∀ x y, arrow.edge (id x) (id y) → twoIsolatedVertices.edge x y) := by
+  refine ⟨fun h => h, fun _ _ h => False.elim h, ?_⟩
+  intro reflects
+  exact reflects false true ⟨rfl, rfl⟩
+
+/-!
 Composition illustrates the role of reflection. If there is an edge between
 the final images, reflect it twice, first into the intermediate graph and
 then into the source. Preservation follows the reverse route. Injectivity
@@ -124,10 +148,6 @@ then reflects the property.
 def isolated : Digraph where
   Carrier := Unit
   edge _ _ := False
-
-def arrow : Digraph where
-  Carrier := Bool
-  edge x y := x = false ∧ y = true
 
 def isolatedIntoArrow : Embedding isolated arrow where
   map _ := false
@@ -1922,5 +1942,100 @@ theorem noEdges_holds_iff_not_someEdge (G : Digraph.{u}) :
     apply (ScopedGraphFormula.eval_all_iff _ _).mpr
     intro y hedge
     exact h ⟨x, y, hedge⟩
+
+
+/-!
+## When quantifiers alternate
+
+Consider the sentence “every vertex has a successor.” Choose a vertex
+universally and then choose a successor existentially. The body is the
+edge from index one to index zero. The witness for the second binder
+may depend on the value chosen by the first binder. The semantic
+characterization below makes that dependence explicit. Apply the
+universal evaluation lemma to the outer binder. The inner binder
+then gives an existential witness, and evaluating the two slots gives
+exactly the claimed edge.
+-/
+
+def everyVertexHasSuccessor : GraphSentence :=
+  (ScopedGraphFormula.ex (.edge 1 0)).all
+
+theorem everyVertexHasSuccessor_holds_iff (G : Digraph.{u}) :
+    everyVertexHasSuccessor.holds G ↔ ∀ x : G.Carrier, ∃ y, G.edge x y := by
+  exact ScopedGraphFormula.eval_all_iff _ _
+
+/-!
+### Truth can fail when the graph grows
+
+Start with a single vertex carrying a loop. It is its own successor.
+Embed this graph at false into the Boolean graph with exactly one
+edge, a loop at false. The embedding is injective because the source
+has one vertex, and its edge test compares that loop with itself.
+The other vertex, true, is isolated. If it had a successor, the
+definition of the target edge would force true to be false.
+Thus the sentence holds before the embedding and fails afterwards.
+-/
+
+def oneLoop : Digraph where
+  Carrier := Unit
+  edge _ _ := True
+
+def loopWithIsolatedVertex : Digraph where
+  Carrier := Bool
+  edge x y := x = false ∧ y = false
+
+def oneLoopIntoLarger : Embedding oneLoop loopWithIsolatedVertex where
+  map _ := false
+  injective {x y} _ := by cases x; cases y; rfl
+  edge_iff _ _ := ⟨fun _ => True.intro, fun _ => ⟨rfl, rfl⟩⟩
+
+theorem successor_truth_can_fail_in_extension :
+    everyVertexHasSuccessor.holds oneLoop ∧
+      ¬ everyVertexHasSuccessor.holds loopWithIsolatedVertex := by
+  constructor
+  · exact (everyVertexHasSuccessor_holds_iff oneLoop).mpr
+      (fun _ => ⟨(), True.intro⟩)
+  · intro h
+    obtain ⟨y, hy⟩ := (everyVertexHasSuccessor_holds_iff _).mp h true
+    have impossible : true = false := hy.1
+    cases impossible
+
+/-!
+### Exercise: truth can fail when the graph shrinks
+
+**Exercise.** Embed the single isolated vertex into a graph that
+satisfies the successor sentence. Verify the embedding condition
+and evaluate the sentence in both graphs.
+
+**Solution.** Use the two-vertex directed cycle, with an edge
+precisely when its endpoints differ. Send the isolated vertex to
+false. The map is injective and neither graph has a loop at the
+retained vertex. In the cycle each vertex has the other vertex as
+a successor. In the source there are no edges, so the unique
+vertex fails the successor requirement. The two examples together
+show why the one-direction results for existential and universal
+prefixes do not extend to arbitrary alternating prefixes.
+-/
+
+def directedTwoCycle : Digraph where
+  Carrier := Bool
+  edge x y := x ≠ y
+
+def isolatedIntoTwoCycle : Embedding isolated directedTwoCycle where
+  map _ := false
+  injective {x y} _ := by cases x; cases y; rfl
+  edge_iff _ _ := ⟨fun noRefl => noRefl rfl, False.elim⟩
+
+theorem successor_truth_can_fail_in_subgraph :
+    everyVertexHasSuccessor.holds directedTwoCycle ∧
+      ¬ everyVertexHasSuccessor.holds isolated := by
+  constructor
+  · apply (everyVertexHasSuccessor_holds_iff directedTwoCycle).mpr
+    intro x
+    cases x
+    · exact ⟨true, fun h => by cases h⟩
+    · exact ⟨false, fun h => by cases h⟩
+  · intro h
+    exact source_has_no_successor ((everyVertexHasSuccessor_holds_iff _).mp h ())
 
 end MathBooks.ModelTheory

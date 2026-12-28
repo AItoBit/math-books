@@ -18,7 +18,8 @@ define satisfaction and consequence for closed graph sentences. Chapter 9
 proves existential preservation and universal reflection under graph
 embeddings, with a counterexample for each converse. It also proves that
 negating an existential or universal prefix yields an equivalent formula in
-the opposite fragment. The current PDF preview has 39 pages.
+the opposite fragment. Two worked counterexamples then show what can
+fail when the quantifiers alternate. The current PDF preview has 40 pages.
 
 - [Lean 4 source](../../../MathBooks/ModelTheory.lean)
 - [PDF draft](ModelTheory.pdf)

@@ -1,0 +1,1225 @@
+import Init
+
+set_option doc.verso.suggestions false
+set_option warningAsError true
+
+/-!
+# Model Theory
+
+This draft opens volume F8 with relational embeddings, graph formulas,
+elementary extensions, back-and-forth arguments, and first-order
+satisfaction for arbitrary one-sorted signatures.
+The graduate curriculum allocates 450 pages to the completed volume.
+
+# Relational embeddings
+
+## What does an embedding preserve?
+
+A language specifies which observations are available. In the language of
+directed graphs with a single binary relation, a structure consists of a
+carrier and an interpretation of that relation. An embedding identifies the
+source with an induced substructure of the target. It must preserve edges,
+reflect edges, and distinguish distinct vertices. We allow loops and empty
+carriers in this chapter. The usual nonempty convention can be imposed on
+the carrier separately.
+
+For example, map two distinct isolated vertices to two distinct vertices
+joined by an edge. The map is injective and preserves every source edge,
+vacuously. It fails to reflect the target edge. Hence testing preservation
+alone is inadequate, even for a graph with only two vertices.
+-/
+
+namespace MathBooks.ModelTheory
+
+universe u v w
+
+structure Digraph where
+  Carrier : Type u
+  edge : Carrier → Carrier → Prop
+
+structure Embedding (G : Digraph.{u}) (H : Digraph.{v}) where
+  map : G.Carrier → H.Carrier
+  injective : ∀ {x y}, map x = map y → x = y
+  edge_iff : ∀ x y, H.edge (map x) (map y) ↔ G.edge x y
+
+/-!
+Composition illustrates the role of reflection. If there is an edge between
+the final images, reflect it twice, first into the intermediate graph and
+then into the source. Preservation follows the reverse route. Injectivity
+also composes by cancelling the outer map first.
+-/
+
+def Embedding.comp {G : Digraph.{u}} {H : Digraph.{v}} {K : Digraph.{w}}
+    (g : Embedding H K) (f : Embedding G H) : Embedding G K where
+  map x := g.map (f.map x)
+  injective h := f.injective (g.injective h)
+  edge_iff x y :=
+    (g.edge_iff (f.map x) (f.map y)).trans (f.edge_iff x y)
+
+/-!
+## From atomic observations to formulas
+
+Use a type of variable names to keep the syntax independent of its carrier.
+The fragment contains equality and edge atoms, negation and conjunction.
+An assignment interprets each variable as a vertex. Its image under an
+embedding interprets the same variable names in the target.
+
+**Theorem.** A quantifier-free formula has the same truth value under an
+assignment and under the image assignment.
+
+**Proof.** Induct on the formula. The edge case is exactly preservation and
+reflection. In the equality case, apply injectivity in one direction and
+congruence in the other. A negation is preserved because the underlying
+truth values agree. A conjunction is preserved because both components
+agree. The induction works even when the carrier is empty, provided an
+assignment of the given type exists.
+-/
+
+inductive Formula (Var : Type w) where
+  | equal : Var → Var → Formula Var
+  | edge : Var → Var → Formula Var
+  | neg : Formula Var → Formula Var
+  | conj : Formula Var → Formula Var → Formula Var
+
+def Formula.eval {Var : Type w} (G : Digraph.{u})
+    (s : Var → G.Carrier) : Formula Var → Prop
+  | .equal x y => s x = s y
+  | .edge x y => G.edge (s x) (s y)
+  | .neg p => ¬ p.eval G s
+  | .conj p q => p.eval G s ∧ q.eval G s
+
+theorem quantifierFree_iff {Var : Type w} {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) (s : Var → G.Carrier) (p : Formula Var) :
+    p.eval H (fun x => f.map (s x)) ↔ p.eval G s := by
+  induction p with
+  | equal x y =>
+    exact ⟨fun h => f.injective h, fun h => congrArg f.map h⟩
+  | edge x y => exact f.edge_iff (s x) (s y)
+  | neg p ih =>
+    change (¬ p.eval H (fun x => f.map (s x))) ↔ ¬ p.eval G s
+    exact ⟨fun h hp => h (ih.mpr hp), fun h hp => h (ih.mp hp)⟩
+  | conj p q ihp ihq =>
+    exact and_congr ihp ihq
+
+/-!
+## The boundary at existential quantifiers
+
+Take a graph with one vertex and no loops. Embed it at `false` in the graph
+on two Boolean vertices whose only edge is from `false` to `true`.
+Observations involving just the image of the original vertex agree.
+The target nevertheless has a witness for “this vertex has a successor”.
+That witness lies outside the image. This exhibits the distinction between
+an embedding and an elementary embedding.
+
+**Exercise.** An embedding cannot lose a witness for a quantifier-free
+property of one vertex. Formulate and prove the resulting one-way
+implication. Explain which extra assumption gives the reverse implication.
+
+**Solution.** Map the original witness and use the quantifier-free theorem
+with a constant assignment. To go backwards, choose a preimage of the
+target witness. Surjectivity supplies such a preimage. The same theorem
+then reflects the property.
+-/
+
+def isolated : Digraph where
+  Carrier := Unit
+  edge _ _ := False
+
+def arrow : Digraph where
+  Carrier := Bool
+  edge x y := x = false ∧ y = true
+
+def isolatedIntoArrow : Embedding isolated arrow where
+  map _ := false
+  injective {x y} _ := by cases x; cases y; rfl
+  edge_iff _ _ := by
+    change (false = false ∧ false = true) ↔ False
+    simp
+
+theorem source_has_no_successor :
+    ¬ ∃ y, isolated.edge () y := by
+  rintro ⟨_, hy⟩
+  exact hy
+
+theorem image_has_successor :
+    ∃ y, arrow.edge (isolatedIntoArrow.map ()) y :=
+  ⟨true, rfl, rfl⟩
+
+theorem exists_forward {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) (p : Formula Unit) :
+    (∃ x : G.Carrier, p.eval G (fun _ => x)) →
+      ∃ y : H.Carrier, p.eval H (fun _ => y) := by
+  rintro ⟨x, hx⟩
+  exact ⟨f.map x, (quantifierFree_iff f (fun _ => x) p).mpr hx⟩
+
+theorem exists_iff_of_surjective {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) (surj : ∀ y, ∃ x, f.map x = y) (p : Formula Unit) :
+    (∃ y : H.Carrier, p.eval H (fun _ => y)) ↔
+      ∃ x : G.Carrier, p.eval G (fun _ => x) := by
+  constructor
+  · rintro ⟨y, hy⟩
+    obtain ⟨x, rfl⟩ := surj y
+    exact ⟨x, (quantifierFree_iff f (fun _ => x) p).mp hy⟩
+  · exact exists_forward f p
+
+
+/-!
+# First-order satisfaction
+
+## Binding and the semantics of first-order formulas
+
+The quantifier-free syntax used arbitrary variable names. We now use
+natural-number indices so that a quantifier can introduce a variable without
+choosing a fresh name. Index zero refers to the newest variable. When a
+binder introduces a value, the old value at index i moves to index i + 1.
+Thus, in a formula with two nested quantifiers, index one refers to the
+outer bound variable and index zero to the inner one.
+
+**Definition.** An environment supplies a vertex at each index. To evaluate
+an existential formula, extend the environment by each candidate vertex and
+ask whether some extension satisfies its body. Universal quantification
+uses the same extension rule and requires every candidate to satisfy the
+body. Atoms, conjunction and negation retain their earlier interpretations.
+-/
+
+inductive FirstOrder where
+  | equal : Nat → Nat → FirstOrder
+  | edge : Nat → Nat → FirstOrder
+  | neg : FirstOrder → FirstOrder
+  | conj : FirstOrder → FirstOrder → FirstOrder
+  | ex : FirstOrder → FirstOrder
+  | all : FirstOrder → FirstOrder
+
+def extend {A : Type u} (s : Nat → A) (a : A) : Nat → A
+  | 0 => a
+  | i + 1 => s i
+
+def FirstOrder.eval (G : Digraph.{u}) (s : Nat → G.Carrier) :
+    FirstOrder → Prop
+  | .equal i j => s i = s j
+  | .edge i j => G.edge (s i) (s j)
+  | .neg p => ¬ p.eval G s
+  | .conj p q => p.eval G s ∧ q.eval G s
+  | .ex p => ∃ x, p.eval G (extend s x)
+  | .all p => ∀ x, p.eval G (extend s x)
+
+/-!
+Extending an environment commutes with applying a map to its values.
+At zero both sides give the image of the new value. At a successor
+index both sides give the image of the corresponding old value. This
+identity lets us use the induction hypothesis under a quantifier.
+-/
+
+theorem map_extend {A : Type u} {B : Type v}
+    (f : A → B) (s : Nat → A) (x : A) :
+    (fun i => f (extend s x i)) = extend (fun i => f (s i)) (f x) := by
+  funext i
+  cases i <;> rfl
+
+/-!
+## Isomorphism invariance
+
+A surjective embedding is an isomorphism onto its target. Isomorphisms
+preserve and reflect the truth of every first-order formula with
+parameters transported along the map.
+
+**Proof.** Induct on the formula while keeping the environment arbitrary.
+Equality uses injectivity and congruence. Edges use the defining
+equivalence of an embedding. Negation and conjunction use the induction
+hypotheses for their children. For an existential formula, transport a
+source witness by applying the map, or use surjectivity to lift a target
+witness. For a universal formula, source truth implies target truth because
+each target value has a preimage. Conversely, instantiate the target
+hypothesis at the image of each source value. In each quantifier case,
+the environment identity above matches the assignments for the body.
+-/
+
+theorem firstOrder_iff_of_surjective {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) (surj : ∀ y, ∃ x, f.map x = y)
+    (s : Nat → G.Carrier) (p : FirstOrder) :
+    p.eval H (fun i => f.map (s i)) ↔ p.eval G s := by
+  induction p generalizing s with
+  | equal i j =>
+    exact ⟨fun h => f.injective h, fun h => congrArg f.map h⟩
+  | edge i j => exact f.edge_iff (s i) (s j)
+  | neg p ih =>
+    exact ⟨fun h hp => h ((ih s).mpr hp), fun h hp => h ((ih s).mp hp)⟩
+  | conj p q ihp ihq => exact and_congr (ihp s) (ihq s)
+  | ex p ih =>
+    change (∃ y, p.eval H (extend (fun i => f.map (s i)) y)) ↔
+      ∃ x, p.eval G (extend s x)
+    constructor
+    · rintro ⟨y, hy⟩
+      obtain ⟨x, rfl⟩ := surj y
+      rw [← map_extend f.map s x] at hy
+      exact ⟨x, (ih (extend s x)).mp hy⟩
+    · rintro ⟨x, hx⟩
+      refine ⟨f.map x, ?_⟩
+      rw [← map_extend f.map s x]
+      exact (ih (extend s x)).mpr hx
+  | all p ih =>
+    change (∀ y, p.eval H (extend (fun i => f.map (s i)) y)) ↔
+      ∀ x, p.eval G (extend s x)
+    constructor
+    · intro h x
+      have hx := h (f.map x)
+      rw [← map_extend f.map s x] at hx
+      exact (ih (extend s x)).mp hx
+    · intro h y
+      obtain ⟨x, rfl⟩ := surj y
+      rw [← map_extend f.map s x]
+      exact (ih (extend s x)).mpr (h x)
+
+/-!
+## Elementary embeddings and a graph-theoretic test
+
+An embedding is elementary if it preserves and reflects the truth of every
+first-order formula under every assignment. The isomorphism theorem
+establishes elementarity for a surjective embedding. For general embeddings,
+checking atoms is insufficient. The formula below tests whether a parameter
+has an outgoing edge. Once a witness is bound at index zero, the original
+parameter has index one. The atom must therefore use index one as its first
+argument and index zero as its second.
+
+**Exercise.** Explain what happens after interchanging the two indices.
+For the Boolean graph from the preceding chapter, evaluate both formulas at
+the image of the unique isolated vertex.
+
+**Solution.** The interchanged atom asks whether the parameter has an incoming
+edge. The parameter is false. There is an outgoing edge to true, while every
+edge of the graph ends at true. The outgoing-edge formula with this parameter
+is true and the incoming-edge formula with this parameter is false.
+-/
+
+def Embedding.IsElementary {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) : Prop :=
+  ∀ (s : Nat → G.Carrier) (p : FirstOrder),
+    p.eval H (fun i => f.map (s i)) ↔ p.eval G s
+
+theorem Embedding.isElementary_of_surjective {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) (surj : ∀ y, ∃ x, f.map x = y) :
+    f.IsElementary :=
+  firstOrder_iff_of_surjective f surj
+
+def hasOutgoingEdge : FirstOrder := .ex (.edge 1 0)
+
+theorem isolatedIntoArrow_not_elementary : ¬ isolatedIntoArrow.IsElementary := by
+  intro elementary
+  have h := (elementary (fun _ => ()) hasOutgoingEdge).mp image_has_successor
+  exact source_has_no_successor h
+
+theorem false_has_no_incoming_edge :
+    ¬ (FirstOrder.ex (.edge 0 1)).eval arrow (fun _ => false) := by
+  rintro ⟨_, _, h⟩
+  cases h
+
+/-!
+## Composing elementary embeddings
+
+Consider a chain of structures G, H and K with elementary embeddings f
+from G into H and g from H into K. Fix a formula and an assignment in G.
+Translate its parameters along f and then along g. Elementarity of g
+identifies truth in K with truth in H. Elementarity of f identifies truth
+in H with truth in G. The resulting equivalence is exactly the condition
+for the composite to be elementary. The same argument applies to formulas
+with no free variables, whenever an assignment exists.
+
+For an example, suppose a formula asserts that two given vertices have a
+common successor. A witness in K might lie outside both images. The two
+elementarity hypotheses still guarantee that a witness exists in G.
+They need not send the particular witness in K back into G.
+-/
+
+theorem Embedding.isElementary_comp
+    {G : Digraph.{u}} {H : Digraph.{v}} {K : Digraph.{w}}
+    {f : Embedding G H} {g : Embedding H K}
+    (hf : f.IsElementary) (hg : g.IsElementary) :
+    (g.comp f).IsElementary := by
+  intro s p
+  exact (hg (fun i => f.map (s i)) p).trans (hf s p)
+
+/-!
+**Exercise.** Suppose g is elementary and the composite g after f is
+elementary. Deduce that f is elementary, even when g is not surjective.
+
+**Solution.** Start with truth in H at the image assignment. Use
+elementarity of g in the direction from H to K, then elementarity of the
+composite from K to G. Each comparison is an equivalence, so the chain
+also runs in reverse. Surjectivity is unnecessary because the first
+comparison concerns assignments already in H and their images in K.
+-/
+
+theorem Embedding.isElementary_of_comp
+    {G : Digraph.{u}} {H : Digraph.{v}} {K : Digraph.{w}}
+    {f : Embedding G H} {g : Embedding H K}
+    (hg : g.IsElementary) (hgf : (g.comp f).IsElementary) :
+    f.IsElementary := by
+  intro s p
+  exact (hg (fun i => f.map (s i)) p).symm.trans (hgf s p)
+
+
+/-!
+# The witness test for elementarity
+
+The isolated vertex fails to be an elementary substructure of the arrow
+graph because the target has a successor that cannot be replaced by
+a source vertex. The Tarski–Vaught test turns this observation into a
+criterion. It demands a replacement only when the target has a witness
+for a first-order formula with parameters from the source.
+
+There is an important distinction between an arbitrary witness and a
+replacement. A replacement need only satisfy the same formula; it need
+not map to the particular witness we started with. Surjectivity gives a
+preimage for every target vertex. The witness condition asks only for
+enough vertices to meet definable existence assertions.
+-/
+
+def Embedding.WitnessClosed {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) : Prop :=
+  ∀ (s : Nat → G.Carrier) (p : FirstOrder),
+    (∃ y, p.eval H (extend (fun i => f.map (s i)) y)) →
+      ∃ x, p.eval H (extend (fun i => f.map (s i)) (f.map x))
+
+/-!
+**Theorem (Tarski–Vaught test for the graph language).** An embedding is
+elementary exactly when it satisfies the witness condition.
+
+**Proof.** For necessity, reflect the target existential assertion into
+the source by elementarity. Choose its source witness. Apply elementarity
+again, this time to the body with the witness in the assignment, to see
+that its image satisfies the body in the target.
+
+For sufficiency, induct on formulas, varying the assignment. Atoms use
+the embedding axioms, while negation and conjunction follow from their
+induction hypotheses. If an existential holds in the target, replace its
+witness by the image of a source element. Reflect the body at that element
+by induction. The other direction maps a source witness and uses
+induction to preserve the body.
+
+A target universal assertion restricts to images of source elements,
+where induction reflects its body. For the reverse direction, suppose
+the body holds for every source value but fails for a target value.
+Apply witness closure to the *negation* of the body. The replacement
+would contradict the source universal assertion by induction. Lean uses
+classical reasoning for this last step.
+-/
+
+theorem Embedding.isElementary_iff_witnessClosed {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) : f.IsElementary ↔ f.WitnessClosed := by
+  classical
+  constructor
+  · intro elementary s p h
+    obtain ⟨x, hx⟩ := (elementary s (.ex p)).mp h
+    refine ⟨x, ?_⟩
+    rw [← map_extend f.map s x]
+    exact (elementary (extend s x) p).mpr hx
+  · intro closed s p
+    induction p generalizing s with
+    | equal i j =>
+      exact ⟨fun h => f.injective h, fun h => congrArg f.map h⟩
+    | edge i j =>
+      exact f.edge_iff (s i) (s j)
+    | neg p ih =>
+      exact not_congr (ih s)
+    | conj p q ihp ihq =>
+      exact and_congr (ihp s) (ihq s)
+    | ex p ih =>
+      change (∃ y, p.eval H (extend (fun i => f.map (s i)) y)) ↔
+        ∃ x, p.eval G (extend s x)
+      constructor
+      · intro h
+        obtain ⟨x, hx⟩ := closed s p h
+        rw [← map_extend f.map s x] at hx
+        exact ⟨x, (ih (extend s x)).mp hx⟩
+      · rintro ⟨x, hx⟩
+        refine ⟨f.map x, ?_⟩
+        rw [← map_extend f.map s x]
+        exact (ih (extend s x)).mpr hx
+    | all p ih =>
+      change (∀ y, p.eval H (extend (fun i => f.map (s i)) y)) ↔
+        ∀ x, p.eval G (extend s x)
+      constructor
+      · intro h x
+        have hx := h (f.map x)
+        rw [← map_extend f.map s x] at hx
+        exact (ih (extend s x)).mp hx
+      · intro h y
+        apply Classical.byContradiction
+        intro hy
+        have counterexample : ∃ z, (FirstOrder.neg p).eval H
+            (extend (fun i => f.map (s i)) z) := ⟨y, hy⟩
+        obtain ⟨x, hx⟩ := closed s (.neg p) counterexample
+        change ¬ p.eval H (extend (fun i => f.map (s i)) (f.map x)) at hx
+        rw [← map_extend f.map s x] at hx
+        exact hx ((ih (extend s x)).mpr (h x))
+
+/-!
+## Worked exercise: apply the witness test directly
+
+**Exercise.** Use the edge from false to true to disprove witness closure
+for the isolated-vertex embedding. Specify the formula *inside* the
+existential quantifier.
+
+**Hint.** Index zero is reserved for the candidate witness. Which index
+names the old vertex?
+
+**Solution.** Let every old index name the unique source vertex. In the
+extended target environment the body `edge 1 0` is true with witness
+true. A witness in the image would have to be false, so the body would
+require an edge from false to false. The only edge from false ends at
+true, giving a contradiction.
+-/
+
+theorem isolatedIntoArrow_not_witnessClosed : ¬ isolatedIntoArrow.WitnessClosed := by
+  intro closed
+  have witness : ∃ y, (FirstOrder.edge 1 0).eval arrow
+      (extend (fun _ => isolatedIntoArrow.map ()) y) :=
+    ⟨true, rfl, rfl⟩
+  obtain ⟨x, hx⟩ := closed (fun _ => ()) (.edge 1 0) witness
+  have impossible : false = true := hx.2
+  cases impossible
+
+/-!
+## A formula uses only finitely many parameters
+
+An environment assigns a value to every natural-number index, even when
+a formula mentions only two indices. To prove that the extra values do
+not affect truth, give each formula a *parameter bound*. For an atom,
+take one plus its largest index. Negation keeps the bound, and a
+conjunction takes the larger of its two bounds. For a quantifier, index
+zero in the body is assigned by the quantifier, and each remaining
+index refers to an index one smaller in the original environment.
+Subtract one from the bound of the body, with subtraction truncated
+at zero.
+
+For example, the body of “vertex zero has a successor” is the atom
+with indices one and zero. Its bound is two. The existential quantifier
+reduces the bound to one. Likewise, quantifying over the two indices of
+an edge atom gives a sentence whose bound is zero.
+
+**Parameter agreement lemma.** If two environments agree on all indices
+strictly below the parameter bound, the formula has the same truth
+value in both.
+
+**Proof.** Induct on the formula. The two indices of an atom lie below
+its bound, so substitute the two agreeing values. For a negation apply
+the induction hypothesis to its body. For a conjunction restrict
+agreement to each component's bound. For a quantifier, extend the two
+environments with the same value. They now agree at index zero.
+A positive index in the bound of the body has the form k + 1, where k
+is below the original parameter bound, so they agree there as well.
+Apply the induction hypothesis with this extended agreement. An
+existential witness therefore works in both environments, and the two
+universal assertions agree at every possible value.
+-/
+
+def FirstOrder.parameterBound : FirstOrder → Nat
+  | .equal i j | .edge i j => max i j + 1
+  | .neg p => p.parameterBound
+  | .conj p q => max p.parameterBound q.parameterBound
+  | .ex p | .all p => p.parameterBound - 1
+
+theorem extend_agree_below {A : Type u} {s t : Nat → A}
+    {n : Nat} (agree : ∀ i < n - 1, s i = t i) (a : A) :
+    ∀ i < n, extend s a i = extend t a i := by
+  intro i hi
+  cases i with
+  | zero => rfl
+  | succ i => exact agree i (by omega)
+
+theorem FirstOrder.eval_iff_of_agree_below (p : FirstOrder) (G : Digraph.{u})
+    (s t : Nat → G.Carrier) (agree : ∀ i < p.parameterBound, s i = t i) :
+    p.eval G s ↔ p.eval G t := by
+  induction p generalizing s t with
+  | equal i j =>
+    change ∀ k < max i j + 1, s k = t k at agree
+    change (s i = s j) ↔ (t i = t j)
+    rw [agree i (by omega), agree j (by omega)]
+  | edge i j =>
+    change ∀ k < max i j + 1, s k = t k at agree
+    change G.edge (s i) (s j) ↔ G.edge (t i) (t j)
+    rw [agree i (by omega), agree j (by omega)]
+  | neg p ih =>
+    exact not_congr (ih s t agree)
+  | conj p q ihp ihq =>
+    change ∀ i < max p.parameterBound q.parameterBound, s i = t i at agree
+    exact and_congr
+      (ihp s t (fun i hi => agree i (by omega)))
+      (ihq s t (fun i hi => agree i (by omega)))
+  | ex p ih =>
+    change (∃ a, p.eval G (extend s a)) ↔ ∃ a, p.eval G (extend t a)
+    constructor
+    · rintro ⟨a, ha⟩
+      exact ⟨a, (ih _ _ (extend_agree_below agree a)).mp ha⟩
+    · rintro ⟨a, ha⟩
+      exact ⟨a, (ih _ _ (extend_agree_below agree a)).mpr ha⟩
+  | all p ih =>
+    change (∀ a, p.eval G (extend s a)) ↔ ∀ a, p.eval G (extend t a)
+    exact ⟨fun h a => (ih _ _ (extend_agree_below agree a)).mp (h a),
+      fun h a => (ih _ _ (extend_agree_below agree a)).mpr (h a)⟩
+
+/-!
+**Exercise.** Show that the sentence “there is at least one edge” has
+the same truth value under any two starting assignments in the same
+graph.
+
+**Solution.** Use two existential quantifiers over the atom with
+indices one and zero. Its parameter bound is zero, so the agreement
+hypothesis has no cases. The result concerns assignments that exist.
+With an empty carrier there is no assignment from the natural numbers,
+so this lemma alone does not supply a semantics of sentences on empty
+graphs.
+-/
+
+theorem exists_edge_ignores_assignment (G : Digraph.{u})
+    (s t : Nat → G.Carrier) :
+    (FirstOrder.ex (.ex (.edge 1 0))).eval G s ↔
+      (FirstOrder.ex (.ex (.edge 1 0))).eval G t := by
+  apply FirstOrder.eval_iff_of_agree_below
+  intro i hi
+  change i < 0 at hi
+  exact (Nat.not_lt_zero i hi).elim
+
+
+/-!
+# Finite structures and their elementary extensions
+
+## Naming all the vertices
+
+Let a graph have three vertices, named by parameters $a$, $b$ and $c$.
+Inside the graph the assertion “there is a vertex different from all of
+$a$, $b$ and $c$” is false. Add a fourth vertex and the assertion becomes
+true, regardless of which edges touch the new vertex. The obstruction is
+already visible in the equality part of the language.
+
+The same argument works with any finite list of parameters that covers
+the source carrier. The list may repeat a vertex. Repeating an inequality
+does not change its meaning, and an enumeration with repetitions is often
+easier to obtain than a bijection with a set of indices.
+
+We build the body of the assertion from a list of old environment indices.
+Index zero in the extended environment denotes the candidate vertex.
+Each old index $i$ has moved to $i+1$. Thus one conjunct compares index zero
+with index $i+1$. For the empty list we use the always-true atom that
+compares index zero with itself. At this point the candidate has already
+been assigned, so the atom has a value even when the list is empty.
+-/
+
+def FirstOrder.avoids : List Nat → FirstOrder
+  | [] => .equal 0 0
+  | i :: rest => .conj (.neg (.equal 0 (i + 1))) (avoids rest)
+
+/-!
+**Lemma.** With candidate $x$ in slot zero, the avoidance formula holds
+exactly when $x$ differs from the parameter at every listed old index.
+
+**Proof.** For an empty list there are no inequalities, and $x=x$ holds.
+For a nonempty list, the first conjunct states the inequality for the head.
+By induction the remaining conjuncts express all inequalities for the tail.
+Together these are precisely the inequalities for the whole list.
+-/
+
+theorem FirstOrder.eval_avoids_iff {G : Digraph.{u}} (s : Nat → G.Carrier)
+    (x : G.Carrier) (indices : List Nat) :
+    (avoids indices).eval G (extend s x) ↔ ∀ i ∈ indices, x ≠ s i := by
+  induction indices with
+  | nil =>
+    change x = x ↔ ∀ i ∈ ([] : List Nat), x ≠ s i
+    simp
+  | cons j rest ih =>
+    change (x ≠ s j ∧ (avoids rest).eval G (extend s x)) ↔
+      ∀ i ∈ j :: rest, x ≠ s i
+    rw [ih]
+    constructor
+    · intro h i hi
+      rcases List.mem_cons.mp hi with rfl | hi
+      · exact h.1
+      · exact h.2 i hi
+    · intro h
+      exact ⟨h j (List.mem_cons_self ..), fun i hi => h i (List.mem_cons_of_mem _ hi)⟩
+
+/-!
+## Why a finite graph has no proper elementary extension
+
+**Theorem.** Let the source of an elementary graph embedding have a finite,
+nonempty carrier. Then the embedding is surjective.
+
+**Proof.** Enumerate the carrier in a list. Extend this list to an
+environment by using a fixed source vertex at indices past the end.
+The indices in the list range from zero up to one less than its length.
+
+Suppose a target vertex has no preimage. It differs from the image of
+every listed source vertex, so it satisfies the avoidance formula in the
+target. By elementarity there is a source vertex satisfying the same
+formula with the source environment. The enumeration contains that vertex
+at some listed index. At this index the formula says the vertex differs
+from itself, which is impossible.
+
+The formal theorem takes the covering list and the fallback vertex
+explicitly. The fallback matters because the present syntax uses total
+environments on natural-number indices. The usual nonempty convention
+for first-order structures supplies such a vertex.
+-/
+
+theorem Embedding.surjective_of_finite_source {G : Digraph.{u}} {H : Digraph.{v}}
+    (f : Embedding G H) (elementary : f.IsElementary)
+    (vertices : List G.Carrier) (covers : ∀ x, x ∈ vertices) (fallback : G.Carrier) :
+    ∀ y : H.Carrier, ∃ x : G.Carrier, f.map x = y := by
+  classical
+  intro y
+  apply Classical.byContradiction
+  intro outside
+  let s : Nat → G.Carrier := fun i => vertices.getD i fallback
+  let indices := List.range vertices.length
+  have target : (FirstOrder.ex (.avoids indices)).eval H (fun i => f.map (s i)) := by
+    refine ⟨y, (FirstOrder.eval_avoids_iff _ _ _).mpr ?_⟩
+    intro i _ hy
+    exact outside ⟨s i, hy.symm⟩
+  obtain ⟨x, hx⟩ := (elementary s (.ex (.avoids indices))).mp target
+  obtain ⟨i, hi, hxi⟩ := List.mem_iff_getElem.mp (covers x)
+  have hs : s i = x := by
+    simp [s, List.getD, List.getElem?_eq_getElem hi, hxi]
+  exact (FirstOrder.eval_avoids_iff _ _ _).mp hx i (List.mem_range.mpr hi) hs.symm
+
+/-!
+**Exercise.** Suppose an embedding has a finite nonempty source. Show that
+it is elementary exactly when it is surjective. Then decide whether a graph
+on two vertices can embed elementarily into a graph on three vertices.
+
+**Solution.** Forwards, apply the finite-source theorem. Backwards, use
+isomorphism invariance from Chapter 2. In the two-versus-three case an
+embedding is injective, so its image contains exactly two vertices. The
+third vertex cannot have a preimage. Hence the embedding is not elementary,
+independently of the edges of either graph.
+
+**Scope note.** For an empty source, the current predicate quantifies over
+environments that do not exist. It is then vacuous. To treat the empty
+carrier as a full first-order structure one needs a semantics that can
+interpret closed sentences using the empty environment. This convention
+does not enter the finite-source theorem above.
+-/
+
+theorem Embedding.elementary_iff_surjective_of_finite_source
+    {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H)
+    (vertices : List G.Carrier) (covers : ∀ x, x ∈ vertices) (fallback : G.Carrier) :
+    f.IsElementary ↔ ∀ y : H.Carrier, ∃ x : G.Carrier, f.map x = y :=
+  ⟨fun h => f.surjective_of_finite_source h vertices covers fallback,
+    f.isElementary_of_surjective⟩
+
+/-!
+Here is the two-to-three example in Lean. The enlarged graph keeps the
+Boolean vertices as `some false` and `some true`, and uses `none` for
+the new isolated vertex. Its only edge is the old arrow. The inclusion
+is an embedding by construction. The conclusion follows by applying
+the finite-source theorem to the explicit two-element list.
+-/
+
+def arrowWithIsolated : Digraph where
+  Carrier := Option Bool
+  edge x y := x = some false ∧ y = some true
+
+def arrowIntoLarger : Embedding arrow arrowWithIsolated where
+  map := some
+  injective := Option.some.inj
+  edge_iff x y := by
+    change (some x = some false ∧ some y = some true) ↔ (x = false ∧ y = true)
+    exact ⟨fun h => ⟨Option.some.inj h.1, Option.some.inj h.2⟩,
+      fun h => ⟨congrArg some h.1, congrArg some h.2⟩⟩
+
+theorem arrowIntoLarger_not_elementary : ¬ arrowIntoLarger.IsElementary := by
+  intro elementary
+  have covers : ∀ b : Bool, b ∈ ([false, true] : List Bool) := by
+    intro b
+    cases b <;> simp
+  obtain ⟨b, hb⟩ := arrowIntoLarger.surjective_of_finite_source elementary
+    [false, true] covers false none
+  change some b = none at hb
+  cases hb
+
+/-!
+# Back and forth
+
+An isomorphism settles every first-order question at once. But a formula
+with only a few nested quantifiers can inspect only a few additional
+vertices along any branch of its syntax. We can compare structures at
+this smaller scale by asking whether each choice of a new vertex can be
+matched in the other structure.
+
+**Quantifier rank.** Atoms have rank zero. Negation leaves the rank
+unchanged. Conjunction takes the maximum of the two ranks: a conjunction
+tests both parts on the same assignment, starting each part from that
+assignment. An existential or universal quantifier adds one. For example,
+“every vertex has a successor” has rank two, while the conjunction of
+two assertions about named vertices has rank zero.
+
+We build a relation on pairs of assignments. At every depth the assignments
+must agree on equality and edges. At positive depth they must satisfy
+two extension conditions. For each vertex chosen in the left graph there
+must be a matching vertex on the right, and for each vertex chosen on the
+right there must be one on the left. The extended assignments then have to
+satisfy the relation at one smaller depth. The matching vertex can depend
+on both current assignments and on the vertex just chosen.
+-/
+
+def FirstOrder.rank : FirstOrder → Nat
+  | .equal _ _ => 0
+  | .edge _ _ => 0
+  | .neg p => p.rank
+  | .conj p q => max p.rank q.rank
+  | .ex p => p.rank + 1
+  | .all p => p.rank + 1
+
+def AtomicAgreement {G : Digraph.{u}} {H : Digraph.{v}}
+    (s : Nat → G.Carrier) (t : Nat → H.Carrier) : Prop :=
+  (∀ i j, (s i = s j) ↔ (t i = t j)) ∧
+  (∀ i j, G.edge (s i) (s j) ↔ H.edge (t i) (t j))
+
+def BackAndForth (G : Digraph.{u}) (H : Digraph.{v}) :
+    Nat → (Nat → G.Carrier) → (Nat → H.Carrier) → Prop
+  | 0, s, t => AtomicAgreement (G := G) (H := H) s t
+  | n + 1, s, t =>
+    AtomicAgreement (G := G) (H := H) s t ∧
+    (∀ x, ∃ y, BackAndForth G H n (extend s x) (extend t y)) ∧
+    (∀ y, ∃ x, BackAndForth G H n (extend s x) (extend t y))
+
+theorem atomicAgreement_of_backAndForth {G : Digraph.{u}} {H : Digraph.{v}}
+    {n : Nat} {s : Nat → G.Carrier} {t : Nat → H.Carrier}
+    (h : BackAndForth G H n s t) :
+    AtomicAgreement (G := G) (H := H) s t := by
+  cases n with
+  | zero => exact h
+  | succ n => exact h.1
+
+/-!
+**Theorem.** Assignments that satisfy the back-and-forth conditions for
+n more choices agree on every formula of rank at most n.
+
+**Proof.** Induct on the formula with arbitrary assignments and arbitrary n.
+Atomic agreement supplies both directions in the base cases. Negation uses
+the equivalence given by induction. In a conjunction, each conjunct has
+rank at most that of the whole. For an existential formula, n is positive.
+Take a witness on whichever side satisfies the existential, match it by
+the relevant extension condition, and apply induction to its body. The
+body has rank at most n minus one. For a universal formula, start with
+an arbitrary vertex on the side where the universal statement must be
+proved. Match that vertex on the side where the universal statement is
+known, then transport truth of the body back to the chosen vertex.
+-/
+
+theorem FirstOrder.eval_iff_of_backAndForth
+    {G : Digraph.{u}} {H : Digraph.{v}}
+    (p : FirstOrder) {n : Nat} {s : Nat → G.Carrier} {t : Nat → H.Carrier}
+    (h : BackAndForth G H n s t) (bound : p.rank ≤ n) :
+    p.eval G s ↔ p.eval H t := by
+  induction p generalizing n s t with
+  | equal i j => exact (atomicAgreement_of_backAndForth h).1 i j
+  | edge i j => exact (atomicAgreement_of_backAndForth h).2 i j
+  | neg p ih =>
+    exact not_congr (ih h bound)
+  | conj p q ihp ihq =>
+    exact and_congr (ihp h (Nat.le_trans (Nat.le_max_left _ _) bound))
+      (ihq h (Nat.le_trans (Nat.le_max_right _ _) bound))
+  | ex p ih =>
+    cases n with
+    | zero => exact False.elim (Nat.not_succ_le_zero _ bound)
+    | succ n =>
+      change (∃ x, p.eval G (extend s x)) ↔ ∃ y, p.eval H (extend t y)
+      have depth : p.rank ≤ n := Nat.le_of_succ_le_succ bound
+      constructor
+      · rintro ⟨x, hx⟩
+        obtain ⟨y, hxy⟩ := h.2.1 x
+        exact ⟨y, (ih hxy depth).mp hx⟩
+      · rintro ⟨y, hy⟩
+        obtain ⟨x, hxy⟩ := h.2.2 y
+        exact ⟨x, (ih hxy depth).mpr hy⟩
+  | all p ih =>
+    cases n with
+    | zero => exact False.elim (Nat.not_succ_le_zero _ bound)
+    | succ n =>
+      change (∀ x, p.eval G (extend s x)) ↔ ∀ y, p.eval H (extend t y)
+      have depth : p.rank ≤ n := Nat.le_of_succ_le_succ bound
+      constructor
+      · intro hall y
+        obtain ⟨x, hxy⟩ := h.2.2 y
+        exact (ih hxy depth).mp (hall x)
+      · intro hall x
+        obtain ⟨y, hxy⟩ := h.2.1 x
+        exact (ih hxy depth).mpr (hall y)
+
+/-!
+**Worked example.** Compare the isolated graph with the Boolean arrow
+graph from Chapter 1. Assign every variable to the unique vertex on the
+left and to false on the right. These assignments agree on all atoms:
+every variable equals every other, and neither named vertex has a loop.
+One more choice exposes a difference. The right-hand player chooses true,
+which is the endpoint of an edge from false. The only response on the left
+has no edge from the previously named vertex. Equivalently, the formula
+with rank one that asks for a successor distinguishes these assignments.
+-/
+
+theorem isolated_arrow_round_zero :
+    BackAndForth isolated arrow 0 (fun _ => ()) (fun _ => false) := by
+  refine ⟨fun _ _ => ⟨fun _ => rfl, fun _ => rfl⟩, ?_⟩
+  intro i j
+  change False ↔ (false = false ∧ false = true)
+  exact ⟨False.elim, fun h => Bool.noConfusion h.2⟩
+
+theorem isolated_arrow_not_round_one :
+    ¬ BackAndForth isolated arrow 1 (fun _ => ()) (fun _ => false) := by
+  intro h
+  have agree := hasOutgoingEdge.eval_iff_of_backAndForth h (by decide)
+  exact source_has_no_successor (agree.mpr image_has_successor)
+
+/-!
+**Exercise.** Prove that every pair satisfying the conditions for n + 1
+choices also satisfies them for n choices. Why is it insufficient to
+take only the atomic-agreement component when n is positive?
+
+**Solution.** Induct on n, keeping the two assignments arbitrary. For
+n equal to zero, atomic agreement is the whole requirement. At a successor,
+retain atomic agreement and use the existing two extension conditions to
+select matching vertices. The induction hypothesis reduces the depth
+required of each extended pair. Atomic agreement alone does not provide
+any matching witnesses, as the Boolean arrow example demonstrates.
+-/
+
+theorem BackAndForth.weaken {G : Digraph.{u}} {H : Digraph.{v}}
+    {n : Nat} {s : Nat → G.Carrier} {t : Nat → H.Carrier}
+    (h : BackAndForth G H (n + 1) s t) : BackAndForth G H n s t := by
+  induction n generalizing s t with
+  | zero => exact h.1
+  | succ n ih =>
+    refine ⟨h.1, ?_, ?_⟩
+    · intro x
+      obtain ⟨y, hxy⟩ := h.2.1 x
+      exact ⟨y, ih hxy⟩
+    · intro y
+      obtain ⟨x, hxy⟩ := h.2.2 y
+      exact ⟨x, ih hxy⟩
+
+
+/-!
+# Signatures, terms, and atomic formulas
+
+Why can an embedding of graphs be checked by comparing edges, while an
+embedding of rings also has to respect addition? The graph language
+contains a relation symbol. The ring language also contains function
+symbols that can build new expressions from existing ones. For example,
+the assertion that an element is idempotent involves the term formed by
+multiplying the element by itself, followed by an equality test.
+
+A one-sorted signature lists its function symbols and its relation
+symbols. Each symbol has a finite arity, the number of arguments it
+takes. A constant is a function symbol of arity zero. We let equality
+belong to the logic itself, so it is always interpreted as equality of
+elements. For example, the usual language of rings has two binary
+function symbols for addition and multiplication, one unary function
+symbol for additive inverse, two constants, and no relation symbols.
+The ring laws would be additional assertions about that signature.
+-/
+
+structure Signature where
+  Func : Type u
+  Rel : Type v
+  funcArity : Func → Nat
+  relArity : Rel → Nat
+
+structure Interpretation (L : Signature.{u, v}) (A : Type w) where
+  func : (f : L.Func) → (Fin (L.funcArity f) → A) → A
+  rel : (r : L.Rel) → (Fin (L.relArity r) → A) → Prop
+
+/-!
+An interpretation specifies an operation for each function symbol and a
+predicate for each relation symbol. The type `Fin n → A` represents an
+ordered tuple of length n. In particular there is exactly one empty
+tuple, so a nullary function picks a single value. A nullary relation
+instead picks a proposition. We keep the carrier separate from the
+interpretation so the same carrier can support several structures.
+
+A term is a variable or an application of a function symbol to a tuple
+of smaller terms. To evaluate a term, read the value of a variable from
+the assignment, or evaluate the argument terms before applying the
+interpreted operation. No relation symbol occurs inside a term.
+-/
+
+inductive Term (L : Signature.{u, v}) where
+  | var : Nat → Term L
+  | app (f : L.Func) : (Fin (L.funcArity f) → Term L) → Term L
+
+def Term.eval {L : Signature.{u, v}} {A : Type w}
+    (M : Interpretation L A) (s : Nat → A) : Term L → A
+  | .var i => s i
+  | .app f args => M.func f (fun i => (args i).eval M s)
+
+/-!
+## Transporting the value of a term
+
+Suppose a map h from the carrier of M to the carrier of N respects each
+basic operation. That is, applying h to the output of an operation of M
+gives the same result as applying the corresponding operation of N to
+the images of the inputs. Must it respect a nested expression such as
+the product of x + 1 and y + 1?
+
+**Theorem.** Evaluation of every term commutes with such a map.
+
+**Proof.** A variable has the claimed value by the definition of the
+transported assignment. For an application, first commute the map with
+the basic operation at the root of the term. For each argument position,
+the induction hypothesis identifies the mapped value of that argument
+with its value under the transported assignment. Pointwise equality
+identifies the whole argument tuple. The proof also covers constants,
+whose argument tuple has no positions.
+-/
+
+universe z
+
+theorem Term.eval_map {L : Signature.{u, v}} {A : Type w} {B : Type z}
+    {M : Interpretation L A} {N : Interpretation L B} (h : A → B)
+    (preserves : ∀ f xs, h (M.func f xs) = N.func f (fun i => h (xs i)))
+    (s : Nat → A) (t : Term L) :
+    h (t.eval M s) = t.eval N (fun i => h (s i)) := by
+  induction t with
+  | var i => rfl
+  | app f args ih =>
+    change h (M.func f (fun i => (args i).eval M s)) =
+      N.func f (fun i => (args i).eval N (fun j => h (s j)))
+    rw [preserves]
+    exact congrArg (N.func f) (funext ih)
+
+/-!
+## Atomic truth and injectivity
+
+An atomic formula either equates two terms or applies a relation symbol
+to a tuple of terms. An embedding must respect the basic operations,
+preserve and reflect the basic relations, and be injective.
+
+**Theorem.** Atomic formulas have the same truth value under a source
+assignment and its image under an embedding.
+
+**Proof.** For equality, the term theorem identifies each target term
+value with the image of the corresponding source value. Equal source
+values have equal images by congruence. Equal images have equal source
+values by injectivity. For a relation, use the term theorem at each
+argument position, then apply preservation and reflection for the
+relation symbol at that tuple.
+-/
+
+inductive Atomic (L : Signature.{u, v}) where
+  | equal : Term L → Term L → Atomic L
+  | rel (r : L.Rel) : (Fin (L.relArity r) → Term L) → Atomic L
+
+def Atomic.eval {L : Signature.{u, v}} {A : Type w}
+    (M : Interpretation L A) (s : Nat → A) : Atomic L → Prop
+  | .equal t q => t.eval M s = q.eval M s
+  | .rel r args => M.rel r (fun i => (args i).eval M s)
+
+theorem Atomic.eval_iff {L : Signature.{u, v}} {A : Type w} {B : Type z}
+    {M : Interpretation L A} {N : Interpretation L B} (h : A → B)
+    (inj : ∀ {x y}, h x = h y → x = y)
+    (preserves : ∀ f xs, h (M.func f xs) = N.func f (fun i => h (xs i)))
+    (relates : ∀ r xs, N.rel r (fun i => h (xs i)) ↔ M.rel r xs)
+    (s : Nat → A) (p : Atomic L) :
+    p.eval N (fun i => h (s i)) ↔ p.eval M s := by
+  cases p with
+  | equal t q =>
+    change (t.eval N (fun i => h (s i)) = q.eval N (fun i => h (s i))) ↔
+      t.eval M s = q.eval M s
+    rw [← Term.eval_map h preserves s t, ← Term.eval_map h preserves s q]
+    exact ⟨inj, congrArg h⟩
+  | rel r args =>
+    change N.rel r (fun i => (args i).eval N (fun j => h (s j))) ↔
+      M.rel r (fun i => (args i).eval M s)
+    have tupleEq :
+        (fun i => (args i).eval N (fun j => h (s j))) =
+          (fun i => h ((args i).eval M s)) :=
+      funext (fun i => (Term.eval_map h preserves s (args i)).symm)
+    rw [tupleEq]
+    exact relates r _
+
+/-!
+**Exercise.** Show that a map can respect all operations and preserve and
+reflect all named relations but still lose atomic information when it is
+noninjective.
+
+**Solution.** Use the empty signature, with neither operations nor named
+relations. The map from Booleans to the one-element set automatically
+meets the conditions about symbols, since there are none. Assign false
+to variable zero and true to variable one. Their values are unequal
+in the source. In the target they are equal. The example explains why
+equality, although supplied by the logic rather than the signature,
+requires a separate condition on embeddings.
+-/
+
+def emptySignature : Signature where
+  Func := Empty
+  Rel := Empty
+  funcArity := Empty.elim
+  relArity := Empty.elim
+
+def emptyInterpretation (A : Type w) : Interpretation emptySignature A where
+  func f := nomatch f
+  rel r := nomatch r
+
+theorem collapse_changes_atomic_truth :
+    (Atomic.equal (.var 0) (.var 1)).eval (emptyInterpretation Unit) (fun _ => ()) ∧
+      ¬ (Atomic.equal (.var 0) (.var 1)).eval (emptyInterpretation Bool)
+        (fun i => i != 0) := by
+  constructor
+  · rfl
+  · intro h
+    change false = true at h
+    cases h
+
+/-!
+# Quantification in an arbitrary signature
+
+The preceding chapter tells us how to evaluate the expression $x\cdot x=x$
+once we know the value of $x$. A formula can also ask whether *every* value
+of $x$ has this property, or whether *some* value of $x$ violates it. The
+operations in the signature still determine how terms are evaluated. The
+quantifiers determine which assignments must be tested.
+
+We keep the graph chapter's indexing convention. Under a quantifier the
+chosen value occupies slot zero. Each old variable moves up by one slot.
+For instance, in the assertion that every element has a right inverse,
+the inverse is chosen by the inner existential quantifier and occupies
+slot zero. The element chosen by the outer universal quantifier occupies
+slot one inside that existential body. To write the assertion in a group
+signature, compare the product of slots one and zero with the identity
+constant. Interchanging the slots states the corresponding left-inverse
+condition.
+
+The code below uses total environments. These suffice for the invariance
+theorem, which takes an environment as a hypothesis. A later treatment of
+sentences can use an empty context to discuss closed truth directly.
+-/
+
+inductive LanguageFormula (L : Signature.{u, v}) where
+  | atom : Atomic L → LanguageFormula L
+  | neg : LanguageFormula L → LanguageFormula L
+  | conj : LanguageFormula L → LanguageFormula L → LanguageFormula L
+  | ex : LanguageFormula L → LanguageFormula L
+  | all : LanguageFormula L → LanguageFormula L
+
+def LanguageFormula.eval {L : Signature.{u, v}} {A : Type w}
+    (M : Interpretation L A) (s : Nat → A) : LanguageFormula L → Prop
+  | .atom p => p.eval M s
+  | .neg p => ¬ p.eval M s
+  | .conj p q => p.eval M s ∧ q.eval M s
+  | .ex p => ∃ x, p.eval M (extend s x)
+  | .all p => ∀ x, p.eval M (extend s x)
+
+/-!
+## Truth transported by an isomorphism
+
+An isomorphism is a bijection that respects the operations and preserves
+and reflects the named relations. Different presentations of the same
+structure can have different carriers. For instance, a set with a single
+distinguished element may be written using a mark on an actual set or
+using an abstract constant symbol. An isomorphism must carry the marked
+element to the interpretation of the constant. In general, every
+operation output and relation test must agree after transport.
+
+**Theorem.** A first-order formula has the same truth value at an
+assignment and at the assignment transported by an isomorphism.
+
+**Proof.** Induct on the formula, with the assignment arbitrary. Atoms
+use atomic invariance. Negation and conjunction apply the induction
+hypotheses to their immediate constituents.
+
+For an existential formula, a source witness maps to a target witness.
+In the other direction, surjectivity gives a preimage of the target
+witness. The induction hypothesis applies in either case because
+transporting an extended assignment agrees with extending the transported
+assignment by the image of the witness.
+
+For a universal formula, target truth implies source truth by testing
+the target formula at the image of an arbitrary source element. For the
+converse, lift each target element to a source element and apply the
+induction hypothesis. The two quantifier cases use the same identity
+for extended assignments.
+-/
+
+theorem LanguageFormula.eval_iff_of_isomorphism
+    {L : Signature.{u, v}} {A : Type w} {B : Type z}
+    {M : Interpretation L A} {N : Interpretation L B} (h : A → B)
+    (injective : ∀ {x y}, h x = h y → x = y)
+    (surjective : ∀ y, ∃ x, h x = y)
+    (preserves : ∀ f xs, h (M.func f xs) = N.func f (fun i => h (xs i)))
+    (relates : ∀ r xs, N.rel r (fun i => h (xs i)) ↔ M.rel r xs)
+    (s : Nat → A) (p : LanguageFormula L) :
+    p.eval N (fun i => h (s i)) ↔ p.eval M s := by
+  induction p generalizing s with
+  | atom p => exact Atomic.eval_iff h injective preserves relates s p
+  | neg p ih => exact not_congr (ih s)
+  | conj p q ihp ihq => exact and_congr (ihp s) (ihq s)
+  | ex p ih =>
+    change (∃ y, p.eval N (extend (fun i => h (s i)) y)) ↔
+      ∃ x, p.eval M (extend s x)
+    constructor
+    · rintro ⟨y, hy⟩
+      obtain ⟨x, rfl⟩ := surjective y
+      rw [← map_extend h s x] at hy
+      exact ⟨x, (ih (extend s x)).mp hy⟩
+    · rintro ⟨x, hx⟩
+      refine ⟨h x, ?_⟩
+      rw [← map_extend h s x]
+      exact (ih (extend s x)).mpr hx
+  | all p ih =>
+    change (∀ y, p.eval N (extend (fun i => h (s i)) y)) ↔
+      ∀ x, p.eval M (extend s x)
+    constructor
+    · intro ht x
+      have hx := ht (h x)
+      rw [← map_extend h s x] at hx
+      exact (ih (extend s x)).mp hx
+    · intro hs y
+      obtain ⟨x, rfl⟩ := surjective y
+      rw [← map_extend h s x]
+      exact (ih (extend s x)).mpr (hs x)
+
+/-!
+## Worked exercise: a sentence that counts to two
+
+**Exercise.** Construct a sentence using equality alone that distinguishes
+a singleton from a two-element set. Explain why the inclusion of a
+singleton into the two-element set preserves and reflects atomic formulas
+but fails to preserve and reflect all formulas.
+
+**Hint.** Use two existential quantifiers. Which index refers to the
+first witness in the body of the second quantifier?
+
+**Solution.** Ask for two unequal elements. After both choices, the most
+recent witness occupies slot zero and the first occupies slot one.
+Over the Booleans choose false and true. Over a singleton both witnesses
+are the unique element, so the inequality fails. The inclusion is
+injective, so it preserves and reflects equalities. The signature here
+has no operations or named relations, so there are no other atomic
+conditions on the inclusion. The new sentence uses neither of its
+original environment's values.
+-/
+
+def hasTwoElements : LanguageFormula emptySignature :=
+  .ex (.ex (.neg (.atom (.equal (.var 1) (.var 0)))))
+
+theorem hasTwoElements_bool (s : Nat → Bool) :
+    hasTwoElements.eval (emptyInterpretation Bool) s := by
+  refine ⟨false, true, ?_⟩
+  intro h
+  change false = true at h
+  cases h
+
+theorem not_hasTwoElements_unit (s : Nat → Unit) :
+    ¬ hasTwoElements.eval (emptyInterpretation Unit) s := by
+  rintro ⟨x, y, h⟩
+  change x ≠ y at h
+  cases x
+  cases y
+  exact h rfl
+
+theorem hasTwoElements_eval_iff {A : Type w} (s : Nat → A) :
+    hasTwoElements.eval (emptyInterpretation A) s ↔ ∃ x y : A, x ≠ y :=
+  Iff.rfl
+
+end MathBooks.ModelTheory
+

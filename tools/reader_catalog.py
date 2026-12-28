@@ -5,6 +5,10 @@ from pathlib import Path
 import re
 
 
+# Graduate books have their own curriculum entries and no undergraduate semester.
+GRADUATE_MODULES = {"ModelTheory": "F8-model-theory", "ModelTheoryCourse": "F8-model-theory/edition"}
+
+
 # The cover title and introduction are editorial. All navigational metadata
 # comes from the same material as the printed books and the Verso edition.
 _COVERS = {
@@ -264,6 +268,13 @@ def catalogue(root: Path) -> list[dict]:
     entries = _ENTRY.findall(readme)
     modules = [entry[1] for entry in entries]
     sources = {p.stem for p in (root / "MathBooks").glob("*.lean")} - {"Verification"}
+    for module, directory in GRADUATE_MODULES.items():
+        folder = root / "curriculum" / "05-graduate" / directory
+        if module not in sources or not all((folder / file).is_file() for file in (
+            "README.md", "ModelTheory.pdf", "ModelTheory.epub"
+        )):
+            raise ValueError(f"Incomplete graduate volume {module}")
+        sources.remove(module)
     if sorted(modules) != sorted(sources):
         raise ValueError("Each Lean volume needs exactly one linked README entry")
     if sources != _COVERS.keys():

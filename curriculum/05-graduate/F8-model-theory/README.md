@@ -1,5 +1,13 @@
 # Model Theory
 
+## Course and proof companion
+
+[450-page study edition](edition/ModelTheory.pdf) · [EPUB](edition/ModelTheory.epub) · [Standalone Lean](edition/ModelTheory.lean) · [Verso continuation](../../../MathBooks/ModelTheoryCourse.lean) · [Scope and verification](edition/)
+
+This edition adds a mathematical guide to 34 Mathlib modules, a self-contained Lean proof of graph compactness and worked exercises. The accompanying sources and their original licenses are identified separately.
+
+## Opening manuscript in development
+
 F8 in the graduate curriculum has a target of 450 print pages. This
 seven-chapter draft starts with relational embeddings and satisfaction
 for graphs. It develops the Tarski–Vaught test, finite elementary

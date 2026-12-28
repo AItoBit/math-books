@@ -1,0 +1,247 @@
+@@ Quotients | What survives identification?
+
+Suppose we want to do arithmetic while remembering only parity. Replacing 5 by 7 in a sum changes its value, yet the old and new sums have the same parity. Replacing 5 by 7 in the assertion that the input is below 6 changes a true statement into a false one. Thus the language matters even before we write a single axiom.
+
+An equivalence relation partitions a set M into classes. Write [a] for the class of a. To interpret an n-place function on classes, select one representative per coordinate, apply the original function and take the class of the answer. This prescription works precisely when equivalent inputs give equivalent outputs. A relation needs the corresponding invariance of its truth value. These two requirements, together with the original structure, form a Prestructure in the Lean development. Logical equality on the quotient means equality of classes.
+
+## The calculation behind the construction
+
+For any term t and assignment s, evaluating t on the classes of the assigned elements gives the class of its value in M. This is Term.realize_quotient_mk'. We prove it by induction on the expression tree. For a variable both instructions return the class of the same assigned element. Suppose the root applies a function f. By induction every child has value equal to the class of its original value. Use those original values as representatives. The definition of the quotient operation gives exactly the class of f applied to them. Compatibility ensures that this calculation is independent of the representatives. It also covers constants, whose input tuple is empty.
+
+For example, evaluating x times x plus y at the classes of 3 and 6 gives the class of 15. Using 5 and 2 gives the class of 27, the same answer.
+
+## Exercise
+
+Does the corresponding equivalence hold for every formula? As a hint, inspect an equality with two distinct inputs before considering quantifiers.
+
+Take the formula x = y and assign 3 and 5. It is false in the integers and true on the two classes. Invariance of the named relations therefore gives no general reflection theorem for formulas with equality. In the next construction equality of classes will instead measure agreement on a large set of coordinates.
+
+@@ Ultraproducts | Truth on a large set of coordinates
+
+Imagine selecting one structure from a family by pointing at a single index. A sentence is accepted when it holds there. We can keep the rules of this selection without naming a preferred point. An ultrafilter U on I is a collection of large subsets containing I, excluding the empty set, closed under finite intersections and supersets, and choosing exactly one of every set and its complement. The sets containing a fixed index give the original example.
+
+Take nonempty structures Mᵢ in one language. A representative is a function choosing one element of each Mᵢ. Identify representatives agreeing on a large set. Functions act coordinatewise. A relation holds when its set of true coordinates is large. Changing finitely many input representatives to equivalent ones preserves the answer because their agreement sets have large intersection. Here finiteness refers to the arity. Each representative may change at many indices.
+
+## Łoś's theorem
+
+Ultraproduct.sentence_realize says that a sentence holds in this quotient exactly when the indices where it holds form a large set. We prove the stronger assertion with parameters represented by functions. Terms evaluate coordinatewise by induction. Equalities then follow from the quotient relation and other atoms from its definition. Conjunction corresponds to intersection, and negation to taking complements. The ultrafilter rules give both directions of these steps.
+
+For an existential formula, a witness in the quotient has a representative. By induction its body holds on a large set, so the coordinatewise existential assertion holds there too. Conversely, on the large set where a witness exists, choose one at each index. Elsewhere choose any element, using nonemptiness. The resulting function gives a witness by the induction hypothesis. This step uses choice. Universal quantification follows by negation. With no free variables the assertion becomes the stated theorem.
+
+## Exercise
+
+Why would the cofinite filter on the natural numbers fail? Try a language with a constant c and a unary predicate P.
+
+Let each factor have one element and make P(c) true precisely at the even indices. Neither the even nor the odd set is cofinite. The proposed rule for atoms makes P(c) false, hence its negation true in the quotient. The coordinatewise truth set of that negation is the odd set, which the filter rejects. Closure under intersections alone cannot carry negation.
+
+@@ Skolem | Choosing enough witnesses
+
+In the rational order, retaining the elements 0 and 1 leaves their induced two-point order without a point strictly between them. Repairing this defect once adds a midpoint, which immediately creates two smaller intervals to repair. This suggests closing a set under operations that choose witnesses.
+
+For a formula φ with a distinguished variable y and n other positions, introduce an n-place function. At a tuple a it returns some b satisfying φ(a,b) whenever one exists. Otherwise it returns any element of the nonempty ambient structure M. These Skolem functions need not be definable in the original language. Our construction uses formulas of that original language throughout.
+
+## The downward Löwenheim–Skolem theorem
+
+Suppose κ is an infinite cardinal at least as large as the language and a specified subset A of M, and at most the cardinality of M. Then M contains an elementary substructure of size exactly κ containing A. The declaration exists_elementarySubstructure_card_eq records the cardinal comparisons with explicit universe changes.
+
+First add enough elements of M to A to obtain a set of size κ. At each successive stage adjoin the values on all available finite tuples of every original function and every new witness function. There are at most κ many formulas because they are finite strings in an alphabet of size at most κ. An infinite set of size κ has just κ many finite tuples. Thus each stage still has size κ, as does the union of the countably many stages.
+
+Every finite tuple from the union already occurs at a single stage, obtained by taking the largest of its finitely many entry stages. The next stage supplies all required function values and witnesses. The union therefore gives an original-language substructure satisfying the Tarski–Vaught test for elementarity. Its initial set supplies the lower bound on size.
+
+## Exercise
+
+A countable language is expanded by a distinct constant naming every real number in the real ordered field. Can the expansion have a countable elementary substructure? Inspect the nullary operations.
+
+Every substructure must contain the interpretation of each constant. It therefore contains every real number. The expanded language has uncountably many symbols, so the bound on the language rules out this misuse of the theorem. We next use fresh constants in the opposite direction, to force a model to grow.
+
+@@ Satisfiability | Putting finite promises together
+
+A theory is satisfiable if some nonempty structure satisfies all its sentences. Finite satisfiability asks for a model of each finite part, allowing a different model each time. For instance, require at least n distinct elements for each positive integer n. A finite selection has a finite model. A model of the entire list must be infinite.
+
+## Compactness
+
+Theory.isSatisfiable_iff_isFinitelySatisfiable asserts that these two conditions are equivalent. One direction uses the same model for every finite part. For the converse let I consist of the finite subsets F of the theory T. Choose a nonempty model M(F) of each F. For any finite E in I, the cone above E consists of those F containing E. Intersecting finitely many cones gives the cone above the union, so every such intersection is nonempty.
+
+Extend the filter generated by the cones to an ultrafilter. For clarity, the choice principle here is Zorn's lemma, which gives a maximal element in a nonempty partially ordered set when each chain has an upper bound. Apply it to proper filters extending our filter. The union along a nonempty chain is a proper filter. If a set is missing from a maximal filter, adjoining it must force an empty intersection with some member, so its complement belongs to the filter. This proves the required ultrafilter property.
+
+For each sentence σ of T, the indices satisfying it include the cone above the singleton containing σ. Łoś's theorem now gives σ in the ultraproduct. This single structure satisfies all of T.
+
+## Growing a model
+
+Given an infinite M, choose an infinite κ at least as large as M and its language. Name every element of M and take all true sentences with these names, its elementary diagram. Add κ new constants and require them pairwise distinct. Every finite part can be satisfied in M. In a model obtained by compactness the old names give an elementary embedding, since the diagram records every formula with parameters and every true negation. Apply the downward theorem retaining all names to obtain size exactly κ. This is the upward case of exists_elementaryEmbedding_card_eq.
+
+## Exercise
+
+Can a theory axiomatize precisely the finite nonempty structures in a fixed language? Try adding the opening list.
+
+Every finite part would still have a model because there are structures of arbitrarily large finite size. Compactness would produce an infinite model of the purported theory, a contradiction.
+
+@@ Equivalence | When formulas can replace one another
+
+In a dense linear order, the statement that some point lies strictly between x and y, in that order, is equivalent to x < y. In the integer order the pair 3 and 4 separates those two formulas. Their equivalence depends on which models we allow.
+
+For formulas with matching variable contexts, semantic implication over T means that in every nonempty model of T and at every assignment, truth of the first forces truth of the second. Equivalence means agreement of truth values throughout. Theory.iff_iff_imp_and_imp identifies this with implication in both directions. Indeed, fixing one model and assignment lets us take the two directions of the equivalence separately. Conversely the two implications at that same assignment assemble into the desired equivalence. If T has no model, every pair passes this test vacuously.
+
+## Changing the surrounding formula
+
+Suppose two formulas agree over T. Negating them preserves their agreement because the original truth values coincide. So does conjoining each with a fixed formula. Under a quantifier one must compare the bodies at each extended assignment. Agreement at all these assignments ensures that the same elements serve as witnesses, so the existential assertions agree as well.
+
+BoundedFormula.all_iff_not_ex_not provides a particularly useful replacement. A universal statement is equivalent to the negation of an existential counterexample. If the universal statement holds, any proposed counterexample contradicts its instance. Conversely, if there is no counterexample, fix an element. Failure of the body there would supply one, so by classical logic the body holds. The choice of element was arbitrary.
+
+## Exercise
+
+If a new variable does not occur in a formula, may we quantify it universally without changing the answer? Consider what an assignment to the new variable can affect.
+
+An unused position leaves the original evaluation unchanged. A true formula stays true for every extension. Conversely, choose an element of the nonempty model and specialize the universal statement there. This proves the original formula. In the indexed syntax of BoundedFormula.iff_all_liftAt, lifting the formula makes room for the unused position. If empty carriers were allowed, a universal quantifier over an empty carrier would turn even a false sentence into a true one.
+
+@@ Complexity | The direction in which truth travels
+
+What can we learn about a structure by embedding it into a larger one? In a graph consisting of a single isolated vertex, the assertion that every pair of vertices is nonadjacent holds. Add a second vertex joined to the first. The inclusion still identifies an induced subgraph, but the assertion has become false.
+
+A quantifier-free formula is a Boolean combination of atomic observations, allowing truth and falsity. Call a formula universal when it has a block of universal quantifiers followed by a quantifier-free part. Define existential formulas with an existential block instead. A block may be empty. More generally a formula is in prenex form when all its quantifiers occur at the front, possibly alternating.
+
+## A preservation theorem
+
+Let f embed M into N. Transport the parameters along f. Quantifier-free formulas agree in the two structures, universal formulas travel from N to M, and existential formulas travel from M to N. These are the three realize_embedding lemmas in IsQF, IsUniversal and IsExistential under BoundedFormula.
+
+To prove the first claim, a variable takes its assigned image, and function compatibility carries this result up every term tree. Equality of term values is preserved by a function and reflected by injectivity. Every named relation is preserved and reflected by the embedding condition. Boolean operations on agreeing truth values agree. For a universal block, take any tuple of M and apply the target assertion at its image. Reflect the quantifier-free assertion just proved. For an existential block, choose a tuple witnessing the assertion in M and carry it to N. This proves all three claims without surjectivity.
+
+## Exercise
+
+Can the formula saying that x has a neighbour be replaced by a quantifier-free formula over the theory of simple graphs? Test the inclusion from the first paragraph.
+
+At the original vertex the assertion is false before the extension and true afterward. A quantifier-free replacement would agree across the embedding, contradicting the example. Even if a formula can be put into prenex form, as BoundedFormula.iff_toPrenex guarantees over a theory, its prefix can carry indispensable information. We now collect all observations about a tuple, with no bound on the prefix.
+
+@@ Types | Which descriptions can a tuple realize?
+
+Choose two points in a linear order. The facts that the first lies below the second and that another point lies between them describe part of their situation. A complete type records the answers to every first-order question about the chosen tuple, including questions with arbitrarily many quantifiers.
+
+To make this precise, introduce a constant for each position of the tuple. A complete type over a theory T is a satisfiable set of sentences in this enlarged language that contains the translated axioms of T and decides every sentence by including it or its negation. It cannot include both because it has a model. In a particular model of T, interpret the new constants as a tuple a. All sentences true under this interpretation form its type, written typeOf in the formalization.
+
+## Existence and omission
+
+Theory.exists_modelType_is_realized_in states that every complete type p is the type of a tuple in some model of T. Take a model of the expanded theory p, which exists by satisfiability. Forget the extra constants, retaining their values in a tuple a. The remaining structure satisfies T because p includes its translated axioms. Every sentence of p holds at a. If a sentence is absent from p, its negation belongs to p and holds at a. Hence exactly the sentences of p hold. This proves equality of the two types.
+
+A specified model may omit a type. A model is called κ-saturated if it realizes every complete one-variable type over each subset of its universe of size below κ. Here a type over a subset uses names for that subset and all truths of the model with those names as background theory.
+
+## Exercise
+
+Name every natural number in the usual order of the natural numbers. Can one consistently ask for a point above all those names? Try a finite portion first.
+
+Introduce one more constant c. Any finite list of requirements n < c can be met by choosing c beyond the greatest listed number, or zero for an empty list. Together with the full background theory these constraints are finitely satisfiable. Compactness produces a model. All its true sentences with c form a complete type omitted in the original structure, since each natural number has its own name. Every finite observation may succeed while the whole description remains unrealized there.
+
+@@ Topology.Types | A space whose points are descriptions
+
+How can two complete types be close? We may ask them a finite list of questions and compare their answers. In a linear order, types agreeing that x < y can still disagree about the existence of a point between them. Adding that question refines the observation.
+
+Fix the background theory and variables. For a sentence φ in the language with names for these variables, write U(φ) for the types containing it. Declare a set open when it is a union of these basic sets. This defines a topology. Truth covers the whole space and a conjunction expresses an intersection of two basic sets, so intersections of finitely many opens are open. The complement of U(φ) is U(¬φ) because every type decides φ. Thus U(φ) is clopen, meaning simultaneously open and closed. This is isClopen_typesWith. Distinct types disagree on a sentence and hence have disjoint open neighbourhoods.
+
+## Why the space is compact
+
+Compactness of a space means every open cover admits a finite subcover. First take a cover by sets U(φ). Suppose no finite subfamily covers. For each finite list of the covering sentences there is a type containing all their negations. A model realizing this type satisfies the background theory and these finitely many negations.
+
+By first-order compactness, one expanded model satisfies the background theory and every such negation. The type of the named tuple misses the entire proposed cover. This contradiction proves the claim for basic opens. For any open cover, replace each of its members by all basic opens contained in it. A finite subcover of the refinement yields a finite subcover of the original by choosing one containing member for each selected basic open. The CompactSpace instance establishes this result by the equivalent ultrafilter criterion.
+
+## Exercise
+
+Show that a clopen subset can always be described by a single sentence. As a hint, cover the subset by basic opens and include its complement in the cover of the space.
+
+Compactness selects finitely many basic opens and possibly the complement. Discard the complement. The chosen basic opens still cover the subset and lie inside it. Disjoin their sentences. A complete type contains the disjunction exactly when it contains some disjunct, as one sees by realizing the type. For an empty union use a contradiction.
+
+@@ DirectLimit | Assembling a structure in stages
+
+Start with the orders on the first n natural numbers, each included in the next. Their union is the natural order. What if the stages are abstract copies with embeddings between them, so that the same point appears under different names?
+
+Use a nonempty directed preorder of indices. A preorder is reflexive and transitive, and directed means any two indices have a common upper bound. It follows by induction that any finite list of indices has an upper bound. A directed system specifies a structure at each index and embeddings from earlier to later stages. The maps at equal indices are identities, and going through an intermediate stage agrees with going directly.
+
+Represent a point by a stage and an element there. Identify two representatives if their images agree at a common later stage. This is transitive because the two comparison stages themselves have a common upper bound. To evaluate a function or test a relation, move the finite input tuple to one stage. Any two possible choices agree after passing to an upper bound by compatibility of the embeddings. Reflection of relations guarantees the same truth value already held at either chosen stage. The quotient constructed in this way is the direct limit.
+
+## Where the generators live
+
+DirectLimit.exists_fg_substructure_in_Sigma states that every finitely generated substructure of the limit is the image of a substructure of some one stage. Choose a finite generating set. Select a representative for each generator and bring these representatives to a common stage. For no generators, take any stage. Generate a substructure there from the chosen elements. Its image contains all the generators and is a substructure, so it contains their closure. Conversely each element of the stage closure is obtained by applying a term to the chosen elements. The canonical embedding commutes with term evaluation, so this image lies in the closure in the limit. Both inclusions follow.
+
+## Exercise
+
+Can one drop finite generation from this result? Return to the first example and remember that its language has no function symbols.
+
+The whole natural order is a substructure of its own limit, yet no finite stage can contain an infinite copy. Each individual element has a representative at some stage. There is no single stage that works simultaneously for all the elements.
+
+@@ PartialEquiv | Extending a match one request at a time
+
+A finite match between two copies of the rational order might send 0 to 5 and 1 to 9. If we want to include the point 1/2 next, any rational strictly between 5 and 9 will do. If instead we want 6 to appear in the range, we must find an unused source point between 0 and 1. These requests run in opposite directions.
+
+A partial equivalence from M to N is an isomorphism between a substructure of M and a substructure of N. We order these matches by extension, requiring every old value to remain fixed. A match is finitely generated when its domain is finitely generated, equivalently when its range is. The extension property from M to N says that any such match can be enlarged to include a prescribed element of M while keeping finite generation.
+
+## The back-and-forth argument
+
+The declaration equiv_between_cg starts with countably generated structures M and N, a finitely generated partial equivalence g and the extension property in both directions. It concludes that some isomorphism of the whole structures extends g.
+
+Take countable generating sets for M and N. Assign every generator a turn in a single schedule, indicating which structure it belongs to. Begin with g. For a source request, enlarge the current match by the forward property. For a target request, invert the match, apply the reverse property and invert back. Leave the match unchanged on unused turns.
+
+The union is a function because later stages retain earlier answers. Any finite tuple in its domain occurs at one stage. That stage proves injectivity on pairs, closure under functions and agreement on relations. The same argument for the inverses gives the inverse function on the union of the ranges. Domain and range now contain their respective generating sets, so both are the whole structures. Every stage extended g, hence the final isomorphism does too.
+
+## Exercise
+
+Why bother with requests on the right? Consider the partial matches on the natural order sending the first n numbers to their successors.
+
+Each finite map is an order isomorphism onto its range. Their union covers the entire domain and misses zero in the range. Covering the left alone provides an embedding and gives no reason for surjectivity. This example illustrates the failure of a schedule, without assuming the natural order has the two extension properties.
+
+@@ Fraisse | Reconstructing a structure from its age
+
+Every finite linear order embeds into the rational order. The same is true for the natural order. Yet these two countable orders disagree about the existence of a first point. A catalogue of finite patterns needs an additional condition to recover the ambient object.
+
+The age of M consists of the finitely generated structures admitting an embedding into M. An ultrahomogeneous structure is one in which every embedding of a finitely generated substructure back into the ambient structure extends to an automorphism, an isomorphism of that structure with itself. The natural order fails this condition. Sending the singleton 0 to the singleton 1 preserves order on that singleton, but an automorphism must preserve the least element.
+
+A Fraïssé class consists of finitely generated structures and is nonempty and countable up to isomorphism. It is closed under finitely generated substructures and their isomorphic copies. Any two members embed into a third, and embeddings from one common member can be amalgamated, meaning the two larger structures embed into another member with both maps agreeing on the common part.
+
+## The uniqueness argument
+
+In a language with at most countably many function symbols, a countable ultrahomogeneous structure with age K is a Fraïssé limit of K. The declaration IsFraisseLimit.nonempty_equiv asserts that any two such limits M and N are isomorphic.
+
+Suppose a finitely generated partial equivalence has already been chosen. Enlarge its domain by generating a substructure from that domain and one new element. This remains finitely generated and hence embeds into N by equality of ages. The new embedding may disagree with the old match. On the image of the old domain, undo the new embedding and apply the old match. This correction is an embedding into N from a finitely generated substructure. Extend it to an automorphism by ultrahomogeneity. Postcomposing with the automorphism repairs the disagreement. Interchanging the structures gives the reverse extension property.
+
+For the starting match embed the substructure of M generated by the empty set into N, again using equality of ages. Countability now lets us apply the back-and-forth argument.
+
+## Exercise
+
+Must the resulting isomorphism be unique? Try a countably infinite set in the language with no symbols.
+
+Any finite partial bijection extends by pairing the remaining countably infinite complements. This set is ultrahomogeneous. Both the identity and a permutation exchanging two distinct elements are automorphisms. Uniqueness here concerns the isomorphism class.
+
+@@ Order | Dense orders and the removal of quantifiers
+
+Between any two distinct rationals lies their midpoint. Given a rational, subtracting or adding one produces a smaller or larger rational. These observations verify the extra axioms of DLO, the theory of dense linear orders without endpoints. The language has only the relation ≤. We write x < y for x ≤ y together with x ≠ y. Density demands an intermediate point for every strictly increasing pair.
+
+## Countable categoricity and completeness
+
+Any two countably infinite models of DLO are isomorphic. This is aleph0_categorical_dlo. To extend a finite order match, consider a new source point. Its finitely many matched predecessors have a greatest one if any exist. Likewise its matched successors have a least one if any exist. In the target, choose a point between the images of these two bounds by density. With one bound use the absence of endpoints, and with neither choose any point. This preserves every comparison. The same construction works in reverse. Start with the empty match and apply back-and-forth.
+
+The declaration dlo_isComplete says the satisfiable theory decides every sentence. Every nonempty model is infinite because it has no greatest point. The downward theorem yields a countably infinite elementary substructure of each model. These substructures are isomorphic by the preceding paragraph, so every two models agree on sentences. The rational order supplies existence.
+
+## A further consequence in prose
+
+A theory eliminates quantifiers when every formula agrees over that theory with a quantifier-free formula. For DLO, replace universal quantifiers using negation and handle an innermost existential. By splitting each comparison into the possibilities less, equal or greater, write its body as a finite disjunction of conjunctions of strict comparisons and equalities. Distribute the existential over this disjunction. In each conjunction discard tautologies and reject contradictions such as x < x. If an equality fixes x, substitute that value. Otherwise keep the conditions independent of x and demand that every lower bound for x be strictly below every upper bound. The same finite-bounds argument proves this condition necessary and sufficient. Repeating removes the entire prefix. The two named formal results above concern categoricity and completeness.
+
+## Exercise
+
+Eliminate x from the demand a < x < b and x ≠ c. Try producing two possible witnesses.
+
+The answer is a < b. Choose d between a and b, then e between a and d. At most one of these distinct choices equals c. Conversely any witness implies a < b by transitivity.
+
+@@ Graph | Which structures are simple graphs?
+
+The four-cycle can be described by its vertices 0, 1, 2, 3 and an adjacency rule. Connect successive vertices and connect 3 back to 0. Read every connection in both directions. A walk may return to its starting point, even though no single edge connects a point to itself.
+
+Take a language with one binary symbol E and no function symbols. A structure chooses a carrier V and interprets E by an arbitrary collection of ordered pairs. Such a collection could represent a directed network with loops. To specify a simple graph, require that E(x,x) never holds and that E(x,y) implies E(y,x) for all x and y. We call these two requirements irreflexivity and symmetry.
+
+## From a theory back to a graph
+
+Theory.simpleGraph_model_iff states that a structure models the simple graph theory precisely when its interpreted relation is irreflexive and symmetric. A model must satisfy each of the two sentences. Evaluating their universal quantifiers at every vertex or pair of vertices gives the two properties. Conversely the properties verify both sentences at all assignments, and these exhaust the axioms.
+
+There is also a useful round trip. The declaration structure_simpleGraphOfStructure says that turning such a model into a simple graph and interpreting that graph as a structure gives the original structure on V. Indeed, a graph edge is defined by testing E on its two endpoints. Interpreting this edge relation again at a two-entry tuple tests E at the first and second entries of that tuple. These entries reconstruct the tuple exactly. This accounts for every relation symbol, and there are no function interpretations to compare. The reverse round trip is SimpleGraph.simpleGraphOfStructure.
+
+## Exercise
+
+Is simple graph theory complete? As a hint, test a sentence that could distinguish two graphs on the same two vertices.
+
+Take one graph with no edges and another with a single undirected edge. Both satisfy the two axioms. The sentence asserting that some two vertices are adjacent is false in the first and true in the second. Thus the theory is satisfiable but incomplete. In contrast to the dense orders, the basic incidence rules leave room for models disagreeing on even a very short sentence. Adding a symbol or an axiom changes which observations can be made or which answers are possible.

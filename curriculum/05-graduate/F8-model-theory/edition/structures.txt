@@ -1,0 +1,197 @@
+@@ Basic | What a language can observe
+
+Suppose a clock has three positions numbered 0, 1 and 2. Its hand moves one position clockwise at each tick. A rotation by one position respects the motion perfectly. Would you still accept that rotation as a symmetry if the clock had a mark at midnight?
+
+A first-order language L specifies function symbols and relation symbols, each with an arity, the number of inputs it takes. An L-structure M supplies a set, called its carrier, and interprets every n-ary function symbol as a map from ordered n-tuples to the carrier. Each n-ary relation symbol picks out a set of such tuples. A function symbol of arity zero is a constant. There is exactly one empty tuple, so interpreting a constant requires choosing an element. Even if our convention permits empty carriers, a constant rules one out.
+
+Give the clock a unary function s for the tick. A homomorphism h respects each function, so h(s(x)) = s(h(x)) on this clock. For relations it sends every true instance to a true instance. An embedding is injective and also reflects relations. A bijective embedding is an isomorphism. An isomorphism from a structure to itself is an automorphism.
+
+## The effect of naming midnight
+
+Every homomorphism sends the interpretation of a constant to the interpretation of the same symbol in the target. Apply the function law to the empty tuple. Applying h to its entries leaves that tuple unchanged, so the law gives precisely the required equality. This is the argument of HomClass.map_constants. Thus the one-step rotation is an automorphism of the unmarked clock but fails as soon as a constant names position 0.
+
+Exercise. Determine all endomorphisms, meaning homomorphisms from the clock to itself, before and after marking midnight.
+
+Hint. Choose the image of 0 first.
+
+Solution. If h(0) = a, the function law forces h(1) = s(a) and h(2) = s(s(a)). The last tick works because three ticks return any a to itself. The three choices of a give exactly the three rotations. With midnight marked, only a = 0 remains. We changed no position or tick. We changed the language.
+
+@@ LanguageMap | Forgetting a name and adding it back
+
+When the mark disappears, what becomes of the underlying clock? Forgetting a constant retains every position, including the one that used to bear the mark. This operation changes the information carried by the structure while leaving its carrier intact.
+
+A language map from L to K sends each function symbol to a function symbol of the same arity and each relation symbol to a relation symbol of the same arity. Given a K-structure, interpret each L-symbol by its image. This gives an L-structure called the reduct along the map. Notice the reversal of direction. Symbols move from L to K, while the resulting operation on structures goes from K to L.
+
+If L sits inside K, a K-structure whose reduct is a given L-structure M is called an expansion of M. For each a in a set A of elements of M we may introduce a distinct constant c(a) and interpret it as a. We can now ask questions about named elements without adding any new points to M.
+
+## Consistent renaming
+
+Take two sets of labels I and J, a map f from I to J, and interpretations u and v of the respective labels in M. Suppose v(f(i)) = u(i) for every i. Then reducing the J-labelled structure along f gives the original I-labelled structure in the language of those constants. Indeed, its symbol for i receives the value v(f(i)). By hypothesis this is u(i), and these constants exhaust the symbols. This is the compatibility expressed by constantsOnMap_isExpansionOn.
+
+Exercise. The first language has two constants d and e. The second has just c. Send both d and e to c. Can every interpretation of d and e on a two-point carrier arise by reduction?
+
+Hint. Write down the value of the single target constant.
+
+Solution. If c denotes a, the reduct assigns a to both d and e. Conversely any equal pair of values arises by choosing their common value for c. Different symbols need not denote different elements. To require distinctness we need a sentence such as d ≠ e, and that requires a precise account of syntax.
+
+@@ Syntax | Building expressions without looking at a model
+
+Does s(s(x)) equal x? On a two-position clock it does. On our three-position clock it does not. Yet the expression s(s(x)) looks exactly the same in both questions. Let us first study the expression as a finite tree.
+
+A term is either a variable or a function symbol applied to an ordered family of terms of the required arity. A constant has no children. An atomic formula compares two terms for equality or applies a relation symbol to terms. From atoms and falsehood we may form implications and universally quantified formulas. In classical logic these suffice. For example, negation means implication to falsehood, and asserting that some x satisfies P means denying that every x fails P.
+
+A free occurrence of a variable receives its value from an external assignment. A bound occurrence receives its value from a quantifier. A sentence has no free variables. A theory is a set of sentences. The expression saying that every x satisfies s(s(x)) = x is a sentence, whereas s(s(x)) = x alone still awaits a value for x.
+
+## Two changes of labels
+
+Let f send variables of one alphabet to a second, and let g send the second alphabet to a third. Relabelling a term by f and then g gives exactly the term obtained by relabelling once by their composite. For a variable x both procedures give g(f(x)). At a function node both retain the same symbol. The induction hypothesis identifies each pair of corresponding children, hence the whole trees agree. This is Term.relabel_relabel.
+
+Exercise. Let t be p(x,y) for a binary function symbol p. Send both variables to z, then send z to w. Can any second relabelling recover the original pattern of two distinct variables?
+
+Hint. Follow both leaves separately.
+
+Solution. The intermediate tree is p(z,z), and the final tree is p(w,w). Every relabelling sends identical labels to identical labels, so no second relabelling separates them. Injectivity was unnecessary for the composition law. It matters when we try to undo a change. Evaluation gives another way to see the information lost by identifying the two leaves.
+
+@@ Semantics | From a tree to a truth value
+
+Take the natural numbers with the usual addition and successor operations. At an assignment with x = 2 and y = 5, the term s(x) + y evaluates to 8. Replacing x by the term y + y before evaluating changes the answer to 16. We could obtain the same answer by leaving the expression untouched and temporarily assigning 10 to x.
+
+An assignment gives each free variable an element of the carrier. Evaluate a variable by consulting the assignment. Evaluate a function node by applying the interpreted function to the values of its children. An equality is true if the resulting values coincide. A relation is true if the resulting tuple belongs to its interpretation. The logical connectives act on truth values. A universal quantifier tests its body at every possible value of the bound variable. A structure models a theory if every sentence of the theory is true in it.
+
+## Substitution before or after evaluation
+
+Suppose σ assigns a replacement term to every variable. To evaluate a term t after simultaneous substitution, one can instead evaluate t under the assignment sending x to the value of σ(x) under the old assignment. For a variable this is the definition. For a function application, induction gives the same input in each argument position, so the interpreted function gives the same output. The formal statement is Term.realize_subst.
+
+The general library stores free and bound variables separately. Its universal quantifier appends a value to a finite tuple of bound values. The introductory graph language placed the newest value first. The two conventions agree on the mathematical rule once one translates the indices.
+
+Exercise. Simultaneously replace x by y and y by s(x) in s(x) + y. What is the value at the original assignment?
+
+Hint. Evaluate both replacements in the old environment.
+
+Solution. The new input pair is (5,3). Thus the term has value 6 + 3 = 9. Substituting a second time inside an already inserted term would change the problem. The distinction matters whenever we implement operations on syntax. To count the objects on which these operations act, it helps to give each tree a finite written form.
+
+@@ Encoding | Counting the possible questions
+
+How many terms can we write using a countable alphabet? A tree may be arbitrarily deep, and different nodes may have different numbers of children. Nevertheless, finite lists suffice to record all the information.
+
+Write the root first, then the children in order, using the same rule recursively. Distinguish variable tokens from function tokens and record the arity of each function. For binary p, unary s and constant c, the term p(s(x),c) has the four-token description p s x c. No commas are needed because the arities identify the end of each child.
+
+## Why the code determines its term
+
+Read the tokens from right to left with a list of completed trees. A variable goes at the front of the list. For a function of arity n, take the first n trees in order, join them under the function symbol and put the result at the front. On the example, c and x produce the list (x,c). The token s turns this into (s(x),c), and p gives the original tree.
+
+For every term t and every initial list of completed trees, reading the code of t adds exactly t to the front. A variable does this immediately. For a function, the children are encountered from last to first. By induction each goes at the front, leaving all the children in their original order ahead of the initial list. The parent consumes exactly those children. Starting with an empty list therefore recovers the term, proving injectivity as in Term.listEncode_injective.
+
+Exercise. Assuming countably many variables and countably many function symbols in total, show that the terms form an at most countable set.
+
+Hint. Separate lists by length. A countable set is one whose elements can be assigned distinct natural numbers.
+
+Solution. For fixed length n, a list is an n-tuple of tokens. Finite products of countable sets are countable, by repeatedly pairing natural numbers along diagonals of equal sum. The union over lengths is countable by pairing the length with the tuple number. Injectivity now gives the bound. The same count controls how many elements a countable family can generate inside a structure.
+
+@@ Substructures | Closing a set under the available operations
+
+Inside the integers with addition and a constant 0, start with the element 2. Repeated addition gives 4, 6 and all larger positive even integers. Can we obtain −2? The answer depends on whether negation is available as an operation. The ambient set alone does not decide what the starting element generates.
+
+A substructure has a carrier contained in the original carrier, closed under every function and containing all named constants. Relations on it are the restrictions of the original relations. For a set A, its generated substructure, written cl(A), is the intersection of the substructures containing A. The ambient structure is one candidate. If a tuple belongs to every candidate, the value of any function on that tuple belongs to every candidate as well. Thus the intersection really is a substructure.
+
+## A membership test by terms
+
+An element belongs to cl(A) precisely when some term with variables drawn from A evaluates to it, assigning each such variable its own value. This is Substructure.mem_closure_iff_exists_term.
+
+To prove one direction, take all possible values of those terms. They include A by using single variables. They include every constant by using its term. Applying a function to finitely many such values simply joins the corresponding terms under a new root. Thus the set of values is a substructure containing A and includes cl(A). Conversely every substructure containing A contains every term value, by induction on the term. Intersecting gives the other inclusion.
+
+Exercise. Compute cl({2}) in the initial language and then in the language with unary negation added.
+
+Hint. Propose a closed set for the upper bound. Produce terms for the lower bound.
+
+Solution. In the first language the nonnegative even integers form a closed set containing 2. Every positive even integer is a finite sum of copies of 2, and zero is named. In the second language all even integers form a closed set. Negating the positive values supplies every missing negative one. Both answers are infinite, although the generating set has a single member. This distinction will matter when comparing structures by the amount of information required to specify a map.
+
+@@ FinitelyGenerated | How many choices determine a map?
+
+Give the integers their operations of addition and negation and the constant 0. How many homomorphisms from this structure to itself are there? The image of 1 determines every positive integer by repeated addition, every negative integer by negation, and zero by the constant rule. Conversely multiplication by any fixed integer respects those operations. The homomorphisms are therefore indexed by the integers.
+
+A structure is finitely generated if it is the closure of a finite set. More generally, a substructure is finitely generated if it is the closure of a finite set in its ambient structure. With no function symbols, including no constants, every subset is already closed. In this purely relational case finite generation and finiteness coincide. The integer example shows exactly why the qualification matters.
+
+## Counting maps by restriction
+
+If M is finitely generated and N has a countable carrier, there are at most countably many homomorphisms from M to N. Fix a finite generating set A of M. Two homomorphisms agreeing on A agree on the value of every term in A. Indeed, the variable case is agreement on A, and at a function node the two maps commute with the same target operation on the same inputs. Every element is such a term value, so the maps agree everywhere.
+
+Consequently restriction to A embeds the set of homomorphisms into the set of functions from A to N. This last set is a finite product of countable sets, hence countable. This proves the result named Structure.FG.countable_hom.
+
+Exercise. Must every choice of images for the generators give a homomorphism? Consider the group of two elements under addition modulo two, with generator a, and the integers under addition.
+
+Hint. Examine the equality a + a = 0.
+
+Solution. If the image of a is k, then k + k = 0 in the integers. Thus k = 0, and the constant zero map works. Restriction to generators is injective but need not be surjective. Equations already constrain possible images. We next ask what happens when every formula, including those with quantifiers, must be respected.
+
+@@ ElementaryMaps | Recording the truth about a tuple
+
+The inclusion of the integers into the rationals respects addition, negation and zero. It even reflects equality. Yet the question whether an element can be written as twice another element has a different answer at the parameter 1. In the rationals, one half works. In the integers no witness exists.
+
+An elementary embedding e from M to N preserves and reflects the truth of every first-order formula at every tuple of parameters from M. In particular it is injective. If e(a) = e(b), reflect the formula asserting equality of its two inputs to get a = b. Applying the same reasoning to the formula asserting that the last input is the function value of the others shows that e commutes with every function. Relation atoms give preservation and reflection of relations.
+
+## A structure described by sentences
+
+Name each a in M with a constant c(a). The elementary diagram of M consists of every sentence true in this expanded structure. Suppose N interprets the expanded language and satisfies this diagram. Then sending each a to the interpretation of c(a) in N gives an elementary embedding into the reduct of N. This is the construction ElementaryEmbedding.ofModelsElementaryDiagram.
+
+Indeed, take a formula and a tuple from M. Substitute the names of the tuple for its free variables. If the resulting sentence holds in M, it belongs to the diagram and hence holds in N. If it fails in M, its negation belongs to the diagram and hence holds in N. The substitution rule converts both conclusions into statements about the image tuple. Together they give exactly the required equivalence.
+
+Exercise. Expand the rationals by naming every integer with its usual value. Does this expansion satisfy the elementary diagram of the integers in our language?
+
+Hint. The name of 1 is available even though the original language had only the constant 0.
+
+Solution. The sentence denying the existence of x with x + x = c(1) belongs to the diagram. It fails in the expansion of the rationals. The set of parameters we allow can thus affect which questions we can ask about a particular element.
+
+@@ Definability | Which sets can a formula pick out?
+
+On the rational line with its usual strict order, the formula a < x and x < b defines an open interval once we choose its endpoints. Could a formula in the order language pick out the interval from 0 to 1 without any named points?
+
+A set of tuples is definable over A if a single formula using parameters from A is true of exactly those tuples. A parameter is an element made available by a constant naming it. When A is empty we say the definition is parameter-free. Conjunction defines intersections, negation defines complements, and existential quantification defines projections that forget a coordinate.
+
+For example, in the integers with addition, project the pairs satisfying x = y + y onto their first coordinate. The result consists precisely of the even integers. No particular integer has been named. The formula uses an operation already present in the language.
+
+## A finite supply of parameters suffices
+
+A set is definable over A if and only if it is definable over some finite subset of A. In one direction, collect the parameter names occurring in a defining formula. Its tree has finitely many nodes, each carrying only finitely many symbols. Keeping those names leaves the evaluation unchanged at every tuple. Conversely every formula allowed over a subset of A is allowed over A. This proves Set.definable_iff_finitely_definable.
+
+Exercise. Return to the rational line. Show that every parameter-free definable set of individual points is either empty or the entire line.
+
+Hint. To send a chosen rational a to another rational b, translate by the difference b − a.
+
+Solution. The translation is a bijection preserving and reflecting strict order. Isomorphism invariance therefore preserves the truth of every parameter-free formula under translation. If a belongs to the set, then so does any b. In particular the interval from 0 to 1 has no such definition. Once its endpoints are named, translations moving them cease to be automorphisms of the expansion. The connection between parameters and allowed witnesses now gives a practical test for elementary substructures.
+
+@@ ElementarySubstructures | Meeting every definable demand
+
+Inside the ordered rationals, the integers form a substructure because the language contains only a relation. Consider the interval between 0 and 1. It has a rational point and no integer point. This one interval detects why the inclusion fails to be elementary.
+
+A substructure S of M is elementary if its inclusion is an elementary embedding. Say that a subset A meets the definable sets over A if every nonempty subset of M defined by a formula in one free variable with parameters in A contains some member of A. At first sight this condition says nothing about functions. In fact it forces closure under all of them.
+
+## From a subset to an elementary substructure
+
+Suppose A has the meeting property. Each term value t(a) at a tuple from A is the unique solution of x = t(a). Its singleton is definable over A and nonempty, hence its sole point belongs to A. The description of generated substructures by terms now gives cl(A) = A. This is MeetsDefinable.closure_eq_self.
+
+For any formula with parameters in A, if an existential quantifier succeeds in M, its possible witnesses form a nonempty definable set. One of them belongs to A. By the witness test, A is elementary. To see the critical induction step, that chosen witness satisfies the body in M and therefore in A by induction. In the opposite direction a witness in A still works in M by the same induction. Conversely, if A is elementary, reflecting an existential sentence with parameters produces the required witness. This proves the criterion in both directions.
+
+Exercise. Let M be an infinite set in the language of equality alone. Show that every infinite subset A is elementary.
+
+Hint. Look at the finitely many parameters in one defining formula.
+
+Solution. If a witness is a parameter, it is already in A. Otherwise choose a member of A outside the finite parameter list. Interchanging it with the witness fixes the parameters and preserves equality. By isomorphism invariance it carries the witness to another witness. The meeting property follows. We can now construct smaller models and compare them while keeping track of the theory each satisfies.
+
+@@ Bundled | Keeping a model and its theory together
+
+A three-position clock serves as a model of the sentence saying that three ticks return every point to its starting position. It also models the stronger theory obtained by requiring that no point be fixed by a single tick. When we forget the second requirement, does anything about the clock itself need to change?
+
+A model of a theory T is a structure in which every sentence of T holds. For the following constructions we use nonempty models. A bundled model packages the carrier, the interpretations of symbols, the proof that the structure models T, and a guarantee that the carrier is nonempty. Mathlib calls the resulting type Theory.ModelType. This convention matters for languages without constants. The sentence asserting the existence of a point follows automatically for these bundled models.
+
+## Changing the assumptions
+
+Suppose S is a subset of T. Every bundled model of T gives a bundled model of S with exactly the same carrier and interpretations. To check a sentence of S, use the inclusion to regard it as a sentence of T and invoke the given model property. Nonemptiness is unchanged. This construction is ModelType.subtheoryModel. In particular, the original structure continues to satisfy T after we use it as a model of S.
+
+Contrast this operation with taking a reduct. When we discard axioms, the language stays fixed. When we discard symbols, some of the old sentences may no longer be available at all.
+
+Exercise. Write S for the three-tick axiom and T for the two clock axioms together. Give a nonempty model of S that cannot be used as a model of T without changing its interpretation. Can changing the tick on the same carrier help in your example?
+
+Hint. Consider the smallest allowed carrier.
+
+Solution. On a singleton the only possible tick fixes the unique point. Three ticks also fix it, so S holds. The second axiom of T fails, and there is no other tick to try. Passing to a weaker theory can enlarge the collection of available models. We are ready to ask when a collection of requirements admits any model at all.

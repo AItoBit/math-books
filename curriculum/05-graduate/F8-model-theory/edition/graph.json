@@ -1,0 +1,647 @@
+{
+  "goal": "Inventory",
+  "nodes": [
+    {
+      "id": "MathBooks.ModelTheory.quantifierFree_iff",
+      "name": "MathBooks.ModelTheory.quantifierFree_iff",
+      "claim": "theorem quantifierFree_iff {Var : Type w} {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H) (s : Var → G.Carrier) (p : Formula Var) : p.eval H (fun x => f.map (s x)) ↔ p.eval G s",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.source_has_no_successor",
+      "name": "MathBooks.ModelTheory.source_has_no_successor",
+      "claim": "theorem source_has_no_successor : ¬ ∃ y, isolated.edge () y",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.image_has_successor",
+      "name": "MathBooks.ModelTheory.image_has_successor",
+      "claim": "theorem image_has_successor : ∃ y, arrow.edge (isolatedIntoArrow.map ()) y",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.exists_forward",
+      "name": "MathBooks.ModelTheory.exists_forward",
+      "claim": "theorem exists_forward {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H) (p : Formula Unit) : (∃ x : G.Carrier, p.eval G (fun _ => x)) → ∃ y : H.Carrier, p.eval H (fun _ => y)",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.quantifierFree_iff"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.exists_iff_of_surjective",
+      "name": "MathBooks.ModelTheory.exists_iff_of_surjective",
+      "claim": "theorem exists_iff_of_surjective {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H) (surj : ∀ y, ∃ x, f.map x = y) (p : Formula Unit) : (∃ y : H.Carrier, p.eval H (fun _ => y)) ↔ ∃ x : G.Carrier, p.eval G (fun _ => x)",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.quantifierFree_iff",
+        "MathBooks.ModelTheory.exists_forward"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.map_extend",
+      "name": "MathBooks.ModelTheory.map_extend",
+      "claim": "theorem map_extend {A : Type u} {B : Type v} (f : A → B) (s : Nat → A) (x : A) : (fun i => f (extend s x i)) = extend (fun i => f (s i)) (f x)",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.firstOrder_iff_of_surjective",
+      "name": "MathBooks.ModelTheory.firstOrder_iff_of_surjective",
+      "claim": "theorem firstOrder_iff_of_surjective {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H) (surj : ∀ y, ∃ x, f.map x = y) (s : Nat → G.Carrier) (p : FirstOrder) : p.eval H (fun i => f.map (s i)) ↔ p.eval G s",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.map_extend"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Embedding.isElementary_of_surjective",
+      "name": "MathBooks.ModelTheory.Embedding.isElementary_of_surjective",
+      "claim": "theorem Embedding.isElementary_of_surjective {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H) (surj : ∀ y, ∃ x, f.map x = y) : f.IsElementary",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.firstOrder_iff_of_surjective"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.isolatedIntoArrow_not_elementary",
+      "name": "MathBooks.ModelTheory.isolatedIntoArrow_not_elementary",
+      "claim": "theorem isolatedIntoArrow_not_elementary : ¬ isolatedIntoArrow.IsElementary",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.source_has_no_successor",
+        "MathBooks.ModelTheory.image_has_successor"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.false_has_no_incoming_edge",
+      "name": "MathBooks.ModelTheory.false_has_no_incoming_edge",
+      "claim": "theorem false_has_no_incoming_edge : ¬ (FirstOrder.ex (.edge 0 1)).eval arrow (fun _ => false)",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Embedding.isElementary_comp",
+      "name": "MathBooks.ModelTheory.Embedding.isElementary_comp",
+      "claim": "theorem Embedding.isElementary_comp {G : Digraph.{u}} {H : Digraph.{v}} {K : Digraph.{w}} {f : Embedding G H} {g : Embedding H K} (hf : f.IsElementary) (hg : g.IsElementary) : (g.comp f).IsElementary",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Embedding.isElementary_of_comp",
+      "name": "MathBooks.ModelTheory.Embedding.isElementary_of_comp",
+      "claim": "theorem Embedding.isElementary_of_comp {G : Digraph.{u}} {H : Digraph.{v}} {K : Digraph.{w}} {f : Embedding G H} {g : Embedding H K} (hg : g.IsElementary) (hgf : (g.comp f).IsElementary) : f.IsElementary",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Embedding.isElementary_iff_witnessClosed",
+      "name": "MathBooks.ModelTheory.Embedding.isElementary_iff_witnessClosed",
+      "claim": "theorem Embedding.isElementary_iff_witnessClosed {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H) : f.IsElementary ↔ f.WitnessClosed",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.map_extend"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.isolatedIntoArrow_not_witnessClosed",
+      "name": "MathBooks.ModelTheory.isolatedIntoArrow_not_witnessClosed",
+      "claim": "theorem isolatedIntoArrow_not_witnessClosed : ¬ isolatedIntoArrow.WitnessClosed",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.extend_agree_below",
+      "name": "MathBooks.ModelTheory.extend_agree_below",
+      "claim": "theorem extend_agree_below {A : Type u} {s t : Nat → A} {n : Nat} (agree : ∀ i < n - 1, s i = t i) (a : A) : ∀ i < n, extend s a i = extend t a i",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.FirstOrder.eval_iff_of_agree_below",
+      "name": "MathBooks.ModelTheory.FirstOrder.eval_iff_of_agree_below",
+      "claim": "theorem FirstOrder.eval_iff_of_agree_below (p : FirstOrder) (G : Digraph.{u}) (s t : Nat → G.Carrier) (agree : ∀ i < p.parameterBound, s i = t i) : p.eval G s ↔ p.eval G t",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.extend_agree_below"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.exists_edge_ignores_assignment",
+      "name": "MathBooks.ModelTheory.exists_edge_ignores_assignment",
+      "claim": "theorem exists_edge_ignores_assignment (G : Digraph.{u}) (s t : Nat → G.Carrier) : (FirstOrder.ex (.ex (.edge 1 0))).eval G s ↔ (FirstOrder.ex (.ex (.edge 1 0))).eval G t",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.FirstOrder.eval_iff_of_agree_below"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.FirstOrder.eval_avoids_iff",
+      "name": "MathBooks.ModelTheory.FirstOrder.eval_avoids_iff",
+      "claim": "theorem FirstOrder.eval_avoids_iff {G : Digraph.{u}} (s : Nat → G.Carrier) (x : G.Carrier) (indices : List Nat) : (avoids indices).eval G (extend s x) ↔ ∀ i ∈ indices, x ≠ s i",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Embedding.surjective_of_finite_source",
+      "name": "MathBooks.ModelTheory.Embedding.surjective_of_finite_source",
+      "claim": "theorem Embedding.surjective_of_finite_source {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H) (elementary : f.IsElementary) (vertices : List G.Carrier) (covers : ∀ x, x ∈ vertices) (fallback : G.Carrier) : ∀ y : H.Carrier, ∃ x : G.Carrier, f.map x = y",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.FirstOrder.eval_avoids_iff"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Embedding.elementary_iff_surjective_of_finite_source",
+      "name": "MathBooks.ModelTheory.Embedding.elementary_iff_surjective_of_finite_source",
+      "claim": "theorem Embedding.elementary_iff_surjective_of_finite_source {G : Digraph.{u}} {H : Digraph.{v}} (f : Embedding G H) (vertices : List G.Carrier) (covers : ∀ x, x ∈ vertices) (fallback : G.Carrier) : f.IsElementary ↔ ∀ y : H.Carrier, ∃ x : G.Carrier, f.map x = y",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.Embedding.isElementary_of_surjective",
+        "MathBooks.ModelTheory.Embedding.surjective_of_finite_source"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.arrowIntoLarger_not_elementary",
+      "name": "MathBooks.ModelTheory.arrowIntoLarger_not_elementary",
+      "claim": "theorem arrowIntoLarger_not_elementary : ¬ arrowIntoLarger.IsElementary",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.Embedding.surjective_of_finite_source"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.atomicAgreement_of_backAndForth",
+      "name": "MathBooks.ModelTheory.atomicAgreement_of_backAndForth",
+      "claim": "theorem atomicAgreement_of_backAndForth {G : Digraph.{u}} {H : Digraph.{v}} {n : Nat} {s : Nat → G.Carrier} {t : Nat → H.Carrier} (h : BackAndForth G H n s t) : AtomicAgreement (G := G) (H := H) s t",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.FirstOrder.eval_iff_of_backAndForth",
+      "name": "MathBooks.ModelTheory.FirstOrder.eval_iff_of_backAndForth",
+      "claim": "theorem FirstOrder.eval_iff_of_backAndForth {G : Digraph.{u}} {H : Digraph.{v}} (p : FirstOrder) {n : Nat} {s : Nat → G.Carrier} {t : Nat → H.Carrier} (h : BackAndForth G H n s t) (bound : p.rank ≤ n) : p.eval G s ↔ p.eval H t",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.atomicAgreement_of_backAndForth"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.isolated_arrow_round_zero",
+      "name": "MathBooks.ModelTheory.isolated_arrow_round_zero",
+      "claim": "theorem isolated_arrow_round_zero : BackAndForth isolated arrow 0 (fun _ => ()) (fun _ => false)",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.isolated_arrow_not_round_one",
+      "name": "MathBooks.ModelTheory.isolated_arrow_not_round_one",
+      "claim": "theorem isolated_arrow_not_round_one : ¬ BackAndForth isolated arrow 1 (fun _ => ()) (fun _ => false)",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.source_has_no_successor",
+        "MathBooks.ModelTheory.image_has_successor",
+        "MathBooks.ModelTheory.FirstOrder.eval_iff_of_backAndForth"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.BackAndForth.weaken",
+      "name": "MathBooks.ModelTheory.BackAndForth.weaken",
+      "claim": "theorem BackAndForth.weaken {G : Digraph.{u}} {H : Digraph.{v}} {n : Nat} {s : Nat → G.Carrier} {t : Nat → H.Carrier} (h : BackAndForth G H (n + 1) s t) : BackAndForth G H n s t",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Term.eval_map",
+      "name": "MathBooks.ModelTheory.Term.eval_map",
+      "claim": "theorem Term.eval_map {L : Signature.{u, v}} {A : Type w} {B : Type z} {M : Interpretation L A} {N : Interpretation L B} (h : A → B) (preserves : ∀ f xs, h (M.func f xs) = N.func f (fun i => h (xs i))) (s : Nat → A) (t : Term L) : h (t.eval M s) = t.eval N (fun i => h (s i))",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Atomic.eval_iff",
+      "name": "MathBooks.ModelTheory.Atomic.eval_iff",
+      "claim": "theorem Atomic.eval_iff {L : Signature.{u, v}} {A : Type w} {B : Type z} {M : Interpretation L A} {N : Interpretation L B} (h : A → B) (inj : ∀ {x y}, h x = h y → x = y) (preserves : ∀ f xs, h (M.func f xs) = N.func f (fun i => h (xs i))) (relates : ∀ r xs, N.rel r (fun i => h (xs i)) ↔ M.rel r xs) (s : Nat → A) (p : Atomic L) : p.eval N (fun i => h (s i)) ↔ p.eval M s",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.Term.eval_map"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.collapse_changes_atomic_truth",
+      "name": "MathBooks.ModelTheory.collapse_changes_atomic_truth",
+      "claim": "theorem collapse_changes_atomic_truth : (Atomic.equal (.var 0) (.var 1)).eval (emptyInterpretation Unit) (fun _ => ()) ∧ ¬ (Atomic.equal (.var 0) (.var 1)).eval (emptyInterpretation Bool) (fun i => i != 0)",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.LanguageFormula.eval_iff_of_isomorphism",
+      "name": "MathBooks.ModelTheory.LanguageFormula.eval_iff_of_isomorphism",
+      "claim": "theorem LanguageFormula.eval_iff_of_isomorphism {L : Signature.{u, v}} {A : Type w} {B : Type z} {M : Interpretation L A} {N : Interpretation L B} (h : A → B) (injective : ∀ {x y}, h x = h y → x = y) (surjective : ∀ y, ∃ x, h x = y) (preserves : ∀ f xs, h (M.func f xs) = N.func f (fun i => h (xs i))) (relates : ∀ r xs, N.rel r (fun i => h (xs i)) ↔ M.rel r xs) (s : Nat → A) (p : LanguageFormula L) : p.eval N (fun i => h (s i)) ↔ p.eval M s",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.map_extend",
+        "MathBooks.ModelTheory.Atomic.eval_iff"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.hasTwoElements_bool",
+      "name": "MathBooks.ModelTheory.hasTwoElements_bool",
+      "claim": "theorem hasTwoElements_bool (s : Nat → Bool) : hasTwoElements.eval (emptyInterpretation Bool) s",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.not_hasTwoElements_unit",
+      "name": "MathBooks.ModelTheory.not_hasTwoElements_unit",
+      "claim": "theorem not_hasTwoElements_unit (s : Nat → Unit) : ¬ hasTwoElements.eval (emptyInterpretation Unit) s",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.hasTwoElements_eval_iff",
+      "name": "MathBooks.ModelTheory.hasTwoElements_eval_iff",
+      "claim": "theorem hasTwoElements_eval_iff {A : Type w} (s : Nat → A) : hasTwoElements.eval (emptyInterpretation A) s ↔ ∃ x y : A, x ≠ y",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.intersect",
+      "name": "MathBooks.ModelTheory.Products.intersect",
+      "claim": "theorem intersect (P Q : I → Prop) : U.large (fun i => P i ∧ Q i) ↔ U.large P ∧ U.large Q",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.transfer",
+      "name": "MathBooks.ModelTheory.Products.transfer",
+      "claim": "theorem transfer {S P Q : I → Prop} (big : U.large S) (agreement : ∀ i, S i → (P i ↔ Q i)) : U.large P ↔ U.large Q",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.witnesses",
+      "name": "MathBooks.ModelTheory.Products.witnesses",
+      "claim": "theorem witnesses {A : I → Type} (d : ∀ i, A i) (R : ∀ i, A i → Prop) : U.large (fun i => ∃ a, R i a) ↔ ∃ f : ∀ i, A i, U.large (fun i => R i (f i))",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.everyChoice",
+      "name": "MathBooks.ModelTheory.Products.everyChoice",
+      "claim": "theorem everyChoice {A : I → Type} (d : ∀ i, A i) (R : ∀ i, A i → Prop) : U.large (fun i => ∀ a, R i a) ↔ ∀ f : ∀ i, A i, U.large (fun i => R i (f i))",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.Products.witnesses"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.represented",
+      "name": "MathBooks.ModelTheory.Products.represented",
+      "claim": "theorem represented (z : (product U G).Carrier) : ∃ x, point U G x = z",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.newColumn",
+      "name": "MathBooks.ModelTheory.Products.newColumn",
+      "claim": "theorem newColumn (s : Nat → SectionOf G) (x : SectionOf G) (i : I) : column G (extend s x) i = extend (column G s i) (x i)",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.los",
+      "name": "MathBooks.ModelTheory.Products.los",
+      "claim": "theorem los (d : SectionOf G) (p : FirstOrder) (s : Nat → SectionOf G) : p.eval (product U G) (fun j => point U G (s j)) ↔ U.large (fun i => p.eval (G i) (column G s i))",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.map_extend",
+        "MathBooks.ModelTheory.Products.intersect",
+        "MathBooks.ModelTheory.Products.witnesses",
+        "MathBooks.ModelTheory.Products.everyChoice",
+        "MathBooks.ModelTheory.Products.represented",
+        "MathBooks.ModelTheory.Products.newColumn"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.assemble",
+      "name": "MathBooks.ModelTheory.Products.assemble",
+      "claim": "theorem assemble {J : Type} (request : J → FirstOrder) (V : Vote (List J)) (fine : ∀ j, V.large (fun l => j ∈ l)) (H : List J → Digraph.{0}) (a : ∀ l, Nat → (H l).Carrier) (localTruth : ∀ l, ∀ j ∈ l, (request j).eval (H l) (a l)) : ∃ K : Digraph.{0}, ∃ b : Nat → K.Carrier, ∀ j, (request j).eval K b",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.Products.los"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Maximal.chainInc",
+      "name": "MathBooks.ModelTheory.Maximal.chainInc",
+      "claim": "theorem chainInc {A B C : X → Prop} (h : A ⊑ B) (k : B ⊑ C) : A ⊑ C := fun x a => k x (h x a) inductive Stage (r : X → Prop) (f : (X → Prop) → X → Prop) : (X → Prop) → Prop where | root : Stage r f r | next {A} : Stage r f A → Stage r f (f A) | limit (C : (X → Prop) → Prop) : (∃ A, C A) → (∀ A, C A → Stage r f A) → Stage r f (join C) variable {r : X → Prop} {f : (X → Prop) → X → Prop}",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Maximal.startsBelow",
+      "name": "MathBooks.ModelTheory.Maximal.startsBelow",
+      "claim": "theorem startsBelow (grow : ∀ A, A ⊑ f A) {B} (hb : Stage r f B) : r ⊑ B",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.Maximal.chainInc"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Maximal.barrier",
+      "name": "MathBooks.ModelTheory.Maximal.barrier",
+      "claim": "theorem barrier (grow : ∀ A, A ⊑ f A) {A} (ha : Stage r f A) (ok : Safe r f A) {B} (hb : Stage r f B) : B ⊑ A ∨ f A ⊑ B",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.Maximal.chainInc",
+        "MathBooks.ModelTheory.Maximal.startsBelow"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Maximal.safety",
+      "name": "MathBooks.ModelTheory.Maximal.safety",
+      "claim": "theorem safety (grow : ∀ A, A ⊑ f A) {A} (ha : Stage r f A) : Safe r f A",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.Maximal.chainInc",
+        "MathBooks.ModelTheory.Maximal.startsBelow",
+        "MathBooks.ModelTheory.Maximal.barrier"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Maximal.comparable",
+      "name": "MathBooks.ModelTheory.Maximal.comparable",
+      "claim": "theorem comparable (grow : ∀ A, A ⊑ f A) {A B} (ha : Stage r f A) (hb : Stage r f B) : A ⊑ B ∨ B ⊑ A",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.Maximal.chainInc",
+        "MathBooks.ModelTheory.Maximal.barrier",
+        "MathBooks.ModelTheory.Maximal.safety"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Maximal.maximal",
+      "name": "MathBooks.ModelTheory.Maximal.maximal",
+      "claim": "theorem maximal (good : (X → Prop) → Prop) (hr : good r) (closed : Closed good) : ∃ M, r ⊑ M ∧ good M ∧ ∀ B, good B → M ⊑ B → B ⊑ M",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.Maximal.startsBelow",
+        "MathBooks.ModelTheory.Maximal.comparable"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.chainUnion",
+      "name": "MathBooks.ModelTheory.Products.chainUnion",
+      "claim": "theorem chainUnion : Closed (@Proper I)",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.stillProper",
+      "name": "MathBooks.ModelTheory.Products.stillProper",
+      "claim": "theorem stillProper {F : (I → Prop) → Prop} (h : Proper F) {P : I → Prop} (free : ¬ F (fun i => ¬ P i)) : Proper (adjoin F P)",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.decideSets",
+      "name": "MathBooks.ModelTheory.Products.decideSets",
+      "claim": "theorem decideSets {F : (I → Prop) → Prop} (h : Proper F) : ∃ V : Vote I, F ⊑ V.large",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.Maximal.maximal",
+        "MathBooks.ModelTheory.Products.chainUnion",
+        "MathBooks.ModelTheory.Products.stillProper"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.properCones",
+      "name": "MathBooks.ModelTheory.Products.properCones",
+      "claim": "theorem properCones : Proper (@coneFilter J)",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.fineVote",
+      "name": "MathBooks.ModelTheory.Products.fineVote",
+      "claim": "theorem fineVote : ∃ V : Vote (List J), ∀ j, V.large (fun l => j ∈ l)",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.Products.decideSets",
+        "MathBooks.ModelTheory.Products.properCones"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "MathBooks.ModelTheory.Products.graphCompactness",
+      "name": "MathBooks.ModelTheory.Products.graphCompactness",
+      "claim": "theorem graphCompactness (p : J → FirstOrder) : (∃ G : Digraph.{0}, ∃ a : Nat → G.Carrier, ∀ j, (p j).eval G a) ↔ ∀ l : List J, ∃ H : Digraph.{0}, ∃ s : Nat → H.Carrier, ∀ j ∈ l, (p j).eval H s",
+      "status": "lean",
+      "uses": [
+        "MathBooks.ModelTheory.Products.assemble",
+        "MathBooks.ModelTheory.Products.fineVote"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "ModelTheoryWorkshop.finiteEvidence",
+      "name": "ModelTheoryWorkshop.finiteEvidence",
+      "claim": "theorem finiteEvidence {M I : Type} (req : I → M → Prop) (goal : M → Prop) (compact : (∀ s : List I, ∃ m, (∀ i ∈ s, req i m) ∧ ¬ goal m) → ∃ m, (∀ i, req i m) ∧ ¬ goal m) (forced : ∀ m, (∀ i, req i m) → goal m) : ∃ s : List I, ∀ m, (∀ i ∈ s, req i m) → goal m",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "ModelTheoryWorkshop.eliminateInterval",
+      "name": "ModelTheoryWorkshop.eliminateInterval",
+      "claim": "theorem eliminateInterval {A : Type} (r : A → A → Prop) (step : ∀ x y z, r x y → r y z → r x z) (linear : ∀ x y, r x y ∨ x = y ∨ r y x) (dense : ∀ x y, r x y → ∃ z, r x z ∧ r z y) (a b c : A) : (∃ z, r a z ∧ r b z ∧ r z c) ↔ r a c ∧ r b c",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "ModelTheoryWorkshop.distinctProfiles",
+      "name": "ModelTheoryWorkshop.distinctProfiles",
+      "claim": "theorem distinctProfiles {M I P : Type} (truth : I → M → Prop) (profile : P → I → Prop) (choose : P → M) (realizes : ∀ p i, truth i (choose p) ↔ profile p i) (separates : ∀ p q, (∀ i, profile p i ↔ profile q i) → p = q) : Function.Injective choose",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "Inventory",
+      "claim": "Every named theorem in this teaching source has a Lean audit.",
+      "uses": [
+        "MathBooks.ModelTheory.quantifierFree_iff",
+        "MathBooks.ModelTheory.source_has_no_successor",
+        "MathBooks.ModelTheory.image_has_successor",
+        "MathBooks.ModelTheory.exists_forward",
+        "MathBooks.ModelTheory.exists_iff_of_surjective",
+        "MathBooks.ModelTheory.map_extend",
+        "MathBooks.ModelTheory.firstOrder_iff_of_surjective",
+        "MathBooks.ModelTheory.Embedding.isElementary_of_surjective",
+        "MathBooks.ModelTheory.isolatedIntoArrow_not_elementary",
+        "MathBooks.ModelTheory.false_has_no_incoming_edge",
+        "MathBooks.ModelTheory.Embedding.isElementary_comp",
+        "MathBooks.ModelTheory.Embedding.isElementary_of_comp",
+        "MathBooks.ModelTheory.Embedding.isElementary_iff_witnessClosed",
+        "MathBooks.ModelTheory.isolatedIntoArrow_not_witnessClosed",
+        "MathBooks.ModelTheory.extend_agree_below",
+        "MathBooks.ModelTheory.FirstOrder.eval_iff_of_agree_below",
+        "MathBooks.ModelTheory.exists_edge_ignores_assignment",
+        "MathBooks.ModelTheory.FirstOrder.eval_avoids_iff",
+        "MathBooks.ModelTheory.Embedding.surjective_of_finite_source",
+        "MathBooks.ModelTheory.Embedding.elementary_iff_surjective_of_finite_source",
+        "MathBooks.ModelTheory.arrowIntoLarger_not_elementary",
+        "MathBooks.ModelTheory.atomicAgreement_of_backAndForth",
+        "MathBooks.ModelTheory.FirstOrder.eval_iff_of_backAndForth",
+        "MathBooks.ModelTheory.isolated_arrow_round_zero",
+        "MathBooks.ModelTheory.isolated_arrow_not_round_one",
+        "MathBooks.ModelTheory.BackAndForth.weaken",
+        "MathBooks.ModelTheory.Term.eval_map",
+        "MathBooks.ModelTheory.Atomic.eval_iff",
+        "MathBooks.ModelTheory.collapse_changes_atomic_truth",
+        "MathBooks.ModelTheory.LanguageFormula.eval_iff_of_isomorphism",
+        "MathBooks.ModelTheory.hasTwoElements_bool",
+        "MathBooks.ModelTheory.not_hasTwoElements_unit",
+        "MathBooks.ModelTheory.hasTwoElements_eval_iff",
+        "MathBooks.ModelTheory.Products.intersect",
+        "MathBooks.ModelTheory.Products.transfer",
+        "MathBooks.ModelTheory.Products.witnesses",
+        "MathBooks.ModelTheory.Products.everyChoice",
+        "MathBooks.ModelTheory.Products.represented",
+        "MathBooks.ModelTheory.Products.newColumn",
+        "MathBooks.ModelTheory.Products.los",
+        "MathBooks.ModelTheory.Products.assemble",
+        "MathBooks.ModelTheory.Maximal.chainInc",
+        "MathBooks.ModelTheory.Maximal.startsBelow",
+        "MathBooks.ModelTheory.Maximal.barrier",
+        "MathBooks.ModelTheory.Maximal.safety",
+        "MathBooks.ModelTheory.Maximal.comparable",
+        "MathBooks.ModelTheory.Maximal.maximal",
+        "MathBooks.ModelTheory.Products.chainUnion",
+        "MathBooks.ModelTheory.Products.stillProper",
+        "MathBooks.ModelTheory.Products.decideSets",
+        "MathBooks.ModelTheory.Products.properCones",
+        "MathBooks.ModelTheory.Products.fineVote",
+        "MathBooks.ModelTheory.Products.graphCompactness",
+        "ModelTheoryWorkshop.finiteEvidence",
+        "ModelTheoryWorkshop.eliminateInterval",
+        "ModelTheoryWorkshop.distinctProfiles"
+      ],
+      "status": "written",
+      "evidence": "audit.json",
+      "audit": "Checked by source digest. Edges indicate prior names visible in the proof text, not transitive kernel dependencies."
+    }
+  ]
+}

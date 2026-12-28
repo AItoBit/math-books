@@ -2137,11 +2137,13 @@ theorem unspent (x c : Record) (M : Nat) (inc : Nondecreasing c)
   constructor
   · intro i j le
     have := inc i j le
+    change M - c j ≤ M - c i
     omega
   · intro i
     have l := limit i
     have u := limit (i+1)
     have s := step i
+    change x (i+1) + (M-c (i+1)) ≤ x i + (M-c i)
     omega
 
 /-!
@@ -2185,6 +2187,7 @@ theorem unused {u : Record} (inc : Nondecreasing u) (H : Nat) :
     Falling (fun i => H - u i) := by
   intro i j h
   have := inc i j h
+  change H - u j ≤ H - u i
   omega
 
 /-!
@@ -2253,5 +2256,271 @@ theorem integer_grid (x : Record) (M w : Nat) (pos : 0 < w)
 theorem zero_bin (i : Nat) : ¬ CloseUnits 0 i i := by
   unfold CloseUnits
   omega
+
+/-!
+## 16. Cauchy information at finite precision
+
+### What the metric contributes
+
+A decreasing sequence makes its largest excursion at the endpoints. Orbits in a metric space can loop. To study them we keep the two arbitrary observation times in a block. The scale index k stands for the accuracy desired by a reader. Increasing k tightens the test.
+
+Definition 16.1. A precision scale consists of symmetric reflexive relations at the natural indices. Each finer relation implies every coarser one. Two consecutive links at level k+1 give a single link at level k. We say that a scale separates points if agreement at all levels implies equality.
+
+The metric model to keep in mind tests distance at most two to the power −k. The cost of combining two links is just the identity that two halves make a whole. The scale also admits data without a numerical distance. For instance, agreement on the first k digits is transitive at that same level. The one-level loss is then a safe overestimate.
+-/
+
+structure Scale (X : Type) where
+  near : Nat → X → X → Prop
+  self : ∀ k x, near k x x
+  flip : ∀ {k x y}, near k x y → near k y x
+  weaken : ∀ {k l x y}, k ≤ l → near l x y → near k x y
+  join : ∀ {k x y z}, near (k+1) x y → near (k+1) y z → near k x z
+
+def Separates {X : Type} (S : Scale X) : Prop :=
+  ∀ x y, (∀ k, S.near k x y) → x = y
+
+def Window {X : Type} (S : Scale X) (x : Nat → X)
+    (k n m : Nat) : Prop := Block (S.near k) x n m
+
+def Tail {X : Type} (S : Scale X) (x : Nat → X) (k n : Nat) : Prop :=
+  ∀ i j, n ≤ i → n ≤ j → S.near k (x i) (x j)
+
+def CauchyAt {X : Type} (S : Scale X) (x : Nat → X) : Prop :=
+  ∀ k, ∃ n, Tail S x k n
+
+def Metastable {X : Type} (S : Scale X) (x : Nat → X) : Prop :=
+  ∀ k g, ∃ n, Window S x k n (reach g n)
+
+/-!
+### How an opponent reconstructs an infinite tail
+
+Theorem 16.2. Cauchy behavior and metastability are classically equivalent.
+
+Proof. At each precision a Cauchy tail works for every duration request. Conversely fix a precision at which no tail works. For each start n, there are two offending indices beyond n. Equivalently some finite duration must defeat n. To see this last step directly, suppose every finite duration worked at n. Place any two proposed indices in a single window by taking their maximum as duration. The two indices pass the test. This makes n a tail start, a contradiction.
+
+Choose one defeating duration for each n and collect these choices in a function g. Metastability answers that very g at some n. Its answer contradicts the choice made there. We have used a classical passage from failure of a universal condition to a counterexample and a simultaneous choice over the starts. Neither operation will be used to evaluate a rate in the subsequent applications.
+-/
+
+theorem all_lengths {X : Type} (S : Scale X) (x : Nat → X) (k n : Nat)
+    (h : ∀ d, Window S x k n (n+d)) : Tail S x k n := by
+  intro i j l r
+  exact h (max i j) i j l (by omega) r (by omega)
+
+theorem finite_form {X : Type} (S : Scale X) (x : Nat → X) :
+    CauchyAt S x ↔ Metastable S x := by
+  constructor
+  · intro h k g
+    obtain ⟨n, t⟩ := h k
+    exact ⟨n, fun i j l _ r _ => t i j l r⟩
+  · intro h k
+    apply Classical.byContradiction
+    intro no
+    have bad : ∀ n, ∃ d, ¬ Window S x k n (n+d) := by
+      intro n
+      apply Classical.byContradiction
+      intro none
+      apply no
+      refine ⟨n, all_lengths S x k n ?_⟩
+      intro d
+      apply Classical.byContradiction
+      exact fun fail => none ⟨d, fail⟩
+    let g := fun n => Classical.choose (bad n)
+    obtain ⟨n, ok⟩ := h k g
+    exact Classical.choose_spec (bad n) ok
+
+/-!
+### A witness or a bound
+
+Definition 16.3. A rate Φ accepts a precision k and a duration function g. Its value bounds a successful start for that pair of inputs. A tail modulus M gives a successful tail starting at M(k).
+
+A proof of equivalence for the bare existence statements does not convert a uniform metastability bound into a uniform tail modulus. The omitted duration argument carries the information that made the finite challenge affordable. In particular the one-drop family will distinguish the two kinds of uniformity even at one fixed precision.
+-/
+
+abbrev Rate := Nat → Record → Nat
+
+def MetaRate {X : Type} (S : Scale X) (x : Nat → X) (F : Rate) : Prop :=
+  ∀ k g, ∃ n, n ≤ F k g ∧ Window S x k n (reach g n)
+
+def Modulus {X : Type} (S : Scale X) (x : Nat → X) (M : Record) : Prop :=
+  ∀ k, Tail S x k (M k)
+
+theorem ignore_time {X : Type} {S : Scale X} {x : Nat → X} {M : Record}
+    (m : Modulus S x M) : MetaRate S x (fun k _ => M k) := by
+  intro k g
+  exact ⟨M k, Nat.le_refl _, fun i j l _ r _ => m k i j l r⟩
+
+def exactScale (X : Type) : Scale X where
+  near := fun _ x y => x = y
+  self := fun _ _ => rfl
+  flip := fun e => e.symm
+  weaken := fun _ e => e
+  join := fun e d => e.trans d
+
+/-!
+Exercise 16.4. For the exact scale on the natural numbers find one rate working for every delayed drop. Then prove that even at precision zero no single tail start works for all these records.
+
+Hint. The first duration itself bounds the second walk position. Use the proposed tail start as the delay.
+
+Solution. At zero a delay record has only one unit. The budget argument supplies a quiet start at most g(0). Any two readings there equal the starting reading. For a proposed start b the delay b takes distinct values at b and b+1. Thus no constant date can be obtained by dropping the argument g.
+-/
+
+theorem all_delays (b : Nat) :
+    MetaRate (exactScale Nat) (delay b) (fun _ g => g 0) := by
+  intro k g
+  obtain ⟨fall, init, _⟩ := movable b
+  have h := safe fall g 0 1 (Nat.le_of_eq init)
+  refine ⟨_, ?_, fun i j l u r v => (h i l u).trans (h j r v).symm⟩
+  rw [(measured (delay b) g 0 1).2]
+  have le := walk_mono g 0 _ _ (measured (delay b) g 0 1).1
+  simpa [walk] using le
+
+theorem no_shared_tail (b : Nat) : ¬ Tail (exactScale Nat) (delay b) 0 b := by
+  intro h
+  have e : delay b b = delay b (b+1) :=
+    h b (b+1) (Nat.le_refl _) (by omega)
+  simp [delay] at e
+
+/-!
+Exercise 16.5. Show that the special case of duration zero carries no information. Then replace the all-pairs requirement by a test against a single center at precision k+1 and derive the all-pairs test at precision k.
+
+Hint. The center can lie outside the sequence. Reverse one of the two links.
+
+Solution. The two indices of a duration-zero window both equal its start. Reflexivity suffices. In the second assertion join the link from the first point to the center to the reverse of the link from the second point. This elementary change of form will be used repeatedly.
+-/
+
+theorem trivial_window {X : Type} (S : Scale X) (x : Nat → X) (k n : Nat) :
+    Window S x k n n := by
+  intro i j l r a b
+  rw [show i = j by omega]
+  exact S.self _ _
+
+theorem via_center {X : Type} (S : Scale X) (x : Nat → X)
+    (p : X) (k n m : Nat)
+    (h : ∀ i, n ≤ i → i ≤ m → S.near (k+1) (x i) p) :
+    Window S x k n m := by
+  intro i j l u r v
+  exact S.join (h i l u) (S.flip (h j r v))
+
+/-!
+## 17. Asking for a later start
+
+### The slip in a tempting argument
+
+Suppose an instrument needs a warm-up period ending at time a. A rate guarantees a good window with start n. If n is too early, why not use the later of a and n? The original guarantee may expire before the instrument is ready. Even if it survives until a, a duration chosen at a may demand observations far beyond the original right endpoint.
+
+The idea works after a change to the question. When the supplier proposes n, request enough observations to cover the window that would start at m = max(a,n). The new duration is m + g(m) − n. This difference is nonnegative. It is important to evaluate g at m even when the supplier would prefer to consult it at n.
+
+Figure 8. A proposal at two must wait until five. The requested four units after warm-up require seven units from the original supplier. The guarantee at the later start is obtained by restriction.
+
+Lemma 17.1. A window passes to each subinterval, including its endpoints. The transformed request ends exactly at the desired right endpoint.
+
+Proof. Chain the lower bounds in one direction and the upper bounds in the other. The identity for endpoints follows by cancelling n against the subtraction, since m ≥ n.
+-/
+
+theorem restrict_window {X : Type} {S : Scale X} {x : Nat → X}
+    {k n m a b : Nat} (w : Window S x k n m) (l : n ≤ a) (u : b ≤ m) :
+    Window S x k a b := by
+  intro i j li ui lj uj
+  exact w i j (by omega) (by omega) (by omega) (by omega)
+
+def postpone (a : Nat) (g : Record) : Record :=
+  fun n => reach g (max a n) - n
+
+theorem finish_late (a : Nat) (g : Record) (n : Nat) :
+    reach (postpone a g) n = reach g (max a n) := by
+  change n + (reach g (max a n) - n) = reach g (max a n)
+  simp only [reach]
+  omega
+
+/-!
+### Feeding a bound, without feeding a witness
+
+Theorem 17.2. Write L(F,k,g,a) for the larger of a and F(k,postpone(a,g)). If F is a rate then some successful start lies in the closed interval from a to L.
+
+Proof. Apply F with the modified request. For its witness n use max(a,n). The new endpoint is covered by the identity just proved. The upper estimate follows from n ≤ F(k,postpone(a,g)). No monotonicity of F is required because its argument has stayed fixed throughout the comparison.
+
+Example 17.3. Suppose the meter performs one delayed drop and we use the uniform rate of Chapter 16. With a = 5 and g constantly four the bound becomes nine. If a drop occurs just after day eight, testing on day five fails but day nine succeeds. An actual early success of the modified question could shorten this estimate.
+-/
+
+def lateBound (F : Rate) (k : Nat) (g : Record) (a : Nat) : Nat :=
+  max a (F k (postpone a g))
+
+theorem after_time {X : Type} {S : Scale X} {x : Nat → X}
+    {F : Rate} (h : MetaRate S x F) (k : Nat) (g : Record) (a : Nat) :
+    ∃ m, a ≤ m ∧ m ≤ lateBound F k g a ∧ Window S x k m (reach g m) := by
+  obtain ⟨n, le, w⟩ := h k (postpone a g)
+  rw [finish_late] at w
+  exact ⟨max a n, by omega, by unfold lateBound; omega,
+    restrict_window w (by omega) (Nat.le_refl _)⟩
+
+theorem meter_warmup :
+    lateBound (fun _ g => g 0) 0 (fun _ => 4) 5 = 9 ∧
+    ¬ Quiet (delay 8) (fun _ => 4) 5 ∧
+    Quiet (delay 8) (fun _ => 4) 9 := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro w
+    have eq := w 9 (by decide) (by decide)
+    exact absurd eq (by decide)
+  · intro i l _
+    simp [delay, show ¬ i ≤ 8 by omega]
+
+/-!
+### Changing the observations
+
+Proposition 17.4. A uniformly continuous map from scale S to scale T with input precision requirement u sends a rate F to the rate that answers k,g by F(u(k),g).
+
+Proof. The input window at precision u(k) gives enough information for every pair in the output window at k. The observation dates do not move. Compare this change in the precision argument with the previous change in the duration argument.
+-/
+
+def UniformMap {X Y : Type} (S : Scale X) (T : Scale Y)
+    (f : X → Y) (u : Record) : Prop :=
+  ∀ k a b, S.near (u k) a b → T.near k (f a) (f b)
+
+theorem map_rate {X Y : Type} {S : Scale X} {T : Scale Y}
+    {f : X → Y} {u : Record} (c : UniformMap S T f u)
+    {x : Nat → X} {F : Rate} (h : MetaRate S x F) :
+    MetaRate T (fun n => f (x n)) (fun k g => F (u k) g) := by
+  intro k g
+  obtain ⟨n, l, w⟩ := h (u k) g
+  exact ⟨n, l, fun i j a b d e => c k _ _ (w i j a b d e)⟩
+
+/-!
+Exercise 17.5. A second instrument converts the output again, with requirement v. Derive the input requirement of the composite and check its order.
+
+Hint. Start with the precision desired at the very last display.
+
+Solution. To deliver k the last instrument demands v(k). This is an output request for the first instrument, which in turn demands u(v(k)). Apply the two uniform estimates in the order of the data. Precision requests travel in the opposite direction.
+-/
+
+theorem serial {X Y Z : Type} {S : Scale X} {T : Scale Y} {U : Scale Z}
+    {f : X → Y} {p : Y → Z} {u v : Record}
+    (c : UniformMap S T f u) (d : UniformMap T U p v) :
+    UniformMap S U (fun a => p (f a)) (fun k => u (v k)) :=
+  fun k a b h => d k _ _ (c (v k) a b h)
+
+/-!
+Exercise 17.6. The supplier can simplify the warm-up arithmetic by omitting the subtraction. Prove the simplified request is sufficient. Is the corresponding numerical bound necessarily larger?
+
+Hint. First compare endpoints at one fixed n. To compare rate values one needs information about the rate as a function of its request.
+
+Solution. The supplier now covers an extra n units, so subinterval restriction still works. For the second question use a constant signal and a rate returning ten if the duration at one vanishes and zero otherwise. Every window works. With a and g both zero the exact request at one is zero while the simplified request there is one. The simplified request earns the smaller bound.
+-/
+
+def patient (a : Nat) (g : Record) : Record := fun n => reach g (max a n)
+
+theorem extra_cover (a n : Nat) (g : Record) :
+    reach g (max a n) ≤ reach (patient a g) n := by
+  change reach g (max a n) ≤ n + reach g (max a n)
+  omega
+
+def capricious : Rate := fun _ g => if g 1 = 0 then 10 else 0
+
+theorem shorter_bill :
+    MetaRate (exactScale Nat) (fun _ => 0) capricious ∧
+    capricious 0 (patient 0 (fun _ => 0)) <
+      capricious 0 (postpone 0 (fun _ => 0)) := by
+  refine ⟨?_, by decide⟩
+  intro k g
+  exact ⟨0, Nat.zero_le _, fun _ _ _ _ _ _ => rfl⟩
 
 end F22

@@ -3018,6 +3018,7 @@ theorem unit_mass (a t : Nat) : mass (fun _ => 1) a t = t := by
 theorem unit_div : DivergesBy (fun _ => 1) (fun _ B => B+1) := by
   intro a B
   rw [unit_mass]
+  change B < B+1
   omega
 
 theorem length_needed (B : Nat) :
@@ -3042,7 +3043,8 @@ theorem mass_split (w : Record) (a t : Nat) :
   induction t with
   | zero => simp [mass]
   | succ t ih =>
-    rw [show a+(t+1) = a+t+1 by omega, mass, ih, mass w a (t+1)]
+    change mass w 0 (a+t) + w (0+(a+t)) = mass w 0 a + (mass w a t + w (a+t))
+    rw [ih]
     simp [Nat.add_assoc]
 
 theorem shifted_mass (w E : Record) (h : ∀ B, B < mass w 0 (E B)) :
@@ -3288,5 +3290,253 @@ theorem infinite_exact (C : Record) : ¬ CollisionMod (exactScale Nat) C := by
   intro h
   obtain ⟨i,j,l,_,e⟩ := h 0 (fun i => i)
   exact (Nat.ne_of_lt l) e
+
+/-!
+## 24. Preparing a list of candidates
+
+### A future point must answer an earlier question
+
+We want a block of iterates close to one another. Imagine having an estimate with this consequence. If a later approximate solution p is near the point at date n, all the iterates from n through n+g(n) stay close to p. The test required of p may depend on n. Denote its index by r(n).
+
+We could apply a collision modulus to a sequence of increasingly accurate candidates. The difficulty is that the first index of the colliding pair will only be revealed at the end. The candidate at position j must therefore pass every test demanded by any earlier candidate. Accuracy increasing with j can be too slow. The obligation is to dominate r at actual earlier dates, which may be enormous compared with j.
+
+Definition 24.1. Tests are nested if a pass at a higher index implies a pass at every lower one. Assume H(l,a) bounds an occurrence of a passing point at level l from date a on. Given a current ceiling b, form the next ceiling as the larger of b+1 and H(envelope(r,b),b+1). Iterate from zero to get the schedule.
+
+This is an upper bound calculation. Each advance quotes one fixed test index and one fixed start to H. No monotonicity assumptions on H are hidden in this formula.
+-/
+
+def Nested {X : Type} (A : Tests X) : Prop :=
+  ∀ i j p, i ≤ j → A j p → A i p
+
+def advance (H : Nat → Nat → Nat) (r : Record) (b : Nat) : Nat :=
+  max (b+1) (H (envelope r b) (b+1))
+
+def schedule (H : Nat → Nat → Nat) (r : Record) : Record
+  | 0 => 0
+  | j+1 => advance H r (schedule H r j)
+
+theorem schedule_step (H : Nat → Nat → Nat) (r : Record) (j : Nat) :
+    schedule H r j + 1 ≤ schedule H r (j+1) := by
+  rw [schedule]
+  exact Nat.le_max_left _ _
+
+theorem schedule_mono (H : Nat → Nat → Nat) (r : Record) :
+    Nondecreasing (schedule H r) := by
+  intro i j le
+  induction j with
+  | zero =>
+    rw [show i = 0 by omega]
+    exact Nat.le_refl _
+  | succ j ih =>
+    by_cases eq : i = j+1
+    · rw [eq]
+      exact Nat.le_refl _
+    · have u := ih (by omega)
+      have v := schedule_step H r j
+      omega
+
+/-!
+### Selecting inside the scheduled ranges
+
+Lemma 24.2. There are dates t(j) bounded by the schedule at j, strictly increasing, such that whenever i < j the point at t(j) passes the test r(t(i)).
+
+Proof. Set t(0) to zero. For the next date t(j+1), use the hitting estimate starting just beyond ceiling j, with the maximum requirement through that ceiling. This places the new point by ceiling j+1. Given i < j+1 we know t(i) ≤ ceiling i ≤ ceiling j. Thus the new date is strictly later and its test is at least r(t(i)). Nesting finishes the argument.
+
+In the formal proof we choose a passing index at each stage in Prop. These choices will never enter the expression for the final bound. The selector can be replaced by a finite search when pass tests are decidable.
+-/
+
+def Prepared {X : Type} (A : Tests X) (x : Nat → X)
+    (r t b : Record) : Prop :=
+  (∀ i, t i ≤ b i) ∧
+  ∀ i j, i < j → t i < t j ∧ A (r (t i)) (x (t j))
+
+theorem prepare {X : Type} {A : Tests X} {x : Nat → X}
+    {H : Nat → Nat → Nat} (nest : Nested A) (hit : HitBound A x H)
+    (r : Record) : ∃ t, Prepared A x r t (schedule H r) := by
+  let b := schedule H r
+  have atStage := fun j => hit (envelope r (b j)) (b j + 1)
+  let t : Record := fun i => match i with
+    | 0 => 0
+    | j+1 => Classical.choose (atStage j)
+  have spec : ∀ j, b j + 1 ≤ t (j+1) ∧ t (j+1) ≤ b (j+1) ∧
+      A (envelope r (b j)) (x (t (j+1))) := by
+    intro j
+    have h := Classical.choose_spec (atStage j)
+    exact ⟨h.1,Nat.le_trans h.2.1 (Nat.le_max_right _ _),h.2.2⟩
+  have bound : ∀ i, t i ≤ b i := by
+    intro i
+    cases i with
+    | zero => exact Nat.le_refl 0
+    | succ j => exact (spec j).2.1
+  refine ⟨t,bound,?_⟩
+  intro i j l
+  cases j with
+  | zero => omega
+  | succ j =>
+    have le : t i ≤ b j :=
+      Nat.le_trans (bound i) (schedule_mono H r i j (by omega))
+    have s := spec j
+    exact ⟨by omega, nest _ _ _ (prefix_in r _ _ le) s.2.2⟩
+
+/-!
+### Small schedules as diagnostics
+
+Example 24.3. Suppose test l can be met by a+l and every earlier date n requests precision n+1. Successive ceilings are zero, two, six, fourteen, thirty. At the fourth stage we have budgeted for thirty dates to obtain a list of only five points. A large estimate can have a very short derivation.
+-/
+
+def additiveHit (l a : Nat) : Nat := a+l
+
+theorem schedule_example :
+    let b := schedule additiveHit growing
+    b 0 = 0 ∧ b 1 = 2 ∧ b 2 = 6 ∧ b 3 = 14 ∧ b 4 = 30 := by decide
+
+/-!
+Exercise 24.4. With the same hitting estimate, replace the requirements by the constant zero. Prove a formula for every ceiling and explain the improvement.
+
+Hint. The prefix maximum stays zero. Evaluate one advance before inducting.
+
+Solution. The next hit can be scheduled at the next date. Both operands of the maximum are b+1. Starting at zero this gives ceiling j equal to j, so feedback from the precision request was responsible for the exponential behavior of the preceding example.
+-/
+
+theorem free_schedule (j : Nat) :
+    schedule additiveHit (fun _ => 0) j = j := by
+  have z : ∀ i, envelope (fun _ => 0) i = 0 := by
+    intro i
+    induction i with
+    | zero => rfl
+    | succ i ih => simp [envelope, ih]
+  induction j with
+  | zero => rfl
+  | succ j ih => simp [schedule, ih, advance, additiveHit, z]
+
+/-!
+Exercise 24.5. Suppose test indices are unordered. A new test at l requires all the original tests up through l. Show nesting. Does a hitting estimate for each individual test suffice to supply the new estimate?
+
+Hint. Consider two tests requiring incompatible values at alternating dates.
+
+Solution. A shorter list of conditions is satisfied by dropping the remaining conditions. On the alternating sequence of zeros and ones, let level zero require zero and all later levels require one. Either individual requirement is met by the next date at the latest. The first two together cannot hold at any point. A simultaneous hitting estimate is genuinely stronger.
+-/
+
+def bundled {X : Type} (A : Tests X) : Tests X :=
+  fun l p => ∀ i, i ≤ l → A i p
+
+theorem bundle_nested {X : Type} (A : Tests X) : Nested (bundled A) :=
+  fun _ _ _ le h i u => h i (Nat.le_trans u le)
+
+def contrary : Tests Nat := fun l p => p = if l = 0 then 0 else 1
+
+theorem alternate_hits :
+    HitBound contrary (fun i => i%2) (fun _ a => a+1) ∧
+    ¬ ∃ p, bundled contrary 1 p := by
+  constructor
+  · intro l a
+    by_cases h : contrary l (a%2)
+    · exact ⟨a,Nat.le_refl _,Nat.le_succ _,h⟩
+    · refine ⟨a+1,Nat.le_succ _,Nat.le_refl _,?_⟩
+      change contrary l ((a+1)%2)
+      unfold contrary at *
+      split <;> split at h <;> omega
+  · rintro ⟨p,h⟩
+    have l : p = 0 := h 0 (by decide)
+    have u : p = 1 := h 1 (by decide)
+    omega
+
+/-!
+## 25. A quantitative Fejér argument
+
+### What a local estimate must say
+
+A sequence is Fejér monotone relative to a set if the distance from each iterate to every point of the set never increases. Suppose the set is described as the points passing all the tests A. The finite proof cannot invoke the Fejér inequality at a candidate that has merely passed some tests. Extending the inequality to sufficiently accurate candidates for a specified finite number of steps is a separate task. That task gives us the central quantitative hypothesis.
+
+Definition 25.1. A control χ takes precision k, starting date n and duration d. If p passes test χ(k,n,d) and is near x(n) at level k+2, every point from n through n+d must be near p at level k+1. We call this a local Fejér estimate.
+
+For perspective take distances in the dyadic convention. Suppose a verified application bounds the distance to p throughout the block by its starting distance plus an error at most one unit at precision k+2. A starting distance of another such unit gives at most two units, precisely the allowance at k+1. The point p serves as a center for a second addition at level k. The two losses explain the offset of two in the collision request.
+
+This is a particular sufficient contract for our proof. More general versions in the work of Kohlenbach, Leuştean and Nicolae use other comparison functions. A theorem for this contract should be applied only after checking both its error estimate and its quantifiers.
+-/
+
+abbrev Control := Nat → Nat → Nat → Nat
+
+def Fejer {X : Type} (S : Scale X) (x : Nat → X)
+    (A : Tests X) (χ : Control) : Prop :=
+  ∀ k n d p, A (χ k n d) p → S.near (k+2) (x n) p →
+    ∀ i, n ≤ i → i ≤ n+d → S.near (k+1) (x i) p
+
+def demand (χ : Control) (k : Nat) (g : Record) : Record :=
+  fun n => χ k n (g n)
+
+/-!
+### The pair gives a window at the earlier point
+
+Lemma 25.2. If t is prepared for the requirements n ↦ χ(k,n,g(n)) and i < j give nearby sampled points at precision k+2, then t(i) starts a successful window at precision k.
+
+Proof. Use x(t(j)) as the approximate solution p. Preparedness makes it pass the test for the whole request at t(i). The collision supplies the other premise of the local estimate. It follows that each point in the requested interval reaches p at precision k+1. Join through p. Its own date can lie inside or outside the interval.
+
+Figure 12. Three sampled dates are shown on a time axis. The first and third samples are close in the space of observations. The later sample controls all points in the earlier window. The gap in dates places no bound on their distance in space.
+-/
+
+theorem fejer_pair {X : Type} {S : Scale X} {x : Nat → X} {A : Tests X}
+    {χ : Control} {t b : Record} (h : Fejer S x A χ)
+    (k : Nat) (g : Record) (ready : Prepared A x (demand χ k g) t b)
+    (i j : Nat) (le : i < j) (close : S.near (k+2) (x (t i)) (x (t j))) :
+    Window S x k (t i) (reach g (t i)) := by
+  have ok := (ready.2 i j le).2
+  exact via_center S x (x (t j)) k _ _
+    (h k (t i) (g (t i)) (x (t j)) ok close)
+
+/-!
+### Eliminating the unknown dates
+
+Theorem 25.3. Given nested tests, a hitting bound H, local Fejér control χ and collision modulus C, a rate is obtained by evaluating the schedule for H and the demand at position C(k+2)−1.
+
+Proof. Prepare a list using the given hitting bound. Apply the collision modulus to the observations at the selected dates. It returns i < j ≤ C(k+2). The lemma supplies a successful start t(i). Bound this date by ceiling i. Since i is the earlier member of the pair, i ≤ C(k+2)−1. Use monotonicity of the schedule. This saves one whole advance over the cruder estimate using the later position.
+
+The bound uses neither a limit nor a point passing every test. It does not evaluate the color of a sample. The sample sequence, the two selected indices and the tests themselves have disappeared from the numerical expression. Their guarantees remain indispensable hypotheses.
+
+The saving is worth inspecting. If the advance sends b to 2b+2, the first four ceilings beyond zero are two, six, fourteen and thirty. With collision quota four the earlier date is bounded by fourteen. The argument may require observing an auxiliary candidate as late as thirty to justify that bound on the start.
+-/
+
+def fejerRate (C : Record) (H : Nat → Nat → Nat) (χ : Control) : Rate :=
+  fun k g => schedule H (demand χ k g) (C (k+2)-1)
+
+theorem fejer_rate {X : Type} {S : Scale X} {x : Nat → X} {A : Tests X}
+    {χ : Control} {H : Nat → Nat → Nat} {C : Record}
+    (nest : Nested A) (hit : HitBound A x H)
+    (localEst : Fejer S x A χ) (cover : CollisionMod S C) :
+    MetaRate S x (fejerRate C H χ) := by
+  intro k g
+  obtain ⟨t,ready⟩ := prepare nest hit (demand χ k g)
+  obtain ⟨i,j,lt,le,close⟩ := cover (k+2) (fun n => x (t n))
+  refine ⟨t i, ?_, fejer_pair localEst k g ready i j lt close⟩
+  exact Nat.le_trans (ready.1 i) (schedule_mono H _ i (C (k+2)-1) (by omega))
+
+/-!
+Exercise 25.4. A paper supplies a cover with just one color at the required precision. At what date does the bound place the successful start? Which input data are still needed by the displayed expression?
+
+Hint. Unfold the schedule at zero before trying to construct a candidate.
+
+Solution. With one color the earlier index of any pair in the first two positions must be zero. Subtraction leaves schedule index zero. At that index the schedule ignores the hitting bound and the demand. This is consistent with the fact that the color comparison already makes every pair near.
+-/
+
+theorem single_color (k : Nat) (g C : Record) (H : Nat → Nat → Nat)
+    (χ : Control) (eq : C (k+2) = 1) :
+    fejerRate C H χ k g = 0 := by
+  unfold fejerRate
+  rw [eq]
+  rfl
+
+/-!
+Exercise 25.5. Suppose a residual test is needed at precision equal to the duration itself. Use the additive hitting estimate and a quota of four. Compute the rate for growing durations and for constantly zero durations. Explain the difference.
+
+Hint. Evaluate the demand function in each case before unfolding the schedule.
+
+Solution. For growing durations the demand is n+1. We already computed the third ceiling as fourteen. For zero durations no extra delay is needed at any stage and the third ceiling is three. The latter upper estimate is valid but wasteful. A special treatment of zero duration at date zero could give zero immediately.
+-/
+
+theorem fejer_numbers :
+    let χ : Control := fun _ _ d => d
+    let C : Record := fun _ => 4
+    fejerRate C additiveHit χ 0 growing = 14 ∧
+    fejerRate C additiveHit χ 0 (fun _ => 0) = 3 := by decide
 
 end F22

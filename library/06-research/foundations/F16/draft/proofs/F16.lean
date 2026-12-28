@@ -162,7 +162,7 @@ theorem principalAt {a : I} (ha : U.large (fun i => i = a))
 
 **Hint.** Cover the set by two singletons. Then ask how many uses of Proposition 1.3 would be needed for an infinite cover.
 
-**Solution.** The full set is the union of the two singletons, so one must be large. The previous exercise finishes the proof. In a countably infinite cover there is no last application of the binary union law. In fact each singleton is small for the cofinite filter. Its failure to decide parity is a further reason that one cannot apply the ultrafilter argument to it.
+**Solution.** The full set is the union of the two singletons, so one must be large. The previous exercise finishes the proof. In a countably infinite cover there is no last application of the binary union law. In fact each singleton is small for the cofinite filter. Every cofinite subset contains a tail since its finitely many excluded indices have a common bound. A singleton cannot contain a tail because it would contain two consecutive natural numbers. Its failure to decide parity is a further reason that one cannot apply the ultrafilter argument to it.
 -/
 
 theorem twoPoints (W : Measure Bool) : ¬ W.Free := by
@@ -173,6 +173,20 @@ theorem twoPoints (W : Measure Bool) : ¬ W.Free := by
     cases i <;> simp
   exact ((W.either _ _).mp cover).elim (free false) (free true)
 
+
+theorem twoPrincipal (W : Measure Bool) :
+    ∃ a, ∀ B, W.large B ↔ (atPoint a).large B := by
+  classical
+  apply Classical.byContradiction
+  intro h
+  exact twoPoints W (fun a ha => h ⟨a, W.principalAt ha⟩)
+
+theorem noSingletonTail (a : Nat) :
+    ¬ ∃ n : Nat, ∀ k, n ≤ k → k = a := by
+  rintro ⟨n, h⟩
+  have h₀ := h n (Nat.le_refl n)
+  have h₁ := h (n+1) (Nat.le_succ n)
+  omega
 
 /-!
 # 2. How many decisions can coexist?
@@ -430,6 +444,10 @@ theorem diagonalCoding : Function.Injective (fun i : I => fun j => i = j) := by
   intro i k e
   have h : (i = k) = (k = k) := congrFun e k
   exact Eq.mpr h rfl
+
+theorem noMatchingRow (free : U.Free) (i : I) :
+    ¬ ∀ j, (i = j ↔ U.large (fun x => x = j)) :=
+  fun all => free i ((all i).mp rfl)
 
 /-!
 **Exercise 3.2 · Refinement.** Given a cover of I by a J-indexed family, prove that one member is large whenever U is closed under J-indexed intersections. Overlaps are allowed. Explain why the large member need not be unique.
@@ -704,6 +722,12 @@ theorem atPointEvaluation (a : I) (f : I → M) :
     (atPoint a).pack f = (atPoint a).diag (f a) :=
   ((atPoint a).samePoint f (fun _ => f a)).mpr rfl
 
+theorem principalRepresentative (a : I) (z : (atPoint a).Power M) :
+    ∃ b, z = (atPoint a).diag b ∧ ∀ c, z = (atPoint a).diag c → c = b := by
+  obtain ⟨f, rfl⟩ := (atPoint a).representative z
+  have h := atPointEvaluation a f
+  exact ⟨f a, h, fun _ e => (atPoint a).diagInjective (e.symm.trans h)⟩
+
 /-!
 **Exercise 5.2 · A genuinely new point.** Set M equal to I and suppose U is free. Exhibit a point outside the range of j. If all strict upper tails of an order on I are large, where does your point lie relative to the diagonal points?
 
@@ -811,6 +835,9 @@ theorem principalDiagonal (a : I) (r : I → I → Prop) :
     exact all j
   · exact atPointEvaluation a (fun i => i)
 
+
+theorem principalTail (a : I) (r : I → I → Prop) (irr : ∀ i, ¬ r i i) :
+    ¬ (atPoint a).large (r a) := irr a
 
 /-!
 # 7. Detecting a descending staircase
@@ -1284,7 +1311,7 @@ Inductively assume there is a solution below and including each predecessor of x
 
 **Why the range is transitive.** Every member of π x is the image of an actual predecessor of x, so it lies in the range. The defining equation preserves membership, and injectivity gives reflection. An isomorphism onto any transitive set must satisfy the same equation. Uniqueness of the recursion forces the same map and hence the same range.
 
-The Lean development below takes a proposed solution as input and proves the injectivity, isomorphism onto the range and uniqueness arguments. The existence construction by set formation and Replacement is the preceding set-theoretic proof. The distinction matters. An arbitrary target relation need not contain a point for every proposed predecessor set.
+The Lean proof separates set formation from recursion. Its target has an operation make that forms the image of the predecessors of a point under an already given assignment. The law for make says exactly what belongs to that image. The recursor supplies the assignments at earlier points. Unfolding the recursion once therefore proves the collapse equation. The target need not contain arbitrary subsets. It must support this particular set formation operation, provided in ZFC by Replacement.
 -/
 
 def Extensional (E : A → A → Prop) : Prop :=
@@ -1292,6 +1319,21 @@ def Extensional (E : A → A → Prop) : Prop :=
 
 def CollapseRule (E : A → A → Prop) (F : B → B → Prop) (j : A → B) : Prop :=
   ∀ x b, F b (j x) ↔ ∃ a, E a x ∧ j a = b
+
+theorem buildCollapse {E : A → A → Prop} {F : B → B → Prop}
+    (wf : WellFounded E) (make : ∀ x : A, (∀ a, E a x → B) → B)
+    (image : ∀ x f z, F z (make x f) ↔ ∃ a, ∃ h : E a x, f a h = z) :
+    ∃ j, CollapseRule E F j := by
+  let j : A → B := wf.fix make
+  refine ⟨j, ?_⟩
+  intro x z
+  have eq : j x = make x (fun a _ => j a) := WellFounded.fix_eq wf make x
+  rw [eq, image]
+  constructor
+  · rintro ⟨a, h, e⟩
+    exact ⟨a, h, e⟩
+  · rintro ⟨a, h, e⟩
+    exact ⟨a, h, e⟩
 
 theorem collapseInjective {E : A → A → Prop} {F : B → B → Prop}
     {j : A → B} (wf : WellFounded E)
@@ -1748,6 +1790,30 @@ For injectivity across two domains apply the same reasoning to their union, whic
 
 **Why M contains every ordinal.** If α is an ordinal, j α is an ordinal in M by elementarity. Being an ordinal can be checked by transitivity, transitivity of the members, and linearity of membership there. Foundation in V supplies well-foundedness. These bounded tests agree by Chapter 9. Thus j α is an actual ordinal. If β is below α, j β is below j α. By ordinal induction j α is at least α, since it is larger than j β and hence larger than or equal to the successor of β for every β below α. Now α belongs to j of the successor of α. Transitivity puts α in M. This makes M an inner model.
 
+Here is the order argument with its domain restricted to the ordinals. A strictly increasing map cannot decrease a point. If it did, the image of that point would be smaller and strict increase would make the map decrease there too, contradicting induction. Given a point, choose a larger one. Its image is still larger than the original point, so any downward closed part containing all images contains the original point.
+-/
+
+theorem neverDecreases (r : A → A → Prop) (wf : WellFounded r) (j : A → A)
+    (strict : ∀ x y, r x y → r (j x) (j y)) (x : A) : ¬ r (j x) x := by
+  apply wf.induction x
+  intro a ih lower
+  exact ih (j a) lower (strict _ _ lower)
+
+theorem allOrdinals (r : A → A → Prop) (wf : WellFounded r) (j : A → A)
+    (strict : ∀ x y, r x y → r (j x) (j y))
+    (linear : ∀ a b, r a b ∨ a = b ∨ r b a)
+    (trans : ∀ a b c, r a b → r b c → r a c)
+    (larger : ∀ a, ∃ b, r a b)
+    (M : A → Prop) (down : Construction.TransitivePart r M)
+    (images : ∀ a, M (j a)) (x : A) : M x := by
+  obtain ⟨b, xb⟩ := larger x
+  apply down x (j b) _ (images b)
+  rcases linear b (j b) with h | h | h
+  · exact trans _ _ _ xb h
+  · exact h ▸ xb
+  · exact False.elim (neverDecreases r wf j strict b h)
+
+/-!
 ## Points below the critical point
 
 An ordinal moved by j is one whose image differs from itself. The least such ordinal, when one exists, is the critical point. To locate it, first examine a set a of cardinality below κ. Every member of j a is the image of an actual member of a.
@@ -1782,6 +1848,49 @@ theorem oldPredecessor (E : A → A → Prop) (b : A)
 
 The identity class lies in the constant class of κ, since every index belongs to κ. It is distinct from every constant class of a member of κ by freeness. After collapse it is an ordinal below j κ that cannot be below κ because every ordinal below κ is fixed. Consequently j κ exceeds κ. If U is normal, Chapter 6 identifies the collapsed identity class exactly with κ. The strict inequality itself needed no normality.
 
+For a set-sized check, suppose we are given a collapse into the ambient relation E. Its image is full below each image point, as in Chapter 10. Let the indices enumerate distinct predecessors of k. Closure on each smaller predecessor set makes the corresponding point fixed by well-founded induction. The class of the enumeration then gives an extra predecessor at the image of k. The last hypothesis is ordinal comparability for just k and its image. No assertion of the existence of the class collapse is used in the code.
+-/
+
+theorem firstMovement (E : A → A → Prop) (k : A) (wf : WellFounded E)
+    (ext : Worlds.Extensional E)
+    (down : ∀ x y, E x y → E y k → E x k)
+    (closed : ∀ a, E a k → U.ClosedUnder (Subtype (fun b => E b a)))
+    (free : U.Free) (e : I → A) (inj : Function.Injective e)
+    (indices : ∀ i, E (e i) k)
+    (c : U.Power A → A) (iso : Worlds.Initial (U.liftRel E) E c)
+    (compare : E k (c (U.diag k)) ∨ k = c (U.diag k) ∨ E (c (U.diag k)) k) :
+    (∀ a, E a k → c (U.diag a) = a) ∧ E k (c (U.diag k)) := by
+  have fixed : ∀ a, E a k → c (U.diag a) = a := by
+    intro a
+    apply wf.induction a
+    intro b ih bk
+    apply ext
+    intro x
+    constructor
+    · intro hx
+      obtain ⟨z, rfl⟩ := iso.below _ _ hx
+      obtain ⟨t, tb, rfl⟩ := U.oldPredecessor E b (closed b bk) z
+        ((iso.rel _ _).mp hx)
+      rw [ih t tb (down _ _ tb bk)]
+      exact tb
+    · intro xb
+      have h := (iso.rel _ _).mpr ((U.diagRelation E x b).mpr xb)
+      rwa [ih x xb (down _ _ xb bk)] at h
+  have below : E (c (U.pack e)) (c (U.diag k)) :=
+    (iso.rel _ _).mpr (U.up (fun i _ => indices i) U.full)
+  have outside : ¬ E (c (U.pack e)) k := by
+    intro small
+    have eq := iso.inj (fixed _ small)
+    have big := (U.samePoint (fun _ => c (U.pack e)) e).mp eq
+    obtain ⟨i, hi⟩ := U.hasPoint big
+    exact free i (U.up (fun _ h => inj (h.symm.trans hi)) big)
+  refine ⟨fixed, ?_⟩
+  rcases compare with h | h | h
+  · exact h
+  · exact False.elim (outside (h.symm ▸ below))
+  · exact False.elim (outside (down _ _ below h))
+
+/-!
 ## Exercise with solution
 
 **Exercise 13.1 · Where does the first gap appear?** Let E be a relation on A. A function f represents an element below the constant b. Suppose f has no large fiber. Can the set of predecessors of b have an indexing type for which U is closed under intersections?
@@ -2094,6 +2203,9 @@ theorem samePush (g h : I → J) (eq : U.pack g = U.pack h) (B : J → Prop) :
     (U.push g).large B ↔ (U.push h).large B :=
   U.replaceOn ((U.samePoint _ _).mp eq) (fun _ e => by rw [e])
 
+theorem constantWins (b : J) (S : J → Prop) :
+    (U.push (fun _ => b)).large S ↔ S b := U.constant (S b)
+
 /-!
 **Exercise 15.2 · A measure that needs no change.** Assume U is free and normal. Show that the identity class is already minimal among new points. Does this show it is the unique minimal point for every relation r?
 
@@ -2238,6 +2350,15 @@ theorem constantMiss (free : U.Free) (a : J)
   obtain ⟨f, rfl⟩ := (U.push (fun _ => a)).representative z
   exact (U.identityIsNew free (f a)).symm
 
+theorem constantRange (a : J) (x : U.Power A) :
+    (∃ z, U.factor (fun _ => a) z = x) ↔ ∃ b, U.diag b = x := by
+  constructor
+  · rintro ⟨z, rfl⟩
+    obtain ⟨f, rfl⟩ := (U.push (fun _ => a)).representative z
+    exact ⟨f a, rfl⟩
+  · rintro ⟨b, rfl⟩
+    exact ⟨(U.push (fun _ => a)).diag b, rfl⟩
+
 /-!
 **Exercise 16.2 · A dichotomy for normal measures.** Let U be normal for a strict linear order. Show that every function g on the indices is either constant on a large set or injective on a large set. Deduce that a free pushforward gives a surjective comparison on every domain. Could the two alternatives both hold for a free U?
 
@@ -2278,6 +2399,14 @@ theorem normalFactorOnto (r : I → I → Prop) (d : U.Diagonal r)
   rcases U.constantOrThin r d compare g with ⟨j, fiber⟩ | thin
   · exact False.elim (free j fiber)
   · exact U.ontoFactor g ((U.undoIffThin g).mpr thin) x
+
+theorem thinExcludesConstant (free : U.Free) (g : I → J) (thin : U.Thin g)
+    (b : J) : ¬ U.large (fun i => g i = b) := by
+  intro fiber
+  obtain ⟨S, big, injects⟩ := thin
+  have bothLarge := U.meet big fiber
+  obtain ⟨a, sa, ga⟩ := U.hasPoint bothLarge
+  exact free a (U.up (fun i h => injects i a h.1 sa (h.2.trans ga.symm)) bothLarge)
 
 /-!
 **Exercise 16.3 · Two successive changes of index.** Push first along g from I to J and then along h from J to K. Compare the two resulting maps on ultrapowers with the comparison for the composite.
@@ -2439,6 +2568,18 @@ theorem regainCoordinate (W : Measure J) (b : J) (point : W.large (fun j => j = 
   have col := (U.secondVote W (fun j => j = b)).mpr point
   exact (U.product W).up (fun z h => Prod.ext rfl (Eq.symm h)) col
 
+
+theorem projectionCriterion (W : Measure J) :
+    (∀ x : (U.product W).Power J, ∃ z, (U.product W).factor Prod.fst z = x) ↔
+      ∃ b, W.large (fun j => j = b) := by
+  constructor
+  · intro onto
+    obtain ⟨z, hz⟩ := onto ((U.product W).pack Prod.snd)
+    apply Classical.byContradiction
+    intro none
+    exact U.lostCoordinate W (fun b big => none ⟨b, big⟩) z hz
+  · rintro ⟨b, hb⟩ x
+    exact U.regainCoordinate W b hb x
 
 /-!
 # 18. Reading a product as an iteration
@@ -3124,6 +3265,23 @@ Finally κ belongs to M, and M can restrict a function to that set by Separation
 
 Here is a consequence worth pausing over. At exactly the length where uniqueness of the array class can fail, existence of the restricted sequence still holds. The two assertions answer quite different questions.
 
+Here is the closure argument when the collapse and the operation of restricting an internal function have already been supplied. The map read sends a class to its collapsed value. The predicate internal tests that a sequence is in the smaller world. The closure assumption applies only to functions given by a single array class. To handle an arbitrary sequence of elements of the smaller world, choose a class for each term, assemble them by Proposition 22.1 and identify the restricted function by extensionality.
+-/
+
+theorem sequenceClosure (read : U.Power A → A) (M : A → Prop)
+    (rep : ∀ a, M a → ∃ z, read z = a)
+    (internal : (I → A) → Prop)
+    (restrict : ∀ z : U.Power (I → A),
+      internal (fun b => read (U.evaluate b z)))
+    (x : I → A) (members : ∀ b, M (x b)) : internal x := by
+  obtain ⟨f, hf⟩ := Classical.skolem.mp (fun b => rep _ (members b))
+  obtain ⟨z, hz⟩ := U.assemble f
+  have eq : (fun b => read (U.evaluate b z)) = x := by
+    funext b
+    exact (congrArg read (hz b)).trans (hf b)
+  exact eq ▸ restrict z
+
+/-!
 ## Exercises with solutions
 
 **Exercise 22.1 · An undetectable entry.** Let U be free on I and put J equal to I. Exhibit two distinct array classes of truth values agreeing at every old coordinate.
@@ -3206,6 +3364,28 @@ Recall Vα from Chapter 12. The set Vκ consists exactly of sets of rank below �
 
 **Proof.** The claim holds at zero. At a successor it follows from the strong limit property of κ. At a limit λ below κ, take the union of the earlier stages. Here is a way to justify the size bound without using a formula for infinite cardinal multiplication. If the union had size at least κ, choose an injection of κ into it. The preimage of each earlier stage under this injection has smaller size than κ. These preimages cover κ and there are fewer than κ of them. This contradicts the small-cover obstruction of Theorem 3.1. This proof works for any union of fewer than κ sets of smaller size.
 
+The formal calculation proves the general union bound. For each j the restriction of the proposed injection to the preimage of the j-th piece is still injective. Thus if that preimage had full size, the original piece would also have full size. The missing point supplied by the small-cover theorem then contradicts the definition of the union.
+-/
+
+theorem smallUnion {I J : Type u} (U : Measure I) (h : U.MeasurableData)
+    (size : Measure.Small I J) (parts : J → D → Prop)
+    (small : ∀ j, Measure.Small I (Subtype (parts j))) :
+    Measure.Small I (Subtype (fun x => ∃ j, parts j x)) := by
+  intro f inj
+  let B := fun j i => parts j (f i).val
+  have each (j : J) : Measure.Small I (Subtype (B j)) := by
+    intro g embed
+    apply small j (fun i => ⟨(f (g i).val).val, (g i).property⟩)
+    intro x y eq
+    apply embed
+    apply Subtype.ext
+    apply inj
+    exact Subtype.ext (congrArg (fun x : Subtype (parts j) => x.val) eq)
+  obtain ⟨i, missed⟩ := U.noSmallCover h size B each
+  obtain ⟨j, member⟩ := (f i).property
+  exact missed j member
+
+/-!
 **Proposition 23.1.** The map j fixes every member of Vκ.
 
 **Proof.** Induct on rank. The set x under consideration has rank α below κ. It is a subset of Vα and therefore has size less than κ. By the old-predecessor argument of Chapter 13 every member of j x is j y for some y in x. By induction each such y is fixed. Conversely every y in x belongs to j x by the same fixedness and elementarity. Extensionality gives equality.
@@ -3463,6 +3643,14 @@ theorem editedVote (r : I → I → Prop) (wf : WellFounded r)
   intro works
   exact U.noPastVote r wf predict (fun X =>
     (works X).trans (U.replaceOn big (same X)))
+
+theorem alwaysYes (r : I → I → Prop) :
+    ∃ predictor : I → (I → Prop) → Prop,
+      (∀ X, U.large X → U.large (fun i => predictor i (past r X i))) ∧
+      ¬ (∀ X, U.large X ↔ U.large (fun i => predictor i (past r X i))) := by
+  refine ⟨fun _ _ => True, fun _ _ => U.full, ?_⟩
+  intro all
+  exact U.noEmpty ((all (fun _ => False)).mpr U.full)
 
 end Measure
 end LargeCardinals

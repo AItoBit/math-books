@@ -1,8 +1,8 @@
 # F16 · Large Cardinals and Inner Models
 
-**English working draft · 135 of 450 PDF pages · 24 chapters · 46 solved exercises · 172 Lean theorems**
+**English working draft · 140 of 450 PDF pages · 24 chapters · 46 solved exercises · 188 Lean theorems**
 
-[PDF](print/F16.pdf) · [EPUB 3](F16.epub) · [Offline HTML](F16.html) · [Lean 4 with Verso](proofs/F16.lean) · [Practice index](practice.md) · [Axiom audit](proofs/audit.json) · [Build record](edition.json) · [Series status](progress.md)
+[PDF](print/F16.pdf) · [EPUB 3](F16.epub) · [Offline HTML](F16.html) · [Lean 4 with Verso](proofs/F16.lean) · [Proof index](proof-index.md) · [Practice index](practice.md) · [Axiom audit](proofs/audit.json) · [Build record](edition.json) · [Series status](progress.md)
 
 Why would a rule about intersections prevent every set from being constructible? The opening chapters follow the identity function from a color test to the first ordinal moved by an elementary embedding. Chapter 14 answers the question with Scott's theorem. Chapters 15–21 investigate what can be recovered by changing the index set, combining two measures and reflecting stationary sets. Chapters 22–24 return to the inner model and explain how it can contain every subset of κ while omitting the normal measure used to construct it.
 
@@ -11,17 +11,21 @@ Why would a rule about intersections prevent every set from being constructible?
 | PDF | Mathematical thread |
 | --- | --- |
 | 3–5 | The question, prerequisites and Lean notation |
-| 6–25 | Complete ultrafilters, small covers, strong limits, diagonal intersections and pair colorings |
-| 26–43 | Ultrapowers, the first new point, descending sequences and Łoś's theorem |
-| 44–65 | Bounded absoluteness, collapse, definitions with parameters and the hierarchy L |
-| 66–77 | Set-like class ultrapowers, the critical point and Scott's theorem |
-| 78–89 | Normalization, pushforwards and elementary comparison maps |
-| 90–100 | Ordered products, noncommuting votes and external iteration |
-| 101–116 | Clubs, regularity of initial segments, inaccessibles and stationary reflection |
-| 117–133 | Closure under sequences, agreement through the next rank and the Mitchell relation |
-| 134–135 | Further reading and the extent of the formalization |
+| 6–26 | Complete ultrafilters, small covers, strong limits, diagonal intersections and pair colorings |
+| 27–45 | Ultrapowers, the first new point, descending sequences and Łoś's theorem |
+| 46–67 | Bounded absoluteness, collapse, definitions with parameters and the hierarchy L |
+| 68–80 | Set-like class ultrapowers, the critical point and Scott's theorem |
+| 81–92 | Normalization, pushforwards and elementary comparison maps |
+| 93–104 | Ordered products, noncommuting votes and external iteration |
+| 105–120 | Clubs, regularity of initial segments, inaccessibles and stationary reflection |
+| 121–138 | Closure under sequences, agreement through the next rank and the Mitchell relation |
+| 139–140 | Further reading and the extent of the formalization |
 
 The curriculum lists F9 (Forcing) as the prerequisite. These chapters introduce the tools they use from classical set theory. They require familiarity with mathematical proofs and elementary logic. The HTML edition lets readers unfold each Lean block independently.
+
+## Proof coverage
+
+The [proof index](proof-index.md) links 69 numbered results and 46 exercises to both the English statements and checked Lean declarations. At least 32 items still require additional formalization, including the interpretation of class constructions in ZFC. Several background arguments are unnumbered. The index distinguishes these obligations from the number of declarations that compile. Every proof must ultimately have its complete checked code printed immediately after the English argument across all formats. The draft remains open until those obligations have been discharged.
 
 ## Scope of verification
 

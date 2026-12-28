@@ -1,7 +1,7 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-F16.lean   SHA256 384bba8cc2a04a7ddd4091b5c92c96b38eafbd63e03f3d3479254faa0fdcfc63
+F16.lean   SHA256 ccd33af18e7893421d5031ddb7e00d5ff0781761e8204d957f59e49d55e3fd41
 Lean documentation mode: Verso
-Checked declarations: 172
+Checked declarations: 188
 Observed dependencies: Classical.choice, Quot.sound, propext
 
 'LargeCardinals.Measure.hasPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -12,6 +12,8 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Measure.either' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.principalAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.twoPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.twoPrincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.noSingletonTail' depends on axioms: [propext, Quot.sound]
 'LargeCardinals.Measure.oneColor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.uniqueColor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.closedOfColors' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -26,6 +28,7 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Measure.noEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.strongLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.diagonalCoding' does not depend on any axioms
+'LargeCardinals.Measure.noMatchingRow' does not depend on any axioms
 'LargeCardinals.Measure.largeMember' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.pressOfDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.diagonalOfPress' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -40,12 +43,14 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Measure.representative' does not depend on any axioms
 'LargeCardinals.Measure.noNewPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.atPointEvaluation' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.principalRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.identityIsNew' depends on axioms: [propext, Quot.sound]
 'LargeCardinals.Measure.aboveConstants' depends on axioms: [propext]
 'LargeCardinals.Measure.firstNew' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.segmentAtIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.missedPredecessor' depends on axioms: [propext, Quot.sound]
 'LargeCardinals.Measure.principalDiagonal' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.principalTail' does not depend on any axioms
 'LargeCardinals.Measure.descentTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.escapeFinite' depends on axioms: [propext, Quot.sound]
 'LargeCardinals.Measure.escapes' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -66,6 +71,7 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Worlds.pairInitial' depends on axioms: [propext]
 'LargeCardinals.Worlds.failsDownward' depends on axioms: [propext]
 'LargeCardinals.Worlds.subsetAbsolute' does not depend on any axioms
+'LargeCardinals.Worlds.buildCollapse' depends on axioms: [propext]
 'LargeCardinals.Worlds.collapseInjective' does not depend on any axioms
 'LargeCardinals.Worlds.collapseInitial' does not depend on any axioms
 'LargeCardinals.Worlds.collapseUnique' depends on axioms: [propext, Quot.sound]
@@ -89,8 +95,11 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Construction.matchingStages' depends on axioms: [Quot.sound]
 'LargeCardinals.Construction.noOmissions' does not depend on any axioms
 'LargeCardinals.Measure.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.neverDecreases' does not depend on any axioms
+'LargeCardinals.Measure.allOrdinals' does not depend on any axioms
 'LargeCardinals.Measure.smallTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.oldPredecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.firstMovement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.firstGap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Scott.fixed' does not depend on any axioms
 'LargeCardinals.Scott.fixedFormula' depends on axioms: [propext]
@@ -106,6 +115,7 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Measure.countableOfData' does not depend on any axioms
 'LargeCardinals.Measure.normalWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.samePush' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.constantWins' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.identityMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.factorRow' depends on axioms: [propext, Quot.sound]
 'LargeCardinals.Measure.factorInjective' depends on axioms: [propext, Quot.sound]
@@ -116,8 +126,10 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Measure.undoIffThin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.ontoFactor' depends on axioms: [propext, Quot.sound]
 'LargeCardinals.Measure.constantMiss' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.constantRange' depends on axioms: [propext, Quot.sound]
 'LargeCardinals.Measure.constantOrThin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.normalFactorOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.thinExcludesConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.twoChanges' depends on axioms: [propext, Quot.sound]
 'LargeCardinals.Measure.firstVote' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.secondVote' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -127,6 +139,7 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Measure.graphSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.lostCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.regainCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.projectionCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.rowTest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.byRowsPack' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.rowsInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -162,9 +175,11 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Measure.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.determined' depends on axioms: [propext, Quot.sound]
 'LargeCardinals.Measure.closedOfDetermined' depends on axioms: [propext, Quot.sound]
+'LargeCardinals.Measure.sequenceClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.hiddenEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.uniqueAssembly' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Ranks.recover' does not depend on any axioms
+'LargeCardinals.Ranks.smallUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Ranks.fixedRegion' depends on axioms: [propext]
 'LargeCardinals.Ranks.subsetsInside' does not depend on any axioms
 'LargeCardinals.Ranks.gainsPoint' does not depend on any axioms
@@ -176,3 +191,4 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'LargeCardinals.Measure.noRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LargeCardinals.Measure.presentAllowed' does not depend on any axioms
 'LargeCardinals.Measure.editedVote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeCardinals.Measure.alwaysYes' depends on axioms: [propext, Classical.choice, Quot.sound]

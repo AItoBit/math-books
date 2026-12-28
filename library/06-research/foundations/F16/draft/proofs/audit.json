@@ -1,7 +1,7 @@
 {
-  "source_sha256": "384bba8cc2a04a7ddd4091b5c92c96b38eafbd63e03f3d3479254faa0fdcfc63",
+  "source_sha256": "ccd33af18e7893421d5031ddb7e00d5ff0781761e8204d957f59e49d55e3fd41",
   "lean": "4.36.0",
-  "theorems": 172,
+  "theorems": 188,
   "dependencies": {
     "LargeCardinals.Measure.hasPoint": [
       "Classical.choice",
@@ -32,6 +32,15 @@
     ],
     "LargeCardinals.Measure.twoPoints": [
       "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.twoPrincipal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.noSingletonTail": [
       "Quot.sound",
       "propext"
     ],
@@ -93,6 +102,7 @@
       "propext"
     ],
     "LargeCardinals.Measure.diagonalCoding": [],
+    "LargeCardinals.Measure.noMatchingRow": [],
     "LargeCardinals.Measure.largeMember": [
       "Classical.choice",
       "Quot.sound",
@@ -151,6 +161,11 @@
       "Quot.sound",
       "propext"
     ],
+    "LargeCardinals.Measure.principalRepresentative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "LargeCardinals.Measure.identityIsNew": [
       "Quot.sound",
       "propext"
@@ -176,6 +191,7 @@
       "Quot.sound",
       "propext"
     ],
+    "LargeCardinals.Measure.principalTail": [],
     "LargeCardinals.Measure.descentTransfer": [
       "Classical.choice",
       "Quot.sound",
@@ -257,6 +273,9 @@
       "propext"
     ],
     "LargeCardinals.Worlds.subsetAbsolute": [],
+    "LargeCardinals.Worlds.buildCollapse": [
+      "propext"
+    ],
     "LargeCardinals.Worlds.collapseInjective": [],
     "LargeCardinals.Worlds.collapseInitial": [],
     "LargeCardinals.Worlds.collapseUnique": [
@@ -326,12 +345,19 @@
       "Quot.sound",
       "propext"
     ],
+    "LargeCardinals.Measure.neverDecreases": [],
+    "LargeCardinals.Measure.allOrdinals": [],
     "LargeCardinals.Measure.smallTarget": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "LargeCardinals.Measure.oldPredecessor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.firstMovement": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -385,6 +411,11 @@
       "Quot.sound",
       "propext"
     ],
+    "LargeCardinals.Measure.constantWins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "LargeCardinals.Measure.identityMinimal": [
       "Classical.choice",
       "Quot.sound",
@@ -428,12 +459,21 @@
       "Quot.sound",
       "propext"
     ],
+    "LargeCardinals.Measure.constantRange": [
+      "Quot.sound",
+      "propext"
+    ],
     "LargeCardinals.Measure.constantOrThin": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "LargeCardinals.Measure.normalFactorOnto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.thinExcludesConstant": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -478,6 +518,11 @@
       "propext"
     ],
     "LargeCardinals.Measure.regainCoordinate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.projectionCriterion": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -638,6 +683,11 @@
       "Quot.sound",
       "propext"
     ],
+    "LargeCardinals.Measure.sequenceClosure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "LargeCardinals.Measure.hiddenEntry": [
       "Classical.choice",
       "Quot.sound",
@@ -649,6 +699,11 @@
       "propext"
     ],
     "LargeCardinals.Ranks.recover": [],
+    "LargeCardinals.Ranks.smallUnion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "LargeCardinals.Ranks.fixedRegion": [
       "propext"
     ],
@@ -679,6 +734,11 @@
     ],
     "LargeCardinals.Measure.presentAllowed": [],
     "LargeCardinals.Measure.editedVote": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LargeCardinals.Measure.alwaysYes": [
       "Classical.choice",
       "Quot.sound",
       "propext"

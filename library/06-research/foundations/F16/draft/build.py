@@ -3,7 +3,7 @@ from pathlib import Path
 import re, html, json, zipfile, hashlib
 import xml.etree.ElementTree as ET
 import fitz
-import audit, printbook, practice
+import audit, printbook, practice, proof_index
 
 source=Path("proofs/F16.lean").read_text()
 title="Large Cardinals and Inner Models"
@@ -182,6 +182,7 @@ if __name__=="__main__":
     starts,n=printbook.render(chapters)
     links=check_print(starts,n)
     exercise_count=practice.index(source,a)
+    proof_index.index(source,a)
     report={"code":"F16","status":"draft","target_pdf_pages":450,"pdf_pages":n,
        "chapters":len(chapters)-2, "starts":{t:i for (t,_),i in zip(chapters,starts)},
        "pdf_internal_links":links,"solved_exercises":exercise_count,

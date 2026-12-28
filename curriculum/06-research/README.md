@@ -9,7 +9,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | Code | Subject | Target | PDF pages | PDF | EPUB | Verso | Checks |
 | --- | --- | ---: | ---: | --- | --- | --- | ---: |
 | F15 | [History of Modern Mathematics](F15/) | 400 | 400 | [PDF](F15/F15.pdf) | [EPUB](F15/F15.epub) | [Lean 4](F15/F15.lean) | [34](F15/axioms.txt) |
-| F16 | [Large Cardinals and Inner Models](F16/) | 450 | 135 | [PDF](F16/F16.pdf) | [EPUB](F16/F16.epub) | [Lean 4](F16/F16.lean) | [172](F16/axioms.txt) |
+| F16 | [Large Cardinals and Inner Models](F16/) | 450 | 140 | [PDF](F16/F16.pdf) | [EPUB](F16/F16.epub) | [Lean 4](F16/F16.lean) | [188](F16/axioms.txt) |
 | F17 | [Descriptive Set Theory and Borel Combinatorics](F17/) | 400 | 26 | [PDF](F17/F17.pdf) | [EPUB](F17/F17.epub) | [Lean 4](F17/F17.lean) | [50](F17/axioms.txt) |
 | F18 | [O-Minimality and Diophantine Geometry](F18/) | 400 | 19 | [PDF](F18/F18.pdf) | [EPUB](F18/F18.epub) | [Lean 4](F18/F18.lean) | [26](F18/axioms.txt) |
 | F19 | [Stability and Neostability](F19/) | 400 | 15 | [PDF](F19/F19.pdf) | [EPUB](F19/F19.epub) | [Lean 4](F19/F19.lean) | [22](F19/axioms.txt) |

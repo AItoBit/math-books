@@ -2,7 +2,7 @@
 
 [PDF](F16.pdf) · [EPUB](F16.epub) · [Lean 4 with Verso](F16.lean) · [Axiom report](axioms.txt) · [Research library](../)
 
-**Working edition** · 135 PDF pages · 450 planned pages · 172 checked declarations
+**Working edition** · 140 PDF pages · 450 planned pages · 188 checked declarations
 
 From intersections and diagonal closure to ultrapowers, constructibility and the argument for Scott’s theorem. The later chapters cover normalization, comparison maps, stationary reflection, closure under sequences and the Mitchell relation.
 

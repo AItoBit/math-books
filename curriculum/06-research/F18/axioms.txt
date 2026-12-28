@@ -1,7 +1,7 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-F18.lean   SHA256 236883db0241519f75aa4256a56a6be6820fbe1d0a576c430ad9ed882a8eebe1
+F18.lean   SHA256 017115ef601ae0d19e25725e857049b9faba72b2d5f0a25005eedbac1434217d
 Lean documentation mode: Verso
-Checked declarations: 35
+Checked declarations: 41
 Observed dependencies: Classical.choice, Quot.sound, propext
 
 'F18.trace_pieces' does not depend on any axioms
@@ -39,3 +39,9 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'F18.settles_constant' does not depend on any axioms
 'F18.finite_tests_settle' depends on axioms: [propext, Quot.sound]
 'F18.no_common_threshold' depends on axioms: [propext, Quot.sound]
+'F18.convex_inter' does not depend on any axioms
+'F18.convex_inter_pieces' depends on axioms: [propext, Quot.sound]
+'F18.pieces_inter' depends on axioms: [propext, Quot.sound]
+'F18.parabolaDet_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.parabolaDet_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F18.parabolaDet_example' does not depend on any axioms

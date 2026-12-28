@@ -2,7 +2,7 @@
 
 [PDF](F18.pdf) · [EPUB](F18.epub) · [Lean 4 with Verso](F18.lean) · [Proof index](proofs.md) · [Axiom report](axioms.txt) · [Research library](../)
 
-**Working edition** · 23 PDF pages · 400 planned pages · 35 checked declarations
+**Working edition** · 27 PDF pages · 400 planned pages · 41 checked declarations
 
 How convex pieces constrain observations and how rational points accumulate on a parabola.
 
@@ -19,6 +19,8 @@ How convex pieces constrain observations and how rational points accumulate on a
 - 6. Two ways to compare height searches
 - 7. Measuring growth with explicit witnesses
 - 8. One threshold for finitely many tests
+- 9. Intersecting two finite decompositions
+- 10. A determinant test on the parabola
 
 ## Check the source
 
@@ -48,7 +50,7 @@ applications involving modular functions.
 | Front and back matter | 15 | Notation, bibliographic notes and index |
 | Total | 400 | Planned length |
 
-This working edition develops elementary material from Parts I and III.
+This working edition develops elementary material from Parts I and III and a determinant example for Part IV.
 The Lean audit covers finite decompositions, reduced fractions and
-exact height searches. Parts II and IV–VI remain planned. For the
+exact height searches. Parts II and V–VI and most of Part IV remain planned. For the
 general counting theorem see [Pila and Wilkie (2006)](https://doi.org/10.1215/S0012-7094-06-13336-7).

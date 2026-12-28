@@ -912,4 +912,158 @@ theorem no_common_threshold :
   omega
 
 
+/-!
+## 9. Intersecting two finite decompositions
+
+On a line, intersecting two convex pieces leaves a convex piece,
+possibly empty. If two endpoints belong to the intersection, both
+pieces contain the endpoints, so both contain every intermediate
+point. The same argument works for any ordered type in the sense
+used in Chapter 1.
+
+For finite decompositions, distribute intersection over union.
+First intersect one convex piece A with a union B. For each
+piece of B, form its intersection with A. Then repeat for every
+piece of the first decomposition. A decomposition with m pieces
+intersected with one with n pieces therefore has a presentation
+with at most mn intersections, before empty pieces are removed.
+
+This bound counts the pieces in the displayed construction.
+A presentation can contain overlapping pieces, and fewer pieces
+may suffice. For instance, splitting a closed interval at an
+interior point into two closed subintervals gives two pieces
+even though their union is convex.
+
+### Exercise
+
+Consider A given by the intervals from 0 to 2 and from 4 to 6,
+and B given by the intervals from 1 to 5 and from 7 to 8.
+Take all intervals closed. Compute the nonempty intersections.
+
+### Solution
+
+The first interval of A meets the first of B from 1 to 2.
+The second interval of A meets that same interval of B from 4
+to 5. Neither interval of A reaches the second interval of B.
+The resulting union has two separated pieces.
+-/
+
+theorem convex_inter {X : Type} [LE X] {A B : X → Prop}
+    (a : Convex A) (b : Convex B) : Convex (fun x => A x ∧ B x) :=
+  fun _ _ _ hxy hyz hx hz => ⟨a hxy hyz hx.1 hz.1, b hxy hyz hx.2 hz.2⟩
+
+theorem convex_inter_pieces {X : Type} [LE X] {A B : X → Prop}
+    (a : Convex A) (b : Pieces B) : Pieces (fun x => A x ∧ B x) := by
+  induction b with
+  | empty =>
+    have eq : (fun x => A x ∧ False) = (fun _ => False) := by
+      funext x
+      exact propext (by simp)
+    rw [eq]
+    exact Pieces.empty
+  | @join C D c _ ih =>
+    have eq : (fun x => A x ∧ (C x ∨ D x)) =
+        (fun x => (A x ∧ C x) ∨ (A x ∧ D x)) := by
+      funext x
+      exact propext and_or_left
+    rw [eq]
+    exact Pieces.join (convex_inter a c) ih
+
+theorem pieces_inter {X : Type} [LE X] {A B : X → Prop}
+    (a : Pieces A) (b : Pieces B) : Pieces (fun x => A x ∧ B x) := by
+  have merge {P Q : X → Prop} (p : Pieces P) (q : Pieces Q) :
+      Pieces (fun x => P x ∨ Q x) := by
+    induction p with
+    | empty =>
+      have eq : (fun x => False ∨ Q x) = Q := by
+        funext x
+        exact propext (by simp)
+      rw [eq]
+      exact q
+    | @join C D c _ ih =>
+      have eq : (fun x => (C x ∨ D x) ∨ Q x) =
+          (fun x => C x ∨ (D x ∨ Q x)) := by
+        funext x
+        exact propext or_assoc
+      rw [eq]
+      exact Pieces.join c ih
+  induction a with
+  | empty =>
+    have eq : (fun x => False ∧ B x) = (fun _ => False) := by
+      funext x
+      exact propext (by simp)
+    rw [eq]
+    exact Pieces.empty
+  | @join C D c _ ih =>
+    have eq : (fun x => (C x ∨ D x) ∧ B x) =
+        (fun x => (C x ∧ B x) ∨ (D x ∧ B x)) := by
+      funext x
+      apply propext
+      constructor
+      · rintro ⟨h, b⟩
+        exact h.elim (fun c => Or.inl ⟨c, b⟩) (fun d => Or.inr ⟨d, b⟩)
+      · intro h
+        exact h.elim (fun ⟨c, b⟩ => ⟨Or.inl c, b⟩)
+          (fun ⟨d, b⟩ => ⟨Or.inr d, b⟩)
+    rw [eq]
+    exact merge (convex_inter_pieces c b) ih
+
+/-!
+## 10. A determinant test on the parabola
+
+Before counting rational points, it helps to understand which
+small algebraic relations a collection of points can satisfy.
+Take three points of the parabola with abscissas a, b and c.
+A linear equation in the plane would give a nonzero linear
+relation between the columns formed by 1, x and x squared at
+these three points. The corresponding determinant factors
+as the product of the three pairwise differences, with signs
+fixed by the row order.
+
+Subtract the first row from the second and third rows. The
+new second row starts with zero and has remaining entries
+b−a and b²−a². The new third row starts with zero and has
+entries c−a and c²−a². The determinant reduces to the
+two-by-two determinant of those entries. Now factor each
+difference of squares. The expression becomes
+(b−a)(c−a)((c+a)−(b+a)), giving the desired third factor c−b.
+
+For three distinct integer abscissas the determinant is
+nonzero. This is an exact algebraic test. Converting such a
+test into an upper bound for rational points in a small box
+requires additional estimates for denominators and the
+variation of the functions sampled.
+
+### Exercise
+
+Compute the determinant for abscissas 0, 2 and 5 in that
+order, and predict the result after exchanging 2 and 5.
+
+### Solution
+
+The factors are 2, 5 and 3, giving 30. After the exchange
+they are 5, 2 and −3, giving −30. Both values are nonzero,
+as the three abscissas are distinct.
+-/
+
+def parabolaDet (a b c : Int) : Int :=
+  (b - a) * (c^2 - a^2) - (c - a) * (b^2 - a^2)
+
+theorem parabolaDet_factor (a b c : Int) :
+    parabolaDet a b c = (b - a) * (c - a) * (c - b) := by
+  unfold parabolaDet
+  grind only
+
+theorem parabolaDet_nonzero {a b c : Int}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : parabolaDet a b c ≠ 0 := by
+  rw [parabolaDet_factor]
+  have h₁ : b - a ≠ 0 := by omega
+  have h₂ : c - a ≠ 0 := by omega
+  have h₃ : c - b ≠ 0 := by omega
+  exact Int.mul_ne_zero (Int.mul_ne_zero h₁ h₂) h₃
+
+theorem parabolaDet_example : parabolaDet 0 2 5 = 30 ∧ parabolaDet 0 5 2 = -30 := by
+  decide
+
+
 end F18

@@ -177,6 +177,12 @@ def render(root, books, slug, base="../"):
     for module, title in data["books"].items():
         links = editions(module, slug, base)
         data["books"][module] = dict(title=title, href=links["Read"], editions=links)
+    import research_reader
+    data["research"] = {}
+    for book in research_reader.catalogue(root):
+        links = research_reader.editions(book, base)
+        data["research"][book["module"]] = dict(title=book["title"], href=links["Read"],
+                                                 editions=links, pages=book["length"], target=book["target"])
     site_root = base.removesuffix("read/") if base.endswith("/read/") else base + "../"
     for edition in graduate_editions(root, site_root):
         code = edition["code"]

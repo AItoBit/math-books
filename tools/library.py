@@ -1,8 +1,5 @@
 """Build the English bookshelf and its standalone HTML and EPUB editions."""
 
-import csv
-import json
-from hashlib import sha256
 from html import escape
 import discrete_site
 import complex_analysis_site
@@ -16,6 +13,7 @@ from zipfile import ZipFile
 
 from reader_art import cover
 import curriculum
+import research_reader
 from csv import DictReader
 from reader_catalog import PREVIEW_MODULES, catalogue, slug
 from reader_epub import write_epub
@@ -74,7 +72,7 @@ def page(title, text, body, kind, trail="", depth=0, math=False):
 <main id="content" class="wrap" tabindex="-1">
 {body}
 </main>
-<footer class="wrap"><a href="{home}">Math Books</a> <span>Mathematics degree · Lean 4</span>
+<footer class="wrap"><a href="{home}">Math Books</a> <span>Mathematics · Lean 4</span>
 <a href="#content">Back to top ↑</a></footer>
 </body></html>'''
 
@@ -152,7 +150,29 @@ def graduate_shelf(editions):
             + "".join(articles) + '</section>')
 
 
-def shelf(books, graduate):
+def research_cards(research, base=""):
+    cards = []
+    for book in research:
+        code = book["module"]
+        urls = research_reader.editions(book, base)
+        to = urls["Read"]
+        title = escape(book["title"])
+        results = "".join(f'<li><a href="{to}{i}/">{i}. {escape(name)}</a></li>'
+                          for i, name in enumerate(book["chapters"], 1))
+        cards.append(f'''<li class="volume" data-year="research" data-book="{code}">
+<a class="front" href="{to}" aria-hidden="true" tabindex="-1">{jacket(book, to)}</a>
+<div class="byline">Research <span>·</span> {code} <span>·</span> Draft</div>
+<h2><a href="{to}">{title}</a></h2>
+<p class="count">{book['length']} / {book['target']} pages · {book['proofs']} checks</p>
+<div class="links"><a class="read" href="{to}">Read{ARROW}</a>
+<a href="{urls['PDF']}">PDF</a><a href="{urls['EPUB']}" download>EPUB</a>
+<a href="{urls['Verso']}">Verso</a></div>
+<details class="matches" hidden><summary></summary><ul>{results}</ul></details>
+</li>''')
+    return cards
+
+
+def shelf(books, graduate, research=()):
     cards = []
     total = sum(len(b["chapters"]) for b in books)
     years = sorted({b['year'] for b in books})
@@ -175,28 +195,35 @@ def shelf(books, graduate):
 <a href="../MathBooks/{m}/">Verso</a></div>
 <details class="matches" hidden><summary></summary><ul>{results}</ul></details>
 </li>''')
-    return page("Mathematics library", f"Read {len(books)} mathematics books in English with Lean 4 proofs.",
+    if research:
+        filters += '<button type="button" data-year="research" aria-pressed="false">Research</button>'
+        cards.extend(research_cards(research))
+    stats = f"{len(books)} degree books · {total} chapters · {len(years)} years"
+    if research:
+        stats += f" · {len(research)} research drafts"
+    return page("Mathematics library", "Read mathematics books and research drafts in English with Lean 4 proofs.",
                 f'''<div class="shelf-heading">
 <div><h1>Mathematics library</h1>
-<p id="stats" role="status">{len(books)} books · {total} chapters · {len(years)} years</p>
+<p id="stats" role="status">{stats}</p>
 <nav class="catalogue-links" aria-label="Browse the collection">
 <a href="curriculum/?view=books">All editions</a>
+<a href="#undergraduate-previews">Undergraduate drafts</a>
 <a href="#graduate">Graduate books</a>
 <a href="curriculum/">Subjects and reading paths</a>
 <a href="research/">Research drafts</a>
 <a href="{REPO}/tree/main/library">Book folders ↗</a></nav></div>
 <a id="resume" hidden>Continue reading</a></div>
-{graduate_shelf(graduate)}
-{undergraduate_previews()}
 <div class="filters" hidden>
-<div class="tabs" role="group" aria-label="Filter by year">
+<div class="tabs" role="group" aria-label="Filter by year or research">
 <button type="button" data-year="" aria-pressed="true">All books</button>{filters}</div>
 <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
  width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
 <input type="search" aria-label="Search books or chapters" placeholder="Search books or chapters" autocomplete="off"></label>
 </div>
 <p class="empty" hidden>No matches in this selection. <button type="button">Show all books</button></p>
-<ul class="shelf">{"".join(cards)}</ul>''', "library")
+<ul class="shelf">{"".join(cards)}</ul>
+{graduate_shelf(graduate)}
+{undergraduate_previews()}''', "library")
 
 
 def contents(b, current=0):
@@ -457,54 +484,15 @@ class LinkCheck(HTMLParser):
             raise ValueError(f"Broken reference {dest} from {self.path}")
 
 
-def stage_research_drafts(shelf_dir):
-    """Stage the five reviewed working editions with their current page counts."""
-    source = ROOT / "curriculum" / "06-research"
-    destination = shelf_dir / "research"
-    codes = {"F22", "F23", "F24", "F25", "A12"}
-    with (source / "volumes.csv").open(encoding="utf-8", newline="") as file:
-        volumes = [row for row in csv.DictReader(file) if row["code"] in codes]
-    if {row["code"] for row in volumes} != codes or len(volumes) != len(codes):
-        raise ValueError("Missing or duplicate research draft in the catalogue")
-    cards = []
-    readers = []
-    for row in volumes:
-        code = row["code"]
-        title = escape(row["title"])
-        folder = source / code
-        edition = json.loads((folder / "edition.json").read_text(encoding="utf-8"))
-        if edition["code"] != code or edition["status"] != "draft" or edition["target_pdf_pages"] != int(row["pages"]):
-            raise ValueError(f"Invalid draft metadata for {code}")
-        here = destination / code.lower()
-        here.mkdir(parents=True, exist_ok=True)
-        for ext in ("html", "pdf", "epub", "lean"):
-            name = f"{code}.{ext}"
-            data = (folder / name).read_bytes()
-            if sha256(data).hexdigest() != edition["sha256"][name]:
-                raise ValueError(f"Stale research edition: {name}")
-            if ext == "lean" and data != (ROOT / "MathBooks" / "Research" / name).read_bytes():
-                raise ValueError(f"Verso source disagrees with the edition: {name}")
-            (here / name).write_bytes(data)
-        base = f"{code.lower()}/{code}"
-        readers.append(here / f"{code}.html")
-        cards.append(f"""<li class="volume">
-<p class="byline">{code} · Working draft</p>
-<h2><a href="{base}.html">{title}</a></h2>
-<p class="count">{edition['pdf_pages']} of {edition['target_pdf_pages']} target pages · {edition['chapters']} chapters</p>
-<div class="links"><a class="read" href="{base}.html">Read{ARROW}</a>
-<a href="{base}.pdf">PDF</a><a href="{base}.epub" download>EPUB</a>
-<a href="{base}.lean">Verso source</a></div>
-</li>""")
-    index = destination / "index.html"
-    body = f"""<div class="shelf-heading"><div>
-<h1>Research drafts</h1>
-<p>Read the current English manuscripts with worked exercises and Lean 4 proofs.</p>
-</div></div>
-<ul class="shelf">{"".join(cards)}</ul>"""
-    write(index, page("Research drafts", "Working editions from the research mathematics catalogue.",
-                      body, "library", depth=1))
-    for path in [index, *readers]:
-        LinkCheck(path)
+def stage_shelf(out, volumes):
+    """Publish both landing pages before checking the research readers' return links."""
+    shelf_dir = out / "read"
+    plan = shelf_dir / "curriculum" / "index.html"
+    write(plan, curriculum.render(ROOT, volumes, slug))
+    research = research_reader.catalogue(ROOT)
+    write(shelf_dir / "index.html", shelf(volumes, curriculum.graduate_editions(ROOT), research))
+    research_reader.stage(ROOT, out, research)
+    LinkCheck(plan)
 
 
 def build(out: Path, books: dict):
@@ -587,11 +575,7 @@ def build(out: Path, books: dict):
             if z.testzip() or z.read("mimetype") != b"application/epub+zip":
                 raise ValueError(f"Unreadable EPUB for {module}")
         edition_link(origin, f"read/{slug(module)}/", "Read by chapter")
-    plan = shelf_dir / "curriculum" / "index.html"
-    write(plan, curriculum.render(ROOT, volumes, slug))
-    write(shelf_dir / "index.html", shelf(volumes, curriculum.graduate_editions(ROOT)))
-    stage_research_drafts(shelf_dir)
-    LinkCheck(plan)
+    stage_shelf(out, volumes)
     edition_link(out / "index.html", "read/", "Browse the illustrated library")
     for path in [shelf_dir / "index.html", *pages]:
         LinkCheck(path)

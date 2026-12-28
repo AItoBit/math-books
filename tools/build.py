@@ -29,6 +29,7 @@ import physics
 import linear_site
 import catalog
 import library
+import research_reader
 
 import year2
 import manifolds_site
@@ -295,26 +296,27 @@ if __name__ == "__main__":
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
     subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
-    subprocess.run(["lake", "build"], cwd=ROOT, check=True)
-    sampling = sampling_site.audit(BOOKS["SamplingTechniques"][2])
-    first_courses.audit("Geometry")
-    operator_report = operators.audit()
-    year_one = first_year.audit()
-    workshops = first_year.check_workshops()
-    linear_report = check_linear.check()
-    physics_report = physics.check()
-    second_year = year2.check()
-    report = third_year.audit()
-    fourth_year = year4.audit()
-    topology_report = year4.check("AlgebraicTopology", 24)
-    functional_analysis.audit()
-    if os.name == "nt":
-        # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro
-        # needs LEAN_EXPORTING for its two functions to appear in the DLL.
-        # Apply the flag only to that object, using Lean's bundled clang.
-        subprocess.run(["lake", "build", "MD4Lean/wrapperObj"], cwd=ROOT, check=True,
-                       env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
-    subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
+    with research_reader.verso_sources(ROOT):
+        subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+        sampling = sampling_site.audit(BOOKS["SamplingTechniques"][2])
+        first_courses.audit("Geometry")
+        operator_report = operators.audit()
+        year_one = first_year.audit()
+        workshops = first_year.check_workshops()
+        linear_report = check_linear.check()
+        physics_report = physics.check()
+        second_year = year2.check()
+        report = third_year.audit()
+        fourth_year = year4.audit()
+        topology_report = year4.check("AlgebraicTopology", 24)
+        functional_analysis.audit()
+        if os.name == "nt":
+            # At this pinned MD4Lean revision the C wrapper's LEAN_EXPORT macro
+            # needs LEAN_EXPORTING for its two functions to appear in the DLL.
+            # Apply the flag only to that object, using Lean's bundled clang.
+            subprocess.run(["lake", "build", "MD4Lean/wrapperObj"], cwd=ROOT, check=True,
+                           env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
+        subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
     preview = ROOT / "curriculum/05-graduate/F8-model-theory"
     for extension in ("pdf", "epub"):

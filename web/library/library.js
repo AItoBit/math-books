@@ -86,7 +86,7 @@
   const cards = Array.from(document.querySelectorAll(".volume"));
   const summary = one("#stats").textContent;
   const url = new URL(location.href);
-  let year = url.searchParams.get("year");
+  let year = url.searchParams.get("level") === "research" ? "research" : url.searchParams.get("year");
   if (!tabs.some(tab => tab.dataset.year === year)) year = "";
   input.value = url.searchParams.get("q") || "";
   const normal = s => s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
@@ -100,7 +100,8 @@
       card.hidden = !!year && card.dataset.year !== year;
       if (card.hidden) continue;
       const title = normal(card.querySelector("h2").textContent);
-      const terms = words.filter(word => !title.includes(word));
+      const code = normal(card.dataset.book);
+      const terms = words.filter(word => word !== code && !title.includes(word));
       const matches = card.querySelector(".matches");
       let hits = 0;
       for (const row of matches.querySelectorAll("li")) {
@@ -116,9 +117,11 @@
     }
     one(".empty").hidden = !!books;
     one("#stats").textContent = year || query ?
-      amount(books, "book") + " · " + amount(chapters, "chapter") : summary;
+      amount(books, year === "research" ? "research draft" : "book") +
+      " · " + amount(chapters, "chapter") : summary;
     if (update) {
-      for (const [key, val] of [["year", year], ["q", query]]) {
+      const research = year === "research";
+      for (const [key, val] of [["year", research ? "" : year], ["level", research ? "research" : ""], ["q", query]]) {
         if (val) url.searchParams.set(key, val);
         else url.searchParams.delete(key);
       }

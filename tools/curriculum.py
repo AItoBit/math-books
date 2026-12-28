@@ -137,6 +137,29 @@ def editions(module, slug, base="https://aitobit.github.io/math-books/read/"):
             "EPUB": reader + module + ".epub", "Verso": root + f"MathBooks/{module}/"}
 
 
+def graduate_editions(root, base="../"):
+    """Return graduate editions in curriculum order with their deployed links."""
+    folder = root / "curriculum" / "05-graduate"
+    volumes = {v["code"]: v for v in rows(folder / "volumes.csv", "code title year pages prerequisites")}
+    registered = {}
+    for row in rows(folder / "editions.csv", "code files verso status"):
+        code, files, verso, status = (row[field] for field in ("code", "files", "verso", "status"))
+        if (code not in volumes or code in registered or not status.strip()
+                or not all(re.fullmatch(r"[A-Z][A-Za-z0-9]*", name) for name in (files, verso))):
+            raise ValueError(f"Invalid graduate edition for {code}")
+        reader = f"{base}books/{files}/"
+        registered[code] = {
+            **volumes[code], "status": status, "links": {
+                "Read": reader,
+                "PDF": reader + files + ".pdf",
+                "EPUB": reader + files + ".epub",
+                "Verso": f"{base}MathBooks/{verso}/",
+                "Lean": reader + files + ".lean",
+            },
+        }
+    return [registered[code] for code in volumes if code in registered]
+
+
 def render(root, books, slug, base="../"):
     data = load(root, books)
     for group in ("volumes", "projects"):

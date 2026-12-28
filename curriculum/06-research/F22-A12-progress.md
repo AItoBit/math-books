@@ -2,7 +2,7 @@
 
 [Research index](README.md) · [Batch branch](https://github.com/AItoBit/math-books/tree/research/f22-f25-a12-inline-lean) · [Draft PR #62](https://github.com/AItoBit/math-books/pull/62) · [Build instructions](../../tools/research_inline/README.md)
 
-These five manuscripts are in development. Page counts include the cover and contents. A check counts one named result, including worked exercises. Local proof steps belong to their enclosing result. The public reader has no release from this batch.
+These five manuscripts are in development. Page counts include the cover and contents. A check counts one named result, including worked exercises. Local proof steps belong to their enclosing result. The site build includes these editions on the [Research drafts shelf](https://aitobit.github.io/math-books/read/research/).
 
 | Code | Title | Status | PDF pages / goal | Source | Editions | Checks |
 | --- | --- | --- | ---: | --- | --- | ---: |

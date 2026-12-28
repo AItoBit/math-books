@@ -1,0 +1,24 @@
+{
+  "source_sha256": "30b9e18e67a559aaa240af985eb0405b768efdcf315b4bf4ac70de16f1395a06",
+  "lean": "4.36.0",
+  "theorems": 10,
+  "dependencies": {
+    "F24.least": [],
+    "F24.boundary": [],
+    "F24.reuse": [],
+    "F24.circular": [],
+    "F24.sound": [],
+    "F24.deadline": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.missed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F24.simulate": [],
+    "F24.conservative": [],
+    "F24.extra": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "code": "F25",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 11,
+  "chapters": 4,
+  "starts": {
+    "Tensor Categories": 3,
+    "1. Reading the pentagon": 4,
+    "2. A string that will not straighten": 6,
+    "3. Multiplicities and a fusion rule": 8,
+    "4. Recovering a missing factor": 10
+  },
+  "pdf_internal_links": 15,
+  "solved_exercises": 4,
+  "lean_theorems": 10,
+  "sha256": {
+    "F25.lean": "b7359fba77bebb1d8315ca9495f4ff88cb3d9f448b8133c02c738ea508c08c4c",
+    "audit.json": "5c0225e0c4763ae976926d6999d98278f2810b533279d5c5d887ba8f40e7284c",
+    "F25.pdf": "f82592da950bb4437a562c1e98f8216ff74897713aae9615baf62645730c3584",
+    "F25.epub": "125ae4aedbfcf1a028a3869eb25f1649223359b817b1f4abe9cdaaa7930bfe88",
+    "F25.html": "923194754bf01da01c4fd6792e76aadb0936488c25716c1528acbeb358e56696"
+  }
+}

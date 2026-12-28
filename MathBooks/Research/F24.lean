@@ -52,4 +52,185 @@ theorem boundary (x : D) (clean : ¬ Affected uses edit x) :
     ¬ edit x ∧ ∀ y, uses x y → ¬ Affected uses edit y := by
   exact ⟨fun e => clean (.seed e), fun _ edge h => clean (.step edge h)⟩
 
+
+/-!
+# 2. What a clean certificate needs
+
+A graph only says which information can travel. We now specify what must be true of the checker for a clean certificate to remain meaningful. Imagine assigning each declaration a value of type V. This might be a statement together with its elaborated body. Choose a notion of equality for which reuse is actually justified. Displayed names alone would be a poor choice.
+
+Write old and fresh for two assignments. Assume local agreement. At an unedited declaration, agreement of the two assignments on every immediate prerequisite forces agreement at the declaration. This is a contract to be justified for the checker being modeled. In particular an unrecorded dependence on an option or a generated instance could invalidate the contract.
+
+A rank assigns a natural number to every declaration. Require that every edge to a prerequisite strictly lowers rank. This supplies the induction that the propagation argument in Chapter 1 did not need.
+-/
+
+variable {V : Type}
+
+def Local (uses : D → D → Prop) (edit : D → Prop)
+    (old fresh : D → V) : Prop :=
+  ∀ x, ¬ edit x → (∀ y, uses x y → old y = fresh y) → old x = fresh x
+
+def Ranked (uses : D → D → Prop) (r : D → Nat) : Prop :=
+  ∀ x y, uses x y → r y < r x
+
+/-!
+**Theorem 2.1 · Reuse under a local contract.** Given a ranking and local agreement, the old and fresh assignments agree at every clean declaration.
+
+**Proof.** Use strong induction on the rank of the declaration under inspection. Keep its name free, since many declarations may have the same rank. By the clean boundary exercise the declaration is unedited and all its prerequisites are clean. A prerequisite has smaller rank, so the induction hypothesis gives agreement there. Apply the local contract. At rank zero there can be no smaller natural rank, so the same argument also covers leaves.
+-/
+
+theorem reuse (old fresh : D → V) (r : D → Nat) (order : Ranked uses r)
+    (contract : Local uses edit old fresh) (x : D)
+    (clean : ¬ Affected uses edit x) : old x = fresh x := by
+  generalize eq : r x = n
+  induction n using Nat.strongRecOn generalizing x with
+  | ind n ih =>
+    obtain ⟨stable, below⟩ := boundary x clean
+    apply contract x stable
+    intro y edge
+    have lt := order x y edge
+    rw [eq] at lt
+    exact ih (r y) lt y (below y edge) rfl
+
+/-!
+**Exercise 2.2 · Circular reassurance.** Construct a one-node graph with no edits and a local contract in which a clean node has different old and fresh Boolean values. Identify the precise failure of the rank assumption.
+
+**Solution.** Give the unique node an edge to itself. Use false for its old value and true for its fresh value. The local contract asks us to conclude agreement given agreement at all prerequisites. One prerequisite is the node itself, so the assumption already supplies the conclusion. No history can start, by least propagation applied to the empty collection. Finally a rank would have to be strictly less than itself.
+-/
+
+theorem circular :
+    ∃ (u : Unit → Unit → Prop) (e : Unit → Prop) (f g : Unit → Bool),
+      (∀ x, ¬ e x) ∧ Local u e f g ∧ ¬ Affected u e () ∧
+      f () ≠ g () ∧ ¬ ∃ r, Ranked u r := by
+  refine ⟨fun _ _ => True, fun _ => False, fun _ => false, fun _ => true,
+    fun _ h => h, ?_, ?_, by decide, ?_⟩
+  · intro x _ all
+    exact all x trivial
+  · intro h
+    exact least (fun _ => False) (fun _ z => z) (fun _ _ _ z => z) () h
+  · rintro ⟨r, hr⟩
+    exact Nat.lt_irrefl _ (hr () () trivial)
+
+/-!
+# 3. A finite rebuild schedule
+
+A history is good evidence for one red node. A scheduler wants the whole red region. Start with edits at round zero. At each subsequent round keep the marks already obtained and add every user of a marked prerequisite. We describe rounds by predicates to avoid committing to a particular representation of finite sets.
+
+Two obligations have different logical shapes. Soundness asks whether any mark is spurious. Completeness asks whether waiting long enough will reveal every justified mark. For the latter we want an explicit stopping rule, so we return to the rank from Chapter 2.
+-/
+
+def marked (uses : D → D → Prop) (edit : D → Prop) : Nat → D → Prop
+  | 0, x => edit x
+  | n+1, x => marked uses edit n x ∨
+      ∃ y, uses x y ∧ marked uses edit n y
+
+/-!
+**Proposition 3.1 · No spurious marks.** At any round, every marked node is affected, even without a ranking.
+
+**Proof.** Induct on the round. Every initial mark is an edit and thus a seed. An inherited mark already has a history by induction. For a new mark, induction supplies a history for its prerequisite, to which we append the edge witnessing the new mark.
+-/
+
+theorem sound (n : Nat) (x : D) :
+    marked uses edit n x → Affected uses edit x := by
+  induction n generalizing x with
+  | zero => exact fun h => .seed h
+  | succ n ih =>
+    rintro (old | ⟨y, edge, prev⟩)
+    · exact ih _ old
+    · exact .step edge (ih y prev)
+
+/-!
+**Theorem 3.2 · The rank deadline.** If r ranks the edges, then at every node whose rank is at most the round number, being marked is equivalent to being affected.
+
+**Proof.** Soundness supplies one direction. For the other, induct on the history, allowing the deadline to vary. A seed persists through all rounds by induction on the round, using the option to retain an old mark. For a final edge, rank strictly decreases along that edge, so the deadline cannot be zero. The predecessor of the deadline still bounds the rank of the prerequisite. Apply the history induction there and use the edge in the last round.
+-/
+
+theorem deadline (r : D → Nat) (order : Ranked uses r)
+    (n : Nat) (x : D) (limit : r x ≤ n) :
+    marked uses edit n x ↔ Affected uses edit x := by
+  refine ⟨sound n x, ?_⟩
+  intro h
+  induction h generalizing n with
+  | seed e =>
+    clear limit
+    induction n with
+    | zero => exact e
+    | succ n ih => exact Or.inl ih
+  | step edge _ ih =>
+    have lt := order _ _ edge
+    cases n with
+    | zero => omega
+    | succ n => exact Or.inr ⟨_, edge, ih n (by omega)⟩
+
+/-!
+**Exercise 3.3 · A shortcut that misses a client.** On the natural numbers let a user depend exactly on its immediate predecessor, with zero having no dependency. Edit only zero. Exhibit a declaration that is clean according to a one-round test but affected according to the history definition.
+
+**Solution.** Take two. It was not edited and its only prerequisite is one, which was not edited either. Nevertheless the seed at zero reaches one and then two. In the calculation the equation defining an edge is oriented with the user on the left. Reversing it would describe an entirely different rebuild.
+-/
+
+theorem missed :
+    let u := fun x y : Nat => x = y+1
+    let e := fun x : Nat => x = 0
+    ¬ marked u e 1 2 ∧ Affected u e 2 := by
+  constructor
+  · rintro (h | ⟨y, he, hy⟩)
+    · change 2 = 0 at h
+      omega
+    · change 2 = y+1 at he
+      change y = 0 at hy
+      omega
+  · exact .step (y := 1) rfl (.step (y := 0) rfl (.seed rfl))
+
+
+/-!
+# 4. Auditing a conservative dependency graph
+
+The previous proofs used a single relation. In practice one graph might come from a hand inspection of a proof and another from a build tool that tracks imports at file granularity. The larger graph may include many edges that do no work in a particular proof. Must we trust it to be exact?
+
+Let small record the actual dependencies, and big the ones reported by a scanner. A conservative scanner reports at least the actual dependencies. Think of the extra edges as an insurance cost measured in needless recompilations.
+
+**Theorem 4.1 · Simulation of histories.** Suppose every edge of small occurs in big. For the same edits, every declaration affected according to small is affected according to big.
+
+**Proof.** Regard the set affected in the larger graph as a candidate collection in the least propagation theorem. It contains the edits by the seed rule. For each small edge, obtain its large counterpart and extend the large history of the prerequisite. This proves the closure needed for least propagation. Even cycles introduced by a scanner are harmless for this inclusion.
+-/
+
+theorem simulate (small big : D → D → Prop)
+    (covers : ∀ x y, small x y → big x y) (x : D) :
+    Affected small edit x → Affected big edit x := by
+  apply least (Affected big edit) _ _ x
+  · intro y changed
+    exact .seed changed
+  · intro y z edge prev
+    exact .step (covers y z edge) prev
+
+/-!
+**Corollary 4.2 · Safe overestimation.** Assume that the actual graph is ranked and satisfies the local contract for the old and fresh assignments. If the scanner is conservative and a node is clean according to the scanner, then its two values agree. No ranking of the reported graph is required.
+
+**Proof.** An actual history at the node would produce a reported history by simulation. The scanner's cleanliness excludes that possibility. Use the reuse theorem with the actual graph, where the rank and contract are available. Notice which graph each hypothesis concerns. Requiring a rank on the conservative graph might reject useful scanners.
+-/
+
+theorem conservative (small big : D → D → Prop)
+    (covers : ∀ x y, small x y → big x y) (r : D → Nat)
+    (hr : Ranked small r) (old fresh : D → V)
+    (ok : Local small edit old fresh) (x : D)
+    (clean : ¬ Affected big edit x) : old x = fresh x := by
+  apply reuse old fresh r hr ok x
+  exact fun h => clean (simulate small big covers x h)
+
+/-!
+**Exercise 4.3 · The cost of one extra edge.** Use two declarations labeled false and true. Edit only false. Construct a conservative graph with exactly one extra edge that marks true even though the actual graph leaves it clean.
+
+**Solution.** Choose the actual graph with no edges. Report just that true uses false. Containment is vacuous. The edited set is already closed for the empty graph, so by least propagation any actual history reaching true would assert that true is false. In the reported graph append the extra edge to the seed at false. This explicitly separates the two affected regions.
+-/
+
+theorem extra :
+    let e := fun x : Bool => x = false
+    let u := fun _ _ : Bool => False
+    let v := fun x y : Bool => x = true ∧ y = false
+    (∀ x y, u x y → v x y) ∧ ¬ Affected u e true ∧ Affected v e true := by
+  refine ⟨fun _ _ h => h.elim, ?_, .step (y := false) ⟨rfl,rfl⟩ (.seed rfl)⟩
+  intro h
+  have conflict := least (fun x => x = false) (fun _ z => z)
+    (fun _ _ edge _ => False.elim edge) true h
+  cases conflict
+
 end F24

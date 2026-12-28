@@ -1,0 +1,37 @@
+{
+  "source_sha256": "b7359fba77bebb1d8315ca9495f4ff88cb3d9f448b8133c02c738ea508c08c4c",
+  "lean": "4.36.0",
+  "theorems": 10,
+  "dependencies": {
+    "F25.pentagon": [
+      "Quot.sound"
+    ],
+    "F25.triangle": [
+      "Quot.sound"
+    ],
+    "F25.rigidity": [],
+    "F25.noPartners": [],
+    "F25.table": [
+      "propext"
+    ],
+    "F25.associative": [
+      "propext"
+    ],
+    "F25.recurrence": [
+      "propext"
+    ],
+    "F25.change": [
+      "propext"
+    ],
+    "F25.fibers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F25.cancelOnly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+a3cb442f842013b63a9d1b7a0b5d3dacd3957b6e1852cab1293564f9ff7febe3
+Checked declarations: 10
+'F23.sectionLaw' does not depend on any axioms
+'F23.itinerary' does not depend on any axioms
+'F23.comparison' does not depend on any axioms
+'F23.forget' does not depend on any axioms
+'F23.missing' does not depend on any axioms
+'F23.singleton' does not depend on any axioms
+'F23.compose' does not depend on any axioms
+'F23.predicateIdentity' depends on axioms: [propext, Quot.sound]
+'F23.changeBase' depends on axioms: [propext, Quot.sound]
+'F23.survives' depends on axioms: [propext, Quot.sound]

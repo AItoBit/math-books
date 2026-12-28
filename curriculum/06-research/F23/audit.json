@@ -1,0 +1,26 @@
+{
+  "source_sha256": "a3cb442f842013b63a9d1b7a0b5d3dacd3957b6e1852cab1293564f9ff7febe3",
+  "lean": "4.36.0",
+  "theorems": 10,
+  "dependencies": {
+    "F23.sectionLaw": [],
+    "F23.itinerary": [],
+    "F23.comparison": [],
+    "F23.forget": [],
+    "F23.missing": [],
+    "F23.singleton": [],
+    "F23.compose": [],
+    "F23.predicateIdentity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.changeBase": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F23.survives": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

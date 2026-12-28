@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>A12 &#183; Geometric Representation Theory &#183; Draft</title><style>
+body{font:1.13em/1.65 Georgia,serif;max-width:42em;margin:0 auto;padding:1em 4% 3em;color:#142e41;background:#fffcf6}
+h1{font-size:2em;line-height:1.15;letter-spacing:-.02em;margin:1.6em 0 .9em}
+h2,nav,summary,.meta{font-family:system-ui,sans-serif;color:#00685e}
+h2{margin:2em 0 .4em;font-size:1.2em;line-height:1.3}
+h1,h2,summary{break-after:avoid}
+a{color:#00685e;text-underline-offset:.18em}
+p{margin:.76em 0;orphans:2;widows:2}
+strong{color:#943b20}
+nav ol{padding:0;list-style:none}
+nav li{border-bottom:1px solid #cadbd7;padding:.46em 0}
+pre{font:.81em/1.5 monospace;padding:.95em;background:#eaf5f3;color:#112e40;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.meta,summary{font-size:.75em;letter-spacing:.065em;font-weight:bold}
+section{padding-top:1em;border-top:1px solid #adcac8}
+summary{cursor:pointer}
+details{margin:1em 0;padding:.5em .8em;border-left:.25em solid #88bdb5;background:#eaf5f3}
+details pre{padding:0}
+.end{margin:3em 0 1em;border-top:1px solid #adcac8;padding-top:.6em;font:.9em/1.4 system-ui,sans-serif}
+@media(prefers-color-scheme:dark){body{background:#132e41;color:#edf5f6}h2,a,.meta,summary{color:#89dbce}strong{color:#f4b476}details,pre{color:#edf5f6;background:#203f54}}
+</style></head><body><nav id="contents"><p class="meta">A12 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Geometric Representation Theory</h1><ol><li><a href="#part0">Introduction</a></li><li><a href="#part1">1. What survives relabeling?</a></li><li><a href="#part2">2. The three flags</a></li><li><a href="#part3">3. Counting intermediate flags</a></li><li><a href="#part4">4. From a table to an operator</a></li></ol></nav><section id="part0"><p class="meta">A12 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>Geometric Representation Theory</h1>
+<p>Draw three points on a sheet of paper. Give an assistant permission to exchange the first two points or the last two. Suppose an observer scores each ordered pair of points, and the scores never change when the assistant moves both entries together. How many numbers should the observer write down?</p>
+<p>Our route into geometric representation theory begins with relative position. A flag records nested subspaces. Two flags have a relative position that survives a simultaneous change of coordinates. We will first study this question in a finite configuration, where we can see every entry of the table. Later we will connect the table to lines in a plane and to operators that count paths.</p>
+<p>We assume familiarity with functions and natural numbers, including zero. An ordered pair distinguishes the source from the target. A kernel here is just an assignment of a natural number to each ordered pair. Keeping counts nonnegative lets us study incidence before introducing scalar subtraction.</p>
+<h2>Lean preamble</h2>
+<pre><code>import Std
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option warningAsError true
+
+namespace A12</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part1">Next &#8594;</a></div></section><section id="part1"><p class="meta">A12 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>1. What survives relabeling?</h1>
+<p>Let X consist of points a, b and c. Let s exchange a and b and let t exchange b and c, leaving the remaining point in place each time. A kernel K is invariant when applying either move simultaneously to its two arguments preserves its value. A diagonal entry uses a point twice. Every other entry is called off the diagonal.</p>
+<pre><code>inductive X where
+  | a | b | c
+  deriving DecidableEq
+
+open X
+abbrev Kernel := X → X → Nat
+
+def s : X → X | a =&gt; b | b =&gt; a | c =&gt; c
+def t : X → X | a =&gt; a | b =&gt; c | c =&gt; b
+
+def Invariant (K : Kernel) : Prop :=
+  (∀ i j, K (s i) (s j) = K i j) ∧ (∀ i j, K (t i) (t j) = K i j)</code></pre>
+<p><strong>Theorem 1.1 · Two readings suffice.</strong> If K is invariant, every diagonal entry equals K at the pair a,a and every off-diagonal entry equals K at a,b.</p>
+<p><strong>Proof.</strong> The diagonal moves from a to b by s and on to c by t. For pairs of distinct points, start at a,b. The move s gives b,a. Applying t to these two pairs gives a,c and c,a. Applying s to the last two gives b,c and c,b. This lists all six oriented pairs. Every step preserves the reading, so each list has a common value.</p>
+<pre><code>theorem positions (K : Kernel) (h : Invariant K) (i j : X) :
+    K i j = if i = j then K a a else K a b := by
+  have bb : K b b = K a a := h.1 a a
+  have cc : K c c = K b b := h.2 b b
+  have ba : K b a = K a b := h.1 a b
+  have ac : K a c = K a b := h.2 a b
+  have ca : K c a = K b a := h.2 b a
+  have bc : K b c = K a c := h.1 a c
+  have cb : K c b = K c a := h.1 c a
+  cases i &lt;;&gt; cases j &lt;;&gt; simp [bb, cc, ba, ac, ca, bc, cb]</code></pre>
+<p><strong>Exercise 1.2 · Are the readings independent?</strong> Given arbitrary natural numbers d and e, construct an invariant kernel whose readings at a,a and a,b are respectively d and e.</p>
+<p><strong>Solution.</strong> Assign d when the inputs coincide and e otherwise. For each exchange the three equal pairs remain equal and the six unequal pairs remain unequal. Evaluating the two requested entries gives d and e in that order. We check the exchanges directly, so the reasoning does not depend on an unproved classification of permutations.</p>
+<pre><code>theorem realize (d e : Nat) :
+    ∃ K, Invariant K ∧ K a a = d ∧ K a b = e := by
+  refine ⟨fun i j =&gt; if i = j then d else e, ?_, rfl, rfl⟩
+  constructor &lt;;&gt; intro i j &lt;;&gt; cases i &lt;;&gt; cases j &lt;;&gt; rfl</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part2">Next &#8594;</a></div></section><section id="part2"><p class="meta">A12 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>2. The three flags</h1>
+<p>Our plane has coordinates in the field with two elements. Write its elements as bits, with false for zero and true for one. Addition is exclusive or, which records whether the bits differ. Multiplication is the usual product of zero and one. A vector is an ordered pair of bits. A line here means all scalar multiples of a single nonzero vector, and a complete flag in this plane is the chain from the zero subspace through such a line to the whole plane.</p>
+<p>Before turning points into lines, check that we lose no information by specifying just one nonzero vector on each line. Write O for the zero vector. The operation scale below implements the two possible scalar multiplications.</p>
+<pre><code>abbrev Vec := Bool × Bool
+def O : Vec := (false,false)
+def scale (k : Bool) (v : Vec) : Vec := if k then v else O
+def OnLine (v w : Vec) : Prop := ∃ k, scale k v = w</code></pre>
+<p><strong>Lemma 2.1 · A short line.</strong> If v is nonzero, its line contains exactly O and v, and these points are distinct.</p>
+<p><strong>Proof.</strong> A scalar is either zero, giving O, or one, giving v. Conversely the same two choices realize the indicated points. The nonzero hypothesis distinguishes them. In particular a search for nonzero points of this line has just one possible outcome.</p>
+<pre><code>theorem shortLine (v : Vec) (h : v ≠ O) :
+    O ≠ v ∧ ∀ w, OnLine v w ↔ w = O ∨ w = v := by
+  refine ⟨Ne.symm h, ?_⟩
+  intro w
+  constructor
+  · rintro ⟨k, rfl⟩
+    cases k
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+  · rintro (rfl | rfl)
+    · exact ⟨false, rfl⟩
+    · exact ⟨true, rfl⟩</code></pre>
+<p>Assign the two coordinate vectors to a and b, and their sum to c. The word projective refers here to replacing each nonzero vector by the line it spans.</p>
+<pre><code>def rep : X → Vec
+  | a =&gt; (true,false)
+  | b =&gt; (false,true)
+  | c =&gt; (true,true)</code></pre>
+<p><strong>Theorem 2.2 · Coordinates for flags.</strong> Every representative is nonzero. Each nonzero vector occurs as the representative of exactly one of the three labels.</p>
+<p><strong>Proof.</strong> Each listed pair has at least one true bit. Of the four possible bit pairs, the all-false pair is excluded. For the other three take a, b or c according to the display. To check uniqueness compare a candidate label with the specified pair. The two wrong labels each disagree in at least one coordinate.</p>
+<pre><code>theorem coordinates :
+    (∀ i, rep i ≠ O) ∧ ∀ v, v ≠ O →
+      ∃ i, rep i = v ∧ ∀ j, rep j = v → j = i := by
+  constructor
+  · intro i
+    cases i &lt;;&gt; decide
+  · rintro ⟨x,y⟩ h
+    cases x &lt;;&gt; cases y
+    · exact (h rfl).elim
+    · exact ⟨b,rfl,by intro j; cases j &lt;;&gt; decide⟩
+    · exact ⟨a,rfl,by intro j; cases j &lt;;&gt; decide⟩
+    · exact ⟨c,rfl,by intro j; cases j &lt;;&gt; decide⟩</code></pre>
+<p>Consider the coordinate interchange and the operation that adds the second bit to the first. We use the following names for the two maps.</p>
+<pre><code>def swap (v : Vec) : Vec := (v.2,v.1)
+def shear (v : Vec) : Vec := (v.1 ^^ v.2,v.2)</code></pre>
+<p><strong>Exercise 2.3 · Find the two matrices.</strong> Show that interchanging coordinates realizes s on representatives, and adding the second coordinate to the first while retaining the second realizes t. Check that both operations undo themselves on the entire plane.</p>
+<p><strong>Solution.</strong> Interchange exchanges the two coordinate vectors and fixes their sum. The addition leaves the first coordinate vector unchanged because its second bit is zero. It toggles the first bit on both other representatives, exchanging b and c. Interchanging twice restores the order. In the second operation the controlling bit never changes, so it triggers either zero toggles or two. This also covers the origin.</p>
+<pre><code>theorem actions :
+    (∀ i, swap (rep i) = rep (s i) ∧ shear (rep i) = rep (t i)) ∧
+    (∀ v, swap (swap v) = v ∧ shear (shear v) = v) := by
+  constructor
+  · intro i
+    cases i &lt;;&gt; decide
+  · rintro ⟨x,y⟩
+    cases x &lt;;&gt; cases y &lt;;&gt; decide</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part3">Next &#8594;</a></div></section><section id="part3"><p class="meta">A12 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>3. Counting intermediate flags</h1>
+<p>A correspondence prescribes which outputs may follow a given input. Record a permitted transition with a one and a forbidden transition with a zero. More generally a natural number counts choices. To follow K by L, multiply the counts for the two legs through each possible middle flag and add over the middle flags. This operation on kernels is convolution.</p>
+<p>The diagonal kernel I permits only staying in place. Its companion T permits every change of flag but forbids standing still. We will calculate two steps of T without making a nine-entry multiplication table by hand.</p>
+<pre><code>def conv (K L : Kernel) (i j : X) : Nat :=
+  K i a * L a j + K i b * L b j + K i c * L c j
+
+def I (i j : X) : Nat := if i = j then 1 else 0
+def T (i j : X) : Nat := if i = j then 0 else 1</code></pre>
+<p><strong>Theorem 3.1 · Closure.</strong> The convolution of any two invariant kernels is invariant.</p>
+<p><strong>Proof.</strong> Move the two outside flags by s. In the summand for middle flag a, think of a as the image of b. Invariance removes s from both legs, leaving the old summand for b. Likewise b contributes the old term for a, while c keeps its old term. The total is unchanged. For t the same inspection retains the first summand and exchanges the last two. Commutativity and associativity of addition finish the argument.</p>
+<pre><code>theorem closed (K L : Kernel) (h : Invariant K) (k : Invariant L) :
+    Invariant (conv K L) := by
+  constructor
+  · intro i j
+    change K (s i) (s b) * L (s b) (s j) +
+      K (s i) (s a) * L (s a) (s j) +
+      K (s i) (s c) * L (s c) (s j) = conv K L i j
+    simp only [h.1, k.1, conv]
+    ac_rfl
+  · intro i j
+    change K (t i) (t a) * L (t a) (t j) +
+      K (t i) (t c) * L (t c) (t j) +
+      K (t i) (t b) * L (t b) (t j) = conv K L i j
+    simp only [h.2, k.2, conv]
+    ac_rfl</code></pre>
+<p><strong>Exercise 3.2 · The rank-one Hecke relation.</strong> Express the convolution of T with itself as a combination of I and T. Use the answer to count the two-step walks from a to c.</p>
+<p><strong>Solution.</strong> To return to the initial flag choose either of the two others in the middle. For distinct endpoints the intermediate flag must be different from both. Only the third flag works. Thus the coefficient of I is two and that of T is one. From a to c the unique intermediate flag is b. The computation below checks both the full relation and the requested entry.</p>
+<pre><code>theorem quadratic :
+    (∀ i j, conv T T i j = 2 * I i j + T i j) ∧ conv T T a c = 1 ∧
+    (∀ j, T a j * T j c = 1 ↔ j = b) := by
+  refine ⟨?_, rfl, ?_⟩
+  · intro i j
+    cases i &lt;;&gt; cases j &lt;;&gt; rfl
+  · intro j
+    cases j &lt;;&gt; decide</code></pre>
+<div class="end"><a href="#contents">Contents</a> &#183; <a href="#part4">Next &#8594;</a></div></section><section id="part4"><p class="meta">A12 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>4. From a table to an operator</h1>
+<p>The two readings in Chapter 1 classify tables subject to two symmetries. Representation theory asks a related question about maps that respect symmetries. We can now move from one question to the other without losing the ability to compute.</p>
+<p>Give each flag a weight in the natural numbers. Think of a weight function as a column of three numbers. A kernel K acts on a column by taking the weighted sum in each row. A relabeling r acts by reading the weight at the relabeled point. We call the operator equivariant for r if applying it after relabeling gives the same answer at every point as relabeling the result. Our arithmetic is the nonnegative counting model of this construction.</p>
+<pre><code>abbrev Column := X → Nat
+
+def act (K : Kernel) (w : Column) (i : X) : Nat :=
+  K i a * w a + K i b * w b + K i c * w c
+
+def Commutes (K : Kernel) (r : X → X) : Prop :=
+  ∀ w i, act K (fun j =&gt; w (r j)) i = act K w (r i)
+
+def spike (j : X) : Column := fun k =&gt; if k = j then 1 else 0</code></pre>
+<p><strong>Lemma 4.1 · Recovering a column.</strong> Place weight one at j and zero elsewhere. The output at i of the operator associated to K is the entry in row i and column j.</p>
+<p><strong>Proof.</strong> Of the three terms in the defining sum, the one indexed by j is multiplied by one. The other two are multiplied by zero. Inspecting j in turn as a, b and c removes any ambiguity about the orientation of the kernel.</p>
+<pre><code>theorem readEntry (K : Kernel) (i j : X) : act K (spike j) i = K i j := by
+  cases j &lt;;&gt; simp [act, spike]</code></pre>
+<p><strong>Theorem 4.2 · The commuting operators.</strong> A kernel is invariant exactly when its operator is equivariant for both s and t.</p>
+<p><strong>Proof.</strong> First suppose the table is invariant. In row s of i, rewrite the three column entries by applying s simultaneously to the row and column. They are the old entries in order b, a, c. Multiplying by the weights and exchanging the first two summands has precisely the effect of exchanging the first two weights. For t the order is a, c, b, so exchange the last two summands.</p>
+<p>For the converse choose a spike at the image of j under s. Reading that spike after the exchange puts its sole unit back at j. This can be checked on the three inputs for each of the three choices of j. Commutation and the lemma equate the entry at i,j with the entry at the two moved points. The same test with t proves the second invariance condition. Thus testing all columns was more than necessary for this direction.</p>
+<pre><code>theorem correspondence (K : Kernel) :
+    Invariant K ↔ Commutes K s ∧ Commutes K t := by
+  constructor
+  · rintro ⟨hs,ht⟩
+    constructor
+    · intro w i
+      change K i a * w b + K i b * w a + K i c * w c =
+        K (s i) (s b) * w a + K (s i) (s a) * w b + K (s i) (s c) * w c
+      rw [hs, hs, hs]
+      ac_rfl
+    · intro w i
+      change K i a * w a + K i b * w c + K i c * w b =
+        K (t i) (t a) * w a + K (t i) (t c) * w b + K (t i) (t b) * w c
+      rw [ht, ht, ht]
+      ac_rfl
+  · rintro ⟨hs,ht⟩
+    constructor
+    · intro i j
+      have pull : (fun k =&gt; spike (s j) (s k)) = spike j := by
+        funext k
+        cases j &lt;;&gt; cases k &lt;;&gt; rfl
+      rw [← readEntry K (s i) (s j), ← hs, pull, readEntry]
+    · intro i j
+      have pull : (fun k =&gt; spike (t j) (t k)) = spike j := by
+        funext k
+        cases j &lt;;&gt; cases k &lt;;&gt; rfl
+      rw [← readEntry K (t i) (t j), ← ht, pull, readEntry]</code></pre>
+<p><strong>Exercise 4.3 · Hearing the table.</strong> Two operators commute with both exchanges. When applied to the spike at a, their outputs agree at a and b. Prove that the two underlying kernels are equal everywhere.</p>
+<p><strong>Solution.</strong> By the lemma, the measurements compare the entries at a,a and b,a. Both kernels are invariant by the theorem. Exchange a and b to convert equality at b,a into equality at a,b. We now have both readings from Theorem 1.1. Apply its formula separately to each kernel and substitute the two equalities. Equality at all pairs gives equality of the functions.</p>
+<pre><code>theorem hearing (K L : Kernel) (hs : Commutes K s) (ht : Commutes K t)
+    (ls : Commutes L s) (lt : Commutes L t)
+    (d : act K (spike a) a = act L (spike a) a)
+    (e : act K (spike a) b = act L (spike a) b) : K = L := by
+  have hk := (correspondence K).mpr ⟨hs,ht⟩
+  have hl := (correspondence L).mpr ⟨ls,lt⟩
+  simp only [readEntry] at d e
+  have off : K a b = L a b := (hk.1 a b).symm.trans (e.trans (hl.1 a b))
+  funext i j
+  rw [positions K hk i j, positions L hl i j, d, off]
+
+end A12</code></pre>
+<div class="end"><a href="#contents">Contents</a></div></section></body></html>

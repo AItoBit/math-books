@@ -1,0 +1,48 @@
+{
+  "source_sha256": "206bbf3c84bc613741a2fa0fe7e56601618296352dd4236566e89436f8c8e815",
+  "lean": "4.36.0",
+  "theorems": 10,
+  "dependencies": {
+    "F22.movable": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.defeat": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.endpoints": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.budget": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.elapsed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.safe": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.tight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.resolution": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.tolerance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.alarm": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

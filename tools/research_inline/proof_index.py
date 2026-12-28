@@ -1,0 +1,52 @@
+"""One English claim, one argument and one checked declaration in that order."""
+from pathlib import Path
+import re
+import fitz
+from config import code, title
+
+def index(src, audit, chapters):
+    found = []
+    exercises = 0
+    lines = [f"# {code} · {title}", "", "Working draft. The English statements below include the assumptions. The Lean signatures use the variables declared in the linked source. Each numbered result is followed by its proof or solution and its complete code. Local steps are checked within the enclosing declaration.", "", "[PDF](%s.pdf) · [EPUB](%s.epub) · [Dependencies](axioms.txt)" % (code,code), ""]
+    with fitz.open(code+".pdf") as pdf:
+        pages = [p.get_text() for p in pdf]
+    for i,(chapter,blocks) in enumerate(chapters):
+        for j,(kind,t) in enumerate(blocks):
+            if kind!="text" or not re.match(r"^\*\*(Theorem|Lemma|Proposition|Exercise|Example|Corollary) ", t):
+                continue
+            exercise = t.startswith("**Exercise")
+            exercises += int(exercise)
+            label, statement = t[2:].split("**",1)
+            assert label.split()[1].startswith(str(i)+".")
+            assert blocks[j+1][1].startswith("**Solution.**" if exercise else "**Proof.**")
+            after=j+2
+            while blocks[after][0]=="text" and not blocks[after][1].startswith("**"):
+                after+=1
+            k,proof = blocks[after]
+            assert k=="code" and proof.startswith("theorem ")
+            name = proof.split()[1]
+            qualified = code+"."+name
+            found.append(qualified)
+            start = src.index("theorem "+name)
+            line = src[:start].count("\n")+1
+            where = [p+1 for p,s in enumerate(pages) if "theorem "+name in s]
+            assert len(where)==1, name
+            sig = proof.split(" := by",1)[0]
+            lines += [f"## {label}", "", statement.strip(), "",
+                f"Checked inline · {chapter} · PDF code p. {where[0]} · EPUB c{i}.xhtml · [{qualified}]({code}.lean#L{line})", "",
+                "```lean", sig, "```", ""]
+            for local in re.finditer(r"(?m)^[ \t]*have (\w+) (.*)",proof):
+                n = line + proof[:local.start(1)].count("\n")
+                label = proof[local.start(2):].split(" := ",1)[0].strip()
+                if local[2].startswith(":="):
+                    label=local[2]
+                    for tail in proof[local.end():].splitlines()[1:]:
+                        if len(tail)-len(tail.lstrip()) <= local.start(1)-local.start()-5: break
+                        label += " "+tail.strip()
+                label=" ".join(label.split())
+                lines += [f"- Checked inside [{qualified} / {local[1]}]({code}.lean#L{n}) · `{label}`"]
+            lines += [""]
+    assert found==list(audit["dependencies"])
+    assert len(found)==len(re.findall(r"(?m)^\*\*(?:Proof|Solution)\.\*\*",src))
+    Path("proofs.md").write_text("\n".join(lines))
+    return exercises

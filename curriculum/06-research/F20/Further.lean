@@ -13,7 +13,7 @@ There is a trap in this question. The flash may be brief. It might occur only at
 
 We shall translate the deadline problem into a question about paths in a binary tree. Then we shall reverse the translation. Finally we shall prove the path principle from stronger resources and identify exactly where those resources enter. This order matters. A proof that quietly used the stronger argument at the outset would obscure what the two problems have in common.
 
-### Guide to the working edition
+## Guide to the working edition
 
 This is volume F20 of the AItoBit research series. The original six chapters begin with Cantor space and ask how a single bound can replace a family of local witnesses. Chapters 7 to 16 ask which sets must be available to carry out the constructions. A final problem seminar brings the two readings together.
 
@@ -21,19 +21,19 @@ The intended reader knows basic proof theory and topology at the level of F13 an
 
 For a first pass, read Chapters 1 to 3, then 6 to 9. Try to reconstruct the tree in Chapter 9 without looking at the definition. If your switches disagree at a node with no infinite extension, inspect the tie rule. For a seminar on analysis, follow Chapters 5, 7 and 11 to 13. For a computability seminar, compare Chapters 4, 9, 14 and 15. Chapter 10 can be read directly after Chapter 9. Chapter 16 uses the model distinction in Chapter 15.
 
-### How to check a proof
+## How to check a proof
 
 Keep two columns of notes. In the first write the mathematical object being constructed. In the second record the operation licensing its existence. A finite search through a coded rectangle, a choice among infinitely many future outcomes and the formation of the set of all positive rows can look much alike in prose. Their justifications differ.
 
-In each exercise cover the hint and solution first. The difficulty markers run from one for a definition check to five for a synthesis problem. Find the witness before writing the proof. Then compare the quantifier order in your answer with the formal statement. In particular, “for every input there is a stage” and “there is a stage for every input” make different demands.
+In each exercise cover the hint and solution first. In the illustrated editions the difficulty markers run from one for a definition check to five for a synthesis problem. Find the witness before writing the proof. Then compare the quantifier order in your answer with the formal statement. In particular, “for every input there is a stage” and “there is a stage for every input” make different demands.
 
-### Reading the formal text
+## Reading the formal text
 
 The source is a Lean 4 module with Verso documentation. An arrow between propositions expresses implication. The symbol ↔ gives a pair of implications. In a conjunction, the projections numbered one and two recover its two components. A term in angle brackets supplies components of a conjunction or a witness and its evidence. The tactic omega handles elementary linear arithmetic on natural numbers. The word noncomputable marks definitions for which the construction supplies no executable program.
 
 The code works in Lean with its standard library. Its proofs range from complete reductions for stream predicates to narrower lemmas about particular steps in the metamathematics. The English proofs over weak systems include coding and comprehension analyses. We have not mechanized a formal proof calculus for those systems. In particular, a Lean equivalence between two propositions must not be mistaken for a derivability equivalence over RCA₀. The final guide identifies the limits of this edition.
 
-### Notation
+## Notation
 
 Natural numbers start at zero. The letters i and j usually denote positions, s and t denote stages, and n or N denotes a depth or a bound. A bit is either zero or one. The notation x(i) evaluates a stream. A pair of inputs to a predicate such as T(n,x) is written without parentheses in the Lean text. We use ∀ for every, ∃ for some, ¬ for negation, ∧ for conjunction, ∨ for disjunction and ⊢ for formal derivability.
 -/
@@ -350,7 +350,7 @@ theorem cover_equivalence : WKL ↔ FiniteSubcover := by
 
 In this chapter we allow the full classical reasoning available in Lean. We will establish the path principle outright. The earlier reductions did not require this construction.
 
-A tempting rule picks the child ending in 0 whenever that child occurs in the tree. To see the flaw, take the tree of all words consisting only of ones, together with the word 0 of length one. The empty word has both children. The rule immediately chooses a dead end.
+A tempting rule picks the child ending in 0 whenever that child occurs in the tree. To see the flaw, take the tree of all words consisting only of ones, together with the word 0 of length one. The empty word has both children. The rule chooses a dead end on its first step.
 
 Instead, call a prefix viable if it has compatible witnesses at every depth. More precisely, the depth n prefix of x is viable when, for each m, some y agrees with x up through the first n bits and satisfies T(m,y). For m ≥ n this is exactly a descendant at depth m. Smaller m cause no difficulty because membership descends to shorter words.
 
@@ -480,7 +480,7 @@ Theorem 4.6. Every infinite binary tree in this model has a path.
 
 Proof. Define the output at position i to be the value of position i after i + 1 choices. Given a depth n, take any i < n. Because i + 1 ≤ n, Exercise 4.5 shows that our output bit equals position i of stage n. Hence the output and stage n agree to depth n. Proposition 4.4 and Lemma 4.1 give membership at depth n for stage n. Locality transfers it to the output. Since n was arbitrary, the output is a path.
 
-Once this theorem is in hand, both the deadline and the finite subcover conclusions follow immediately by the earlier reductions.
+Feed this path theorem into Theorem 2.2 for deadlines and the forward direction of Theorem 3.3 for finite subcovers. Both conclusions now share the same choice of viable children.
 -/
 
 noncomputable def branch (T : Test) : Stream :=
@@ -686,7 +686,7 @@ Given any local test P, keep the word at depth n when it passes every requiremen
 
 Lemma 6.2. Core is a tree, and a stream is a path in Core exactly when it passes every original test.
 
-Proof. Transfer a passing record at depth n from x to y one requirement at a time. The requirement at i ≤ n is local at i, and agreement at n implies agreement at i. For downward closure simply keep a shorter record. Finally, the record through n contains the original requirement at n. Conversely, passing all requirements clearly gives a record through every n.
+Proof. Transfer a passing record at depth n from x to y one requirement at a time. The requirement at i ≤ n is local at i, and agreement at n implies agreement at i. For downward closure simply keep a shorter record. Finally, the record through n contains the original requirement at n. Conversely, if every requirement holds, one can restrict the given proof to the indices at most n for each n.
 -/
 
 def Core (P : Test) : Test := fun n x => ∀ i, i ≤ n → P i x
@@ -729,7 +729,7 @@ theorem consistency_equivalence : WKL ↔ ConsistencyPrinciple := by
 /-!
 ### Where reverse mathematics begins
 
-A reversal is informative only relative to the resources allowed in the proof. In the usual language of second-order arithmetic, one sort of variable ranges over natural numbers and another over sets of natural numbers. Finite words have number codes. A tree can be given by the set of codes of its members. A stream can be given by the set of positions at which its bit is one. A base theory specifies which numbers and sets one may construct and which induction arguments one may use.
+A reversal measures the resources allowed in the proof. In the usual language of second-order arithmetic, one sort of variable ranges over natural numbers and another over sets of natural numbers. Finite words have number codes. A tree can be given by the set of codes of its members. A stream can be given by the set of positions at which its bit is one. A base theory specifies which numbers and sets one may construct and which induction arguments one may use.
 
 The usual base theory RCA₀ includes restricted induction and a comprehension principle for predicates admitting suitably equivalent existential and universal arithmetical descriptions with bounded matrices. Comprehension is the step from a condition on numbers to the existence of the set of all numbers satisfying it. One asks whether the base theory can prove each translation, including the existence of every set it uses.
 
@@ -749,7 +749,7 @@ To see how the directory enters a proof, let R be the record of deliveries. Writ
 
 ### Two sorts and three kinds of question
 
-A number variable ranges over the arithmetic domain. A set variable ranges over a specified family of sets of numbers. Membership connects the sorts. Equality of sets abbreviates agreement on every input. A formula is arithmetical if its bound variables are all number variables. Set parameters are allowed. In particular one can ask whether a program halts relative to an already given oracle.
+A number variable ranges over the arithmetic domain. A set variable ranges over a specified family of sets of numbers in the structure being studied. Membership connects the sorts. Equality of sets abbreviates agreement on every input. A formula is arithmetical if its bound variables are all number variables. Set parameters are allowed. In particular one can ask whether a program halts relative to an already given oracle.
 
 A bounded number quantifier searches only below a supplied term that does not contain the variable being bound. A bounded formula uses only such quantifiers and no set quantifiers. A Σ₁⁰ formula starts with a finite block of existential number quantifiers over a bounded matrix. A Π₁⁰ formula uses a universal block. Number tuples can be packed into one number. We allow primitive recursive notation with the usual provably total coding operations of the base.
 
@@ -861,7 +861,7 @@ theorem cutoff_race (R : Ledger) :
 
 Write a leading 1 followed by the bits of a word and read the result in base two. This convention assigns a number even to a string of zeros. The empty word has code 1. Appending bit b to code c gives 2c + b. Deleting the final bit takes the integer quotient by two. The code 0 is reserved. If a proposed input set contains 0 we ignore that entry.
 
-Example 8.1. The word 010 has successive codes 1, 2, 5, 10. Its sibling 011 has code 11. To test whether 010 has already been marked, inspect 10, 5, 2 and 1. If the marked codes are 5 and 11, the first mark on 010 is at depth two. Testing only code 10 gives the wrong survival verdict.
+Example 8.1. Follow the path in Figure 1. The word 010 has successive codes 1, 2, 5, 10. Its sibling 011 has code 11. To test whether 010 has already been marked, inspect 10, 5, 2 and 1. If the marked codes are 5 and 11, the first mark on 010 is at depth two. Testing only code 10 gives the wrong survival verdict.
 
 Figure 1. Binary word codes through depth three. The highlighted chain reads 010. At each step the leading digit stays in place and the new bit is appended on the right.
 
@@ -1350,7 +1350,7 @@ For the reverse implication start with two incompatible ledgers. A first attempt
 
 Theorem 10.2. Over RCA₀, the two-coloring assertion of Theorem 10.1 implies separation.
 
-Proof. Use one hub h and terminals v(i). For each pair i,s reserve fresh internal vertices u(i,s) and w(i,s). For a red report join h to u and u to v. For a blue report join h to u, u to w and w to v. Use no other edges. The names are tagged tuples, for example a tag from zero to three followed by a pairing code. Thus an edge test with an internal endpoint determines both i and s. It checks the other name and reads one ledger entry. No direct edge joins hub and terminal.
+Proof. Use one hub h and terminals v(i). For each pair i,s reserve fresh internal vertices u(i,s) and w(i,s). As Figure 2 illustrates, for a red report join h to u and u to v. For a blue report join h to u, u to w and w to v. Use no other edges. The names are tagged tuples, for example a tag from zero to three followed by a pairing code. Thus an edge test with an internal endpoint determines both i and s. It checks the other name and reads one ledger entry. No direct edge joins hub and terminal.
 
 Take a finite district. Look at the finitely many pairs named by its internal vertices. Complete each corresponding path, if present, even if some of its vertices fall outside the district. Give the hub zero. Give terminal i zero if a selected red report concerns it and one otherwise. Every selected blue report then has terminal one by incompatibility. Color u one and w zero wherever they are needed. Every district edge lies on one of these completed paths, so restriction gives a valid finite coloring. The search for selected reports is bounded by the list of district vertices.
 
@@ -1553,7 +1553,7 @@ theorem tiny_family :
 
 At the end of day s write down the set of all items seen so far. On each row the display changes at most once. Even if we can prove this separately for every row, do we have the final display as a set?
 
-Definition 12.1. A table B(i,s) is increasing if an entry true on day s remains true on all later days. A limit set U agrees eventually with each row. For every i there must exist a stage n such that for all s at least n, B(i,s) is equivalent to membership of i in U. A modulus assigns such a stage to each i. A single common stage would be a much stronger request.
+Definition 12.1. A table B(i,s) is increasing if an entry true on day s remains true on all later days. A limit set U agrees eventually with each row. For every i there must exist a stage n such that for all s at least n, B(i,s) is equivalent to membership of i in U. A modulus assigns such a stage to each i. Compare the staggered transitions in Figure 3. A single common stage would be a much stronger request.
 
 Figure 3. Three rows of an increasing table. The first report in each row changes zero to one permanently. A finite display of zeros cannot certify that a row will stay zero.
 
@@ -1698,7 +1698,7 @@ Proof of the forward application of ACA₀. Given a sequence a(s), use arithmeti
 
 For any two precisions a term reaching either lower endpoint must obey the upper bound from the other precision. Hence the endpoints differ by at most the larger mesh width. These inequalities give a real code. From the first term reaching q(k), every subsequent term lies between q(k) and q(k) plus one mesh width. The coded real lies in the same closed interval by the inequalities at arbitrarily fine precisions. Given an error tolerance choose a smaller mesh. This proves convergence. □
 
-Example 13.2. For a(s) equal to one minus 2 to the power −s, the grid of width one eighth has greatest reached point seven eighths. The value one is an upper bound that no term reaches. Using “greatest reached” rather than “greatest possible upper bound” is essential here.
+Example 13.2. For a(s) equal to one minus 2 to the power −s, the grid of width one eighth has greatest reached point seven eighths. The value one is an upper bound that no term reaches. For this construction we need a term actually witnessing the chosen lower endpoint.
 
 ### The reverse direction by a tail estimate
 
@@ -1712,7 +1712,7 @@ Figure 4. A certified upper estimate below a(s) + w(i) blocks a new contribution
 
 ### The margin in numbers
 
-Take row 2, of weight one eighth. Suppose a(5) is five eighths and q(6) is forty-five sixty-fourths. The error allowance is one sixty-fourth. The upper estimate is forty-six sixty-fourths, while the threshold is forty-eight sixty-fourths. If row 2 has not appeared by day five, it cannot appear later. With estimate forty-eight sixty-fourths the strict certificate would be lost. One must continue searching.
+In Figure 4 take row 2, of weight one eighth. Suppose a(5) is five eighths and q(6) is forty-five sixty-fourths. The error allowance is one sixty-fourth. The upper estimate is forty-six sixty-fourths, while the threshold is forty-eight sixty-fourths. If row 2 has not appeared by day five, it cannot appear later. With estimate forty-eight sixty-fourths the strict certificate would be lost. One must continue searching.
 
 The next lemma verifies the step after denominators have been cleared. Quantities a, u and w are the scaled partial sum, upper estimate and weight. A late arrival would give a later sum b at least a + w while b is at most u. This contradicts the strict certificate. The abstract version that follows accepts any reliable test for a small remaining tail. It isolates which hypotheses are needed for the directory. Neither declaration constructs the real code.
 -/
@@ -1776,7 +1776,7 @@ Ramsey’s theorem for triples and two colors says that for every assignment of 
 
 Imagine watching the cumulative table in Chapter 12 with a movable screen. The first coordinate a chooses the rows with indices below a. The next two coordinates b and c choose observation times. Color the triple white if the two columns agree on all visible rows, and black if they differ somewhere on that screen. The test uses only finite information.
 
-Example 14.1. Suppose row 0 first changes at day 7, row 1 never changes, and row 2 first changes at day 9. Triple (2,5,8) is black because of row 0. Triple (2,8,10) is white because row 2 lies just outside its screen. Triple (3,8,10) is black. A wider view changes the verdict even on the same time interval.
+Example 14.1. In Figure 5 suppose row 0 first changes at day 7, row 1 never changes, and row 2 first changes at day 9. Triple (2,5,8) is black because of row 0. Triple (2,8,10) is white because row 2 lies just outside its screen. Triple (3,8,10) is black. A wider view changes the verdict even on the same time interval.
 
 Figure 5. In the window from day eight to day ten, the change on row two is visible precisely when the screen includes that row.
 
@@ -1842,7 +1842,7 @@ For item i find a in H above i and b in H above a. Declare i present if it has b
 
 There are two distinct uses of infinitude. Two distant observations force the common color, while a fresh observation beyond an arbitrary witness certifies a fixed earlier decision. In particular the argument never computes the stabilization stage as a function of a.
 
-The Lean proof treats a color as a proposition P. Homogeneity asserts that each comparison is equivalent to P. The first proof produces a term of P. The second can then use it at any three chosen indices. The last declaration makes the search for the first two members explicit through a supplied successor operation.
+The Lean proof treats a color as a proposition P. Homogeneity asserts that each comparison is equivalent to P. The first proof produces a term of P. The second can then use it at any three chosen indices. The last declaration uses a supplied operation that returns a larger member of H. It need not return the least such member.
 -/
 
 def Cofinal (H : Nat → Prop) : Prop := ∀ n, ∃ a, H a ∧ n < a
@@ -2369,7 +2369,7 @@ William Gasarch and Jeffry Hirst, Reverse Mathematics and Recursive Graph Theory
 
 David Seetapun and Theodore A. Slaman, On the Strength of Ramsey’s Theorem, Notre Dame Journal of Formal Logic 36 (1995), 570–582. The nonimplication for pairs cited in Chapter 14 is an external theorem. DOI 10.1305/ndjfl/1040136917.
 
-Richard A. Shore, Reverse Mathematics, The Playground of Logic, Bulletin of Symbolic Logic 16 (2010), 378–402. A perspective on the interaction between ordinary mathematics and model constructions. DOI 10.2178/bsl/1286284559.
+Richard A. Shore, “Reverse Mathematics: The Playground of Logic”, Bulletin of Symbolic Logic 16 (2010), 378–402. A perspective on the interaction between ordinary mathematics and model constructions. DOI 10.2178/bsl/1286284559.
 
 For a next project, compare the hypotheses of the finite screen argument with a model in which the screens have no uniform choice of settling stages. The first question to settle is which part of the proof actually asks for that choice. F21, Algorithmic Randomness, provides another setting where the distinction between a finite observation and an infinite path is essential.
 -/

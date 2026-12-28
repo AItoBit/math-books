@@ -36,6 +36,7 @@ import algebra_site
 import finite_site
 import complex_site
 import third_year
+from reader_catalog import PREVIEW_MODULES
 from study_site import stage_courses
 import json
 
@@ -346,6 +347,12 @@ if __name__ == "__main__":
     stage_reader()
     finite_site.stage(OUT, finite_checks)
     library.build(OUT, BOOKS)
+    for edition in PREVIEW_MODULES.values():
+        destination = OUT / "previews" / edition
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        for extension in (".epub", ".pdf"):
+            source = ROOT / "curriculum" / "04-undergraduate" / edition
+            shutil.copyfile(source.with_suffix(extension), destination.with_suffix(extension))
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)
     check_linear.check_downloads(OUT)

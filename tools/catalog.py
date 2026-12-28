@@ -3,7 +3,7 @@
 from pathlib import Path
 import re
 
-from reader_catalog import GRADUATE_MODULES, slug
+from reader_catalog import GRADUATE_MODULES, PREVIEW_MODULES, slug
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://aitobit.github.io/math-books/"
@@ -49,7 +49,7 @@ def catalog():
             raise ValueError(f"No chapters found in {module}")
         rows.append("")
     if sorted(covered) != sorted(f.stem for f in (ROOT / "MathBooks").glob("*.lean")
-                                 if f.stem != "Verification" and f.stem not in GRADUATE_MODULES):
+                                 if f.stem != "Verification" and f.stem not in GRADUATE_MODULES and f.stem not in PREVIEW_MODULES):
         raise ValueError("Check that every Verso book has one row in the main README")
     return "\n".join(rows)
 

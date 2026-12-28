@@ -36,7 +36,7 @@ The [audit script](../tools/third_year.py) runs `#print axioms` for every entry.
 | Lean | `leanprover/lean4:v4.36.0` |
 | Mathlib | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
 | Source SHA-256 | `939fe30ccb929d9aaf2cc64aaabbaf9e2126aa82290c9ba960baf60c0ff28873` |
-| PDF SHA-256 | `38f90e58e4fbd43cf3c02d4876ad15706702ae9c9876e6a0342b48ae7c6020ef` |
+| PDF SHA-256 | `3413d985ec4f965f0974dfe50c94c4174e0bb44b781e32f2d7983bd24460d435` |
 
 | Axioms reported | Declarations |
 | --- | ---: |

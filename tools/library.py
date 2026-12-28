@@ -120,7 +120,30 @@ def undergraduate_previews():
     )
 
 
-def shelf(books):
+def graduate_shelf(editions):
+    articles = []
+    for edition in editions:
+        title = escape(edition["title"])
+        links = edition["links"]
+        downloads = "".join(
+            f'<a href="{escape(href, quote=True)}">{label}</a>'
+            for label, href in links.items()
+        )
+        articles.append(
+            f'<article><h3><a href="{escape(links["Read"], quote=True)}">'
+            f'{edition["code"]} · {title}</a></h3>'
+            f'<p class="count">{escape(edition["status"])} · {edition["pages"]} PDF pages</p>'
+            f'<div class="links">{downloads}</div></article>'
+        )
+    if not articles:
+        return ""
+    return ('<section id="graduate" aria-labelledby="graduate-heading">'
+            '<h2 id="graduate-heading">Graduate books</h2>'
+            '<p><a href="curriculum/?level=graduate">Browse the graduate curriculum</a></p>'
+            + "".join(articles) + '</section>')
+
+
+def shelf(books, graduate):
     cards = []
     total = sum(len(b["chapters"]) for b in books)
     years = sorted({b['year'] for b in books})
@@ -149,10 +172,12 @@ def shelf(books):
 <p id="stats" role="status">{len(books)} books · {total} chapters · {len(years)} years</p>
 <nav class="catalogue-links" aria-label="Browse the collection">
 <a href="curriculum/?view=books">All editions</a>
+<a href="#graduate">Graduate books</a>
 <a href="curriculum/">Subjects and reading paths</a>
 <a href="research/">Research drafts</a>
 <a href="{REPO}/tree/main/library">Book folders ↗</a></nav></div>
 <a id="resume" hidden>Continue reading</a></div>
+{graduate_shelf(graduate)}
 {undergraduate_previews()}
 <div class="filters" hidden>
 <div class="tabs" role="group" aria-label="Filter by year">
@@ -556,7 +581,7 @@ def build(out: Path, books: dict):
     plan = shelf_dir / "curriculum" / "index.html"
     write(plan, curriculum.render(ROOT, volumes, slug))
     stage_research_drafts(shelf_dir)
-    write(shelf_dir / "index.html", shelf(volumes))
+    write(shelf_dir / "index.html", shelf(volumes, curriculum.graduate_editions(ROOT)))
     LinkCheck(plan)
     edition_link(out / "index.html", "read/", "Browse the illustrated library")
     for path in [shelf_dir / "index.html", *pages]:

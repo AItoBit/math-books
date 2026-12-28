@@ -3724,16 +3724,16 @@ theorem standardRow {m : ℕ} (X : Fin m → Ω → ℝ) (μ σ : ℝ)
     (hg : ∀ i, HasLaw (X i)
       (gaussianReal μ ⟨σ^2, sq_nonneg σ⟩) P) :
     HasLaw (fun ω i ↦ (X i ω - μ) / σ) (normals m) P := by
-  have hv : (⟨σ^2, sq_nonneg σ⟩ : ℝ≥0) ≠ 0 := by
+  have hv : NNReal.mk (σ^2) (sq_nonneg σ) ≠ 0 := by
     intro h
     have hh : σ^2 = 0 := congrArg (fun v : ℝ≥0 ↦ (v : ℝ)) h
     exact (pow_ne_zero 2 hs.ne') hh
   have h (i : Fin m) : HasLaw (fun ω ↦ (X i ω - μ) / σ)
       (gaussianReal 0 1) P := by
-    have hunit : (⟨σ^2, sq_nonneg σ⟩ : ℝ≥0) /
-        NNReal.mk (σ^2) (sq_nonneg σ) = 1 := div_self hv
-    simpa only [sub_self, zero_div, hunit] using
-      gaussianReal_div_const (gaussianReal_sub_const (hg i) μ) σ
+    have g := gaussianReal_div_const
+      (gaussianReal_sub_const (hg i) μ) σ
+    rw [← div_self hv]
+    simpa only [sub_self, zero_div] using g
   exact (hi.comp (fun _ x ↦ (x - μ) / σ)
     (by fun_prop)).hasLaw_pi (μ := fun _ ↦ gaussianReal 0 1) h
 

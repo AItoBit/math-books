@@ -1,3 +1,4 @@
+import MathBooks.Elementary.S1
 import MathBooks.ModelTheory
 import MathBooks.ModelTheoryCourse
 import MathBooks.AlgebraicTopology
@@ -63,6 +64,10 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 ## Curriculum previews
 
  * Proofs (F1), chapter 1 · [Verso](MathBooks/Proofs/) · [EPUB](previews/F1/Proofs-Chapter-1.epub) · [PDF](previews/F1/Proofs-Chapter-1.pdf)
+
+## Elementary curriculum previews
+
+ * [Numbers to 100](MathBooks/Elementary/S1/) — [PDF draft](books/S1/NumbersTo100.pdf) and [EPUB draft](books/S1/NumbersTo100.epub)
 
 ## Graduate curriculum previews
 

@@ -316,6 +316,14 @@ if __name__ == "__main__":
                        env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
     subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    numbers = ROOT / "curriculum/01-elementary/S1"
+    verso_source = ROOT / "MathBooks/Elementary/S1.lean"
+    if (numbers / "NumbersTo100.lean").read_bytes() != verso_source.read_bytes():
+        raise ValueError("S1 manuscript and Verso source differ")
+    numbers_out = OUT / "books" / "S1"
+    numbers_out.mkdir(parents=True, exist_ok=True)
+    for name in ("NumbersTo100.lean", "NumbersTo100.pdf", "NumbersTo100.epub"):
+        shutil.copyfile(numbers / name, numbers_out / name)
     preview = ROOT / "curriculum/05-graduate/F8-model-theory"
     for extension in ("pdf", "epub"):
         name = f"ModelTheory.{extension}"

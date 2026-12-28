@@ -346,13 +346,13 @@ if __name__ == "__main__":
         BOOKS[module] = (f"{module}.pdf", route["pages"], len(volume["chapters"]))
     stage_reader()
     finite_site.stage(OUT, finite_checks)
-    library.build(OUT, BOOKS)
     for edition in PREVIEW_MODULES.values():
         destination = OUT / "previews" / edition
         destination.parent.mkdir(parents=True, exist_ok=True)
         for extension in (".epub", ".pdf"):
             source = ROOT / "curriculum" / "04-undergraduate" / edition
             shutil.copyfile(source.with_suffix(extension), destination.with_suffix(extension))
+    library.build(OUT, BOOKS)
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)
     check_linear.check_downloads(OUT)

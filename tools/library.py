@@ -1,5 +1,8 @@
 """Build the English bookshelf and its standalone HTML and EPUB editions."""
 
+import csv
+import json
+from hashlib import sha256
 from html import escape
 import discrete_site
 import complex_analysis_site
@@ -13,7 +16,8 @@ from zipfile import ZipFile
 
 from reader_art import cover
 import curriculum
-from reader_catalog import catalogue, slug
+from csv import DictReader
+from reader_catalog import PREVIEW_MODULES, catalogue, slug
 from reader_epub import write_epub
 from reader_text import sections
 from linear_site import reader_sections
@@ -91,6 +95,31 @@ def jacket(b, prefix=""):
             f'alt="{escape(b["short"])} cover"></span>')
 
 
+def undergraduate_previews():
+    """Link the drafts whose files are staged by the site build."""
+    with (ROOT / "curriculum/04-undergraduate/volumes.csv").open(encoding="utf-8", newline="") as source:
+        titles = {row["code"]: row["title"] for row in DictReader(source)}
+    rows = []
+    for module, edition in PREVIEW_MODULES.items():
+        code = edition.split("/", 1)[0]
+        label = escape(f"{code} · {titles[code]}")
+        prefix = f"../previews/{edition}"
+        rows.append(
+            f'<li><strong>{label}</strong> · '
+            f'<a href="../MathBooks/{module}/">Verso</a> · '
+            f'<a href="{prefix}.pdf">PDF</a> · '
+            f'<a href="{prefix}.epub" download>EPUB</a> · '
+            f'<a href="{SRC}{module}.lean">Lean source</a></li>'
+        )
+    return (
+        '<section aria-labelledby="undergraduate-previews">'
+        '<h2 id="undergraduate-previews">Undergraduate drafts</h2>'
+        f'<ul>{"".join(rows)}</ul>'
+        f'<p><a href="{REPO}/tree/main/curriculum/04-undergraduate">'
+        'Undergraduate catalogue and edition status</a></p></section>'
+    )
+
+
 def graduate_shelf(editions):
     articles = []
     for edition in editions:
@@ -145,9 +174,11 @@ def shelf(books, graduate):
 <a href="curriculum/?view=books">All editions</a>
 <a href="#graduate">Graduate books</a>
 <a href="curriculum/">Subjects and reading paths</a>
+<a href="research/">Research drafts</a>
 <a href="{REPO}/tree/main/library">Book folders ↗</a></nav></div>
 <a id="resume" hidden>Continue reading</a></div>
 {graduate_shelf(graduate)}
+{undergraduate_previews()}
 <div class="filters" hidden>
 <div class="tabs" role="group" aria-label="Filter by year">
 <button type="button" data-year="" aria-pressed="true">All books</button>{filters}</div>
@@ -417,6 +448,56 @@ class LinkCheck(HTMLParser):
             raise ValueError(f"Broken reference {dest} from {self.path}")
 
 
+def stage_research_drafts(shelf_dir):
+    """Stage the five reviewed working editions with their current page counts."""
+    source = ROOT / "curriculum" / "06-research"
+    destination = shelf_dir / "research"
+    codes = {"F22", "F23", "F24", "F25", "A12"}
+    with (source / "volumes.csv").open(encoding="utf-8", newline="") as file:
+        volumes = [row for row in csv.DictReader(file) if row["code"] in codes]
+    if {row["code"] for row in volumes} != codes or len(volumes) != len(codes):
+        raise ValueError("Missing or duplicate research draft in the catalogue")
+    cards = []
+    readers = []
+    for row in volumes:
+        code = row["code"]
+        title = escape(row["title"])
+        folder = source / code
+        edition = json.loads((folder / "edition.json").read_text(encoding="utf-8"))
+        if edition["code"] != code or edition["status"] != "draft" or edition["target_pdf_pages"] != int(row["pages"]):
+            raise ValueError(f"Invalid draft metadata for {code}")
+        here = destination / code.lower()
+        here.mkdir(parents=True, exist_ok=True)
+        for ext in ("html", "pdf", "epub", "lean"):
+            name = f"{code}.{ext}"
+            data = (folder / name).read_bytes()
+            if sha256(data).hexdigest() != edition["sha256"][name]:
+                raise ValueError(f"Stale research edition: {name}")
+            if ext == "lean" and data != (ROOT / "MathBooks" / "Research" / name).read_bytes():
+                raise ValueError(f"Verso source disagrees with the edition: {name}")
+            (here / name).write_bytes(data)
+        base = f"{code.lower()}/{code}"
+        readers.append(here / f"{code}.html")
+        cards.append(f"""<li class="volume">
+<p class="byline">{code} · Working draft</p>
+<h2><a href="{base}.html">{title}</a></h2>
+<p class="count">{edition['pdf_pages']} of {edition['target_pdf_pages']} target pages · {edition['chapters']} chapters</p>
+<div class="links"><a class="read" href="{base}.html">Read{ARROW}</a>
+<a href="{base}.pdf">PDF</a><a href="{base}.epub" download>EPUB</a>
+<a href="{base}.lean">Verso source</a></div>
+</li>""")
+    index = destination / "index.html"
+    body = f"""<div class="shelf-heading"><div>
+<h1>Research drafts</h1>
+<p>Read the current English manuscripts with worked exercises and Lean 4 proofs.</p>
+</div></div>
+<ul class="shelf">{"".join(cards)}</ul>"""
+    write(index, page("Research drafts", "Working editions from the research mathematics catalogue.",
+                      body, "library", depth=1))
+    for path in [index, *readers]:
+        LinkCheck(path)
+
+
 def build(out: Path, books: dict):
     """Use only the staged Verso outputs, so the two editions stay in sync."""
     volumes = catalogue(ROOT)
@@ -499,6 +580,7 @@ def build(out: Path, books: dict):
         edition_link(origin, f"read/{slug(module)}/", "Read by chapter")
     plan = shelf_dir / "curriculum" / "index.html"
     write(plan, curriculum.render(ROOT, volumes, slug))
+    stage_research_drafts(shelf_dir)
     write(shelf_dir / "index.html", shelf(volumes, curriculum.graduate_editions(ROOT)))
     LinkCheck(plan)
     edition_link(out / "index.html", "read/", "Browse the illustrated library")

@@ -3782,7 +3782,7 @@ theorem deletion_price :
     ¬ Nonexpansive digits deleteHead := by
   constructor
   · intro k a b h i l
-    exact h (i+1) (by omega)
+    exact h (i+1) (show i+1 < k+1 by omega)
   · intro ne
     let a : Stream := fun _ => false
     let b := prepend false (fun _ => true)
@@ -3895,7 +3895,13 @@ theorem prefix_fejer (x : Stream) :
 
 theorem price_one (g : Record) :
     fejerRate (fun k => 2^k) instantHit fixedControl 1 g = 8 := by
-  rfl
+  change schedule instantHit (fun _ => 2) 7 = 8
+  have e : ∀ i, envelope (fun _ => 2) i = 2 := by
+    intro i
+    induction i with
+    | zero => rfl
+    | succ j ih => simp [envelope, ih]
+  simp [schedule, advance, instantHit, e, Nat.max_def]
 
 /-!
 Exercise 28.5. On the advancing front, compute the first four labels at length two and the pair returned by the bounded search using quota four. Why is a repetition forced particularly early?
@@ -3935,5 +3941,289 @@ theorem complement_near (k : Nat) (x y : Stream) :
     rw [complement_involution,complement_involution] at v
     exact v
   · exact ne k x y
+
+/-!
+## 29. Long windows for nonexpansive maps
+
+### Separating two sources of error
+
+Return to an arbitrary precision scale. Successive uses of the two-link rule consume accuracy. Trying to keep a point p inside a ball by comparing one step at a time would also consume precision from the initial comparison. That comparison came from a fixed collision quota. Letting its precision depend on the duration might make the entire schedule depend on its own output.
+
+There is another way. From time n let the candidate p travel under the same map as the original orbit. Compare two moving points using nonexpansiveness. This preserves the accuracy of the initial comparison for free. Separately compare the moving candidate with its starting point. Only this second task consumes the residual accuracy, whose required level we are allowed to increase with duration.
+
+Figure 14. The upper row continues the orbit. The lower row starts afresh at p. The vertical comparisons cost no accuracy under a nonexpansive step. The long lower comparison is paid for by the residual test.
+
+Lemma 29.1. If the orbit at n is near p at level l, then the orbit at n+t is near the t-th iterate of p at the same level. In addition, if p passes the residual test at l+t, the t-th iterate of p is near p at level l.
+
+Proof. For the first comparison simply apply nonexpansiveness t times. For the second use induction on t with l free. For t+1 the induction hypothesis at level l+1 compares the t-th iterate to p. Nonexpansiveness compares their images. The residual premise weakened to level l+1 compares f(p) back to p. Joining loses one level and leaves exactly l. At time zero use reflexivity.
+-/
+
+theorem travel_together {X : Type} {S : Scale X} {f : X → X}
+    (ne : Nonexpansive S f) (x p : X) (n l : Nat)
+    (h : S.near l (orbit f x n) p) (t : Nat) :
+    S.near l (orbit f x (n+t)) (orbit f p t) := by
+  induction t with
+  | zero => exact h
+  | succ t ih => exact ne _ _ _ ih
+
+theorem travel_cost {X : Type} {S : Scale X} {f : X → X}
+    (ne : Nonexpansive S f) (p : X) (l t : Nat)
+    (h : Residual S f (l+t) p) : S.near l (orbit f p t) p := by
+  induction t generalizing l with
+  | zero => exact S.self _ _
+  | succ t ih =>
+    have e : Residual S f (l+1+t) p := by
+      rw [show l+1+t = l+(t+1) by omega]
+      exact h
+    have a := ne _ _ _ (ih (l+1) e)
+    have b : S.near (l+1) p (f p) :=
+      S.weaken (show l+1 ≤ l+(t+1) by omega) h
+    exact S.join a (S.flip b)
+
+/-!
+### The duration appears in only one input
+
+Theorem 29.2. For a nonexpansive step on any scale and residual tests, the local Fejér control χ(k,n,d) = k+2+d suffices. Consequently the schedule theorem applies whenever we have a collision modulus and residual hitting bound.
+
+Proof. Write i in the window as n+t with t ≤ d. Weaken the residual test to k+2+t and apply both parts of the lemma at level k+2. Join the two links at the moving point. This gives the desired level k+1, uniformly for every i in the block. Residual tests are nested, completing the hypotheses of the earlier theorem.
+
+The precision k+2 used by the cover is independent of d. This is what makes it possible to evaluate the size of the candidate list before any of the window lengths in that list are known.
+-/
+
+def linearControl : Control := fun k _ d => k+2+d
+
+theorem linear_fejer {X : Type} {S : Scale X} {f : X → X}
+    (ne : Nonexpansive S f) (x : X) :
+    Fejer S (orbit f x) (Residual S f) linearControl := by
+  intro k n d p h close i l u
+  let t := i-n
+  have e : i = n+t := by unfold t; omega
+  have v : Residual S f (k+2+t) p :=
+    residual_nested S f _ (k+2+d) p (by omega) h
+  rw [e]
+  exact S.join (travel_together ne x p n _ close t)
+    (travel_cost ne p (k+2) t v)
+
+theorem nonexpansive_bound {X : Type} {S : Scale X} {f : X → X}
+    {x : X} {C : Record} {H : Nat → Nat → Nat}
+    (ne : Nonexpansive S f) (hit : HitBound (Residual S f) (orbit f x) H)
+    (cover : CollisionMod S C) :
+    MetaRate S (orbit f x) (fejerRate C H linearControl) :=
+  fejer_rate (residual_nested S f) hit (linear_fejer ne x) cover
+
+/-!
+### From a single hit to a late hit
+
+Exercise 29.3. For an orbit of a nonexpansive map, prove that once a residual test is met it is met at every later date. Deduce a late hitting bound from a function M bounding the first hit at each level.
+
+Hint. Apply the map to both sides of the residual comparison. Then choose the larger of the requested start and the first-hit bound.
+
+Solution. If two consecutive iterates are near, their images are near and are again consecutive. Induction gives persistence. A successful date bounded by M(l) is therefore followed by a success at max(a,M(l)). No monotonicity in the precision variable is involved.
+-/
+
+theorem persistent_hit {X : Type} {S : Scale X} {f : X → X}
+    (ne : Nonexpansive S f) (x : X) (l n : Nat)
+    (ok : Residual S f l (orbit f x n)) (i : Nat) (le : n ≤ i) :
+    Residual S f l (orbit f x i) := by
+  induction i with
+  | zero =>
+    rw [show n = 0 by omega] at ok
+    exact ok
+  | succ i ih =>
+    by_cases e : n = i+1
+    · rw [e] at ok
+      exact ok
+    · exact ne l _ _ (ih (by omega))
+
+theorem first_to_late {X : Type} {S : Scale X} {f : X → X}
+    (ne : Nonexpansive S f) (x : X) (M : Record)
+    (first : ∀ l, ∃ n, n ≤ M l ∧ Residual S f l (orbit f x n)) :
+    HitBound (Residual S f) (orbit f x) (fun l a => max a (M l)) := by
+  intro l a
+  obtain ⟨n,b,v⟩ := first l
+  exact ⟨max a (M l),by omega,Nat.le_refl _,
+    persistent_hit ne x l n v _ (by omega)⟩
+
+/-!
+Exercise 29.4. Remove the cover entirely when the requester gives an advance ceiling D on all durations. Assume the same first-hit estimate.
+
+Hint. Start at a point whose own residual is accurate enough for the largest allowed window. Its comparison to itself costs nothing.
+
+Solution. Set n to M(k+2+D). Persistence gives the residual test at n and weakening gives the test for g(n). Use x(n) as the approximate fixed point. The local estimate and the two-link rule give a good block. Unlike the earlier schedule, the answer is now independent of the detailed shape of the request. Its dependence on D is essential to this particular construction.
+-/
+
+theorem capped_requests {X : Type} {S : Scale X} {f : X → X}
+    (ne : Nonexpansive S f) (x : X) (M : Record)
+    (first : ∀ l, ∃ n, n ≤ M l ∧ Residual S f l (orbit f x n))
+    (k D : Nat) (g : Record) (cap : ∀ i, g i ≤ D) :
+    let n := M (k+2+D)
+    Window S (orbit f x) k n (reach g n) := by
+  intro n
+  obtain ⟨i,l,h⟩ := first (k+2+D)
+  have ok := persistent_hit ne x _ i h n l
+  have le := cap n
+  have r := residual_nested S f (k+2+g n) (k+2+D) _ (by omega) ok
+  exact via_center S _ (orbit f x n) k n _
+    (linear_fejer ne x k n (g n) _ r (S.self _ _))
+
+/-!
+## 30. Balancing the error calculation
+
+### Addition in a different order
+
+The linear control of the last chapter is expensive. A block of length 1024 asks for 1024 additional levels of residual precision. Examine the proof closely. It adds one link to an already long chain. The final link must be accurate, but the first link is carried through every addition. A balanced arrangement of the same links reduces the depth of the calculation.
+
+At the leaves put consecutive comparisons at precision l+h. At each internal vertex join its two children and spend one precision level. A binary tree of height h reaches across as many as 2 to the power h steps. We can handle shorter chains by splitting into two pieces of at most half the capacity each. A piece may even be empty.
+
+Figure 15. Eight links can be joined in three rounds. Each horizontal row represents a common level of precision. Every leaf loses three levels on its way to the root.
+
+Theorem 30.1. Let a sequence have consecutive links near at level l+h. Two entries at distance at most 2 to the power h in time are near at level l.
+
+Proof. Induct on h with l and the starting date free. At height zero the distance is zero or one. Use reflexivity or the link hypothesis. For the successor step split a distance d into u, the smaller of d and the previous capacity, and v = d−u. Both are at most the previous capacity. Apply the induction hypothesis at level l+1 to the piece starting at n and the piece starting at n+u. The required link precision is unchanged since (l+1)+h equals l+(h+1). Join.
+-/
+
+def Links {X : Type} (S : Scale X) (x : Nat → X) (l : Nat) : Prop :=
+  ∀ n, S.near l (x n) (x (n+1))
+
+theorem balanced_chain {X : Type} {S : Scale X} {x : Nat → X}
+    (h l : Nat) (links : Links S x (l+h)) (n d : Nat)
+    (len : d ≤ 2^h) : S.near l (x n) (x (n+d)) := by
+  induction h generalizing l n d with
+  | zero =>
+    change d ≤ 1 at len
+    rcases (show d = 0 ∨ d = 1 by omega) with e | e
+    · rw [e]
+      exact S.self _ _
+    · rw [e]
+      exact links n
+  | succ h ih =>
+    rw [Nat.pow_succ] at len
+    let u := min d (2^h)
+    let v := d-u
+    have lu : u ≤ 2^h := by unfold u; omega
+    have lv : v ≤ 2^h := by unfold v u; omega
+    have e : n+d = n+u+v := by unfold v u; omega
+    have w : Links S x (l+1+h) := by
+      rw [show l+1+h = l+(h+1) by omega]
+      exact links
+    rw [e]
+    exact S.join (ih (l+1) w n u lu) (ih (l+1) w (n+u) v lv)
+
+/-!
+### How many rounds?
+
+Definition 30.2. Define depth(d) as the first stage at which the sequence of capacities one, two, four, eight and so on reaches d. We give a recursive program which either reuses the current stage or increases it by one as the required length increases by one.
+
+Lemma 30.3. The computed stage suffices and no smaller stage suffices.
+
+Proof. Initially capacity one covers distance zero and zero is the smallest natural index. When the old stage still suffices, its minimality at the weaker request implies minimality now. Otherwise its capacity equals the old request, so doubling covers the next request, using positivity of powers of two. Any proposed stage for the new request was already large enough for the old one and cannot equal the old stage. This gives the strict increase required.
+-/
+
+def depth : Record
+  | 0 => 0
+  | d+1 => if d+1 ≤ 2^(depth d) then depth d else depth d + 1
+
+theorem depth_spec (d : Nat) :
+    d ≤ 2^(depth d) ∧ ∀ h : Nat, d ≤ 2^h → depth d ≤ h := by
+  induction d with
+  | zero => exact ⟨Nat.zero_le _,fun _ _ => Nat.zero_le _⟩
+  | succ d ih =>
+    rw [depth]
+    split
+    · rename_i ok
+      exact ⟨ok,fun h l => ih.2 h (by omega)⟩
+    · rename_i no
+      constructor
+      · have p : 0 < (2:Nat)^(depth d) := Nat.pow_pos (by decide)
+        rw [Nat.pow_succ]
+        have u := ih.1
+        omega
+      · intro h le
+        have small := ih.2 h (by omega)
+        have ne : depth d ≠ h := fun e => no (e.symm ▸ le)
+        omega
+
+/-!
+### Replacing the expensive premise
+
+Theorem 30.4. In the nonexpansive orbit estimate one may replace the duration term d by depth(d). At duration 1024 the extra demand is ten.
+
+Proof. A sufficiently small residual of p bounds every consecutive link of its own orbit by persistence. Apply the balanced estimate from time zero to the distance travelled. The original orbit travels alongside this one at unchanged precision. As before join through the moving point. All remaining hypotheses of the schedule theorem are unchanged.
+
+The logarithmic improvement concerns a precision request. A provider might use a highly nonmonotone function H. Comparing final bounds requires either knowing something about H or replacing it by appropriate majorants. Smaller precision indices alone do not prove an inequality between two complete search schedules.
+-/
+
+def logControl : Control := fun k _ d => k+2+depth d
+
+theorem balanced_fejer {X : Type} {S : Scale X} {f : X → X}
+    (ne : Nonexpansive S f) (x : X) :
+    Fejer S (orbit f x) (Residual S f) logControl := by
+  intro k n d p h close i l u
+  have links : Links S (orbit f p) (k+2+depth d) := by
+    intro j
+    exact persistent_hit ne p _ 0 h j (Nat.zero_le _)
+  have inside : i-n ≤ 2^(depth d) :=
+    Nat.le_trans (by omega) (depth_spec d).1
+  have path := balanced_chain (depth d) (k+2) links 0 (i-n) inside
+  rw [Nat.zero_add] at path
+  have a := travel_together ne x p n _ close (i-n)
+  rw [show n + (i-n) = i by omega] at a
+  exact S.join a (S.flip path)
+
+theorem logarithmic_bound {X : Type} {S : Scale X} {f : X → X}
+    {x : X} {C : Record} {H : Nat → Nat → Nat}
+    (ne : Nonexpansive S f) (hit : HitBound (Residual S f) (orbit f x) H)
+    (cover : CollisionMod S C) :
+    MetaRate S (orbit f x) (fejerRate C H logControl) :=
+  fejer_rate (residual_nested S f) hit (balanced_fejer ne x) cover
+
+/-!
+Exercise 30.5. Verify the level counts for lengths zero through nine. Prove that depth of 1024 is ten without making the recursive program reduce a thousand times.
+
+Hint. For the large case use minimality to bound the answer above. Exclude the nine smaller positive capacities and capacity one by a monotonicity argument.
+
+Solution. The successive depths are zero, zero, one, two, two, three, three, three, three, four. For 1024 the tenth power suffices. If the index were at most nine, monotonicity of powers would give capacity at most 512, contrary to sufficiency.
+-/
+
+theorem short_depths :
+    [0,1,2,3,4,5,6,7,8,9].map depth = [0,0,1,2,2,3,3,3,3,4] := by decide
+
+theorem binary_power (i j : Nat) (h : i ≤ j) : (2:Nat)^i ≤ 2^j := by
+  induction j with
+  | zero =>
+    rw [show i = 0 by omega]
+    exact Nat.le_refl _
+  | succ j ih =>
+    by_cases eq : i = j+1
+    · rw [eq]
+      exact Nat.le_refl _
+    · have a := ih (by omega)
+      rw [Nat.pow_succ]
+      omega
+
+theorem depth_1024 : depth 1024 = 10 := by
+  have upper := (depth_spec 1024).2 10 (by decide)
+  have lower : ¬ depth 1024 ≤ 9 := by
+    intro e
+    have h : 1024 ≤ (2:Nat)^9 :=
+      Nat.le_trans (depth_spec 1024).1 (binary_power _ _ e)
+    exact absurd h (by decide)
+  omega
+
+/-!
+Exercise 30.6. Prove monotonicity of depth directly from its specification. Why is this useful when a requester reveals only an upper bound for the duration?
+
+Hint. A large enough tree for the longer chain also fits the shorter one.
+
+Solution. Use the sufficiency half at the larger duration and the minimality half at the smaller one. Thus a uniform cap D permits pricing every residual test at k+2+depth(D). We can let the user choose a shorter duration after the estimate is computed.
+-/
+
+theorem depth_mono : Nondecreasing depth := by
+  intro a b le
+  exact (depth_spec a).2 _ (Nat.le_trans le (depth_spec b).1)
+
+theorem log_cap (k n d D : Nat) (le : d ≤ D) :
+    logControl k n d ≤ k+2+depth D :=
+  Nat.add_le_add_left (depth_mono d D le) _
 
 end F22

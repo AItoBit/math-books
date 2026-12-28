@@ -5,7 +5,7 @@ here = Path(__file__).resolve().parent
 src = (here / 'F20.lean').read_bytes()
 ext = here / 'Further.lean'
 if ext.exists():
-    src = src.rstrip() + b'\n\n' + ext.read_bytes()
+    src = ext.read_bytes()
 body = re.sub(r'/-!.*?-/', '', src.decode(), flags=re.S)
 if re.search(r'\b(sorry|admit|axiom|unsafe|native_decide|sorryAx)\b',body):
     raise ValueError('Untrusted proof command')

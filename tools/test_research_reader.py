@@ -34,6 +34,19 @@ class ResearchTests(unittest.TestCase):
     def setUpClass(cls):
         cls.books = research.catalogue(ROOT)
 
+    def test_p15_mathml_and_index(self):
+        folder = ROOT / research.FOLDER / "P15"
+        source = (folder / "P15.lean").read_text(encoding="utf-8")
+        intro, *chapters = research.mathml_chapters(folder / "P15.html", source)
+        self.assertEqual(len(chapters), 39)
+        body = intro + "".join(chapters)
+        self.assertEqual(body.count("<math "), source.count("$" + chr(96)))
+        self.assertEqual(body.count("data:image/png;base64,"), 19)
+        links = re.findall(r'href="\.\./(\d+)/#(s\d+-\d+)"', chapters[-1])
+        self.assertTrue(links)
+        for chapter, anchor in links:
+            self.assertIn(f'id="{anchor}"', chapters[int(chapter)-1])
+
     def test_shelf_and_chapters(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)
@@ -66,8 +79,17 @@ class ResearchTests(unittest.TestCase):
             for source in ("literate.toml", "MathBooks.lean"):
                 shutil.copyfile(ROOT / source, root / source)
             shutil.copytree(ROOT / "MathBooks/Research", root / "MathBooks/Research")
+            # verso_sources also stages the historical manuscript.
+            cantor = Path("editorial/historical/cantor1891/Diagonal.lean")
+            (root / cantor).parent.mkdir(parents=True)
+            shutil.copyfile(ROOT / cantor, root / cantor)
             (root / "curriculum").mkdir()
-            (root / research.FOLDER).symlink_to(ROOT / research.FOLDER, target_is_directory=True)
+            try:
+                (root / research.FOLDER).symlink_to(ROOT / research.FOLDER, target_is_directory=True)
+            except OSError as exc:
+                if getattr(exc, "winerror", None) != 1314:
+                    raise
+                shutil.copytree(ROOT / research.FOLDER, root / research.FOLDER)
 
             def snapshot():
                 return {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}

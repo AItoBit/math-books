@@ -17,6 +17,7 @@ CHAPTER = re.compile(r"^#{1,2} (\d+)\. (.+)$", re.M)
 
 
 QUESTIONS = {
+    "P15": "What happens to a confidence interval when we choose the most extreme result first? Explore sparse estimation, signal detection and valid inference after selection.",
     "F17": "If changing one binary digit must change the color of a sequence, can we choose two Borel color classes?",
     "F18": "Why does a parabola defeat a counting bound? Follow the determinant method from rational gaps to modular lifts.",
     "F19": "How much order can a single formula encode? Test it on a finite sample, then exchange the roles of the variables.",
@@ -168,6 +169,22 @@ def paragraphs(source):
     return ["\n".join(part) for part in parts]
 
 
+def mathml_chapters(standalone, manuscript):
+    """Preserve native MathML and embedded figures while splitting a research edition."""
+    html = standalone.read_text(encoding="utf-8")
+    body = html[html.index('<h1 id="preface">'):html.index('</body>')]
+    blocks = [s.strip("\n") for s in re.split(r"/-!.*?-/", manuscript, flags=re.S) if s.strip()]
+    # The standalone book starts after the module import and options.
+    code = iter(blocks[1:])
+    body, count = re.subn(r'<pre class="lean"><code>.*?</code></pre>',
+                          lambda m: _listing(next(code)), body, flags=re.S)
+    if count + 1 != len(blocks):
+        raise ValueError(f"Stale Lean listings in {standalone}")
+    body = re.sub(r'href="#s(\d+)-(\d+)"', r'href="../\1/#s\1-\2"', body)
+    intro, *pages = re.split(r'<h1 id="r\d+">.*?</h1>', body, flags=re.S)
+    return [_listing(blocks[0]) + intro, *pages]
+
+
 def stage(root, out, books):
     from library import LinkCheck, edition_link, jacket, page, research_cards, write
     from reader_art import cover
@@ -189,7 +206,9 @@ def stage(root, out, books):
         if standalone.is_file():
             shutil.copyfile(standalone, dest / standalone.name)
             LinkCheck(dest / standalone.name)
-        intro, *chapters = paragraphs((source / (code+".lean")).read_text(encoding="utf-8"))
+        manuscript = (source / (code+".lean")).read_text(encoding="utf-8")
+        intro, *chapters = (mathml_chapters(standalone, manuscript) if code == "P15"
+                            else paragraphs(manuscript))
         names = book["chapters"]
         if len(chapters) != len(names) or not all(chapters):
             raise ValueError(f"Missing chapter body in {code}")

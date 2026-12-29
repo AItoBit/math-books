@@ -1,0 +1,28 @@
+{
+  "code": "P15",
+  "title": "High-Dimensional Statistics",
+  "status": "draft",
+  "language": "en",
+  "prerequisites": [
+    "P7"
+  ],
+  "target_pdf_pages": 450,
+  "pdf_pages": 450,
+  "chapters": 39,
+  "exercises": 136,
+  "solutions": 136,
+  "checked_declarations": 95,
+  "references": 61,
+  "epub_mathml": 5136,
+  "epub_links": 445,
+  "sha256": {
+    "P15.lean": "88cc2d81a25316ae969ceb1face89af26f045eda848bf22a56ead4b718ab5aed",
+    "P15.pdf": "d3c3d20be06ee671b1108b72a100ecc168bedb664ba359c099d34a31ec06145b",
+    "P15.epub": "a2a13f1793e7a905f44966bea7d715dad2f2381b58c3dd52083151749cc0dc20",
+    "P15.html": "6ffdfb31c21c48dc567cbb3c2056d559b2c1485ea55272f3cbdd3241acd6b4b2",
+    "proofs.md": "93be091f9ca9b72fee4a68eb39a86ee8a07ee72c25adf76236c0fb2cfe4ac7db",
+    "axioms.txt": "ed3f86aff9998f5bc34e20d0b9e1d7e0a0b7834c8f7d0ccce6ebdf61bae8d70d",
+    "experiments.py": "af6104933c5d3ed0143024a06863f256ad49e128d27854986823ec2a59d18131",
+    "results.json": "16d1be647f65522091f5c3d01e0cdc25bb629a69c2c23cfa7b306e9c54d0764f"
+  }
+}

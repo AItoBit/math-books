@@ -85,7 +85,7 @@ proof = re.compile(r"^\*\*(Proof|Solution)\.\*\* ", re.M)
 events = sorted((m.start(), k, m) for k, regex in enumerate([label, proof, public])
                 for m in regex.finditer(raw))
 ids = [(ch, n) for ch in range(1, 61)
-       for n in range(1, {10: 10, 11: 12, 12: 14, 13: 28, 14: 15, 15: 32, 23: 6}.get(ch, 5))]
+       for n in range(1, {10: 10, 11: 12, 12: 14, 13: 28, 14: 15, 15: 32, 16: 21, 23: 6}.get(ch, 5))]
 check(len(events) == 3*len(ids), f"Expected {len(ids)} numbered arguments")
 numbered = {}
 for j, item in enumerate(ids):
@@ -117,7 +117,7 @@ for mod in mods:
 check(len(set(inline + supp)) == len(inline + supp), "Duplicate name")
 index = (here / "Correspondence.md").read_text(encoding="utf-8")
 rows = re.findall(r"^\| (\d+\.\d+) \| ([^|]+) \| ([^|]+) \|", index, re.M)
-expected = [f"{ch}.{n}" for ch, n in ids if ch <= 46]
+expected = [f"{ch}.{n}" for ch, n in ids]
 check([r[0] for r in rows] == expected, "Review set or order changed")
 for num, name, extras in rows:
     check(numbered[num] == name.strip(chr(96)), "Inline link at " + num)

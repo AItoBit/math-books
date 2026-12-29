@@ -3744,9 +3744,7 @@ end</code></pre>
 <p>Consider a table with one observation in a small region and a thousand observations elsewhere. For a fit with a separate mean in each region, the solitary row determines an entire fitted value. Multiplying its column by a tiny number makes that row tiny in the design matrix. Yet losing it still makes one of the two means unidentifiable. We want a score that survives such a change of units.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 142" width="100%" role="img"><title>Figure 16 · A diagonal of the projector. The projection of a coordinate axis onto the column space has squared length equal to that row’s leverage score.</title><rect width="444" height="142" fill="#eaf5f3"/><path d="M73 120L372 22 M73 18L103.2 110.1 M100.7 102.5L93.1 105 M93.1 105L95.6 112.6 M73 120L73 18 M73 18L69.0 25.0 M73 18L77.0 25.0 M73 120L103.2 110.1 M103.2 110.1L95.30226995307737 108.47954941268321 M103.2 110.1L97.79430270095096 116.08150789609559 M154 112L113 111 M113 111L119.90038686468252 115.16949170975516 M113 111L120.09545080432018 107.17187018461075" stroke="#00695f" stroke-width="1.6" fill="none"/><g font-family="sans-serif" font-size="14" fill="#132e41" text-anchor="middle"><text x="131" y="23">coordinate axis</text><text x="200" y="117">projection</text><text x="332" y="83">column space</text></g></svg><p><strong>Figure 16 · A diagonal of the projector.</strong> The projection of a coordinate axis onto the column space has squared length equal to that row’s leverage score.</p>
 <h2>Directional sensitivity</h2>
-<p>Let A have n rows and d columns, with positive rank r. Use a thin orthonormal basis U of the range, with r columns even if A has redundant columns. Write uᵢ for the transpose of row i of U. For any nonzero vector y in the range, the fraction of its squared norm visible in position i is yᵢ² divided by the squared norm of y. The largest possible fraction is the statistical leverage score ℓᵢ.</p>
-<p>Indeed put y = Uz. Then the denominator is the squared norm of z, and the numerator is the square of the inner product of uᵢ with z. Cauchy–Schwarz gives the upper bound ℓᵢ = ‖uᵢ‖². Choosing z = uᵢ attains it whenever uᵢ is nonzero. For a zero row every fraction is zero. This proof explains why even a direction that requires very large coefficients in the original coordinates must be tested.</p>
-<p>The projector P = UUᵀ makes three facts immediate. The scores are its diagonal entries. They lie between zero and one because projection cannot increase norm. Their sum is the trace r. Changing coordinates on the right by any invertible matrix preserves the range, hence preserves every score. Appending another column can only increase the scores, since each supremum then runs over a larger set.</p>
+<p>Write y = Wz for a vector in the range of an n-by-r matrix W with orthonormal columns. Write wᵢ for its i-th row treated as a coefficient vector, and ℓᵢ = ‖wᵢ‖² for the row score. A nonnegative constant c is admissible at i when yᵢ² ≤ c‖y‖² for every represented output y. This definition also makes sense for a zero-dimensional range.</p>
 <p><strong>Lemma 16.1 · Two coordinates of sensitivity.</strong> For a row (a,b) and a coefficient direction (x,y), the deficit in the squared Cauchy–Schwarz bound equals the square of ay−bx. Verify the identity over integers, which also checks the cleared formula on a rational grid.</p>
 <p><strong>Proof.</strong> Expanding the two squares produces opposite mixed terms. The four remaining terms factor into the product of the two squared lengths. The deficit vanishes when the row and direction are parallel.</p>
 <pre><code>theorem rsPlane (a b x y : Int) :
@@ -3760,17 +3758,241 @@ end</code></pre>
       show a*y*(a*y) = a*a*(y*y) by ac_rfl,
       show b*x*(b*x) = b*b*(x*x) by ac_rfl]
   omega</code></pre>
-<h2>A table that returns in later chapters</h2>
-<p>Use two columns with disjoint support. The first is one at the solitary row and zero elsewhere. The second is zero at the first row and one on the remaining m rows. After normalization the second column has each nonzero entry equal to the reciprocal square root of m. Thus the isolated row has leverage one, and each ordinary row has leverage 1/m. Both regions carry one unit of total leverage. Keep m positive.</p>
-<p><strong>Exercise 16.2 · A small entry with a large vote.</strong> Set m equal to 1000 and divide the first column by 100. Compare the probability assigned to the solitary row by sampling proportional to squared row norms and by sampling proportional to leverage.</p>
-<p><strong>Solution.</strong> In the first rule multiply every squared norm by ten thousand. The solitary weight becomes one and the ordinary weights each become ten thousand. Its probability is one divided by 10000001. The second rule assigns probability one half. The formal comparison clears the denominators.</p>
+<pre><code>section
+
+variable {n r : ℕ}
+
+def rsEval (W : Fin n → Fin r → ℝ) (z : Fin r → ℝ) (i : Fin n) : ℝ :=
+  ∑ j, W i j * z j
+
+def rsScore (W : Fin n → Fin r → ℝ) (i : Fin n) : ℝ :=
+  ∑ j, (W i j)^2
+
+def rsAdmissible (A : Set (Fin n → ℝ)) (i : Fin n) : Set ℝ :=
+  {c | 0 ≤ c ∧ ∀ y ∈ A, (y i)^2 ≤ c * ∑ k, (y k)^2}</code></pre>
+<p><strong>Theorem 16.2 · The sharp coordinate constant.</strong> For an orthonormal-column frame W the least admissible constant at row i is ℓᵢ.</p>
+<p><strong>Proof.</strong> The Gram identity gives ‖Wz‖² = ‖z‖². The reading at i is the inner product of wᵢ and z, so squared Cauchy–Schwarz makes ℓᵢ admissible. If ℓᵢ is zero, admissibility already requires c ≥ ℓᵢ. Otherwise choose z = wᵢ. Both the reading and the output energy then equal ℓᵢ. The inequality becomes ℓᵢ² ≤ cℓᵢ, and division by its positive factor gives ℓᵢ ≤ c.</p>
+<pre><code>theorem rsLeastScore (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b : Fin r, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (i : Fin n) : IsLeast (rsAdmissible (Set.range (rsEval W)) i)
+      (rsScore W i) := by
+  have ss : 0 ≤ rsScore W i := Finset.sum_nonneg fun _ _ =&gt; sq_nonneg _
+  have energy (z : Fin r → ℝ) :
+      ∑ k, (rsEval W z k)^2 = ∑ j, (z j)^2 := C26.cfSampleFrameEnergy W
+        orth z
+  constructor
+  · refine ⟨ss, ?_⟩
+    rintro _ ⟨z, rfl⟩
+    rw [energy]
+    exact Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (W i) z
+  · intro c hc
+    obtain ⟨c0, h⟩ := hc
+    rcases ss.eq_or_lt with zero | pos
+    · rwa [← zero]
+    · have reading : rsEval W (W i) i = rsScore W i := by simp [rsEval,
+      rsScore, sq]
+      have v := h (rsEval W (W i)) ⟨W i, rfl⟩
+      rw [energy, reading] at v
+      exact le_of_mul_le_mul_right (show rsScore W i * rsScore W i ≤ c
+        * rsScore W i by
+        simpa [sq, rsScore] using v) pos</code></pre>
+<p><strong>Corollary 16.3 · The largest visible fraction.</strong> If W has at least one column and its columns are orthonormal, the largest ratio yᵢ²/‖y‖² for nonzero range vectors y is ℓᵢ.</p>
+<p><strong>Proof.</strong> A nonzero y has a nonzero coordinate, whose positive square bounds ‖y‖² from below. Dividing the admissible bound by ‖y‖² proves the upper estimate. For ℓᵢ positive take y = Wwᵢ, giving the ratio ℓᵢ²/ℓᵢ. If ℓᵢ is zero, use the first unit coefficient vector. Its output has energy one and the upper estimate forces its numerator to vanish.</p>
+<pre><code>theorem rsGreatestRatio (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b : Fin r, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (hr : 0 &lt; r) (i : Fin n) :
+    IsGreatest {q | ∃ y ∈ Set.range (rsEval W), y ≠ 0 ∧
+      q = (y i)^2 / (∑ k, (y k)^2)} (rsScore W i) := by
+  classical
+  have cap := (rsLeastScore W orth i).1
+  have energy (z : Fin r → ℝ) :
+      ∑ k, (rsEval W z k)^2 = ∑ j, (z j)^2 := C26.cfSampleFrameEnergy W
+        orth z
+  constructor
+  · rcases cap.1.eq_or_lt with zero | pos
+    · let a : Fin r := ⟨0, hr⟩
+      let z : Fin r → ℝ := fun j =&gt; if a = j then 1 else 0
+      have eu : ∑ k, (rsEval W z k)^2 = 1 := by
+        rw [energy]
+        simp [z, eq_comm]
+      refine ⟨rsEval W z, ⟨z, rfl⟩, ?_, ?_⟩
+      · intro h
+        simp [h] at eu
+      · have le := cap.2 (rsEval W z) ⟨z, rfl⟩
+        rw [← zero, zero_mul] at le
+        rw [eu, div_one, ← zero]
+        exact le_antisymm (sq_nonneg _) le
+    · have at_i : rsEval W (W i) i = rsScore W i := by simp [rsEval,
+      rsScore, sq]
+      refine ⟨rsEval W (W i), ⟨W i, rfl⟩, ?_, ?_⟩
+      · intro h
+        have at_zero : rsEval W (W i) i = 0 := congrFun h i
+        rw [at_i] at at_zero
+        exact (ne_of_gt pos) at_zero
+      · rw [at_i, energy, ← rsScore]
+        field_simp
+  · rintro q ⟨y, in_range, nz, rfl⟩
+    obtain ⟨k, hk⟩ : ∃ k, y k ≠ 0 :=
+      not_forall.mp (fun h =&gt; nz (funext h))
+    have pos : 0 &lt; ∑ k, (y k)^2 :=
+      (sq_pos_of_ne_zero hk).trans_le (Finset.single_le_sum
+        (fun j _ =&gt; sq_nonneg (y j)) (Finset.mem_univ k))
+    exact (div_le_iff₀ pos).2 (cap.2 y in_range)</code></pre>
+<p><strong>Proposition 16.4 · Nested ranges.</strong> If two orthonormal frames U and V have nested ranges, with the range of U contained in that of V, then ℓᵢ(U) ≤ ℓᵢ(V) at every row i.</p>
+<p><strong>Proof.</strong> Every admissible constant on the larger range remains admissible on the smaller range. Take the least constant on the larger range and apply the least-constant characterization on the smaller one.</p>
+<pre><code>theorem rsNestedScore {s : ℕ} (U : Fin n → Fin r → ℝ)
+    (V : Fin n → Fin s → ℝ)
+    (uo : ∀ a b : Fin r, ∑ i, U i a * U i b = if a = b then 1 else 0)
+    (vo : ∀ a b : Fin s, ∑ i, V i a * V i b = if a = b then 1 else 0)
+    (h : Set.range (rsEval U) ⊆ Set.range (rsEval V)) (i : Fin n) :
+    rsScore U i ≤ rsScore V i := by
+  have bv := (rsLeastScore V vo i).1
+  exact (rsLeastScore U uo i).2 ⟨bv.1, fun y hy =&gt; bv.2 y (h hy)⟩</code></pre>
+<p><strong>Corollary 16.5 · Equal ranges.</strong> Two orthonormal frames with the same range have the same score in every row.</p>
+<p><strong>Proof.</strong> Apply the nested-range estimate in both directions. In an application, all that matters is the set of attainable fitted outputs. Rescaling a column by a nonzero factor can be undone on its coefficient. Appending columns gives inclusion of ranges, so the preceding proposition applies to frames representing those ranges.</p>
+<pre><code>theorem rsEqualRangeScore {s : ℕ} (U : Fin n → Fin r → ℝ)
+    (V : Fin n → Fin s → ℝ)
+    (uo : ∀ a b : Fin r, ∑ i, U i a * U i b = if a = b then 1 else 0)
+    (vo : ∀ a b : Fin s, ∑ i, V i a * V i b = if a = b then 1 else 0)
+    (h : Set.range (rsEval U) = Set.range (rsEval V)) (i : Fin n) :
+    rsScore U i = rsScore V i :=
+  le_antisymm (rsNestedScore U V uo vo h.le i) (rsNestedScore V U vo uo
+    h.ge i)</code></pre>
+<p><strong>Proposition 16.6 · Read the projector diagonal.</strong> For a real matrix W, the i-th diagonal entry of WWᵀ is the squared length ℓᵢ of row i.</p>
+<p><strong>Proof.</strong> Apply Wᵀ to the coordinate vector with value one at i and zero elsewhere. Its coefficient at a is Wᵢₐ because every other term vanishes. Apply W and read coordinate i to obtain the sum of Wᵢₐ² over a. With orthonormal columns, the row cap and total energy in Chapter 14 give 0 ≤ ℓᵢ ≤ 1 and sum ℓᵢ = r.</p>
+<pre><code>theorem rsProjectionDiagonal (W : Fin n → Fin r → ℝ) (i : Fin n) :
+    rsEval W (fun a =&gt; ∑ j, W j a * (if j = i then 1 else 0)) i =
+      rsScore W i := by
+  classical
+  simp [rsEval, rsScore, sq, Finset.sum_ite_eq&#x27;]</code></pre>
+<h2>A table that distinguishes size from influence</h2>
+<p>Let m count the ordinary rows, besides a single solitary row. In the normalized frame the first column has entry one only in that solitary row. The second has entry 1/√m in each ordinary row and zero in the solitary row.</p>
+<pre><code>noncomputable def rsTwoRegion (m : ℕ) (i : Fin (m + 1)) (j : Fin 2) : ℝ
+  :=
+  if i = 0 then (if j = 0 then 1 else 0)
+  else (if j = 0 then 0 else (Real.sqrt (m:ℝ))⁻¹)</code></pre>
+<p><strong>Lemma 16.7 · Two disjoint regions.</strong> For m &gt; 0 the two normalized columns form an orthonormal frame.</p>
+<p><strong>Proof.</strong> The disjoint supports give zero mixed products. The first column has energy one. The positive m lets us square the square root and cancel m against the m equally weighted ordinary rows. The second column also has energy one.</p>
+<pre><code>theorem rsRegionGram (m : ℕ) (hm : 0 &lt; m) (a b : Fin 2) :
+    ∑ i, rsTwoRegion m i a * rsTwoRegion m i b = if a = b then 1 else 0
+      := by
+  have hmR : 0 &lt; (m:ℝ) := Nat.cast_pos.mpr hm
+  have hs : Real.sqrt (m:ℝ) ≠ 0 := ne_of_gt (Real.sqrt_pos.2 hmR)
+  have eq : (m:ℝ) * ((Real.sqrt (m:ℝ))⁻¹ * (Real.sqrt (m:ℝ))⁻¹) = 1 :=
+    by
+    rw [← mul_inv, ← pow_two, Real.sq_sqrt hmR.le, mul_inv_cancel₀
+      hmR.ne&#x27;]
+  fin_cases a &lt;;&gt; fin_cases b &lt;;&gt;
+    simp [rsTwoRegion, Fin.sum_univ_succ, Fin.succ_ne_zero, eq]</code></pre>
+<p><strong>Proposition 16.8 · The two regional scores.</strong> For m &gt; 0 the solitary row has score one and the ordinary rows have score 1/m.</p>
+<p><strong>Proof.</strong> At the solitary row only the first column contributes, and it contributes one. At any other row only the second column contributes. Its square is 1/m.</p>
+<pre><code>theorem rsRegionScores (m : ℕ) (hm : 0 &lt; m) (i : Fin (m+1)) :
+    rsScore (rsTwoRegion m) i = if i = 0 then 1 else (m:ℝ)⁻¹ := by
+  have h : 0 &lt; (m:ℝ) := Nat.cast_pos.mpr hm
+  by_cases h0 : i = 0
+  · simp [rsScore, rsTwoRegion, h0]
+  · simp [rsScore, rsTwoRegion, h0, Fin.sum_univ_two, inv_pow,
+    Real.sq_sqrt h.le]</code></pre>
+<p>For the raw design use the value 1/100 in the solitary column and replace the entries in the other column by ones on the ordinary rows.</p>
+<pre><code>noncomputable def rsTwoRegionDesign (m : ℕ) (i : Fin (m+1)) (j : Fin 2)
+  : ℝ :=
+  if i = 0 then (if j = 0 then 1/100 else 0) else (if j = 0 then 0 else
+    1)</code></pre>
+<p><strong>Lemma 16.9 · An explicit change of units.</strong> For m &gt; 0 the raw design and the normalized frame have the same range.</p>
+<p><strong>Proof.</strong> To reproduce a raw output with frame coefficients divide the first raw coefficient by 100 and multiply the second by √m. For the reverse direction multiply the first by 100 and divide the second by √m. Substitute in the solitary and ordinary rows, where respectively only the first and only the second coefficient contributes. The outputs agree on all rows in both directions.</p>
+<pre><code>theorem rsRegionRange (m : ℕ) (hm : 0 &lt; m) :
+    Set.range (rsEval (rsTwoRegionDesign m)) = Set.range (rsEval
+      (rsTwoRegion m)) := by
+  have h : Real.sqrt (m:ℝ) ≠ 0 := ne_of_gt (Real.sqrt_pos.2
+    (Nat.cast_pos.mpr hm))
+  ext y
+  constructor
+  · rintro ⟨z, rfl⟩
+    let c : Fin 2 → ℝ := fun j =&gt; if j = 0 then z 0 / 100 else
+      Real.sqrt m * z 1
+    refine ⟨c, ?_⟩
+    funext i
+    by_cases hi : i = 0
+    · norm_num [rsEval, rsTwoRegion, rsTwoRegionDesign,
+      Fin.sum_univ_two, hi, c, div_eq_mul_inv, mul_comm]
+    · simp [rsEval, rsTwoRegion, rsTwoRegionDesign, Fin.sum_univ_two,
+      hi, c, ← mul_assoc, h]
+  · rintro ⟨z, rfl⟩
+    let c : Fin 2 → ℝ := fun j =&gt; if j = 0 then 100 * z 0 else
+      (Real.sqrt m)⁻¹ * z 1
+    refine ⟨c, ?_⟩
+    funext i
+    by_cases hi : i = 0
+    · norm_num [rsEval, rsTwoRegion, rsTwoRegionDesign,
+      Fin.sum_univ_two, hi, c, ← mul_assoc]
+    · simp [rsEval, rsTwoRegion, rsTwoRegionDesign, Fin.sum_univ_two,
+      hi, c]</code></pre>
+<p><strong>Exercise 16.10 · A small entry with a large vote.</strong> Take m = 1000 in the raw design. Compare the probabilities of choosing its solitary row by squared raw row lengths and by leverage.</p>
+<p><strong>Solution.</strong> The raw solitary weight is 1/10000 and the 1000 ordinary weights are each one. Divide the solitary weight by their sum to get 1/10000001. The normalized frame has the same range, hence the same leverage scores. Its solitary score is one and the sum of its scores is two, so the leverage probability is 1/2.</p>
 <pre><code>theorem rsRareRow :
-    1 + 1000 * (100*100) = 10000001 ∧
-    2 * 5000000 &lt; 1 + 1000 * (100*100) := by
-  decide</code></pre>
+    rsScore (rsTwoRegionDesign 1000) 0 / (∑ i, rsScore
+      (rsTwoRegionDesign 1000) i) =
+        1/10000001 ∧
+    rsScore (rsTwoRegion 1000) 0 / (∑ i, rsScore (rsTwoRegion 1000) i)
+      = 1/2 := by
+  have trace : (∑ i, rsScore (rsTwoRegion 1000) i) = 2 :=
+    C26.cfMixTotalEnergy (rsTwoRegion 1000) (fun j =&gt; by
+      simpa [sq] using rsRegionGram 1000 (by decide) j j)
+  have norms (i : Fin (1000+1)) : rsScore (rsTwoRegionDesign 1000) i =
+      if i = 0 then 1/10000 else 1 := by
+    by_cases h : i = 0 &lt;;&gt; norm_num [rsScore, rsTwoRegionDesign, h,
+      Fin.sum_univ_two]
+  constructor
+  · simp only [norms]
+    rw [Fin.sum_univ_succ]
+    simp only [Fin.succ_ne_zero, ite_false, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    norm_num
+  · rw [trace, rsRegionScores 1000 (by decide)]
+    simp</code></pre>
 <h2>Removing an observation</h2>
-<p>Delete row i from U. Its new Gram matrix is I−uᵢuᵢᵀ. In the direction of a nonzero uᵢ the eigenvalue becomes 1−ℓᵢ. On the orthogonal complement it remains one. Thus rank drops precisely at leverage one. This criterion is exact even if a design has redundant original columns, since U represents the entire range and deletion is a linear map on it.</p>
-<p><strong>Proposition 16.3 · A deletion determinant.</strong> In two dimensions the determinant of the rank one downdate with diagonal base tI and vector (a,b) is t times t−a²−b² in parentheses.</p>
+<p>Delete row i by retaining every coordinate j different from i. In the frame, the Gram sum is now over retained rows, and the column coefficient space stays the same.</p>
+<p><strong>Lemma 16.11 · The Gram entries after deletion.</strong> For an orthonormal-column frame, the entry at a,b of the Gram matrix after deleting row i is the corresponding identity entry minus WᵢₐWᵢᵦ.</p>
+<p><strong>Proof.</strong> Add back the omitted summand. The recovered sum is the original column inner product, which is the identity entry. Subtract the omitted product.</p>
+<pre><code>theorem rsDeletionGram (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b : Fin r, ∑ j, W j a * W j b = if a = b then 1 else 0)
+    (i : Fin n) (a b : Fin r) :
+    ∑ j ∈ Finset.univ.erase i, W j a * W j b =
+      (if a = b then 1 else 0) - W i a * W i b := by
+  have h := Finset.sum_erase_add Finset.univ (fun j =&gt; W j a * W j b)
+    (Finset.mem_univ i)
+  rw [orth] at h
+  linarith</code></pre>
+<p><strong>Proposition 16.12 · The action of the Gram downdate.</strong> Under the same frame hypothesis, the action of the new Gram matrix on z has coordinate a equal to zₐ minus Wᵢₐ times the i-th reading of Wz.</p>
+<p><strong>Proof.</strong> Multiply the entry formula by the coefficients of z and sum. The identity contribution selects zₐ. Factor Wᵢₐ out of the second sum to obtain the row reading.</p>
+<pre><code>theorem rsDeletionAction (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b : Fin r, ∑ j, W j a * W j b = if a = b then 1 else 0)
+    (i : Fin n) (z : Fin r → ℝ) (a : Fin r) :
+    ∑ b, (∑ j ∈ Finset.univ.erase i, W j a * W j b) * z b =
+      z a - W i a * rsEval W z i := by
+  classical
+  simp only [rsDeletionGram W orth, sub_mul, Finset.sum_sub_distrib,
+    ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ,
+      ite_true,
+    rsEval, Finset.mul_sum, mul_assoc]</code></pre>
+<p><strong>Corollary 16.13 · The row and its perpendicular directions.</strong> The new Gram matrix maps wᵢ to (1−ℓᵢ)wᵢ and fixes every coefficient vector whose i-th reading vanishes.</p>
+<p><strong>Proof.</strong> The reading of wᵢ at its own row is ℓᵢ. Substitute that value in the action formula. For a coefficient vector perpendicular to wᵢ, the reading vanishes, so each coordinate is unchanged. When wᵢ is zero every coefficient vector has zero reading. When it is nonzero, wᵢ gives an eigenvector and the remaining action is the identity on its orthogonal complement.</p>
+<pre><code>theorem rsDeletionDirections (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b : Fin r, ∑ j, W j a * W j b = if a = b then 1 else 0)
+    (i : Fin n) (a : Fin r) :
+    (∑ b, (∑ j ∈ Finset.univ.erase i, W j a * W j b) * W i b =
+      (1 - rsScore W i) * W i a) ∧
+    (∀ z : Fin r → ℝ, rsEval W z i = 0 →
+      ∑ b, (∑ j ∈ Finset.univ.erase i, W j a * W j b) * z b = z a) :=
+        by
+  have reading : rsEval W (W i) i = rsScore W i := by simp [rsEval,
+    rsScore, sq]
+  constructor
+  · rw [rsDeletionAction W orth, reading]
+    ring
+  · intro z orthogonal
+    rw [rsDeletionAction W orth, orthogonal, mul_zero, sub_zero]</code></pre>
+<p><strong>Proposition 16.14 · A deletion determinant.</strong> In two dimensions the determinant of the rank one downdate with diagonal base tI and vector (a,b) is t times t−a²−b² in parentheses.</p>
 <p><strong>Proof.</strong> Multiply the diagonal terms and subtract the squared off-diagonal entry. The two quartic terms cancel. Taking t equal to one gives the deletion test in the plane.</p>
 <pre><code>theorem rsDeletion (t a b : Int) :
     (t-a*a)*(t-b*b) - (a*b)*(a*b) = t*(t-a*a-b*b) := by
@@ -3778,12 +4000,183 @@ end</code></pre>
   rw [show a*a*(b*b) = a*b*(a*b) by ac_rfl,
       show a*a*t = t*(a*a) by ac_rfl]
   omega</code></pre>
-<p><strong>Exercise 16.4 · An obligation to several rows.</strong> Suppose three scores, scaled by a common denominator d, have numerators a,b,c summing to twice d. Show that removing two designated rows leaves a total score at most d in the remaining row. Deduce a lower bound for the removed mass. Does this assert that the two rows span?</p>
+<p><strong>Theorem 16.15 · An output supported on the deleted row.</strong> For an orthonormal-column frame the range contains a nonzero output supported only at i exactly when ℓᵢ = 1.</p>
+<p><strong>Proof.</strong> For such an output y, its squared energy is yᵢ² &gt; 0. The admissible bound gives 1 ≤ ℓᵢ after cancellation, and the row cap gives equality. Conversely let ℓᵢ = 1 and take y = Wwᵢ. Its reading at i equals one and the frame identity gives total squared energy one. All other squared coordinates are nonnegative and sum to zero. Thus they vanish, and the retained reading at i witnesses y ≠ 0.</p>
+<pre><code>theorem rsDeletionSupport (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b : Fin r, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (i : Fin n) :
+    (∃ y ∈ Set.range (rsEval W), y ≠ 0 ∧ ∀ j, j ≠ i → y j = 0) ↔
+      rsScore W i = 1 := by
+  classical
+  have cap : rsScore W i ≤ 1 := C26.cfMixRowCap W orth i
+  constructor
+  · rintro ⟨y, hy, yn, hyi⟩
+    have nz : y i ≠ 0 := by
+      intro zero
+      apply yn
+      funext j
+      by_cases eq : j = i
+      · subst j
+        exact zero
+      · exact hyi j eq
+    have e : (∑ j, (y j)^2) = (y i)^2 := by
+      rw [Finset.sum_eq_single i]
+      · intro j _ ne
+        rw [hyi j ne, zero_pow (by decide : (2:ℕ) ≠ 0)]
+      · simp
+    have h := (rsLeastScore W orth i).1.2 y hy
+    rw [e, ← one_mul ((y i)^2)] at h
+    have c : 1 ≤ rsScore W i :=
+      le_of_mul_le_mul_right (by simpa only [one_mul] using h)
+        (sq_pos_of_ne_zero nz)
+    exact le_antisymm cap c
+  · intro one
+    let y := rsEval W (W i)
+    have yi : y i = 1 := by simpa [y, rsEval, rsScore, sq] using one
+    have e : ∑ j, (y j)^2 = 1 := (C26.cfSampleFrameEnergy W orth (W
+      i)).trans one
+    have rest : ∑ j ∈ Finset.univ.erase i, (y j)^2 = 0 := by
+      have sum := Finset.sum_erase_add Finset.univ (fun j =&gt; (y j)^2)
+        (Finset.mem_univ i)
+      rw [e, yi] at sum
+      nlinarith
+    refine ⟨y, ⟨W i, rfl⟩, ?_, ?_⟩
+    · intro h
+      have zero : y i = 0 := congrFun h i
+      linarith
+    · intro j ne
+      have nonneg : ∀ k ∈ Finset.univ.erase i, 0 ≤ (y k)^2 := fun _ _
+        =&gt; sq_nonneg _
+      have hj := Finset.single_le_sum nonneg (Finset.mem_erase.mpr ⟨ne,
+        Finset.mem_univ j⟩)
+      rw [rest] at hj
+      nlinarith [sq_nonneg (y j)]</code></pre>
+<p><strong>Corollary 16.16 · Indistinguishable retained readings.</strong> For an orthonormal-column frame two distinct outputs agree on every retained coordinate exactly when ℓᵢ = 1.</p>
+<p><strong>Proof.</strong> Subtract two distinct outputs that agree on the retained coordinates. The difference is in the range by linearity and is supported only at i. Conversely a nonzero output supported there has the same retained coordinates as the zero output. Apply the preceding equivalence.</p>
+<pre><code>theorem rsRestrictionLoses (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b : Fin r, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (i : Fin n) :
+    (∃ x ∈ Set.range (rsEval W), ∃ y ∈ Set.range (rsEval W),
+        x ≠ y ∧ ∀ j, j ≠ i → x j = y j) ↔ rsScore W i = 1 := by
+  rw [← rsDeletionSupport W orth i]
+  have sub (a b : Fin r → ℝ) : rsEval W (a - b) = rsEval W a - rsEval W
+    b
+    := by
+    funext j
+    simp [rsEval, mul_sub, Finset.sum_sub_distrib]
+  have zero : rsEval W 0 = 0 := by funext j; simp [rsEval]
+  constructor
+  · rintro ⟨_, ⟨a, rfl⟩, _, ⟨b, rfl⟩, ne, eq⟩
+    refine ⟨rsEval W (a - b), ⟨a - b, rfl⟩, ?_, ?_⟩
+    · rw [sub]
+      exact sub_ne_zero.mpr ne
+    · intro j hj
+      simpa [sub] using sub_eq_zero.mpr (eq j hj)
+  · rintro ⟨y, hy, nz, support⟩
+    exact ⟨y, hy, 0, ⟨0, zero⟩, nz, support⟩</code></pre>
+<p>Let A denote the original linear design, whose coefficient space may have redundant columns. Let D delete coordinate i on the output space. The rank of a map is the dimension of its range. To compare ranks, restrict D to the range of A. Its kernel consists of represented outputs that vanish on every retained coordinate.</p>
+<pre><code>def rsFrame (W : Fin n → Fin r → ℝ) :
+    (Fin r → ℝ) →ₗ[ℝ] (Fin n → ℝ) where
+  toFun := rsEval W
+  map_add&#x27; x y := by
+    funext i
+    simp [rsEval, mul_add, Finset.sum_add_distrib]
+  map_smul&#x27; a x := by
+    funext i
+    simp [rsEval, Finset.mul_sum, mul_left_comm]
+
+def rsDelete (i : Fin n) :
+    (Fin n → ℝ) →ₗ[ℝ] ({j : Fin n // j ≠ i} → ℝ) where
+  toFun y j := y j
+  map_add&#x27; _ _ := rfl
+  map_smul&#x27; _ _ := rfl</code></pre>
+<p><strong>Theorem 16.17 · When deleting a row lowers rank.</strong> Suppose the linear design A and the orthonormal-column frame W have the same output range. The rank of D composed with A is strictly less than the rank of A exactly when ℓᵢ = 1.</p>
+<p><strong>Proof.</strong> The image of D restricted to the range of A equals the image of the composite, since each input to that restriction is an output of A. By rank-nullity, the dimension drops exactly when the restricted kernel has positive dimension, or equivalently has a nonzero vector. In the common range this is a nonzero output of W supported only at i. Apply the preceding support criterion. A coefficient vector killed by A already represents zero and therefore contributes nothing to this restricted kernel.</p>
+<pre><code>theorem rsColumnRankDrop {d : ℕ}
+    (A : (Fin d → ℝ) →ₗ[ℝ] (Fin n → ℝ)) (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b : Fin r, ∑ j, W j a * W j b = if a = b then 1 else 0)
+    (same : LinearMap.range A = LinearMap.range (rsFrame W)) (i : Fin
+      n) :
+    (Module.finrank ℝ (LinearMap.range ((rsDelete i).comp A)) &lt;
+      Module.finrank ℝ (LinearMap.range A)) ↔ rsScore W i = 1 := by
+  let F := (rsDelete i).comp (LinearMap.range A).subtype
+  have images : LinearMap.range F = LinearMap.range ((rsDelete i).comp
+    A) := by
+    change LinearMap.range ((rsDelete i).comp (LinearMap.range
+      A).subtype) = _
+    rw [LinearMap.range_comp, LinearMap.range_comp,
+      Submodule.range_subtype]
+  have loss : (Module.finrank ℝ (LinearMap.range F) &lt;
+      Module.finrank ℝ (LinearMap.range A)) ↔ LinearMap.ker F ≠ ⊥ := by
+    have relation := F.finrank_range_add_finrank_ker
+    constructor
+    · intro lt bot
+      rw [bot, finrank_bot, add_zero] at relation
+      omega
+    · intro ne
+      have pos : 0 &lt; Module.finrank ℝ (LinearMap.ker F) :=
+        Nat.pos_of_ne_zero (fun eq =&gt; ne (Submodule.finrank_eq_zero.mp
+          eq))
+      omega
+  have supported : LinearMap.ker F ≠ ⊥ ↔
+      ∃ y ∈ Set.range (rsEval W), y ≠ 0 ∧ ∀ j, j ≠ i → y j = 0 := by
+    rw [ne_eq, Submodule.eq_bot_iff]
+    push Not
+    constructor
+    · rintro ⟨x, hx, nx⟩
+      have hx0 : F x = 0 := LinearMap.mem_ker.mp hx
+      have frame : x.val ∈ LinearMap.range (rsFrame W) := same ▸
+        x.property
+      refine ⟨x.val, frame, fun h =&gt; nx (Subtype.ext h), ?_⟩
+      intro j hj
+      exact congrFun hx0 ⟨j, hj⟩
+    · rintro ⟨y, hy, ny, vanish⟩
+      have frame : y ∈ LinearMap.range (rsFrame W) := hy
+      let x : LinearMap.range A := ⟨y, same.symm ▸ frame⟩
+      refine ⟨x, LinearMap.mem_ker.mpr ?_, fun h =&gt; ny (congrArg
+        Subtype.val h)⟩
+      funext j
+      exact vanish j j.property
+  rw [← images, loss, supported, rsDeletionSupport W orth i]</code></pre>
+<p><strong>Exercise 16.18 · An obligation to several rows.</strong> Suppose three scores, scaled by a common denominator d, have numerators a,b,c summing to twice d. Show that removing two designated rows leaves a total score at most d in the remaining row. Deduce a lower bound for the removed mass. Does this assert that the two rows span?</p>
 <p><strong>Solution.</strong> Since c is at most d, a+b is at least d. This is a trace bound. The first two rows could be identical after normalization, each carrying one half, with the third row carrying a full unit in the other direction. Their total score alone says nothing about independence.</p>
 <pre><code>theorem rsRemoved (a b c d : Nat)
     (h : a+b+c = 2*d) (hc : c ≤ d) :
     d ≤ a+b := by
   omega</code></pre>
+<p>To check the counterexample in the exercise, put (1/√2, 0) in the first two rows and (0, 1) in the third.</p>
+<pre><code>noncomputable def rsRepeatedPair (i : Fin 3) (j : Fin 2) : ℝ :=
+  if i = 2 then (if j = 1 then 1 else 0)
+  else (if j = 0 then (Real.sqrt 2)⁻¹ else 0)</code></pre>
+<p><strong>Lemma 16.19 · The repeated-row frame.</strong> The two columns of this three-row example are orthonormal.</p>
+<p><strong>Proof.</strong> Their supports are disjoint. The first column has two entries with square 1/2. The second column has one entry with square one. These give the two unit diagonal entries and zero mixed entries in the column Gram matrix.</p>
+<pre><code>theorem rsRepeatedGram (a b : Fin 2) :
+    ∑ i, rsRepeatedPair i a * rsRepeatedPair i b = if a = b then 1 else
+      0 := by
+  have h : Real.sqrt (2:ℝ) * Real.sqrt 2 = 2 := by
+    rw [← pow_two, Real.sq_sqrt (by norm_num)]
+  have q : (Real.sqrt (2:ℝ))⁻¹ * (Real.sqrt 2)⁻¹ = 1/2 := by
+    rw [← mul_inv, h, one_div]
+  fin_cases a &lt;;&gt; fin_cases b &lt;;&gt; norm_num [rsRepeatedPair,
+    Fin.sum_univ_three, q]</code></pre>
+<p><strong>Counterexample 16.20 · A full unit of mass can miss a direction.</strong> The first two rows carry leverage mass one but have a common nonzero vector in their nullspace.</p>
+<p><strong>Proof.</strong> The squared lengths are 1/2, 1/2 and one. Evaluate each of the first two rows on the coefficient vector (0, 1). Both readings are zero although the second coordinate of that vector is nonzero. Their total score therefore gives no spanning certificate.</p>
+<pre><code>theorem rsMassCounterexample :
+    rsScore rsRepeatedPair 0 = 1/2 ∧ rsScore rsRepeatedPair 1 = 1/2 ∧
+      rsScore rsRepeatedPair 2 = 1 ∧
+    ∃ z : Fin 2 → ℝ, z ≠ 0 ∧ rsEval rsRepeatedPair z 0 = 0 ∧ rsEval
+      rsRepeatedPair z 1 = 0 := by
+  have h : (Real.sqrt (2:ℝ))^2 = 2 := Real.sq_sqrt (by norm_num)
+  refine ⟨?_, ?_, ?_, fun j =&gt; if j = 1 then 1 else 0, ?_, ?_, ?_⟩
+  · norm_num [rsScore, rsRepeatedPair, Fin.sum_univ_two, inv_pow, h]
+  · norm_num [rsScore, rsRepeatedPair, Fin.sum_univ_two, inv_pow, h]
+  · norm_num [rsScore, rsRepeatedPair, Fin.sum_univ_two]
+  · intro hzero
+    have eq := congrFun hzero 1
+    norm_num at eq
+  · norm_num [rsEval, rsRepeatedPair, Fin.sum_univ_two]
+  · norm_num [rsEval, rsRepeatedPair, Fin.sum_univ_two]</code></pre>
+<pre><code>end</code></pre>
 <div class="end"><a href="#contents">Contents</a> &#183; <a href="#part17">Next &#8594;</a></div></section><section id="part17"><p class="meta">C26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>17. Uniform sampling and coherence</h1>
 <p>A uniform sample is easy to request from a database. It also permits a sharp diagnostic before any probability calculation. Ask how concentrated a unit vector in the column space can be at a single observation, compared with the average row of an orthonormal basis.</p>
 <h2>Two scales</h2>

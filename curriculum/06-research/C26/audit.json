@@ -1,7 +1,7 @@
 {
-  "source_sha256": "cdce4c9ef2e890d34833155ef5af54a3ed17e18d3ee9728d69bc2f90478e3862",
+  "source_sha256": "51cba87348917ddd6c2d8e1b6ed902f7a38bfe2928b083fa3d0ab092f33b71d8",
   "lean": "4.36.0",
-  "theorems": 322,
+  "theorems": 338,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -654,12 +654,96 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.rsRareRow": [],
+    "C26.rsLeastScore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsGreatestRatio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsNestedScore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsEqualRangeScore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsProjectionDiagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsRegionGram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsRegionScores": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsRegionRange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsRareRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsDeletionGram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsDeletionAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsDeletionDirections": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.rsDeletion": [
       "Quot.sound",
       "propext"
     ],
+    "C26.rsDeletionSupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsRestrictionLoses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsColumnRankDrop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.rsRemoved": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsRepeatedGram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsMassCounterexample": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],

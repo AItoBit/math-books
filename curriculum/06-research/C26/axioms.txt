@@ -1,6 +1,6 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-cdce4c9ef2e890d34833155ef5af54a3ed17e18d3ee9728d69bc2f90478e3862
-Checked declarations: 322
+51cba87348917ddd6c2d8e1b6ed902f7a38bfe2928b083fa3d0ab092f33b71d8
+Checked declarations: 338
 'C26.cfLossPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBudget' depends on axioms: [propext, Quot.sound]
 'C26.cfFifteen' does not depend on any axioms
@@ -143,9 +143,25 @@ Checked declarations: 322
 'C26.cfSampleSignedMixingAndSamplingBest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfSampleAttainCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsPlane' depends on axioms: [propext, Quot.sound]
-'C26.rsRareRow' does not depend on any axioms
+'C26.rsLeastScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsGreatestRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsNestedScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsEqualRangeScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsProjectionDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsRegionGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsRegionScores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsRegionRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsRareRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsDeletionGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsDeletionAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsDeletionDirections' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsDeletion' depends on axioms: [propext, Quot.sound]
+'C26.rsDeletionSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsRestrictionLoses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsColumnRankDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsRemoved' depends on axioms: [propext, Quot.sound]
+'C26.rsRepeatedGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsMassCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsDrawCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsFourRows' depends on axioms: [propext]
 'C26.rsWithout' depends on axioms: [propext, Classical.choice, Quot.sound]

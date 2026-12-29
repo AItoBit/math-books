@@ -1,0 +1,185 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+S6.lean   SHA256 8f541cfc06e06ceb388c48e6630b3984fc06131ab63852230ce172548e9a9836
+Lean documentation mode: Verso
+Checked declarations: 179
+Observed dependencies: Classical.choice, Quot.sound, propext
+
+'S6.Places.threePockets' does not depend on any axioms
+'S6.Places.shelf' does not depend on any axioms
+'S6.Places.fullTray' does not depend on any axioms
+'S6.Places.fillTrays' depends on axioms: [propext]
+'S6.Places.oneSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Places.firstSeven' does not depend on any axioms
+'S6.Places.beanTrays' does not depend on any axioms
+'S6.Places.jug' does not depend on any axioms
+'S6.Places.twoShelves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Places.singleSquare' does not depend on any axioms
+'S6.Places.twoColors' does not depend on any axioms
+'S6.Places.rowTrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Places.keepInside' does not depend on any axioms
+'S6.Places.daisies' does not depend on any axioms
+'S6.Places.pink' does not depend on any axioms
+'S6.Places.extraSquares' does not depend on any axioms
+'S6.Places.twinDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Places.meterStick' does not depend on any axioms
+'S6.Places.rootDrawing' does not depend on any axioms
+'S6.Places.tallBean' does not depend on any axioms
+'S6.Places.stickPlaces' depends on axioms: [propext, Quot.sound]
+'S6.Places.tinySeed' does not depend on any axioms
+'S6.Places.shorterTag' does not depend on any axioms
+'S6.Places.secondPlace' does not depend on any axioms
+'S6.Places.rainLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Places.twoPots' does not depend on any axioms
+'S6.Places.threePots' does not depend on any axioms
+'S6.Places.nextMark' depends on axioms: [propext, Quot.sound]
+'S6.Places.firstDifference' depends on axioms: [propext, Quot.sound]
+'S6.Places.sameDot' does not depend on any axioms
+'S6.Places.longerLabel' does not depend on any axioms
+'S6.Places.orderedTags' does not depend on any axioms
+'S6.Places.betweenMarks' does not depend on any axioms
+'S6.Places.coveredTag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Places.corn' does not depend on any axioms
+'S6.Places.rose' does not depend on any axioms
+'S6.Places.tie' does not depend on any axioms
+'S6.Places.roundingRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Places.nearerTwo' does not depend on any axioms
+'S6.Places.nearerHundredth' does not depend on any axioms
+'S6.Places.twoReadings' does not depend on any axioms
+'S6.Places.hiddenReadings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.firstPour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.matchedUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.tenthsAndHundredths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.twoTrades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.twoRainfalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.stringLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.mixedColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.fullTray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.dampLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.cutTwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.tradeAcross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.onlyRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.twoShortJumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.soilBag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.tooLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.snailWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.mirrorCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.oneTray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.greenhouse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.seedlingShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.tenSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.undoSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.followSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.potShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.endingZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.secretStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.trayArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.longerTray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.tenAreaScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.productPlaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.leadingZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.tagCord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.squareLid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.gridCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.unknownSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.potPortions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.sixScoops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.checkProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.scaleDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.dozenMeasures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.threePots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.repeatingCount' depends on axioms: [propext, Quot.sound]
+'S6.Calculate.noLastDigit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.fivePots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.changedOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.quarterMeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Calculate.lastScoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Hundreds.greenLoops' does not depend on any axioms
+'S6.Hundreds.twoTrays' does not depend on any axioms
+'S6.Hundreds.copyTray' depends on axioms: [propext]
+'S6.Hundreds.littleTray' depends on axioms: [propext]
+'S6.Hundreds.colorRows' does not depend on any axioms
+'S6.Hundreds.redTag' does not depend on any axioms
+'S6.Hundreds.yellowCans' does not depend on any axioms
+'S6.Hundreds.peasAndBeans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Hundreds.threeLabels' does not depend on any axioms
+'S6.Hundreds.toHundred' depends on axioms: [propext]
+'S6.Hundreds.sixOrSixty' does not depend on any axioms
+'S6.Hundreds.oneEighth' does not depend on any axioms
+'S6.Hundreds.sweptPath' does not depend on any axioms
+'S6.Hundreds.sevenBundles' does not depend on any axioms
+'S6.Hundreds.cardSpot' does not depend on any axioms
+'S6.Hundreds.halfwayPeg' depends on axioms: [propext, Quot.sound]
+'S6.Hundreds.herbPots' does not depend on any axioms
+'S6.Hundreds.gateBulbs' does not depend on any axioms
+'S6.Hundreds.smallShares' depends on axioms: [propext]
+'S6.Hundreds.pourWater' depends on axioms: [propext]
+'S6.Hundreds.tomatoStakes' does not depend on any axioms
+'S6.Hundreds.hoseCoils' does not depend on any axioms
+'S6.Hundreds.gifts' does not depend on any axioms
+'S6.Hundreds.equalPrizes' does not depend on any axioms
+'S6.Hundreds.treeLabels' does not depend on any axioms
+'S6.Hundreds.checkCount' does not depend on any axioms
+'S6.Hundreds.onlyCount' does not depend on any axioms
+'S6.Hundreds.potGoal' does not depend on any axioms
+'S6.Hundreds.switchTeams' does not depend on any axioms
+'S6.Hundreds.dillChoice' does not depend on any axioms
+'S6.Hundreds.basketRecord' does not depend on any axioms
+'S6.Hundreds.mintPlots' does not depend on any axioms
+'S6.Hundreds.bothTrays' does not depend on any axioms
+'S6.Hundreds.sunnyShelf' does not depend on any axioms
+'S6.Hundreds.packetOrder' does not depend on any axioms
+'S6.Hundreds.recover' depends on axioms: [propext]
+'S6.Hundreds.onlyWhole' depends on axioms: [propext]
+'S6.Hundreds.noCracks' does not depend on any axioms
+'S6.Hundreds.redFlowers' does not depend on any axioms
+'S6.Hundreds.bagGoal' does not depend on any axioms
+'S6.Hundreds.leftoverTwine' does not depend on any axioms
+'S6.Hundreds.roseBeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Club.fence' does not depend on any axioms
+'S6.Club.secondRow' does not depend on any axioms
+'S6.Club.returnTrip' does not depend on any axioms
+'S6.Club.fixedRate' does not depend on any axioms
+'S6.Club.noon' does not depend on any axioms
+'S6.Club.vine' does not depend on any axioms
+'S6.Club.bulbs' does not depend on any axioms
+'S6.Club.heads' does not depend on any axioms
+'S6.Club.firstCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Club.sunflower' does not depend on any axioms
+'S6.Club.restOfPrice' depends on axioms: [propext, Quot.sound]
+'S6.Club.roundSaving' does not depend on any axioms
+'S6.Club.halfCents' depends on axioms: [propext, Quot.sound]
+'S6.Club.roundDue' does not depend on any axioms
+'S6.Club.soilBag' does not depend on any axioms
+'S6.Club.coupon' does not depend on any axioms
+'S6.Club.smallPacket' does not depend on any axioms
+'S6.Club.tiePrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Club.taps' does not depend on any axioms
+'S6.Club.reverseTaps' does not depend on any axioms
+'S6.Club.sevenTaps' does not depend on any axioms
+'S6.Club.tankAmounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Club.squareLoss' depends on axioms: [propext, Quot.sound]
+'S6.Club.restoreLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Club.uniqueTap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Club.tenTaps' does not depend on any axioms
+'S6.Club.fiftyTaps' does not depend on any axioms
+'S6.Club.backToTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Club.hiddenTap' depends on axioms: [propext, Quot.sound]
+'S6.Club.pointGap' does not depend on any axioms
+'S6.Club.pointsOrPercent' does not depend on any axioms
+'S6.Club.trueLabel' does not depend on any axioms
+'S6.Club.equalTrays' depends on axioms: [propext, Quot.sound]
+'S6.Club.tenPoints' does not depend on any axioms
+'S6.Club.twoFifties' does not depend on any axioms
+'S6.Club.nearerTray' does not depend on any axioms
+'S6.Club.addDry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Club.showCard' does not depend on any axioms
+'S6.Club.trial' does not depend on any axioms
+'S6.Club.newLabels' does not depend on any axioms
+'S6.Club.trayPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Club.seedPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S6.Club.gateEdges' does not depend on any axioms
+'S6.Club.twoPossiblePlans' does not depend on any axioms
+'S6.Club.notSprouted' does not depend on any axioms
+'S6.Club.roundedCard' depends on axioms: [propext, Quot.sound]
+'S6.Club.leaves' does not depend on any axioms
+'S6.Club.nextShow' depends on axioms: [propext, Classical.choice, Quot.sound]

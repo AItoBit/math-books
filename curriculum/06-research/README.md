@@ -6,7 +6,7 @@
 
 [A22–A26 · drafts and proof coverage](A22-A26-progress.md)
 
-The catalogue lists 137 subjects in reading order. 17 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 18 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -102,7 +102,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | D24 | Circuit and Proof Complexity | 400 | — | — | — | — | — |
 | D25 | Probabilistically Checkable Proofs | 400 | — | — | — | — | — |
 | D26 | Fine-Grained Complexity | 350 | — | — | — | — | — |
-| P9 | Random Matrices | 400 | — | — | — | — | — |
+| P9 | [Random Matrices](P9/) | 400 | 400 | [PDF](P9/P9.pdf) | [EPUB](P9/P9.epub) | [Lean 4](P9/P9.lean) | [40](P9/axioms.txt) |
 | P10 | Percolation and Lattice Models | 400 | — | — | — | — | — |
 | P11 | Stochastic PDE | 400 | — | — | — | — | — |
 | P12 | Schramm-Loewner Evolution and Liouville Quantum Gravity | 400 | — | — | — | — | — |

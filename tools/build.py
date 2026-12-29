@@ -364,6 +364,8 @@ if __name__ == "__main__":
         raise ValueError("Missing historical Verso companion")
     subprocess.run([sys.executable, str(ROOT / "editorial/pipeline.py"), "--site",
                     "--out", str(OUT / "read/editions")], cwd=ROOT, check=True)
+    import school_editions
+    school_editions.stage(ROOT, OUT)
     library.build(OUT, BOOKS)
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)

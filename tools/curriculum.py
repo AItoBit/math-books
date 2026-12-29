@@ -184,6 +184,8 @@ def render(root, books, slug, base="../"):
         data["research"][book["module"]] = dict(title=book["title"], href=links["Read"],
                                                  editions=links, pages=book["length"], target=book["target"])
     site_root = base.removesuffix("read/") if base.endswith("/read/") else base + "../"
+    import school_editions
+    school_editions.add_links(root, data, site_root)
     for edition in graduate_editions(root, site_root):
         code = edition["code"]
         key = f"graduate-{code}"

@@ -1,0 +1,38 @@
+{
+  "publisher": "school-v1",
+  "code": "S2",
+  "title": "Adding and Subtracting",
+  "status": "draft",
+  "language": "en",
+  "prerequisites": [
+    "S1"
+  ],
+  "target_pdf_pages": 170,
+  "pdf_pages": 170,
+  "chapters": 16,
+  "exercises": 64,
+  "solutions": 64,
+  "arguments": 128,
+  "figures": 16,
+  "checked_declarations": 190,
+  "references": 0,
+  "epub_mathml": 299,
+  "epub_links": 341,
+  "sha256": {
+    "S2.lean": "4f7afcd84bf0271ca217a32a3c5085211ec7d91a900a6a2612d752981b214f39",
+    "S2.pdf": "14cc46179e73c7964b3fe88e40194e395e9c50c046f3f270faeba4a7fc8d55a4",
+    "S2.epub": "855317dfbaf0dbe9daf08c0045ccd6c377c608a2d09abc83e9372663ab030dcf",
+    "S2.html": "c728d7edcbbf5ab1ef961abd666a8c5534a7ae7b4382023ec7edb62a93ff165c",
+    "proofs.md": "b24ad027b06a53866141daa047f7253a5c3d3868142328880dc1ad8bf3d111ee",
+    "axioms.txt": "26369b59a4e632f5656ee1ac6494dd6c417225dc097afcf9814da75bceb1f0fe",
+    "coverage.md": "0e636612dbdb5676979435420c1bd0979bc6b3c1d8e84847e4ec8b3f9236511a",
+    "audit.py": "5712f4f40300ff4798e95a4c5d88934bb7e516c383565b68fb9440766f418caf",
+    "layout.tex": "ae5bf499ec9fc632337aac6f7e0a1bad61ea0e3969e4aaa4bdcd6895916cd6c3",
+    "figures.py": "458e4d143bf06687b9bda93077edcfa01ccbf32246ee9de975600b35fa4789bc",
+    "early.py": "f1562c01a34524f5633ec3f85f3883214264b0b3c80041f4e2c66fbc4cf2ab9c",
+    "later.py": "c5565745680767232ebaf3acfdc0bc5f03d48ff8cbf9718a08d981ffc6797703",
+    "reader.css": "ae7c53db91330f4925441e47efdf47c653855626107afd44a8f0f10f4b802002",
+    "publish.py": "0e5a4b6bd3b9b527221a9afac73e142a8e4c128a8cfd60ea1eb6e42620230fcf",
+    "jacket.py": "c6c066f58e6a51cc8cea91dae788941c62eb3b95b013b6314ba831ad6efb8232"
+  }
+}

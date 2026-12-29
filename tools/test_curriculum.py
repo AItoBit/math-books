@@ -86,7 +86,9 @@ class CurriculumTests(unittest.TestCase):
         graduate_keys = {f"graduate-{edition['code']}" for edition in graduate_editions(ROOT)}
         if "graduate-F8" in graduate_keys:
             graduate_keys.add("graduate-F8-draft")
-        self.assertEqual(links.keys(), {book["module"] for book in self.books} | graduate_keys)
+        from school_editions import books as school_books
+        school_keys = {"school-" + code for code, _, _ in school_books(ROOT)}
+        self.assertEqual(links.keys(), {book["module"] for book in self.books} | graduate_keys | school_keys)
         for book in self.books:
             record = links[book["module"]]
             self.assertTrue(record["href"].startswith("../"))

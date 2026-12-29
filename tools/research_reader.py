@@ -104,6 +104,8 @@ def verso_sources(root):
     imports, entries, titles = [], [], []
     modules = [(f"MathBooks.Research.{b['module']}", b["title"]+" · Draft",
                 root / FOLDER / b["module"] / (b["module"]+".lean")) for b in books]
+    import school_editions
+    modules.extend(school_editions.modules(root))
     # Keep the canonical historical text beside its witnesses and print edition.
     modules.append(("MathBooks.CantorDiagonal", "Georg Cantor · The missing row",
                     root / "editorial/historical/cantor1891/Diagonal.lean"))

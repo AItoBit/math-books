@@ -1,7 +1,8 @@
 {
   "language": "en",
-  "status": "working edition",
-  "volume": "P9",
+  "status": "draft",
+  "code": "P9",
+  "target_pdf_pages": 400,
   "formalization": "selected finite results and conditional steps only",
   "chapters": 32,
   "solutions": 40,

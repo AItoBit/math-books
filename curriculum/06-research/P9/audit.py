@@ -76,7 +76,7 @@ assert len(re.findall(r'(?m)^## Figure \d+ · ',s))==16
 assert len(re.findall(r'(?m)^## Lean · ',s))==32
 def sha(f):
     return hashlib.sha256((folder/f).read_bytes()).hexdigest()
-data = dict(language='en', status='working edition', volume='P9',
+data = dict(language='en', status='draft', code='P9', target_pdf_pages=400,
             formalization='selected finite results and conditional steps only',
             chapters=32, solutions=40, figures=16, pdf_pages=400, theorems=len(names),
             toolchain=(root/'lean-toolchain').read_text().strip(),

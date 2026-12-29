@@ -6,7 +6,7 @@
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 205 numbered arguments with the formal statements in Chapters 1–46. Several of these proofs take mathematical facts as inputs. There are 56 further numbered arguments in Chapters 47–60 awaiting comparison. The unnumbered arguments also need review.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 212 numbered arguments with the formal statements in Chapters 1–46. Several of these proofs take mathematical facts as inputs. There are 56 further numbered arguments in Chapters 47–60 awaiting comparison. The unnumbered arguments also need review.
 
 The library includes a proof of the lower-tail estimate for a finite array of independent fair signs. It uses an ordered field with an explicit Archimedean property and four laws of the exponential. It never samples a continuous random variable. The upper-tail argument using an auxiliary normal variable still depends on the Gaussian integral and a change of averaging order.
 
@@ -65,7 +65,7 @@ The codes below preserve the earlier review labels. Each description distinguish
 | 12-A | Sphere packing | Propositions 12.5–12.6 prove the volume comparison and the terminating net construction. |
 | 12-B | Capturing a norm | Lemma 12.7 obtains a maximizing direction and proves the two cross-term estimates. |
 | 12-C | Gaussian embedding | Lemmas 12.8–12.10 identify the operator and prove measurability. Theorem 12.11 and Corollary 12.12 give the end-to-end probability and row budget. |
-| 13-A | Linear forms and the upper tail | Binary.coefficients verifies the even-factor estimate. The series limit, the linear exponential moment comparison, the Gaussian auxiliary integral and the upper-tail optimization remain separate. |
+| 13-A | Linear forms and the upper tail | Theorems 13.5–13.11 check the series bound, finite independence, Gaussian averaging by Tonelli, the row-product step and upper-tail optimization. |
 | 13-B | Lower tail | Binary.quadratic_steps, remainder and one_row give a finite route to the tilted moment. Binary.many_rows and lower_tail compose the independent rows. The exponential laws and ordered-field assumptions are explicit. |
 | 13-C | Atomic thresholds | Binary.pair_law and twelve derive the exact masses at two adjacent integer thresholds. Binary.shifted_law and shifted_twelve handle the second input. The [histogram experiment](Experiment/lower_tail.py) provides an independent check. |
 | 14-A | Mixing | Walsh proves the recursion, energy, row action and sign law. The global tail allocation for the random diagonal still needs the linear concentration estimate. |
@@ -79,7 +79,7 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 261 inline and 1277 public companion declarations.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 268 inline and 1277 public companion declarations.
 - The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
 - The print profile uses a 15.1 point body with 20.99 point leading and 11.1 point code with 15.9 point leading. The page target is unchanged.
@@ -91,6 +91,11 @@ The codes below preserve the earlier review labels. Each description distinguish
 - Norm capture uses the compact-sphere maximizer and the pinned [Rayleigh quotient identity](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/InnerProductSpace/Rayleigh.lean). The book states the polarization and parallelogram argument.
 - The chapter records the count and the contents of the Gaussian model. The companion exercise at 5287 rows still has a conditional statement. The new theorem proves the general continuous-model guarantee separately.
 
+## Chapter 13 proof dependencies
+
+- The hyperbolic cosine comparison uses the pinned [Mathlib series proof](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/SpecialFunctions/Trigonometric/Series.lean), which establishes convergence and the factorial comparison.
+- The auxiliary integral uses [Mathlib's real Gaussian linear moment](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Probability/Distributions/Gaussian/Real.lean), changes the order by Tonelli, and invokes the checked square moment of Proposition 10.5.
+
 ## Outstanding work
 
-Review the other 56 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Continue with the binary upper-tail argument in Chapter 13 and the remaining geometric and analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.
+Review the other 56 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Connect the lower-tail proof to the fair-sign row measure of Theorem 13.11 and audit the two-sided sign embedding and remaining analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.

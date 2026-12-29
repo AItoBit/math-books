@@ -1,6 +1,6 @@
-Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-952631e00b48541d5dba5e798fca23df2e8ba6727da3915967c8848be68c2d9f
-Checked declarations: 261
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+38a06d28042284b77b586ec34996c1eda3148acf827ab8a5ad6d3ef94d3713c3
+Checked declarations: 268
 'C26.cfLossPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBudget' depends on axioms: [propext, Quot.sound]
 'C26.cfFifteen' does not depend on any axioms
@@ -73,6 +73,13 @@ Checked declarations: 261
 'C26.cfLowerTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfMomentLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfSignRows' depends on axioms: [propext]
+'C26.cfFairSignMGF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSignLinearMGF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSignCoshProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSignLinearTails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSquareFromLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSquareSumUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfFairSignUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfPairStage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfStageCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfMixedRow' depends on axioms: [propext, Quot.sound]

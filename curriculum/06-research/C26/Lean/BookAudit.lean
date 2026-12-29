@@ -74,6 +74,13 @@ public import C26
 #print axioms C26.cfLowerTilt
 #print axioms C26.cfMomentLoss
 #print axioms C26.cfSignRows
+#print axioms C26.cfFairSignMGF
+#print axioms C26.cfSignLinearMGF
+#print axioms C26.cfSignCoshProduct
+#print axioms C26.cfSignLinearTails
+#print axioms C26.cfSquareFromLinear
+#print axioms C26.cfSquareSumUpper
+#print axioms C26.cfFairSignUpper
 #print axioms C26.cfPairStage
 #print axioms C26.cfStageCost
 #print axioms C26.cfMixedRow

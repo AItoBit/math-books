@@ -1,6 +1,6 @@
 # C26 · Lean 4 formalization
 
-The project checks 261 [book declarations](../C26.lean) and 1277 public companion theorems with Lean 4.36.0 and the pinned Mathlib measure interface. Companion modules use Std. The verifier extracts the shared enumerations and inequalities directly from the printed source in Chapters 11–13 and checks the generated `C26StdKernel.lean` before building. This lets the companion use the exact statements and proof bodies without importing Mathlib instances from the book. The [correspondence table](Correspondence.md) explains where to look for 205 of the numbered arguments. For the remaining 56, the combination of English and inline Lean needs a separate review before claiming full formal coverage.
+The project checks 268 [book declarations](../C26.lean) and 1277 public companion theorems with Lean 4.36.0 and the pinned Mathlib measure interface. Companion modules use Std. The verifier extracts the shared enumerations and inequalities directly from the printed source in Chapters 11–13 and checks the generated `C26StdKernel.lean` before building. This lets the companion use the exact statements and proof bodies without importing Mathlib instances from the book. The [correspondence table](Correspondence.md) explains where to look for 212 of the numbered arguments. For the remaining 56, the combination of English and inline Lean needs a separate review before claiming full formal coverage.
 
 | Chapters | Modules | Main question |
 | --- | --- | --- |

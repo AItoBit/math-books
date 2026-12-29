@@ -24,6 +24,8 @@ def check(src):
             "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
             "Mathlib.Analysis.InnerProductSpace.Rayleigh",
             "Mathlib.Tactic.FunProp",
+            "Mathlib.Analysis.SpecialFunctions.Trigonometric.Series",
+            "Mathlib.Probability.Distributions.Bernoulli",
         ]
     assert re.findall(r"^(?:public )?import (.*)$", code, re.M) == imports
     stack, names = [], []

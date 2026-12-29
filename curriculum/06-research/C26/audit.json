@@ -1,7 +1,7 @@
 {
-  "source_sha256": "952631e00b48541d5dba5e798fca23df2e8ba6727da3915967c8848be68c2d9f",
+  "source_sha256": "38a06d28042284b77b586ec34996c1eda3148acf827ab8a5ad6d3ef94d3713c3",
   "lean": "4.36.0",
-  "theorems": 261,
+  "theorems": 268,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -308,6 +308,41 @@
       "propext"
     ],
     "C26.cfSignRows": [
+      "propext"
+    ],
+    "C26.cfFairSignMGF": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfSignLinearMGF": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfSignCoshProduct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfSignLinearTails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfSquareFromLinear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfSquareSumUpper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfFairSignUpper": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "C26.cfPairStage": [

@@ -48,6 +48,8 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.Analysis.InnerProductSpace.Rayleigh
 public import Mathlib.Tactic.FunProp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.Probability.Distributions.Bernoulli
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -1469,10 +1471,7 @@ end</code></pre>
 <div class="end"><a href="#contents">Contents</a> &#183; <a href="#part13">Next &#8594;</a></div></section><section id="part13"><p class="meta">C26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>13. Exponential accuracy from binary randomness</h1>
 <p>A Gaussian entry involves a continuous distribution. Can independent fair bits give an entire subspace guarantee with the same order of sketch dimension? The fourth moment argument of Chapter 8 by itself only gave a reciprocal tail. We will exploit more information for the upper tail and reuse that fourth moment in a different way for the lower tail.</p>
 <h2>The linear form before squaring</h2>
-<p>For a unit vector x let Z be the unscaled signed sum of Chapter 8. For real t, independence of the signs gives</p>
-<p>E exp(tZ) = ∏ cosh(txᵢ) ≤ exp(t²/2).</p>
-<p>To see the inequality compare the even power series of cosh u and exp(u²/2). The denominator (2k)! includes the product of all even factors, 2ᵏ k!, as well as the positive odd factors. Thus every coefficient of the first series is bounded by its counterpart in the second. Apply this comparison coordinatewise and use the unit length of x. Independence of merely four signs at a time would not justify the product for all t.</p>
-<p>Exponential Markov with t equal to a positive threshold a gives Pr(Z ≥ a) ≤ exp(−a²/2). Apply the same calculation to −Z for the opposite tail. We will need the two-sided version when analyzing the random mixing step of Chapter 14.</p>
+<p>For a unit vector x let Z be the unscaled signed sum of Chapter 8. The key bound compares E exp(tZ) with exp(t²/2), the corresponding moment of a standard normal. The full argument appears in Propositions 13.5–13.7. The first step is a comparison of factorials.</p>
 <pre><code>def cfEvenProd : Nat → Nat
   | 0 =&gt; 1
   | k+1 =&gt; (2*(k+1))*cfEvenProd k
@@ -1491,8 +1490,7 @@ def cfFact : Nat → Nat
     apply Nat.mul_le_mul_left
     exact Nat.le_trans ih (Nat.le_mul_of_pos_left _ (by omega))</code></pre>
 <h2>A Gaussian assistant for the upper tail</h2>
-<p>Let g be an independent standard normal and take 0 &lt; λ &lt; 1/2. For fixed Z, averaging exp(√(2λ)gZ) over g gives exp(λZ²) by completing the square in the normal density. Average in the opposite order. The linear form estimate conditional on g gives at most exp(λg²), whose expectation is (1−2λ) raised to −1/2. The order change is harmless, since the signs have finite support and all terms are nonnegative. We conclude that for positive λ the squared sign sum has moment generating function bounded above by the Gaussian expression.</p>
-<p>Using independent rows and repeating the upper-tail optimization of Chapter 10 gives failure probability at most exp(−mε²/8). Using an imaginary coefficient in the auxiliary Gaussian argument would invalidate the comparison by positive real inequalities. The lower tail calls for a different estimate.</p>
+<p>A linear moment bound describes exp(tZ), while the energy in a sketch uses Z². Theorem 13.9 passes between them by integrating the linear exponential against a Gaussian variable. The resulting upper-tail proof uses a positive tilt. For the lower tail we instead exploit the fourth moment of the sign model.</p>
 <h2>A real lower-tail argument</h2>
 <p>For u nonnegative we have exp(−u) ≤ 1−u+u²/2. Indeed the difference has zero value and zero derivative at zero and nonnegative second derivative on that half-line. Substituting u = λZ², using E Z² = 1 and E Z⁴ ≤ 3, gives</p>
 <p>E exp(−λZ²) ≤ 1−λ+3λ²/2 ≤ exp(−λ+3λ²/2).</p>
@@ -1520,6 +1518,275 @@ def cfFact : Nat → Nat
     32*9^8 &lt; 2^37 ∧
     3315*10 &lt; 128*37*7 ∧ 128*37*7 ≤ 3316*10 := by
   decide</code></pre>
+<h2>Complete moment bounds for real sign rows</h2>
+<p>The remaining results connect the earlier coefficient comparison to a probability bound for the actual independent-sign model. A fair sign takes the values 1 and −1 with probability one half each. Fix a real coefficient vector x and write Z for the random sum ∑ xᵢ Sᵢ. For a real tilt t, write M(Z,t) for E exp(tZ) when the integrand is integrable. The following proofs first handle Z and then pass to its square.</p>
+<pre><code>section
+
+open scoped ENNReal
+set_option maxHeartbeats 400000
+
+noncomputable def cfFairHalf : Set.Icc (0:ℝ) 1 :=
+  ⟨1/2, by norm_num⟩
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}</code></pre>
+<p><strong>Proposition 13.5 · Integrating one sign.</strong> For one fair sign S and real a,t, E exp(taS)=cosh(ta).</p>
+<p><strong>Proof.</strong> The sign law assigns weight one half to each of −1 and 1. The average is (exp(ta)+exp(−ta))/2, the defining formula for the hyperbolic cosine. □</p>
+<pre><code>theorem cfFairSignMGF (S : Ω → ℝ)
+    (h : HasLaw S (bernoulliMeasure 1 (-1) cfFairHalf) μ)
+    (a t : ℝ) :
+    mgf (fun ω =&gt; a*S ω) μ t = Real.cosh (t*a) := by
+  let g (z : ℝ) := Real.exp (t*(a*z))
+  have hg : Continuous g := by dsimp [g]; fun_prop
+  change (∫ ω, (g ∘ S) ω ∂μ) = _
+  rw [h.integral_comp hg.measurable.aestronglyMeasurable,
+    integral_bernoulliMeasure]
+  simp [cfFairHalf, g, mul_neg, Real.cosh_eq, smul_eq_mul]
+  ring</code></pre>
+<p><strong>Proposition 13.6 · Multiplication of moments.</strong> For the independent signs above, M(Z,t)=∏ cosh(txᵢ), and exp(tZ) is integrable.</p>
+<p><strong>Proof.</strong> Set Wᵢ=xᵢSᵢ. Multiplying individual signs by fixed coefficients preserves independence. The exponential of a finite sum is a product, and independence turns its integral into the product of the integrals. Each factor is integrable because it has a finite two-point law. Applying the one-sign calculation gives the product formula, with empty product one. □</p>
+<pre><code>theorem cfSignLinearMGF {n : ℕ} (S : Fin n → Ω → ℝ)
+    (meas : ∀ i, Measurable (S i)) (ind : iIndepFun S μ)
+    (law : ∀ i, HasLaw (S i) (bernoulliMeasure 1 (-1) cfFairHalf) μ)
+    (x : Fin n → ℝ) (t : ℝ) :
+    (mgf (fun ω =&gt; ∑ i, x i * S i ω) μ t =
+      ∏ i, Real.cosh (t*x i)) ∧
+    Integrable (fun ω =&gt; Real.exp (t*(∑ i, x i*S i ω))) μ := by
+  let W := fun i ω =&gt; x i*S i ω
+  have wMeas (i) : Measurable (W i) := (meas i).const_mul (x i)
+  have wInd : iIndepFun W μ := ind.comp
+    (fun i z =&gt; x i*z) (fun i =&gt; measurable_const.mul measurable_id)
+  have hprob : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  have expInt (i : Fin n) :
+      Integrable (fun ω =&gt; Real.exp (t*W i ω)) μ :=
+    (law i).integrable_comp
+      (integrable_bernoulliMeasure _ _ _
+        (fun z =&gt; Real.exp (t*(x i*z))))
+  have applySum (ω : Ω) : (∑ i, W i) ω = ∑ i, x i*S i ω :=
+    Finset.sum_apply ω Finset.univ W
+  constructor
+  · rw [← funext applySum, wInd.mgf_sum wMeas]
+    exact Finset.prod_congr rfl fun i _ =&gt;
+      cfFairSignMGF (S i) (law i) (x i) t
+  · have hInt := iIndepFun.integrable_exp_mul_sum
+        (t := t) (X := W) wInd wMeas (s := Finset.univ)
+          (fun i _ =&gt; expInt i)
+    simpa only [applySum] using hInt</code></pre>
+<p><strong>Lemma 13.7 · A Gaussian bound on the product.</strong> The product is at most exp(t² ∑ xᵢ²/2).</p>
+<p><strong>Proof.</strong> Both series cosh u=∑ u²ᵏ/(2k)! and exp(u²/2)=∑ u²ᵏ/(2ᵏ k!) converge. The even factors in (2k)! multiply to 2ᵏ k!, and the omitted odd factors are all at least one. Termwise comparison therefore gives cosh u≤exp(u²/2). All factors are nonnegative, so multiply the coordinate inequalities and add the exponents. This gives the claim. □</p>
+<pre><code>theorem cfSignCoshProduct {n : ℕ} (x : Fin n → ℝ) (t : ℝ) :
+    (∏ i, Real.cosh (t*x i)) ≤ Real.exp (t^2*(∑ i, (x i)^2)/2) := by
+  classical
+  have prod (u : Finset (Fin n)) :
+      (∏ i ∈ u, Real.cosh (t*x i)) ≤
+        ∏ i ∈ u, Real.exp ((t*x i)^2/2) := by
+    induction u using Finset.induction_on with
+    | empty =&gt; simp
+    | insert i u hi ih =&gt;
+      rw [Finset.prod_insert hi, Finset.prod_insert hi]
+      exact mul_le_mul (Real.cosh_le_exp_half_sq _) ih
+        (by positivity) (Real.exp_pos _).le
+  calc
+    _ ≤ ∏ i, Real.exp ((t*x i)^2/2) := prod Finset.univ
+    _ = _ := by
+      rw [← Real.exp_sum]
+      congr 1
+      rw [Finset.mul_sum, Finset.sum_div]
+      exact Finset.sum_congr rfl fun i _ =&gt; by ring</code></pre>
+<p><strong>Corollary 13.8 · Two one-sided tails.</strong> If ∑ xᵢ²=1 and a&gt;0, then each of P(Z≥a) and P(Z≤−a) is at most exp(−a²/2).</p>
+<p><strong>Proof.</strong> For the upper event use Markov on exp(a Z). Its expectation is bounded by exp(a²/2) and its value on the event is at least exp(a²). Divide by the latter. The lower event is bounded by the same calculation using exp(−a Z), since the bound on its expectation uses the square of the tilt. □</p>
+<pre><code>theorem cfSignLinearTails {n : ℕ} (S : Fin n → Ω → ℝ)
+    (meas : ∀ i, Measurable (S i)) (ind : iIndepFun S μ)
+    (law : ∀ i, HasLaw (S i) (bernoulliMeasure 1 (-1) cfFairHalf) μ)
+    (x : Fin n → ℝ) (unit : ∑ i, (x i)^2 = 1)
+    (a : ℝ) (ha : 0 &lt; a) :
+    μ.real {ω | a ≤ ∑ i, x i*S i ω} ≤ Real.exp (-(a^2)/2) ∧
+    μ.real {ω | (∑ i, x i*S i ω) ≤ -a} ≤ Real.exp (-(a^2)/2) := by
+  have hprob : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  constructor
+  · obtain ⟨eq, int⟩ := cfSignLinearMGF S meas ind law x a
+    have h := measure_ge_le_exp_mul_mgf a ha.le int
+    rw [eq] at h
+    refine h.trans ?_
+    have bound := cfSignCoshProduct x a
+    rw [unit, mul_one] at bound
+    calc
+      _ ≤ Real.exp (-a*a)*Real.exp (a^2/2) :=
+        mul_le_mul_of_nonneg_left bound (Real.exp_pos _).le
+      _ = _ := by rw [← Real.exp_add]; congr 1; ring
+  · obtain ⟨eq, int⟩ := cfSignLinearMGF S meas ind law x (-a)
+    have h := measure_le_le_exp_mul_mgf (-a) (neg_nonpos.mpr ha.le) int
+    rw [eq] at h
+    refine h.trans ?_
+    have bound := cfSignCoshProduct x (-a)
+    rw [unit, mul_one, neg_sq] at bound
+    calc
+      _ ≤ Real.exp (-(-a)*(-a))*Real.exp (a^2/2) :=
+        mul_le_mul_of_nonneg_left bound (Real.exp_pos _).le
+      _ = _ := by rw [← Real.exp_add]; congr 1; ring</code></pre>
+<h2>Averaging over a Gaussian auxiliary variable</h2>
+<p><strong>Theorem 13.9 · Gaussian averaging.</strong> Suppose Z is measurable and every real exponential tilt exp(tZ) is integrable, with E exp(tZ)≤exp(t²/2). For 0≤λ&lt;1/2, the function exp(λZ²) is integrable and has expectation at most (1−2λ) raised to minus one half.</p>
+<p><strong>Proof.</strong> Put a=√(2λ), and use an independent standard Gaussian integration variable g. For any fixed value z of Z, the standard normal linear moment gives that the average of exp(agz) over g is exp((az)²/2)=exp(λz²). This Gaussian identity follows by completing the square and translating the density integral. The integrand exp(agZ) is jointly measurable and nonnegative. Tonelli&#x27;s theorem exchanges the two integrations, even before integrability of the joint integrand has been proved. In the exchanged order, the inner expectation over Z is at most exp((ag)²/2)=exp(λg²). Its Gaussian expectation, computed in Proposition 10.5, is finite and equals (1−2λ) raised to minus one half. Hence the original nonnegative integral is finite and satisfies the bound. □</p>
+<pre><code>theorem cfSquareFromLinear [IsProbabilityMeasure μ] (Z : Ω → ℝ)
+    (meas : Measurable Z)
+    (int : ∀ t : ℝ, Integrable (fun ω =&gt; Real.exp (t*Z ω)) μ)
+    (bounded : ∀ t : ℝ, mgf Z μ t ≤ Real.exp (t^2/2))
+    (l : ℝ) (hl : 0 ≤ l) (hlt : l &lt; 1/2) :
+    Integrable (fun ω =&gt; Real.exp (l*(Z ω)^2)) μ ∧
+      mgf (fun ω =&gt; (Z ω)^2) μ l ≤ (Real.sqrt (1-2*l))⁻¹ := by
+  let a := Real.sqrt (2*l)
+  let ν := gaussianReal 0 1
+  let f (ω : Ω) (g : ℝ) := ENNReal.ofReal (Real.exp ((a*g)*Z ω))
+  have aSq : a^2 = 2*l := Real.sq_sqrt (by positivity)
+  have exponent (z : ℝ) : (a*z)^2/2 = l*z^2 := by
+    rw [mul_pow, aSq]
+    ring
+  have row (ω : Ω) :
+      (∫⁻ g, f ω g ∂ν) = ENNReal.ofReal (Real.exp (l*(Z ω)^2)) := by
+    have shape (g : ℝ) : (a*g)*Z ω = (a*Z ω)*g := by ring
+    simp_rw [f, shape]
+    rw [← ofReal_integral_eq_lintegral_ofReal
+      (integrable_exp_mul_gaussianReal (a*Z ω))
+      (ae_of_all _ (fun _ =&gt; (Real.exp_pos _).le))]
+    change ENNReal.ofReal (mgf id (gaussianReal 0 1) (a*Z ω)) = _
+    rw [mgf_id_gaussianReal]
+    simp [exponent]
+  have col (g : ℝ) :
+      (∫⁻ ω, f ω g ∂μ) ≤ ENNReal.ofReal (Real.exp (l*g^2)) := by
+    dsimp [f]
+    rw [← ofReal_integral_eq_lintegral_ofReal
+      (int (a*g)) (ae_of_all _ (fun _ =&gt; (Real.exp_pos _).le))]
+    apply ENNReal.ofReal_le_ofReal
+    rw [← exponent g]
+    exact bounded (a*g)
+  have square := cfSquareGaussian l hlt
+  have swapped : AEMeasurable (Function.uncurry f) (μ.prod ν) := by
+    apply Measurable.aemeasurable
+    unfold Function.uncurry f
+    fun_prop
+  have hbound :
+      (∫⁻ ω, ENNReal.ofReal (Real.exp (l*(Z ω)^2)) ∂μ) ≤
+        ENNReal.ofReal ((Real.sqrt (1-2*l))⁻¹) := calc
+    _ = ∫⁻ ω, ∫⁻ g, f ω g ∂ν ∂μ :=
+      lintegral_congr (fun ω =&gt; (row ω).symm)
+    _ = ∫⁻ g, ∫⁻ ω, f ω g ∂μ ∂ν := lintegral_lintegral_swap swapped
+    _ ≤ ∫⁻ g, ENNReal.ofReal (Real.exp (l*g^2)) ∂ν :=
+      lintegral_mono col
+    _ = _ := by
+      rw [← ofReal_integral_eq_lintegral_ofReal square.1
+        (ae_of_all _ (fun _ =&gt; (Real.exp_pos _).le))]
+      exact congrArg ENNReal.ofReal square.2
+  have hIntegrable : Integrable (fun ω =&gt; Real.exp (l*(Z ω)^2)) μ := by
+    refine ⟨(by fun_prop : Measurable _).aestronglyMeasurable, ?_⟩
+    rw [hasFiniteIntegral_iff_ofReal
+      (ae_of_all _ (fun _ =&gt; (Real.exp_pos _).le))]
+    exact hbound.trans_lt ENNReal.ofReal_lt_top
+  refine ⟨hIntegrable, ?_⟩
+  rw [← ofReal_integral_eq_lintegral_ofReal hIntegrable
+    (ae_of_all _ (fun _ =&gt; (Real.exp_pos _).le))] at hbound
+  exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 hbound</code></pre>
+<p><strong>Theorem 13.10 · Independent rows.</strong> Let Z₁,…,Zₘ be independent measurable real row readings, each satisfying the integrability and linear moment hypotheses in the preceding theorem. Write Y=∑ Zᵢ². For 0&lt;ε&lt;1, P(Y≥m(1+ε))≤exp(−mε²/8).</p>
+<p><strong>Proof.</strong> Choose λ=ε/(2(1+ε)). It lies strictly between zero and one half. Independence survives squaring, so exp(λY) is integrable and its expectation is at most the m-th power of 1/√(1−2λ). Markov at the threshold m(1+ε) bounds the probability by this product times exp(−λm(1+ε)). Now 1−2λ=1/(1+ε) and λm(1+ε)=mε/2. The logarithm of the resulting bound is m(log(1+ε)−ε)/2, which is at most −mε²/8 by Lemma 10.7. □</p>
+<pre><code>theorem cfSquareSumUpper {m : ℕ} (Z : Fin m → Ω → ℝ)
+    (meas : ∀ i, Measurable (Z i)) (ind : iIndepFun Z μ)
+    (int : ∀ i (t : ℝ), Integrable (fun ω =&gt; Real.exp (t*Z i ω)) μ)
+    (bounded : ∀ i (t : ℝ), mgf (Z i) μ t ≤ Real.exp (t^2/2))
+    (e : ℝ) (he : 0 &lt; e) (hlt : e &lt; 1) :
+    μ.real {ω | (m:ℝ)*(1+e) ≤ ∑ i, (Z i ω)^2} ≤
+      Real.exp (-(m:ℝ)*e^2/8) := by
+  let X := fun (i : Fin m) ω =&gt; (Z i ω)^2
+  let Y := ∑ i, X i
+  let u : ℝ := e/(2*(1+e))
+  let a := (Real.sqrt (1-2*u))⁻¹
+  have prob : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  have hX (i) : Measurable (X i) := (meas i).pow_const 2
+  have iX : iIndepFun X μ :=
+    ind.comp _ (fun _ =&gt; measurable_id.pow_const 2)
+  have hp : 0 &lt; 1+e := by linarith
+  have up : 1-2*u = (1+e)⁻¹ := by
+    dsimp [u]
+    field_simp [hp.ne&#x27;]
+    ring
+  have zu : 0 ≤ u := div_nonneg he.le (by positivity)
+  have ut : u &lt; 1/2 := by
+    have pos : 0 &lt; (1+e)⁻¹ := inv_pos.mpr hp
+    linarith
+  have ha : 0 &lt; a := by dsimp [a]; rw [up]; positivity
+  have rows (i : Fin m) := cfSquareFromLinear (Z i) (meas i)
+    (int i) (bounded i) u zu ut
+  have total : Integrable (fun ω =&gt; Real.exp (u*Y ω)) μ :=
+    iX.integrable_exp_mul_sum hX (fun i _ =&gt; (rows i).1)
+  have eachNonneg (i : Fin m) : 0 ≤ mgf (X i) μ u :=
+    integral_nonneg fun _ =&gt; (Real.exp_pos _).le
+  have prod (s : Finset (Fin m)) :
+      (∏ i ∈ s, mgf (X i) μ u) ≤ ∏ _ ∈ s, a := by
+    classical
+    induction s using Finset.induction_on with
+    | empty =&gt; simp
+    | insert i s hi ih =&gt;
+      rw [Finset.prod_insert hi, Finset.prod_insert hi]
+      exact mul_le_mul (rows i).2 ih
+        (Finset.prod_nonneg fun j _ =&gt; eachNonneg j) ha.le
+  have mgfLe : mgf Y μ u ≤ a^m := by
+    change mgf (∑ i, X i) μ u ≤ _
+    rw [iX.mgf_sum hX]
+    simpa using prod Finset.univ
+  have aEq : a^m = Real.exp ((m:ℝ)/2 * Real.log (1+e)) := by
+    rw [← Real.exp_log ha, ← Real.exp_nat_mul]
+    congr 1
+    dsimp [a]
+    rw [up, Real.log_inv, Real.log_sqrt (by positivity), Real.log_inv]
+    ring
+  have ux : -u*((m:ℝ)*(1+e)) = -(m:ℝ)*e/2 := by
+    dsimp [u]
+    field_simp [hp.ne&#x27;]
+  have evalY (ω : Ω) : Y ω = ∑ i, (Z i ω)^2 :=
+    Finset.sum_apply ω Finset.univ X
+  simp_rw [← evalY]
+  have t := measure_ge_le_exp_mul_mgf ((m:ℝ)*(1+e)) zu total
+  apply t.trans
+  rw [ux]
+  calc
+    _ ≤ Real.exp (-(m:ℝ)*e/2)*a^m :=
+      mul_le_mul_of_nonneg_left mgfLe (Real.exp_pos _).le
+    _ = Real.exp ((m:ℝ)/2 * (Real.log (1+e)-e)) := by
+      rw [aEq, ← Real.exp_add]
+      congr 1
+      ring
+    _ ≤ _ := by
+      apply Real.exp_le_exp.mpr
+      have rate := (cfGaussianRates e he.le hlt).1
+      have mass : 0 ≤ (m:ℝ) := by positivity
+      nlinarith [mul_le_mul_of_nonneg_left rate mass]</code></pre>
+<p><strong>Corollary 13.11 · The actual fair-sign row law.</strong> Fix a unit coefficient vector x. Within each row let entries be independent measurable fair signs. Suppose also that the row vectors are independent of one another. Then Y=∑ⱼ(∑ᵢ xᵢ Sⱼᵢ)² obeys the independent-row upper bound.</p>
+<p><strong>Proof.</strong> Each reading is a measurable function of its own row vector, so the readings are independent. The first half of the chapter establishes its integrability and the bound for every real tilt. Apply the independent-row theorem to these readings. □</p>
+<pre><code>theorem cfFairSignUpper {m n : ℕ} (S : Fin m → Ω → Fin n → ℝ)
+    (meas : ∀ j i, Measurable (fun ω =&gt; S j ω i))
+    (coord : ∀ j, iIndepFun (fun i ω =&gt; S j ω i) μ)
+    (rows : iIndepFun S μ)
+    (law : ∀ j i, HasLaw (fun ω =&gt; S j ω i)
+      (bernoulliMeasure 1 (-1) cfFairHalf) μ)
+    (x : Fin n → ℝ) (unit : ∑ i, (x i)^2 = 1)
+    (e : ℝ) (he : 0 &lt; e) (hlt : e &lt; 1) :
+    μ.real {ω | (m:ℝ)*(1+e) ≤ ∑ j, (∑ i, x i*S j ω i)^2} ≤
+      Real.exp (-(m:ℝ)*e^2/8) := by
+  let z := fun j ω =&gt; ∑ i, x i*S j ω i
+  have zMeas (j) : Measurable (z j) := by
+    dsimp [z]
+    fun_prop
+  have zInd : iIndepFun z μ := rows.comp
+    (fun _ v =&gt; ∑ i, x i*v i) (fun _ =&gt; by fun_prop)
+  have zInt (j) (t : ℝ) :
+      Integrable (fun ω =&gt; Real.exp (t*z j ω)) μ :=
+    (cfSignLinearMGF (fun i ω =&gt; S j ω i) (meas j)
+      (coord j) (law j) x t).2
+  have zBound (j) (t : ℝ) : mgf (z j) μ t ≤ Real.exp (t^2/2) := by
+    change mgf (fun ω =&gt; ∑ i, x i*S j ω i) μ t ≤ _
+    rw [(cfSignLinearMGF (fun i ω =&gt; S j ω i) (meas j)
+      (coord j) (law j) x t).1]
+    simpa [unit] using cfSignCoshProduct x t
+  exact cfSquareSumUpper z zMeas zInd zInt zBound e he hlt
+
+end</code></pre>
 <h2>A tie that changes the risk by a factor of nearly four</h2>
 <p>Consider the unnormalized vector (1,1) and twelve independent sign rows. The expected energy of a row is two. Its actual energy is four if the signs agree and zero otherwise. Among the four possible rows, two lead to each value. The mean energy is at most one exactly when there are at most three matching rows.</p>
 <p>There are two ways to record an adverse outcome. If equality counts, the first four binomial counts are 1, 12, 66 and 220. Their sum gives probability 299/4096. With a strict inequality the last term disappears. The probability falls to 79/4096. The difference is larger than the second probability itself. A change of inequality that costs nothing for a continuous random variable can dominate the error report for a finite sketch.</p>

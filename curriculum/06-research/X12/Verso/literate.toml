@@ -1,0 +1,8 @@
+landing_page = "MathBooks.Research.X12"
+docstrings_as_text = true
+show_imports = false
+hide_commands = ["namespace", "end", "open"]
+[metadata]
+title = "X12 · Quantum Topology"
+[modules."MathBooks.Research.X12"]
+title = "Quantum Topology"

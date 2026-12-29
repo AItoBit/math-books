@@ -1,0 +1,9 @@
+name = "x12-formalization"
+defaultTargets = ["X12Lab"]
+
+[[lean_lib]]
+name = "X12"
+srcDir = ".."
+
+[[lean_lib]]
+name = "X12Lab"

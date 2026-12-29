@@ -6,7 +6,7 @@
 
 [A22–A26 · drafts and proof coverage](A22-A26-progress.md)
 
-The catalogue lists 137 subjects in reading order. 17 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 18 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -145,7 +145,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | X9 | Motives | 400 | — | — | — | — | — |
 | X10 | Chromatic Homotopy Theory | 400 | — | — | — | — | — |
 | X11 | Combinatorial Hodge Theory | 400 | — | — | — | — | — |
-| X12 | Quantum Topology | 400 | — | — | — | — | — |
+| X12 | [Quantum Topology](X12/) | 400 | 400 | [PDF](X12/X12.pdf) | [EPUB](X12/X12.epub) | [Lean 4](X12/X12.lean) | [296](X12/axioms.txt) |
 | X13 | Mathematics and Machine Learning | 400 | — | — | — | — | — |
 | X14 | Arithmetic Quantum Chaos | 400 | — | — | — | — | — |
 | X15 | Vertex Algebras and Moonshine | 400 | — | — | — | — | — |

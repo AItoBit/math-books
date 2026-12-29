@@ -67,7 +67,15 @@ class ResearchTests(unittest.TestCase):
                 shutil.copyfile(ROOT / source, root / source)
             shutil.copytree(ROOT / "MathBooks/Research", root / "MathBooks/Research")
             (root / "curriculum").mkdir()
-            (root / research.FOLDER).symlink_to(ROOT / research.FOLDER, target_is_directory=True)
+            witness = Path("editorial/historical/cantor1891/Diagonal.lean")
+            (root / witness).parent.mkdir(parents=True)
+            shutil.copyfile(ROOT / witness, root / witness)
+            try:
+                (root / research.FOLDER).symlink_to(ROOT / research.FOLDER, target_is_directory=True)
+            except OSError as error:
+                if getattr(error, "winerror", None) != 1314:
+                    raise
+                shutil.copytree(ROOT / research.FOLDER, root / research.FOLDER)
 
             def snapshot():
                 return {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}

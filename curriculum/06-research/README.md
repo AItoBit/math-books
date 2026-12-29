@@ -2,6 +2,8 @@
 
 [Source catalogue](volumes.csv) · [Reading paths](../../library/PATHS.md) · [Rebuild the working editions](../../tools/research_editions.py)
 
+[Arithmetic Tensor Geometry](ATG/) · Companion outside the numbered catalogue · [PDF](ATG/ATG.pdf) · [EPUB](ATG/ATG.epub) · [Verso](ATG/ATG.lean)
+
 [F22–F25 and A12 · drafts and proof coverage](F22-A12-progress.md)
 
 [A22–A26 · drafts and proof coverage](A22-A26-progress.md)

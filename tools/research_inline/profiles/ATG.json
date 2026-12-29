@@ -1,0 +1,502 @@
+{
+  "companion": "Arithmetic Tensor Geometry",
+  "area": "TENSOR THEORY",
+  "cover": [
+    "Arithmetic",
+    "Tensor Geometry",
+    "Shared indices, two errors and the price of a network"
+  ],
+  "type": [16.4, 24.95, 11.1, 17.5],
+  "drawing": {
+    "paths": [
+      [
+        "pale",
+        1.5,
+        [
+          [181, 171],
+          [201, 171],
+          [201, 151]
+        ]
+      ],
+      [
+        "gold",
+        3,
+        [
+          [181, 151],
+          [385, 151],
+          [181, 423],
+          [181, 151]
+        ]
+      ],
+      [
+        "pale",
+        1.6,
+        [
+          [181, 151],
+          [311.56, 248.92]
+        ]
+      ]
+    ],
+    "points": [
+      [181, 151, "gold", 5],
+      [385, 151, "gold", 5],
+      [181, 423, "gold", 5],
+      [311.56, 248.92, "pale", 4]
+    ],
+    "labels": [
+      [283, 129, "3"],
+      [157, 281, "4"],
+      [305, 295, "5"]
+    ],
+    "caption": "Three locations for one shared bit   /   Half the perimeter is six"
+  },
+  "figures": {
+    "1": {
+      "caption": "**Figure 1 · Independent labels.** A station shared by two wires must retain a pair of labels. The two ends each need only one.",
+      "labels": [
+        [48, 71, "i"],
+        [222, 71, "(i, j)"],
+        [396, 71, "j"],
+        [128, 43, "first wire"],
+        [316, 43, "second wire"]
+      ],
+      "paths": [
+        [
+          [62, 71],
+          [193, 71]
+        ],
+        [
+          [251, 71],
+          [382, 71]
+        ]
+      ]
+    },
+    "2": {
+      "caption": "**Figure 2 · Regrouping.** First act locally at two stations and then combine the outputs, or start with the combined input and apply the tensor product map.",
+      "labels": [
+        [105, 23, "V, W"],
+        [339, 23, "V ⊗ W"],
+        [105, 119, "U, H"],
+        [339, 119, "U ⊗ H"],
+        [222, 44, "group"],
+        [52, 71, "A, B"],
+        [392, 71, "A ⊗ B"],
+        [222, 96, "group"]
+      ],
+      "arrows": [
+        [164, 23, 280, 23],
+        [105, 42, 105, 100],
+        [339, 42, 339, 100],
+        [164, 119, 280, 119]
+      ]
+    },
+    "3": {
+      "caption": "**Figure 3 · A repeated label.** A consistent assignment on one side of a cut pairs with exactly one assignment of crossing labels on the other. Each solid box represents a constant nonzero block.",
+      "labels": [
+        [88, 37, "rows"],
+        [323, 104, "columns"]
+      ],
+      "paths": [
+        [
+          [152, 11],
+          [292, 11],
+          [292, 131],
+          [152, 131],
+          [152, 11]
+        ],
+        [
+          [156, 15],
+          [195, 15],
+          [195, 47],
+          [156, 47],
+          [156, 15]
+        ],
+        [
+          [202, 55],
+          [241, 55],
+          [241, 87],
+          [202, 87],
+          [202, 55]
+        ],
+        [
+          [248, 95],
+          [287, 95],
+          [287, 127],
+          [248, 127],
+          [248, 95]
+        ]
+      ]
+    },
+    "4": {
+      "caption": "**Figure 4 · Two wires cross.** The dashed line isolates the left station. The right edge stays on one side and contributes no factor to this flattening rank.",
+      "labels": [
+        [62, 70, "A"],
+        [362, 23, "B"],
+        [362, 119, "C"]
+      ],
+      "paths": [
+        [
+          [80, 68],
+          [346, 24],
+          [346, 118],
+          [80, 74]
+        ],
+        [
+          [185, 8],
+          [185, 14]
+        ],
+        [
+          [185, 20],
+          [185, 26]
+        ],
+        [
+          [185, 32],
+          [185, 38]
+        ],
+        [
+          [185, 44],
+          [185, 50]
+        ],
+        [
+          [185, 56],
+          [185, 62]
+        ],
+        [
+          [185, 68],
+          [185, 74]
+        ],
+        [
+          [185, 80],
+          [185, 86]
+        ],
+        [
+          [185, 92],
+          [185, 98]
+        ],
+        [
+          [185, 104],
+          [185, 110]
+        ],
+        [
+          [185, 116],
+          [185, 122]
+        ],
+        [
+          [185, 128],
+          [185, 134]
+        ]
+      ]
+    },
+    "5": {
+      "caption": "**Figure 5 · Consecutive gaps.** Sorted positions partition the nontrivial thresholds into gaps of lengths two, three and one. Each gap has its own crossing load.",
+      "labels": [
+        [48, 38, "0"],
+        [164, 38, "2"],
+        [338, 38, "5"],
+        [396, 38, "6"],
+        [106, 107, "2"],
+        [251, 107, "3"],
+        [367, 107, "1"]
+      ],
+      "paths": [
+        [
+          [48, 71],
+          [396, 71]
+        ],
+        [
+          [48, 59],
+          [48, 83]
+        ],
+        [
+          [164, 59],
+          [164, 83]
+        ],
+        [
+          [338, 59],
+          [338, 83]
+        ],
+        [
+          [396, 59],
+          [396, 83]
+        ]
+      ]
+    },
+    "6": {
+      "caption": "**Figure 6 · Three distances.** The extremes of the horizontal projection are three units apart. The perpendicular width is four. The integrated width with the factor one half is six.",
+      "labels": [
+        [135, 71, "4"],
+        [222, 125, "3"],
+        [255, 52, "5"]
+      ],
+      "paths": [
+        [
+          [160, 14],
+          [160, 110],
+          [288, 110],
+          [160, 14]
+        ],
+        [
+          [160, 96],
+          [174, 96],
+          [174, 110]
+        ]
+      ]
+    },
+    "7": {
+      "caption": "**Figure 7 · From local ranks to weight.** Take a logarithm before integrating. A shared label contributes its bit length throughout the interval of thresholds that split its stations.",
+      "labels": [
+        [52, 78, "rank"],
+        [222, 78, "bits"],
+        [392, 78, "weight"],
+        [137, 48, "logarithm"],
+        [307, 48, "integrate"]
+      ],
+      "arrows": [
+        [91, 78, 183, 78],
+        [261, 78, 353, 78]
+      ]
+    },
+    "8": {
+      "caption": "**Figure 8 · A changing winner.** The first two rows give the loads of the individual networks. Taking a maximum in each column can select a different network at different cuts.",
+      "labels": [
+        [69, 27, "isolate"],
+        [69, 56, "AB"],
+        [69, 87, "BC"],
+        [69, 118, "maximum"],
+        [177, 27, "A"],
+        [278, 27, "B"],
+        [379, 27, "C"],
+        [177, 57, "n"],
+        [278, 57, "n"],
+        [379, 57, "0"],
+        [177, 87, "0"],
+        [278, 87, "n"],
+        [379, 87, "n"],
+        [177, 117, "n"],
+        [278, 117, "n"],
+        [379, 117, "n"]
+      ],
+      "paths": [
+        [
+          [31, 42],
+          [415, 42]
+        ],
+        [
+          [31, 102],
+          [415, 102]
+        ]
+      ]
+    },
+    "9": {
+      "caption": "**Figure 9 · Two error scales.** Each large lattice site is the center of a small norm window. The norm constraint applies to the remainder after choosing the site.",
+      "labels": [
+        [82, 100, "−M"],
+        [222, 100, "0"],
+        [362, 100, "M"]
+      ],
+      "paths": [
+        [
+          [31, 61],
+          [413, 61]
+        ],
+        [
+          [58, 47],
+          [106, 47],
+          [106, 75],
+          [58, 75],
+          [58, 47]
+        ],
+        [
+          [198, 47],
+          [246, 47],
+          [246, 75],
+          [198, 75],
+          [198, 47]
+        ],
+        [
+          [338, 47],
+          [386, 47],
+          [386, 75],
+          [338, 75],
+          [338, 47]
+        ],
+        [
+          [82, 36],
+          [82, 86]
+        ],
+        [
+          [222, 36],
+          [222, 86]
+        ],
+        [
+          [362, 36],
+          [362, 86]
+        ]
+      ]
+    },
+    "11": {
+      "caption": "**Figure 11 · A sequence of restrictions.** First choose a block with favorable relative error. Inside it, project to a kernel and find a minor of the correction.",
+      "labels": [
+        [52, 78, "array"],
+        [222, 78, "block"],
+        [392, 78, "minor"],
+        [137, 48, "average"],
+        [307, 48, "rank"]
+      ],
+      "arrows": [
+        [91, 78, 183, 78],
+        [261, 78, 353, 78]
+      ]
+    },
+    "13": {
+      "caption": "**Figure 13 · Rows of a minor.** Each selected divisible row supplies a common factor to every determinant term. Extract the product before comparing absolute sizes.",
+      "labels": [
+        [97, 41, "M times"],
+        [97, 71, "M times"],
+        [97, 101, "ordinary"],
+        [214, 41, "a"],
+        [271, 41, "a"],
+        [328, 41, "a"],
+        [214, 71, "a"],
+        [271, 71, "a"],
+        [328, 71, "a"],
+        [214, 101, "b"],
+        [271, 101, "b"],
+        [328, 101, "b"]
+      ],
+      "paths": [
+        [
+          [193, 20],
+          [181, 20],
+          [181, 122],
+          [193, 122]
+        ],
+        [
+          [350, 20],
+          [362, 20],
+          [362, 122],
+          [350, 122]
+        ]
+      ]
+    },
+    "15": {
+      "caption": "**Figure 15 · One minor, two estimates.** A nonzero determinant admits a lower bound from divisibility and an upper bound from the row norms. Comparing them bounds the lost rank.",
+      "labels": [
+        [60, 109, "lower bound"],
+        [222, 26, "determinant"],
+        [384, 109, "upper bound"],
+        [107, 43, "lattice"],
+        [337, 43, "norm"]
+      ],
+      "arrows": [
+        [171, 42, 90, 89],
+        [273, 42, 354, 89]
+      ]
+    },
+    "18": {
+      "caption": "**Figure 18 · The order of operations.** A spectral point turns a tensor product into multiplication of values. A logarithm converts that product into addition.",
+      "labels": [
+        [52, 78, "product"],
+        [222, 78, "value"],
+        [392, 78, "bits"],
+        [137, 48, "evaluate"],
+        [307, 48, "logarithm"]
+      ],
+      "arrows": [
+        [91, 78, 183, 78],
+        [261, 78, 353, 78]
+      ]
+    },
+    "20": {
+      "caption": "**Figure 20 · Transport one end.** The change of weight from moving a terminal is controlled by the distance moved, multiplied by the bit length of its local space.",
+      "labels": [
+        [54, 105, "fixed"],
+        [193, 27, "old"],
+        [377, 105, "new"]
+      ],
+      "paths": [
+        [
+          [83, 100],
+          [173, 33]
+        ],
+        [
+          [83, 110],
+          [352, 110]
+        ]
+      ],
+      "arrows": [
+        [213, 33, 354, 94]
+      ]
+    },
+    "24": {
+      "caption": "**Figure 24 · Stability at a fixed placement.** The geometry of the supports determines the target weight. The common tensor shape and arithmetic accuracies enter the loss.",
+      "labels": [
+        [60, 109, "target weight"],
+        [222, 26, "lower estimate"],
+        [384, 109, "error loss"],
+        [107, 43, "geometry"],
+        [337, 43, "precision"]
+      ],
+      "arrows": [
+        [171, 42, 90, 89],
+        [273, 42, 354, 89]
+      ]
+    },
+    "27": {
+      "caption": "**Figure 27 · Trace in a basis.** Each embedding acts on the coefficients of the same tensor. Add the resulting arrays entry by entry.",
+      "labels": [
+        [52, 78, "field"],
+        [222, 78, "conjugates"],
+        [392, 78, "trace"],
+        [137, 48, "embed"],
+        [307, 48, "add"]
+      ],
+      "arrows": [
+        [91, 78, 183, 78],
+        [261, 78, 353, 78]
+      ]
+    },
+    "28": {
+      "caption": "**Figure 28 · Two absolute values.** For the rational integer eight, the ordinary absolute value is eight while the normalized absolute value at two is one eighth.",
+      "labels": [
+        [222, 24, "8"],
+        [73, 117, "8"],
+        [371, 117, "1/8"],
+        [113, 49, "ordinary"],
+        [331, 49, "at two"]
+      ],
+      "arrows": [
+        [206, 34, 88, 103],
+        [238, 34, 356, 103]
+      ]
+    },
+    "32": {
+      "caption": "**Figure 32 · Interpolation.** Choose enough distinct nonzero samples, clear a common negative power and recover the prescribed evaluation by linear combination.",
+      "labels": [
+        [52, 78, "samples"],
+        [222, 78, "polynomial"],
+        [392, 78, "value"],
+        [137, 48, "clear powers"],
+        [307, 48, "evaluate"]
+      ],
+      "arrows": [
+        [91, 78, 183, 78],
+        [261, 78, 353, 78]
+      ]
+    },
+    "35": {
+      "caption": "**Figure 35 · Two constraints on the same sum.** One estimate comes from a selected network that nearly realizes every maximum. The other needs divisibility and a small norm remainder.",
+      "labels": [
+        [60, 109, "presentation"],
+        [222, 26, "cut rank"],
+        [384, 109, "target"],
+        [107, 43, "upper bound"],
+        [337, 43, "lower bound"]
+      ],
+      "arrows": [
+        [171, 42, 90, 89],
+        [273, 42, 354, 89]
+      ]
+    }
+  }
+}

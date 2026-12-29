@@ -1,6 +1,6 @@
-Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-2ab345e5dc198bea3a1f9514e61759448c5362eaa449bef9e8aebb41202bade8
-Checked declarations: 13
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+c3dd30177f2ef72950fdf3f1da7f72bca850e4e1ed07273fa46ea7496d79acff
+Checked declarations: 318
 'A12.positions' depends on axioms: [propext]
 'A12.realize' does not depend on any axioms
 'A12.shortLine' does not depend on any axioms
@@ -14,3 +14,308 @@ Checked declarations: 13
 'A12.responses' depends on axioms: [propext, Quot.sound]
 'A12.criterion' depends on axioms: [propext, Quot.sound]
 'A12.obstruction' depends on axioms: [propext, Quot.sound]
+'A12.flCoset' does not depend on any axioms
+'A12.flAmbiguity' does not depend on any axioms
+'A12.flReadRow' does not depend on any axioms
+'A12.flRows' does not depend on any axioms
+'A12.flChartAssoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.flChartInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.flShears' does not depend on any axioms
+'A12.flFlagCount' depends on axioms: [propext, Quot.sound]
+'A12.flBothWays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.flMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.flFalseTable' does not depend on any axioms
+'A12.flJoin' depends on axioms: [propext, Quot.sound]
+'A12.flRankAdd' depends on axioms: [propext]
+'A12.flRankRise' depends on axioms: [propext]
+'A12.flLetter' depends on axioms: [propext, Quot.sound]
+'A12.flRankExample' does not depend on any axioms
+'A12.flSwapFront' depends on axioms: [propext, Quot.sound]
+'A12.flLookAhead' depends on axioms: [propext, Quot.sound]
+'A12.flSwapLength' depends on axioms: [propext, Quot.sound]
+'A12.flTwoRoutes' does not depend on any axioms
+'A12.flThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.flBothLetters' depends on axioms: [propext, Quot.sound]
+'A12.flSlack' depends on axioms: [propext, Quot.sound]
+'A12.flIncomparable' does not depend on any axioms
+'A12.flTwoRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.flComplement' depends on axioms: [propext, Quot.sound]
+'A12.flPlucker' depends on axioms: [propext, Quot.sound]
+'A12.flSixCells' does not depend on any axioms
+'A12.flDetect' does not depend on any axioms
+'A12.flExceptional' does not depend on any axioms
+'A12.flUniqueLine' does not depend on any axioms
+'A12.flCorrection' depends on axioms: [propext, Quot.sound]
+'A12.flVectors' depends on axioms: [propext, Quot.sound]
+'A12.flAtOne' depends on axioms: [propext]
+'A12.flAtOneProduct' depends on axioms: [propext]
+'A12.flFiniteCounts' does not depend on any axioms
+'A12.flTotalAdd' depends on axioms: [propext, Quot.sound]
+'A12.flTotalMul' depends on axioms: [propext]
+'A12.flFubini' depends on axioms: [propext, Quot.sound]
+'A12.flAssoc' depends on axioms: [propext, Quot.sound]
+'A12.flRepeated' depends on axioms: [propext, Quot.sound]
+'A12.flPanelSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.flEvaluate' depends on axioms: [propext]
+'A12.flTwoRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.flPanelSplit' depends on axioms: [propext, Quot.sound]
+'A12.flMeetTest' does not depend on any axioms
+'A12.flJoinTest' does not depend on any axioms
+'A12.flWitnesses' does not depend on any axioms
+'A12.flBraidSupport' does not depend on any axioms
+'A12.flStepBasis' depends on axioms: [propext]
+'A12.flStepTwice' depends on axioms: [propext]
+'A12.flNoLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.flPanelMass' depends on axioms: [propext, Quot.sound]
+'A12.flIdempotent' does not depend on any axioms
+'A12.flFixed' does not depend on any axioms
+'A12.flCorner' depends on axioms: [propext, Quot.sound]
+'A12.flFineTotals' depends on axioms: [propext]
+'A12.flSignPanel' depends on axioms: [propext, Quot.sound]
+'A12.flSignChain' depends on axioms: [propext, Quot.sound]
+'A12.flSignNorm' depends on axioms: [propext]
+'A12.flRankTwo' depends on axioms: [propext]
+'A12.flBraid' depends on axioms: [propext]
+'A12.flSymmetric' depends on axioms: [propext]
+'A12.flZeroParameter' depends on axioms: [propext]
+'A12.flKernelTest' depends on axioms: [propext]
+'A12.flInverse' depends on axioms: [propext, Quot.sound]
+'A12.flCompareSigns' depends on axioms: [propext, Quot.sound]
+'A12.flReturn' depends on axioms: [propext, Quot.sound]
+'A12.flStatic' depends on axioms: [propext, Quot.sound]
+'A12.flKLdegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.flFullPanels' depends on axioms: [propext, Quot.sound]
+'A12.flPanelTest' depends on axioms: [propext, Quot.sound]
+'A12.flCorrectionUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shMatchExists' does not depend on any axioms
+'A12.shMatchUnique' depends on axioms: [Quot.sound]
+'A12.shZeroJump' depends on axioms: [propext, Quot.sound]
+'A12.shJumpClasses' depends on axioms: [propext, Quot.sound]
+'A12.shComposeTurns' depends on axioms: [propext, Quot.sound]
+'A12.shTurnFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shLiftFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shShiftLaw' depends on axioms: [propext, Quot.sound]
+'A12.shShiftPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shConeSquare' depends on axioms: [propext, Quot.sound]
+'A12.shConeWrongSign' does not depend on any axioms
+'A12.shEliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shSignTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shEulerTwo' depends on axioms: [propext, Quot.sound]
+'A12.shDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shCenterDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shBallReflection' depends on axioms: [propext, Quot.sound]
+'A12.shPunctureTest' does not depend on any axioms
+'A12.shBaseChange' does not depend on any axioms
+'A12.shFiberWeight' does not depend on any axioms
+'A12.shProjection' depends on axioms: [propext]
+'A12.shSumSwap' depends on axioms: [propext, Quot.sound]
+'A12.shTwice' depends on axioms: [propext, Quot.sound]
+'A12.shDualShift' depends on axioms: [propext, Quot.sound]
+'A12.shSmoothDual' depends on axioms: [propext, Quot.sound]
+'A12.shScalarPair' depends on axioms: [propext, Quot.sound]
+'A12.shEulerProduct' depends on axioms: [propext, Quot.sound]
+'A12.shEulerLoss' depends on axioms: [propext, Quot.sound]
+'A12.shRankOne' depends on axioms: [propext, Quot.sound]
+'A12.shSpecialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shReflectBound' depends on axioms: [propext, Quot.sound]
+'A12.shPerverseDual' depends on axioms: [propext, Quot.sound]
+'A12.shForceShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shSmoothBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shImageFactor' does not depend on any axioms
+'A12.shImageUnique' depends on axioms: [Quot.sound]
+'A12.shStrictDual' depends on axioms: [propext, Quot.sound]
+'A12.shExtraZero' depends on axioms: [propext, Quot.sound]
+'A12.shBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shBudgetConverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shFiberPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shBlowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shRemainder' depends on axioms: [propext, Quot.sound]
+'A12.shSurfaceExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shSwapLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shNoHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shRankOneCharts' depends on axioms: [propext]
+'A12.shChartChange' depends on axioms: [propext]
+'A12.shConeStrict' depends on axioms: [propext, Quot.sound]
+'A12.shRectangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shEvenPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shFormImage' depends on axioms: [propext, Quot.sound]
+'A12.shNoIntegralDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shReducedForm' does not depend on any axioms
+'A12.shGalleryExists' does not depend on any axioms
+'A12.shGalleryInjective' depends on axioms: [propext]
+'A12.shGallerySlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shGalleryCount' depends on axioms: [propext, Quot.sound]
+'A12.shClosedSquare' depends on axioms: [propext, Quot.sound]
+'A12.shClosedStep' depends on axioms: [propext, Quot.sound]
+'A12.shCleared' depends on axioms: [propext]
+'A12.shParityKills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shKLBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shNearTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shKLRecover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shTwoReadings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shAuxPlane' does not depend on any axioms
+'A12.shExceptionalCurve' does not depend on any axioms
+'A12.shLocalEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shChartInverse' depends on axioms: [propext, Quot.sound]
+'A12.shRetract' does not depend on any axioms
+'A12.shNoRetraction' does not depend on any axioms
+'A12.shParityAtPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.shWeakOnly' depends on axioms: [propext, Quot.sound]
+'A12.sprColumn' depends on axioms: [propext, Quot.sound]
+'A12.sprColumnOrder' depends on axioms: [propext, Quot.sound]
+'A12.sprSeven' does not depend on any axioms
+'A12.sprImpossible' depends on axioms: [propext, Quot.sound]
+'A12.sprTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprCrossing' does not depend on any axioms
+'A12.sprTarget' depends on axioms: [propext, Quot.sound]
+'A12.sprEnlarge' depends on axioms: [propext, Quot.sound]
+'A12.sprSquare' depends on axioms: [propext, Quot.sound]
+'A12.sprEqualSize' does not depend on any axioms
+'A12.sprTraceCriterion' does not depend on any axioms
+'A12.sprDrop' depends on axioms: [propext]
+'A12.sprVanish' depends on axioms: [propext]
+'A12.sprHalf' depends on axioms: [propext, Quot.sound]
+'A12.sprRotate' does not depend on any axioms
+'A12.sprAreaTest' depends on axioms: [propext]
+'A12.sprDilation' depends on axioms: [propext]
+'A12.sprBorelTest' depends on axioms: [propext]
+'A12.sprRegularCount' depends on axioms: [propext]
+'A12.sprSingle' depends on axioms: [propext, Quot.sound]
+'A12.sprConeChart' depends on axioms: [propext, Quot.sound]
+'A12.sprChartReturn' depends on axioms: [propext]
+'A12.sprBranches' does not depend on any axioms
+'A12.sprNode' depends on axioms: [propext]
+'A12.sprDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprFive' depends on axioms: [propext, Quot.sound]
+'A12.sprShearLaws' depends on axioms: [propext, Quot.sound]
+'A12.sprStillZero' depends on axioms: [propext]
+'A12.sprComplement' does not depend on any axioms
+'A12.sprRowSwap' does not depend on any axioms
+'A12.sprTopCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprTwoRows' does not depend on any axioms
+'A12.sprHookStep' depends on axioms: [propext, Quot.sound]
+'A12.sprPolyTotal' depends on axioms: [propext, Quot.sound]
+'A12.sprEquality' depends on axioms: [propext, Quot.sound]
+'A12.sprRefine' depends on axioms: [propext, Quot.sound]
+'A12.sprStalkDegree' depends on axioms: [propext, Quot.sound]
+'A12.sprThreeStrata' does not depend on any axioms
+'A12.sprFirstLetter' depends on axioms: [propext, Quot.sound]
+'A12.sprCollision' depends on axioms: [propext, Quot.sound]
+'A12.sprSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprRestrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprInterchange' depends on axioms: [Quot.sound]
+'A12.sprRightOrder' does not depend on any axioms
+'A12.sprAtOne' depends on axioms: [Quot.sound]
+'A12.sprCommuteSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprShift' depends on axioms: [propext, Quot.sound]
+'A12.sprExtendLaw' does not depend on any axioms
+'A12.sprExtendBraid' depends on axioms: [propext]
+'A12.sprFixedImage' does not depend on any axioms
+'A12.sprSeparate' does not depend on any axioms
+'A12.sprReflections' depends on axioms: [propext, Quot.sound]
+'A12.sprNoConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprCycleSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprBeforeBound' depends on axioms: [propext, Quot.sound]
+'A12.sprAllPairs' depends on axioms: [propext, Quot.sound]
+'A12.sprFourLetters' does not depend on any axioms
+'A12.sprOpposite' does not depend on any axioms
+'A12.sprDegreeRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprDegreeAssoc' depends on axioms: [propext, Quot.sound]
+'A12.sprDualShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprRelUnit' depends on axioms: [propext, Quot.sound]
+'A12.sprSurfaceLaw' does not depend on any axioms
+'A12.sprValueProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprSurfaceImage' depends on axioms: [propext, Quot.sound]
+'A12.sprHalfObstruction' depends on axioms: [propext, Quot.sound]
+'A12.sprSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprRootOperators' depends on axioms: [propext, Quot.sound]
+'A12.sprIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.sprIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.qrSquare' depends on axioms: [Quot.sound]
+'A12.qrCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.qrDifferent' does not depend on any axioms
+'A12.qrScalar' depends on axioms: [propext]
+'A12.qrChart' depends on axioms: [propext]
+'A12.qrPivot' depends on axioms: [propext]
+'A12.qrQuadratic' depends on axioms: [propext]
+'A12.qrJump' depends on axioms: [propext, Quot.sound]
+'A12.qrBalance' depends on axioms: [propext]
+'A12.qrSmall' depends on axioms: [propext, Quot.sound]
+'A12.qrExample' does not depend on any axioms
+'A12.qrBorder' depends on axioms: [propext, Quot.sound]
+'A12.qrDecode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.qrEncode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.qrPlaneList' does not depend on any axioms
+'A12.qrForced' depends on axioms: [propext, Quot.sound]
+'A12.qrSuccessive' depends on axioms: [propext, Quot.sound]
+'A12.qrZeroClass' depends on axioms: [propext, Quot.sound]
+'A12.qrEuler' depends on axioms: [propext, Quot.sound]
+'A12.qrQuadraticForm' depends on axioms: [propext, Quot.sound]
+'A12.qrCorrespondence' does not depend on any axioms
+'A12.qrCancelEmb' depends on axioms: [Quot.sound]
+'A12.qrSubtest' does not depend on any axioms
+'A12.qrHallBasis' depends on axioms: [propext, Quot.sound]
+'A12.qrSerre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.qrAllRelations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.qrTwistLaw' depends on axioms: [propext, Quot.sound]
+'A12.qrThreePowers' does not depend on any axioms
+'A12.qrGeometric' depends on axioms: [propext, Quot.sound]
+'A12.qrCoefficient' depends on axioms: [propext, Quot.sound]
+'A12.qrTwentySeven' does not depend on any axioms
+'A12.qrAtOne' does not depend on any axioms
+'A12.qrAxes' depends on axioms: [propext]
+'A12.qrResidue' does not depend on any axioms
+'A12.qrReverseRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.qrConormal' depends on axioms: [propext]
+'A12.qrLoopCount' depends on axioms: [propext, Quot.sound]
+'A12.qrKill' does not depend on any axioms
+'A12.qrLoopOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.qrLoopSpecial' does not depend on any axioms
+'A12.saSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.saEnlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.saIndex' depends on axioms: [propext, Quot.sound]
+'A12.saUniform' depends on axioms: [propext, Quot.sound]
+'A12.saTwoInvariants' depends on axioms: [propext, Quot.sound]
+'A12.saShellSizes' depends on axioms: [propext]
+'A12.saInward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.saReach' depends on axioms: [propext, Quot.sound]
+'A12.saTotal' depends on axioms: [propext]
+'A12.saBinary' does not depend on any axioms
+'A12.saJordan' depends on axioms: [propext]
+'A12.saRelevant' does not depend on any axioms
+'A12.saSubtract' depends on axioms: [propext]
+'A12.saSeries' depends on axioms: [propext, Quot.sound]
+'A12.saWrongSeries' does not depend on any axioms
+'A12.saMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.saAllRelevant' depends on axioms: [propext, Quot.sound]
+'A12.saRecursion' does not depend on any axioms
+'A12.saFourth' does not depend on any axioms
+'A12.saTooHigh' depends on axioms: [propext, Quot.sound]
+'A12.saPieri' depends on axioms: [propext]
+'A12.saPieriBoundary' depends on axioms: [propext]
+'A12.saNewStrings' depends on axioms: [propext, Quot.sound]
+'A12.saSixth' does not depend on any axioms
+'A12.saDualPair' depends on axioms: [propext]
+'A12.saCentral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.saStdDual' does not depend on any axioms
+'A12.saOddExchange' does not depend on any axioms
+'A12.saFirstWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.saCompact' depends on axioms: [propext, Quot.sound]
+'A12.saComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.saCollision' does not depend on any axioms
+'A12.saTwoData' does not depend on any axioms
+'A12.saParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.saDescend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.saFirstObstruction' does not depend on any axioms
+'A12.saShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.saTwoSquare' depends on axioms: [propext, Quot.sound]
+'A12.saLeading' depends on axioms: [propext, Quot.sound]
+'A12.saAsymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.saFourBlocks' does not depend on any axioms
+'A12.saNoMatch' depends on axioms: [propext]
+'A12.saLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.saAltThree' depends on axioms: [propext, Quot.sound]

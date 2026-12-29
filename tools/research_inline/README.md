@@ -48,3 +48,9 @@ epubcheck curriculum/06-research/F25/F25.epub
 ```
 
 The second command is an independent EPUBCheck installation. The PDF uses a compact page size, four linked contents pages and running links back to the corresponding contents page. The EPUB embeds the print cover. [The figure definitions](tensor_figures.py) use the chapter number in the bold Figure label to draw the same geometry in PDF, HTML and EPUB. Native Verso displays the textual description in the module. Review captions together with diagrams when moving or renumbering chapters. The [site builder](../research_reader.py) reads the matching curriculum source and the research index.
+
+## Research volumes with print profiles
+
+For a volume with a file under `profiles/`, run `python tools/research_inline/build.py CODE` from the root with the dependencies described above. Replace CODE with the exact profile name without its extension. Use an LF checkout and Python 3.10 or newer. On Windows enable UTF-8 mode. Validate the resulting ebook separately with EPUBCheck.
+
+Each profile records the print type sizes, cover geometry and labelled figures. The renderer checks the captions against the Verso source and paints the same lines in the PDF and digital editions. A companion outside the numbered curriculum supplies its title in the profile and has no assigned page target. The catalogue remains authoritative for numbered volumes.

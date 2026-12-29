@@ -1,6 +1,6 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-1c759f72a458958820e79601d03b255bd8383cc9f7cecd29468d564b5e11d90b
-Checked declarations: 284
+ba42470124fc92d6348afb6e3e0a331f8471c614c0bb259bf3e4ad3849c2a613
+Checked declarations: 293
 'C26.cfLossPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBudget' depends on axioms: [propext, Quot.sound]
 'C26.cfFifteen' does not depend on any axioms
@@ -100,6 +100,15 @@ Checked declarations: 284
 'C26.cfStageCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfMixedRow' depends on axioms: [propext, Quot.sound]
 'C26.cfPeak' does not depend on any axioms
+'C26.cfMixEntryTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfMixAllEntries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfMixRowBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfMixSignsSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfMixGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfMixGramAE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfMixRowCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfMixTotalEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfMixCoordinateFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfLinearNet' depends on axioms: [propext, Quot.sound]
 'C26.cfNormalization' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfConditional' depends on axioms: [propext, Classical.choice, Quot.sound]

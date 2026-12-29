@@ -101,6 +101,15 @@ public import C26
 #print axioms C26.cfStageCost
 #print axioms C26.cfMixedRow
 #print axioms C26.cfPeak
+#print axioms C26.cfMixEntryTail
+#print axioms C26.cfMixAllEntries
+#print axioms C26.cfMixRowBudget
+#print axioms C26.cfMixSignsSquare
+#print axioms C26.cfMixGram
+#print axioms C26.cfMixGramAE
+#print axioms C26.cfMixRowCap
+#print axioms C26.cfMixTotalEnergy
+#print axioms C26.cfMixCoordinateFlat
 #print axioms C26.cfLinearNet
 #print axioms C26.cfNormalization
 #print axioms C26.cfConditional

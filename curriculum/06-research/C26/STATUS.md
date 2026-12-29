@@ -6,7 +6,7 @@
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 228 numbered arguments with the formal statements in Chapters 1–46. Several of these proofs take mathematical facts as inputs. There are 56 further numbered arguments in Chapters 47–60 awaiting comparison. The unnumbered arguments also need review.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 237 numbered arguments with the formal statements in Chapters 1–46. Several of these proofs take mathematical facts as inputs. There are 56 further numbered arguments in Chapters 47–60 awaiting comparison. The unnumbered arguments also need review.
 
 The book proves the real fair-sign upper tail by Gaussian averaging and the lower tail by a recurrence for exact real moments. Both estimates hold on the same probability space. The companion also keeps a finite-average proof using an ordered field, an Archimedean property and the exponential laws.
 
@@ -43,6 +43,10 @@ earlier numerical certificates. The inline results 11.8–11.11 extend the estim
 | 13.18–13.22 | Negative tilt, lower tail and inclusive two-sided bound. | Unit input, independent rows, positive row count for the normalized two-sided event. |
 | 13.23–13.27 | Transfer of fixed-vector bounds to a subspace, sign row specialization and the 3316-row exercise. | The subspace is fixed before sampling. The net events share the same draw. |
 
+## Chapter 14 · Mixing and the largest row
+
+Theorems 14.5–14.7 prove the scalar concentration and the simultaneous logarithmic bound on every row in the same draw of the diagonal. The proof uses a flat real matrix and unit columns. Theorems 14.8–14.13 give the almost sure sign support, preservation of the column Gram matrix, the deterministic row cap and total energy, and the exact coordinate example. The Walsh companion verifies the recursive transform and its arithmetic separately. The finite allocation uses [Mathlib’s real-valued measure of a finite union](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Measure/Real.lean).
+
 ## Applications in Chapters 23–45
 
 * **Fitting and refinement.** The [pooled-fit experiment](Experiment/pooled_fit.py) checks short words with rational weights. Proposition 23.5 applies the Mathlib strong law to first-row indicators. It proves four simultaneous limits, including the pooled fit and the average of local fits. For the gradient test in Exercise 27.2, Ridge.strict_reading gives an actual sketch of distortion 24/25 with two indistinguishable readings on opposite sides of the threshold. Numerical error bounds and sampling concentration remain inputs.
@@ -72,7 +76,7 @@ The codes below preserve the earlier review labels. Each description distinguish
 | 13-B | Lower tail | Theorems 13.12–13.22 connect the real moment recurrence to the same fair row law and give both tails. The finite companion alternative uses explicit exponential laws and an Archimedean ordered field. |
 | 13-D | Uniform sign embedding | Theorems 13.23–13.27 use a quarter-net and prove the 3316-row guarantee in the actual sign model. |
 | 13-C | Atomic thresholds | Binary.pair_law and twelve derive the exact masses at two adjacent integer thresholds. Binary.shifted_law and shifted_twelve handle the second input. The [histogram experiment](Experiment/lower_tail.py) provides an independent check. |
-| 14-A | Mixing | Walsh proves the recursion, energy, row action and sign law. The global tail allocation for the random diagonal still needs the linear concentration estimate. |
+| 14-A | Mixing | Walsh proves the recursion, energy, row action and sign law. Theorems 14.5–14.7 apply the linear concentration estimate to the common draw and bound all mixed row energies. Theorems 14.8–14.13 check the almost sure Gram identity and deterministic comparisons. |
 | 15-A | Conditional sampling | Walsh proves the near-pair constant and conditional counts. Deviation proves the chord, rates, independent tails and fixed-direction row application. The simultaneous subspace event still needs the net construction and a union argument. |
 | 16-A | Sensitivity | The basis and its orthonormality are supplied. Sensitivity proves sharp coordinate bounds, monotonicity for nested ranges and the deletion criterion. |
 | 17-A | Two sampling laws | Sensitivity counts misses with and without replacement and derives the logarithmic sandwich from exponential laws with supplied log parameters. |
@@ -83,7 +87,7 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 284 inline and 1277 public companion declarations.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 293 inline and 1277 public companion declarations.
 - The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
 - The print profile preserves the existing type sizes. It uses the line spacing recorded in the C26 renderer profile to fit the full proofs into the 350-page edition.
@@ -103,4 +107,4 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Outstanding work
 
-Review the other 56 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Connect the linear sign bound of Corollary 13.8 to the mixing step in Chapter 14, then review the conditional sampling argument in Chapter 15 and the remaining analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.
+Review the other 56 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Close the Chapter 15 conditional sampling proof on a common probability space and review the remaining analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.

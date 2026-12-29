@@ -1,0 +1,29 @@
+{
+  "code": "C26",
+  "title": "Randomized Numerical Linear Algebra",
+  "status": "draft",
+  "language": "en",
+  "prerequisites": [
+    "C3",
+    "P8"
+  ],
+  "target_pdf_pages": 350,
+  "pdf_pages": 350,
+  "chapters": 29,
+  "exercises": 102,
+  "solutions": 102,
+  "checked_declarations": 87,
+  "references": 33,
+  "epub_mathml": 4198,
+  "epub_links": 349,
+  "sha256": {
+    "C26.lean": "a1dc8d515c01d23ae713e275f961b0652adadf4b582483cfdbd41b0917cca127",
+    "C26.pdf": "862fd8051e8efeed15e76d713353170ab913590cdec2337ee36b06b1f074eb29",
+    "C26.epub": "84b19bc4834b2df7f4b6d7d778c4bd2599118ae445ca83452e644d8f283e29b2",
+    "C26.html": "1c66b92e6ef0721c95501b7aaaa119bba21041e35dd62af9cc70fd269af117b2",
+    "proofs.md": "8c4f9c102d604d94207e573a278f80520ae71b8fcdf9aa073e3e7922f573664e",
+    "axioms.txt": "9c6cf50cc44749c26746b21a3804d5b2aaadbe9b307dcbd10adb5d549150b2a1",
+    "experiments.py": "16d76babf619e79ca4992ce5f2b7bcb7704bc3392bf9080db7b937a3ae15e310",
+    "results.json": "58ac72f2a7c9d773fd2c6c5486bf09155cf1745006304818f5f88d3acc0cf288"
+  }
+}

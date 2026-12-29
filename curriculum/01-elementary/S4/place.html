@@ -1,0 +1,58 @@
+<section class="place-lab" aria-label="Interactive place chart" hidden>
+  <h2>Move a digit card</h2>
+  <p>Choose a card. Change that digit, then read the whole number. Can you turn 415,083 into 405,083 in one move?</p>
+  <div class="digits" role="group" aria-label="Choose a place"></div>
+  <div class="place-tools">
+    <button type="button" data-step="-1" aria-label="Lower the selected digit by one">−1</button>
+    <b class="place"></b>
+    <button type="button" data-step="1" aria-label="Raise the selected digit by one">+1</button>
+  </div>
+  <output aria-live="polite" aria-atomic="true"></output>
+  <div class="place-tools">
+    <button type="button" data-num="415083">Start again</button>
+    <button type="button" data-num="90004">Try 90,004</button>
+    <button type="button" data-num="1000000">Try 1,000,000</button>
+  </div>
+</section>
+<script>
+(()=>{
+  const lab=document.currentScript.previousElementSibling;
+  const places=['millions','hundred thousands','ten thousands','thousands','hundreds','tens','ones'];
+  const digits=lab.querySelector('.digits'), out=lab.querySelector('output');
+  const fmt=n=>n.toLocaleString('en-US');
+  let cards=[], choice=2, values=[];
+  function paint(){
+    for(let i=0;i<7;i++){
+      cards[i].textContent=values[i];
+      cards[i].setAttribute('aria-label',values[i]+' '+places[i]);
+      cards[i].setAttribute('aria-pressed',String(i===choice));
+    }
+    lab.querySelector('.place').textContent=places[choice];
+    for(const b of lab.querySelectorAll('[data-step]')){
+      let v=values[choice]+Number(b.dataset.step);
+      b.disabled=v<0||v>9;
+    }
+    const n=Number(values.join('')), weight=10**(6-choice);
+    out.textContent='Whole number '+fmt(n)+' · Selected card '+values[choice]+' × '+fmt(weight)+' = '+fmt(weight*values[choice]);
+  }
+  function reset(x){
+    values=String(x).padStart(7,'0').split('').map(Number);
+    choice=x==='415083'?2:values.findIndex(v=>v!==0);
+    paint();
+  }
+  places.forEach((place,i)=>{
+    let card=document.createElement('button');
+    card.type='button';
+    card.addEventListener('click',()=>{choice=i;paint()});
+    digits.appendChild(card);
+    cards.push(card);
+  });
+  for(const b of lab.querySelectorAll('[data-num]'))b.addEventListener('click',()=>reset(b.dataset.num));
+  for(const b of lab.querySelectorAll('[data-step]'))b.addEventListener('click',()=>{
+    const changed=values[choice]+Number(b.dataset.step);
+    if(changed>=0&&changed<=9){values[choice]=changed;paint()}
+  });
+  reset('415083');
+  lab.hidden=false;
+})();
+</script>

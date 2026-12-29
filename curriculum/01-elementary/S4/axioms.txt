@@ -1,0 +1,191 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+S4.lean   SHA256 124a11b3414b94d8b0f7da79cbead5c83f4daaba776021342784ae2e4d9a986a
+Lean documentation mode: Verso
+Checked declarations: 185
+Observed dependencies: Classical.choice, Quot.sound, propext
+
+'S4.Places.stripCounts' does not depend on any axioms
+'S4.Places.fullMat' does not depend on any axioms
+'S4.Places.lastSquare' does not depend on any axioms
+'S4.Places.tradeOnes' depends on axioms: [propext, Quot.sound]
+'S4.Places.tradeTens' depends on axioms: [propext, Quot.sound]
+'S4.Places.joTrades' does not depend on any axioms
+'S4.Places.bareRows' does not depend on any axioms
+'S4.Places.trayTrades' does not depend on any axioms
+'S4.Places.extraMat' does not depend on any axioms
+'S4.Places.nineteenPieces' does not depend on any axioms
+'S4.Places.stripPuzzle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Places.emptyMiddle' depends on axioms: [propext]
+'S4.Places.labelCheck' does not depend on any axioms
+'S4.Places.belowHundred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Places.readChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Places.threeThrees' depends on axioms: [propext]
+'S4.Places.drawingOrder' does not depend on any axioms
+'S4.Places.nineMoves' does not depend on any axioms
+'S4.Places.noahTrades' does not depend on any axioms
+'S4.Places.secretChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Places.countHundreds' does not depend on any axioms
+'S4.Places.nextPicture' does not depend on any axioms
+'S4.Places.fullPacket' depends on axioms: [propext, Quot.sound]
+'S4.Places.nextPacket' depends on axioms: [propext, Quot.sound]
+'S4.Places.nextClass' depends on axioms: [propext]
+'S4.Places.fillEnvelope' does not depend on any axioms
+'S4.Places.thirdEnvelope' does not depend on any axioms
+'S4.Places.beasLabel' does not depend on any axioms
+'S4.Places.cardTrail' does not depend on any axioms
+'S4.Places.cardPuzzle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Places.crowdCount' depends on axioms: [propext]
+'S4.Places.firstTwo' depends on axioms: [propext]
+'S4.Places.unpackBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Places.oneGrouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Places.sixteenMore' depends on axioms: [propext]
+'S4.Places.sevenOnes' depends on axioms: [propext]
+'S4.Places.quietZeros' depends on axioms: [propext]
+'S4.Places.scoreParts' depends on axioms: [propext]
+'S4.Places.matchingGroups' depends on axioms: [propext, Quot.sound]
+'S4.Places.truckLoads' depends on axioms: [propext]
+'S4.Places.beadBags' does not depend on any axioms
+'S4.Places.peelThree' does not depend on any axioms
+'S4.Places.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Places.onlyDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Places.countTens' does not depend on any axioms
+'S4.Places.worthFive' does not depend on any axioms
+'S4.Places.leadingZero' depends on axioms: [propext]
+'S4.Places.ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.fairScores' does not depend on any axioms
+'S4.Estimates.justOnePoint' does not depend on any axioms
+'S4.Estimates.fullBundleWins' depends on axioms: [propext, Quot.sound]
+'S4.Estimates.tiedScores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.hundredsDecide' does not depend on any axioms
+'S4.Estimates.threeCards' does not depend on any axioms
+'S4.Estimates.curtain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.mysteryWindows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.trailGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.hiddenTrees' does not depend on any axioms
+'S4.Estimates.trailStep' does not depend on any axioms
+'S4.Estimates.restStop' depends on axioms: [propext]
+'S4.Estimates.twoScales' does not depend on any axioms
+'S4.Estimates.riverMark' does not depend on any axioms
+'S4.Estimates.walkBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.unevenJump' does not depend on any axioms
+'S4.Estimates.tornMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.walkToTen' does not depend on any axioms
+'S4.Estimates.twoFriends' does not depend on any axioms
+'S4.Estimates.hundredsTrain' does not depend on any axioms
+'S4.Estimates.beforeFlag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.tensFlag' depends on axioms: [propext, Quot.sound]
+'S4.Estimates.hundredsFlag' depends on axioms: [propext, Quot.sound]
+'S4.Estimates.shortWalk' does not depend on any axioms
+'S4.Estimates.newDigit' does not depend on any axioms
+'S4.Estimates.alreadyThere' does not depend on any axioms
+'S4.Estimates.robotWalk' does not depend on any axioms
+'S4.Estimates.poolScreen' does not depend on any axioms
+'S4.Estimates.screenEdges' does not depend on any axioms
+'S4.Estimates.screenRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.thousandFlags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.possibleCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.openingDay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.switchedDigits' does not depend on any axioms
+'S4.Estimates.eitherSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.deskLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.threeClicks' does not depend on any axioms
+'S4.Estimates.onlyStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.fairEstimate' does not depend on any axioms
+'S4.Estimates.riskyBox' does not depend on any axioms
+'S4.Estimates.totalBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.coveredOnes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.shipmentEstimate' does not depend on any axioms
+'S4.Estimates.bookSpaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Estimates.bothUp' does not depend on any axioms
+'S4.Estimates.pairJump' depends on axioms: [propext, Quot.sound]
+'S4.Estimates.ticketRiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Calculations.paperStars' does not depend on any axioms
+'S4.Calculations.chainOfCarries' does not depend on any axioms
+'S4.Calculations.oneCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Calculations.carryTrade' depends on axioms: [propext, Quot.sound]
+'S4.Calculations.newColumn' does not depend on any axioms
+'S4.Calculations.underZero' does not depend on any axioms
+'S4.Calculations.counterTurns' does not depend on any axioms
+'S4.Calculations.missingHundred' does not depend on any axioms
+'S4.Calculations.paintDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Calculations.tokenStore' does not depend on any axioms
+'S4.Calculations.crossZeros' does not depend on any axioms
+'S4.Calculations.openGroup' depends on axioms: [propext, Quot.sound]
+'S4.Calculations.middleNine' depends on axioms: [propext, Quot.sound]
+'S4.Calculations.orderCheck' does not depend on any axioms
+'S4.Calculations.undoOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Calculations.firstTube' does not depend on any axioms
+'S4.Calculations.noraCheck' does not depend on any axioms
+'S4.Calculations.beforeSale' does not depend on any axioms
+'S4.Calculations.slipHoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Calculations.labelRolls' does not depend on any axioms
+'S4.Calculations.tenMoves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Calculations.repeatMoves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Calculations.threePackSizes' does not depend on any axioms
+'S4.Calculations.readPacks' depends on axioms: [propext, Quot.sound]
+'S4.Calculations.lastPlaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Calculations.stampZero' does not depend on any axioms
+'S4.Calculations.fiveLeft' does not depend on any axioms
+'S4.Calculations.giantBox' does not depend on any axioms
+'S4.Calculations.stickerPrinter' does not depend on any axioms
+'S4.Calculations.schoolPackets' does not depend on any axioms
+'S4.Calculations.sixSchools' does not depend on any axioms
+'S4.Calculations.multiplyColumn' depends on axioms: [propext, Quot.sound]
+'S4.Calculations.waitingTens' does not depend on any axioms
+'S4.Calculations.gardenBeds' does not depend on any axioms
+'S4.Calculations.threeBags' does not depend on any axioms
+'S4.Calculations.almostTwoThousand' does not depend on any axioms
+'S4.Calculations.twinSquares' depends on axioms: [propext, Quot.sound]
+'S4.Calculations.classroomPencils' does not depend on any axioms
+'S4.Calculations.shareNextPlace' depends on axioms: [propext, Quot.sound]
+'S4.Calculations.sixRooms' does not depend on any axioms
+'S4.Calculations.startTogether' does not depend on any axioms
+'S4.Calculations.zeroTens' does not depend on any axioms
+'S4.Calculations.sevenShares' does not depend on any axioms
+'S4.Calculations.finishJo' does not depend on any axioms
+'S4.Calculations.tornPage' does not depend on any axioms
+'S4.Museum.daySize' does not depend on any axioms
+'S4.Museum.notYet' does not depend on any axioms
+'S4.Museum.clockReading' does not depend on any axioms
+'S4.Museum.minuteRule' depends on axioms: [propext]
+'S4.Museum.quarterPast' does not depend on any axioms
+'S4.Museum.flash' does not depend on any axioms
+'S4.Museum.gapInMinutes' does not depend on any axioms
+'S4.Museum.bell' does not depend on any axioms
+'S4.Museum.fiveLabels' does not depend on any axioms
+'S4.Museum.labelCount' depends on axioms: [propext, Quot.sound]
+'S4.Museum.offsetTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Museum.printBill' does not depend on any axioms
+'S4.Museum.inkPads' does not depend on any axioms
+'S4.Museum.tray' does not depend on any axioms
+'S4.Museum.finalLabel' does not depend on any axioms
+'S4.Museum.hundredLabels' does not depend on any axioms
+'S4.Museum.lostWheel' does not depend on any axioms
+'S4.Museum.onlyWheel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Museum.whale' does not depend on any axioms
+'S4.Museum.fourPieces' depends on axioms: [propext]
+'S4.Museum.extraRow' does not depend on any axioms
+'S4.Museum.missingTen' does not depend on any axioms
+'S4.Museum.windows' does not depend on any axioms
+'S4.Museum.stones' does not depend on any axioms
+'S4.Museum.paint' does not depend on any axioms
+'S4.Museum.frame' does not depend on any axioms
+'S4.Museum.borderFormula' depends on axioms: [propext, Quot.sound]
+'S4.Museum.firstBox' does not depend on any axioms
+'S4.Museum.layers' depends on axioms: [propext]
+'S4.Museum.giantBox' does not depend on any axioms
+'S4.Museum.longCount' does not depend on any axioms
+'S4.Museum.sameBase' does not depend on any axioms
+'S4.Museum.missingLayers' does not depend on any axioms
+'S4.Museum.fastMachine' does not depend on any axioms
+'S4.Museum.model' does not depend on any axioms
+'S4.Museum.morning' does not depend on any axioms
+'S4.Museum.headline' does not depend on any axioms
+'S4.Museum.busLine' does not depend on any axioms
+'S4.Museum.winner' does not depend on any axioms
+'S4.Museum.onlyWinner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S4.Museum.souvenirs' does not depend on any axioms
+'S4.Museum.photo' does not depend on any axioms
+'S4.Museum.walkers' does not depend on any axioms
+'S4.Museum.closingBook' does not depend on any axioms
+'S4.Museum.lastSix' depends on axioms: [propext, Classical.choice, Quot.sound]

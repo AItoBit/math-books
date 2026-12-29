@@ -1,6 +1,6 @@
 Lean 4.36.0 · Mathlib v4.36.0 · C30.lean
-SHA256: b37229b4349b6fa312c87f54e8c4f72c6f13504faf74a3737a2f2ec0cb8da2d2
-Checked declarations: 46
+SHA256: 1cf16b0ac90e18de73a12881851add7ae092bdfd0d9c19a1ee2eb1d37a6eb97b
+Checked declarations: 57
 
 'TopologicalData.rips_face' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopologicalData.rips_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -19,6 +19,8 @@ Checked declarations: 46
 'TopologicalData.later' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopologicalData.bottleneck' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopologicalData.path_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopologicalData.cut_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopologicalData.chain_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopologicalData.label_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopologicalData.merge_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopologicalData.merge_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -31,8 +33,6 @@ Checked declarations: 46
 'TopologicalData.select_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopologicalData.interleave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopologicalData.choice_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TopologicalData.cut_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TopologicalData.chain_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopologicalData.rank_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopologicalData.close_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopologicalData.length_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -48,3 +48,14 @@ Checked declarations: 46
 'TopologicalData.landscape_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopologicalData.tent_time' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TopologicalData.sample_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopologicalData.annotated_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopologicalData.transpose_distortion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopologicalData.first_link_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopologicalData.first_link_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopologicalData.three_site_merger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopologicalData.critical_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopologicalData.finite_first_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopologicalData.first_link_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopologicalData.landscape_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopologicalData.diagonal_tent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopologicalData.landscape_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]

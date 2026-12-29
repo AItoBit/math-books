@@ -1,6 +1,6 @@
 Lean 4.36.0 · Mathlib v4.36.0 · P17.lean
-SHA256: 809034f9e1598e4d7c7a263c2dc63987eeadf04a0baf4cd00fb81b0601fd0354
-Checked declarations: 42
+SHA256: 07fb3fecd0c8cb4d2d6029e50e570ae4d6c03f44e819b6d1e77636345e366b1d
+Checked declarations: 53
 
 'BayesianNP.forecast_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BayesianNP.forecast_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -9,6 +9,11 @@ Checked declarations: 42
 'BayesianNP.bump_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BayesianNP.bump_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BayesianNP.word_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayesianNP.word_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayesianNP.prefix_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayesianNP.continuation_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayesianNP.finite_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayesianNP.second_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BayesianNP.reinforcement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BayesianNP.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BayesianNP.revision' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -44,3 +49,9 @@ Checked declarations: 42
 'BayesianNP.approximation_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BayesianNP.decision_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BayesianNP.finite_depth_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayesianNP.exhaustion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayesianNP.geometric_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayesianNP.untouched_stick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayesianNP.query_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayesianNP.infinite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BayesianNP.infinite_depth_regret' depends on axioms: [propext, Classical.choice, Quot.sound]

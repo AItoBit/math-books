@@ -110,6 +110,38 @@ theorem state_step (n : ℕ) (x r : ℝ) (z : ℕ → ℝ) :
   exact sum_congr rfl fun i _ => by ring
 
 /-!
+## How much of an initialization persists?
+
+The state update suggests a precise stability test. Compare two initial states whose difference is $`d`. Whenever the new shock is shared, the difference becomes $`rd`. After $`n` updates the difference is $`r^n d`. The proof uses induction and requires no distribution for the shocks.
+-/
+
+noncomputable def runFactor (r d : ℝ) (z : ℕ → ℝ) : ℕ → ℝ
+  | 0 => d
+  | n + 1 => z n + r * runFactor r d z n
+
+theorem initialization_error (r u v : ℝ) (z : ℕ → ℝ) (n : ℕ) :
+    runFactor r u z n - runFactor r v z n = r^n * (u-v) := by
+  induction n with
+  | zero => simp [runFactor]
+  | succ n ih =>
+    rw [runFactor, runFactor, add_sub_add_left_eq_sub, ← mul_sub, ih, pow_succ]
+    ring
+
+/-!
+If $`|r|\le1`, taking absolute values proves that initialization error never exceeds its starting magnitude. At $`r=-1` the error can change sign at every update while retaining its size. The distinction between persistence and decay matters when selecting rates for a factor bank.
+-/
+
+theorem nonexpansion (r u v : ℝ) (z : ℕ → ℝ) (n : ℕ) (h : |r| ≤ 1) :
+    |runFactor r u z n - runFactor r v z n| ≤ |u-v| := by
+  rw [initialization_error, abs_mul, abs_pow]
+  exact mul_le_of_le_one_left (abs_nonneg _) (pow_le_one₀ (abs_nonneg _) h)
+
+theorem alternating_error (u v : ℝ) (z : ℕ → ℝ) (n : ℕ) :
+    |runFactor (-1) u z n - runFactor (-1) v z n| = |u-v| := by
+  rw [initialization_error, abs_mul, abs_pow]
+  simp
+
+/-!
 ## A bank of factors
 
 Approximate the kernel by a finite mixture $`\sum_i a_i r_i^j`. Each decay parameter gets its own state. The weights may be signed. In the next chapter positivity will have a different role.
@@ -139,7 +171,7 @@ theorem lift_step {I : Type} [Fintype I] (n : ℕ) (a r : I → ℝ)
 /-!
 # 3. What the first three lags reveal
 
-Suppose the first three kernel samples are $`m_0,m_1,m_2`. The determinant $`m_0m_2-m_1^2` tests whether a single geometric sequence could explain them.
+Suppose the first three kernel samples are $`m_0,m_1,m_2`. A nonzero determinant $`m_0m_2-m_1^2` rules out a single geometric factor.
 
 **One-factor restriction.** For $`m_j=ar^j` the determinant is zero. Both terms are $`a^2r^2`. With two factors it becomes $`ab(r-s)^2`. Expand both products. The two pure terms disappear, leaving only the interaction. Thus strict positivity with two positive weights and distinct rates is an obstruction to exact one-factor compression.
 -/
@@ -164,6 +196,24 @@ theorem match_two :
     (1/2 : ℝ) + 1/2 = 1 ∧
     (1/2 : ℝ)*(1/4) + (1/2)*(3/4) = 1/2 ∧
     (1/2 : ℝ)*(1/4)^2 + (1/2)*(3/4)^2 - (1/2)^2 = 1/16 := by
+  norm_num
+
+/-!
+## A pulse separates two candidate histories
+
+Place a unit shock at a single lag $`j<n` and set all other shocks to zero. In the finite sum every other summand vanishes. Hence the response equals $`K_j`. Applying this identity at lag two to the two calibrated histories verifies the proposed experiment directly.
+-/
+
+theorem pulse_readout (K : ℕ → ℝ) (n j : ℕ) (hj : j < n) :
+    driver n K (fun k => if k = j then 1 else 0) = K j := by
+  simp [driver, hj]
+
+theorem pulse_separation :
+    let z := fun k : ℕ => if k = 2 then (1 : ℝ) else 0
+    driver 3 (fun j => (1/2)*(1/4)^j + (1/2)*(3/4)^j) z -
+      driver 3 (fun j => (1/2)^j) z = 1/16 := by
+  dsimp only
+  rw [pulse_readout _ 3 2 (by decide), pulse_readout _ 3 2 (by decide)]
   norm_num
 
 /-!
@@ -220,6 +270,62 @@ theorem mse {Ω : Type} [Fintype Ω] {n : ℕ} {p : Ω → ℝ} {Z : Ω → ℕ 
   exact energy h _
 
 /-!
+## Carrying approximation error to a nonlinear payoff
+
+Suppose a payoff map $`F` has Lipschitz constant $`c\ge0` over the realized driver pairs. On every path the squared change in payoff is at most $`c^2` times the squared change in driver. Multiply this inequality by the nonnegative mass of the path, sum, and apply the isometry for the error kernel. The same paired shocks must enter the two evaluations.
+-/
+
+theorem payoff_mse {Ω : Type} [Fintype Ω] {n : ℕ}
+    {p : Ω → ℝ} {Z : Ω → ℕ → ℝ} (h : White n p Z) (hp : ∀ i, 0 ≤ p i)
+    (K L : ℕ → ℝ) (F : ℝ → ℝ) (c : ℝ)
+    (hf : ∀ i, |F (driver n K (Z i)) - F (driver n L (Z i))| ≤
+      c * |driver n K (Z i) - driver n L (Z i)|) :
+    (∑ i, p i * (F (driver n K (Z i)) - F (driver n L (Z i)))^2) ≤
+      c^2 * ∑ j ∈ range n, (K j-L j)^2 := by
+  rw [← mse h K L, mul_sum]
+  apply sum_le_sum
+  intro i _
+  have hi := pow_le_pow_left₀ (abs_nonneg _) (hf i) 2
+  rw [mul_pow, sq_abs, sq_abs] at hi
+  rw [mul_left_comm]
+  exact mul_le_mul_of_nonneg_left hi (hp i)
+
+/-!
+A second step converts the mean square bound into a bound on the squared change in model value. Let $`m` be the mean of an arbitrary response $`f`. Each term $`2mf_i-m^2` is at most $`f_i^2`, since their difference is $`(f_i-m)^2`. Summing with normalized nonnegative weights puts $`m^2` on the left.
+-/
+
+theorem squared_average {Ω : Type} [Fintype Ω] (p f : Ω → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hs : ∑ i, p i = 1) :
+    (∑ i, p i * f i)^2 ≤ ∑ i, p i * (f i)^2 := by
+  let m := ∑ i, p i * f i
+  calc
+    _ = ∑ i, (2*m*(p i*f i) - p i*m^2) := by
+      rw [sum_sub_distrib, ← mul_sum, ← sum_mul, hs]
+      unfold m
+      ring
+    _ ≤ _ := by
+      apply sum_le_sum
+      intro i _
+      linarith [mul_nonneg (hp i) (sq_nonneg (f i-m))]
+
+/-!
+Apply the last inequality to the difference of payoffs. Linearity turns its mean into the difference of prices. Combining the two estimates leaves only the squared coefficient errors and the payoff constant. An exponential transformation would require control of the range over which such a constant is used.
+-/
+
+theorem price_stability {Ω : Type} [Fintype Ω] {n : ℕ}
+    {p : Ω → ℝ} {Z : Ω → ℕ → ℝ} (h : White n p Z) (hp : ∀ i, 0 ≤ p i)
+    (hs : ∑ i, p i = 1) (K L : ℕ → ℝ) (F : ℝ → ℝ) (c : ℝ)
+    (hf : ∀ i, |F (driver n K (Z i)) - F (driver n L (Z i))| ≤
+      c * |driver n K (Z i) - driver n L (Z i)|) :
+    ((∑ i, p i * F (driver n K (Z i))) -
+      (∑ i, p i * F (driver n L (Z i))))^2 ≤
+      c^2 * ∑ j ∈ range n, (K j-L j)^2 := by
+  have hv := squared_average p
+    (fun i => F (driver n K (Z i)) - F (driver n L (Z i))) hp hs
+  have hu := hv.trans (payoff_mse h hp K L F c hf)
+  simpa only [mul_sub, sum_sub_distrib] using hu
+
+/-!
 # 5. Reading roughness across scales
 
 A useful diagnostic is the energy of the newest cell. Under a self-similar specification its ratio on halving the time step is often modeled by $`q=2^{-2H}`. Treat $`q` as an input. A rough regime corresponds here to $`1/2<q<1`. This is a model for the innovation energy at a hierarchy of resolutions. It does not identify the path regularity of an observed process.
@@ -265,6 +371,17 @@ theorem two_scales (a : ℝ) (m : ℕ) :
   ring
 
 /-!
+The growing total is compatible with a decreasing cell contribution. For $`0<q<1`, multiplication of a positive cell energy by $`q` makes it strictly smaller. In the interval $`1/2<q<1` this calculation and the earlier growth theorem hold simultaneously.
+-/
+
+theorem cell_and_total (a q : ℝ) (ha : 0 < a) (hl : 1/2 < q)
+    (hu : q < 1) (n : ℕ) :
+    a*q^(n+1) < a*q^n ∧ activity a q n < activity a q (n+1) := by
+  refine ⟨?_, rough_growth ha hl n⟩
+  rw [pow_succ, ← mul_assoc]
+  exact mul_lt_of_lt_one_right (mul_pos ha (pow_pos (by linarith) _)) hu
+
+/-!
 # 6. Prices with a model set
 
 Let a finite scenario carry a discounted price increment $`S` and claim value $`F`. The model set consists of probability vectors satisfying the martingale moment $`\sum pS=0`. A static cash amount $`c` and predictable position $`d` superhedge the claim if $`F\le c+dS` in every scenario. Only a single trading interval is used here.
@@ -300,6 +417,19 @@ theorem price_witness (t : ℝ) (lo : 0 ≤ t) (hi : t ≤ 1) :
       -u + w = 0 ∧ u + w = t := by
   exact ⟨t/2, 1-t, t/2, by linarith, by linarith, by linarith,
     by ring, by ring, by ring⟩
+
+/-!
+Combining the outer estimate with the constructive witnesses gives the exact set of model values. The first direction forgets the zero-mean constraint because positivity and normalization already give the interval. The second direction uses symmetric tails to satisfy that constraint.
+-/
+
+theorem feasible_prices (t : ℝ) :
+    (∃ u v w : ℝ, 0 ≤ u ∧ 0 ≤ v ∧ 0 ≤ w ∧ u+v+w = 1 ∧
+      -u+w = 0 ∧ u+w = t) ↔ 0 ≤ t ∧ t ≤ 1 := by
+  constructor
+  · rintro ⟨u, v, w, hu, hv, hw, hs, _, rfl⟩
+    exact price_range u v w hu hv hw hs
+  · rintro ⟨hl, hh⟩
+    exact price_witness t hl hh
 
 /-!
 # 7. Coupling two calibrated price laws
@@ -464,6 +594,30 @@ theorem contact_price {I J : Type*} [Fintype I] [Fintype J]
   · simp [hc i j hij]
 
 /-!
+## Simultaneous optimality of a model and a hedge
+
+The contact argument proves two optimization statements with different competitors. Fix a dominating hedge and a calibrated model supported on the contact set. Every other calibrated model is bounded by that same hedge. Conversely, the fixed contact model is bounded by every other dominating portfolio. Its value equals the proposed hedge cost, so these comparisons certify maximal model value and minimal superhedging cost at once. The proof does not assert existence of either optimizer for arbitrary input data.
+-/
+
+theorem saddle_certificate {I J : Type*} [Fintype I] [Fintype J]
+    (p x a d : I → ℝ) (q y b : J → ℝ) (π F : I → J → ℝ)
+    (h : calibrated p x q y π)
+    (hu : ∀ i j, F i j ≤ hedgeBook x a d y b i j)
+    (hc : ∀ i j, π i j ≠ 0 → F i j = hedgeBook x a d y b i j) :
+    (∀ ρ, calibrated p x q y ρ → value ρ F ≤ value π F) ∧
+    (∀ a' d' b', (∀ i j, F i j ≤ hedgeBook x a' d' y b' i j) →
+      (∑ i, p i*a i) + (∑ j, q j*b j) ≤
+      (∑ i, p i*a' i) + (∑ j, q j*b' j)) := by
+  have he := contact_price p x a d q y b π F h hc
+  constructor
+  · intro ρ hρ
+    rw [he]
+    exact robust_price _ _ _ _ _ _ _ _ _ hρ hu
+  · intro a' d' b' hu'
+    rw [← he]
+    exact robust_price _ _ _ _ _ _ _ _ _ h hu'
+
+/-!
 ## Solved problem on calibration tolerances
 
 A numerical routine reports small residuals instead of exact row martingale constraints. Let $`\rho_i=\sum_j\pi_{ij}(y_j-x_i)`. Suppose the absolute position size never exceeds $`D`. How large can the neglected trading contribution be?
@@ -486,7 +640,48 @@ theorem drift_bound {I J : Type*} [Fintype I] [Fintype J]
   exact mul_le_mul_of_nonneg_right (hd i) (abs_nonneg _)
 
 /-!
-The marginal constraints play no role in this estimate. If the routine also violates those constraints, errors in the static claims must be budgeted separately. A small unscaled tolerance can be misleading for a large hedge. The bound explains which norm of the drift residuals multiplies a cap on the position.
+## An end-to-end error identity for a numerical coupling
+
+Suppose a solver supplies a candidate matrix with row sums $`u_i` and column sums $`v_j`, while the quoted marginal prices use $`p_i,q_j`. Let $`\rho_i` be its row drift. Separate the discrepancy between the value of the portfolio and its quoted cost into three terms.
+
+$$`V_\pi(H)-C=\sum_i (u_i-p_i)a_i+\sum_j(v_j-q_j)b_j+\sum_i d_i\rho_i.`
+
+To verify this, expand the portfolio, use the actual row and column sums to evaluate the two static legs, and apply the trading identity without imposing zero drift. Collect the terms associated with each quoted payment. Neither positivity nor unit mass is needed for this bookkeeping identity.
+-/
+
+theorem numerical_gap {I J : Type*} [Fintype I] [Fintype J]
+    (p x a d u : I → ℝ) (q y b v : J → ℝ) (π : I → J → ℝ)
+    (hr : ∀ i, ∑ j, π i j = u i) (hc : ∀ j, ∑ i, π i j = v j) :
+    value π (hedgeBook x a d y b) - ((∑ i, p i*a i) + ∑ j, q j*b j) =
+      (∑ i, (u i-p i)*a i) + (∑ j, (v j-q j)*b j) +
+      (∑ i, d i * ∑ j, π i j * (y j-x i)) := by
+  have h : value π (hedgeBook x a d y b) =
+      value π (fun i _ => a i) + value π (fun _ j => b j) +
+      value π (fun i j => d i * (y j-x i)) := by
+    simp only [value, hedgeBook, mul_add, sum_add_distrib]
+  rw [h, row_claim _ _ _ hr, column_claim _ _ _ hc, row_gain]
+  simp only [sub_mul, sum_sub_distrib]
+  ring
+
+/-!
+A useful budget keeps the error in each static payment separate and caps the dynamic positions by $`D`. Apply the triangle inequality to the three contributions. Bound the static sums by the sums of the absolute products. The earlier drift bound controls the third term.
+-/
+
+theorem numerical_budget {I J : Type*} [Fintype I] [Fintype J]
+    (p x a d u : I → ℝ) (q y b v : J → ℝ) (π : I → J → ℝ)
+    (hr : ∀ i, ∑ j, π i j = u i) (hc : ∀ j, ∑ i, π i j = v j)
+    (D : ℝ) (hd : ∀ i, |d i| ≤ D) :
+    |value π (hedgeBook x a d y b) - ((∑ i, p i*a i) + ∑ j, q j*b j)| ≤
+      (∑ i, |(u i-p i)*a i|) + (∑ j, |(v j-q j)*b j|) +
+      D * ∑ i, |∑ j, π i j * (y j-x i)| := by
+  rw [numerical_gap p x a d u q y b v π hr hc, ← row_gain]
+  apply (abs_add_le _ _).trans
+  apply add_le_add _ (drift_bound x d y π D hd)
+  apply (abs_add_le _ _).trans
+  exact add_le_add (abs_sum_le_sum_abs _ _) (abs_sum_le_sum_abs _ _)
+
+/-!
+The drift estimate alone ignores marginal errors. In the combined bound, the first two sums account for errors in the static payments when the marginals differ from their quoted values. A small unscaled tolerance can be misleading for a large hedge. The bound explains which norm of the drift residuals multiplies a cap on the position.
 
 # 9. A squared increment that the marginals determine
 
@@ -538,6 +733,44 @@ theorem moment_test {I J : Type*} [Fintype I] [Fintype J]
     mul_nonneg (h.1 i j) (sq_nonneg _)
 
 /-!
+## Beyond second moments
+
+The square has a supporting line at each earlier price. A more general test needs only a slope $`d_i` such that $`F(x_i)+d_i(y_j-x_i)\le F(y_j)` for every later price. Integrate that inequality against the coupling. The linear part has zero value and each remaining term uses its own marginal. Equivalently, the later claim with trading position $`-d_i` superhedges the earlier one.
+-/
+
+theorem supporting_line_test {I J : Type*} [Fintype I] [Fintype J]
+    (p x d : I → ℝ) (q y : J → ℝ) (π : I → J → ℝ) (F : ℝ → ℝ)
+    (h : calibrated p x q y π)
+    (hs : ∀ i j, F (x i) + d i * (y j - x i) ≤ F (y j)) :
+    (∑ i, p i * F (x i)) ≤ ∑ j, q j * F (y j) := by
+  have hu : ∀ i j, F (x i) ≤
+      hedgeBook x (fun _ => 0) (fun i => -d i) y (fun j => F (y j)) i j := by
+    intro i j
+    unfold hedgeBook
+    linarith [hs i j]
+  have hv := robust_price p x (fun _ => 0) (fun i => -d i)
+    q y (fun j => F (y j)) π (fun i _ => F (x i)) h hu
+  rw [row_claim p _ π h.2.1] at hv
+  simpa using hv
+
+/-!
+**Solved problem.** Compare the values of a call with the same strike $`k` at the two dates. Use slope one above the strike and zero otherwise. Above the strike the line at the later date is $`y-k`. Elsewhere the line is zero. Both lie below $`\max(y-k,0)`, giving a separate necessary calibration test for every strike.
+-/
+
+theorem call_test {I J : Type*} [Fintype I] [Fintype J]
+    (p x : I → ℝ) (q y : J → ℝ) (π : I → J → ℝ) (k : ℝ)
+    (h : calibrated p x q y π) :
+    (∑ i, p i * max (x i-k) 0) ≤ ∑ j, q j * max (y j-k) 0 := by
+  apply supporting_line_test p x (fun i => if k ≤ x i then 1 else 0)
+    q y π (fun z => max (z-k) 0) h
+  intro i j
+  split
+  · rw [max_eq_left (sub_nonneg.mpr (by assumption : k ≤ x i))]
+    linarith [le_max_left (y j-k) 0]
+  · rw [max_eq_right (by linarith : x i-k ≤ 0)]
+    simp
+
+/-!
 ## Solved problem on a sequence of observation dates
 
 Let $`m_k` be the marginal second moment at date $`k`. A calibration assigns martingale transitions between neighboring dates. What is the sum of the model values of all consecutive squared price increments? The preceding formula makes the contribution of interval $`i` equal to $`m_{i+1}-m_i`. Summing from zero through $`n-1` produces $`m_n-m_0`.
@@ -552,6 +785,21 @@ theorem multiple_steps (m : ℕ → ℝ) (n : ℕ) :
   | succ n ih =>
     rw [sum_range_succ, ih]
     ring
+
+/-!
+The telescoping step can be applied to the entire family of calibrated transition matrices at once. Use one finite label set for all dates, allowing labels with zero mass. At each interval substitute the two-date replication identity. The resulting sum is a telescoping sum of marginal second moments, including when the range is empty.
+-/
+
+theorem realized_variation {I : Type*} [Fintype I] (n : ℕ)
+    (p x : ℕ → I → ℝ) (π : ℕ → I → I → ℝ)
+    (hc : ∀ k < n, calibrated (p k) (x k) (p (k+1)) (x (k+1)) (π k)) :
+    (∑ k ∈ range n, value (π k) (fun i j => (x (k+1) j - x k i)^2)) =
+      (∑ i, p n i * (x n i)^2) - ∑ i, p 0 i * (x 0 i)^2 := by
+  let m := fun k => ∑ i, p k i * (x k i)^2
+  apply Eq.trans _ (multiple_steps m n)
+  apply sum_congr rfl
+  intro k hk
+  exact variance_leg _ _ _ _ _ (hc k (mem_range.mp hk))
 
 /-!
 This argument identifies an average of a sum of squares. It gives no distributional information about that sum. In particular, thresholds and options on realized activity involve nonlinear payoffs that may respond to how increments are coupled across dates.

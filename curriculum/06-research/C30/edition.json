@@ -3,19 +3,19 @@
   "title": "Topological Data Analysis",
   "subtitle": "Filtrations, connectivity and stability",
   "status": "draft",
-  "pdf_pages": 31,
+  "pdf_pages": 39,
   "target_pdf_pages": 400,
-  "chapters": 8,
-  "checked_declarations": 46,
+  "chapters": 9,
+  "checked_declarations": 57,
   "prerequisites": [
     "G5",
     "C5",
     "P3"
   ],
   "sha256": {
-    "C30.html": "ace41390812caad5cf78c64ee6f93d3c9958128c400426b248593d84bc263482",
-    "C30.lean": "b37229b4349b6fa312c87f54e8c4f72c6f13504faf74a3737a2f2ec0cb8da2d2",
-    "C30.epub": "94795e42dff69b5555a42a7e002efb4a4f919c5e58c0c1fec86f8bad557ddb5b",
-    "C30.pdf": "7012f7f98257129c65dbac52816a0c0f29e36cf6840366711fd577119a2782ac"
+    "C30.html": "d2ed706c59d7a6099884955c169aba45027f967788bfdbf9d0a7afb2f7324f20",
+    "C30.lean": "1cf16b0ac90e18de73a12881851add7ae092bdfd0d9c19a1ee2eb1d37a6eb97b",
+    "C30.epub": "4e62df1ee9dd82dbb1677bfffbc1950c999b11c61564c8d475bdc749acf21625",
+    "C30.pdf": "a0d19d2ae33b3ca5d28b13ecf2ae88a49b432b5b91469a8f8e931361c6dd760d"
   }
 }

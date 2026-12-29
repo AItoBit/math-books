@@ -3,19 +3,19 @@
   "title": "Optimal Transport",
   "subtitle": "From couplings to certified distances",
   "status": "draft",
-  "pdf_pages": 34,
+  "pdf_pages": 48,
   "target_pdf_pages": 400,
-  "chapters": 8,
-  "checked_declarations": 52,
+  "chapters": 11,
+  "checked_declarations": 67,
   "prerequisites": [
     "N17",
     "P3",
     "G8"
   ],
   "sha256": {
-    "N21.html": "ca60fdae23ed0ef5662adf46c965fccde25492be9dae4aa63fbe3b29d9c7e311",
-    "N21.lean": "1664e8180097ba61c36fb01c04a19c2d45444be50071f16810835e0a13671784",
-    "N21.epub": "a89a08568b098df46513d0ea2d80a5788804d68a7fa1308ece45ae17070ccf6b",
-    "N21.pdf": "e0efb6646102eeaba8d79617a6a4a6ba879b099efd41377d28e6c5d59bf3921c"
+    "N21.html": "79390418c6221af419e9d0f8b01e1d8619630381a75d19b0a9b565fe4beb89a0",
+    "N21.lean": "70d70084b46df1fa96b88d00a3f875d56a6e94adfb1e6a90eb706af63f5eb301",
+    "N21.epub": "56eec14f29ad7e125d3f54ad1397441a387cf816f60afdcfc693b3eca19a4d91",
+    "N21.pdf": "691125dc127fba1700299a18013102820fe403cf4ecc987aa62ba332645033b3"
   }
 }

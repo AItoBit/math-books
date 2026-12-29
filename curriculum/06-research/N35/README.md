@@ -4,7 +4,7 @@
 
 [PDF](N35.pdf) · [EPUB](N35.epub) · [Standalone HTML](N35.html) · [Verso source](N35.lean) · [Proof index](proofs.md) · [Axiom audit](axioms.txt) · [Checksums](edition.json)
 
-English research draft with 11 chapters, 45 PDF pages against a target of 400, and 79 checked theorems and lemmas. Prerequisites in the curriculum are N21, P6.
+English research draft with 13 chapters, 50 PDF pages against a target of 400, and 88 checked theorems and lemmas. Prerequisites in the curriculum are N21, P6.
 
 One player sees a fixed environment. A whole population changes that environment. We look for conditions that make the resulting fixed point predictable and for inequalities that can be checked on an approximate equilibrium.
 
@@ -24,6 +24,8 @@ The Lean declarations specify the scope of verification. The surrounding interpr
 - [09 · Identifying the terminal distribution](N35.pdf#page=34)
 - [10 · Two policies and a toll](N35.pdf#page=36)
 - [11 · A dynamic example at every horizon](N35.pdf#page=42)
+- [12 · Which part of a trajectory is identified?](N35.pdf#page=45)
+- [13 · Observationally identical policies](N35.pdf#page=48)
 
 ## Verification
 

@@ -3,18 +3,18 @@
   "title": "Mechanism Design",
   "subtitle": "Incentives, payments and certification",
   "status": "draft",
-  "pdf_pages": 19,
+  "pdf_pages": 36,
   "target_pdf_pages": 400,
-  "chapters": 9,
-  "checked_declarations": 31,
+  "chapters": 13,
+  "checked_declarations": 73,
   "prerequisites": [
     "C21",
     "C7"
   ],
   "sha256": {
-    "C34.html": "72e89fe08cbaed64d9ac38c0a7165ef8029db8cc3f83a264f51f6e5cdaa73615",
-    "C34.lean": "c1fd807714bf760eb8f6878e0e0d1d46f2b50bb8579d19f04047b334e1485038",
-    "C34.epub": "445cc0a9c5792be70bed422643de8676e80a4ccc0c66d874b390d46ae82bfcad",
-    "C34.pdf": "645a12aa6e74edc432aed63a476b1165355c0b647c2f9bce5834fe818b4c6511"
+    "C34.html": "b9ee260a9af2fb3a3ef0a42e9b0c010ba105e73060b2bb93f98e64f292a44c6a",
+    "C34.lean": "91820611cfe054e7dc6c3c2aa5f39385e80a75b61f5959462654646dff1e8aa0",
+    "C34.epub": "bd81215f5086eccb871367ecd5fc371d20a7b3a4ca6d18cb4cb609adbda8a9de",
+    "C34.pdf": "6095340522136f1147d72f9f24c622f5155c3f412a64be2f3c3f779ec9ccc59e"
   }
 }

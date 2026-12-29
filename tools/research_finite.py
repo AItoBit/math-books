@@ -150,7 +150,7 @@ body {margin:0 auto;max-width:46em;color:#162c39;background:white;font:1.08em/1.
 h1,h2,.eyebrow,nav,.strap,.number {font-family:'Segoe UI',Arial,sans-serif}
 h1 {font-size:2em;line-height:1.13;letter-spacing:-.025em;margin:.28em 0 .72em}
 h2 {color:ACCENT;font-size:1.16em;line-height:1.22;margin:1.5em 0 .6em;break-after:avoid}
-h1,h2,.eyebrow {break-after:avoid}
+h1,h2,.eyebrow {break-inside:avoid;break-after:avoid}
 p {margin:.56em 0;widows:3;orphans:3}
 strong, a {color:ACCENT}
 a {text-decoration:underline;text-underline-offset:.2em}
@@ -279,6 +279,22 @@ def printbook(browser,path,code,title):
     return pages,headings
 def write(path,s):path.write_bytes((s.rstrip()+'\n').encode('utf8'))
 
+def declaration_pages(pdf,table):
+    """Resolve declaration headers in the printed book, ignoring mentions in prose."""
+    pages={}
+    pattern=re.compile(r"(?m)^(?:noncomputable )?(theorem|lemma|def|inductive|structure|abbrev) ([\w'.]+)(?=\s|$)")
+    with fitz.open(pdf) as doc:
+        for n,page in enumerate(doc,1):
+            for match in pattern.finditer(page.get_text()):
+                key=match.groups()
+                if key in pages:
+                    raise ValueError(f"Ambiguous PDF declaration in {pdf.name}: {key}")
+                pages[key]=n
+    missing={(kind,name) for _,kind,name,_ in table}-pages.keys()
+    if missing:
+        raise ValueError(f"Missing PDF declarations in {pdf.name}: {sorted(missing)}")
+    return pages
+
 def publish(code,browser):
     folder=DIR/code
     file=folder/(code+'.lean')
@@ -296,9 +312,11 @@ def publish(code,browser):
               chapters=len(chapters)-1,checked_declarations=count,prerequisites=row['prerequisites'].split(),
               sha256={f.name:digest(f) for f in [folder/(code+'.'+s) for s in ('html','lean','epub','pdf')]})
     write(folder/'edition.json',json.dumps(info,indent=2,ensure_ascii=False))
-    text=f'# {code} · Proof index\n\n{count} theorems and lemmas. Definitions and data types appear for context. The PDF column links to the beginning of the chapter.\n\n| Chapter | Declaration | Kind | PDF |\n|---|---|---|---|\n'
+    locations=declaration_pages(folder/(code+'.pdf'),table)
+    text=f'# {code} · Proof index\n\n{count} theorems and lemmas. Definitions and data types appear for context. Each declaration links to its Lean source line and the PDF page where it begins.\n\n| Chapter | Declaration | Kind | PDF |\n|---|---|---|---|\n'
     for i,kind,name,line in table:
-        text+=f'| {i} | [{name}]({code}.lean#L{line}) | {kind} | [p. {headings[i]}]({code}.pdf#page={headings[i]}) |\n'
+        page=locations[kind,name]
+        text+=f'| {i} | [{name}]({code}.lean#L{line}) | {kind} | [p. {page}]({code}.pdf#page={page}) |\n'
     write(folder/'proofs.md',text)
     text=f"""# {code} · {title}
 

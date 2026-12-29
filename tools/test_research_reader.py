@@ -23,6 +23,9 @@ def render_fixture(out, books):
     library.write(out / "read/assets/mark.svg", library.ICON)
     for name in ("books.css", "reader.js"):
         shutil.copyfile(ROOT / "web" / name, out / name)
+    # Verso places the shared math renderer at the root of the built site.
+    for name in ("katex.css", "katex.js", "math.js"):
+        library.write(out / "katex" / name, "/* Test fixture */")
     courses = library.catalogue(ROOT)
     for book in courses:
         book["length"] = book["pages"][-1]
@@ -59,6 +62,23 @@ class ResearchTests(unittest.TestCase):
                 listings = [html.unescape(raw) for page in pages
                             for raw in re.findall(r'<pre><code>(.*?)</code></pre>', (page / "index.html").read_text(), re.S)]
                 self.assertEqual(expected, listings, code)
+                prose = "\n".join(re.findall(r"/-!(.*?)-/", full, re.S))
+                expected_math = [("display" if mode == "$$" else "inline", " ".join(tex.split()))
+                                 for mode, tex in research.FORMULA.findall(prose)]
+                found = []
+                for page in pages:
+                    rendered = (page / "index.html").read_text(encoding="utf-8")
+                    equations = re.findall(r'<code class="math (inline|display)">(.*?)</code>', rendered, re.S)
+                    if equations:
+                        self.assertIn("katex/math.js", rendered)
+                    found.extend((mode, html.unescape(tex)) for mode, tex in equations)
+                self.assertEqual(found, expected_math, code)
+
+    def test_math_stays_separate_from_prose_and_lean(self):
+        source = "/-!\n# 1. Test\n\n**Bound.** $\x60x < y\x60\n\n$$\x60a**b**c\x60\n-/"
+        chapter = research.paragraphs(source)[1]
+        self.assertIn('<strong>Bound.</strong> <code class="math inline">x &lt; y</code>', chapter)
+        self.assertIn('<code class="math display">a**b**c</code>', chapter)
 
     def test_clean_tree_after_build_failure(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -67,7 +87,15 @@ class ResearchTests(unittest.TestCase):
                 shutil.copyfile(ROOT / source, root / source)
             shutil.copytree(ROOT / "MathBooks/Research", root / "MathBooks/Research")
             (root / "curriculum").mkdir()
-            (root / research.FOLDER).symlink_to(ROOT / research.FOLDER, target_is_directory=True)
+            try:
+                (root / research.FOLDER).symlink_to(ROOT / research.FOLDER, target_is_directory=True)
+            except OSError as exc:
+                if getattr(exc, "winerror", None) != 1314:
+                    raise
+                shutil.copytree(ROOT / research.FOLDER, root / research.FOLDER)
+            history = Path("editorial/historical/cantor1891/Diagonal.lean")
+            (root / history).parent.mkdir(parents=True)
+            shutil.copyfile(ROOT / history, root / history)
 
             def snapshot():
                 return {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}

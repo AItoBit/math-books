@@ -6,7 +6,7 @@
 
 [A22–A26 · drafts and proof coverage](A22-A26-progress.md)
 
-The catalogue lists 137 subjects in reading order. 17 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. Available English working copies are linked below. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -118,7 +118,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C26 | Randomized Numerical Linear Algebra | 350 | — | — | — | — | — |
 | C27 | Uncertainty Quantification | 400 | — | — | — | — | — |
 | C28 | Scientific Machine Learning | 400 | — | — | — | — | — |
-| C29 | Theory of Deep Learning | 450 | — | — | — | — | — |
+| C29 | [Theory of Deep Learning](C29/) | 450 | 450 | [PDF](C29/C29.pdf) | [EPUB](C29/C29.epub) | [Lean 4](C29/C29.lean) | [200](C29/axioms.txt) |
 | C30 | Topological Data Analysis | 400 | — | — | — | — | — |
 | C31 | First-Order Methods | 400 | — | — | — | — | — |
 | C32 | Semidefinite Programming and Sums of Squares | 400 | — | — | — | — | — |

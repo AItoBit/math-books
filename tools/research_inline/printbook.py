@@ -1,6 +1,6 @@
 """Make the print edition from the parsed Verso paragraphs and Lean declarations."""
 import os
-from config import code, title as book_title, art, area
+from config import code, title as book_title, art, area, profile
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
@@ -18,21 +18,22 @@ for name,where in [('Serif','artifacts/lora/Lora_400Regular'),('Title','artifact
     cm[name]=ReadFont(path).getBestCmap()
     pm.registerFont(TTFont(name,path))
 W,H=566.93,748.35
-# Both long editions use wider code blocks. Only F25 scales the design
-# grid, including links, vector figures and text extraction, to a smaller trim.
-long_book = code in {"F24", "F25"}
-compact = code == "F25"
+# Compact profiles use the same geometry for print links and text checks.
+compact = bool(profile) or code == "F25"
+long_book = compact or code == "F24"
 scale = .765 if compact else 1
-contents_size = 19 if compact else 20
-if compact:
+contents_size = profile.get("contents", 19 if compact else 20)
+if profile:
+    import profile_figures as diagrams
+elif compact:
     import tensor_figures as diagrams
 else:
     import diagrams
 
-body, lead, mono, code_lead = {
+body, lead, mono, code_lead = profile.get("type", {
     "F24": (14.4, 21, 9.5, 14.0),
     "F25": (16.4, 24.95, 11.1, 17.5),
-}.get(code, (12.45, 18.5, 8.7, 12.5))
+}.get(code, (12.45, 18.5, 8.7, 12.5)))
 
 ink='#132E41';teal='#00695F';rust='#A34522';light='#EAF5F3';gray='#456372'
 symbols=Counter()
@@ -179,7 +180,7 @@ def cover():
     label,second,subtitle = art[code]
     printtext(47,H-143,label,'Title',46,paper,lim=W-96)
     if second:printtext(47,H-197,second,'Title',46,paper,lim=W-96)
-    printtext(50,H-195 if compact else H-237,subtitle,'Sans',16,pale,lim=W-100)
+    printtext(50,H-195 if compact and not second else H-237,subtitle,'Sans',16,pale,lim=W-100)
     def dot(x,y,color=gold,size=5):
         C.setFillColor(HexColor(color))
         C.circle(x,y,size,fill=1,stroke=0)
@@ -187,7 +188,18 @@ def cover():
         rule(*a,*b,color,1.4)
     def name(x,y,t):
         printtext(x-width(t,'Sans',13)/2,y,t,'Sans',13,pale)
-    if code=='F22':
+    if profile:
+        palette = dict(gold=gold, pale=pale, muted='#578C93', paper=paper)
+        cover_art = profile["drawing"]
+        for color, weight, points in cover_art["paths"]:
+            for a, b in zip(points, points[1:]):
+                rule(*a, *b, palette[color], weight)
+        for x,y,color,radius in cover_art.get("points", []):
+            dot(x,y,palette[color],radius)
+        for x,y,t in cover_art.get("labels", []):
+            name(x,y,t)
+        caption = cover_art["caption"]
+    elif code=='F22':
         pts=[(65,397),(138,350),(211,303),(284,303),(357,256),(430,209),(503,209)]
         for (x,y),(a,b) in zip(pts,pts[1:]):
             edge((x,y),(a,y),gold if y==b else pale)
@@ -308,8 +320,8 @@ def render(chapters):
                     labels,arrows=t
                     C.setFillColor(HexColor(light))
                     C.rect(60,y-142,444,142,fill=1,stroke=0)
-                    # F25 paths already include their arrowheads.
-                    segments = arrows if code == "F25" else diagrams.lines(arrows)
+                    # Compact profiles already include their arrowheads.
+                    segments = arrows if compact else diagrams.lines(arrows)
                     for x1,y1,x2,y2 in segments:
                         rule(60+x1,y-y1,60+x2,y-y2,teal,1.6)
                     for x,d,label in labels:

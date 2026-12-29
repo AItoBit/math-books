@@ -14,6 +14,14 @@ Lean 4.36.0 checks 144 named declarations. Each numbered result includes an Engl
 
 [Proof index](proofs.md) · [Lean dependencies](axioms.txt) · [Audit](audit.json) · [Hashes and page numbers](edition.json)
 
+## Additional Lean 4 formalization
+
+[Compile the book and supplement](Lean/README.md) · [Proofs](Lean/ATGLab/Formalization.lean) · [Example](Lean/ATGLab.lean) · [Axiom report](Lean/axioms.txt)
+
+The supplement adds 20 public theorems beyond the 144 declarations in the Verso source. Run `lake build` in the Lean directory. The project uses only Lean 4.36.0 and its standard library.
+
+Chapters 17 and 35–36 motivate a weighted comparison for arbitrary finite lists of cuts and summands. The proof derives an envelope from the actual list, bounds a nonuniform integrated gap, minimizes that gap and gives a finite cutoff and an eventual impossibility result for a fixed saving. The rank stability and presentation bounds are explicit hypotheses. The three-cut example passes the uniform inequality but fails the exact comparison.
+
 ## Rebuild
 
 To build just this volume in native Verso, copy the [Verso project](Verso/) to an empty directory, then copy [ATG.lean](ATG.lean) into its new MathBooks/Research/ subdirectory. Run `lake build :literateHtml` from that project root. Open `.lake/build/literate-html/index.html`. The native site presents the textual descriptions of the figures.

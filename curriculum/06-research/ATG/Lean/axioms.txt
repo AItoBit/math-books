@@ -1,0 +1,23 @@
+ATG · supplemental public declarations · Lean 4.36.0
+Source SHA256 73801c78fa0bc2a3e7d23e02c351f6326294abff496317581162c14271dbb19f
+Public theorems 20
+'ATG.Formalization.cost_mono' depends on axioms: [propext, Quot.sound]
+'ATG.Formalization.cost_add' depends on axioms: [propext, Quot.sound]
+'ATG.Formalization.cost_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Formalization.cost_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Formalization.le_envelope' depends on axioms: [propext]
+'ATG.Formalization.capacity_bound' depends on axioms: [propext, Quot.sound]
+'ATG.Formalization.Presentation.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Formalization.Presentation.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Formalization.gap_exact' depends on axioms: [propext, Quot.sound]
+'ATG.Formalization.Presentation.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Formalization.gap_le_budget' depends on axioms: [propext, Quot.sound]
+'ATG.Formalization.gap_le_iff_cost_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Formalization.exists_min_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Formalization.Presentation.copy_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Formalization.Sublinear.add' depends on axioms: [propext, Quot.sound]
+'ATG.Formalization.Sublinear.mul_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Formalization.eventually_no_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Formalization.uniform_test_passes' does not depend on any axioms
+'ATG.Formalization.triangle_costs' does not depend on any axioms
+'ATG.Formalization.reject_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]

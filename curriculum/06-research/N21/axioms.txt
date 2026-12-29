@@ -1,6 +1,6 @@
 Lean 4.36.0 · Mathlib v4.36.0 · N21.lean
-SHA256: 1664e8180097ba61c36fb01c04a19c2d45444be50071f16810835e0a13671784
-Checked declarations: 52
+SHA256: 70d70084b46df1fa96b88d00a3f875d56a6e94adfb1e6a90eb706af63f5eb301
+Checked declarations: 67
 
 'OptimalTransport.mass_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalTransport.independent_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -30,10 +30,12 @@ Checked declarations: 52
 'OptimalTransport.shifted_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalTransport.shift_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalTransport.cost_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.selected_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalTransport.flat_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalTransport.cost_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalTransport.one_sided_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalTransport.value_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.residual_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalTransport.transfer_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalTransport.chain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalTransport.chain_left' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -51,6 +53,19 @@ Checked declarations: 52
 'OptimalTransport.down_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalTransport.binary_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalTransport.binary_example' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OptimalTransport.selected_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OptimalTransport.residual_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OptimalTransport.regret_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.slope_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.tangent_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.balance_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.cost_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.tangent_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.change_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.eliminate_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.pulse_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.pulse_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.tight_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.finite_strong_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.optimal_iff_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.kantorovich_rubinstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalTransport.lipschitz_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

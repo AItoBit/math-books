@@ -1,3 +1,6 @@
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.Normed.Group.InfiniteSum
+
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -141,6 +144,87 @@ theorem word_perm {I : Type} [DecidableEq I] {xs ys : List I}
     rw [a, b]
     ring
   | trans _ _ ih₁ ih₂ => exact (ih₁ w t).trans (ih₂ w t)
+
+/-!
+## Is the path weight a probability law?
+
+A list permutation identifies histories of equal weight. It cannot tell us whether their weights sum to one. We need two more statements before calling the weights probabilities. Each weight must be nonnegative, and summing over unobserved future labels must recover the mass of the observed prefix.
+
+**Nonnegativity.** Start with nonnegative cell weights and a positive total. The empty word has weight one. For a nonempty word the leading ratio is nonnegative. The state update adds either zero or one at each label, and the new total remains positive. Induction on the remaining word gives a nonnegative second factor.
+-/
+
+theorem word_nonnegative {I : Type} [DecidableEq I] (xs : List I)
+    (w : I → ℝ) (t : ℝ) (hw : ∀ i, 0 ≤ w i) (ht : 0 < t) :
+    0 ≤ word w t xs := by
+  induction xs generalizing w t with
+  | nil => simp [word]
+  | cons x xs ih =>
+    rw [word]
+    refine mul_nonneg (div_nonneg (hw x) ht.le)
+      (ih (bump w x) (t + 1) ?_ (by linarith))
+    intro i
+    unfold bump
+    apply add_nonneg (hw i)
+    split <;> norm_num
+
+/-!
+**Prefix consistency.** Assume that the initial total equals the sum of the cell weights and is positive. Summing the mass of a prefix extended by one letter over every possible letter gives precisely the mass of the prefix.
+
+**Proof.** At the empty prefix the required equality is normalization of the initial weights. At a nonempty prefix take the first factor outside the sum over the final letter. The sum of the updated weights is the new total, by the single-update lemma. The induction hypothesis thus applies to the shorter prefix in the updated state. This argument never divides by the mass of the given history, so it also handles impossible histories.
+-/
+
+theorem prefix_sum {I : Type} [Fintype I] [DecidableEq I] (xs : List I)
+    (w : I → ℝ) (t : ℝ) (hw : ∑ i, w i = t) (ht : 0 < t) :
+    ∑ i, word w t (xs ++ [i]) = word w t xs := by
+  induction xs generalizing w t with
+  | nil =>
+    simp only [List.nil_append, word, mul_one, div_eq_mul_inv, ← sum_mul,
+      hw, mul_inv_cancel₀ ht.ne']
+  | cons x xs ih =>
+    simp only [List.cons_append, word, ← mul_sum]
+    rw [ih (bump w x) (t + 1) (by rw [bump_sum, hw]) (by linarith)]
+
+/-!
+A finite tree of continuations can be tall enough that explicit enumeration is impractical. Define its mass recursively. At depth zero retain the given history. At positive depth branch once for every label, then sum the masses of the remaining trees.
+-/
+
+noncomputable def continuation {I : Type} [Fintype I] [DecidableEq I]
+    (w : I → ℝ) (t : ℝ) : ℕ → List I → ℝ
+  | 0, xs => word w t xs
+  | n + 1, xs => ∑ i, continuation w t n (xs ++ [i])
+
+/-!
+**Finite horizon theorem.** For every depth and every history, the mass of the continuation tree equals the mass of the history. At zero this is the definition. At the next depth, replace each subtree by the mass of its own extended history using induction. Prefix consistency evaluates the remaining sum. Taking the empty history gives total mass one at every finite horizon.
+-/
+
+theorem continuation_mass {I : Type} [Fintype I] [DecidableEq I]
+    (w : I → ℝ) (t : ℝ) (hw : ∑ i, w i = t) (ht : 0 < t)
+    (n : ℕ) (xs : List I) :
+    continuation w t n xs = word w t xs := by
+  induction n generalizing xs with
+  | zero => rfl
+  | succ n ih =>
+    rw [continuation]
+    exact (sum_congr rfl fun i _ => ih (xs ++ [i])).trans (prefix_sum xs w t hw ht)
+
+theorem finite_law {I : Type} [Fintype I] [DecidableEq I]
+    (w : I → ℝ) (t : ℝ) (hw : ∑ i, w i = t) (ht : 0 < t) (n : ℕ) :
+    continuation w t n [] = 1 := by
+  rw [continuation_mass w t hw ht, word]
+
+/-!
+**Solved exercise.** Verify the second marginal used in the two-color calculation without specifying either the alphabet size or the weights.
+
+**Solution.** Fix a second label $`y`. For every $`x`, exchange the two letters in the joint mass. The resulting sum is over all extensions of the one-letter history $`[y]`, so prefix consistency gives its mass.
+-/
+
+theorem second_marginal {I : Type} [Fintype I] [DecidableEq I]
+    (w : I → ℝ) (t : ℝ) (hw : ∑ i, w i = t) (ht : 0 < t) (y : I) :
+    ∑ x, word w t [x,y] = word w t [y] := by
+  calc
+    _ = ∑ x, word w t ([y] ++ [x]) :=
+      sum_congr rfl fun x _ => word_perm (List.Perm.swap y x []) w t
+    _ = _ := prefix_sum [y] w t hw ht
 
 /-!
 **Exercise.** With unit weights on two colors, are the first two draws independent?
@@ -786,6 +870,126 @@ theorem finite_depth_regret {Ω : Type} [Fintype Ω]
 **Solution.** The mass controls a difference in posterior means. The decision problem centers squared loss at the exact optimal action, making the linear term vanish. The remaining difference is a square of that mean error. A different loss would require a new decision argument even if every truncation estimate remained available.
 
 For a wider class of random measure constructions see Campbell, Huggins, How and Broderick, [Truncated Random Measures](https://arxiv.org/abs/1603.00861). Our conclusion is conditional on a finite weighted ensemble and an explicit removal inequality. Bounding the error of that ensemble as a posterior approximation is a separate research problem.
+
+# 11. An infinite target with a finite error certificate
+
+The prefix bounds control every finite continuation. Can we also evaluate a countably infinite mixture? The key requirement is that all the mass eventually leaves the residual category. We first give a necessary and sufficient test and then a useful sufficient condition. All statements concern a fixed sequence of breaks until the final decision theorem.
+-/
+
+open Filter Topology
+
+/-!
+## Where lost probability would hide
+
+**Exhaustion criterion.** For valid fractions, the pieces sum to one if and only if the residual tends to zero.
+
+**Proof.** A nonnegative series has sum one precisely when its ordinary partial sums tend to one. By conservation the partial sum equals one minus the residual, and conversely the residual equals one minus the partial sum. Passing to limits in each subtraction gives the two directions. This proof separates a countable probability allocation from a mere sequence of finite allocations.
+-/
+
+theorem exhaustion_iff (v : ℕ → ℝ) (hv : ∀ j, 0 ≤ v j ∧ v j ≤ 1) :
+    HasSum (piece v) 1 ↔ Tendsto (residual v) atTop (𝓝 0) := by
+  rw [hasSum_iff_tendsto_nat_of_nonneg (piece_nonneg v hv)]
+  have hconst : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1) := tendsto_const_nhds
+  constructor
+  · intro h
+    have hr : residual v = fun n => 1 - ∑ j ∈ range n, piece v j := by
+      funext n
+      linarith [stick_conservation v n]
+    rw [hr]
+    simpa only [sub_self] using hconst.sub h
+  · intro h
+    have hr : (fun n => ∑ j ∈ range n, piece v j) = fun n => 1 - residual v n := by
+      funext n
+      linarith [stick_conservation v n]
+    rw [hr]
+    simpa only [sub_zero] using hconst.sub h
+
+/-!
+**Geometric exhaustion.** If all retained fractions lie below a common $`\rho` with $`0\le\rho<1`, the pieces sum to one. Indeed the nonnegative residual is bounded above by $`\rho^n`. Squeeze it to zero and invoke the exhaustion criterion.
+-/
+
+theorem geometric_mass (v : ℕ → ℝ) (hv : ∀ j, 0 ≤ v j ∧ v j ≤ 1)
+    {ρ : ℝ} (hρ : 0 ≤ ρ) (hρ' : ρ < 1) (h : ∀ j, 1 - v j ≤ ρ) :
+    HasSum (piece v) 1 := by
+  apply (exhaustion_iff v hv).mpr
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+    (tendsto_pow_atTop_nhds_zero_of_lt_one hρ hρ')
+    (remaining_nonneg v (fun j => (hv j).2))
+    (residual_geometric v (fun j => (hv j).2) hρ h)
+
+/-!
+**Solved exercise.** Does exact conservation at every finite depth force the pieces to have total mass one?
+
+**Solution.** Take the identically zero break sequence. Its residual is identically one by the equal-break formula. If the pieces summed to one, exhaustion would give limit zero, contradicting uniqueness of the limit. The missing unit of mass stays in the residual at every finite stage.
+-/
+
+theorem untouched_stick : ¬ HasSum (piece (fun _ => 0)) 1 := by
+  intro h
+  have ht := (exhaustion_iff (fun _ => 0) (by intro j; norm_num)).mp h
+  have he : residual (fun _ => 0) = fun _ => (1 : ℝ) := by
+    funext n
+    simp [equal_breaks]
+  rw [he] at ht
+  exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds ht)
+
+/-!
+## Passing the bracket to the limit
+
+Write $`F=\sum_{j\ge0}W_ja_j` with each response in the unit interval. The definition below is used with a proof of summability. Under exhaustion each summand is nonnegative and bounded by the corresponding piece. Comparison with the summable weights proves convergence. The lower completed value at depth $`n` is the ordinary partial sum, so these lower values converge to $`F`.
+-/
+
+noncomputable def infiniteQuery (v a : ℕ → ℝ) : ℝ := ∑' j, piece v j * a j
+
+theorem query_converges (v a : ℕ → ℝ) (hv : ∀ j, 0 ≤ v j ∧ v j ≤ 1)
+    (ha : ∀ j, 0 ≤ a j ∧ a j ≤ 1) (hm : HasSum (piece v) 1) :
+    Tendsto (fun n => completed v a n 0) atTop (𝓝 (infiniteQuery v a)) := by
+  have hs : Summable (fun j => piece v j * a j) :=
+    hm.summable.of_nonneg_of_le
+      (fun j => mul_nonneg (piece_nonneg v hv j) (ha j).1)
+      (fun j => mul_le_of_le_one_right (piece_nonneg v hv j) (ha j).2)
+  simpa only [completed, mul_zero, add_zero, infiniteQuery] using hs.hasSum.tendsto_sum_nat
+
+/-!
+**Infinite bracket.** At every depth $`n` the absolute error of the lower completed value for $`F` is at most $`R_n`.
+
+**Proof.** For each $`m\ge n`, put the lower completed value at depth $`m` in the depth-$`n` interval using the truncation theorem. Both inequalities survive the limit because the bounding endpoints are fixed and included. The lower estimate determines the sign of the error. The upper estimate and the fallback identity then bound its magnitude by the interval width.
+-/
+
+theorem infinite_error (v a : ℕ → ℝ) (hv : ∀ j, 0 ≤ v j ∧ v j ≤ 1)
+    (ha : ∀ j, 0 ≤ a j ∧ a j ≤ 1) (hm : HasSum (piece v) 1) (n : ℕ) :
+    |completed v a n 0 - infiniteQuery v a| ≤ residual v n := by
+  have h := query_converges v a hv ha hm
+  have hb := (eventually_ge_atTop n).mono fun m he =>
+    truncation_window v a hv ha he (z := 0) ⟨le_rfl, zero_le_one⟩
+  have hlo := ge_of_tendsto h (hb.mono fun _ hh => hh.1)
+  have hhi := le_of_tendsto h (hb.mono fun _ hh => hh.2)
+  rw [abs_of_nonpos (sub_nonpos.mpr hlo)]
+  linarith [completion_change v a n 1 0]
+
+/-!
+## Infinite atoms in finitely many scenarios
+
+**Decision theorem.** Suppose the posterior is a finite ensemble of countably infinite allocations. Each allocation has total mass one and satisfies the unit bounds above. Under the expected removal hypothesis of Chapter 9, the excess squared loss for using the posterior mean of the depth-$`n` lower approximation instead of the exact mixture mean is at most $`(\rho^n)^2`.
+
+**Proof.** Apply the infinite bracket in each scenario. The prior decision bound takes the residual as its envelope. Its posterior mean is at most $`\rho^n` by the expected removal inequality and induction. No interchange of a limit with an integral over scenarios is needed. A general posterior on an infinite scenario space would require a separate extension.
+-/
+
+theorem infinite_depth_regret {Ω : Type} [Fintype Ω]
+    (p : Ω → ℝ) (hp : ∀ w, 0 ≤ p w) (h1 : ∑ w, p w = 1)
+    (v a : Ω → ℕ → ℝ) (hv : ∀ w j, 0 ≤ v w j ∧ v w j ≤ 1)
+    (ha : ∀ w j, 0 ≤ a w j ∧ a w j ≤ 1)
+    (hm : ∀ w, HasSum (piece (v w)) 1)
+    {ρ : ℝ} (hr : 0 ≤ ρ)
+    (debit : ∀ j, (1 - ρ) * average p (fun w => residual (v w) j) ≤
+      average p (fun w => piece (v w) j)) (n : ℕ) :
+    let F := fun w => infiniteQuery (v w) (a w)
+    let G := fun w => completed (v w) (a w) n 0
+    squareRisk p F (average p G) - squareRisk p F (average p F) ≤ (ρ ^ n)^2 := by
+  exact decision_budget p _ _ (fun w => residual (v w) n) hp h1
+    (fun w => infinite_error (v w) (a w) (hv w) (ha w) (hm w) n)
+    (mean_geometric p h1 v hr debit n)
+
+/-!
 
 ## Research seminar
 

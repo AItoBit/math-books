@@ -30,7 +30,7 @@ This working edition checks the named results at their stated scope. Questions i
 
 ## Two quantities behind one difference
 
-Suppose that a training program reports a completion rate of three fifths among entrants. Among eligible nonparticipants, two fifths passed the same examination. The program director wants to know whether universal enrollment would improve the pass rate relative to keeping everyone out. The observed gap is a fifth. Which additional quantities would settle the director's question?
+Suppose that a training program reports an examination pass rate of three fifths among entrants. Among eligible nonparticipants, two fifths passed the same examination. The program director wants to know whether universal enrollment would improve the pass rate relative to keeping everyone out. The observed gap is a fifth. Which additional quantities would settle the director's question?
 
 Fix the eligible population before recruitment. Write $`A=1` for enrollment and $`A=0` for nonparticipation. For each person specify two potential responses $`Y(1)` and $`Y(0)` under well-defined versions of the two regimes. This description rules out spillovers if the response depends only on one's own enrollment. Consistency means that the recorded response equals $`Y(A)`. These requirements concern the design of the question. Neither can be checked by arithmetic on the two reported rates.
 
@@ -139,6 +139,68 @@ theorem avg_constant {X : Type*} [Fintype X] (w : X → ℝ) (c : ℝ)
   rw [← sum_mul, hw, one_mul]
 
 /-!
+## Deriving a completion table from individual records
+
+The adjustment argument starts with four cell means. Can these means really stand in for the average of individual effects? Index the eligible people in a stratum by a finite set. Let $`h_i` be their population shares and $`A_i` their recorded enrollment indicators. For any response vector $`Y`, let $`T_a(Y)` denote the sum of $`h_iY_i` over the people with recorded action $`a`. These are contributions to a population total. No division by the mass of a group has occurred.
+-/
+
+noncomputable def armTotal {I : Type*} [Fintype I] (h : I → ℝ)
+    (A : I → Bool) (arm : Bool) (Y : I → ℝ) : ℝ :=
+  ∑ i, h i * (if A i = arm then Y i else 0)
+
+/-!
+Every person appears in exactly one arm. Distribute the sum over the two arms and check the two values of the Boolean indicator. Consequently $`T_1(Y)+T_0(Y)=M_h(Y)` for every response vector, including an unobserved potential response.
+-/
+
+theorem partition_records {I : Type*} [Fintype I] (h : I → ℝ)
+    (A : I → Bool) (Y : I → ℝ) :
+    armTotal h A true Y + armTotal h A false Y = avg h Y := by
+  unfold armTotal avg
+  rw [← sum_add_distrib]
+  apply sum_congr rfl
+  intro i _
+  cases A i <;> simp
+
+/-!
+Applying the partition to the constant one proves that if the enrolled share is $`e` then the other share is $`1-e`. The conclusion needs normalization of $`h`. The partition alone did not.
+-/
+
+theorem complement_share {I : Type*} [Fintype I] (h : I → ℝ)
+    (A : I → Bool) (hs : ∑ i, h i = 1) :
+    armTotal h A false (fun _ => 1) = 1 - armTotal h A true (fun _ => 1) := by
+  have hp := partition_records h A (fun _ => 1)
+  rw [avg_constant h 1 hs] at hp
+  linarith
+
+/-!
+Write the two potential responses as $`Y_1,Y_0`. A table represents these responses when its four entries multiplied by their row masses give the corresponding arm totals. This formulation remains meaningful even on an empty row. Subtract the partition for $`Y_0` from that for $`Y_1` and substitute the four totals. The result is exactly the original completion functional.
+-/
+
+theorem individual_effect {I : Type*} [Fintype I] (h : I → ℝ)
+    (A : I → Bool) (Y₁ Y₀ : I → ℝ) (e a b u v : ℝ)
+    (ha : armTotal h A true Y₁ = e*a)
+    (hb : armTotal h A false Y₀ = (1-e)*b)
+    (hu : armTotal h A false Y₁ = (1-e)*u)
+    (hv : armTotal h A true Y₀ = e*v) :
+    avg h (fun i => Y₁ i - Y₀ i) = effect e a b u v := by
+  rw [avg_diff, ← partition_records h A Y₁, ← partition_records h A Y₀,
+    ha, hb, hu, hv]
+  unfold effect
+  ring
+
+/-!
+Consistency equates the recorded response $`Y_i` with the potential response corresponding to $`A_i`. It follows that the observed total in each arm equals the matching potential-response total. At an enrolled record the control contribution vanishes and the treated contribution is factual. At a nonparticipant record their roles interchange.
+-/
+
+theorem factual_totals {I : Type*} [Fintype I] (h : I → ℝ)
+    (A : I → Bool) (Y Y₁ Y₀ : I → ℝ)
+    (hc : ∀ i, Y i = if A i then Y₁ i else Y₀ i) :
+    armTotal h A true Y = armTotal h A true Y₁ ∧
+    armTotal h A false Y = armTotal h A false Y₀ := by
+  constructor <;> unfold armTotal <;> apply sum_congr rfl <;>
+    intro i _ <;> cases hi : A i <;> simp [hc, hi]
+
+/-!
 ## The adjustment formula
 
 Let every symbol of the completion table depend on $`i`. The target effect is $`M_w(D)`. Assume mean exchangeability in every stratum carrying positive target mass. For each such stratum, the previous chapter replaces $`D_i` by $`a_i-b_i`. In the remaining strata multiplication by zero makes both sides vanish. Summing and using linearity proves
@@ -191,6 +253,16 @@ theorem reversal :
     (1/10 : ℝ) * (9/10) + (9/10) * (3/10) <
       (9/10) * (8/10) + (1/10) * (2/10) ∧
     (1/2 : ℝ) * (9/10 - 8/10) + (1/2) * (3/10 - 2/10) = 1/10 := by
+  norm_num
+
+/-!
+For a numerical check, the two pooled values are $`9/25` and $`37/50`. Their difference is $`-19/50`. The following calculation checks all three numbers with exact fractions, independently of the sign comparison.
+-/
+
+theorem reversal_totals :
+    let a : ℝ := 1/10 * (9/10) + 9/10 * (3/10)
+    let b : ℝ := 9/10 * (8/10) + 1/10 * (2/10)
+    a = 9/25 ∧ b = 37/50 ∧ a-b = -19/50 := by
   norm_num
 
 /-!
@@ -350,6 +422,78 @@ theorem threshold_example :
   norm_num [radius, effect]
 
 /-!
+## Sharp sensitivity analysis with bounded outcomes
+
+A budget around a factual response can extend outside the possible outcome range. Represent the intersection by two intervals $`[l,h]` for $`u` and $`[k,j]` for $`v`. For instance, intersecting the first budget with $`[0,1]` replaces its endpoints by $`\max(0,a-r)` and $`\min(1,a+r)`. This follows by separating the two inequalities in the absolute value constraint and then taking the tighter bound on each side.
+-/
+
+theorem intersect_budget (a r u : ℝ) :
+    (0 ≤ u ∧ u ≤ 1 ∧ |u-a| ≤ r) ↔
+      max 0 (a-r) ≤ u ∧ u ≤ min 1 (a+r) := by
+  rw [abs_le, max_le_iff, le_min_iff]
+  constructor
+  · rintro ⟨h₀, h₁, hl, hh⟩
+    exact ⟨⟨h₀, by linarith⟩, h₁, by linarith⟩
+  · rintro ⟨⟨h₀, hl⟩, h₁, hh⟩
+    exact ⟨h₀, h₁, by linarith, by linarith⟩
+
+/-!
+Increasing $`u` or decreasing $`v` can only increase the effect. To compare two completions, subtract their effects and collect terms to get a sum of two nonnegative weighted differences. Thus the adverse pair is $`(l,j)` and the favorable one is $`(h,k)`.
+-/
+
+theorem completion_order (e a b u v u' v' : ℝ) (he : 0 ≤ e) (he' : e ≤ 1)
+    (hu : u ≤ u') (hv : v' ≤ v) :
+    effect e a b u v ≤ effect e a b u' v' := by
+  unfold effect
+  exact add_le_add (mul_le_mul_of_nonneg_left (sub_le_sub_left hv a) he)
+    (mul_le_mul_of_nonneg_left (sub_le_sub_right hu b) (sub_nonneg.mpr he'))
+
+/-!
+For exact attainability, move simultaneously along the two allowed intervals. At fraction $`t` of this journey take $`u=l+t(h-l)` and $`v=k+(1-t)(j-k)`. Expansion gives $`D=L+t(U-L)` where $`L,U` are the effects of the two extremes. When $`L=U` the first corner suffices. Otherwise $`t=(d-L)/(U-L)` realizes the desired value. The proof handles a collapsed interval explicitly.
+-/
+
+theorem sharp_rectangle (e a b l h k j d : ℝ)
+    (he : 0 ≤ e) (he' : e ≤ 1) (hu : l ≤ h) (hv : k ≤ j) :
+    (∃ u v, l ≤ u ∧ u ≤ h ∧ k ≤ v ∧ v ≤ j ∧ effect e a b u v = d) ↔
+      effect e a b l j ≤ d ∧ d ≤ effect e a b h k := by
+  constructor
+  · rintro ⟨u, v, hl, hh, hk, hj, rfl⟩
+    exact ⟨completion_order _ _ _ _ _ _ _ he he' hl hj,
+      completion_order _ _ _ _ _ _ _ he he' hh hk⟩
+  · let L := effect e a b l j
+    let U := effect e a b h k
+    change L ≤ d ∧ d ≤ U → _
+    rintro ⟨hl, hh⟩
+    rcases (hl.trans hh).eq_or_lt with heq | hlt
+    · exact ⟨l, j, le_rfl, hu, hv, le_rfl, hl.antisymm (hh.trans heq.ge)⟩
+    let t := (d-L)/(U-L)
+    have ht : 0 ≤ t := div_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hlt.le)
+    have ht' : t ≤ 1 := (div_le_one (sub_pos.mpr hlt)).mpr (by linarith)
+    have h₁ := mul_nonneg ht (sub_nonneg.mpr hu)
+    have h₂ := mul_nonneg (sub_nonneg.mpr ht') (sub_nonneg.mpr hu)
+    have h₃ := mul_nonneg ht (sub_nonneg.mpr hv)
+    have h₄ := mul_nonneg (sub_nonneg.mpr ht') (sub_nonneg.mpr hv)
+    refine ⟨l + t*(h-l), k + (1-t)*(j-k), by linarith, by linarith,
+      by linarith, by linarith, ?_⟩
+    calc
+      _ = L + t*(U-L) := by unfold L U effect; ring
+      _ = d := by
+        unfold t
+        rw [div_mul_cancel₀ _ (sub_pos.mpr hlt).ne']
+        ring
+
+/-!
+**Solved problem.** Let both groups have equal mass, $`a=9/10`, $`b=1/10`, and let both budgets be $`1/2`. How much of the apparent gain survives? The two clipped intervals are $`[2/5,1]` and $`[0,3/5]`. Applying the rectangle theorem and evaluating the corners gives exactly $`[3/10,9/10]`. Ignoring the outcome ceiling would have allowed an impossible upper gain of $`13/10`.
+-/
+
+theorem clipped_identified_set (d : ℝ) :
+    (∃ u v : ℝ, 2/5 ≤ u ∧ u ≤ 1 ∧ 0 ≤ v ∧ v ≤ 3/5 ∧
+      effect (1/2) (9/10) (1/10) u v = d) ↔ 3/10 ≤ d ∧ d ≤ 9/10 := by
+  rw [sharp_rectangle _ _ _ _ _ _ _ _ (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)]
+  norm_num [effect]
+
+/-!
 A sensitivity budget represents a model of what might have been missing. A sampling interval describes repeated data variation. Holding one fixed while varying the other answers a different question from simultaneously allowing both. The next chapters keep sampling noise outside the model to study the behavior of weighted functionals exactly.
 
 # 5. Inverse weights and the price of clipping
@@ -400,6 +544,43 @@ theorem weighted_recovers {X : Type*} [Fintype X] (w e a b : X → ℝ)
   · simp [hi]
   · rw [inverse_recovers _ _ (h i hi).1,
       inverse_recovers _ _ (sub_pos.mpr (h i hi).2)]
+
+/-!
+## From the observed records to both potential responses
+
+Under mean exchangeability the two arm totals of $`Y_1` are $`ea` and $`(1-e)a`, and those of $`Y_0` are $`eb` and $`(1-e)b`. Under consistency only the first and the last of these four totals are observable. What happens if we divide the two observed totals by their actual arm fractions?
+
+By consistency we may replace each observed total by its factual potential-response total. Positivity permits cancellation of both denominators, giving $`a-b`. The individual-effect theorem and mean identification give exactly that answer for the population contrast. Thus the weighted expression recovers a quantity involving both potential responses for every individual.
+-/
+
+theorem records_identify {I : Type*} [Fintype I] (h : I → ℝ)
+    (A : I → Bool) (Y Y₁ Y₀ : I → ℝ) (e a b : ℝ)
+    (hc : ∀ i, Y i = if A i then Y₁ i else Y₀ i)
+    (he : 0 < e) (he' : e < 1)
+    (ha : armTotal h A true Y₁ = e*a)
+    (hb : armTotal h A false Y₀ = (1-e)*b)
+    (hu : armTotal h A false Y₁ = (1-e)*a)
+    (hv : armTotal h A true Y₀ = e*b) :
+    armTotal h A true Y / e - armTotal h A false Y / (1-e) =
+      avg h (fun i => Y₁ i - Y₀ i) := by
+  obtain ⟨ht, hf⟩ := factual_totals h A Y Y₁ Y₀ hc
+  rw [ht, hf, individual_effect h A Y₁ Y₀ e a b a b ha hb hu hv,
+    mean_identification e a b a b rfl rfl, ha, hb]
+  exact congrArg₂ (· - ·) (inverse_recovers e a he)
+    (inverse_recovers (1-e) b (sub_pos.mpr he'))
+
+/-!
+For stratum summaries there is also a direct equality between the weighted functional and the completed causal effect. Apply cancellation on the support of $`w` and then use standardization in the reverse direction. Positivity and exchangeability appear separately, so an analyst can see exactly which step uses each assumption.
+-/
+
+theorem weighted_identification {X : Type*} [Fintype X] (w e a b u v : X → ℝ)
+    (ho : ∀ i, w i ≠ 0 → 0 < e i ∧ e i < 1)
+    (hu : ∀ i, w i ≠ 0 → u i = a i)
+    (hv : ∀ i, w i ≠ 0 → v i = b i) :
+    avg w (fun i => weightedArm (e i) (e i) (a i) -
+      weightedArm (1-e i) (1-e i) (b i)) =
+      avg w (fun i => effect (e i) (a i) (b i) (u i) (v i)) := by
+  rw [weighted_recovers _ _ _ _ ho, standardized _ _ _ _ _ _ hu hv]
 
 /-!
 A sample analyst would replace the observed contributions by empirical sums and possibly estimate $`e_i`. The identity alone gives no limit law for that procedure. Very small assignment fractions can cause individual observations to carry enormous weights.
@@ -615,6 +796,56 @@ theorem downstream_error (p q m t : ℝ) (l r : History) (hq : q ≠ 0) :
   ring
 
 /-!
+## Propagating error bounds down the entire tree
+
+A useful certificate should also work when neither fitted component is exactly correct. Assign zero error to a terminal response. At an internal node add the magnitude of the local product error to the child bounds multiplied by the magnitudes of their propagation coefficients. This gives a recursively computed radius. The expression uses the true child targets, so applying it with imperfect information requires separate upper bounds for the local errors.
+-/
+
+noncomputable def treeRadius : History → ℝ
+  | .leaf _ => 0
+  | .step p q m t l r =>
+      |(q-p) * (m - mix t (target l) (target r)) / q| +
+        |p/q| * (|t| * treeRadius l + |1-t| * treeRadius r)
+
+def denominators : History → Prop
+  | .leaf _ => True
+  | .step _ q _ _ l r => q ≠ 0 ∧ denominators l ∧ denominators r
+
+/-!
+For a leaf the difference vanishes. For an internal node apply the downstream identity and the triangle inequality. Splitting the mixture once more gives two child errors. Take absolute values of the coefficients before inserting the inductive bounds. The resulting expression is precisely the radius above.
+-/
+
+theorem tree_certificate (h : History) (hd : denominators h) :
+    |score h - target h| ≤ treeRadius h := by
+  induction h with
+  | leaf y => simp [score, target, treeRadius]
+  | step p q m t l r ihl ihr =>
+    rw [denominators] at hd
+    obtain ⟨hq, hl, hr⟩ := hd
+    rw [downstream_error _ _ _ _ _ _ hq, treeRadius]
+    apply (abs_add_le _ _).trans
+    apply add_le_add le_rfl
+    rw [abs_mul]
+    apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+    unfold mix
+    apply (abs_add_le _ _).trans
+    rw [abs_mul, abs_mul]
+    exact add_le_add (mul_le_mul_of_nonneg_left (ihl hl) (abs_nonneg _))
+      (mul_le_mul_of_nonneg_left (ihr hr) (abs_nonneg _))
+
+/-!
+**Solved problem.** Can the two-child compatibility test be weakened at a deterministic transition? If the left branch has full probability, the right score is multiplied by zero. With a correct assignment probability the node returns its left score. The right subtree can then be arbitrary, even if the stronger compatibility condition fails there.
+-/
+
+theorem ignore_unreachable (p m : ℝ) (hp : p ≠ 0) (l r : History)
+    (hl : score l = target l) :
+    score (.step p p m 1 l r) = target (.step p p m 1 l r) := by
+  rw [score, target, hl]
+  simp only [mix, one_mul, sub_self, zero_mul, add_zero]
+  apply (exact_iff _ _ _ _ hp).mpr
+  exact Or.inl rfl
+
+/-!
 ## Two solved trees
 
 At the root let the recommendation probability and its working value both be one half. Set the prediction to zero. With probability one quarter a second decision follows, and otherwise the terminal mean is $`4/5`. At that second decision the actual and fitted probabilities are $`1/3` and $`1/2`, while the two equiprobable terminal means are zero and $`4/5`. Predict $`2/5` there.
@@ -683,7 +914,7 @@ theorem first_stage (a c d : ℝ) :
   ring
 
 /-!
-Subtract the two responses in the same order. The baseline disappears, leaving $`cy_c-dy_d`. This change is the reduced form. The signs must agree with those of the uptake changes, even when treatment effects themselves are negative.
+Subtract the two responses in the same order. The baseline disappears, leaving $`cy_c-dy_d`. This change is the reduced form. The coefficient of each effect is the signed change in uptake. A negative treatment effect reverses the sign of that group’s contribution relative to its change in uptake.
 -/
 
 theorem reduced_form (b c d yc yd : ℝ) :
@@ -849,6 +1080,23 @@ theorem interior_bound (a b x d : ℝ) (hx : 0 ≤ x) (hx' : x ≤ 1)
     linarith [mul_nonneg (sub_nonneg.mpr hd') (sub_nonneg.mpr hx')]
   · apply le_trans _ (le_max_left _ _)
     linarith [mul_le_mul_of_nonneg_right hd hx]
+
+/-!
+## Certifying the maximum on an incomplete identified set
+
+Let $`P(d)` mean that the gain $`d` is attainable. Assume it implies the interval restrictions and holds at both endpoints. Then there exists a feasible gain whose loss equals $`V(x)`, and every feasible gain has loss at most $`V(x)`. To construct the witness, compare the two endpoint losses and select the larger. This proof works even when the set has gaps.
+-/
+
+theorem worst_attained (P : ℝ → Prop) (a b x : ℝ)
+    (ha : 0 < a) (hb : 0 < b) (hx : 0 ≤ x) (hx' : x ≤ 1)
+    (hl : P (-a)) (hu : P b) (hs : ∀ d, P d → -a ≤ d ∧ d ≤ b) :
+    (∃ d, P d ∧ loss x d = worst a b x) ∧
+      (∀ d, P d → loss x d ≤ worst a b x) := by
+  refine ⟨?_, fun d hd => interior_bound a b x d hx hx' (hs d hd).1 (hs d hd).2⟩
+  rw [← endpoint_max a b x ha hb]
+  rcases le_total (loss x (-a)) (loss x b) with h | h
+  · exact ⟨b, hu, (max_eq_right h).symm⟩
+  · exact ⟨-a, hl, (max_eq_left h).symm⟩
 
 /-!
 ## Equalizing the costs of two mistakes

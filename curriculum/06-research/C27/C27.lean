@@ -114,6 +114,33 @@ theorem mean_abs {X : Type*} [Fintype X] (w f : X → ℝ)
   rw [abs_mul, abs_of_nonneg (hw i)]
 
 /-!
+## Why signed quadrature needs a different estimate
+
+**Exercise.** Is positivity really necessary for order preservation? Take a two-point integration rule with weights $`-1,2`. They sum to one. Place unit response on the negative-weight point and zero elsewhere. This response dominates zero pointwise but its reported mean is negative.
+-/
+
+theorem signed_counterexample :
+    let w := fun b : Bool => if b then (-1 : ℝ) else 2
+    let f := fun b : Bool => if b then (1 : ℝ) else 0
+    (∑ i, w i) = 1 ∧ (∀ i, 0 ≤ f i) ∧ mean w f < 0 := by
+  norm_num [mean, Fintype.sum_bool, Bool.forall_bool]
+
+/-!
+For signed weights one can still certify a discrepancy. Combine the means by subtraction, apply the finite triangle inequality, and take absolute values of both factors in each term. If $`r_i` bounds each pointwise error, the resulting certificate is $`\sum_i|w_i|r_i`.
+-/
+
+theorem signed_propagation {X : Type*} [Fintype X] (w f g r : X → ℝ)
+    (h : ∀ i, |f i - g i| ≤ r i) :
+    |mean w f - mean w g| ≤ mean (fun i => |w i|) r := by
+  rw [← mean_sub]
+  unfold mean
+  apply (abs_sum_le_sum_abs _ _).trans
+  apply sum_le_sum
+  intro i _
+  rw [abs_mul]
+  exact mul_le_mul_of_nonneg_left (h i) (abs_nonneg _)
+
+/-!
 ## Solved problem on local error estimates
 
 Suppose the solver returns $`g_x` and certifies $`|f_x-g_x|\le r_x` separately for every scenario. Must the engineer report the largest of all radii? The preceding three arguments give the more discriminating certificate
@@ -233,6 +260,19 @@ theorem range_variance {X : Type*} [Fintype X] (w f : X → ℝ) (a b : ℝ)
   linarith [sq_nonneg (mean w f - (a+b)/2)]
 
 /-!
+## An extremal distribution
+
+**Exercise.** Can a smaller universal factor replace the quarter in the range bound? Assign equal masses to the two endpoints. The mean is their midpoint and both squared deviations equal the proposed bound. In particular a strict improvement fails whenever the endpoints differ.
+-/
+
+theorem range_attained (a b : ℝ) :
+    variance (fun _ : Bool => (1/2 : ℝ)) (fun i => if i then a else b) =
+      (b-a)^2/4 := by
+  simp only [variance, risk, mean, Fintype.sum_bool, Bool.false_eq_true,
+    ↓reduceIte]
+  ring
+
+/-!
 # 3. Thresholds turn small errors into large changes
 
 ## An event is an integrated indicator
@@ -305,6 +345,66 @@ theorem rare_crossing (ε : ℝ) (h : 0 < ε) :
     |ε/2 - (-ε/2)| ≤ ε ∧ 0 ≤ ε/2 ∧ ¬ 0 ≤ -ε/2 := by
   rw [abs_of_pos (by linarith : 0 < ε/2 - (-ε/2))]
   exact ⟨by linarith, by linarith, by linarith⟩
+
+/-!
+The preceding sign calculation also yields the full probability statement. Give the single scenario mass one. The true event contains the entire space and the surrogate event is empty, so their probabilities differ by one.
+-/
+
+theorem crossing_discontinuity (ε : ℝ) (he : 0 < ε) :
+    event (fun _ : Unit => 1) (fun _ => 0 ≤ ε/2) -
+      event (fun _ : Unit => 1) (fun _ => 0 ≤ -ε/2) = 1 := by
+  have h := rare_crossing ε he
+  simp [event, mean, h.2.1, h.2.2]
+
+/-!
+## A certificate from mean square alone
+
+A uniform bound may be expensive to establish. Fix a margin $`r>0`. At a scenario where $`|g-s|>r` and $`|f-g|<r`, both outputs must fall on the same side of the threshold. Consequently the difference of the two indicators in absolute value is bounded by the sum of two indicators. The first records the band $`|g-s|\le r`. The second records $`|f-g|\ge r`. The strict inequalities in the complement keep all ties safe.
+-/
+
+theorem pointwise_crossing (x y s r : ℝ) :
+    |(if s ≤ x then (1 : ℝ) else 0) - (if s ≤ y then 1 else 0)| ≤
+      (if |y-s| ≤ r then 1 else 0) + (if r ≤ |x-y| then 1 else 0) := by
+  by_cases hb : |y-s| ≤ r
+  · simp only [ite_eq_left hb]
+    split_ifs <;> norm_num
+  by_cases he : r ≤ |x-y|
+  · simp only [ite_eq_right hb, ite_eq_left he]
+    split_ifs <;> norm_num
+  obtain ⟨hl, hu⟩ := abs_lt.mp (lt_of_not_ge he)
+  have hi : s ≤ x ↔ s ≤ y := by
+    constructor
+    · intro h
+      by_contra hn
+      exact hb (abs_le.mpr ⟨by linarith, by linarith⟩)
+    · intro h
+      by_contra hn
+      exact hb (abs_le.mpr ⟨by linarith, by linarith⟩)
+  simp [hb, he, hi]
+
+/-!
+Move the absolute value inside the mean and integrate that pointwise inequality. The large-error event is the event that the squared error reaches $`r^2`. Applying Markov's inequality bounds its mass by the mean squared error divided by $`r^2`. The first term uses only the surrogate and can be recomputed for different choices of the margin.
+-/
+
+theorem crossing_mse {X : Type*} [Fintype X] (w f g : X → ℝ) (s r : ℝ)
+    (hw : ∀ i, 0 ≤ w i) (hr : 0 < r) :
+    |event w (fun i => s ≤ f i) - event w (fun i => s ≤ g i)| ≤
+      event w (fun i => |g i - s| ≤ r) + mean w (fun i => (f i-g i)^2)/r^2 := by
+  have he : (fun i => r ≤ |f i-g i|) = (fun i => r^2 ≤ (f i-g i)^2) := by
+    funext i
+    apply propext
+    rw [← sq_abs (f i - g i), sq_le_sq₀ hr.le (abs_nonneg _)]
+  have h : event w (fun i => r ≤ |f i-g i|) ≤
+      mean w (fun i => (f i-g i)^2)/r^2 := by
+    rw [he]
+    exact markov w _ _ hw (fun _ => sq_nonneg _) (sq_pos_of_pos hr)
+  apply le_trans _ (add_le_add le_rfl h)
+  unfold event
+  rw [← mean_sub, ← mean_add]
+  apply (mean_abs _ _ hw).trans
+  apply mean_le _ _ _ hw
+  intro i
+  exact pointwise_crossing (f i) (g i) s r
 
 /-!
 # 4. Certifying a forward solver
@@ -460,6 +560,23 @@ theorem dual_example :
   norm_num [corrected, residual]
 
 /-!
+The preceding arithmetic used two residual coefficients. Their magnitudes can be certified on every real test state. Subtract the approximate primal equation from the load to obtain $`y/5`. Subtract the adjoint contribution from the output to obtain the same linear expression. Finally $`A(y,y)=2|y|^2` supplies the coercivity constant.
+-/
+
+theorem scalar_residuals (y : ℝ) :
+    let A := fun u v : ℝ => 2*u*v
+    let F := fun v : ℝ => 6*v
+    let Q := fun v : ℝ => 5*v
+    A 3 y = F y ∧ A y y = 2*|y|^2 ∧
+      |residual A F (29/10) y| = (1/5)*|y| ∧
+      |Q y - A y (12/5)| = (1/5)*|y| := by
+  dsimp only [residual]
+  rw [sq_abs, show 6*y - 2*(29/10)*y = 1/5*y by ring,
+    show 5*y - 2*y*(12/5) = 1/5*y by ring, abs_mul,
+    abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 1/5)]
+  exact ⟨by ring, by ring, rfl, rfl⟩
+
+/-!
 ## Returning to the ensemble
 
 Let $`f_i` be the exact output and $`g_i` its corrected approximation in scenario $`i`. Separate solver runs may certify different primal residuals $`r_i`, dual residuals $`s_i` and coercivity constants $`\alpha_i`. Once the local product bounds have been established, the first chapter's propagation estimate gives
@@ -471,6 +588,16 @@ theorem output_ensemble {X : Type*} [Fintype X] (w f g r s α : X → ℝ)
     (hw : ∀ i, 0 ≤ w i) (h : ∀ i, |f i - g i| ≤ r i * s i / α i) :
     |mean w f - mean w g| ≤ mean w (fun i => r i * s i / α i) := by
   exact propagate w f g _ hw h
+
+/-!
+**Solved problem.** Why keep the two residual factors paired? On equiprobable scenarios use the same residual sequence $`(0,2)` twice and take the stability constant to be one. The mean product is two, but the product of means is one. Replacing one by the other would understate this certificate by half.
+-/
+
+theorem residual_dependence :
+    let w := fun _ : Bool => (1/2 : ℝ)
+    let r := fun i : Bool => if i then (2 : ℝ) else 0
+    mean w (fun i => r i*r i) = 2 ∧ mean w r * mean w r = 1 := by
+  norm_num [mean, Fintype.sum_bool]
 
 /-!
 The right side keeps all three quantities paired at each scenario. Replacing the mean of products by a product of means would require extra justification. If the hardest scenarios have simultaneously large residuals and small stability constants, that shortcut can conceal precisely the configurations of interest.
@@ -534,7 +661,7 @@ noncomputable def explained {X Y : Type*} [Fintype X] [Fintype Y]
   variance w (fun x => mean (v x) (f x)) / totalVar w v f
 
 /-!
-Assume the total variance is positive and all weights are nonnegative. The numerator is nonnegative by the variance theorem. Every within-row variance is also nonnegative, and taking its outer mean preserves the sign. The partition therefore bounds the numerator by the denominator. Division proves that the explained fraction lies in $`[0,1]`.
+Assume each conditional row is normalized, all weights are nonnegative and the total variance is positive. The numerator is nonnegative by the variance theorem. Every within-row variance is also nonnegative, and taking its outer mean preserves the sign. The partition therefore bounds the numerator by the denominator. Division proves that the explained fraction lies in $`[0,1]`.
 -/
 
 theorem explained_fraction {X Y : Type*} [Fintype X] [Fintype Y]
@@ -559,6 +686,16 @@ theorem interaction :
     let f := fun x y : Bool => if x = y then (1 : ℝ) else -1
     totalVar w (fun _ => w) f = 1 ∧ explained w (fun _ => w) f = 0 := by
   norm_num [totalVar, explained, variance, risk, mean, Fintype.sum_bool]
+
+/-!
+To inspect the interaction directly, fix the first switch and average over the second. Enumerating the two equally likely possibilities gives zero. Then hold the second switch fixed and toggle the first. The output changes to its negative in all four configurations.
+-/
+
+theorem switch_interaction :
+    let w := fun _ : Bool => (1/2 : ℝ)
+    let f := fun x y : Bool => if x = y then (1 : ℝ) else -1
+    (∀ x, mean w (f x) = 0) ∧ (∀ x y, f (!x) y = -f x y) := by
+  norm_num [mean, Fintype.sum_bool, Bool.forall_bool]
 
 /-!
 This example distinguishes prediction from intervention. Observing one switch is useless for predicting a mean before the other switch is known. Changing that same switch at a fixed value of its partner is decisive. A sensitivity report based on conditional means alone can miss interactions of this kind.
@@ -645,6 +782,16 @@ theorem mean_control {X : Type*} [Fintype X] (w f g : X → ℝ) (t : ℝ)
   rw [mean_add, mean_scale, mean_scale, hg, mul_zero, one_mul, add_zero]
 
 /-!
+For a control of arbitrary known mean, subtract its mean before fitting the coefficient. Normalization makes this centered predictor integrate to zero. The preceding theorem then proves unbiasedness of the corrected rule for every fixed coefficient.
+-/
+
+theorem center_control {X : Type*} [Fintype X] (w f g : X → ℝ) (t : ℝ)
+    (hs : ∑ i, w i = 1) :
+    mean w (fun i => 1*f i + (-t)*(g i - mean w g)) = mean w f := by
+  apply mean_control w f (fun i => g i - mean w g) t
+  rw [mean_sub, constant_mean w _ hs, sub_self]
+
+/-!
 ## Solved problem on excessive correction
 
 Let $`f=g` take the values one and negative one with equal probability. A control is perfectly correlated with the output. Is every positive coefficient helpful? Taking $`t=3` returns $`-2f`, whose variance is four while the original variance is one. The correct direction of correction alone is insufficient.
@@ -717,6 +864,31 @@ theorem monte_carlo {X I : Type*} [Fintype X] [Fintype I]
       rw [mean_scale, orthogonal_risk w f h]
       simp only [hv, sum_const, card_univ, nsmul_eq_mul]
       field_simp
+
+/-!
+## A probability guarantee for the full average
+
+Check how a statement about mean square turns into a statement about accuracy. Let each variable denote the error of one draw about a common target. With pairwise orthogonal errors, common second moment $`v`, and $`n` draws, what fraction of complete experiments has absolute average error at least $`r>0`?
+
+Replace the absolute threshold by its squared counterpart, apply Markov's inequality to the square of the average, and substitute the exact Monte Carlo identity. This bounds the event mass by $`(v/n)/r^2`. With normalized scenario weights that mass is the probability of the event. The proof has no asymptotic step.
+-/
+
+theorem monte_carlo_tail {X I : Type*} [Fintype X] [Fintype I]
+    (w : X → ℝ) (f : I → X → ℝ) (v r : ℝ)
+    (hw : ∀ i, 0 ≤ w i) (hr : 0 < r)
+    (h : ∀ i j, i ≠ j → mean w (fun x => f i x * f j x) = 0)
+    (hv : ∀ i, mean w (fun x => (f i x)^2) = v)
+    (hn : (Fintype.card I : ℝ) ≠ 0) :
+    event w (fun x => r ≤ |(∑ i, f i x) / (Fintype.card I : ℝ)|) ≤
+      (v / (Fintype.card I : ℝ)) / r^2 := by
+  let g := fun x => (∑ i, f i x) / (Fintype.card I : ℝ)
+  have he : (fun x => r ≤ |g x|) = (fun x => r^2 ≤ (g x)^2) := by
+    funext x
+    apply propext
+    rw [← sq_abs (g x), sq_le_sq₀ hr.le (abs_nonneg _)]
+  change event w (fun x => r ≤ |g x|) ≤ _
+  rw [he, ← monte_carlo w f v h hv hn]
+  exact markov w (fun x => (g x)^2) _ hw (fun _ => sq_nonneg _) (sq_pos_of_pos hr)
 
 /-!
 ## Solved problem on an error floor
@@ -809,6 +981,31 @@ theorem allocation_example :
     ((4:ℝ)/8 + (1/4)/1) * (1*8 + 4*1) = 9 ∧
     ((4:ℝ)/4 + (1/4)/2) * (1*4 + 4*2) = 27/2 := by
   norm_num
+
+/-!
+**Exercise.** Prove optimality against every positive real allocation with the same work budget, including allocations with fractional sample counts.
+
+**Solution.** For positive counts $`u,v` the product of work and variance exceeds nine by $`(u-8v)^2/(4uv)`. The denominator is positive, and the numerator vanishes precisely when $`u=8v`. Imposing $`u+4v=12` forces the pair $`(8,1)`. Thus the integer solution already minimizes the relaxed problem.
+-/
+
+theorem unique_allocation (u v : ℝ) (hu : 0 < u) (hv : 0 < v)
+    (hw : u + 4*v = 12) :
+    9 ≤ (4/u + (1/4)/v)*(u+4*v) ∧
+      ((4/u + (1/4)/v)*(u+4*v) = 9 ↔ u = 8 ∧ v = 1) := by
+  have hd : 0 < 4*u*v := mul_pos (mul_pos (by norm_num) hu) hv
+  have he : (4/u + (1/4)/v)*(u+4*v) - 9 = (u-8*v)^2 / (4*u*v) := by
+    field_simp
+    ring
+  constructor
+  · rw [← sub_nonneg, he]
+    exact div_nonneg (sq_nonneg _) hd.le
+  · constructor
+    · intro h
+      rw [h, sub_self, eq_comm, div_eq_zero_iff, or_iff_left hd.ne',
+        sq_eq_zero_iff] at he
+      exact ⟨by linarith, by linarith⟩
+    · rintro ⟨rfl, rfl⟩
+      norm_num
 
 /-!
 The lower bound is a design tool given the costs and variances. Estimating them with a pilot run, allocating samples adaptively, or allowing heterogeneous machine costs introduces new sources of uncertainty. A useful research question is how much the product grows when pilot variances are only known within factors.
@@ -934,6 +1131,47 @@ theorem relative_posterior {X : Type*} [Fintype X] (w L K f : X → ℝ)
   apply (post_stability w L K f hw hl hk kn hf).trans
   rw [div_le_iff₀ hl, ← mean_scale]
   exact mean_le _ _ _ hw he
+
+/-!
+## Absolute errors, rare evidence and the support of an update
+
+The relative hypothesis forces agreement on a zero of the reference likelihood. Substitution there gives an absolute discrepancy at most zero, which makes the two likelihood values equal.
+-/
+
+theorem relative_zeros (l k ε : ℝ) (he : |l-k| ≤ ε*l) (hl : l = 0) :
+    k = 0 := by
+  simpa [hl] using he
+
+/-!
+A relative tolerance below one also protects the approximate evidence from vanishing. The pointwise discrepancy gives $`(1-\varepsilon)L_i\le K_i\le(1+\varepsilon)L_i`. Integrate both bounds and use linearity to move the two constants through the mean.
+-/
+
+theorem evidence_interval {X : Type*} [Fintype X] (w L K : X → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (ε : ℝ) (he : ∀ i, |L i-K i| ≤ ε * L i) :
+    (1-ε) * mean w L ≤ mean w K ∧ mean w K ≤ (1+ε) * mean w L := by
+  rw [← mean_scale, ← mean_scale]
+  constructor
+  · apply mean_le _ _ _ hw
+    intro i
+    linarith [(abs_le.mp (he i)).2]
+  · apply mean_le _ _ _ hw
+    intro i
+    linarith [(abs_le.mp (he i)).1]
+
+/-!
+When $`Z_L>0` and $`\varepsilon<1`, the lower evidence bound is positive. The same pointwise lower bound guarantees nonnegativity of $`K` if $`L` is nonnegative. These facts remove two separate assumptions from the posterior perturbation theorem.
+-/
+
+theorem relative_update {X : Type*} [Fintype X] (w L K f : X → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (hl : 0 < mean w L)
+    (hn : ∀ i, 0 ≤ L i) (hf : ∀ i, 0 ≤ f i ∧ f i ≤ 1)
+    (ε : ℝ) (hs : ε < 1) (he : ∀ i, |L i-K i| ≤ ε * L i) :
+    0 < mean w K ∧ |post w L f - post w K f| ≤ ε := by
+  have hk := (mul_pos (sub_pos.mpr hs) hl).trans_le
+    (evidence_interval w L K hw ε he).1
+  refine ⟨hk, relative_posterior w L K f hw hl hk ?_ hf ε he⟩
+  intro i
+  linarith [mul_nonneg (sub_nonneg.mpr hs.le) (hn i), (abs_le.mp (he i)).2]
 
 /-!
 ## Solved problem on a rare observation

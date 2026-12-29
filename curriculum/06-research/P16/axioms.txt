@@ -1,6 +1,6 @@
 Lean 4.36.0 · Mathlib v4.36.0 · P16.lean
-SHA256: cab7f215c1ea4a18d1e6116db5d0c2d68cfb74a85cc33f1aafe76eb0a05d75aa
-Checked declarations: 61
+SHA256: ab585b38d67d477025936ca4d926c798b0d314a4756e38315e370799cfab9ce3
+Checked declarations: 75
 
 'CausalInference.selection_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.mean_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -10,9 +10,14 @@ Checked declarations: 61
 'CausalInference.avg_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.avg_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.avg_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.partition_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.complement_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.individual_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.factual_totals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.standardized' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.confounding_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.reversal_totals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.box_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.completion_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.sharp_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -21,9 +26,15 @@ Checked declarations: 61
 'CausalInference.both_extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.positive_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.threshold_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.intersect_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.completion_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.sharp_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.clipped_identified_set' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.inverse_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.no_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.weighted_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.records_identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.weighted_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.clipping_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.clipped_below' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.clipping_example' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -35,6 +46,8 @@ Checked declarations: 61
 'CausalInference.bound_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.sequential_robustness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.downstream_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.tree_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.ignore_unreachable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.trial_check' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.amplified_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.first_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -49,6 +62,7 @@ Checked declarations: 61
 'CausalInference.tie_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.endpoint_max' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.interior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalInference.worst_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.hedge_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.equalize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CausalInference.minimax_value' depends on axioms: [propext, Classical.choice, Quot.sound]

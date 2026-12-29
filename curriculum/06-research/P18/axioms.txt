@@ -1,6 +1,6 @@
 Lean 4.36.0 · Mathlib v4.36.0 · P18.lean
-SHA256: da1aca795a9616a62e960afd581bdd358ea85b3f1ecb5de8c0e842744da2c84c
-Checked declarations: 35
+SHA256: 176801111c3364ed48376b8f35a0840bd07a8431bb800b16e9236996b3a4d0bf
+Checked declarations: 43
 
 'DistributionFree.upper_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -9,6 +9,7 @@ Checked declarations: 35
 'DistributionFree.monotone_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.strict_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.flat_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributionFree.tied_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.permutation_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.exact_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.loss_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -19,10 +20,12 @@ Checked declarations: 35
 'DistributionFree.rank_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.rank_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.level_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributionFree.adversary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.coarsening' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.miscoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.conformal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributionFree.stratified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.orbit_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.randomization_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -31,9 +34,14 @@ Checked declarations: 35
 'DistributionFree.asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.weighted_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.weighted_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DistributionFree.tied_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DistributionFree.adversary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.random_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.diagonal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DistributionFree.risk_control' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DistributionFree.stratified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributionFree.rounding_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributionFree.erase_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributionFree.conditional_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributionFree.symmetric_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributionFree.refit_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributionFree.robust_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributionFree.binary_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributionFree.smaller_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]

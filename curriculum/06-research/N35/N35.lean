@@ -1408,6 +1408,175 @@ For the forward and backward formulation compare Gomes, Mohr and Souza, [Discret
 
 For the computational role of the saving from deviation, see [Fictitious Play for Mean Field Games](https://proceedings.neurips.cc/paper/2020/hash/995ca733e3657ff9f5f3c823d73371e1-Abstract.html). Compare the algorithm studied there with a simultaneous full response. Which additional hypotheses or estimates would rule out the cycle demonstrated in the two-policy model?
 
+-/
+
+/-!
+# 12. Which part of a trajectory is identified?
+
+## Information lost by dropping the running terms
+
+Two different notions of agreement can be measured in a dynamic game. One compares where players finish. Another compares the whole sequence of laws. If congestion is felt during the journey, two trajectories with identical terminal populations can still face very different charges. The four-bill comparison retains a term for each date. We can now exploit those terms.
+
+**Running estimate.** Assume every running field before the horizon has strong monotonicity constant $`\mu>0` and the terminal field is monotone. For policies with tolerances $`\varepsilon` and $`\delta` from the same initial law, write $`m,n` for their flows. Then
+
+$$`\sum_{k=0}^{T-1}S(m_k,n_k)\leq(\varepsilon+\delta)/\mu.`
+
+**Proof.** Both flows are populations at every date. Apply the strong lower bound to the interaction at each running date and sum. The terminal interaction is nonnegative, so the full interaction bounds this running sum from above. The dynamic comparison bounds that full interaction by the sum of tolerances. Divide by $`\mu`. No assumption about separation of terminal charges was used.
+-/
+
+theorem running_error (ha : Population a) (hP : Dynamic C L G T a P ε)
+    (hQ : Dynamic C L G T a Q δ) (hL : ∀ k < T, Strong (L k) μ)
+    (hG : Monotonicity G) (hμ : 0 < μ) :
+    (∑ k ∈ range T, squared (flow a P k) (flow a Q k)) ≤ (ε + δ) / μ := by
+  rw [le_div_iff₀ hμ, mul_comm, mul_sum]
+  have hr := hG _ _ (flow_population ha hP.1 T) (flow_population ha hQ.1 T)
+  apply le_trans (b := ∑ k ∈ range T, interaction (L k) (flow a P k) (flow a Q k))
+  · exact sum_le_sum fun k hk => hL k (mem_range.mp hk) _ _
+      (flow_population ha hP.1 k) (flow_population ha hQ.1 k)
+  · linarith [dynamic_comparison hP hQ]
+
+/-!
+## Keeping the last date
+
+**Trajectory estimate.** If the terminal field has the same positive lower bound, then
+
+$$`\sum_{k=0}^{T}S(m_k,n_k)\leq(\varepsilon+\delta)/\mu.`
+
+**Proof.** Split the sum into running dates and the last date. Multiply by $`\mu`. Each resulting summand is bounded by the matching interaction, including the terminal summand. Use the dynamic comparison once for the combined sum. Applying two independent estimates instead would spend the error budget twice.
+-/
+
+theorem flow_error (ha : Population a) (hP : Dynamic C L G T a P ε)
+    (hQ : Dynamic C L G T a Q δ) (hL : ∀ k < T, Strong (L k) μ)
+    (hG : Strong G μ) (hμ : 0 < μ) :
+    (∑ k ∈ range (T+1), squared (flow a P k) (flow a Q k)) ≤ (ε + δ) / μ := by
+  rw [sum_range_succ, le_div_iff₀ hμ, mul_comm, mul_add, mul_sum]
+  apply le_trans _ (dynamic_comparison hP hQ)
+  apply add_le_add
+  · exact sum_le_sum fun k hk => hL k (mem_range.mp hk) _ _
+      (flow_population ha hP.1 k) (flow_population ha hQ.1 k)
+  · exact hG _ _ (flow_population ha hP.1 T) (flow_population ha hQ.1 T)
+
+/-!
+**Uniqueness theorem.** Under these strong bounds any two exact equilibria produce the same state law at every date through $`T`.
+
+**Proof.** The trajectory estimate has zero right side. The squared difference at any specified date is nonnegative and bounded above by the sum of all these nonnegative terms. Hence it vanishes, giving equality of the two state laws. The horizon restriction matters since transitions after the terminal date are absent from the objective.
+-/
+
+theorem flow_unique (ha : Population a) (hP : Dynamic C L G T a P 0)
+    (hQ : Dynamic C L G T a Q 0) (hL : ∀ k < T, Strong (L k) μ)
+    (hG : Strong G μ) (hμ : 0 < μ) (k : ℕ) (hk : k ≤ T) :
+    flow a P k = flow a Q k := by
+  have hu := flow_error ha hP hQ hL hG hμ
+  simp only [add_zero, zero_div] at hu
+  have h := single_le_sum
+    (f := fun j => squared (flow a P j) (flow a Q j))
+    (fun j _ => squared_nonneg _ _) (mem_range.mpr (Nat.lt_succ_of_le hk))
+  exact squared_zero.mp (le_antisymm (h.trans hu) (squared_nonneg _ _))
+
+/-!
+**Exercise.** In the fair two-state game could an exact equilibrium concentrate the crowd in one state temporarily and restore balance just before the terminal date?
+
+**Solution.** Every running and terminal field has coefficient one. Compare any equilibrium with reset using the uniqueness theorem. Reset gives the fair law at each date. Hence every exact equilibrium does so too, including at intermediate dates.
+-/
+
+theorem fair_all_dates {Q : ℕ → Bool → Bool → ℝ}
+    (hQ : Dynamic (fun _ _ _ => 0) (fun _ => binaryField 0)
+      (binaryField 0) T fair Q 0) (k : ℕ) (hk : k ≤ T) :
+    flow fair Q k = fair :=
+  (flow_unique fair_population hQ (fair_dynamic T) (fun _ _ => binary_strong 0)
+    (binary_strong 0) zero_lt_one k hk).trans (reset_flow k)
+
+/-!
+# 13. Observationally identical policies
+
+## Comparing transitions instead of marginals
+
+The uniqueness theorem concerns single-date distributions. Can the transition policy be reconstructed from the complete sequence of those distributions? Consider a second policy called stay. From either state it puts all next-state probability on that same state. Reset, in contrast, discards the current state before drawing again.
+-/
+
+def stay : ℕ → Bool → Bool → ℝ := fun _ i => purePolicy i
+
+/-!
+**Lemma.** Stay is stochastic.
+
+**Proof.** Every transition row is the pure probability at the present state.
+-/
+
+theorem stay_valid : Stochastic stay := fun _ i => pure_population i
+
+/-!
+**Lemma.** The fair initial law remains fair under stay.
+
+**Proof.** At time zero the assertion is the initial condition. If the two states have equal mass at time $`k`, each receives exactly its own mass and no mass from the other state. The two masses at time $`k+1` are again one half. Induction gives the claim at every date.
+-/
+
+theorem stay_flow (k : ℕ) : flow fair stay k = fair := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [flow, ih]
+    funext i
+    cases i <;> simp [occupancy, stay, purePolicy, fair]
+
+/-!
+## Cost of an arbitrary deviation
+
+**Frozen environment lemma.** In the constant fair environment, every stochastic policy from the fair law costs $`(T+1)/2`.
+
+**Proof.** Both state charges equal one half at every running date. The deviating player's actual law at that date may differ from the fair law, but it has unit mass by forward propagation. Its average charge is therefore one half. Every private move costs zero. Add the $`T` running halves and one further half for the terminal charge. The distinction between the test law and the frozen environment is essential to this computation.
+-/
+
+theorem fair_cost_invariant {P : ℕ → Bool → Bool → ℝ} (hP : Stochastic P)
+    (T : ℕ) :
+    journey (fun _ _ _ => 0) (fun _ => binaryField 0) (binaryField 0)
+      T (fun _ => fair) fair P = (T + 1 : ℝ)/2 := by
+  have he : binaryField 0 fair = (fun _ => (1/2 : ℝ)) := by
+    funext i
+    simp [binaryField, fair]
+  have hs : ∀ k, stage (fun _ _ _ => 0) (fun _ => binaryField 0)
+      (fun _ => fair) fair P k = 1/2 := by
+    intro k
+    unfold stage
+    simp only [he, bill_constant (flow_population fair_population hP k)]
+    simp [expenses, bill]
+  unfold journey
+  simp only [hs, he, bill_constant (flow_population fair_population hP T)]
+  norm_num
+  ring
+
+/-!
+**Sufficient condition.** Every stochastic policy generating the fair law at every date is an equilibrium for any finite horizon in this game.
+
+**Proof.** Replace its charge flow by the constant fair environment. The frozen environment lemma gives exactly the same bill for the proposed policy and each deviation. Thus the zero tolerance comparison holds.
+-/
+
+theorem fair_criterion {P : ℕ → Bool → Bool → ℝ} (hP : Stochastic P)
+    (hf : ∀ k, flow fair P k = fair) (T : ℕ) :
+    Dynamic (fun _ _ _ => 0) (fun _ => binaryField 0)
+      (binaryField 0) T fair P 0 := by
+  refine ⟨hP, fun Q hQ => ?_⟩
+  rw [show flow fair P = (fun _ => fair) from funext hf,
+    fair_cost_invariant hP, fair_cost_invariant hQ, add_zero]
+
+/-!
+**Exercise.** Give two equilibrium policies with identical flows but different transition probabilities at a state carrying positive mass. Explain why this can happen despite strong monotonicity.
+
+**Solution.** Stay satisfies the preceding sufficient condition, and reset is already known to be an equilibrium. Their flows agree at every date. At true, the probability of returning to true is one under stay and one half under reset. The state itself has mass one half. This distinction occurs on an occupied state whenever the horizon permits a transition. Strong monotonicity separates the distributions entering the charges. The two policies produce identical arguments for every charge, so there is no contradiction.
+-/
+
+theorem distinct_dynamic (T : ℕ) :
+    Dynamic (fun _ _ _ => 0) (fun _ => binaryField 0) (binaryField 0)
+      T fair stay 0 ∧
+    Dynamic (fun _ _ _ => 0) (fun _ => binaryField 0) (binaryField 0)
+      T fair reset 0 ∧
+    (∀ k, flow fair stay k = flow fair reset k) ∧
+    (∀ k, stay k true true ≠ reset k true true) := by
+  refine ⟨fair_criterion stay_valid stay_flow T, fair_dynamic T,
+    fun k => (stay_flow k).trans (reset_flow k).symm, ?_⟩
+  intro k
+  norm_num [stay, reset, fair, purePolicy]
+
+/-!
 ## Research seminar and further reading
 
 Read [Probabilistic approach to finite state mean field games](https://arxiv.org/abs/1704.00984). Contrast a best response to a frozen population flow with consistency of the flow that the responses generate. Which estimates would still be needed to justify a limit of many interacting players?

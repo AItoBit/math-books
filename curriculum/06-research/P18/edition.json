@@ -3,17 +3,17 @@
   "title": "Distribution-Free Inference",
   "subtitle": "Ranks, randomization and conformal risk",
   "status": "draft",
-  "pdf_pages": 32,
+  "pdf_pages": 38,
   "target_pdf_pages": 350,
-  "chapters": 8,
-  "checked_declarations": 35,
+  "chapters": 9,
+  "checked_declarations": 43,
   "prerequisites": [
     "P7"
   ],
   "sha256": {
-    "P18.html": "7dc3874c5b07941864d6b4f52f6085124b0c10a497a7947dbfa277980b0fae24",
-    "P18.lean": "da1aca795a9616a62e960afd581bdd358ea85b3f1ecb5de8c0e842744da2c84c",
-    "P18.epub": "32fa6bfb55455dbe2519484dde57b8310c8d1d32d39ecac142599a1ff2ed5957",
-    "P18.pdf": "c995b0014ee5ef429e0967e499f49950ad57b0648a934e4f023e480f4f589325"
+    "P18.html": "e80301f2f1ba78677d0cc138927093324d578394b8e46e9fba2c2a7e639a9584",
+    "P18.lean": "176801111c3364ed48376b8f35a0840bd07a8431bb800b16e9236996b3a4d0bf",
+    "P18.epub": "3e9ad11ebc0ea8e199f1dc6e8562b7266ec09f994d6f79c3eb207a97ec50885e",
+    "P18.pdf": "cf423cbb063e6692b2b7db0d0041b1d0046074337eba02e4cac4f59a46b5f6ca"
   }
 }

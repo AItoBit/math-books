@@ -57,6 +57,18 @@ class ResearchTests(unittest.TestCase):
                     name = f"{code}.{ext}"
                     self.assertEqual((guide / name).read_bytes(), (ROOT / research.FOLDER / code / name).read_bytes())
                 full = (guide / f"{code}.lean").read_text()
+                if code in "N21 P16 P18 P17 C30 C27 C35 N35 C34".split():
+                    guide_html = (guide / "index.html").read_text(encoding="utf-8")
+                    proof_links = re.findall(rf'href="{code}\.html#d(\d+)"><code>(.*?)</code>', guide_html)
+                    self.assertEqual(len(proof_links), book["proofs"], code)
+                    standalone = (guide / f"{code}.html").read_text(encoding="utf-8")
+                    blocks = dict(re.findall(r'<pre id="d(\d+)"><code>(.*?)</code></pre>', standalone, re.S))
+                    names = []
+                    for identifier, name in proof_links:
+                        self.assertIn(" " + name, blocks[identifier])
+                        names.append(html.unescape(name))
+                    self.assertEqual(names, sorted(re.findall(r"^(?:theorem|lemma) ([\w'.]+)", full, re.M),
+                                                   key=str.casefold))
                 expected = [s.strip("\n") for s in re.split(r"/-!.*?-/", full, flags=re.S) if s.strip()]
                 pages = [guide] + [guide / str(i+1) for i in range(len(book["chapters"]))]
                 listings = [html.unescape(raw) for page in pages

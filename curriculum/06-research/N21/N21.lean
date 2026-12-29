@@ -1008,6 +1008,450 @@ theorem regret_sharp {ε : ℝ} (hε : 0 ≤ ε) :
 /-!
 The example uses a tie at the old prices. A claim for unique optimizers, or for a particular rule that selects an optimizer, would require a separate analysis. Certification of the objective value by itself contains no tie-breaking policy.
 
+-/
+
+/-!
+# 9. The missing direction of duality
+
+## Choosing one price
+
+Given an optimal table, can we always find prices tight on its support? We construct them by eliminating one unknown at a time. The proof handles zero masses directly. Its first ingredient concerns a single real number.
+
+**Interval lemma.** Consider finitely many inequalities $`t b_i\leq g_i`. Suppose $`g_i\geq0` whenever $`b_i=0`. Suppose each pair with $`b_i<0<b_j` satisfies
+
+$$`b_jg_i+(-b_i)g_j\geq0.`
+
+Then one real $`t` satisfies all the inequalities.
+
+**Proof.** Negative coefficients give lower bounds $`g_i/b_i` and positive ones give upper bounds $`g_j/b_j`. Every lower bound is at most every upper bound. Clearing denominators in this comparison reverses the sign once and gives precisely the assumed pair inequality. If lower bounds occur, choose the largest. If only upper bounds occur, take the smallest. If neither occurs, use zero. The zero coefficients impose no further restriction by hypothesis.
+-/
+
+theorem slope_choice {I : Type*} (D : Finset I) (b g : I → ℝ)
+    (hz : ∀ i ∈ D, b i = 0 → 0 ≤ g i)
+    (hc : ∀ i ∈ D, ∀ j ∈ D, b i < 0 → 0 < b j →
+      0 ≤ b j * g i + (-b i) * g j) :
+    ∃ t : ℝ, ∀ i ∈ D, t * b i ≤ g i := by
+  classical
+  let lo := D.filter (fun i => b i < 0)
+  let hi := D.filter (fun i => 0 < b i)
+  let r := fun i => g i / b i
+  have hcross : ∀ i ∈ lo, ∀ j ∈ hi, r i ≤ r j := by
+    intro i hi' j hj'
+    obtain ⟨hiD, hbi⟩ := mem_filter.mp hi'
+    obtain ⟨hjD, hbj⟩ := mem_filter.mp hj'
+    have he := hc i hiD j hjD hbi hbj
+    unfold r
+    rw [div_le_iff_of_neg hbi, div_mul_eq_mul_div, div_le_iff₀ hbj]
+    linarith
+  have ht : ∃ t : ℝ, (∀ i ∈ lo, r i ≤ t) ∧ (∀ j ∈ hi, t ≤ r j) := by
+    by_cases hl : lo.Nonempty
+    · obtain ⟨i, h, hm⟩ := exists_max_image lo r hl
+      exact ⟨r i, hm, hcross i h⟩
+    · by_cases hu : hi.Nonempty
+      · obtain ⟨j, _, hm⟩ := exists_min_image hi r hu
+        exact ⟨r j, fun i h => (hl ⟨i, h⟩).elim, hm⟩
+      · exact ⟨0, fun i h => (hl ⟨i, h⟩).elim, fun j h => (hu ⟨j, h⟩).elim⟩
+  obtain ⟨t, hl, hu⟩ := ht
+  refine ⟨t, fun i hiD => ?_⟩
+  rcases lt_trichotomy (b i) 0 with h | h | h
+  · exact (div_le_iff_of_neg h).mp (hl i (mem_filter.mpr ⟨hiD, h⟩))
+  · rw [h, mul_zero]
+    exact hz i hiD h
+  · exact (le_div_iff₀ h).mp (hu i (mem_filter.mpr ⟨hiD, h⟩))
+
+/-!
+## Feasible directions
+
+A table of signed increments $`w` is tangent at $`p` here when $`w_{ij}\geq0` wherever $`p_{ij}=0`. We record conservation separately. The balance vector $`B(w)` consists of all row and column sums. A disjoint union distinguishes a source from a destination even when they have the same label. Write $`s w+t z` for entrywise combination.
+-/
+
+def Tangent {I J : Type*} (p w : I → J → ℝ) : Prop :=
+  ∀ i j, p i j = 0 → 0 ≤ w i j
+
+def balance (w : X → Y → ℝ) : X ⊕ Y → ℝ
+  | .inl i => ∑ j, w i j
+  | .inr j => ∑ i, w i j
+
+def combine {I J : Type*} (s t : ℝ) (w z : I → J → ℝ) (i : I) (j : J) : ℝ :=
+  s * w i j + t * z i j
+
+/-!
+**Lemma.** The tangent condition is closed under nonnegative combinations. Balance and cost are linear under arbitrary real combinations.
+
+**Proof.** At a zero entry of $`p` both increments are nonnegative. Multiply by their nonnegative coefficients and add. For the balance identities, distribute the sum in the relevant row or column and extract both coefficients. For the cost, distribute multiplication by each route price and apply the same sum calculation twice.
+-/
+
+theorem tangent_combine {I J : Type*} {p w z : I → J → ℝ}
+    (hw : Tangent p w) (hz : Tangent p z) {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) :
+    Tangent p (combine s t w z) :=
+  fun i j h => add_nonneg (mul_nonneg hs (hw i j h)) (mul_nonneg ht (hz i j h))
+
+theorem balance_combine (w z : X → Y → ℝ) (s t : ℝ) (k : X ⊕ Y) :
+    balance (combine s t w z) k = s * balance w k + t * balance z k := by
+  cases k <;> simp only [balance, combine, sum_add_distrib, mul_sum]
+
+theorem cost_combine (c w z : X → Y → ℝ) (s t : ℝ) :
+    cost c (combine s t w z) = s * cost c w + t * cost c z := by
+  simp only [cost, combine, add_mul, mul_assoc, sum_add_distrib, mul_sum]
+
+/-!
+**Necessary condition.** If $`p` is optimal and $`w` is tangent with $`B(w)=0`, then $`C_c(w)\geq0`.
+
+**Proof.** For a nonempty table choose $`M` at least one and at least $`-w_{ij}/p_{ij}` at every positive entry. Finiteness guarantees such a choice. Ratios at zero denominators in the formal maximum evaluate to zero and are ignored in the estimate.
+
+Form $`q=p+w/M`. At a positive entry the bound on $`M` implies $`M p_{ij}+w_{ij}\geq0`, so $`q_{ij}\geq0`. At a zero entry tangency alone suffices. Its balances equal those of $`p` because $`w` has zero balances. Optimality and linearity give $`C_c(p)\leq C_c(p)+C_c(w)/M`. Subtract and multiply by $`M>0`. If the table has no cells, the increment bill is the empty sum.
+-/
+
+theorem tangent_nonneg (hp : Optimal a b c p) {w : X → Y → ℝ}
+    (hw : Tangent p w) (hb : ∀ k, balance w k = 0) :
+    0 ≤ cost c w := by
+  classical
+  by_cases h : (univ : Finset (X × Y)).Nonempty
+  · obtain ⟨z, _, hz⟩ := exists_max_image univ
+      (fun y : X × Y => -w y.1 y.2 / p y.1 y.2) h
+    let M := max 1 (-w z.1 z.2 / p z.1 z.2)
+    have hM : 0 < M := zero_lt_one.trans_le (le_max_left _ _)
+    have hq : Plan a b (combine 1 M⁻¹ p w) := by
+      refine ⟨fun i j => ?_, fun i => ?_, fun j => ?_⟩
+      · rw [combine, one_mul]
+        rcases (hp.1.1 i j).eq_or_lt with h0 | h0
+        · exact add_nonneg (hp.1.1 i j) (mul_nonneg (inv_pos.mpr hM).le (hw i j h0.symm))
+        · have hu : -w i j / p i j ≤ M :=
+            (hz (i,j) (mem_univ _)).trans (le_max_right _ _)
+          rw [div_le_iff₀ h0] at hu
+          apply nonneg_of_mul_nonneg_right _ hM
+          rw [mul_add, ← mul_assoc, mul_inv_cancel₀ hM.ne']
+          linarith
+      · change balance (combine 1 M⁻¹ p w) (.inl i) = a i
+        rw [balance_combine, hb, mul_zero, add_zero, one_mul]
+        exact hp.1.2.1 i
+      · change balance (combine 1 M⁻¹ p w) (.inr j) = b j
+        rw [balance_combine, hb, mul_zero, add_zero, one_mul]
+        exact hp.1.2.2 j
+    have hle := hp.2 _ hq
+    rw [cost_combine, one_mul] at hle
+    exact nonneg_of_mul_nonneg_right (by linarith : 0 ≤ M⁻¹ * cost c w) (inv_pos.mpr hM)
+  · have h0 : ∀ i j, w i j = 0 := fun i j => (h ⟨(i,j), mem_univ _⟩).elim
+    simp [cost, h0]
+
+/-!
+# 10. Eliminating the balance constraints
+
+## What a price change buys
+
+Collect both sets of prices into one vector $`u` on the disjoint union. The reduced bill $`R_u(w)` uses the price table $`c_{ij}-u_i-u_j`, with the first price indexed by a source and the second by a destination. This is defined even on signed increments changing the margins.
+-/
+
+def reduced (c : X → Y → ℝ) (u : X ⊕ Y → ℝ) (w : X → Y → ℝ) : ℝ :=
+  cost (fun i j => c i j - (u (.inl i) + u (.inr j))) w
+
+/-!
+**Price update.** Increasing price $`u_k` by $`t` changes $`R_u(w)` by $`-tB(w)_k`.
+
+**Proof.** For a source only its row receives the subtraction of $`t`. The change in the bill is minus $`t` times the sum in that row. For a destination exchange the two sums and perform the same calculation on its column.
+-/
+
+theorem change_price [DecidableEq X] [DecidableEq Y]
+    (c w : X → Y → ℝ) (u : X ⊕ Y → ℝ) (k : X ⊕ Y) (t : ℝ) :
+    reduced c (fun l => u l + if l = k then t else 0) w =
+      reduced c u w - t * balance w k := by
+  cases k with
+  | inl i =>
+    have he : ∀ x y, c x y -
+        ((u (.inl x) + (if Sum.inl (β := Y) x = .inl i then t else 0)) +
+          (u (.inr y) + (if Sum.inr (α := X) y = .inl i then t else 0))) =
+        c x y - (u (.inl x) + u (.inr y)) - (if x = i then t else 0) := by
+      intro x y
+      simp
+      ring
+    unfold reduced cost
+    simp only [he, mul_sub, sum_sub_distrib]
+    congr 1
+    simp [balance, mul_comm, mul_sum]
+  | inr j =>
+    have he : ∀ x y, c x y -
+        ((u (.inl x) + (if Sum.inl (β := Y) x = .inr j then t else 0)) +
+          (u (.inr y) + (if Sum.inr (α := X) y = .inr j then t else 0))) =
+        c x y - (u (.inl x) + u (.inr y)) - (if y = j then t else 0) := by
+      intro x y
+      simp
+      ring
+    unfold reduced cost
+    simp only [he, mul_sub, sum_sub_distrib]
+    congr 1
+    rw [sum_comm]
+    simp [balance, mul_comm, mul_sum]
+
+
+/-!
+## The induction that constructs prices
+
+**Elimination theorem.** Fix an optimal table $`p`, a finite set of coordinates $`S`, and a finite family $`D` of tangent increments balanced outside $`S`. There are endpoint prices $`u` such that $`R_u(w)\geq0` for every $`w\in D`.
+
+**Proof.** Induct on $`S`, keeping the family arbitrary. When $`S` is empty every increment is balanced. Choose zero prices and use the necessary condition for optimality.
+
+For the step write the coordinate set as $`S\cup\{k\}` with $`k` new. Put $`b(w)=B(w)_k`. Keep the members of $`D` with $`b(w)=0`. For each pair $`x,y` with $`b(x)<0<b(y)` add the increment
+
+$$`z=b(y)x+(-b(x))y.`
+
+Both coefficients are positive, hence $`z` is tangent. Its balance at $`k` vanishes because the two products cancel. All coordinates outside the original set remain balanced by linearity. The resulting finite family is balanced outside $`S`.
+
+Apply the induction hypothesis to this new family and call the resulting prices $`u`. Write $`g(w)=R_u(w)`. The retained increments give $`g(w)\geq0` when $`b(w)=0`. Each pair gives $`0\leq R_u(z)=b(y)g(x)+(-b(x))g(y)`. These are precisely the hypotheses of the interval lemma. Take its $`t` and increase price $`k` by $`t`. By the price update the new bill on every original increment is $`g(w)-tb(w)\geq0`. This is why the induction had to accept a changing family.
+
+The number of pairs formed in one elimination step may be large. The proof offers no guarantee of efficiency on large networks.
+-/
+
+theorem eliminate_prices (hp : Optimal a b c p) (S : Finset (X ⊕ Y))
+    (D : Finset (X → Y → ℝ)) (ht : ∀ w ∈ D, Tangent p w)
+    (hb : ∀ w ∈ D, ∀ k ∉ S, balance w k = 0) :
+    ∃ u : X ⊕ Y → ℝ, ∀ w ∈ D, 0 ≤ reduced c u w := by
+  classical
+  induction S using Finset.induction_on generalizing D with
+  | empty =>
+    refine ⟨fun _ => 0, fun w hw => ?_⟩
+    simpa [reduced] using tangent_nonneg hp (ht w hw) (fun k => hb w hw k (by simp))
+  | @insert k S hk ih =>
+    let b₀ := fun w : X → Y → ℝ => balance w k
+    let Z₀ := D.filter (fun w => b₀ w = 0)
+    let L := D.filter (fun w => b₀ w < 0)
+    let H := D.filter (fun w => 0 < b₀ w)
+    let pair := fun v : (X → Y → ℝ) × (X → Y → ℝ) =>
+      combine (b₀ v.2) (-b₀ v.1) v.1 v.2
+    let E := Z₀ ∪ (L ×ˢ H).image pair
+    have ht' : ∀ w ∈ E, Tangent p w := by
+      intro w hw
+      rcases mem_union.mp hw with hz | he
+      · exact ht w (mem_filter.mp hz).1
+      · obtain ⟨⟨x,y⟩, hxy, rfl⟩ := mem_image.mp he
+        obtain ⟨hx, hy⟩ := mem_product.mp hxy
+        obtain ⟨hxD, hx'⟩ := mem_filter.mp hx
+        obtain ⟨hyD, hy'⟩ := mem_filter.mp hy
+        exact tangent_combine (ht x hxD) (ht y hyD) hy'.le (neg_nonneg.mpr hx'.le)
+    have hb' : ∀ w ∈ E, ∀ l ∉ S, balance w l = 0 := by
+      intro w hw l hl
+      rcases mem_union.mp hw with hz | he
+      · obtain ⟨hwD, hw'⟩ := mem_filter.mp hz
+        by_cases heq : l = k
+        · subst l
+          exact hw'
+        · exact hb w hwD l (by simp [heq, hl])
+      · obtain ⟨⟨x,y⟩, hxy, rfl⟩ := mem_image.mp he
+        obtain ⟨hx, hy⟩ := mem_product.mp hxy
+        change balance (combine (b₀ y) (-b₀ x) x y) l = 0
+        rw [balance_combine]
+        by_cases heq : l = k
+        · subst l
+          unfold b₀
+          ring
+        · have hls : l ∉ insert k S := by simp [heq, hl]
+          rw [hb x (mem_filter.mp hx).1 l hls, hb y (mem_filter.mp hy).1 l hls]
+          ring
+    obtain ⟨u, hu⟩ := ih E ht' hb'
+    have hz : ∀ w ∈ D, b₀ w = 0 → 0 ≤ reduced c u w :=
+      fun w hw h => hu w (mem_union_left _ (mem_filter.mpr ⟨hw, h⟩))
+    have hc : ∀ x ∈ D, ∀ y ∈ D, b₀ x < 0 → 0 < b₀ y →
+        0 ≤ b₀ y * reduced c u x + (-b₀ x) * reduced c u y := by
+      intro x hx y hy hx' hy'
+      have hxy : (x,y) ∈ L ×ˢ H :=
+        mem_product.mpr ⟨mem_filter.mpr ⟨hx, hx'⟩, mem_filter.mpr ⟨hy, hy'⟩⟩
+      have hv := hu _ (mem_union_right _ (mem_image_of_mem pair hxy))
+      simpa only [reduced, pair, cost_combine] using hv
+    obtain ⟨t, h⟩ := slope_choice D b₀ (reduced c u) hz hc
+    refine ⟨fun l => u l + if l = k then t else 0, fun w hw => ?_⟩
+    rw [change_price]
+    exact sub_nonneg.mpr (h w hw)
+
+/-!
+## Testing one cell in both directions
+
+A pulse of size $`t` at $`(i,j)` is the increment that is zero everywhere else.
+-/
+
+def pulse {I J : Type*} [DecidableEq I] [DecidableEq J]
+    (i : I) (j : J) (t : ℝ) (x : I) (y : J) : ℝ :=
+  if x = i then if y = j then t else 0 else 0
+
+/-!
+**Lemma.** A pulse is tangent if its size is nonnegative whenever the selected cell is empty. Its bill is $`t c_{ij}`.
+
+**Proof.** Off the chosen cell tangency follows from $`0\geq0`. At the selected cell it is the stated sign condition. All terms of the bill vanish except the selected one, which contributes the claimed product.
+-/
+
+theorem pulse_tangent {I J : Type*} [DecidableEq I] [DecidableEq J]
+    {p : I → J → ℝ} (i : I) (j : J) (t : ℝ) (h : p i j = 0 → 0 ≤ t) :
+    Tangent p (pulse i j t) := by
+  intro x y hxy
+  unfold pulse
+  split
+  · next hx =>
+      split
+      · next hy =>
+          subst x
+          subst y
+          exact h hxy
+      · exact le_rfl
+  · exact le_rfl
+
+theorem pulse_cost [DecidableEq X] [DecidableEq Y]
+    (i : X) (j : Y) (t : ℝ) (c : X → Y → ℝ) :
+    cost c (pulse i j t) = t * c i j := by
+  simp [cost, pulse, ite_mul]
+
+/-!
+**Theorem.** Every optimal table admits feasible prices tight on every used route.
+
+**Proof.** Take all coordinates in the elimination theorem. Include a unit pulse at every cell and a negative unit pulse at every used cell. All are tangent. Nonnegativity of the reduced bill on each positive pulse gives $`u_i+v_j\leq c_{ij}`. At a used cell the negative pulse gives the reverse inequality. The same price pair works simultaneously on every route.
+-/
+
+theorem tight_prices (hp : Optimal a b c p) :
+    ∃ u : X → ℝ, ∃ v : Y → ℝ, Feasible c u v ∧
+      ∀ i j, p i j ≠ 0 → c i j = u i + v j := by
+  classical
+  let E := (univ : Finset (X × Y))
+  let A := fun z : X × Y => pulse z.1 z.2 1
+  let B := fun z : X × Y => pulse z.1 z.2 (-1)
+  let U := E.filter (fun z => p z.1 z.2 ≠ 0)
+  let D := (E.image A) ∪ (U.image B)
+  have ht : ∀ w ∈ D, Tangent p w := by
+    intro w hw
+    rcases mem_union.mp hw with h | h
+    · obtain ⟨z, _, rfl⟩ := mem_image.mp h
+      exact pulse_tangent _ _ _ (fun _ => zero_le_one)
+    · obtain ⟨z, hz, rfl⟩ := mem_image.mp h
+      exact pulse_tangent _ _ _ (fun e => ((mem_filter.mp hz).2 e).elim)
+  obtain ⟨u, hu⟩ := eliminate_prices hp univ D ht (by simp)
+  have hle : ∀ i j, u (.inl i) + u (.inr j) ≤ c i j := by
+    intro i j
+    have h := hu _ (mem_union_left _ (mem_image_of_mem A (mem_univ (i,j))))
+    simpa only [A, reduced, pulse_cost, one_mul, sub_nonneg] using h
+  refine ⟨fun i => u (.inl i), fun j => u (.inr j), hle, ?_⟩
+  intro i j hij
+  have hz : (i,j) ∈ U := mem_filter.mpr ⟨mem_univ _, hij⟩
+  have h := hu _ (mem_union_right _ (mem_image_of_mem B hz))
+  simp only [B, reduced, pulse_cost, neg_one_mul] at h
+  linarith [hle i j]
+
+/-!
+## Dual attainment
+
+**Finite strong duality.** For any two finite laws the maximum feasible revenue equals the minimum bill, and both extrema are attained.
+
+**Proof.** Choose a primal optimizer by compactness. Obtain tight prices from the preceding construction. By complementary slackness their revenue equals the optimal bill, hence the transport value. Every other feasible price pair has revenue at most this bill by weak duality.
+-/
+
+theorem finite_strong_duality (ha : Law a) (hb : Law b) (c : X → Y → ℝ) :
+    ∃ u : X → ℝ, ∃ v : Y → ℝ, Feasible c u v ∧
+      dual a b u v = transport c a b ∧
+      ∀ x y, Feasible c x y → dual a b x y ≤ dual a b u v := by
+  obtain ⟨p, hp⟩ := optimal_exists ha hb c
+  obtain ⟨u, v, hf, ht⟩ := tight_prices hp
+  have he := (slackness hp.1 hf).mpr ht
+  refine ⟨u, v, hf, he.symm.trans (transport_eq hp).symm, fun x y h => ?_⟩
+  exact (weak_duality hp.1 h).trans_eq he
+
+/-!
+**Exercise.** Drop the unit mass condition but keep a particular feasible table. Characterize its optimality by a finite list of price checks.
+
+**Solution.** A feasible pair of prices tight on every used cell suffices by the certificate theorem. Conversely the tangent argument needs only feasibility and optimality of this table. Apply it to get tight prices without invoking any probability normalization. A zero margin does not require deleting a site before the argument.
+-/
+
+theorem optimal_iff_prices (hp : Plan a b p) :
+    Optimal a b c p ↔ ∃ u : X → ℝ, ∃ v : Y → ℝ,
+      Feasible c u v ∧ ∀ i j, p i j ≠ 0 → c i j = u i + v j := by
+  constructor
+  · exact tight_prices
+  · rintro ⟨u, v, hf, ht⟩
+    exact certify hp hf ht
+
+
+/-!
+# 11. A single potential on a metric space
+
+## Folding the two prices together
+
+On a shared finite space let $`f` have zero diagonal and satisfy the triangle inequality. For any feasible prices $`u,v` define
+
+$$`w_i=\min_j(f_{ij}-v_j).`
+
+**Envelope lemma.** The differences satisfy $`w_i-w_k\leq f_{ik}`, and the revenue of $`w,-w` is at least the revenue of $`u,v`.
+
+**Proof.** For each $`k` choose a minimizing index $`j(k)`. Use that index in the minimum for $`i` and apply the triangle inequality. This gives $`w_i\leq f_{ik}+f_{k,j(k)}-v_{j(k)}=f_{ik}+w_k`. Feasibility gives $`u_i\leq w_i` and the diagonal competitor gives $`w_i\leq-v_i`. Multiply the first inequality by the source masses and the second, after negation, by the destination masses. Summation proves the revenue comparison.
+-/
+
+theorem envelope {a' : X → ℝ} {f : X → X → ℝ} {u v : X → ℝ}
+    (ha : Law a) (ha' : Law a') (hf : Feasible f u v)
+    (hz : ∀ i, f i i = 0) (ht : ∀ i j k, f i k ≤ f i j + f j k) :
+    ∃ w : X → ℝ, (∀ i j, w i - w j ≤ f i j) ∧
+      dual a a' u v ≤ dual a a' w (fun j => -w j) := by
+  classical
+  have hmin : ∀ i : X, ∃ j : X, ∀ k, f i j - v j ≤ f i k - v k := by
+    intro i
+    obtain ⟨j, _, h⟩ := exists_min_image univ (fun k => f i k - v k)
+      ⟨i, mem_univ i⟩
+    exact ⟨j, fun k => h k (mem_univ k)⟩
+  choose j hj using hmin
+  let w := fun i => f i (j i) - v (j i)
+  refine ⟨w, ?_, ?_⟩
+  · intro i k
+    unfold w
+    linarith [hj i (j k), ht i k (j k)]
+  · unfold dual
+    apply add_le_add
+    · apply sum_le_sum
+      intro i _
+      apply mul_le_mul_of_nonneg_left _ (ha.1 i)
+      unfold w
+      linarith [hf i (j i)]
+    · apply sum_le_sum
+      intro i _
+      apply mul_le_mul_of_nonneg_left _ (ha'.1 i)
+      unfold w
+      linarith [hj i i, hz i]
+
+/-!
+**Finite Kantorovich–Rubinstein formula, attainment.** Suppose in addition that $`f` is symmetric. There is a vector $`w` with $`|w_i-w_j|\leq f_{ij}` such that
+
+$$`\sum_i(a_i-a'_i)w_i=T_f(a,a').`
+
+**Proof.** Start with maximizing endpoint prices from finite strong duality. Take the envelope just constructed. Its difference bound in both orders and symmetry yield the absolute bound. The envelope pair is feasible and its revenue cannot decrease, so its revenue still equals the maximum. Combine the two sums of its revenue to obtain the formula. Distinct sites are allowed to have distance zero.
+-/
+
+theorem kantorovich_rubinstein {a' : X → ℝ} {f : X → X → ℝ}
+    (ha : Law a) (ha' : Law a') (hz : ∀ i, f i i = 0)
+    (hs : ∀ i j, f i j = f j i) (ht : ∀ i j k, f i k ≤ f i j + f j k) :
+    ∃ w : X → ℝ, (∀ i j, |w i - w j| ≤ f i j) ∧
+      (∑ i, (a i - a' i) * w i) = transport f a a' := by
+  obtain ⟨u, v, hf, he, hmax⟩ := finite_strong_duality ha ha' f
+  obtain ⟨w, hw, hle⟩ := envelope ha ha' hf hz ht
+  refine ⟨w, fun i j => ?_, ?_⟩
+  · rw [abs_le]
+    exact ⟨by linarith [hw j i, hs i j], hw i j⟩
+  · have hfe : Feasible f w (fun j => -w j) := by
+      intro i j
+      rw [← sub_eq_add_neg]
+      exact hw i j
+    have h := le_antisymm (hmax _ _ hfe) hle
+    rw [← he, ← h]
+    simp [dual, add_mul, sum_add_distrib, sub_eq_add_neg]
+
+/-!
+**Exercise.** Show that no other vector obeying the absolute bound can give a larger signed difference of expectations.
+
+**Solution.** Its one-sided difference bound makes $`w,-w` a feasible dual pair. Apply weak duality to a primal optimizer, identify its bill with the transport value and combine the two revenue sums. Together with attainment, this proves that the transport value is the maximum over the entire class of these test functions.
+-/
+
+theorem lipschitz_bound {a' : X → ℝ} {f : X → X → ℝ} {w : X → ℝ}
+    (ha : Law a) (ha' : Law a') (hw : ∀ i j, |w i - w j| ≤ f i j) :
+    (∑ i, (a i - a' i) * w i) ≤ transport f a a' := by
+  obtain ⟨p, hp⟩ := optimal_exists ha ha' f
+  have hf : Feasible f w (fun i => -w i) := by
+    intro i j
+    rw [← sub_eq_add_neg]
+    exact (abs_le.mp (hw i j)).2
+  rw [transport_eq hp]
+  simpa [dual, add_mul, sum_add_distrib, sub_eq_add_neg] using weak_duality hp.1 hf
+
+/-!
 ## Research seminar and further reading
 
 For the computational context read Gabriel Peyré and Marco Cuturi, [Computational Optimal Transport](https://arxiv.org/abs/1803.00567). Compare the exact unregularized dual gap here with the objectives used for entropy-regularized transport. Which costs would need to be recomputed to certify the unregularized problem? Continuous transport maps, regularity and curvature lie beyond the finite model.

@@ -3,7 +3,7 @@ body {margin:0 auto;max-width:46em;color:#162c39;background:white;font:1.08em/1.
 h1,h2,.eyebrow,nav,.strap,.number {font-family:'Segoe UI',Arial,sans-serif}
 h1 {font-size:2em;line-height:1.13;letter-spacing:-.025em;margin:.28em 0 .72em}
 h2 {color:#006659;font-size:1.16em;line-height:1.22;margin:1.5em 0 .6em;break-after:avoid}
-h1,h2,.eyebrow {break-after:avoid}
+h1,h2,.eyebrow {break-inside:avoid;break-after:avoid}
 p {margin:.56em 0;widows:3;orphans:3}
 strong, a {color:#006659}
 a {text-decoration:underline;text-underline-offset:.2em}
@@ -46,7 +46,7 @@ math {font-family:'Cambria Math','STIX Two Math',math;font-size:1.02em}
  .eq {break-before:avoid}
  a {text-decoration:none}
 }
-</style></head><body><section class="cover" id="cover"><div class="strap">AItoBit  &#160; / &#160; Research mathematics &#160; / &#160; N21</div><h1>Optimal Transport</h1><div class="sub">From couplings to certified distances</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210" role="img" aria-label="Geometric frontispiece for Optimal Transport"><path d="M78 24L402 12" fill="none" stroke="#f0a365" stroke-width="4"/><path d="M78 24L402 47" fill="none" stroke="#f0a365" stroke-width="2"/><path d="M78 74L402 12" fill="none" stroke="#8cdbdc" stroke-width="2"/><path d="M78 74L402 82" fill="none" stroke="#8cdbdc" stroke-width="10"/><path d="M78 124L402 82" fill="none" stroke="#f0a365" stroke-width="4"/><path d="M78 124L402 117" fill="none" stroke="#f0a365" stroke-width="8"/><path d="M78 174L402 152" fill="none" stroke="#8cdbdc" stroke-width="5"/><path d="M78 174L402 187" fill="none" stroke="#8cdbdc" stroke-width="9"/><circle cx="78" cy="24" r="8" fill="#fff7e5"/><circle cx="78" cy="74" r="8" fill="#fff7e5"/><circle cx="78" cy="124" r="8" fill="#fff7e5"/><circle cx="78" cy="174" r="8" fill="#fff7e5"/><circle cx="402" cy="12" r="8" fill="#fff7e5"/><circle cx="402" cy="47" r="8" fill="#fff7e5"/><circle cx="402" cy="82" r="8" fill="#fff7e5"/><circle cx="402" cy="117" r="8" fill="#fff7e5"/><circle cx="402" cy="152" r="8" fill="#fff7e5"/><circle cx="402" cy="187" r="8" fill="#fff7e5"/></svg><div class="note">Working edition &#160; · &#160; Lean 4 and Mathlib &#160; · &#160; 52 checked results</div></section><nav id="contents"><div class="eyebrow">N21 &#160; / &#160; Reading order</div><h1>Contents</h1><ol><li><a href="#ch0"><span class="number">00</span> Opening problem</a></li><li><a href="#ch1"><span class="number">01</span> Margins before motion</a></li><li><a href="#ch2"><span class="number">02</span> The least bill exists</a></li><li><a href="#ch3"><span class="number">03</span> Prices that certify optimality</a></li><li><a href="#ch4"><span class="number">04</span> Reading a numerical certificate</a></li><li><a href="#ch5"><span class="number">05</span> Price error and decision error</a></li><li><a href="#ch6"><span class="number">06</span> Gluing along a common margin</a></li><li><a href="#ch7"><span class="number">07</span> A distance between laws</a></li><li><a href="#ch8"><span class="number">08</span> A complete two-site model</a></li></ol></nav><section id="ch0"><div class="eyebrow">N21 &#160; / &#160; Introduction</div><h1>Opening problem</h1><pre><code><b>variable</b> {X Y Z : Type*} [Fintype X] [Fintype Y] [Fintype Z]</code></pre><p><strong>From couplings to certified distances</strong></p><p>What would convince a skeptical reader that a proposed shipment really is optimal? We start with its margins, construct a competitor and then search for prices that certify the answer. The same tools let us assess an approximate solution and assemble two shipments into a journey.</p><h2>A route through the proofs</h2><p>The catalogue preparation is N17, P3, G8. Read each argument first with the formulas alone. Then match its hypotheses with the variables in the Lean declaration. The symbol ℝ means the real numbers. The term Fintype records a finite indexing type. A proof beginning with intro names inputs and assumptions. The tactic rw applies an equality, and simp simplifies with a collection of rules. The lines following by belong to the proof.</p><p>This working edition checks the named results at their stated scope. Questions in the research discussion are invitations to investigate. Cited papers supply context for further study.</p></section><section id="ch1"><div class="eyebrow">N21 &#160; / &#160; Chapter 01</div><h1>Margins before motion</h1><h2>A question that survives the change of labels</h2><p>A carrier receives a list of loads at depots and a list of orders at shops. The two lists can have different lengths. A route price applies to a unit of goods and the goods are divisible. The carrier can mix consignments at the receiving end. Which data would an auditor need in order to approve a bill?</p><p>Start with finite sets <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math>. A law on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math> is a function <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>:</mi><mi>X</mi><mo>&#x02192;</mo><mi mathvariant="double-struck">R</mi></mrow></math> with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>. We interpret mass as a fraction of the whole shipment. Given a second law <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math>, a plan from <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math> to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> is a real table with the following three properties.</p><p class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02265;</mo><mn>0</mn><mo>&#x0002C;</mo><mspace width="2em" /><munder><mo>&#x02211;</mo><mi>j</mi></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>b</mi><mi>j</mi></msub><mo>&#x0002E;</mo></mrow></math></p><p>Write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A0;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math> for the set of such tables. The formal definition of a plan makes sense even before imposing the normalization of the two margins. This choice lets us isolate exactly where probability enters the theory. In the Lean text, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> is a function of two arguments. A proof called hp of its feasibility contains the three pieces of evidence in the order displayed.</p><pre id="d0"><code><b>def</b> Law (a : X → ℝ) : Prop :=
+</style></head><body><section class="cover" id="cover"><div class="strap">AItoBit  &#160; / &#160; Research mathematics &#160; / &#160; N21</div><h1>Optimal Transport</h1><div class="sub">From couplings to certified distances</div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210" role="img" aria-label="Geometric frontispiece for Optimal Transport"><path d="M78 24L402 12" fill="none" stroke="#f0a365" stroke-width="4"/><path d="M78 24L402 47" fill="none" stroke="#f0a365" stroke-width="2"/><path d="M78 74L402 12" fill="none" stroke="#8cdbdc" stroke-width="2"/><path d="M78 74L402 82" fill="none" stroke="#8cdbdc" stroke-width="10"/><path d="M78 124L402 82" fill="none" stroke="#f0a365" stroke-width="4"/><path d="M78 124L402 117" fill="none" stroke="#f0a365" stroke-width="8"/><path d="M78 174L402 152" fill="none" stroke="#8cdbdc" stroke-width="5"/><path d="M78 174L402 187" fill="none" stroke="#8cdbdc" stroke-width="9"/><circle cx="78" cy="24" r="8" fill="#fff7e5"/><circle cx="78" cy="74" r="8" fill="#fff7e5"/><circle cx="78" cy="124" r="8" fill="#fff7e5"/><circle cx="78" cy="174" r="8" fill="#fff7e5"/><circle cx="402" cy="12" r="8" fill="#fff7e5"/><circle cx="402" cy="47" r="8" fill="#fff7e5"/><circle cx="402" cy="82" r="8" fill="#fff7e5"/><circle cx="402" cy="117" r="8" fill="#fff7e5"/><circle cx="402" cy="152" r="8" fill="#fff7e5"/><circle cx="402" cy="187" r="8" fill="#fff7e5"/></svg><div class="note">Working edition &#160; · &#160; Lean 4 and Mathlib &#160; · &#160; 67 checked results</div></section><nav id="contents"><div class="eyebrow">N21 &#160; / &#160; Reading order</div><h1>Contents</h1><ol><li><a href="#ch0"><span class="number">00</span> Opening problem</a></li><li><a href="#ch1"><span class="number">01</span> Margins before motion</a></li><li><a href="#ch2"><span class="number">02</span> The least bill exists</a></li><li><a href="#ch3"><span class="number">03</span> Prices that certify optimality</a></li><li><a href="#ch4"><span class="number">04</span> Reading a numerical certificate</a></li><li><a href="#ch5"><span class="number">05</span> Price error and decision error</a></li><li><a href="#ch6"><span class="number">06</span> Gluing along a common margin</a></li><li><a href="#ch7"><span class="number">07</span> A distance between laws</a></li><li><a href="#ch8"><span class="number">08</span> A complete two-site model</a></li><li><a href="#ch9"><span class="number">09</span> The missing direction of duality</a></li><li><a href="#ch10"><span class="number">10</span> Eliminating the balance constraints</a></li><li><a href="#ch11"><span class="number">11</span> A single potential on a metric space</a></li></ol></nav><section id="ch0"><div class="eyebrow">N21 &#160; / &#160; Introduction</div><h1>Opening problem</h1><pre><code><b>variable</b> {X Y Z : Type*} [Fintype X] [Fintype Y] [Fintype Z]</code></pre><p><strong>From couplings to certified distances</strong></p><p>What would convince a skeptical reader that a proposed shipment really is optimal? We start with its margins, construct a competitor and then search for prices that certify the answer. The same tools let us assess an approximate solution and assemble two shipments into a journey.</p><h2>A route through the proofs</h2><p>The catalogue preparation is N17, P3, G8. Read each argument first with the formulas alone. Then match its hypotheses with the variables in the Lean declaration. The symbol ℝ means the real numbers. The term Fintype records a finite indexing type. A proof beginning with intro names inputs and assumptions. The tactic rw applies an equality, and simp simplifies with a collection of rules. The lines following by belong to the proof.</p><p>This working edition checks the named results at their stated scope. Questions in the research discussion are invitations to investigate. Cited papers supply context for further study.</p></section><section id="ch1"><div class="eyebrow">N21 &#160; / &#160; Chapter 01</div><h1>Margins before motion</h1><h2>A question that survives the change of labels</h2><p>A carrier receives a list of loads at depots and a list of orders at shops. The two lists can have different lengths. A route price applies to a unit of goods and the goods are divisible. The carrier can mix consignments at the receiving end. Which data would an auditor need in order to approve a bill?</p><p>Start with finite sets <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math>. A law on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math> is a function <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mi>:</mi><mi>X</mi><mo>&#x02192;</mo><mi mathvariant="double-struck">R</mi></mrow></math> with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>1</mn></mrow></math>. We interpret mass as a fraction of the whole shipment. Given a second law <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math>, a plan from <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math> to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> is a real table with the following three properties.</p><p class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02265;</mo><mn>0</mn><mo>&#x0002C;</mo><mspace width="2em" /><munder><mo>&#x02211;</mo><mi>j</mi></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>b</mi><mi>j</mi></msub><mo>&#x0002E;</mo></mrow></math></p><p>Write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A0;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math> for the set of such tables. The formal definition of a plan makes sense even before imposing the normalization of the two margins. This choice lets us isolate exactly where probability enters the theory. In the Lean text, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> is a function of two arguments. A proof called hp of its feasibility contains the three pieces of evidence in the order displayed.</p><pre id="d0"><code><b>def</b> Law (a : X → ℝ) : Prop :=
   (∀ i, 0 ≤ a i) ∧ ∑ i, a i = 1</code></pre><pre id="d1"><code><b>def</b> Plan (a : X → ℝ) (b : Y → ℝ) (p : X → Y → ℝ) : Prop :=
   (∀ i j, 0 ≤ p i j) ∧ (∀ i, ∑ j, p i j = a i) ∧
     (∀ j, ∑ i, p i j = b j)</code></pre><pre><code><b>variable</b> {a : X → ℝ} {b : Y → ℝ} {d : Z → ℝ}
@@ -423,4 +423,275 @@ math {font-family:'Cambria Math','STIX Two Math',math;font-size:1.02em}
   · <b>intro</b> i j
     cases i &lt;;&gt; cases j &lt;;&gt; simp [e, abs_of_nonneg hε]
   · simp [cost, p, r, e]
-    ring</code></pre><p>The example uses a tie at the old prices. A claim for unique optimizers, or for a particular rule that selects an optimizer, would require a separate analysis. Certification of the objective value by itself contains no tie-breaking policy.</p><h2>Research seminar and further reading</h2><p>For the computational context read Gabriel Peyré and Marco Cuturi, <a href="https://arxiv.org/abs/1803.00567">Computational Optimal Transport</a>. Compare the exact unregularized dual gap here with the objectives used for entropy-regularized transport. Which costs would need to be recomputed to certify the unregularized problem? Continuous transport maps, regularity and curvature lie beyond the finite model.</p></section></body></html>
+    ring</code></pre><p>The example uses a tie at the old prices. A claim for unique optimizers, or for a particular rule that selects an optimizer, would require a separate analysis. Certification of the objective value by itself contains no tie-breaking policy.</p></section><section id="ch9"><div class="eyebrow">N21 &#160; / &#160; Chapter 09</div><h1>The missing direction of duality</h1><h2>Choosing one price</h2><p>Given an optimal table, can we always find prices tight on its support? We construct them by eliminating one unknown at a time. The proof handles zero masses directly. Its first ingredient concerns a single real number.</p><p><strong>Interval lemma.</strong> Consider finitely many inequalities <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><msub><mi>b</mi><mi>i</mi></msub><mo>&#x02264;</mo><msub><mi>g</mi><mi>i</mi></msub></mrow></math>. Suppose <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mi>i</mi></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math> whenever <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math>. Suppose each pair with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>&#x0003C;</mo><mn>0</mn><mo>&#x0003C;</mo><msub><mi>b</mi><mi>j</mi></msub></mrow></math> satisfies</p><p class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>b</mi><mi>j</mi></msub><msub><mi>g</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><msub><mi>g</mi><mi>j</mi></msub><mo>&#x02265;</mo><mn>0</mn><mo>&#x0002E;</mo></mrow></math></p><p>Then one real <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> satisfies all the inequalities.</p><p><strong>Proof.</strong> Negative coefficients give lower bounds <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mi>i</mi></msub><mo>&#x0002F;</mo><msub><mi>b</mi><mi>i</mi></msub></mrow></math> and positive ones give upper bounds <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mi>j</mi></msub><mo>&#x0002F;</mo><msub><mi>b</mi><mi>j</mi></msub></mrow></math>. Every lower bound is at most every upper bound. Clearing denominators in this comparison reverses the sign once and gives precisely the assumed pair inequality. If lower bounds occur, choose the largest. If only upper bounds occur, take the smallest. If neither occurs, use zero. The zero coefficients impose no further restriction by hypothesis.</p><pre id="d64"><code><b>theorem</b> slope_choice {I : Type*} (D : Finset I) (b g : I → ℝ)
+    (hz : ∀ i ∈ D, b i = 0 → 0 ≤ g i)
+    (hc : ∀ i ∈ D, ∀ j ∈ D, b i &lt; 0 → 0 &lt; b j →
+      0 ≤ b j * g i + (-b i) * g j) :
+    ∃ t : ℝ, ∀ i ∈ D, t * b i ≤ g i := <b>by</b>
+  classical
+  let lo := D.filter (<b>fun</b> i =&gt; b i &lt; 0)
+  let hi := D.filter (<b>fun</b> i =&gt; 0 &lt; b i)
+  let r := <b>fun</b> i =&gt; g i / b i
+  <b>have</b> hcross : ∀ i ∈ lo, ∀ j ∈ hi, r i ≤ r j := <b>by</b>
+    <b>intro</b> i hi&#x27; j hj&#x27;
+    <b>obtain</b> ⟨hiD, hbi⟩ := mem_filter.mp hi&#x27;
+    <b>obtain</b> ⟨hjD, hbj⟩ := mem_filter.mp hj&#x27;
+    <b>have</b> he := hc i hiD j hjD hbi hbj
+    unfold r
+    rw [div_le_iff_of_neg hbi, div_mul_eq_mul_div, div_le_iff₀ hbj]
+    linarith
+  <b>have</b> ht : ∃ t : ℝ, (∀ i ∈ lo, r i ≤ t) ∧ (∀ j ∈ hi, t ≤ r j) := <b>by</b>
+    by_cases hl : lo.Nonempty
+    · <b>obtain</b> ⟨i, h, hm⟩ := exists_max_image lo r hl
+      <b>exact</b> ⟨r i, hm, hcross i h⟩
+    · by_cases hu : hi.Nonempty
+      · <b>obtain</b> ⟨j, _, hm⟩ := exists_min_image hi r hu
+        <b>exact</b> ⟨r j, <b>fun</b> i h =&gt; (hl ⟨i, h⟩).elim, hm⟩
+      · <b>exact</b> ⟨0, <b>fun</b> i h =&gt; (hl ⟨i, h⟩).elim, <b>fun</b> j h =&gt; (hu ⟨j, h⟩).elim⟩
+  <b>obtain</b> ⟨t, hl, hu⟩ := ht
+  <b>refine</b> ⟨t, <b>fun</b> i hiD =&gt; ?_⟩
+  rcases lt_trichotomy (b i) 0 with h | h | h
+  · <b>exact</b> (div_le_iff_of_neg h).mp (hl i (mem_filter.mpr ⟨hiD, h⟩))
+  · rw [h, mul_zero]
+    <b>exact</b> hz i hiD h
+  · <b>exact</b> (le_div_iff₀ h).mp (hu i (mem_filter.mpr ⟨hiD, h⟩))</code></pre><h2>Feasible directions</h2><p>A table of signed increments <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math> is tangent at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> here when <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math> wherever <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math>. We record conservation separately. The balance vector <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo></mrow></math> consists of all row and column sums. A disjoint union distinguishes a source from a destination even when they have the same label. Write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mi>w</mi><mo>&#x0002B;</mo><mi>t</mi><mi>z</mi></mrow></math> for entrywise combination.</p><pre id="d65"><code><b>def</b> Tangent {I J : Type*} (p w : I → J → ℝ) : Prop :=
+  ∀ i j, p i j = 0 → 0 ≤ w i j</code></pre><pre id="d66"><code><b>def</b> balance (w : X → Y → ℝ) : X ⊕ Y → ℝ
+  | .inl i =&gt; ∑ j, w i j
+  | .inr j =&gt; ∑ i, w i j</code></pre><pre id="d67"><code><b>def</b> combine {I J : Type*} (s t : ℝ) (w z : I → J → ℝ) (i : I) (j : J) : ℝ :=
+  s * w i j + t * z i j</code></pre><p><strong>Lemma.</strong> The tangent condition is closed under nonnegative combinations. Balance and cost are linear under arbitrary real combinations.</p><p><strong>Proof.</strong> At a zero entry of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> both increments are nonnegative. Multiply by their nonnegative coefficients and add. For the balance identities, distribute the sum in the relevant row or column and extract both coefficients. For the cost, distribute multiplication by each route price and apply the same sum calculation twice.</p><pre id="d68"><code><b>theorem</b> tangent_combine {I J : Type*} {p w z : I → J → ℝ}
+    (hw : Tangent p w) (hz : Tangent p z) {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) :
+    Tangent p (combine s t w z) :=
+  <b>fun</b> i j h =&gt; add_nonneg (mul_nonneg hs (hw i j h)) (mul_nonneg ht (hz i j h))</code></pre><pre id="d69"><code><b>theorem</b> balance_combine (w z : X → Y → ℝ) (s t : ℝ) (k : X ⊕ Y) :
+    balance (combine s t w z) k = s * balance w k + t * balance z k := <b>by</b>
+  cases k &lt;;&gt; simp only [balance, combine, sum_add_distrib, mul_sum]</code></pre><pre id="d70"><code><b>theorem</b> cost_combine (c w z : X → Y → ℝ) (s t : ℝ) :
+    cost c (combine s t w z) = s * cost c w + t * cost c z := <b>by</b>
+  simp only [cost, combine, add_mul, mul_assoc, sum_add_distrib, mul_sum]</code></pre><p><strong>Necessary condition.</strong> If <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> is optimal and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math> is tangent with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>, then <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>0</mn></mrow></math>.</p><p><strong>Proof.</strong> For a nonempty table choose <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math> at least one and at least <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0002F;</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math> at every positive entry. Finiteness guarantees such a choice. Ratios at zero denominators in the formal maximum evaluate to zero and are ignored in the estimate.</p><p>Form <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x0003D;</mo><mi>p</mi><mo>&#x0002B;</mo><mi>w</mi><mo>&#x0002F;</mo><mi>M</mi></mrow></math>. At a positive entry the bound on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math> implies <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math>, so <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02265;</mo><mn>0</mn></mrow></math>. At a zero entry tangency alone suffices. Its balances equal those of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> because <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math> has zero balances. Optimality and linearity give <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><msub><mi>C</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>C</mi><mi>c</mi></msub><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>M</mi></mrow></math>. Subtract and multiply by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math>. If the table has no cells, the increment bill is the empty sum.</p><pre id="d71"><code><b>theorem</b> tangent_nonneg (hp : Optimal a b c p) {w : X → Y → ℝ}
+    (hw : Tangent p w) (hb : ∀ k, balance w k = 0) :
+    0 ≤ cost c w := <b>by</b>
+  classical
+  by_cases h : (univ : Finset (X × Y)).Nonempty
+  · <b>obtain</b> ⟨z, _, hz⟩ := exists_max_image univ
+      (<b>fun</b> y : X × Y =&gt; -w y.1 y.2 / p y.1 y.2) h
+    let M := max 1 (-w z.1 z.2 / p z.1 z.2)
+    <b>have</b> hM : 0 &lt; M := zero_lt_one.trans_le (le_max_left _ _)
+    <b>have</b> hq : Plan a b (combine 1 M⁻¹ p w) := <b>by</b>
+      <b>refine</b> ⟨<b>fun</b> i j =&gt; ?_, <b>fun</b> i =&gt; ?_, <b>fun</b> j =&gt; ?_⟩
+      · rw [combine, one_mul]
+        rcases (hp.1.1 i j).eq_or_lt with h0 | h0
+        · <b>exact</b> add_nonneg (hp.1.1 i j) (mul_nonneg (inv_pos.mpr hM).le (hw i j h0.symm))
+        · <b>have</b> hu : -w i j / p i j ≤ M :=
+            (hz (i,j) (mem_univ _)).trans (le_max_right _ _)
+          rw [div_le_iff₀ h0] at hu
+          <b>apply</b> nonneg_of_mul_nonneg_right _ hM
+          rw [mul_add, ← mul_assoc, mul_inv_cancel₀ hM.ne&#x27;]
+          linarith
+      · change balance (combine 1 M⁻¹ p w) (.inl i) = a i
+        rw [balance_combine, hb, mul_zero, add_zero, one_mul]
+        <b>exact</b> hp.1.2.1 i
+      · change balance (combine 1 M⁻¹ p w) (.inr j) = b j
+        rw [balance_combine, hb, mul_zero, add_zero, one_mul]
+        <b>exact</b> hp.1.2.2 j
+    <b>have</b> hle := hp.2 _ hq
+    rw [cost_combine, one_mul] at hle
+    <b>exact</b> nonneg_of_mul_nonneg_right (<b>by</b> linarith : 0 ≤ M⁻¹ * cost c w) (inv_pos.mpr hM)
+  · <b>have</b> h0 : ∀ i j, w i j = 0 := <b>fun</b> i j =&gt; (h ⟨(i,j), mem_univ _⟩).elim
+    simp [cost, h0]</code></pre></section><section id="ch10"><div class="eyebrow">N21 &#160; / &#160; Chapter 10</div><h1>Eliminating the balance constraints</h1><h2>What a price change buys</h2><p>Collect both sets of prices into one vector <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math> on the disjoint union. The reduced bill <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>u</mi></msub><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo></mrow></math> uses the price table <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>u</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>u</mi><mi>j</mi></msub></mrow></math>, with the first price indexed by a source and the second by a destination. This is defined even on signed increments changing the margins.</p><pre id="d72"><code><b>def</b> reduced (c : X → Y → ℝ) (u : X ⊕ Y → ℝ) (w : X → Y → ℝ) : ℝ :=
+  cost (<b>fun</b> i j =&gt; c i j - (u (.inl i) + u (.inr j))) w</code></pre><p><strong>Price update.</strong> Increasing price <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mi>k</mi></msub></mrow></math> by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> changes <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>u</mi></msub><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo></mrow></math> by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>t</mi><mi>B</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><msub><mo stretchy="false">&#x00029;</mo><mi>k</mi></msub></mrow></math>.</p><p><strong>Proof.</strong> For a source only its row receives the subtraction of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>. The change in the bill is minus <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> times the sum in that row. For a destination exchange the two sums and perform the same calculation on its column.</p><pre id="d73"><code><b>theorem</b> change_price [DecidableEq X] [DecidableEq Y]
+    (c w : X → Y → ℝ) (u : X ⊕ Y → ℝ) (k : X ⊕ Y) (t : ℝ) :
+    reduced c (<b>fun</b> l =&gt; u l + if l = k then t else 0) w =
+      reduced c u w - t * balance w k := <b>by</b>
+  cases k with
+  | inl i =&gt;
+    <b>have</b> he : ∀ x y, c x y -
+        ((u (.inl x) + (if Sum.inl (β := Y) x = .inl i then t else 0)) +
+          (u (.inr y) + (if Sum.inr (α := X) y = .inl i then t else 0))) =
+        c x y - (u (.inl x) + u (.inr y)) - (if x = i then t else 0) := <b>by</b>
+      <b>intro</b> x y
+      simp
+      ring
+    unfold reduced cost
+    simp only [he, mul_sub, sum_sub_distrib]
+    congr 1
+    simp [balance, mul_comm, mul_sum]
+  | inr j =&gt;
+    <b>have</b> he : ∀ x y, c x y -
+        ((u (.inl x) + (if Sum.inl (β := Y) x = .inr j then t else 0)) +
+          (u (.inr y) + (if Sum.inr (α := X) y = .inr j then t else 0))) =
+        c x y - (u (.inl x) + u (.inr y)) - (if y = j then t else 0) := <b>by</b>
+      <b>intro</b> x y
+      simp
+      ring
+    unfold reduced cost
+    simp only [he, mul_sub, sum_sub_distrib]
+    congr 1
+    rw [sum_comm]
+    simp [balance, mul_comm, mul_sum]</code></pre><h2>The induction that constructs prices</h2><p><strong>Elimination theorem.</strong> Fix an optimal table <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math>, a finite set of coordinates <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math>, and a finite family <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> of tangent increments balanced outside <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math>. There are endpoint prices <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math> such that <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>u</mi></msub><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>0</mn></mrow></math> for every <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x02208;</mo><mi>D</mi></mrow></math>.</p><p><strong>Proof.</strong> Induct on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math>, keeping the family arbitrary. When <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math> is empty every increment is balanced. Choose zero prices and use the necessary condition for optimality.</p><p>For the step write the coordinate set as <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0222A;</mo><mo stretchy="false">&#x0007B;</mo><mi>k</mi><mo stretchy="false">&#x0007D;</mo></mrow></math> with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> new. Put <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>B</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><msub><mo stretchy="false">&#x00029;</mo><mi>k</mi></msub></mrow></math>. Keep the members of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>. For each pair <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi></mrow></math> with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003C;</mo><mn>0</mn><mo>&#x0003C;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math> add the increment</p><p class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>z</mi><mo>&#x0003D;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mi>x</mi><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mi>y</mi><mo>&#x0002E;</mo></mrow></math></p><p>Both coefficients are positive, hence <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math> is tangent. Its balance at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> vanishes because the two products cancel. All coordinates outside the original set remain balanced by linearity. The resulting finite family is balanced outside <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math>.</p><p>Apply the induction hypothesis to this new family and call the resulting prices <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math>. Write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>R</mi><mi>u</mi></msub><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. The retained increments give <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>0</mn></mrow></math> when <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>. Each pair gives <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><msub><mi>R</mi><mi>u</mi></msub><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. These are precisely the hypotheses of the interval lemma. Take its <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> and increase price <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>. By the price update the new bill on every original increment is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>t</mi><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>0</mn></mrow></math>. This is why the induction had to accept a changing family.</p><p>The number of pairs formed in one elimination step may be large. The proof offers no guarantee of efficiency on large networks.</p><pre id="d74"><code><b>theorem</b> eliminate_prices (hp : Optimal a b c p) (S : Finset (X ⊕ Y))
+    (D : Finset (X → Y → ℝ)) (ht : ∀ w ∈ D, Tangent p w)
+    (hb : ∀ w ∈ D, ∀ k ∉ S, balance w k = 0) :
+    ∃ u : X ⊕ Y → ℝ, ∀ w ∈ D, 0 ≤ reduced c u w := <b>by</b>
+  classical
+  induction S using Finset.induction_on generalizing D with
+  | empty =&gt;
+    <b>refine</b> ⟨<b>fun</b> _ =&gt; 0, <b>fun</b> w hw =&gt; ?_⟩
+    simpa [reduced] using tangent_nonneg hp (ht w hw) (<b>fun</b> k =&gt; hb w hw k (<b>by</b> simp))
+  | @insert k S hk ih =&gt;
+    let b₀ := <b>fun</b> w : X → Y → ℝ =&gt; balance w k
+    let Z₀ := D.filter (<b>fun</b> w =&gt; b₀ w = 0)
+    let L := D.filter (<b>fun</b> w =&gt; b₀ w &lt; 0)
+    let H := D.filter (<b>fun</b> w =&gt; 0 &lt; b₀ w)
+    let pair := <b>fun</b> v : (X → Y → ℝ) × (X → Y → ℝ) =&gt;
+      combine (b₀ v.2) (-b₀ v.1) v.1 v.2
+    let E := Z₀ ∪ (L ×ˢ H).image pair
+    <b>have</b> ht&#x27; : ∀ w ∈ E, Tangent p w := <b>by</b>
+      <b>intro</b> w hw
+      rcases mem_union.mp hw with hz | he
+      · <b>exact</b> ht w (mem_filter.mp hz).1
+      · <b>obtain</b> ⟨⟨x,y⟩, hxy, rfl⟩ := mem_image.mp he
+        <b>obtain</b> ⟨hx, hy⟩ := mem_product.mp hxy
+        <b>obtain</b> ⟨hxD, hx&#x27;⟩ := mem_filter.mp hx
+        <b>obtain</b> ⟨hyD, hy&#x27;⟩ := mem_filter.mp hy
+        <b>exact</b> tangent_combine (ht x hxD) (ht y hyD) hy&#x27;.le (neg_nonneg.mpr hx&#x27;.le)
+    <b>have</b> hb&#x27; : ∀ w ∈ E, ∀ l ∉ S, balance w l = 0 := <b>by</b>
+      <b>intro</b> w hw l hl
+      rcases mem_union.mp hw with hz | he
+      · <b>obtain</b> ⟨hwD, hw&#x27;⟩ := mem_filter.mp hz
+        by_cases heq : l = k
+        · subst l
+          <b>exact</b> hw&#x27;
+        · <b>exact</b> hb w hwD l (<b>by</b> simp [heq, hl])
+      · <b>obtain</b> ⟨⟨x,y⟩, hxy, rfl⟩ := mem_image.mp he
+        <b>obtain</b> ⟨hx, hy⟩ := mem_product.mp hxy
+        change balance (combine (b₀ y) (-b₀ x) x y) l = 0
+        rw [balance_combine]
+        by_cases heq : l = k
+        · subst l
+          unfold b₀
+          ring
+        · <b>have</b> hls : l ∉ insert k S := <b>by</b> simp [heq, hl]
+          rw [hb x (mem_filter.mp hx).1 l hls, hb y (mem_filter.mp hy).1 l hls]
+          ring
+    <b>obtain</b> ⟨u, hu⟩ := ih E ht&#x27; hb&#x27;
+    <b>have</b> hz : ∀ w ∈ D, b₀ w = 0 → 0 ≤ reduced c u w :=
+      <b>fun</b> w hw h =&gt; hu w (mem_union_left _ (mem_filter.mpr ⟨hw, h⟩))
+    <b>have</b> hc : ∀ x ∈ D, ∀ y ∈ D, b₀ x &lt; 0 → 0 &lt; b₀ y →
+        0 ≤ b₀ y * reduced c u x + (-b₀ x) * reduced c u y := <b>by</b>
+      <b>intro</b> x hx y hy hx&#x27; hy&#x27;
+      <b>have</b> hxy : (x,y) ∈ L ×ˢ H :=
+        mem_product.mpr ⟨mem_filter.mpr ⟨hx, hx&#x27;⟩, mem_filter.mpr ⟨hy, hy&#x27;⟩⟩
+      <b>have</b> hv := hu _ (mem_union_right _ (mem_image_of_mem pair hxy))
+      simpa only [reduced, pair, cost_combine] using hv
+    <b>obtain</b> ⟨t, h⟩ := slope_choice D b₀ (reduced c u) hz hc
+    <b>refine</b> ⟨<b>fun</b> l =&gt; u l + if l = k then t else 0, <b>fun</b> w hw =&gt; ?_⟩
+    rw [change_price]
+    <b>exact</b> sub_nonneg.mpr (h w hw)</code></pre><h2>Testing one cell in both directions</h2><p>A pulse of size <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo></mrow></math> is the increment that is zero everywhere else.</p><pre id="d75"><code><b>def</b> pulse {I J : Type*} [DecidableEq I] [DecidableEq J]
+    (i : I) (j : J) (t : ℝ) (x : I) (y : J) : ℝ :=
+  if x = i then if y = j then t else 0 else 0</code></pre><p><strong>Lemma.</strong> A pulse is tangent if its size is nonnegative whenever the selected cell is empty. Its bill is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math>.</p><p><strong>Proof.</strong> Off the chosen cell tangency follows from <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02265;</mo><mn>0</mn></mrow></math>. At the selected cell it is the stated sign condition. All terms of the bill vanish except the selected one, which contributes the claimed product.</p><pre id="d76"><code><b>theorem</b> pulse_tangent {I J : Type*} [DecidableEq I] [DecidableEq J]
+    {p : I → J → ℝ} (i : I) (j : J) (t : ℝ) (h : p i j = 0 → 0 ≤ t) :
+    Tangent p (pulse i j t) := <b>by</b>
+  <b>intro</b> x y hxy
+  unfold pulse
+  split
+  · next hx =&gt;
+      split
+      · next hy =&gt;
+          subst x
+          subst y
+          <b>exact</b> h hxy
+      · <b>exact</b> le_rfl
+  · <b>exact</b> le_rfl</code></pre><pre id="d77"><code><b>theorem</b> pulse_cost [DecidableEq X] [DecidableEq Y]
+    (i : X) (j : Y) (t : ℝ) (c : X → Y → ℝ) :
+    cost c (pulse i j t) = t * c i j := <b>by</b>
+  simp [cost, pulse, ite_mul]</code></pre><p><strong>Theorem.</strong> Every optimal table admits feasible prices tight on every used route.</p><p><strong>Proof.</strong> Take all coordinates in the elimination theorem. Include a unit pulse at every cell and a negative unit pulse at every used cell. All are tangent. Nonnegativity of the reduced bill on each positive pulse gives <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>v</mi><mi>j</mi></msub><mo>&#x02264;</mo><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math>. At a used cell the negative pulse gives the reverse inequality. The same price pair works simultaneously on every route.</p><pre id="d78"><code><b>theorem</b> tight_prices (hp : Optimal a b c p) :
+    ∃ u : X → ℝ, ∃ v : Y → ℝ, Feasible c u v ∧
+      ∀ i j, p i j ≠ 0 → c i j = u i + v j := <b>by</b>
+  classical
+  let E := (univ : Finset (X × Y))
+  let A := <b>fun</b> z : X × Y =&gt; pulse z.1 z.2 1
+  let B := <b>fun</b> z : X × Y =&gt; pulse z.1 z.2 (-1)
+  let U := E.filter (<b>fun</b> z =&gt; p z.1 z.2 ≠ 0)
+  let D := (E.image A) ∪ (U.image B)
+  <b>have</b> ht : ∀ w ∈ D, Tangent p w := <b>by</b>
+    <b>intro</b> w hw
+    rcases mem_union.mp hw with h | h
+    · <b>obtain</b> ⟨z, _, rfl⟩ := mem_image.mp h
+      <b>exact</b> pulse_tangent _ _ _ (<b>fun</b> _ =&gt; zero_le_one)
+    · <b>obtain</b> ⟨z, hz, rfl⟩ := mem_image.mp h
+      <b>exact</b> pulse_tangent _ _ _ (<b>fun</b> e =&gt; ((mem_filter.mp hz).2 e).elim)
+  <b>obtain</b> ⟨u, hu⟩ := eliminate_prices hp univ D ht (<b>by</b> simp)
+  <b>have</b> hle : ∀ i j, u (.inl i) + u (.inr j) ≤ c i j := <b>by</b>
+    <b>intro</b> i j
+    <b>have</b> h := hu _ (mem_union_left _ (mem_image_of_mem A (mem_univ (i,j))))
+    simpa only [A, reduced, pulse_cost, one_mul, sub_nonneg] using h
+  <b>refine</b> ⟨<b>fun</b> i =&gt; u (.inl i), <b>fun</b> j =&gt; u (.inr j), hle, ?_⟩
+  <b>intro</b> i j hij
+  <b>have</b> hz : (i,j) ∈ U := mem_filter.mpr ⟨mem_univ _, hij⟩
+  <b>have</b> h := hu _ (mem_union_right _ (mem_image_of_mem B hz))
+  simp only [B, reduced, pulse_cost, neg_one_mul] at h
+  linarith [hle i j]</code></pre><h2>Dual attainment</h2><p><strong>Finite strong duality.</strong> For any two finite laws the maximum feasible revenue equals the minimum bill, and both extrema are attained.</p><p><strong>Proof.</strong> Choose a primal optimizer by compactness. Obtain tight prices from the preceding construction. By complementary slackness their revenue equals the optimal bill, hence the transport value. Every other feasible price pair has revenue at most this bill by weak duality.</p><pre id="d79"><code><b>theorem</b> finite_strong_duality (ha : Law a) (hb : Law b) (c : X → Y → ℝ) :
+    ∃ u : X → ℝ, ∃ v : Y → ℝ, Feasible c u v ∧
+      dual a b u v = transport c a b ∧
+      ∀ x y, Feasible c x y → dual a b x y ≤ dual a b u v := <b>by</b>
+  <b>obtain</b> ⟨p, hp⟩ := optimal_exists ha hb c
+  <b>obtain</b> ⟨u, v, hf, ht⟩ := tight_prices hp
+  <b>have</b> he := (slackness hp.1 hf).mpr ht
+  <b>refine</b> ⟨u, v, hf, he.symm.trans (transport_eq hp).symm, <b>fun</b> x y h =&gt; ?_⟩
+  <b>exact</b> (weak_duality hp.1 h).trans_eq he</code></pre><p><strong>Exercise.</strong> Drop the unit mass condition but keep a particular feasible table. Characterize its optimality by a finite list of price checks.</p><p><strong>Solution.</strong> A feasible pair of prices tight on every used cell suffices by the certificate theorem. Conversely the tangent argument needs only feasibility and optimality of this table. Apply it to get tight prices without invoking any probability normalization. A zero margin does not require deleting a site before the argument.</p><pre id="d80"><code><b>theorem</b> optimal_iff_prices (hp : Plan a b p) :
+    Optimal a b c p ↔ ∃ u : X → ℝ, ∃ v : Y → ℝ,
+      Feasible c u v ∧ ∀ i j, p i j ≠ 0 → c i j = u i + v j := <b>by</b>
+  <b>constructor</b>
+  · <b>exact</b> tight_prices
+  · rintro ⟨u, v, hf, ht⟩
+    <b>exact</b> certify hp hf ht</code></pre></section><section id="ch11"><div class="eyebrow">N21 &#160; / &#160; Chapter 11</div><h1>A single potential on a metric space</h1><h2>Folding the two prices together</h2><p>On a shared finite space let <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math> have zero diagonal and satisfy the triangle inequality. For any feasible prices <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi></mrow></math> define</p><p class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mo>min</mo><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>f</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&#x02212;</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></p><p><strong>Envelope lemma.</strong> The differences satisfy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>w</mi><mi>k</mi></msub><mo>&#x02264;</mo><msub><mi>f</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></mrow></math>, and the revenue of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x02212;</mo><mi>w</mi></mrow></math> is at least the revenue of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi></mrow></math>.</p><p><strong>Proof.</strong> For each <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> choose a minimizing index <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. Use that index in the minimum for <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math> and apply the triangle inequality. This gives <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>&#x02264;</mo><msub><mi>f</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>f</mi><mrow><mi>k</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo>&#x02212;</mo><msub><mi>v</mi><mrow><mi>j</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo>&#x0003D;</mo><msub><mi>f</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>&#x0002B;</mo><msub><mi>w</mi><mi>k</mi></msub></mrow></math>. Feasibility gives <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>&#x02264;</mo><msub><mi>w</mi><mi>i</mi></msub></mrow></math> and the diagonal competitor gives <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>&#x02264;</mo><mo>&#x02212;</mo><msub><mi>v</mi><mi>i</mi></msub></mrow></math>. Multiply the first inequality by the source masses and the second, after negation, by the destination masses. Summation proves the revenue comparison.</p><pre id="d81"><code><b>theorem</b> envelope {a&#x27; : X → ℝ} {f : X → X → ℝ} {u v : X → ℝ}
+    (ha : Law a) (ha&#x27; : Law a&#x27;) (hf : Feasible f u v)
+    (hz : ∀ i, f i i = 0) (ht : ∀ i j k, f i k ≤ f i j + f j k) :
+    ∃ w : X → ℝ, (∀ i j, w i - w j ≤ f i j) ∧
+      dual a a&#x27; u v ≤ dual a a&#x27; w (<b>fun</b> j =&gt; -w j) := <b>by</b>
+  classical
+  <b>have</b> hmin : ∀ i : X, ∃ j : X, ∀ k, f i j - v j ≤ f i k - v k := <b>by</b>
+    <b>intro</b> i
+    <b>obtain</b> ⟨j, _, h⟩ := exists_min_image univ (<b>fun</b> k =&gt; f i k - v k)
+      ⟨i, mem_univ i⟩
+    <b>exact</b> ⟨j, <b>fun</b> k =&gt; h k (mem_univ k)⟩
+  choose j hj using hmin
+  let w := <b>fun</b> i =&gt; f i (j i) - v (j i)
+  <b>refine</b> ⟨w, ?_, ?_⟩
+  · <b>intro</b> i k
+    unfold w
+    linarith [hj i (j k), ht i k (j k)]
+  · unfold dual
+    <b>apply</b> add_le_add
+    · <b>apply</b> sum_le_sum
+      <b>intro</b> i _
+      <b>apply</b> mul_le_mul_of_nonneg_left _ (ha.1 i)
+      unfold w
+      linarith [hf i (j i)]
+    · <b>apply</b> sum_le_sum
+      <b>intro</b> i _
+      <b>apply</b> mul_le_mul_of_nonneg_left _ (ha&#x27;.1 i)
+      unfold w
+      linarith [hj i i, hz i]</code></pre><p><strong>Finite Kantorovich–Rubinstein formula, attainment.</strong> Suppose in addition that <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math> is symmetric. There is a vector <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math> with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>w</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>w</mi><mi>j</mi></msub><mo stretchy="false">&#x0007C;</mo><mo>&#x02264;</mo><msub><mi>f</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math> such that</p><p class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><munder><mo>&#x02211;</mo><mi>i</mi></munder><mo stretchy="false">&#x00028;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x02212;</mo><msubsup><mi>a</mi><mi>i</mi><mi>&#x02032;</mi></msubsup><mo stretchy="false">&#x00029;</mo><msub><mi>w</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>T</mi><mi>f</mi></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><msup><mi>a</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></p><p><strong>Proof.</strong> Start with maximizing endpoint prices from finite strong duality. Take the envelope just constructed. Its difference bound in both orders and symmetry yield the absolute bound. The envelope pair is feasible and its revenue cannot decrease, so its revenue still equals the maximum. Combine the two sums of its revenue to obtain the formula. Distinct sites are allowed to have distance zero.</p><pre id="d82"><code><b>theorem</b> kantorovich_rubinstein {a&#x27; : X → ℝ} {f : X → X → ℝ}
+    (ha : Law a) (ha&#x27; : Law a&#x27;) (hz : ∀ i, f i i = 0)
+    (hs : ∀ i j, f i j = f j i) (ht : ∀ i j k, f i k ≤ f i j + f j k) :
+    ∃ w : X → ℝ, (∀ i j, |w i - w j| ≤ f i j) ∧
+      (∑ i, (a i - a&#x27; i) * w i) = transport f a a&#x27; := <b>by</b>
+  <b>obtain</b> ⟨u, v, hf, he, hmax⟩ := finite_strong_duality ha ha&#x27; f
+  <b>obtain</b> ⟨w, hw, hle⟩ := envelope ha ha&#x27; hf hz ht
+  <b>refine</b> ⟨w, <b>fun</b> i j =&gt; ?_, ?_⟩
+  · rw [abs_le]
+    <b>exact</b> ⟨<b>by</b> linarith [hw j i, hs i j], hw i j⟩
+  · <b>have</b> hfe : Feasible f w (<b>fun</b> j =&gt; -w j) := <b>by</b>
+      <b>intro</b> i j
+      rw [← sub_eq_add_neg]
+      <b>exact</b> hw i j
+    <b>have</b> h := le_antisymm (hmax _ _ hfe) hle
+    rw [← he, ← h]
+    simp [dual, add_mul, sum_add_distrib, sub_eq_add_neg]</code></pre><p><strong>Exercise.</strong> Show that no other vector obeying the absolute bound can give a larger signed difference of expectations.</p><p><strong>Solution.</strong> Its one-sided difference bound makes <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0002C;</mo><mo>&#x02212;</mo><mi>w</mi></mrow></math> a feasible dual pair. Apply weak duality to a primal optimizer, identify its bill with the transport value and combine the two revenue sums. Together with attainment, this proves that the transport value is the maximum over the entire class of these test functions.</p><pre id="d83"><code><b>theorem</b> lipschitz_bound {a&#x27; : X → ℝ} {f : X → X → ℝ} {w : X → ℝ}
+    (ha : Law a) (ha&#x27; : Law a&#x27;) (hw : ∀ i j, |w i - w j| ≤ f i j) :
+    (∑ i, (a i - a&#x27; i) * w i) ≤ transport f a a&#x27; := <b>by</b>
+  <b>obtain</b> ⟨p, hp⟩ := optimal_exists ha ha&#x27; f
+  <b>have</b> hf : Feasible f w (<b>fun</b> i =&gt; -w i) := <b>by</b>
+    <b>intro</b> i j
+    rw [← sub_eq_add_neg]
+    <b>exact</b> (abs_le.mp (hw i j)).2
+  rw [transport_eq hp]
+  simpa [dual, add_mul, sum_add_distrib, sub_eq_add_neg] using weak_duality hp.1 hf</code></pre><h2>Research seminar and further reading</h2><p>For the computational context read Gabriel Peyré and Marco Cuturi, <a href="https://arxiv.org/abs/1803.00567">Computational Optimal Transport</a>. Compare the exact unregularized dual gap here with the objectives used for entropy-regularized transport. Which costs would need to be recomputed to certify the unregularized problem? Continuous transport maps, regularity and curvature lie beyond the finite model.</p></section></body></html>

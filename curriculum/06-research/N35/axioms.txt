@@ -1,6 +1,6 @@
 Lean 4.36.0 · Mathlib v4.36.0 · N35.lean
-SHA256: 68a1a234b6957f90736884823337762e2ea0b32284acb5262aa3b5520f1497b2
-Checked declarations: 79
+SHA256: 328f355a880d178eeb88ccad458667136cbe400a92d927e194e50324485eccf4
+Checked declarations: 88
 
 'MeanFieldGames.pure_population' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MeanFieldGames.pure_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -81,3 +81,12 @@ Checked declarations: 79
 'MeanFieldGames.fair_journey' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MeanFieldGames.fair_dynamic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MeanFieldGames.fair_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanFieldGames.running_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanFieldGames.flow_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanFieldGames.flow_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanFieldGames.fair_all_dates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanFieldGames.stay_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanFieldGames.stay_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanFieldGames.fair_cost_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanFieldGames.fair_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanFieldGames.distinct_dynamic' depends on axioms: [propext, Classical.choice, Quot.sound]

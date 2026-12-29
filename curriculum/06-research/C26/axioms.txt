@@ -1,6 +1,6 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-c47671c9a4486cd70fa16800a0fbf5c56f186d39eef6fc4efe3197adaaeff935
-Checked declarations: 243
+ca5c867b1228cb1cb8cbe0fa2a3aa169a285a96698ed76847688d05b2f8ee295
+Checked declarations: 248
 'C26.cfLossPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBudget' depends on axioms: [propext, Quot.sound]
 'C26.cfFifteen' does not depend on any axioms
@@ -41,6 +41,11 @@ Checked declarations: 243
 'C26.cfIntegrands' depends on axioms: [propext, Quot.sound]
 'C26.cfGaussianBudget' does not depend on any axioms
 'C26.cfScaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSquareGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfIndependentSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfGaussianRates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfGaussianTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfGaussianProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfPairsFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfSimplex' depends on axioms: [propext]
 'C26.cfMargin' depends on axioms: [propext]

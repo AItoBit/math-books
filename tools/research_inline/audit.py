@@ -11,7 +11,15 @@ def check(src):
     assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|opaque|native_decide|extern)\b", code)
     imports = ["Std"]
     if book == "C26":
-        imports.append("Mathlib.MeasureTheory.Measure.Basic")
+        imports += [
+            "Mathlib.MeasureTheory.Measure.Basic",
+            "Mathlib.Probability.Distributions.Gaussian.Multivariate",
+            "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+            "Mathlib.Tactic.Linarith",
+            "Mathlib.Tactic.Ring",
+            "Mathlib.Tactic.FieldSimp",
+            "Mathlib.Tactic.Positivity",
+        ]
     assert re.findall(r"^(?:public )?import (.*)$", code, re.M) == imports
     stack, names = [], []
     for op, identifier in re.findall(r"^(namespace|end|theorem|lemma) ([\w.]+)", code, re.M):

@@ -2,6 +2,12 @@ module
 
 public import Std
 public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -10,6 +16,9 @@ set_option warningAsError true
 @[expose] public section
 
 namespace C26
+
+open MeasureTheory ProbabilityTheory
+open scoped BigOperators
 
 /-!
 # Randomized Numerical Linear Algebra
@@ -40,7 +49,7 @@ We work over the reals unless otherwise stated. A data matrix normally has n row
 
 The prose gives the mathematical argument. Each numbered result has a Lean 4 declaration immediately below its proof or solution. Its type specifies the checked part, which may be a general algebraic identity, a discrete model or an implication with an analytic hypothesis made explicit. For a rational estimate, read the factors used to clear denominators before interpreting a natural-number inequality. Natural subtraction truncates at zero. Integer subtraction retains the sign.
 
-The accompanying Lean project imports the complete book and a set of companion modules in C26Lab. The union bounds in Chapter 11 use Mathlib measures. The companion modules retain their standard-library models. In particular, checking a bound conditional on a moment estimate does not prove the analytic moment estimate itself. The external results and their hypotheses are identified where they are used.
+The accompanying Lean project imports the complete book and a set of companion modules in C26Lab. The Gaussian calculation and the union bounds in Chapters 10 and 11 use Mathlib measures. The companion modules retain their standard-library models. In particular, checking a bound conditional on a moment estimate does not prove the analytic moment estimate itself. The external results and their hypotheses are identified where they are used.
 -/
 
 /-!
@@ -802,7 +811,7 @@ theorem cfGaussianBudget :
 
 A second certificate avoids taking a logarithm. The tangent bound exp(x) ≥ 1+x gives exp(7/400) ≥ 407/400. Raise to the fortieth power. The integer inequality 407 to the fortieth power > 2 times 400 to the fortieth power shows that exp(7/10) exceeds two. Use twenty-one copies of this comparison, the inequality 1882/128 ≥ 21 times 7/10, and the identity exp(z) exp(−z) = 1. The leading factor two in the tail estimate consumes one of the twenty-one bits.
 
-This proof is a useful way to audit a reported row budget. The Tilt module starts from the stated tail bound. It tracks the four properties of the exponential used in the calculation, namely its value at zero, the addition law, positivity and the tangent inequality. Deriving the Gaussian integral and deciding whether the proposed random sketch satisfies its hypotheses remain separate analytic questions.
+This proof is a useful way to audit a reported row budget. The Tilt module starts from the stated tail bound. It tracks the four properties of the exponential used in the calculation, namely its value at zero, the addition law, positivity and the tangent inequality. The derivation below proves the one-direction estimate for Gaussian rows. The arithmetic certificate alone does not establish the estimate for a different sketch distribution.
 
 ## A variance check on the exponent
 
@@ -816,6 +825,289 @@ The squared standard normal has expectation one and variance two, from the secon
 theorem cfScaling (m p q : Nat) :
     (4*m)*p^2*q^2 = m*(2*p)^2*q^2 := by
   grind
+
+/-!
+## The one-row integral
+
+Let Z have the standard normal law on the real line, with mean zero and variance one. Its density is exp(−x²/2) divided by √(2π), where π is the circle constant. For a real tilt t, the moment generating function of Z² is the expectation of exp(tZ²), provided the integrand is integrable.
+
+**Proposition 10.5 · Tilt one normal square.** For every real t < 1/2, exp(tZ²) is integrable and its expectation is 1/√(1−2t).
+
+**Proof.** Set b=1/2−t, which is positive. The density times exp(tx²) is exp(−bx²)/√(2π), since adding the two exponents gives −bx². The Gaussian integral is finite and equals √(π/b) for b>0. Changing variables from x to √b x gives the factor 1/√b in that integral. Multiplication by 1/√(2π) now gives 1/√(2b), with both radicands positive. This proves integrability and the formula for every negative as well as every admissible positive tilt. □
+-/
+
+theorem cfSquareGaussian (t : ℝ) (ht : t < 1/2) :
+    Integrable (fun x : ℝ => Real.exp (t*x^2)) (gaussianReal 0 1) ∧
+    mgf (fun x : ℝ => x^2) (gaussianReal 0 1) t =
+      (Real.sqrt (1-2*t))⁻¹ := by
+  have hb : 0 < (1/2:ℝ)-t := sub_pos.mpr ht
+  have hv : (1 : NNReal) ≠ 0 := one_ne_zero
+  have shape (x : ℝ) : gaussianPDFReal 0 1 x * Real.exp (t*x^2) =
+      (Real.sqrt (2*Real.pi))⁻¹ *
+        Real.exp (-((1/2:ℝ)-t)*x^2) := by
+    simp only [gaussianPDFReal, NNReal.coe_one, mul_one, sub_zero]
+    rw [mul_assoc, ← Real.exp_add]
+    congr 2
+    ring
+  constructor
+  · rw [gaussianReal_of_var_ne_zero 0 hv,
+      integrable_withDensity_iff_integrable_smul₀'
+        (measurable_gaussianPDF 0 1).aemeasurable
+        (ae_of_all _ fun x => gaussianPDF_lt_top)]
+    simp_rw [show ∀ x : ℝ, (gaussianPDF 0 1 x).toReal =
+      gaussianPDFReal 0 1 x from fun x => ENNReal.toReal_ofReal
+        (gaussianPDFReal_nonneg 0 1 x), smul_eq_mul, shape]
+    exact (integrable_exp_neg_mul_sq hb).const_mul _
+  · rw [mgf, integral_gaussianReal_eq_integral_smul hv]
+    simp only [smul_eq_mul, shape, integral_const_mul,
+      integral_gaussian]
+    rw [← div_eq_inv_mul, ← Real.sqrt_div (by positivity),
+      ← Real.sqrt_inv]
+    congr 1
+    field_simp [hb.ne', Real.pi_pos.ne']
+
+/-!
+## From one row to independent rows
+
+**Proposition 10.6 · Multiply the tilted moments.** Let Z₁,…,Zₘ be independent measurable standard normal random variables on a common probability space, and let Y be the sum of their squares. For t < 1/2, exp(tY) is integrable and its expectation is (1/√(1−2t)) raised to the m-th power. An empty sum has Y=0 and gives expectation one.
+
+**Proof.** Squaring each variable separately preserves independence. The exponential of t times the sum is the product of the m exponentials. The expectation of that product is the product of the expectations, by independence and the integrability of the individual factors established in Proposition 10.5. Equality in law transfers each factor's integrability and expectation from the standard normal density to the variable Zᵢ. All m factors are therefore the same number. For an empty product the integrand is the constant one. □
+-/
+
+theorem cfIndependentSquares {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {m : Nat} (Z : Fin m → Ω → ℝ)
+    (meas : ∀ i, Measurable (Z i))
+    (independent : iIndepFun Z μ)
+    (law : ∀ i, HasLaw (Z i) (gaussianReal 0 1) μ)
+    (t : ℝ) (ht : t < 1/2) :
+    let Y := ∑ i, (fun ω => (Z i ω)^2)
+    Integrable (fun ω => Real.exp (t*Y ω)) μ ∧
+      mgf Y μ t = ((Real.sqrt (1-2*t))⁻¹)^m := by
+  let X := fun i : Fin m => fun ω => (Z i ω)^2
+  have hX : iIndepFun X μ :=
+    independent.comp _ (fun _ => measurable_id.pow_const 2)
+  have hmeas (i : Fin m) : Measurable (X i) :=
+    (meas i).pow_const 2
+  have hrow := cfSquareGaussian t ht
+  have : IsProbabilityMeasure μ := independent.isProbabilityMeasure
+  constructor
+  · exact hX.integrable_exp_mul_sum hmeas
+      (fun i _ => (law i).integrable_comp hrow.1)
+  · change mgf (∑ i, X i) μ t = _
+    rw [hX.mgf_sum hmeas]
+    have h (i : Fin m) :
+        mgf (X i) μ t = (Real.sqrt (1-2*t))⁻¹ := by
+      calc
+        mgf (X i) μ t =
+            mgf (fun x : ℝ => x^2) (gaussianReal 0 1) t :=
+          (law i).integral_comp hrow.1.aestronglyMeasurable
+        _ = _ := hrow.2
+    simp [h]
+
+/-!
+## Keep the exact logarithmic terms
+
+**Lemma 10.7 · Lower bounds for the two rates.** If 0 ≤ ε < 1, then ε−log(1+ε) ≥ ε²/4 and −ε−log(1−ε) ≥ ε²/2.
+
+**Proof.** On the interval from zero to ε the denominators 1+x and 1−x are positive. The derivative of x−log(1+x) is 1−1/(1+x)=x/(1+x). The derivative of −x−log(1−x) is −1+1/(1−x)=x/(1−x). Both antiderivatives vanish at zero. Since 1+x ≤ 2, the first derivative is at least x/2. Since 1−x ≤ 1, the second is at least x. The fundamental theorem of calculus and the integrals of x/2 and x give the two inequalities. This argument also gives equality at ε=0. □
+-/
+
+theorem cfGaussianRates (e : ℝ) (he : 0 ≤ e) (hlt : e < 1) :
+    e^2/4 ≤ e-Real.log (1+e) ∧
+    e^2/2 ≤ -e-Real.log (1-e) := by
+  have up (x : ℝ) (hx : x ∈ Set.uIcc 0 e) : 0 < 1+x := by
+    rw [Set.uIcc_of_le he] at hx
+    linarith [hx.1]
+  have down (x : ℝ) (hx : x ∈ Set.uIcc 0 e) : 0 < 1-x := by
+    rw [Set.uIcc_of_le he] at hx
+    linarith [hx.2]
+  have iup : IntervalIntegrable (fun x => x/(1+x)) volume 0 e :=
+    (continuous_id.continuousOn.div
+      (continuous_const.add continuous_id).continuousOn
+      (fun x h => (up x h).ne')).intervalIntegrable
+  have idown :
+      IntervalIntegrable (fun x => x/(1-x)) volume 0 e :=
+    (continuous_id.continuousOn.div
+      (continuous_const.sub continuous_id).continuousOn
+      (fun x h => (down x h).ne')).intervalIntegrable
+  have eu : (∫ x in 0..e, x/(1+x)) = e-Real.log (1+e) := by
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun x => x-Real.log (1+x)) (f' := fun x => x/(1+x))
+      (fun x hx => by
+        have d := ((hasDerivAt_id x).const_add 1).log (up x hx).ne'
+        convert (hasDerivAt_id x).sub d using 1
+        · rfl
+        · simp only [id_eq]
+          field_simp [(up x hx).ne']
+          ring) iup
+    simpa using h
+  have ed : (∫ x in 0..e, x/(1-x)) = -e-Real.log (1-e) := by
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun x => -x-Real.log (1-x)) (f' := fun x => x/(1-x))
+      (fun x hx => by
+        have d := ((hasDerivAt_id x).const_sub 1).log (down x hx).ne'
+        convert (hasDerivAt_id x).neg.sub d using 1
+        · rfl
+        · simp only [id_eq]
+          field_simp [(down x hx).ne']
+          ring) idown
+    simpa using h
+  constructor
+  · rw [← eu]
+    have small := intervalIntegral.integral_mono_on he
+      ((continuous_id.div_const 2).intervalIntegrable 0 e) iup
+      (fun x hx => by
+        have hx' : x < 1 := hx.2.trans_lt hlt
+        have hp : 0 < 1+x := by linarith [hx.1]
+        apply (le_div_iff₀ hp).2
+        simp only [id_eq]
+        nlinarith [mul_nonneg hx.1 (show 0 ≤ 1-x by linarith)])
+    simp only [id_eq, intervalIntegral.integral_div,
+      integral_id] at small
+    linarith
+  · rw [← ed]
+    have small := intervalIntegral.integral_mono_on he
+      (continuous_id.intervalIntegrable 0 e) idown
+      (fun x hx => by
+        have hp : 0 < 1-x := by linarith [hx.2]
+        apply (le_div_iff₀ hp).2
+        simp only [id_eq]
+        nlinarith [sq_nonneg x])
+    simp only [id_eq, integral_id] at small
+    linarith
+
+/-!
+## Convert the moment to a probability
+
+**Theorem 10.8 · Two tails for normalized Gaussian energy.** With the independent normals and Y from Proposition 10.6, assume m>0 and 0<ε<1. The probability of |Y/m−1| ≥ ε is at most 2 exp(−mε²/8).
+
+**Proof.** Set u=ε/(2(1+ε)) and l=−ε/(2(1−ε)). The denominators are positive, u>0 and l<0. The identities 1−2u=1/(1+ε) and 1−2l=1/(1−ε) show that both tilts are below 1/2. Markov's inequality applied to exp(uY) bounds the event Y ≥ m(1+ε) by exp(−um(1+ε)) times its moment. Proposition 10.6 turns this product into exp of −m(ε−log(1+ε))/2. For exp(lY) the exponential is decreasing in Y. On Y ≤ m(1−ε) it is at least exp(lm(1−ε)), so the lower event is bounded by exp of −m(−ε−log(1−ε))/2. Lemma 10.7 bounds the upper event by exp(−mε²/8) and the lower event by exp(−mε²/4), which is at most the upper bound. Positive m makes |Y/m−1| ≥ ε exactly the union of those two events. The union bound gives the factor two. □
+-/
+
+theorem cfGaussianTail {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {m : Nat} (hm : 0 < m)
+    (Z : Fin m → Ω → ℝ) (meas : ∀ i, Measurable (Z i))
+    (independent : iIndepFun Z μ)
+    (law : ∀ i, HasLaw (Z i) (gaussianReal 0 1) μ)
+    (e : ℝ) (he : 0 < e) (hlt : e < 1) :
+    let Y := ∑ i, (fun ω => (Z i ω)^2)
+    μ.real {ω | e ≤ |Y ω / (m:ℝ)-1|} ≤
+      2*Real.exp (-(m:ℝ)*e^2/8) := by
+  let Y : Ω → ℝ := ∑ i, (fun ω => (Z i ω)^2)
+  let u : ℝ := e / (2*(1+e))
+  let l : ℝ := -e / (2*(1-e))
+  have hp : 0 < 1+e := by linarith
+  have hn : 0 < 1-e := by linarith
+  have mass : 0 < (m:ℝ) := by exact_mod_cast hm
+  have : IsProbabilityMeasure μ := independent.isProbabilityMeasure
+  have up : 1-2*u = (1+e)⁻¹ := by
+    dsimp [u]
+    field_simp [hp.ne']
+    ring
+  have lo : 1-2*l = (1-e)⁻¹ := by
+    dsimp [l]
+    field_simp [hn.ne']
+    ring
+  have ut : u < 1/2 := by
+    have pos : 0 < (1+e)⁻¹ := inv_pos.mpr hp
+    linarith
+  have lt : l < 1/2 := by
+    have pos : 0 < (1-e)⁻¹ := inv_pos.mpr hn
+    linarith
+  have zu : 0 ≤ u := by
+    exact div_nonneg he.le (by positivity)
+  have zl : l ≤ 0 := by
+    exact div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)
+  have hu := cfIndependentSquares Z meas independent law u ut
+  have hl := cfIndependentSquares Z meas independent law l lt
+  have rate := cfGaussianRates e he.le hlt
+  have gu : cgf Y μ u = (m:ℝ)/2 * Real.log (1+e) := by
+    rw [cgf, hu.2, up, Real.log_pow, Real.log_inv,
+      Real.log_sqrt (by positivity), Real.log_inv]
+    ring
+  have gl : cgf Y μ l = (m:ℝ)/2 * Real.log (1-e) := by
+    rw [cgf, hl.2, lo, Real.log_pow, Real.log_inv,
+      Real.log_sqrt (by positivity), Real.log_inv]
+    ring
+  have ux : -u*((m:ℝ)*(1+e)) = -(m:ℝ)*e/2 := by
+    dsimp [u]
+    field_simp [hp.ne']
+  have lx : -l*((m:ℝ)*(1-e)) = (m:ℝ)*e/2 := by
+    dsimp [l]
+    field_simp [hn.ne']
+  have upper : μ.real {ω | (m:ℝ)*(1+e) ≤ Y ω} ≤
+      Real.exp (-(m:ℝ)*e^2/8) := by
+    have h := measure_ge_le_exp_cgf ((m:ℝ)*(1+e)) zu hu.1
+    rw [gu, ux] at h
+    apply h.trans (Real.exp_le_exp.mpr _)
+    nlinarith [mul_le_mul_of_nonneg_left rate.1 mass.le]
+  have lower : μ.real {ω | Y ω ≤ (m:ℝ)*(1-e)} ≤
+      Real.exp (-(m:ℝ)*e^2/8) := by
+    have h := measure_le_le_exp_cgf ((m:ℝ)*(1-e)) zl hl.1
+    rw [gl, lx] at h
+    apply h.trans (Real.exp_le_exp.mpr _)
+    nlinarith [mul_le_mul_of_nonneg_left rate.2 mass.le,
+      mul_nonneg mass.le (sq_nonneg e)]
+  have event : {ω | e ≤ |Y ω/(m:ℝ)-1|} =
+      {ω | (m:ℝ)*(1+e) ≤ Y ω} ∪
+      {ω | Y ω ≤ (m:ℝ)*(1-e)} := by
+    ext ω
+    simp only [Set.mem_ofPred_eq, Set.mem_union, abs_eq_max_neg,
+      le_max_iff]
+    constructor
+    · rintro (h | h)
+      · left
+        rw [mul_comm]
+        exact (le_div_iff₀ mass).1 (by linarith)
+      · right
+        rw [mul_comm]
+        exact (div_le_iff₀ mass).1 (by linarith)
+    · rintro (h | h)
+      · left
+        rw [mul_comm] at h
+        linarith [(le_div_iff₀ mass).2 h]
+      · right
+        rw [mul_comm] at h
+        linarith [(div_le_iff₀ mass).2 h]
+  change μ.real {ω | e ≤ |Y ω/(m:ℝ)-1|} ≤ _
+  rw [event]
+  exact (measureReal_union_le _ _).trans
+    (by simpa [two_mul] using add_le_add upper lower)
+
+/-!
+## Apply the tail bound to a fixed direction
+
+**Corollary 10.9 · A fixed unit vector through a Gaussian sketch.** Let the m unscaled rows be independent measurable standard Gaussian vectors in d-dimensional Euclidean space. Let x be a fixed unit vector and form S by dividing every row by √m, where m>0. If 0<ε<1, the probability of |‖Sx‖²−1| ≥ ε is at most 2 exp(−mε²/8).
+
+**Proof.** Projection onto x is the continuous linear functional v ↦ ⟨x,v⟩. It sends a standard Gaussian row to a real Gaussian whose mean is zero and whose variance equals the square of the functional's norm. That norm is ‖x‖=1, so each projected row is a standard normal. Applying the same measurable functional separately to each row preserves their independence. The sum of the squared projected rows divided by m is exactly ‖Sx‖², because each row was scaled by 1/√m. Apply Theorem 10.8 to that normalized sum. The vector x is a parameter chosen before the rows are drawn. □
+-/
+
+theorem cfGaussianProjection {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {m d : Nat} (hm : 0 < m)
+    (x : EuclideanSpace ℝ (Fin d)) (hx : ‖x‖ = 1)
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin d))
+    (meas : ∀ i, Measurable (row i))
+    (independent : iIndepFun row μ)
+    (law : ∀ i, HasLaw (row i) (stdGaussian _) μ)
+    (e : ℝ) (he : 0 < e) (hlt : e < 1) :
+    μ.real {ω | e ≤
+      |(∑ i, (innerSL ℝ x (row i ω))^2) / (m:ℝ)-1|} ≤
+      2*Real.exp (-(m:ℝ)*e^2/8) := by
+  let L : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ :=
+    innerSL ℝ x
+  have projected : (stdGaussian _).map L = gaussianReal 0 1 := by
+    rw [IsGaussian.map_eq_gaussianReal L,
+      integral_strongDual_stdGaussian, variance_dual_stdGaussian]
+    dsimp [L]
+    rw [innerSL_apply_norm, hx]
+    norm_num
+  have result := cfGaussianTail hm
+    (fun i => L ∘ row i)
+    (fun i => L.continuous.measurable.comp (meas i))
+    (independent.comp _ (fun _ => L.continuous.measurable))
+    (fun i => HasLaw.comp ⟨L.continuous.aemeasurable, projected⟩
+      (law i)) e he hlt
+  simpa [L, Finset.sum_apply] using result
 
 /-!
 # 11. How many lengths must survive?

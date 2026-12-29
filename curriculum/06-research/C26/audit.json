@@ -1,7 +1,7 @@
 {
-  "source_sha256": "c47671c9a4486cd70fa16800a0fbf5c56f186d39eef6fc4efe3197adaaeff935",
+  "source_sha256": "ca5c867b1228cb1cb8cbe0fa2a3aa169a285a96698ed76847688d05b2f8ee295",
   "lean": "4.36.0",
-  "theorems": 243,
+  "theorems": 248,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -159,6 +159,31 @@
     ],
     "C26.cfGaussianBudget": [],
     "C26.cfScaling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfSquareGaussian": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfIndependentSquares": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfGaussianRates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfGaussianTail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfGaussianProjection": [
       "Classical.choice",
       "Quot.sound",
       "propext"

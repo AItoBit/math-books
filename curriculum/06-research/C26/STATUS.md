@@ -1,16 +1,24 @@
 # C26 · Draft review
 
-[Randomized Numerical Linear Algebra](README.md) is a 355-page working edition with a 350-page target for readers of C3 and P8. The local priority list and the research catalogue agree on all 120 listed codes, titles, prerequisites and page targets.
+[Randomized Numerical Linear Algebra](README.md) is a 365-page working edition with a 350-page target for readers of C3 and P8. The local priority list and the research catalogue agree on all 120 listed codes, titles, prerequisites and page targets.
 
 [PR #89](https://github.com/AItoBit/math-books/pull/89) continues the sign-census edition. [PR #88](https://github.com/AItoBit/math-books/pull/88) is a separate alternative for the same catalogue paths. Review their differences before choosing a single edition.
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 95 numbered arguments with the formal statements in Chapters 1–22 and 46. Several of these proofs take mathematical facts as inputs. There are 148 further numbered arguments in Chapters 23–45 and 47–60 awaiting comparison. The unnumbered arguments also need review.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 100 numbered arguments with the formal statements in Chapters 1–22 and 46. Several of these proofs take mathematical facts as inputs. There are 148 further numbered arguments in Chapters 23–45 and 47–60 awaiting comparison. The unnumbered arguments also need review.
 
 The library includes a proof of the lower-tail estimate for a finite array of independent fair signs. It uses an ordered field with an explicit Archimedean property and four laws of the exponential. It never samples a continuous random variable. The upper-tail argument using an auxiliary normal variable still depends on the Gaussian integral and a change of averaging order.
 
-## Chapters 11 and 12
+## Chapters 10–12
+
+The inline declarations 10.5–10.9 start with the normal density and prove the
+tilted moment and integrability, multiply moments of independent rows,
+derive both rates by integration and obtain the two-sided tail bound. The
+final corollary applies it to a fixed unit vector and independent standard
+Gaussian vector rows. This supplies the one-direction estimate assumed by the
+earlier numerical certificates. The book still needs a formal end-to-end
+link from the full sketch model to the simultaneous pair and subspace events.
 
 | Item | What was checked | Assumptions and scope |
 | --- | --- | --- |
@@ -54,11 +62,11 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 243 inline and 620 public companion declarations.
-- The rendered PDF has 355 pages against a target of 350 and 428 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 248 inline and 620 public companion declarations.
+- The rendered PDF has 365 pages against a target of 350 and 438 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
 - The manifest records SHA-256 hashes of the primary editions. The companion audit includes a separate hash for each module.
 
 ## Outstanding work
 
-Review the other 148 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Supply missing geometric, analytical and probabilistic inputs. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.
+Review the other 148 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Connect the fixed-direction bound to simultaneous sketch guarantees and close the remaining geometric and analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.

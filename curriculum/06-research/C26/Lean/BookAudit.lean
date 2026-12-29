@@ -40,6 +40,11 @@ import C26
 #print axioms C26.cfIntegrands
 #print axioms C26.cfGaussianBudget
 #print axioms C26.cfScaling
+#print axioms C26.cfSquareGaussian
+#print axioms C26.cfIndependentSquares
+#print axioms C26.cfGaussianRates
+#print axioms C26.cfGaussianTail
+#print axioms C26.cfGaussianProjection
 #print axioms C26.cfPairsFormula
 #print axioms C26.cfSimplex
 #print axioms C26.cfMargin

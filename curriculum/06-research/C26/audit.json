@@ -1,5 +1,5 @@
 {
-  "source_sha256": "27c60c1907a20e0be82352d1b67b5aa92421c5f3481bcad7da3cb87398a0dc2c",
+  "source_sha256": "a911c433eae8916d79977151569a03852a4088fbda7b459c404d851bb56ec9ee",
   "lean": "4.36.0",
   "theorems": 240,
   "dependencies": {
@@ -160,7 +160,6 @@
     ],
     "C26.cfSimplex": [],
     "C26.cfMargin": [
-      "Quot.sound",
       "propext"
     ],
     "C26.cfLostDirection": [
@@ -172,6 +171,7 @@
       "propext"
     ],
     "C26.cfAbsorb": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],

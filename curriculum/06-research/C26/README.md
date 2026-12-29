@@ -1,6 +1,6 @@
 # C26 · Randomized Numerical Linear Algebra
 
-350 PDF pages · 61 chapters · 120 solved exercises · 20 figures
+352 draft PDF pages of 350 planned · 61 chapters · 120 solved exercises · 20 figures
 
 [PDF](C26.pdf) · [EPUB](C26.epub) · [Verso source](C26.lean) · [Offline HTML](C26.html)
 
@@ -16,7 +16,9 @@ In Chapter 1, a deterministic fallback gets the right answer on average just as 
 
 ## Proof coverage
 
-This working edition has 240 inline Lean declarations and 329 public companion theorems. Several helpers can support a single argument. The [comparison of 48 numbered arguments](Lean/Correspondence.md) covers Chapters 1–10, 22 and 46. In particular it distinguishes the input assumptions from the conclusions of the formal statements. The other 192 arguments still need this review. Some inline proofs establish only a numerical consequence or a restricted model.
+**Draft.** The [review record](STATUS.md) distinguishes exact matches from partial numerical checks and tracks unnumbered arguments. The full proof inventory and publication review remain open.
+
+This working edition has 240 inline Lean declarations and 329 public companion theorems. Several helpers can support a single argument. The [comparison of 53 numbered arguments](Lean/Correspondence.md) covers Chapters 1–11, 22 and 46, and Lemma 12.2. In particular it distinguishes the input assumptions from the conclusions of the formal statements. The other 187 numbered arguments still need this review. Some inline proofs establish only a numerical consequence or a restricted model.
 
 [Proof index](proofs.md) · [Inline dependencies](axioms.txt) · [Audit](audit.json) · [Hashes and page numbers](edition.json)
 
@@ -52,55 +54,55 @@ For the illustrated editions, follow the [renderer guide](../../../tools/researc
 | [9. Buying confidence with repetitions](C26.pdf#page=57) | 57 |
 | [10. A Gaussian calculation with constants](C26.pdf#page=62) | 62 |
 | [11. How many lengths must survive?](C26.pdf#page=68) | 68 |
-| [12. From a finite net to an entire sphere](C26.pdf#page=74) | 74 |
-| [13. Exponential accuracy from binary randomness](C26.pdf#page=80) | 80 |
-| [14. Spread the mass before taking samples](C26.pdf#page=85) | 85 |
-| [15. A complete transform followed by a short read](C26.pdf#page=91) | 91 |
-| [16. A row seen from the column space](C26.pdf#page=98) | 98 |
-| [17. Uniform sampling and coherence](C26.pdf#page=104) | 104 |
-| [18. Which sampling law buys the smallest bound?](C26.pdf#page=109) | 109 |
-| [19. The variance of a sampled Gram matrix](C26.pdf#page=114) | 114 |
-| [20. A simultaneous bound from matrix Chernoff](C26.pdf#page=119) | 119 |
-| [21. The price of seeing every direction](C26.pdf#page=124) | 124 |
-| [22. Estimating leverage before sampling](C26.pdf#page=130) | 130 |
-| [23. The cross term the embedding misses](C26.pdf#page=136) | 136 |
-| [24. Two tolerances for least squares](C26.pdf#page=142) | 142 |
-| [25. A sketch as a change of coordinates](C26.pdf#page=147) | 147 |
-| [26. Refinement with the true residual](C26.pdf#page=152) | 152 |
-| [27. What a small computed residual certifies](C26.pdf#page=157) | 157 |
-| [28. Leverage at a chosen resolution](C26.pdf#page=163) | 163 |
-| [29. An effective dimension for sampling](C26.pdf#page=169) | 169 |
-| [30. From one direction to a projection cost](C26.pdf#page=174) | 174 |
-| [31. Finding the range before finding the factors](C26.pdf#page=181) | 181 |
-| [32. A graph inside the sampled space](C26.pdf#page=187) | 187 |
-| [33. What the extra Gaussian columns buy](C26.pdf#page=192) | 192 |
-| [34. Spectral error and the shape of a tail](C26.pdf#page=197) | 197 |
-| [35. Power iteration without forming a large power](C26.pdf#page=202) | 202 |
-| [36. Keeping the Krylov history](C26.pdf#page=207) | 207 |
-| [37. Return exactly k directions](C26.pdf#page=212) | 212 |
-| [38. Principal components and ambiguous directions](C26.pdf#page=217) | 217 |
-| [39. A positive approximation from one block of columns](C26.pdf#page=222) | 222 |
-| [40. A fixed rank trace guarantee](C26.pdf#page=229) | 229 |
-| [41. A shifted solve with a positive sketch](C26.pdf#page=234) | 234 |
-| [42. Recovering coefficients in one pass](C26.pdf#page=239) | 239 |
-| [43. Two subspaces and a streaming core](C26.pdf#page=245) | 245 |
-| [44. Measure a residual with fresh randomness](C26.pdf#page=251) | 251 |
-| [45. Stopping on evidence](C26.pdf#page=257) | 257 |
-| [46. A trace from a quadratic form](C26.pdf#page=264) | 264 |
-| [47. The price of an off-diagonal entry](C26.pdf#page=270) | 270 |
-| [48. Confidence is a separate resource](C26.pdf#page=275) | 275 |
-| [49. Pay exactly for a subspace](C26.pdf#page=279) | 279 |
-| [50. An inverse accuracy law for positive matrices](C26.pdf#page=284) | 284 |
-| [51. Exchange the pilot and the test](C26.pdf#page=290) | 290 |
-| [52. All questions in one batch](C26.pdf#page=296) | 296 |
-| [53. The measure seen by a vector](C26.pdf#page=301) | 301 |
-| [54. Why k steps buy nearly twice as many moments](C26.pdf#page=306) | 306 |
-| [55. The logarithm has two error budgets](C26.pdf#page=311) | 311 |
-| [56. A preconditioner with a known determinant](C26.pdf#page=316) | 316 |
-| [57. When one probe can be justified](C26.pdf#page=321) | 321 |
-| [58. Enumerate every probe](C26.pdf#page=326) | 326 |
-| [59. A control variate can beat deflation](C26.pdf#page=331) | 331 |
-| [60. A decision under a product budget](C26.pdf#page=336) | 336 |
-| [61. Reading guide and subject index](C26.pdf#page=343) | 343 |
+| [12. From a finite net to an entire sphere](C26.pdf#page=76) | 76 |
+| [13. Exponential accuracy from binary randomness](C26.pdf#page=82) | 82 |
+| [14. Spread the mass before taking samples](C26.pdf#page=87) | 87 |
+| [15. A complete transform followed by a short read](C26.pdf#page=93) | 93 |
+| [16. A row seen from the column space](C26.pdf#page=100) | 100 |
+| [17. Uniform sampling and coherence](C26.pdf#page=106) | 106 |
+| [18. Which sampling law buys the smallest bound?](C26.pdf#page=111) | 111 |
+| [19. The variance of a sampled Gram matrix](C26.pdf#page=116) | 116 |
+| [20. A simultaneous bound from matrix Chernoff](C26.pdf#page=121) | 121 |
+| [21. The price of seeing every direction](C26.pdf#page=126) | 126 |
+| [22. Estimating leverage before sampling](C26.pdf#page=132) | 132 |
+| [23. The cross term the embedding misses](C26.pdf#page=138) | 138 |
+| [24. Two tolerances for least squares](C26.pdf#page=144) | 144 |
+| [25. A sketch as a change of coordinates](C26.pdf#page=149) | 149 |
+| [26. Refinement with the true residual](C26.pdf#page=154) | 154 |
+| [27. What a small computed residual certifies](C26.pdf#page=159) | 159 |
+| [28. Leverage at a chosen resolution](C26.pdf#page=165) | 165 |
+| [29. An effective dimension for sampling](C26.pdf#page=171) | 171 |
+| [30. From one direction to a projection cost](C26.pdf#page=176) | 176 |
+| [31. Finding the range before finding the factors](C26.pdf#page=183) | 183 |
+| [32. A graph inside the sampled space](C26.pdf#page=189) | 189 |
+| [33. What the extra Gaussian columns buy](C26.pdf#page=194) | 194 |
+| [34. Spectral error and the shape of a tail](C26.pdf#page=199) | 199 |
+| [35. Power iteration without forming a large power](C26.pdf#page=204) | 204 |
+| [36. Keeping the Krylov history](C26.pdf#page=209) | 209 |
+| [37. Return exactly k directions](C26.pdf#page=214) | 214 |
+| [38. Principal components and ambiguous directions](C26.pdf#page=219) | 219 |
+| [39. A positive approximation from one block of columns](C26.pdf#page=224) | 224 |
+| [40. A fixed rank trace guarantee](C26.pdf#page=231) | 231 |
+| [41. A shifted solve with a positive sketch](C26.pdf#page=236) | 236 |
+| [42. Recovering coefficients in one pass](C26.pdf#page=241) | 241 |
+| [43. Two subspaces and a streaming core](C26.pdf#page=247) | 247 |
+| [44. Measure a residual with fresh randomness](C26.pdf#page=253) | 253 |
+| [45. Stopping on evidence](C26.pdf#page=259) | 259 |
+| [46. A trace from a quadratic form](C26.pdf#page=266) | 266 |
+| [47. The price of an off-diagonal entry](C26.pdf#page=272) | 272 |
+| [48. Confidence is a separate resource](C26.pdf#page=277) | 277 |
+| [49. Pay exactly for a subspace](C26.pdf#page=281) | 281 |
+| [50. An inverse accuracy law for positive matrices](C26.pdf#page=286) | 286 |
+| [51. Exchange the pilot and the test](C26.pdf#page=292) | 292 |
+| [52. All questions in one batch](C26.pdf#page=298) | 298 |
+| [53. The measure seen by a vector](C26.pdf#page=303) | 303 |
+| [54. Why k steps buy nearly twice as many moments](C26.pdf#page=308) | 308 |
+| [55. The logarithm has two error budgets](C26.pdf#page=313) | 313 |
+| [56. A preconditioner with a known determinant](C26.pdf#page=318) | 318 |
+| [57. When one probe can be justified](C26.pdf#page=323) | 323 |
+| [58. Enumerate every probe](C26.pdf#page=328) | 328 |
+| [59. A control variate can beat deflation](C26.pdf#page=333) | 333 |
+| [60. A decision under a product budget](C26.pdf#page=338) | 338 |
+| [61. Reading guide and subject index](C26.pdf#page=345) | 345 |
 
 [Research catalogue](../README.md)

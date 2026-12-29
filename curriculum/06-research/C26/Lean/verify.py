@@ -102,7 +102,8 @@ for mod in mods:
 check(len(set(inline + supp)) == len(inline + supp), "Duplicate name")
 index = (here / "Correspondence.md").read_text(encoding="utf-8")
 rows = re.findall(r"^\| (\d+\.\d+) \| ([^|]+) \| ([^|]+) \|", index, re.M)
-expected = [f"{ch}.{n}" for ch in [*range(1, 11), 22, 46] for n in range(1, 5)]
+expected = [f"{ch}.{n}" for ch in [*range(1, 12), 22, 46] for n in range(1, 5)]
+expected.insert(44, "12.2")
 check([r[0] for r in rows] == expected, "Review set or order changed")
 for num, name, extras in rows:
     check(numbered[num] == name.strip(chr(96)), "Inline link at " + num)

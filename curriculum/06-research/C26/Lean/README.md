@@ -1,6 +1,6 @@
 # C26 · Lean 4 formalization
 
-The project checks 240 [book declarations](../C26.lean) and 329 public companion theorems with Lean 4.36.0 and the standard library. The [correspondence table](Correspondence.md) explains where to look for 48 of the numbered arguments. For the remaining 192, the combination of English and inline Lean needs a separate review before claiming full formal coverage.
+The project checks 240 [book declarations](../C26.lean) and 329 public companion theorems with Lean 4.36.0 and the standard library. The [correspondence table](Correspondence.md) explains where to look for 53 of the numbered arguments. For the remaining 187, the combination of English and inline Lean needs a separate review before claiming full formal coverage.
 
 | Chapters | Modules | Main question |
 | --- | --- | --- |

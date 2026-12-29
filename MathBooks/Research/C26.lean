@@ -828,26 +828,50 @@ For N at least two, take m at least 8ε⁻² log(N(N−1)/δ). This proves a for
 The union bound rests on a pointwise inequality between indicators. At one outcome the indicator that some test fails is at most the number of failed tests. Taking expectations requires no independence among the tests. This matters because they all use the same random matrix.
 -/
 
-def cfPairs : Nat → Nat
-  | 0 => 0
-  | k+1 => cfPairs k + k
+def cfPairs : Nat → List (Nat × Nat)
+  | 0 => []
+  | k+1 => cfPairs k ++ (List.range k).map (fun i => (i, k))
 
 /-!
 
-**Proposition 11.1 · Count unordered pairs.** The number of tests obtained by comparing each new point with each previous point equals N(N−1)/2 before discarding duplicates.
+**Proposition 11.1 · Count unordered pairs.** Index N locations from zero through N−1, keeping separate indices even for coincident locations. The list obtained by comparing each new location with each earlier one contains exactly the pairs (i,j) with i < j < N, without repetitions. If L is its length, then 2L+N=N². Thus the test budget before discarding zero or repeated directions is N(N−1)/2.
 
-**Proof.** Adding point k+1 creates k new pairs. The formula 2 times the count plus N equals N² avoids subtraction at N equal to zero and satisfies this recurrence.
+**Proof.** At N=0 the list is empty and both sides of the length identity are zero. On adding the location indexed k, append precisely the pairs (i,k) with 0 ≤ i < k. Each new first index occurs once and its second index differs from all the old second indices. The old and new lists together therefore have exactly the required membership and contain no repetitions. There are k new entries. Twice the length plus the new number of locations increases by 2k+1, the difference between (k+1)² and k². This establishes the claim by induction. □
 -/
 
 theorem cfPairsFormula (n : Nat) :
-    2*cfPairs n+n = n^2 := by
+    2*(cfPairs n).length+n = n^2 ∧
+    (∀ i j, (i,j) ∈ cfPairs n ↔ i < j ∧ j < n) ∧
+    (cfPairs n).Nodup := by
   induction n with
-  | zero => decide
+  | zero => simp [cfPairs]
   | succ n ih =>
+    obtain ⟨count, members, distinct⟩ := ih
     rw [cfPairs]
-    have a : (n+1)^2 = n^2+2*n+1 := by grind
-    rw [a]
-    omega
+    have newMember (i j : Nat) :
+        (i,j) ∈ (List.range n).map (fun v => (v,n)) ↔
+        i < n ∧ j = n := by
+      simp [List.mem_map, List.mem_range, and_left_comm, eq_comm]
+    refine ⟨?_, ?_, ?_⟩
+    · rw [List.length_append, List.length_map, List.length_range]
+      have step : (n+1)^2 = n^2+2*n+1 := by grind
+      rw [step]
+      omega
+    · intro i j
+      rw [List.mem_append, members, newMember]
+      omega
+    · apply List.nodup_append.mpr
+      refine ⟨distinct, ?_, ?_⟩
+      · apply List.pairwise_map.mpr
+        apply List.Pairwise.imp _ (List.nodup_range (n := n))
+        intro a b hab h
+        exact hab (congrArg Prod.fst h)
+      · intro p hp q hq eq
+        subst q
+        obtain ⟨i,j⟩ := p
+        have oldBound := ((members i j).mp hp).2
+        have newIndex := ((newMember i j).mp hq).2
+        omega
 
 /-!
 
@@ -872,33 +896,38 @@ This is the two-sided comparison of Chapter 6 in a different feasible set. The s
 
 For an exact identification theorem suppose the nearest original point is unique. A sufficient margin is that the second smallest squared distance times 1−ε exceed the smallest squared distance times 1+ε. Equality of the two bounds permits a tie in the sketch and an arbitrary tie rule could return the wrong label.
 
-**Lemma 11.3 · A margin preserves order.** Let f and g be original squared distances with q+p times f strictly below q−p times g, where each multiplier is parenthesized. Under upper and lower bands on their sketches the first sketched distance is strictly smaller.
+**Lemma 11.3 · A margin preserves order.** Let f and g be original squared distances and u and v their sketched squared distances. Fix 0 ≤ ε < 1. Suppose u ≤ (1+ε)f, (1−ε)g ≤ v and (1+ε)f < (1−ε)g. Then u < v. For identifying a unique nearest candidate, use the smallest original squared distance for f and apply the lemma to each competing candidate as g.
 
-**Proof.** Combine the upper and lower bands with the strict margin to obtain q times the first sketched distance strictly below q times the second. A contrary order is preserved by multiplication by any natural q and gives a contradiction.
+**Proof.** The upper band places u at or below (1+ε)f. The strict margin places (1+ε)f below (1−ε)g. The lower band places (1−ε)g at or below v. The chain has a strict step and therefore so does its conclusion. The calculation uses only the order axioms and applies in every linearly ordered commutative ring. □
 -/
 
-theorem cfMargin (p q f g u v : Nat)
-    (hf : q*u ≤ (q+p)*f) (hg : (q-p)*g ≤ q*v)
-    (h : (q+p)*f < (q-p)*g) : u < v := by
-  apply Decidable.byContradiction
-  intro a
-  have b := Nat.mul_le_mul_left q (Nat.le_of_not_gt a)
-  omega
+theorem cfMargin {K : Type} [Lean.Grind.CommRing K]
+     [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] (e f g u v : K)
+    (_he : 0 ≤ e ∧ e < 1)
+    (hu : u ≤ (1+e)*f) (hv : (1-e)*g ≤ v)
+    (margin : (1+e)*f < (1-e)*g) : u < v := by
+  exact Std.lt_of_lt_of_le (Std.lt_of_le_of_lt hu margin) hv
 
 /-!
 ## An obstruction to extending the conclusion
 
 Consider the origin and all coordinate vectors in a space of dimension d at least three. Project orthogonally onto the hyperplane perpendicular to the all-ones vector. The squared length of a projected coordinate vector is 1−1/d. Differences between distinct coordinate vectors already belong to the hyperplane, so their squared lengths are unchanged. This deterministic map preserves the pairwise squared distances of the d+1 locations to distortion 1/d but kills their all-ones combination. It has a null direction in their linear span even as the pairwise distortion tends to zero.
 
-**Exercise 11.4 · Clear the projection.** Multiply this orthogonal projector by d to obtain the matrix dI−J, where J has every entry one. Compute the squared length of a column, compare the difference of two columns with the original difference and show that each row sum vanishes.
+**Exercise 11.4 · Clear the projection.** Let d=k+3 for a natural number k. Multiply the projector by d to obtain the matrix dI−J, where J has every entry one. Write its first two columns as lists u and v. Compute their squared lengths, the squared length of u−v and the sum of each row. By permuting indices this suffices for any one column, any two distinct columns and any row. **Hint.** Set a=d−1. The remaining k+1 coordinates of both columns equal −1. Compare their tails before squaring.
 
-**Solution.** The column has a single entry d−1 and d−1 entries equal to minus one. The squared length is d(d−1). Two columns differ only at their two special coordinates, by d and minus d. A row has the same pattern as a column and sums to zero. Dividing by d restores the projection and exhibits the lost direction.
+**Solution.** The two lists begin (a,−1) and (−1,a) and have the same remaining k+1 entries. Squaring either list entrywise gives sum a²+1+(k+1)=d(d−1). Subtracting gives the entries d and −d first, followed by k+1 zeroes. Hence the squared difference has sum 2d². Each row is a permutation of the first column because the matrix is symmetric and the diagonal entry merely moves. Its sum is a−1−(k+1)=0. Dividing the column lengths by d² gives squared length 1−1/d. Dividing the difference length by d² gives 2. The row sum explains why the all-ones vector is sent to zero. □
 -/
 
-theorem cfLostDirection (d : Int) :
-    (d-1)^2 + (d-1)*(-1)^2 = d*(d-1) ∧
-    ((d-1)-(-1))^2 + ((-1)-(d-1))^2 = 2*d^2 ∧
-    (d-1)+(d-1)*(-1) = 0 := by
+theorem cfLostDirection (k : Nat) :
+    let d : Int := (k : Int)+3
+    let tail := List.replicate (k+1) (-1 : Int)
+    let u := (d-1) :: (-1) :: tail
+    let v := (-1) :: (d-1) :: tail
+    let normSq := fun xs : List Int => (xs.map (fun x => x^2)).sum
+    normSq u = d*(d-1) ∧ normSq v = d*(d-1) ∧
+    normSq (List.zipWith (· - ·) u v) = 2*d^2 ∧ u.sum = 0 := by
+  simp [List.sum_replicate_int]
   grind
 
 /-!
@@ -937,17 +966,26 @@ Expand the difference between xᵀHx and yᵀHy as
 
 Each term has magnitude at most ρD. Consequently if every net value has absolute magnitude at most α then D ≤ α+2ρD. In particular the choice ρ = 1/4 and α = ε/2 implies D ≤ ε. This is a useful place to check the constant. Expanding around y twice produces a separate quadratic remainder. The displayed two-term expansion keeps the endpoint lengths exactly one and avoids that term.
 
-**Lemma 12.2 · Absorb the unknown norm.** Let ρ = a/b with 2a < b. If bD ≤ bα+2aD and bα ≤ (b−2a)E, then D ≤ E.
+**Lemma 12.2 · Absorb the unknown norm.** Let D be the unknown norm, α the bound on the tested values and E the desired bound. Express the net radius as ρ=a/b with b positive and 2a<b. If bD ≤ bα+2aD and bα ≤ (b−2a)E, then D ≤ E.
 
-**Proof.** Subtract 2aD and use the second inequality. The remaining multiplier b−2a is strictly positive. This last sign check would fail for a net radius of one half.
+**Proof.** Subtract 2aD from the first bound to obtain (b−2a)D ≤ bα. Combine this with the second bound. If E were smaller than D, multiplication by the positive b−2a would give the opposite strict inequality. Thus D ≤ E. When ρ=1/2 the multiplier vanishes, so this argument cannot establish an upper bound on D. □
 -/
 
-theorem cfAbsorb (a b D t E : Nat) (h : 2*a < b)
-    (s : b*D ≤ b*t+2*a*D) (u : b*t ≤ (b-2*a)*E) :
-    D ≤ E := by
-  apply Nat.le_of_mul_le_mul_left _ (Nat.sub_pos_of_lt h)
-  rw [Nat.sub_mul]
-  omega
+theorem cfAbsorb {K : Type} [Lean.Grind.CommRing K]
+     [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K]
+    [Lean.Grind.OrderedRing K]
+    (a b D alpha E : K) (_hb : 0 < b) (gap : 2*a < b)
+    (tested : b*D ≤ b*alpha+2*a*D)
+    (budget : b*alpha ≤ (b-2*a)*E) : D ≤ E := by
+  have absorbed : (b-2*a)*D ≤ b*alpha := by grind
+  have combined : (b-2*a)*D ≤ (b-2*a)*E :=
+    Std.le_trans absorbed budget
+  by_cases target : D ≤ E
+  · exact target
+  · have other := Lean.Grind.OrderedRing.mul_lt_mul_of_pos_left
+        (show E < D by grind) (show 0 < b-2*a by grind)
+    exact False.elim ((Std.not_lt_of_ge combined) other)
 
 /-!
 ## An explicit Gaussian embedding

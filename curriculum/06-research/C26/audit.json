@@ -1,7 +1,7 @@
 {
-  "source_sha256": "51cba87348917ddd6c2d8e1b6ed902f7a38bfe2928b083fa3d0ab092f33b71d8",
+  "source_sha256": "32e2f055e3ae989f12d79dcf6c90b54afdd035987bcd3998bbda1cb3b4a7475d",
   "lean": "4.36.0",
-  "theorems": 338,
+  "theorems": 354,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -747,12 +747,59 @@
       "Quot.sound",
       "propext"
     ],
+    "C26.rsUniformCoherence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsUniformEnergy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsChargeReal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.rsDrawCutoff": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "C26.rsFourRows": [
+    "C26.rsAllReadsIn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsRegionSampleRank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsRegionSampleScale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsRegionFailureUnion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsRegionRankFailure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsFourRowsFirst": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsUniformSubsetMiss": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "C26.rsWithout": [
@@ -760,7 +807,43 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.rsRotate": [
+    "C26.rsDesignatedMiss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsMissLogIntegral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsMissLogTangent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsMissLogTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsMissLogBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsFlatRotationCoordinate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsFixedRotationConcentrates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsRotationReal": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],

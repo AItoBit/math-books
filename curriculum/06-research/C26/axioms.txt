@@ -1,6 +1,6 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-51cba87348917ddd6c2d8e1b6ed902f7a38bfe2928b083fa3d0ab092f33b71d8
-Checked declarations: 338
+32e2f055e3ae989f12d79dcf6c90b54afdd035987bcd3998bbda1cb3b4a7475d
+Checked declarations: 354
 'C26.cfLossPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBudget' depends on axioms: [propext, Quot.sound]
 'C26.cfFifteen' does not depend on any axioms
@@ -162,10 +162,26 @@ Checked declarations: 338
 'C26.rsRemoved' depends on axioms: [propext, Quot.sound]
 'C26.rsRepeatedGram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsMassCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsUniformCoherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsUniformEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsChargeReal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsDrawCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.rsFourRows' depends on axioms: [propext]
+'C26.rsAllReadsIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsRegionSampleRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsRegionSampleScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsRegionFailureUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsRegionRankFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsFourRowsFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsUniformSubsetMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsWithout' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.rsRotate' depends on axioms: [propext, Quot.sound]
+'C26.rsDesignatedMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsMissLogIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsMissLogTangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsMissLogTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsMissLogBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsFlatRotationCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsFixedRotationConcentrates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsRotationReal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsAggregate' depends on axioms: [propext]
 'C26.rsTight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsTwoMasses' depends on axioms: [propext, Classical.choice, Quot.sound]

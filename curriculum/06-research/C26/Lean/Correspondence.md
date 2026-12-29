@@ -2,7 +2,7 @@
 
 For each entry, open the numbered argument in [the book](../C26.lean). The second column names the inline theorem. In the third column, `Fit.plane` means `C26.Fit.plane` in [Fit.lean](C26Lab/Fit.lean). Names follow the same convention in every companion module.
 
-These 338 entries record an initial comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. Several entries explicitly record partial correspondence, and unnumbered obligations still require a complete inventory. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
+These 354 entries record an initial comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. Several entries explicitly record partial correspondence, and unnumbered obligations still require a complete inventory. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
 
 The scalar results use Lean's standard algebraic interfaces. For instance a statement quantified over an ordered field applies to real arithmetic given those instances. This project does not construct the real numbers. Running [verify.py](verify.py) checks both sets of names, the order of statements and arguments, and axiom dependencies. Mathematical correspondence requires reading the hypotheses and the conclusion.
 
@@ -169,10 +169,26 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 16.18 | `rsRemoved` | `Sensitivity.removed`, `Sensitivity.repeated` | Exact for the integer mass inequality. The separate frame and common null vector in 16.19–16.20 certify the counterexample in the solution. |
 | 16.19 | `rsRepeatedGram` | Inline only | Exact. The squares and mixed products of the explicit normalized columns give their Gram identity. |
 | 16.20 | `rsMassCounterexample` | Inline only | Exact. Compute all three scores and exhibit a nonzero coefficient vector that both retained rows annihilate. |
-| 17.1 | `rsDrawCutoff` | `Sensitivity.contribution`, `Sensitivity.coherence`, `Sensitivity.uniform` | Clear positive denominators before applying the inline integer ceiling. The coherence bounds use a maximizing row. The uniform identity computes the rescaled energy summed against a uniform law. |
-| 17.2 | `rsFourRows` | `Sensitivity.precisely`, `Sensitivity.unique_words`, `Sensitivity.rank_test`, `Sensitivity.failures`, `Sensitivity.cutoff`, `Sensitivity.four_rows` | For positive sample length the two monochromatic failure events are disjoint. Every index word occurs once for distinct labels. The rank test permits nonzero column scaling and the one-tenth cutoff is nine for four rows. |
-| 17.3 | `rsWithout` | `Sensitivity.incidence`, `Sensitivity.includes`, `Sensitivity.missed`, `Sensitivity.without`, `Sensitivity.log_band`, `Sensitivity.reselect` | Without replacement, count the tickets containing a fixed label. The separate replacement estimate derives the logarithm sandwich from exponential laws, given the log parameters. It uses tangent inequalities instead of integration. |
-| 17.4 | `rsRotate` | `Sensitivity.rotation`, `Sensitivity.concentrates` | A multiplier preserves energy exactly when twice its square is one. Given such a scalar the rotation concentrates equal inputs and is self-inverse. Existence of a square root is external. |
+| 17.1 | `rsUniformCoherence` | `Sensitivity.coherence` | Uses the finite maximizing row, frame trace and row cap, then the Chapter 16 inequality on represented outputs. The positive counts justify all divisions. |
+| 17.2 | `rsUniformEnergy` | `Sensitivity.uniform` | Expectation for arbitrary unit outputs under uniform marginals. Independence is unnecessary. |
+| 17.3 | `rsChargeReal` | `Sensitivity.contribution` | Real comparison with explicit positive denominators. |
+| 17.4 | `rsDrawCutoff` | Inline only | The natural ceiling test covers zero numerator when b is positive. |
+| 17.5 | `rsAllReadsIn` | Inline only | Product of probabilities of measurable inverse images for independent uniform draws. No draws gives the empty product. |
+| 17.6 | `rsRegionSampleRank` | `Sensitivity.rank_test` | Rank–nullity and the two actual normalized readings. Covers a deterministic choice of labels with repetitions. |
+| 17.7 | `rsRegionSampleScale` | Inline only | Preserves injectivity under any nonzero common scalar, including the positive sampling normalization. |
+| 17.8 | `rsRegionFailureUnion` | Inline only | Finite events under the same probability measure. Positivity of s is used to prove disjointness. |
+| 17.9 | `rsRegionRankFailure` | `Sensitivity.failures` | The event is defined using the rank of the sampled linear map. It equals the prior disjoint union. |
+| 17.10 | `rsFourRowsFirst` | `Sensitivity.four_rows` | Exact threshold equivalence for the scalar failure formula, with the probability interpretation for positive s supplied by the preceding corollary. |
+| 17.11 | `rsUniformSubsetMiss` | `Sensitivity.incidence`, `Sensitivity.includes`, `Sensitivity.missed` | Uniform counting law on subsets and the binomial counting identity. Requires s at most the population size. |
+| 17.12 | `rsWithout` | `Sensitivity.without` | The inline arithmetic compares 20(n−s) and n. The previous result supplies the probability interpretation at positive n. |
+| 17.13 | `rsDesignatedMiss` | Inline only | Direct probability on the model of independent uniform reads. There is one missing label, regardless of the effect on rank. |
+| 17.14 | `rsMissLogIntegral` | Inline only | The reciprocal is interval integrable on the strictly positive interval. The formal proof uses monotonicity of the integral. |
+| 17.15 | `rsMissLogTangent` | `Sensitivity.log_band` | Independent proof using the exponential tangent and a strict quadratic remainder from squaring. |
+| 17.16 | `rsMissLogTest` | Inline only | Real scalar test for the complementary fraction. Requires a positive tolerance. |
+| 17.17 | `rsMissLogBudget` | Inline only | Uses the strict lower bound and exact test with the same n and δ. |
+| 17.18 | `rsFlatRotationCoordinate` | Inline only | Exact conclusion for any flat real matrix and any coordinate input. |
+| 17.19 | `rsFixedRotationConcentrates` | Inline only | Produces the actual adversarial unit vector for an arbitrary fixed matrix with orthonormal rows. |
+| 17.20 | `rsRotationReal` | Inline only | The actual real normalization preserves energy and yields (√2,0) on input (1,1). |
 | 18.1 | `rsAggregate` | `Sensitivity.aggregate`, `Sensitivity.grouping`, `Sensitivity.coalesce`, `Sensitivity.unbiased`, `Sensitivity.charge` | Count actual repeated indices and preserve every Gram entry given roots of the counts. Unbiasedness is a one-draw marginal sum multiplied by the draw count. The multiplier identity is required only on nonzero rows. |
 | 18.2 | `rsTight` | `Sensitivity.ratios`, `Sensitivity.lower`, `Sensitivity.tight`, `Sensitivity.minimax`, `Sensitivity.leverage_law` | For a finite list with nonnegative scores and positive total, the smallest budget equals that total. The law is uniquely determined on all listed indices, including zero-score ones. For an orthonormal matrix the total equals its column count. |
 | 18.3 | `rsTwoMasses` | `Sensitivity.two_regions` | Compute all six ratios and characterize each feasible budget over an ordered field. Equal splitting among the nine ordinary rows is part of the sampling model. |

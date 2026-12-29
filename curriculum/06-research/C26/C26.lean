@@ -5375,23 +5375,114 @@ end
 
 # 17. Uniform sampling and coherence
 
-A uniform sample is easy to request from a database. It also permits a sharp diagnostic before any probability calculation. Ask how concentrated a unit vector in the column space can be at a single observation, compared with the average row of an orthonormal basis.
+A uniform sample is easy to request from a database. It also permits a diagnostic before any probability calculation. Compare the largest fraction of a unit output that a single row can hold with the fraction expected at an average row.
 
 ## Two scales
 
-We use the normalized coherence μ = n maxᵢ ℓᵢ / r. The trace identity implies μ is at least one, and the bound on each score implies μ is at most n/r. Some authors call the maximum leverage itself the coherence. A statement about incoherence has numerical content only after this convention is fixed. For the two-region table of Chapter 16 we have n=m+1 and r=2. The normalized coherence is n/2 independently of column units.
+Let W be a real frame with n rows and r orthonormal columns, and let ℓᵢ be the squared length of its i-th row. For positive n and r, normalize the largest score to μ = n maxᵢ ℓᵢ / r. Some authors use the maximum leverage itself as coherence. The normalization here makes one the coherence of a frame with equal scores. If s is the positive number of draws, the sampled rows are multiplied by √(n/s), so a single read at k contributes (n/s)yₖ² to the squared energy of a fixed output y.
 
-Draw s rows independently and uniformly with replacement. Give each selected row the factor √(n/s). For a fixed unit vector y in the range, the expected sum of the selected squared entries after rescaling is one. Each summand is bounded by μr/s. When a vector is concentrated on one row, this upper bound can be attained and the typical result of a short sample is zero.
+-/
 
+section
+
+open scoped ENNReal
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+
+/-!
+
+**Theorem 17.1 · Coherence controls a single read.** For positive n, r and s and an orthonormal-column frame, a maximizing row exists. Its normalized coherence lies between 1 and n/r. For each unit output in the range and each row k, the scaled squared reading is at most μr/s.
+
+**Proof.** Choose a maximizing row i in the finite nonempty set. The trace identity gives total score r, which is at most nℓᵢ by maximality and gives the lower bound after division by r. The row cap ℓᵢ ≤ 1 gives the upper bound. For a unit output the sharp coordinate bound from Chapter 16 gives yₖ² ≤ ℓₖ ≤ ℓᵢ. Multiply by the positive n/s and substitute the coherence.
+-/
+
+theorem rsUniformCoherence {n r s : ℕ} (hn : 0 < n) (hr : 0 < r) (hs :
+  0 < s)
+    (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b : Fin r, ∑ j, W j a * W j b = if a = b then 1 else 0)
+      :
+    ∃ i : Fin n, (∀ k, rsScore W k ≤ rsScore W i) ∧
+      let c := (n:ℝ) * rsScore W i / r
+      1 ≤ c ∧ c ≤ (n:ℝ)/r ∧
+      ∀ y ∈ Set.range (rsEval W), (∑ j, (y j)^2) = 1 →
+        ∀ k, (n:ℝ)/s * (y k)^2 ≤ c*r/s := by
+  obtain ⟨i, largest, total, cap⟩ := cfSampleMaximumNormalizedRow hn W
+    orth
+  have r0 : 0 < (r:ℝ) := Nat.cast_pos.mpr hr
+  refine ⟨i, largest, ?_, ?_, ?_⟩
+  · apply (le_div_iff₀ r0).mpr
+    rw [one_mul, rsScore]
+    exact total
+  · exact div_le_div_of_nonneg_right cap r0.le
+  · intro y hy unit k
+    have visible := (rsLeastScore W orth k).1.2 y hy
+    rw [unit,mul_one] at visible
+    have dom : (y k)^2 ≤ rsScore W i := visible.trans (largest k)
+    calc
+      _ ≤ (n:ℝ)/s * rsScore W i :=
+        mul_le_mul_of_nonneg_left dom (by positivity)
+      _ = _ := by
+        have sn : (s:ℝ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr hs)
+        field_simp
+
+/-!
+
+**Proposition 17.2 · The sampled energy has mean one.** Let each of the s positive draws have the uniform law on the n positive rows. For a fixed unit vector y, the expected sum of its scaled squared readings equals one.
+
+**Proof.** The squared coordinates sum to one, so their uniform average is 1/n. They are integrable on the finite row set, and using each marginal law transfers that average to the corresponding draw. Multiplying by n/s gives an expected contribution of 1/s. Sum the s integrals. The argument uses only the marginal laws.
+-/
+
+theorem rsUniformEnergy {n s : ℕ} (hn : 0 < n) (hs : 0 < s)
+    (I : Fin s → Ω → Fin n) (law : ∀ i, HasLaw (I i) (uniformOn
+      Set.univ) μ)
+    (y : Fin n → ℝ) (unit : (∑ j, (y j)^2) = 1) :
+    (∫ ω, ∑ k, (n:ℝ)/s * (y (I k ω))^2 ∂μ) = 1 := by
+  let _ : Nonempty (Fin n) := ⟨⟨0,hn⟩⟩
+  let g (j : Fin n) := (y j)^2
+  have gi : Integrable g (uniformOn (Set.univ : Set (Fin n))) := by
+    exact integrableOn_univ.mp (IntegrableOn.of_finite (f := g)
+      (μ := uniformOn (Set.univ : Set (Fin n))) Set.finite_univ)
+  have each (k) : Integrable (fun ω => (n:ℝ)/s * (y (I k ω))^2) μ :=
+    ((law k).integrable_comp gi).const_mul _
+  have value (k) : (∫ ω, (n:ℝ)/s * (y (I k ω))^2 ∂μ) = 1/(s:ℝ) := by
+    rw [integral_const_mul]
+    change (n:ℝ)/s * (∫ ω, g (I k ω) ∂μ) = _
+    rw [cfSampleUniformAverage (I k) (law k)]
+    change (n:ℝ)/s * ((∑ j, (y j)^2)/(n:ℝ)) = _
+    rw [unit]
+    have hnr : (n:ℝ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr hn)
+    have hsr : (s:ℝ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr hs)
+    field_simp
+  rw [integral_finsetSum _ (fun k _ => each k)]
+  simp only [value, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul]
+  exact mul_one_div_cancel (ne_of_gt (Nat.cast_pos.mpr hs))
+
+/-!
+
+**Lemma 17.3 · Charging an exceptional row.** For positive s and d, a single scaled contribution (n/s)(h/d) is at most b/d exactly when nh ≤ sb.
+
+**Proof.** Rewrite the contribution as (nh/s)/d. Clear the positive common denominator d, then multiply both sides by the positive s.
+-/
+
+theorem rsChargeReal (n s d h b : ℝ) (hs : 0 < s) (hd : 0 < d) :
+    n/s*(h/d) ≤ b/d ↔ n*h ≤ s*b := by
+  have eq : n/s*(h/d) = (n*h/s)/d := by rw [div_mul_div_comm, div_div]
+  rw [eq, div_le_div_iff_of_pos_right hd]
+  rw [div_le_iff₀ hs, mul_comm b s]
+
+/-!
+
+For integer budgets, let the feasibility test be the comparison nh ≤ sb on natural counts.
 -/
 
 def rsDrawFits (n h s b : Nat) := n*h ≤ s*b
 
 /-!
 
-**Lemma 17.1 · Charging an exceptional row.** Suppose a row can carry the fraction h/d of the squared mass of a unit vector. If the scaled contribution of one draw is required to be at most b/d, then n times h must be at most s times b. For positive b this is also sufficient for that particular contribution.
+**Corollary 17.4 · The rounded budget.** For a positive natural b the integer feasibility test is equivalent to s being at least the integer floor of (nh+b−1)/b.
 
-**Proof.** Before combining the s draws the particular contribution is nh divided by sd. Clear s and d. The comparison can be read as a lower bound on s, including the effect of integer rounding when the quotient is not integral.
+**Proof.** The floor is at most s precisely when the quotient is strictly less than s+1. Since b is positive, the division rule gives nh+b−1 < (s+1)b. Expand the right side and use the exact subtraction of one from nh+b. The resulting natural inequality is nh ≤ sb.
 -/
 
 theorem rsDrawCutoff (n h s b : Nat) (hb : 0 < b) :
@@ -5402,29 +5493,297 @@ theorem rsDrawCutoff (n h s b : Nat) (hb : 0 < b) :
   omega
 
 /-!
+
 ## A rank failure with a known probability
 
-On the same two-region table, a sample has rank two if and only if it contains both kinds of rows. For s positive the two ways to fail are disjoint. Either every draw comes from the ordinary group or every draw is the solitary row. Of the n raised to s equally likely words, m raised to s plus one fail. A small matrix can already make this distinction visible.
+Consider the normalized frame with m ordinary rows and one solitary row from Chapter 16. The two kinds of rows read different coefficients. Repeated observations of just one kind therefore cannot determine both coefficients.
 
-**Exercise 17.2 · Four rows.** With m equal to three and independent uniform draws, determine whether eight draws give failure probability at most one tenth. Find the first successful sample count.
+**Lemma 17.5 · All draws in a fixed subset.** For s independent draws, each uniform on n labels, the probability that all draws fall in a subset Q is (|Q|/n)ˢ. The assertion applies to a nonempty set of labels when draws are made, and the empty product equals one.
 
-**Solution.** At eight draws the failure count is 6562 out of 65536. Multiplying by ten shows the threshold is missed. At nine draws the count is 19684 out of 262144 and the threshold is met. The event of failure decreases when new draws are appended, proving minimality.
+**Proof.** Write the event as an intersection of the inverse images of Q. Its individual probabilities are the cardinality fraction by the uniform marginal laws. Independence multiplies these factors over the finite index set. Taking the real value of the probability gives the stated power.
 -/
 
-theorem rsFourRows :
-    4^8 < 10*(3^8+1) ∧ 10*(3^9+1) ≤ 4^9 := by
-  decide
+theorem rsAllReadsIn {n s : ℕ} (I : Fin s → Ω → Fin n)
+    (ind : iIndepFun I μ) (law : ∀ i, HasLaw (I i) (uniformOn Set.univ)
+      μ)
+    (Q : Finset (Fin n)) :
+    μ.real {ω | ∀ i, I i ω ∈ Q} = ((Q.card : ℝ) / n)^s := by
+  classical
+  have sets_eq : {ω | ∀ i, I i ω ∈ Q} =
+      ⋂ i ∈ (Finset.univ : Finset (Fin s)), I i ⁻¹' (Q : Set (Fin n))
+        := by
+    ext ω
+    simp
+  have one_draw (i : Fin s) :
+    μ (I i ⁻¹' (Q : Set (Fin n))) = (Q.card : ℝ≥0∞) / n := by
+    calc
+      _ = uniformOn Set.univ (Q : Set (Fin n)) :=
+        (law i).measure_eq (p := fun z => z ∈ (Q : Set (Fin n)))
+          Q.measurableSet
+      _ = _ := by
+        simpa using uniformOn_apply_finset (s := Finset.univ) (t := Q)
+  rw [sets_eq, Measure.real, ind.measure_inter_preimage_eq_mul
+    Finset.univ
+    (fun _ _ => Q.measurableSet)]
+  simp [one_draw, ENNReal.toReal_div]
 
 /-!
+
+For a deterministic sequence I of row labels, the sampling map takes a full output y to the tuple of readings y at the labels I. The sampled two-region design composes this map with the normalized two-region frame.
+-/
+
+def rsSampleCoordinates {m s : ℕ} (I : Fin s → Fin (m+1)) :
+    (Fin (m+1) → ℝ) →ₗ[ℝ] (Fin s → ℝ) where
+  toFun y i := y (I i)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+noncomputable def rsRegionSample {m s : ℕ} (I : Fin s → Fin (m+1)) :
+    (Fin 2 → ℝ) →ₗ[ℝ] (Fin s → ℝ) :=
+  (rsSampleCoordinates I).comp (rsFrame (rsTwoRegion m))
+
+/-!
+
+**Theorem 17.6 · Both regions are necessary and sufficient.** When m is positive, the sampled two-region design has rank two exactly when it samples both kinds of rows.
+
+**Proof.** A solitary reading returns the first coefficient and an ordinary reading returns the second coefficient multiplied by 1/√m. This multiplier is nonzero. Given both readings, equality of two sampled outputs forces equality of each coefficient. If the solitary row is absent, the first unit coefficient vector is killed. If the ordinary rows are absent, the second one is killed. Thus the sampled map is injective exactly when both kinds occur. Rank–nullity in a two-dimensional coefficient space equates injectivity with rank two.
+-/
+
+theorem rsRegionSampleRank {m s : ℕ} (hm : 0 < m) (I : Fin s → Fin
+  (m+1)) :
+    Module.finrank ℝ (LinearMap.range (rsRegionSample I)) = 2 ↔
+      ((∃ i, I i = 0) ∧ ∃ i, I i ≠ 0) := by
+  let F := rsRegionSample I
+  have fz (z : Fin 2 → ℝ) (i : Fin s) (h : I i = 0) : (F z) i = z 0 :=
+    by
+    change rsEval (rsTwoRegion m) z (I i) = _
+    simp [rsEval, rsTwoRegion, h]
+  have fn (z : Fin 2 → ℝ) (i : Fin s) (h : I i ≠ 0) :
+      (F z) i = (Real.sqrt (m:ℝ))⁻¹ * z 1 := by
+    change rsEval (rsTwoRegion m) z (I i) = _
+    simp [rsEval, rsTwoRegion, h, Fin.sum_univ_two]
+  have rn := F.finrank_range_add_finrank_ker
+  have fd : Module.finrank ℝ (Fin 2 → ℝ) = 2 := by
+    simp [Module.finrank_fintype_fun_eq_card]
+  rw [fd] at rn
+  have step : Module.finrank ℝ (LinearMap.range F) = 2 ↔
+    Function.Injective F := by
+    rw [← LinearMap.ker_eq_bot]
+    constructor
+    · intro h
+      exact Submodule.finrank_eq_zero.mp (by omega)
+    · intro h
+      rw [h, finrank_bot, add_zero] at rn
+      exact rn
+  change Module.finrank ℝ (LinearMap.range F) = 2 ↔ _
+  rw [step]
+  constructor
+  · intro hinj
+    classical
+    constructor
+    · by_contra! h
+      let e : Fin 2 → ℝ := fun j => if j = 0 then 1 else 0
+      have killed : F e = F 0 := by
+        funext i
+        rw [fn e i (h i), fn 0 i (h i)]
+        simp [e]
+      have z := congrFun (hinj killed) 0
+      simp [e] at z
+    · by_contra! h
+      let e : Fin 2 → ℝ := fun j => if j = 1 then 1 else 0
+      have killed : F e = F 0 := by
+        funext i
+        rw [fz e i (h i), fz 0 i (h i)]
+        simp [e]
+      have z := congrFun (hinj killed) 1
+      simp [e] at z
+  · rintro ⟨⟨i, hi⟩, ⟨j, hj⟩⟩ x y h
+    have x0 := congrFun h i
+    rw [fz x i hi, fz y i hi] at x0
+    have x1 := congrFun h j
+    rw [fn x j hj, fn y j hj] at x1
+    have nz : (Real.sqrt (m:ℝ))⁻¹ ≠ 0 := by positivity
+    have x1' := mul_left_cancel₀ nz x1
+    funext k
+    fin_cases k
+    · exact x0
+    · exact x1'
+
+/-!
+
+**Lemma 17.7 · Common row scaling preserves injectivity.** Multiplying the sampled reading map by a nonzero common scalar preserves injectivity on the coefficient space.
+
+**Proof.** If the scaled readings of two inputs are equal, cancel the nonzero scalar at every coordinate and use injectivity of the unscaled map. Conversely equal unscaled readings give equal scaled readings by multiplication, so injectivity of the scaled map implies injectivity of the original.
+-/
+
+theorem rsRegionSampleScale {m s : ℕ} (I : Fin s → Fin (m+1))
+    (c : ℝ) (hc : c ≠ 0) :
+    Function.Injective (fun z => c • rsRegionSample I z) ↔
+      Function.Injective (rsRegionSample I) := by
+  constructor
+  · intro h x y eq
+    exact h (congrArg (fun out => c • out) eq)
+  · intro h x y eq
+    apply h
+    funext k
+    exact mul_left_cancel₀ hc (congrFun eq k)
+
+/-!
+
+**Lemma 17.8 · Two disjoint monochromatic events.** For a positive number s of independent uniform draws, the probability that they are all ordinary or all solitary is (mˢ+1)/(m+1)ˢ.
+
+**Proof.** The two events are disjoint because the first draw cannot have both labels. The all-solitary event is measurable as an intersection of inverse images of a singleton. Apply the subset formula to the m ordinary labels and to the singleton. Add their probabilities using disjointness and combine the denominators.
+-/
+
+theorem rsRegionFailureUnion {m s : ℕ} (hs : 0 < s)
+    (I : Fin s → Ω → Fin (m+1)) (meas : ∀ i, Measurable (I i))
+    (ind : iIndepFun I μ) (law : ∀ i, HasLaw (I i) (uniformOn Set.univ)
+      μ) :
+    μ.real ({ω | ∀ i, I i ω ≠ 0} ∪ {ω | ∀ i, I i ω = 0}) =
+      ((m:ℝ)^s + 1) / (m+1:ℝ)^s := by
+  classical
+  have hp : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  have dis : Disjoint {ω | ∀ i, I i ω ≠ 0} {ω | ∀ i, I i ω = 0} :=
+    Set.disjoint_left.mpr fun ω hn hy => hn ⟨0,hs⟩ (hy ⟨0,hs⟩)
+  have sm : MeasurableSet {ω | ∀ i, I i ω = 0} := by
+    have eq : {ω | ∀ i, I i ω = 0} = ⋂ i, I i ⁻¹' ({0} : Set (Fin
+      (m+1))) := by
+      ext ω
+      simp
+    rw [eq]
+    exact MeasurableSet.iInter fun i => (meas i)
+      (measurableSet_singleton 0)
+  have out_eq : {ω | ∀ i, I i ω ≠ 0} =
+      {ω | ∀ i, I i ω ∈ (Finset.univ.erase 0 : Finset (Fin (m+1)))} :=
+        by
+    ext ω
+    simp
+  have in_eq : {ω | ∀ i, I i ω = 0} =
+      {ω | ∀ i, I i ω ∈ ({0} : Finset (Fin (m+1)))} := by
+    ext ω
+    simp
+  rw [measureReal_union dis sm, out_eq, in_eq,
+    rsAllReadsIn I ind law, rsAllReadsIn I ind law]
+  simp [Finset.card_erase_of_mem, div_pow, add_div, one_div]
+
+/-!
+
+**Corollary 17.9 · The exact rank-failure probability.** For positive m and s under the independent uniform law, the probability that the sampled design has rank different from two is (mˢ+1)/(m+1)ˢ.
+
+**Proof.** By the rank criterion, failure means that one kind of row is absent. In a table with only two kinds this is exactly the union of the all-ordinary and all-solitary events. Take its probability by the preceding lemma.
+-/
+
+theorem rsRegionRankFailure {m s : ℕ} (hm : 0 < m) (hs : 0 < s)
+    (I : Fin s → Ω → Fin (m+1)) (meas : ∀ i, Measurable (I i))
+    (ind : iIndepFun I μ) (law : ∀ i, HasLaw (I i) (uniformOn Set.univ)
+      μ) :
+    μ.real {ω | Module.finrank ℝ (LinearMap.range
+      (rsRegionSample (fun i => I i ω))) ≠ 2} =
+      ((m:ℝ)^s + 1) / (m+1:ℝ)^s := by
+  have events : {ω | Module.finrank ℝ (LinearMap.range
+      (rsRegionSample (fun i => I i ω))) ≠ 2} =
+      {ω | ∀ i, I i ω ≠ 0} ∪ {ω | ∀ i, I i ω = 0} := by
+    ext ω
+    change Module.finrank ℝ (LinearMap.range (rsRegionSample (fun i =>
+      I i ω))) ≠ 2 ↔
+      (∀ i, I i ω ≠ 0) ∨ (∀ i, I i ω = 0)
+    rw [ne_eq, rsRegionSampleRank hm, not_and_or, not_exists,
+      not_exists]
+    simp only [not_not]
+  rw [events, rsRegionFailureUnion hs I meas ind law]
+
+/-!
+
+**Exercise 17.10 · Four rows.** For three ordinary rows and one solitary row, determine whether eight independent uniform draws meet a failure tolerance of one tenth. Find the first successful positive sample count.
+
+**Solution.** The formula is (3/4)ˢ+(1/4)ˢ. Both bases are in (0,1), so the sum is nonincreasing in s. At eight draws the fraction 6562/65536 exceeds one tenth. At nine draws 19684/262144 is at most one tenth. Monotonicity shows that all smaller positive counts fail and all larger counts pass.
+-/
+
+theorem rsFourRowsFirst (s : ℕ) :
+    ((3:ℝ)^s + 1) / 4^s ≤ 1/10 ↔ 9 ≤ s := by
+  let miss (k : ℕ) := (3/4:ℝ)^k + (1/4:ℝ)^k
+  have form (k : ℕ) : ((3:ℝ)^k + 1)/4^k = miss k := by
+    simp [miss, add_div, div_pow]
+  have anti : Antitone miss := by
+    intro a b hab
+    apply add_le_add
+    · exact pow_le_pow_of_le_one (by norm_num) (by norm_num) hab
+    · exact pow_le_pow_of_le_one (by norm_num) (by norm_num) hab
+  have miss8 : (1/10:ℝ) < miss 8 := by norm_num [miss]
+  have miss9 : miss 9 ≤ (1/10:ℝ) := by norm_num [miss]
+  rw [form]
+  constructor
+  · intro v
+    by_contra! h
+    have e := anti (show s ≤ 8 by omega)
+    exact (not_lt_of_ge (e.trans v)) miss8
+  · exact fun le => (anti le).trans miss9
+
+/-!
+
 ## How much can replacement cost?
 
-For sampling without replacement, a uniform subset of size s misses a designated row with probability (n−s)/n when s is at most n. One proof counts inclusions instead of subsets. Every position in a uniformly random ordering holds the designated row with probability 1/n, and the events for different positions are disjoint. To make the miss probability at most one twentieth we need to read at least nineteen twentieths of the table.
+The event of missing a designated row makes sense for any table, whether or not missing it changes the rank. Consider first a uniformly chosen subset of a specified size.
 
-With replacement, the miss probability is (1−1/n) raised to s. For n greater than one, integrate 1/t between n−1 and n to sandwich log(n/(n−1)) between 1/n and 1/(n−1). Hence driving just this miss probability below δ needs at least (n−1) log(1/δ) draws, and n log(1/δ) draws suffice after rounding upwards. Here and in tail bounds the logarithm is natural.
+**Theorem 17.11 · A uniformly chosen subset.** Among N = n+1 rows choose uniformly a subset of size s ≤ N. The probability of missing a designated row is (N−s)/N.
 
-**Proposition 17.3 · The finite population threshold.** For sampling without replacement at risk one twentieth, the cleared failure bound is equivalent to the stated fraction of all rows.
+**Proof.** A missing subset is precisely a size-s subset of the remaining n labels. Thus the probability is the binomial count for n labels divided by that for n+1 labels. To relate the counts, count pairs consisting of a chosen size-s subset and one label outside it. Count the subset first to get (N−s) times the total number of subsets. Count the excluded label first to get N times the number of subsets of the other n rows. The denominator is positive when s ≤ N, so division gives the formula, including s=N.
+-/
 
-**Proof.** Expand twenty times n−s, using s at most n so that the subtraction is exact. Move the n on the right to the left.
+theorem rsUniformSubsetMiss {n s : ℕ}
+    [MeasurableSpace (Finset (Fin (n+1)))] [MeasurableSingletonClass
+      (Finset (Fin (n+1)))]
+    (a : Fin (n+1)) (hs : s ≤ n+1) :
+    (uniformOn ((Finset.univ.powersetCard s :
+      Finset (Finset (Fin (n+1)))) : Set (Finset (Fin (n+1))))).real
+        {Q | a ∉ Q} = ((n+1:ℝ)-s) / (n+1) := by
+  classical
+  let space := (Finset.univ : Finset (Fin (n+1))).powersetCard s
+  let miss := ((Finset.univ : Finset (Fin (n+1))).erase a).powersetCard
+    s
+  have inter : space.filter (a ∉ ·) = miss := by
+    ext Q
+    simp only [space, miss, Finset.mem_filter, Finset.mem_powersetCard,
+      Finset.subset_univ, true_and]
+    constructor
+    · rintro ⟨hQ, hn⟩
+      exact ⟨Finset.subset_erase.mpr ⟨Finset.subset_univ _, hn⟩, hQ⟩
+    · rintro ⟨hQ, hcard⟩
+      exact ⟨hcard, (Finset.subset_erase.mp hQ).2⟩
+  have measured : (uniformOn (space : Set (Finset (Fin (n+1))))).real
+       {Q | a ∉ Q} = (miss.card : ℝ) / space.card := by
+    have eq : (space : Set (Finset (Fin (n+1)))) ∩ {Q | a ∉ Q} =
+        (miss : Set (Finset (Fin (n+1)))) := by
+      rw [← inter]
+      ext Q
+      simp
+    rw [Measure.real, uniformOn, cond_apply space.measurableSet, eq,
+      Measure.count_apply_finset, Measure.count_apply_finset,
+        ENNReal.toReal_mul,
+      ENNReal.toReal_inv, div_eq_inv_mul]
+    simp
+  change (uniformOn (space : Set (Finset (Fin (n+1))))).real {Q | a ∉
+    Q} = _
+  rw [measured]
+  have count₀ : space.card = (n+1).choose s := by
+    simp [space, Finset.card_powersetCard]
+  have count₁ : miss.card = n.choose s := by
+    simp [miss, Finset.card_powersetCard, Finset.card_erase_of_mem]
+  rw [count₀, count₁]
+  have p : (0:ℝ) < ((n+1).choose s : ℝ) := by
+    exact_mod_cast Nat.choose_pos hs
+  have b : (0:ℝ) < (n:ℝ)+1 := by positivity
+  apply (div_eq_div_iff p.ne' b.ne').2
+  have eq := congrArg (fun x : ℕ => (x : ℝ)) (Nat.choose_mul_succ_eq n
+    s)
+  push_cast [Nat.cast_sub hs] at eq
+  simpa only [mul_comm ((n:ℝ)+1-(s:ℝ))] using eq
+
+/-!
+
+**Corollary 17.12 · The finite population threshold.** For a nonempty population of n rows and an allowed size s ≤ n, risk at most one twentieth is equivalent to the cleared bound 19n ≤ 20s.
+
+**Proof.** Multiply the fraction (n−s)/n by the positive denominator and by twenty. Expand twenty times n−s using s ≤ n, then collect terms.
 -/
 
 theorem rsWithout (s n : Nat) (h : s ≤ n) :
@@ -5432,40 +5791,231 @@ theorem rsWithout (s n : Nat) (h : s ≤ n) :
   omega
 
 /-!
-## Recovering a logarithm without an integral
 
-There is a second way to price the missing row. It uses the same exponential inequality as the Gaussian budget in Chapter 10. Write L for log(n/(n−1)), with n greater than one. The defining equations are
+For independent sampling with replacement, omitting a designated row is the event that all draws lie in the complement of its singleton. The following calculation connects that event with a logarithmic budget.
 
-n exp(−L) = n−1,     (n−1) exp(L) = n.
+**Lemma 17.13 · A designated row is missed.** With s independent uniform draws on n+1 labels, the probability of missing a fixed label is (n/(n+1))ˢ.
 
-Apply the tangent inequality exp(t) ≥ 1+t to the first equation at −L and to the second at L. Multiplication by the positive denominators gives nL ≥ 1 and (n−1)L ≤ 1.
+**Proof.** Apply the subset formula to the complement of the designated label. Its cardinality is n, obtained by subtracting one from the total.
+-/
 
-The first comparison is actually strict. If 1−L is nonpositive this follows from positivity of the exponential. Otherwise use the tangent inequality halfway to the target. Both sides of exp(−L/2) ≥ 1−L/2 are then positive, so squaring gives
+theorem rsDesignatedMiss {n s : ℕ} (I : Fin s → Ω → Fin (n+1))
+    (ind : iIndepFun I μ) (law : ∀ i, HasLaw (I i) (uniformOn Set.univ)
+      μ)
+    (a : Fin (n+1)) :
+    μ.real {ω | ∀ i, I i ω ≠ a} = ((n:ℝ)/(n+1))^s := by
+  classical
+  have eq : {ω | ∀ i, I i ω ≠ a} =
+      {ω | ∀ i, I i ω ∈ (Finset.univ.erase a : Finset (Fin (n+1)))} :=
+        by
+    ext ω
+    simp
+  rw [eq, rsAllReadsIn I ind law]
+  simp [Finset.card_erase_of_mem]
 
-exp(−L) ≥ 1−L+L²/4 > 1−L.
+/-!
 
-Here L cannot vanish because the two sides of n exp(−L) = n−1 would differ by one. The extra square matters when a row count lands exactly on the edge of a sufficient budget.
+**Lemma 17.14 · Bounding the logarithm by integration.** For real n>1, the logarithm L = log(n/(n−1)) lies between 1/n and 1/(n−1).
 
-Write D for log(1/δ), where 0 < δ < 1. A single designated row is missed with probability exp(−sL). The exact feasibility test for this event is sL ≥ D. The upper bound on L forces s ≥ (n−1)D, while s ≥ nD even gives sL > D. Both comparisons concern the chosen row. On the four-row table, counting only its absence would omit the word consisting entirely of that row. This is why the rank calculation keeps the extra one in the numerator.
+**Proof.** On the closed interval from n−1 to n, the reciprocal is continuous and decreasing. Bound it pointwise between the values at the two ends. Integrate the constant bounds across an interval of length one. The integral of the reciprocal is the stated logarithm.
+-/
+
+theorem rsMissLogIntegral (n : ℝ) (hn : 1 < n) :
+    1/n ≤ Real.log (n/(n-1)) ∧ Real.log (n/(n-1)) ≤ 1/(n-1) := by
+  have le : n-1 ≤ n := by linarith
+  have h₁ : 0 < n-1 := by linarith
+  have h₂ : 0 < n := by linarith
+  have pos (x : ℝ) (hx : x ∈ Set.Icc (n-1) n) : 0 < x := h₁.trans_le
+    hx.1
+  have integ : IntervalIntegrable (fun x : ℝ => x⁻¹) volume (n-1) n :=
+    by
+    apply ContinuousOn.intervalIntegrable
+    rw [Set.uIcc_of_le le]
+    exact continuousOn_inv₀.mono fun x hx => (pos x hx).ne'
+  have exactLog := integral_inv_of_pos h₁ h₂
+  have lower := intervalIntegral.integral_mono_on le
+    (intervalIntegrable_const (c := (1/n:ℝ))) integ
+    (fun x hx => by
+      simpa only [one_div] using inv_anti₀ (pos x hx) hx.2)
+  have upper := intervalIntegral.integral_mono_on le integ
+    (intervalIntegrable_const (c := (1/(n-1):ℝ)))
+    (fun x hx => by simpa only [one_div] using inv_anti₀ h₁ hx.1)
+  have width : n-(n-1)=1 := by ring
+  rw [exactLog] at lower upper
+  rw [intervalIntegral.integral_const, width, one_smul] at lower upper
+  exact ⟨lower,upper⟩
+
+/-!
+
+## A second proof using the exponential
+
+The exponential tangent inequality also bounds the logarithm, with a strict lower bound. Strictness will matter at equality in a sufficient budget.
+
+**Lemma 17.15 · A strict lower endpoint.** For n>1, the same logarithm L satisfies 1/n < L ≤ 1/(n−1).
+
+**Proof.** The two exponential identities are exp(L)=n/(n−1) and exp(−L)=(n−1)/n. Since exp(L) ≥ 1+L, the first identity gives the upper bound. For the lower bound, L is positive. If L ≥ 1, positivity gives exp(−L)>1−L. Otherwise the tangent inequality at −L/2 gives exp(−L/2) ≥ 1−L/2 > 0. Square to get exp(−L) ≥ 1−L+L²/4 > 1−L. Substitute the second exponential identity and multiply by n.
+-/
+
+theorem rsMissLogTangent (n : ℝ) (hn : 1 < n) :
+    let L := Real.log (n/(n-1))
+    1/n < L ∧ L ≤ 1/(n-1) := by
+  let L := Real.log (n/(n-1))
+  have d : 0 < n-1 := sub_pos.mpr hn
+  have n0 : 0 < n := by linarith
+  have r : 1 < n/(n-1) := (lt_div_iff₀ d).mpr (by linarith)
+  have L0 : 0 < L := Real.log_pos r
+  have p : Real.exp L = n/(n-1) := Real.exp_log (div_pos n0 d)
+  have q : Real.exp (-L) = (n-1)/n := by rw [Real.exp_neg,p,inv_div]
+  have strict : 1-L < Real.exp (-L) := by
+    by_cases h : L < 1
+    · have l : 0 ≤ 1 - L/2 := by linarith
+      have b : 1 - L/2 ≤ Real.exp (-L/2) := by
+        linarith [Real.add_one_le_exp (-L/2)]
+      have square := mul_le_mul b b l (Real.exp_pos _).le
+      have ee : Real.exp (-L/2) * Real.exp (-L/2) = Real.exp (-L) := by
+        rw [← Real.exp_add]
+        congr 1
+        ring
+      rw [ee] at square
+      nlinarith [sq_pos_of_pos L0]
+    · linarith [Real.exp_pos (-L)]
+  constructor
+  · have d₁ : (1-L)*n < n-1 := (lt_div_iff₀ n0).mp (q ▸ strict)
+    apply (div_lt_iff₀ n0).mpr
+    nlinarith
+  · have d₂ : (L+1)*(n-1) ≤ n :=
+      (le_div_iff₀ d).mp (p ▸ Real.add_one_le_exp L)
+    apply (le_div_iff₀ d).mpr
+    nlinarith
+
+/-!
+
+**Proposition 17.16 · The exact feasibility test.** For n>1 and δ>0, write D=log(1/δ). The test ((n−1)/n)ˢ ≤ δ is equivalent to D ≤ sL.
+
+**Proof.** The base is exp(−L), so its s-th power is exp(−sL). Write δ as exp(log δ). Monotonicity of the exponential gives −sL ≤ log δ, or D ≤ sL.
+-/
+
+theorem rsMissLogTest (n δ : ℝ) (hn : 1 < n) (hd : 0 < δ) (s : ℕ) :
+    ((n-1)/n)^s ≤ δ ↔ Real.log (1/δ) ≤ (s:ℝ) * Real.log (n/(n-1)) := by
+  have n0 : 0 < n := by linarith
+  have h : 0 < n/(n-1) := div_pos n0 (sub_pos.mpr hn)
+  have hx : (n-1)/n = Real.exp (-Real.log (n/(n-1))) := by
+    rw [Real.exp_neg,Real.exp_log h,inv_div]
+  calc
+    _ ↔ (s:ℝ) * -Real.log (n/(n-1)) ≤ Real.log δ := by
+      have e := Real.exp_le_exp (x := (s:ℝ) * -Real.log (n/(n-1)))
+        (y := Real.log δ)
+      rw [Real.exp_log hd, Real.exp_nat_mul, ← hx] at e
+      exact e
+    _ ↔ _ := by
+      rw [one_div, Real.log_inv]
+      constructor <;> intro h' <;> linarith
+
+/-!
+
+**Corollary 17.17 · Necessary and sufficient budget bounds.** For n>1 and 0<δ<1, passing the exact test requires s ≥ (n−1)D. The stronger budget s ≥ nD gives miss probability strictly less than δ.
+
+**Proof.** From D ≤ sL and L ≤ 1/(n−1), multiply through by n−1 to obtain the necessary bound. Under the stronger budget, D is positive and s/n ≥ D. The strict lower bound on L now gives sL > s/n ≥ D. Applying the increasing exponential to −sL < −D proves the strict miss bound. These estimates concern a single missing row, while rank failure in the two-region design counts both monochromatic events.
+-/
+
+theorem rsMissLogBudget (n δ : ℝ) (hn : 1 < n) (hd : 0 < δ)
+    (hd1 : δ < 1) (s : ℕ) :
+    (((n-1)/n)^s ≤ δ → (n-1) * Real.log (1/δ) ≤ (s:ℝ)) ∧
+      (n * Real.log (1/δ) ≤ (s:ℝ) → ((n-1)/n)^s < δ) := by
+  let L := Real.log (n/(n-1))
+  let D := Real.log (1/δ)
+  have n0 : 0 < n := by linarith
+  have d0 : 0 < n-1 := sub_pos.mpr hn
+  have D0 : 0 < D := Real.log_pos ((lt_div_iff₀ hd).mpr (by linarith))
+  have ⟨lo, hi⟩ : 1/n < L ∧ L ≤ 1/(n-1) := rsMissLogTangent n hn
+  constructor
+  · intro h
+    have h' : D ≤ (s:ℝ)*L := (rsMissLogTest n δ hn hd s).mp h
+    have bound := h'.trans (mul_le_mul_of_nonneg_left hi
+      (Nat.cast_nonneg s))
+    rw [mul_one_div] at bound
+    exact mul_comm D (n-1) ▸ (le_div_iff₀ d0).mp bound
+  · intro budget
+    have sp : 0 < (s:ℝ) := (mul_pos n0 D0).trans_le budget
+    have b : D < (s:ℝ)*L := by
+      have e : D ≤ (s:ℝ)/n :=
+        (le_div_iff₀ n0).mpr (by simpa only [mul_comm D n] using
+          budget)
+      exact e.trans_lt (by simpa only [mul_one_div] using
+        mul_lt_mul_of_pos_left lo sp)
+    have h : 0 < n/(n-1) := div_pos n0 d0
+    have hx : (n-1)/n = Real.exp (-L) := by dsimp [L]; rw
+      [Real.exp_neg, Real.exp_log h, inv_div]
+    have Deq : D = -Real.log δ := by dsimp [D]; rw [one_div,
+      Real.log_inv]
+    rw [hx, ← Real.exp_nat_mul, ← Real.exp_log hd, Real.exp_lt_exp]
+    rw [Deq] at b
+    linarith
+
+/-!
 
 ## Flattening the scores
 
-A normalized Hadamard rotation applied after random sign changes can first spread a concentrated range over the rows. For the single coordinate direction, every rotated entry has magnitude one over the square root of n, even without random signs. But for a fixed orthogonal rotation H known in advance, a hostile direction Hᵀe₁ rotates to a single coordinate. A calculation on one convenient vector gives no uniform guarantee for data chosen after seeing the map.
+A normalized Hadamard matrix spreads a coordinate direction evenly because each entry has magnitude 1/√n. To see what an adversary can do with a fixed rotation, choose the input after the rotation is known.
 
-**Exercise 17.4 · A two-row rotation.** Use the unnormalized sign matrix taking (a,b) to (a+b,a−b). Determine the normalization needed for energy preservation. Give an input with two equal nonzero magnitudes that becomes concentrated on the first row.
+**Proposition 17.18 · A coordinate under a flat matrix.** If every matrix entry has square 1/n, applying the matrix to any unit coordinate vector produces an output with each squared entry equal to 1/n.
 
-**Solution.** The output energy is twice the input energy, so divide the output by the square root of two. The vector (1,1) becomes (2,0) before normalization. A deterministic spreading matrix has an inverse and can also concentrate energy.
+**Proof.** The matrix-vector sum has one surviving term at every output row. It is the matrix entry in the column selected by the input coordinate. Square and use flatness.
 -/
 
-theorem rsRotate (a b : Int) :
-    (a+b)*(a+b)+(a-b)*(a-b) = 2*(a*a+b*b) ∧
-    ((1+1,1-1) : Int × Int) = (2,0) := by
-  constructor
-  · simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub]
-    omega
-  · decide
+theorem rsFlatRotationCoordinate {n : ℕ} (H : Fin n → Fin n → ℝ)
+    (flat : ∀ i j, (H i j)^2 = 1/(n:ℝ)) (a : Fin n) (i : Fin n) :
+    (rsEval H (fun j => if j = a then 1 else 0) i)^2 = 1/(n:ℝ) := by
+  have entry : rsEval H (fun j => if j = a then 1 else 0) i = H i a :=
+    by
+    classical
+    simp [rsEval, Finset.sum_ite_eq']
+  rw [entry, flat]
 
 /-!
+
+**Counterexample 17.19 · A unit input concentrated by a fixed rotation.** For any square real matrix with orthonormal rows and any chosen row a, there is a unit input whose output is the coordinate vector at a.
+
+**Proof.** Take row a itself as the coefficient vector. Its squared length is one by row orthonormality. Applying the matrix takes its inner product with each row i. This is one at a and zero at all other rows.
+-/
+
+theorem rsFixedRotationConcentrates {n : ℕ} (H : Fin n → Fin n → ℝ)
+    (orth : ∀ i j, ∑ k, H i k * H j k = if i = j then 1 else 0)
+    (a : Fin n) :
+    ∃ z : Fin n → ℝ, (∑ j, (z j)^2) = 1 ∧
+      ∀ i, rsEval H z i = if i = a then 1 else 0 := by
+  refine ⟨H a, ?_, ?_⟩
+  · simpa [sq] using orth a a
+  · exact fun i => orth i a
+
+/-!
+
+**Exercise 17.20 · A two-row rotation.** Verify that dividing the output of (a,b) ↦ (a+b,a−b) by √2 preserves squared length. Compute the normalized readings for the input (1,1).
+
+**Solution.** Expand both squares. The mixed terms cancel, and each pure term appears twice. The positive square root of two has square two, so dividing the readings by it removes this common factor. Substitution of (1,1) gives normalized readings (√2,0).
+-/
+
+theorem rsRotationReal (a b : ℝ) :
+    ((a+b)/Real.sqrt 2)^2+((a-b)/Real.sqrt 2)^2 = a^2+b^2 ∧
+      (1+1:ℝ)/Real.sqrt 2 = Real.sqrt 2 ∧ (1-1:ℝ)/Real.sqrt 2 = 0 := by
+  have v : (Real.sqrt (2:ℝ))^2 = 2 := Real.sq_sqrt (by norm_num)
+  have nz : Real.sqrt (2:ℝ) ≠ 0 := by positivity
+  constructor
+  · rw [div_pow,div_pow,v]
+    ring
+  · constructor
+    · apply (div_eq_iff nz).2
+      rw [← pow_two, v]
+      norm_num
+    · simp
+
+/-!
+-/
+
+end
+
+/-!
+
 # 18. Which sampling law buys the smallest bound?
 
 The two regions in Chapter 16 had very different populations and equal total leverage. Let a random draw choose the region first with probability one half and then choose a row uniformly within that region. Even a solitary row now has a substantial chance to appear. To use the resulting table in a fit we must also change its weights.

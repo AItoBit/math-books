@@ -6,7 +6,7 @@
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 338 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records remaining gaps in the numbered arguments. A complete inventory and review of the unnumbered arguments remain open.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 354 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records remaining gaps in the numbered arguments. A complete inventory and review of the unnumbered arguments remain open.
 
 The book proves the real fair-sign upper tail by Gaussian averaging and the lower tail by a recurrence for exact real moments. Both estimates hold on the same probability space. The companion also keeps a finite-average proof using an ordered field, an Archimedean property and the exponential laws.
 
@@ -57,6 +57,12 @@ The print profile uses a nine-inch page height at the established width and type
 
 The rank test applies [rank–nullity](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean#L173) to deletion restricted to the range of the original design. The retained image is the range of the composite. A dimension loss is equivalent to a nonzero represented output supported only on the deleted row, exactly the unit-score case. The calculation also handles zero rows and redundant original columns.
 
+## Chapter 17 · Uniform sampling and coherence
+
+The coherence bound is proved on every fixed unit output in the range, and the expectation uses only the uniform marginal law. The actual rank criterion for the sampled two-region frame follows from rank–nullity and the two distinct readings. With positive sample length and independent draws, the two ways of losing rank are disjoint. Their probability is the sum of the all-ordinary and the all-solitary probabilities. The four-row exercise checks the first successful count of nine.
+
+The sampling-without-replacement proof uses the uniform law on subsets of a fixed size. The replacement calculation identifies the event of missing the designated index and gives the exact feasibility test. The two logarithm proofs, one by integration and one by the exponential tangent bound, establish the hypotheses for the budget comparisons.
+
 ## Applications in Chapters 23–45
 
 * **Fitting and refinement.** The [pooled-fit experiment](Experiment/pooled_fit.py) checks short words with rational weights. Proposition 23.5 applies the Mathlib strong law to first-row indicators. It proves four simultaneous limits, including the pooled fit and the average of local fits. For the gradient test in Exercise 27.2, Ridge.strict_reading gives an actual sketch of distortion 24/25 with two indistinguishable readings on opposite sides of the threshold. Numerical error bounds and sampling concentration remain inputs.
@@ -89,7 +95,10 @@ The codes below preserve the earlier review labels. Each description distinguish
 | 14-A | Mixing | Walsh proves the recursion, energy, row action and sign law. Theorems 14.5–14.7 apply the linear concentration estimate to the common draw and bound all mixed row energies. Theorems 14.8–14.14 check the almost sure Gram identity and deterministic comparisons. |
 | 15-A | Conditional sampling | Walsh proves the near-pair constant and conditional counts. Deviation proves the chord, rates, independent tails and fixed-direction row application. The inline proof now derives the shared-sample subspace bound, the measurable product event and the deterministic minimum of the two pre-sampling budgets. |
 | 16-A | Sensitivity | The inline results prove sharpness and attainment, invariance under equal ranges, the two-region probabilities, Gram downdate action and the exact rank test. The frame and its common range with the design are explicit inputs. |
-| 17-A | Two sampling laws | Sensitivity counts misses with and without replacement and derives the logarithmic sandwich from exponential laws with supplied log parameters. |
+| 17-A | Coherence and uniform energy | Theorem 17.1 and Proposition 17.2 check the per-read bound and mean energy with positive counts and uniform marginals. |
+| 17-B | Two kinds of failure | Theorems and lemmas 17.5–17.9 identify the sampling map and rank event and compute its probability. The unscaled linear map and any common nonzero rescaling have the same injectivity property. |
+| 17-C | One designated row | Theorem 17.11 and results 17.13–17.17 verify both miss laws, the integral and tangent proofs, and the exact replacement budget. |
+| 17-D | Fixed rotations | Proposition 17.18 and Counterexample 17.19 verify the concentrated coordinate case and construct the hostile input for an arbitrary fixed rotation. |
 | 18-A | Grouping and minimax sampling | Sensitivity supplies the Gram grouping law and the optimal finite distribution. The square roots used to rescale rows are inputs. |
 | 19-A | Variance | Sampling treats independent finite draws and matrix entry sums. An operator-norm comparison still needs the norm theory behind the Frobenius estimate. |
 | 20-A | Matrix concentration | The matrix Chernoff inequality and the analytic rate comparisons used there are external. Sampling checks the supported probability ratios, conditional budget and numerical application. |
@@ -97,7 +106,7 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 338 inline and 1277 public companion declarations.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 354 inline and 1277 public companion declarations.
 - The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
 - The print profile preserves the existing type sizes. It uses the line spacing recorded in the C26 renderer profile to fit the full proofs into the 350-page edition.
@@ -130,4 +139,4 @@ These findings delimit the work still needed for an exact book-wide coverage fig
 
 ## Outstanding work
 
-Resolve the partial numbered correspondences and extend the inventory of unnumbered reasoning. The Chapter 16 rank test now works on represented outputs, including a design with redundant columns. Chapter 17 still needs the bridge between its finite experiment and the stated sampling laws. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.
+Resolve the partial numbered correspondences and extend the inventory of unnumbered reasoning. The Chapter 16 rank test now works on represented outputs, including a design with redundant columns. Chapter 17 now connects the rank of a sampled frame to both sampling laws. Review the next grouping and minimax results in Chapter 18, and resolve the remaining proof assumptions throughout the book. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.

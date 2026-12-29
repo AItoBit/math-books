@@ -6,7 +6,7 @@
 
 [A22–A26 · drafts and proof coverage](A22-A26-progress.md)
 
-The catalogue lists 137 subjects in reading order. 17 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. Available English working copies are linked below. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -117,7 +117,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C25 | Finite Element Exterior Calculus | 400 | — | — | — | — | — |
 | C26 | Randomized Numerical Linear Algebra | 350 | — | — | — | — | — |
 | C27 | Uncertainty Quantification | 400 | — | — | — | — | — |
-| C28 | Scientific Machine Learning | 400 | — | — | — | — | — |
+| C28 | [Scientific Machine Learning](C28/) | 400 | 400 | [PDF](C28/C28.pdf) | [EPUB](C28/C28.epub) | [Lean 4](C28/C28.lean) | [180](C28/axioms.txt) |
 | C29 | Theory of Deep Learning | 450 | — | — | — | — | — |
 | C30 | Topological Data Analysis | 400 | — | — | — | — | — |
 | C31 | First-Order Methods | 400 | — | — | — | — | — |

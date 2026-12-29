@@ -1,0 +1,485 @@
+C28.sLoss_nonneg (n : ℕ) (r : ℕ → ℝ) : 0 ≤ C28.sLoss n r
+'C28.sLoss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sSite (n : ℕ) (r : ℕ → ℝ) (j : ℕ) (hj : j < n) : r j ^ 2 ≤ C28.sLoss n r
+'C28.sSite' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sLoss_zero (n : ℕ) (r : ℕ → ℝ) : C28.sLoss n r = 0 ↔ ∀ j < n, r j = 0
+'C28.sLoss_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sWeightFloor (n : ℕ) (r w : ℕ → ℝ) (a : ℝ) (h : ∀ i < n, a ≤ w i) :
+  a * C28.sLoss n r ≤ ∑ i ∈ Finset.range n, w i * r i ^ 2
+'C28.sWeightFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sLoss_add (n : ℕ) (r d : ℕ → ℝ) : (C28.sLoss n fun i => r i + d i) ≤ 2 * C28.sLoss n r + 2 * C28.sLoss n d
+'C28.sLoss_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sMid (n : ℕ) (r s : ℕ → ℝ) :
+  ((4 * C28.sLoss n fun i => (r i + s i) / 2) + C28.sLoss n fun i => r i - s i) = 2 * C28.sLoss n r + 2 * C28.sLoss n s
+'C28.sMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sAgree (n : ℕ) (r s : ℕ → ℝ) (he : C28.sLoss n r = C28.sLoss n s)
+  (hm : C28.sLoss n r ≤ C28.sLoss n fun i => (r i + s i) / 2) (j : ℕ) : j < n → r j = s j
+'C28.sAgree' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sLoss_scale (n : ℕ) (r : ℕ → ℝ) (c : ℝ) : (C28.sLoss n fun i => c * r i) = c ^ 2 * C28.sLoss n r
+'C28.sLoss_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sNear (n : ℕ) (r s : ℕ → ℝ) (b ε : ℝ) (hr : C28.sLoss n r ≤ b + ε) (hs : C28.sLoss n s ≤ b + ε)
+  (hm : b ≤ C28.sLoss n fun i => (r i + s i) / 2) : (C28.sLoss n fun i => r i - s i) ≤ 4 * ε
+'C28.sNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sEnds (a b : ℝ) (F : ℝ → ℝ) : C28.sLift a b F 0 = a ∧ C28.sLift a b F 1 = b
+'C28.sEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sLiftGap (a b x : ℝ) (F G : ℝ → ℝ) : C28.sLift a b F x - C28.sLift a b G x = x * (1 - x) * (F x - G x)
+'C28.sLiftGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sGain (x : ℝ) (hl : 0 ≤ x) (hr : x ≤ 1) : (0 ≤ x * (1 - x) ∧ x * (1 - x) ≤ 1 / 4) ∧ 1 / 2 * (1 - 1 / 2) = 1 / 4
+'C28.sGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sInterior (a b x y : ℝ) (hl : 0 < x) (hr : x < 1) : ∃ v, C28.sLift a b (fun x => v) x = y
+'C28.sInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sHidden (n : ℕ) (p : ℕ → ℝ) (j : ℕ) (hj : j < n) : C28.sBump n p (p j) = 0
+'C28.sHidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sVisible (n : ℕ) (p : ℕ → ℝ) (x : ℝ) (h : ∀ i < n, x ≠ p i) :
+  C28.sBump n p x ≠ 0 ∧ (0 < x → x < 1 → x * (1 - x) * C28.sBump n p x ≠ 0)
+'C28.sVisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sSameData (n : ℕ) (p y : ℕ → ℝ) (a b c : ℝ) (F : ℝ → ℝ) :
+  have G := fun x => F x + c * C28.sBump n p x;
+  (C28.sLoss n fun i => C28.sLift a b G (p i) - y i) = C28.sLoss n fun i => C28.sLift a b F (p i) - y i
+'C28.sSameData' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sRecover (a b x : ℝ) (F G : ℝ → ℝ) (hl : 0 < x) (hr : x < 1) (h : C28.sLift a b F x = C28.sLift a b G x) : F x = G x
+'C28.sRecover' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sBlindShift (n : ℕ) (p : ℕ → ℝ) (a b x d : ℝ) (F : ℝ → ℝ) (hl : 0 < x) (hr : x < 1) (h : ∀ i < n, x ≠ p i) :
+  ∃ c, C28.sLift a b (fun t => F t + c * C28.sBump n p t) x - C28.sLift a b F x = d
+'C28.sBlindShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sMoments (n : ℕ) (w t : ℕ → ℝ) (a b c : ℝ) (h0 : ∑ i ∈ Finset.range n, w i = 0)
+  (h1 : ∑ i ∈ Finset.range n, w i * t i = 0) (h2 : ∑ i ∈ Finset.range n, w i * t i ^ 2 = 2) :
+  ∑ i ∈ Finset.range n, w i * (a + b * t i + c * t i ^ 2) = 2 * c
+'C28.sMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sThreePoints (p q r : ℝ) : p + q + r = 0 ∧ -p + r = 0 ∧ p + r = 2 ↔ p = 1 ∧ q = -2 ∧ r = 1
+'C28.sThreePoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sEvenDefect (a b c d e h x : ℝ) :
+  C28.sDiff h (C28.sPoly a b c d e) x = h ^ 2 * (2 * c + 6 * d * x + 12 * e * x ^ 2) + 2 * e * h ^ 4
+'C28.sEvenDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sFourth (a b c d e h x : ℝ) : C28.sDiff h (C28.sDiff h (C28.sPoly a b c d e)) x = 24 * e * h ^ 4
+'C28.sFourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sPatchResponse (a b c d e α h x : ℝ) :
+  C28.sLearned α h (C28.sPoly a b c d e) x = h ^ 2 * (2 * c + 6 * d * x + 12 * e * x ^ 2) + (2 + 24 * α) * e * h ^ 4
+'C28.sPatchResponse' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sFixWeight (a b c d e α h x : ℝ) (he : e ≠ 0) (hh : h ≠ 0) :
+  C28.sLearned α h (C28.sPoly a b c d e) x = h ^ 2 * (2 * c + 6 * d * x + 12 * e * x ^ 2) ↔ α = -1 / 12
+'C28.sFixWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sRow (f : ℝ → ℝ) (α h x : ℝ) :
+  C28.sLearned α h f x = α * (f (x - 2 * h) + f (x + 2 * h)) + (1 - 4 * α) * (f (x - h) + f (x + h)) + (6 * α - 2) * f x
+'C28.sRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sYoung (n : ℕ) (u v : ℕ → ℝ) : 2 * C28.sPair n u v ≤ C28.sLoss n u + C28.sLoss n v
+'C28.sYoung' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sNoiseCost : C28.sRowEnergy 0 = 6 ∧ C28.sRowEnergy (-1 / 12) - C28.sRowEnergy 0 = 275 / 72
+'C28.sNoiseCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sChain (n : ℕ) (u : ℕ → ℝ) : ∑ i ∈ Finset.range n, C28.sGrad u i = u n - u 0
+'C28.sChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sProductRule (u q : ℕ → ℝ) (i : ℕ) :
+  C28.sGrad (fun j => u j * q j) i = q i * C28.sGrad u i + u (i + 1) * C28.sGrad q i
+'C28.sProductRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sParts (n : ℕ) (u q : ℕ → ℝ) :
+  C28.sPair n (C28.sGrad u) q = u n * q n - u 0 * q 0 + C28.sPair n (C28.sNext u) (C28.sDiv q)
+'C28.sParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sStiffRow (u : ℕ → ℝ) (i : ℕ) : C28.sStiff u i = 2 * u (i + 1) - u i - u (i + 2)
+'C28.sStiffRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sWeak (n : ℕ) (u v : ℕ → ℝ) (h0 : v 0 = 0) (hn : v n = 0) :
+  C28.sPair n (C28.sNext v) (C28.sStiff u) = C28.sPair n (C28.sGrad v) (C28.sGrad u)
+'C28.sWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sReciprocity (n : ℕ) (u v : ℕ → ℝ) (hu : u 0 = 0) (hu' : u n = 0) (hv : v 0 = 0) (hv' : v n = 0) :
+  C28.sPair n (C28.sNext v) (C28.sStiff u) = C28.sPair n (C28.sNext u) (C28.sStiff v)
+'C28.sReciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sGreen (n : ℕ) (u : ℕ → ℝ) (h0 : u 0 = 0) (hn : u n = 0) :
+  C28.sPair n (C28.sNext u) (C28.sStiff u) = C28.sEnergy n u
+'C28.sGreen' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sMaterial (n : ℕ) (u k : ℕ → ℝ) (a : ℝ) (h0 : u 0 = 0) (hn : u n = 0) (hk : ∀ i < n, a ≤ k i) :
+  a * C28.sEnergy n u ≤ C28.sPair n (C28.sNext u) (C28.sDiv (C28.sFlux k u))
+'C28.sMaterial' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sAnchored (n : ℕ) (u : ℕ → ℝ) (h0 : u 0 = 0) (he : C28.sEnergy n u = 0) (j : ℕ) : j ≤ n → u j = 0
+'C28.sAnchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sCumulative (m : ℕ) (v : ℕ → ℝ) : (∑ i ∈ Finset.range m, v i) ^ 2 ≤ ↑m * C28.sLoss m v
+'C28.sCumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sPrefix (m n : ℕ) (v : ℕ → ℝ) (h : m ≤ n) : C28.sLoss m v ≤ C28.sLoss n v
+'C28.sPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sPinned (m n : ℕ) (u : ℕ → ℝ) (h0 : u 0 = 0) (hm : m ≤ n) : u m ^ 2 ≤ ↑n * C28.sEnergy n u
+'C28.sPinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sPoincare (n : ℕ) (u : ℕ → ℝ) (h0 : u 0 = 0) : C28.sLoss n (C28.sNext u) ≤ ↑n ^ 2 * C28.sEnergy n u
+'C28.sPoincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sMaskedGreen (n : ℕ) (u : ℕ → ℝ) (h0 : u 0 = 0) (hn : u n = 0) :
+  C28.sPair n (C28.sNext u) (C28.sMask n u) = C28.sEnergy n u
+'C28.sMaskedGreen' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sAbsorb (U E R C : ℝ) (hu : 0 ≤ U) (he : 0 ≤ E) (hr : 0 ≤ R) (hc : 0 ≤ C) (hp : U ≤ C * E) (hg : E ^ 2 ≤ U * R) :
+  U ≤ C ^ 2 * R
+'C28.sAbsorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sCertificate (n : ℕ) (u : ℕ → ℝ) (h0 : u 0 = 0) (hn : u n = 0) :
+  C28.sLoss n (C28.sNext u) ≤ ↑n ^ 4 * C28.sLoss n (C28.sMask n u)
+'C28.sCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sPhysicalBound (n : ℕ) (u : ℕ → ℝ) (h0 : u 0 = 0) (hn : u n = 0) :
+  C28.sLoss n (C28.sNext u) ≤ C28.sLoss n (C28.sPhysical n u)
+'C28.sPhysicalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sCompare (n : ℕ) (v w : ℕ → ℝ) (h0 : v 0 = w 0) (hn : v n = w n) :
+  (C28.sLoss n fun i => v (i + 1) - w (i + 1)) ≤ C28.sLoss n fun i => C28.sPhysical n v i - C28.sPhysical n w i
+'C28.sCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sBudget (n : ℕ) (h : ℝ) (u q : ℕ → ℝ) : C28.sMass n (C28.sUpdate h u q) = C28.sMass n u + h * (q 0 - q n)
+'C28.sBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sPeriodic (n : ℕ) (h : ℝ) (u q : ℕ → ℝ) (hq : q n = q 0) : C28.sMass n (C28.sUpdate h u q) = C28.sMass n u
+'C28.sPeriodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sTrajectory (n m : ℕ) (U Q : ℕ → ℕ → ℝ) (h : ℕ → ℝ) (hs : ∀ (k : ℕ), U (k + 1) = C28.sUpdate (h k) (U k) (Q k)) :
+  C28.sMass n (U m) - C28.sMass n (U 0) = ∑ k ∈ Finset.range m, h k * (Q k 0 - Q k n)
+'C28.sTrajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sFluxOffset (h c : ℝ) (u q : ℕ → ℝ) : (C28.sUpdate h u fun i => q i + c) = C28.sUpdate h u q
+'C28.sFluxOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sFluxGauge (n : ℕ) (h : ℝ) (hh : h ≠ 0) (u p q : ℕ → ℝ) (hu : ∀ i < n, C28.sUpdate h u p i = C28.sUpdate h u q i)
+  (j : ℕ) : j ≤ n → p j - q j = p 0 - q 0
+'C28.sFluxGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sVolumes (n : ℕ) (h : ℝ) (v u w q : ℕ → ℝ) (hb : ∀ i < n, v i * (w i - u i) = h * (q i - q (i + 1))) :
+  C28.sPair n v w - C28.sPair n v u = h * (q 0 - q n)
+'C28.sVolumes' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sSkewTotal (n : ℕ) (J : ℕ → ℕ → ℝ) (hs : ∀ i < n, ∀ j < n, J i j = -J j i) :
+  ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, J i j = 0
+'C28.sSkewTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sMeshMass (n : ℕ) (u : ℕ → ℝ) (B : ℕ → ℕ → ℝ) :
+  (C28.sMass n fun i => u i + ∑ j ∈ Finset.range n, C28.sExchange B i j) = C28.sMass n u
+'C28.sMeshMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sMassGrowth (a b t : ℝ) :
+  a + t + (b - t) = a + b ∧
+    (a + t) ^ 2 + (b - t) ^ 2 - (a ^ 2 + b ^ 2) = 2 * t * (a - b) + 2 * t ^ 2 ∧
+      (a = b → t ≠ 0 → a ^ 2 + b ^ 2 < (a + t) ^ 2 + (b - t) ^ 2)
+'C28.sMassGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sMonotone (a x y X Y : ℝ) (ha : 0 ≤ a) (hb : a ≤ 1) (hx : x ≤ X) (hy : y ≤ Y) : C28.sMix a x y ≤ C28.sMix a X Y
+'C28.sMonotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sInterval (a x y l r : ℝ) (ha : 0 ≤ a) (hb : a ≤ 1) (hx : l ≤ x ∧ x ≤ r) (hy : l ≤ y ∧ y ≤ r) :
+  l ≤ C28.sMix a x y ∧ C28.sMix a x y ≤ r
+'C28.sInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sDissipation (a x y : ℝ) : (1 - a) * x ^ 2 + a * y ^ 2 - C28.sMix a x y ^ 2 = a * (1 - a) * (y - x) ^ 2
+'C28.sDissipation' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sSweepMass (n : ℕ) (a : ℝ) (u : ℕ → ℝ) (hu : u n = u 0) : C28.sMass n (C28.sSweep a u) = C28.sMass n u
+'C28.sSweepMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sEntropy (n : ℕ) (a : ℝ) (u : ℕ → ℝ) (hu : u n = u 0) :
+  C28.sLoss n (C28.sSweep a u) + a * (1 - a) * C28.sEnergy n u = C28.sLoss n u
+'C28.sEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sSweepBound (n : ℕ) (a : ℝ) (u : ℕ → ℝ) (hu : u n = u 0) (ha : 0 ≤ a) (hb : a ≤ 1) :
+  C28.sLoss n (C28.sSweep a u) ≤ C28.sLoss n u
+'C28.sSweepBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sSweepDistance (n : ℕ) (a : ℝ) (u v : ℕ → ℝ) (hu : u n = u 0) (hv : v n = v 0) (ha : 0 ≤ a) (hb : a ≤ 1) :
+  (C28.sLoss n fun i => C28.sSweep a u i - C28.sSweep a v i) ≤ C28.sLoss n fun i => u i - v i
+'C28.sSweepDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sSelector (n : ℕ) (a b : ℝ) (u : ℕ → ℝ) :
+  (C28.sLoss n fun i => C28.sSweep a u i - C28.sSweep b u i) = (a - b) ^ 2 * C28.sEnergy n u
+'C28.sSelector' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sUnstable (n : ℕ) (a : ℝ) (u : ℕ → ℝ) (hu : u n = u 0) (he : 0 < C28.sEnergy n u) (ha : a < 0 ∨ 1 < a) :
+  C28.sLoss n u < C28.sLoss n (C28.sSweep a u)
+'C28.sUnstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sPhysLinear (n : ℕ) (u v : ℕ → ℝ) (t : ℝ) :
+  (C28.sPhysical n fun i => u i + t * v i) = fun i => C28.sPhysical n u i + t * C28.sPhysical n v i
+'C28.sPhysLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sResidualMove (n : ℕ) (b u v : ℕ → ℝ) (t : ℝ) :
+  (C28.sResidual n b fun i => u i + t * v i) = fun i => C28.sResidual n b u i - t * C28.sPhysical n v i
+'C28.sResidualMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sQuadratic (n : ℕ) (r d : ℕ → ℝ) (t : ℝ) :
+  (C28.sLoss n fun i => r i - t * d i) = C28.sLoss n r - 2 * t * C28.sPair n r d + t ^ 2 * C28.sLoss n d
+'C28.sQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sStepExcess (n : ℕ) (r d : ℕ → ℝ) (s t : ℝ) (hs : s * C28.sLoss n d = C28.sPair n r d) :
+  ((C28.sLoss n fun i => r i - t * d i) - C28.sLoss n fun i => r i - s * d i) = (t - s) ^ 2 * C28.sLoss n d
+'C28.sStepExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sBest (n : ℕ) (r d : ℕ → ℝ) (hd : 0 < C28.sLoss n d) (t : ℝ) :
+  (C28.sLoss n fun i => r i - C28.sStep n r d * d i) ≤ C28.sLoss n fun i => r i - t * d i
+'C28.sBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sAccept (n : ℕ) (r d : ℕ → ℝ) (γ s : ℝ) (hd : 0 < C28.sLoss n d) (hs : s * C28.sLoss n d = C28.sPair n r d)
+  (ha : γ * C28.sLoss n r * C28.sLoss n d ≤ C28.sPair n r d ^ 2) :
+  (C28.sLoss n fun i => r i - s * d i) ≤ (1 - γ) * C28.sLoss n r
+'C28.sAccept' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sRun (n m : ℕ) (r d : ℕ → ℕ → ℝ) (s : ℕ → ℝ) (γ : ℝ) (hg : γ ≤ 1)
+  (hm : ∀ (k : ℕ), r (k + 1) = fun i => r k i - s k * d k i) (hd : ∀ (k : ℕ), 0 < C28.sLoss n (d k))
+  (hs : ∀ (k : ℕ), s k * C28.sLoss n (d k) = C28.sPair n (r k) (d k))
+  (ha : ∀ (k : ℕ), γ * C28.sLoss n (r k) * C28.sLoss n (d k) ≤ C28.sPair n (r k) (d k) ^ 2) :
+  C28.sLoss n (r m) ≤ (1 - γ) ^ m * C28.sLoss n (r 0)
+'C28.sRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sFieldBound (n : ℕ) (u w b : ℕ → ℝ) (h0 : u 0 = w 0) (hn : u n = w n) (hw : C28.sPhysical n w = b) :
+  (C28.sLoss n fun i => u (i + 1) - w (i + 1)) ≤ C28.sLoss n (C28.sResidual n b u)
+'C28.sFieldBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sWrongWay (n : ℕ) (r d : ℕ → ℝ) (t : ℝ) (ht : 0 ≤ t) (hp : C28.sPair n r d ≤ 0) :
+  C28.sLoss n r ≤ C28.sLoss n fun i => r i - t * d i
+'C28.sWrongWay' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sConstantCurrent (n : ℕ) (q : ℕ → ℝ) (h : ∀ (i : ℕ), i + 1 < n → C28.sDiv q i = 0) (j : ℕ) : j < n → q j = q 0
+'C28.sConstantCurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sSeries (n : ℕ) (u k : ℕ → ℝ) (J : ℝ) (hk : ∀ i < n, k i ≠ 0) (hq : ∀ i < n, C28.sFlux k u i = J) :
+  u n - u 0 = J * C28.sResistance n k
+'C28.sSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sSwapLayers (a b J : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) :
+  have d := J / a + J / b;
+  a * (J / a) = J ∧ b * (d - J / a) = J ∧ b * (J / b) = J ∧ a * (d - J / b) = J
+'C28.sSwapLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sEdgeIdentify (k p u : ℕ → ℝ) (i : ℕ) (hg : C28.sGrad u i ≠ 0) (hq : C28.sFlux k u i = C28.sFlux p u i) : k i = p i
+'C28.sEdgeIdentify' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sExcited (n : ℕ) (k p u : ℕ → ℝ) (β : ℝ) (hg : ∀ i < n, β ≤ C28.sGrad u i ^ 2) :
+  (β * C28.sLoss n fun i => k i - p i) ≤ C28.sLoss n fun i => C28.sFlux k u i - C28.sFlux p u i
+'C28.sExcited' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sPoolEdge (m : ℕ) (g : ℕ → ℝ) (a b : ℝ) : (C28.sLoss m fun j => a * g j - b * g j) = (a - b) ^ 2 * C28.sLoss m g
+'C28.sPoolEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sPooled (n m : ℕ) (k p : ℕ → ℝ) (g : ℕ → ℕ → ℝ) (β : ℝ) (hg : ∀ i < n, β ≤ C28.sLoss m (g i)) :
+  (β * C28.sLoss n fun i => k i - p i) ≤ ∑ i ∈ Finset.range n, C28.sLoss m fun j => k i * g i j - p i * g i j
+'C28.sPooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sFitDiameter (n : ℕ) (k p u y : ℕ → ℝ) (β : ℝ) (hg : ∀ i < n, β ≤ C28.sGrad u i ^ 2) :
+  (β * C28.sLoss n fun i => k i - p i) ≤
+    (2 * C28.sLoss n fun i => C28.sFlux k u i - y i) + 2 * C28.sLoss n fun i => C28.sFlux p u i - y i
+'C28.sFitDiameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sDarkEdge (u k : ℕ → ℝ) (j : ℕ) (c : ℝ) (h : C28.sGrad u j = 0) : ∃ p, p j - k j = c ∧ C28.sFlux p u = C28.sFlux k u
+'C28.sDarkEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sNormal (g y p μ : ℝ) (hm : 0 < μ) : (g ^ 2 + μ) * C28.sReg g y p μ = g * y + μ * p
+'C28.sNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sCostGap (g y p μ x : ℝ) (hm : 0 < μ) :
+  C28.sCost g y p μ x - C28.sCost g y p μ (C28.sReg g y p μ) = (g ^ 2 + μ) * (x - C28.sReg g y p μ) ^ 2
+'C28.sCostGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sGlobalGap (n : ℕ) (g y p x : ℕ → ℝ) (μ : ℝ) (hm : 0 < μ) :
+  (μ * C28.sLoss n fun i => x i - C28.sEst g y p μ i) ≤ C28.sObj n g y p μ x - C28.sObj n g y p μ (C28.sEst g y p μ)
+'C28.sGlobalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sOptimal (n : ℕ) (g y p x : ℕ → ℝ) (μ : ℝ) (hm : 0 < μ)
+  (hc : C28.sObj n g y p μ x ≤ C28.sObj n g y p μ (C28.sEst g y p μ)) (i : ℕ) : i < n → x i = C28.sEst g y p μ i
+'C28.sOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sReferenceBias (g k p μ : ℝ) (hm : 0 < μ) : (g ^ 2 + μ) * (C28.sReg g (g * k) p μ - k) = μ * (p - k)
+'C28.sReferenceBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sNoise (g y w p μ : ℝ) (hm : 0 < μ) : 4 * μ * (C28.sReg g y p μ - C28.sReg g w p μ) ^ 2 ≤ (y - w) ^ 2
+'C28.sNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sMeshNoise (n : ℕ) (g y w p : ℕ → ℝ) (μ : ℝ) (hm : 0 < μ) :
+  (4 * μ * C28.sLoss n fun i => C28.sEst g y p μ i - C28.sEst g w p μ i) ≤ C28.sLoss n fun i => y i - w i
+'C28.sMeshNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sPriorMotion (g y p q μ : ℝ) (hm : 0 < μ) : (C28.sReg g y p μ - C28.sReg g y q μ) ^ 2 ≤ (p - q) ^ 2
+'C28.sPriorMotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.sSharp (g y w p μ : ℝ) (hm : 0 < μ) (hg : g ^ 2 = μ) :
+  4 * μ * (C28.sReg g y p μ - C28.sReg g w p μ) ^ 2 = (y - w) ^ 2
+'C28.sSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tFiber {X Y Z : Type} (S : X → Y) (D : Y → Z) {x y : X} (h : S x = S y) : D (S x) = D (S y)
+'C28.tFiber' does not depend on any axioms
+C28.tPair {X Y : Type} (S : X → Y) (D : Y → ℝ) (F : X → ℝ) {x y : X} (h : S x = S y) :
+  |F x - F y| ≤ |F x - D (S x)| + |F y - D (S y)|
+'C28.tPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tTolerance {X Y : Type} (S : X → Y) (D : Y → ℝ) (F : X → ℝ) (e : ℝ) (ok : ∀ (z : X), |F z - D (S z)| ≤ e) (x y : X)
+  (h : S x = S y) : |F x - F y| ≤ 2 * e
+'C28.tTolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tMiddle (a b t : ℝ) (lo : a ≤ t) (hi : t ≤ b) : |t - (a + b) / 2| ≤ (b - a) / 2
+'C28.tMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tRecover {X Y Z : Type} (S : X → Y) (R : Y → X) (F : X → Z) (pick : ∀ (x : X), S (R (S x)) = S x)
+  (fixed : ∀ (x y : X), S x = S y → F x = F y) (x : X) : F (R (S x)) = F x
+'C28.tRecover' does not depend on any axioms
+C28.tBlind (a : ℝ) : C28.tEnds (C28.tBump a) = (0, 0) ∧ C28.tBump a (1 / 2) = a
+'C28.tBlind' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tUnbounded (D : ℝ × ℝ → ℝ) (e : ℝ) (he : 0 ≤ e) : ∃ a, e < |C28.tBump a (1 / 2) - D (C28.tEnds (C28.tBump a))|
+'C28.tUnbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tNear (D : ℝ → ℝ) (L : ℝ) (h : ∀ (x y : ℝ), |D x - D y| ≤ L * |x - y|) (u v x y : ℝ) :
+  |u - v| ≤ |u - D x| + L * |x - y| + |v - D y|
+'C28.tNear' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tPairRegret (a b p : ℝ) :
+  have m := (a + b) / 2;
+  (p - a) ^ 2 + (p - b) ^ 2 - ((m - a) ^ 2 + (m - b) ^ 2) = 2 * (p - m) ^ 2 ∧
+    (m - a) ^ 2 + (m - b) ^ 2 ≤ (p - a) ^ 2 + (p - b) ^ 2
+'C28.tPairRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tContract {m n r : ℕ} (B : Matrix (Fin m) (Fin r) ℝ) (T : Matrix (Fin n) (Fin r) ℝ) (i : Fin m) (j : Fin n) :
+  C28.tTable B T i j = ∑ k, B i k * T j k
+'C28.tContract' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tOneChannel (a b u v : ℝ) : C28.tArea (a * u) (a * v) (b * u) (b * v) = 0
+'C28.tOneChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tPositiveArea (p q r s : ℝ) (hp : 1 / 2 < p) (hs : 1 / 2 < s) (hq : |q| < 1 / 2) (hr : |r| < 1 / 2) :
+  0 < C28.tArea p q r s
+'C28.tPositiveArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tRankBarrier (a b u v : ℝ) : ¬(|a * u - 1| < 1 / 2 ∧ |a * v| < 1 / 2 ∧ |b * u| < 1 / 2 ∧ |b * v - 1| < 1 / 2)
+'C28.tRankBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tBoundaryTable (i j : Fin 2) : |1 * (1 / 2) - if i = j then 1 else 0| = 1 / 2
+'C28.tBoundaryTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tDetector {m n r : ℕ} (B : Matrix (Fin m) (Fin r) ℝ) (T : Matrix (Fin n) (Fin r) ℝ) (w : Fin n → ℝ) :
+  (C28.tTable B T).mulVec w = B.mulVec (T.transpose.mulVec w)
+'C28.tDetector' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tGauge {m n r : ℕ} (B : Matrix (Fin m) (Fin r) ℝ) (T : Matrix (Fin n) (Fin r) ℝ) (P Q : Matrix (Fin r) (Fin r) ℝ)
+  (h : P * Q = 1) : C28.tTable (B * P) (T * Q.transpose) = C28.tTable B T
+'C28.tGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tStore {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) : ∃ B T, C28.tTable B T = A
+'C28.tStore' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tSilent {m n r : ℕ} (B : Matrix (Fin m) (Fin r) ℝ) (T : Matrix (Fin n) (Fin r) ℝ) (w : Fin n → ℝ)
+  (h : T.transpose.mulVec w = 0) : (C28.tTable B T).mulVec w = 0
+'C28.tSilent' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tMass {n : ℕ} (w : Fin n → ℝ) (v : ℝ) : (C28.tQ w fun x => v) = (∑ i, w i) * v
+'C28.tMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tCalibrate {n : ℕ} (w : Fin n → ℝ) : (∀ (v : ℝ), (C28.tQ w fun x => v) = v) ↔ ∑ i, w i = 1
+'C28.tCalibrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tAffine {n : ℕ} (w x : Fin n → ℝ) (z a b : ℝ) (m : ∑ i, w i = 1) (h : C28.tQ w x = z) :
+  (C28.tQ w fun i => a * x i + b) = a * z + b
+'C28.tAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tOrder {n : ℕ} (w f g : Fin n → ℝ) (hw : ∀ (i : Fin n), 0 ≤ w i) (h : ∀ (i : Fin n), f i ≤ g i) :
+  C28.tQ w f ≤ C28.tQ w g
+'C28.tOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tRange {n : ℕ} (w f : Fin n → ℝ) (a b : ℝ) (hw : ∀ (i : Fin n), 0 ≤ w i) (m : ∑ i, w i = 1)
+  (hf : ∀ (i : Fin n), a ≤ f i ∧ f i ≤ b) : a ≤ C28.tQ w f ∧ C28.tQ w f ≤ b
+'C28.tRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tGain {n : ℕ} (w f g : Fin n → ℝ) (d : ℝ) (h : ∀ (i : Fin n), |f i - g i| ≤ d) :
+  |C28.tQ w f - C28.tQ w g| ≤ (∑ i, |w i|) * d
+'C28.tGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tSplit {n : ℕ} (a b w f : Fin n → ℝ) (h : ∀ (i : Fin n), a i + b i = w i) : C28.tQ a f + C28.tQ b f = C28.tQ w f
+'C28.tSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tKernelError {n : ℕ} (w v f : Fin n → ℝ) : |C28.tQ w f - C28.tQ v f| ^ 2 ≤ (∑ i, (w i - v i) ^ 2) * ∑ i, f i ^ 2
+'C28.tKernelError' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tOvershoot : ∃ w f, ∑ i, w i = 1 ∧ (∀ (i : Fin 2), 0 ≤ f i ∧ f i ≤ 1) ∧ C28.tQ w f = 2
+'C28.tOvershoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tEnergySub {n : ℕ} (x y : Fin n → ℝ) : C28.tEnergy (x - y) = C28.tEnergy x + C28.tEnergy y - 2 * C28.tQ x y
+'C28.tEnergySub' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tPythagoras {n : ℕ} (r d : Fin n → ℝ) (h : C28.tQ r d = 0) : C28.tEnergy (r - d) = C28.tEnergy r + C28.tEnergy d
+'C28.tPythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tBest {n : ℕ} (x p y : Fin n → ℝ) (h : C28.tQ (x - p) (y - p) = 0) : C28.tEnergy (x - p) ≤ C28.tEnergy (x - y)
+'C28.tBest' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tAnalyze {n r : ℕ} (U : Matrix (Fin n) (Fin r) ℝ) (h : U.transpose * U = 1) (c : Fin r → ℝ) :
+  U.transpose.mulVec (U.mulVec c) = c
+'C28.tAnalyze' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tProject {n r : ℕ} (U : Matrix (Fin n) (Fin r) ℝ) (h : U.transpose * U = 1) :
+  U * U.transpose * (U * U.transpose) = U * U.transpose
+'C28.tProject' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tMove {n r : ℕ} (U : Matrix (Fin n) (Fin r) ℝ) (e : Fin n → ℝ) (d : Fin r → ℝ) :
+  C28.tQ e (U.mulVec d) = C28.tQ (U.transpose.mulVec e) d
+'C28.tMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tNormal {n r : ℕ} (U : Matrix (Fin n) (Fin r) ℝ) (e : Fin n → ℝ) (h : U.transpose.mulVec e = 0) (d : Fin r → ℝ) :
+  C28.tQ e (U.mulVec d) = 0
+'C28.tNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tIsometry {n r : ℕ} (U : Matrix (Fin n) (Fin r) ℝ) (h : U.transpose * U = 1) (d : Fin r → ℝ) :
+  C28.tEnergy (U.mulVec d) = C28.tEnergy d
+'C28.tIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tSplitLoss {n r : ℕ} (U : Matrix (Fin n) (Fin r) ℝ) (h : U.transpose * U = 1) (e : Fin n → ℝ)
+  (he : U.transpose.mulVec e = 0) (d : Fin r → ℝ) : C28.tEnergy (e - U.mulVec d) = C28.tEnergy e + C28.tEnergy d
+'C28.tSplitLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tStack {n : ℕ} (a b x : Fin n → ℝ) : C28.tFilter a (C28.tFilter b x) = C28.tFilter (C28.tFilter a b) x
+'C28.tStack' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tFilterBound {n : ℕ} (a x : Fin n → ℝ) (A : ℝ) (h : ∀ (i : Fin n), a i ^ 2 ≤ A) :
+  C28.tEnergy (C28.tFilter a x) ≤ A * C28.tEnergy x
+'C28.tFilterBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tModeEnergy {n : ℕ} (a : Fin n → ℝ) (j : Fin n) :
+  C28.tEnergy (C28.tMode j) = 1 ∧ C28.tEnergy (C28.tFilter a (C28.tMode j)) = a j ^ 2
+'C28.tModeEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tGainIff {n : ℕ} (a : Fin n → ℝ) (A : ℝ) :
+  (∀ (x : Fin n → ℝ), C28.tEnergy (C28.tFilter a x) ≤ A * C28.tEnergy x) ↔ ∀ (j : Fin n), a j ^ 2 ≤ A
+'C28.tGainIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tTail {n : ℕ} (P : Fin n → Prop) [DecidablePred P] (x : Fin n → ℝ) :
+  C28.tEnergy (x - C28.tCut P x) = ∑ i, if P i then 0 else x i ^ 2
+'C28.tTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tRough {n : ℕ} (P : Fin n → Prop) [DecidablePred P] (x w : Fin n → ℝ) (R : ℝ) (hw : ∀ (i : Fin n), 0 ≤ w i)
+  (h : ∀ (i : Fin n), ¬P i → R ≤ w i) : R * C28.tEnergy (x - C28.tCut P x) ≤ ∑ i, w i * x i ^ 2
+'C28.tRough' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tCommute {n : ℕ} (P : Fin n → Prop) [DecidablePred P] (a x : Fin n → ℝ) :
+  C28.tFilter a (C28.tCut P x) = C28.tCut P (C28.tFilter a x)
+'C28.tCommute' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tReturn (m d : ℝ) : C28.tMeanSquare m d - m ^ 2 = d ^ 2
+'C28.tReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tMissing (D : ℝ → ℝ) (m d : ℝ) : d ^ 2 ≤ |C28.tMeanSquare m d - D m| + |C28.tMeanSquare m 0 - D m|
+'C28.tMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tKickArea (a : ℝ) (x y : ℝ × ℝ) : C28.tForm (C28.tKick a x) (C28.tKick a y) = C28.tForm x y
+'C28.tKickArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tDriftArea (b : ℝ) (x y : ℝ × ℝ) : C28.tForm (C28.tDrift b x) (C28.tDrift b y) = C28.tForm x y
+'C28.tDriftArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tStepArea (a b : ℝ) (x y : ℝ × ℝ) : C28.tForm (C28.tStep a b x) (C28.tStep a b y) = C28.tForm x y
+'C28.tStepArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tFlowArea (a b : ℕ → ℝ) (x y : ℝ × ℝ) (n : ℕ) : C28.tForm (C28.tFlow a b x n) (C28.tFlow a b y n) = C28.tForm x y
+'C28.tFlowArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tReverse (a b : ℝ) (x : ℝ × ℝ) : C28.tKick (-a) (C28.tDrift (-b) (C28.tStep a b x)) = x
+'C28.tReverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tEulerArea (h : ℝ) (x y : ℝ × ℝ) : C28.tForm (C28.tEuler h x) (C28.tEuler h y) = (1 + h ^ 2) * C28.tForm x y
+'C28.tEulerArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tInvariant (h : ℝ) (x : ℝ × ℝ) : C28.tModified h (C28.tStep h h x) = C28.tModified h x
+'C28.tInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tControl (h : ℝ) (x : ℝ × ℝ) (hh : |h| ≤ 1) : x.1 ^ 2 + x.2 ^ 2 ≤ 2 * C28.tModified h x
+'C28.tControl' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tOrbit (h : ℝ) (hh : |h| ≤ 1) (x : ℝ × ℝ) (n : ℕ) :
+  have y := C28.tFlow (fun x => h) (fun x => h) x n;
+  y.1 ^ 2 + y.2 ^ 2 ≤ 2 * C28.tModified h x
+'C28.tOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tLocal (F G : ℝ → ℝ) (x y L d : ℝ) (h : ∀ (u v : ℝ), |F u - F v| ≤ L * |u - v|) (e : |G y - F y| ≤ d) :
+  |G y - F x| ≤ d + L * |y - x|
+'C28.tLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tTeacher (F G : ℝ → ℝ) (x y K d : ℝ) (h : ∀ (u v : ℝ), |G u - G v| ≤ K * |u - v|) (e : |G x - F x| ≤ d) :
+  |G y - F x| ≤ K * |y - x| + d
+'C28.tTeacher' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tDominate (e : ℕ → ℝ) (L d b : ℝ) (p : 0 ≤ L) (init : e 0 ≤ b) (step : ∀ (k : ℕ), e (k + 1) ≤ L * e k + d) (n : ℕ) :
+  e n ≤ C28.tBudget L d b n
+'C28.tDominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tSeries (L d b : ℝ) (n : ℕ) : C28.tBudget L d b n = L ^ n * b + d * ∑ j ∈ Finset.range n, L ^ j
+'C28.tSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tNeutral (d b : ℝ) (n : ℕ) : C28.tBudget 1 d b n = b + ↑n * d
+'C28.tNeutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tTube (e : ℕ → ℝ) (L d R : ℝ) (p : 0 ≤ L) (init : e 0 ≤ R) (cap : L * R + d ≤ R)
+  (step : ∀ (k : ℕ), e (k + 1) ≤ L * e k + d) (n : ℕ) : e n ≤ R
+'C28.tTube' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tCenter (L d b r : ℝ) (h : L * r + d = r) (n : ℕ) : C28.tBudget L d b n - r = L ^ n * (b - r)
+'C28.tCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tForecast (F G : ℝ → ℝ) (x y : ℕ → ℝ) (L d : ℝ) (p : 0 ≤ L) (h : ∀ (u v : ℝ), |F u - F v| ≤ L * |u - v|)
+  (hx : ∀ (k : ℕ), x (k + 1) = F (x k)) (hy : ∀ (k : ℕ), y (k + 1) = G (y k)) (hd : ∀ (k : ℕ), |G (y k) - F (y k)| ≤ d)
+  (n : ℕ) : |y n - x n| ≤ C28.tBudget L d |y 0 - x 0| n
+'C28.tForecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tAttain (x y : ℕ → ℝ) (L d : ℝ) (init : y 0 = x 0) (hx : ∀ (k : ℕ), x (k + 1) = L * x k)
+  (hy : ∀ (k : ℕ), y (k + 1) = L * y k + d) (n : ℕ) : y n - x n = C28.tBudget L d 0 n
+'C28.tAttain' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tCompose {X : Type} (F : X → X) (x : X) (m n : ℕ) : C28.tRun F x (m + n) = C28.tRun F (C28.tRun F x m) n
+'C28.tCompose' does not depend on any axioms
+C28.tRigid {X : Type} (U : ℕ → X → X) (z : ∀ (x : X), U 0 x = x) (s : ∀ (k : ℕ) (x : X), U (k + 1) x = U 1 (U k x))
+  (n : ℕ) (x : X) : U n x = C28.tRun (U 1) x n
+'C28.tRigid' does not depend on any axioms
+C28.tAllSplits {X : Type} (U : ℕ → X → X) (z : ∀ (x : X), U 0 x = x) (s : ∀ (k : ℕ) (x : X), U (k + 1) x = U 1 (U k x))
+  (m n : ℕ) (x : X) : U (m + n) x = U n (U m x)
+'C28.tAllSplits' does not depend on any axioms
+C28.tRest {X : Type} (F : X → X) (x : X) (h : F x = x) (n : ℕ) : C28.tRun F x n = x
+'C28.tRest' does not depend on any axioms
+C28.tStage (A B a b : ℝ → ℝ) (x L u v : ℝ) (p : 0 ≤ L) (h : ∀ (s t : ℝ), |B s - B t| ≤ L * |s - t|)
+  (e : |a x - A x| ≤ u) (f : |b (a x) - B (a x)| ≤ v) : |b (a x) - B (A x)| ≤ v + L * u
+'C28.tStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tSkip (p q r a b : ℝ) (anchor : |p - q| ≤ a) (defect : |r - p| ≤ b) : |r - q| ≤ a + b
+'C28.tSkip' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tTravelLaw (v x : ℝ) (m n : ℕ) :
+  C28.tTravel v 0 x = x ∧ C28.tTravel v (m + n) x = C28.tTravel v n (C28.tTravel v m x)
+'C28.tTravelLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tTravelGap (v w x : ℝ) (n : ℕ) : |C28.tTravel v n x - C28.tTravel w n x| = ↑n * |v - w|
+'C28.tTravelGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.tIdentify (v w x : ℝ) (n : ℕ) (hn : 0 < n) (h : C28.tTravel v n x = C28.tTravel w n x) : v = w
+'C28.tIdentify' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uLadder (L : ℕ) (f : ℕ → ℝ) : f L = f 0 + ∑ j ∈ Finset.range L, C28.uDelta f j
+'C28.uLadder' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uSplit (L : ℕ) (b y : ℝ) (d f : ℕ → ℝ) :
+  C28.uPredict L b d - y = b - f 0 + (f L - y) + ∑ j ∈ Finset.range L, (d j - C28.uDelta f j)
+'C28.uSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uBudget (L : ℕ) (b y B F : ℝ) (d f e : ℕ → ℝ) (hb : |b - f 0| ≤ B) (hf : |f L - y| ≤ F)
+  (he : ∀ j < L, |d j - C28.uDelta f j| ≤ e j) : |C28.uPredict L b d - y| ≤ B + F + ∑ j ∈ Finset.range L, e j
+'C28.uBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uMismatch (L : ℕ) (f g : ℕ → ℝ) :
+  (C28.uPredict L (f 0) fun j => f (j + 1) - g j) - f L = ∑ j ∈ Finset.range L, (f j - g j)
+'C28.uMismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uUseful (n : ℕ) (f g : ℕ → ℝ) :
+  (C28.sLoss n fun i => f i - g i) < C28.sLoss n f ↔ C28.sLoss n g < 2 * C28.sPair n f g
+'C28.uUseful' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uFitScale (n : ℕ) (f g : ℕ → ℝ) (a b : ℝ) (ha : a * C28.sLoss n g = C28.sPair n f g) :
+  (C28.sLoss n fun i => f i - b * g i) = (C28.sLoss n fun i => f i - a * g i) + (b - a) ^ 2 * C28.sLoss n g
+'C28.uFitScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uWork (L : ℕ) (c v x : ℕ → ℝ) (hx : ∀ j < L, 0 < x j) :
+  C28.sPair L c v ^ 2 ≤ (C28.sLoss L fun j => c j * x j) * C28.sLoss L fun j => v j / x j
+'C28.uWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uBalanced (L : ℕ) (c v x : ℕ → ℝ) (t : ℝ) (hx : ∀ j < L, 0 < x j) (hv : ∀ j < L, v j = t * c j * x j ^ 2) :
+  C28.sPair L c v ^ 2 = (C28.sLoss L fun j => c j * x j) * C28.sLoss L fun j => v j / x j
+'C28.uBalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uCommonBias (L : ℕ) (d f : ℕ → ℝ) (e : ℝ) (h : ∀ i < L, d i = C28.uDelta f i + e) :
+  C28.uPredict L (f 0) d - f L = ↑L * e
+'C28.uCommonBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uAdjoint (m n : ℕ) (A : ℕ → ℕ → ℝ) (x z : ℕ → ℝ) :
+  C28.sPair m z (C28.uAction n A x) = C28.sPair n (C28.uDual m A z) x
+'C28.uAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uActionGap (n : ℕ) (A : ℕ → ℕ → ℝ) (x v : ℕ → ℝ) :
+  C28.uDiff (C28.uAction n A x) (C28.uAction n A v) = C28.uAction n A (C28.uDiff x v)
+'C28.uActionGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uExactGoal (m n : ℕ) (A : ℕ → ℕ → ℝ) (x v c z : ℕ → ℝ) (hz : ∀ j < n, C28.uDual m A z j = c j) :
+  C28.sPair n c x - C28.sPair n c v = C28.sPair m z (C28.uDiff (C28.uAction n A x) (C28.uAction n A v))
+'C28.uExactGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uRemainder (m n : ℕ) (A : ℕ → ℕ → ℝ) (x v c z : ℕ → ℝ) :
+  C28.sPair n c x - C28.uCorrect m n A v (C28.uAction n A x) c z =
+    C28.sPair n (C28.uDiff c (C28.uDual m A z)) (C28.uDiff x v)
+'C28.uRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uProduct (m n : ℕ) (A : ℕ → ℕ → ℝ) (x v c z : ℕ → ℝ) :
+  (C28.sPair n c x - C28.uCorrect m n A v (C28.uAction n A x) c z) ^ 2 ≤
+    C28.sLoss n (C28.uDiff c (C28.uDual m A z)) * C28.sLoss n (C28.uDiff x v)
+'C28.uProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uTwoResiduals (m n : ℕ) (A : ℕ → ℕ → ℝ) (x v b c z : ℕ → ℝ) (C : ℝ) (hb : C28.uAction n A x = b)
+  (hs : ∀ (w : ℕ → ℝ), C28.sLoss n w ≤ C * C28.sLoss m (C28.uAction n A w)) :
+  (C28.sPair n c x - C28.uCorrect m n A v b c z) ^ 2 ≤
+    C28.sLoss n (C28.uDiff c (C28.uDual m A z)) * (C * C28.sLoss m (C28.uDiff b (C28.uAction n A v)))
+'C28.uTwoResiduals' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uDiagonal (n : ℕ) (A : ℕ → ℕ → ℝ) (g : ℕ → ℝ) (C : ℝ) (ha : ∀ (w : ℕ → ℝ), ∀ i < n, C28.uAction n A w i = g i * w i)
+  (hg : ∀ i < n, 1 ≤ C * g i ^ 2) (w : ℕ → ℝ) : C28.sLoss n w ≤ C * C28.sLoss n (C28.uAction n A w)
+'C28.uDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uSourceMotion (m n : ℕ) (A : ℕ → ℕ → ℝ) (v b t c z : ℕ → ℝ) :
+  C28.uCorrect m n A v b c z - C28.uCorrect m n A v t c z = C28.sPair m z (C28.uDiff b t)
+'C28.uSourceMotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+C28.uLastGoal (c d z : ℝ) : (∀ (x y u v : ℝ), c * (x - u) + d * (y - v) = z * (x + y - (u + v))) ↔ c = z ∧ d = z
+'C28.uLastGoal' depends on axioms: [propext, Classical.choice, Quot.sound]

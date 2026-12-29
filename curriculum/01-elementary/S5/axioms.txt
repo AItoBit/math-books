@@ -1,0 +1,207 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+S5.lean   SHA256 b1fea13a857c27cd8be1c7eca784a4337fa0a1883d3c9f342e7da7be43071609
+Lean documentation mode: Verso
+Checked declarations: 201
+Observed dependencies: Classical.choice, Quot.sound, propext
+
+'S5.Pieces.firstFold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Pieces.uneven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Pieces.fourParts' does not depend on any axioms
+'S5.Pieces.splitCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Pieces.shortStrip' does not depend on any axioms
+'S5.Pieces.sheetRows' does not depend on any axioms
+'S5.Pieces.gap' does not depend on any axioms
+'S5.Pieces.hiddenPanels' does not depend on any axioms
+'S5.Pieces.goldFlag' does not depend on any axioms
+'S5.Pieces.newWhole' does not depend on any axioms
+'S5.Pieces.rowSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Pieces.unitPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Pieces.emptyRow' depends on axioms: [propext]
+'S5.Pieces.eighth' does not depend on any axioms
+'S5.Pieces.third' does not depend on any axioms
+'S5.Pieces.creaseCount' does not depend on any axioms
+'S5.Pieces.inkSpot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Pieces.blueBacks' does not depend on any axioms
+'S5.Pieces.sideBySide' does not depend on any axioms
+'S5.Pieces.lantern' does not depend on any axioms
+'S5.Pieces.noneOrAll' does not depend on any axioms
+'S5.Pieces.stars' does not depend on any axioms
+'S5.Pieces.whiteEnds' does not depend on any axioms
+'S5.Pieces.panelUnits' does not depend on any axioms
+'S5.Pieces.secretRow' depends on axioms: [propext, Quot.sound]
+'S5.Pieces.firstWalk' does not depend on any axioms
+'S5.Pieces.landing' depends on axioms: [propext]
+'S5.Pieces.halfway' depends on axioms: [propext]
+'S5.Pieces.countTicks' depends on axioms: [propext]
+'S5.Pieces.moveForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Pieces.walkLength' depends on axioms: [propext]
+'S5.Pieces.fiveHops' does not depend on any axioms
+'S5.Pieces.nineTicks' depends on axioms: [propext, Quot.sound]
+'S5.Pieces.wrongMiddle' does not depend on any axioms
+'S5.Pieces.rainyMap' depends on axioms: [propext, Quot.sound]
+'S5.Pieces.sevenThirds' does not depend on any axioms
+'S5.Pieces.exactPair' does not depend on any axioms
+'S5.Pieces.fifthsLabel' does not depend on any axioms
+'S5.Pieces.packAll' depends on axioms: [propext]
+'S5.Pieces.samePacking' depends on axioms: [propext, Quot.sound]
+'S5.Pieces.longTip' does not depend on any axioms
+'S5.Pieces.slideString' does not depend on any axioms
+'S5.Pieces.sameWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Pieces.paperRows' does not depend on any axioms
+'S5.Pieces.sixthsString' does not depend on any axioms
+'S5.Pieces.looseThirds' does not depend on any axioms
+'S5.Pieces.tailBag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.bluePairs' does not depend on any axioms
+'S5.Compare.blueTriples' does not depend on any axioms
+'S5.Compare.splitKeeps' depends on axioms: [propext]
+'S5.Compare.missedPieces' does not depend on any axioms
+'S5.Compare.foldedPaper' does not depend on any axioms
+'S5.Compare.goldRibbon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.stillBlank' does not depend on any axioms
+'S5.Compare.pieceCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.onlyTag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.tilePairs' does not depend on any axioms
+'S5.Compare.bigFrames' does not depend on any axioms
+'S5.Compare.regroup' depends on axioms: [propext]
+'S5.Compare.noLargerGroup' depends on axioms: [propext, Quot.sound]
+'S5.Compare.twoThirdsSimple' depends on axioms: [propext, Quot.sound]
+'S5.Compare.stringBeads' does not depend on any axioms
+'S5.Compare.leftoverDots' does not depend on any axioms
+'S5.Compare.giantFrame' depends on axioms: [propext, Quot.sound]
+'S5.Compare.framePaths' does not depend on any axioms
+'S5.Compare.eighthsMatch' does not depend on any axioms
+'S5.Compare.equalTops' depends on axioms: [propext]
+'S5.Compare.countPieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.matchingThrees' does not depend on any axioms
+'S5.Compare.compareSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.spareTenths' does not depend on any axioms
+'S5.Compare.orderedTwos' does not depend on any axioms
+'S5.Compare.noPieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.tagBetween' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.sevenParts' does not depend on any axioms
+'S5.Compare.doubleTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.drawerLabels' does not depend on any axioms
+'S5.Compare.wholeTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.enoughPaint' does not depend on any axioms
+'S5.Compare.pastOne' does not depend on any axioms
+'S5.Compare.oppositeSides' does not depend on any axioms
+'S5.Compare.hiddenParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.twoDrawings' does not depend on any axioms
+'S5.Compare.gridNames' depends on axioms: [propext]
+'S5.Compare.gridOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.gridOfTwentyFour' does not depend on any axioms
+'S5.Compare.newMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.narrowGap' depends on axioms: [propext, Quot.sound]
+'S5.Compare.fifthLanding' does not depend on any axioms
+'S5.Compare.gapsMeet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.smallestRuler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Compare.fifteenBoxes' does not depend on any axioms
+'S5.Compare.smallerGrid' does not depend on any axioms
+'S5.Compare.middleStep' does not depend on any axioms
+'S5.Compare.oneChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Joins.tailColors' does not depend on any axioms
+'S5.Joins.likeParts' depends on axioms: [propext]
+'S5.Joins.shorterTail' does not depend on any axioms
+'S5.Joins.longTail' does not depend on any axioms
+'S5.Joins.goldPaper' does not depend on any axioms
+'S5.Joins.threeKites' does not depend on any axioms
+'S5.Joins.differentSheets' does not depend on any axioms
+'S5.Joins.mysteryRibbons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Joins.blueTiles' does not depend on any axioms
+'S5.Joins.takeLike' depends on axioms: [propext, Quot.sound]
+'S5.Joins.greenPanel' does not depend on any axioms
+'S5.Joins.fillWhole' depends on axioms: [propext]
+'S5.Joins.yardLeft' does not depend on any axioms
+'S5.Joins.signPainters' does not depend on any axioms
+'S5.Joins.twoWindows' does not depend on any axioms
+'S5.Joins.lastTile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Joins.paperGrid' does not depend on any axioms
+'S5.Joins.rowPieces' depends on axioms: [propext]
+'S5.Joins.columnPieces' depends on axioms: [propext]
+'S5.Joins.gridAddition' depends on axioms: [propext]
+'S5.Joins.easyEighths' does not depend on any axioms
+'S5.Joins.pastOne' does not depend on any axioms
+'S5.Joins.tapeBorder' does not depend on any axioms
+'S5.Joins.compareBeforeAdding' does not depend on any axioms
+'S5.Joins.twoGrids' does not depend on any axioms
+'S5.Joins.matchingTails' does not depend on any axioms
+'S5.Joins.ribbonCut' does not depend on any axioms
+'S5.Joins.takeOnGrid' depends on axioms: [propext]
+'S5.Joins.equalLengths' does not depend on any axioms
+'S5.Joins.tailGap' does not depend on any axioms
+'S5.Joins.sameMark' does not depend on any axioms
+'S5.Joins.spoolLeft' does not depend on any axioms
+'S5.Joins.bosCut' does not depend on any axioms
+'S5.Joins.missingFifth' does not depend on any axioms
+'S5.Joins.hiddenStart' does not depend on any axioms
+'S5.Joins.joinMixed' depends on axioms: [propext, Quot.sound]
+'S5.Joins.joinYards' does not depend on any axioms
+'S5.Joins.extraYard' does not depend on any axioms
+'S5.Joins.friendsShare' does not depend on any axioms
+'S5.Joins.tradeStrip' does not depend on any axioms
+'S5.Joins.afterTrade' depends on axioms: [propext, Quot.sound]
+'S5.Joins.doorStrips' does not depend on any axioms
+'S5.Joins.doorLength' does not depend on any axioms
+'S5.Joins.longerDoor' does not depend on any axioms
+'S5.Joins.seamCheck' does not depend on any axioms
+'S5.Joins.equalSeams' depends on axioms: [propext, Quot.sound]
+'S5.Joins.looseEighths' does not depend on any axioms
+'S5.Joins.noTrade' does not depend on any axioms
+'S5.Joins.twelveMore' does not depend on any axioms
+'S5.Joins.twoLengths' does not depend on any axioms
+'S5.Workshop.fiveCups' does not depend on any axioms
+'S5.Workshop.recoverBows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Workshop.awkwardCount' does not depend on any axioms
+'S5.Workshop.noWholeShare' depends on axioms: [propext, Quot.sound]
+'S5.Workshop.shareFixed' does not depend on any axioms
+'S5.Workshop.cupsCheck' depends on axioms: [propext]
+'S5.Workshop.clips' does not depend on any axioms
+'S5.Workshop.stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Workshop.roundBells' does not depend on any axioms
+'S5.Workshop.candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Workshop.bagSize' depends on axioms: [propext, Quot.sound]
+'S5.Workshop.window' does not depend on any axioms
+'S5.Workshop.bothWays' does not depend on any axioms
+'S5.Workshop.countRows' depends on axioms: [propext]
+'S5.Workshop.markedRectangle' does not depend on any axioms
+'S5.Workshop.halfSheet' does not depend on any axioms
+'S5.Workshop.yellow' does not depend on any axioms
+'S5.Workshop.turnGrid' does not depend on any axioms
+'S5.Workshop.noStars' does not depend on any axioms
+'S5.Workshop.allPrints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Workshop.smallLoops' does not depend on any axioms
+'S5.Workshop.largeLoops' does not depend on any axioms
+'S5.Workshop.shortEnd' does not depend on any axioms
+'S5.Workshop.completeLoops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Workshop.tinyPieces' depends on axioms: [propext]
+'S5.Workshop.turnMeasure' depends on axioms: [propext]
+'S5.Workshop.testMeasure' depends on axioms: [propext]
+'S5.Workshop.quarterYards' does not depend on any axioms
+'S5.Workshop.ties' does not depend on any axioms
+'S5.Workshop.twoColors' does not depend on any axioms
+'S5.Workshop.spoolCount' depends on axioms: [propext, Quot.sound]
+'S5.Workshop.spoolSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Workshop.spoolCheck' does not depend on any axioms
+'S5.Workshop.tables' does not depend on any axioms
+'S5.Workshop.noNewMarks' does not depend on any axioms
+'S5.Workshop.tableRule' depends on axioms: [propext]
+'S5.Workshop.twoDeliveries' does not depend on any axioms
+'S5.Workshop.makers' does not depend on any axioms
+'S5.Workshop.beads' does not depend on any axioms
+'S5.Workshop.kitAndPip' does not depend on any axioms
+'S5.Workshop.lostPiece' does not depend on any axioms
+'S5.Workshop.oneMoreTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Workshop.firstTry' does not depend on any axioms
+'S5.Workshop.changes' does not depend on any axioms
+'S5.Workshop.uniqueCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Workshop.twoShares' does not depend on any axioms
+'S5.Workshop.shortPacket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Workshop.packetScrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Workshop.doublePacket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Workshop.packetOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Workshop.packetTotals' does not depend on any axioms
+'S5.Workshop.sunRemainder' does not depend on any axioms
+'S5.Workshop.bellKites' does not depend on any axioms
+'S5.Workshop.tooShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5.Workshop.groupCost' does not depend on any axioms
+'S5.Workshop.onlyPlan' depends on axioms: [propext, Classical.choice, Quot.sound]

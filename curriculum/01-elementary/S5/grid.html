@@ -1,0 +1,54 @@
+<section class="window-lab" aria-label="Explore a fraction of a fraction" hidden>
+  <h2>Try the paper window</h2>
+  <p>Start with the blue columns. Keep only the striped rows. Can you make half the window show both marks?</p>
+  <label>Blue columns <select aria-label="Blue columns"></select> of <select aria-label="Total columns"></select></label>
+  <label>Striped rows <select aria-label="Striped rows"></select> of <select aria-label="Total rows"></select></label>
+  <div class="panes" aria-hidden="true"></div>
+  <output aria-live="polite" aria-atomic="true"></output>
+  <div class="switches">
+    <button type="button" data-act="swap">Swap rows and columns</button>
+    <button type="button" data-act="reset">Start again</button>
+  </div>
+</section>
+<script>
+(()=>{
+  const lab=document.currentScript.previousElementSibling;
+  const grid=lab.querySelector('.panes'),output=lab.querySelector('output');
+  const [x,w,y,h]=lab.querySelectorAll('select');
+  function options(field,start,stop,v){
+    field.replaceChildren();
+    for(let n=start;n<=stop;n++)field.add(new Option(String(n),String(n)));
+    field.value=String(Math.min(v,stop));
+  }
+  function paint(){
+    const [c,d,a,b]=[x,w,y,h].map(t=>Number(t.value));
+    grid.replaceChildren();
+    grid.style.gridTemplateColumns='repeat('+d+',1fr)';
+    for(let row=0;row<b;row++){
+      for(let col=0;col<d;col++){
+        const tile=document.createElement('span');
+        if(col<c)tile.classList.add('blue');
+        if(row<a)tile.classList.add('stripes');
+        if(col<c&&row<a)tile.classList.add('both');
+        grid.appendChild(tile);
+      }
+    }
+    const top=a*c,bottom=b*d;
+    let g=top,r=bottom;
+    while(r){[g,r]=[r,g%r]}
+    const simple=bottom===g?String(top/g):String(top/g)+'/'+String(bottom/g);
+    output.textContent=top+' of '+bottom+' panes have both marks. '+a+'/'+b+' of '+c+'/'+d+' = '+top+'/'+bottom+(g>1||bottom===1?' = '+simple:'')+'.';
+  }
+  function set(c,d,a,b){
+    options(w,1,10,d);options(h,1,10,b);
+    options(x,0,d,c);options(y,0,b,a);paint();
+  }
+  w.onchange=()=>{options(x,0,+w.value,+x.value);paint()};
+  h.onchange=()=>{options(y,0,+h.value,+y.value);paint()};
+  x.onchange=y.onchange=paint;
+  lab.querySelector('[data-act=swap]').onclick=()=>set(+y.value,+h.value,+x.value,+w.value);
+  lab.querySelector('[data-act=reset]').onclick=()=>set(3,5,2,4);
+  set(3,5,2,4);
+  lab.hidden=false;
+})();
+</script>

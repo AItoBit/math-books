@@ -38,9 +38,11 @@ Run `python Lean/verify.py` from this volume with Python 3.10 or later and the p
 
 ## Rebuild
 
-To build just this volume in native Verso, copy the [Verso project](Verso/) to an empty directory, then copy [C37.lean](C37.lean) into its new MathBooks/Research/ subdirectory. Run `lake build :literateHtml` from that project root. Open `.lake/build/literate-html/index.html`. The native site presents the textual descriptions of the figures.
+To build just this volume in native Verso, copy the [Verso project](Verso/) to an empty directory, then copy [C37.lean](C37.lean) into its new MathBooks/Research/ subdirectory. Run `lake build :literateHtml` from that project root. Open `.lake/build/literate-html/index.html`. The native site presents the textual descriptions of the figures. Keep the supplied MathBooks/Research.lean module when copying the project. It builds the Research link in the navigation trail.
 
 For the illustrated editions, follow the [renderer guide](../../../tools/research_inline/README.md) and run `python tools/research_inline/build.py C37` in the repository root. The canonical [module](../../../MathBooks/Research/C37.lean) and the copy here are byte-identical.
+
+A [XeLaTeX exporter](Latex/README.md) is also provided. It preserves the illustrated edition's page numbering, selectable text, figures, table of contents and source links. It uses the same Verso manuscript and the same pinned fonts.
 
 ## Contents
 

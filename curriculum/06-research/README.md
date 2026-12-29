@@ -6,7 +6,7 @@
 
 [A22–A26 · drafts and proof coverage](A22-A26-progress.md)
 
-The catalogue lists 137 subjects in reading order. 17 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. Available English working copies are linked below. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -122,7 +122,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C30 | Topological Data Analysis | 400 | — | — | — | — | — |
 | C31 | First-Order Methods | 400 | — | — | — | — | — |
 | C32 | Semidefinite Programming and Sums of Squares | 400 | — | — | — | — | — |
-| C33 | Integer Programming | 400 | — | — | — | — | — |
+| C33 | [Integer Programming](C33/) | 400 | 400 | [PDF](C33/C33.pdf) | [EPUB](C33/C33.epub) | [Lean 4](C33/C33.lean) | [168](C33/axioms.txt) |
 | C34 | Mechanism Design | 400 | — | — | — | — | — |
 | C35 | Model Uncertainty and Rough Volatility | 400 | — | — | — | — | — |
 | C36 | Mathematics of Evolution | 400 | — | — | — | — | — |

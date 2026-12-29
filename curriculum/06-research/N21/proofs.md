@@ -1,0 +1,70 @@
+# N21 · Proof index
+
+52 theorems and lemmas. Definitions and data types appear for context. The PDF column links to the beginning of the chapter.
+
+| Chapter | Declaration | Kind | PDF |
+|---|---|---|---|
+| 1 | [Law](N21.lean#L47) | def | [p. 3](N21.pdf#page=3) |
+| 1 | [Plan](N21.lean#L50) | def | [p. 3](N21.pdf#page=3) |
+| 1 | [mass_balance](N21.lean#L65) | theorem | [p. 3](N21.pdf#page=3) |
+| 1 | [independent_plan](N21.lean#L78) | theorem | [p. 3](N21.pdf#page=3) |
+| 1 | [row_bound](N21.lean#L96) | theorem | [p. 3](N21.pdf#page=3) |
+| 1 | [column_bound](N21.lean#L101) | theorem | [p. 3](N21.pdf#page=3) |
+| 1 | [zero_column](N21.lean#L112) | theorem | [p. 3](N21.pdf#page=3) |
+| 1 | [reverse_plan](N21.lean#L124) | theorem | [p. 3](N21.pdf#page=3) |
+| 1 | [diagonal_plan](N21.lean#L128) | theorem | [p. 3](N21.pdf#page=3) |
+| 2 | [cost](N21.lean#L154) | def | [p. 7](N21.pdf#page=7) |
+| 2 | [Optimal](N21.lean#L157) | def | [p. 7](N21.pdf#page=7) |
+| 2 | [mixture_plan](N21.lean#L166) | theorem | [p. 7](N21.pdf#page=7) |
+| 2 | [cost_mixture](N21.lean#L186) | theorem | [p. 7](N21.pdf#page=7) |
+| 2 | [optimal_mixture](N21.lean#L197) | theorem | [p. 7](N21.pdf#page=7) |
+| 2 | [closed_plans](N21.lean#L214) | theorem | [p. 7](N21.pdf#page=7) |
+| 2 | [compact_plans](N21.lean#L234) | theorem | [p. 7](N21.pdf#page=7) |
+| 2 | [cost_continuous](N21.lean#L247) | theorem | [p. 7](N21.pdf#page=7) |
+| 2 | [optimal_exists](N21.lean#L262) | theorem | [p. 7](N21.pdf#page=7) |
+| 3 | [dual](N21.lean#L282) | def | [p. 11](N21.pdf#page=11) |
+| 3 | [Feasible](N21.lean#L285) | def | [p. 11](N21.pdf#page=11) |
+| 3 | [split_cost](N21.lean#L296) | theorem | [p. 11](N21.pdf#page=11) |
+| 3 | [gap](N21.lean#L314) | theorem | [p. 11](N21.pdf#page=11) |
+| 3 | [cost_nonneg](N21.lean#L325) | theorem | [p. 11](N21.pdf#page=11) |
+| 3 | [weak_duality](N21.lean#L335) | theorem | [p. 11](N21.pdf#page=11) |
+| 3 | [zero_cost_iff](N21.lean#L349) | theorem | [p. 11](N21.pdf#page=11) |
+| 3 | [slackness](N21.lean#L374) | theorem | [p. 11](N21.pdf#page=11) |
+| 3 | [certify](N21.lean#L385) | theorem | [p. 11](N21.pdf#page=11) |
+| 3 | [optimal_support](N21.lean#L402) | theorem | [p. 11](N21.pdf#page=11) |
+| 4 | [cell_gap](N21.lean#L423) | theorem | [p. 16](N21.pdf#page=16) |
+| 4 | [screening](N21.lean#L439) | theorem | [p. 16](N21.pdf#page=16) |
+| 4 | [near_optimal](N21.lean#L452) | theorem | [p. 16](N21.pdf#page=16) |
+| 5 | [shifted_cost](N21.lean#L475) | theorem | [p. 17](N21.pdf#page=17) |
+| 5 | [shift_invariant](N21.lean#L486) | theorem | [p. 17](N21.pdf#page=17) |
+| 5 | [cost_mono](N21.lean#L500) | theorem | [p. 17](N21.pdf#page=17) |
+| 5 | [selected_mass](N21.lean#L511) | theorem | [p. 17](N21.pdf#page=17) |
+| 5 | [flat_cost](N21.lean#L528) | theorem | [p. 17](N21.pdf#page=17) |
+| 5 | [cost_raise](N21.lean#L538) | theorem | [p. 17](N21.pdf#page=17) |
+| 5 | [one_sided_stability](N21.lean#L553) | theorem | [p. 17](N21.pdf#page=17) |
+| 5 | [value_stability](N21.lean#L568) | theorem | [p. 17](N21.pdf#page=17) |
+| 5 | [residual_stability](N21.lean#L587) | theorem | [p. 17](N21.pdf#page=17) |
+| 5 | [transfer_regret](N21.lean#L605) | theorem | [p. 17](N21.pdf#page=17) |
+| 6 | [chain](N21.lean#L636) | def | [p. 22](N21.pdf#page=22) |
+| 6 | [glue](N21.lean#L640) | def | [p. 22](N21.pdf#page=22) |
+| 6 | [chain_nonneg](N21.lean#L650) | theorem | [p. 22](N21.pdf#page=22) |
+| 6 | [chain_left](N21.lean#L662) | theorem | [p. 22](N21.pdf#page=22) |
+| 6 | [chain_right](N21.lean#L675) | theorem | [p. 22](N21.pdf#page=22) |
+| 6 | [glued_plan](N21.lean#L689) | theorem | [p. 22](N21.pdf#page=22) |
+| 6 | [route_bound](N21.lean#L713) | theorem | [p. 22](N21.pdf#page=22) |
+| 6 | [optimal_triangle](N21.lean#L745) | theorem | [p. 22](N21.pdf#page=22) |
+| 7 | [transport](N21.lean#L763) | def | [p. 26](N21.pdf#page=26) |
+| 7 | [transport_eq](N21.lean#L772) | theorem | [p. 26](N21.pdf#page=26) |
+| 7 | [transport_triangle](N21.lean#L789) | theorem | [p. 26](N21.pdf#page=26) |
+| 7 | [transport_transpose](N21.lean#L805) | theorem | [p. 26](N21.pdf#page=26) |
+| 7 | [transport_nonneg](N21.lean#L820) | theorem | [p. 26](N21.pdf#page=26) |
+| 7 | [transport_zero_iff](N21.lean#L836) | theorem | [p. 26](N21.pdf#page=26) |
+| 8 | [two](N21.lean#L877) | def | [p. 30](N21.pdf#page=30) |
+| 8 | [mismatch](N21.lean#L879) | def | [p. 30](N21.pdf#page=30) |
+| 8 | [two_law](N21.lean#L887) | theorem | [p. 30](N21.pdf#page=30) |
+| 8 | [down](N21.lean#L899) | def | [p. 30](N21.pdf#page=30) |
+| 8 | [down_plan](N21.lean#L908) | theorem | [p. 30](N21.pdf#page=30) |
+| 8 | [down_optimal](N21.lean#L926) | theorem | [p. 30](N21.pdf#page=30) |
+| 8 | [binary_transport](N21.lean#L945) | theorem | [p. 30](N21.pdf#page=30) |
+| 8 | [binary_example](N21.lean#L966) | theorem | [p. 30](N21.pdf#page=30) |
+| 8 | [regret_sharp](N21.lean#L978) | theorem | [p. 30](N21.pdf#page=30) |

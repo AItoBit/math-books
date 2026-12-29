@@ -1,0 +1,20 @@
+{
+  "code": "P17",
+  "title": "Bayesian Nonparametrics",
+  "subtitle": "Predictive laws, partitions and discovery",
+  "status": "draft",
+  "pdf_pages": 28,
+  "target_pdf_pages": 400,
+  "chapters": 10,
+  "checked_declarations": 42,
+  "prerequisites": [
+    "P4",
+    "P7"
+  ],
+  "sha256": {
+    "P17.html": "12c07d3705a70b092218e770f24a25b9ca6dd3effbfbc337a08c5857e264c0c3",
+    "P17.lean": "809034f9e1598e4d7c7a263c2dc63987eeadf04a0baf4cd00fb81b0601fd0354",
+    "P17.epub": "dd167b4db176801084cca000ce39ac9db7fd6cf2f5ed819a30b3f530c302f3ea",
+    "P17.pdf": "f849b9c37b2af6f425daf6c27b9d54c16f3156422fd3031d08620c0a5265fd56"
+  }
+}

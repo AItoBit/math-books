@@ -1,0 +1,20 @@
+{
+  "code": "C35",
+  "title": "Model Uncertainty and Rough Volatility",
+  "subtitle": "Memory kernels and robust price bounds",
+  "status": "draft",
+  "pdf_pages": 23,
+  "target_pdf_pages": 400,
+  "chapters": 10,
+  "checked_declarations": 37,
+  "prerequisites": [
+    "C22",
+    "N21"
+  ],
+  "sha256": {
+    "C35.html": "7a1b550639ac76db65346194ab32772b127d1f8fb6bbc186d004ded1e0cc6542",
+    "C35.lean": "b39e8d800e74fa5ba28eec0577a50094bb21e1753f397bdf7c8f529e611d2196",
+    "C35.epub": "74c139ce70badf71dca1f7e416a7e11e5547eea36174eeba1834565c82b8248c",
+    "C35.pdf": "32d786108ce8c7399df35e17891fbbd23f8d11d2fb497682309dd71d6962330a"
+  }
+}

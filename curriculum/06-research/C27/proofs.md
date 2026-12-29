@@ -1,0 +1,70 @@
+# C27 · Proof index
+
+54 theorems and lemmas. Definitions and data types appear for context. The PDF column links to the beginning of the chapter.
+
+| Chapter | Declaration | Kind | PDF |
+|---|---|---|---|
+| 1 | [mean](C27.lean#L42) | def | [p. 3](C27.pdf#page=3) |
+| 1 | [constant_mean](C27.lean#L53) | theorem | [p. 3](C27.pdf#page=3) |
+| 1 | [mean_add](C27.lean#L62) | theorem | [p. 3](C27.pdf#page=3) |
+| 1 | [mean_sub](C27.lean#L70) | theorem | [p. 3](C27.pdf#page=3) |
+| 1 | [mean_scale](C27.lean#L78) | theorem | [p. 3](C27.pdf#page=3) |
+| 1 | [mean_le](C27.lean#L90) | theorem | [p. 3](C27.pdf#page=3) |
+| 1 | [mean_nonneg](C27.lean#L98) | theorem | [p. 3](C27.pdf#page=3) |
+| 1 | [mean_abs](C27.lean#L108) | theorem | [p. 3](C27.pdf#page=3) |
+| 1 | [propagate](C27.lean#L126) | theorem | [p. 3](C27.pdf#page=3) |
+| 2 | [risk](C27.lean#L142) | def | [p. 7](C27.pdf#page=7) |
+| 2 | [variance](C27.lean#L149) | def | [p. 7](C27.pdf#page=7) |
+| 2 | [risk_expansion](C27.lean#L160) | theorem | [p. 7](C27.pdf#page=7) |
+| 2 | [variance_moment](C27.lean#L176) | theorem | [p. 7](C27.pdf#page=7) |
+| 2 | [bias_variance](C27.lean#L191) | theorem | [p. 7](C27.pdf#page=7) |
+| 2 | [best_constant](C27.lean#L201) | theorem | [p. 7](C27.pdf#page=7) |
+| 2 | [variance_nonneg](C27.lean#L211) | theorem | [p. 7](C27.pdf#page=7) |
+| 2 | [range_variance](C27.lean#L223) | theorem | [p. 7](C27.pdf#page=7) |
+| 3 | [event](C27.lean#L243) | def | [p. 10](C27.pdf#page=10) |
+| 3 | [markov](C27.lean#L250) | theorem | [p. 10](C27.pdf#page=10) |
+| 3 | [chebyshev](C27.lean#L269) | theorem | [p. 10](C27.pdf#page=10) |
+| 3 | [crossing_bracket](C27.lean#L288) | theorem | [p. 10](C27.pdf#page=10) |
+| 3 | [rare_crossing](C27.lean#L304) | theorem | [p. 10](C27.pdf#page=10) |
+| 4 | [residual](C27.lean#L319) | def | [p. 12](C27.pdf#page=12) |
+| 4 | [residual_error](C27.lean#L326) | theorem | [p. 12](C27.pdf#page=12) |
+| 4 | [divide_energy](C27.lean#L339) | theorem | [p. 12](C27.pdf#page=12) |
+| 4 | [state_error](C27.lean#L356) | theorem | [p. 12](C27.pdf#page=12) |
+| 4 | [weak_stability](C27.lean#L376) | theorem | [p. 12](C27.pdf#page=12) |
+| 5 | [corrected](C27.lean#L390) | def | [p. 15](C27.pdf#page=15) |
+| 5 | [output_identity](C27.lean#L399) | theorem | [p. 15](C27.pdf#page=15) |
+| 5 | [goal_error](C27.lean#L420) | theorem | [p. 15](C27.pdf#page=15) |
+| 5 | [exact_adjoint](C27.lean#L439) | theorem | [p. 15](C27.pdf#page=15) |
+| 5 | [dual_example](C27.lean#L454) | theorem | [p. 15](C27.pdf#page=15) |
+| 5 | [output_ensemble](C27.lean#L470) | theorem | [p. 15](C27.pdf#page=15) |
+| 6 | [nested_risk](C27.lean#L491) | theorem | [p. 18](C27.pdf#page=18) |
+| 6 | [totalVar](C27.lean#L509) | def | [p. 18](C27.pdf#page=18) |
+| 6 | [partition_variance](C27.lean#L522) | theorem | [p. 18](C27.pdf#page=18) |
+| 6 | [explained](C27.lean#L532) | def | [p. 18](C27.pdf#page=18) |
+| 6 | [explained_fraction](C27.lean#L540) | theorem | [p. 18](C27.pdf#page=18) |
+| 6 | [interaction](C27.lean#L557) | theorem | [p. 18](C27.pdf#page=18) |
+| 7 | [cov](C27.lean#L575) | def | [p. 20](C27.pdf#page=20) |
+| 7 | [combine_variance](C27.lean#L584) | theorem | [p. 20](C27.pdf#page=20) |
+| 7 | [antithetic](C27.lean#L599) | theorem | [p. 20](C27.pdf#page=20) |
+| 7 | [optimal_control](C27.lean#L615) | theorem | [p. 20](C27.pdf#page=20) |
+| 7 | [control_dominates](C27.lean#L628) | theorem | [p. 20](C27.pdf#page=20) |
+| 7 | [mean_control](C27.lean#L642) | theorem | [p. 20](C27.pdf#page=20) |
+| 7 | [control_overshoot](C27.lean#L653) | theorem | [p. 20](C27.pdf#page=20) |
+| 8 | [mean_sum](C27.lean#L671) | theorem | [p. 23](C27.pdf#page=23) |
+| 8 | [orthogonal_risk](C27.lean#L685) | theorem | [p. 23](C27.pdf#page=23) |
+| 8 | [monte_carlo](C27.lean#L704) | theorem | [p. 23](C27.pdf#page=23) |
+| 8 | [sampling_bias](C27.lean#L731) | theorem | [p. 23](C27.pdf#page=23) |
+| 9 | [telescoping](C27.lean#L754) | theorem | [p. 26](C27.pdf#page=26) |
+| 9 | [allocation_bound](C27.lean#L776) | theorem | [p. 26](C27.pdf#page=26) |
+| 9 | [allocation_attained](C27.lean#L794) | theorem | [p. 26](C27.pdf#page=26) |
+| 9 | [allocation_example](C27.lean#L808) | theorem | [p. 26](C27.pdf#page=26) |
+| 10 | [post](C27.lean#L825) | def | [p. 29](C27.pdf#page=29) |
+| 10 | [posterior_unit](C27.lean#L836) | theorem | [p. 29](C27.pdf#page=29) |
+| 10 | [posterior_range](C27.lean#L844) | theorem | [p. 29](C27.pdf#page=29) |
+| 10 | [scale_free](C27.lean#L859) | theorem | [p. 29](C27.pdf#page=29) |
+| 10 | [post_identity](C27.lean#L877) | theorem | [p. 29](C27.pdf#page=29) |
+| 11 | [post_stability](C27.lean#L905) | theorem | [p. 32](C27.pdf#page=32) |
+| 11 | [relative_posterior](C27.lean#L929) | theorem | [p. 32](C27.pdf#page=32) |
+| 11 | [rare_evidence](C27.lean#L944) | theorem | [p. 32](C27.pdf#page=32) |
+| 11 | [posterior_surrogate](C27.lean#L962) | theorem | [p. 32](C27.pdf#page=32) |
+| 11 | [combined_update](C27.lean#L979) | theorem | [p. 32](C27.pdf#page=32) |

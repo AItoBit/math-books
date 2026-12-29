@@ -6,7 +6,7 @@
 
 [A22–A26 · drafts and proof coverage](A22-A26-progress.md)
 
-The catalogue lists 137 subjects in reading order. 17 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 18 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -30,7 +30,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | A25 | [Hyperbolic and Cubulated Groups](A25/) | 450 | 10 | [PDF](A25/A25.pdf) | [EPUB](A25/A25.epub) | [Lean 4](A25/A25.lean) | [7](A25/axioms.txt) |
 | A26 | [Representations of Finite Groups of Lie Type](A26/) | 450 | 10 | [PDF](A26/A26.pdf) | [EPUB](A26/A26.epub) | [Lean 4](A26/A26.lean) | [6](A26/axioms.txt) |
 | A27 | The Homological Conjectures | 400 | — | — | — | — | — |
-| A28 | Tensor Rank | 350 | — | — | — | — | — |
+| A28 | [Tensor Rank](A28/) | 350 | 350 | [PDF](A28/A28.pdf) | [EPUB](A28/A28.epub) | [Lean 4](A28/A28.lean) | [411](A28/axioms.txt) |
 | A29 | Noncommutative Projective Geometry | 400 | — | — | — | — | — |
 | A30 | Cluster Algebras | 400 | — | — | — | — | — |
 | A31 | Quantum Groups | 450 | — | — | — | — | — |

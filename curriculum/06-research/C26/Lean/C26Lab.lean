@@ -22,6 +22,19 @@ import C26Lab.Deviation
 import C26Lab.Sensitivity
 import C26Lab.Sampling
 import C26Lab.Coverage
+import C26Lab.Slope
+import C26Lab.Refine
+import C26Lab.Ridge
+import C26Lab.Projection
+import C26Lab.Range
+import C26Lab.Tails
+import C26Lab.Powers
+import C26Lab.Truncation
+import C26Lab.Columns
+import C26Lab.Holdout
+import C26Lab.CoreSketch
+import C26Lab.Validation
+import C26Lab.Stopping
 
 set_option warningAsError true
 

@@ -1,7 +1,7 @@
 {
-  "source_sha256": "912b4e9ccd8831ecf7853ec60f6aa5ac3fffa6fd7411f75537491e66526e8b9d",
+  "source_sha256": "952631e00b48541d5dba5e798fca23df2e8ba6727da3915967c8848be68c2d9f",
   "lean": "4.36.0",
-  "theorems": 260,
+  "theorems": 261,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -465,6 +465,11 @@
       "propext"
     ],
     "C26.rsPairEnergy": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsStrongLaw": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],

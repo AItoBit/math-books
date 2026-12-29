@@ -1,1 +1,3 @@
-import MathBooks.Research.C26
+module
+
+public import MathBooks.Research

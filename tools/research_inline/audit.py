@@ -15,6 +15,7 @@ def check(src):
             "Mathlib.MeasureTheory.Measure.Basic",
             "Mathlib.Analysis.Normed.Module.Normalize",
             "Mathlib.Probability.Distributions.Gaussian.Multivariate",
+            "Mathlib.Probability.StrongLaw",
             "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
             "Mathlib.Tactic.Linarith",
             "Mathlib.Tactic.Ring",

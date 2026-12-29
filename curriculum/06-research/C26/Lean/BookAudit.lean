@@ -1,4 +1,6 @@
-import C26
+module
+
+public import C26
 
 #print axioms C26.cfLossPair
 #print axioms C26.cfBudget
@@ -112,6 +114,7 @@ import C26
 #print axioms C26.rsResidualMass
 #print axioms C26.rsSignBalance
 #print axioms C26.rsPairEnergy
+#print axioms C26.rsStrongLaw
 #print axioms C26.rsFit
 #print axioms C26.rsFitBudget
 #print axioms C26.rsWitness

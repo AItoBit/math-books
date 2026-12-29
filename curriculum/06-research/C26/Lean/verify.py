@@ -42,7 +42,8 @@ def sync(path, data):
 
 
 def audit(unit, names):
-    text = "import " + unit + "\n\n" + "".join("#print axioms " + n + "\n" for n in names)
+    head = "module\n\npublic " if unit == "C26" else ""
+    text = head + "import " + unit + "\n\n" + "".join("#print axioms " + n + "\n" for n in names)
     path = here / ("Audit.lean" if unit == "C26Lab" else "BookAudit.lean")
     sync(path, text)
     result = run("lake", "env", "lean", path.name)
@@ -84,7 +85,7 @@ proof = re.compile(r"^\*\*(Proof|Solution)\.\*\* ", re.M)
 events = sorted((m.start(), k, m) for k, regex in enumerate([label, proof, public])
                 for m in regex.finditer(raw))
 ids = [(ch, n) for ch in range(1, 61)
-       for n in range(1, {10: 10, 11: 12, 12: 13}.get(ch, 5))]
+       for n in range(1, {10: 10, 11: 12, 12: 13, 23: 6}.get(ch, 5))]
 check(len(events) == 3*len(ids), f"Expected {len(ids)} numbered arguments")
 numbered = {}
 for j, item in enumerate(ids):
@@ -116,10 +117,7 @@ for mod in mods:
 check(len(set(inline + supp)) == len(inline + supp), "Duplicate name")
 index = (here / "Correspondence.md").read_text(encoding="utf-8")
 rows = re.findall(r"^\| (\d+\.\d+) \| ([^|]+) \| ([^|]+) \|", index, re.M)
-expected = [f"{ch}.{n}" for ch in [*range(1, 23), 46] for n in range(1, 5)]
-expected[48:48] = [f"12.{n}" for n in range(5, 13)]
-expected[44:44] = [f"11.{n}" for n in range(5, 12)]
-expected[40:40] = [f"10.{n}" for n in range(5, 10)]
+expected = [f"{ch}.{n}" for ch, n in ids if ch <= 46]
 check([r[0] for r in rows] == expected, "Review set or order changed")
 for num, name, extras in rows:
     check(numbered[num] == name.strip(chr(96)), "Inline link at " + num)

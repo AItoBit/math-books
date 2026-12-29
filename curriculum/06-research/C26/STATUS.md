@@ -6,7 +6,7 @@
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 112 numbered arguments with the formal statements in Chapters 1–22 and 46. Several of these proofs take mathematical facts as inputs. There are 148 further numbered arguments in Chapters 23–45 and 47–60 awaiting comparison. The unnumbered arguments also need review.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 205 numbered arguments with the formal statements in Chapters 1–46. Several of these proofs take mathematical facts as inputs. There are 56 further numbered arguments in Chapters 47–60 awaiting comparison. The unnumbered arguments also need review.
 
 The library includes a proof of the lower-tail estimate for a finite array of independent fair signs. It uses an ordered field with an explicit Archimedean property and four laws of the exponential. It never samples a continuous random variable. The upper-tail argument using an auxiliary normal variable still depends on the Gaussian integral and a change of averaging order.
 
@@ -40,6 +40,17 @@ earlier numerical certificates. The inline results 11.8–11.11 extend the estim
 | 12.7–12.9 | The quadratic form captures the operator norm and exactly equals the sketch energy error. | Real finite-dimensional inner-product space. Norm capture uses the nonzero case. |
 | 12.10–12.12 | Measurability, simultaneous preservation and the logarithmic row budget. | The isometry is fixed before sampling. Gaussian rows are independent, and net events share the same draw. |
 
+## Applications in Chapters 23–45
+
+* **Fitting and refinement.** The [pooled-fit experiment](Experiment/pooled_fit.py) checks short words with rational weights. Proposition 23.5 applies the Mathlib strong law to first-row indicators. It proves four simultaneous limits, including the pooled fit and the average of local fits. For the gradient test in Exercise 27.2, Ridge.strict_reading gives an actual sketch of distortion 24/25 with two indistinguishable readings on opposite sides of the threshold. Numerical error bounds and sampling concentration remain inputs.
+* **Projection costs and range finding.** Projection.inexact proves the search inequality from separate leading, tail and mixed bounds. The probability of obtaining all three requires further work. Range.minimizers characterizes all first-axis spectral minimizers in a diagonal family. General factorization arguments use supplied frames and factors.
+* **Residual moments.** Tails.mean_minimum uses full row rank and a radial moment recurrence. The Gaussian rank, rotational law and density calculations and their connection to the conditional expectation model remain open in the formalization. A separate sign example gives an exact worst-case input without those assumptions.
+* **Krylov methods.** Powers.history constructs the polynomial sample in the saved history. Powers.projected bounds the squared residual for every unit input given a singular system, the right inverse on all leading coordinates, an operator bound, the retained frame and the stated exponential laws. Truncation in Chapter 37 uses supplied singular bases.
+
+* **Rank and trace.** Truncation treats the small spectral problem and the angle bound under a gap. Its Frobenius comparison needs a right frame for each competitor. Columns establishes minimality given a symmetric generalized inverse. A Gaussian expectation estimate is still an input.
+* **Streaming.** Holdout gives the regression error calculation under explicit moment laws and proves the integer optimum at width 18. CoreSketch separates the three sources of extra error for a two-sided sketch. Both require separate probabilistic justification of the moment hypotheses.
+* **Validation.** Validation checks the exact energy comparison for unequal weights and the integer probe threshold. Stopping treats finite weighted outcomes, selection based on the observed reports and conditional risk spending for every finite horizon. The passage to an infinite horizon requires a further measure argument.
+
 ## Unnumbered arguments
 
 The codes below preserve the earlier review labels. Each description distinguishes the current reduction from the remaining inputs. See the corresponding module in the [Lean library](Lean/C26Lab/).
@@ -68,10 +79,10 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 260 inline and 620 public companion declarations.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 261 inline and 1277 public companion declarations.
 - The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
-- The print profile meets the page target with unchanged type sizes, margins and content. The body and Lean code both use tighter line spacing.
+- The print profile uses a 15.1 point body with 20.99 point leading and 11.1 point code with 15.9 point leading. The page target is unchanged.
 - The manifest records SHA-256 hashes of the primary editions. The companion audit includes a separate hash for each module.
 
 ## Chapter 12 proof dependencies
@@ -82,4 +93,4 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Outstanding work
 
-Review the other 148 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Continue with the binary upper-tail argument in Chapter 13 and the remaining geometric and analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.
+Review the other 56 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Continue with the binary upper-tail argument in Chapter 13 and the remaining geometric and analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.

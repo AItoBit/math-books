@@ -1,6 +1,6 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-93bf0f291f16b4382eb80563114759b8650a0e767e9e51e8c820dec43840c992
-Checked declarations: 252
+912b4e9ccd8831ecf7853ec60f6aa5ac3fffa6fd7411f75537491e66526e8b9d
+Checked declarations: 260
 'C26.cfLossPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBudget' depends on axioms: [propext, Quot.sound]
 'C26.cfFifteen' does not depend on any axioms
@@ -61,6 +61,14 @@ Checked declarations: 252
 'C26.cfAbsorb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfAugmentedCount' depends on axioms: [propext]
 'C26.cfNetChoice' depends on axioms: [propext]
+'C26.cfVolumePacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfQuarterNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfQuarterCapture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSubspaceSelfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSubspaceEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSubspaceFailureMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfGaussianSubspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfGaussianSubspaceBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfCosh' depends on axioms: [propext, Quot.sound]
 'C26.cfLowerTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfMomentLoss' depends on axioms: [propext, Classical.choice, Quot.sound]

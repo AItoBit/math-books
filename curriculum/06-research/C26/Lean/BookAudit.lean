@@ -60,6 +60,14 @@ import C26
 #print axioms C26.cfAbsorb
 #print axioms C26.cfAugmentedCount
 #print axioms C26.cfNetChoice
+#print axioms C26.cfVolumePacking
+#print axioms C26.cfQuarterNet
+#print axioms C26.cfQuarterCapture
+#print axioms C26.cfSubspaceSelfAdjoint
+#print axioms C26.cfSubspaceEnergy
+#print axioms C26.cfSubspaceFailureMeasurable
+#print axioms C26.cfGaussianSubspace
+#print axioms C26.cfGaussianSubspaceBudget
 #print axioms C26.cfCosh
 #print axioms C26.cfLowerTilt
 #print axioms C26.cfMomentLoss

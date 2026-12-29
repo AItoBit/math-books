@@ -14,6 +14,8 @@ from reader_text import _listing
 SOURCE = "https://github.com/AItoBit/math-books/blob/main/curriculum/06-research/"
 FOLDER = Path("curriculum/06-research")
 CHAPTER = re.compile(r"^#{1,2} (\d+)\. (.+)$", re.M)
+FORMULA = re.compile(r"(\${1,2})\x60([^\x60]+)\x60")
+
 
 
 QUESTIONS = {
@@ -27,6 +29,15 @@ QUESTIONS = {
     "F24": "After a definition changes, which proofs can we reuse? Trace the dependencies and test the conditions on a certificate.",
     "F25": "Why can we erase parentheses in a product of four factors? Follow both routes around the pentagon.",
     "A12": "Which scores on pairs of points survive every simultaneous relabeling? Start with three points and two swaps.",
+    "N21": "How can prices certify that a shipment is optimal? Follow the cost of a plan through a change of prices.",
+    "P16": "Two groups have different pass rates. Which missing outcomes would tell us whether a training program helped?",
+    "P18": "How much can a rank tell us when scores tie or the observations lose their symmetry?",
+    "P17": "When does splitting a species into two classes change the chance of a new discovery?",
+    "C30": "Can one shifted edge change the history of a cluster? Track connected components across scales.",
+    "C27": "How does an error in a numerical solver affect a prediction or a posterior distribution?",
+    "C35": "Two models match a short history. What can their longer memories tell us about the price of a claim?",
+    "N35": "When every player responds to the crowd, how can we check that the resulting flow is an equilibrium?",
+    "C34": "Which prices make truthful reporting optimal? Test a menu one row at a time, then look for profitable cycles.",
 }
 
 
@@ -147,6 +158,26 @@ def verso_sources(root):
 def paragraphs(source):
     """Split only at numbered Verso headings. Keep the Lean commands in place."""
     parts = [[]]
+
+    def equation(match):
+        kind = "display" if match[1] == "$$" else "inline"
+        return f'<code class="math {kind}">{escape(match[2])}</code>'
+
+    def prose(text):
+        # Keep TeX separate so that multiplication and brackets cannot be
+        # interpreted as emphasis or links. Escape both prose and equations.
+        fragments = []
+        start = 0
+        for match in FORMULA.finditer(text):
+            fragments.append(escape(text[start:match.start()]))
+            fragments.append(equation(match))
+            start = match.end()
+        fragments.append(escape(text[start:]))
+        for i in range(0, len(fragments), 2):
+            body = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", fragments[i])
+            fragments[i] = re.sub(r"\[([^]]+)\]\((https://[^)]+)\)", r'<a href="\2">\1</a>', body)
+        return "".join(fragments)
+
     for i, block in enumerate(re.split(r"/-!(.*?)-/", source, flags=re.S)):
         if not block.strip():
             continue
@@ -162,9 +193,7 @@ def paragraphs(source):
             elif text.startswith("#"):
                 parts[-1].append(f'<h2>{escape(text.lstrip("# "))}</h2>')
             else:
-                body = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escape(text))
-                body = re.sub(r"\[([^]]+)\]\((https://[^)]+)\)", r'<a href="\2">\1</a>', body)
-                parts[-1].append(f"<p>{body}</p>")
+                parts[-1].append(f"<p>{prose(text)}</p>")
     return ["\n".join(part) for part in parts]
 
 
@@ -236,7 +265,8 @@ def stage(root, out, books):
 <nav class="links references" aria-label="Editions">{formats("../../")}</nav>
 <details class="preface"><summary>Introduction and notation</summary><div class="prose">{intro}</div></details>
 <h2>{heading}</h2>{toc()}</div></div>'''
-        write(dest / "index.html", page(book["title"], stats, body, "guide", trail("../../"), 2))
+        write(dest / "index.html", page(book["title"], stats, body, "guide", trail("../../"), 2,
+                                        math='class="math ' in intro))
         for j, (name, fragment) in enumerate(zip(names, chapters), 1):
             prev = f'<a rel="prev" href="../{j-1}/">← Previous</a>' if j > 1 else '<a href="../">← Contents</a>'
             nxt = (f'<a rel="next" href="../{j+1}/">Next →</a>' if j < len(names)
@@ -248,7 +278,8 @@ def stage(root, out, books):
 <div class="byline">Research draft · {heading} {j} of {len(names)}</div>
 <h1>{escape(name)}</h1><nav class="links chapter-tools" aria-label="Editions">{formats("../../../", j)}</nav>
 <div class="prose">{fragment}</div><nav class="pager">{prev}{nxt}</nav></article></div>'''
-            write(dest / str(j) / "index.html", page(name, stats, body, "reading", trail("../../../"), 3))
+            write(dest / str(j) / "index.html", page(name, stats, body, "reading", trail("../../../"), 3,
+                                                     math='class="math ' in fragment))
         for path in [dest / "index.html", *(dest / str(j) / "index.html" for j in range(1, len(names)+1))]:
             LinkCheck(path)
 

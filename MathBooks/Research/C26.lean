@@ -9,6 +9,9 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+public import Mathlib.Tactic.FunProp
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -1535,11 +1538,7 @@ The coordinate example of Chapter 11 leaves open an efficient strategy. Test a f
 
 ## A packing argument
 
-Fix 0 < ρ < 1/2. A ρ-net is a subset of the unit sphere such that every unit vector has distance at most ρ from a member. Work in r dimensions with r positive. Start choosing sphere points whose distances from all previous points exceed ρ. Open balls of radius ρ/2 around the chosen points are disjoint. They all lie in the ball of radius 1+ρ/2 about zero by the triangle inequality. Volume scaling in r dimensions gives, for any finite partial selection of k points,
-
-k (ρ/2)ʳ ≤ (1+ρ/2)ʳ.
-
-The common positive volume of the unit ball has been canceled. The bound k ≤ (1+2/ρ)ʳ is finite, so the choice process must stop. At that point no uncovered sphere point remains. Construct this net before sampling S, solely as a proof device. A numerical algorithm need never enumerate the net.
+Fix 0 < ρ < 1/2. A ρ-net is a subset of the unit sphere such that every unit vector has distance at most ρ from a member. The volume argument below gives a size bound depending on the dimension of the sphere's ambient space. First isolate the elementary cancellation used when the two radii have an integer ratio.
 
 **Proposition 12.1 · A net with integer radius ratio.** For ρ equal to one quarter the ratio of outer to inner radii is nine. If the volume argument yields k times t raised to r at most (9t) raised to r for a positive t, then k ≤ 9ʳ.
 
@@ -1554,13 +1553,7 @@ theorem cfPacking (k t r : Nat) (ht : 0 < t)
 /-!
 ## Capture the worst quadratic form
 
-Let Q be the fixed orthonormal basis matrix and H = QᵀSᵀSQ−I. Write D for the spectral norm of H. Choose a unit eigenvector x with absolute eigenvalue D, and let y be a net point within distance ρ of x. The vector x can depend on S, since the covering property holds for the entire sphere.
-
-Expand the difference between xᵀHx and yᵀHy as
-
-(x−y)ᵀHx + yᵀH(x−y).
-
-Each term has magnitude at most ρD. Consequently if every net value has absolute magnitude at most α then D ≤ α+2ρD. In particular the choice ρ = 1/4 and α = ε/2 implies D ≤ ε. This is a useful place to check the constant. Expanding around y twice produces a separate quadratic remainder. The displayed two-term expansion keeps the endpoint lengths exactly one and avoids that term.
+For a symmetric error operator, controlling its quadratic form on a suitable net controls it throughout the sphere. The argument will bound two cross terms and absorb their common dependence on the operator norm. The following numerical lemma explains why the radius must stay below one half.
 
 **Lemma 12.2 · Absorb the unknown norm.** Let D be the unknown norm, α the bound on the tested values and E the desired bound. Express the net radius as ρ=a/b with b positive and 2a<b. If bD ≤ bα+2aD and bα ≤ (b−2a)E, then D ≤ E.
 
@@ -1594,11 +1587,7 @@ A second subtlety concerns the word “maximal.” We do not have to solve a lar
 
 ## An explicit Gaussian embedding
 
-Each net point y corresponds to a fixed unit vector Qy. Apply Chapter 10 at ε/2 to every such vector and take a union bound over the fixed net. For the Gaussian sketch the total failure probability is at most
-
-2 · 9ʳ exp(−mε²/32).
-
-Thus m ≥ 32 ε⁻² (r log 9 + log(2/δ)) suffices. On success, every vector of the original subspace, including a residual chosen after observing S, satisfies the squared norm inequalities. This construction gives a row bound linear in r. It has no logarithm of the reciprocal distortion multiplying r, because the net radius stayed fixed. Testing a net of radius ε would have paid that additional logarithm. The argument uses independent rows in proving the fixed-direction Gaussian estimate. The union bound across net points adds no further independence requirement.
+For distortion ε in the interval (0,1) and a positive failure budget δ, the detailed argument below gives the sufficient row threshold mε²/32 ≥ r log 9 + log(2/δ). Its dimension term is linear in r because the net radius is fixed. The proof uses independence of the Gaussian rows and one union bound across the fixed net.
 
 **Exercise 12.3 · Include the response.** A design has rank twelve. Its response is outside the column space. For ε equal to one half and δ equal to 1/64, give a sufficient row count by bounding 9 by 16 and log 2 by 7/10. Round up after the last multiplication.
 
@@ -1619,6 +1608,438 @@ theorem cfAugmentedCount :
 
 theorem cfNetChoice : 17^4 < 9^9 ∧ 16 < 4*9 := by
   decide
+
+/-!
+## Constructing the net in the subspace
+-/
+
+section
+
+open Set Metric Module
+open scoped ENNReal
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+
+/-!
+**Proposition 12.5 · Volume bound for a separated set.** Let F be an r-dimensional real normed space. If ρ>0 and s is a finite set of unit vectors with d(x,y)>ρ for distinct members x and y, then |s|≤(1+2/ρ)ʳ.
+
+**Proof.** Set t=ρ/2 and R=1+t. A point in two of the open balls of radius t would give d(x,y)<2t by the triangle inequality. They are therefore disjoint. For a point w in one of these balls, ‖w‖≤‖w−x‖+‖x‖<t+1. The whole union lies in the open ball of radius R about zero. Give F an additive Haar volume. For each u>0 the volume of an open ball of radius u is uʳ times the volume of the unit ball. The latter is positive and finite because the ball is nonempty, open and bounded in finite dimension. Finite additivity on the disjoint balls and monotonicity yield |s| tʳ times the unit volume at most Rʳ times the same volume. Cancel the unit volume and divide by the positive tʳ. Since R/t=1+2/ρ, the claimed estimate follows. □
+-/
+
+theorem cfVolumePacking (s : Finset E) (ρ : ℝ) (hρ : 0 < ρ)
+    (sphere : ∀ x ∈ s, ‖x‖ = 1)
+    (separated : (s : Set E).Pairwise fun x y => ρ < dist x y) :
+    (s.card : ℝ) ≤ (1 + 2/ρ) ^ finrank ℝ E := by
+  borelize E
+  let μ : Measure E := Measure.addHaar
+  let t : ℝ := ρ / 2
+  let R : ℝ := 1 + t
+  let k := finrank ℝ E
+  have ht : 0 < t := by dsimp [t]; positivity
+  have hR : 0 < R := by dsimp [R]; positivity
+  let U : Set E := ⋃ x ∈ s, ball x t
+  have disjoint : Set.PairwiseDisjoint (s : Set E)
+      fun x => ball x t := by
+    intro x hx y hy hxy
+    apply ball_disjoint_ball
+    have h := separated hx hy hxy
+    change t + t ≤ dist x y
+    dsimp [t]
+    linarith
+  have inside : U ⊆ ball (0 : E) R := by
+    apply iUnion₂_subset
+    intro x hx
+    apply ball_subset_ball'
+    rw [dist_zero_right, sphere x hx]
+    dsimp [R]
+    linarith
+  have scaling (x : E) (r : ℝ) (hr : 0 < r) :
+      μ (ball x r) = ENNReal.ofReal (r^k) * μ (ball 0 1) :=
+    μ.addHaar_ball_of_pos x hr
+  have budget :
+      (s.card : ℝ≥0∞) * ENNReal.ofReal (t^k) * μ (ball 0 1) ≤
+        ENNReal.ofReal (R^k) * μ (ball 0 1) := calc
+    _ = μ U := by
+      dsimp [U]
+      rw [measure_biUnion_finset disjoint
+        (fun _ _ => measurableSet_ball)]
+      simp only [scaling _ _ ht, Finset.sum_const,
+        nsmul_eq_mul, mul_assoc]
+    _ ≤ μ (ball (0 : E) R) := measure_mono inside
+    _ = _ := scaling _ _ hR
+  have canceled :=
+    (ENNReal.mul_le_mul_iff_left
+      (measure_ball_pos μ (0 : E) zero_lt_one).ne'
+      measure_ball_lt_top.ne).1 budget
+  have realBudget := ENNReal.toReal_le_of_le_ofReal
+    (pow_nonneg hR.le _) canceled
+  rw [ENNReal.toReal_mul, ENNReal.toReal_natCast,
+    ENNReal.toReal_ofReal (pow_nonneg ht.le _)] at realBudget
+  calc
+    (s.card : ℝ) ≤ R^k / t^k :=
+      (le_div_iff₀ (pow_pos ht _)).2 realBudget
+    _ = (1 + 2/ρ)^k := by
+      rw [← div_pow]
+      congr 1
+      dsimp [R,t]
+      field_simp [hρ.ne']
+      exact add_comm _ _
+
+/-!
+**Proposition 12.6 · A quarter-net of controlled size.** The unit sphere of an r-dimensional real normed space has a finite subset s of size at most 9ʳ such that every unit vector is within distance 1/4 of some point of s.
+
+**Proof.** Begin with the empty set. Whenever an uncovered unit vector exists, add it. Its distance from each current point exceeds 1/4, so the enlarged set is separated and the point is new. The packing proposition bounds every intermediate size by N=9ʳ. Start with N+1 opportunities to add a point, maintaining |s| plus the opportunities remaining greater than N. Each addition increases the first summand by one and decreases the second by one. Reaching zero opportunities without covering would force |s|>N, a contradiction. The set at termination is a covering with the required cardinality. In the zero-dimensional case the unit sphere is empty and the empty set already covers it. □
+-/
+
+theorem cfQuarterNet :
+    ∃ s : Finset E, s.card ≤ 9 ^ finrank ℝ E ∧
+      (∀ x ∈ s, ‖x‖ = 1) ∧
+      ∀ x : E, ‖x‖ = 1 → ∃ y ∈ s, dist x y ≤ 1/4 := by
+  classical
+  let N := 9 ^ finrank ℝ E
+  let onSphere := fun s : Finset E => ∀ x ∈ s, ‖x‖ = (1:ℝ)
+  let apart := fun s : Finset E =>
+    (s : Set E).Pairwise fun x y => (1/4:ℝ) < dist x y
+  have cap (s : Finset E) (hs : onSphere s) (ha : apart s) :
+      s.card ≤ N := by
+    have h := cfVolumePacking s (1/4) (by norm_num) hs ha
+    have ratio : (1 + 2/(1/4:ℝ)) = 9 := by norm_num
+    rw [ratio] at h
+    exact_mod_cast h
+  have extend (fuel : ℕ) :
+      ∀ s : Finset E, onSphere s → apart s → N < s.card + fuel →
+        ∃ t : Finset E, t.card ≤ N ∧ onSphere t ∧
+          ∀ x : E, ‖x‖ = 1 → ∃ y ∈ t, dist x y ≤ 1/4 := by
+    induction fuel with
+    | zero =>
+      intro s hs ha h
+      exact ((by simpa using h : N < s.card).not_ge (cap s hs ha)).elim
+    | succ fuel ih =>
+      intro s hs ha room
+      by_cases covers : ∀ x : E, ‖x‖ = 1 → ∃ y ∈ s, dist x y ≤ 1/4
+      · exact ⟨s, cap s hs ha, hs, covers⟩
+      · push Not at covers
+        obtain ⟨x, hx, distance⟩ := covers
+        have fresh : x ∉ s := by
+          intro mem
+          have bad := distance x mem
+          rw [dist_self] at bad
+          norm_num at bad
+        have largerSphere : onSphere (insert x s) := by
+          intro y hy
+          rcases Finset.mem_insert.mp hy with rfl | hy
+          · exact hx
+          · exact hs y hy
+        have largerApart : apart (insert x s) := by
+          intro y hy z hz different
+          change y ∈ insert x s at hy
+          change z ∈ insert x s at hz
+          rcases Finset.mem_insert.mp hy with hyEq | hyMem
+          · subst y
+            rcases Finset.mem_insert.mp hz with hzEq | hzMem
+            · subst z
+              exact (different rfl).elim
+            · exact distance z hzMem
+          · rcases Finset.mem_insert.mp hz with hzEq | hzMem
+            · subst z
+              rw [dist_comm]
+              exact distance y hyMem
+            · exact ha hyMem hzMem different
+        apply ih (insert x s) largerSphere largerApart
+        rw [Finset.card_insert_of_notMem fresh]
+        omega
+  exact extend (N+1) ∅ (by simp [onSphere]) (by simp [apart]) (by simp)
+
+end
+
+/-!
+## Amplifying the net bound
+
+For a linear operator T on a real inner-product space, write q(x)=⟨Tx,x⟩. It is self-adjoint when ⟨Tx,y⟩=⟨x,Ty⟩ for all x,y. Its operator norm ‖T‖ is the least nonnegative D such that ‖Tx‖≤D‖x‖. Here is the Rayleigh identity used below. Let M be the maximum of |q| on the nonempty unit sphere. Homogeneity gives |q(z)|≤M‖z‖² for every z. For unit u and v, symmetry gives 4⟨Tu,v⟩=q(u+v)−q(u−v). The parallelogram identity gives ‖u+v‖²+‖u−v‖²=4, so |⟨Tu,v⟩|≤M. If Tu is nonzero, take v=Tu/‖Tu‖. Thus ‖Tu‖≤M for every unit u, which gives ‖T‖≤M by homogeneity. Conversely Cauchy–Schwarz gives M≤‖T‖. In Lean the Rayleigh identity comes from Mathlib's polarization and parallelogram proof, and compactness supplies the maximizer.
+-/
+
+section
+
+open Set Metric Module InnerProductSpace
+open scoped ENNReal InnerProductSpace
+
+variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F]
+
+/-!
+**Lemma 12.7 · Quarter-net controls the operator norm.** In a nonzero finite-dimensional real inner-product space let T be self-adjoint. If |q(y)|≤a for each point y of a quarter-net on the unit sphere, then ‖T‖≤2a.
+
+**Proof.** Continuity of q and compactness of the nonempty unit sphere give a unit x at which |q| attains its maximum. The Rayleigh quotient identity gives ‖T‖≤|q(x)|. In that identity nonzero inputs may be normalized because the numerator and the squared norm scale by the same factor, and the zero input gives no larger value. Let y be a net point with ‖x−y‖≤1/4. Expanding once in each argument gives q(x)=q(y)+⟨T(x−y),x⟩+⟨Ty,x−y⟩. Cauchy–Schwarz bounds the absolute value of each added term by ‖T‖/4 because x and y both have norm one. We find ‖T‖≤a+‖T‖/2. Subtract the final term and multiply by two. □
+-/
+
+theorem cfQuarterCapture [Nontrivial F] (T : F →L[ℝ] F)
+    (hT : IsSelfAdjoint T)
+    (s : Finset F) (unit : ∀ y ∈ s, ‖y‖ = 1)
+    (cover : ∀ x : F, ‖x‖ = 1 → ∃ y ∈ s, dist x y ≤ 1/4)
+    (α : ℝ) (tested : ∀ y ∈ s, |⟪T y, y⟫_ℝ| ≤ α) : ‖T‖ ≤ 2*α := by
+  let q := fun x : F => |⟪T x, x⟫_ℝ|
+  have sphereNonempty : (sphere (0:F) 1).Nonempty := by
+    obtain ⟨z,hz⟩ := exists_ne (0:F)
+    refine ⟨NormedSpace.normalize z, ?_⟩
+    simpa using NormedSpace.norm_normalize hz
+  have qcont : Continuous q := by dsimp [q]; fun_prop
+  obtain ⟨x, hxs, maxQ⟩ :=
+    (isCompact_sphere (0:F) 1).exists_isMaxOn
+      sphereNonempty qcont.continuousOn
+  have hx : ‖x‖ = 1 := by simpa using hxs
+  have normAt : ‖T‖ ≤ q x := by
+    rw [T.norm_eq_iSup_rayleighQuotient hT.isSymmetric]
+    apply ciSup_le
+    intro v
+    by_cases hv : v = 0
+    · subst v
+      simp [q, abs_nonneg]
+    · obtain ⟨u, hu, same⟩ := (Set.ext_iff.mp
+          (T.image_rayleigh_eq_image_rayleigh_sphere zero_lt_one) _).mp
+        (show T.rayleighQuotient v ∈ T.rayleighQuotient '' {0}ᶜ from
+          ⟨v, by simpa, rfl⟩)
+      have one : ‖u‖ = 1 := by simpa using hu
+      rw [← same]
+      simpa [q, ContinuousLinearMap.rayleighQuotient,
+        ContinuousLinearMap.reApplyInnerSelf_apply, one] using maxQ hu
+  obtain ⟨y, hy, close⟩ := cover x hx
+  have hy1 := unit y hy
+  have near : ‖x-y‖ ≤ (4:ℝ)⁻¹ := by
+    simpa only [dist_eq_norm, one_div] using close
+  have first : |⟪T (x-y), x⟫_ℝ| ≤ ‖T‖/4 := calc
+    _ ≤ ‖T (x-y)‖ * ‖x‖ :=
+      abs_real_inner_le_norm (T (x-y)) x
+    _ ≤ ‖T‖/4 := by
+      rw [hx, mul_one, div_eq_mul_inv]
+      exact (T.le_opNorm _).trans
+        (mul_le_mul_of_nonneg_left near (norm_nonneg _))
+  have second : |⟪T y, x-y⟫_ℝ| ≤ ‖T‖/4 := calc
+    _ ≤ ‖T y‖ * ‖x-y‖ :=
+      abs_real_inner_le_norm (T y) (x-y)
+    _ ≤ ‖T‖ * ‖x-y‖ := by
+      apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+      simpa [hy1] using T.le_opNorm y
+    _ ≤ ‖T‖/4 := by
+      rw [div_eq_mul_inv]
+      exact mul_le_mul_of_nonneg_left near (norm_nonneg _)
+  have exactDifference :
+      ⟪T x,x⟫_ℝ = ⟪T y,y⟫_ℝ + ⟪T (x-y),x⟫_ℝ + ⟪T y,x-y⟫_ℝ := by
+    rw [map_sub, inner_sub_left, inner_sub_right]
+    ring
+  have expand : q x ≤ q y + |⟪T (x-y),x⟫_ℝ| + |⟪T y,x-y⟫_ℝ| := by
+    dsimp [q]
+    rw [exactDifference]
+    exact (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
+  have bound : q y ≤ α := tested y hy
+  linarith
+
+/-!
+## From a Gaussian draw to a uniform bound
+
+Represent a fixed subspace by a linear isometry Q from an r-dimensional real inner-product space F. Choose Q before drawing the rows. For one outcome with rows gᵢ, let aᵢ=Q† gᵢ, where Q† is the adjoint determined by ⟨Qv,g⟩=⟨v,Q†g⟩. The rank-one operator a⊗a sends v to ⟨a,v⟩ a. The error operator is T=(1/m)∑ᵢ aᵢ⊗aᵢ−I.
+-/
+
+variable {Ω : Type*} {m d : ℕ}
+
+noncomputable def cfSubspaceError
+    (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin d)) (ω : Ω) : F →L[ℝ] F :=
+  let a := fun i => Q.toContinuousLinearMap.adjoint (row i ω)
+  (m:ℝ)⁻¹ • (∑ i, rankOne ℝ (a i) (a i)) - ContinuousLinearMap.id ℝ F
+
+/-!
+**Lemma 12.8 · Self-adjointness of the error operator.** For any realized rows and a linear isometry Q, the operator T defined above is self-adjoint.
+
+**Proof.** The inner product of (a⊗a)v against w equals ⟨a,v⟩⟨a,w⟩, which is symmetric in v and w. It follows that each rank-one operator equals its adjoint. Taking adjoints commutes with real scalar multiplication, finite sums and differences, and the identity is its own adjoint. Apply these rules to the definition of T. □
+-/
+
+theorem cfSubspaceSelfAdjoint (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin d)) (ω : Ω) :
+    IsSelfAdjoint (cfSubspaceError Q row ω) := by
+  change star (cfSubspaceError Q row ω) = cfSubspaceError Q row ω
+  simp [cfSubspaceError, star_smul, star_sum,
+    ContinuousLinearMap.star_eq_adjoint]
+  exact ContinuousLinearMap.adjoint_id
+
+/-!
+**Lemma 12.9 · Quadratic form of the error operator.** For every v in F, ⟨Tv,v⟩=E(Qv)−‖v‖².
+
+**Proof.** Expand the finite sum in T and distribute the inner product over it. Each rank-one term contributes ⟨aᵢ,v⟩². The adjoint identity and symmetry of the real inner product turn this into ⟨Qv,gᵢ⟩². Dividing the sum by m gives E(Qv), and the identity subtracts ⟨v,v⟩=‖v‖². □
+-/
+
+theorem cfSubspaceEnergy (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin d)) (ω : Ω) (x : F) :
+    ⟪cfSubspaceError Q row ω x, x⟫_ℝ =
+      cfSketchEnergy row (Q x) ω - ‖x‖^2 := by
+  simp only [cfSubspaceError, sub_apply, smul_apply,
+    ContinuousLinearMap.id_apply, sum_apply, rankOne_apply,
+    inner_sub_left, real_inner_smul_left, sum_inner,
+    real_inner_self_eq_norm_sq,
+    ContinuousLinearMap.adjoint_inner_left,
+    LinearIsometry.coe_toContinuousLinearMap,
+    cfSketchEnergy, innerSL_apply_apply, div_eq_mul_inv]
+  rw [mul_comm]
+  congr 1
+  apply congrArg (fun t : ℝ => t * (m:ℝ)⁻¹)
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [real_inner_comm (row i ω) (Q x), sq]
+
+variable [MeasurableSpace Ω]
+section
+omit [FiniteDimensional ℝ F]
+
+/-!
+**Lemma 12.10 · Measurability of uniform failure.** If every row is measurable, the event that some v in F has |E(Qv)−‖v‖²|>ε‖v‖² is measurable.
+
+**Proof.** For a fixed v, treat the tuple of rows as a variable in the finite product of Euclidean spaces. The absolute error is continuous in that tuple because the row inner products, squares, finite sum and absolute value are continuous. The strict failure inequality defines an open set for each v. The union over all v is open, including when the union is uncountable. The random tuple of rows is measurable by coordinate measurability, so the inverse image of the open union is measurable. □
+-/
+
+theorem cfSubspaceFailureMeasurable
+    (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin d))
+    (meas : ∀ i, Measurable (row i)) (e : ℝ) :
+    MeasurableSet {ω | ∃ v : F,
+      e*‖v‖^2 < |cfSketchEnergy row (Q v) ω - ‖v‖^2|} := by
+  let test (v : F) (g : Fin m → EuclideanSpace ℝ (Fin d)) : ℝ :=
+    |(∑ i, (innerSL ℝ (Q v) (g i))^2) / (m:ℝ) - ‖v‖^2|
+  let cut (v : F) : Set (Fin m → EuclideanSpace ℝ (Fin d)) :=
+    {g | e*‖v‖^2 < test v g}
+  have cont (v) : Continuous (test v) := by
+    unfold test
+    fun_prop
+  have openCut (v) : IsOpen (cut v) :=
+    isOpen_lt continuous_const (cont v)
+  have openUnion : IsOpen (⋃ v, cut v) := isOpen_iUnion openCut
+  have measured : Measurable (fun ω i => row i ω) :=
+    Measurable.of_eval meas
+  convert openUnion.measurableSet.preimage measured using 1
+  ext ω
+  simp only [mem_preimage, mem_iUnion, mem_ofPred_eq,
+    cut, test, cfSketchEnergy]
+
+end
+set_option maxHeartbeats 800000
+
+/-!
+**Theorem 12.11 · One draw for the whole subspace.** Let m>0 and 0<ε<1. Under the measurable independent standard Gaussian row model of Chapter 11, the probability of any v∈F for which |E(Qv)−‖v‖²|>ε‖v‖² is at most 2·9ʳ exp(−mε²/32).
+
+**Proof.** For the zero space the failure event is empty. Otherwise fix the quarter-net before the draw. Apply Lemma 11.8 with tolerance ε/2 to Qy for each net point y. Each Qy has norm one by isometry, and the per-point failure probability is at most 2 exp(−mε²/32). If no net point fails, the operator just constructed has |⟨Ty,y⟩|≤ε/2 on the net. The capture lemma bounds its norm by ε. Now |E(Qv)−‖v‖²|=|⟨Tv,v⟩|≤‖Tv‖‖v‖≤ε‖v‖² for every v. The whole-subspace failure event is thus contained in the union of net failures. Apply the finite union bound on the shared draw and use the size bound of the net. □
+-/
+
+theorem cfGaussianSubspace {μ : Measure Ω} (hm : 0 < m)
+    (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin d))
+    (meas : ∀ i, Measurable (row i))
+    (independent : iIndepFun row μ)
+    (law : ∀ i, HasLaw (row i) (stdGaussian _) μ)
+    (e : ℝ) (he : 0 < e) (hlt : e < 1) :
+    μ {ω | ∃ v : F, e*‖v‖^2 < |cfSketchEnergy row (Q v) ω - ‖v‖^2|} ≤
+      2 * (↑(9 ^ finrank ℝ F : ℕ) : ENNReal) *
+        ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/32)) := by
+  classical
+  rcases subsingleton_or_nontrivial F with small | large
+  · have empty :
+        {ω | ∃ v : F, e*‖v‖^2 < |cfSketchEnergy row (Q v) ω - ‖v‖^2|} =
+          (∅ : Set Ω) := by
+      ext ω
+      simp [Subsingleton.elim (_ : F) 0, cfSketchEnergy]
+    rw [empty, measure_empty]
+    exact zero_le
+  obtain ⟨s, card, unit, cover⟩ := (cfQuarterNet (E := F))
+  let bad : F → Set Ω := fun y => {ω | (e/2)*‖Q y‖^2 <
+    |cfSketchEnergy row (Q y) ω - ‖Q y‖^2|}
+  let p := ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/32))
+  have containment : {ω | ∃ v : F, e*‖v‖^2 <
+      |cfSketchEnergy row (Q v) ω - ‖v‖^2|} ⊆ ⋃ y ∈ s, bad y := by
+    intro ω hω
+    by_contra absent
+    have good (y) (hy : y ∈ s) :
+        |cfSketchEnergy row (Q y) ω - ‖Q y‖^2| ≤ (e/2)*‖Q y‖^2 := by
+      apply le_of_not_gt
+      intro failure
+      exact absent (mem_iUnion₂.mpr ⟨y, hy, failure⟩)
+    let T := cfSubspaceError Q row ω
+    have tested (y) (hy : y ∈ s) : |⟪T y, y⟫_ℝ| ≤ e/2 := by
+      rw [show T = cfSubspaceError Q row ω from rfl, cfSubspaceEnergy]
+      simpa [unit y hy] using good y hy
+    have normLe := cfQuarterCapture T (cfSubspaceSelfAdjoint Q row ω)
+      s unit cover (e/2) tested
+    have normLe' : ‖T‖ ≤ e := by linarith
+    obtain ⟨v,hv⟩ := hω
+    have check : |cfSketchEnergy row (Q v) ω - ‖v‖^2| ≤ e*‖v‖^2 := calc
+      _ = |⟪T v,v⟫_ℝ| := by
+        rw [show T = cfSubspaceError Q row ω from rfl,
+          cfSubspaceEnergy]
+      _ ≤ ‖T v‖*‖v‖ :=
+        abs_real_inner_le_norm (T v) v
+      _ ≤ (‖T‖*‖v‖)*‖v‖ :=
+        mul_le_mul_of_nonneg_right (T.le_opNorm _) (norm_nonneg _)
+      _ ≤ e*‖v‖^2 := by
+        rw [mul_assoc, ← sq]
+        exact mul_le_mul_of_nonneg_right normLe' (sq_nonneg _)
+    exact (not_lt_of_ge check) hv
+  have eventBound (y : F) : μ (bad y) ≤ 2*p := by
+    have tail := cfGaussianRelative hm row meas independent law (Q y)
+      (e/2) (by positivity) (by linarith)
+    have rate : -(m:ℝ)*(e/2)^2/8 = -(m:ℝ)*e^2/32 := by ring
+    rw [rate] at tail
+    exact tail
+  apply (measure_mono containment).trans
+  calc
+    μ (⋃ y ∈ s, bad y) ≤ ∑ y ∈ s, μ (bad y) :=
+      measure_biUnion_finset_le _ _
+    _ ≤ ∑ _ ∈ s, 2*p := Finset.sum_le_sum fun y _ => eventBound y
+    _ = (s.card : ENNReal)*(2*p) := by simp
+    _ ≤ (↑(9 ^ finrank ℝ F : ℕ) : ENNReal)*(2*p) :=
+      mul_le_mul_of_nonneg_right (by exact_mod_cast card) zero_le
+    _ = _ := by dsimp [p]; ac_rfl
+
+/-!
+**Corollary 12.12 · A sufficient row threshold for a subspace.** Under Theorem 12.11, let δ>0. If mε²/32 ≥ r log 9 + log(2/δ), the probability of uniform failure is at most δ. For a confidence statement take δ<1.
+
+**Proof.** Put t=mε²/32. Exponentiate the row inequality. The exponential turns the sum into a product, gives 9ʳ from r log 9 and gives 2/δ from its logarithm since δ>0. Thus 9ʳ(2/δ)≤exp(t). Multiply by δ exp(−t). The right side becomes δ and the left side is the bound of Theorem 12.11. □
+-/
+
+theorem cfGaussianSubspaceBudget {μ : Measure Ω} (hm : 0 < m)
+    (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin d))
+    (meas : ∀ i, Measurable (row i))
+    (independent : iIndepFun row μ)
+    (law : ∀ i, HasLaw (row i) (stdGaussian _) μ)
+    (e : ℝ) (he : 0 < e) (hlt : e < 1) (δ : ℝ) (hδ : 0 < δ)
+    (budget : (finrank ℝ F : ℝ)*Real.log 9 + Real.log (2/δ) ≤
+      (m:ℝ)*e^2/32) :
+    μ {ω | ∃ v : F, e*‖v‖^2 < |cfSketchEnergy row (Q v) ω - ‖v‖^2|} ≤
+      ENNReal.ofReal δ := by
+  have h := cfGaussianSubspace hm Q row meas independent law e he hlt
+  refine h.trans ?_
+  rw [← ENNReal.ofReal_ofNat (n := 2), ← ENNReal.ofReal_natCast,
+    ← ENNReal.ofReal_mul (by positivity),
+    ← ENNReal.ofReal_mul (by positivity)]
+  apply ENNReal.ofReal_le_ofReal
+  let k := finrank ℝ F
+  let t := (m:ℝ)*e^2/32
+  have ratio : (9:ℝ)^k*(2/δ) ≤ Real.exp t := by
+    have expBudget := Real.exp_le_exp.mpr budget
+    rw [Real.exp_add, Real.exp_nat_mul,
+      Real.exp_log (by norm_num : (0:ℝ)<9),
+      Real.exp_log (div_pos (by norm_num) hδ)] at expBudget
+    exact expBudget
+  have opp : -(m:ℝ)*e^2/32 = -t := by dsimp [t]; ring
+  push_cast
+  rw [opp]
+  calc
+    2*9^k*Real.exp (-t) = (9^k*(2/δ))*Real.exp (-t)*δ := by
+      field_simp [hδ.ne']
+    _ ≤ Real.exp t * Real.exp (-t) * δ :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right ratio (Real.exp_pos _).le) hδ.le
+    _ = δ := by
+      rw [← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
+
+end
 
 /-!
 # 13. Exponential accuracy from binary randomness

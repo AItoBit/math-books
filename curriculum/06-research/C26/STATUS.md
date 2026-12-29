@@ -6,7 +6,7 @@
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 104 numbered arguments with the formal statements in Chapters 1–22 and 46. Several of these proofs take mathematical facts as inputs. There are 148 further numbered arguments in Chapters 23–45 and 47–60 awaiting comparison. The unnumbered arguments also need review.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 112 numbered arguments with the formal statements in Chapters 1–22 and 46. Several of these proofs take mathematical facts as inputs. There are 148 further numbered arguments in Chapters 23–45 and 47–60 awaiting comparison. The unnumbered arguments also need review.
 
 The library includes a proof of the lower-tail estimate for a finite array of independent fair signs. It uses an ordered field with an explicit Archimedean property and four laws of the exponential. It never samples a continuous random variable. The upper-tail argument using an auxiliary normal variable still depends on the Gaussian integral and a change of averaging order.
 
@@ -17,7 +17,7 @@ tilted moment and integrability, multiply moments of independent rows,
 derive both rates by integration and obtain the two-sided tail bound. The
 final corollary applies it to a fixed unit vector and independent standard
 Gaussian vector rows. This supplies the one-direction estimate assumed by the
-earlier numerical certificates. The inline results 11.8–11.11 extend the estimate to arbitrary differences, aggregate the events, and prove both the logarithmic row budget and the existence of a good realization. The uniform event over an entire subspace is a separate obligation.
+earlier numerical certificates. The inline results 11.8–11.11 extend the estimate to arbitrary differences, aggregate the events, and prove both the logarithmic row budget and the existence of a good realization. The inline results 12.5–12.12 prove the quantitative quarter-net, norm capture, measurability of the uniform event, Gaussian estimate and sufficient row budget.
 
 | Item | What was checked | Assumptions and scope |
 | --- | --- | --- |
@@ -36,6 +36,9 @@ earlier numerical certificates. The inline results 11.8–11.11 extend the estim
 | 12.2 | The actual quadratic-form expansion, the cover argument and positive-factor absorption are checked. | Attainment and local bilinear estimates are inputs. |
 | 12.3 | The union estimate and exponential comparison imply risk at most 1/64 at 5287 rows. | The thirteen-dimensional net size and fixed-direction Gaussian estimate are inputs. |
 | 12.4 | The coefficient and confidence comparisons are checked. | The logarithm is increasing and has the power law on positive integers. |
+| 12.5–12.6 | Haar scaling and finite extension give the cardinality and cover. | Finite-dimensional real normed space and positive separation. |
+| 12.7–12.9 | The quadratic form captures the operator norm and exactly equals the sketch energy error. | Real finite-dimensional inner-product space. Norm capture uses the nonzero case. |
+| 12.10–12.12 | Measurability, simultaneous preservation and the logarithmic row budget. | The isometry is fixed before sampling. Gaussian rows are independent, and net events share the same draw. |
 
 ## Unnumbered arguments
 
@@ -45,12 +48,12 @@ The codes below preserve the earlier review labels. Each description distinguish
 | --- | --- | --- |
 | 11-A | Normalizing differences | Lemma 11.8 checks homogeneous energy scaling and the zero case. Theorem 11.9 checks the reversal of a difference and includes repeated locations. |
 | 11-B | Union of failures | Proposition 11.5 proves the finite union inequality for an arbitrary Mathlib measure. Locations.union also checks the indicator argument in the abstract probability-functional model. Locations.matched permits a separate joint lower bound within each pair. The bivariate gamma distribution is a research reading. |
-| 11-C | Pairwise guarantee | Theorem 11.9 and Corollaries 11.10–11.11 prove the simultaneous Gaussian estimate, sufficient row threshold and existence claim. The separate whole-subspace result remains open in this edition. |
+| 11-C | Pairwise guarantee | Theorem 11.9 and Corollaries 11.10–11.11 prove the simultaneous Gaussian estimate, sufficient row threshold and existence claim. Theorem 12.11 treats the corresponding uniform event over an entire fixed subspace. |
 | 11-D | Query selection | Locations.neighbor allows an arbitrary query under a simultaneous event. For a single fixed query one can restrict the event to its candidates. A probability statement for query selection outside the file would require different assumptions. |
 | 11-E | Projection | Locations.linear, range_iff and orthogonal give a linear idempotent with the required perpendicular residual. The generators sum to the all-ones vector. The normalized map kills it. |
-| 12-A | Sphere packing | Nets.extend constructs a covering list under a uniform finite cap. The comparison by disjoint-ball volumes remains external. |
-| 12-B | Capturing a norm | Nets.capture accepts a witnessing point and local bounds. Prove the spectral and Cauchy–Schwarz inputs for the operator model. |
-| 12-C | Gaussian embedding | Nets.response handles the net failure budget. Compose the continuous probability model and the operator estimates for the full subspace guarantee. |
+| 12-A | Sphere packing | Propositions 12.5–12.6 prove the volume comparison and the terminating net construction. |
+| 12-B | Capturing a norm | Lemma 12.7 obtains a maximizing direction and proves the two cross-term estimates. |
+| 12-C | Gaussian embedding | Lemmas 12.8–12.10 identify the operator and prove measurability. Theorem 12.11 and Corollary 12.12 give the end-to-end probability and row budget. |
 | 13-A | Linear forms and the upper tail | Binary.coefficients verifies the even-factor estimate. The series limit, the linear exponential moment comparison, the Gaussian auxiliary integral and the upper-tail optimization remain separate. |
 | 13-B | Lower tail | Binary.quadratic_steps, remainder and one_row give a finite route to the tilted moment. Binary.many_rows and lower_tail compose the independent rows. The exponential laws and ordered-field assumptions are explicit. |
 | 13-C | Atomic thresholds | Binary.pair_law and twelve derive the exact masses at two adjacent integer thresholds. Binary.shifted_law and shifted_twelve handle the second input. The [histogram experiment](Experiment/lower_tail.py) provides an independent check. |
@@ -65,12 +68,18 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 252 inline and 620 public companion declarations.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 260 inline and 620 public companion declarations.
 - The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
 - The print profile meets the page target with unchanged type sizes, margins and content. The body and Lean code both use tighter line spacing.
 - The manifest records SHA-256 hashes of the primary editions. The companion audit includes a separate hash for each module.
 
+## Chapter 12 proof dependencies
+
+- Haar scaling and finite positive unit-ball volume use the pinned [Mathlib Lebesgue measure library](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean).
+- Norm capture uses the compact-sphere maximizer and the pinned [Rayleigh quotient identity](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/InnerProductSpace/Rayleigh.lean). The book states the polarization and parallelogram argument.
+- The chapter records the count and the contents of the Gaussian model. The companion exercise at 5287 rows still has a conditional statement. The new theorem proves the general continuous-model guarantee separately.
+
 ## Outstanding work
 
-Review the other 148 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Close the uniform guarantee over an entire subspace and the remaining geometric and analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.
+Review the other 148 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Continue with the binary upper-tail argument in Chapter 13 and the remaining geometric and analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.

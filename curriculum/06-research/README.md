@@ -6,7 +6,7 @@
 
 [A22–A26 · drafts and proof coverage](A22-A26-progress.md)
 
-The catalogue lists 137 subjects in reading order. English working copies are linked below as they become available. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 27 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -37,13 +37,13 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | A32 | Derived Categories | 400 | — | — | — | — | — |
 | A33 | Trace Methods | 400 | — | — | — | — | — |
 | N18 | Nonlinear Dispersive and Wave Equations | 450 | — | — | — | — | — |
-| N21 | Optimal Transport | 400 | — | — | — | — | — |
+| N21 | [Optimal Transport](N21/) | 400 | 34 | [PDF](N21/N21.pdf) | [EPUB](N21/N21.epub) | [Lean 4](N21/N21.lean) | [52](N21/axioms.txt) |
 | N30 | Mathematical Fluid Dynamics | 450 | — | — | — | — | — |
 | N31 | Kinetic Theory | 400 | — | — | — | — | — |
 | N32 | Nonlinear Elliptic and Parabolic Regularity | 400 | — | — | — | — | — |
 | N33 | Free Boundary Problems | 400 | — | — | — | — | — |
 | N34 | Minimal Surfaces and Min-Max Theory | 400 | — | — | — | — | — |
-| N35 | Mean Field Games | 400 | — | — | — | — | — |
+| N35 | [Mean Field Games](N35/) | 400 | 45 | [PDF](N35/N35.pdf) | [EPUB](N35/N35.epub) | [Lean 4](N35/N35.lean) | [79](N35/axioms.txt) |
 | N36 | Restriction, Kakeya and Decoupling | 450 | — | — | — | — | — |
 | N37 | Pointwise Convergence and Time-Frequency Analysis | 400 | — | — | — | — | — |
 | N38 | Painlevé Equations and Riemann-Hilbert Problems | 400 | — | — | — | — | — |
@@ -109,22 +109,22 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | P13 | Interacting Particles and KPZ Universality | 400 | — | — | — | — | — |
 | P14 | Mixing Times | 350 | — | — | — | — | — |
 | P15 | High-Dimensional Statistics | 450 | — | — | — | — | — |
-| P16 | Causal Inference | 400 | — | — | — | — | — |
-| P17 | Bayesian Nonparametrics | 400 | — | — | — | — | — |
-| P18 | Distribution-Free Inference | 350 | — | — | — | — | — |
+| P16 | [Causal Inference](P16/) | 400 | 40 | [PDF](P16/P16.pdf) | [EPUB](P16/P16.epub) | [Lean 4](P16/P16.lean) | [61](P16/axioms.txt) |
+| P17 | [Bayesian Nonparametrics](P17/) | 400 | 28 | [PDF](P17/P17.pdf) | [EPUB](P17/P17.epub) | [Lean 4](P17/P17.lean) | [42](P17/axioms.txt) |
+| P18 | [Distribution-Free Inference](P18/) | 350 | 32 | [PDF](P18/P18.pdf) | [EPUB](P18/P18.epub) | [Lean 4](P18/P18.lean) | [35](P18/axioms.txt) |
 | P19 | Modern Coding Theory | 400 | — | — | — | — | — |
 | C16 | Quantum Field Theory | 450 | — | — | — | — | — |
 | C25 | Finite Element Exterior Calculus | 400 | — | — | — | — | — |
-| C26 | [Randomized Numerical Linear Algebra](C26/) ([draft](C26/STATUS.md)) | 350 | 350 | [PDF](C26/C26.pdf) | [EPUB](C26/C26.epub) | [Lean 4](C26/C26.lean) | [252](C26/axioms.txt) |
-| C27 | Uncertainty Quantification | 400 | — | — | — | — | — |
+| C26 | [Randomized Numerical Linear Algebra](C26/) ([draft](C26/STATUS.md)) | 350 | 350 | [PDF](C26/C26.pdf) | [EPUB](C26/C26.epub) | [Lean 4](C26/C26.lean) | [260](C26/axioms.txt) |
+| C27 | [Uncertainty Quantification](C27/) | 400 | 35 | [PDF](C27/C27.pdf) | [EPUB](C27/C27.epub) | [Lean 4](C27/C27.lean) | [54](C27/axioms.txt) |
 | C28 | Scientific Machine Learning | 400 | — | — | — | — | — |
 | C29 | Theory of Deep Learning | 450 | — | — | — | — | — |
-| C30 | Topological Data Analysis | 400 | — | — | — | — | — |
+| C30 | [Topological Data Analysis](C30/) | 400 | 31 | [PDF](C30/C30.pdf) | [EPUB](C30/C30.epub) | [Lean 4](C30/C30.lean) | [46](C30/axioms.txt) |
 | C31 | First-Order Methods | 400 | — | — | — | — | — |
 | C32 | Semidefinite Programming and Sums of Squares | 400 | — | — | — | — | — |
 | C33 | Integer Programming | 400 | — | — | — | — | — |
-| C34 | Mechanism Design | 400 | — | — | — | — | — |
-| C35 | Model Uncertainty and Rough Volatility | 400 | — | — | — | — | — |
+| C34 | [Mechanism Design](C34/) | 400 | 19 | [PDF](C34/C34.pdf) | [EPUB](C34/C34.epub) | [Lean 4](C34/C34.lean) | [31](C34/axioms.txt) |
+| C35 | [Model Uncertainty and Rough Volatility](C35/) | 400 | 23 | [PDF](C35/C35.pdf) | [EPUB](C35/C35.epub) | [Lean 4](C35/C35.lean) | [37](C35/axioms.txt) |
 | C36 | Mathematics of Evolution | 400 | — | — | — | — | — |
 | C37 | Reinforcement Learning | 400 | — | — | — | — | — |
 | C38 | Quantum Computation | 450 | — | — | — | — | — |

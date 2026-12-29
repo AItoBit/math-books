@@ -20,6 +20,9 @@ def check(src):
             "Mathlib.Tactic.Ring",
             "Mathlib.Tactic.FieldSimp",
             "Mathlib.Tactic.Positivity",
+            "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+            "Mathlib.Analysis.InnerProductSpace.Rayleigh",
+            "Mathlib.Tactic.FunProp",
         ]
     assert re.findall(r"^(?:public )?import (.*)$", code, re.M) == imports
     stack, names = [], []

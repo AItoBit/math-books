@@ -1,0 +1,28 @@
+{
+  "code": "X4",
+  "title": "Geometric Langlands",
+  "status": "draft",
+  "language": "en",
+  "prerequisites": [
+    "X2",
+    "X3",
+    "A12"
+  ],
+  "target_pdf_pages": 450,
+  "pdf_pages": 450,
+  "chapters": 39,
+  "exercises": 148,
+  "solutions": 148,
+  "checked_declarations": 37,
+  "references": 42,
+  "epub_mathml": 5657,
+  "epub_links": 304,
+  "sha256": {
+    "X4.lean": "00fb354e317243b5a2eed2412806157d057977bcda23882d7a09d7934548e5ff",
+    "X4.pdf": "a2f5320683704de43f1864a49b7cc2758a14f0c23bef020fe37b18e3e488ea08",
+    "X4.epub": "cb34ede877c3f7bbfc86844946ab91d2115f0d55c12288939723a6c6a7ab0158",
+    "X4.html": "bab53a4c505a4732ba9a286f93ea2897e3fb17ac3cf5fe7fdd75956f4c48c2af",
+    "proofs.md": "74dcd0348635830fb69de8e50ce196b5d02f7483d979036301e03b3aeca3fcee",
+    "axioms.txt": "bfc568d79904cc3572a3bf73d498d05e1db1cc9534afe38e1264dd6da8564f36"
+  }
+}

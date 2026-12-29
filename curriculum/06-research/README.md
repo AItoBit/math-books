@@ -6,7 +6,7 @@
 
 [A22–A26 · drafts and proof coverage](A22-A26-progress.md)
 
-The catalogue lists 137 subjects in reading order. 17 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 18 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -137,7 +137,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | X1 | Higher Categories | 450 | — | — | — | — | — |
 | X2 | Derived Algebraic Geometry | 400 | — | — | — | — | — |
 | X3 | The Langlands Program | 500 | — | — | — | — | — |
-| X4 | Geometric Langlands | 450 | — | — | — | — | — |
+| X4 | [Geometric Langlands](X4/) | 450 | 450 | [PDF](X4/X4.pdf) | [EPUB](X4/X4.epub) | [Lean 4](X4/X4.lean) | [37](X4/axioms.txt) |
 | X5 | Mirror Symmetry | 450 | — | — | — | — | — |
 | X6 | Condensed Mathematics | 400 | — | — | — | — | — |
 | X7 | Topological Field Theory | 400 | — | — | — | — | — |

@@ -1,0 +1,21 @@
+{
+  "code": "N21",
+  "title": "Optimal Transport",
+  "subtitle": "From couplings to certified distances",
+  "status": "draft",
+  "pdf_pages": 34,
+  "target_pdf_pages": 400,
+  "chapters": 8,
+  "checked_declarations": 52,
+  "prerequisites": [
+    "N17",
+    "P3",
+    "G8"
+  ],
+  "sha256": {
+    "N21.html": "ca60fdae23ed0ef5662adf46c965fccde25492be9dae4aa63fbe3b29d9c7e311",
+    "N21.lean": "1664e8180097ba61c36fb01c04a19c2d45444be50071f16810835e0a13671784",
+    "N21.epub": "a89a08568b098df46513d0ea2d80a5788804d68a7fa1308ece45ae17070ccf6b",
+    "N21.pdf": "e0efb6646102eeaba8d79617a6a4a6ba879b099efd41377d28e6c5d59bf3921c"
+  }
+}

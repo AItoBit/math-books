@@ -1,0 +1,19 @@
+{
+  "code": "P16",
+  "title": "Causal Inference",
+  "subtitle": "Interventions, identification and robust decisions",
+  "status": "draft",
+  "pdf_pages": 40,
+  "target_pdf_pages": 400,
+  "chapters": 12,
+  "checked_declarations": 61,
+  "prerequisites": [
+    "P7"
+  ],
+  "sha256": {
+    "P16.html": "301f1cedda3faf5bb045dc23dfb4fd16e5a241dacc2514aac0f4191c52935584",
+    "P16.lean": "cab7f215c1ea4a18d1e6116db5d0c2d68cfb74a85cc33f1aafe76eb0a05d75aa",
+    "P16.epub": "315bba16718f4f46b5c4a7c2072b41edbbd0b6f6d6193d502b34ae11301ea230",
+    "P16.pdf": "cae3d5a29143bb5d87e9424ee52b0555022d776085ed0a1f8f2730c6b18fbf81"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "code": "N35",
+  "title": "Mean Field Games",
+  "subtitle": "Population flows and equilibrium certificates",
+  "status": "draft",
+  "pdf_pages": 45,
+  "target_pdf_pages": 400,
+  "chapters": 11,
+  "checked_declarations": 79,
+  "prerequisites": [
+    "N21",
+    "P6"
+  ],
+  "sha256": {
+    "N35.html": "4a023234a0a54a69fcb7d0894ce723908fd187981e4b37f70ab869789155e4f5",
+    "N35.lean": "68a1a234b6957f90736884823337762e2ea0b32284acb5262aa3b5520f1497b2",
+    "N35.epub": "06c4dc609ba9520bdd7b3e0ddc115162942473d62fc37052155b6e0500a96e4f",
+    "N35.pdf": "c9c1662e19370a2c2ec83858a9a96dae4135711387397b1bdb5538cc04e6a72d"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "code": "C27",
+  "title": "Uncertainty Quantification",
+  "subtitle": "Propagation, sensitivity and posterior error",
+  "status": "draft",
+  "pdf_pages": 35,
+  "target_pdf_pages": 400,
+  "chapters": 11,
+  "checked_declarations": 54,
+  "prerequisites": [
+    "C10",
+    "C13"
+  ],
+  "sha256": {
+    "C27.html": "80bf8892dbc466a14636904234f81fcc62e97691b372c65d71e58318411bf5d1",
+    "C27.lean": "da248164d5cf2e25bc147884bdba7354f8c3960f9f2566c3ed37244064367a38",
+    "C27.epub": "de18a55ceabe6bf2874b332b6ceea869aa94a50f22c406d8686c906f0d531f18",
+    "C27.pdf": "3e89f004b6a6666bd209cc3a37d6a1c4c24ba584c29ab4de351ccd0a77b4dc29"
+  }
+}

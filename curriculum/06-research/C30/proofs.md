@@ -1,0 +1,69 @@
+# C30 · Proof index
+
+46 theorems and lemmas. Definitions and data types appear for context. The PDF column links to the beginning of the chapter.
+
+| Chapter | Declaration | Kind | PDF |
+|---|---|---|---|
+| 1 | [rips](C30.lean#L45) | def | [p. 3](C30.pdf#page=3) |
+| 1 | [cech](C30.lean#L52) | def | [p. 3](C30.pdf#page=3) |
+| 1 | [rips_face](C30.lean#L59) | theorem | [p. 3](C30.pdf#page=3) |
+| 1 | [rips_grows](C30.lean#L67) | theorem | [p. 3](C30.pdf#page=3) |
+| 1 | [cech_face](C30.lean#L75) | theorem | [p. 3](C30.pdf#page=3) |
+| 1 | [cech_grows](C30.lean#L84) | theorem | [p. 3](C30.pdf#page=3) |
+| 1 | [rips_to_cech](C30.lean#L97) | theorem | [p. 3](C30.pdf#page=3) |
+| 1 | [cech_to_rips](C30.lean#L110) | theorem | [p. 3](C30.pdf#page=3) |
+| 2 | [expands](C30.lean#L136) | def | [p. 7](C30.pdf#page=7) |
+| 2 | [expands_comp](C30.lean#L149) | theorem | [p. 7](C30.pdf#page=7) |
+| 2 | [rips_image](C30.lean#L165) | theorem | [p. 7](C30.pdf#page=7) |
+| 2 | [cech_image](C30.lean#L181) | theorem | [p. 7](C30.pdf#page=7) |
+| 3 | [edge](C30.lean#L201) | def | [p. 9](C30.pdf#page=9) |
+| 3 | [linked](C30.lean#L208) | def | [p. 9](C30.pdf#page=9) |
+| 3 | [stay](C30.lean#L215) | theorem | [p. 9](C30.pdf#page=9) |
+| 3 | [direct](C30.lean#L222) | theorem | [p. 9](C30.pdf#page=9) |
+| 3 | [reverse](C30.lean#L232) | theorem | [p. 9](C30.pdf#page=9) |
+| 3 | [join_paths](C30.lean#L242) | theorem | [p. 9](C30.pdf#page=9) |
+| 3 | [path_map](C30.lean#L254) | theorem | [p. 9](C30.pdf#page=9) |
+| 3 | [later](C30.lean#L267) | theorem | [p. 9](C30.pdf#page=9) |
+| 3 | [bottleneck](C30.lean#L275) | theorem | [p. 9](C30.pdf#page=9) |
+| 3 | [path_stability](C30.lean#L284) | theorem | [p. 9](C30.pdf#page=9) |
+| 3 | [cut_certificate](C30.lean#L299) | theorem | [p. 9](C30.pdf#page=9) |
+| 3 | [chain_example](C30.lean#L315) | theorem | [p. 9](C30.pdf#page=9) |
+| 4 | [pathSetoid](C30.lean#L331) | def | [p. 13](C30.pdf#page=13) |
+| 4 | [components](C30.lean#L339) | def | [p. 13](C30.pdf#page=13) |
+| 4 | [label](C30.lean#L342) | def | [p. 13](C30.pdf#page=13) |
+| 4 | [label_iff](C30.lean#L349) | theorem | [p. 13](C30.pdf#page=13) |
+| 4 | [merge](C30.lean#L359) | def | [p. 13](C30.pdf#page=13) |
+| 4 | [merge_identity](C30.lean#L367) | theorem | [p. 13](C30.pdf#page=13) |
+| 4 | [merge_comp](C30.lean#L377) | theorem | [p. 13](C30.pdf#page=13) |
+| 4 | [merge_onto](C30.lean#L388) | theorem | [p. 13](C30.pdf#page=13) |
+| 4 | [count_falls](C30.lean#L403) | theorem | [p. 13](C30.pdf#page=13) |
+| 5 | [shift](C30.lean#L426) | def | [p. 16](C30.pdf#page=16) |
+| 5 | [shift_natural](C30.lean#L437) | theorem | [p. 16](C30.pdf#page=16) |
+| 5 | [roundtrip](C30.lean#L456) | theorem | [p. 16](C30.pdf#page=16) |
+| 5 | [shift_onto](C30.lean#L474) | theorem | [p. 16](C30.pdf#page=16) |
+| 5 | [shifted_count](C30.lean#L488) | theorem | [p. 16](C30.pdf#page=16) |
+| 6 | [distortion](C30.lean#L511) | def | [p. 19](C30.pdf#page=19) |
+| 6 | [select_maps](C30.lean#L528) | theorem | [p. 19](C30.pdf#page=19) |
+| 6 | [interleave](C30.lean#L556) | theorem | [p. 19](C30.pdf#page=19) |
+| 6 | [choice_independent](C30.lean#L581) | theorem | [p. 19](C30.pdf#page=19) |
+| 7 | [lives](C30.lean#L614) | def | [p. 22](C30.pdf#page=22) |
+| 7 | [rankCount](C30.lean#L616) | def | [p. 22](C30.pdf#page=22) |
+| 7 | [rank_restrict](C30.lean#L625) | theorem | [p. 22](C30.pdf#page=22) |
+| 7 | [closeBar](C30.lean#L638) | def | [p. 22](C30.pdf#page=22) |
+| 7 | [close_reverse](C30.lean#L646) | theorem | [p. 22](C30.pdf#page=22) |
+| 7 | [length_loss](C30.lean#L658) | theorem | [p. 22](C30.pdf#page=22) |
+| 7 | [diagonal_limit](C30.lean#L668) | theorem | [p. 22](C30.pdf#page=22) |
+| 7 | [diagonal_match](C30.lean#L676) | theorem | [p. 22](C30.pdf#page=22) |
+| 7 | [survive](C30.lean#L700) | theorem | [p. 22](C30.pdf#page=22) |
+| 7 | [erosion](C30.lean#L715) | theorem | [p. 22](C30.pdf#page=22) |
+| 8 | [tent](C30.lean#L736) | def | [p. 26](C30.pdf#page=26) |
+| 8 | [tent_above](C30.lean#L743) | theorem | [p. 26](C30.pdf#page=26) |
+| 8 | [tent_height](C30.lean#L752) | theorem | [p. 26](C30.pdf#page=26) |
+| 8 | [tent_bound](C30.lean#L770) | theorem | [p. 26](C30.pdf#page=26) |
+| 8 | [floorHeight](C30.lean#L795) | def | [p. 26](C30.pdf#page=26) |
+| 8 | [landscape](C30.lean#L798) | def | [p. 26](C30.pdf#page=26) |
+| 8 | [floor_transfer](C30.lean#L808) | theorem | [p. 26](C30.pdf#page=26) |
+| 8 | [landscape_transfer](C30.lean#L825) | theorem | [p. 26](C30.pdf#page=26) |
+| 8 | [landscape_stable](C30.lean#L844) | theorem | [p. 26](C30.pdf#page=26) |
+| 8 | [tent_time](C30.lean#L862) | theorem | [p. 26](C30.pdf#page=26) |
+| 8 | [sample_bound](C30.lean#L881) | theorem | [p. 26](C30.pdf#page=26) |

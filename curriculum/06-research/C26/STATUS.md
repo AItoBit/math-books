@@ -6,7 +6,7 @@
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 237 numbered arguments with the formal statements in Chapters 1–46. Several of these proofs take mathematical facts as inputs. There are 56 further numbered arguments in Chapters 47–60 awaiting comparison. The unnumbered arguments also need review.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 266 numbered arguments with the formal statements in Chapters 1–46. Several of these proofs take mathematical facts as inputs. There are 56 further numbered arguments in Chapters 47–60 awaiting comparison. The unnumbered arguments also need review.
 
 The book proves the real fair-sign upper tail by Gaussian averaging and the lower tail by a recurrence for exact real moments. Both estimates hold on the same probability space. The companion also keeps a finite-average proof using an ordered field, an Archimedean property and the exponential laws.
 
@@ -17,7 +17,7 @@ tilted moment and integrability, multiply moments of independent rows,
 derive both rates by integration and obtain the two-sided tail bound. The
 final corollary applies it to a fixed unit vector and independent standard
 Gaussian vector rows. This supplies the one-direction estimate assumed by the
-earlier numerical certificates. The inline results 11.8–11.11 extend the estimate to arbitrary differences, aggregate the events, and prove both the logarithmic row budget and the existence of a good realization. The inline results 12.5–12.12 prove the quantitative quarter-net, norm capture, measurability of the uniform event, Gaussian estimate and sufficient row budget.
+earlier numerical certificates. The inline results 11.8–11.11 extend the estimate to arbitrary differences, aggregate the events, and prove both the logarithmic row budget and the existence of a good realization. The inline results 12.5–12.13 prove the quantitative quarter-net, norm capture, measurability of the uniform event, Gaussian estimate and sufficient row budget.
 
 | Item | What was checked | Assumptions and scope |
 | --- | --- | --- |
@@ -36,16 +36,22 @@ earlier numerical certificates. The inline results 11.8–11.11 extend the estim
 | 12.2 | The actual quadratic-form expansion, the cover argument and positive-factor absorption are checked. | Attainment and local bilinear estimates are inputs. |
 | 12.3 | The union estimate and exponential comparison imply risk at most 1/64 at 5287 rows. | The thirteen-dimensional net size and fixed-direction Gaussian estimate are inputs. |
 | 12.4 | The coefficient and confidence comparisons are checked. | The logarithm is increasing and has the power law on positive integers. |
-| 12.5–12.6 | Haar scaling and finite extension give the cardinality and cover. | Finite-dimensional real normed space and positive separation. |
-| 12.7–12.9 | The quadratic form captures the operator norm and exactly equals the sketch energy error. | Real finite-dimensional inner-product space. Norm capture uses the nonzero case. |
-| 12.10–12.12 | Measurability, simultaneous preservation and the logarithmic row budget. | The isometry is fixed before sampling. Gaussian rows are independent, and net events share the same draw. |
+| 12.5–12.7 | Haar scaling and finite extension give the cardinality and cover. | Finite-dimensional real normed space and positive separation. |
+| 12.8–12.10 | The quadratic form captures the operator norm and exactly equals the sketch energy error. | Real finite-dimensional inner-product space. Norm capture uses the nonzero case. |
+| 12.11–12.13 | Measurability, simultaneous preservation and the logarithmic row budget. | The isometry is fixed before sampling. Gaussian rows are independent, and net events share the same draw. |
 | 13.12–13.17 | Weighted sign laws, expectation recurrence and exact second and fourth moments. | Independent fair entries on a common real probability space. |
 | 13.18–13.22 | Negative tilt, lower tail and inclusive two-sided bound. | Unit input, independent rows, positive row count for the normalized two-sided event. |
 | 13.23–13.27 | Transfer of fixed-vector bounds to a subspace, sign row specialization and the 3316-row exercise. | The subspace is fixed before sampling. The net events share the same draw. |
 
 ## Chapter 14 · Mixing and the largest row
 
-Theorems 14.5–14.7 prove the scalar concentration and the simultaneous logarithmic bound on every row in the same draw of the diagonal. The proof uses a flat real matrix and unit columns. Theorems 14.8–14.13 give the almost sure sign support, preservation of the column Gram matrix, the deterministic row cap and total energy, and the exact coordinate example. The Walsh companion verifies the recursive transform and its arithmetic separately. The finite allocation uses [Mathlib’s real-valued measure of a finite union](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Measure/Real.lean).
+Theorems 14.5–14.7 prove the scalar concentration and the simultaneous logarithmic bound on every row in the same draw of the diagonal. The proof uses a flat real matrix and unit columns. Theorems 14.8–14.14 give the almost sure sign support, preservation of the column Gram matrix, the deterministic row cap and total energy, and the exact coordinate example. The Walsh companion verifies the recursive transform and its arithmetic separately. The finite allocation uses [Mathlib’s real-valued measure of a finite union](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Measure/Real.lean).
+
+## Chapter 15 · Two-stage sampling
+
+The uniform law is normalized counting measure. The fixed-frame proof checks the real scaling, the mean-one reading and both inclusive tails. The quarter-net argument compares all directions on the same row sample. The product-measure proof checks measurability of the sampled row tuple and the uniform failure event, and bounds every fiber over the good first-stage set. Choosing the smaller deterministic row budget gives the final failure bound γ+(1−γ)β. The sharpened half-net budget uses 128/49 times the logarithm and keeps the same sign draw for every test.
+
+The print profile uses a nine-inch page height at the established width and type sizes. The extra height accommodates the complete proof listings while retaining a 350-page edition.
 
 ## Applications in Chapters 23–45
 
@@ -66,18 +72,18 @@ The codes below preserve the earlier review labels. Each description distinguish
 | --- | --- | --- |
 | 11-A | Normalizing differences | Lemma 11.8 checks homogeneous energy scaling and the zero case. Theorem 11.9 checks the reversal of a difference and includes repeated locations. |
 | 11-B | Union of failures | Proposition 11.5 proves the finite union inequality for an arbitrary Mathlib measure. Locations.union also checks the indicator argument in the abstract probability-functional model. Locations.matched permits a separate joint lower bound within each pair. The bivariate gamma distribution is a research reading. |
-| 11-C | Pairwise guarantee | Theorem 11.9 and Corollaries 11.10–11.11 prove the simultaneous Gaussian estimate, sufficient row threshold and existence claim. Theorem 12.11 treats the corresponding uniform event over an entire fixed subspace. |
+| 11-C | Pairwise guarantee | Theorem 11.9 and Corollaries 11.10–11.11 prove the simultaneous Gaussian estimate, sufficient row threshold and existence claim. Theorem 12.12 treats the corresponding uniform event over an entire fixed subspace. |
 | 11-D | Query selection | Locations.neighbor allows an arbitrary query under a simultaneous event. For a single fixed query one can restrict the event to its candidates. A probability statement for query selection outside the file would require different assumptions. |
 | 11-E | Projection | Locations.linear, range_iff and orthogonal give a linear idempotent with the required perpendicular residual. The generators sum to the all-ones vector. The normalized map kills it. |
-| 12-A | Sphere packing | Propositions 12.5–12.6 prove the volume comparison and the terminating net construction. |
-| 12-B | Capturing a norm | Lemma 12.7 obtains a maximizing direction and proves the two cross-term estimates. |
-| 12-C | Gaussian embedding | Lemmas 12.8–12.10 identify the operator and prove measurability. Theorem 12.11 and Corollary 12.12 give the end-to-end probability and row budget. |
+| 12-A | Sphere packing | Propositions 12.5–12.7 prove the volume comparison and the terminating net construction. |
+| 12-B | Capturing a norm | Lemma 12.8 obtains a maximizing direction and proves the two cross-term estimates. |
+| 12-C | Gaussian embedding | Lemmas 12.9–12.11 identify the operator and prove measurability. Theorem 12.12 and Corollary 12.13 give the end-to-end probability and row budget. |
 | 13-A | Linear forms and the upper tail | Theorems 13.5–13.11 check the series bound, finite independence, Gaussian averaging by Tonelli, the row-product step and upper-tail optimization. |
 | 13-B | Lower tail | Theorems 13.12–13.22 connect the real moment recurrence to the same fair row law and give both tails. The finite companion alternative uses explicit exponential laws and an Archimedean ordered field. |
 | 13-D | Uniform sign embedding | Theorems 13.23–13.27 use a quarter-net and prove the 3316-row guarantee in the actual sign model. |
 | 13-C | Atomic thresholds | Binary.pair_law and twelve derive the exact masses at two adjacent integer thresholds. Binary.shifted_law and shifted_twelve handle the second input. The [histogram experiment](Experiment/lower_tail.py) provides an independent check. |
-| 14-A | Mixing | Walsh proves the recursion, energy, row action and sign law. Theorems 14.5–14.7 apply the linear concentration estimate to the common draw and bound all mixed row energies. Theorems 14.8–14.13 check the almost sure Gram identity and deterministic comparisons. |
-| 15-A | Conditional sampling | Walsh proves the near-pair constant and conditional counts. Deviation proves the chord, rates, independent tails and fixed-direction row application. The simultaneous subspace event still needs the net construction and a union argument. |
+| 14-A | Mixing | Walsh proves the recursion, energy, row action and sign law. Theorems 14.5–14.7 apply the linear concentration estimate to the common draw and bound all mixed row energies. Theorems 14.8–14.14 check the almost sure Gram identity and deterministic comparisons. |
+| 15-A | Conditional sampling | Walsh proves the near-pair constant and conditional counts. Deviation proves the chord, rates, independent tails and fixed-direction row application. The inline proof now derives the shared-sample subspace bound, the measurable product event and the deterministic minimum of the two pre-sampling budgets. |
 | 16-A | Sensitivity | The basis and its orthonormality are supplied. Sensitivity proves sharp coordinate bounds, monotonicity for nested ranges and the deletion criterion. |
 | 17-A | Two sampling laws | Sensitivity counts misses with and without replacement and derives the logarithmic sandwich from exponential laws with supplied log parameters. |
 | 18-A | Grouping and minimax sampling | Sensitivity supplies the Gram grouping law and the optimal finite distribution. The square roots used to rescale rows are inputs. |
@@ -87,7 +93,7 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 293 inline and 1277 public companion declarations.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 322 inline and 1277 public companion declarations.
 - The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
 - The print profile preserves the existing type sizes. It uses the line spacing recorded in the C26 renderer profile to fit the full proofs into the 350-page edition.
@@ -107,4 +113,4 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Outstanding work
 
-Review the other 56 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Close the Chapter 15 conditional sampling proof on a common probability space and review the remaining analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.
+Review the other 56 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Audit the leverage identities and comparisons in Chapter 16 and the remaining analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.

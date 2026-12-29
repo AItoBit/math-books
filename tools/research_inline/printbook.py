@@ -17,7 +17,8 @@ for name,where in [('Serif','artifacts/lora/Lora_400Regular'),('Title','artifact
     path=str(root/(where+'.ttf'))
     cm[name]=ReadFont(path).getBestCmap()
     pm.registerFont(TTFont(name,path))
-W,H=566.93,748.35
+W=566.93
+H=profile.get("page_height", 748.35)
 # Compact profiles use the same geometry for print links and text checks.
 compact = bool(profile) or code == "F25"
 long_book = compact or code == "F24"
@@ -137,7 +138,7 @@ def pages(title,blocks):
                 rows.append(('url',url,17))
         rows.append(('gap','',9 if kind!='head' else 5))
     # Aim for similar depths. Prefer breaks that keep a short theorem intact.
-    capacity=620
+    capacity=620+(H-748.35)
     cum=[0]
     for k,t,h in rows:cum.append(cum[-1]+h)
     n=max(1, math.ceil(cum[-1]/(capacity-14)))

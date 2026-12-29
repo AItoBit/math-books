@@ -2,7 +2,7 @@
 
 For each entry, open the numbered argument in [the book](../C26.lean). The second column names the inline theorem. In the third column, `Fit.plane` means `C26.Fit.plane` in [Fit.lean](C26Lab/Fit.lean). Names follow the same convention in every companion module.
 
-These 237 entries are a first comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The other 56 numbered arguments have inline proofs of specific statements and await this comparison. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
+These 266 entries are a first comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The other 56 numbered arguments have inline proofs of specific statements and await this comparison. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
 
 The scalar results use Lean's standard algebraic interfaces. For instance a statement quantified over an ordered field applies to real arithmetic given those instances. This project does not construct the real numbers. Running [verify.py](verify.py) checks both sets of names, the order of statements and arguments, and axiom dependencies. Mathematical correspondence requires reading the hypotheses and the conclusion.
 
@@ -66,16 +66,17 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 11.11 | `cfGaussianPairsExist` | Inline only | Exact. If every outcome failed, the failure event would have measure one, contradicting δ<1. |
 | 12.1 | `cfPacking` | `Nets.extend`, `Nets.packing` | The integer estimate is exact. The companion obtains a covering list by extending separated lists. Disjoint-ball volume comparison is an input of this companion result and is separately proved by 12.5. |
 | 12.2 | `cfAbsorb` | `Nets.split_error`, `Nets.absorb`, `Nets.capture`, `Nets.quarter` | A two-term expansion of the actual matrix form and a cover lead to the norm estimate. Attainment on a unit vector and two bilinear bounds are supplied. Existence of the extreme eigenvector is external. |
-| 12.3 | `cfAugmentedCount` | `Nets.row_count`, `Nets.response` | With at most nine to the thirteenth power tests, a common one-direction bound and exponential laws imply risk at most 1/64 with 5287 rows. The dimension and the single-direction law are inputs. Theorem 12.11 proves the Gaussian estimate over a whole fixed subspace. |
+| 12.3 | `cfAugmentedCount` | `Nets.row_count`, `Nets.response` | With at most nine to the thirteenth power tests, a common one-direction bound and exponential laws imply risk at most 1/64 with 5287 rows. The dimension and the single-direction law are inputs. Theorem 12.12 proves the Gaussian estimate over a whole fixed subspace. |
 | 12.4 | `cfNetChoice` | `Nets.tradeoff` | Compare both coefficients using monotonicity and the power rule for a logarithm on positive integers. Optimizing the proof imposes no necessity claim. |
 | 12.5 | `cfVolumePacking` | Inline only | Exact. Compare disjoint balls by additive Haar scaling and cancel the finite positive unit volume. |
-| 12.6 | `cfQuarterNet` | Inline only | Exact. A bounded extension process terminates and yields the radius-one-quarter cover, including the empty sphere. |
-| 12.7 | `cfQuarterCapture` | Inline only | Exact for self-adjoint operators on nonzero finite-dimensional real inner-product spaces. Compactness and the Rayleigh identity give the worst unit direction. |
-| 12.8 | `cfSubspaceSelfAdjoint` | Inline only | Exact. The adjoint fixes each real rank-one term and the identity, and commutes with the required linear operations. |
-| 12.9 | `cfSubspaceEnergy` | Inline only | Exact. Expand the adjoint rank-one sum to identify the quadratic error at every input. |
-| 12.10 | `cfSubspaceFailureMeasurable` | Inline only | Exact. Each fixed-vector failure set is open in the finite row product, and the random row tuple is measurable. |
-| 12.11 | `cfGaussianSubspace` | Inline only | Exact for fixed linear isometries and independent standard Gaussian rows. The finite net is chosen before sampling, and the same sketch is tested at every point. |
-| 12.12 | `cfGaussianSubspaceBudget` | Inline only | Exact. Exponentiating the dimension and confidence threshold gives the desired probability bound. |
+| 12.6 | `cfRadiusNet` | Inline only | Exact. At any positive radius the packing bound gives a finite insertion budget. The construction terminates at a cover. |
+| 12.7 | `cfQuarterNet` | Inline only | Exact. Substitute radius one quarter and the bound nine to the dimension in 12.6. |
+| 12.8 | `cfQuarterCapture` | Inline only | Exact for self-adjoint operators on nonzero finite-dimensional real inner-product spaces. Compactness and the Rayleigh identity give the worst unit direction. |
+| 12.9 | `cfSubspaceSelfAdjoint` | Inline only | Exact. The adjoint fixes each real rank-one term and the identity, and commutes with the required linear operations. |
+| 12.10 | `cfSubspaceEnergy` | Inline only | Exact. Expand the adjoint rank-one sum to identify the quadratic error at every input. |
+| 12.11 | `cfSubspaceFailureMeasurable` | Inline only | Exact. Each fixed-vector failure set is open in the finite row product, and the random row tuple is measurable. |
+| 12.12 | `cfGaussianSubspace` | Inline only | Exact for fixed linear isometries and independent standard Gaussian rows. The finite net is chosen before sampling, and the same sketch is tested at every point. |
+| 12.13 | `cfGaussianSubspaceBudget` | Inline only | Exact. Exponentiating the dimension and confidence threshold gives the desired probability bound. |
 | 13.1 | `cfCosh` | `Binary.even`, `Binary.coefficients` | The product of even factors equals two to the power k times the factorial of k. This proves the denominator comparison. The convergent series comparison and product bound appear in 13.7. |
 | 13.2 | `cfLowerTilt` | `Binary.optimum`, `Binary.quadratic_steps`, `Binary.quadratic`, `Binary.remainder`, `Binary.one_row`, `Binary.many_rows`, `Binary.lower_tail` | The minimum and equality case hold over an ordered field. For an Archimedean field with the four exponential laws, the proof also derives the one-sided probability bound for a finite rectangular array of independent fair signs. |
 | 13.3 | `cfMomentLoss` | `Binary.single`, `Binary.exact_rows`, `Binary.axis_tail`, `Binary.losses`, `Binary.pair_law`, `Binary.twelve`, `Binary.cutoff`, `Binary.shifted_law`, `Binary.shifted_twelve` | An axis can have any number of zeros on either side. The lower event is impossible, both analytic losses are strict at positive tilt, and the independent two-coordinate calculations give exact twelve-row threshold masses. |
@@ -113,13 +114,41 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 14.8 | `cfMixSignsSquare` | Inline only | Exact. Neither atom of the marginal law lies in the exceptional measurable event. |
 | 14.9 | `cfMixGram` | Inline only | Exact. Expand finite sums, use orthogonality of H and cancel the products of identical signs. |
 | 14.10 | `cfMixGramAE` | Inline only | Exact. The marginal support law and a finite intersection give an almost sure Gram identity. |
-| 14.11 | `cfMixRowCap` | Inline only | Exact. Apply W to its row and compare one squared coordinate with the full energy. |
-| 14.12 | `cfMixTotalEnergy` | Inline only | Exact. Sum the squared entries by column and use the unit-energy hypotheses. |
-| 14.13 | `cfMixCoordinateFlat` | Inline only | Exact. The embedding selects distinct coordinates. Their squared sign factors are one and the common entry square is 1/n. |
-| 15.1 | `cfLinearNet` | `Walsh.linear_net`, `Walsh.direction`, `Walsh.near_reading`, `Walsh.coarse`, `Walsh.tight_pair` | A supplied square root gives a row direction. Unit endpoints at distance at most one half improve the squared constant to 64/49 with an attaining rational pair. A net covering and uniform test threshold are inputs. |
-| 15.2 | `cfNormalization` | `Walsh.missing_factor`, `Walsh.sampling_bounds`, `Walsh.uniform_mean`, `Walsh.empirical_mean`, `Deviation.chord`, `Deviation.both_rates`, `Deviation.two_tails`, `Deviation.uniform_rows`, `Deviation.sketch_event` | Any nonempty list of draws may repeat indices. The correct and incorrect normalizations are specified by their squares. The single-draw mean uses an orthonormal matrix and uniform sampling. A conditional two-sided estimate for a fixed direction uses independent draws and the four exponential laws. |
-| 15.3 | `cfConditional` | `Walsh.conditional`, `Walsh.ceiling_gap`, `Walsh.attained` | Finite lists of equally weighted first outcomes and continuations. Count the actual failure table using a separate bound for each good first outcome. Check equality when each row exhausts its allowance. |
-| 15.4 | `cfTwoFailures` | `Walsh.hundredth`, `Walsh.exact_budget`, `Walsh.dense_cost` | The count bound with both risks at most one percent is attained on a square table. More rows raise the dense row-dependent cost at positive rank. No runtime estimate is claimed. |
+| 14.11 | `cfSampleFrameEnergy` | Inline only | Exact. For any coefficient vector, expansion and the column Gram identities preserve its squared length. |
+| 14.12 | `cfMixRowCap` | Inline only | Exact. Apply W to its row and compare one squared coordinate with the full energy. |
+| 14.13 | `cfMixTotalEnergy` | Inline only | Exact. Sum the squared entries by column and use the unit-energy hypotheses. |
+| 14.14 | `cfMixCoordinateFlat` | Inline only | Exact. The embedding selects distinct coordinates. Their squared sign factors are one and the common entry square is 1/n. |
+| 15.1 | `cfLinearNet` | `Walsh.linear_net`, `Walsh.direction`, `Walsh.near_reading`, `Walsh.coarse`, `Walsh.tight_pair` | Exact over the reals. The nonnegative half-radius comparison squares to the stated coarse factor. |
+| 15.2 | `cfNormalization` | `Walsh.missing_factor`, `Walsh.sampling_bounds`, `Walsh.uniform_mean`, `Walsh.empirical_mean`, `Deviation.chord`, `Deviation.both_rates`, `Deviation.two_tails`, `Deviation.uniform_rows`, `Deviation.sketch_event` | Exact for every positive sample count and every choice of indices. The two real scaling factors give energies one and one quarter. |
+| 15.3 | `cfConditional` | `Walsh.conditional`, `Walsh.ceiling_gap`, `Walsh.attained` | Exact. Split actual finite sets of failures by first-stage label. The unrestricted fibers have at most t elements. |
+| 15.4 | `cfTwoFailures` | `Walsh.hundredth`, `Walsh.exact_budget`, `Walsh.dense_cost` | Exact for the probabilities in the exercise. The factorization discussion concerns the number of rows. |
+| 15.5 | `cfSampleMaximumNormalizedRow` | Inline only | Exact given column orthonormality. A maximizing row exists for n positive, and the total energy and cap bound it. |
+| 15.6 | `cfHalfNet` | Inline only | Exact. Specialize 12.6 to radius one half and the resulting packing bound. |
+| 15.7 | `cfSampleUnitInner` | Inline only | Exact. Expand the squared distance between two unit vectors. |
+| 15.8 | `cfSampleHalfCapture` | Inline only | Exact for nonzero rows and any supplied half-net. Normalize, choose a nearby unit point, and square the comparison. |
+| 15.9 | `cfSampleHalfCaptureSharp` | Inline only | Exact. The two real coordinate vectors attain equality at distance one half. |
+| 15.10 | `cfSampleMixedRowsHalfnet` | Inline only | Exact. Fix a half-net, test each mixed row against its points, and use the shared-draw finite union bound. |
+| 15.11 | `cfSampleUniformAverage` | Inline only | Exact. The uniform law is normalized counting measure and integration gives the finite average. |
+| 15.12 | `cfSampleNormalizedSampleEnergy` | Inline only | Exact for arbitrary nonnegative integer dimensions. Squaring the actual normalization gives the arithmetic mean of the scaled energies. |
+| 15.13 | `cfSampleChord` | Inline only | Exact. Convexity at zero and s bounds the exponential at a reading between zero and B. |
+| 15.14 | `cfSampleBoundedMgf` | Inline only | Exact under the stated boundedness and mean-one assumptions. The comparison controls integrability as well as the moment. |
+| 15.15 | `cfSampleBoundedSumMgf` | Inline only | Exact. Independence factors the exponential moment at the same shared tilt. |
+| 15.16 | `cfSampleLogTilt` | Inline only | Exact. The tangent inequality of the exponential at the logarithmic tilt gives optimality, with equality at that tilt. |
+| 15.17 | `cfSampleLogOnePlusLower` | Inline only | Exact. Apply the logarithm bound at the reciprocal of one plus the argument. |
+| 15.18 | `cfSampleLogRateDeriv` | Inline only | Exact on d greater than minus one. The derivative uses the chain and product rules. |
+| 15.19 | `cfSampleSquareQuarterDeriv` | Inline only | Exact on the real line by the power rule. |
+| 15.20 | `cfSampleLogUpperRate` | Inline only | Exact on the closed interval from zero to one. The mean value theorem compares the upper rate with the quadratic. |
+| 15.21 | `cfSampleLogLowerRate` | Inline only | Exact on the half-open interval from zero to one. The mean value theorem compares the lower rate with the quadratic. |
+| 15.22 | `cfSampleTiltPolynomial` | Inline only | Exact. Cubing the tangent bound and checking the nonnegative polynomial gives the fixed-tilt estimate. |
+| 15.23 | `cfSampleTiltRate` | Inline only | Exact. Substitute the polynomial bound and collect the remaining terms. |
+| 15.24 | `cfSampleBoundedSumTails` | Inline only | Exact. Both inclusive tails apply on the space of independent bounded readings with mean one. |
+| 15.25 | `cfSampleFixedSamplingTails` | Inline only | Exact for uniform reads of a fixed orthonormal-column frame. The arithmetic mean has the same energy as the stated sketch. |
+| 15.26 | `cfSampleFixedSamplingUniform` | Inline only | Exact. The quarter-net transfer uses the same row sample for all directions and bounds strict relative failure. |
+| 15.27 | `cfSampleLogBudget` | Inline only | Exact. Exponentiate the logarithmic threshold and cancel the positive factors. |
+| 15.28 | `cfSampleCombinedBudget` | Inline only | Exact. Integrate fiber measures on the product, using the conditional bound only on the measurable good set. |
+| 15.29 | `cfSampleSampleAfterMixing` | Inline only | Exact. Construct the measurable joint event, apply the conditional bound to its fibers, and account for the null Gram exception. |
+| 15.30 | `cfSampleSignedMixingAndSamplingBest` | Inline only | Exact under the flat real orthogonal mixing model and independent uniform sampling. The deterministic minimum chooses the row budget before randomization. |
+| 15.31 | `cfSampleAttainCount` | Inline only | Exact. Count the actual failure fibers on the 100 by 100 table. |
 | 16.1 | `rsPlane` | `Sensitivity.plane`, `Sensitivity.cauchy`, `Sensitivity.visible`, `Sensitivity.witness`, `Sensitivity.optimal`, `Sensitivity.nested`, `Sensitivity.units` | The cleared identity extends to a field. For an orthonormal basis the row score is the least nonnegative coordinate bound. A larger range increases it weakly. Right composition by an onto map preserves it given bases for both ranges. |
 | 16.2 | `rsRareRow` | `Sensitivity.regions`, `Sensitivity.rare` | For two regions the fitted entries are a times x and m copies of y. Both optimal fractions have explicit witnesses when a is nonzero and m is positive. The numerical probabilities and their strict comparison are exact. |
 | 16.3 | `rsDeletion` | `Sensitivity.determinant`, `Sensitivity.diagonal`, `Sensitivity.diagonal_sum`, `Sensitivity.cap`, `Sensitivity.drops_iff` | The determinant calculation extends to fields. Deleting a row of a supplied orthonormal basis hides a nonzero coefficient exactly when that row has score one. |

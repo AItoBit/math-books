@@ -1690,37 +1690,35 @@ theorem cfVolumePacking (s : Finset E) (ρ : ℝ) (hρ : 0 < ρ)
       exact add_comm _ _
 
 /-!
-**Proposition 12.6 · A quarter-net of controlled size.** The unit sphere of an r-dimensional real normed space has a finite subset s of size at most 9ʳ such that every unit vector is within distance 1/4 of some point of s.
+**Proposition 12.6 · Build a net at a prescribed radius.** In a finite-dimensional real normed space of dimension r, let ρ>0 and let the integer N be at least (1+2/ρ)ʳ. There is a finite set of at most N unit vectors within distance ρ of every unit vector.
 
-**Proof.** Begin with the empty set. Whenever an uncovered unit vector exists, add it. Its distance from each current point exceeds 1/4, so the enlarged set is separated and the point is new. The packing proposition bounds every intermediate size by N=9ʳ. Start with N+1 opportunities to add a point, maintaining |s| plus the opportunities remaining greater than N. Each addition increases the first summand by one and decreases the second by one. Reaching zero opportunities without covering would force |s|>N, a contradiction. The set at termination is a covering with the required cardinality. In the zero-dimensional case the unit sphere is empty and the empty set already covers it. □
+**Proof.** Start with the empty set. If some unit vector is uncovered, insert it. Its distance from every existing point exceeds ρ, so it is new and the separation condition persists. Proposition 12.5 bounds the size of every intermediate set by N. Start with N+1 insertion opportunities and keep the size plus the remaining opportunities greater than N. Each insertion preserves this sum. Exhausting the opportunities would exceed the size bound, so the process stops at a cover. The empty sphere is covered immediately.
 -/
 
-theorem cfQuarterNet :
-    ∃ s : Finset E, s.card ≤ 9 ^ finrank ℝ E ∧
+theorem cfRadiusNet (ρ : ℝ) (hρ : 0 < ρ) (N : ℕ)
+    (size : (1 + 2/ρ)^finrank ℝ E ≤ (N : ℝ)) :
+    ∃ s : Finset E, s.card ≤ N ∧
       (∀ x ∈ s, ‖x‖ = 1) ∧
-      ∀ x : E, ‖x‖ = 1 → ∃ y ∈ s, dist x y ≤ 1/4 := by
+      ∀ x : E, ‖x‖ = 1 → ∃ y ∈ s, dist x y ≤ ρ := by
   classical
-  let N := 9 ^ finrank ℝ E
   let onSphere := fun s : Finset E => ∀ x ∈ s, ‖x‖ = (1:ℝ)
   let apart := fun s : Finset E =>
-    (s : Set E).Pairwise fun x y => (1/4:ℝ) < dist x y
+    (s : Set E).Pairwise fun x y => ρ < dist x y
   have cap (s : Finset E) (hs : onSphere s) (ha : apart s) :
       s.card ≤ N := by
-    have h := cfVolumePacking s (1/4) (by norm_num) hs ha
-    have ratio : (1 + 2/(1/4:ℝ)) = 9 := by norm_num
-    rw [ratio] at h
+    have h := (C26.cfVolumePacking s ρ hρ hs ha).trans size
     exact_mod_cast h
   have extend (fuel : ℕ) :
       ∀ s : Finset E, onSphere s → apart s → N < s.card + fuel →
         ∃ t : Finset E, t.card ≤ N ∧ onSphere t ∧
-          ∀ x : E, ‖x‖ = 1 → ∃ y ∈ t, dist x y ≤ 1/4 := by
+          ∀ x : E, ‖x‖ = 1 → ∃ y ∈ t, dist x y ≤ ρ := by
     induction fuel with
     | zero =>
       intro s hs ha h
       exact ((by simpa using h : N < s.card).not_ge (cap s hs ha)).elim
     | succ fuel ih =>
       intro s hs ha room
-      by_cases covers : ∀ x : E, ‖x‖ = 1 → ∃ y ∈ s, dist x y ≤ 1/4
+      by_cases covers : ∀ x : E, ‖x‖ = 1 → ∃ y ∈ s, dist x y ≤ ρ
       · exact ⟨s, cap s hs ha, hs, covers⟩
       · push Not at covers
         obtain ⟨x, hx, distance⟩ := covers
@@ -1728,7 +1726,7 @@ theorem cfQuarterNet :
           intro mem
           have bad := distance x mem
           rw [dist_self] at bad
-          norm_num at bad
+          exact (not_lt_of_ge hρ.le) bad
         have largerSphere : onSphere (insert x s) := by
           intro y hy
           rcases Finset.mem_insert.mp hy with rfl | hy
@@ -1754,6 +1752,19 @@ theorem cfQuarterNet :
         omega
   exact extend (N+1) ∅ (by simp [onSphere]) (by simp [apart]) (by simp)
 
+/-!
+**Corollary 12.7 · The quarter-net.** A sphere of dimension parameter r as in Proposition 12.6 has a quarter-net of at most 9ʳ points.
+
+**Proof.** Take ρ=1/4 and N=9ʳ in Proposition 12.6. The packing factor 1+2/ρ is exactly nine.
+-/
+
+theorem cfQuarterNet :
+    ∃ s : Finset E, s.card ≤ 9 ^ finrank ℝ E ∧
+      (∀ x ∈ s, ‖x‖ = 1) ∧
+      ∀ x : E, ‖x‖ = 1 → ∃ y ∈ s, dist x y ≤ 1/4 := by
+  apply cfRadiusNet (1/4) (by norm_num)
+  norm_num
+
 end
 
 /-!
@@ -1771,7 +1782,7 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F]
 
 /-!
-**Lemma 12.7 · Quarter-net controls the operator norm.** In a nonzero finite-dimensional real inner-product space let T be self-adjoint. If |q(y)|≤a for each point y of a quarter-net on the unit sphere, then ‖T‖≤2a.
+**Lemma 12.8 · Quarter-net controls the operator norm.** In a nonzero finite-dimensional real inner-product space let T be self-adjoint. If |q(y)|≤a for each point y of a quarter-net on the unit sphere, then ‖T‖≤2a.
 
 **Proof.** Continuity of q and compactness of the nonempty unit sphere give a unit x at which |q| attains its maximum. The Rayleigh quotient identity gives ‖T‖≤|q(x)|. In that identity nonzero inputs may be normalized because the numerator and the squared norm scale by the same factor, and the zero input gives no larger value. Let y be a net point with ‖x−y‖≤1/4. Expanding once in each argument gives q(x)=q(y)+⟨T(x−y),x⟩+⟨Ty,x−y⟩. Cauchy–Schwarz bounds the absolute value of each added term by ‖T‖/4 because x and y both have norm one. We find ‖T‖≤a+‖T‖/2. Subtract the final term and multiply by two. □
 -/
@@ -1852,7 +1863,7 @@ noncomputable def cfSubspaceError
   (m:ℝ)⁻¹ • (∑ i, rankOne ℝ (a i) (a i)) - ContinuousLinearMap.id ℝ F
 
 /-!
-**Lemma 12.8 · Self-adjointness of the error operator.** For any realized rows and a linear isometry Q, the operator T defined above is self-adjoint.
+**Lemma 12.9 · Self-adjointness of the error operator.** For any realized rows and a linear isometry Q, the operator T defined above is self-adjoint.
 
 **Proof.** The inner product of (a⊗a)v against w equals ⟨a,v⟩⟨a,w⟩, which is symmetric in v and w. It follows that each rank-one operator equals its adjoint. Taking adjoints commutes with real scalar multiplication, finite sums and differences, and the identity is its own adjoint. Apply these rules to the definition of T. □
 -/
@@ -1866,7 +1877,7 @@ theorem cfSubspaceSelfAdjoint (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
   exact ContinuousLinearMap.adjoint_id
 
 /-!
-**Lemma 12.9 · Quadratic form of the error operator.** For every v in F, ⟨Tv,v⟩=E(Qv)−‖v‖².
+**Lemma 12.10 · Quadratic form of the error operator.** For every v in F, ⟨Tv,v⟩=E(Qv)−‖v‖².
 
 **Proof.** Expand the finite sum in T and distribute the inner product over it. Each rank-one term contributes ⟨aᵢ,v⟩². The adjoint identity and symmetry of the real inner product turn this into ⟨Qv,gᵢ⟩². Dividing the sum by m gives E(Qv), and the identity subtracts ⟨v,v⟩=‖v‖². □
 -/
@@ -1894,7 +1905,7 @@ section
 omit [FiniteDimensional ℝ F]
 
 /-!
-**Lemma 12.10 · Measurability of uniform failure.** If every row is measurable, the event that some v in F has |E(Qv)−‖v‖²|>ε‖v‖² is measurable.
+**Lemma 12.11 · Measurability of uniform failure.** If every row is measurable, the event that some v in F has |E(Qv)−‖v‖²|>ε‖v‖² is measurable.
 
 **Proof.** For a fixed v, treat the tuple of rows as a variable in the finite product of Euclidean spaces. The absolute error is continuous in that tuple because the row inner products, squares, finite sum and absolute value are continuous. The strict failure inequality defines an open set for each v. The union over all v is open, including when the union is uncountable. The random tuple of rows is measurable by coordinate measurability, so the inverse image of the open union is measurable. □
 -/
@@ -1926,7 +1937,7 @@ end
 set_option maxHeartbeats 800000
 
 /-!
-**Theorem 12.11 · One draw for the whole subspace.** Let m>0 and 0<ε<1. Under the measurable independent standard Gaussian row model of Chapter 11, the probability of any v∈F for which |E(Qv)−‖v‖²|>ε‖v‖² is at most 2·9ʳ exp(−mε²/32).
+**Theorem 12.12 · One draw for the whole subspace.** Let m>0 and 0<ε<1. Under the measurable independent standard Gaussian row model of Chapter 11, the probability of any v∈F for which |E(Qv)−‖v‖²|>ε‖v‖² is at most 2·9ʳ exp(−mε²/32).
 
 **Proof.** For the zero space the failure event is empty. Otherwise fix the quarter-net before the draw. Apply Lemma 11.8 with tolerance ε/2 to Qy for each net point y. Each Qy has norm one by isometry, and the per-point failure probability is at most 2 exp(−mε²/32). If no net point fails, the operator just constructed has |⟨Ty,y⟩|≤ε/2 on the net. The capture lemma bounds its norm by ε. Now |E(Qv)−‖v‖²|=|⟨Tv,v⟩|≤‖Tv‖‖v‖≤ε‖v‖² for every v. The whole-subspace failure event is thus contained in the union of net failures. Apply the finite union bound on the shared draw and use the size bound of the net. □
 -/
@@ -2000,9 +2011,9 @@ theorem cfGaussianSubspace {μ : Measure Ω} (hm : 0 < m)
     _ = _ := by dsimp [p]; ac_rfl
 
 /-!
-**Corollary 12.12 · A sufficient row threshold for a subspace.** Under Theorem 12.11, let δ>0. If mε²/32 ≥ r log 9 + log(2/δ), the probability of uniform failure is at most δ. For a confidence statement take δ<1.
+**Corollary 12.13 · A sufficient row threshold for a subspace.** Under Theorem 12.12, let δ>0. If mε²/32 ≥ r log 9 + log(2/δ), the probability of uniform failure is at most δ. For a confidence statement take δ<1.
 
-**Proof.** Put t=mε²/32. Exponentiate the row inequality. The exponential turns the sum into a product, gives 9ʳ from r log 9 and gives 2/δ from its logarithm since δ>0. Thus 9ʳ(2/δ)≤exp(t). Multiply by δ exp(−t). The right side becomes δ and the left side is the bound of Theorem 12.11. □
+**Proof.** Put t=mε²/32. Exponentiate the row inequality. The exponential turns the sum into a product, gives 9ʳ from r log 9 and gives 2/δ from its logarithm since δ>0. Thus 9ʳ(2/δ)≤exp(t). Multiply by δ exp(−t). The right side becomes δ and the left side is the bound of Theorem 12.12. □
 -/
 
 theorem cfGaussianSubspaceBudget {μ : Measure Ω} (hm : 0 < m)
@@ -3049,7 +3060,7 @@ theorem cfSignUnitVector {m n : ℕ} (hm : 0 < m)
 /-!
 **Theorem 13.25 · A fair-sign embedding of a fixed subspace.** In the preceding fair-sign model, fix an r-dimensional subspace before the draw. For m>0 and 0<ε<1, the chance that some vector violates the closed relative energy band at tolerance ε is at most 2·9ʳ exp(−mε²/32).
 
-**Proof.** Take a linear isometry Q from an r-dimensional inner-product space onto the chosen subspace. Apply the fixed-direction lemma with ε/2 to each ambient direction used by the quarter-net transfer. Its rate becomes mε²/32. The transfer multiplies the fixed-vector bound by 9ʳ. The uniform event is measurable by Lemma 12.10, since the finite tuple of sign entries in each row is measurable. □
+**Proof.** Take a linear isometry Q from an r-dimensional inner-product space onto the chosen subspace. Apply the fixed-direction lemma with ε/2 to each ambient direction used by the quarter-net transfer. Its rate becomes mε²/32. The transfer multiplies the fixed-vector bound by 9ʳ. The uniform event is measurable by Lemma 12.11, since the finite tuple of sign entries in each row is measurable. □
 -/
 
 theorem cfSignEmbedding {m n : ℕ} (hm : 0 < m)
@@ -3246,7 +3257,7 @@ theorem cfMixedRow (xs : List Nat) (B r : Nat)
 /-!
 ## What limits a row?
 
-Since W still has orthonormal columns, every row has squared length at most one. Proposition 14.11 proves the cap by applying the matrix to the transpose of the row. The sum of the squared row lengths is r, obtained by summing the unit column energies. Their average is r/n. For any chosen failure level γ the preceding argument controls the worst row by a logarithmic multiple of that average, capped by one. A large dimension or very small γ may make the deterministic cap more informative.
+Since W still has orthonormal columns, every row has squared length at most one. Proposition 14.12 proves the cap by applying the matrix to the transpose of the row. The sum of the squared row lengths is r, obtained by summing the unit column energies. Their average is r/n. For any chosen failure level γ the preceding argument controls the worst row by a logarithmic multiple of that average, capped by one. A large dimension or very small γ may make the deterministic cap more informative.
 
 **Exercise 14.4 · An exactly flat family.** Take a subspace generated by r distinct coordinate axes. Compute every row energy of HₙDQ exactly for this Q, and compare with the all-ones input in the absence of D.
 
@@ -3514,7 +3525,46 @@ theorem cfMixGramAE {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   exact cfMixGram H Q (fun k => S k ω) sign orth a b
 
 /-!
-**Proposition 14.11 · A deterministic cap.** Every row of a real matrix with orthonormal columns has squared length at most one.
+**Lemma 14.11 · The sum of squared readings.** If W has orthonormal columns, the sum of the squares of its readings on any real vector v equals the sum of the squares of the coordinates of v.
+
+**Proof.** Expand the square of each row reading and sum first over the rows. The coefficient of vₐvᵦ is the inner product of columns a and b, which is zero for distinct columns and one for identical columns. Only the squared coordinates remain.
+-/
+
+theorem cfSampleFrameEnergy {n r : ℕ} (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b : Fin r, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (v : Fin r → ℝ) :
+    ∑ i, (∑ j, W i j * v j)^2 = ∑ j, (v j)^2 := by
+  classical
+  calc
+    _ = ∑ k : Fin n, ∑ a : Fin r, ∑ b : Fin r,
+        (v a * v b) * (W k a * W k b) := by
+      apply Finset.sum_congr rfl
+      intro k _
+      rw [sq, Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun b _ => by ring
+    _ = ∑ a : Fin r, ∑ b : Fin r, (v a * v b) *
+        (if a = b then 1 else 0) := by
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro b _
+      rw [← Finset.mul_sum, orth a b]
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Finset.sum_eq_single a]
+      · simp [sq]
+      · intro b _ hb
+        simp [Ne.symm hb]
+      · simp
+
+/-!
+**Proposition 14.12 · A deterministic cap.** Every row of a real matrix with orthonormal columns has squared length at most one.
 
 **Proof.** Let v be row i of W and let E be its squared length. Put p=Wv. Expand the squared length of p and first sum over output coordinates. The resulting inner products of columns of W are zero off the diagonal and one on it, so the squared length of p equals E. But pᵢ=E and its square is one nonnegative term of the full squared length. Hence E²≤E. If E>1 then E(E−1)>0, a contradiction. □
 -/
@@ -3527,34 +3577,7 @@ theorem cfMixRowCap (W : Fin n → Fin r → ℝ)
   let E := ∑ j : Fin r, (v j)^2
   let p := fun k : Fin n => ∑ a : Fin r, v a * W k a
   have p_energy : ∑ k, (p k)^2 = E := by
-    calc
-      _ = ∑ k : Fin n, ∑ a : Fin r, ∑ b : Fin r,
-          (v a * v b) * (W k a * W k b) := by
-        apply Finset.sum_congr rfl
-        intro k _
-        dsimp [p]
-        rw [sq, Finset.sum_mul]
-        apply Finset.sum_congr rfl
-        intro a _
-        rw [Finset.mul_sum]
-        exact Finset.sum_congr rfl fun b _ => by ring
-      _ = ∑ a : Fin r, ∑ b : Fin r, (v a * v b) *
-          (if a = b then 1 else 0) := by
-        rw [Finset.sum_comm]
-        apply Finset.sum_congr rfl
-        intro a _
-        rw [Finset.sum_comm]
-        apply Finset.sum_congr rfl
-        intro b _
-        rw [← Finset.mul_sum, orth a b]
-      _ = E := by
-        apply Finset.sum_congr rfl
-        intro a _
-        rw [Finset.sum_eq_single a]
-        · simp [sq]
-        · intro b _ hb
-          simp [Ne.symm hb]
-        · simp
+    simpa only [p, E, mul_comm] using cfSampleFrameEnergy W orth v
   have self : p i = E :=
     Finset.sum_congr rfl (fun j _ => by simp [sq, v])
   have hsquare : E^2 ≤ E := by
@@ -3571,7 +3594,7 @@ theorem cfMixRowCap (W : Fin n → Fin r → ℝ)
   nlinarith
 
 /-!
-**Corollary 14.12 · How much energy is available.** If W has r unit columns, the sum of the squared lengths of its rows is r.
+**Corollary 14.13 · How much energy is available.** If W has r unit columns, the sum of the squared lengths of its rows is r.
 
 **Proof.** The total of the same finite array of squared entries can be summed by column. Every column contributes one. □
 -/
@@ -3584,7 +3607,7 @@ theorem cfMixTotalEnergy (W : Fin n → Fin r → ℝ)
   simp
 
 /-!
-**Proposition 14.13 · Coordinate columns have constant row energy.** Let H have order n and every entry square 1/n. Select r distinct coordinate columns and multiply each selected column by a sign with square one. For every row the squared length is r/n.
+**Proposition 14.14 · Coordinate columns have constant row energy.** Let H have order n and every entry square 1/n. Select r distinct coordinate columns and multiply each selected column by a sign with square one. For every row the squared length is r/n.
 
 **Proof.** Each selected entry has square 1/n, since its sign disappears under squaring. Sum these r identical terms. □
 -/
@@ -3605,121 +3628,1157 @@ end
 /-!
 # 15. A complete transform followed by a short read
 
-We have paid for the full transform HₙD. To produce a short sketch, select m rows of this transform independently and uniformly with replacement. Keep repeated rows as repeated observations. Multiply every selected row by √(n/m). The resulting linear map S is one version of the subsampled randomized Hadamard transform. The sampling convention matters when comparing theorems. A result for a uniform subset of m distinct indices has different dependencies between draws.
+After HₙD mixes the columns of Q, choose m rows independently and uniformly with replacement. Repeated rows are repeated observations. Scale each selected row by √(n/m). This is the version of the subsampled randomized Hadamard transform used here. The choice with replacement specifies which variables are independent.
 
-## Control the largest mixed coordinate
+Write W=HₙDQ, and write wᵢ for the transpose of its i-th row. Chapter 14 shows that W has orthonormal columns almost surely. We will bound the largest row before sampling. We will then hold W fixed for the conditional probability estimate and put the two stages together.
 
-Let W = HₙDQ as before, where Q has r orthonormal columns and r is positive. Condition on the mixing. For each index write wᵢ for the transpose of row i of W and put B = n maxᵢ ‖wᵢ‖². We know r ≤ B ≤ n. Chapter 14 gives, with probability at least 1−γ,
+## Two elementary checks
+-/
 
-B ≤ 2r log(2nr/γ).
-
-There is a second bound useful when both r and n are large. For each row test its inner product against all members of a net of radius one half on the unit sphere in r dimensions. Such a net of size at most 5ʳ exists by the packing argument of Chapter 12, valid for any positive radius in this construction. A nonzero row has a unit direction along itself. Moving to a nearby net point changes the inner product by at most half the row norm. Some net point therefore has absolute inner product at least half that norm. This time the object being tested is a linear functional, so a net radius of one half is sufficient. For a quadratic form the two endpoint errors in Chapter 12 would consume the entire estimate.
-
-For each fixed net point y, Qy has norm one. Hence √n times the inner product of wᵢ and y has the signed sum law of Chapter 13. Applying the tail bound at threshold √(2 log(2n5ʳ/γ)) and summing over all rows and net points gives, with probability at least 1−γ,
-
-B ≤ 8 log(2n5ʳ/γ).
-
-Either of the two sufficient budgets can be chosen in advance by comparing their deterministic numerical values. If one wants both estimates justified on the same event by a direct union bound, use a separate portion of the failure budget for each. For a power of two input length this calculation uses no padding. Otherwise append zero rows to the data up to the next power of two and use the padded length in the transform and its scaling. Zero padding preserves all original norms and inner products.
-
-**Lemma 15.1 · A linear functional on a coarse net.** Let u be the maximum reading of a linear functional on the unit sphere and v an absolute net reading. If u is nonnegative and u−v ≤ u/2, then u² ≤ 4v².
+/-!
+**Lemma 15.1 · A linear functional on a coarse net.** Suppose u,v are nonnegative reals and u−v≤u/2. Then u²≤4v². For a row reading, u is the row norm and v is the absolute reading in the chosen nearby direction.
 
 **Proof.** The supplied estimate gives u ≤ 2v. Square the inequality on nonnegative numbers. In the application u is the row length and v comes from the unit vector approximating its direction.
 -/
 
-theorem cfLinearNet (u v : Nat) (h : 2*u ≤ 2*v+u) :
+theorem cfLinearNet (u v : ℝ) (hu : 0 ≤ u) (h : u-v ≤ u/2) :
     u^2 ≤ 4*v^2 := by
-  have k := Nat.pow_le_pow_left (show u ≤ 2*v by omega) 2
-  rw [Nat.mul_pow] at k
-  exact k
+  have hle : u ≤ 2*v := by linarith
+  have hsq := (sq_le_sq₀ hu (hu.trans hle)).2 hle
+  nlinarith
 
 /-!
-## A closer look at the unit sphere
+**Exercise 15.2 · Catch a missing factor.** Let W have one column with four entries all equal to 1/2. For a positive number m of reads with replacement, compute the squared sketch norm on the unit coefficient 1, first with √(4/m) and then with √(1/m).
 
-A half-radius net on the sphere actually gives a better constant. The estimate by displacement uses the length of the error vector and forgets where its endpoints lie. Write the nonzero row as w = ax with a positive and x a unit vector. Choose a unit net point y within distance one half of x. Expanding the squared distance gives
-
-2−2⟨x,y⟩ ≤ 1/4.
-
-Thus ⟨w,y⟩ is at least 7a/8. If every tested direction satisfies n⟨w,y⟩² ≤ T, we obtain 49na² ≤ 64T. With the same test count and failure allocation as before, the coefficient eight in the second bound for B can be replaced by 128/49.
-
-How much more can one learn from just these two unit vectors? In five dimensions take x to be the first coordinate vector and y equal to (7,3,2,1,1)/8. The numerator has squared length 64. Subtracting eight times x changes that squared length to sixteen. This pair attains the distance cutoff and has inner product exactly seven eighths. It shows sharpness for one pair. The other points of a particular net might give a stronger reading.
-
-## The conditional sampling argument
-
-Fix the entire mixed matrix W. For a unit vector z, draw a uniform index I and let Y be n times the square of the inner product of wᵢ with z at i equal to I. Then 0 ≤ Y ≤ B by Cauchy–Schwarz and E Y = ‖Wz‖² = 1. The average of m independent copies of Y is exactly ‖SQz‖². The scale √(n/m) is responsible for this normalization.
-
-For any real s and 0 ≤ y ≤ B, convexity of the exponential bounds exp(sy/B) by the chord through the values at y equal to zero and B. Taking expectations gives
-
-E exp(sY/B) ≤ 1+(exp(s)−1)/B ≤ exp((exp(s)−1)/B).
-
-For a deviation a in (0,1), exponential Markov as in Chapter 10 applied to m independent draws gives an upper-tail bound with exponent −m/B times
-
-(1+a) log(1+a) − a,
-
-using s = log(1+a). For the lower tail take s = log(1−a) and the positive expression becomes
-
-(1−a) log(1−a) + a.
-
-The first expression has derivative log(1+a), which dominates a/2 by integrating 1/(1+t) from zero to a. The derivative of the second is −log(1−a), which dominates a. Both expressions vanish at zero. Integrating the derivative bounds gives at least a²/4 in either case. Thus either tail is at most exp(−ma²/(4B)). Independence was needed here only for the row draws conditional on W.
-
-## An algebraic route to the same exponent
-
-There is a way to check the constants without differentiating a logarithm. Write d for either a or −a. We shall use the tilt s = d/2 for both tails. The tangent bound for the exponential at −d/6 gives
-
-exp(−d/2) ≥ (1−d/6)³.
-
-Multiply the right side by 1+d/2+d²/4 and subtract one. The difference equals
-
-d²(11+47u+13u²+u³)/864, where u = 1−d.
-
-Every term is nonnegative. Thus exp(d/2) ≤ 1+d/2+d²/4. It follows that s(1+d)−(exp(s)−1) ≥ d²/4 at the chosen tilt. To check the logarithmic choice as well, place a tangent to the exponential at the point t where exp(t) = 1+d. Evaluating that tangent at s gives exp(s) ≥ (1+d)(1+s−t). Rearranging shows that t gives at least the same exponent.
-
-For the direct proof, multiply the one-draw exponential estimate by exp(−s(1+d)/B). The resulting expectation for the centered draw Y−(1+d) is at most exp(−d²/(4B)). Independent repetitions multiply this bound. On the corresponding bad side of the threshold the tilted exponential of the centered sum is at least one. Adding the two bounds gives the stated two-sided estimate.
-
-**Exercise 15.2 · Catch a missing factor.** Let W have one column of length one with all four entries equal to one half. Draw any m positive rows with replacement. Compare the true sketch energy to the result of using the normalization 1/√m without the numerator √n.
-
-**Solution.** Every sampled value squared is one quarter before scaling. The desired normalization gives m times 4/m times one quarter, equal to one. Omitting the numerator leaves one quarter. The same deterministic error persists for arbitrarily many reads. The cleared energy equations use a common denominator of 4m.
+**Solution.** Each reading is 1/2 regardless of its index. With scale √(c/m) its square is c/(4m). Summing m copies gives c/4. The two norms squared are therefore one and one quarter.
 -/
 
-theorem cfNormalization (m : Nat) (h : 0 < m) :
-    m*4 = 4*m ∧ m*1 < 4*m ∧ 4*(m*1) = 4*m := by
-  omega
+theorem cfNormalization {m : ℕ} (hm : 0 < m) (pick : Fin m → Fin 4) :
+    let row : Fin 4 → ℝ := fun _ => 1/2
+    (∑ k, (Real.sqrt (4/(m:ℝ)) * row (pick k))^2) = 1 ∧
+    (∑ k, (Real.sqrt (1/(m:ℝ)) * row (pick k))^2) = 1/4 := by
+  have mh : 0 < (m:ℝ) := by exact_mod_cast hm
+  have constant (c : ℝ) (hc : 0 ≤ c) :
+      (∑ _k : Fin m, (Real.sqrt (c/(m:ℝ)) * (1/2))^2) = c/4 := by
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul, mul_pow, Real.sq_sqrt (div_nonneg hc mh.le)]
+    field_simp
+    ring
+  exact ⟨by simpa using constant 4 (by norm_num), constant 1 (by
+    norm_num)⟩
 
 /-!
-## Put the two randomness budgets together
+**Proposition 15.3 · A conditional count.** Among q first-stage labels and t continuations per label, suppose h first-stage labels are bad. For each remaining label at most b of its continuations fail. The total count is at most ht+(q−h)b, which is at most ht+qb.
 
-On an event of probability at least 1−γ fix a deterministic upper bound L for B, chosen by one of the estimates above. Apply the last scalar result with a = ε/2 to a radius one quarter net. The quadratic argument of Chapter 12 gives conditional failure probability at most 2 · 9ʳ exp(−mε²/(16L)). Thus the sufficient row budget
-
-m ≥ 16L ε⁻² (r log 9 + log(2/β))
-
-makes this conditional failure at most β. The total failure probability is at most γ+(1−γ)β by the law of total probability. The weaker sum γ+β is often easier to allocate. We have proved a complete guarantee for the structured map without asserting independence of the mixed coordinates. This elementary route pays for a very large second net. A matrix concentration argument in Chapter 20 will replace that second net by a dimension factor in the probability estimate.
-
-**Proposition 15.3 · A conditional count.** Out of q equally likely first-stage outcomes suppose h fail. On every other first-stage outcome permit at most b failures among t equally likely continuations. Then the combined failures are at most ht+(q−h)b, bounded by ht+qb.
-
-**Proof.** Count all t continuations for each bad first-stage outcome and only b for each remaining outcome. The difference between the two budgets is hb. This argument handles different failure sets for different successful first stages.
+**Proof.** Split the finite sum of failure counts into the bad labels and their complement. Every count in the first group is at most t since it counts a subset of the t continuations. In the other group use the assumed bound b. The group sizes are h and q−h. Finally q−h≤q, so replacing it by q can only increase the budget.
 -/
 
-theorem cfConditional (q h t b : Nat) (g : h ≤ q) :
-    h*t+(q-h)*b+h*b = h*t+q*b ∧
-    h*t+(q-h)*b ≤ h*t+q*b := by
-  rw [Nat.sub_mul]
-  have k := Nat.mul_le_mul_right b g
-  omega
+theorem cfConditional {q t : ℕ} (bad : Finset (Fin q)) (b : ℕ)
+    (F : Fin q → Finset (Fin t)) (good : ∀ i ∉ bad, (F i).card ≤ b) :
+    (∑ i, (F i).card) ≤ bad.card*t+(q-bad.card)*b ∧
+      bad.card*t+(q-bad.card)*b ≤ bad.card*t+q*b := by
+  classical
+  have hsub : bad ⊆ Finset.univ := Finset.subset_univ _
+  have bad_sum : (∑ i ∈ bad, (F i).card) ≤ bad.card*t := by
+    calc
+      _ ≤ ∑ _i ∈ bad, t := Finset.sum_le_sum fun i _ => by
+        simpa using Finset.card_le_univ (F i)
+      _ = _ := by simp
+  have good_sum : (∑ i ∈ Finset.univ \ bad, (F i).card) ≤
+      (q-bad.card)*b := by
+    calc
+      _ ≤ ∑ _i ∈ Finset.univ \ bad, b :=
+        Finset.sum_le_sum fun i hi => good i (Finset.mem_sdiff.mp hi).2
+      _ = _ := by simp [Finset.card_sdiff_of_subset hsub]
+  constructor
+  · rw [← Finset.sum_sdiff hsub, add_comm]
+    exact add_le_add bad_sum good_sum
+  · gcongr
+    exact Nat.sub_le _ _
 
 /-!
+**Exercise 15.4 · Compare two confidence budgets.** For γ=β=1/100 compute γ+(1−γ)β and compare it with 1/50.
 
-**Exercise 15.4 · Which cost remains?** Take γ and β both equal to one hundredth. Give the sharper combined failure bound and compare it with one fiftieth. If the row budget exceeds n, should one expect savings in the following dense least squares factorization?
-
-**Solution.** The sharper bound is 199/10000, smaller by one ten-thousandth. The dense factorization would act on more rows than the original. Sampling with replacement is still well defined there, but the estimate alone would not support a claim of compression. For a fixed design one can also ask whether a distribution adapted to the original row lengths could bypass mixing. A useful length must be invariant under changing the basis of the columns. This leads directly to leverage.
+**Solution.** The first term is 100/10000. The other is 99/10000. Their sum is 199/10000, one ten-thousandth below 1/50.
 -/
 
 theorem cfTwoFailures :
-    1*100+(100-1)*1 = 199 ∧ 199+1 = 2*100 := by
-  decide
+    (1/100:ℝ)+(1-(1/100:ℝ))*(1/100:ℝ) = 199/10000 ∧
+      (199/10000:ℝ) < 1/50 := by
+  norm_num
 
 /-!
-## When the conditional budget is attained
+## Control the largest mixed row
 
-The saving of one part in ten thousand can be checked on a square table. Label both stages from zero to ninety-nine. Let the first stage fail at zero, so that the entire top row is lost. In each remaining row let the continuation fail exactly when its label matches the row label. The diagonal already meets the top row at its first position. The union contains one hundred entries on the top row and ninety-nine more below it. This realizes the sharper bound while letting the failed continuation vary with the outcome of the mixing. A calculation using a single fixed set of bad continuation labels would miss that freedom.
+The half-radius net will be used for a linear functional. Its geometry gives a sharper constant than the coarse inequality of Lemma 15.1.
+-/
+
+/-!
+**Lemma 15.5 · The scale of the largest row.** If W has n>0 rows and r orthonormal columns, a row attains the maximum squared length. Write B for n times this maximum. Then r≤B≤n.
+
+**Proof.** Choose a maximizing index from the nonempty finite row set. By Corollary 14.13 all row energies sum to r. Replacing each term by their maximum bounds the sum by B. Proposition 14.12 bounds the maximum by one, giving B≤n.
+-/
+
+theorem cfSampleMaximumNormalizedRow {n r : ℕ} (hn : 0 < n)
+    (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b : Fin r, ∑ i, W i a * W i b = if a = b then 1 else 0)
+      :
+    ∃ i : Fin n, (∀ k : Fin n, (∑ j, (W k j)^2) ≤ ∑ j, (W i j)^2) ∧
+      (r:ℝ) ≤ (n:ℝ)*∑ j, (W i j)^2 ∧ (n:ℝ)*∑ j, (W i j)^2 ≤ n := by
+  let energy := fun i => ∑ j, (W i j)^2
+  have nonempty : (Finset.univ : Finset (Fin n)).Nonempty := ⟨⟨0, hn⟩,
+    Finset.mem_univ _⟩
+  obtain ⟨i, _, maximal⟩ := Finset.exists_max_image Finset.univ energy
+    nonempty
+  refine ⟨i, fun k => maximal k (Finset.mem_univ _), ?_, ?_⟩
+  · have columns (j : Fin r) : ∑ i, (W i j)^2 = 1 := by
+      simpa [sq] using orth j j
+    calc
+      _ = ∑ k, energy k := (C26.cfMixTotalEnergy W columns).symm
+      _ ≤ ∑ _ : Fin n, energy i := Finset.sum_le_sum maximal
+      _ = _ := by simp [energy]
+  · have cap := C26.cfMixRowCap W orth i
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left cap
+      (Nat.cast_nonneg n : (0:ℝ) ≤ n)
+
+section
+
+open Module
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+
+/-!
+**Corollary 15.6 · A half-net of controlled size.** In an r-dimensional real normed space a half-net on the unit sphere exists with at most 5ʳ members.
+
+**Proof.** Use ρ=1/2 in Proposition 12.6. The packing factor 1+2/ρ becomes five.
+-/
+
+theorem cfHalfNet :
+    ∃ s : Finset E, s.card ≤ 5 ^ finrank ℝ E ∧
+      (∀ x ∈ s, ‖x‖ = 1) ∧
+      ∀ x : E, ‖x‖ = 1 → ∃ y ∈ s, dist x y ≤ 1/2 := by
+  apply cfRadiusNet (1/2) (by norm_num)
+  norm_num
+
+end
+
+section
+
+open scoped InnerProductSpace
+
+variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+
+/-!
+**Lemma 15.7 · A nearby unit vector.** If x and y are unit vectors in a real inner-product space and d(x,y)≤1/2, then ⟨x,y⟩≥7/8.
+
+**Proof.** Expand the squared norm of x−y as 2−2⟨x,y⟩. Distance is nonnegative, so the squared distance is at most 1/4. Rearrange.
+-/
+
+theorem cfSampleUnitInner (x y : F) (hx : ‖x‖ = 1) (hy : ‖y‖ = 1)
+    (near : dist x y ≤ 1/2) : 7/8 ≤ ⟪x,y⟫_ℝ := by
+  have h := norm_sub_sq_real x y
+  rw [hx, hy] at h
+  rw [dist_eq_norm] at near
+  have hsq := (sq_le_sq₀ (norm_nonneg (x-y)) (by norm_num)).2 near
+  nlinarith
+
+/-!
+**Proposition 15.8 · Capture a row by one reading.** For each nonzero vector w and each half-net on the unit sphere, a member y has 49‖w‖²≤64⟨w,y⟩².
+
+**Proof.** Normalize w to x=w/‖w‖ and choose a net member within distance 1/2. Apply the preceding lemma, rescale by the positive norm of w, and square the nonnegative comparison.
+-/
+
+theorem cfSampleHalfCapture (v : F) (hv : v ≠ 0) (s : Finset F)
+    (unit : ∀ y ∈ s, ‖y‖ = 1)
+    (cover : ∀ x : F, ‖x‖ = 1 → ∃ y ∈ s, dist x y ≤ 1/2) :
+    ∃ y ∈ s, 49 * ‖v‖^2 ≤ 64 * ⟪v,y⟫_ℝ^2 := by
+  let x := NormedSpace.normalize v
+  have hx : ‖x‖ = 1 := NormedSpace.norm_normalize hv
+  obtain ⟨y, hy, hxy⟩ := cover x hx
+  refine ⟨y, hy, ?_⟩
+  have h := cfSampleUnitInner x y hx (unit y hy) hxy
+  have scale : ‖v‖ • x = v := NormedSpace.norm_smul_normalize v
+  have inner_scale : ⟪v,y⟫_ℝ = ‖v‖ * ⟪x,y⟫_ℝ := by
+    conv_lhs => rw [← scale]
+    rw [real_inner_smul_left]
+  rw [inner_scale]
+  have lower : (7/8)*‖v‖ ≤ ‖v‖ * ⟪x,y⟫_ℝ := by
+    simpa only [mul_comm] using mul_le_mul_of_nonneg_right h
+      (norm_nonneg v)
+  have left_nonneg : 0 ≤ (7/8:ℝ)*‖v‖ := by positivity
+  have hs := (sq_le_sq₀ left_nonneg (left_nonneg.trans lower)).2 lower
+  nlinarith
+
+/-!
+**Example 15.9 · Equality for a pair.** In five dimensions there are two unit vectors at distance 1/2 whose inner product is 7/8.
+
+**Proof.** Take x=(1,0,0,0,0) and y=(7,3,2,1,1)/8. The sum of the squared numerators of y is 64, and the first coordinate gives the inner product. The distance squared is 2−2·7/8=1/4. The nonnegative distance is 1/2.
+-/
+
+theorem cfSampleHalfCaptureSharp :
+    ∃ x y : EuclideanSpace ℝ (Fin 5),
+      ‖x‖ = 1 ∧ ‖y‖ = 1 ∧ dist x y = 1/2 ∧ ⟪x,y⟫_ℝ = 7/8 := by
+  let x : EuclideanSpace ℝ (Fin 5) := WithLp.toLp 2 (fun i => if i = 0
+    then 1 else 0)
+  let y : EuclideanSpace ℝ (Fin 5) :=
+    WithLp.toLp 2 (fun i =>
+      if i = 0 then 7/8 else if i = 1 then 3/8 else if i = 2 then 2/8
+        else 1/8)
+  have hx : ‖x‖ = 1 := by
+    apply (sq_eq_sq₀ (norm_nonneg x) (by norm_num)).1
+    rw [EuclideanSpace.real_norm_sq_eq]
+    norm_num [x, Fin.sum_univ_succ]
+  have hy : ‖y‖ = 1 := by
+    apply (sq_eq_sq₀ (norm_nonneg y) (by norm_num)).1
+    rw [EuclideanSpace.real_norm_sq_eq]
+    norm_num [y, Fin.sum_univ_succ]
+  have hin : ⟪x,y⟫_ℝ = 7/8 := by
+    rw [PiLp.inner_apply]
+    norm_num [x, y, Fin.sum_univ_succ]
+  refine ⟨x, y, hx, hy, ?_, hin⟩
+  rw [dist_eq_norm]
+  apply (sq_eq_sq₀ (norm_nonneg (x-y)) (by norm_num)).1
+  rw [norm_sub_sq_real, hx, hy, hin]
+  norm_num
+
+end
+
+section
+
+open Set Metric Module
+open scoped InnerProductSpace ENNReal
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+
+/-!
+**Theorem 15.10 · A directional bound for all mixed rows.** Let n>0. Let H be flat with entry squares 1/n, let Q have r orthonormal columns, and form W=HDQ with the independent fair signs of Chapter 14. For 0<γ<1 the probability that some scaled row energy exceeds (128/49)log(2n5ʳ/γ) is at most γ.
+
+**Proof.** Choose a half-net before drawing the signs. For a net point y, the reading of row i against y is the i-th mixed entry for the fixed unit column Qy, by distributing the two finite sums. Apply Lemma 14.5 at a positive threshold a to each squared reading scaled by n. If a scaled row energy exceeds (64/49)a², the row is nonzero and the capture proposition yields a reading exceeding a² on that same draw. There are at most n5ʳ tests. Their union has measure at most 2n5ʳ exp(−a²/2). Substitute a=√(2 log(2n5ʳ/γ)); its logarithm is positive and the bound is γ.
+-/
+
+theorem cfSampleMixedRowsHalfnet {X : Type*} [MeasurableSpace X] {μ :
+  Measure X}
+    {n r : ℕ} (hn : 0 < n)
+    (S : Fin n → X → ℝ) (sm : ∀ k, Measurable (S k)) (si : iIndepFun S
+      μ)
+    (sl : ∀ k, HasLaw (S k) (bernoulliMeasure 1 (-1) C26.cfFairHalf) μ)
+    (H : Fin n → Fin n → ℝ) (Q : Fin n → Fin r → ℝ)
+    (flat : ∀ i k, (H i k)^2 = 1/(n:ℝ))
+    (orthQ : ∀ a b : Fin r, ∑ i, Q i a * Q i b = if a = b then 1 else
+      0)
+    (γ : ℝ) (hg : 0 < γ) (hg1 : γ < 1) :
+    μ.real {x | ∃ i,
+      (128/49:ℝ)*Real.log (2*n*5^r/γ) <
+        (n:ℝ) * ∑ j, (C26.cfMixedEntry S H Q i j x)^2} ≤ γ := by
+  classical
+  have prob : IsProbabilityMeasure μ := si.isProbabilityMeasure
+  let F := EuclideanSpace ℝ (Fin r)
+  obtain ⟨s, sz, unit, cover⟩ := cfHalfNet (E := F)
+  have card : s.card ≤ 5^r := by simpa [F] using sz
+  let D : ℝ := 2*n*5^r
+  have n1 : (1:ℝ) ≤ n := by exact_mod_cast hn
+  have p1 : (1:ℝ) ≤ 5^r := one_le_pow₀ (by norm_num : (1:ℝ) ≤ 5)
+  have hD : 1 < D/γ := by
+    rw [lt_div_iff₀ hg, one_mul]
+    have d2 : (2:ℝ) ≤ D := calc
+      (2:ℝ) = 2*1*1 := by ring
+      _ ≤ _ := by dsimp [D]; gcongr
+    linarith
+  have logpos := Real.log_pos hD
+  let a := Real.sqrt (2 * Real.log (D/γ))
+  have a0 : 0 < a := Real.sqrt_pos.2 (by positivity)
+  have asq : a^2 = 2 * Real.log (D/γ) := Real.sq_sqrt (by positivity)
+  let w (x : X) (i : Fin n) : F := WithLp.toLp 2
+    (fun j => C26.cfMixedEntry S H Q i j x)
+  let coeff (y : F) (k : Fin n) (_ : Fin 1) := ∑ j, Q k j * y j
+  have reading (x i y) :
+      ⟪w x i,y⟫_ℝ = C26.cfMixedEntry S H (coeff y) i 0 x := by
+    calc
+      _ = ∑ j, C26.cfMixedEntry S H Q i j x * y j := by
+        rw [PiLp.inner_apply]
+        exact Finset.sum_congr rfl fun j _ => Real.inner_apply _ _
+      _ = _ := by
+        simp only [coeff, C26.cfMixedEntry, Finset.sum_mul]
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro k _
+        rw [Finset.mul_sum, Finset.mul_sum]
+        exact Finset.sum_congr rfl fun j _ => by ring
+  let A (i : Fin n) (y : F) : Set X := {x | a^2 < (n:ℝ) * ⟪w x
+    i,y⟫_ℝ^2}
+  have each (i) (y) (hy : y ∈ s) :
+      μ.real (A i y) ≤ 2*Real.exp (-(a^2)/2) := by
+    have single (_ : Fin 1) : ∑ k, (coeff y k 0)^2 = 1 := by
+      rw [show (∑ k, (coeff y k 0)^2) = ∑ j, (y j)^2 from
+        cfSampleFrameEnergy Q orthQ y,
+          ← EuclideanSpace.real_norm_sq_eq, unit y hy, one_pow]
+    have h := C26.cfMixEntryTail S sm si sl H (coeff y) flat single hn
+      i 0 a a0
+    simpa only [A, reading] using h
+  have sub : {x | ∃ i,
+      (128/49:ℝ)*Real.log (2*n*5^r/γ) <
+        (n:ℝ) * ∑ j, (C26.cfMixedEntry S H Q i j x)^2} ⊆
+      ⋃ i, ⋃ y ∈ s, A i y := by
+    intro x hx
+    obtain ⟨i,hi⟩ := hx
+    have energy : ‖w x i‖^2 = ∑ j, (C26.cfMixedEntry S H Q i j x)^2 :=
+      EuclideanSpace.real_norm_sq_eq _
+    rw [← energy] at hi
+    have hi' : (64/49:ℝ)*a^2 < (n:ℝ)*‖w x i‖^2 := by
+      rw [asq]
+      dsimp [D]
+      linarith
+    have wn : w x i ≠ 0 := by
+      intro z
+      rw [z, norm_zero] at hi'
+      nlinarith [sq_nonneg a]
+    obtain ⟨y,hy,hyn⟩ := cfSampleHalfCapture (w x i) wn s unit cover
+    have h := mul_le_mul_of_nonneg_left hyn (Nat.cast_nonneg n : (0:ℝ)
+      ≤ n)
+    exact mem_iUnion.mpr ⟨i, mem_iUnion₂.mpr ⟨y, hy, by
+      change a^2 < (n:ℝ) * ⟪w x i,y⟫_ℝ^2
+      nlinarith⟩⟩
+  have exp_eq : Real.exp (-(a^2)/2) = (D/γ)⁻¹ := by
+    rw [asq, show -(2 * Real.log (D/γ)) / 2 = -Real.log (D/γ) by ring,
+      Real.exp_neg, Real.exp_log (by linarith)]
+  calc
+    _ ≤ μ.real (⋃ i, ⋃ y ∈ s, A i y) := measureReal_mono sub
+    _ ≤ ∑ i, μ.real (⋃ y ∈ s, A i y) := measureReal_iUnion_fintype_le _
+    _ ≤ ∑ i : Fin n, ∑ y ∈ s, 2*Real.exp (-(a^2)/2) := by
+      apply Finset.sum_le_sum
+      intro i _
+      exact (measureReal_biUnion_finset_le s (A i)).trans
+        (Finset.sum_le_sum (each i))
+    _ = (n:ℝ)*(s.card:ℝ)*(2*Real.exp (-(a^2)/2)) := by
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+        nsmul_eq_mul]
+      ring
+    _ ≤ D * Real.exp (-(a^2)/2) := by
+      have castcard : (s.card:ℝ) ≤ (5:ℝ)^r := by exact_mod_cast card
+      calc
+        _ ≤ (n:ℝ)*(5:ℝ)^r*(2*Real.exp (-(a^2)/2)) := by gcongr
+        _ = _ := by dsimp [D]; ring
+    _ = γ := by
+      rw [exp_eq]
+      have Dne : D ≠ 0 := by dsimp [D]; positivity
+      field_simp
+
+/-!
+## The model for conditional sampling
+
+Fix a realized frame W with orthonormal columns. The next two identities identify the scale and mean of a single uniform read.
+-/
+
+/-!
+**Lemma 15.11 · Integrate a uniform row index.** For a uniformly distributed index I among n labels, the expectation of any real reading f(I) is the sum of the n readings divided by n. The formal identity also uses zero for both sides under the zero measure at n=0.
+
+**Proof.** Push the integral forward along I. The uniform measure on all labels is counting measure divided by n. Integrating against counting measure gives the finite sum, and scaling the measure divides the sum by n.
+-/
+
+theorem cfSampleUniformAverage {n : ℕ}
+    (I : Ω → Fin n) (law : HasLaw I (uniformOn Set.univ) μ)
+    (f : Fin n → ℝ) :
+    (∫ ω, f (I ω) ∂μ) = (∑ i, f i) / (n:ℝ) := by
+  have fmeas : Measurable f := measurable_of_countable _
+  have law_eq : (uniformOn (Set.univ : Set (Fin n))) =
+      (n:ENNReal)⁻¹ • Measure.count := by
+    ext s hs
+    rw [uniformOn_univ, Fintype.card_fin, smul_apply, smul_eq_mul]
+    exact (div_eq_mul_inv _ _).trans (mul_comm _ _)
+  rw [← integral_map law.aemeasurable fmeas.aestronglyMeasurable,
+    law.map_eq,
+    law_eq, integral_smul_measure, integral_count, ENNReal.toReal_inv,
+    ENNReal.toReal_natCast, smul_eq_mul, div_eq_mul_inv, mul_comm]
+
+/-!
+**Lemma 15.12 · The sample scale.** For m reads fₖ, the sum of the squares of √(n/m)fₖ equals the sum of n fₖ² divided by m. Here n and m are nonnegative integers, and at m=0 the empty sum is zero.
+
+**Proof.** Square the factor using the nonnegativity of n/m. Then collect the common denominator outside the sum.
+-/
+
+theorem cfSampleNormalizedSampleEnergy {n m : ℕ}
+    (f : Fin m → ℝ) :
+    ∑ k, (Real.sqrt ((n:ℝ)/m) * f k)^2 =
+      (∑ k, (n:ℝ)*(f k)^2)/(m:ℝ) := by
+  rw [Finset.sum_div]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [mul_pow, Real.sq_sqrt (by positivity)]
+  ring
+
+/-!
+**Lemma 15.13 · A bounded exponential chord.** For B>0, 0≤y≤B and real s, exp(sy/B)≤1+(exp(s)−1)y/B.
+
+**Proof.** Set u=y/B. This lies between zero and one. The exponential is convex, so its value at the convex combination of zero and s with weights 1−u and u is at most 1−u+u exp(s). Regroup.
+-/
+
+theorem cfSampleChord (B : ℝ) (hB : 0 < B) (s y : ℝ)
+    (hy : 0 ≤ y) (hyB : y ≤ B) :
+    Real.exp (s*y/B) ≤ 1 + (Real.exp s - 1)/B*y := by
+  let u := y/B
+  have hu : 0 ≤ u := div_nonneg hy hB.le
+  have huv : u ≤ 1 := (div_le_one hB).2 hyB
+  have h := convexOn_exp.2 (Set.mem_univ (0:ℝ)) (Set.mem_univ s)
+    (show 0 ≤ 1-u by linarith) hu (show 1-u+u = 1 by ring)
+  simp only [smul_eq_mul, mul_zero, zero_add, Real.exp_zero, mul_one]
+    at h
+  calc
+    _ = Real.exp (u*s) := by congr 1; dsimp [u]; ring
+    _ ≤ 1-u + u*Real.exp s := h
+    _ = _ := by dsimp [u]; ring
+
+/-!
+## Exponential moments of bounded readings
+
+The boundedness constant enters through an exponential chord. Independence is used for the reads after the mixed matrix is fixed.
+-/
+
+/-!
+**Proposition 15.14 · One bounded reading.** If Y is measurable, lies between zero and B almost surely with B>0, and has expectation one on a probability space, then exp(sY/B) is integrable and its expectation is at most exp((exp(s)−1)/B) for every real s.
+
+**Proof.** The chord is bounded by 1+exp(s). It is an integrable upper bound for the nonnegative exponential. The variable Y itself is integrable by the bound B. Integrate the chord and replace E Y by one. Apply 1+t≤exp(t) at t=(exp(s)−1)/B.
+-/
+
+theorem cfSampleBoundedMgf [IsProbabilityMeasure μ] (B : ℝ) (hB : 0 <
+  B)
+    (Y : Ω → ℝ) (meas : Measurable Y)
+    (aeb : ∀ᵐ ω ∂μ, 0 ≤ Y ω ∧ Y ω ≤ B)
+    (mean : ∫ ω, Y ω ∂μ = 1) (s : ℝ) :
+    Integrable (fun ω => Real.exp (s*Y ω/B)) μ ∧
+      (∫ ω, Real.exp (s*Y ω/B) ∂μ) ≤ Real.exp ((Real.exp s-1)/B) := by
+  let c := (Real.exp s-1)/B
+  let F := fun ω => Real.exp (s*Y ω/B)
+  have Fmeas : Measurable F := by
+    dsimp [F]
+    fun_prop
+  have intY : Integrable Y μ := (integrable_const B).mono'
+    meas.aestronglyMeasurable (by
+      filter_upwards [aeb] with ω hw
+      rw [Real.norm_eq_abs, abs_of_nonneg hw.1]
+      exact hw.2)
+  have intF : Integrable F μ := (integrable_const (1+Real.exp s)).mono'
+    Fmeas.aestronglyMeasurable (by
+      filter_upwards [aeb] with ω hw
+      have b := cfSampleChord B hB s (Y ω) hw.1 hw.2
+      have u0 : 0 ≤ Y ω/B := div_nonneg hw.1 hB.le
+      have u1 : Y ω/B ≤ 1 := (div_le_one hB).2 hw.2
+      have p := mul_le_mul_of_nonneg_right u1 (Real.exp_pos s).le
+      rw [Real.norm_eq_abs, abs_of_nonneg (Real.exp_pos _).le]
+      refine b.trans ?_
+      calc
+        _ = 1 - Y ω / B + (Y ω / B) * Real.exp s := by ring
+        _ ≤ 1 + Real.exp s := by linarith)
+  refine ⟨intF, ?_⟩
+  have intc : Integrable (fun ω => c*Y ω) μ := intY.const_mul c
+  calc
+    _ ≤ ∫ ω, (1 + c*Y ω) ∂μ := integral_mono_ae intF
+      ((integrable_const (1:ℝ)).add intc) (by
+        filter_upwards [aeb] with ω hw
+        exact cfSampleChord B hB s (Y ω) hw.1 hw.2)
+    _ = 1 + c := by
+      rw [integral_add (integrable_const (1:ℝ)) intc,
+        integral_const_mul,
+        integral_const, mean]
+      simp [measureReal_def]
+    _ ≤ _ := by simpa [c, add_comm] using Real.add_one_le_exp c
+
+/-!
+**Proposition 15.15 · Independent readings.** For m independent measurable readings satisfying the preceding range and mean assumptions with the same B, the exponential tilt of their sum at s/B is integrable and has expectation at most exp(m(exp(s)−1)/B).
+
+**Proof.** The exponential of the sum is the product of the tilted readings. The integrability of the factors and independence give integrability and factor the moment. Compare the product of nonnegative moments with the product of m identical bounds from the preceding proposition.
+-/
+
+theorem cfSampleBoundedSumMgf {m : ℕ} (B : ℝ) (hB : 0 < B)
+    (Y : Fin m → Ω → ℝ) (meas : ∀ i, Measurable (Y i))
+    (ind : iIndepFun Y μ)
+    (range : ∀ i, ∀ᵐ ω ∂μ, 0 ≤ Y i ω ∧ Y i ω ≤ B)
+    (mean : ∀ i, ∫ ω, Y i ω ∂μ = 1) (s : ℝ) :
+    Integrable (fun ω => Real.exp ((s/B)*(∑ i, Y i) ω)) μ ∧
+      mgf (∑ i, Y i) μ (s/B) ≤ Real.exp ((m:ℝ)*((Real.exp s-1)/B)) :=
+        by
+  have prob : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  let cap := (Real.exp s-1)/B
+  have one (i : Fin m) := cfSampleBoundedMgf B hB (Y i) (meas i) (range
+    i) (mean i) s
+  have integral (i : Fin m) : Integrable (fun ω => Real.exp ((s/B)*Y i
+    ω)) μ := by
+    simpa only [div_mul_eq_mul_div] using (one i).1
+  refine ⟨ind.integrable_exp_mul_sum meas (fun i _ => integral i), ?_⟩
+  have bound (u : Finset (Fin m)) :
+      (∏ i ∈ u, mgf (Y i) μ (s/B)) ≤ ∏ _ ∈ u, Real.exp cap := by
+    classical
+    induction u using Finset.induction_on with
+    | empty => simp
+    | insert i u hi hu =>
+      rw [Finset.prod_insert hi, Finset.prod_insert hi]
+      have single : mgf (Y i) μ (s/B) ≤ Real.exp cap := by
+        simpa only [mgf, div_mul_eq_mul_div, cap] using (one i).2
+      exact mul_le_mul single hu
+        (Finset.prod_nonneg fun j _ => integral_nonneg fun _ =>
+          (Real.exp_pos _).le)
+        (Real.exp_pos cap).le
+  rw [ind.mgf_sum meas, Real.exp_nat_mul]
+  simpa [cap] using bound Finset.univ
+
+/-!
+**Lemma 15.16 · The logarithmic tilt maximizes the rate.** For d>−1, the rate s(1+d)−(exp(s)−1) is at most (1+d)log(1+d)−d, attained when s=log(1+d).
+
+**Proof.** Put t=log(1+d), so exp(t)=1+d. Apply 1+s−t≤exp(s−t) and multiply by exp(t). Then exp(s)≥(1+d)(1+s−t). Rearrange. At s=t the tangent bound is equality.
+-/
+
+theorem cfSampleLogTilt (d : ℝ) (hd : -1 < d) (s : ℝ) :
+    s*(1+d)-(Real.exp s-1) ≤ (1+d)*Real.log (1+d)-d ∧
+      Real.log (1+d)*(1+d)-(Real.exp (Real.log (1+d))-1) =
+        (1+d)*Real.log (1+d)-d := by
+  have hp : 0 < 1+d := by linarith
+  let t := Real.log (1+d)
+  have et : Real.exp t = 1+d := Real.exp_log hp
+  have h := mul_le_mul_of_nonneg_left
+    (Real.add_one_le_exp (s-t)) (Real.exp_pos t).le
+  rw [← Real.exp_add, show t+(s-t)=s by ring, et] at h
+  dsimp [t] at h
+  refine ⟨by nlinarith, ?_⟩
+  rw [Real.exp_log hp]
+  ring
+
+/-!
+## Compare two choices of tilt
+
+The logarithmic tilt s=log(1+d) in the Markov calculation has rate (1+d)log(1+d)−d. We check the rate by differentiation and then get the same bound with the simpler fixed tilt s=d/2.
+-/
+
+/-!
+**Lemma 15.17 · A lower bound for log(1+d).** If 0≤d≤1, then log(1+d)≥d/2.
+
+**Proof.** Use log t≤t−1 at t=1/(1+d), and negate. This gives the lower bound d/(1+d). The latter is at least d/2 since 1+d≤2 and d≥0.
+-/
+
+theorem cfSampleLogOnePlusLower (d : ℝ) (d0 : 0 ≤ d) (d1 : d ≤ 1) :
+    d/2 ≤ Real.log (1+d) := by
+  have xpos : 0 < 1+d := by linarith
+  have hinv := Real.log_le_sub_one_of_pos (inv_pos.mpr xpos)
+  rw [Real.log_inv] at hinv
+  have bound : d/2 ≤ d/(1+d) := by
+    apply (le_div_iff₀ xpos).2
+    nlinarith [mul_nonneg d0 (sub_nonneg.2 d1)]
+  have eq : d/(1+d) = 1-(1+d)⁻¹ := by
+    field_simp
+    ring
+  rw [eq] at bound
+  linarith
+
+/-!
+**Lemma 15.18 · Differentiate the logarithmic rate.** For d>−1 the derivative of the function t ↦ (1+t)log(1+t)−t at d is log(1+d).
+
+**Proof.** The chain rule differentiates log(1+t) to 1/(1+t). The product rule produces log(1+d)+(1+d)/(1+d). Differentiating the subtraction removes the added one.
+-/
+
+theorem cfSampleLogRateDeriv (d : ℝ) (hd : 0 < 1+d) :
+    HasDerivAt (fun t => (1+t)*Real.log (1+t)-t) (Real.log (1+d)) d :=
+      by
+  have l : HasDerivAt (fun t : ℝ => 1+t) 1 d := (hasDerivAt_id
+    d).const_add 1
+  have logD := (Real.hasDerivAt_log hd.ne').comp d l
+  have h := (l.mul logD).sub (hasDerivAt_id d)
+  have eq : Real.log (1+d) + (1+d)*(1+d)⁻¹ - 1 = Real.log (1+d) := by
+    rw [mul_inv_cancel₀ hd.ne', add_sub_cancel_right]
+  have form : (fun t : ℝ => (1+t)*Real.log (1+t)-t) =
+      (fun t : ℝ => 1+t) * (Real.log ∘ fun t : ℝ => 1+t) - id := by
+    funext t
+    rfl
+  rw [form]
+  simpa only [Function.comp_apply, mul_one, one_mul, eq] using h
+
+/-!
+**Lemma 15.19 · Differentiate the quadratic comparison.** The derivative of t ↦ t²/4 at d equals d/2.
+
+**Proof.** The power rule gives 2d. Divide by four.
+-/
+
+theorem cfSampleSquareQuarterDeriv (d : ℝ) :
+    HasDerivAt (fun t : ℝ => t^2/4) (d/2) d := by
+  have h := ((hasDerivAt_id d).pow 2).div_const 4
+  have eq : (2:ℝ)*d/4 = d/2 := by ring
+  simpa [id, eq] using h
+
+/-!
+**Corollary 15.20 · The upper logarithmic rate.** For 0≤a≤1, the expression (1+a)log(1+a)−a is at least a²/4.
+
+**Proof.** Subtract the quadratic. At zero the difference is zero. From zero to a its derivative is log(1+t)−t/2≥0, by the logarithm bound. The mean value theorem gives the monotonicity used to compare the endpoints.
+-/
+
+theorem cfSampleLogUpperRate (a : ℝ) (a0 : 0 ≤ a) (a1 : a ≤ 1) :
+    a^2/4 ≤ (1+a)*Real.log (1+a)-a := by
+  let f := fun t : ℝ => (1+t)*Real.log (1+t)-t-t^2/4
+  have fd (t : ℝ) (ht : t ∈ Icc 0 a) :
+      HasDerivAt f (Real.log (1+t)-t/2) t :=
+    (cfSampleLogRateDeriv t (by linarith [ht.1])).sub
+      (cfSampleSquareQuarterDeriv t)
+  have diff : DifferentiableOn ℝ f (Icc 0 a) :=
+    fun t ht => (fd t ht).differentiableAt.differentiableWithinAt
+  have mono := monotoneOn_of_deriv_nonneg (convex_Icc 0 a)
+    diff.continuousOn (diff.mono interior_subset) (by
+      intro t ht
+      have h : t ∈ Icc 0 a := interior_subset ht
+      rw [(fd t h).deriv]
+      exact sub_nonneg.2 (cfSampleLogOnePlusLower t h.1 (h.2.trans
+        a1)))
+  have h := mono (left_mem_Icc.2 a0) (right_mem_Icc.2 a0) a0
+  have zero : f 0 = 0 := by simp [f]
+  rw [zero] at h
+  exact sub_nonneg.1 h
+
+/-!
+**Corollary 15.21 · The lower logarithmic rate.** For 0≤a<1, the expression (1−a)log(1−a)+a is at least a²/4.
+
+**Proof.** Apply the rate derivative to −t and the chain rule. After subtracting the quadratic the derivative is −log(1−t)−t/2. It is nonnegative from zero to a because log(1−t)≤−t. Compare the endpoints as above.
+-/
+
+theorem cfSampleLogLowerRate (a : ℝ) (a0 : 0 ≤ a) (a1 : a < 1) :
+    a^2/4 ≤ (1-a)*Real.log (1-a)+a := by
+  let f := fun t : ℝ => (1-t)*Real.log (1-t)+t-t^2/4
+  have pos (t : ℝ) (ht : t ∈ Icc 0 a) : 0 < 1-t := by linarith [ht.2]
+  have fd (t : ℝ) (ht : t ∈ Icc 0 a) :
+      HasDerivAt f (-Real.log (1-t)-t/2) t := by
+    have hpos : 0 < 1 + -t := by simpa [sub_eq_add_neg] using pos t ht
+    have D := (cfSampleLogRateDeriv (-t) hpos).comp
+      t (hasDerivAt_id t).neg
+    have D' : HasDerivAt (fun x => (1-x)*Real.log (1-x)+x)
+        (-Real.log (1-t)) t := by
+      simpa [Function.comp_def, sub_eq_add_neg] using D
+    exact D'.sub (cfSampleSquareQuarterDeriv t)
+  have diff : DifferentiableOn ℝ f (Icc 0 a) :=
+    fun t ht => (fd t ht).differentiableAt.differentiableWithinAt
+  have mono := monotoneOn_of_deriv_nonneg (convex_Icc 0 a)
+    diff.continuousOn (diff.mono interior_subset) (by
+      intro t ht
+      have h : t ∈ Icc 0 a := interior_subset ht
+      rw [(fd t h).deriv]
+      linarith [Real.log_le_sub_one_of_pos (pos t h), h.1])
+  have h := mono (left_mem_Icc.2 a0) (right_mem_Icc.2 a0) a0
+  have zero : f 0 = 0 := by simp [f]
+  rw [zero] at h
+  exact sub_nonneg.1 h
+
+/-!
+**Lemma 15.22 · A polynomial bound for the fixed tilt.** For −1≤d≤1 we have exp(d/2)≤1+d/2+d²/4.
+
+**Proof.** Write P=1+d/2+d²/4 and u=1−d. Both P and 1−d/6 are nonnegative. Cubing the inequality 1−d/6≤exp(−d/6) gives (1−d/6)³≤exp(−d/2). Expanding P(1−d/6)³−1 gives d²(11+47u+13u²+u³)/864, which is nonnegative. Thus 1≤P exp(−d/2). Multiply by exp(d/2).
+-/
+
+theorem cfSampleTiltPolynomial (d : ℝ) (lo : -1 ≤ d) (hi : d ≤ 1) :
+    Real.exp (d/2) ≤ 1+d/2+d^2/4 := by
+  let P := 1+d/2+d^2/4
+  have hP : 0 ≤ P := by dsimp [P]; nlinarith [sq_nonneg d]
+  have base : 0 ≤ 1-d/6 := by linarith
+  have tangent : 1-d/6 ≤ Real.exp (-d/6) := by
+    linarith [Real.add_one_le_exp (-d/6)]
+  have cube := pow_le_pow_left₀ base tangent 3
+  rw [← Real.exp_nat_mul] at cube
+  have scale : (3:ℕ) * (-d/6) = -(d/2) := by norm_num; ring
+  rw [scale] at cube
+  let u := 1-d
+  have hu : 0 ≤ u := by dsimp [u]; linarith
+  have identity : P * (1-d/6)^3 - 1 =
+      d^2 * (11+47*u+13*u^2+u^3)/864 := by
+    dsimp [P,u]
+    ring
+  have nonneg : 0 ≤ d^2 * (11+47*u+13*u^2+u^3)/864 := by positivity
+  have lower : 1 ≤ P * (1-d/6)^3 := by linarith [identity]
+  have h := lower.trans (mul_le_mul_of_nonneg_left cube hP)
+  rw [Real.exp_neg, ← div_eq_mul_inv] at h
+  simpa [P] using (le_div_iff₀ (Real.exp_pos (d/2))).1 h
+
+/-!
+**Corollary 15.23 · The rate at the fixed tilt.** For −1≤d≤1, putting s=d/2 gives s(1+d)−(exp(s)−1)≥d²/4.
+
+**Proof.** Substitute the polynomial upper bound and simplify. The linear terms cancel, and d²/2−d²/4=d²/4.
+-/
+
+theorem cfSampleTiltRate (d : ℝ) (lo : -1 ≤ d) (hi : d ≤ 1) :
+    d^2/4 ≤ d/2*(1+d)-(Real.exp (d/2)-1) := by
+  linarith [cfSampleTiltPolynomial d lo hi]
+
+/-!
+## From a fixed direction to the product space
+
+The probability of a large error on one direction is a conditional statement about the second stage. To use it for the entire space we first fix a net, then integrate a bound for each sign outcome.
+-/
+
+/-!
+**Theorem 15.24 · Both inclusive tails.** If m independent measurable readings lie almost surely between zero and B, with B>0 and each of mean one, then for 0<a<1 each of the events ∑Yᵢ≥m(1+a) and ∑Yᵢ≤m(1−a) has probability at most exp(−ma²/(4B)).
+
+**Proof.** On the upper event take d=a, and on the lower event take d=−a. In either case the tilted exponential with s=d/2 is at least exp(sm(1+d)/B) on the relevant event. Markov and the product moment yield exp(−m(s(1+d)−(exp(s)−1))/B). Apply the fixed-tilt comparison.
+-/
+
+theorem cfSampleBoundedSumTails {m : ℕ} (B : ℝ) (hB : 0 < B)
+    (Y : Fin m → Ω → ℝ) (meas : ∀ i, Measurable (Y i))
+    (ind : iIndepFun Y μ)
+    (range : ∀ i, ∀ᵐ ω ∂μ, 0 ≤ Y i ω ∧ Y i ω ≤ B)
+    (mean : ∀ i, ∫ ω, Y i ω ∂μ = 1) (ε : ℝ) (he : 0 < ε) (hlt : ε < 1)
+      :
+    μ.real {ω | (m:ℝ)*(1+ε) ≤ ∑ i, Y i ω} ≤ Real.exp (-(m:ℝ)*ε^2/(4*B))
+      ∧
+    μ.real {ω | (∑ i, Y i ω) ≤ (m:ℝ)*(1-ε)} ≤ Real.exp
+      (-(m:ℝ)*ε^2/(4*B)) := by
+  have prob : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  have eval (ω : Ω) : (∑ i, Y i) ω = ∑ i, Y i ω :=
+    Finset.sum_apply ω Finset.univ Y
+  have exp_bound (d : ℝ) (lo : -1 ≤ d) (hi : d ≤ 1) :
+      Real.exp (-(d/2/B)*((m:ℝ)*(1+d))) *
+      Real.exp ((m:ℝ)*((Real.exp (d/2)-1)/B))
+        ≤ Real.exp (-(m:ℝ)*d^2/(4*B)) := by
+    rw [← Real.exp_add]
+    apply Real.exp_le_exp.2
+    have factor : 0 ≤ (m:ℝ)/B := by positivity
+    have h := mul_le_mul_of_nonneg_left (cfSampleTiltRate d lo hi)
+      factor
+    calc
+      _ = -((m:ℝ)/B)*(d/2*(1+d)-(Real.exp (d/2)-1)) := by ring
+      _ ≤ -((m:ℝ)/B)*(d^2/4) := by linarith
+      _ = _ := by ring
+  simp_rw [← eval]
+  constructor
+  · obtain ⟨int, cap⟩ := cfSampleBoundedSumMgf B hB Y meas ind range
+      mean (ε/2)
+    have pos : 0 ≤ ε/2/B := by positivity
+    exact (measure_ge_le_exp_mul_mgf ((m:ℝ)*(1+ε)) pos int).trans
+      ((mul_le_mul_of_nonneg_left cap (Real.exp_pos _).le).trans
+        (exp_bound ε (by linarith) hlt.le))
+  · obtain ⟨int, cap⟩ := cfSampleBoundedSumMgf B hB Y meas ind range
+      mean (-ε/2)
+    have neg : -ε/2/B ≤ 0 :=
+      div_nonpos_of_nonpos_of_nonneg
+        (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr he.le) (by
+          norm_num)) hB.le
+    have bound := (measure_le_le_exp_mul_mgf ((m:ℝ)*(1-ε)) neg
+      int).trans
+      (mul_le_mul_of_nonneg_left cap (Real.exp_pos _).le)
+    exact bound.trans (by simpa only [sub_eq_add_neg, neg_sq] using
+      (exp_bound (-ε) (by linarith) (by linarith)))
+
+/-!
+**Theorem 15.25 · Uniform reads of a fixed frame.** Fix n,m>0 and a matrix W with orthonormal columns and scaled row energies at most B>0. Draw m independent uniform rows with replacement. For a unit coefficient vector and 0<a<1, the probability of absolute squared sketch error at least a is at most 2 exp(−ma²/(4B)). The sketch scales each read by √(n/m).
+
+**Proof.** For a unit coefficient vector z, the reading Y at index i is n⟨wᵢ,z⟩². Cauchy–Schwarz bounds it by B. The uniform average and the sum of squared readings give its mean one. The readings are measurable functions of independent indices. The normalization lemma identifies the empirical mean with the squared sketch norm. An inclusive absolute deviation lies in the union of the upper and lower inclusive tails, so add their bounds.
+-/
+
+theorem cfSampleFixedSamplingTails {n r m : ℕ} (hn : 0 < n) (hm : 0 <
+  m)
+    (B : ℝ) (hB : 0 < B) (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b : Fin r, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (rows : ∀ i, (n:ℝ) * ∑ j, (W i j)^2 ≤ B)
+    (I : Fin m → Ω → Fin n) (meas : ∀ i, Measurable (I i))
+    (ind : iIndepFun I μ) (law : ∀ i, HasLaw (I i) (uniformOn Set.univ)
+      μ)
+    (z : Fin r → ℝ) (unit : ∑ j, (z j)^2 = 1)
+    (ε : ℝ) (he : 0 < ε) (hlt : ε < 1) :
+    μ.real {ω | ε ≤ |(∑ k, (Real.sqrt ((n:ℝ)/m) *
+        (∑ j, W (I k ω) j * z j))^2) - 1|}
+      ≤ 2 * Real.exp (-(m:ℝ)*ε^2/(4*B)) := by
+  have prob : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  let g (i : Fin n) := (n:ℝ)*(∑ j, W i j*z j)^2
+  let X := fun k ω => g (I k ω)
+  have gmeas : Measurable g := measurable_of_countable _
+  have mx : ∀ k, Measurable (X k) := fun k => gmeas.comp (meas k)
+  have ix : iIndepFun X μ := ind.comp _ (fun _ => gmeas)
+  have bounds (k : Fin m) : ∀ᵐ ω ∂μ, 0 ≤ X k ω ∧ X k ω ≤ B := by
+    apply Filter.Eventually.of_forall
+    intro ω
+    have c := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (W (I k ω)) z
+    rw [unit, mul_one] at c
+    exact ⟨by dsimp [X,g]; positivity,
+      (mul_le_mul_of_nonneg_left c (by positivity)).trans (rows (I k
+        ω))⟩
+  have avg (k : Fin m) : (∫ ω, X k ω ∂μ) = 1 := by
+    have npos : (0:ℝ) < n := by exact_mod_cast hn
+    calc
+      _ = (∑ i, g i)/(n:ℝ) := cfSampleUniformAverage (I k) (law k) g
+      _ = _ := by
+        simp only [g, ← Finset.mul_sum, cfSampleFrameEnergy W orth z,
+          unit, mul_one]
+        exact div_self npos.ne'
+  obtain ⟨upper, lower⟩ := cfSampleBoundedSumTails B hB X mx ix bounds
+    avg ε he hlt
+  have mpos : (0:ℝ) < m := by exact_mod_cast hm
+  let U : Set Ω := {ω | (m:ℝ)*(1+ε) ≤ ∑ k, X k ω}
+  let L : Set Ω := {ω | (∑ k, X k ω) ≤ (m:ℝ)*(1-ε)}
+  have sub : {ω | ε ≤ |(∑ k, (Real.sqrt ((n:ℝ)/m) *
+      (∑ j, W (I k ω) j * z j))^2) - 1|} ⊆ U ∪ L := by
+    intro ω hw
+    change ε ≤ |(∑ k, (Real.sqrt ((n:ℝ)/m) *
+      (∑ j, W (I k ω) j * z j))^2) - 1| at hw
+    rw [cfSampleNormalizedSampleEnergy] at hw
+    change ε ≤ |(∑ k, X k ω)/(m:ℝ) - 1| at hw
+    rcases le_abs.mp hw with a | b
+    · apply Or.inl
+      change (m:ℝ)*(1+ε) ≤ ∑ k, X k ω
+      rw [mul_comm]
+      exact (le_div_iff₀ mpos).1 (by linarith)
+    · apply Or.inr
+      change (∑ k, X k ω) ≤ (m:ℝ)*(1-ε)
+      rw [mul_comm]
+      exact (div_le_iff₀ mpos).1 (by linarith)
+  calc
+    _ ≤ μ.real (U ∪ L) := measureReal_mono sub
+    _ ≤ μ.real U + μ.real L := measureReal_union_le _ _
+    _ ≤ _ := by rw [two_mul]; exact add_le_add upper lower
+
+/-!
+**Theorem 15.26 · One sample for every coefficient vector.** Under the fixed-frame model with n,m>0, bound B>0 and 0<ε<1, the probability that any vector violates the closed relative squared-energy band is at most 2·9ʳ exp(−mε²/(16B)).
+
+**Proof.** Use rows √n wᵢ and divide their total reading energy by m. The normalization lemma identifies this with the actual sketch energy. At each fixed unit test, strict failure at ε/2 lies in the inclusive event just bounded. Theorem 13.23 with the identity isometry transfers the half-tolerance estimate, multiplying it by 9ʳ. The exponent divides by four when the tolerance is halved.
+-/
+
+theorem cfSampleFixedSamplingUniform {n r m : ℕ} (hn : 0 < n) (hm : 0 <
+  m)
+    (B : ℝ) (hB : 0 < B) (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b : Fin r, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (rows : ∀ i, (n:ℝ) * ∑ j, (W i j)^2 ≤ B)
+    (I : Fin m → Ω → Fin n) (meas : ∀ i, Measurable (I i))
+    (ind : iIndepFun I μ) (law : ∀ i, HasLaw (I i) (uniformOn Set.univ)
+      μ)
+    (ε : ℝ) (he : 0 < ε) (hlt : ε < 1) :
+    let row := fun k ω => WithLp.toLp 2 (fun j => Real.sqrt (n:ℝ) * W
+      (I k ω) j)
+    μ {ω | ∃ u : EuclideanSpace ℝ (Fin r),
+      ε * ‖u‖^2 < |C26.cfSketchEnergy row u ω - ‖u‖^2|} ≤
+      (↑(9^r : ℕ) : ENNReal) * ENNReal.ofReal (2 * Real.exp
+        (-(m:ℝ)*ε^2/(16*B))) := by
+  have prob : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  let row := fun k ω => WithLp.toLp 2 (fun j => Real.sqrt (n:ℝ) * W (I
+    k ω) j)
+  have energy (u : EuclideanSpace ℝ (Fin r)) (ω : Ω) :
+      C26.cfSketchEnergy row u ω = ∑ k, (Real.sqrt ((n:ℝ)/m) *
+        (∑ j, W (I k ω) j * u j))^2 := by
+    rw [cfSampleNormalizedSampleEnergy, C26.cfSketchEnergy]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro k _
+    have reading : innerSL ℝ u (row k ω) =
+        Real.sqrt (n:ℝ) * ∑ j, W (I k ω) j * u j := by
+      simp only [innerSL_apply_apply,
+        EuclideanSpace.inner_eq_star_dotProduct,
+        dotProduct, Pi.star_apply, star_trivial, row]
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun j _ => by ring
+    rw [reading, mul_pow, Real.sq_sqrt (by positivity)]
+  let P := ENNReal.ofReal (2 * Real.exp (-(m:ℝ)*ε^2/(16*B)))
+  have cut (u : EuclideanSpace ℝ (Fin r)) (h : ‖u‖ = 1) :
+      μ {ω | ε/2 < |C26.cfSketchEnergy row u ω - 1|} ≤ P := by
+    have unit : ∑ j, (u j)^2 = 1 := by
+      rw [← EuclideanSpace.real_norm_sq_eq, h, one_pow]
+    have tail := cfSampleFixedSamplingTails hn hm B hB W orth rows I
+      meas ind law
+      (fun j => u j) unit (ε/2) (by positivity) (by linarith)
+    let D : Set Ω := {ω | ε/2 ≤ |(∑ k, (Real.sqrt ((n:ℝ)/m) *
+        (∑ j, W (I k ω) j * u j))^2) - 1|}
+    have sub : {ω | ε/2 < |C26.cfSketchEnergy row u ω - 1|} ⊆ D := by
+      intro ω hω
+      change ε/2 ≤ |(∑ k, (Real.sqrt ((n:ℝ)/m) *
+        (∑ j, W (I k ω) j * u j))^2) - 1|
+      rw [← energy]
+      exact (show ε/2 < |C26.cfSketchEnergy row u ω - 1| from hω).le
+    have rate : -(m:ℝ)*(ε/2)^2/(4*B) = -(m:ℝ)*ε^2/(16*B) := by ring
+    rw [rate] at tail
+    exact (measure_mono sub).trans
+      ((ENNReal.le_ofReal_iff_toReal_le (measure_ne_top _ _) (by
+        positivity)).2 tail)
+  have q := C26.cfQuarterNetTransfer (μ := μ) (LinearIsometry.id :
+    EuclideanSpace ℝ (Fin r) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin r))
+    row ε P cut
+  simpa [row, P] using q
+
+/-!
+**Lemma 15.27 · Translate a tail bound into a row budget.** For β>0, if t≥r log 9+log(2/β), then 2·9ʳ exp(−t)≤β.
+
+**Proof.** Exponentiate the threshold and use the exponential addition and integer power laws. This gives 9ʳ(2/β)≤exp(t). Multiply by β exp(−t).
+-/
+
+theorem cfSampleLogBudget (r : ℕ) (t β : ℝ) (β0 : 0 < β)
+    (budget : (r:ℝ)*Real.log 9 + Real.log (2/β) ≤ t) :
+    (9:ℝ)^r*(2*Real.exp (-t)) ≤ β := by
+  have h := Real.exp_le_exp.mpr budget
+  rw [Real.exp_add, Real.exp_nat_mul,
+    Real.exp_log (by norm_num : (0:ℝ)<9),
+    Real.exp_log (div_pos (by norm_num) β0)] at h
+  calc
+    _ = ((9:ℝ)^r*(2/β))*Real.exp (-t)*β := by field_simp
+    _ ≤ Real.exp t * Real.exp (-t) * β :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right h (Real.exp_pos _).le) β0.le
+    _ = β := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero,
+      one_mul]
+
+variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+
+/-!
+**Proposition 15.28 · Combine two randomness budgets.** On a product of probability spaces let E be a measurable failure event. If the first-stage good set G is measurable with complement of measure at most γ, and every fiber of E over G has measure at most β with 0≤β≤1, then E has measure at most γ+(1−γ)β.
+
+**Proof.** The product-measure integral of the fiber measures is bounded by one on the complement of G and by β on G. Integrate the two indicators. If p is the measure of the complement, the resulting bound is p+(1−p)β. This is increasing in p for β≤1, so use p≤γ.
+-/
+
+theorem cfSampleCombinedBudget (μ : Measure X) (ν : Measure Y)
+    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    (E : Set (X × Y)) (Emeas : MeasurableSet E)
+    (G : Set X) (Gmeas : MeasurableSet G)
+    (γ β : ℝ) (β0 : 0 ≤ β) (β1 : β ≤ 1)
+    (first : μ.real Gᶜ ≤ γ)
+    (fiber : ∀ x ∈ G, ν.real (Prod.mk x ⁻¹' E) ≤ β) :
+    (μ.prod ν).real E ≤ γ + (1-γ)*β := by
+  let b := ENNReal.ofReal β
+  let bad := Gᶜ.indicator (fun _ => (1:ENNReal))
+  let good := G.indicator (fun _ => b)
+  have mbad : Measurable bad := measurable_const.indicator Gmeas.compl
+  have bound : μ.prod ν E ≤ μ Gᶜ + b*μ G := calc
+    _ = ∫⁻ x, ν (Prod.mk x ⁻¹' E) ∂μ := Measure.prod_apply Emeas
+    _ ≤ ∫⁻ x, bad x + good x ∂μ := by
+      apply lintegral_mono
+      intro x
+      by_cases hx : x ∈ G
+      · simp [bad, good, hx]
+        exact (ENNReal.le_ofReal_iff_toReal_le (measure_ne_top _ _)
+          β0).2 (fiber x hx)
+      · simp [bad, good, hx]
+        simpa using (measure_mono (μ := ν) (Set.subset_univ (Prod.mk x
+          ⁻¹' E)))
+    _ = _ := by
+      rw [lintegral_add_left mbad]
+      simp [bad, good, lintegral_indicator Gmeas.compl,
+        lintegral_indicator Gmeas,
+        lintegral_const]
+  have hbad : μ Gᶜ ≠ ∞ := measure_ne_top _ _
+  have hgood : b * μ G ≠ ∞ := ENNReal.mul_ne_top ENNReal.ofReal_ne_top
+    (measure_ne_top _ _)
+  have real_bound := ENNReal.toReal_mono (ENNReal.add_ne_top.2
+    ⟨hbad,hgood⟩) bound
+  rw [ENNReal.toReal_add hbad hgood, ENNReal.toReal_mul,
+    ENNReal.toReal_ofReal β0] at real_bound
+  have good_eq : μ.real G = 1-μ.real Gᶜ := by
+    have h := measureReal_compl (μ := μ) Gmeas.compl
+    simpa [measureReal_def] using h
+  calc
+    _ ≤ μ.real Gᶜ + β*μ.real G := real_bound
+    _ = μ.real Gᶜ + (1-μ.real Gᶜ)*β := by rw [good_eq, mul_comm]
+    _ ≤ _ := by
+      nlinarith [mul_nonneg (sub_nonneg.2 first) (sub_nonneg.2 β1)]
+
+/-!
+**Theorem 15.29 · A measurable two-stage sampling model.** Let W be a random matrix with measurable entries, n>0 rows and r columns that are orthonormal almost surely. Suppose the chance that any scaled row energy exceeds B>0 is at most γ. On a separate probability space draw m>0 independent uniform row indices, and give the two stages their product law. If 0<ε<1, 0<β≤1 and mε²/(16B)≥r log 9+log(2/β), the probability of uniform strict failure is at most γ+(1−γ)β.
+
+**Proof.** The good first-stage set requires the column Gram equalities and the row inequalities. These are finitely many measurable conditions. Its complement is contained in the union of the row failure and the null Gram exception. Each sampled row entry is a finite sum of the measurable candidate entries restricted to the events selecting their respective indices. Lemma 12.11 gives measurability of the uniform strict failure. For a good first-stage outcome the fiber is exactly the fixed-frame sampling event. The quarter-net estimate and the logarithmic threshold bound that fiber by β. Apply the product-budget proposition.
+-/
+
+theorem cfSampleSampleAfterMixing (μ : Measure X) (ν : Measure Y)
+    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    {n r m : ℕ} (hn : 0 < n) (hm : 0 < m)
+    (W : X → Fin n → Fin r → ℝ) (wm : ∀ i j, Measurable (fun x => W x i
+      j))
+    (orth : ∀ᵐ x ∂μ, ∀ a b : Fin r,
+      ∑ i, W x i a * W x i b = if a = b then 1 else 0)
+    (B : ℝ) (hB : 0 < B) (γ : ℝ)
+    (first : μ.real {x | ∃ i, B < (n:ℝ) * ∑ j, (W x i j)^2} ≤ γ)
+    (I : Fin m → Y → Fin n) (im : ∀ k, Measurable (I k))
+    (ind : iIndepFun I ν) (law : ∀ k, HasLaw (I k) (uniformOn Set.univ)
+      ν)
+    (ε : ℝ) (he : 0 < ε) (hlt : ε < 1)
+    (β : ℝ) (β0 : 0 < β) (β1 : β ≤ 1)
+    (budget : (r:ℝ)*Real.log 9 + Real.log (2/β) ≤ (m:ℝ)*ε^2/(16*B)) :
+    let row := fun k (p : X × Y) => WithLp.toLp 2
+      (fun j => Real.sqrt (n:ℝ) * W p.1 (I k p.2) j)
+    (μ.prod ν).real {p | ∃ u : EuclideanSpace ℝ (Fin r),
+      ε * ‖u‖^2 < |C26.cfSketchEnergy row u p - ‖u‖^2|} ≤ γ + (1-γ)*β
+        := by
+  classical
+  let isFrame (x : X) : Prop := ∀ a b : Fin r,
+    ∑ i, W x i a * W x i b = if a = b then 1 else 0
+  let G : Set X := {x | isFrame x ∧ ∀ i, (n:ℝ) * ∑ j, (W x i j)^2 ≤ B}
+  let row := fun k (p : X × Y) => WithLp.toLp 2
+    (fun j => Real.sqrt (n:ℝ) * W p.1 (I k p.2) j)
+  let E : Set (X × Y) := {p | ∃ u : EuclideanSpace ℝ (Fin r),
+    ε * ‖u‖^2 < |C26.cfSketchEnergy row u p - ‖u‖^2|}
+  have Gmeas : MeasurableSet G := by
+    simp only [G, isFrame, Set.ofPred_and, Set.ofPred_forall]
+    apply MeasurableSet.inter
+    · exact MeasurableSet.iInter fun a => MeasurableSet.iInter fun b =>
+        measurableSet_eq_fun (Finset.measurable_sum _ fun i _ => (wm i
+          a).mul (wm i b))
+          measurable_const
+    · apply MeasurableSet.iInter
+      intro i
+      have mrow : Measurable (fun x => ∑ j : Fin r, (W x i j)^2) :=
+        Finset.measurable_sum Finset.univ fun j _ => (wm i j).pow_const
+          2
+      exact measurableSet_le (measurable_const.mul mrow)
+        measurable_const
+  have row_meas (k) : Measurable (row k) := by
+    apply (WithLp.measurable_toLp 2 (Fin r → ℝ)).comp
+    apply Measurable.of_eval
+    intro j
+    apply measurable_const.mul
+    have eq : (fun p : X × Y => W p.1 (I k p.2) j) =
+        (fun p => ∑ i : Fin n, if I k p.2 = i then W p.1 i j else 0) :=
+          by
+      funext p
+      simp
+    rw [eq]
+    apply Finset.measurable_sum
+    intro i _
+    exact Measurable.ite
+      (measurableSet_eq_fun ((im k).comp measurable_snd)
+        measurable_const)
+      ((wm i j).comp measurable_fst) measurable_const
+  have Emeas : MeasurableSet E :=
+    C26.cfSubspaceFailureMeasurable
+      (LinearIsometry.id : EuclideanSpace ℝ (Fin r) →ₗᵢ[ℝ]
+        EuclideanSpace ℝ (Fin r))
+      row row_meas ε
+  have null_bad : μ.real {x | ¬ isFrame x} = 0 :=
+    (measureReal_eq_zero_iff (measure_ne_top _ _)).2 (ae_iff.1 orth)
+  let F : Set X := {x | ∃ i, B < (n:ℝ) * ∑ j, (W x i j)^2}
+  have sub : Gᶜ ⊆ F ∪ {x | ¬isFrame x} := by
+    intro x hx
+    by_cases hxO : isFrame x
+    · apply Or.inl
+      by_contra absent
+      exact hx (show x ∈ G from ⟨hxO, fun i => le_of_not_gt (fun t =>
+        absent ⟨i,t⟩)⟩)
+    · exact Or.inr hxO
+  have first_le : μ.real Gᶜ ≤ γ := calc
+    _ ≤ μ.real (F ∪ {x | ¬isFrame x}) := measureReal_mono sub
+    _ ≤ μ.real F + μ.real {x | ¬isFrame x} := measureReal_union_le _ _
+    _ ≤ γ := by rw [null_bad, add_zero]; exact first
+  have βbound : (↑(9^r : ℕ):ENNReal) *
+      ENNReal.ofReal (2 * Real.exp (-(m:ℝ)*ε^2/(16*B))) ≤
+        ENNReal.ofReal β := by
+    rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity)]
+    push_cast
+    apply ENNReal.ofReal_le_ofReal
+    simpa only [neg_div, neg_mul] using cfSampleLogBudget r
+      ((m:ℝ)*ε^2/(16*B)) β β0 budget
+  have section_bound (x : X) (hx : x ∈ G) : ν.real (Prod.mk x ⁻¹' E) ≤
+    β := by
+    have h := cfSampleFixedSamplingUniform hn hm B hB (W x) hx.1 hx.2
+      I im ind law ε he hlt
+    exact (ENNReal.le_ofReal_iff_toReal_le (measure_ne_top _ _)
+      β0.le).1 (h.trans βbound)
+  exact cfSampleCombinedBudget μ ν E Emeas G Gmeas γ β β0.le β1
+    first_le section_bound
+
+/-!
+**Theorem 15.30 · Mix, then sample with the smaller budget.** Let n,r,m>0, let Q have orthonormal columns and let H be a flat orthogonal matrix of order n. Use an independent fair sign diagonal on the first probability space and independent uniform row indices on the second. Choose B as the smaller of 2r log(2nr/γ) and (128/49)log(2n5ʳ/γ) before either draw, with 0<γ<1. If 0<ε<1, 0<β≤1 and mε²/(16B)≥r log 9+log(2/β), some coefficient vector fails the closed relative squared-energy band with probability at most γ+(1−γ)β.
+
+**Proof.** Both logarithms are positive. Form W=HDQ. Its entries are measurable finite sums, and Corollary 14.10 gives orthonormal columns almost surely. The smaller budget is fixed by n, r and γ alone. If it is the entry budget use Theorem 14.7. Otherwise use the directional row bound. In either case the row failure probability is at most γ. Apply the preceding two-stage theorem with that B.
+-/
+
+theorem cfSampleSignedMixingAndSamplingBest {X Y : Type*}
+    [MeasurableSpace X] [MeasurableSpace Y] (μ : Measure X) (ν :
+      Measure Y)
+    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+    {n r m : ℕ} (hn : 0 < n) (hr : 0 < r) (hm : 0 < m)
+    (S : Fin n → X → ℝ) (sm : ∀ k, Measurable (S k))
+    (si : iIndepFun S μ)
+    (sl : ∀ k, HasLaw (S k) (bernoulliMeasure 1 (-1) C26.cfFairHalf) μ)
+    (H : Fin n → Fin n → ℝ) (Q : Fin n → Fin r → ℝ)
+    (flat : ∀ i k, (H i k)^2 = 1/(n:ℝ))
+    (orthH : ∀ a b : Fin n, ∑ i, H i a * H i b = if a = b then 1 else
+      0)
+    (orthQ : ∀ a b : Fin r, ∑ i, Q i a * Q i b = if a = b then 1 else
+      0)
+    (I : Fin m → Y → Fin n) (im : ∀ k, Measurable (I k))
+    (ind : iIndepFun I ν) (law : ∀ k, HasLaw (I k) (uniformOn Set.univ)
+      ν)
+    (ε : ℝ) (he : 0 < ε) (he1 : ε < 1)
+    (γ : ℝ) (hg : 0 < γ) (hg1 : γ < 1)
+    (β : ℝ) (β0 : 0 < β) (β1 : β ≤ 1)
+    (budget :
+      let B := min ((2*r:ℝ)*Real.log (2*n*r/γ))
+        ((128/49:ℝ)*Real.log (2*n*5^r/γ))
+      (r:ℝ)*Real.log 9 + Real.log (2/β) ≤ (m:ℝ)*ε^2/(16*B)) :
+    let row := fun k (p : X × Y) => WithLp.toLp 2
+      (fun j => Real.sqrt (n:ℝ) * C26.cfMixedEntry S H Q (I k p.2) j
+        p.1)
+    (μ.prod ν).real {p | ∃ u : EuclideanSpace ℝ (Fin r),
+      ε * ‖u‖^2 < |C26.cfSketchEnergy row u p - ‖u‖^2|} ≤ γ + (1-γ)*β
+        := by
+  let W := fun x i j => C26.cfMixedEntry S H Q i j x
+  let entry := (2*r:ℝ)*Real.log (2*n*r/γ)
+  let net := (128/49:ℝ)*Real.log (2*n*5^r/γ)
+  let B := min entry net
+  have logpos (u : ℝ) (hu : 1 ≤ u) : 0 < Real.log (2*n*u/γ) := by
+    apply Real.log_pos
+    rw [lt_div_iff₀ hg, one_mul]
+    have n1 : (1:ℝ) ≤ n := by exact_mod_cast hn
+    have two : (2:ℝ) ≤ 2*n*u := calc
+      (2:ℝ) = 2*1*1 := by ring
+      _ ≤ _ := by gcongr
+    linarith
+  have r1 : (1:ℝ) ≤ r := by exact_mod_cast hr
+  have rpos : (0:ℝ) < r := by exact_mod_cast hr
+  have p1 : (1:ℝ) ≤ 5^r := one_le_pow₀ (by norm_num : (1:ℝ) ≤ 5)
+  have entry_pos : 0 < entry := by
+    dsimp [entry]
+    exact mul_pos (by positivity) (logpos r r1)
+  have net_pos : 0 < net := by
+    dsimp [net]
+    exact mul_pos (by norm_num) (logpos (5^r) p1)
+  have hB : 0 < B := lt_min entry_pos net_pos
+  have wm (i j) : Measurable (fun x => W x i j) := by
+    unfold W C26.cfMixedEntry
+    exact Finset.measurable_sum Finset.univ fun k _ =>
+      measurable_const.mul ((sm k).mul measurable_const)
+  have orth : ∀ᵐ x ∂μ, ∀ a b : Fin r,
+      ∑ i, W x i a * W x i b = if a = b then 1 else 0 := by
+    filter_upwards [C26.cfMixGramAE S sl H Q orthH] with x hx a b
+    exact (hx a b).trans (orthQ a b)
+  have unit (j : Fin r) : ∑ k, (Q k j)^2 = 1 := by
+    simpa [sq] using orthQ j j
+  have first : μ.real {x | ∃ i, B < (n:ℝ) * ∑ j, (W x i j)^2} ≤ γ := by
+    by_cases smaller : entry ≤ net
+    · simpa only [B, min_eq_left smaller] using
+        C26.cfMixRowBudget S sm si sl H Q flat unit hn hr γ hg hg1
+    · simpa only [B, min_eq_right (le_of_not_ge smaller)] using
+        cfSampleMixedRowsHalfnet hn S sm si sl H Q flat orthQ γ hg hg1
+  exact cfSampleSampleAfterMixing μ ν hn hm W wm orth B hB γ first I im
+    ind law
+    ε he he1 β β0 β1 budget
+
+/-!
+**Example 15.31 · An exact two-stage count.** With 100 labels at each stage, declare the first row bad and all its outcomes failures. In every other row let the continuation fail exactly when its label matches the row label. There are 199 failures.
+
+**Proof.** The first row contributes all 100 continuations. The remaining 99 rows each contribute exactly one. Those groups share no first-stage label, so their counts add. Thus the failure probability is 199/10000 for uniform choices.
+-/
+
+theorem cfSampleAttainCount :
+    (∑ i : Fin 100, ((if i = 0 then Finset.univ else {i}) : Finset (Fin
+      100)).card)
+      = 199 := by
+  classical
+  have hsub : ({0} : Finset (Fin 100)) ⊆ Finset.univ :=
+    Finset.subset_univ _
+  rw [← Finset.sum_sdiff hsub]
+  rw [Finset.sum_singleton]
+  have h : (∑ i ∈ (Finset.univ : Finset (Fin 100)) \ {0},
+      ((if i = 0 then Finset.univ else {i}) : Finset (Fin 100)).card) =
+        99 := by
+    calc
+      _ = ∑ _i ∈ (Finset.univ : Finset (Fin 100)) \ {0}, 1 := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        have ne : i ≠ 0 := by simpa using (Finset.mem_sdiff.mp hi).2
+        simp [ne]
+      _ = _ := by simp [Finset.card_sdiff_of_subset (Finset.subset_univ
+        _)]
+  rw [h]
+  norm_num
+
+end
+
+/-!
+## What this bound buys
+
+The elementary proof pays for a second net with 9ʳ points. Chapter 20 will develop a matrix concentration alternative. Also, a sufficient row threshold larger than the original row count gives no guarantee of compression, though sampling with replacement remains well defined. The next chapter studies how the original row energies can guide a different choice of sampling distribution.
 
 # 16. A row seen from the column space
 

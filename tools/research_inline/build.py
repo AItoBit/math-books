@@ -181,7 +181,9 @@ def check_print(starts,count):
         toc_pages=starts[0]-2
         assert links==len(starts)+count-1+toc_pages*(toc_pages-1)
         for (t,blocks),a,b in zip(chapters,starts,starts[1:]+[count+1]):
-            body=''.join(pdf[i].get_text(clip=fitz.Rect(33,48,534,695)*printbook.scale) for i in range(a-1,b-1))
+            # Compare above the footer at the same inset for each print size.
+            text_area=fitz.Rect(33,48,534,printbook.H-53.35)*printbook.scale
+            body=''.join(pdf[i].get_text(clip=text_area) for i in range(a-1,b-1))
             expected=t
             for k,x in blocks:
                 figure=diagrams.drawing(x)

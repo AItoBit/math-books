@@ -52,6 +52,10 @@ import C26
 #print axioms C26.cfFailureUnion
 #print axioms C26.cfUniformFailure
 #print axioms C26.cfPairFailure
+#print axioms C26.cfGaussianRelative
+#print axioms C26.cfGaussianPairs
+#print axioms C26.cfGaussianPairBudget
+#print axioms C26.cfGaussianPairsExist
 #print axioms C26.cfPacking
 #print axioms C26.cfAbsorb
 #print axioms C26.cfAugmentedCount

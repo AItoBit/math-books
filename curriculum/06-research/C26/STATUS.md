@@ -1,12 +1,12 @@
 # C26 · Draft review
 
-[Randomized Numerical Linear Algebra](README.md) is a 365-page working edition with a 350-page target for readers of C3 and P8. The local priority list and the research catalogue agree on all 120 listed codes, titles, prerequisites and page targets.
+[Randomized Numerical Linear Algebra](README.md) is a 350-page working edition for readers of C3 and P8. The local priority list and the research catalogue agree on all 120 listed codes, titles, prerequisites and page targets.
 
 [PR #89](https://github.com/AItoBit/math-books/pull/89) continues the sign-census edition. [PR #88](https://github.com/AItoBit/math-books/pull/88) is a separate alternative for the same catalogue paths. Review their differences before choosing a single edition.
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 100 numbered arguments with the formal statements in Chapters 1–22 and 46. Several of these proofs take mathematical facts as inputs. There are 148 further numbered arguments in Chapters 23–45 and 47–60 awaiting comparison. The unnumbered arguments also need review.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 104 numbered arguments with the formal statements in Chapters 1–22 and 46. Several of these proofs take mathematical facts as inputs. There are 148 further numbered arguments in Chapters 23–45 and 47–60 awaiting comparison. The unnumbered arguments also need review.
 
 The library includes a proof of the lower-tail estimate for a finite array of independent fair signs. It uses an ordered field with an explicit Archimedean property and four laws of the exponential. It never samples a continuous random variable. The upper-tail argument using an auxiliary normal variable still depends on the Gaussian integral and a change of averaging order.
 
@@ -17,8 +17,7 @@ tilted moment and integrability, multiply moments of independent rows,
 derive both rates by integration and obtain the two-sided tail bound. The
 final corollary applies it to a fixed unit vector and independent standard
 Gaussian vector rows. This supplies the one-direction estimate assumed by the
-earlier numerical certificates. The book still needs a formal end-to-end
-link from the full sketch model to the simultaneous pair and subspace events.
+earlier numerical certificates. The inline results 11.8–11.11 extend the estimate to arbitrary differences, aggregate the events, and prove both the logarithmic row budget and the existence of a good realization. The uniform event over an entire subspace is a separate obligation.
 
 | Item | What was checked | Assumptions and scope |
 | --- | --- | --- |
@@ -29,6 +28,10 @@ link from the full sketch model to the simultaneous pair and subspace events.
 | 11.5 | The full finite union inequality, proved by list induction and two-set subadditivity. | One Mathlib measure on a common measurable space. No independence premise. |
 | 11.6 | The length times a uniform event bound and the resulting decision budget. | The per-event bound is supplied as an explicit hypothesis. |
 | 11.7 | The union of the pair events has bound N(N−1)p. | The per-pair tail bound 2p is supplied. This covers the empty cases through the same enumeration. |
+| 11.8 | Homogeneity gives the Gaussian estimate for nonzero fixed vectors. Zero cannot fail. | Standard Gaussian row model, positive row count and distortion below one. |
+| 11.9 | The normalized one-direction bound controls all labelled distances simultaneously. | Points are fixed before the draw. The events need no independence. |
+| 11.10 | A logarithmic number of rows suffices for the target failure probability. | At least two labels and a positive budget δ. |
+| 11.11 | A sketch preserving all the distances exists. | Under the same row bound and δ<1. |
 | 12.1 | The integer comparison and finite termination of the extension argument are checked. | A volume comparison on every finite separated list remains an input. |
 | 12.2 | The actual quadratic-form expansion, the cover argument and positive-factor absorption are checked. | Attainment and local bilinear estimates are inputs. |
 | 12.3 | The union estimate and exponential comparison imply risk at most 1/64 at 5287 rows. | The thirteen-dimensional net size and fixed-direction Gaussian estimate are inputs. |
@@ -40,9 +43,9 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 | Label | Text or model | Proof and remaining work |
 | --- | --- | --- |
-| 11-A | Normalizing differences | Locations.same_ray proves invariance under positive scaling of the squared lengths. Connect an arbitrary linear sketch to the normalized representative, including zero and reversed differences. |
+| 11-A | Normalizing differences | Lemma 11.8 checks homogeneous energy scaling and the zero case. Theorem 11.9 checks the reversal of a difference and includes repeated locations. |
 | 11-B | Union of failures | Proposition 11.5 proves the finite union inequality for an arbitrary Mathlib measure. Locations.union also checks the indicator argument in the abstract probability-functional model. Locations.matched permits a separate joint lower bound within each pair. The bivariate gamma distribution is a research reading. |
-| 11-C | Pairwise guarantee | Locations.shared_draw, no_pairs and pair_threshold handle the list, the degenerate sizes and the threshold via an exponential identity. Supply the one-vector law and the inverse logarithm identity. |
+| 11-C | Pairwise guarantee | Theorem 11.9 and Corollaries 11.10–11.11 prove the simultaneous Gaussian estimate, sufficient row threshold and existence claim. The separate whole-subspace result remains open in this edition. |
 | 11-D | Query selection | Locations.neighbor allows an arbitrary query under a simultaneous event. For a single fixed query one can restrict the event to its candidates. A probability statement for query selection outside the file would require different assumptions. |
 | 11-E | Projection | Locations.linear, range_iff and orthogonal give a linear idempotent with the required perpendicular residual. The generators sum to the all-ones vector. The normalized map kills it. |
 | 12-A | Sphere packing | Nets.extend constructs a covering list under a uniform finite cap. The comparison by disjoint-ball volumes remains external. |
@@ -62,11 +65,12 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 248 inline and 620 public companion declarations.
-- The rendered PDF has 365 pages against a target of 350 and 438 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 252 inline and 620 public companion declarations.
+- The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
+- The print profile meets the page target with unchanged type sizes, margins and content. The body and Lean code both use tighter line spacing.
 - The manifest records SHA-256 hashes of the primary editions. The companion audit includes a separate hash for each module.
 
 ## Outstanding work
 
-Review the other 148 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Connect the fixed-direction bound to simultaneous sketch guarantees and close the remaining geometric and analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.
+Review the other 148 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Close the uniform guarantee over an entire subspace and the remaining geometric and analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.

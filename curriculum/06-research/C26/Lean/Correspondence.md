@@ -2,7 +2,7 @@
 
 For each entry, open the numbered argument in [the book](../C26.lean). The second column names the inline theorem. In the third column, `Fit.plane` means `C26.Fit.plane` in [Fit.lean](C26Lab/Fit.lean). Names follow the same convention in every companion module.
 
-These 100 entries are a first comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The other 148 numbered arguments have inline proofs of specific statements and await this comparison. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
+These 104 entries are a first comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The other 148 numbered arguments have inline proofs of specific statements and await this comparison. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
 
 The scalar results use Lean's standard algebraic interfaces. For instance a statement quantified over an ordered field applies to real arithmetic given those instances. This project does not construct the real numbers. Running [verify.py](verify.py) checks both sets of names, the order of statements and arguments, and axiom dependencies. Mathematical correspondence requires reading the hypotheses and the conclusion.
 
@@ -60,6 +60,10 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 11.5 | `cfFailureUnion` | Inline only | Exact. An arbitrary measure on one measurable space. The two-set inequality is the induction step for the explicit list union, including the empty list. |
 | 11.6 | `cfUniformFailure` | Inline only | Exact. Each listed event has measure at most p. Summation yields the length bound; the decision budget follows by transitivity. There is no independence premise. |
 | 11.7 | `cfPairFailure` | Inline only | Exact conditional aggregate bound. Each event has a supplied tail bound. The event list comes from the duplicate-free pair enumeration, so the coefficient is the full N(N−1). |
+| 11.8 | `cfGaussianRelative` | Inline only | Exact. Zero directions cannot fail. Homogeneity, normalization and measure monotonicity transfer the fixed unit-vector estimate. |
+| 11.9 | `cfGaussianPairs` | Inline only | Exact for fixed labelled points. Reverse differences and equal labels are handled in the event equality. The enumeration and measure union bound yield the full factor N(N−1). |
+| 11.10 | `cfGaussianPairBudget` | Inline only | Exact. Exponentiate the logarithmic row threshold and cancel the reciprocal exponential. |
+| 11.11 | `cfGaussianPairsExist` | Inline only | Exact. If every outcome failed, the failure event would have measure one, contradicting δ<1. |
 | 12.1 | `cfPacking` | `Nets.extend`, `Nets.packing` | The integer estimate is exact. The companion obtains a covering list by extending separated lists. Disjoint-ball volume comparison is an input. |
 | 12.2 | `cfAbsorb` | `Nets.split_error`, `Nets.absorb`, `Nets.capture`, `Nets.quarter` | A two-term expansion of the actual matrix form and a cover lead to the norm estimate. Attainment on a unit vector and two bilinear bounds are supplied. Existence of the extreme eigenvector is external. |
 | 12.3 | `cfAugmentedCount` | `Nets.row_count`, `Nets.response` | With at most nine to the thirteenth power tests, a common one-direction bound and exponential laws imply risk at most 1/64 with 5287 rows. The dimension and the single-direction law are inputs. |

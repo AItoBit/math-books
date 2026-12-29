@@ -13,6 +13,7 @@ def check(src):
     if book == "C26":
         imports += [
             "Mathlib.MeasureTheory.Measure.Basic",
+            "Mathlib.Analysis.Normed.Module.Normalize",
             "Mathlib.Probability.Distributions.Gaussian.Multivariate",
             "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
             "Mathlib.Tactic.Linarith",

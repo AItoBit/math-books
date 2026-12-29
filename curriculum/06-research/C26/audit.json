@@ -1,7 +1,7 @@
 {
-  "source_sha256": "ca5c867b1228cb1cb8cbe0fa2a3aa169a285a96698ed76847688d05b2f8ee295",
+  "source_sha256": "93bf0f291f16b4382eb80563114759b8650a0e767e9e51e8c820dec43840c992",
   "lean": "4.36.0",
-  "theorems": 248,
+  "theorems": 252,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -215,6 +215,26 @@
       "propext"
     ],
     "C26.cfPairFailure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfGaussianRelative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfGaussianPairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfGaussianPairBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfGaussianPairsExist": [
       "Classical.choice",
       "Quot.sound",
       "propext"

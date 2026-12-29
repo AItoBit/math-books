@@ -1,6 +1,6 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-ca5c867b1228cb1cb8cbe0fa2a3aa169a285a96698ed76847688d05b2f8ee295
-Checked declarations: 248
+93bf0f291f16b4382eb80563114759b8650a0e767e9e51e8c820dec43840c992
+Checked declarations: 252
 'C26.cfLossPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBudget' depends on axioms: [propext, Quot.sound]
 'C26.cfFifteen' does not depend on any axioms
@@ -53,6 +53,10 @@ Checked declarations: 248
 'C26.cfFailureUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfUniformFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfPairFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfGaussianRelative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfGaussianPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfGaussianPairBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfGaussianPairsExist' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfPacking' depends on axioms: [propext]
 'C26.cfAbsorb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfAugmentedCount' depends on axioms: [propext]

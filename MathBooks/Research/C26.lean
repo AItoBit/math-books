@@ -2,6 +2,7 @@ module
 
 public import Std
 public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Tactic.Linarith
@@ -1116,11 +1117,11 @@ A data set contains N fixed vectors in a high-dimensional space. We would like a
 
 ## Count the directions before the draw
 
-For each unordered pair of distinct locations normalize their difference to unit length. Repeated vectors impose no condition, and opposite differences have the same squared norm. There are at most N(N−1)/2 test vectors. Let the sketch be Gaussian as in Chapter 10. The probability that at least one test fails is at most the sum of the individual probabilities, hence at most
+Normalize each nonzero pair difference before drawing the sketch. Repeated locations impose no condition, and reversing a pair preserves the squared norms. There are at most N(N−1)/2 test vectors. Theorem 11.9 combines the individual Gaussian bounds of Chapter 10 into a failure probability at most
 
 N(N−1) exp(−mε²/8).
 
-For N at least two, take m at least 8ε⁻² log(N(N−1)/δ). This proves a form of the Johnson–Lindenstrauss guarantee for squared distances. Even when N is exponential in a parameter k, the row budget for fixed ε and δ grows only linearly in k. The conclusion is meaningful as a dimension reduction when m is smaller than n. If N is zero or one there are no pairs to test. If the data contain many collinear differences, the count can be made much smaller by identifying proportional vectors.
+For N at least two, Corollary 11.10 gives the sufficient row budget m ≥ 8ε⁻² log(N(N−1)/δ). This is the Johnson–Lindenstrauss guarantee in squared-distance form. Even when N is exponential in a parameter k, the row budget for fixed ε and δ grows only linearly in k. The conclusion is meaningful as a dimension reduction when m is smaller than n. If N is zero or one there are no pairs to test. If the data contain many collinear differences, the count can be made much smaller by identifying proportional vectors.
 
 Proposition 11.5 proves the finite union bound used here. All tests use the same draw, so their failure events belong to one probability space. Corollary 11.6 explains how a count of tests turns a per-direction tail estimate into a bound for the full list.
 -/
@@ -1295,7 +1296,7 @@ theorem cfUniformFailure {Ω : Type*} [MeasurableSpace Ω]
 
 **Proposition 11.7 · Apply the budget to unordered pairs.** For N labelled locations, assign an event Aᵢⱼ to each pair i < j < N. Suppose μ(Aᵢⱼ) ≤ 2p for every such pair. Then the measure of their union is at most N(N−1)p. A coincident pair may be assigned the empty event. The bound holds for N=0 and N=1, when the union is empty.
 
-**Proof.** Form the list from Proposition 11.1 and replace each pair by its failure event. The new list has the same length L. Every event in it satisfies the per-pair bound by the membership part of Proposition 11.1. Corollary 11.6 gives L(2p). The length formula gives 2L+N=N² and hence 2L=N(N−1), with the empty case interpreted as zero. Regrouping the multiplication gives the claimed bound. For the Gaussian estimate in this chapter, the remaining input is the fixed-pair tail inequality with p=exp(−mε²/8). □
+**Proof.** Form the list from Proposition 11.1 and replace each pair by its failure event. The new list has the same length L. Every event in it satisfies the per-pair bound by the membership part of Proposition 11.1. Corollary 11.6 gives L(2p). The length formula gives 2L+N=N² and hence 2L=N(N−1), with the empty case interpreted as zero. Regrouping the multiplication gives the claimed bound. Lemma 11.8 supplies the fixed-pair tail estimate needed for the Gaussian model. □
 -/
 
 theorem cfPairFailure {Ω : Type*} [MeasurableSpace Ω]
@@ -1320,6 +1321,210 @@ theorem cfPairFailure {Ω : Type*} [MeasurableSpace Ω]
   refine budget.trans_eq ?_
   rw [count, Nat.cast_mul, Nat.cast_two]
   ac_rfl
+
+/-!
+## From directions to the simultaneous event
+
+For a direction v and a draw of the unscaled Gaussian rows, define its sketch energy E(v) as the sum of the squared row inner products divided by the number m of rows. For the matrix with each row divided by √m, this is the squared norm of the image of v. We will work directly with this energy.
+-/
+
+noncomputable def cfSketchEnergy {Ω : Type*} {m d : Nat}
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin d))
+    (v : EuclideanSpace ℝ (Fin d)) (ω : Ω) : ℝ :=
+  (∑ i, (innerSL ℝ v (row i ω))^2) / (m:ℝ)
+
+/-!
+
+**Lemma 11.8 · Remove the unit-length restriction.** Let the m unscaled rows be independent measurable standard Gaussian vectors and let m>0. For a fixed vector v, write E(v) for the sum of its squared row readings divided by m. If 0<ε<1, the probability of |E(v)−‖v‖²| > ε‖v‖² is at most 2 exp(−mε²/8).
+
+**Proof.** For v=0 every reading is zero and the strict failure inequality is false. For v≠0 put u=v/‖v‖. Each inner product is linear in its first entry, so E(v)=‖v‖²E(u). Subtract ‖v‖², take absolute values, and cancel the positive factor ‖v‖². Every relative failure for v is then in the event |E(u)−1| ≥ ε. The unit-vector bound of Corollary 10.9 and monotonicity of probability give the result. The formal statement uses extended nonnegative measure values. Under a probability measure the values are finite, so the real-valued bound transfers without loss. □
+-/
+
+theorem cfGaussianRelative {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {m d : Nat} (hm : 0 < m)
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin d))
+    (meas : ∀ i, Measurable (row i))
+    (independent : iIndepFun row μ)
+    (law : ∀ i, HasLaw (row i) (stdGaussian _) μ)
+    (v : EuclideanSpace ℝ (Fin d))
+    (e : ℝ) (he : 0 < e) (hlt : e < 1) :
+    μ {ω | e*‖v‖^2 < |cfSketchEnergy row v ω - ‖v‖^2|} ≤
+      2*ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/8)) := by
+  by_cases h : v = 0
+  · subst v
+    simp [cfSketchEnergy]
+  let u := NormedSpace.normalize v
+  have hu : ‖u‖ = 1 := NormedSpace.norm_normalize h
+  have scale : ‖v‖ • u = v := NormedSpace.norm_smul_normalize v
+  have energy (ω : Ω) :
+      cfSketchEnergy row v ω = ‖v‖^2*cfSketchEnergy row u ω := by
+    unfold cfSketchEnergy
+    have sumEq : (∑ i, (innerSL ℝ v (row i ω))^2) =
+        ‖v‖^2 * (∑ i, (innerSL ℝ u (row i ω))^2) := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      have lin : innerSL ℝ v (row i ω) =
+          ‖v‖ * innerSL ℝ u (row i ω) := calc
+        _ = innerSL ℝ (‖v‖ • u) (row i ω) :=
+          congrArg (fun z => innerSL ℝ z (row i ω)) scale.symm
+        _ = _ := by rw [map_smul, smul_apply, smul_eq_mul]
+      rw [lin, mul_pow]
+    rw [sumEq, mul_div_assoc]
+  have cut :
+      {ω | e*‖v‖^2 < |cfSketchEnergy row v ω - ‖v‖^2|} ⊆
+      {ω | e ≤ |cfSketchEnergy row u ω - 1|} := by
+    intro ω hω
+    change e*‖v‖^2 < |cfSketchEnergy row v ω - ‖v‖^2| at hω
+    change e ≤ |cfSketchEnergy row u ω - 1|
+    rw [energy, ← mul_sub_one, abs_mul, abs_of_nonneg (sq_nonneg _)]
+      at hω
+    exact (lt_of_mul_lt_mul_left
+      (by simpa [mul_comm] using hω) (sq_nonneg ‖v‖)).le
+  have : IsProbabilityMeasure μ := independent.isProbabilityMeasure
+  have tail := cfGaussianProjection hm u hu row meas independent
+    law e he hlt
+  apply (measure_mono cut).trans
+  rw [← ENNReal.ofReal_ofNat (n := 2),
+    ← ENNReal.ofReal_mul (by norm_num)]
+  exact (ENNReal.le_ofReal_iff_toReal_le (measure_ne_top _ _)
+    (by positivity)).2 tail
+
+/-!
+
+**Theorem 11.9 · Simultaneous preservation of a fixed data set.** Fix N labelled points before drawing the Gaussian sketch from Lemma 11.8. The probability that there exist two labels in the data set whose squared distance changes by more than ε times that distance is at most N(N−1) exp(−mε²/8). Here the relative error is measured against the original squared distance.
+
+**Proof.** For labels i and j the squared distance before sketching is ‖xᵢ−xⱼ‖² and the squared distance after sketching is E(xᵢ−xⱼ). Equal labels cannot fail. Reversing the order negates the input difference, which preserves both squared quantities. Therefore the failure event is the union of the failure events indexed by i<j<N. By Proposition 11.1 the pair list has exactly those members. Taking the union of its event list amounts to belonging to at least one event, as follows by induction using the union of the head event with the union of the tail. Apply Lemma 11.8 to each fixed difference and use Proposition 11.7 to count the resulting budget. This argument uses a single shared sketch and makes no independence assumption between pair events. □
+-/
+
+theorem cfGaussianPairs {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {m d : Nat} (hm : 0 < m) (n : Nat)
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin d))
+    (meas : ∀ i, Measurable (row i))
+    (independent : iIndepFun row μ)
+    (law : ∀ i, HasLaw (row i) (stdGaussian _) μ)
+    (x : Nat → EuclideanSpace ℝ (Fin d))
+    (e : ℝ) (he : 0 < e) (hlt : e < 1) :
+    μ {ω | ∃ i j, i < n ∧ j < n ∧ e*‖x i-x j‖^2 <
+        |cfSketchEnergy row (x i-x j) ω - ‖x i-x j‖^2|} ≤
+      (↑(n*(n-1)) : ENNReal) *
+        ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/8)) := by
+  let fail := fun ij : Nat × Nat => {ω |
+    e*‖x ij.1-x ij.2‖^2 <
+      |cfSketchEnergy row (x ij.1-x ij.2) ω - ‖x ij.1-x ij.2‖^2|}
+  have unionMem (ω : Ω) (pairs : List (Nat × Nat)) :
+      ω ∈ (pairs.map fail).foldr (· ∪ ·) ∅ ↔
+        ∃ ij ∈ pairs, ω ∈ fail ij := by
+    induction pairs with
+    | nil => simp
+    | cons p ps ih => simp [ih]
+  have hset : {ω | ∃ i j, i < n ∧ j < n ∧ e*‖x i-x j‖^2 <
+        |cfSketchEnergy row (x i-x j) ω - ‖x i-x j‖^2|} =
+      ((cfPairs n).map fail).foldr (· ∪ ·) ∅ := by
+    ext ω
+    rw [unionMem]
+    constructor
+    · rintro ⟨i,j,hin,hjn,hbad⟩
+      rcases lt_trichotomy i j with hij | rfl | hji
+      · exact ⟨(i,j), ((cfPairsFormula n).2.1 i j).2
+          ⟨hij,hjn⟩, hbad⟩
+      · simp [cfSketchEnergy] at hbad
+      · have flip : x i-x j = -(x j-x i) := by abel
+        have eneg (v : EuclideanSpace ℝ (Fin d)) :
+            cfSketchEnergy row (-v) ω = cfSketchEnergy row v ω := by
+          simp [cfSketchEnergy]
+        rw [flip, norm_neg, eneg] at hbad
+        exact ⟨(j,i), ((cfPairsFormula n).2.1 j i).2
+          ⟨hji,hin⟩, hbad⟩
+    · rintro ⟨⟨i,j⟩,hp,hbad⟩
+      obtain ⟨hij,hjn⟩ := ((cfPairsFormula n).2.1 i j).1 hp
+      exact ⟨i,j,hij.trans hjn,hjn,hbad⟩
+  rw [hset]
+  apply cfPairFailure
+  intro i j _ _
+  exact cfGaussianRelative hm row meas independent law
+    (x i-x j) e he hlt
+
+/-!
+
+**Corollary 11.10 · A sufficient row count at confidence 1−δ.** Assume N≥2 and δ>0. Under the previous hypotheses, if mε²/8 ≥ log(N(N−1)/δ), then the probability that any pair fails is at most δ. In the confidence interpretation take δ<1.
+
+**Proof.** Put K=N(N−1) and t=mε²/8. The assumptions give K/δ>0. Exponentiating the row-budget inequality yields K/δ ≤ exp(t), because the exponential is increasing and inverts the logarithm at a positive argument. Multiply by δ exp(−t). The right side is δ since exp(t) exp(−t)=1. The left side is the bound K exp(−t) from Theorem 11.9. For N=0 or N=1 there are no failures by that theorem, so no logarithmic row requirement is needed. □
+-/
+
+theorem cfGaussianPairBudget {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {m d : Nat} (hm : 0 < m) (n : Nat)
+    (hn : 2 ≤ n) (row : Fin m → Ω → EuclideanSpace ℝ (Fin d))
+    (meas : ∀ i, Measurable (row i))
+    (independent : iIndepFun row μ)
+    (law : ∀ i, HasLaw (row i) (stdGaussian _) μ)
+    (x : Nat → EuclideanSpace ℝ (Fin d))
+    (e : ℝ) (he : 0 < e) (hlt : e < 1) (δ : ℝ) (hd : 0 < δ)
+    (budget : Real.log ((↑(n*(n-1)) : ℝ)/δ) ≤ (m:ℝ)*e^2/8) :
+    μ {ω | ∃ i j, i < n ∧ j < n ∧ e*‖x i-x j‖^2 <
+        |cfSketchEnergy row (x i-x j) ω - ‖x i-x j‖^2|} ≤
+      ENNReal.ofReal δ := by
+  have h := cfGaussianPairs hm n row meas independent law x e he hlt
+  refine h.trans ?_
+  rw [← ENNReal.ofReal_natCast,
+    ← ENNReal.ofReal_mul (by positivity)]
+  apply ENNReal.ofReal_le_ofReal
+  let k := (↑(n*(n-1)) : ℝ)
+  let t := (m:ℝ)*e^2/8
+  have hk : 0 < k := by
+    have hpos : 0 < n * (n-1) := Nat.mul_pos (by omega) (by omega)
+    dsimp [k]
+    exact_mod_cast hpos
+  have hratio : k/δ ≤ Real.exp t := by
+    rw [← Real.exp_log (div_pos hk hd)]
+    exact Real.exp_le_exp.mpr budget
+  change k * Real.exp (-(m:ℝ)*e^2/8) ≤ δ
+  have expNeg : -(m:ℝ)*e^2/8 = -t := by dsimp [t]; ring
+  rw [expNeg]
+  calc
+    k * Real.exp (-t) = (k/δ) * Real.exp (-t) * δ := by
+      field_simp [hd.ne']
+    _ ≤ (Real.exp t * Real.exp (-t))*δ :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right hratio (Real.exp_pos _).le) hd.le
+    _ = δ := by
+      rw [← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
+
+/-!
+
+**Corollary 11.11 · A deterministic choice exists.** Under Corollary 11.10 with 0<δ<1, some realization of the sketch preserves every squared distance in the data set to relative error at most ε.
+
+**Proof.** If no realization worked, every outcome would belong to the failure event. Its measure would then be one. Corollary 11.10 gives measure at most δ, which is strictly smaller than one. Thus at least one outcome works simultaneously for every pair. This is an existence proof. It places no bound on the time to certify a proposed realization. □
+-/
+
+theorem cfGaussianPairsExist {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {m d : Nat} (hm : 0 < m) (n : Nat)
+    (hn : 2 ≤ n) (row : Fin m → Ω → EuclideanSpace ℝ (Fin d))
+    (meas : ∀ i, Measurable (row i))
+    (independent : iIndepFun row μ)
+    (law : ∀ i, HasLaw (row i) (stdGaussian _) μ)
+    (x : Nat → EuclideanSpace ℝ (Fin d))
+    (e : ℝ) (he : 0 < e) (hlt : e < 1)
+    (δ : ℝ) (hd : 0 < δ) (hd1 : δ < 1)
+    (budget : Real.log ((↑(n*(n-1)) : ℝ)/δ) ≤ (m:ℝ)*e^2/8) :
+    ∃ ω, ∀ i j, i < n → j < n →
+      |cfSketchEnergy row (x i-x j) ω - ‖x i-x j‖^2| ≤
+        e*‖x i-x j‖^2 := by
+  have : IsProbabilityMeasure μ := independent.isProbabilityMeasure
+  let F : Set Ω := {ω | ∃ i j, i < n ∧ j < n ∧ e*‖x i-x j‖^2 <
+    |cfSketchEnergy row (x i-x j) ω - ‖x i-x j‖^2|}
+  have hF : μ F < 1 :=
+    (cfGaussianPairBudget hm n hn row meas independent law
+      x e he hlt δ hd budget).trans_lt (ENNReal.ofReal_lt_one.2 hd1)
+  by_contra none
+  have every (ω : Ω) : ω ∈ F := by
+    by_contra absent
+    apply none
+    refine ⟨ω, fun i j hi hj => le_of_not_gt ?_⟩
+    intro hbad
+    exact absent ⟨i,j,hi,hj,hbad⟩
+  rw [Set.eq_univ_of_forall every, measure_univ] at hF
+  exact (lt_irrefl _ hF)
 
 /-!
 # 12. From a finite net to an entire sphere

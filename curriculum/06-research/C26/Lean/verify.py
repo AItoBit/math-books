@@ -66,19 +66,33 @@ meta = json.loads((book / "audit.json").read_text(encoding="utf-8"))
 volume = book / "C26.lean"
 check(hashlib.sha256(volume.read_bytes()).hexdigest() == meta["source_sha256"], "Rebuild C26 first")
 raw, code = source(volume)
+# Keep the Std-only companion insulated from the book's Mathlib instances.
+# Generate these declarations from the exact blocks printed in Chapter 11.
+kernel = []
+for name in ("def cfPairs", "theorem cfPairsFormula", "theorem cfPacking",
+             "theorem cfNetChoice", "def cfEvenProd", "theorem cfCosh"):
+    hits = re.findall(r"(?ms)^"+name+r"\b.*?(?=^/-!)", raw)
+    check(len(hits)==1, f"Missing or duplicate canonical source block: {name}")
+    kernel.append(hits[0].rstrip())
+sync(here / "C26StdKernel.lean",
+     "import Std\n\nset_option warningAsError true\n\n"
+     + "namespace C26.StdKernel\n\n" + "\n\n".join(kernel)
+     + "\n\nend C26.StdKernel\n")
 kinds = "Theorem|Lemma|Proposition|Exercise|Example|Counterexample|Corollary"
 label = re.compile(r"^\*\*(" + kinds + r") (\d+)\.(\d+) · (.+?[.?])\*\* (.+)$", re.M)
 proof = re.compile(r"^\*\*(Proof|Solution)\.\*\* ", re.M)
 events = sorted((m.start(), k, m) for k, regex in enumerate([label, proof, public])
                 for m in regex.finditer(raw))
-check(len(events) == 720, "Expected 240 numbered arguments")
+ids = [(ch, n) for ch in range(1, 61)
+       for n in range(1, 8 if ch == 11 else 5)]
+check(len(events) == 3*len(ids), f"Expected {len(ids)} numbered arguments")
 numbered = {}
-for j in range(240):
+for j, item in enumerate(ids):
     part = events[3*j:3*j+3]
     check([e[1] for e in part] == [0, 1, 2], f"Broken order at item {j+1}")
     a, b, c = [e[2] for e in part]
     kind, ch, n, title, claim = a.groups()
-    check((int(ch), int(n)) == (1+j//4, 1+j%4), "Sequence error " + title)
+    check((int(ch), int(n)) == item, "Sequence error " + title)
     check((kind == "Exercise") == (b[1] == "Solution"), "Wrong argument type " + title)
     numbered[ch+"."+n] = c[1]
 inline = [prefix + n for n in numbered.values()]
@@ -103,6 +117,7 @@ check(len(set(inline + supp)) == len(inline + supp), "Duplicate name")
 index = (here / "Correspondence.md").read_text(encoding="utf-8")
 rows = re.findall(r"^\| (\d+\.\d+) \| ([^|]+) \| ([^|]+) \|", index, re.M)
 expected = [f"{ch}.{n}" for ch in [*range(1, 23), 46] for n in range(1, 5)]
+expected[44:44] = ["11.5", "11.6", "11.7"]
 check([r[0] for r in rows] == expected, "Review set or order changed")
 for num, name, extras in rows:
     check(numbered[num] == name.strip(chr(96)), "Inline link at " + num)

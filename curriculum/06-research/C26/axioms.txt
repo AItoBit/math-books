@@ -1,13 +1,13 @@
-Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-7c3508bde592b5a2b69821c5f4ef60919e06c0a0255d3088e15eb28a3b9d150e
-Checked declarations: 240
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+c47671c9a4486cd70fa16800a0fbf5c56f186d39eef6fc4efe3197adaaeff935
+Checked declarations: 243
 'C26.cfLossPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBudget' depends on axioms: [propext, Quot.sound]
 'C26.cfFifteen' does not depend on any axioms
 'C26.cfAmortized' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfPythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfResolved' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.cfUnavoidable' does not depend on any axioms
+'C26.cfUnavoidable' depends on axioms: [propext]
 'C26.cfSingular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfPredict' depends on axioms: [propext, Quot.sound]
 'C26.cfRoundedGram' does not depend on any axioms
@@ -20,7 +20,7 @@ Checked declarations: 240
 'C26.cfAdaptive' depends on axioms: [propext, Quot.sound]
 'C26.cfCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfPolar' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.cfAxesOnly' does not depend on any axioms
+'C26.cfAxesOnly' depends on axioms: [propext]
 'C26.cfTransfer' does not depend on any axioms
 'C26.cfTenPercent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBadResponse' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -30,29 +30,32 @@ Checked declarations: 240
 'C26.cfMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfFourth' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.cfDependent' does not depend on any axioms
+'C26.cfDependent' depends on axioms: [propext]
 'C26.cfAverage' depends on axioms: [propext]
 'C26.cfRepeat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfMarkov' depends on axioms: [propext, Quot.sound]
-'C26.cfRepeatBudget' does not depend on any axioms
+'C26.cfRepeatBudget' depends on axioms: [propext]
 'C26.cfMedian' depends on axioms: [propext, Quot.sound]
-'C26.cfNotLinear' does not depend on any axioms
+'C26.cfNotLinear' depends on axioms: [propext]
 'C26.cfTilts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfIntegrands' depends on axioms: [propext, Quot.sound]
 'C26.cfGaussianBudget' does not depend on any axioms
 'C26.cfScaling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfPairsFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.cfSimplex' does not depend on any axioms
+'C26.cfSimplex' depends on axioms: [propext]
 'C26.cfMargin' depends on axioms: [propext]
 'C26.cfLostDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfFailureUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfUniformFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfPairFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfPacking' depends on axioms: [propext]
 'C26.cfAbsorb' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.cfAugmentedCount' does not depend on any axioms
-'C26.cfNetChoice' does not depend on any axioms
+'C26.cfAugmentedCount' depends on axioms: [propext]
+'C26.cfNetChoice' depends on axioms: [propext]
 'C26.cfCosh' depends on axioms: [propext, Quot.sound]
 'C26.cfLowerTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfMomentLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.cfSignRows' does not depend on any axioms
+'C26.cfSignRows' depends on axioms: [propext]
 'C26.cfPairStage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfStageCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfMixedRow' depends on axioms: [propext, Quot.sound]
@@ -66,7 +69,7 @@ Checked declarations: 240
 'C26.rsDeletion' depends on axioms: [propext, Quot.sound]
 'C26.rsRemoved' depends on axioms: [propext, Quot.sound]
 'C26.rsDrawCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.rsFourRows' does not depend on any axioms
+'C26.rsFourRows' depends on axioms: [propext]
 'C26.rsWithout' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsRotate' depends on axioms: [propext, Quot.sound]
 'C26.rsAggregate' depends on axioms: [propext]
@@ -79,12 +82,12 @@ Checked declarations: 240
 'C26.rsMarkov' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsDerivative' depends on axioms: [propext, Quot.sound]
 'C26.rsDominance' depends on axioms: [propext]
-'C26.rsChernoffCount' does not depend on any axioms
+'C26.rsChernoffCount' depends on axioms: [propext]
 'C26.rsAllocate' depends on axioms: [propext, Quot.sound]
 'C26.rsBands' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsMissPair' depends on axioms: [propext, Quot.sound]
 'C26.rsMissBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.rsSixLabels' does not depend on any axioms
+'C26.rsSixLabels' depends on axioms: [propext]
 'C26.rsTwoMaps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsNormalize' depends on axioms: [propext]
 'C26.rsNullRow' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -94,9 +97,9 @@ Checked declarations: 240
 'C26.rsSignBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsPairEnergy' depends on axioms: [propext, Quot.sound]
 'C26.rsFit' depends on axioms: [propext, Quot.sound]
-'C26.rsFitBudget' does not depend on any axioms
+'C26.rsFitBudget' depends on axioms: [propext]
 'C26.rsWitness' depends on axioms: [propext, Quot.sound]
-'C26.rsSharedPilot' does not depend on any axioms
+'C26.rsSharedPilot' depends on axioms: [propext]
 'C26.rsCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsConditionTargets' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsRightSolve' depends on axioms: [propext, Quot.sound]
@@ -104,9 +107,9 @@ Checked declarations: 240
 'C26.rsBalance' depends on axioms: [propext, Quot.sound]
 'C26.rsUndamped' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsGeometric' depends on axioms: [propext]
-'C26.rsPrecision' does not depend on any axioms
+'C26.rsPrecision' depends on axioms: [propext]
 'C26.rsPlateau' depends on axioms: [propext, Quot.sound]
-'C26.rsStop' does not depend on any axioms
+'C26.rsStop' depends on axioms: [propext]
 'C26.rsRelativeStop' depends on axioms: [propext, Quot.sound]
 'C26.rsDrift' depends on axioms: [propext, Quot.sound]
 'C26.rsShrink' depends on axioms: [propext, Quot.sound]
@@ -122,41 +125,41 @@ Checked declarations: 240
 'C26.rsOffset' depends on axioms: [propext, Quot.sound]
 'C26.rsSelectionTrap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rfNoSlack' depends on axioms: [propext, Quot.sound]
-'C26.rfNonunique' does not depend on any axioms
+'C26.rfNonunique' depends on axioms: [propext]
 'C26.rfStorage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rfLastWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rfTrialResidual' depends on axioms: [propext]
 'C26.rfTransfer' depends on axioms: [propext, Quot.sound]
-'C26.rfTilted' does not depend on any axioms
+'C26.rfTilted' depends on axioms: [propext]
 'C26.rfMissLeading' depends on axioms: [propext, Quot.sound]
 'C26.rfReciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rfWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.rfTwoScales' does not depend on any axioms
+'C26.rfTwoScales' depends on axioms: [propext]
 'C26.rfRepeated' depends on axioms: [propext]
 'C26.rfSaved' depends on axioms: [propext, Quot.sound]
 'C26.rfTiltLimit' depends on axioms: [propext]
-'C26.rfTwoDiagnostics' does not depend on any axioms
+'C26.rfTwoDiagnostics' depends on axioms: [propext]
 'C26.rfTailSplit' depends on axioms: [propext]
 'C26.rfJensenPair' depends on axioms: [propext, Quot.sound]
 'C26.rfMomentBudget' depends on axioms: [propext]
-'C26.rfSixProducts' does not depend on any axioms
-'C26.rfUnbroken' does not depend on any axioms
+'C26.rfSixProducts' depends on axioms: [propext]
+'C26.rfUnbroken' depends on axioms: [propext]
 'C26.rfAtOne' does not depend on any axioms
 'C26.rfLeakRoot' depends on axioms: [propext, Quot.sound]
-'C26.rfFilter' does not depend on any axioms
+'C26.rfFilter' depends on axioms: [propext]
 'C26.rfHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rfCompare' depends on axioms: [propext, Quot.sound]
-'C26.rfSeparateMax' does not depend on any axioms
+'C26.rfSeparateMax' depends on axioms: [propext]
 'C26.rfScore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rfBudgetChoice' does not depend on any axioms
 'C26.rfMissMass' depends on axioms: [propext, Quot.sound]
 'C26.rfGap' depends on axioms: [propext, Quot.sound]
 'C26.rfNearTie' does not depend on any axioms
-'C26.rfCenters' does not depend on any axioms
-'C26.rfSymFailure' does not depend on any axioms
+'C26.rfCenters' depends on axioms: [propext]
+'C26.rfSymFailure' depends on axioms: [propext]
 'C26.rfCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rfZeroPivot' depends on axioms: [propext, Quot.sound]
-'C26.rfDuplicate' does not depend on any axioms
+'C26.rfDuplicate' depends on axioms: [propext]
 'C26.rfTraceBridge' depends on axioms: [propext, Quot.sound]
 'C26.rfWrongOrder' does not depend on any axioms
 'C26.rfTraceBox' depends on axioms: [propext, Quot.sound]
@@ -179,25 +182,25 @@ Checked declarations: 240
 'C26.rfVarianceBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rfMenu' depends on axioms: [propext, Quot.sound]
 'C26.rfReserve' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.rfSharedBatch' does not depend on any axioms
+'C26.rfSharedBatch' depends on axioms: [propext]
 'C26.rfCertifiedShift' does not depend on any axioms
 'C26.trFour' depends on axioms: [propext, Quot.sound]
 'C26.trTrade' does not depend on any axioms
 'C26.trBlind' does not depend on any axioms
 'C26.trSkew' depends on axioms: [propext, Quot.sound]
 'C26.trThree' depends on axioms: [propext, Quot.sound]
-'C26.trFourth' does not depend on any axioms
+'C26.trFourth' depends on axioms: [propext]
 'C26.trPositive' depends on axioms: [propext, Quot.sound]
 'C26.trZeroMean' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.trAmplify' depends on axioms: [propext, Quot.sound]
-'C26.trBudget' does not depend on any axioms
+'C26.trBudget' depends on axioms: [propext]
 'C26.trMedian' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.trRepeat' does not depend on any axioms
+'C26.trRepeat' depends on axioms: [propext]
 'C26.trRotated' depends on axioms: [propext, Quot.sound]
 'C26.trMoreNoise' does not depend on any axioms
 'C26.trMix' depends on axioms: [propext]
 'C26.trCost' depends on axioms: [propext, Quot.sound]
-'C26.trTailBound' depends on axioms: [propext, Quot.sound]
+'C26.trTailBound' depends on axioms: [propext]
 'C26.trHutch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.trBreakEven' depends on axioms: [propext, Quot.sound]
 'C26.trBalance' depends on axioms: [propext, Quot.sound]
@@ -206,30 +209,30 @@ Checked declarations: 240
 'C26.trShare' depends on axioms: [propext, Quot.sound]
 'C26.trRankLoss' does not depend on any axioms
 'C26.trOuterEntry' depends on axioms: [propext]
-'C26.trCoreFailure' does not depend on any axioms
+'C26.trCoreFailure' depends on axioms: [propext]
 'C26.trRegimes' depends on axioms: [propext, Quot.sound]
 'C26.trQueryScales' does not depend on any axioms
 'C26.trEqualMass' depends on axioms: [propext]
 'C26.trBiased' does not depend on any axioms
 'C26.trTwoNodes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.trMomentTrap' does not depend on any axioms
+'C26.trMomentTrap' depends on axioms: [propext]
 'C26.trSplitIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.trTwoErrors' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.trOneStep' does not depend on any axioms
+'C26.trOneStep' depends on axioms: [propext]
 'C26.trBadRule' does not depend on any axioms
 'C26.trPolyTest' depends on axioms: [propext, Quot.sound]
-'C26.trLogEight' does not depend on any axioms
+'C26.trLogEight' depends on axioms: [propext]
 'C26.trCombine' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.trLogBias' does not depend on any axioms
+'C26.trLogBias' depends on axioms: [propext]
 'C26.trCongruence' depends on axioms: [propext]
 'C26.trNoCommute' does not depend on any axioms
-'C26.trMixedNorm' depends on axioms: [propext, Quot.sound]
+'C26.trMixedNorm' depends on axioms: [propext]
 'C26.trSummaries' does not depend on any axioms
 'C26.trMore' does not depend on any axioms
 'C26.trOneOrTwo' does not depend on any axioms
 'C26.trBuy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.trTwoPilots' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.trCensus' does not depend on any axioms
+'C26.trCensus' depends on axioms: [propext]
 'C26.trPointwise' depends on axioms: [propext, Quot.sound]
 'C26.trAxis' does not depend on any axioms
 'C26.trDiagonalCheck' does not depend on any axioms

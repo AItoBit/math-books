@@ -5,7 +5,7 @@ set_option warningAsError true
 
 namespace C26.Nets
 
-open Std Lean.Grind C26.Trace C26.Risk C26.Tilt
+open Std Lean.Grind C26.StdKernel C26.Trace C26.Risk C26.Tilt
 attribute [local instance] Semiring.natCast
 
 /-!

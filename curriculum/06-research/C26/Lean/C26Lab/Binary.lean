@@ -6,7 +6,7 @@ set_option warningAsError true
 
 namespace C26.Binary
 
-open Std Lean.Grind C26.Fourth C26.Tilt
+open Std Lean.Grind C26.StdKernel C26.Fourth C26.Tilt
 attribute [local instance] Semiring.natCast
 
 /-!

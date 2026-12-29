@@ -1,12 +1,12 @@
 # C26 · Draft review
 
-[Randomized Numerical Linear Algebra](README.md) is a 350-page working edition for readers of C3 and P8. The local priority list and the research catalogue agree on all 120 listed codes, titles, prerequisites and page targets.
+[Randomized Numerical Linear Algebra](README.md) is a 355-page working edition with a 350-page target for readers of C3 and P8. The local priority list and the research catalogue agree on all 120 listed codes, titles, prerequisites and page targets.
 
 [PR #89](https://github.com/AItoBit/math-books/pull/89) continues the sign-census edition. [PR #88](https://github.com/AItoBit/math-books/pull/88) is a separate alternative for the same catalogue paths. Review their differences before choosing a single edition.
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 92 numbered arguments with the formal statements in Chapters 1–22 and 46. Several of these proofs take mathematical facts as inputs. There are 148 further numbered arguments in Chapters 23–45 and 47–60 awaiting comparison. The unnumbered arguments also need review.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 95 numbered arguments with the formal statements in Chapters 1–22 and 46. Several of these proofs take mathematical facts as inputs. There are 148 further numbered arguments in Chapters 23–45 and 47–60 awaiting comparison. The unnumbered arguments also need review.
 
 The library includes a proof of the lower-tail estimate for a finite array of independent fair signs. It uses an ordered field with an explicit Archimedean property and four laws of the exponential. It never samples a continuous random variable. The upper-tail argument using an auxiliary normal variable still depends on the Gaussian integral and a change of averaging order.
 
@@ -18,6 +18,9 @@ The library includes a proof of the lower-tail estimate for a finite array of in
 | 11.2 | The exponential comparison and a shared-draw bound imply risk at most 1/100 at 448 rows for 101 labels. | The one-direction Gaussian bound and the exponential laws are supplied. The direct exponential comparison bypasses logarithm evaluation. |
 | 11.3 | The strict ranking argument holds in an ordered ring. A simultaneous distance event gives the nearest-neighbor comparison. | The sketch distance bands are inputs. |
 | 11.4 | The explicit lists are supplemented by a proof for arbitrary indices. This checks row sums, both squared lengths, rescaling and the lost direction. | Normalization takes an inverse dimension. The strict obstruction uses positive dimension and distortion less than one. |
+| 11.5 | The full finite union inequality, proved by list induction and two-set subadditivity. | One Mathlib measure on a common measurable space. No independence premise. |
+| 11.6 | The length times a uniform event bound and the resulting decision budget. | The per-event bound is supplied as an explicit hypothesis. |
+| 11.7 | The union of the pair events has bound N(N−1)p. | The per-pair tail bound 2p is supplied. This covers the empty cases through the same enumeration. |
 | 12.1 | The integer comparison and finite termination of the extension argument are checked. | A volume comparison on every finite separated list remains an input. |
 | 12.2 | The actual quadratic-form expansion, the cover argument and positive-factor absorption are checked. | Attainment and local bilinear estimates are inputs. |
 | 12.3 | The union estimate and exponential comparison imply risk at most 1/64 at 5287 rows. | The thirteen-dimensional net size and fixed-direction Gaussian estimate are inputs. |
@@ -30,7 +33,7 @@ The codes below preserve the earlier review labels. Each description distinguish
 | Label | Text or model | Proof and remaining work |
 | --- | --- | --- |
 | 11-A | Normalizing differences | Locations.same_ray proves invariance under positive scaling of the squared lengths. Connect an arbitrary linear sketch to the normalized representative, including zero and reversed differences. |
-| 11-B | Union of failures | Locations.union takes pointwise indicator bounds through one probability functional. Locations.matched permits a separate joint lower bound within each pair. The bivariate gamma distribution is a research reading. |
+| 11-B | Union of failures | Proposition 11.5 proves the finite union inequality for an arbitrary Mathlib measure. Locations.union also checks the indicator argument in the abstract probability-functional model. Locations.matched permits a separate joint lower bound within each pair. The bivariate gamma distribution is a research reading. |
 | 11-C | Pairwise guarantee | Locations.shared_draw, no_pairs and pair_threshold handle the list, the degenerate sizes and the threshold via an exponential identity. Supply the one-vector law and the inverse logarithm identity. |
 | 11-D | Query selection | Locations.neighbor allows an arbitrary query under a simultaneous event. For a single fixed query one can restrict the event to its candidates. A probability statement for query selection outside the file would require different assumptions. |
 | 11-E | Projection | Locations.linear, range_iff and orthogonal give a linear idempotent with the required perpendicular residual. The generators sum to the all-ones vector. The normalized map kills it. |
@@ -51,11 +54,11 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 240 inline and 620 public companion declarations.
-- The rendered PDF has 350 pages and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 243 inline and 620 public companion declarations.
+- The rendered PDF has 355 pages against a target of 350 and 428 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
 - The manifest records SHA-256 hashes of the primary editions. The companion audit includes a separate hash for each module.
 
 ## Outstanding work
 
-Review the other 148 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Supply missing geometric, analytical and probabilistic inputs. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. No merge has been requested.
+Review the other 148 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Supply missing geometric, analytical and probabilistic inputs. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.

@@ -1,8 +1,13 @@
-import Std
+module
+
+public import Std
+public import Mathlib.MeasureTheory.Measure.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
 set_option warningAsError true
+
+@[expose] public section
 
 namespace C26
 
@@ -35,7 +40,7 @@ We work over the reals unless otherwise stated. A data matrix normally has n row
 
 The prose gives the mathematical argument. Each numbered result has a Lean 4 declaration immediately below its proof or solution. Its type specifies the checked part, which may be a general algebraic identity, a discrete model or an implication with an analytic hypothesis made explicit. For a rational estimate, read the factors used to clear denominators before interpreting a natural-number inequality. Natural subtraction truncates at zero. Integer subtraction retains the sign.
 
-The accompanying Lean project imports the complete book and a set of companion modules in C26Lab. It can be checked without a numerical library. In particular, checking a bound conditional on a moment estimate does not prove the analytic moment estimate itself. The external results and their hypotheses are identified where they are used.
+The accompanying Lean project imports the complete book and a set of companion modules in C26Lab. The union bounds in Chapter 11 use Mathlib measures. The companion modules retain their standard-library models. In particular, checking a bound conditional on a moment estimate does not prove the analytic moment estimate itself. The external results and their hypotheses are identified where they are used.
 -/
 
 /-!
@@ -825,7 +830,7 @@ N(N−1) exp(−mε²/8).
 
 For N at least two, take m at least 8ε⁻² log(N(N−1)/δ). This proves a form of the Johnson–Lindenstrauss guarantee for squared distances. Even when N is exponential in a parameter k, the row budget for fixed ε and δ grows only linearly in k. The conclusion is meaningful as a dimension reduction when m is smaller than n. If N is zero or one there are no pairs to test. If the data contain many collinear differences, the count can be made much smaller by identifying proportional vectors.
 
-The union bound rests on a pointwise inequality between indicators. At one outcome the indicator that some test fails is at most the number of failed tests. Taking expectations requires no independence among the tests. This matters because they all use the same random matrix.
+Proposition 11.5 proves the finite union bound used here. All tests use the same draw, so their failure events belong to one probability space. Corollary 11.6 explains how a count of tests turns a per-direction tail estimate into a bound for the full list.
 -/
 
 def cfPairs : Nat → List (Nat × Nat)
@@ -933,7 +938,7 @@ theorem cfLostDirection (k : Nat) :
     let normSq := fun xs : List Int => (xs.map (fun x => x^2)).sum
     normSq u = d*(d-1) ∧ normSq v = d*(d-1) ∧
     normSq (List.zipWith (· - ·) u v) = 2*d^2 ∧ u.sum = 0 := by
-  simp [List.sum_replicate_int]
+  simp
   grind
 
 /-!
@@ -945,8 +950,86 @@ For two distinct coordinate vectors the answer is immediate. Their difference ha
 
 Here is a way to check the calculation without guessing which terms cancel. First clear the denominator. The matrix C = dI−J is symmetric. Acting on a vector x gives the vector whose i-th entry is d times the i-th entry of x less the sum of all entries. This output has sum zero, so applying C again just multiplies by d. Consequently the Gram matrix of its columns is dC. The diagonal gives d(d−1) and every off-diagonal entry is −d. Subtracting twice that off-diagonal entry from the sum of two diagonal entries gives 2d², the squared length of a column difference. Dividing by d² now recovers both distance statements at once.
 
-To expose the lost direction, change the test file. Add the vector of all ones to the observations, keeping the origin. Their separation vanishes after centering. That single extra test rules out this map. Finding such a test after inspecting a proposed map is a different task from designing a small fixed suite that certifies every map. The next chapter shows how much a suite must cover before it can control an unobserved direction.
+To expose the lost direction, change the test file. Add the vector of all ones to the observations, keeping the origin. Their separation vanishes after centering. That single extra test rules out this map. Finding such a test after inspecting a proposed map is a different task from designing a small fixed suite that certifies every map. The next chapter uses a finite suite designed to test every direction indirectly.
 
+## From one test to a joint guarantee
+
+A sketch is sampled once. Let Ω be the space of possible draws and μ their probability measure, so μ(A) is the probability of the event A. A list of failure events records, for each test, the draws on which it fails. Write U(L) for the union of a list L of events. Define U of the empty list to be the empty set and U(A followed by L) to be A ∪ U(L). Repeated tests are allowed.
+
+**Proposition 11.5 · A union bound for one shared draw.** For any finite list L of events on a common measure space, the measure of U(L) is at most the sum of the measures of the listed events. In the probability setting the same estimate applies even when every test uses the same random sketch.
+
+**Proof.** For the empty list both sides are zero. For a list with first event A and tail L, two-set subadditivity bounds μ(A ∪ U(L)) by μ(A)+μ(U(L)). The induction hypothesis bounds the second term by the sum for the tail. The resulting sum is exactly the sum for the full list. The two-set inequality and the induction require no independence. □
+-/
+
+theorem cfFailureUnion {Ω : Type*} [MeasurableSpace Ω]
+    (μ : MeasureTheory.Measure Ω) (events : List (Set Ω)) :
+    μ (events.foldr (· ∪ ·) ∅) ≤ (events.map μ).sum := by
+  induction events with
+  | nil => simp
+  | cons event tail ih =>
+    calc
+      μ (event ∪ tail.foldr (· ∪ ·) ∅)
+          ≤ μ event + μ (tail.foldr (· ∪ ·) ∅) :=
+        MeasureTheory.measure_union_le _ _
+      _ ≤ μ event + (tail.map μ).sum := add_le_add_right ih _
+      _ = ((event :: tail).map μ).sum := rfl
+
+/-!
+
+**Corollary 11.6 · A uniform budget for different tests.** If each event in L has measure at most p, where p is an extended nonnegative real number, then μ(U(L)) ≤ |L|p. In particular, a finite test schedule whose per-test bound is p meets any allowed failure budget δ with |L|p ≤ δ.
+
+**Proof.** Use Proposition 11.5 to bound the union by the sum. To bound that sum, start with zero for the empty list. On adding an event, bound the new term by p and apply the inductive bound to the old terms. This adds p to the upper bound, yielding the new length times p. The last assertion follows by transitivity. The empty-list estimate also applies when there are no nonzero pair differences. □
+-/
+
+theorem cfUniformFailure {Ω : Type*} [MeasurableSpace Ω]
+    (μ : MeasureTheory.Measure Ω) (events : List (Set Ω))
+    (p δ : ENNReal) (each : ∀ s ∈ events, μ s ≤ p) :
+    μ (events.foldr (· ∪ ·) ∅) ≤ (events.length : ENNReal)*p ∧
+    ((events.length : ENNReal)*p ≤ δ →
+      μ (events.foldr (· ∪ ·) ∅) ≤ δ) := by
+  have totals :
+      (events.map μ).sum ≤ (events.length : ENNReal)*p := by
+    induction events with
+    | nil => simp
+    | cons event tail ih =>
+      have head := each event (by simp)
+      have rest := ih fun s hs =>
+        each s (List.mem_cons_of_mem _ hs)
+      simpa [add_mul, add_comm] using add_le_add head rest
+  have union := le_trans (cfFailureUnion μ events) totals
+  exact ⟨union, fun h => le_trans union h⟩
+
+/-!
+
+**Proposition 11.7 · Apply the budget to unordered pairs.** For N labelled locations, assign an event Aᵢⱼ to each pair i < j < N. Suppose μ(Aᵢⱼ) ≤ 2p for every such pair. Then the measure of their union is at most N(N−1)p. A coincident pair may be assigned the empty event. The bound holds for N=0 and N=1, when the union is empty.
+
+**Proof.** Form the list from Proposition 11.1 and replace each pair by its failure event. The new list has the same length L. Every event in it satisfies the per-pair bound by the membership part of Proposition 11.1. Corollary 11.6 gives L(2p). The length formula gives 2L+N=N² and hence 2L=N(N−1), with the empty case interpreted as zero. Regrouping the multiplication gives the claimed bound. For the Gaussian estimate in this chapter, the remaining input is the fixed-pair tail inequality with p=exp(−mε²/8). □
+-/
+
+theorem cfPairFailure {Ω : Type*} [MeasurableSpace Ω]
+    (μ : MeasureTheory.Measure Ω) (n : Nat)
+    (failure : Nat × Nat → Set Ω) (p : ENNReal)
+    (bound : ∀ i j, i < j → j < n → μ (failure (i,j)) ≤ 2*p) :
+    μ (((cfPairs n).map failure).foldr (· ∪ ·) ∅) ≤
+      (↑(n*(n-1)) : ENNReal)*p := by
+  have each : ∀ s ∈ (cfPairs n).map failure, μ s ≤ 2*p := by
+    intro s hs
+    obtain ⟨⟨i,j⟩, hij, rfl⟩ := List.mem_map.mp hs
+    have pair := (cfPairsFormula n).2.1 i j
+    obtain ⟨ordered, inside⟩ := pair.mp hij
+    exact bound i j ordered inside
+  have budget := (cfUniformFailure μ _ (2*p) 0 each).1
+  rw [List.length_map] at budget
+  have sq : 2*(cfPairs n).length+n = n*n := by
+    simpa [Nat.pow_two] using (cfPairsFormula n).1
+  have count : n*(n-1) = 2*(cfPairs n).length := by
+    rw [Nat.mul_sub_left_distrib, Nat.mul_one]
+    rw [← sq, Nat.add_sub_cancel]
+  refine budget.trans_eq ?_
+  rw [count, Nat.cast_mul, Nat.cast_two]
+  ac_rfl
+
+/-!
 # 12. From a finite net to an entire sphere
 
 The coordinate example of Chapter 11 leaves open an efficient strategy. Test a finite set that is deliberately spread over the sphere, then prove that small errors on this set compel small errors everywhere. We must cover the unit sphere of a fixed r-dimensional space. Its ambient dimension n will drop out of the covering count.
@@ -3738,8 +3821,7 @@ theorem trFour (a b d : Int) :
     trProbe a b d 1 1 + trProbe a b d 1 (-1) +
     trProbe a b d (-1) 1 + trProbe a b d (-1) (-1) =
       4*(a+d) := by
-  simp [trProbe]
-  <;> omega
+  simp [trProbe]; omega
 
 /-!
 ## Isotropy without independent signs
@@ -3813,8 +3895,7 @@ def trErr3 (a b c x y : Int) := 2*(a*x + b*y + c*x*y)
 theorem trThree (a b c : Int) :
     trErr3 a b c 1 1 + trErr3 a b c 1 (-1) +
       trErr3 a b c (-1) 1 + trErr3 a b c (-1) (-1) = 0 := by
-  simp [trErr3]
-  <;> omega
+  simp [trErr3]; omega
 
 /-!
 ## Pairwise independence is insufficient
@@ -3866,8 +3947,7 @@ theorem trPositive (xs : List Nat) : trMass xs ≤ xs.sum*xs.sum := by
 
 theorem trZeroMean (k : Int) :
     trProbe 0 k 0 1 1 = 2*k ∧ trProbe 0 k 0 1 (-1) = -2*k := by
-  simp [trProbe]
-  <;> omega
+  simp [trProbe]; omega
 
 /-!
 # 48. Confidence is a separate resource

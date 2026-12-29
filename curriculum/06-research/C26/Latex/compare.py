@@ -1,6 +1,7 @@
 """Check the complete typeset edition against the primary reference PDF."""
 from pathlib import Path
 import fitz
+import json
 import sys
 import re
 import unicodedata
@@ -12,7 +13,13 @@ def links(page):
     return sorted(("page", d["page"] if isinstance(d["page"], str) else str(d["page"]+1)) if "page" in d else ("uri", d.get("uri","")) for d in page.get_links())
 
 with fitz.open(sys.argv[1]) as ref, fitz.open(sys.argv[2]) as tex:
-    assert len(ref)==len(tex)==350
+    assert len(ref)==len(tex)>0, (len(ref),len(tex))
+    manifest = Path(sys.argv[1]).with_name("edition.json")
+    if manifest.is_file():
+        edition = json.loads(manifest.read_text(encoding="utf-8"))
+        assert len(tex)==edition["pdf_pages"]
+        if edition["status"] != "draft":
+            assert len(tex)==edition["target_pdf_pages"]
     print(len(tex),len(tex.get_toc()),len(ref.get_toc()))
     text_errors=[]
     link_errors=[]

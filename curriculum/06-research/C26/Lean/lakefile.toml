@@ -1,5 +1,5 @@
 name = "c26-formalization"
-defaultTargets = ["C26Lab"]
+defaultTargets = ["C26", "C26Lab"]
 
 [[lean_lib]]
 name = "C26"
@@ -7,3 +7,11 @@ srcDir = ".."
 
 [[lean_lib]]
 name = "C26Lab"
+
+[[lean_lib]]
+name = "C26StdKernel"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"

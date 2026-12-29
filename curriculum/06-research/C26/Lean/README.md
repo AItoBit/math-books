@@ -1,6 +1,6 @@
 # C26 · Lean 4 formalization
 
-The project checks 240 [book declarations](../C26.lean) and 620 public companion theorems with Lean 4.36.0 and the standard library. The [correspondence table](Correspondence.md) explains where to look for 92 of the numbered arguments. For the remaining 148, the combination of English and inline Lean needs a separate review before claiming full formal coverage.
+The project checks 243 [book declarations](../C26.lean) and 620 public companion theorems with Lean 4.36.0 and the pinned Mathlib measure interface. Companion modules use Std. The verifier extracts the shared enumerations and inequalities directly from the printed source in Chapters 11–13 and checks the generated `C26StdKernel.lean` before building. This lets the companion use the exact statements and proof bodies without importing Mathlib instances from the book. The [correspondence table](Correspondence.md) explains where to look for 95 of the numbered arguments. For the remaining 148, the combination of English and inline Lean needs a separate review before claiming full formal coverage.
 
 | Chapters | Modules | Main question |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Chapters 46–48 motivate the finite sign experiment. The supplement constructs 
 
 ## Verify
 
-Keep this directory next to the book source. Run `python verify.py` here with Python 3.10 or newer. The script rebuilds the modules, checks the order of the statements, arguments and inline proofs, and compares both fresh axiom reports with the recorded dependencies. It checks the names in the comparison table. Reading the mathematical statements is still necessary to assess coverage. Use `python verify.py --write` to regenerate the audit files after a reviewed change to the companion sources.
+Keep this directory next to the book source. Run `lake exe cache get Mathlib.MeasureTheory.Measure.Basic` and then `python verify.py` here with Python 3.10 or newer. The script rebuilds the modules, checks the order of the statements, arguments and inline proofs, and compares both fresh axiom reports with the recorded dependencies. It checks the names in the comparison table. Reading the mathematical statements is still necessary to assess coverage. Use `python verify.py --write` to regenerate the audit files after a reviewed change to the companion sources.
 
 To inspect the Lean reports directly, run the following commands.
 

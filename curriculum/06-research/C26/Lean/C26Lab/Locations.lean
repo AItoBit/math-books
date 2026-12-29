@@ -1,4 +1,4 @@
-import C26
+import C26StdKernel
 import C26Lab.Risk
 import C26Lab.Tilt
 import C26Lab.Trace
@@ -21,13 +21,13 @@ pairs use the very same random matrix.
 -/
 
 -- Work with the list enumerated by the inline proposition.
-abbrev pairs := C26.cfPairs
+abbrev pairs := C26.StdKernel.cfPairs
 
 theorem precisely (i j n : Nat) :
-    (i,j) ∈ pairs n ↔ i < j ∧ j < n := (C26.cfPairsFormula n).2.1 i j
+    (i,j) ∈ pairs n ↔ i < j ∧ j < n := (C26.StdKernel.cfPairsFormula n).2.1 i j
 
 theorem twice (n : Nat) : 2*(pairs n).length+n = n^2 :=
-  (C26.cfPairsFormula n).1
+  (C26.StdKernel.cfPairsFormula n).1
 
 section
 

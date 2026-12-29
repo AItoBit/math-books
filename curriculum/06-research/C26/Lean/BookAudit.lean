@@ -44,6 +44,9 @@ import C26
 #print axioms C26.cfSimplex
 #print axioms C26.cfMargin
 #print axioms C26.cfLostDirection
+#print axioms C26.cfFailureUnion
+#print axioms C26.cfUniformFailure
+#print axioms C26.cfPairFailure
 #print axioms C26.cfPacking
 #print axioms C26.cfAbsorb
 #print axioms C26.cfAugmentedCount

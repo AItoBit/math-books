@@ -1,4 +1,3 @@
-import C26
 import C26Lab.Formalization
 import C26Lab.Query
 import C26Lab.Design

@@ -1,7 +1,7 @@
 {
-  "source_sha256": "7c3508bde592b5a2b69821c5f4ef60919e06c0a0255d3088e15eb28a3b9d150e",
+  "source_sha256": "c47671c9a4486cd70fa16800a0fbf5c56f186d39eef6fc4efe3197adaaeff935",
   "lean": "4.36.0",
-  "theorems": 240,
+  "theorems": 243,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -28,7 +28,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.cfUnavoidable": [],
+    "C26.cfUnavoidable": [
+      "propext"
+    ],
     "C26.cfSingular": [
       "Classical.choice",
       "Quot.sound",
@@ -78,7 +80,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.cfAxesOnly": [],
+    "C26.cfAxesOnly": [
+      "propext"
+    ],
     "C26.cfTransfer": [],
     "C26.cfTenPercent": [
       "Classical.choice",
@@ -119,7 +123,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.cfDependent": [],
+    "C26.cfDependent": [
+      "propext"
+    ],
     "C26.cfAverage": [
       "propext"
     ],
@@ -132,12 +138,16 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.cfRepeatBudget": [],
+    "C26.cfRepeatBudget": [
+      "propext"
+    ],
     "C26.cfMedian": [
       "Quot.sound",
       "propext"
     ],
-    "C26.cfNotLinear": [],
+    "C26.cfNotLinear": [
+      "propext"
+    ],
     "C26.cfTilts": [
       "Classical.choice",
       "Quot.sound",
@@ -158,11 +168,28 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.cfSimplex": [],
+    "C26.cfSimplex": [
+      "propext"
+    ],
     "C26.cfMargin": [
       "propext"
     ],
     "C26.cfLostDirection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfFailureUnion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfUniformFailure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfPairFailure": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -175,8 +202,12 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.cfAugmentedCount": [],
-    "C26.cfNetChoice": [],
+    "C26.cfAugmentedCount": [
+      "propext"
+    ],
+    "C26.cfNetChoice": [
+      "propext"
+    ],
     "C26.cfCosh": [
       "Quot.sound",
       "propext"
@@ -191,7 +222,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.cfSignRows": [],
+    "C26.cfSignRows": [
+      "propext"
+    ],
     "C26.cfPairStage": [
       "Classical.choice",
       "Quot.sound",
@@ -240,7 +273,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.rsFourRows": [],
+    "C26.rsFourRows": [
+      "propext"
+    ],
     "C26.rsWithout": [
       "Classical.choice",
       "Quot.sound",
@@ -292,7 +327,9 @@
     "C26.rsDominance": [
       "propext"
     ],
-    "C26.rsChernoffCount": [],
+    "C26.rsChernoffCount": [
+      "propext"
+    ],
     "C26.rsAllocate": [
       "Quot.sound",
       "propext"
@@ -311,7 +348,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.rsSixLabels": [],
+    "C26.rsSixLabels": [
+      "propext"
+    ],
     "C26.rsTwoMaps": [
       "Classical.choice",
       "Quot.sound",
@@ -348,12 +387,16 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.rsFitBudget": [],
+    "C26.rsFitBudget": [
+      "propext"
+    ],
     "C26.rsWitness": [
       "Quot.sound",
       "propext"
     ],
-    "C26.rsSharedPilot": [],
+    "C26.rsSharedPilot": [
+      "propext"
+    ],
     "C26.rsCondition": [
       "Classical.choice",
       "Quot.sound",
@@ -385,12 +428,16 @@
     "C26.rsGeometric": [
       "propext"
     ],
-    "C26.rsPrecision": [],
+    "C26.rsPrecision": [
+      "propext"
+    ],
     "C26.rsPlateau": [
       "Quot.sound",
       "propext"
     ],
-    "C26.rsStop": [],
+    "C26.rsStop": [
+      "propext"
+    ],
     "C26.rsRelativeStop": [
       "Quot.sound",
       "propext"
@@ -447,7 +494,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.rfNonunique": [],
+    "C26.rfNonunique": [
+      "propext"
+    ],
     "C26.rfStorage": [
       "Classical.choice",
       "Quot.sound",
@@ -465,7 +514,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.rfTilted": [],
+    "C26.rfTilted": [
+      "propext"
+    ],
     "C26.rfMissLeading": [
       "Quot.sound",
       "propext"
@@ -480,7 +531,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.rfTwoScales": [],
+    "C26.rfTwoScales": [
+      "propext"
+    ],
     "C26.rfRepeated": [
       "propext"
     ],
@@ -491,7 +544,9 @@
     "C26.rfTiltLimit": [
       "propext"
     ],
-    "C26.rfTwoDiagnostics": [],
+    "C26.rfTwoDiagnostics": [
+      "propext"
+    ],
     "C26.rfTailSplit": [
       "propext"
     ],
@@ -502,14 +557,20 @@
     "C26.rfMomentBudget": [
       "propext"
     ],
-    "C26.rfSixProducts": [],
-    "C26.rfUnbroken": [],
+    "C26.rfSixProducts": [
+      "propext"
+    ],
+    "C26.rfUnbroken": [
+      "propext"
+    ],
     "C26.rfAtOne": [],
     "C26.rfLeakRoot": [
       "Quot.sound",
       "propext"
     ],
-    "C26.rfFilter": [],
+    "C26.rfFilter": [
+      "propext"
+    ],
     "C26.rfHistory": [
       "Classical.choice",
       "Quot.sound",
@@ -519,7 +580,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.rfSeparateMax": [],
+    "C26.rfSeparateMax": [
+      "propext"
+    ],
     "C26.rfScore": [
       "Classical.choice",
       "Quot.sound",
@@ -535,8 +598,12 @@
       "propext"
     ],
     "C26.rfNearTie": [],
-    "C26.rfCenters": [],
-    "C26.rfSymFailure": [],
+    "C26.rfCenters": [
+      "propext"
+    ],
+    "C26.rfSymFailure": [
+      "propext"
+    ],
     "C26.rfCompletion": [
       "Classical.choice",
       "Quot.sound",
@@ -546,7 +613,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.rfDuplicate": [],
+    "C26.rfDuplicate": [
+      "propext"
+    ],
     "C26.rfTraceBridge": [
       "Quot.sound",
       "propext"
@@ -616,7 +685,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.rfSharedBatch": [],
+    "C26.rfSharedBatch": [
+      "propext"
+    ],
     "C26.rfCertifiedShift": [],
     "C26.trFour": [
       "Quot.sound",
@@ -632,7 +703,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.trFourth": [],
+    "C26.trFourth": [
+      "propext"
+    ],
     "C26.trPositive": [
       "Quot.sound",
       "propext"
@@ -646,13 +719,17 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.trBudget": [],
+    "C26.trBudget": [
+      "propext"
+    ],
     "C26.trMedian": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "C26.trRepeat": [],
+    "C26.trRepeat": [
+      "propext"
+    ],
     "C26.trRotated": [
       "Quot.sound",
       "propext"
@@ -666,7 +743,6 @@
       "propext"
     ],
     "C26.trTailBound": [
-      "Quot.sound",
       "propext"
     ],
     "C26.trHutch": [
@@ -695,7 +771,9 @@
     "C26.trOuterEntry": [
       "propext"
     ],
-    "C26.trCoreFailure": [],
+    "C26.trCoreFailure": [
+      "propext"
+    ],
     "C26.trRegimes": [
       "Quot.sound",
       "propext"
@@ -710,7 +788,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.trMomentTrap": [],
+    "C26.trMomentTrap": [
+      "propext"
+    ],
     "C26.trSplitIndex": [
       "Classical.choice",
       "Quot.sound",
@@ -721,25 +801,30 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.trOneStep": [],
+    "C26.trOneStep": [
+      "propext"
+    ],
     "C26.trBadRule": [],
     "C26.trPolyTest": [
       "Quot.sound",
       "propext"
     ],
-    "C26.trLogEight": [],
+    "C26.trLogEight": [
+      "propext"
+    ],
     "C26.trCombine": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "C26.trLogBias": [],
+    "C26.trLogBias": [
+      "propext"
+    ],
     "C26.trCongruence": [
       "propext"
     ],
     "C26.trNoCommute": [],
     "C26.trMixedNorm": [
-      "Quot.sound",
       "propext"
     ],
     "C26.trSummaries": [],
@@ -755,7 +840,9 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.trCensus": [],
+    "C26.trCensus": [
+      "propext"
+    ],
     "C26.trPointwise": [
       "Quot.sound",
       "propext"

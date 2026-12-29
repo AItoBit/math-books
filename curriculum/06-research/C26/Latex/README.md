@@ -1,6 +1,6 @@
 # C26 · Rebuilding the XeLaTeX manuscript
 
-The export turns the canonical Verso manuscript into selectable XeLaTeX text, Lean code, vector drawings, links and bookmarks. It uses the measured line breaks of the illustrated edition so proof references retain their page numbers. The figures use picture commands. The export does not insert existing PDF pages.
+The checked-in [C26.tex](C26.tex) is the generated manuscript. The export turns the canonical Verso manuscript into selectable XeLaTeX text, Lean code, vector drawings, links and bookmarks. It uses the measured line breaks of the illustrated edition so proof references retain their page numbers. The figures use picture commands. The export does not insert existing PDF pages.
 
 Use Python 3.10 or newer and the pinned renderer dependencies and font hashes from tools/research_inline. Set RESEARCH_FONTS to the complete font directory. The export verifies these files and copies only the seven required fonts into the chosen build directory. Tectonic 0.17.0 was used for validation. Its first run may need to download TeX packages.
 

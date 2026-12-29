@@ -14,6 +14,14 @@ Lean 4.36.0 checks 318 named declarations. Each numbered result includes an Engl
 
 [Proof index](proofs.md) · [Lean dependencies](axioms.txt) · [Audit](audit.json) · [Hashes and page numbers](edition.json)
 
+## Additional Lean 4 formalization
+
+[Compile the book and supplement](Lean/README.md) · [Proofs](Lean/A12Lab/Formalization.lean) · [Example](Lean/A12Lab.lean) · [Axiom report](Lean/axioms.txt)
+
+The supplement adds 26 public theorems beyond the 318 declarations in the Verso source. Run `lake build` in the Lean directory. The project uses only Lean 4.36.0 and its standard library.
+
+Chapters 15–16 and 19 motivate a general theory of integer-valued kernels on finite sets. The library proves associativity, both unit laws, independence of enumeration and transport under bijections. For an arbitrary forgetful map it derives a panel formula with varying fiber sizes. Assuming uniform fibers of size q + 1, it proves the Hecke relation T² = (q − 1)T + qI. The input is a finite map and its fiber count. Construction of a flag variety over a finite field is outside this statement.
+
 ## Rebuild
 
 To build just this volume in native Verso, copy the [Verso project](Verso/) to an empty directory, then copy [A12.lean](A12.lean) into its new MathBooks/Research/ subdirectory. Run `lake build :literateHtml` from that project root. Open `.lake/build/literate-html/index.html`. The native site presents the textual descriptions of the figures.

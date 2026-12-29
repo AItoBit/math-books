@@ -1,0 +1,8 @@
+landing_page = "MathBooks.Research.C26"
+docstrings_as_text = true
+show_imports = false
+hide_commands = ["namespace", "end", "open"]
+[metadata]
+title = "C26 · Randomized Numerical Linear Algebra"
+[modules."MathBooks.Research.C26"]
+title = "Randomized Numerical Linear Algebra"

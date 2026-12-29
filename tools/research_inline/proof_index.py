@@ -32,7 +32,7 @@ def index(src, audit, chapters):
             line = src[:start].count("\n")+1
             where = [p+1 for p,s in enumerate(pages) if declaration.search(s)]
             assert len(where)==1, name
-            sig = proof.split(" := by",1)[0]
+            sig = proof.split(" := by",1)[0].rstrip()
             lines += [f"## {label}", "", statement.strip(), "",
                 f"Checked inline · {chapter} · PDF code p. {where[0]} · EPUB c{i}.xhtml · [{qualified}]({code}.lean#L{line})", "",
                 "```lean", sig, "```", ""]

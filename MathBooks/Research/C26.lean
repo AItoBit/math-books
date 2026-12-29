@@ -1,0 +1,4742 @@
+import Std
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option warningAsError true
+
+namespace C26
+
+/-!
+# Randomized Numerical Linear Algebra
+
+A least squares fit may depend on just one row out of a million. If we can afford to read only a sample twice, how do we keep that row from disappearing? A good answer must say both what the sample preserves and how we will know when the answer is wrong.
+
+## Two matrices that look identical to a sampler
+
+Consider a single column with n entries. In the first problem every entry is one and every response is zero. In the second problem replace the last entry and its response by n. The fitted scalar changes from zero to n² divided by n²+n−1. Most of the observations have not changed. An algorithm allowed to look only at a small uniform sample may return exactly the same answer on these two problems. Ask first what information it was allowed to read. Then ask how much confidence its output deserves.
+
+There is a different risk when the only operation available is multiplication by a matrix. Suppose we estimate its trace from a few random vectors. A small error in an average can coexist with a large error in one contribution. If we use the same contributions to select a subspace and to validate it, an apparently perfect answer may result from an unintended dependence. Chapters 45–52 examine this problem and several ways of exploiting, or avoiding, dependence.
+
+## Audience and conventions
+
+C26 assumes C3, Numerical Linear Algebra, and P8, High-Dimensional Probability. You should be able to derive the normal equations, work with an orthogonal projector, diagonalize a real symmetric matrix and manipulate conditional expectations. A first reading can take the explicitly cited concentration inequalities as given. On a second reading examine where boundedness, independence and a common subspace enter each use.
+
+We work over the reals unless otherwise stated. A data matrix normally has n rows and d columns. For a square operator n denotes its order. The Euclidean norm on vectors induces the spectral norm on matrices. The Frobenius norm counts all squared entries before taking a square root. A superscript T denotes transpose. A dagger denotes the Moore–Penrose inverse. The distortion parameter in an embedding refers to squared norms unless the statement explicitly measures lengths. Probabilities concern the random choices of the algorithm on a fixed input. A guarantee simultaneous for all vectors of a fixed subspace can be much stronger than one for a single vector.
+
+## Reading paths
+
+**Regression and solvers.** Use Chapters 1–7 to identify the quantity to preserve, Chapters 8–15 for embeddings and Chapters 16–30 for sampling and preconditioning. Compare the number of matrix entries read with the size of the smaller system actually solved. Write down both passes over the data when a method first estimates sampling probabilities.
+
+**Spectra and operators.** Read Chapters 31–45 for the transition from range finding to Krylov methods, low-rank reconstruction and independent validation. Then read Chapters 46–57 for trace and log-determinant estimation. A vector of n entries, a basis of k such vectors and a k by k core matrix have very different storage costs even if they arise from the same number of operator calls.
+
+**Research seminar.** Choose a fixed matrix from the final experiments. Predict which change of basis alters the distribution of a sign probe but leaves a Gaussian test unchanged. Derive a bound before measuring its slack. The last part includes a reproducible comparison and a reading guide to recent work. We distinguish proven bounds from a proposed experimental protocol.
+
+## Reading the formal work
+
+The prose gives the mathematical argument. Each numbered result has a Lean 4 declaration immediately below its proof or solution. Its type specifies the checked part, which may be a general algebraic identity, a discrete model or an implication with an analytic hypothesis made explicit. For a rational estimate, read the factors used to clear denominators before interpreting a natural-number inequality. Natural subtraction truncates at zero. Integer subtraction retains the sign.
+
+The accompanying Lean project imports the complete book and a separate library on finite probe averages. It can be checked without a numerical library. In particular, checking a bound conditional on a moment estimate does not prove the analytic moment estimate itself. The external results and their hypotheses are identified where they are used.
+-/
+
+/-!
+# 1. The row that decides a fit
+
+A row access experiment makes the stakes of randomization precise. A data file describes a real n by d matrix A and a response vector b of length n. At a requested index i we can read the row of A and the corresponding entry of b. We want a vector x with small loss F(x) = ‖Ax−b‖², using the Euclidean norm. Suppose d is much smaller than n. How many indices have to be inspected?
+
+**Figure 1 · A rare observation.** A sample can agree on every row it reads and still miss the one observation that changes the fit. Compare the bottom entries.
+
+## An adversary with one nonzero response
+
+Take d equal to one. All but one of the rows are zero, with zero responses. At an unknown index J the design entry is one and the response is either one or minus one. A solver that has seen J can return the response and fit exactly. A solver that missed J received exactly the same information for either response. Since the optimum loss is zero, any finite multiplicative guarantee requires an exact fit.
+
+This difficulty survives a positive noise floor. Add an always visible observation with design entry zero and response one. The two losses are now 1+(x−1)² and 1+(x+1)². Their sum is 4+2x², so the worse of them is at least two. Each optimum equals one. A ratio strictly smaller than two therefore still distinguishes the signs. At ratio two the output zero works for both.
+-/
+
+def cfLoss (x y : Int) := 1+(x-y)^2
+
+/-!
+
+**Lemma 1.1 · A minimax certificate.** The two losses sum to four plus twice the squared input, and at the origin each equals two.
+
+**Proof.** The linear terms of the two squares have opposite signs. Cancelling them leaves two copies of the squared input and four constant units. The polynomial identity works over the reals. We check it on arbitrary integers here.
+-/
+
+theorem cfLossPair (x : Int) :
+    cfLoss x 1 + cfLoss x (-1) = 4+2*x^2 ∧
+    cfLoss 0 1 = 2 ∧ cfLoss 0 (-1) = 2 := by
+  unfold cfLoss
+  grind
+
+/-!
+## Adaptive requests
+
+Put a uniform distribution on the special position among n candidate rows, independently of a fair response sign. Condition first on every random choice internal to the algorithm. Follow its execution on answers that always report zero. This produces a fixed list of at most m distinct requested indices if the algorithm has a budget of m calls. Repeated requests only shorten that list of distinct indices.
+
+The real execution reaches J if and only if the zero-answer list contains J. Until then the answers agree, even for an adaptive algorithm. On a miss the output is independent of the sign and succeeds for at most one sign. If the list has h distinct indices, at most 2h+(n−h) of the 2n equally likely inputs can succeed. Averaging over the internal choices yields success probability at most one half plus m divided by 2n. A uniform success guarantee on every input implies the same guarantee under this particular distribution.
+
+**Proposition 1.2 · A necessary budget.** Success on nine tenths of all sign and position pairs forces inspection of at least four fifths of the candidate rows on the zero path for a deterministic algorithm.
+
+**Proof.** Even crediting every visited position with both successful signs, the number of successful pairs is at most n+h. Compare ten times this bound with eighteen times n. The same linear inequality in the expected path length holds after averaging over a randomized algorithm.
+-/
+
+theorem cfBudget (n h wins : Nat) (u : h ≤ n)
+    (v : wins ≤ 2*h+(n-h)) (w : 18*n ≤ 10*wins) :
+    4*n ≤ 5*h := by
+  omega
+
+/-!
+
+**Exercise 1.3 · Achieve the bound.** For n equal to fifteen, find the smallest number of distinct requests that allows failure probability at most one tenth on every input. Describe the randomization explicitly.
+
+**Solution.** Choose twelve distinct positions uniformly without replacement. A hit reveals the sign. On a miss guess it by an independent fair coin. Each fixed position is missed with probability three fifteenths. A wrong guess costs another factor one half, giving one tenth. With eleven requests the upper bound on the success count is twenty-six out of thirty, too small.
+-/
+
+theorem cfFifteen :
+    10*(15+12) = 9*(2*15) ∧
+    10*(15+11) < 9*(2*15) := by
+  decide
+
+/-!
+## Paying for access
+
+Linear sketching changes the resources available. In one pass over all rows we can accumulate weighted sums into a smaller array and perform expensive factorizations only on that array. The hard row then participates even when the number of retained sums is small. In another model an index structure built from the design lets us draw nonuniform rows many times for different responses. Such an index costs time or memory to build. Claims about a fast solve need to specify which of these arrangements is available.
+
+**Exercise 1.4 · An accounting test.** A preprocessing stage costs 800 units and makes each later fit cost 30 units. A direct fit costs 110 units each time. Determine the first number of fits at which the preprocessing plan is strictly cheaper.
+
+**Solution.** Each later fit saves eighty units. Ten fits recover the cost exactly. The eleventh gives the first strict improvement. This comparison assumes a fixed design and that all reads of a new response are included in the per-fit charge.
+-/
+
+theorem cfAmortized (k : Nat) :
+    800+30*k < 110*k ↔ 11 ≤ k := by
+  omega
+
+/-!
+# 2. The choice of a coordinate system
+
+A compressed least squares problem should keep track of a distance to a subspace. Before introducing random matrices it helps to separate two questions. Which point of the subspace is closest to the data? How accurately can we recover its coordinates in the original columns?
+
+**Figure 2 · The projection triangle.** With design vector (3,4) and response (2,11), the fitted vector is (6,8). The residual (−4,3) is perpendicular to the design.
+
+## The projection identity
+
+Let A have rank r. Choose an n by r matrix Q with orthonormal columns spanning the column space of A. Write A = QR with R of size r by d and full row rank. For full column rank this can be a thin QR factorization with triangular R. For dependent columns a basis can first be extracted, and the remaining columns expressed in that basis. In either case QᵀQ is the identity on r coordinates.
+
+Put y = Qᵀb and e = b−Qy. Then Qᵀe vanishes. Every residual is the sum of Q(Rx−y) and −e, which are perpendicular. Thus
+
+F(x) = ‖Rx−y‖² + ‖e‖².
+
+Since R maps onto the r-dimensional coordinate space, there is at least one solution to Rx = y. Every such solution gives the same prediction Qy and the same minimum squared residual ‖e‖². Any two of these coefficients differ by a vector in the kernel of A. This proof includes b already in the column space and the zero matrix with its empty orthonormal basis.
+
+**Lemma 2.1 · The cross term.** If two plane vectors (a,b) and (u,v) have zero inner product then the squared length of their difference is the sum of the two squared lengths.
+
+**Proof.** Expand the two squares. The entire mixed contribution is minus twice au+bv in parentheses. The dimension-independent identity follows by summing the same scalar expansion in every coordinate.
+-/
+
+theorem cfPythagoras (a b u v : Int) (h : a*u+b*v = 0) :
+    (a-u)^2+(b-v)^2 = a^2+b^2+(u^2+v^2) := by
+  grind
+
+/-!
+## Two observations with unequal weights
+
+Take a single column with entries three and four. A perpendicular column has entries minus four and three. Both columns have length five. The two unit vectors obtained by dividing by five form an orthonormal basis of the plane. For data (p,q) the fitted coefficient is (3p+4q)/25 and the minimum squared residual is (−4p+3q)²/25. The factor twenty-five arises once from normalizing the direction and once from converting the length along that direction into a coefficient of the unnormalized design.
+-/
+
+def cfTwo (x p q : Int) := (3*x-p)^2 + (4*x-q)^2
+
+/-!
+
+**Proposition 2.2 · Clear every denominator.** Multiplying the two-row objective by twenty-five gives a square measuring the coefficient discrepancy plus a square independent of the choice of coefficient.
+
+**Proof.** Resolve the residual into the two perpendicular directions above. Their dot products with the residual are 25x−3p−4q and 4p−3q. The sum of the two squares is twenty-five times the squared residual.
+-/
+
+theorem cfResolved (x p q : Int) :
+    25*cfTwo x p q =
+    (25*x-3*p-4*q)^2 + (4*p-3*q)^2 := by
+  unfold cfTwo
+  grind
+
+/-!
+
+**Exercise 2.3 · A residual with no coefficient error.** Take p equal to two and q equal to eleven. Find the optimum and the error at coefficient three. Which part of the objective remains after an exact solve?
+
+**Solution.** The numerator of the coefficient is fifty, giving the optimum two. The perpendicular numerator has magnitude twenty-five. Thus the irreducible loss is twenty-five. Moving to coefficient three adds the squared column length, increasing the loss to fifty. A nonzero residual here is compatible with zero coefficient error.
+-/
+
+theorem cfUnavoidable :
+    3*2+4*11 = 25*2 ∧ cfTwo 2 2 11 = 25 ∧
+    cfTwo 3 2 11 = 50 := by
+  decide
+
+/-!
+## What a normal equation says
+
+At every minimizer the residual is perpendicular to every column, hence Aᵀ(Ax−b) = 0. Conversely this condition makes the residual perpendicular to every feasible change AΔx. The projection identity proves optimality. This reasoning justifies the equations even when the Gram matrix is singular. Solving them by explicitly forming that matrix can introduce a separate numerical difficulty, as the next chapter explains.
+
+**Exercise 2.4 · Two answers to a singular system.** Take the column (3,4) twice. With the same data as before show that any coefficient pair of sum two is optimal and determine the unique minimum length pair.
+
+**Solution.** Only the sum enters the objective. Twice the squared coefficient norm is the squared sum plus the squared difference. With sum two, minimal length therefore means equal coefficients, namely one and one. The identity below keeps the sum as a constraint.
+-/
+
+theorem cfSingular (x y : Int) (h : x+y = 2) :
+    cfTwo (x+y) 2 11 = 25 ∧
+    2*(x^2+y^2) = 4+(x-y)^2 := by
+  constructor
+  · rw [h]
+    decide
+  · have e : 2*(x^2+y^2) = (x+y)^2+(x-y)^2 := by
+      grind
+    rw [e,h]
+    rfl
+
+/-!
+# 3. A small residual can hide a large coefficient
+
+Set A equal to the diagonal matrix with entries one and a positive number t below one. For right-hand side (0,t) the exact coefficient is (0,1). The trial coefficient zero misses that coefficient by one, yet its residual has length t. No absolute residual threshold independent of t controls the coefficient error on these examples.
+
+## The singular directions
+
+For a real n by d matrix A of rank r greater than zero use the compact singular value decomposition A = UΣVᵀ. The columns of U and V are orthonormal bases for the column space and the row space, respectively. The diagonal of Σ consists of the positive singular values in decreasing order σ₁ through σᵣ. The spectral theorem applied to AᵀA constructs V. Dividing each corresponding image under A by its singular value gives the orthonormal columns of U.
+
+The minimum norm solution of the least squares problem is x⋆ = VΣ⁻¹Uᵀb. This vector minimizes because it gives the projected data UUᵀb. It is perpendicular to the null space, so adding a null vector can only increase its length. Write A† for the map taking b to this solution. Its operator norm, the largest output norm over unit inputs, is 1/σᵣ. The ratio κ = σ₁/σᵣ is the condition number on the active subspaces. For a general perturbation of b the absolute change in x⋆ is at most the norm of that perturbation divided by σᵣ. Equality occurs along the last column of U.
+
+**Lemma 3.1 · The missing lower bound.** If a squared prediction error P dominates a squared coefficient error E times a positive squared lower scale s, and P is at most t, then sE ≤ t. In particular P smaller than sk excludes E at least k.
+
+**Proof.** Compose the two inequalities. If E is at least k, multiplication by a nonnegative s preserves this order. On the active subspace the singular value expansion supplies s equal to the smallest positive singular value squared. The discrete check starts with that lower estimate.
+-/
+
+theorem cfPredict (P E s t k : Nat)
+    (h : s*E ≤ P) (g : P ≤ t) (small : P < s*k) :
+    s*E ≤ t ∧ E < k := by
+  refine ⟨Nat.le_trans h g, ?_⟩
+  apply Decidable.byContradiction
+  intro w
+  have a := Nat.mul_le_mul_left s (Nat.le_of_not_gt w)
+  omega
+
+/-!
+## Forming a Gram matrix
+
+The nonzero eigenvalues of AᵀA are the squared singular values. Consequently a full column rank design with condition number κ gives a Gram system with condition number κ² in the Euclidean norm. A backward error of size u relative to the Gram matrix norm can already be comparable to its smallest eigenvalue when uκ² is of order one. This statement is about a possible perturbation. Actual rounding errors depend on how inner products are evaluated and on the data.
+
+Take the columns (1,0) and (1,t). The exact Gram entries are one except for the last diagonal entry 1+t². Rounding that last entry down to one makes the matrix singular. For a toy arithmetic that rounds to the nearest multiple of 1/M, with M a positive integer, this happens whenever 2Mt² < 1. It can happen even if the nonzero t is exactly representable on the input grid.
+
+**Exercise 3.2 · A visible input disappears.** On the grid with M equal to one hundred take t equal to one hundredth. Compute the exact Gram determinant and the determinant after rounding.
+
+**Solution.** The exact determinant is t², or one ten-thousandth. In units of one ten-thousandth the increment in the final entry is one and the grid spacing is one hundred. Thus the closest grid point is one and the rounded determinant vanishes. Scaling both columns by one hundred clears all denominators in the test.
+-/
+
+theorem cfRoundedGram :
+    2*1 < 100 ∧
+    10000*10001-10000*10000 = 10000 ∧
+    10000*10000-10000*10000 = 0 := by
+  decide
+
+/-!
+
+**Proposition 3.3 · A determinant test for two columns.** The determinant of the Gram matrix of two plane columns equals the square of their signed area.
+
+**Proof.** For columns (a,b) and (c,d), expand the product of the squared norms and subtract the square of ac+bd. The surviving three terms are precisely the expansion of (ad−bc)². This identifies the quantity lost by rounding in the preceding example.
+-/
+
+theorem cfArea (a b c d : Int) :
+    (a^2+b^2)*(c^2+d^2)-(a*c+b*d)^2 =
+      (a*d-b*c)^2 := by
+  grind
+
+/-!
+
+**Exercise 3.4 · What can be certified without rank?** Give two coefficients an arbitrarily large distance apart that make the same prediction for the row (1,1). Explain why comparing only losses cannot distinguish them.
+
+**Solution.** Compare (0,0) with (k,−k). Their predictions agree for every k and every right-hand side therefore produces the same residual. The squared coefficient distance is 2k². A coefficient certificate must fix the null space component, for example by selecting the minimum norm representative.
+-/
+
+theorem cfNull (k : Int) :
+    k+(-k) = 0 ∧ k^2+(-k)^2 = 2*k^2 := by
+  grind
+
+/-!
+# 4. The scale on which to compare errors
+
+A student comparing two approximate matrices reports that one has smaller error. To interpret the claim, ask what will be applied to the matrix next. Multiplication by a carefully chosen direction and multiplication by an isotropic random probe measure different quantities.
+
+## Two matrix norms
+
+For a real matrix B define its spectral norm ‖B‖₂ as the largest length of Bx over unit vectors x, and its Frobenius norm ‖B‖F as the square root of the sum of all squared entries. An orthogonal change of output basis preserves each column length. An orthogonal change of input basis preserves each row length. Hence the Frobenius norm is invariant under both changes. The singular value decomposition gives ‖B‖F² equal to the sum of squared singular values and ‖B‖₂ equal to the largest singular value, with both norms zero for the zero matrix.
+
+For nonzero B the stable rank is ‖B‖F² divided by ‖B‖₂². It lies between one and the rank because the largest squared singular value is at most the sum and at least the average over the positive terms. A long tail of small singular values can leave this ratio close to one. Nevertheless a requirement to preserve every vector of a column space can force as many sketch rows as the exact rank.
+-/
+
+def cfEnergy : List Nat → Nat
+  | [] => 0
+  | a :: xs => a+cfEnergy xs
+
+/-!
+
+**Lemma 4.1 · An energy comparison.** For a list of squared singular values bounded by M, their sum is at most the length of the list times M.
+
+**Proof.** The empty sum vanishes. Remove the first value, apply the estimate to the remaining list and pay at most M for the removed value. The arithmetic below uses integer energy units.
+-/
+
+theorem cfEnergyBound (xs : List Nat) (M : Nat)
+    (h : ∀ x ∈ xs, x ≤ M) :
+    cfEnergy xs ≤ xs.length*M := by
+  induction xs with
+  | nil => simp [cfEnergy]
+  | cons x xs ih =>
+    have a := h x (by simp)
+    have b := ih (by
+      intro y hy
+      exact h y (by simp [hy]))
+    simp only [cfEnergy,List.length_cons,Nat.add_mul,Nat.one_mul]
+    omega
+
+/-!
+## A probe interpretation
+
+Let g have mean zero and identity covariance in the input space. The expectation of ‖Bg‖² is ‖B‖F². Indeed expand each squared row dot product. Products of distinct coordinates have mean zero, while each squared coordinate has mean one. The same argument works without centering if the second moment matrix itself is the identity. Later we will use this distinction to separate a mean identity from a high probability statement.
+
+**Proposition 4.2 · Four probes in the plane.** For a row (a,b) and all four possible pairs of signs, the sum of the four squared dot products equals four times the squared row length.
+
+**Proof.** The products of opposite signs cancel the mixed terms from equal signs. The two square terms occur four times each. Applying the identity to every row and summing proves the matrix version in input dimension two.
+-/
+
+theorem cfPlaneProbe (a b : Int) :
+    (a+b)^2+(a-b)^2+(-a+b)^2+(-a-b)^2 =
+      4*(a^2+b^2) := by
+  grind
+
+/-!
+
+**Exercise 4.3 · Ranking two errors.** Compare the diagonal errors (3,0,0) and (2,2,2) in both norms. Which is preferred under mean squared probe loss? Which is preferred under the worst unit input?
+
+**Solution.** Their squared Frobenius errors are nine and twelve, so the first wins the probe test. Their squared spectral errors are nine and four, so the second wins the worst input test. No change of basis can remove this disagreement.
+-/
+
+theorem cfPreference :
+    cfEnergy [9,0,0] < cfEnergy [4,4,4] ∧
+    max 9 (max 0 0) > max 4 (max 4 4) := by
+  decide
+
+/-!
+## The quadratic form of a distortion
+
+For a linear sketch S, the squared norm change at a vector u is uᵀ(SᵀS−I)u. On the subspace represented by an orthonormal matrix Q it suffices to analyze H = QᵀSᵀSQ−I. This is a symmetric matrix. The maximum absolute quadratic form on the unit sphere equals its largest absolute eigenvalue by orthogonal diagonalization. Thus a small spectral norm of H is exactly the uniform relative squared norm guarantee on the subspace. The Frobenius norm supplies a sufficient bound and may be larger.
+
+**Exercise 4.4 · Stable rank near one.** Consider one squared singular value 10000 and k further squared singular values equal to one. For which k is the stable rank at most 1.01? What is the largest possible exact rank in this family under that constraint?
+
+**Solution.** The ratio is (10000+k)/10000. Clearing denominators gives k at most one hundred. The family can therefore have rank 101 under the given bound. Making the leading singular value larger permits still longer positive tails.
+-/
+
+theorem cfTailCount (k : Nat) :
+    100*(10000+k) ≤ 101*10000 ↔ k+1 ≤ 101 := by
+  omega
+
+/-!
+# 5. A guarantee with the quantifiers in order
+
+Put a distribution on m by n matrices S. We want to choose it independently of a particular r-dimensional subspace W of the real coordinate space of dimension n. We call it an oblivious subspace embedding distribution with parameters ε and δ for dimension r if for each fixed such W, with probability at least 1−δ over S,
+
+(1−ε)‖u‖² ≤ ‖Su‖² ≤ (1+ε)‖u‖²
+
+holds simultaneously for every u in W. Throughout this part the distortion refers to squared norms, with 0 < ε < 1 and 0 < δ < 1. We also call a successful fixed matrix an embedding of W. If the guarantee holds for dimension r it holds with the same probability for a fixed lower-dimensional space by extending a basis. The empty subspace needs no probabilistic estimate.
+
+## A null vector chosen too late
+
+If m is less than r, rank and nullity give a nonzero vector of W killed by S. It violates the lower inequality. Thus m at least r is a deterministic requirement. If m is less than n, every realization has some nonzero null vector, whether or not it succeeds on the initially specified W. In particular an algorithm cannot inspect the sketch, choose an arbitrary new direction in the original space, and invoke the fixed-space guarantee for that direction.
+
+The distinction is visible with a matrix chosen from a finite family. On n coordinates erase one uniformly chosen coordinate and keep all the others. For a fixed coordinate axis, squared lengths are unchanged with probability 1−1/n. After learning the erased coordinate we can name a coordinate axis that fails with certainty. The family illustrates a quantifier issue even though we have only proved a bound for the coordinate axes.
+-/
+
+def cfKeeps (erased target : Nat) :=
+  if target = erased then 0 else 1
+
+/-!
+
+**Proposition 5.1 · One exception per axis.** On three coordinates each fixed axis is kept in exactly two of the three erasures. The axis indexed by the erased coordinate is never kept.
+
+**Proof.** The erasure agrees with a given index in just one case. Substituting the erased index itself always triggers the zero case. Restricting the candidate index to the three allowed values is essential to the first assertion.
+-/
+
+theorem cfAdaptive (i : Nat) (h : i < 3) :
+    cfKeeps 0 i + cfKeeps 1 i + cfKeeps 2 i = 2 ∧
+    cfKeeps i i = 0 := by
+  have u : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+  rcases u with rfl | rfl | rfl <;> decide
+
+/-!
+## What can depend on the sketch?
+
+Once S succeeds on W, the guarantee includes a vector of W selected after seeing S. An important example is a residual produced by minimizing a sketched objective. It is random, yet it belongs to a fixed space when the data and the response were fixed before sketching. This is a reason to pay for a simultaneous estimate.
+
+Let Q be an orthonormal basis matrix for W and let T = SQ. From Chapter 4 the embedding condition is equivalent to all eigenvalues of TᵀT belonging to the interval from 1−ε through 1+ε. Taking square roots gives singular values of T in the corresponding square root interval. Consequently the condition number of T is at most the square root of (1+ε)/(1−ε). None of these bounds require the columns of the original data matrix to have comparable lengths.
+
+**Exercise 5.2 · Translate a design requirement.** What is the largest allowed squared distortion if the displayed condition number estimate is required to be at most two? Check a rational distortion p/q with q positive and p below q.
+
+**Solution.** Square the requirement and clear the positive denominator. This gives q+p ≤ 4(q−p), or 5p ≤ 3q. Thus the cutoff is three fifths. The estimate is attained on a plane by stretching the two axes to the extreme allowed lengths.
+-/
+
+theorem cfCondition (p q : Nat) (h : p < q) :
+    q+p ≤ 4*(q-p) ↔ 5*p ≤ 3*q := by
+  omega
+
+/-!
+## From lengths to angles
+
+For a symmetric distortion matrix H of spectral norm at most ε, Cauchy–Schwarz gives an absolute bilinear bound of ε times the product of the two input lengths. This controls the change of inner products on W. A direct route with no eigenvectors uses polarization. For unit vectors u,v subtract the squared errors at u+v and u−v. The result is four times the inner product error. The sum of the two squared lengths is four. Apply the two squared norm bounds, divide by four and then restore the lengths. Zero inputs are immediate.
+
+**Lemma 5.3 · The polarization budget.** Suppose signed errors a and b of two squared norms are bounded in absolute value by p and q respectively. If p+q = 4e and a−b = 4h then h lies between −e and e.
+
+**Proof.** Subtracting the lower bound on b from the upper bound on a gives the upper estimate. Reversing the two choices gives the lower estimate. The variables can express scaled inner products in common units.
+-/
+
+theorem cfPolar (a b p q e h : Int)
+    (ha : -p ≤ a ∧ a ≤ p) (hb : -q ≤ b ∧ b ≤ q)
+    (sum : p+q = 4*e) (diff : a-b = 4*h) :
+    -e ≤ h ∧ h ≤ e := by
+  omega
+
+/-!
+
+**Exercise 5.4 · A test set too small.** Send both coordinate unit vectors of a plane to the scalar one. Verify that the lengths of those two vectors are preserved. Which vector detects a rank failure? Explain the role of a mixed term.
+
+**Solution.** Each unit vector maps to a scalar of norm one. Their difference maps to zero despite having squared length two. The inner product changed from zero to one. Checking diagonal entries of a Gram matrix cannot control its off-diagonal entries.
+-/
+
+theorem cfAxesOnly :
+    (1+0 : Int)^2 = 1 ∧ (0+1 : Int)^2 = 1 ∧
+    (1+(-1) : Int)^2 = 0 ∧ (1 : Int)^2+(-1)^2 = 2 := by
+  decide
+
+/-!
+# 6. Embed the residual family
+
+Choose A and b before drawing S. Solve the smaller problem of minimizing Fₛ(x) = ‖SAx−Sb‖² and denote any minimizer by x̂. To determine whether this is safe, first ask which vectors S will be applied to. They lie in the affine set of residuals Ax−b. A fixed linear space containing this set is the column space of the matrix formed by adjoining b to A. Its dimension is at most r+1.
+
+**Figure 6 · One subspace for all residuals.** Embedding the augmented column space controls the norm of every residual that the optimization can select.
+
+## A two-sided comparison
+
+Assume S succeeds on this augmented space and choose an original minimizer x⋆. Compare three quantities in order. The lower embedding inequality bounds (1−ε)F(x̂) by Fₛ(x̂). Optimality bounds this by Fₛ(x⋆). The upper embedding inequality bounds the latter by (1+ε)F(x⋆). Together they prove
+
+F(x̂) ≤ ((1+ε)/(1−ε)) F(x⋆).
+
+We used the embedding event twice without paying two failure probabilities, because both residuals belong to the same fixed space. When the optimum is zero, the comparison forces the returned loss to vanish. If S is injective on the column space, it also preserves the null space of A after left multiplication. A consistent system then has exactly the same solution set after sketching.
+
+It is often the square root of the loss that a specification names as the residual tolerance. A request for residual norm at most 1+ρ times optimum means a squared loss factor of (1+ρ)². Confusing the two specifications can change a sketch dimension proportional to the reciprocal squared distortion by a constant factor.
+-/
+
+def cfBand (p q f g : Nat) :=
+  (q-p)*f ≤ q*g ∧ q*g ≤ (q+p)*f
+
+/-!
+
+**Theorem 6.1 · Exact solve transfer.** Suppose the original and compressed losses at two candidates satisfy their bands with distortion p/q, and the second compressed loss is at most the first. Then the second original loss times q−p is bounded by the first times q+p.
+
+**Proof.** Use the lower band at the second point, monotonicity of scaling by q and the upper band at the first. Division by q−p requires q greater than p. The cleared inequality itself requires only the bands.
+-/
+
+theorem cfTransfer (p q f g u v : Nat)
+    (h : cfBand p q f g) (j : cfBand p q u v)
+    (better : v ≤ g) : (q-p)*u ≤ (q+p)*f :=
+  Nat.le_trans j.1 (Nat.le_trans (Nat.mul_le_mul_left q better) h.2)
+
+/-!
+
+**Exercise 6.2 · Buy a ten percent residual guarantee.** Find the largest embedding distortion that suffices in this comparison to bound the residual norm ratio by 11/10. Interpret the answer for a consistent system.
+
+**Solution.** Comparing the squared factor with 121/100 gives 100(q+p) ≤ 121(q−p). The cutoff is 21/221. At zero optimum a ratio is undefined, but the undivided inequality still requires exact recovery of the prediction for any distortion less than one.
+-/
+
+theorem cfTenPercent (p q : Nat) (h : p < q) :
+    100*(q+p) ≤ 121*(q-p) ↔ 221*p ≤ 21*q := by
+  omega
+
+/-!
+## A trap in a one-column problem
+
+Can we omit the response from the embedded space? Let A be the first coordinate vector in the plane and b the second. Take S to be the row (1,M). Then S preserves every vector in the column space. The compressed fit minimizes (x−M)² and the unique solution M gives original loss 1+M². The optimal original loss is one. A perfectly conditioned sketched design therefore does not by itself certify a good fit. Independent control of the interaction with the response is necessary in an alternative analysis.
+
+**Example 6.3 · Arbitrarily large original loss.** On integer inputs the sketch in this example fixes the first axis and annihilates the residual at x equal to M. For any nonnegative integer budget K, setting M equal to K+1 gives original loss greater than K.
+
+**Proof.** The residual vector is (x,−1). Its image vanishes at x equal to M, but the squared length there is M²+1. Since M is a positive integer its square is at least M.
+-/
+
+theorem cfBadResponse (x : Int) (K : Nat) :
+    x+(K : Int)*0 = x ∧
+    ((K : Int)+1) + ((K : Int)+1)*(-1) = 0 ∧
+    K < (K+1)^2+1 := by
+  refine ⟨by grind,by grind,?_⟩
+  rw [Nat.pow_two,Nat.mul_add,Nat.mul_one]
+  omega
+
+/-!
+## A solve with a tolerance
+
+Suppose the smaller problem is stopped with a certificate Fₛ(x̂) ≤ (1+τ) min Fₛ + η, where τ and η are nonnegative. Evaluating the compressed objective at x⋆ upper bounds that minimum. The same comparison gives
+
+(1−ε)F(x̂) ≤ (1+τ)(1+ε)F(x⋆) + η.
+
+An iterative solver can supply this sort of certificate by combining a residual evaluation with a lower bound on the compressed optimum. A small change between consecutive iterates alone would be insufficient. In a near-consistent system even a small fixed additive tolerance can dominate the target loss.
+
+**Exercise 6.4 · Allocate an additive tolerance.** Take ε equal to one fifth and τ equal to zero. The optimum original loss is fifty. Find the largest integer η allowed by the displayed upper estimate if it must imply an original loss of at most eighty without any rounding.
+
+**Solution.** Four fifths of eighty is sixty-four. Six fifths of fifty is sixty. Their difference leaves four units. Increasing η to five would give a real upper bound larger than eighty, so this argument would no longer certify the requested tolerance.
+-/
+
+theorem cfTolerance (eta : Nat) :
+    6*50+5*eta ≤ 4*80 ↔ eta ≤ 4 := by
+  omega
+
+/-!
+# 7. The angle that improves the loss bound
+
+A subtle weakness of Chapter 6 is that the two extreme distortion estimates were used as if they could be attained independently. The optimality equations tie the two residuals together. Keeping this constraint changes the small-distortion loss from first order to second order in ε.
+
+## Project after sketching
+
+Use e = b−Ax⋆ with e perpendicular to the columns of A, and set u = A(x̂−x⋆). Let B be the augmented space. The compressed normal equation says S(u−e) is perpendicular to the entire compressed column space. Since Su belongs to that space,
+
+⟨Su,S(u−e)⟩ = 0.
+
+In the original space the same inner product is ‖u‖². By Chapter 5 the absolute change is at most ε‖u‖‖u−e‖ on the embedding event. If u vanishes there is no excess loss. Otherwise divide by ‖u‖ and square to obtain
+
+‖u‖² ≤ ε²(‖u‖²+‖e‖²).
+
+Moving the first term on the right gives an excess prediction error bound ε²‖e‖² divided by 1−ε². Adding the optimal loss yields the sharper total loss factor 1/(1−ε²). This proof does not invert a Gram matrix. It remains valid for rank-deficient A, even though the minimizers can now differ in their null space components.
+
+**Theorem 7.1 · A second-order budget.** Write U for prediction error squared and E for optimal loss. Given q²U ≤ p²(U+E) with p ≤ q, the total loss U+E times q²−p² is at most q²E.
+
+**Proof.** Add q²E to the starting inequality and collect the total loss on each side. Subtract p² times that total. To interpret this as a ratio require p strictly below q.
+-/
+
+theorem cfAngle (p q U E : Nat) (le : p ≤ q)
+    (h : q^2*U ≤ p^2*(U+E)) :
+    (q^2-p^2)*(U+E) ≤ q^2*E := by
+  have t := Nat.pow_le_pow_left le 2
+  have s := Nat.mul_le_mul_right (U+E) t
+  rw [Nat.sub_mul]
+  rw [Nat.mul_add (q^2)] at s ⊢
+  omega
+
+/-!
+
+**Exercise 7.2 · Compare sketch sizes.** For a squared loss factor of 101/100, find the largest distortion allowed by the sharper result and by the comparison in Chapter 6. Compare dimensions for a sketch whose row bound is proportional to the inverse squared distortion.
+
+**Solution.** The new condition is 101ε² ≤ 1. The old one is 201ε ≤ 1. Ignoring the same proportionality factor and integer rounding, the two dimension requirements are 101 and 40401. The old requirement exceeds four hundred times the new one by one unit of the proportionality factor. Both statements use exactly the same embedding event.
+-/
+
+theorem cfPrecision (p q : Nat) (le : p < q) :
+    (100*q^2 ≤ 101*(q^2-p^2) ↔ 101*p^2 ≤ q^2) ∧
+    (100*(q+p) ≤ 101*(q-p) ↔ 201*p ≤ q) ∧
+    201^2 = 400*101+1 := by
+  have a := Nat.pow_le_pow_left (Nat.le_of_lt le) 2
+  omega
+
+/-!
+## Attainment in two dimensions
+
+Let A be the first coordinate vector and b the second. Choose ε equal to 3/5. Specify a Gram matrix G = SᵀS with first row (16,12) and second row (12,34), divided by twenty-five. Its trace is two and its eigenvalues are 2/5 and 8/5. In particular it has a real square root and S can be chosen as that square root. The entire plane is embedded with the stated squared distortion. Equivalently twenty-five times G−I in parentheses has square equal to 225 times the identity. This makes the extremal distortion visible without finding the two eigenvectors.
+
+The compressed normal equation reads 16x = 12. Its solution x̂ = 3/4 has original loss 25/16 while the optimum is one. The factor 1/(1−ε²) is exactly 25/16. No general bound obtained just from this embedding hypothesis and exact optimality can be uniformly smaller at ε equal to 3/5.
+
+**Proposition 7.3 · An extremal metric.** The symmetric matrix with rows (−9,12) and (12,9) multiplies every squared length by 225.
+
+**Proof.** Each column has squared length 225. The two inner products between distinct columns vanish. The resulting sum of two squares identity verifies the distortion calculation above.
+-/
+
+theorem cfMetric (x y : Int) :
+    (-9*x+12*y)^2 + (12*x+9*y)^2 = 225*(x^2+y^2) := by
+  grind
+
+/-!
+
+**Exercise 7.4 · Construct a family of equality cases.** Replace 3,4,5 by positive lengths a,b,c satisfying a²+b² = c². Guess a symmetric matrix which, divided by c², has eigenvalues 1 plus or minus a/c and produces coefficient a/b.
+
+**Solution.** Use rows (b²,ab) and (ab,c²+a²). After subtracting c² from each diagonal entry the rows become (−a²,ab) and (ab,a²). This trace-zero symmetric matrix squares to a²c² times the identity. The normalized metric is positive definite since a is below c. The normal equation is b²x = ab and the original loss is 1+(a/b)² = c²/b². The algebraic check uses the squared-length identity for the unnormalized perturbation.
+-/
+
+theorem cfTriple (a b c x y : Int) (h : a^2+b^2 = c^2) :
+    (-a^2*x+a*b*y)^2+(a*b*x+a^2*y)^2 =
+    a^2*c^2*(x^2+y^2) := by
+  rw [← h]
+  grind
+
+/-!
+# 8. A sketch made of fair signs
+
+Let S have m rows and n columns. Its entries are independent random signs divided by the square root of m. Given a fixed vector x in the input space, one row before scaling produces Z equal to the sum of σᵢxᵢ over the coordinates, where each σᵢ takes values one and minus one with equal probability. Then ‖Sx‖² is the average of m independent copies of Z².
+
+**Figure 8 · A signed measurement.** Each output coordinate adds signed contributions from many input coordinates. Scaling the rows preserves the squared norm in expectation.
+
+## How much independence?
+
+Expanding Z² gives the diagonal sum ‖x‖² plus twice a sum over unordered pairs of distinct indices. Each product σᵢσⱼ in that sum has zero mean. Thus the expected squared length after sketching is exactly the input squared length. Pairwise independence and fair marginal signs suffice for this conclusion.
+
+The fourth moment sees more patterns. Any index occurring an odd number of times makes the corresponding term have zero expectation under independent fair signs. Among ordered quadruples, one surviving type has all indices equal. Another type uses each of two distinct indices twice, in six possible orders. Thus
+
+E Z⁴ = Σ xᵢ⁴ + 6 Σᵢ<ⱼ xᵢ²xⱼ² = 3‖x‖⁴ − 2 Σ xᵢ⁴.
+
+Independence on every subset of at most four coordinates in a row suffices. Subtracting the square of E Z² gives variance of Z² at most 2‖x‖⁴. The exact variance vanishes on a single coordinate axis, which every sign sketch preserves deterministically.
+
+**Lemma 8.1 · Four places and two labels.** For a two-coordinate vector the sum of fourth powers over all sign choices is four times the sum of the two fourth powers and six mixed products.
+
+**Proof.** The signs of the two labels agree twice and disagree twice. Expanding the two resulting fourth powers cancels the terms containing odd exponents. The coefficient six counts the possible choices of two positions.
+-/
+
+theorem cfFourth (x y : Int) :
+    2*(x+y)^4+2*(x-y)^4 = 4*(x^4+y^4+6*x^2*y^2) := by
+  grind
+
+/-!
+## A hidden dependence
+
+Draw three independent signs and set a fourth equal to their product. Every triple of the resulting four signs is independent and uniform. Indeed any three values uniquely recover the remaining sign through the condition that the product of all four is one. The fourth mixed moment, however, is now one. For input (1,1,1,1) the sum is four or minus four on two of eight outcomes and zero on the other six. Its fourth moment is sixty-four, whereas the independent formula gives forty.
+
+**Exercise 8.2 · Check the variance failure.** Compute the second moment and the variance of the squared row output in the dependent experiment. Does the independent upper bound still hold?
+
+**Solution.** The second moment is four. The variance of Z² is 64−16 = 48, exceeding the independent upper bound 32. Multiplying expectations by eight replaces them by sums over equally likely sign choices.
+-/
+
+theorem cfDependent :
+    2*4^2 = 8*4 ∧ 2*4^4 = 8*64 ∧
+    64-4^2 = 48 ∧ 2*4^2 < 48 := by
+  decide
+
+/-!
+## Averaging rows
+
+For independent rows the centered errors Yⱼ = Zⱼ²−‖x‖² are uncorrelated. Therefore the variance of their sum is the sum of the variances. Rescaling by m for the average divides this sum by m². The result is at most 2‖x‖⁴/m. Pairwise independence of the rows suffices here even when four-wise independence is needed inside each row. These two levels of the independence assumption must be checked separately for generators that reuse random bits.
+
+**Proposition 8.3 · Averaging a variance bound.** Suppose the variance V of the sum is at most m times a common bound B, and the variance W of the average satisfies m²W = V. For positive m the inequality mW ≤ B follows.
+
+**Proof.** Substitute for V, regroup the factor m² and cancel the positive factor m. Rational quantities in this calculation may first be scaled to the same integer units.
+-/
+
+theorem cfAverage (m V W B : Nat) (h : 0 < m)
+    (s : V ≤ m*B) (g : m^2*W = V) : m*W ≤ B := by
+  apply Nat.le_of_mul_le_mul_left _ h
+  rw [← Nat.mul_assoc,← Nat.pow_two,g]
+  exact s
+
+/-!
+
+**Exercise 8.4 · Reuse one row.** Let x have two unit entries. Use one sign row and copy it m times before scaling. For which m does the estimated squared norm lie within one half of its true value with positive probability?
+
+**Solution.** The output before division is either zero in every row or has magnitude two in every row. The average of their squares is therefore zero or four. Neither lies in the interval from one through three. No positive number of copies repairs this dependence. The calculation below clears the denominator.
+-/
+
+theorem cfRepeat (m : Nat) (h : 0 < m) :
+    ¬ (m ≤ 0 ∧ 0 ≤ 3*m) ∧ ¬ (m ≤ 4*m ∧ 4*m ≤ 3*m) := by
+  omega
+
+/-!
+# 9. Buying confidence with repetitions
+
+For a fixed nonzero input x, let T be the squared norm estimate from an independent sign sketch, divided by ‖x‖². Chapter 8 gives E T = 1 and E(T−1)² ≤ 2/m. Mark every outcome on which the absolute error exceeds ε. On the marked set the squared error is at least ε². Taking expectations of this comparison gives
+
+Pr( |T−1| > ε ) ≤ 2/(mε²).
+
+Thus a single estimate can be made reliable by choosing m at least 2/(δε²). At δ equal to one millionth this is an expensive way to proceed. We first examine what repetition can save, then ask what repetition fails to preserve.
+
+## The finite form of a tail estimate
+
+A finite random bit string gives a uniform finite sample space. For each outcome record an integer upper certificate of the scaled squared error. If q marks a threshold in the same units, then q times the number of certificates at or above q is bounded by the sum of all certificates. When the certificates are rounded up this is a conservative test. Rounding to the nearest integer may discard some of the cost of a bad event.
+-/
+
+def cfBad (q : Nat) : List Nat → Nat
+  | [] => 0
+  | a :: xs => (if q ≤ a then 1 else 0) + cfBad q xs
+
+/-!
+
+**Lemma 9.1 · Count a costly event.** For nonnegative integer certificates in a list, the count at or above a threshold times that threshold is bounded by the total.
+
+**Proof.** Charge a qualifying entry exactly the threshold and every other entry zero. Neither charge exceeds the entry. Induct over the list to add the charges. The inequality remains meaningful at threshold zero, though it then conveys no information about the count.
+-/
+
+theorem cfMarkov (xs : List Nat) (q : Nat) :
+    cfBad q xs*q ≤ xs.sum := by
+  induction xs with
+  | nil => simp [cfBad]
+  | cons x xs ih =>
+    simp only [cfBad,List.sum_cons,Nat.add_mul]
+    split <;> simp only [Nat.one_mul,Nat.zero_mul] <;> omega
+
+/-!
+## A median experiment
+
+Take an odd number k of independent estimates of the same squared norm. Choose m at least 16/ε² so that a single estimate is bad with probability at most 1/8. If their median is bad, at least (k+1)/2 estimates are bad. For a specified subset of that size, the probability all its entries are bad is at most (1/8) raised to the subset size, by independence. There are at most 2ᵏ subsets of all sizes. The union bound gives failure probability at most
+
+2ᵏ 8 raised to −(k+1)/2, which is 2 raised to −(k+3)/2.
+
+In particular k of order log(1/δ) suffices. Taking a median creates a nonlinear estimator. A linear sketch can store the stacked row products, with median evaluation applied to individual queries. The median itself is generally not the squared norm of one fixed linear transformation of the input.
+
+**Exercise 9.2 · An explicit budget.** Use ε equal to one quarter and require failure at most one in 1024. Compare the direct second moment row count with the median construction using the displayed bound. Take the smallest odd k certified by that bound.
+
+**Solution.** One direct estimate needs 2 times 16 times 1024 rows under this test. One block of the median construction uses 256. With seventeen blocks the exponent (k+3)/2 is ten, giving 4352 rows. Fifteen blocks would yield exponent nine. These are sufficient budgets for one fixed query.
+-/
+
+theorem cfRepeatBudget :
+    2*16*1024 = 32768 ∧ 17*256 = 4352 ∧
+    2^17*1024 = 8^9 ∧ 2^15*1024 > 8^8 := by
+  decide
+
+/-!
+
+**Proposition 9.3 · Median robustness.** In a sorted list of 2h+1 values, if the median is below the target interval then at least h+1 values lie below it. If it is above, at least h+1 lie above it. In either case at most h values can be good.
+
+**Proof.** The median has h entries on each side in sorted order. When it is too small, all preceding values are also too small. When it is too large use all following values. The checked arithmetic counts what can remain among the other values.
+-/
+
+theorem cfMedian (h below above good : Nat)
+    (count : below+above+good = 2*h+1)
+    (bad : h+1 ≤ below ∨ h+1 ≤ above) : good ≤ h := by
+  omega
+
+def cfMedian3 (x y z : Int) :=
+  x+y+z-min x (min y z)-max x (max y z)
+
+def cfReading (x y : Int) := cfMedian3 (x^2) (y^2) ((x+y)^2)
+
+/-!
+
+**Exercise 9.4 · A failure of quadratic structure.** On a plane take the median of three readings x², y² and (x+y)². Show that this function cannot be ‖S(x,y)‖² for any fixed real linear S.
+
+**Solution.** At the two coordinate vectors the median is one. At their sum it is one, and at their difference it is also one. The sum of the last two readings is two while twice the sum of the first two readings is four. Every squared Euclidean norm of a linear map satisfies the parallelogram identity, which demands equality. Thus the median cannot directly replace the quadratic objective of Chapter 6.
+-/
+
+theorem cfNotLinear :
+    cfReading 1 1 + cfReading 1 (-1) ≠
+      2*(cfReading 1 0 + cfReading 0 1) := by
+  decide
+
+/-!
+# 10. A Gaussian calculation with constants
+
+A sketch with independent standard normal entries divided by √m admits a direct calculation of both tails. The Gaussian model is useful even when its dense matrix is never stored. It provides a reference case for the cost of reducing distortion and failure probability simultaneously with one linear map.
+
+## The moment generating function
+
+Fix x of unit length independently of S. The unscaled dot product in each row is standard normal by the rule for linear combinations of independent Gaussian variables. Distinct rows give independent dot products. Write Y for m‖Sx‖², the sum of squares of m independent standard normal variables. If Z is one standard normal and λ is less than one half, multiplying the normal density by exp(λZ²) replaces its quadratic exponent by −(1−2λ)Z²/2. Changing variables in the integral gives
+
+E exp(λY) = (1−2λ) raised to −m/2.
+
+For λ positive, on the upper event Y ≥ m(1+ε) the exponential is at least exp(λm(1+ε)). Divide the expectation by this lower bound. Minimizing the logarithm of the result gives λ = ε/(2(1+ε)). For the lower event Y ≤ m(1−ε) take λ negative. The exponential is then larger on smaller arguments and the minimizing value is −ε/(2(1−ε)). These choices are admissible for 0 < ε < 1.
+
+**Lemma 10.1 · Two tilted precisions.** With ε = p/q, the upper tilt satisfies (1−2λ)(q+p) = q and the lower tilt satisfies (1−2λ)(q−p) = q. Both tilted precisions are positive.
+
+**Proof.** For the upper tilt write 2λ as p/(q+p) and cancel p after clearing denominators. For the lower tilt write it as −p/(q−p). The hypothesis q greater than p guarantees positivity in both cases. The integer calculation checks the numerators and denominators explicitly.
+-/
+
+theorem cfTilts (p q : Int) (h : 0 < p) (k : p < q) :
+    (q+p)-p = q ∧ (q-p)-(-p) = q ∧
+    0 < q+p ∧ 0 < q-p ∧ 0 < q := by
+  omega
+
+/-!
+## Simplify using integrals
+
+Use natural logarithms. Substitution into the upper tail bound gives exp of −m/2 times the positive quantity ε−log(1+ε). For the lower tail that positive quantity is −ε−log(1−ε). These differences can lose significant digits in numerical work for small ε. Instead write each as the integral from zero to ε of t/(1+t) and t/(1−t), respectively. On this interval the first integrand is at least t/2 and the second at least t. The integrals are at least ε²/4 and ε²/2. Consequently
+
+Pr( |‖Sx‖²−1| ≥ ε ) ≤ 2 exp(−mε²/8).
+
+Scaling x handles all fixed nonzero inputs. For a zero vector every linear map preserves its squared norm exactly, and we do not divide by that norm. Observe that the lower-tail estimate is actually stronger. We used the weaker exponent to keep a single expression when applying a union bound.
+
+**Proposition 10.2 · A common integrand estimate.** For 0 ≤ t < 1 both integrands dominate t/2. In integer coordinates t = a/b this follows from a(b+a) ≤ 2ab and a(b−a) ≤ 2ab.
+
+**Proof.** The denominators b+a and b−a are positive and at most twice b. Multiply each comparison by nonnegative a. This step supplies the pointwise inequalities used in integration.
+-/
+
+theorem cfIntegrands (a b : Int) (ha : 0 ≤ a) (h : a < b) :
+    a*(b+a) ≤ a*(2*b) ∧ a*(b-a) ≤ a*(2*b) := by
+  exact ⟨Int.mul_le_mul_of_nonneg_left (by omega) ha,
+         Int.mul_le_mul_of_nonneg_left (by omega) ha⟩
+
+/-!
+
+**Exercise 10.3 · A confidence in bits.** Use the common exponent to guarantee failure at most 2 raised to −20 for one vector, with ε = 1/4. Give a sufficient integer row count using log 2 less than 7/10.
+
+**Solution.** It suffices that m/128 reach 21 log 2. Replacing the logarithm by 7/10 yields m at least 1881.6, hence take 1882. For the logarithm bound, the first four terms of the exponential series at 7/10 already sum to more than two. The integer test multiplies those four terms by 6000.
+-/
+
+theorem cfGaussianBudget :
+    6000+4200+1470+343 > 2*6000 ∧
+    10*1881 < 128*21*7 ∧ 128*21*7 ≤ 10*1882 := by
+  decide
+
+/-!
+## A variance check on the exponent
+
+The squared standard normal has expectation one and variance two, from the second and fourth moments one and three. These moments follow by integration by parts in the same Gaussian density. Hence the typical deviation of Y/m is on the scale √(2/m). The exponential bound becomes informative at the same scale when the failure probability is a fixed small constant. This comparison does not prove a lower bound on the number of rows required by other distributions.
+
+**Exercise 10.4 · Spend a factor of four.** If ε is halved, find a row multiplier that keeps the exponent unchanged. Does the same multiplier work for the direct variance bound of Chapter 9?
+
+**Solution.** Multiply m by four to keep mε² fixed. Both displayed bounds depend on this product alone. Their costs for tighter confidence differ, since one tail is exponential and the other reciprocal.
+-/
+
+theorem cfScaling (m p q : Nat) :
+    (4*m)*p^2*q^2 = m*(2*p)^2*q^2 := by
+  grind
+
+/-!
+# 11. How many lengths must survive?
+
+A data set contains N fixed vectors in a high-dimensional space. We would like all pairwise distances after sketching to remain close to their original values. Dependence between these distances might seem to demand a joint distribution calculation. A sufficiently sharp estimate for one predetermined direction already gives a useful result.
+
+## Count the directions before the draw
+
+For each unordered pair of distinct locations normalize their difference to unit length. Repeated vectors impose no condition, and opposite differences have the same squared norm. There are at most N(N−1)/2 test vectors. Let the sketch be Gaussian as in Chapter 10. The probability that at least one test fails is at most the sum of the individual probabilities, hence at most
+
+N(N−1) exp(−mε²/8).
+
+For N at least two, take m at least 8ε⁻² log(N(N−1)/δ). This proves a form of the Johnson–Lindenstrauss guarantee for squared distances. Even when N is exponential in a parameter k, the row budget for fixed ε and δ grows only linearly in k. The conclusion is meaningful as a dimension reduction when m is smaller than n. If N is zero or one there are no pairs to test. If the data contain many collinear differences, the count can be made much smaller by identifying proportional vectors.
+
+The union bound rests on a pointwise inequality between indicators. At one outcome the indicator that some test fails is at most the number of failed tests. Taking expectations requires no independence among the tests. This matters because they all use the same random matrix.
+-/
+
+def cfPairs : Nat → Nat
+  | 0 => 0
+  | k+1 => cfPairs k + k
+
+/-!
+
+**Proposition 11.1 · Count unordered pairs.** The number of tests obtained by comparing each new point with each previous point equals N(N−1)/2 before discarding duplicates.
+
+**Proof.** Adding point k+1 creates k new pairs. The formula 2 times the count plus N equals N² avoids subtraction at N equal to zero and satisfies this recurrence.
+-/
+
+theorem cfPairsFormula (n : Nat) :
+    2*cfPairs n+n = n^2 := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [cfPairs]
+    have a : (n+1)^2 = n^2+2*n+1 := by grind
+    rw [a]
+    omega
+
+/-!
+
+**Exercise 11.2 · The vertices of a simplex.** Take one hundred and one locations, ε equal to one half and δ equal to 1/100. Bound the Gaussian row count by a multiple of log 2 using a nearby power of two. Would the result compress a simplex in one hundred dimensions?
+
+**Solution.** The logarithm argument N(N−1)/δ is 1010000, at most 2 raised to twenty. The multiplier is thirty-two. Using log 2 at most 7/10, 448 rows suffice. This exceeds the original dimension one hundred. A sufficient estimate can be correct without recommending a useful computation. In this case the identity map already requires fewer rows and gives zero distortion.
+-/
+
+theorem cfSimplex :
+    101*100*100 ≤ 2^20 ∧
+    32*20*7 = 10*448 ∧ 100 < 448 := by
+  decide
+
+/-!
+## A selection guarantee
+
+Include a fixed query y and a fixed collection of candidates among the locations. Let x be an original nearest neighbor, and let z be a nearest neighbor in the sketch. When all query distances are preserved,
+
+(1−ε)‖z−y‖² ≤ ‖Sz−Sy‖² ≤ ‖Sx−Sy‖² ≤ (1+ε)‖x−y‖².
+
+This is the two-sided comparison of Chapter 6 in a different feasible set. The sharper angle argument in Chapter 7 used an orthogonality condition. There is no such condition for a general discrete search. For a query included before the draw, only the differences involving that query need to be tested. The full pairwise event also permits the user to choose any of the original locations as the query after sketching.
+
+For an exact identification theorem suppose the nearest original point is unique. A sufficient margin is that the second smallest squared distance times 1−ε exceed the smallest squared distance times 1+ε. Equality of the two bounds permits a tie in the sketch and an arbitrary tie rule could return the wrong label.
+
+**Lemma 11.3 · A margin preserves order.** Let f and g be original squared distances with q+p times f strictly below q−p times g, where each multiplier is parenthesized. Under upper and lower bands on their sketches the first sketched distance is strictly smaller.
+
+**Proof.** Combine the upper and lower bands with the strict margin to obtain q times the first sketched distance strictly below q times the second. A contrary order is preserved by multiplication by any natural q and gives a contradiction.
+-/
+
+theorem cfMargin (p q f g u v : Nat)
+    (hf : q*u ≤ (q+p)*f) (hg : (q-p)*g ≤ q*v)
+    (h : (q+p)*f < (q-p)*g) : u < v := by
+  apply Decidable.byContradiction
+  intro a
+  have b := Nat.mul_le_mul_left q (Nat.le_of_not_gt a)
+  omega
+
+/-!
+## An obstruction to extending the conclusion
+
+Consider the origin and all coordinate vectors in a space of dimension d at least three. Project orthogonally onto the hyperplane perpendicular to the all-ones vector. The squared length of a projected coordinate vector is 1−1/d. Differences between distinct coordinate vectors already belong to the hyperplane, so their squared lengths are unchanged. This deterministic map preserves the pairwise squared distances of the d+1 locations to distortion 1/d but kills their all-ones combination. It has a null direction in their linear span even as the pairwise distortion tends to zero.
+
+**Exercise 11.4 · Clear the projection.** Multiply this orthogonal projector by d to obtain the matrix dI−J, where J has every entry one. Compute the squared length of a column, compare the difference of two columns with the original difference and show that each row sum vanishes.
+
+**Solution.** The column has a single entry d−1 and d−1 entries equal to minus one. The squared length is d(d−1). Two columns differ only at their two special coordinates, by d and minus d. A row has the same pattern as a column and sums to zero. Dividing by d restores the projection and exhibits the lost direction.
+-/
+
+theorem cfLostDirection (d : Int) :
+    (d-1)^2 + (d-1)*(-1)^2 = d*(d-1) ∧
+    ((d-1)-(-1))^2 + ((-1)-(d-1))^2 = 2*d^2 ∧
+    (d-1)+(d-1)*(-1) = 0 := by
+  grind
+
+/-!
+# 12. From a finite net to an entire sphere
+
+The coordinate example of Chapter 11 leaves open an efficient strategy. Test a finite set that is deliberately spread over the sphere, then prove that small errors on this set compel small errors everywhere. We must cover the unit sphere of a fixed r-dimensional space. Its ambient dimension n will drop out of the covering count.
+
+**Figure 12 · A net on the unit circle.** A finite set of representatives covers the circle at the chosen resolution. A bound on nearby differences extends the tests between representatives.
+
+## A packing argument
+
+Fix 0 < ρ < 1/2. A ρ-net is a subset of the unit sphere such that every unit vector has distance at most ρ from a member. Work in r dimensions with r positive. Start choosing sphere points whose distances from all previous points exceed ρ. Open balls of radius ρ/2 around the chosen points are disjoint. They all lie in the ball of radius 1+ρ/2 about zero by the triangle inequality. Volume scaling in r dimensions gives, for any finite partial selection of k points,
+
+k (ρ/2)ʳ ≤ (1+ρ/2)ʳ.
+
+The common positive volume of the unit ball has been canceled. The bound k ≤ (1+2/ρ)ʳ is finite, so the choice process must stop. At that point no uncovered sphere point remains. Construct this net before sampling S, solely as a proof device. A numerical algorithm need never enumerate the net.
+
+**Proposition 12.1 · A net with integer radius ratio.** For ρ equal to one quarter the ratio of outer to inner radii is nine. If the volume argument yields k times t raised to r at most (9t) raised to r for a positive t, then k ≤ 9ʳ.
+
+**Proof.** Factor the power of the product and cancel the positive factor t raised to r. The inequality holds in any common integer units for the radii.
+-/
+
+theorem cfPacking (k t r : Nat) (ht : 0 < t)
+    (h : k*t^r ≤ (9*t)^r) : k ≤ 9^r := by
+  rw [Nat.mul_pow] at h
+  exact Nat.le_of_mul_le_mul_right h (Nat.pow_pos ht)
+
+/-!
+## Capture the worst quadratic form
+
+Let Q be the fixed orthonormal basis matrix and H = QᵀSᵀSQ−I. Write D for the spectral norm of H. Choose a unit eigenvector x with absolute eigenvalue D, and let y be a net point within distance ρ of x. The vector x can depend on S, since the covering property holds for the entire sphere.
+
+Expand the difference between xᵀHx and yᵀHy as
+
+(x−y)ᵀHx + yᵀH(x−y).
+
+Each term has magnitude at most ρD. Consequently if every net value has absolute magnitude at most α then D ≤ α+2ρD. In particular the choice ρ = 1/4 and α = ε/2 implies D ≤ ε. This is a useful place to check the constant. Expanding around y twice produces a separate quadratic remainder. The displayed two-term expansion keeps the endpoint lengths exactly one and avoids that term.
+
+**Lemma 12.2 · Absorb the unknown norm.** Let ρ = a/b with 2a < b. If bD ≤ bα+2aD and bα ≤ (b−2a)E, then D ≤ E.
+
+**Proof.** Subtract 2aD and use the second inequality. The remaining multiplier b−2a is strictly positive. This last sign check would fail for a net radius of one half.
+-/
+
+theorem cfAbsorb (a b D t E : Nat) (h : 2*a < b)
+    (s : b*D ≤ b*t+2*a*D) (u : b*t ≤ (b-2*a)*E) :
+    D ≤ E := by
+  apply Nat.le_of_mul_le_mul_left _ (Nat.sub_pos_of_lt h)
+  rw [Nat.sub_mul]
+  omega
+
+/-!
+## An explicit Gaussian embedding
+
+Each net point y corresponds to a fixed unit vector Qy. Apply Chapter 10 at ε/2 to every such vector and take a union bound over the fixed net. For the Gaussian sketch the total failure probability is at most
+
+2 · 9ʳ exp(−mε²/32).
+
+Thus m ≥ 32 ε⁻² (r log 9 + log(2/δ)) suffices. On success, every vector of the original subspace, including a residual chosen after observing S, satisfies the squared norm inequalities. This construction gives a row bound linear in r. It has no logarithm of the reciprocal distortion multiplying r, because the net radius stayed fixed. Testing a net of radius ε would have paid that additional logarithm. The argument uses independent rows in proving the fixed-direction Gaussian estimate. The union bound across net points adds no further independence requirement.
+
+**Exercise 12.3 · Include the response.** A design has rank twelve. Its response is outside the column space. For ε equal to one half and δ equal to 1/64, give a sufficient row count by bounding 9 by 16 and log 2 by 7/10. Round up after the last multiplication.
+
+**Solution.** The augmented dimension is thirteen. Thus thirteen times log 9 plus log 128 is at most fifty-nine times log 2. The remaining factor is 128. The resulting sufficient count is the ceiling of 5286.4, or 5287. These constants reflect a conservative proof.
+-/
+
+theorem cfAugmentedCount :
+    9^13*128 ≤ 2^59 ∧
+    10*5286 < 128*59*7 ∧ 128*59*7 ≤ 10*5287 := by
+  decide
+
+/-!
+
+**Exercise 12.4 · A tradeoff in net radius.** Compare ρ equal to one eighth with one quarter at fixed ε. Which gives the smaller coefficient of r in the sufficient Gaussian dimension, ignoring the confidence term?
+
+**Solution.** The general coefficient apart from 8ε⁻² is log(1+2/ρ) divided by (1−2ρ)². At one eighth this becomes sixteen ninths times log 17. At one quarter it is four times log 9. The first is smaller since 17 to the fourth power is less than 9 to the ninth power. The confidence coefficient also decreases. This comparison only optimizes a proof, without establishing that any of the resulting dimensions are necessary.
+-/
+
+theorem cfNetChoice : 17^4 < 9^9 ∧ 16 < 4*9 := by
+  decide
+
+/-!
+# 13. Exponential accuracy from binary randomness
+
+A Gaussian entry involves a continuous distribution. Can independent fair bits give an entire subspace guarantee with the same order of sketch dimension? The fourth moment argument of Chapter 8 by itself only gave a reciprocal tail. We will exploit more information for the upper tail and reuse that fourth moment in a different way for the lower tail.
+
+## The linear form before squaring
+
+For a unit vector x let Z be the unscaled signed sum of Chapter 8. For real t, independence of the signs gives
+
+E exp(tZ) = ∏ cosh(txᵢ) ≤ exp(t²/2).
+
+To see the inequality compare the even power series of cosh u and exp(u²/2). The denominator (2k)! includes the product of all even factors, 2ᵏ k!, as well as the positive odd factors. Thus every coefficient of the first series is bounded by its counterpart in the second. Apply this comparison coordinatewise and use the unit length of x. Independence of merely four signs at a time would not justify the product for all t.
+
+Exponential Markov with t equal to a positive threshold a gives Pr(Z ≥ a) ≤ exp(−a²/2). Apply the same calculation to −Z for the opposite tail. We will need the two-sided version when analyzing the random mixing step of Chapter 14.
+-/
+
+def cfEvenProd : Nat → Nat
+  | 0 => 1
+  | k+1 => (2*(k+1))*cfEvenProd k
+
+def cfFact : Nat → Nat
+  | 0 => 1
+  | k+1 => (k+1)*cfFact k
+
+/-!
+
+**Lemma 13.1 · The discarded odd factors.** The product of the positive even integers through 2k is no larger than the factorial of 2k.
+
+**Proof.** On passing from k to k+1 multiply the old product by 2k+2. The factorial gains both that factor and 2k+1. Since the extra factor is at least one, the comparison is preserved.
+-/
+
+theorem cfCosh (k : Nat) : cfEvenProd k ≤ cfFact (2*k) := by
+  induction k with
+  | zero => decide
+  | succ k ih =>
+    rw [cfEvenProd,show 2*(k+1) = 2*k+1+1 by omega]
+    rw [cfFact,cfFact]
+    apply Nat.mul_le_mul_left
+    exact Nat.le_trans ih (Nat.le_mul_of_pos_left _ (by omega))
+
+/-!
+## A Gaussian assistant for the upper tail
+
+Let g be an independent standard normal and take 0 < λ < 1/2. For fixed Z, averaging exp(√(2λ)gZ) over g gives exp(λZ²) by completing the square in the normal density. Average in the opposite order. The linear form estimate conditional on g gives at most exp(λg²), whose expectation is (1−2λ) raised to −1/2. The order change is harmless, since the signs have finite support and all terms are nonnegative. We conclude that for positive λ the squared sign sum has moment generating function bounded above by the Gaussian expression.
+
+Using independent rows and repeating the upper-tail optimization of Chapter 10 gives failure probability at most exp(−mε²/8). Using an imaginary coefficient in the auxiliary Gaussian argument would invalidate the comparison by positive real inequalities. The lower tail calls for a different estimate.
+
+## A real lower-tail argument
+
+For u nonnegative we have exp(−u) ≤ 1−u+u²/2. Indeed the difference has zero value and zero derivative at zero and nonnegative second derivative on that half-line. Substituting u = λZ², using E Z² = 1 and E Z⁴ ≤ 3, gives
+
+E exp(−λZ²) ≤ 1−λ+3λ²/2 ≤ exp(−λ+3λ²/2).
+
+For m independent rows the lower event has probability at most exp of m times the expression −λε+3λ²/2. Set λ = ε/3. This yields exp(−mε²/6). Combining the two tails gives the same common bound 2 exp(−mε²/8) as for the Gaussian construction, although the more precise individual tails differ.
+
+**Proposition 13.2 · Choose the lower tilt.** Six times the expression −λε+3λ²/2 is (3λ−ε)²−ε². The minimum at λ equal to ε/3 is therefore minus ε²/6 for positive ε.
+
+**Proof.** Expand the square and cancel ε². The minimizing choice is feasible and makes the nonnegative square vanish. After clearing denominators the identity applies directly to integer coordinates representing λ and ε in the same units.
+-/
+
+theorem cfLowerTilt (l e : Int) :
+    -6*l*e+9*l^2 = (3*l-e)^2-e^2 := by
+  grind
+
+/-!
+
+**Exercise 13.3 · The sparse input test.** For x a coordinate vector, compare the true lower-tail probability with the one just proved. Which step in the derivation loses information even about a single row?
+
+**Solution.** Every row has Z² equal to one and the true probability is zero for positive ε. Replacing the exact fourth moment one by three enlarges the bound by λ² before exponentiation. The second-order exponential inequality also loses information for positive λ. The check isolates the moment loss in doubled units.
+-/
+
+theorem cfMomentLoss (l : Int) :
+    (2-2*l+3*l^2)-(2-2*l+l^2) = 2*l^2 := by
+  grind
+
+/-!
+
+**Exercise 13.4 · Buy a subspace guarantee.** Use the net radius one quarter for a rank-eight design and no additional response direction. With ε equal to one half and δ equal to one sixteenth, certify a sufficient row count using 9 < 16 and log 2 < 7/10.
+
+**Solution.** The proof of Chapter 12 applies because the sign estimate has the same fixed-direction tail. The exponent must dominate log of 32 times 9⁸, which is below 37 log 2. It suffices to take the ceiling of 128 times 37 times 7/10, giving 3316. This uses only the stated bounds and leaves room for a tighter analysis.
+-/
+
+theorem cfSignRows :
+    32*9^8 < 2^37 ∧
+    3315*10 < 128*37*7 ∧ 128*37*7 ≤ 3316*10 := by
+  decide
+
+/-!
+# 14. Spread the mass before taking samples
+
+Applying a dense sign matrix to n entries for one right-hand side takes mn signed additions up to lower order terms. Suppose instead that n is a power of two. We can mix the entries by an orthogonal transform with about n log₂ n additions and sample some of the resulting coordinates. The output distribution is different. In particular the mixed entries are linked by an exact energy identity. The independent-row proof of Chapter 13 cannot be reused for the entire transform.
+
+**Figure 14 · Mixing before sampling.** The diagonal sign matrix randomizes the input before a fast orthogonal transform. Only a subset of output coordinates survives.
+
+## The normalized Hadamard transform
+
+Start with the one by one matrix containing one. Given an orthogonal H of order k, form a matrix of order 2k with top blocks H,H and bottom blocks H,−H, then divide by √2. Denote the result after iterating by Hₙ. On an input composed of two halves, transform each half and combine their outputs by sums and differences. The two outputs of one such combination before scaling are a+b and a−b.
+
+The sum of their squares is twice the incoming energy. Consequently each normalized stage is orthogonal. By induction all entries have magnitude 1/√n. At each stage the n/2 pairs require one addition and one subtraction per pair. There are log₂ n stages. The identical scalar normalizations can be postponed to the end in exact arithmetic. In floating point arithmetic the decision also depends on possible overflow.
+-/
+
+def cfButterfly (a b : Int) := (a+b,a-b)
+
+/-!
+
+**Lemma 14.1 · Energy and inversion.** The two outputs of one unnormalized pair transformation have twice the incoming energy. Applying the operation a second time gives twice each original coordinate.
+
+**Proof.** Adding the two output squares cancels the mixed terms. Adding the outputs themselves gives twice a and subtracting gives twice b. Scaling each operation by 1/√2 therefore makes the pair transformation its own inverse.
+-/
+
+theorem cfPairStage (a b : Int) :
+    let p := cfButterfly a b
+    p.1^2+p.2^2 = 2*(a^2+b^2) ∧
+    cfButterfly p.1 p.2 = (2*a,2*b) := by
+  simp only [cfButterfly,Prod.mk.injEq]
+  grind
+
+def cfStages : Nat → Nat
+  | 0 => 0
+  | k+1 => 2*cfStages k+2^(k+1)
+
+/-!
+
+**Exercise 14.2 · Count additions exactly.** For n equal to 2 raised to k, let C(k) count all the additions and subtractions performed by the complete recursion, with C(0) zero. Derive a closed formula and evaluate it for n equal to 1024.
+
+**Solution.** Two smaller transforms account for 2C(k) operations when the next order is doubled. The additional stage costs 2 raised to k+1. Induction gives k times 2 raised to k. For n equal to 1024 we pay 10240 additions or subtractions, excluding normalization and data movement.
+-/
+
+theorem cfStageCost (k : Nat) :
+    cfStages k = k*2^k ∧ cfStages 10 = 10240 := by
+  constructor
+  · induction k with
+    | zero => decide
+    | succ k ih =>
+      rw [cfStages,ih,Nat.pow_succ]
+      grind
+  · decide
+
+/-!
+## Why a sign diagonal goes first
+
+The first row of Hₙ has identical entries. A constant unit input therefore maps to the first coordinate vector, because the first output already accounts for the entire norm. Uniformly sampling rows after this deterministic mixing can still miss the whole signal. Choose an independent random diagonal D of fair signs before applying Hₙ. For a fixed unit vector x and a specified row i, √n times the i-th coordinate of HₙDx has the signed sum distribution of Chapter 13. The fixed signs in that row of Hₙ merely change how the random diagonal signs are named. This argument would fail if D were applied after Hₙ, since such a final sign change leaves all magnitudes unchanged.
+
+For a fixed n by r orthonormal matrix Q, put W = HₙDQ. Apply the linear tail estimate to each of the nr entries. With probability at least 1−γ, all entries squared are at most 2 log(2nr/γ)/n. The squared length of each row is then at most 2r log(2nr/γ)/n. This simple flattening of row lengths comes from a scalar union bound. We have used no independence between the nr events.
+
+**Proposition 14.3 · From entries to a row.** If a row of r squared entries has each scaled entry bounded by B, its scaled row energy is at most rB. Thus a simultaneous entry event suffices for a row bound without further probability loss.
+
+**Proof.** Multiply all entries by the common positive denominator first. Sum the r individual bounds on this event using the energy comparison in Chapter 4.
+-/
+
+theorem cfMixedRow (xs : List Nat) (B r : Nat)
+    (h : ∀ x ∈ xs, x ≤ B) (g : xs.length = r) :
+    cfEnergy xs ≤ r*B := by
+  rw [← g]
+  exact cfEnergyBound xs B h
+
+/-!
+## What limits a row?
+
+Since W still has orthonormal columns, every row has squared length at most one. To see this, project its coordinate vector onto the column space and use contractivity of orthogonal projection. The sum of the squared row lengths is r, obtained by summing the unit column energies. Their average is r/n. For any chosen failure level γ the preceding argument controls the worst row by a logarithmic multiple of that average, capped by one. A large dimension or very small γ may make the deterministic cap more informative.
+
+**Exercise 14.4 · An exactly flat family.** Take a subspace generated by r distinct coordinate axes. Compute every row energy of HₙDQ exactly for this Q, and compare with the all-ones input in the absence of D.
+
+**Solution.** Multiplication by Q selects r columns of the signed Hadamard matrix. Every surviving entry has square 1/n, so every row has energy r/n. The random signs have no effect on this conclusion. For the constant direction without D one output row instead has energy one while the remaining rows have zero. In scaled units of 1/n the two energy lists at n equal to eight and rank one have identical sums and very different peaks.
+-/
+
+theorem cfPeak :
+    cfEnergy [1,1,1,1,1,1,1,1] = cfEnergy [8,0,0,0,0,0,0,0] ∧
+    1 < 8 := by
+  decide
+
+/-!
+# 15. A complete transform followed by a short read
+
+We have paid for the full transform HₙD. To produce a short sketch, select m rows of this transform independently and uniformly with replacement. Keep repeated rows as repeated observations. Multiply every selected row by √(n/m). The resulting linear map S is one version of the subsampled randomized Hadamard transform. The sampling convention matters when comparing theorems. A result for a uniform subset of m distinct indices has different dependencies between draws.
+
+## Control the largest mixed coordinate
+
+Let W = HₙDQ as before, where Q has r orthonormal columns and r is positive. Condition on the mixing. For each index write wᵢ for the transpose of row i of W and put B = n maxᵢ ‖wᵢ‖². We know r ≤ B ≤ n. Chapter 14 gives, with probability at least 1−γ,
+
+B ≤ 2r log(2nr/γ).
+
+There is a second bound useful when both r and n are large. For each row test its inner product against all members of a net of radius one half on the unit sphere in r dimensions. Such a net of size at most 5ʳ exists by the packing argument of Chapter 12, valid for any positive radius in this construction. A nonzero row has a unit direction along itself. Moving to a nearby net point changes the inner product by at most half the row norm. Some net point therefore has absolute inner product at least half that norm. This time the object being tested is a linear functional, so a net radius of one half is sufficient. For a quadratic form the two endpoint errors in Chapter 12 would consume the entire estimate.
+
+For each fixed net point y, Qy has norm one. Hence √n times the inner product of wᵢ and y has the signed sum law of Chapter 13. Applying the tail bound at threshold √(2 log(2n5ʳ/γ)) and summing over all rows and net points gives, with probability at least 1−γ,
+
+B ≤ 8 log(2n5ʳ/γ).
+
+Either of the two sufficient budgets can be chosen in advance by comparing their deterministic numerical values. If one wants both estimates justified on the same event by a direct union bound, use a separate portion of the failure budget for each. For a power of two input length this calculation uses no padding. Otherwise append zero rows to the data up to the next power of two and use the padded length in the transform and its scaling. Zero padding preserves all original norms and inner products.
+
+**Lemma 15.1 · A linear functional on a coarse net.** Let u be the maximum reading of a linear functional on the unit sphere and v an absolute net reading. If u is nonnegative and u−v ≤ u/2, then u² ≤ 4v².
+
+**Proof.** The supplied estimate gives u ≤ 2v. Square the inequality on nonnegative numbers. In the application u is the row length and v comes from the unit vector approximating its direction.
+-/
+
+theorem cfLinearNet (u v : Nat) (h : 2*u ≤ 2*v+u) :
+    u^2 ≤ 4*v^2 := by
+  have k := Nat.pow_le_pow_left (show u ≤ 2*v by omega) 2
+  rw [Nat.mul_pow] at k
+  exact k
+
+/-!
+## The conditional sampling argument
+
+Fix the entire mixed matrix W. For a unit vector z, draw a uniform index I and let Y be n times the square of the inner product of wᵢ with z at i equal to I. Then 0 ≤ Y ≤ B by Cauchy–Schwarz and E Y = ‖Wz‖² = 1. The average of m independent copies of Y is exactly ‖SQz‖². The scale √(n/m) is responsible for this normalization.
+
+For any real s and 0 ≤ y ≤ B, convexity of the exponential bounds exp(sy/B) by the chord through the values at y equal to zero and B. Taking expectations gives
+
+E exp(sY/B) ≤ 1+(exp(s)−1)/B ≤ exp((exp(s)−1)/B).
+
+For a deviation a in (0,1), exponential Markov as in Chapter 10 applied to m independent draws gives an upper-tail bound with exponent −m/B times
+
+(1+a) log(1+a) − a,
+
+using s = log(1+a). For the lower tail take s = log(1−a) and the positive expression becomes
+
+(1−a) log(1−a) + a.
+
+The first expression has derivative log(1+a), which dominates a/2 by integrating 1/(1+t) from zero to a. The derivative of the second is −log(1−a), which dominates a. Both expressions vanish at zero. Integrating the derivative bounds gives at least a²/4 in either case. Thus either tail is at most exp(−ma²/(4B)). Independence was needed here only for the row draws conditional on W.
+
+**Exercise 15.2 · Catch a missing factor.** Let W have one column of length one with all four entries equal to one half. Draw any m positive rows with replacement. Compare the true sketch energy to the result of using the normalization 1/√m without the numerator √n.
+
+**Solution.** Every sampled value squared is one quarter before scaling. The desired normalization gives m times 4/m times one quarter, equal to one. Omitting the numerator leaves one quarter. The same deterministic error persists for arbitrarily many reads. The cleared energy equations use a common denominator of 4m.
+-/
+
+theorem cfNormalization (m : Nat) (h : 0 < m) :
+    m*4 = 4*m ∧ m*1 < 4*m ∧ 4*(m*1) = 4*m := by
+  omega
+
+/-!
+## Put the two randomness budgets together
+
+On an event of probability at least 1−γ fix a deterministic upper bound L for B, chosen by one of the estimates above. Apply the last scalar result with a = ε/2 to a radius one quarter net. The quadratic argument of Chapter 12 gives conditional failure probability at most 2 · 9ʳ exp(−mε²/(16L)). Thus the sufficient row budget
+
+m ≥ 16L ε⁻² (r log 9 + log(2/β))
+
+makes this conditional failure at most β. The total failure probability is at most γ+(1−γ)β by the law of total probability. The weaker sum γ+β is often easier to allocate. We have proved a complete guarantee for the structured map without asserting independence of the mixed coordinates. This elementary route pays for a very large second net. A matrix concentration argument in Chapter 20 will replace that second net by a dimension factor in the probability estimate.
+
+**Proposition 15.3 · A conditional count.** Out of q equally likely first-stage outcomes suppose h fail. On every other first-stage outcome permit at most b failures among t equally likely continuations. Then the combined failures are at most ht+(q−h)b, bounded by ht+qb.
+
+**Proof.** Count all t continuations for each bad first-stage outcome and only b for each remaining outcome. The difference between the two budgets is hb. This argument handles different failure sets for different successful first stages.
+-/
+
+theorem cfConditional (q h t b : Nat) (g : h ≤ q) :
+    h*t+(q-h)*b+h*b = h*t+q*b ∧
+    h*t+(q-h)*b ≤ h*t+q*b := by
+  rw [Nat.sub_mul]
+  have k := Nat.mul_le_mul_right b g
+  omega
+
+/-!
+
+**Exercise 15.4 · Which cost remains?** Take γ and β both equal to one hundredth. Give the sharper combined failure bound and compare it with one fiftieth. If the row budget exceeds n, should one expect savings in the following dense least squares factorization?
+
+**Solution.** The sharper bound is 199/10000, smaller by one ten-thousandth. The dense factorization would act on more rows than the original. Sampling with replacement is still well defined there, but the estimate alone would not support a claim of compression. For a fixed design one can also ask whether a distribution adapted to the original row lengths could bypass mixing. A useful length must be invariant under changing the basis of the columns. This leads directly to leverage.
+-/
+
+theorem cfTwoFailures :
+    1*100+(100-1)*1 = 199 ∧ 199+1 = 2*100 := by
+  decide
+
+/-!
+# 16. A row seen from the column space
+
+Consider a table with one observation in a small region and a thousand observations elsewhere. For a fit with a separate mean in each region, the solitary row determines an entire fitted value. Multiplying its column by a tiny number makes that row tiny in the design matrix. Yet losing it still makes one of the two means unidentifiable. We want a score that survives such a change of units.
+
+**Figure 16 · A diagonal of the projector.** The projection of a coordinate axis onto the column space has squared length equal to that row’s leverage score.
+
+## Directional sensitivity
+
+Let A have n rows and d columns, with positive rank r. Use a thin orthonormal basis U of the range, with r columns even if A has redundant columns. Write uᵢ for the transpose of row i of U. For any nonzero vector y in the range, the fraction of its squared norm visible in position i is yᵢ² divided by the squared norm of y. The largest possible fraction is the statistical leverage score ℓᵢ.
+
+Indeed put y = Uz. Then the denominator is the squared norm of z, and the numerator is the square of the inner product of uᵢ with z. Cauchy–Schwarz gives the upper bound ℓᵢ = ‖uᵢ‖². Choosing z = uᵢ attains it whenever uᵢ is nonzero. For a zero row every fraction is zero. This proof explains why even a direction that requires very large coefficients in the original coordinates must be tested.
+
+The projector P = UUᵀ makes three facts immediate. The scores are its diagonal entries. They lie between zero and one because projection cannot increase norm. Their sum is the trace r. Changing coordinates on the right by any invertible matrix preserves the range, hence preserves every score. Appending another column can only increase the scores, since each supremum then runs over a larger set.
+
+**Lemma 16.1 · Two coordinates of sensitivity.** For a row (a,b) and a coefficient direction (x,y), the deficit in the squared Cauchy–Schwarz bound equals the square of ay−bx. Verify the identity over integers, which also checks the cleared formula on a rational grid.
+
+**Proof.** Expanding the two squares produces opposite mixed terms. The four remaining terms factor into the product of the two squared lengths. The deficit vanishes when the row and direction are parallel.
+-/
+
+theorem rsPlane (a b x y : Int) :
+    (a*x+b*y)*(a*x+b*y) + (a*y-b*x)*(a*y-b*x) =
+      (a*a+b*b)*(x*x+y*y) := by
+  simp only [Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub]
+  rw [show a*x*(b*y) = a*y*(b*x) by ac_rfl,
+      show b*y*(a*x) = b*x*(a*y) by ac_rfl]
+  rw [show a*x*(a*x) = a*a*(x*x) by ac_rfl,
+      show b*y*(b*y) = b*b*(y*y) by ac_rfl,
+      show a*y*(a*y) = a*a*(y*y) by ac_rfl,
+      show b*x*(b*x) = b*b*(x*x) by ac_rfl]
+  omega
+
+/-!
+## A table that returns in later chapters
+
+Use two columns with disjoint support. The first is one at the solitary row and zero elsewhere. The second is zero at the first row and one on the remaining m rows. After normalization the second column has each nonzero entry equal to the reciprocal square root of m. Thus the isolated row has leverage one, and each ordinary row has leverage 1/m. Both regions carry one unit of total leverage. Keep m positive.
+
+**Exercise 16.2 · A small entry with a large vote.** Set m equal to 1000 and divide the first column by 100. Compare the probability assigned to the solitary row by sampling proportional to squared row norms and by sampling proportional to leverage.
+
+**Solution.** In the first rule multiply every squared norm by ten thousand. The solitary weight becomes one and the ordinary weights each become ten thousand. Its probability is one divided by 10000001. The second rule assigns probability one half. The formal comparison clears the denominators.
+-/
+
+theorem rsRareRow :
+    1 + 1000 * (100*100) = 10000001 ∧
+    2 * 5000000 < 1 + 1000 * (100*100) := by
+  decide
+
+/-!
+## Removing an observation
+
+Delete row i from U. Its new Gram matrix is I−uᵢuᵢᵀ. In the direction of a nonzero uᵢ the eigenvalue becomes 1−ℓᵢ. On the orthogonal complement it remains one. Thus rank drops precisely at leverage one. This criterion is exact even if a design has redundant original columns, since U represents the entire range and deletion is a linear map on it.
+
+**Proposition 16.3 · A deletion determinant.** In two dimensions the determinant of the rank one downdate with diagonal base tI and vector (a,b) is t times t−a²−b² in parentheses.
+
+**Proof.** Multiply the diagonal terms and subtract the squared off-diagonal entry. The two quartic terms cancel. Taking t equal to one gives the deletion test in the plane.
+-/
+
+theorem rsDeletion (t a b : Int) :
+    (t-a*a)*(t-b*b) - (a*b)*(a*b) = t*(t-a*a-b*b) := by
+  simp only [Int.sub_mul, Int.mul_sub]
+  rw [show a*a*(b*b) = a*b*(a*b) by ac_rfl,
+      show a*a*t = t*(a*a) by ac_rfl]
+  omega
+
+/-!
+
+**Exercise 16.4 · An obligation to several rows.** Suppose three scores, scaled by a common denominator d, have numerators a,b,c summing to twice d. Show that removing two designated rows leaves a total score at most d in the remaining row. Deduce a lower bound for the removed mass. Does this assert that the two rows span?
+
+**Solution.** Since c is at most d, a+b is at least d. This is a trace bound. The first two rows could be identical after normalization, each carrying one half, with the third row carrying a full unit in the other direction. Their total score alone says nothing about independence.
+-/
+
+theorem rsRemoved (a b c d : Nat)
+    (h : a+b+c = 2*d) (hc : c ≤ d) :
+    d ≤ a+b := by
+  omega
+
+/-!
+# 17. Uniform sampling and coherence
+
+A uniform sample is easy to request from a database. It also permits a sharp diagnostic before any probability calculation. Ask how concentrated a unit vector in the column space can be at a single observation, compared with the average row of an orthonormal basis.
+
+## Two scales
+
+We use the normalized coherence μ = n maxᵢ ℓᵢ / r. The trace identity implies μ is at least one, and the bound on each score implies μ is at most n/r. Some authors call the maximum leverage itself the coherence. A statement about incoherence has numerical content only after this convention is fixed. For the two-region table of Chapter 16 we have n=m+1 and r=2. The normalized coherence is n/2 independently of column units.
+
+Draw s rows independently and uniformly with replacement. Give each selected row the factor √(n/s). For a fixed unit vector y in the range, the expected sum of the selected squared entries after rescaling is one. Each summand is bounded by μr/s. When a vector is concentrated on one row, this upper bound can be attained and the typical result of a short sample is zero.
+
+-/
+
+def rsDrawFits (n h s b : Nat) := n*h ≤ s*b
+
+/-!
+
+**Lemma 17.1 · Charging an exceptional row.** Suppose a row can carry the fraction h/d of the squared mass of a unit vector. If the scaled contribution of one draw is required to be at most b/d, then n times h must be at most s times b. For positive b this is also sufficient for that particular contribution.
+
+**Proof.** Before combining the s draws the particular contribution is nh divided by sd. Clear s and d. The comparison can be read as a lower bound on s, including the effect of integer rounding when the quotient is not integral.
+-/
+
+theorem rsDrawCutoff (n h s b : Nat) (hb : 0 < b) :
+    rsDrawFits n h s b ↔ (n*h+b-1)/b ≤ s := by
+  unfold rsDrawFits
+  rw [show (n*h+b-1)/b ≤ s ↔ (n*h+b-1)/b < s+1 by omega,
+      Nat.div_lt_iff_lt_mul hb,Nat.succ_mul]
+  omega
+
+/-!
+## A rank failure with a known probability
+
+On the same two-region table, a sample has rank two if and only if it contains both kinds of rows. For s positive the two ways to fail are disjoint. Either every draw comes from the ordinary group or every draw is the solitary row. Of the n raised to s equally likely words, m raised to s plus one fail. A small matrix can already make this distinction visible.
+
+**Exercise 17.2 · Four rows.** With m equal to three and independent uniform draws, determine whether eight draws give failure probability at most one tenth. Find the first successful sample count.
+
+**Solution.** At eight draws the failure count is 6562 out of 65536. Multiplying by ten shows the threshold is missed. At nine draws the count is 19684 out of 262144 and the threshold is met. The event of failure decreases when new draws are appended, proving minimality.
+-/
+
+theorem rsFourRows :
+    4^8 < 10*(3^8+1) ∧ 10*(3^9+1) ≤ 4^9 := by
+  decide
+
+/-!
+## How much can replacement cost?
+
+For sampling without replacement, a uniform subset of size s misses a designated row with probability (n−s)/n when s is at most n. One proof counts inclusions instead of subsets. Every position in a uniformly random ordering holds the designated row with probability 1/n, and the events for different positions are disjoint. To make the miss probability at most one twentieth we need to read at least nineteen twentieths of the table.
+
+With replacement, the miss probability is (1−1/n) raised to s. For n greater than one, integrate 1/t between n−1 and n to sandwich log(n/(n−1)) between 1/n and 1/(n−1). Hence driving just this miss probability below δ needs at least (n−1) log(1/δ) draws, and n log(1/δ) draws suffice after rounding upwards. Here and in tail bounds the logarithm is natural.
+
+**Proposition 17.3 · The finite population threshold.** For sampling without replacement at risk one twentieth, the cleared failure bound is equivalent to the stated fraction of all rows.
+
+**Proof.** Expand twenty times n−s, using s at most n so that the subtraction is exact. Move the n on the right to the left.
+-/
+
+theorem rsWithout (s n : Nat) (h : s ≤ n) :
+    20*(n-s) ≤ n ↔ 19*n ≤ 20*s := by
+  omega
+
+/-!
+## Flattening the scores
+
+A normalized Hadamard rotation applied after random sign changes can first spread a concentrated range over the rows. For the single coordinate direction, every rotated entry has magnitude one over the square root of n, even without random signs. But for a fixed orthogonal rotation H known in advance, a hostile direction Hᵀe₁ rotates to a single coordinate. A calculation on one convenient vector gives no uniform guarantee for data chosen after seeing the map.
+
+**Exercise 17.4 · A two-row rotation.** Use the unnormalized sign matrix taking (a,b) to (a+b,a−b). Determine the normalization needed for energy preservation. Give an input with two equal nonzero magnitudes that becomes concentrated on the first row.
+
+**Solution.** The output energy is twice the input energy, so divide the output by the square root of two. The vector (1,1) becomes (2,0) before normalization. A deterministic spreading matrix has an inverse and can also concentrate energy.
+-/
+
+theorem rsRotate (a b : Int) :
+    (a+b)*(a+b)+(a-b)*(a-b) = 2*(a*a+b*b) ∧
+    ((1+1,1-1) : Int × Int) = (2,0) := by
+  constructor
+  · simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub]
+    omega
+  · decide
+
+/-!
+# 18. Which sampling law buys the smallest bound?
+
+The two regions in Chapter 16 had very different populations and equal total leverage. Let a random draw choose the region first with probability one half and then choose a row uniformly within that region. Even a solitary row now has a substantial chance to appear. To use the resulting table in a fit we must also change its weights.
+
+## Unbiased rows
+
+Fix probabilities pᵢ summing to one, positive whenever ℓᵢ is positive. Draw indices independently with replacement s times. In each output position put the selected row divided by the square root of spᵢ. This defines the sampling matrix S by its action. A repeated index contributes repeatedly. One can aggregate repeats by replacing a row of multiplicity c with a single row scaled by √(c/(spᵢ)) whenever only the Gram matrix matters.
+
+For a fixed draw its contribution to the Gram matrix of SU is uᵢuᵢᵀ divided by spᵢ. Multiplication by the probability cancels pᵢ. Summing yields I/s because omitted zero-score rows of U vanish. Thus the expected Gram matrix is the identity. This argument does not assert unbiasedness after taking an inverse or solving a regression. Also, if a response is nonzero on a zero-score row, the expected sampled response norm can lose that contribution.
+
+**Lemma 18.1 · Group repetitions exactly.** Suppose integer row weights w occur a and b times in two batches. For any tested scalar coordinate x, combining their counts gives the same unnormalized weighted sum of squares. Explain why the row itself receives a square root factor.
+
+**Proof.** Distribute multiplication across the sum a+b. A row multiplier is squared in the Gram contribution. Therefore multiplying the row by the total count would replace a+b by its square.
+-/
+
+theorem rsAggregate (w a b x : Int) :
+    (a+b)*w*(x*x) = a*w*(x*x) + b*w*(x*x) := by
+  rw [Int.add_mul,Int.add_mul]
+
+/-!
+## A minimax calculation
+
+Define B as the maximum of ℓᵢ/pᵢ over positive-score rows. Every summand in the sampled Gram matrix is positive semidefinite with largest eigenvalue at most B/s. The inequalities ℓᵢ ≤ Bpᵢ sum to r ≤ B. Assigning pᵢ = ℓᵢ/r attains equality. If B equals r every summand of the sum of slacks is zero. Otherwise their nonnegative total would be positive. This forces the stated law on all rows, including zero-score rows. Hence the minimizer is unique.
+
+**Proposition 18.2 · A finite minimax certificate.** Write the two masses and probabilities in common integer units. If score numerators a,b sum to r times the probability denominator, and each is bounded by r times its probability numerator, both inequalities must be tight.
+
+**Proof.** Add the two candidate upper bounds. Their sum equals the total being bounded. A strict inequality for either term is impossible. For more rows group all but one term, then repeat for each chosen term.
+-/
+
+theorem rsTight (a b r p q : Nat)
+    (h : a+b = r*(p+q)) (ha : a ≤ r*p) (hb : b ≤ r*q) :
+    a = r*p ∧ b = r*q := by
+  rw [Nat.mul_add] at h
+  omega
+
+def rsPairBound (p q b : Nat) := p+q ≤ b*p ∧ p+q ≤ b*q
+
+/-!
+
+**Exercise 18.3 · Two attempts at balance.** Take the design with one solitary row and nine ordinary rows. Compare B for uniform sampling, leverage sampling and a rule assigning the solitary row probability one quarter and sharing the rest equally.
+
+**Solution.** Under uniform sampling the solitary row gives ten and the ordinary rows give ten ninths. Under leverage sampling every positive ratio equals two. The last rule yields four and four thirds, so the worst ratio is four. The checks use products to compare the two competing ratios for each law.
+-/
+
+theorem rsTwoMasses (b : Nat) :
+    (rsPairBound 1 9 b ↔ 10 ≤ b) ∧
+    (rsPairBound 1 1 b ↔ 2 ≤ b) ∧
+    (rsPairBound 1 3 b ↔ 4 ≤ b) := by
+  unfold rsPairBound
+  omega
+
+/-!
+## A support safeguard
+
+Suppose it is cheap to obtain a useful but imperfect distribution q. Mixing it with a fraction γ of the uniform law puts a floor γ/n on all probabilities. For any score upper bound B valid for q, the mixture has a bound B divided by 1−γ when γ is less than one. The floor can protect an additional quantity such as the response norm. It cannot repair an arbitrarily bad q at constant cost when leverage is highly concentrated.
+
+**Exercise 18.4 · One quarter for insurance.** If q has B at most six, show that the mixture with one quarter uniform has B at most eight. Give a bound even for a row missed by a proposed distribution when no such guarantee on q is available.
+
+**Solution.** Every new probability is at least three quarters of its old value. Therefore eight times the new probability covers six times the old one. Independently, the floor of one over four n and the bound ℓᵢ ≤ 1 give B at most 4n for any proposal.
+-/
+
+theorem rsMix (p q l : Nat) (h : l ≤ 6*q) (e : 3*q ≤ 4*p) :
+    l ≤ 8*p := by
+  omega
+
+/-!
+# 19. The variance of a sampled Gram matrix
+
+Two sampling rules can agree on the expectation of every Gram entry and differ substantially in accuracy. Let us compute one measure of that spread exactly. This will give a short elementary guarantee and also isolate the loss from using the Frobenius norm for a spectral question.
+
+## First center the random matrix
+
+Let Z denote the rank one matrix uᵢuᵢᵀ divided by pᵢ from a single draw. We still assume that every positive-score row can be selected. Write G = UᵀSᵀSU for the average of s independent copies of Z. The Frobenius inner product of matrices is the sum of entrywise products. Squaring the norm of G−I gives s diagonal terms and s(s−1) ordered cross terms, with the common divisor s². Independence makes the expectation of each cross term the inner product of two zero matrices. The diagonal terms all have the same expectation. Consequently
+
+E ‖G−I‖² over the Frobenius norm = (E ‖Z‖² over the Frobenius norm − r) / s.
+
+To obtain the subtraction, expand the norm of Z−I and use E Z = I and ‖I‖² = r. A rank one outer product uuᵀ has squared Frobenius norm equal to the fourth power of ‖u‖. The second moment of Z is therefore the sum of ℓᵢ²/pᵢ over positive probabilities.
+
+**Lemma 19.1 · Center after averaging.** For a scalar entry with possible values a and b of equal probability, four times the centered second moment equals the squared difference of the values.
+
+**Proof.** The mean is half the sum. Multiply the second moment by four and subtract the square of the sum. Expanding gives the claimed difference square. This identity holds entrywise, so adding over entries gives the two-outcome matrix version.
+-/
+
+theorem rsTwoVariance (a b : Int) :
+    2*(a*a+b*b) - (a+b)*(a+b) = (a-b)*(a-b) := by
+  simp only [Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub]
+  omega
+
+/-!
+## A second optimization with the same answer
+
+By Cauchy–Schwarz the sum of ℓᵢ²/pᵢ is at least the square of the sum of ℓᵢ, which is r². Use factors ℓᵢ/√pᵢ and √pᵢ on the positive probabilities. Equality holds precisely at the leverage distribution. Indeed the excess second moment equals the sum of (ℓᵢ−rpᵢ)²/pᵢ. Thus leverage minimizes both the worst summand of Chapter 18 and this expected squared error, with minimum r(r−1)/s.
+
+**Proposition 19.2 · Cost of an imbalance.** For two blocks of scores a,b sampled with relative probabilities p,q, the excess of the second moment above (a+b)², multiplied by pq, is (aq−bp)².
+
+**Proof.** The probabilities are p/(p+q) and q/(p+q), with both positive. Multiply out the denominators and expand. The cross terms leave the square. The integral identity below has no division, including when the input ratios have been cleared.
+-/
+
+theorem rsImbalance (a b p q : Int) :
+    (p+q)*(a*a*q+b*b*p) - p*q*((a+b)*(a+b)) =
+      (a*q-b*p)*(a*q-b*p) := by
+  simp only [Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub]
+  rw [show p*(a*a*q) = p*q*(a*a) by ac_rfl,
+      show q*(b*b*p) = p*q*(b*b) by ac_rfl,
+      show q*(a*a*q) = a*q*(a*q) by ac_rfl,
+      show p*(b*b*p) = b*p*(b*p) by ac_rfl,
+      show p*q*(a*b) = a*q*(b*p) by ac_rfl,
+      show p*q*(b*a) = b*p*(a*q) by ac_rfl]
+  omega
+
+/-!
+
+**Exercise 19.3 · Exactness without concentration.** For rank one, describe the sampled Gram matrix under leverage sampling. For rank two, can its Frobenius error have zero expectation at any finite positive s?
+
+**Solution.** For rank one the scalar contribution ℓᵢ/pᵢ is one on every sampled row. Its average is deterministic. For rank two the squared error expectation is 2/s, strictly positive. Thus even the best independent sampling law in this model need not recover a two-dimensional Gram matrix exactly.
+-/
+
+theorem rsNoVariance (r : Nat) (h : 0 < r) :
+    r*(r-1) = 0 ↔ r = 1 := by
+  rw [Nat.mul_eq_zero]
+  omega
+
+/-!
+## Markov and the dimension price
+
+The operator norm is bounded by the Frobenius norm. Markov's inequality therefore bounds the probability of operator error greater than ε by r(r−1)/(sε²) at the minimum-variance law. This estimate is valid for every dimension, yet may force many more samples than we have rows. The next chapter will replace the trace of squared errors by a matrix tail bound.
+
+**Exercise 19.4 · The elementary bill.** For r equal to 100, ε equal to one quarter and risk at most one hundredth, find the smallest integer sample count certified by this Markov estimate.
+
+**Solution.** Multiply the numerator 9900 by sixteen for the squared tolerance and by one hundred for the reciprocal risk. The resulting 15840000 is a sufficient count from a particular proof. A smaller count need not fail on the data.
+-/
+
+theorem rsMarkov (s : Nat) :
+    100*(100-1)*16*100 ≤ s ↔ 15840000 ≤ s := by
+  omega
+
+/-!
+# 20. A simultaneous bound from matrix Chernoff
+
+A direction chosen after the sample may align with the largest error. For an embedding we need every direction at once. The expected Gram matrix is already isotropic. Its summands are positive semidefinite, a hypothesis that gives a particularly effective concentration theorem.
+
+## The external input
+
+We use the matrix Chernoff inequalities of Joel Tropp, User-friendly tail bounds for sums of random matrices. Here is the specialization needed below. Suppose independent random real symmetric r by r matrices Xⱼ are positive semidefinite, each bounded above by R times the identity in quadratic form order, and the expected sum is the identity. Take R positive. For 0 < ε < 1, the probability that the least eigenvalue of their sum is below 1−ε is at most
+
+r exp(−(ε + (1−ε) log(1−ε))/R).
+
+The probability that the largest eigenvalue exceeds 1+ε is at most
+
+r exp(−((1+ε) log(1+ε) − ε)/R).
+
+These are matrix inequalities. Treating individual entries by scalar concentration and declaring the same dimension factor would skip the central argument. We invoke the cited theorem for this step. The simplifications, the choice of summands and the conversion to a statement on the original data follow here.
+
+The first numerator has derivative −log(1−ε), at least ε. The second has derivative log(1+ε), at least 2ε/(2+ε) and hence at least 2ε/3. To see the middle comparison, differentiate log(1+x)−2x/(2+x). Its derivative is x² divided by (1+x)(2+x)². Both original numerators vanish at zero. Integrating the derivative bounds yields ε²/2 and ε²/3 respectively.
+
+**Lemma 20.1 · The derivative comparison.** After clearing denominators the numerator in the upper tail derivative comparison is a square.
+
+**Proof.** Subtract four times 1+x from the square of 2+x. Constant and linear terms cancel. For nonnegative x the cleared denominator is positive.
+-/
+
+theorem rsDerivative (x : Int) :
+    (2+x)*(2+x)-4*(1+x) = x*x := by
+  simp only [Int.add_mul,Int.mul_add,Int.mul_one,Int.mul_comm x 2]
+  omega
+
+/-!
+## Apply the theorem
+
+Use Xⱼ equal to the sampled outer product divided by spᵢ. The conditions of Chapter 18 give R = B/s and linearity gives the required expectation. Independence is a property of draws, even if two selected indices happen to agree. By a union bound the probability of operator error exceeding ε is at most 2r exp(−sε²/(3B)). Thus it suffices to take
+
+s ≥ 3B log(2r/δ) / ε²
+
+for failure at most δ between zero and one. On the complementary event, testing the Gram matrix on every coordinate vector z in the r-dimensional parameter space proves the squared-norm embedding of the entire column space. Here z may be any vector, including one selected after observing S.
+
+**Proposition 20.2 · Three sampling rules.** The formula uses B=r at leverage probabilities, B=μr at uniform probabilities and B at most r/β when each pᵢ is at least βℓᵢ/r for positive β at most one.
+
+**Proof.** Substitute the first two probabilities into the ratio from Chapter 18. For the third rule write β as a positive fraction a/d. Clearing the denominator turns the coverage promise into the desired bound on the ratio. The checked statement permits score and probability numerators on the same grid.
+-/
+
+theorem rsDominance (a d r l p : Nat)
+    (h : a*l ≤ d*(r*p)) : l*a ≤ d*r*p := by
+  rw [Nat.mul_comm l, Nat.mul_assoc]
+  exact h
+
+/-!
+
+**Exercise 20.3 · Close the numerical gap.** Use r equal to 100, δ equal to 0.01 and ε equal to one quarter. Give a certified leverage count using log 20000 less than ten. Compare with Chapter 19.
+
+**Solution.** The logarithm comparison follows from e greater than 2.7 by its positive series, and 2.7 raised to ten exceeds 20000. A count of 48000 suffices, a factor of 330 below the previous certificate. This ratio compares bounds for the same event.
+-/
+
+theorem rsChernoffCount :
+    20000*10^10 < 27^10 ∧
+    3*100*10*16 = 48000 ∧ 48000*330 = 15840000 := by
+  decide
+
+/-!
+
+**Exercise 20.4 · A random design chosen earlier.** A first random pass selects a distribution satisfying B ≤ 2r except with probability δ/3. Give the conditional second-pass failure budget that yields total failure at most δ. Which random choices must be fresh?
+
+**Solution.** Condition on all first-pass information and use fresh independent draws with the fixed selected distribution on the good event. Allocate 2δ/3 there. Total failure is bounded by the sum of the probability of a bad first pass and the conditional allowance on the good event. Independently choosing a new distribution on every second-pass draw would require its own argument.
+-/
+
+theorem rsAllocate (bad good d : Nat)
+    (h : 3*bad ≤ d) (k : 3*good ≤ 2*d) : bad+good ≤ d := by
+  omega
+
+/-!
+# 21. The price of seeing every direction
+
+The logarithm of the rank in the preceding estimate might look like a technical loss from a matrix inequality. There is a family of perfectly balanced tables on which a logarithm is necessary just to avoid a singular sample. This is a limitation of independent row selection. Mixing rows by an orthogonal transform changes the problem.
+
+**Figure 21 · The last missing direction.** Each column is a coordinate direction and each mark records one sampled row. A repeated direction cannot replace an absent one.
+
+## Equal blocks
+
+Take r at least two and repeat each coordinate row of the r by r identity m times, dividing all entries by √m. The columns are orthonormal and every leverage score is 1/m. The coherence is one. Uniform sampling and leverage sampling agree. Let Nᵢ count the occurrences of block i in s positive draws. Then the sampled Gram matrix is diagonal with entries rNᵢ/s. The lower embedding inequality with ε less than one forces every count to be positive.
+
+In fact success requires every count to lie between (1−ε)s/r and (1+ε)s/r. Seeing each direction once is weaker. A long sample may see all blocks and still greatly overrepresent one. At the critical sample size s=r, covering every block requires a permutation of the r labels. There are r factorial such words among r raised to r possible words.
+-/
+
+def rsBand (r s k : Nat) := 3*s ≤ 4*r*k ∧ 4*r*k ≤ 5*s
+
+/-!
+
+**Exercise 21.1 · Coverage without accuracy.** For four blocks and twelve samples with tolerance one quarter determine every acceptable individual integer count. Give a list covering all blocks but failing the embedding.
+
+**Solution.** The interval runs from 2.25 to 3.75, so each count must be exactly three. The list (1,3,4,4) sums to twelve and misses no block. The first and the last two counts violate the band.
+-/
+
+theorem rsBands (k : Nat) :
+    (rsBand 4 12 k ↔ k = 3) ∧ 1+3+4+4 = 12 ∧
+    ¬ rsBand 4 12 1 ∧ ¬ rsBand 4 12 4 := by
+  unfold rsBand
+  omega
+
+/-!
+## A second moment without independence of the misses
+
+Let W be the number of missing blocks. Each has miss probability p equal to (1−1/r) raised to s, so E W = rp. Two different specified blocks are both missed with probability (1−2/r) raised to s. This is at most p², since 1−2/r ≤ (1−1/r)². Missing events are thus pairwise nonpositively correlated. Expand the square of the indicator sum. There are r diagonal terms and r(r−1) off-diagonal terms. We obtain
+
+E W² ≤ rp + r(r−1)p² ≤ E W + (E W)².
+
+By Cauchy–Schwarz applied to W times the indicator of W positive, the probability of at least one miss is at least (E W)² divided by E W². Put a = E W, which is positive for the stated finite parameters. The resulting lower bound is a/(1+a). A union bound gives the upper bound a. These agree to first order when a is small.
+
+**Lemma 21.2 · Pairwise misses.** The one-draw comparison after clearing denominators is r(r−2) ≤ (r−1)². It remains valid after taking the same natural power of both sides.
+
+**Proof.** For r at least two, expanding gives a difference of exactly one. The two sides are nonnegative, so the power map is increasing in the weak sense.
+-/
+
+theorem rsMissPair (r s : Nat) (h : 2 ≤ r) :
+    (r*(r-2))^s ≤ ((r-1)*(r-1))^s := by
+  apply Nat.pow_le_pow_left
+  rw [Nat.sub_mul,Nat.mul_sub,Nat.mul_sub]
+  rw [Nat.mul_one,Nat.one_mul,Nat.mul_two]
+  omega
+
+/-!
+## Inverting the lower bound
+
+For embedding failure at most δ, necessarily a ≤ δ/(1−δ). When r(1−δ)/δ exceeds one, taking logarithms gives the necessary condition
+
+s ≥ log(r(1−δ)/δ) / log(r/(r−1)).
+
+Using the upper logarithm bound of Chapter 17 shows s must be at least (r−1) log(r(1−δ)/δ). For fixed risk this grows as r log r. This proof only obstructs coverage and makes no claim that the dependence on ε has also been matched.
+
+**Proposition 21.3 · Inverting a rational risk.** Suppose the expected missing count is represented by a/b and the permitted risk is 1/d. The lower bound a/(a+b) fits that risk precisely when (d−1)a ≤ b for positive denominators.
+
+**Proof.** Clear denominators to get da ≤ a+b. Subtract a using d positive. The resulting test has no division and is valid at equality.
+-/
+
+theorem rsMissBudget (a b d : Nat) (h : 0 < d) :
+    d*a ≤ a+b ↔ (d-1)*a ≤ b := by
+  rw [Nat.sub_mul,Nat.one_mul]
+  have e := Nat.mul_le_mul_right a h
+  rw [Nat.one_mul] at e
+  omega
+
+/-!
+## An independent clock calculation
+
+There is a second proof of the logarithmic scale for the average time to full rank. Stop when j different labels have appeared. The next draw succeeds in increasing the count with probability (r−j)/r. As the unsuccessful draws leave the set unchanged, the waiting time from that stage has a geometric distribution with this success probability. Its mean is r/(r−j), found by summing the probabilities of waiting longer than zero, one, two and so on. Adding over j gives r times the harmonic sum through r. Integrating the decreasing function 1/t on successive unit intervals puts that sum between log(r+1) and 1+log r.
+
+This argument concerns a random stopping time. It does not give the same kind of information as a probability guarantee at a prescribed s. Markov's inequality applied to the stopping time would introduce the reciprocal risk in the count. The indicator calculation instead spends a logarithm on risk. The choice of random variable to concentrate can matter as much as the tail inequality.
+
+**Exercise 21.4 · Six independent labels.** At s=r=6 compute the exact probability of full rank and compare with one fiftieth. Would drawing the six distinct indices of a six-row identity without replacement give the same answer?
+
+**Solution.** The success probability is 720 divided by 46656, less than one fiftieth. Without replacement from the identity, all six rows appear and the rescaled Gram matrix is the identity. Equal one-draw marginals do not fix a joint coverage probability.
+-/
+
+theorem rsSixLabels :
+    1*2*3*4*5*6 = 720 ∧ 50*720 < 6^6 := by
+  decide
+
+/-!
+# 22. Estimating leverage before sampling
+
+Computing a full thin QR factorization to decide which rows to keep can consume the work we hoped to save. There is a less direct route. First find any useful change of column coordinates. Then estimate the squared lengths of the transformed rows all at once. This is the principle behind the fast leverage algorithms of Drineas, Magdon-Ismail, Mahoney and Woodruff.
+
+## A rough change of basis
+
+For clarity assume A has full column rank d. Draw a first sketch T that embeds its range with squared-norm distortion θ less than one. Compute a thin QR factorization TA = QR, taking R square and nonsingular. The embedding implies nonsingularity because a vector in the null space of TA would also belong to that of A. Put B = A times the inverse of R. For every z,
+
+(1−θ) ‖Bz‖² ≤ ‖z‖² ≤ (1+θ) ‖Bz‖².
+
+Indeed TB has orthonormal columns. If U spans the range with orthonormal columns, write B = UC with C square. The eigenvalues of CᵀC and CCᵀ coincide because C is invertible. They lie between 1/(1+θ) and 1/(1−θ). Applying the CCᵀ bound to each uᵢ shows that the squared row norms of B lie between ℓᵢ/(1+θ) and ℓᵢ/(1−θ). In particular the inequalities are relative even on a row of very small positive leverage. A zero row stays zero.
+
+**Lemma 22.1 · From a rough basis to safe weights.** With θ at most one third, each squared row norm lies between three quarters and three halves of its score. If a second map preserves these squared row norms within one third, the final weights lie between one half and twice the scores.
+
+**Proof.** Multiply the lower factors 3/4 and 2/3 and the upper factors 3/2 and 4/3. The same comparison on integer-scaled readings requires only linear arithmetic.
+-/
+
+theorem rsTwoMaps (l b w : Nat) (a : 3*l ≤ 4*b)
+    (c : 2*b ≤ 3*l) (e : 2*b ≤ 3*w) (f : 3*w ≤ 4*b) :
+    l ≤ 2*w ∧ w ≤ 2*l := by
+  omega
+
+/-!
+## Compress on the right
+
+Explicitly forming B by n triangular solves still costs order nd² operations on a dense table. Instead use a d by k random matrix Ω, independent of the first sketch, whose transpose preserves the squared norms of a fixed list of n vectors to relative error γ. For instance take independent Gaussian entries of variance 1/k and k of order γ⁻² log(n/δ). The fixed-vector tail estimate followed by a union bound suffices. Condition on T to make the rows of B a fixed list before applying this argument.
+
+Solve RW = Ω once for k right sides, form AW, and compute the squared row norms wᵢ of AW. This expression equals BΩ in exact arithmetic. Its main arithmetic beyond the first factorization is of order d²k plus k times the number of nonzero entries of A, together with the output cost of reading nk entries. Rows of AW can be handled in blocks and discarded after accumulating their norms. When k exceeds d, the second compression may be an unnecessary expense.
+
+**Proposition 22.2 · Normalize after taking both bounds.** If every score is between zero and one, the scores sum to d, and the weights satisfy the conclusion of Lemma 22.1, sampling proportional to the weights yields B at most 4d in the notation of Chapter 18.
+
+**Proof.** The total weight W is at most 2d. Thus every positive-score row has probability at least ℓᵢ divided by 4d. The symbol B in this conclusion denotes the maximum sampling ratio. The matrix of transformed coordinates was used only to construct the weights.
+-/
+
+theorem rsNormalize (l w d W : Nat) (a : l ≤ 2*w)
+    (b : W ≤ 2*d) : l*W ≤ 4*d*w := by
+  calc
+    l*W ≤ 2*w*(2*d) := Nat.mul_le_mul a b
+    _ = 2*2*d*w := by ac_rfl
+    _ = 4*d*w := rfl
+
+/-!
+
+**Exercise 22.3 · A hidden dependence.** Suppose k is less than d. Can a fixed realization of the right map preserve every possible row an adversary might choose after seeing it? Give the two-dimensional version.
+
+**Solution.** The transpose of the map has a nonzero null vector by dimension. For a single column (a,b) with at least one nonzero entry, the perpendicular row (−b,a) is annihilated. Thus a fixed-list guarantee must be applied before allowing a choice of rows that depends on the same randomness.
+-/
+
+theorem rsNullRow (a b : Int) (h : a ≠ 0 ∨ b ≠ 0) :
+    (-b)*a+a*b = 0 ∧ (-b ≠ 0 ∨ a ≠ 0) := by
+  rw [Int.neg_mul, Int.mul_comm b a]
+  omega
+
+/-!
+
+**Exercise 22.4 · Counting the work.** In an idealized model charge nd² for forming the full transformed table and (d²+nd)k for the compressed alternative. For n equal to ten thousand and d equal to two hundred, determine the greatest integer k with a strict saving. Which costs are being held fixed?
+
+**Solution.** The ratio is 400000000 divided by 2040000, just above 196. Thus k can be at most 196. Both choices use the same pilot sketch and QR. This arithmetic comparison omits communication, the generation of Ω and the constants in a finite-sample probability guarantee.
+-/
+
+theorem rsCompressWork (k : Nat) :
+    (200^2+10000*200)*k < 10000*200^2 ↔ k ≤ 196 := by
+  omega
+
+/-!
+# 23. The cross term the embedding misses
+
+A small subspace distortion controls how a least squares objective curves along the model. A fit also depends on its slope at the true minimizer. In an inconsistent problem, that slope after sketching need not vanish. Its size is the second quantity to estimate.
+
+## Write the fit in orthogonal coordinates
+
+Take A of positive rank r with range basis U as before. Write the fixed response as b = Uy⋆ + e with y⋆ = Uᵀb and Uᵀe = 0. Optimizing over y is equivalent to optimizing over fitted values Ax, including when x itself is not identifiable. For the sampled problem put
+
+G = UᵀSᵀSU,       g = UᵀSᵀSe.
+
+If G is positive definite then the sampled minimizer in these coordinates is unique. The normal equation for h = ŷ−y⋆ reads Gh = g. It follows by expanding ‖S(Uh−e)‖², whose variable terms are hᵀGh−2hᵀg. On the original data the orthogonality of the residual gives the different expression
+
+‖Uŷ−b‖² = ‖e‖² + ‖h‖².
+
+The constant ‖Se‖² in the sampled objective does not appear in the normal equation. Estimating it well can matter when reporting the objective value. It is unnecessary for locating the minimizer once G and g have been controlled.
+
+**Lemma 23.1 · Curvature and tilt.** For a scalar quadratic Gu²−2gu with Gh=g, the excess over its value at h is G times the square of u−h.
+
+**Proof.** Replace g by Gh in both values and expand. The identity is independent of the sign of G, while positivity is what turns it into a minimization certificate.
+-/
+
+theorem rsTilt (G g h u : Int) (a : G*h = g) :
+    G*u*u-2*g*u-(G*h*h-2*g*h) = G*(u-h)*(u-h) := by
+  subst g
+  simp only [Int.sub_mul,Int.mul_sub]
+  rw [show G*u*h = G*h*u by ac_rfl]
+  rw [Int.mul_assoc 2, Int.mul_assoc 2]
+  omega
+
+/-!
+## A moment for the tilt
+
+Write g as the mean of s independent copies of v = uᵢ eᵢ / pᵢ. Every positive-score row has positive sampling probability and all other uᵢ are zero. The mean of v is Uᵀe = 0. Thus by expanding the square and eliminating the independent cross terms we have
+
+E ‖g‖² = (1/s) Σ ℓᵢ eᵢ² / pᵢ ≤ (B/s) ‖e‖²,
+
+with the sum restricted to positive probabilities. At leverage probabilities the exact answer is r/s times the residual energy on positive-score rows. If the entire residual is on zero-score rows, the tilt vanishes identically. A fitted value can then be correct even if the sampled problem appears consistent and the original one is inconsistent.
+
+**Proposition 23.2 · A weighted energy test.** In a two-block model suppose the two sampling ratios are bounded by B. Then their residual-weighted sum is at most B times the total residual energy for any nonnegative block energies.
+
+**Proof.** Multiply each upper bound by its block energy and add. This is also the induction step used when accumulating a longer list of contributions. Omitting a block with zero ratio causes no loss in the exact sum.
+-/
+
+theorem rsResidualMass (x y u v B : Nat) (h : u ≤ B) (j : v ≤ B) :
+    u*x + v*y ≤ B*(x+y) := by
+  rw [Nat.mul_add]
+  exact Nat.add_le_add (Nat.mul_le_mul_right x h)
+    (Nat.mul_le_mul_right y j)
+
+/-!
+## Exact embedding, wrong answer
+
+Let U be the normalized column (1,1) and e the normalized column (1,−1). Draw one row uniformly and scale by √2. The Gram scalar is always one. The sampled g equals one or minus one with equal probability. For b=e the full optimum in the range is zero. Either sampled fit has squared residual two on the full problem, exactly twice optimal.
+
+**Exercise 23.3 · Several draws in the same example.** Let s be positive and k the number of first-row draws. Find the fitted coordinate and characterize when its square is at most one quarter.
+
+**Solution.** The coordinate is (2k−s)/s. Its magnitude is at most one half exactly when k lies between s/4 and 3s/4. Even though no draw ever changes G, imbalance in the signs can change the fit.
+-/
+
+theorem rsSignBalance (s k : Int) :
+    (-s ≤ 2*(2*k-s) ∧ 2*(2*k-s) ≤ s) ↔
+      (s ≤ 4*k ∧ 4*k ≤ 3*s) := by
+  omega
+
+/-!
+## Unbiased slope, biased fit
+
+To isolate the inverse in the normal equation, use the same normalized U and e but choose the first row with probability p and the second with probability 1−p, both positive. For a single draw the first outcome gives G=g=1/(2p). The second gives G=1/(2(1−p)) and g equal to minus this number. The mean G is one and the mean g is zero, exactly as the theory requires. Nevertheless the fitted displacement g/G is one on the first outcome and minus one on the second. Its expectation is 2p−1. Even an arbitrarily large collection of independently computed one-row fits averaged with equal weights will retain this bias when p differs from one half.
+
+Pooling the sampled normal equations is a different operation. With s draws the pooled displacement is a ratio of two sample means. By the strong law of large numbers its numerator tends to zero and its denominator tends to one almost surely, so the ratio tends to zero. The distinction matters when workers are permitted to transmit a fitted coefficient but cannot transmit their local curvature. The missing quantity determines how their fits should be weighted.
+
+**Exercise 23.4 · An adaptive response.** In the same two-row example take s equal to two. Write down the three possible fitted coordinates and their probabilities for the fixed residual. Then explain why selecting a response after observing a general sketch is outside the preceding moment proof.
+
+**Solution.** The ordered words have sign sums two, zero, zero and minus two, giving coordinates one and minus one each with probability one quarter and zero with probability one half. The mean square is one half. In the proof of the moment formula the residual vector was fixed while summing over the draws. Choosing its entries as functions of the whole sample can destroy both centering and independence of the contributions.
+-/
+
+theorem rsPairEnergy (x : Int) :
+    (x+x)*(x+x)+(x-x)*(x-x)+(x-x)*(x-x)+(-x-x)*(-x-x) =
+      8*(x*x) := by
+  simp only [Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub,
+    Int.neg_mul,Int.mul_neg]
+  omega
+
+/-!
+# 24. Two tolerances for least squares
+
+Fix a relative excess τ between zero and one for the squared full residual. Applying a single embedding to the range enlarged by b is convenient, but the distortion needed by the simplest ratio argument is of order τ. The sample count in a squared-inverse distortion bound then grows as 1/τ². We can separate the curvature test from the tilt test and spend less precision on the first one.
+
+## A deterministic implication
+
+Retain the notation G, g, e and h of Chapter 23. Require the minimum eigenvalue of G to be at least one half. For the tilt require 4‖g‖² ≤ τ‖e‖². Inverting G in the normal equation gives ‖h‖ ≤ 2‖g‖. Thus the full squared residual at the sampled solution is at most (1+τ)‖e‖². If the optimal residual is zero, the tilt is identically zero and positive curvature suffices for exact fitting in exact arithmetic. This case needs no division by residual energy.
+
+**Theorem 24.1 · A cleared certificate.** Let E be the optimal squared residual, H the squared displacement of the fit, and D an upper bound on the squared tilt. With τ represented by a/d, assume H ≤ 4D and 4dD ≤ aE. Then the full error clears the desired target.
+
+**Proof.** Scale the displacement inequality by d and use the second hypothesis. Adding dE to both sides proves the claim. The statement concerns measured energies after scaling to a common grid.
+-/
+
+theorem rsFit (E H D a d : Nat)
+    (h : H ≤ 4*D) (g : 4*d*D ≤ a*E) :
+    d*(E+H) ≤ (d+a)*E := by
+  have m := Nat.mul_le_mul_left d h
+  rw [← Nat.mul_assoc, Nat.mul_comm d 4] at m
+  rw [Nat.mul_add, Nat.add_mul]
+  omega
+
+/-!
+## Probability budget
+
+For a fixed response use the leverage-dominated distribution of Chapter 18 with maximum ratio B. The two-sided estimate of Chapter 20 with distortion one half meets failure δ/2 when s is at least 12B log(4r/δ). By the second moment in Chapter 23 and Markov's inequality, the tilt requirement fails with probability at most 4B/(sτ) if e is nonzero. To make this at most δ/2 require s ≥ 8B/(τδ). Take the ceiling of the maximum of the two requirements. The same S is used for both events. No independence between G and g is invoked.
+
+**Exercise 24.2 · A budget for a fixed response.** Let r and B be 50, τ equal to 0.01 and δ equal to 0.1. Use the bound log 2000 less than eight. Which term dominates and by how much does the sufficient count change if τ halves?
+
+**Solution.** The curvature count is bounded by 4800 and the tilt count is 400000. Halving τ doubles the active constraint, yielding 800000. The comparison illustrates a 1/τ dependence at fixed risk, with a large price for confidence under Markov's inequality.
+-/
+
+theorem rsFitBudget :
+    2000 * 10^8 < 27^8 ∧
+    max (12*50*8) (8*50*100*10) = 400000 ∧
+    max (12*50*8) (8*50*200*10) = 800000 := by
+  decide
+
+/-!
+## Confidence by selection
+
+A way to avoid the inverse dependence on δ is to solve multiple independent problems with constant failure probability, and evaluate their true residuals. For example choose s to give failure at most one quarter on each trial. If a sampled design has deficient rank, mark the trial as failed. Among full-rank trials return one minimizing the original residual, or report failure if the list is empty. One good trial suffices. With k independent trials the chance all fail is at most four raised to minus k. Evaluating the candidates requires another pass over A and b, but the residuals can be accumulated together on that pass.
+
+-/
+
+def rsBest (b : Nat) : List Nat → Nat
+  | [] => b
+  | x :: xs => rsBest (min b x) xs
+
+/-!
+
+**Proposition 24.3 · A minimum preserves one success.** If some energy in a list is at most a threshold, the running minimum initialized with any energy finishes at most that threshold.
+
+**Proof.** The running value is nonincreasing at every step. If the first candidate is the witness, all subsequent values remain small enough. Otherwise the suffix still contains the witness. The disjunction in the proof permits the current minimum itself to be the witness.
+-/
+
+theorem rsWitness (b t : Nat) (xs : List Nat)
+    (h : b ≤ t ∨ ∃ x ∈ xs, x ≤ t) : rsBest b xs ≤ t := by
+  induction xs generalizing b with
+  | nil =>
+    simp at h
+    exact h
+  | cons a xs ih =>
+    rw [rsBest]
+    apply ih
+    rcases h with h | ⟨x,hx,ht⟩
+    · exact Or.inl (by omega)
+    · rcases List.mem_cons.mp hx with e | e
+      · exact Or.inl (by omega)
+      · exact Or.inr ⟨x,e,ht⟩
+
+/-!
+
+**Exercise 24.4 · The cost of a shared pilot.** Suppose a common pilot for estimating the probabilities fails with probability at most one thousandth. Given a good pilot, each of five independent trials fails with probability at most one quarter. Is total risk at most two thousandths certified?
+
+**Solution.** Condition on the pilot and add its failure probability to the fifth power of one quarter. Since 4⁵ is 1024, this sum is strictly below two thousandths. Raising the unconditional single-trial failure bound to the fifth power would ignore the common source of failure.
+-/
+
+theorem rsSharedPilot :
+    4^5 + 1000 < 2*4^5 := by
+  decide
+
+/-!
+# 25. A sketch as a change of coordinates
+
+Suppose the application asks for a highly accurate solution and can afford a few passes over the original matrix. An attractive use of a modest sketch is to choose coordinates in which those passes reduce the error rapidly. This separates the accuracy requested by the user from the distortion requested of the sketch.
+
+**Figure 25 · A sketched triangular factor.** A small QR decomposition supplies a change of variables. The final solve still uses the original operator.
+
+## The right factor
+
+Let A be n by d of full column rank and let S embed its range with distortion ε in squared norm. Compute a thin QR factorization SA = QR with R invertible. Set B = A times the inverse of R and solve the original least squares problem in coordinates y = Rx. The residual by definition equals By−b. Returning to x after solving in y preserves the fitted value. In particular the response b need not appear in the sketch.
+
+As in Chapter 22, for all y we have (1−ε)‖By‖² ≤ ‖y‖² ≤ (1+ε)‖By‖². Thus every eigenvalue of H = BᵀB is between a = 1/(1+ε) and c = 1/(1−ε). The spectral condition number of H is at most c/a. The condition number of B is at most the square root of that ratio. A poor condition number of R itself remains possible. For example when S is the identity and A is diagonal with entries one and a tiny positive number, a valid choice is R=A and B=I.
+
+**Proposition 25.1 · Designing for a condition number.** To guarantee a condition number for B of at most K by this bound, it suffices that ε ≤ (K²−1)/(K²+1). Under the stated estimate these tests are equivalent after clearing the positive denominators.
+
+**Proof.** Multiply the squared condition test by 1−ε and move the terms involving ε to one side. The checked comparison uses ε equal to h/d and a general integer bound M for K².
+-/
+
+theorem rsCondition (h d M : Int) :
+    d+h ≤ M*(d-h) ↔ (M+1)*h ≤ (M-1)*d := by
+  rw [Int.mul_sub,Int.add_mul,Int.sub_mul,Int.one_mul,Int.one_mul]
+  omega
+
+/-!
+
+**Exercise 25.2 · Two distortions.** Compare ε equal to three fifths with ε equal to one third. Determine the smallest certified integer bound for the condition number of H in each case, and say what this implies for B.
+
+**Solution.** The first ratio is four, giving a condition number at most two for B. The second ratio is two, giving at most √2. Both statements concern the transformed design and its Gram matrix. Neither is a relative error estimate for the original coefficients.
+-/
+
+theorem rsConditionTargets (M : Nat) :
+    (5+3 ≤ M*(5-3) ↔ 4 ≤ M) ∧
+    (3+1 ≤ M*(3-1) ↔ 2 ≤ M) := by
+  omega
+
+/-!
+## The cost of an application
+
+A product By is obtained by solving Rz=y followed by the product Az. A product Bᵀw is obtained by first multiplying by Aᵀ and then solving Rᵀv=Aᵀw. Reversing this order would change the adjoint and may even give incompatible dimensions. A pair of products uses about two sparse matrix applications and two triangular solves. One can accumulate Aᵀ(Az−b) in a row stream if a dense accumulator of length d is available. Accumulating the full Gram matrix would instead require storage quadratic in d in addition to R.
+
+The order of the two operations matters for parallel communication. A distributed product Az can keep the rows of A on separate workers. The adjoint application must sum their contributions to each parameter. On a machine where reductions dominate computation, a method with fewer iterations may be faster despite a more expensive initial sketch. Counting individual floating point operations misses this effect.
+
+**Lemma 25.3 · The adjoint order in two dimensions.** Let R have rows (1,t) and (0,1). For a row (a,b) of A and a vector (x,y), applying the row after the triangular solve equals applying the transformed row directly.
+
+**Proof.** Solving gives (x−ty,y). The transformed row has coordinates (a,b−at). Equality of the two scalar products follows by distribution. The same calculation identifies the corresponding column in the adjoint.
+-/
+
+theorem rsRightSolve (t a b x y : Int) :
+    a*(x-t*y)+b*y = a*x+(b-a*t)*y := by
+  rw [Int.mul_sub,Int.sub_mul,Int.mul_assoc a t y]
+  omega
+
+/-!
+## An initialization
+
+A natural starting point in y is QᵀSb. It is the exact solution of the sketched problem expressed in the new coordinates, since the sketched design there is Q. It can be poor even with an excellent embedding of the model range, as the cross term in Chapter 23 demonstrates. A convergence guarantee must either control the initial error separately or express the final error as a reduction of it.
+
+**Exercise 25.4 · Reusing a factor.** A setup costs 120 time units. Each transformed solve costs 15 and a direct alternative costs 39 per response. At how many responses is the setup strictly profitable? State the assumption on the design.
+
+**Solution.** Each response saves 24 after setup. Five responses break even and six give a strict saving. The same A is required throughout, with an embedding valid for this common range. The condition estimate then holds for all right sides simultaneously, even if their initial residual qualities differ.
+-/
+
+theorem rsAmortize (m : Nat) :
+    120+15*m < 39*m ↔ 6 ≤ m := by
+  omega
+
+/-!
+# 26. Refinement with the true residual
+
+After changing coordinates we may repeatedly compute the residual on the original rows and solve a small correction problem. The correction has two distinct ingredients. Its gradient uses all rows. Its metric comes from the earlier sketch. A single fixed sketch suffices for the following deterministic convergence argument.
+
+## A spectral interval
+
+Retain the notation H = BᵀB and a,c from Chapter 25. Consider an update y′ = y + ωBᵀ(b−By) with positive scalar ω. If y⋆ minimizes the original problem, its normal residual Bᵀ(b−By⋆) vanishes. Subtracting this equation gives
+
+y′−y⋆ = (I−ωH)(y−y⋆).
+
+In an orthonormal eigenbasis each error coordinate is multiplied by 1−ωλ for its eigenvalue λ. The largest possible magnitude on the interval from a to c occurs at an endpoint. The same bound applies to the norm of the fitted error B(y−y⋆), since the squared norm weights each coordinate by λ before and after the update. Thus a contraction factor for these two norms is
+
+ρ(ω) = max of |1−ωa| and |1−ωc|.
+
+Choose ω = 2/(a+c). The first endpoint is then the negative of the second and the common magnitude is (c−a)/(c+a). Any smaller ω increases the first endpoint above this value. Any larger ω makes the second endpoint more negative. For our interval this optimal constant step is 1−ε² and the contraction factor is ε. The result is deterministic conditional on the embedding. Iterating does not compound a failure probability because no new sketch is drawn.
+
+**Lemma 26.1 · Equioscillation.** For positive a ≤ c, after clearing the denominator a+c the two optimal endpoint multipliers are c−a and a−c. A trial step whose cleared endpoint magnitudes are both at most this radius must equal the balancing step.
+
+**Proof.** With a common positive denominator D, write the step numerator as w and let h be the proposed upper bound for the two signed errors in these units. Multiply D−wa by c and wc−D by a. Their sum is D(c−a), forcing (a+c)h to be at least this amount. Equality forces both bounds tight by positivity. The check below verifies the lower bound algebra.
+-/
+
+theorem rsBalance (a c D w h : Int)
+    (p : c*(D-w*a) ≤ c*h) (q : a*(w*c-D) ≤ a*h) :
+    D*(c-a) ≤ (a+c)*h := by
+  rw [Int.mul_sub] at p q
+  rw [Int.mul_sub,Int.add_mul]
+  rw [Int.mul_comm c D, show c*(w*a) = a*(w*c) by ac_rfl] at p
+  rw [Int.mul_comm a D] at q
+  omega
+
+/-!
+
+**Exercise 26.2 · The undamped correction.** With ω equal to one, derive the worst contraction factor as a function of ε. At which distortion does the bound cease to guarantee strict contraction? Construct a scalar example showing the boundary can occur.
+
+**Solution.** The endpoint magnitudes are ε/(1+ε) and ε/(1−ε), with the latter larger. The second is below one exactly for ε less than one half. At one half take A equal to one and let S multiply by 1/√2. Then B is √2, H equals two and the error simply changes sign at every step.
+-/
+
+theorem rsUndamped (h d : Nat) (u : h < d) :
+    (h < d-h ↔ 2*h < d) ∧ (1-2 : Int) = -1 := by
+  omega
+
+/-!
+## Back in the original coordinates
+
+Expressing the step in x coordinates gives x′ = x + ω times the inverse of R applied to the inverse transpose of R applied to Aᵀ(b−Ax). Thus the metric for the correction is the inverse sampled Gram matrix. Forming that Gram matrix explicitly and factoring it would lose the numerical advantages of triangular solves. This equivalence is an exact-arithmetic identity, useful for reasoning about the step.
+
+Replacing the true residual by S(b−Ax) and using the corresponding sketched adjoint would instead correct toward the sampled minimizer. In transformed coordinates the sketched Gram matrix is exactly the identity. At ω equal to one a single such correction goes to QᵀSb and all further corrections vanish. This explains why repeated use of the cheap residual cannot by itself repair the tilt error.
+
+**Proposition 26.3 · A geometric certificate.** Suppose the initial error is at most E, and every certified output error times m is bounded by the preceding error. After k steps the error times m raised to k is at most E.
+
+**Proof.** Induct on k. Multiply the latest one-step inequality by the previous power of m. Associate the factors and invoke the induction hypothesis. The integer model applies to errors represented exactly on a common scale.
+-/
+
+theorem rsGeometric (x : Nat → Nat) (m E : Nat) (h : x 0 ≤ E)
+    (d : ∀ k, m*x (k+1) ≤ x k) (k : Nat) : m^k*x k ≤ E := by
+  induction k with
+  | zero => simpa using h
+  | succ k ih =>
+    rw [Nat.pow_succ,Nat.mul_assoc]
+    exact Nat.le_trans (Nat.mul_le_mul_left _ (d k)) ih
+
+/-!
+
+**Exercise 26.4 · Norm versus objective.** With ε equal to one third and the optimal constant step, determine the first iteration at which the bound certifies a reduction by a million in squared excess objective. Does the same count suffice for a millionfold reduction of the fitted error norm?
+
+**Solution.** The squared excess contracts by one ninth per step. Six steps give a denominator 531441, too small, and seven suffice. The norm contracts by one third, so twelve steps fall short and thirteen suffice. The optimal residual itself is unchanged.
+-/
+
+theorem rsPrecision :
+    9^6 < 1000000 ∧ 1000000 ≤ 9^7 ∧
+    3^12 < 1000000 ∧ 1000000 ≤ 3^13 := by
+  decide
+
+/-!
+# 27. What a small computed residual certifies
+
+The preceding analysis used a fixed matrix R and exact applications of its inverse. A practical iteration uses rounded products, triangular solves and an update to a stored vector. Even if the distortion event occurs, the actual recurrence can depart from the spectral model. We separate a deterministic error budget from the harder task of proving such a budget for a given implementation.
+
+## A perturbed recurrence
+
+Let vₖ be the nonnegative norm of the error we care about. Suppose one complete iteration satisfies v at k+1 at most ρvₖ + ξₖ, where 0 ≤ ρ < 1 and ξₖ bounds the effect of all perturbations in the same norm. This follows from the triangle inequality if the exact step contracts and its implementation differs by a vector of norm at most ξₖ. Iteration gives a weighted sum of all past perturbations with weight ρ raised to the number of subsequent steps. A bound ξ on every perturbation gives
+
+vₖ ≤ ρᵏ v₀ + (1−ρᵏ) ξ/(1−ρ).
+
+In particular the interval from zero to F = ξ/(1−ρ) is invariant. Above F, the excess over F contracts by ρ. A bound of this type can explain a plateau. It does not establish that the plateau is necessary on the data at hand. Perturbations may cancel, or the asserted ξ may be too pessimistic.
+
+**Proposition 27.1 · Contract the excess.** In integer units take a contraction factor one third and a noise budget two thirds of F. The excess of the new error over F, capped below by zero, times three is bounded by the previous capped excess.
+
+**Proof.** If the new error is at most F there is nothing to prove. Otherwise subtract three times F from the recurrence. The right side becomes the old error minus F, necessarily positive. Natural subtraction implements the cap in both branches.
+-/
+
+theorem rsPlateau (v w F : Nat) (h : 3*w ≤ v+2*F) :
+    3*(w-F) ≤ v-F := by
+  omega
+
+/-!
+## Residual versus gradient
+
+For the exact transformed problem define r(y)=b−By and g(y)=Bᵀr(y). The residual norm at the optimum can be large. Requiring it to approach zero is inappropriate when the system is inconsistent. The gradient residual g vanishes at the optimum. In the eigenbasis of H its squared norm weights the squared error coordinates by λ². The squared fitted error weights them by λ. Hence
+
+‖g(y)‖²/c ≤ ‖B(y−y⋆)‖² ≤ ‖g(y)‖²/a.
+
+This yields an absolute error certificate from a computed gradient provided we can also bound its evaluation error. If the measured value is ĝ and ‖ĝ−g‖ ≤ η, use (‖ĝ‖+η)²/a for the upper bound. A small measured value has little force when η is large. One can also use the lower estimate with the positive part of ‖ĝ‖−η.
+
+**Exercise 27.2 · A safe stop.** Suppose a is at least one half. The computed gradient norm is three units and its evaluation error is at most one. Can one certify squared fitted error at most thirty? What if the error bound drops to one half?
+
+**Solution.** The first upper bound is 2 times 4², equal to 32. This does not certify thirty. With the smaller error bound we obtain 2 times (7/2)², equal to 24.5. Only the second certificate meets the threshold. These comparisons are sufficient tests, so failure of a test does not imply failure of the fit.
+-/
+
+theorem rsStop :
+    30 < 2*(3+1)^2 ∧ 2*7^2 ≤ 30*4 := by
+  decide
+
+/-!
+## Relative accuracy without the optimal value
+
+Write J for the true squared residual at the current iterate and D for the excess over its minimum. If we have a reliable upper bound U on D and a lower bound L on J, then the minimum is at least L−U. Whenever L exceeds U, the ratio D divided by the minimum is at most U/(L−U). This comparison uses an independently controlled full residual. A sketched residual used to select the iterate may be biased downward and cannot simply be substituted for L.
+
+**Lemma 27.3 · Relative stopping test.** If J equals the optimal value O plus D, and D is at most U while J is at least L, the cleared comparison 101U ≤ L guarantees 100D ≤ O.
+
+**Proof.** Use 101D ≤ 101U ≤ L ≤ O+D and cancel one D. This remains sound even if O is zero, though the required test can then hold only with a zero excess.
+-/
+
+theorem rsRelativeStop (J O D U L : Nat)
+    (h : J = O+D) (u : D ≤ U) (l : L ≤ J)
+    (e : 101*U ≤ L) : 100*D ≤ O := by
+  omega
+
+/-!
+## Where numerical analysis enters
+
+In an actual solver, multiplying by the inverse of a triangular factor is implemented by a solve. A small backward error of that solve can correspond to a large perturbation in its answer when R is ill-conditioned. Moreover, repeatedly updating a residual by subtraction can let the stored residual drift away from the residual computed from the current x. Recomputing b−Ax and, where possible, evaluating sensitive quantities at higher precision are design choices to analyze. The work of Epperly, Meier and Nakatsukasa on stable randomized least squares gives specific algorithms and conditions for backward stability. The recurrence above alone proves no such implementation theorem.
+
+**Exercise 27.4 · A residual that drifts.** Suppose exact scalar residual updates subtract a correction c, while stored updates subtract the same c and introduce an additive perturbation h. Show how the discrepancy evolves and decide whether a fixed positive h can accumulate even if the exact residual stays fixed.
+
+**Solution.** Subtract the two recurrences. The correction disappears and the discrepancy increases by h. Taking c zero at each step gives a constant exact residual while the error of the stored one grows linearly. Recomputing resets this accumulation subject to the error of the new evaluation.
+-/
+
+theorem rsDrift (saved actual c h : Int) :
+    (saved-c+h)-(actual-c) = saved-actual+h := by
+  omega
+
+/-!
+# 28. Leverage at a chosen resolution
+
+An ordinary leverage score gives a weak singular direction the same status as a strong one. That is appropriate when any nonzero fitted vector must survive with small relative error. In a regularized fit the cost of obtaining the vector also depends on the size of its coefficients. We now measure a row against that larger cost.
+
+## A different denominator
+
+Let λ be positive. Put H = AᵀA + λI and let aᵢ denote the transpose of row i of A. Define the ridge leverage score τᵢ as the maximum over nonzero x of
+
+(aᵢᵀx)² / (‖Ax‖² + λ‖x‖²).
+
+We allow A to have deficient rank. The denominator is always positive. By changing variables to z = H raised to the power one half applied to x, the denominator becomes the squared length of z and the numerator uses the transformed row H raised to the power minus one half applied to aᵢ. The same directional argument as in Chapter 16 gives
+
+τᵢ = aᵢᵀ H⁻¹ aᵢ.
+
+A maximizing direction is H⁻¹aᵢ for a nonzero row. For a zero row the score is zero. The ridge leverage never exceeds ordinary leverage, and it decreases with increasing λ. Both facts follow by comparing denominators direction by direction. Changing the scale of a column now matters because the penalty is expressed in coefficient coordinates.
+
+**Lemma 28.1 · The direction of monotonicity.** A squared singular value t contributes t/(t+λ) to a quantity studied below. Increasing λ from a to b with 0 < a ≤ b decreases this fraction. Determine when equality can occur.
+
+**Proof.** Multiply by the positive denominators and subtract. The difference of the cross products is t(b−a). Thus equality holds if and only if t is zero or the parameter did not change. The integer computation models rational inputs after a common scaling.
+-/
+
+theorem rsShrink (t a b : Nat) (h : a ≤ b) :
+    t*(t+a) ≤ t*(t+b) ∧
+    (t*(t+a) = t*(t+b) ↔ t = 0 ∨ a = b) := by
+  constructor
+  · exact Nat.mul_le_mul_left _ (by omega)
+  · by_cases u : t = 0
+    · simp [u]
+    · have ht : 0 < t := by omega
+      constructor
+      · intro k
+        have e := Nat.eq_of_mul_eq_mul_left ht k
+        omega
+      · intro k
+        have e : a = b := by omega
+        rw [e]
+
+/-!
+## Two ways to see the same score
+
+Augment A with d additional rows forming √λ times the identity. The Gram matrix of the augmented design is H. In a full-column-rank design M, the projector M(MᵀM)⁻¹Mᵀ has as its diagonal the leverage scores. This follows either by thin QR or by checking symmetry, idempotence and the range directly. Thus the first n leverage scores of the augmented design are exactly the ridge scores. The remaining d rows account for the rest of the trace d. They represent a known penalty that can be retained deterministically.
+
+Alternatively write a compact singular value decomposition with left vectors uⱼ and positive singular values σⱼ. By multiplying in the right singular basis the matrix AH⁻¹Aᵀ is a sum of projectors uⱼuⱼᵀ weighted by σⱼ²/(σⱼ²+λ). The scores are the diagonal entries. As λ decreases to zero, each weight tends to one. As λ increases without bound, λ times the score tends to the squared row norm, including any zero rows. The regularization parameter traces a continuous family of sensitivity measures.
+
+**Exercise 28.2 · A direction made cheap to ignore.** Revisit Chapter 16 with one solitary observation, 100 ordinary observations, first-column entry 1/10 and all nonzero second-column entries one. Set λ equal to one. Compare the ridge score of the solitary row with that of a single ordinary row.
+
+**Solution.** The squared singular values are 1/100 and 100. The solitary score is 1/101. Each ordinary row gets one hundredth of 100/101, also 1/101. At this resolution uniform sampling is exactly proportional to the statistical scores of the data rows. Ordinary leverage at λ equal to zero would put equal total mass on the two regions instead.
+-/
+
+theorem rsRidgePair :
+    (100+1)*1 = 101 ∧ (100+1)*100 = 101*100 ∧
+    1+100 = 101 := by
+  decide
+
+/-!
+## Deleting data with a penalty
+
+After dropping row i, the normalized augmented Gram matrix becomes I minus a rank one term with squared vector norm τᵢ. Since the remaining penalty is positive definite, τᵢ is strictly less than one. A quantitative bound uses the fact that the original denominator is at least the sum of the squared single-row reading and the penalty. By Cauchy–Schwarz,
+
+τᵢ ≤ ‖aᵢ‖² / (‖aᵢ‖²+λ).
+
+Equality is possible when the other rows vanish in the direction aᵢ. This is useful when a coarse upper bound is required before any factorization.
+
+**Proposition 28.3 · A local ceiling.** Suppose the unregularized energy is at least the measured row energy h, and h ≤ tc with t an upper bound on squared row norm and c the squared coefficient norm. Show that the regularized fraction cannot exceed t/(t+λ).
+
+**Proof.** Clear the denominators. The target difference is the sum of t times the unmeasured data energy and λ times the slack in h ≤ tc. Both contributions are nonnegative.
+-/
+
+theorem rsCeiling (h D c t l : Nat) (a : h ≤ D) (b : h ≤ t*c) :
+    h*(t+l) ≤ t*(D+l*c) := by
+  rw [Nat.mul_add,Nat.mul_add,Nat.mul_comm h t]
+  have z := Nat.mul_le_mul_right l b
+  rw [show t*c*l = t*(l*c) by ac_rfl] at z
+  exact Nat.add_le_add (Nat.mul_le_mul_left t a) z
+
+/-!
+
+**Exercise 28.4 · A row of many copies.** For m identical scalar rows of value one and penalty λ, find the total ridge leverage of the data and the leverage of the single added penalty row.
+
+**Solution.** Each data score is 1/(m+λ). The augmented column has squared norm m+λ, so the penalty row gets λ/(m+λ). Together the masses sum to one. For a rational λ = p/q the numerators after clearing are mq and p.
+-/
+
+theorem rsPenalty (m p q : Nat) :
+    m*q+p = p+q*m := by
+  ac_rfl
+
+/-!
+# 29. An effective dimension for sampling
+
+Add the data scores from Chapter 28. Their sum is the trace of AH⁻¹Aᵀ, or equivalently
+
+D = Σ σⱼ²/(σⱼ²+λ).
+
+We call D the effective dimension at λ. It is at most the rank and at most the squared Frobenius norm of A divided by λ. A hundred singular values with square λ together contribute fifty. Replacing every contribution by the indicator of being above λ can therefore give a misleading count.
+
+## A head and a tail
+
+Choose a target k smaller than the rank and let T be the sum of squared singular values after the first k. Each head term is at most one and each tail term is at most σⱼ²/λ. Hence D ≤ k+T/λ. Choosing λ = T/k for positive k gives D ≤ 2k. This scale is central in the ridge sampling work of Cohen, Musco and Musco. When T vanishes, this particular formula for a positive penalty no longer applies. The matrix then has rank at most k and the ordinary scores already sum to at most k.
+
+**Lemma 29.1 · A coarse tail estimate.** Suppose the scale λ is represented indirectly by a positive estimate E of T and λ=E/k. If E is at least half the true T then the bound becomes D ≤ 3k.
+
+**Proof.** Clear the denominator E in k+kT/E. The inequality T ≤ 2E exactly pays for the extra 2k. The check works with integer estimates in common units.
+-/
+
+theorem rsTailScale (E T k : Nat) (h : T ≤ 2*E) :
+    k*E+k*T ≤ 3*k*E := by
+  have a := Nat.mul_le_mul_left k h
+  rw [show k*(2*E) = 2*(k*E) by ac_rfl] at a
+  rw [Nat.mul_assoc 3 k E]
+  omega
+
+/-!
+## Keep the penalty deterministic
+
+Suppose D is positive and draw data rows independently with probabilities τᵢ/D. Write vᵢ = H raised to minus one half applied to aᵢ. The single-draw matrix Z = vᵢvᵢᵀ/pᵢ has operator norm D. Its expectation is the normalized data Gram matrix K. The deterministic penalty term L = λH⁻¹ satisfies K+L=I. The normalized sampled regularized Gram matrix is the average of the Z draws plus L.
+
+We can directly invoke Chapter 20 by using independent summands (Z+L)/s. They are positive semidefinite, sum to the identity in expectation, and each has largest eigenvalue at most (D+1)/s because L lies between zero and I. Thus s ≥ 3(D+1) log(2d/δ) / ε² suffices for squared distortion ε with failure at most δ. With D zero there are no nonzero rows and the penalty alone is exact. This argument retains the ambient dimension in the logarithm and pays an extra one in the summand bound. It makes no claim of sharpness in a regime of tiny D.
+
+Conjugating the resulting inequalities by H raised to one half gives a simultaneous comparison for all x of the sampled expression ‖SAx‖² + λ‖x‖² with the original one. Subtracting the common penalty gives an error bound ε times the original regularized expression for the unregularized data term. This is a relative guarantee with an additive allowance, which can dominate the original data energy along small singular directions.
+
+**Proposition 29.2 · A penalty does not cancel from a relative error.** If the sampled regularized energy lies within one quarter of the original regularized energy then the absolute data error times four is at most the sum of the data energy and the penalty.
+
+**Proof.** Clear denominators in the regularized lower and upper inequalities. Removing four copies of the penalty on both sides leaves one copy in the error budget. Both signs of the data discrepancy must be included.
+-/
+
+theorem rsPenaltyError (f g p : Int)
+    (l : 3*(f+p) ≤ 4*(g+p)) (u : 4*(g+p) ≤ 5*(f+p)) :
+    4*(f-g) ≤ f+p ∧ 4*(g-f) ≤ f+p := by
+  omega
+
+/-!
+
+**Exercise 29.3 · A hidden large error.** Give a nonnegative scalar example where a sampled energy vanishes and the regularized comparison with distortion one quarter still holds. Find the smallest penalty relative to the nonzero original energy permitting this.
+
+**Solution.** With the sampled data energy zero, a quarter distortion in the lower inequality requires 3f ≤ p. The upper inequality is immediate. For f equal to one choose p equal to three. The entire data contribution has been lost although the augmented comparison succeeds.
+-/
+
+theorem rsHidden (f p : Nat) :
+    (3*(f+p) ≤ 4*p ∧ 4*p ≤ 5*(f+p)) ↔ 3*f ≤ p := by
+  omega
+
+/-!
+## If the parameter is chosen later
+
+For a fixed sample and fixed distortion, the data discrepancy for each x is independent of λ. If the regularized guarantee holds at λ₀, it holds simultaneously at every λ at least λ₀ by enlarging the allowance. This observation can justify a search over larger penalties without new sketches. It concerns the quadratic data term only. Solving a full regression with response still requires controlling the associated linear term.
+
+**Exercise 29.4 · A one-sided regularization path.** A certificate controls both signs of the data discrepancy at penalty p. Transfer the guarantee to a larger penalty q with the same tolerance. Why can the direction not be reversed?
+
+**Solution.** Both right sides increase with the penalty. For the reverse take the zero sampled energy from Exercise 29.3, with true energy one. The certificate at penalty three fails at penalty two. Drawing a sample at a large penalty and later reducing the penalty can expose previously hidden directions.
+-/
+
+theorem rsPath (f g p q : Int) (a : p ≤ q)
+    (h : 4*(g-f) ≤ f+p) (e : 4*(f-g) ≤ f+p) :
+    4*(g-f) ≤ f+q ∧ 4*(f-g) ≤ f+q := by
+  omega
+
+/-!
+# 30. From one direction to a projection cost
+
+A rank k approximation asks for a whole subspace. Use orthogonal projectors P of rank k in the d-dimensional input space of A. For each candidate define C(P) = ‖A(I−P)‖² in the Frobenius norm. Choosing the first k right singular vectors minimizes this cost, with minimum T equal to the sum of squared tail singular values. The sample SA has the same number of columns, so we can evaluate a candidate on the sampled rows and then use the selected right subspace on all rows.
+
+## The best possible benchmark
+
+Put H=AᵀA and let vⱼ be an orthonormal eigenbasis with eigenvalues tⱼ in decreasing order. The captured energy tr(PH) equals the sum of tⱼ times wⱼ = ‖Pvⱼ‖². The weights lie between zero and one and sum to k. Moving any available weight from a smaller eigenvalue to a larger one never decreases this sum. Thus it is at most the sum of the top k eigenvalues, with equality for their span. Finally, C(P) = tr H − tr(PH) by idempotence and cyclicity of the trace. This gives the claimed benchmark, including equality for any admissible choice in a tied eigenspace.
+
+**Lemma 30.1 · Exchanging captured mass.** Two weights x and y are attached to values a ≥ b. Moving h from y to x increases the captured sum by h(a−b). For h nonnegative this is nonnegative.
+
+**Proof.** Distribute both products. The old terms cancel and leave the signed difference. The identity holds on any integer grid. In the geometric application h is chosen to keep both weights in the unit interval.
+-/
+
+theorem rsExchange (a b x y h : Int) (p : b ≤ a) (q : 0 ≤ h) :
+    a*x+b*y ≤ a*(x+h)+b*(y-h) := by
+  have e := Int.mul_le_mul_of_nonneg_right p q
+  rw [Int.mul_add,Int.mul_sub]
+  omega
+
+/-!
+## What follows from a regularized Gram comparison?
+
+Write the data discrepancy matrix as M = AᵀSᵀSA − H. Chapter 29 implies that for every unit vector v the absolute value of vᵀMv is at most ε times vᵀHv + ελ. Summing over an orthonormal basis of the complement of P gives the cost error bound
+
+ε C(P) + ελ(d−k).
+
+At λ = T/k the additional term can be much larger than εT. Summing instead on the k-dimensional range of P gives ε tr(PH) + ελk for the captured discrepancy. This can be far too large when captured energy dominates the residual. Both are valid inequalities. Neither automatically proves a uniform small relative error for all projection costs.
+
+**Exercise 30.2 · Two poor estimates on one instance.** Let k equal one, d equal 101, the top squared singular value equal 10000 and the remaining hundred values each equal one. At λ = T/k and the optimal P, compare the two bounds after removing the common factor ε.
+
+**Solution.** The residual is 100 and λ is 100. Summing on the complement gives 100 + 100 times 100, while summing on the range gives 10000 + 100. Both are 101 times the optimum. These are costs of two proof strategies, not lower bounds on actual sample error.
+-/
+
+theorem rsTwoCosts :
+    100 + 100*(101-1) = 101*100 ∧
+    10000+100*1 = 101*100 := by
+  decide
+
+/-!
+## A common offset is harmless for selection
+
+One useful target, studied by Cohen, Elder, Musco, Musco and Persu, allows a correction c independent of P. Suppose for every admissible P the sampled cost Ĉ(P) plus c lies between (1−ε)C(P) and (1+ε)C(P). Let P̂ minimize the sampled cost and P⋆ minimize the original. Then
+
+(1−ε)C(P̂) ≤ Ĉ(P̂)+c ≤ Ĉ(P⋆)+c ≤ (1+ε)T.
+
+The constant disappears from the comparison of candidates. Exact minimization needs no knowledge of c. In particular if the cost error has a large piece equal to tr M for every P, the identity Ĉ(P)−C(P) = tr M − tr(PM) suggests how a correction might help. Setting c equal to minus tr M leaves the captured discrepancy, which still needs a sufficiently sharp estimate. The example above explains why one commonly separates the leading singular subspace, the tail trace and the cross terms before bounding them. The projection-cost theorems in the cited work and the ridge sampling work of Cohen and the Muscos provide stronger conclusions under their own sampling conditions.
+
+## A sufficient decomposition for a uniform cost bound
+
+Here is a deterministic test of how the three pieces can cooperate. Write A = F + E for its top k singular terms and its tail, so FᵀE vanishes. For a candidate P let J=I−P. Assume the embedding controls ‖SFJ‖² to absolute error at most α‖FJ‖² for all J, with all matrix norms here Frobenius unless indicated otherwise. Assume also that the symmetric tail discrepancy N = EᵀSᵀSE−EᵀE has operator norm at most αT/k. Then its contribution to the discrepancy at J is tr N − tr(PN). Choosing c equal to minus tr N leaves magnitude at most αT, since P has rank k.
+
+For the mixed piece write F = UV, where U is an orthonormal basis of the leading left subspace and V = UᵀF. Require ‖UᵀSᵀSE‖ ≤ α√T. The absolute mixed inner product of SFJ and SEJ equals the absolute inner product of VJ with UᵀSᵀSEJ. Its double is bounded by 2α‖FJ‖√T, at most α(‖FJ‖²+T) by the elementary square inequality. On the original data the mixed inner product vanishes. Projection on the right cannot increase a Frobenius norm, which justifies dropping J from the second factor of this bound.
+
+Combine the three estimates. The corrected error is at most 2α(‖FJ‖²+T), hence at most 4α C(P), since the original leading and tail pieces are orthogonal and C(P) ≥ T. This proves a uniform cost estimate whenever these three sufficient hypotheses hold. No union bound over candidate projectors has been taken. Each hypothesis is a single statement about the sketch, leaving the separate probabilistic task of establishing them for the sampling design.
+
+**Proposition 30.3 · Allowance for an inexact search.** Suppose a candidate has sampled cost at most the sampled cost of P⋆ plus η. With ε one tenth, the above assumptions give nine times its true cost at most eleven times T plus ten times η.
+
+**Proof.** Multiply the comparison of sampled costs by ten, add ten times the same offset and insert the two outer guarantees. The offset need not be positive. A candidate-dependent correction could invalidate the middle inequality.
+-/
+
+theorem rsOffset (f g t u c e : Int)
+    (a : 9*f ≤ 10*(g+c)) (b : g ≤ u+e)
+    (d : 10*(u+c) ≤ 11*t) :
+    9*f ≤ 11*t+10*e := by
+  omega
+
+/-!
+
+**Exercise 30.4 · A selection trap.** Two candidates have true costs 1 and 100. Their sampled costs are 2 and 1 respectively. Find separate corrections making both corrected costs exact. Show that no single correction even gives ten percent accuracy for both.
+
+**Solution.** The separate corrections are −1 and 99. With one correction c the second lower inequality would force 10(1+c) ≥ 900 while the first upper inequality requires 10(2+c) ≤ 11. They are incompatible. The uncorrected minimizer selects the bad subspace. The contradiction below uses a variable representing ten times the offset.
+-/
+
+theorem rsSelectionTrap (z : Int) :
+    2+(-1 : Int) = 1 ∧ 1+(99 : Int) = 100 ∧
+    ¬ (900 ≤ 10+z ∧ 20+z ≤ 11) := by
+  omega
+
+/-!
+The right projector above was selected from sampled rows. A different approach constructs a small left subspace directly from a few matrix products and solves a deterministic problem within it. The next question is how to measure what a product with a random test matrix has missed. The distinction between capturing large directions and keeping a small residual will return there.
+-/
+
+/-!
+# 31. Finding the range before finding the factors
+
+A data center allows two scans through an n by d real matrix A. In the first scan we may multiply A by a narrow block of test vectors. What should we request in the second scan? Asking for more independent images would give a larger basis. Asking for the coordinates of every column in the current basis may already give the desired factorization.
+
+**Figure 31 · Compress the action.** The range basis retains a low-dimensional image. The compressed operator maps a test vector to its coordinates in that basis.
+
+## The output determines the orientation
+
+If a downstream task needs only a basis for the left range, the first pass can be enough. If the task is to recover a map from new d-vectors to n-vectors, a basis alone gives no recipe for its coordinates. Two matrices with the same left range can even annihilate different inputs. For example the two rows (1,0) and (0,1) both have the entire real line as range. Their kernels are perpendicular lines. Applying a rank one surrogate to a query requires knowing which row the surrogate used.
+
+For a matrix with many more rows than columns, a basis for the right range may be much cheaper to hold locally. The calculations below apply after transposition by exchanging the dimensions and the two product interfaces. In a stream of complete sensor rows this change also determines which side can be compressed independently before communication.
+
+## A basis from a sample
+
+Fix a target rank k and an extra width p. Set ℓ = k+p and take a d by ℓ matrix Ω. Form Y = AΩ and find a matrix Q whose columns form an orthonormal basis of the range of Y. In exact arithmetic retain only independent directions. Write r for the resulting width and P = QQᵀ. The second scan forms B = QᵀA, an r by d matrix. Then QB = PA. A singular value decomposition of B lifts to one of PA by multiplying the left singular vectors by Q. Indeed Q preserves their mutual inner products. We can defer the question of truncation to rank k until after this small factorization.
+
+For every coefficient matrix C with r rows the error decomposes into (I−P)A and Q(B−C). Their columns are mutually orthogonal across the two terms. Consequently the squared Frobenius errors add. For the spectral norm apply the same identity on each unit vector before taking the supremum. This proves that B minimizes either error for this basis. It also proves uniqueness for the Frobenius norm. The spectral norm may admit a different minimizer because a smaller singular direction has room to move.
+
+In the next calculation a list stores squared residual energies in orthogonal blocks. It makes the uniqueness argument valid for any number of blocks.
+-/
+
+def rfEnergy : List Nat → Nat
+  | [] => 0
+  | x :: xs => x + rfEnergy xs
+
+/-!
+
+**Lemma 31.1 · No hidden coefficient error.** If the sum of the projection error and a list of nonnegative coefficient errors equals the projection error, every listed coefficient error is zero.
+
+**Proof.** Cancel the common summand. The first element of a nonempty list and the sum over the tail are both nonnegative. If their sum vanishes, each is zero. Repeat on the tail.
+-/
+
+theorem rfNoSlack (xs : List Nat) (e : Nat)
+    (h : e + rfEnergy xs = e) : ∀ x ∈ xs, x = 0 := by
+  induction xs with
+  | nil => simp
+  | cons y ys ih =>
+    rw [rfEnergy] at h
+    intro x hx
+    rcases List.mem_cons.mp hx with rfl | hm
+    · omega
+    · exact ih (by omega) x hm
+
+/-!
+
+**Exercise 31.2 · A second spectral minimizer.** Let A be diagonal with entries three and two. Restrict the approximation to have columns in the first coordinate line. Exhibit two distinct diagonal minimizers for the spectral norm and compare their squared Frobenius errors.
+
+**Solution.** The second column forces error at least two. Diagonals (3,0) and (2,0) have residual diagonals (0,2) and (1,2). Both attain two, while the sums of squares are four and five. Only the first is the orthogonal projection.
+-/
+
+theorem rfNonunique :
+    max 0 2 = max 1 2 ∧ 0^2+2^2 < 1^2+2^2 := by
+  decide
+
+/-!
+## Count passes separately
+
+Dense multiplication costs about 2ndℓ scalar operations for the first scan and 2ndr for the second, before counting orthogonalization. For a sparse matrix count nonzeros in place of nd in the products. A scan with many right hand sides can reuse the input. A matrix-vector interface that accepts only one vector at a time may require ℓ+r separate calls. In a row stream one may accumulate the second product by summing outer products of a row of Q and the corresponding row of A. The rows of Q must still be available in the matching order.
+
+Storing Q and B takes r(n+d) real numbers. This figure omits temporary workspaces. In particular storing the original test matrix and Y simultaneously can cost another ℓ(n+d). Randomness does not guarantee a storage saving at every aspect ratio.
+
+**Proposition 31.3 · The storage threshold.** Suppose n = r+a and d = r+b. The two factors take strictly less space than the original exactly when ab exceeds r squared.
+
+**Proof.** Expand the original storage as r²+ra+rb+ab. The factors together occupy 2r²+ra+rb. Cancel the common terms.
+-/
+
+theorem rfStorage (r a b : Nat) :
+    r*((r+a)+(r+b)) < (r+a)*(r+b) ↔ r*r < a*b := by
+  simp only [Nat.add_mul,Nat.mul_add,Nat.mul_comm a r]
+  omega
+
+/-!
+
+**Exercise 31.4 · The last useful width.** For a matrix with 120 rows and 80 columns determine the largest integer width giving a strict saving in this storage model. What if the target is forty and the extra width is eight?
+
+**Solution.** The full array has 9600 entries. Each unit of width costs 200, so width 48 breaks even and 47 is the last saving. With eight extra columns full sample rank leaves no saving until truncation, though the eventual rank forty factors are smaller.
+-/
+
+theorem rfLastWidth (r : Nat) :
+    (r*(120+80) < 120*80 ↔ r ≤ 47) ∧
+    (40+8)*(120+80) = 120*80 := by
+  omega
+
+/-!
+# 32. A graph inside the sampled space
+
+The random matrix has so far done no mathematical work. We first obtain a deterministic statement for any test block. Its crucial feature is the separation between the small singular values of A and the conditioning of the test restricted to the leading right singular directions.
+
+## Cancel the leading coordinates
+
+Use a compact singular value decomposition of rank ρ, with 0 < k < ρ. Split the left and right bases into U₁,U₂ and V₁,V₂ at k. Write Σ₁ and Σ₂ for the corresponding positive diagonal blocks. In these coordinates Ω gives two blocks W = V₁ᵀΩ and Z = V₂ᵀΩ. Suppose W has full row rank and choose any right inverse H, so WH = I. Then
+
+YH = U₁Σ₁ + U₂Σ₂ZH.
+
+For a vector x write a = V₁ᵀx and b = V₂ᵀx. Approximate Ax by YHa. Its leading coordinates agree exactly. The remaining error is U₂Σ₂(b−ZHa). The orthogonal projection of Ax onto the range of Y does at least as well. As an operator the displayed trial residual has coordinate blocks −Σ₂ZH and Σ₂ on mutually orthogonal parts of its domain. Leftover null coordinates give zero.
+
+Equivalently the range contains the graph of the map F = Σ₂ZHΣ₁⁻¹ from the leading coordinates into the tail. For an error bound the graph construction can avoid dividing by any small leading singular value, since FΣ₁ = Σ₂ZH.
+-/
+
+def rfTrial (s t h z a b : Int) :=
+  (s*a-s*(h*a),t*b-t*(z*a))
+
+/-!
+
+**Lemma 32.1 · Cancellation before norm bounds.** In one leading coordinate and one tail coordinate, a trial map whose leading action is the identity leaves only the weighted tail discrepancy.
+
+**Proof.** Put h equal to one in the leading block. The two leading outputs coincide. In the second coordinate factor out t. The quantity z already includes the action of the right inverse.
+-/
+
+theorem rfTrialResidual (s t h z a b : Int) (e : h = 1) :
+    rfTrial s t h z a b = (0,t*(b-z*a)) := by
+  simp [rfTrial,e,Int.mul_sub]
+
+/-!
+## Two norms, one construction
+
+Write E = (I−P)A and D = Σ₂ZH. For the Frobenius norm, sum the pointwise projection inequality on an orthonormal basis adapted to V₁,V₂. This gives
+
+‖E‖² in Frobenius norm ≤ ‖Σ₂‖² in Frobenius norm + ‖D‖² in Frobenius norm.
+
+For the spectral norm the squared norm of the trial residual is the largest eigenvalue of Σ₂²+DDᵀ, using the product with its transpose. The Rayleigh quotient bounds this by σₖ₊₁²+‖D‖² in spectral norm. These are the deterministic range bounds used by Halko, Martinsson and Tropp. They require no assumptions on the singular gaps. If ρ ≤ k, request full row rank on all ρ active coordinates and the same cancellation recovers A exactly.
+
+**Proposition 32.2 · A cheap relative guarantee.** Given a squared optimal tail T and a certified leakage bound D, suppose the error e satisfies e ≤ T+D and vD ≤ uT with v positive. Then ve ≤ (v+u)T.
+
+**Proof.** Multiply the first comparison by v and use the second on its added term. In applications to the Frobenius norm this proves relative squared error at most 1+u/v. To infer a bound on the norm take the square root.
+-/
+
+theorem rfTransfer (e t d u v : Nat) (h : e ≤ t+d)
+    (b : v*d ≤ u*t) : v*e ≤ (v+u)*t := by
+  have q := Nat.mul_le_mul_left v h
+  rw [Nat.mul_add] at q
+  rw [Nat.add_mul]
+  omega
+
+/-!
+
+**Exercise 32.3 · A tilted line.** Let A have diagonal (4,1) and Ω be the column (1,2). Compute the deterministic squared bound and the actual squared Frobenius projection error. Use only integers after clearing the common denominator.
+
+**Solution.** Here H equals one, so the bound is 1+4 = 5. The image vector is (4,2). A perpendicular vector is (−2,4) of squared length twenty. Its row product with A is (−8,4), of squared length eighty. The residual energy is therefore four. The trial choice is feasible but its error exceeds that of the orthogonal projection.
+-/
+
+theorem rfTilted :
+    let a := 2^2+4^2
+    8^2+4^2 = 4*a ∧ 4*a < (1+2^2)*a := by
+  decide
+
+/-!
+
+**Exercise 32.4 · A missing leading coordinate.** For diagonal entries s and t with s larger, take Ω equal to the second coordinate vector. Show that the squared error to squared optimal tail ratio can exceed any fixed positive integer B even when the sampled column is perfectly conditioned on its own span.
+
+**Solution.** The projection leaves the first component unchanged in the residual. Choose t equal to one and s equal to B+1. Its square exceeds B. The restriction W vanishes, so the right inverse assumption fails even though the sampled vector has unit length.
+-/
+
+theorem rfMissLeading (B : Nat) : B < (B+1)^2 := by
+  rw [Nat.pow_two,Nat.mul_add,Nat.mul_one]
+  omega
+
+/-!
+# 33. What the extra Gaussian columns buy
+
+Take Ω with independent standard normal entries and keep the notation of Chapter 32. Orthogonal rotation of each column preserves its density, which depends only on the squared length. Completing the right singular vectors to an orthonormal basis therefore shows W and Z are independent standard Gaussian blocks. Each new row of W avoids the span of the preceding rows almost surely when ℓ ≥ k. From now on H denotes Wᵀ(WWᵀ)⁻¹, the right inverse of minimum Frobenius norm.
+
+## Average the leakage in the right order
+
+Condition on W. For a row z of Z the expected squared length of zH is the sum of squares of H. Indeed expanding each squared coordinate leaves only equal indices, since independent centered entries have product mean zero and each variance is one. Multiply by the squared singular value for that row and sum. The conditional expected squared Frobenius norm of D equals the squared Frobenius tail T times ‖H‖² in Frobenius norm.
+
+To average this second factor consider its j-th column. It has inner product one with row j of W and zero with the other rows. Project row j onto the orthogonal complement of the others and call its residual w. Then the minimum length feasible column is w divided by its squared length. Cauchy–Schwarz proves minimality and equality characterizes it. The proposed H has its columns in the row span of W and hence is this minimum choice, since any two feasible columns differ by a vector orthogonal to that span.
+
+Conditionally on the other rows, w has p+1 independent standard normal coordinates in the complement. Its squared length has the chi-squared law with p+1 degrees of freedom. For ν degrees the density is proportional to x raised to ν/2−1 times exp(−x/2) on the positive line. Integrating the derivative of x raised to ν/2−1 times exp(−x/2) gives the reciprocal moment 1/(ν−2) when ν exceeds two. For smaller ν the integral diverges at zero. Thus for p ≥ 2 the expected squared length of each column of H is 1/(p−1).
+-/
+
+def rfComplementDim (k p : Nat) := (k+p) - (k-1)
+
+/-!
+
+**Lemma 33.1 · The dimension that controls the pole.** After removing the span of the other k−1 independent rows from k+p coordinates, the remaining dimension exceeds two exactly when p exceeds one.
+
+**Proof.** Subtract k−1 from k+p, retaining the unit belonging to the distinguished row. The result is p+1. This is why a rank argument at p zero cannot replace the moment calculation.
+-/
+
+theorem rfReciprocal (k p : Nat) (h : 0 < k) :
+    rfComplementDim k p = p+1 ∧
+    (2 < rfComplementDim k p ↔ 1 < p) := by
+  unfold rfComplementDim
+  omega
+
+/-!
+## A bound for the whole range
+
+Sum over columns. The expected squared Frobenius residual of the range projection is at most
+
+(1 + k/(p−1)) T.
+
+Although W has full row rank almost surely even at p zero, its smallest singular value can then be so small that the trial residual has infinite expectation in squared norm. The actual orthogonal residual is always bounded in squared norm by the energy of A. An infinite bound for the trial choice says little about that residual. Also the displayed estimate concerns a space of dimension up to k+p, while T is the optimal rank k error. A rank k output needs an extraction argument.
+
+**Proposition 33.2 · Budget conversion.** For integer k, p with p at least two, a sufficient condition for a squared error factor at most 1+1/m, where m is positive, is p ≥ mk+1. It is necessary for this particular bound.
+
+**Proof.** Clear the positive denominator m(p−1). The comparison becomes m times the sum of p−1 and k at most (m+1)(p−1). Cancel the common product.
+-/
+
+theorem rfWidth (m k p : Nat) (hp : 2 ≤ p) :
+    m*((p-1)+k) ≤ (m+1)*(p-1) ↔ m*k+1 ≤ p := by
+  rw [Nat.mul_add, Nat.add_mul, Nat.one_mul]
+  omega
+
+/-!
+
+**Exercise 33.3 · Expected norm or squared norm?** With k = 12 and p = 10, certify an expected Frobenius norm at most eight fifths of the optimal tail norm. Can the same numerical factor be certified for its square by this estimate?
+
+**Solution.** The factor in squared norm is 21/9. Cauchy–Schwarz bounds the expected norm by the square root of that factor times the tail norm. Compare 21/9 with 64/25 and with 8/5 by cross multiplication. Only the former is an upper bound.
+-/
+
+theorem rfTwoScales :
+    21*5^2 ≤ 8^2*9 ∧ 21*5 > 8*9 := by
+  decide
+
+/-!
+
+**Exercise 33.4 · Cost of a conditioning failure.** Suppose a researcher discards all trials with residual energy above five times the certified expected upper bound. How small is the chance that four independent trials all fail this test when the bound is positive?
+
+**Solution.** Markov's inequality makes each probability at most one fifth. Independence of the test blocks and a fixed input allows multiplication. Thus the chance is at most one in 625. An estimated residual would require its own error analysis.
+-/
+
+theorem rfRepeated (x y : Nat) (h : 5*x ≤ y) :
+    625*x^4 ≤ y^4 := by
+  calc
+    _ = (5*x)^4 := by rw [Nat.mul_pow]
+    _ ≤ _ := Nat.pow_le_pow_left h 4
+
+/-!
+# 34. Spectral error and the shape of a tail
+
+How can singular values far below the desired cutoff affect a spectral norm guarantee? The trial range used a random input with a component in every right singular direction. The many small outputs generated by those components can combine into a single large tilt of the sampled subspace.
+
+## Two simple estimates
+
+Write σ for σₖ₊₁ and assume σ is positive. Set s = T/σ², where T is the sum of the squared singular values after k. This is the stable rank of the tail. It lies between one and ρ−k because the largest summand is σ². The spectral estimate in Chapter 32 and the inequality between spectral and Frobenius norms give an expected squared spectral error at most
+
+σ² + kT/(p−1) = σ²(1 + ks/(p−1)).
+
+This argument uses the Frobenius estimate on D alone. Applying the Frobenius bound to the entire residual would produce T in the leading term, losing the difference T−σ². For a flat tail of length m we have s = m. If successive tail singular values are at most half their predecessors, the geometric series gives s at most four thirds independently of the length.
+-/
+
+def rfFlat (m a : Nat) := m*(a*a)
+
+/-!
+
+**Proposition 34.1 · What was saved.** For tail energy T at least a² and extra width p at least two, the numerator saved by bounding only the leakage with its Frobenius norm is (p−1)(T−a²). This is a valid improvement even when the leakage estimate itself is loose.
+
+**Proof.** Multiply both estimates by p−1. Only the first term changes. Decompose T as a² plus T−a² and use distributivity. The integer model takes a as the next singular value.
+-/
+
+theorem rfSaved (p k t a : Nat) (h : a*a ≤ t) :
+    (p-1)*t+k*t = (p-1)*(a*a)+k*t+(p-1)*(t-a*a) := by
+  have e := congrArg (fun z => (p-1)*z) (Nat.add_sub_of_le h)
+  simp only [Nat.mul_add] at e
+  omega
+
+/-!
+## A family where accumulation is real
+
+Take k = 1, a leading entry L larger than one and m unit entries on the diagonal. Use one test column sampled with independent signs. Orthogonal changes of coordinate signs preserve both residual norms, so we may take the column of ones for the calculation. Its image is (L,1,…,1). In the two-dimensional plane spanned by the leading direction and the normalized all-ones tail direction the image has coordinates (L,√m). A unit perpendicular has coordinates (−√m,L) divided by √(L²+m).
+
+On this plane the projected residual has just one nonzero singular value. Its square is the squared length of the row obtained by multiplying that perpendicular by the diagonal (L,1). This gives
+
+L²(m+1)/(L²+m).
+
+The remaining tail directions perpendicular to the all-ones vector retain singular value one. The displayed number exceeds one when m is positive and L exceeds one. As L grows with m fixed it approaches m+1. Thus even an arbitrarily wide leading gap need not rescue a single unfiltered sample. This exact example uses sign tests, so it is separate from the Gaussian moment statement. Its purpose is to isolate a geometric effect.
+-/
+
+def rfTiltNum (l m : Nat) := l*l*(m+1)
+def rfTiltDen (l m : Nat) := l*l+m
+
+/-!
+
+**Lemma 34.2 · Distance from the limiting ratio.** In the sign example the difference between m+1 and the squared residual is m(m+1) divided by L²+m.
+
+**Proof.** Clear the denominator and distribute. The entire L² term is common to the proposed limit and the numerator of the exact ratio.
+-/
+
+theorem rfTiltLimit (l m : Nat) :
+    rfTiltDen l m * (m+1) = rfTiltNum l m + m*(m+1) := by
+  exact Nat.add_mul _ _ _
+
+/-!
+
+**Exercise 34.3 · Which diagnostic fails?** Set L = 100 and m = 99. Show that the spectral norm of the residual exceeds nine while the absolute inner product between the sampled unit vector and the leading direction exceeds 99 hundredths.
+
+**Solution.** Compare the squared error to 81 and the squared correlation L²/(L²+m) to 9801/10000. Both inequalities hold. The angle is small, yet multiplying its sine by the large leading value still creates a large absolute error.
+-/
+
+theorem rfTwoDiagnostics :
+    rfTiltNum 100 99 > 81*rfTiltDen 100 99 ∧
+    100^2*10000 > 9801*rfTiltDen 100 99 := by
+  decide
+
+/-!
+
+**Exercise 34.4 · A flat tail with more samples.** Let the tail have m equal singular values a. If the sampled space contains all leading directions and exactly b independent directions in that tail, with b less than m, compute both residual norms. Explain the discrepancy with the large stable rank bound.
+
+**Solution.** Rotation within the tail shows that m−b singular values a remain. The spectral norm is a and the squared Frobenius norm is (m−b)a². Large stable rank allows a loose estimate in Chapter 34. It does not force leakage when the leading space is already included.
+-/
+
+theorem rfTailSplit (m b a : Nat) (h : b ≤ m) :
+    rfFlat b a + rfFlat (m-b) a = rfFlat m a := by
+  unfold rfFlat
+  rw [← Nat.add_mul, Nat.add_sub_of_le h]
+
+/-!
+# 35. Power iteration without forming a large power
+
+Replace A in the sampling step by B = (AAᵀ) raised to q times A, where q is a nonnegative integer. A singular value x of A becomes x raised to h = 2q+1, while the active singular vectors stay fixed. The orthogonal projector P now comes from the range of BΩ. The approximation is still PA, computed from the original A. We need a reason that finding a good range for B gives a good range for A.
+
+**Figure 35 · Power filtering.** The relative size of a component at half the leading singular value falls from one half to one eighth and then one thirty-second.
+
+## A scalar inequality inside an operator proof
+
+Let R = I−P. For any unit vector u the Rayleigh quotient of RAAᵀR is a weighted sum of squared singular values of A. The weights are the squared components of Ru in the left singular basis. Their sum is at most one since R is a contraction. Complete them to probability weights by assigning the remaining mass to zero. By convexity of the h-th power on the nonnegative axis, the h-th power of this quotient is bounded by the corresponding weighted sum of singular values raised to 2h. That sum is the Rayleigh quotient of RBBᵀR.
+
+Taking suprema and square roots proves ‖RA‖ raised to h is at most ‖RB‖ in spectral norm. This does not assume that the projector commutes with AAᵀ. In fact a projector obtained from one sample will usually fail to commute. The following two-point calculation gives the variance identity underlying the convexity argument when the power is two.
+-/
+
+def rfMomentGap (x y : Int) := (x-y)*(x-y)
+
+/-!
+
+**Lemma 35.1 · Why averaging before squaring helps.** For two values with equal weights the square of their sum plus their squared difference equals twice the sum of their squares.
+
+**Proof.** Expand the two products. The mixed terms cancel in pairs. Dividing by four gives the squared mean plus a nonnegative term equal to the mean square.
+-/
+
+theorem rfJensenPair (x y : Int) :
+    (x+y)*(x+y)+rfMomentGap x y = 2*(x*x+y*y) := by
+  unfold rfMomentGap
+  simp only [Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub]
+  omega
+
+/-!
+## Combine with the Gaussian estimate
+
+Assume σ = σₖ₊₁ is positive and p ≥ 2. The spectral bound of Chapter 34 applied to B gives
+
+expected ‖RA‖ raised to 2h ≤ σ raised to 2h times (1 + k sₕ/(p−1)),
+
+where sₕ is the sum over tail values of their ratios to σ raised to 2h. This quantity is nonincreasing in h and at most ρ−k. Taking the power 1/(2h) of the entire right side bounds the expected norm by the power mean inequality. Even if all tail values equal σ, the inflation factor is now under a large root. If σ is zero, full row rank on the active directions yields exact recovery.
+
+**Proposition 35.2 · A root budget.** Suppose an upper bound for the dimensionless moment factor is F ≥ 1. A proposed norm factor a/b with positive b suffices for this estimate if b raised to 2h times F is at most a raised to 2h. Prove the corresponding implication after clearing the scale σ.
+
+**Proof.** Multiply the moment estimate by the power of b. Commute the scalar factors to use the hypothesis, then recombine the power of a with the power of the scale.
+-/
+
+theorem rfMomentBudget (a b h f s e : Nat)
+    (he : e ≤ s^(2*h)*f) (hf : b^(2*h)*f ≤ a^(2*h)) :
+    b^(2*h)*e ≤ (s*a)^(2*h) := by
+  rw [Nat.mul_pow]
+  calc
+    _ ≤ b^(2*h)*(s^(2*h)*f) := Nat.mul_le_mul_left _ he
+    _ = s^(2*h)*(b^(2*h)*f) := by ac_rfl
+    _ ≤ _ := Nat.mul_le_mul_left _ hf
+
+/-!
+## Implement the same subspace in stable coordinates
+
+Start with a basis for AΩ. For each of q rounds orthonormalize Aᵀ applied to the current basis and then orthonormalize A applied to that result. Exact column-span equality survives each basis change, including rank-revealing deletion of zero directions, because a linear map sends equal spans to equal spans. A final pass through A forms the small factor. We have used 2q+2 block products counting that last pass. The proof describes exact arithmetic. In floating point, applying all powers before orthogonalization can erase a direction by driving its relative scale below rounding noise.
+
+**Exercise 35.3 · A concrete choice of q.** Let F = 256. Find the smallest q for which the root test certifies norm factor at most two. Count all block products including the factor extraction.
+
+**Solution.** The test is 256 ≤ 2 raised to 4q+2. At q = 1 the right side is 64, and at q = 2 it is 1024. Monotonicity excludes smaller q. The accepted choice needs six block products.
+-/
+
+theorem rfSixProducts :
+    2^(4*1+2) < 256 ∧ 256 ≤ 2^(4*2+2) ∧ 2*2+2 = 6 := by
+  decide
+
+/-!
+
+**Exercise 35.4 · A relative scale.** A wanted direction has singular value one eighth of the leading value. With q = 9, compare its relative magnitude after one unbroken power with two to the power minus 53. What does this test establish?
+
+**Solution.** The exponent h equals nineteen. The ratio is one over two raised to 57, below the stated threshold. This is a warning about the representation of the block in a common scale. A specific floating point failure still depends on the sampled coordinates and the arithmetic implementation.
+-/
+
+theorem rfUnbroken : 2^53 < (8 : Nat)^(2*9+1) := by
+  decide
+
+/-!
+# 36. Keeping the Krylov history
+
+Power iteration keeps the last block. Suppose instead that we keep every block through round q. The resulting space K is the span of AΩ, (AAᵀ)AΩ and all subsequent powers through q. We may now analyze the output using any polynomial of degree at most q applied to AAᵀ before AΩ. No such polynomial has to be chosen in the implementation. The span already contains its output.
+
+## A filter built for an interval
+
+For x in the interval from minus one to one let Tₕ(x) = cos(h arccos x). The cosine addition formula gives T₀ = 1, T₁ = x and the recurrence Tₕ₊₁ = 2xTₕ−Tₕ₋₁. Thus Tₕ is a polynomial of degree h and parity h. For odd h = 2q+1 the polynomial Tₕ(x/σ) is x times a polynomial of degree q in x² whenever σ is positive. Hence K contains the sample obtained by replacing each active singular value x by Tₕ(x/σ).
+
+On the tail interval from zero to σ this filter is at most one in absolute value. For x/σ = cosh u with u positive the same recurrence gives cosh(hu), at least half exp(hu). This exponential growth outside the interval can be much faster near its edge than ordinary powers. To see the scale, for 0 < δ ≤ 1 one has arcosh(1+δ) ≥ √δ. Indeed for 0 ≤ v ≤ 1 the series for cosh v gives cosh v−1 ≤ v²(cosh 1−1) ≤ v².
+-/
+
+def rfCheb (x : Int) : Nat → Int
+  | 0 => 1
+  | 1 => x
+  | n+2 => 2*x*rfCheb x (n+1) - rfCheb x n
+
+/-!
+
+**Lemma 36.1 · No loss at the endpoint.** All the filters have value one at x equal to one in the scaled variable.
+
+**Proof.** Both initial terms equal one. If two consecutive terms equal one then the recurrence gives two minus one at the next step. Maintain the pair of equalities in the induction.
+-/
+
+theorem rfAtOne (n : Nat) :
+    rfCheb 1 n = 1 ∧ rfCheb 1 (n+1) = 1 := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    refine ⟨ih.2,?_⟩
+    rw [rfCheb,ih.2,ih.1]
+    decide
+
+/-!
+## A deterministic comparison with no required singular gap
+
+Let σ again be σₖ₊₁. Take as leading indices only those with singular values strictly larger than (1+δ)σ. Let their number be j. If j is zero the spectral error is already bounded by this threshold. Otherwise assume the j-row restriction of Ω has a right inverse H. Denote the remaining active rows by Z. Rows with tail singular values between σ and (1+δ)σ require care, since the filter can amplify them too.
+
+One way to avoid that difficulty is to use all k leading rows in the cancellation, while requesting a match only for the j large directions. Take W and Z as in Chapter 32 with k rows in W and require WH = I on those k rows. Apply the filtered sample to H times a k-vector supported on the first j indices. On those indices enter the desired output coordinate divided by its filter value. The next k−j coordinates of this trial output vanish. The remaining tail leakage has norm at most ‖ZH‖ times the largest ratio x/Tₕ(x/σ) over the j large values, for unit input.
+
+This ratio is nonincreasing for x ≥ σ. Indeed cosh(hu)/cosh u has logarithmic derivative h tanh(hu)−tanh u ≥ 0. Thus the leakage is at most 2(1+δ)σ exp(−h√δ) ‖ZH‖. The unrepresented input directions contribute at most (1+δ)σ times their input length. Cauchy–Schwarz on the two orthogonal input blocks gives a total spectral bound of (1+δ)σ times the square root of
+
+1 + 4 exp(−2h√δ) ‖ZH‖².
+
+This bounds projection onto the whole Krylov space. Musco and Musco obtain stronger rank k and component guarantees. Their extraction analysis is additional to the range argument here.
+
+**Proposition 36.2 · A leakage target.** Suppose the squared correction under the square root is at most δ. Then the root is at most 1+δ for nonnegative δ. Verify the comparison after writing δ = a/b with a and b nonnegative and b positive.
+
+**Proof.** Clear b² in the comparison 1+δ ≤ (1+δ)². The difference becomes ab+a² and is nonnegative.
+-/
+
+theorem rfLeakRoot (a b : Nat) :
+    b*b+a*b ≤ (b+a)*(b+a) := by
+  simp only [Nat.mul_add,Nat.add_mul]
+  omega
+
+/-!
+
+**Exercise 36.3 · See acceleration at a fixed point.** Evaluate T₅ at two. Compare with the fifth power there. Does this gain come with growth at the endpoint one?
+
+**Solution.** The recurrence at two produces 1,2,7,26,97,362. The fifth power is only 32. The normalization at one is identical, so on this simple test the larger separation has no endpoint penalty.
+-/
+
+theorem rfFilter :
+    rfCheb 2 5 = 362 ∧ 2^5 = 32 ∧ rfCheb 1 5 = 1 := by
+  decide
+
+/-!
+
+**Exercise 36.4 · Price the history.** If each block has width ℓ and no direction is discarded, how many candidate columns are stored? Compare this with storing just the last block under a capacity of 192 columns for ℓ = 24.
+
+**Solution.** Including the starting block costs (q+1)ℓ columns. With width 24 the last admissible q is seven. A final block alone fits at any q. Orthogonalization, extra workspaces and saturation of ambient dimension modify the practical comparison.
+-/
+
+theorem rfHistory (q : Nat) :
+    (q+1)*24 ≤ 192 ↔ q ≤ 7 := by
+  omega
+
+/-!
+# 37. Return exactly k directions
+
+The storage contract allows k singular triples. Oversampling produced ℓ > k columns, and retaining the Krylov history may have produced many more. A projection bound for that whole space cannot automatically be reported as the error of a rank k factorization. Here the choice of norm matters again.
+
+## The small decomposition
+
+Take a basis Q with r columns, r ≥ k, and let B = QᵀA. Let Bₖ be its truncated singular value decomposition, with zeros allowed. Return X = QBₖ. This is a matrix of rank at most k. Its squared Frobenius error is
+
+‖(I−P)A‖² in Frobenius norm + ‖B−Bₖ‖² in Frobenius norm.
+
+The second term is the sum of the squared singular values of B after k. Chapter 31 gives this orthogonal splitting for every candidate QC. Since Q is injective, the rank restriction on QC is exactly the same restriction on C. The Eckart–Young theorem in Frobenius norm now proves optimality among all such candidates. If the sample has rank less than k, there is no further truncation error and any missing singular triples can be assigned zero coefficients.
+
+Let Aₖ denote an optimal rank k truncation of A. The candidate PAₖ has columns in the sampled space and rank at most k. Its residual is A−Aₖ plus (I−P)Aₖ. These two terms have orthogonal right supports, so their Frobenius inner product vanishes. We conclude that the squared error of X is at most T plus the squared norm of (I−P)Aₖ in Frobenius norm. This last term measures how poorly the range captures just the leading part.
+-/
+
+def rfExtract (miss tail : Nat) := miss+tail
+
+/-!
+
+**Lemma 37.1 · Compare two feasible truncations.** Suppose the selected coefficient tail is no larger than the coefficient error of a feasible competitor. If the competitor has total energy equal to the optimal tail plus leakage, the selected energy is bounded by that same sum.
+
+**Proof.** Add the common projection error to the coefficient comparison. The domain decomposition of the competitor gives the desired expression for the right side.
+-/
+
+theorem rfCompare (miss tail alt t leak : Nat) (h : tail ≤ alt)
+    (e : miss+alt = t+leak) : rfExtract miss tail ≤ t+leak := by
+  unfold rfExtract
+  omega
+
+/-!
+## A sharper trial matrix
+
+When the range contains the original sample AΩ, Chapter 32 offers a second candidate. Use the matrix YHV₁ᵀ. Its rank is at most k because H has k columns. Its squared Frobenius error is exactly T + ‖Σ₂ZH‖² in Frobenius norm. Thus the entire Gaussian bound from Chapter 33 holds for QBₖ itself. This argument also works if the basis covers a larger Krylov space containing that original sample. One may use the simpler trial in the proof even when the implementation chose a larger space.
+
+For spectral norm a basic alternative uses the orthogonality of output errors in the range splitting for X. For every unit input the squared residual is at most the squared spectral projection error plus the square of the next singular value of B. The latter is at most σₖ₊₁² because Qᵀ is a contraction and QᵀAₖ is an admissible low rank approximation. The two maxima can occur on different input vectors. This reasoning permits a factor near √2 even when the projection compares well with the optimal rank k residual. It cannot establish an arbitrarily sharp spectral guarantee by itself.
+
+**Exercise 37.2 · A hidden factor of two.** Take A diagonal with entries five, four, three. Let Q contain the first and third coordinate vectors and let k be one. Compute the spectral residual of the projection, that of the small truncation on its domain and the final error. Locate the slack in adding squared maxima.
+
+**Solution.** Projection loses the second component, with norm four. The small truncation drops the third component, with norm three. The final squared spectral error is sixteen since the two losses occupy orthogonal input directions. Adding the squared maxima would give twenty-five.
+-/
+
+theorem rfSeparateMax :
+    max (4^2) (3^2) = 16 ∧ 4^2+3^2 = 25 ∧
+    (4 : Nat)^2 + 3^2 > max (4^2) (3^2) := by
+  decide
+
+/-!
+
+**Proposition 37.3 · A score that survives truncation.** Suppose E is the energy of A and s is the sum of the first k squared singular values of B. The squared Frobenius residual e satisfies e+s = E. Hence an implementation can certify a budget b by the comparison E ≤ s+b.
+
+**Proof.** Projection splits E into the discarded range energy and all the energy of B. Truncation splits the latter into s and the discarded tail. Combining the two identities proves the claim. In floating point the comparison needs a tolerance or interval arithmetic near equality.
+-/
+
+theorem rfScore (e s t E miss : Nat) (a : E = miss+(s+t))
+    (b : e = miss+t) (budget : Nat) :
+    e+s = E ∧ (e ≤ budget ↔ E ≤ s+budget) := by
+  omega
+
+/-!
+
+**Exercise 37.4 · Choose the first affordable rank.** An array has energy 200 and the squared singular values of the small matrix start with 81, 64, 25 and 9. The budget for squared residual is 30. Determine the minimum number of triples to keep.
+
+**Solution.** The first two retain 145, missing 55. The third raises the retained amount to 170, hitting the budget. Smaller ranks cannot do better because all contributions are nonnegative. The remaining 21 after retaining four is outside those four directions, whether lost in projection or in later small singular values.
+-/
+
+theorem rfBudgetChoice :
+    81+64+30 < 200 ∧ 81+64+25+30 = 200 ∧
+    81+64+25+9+21 = 200 := by
+  decide
+
+/-!
+# 38. Principal components and ambiguous directions
+
+A biologist receives two unit vectors described as the leading principal components of the same data. The reported reconstruction losses agree to four decimals. Can the vectors be orthogonal? We will see exactly which additional spectral information makes an accuracy statement about the subspace possible.
+
+## Centering is part of the operator
+
+For rows of observations let m be their mean vector in feature space. The centered matrix D subtracts m from each row. To apply D to a vector v, evaluate Av and subtract the constant vector with entries mᵀv. To apply Dᵀ to u, subtract m times the sum of the entries of u from Aᵀu. Both operations can therefore be performed without writing a dense centered array. The sample covariance matrix for n > 1 is DᵀD divided by n−1. Its eigenvectors are the right singular directions and its eigenvalues are the squared singular values divided by n−1.
+
+Take any d by k matrix W with orthonormal columns and let H = WWᵀ. The explained energy is ‖DW‖² in Frobenius norm. The squared reconstruction error is ‖D(I−H)‖² in Frobenius norm, equal to total energy minus explained energy. When W comes from the first k right singular vectors of QᵀD, the explained energy on D is at least the sum of the first k squared singular values of QᵀD. Indeed projection on the left cannot increase the norm of DW. This permits a cheap lower bound on variance explained by the actual returned directions.
+
+## A loss identity
+
+Write λᵢ for the squared singular values of D in descending order, padded to length d with zeros. Work in a full right singular basis vᵢ. Define aᵢ = ‖Hvᵢ‖². Each number lies in the unit interval and their sum is k by the trace identity for H. The captured energy is Σ λᵢaᵢ. Let m₀ be the sum of 1−aᵢ over i at most k. This equals the sum of aᵢ after k. Thus the loss relative to optimal captured energy equals
+
+Σ over i ≤ k of λᵢ(1−aᵢ) minus Σ over i > k of λᵢaᵢ.
+
+If k < d, this is at least (λₖ−λₖ₊₁)m₀. The quantity m₀ is the sum of squared sines of principal angles, since the sum of aᵢ on the leading block is the squared Frobenius norm of WᵀV₁ and its singular values are the cosines of those angles.
+-/
+
+def rfMassGap (k hit : Nat) := k-hit
+
+/-!
+
+**Lemma 38.1 · The misplaced mass.** Express all weights in units of a common denominator. When the leading captured mass and the trailing mass sum to the prescribed total, the missing leading mass equals the trailing mass.
+
+**Proof.** The trace equation gives a sum of two nonnegative integers in the chosen units. Cancel the leading term by natural subtraction.
+-/
+
+theorem rfMissMass (total hit outside : Nat)
+    (h : hit+outside = total) : rfMassGap total hit = outside := by
+  unfold rfMassGap
+  omega
+
+/-!
+
+**Theorem 38.2 · The gap inequality.** Suppose the missed leading energy is at least λ times m and the captured trailing energy is at most ν times m. Then the positive difference of these energies is at least (λ−ν)m when λ ≥ ν.
+
+**Proof.** Add the trailing energy to the desired lower bound. Replacing it by νm makes the sum at most λm. Use the lower comparison and subtract the trailing energy from both sides.
+-/
+
+theorem rfGap (a b m hi lo : Nat)
+    (x : hi*m ≤ a) (y : b ≤ lo*m) : (hi-lo)*m ≤ a-b := by
+  rw [Nat.sub_mul]
+  omega
+
+/-!
+## What a guarantee means
+
+A small reconstruction excess implies a small sum of squared sines only after division by the squared singular gap. The excess equals the loss of captured energy because the same total energy occurs in both reconstructions. If the singular gap vanishes, report a captured energy or an invariant subspace for a larger cluster. Even a unique top line has two sign choices for its unit vector. Comparing signed coordinates before aligning signs can suggest a false discrepancy.
+
+**Exercise 38.3 · Orthogonal answers.** Take squared singular values 10001 and 10000. Compare the two coordinate lines as candidates for one principal component. Determine their relative squared reconstruction error and explain equality in the gap inequality.
+
+**Solution.** The leading line misses 10000 and the other misses 10001. The relative factor is 1+1/10000. The lines are orthogonal, so the misplaced mass is one. The squared singular gap is one, giving the exact excess. Such a matrix can be realized after centering with three rows by taking two orthogonal left singular vectors perpendicular to the constant vector.
+-/
+
+theorem rfNearTie :
+    10001*10000 = (10000+1)*10000 ∧
+    (10001-10000)*1 = 1 := by
+  decide
+
+/-!
+
+**Exercise 38.4 · A centered scalar stream.** Two batches have sizes two and three with respective means one and six. Each batch is constant. Compute the sum of squared deviations about the global mean and explain the error of adding just the within-batch deviations.
+
+**Solution.** The global mean is four. The two entries in the first batch each contribute nine, and the three in the second each contribute four. The result is thirty. Both local sums vanish, so the whole signal was in the difference between the means. Chapter 43 will account for this effect without rereading observations.
+-/
+
+theorem rfCenters :
+    2*1+3*6 = (2+3)*4 ∧ 2*(4-1)^2+3*(6-4)^2 = 30 := by
+  decide
+
+/-!
+# 39. A positive approximation from one block of columns
+
+Now let A be square of order d, real symmetric and positive semidefinite. Kernel matrices and covariances have this structure. A left projection PA need not even be symmetric, and symmetrizing can introduce negative eigenvalues. We want a low rank approximation that preserves both positivity and a useful ordering relative to A.
+
+**Figure 39 · A positive block approximation.** The sampled leading block and the two off-diagonal blocks determine a candidate for the lower right block. Its remainder is the Schur complement in the invertible case.
+
+## Complete the middle factor
+
+Choose Ω with ℓ columns and obtain Y = AΩ. Compute G = ΩᵀY and define the Nyström approximation N by
+
+N = Y G† Yᵀ,
+
+where † denotes the Moore–Penrose inverse. Compute it by diagonalizing G and retaining its positive eigenvalues in exact arithmetic. If G = VΛVᵀ on its positive subspace, form C by scaling each column of YV by the inverse square root of its corresponding eigenvalue. Then N = CCᵀ. A singular value decomposition of C yields an eigendecomposition of N after squaring the singular values. With coordinate columns Ω the sketch Y consists of selected columns and G is the corresponding principal block.
+
+The key identity uses S = A raised to one half, its positive square root. Put B = SΩ. Then Y = SB and G = BᵀB. A compact singular value decomposition of B shows B(BᵀB)†Bᵀ is precisely the orthogonal projector P onto the range of B. Hence
+
+N = SPS,     A−N = S(I−P)S.
+
+The inequalities 0 ≤ N ≤ A follow in the positive semidefinite order, meaning each difference has nonnegative quadratic forms on every real vector. No numerical computation of S was required. A singular G does not invalidate these identities. An implementation must decide which small eigenvalues to treat as numerically zero.
+-/
+
+def rfSymForm (a b x y : Int) := 2*a*x*x+2*b*x*y
+
+/-!
+
+**Counterexample 39.1 · Symmetry without positivity.** Use the matrix with every entry one in dimension two, and let P project onto the first coordinate. The symmetrized left projection has a negative quadratic form.
+
+**Proof.** The original form is the square of the sum of the coordinates. Twice the new matrix has rows (2,1) and (1,0). On (1,−2) its quadratic form is minus two, whereas the original matrix gives one on the same vector.
+-/
+
+theorem rfSymFailure :
+    (1+(-2) : Int)^2 = 1 ∧ rfSymForm 1 1 1 (-2) = -2 := by
+  decide
+
+/-!
+## A numerical fork
+
+If the smallest positive eigenvalue of G is close to the roundoff level, the exact formula exposes a division that can magnify perturbations in Y. Deleting weak eigenvectors of G changes the problem in a controlled way in exact arithmetic. For a matrix V₀ of selected eigenvectors with positive eigenvalues, use tests ΩV₀ and observations YV₀. Their smaller Gram matrix is exactly the retained diagonal block. This construction still gives an ordered approximation because it is Nyström on a smaller test space. It guarantees agreement on the selected combinations only. An arbitrary correction to the entries of an inverse need not retain that interpretation.
+
+In practice one should distinguish this exact deletion argument from a backward error analysis. If the stored Y and the computed Gram matrix are inconsistent products, the factorization N = SPS may no longer hold for the original A. A check of the smallest eigenvalue of the computed N cannot by itself certify positivity of A−N.
+
+## Agreement on sampled columns
+
+Because PB = B we have NΩ = AΩ. In fact N is the smallest positive semidefinite matrix that agrees on these columns. To see this let M be another such matrix. It gives the same Y and G, so applying the same construction to M gives the same N. By the positive order argument N ≤ M. Thus the data force exactly N as a lower bound on all completions. No corresponding finite upper bound need follow on directions orthogonal to the tests.
+
+In a two by two example select the first coordinate. Let the observed first column be (a,b) with a positive. The completed second diagonal entry is b²/a. A symmetric completion with entry c is positive semidefinite exactly when ac ≥ b² by completing the square in its quadratic form. The difference from N is concentrated in this entry.
+
+**Exercise 39.2 · An interval of completions.** The first column is (4,6). If a positive semidefinite completion has trace at most seventeen, determine every allowed second diagonal value. What if the trace bound is removed?
+
+**Solution.** The determinant constraint gives c ≥ 9 and the trace bound gives c ≤ 13. Every real c in this interval works. Without an upper bound the ray beginning at nine is allowed. The integer calculation identifies the integral members of the same interval.
+-/
+
+theorem rfCompletion (c : Int) :
+    4*c ≥ 6^2 ∧ 4+c ≤ 17 ↔ 9 ≤ c ∧ c ≤ 13 := by
+  omega
+
+/-!
+
+**Lemma 39.3 · Zero pivot.** A positive semidefinite two by two matrix with zero first diagonal must have zero off-diagonal entry. Verify the determinant implication for integer entries.
+
+**Proof.** The determinant is minus the squared off-diagonal entry. Its nonnegativity forces the square to vanish. In general each row of a positive semidefinite matrix with zero diagonal entry vanishes by this argument on every principal pair.
+-/
+
+theorem rfZeroPivot (b c : Int) (h : 0*c-b*b ≥ 0) : b = 0 := by
+  have he : b*b = 0 := by
+    have hs : 0 ≤ b*b := by
+      by_cases e : 0 ≤ b
+      · exact Int.mul_nonneg e e
+      · have u : 0 ≤ -b := by omega
+        simpa only [Int.neg_mul_neg] using Int.mul_nonneg u u
+    rw [Int.zero_mul] at h
+    omega
+  exact (Int.mul_eq_zero.mp he).elim id id
+
+/-!
+
+**Exercise 39.4 · A redundant query.** For the matrix with first column (4,6) and second diagonal thirteen, compare the Nyström answer from querying the first coordinate once with that from querying it twice. Why would using an ordinary inverse in the second calculation fail?
+
+**Solution.** The two test blocks generate the same range after applying S, so both approximations have second diagonal nine. The repeated test gives a Gram matrix with all entries four, whose determinant vanishes. The projector proof avoids any assumption of independent columns.
+-/
+
+theorem rfDuplicate :
+    (4*4-4*4 : Int) = 0 ∧ 4*9 = 6^2 ∧ 4*13 > 6^2 := by
+  decide
+
+/-!
+# 40. A fixed rank trace guarantee
+
+With a fixed memory budget one may take more than k probes, build N of rank up to ℓ and then keep only its largest k eigenpairs. Denote that truncation by Nₖ. Does it make sense to use one-block Nyström sampling for this purpose when the best rank k comparator is expressed in the eigenvalues of A itself?
+
+## Convert the order into an exact loss
+
+The trace norm of a matrix is the sum of its singular values. For a positive semidefinite matrix this is simply its trace. Since Nₖ ≤ N ≤ A we have
+
+‖A−Nₖ‖ in trace norm = tr A − tr Nₖ.
+
+The difference between these two traces is always nonnegative. Neither commutativity nor simultaneous diagonalization is required. The same shortcut for an arbitrary pair of positive matrices could be wrong because the difference itself must be positive.
+
+Recall P projects onto the range of SΩ with S the positive square root of A. The Gram matrix of PS is S PᵀP S = N. The eigenvalues of N are precisely the squared singular values of PS. Therefore the trace norm error in the display is exactly the squared Frobenius error made by compressing S onto that range and truncating to k as in Chapter 37. Indeed the retained energy there is the sum of the first k eigenvalues of N, and the starting energy is tr A.
+
+This equality transfers the earlier Gaussian estimate. For ℓ = k+p with p ≥ 2 and a standard Gaussian test, the expected trace norm error of Nₖ is at most
+
+(1 + k/(p−1)) times the sum of eigenvalues of A after k.
+
+These eigenvalues give the optimal rank k trace norm error by the unitarily invariant norm form of the Eckart–Young–Mirsky theorem. This is a useful route to the fixed rank Nyström estimate developed by Tropp, Yurtsever, Udell and Cevher. The proof is an analysis through S. The actual sketch uses only AΩ.
+-/
+
+def rfDiscard (E kept : Nat) := E-kept
+
+/-!
+
+**Proposition 40.1 · One loss in two languages.** Let E be the total energy of S, equal to the trace of A. Suppose e plus the retained singular energy of PS equals E and the retained energy equals the trace m of Nₖ. Then e is the trace deficit of Nₖ.
+
+**Proof.** Replace the retained singular energy by the equal trace. The equality of totals implies m ≤ E. Subtraction now recovers e.
+-/
+
+theorem rfTraceBridge (E kept m e : Nat) (h : e+kept = E)
+    (g : kept = m) : rfDiscard E m = e := by
+  unfold rfDiscard
+  omega
+
+/-!
+
+**Exercise 40.2 · A trace deficit can vanish in the wrong order.** Give two positive diagonal matrices of trace six whose difference has trace norm eight. Explain which assumption in the trace argument fails.
+
+**Solution.** Use (5,1) and (1,5). Their difference has entries four and minus four, so its trace vanishes and its trace norm is eight. The matrices are incomparable in the positive order. Merely checking positivity of the output would miss this problem.
+-/
+
+theorem rfWrongOrder :
+    (5+1 : Int) = 1+5 ∧
+    (5-1 : Int).natAbs + (1-5 : Int).natAbs = 8 := by
+  decide
+
+/-!
+## A stronger certificate from side information
+
+In a stream of rank one positive updates A ← A + uuᵀ, maintain the trace of A by adding ‖u‖². At termination the eigenvalues of N are available from the small factor. The trace formula gives the realized error exactly in exact arithmetic, even if the test distribution is changed. One may choose a smaller output rank after seeing these numbers. The exact certificate does not inherit a statistical selection penalty, since it is a deterministic identity for every rank.
+
+For signed updates the trace may still be tracked linearly. The final A must be positive semidefinite for the order argument to apply. If the stream suffers cancellation, evaluating a small deficit by subtracting two nearly equal large traces can lose relative accuracy. Upper and lower intervals are safer than clipping a negative computed deficit to zero and declaring success.
+
+**Lemma 40.3 · A robust decision.** If the true trace is at most U and the retained trace at least L, then U ≤ L+b certifies that the true nonnegative deficit is at most b.
+
+**Proof.** Combine the two enclosing bounds. Only the upper endpoint of the total and the lower endpoint of the retained amount can increase the worst deficit.
+-/
+
+theorem rfTraceBox (E m U L b : Nat)
+    (h : E ≤ U) (g : L ≤ m) (j : U ≤ L+b) :
+    rfDiscard E m ≤ b := by
+  unfold rfDiscard
+  omega
+
+/-!
+
+**Exercise 40.4 · Choose rank with rounding uncertainty.** The measured total is 1000 with absolute uncertainty two. Three retained eigenvalues sum to 970 with absolute uncertainty three on the sum. A fourth is measured as eight with uncertainty one. Which ranks can be certified against a budget of thirty using just these intervals?
+
+**Solution.** At rank three the worst deficit is 1002−967 = 35. At rank four the lower retained amount rises by seven and the worst deficit falls to 28. Rank four is certified and hence every higher available rank by monotonicity. The intervals alone do not certify rank three.
+-/
+
+theorem rfTraceRounding :
+    1002-967 = 35 ∧ 30 < 1002-967 ∧
+    1002-(967+7) = 28 ∧ 1002-(967+7) ≤ 30 := by
+  decide
+
+/-!
+# 41. A shifted solve with a positive sketch
+
+Consider the system (A+λI)x = b with λ positive and A positive semidefinite. A small trace error is sufficient for a useful preconditioner, yet the system can be easy to precondition even when that error is large. The reason is that convergence can depend on the largest unmodeled direction alone.
+
+## Read a spectrum through two quadratic forms
+
+Let N be the Nyström matrix or a spectral truncation of it. Put M = N+λI. For every nonzero vector x consider the quotient
+
+xᵀ(A+λI)x / xᵀMx = 1 + xᵀ(A−N)x / xᵀMx.
+
+The numerator in the second term is nonnegative and at most e‖x‖² if e bounds the spectral residual. The denominator is at least λ‖x‖². Substituting x = M raised to minus one half applied to a free vector shows that every eigenvalue of the symmetrically preconditioned system lies in the interval from one to 1+e/λ. Thus its spectral condition number is at most 1+e/λ. This estimate is deterministic. It does not require the eigenvectors of A and N to coincide. Positive order was essential for the lower endpoint.
+
+The simple M here illustrates the mechanism behind randomized Nyström preconditioning. Frangella, Tropp and Udell also analyze a rescaled complement and give effective-dimension estimates for their algorithm. Those guarantees concern the specific preconditioner and sample sizes in their work. Our bound assumes a residual estimate e, which must be obtained separately.
+-/
+
+def rfQuotNum (m e : Nat) := m+e
+
+/-!
+
+**Theorem 41.1 · A cleared quotient bound.** Let m be the denominator and a the residual quadratic form. If m ≥ λt and a ≤ et for a common squared length t, then λ(m+a) ≤ (λ+e)m.
+
+**Proof.** Multiply the residual comparison by λ and commute e across the resulting product. The lower comparison for m then gives λa ≤ em. Add the common term λm. Positive λ and m are needed to return to quotients.
+-/
+
+theorem rfShifted (m a l t e : Nat) (h : l*t ≤ m)
+    (g : a ≤ e*t) : l*rfQuotNum m a ≤ (l+e)*m := by
+  unfold rfQuotNum
+  rw [Nat.mul_add,Nat.add_mul]
+  apply Nat.add_le_add_left
+  calc
+    _ ≤ l*(e*t) := Nat.mul_le_mul_left _ g
+    _ = e*(l*t) := by ac_rfl
+    _ ≤ _ := Nat.mul_le_mul_left _ h
+
+/-!
+## Apply the inverse cheaply
+
+Suppose the retained decomposition is N = UΛUᵀ with U orthonormal of width r. Split the right hand side into its component along U and its perpendicular part. The former is scaled in coordinates by the reciprocals of Λᵢ+λ. The latter is scaled uniformly by 1/λ. This needs two products with U or Uᵀ and a diagonal operation. The subtraction to form the perpendicular component can be delicate if the right hand side lies almost entirely in the retained subspace.
+
+The preconditioned conjugate gradient method uses this inverse operation and products with A+λI. For an exact symmetric positive definite system with spectral condition number κ, the classical polynomial argument bounds the energy norm error after j iterations by twice the initial error times the j-th power of (√κ−1)/(√κ+1). One way to see the factor is to normalize the Chebyshev polynomial of Chapter 36 on the eigenvalue interval to equal one at zero. Conjugate gradients minimizes the energy norm over the corresponding affine Krylov space, so it can do at least as well as that polynomial. At κ = 1 the system is scalar after symmetric preconditioning and one step suffices.
+
+**Exercise 41.2 · A convergence certificate.** Let e ≤ 3λ and λ positive. Show that the energy error bound after seven steps is less than one thousandth of the initial norm.
+
+**Solution.** The condition number is at most four. The ratio involving its square root is increasing and at most one third. Compare two divided by three to the seventh power with one thousandth by clearing denominators.
+-/
+
+theorem rfSevenSteps (e l : Nat) (h : e ≤ 3*l) :
+    l+e ≤ 4*l ∧ 2*1000 < (3 : Nat)^7 := by
+  constructor
+  · omega
+  · decide
+
+/-!
+
+**Lemma 41.3 · The tail can be large in trace.** For m equal omitted eigenvalues λ, the trace certificate would give condition bound 1+m, while the spectral certificate gives two for m positive and λ positive.
+
+**Proof.** The residual is diagonal in the eigenbasis in this example. The trace sums all m entries. The spectral norm picks one. Substitute these values and multiply through by the shift.
+-/
+
+theorem rfFlatShift (m l : Nat) :
+    l+m*l = (1+m)*l ∧ l+l = 2*l := by
+  rw [Nat.add_mul,Nat.one_mul]
+  omega
+
+/-!
+
+**Exercise 41.4 · A failure of a one-sided test.** Let A be zero and choose a candidate N diagonal with entries nine and zero. Take λ equal to one. Compute the preconditioned eigenvalues. What would go wrong with testing only the largest eigenvalue of A−N against zero?
+
+**Solution.** The two quotients on the coordinate axes are one tenth and one. The condition number is ten. The largest eigenvalue of A−N is zero, yet the lower comparison with one fails. N is positive but exceeds A. A valid Nyström approximation of this A must be zero.
+-/
+
+theorem rfOverestimate :
+    max (-9 : Int) 0 = 0 ∧ (9+1 : Nat) = 10*(0+1) ∧
+    (1 : Nat) < 9+1 := by
+  decide
+
+/-!
+# 42. Recovering coefficients in one pass
+
+A matrix arrives as a sum of updates and cannot be reread. Maintaining Y = AΩ is easy by linearity. At the end one can extract Q, but by then the rows of A needed for QᵀA are gone. One answer is to maintain a second sketch whose job is to recover coordinates in whatever basis the first sketch eventually chooses.
+
+## A conditional regression
+
+Independently of Ω take an s by n matrix Ψ of standard normal entries and maintain W = ΨA alongside Y. Let Q have r columns and suppose s ≥ r+2. Once Q is fixed form the small tall matrix H = ΨQ and compute the least squares coefficient estimate
+
+C = H† W.
+
+Orthogonal conditioning makes H a standard Gaussian matrix given the first sketch. This is where independence enters. Writing E = (I−QQᵀ)A and B = QᵀA gives C = B + H†ΨE almost surely. Complete Q to an orthogonal matrix with additional columns J and write E = JD. Given Q and the fixed input, K = ΨJ is standard Gaussian and independent of H. Therefore
+
+C−B = H†KD.
+
+For fixed H and D the expected squared Frobenius energy of this expression over K equals the product of the squared Frobenius norms of H† and D. Expand each entry, square and use the covariance of K to remove all but matching indices. Chapter 33 applied to Hᵀ gives the remaining expectation r/(s−r−1). Orthogonality of the projection residual and the coefficient error now gives the identity
+
+expected squared Frobenius error of QC given Q = (1+r/(s−r−1)) times the squared Frobenius error of QQᵀA.
+
+The formula includes the r zero case if s ≥ 2. If Q fills the ambient space the residual vanishes identically. This version of two-sketch reconstruction is studied by Tropp, Yurtsever, Udell and Cevher.
+-/
+
+def rfExtra (s r : Nat) := s-r-1
+
+/-!
+
+**Lemma 42.1 · A useful cancellation.** The numerator of the coefficient inflation factor over the denominator s−r−1 equals s−1 for every admissible r.
+
+**Proof.** Add r to s−r−1. The hypothesis s ≥ r+2 guarantees that the remaining denominator is at least one and both subtractions are exact.
+-/
+
+theorem rfFactor (s r : Nat) (h : r+2 ≤ s) :
+    rfExtra s r + r = s-1 ∧ 0 < rfExtra s r := by
+  unfold rfExtra
+  omega
+
+/-!
+## Why an unbiased coefficient can still cost accuracy
+
+Conditional on Q and H, the coordinate error H†KD has mean zero because every entry is linear in centered independent K. Its squared length is positive on average whenever E is nonzero and r is positive. Thus an unbiased recovery of B need not inherit the projection error exactly. Averaging independent recovered coefficients from several core sketches can reduce this part of the error if all use the same basis. If a total of s probe rows is available, stacking them before solving instead gives one regression with the smaller reciprocal-moment factor.
+
+For example, let r be ten and divide 64 probes into two independent batches of 32. Averaging the recovered coefficients halves the extra factor 10/21 to 5/21, since the two centered errors are independent conditional on Q. One regression on all rows gives the smaller extra factor 10/53. Both procedures are unbiased under the model. They correspond to different treatments of the random conditioning in the two small systems.
+
+## Two budgets compete
+
+Fix a Gaussian first block of width ℓ = k+p with p ≥ 2. Provided s ≥ ℓ+2, the conditional coefficient factor is at most (s−1)/(s−ℓ−1), because the actual r can be smaller than ℓ. Average over the first sketch and use Chapter 33. The resulting estimate for the untruncated output relative to the squared rank k Frobenius tail is
+
+(1 + ℓ/(s−ℓ−1)) (1 + k/(ℓ−k−1)).
+
+For fixed s, increasing ℓ improves the range factor but can ruin coefficient recovery. Storing the two sketches costs nℓ + sd entries before workspaces, so even the natural constraint can depend strongly on aspect ratio. A rank k truncation of QC requires additional care since C differs from the exact B.
+
+**Proposition 42.2 · Uniform control over random rank.** Suppose r ≤ ℓ and ℓ+2 ≤ s. For every nonnegative target numerator t the comparison t/(s−r−1) ≤ t/(s−ℓ−1) follows by clearing the two positive denominators.
+
+**Proof.** The denominator for r is no smaller. Multiply this ordering by t and check the two denominators are positive. Applying it with t equal to s−1 gives the announced conditional comparison.
+-/
+
+theorem rfRankMonotone (r l s t : Nat)
+    (a : r ≤ l) (b : l+2 ≤ s) :
+    0 < rfExtra s l ∧ t*rfExtra s l ≤ t*rfExtra s r := by
+  unfold rfExtra
+  constructor
+  · omega
+  · exact Nat.mul_le_mul_left _ (by omega)
+
+/-!
+
+**Exercise 42.3 · Allocate a square budget.** For k = 8 and ℓ+s = 64, compare ℓ equal to 12, 16 and 24 using the displayed product estimate. Which candidate wins?
+
+**Solution.** The three estimates are 51 times 11 divided by 39 times 3, then 47 times 15 divided by 31 times 7, then 39 times 23 divided by 15 times 15. Cross multiplication gives the smallest of these at sixteen. This compares three choices for the bound. It does not assert a universal optimum for realized errors.
+-/
+
+theorem rfAllocation :
+    47*15*(39*3) < 51*11*(31*7) ∧
+    47*15*(15*15) < 39*23*(31*7) := by
+  decide
+
+/-!
+
+**Exercise 42.4 · A reused observation can be blind.** Let a row measurement select the second coordinate of a two-dimensional vector and suppose the chosen basis consists of the first coordinate vector. Show that this measurement cannot recover its coefficient, even for an exactly represented vector.
+
+**Solution.** The measured basis column is zero. Any two multiples of the first coordinate vector produce the same observation. This is the deterministic failure that full column rank of H rules out. For a fixed realized measurement, choosing the basis adaptively inside its kernel defeats it.
+-/
+
+theorem rfBlind :
+    let observe := fun p : Int × Int => p.2
+    ∀ a b : Int, a ≠ b →
+      observe (a,0) = observe (b,0) ∧
+      ((a,0) : Int × Int) ≠ (b,0) := by
+  intro observe a b h
+  exact ⟨rfl,fun e => h (congrArg Prod.fst e)⟩
+
+/-!
+# 43. Two subspaces and a streaming core
+
+Sometimes the feature dimension is also enormous. The coefficient sketch W of Chapter 42 has d columns. If we already maintain an estimate of the row space, we can use it to compress the reconstruction problem itself. This changes the error decomposition. It also requires fresh randomness beyond the two range sketches.
+
+## Four blocks in fixed coordinates
+
+Let Q of size n by r and V of size d by t have orthonormal columns selected by range sketches of A and Aᵀ respectively. Complete them to orthogonal matrices using J and K. In the corresponding coordinates write the blocks of A as
+
+B = QᵀAV,    C = QᵀAK,    D = JᵀAV,    E = JᵀAK.
+
+An approximation QXVᵀ with a small core X changes only B. Its squared Frobenius residual is the sum of the energies of C,D,E and B−X. The two one-sided projection errors together count C and D once and E twice. Thus their sum is a valid upper bound on the squared error with exact core B. Neither one-sided error alone controls all missing blocks.
+
+Independently of both range sketches, choose standard Gaussian matrices Φ of size a by n and Ψ of size b by d, also independent of each other. Maintain the small core sketch Z = ΦAΨᵀ. Write H = ΦQ, G = ΨV. Once the bases are available, compute X = H†Z(G†)ᵀ. Suppose a ≥ r+2 and b ≥ t+2. With probability one both tall matrices have full column rank. Expanding all four blocks gives
+
+X−B = L D + C Rᵀ + L E Rᵀ,
+
+where L = H†ΦJ and R = G†ΨK. Even perfect left and right basis identification need not give a perfect core if the target has a tail in either direction.
+-/
+
+def rfBlockLoss (c d e : Nat) := c+d+e
+
+/-!
+
+**Lemma 43.1 · Which block is counted twice?** The sum of the two one-sided omitted energies exceeds the ideal two-sided residual by exactly the energy of the block outside both spaces.
+
+**Proof.** The left omission contains D,E while the right omission contains C,E. Add the two pairs and regroup. Zero values permit equality in the bound by their sum.
+-/
+
+theorem rfBothSides (c d e : Nat) :
+    (d+e)+(c+e) = rfBlockLoss c d e + e := by
+  unfold rfBlockLoss
+  omega
+
+/-!
+## Average the core
+
+Condition on the input and the two bases. The random matrices L and R are independent and centered. Each one satisfies the second moment formula of Chapter 42 for a fixed matrix on its right, with factors α = r/(a−r−1) and β = t/(b−t−1). Cross terms in the squared error vanish. For the product term paired with LD, condition on L and average R. For its pairing with CRᵀ, condition on R and average L. Independence also makes the first two terms orthogonal in expectation. Finite second moments justify these inner products by Cauchy–Schwarz.
+
+Successive conditioning gives the energy of the last term as αβ times the energy of E. If c,d,e denote the squared Frobenius energies of C,D,E, the expected total squared residual is therefore
+
+(1+β)c + (1+α)d + (1+αβ)e.
+
+In particular, taking a ≥ 2r+1 and b ≥ 2t+1 along with the earlier moment conditions guarantees at most twice the exact-core error. The two outer subspaces may depend on one another. They must be independent of the core probes for this proof. The construction is related to the streaming sketch of Tropp, Yurtsever, Udell and Cevher.
+
+**Proposition 43.2 · A safe core size.** Suppose each second moment factor is at most one. Write them as x/u and y/v with positive denominators. After clearing uv, the expected extra core error is at most the exact-core error.
+
+**Proof.** The three extra terms after clearing have coefficients uy, xv and xy. Each is bounded by uv. Multiply these comparisons by the nonnegative energies and add.
+-/
+
+theorem rfCore (x y u v c d e : Nat) (h : x ≤ u) (g : y ≤ v) :
+    u*y*c+x*v*d+x*y*e ≤ u*v*rfBlockLoss c d e := by
+  unfold rfBlockLoss
+  rw [Nat.mul_add, Nat.mul_add]
+  exact Nat.add_le_add
+    (Nat.add_le_add
+      (Nat.mul_le_mul_right c (Nat.mul_le_mul_left u g))
+      (Nat.mul_le_mul_right d (Nat.mul_le_mul_right v h)))
+    (Nat.mul_le_mul_right e (Nat.mul_le_mul h g))
+
+/-!
+## Linearity in a distributed stream
+
+Suppose data arrive as rank one updates uvᵀ. Updating the core sketch adds the outer product of Φu with Ψv. The physical update need never be stored as an n by d array. If two workers see additive portions of the same matrix and use the same test maps and global coordinates, add corresponding sketches before choosing bases. Independently chosen local bases have arbitrary coordinates and cannot generally be added as if they were sketches.
+
+Mean subtraction is also a rank one update. For n rows use the all-ones vector as the left factor and the final mean as the right factor, with a minus sign. After maintaining the column totals and row count, adjust every sketch by its response to this single outer product. This removes the global mean even if local batches had very different means. Random maps indexed by row need a common indexing rule on all workers.
+
+**Exercise 43.3 · Center without division.** A linear measurement gives value z on the raw data and u on the outer product of the all-ones vector with the sum of the rows. If z₁,z₂ and u₁,u₂ are additive contributions, show how to form the measurement of n times the centered matrix.
+
+**Solution.** It is nz−u. Use the same global n on both raw contributions and subtract the two local correction measurements. This yields n times the desired result even over integer arithmetic, provided the underlying measurement is integral.
+-/
+
+theorem rfMergedCenter (n x y u v : Int) :
+    n*(x+y)-(u+v) = (n*x-u)+(n*y-v) := by
+  rw [Int.mul_add]
+  omega
+
+/-!
+
+**Exercise 43.4 · A mixed term matters.** Suppose both factors α and β equal two and the entire omitted energy lies in E. Compare the expected squared error factor against the ideal core with the factor one would obtain by considering only the LD and CRᵀ terms.
+
+**Solution.** The first two terms vanish, so ignoring the mixed term predicts exact core recovery. The true factor is 1+αβ = 5. Wide sketches on just one side can partly compensate for a small sample on the other in this particular block. Such compensation does not hold for C and D separately.
+-/
+
+theorem rfCoupled (e : Nat) (h : 0 < e) :
+    (1+2*2)*e = 5*e ∧ e < (1+2*2)*e := by
+  omega
+
+/-!
+# 44. Measure a residual with fresh randomness
+
+The reconstruction is ready. Computing a full residual could cost as much as the data movement the algorithm was meant to avoid. We will estimate two different quantities by independent probes. The spectral test gives a one-sided certificate. The Frobenius test gives an unbiased scalar estimate whose precision reflects the spectrum of the error.
+
+**Figure 44 · Separate randomness.** Validation uses a fresh test block after a subspace has been selected. A probe in the selected space may hide every omitted direction.
+
+## An upper bound from a small-ball event
+
+Let E denote a fixed n by d error matrix of spectral norm s. Choose a unit right singular vector v for s when s is nonzero. For a standard Gaussian vector g in d dimensions, ‖Eg‖ ≥ s times the absolute value of vᵀg. The scalar vᵀg is standard normal. Its probability of lying between −t and t is at most t times √(2/π), since its density is everywhere at most the density at zero.
+
+Take m independent probes and let M be the largest observed length ‖Eg‖. For any α > 1, the event
+
+s > α √(2/π) M
+
+requires every corresponding absolute normal to be smaller than √(π/2)/α. Its probability is at most α raised to −m. For s zero the inequality cannot occur. This is the Gaussian residual test used in randomized range finding by Halko, Martinsson and Tropp. It is an upper confidence bound on s. The observations need not be estimates concentrated around s. Indeed high residual stable rank can make them much larger than s.
+
+For a randomized reconstruction choose the validation probes independently of all variables used to construct it. Conditional on those variables the residual is fixed and the proof applies. One can precompute Ag for each probe while the data stream passes and then subtract Xg for the candidate X. Such a probe remains fresh only if no selection decision about X used its value.
+-/
+
+def rfMisses (α m : Nat) := α^m
+
+/-!
+
+**Lemma 44.1 · An integer budget for the maximum test.** With α equal to ten and three independent probes, the miss probability bound is one in a thousand. Doubling the number of independent probes squares the bound.
+
+**Proof.** The exponent counts independent small-ball events. Apply the exponent addition identity to the reciprocal probability denominators. This arithmetic presumes independence has already supplied the product estimate.
+-/
+
+theorem rfMissBudget (a m : Nat) :
+    rfMisses 10 3 = 1000 ∧
+    rfMisses a (m+m) = rfMisses a m * rfMisses a m := by
+  exact ⟨by decide,Nat.pow_add _ _ _⟩
+
+/-!
+## Why reuse can invalidate the bound
+
+Suppose A is the identity in dimension d and the candidate X is the orthogonal projector onto the span of the m validation vectors, with m smaller than d. Every observed residual is zero. Yet I−X has spectral norm one because the orthogonal complement is nonempty. Conditioning on the candidate has removed precisely the distributional fact needed in the proof. An analogous danger occurs when a basis is extended using the residual of a vector and then tested on that same vector.
+
+-/
+
+def rfOutside (p : Int × Int) := ((0 : Int),p.2)
+
+/-!
+
+**Exercise 44.2 · A two-coordinate warning.** Let an observation use just the first coordinate vector. Give a projection that passes the observation perfectly and fails on the second coordinate vector. Verify that its residual is idempotent on every integer pair.
+
+**Solution.** Keep the first coordinate and erase the second. The residual keeps only the second coordinate, so applying it twice does the same thing as applying it once. Its spectral norm is one. This finite calculation illustrates the complement in the previous construction.
+-/
+
+theorem rfUnseen (p : Int × Int) :
+    rfOutside (1,0) = (0,0) ∧ rfOutside (0,1) = (0,1) ∧
+    rfOutside (rfOutside p) = rfOutside p := by
+  exact ⟨rfl,rfl,rfl⟩
+
+/-!
+## A different target
+
+For Frobenius energy average the squared lengths instead of taking the largest length. In singular coordinates each value ‖Eg‖² is a sum of independent squared standard normals weighted by the squared singular values of E. Its expectation is F, the squared Frobenius norm. A squared standard normal has variance two, since integration by parts against the Gaussian density gives fourth moment three. Thus the variance of the average over m probes is
+
+2 times the sum of fourth powers of singular values divided by m.
+
+For nonzero E define r₂ = F² divided by that sum of fourth powers. Relative variance is 2/(mr₂). This effective count ranges from one to the rank by nonnegativity and Cauchy–Schwarz. A rank one error is the worst case. A flat error over many independent directions is comparatively easy to measure in Frobenius norm. This behavior is nearly the reverse of the problem encountered in spectral validation.
+
+**Proposition 44.3 · Equal weights reduce relative variance.** For r equal nonzero squared singular values a, the effective count is r. Verify the identity after clearing the sum of their squares.
+
+**Proof.** The total F is ra and the fourth-power sum is ra². Multiply the latter by r and commute the two inner factors. The quotient itself requires r and a positive.
+-/
+
+theorem rfEffective (r a : Nat) :
+    (r*a)*(r*a) = r*(r*(a*a)) := by
+  ac_rfl
+
+/-!
+
+**Exercise 44.4 · A variance budget.** For r₂ at least ten, how many probes suffice by Chebyshev's inequality to make a relative error of at least one fifth have probability at most one tenth? Give the least count justified by this particular comparison.
+
+**Solution.** The bound is at most 2 times 25 divided by 10m. Requiring this at most one tenth gives m at least fifty. The estimate is conservative and depends on a lower bound for the effective count. With only the universal bound one, it would require five hundred.
+-/
+
+theorem rfVarianceBudget (m : Nat) :
+    2*25*10 ≤ 10*m ↔ 50 ≤ m := by
+  omega
+
+/-!
+# 45. Stopping on evidence
+
+A program grows a basis by eight columns whenever a validation test fails. It records the first rank at which a tolerance appears to be met. A probability statement for a single fixed approximation does not immediately certify the recorded rank. We need to identify which choices were allowed to depend on each observation.
+
+## A finite menu
+
+Generate an ordered list of J approximations independently of the validation probes. The list can itself be random. For example fix a random sequence of training blocks, compute nested bases and regard the entire sequence of possible outputs as determined before any test, even if the program stops generating them after the first acceptance. Conditional on this sequence, Chapter 44 gives a miss probability at most α raised to −m for each output. By the union bound the probability of any invalid upper certificate is at most J times that number.
+
+The same probes can be evaluated on this whole list. The failure events need not be independent across candidates. On the simultaneous success event the program can choose any index based on the observed values. In particular if it returns the first candidate whose upper bound is at most τ, the returned error is at most τ. If it reaches the end without accepting, the correct report is that no candidate was certified. It would be unjustified to claim none of the true errors met the tolerance.
+-/
+
+def rfCap (events : List Nat) := rfEnergy events
+
+/-!
+
+**Proposition 45.1 · Simultaneous budget.** If each candidate has a miss allowance at most a in units of a common probability denominator, the sum of the allowances is at most the number of candidates times a.
+
+**Proof.** Start with zero for an empty list. On adjoining an event add at most a to the earlier bound. The probabilistic union estimate uses this sum even when the candidates share probes.
+-/
+
+theorem rfMenu (events : List Nat) (a : Nat)
+    (h : ∀ x ∈ events, x ≤ a) :
+    rfCap events ≤ events.length*a := by
+  unfold rfCap
+  induction events with
+  | nil => simp [rfEnergy]
+  | cons x xs ih =>
+    have hx := h x (by simp)
+    have ht := ih (by
+      intro y hy
+      exact h y (by simp [hy]))
+    rw [rfEnergy,List.length_cons,Nat.add_mul,Nat.one_mul]
+    omega
+
+/-!
+## A genuinely adaptive sequence
+
+Suppose the program uses the failed test directions to improve the next basis. The earlier fixed menu may no longer exist independently of the probes. At round j, starting at one, let the entire past determine the next candidate. Obtain a new independent batch, with enough vectors that its conditional miss probability is at most δ divided by two raised to j. The event that round j is reached is part of the past. Averaging the conditional estimate multiplied by this event indicator bounds the probability of a miss at that round by its allowance. Summing the geometric series controls the probability of any miss by δ even without a fixed horizon.
+
+A stream can supply independent reserved probes ahead of time up to a finite resource limit. The controller must keep future probe responses hidden from every current decision. After the reserve is exhausted, obtaining new probes may require another pass or an explicit failure report. Replacing hidden reserve by the unused columns of a factor that was already inspected does not establish independence.
+
+**Lemma 45.2 · Spending half the remainder.** In integer units choose a starting budget and let a round consume at most half of what is left. Define the next remainder by subtraction. Then accumulated spending plus the remainder stays equal to the initial amount and the next allowance fits.
+
+**Proof.** Twice the expenditure is at most the old remainder, so the old remainder minus that expenditure is at least the expenditure. There is no truncation in the subtraction. Add the same amount to the accumulated spending that was subtracted from the remainder.
+-/
+
+theorem rfReserve (total spent left take : Nat)
+    (e : spent+left = total) (h : 2*take ≤ left) :
+    spent+take+(left-take) = total ∧ take ≤ left-take := by
+  omega
+
+/-!
+
+**Exercise 45.3 · A fixed menu with a shared batch.** Budget a miss probability of at most one in ten thousand over 32 preselected candidates with α equal to ten. Find the smallest certified common batch size.
+
+**Solution.** We need ten raised to m at least 320000. Five probes give only 100000 and six give a million. The same six stored response vectors suffice for all the candidates because their joint selection did not use validation data.
+-/
+
+theorem rfSharedBatch :
+    10^5 < 32*10000 ∧ 32*10000 ≤ 10^6 := by
+  decide
+
+/-!
+## A ledger with two risks
+
+In a complete implementation there may be two distinct confidence statements. A sampling theorem can say that a basis of a certain size attains tolerance with probability at least 1−δ₁. A validation theorem can say that every reported upper bound is valid with probability at least 1−δ₂. Their simultaneous event has probability at least 1−δ₁−δ₂ without any extra independence. Even on that event a successful basis can fail a conservative validation test. A probability bound on returning a certificate requires control of how far the estimated upper bound may exceed the true norm.
+
+Consider residuals whose nonzero singular values are all one. In a large rank r the squared norm of a response has mean r and variance 2r. Chebyshev gives probability at most 8/r that this squared length is below r/2. Thus the maximum test often reports a scale growing as the square root of r although the true spectral norm is one. A rule that stops on a threshold slightly above one can reject many accurate high rank residuals. This observation follows from the same variance formula that made such residuals easy for energy estimation.
+
+## A final design problem
+
+For a matrix of observations, three common tolerances answer different requests. A scientist may care about total unexplained energy. A solver may care about the spectral error relative to a positive shift. A downstream estimator may need angles between subspaces. No fixed number of probes gives an angular guarantee without additional gap information. In the positive streaming case an exact trace deficit may settle the energy question and even give a conservative bound on the spectral question. The arithmetic of Chapter 41 converts that bound into a condition estimate. A very large difference between the trace and spectral estimates can justify investing in a separate spectral test.
+
+**Exercise 45.4 · A conservative stopping rule.** A positive residual has trace bounded above by twelve, and a solver uses a shift of two. A fresh spectral test supplies an upper bound five on an event of the stated confidence. Compare the two upper bounds on condition number. May the solver certify a target of four on that event?
+
+**Solution.** The trace alone gives at most seven. The spectral test gives at most seven halves, which meets the target. This conclusion assumes the positive order and the fresh-test protocol. If the spectral test fails to certify, the deterministic trace estimate remains available.
+-/
+
+theorem rfCertifiedShift :
+    2+12 = 7*2 ∧ 2+5 < 4*2 ∧ 2+12 > 4*2 := by
+  decide
+
+/-!
+The quadratic measurement gᵀEᵀEg in Chapter 44 is the squared length of an error response and has mean tr(EᵀE). Many problems give direct access to a symmetric matrix by products, with its trace itself the objective. The distinction between an estimator, a confidence bound and a stopping rule will follow us into that setting.
+-/
+
+/-!
+# 46. A trace from a quadratic form
+
+Suppose a symmetric matrix A is available only as a function sending v to Av. Querying every coordinate vector reveals every diagonal entry and hence the trace. It costs n products. Can one product measure something about all the diagonal entries simultaneously?
+
+**Figure 46 · A sign census.** Two sign pairs point along each diagonal of the square. For a symmetric plane matrix, opposite probes return the same measurement.
+
+## Isotropy is the essential identity
+
+Draw a random column z with second moment E zzᵀ equal to the identity. This is the sense of isotropy used here. In particular the second moments exist. The scalar zᵀAz is the trace of Azzᵀ. Linearity of expectation gives E zᵀAz = tr A. The argument needs no independence between coordinates beyond the moment identity. The distribution must have that identity conditional on A if A itself is random. Sampling z first and then designing A around it invalidates the step.
+
+With independent signs, each equally likely to be one or minus one, every diagonal term is measured exactly. Each off-diagonal term has expectation zero. In dimension two a symmetric matrix with diagonal a,d and off-diagonal b gives a+d+2b when the signs agree and a+d−2b when they disagree. Averaging over the four probes produces the trace even if A has a negative eigenvalue.
+-/
+
+def trProbe (a b d x y : Int) :=
+  a*x*x + b*x*y + b*y*x + d*y*y
+
+/-!
+
+**Theorem 46.1 · An unbiased square.** For an arbitrary integral symmetric two by two matrix, the sum of the four sign measurements equals four times the trace.
+
+**Proof.** The two agreeing probes give the same measurement. The disagreeing probes reverse the sign of both mixed terms. The diagonal terms survive all four choices. This checks the exact average after clearing its denominator.
+-/
+
+theorem trFour (a b d : Int) :
+    trProbe a b d 1 1 + trProbe a b d 1 (-1) +
+    trProbe a b d (-1) 1 + trProbe a b d (-1) (-1) =
+      4*(a+d) := by
+  simp [trProbe]
+  <;> omega
+
+/-!
+## Isotropy without independent signs
+
+Another possibility is to select a coordinate uniformly and scale its basis vector by the square root of n. The measurement is n times the corresponding diagonal entry. It is exact on constant diagonals. On a single nonzero diagonal entry most observations are zero. The expected value is still exact. A claim about the mean has left the question of reliability open.
+
+**Exercise 46.2 · The two samplers trade places.** Compare the sign and coordinate estimators on the two matrices with diagonal pairs (2,0) and (1,1), with respective off-diagonal entries zero and one. Which is exact in each case?
+
+**Solution.** On the first matrix signs always give two, while the coordinate measurements are four and zero. On the second matrix the coordinate estimator always gives two. The sign measurements are four and zero, each half the time. The two matrices have eigenvalues two and zero, so even the entire spectrum does not determine the relative merits of these samplers.
+-/
+
+theorem trTrade :
+    trProbe 2 0 0 1 1 = 2 ∧ trProbe 2 0 0 1 (-1) = 2 ∧
+    trProbe 1 1 1 1 1 = 4 ∧ trProbe 1 1 1 1 (-1) = 0 ∧
+    (2*2,2*0) ≠ (2*1,2*1) := by
+  decide
+
+/-!
+## An adversarial choice
+
+For an observed n-dimensional sign vector z let P be zzᵀ divided by n. This is the orthogonal projector onto its span. The matrix I−P has trace n−1 and annihilates z. Testing this matrix with the original z gives zero every time. Drawing another independent sign restores conditional unbiasedness. This example will reappear as a failed stopping rule.
+
+**Lemma 46.3 · A blind probe.** Take the two-dimensional sign vector (1,1). The integer matrix equal to twice the complementary projector gives a zero measurement on that vector and four on the orthogonal sign vector.
+
+**Proof.** Its diagonal is (1,1) and its off-diagonal is −1. The equal-sign contribution cancels both diagonal entries. The other mixed sign adds two. The ordinary trace is two.
+-/
+
+theorem trBlind :
+    trProbe 1 (-1) 1 1 1 = 0 ∧
+    trProbe 1 (-1) 1 1 (-1) = 4 := by
+  decide
+
+/-!
+
+**Exercise 46.4 · A nonsymmetric input.** Which portion of a real square matrix is visible in a quadratic measurement? Explain why estimating the trace of a nonsymmetric matrix is still possible.
+
+**Solution.** A scalar is equal to its transpose. Thus zᵀAz equals zᵀAᵀz and hence the measurement of the symmetric part. A skew-symmetric matrix has zero diagonal and contributes zero. The trace of the symmetric part is the original trace. In a plane the mixed terms of the skew part cancel for every pair of coordinates.
+-/
+
+theorem trSkew (b x y : Int) : b*x*y - b*y*x = 0 := by
+  rw [Int.mul_assoc,Int.mul_assoc,Int.mul_comm x y]
+  omega
+
+/-!
+# 47. The price of an off-diagonal entry
+
+Write T for the sign measurement on a real symmetric A. Subtract the trace. The error is twice the sum over unordered index pairs i smaller than j of the entry Aᵢⱼ multiplied by zᵢzⱼ. This is an expansion into orthogonal functions on a finite probability space.
+
+## A fourth moment without a tail bound
+
+Two different pairs may share an index. Their product still has at least one coordinate occurring an odd number of times, so its expectation is zero. The product of a pair with itself is always one. Squaring the expansion and taking expectations leaves exactly four times the sum of the squares of the strictly upper triangular entries. Equivalently
+
+Var T = 2(‖A‖²F − Σᵢ Aᵢᵢ²).
+
+Here the F suffix indicates the Frobenius norm. The identity makes no positivity assumption. Four-wise independent balanced signs suffice for this calculation because no product involves more than four different coordinates.
+
+The orthogonality can be seen without any independence language for the full sign cube. Flip one coordinate appearing with odd multiplicity. This pairs each term with another of equal magnitude and opposite sign. For the general finite averaging argument consult the accompanying Lean library.
+-/
+
+def trErr3 (a b c x y : Int) := 2*(a*x + b*y + c*x*y)
+
+/-!
+
+**Lemma 47.1 · Three correlated characters.** On three independent signs, multiply the vector by its first sign to fix that coordinate at one. For off-diagonal entries a,b,c the four remaining errors have sum zero.
+
+**Proof.** The other two coordinates are again a uniform pair of signs, since every reduced pair has two preimages. The three nonconstant factors x, y and xy each have two values of each sign.
+-/
+
+theorem trThree (a b c : Int) :
+    trErr3 a b c 1 1 + trErr3 a b c 1 (-1) +
+      trErr3 a b c (-1) 1 + trErr3 a b c (-1) (-1) = 0 := by
+  simp [trErr3]
+  <;> omega
+
+/-!
+## Pairwise independence is insufficient
+
+Take independent signs x,y,z and append xyz. Every pair among the four coordinates is independent. For example, fixing x leaves yz uniform. But the product of all four is one. If the only nonzero upper entries of A are A₁₂ and A₃₄, both equal to one, the two supposedly separate characters are now identical. The trace estimate remains unbiased. Its variance doubles.
+
+**Exercise 47.2 · The cost of a missing fourth moment.** Compute the variance for this matrix under fully independent signs and under the constrained signs.
+
+**Solution.** The independent error is twice a sum of two independent signs. Its four equally likely underlying pairs give errors four, zero, zero and minus four. The mean square is eight. With the constraint the error is four times one sign and its square is always sixteen. This is exactly the missing mixed product in the second moment.
+-/
+
+theorem trFourth :
+    (4 : Int)^2 + 0^2 + 0^2 + (-4)^2 = 4*8 ∧
+    (4 : Int)^2 + (-4)^2 = 2*16 := by
+  decide
+
+/-!
+## What changes with Gaussians?
+
+For a standard normal vector, orthogonal invariance allows us to work in an eigenbasis. The measurement is a sum of independent squared standard normals weighted by the eigenvalues. A squared standard normal has mean one and variance two by its fourth moment three. Thus Gaussian variance is twice the squared Frobenius norm. Signs can improve on this in a coordinate-dependent way.
+
+For a nonzero positive semidefinite matrix, the sum of squared eigenvalues is at most the square of their sum. The difference consists of twice the sum of products of different eigenvalues. Nonnegativity is doing real work. The ratio of the trace squared to the squared Frobenius norm measures how many eigenvalues effectively contribute to the average.
+-/
+
+def trMass : List Nat → Nat
+  | [] => 0
+  | x :: xs => x*x + trMass xs
+
+/-!
+
+**Proposition 47.3 · A spectral budget.** For a finite list of nonnegative integer eigenvalue units, the sum of squares is bounded by the square of the sum.
+
+**Proof.** Add one eigenvalue to the front of the list. The square of the total rises by its square and two nonnegative cross terms. The sum of squares rises only by its square. Induct on the list.
+-/
+
+theorem trPositive (xs : List Nat) : trMass xs ≤ xs.sum*xs.sum := by
+  induction xs with
+  | nil => simp [trMass]
+  | cons a xs ih =>
+    simp only [trMass,List.sum_cons,Nat.add_mul,Nat.mul_add]
+    omega
+
+/-!
+
+**Exercise 47.4 · An ill-conditioned question.** For a symmetric matrix with zero diagonal and off-diagonal k, compare the trace and the error of a single sign measurement. Can a fixed relative tolerance express the typical uncertainty?
+
+**Solution.** The trace is zero, yet every probe gives either 2k or −2k. A relative error requirement would force exact zero. One can instead specify an absolute tolerance scaled by a known norm. Even a tiny nonzero trace near cancellation can make a relative guarantee expensive.
+-/
+
+theorem trZeroMean (k : Int) :
+    trProbe 0 k 0 1 1 = 2*k ∧ trProbe 0 k 0 1 (-1) = -2*k := by
+  simp [trProbe]
+  <;> omega
+
+/-!
+# 48. Confidence is a separate resource
+
+The mean of m independent trace probes has the same expectation as one probe. Its variance is divided by m because the centered cross terms have expectation zero. For positive semidefinite A of trace τ greater than zero, Chapter 47 and Chebyshev give a probability at most 2 divided by mε² of exceeding absolute error ετ. What happens when the requested failure probability is a millionth?
+
+## Group the probes
+
+Taking m proportional to the reciprocal failure probability is a valid but costly solution. Instead take an odd number g of independent groups. Within each group use the mean of at least 16 divided by ε² probes. Its failure probability is at most one eighth. Return the median of the group means. If this median lies outside the target interval, at least half of the groups are bad. For any fixed collection of h groups the probability all are bad is at most one eighth raised to h. Taking a union over at most two raised to g subsets and using h at least half of g bounds the total by two raised to minus g over two.
+
+The proof uses independence of whole groups. It permits the internal calculation within a group to be replaced by a different procedure with the same failure guarantee. Each group must target the same interval. If every group uses the same inaccurate random preconditioner, conditioning on that preconditioner may change the guarantee.
+-/
+
+def trGroups (k : Nat) := 2*k+1
+
+/-!
+
+**Theorem 48.1 · An integer amplification rule.** For 2k+1 groups the union estimate with k+1 bad groups is at most one divided by two raised to k. In fact the displayed comparison has fourfold slack.
+
+**Proof.** Multiplying the numerator by two raised to k and by four gives two raised to 3k+3. This equals eight raised to k+1. The arithmetic follows solely from the group failure hypothesis.
+-/
+
+theorem trAmplify (k : Nat) :
+    4 * (2^k * 2^trGroups k) = 8^(k+1) := by
+  change 2^2 * (2^k * 2^trGroups k) = (2^3)^(k+1)
+  rw [← Nat.pow_add, ← Nat.pow_add, ← Nat.pow_mul]
+  congr 1
+  unfold trGroups
+  omega
+
+/-!
+
+**Exercise 48.2 · A conservative budget.** For ε equal to one quarter choose the group size and the number of groups with k equal to twenty. Verify that the failure estimate is below one millionth.
+
+**Solution.** Each mean uses 256 probes. The forty-one groups require 10496 products in all. The factor two raised to twenty is 1048576. These counts reflect the elementary proof. They are a reason to compare a deflated estimator and to remember the exact fallback using n coordinate vectors.
+-/
+
+theorem trBudget : 16*4^2 * trGroups 20 = 10496 ∧
+    1000000 < 2^20 := by
+  decide
+
+/-!
+## A robust interval argument
+
+Suppose at most k of 2k+1 ordered observations fail an interval test. If the middle observation is too low, the first k+1 are all too low. If too high, the last k+1 are all too high. Either conclusion exceeds the budget of bad groups. This ordering argument also works when a bad response is arbitrarily far away.
+
+**Lemma 48.3 · A median of three.** Given x at most y at most z, if at least two observations are in the closed integer interval from l to u, the middle one belongs to that interval.
+
+**Proof.** In two of the three possible good pairs the middle is already included. If the extremes form the good pair, use the ordering to bound the middle from both sides.
+-/
+
+theorem trMedian (l u x y z : Int) (a : x ≤ y) (b : y ≤ z)
+    (h : (l ≤ x ∧ y ≤ u) ∨ (l ≤ y ∧ z ≤ u) ∨
+      (l ≤ x ∧ z ≤ u)) : l ≤ y ∧ y ≤ u := by
+  omega
+
+/-!
+
+**Exercise 48.4 · Repeated evidence.** Suppose all groups receive the same random response, which lies outside the requested interval with probability one eighth. For any odd group count find the probability of median failure. Compare with the independent estimate for nine groups.
+
+**Solution.** The median equals that shared response and fails one eighth of the time. For nine independent groups the union calculation gives at most 512 divided by 32768, which is one sixty-fourth. Without independence the probability for a particular set of five failures can be one eighth rather than one eighth to the fifth power.
+-/
+
+theorem trRepeat : 8^5 = 64 * 2^trGroups 4 ∧ 8 < 64 := by
+  decide
+/-!
+# 49. Pay exactly for a subspace
+
+Let Q have orthonormal columns and put P equal to QQᵀ. We may have found these columns by sketching A or by a previous run of a solver. Write D for I−P. The trace separates into the trace of the small compression QᵀAQ and the trace of DAD. To see this, insert P+D on each side of A. The mixed blocks have zero trace because the two projectors annihilate one another and the trace is cyclic.
+
+**Figure 49 · A trace split.** One term is evaluated on a basis of the chosen subspace. The remaining term uses probes projected into the complement.
+
+## What has to be computed?
+
+Evaluate A on each column of Q and add its inner product with that column. This is the exact contribution. For a fresh isotropic z compute u = z−Q(Qᵀz). Return the exact contribution plus uᵀAu. Conditional on Q this is unbiased. Projection is needed on the probe, but a second projection of Au is unnecessary because u already lies in the complementary space. One new matrix product suffices.
+
+For independent sign probes the conditional variance of the mean of s corrections is at most twice the squared Frobenius norm of DAD divided by s. Right multiplication by an orthogonal projector cannot increase that norm. In a basis adapted to the projector it drops whole columns. Thus the one-sided residual DA from range finding already gives a valid upper bound.
+-/
+
+def trCompression (a b d : Int) := a+2*b+d
+def trComplement (a b d : Int) := a-2*b+d
+
+/-!
+
+**Proposition 49.1 · A rotated decomposition.** Compress an integral symmetric plane matrix to the diagonal line and its perpendicular. The two Rayleigh quotients add to the trace.
+
+**Proof.** Representatives (1,1) and (1,−1) have squared length two. Their measurements are a+2b+d and a−2b+d. Add and divide by two. This is a basis change, regardless of whether either vector is an eigenvector.
+-/
+
+theorem trRotated (a b d : Int) :
+    trCompression a b d + trComplement a b d = 2*(a+d) := by
+  unfold trCompression trComplement
+  omega
+
+/-!
+## A distinction between bounds and actual errors
+
+Consider the identity matrix on a plane. Its sign estimator is exact. Deflate the diagonal line. The exact part costs one and the complementary quadratic form gives zero or two with equal probability. The combined estimator returns one or three. The residual Frobenius norm has decreased while the sign variance has increased. The variance bound lost the fact that a diagonal matrix is special to a sign probe.
+
+**Exercise 49.2 · A smaller residual can have more noise.** Check the two full probe values and the two deflated values for this identity. Compute the resulting variance.
+
+**Solution.** A sign vector has squared length two. The complementary projector has diagonal one half and off-diagonal minus one half. Multiply the estimates by two for integer arithmetic. The original value is always four in those units, whereas the deflated values are two and six. After undoing the scaling the variance is one.
+-/
+
+theorem trMoreNoise :
+    trProbe 1 0 1 1 1 = 2 ∧ trProbe 1 0 1 1 (-1) = 2 ∧
+    2 + trProbe 1 (-1) 1 1 1 = 2 ∧
+    2 + trProbe 1 (-1) 1 1 (-1) = 6 := by
+  decide
+
+/-!
+## Why the pilot need not succeed with high probability
+
+The conditional mean of the complete estimator equals the same number τ for every pilot outcome. Consequently its mean squared error is the expectation of its conditional variance. A poor pilot can inflate the conditional variance. It cannot introduce a between-pilot variance term because the conditional means are identical. If a pilot fails numerically, one valid fallback is the empty subspace and independent isotropic probes. An undocumented decision to drop failed runs could select a different distribution.
+
+**Lemma 49.3 · Mixture with constant mean.** Two experiments have group totals mτ and nτ and are combined without rescaling their observations. The resulting total is exactly (m+n)τ.
+
+**Proof.** Add the two totals and factor out τ. The same calculation applies to centered squared errors when the corresponding conditional moments are weighted by their group sizes.
+-/
+
+theorem trMix (m n t a b : Int) (ha : a = m*t) (hb : b = n*t) :
+    a+b = (m+n)*t := by
+  rw [ha,hb,Int.add_mul]
+
+/-!
+
+**Exercise 49.4 · Count the passes.** A pilot uses h products at once. It returns r columns. An exact compression and s independent corrections are required. How many further products and adaptive batches are necessary for the procedure above?
+
+**Solution.** After forming Q, the r columns and all s projected probes can be sent together in one batch. The total is h+r+s products over two nonempty stages when h and s are positive. If r ≤ h it is at most 2h+s. No second application to the projected responses is needed.
+-/
+
+theorem trCost (h r s : Nat) (hr : r ≤ h) :
+    h+r+s ≤ 2*h+s := by
+  omega
+
+/-!
+# 50. An inverse accuracy law for positive matrices
+
+An error bound proportional to the inverse square root of the sample count is natural for an ordinary mean. We can improve it for a positive semidefinite input by spending part of the query budget on the subspace in Chapter 49. The following calculation gives a constant-confidence version of the Hutch++ principle.
+
+**Figure 50 · Two sources of improvement.** Randomized range finding reduces the expected squared residual. Independent averaging reduces its contribution by a second factor.
+
+## Two inverse factors
+
+Let the eigenvalues decrease from largest to smallest and write τ for their sum. For k positive and below the dimension, the eigenvalue at position k+1 is at most τ divided by k+1. Multiply this bound by each tail eigenvalue and sum. The sum of the squared tail is at most τ² divided by k+1. The inequality remains true for an empty tail.
+
+Use a Gaussian pilot of width 2k+1 to sketch the range. The oversampling parameter of Chapter 33 is k+1. The expected squared Frobenius residual is at most twice the squared tail, hence at most 2τ² divided by k+1. If the proposed budget reaches n we can always use the exact coordinate strategy instead. Rank deficiency causes no problem, since Q is a basis of the actual image and the argument bounds its residual.
+
+Apply the independent correction of Chapter 49 with s probes. The unconditional mean squared error is at most 4τ² divided by s(k+1). Both factors in the denominator came from estimates of different objects. One measures a randomized approximation error, the other the variance of an average. No high-probability guarantee on the pilot was needed to multiply these estimates.
+-/
+
+def trTail : List Nat → Nat
+  | [] => 0
+  | x :: xs => x*x + trTail xs
+
+/-!
+
+**Lemma 50.1 · A finite spectral tail estimate.** Suppose every member x of a finite list satisfies hx ≤ t and the sum is at most t. Then h times the sum of squares is at most t squared.
+
+**Proof.** Multiply the hypothesis for x by x and add over the list. This gives t times the tail sum as an intermediate upper bound. Use the remaining hypothesis. The intended application takes h equal to k+1 and t equal to the trace in common integer units.
+-/
+
+theorem trTailBound (xs : List Nat) (h t : Nat)
+    (a : ∀ x ∈ xs, h*x ≤ t) (b : xs.sum ≤ t) :
+    h * trTail xs ≤ t*t := by
+  suffices h * trTail xs ≤ t*xs.sum from
+    Nat.le_trans this (Nat.mul_le_mul_left t b)
+  clear b
+  induction xs with
+  | nil => simp [trTail]
+  | cons x xs ih =>
+    simp only [trTail,List.sum_cons,Nat.mul_add]
+    rw [← Nat.mul_assoc]
+    exact Nat.add_le_add (Nat.mul_le_mul_right x (a x (by simp)))
+      (ih (by intro y hy; exact a y (by simp [hy])))
+
+/-!
+## A budget you can use
+
+Take ε equal to the reciprocal of an integer u at least one. Use k = s = 6u. Chebyshev bounds the probability of error exceeding ετ by 4u² divided by s(k+1), at most one ninth. The number of products is at most 30u+2. If the trace vanishes the positive semidefinite matrix is zero and the estimator returns zero exactly. For general accuracy round u up from the reciprocal. Repetition with independent pilots and probes and taking a median yields logarithmic dependence on inverse failure probability by Chapter 48.
+
+**Proposition 50.2 · Clear the probability bound.** With the stated k and s, nine times the numerator of the Chebyshev estimate is at most the denominator. The maximum product count is 30u+2.
+
+**Proof.** The denominator is 36u²+6u. Twice the pilot width plus the number of corrections is twice 12u+1, then another 6u.
+-/
+
+theorem trHutch (u : Nat) :
+    9*(4*(u*u)) ≤ (6*u)*(6*u+1) ∧
+    2*(2*(6*u)+1)+6*u = 30*u+2 := by
+  rw [Nat.mul_add,Nat.mul_one]
+  have h : 6*u*(6*u) = 36*(u*u) := by
+    change 6*u*(6*u) = (6*6)*(u*u)
+    ac_rfl
+  rw [h]
+  omega
+
+/-!
+
+**Exercise 50.3 · A break-even check.** For reciprocal accuracy u compare this conservative budget with the single-group sign bound of Chapter 48. Determine when the displayed linear budget is no larger than the quadratic one for positive integer u.
+
+**Solution.** At one the budgets are 32 and 16. At two they are 62 and 64. For u at least two the quadratic expression 16u² is at least 32u, enough to cover 30u+2. These are upper bounds. The identity example of Chapter 49 still favors signs alone.
+-/
+
+theorem trBreakEven (u : Nat) (h : 2 ≤ u) :
+    30*u+2 ≤ 16*(u*u) := by
+  have e := Nat.mul_le_mul_right u h
+  omega
+
+/-!
+
+**Exercise 50.4 · A fixed total budget.** Suppose the available count beyond two is 8k₀ and you can choose k and s with 4k+s = 8k₀. Show that the simplified variance denominator ks is maximized at k equal to k₀.
+
+**Solution.** Substitute s from the constraint. The difference between 4k₀² and ks is four times the square of k−k₀. The exact denominator has k+1 in place of k, so the recommendation is for the simplified model. Scaling a theoretical budget is different from measuring actual run time.
+-/
+
+theorem trBalance (k s u : Int) (h : 4*k+s = 8*u) :
+    k*s ≤ 4*(u*u) := by
+  have p : 0 ≤ (k-u)*(k-u) := by
+    cases Int.le_total 0 (k-u) with
+    | inl hp => exact Int.mul_nonneg hp hp
+    | inr hn =>
+      have f : 0 ≤ -(k-u) := by omega
+      simpa only [Int.neg_mul_neg] using Int.mul_nonneg f f
+  have q := congrArg (fun z => k*z) h
+  simp only [Int.mul_add,Int.mul_sub,Int.sub_mul] at p q
+  rw [Int.mul_left_comm k 4 k, Int.mul_left_comm k 8 u] at q
+  rw [Int.mul_comm u k] at p
+  omega
+
+/-!
+# 51. Exchange the pilot and the test
+
+The first h columns in an independent sample played the role of pilot, and later columns were reserved for correction. These columns may have been identically distributed. Does the arbitrary order of exchangeable observations have to influence the estimate?
+
+**Figure 51 · A leave-one-out split.** Each row shows a different choice of test column. The other two columns train that row’s approximation. Different rows reuse observations.
+
+## Average over a hidden permutation
+
+Generate m independent isotropic probes. Given the probes, select a uniformly random index J and use all columns except J to construct a subspace. For each j let Pⱼ be the projector found without using column j. Form Tⱼ by taking the exact trace on that projector and adding the single observation from its complement using the omitted column. For a fixed j, conditioning on all other probes gives E Tⱼ = τ. This remains true for T indexed by the independent J.
+
+Instead of choosing J, take the average of all Tⱼ. This is the conditional expectation of the single randomly chosen estimate given the data. Its mean squared error cannot increase. Indeed for fixed observations the average squared error about τ equals the squared error of the average plus the average squared deviation about the average. Taking expectations proves the assertion. This symmetrization is central to XTrace. Efficient implementation and normalization of projected probes require additional work. We analyze the unnormalized version.
+-/
+
+def trDev (x t : Int) := (x-t)*(x-t)
+
+/-!
+
+**Theorem 51.1 · Symmetrization on a pair.** Four times the squared error of the average of x and y about t, expressed without fractions, plus the squared difference of x and y is twice the sum of their individual squared errors.
+
+**Proof.** Center both observations. Expand the square of their sum and the square of their difference. The two cross products cancel. This is the two-observation instance of the conditional variance decomposition.
+-/
+
+theorem trSymmetry (x y t : Int) :
+    trDev (x+y) (2*t) + trDev x y =
+      2*(trDev x t + trDev y t) := by
+  have e : x+y-2*t = (x-t)+(y-t) := by omega
+  have f : x-y = (x-t)-(y-t) := by omega
+  unfold trDev
+  rw [e,f]
+  generalize x-t = a
+  generalize y-t = b
+  simp only [Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub]
+  rw [Int.mul_comm b a]
+  omega
+
+/-!
+## What exchangeability does not give
+
+The Tⱼ use almost the same pilot data. They are generally correlated. If their variance is v and every distinct pair has covariance c, the variance of their average is (v+(m−1)c) divided by m. To derive it, expand the square of the centered sum and count m diagonal pairs and m(m−1) ordered off-diagonal pairs. Cauchy–Schwarz gives c at most v, consistent with the symmetrization argument. A reduction by m would require a different bound.
+
+For a concrete calculation take the identity on a plane and two independent sign probes. Each pilot spans one diagonal line. If the probes are parallel, each correction vanishes. If they are perpendicular, each correction is two. The estimates agree for every outcome. The symmetrized estimate is unbiased and has variance one, exactly the variance of either constituent. Reporting a standard error from the spread of these two numbers alone would give zero.
+-/
+
+def trLeave (parallel : Bool) : Nat := if parallel then 1 else 3
+
+/-!
+
+**Exercise 51.2 · A deceptive error bar.** Verify that rescaling the two equal estimates by subtracting the true trace gives a squared error of one in both cases. Compare with their squared difference.
+
+**Solution.** Parallel probes give the estimate one and perpendicular probes give three. Subtracting two gives minus one and one. In either case exchanging the probes leaves the estimate unchanged. The paired difference gives no information about the remaining error.
+-/
+
+theorem trPaired (p : Bool) :
+    trDev (trLeave p) 2 = 1 ∧
+    trDev (trLeave p) (trLeave p) = 0 := by
+  cases p <;> decide
+
+/-!
+## Share the expensive products
+
+Form Y = AΩ and choose a thin basis Q for its range. Also form AQ. For a leave-one-out subspace contained in the range of Y, write its basis as Q times a small matrix Uⱼ with orthonormal columns. The exact contribution uses Uⱼᵀ(QᵀAQ)Uⱼ. For the complementary measurement compute the coefficients c of the omitted probe in that subspace. The product of A with the projected probe is the corresponding column of Y minus (AQ)Uⱼc. All m estimates now cost at most 2m products in total. Although Q depends on all probes, the particular projector reconstructed from it must equal the one built from the retained columns alone.
+
+**Lemma 51.3 · Shared product accounting.** For m pilot columns whose joint image has rank r at most m, the initial sketch and the products with the joint basis fit in a budget of 2m.
+
+**Proof.** The two blocks have m and r columns respectively. The remaining formulas use linear combinations of stored columns. Arithmetic and storage for the small matrices are outside this particular count.
+-/
+
+theorem trShare (m r : Nat) (h : r ≤ m) : m+r ≤ 2*m := by
+  omega
+
+/-!
+
+**Exercise 51.4 · A rank loss.** Supply three columns in a plane for which dropping one distinguished column changes the rank but dropping either other column does not. Why should a program hesitate before inverting all triangular factors?
+
+**Solution.** Use the first basis vector twice and the second once. The two columns left after removing the second basis vector have determinant zero. The other two pairs are bases. A common full-rank assumption would therefore fail for one of the leave-one-out problems. Use a basis for the actual image in each case.
+-/
+
+theorem trRankLoss :
+    let det := fun a b c d : Int => a*d-b*c
+    det 1 1 0 0 = 0 ∧ det 1 0 0 1 = 1 := by
+  decide
+/-!
+# 52. All questions in one batch
+
+A single matrix call may require a distributed synchronization. In such a system it matters whether the entire query block can be specified before seeing any response. We distinguish a nonadaptive list of questions from an estimator that is linear in the returned answers. The list can be fixed while the computation performed on its answers is nonlinear.
+
+## A two-sided reconstruction
+
+For a real symmetric A draw three independent blocks Ω, Ψ and G. Ask for AΩ, AΨ and AG in one batch. Let Y = AΩ, W = ΨᵀA and M = ΨᵀY. Symmetry supplies W by transposing the second response. Define B = YM†W. This is a data-dependent approximation available before using G. Neither B nor its transpose requires another query. The trace of B equals the trace of M†WY by cyclic permutation of compatible rectangular factors.
+
+Use the columns g of G as fresh sign probes and return the exact trace of B plus the mean of gᵀ(A−B)g. Conditional on the first two blocks the answer is unbiased. The conditional variance is bounded by twice the squared Frobenius norm of A−B divided by the number of corrections. Indeed Chapter 46 replaces the residual by its symmetric part and taking this part is an orthogonal projection in the Frobenius inner product. This gives a nonadaptive estimator even if the approximation is a poor one.
+
+## When is recovery exact?
+
+Let A = UΛUᵀ have rank r, with U orthonormal and Λ invertible. Suppose UᵀΩ has full row rank and ΨᵀU has full column rank. Write L = ΨᵀU and R = ΛUᵀΩ. Then M = LR. From MM†M = M, multiply by a left inverse of L and a right inverse of R to obtain RM†L = I. It follows that B = URM†LΛUᵀ equals A. Independent Gaussian tests with at least r columns each meet these rank conditions almost surely. This exact identity does not bound the effect of a nearly singular core in floating point.
+-/
+
+def trOuter (u v : Int) := (u*u,u*v,v*u,v*v)
+
+/-!
+
+**Lemma 52.1 · A rank one check.** If a matrix is the outer product of an integral vector with itself, using its two scalar test responses x and y gives a core xy. The crossed product of the response vectors equals the core times the original matrix.
+
+**Proof.** The components of the two responses are ux,vx and uy,vy. Multiplying one from each and moving the two test factors next to each other leaves the required coordinate of the original outer product. Division is justified only for a nonzero core.
+-/
+
+theorem trOuterEntry (u v x y : Int) :
+    (u*x)*(v*y) = (x*y)*(trOuter u v).2.1 := by
+  unfold trOuter
+  change (u*x)*(v*y) = (x*y)*(u*v)
+  ac_rfl
+
+/-!
+
+**Exercise 52.2 · An unlucky sign sketch.** For A with all entries one on a plane, let both tests be independent pairs of signs. Find the probability that a scalar core vanishes. What does the pseudoinverse construction return for B in that event?
+
+**Solution.** A test sum is nonzero on two of the four pairs. Both sums must survive, leaving four of sixteen outcomes. The core is zero in the other twelve. Its scalar pseudoinverse is zero and so is B. The independent correction remains valid. A sure recovery statement for continuous Gaussian tests would be wrong for these sign tests.
+-/
+
+theorem trCoreFailure :
+    let survives := fun a b : Int => a+b ≠ 0
+    survives 1 1 ∧ survives (-1) (-1) ∧
+    ¬ survives 1 (-1) ∧ ¬ survives (-1) 1 ∧
+    4^2-2^2 = 12 := by
+  decide
+
+/-!
+## Confidence beyond repetition
+
+Jiang, Pham, Woodruff and Zhang prove a high-probability nonadaptive trace bound for positive semidefinite input. In their NA-Hutch++ construction the number of products is of order
+
+√log(1/δ) divided by ε, plus log(1/δ),
+
+for relative accuracy ε and failure probability δ in the usual small-error regime. This is Theorem 1.1 of their paper. The proof uses a particular allocation of Gaussian sketches, a high-probability low-rank estimate and concentration for the remainder. The rank-one calculation here is no substitute for that estimate. In particular choosing three arbitrary small block widths does not confer the advertised guarantee.
+
+For comparison put u equal to inverse accuracy and take log(1/δ) equal to v². The two terms in the published upper bound have scales uv and v². Repeating a constant-confidence inverse-accuracy method gives scale uv². The comparisons below concern these expressions, with no claim about the constants hidden in either theorem.
+
+**Proposition 52.3 · Two confidence regimes.** If v ≤ u, the sum uv+v² is at most 2uv. If u ≤ v, it is at most twice v².
+
+**Proof.** Multiply the ordering by v, which is nonnegative. Bound the smaller term by the larger and add.
+-/
+
+theorem trRegimes (u v : Nat) :
+    (v ≤ u → u*v+v*v ≤ 2*(u*v)) ∧
+    (u ≤ v → u*v+v*v ≤ 2*(v*v)) := by
+  constructor <;> intro h <;>
+    have e := Nat.mul_le_mul_right v h <;> omega
+
+/-!
+
+**Exercise 52.4 · Exact fallback.** Suppose n equals 5000, u equals 100 and v equals eight. Evaluate uv+v² and uv². Can you conclude that the nonadaptive method will beat exact recovery on this machine?
+
+**Solution.** The scales are 864 and 6400. The exact method uses 5000 queries. Unknown constants, storage and solve costs prevent a run-time conclusion. The comparison can motivate a pilot performance experiment with all three implementations.
+-/
+
+theorem trQueryScales :
+    100*8+8*8 = 864 ∧ 100*8*8 = 6400 ∧
+    864 < 5000 ∧ 5000 < 6400 := by
+  decide
+
+/-!
+# 53. The measure seen by a vector
+
+For a real symmetric matrix A with eigenpairs (λᵢ,uᵢ), put a unit point mass at each eigenvalue and divide the sum by n. Integration of a function f against this empirical spectral measure gives tr f(A) divided by n. The method of Chapter 46 extends to this measurement as soon as we can evaluate a quadratic form involving f(A). Often the only available operation still multiplies by A.
+
+## From a vector to weights
+
+Fix a nonzero z. Put mass (uᵢᵀz)² divided by ‖z‖² at λᵢ. Parseval gives a probability measure. Its integral of f is zᵀf(A)z divided by ‖z‖². Rotating an eigenbasis inside a repeated eigenspace does not affect the total mass at that eigenvalue. It is the squared length of the projection onto the entire eigenspace, divided by ‖z‖².
+
+The distinction between the two measures matters. A single vector can miss an eigenspace entirely. If z is a random sign vector in n dimensions its squared norm is n, so the expected vector measure equals the empirical measure. More generally mere isotropy alone suffices for the unnormalized quadratic measurement. Random division by a variable squared length can introduce bias.
+-/
+
+def trMoment (a b x y : Int) := a*x*x+b*y*y
+
+/-!
+
+**Lemma 53.1 · Two spectral masses.** For a diagonal plane operator with eigenvalues a and b and a vector (x,y), the first unnormalized moment is the sum of the eigenvalues times their squared coordinates. For a constant eigenvalue it is that value times the entire mass.
+
+**Proof.** Expand the diagonal quadratic form. There is no mixed term. When the eigenvalues agree, factor out their common value. This verifies independence of the split between coordinates at a repeated eigenvalue.
+-/
+
+theorem trEqualMass (a x y : Int) :
+    trMoment a a x y = a*(x*x+y*y) := by
+  unfold trMoment
+  rw [Int.mul_add,Int.mul_assoc,Int.mul_assoc a y y]
+
+/-!
+
+**Exercise 53.2 · Normalization bias.** In a plane choose the first axis with probability one quarter and the second with probability three quarters. Give the chosen vector squared length four or four thirds respectively, with a balanced sign. Check isotropy and evaluate the expected normalized Rayleigh quotient on the projector onto the first axis.
+
+**Solution.** Each diagonal second moment is one. The mixed moment vanishes. After normalization the Rayleigh quotient is one for the first axis and zero for the second. Its expectation is one quarter while the empirical spectral integral is one half. The cleared checks use twelve equiprobable tickets and lengths squared in thirds.
+-/
+
+theorem trBiased :
+    3*12 = 12*3 ∧ 9*4 = 12*3 ∧ 3*2 ≠ 12 := by
+  decide
+
+/-!
+## How many moments identify a measure?
+
+Suppose a probability measure is supported on at most k distinct real numbers. If another such measure has matching moments from degree zero through degree 2k−1, the two measures agree. Indeed the union of the supports contains at most 2k points. For a chosen point in that union, interpolate the function one there and zero at all the others by a polynomial of degree at most 2k−1. Equality of its two integrals gives equality of the two masses. Repeat at every point. This is an exact uniqueness statement. Interpolation at nearly coincident points need not be stable.
+
+**Proposition 53.3 · Known nodes.** Two assignments of integer weights to the same pair of distinct integer nodes agree if their total and first moments agree.
+
+**Proof.** Use the total to eliminate the second weight difference. The first moment then says the difference of the nodes times the difference of the first weights is zero. The first factor is nonzero. Substitute back to obtain the other equality.
+-/
+
+theorem trTwoNodes (a b x y u v : Int) (hab : a ≠ b)
+    (s : x+y = u+v) (r : a*x+b*y = a*u+b*v) :
+    x = u ∧ y = v := by
+  have e := congrArg (fun t => b*t) s
+  simp only [Int.mul_add] at e
+  have p : (a-b)*(x-u) = 0 := by
+    simp only [Int.sub_mul,Int.mul_sub]
+    omega
+  rcases Int.mul_eq_zero.mp p with q|q <;> omega
+
+/-!
+
+**Exercise 53.4 · Unknown nodes.** Give two different symmetric pairs of nodes with equal weights whose first moments match and whose second moments differ. Explain the implication for one-step quadrature.
+
+**Solution.** The pairs at plus and minus one and at plus and minus three have first moment zero. Their second moments are one and nine. A single node at the common first moment integrates every linear function on either pair. That property cannot extend to every quadratic.
+-/
+
+theorem trMomentTrap :
+    (-1 : Int)+1 = -3+3 ∧
+    (-1 : Int)^2+1^2 ≠ (-3 : Int)^2+3^2 := by
+  decide
+
+/-!
+# 54. Why k steps buy nearly twice as many moments
+
+Normalize the starting vector z to q₁. In exact arithmetic Lanczos produces orthonormal columns Q spanning the Krylov space generated by q₁ through A raised to k−1 times q₁. Assume there has been no earlier termination. Let J = QᵀAQ be the tridiagonal compression and let e be its first coordinate vector.
+
+**Figure 54 · Quadrature in small coordinates.** A tridiagonal compression gives nodes and weights. Exact moments turn uniform polynomial approximation into an error bound.
+
+## Multiplication before and after compression
+
+For every a from zero through k−1 we have A raised to a times q₁ equal to QJ raised to a acting on e, meaning Q times the a-th power of J times e. For a zero this is the choice of the first column. To pass to the next power multiply by A and project onto the Krylov space. The projection changes nothing while that next power is still in the space. Multiplying by Qᵀ identifies the next small vector as J times the preceding one.
+
+Now split any degree j at most 2k−2 into a+b with both exponents at most k−1. Its scalar moment is the inner product of the two represented vectors. Orthonormality removes Q. For degree 2k−1 place a single extra A between the vectors of exponent k−1. In small coordinates that extra factor is J. Thus every polynomial through degree 2k−1 has exactly the same quadratic integral for the original and small moment problems.
+
+If the process terminates with an invariant space, all higher powers are represented. Functional calculus on the finite spectrum, or interpolation of the values of f there, then gives exactness for every function defined on that spectrum.
+-/
+
+def trSplitDegree (n d : Nat) := (min n d,d-min n d)
+
+/-!
+
+**Lemma 54.1 · Splitting the degree.** For degree d no greater than twice n, the pair produced by taking the smaller of d and n and assigning the remainder to the other side sums to d and has both entries at most n.
+
+**Proof.** If d is below n the remainder vanishes. Otherwise it is d−n and the hypothesis bounds it by n. Take n equal to k−1 for the first part of the moment argument.
+-/
+
+theorem trSplitIndex (d n : Nat) (h : d ≤ 2*n) :
+    let p := trSplitDegree n d
+    p.1+p.2 = d ∧ p.1 ≤ n ∧ p.2 ≤ n := by
+  simp only [trSplitDegree]
+  omega
+
+/-!
+## Quadrature weights are positive
+
+Diagonalize J. The squares of the first coordinates of its normalized eigenvectors give nonnegative weights adding to one. Each eigenvalue lies in the interval from the smallest to the largest eigenvalue of A, since a Rayleigh quotient of J is a Rayleigh quotient of A on the represented subspace. The small integral is thus a positive rule on the same interval. Multiplying by the squared length of z restores the original scale.
+
+Let p be any polynomial within η of f on this interval and of degree at most 2k−1. In the difference of the two probability integrals, insert p in both. Its contributions cancel by exactness. Each remainder is at most η in absolute value. Thus the error is at most 2η times the original squared norm. This bound does not use the signs of derivatives of f.
+-/
+
+def trNear (a b e : Int) := -e ≤ a-b ∧ a-b ≤ e
+
+/-!
+
+**Proposition 54.2 · Two approximation errors.** Suppose two answers are each within e of the same exact polynomial integral. Then they are within 2e of each other.
+
+**Proof.** Subtract the two errors. The most unfavorable choices have opposite signs. In particular comparing one integral only with the polynomial and discarding the second remainder would miss a factor.
+-/
+
+theorem trTwoErrors (a b p e : Int)
+    (x : trNear a p e) (y : trNear b p e) :
+    trNear a b (2*e) := by
+  unfold trNear at *
+  omega
+
+/-!
+
+**Exercise 54.3 · The first missing moment.** Take a symmetric matrix with two diagonal entries 1,3 and start with equal squared weights. Compare the exact degree two moment with the one-node rule. Identify the difference as a variance.
+
+**Solution.** The first moment is two. A one-node rule uses the node two and thus predicts a second moment four. The true second moment is five. Their difference is half the sum of the squared deviations from two, equal to one. In a Lanczos recurrence this is the square of the first residual norm.
+-/
+
+theorem trOneStep :
+    (1 : Int)^2 + 3^2 - 2*2^2 =
+      (1-2)^2 + (3-2)^2 ∧
+    (1 : Int)^2+3^2 = 2*5 := by
+  decide
+
+/-!
+
+**Exercise 54.4 · A failure of an implementation test.** A program checks only that the quadrature weights add to one and that the nodes lie in the spectral interval. Construct a rule on the preceding example passing both checks while failing already at degree one.
+
+**Solution.** Put all mass at the left endpoint one. This is a positive probability rule inside the interval, but its first moment is one. Test the first and second moments directly when assessing an implementation, especially after restarting or reducing precision. For k equal to one the degree two comparison measures a residual, not a required equality.
+-/
+
+theorem trBadRule :
+    (1 : Nat) ≤ 3 ∧ 1+0 = 1 ∧ 2*1 ≠ 1+3 := by
+  decide
+/-!
+# 55. The logarithm has two error budgets
+
+A positive definite real symmetric matrix K has positive eigenvalues. Their product is its determinant. Taking a natural logarithm turns the product into a sum, which is the trace of log K defined by spectral calculus. Even a well-conditioned K can have determinant one. We aim first for an additive error on the logarithm.
+
+**Figure 55 · Two error budgets.** The stochastic term concerns exact quadratic measurements. The quadrature term is controlled for each realized vector.
+
+## A polynomial we can certify
+
+Suppose every eigenvalue lies between known positive endpoints a and b. At a spectral point λ put x = 1−λ/b. Then x lies between zero and ρ = 1−a/b, which is strictly below one. The degree d polynomial for log λ that we use for analysis is log b minus the sum of x to the j divided by j from j equal to one through d. It is an upper bound, since the omitted terms of the series for minus log(1−x) are nonnegative. Integration of the finite geometric sum from zero to x gives the same statement with a remainder integral.
+
+Bound every denominator in the tail below by d+1 and sum the geometric series. The largest error is at most
+
+ρ raised to d+1, divided by (d+1)(1−ρ).
+
+This elementary estimate deteriorates as a approaches zero. It is suitable for a well-preconditioned problem and can be very pessimistic otherwise. Lanczos itself need not use this polynomial. Its small matrix logarithm inherits a guarantee from any polynomial whose error we can control.
+-/
+
+def trTailTest (p q d scale : Nat) :=
+  scale*p^(d+1) ≤ (d+1)*(q-p)*q^d
+
+/-!
+
+**Proposition 55.1 · A rational stopping test.** For ρ = p/q with p smaller than q, the condition that the displayed tail bound is at most the reciprocal of a positive scale is equivalent to the integer comparison above. Multiplying both sides by q leaves the test unchanged.
+
+**Proof.** Replace 1−ρ by (q−p)/q and cancel one factor of q. All denominators are positive. The check restores that factor and uses strict positivity to cancel it again, including in the equality case.
+-/
+
+theorem trPolyTest (p q d scale : Nat) (h : p < q) :
+    trTailTest p q d scale ↔
+    scale*p^(d+1)*q ≤ (d+1)*(q-p)*q^(d+1) := by
+  unfold trTailTest
+  rw [Nat.pow_succ q, ← Nat.mul_assoc]
+  exact (Nat.mul_le_mul_right_iff (by omega : 0 < q)).symm
+
+/-!
+## From one vector to the sum
+
+For each of m independent sign vectors run k Lanczos steps or stop earlier on an invariant subspace. Compute the small integral of the logarithm and multiply by n. Compare this answer with the exact quadratic measurement for that same vector. Choosing d = 2k−1 in Chapter 54 gives a deterministic bound 2n times the scalar approximation error. Averaging cannot worsen this bound. It also cannot be assumed to reduce it. A consistent quadrature bias can survive indefinitely many probes.
+
+For the exact random measurements the variance of the mean is at most twice the squared Frobenius norm of log K divided by m. A simple upper bound on this squared norm is n times the larger of the two squared endpoint logarithms. A shift by any scalar multiple of the identity leaves the sign variance unchanged, so one may instead subtract the midpoint of the two endpoint logarithms and add back the known trace shift. The new spectral radius is at most half the logarithm of b/a.
+
+**Exercise 55.2 · A small interval.** For b twice a and k equal to four, certify the scalar tail bound at degree seven. If n equals 64, what is the resulting two-sided quadrature allowance?
+
+**Solution.** With ρ equal to one half the tail bound is 1/1024. Multiplication by twice 64 gives one eighth. A test claiming a strictly smaller bound by this formula would fail at the given parameters.
+-/
+
+theorem trLogEight :
+    trTailTest 1 2 7 1024 ∧ ¬ trTailTest 1 2 7 1025 ∧
+    8*(2*64) = 1024 := by
+  unfold trTailTest
+  decide
+
+/-!
+
+**Lemma 55.3 · Separate the two errors.** Suppose the computed average is within q units of the exact sample average, and the latter within s units of the true trace. The total error is at most q+s.
+
+**Proof.** Insert the exact sample average and add the two lower bounds and the two upper bounds. This requires no independence between approximation quality and the probe chosen.
+-/
+
+theorem trCombine (x y t q s : Int)
+    (a : trNear x y q) (b : trNear y t s) :
+    trNear x t (q+s) := by
+  unfold trNear at *
+  omega
+
+/-!
+
+**Exercise 55.4 · A determinant of one.** Use a diagonal matrix with entries four and one quarter. Compare exact sign measurements of its logarithm with the single-node Lanczos answer on those signs.
+
+**Solution.** The exact sum of logarithms is zero. Every single-node compression is the arithmetic mean 17/8, so its estimate is twice the logarithm of 17/8, strictly positive. The approximation bias remains for every sample size. The integer checks use the diagonal entries in quarter units, whose product must be divided by sixteen.
+-/
+
+theorem trLogBias : 16*1 = 4^2 ∧ 16+1 = 17 ∧ 17 > 8 := by
+  decide
+
+/-!
+# 56. A preconditioner with a known determinant
+
+Suppose K = I+A where A is positive semidefinite. We have built a positive semidefinite approximation B below A in the quadratic form order. Nyström approximation provides such a B in exact arithmetic. Put H = I+B and C = H to the power minus one half. We assume that the low rank representation lets us apply C and compute log det H cheaply.
+
+## An identity that does not need commutation
+
+The symmetric preconditioned matrix is CKC = I+E with E = C(A−B)C positive semidefinite. Taking determinants of the product gives
+
+log det K = log det H + log det(I+E).
+
+The logarithm of a product of matrices does not generally split into a sum of matrix logarithms. The scalar identity above follows from multiplicativity of determinants and positivity. It survives the failure of A and B to have a common eigenbasis.
+
+If B = UΛUᵀ with orthonormal columns, log det H is the sum of log(1+λ) over the small list of nonzero eigenvalues. To apply C leave the complement fixed. On the span of U multiply the coefficient in each column by the reciprocal square root of 1+λ. One product by CKC therefore needs two such transforms, one multiplication by A and an addition.
+-/
+
+def trDet (a b c d : Int) := a*d-b*c
+
+/-!
+
+**Proposition 56.1 · Test a congruence.** For a symmetric two by two K and diagonal scaling with entries x and y, the determinant after congruence is the original determinant times x²y². No assumption relates the diagonal basis of the scaling to the eigenvectors of K.
+
+**Proof.** The diagonal terms acquire x² and y², while each off-diagonal gets xy. The two determinant products therefore share the same scale.
+-/
+
+theorem trCongruence (a b d x y : Int) :
+    trDet (x*x*a) (x*y*b) (x*y*b) (y*y*d) =
+      (x*x*(y*y))*trDet a b b d := by
+  unfold trDet
+  rw [Int.mul_sub]
+  congr 1 <;> ac_rfl
+
+/-!
+## Turn a residual estimate into a logarithmic estimate
+
+Every eigenvalue of H is at least one, so C is a contraction. The spectral and Frobenius norms of E are bounded by those of A−B. For a nonnegative scalar t, log(1+t) lies between t/(1+t) and t. Integrate the decreasing function 1/(1+x) on the interval from zero to t to prove both inequalities. Apply them to the eigenvalues of E. In particular the squared Frobenius norm of log(I+E) is at most the squared Frobenius norm of A−B. This controls the variance of a sample taken independently of the chosen preconditioner.
+
+The exact first moment of E is the trace of (A−B)H⁻¹. Its value is no larger than tr(A−B). To justify this without comparing eigenvalues individually, write the difference as the trace of the product of the positive semidefinite matrices A−B and I−H⁻¹. Move the square root of the first factor cyclically to obtain the trace of a positive semidefinite congruence.
+
+**Exercise 56.2 · A failure of simultaneous diagonalization.** Take B diagonal with entries one and zero. Let A−B have all entries one. Compute the two products AB and BA and compare the determinant ratio of I+A to I+B.
+
+**Solution.** A has rows (2,1) and (1,1). AB has upper-right entry zero and BA has upper-right entry one. Yet the two determinants are five and two, giving ratio five halves. Here E has rank one with trace three halves, so I+E indeed has determinant five halves.
+-/
+
+theorem trNoCommute :
+    (2 : Int)*0+1*0 ≠ 1*1+0*1 ∧
+    trDet 3 1 1 2 = 5 ∧ trDet 2 0 0 1 = 2 ∧
+    2+3 = 5 := by
+  decide
+
+/-!
+
+**Lemma 56.3 · Control by two residual summaries.** If a finite nonnegative list is bounded by r and its sum by t, its sum of squares is at most rt.
+
+**Proof.** Bound each squared entry by r times the entry, sum and apply the trace bound. For eigenvalues of E this uses a spectral and a trace certificate together. They can be sharper than the estimate n times r squared.
+-/
+
+theorem trMixedNorm (xs : List Nat) (r t : Nat)
+    (h : ∀ a ∈ xs, a ≤ r) (g : xs.sum ≤ t) :
+    trMass xs ≤ r*t := by
+  suffices trMass xs ≤ r*xs.sum from
+    Nat.le_trans this (Nat.mul_le_mul_left r g)
+  clear g
+  induction xs with
+  | nil => simp [trMass]
+  | cons x xs ih =>
+    simp only [trMass,List.sum_cons,Nat.mul_add]
+    exact Nat.add_le_add (Nat.mul_le_mul_right x (h x (by simp)))
+      (ih (by intro z e; exact h z (by simp [e])))
+
+/-!
+
+**Exercise 56.4 · A tail concentrated in one direction.** At fixed trace six and norm bound four, compare the two residual spectra (4,2,0) and (2,2,2). Evaluate the common bound and the actual sums of squares.
+
+**Solution.** The common bound is twenty-four. The two sums are twenty and twelve. A sharper spectral estimate of two for the second case recovers the exact sum. Concentration in a few directions can change the required probe count even at the same trace.
+-/
+
+theorem trSummaries :
+    trMass [4,2,0] = 20 ∧ trMass [2,2,2] = 12 ∧
+    4*6 = 24 ∧ 2*6 = 12 := by
+  decide
+
+/-!
+# 57. When one probe can be justified
+
+A log-determinant calculation has two competing uses of a matrix product. Improve the preconditioner, or take another sample on the residual. Cortinovis and Toni study this choice for a regularized positive semidefinite problem, including a strategy that detects when a single sample should be supplemented. We develop a conservative sufficient test with explicit inputs. It is an independent illustration of the question.
+
+## State what is known before the test
+
+Condition on the completed pilot. Suppose it provides a certificate that the squared Frobenius norm of the residual logarithm is at most V, and a degree choice for which the quadrature allowance is at most b. Specify an additive target a greater than b. With a fresh sign probe Chebyshev and Chapter 55 give conditional failure probability at most
+
+2V divided by (a−b)².
+
+If this is at most δ, one sample is sufficient for that guarantee. More generally choose m at least the ceiling of the same expression divided by δ, with a minimum of one. The choice is made using only pilot information. If the certificate is itself probabilistic with failure probability γ, the unconditional failure bound becomes at most γ+δ by splitting on the certificate event. An observed small residual on the final test vector does not supply the asserted V.
+
+For a deterministic way to get a V, suppose tr A is available and B is below A. Let s = tr A−tr B. Chapter 56 gives tr E at most s and its eigenvalues are nonnegative, so the squared Frobenius norm of log(I+E) is at most s². If an upper bound r for the spectral norm of A−B is also available use the smaller of s² and rs. These tests can be costly or conservative. Their strength is that their assumptions can be written down before a random draw.
+-/
+
+def trAdequate (v a b m h : Nat) :=
+  b < a ∧ 2*v*h ≤ m*((a-b)*(a-b))
+
+/-!
+
+**Theorem 57.1 · More independent probes preserve the guarantee.** In the integer test for inverse failure probability h, if m probes suffice and m is at most n, then n probes also suffice with the same pilot and error budgets.
+
+**Proof.** Increasing the nonnegative multiplier on the right preserves the cleared variance inequality. The strict separation between total tolerance and quadrature allowance does not depend on m. In applications the probe count and h are positive.
+-/
+
+theorem trMore (v a b m n h : Nat) (x : trAdequate v a b m h)
+    (y : m ≤ n) : trAdequate v a b n h := by
+  exact ⟨x.1,Nat.le_trans x.2 (Nat.mul_le_mul_right _ y)⟩
+
+/-!
+
+**Exercise 57.2 · A threshold between one and two.** Use thousandths as error units and their squares as variance units. Take total tolerance 50, quadrature allowance ten and inverse failure probability twenty. Where is the largest integral V for a single probe, and what happens at the next integer?
+
+**Solution.** The available random error is forty, so the denominator is 1600. The numerator for the failure test is forty times V. One probe works through V equal to forty. At forty-one the certificate requires two. This jump is a property of the bound and integer allocation.
+-/
+
+theorem trOneOrTwo :
+    trAdequate 40 50 10 1 20 ∧
+    ¬ trAdequate 41 50 10 1 20 ∧
+    trAdequate 41 50 10 2 20 := by
+  unfold trAdequate
+  decide
+
+/-!
+## What the preconditioner costs
+
+A stronger pilot may improve both V and the spectral interval for the quadrature. Let r count products in the pilot, k the number of Lanczos steps per sample and m the number of fresh probes. Ignoring early termination and reusing the pilot, the work is r+km matrix products. This simple total leaves out orthogonalization, preconditioner application and memory movement. Once a product costs much less than the projections against a large basis, the count may favor the slower implementation.
+
+**Proposition 57.3 · A break-even rule.** With fixed k, compare a pilot enlarged by d products against a saving of j probes. The enlarged pilot costs no more precisely when d is at most kj.
+
+**Proof.** Separate the common pilot work and the common probes in the two totals. The remaining comparison is the claimed one. The formulation writes the old count as m+j to avoid discarding a negative difference.
+-/
+
+theorem trBuy (r k m j d : Nat) :
+    r+d+k*m ≤ r+k*(m+j) ↔ d ≤ k*j := by
+  rw [Nat.mul_add]
+  omega
+
+/-!
+
+**Exercise 57.4 · Changing both knobs.** A pilot of width twenty leaves a requirement of five probes at twelve steps. A pilot of width fifty leaves a single probe at eight steps. Compare total products and determine the extra projection overhead, in product-time units, that would erase the advantage.
+
+**Solution.** The totals are eighty and fifty-eight. The second has an allowance of twenty-two product-time units for additional overhead before a tie. A timing study should measure the cost of applying the larger basis on every Lanczos step.
+-/
+
+theorem trTwoPilots (e : Nat) :
+    50+1*8+e ≤ 20+5*12 ↔ e ≤ 22 := by
+  omega
+/-!
+# 58. Enumerate every probe
+
+A small numerical experiment can refute a probabilistic argument without simulating any randomness. We will enumerate all sixteen sign probes for a four-dimensional operator. Fractions are kept exactly in the accompanying program. The purpose is to isolate the variance calculation from both roundoff and sampling uncertainty.
+
+**Figure 58 · The sixteen measurements.** Each of four values occurs four times. The mean of eighteen lies between the second and third values on this axis.
+
+## A matrix with one preferred direction
+
+Take u = (3,2,1,0)ᵀ and A = I+uuᵀ. Its eigenvalue along u is fifteen and the three orthogonal eigenvalues are one. The trace is eighteen. Each sign measurement is four plus the square of the inner product with u. Simultaneously flipping all signs leaves this unchanged. Fix the first sign to one. The remaining two relevant signs give inner products six, four, two and zero. The last coordinate contributes nothing to that inner product. Thus the measurements forty, twenty, eight and four occur four times each.
+
+The coordinate sampler also gives forty, twenty, eight and four, once each on its four possible choices. On this particular matrix the entire distributions agree. That coincidence is more informative than a comparison of two small trial means. It is also fragile. A diagonal matrix with the same eigenvalues would make the sign measurement exact.
+-/
+
+def trFourVar (t a b c d : Int) :=
+  trDev a t + trDev b t + trDev c t + trDev d t
+
+/-!
+
+**Proposition 58.1 · Two ways to obtain 196.** The mean squared deviation of the four distinct measurements is 196. The sum-of-squares formula of Chapter 47 gives the same answer.
+
+**Proof.** The centered measurements are 22, 2, −10 and −14. Their squared sum is 784. The nonzero upper entries are six, three and two. Four times the sum of their squares is 196.
+-/
+
+theorem trCensus :
+    40+20+8+4 = 4*18 ∧ trFourVar 18 40 20 8 4 = 4*196 ∧
+    4*(6^2+3^2+2^2) = 196 := by
+  decide
+
+/-!
+## Retain a coordinate or an eigenvector
+
+First deflate the coordinate e₁. The exact contribution is ten. The remaining principal block has only one nonzero upper entry, two. The two possible total estimates are fourteen and twenty-two. Their variance is sixteen.
+
+Now deflate u. Its exact contribution is fifteen. The remaining quadratic measurement equals four minus the square of the inner product of z with u divided by fourteen. The total is nineteen minus that squared inner product divided by fourteen. Centering about eighteen gives precisely minus the original centered estimate divided by fourteen. The variance drops to 196 divided by 196, hence one. The residual operator is an orthogonal projector. It has spectral norm one and trace three, yet the sign variance is strictly positive.
+
+**Lemma 58.2 · A rescaling of errors.** For every squared inner product s the two centered estimates, with the second multiplied by fourteen, are negatives of one another.
+
+**Proof.** The first difference from eighteen is s−14. The second difference times fourteen is 14−s. This is a pointwise result. No averaging is necessary.
+-/
+
+theorem trPointwise (s : Int) :
+    (4+s-18)+(14*19-s-14*18) = 0 := by
+  omega
+
+/-!
+
+**Exercise 58.3 · Check the intermediate strategy.** Recover the two measurements after coordinate deflation by considering the product of the second and third signs. Compute the variance reduction factor with respect to an ordinary sign probe.
+
+**Solution.** The mixed term is plus or minus four. Adding it to the trace gives twenty-two or fourteen with equal probability. The variance is sixteen and the ratio of the original variance to this one is 49/4. A reduction in variance does not yet account for the extra work needed to find the subspace.
+-/
+
+theorem trAxis :
+    trDev 22 18 + trDev 14 18 = 2*16 ∧
+    196*4 = 49*16 := by
+  decide
+
+/-!
+
+**Exercise 58.4 · Check the basis dependence.** Replace u by the first coordinate vector, keeping the same rule A = I+uuᵀ. What does the sign estimator return? Compare the variance of the coordinate estimator.
+
+**Solution.** All sign measurements equal five. Coordinate measurements are eight for the first choice and four otherwise. Their mean is five and the variance is three. This second run tests the handling of exact diagonal terms.
+-/
+
+theorem trDiagonalCheck :
+    8+4+4+4 = 4*5 ∧ trFourVar 5 8 4 4 4 = 4*3 := by
+  decide
+
+/-!
+## Reproducibility
+
+The accompanying experiment program constructs each matrix through a multiplication rule and enumerates the sign tuples in lexicographic order. It reports the multiplicity of each exact value, the population mean and the population variance. Do not divide by fifteen in the first census. The sixteen observations constitute the complete probability space, not a sample from a larger list. The program also enumerates all sixteen pairs of plane probes for the leave-one-out calculation of Chapter 51.
+-/
+
+/-!
+# 59. A control variate can beat deflation
+
+The same matrix gives a useful warning about the meaning of an optimal subspace. In Chapter 58 the top eigenspace is ideal for a rank one spectral approximation. Projecting it away still left a noisy trace measurement. Can information about that direction be used more effectively for this particular objective?
+
+## Subtract a correlated quantity
+
+Let T be an unbiased trace estimate and let W have known expectation w. For a fixed scalar α, use T−α(W−w). Its expectation is unchanged. Expand the variance as Var T minus twice α times the covariance, plus α squared times Var W. If the variance of W is positive the minimum occurs at the covariance divided by Var W. Subtracting the minimum value leaves Var W times the square of the distance from the minimizing coefficient.
+
+In Chapter 58 let W be the squared inner product of the sign vector with u. Its expectation is fourteen. The ordinary measurement equals four plus W. The optimal coefficient is one, and the corrected answer is exactly eighteen on every probe. Subtracting the rank one operator uuᵀ leaves the identity, which signs integrate exactly. Subtracting the full eigenvalue times the normalized projector leaves a different operator. The difference between the two strategies is a single multiple of the projector, and that multiple matters.
+-/
+
+def trControl (s a : Int) := 4+s-a*(s-14)
+
+/-!
+
+**Theorem 59.1 · Exact cancellation of the random part.** For any squared projection s the corrected error about eighteen is (1−α)(s−14). In particular the correction α equal to one gives zero error on every input.
+
+**Proof.** Subtract eighteen from four plus s, then collect the two multiples of s−14. The identity is polynomial and holds before any probabilistic interpretation.
+-/
+
+theorem trCorrect (s a : Int) :
+    trControl s a - 18 = (1-a)*(s-14) ∧
+    trControl s 1 = 18 := by
+  unfold trControl
+  rw [Int.sub_mul,Int.one_mul]
+  omega
+
+/-!
+## Fit on a different batch
+
+The expectation argument required α to be fixed or chosen independently of the probes on which it is used. In general E α(W−w) is the covariance of α and W. The mean of W−w is zero, but its product with a random coefficient can have either sign. On two equiprobable outcomes let T equal ten, let W be a balanced sign and set α equal to W. The correction always subtracts one.
+
+A useful alternative is to train a coefficient from preliminary probes and evaluate it on new probes. To recycle observations, train a separate coefficient on all probes except the one it will correct. Provided the product is integrable and the omitted probe is independent of its training data, conditional expectation gives unbiasedness term by term. The terms can still be dependent. Compare the caution about standard errors in Chapter 51.
+
+**Exercise 59.2 · A fitted coefficient that changes the mean.** Evaluate the corrected mean in the two-outcome example. What would happen if the coefficient were the independent sign of a second experiment?
+
+**Solution.** Reusing the sign gives nine in both cases. Independent signs have product equally likely to be one or minus one. The average of the four corrected responses returns ten.
+-/
+
+theorem trFitted :
+    let f := fun a b : Int => 10-a*b
+    f 1 1 + f (-1) (-1) = 18 ∧
+    f 1 1 + f 1 (-1) + f (-1) 1 + f (-1) (-1) = 40 := by
+  decide
+
+/-!
+## An optimality certificate without division
+
+Write v for the variance of the control and c for the covariance. Suppose v is positive. Compare the quadratic score vα²−2cα with its minimum. Multiplying the score by v and adding c² gives the square of vα−c. This is convenient when moments are rational estimates and we want to compare candidate coefficients without forming their ratio.
+-/
+
+def trScore (v c a : Int) := v*(a*a)-2*(c*a)
+
+/-!
+
+**Proposition 59.3 · A cleared square.** Adding the squared covariance to the scaled score gives exactly the squared residual of the normal equation.
+
+**Proof.** Expand the two binomials. The pure term contains two factors of each of v and α. The cross terms are the same product in opposite orders and combine into twice the mixed product.
+-/
+
+theorem trComplete (v c a : Int) :
+    v*trScore v c a + c*c = (v*a-c)*(v*a-c) := by
+  have p : v*(v*(a*a)) = v*a*(v*a) := by ac_rfl
+  have q : v*(2*(c*a)) = 2*(v*a*c) := by ac_rfl
+  unfold trScore
+  rw [Int.mul_sub,p,q,Int.sub_mul,Int.mul_sub,Int.mul_sub]
+  rw [Int.mul_comm c (v*a)]
+  omega
+
+/-!
+
+**Exercise 59.4 · A zero-variance control.** Can the optimal coefficient formula be used when W is already constant? Show what the correction does and determine the covariance.
+
+**Solution.** If W equals w almost surely then its centered value is zero, so every finite coefficient gives the same answer. Its covariance with any square-integrable T is zero. The ratio would be zero divided by zero. An implementation can discard a constant control instead.
+-/
+
+theorem trConstant (x w a : Int) :
+    x-a*(w-w) = x ∧ trScore 0 0 a = 0 := by
+  simp [trScore]
+
+/-!
+# 60. A decision under a product budget
+
+A research comparison should specify the information supplied to the estimator. If the entries of u and the decomposition of Chapter 58 are given outright, then the trace follows from a dot product without a single call to A. The small matrix is a calibration problem for comparing routines. It would be a poor basis for a universal lower bound.
+
+## Fix a menu of strategies
+
+Consider a stylized interface that charges one product for each fresh observation, and fixed setup charges of zero, one and two products for ordinary, coordinate-deflated and leading-direction estimates. The last charge models a supplied candidate direction and a validation step. It is a price assumed for this comparison. An actual method that learns the direction by repeated products must pay for them. We restrict the menu to independent sample means after setup. This deliberately excludes the exact coordinate fallback and the full control of Chapter 59.
+
+If the total budget is B and the setup charge is r, the exact variance is v divided by B−r for B greater than r. Use the census values 196, 16 and one. At B equal to two the ordinary method has variance 98 and the coordinate strategy sixteen. The third is unavailable. At B equal to three the three variances are 196/3, eight and one. The ordering among these three persists as B grows. The cost of asking all four coordinate queries explains why this comparison alone does not recommend a method for B at least four.
+-/
+
+def trRiskLE (v c w d b : Nat) :=
+  c < b ∧ d < b ∧ v*(b-d) ≤ w*(b-c)
+
+/-!
+
+**Theorem 60.1 · A persistent ordering.** For every budget at least three the leading-direction strategy has no larger risk than the coordinate strategy, which has no larger risk than the ordinary estimator under the given menu.
+
+**Proof.** Clear both positive sample counts in each comparison. The two inequalities are B−1 at most 16(B−2) and 16B at most 196(B−1). Both are already true at three and the right sides increase faster.
+-/
+
+theorem trOrdering (b : Nat) (h : 3 ≤ b) :
+    trRiskLE 1 2 16 1 b ∧ trRiskLE 16 1 196 0 b := by
+  unfold trRiskLE
+  omega
+
+/-!
+
+**Exercise 60.2 · Change the setup charge.** A better pilot costs eleven products and achieves variance one per subsequent observation. The cheaper pilot still costs one with variance sixteen. Find the first admissible integer budget at which the more expensive method is at least as accurate.
+
+**Solution.** Both methods are available at twelve. Clearing denominators gives B−1 at most 16(B−11), or 175 at most 15B. The first such integer is twelve. The availability constraint and the risk constraint happen to give the same threshold here.
+-/
+
+theorem trLate (b : Nat) :
+    trRiskLE 1 11 16 1 b ↔ 12 ≤ b := by
+  unfold trRiskLE
+  omega
+
+/-!
+## A harder comparison with a noisy pilot
+
+Suppose a pilot selects a good subspace with probability p and otherwise a poor one. In both cases the independent correction is unbiased for the same trace. Let the two conditional single-probe variances be v and w. The expected risk under a fixed correction count s is (pv+(1−p)w) divided by s. Now allow the pilot to select a different correction count in each case. If the counts are positive and chosen before the correction probes, the same conditioning argument gives the weighted average of the two resulting risks.
+
+For a simple example assume equal probabilities, variances one and nine, and eight probes across a good and a poor case combined. Equal allocation gives average variance five fourths. Counts two and six give average variance one. To see optimality over positive real allocations x and y, multiply the sum of risks by x+y and subtract sixteen. After multiplication by xy the remainder is (y−3x)². The optimum is proportional to the conditional standard deviation.
+-/
+
+def trAlloc (x y : Int) := (x+y)*(y+9*x)-16*(x*y)
+
+/-!
+
+**Proposition 60.3 · Optimal allocation on two pilot outcomes.** The cleared excess is the square of y−3x. It vanishes at counts two and six. This argument compares allocations with the same expected cost.
+
+**Proof.** Expand both products and use symmetry of the cross terms. The two pure terms are y squared and nine times x squared. The cross coefficient is minus six. For positive counts the multiplier needed to clear the denominators retains the inequality direction.
+-/
+
+theorem trAllocation (x y : Int) :
+    trAlloc x y = (y-3*x)*(y-3*x) ∧ trAlloc 2 6 = 0 := by
+  constructor
+  · unfold trAlloc
+    simp only [Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub]
+    rw [Int.mul_left_comm x 9,Int.mul_left_comm y 9,
+        Int.mul_left_comm y 3,Int.mul_assoc 3 x y]
+    have e : 3*x*(3*x) = 9*(x*x) := by
+      change 3*x*(3*x) = (3*3)*(x*x)
+      ac_rfl
+    rw [e,Int.mul_comm y x]
+    omega
+  · decide
+
+/-!
+
+**Exercise 60.4 · Expected cost versus a hard cap.** For the two allocations compare the average number of probes and the largest number on any run. Which one is allowed under a hard cap of four?
+
+**Solution.** Each uses four probes on average. Equal allocation uses at most four and adaptive allocation can require six. With a hard cap of four and a required mean of four both counts must equal four. This restriction changes the optimization problem before any analysis of variance begins.
+-/
+
+theorem trHardCap (x y : Nat) (a : x ≤ 4) (b : y ≤ 4)
+    (h : x+y = 8) : x = 4 ∧ y = 4 := by
+  omega
+
+/-!
+## A seminar on adaptive evidence
+
+Design a protocol for a sequence of regularized positive matrices in which the setup stage estimates an interval for the residual variance. Before drawing any correction probes specify whether the machine enforces a hard cap or an average budget. Use Chapter 57 to translate the upper end of the interval into a sufficient sample count. Count the cost and failure probability of producing that interval. If the count exceeds the cap, report an unresolved tolerance or switch to an exact fallback whose cost is feasible.
+
+Compare three policies using a common independent evaluation set. The first fixes the pilot width in advance. The second increases it until a one-sample test passes. The third stops earlier and allocates the remaining work to multiple probes. A per-stage confidence bound used repeatedly must be adjusted for all stages. If there are at most g potential checks, assigning each failure probability γ/g makes their union cost at most γ without assuming independence across stages. Track quadrature error separately. A table recording only empirical error and the number of final probes misses the work and uncertainty of making the decision.
+
+The frontier question is how much useful information about a residual is available from the same computations used to build the preconditioner. The conditional expectation arguments explain one safe separation of roles. Exchangeability offers other possibilities. Whichever route is chosen, state the exact distribution left to a held-out measurement after selection. This is the point at which an apparently convincing experiment becomes a testable claim.
+-/
+
+/-!
+# 61. Reading guide and subject index
+
+A useful way to read a randomized algorithm is to rewrite its theorem as a protocol. State the data access, when random bits are generated, which objects are held fixed, which error is measured and which event is being bounded. Make a second list of the matrix products, passes, words of storage and arithmetic operations. A change in just one of these lists can make two apparently contradictory results compatible.
+
+## Embeddings and regression
+
+David Woodruff’s [survey of sketching for numerical linear algebra](https://arxiv.org/abs/1411.4357) gives a broader setting for Chapters 1–15. Compare a norm guarantee on a fixed finite set with a subspace guarantee. Jelani Nelson and Huy Nguyễn give [lower bounds for oblivious embeddings](https://arxiv.org/abs/1308.3280). Check what is known about the input when the embedding distribution is selected. An input-dependent sampling rule is governed by different quantifiers.
+
+For the fast transform compare Joel Tropp’s [analysis of subsampled Hadamard matrices](https://arxiv.org/abs/1011.1595) and the [matrix algorithms of Boutsidis and Gittens](https://arxiv.org/abs/1204.0062). Derive the length normalization for one column and determine whether rows are sampled with replacement. The proof in Chapter 15 makes a particular sampling choice.
+
+Tropp’s [matrix tail bounds](https://arxiv.org/abs/1004.4389) are a source for the matrix Chernoff input of Chapter 20. For the leverage computation read Drineas, Magdon-Ismail, Mahoney and Woodruff on [approximating statistical leverage and coherence](https://arxiv.org/abs/1109.3843). Clarkson and Woodruff’s [input sparsity algorithms](https://arxiv.org/abs/1207.6365) address the cost of even forming a sketch. Compare the number of operations per nonzero entry with that of a dense Gaussian map.
+
+For Chapters 25–27 consult Epperly, Meier and Nakatsukasa on [stability of randomized least squares](https://arxiv.org/abs/2406.03468). A conditioning theorem for an exact change of variables leaves a substantial question about computed corrections. For Chapters 28–30 compare Cohen, Musco and Musco on [ridge leverage score sampling](https://arxiv.org/abs/1511.07263) with Cohen and collaborators on [preserving projection costs](https://arxiv.org/abs/1410.6801). Identify the additive term that is independent of the chosen projection before comparing two candidate solutions.
+
+## Approximation and streaming
+
+Halko, Martinsson and Tropp, [Finding structure with randomness](https://arxiv.org/abs/0909.4061), develops the deterministic and probabilistic analyses surrounding Chapters 31–35. In the Gaussian argument separate the inverse of the leading test block from the independent tail block. The moment of the inverse is sensitive to even one additional column. Cameron Musco and Christopher Musco’s [randomized block Krylov methods](https://arxiv.org/abs/1504.05477) show why retaining the earlier powers can matter. Compare their error criteria with the PCA example in Chapter 38.
+
+For a positive matrix start with the [fixed-rank streaming construction](https://arxiv.org/abs/1706.05736) of Tropp, Yurtsever, Udell and Cevher. Then read Frangella, Tropp and Udell on [Nyström preconditioning](https://arxiv.org/abs/2110.02820). An accurate low-rank approximation and a good preconditioner make different demands on the neglected spectrum.
+
+Tropp, Yurtsever, Udell and Cevher also develop [practical low-rank sketches](https://arxiv.org/abs/1609.00048) and [streaming methods for scientific simulation](https://arxiv.org/abs/1902.08651). After Chapters 42–45, draw the dependence of the reconstruction and of each residual test on the original random matrices. In a streaming setting a fresh verification product may require a pass that is no longer available.
+
+## Queries, confidence and matrix functions
+
+Meyer, Musco, Musco and Woodruff introduce [Hutch++](https://arxiv.org/abs/2010.09649). Chapter 50 derives one explicit budget with elementary confidence amplification. Jiang, Pham, Woodruff and Zhang prove the sharper high-confidence result cited in Chapter 52 in [Optimal sketching for trace estimation](https://arxiv.org/abs/2111.00664). For any lower-bound comparison record whether queries can depend on earlier outputs and which arithmetic model is used. Epperly, Tropp and Webber introduce [XTrace and XNysTrace](https://arxiv.org/abs/2301.07825). Study their efficient implementation after deriving the leave-one-out estimator by hand.
+
+For symmetric indefinite inputs and determinants see Cortinovis and Kressner on [randomized trace estimates](https://arxiv.org/abs/2005.10009). For the broader spectral measure problem read Chen, Trogdon and Ubaru on [stochastic Lanczos quadrature](https://arxiv.org/abs/2105.06595). A uniform error for an entire cumulative distribution differs from an error for one smooth function of the eigenvalues.
+
+Cortinovis and Toni’s preprint on [detecting when a single probe suffices](https://arxiv.org/abs/2601.05778) motivates the allocation problem of Chapters 57–60. Compare their decision procedure with the sufficient Frobenius test of Chapter 57 on the same pilot. Record how much auxiliary information each procedure uses. A useful report distinguishes a rigorous error certificate from an empirical predictor of small error.
+
+## Subject index by chapter
+
+**A–D.** Adaptive stopping 45, 57, 60. Angle bound 7. Block Krylov space 36, 42. Chernoff inequality 20, 29. Coherence 14–17, 22. Compression 31, 49, 54. Confidence amplification 9, 48, 50. Control variate 59. Covariance 19, 51, 59. Cross term 7, 23. Deflation 49–51, 58. Determinant 55–57. Distortion 5–15.
+
+**E–L.** Effective dimension 28–29, 41. Embedding 5–15, 20. Exchangeability 51. Failure event 1, 9–13, 21, 44–45, 48. Frobenius norm 4, 19, 32–33, 47–50. Gaussian test 10–12, 33–34, 44. Gram matrix 18–20. Hadamard transform 14–15. Hutch++ 50, 52. Importance sampling 18–19. Isotropy 8, 46, 53. Lanczos 54–57. Least squares 1–7, 23–27. Leverage 16–22, 28–29. Logarithm 55–57.
+
+**M–R.** Matrix access model 1, 42–46, 52. Median 9, 48. Moment 8–10, 47, 53–54. Net 12. Nonadaptive queries 52. Nyström approximation 39–41, 56. Oversampling 32–34, 42. PCA 37–38. Power iteration 35. Preconditioning 25–27, 41, 56. Projection cost 30. QR factorization 2, 25, 31. Quadrature 53–57. Rank truncation 37, 40. Refinement 26–27. Ridge parameter 28. Roundoff 27, 35, 54.
+
+**S–Z.** Sample mean 9, 48–51. Sign probe 8, 13, 46–51, 58. Singular values 3–4, 31–38. Spectral measure 53. Streaming 40, 42–45. Subspace iteration 35. Tail energy 32–34, 50. Trace 39–40, 46–60. Unbiasedness 19, 46, 51, 59. Variance 19, 47–52, 57–60. XTrace 51.
+-/
+
+end C26

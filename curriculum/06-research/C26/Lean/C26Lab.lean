@@ -1,0 +1,20 @@
+import C26
+import C26Lab.Formalization
+
+set_option warningAsError true
+
+open C26.Formalization
+
+-- The probe census of Chapter 58. Products on the three
+-- active edges have weights 6, 3 and 2.
+example :
+    let d := fun i : Nat =>
+      if i = 0 then (10 : Int) else if i = 1 then 5
+      else if i = 2 then 2 else 1
+    let w := fun e : Edge =>
+      if e.j = 1 then (6 : Int) else if e.i = 0 then 3 else 2
+    let zs := ensemble [0,1,2,3]
+    let f := probe [0,1,2,3] triangle d w
+    total zs f = 16*18 ∧
+    total zs (fun z => (f z - 18)^2) = 16*196 := by
+  decide

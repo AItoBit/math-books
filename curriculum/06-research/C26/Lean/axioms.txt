@@ -1,0 +1,22 @@
+C26 · supplemental public declarations · Lean 4.36.0
+Source SHA256 32a5dfc205ba05b45333f614d73a1cf4646e609cad4ad1b7a8e33e76ec6435c8
+Public theorems 19
+'C26.Formalization.flip_twice' depends on axioms: [propext, Quot.sound]
+'C26.Formalization.flip_swap' depends on axioms: [Quot.sound]
+'C26.Formalization.size' depends on axioms: [propext, Quot.sound]
+'C26.Formalization.perm_flip' depends on axioms: [propext, Quot.sound]
+'C26.Formalization.odd_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.Formalization.sign_square' does not depend on any axioms
+'C26.Formalization.sign_flip' depends on axioms: [propext]
+'C26.Formalization.sign_other' depends on axioms: [propext]
+'C26.Formalization.chi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.Formalization.chi_square' depends on axioms: [propext]
+'C26.Formalization.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.Formalization.mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.Formalization.cross_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.Formalization.mixed_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.Formalization.centered' depends on axioms: [propext, Quot.sound]
+'C26.Formalization.unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.Formalization.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.Formalization.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.Formalization.triangle_example' does not depend on any axioms

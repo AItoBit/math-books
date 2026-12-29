@@ -1,5 +1,5 @@
 """Call from the repository root with one catalogue code."""
-import csv, os, sys
+import csv, json, os, re, sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
@@ -19,12 +19,23 @@ art.update({
     "A25": ("Hyperbolic and", "Cubulated Groups", "Geodesic intervals from lines to grids"),
     "A26": ("Representations of", "Finite Groups of Lie Type", "Projective points and permutation actions"),
 })
+assert re.fullmatch(r"[A-Z][A-Z0-9]+", code)
+profile_file = Path(__file__).with_name("profiles") / (code + ".json")
+profile = json.loads(profile_file.read_text(encoding="utf-8")) if profile_file.exists() else {}
+if profile:
+    art[code] = profile["cover"]
 assert code in art
-row = next(r for r in csv.DictReader((folder/"volumes.csv").open()) if r["code"]==code)
+with (folder / "volumes.csv").open(encoding="utf-8") as stream:
+    row = next((r for r in csv.DictReader(stream) if r["code"] == code), None)
+if row is None:
+    # A research companion has no prescribed page count or curriculum number.
+    assert profile.get("companion")
+    row = {"title": profile["companion"], "pages": None}
 title = row["title"]
 assert " ".join(art[code][:2]).strip()==title
-target = int(row["pages"])
+target = int(row["pages"]) if row["pages"] else None
 area = "ALGEBRA" if code.startswith("A") else "FOUNDATIONS"
+area = profile.get('area', area)
 destination = folder/code
 destination.mkdir(exist_ok=True)
 os.chdir(destination)

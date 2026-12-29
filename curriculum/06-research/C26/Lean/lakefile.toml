@@ -1,0 +1,9 @@
+name = "c26-formalization"
+defaultTargets = ["C26Lab"]
+
+[[lean_lib]]
+name = "C26"
+srcDir = ".."
+
+[[lean_lib]]
+name = "C26Lab"

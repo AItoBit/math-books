@@ -1,5 +1,5 @@
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-51ccbc5658e7cc7aebd0d68d20ae151e841e9998ec70b5f810c6c418510a4fe1
+27c60c1907a20e0be82352d1b67b5aa92421c5f3481bcad7da3cb87398a0dc2c
 Checked declarations: 240
 'C26.cfLossPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBudget' depends on axioms: [propext, Quot.sound]

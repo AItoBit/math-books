@@ -1,5 +1,20 @@
 import C26
 import C26Lab.Formalization
+import C26Lab.Query
+import C26Lab.Design
+import C26Lab.Risk
+import C26Lab.Fit
+import C26Lab.Scale
+import C26Lab.Energy
+import C26Lab.Angles
+import C26Lab.Transfer
+import C26Lab.Fourth
+import C26Lab.Median
+import C26Lab.Tilt
+import C26Lab.Dimension
+import C26Lab.Leverage
+import C26Lab.Probes
+import C26Lab.Trace
 
 set_option warningAsError true
 

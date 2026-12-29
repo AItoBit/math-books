@@ -35,7 +35,7 @@ We work over the reals unless otherwise stated. A data matrix normally has n row
 
 The prose gives the mathematical argument. Each numbered result has a Lean 4 declaration immediately below its proof or solution. Its type specifies the checked part, which may be a general algebraic identity, a discrete model or an implication with an analytic hypothesis made explicit. For a rational estimate, read the factors used to clear denominators before interpreting a natural-number inequality. Natural subtraction truncates at zero. Integer subtraction retains the sign.
 
-The accompanying Lean project imports the complete book and a separate library on finite probe averages. It can be checked without a numerical library. In particular, checking a bound conditional on a moment estimate does not prove the analytic moment estimate itself. The external results and their hypotheses are identified where they are used.
+The accompanying Lean project imports the complete book and a set of companion modules in C26Lab. It can be checked without a numerical library. In particular, checking a bound conditional on a moment estimate does not prove the analytic moment estimate itself. The external results and their hypotheses are identified where they are used.
 -/
 
 /-!
@@ -68,11 +68,21 @@ theorem cfLossPair (x : Int) :
   grind
 
 /-!
+## Turning loss into an observation
+
+Let the solver announce a real number x and decode it as positive exactly when x is positive. On the positive input a wrong decision gives x ≤ 0, hence (x−1)² ≥ 1. On the negative input a wrong decision gives x > 0, hence (x+1)² > 1. In either case the noisy loss cannot be less than two. An exact fit in the noiseless experiment must return the signed unit itself.
+
+The implication goes one way. Guessing a positive sign and returning ten would be disastrous even if the hidden response were positive. For a lower bound we can afford to credit such a leaf. To establish attainability we must also specify the magnitude. In the companion proofs, the sign recovery lemma handles the first step and the exact sign construction handles the second.
+
 ## Adaptive requests
 
 Put a uniform distribution on the special position among n candidate rows, independently of a fair response sign. Condition first on every random choice internal to the algorithm. Follow its execution on answers that always report zero. This produces a fixed list of at most m distinct requested indices if the algorithm has a budget of m calls. Repeated requests only shorten that list of distinct indices.
 
-The real execution reaches J if and only if the zero-answer list contains J. Until then the answers agree, even for an adaptive algorithm. On a miss the output is independent of the sign and succeeds for at most one sign. If the list has h distinct indices, at most 2h+(n−h) of the 2n equally likely inputs can succeed. Averaging over the internal choices yields success probability at most one half plus m divided by 2n. A uniform success guarantee on every input implies the same guarantee under this particular distribution.
+The actual execution reaches J if and only if the zero-answer list contains J. Until then the answers agree, even for an adaptive algorithm. On a miss the output is independent of the sign and succeeds for at most one sign. If the list has h distinct indices, at most 2h+(n−h) of the 2n equally likely inputs can succeed. Averaging over the internal choices yields success probability at most one half plus m divided by 2n. A uniform success guarantee on every input implies the same guarantee under this particular distribution.
+
+There is a small trap in charging calls to a nonexistent data file. A solver might be promised that some response is nonzero. Its advertised budget need only hold on files satisfying that promise. Suppose a candidate never occurs on the zero path. Put the hidden entry there. All replies agree with that path, so its distinct calls have been made on a genuine input. Otherwise take the last candidate to occur for the first time on the zero path. The actual execution with this hidden entry asks for every candidate by the time it reaches that position. In both cases the count of distinct candidates on the zero path is bounded by a cost paid on a promised input.
+
+The proof for the last remaining candidate uses the second idea recursively. Postpone a hit while a different candidate remains available. The argument permits revisits and early stopping. It never needs to charge a call made after the last possible first hit.
 
 **Proposition 1.2 · A necessary budget.** Success on nine tenths of all sign and position pairs forces inspection of at least four fifths of the candidate rows on the zero path for a deterministic algorithm.
 
@@ -88,7 +98,7 @@ theorem cfBudget (n h wins : Nat) (u : h ≤ n)
 
 **Exercise 1.3 · Achieve the bound.** For n equal to fifteen, find the smallest number of distinct requests that allows failure probability at most one tenth on every input. Describe the randomization explicitly.
 
-**Solution.** Choose twelve distinct positions uniformly without replacement. A hit reveals the sign. On a miss guess it by an independent fair coin. Each fixed position is missed with probability three fifteenths. A wrong guess costs another factor one half, giving one tenth. With eleven requests the upper bound on the success count is twenty-six out of thirty, too small.
+**Solution.** Choose a uniformly random twelve-element subset and inspect it in increasing order, stopping at the first hit. A hit reveals the sign. Return the signed unit you observe. On a miss return the signed unit chosen by an independent fair coin. Each fixed position is missed with probability three fifteenths. A wrong guess costs another factor one half, giving one tenth. With eleven requests the upper bound on the success count is twenty-six out of thirty, too small.
 -/
 
 theorem cfFifteen :
@@ -97,6 +107,14 @@ theorem cfFifteen :
   decide
 
 /-!
+## A finite random tape you can inspect
+
+Make one ticket for every increasing list of twelve positions. The first candidate can either be included, leaving eleven more choices, or excluded, leaving twelve. This recurrence enumerates the tickets without duplication. There are 455 tickets. Fix an arbitrary hidden position before drawing. Including it leaves eleven choices among fourteen, so 364 tickets hit it. This argument applies even to the final position, although the solver may stop early on many other inputs.
+
+Issue each ticket twice, once with each fallback sign. Each hit earns two successes. Each miss earns one. For either fixed response the count is therefore 455+364 = 819 successes in 910 equally likely runs. The maximum number of calls is twelve and no history repeats a position. The proof in Design.threshold compares this concrete strategy with arbitrary finite lotteries over adaptive query trees. The proof of the lower bound on the loss needs only monotonicity, constant preservation and additivity of the seed average on bounded counts.
+
+Try deleting the fallback coin while always guessing positive. The average over the two signs is unchanged. A negative input now loses on all 91 missing tickets. It is the per-input requirement that makes a fair fallback useful.
+
 ## Paying for access
 
 Linear sketching changes the resources available. In one pass over all rows we can accumulate weighted sums into a smaller array and perform expensive factorizations only on that array. The hard row then participates even when the number of retained sums is small. In another model an index structure built from the design lets us draw nonuniform rows many times for different responses. Such an index costs time or memory to build. Claims about a fast solve need to specify which of these arrangements is available.
@@ -126,6 +144,8 @@ Put y = Qᵀb and e = b−Qy. Then Qᵀe vanishes. Every residual is the sum of 
 F(x) = ‖Rx−y‖² + ‖e‖².
 
 Since R maps onto the r-dimensional coordinate space, there is at least one solution to Rx = y. Every such solution gives the same prediction Qy and the same minimum squared residual ‖e‖². Any two of these coefficients differ by a vector in the kernel of A. This proof includes b already in the column space and the zero matrix with its empty orthonormal basis.
+
+Two logically different choices are being made. One is a coordinate system for the column space. The other is a coefficient for a particular right-hand side. The companion result Fit.minimum accepts the factorization, orthonormality and surjectivity as explicit inputs. A second route through the normal equations avoids these inputs. Along any line through a minimizer the linear term in the loss expansion must vanish, since otherwise a sufficiently small step of the opposite sign improves the fit. Conversely, a vanishing cross term leaves a sum of the old loss and a nonnegative square. This argument is useful when a numerical method produces a candidate but never produces Q.
 
 **Lemma 2.1 · The cross term.** If two plane vectors (a,b) and (u,v) have zero inner product then the squared length of their difference is the sum of the two squared lengths.
 
@@ -235,6 +255,8 @@ theorem cfRoundedGram :
 
 /-!
 
+A rounding check must exclude every other grid point. In units of the grid spacing, an entry at distance strictly less than one half from a given integer is closer to that integer than to any other. The strict inequality matters at a tie. The proof in Scale.nearestOne first treats an arbitrary integer competitor and only then specializes to the hundredth grid. A determinant computed from exactly rounded entries can still carry the wrong rank information.
+
 **Proposition 3.3 · A determinant test for two columns.** The determinant of the Gram matrix of two plane columns equals the square of their signed area.
 
 **Proof.** For columns (a,b) and (c,d), expand the product of the squared norms and subtract the square of ac+bd. The surviving three terms are precisely the expansion of (ad−bc)². This identifies the quantity lost by rounding in the preceding example.
@@ -320,6 +342,8 @@ theorem cfPreference :
   decide
 
 /-!
+The difference in ranking survives a consistent change of orthonormal coordinates. The directions at which the worst errors occur may change. The worst squared length itself stays fixed because an orthogonal change takes the unit sphere onto itself. A surjectivity hypothesis is essential in this argument. An isometric injection into a larger space might miss the maximizing direction altogether. The Energy module distinguishes preservation of length from coverage of the unit sphere.
+
 ## The quadratic form of a distortion
 
 For a linear sketch S, the squared norm change at a vector u is uᵀ(SᵀS−I)u. On the subspace represented by an orthonormal matrix Q it suffices to analyze H = QᵀSᵀSQ−I. This is a symmetric matrix. The maximum absolute quadratic form on the unit sphere equals its largest absolute eigenvalue by orthogonal diagonalization. Thus a small spectral norm of H is exactly the uniform relative squared norm guarantee on the subspace. The Frobenius norm supplies a sufficient bound and may be larger.
@@ -382,6 +406,8 @@ theorem cfCondition (p q : Nat) (h : p < q) :
   omega
 
 /-!
+There is a rational test case at the cutoff. Take columns (6,2)/5 and (−1,3)/5. Their dot product vanishes. The squared length of the image of (x,y), multiplied by 25, is 40x²+10y². On the unit circle the extrema are 40 and 10 in these units, so the unscaled squared lengths range from two fifths to eight fifths. The ratio of the endpoint lengths is exactly two. The companion proof of sharpness checks the whole plane as well as the two witnesses.
+
 ## From lengths to angles
 
 For a symmetric distortion matrix H of spectral norm at most ε, Cauchy–Schwarz gives an absolute bilinear bound of ε times the product of the two input lengths. This controls the change of inner products on W. A direct route with no eigenvectors uses polarization. For unit vectors u,v subtract the squared errors at u+v and u−v. The result is four times the inner product error. The sum of the two squared lengths is four. Apply the two squared norm bounds, divide by four and then restore the lengths. Zero inputs are immediate.
@@ -685,9 +711,9 @@ theorem cfRepeatBudget :
 
 /-!
 
-**Proposition 9.3 · Median robustness.** In a sorted list of 2h+1 values, if the median is below the target interval then at least h+1 values lie below it. If it is above, at least h+1 lie above it. In either case at most h values can be good.
+**Proposition 9.3 · Median robustness.** In a sorted list of 2h+1 values, if the median is below the target interval then at least h+1 values lie below the lower endpoint. If the median is above the interval, at least h+1 lie above the upper endpoint. In either case at most h values can be good.
 
-**Proof.** The median has h entries on each side in sorted order. When it is too small, all preceding values are also too small. When it is too large use all following values. The checked arithmetic counts what can remain among the other values.
+**Proof.** The median has h entries on each side in sorted order. When it is too small, all preceding values are also too small. When it is too large use all following values. Equal values cause no difficulty. We compare each with an endpoint of the interval, never with a strict inequality against the middle value. The companion theorem Median.robustness starts with a sorted list split into two halves of equal size and the middle element. It derives the counts before applying the arithmetic below.
 -/
 
 theorem cfMedian (h below above good : Nat)
@@ -767,6 +793,12 @@ theorem cfGaussianBudget :
   decide
 
 /-!
+## An exponent check without logarithms
+
+A second certificate avoids taking a logarithm. The tangent bound exp(x) ≥ 1+x gives exp(7/400) ≥ 407/400. Raise to the fortieth power. The integer inequality 407 to the fortieth power > 2 times 400 to the fortieth power shows that exp(7/10) exceeds two. Use twenty-one copies of this comparison, the inequality 1882/128 ≥ 21 times 7/10, and the identity exp(z) exp(−z) = 1. The leading factor two in the tail estimate consumes one of the twenty-one bits.
+
+This proof is a useful way to audit a reported row budget. The Tilt module starts from the stated tail bound. It tracks the four properties of the exponential used in the calculation, namely its value at zero, the addition law, positivity and the tangent inequality. Deriving the Gaussian integral and deciding whether the proposed random sketch satisfies its hypotheses remain separate analytic questions.
+
 ## A variance check on the exponent
 
 The squared standard normal has expectation one and variance two, from the second and fourth moments one and three. These moments follow by integration by parts in the same Gaussian density. Hence the typical deviation of Y/m is on the scale √(2/m). The exponential bound becomes informative at the same scale when the failure probability is a fixed small constant. This comparison does not prove a lower bound on the number of rows required by other distributions.
@@ -1685,9 +1717,9 @@ Explicitly forming B by n triangular solves still costs order nd² operations on
 
 Solve RW = Ω once for k right sides, form AW, and compute the squared row norms wᵢ of AW. This expression equals BΩ in exact arithmetic. Its main arithmetic beyond the first factorization is of order d²k plus k times the number of nonzero entries of A, together with the output cost of reading nk entries. Rows of AW can be handled in blocks and discarded after accumulating their norms. When k exceeds d, the second compression may be an unnecessary expense.
 
-**Proposition 22.2 · Normalize after taking both bounds.** If every score is between zero and one, the scores sum to d, and the weights satisfy the conclusion of Lemma 22.1, sampling proportional to the weights yields B at most 4d in the notation of Chapter 18.
+**Proposition 22.2 · Normalize after taking both bounds.** If every score is between zero and one, the scores sum to a positive d, and the weights satisfy the conclusion of Lemma 22.1, sampling proportional to the weights yields B at most 4d in the notation of Chapter 18.
 
-**Proof.** The total weight W is at most 2d. Thus every positive-score row has probability at least ℓᵢ divided by 4d. The symbol B in this conclusion denotes the maximum sampling ratio. The matrix of transformed coordinates was used only to construct the weights.
+**Proof.** The total weight W lies between d/2 and 2d by summing the two pointwise bounds. It is positive, so the normalized weights sum to one. If d were zero, all weights would vanish and proportional sampling would be undefined. For positive d, every positive-score row has probability at least ℓᵢ divided by 4d. The symbol B in this conclusion denotes the maximum sampling ratio. The matrix of transformed coordinates was used only to construct the weights.
 -/
 
 theorem rsNormalize (l w d W : Nat) (a : l ≤ 2*w)
@@ -1699,7 +1731,7 @@ theorem rsNormalize (l w d W : Nat) (a : l ≤ 2*w)
 
 /-!
 
-**Exercise 22.3 · A hidden dependence.** Suppose k is less than d. Can a fixed realization of the right map preserve every possible row an adversary might choose after seeing it? Give the two-dimensional version.
+**Exercise 22.3 · A hidden dependence.** Suppose k is less than d. Can a fixed realization of the right map preserve the squared norm of every row chosen after seeing it, with relative error γ strictly below one? Give the two-dimensional version.
 
 **Solution.** The transpose of the map has a nonzero null vector by dimension. For a single column (a,b) with at least one nonzero entry, the perpendicular row (−b,a) is annihilated. Thus a fixed-list guarantee must be applied before allowing a choice of rows that depends on the same randomness.
 -/
@@ -1710,6 +1742,12 @@ theorem rsNullRow (a b : Int) (h : a ≠ 0 ∨ b ≠ 0) :
   omega
 
 /-!
+
+## Construct a missing row
+
+Here is a way to find the obstruction, without knowing the rank in advance. Think of the transpose of the sketch as a linear map from d inputs to k outputs. If there is no output, take any coordinate vector. Otherwise write f for the first output. Insert a leading zero into a shorter vector x to obtain Ux. If f vanishes on all padded vectors, use these as the reduced inputs. Otherwise find a pivot v whose first entry is one with f(v) nonzero. Try the first unit vector. If its reading is zero, add a padded vector with nonzero reading.
+
+Send x to f(v) Ux minus f(Ux) v. The first output cancels. If the constructed vector vanishes, its first coordinate forces f(Ux) to be zero and then f(v) Ux forces x to be zero. The remaining system has d−1 free inputs and k−1 outputs. A nonzero solution of that smaller problem therefore lifts to a nonzero solution of the original problem. This is the induction used in Dimension.kernel. Once a nonzero erased row is available, every lower guarantee with γ below one requires a strictly positive squared output. The erased row contradicts all those guarantees at once.
 
 **Exercise 22.4 · Counting the work.** In an idealized model charge nd² for forming the full transformed table and (d²+nd)k for the compressed alternative. For n equal to ten thousand and d equal to two hundred, determine the greatest integer k with a strict saving. Which costs are being held fixed?
 
@@ -3598,7 +3636,9 @@ theorem trBlind :
 
 **Exercise 46.4 · A nonsymmetric input.** Which portion of a real square matrix is visible in a quadratic measurement? Explain why estimating the trace of a nonsymmetric matrix is still possible.
 
-**Solution.** A scalar is equal to its transpose. Thus zᵀAz equals zᵀAᵀz and hence the measurement of the symmetric part. A skew-symmetric matrix has zero diagonal and contributes zero. The trace of the symmetric part is the original trace. In a plane the mixed terms of the skew part cancel for every pair of coordinates.
+**Solution.** A scalar is equal to its transpose. Thus zᵀAz equals zᵀAᵀz and hence the measurement of the symmetric part. A skew-symmetric matrix has zero diagonal and contributes zero. The trace of the symmetric part is the original trace. For the converse let Q(v) denote the observed scalar. The value Q(eᵢ) gives the diagonal entry at i. Subtract Q(eᵢ) and Q(eⱼ) from Q(eᵢ+eⱼ). The result is the sum of the two transposed entries. Dividing by two recovers their symmetric part. Thus two matrices give identical measurements on all vectors precisely when their symmetric parts coincide.
+
+There is also a direct route to unbiasedness. Expand the reading as a double sum. On averaging, a diagonal term has multiplier one. Each off-diagonal term has multiplier zero because the second moment matrix is the identity. Trace.visible_iff proves the information statement. Trace.sign_trace constructs the fair sign average in every finite dimension and proves the trace formula even for a nonsymmetric input.
 -/
 
 theorem trSkew (b x y : Int) : b*x*y - b*y*x = 0 := by
@@ -4727,6 +4767,14 @@ Meyer, Musco, Musco and Woodruff introduce [Hutch++](https://arxiv.org/abs/2010.
 For symmetric indefinite inputs and determinants see Cortinovis and Kressner on [randomized trace estimates](https://arxiv.org/abs/2005.10009). For the broader spectral measure problem read Chen, Trogdon and Ubaru on [stochastic Lanczos quadrature](https://arxiv.org/abs/2105.06595). A uniform error for an entire cumulative distribution differs from an error for one smooth function of the eigenvalues.
 
 Cortinovis and Toni’s preprint on [detecting when a single probe suffices](https://arxiv.org/abs/2601.05778) motivates the allocation problem of Chapters 57–60. Compare their decision procedure with the sufficient Frobenius test of Chapter 57 on the same pilot. Record how much auxiliary information each procedure uses. A useful report distinguishes a rigorous error certificate from an empirical predictor of small error.
+
+## Three seminar problems for a second reading
+
+Read Martínez Aguilar and Grigori on [block leverage score homogenizers](https://arxiv.org/abs/2612.18422). Assign the rows of a tall matrix to workers. Can two partitions with identical individual leverage scores give different maximum total leverage per worker? Specify what a parallel sampler would have to measure before deciding how many rows to keep on each worker. Compare this question with the pointwise guarantee in Chapter 22.
+
+Jeendgar, Flint and Anzt consider [low-precision randomized sketching](https://arxiv.org/abs/2606.20195). In the experiment of Chapter 3, move the rounding operation from the saved Gram entries to the individual contributions before accumulation. Which numerical file changes? Give separate error budgets for forming the sketch and for solving the resulting least squares problem. Identify the first step at which a guarantee in exact arithmetic ceases to be directly applicable.
+
+Compare Hallman's [two variations on XTrace](https://arxiv.org/abs/2512.02316) with Chapter 51. If the test vectors are stored as columns, which span is preserved by a right orthogonal transformation? Which leave-one-out spans depend on the chosen coordinates? Design a small experiment separating randomness in the span from randomness in its representation. Treat these papers as research readings. Their conclusions are outside the companion proof audit.
 
 ## Subject index by chapter
 

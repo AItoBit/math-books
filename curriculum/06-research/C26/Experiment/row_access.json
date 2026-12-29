@@ -1,0 +1,31 @@
+{
+  "positions": 15,
+  "budget": 12,
+  "tickets": 455,
+  "seeds": 910,
+  "runs": 27300,
+  "inputs_by_successes": {
+    "819": 30
+  },
+  "inputs_by_successes_with_positive_fallback_only": {
+    "364": 15,
+    "455": 15
+  },
+  "worst_success_probability": "9/10",
+  "worst_with_positive_fallback_only": "4/5",
+  "calls_histogram": {
+    "1": 1820,
+    "2": 1820,
+    "3": 1820,
+    "4": 1820,
+    "5": 1820,
+    "6": 1820,
+    "7": 1820,
+    "8": 1820,
+    "9": 1820,
+    "10": 1820,
+    "11": 1820,
+    "12": 7280
+  },
+  "mean_calls": "38/5"
+}

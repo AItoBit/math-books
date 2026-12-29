@@ -1,7 +1,11 @@
 name = "c37-book"
-defaultTargets = ["C37"]
+defaultTargets = ["C37", "Seminar"]
 
 [[lean_lib]]
 name = "C37"
 srcDir = ".."
 leanOptions = {doc.verso = true, warningAsError = true}
+
+[[lean_lib]]
+name = "Seminar"
+leanOptions = {warningAsError = true}

@@ -28,3 +28,18 @@ The [proof index](../proofs.md) gives the mathematical statements and the source
 An example client can import C37 and refer to C37.bpOptimal, C37.bpSharp, C37.dpShortfall, C37.tdForwardBackward, C37.tdStable, C37.offDRBound, C37.offMinimax and C37.offChoose.
 
 The standard dependencies permitted by the verifier are propext, Classical.choice and Quot.sound. An unproved placeholder or a declared extra axiom is rejected. The verifier reads the existing report by default. For a deliberate new edition, rebuild the book audit and then use `python verify.py --write` to refresh the coverage map after reviewing the source changes.
+
+## A second reading of the proofs
+
+The [offline comparison](Guide.html) presents the actual Lean declarations next to all 260 numbered arguments. [Scope notes](scope.tsv) identify the individual hypotheses and conclusions and the PDF page on which each problem begins. The [generator](guide.py) checks the identifiers against the proof map and verifies that each page belongs to its chapter. The page numbers were read from the illustrated PDF. When the layout changes, refresh them before regenerating the guide.
+
+The four companion modules import the same C37 book. Their 68 additional theorems have a separate [machine-generated audit](SeminarAudit.lean) and [dependency report](seminar-axioms.txt). Running the main verification command checks both groups, including the file hashes and the generated guide.
+
+| Module | Theorems | Scope |
+| --- | ---: | --- |
+| [Readings](Seminar/Readings.lean) | 9 | [Representing a finite law by weights](Seminar/Readings.md) |
+| [Paths](Seminar/Paths.lean) | 21 | [Trap costs, trace identities, replay and ties](Seminar/Paths.md) |
+| [Coins](Seminar/Coins.lean) | 18 | [Menu optimization, optimality witnesses and the 7/16 choice](Seminar/Coins.md) |
+| [Census](Seminar/Census.lean) | 20 | [Exact counts and the largest grid gap](Seminar/Census.md) |
+
+The proofs apply to the models and assumptions in their statements. The guide records a mathematical comparison of the numbered statements and their Lean types. Lean checks the formal statements. It does not parse or certify the English prose, external literature, Python implementation or open research questions.

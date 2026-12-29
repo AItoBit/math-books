@@ -20,7 +20,7 @@ theorem bpConst (c : Rat) (d : bpLaw X) :
 
 Offer 9 with probability one third. On the remaining branch toss a fair coin for 3 or −6. Calculate the mean payment, using the identity function to read the payment at each leaf.
 
-Checked inline · 1. A lottery behind a transition · PDF code p. 16 · EPUB c1.xhtml · [C37.bpNested](C37.lean#L103)
+Checked inline · 1. A lottery behind a transition · PDF code p. 17 · EPUB c1.xhtml · [C37.bpNested](C37.lean#L103)
 
 ```lean
 theorem bpNested :
@@ -35,7 +35,7 @@ theorem bpNested :
 
 If f(x) ≤ g(x) at all leaves of a lottery, the mean of f is at most the mean of g.
 
-Checked inline · 1. A lottery behind a transition · PDF code p. 17 · EPUB c1.xhtml · [C37.bpMeanLe](C37.lean#L121)
+Checked inline · 1. A lottery behind a transition · PDF code p. 18 · EPUB c1.xhtml · [C37.bpMeanLe](C37.lean#L121)
 
 ```lean
 theorem bpMeanLe (d : bpLaw X) (f g : X → Rat)
@@ -50,7 +50,7 @@ theorem bpMeanLe (d : bpLaw X) (f g : X → Rat)
 
 Find a rational lottery with mean zero for the identity observation in which the test that every leaf equals zero fails.
 
-Checked inline · 1. A lottery behind a transition · PDF code p. 18 · EPUB c1.xhtml · [C37.bpInvisible](C37.lean#L140)
+Checked inline · 1. A lottery behind a transition · PDF code p. 19 · EPUB c1.xhtml · [C37.bpInvisible](C37.lean#L140)
 
 ```lean
 theorem bpInvisible :
@@ -63,7 +63,7 @@ theorem bpInvisible :
 
 For any f and g on a common output type, rational a and b and lottery d, the mean of af+bg is a times the mean of f plus b times the mean of g.
 
-Checked inline · 2. What averaging preserves · PDF code p. 20 · EPUB c2.xhtml · [C37.bpLinear](C37.lean#L163)
+Checked inline · 2. What averaging preserves · PDF code p. 21 · EPUB c2.xhtml · [C37.bpLinear](C37.lean#L163)
 
 ```lean
 theorem bpLinear (d : bpLaw X) (a b : Rat)
@@ -77,7 +77,7 @@ theorem bpLinear (d : bpLaw X) (a b : Rat)
 
 Express the mean of f−g as a difference of two means. Explain where the use of a common draw occurs in this identity.
 
-Checked inline · 2. What averaging preserves · PDF code p. 21 · EPUB c2.xhtml · [C37.bpMinus](C37.lean#L179)
+Checked inline · 2. What averaging preserves · PDF code p. 22 · EPUB c2.xhtml · [C37.bpMinus](C37.lean#L179)
 
 ```lean
 theorem bpMinus (d : bpLaw X) (f g : X → Rat) :
@@ -90,7 +90,7 @@ theorem bpMinus (d : bpLaw X) (f g : X → Rat) :
 
 If f(x) ≤ g(x)+c at each leaf of d then E(f) ≤ E(g)+c. The allowance c can have either sign.
 
-Checked inline · 2. What averaging preserves · PDF code p. 22 · EPUB c2.xhtml · [C37.bpAllowance](C37.lean#L198)
+Checked inline · 2. What averaging preserves · PDF code p. 23 · EPUB c2.xhtml · [C37.bpAllowance](C37.lean#L198)
 
 ```lean
 theorem bpAllowance (d : bpLaw X) (f g : X → Rat)
@@ -105,7 +105,7 @@ theorem bpAllowance (d : bpLaw X) (f g : X → Rat)
 
 Suppose f(x) ≤ g(x)+c for every x. Show that the mean comparison with allowance c holds for any d on this type.
 
-Checked inline · 2. What averaging preserves · PDF code p. 23 · EPUB c2.xhtml · [C37.bpUniform](C37.lean#L217)
+Checked inline · 2. What averaging preserves · PDF code p. 24 · EPUB c2.xhtml · [C37.bpUniform](C37.lean#L217)
 
 ```lean
 theorem bpUniform (d : bpLaw X) (f g : X → Rat)
@@ -118,7 +118,7 @@ theorem bpUniform (d : bpLaw X) (f g : X → Rat)
 
 The action returned by Pick occurs in the menu.
 
-Checked inline · 3. Choosing from a finite menu · PDF code p. 26 · EPUB c3.xhtml · [C37.bpMember](C37.lean#L261)
+Checked inline · 3. Choosing from a finite menu · PDF code p. 27 · EPUB c3.xhtml · [C37.bpMember](C37.lean#L261)
 
 ```lean
 theorem bpMember (m : bpMenu A) (f : A → Rat) :
@@ -130,7 +130,7 @@ theorem bpMember (m : bpMenu A) (f : A → Rat) :
 
 Let a and b have equal scores under f. Show that the two-tip menu with a on the left and b on the right selects a.
 
-Checked inline · 3. Choosing from a finite menu · PDF code p. 26 · EPUB c3.xhtml · [C37.bpTie](C37.lean#L277)
+Checked inline · 3. Choosing from a finite menu · PDF code p. 27 · EPUB c3.xhtml · [C37.bpTie](C37.lean#L277)
 
 ```lean
 theorem bpTie (a b : A) (f : A → Rat)
@@ -143,7 +143,7 @@ theorem bpTie (a b : A) (f : A → Rat)
 
 Every available a has score f(a) at most Top for the given menu and f.
 
-Checked inline · 3. Choosing from a finite menu · PDF code p. 27 · EPUB c3.xhtml · [C37.bpMax](C37.lean#L293)
+Checked inline · 3. Choosing from a finite menu · PDF code p. 28 · EPUB c3.xhtml · [C37.bpMax](C37.lean#L293)
 
 ```lean
 theorem bpMax (m : bpMenu A) (f : A → Rat)
@@ -155,7 +155,7 @@ theorem bpMax (m : bpMenu A) (f : A → Rat)
 
 For any proposed ceiling z prove that Top is at most z exactly when every available action has score at most z.
 
-Checked inline · 3. Choosing from a finite menu · PDF code p. 28 · EPUB c3.xhtml · [C37.bpCeiling](C37.lean#L316)
+Checked inline · 3. Choosing from a finite menu · PDF code p. 29 · EPUB c3.xhtml · [C37.bpCeiling](C37.lean#L316)
 
 ```lean
 theorem bpCeiling (m : bpMenu A) (f : A → Rat)
@@ -168,7 +168,7 @@ theorem bpCeiling (m : bpMenu A) (f : A → Rat)
 
 If the model draws the pair (r,t) with a single leaf at (s,a), then Q(v,s,a) = r+v(t) for any v.
 
-Checked inline · 4. The action value of waiting · PDF code p. 31 · EPUB c4.xhtml · [C37.bpSure](C37.lean#L357)
+Checked inline · 4. The action value of waiting · PDF code p. 32 · EPUB c4.xhtml · [C37.bpSure](C37.lean#L357)
 
 ```lean
 theorem bpSure (M : bpWorld S A) (v : S → Rat)
@@ -182,7 +182,7 @@ theorem bpSure (M : bpWorld S A) (v : S → Rat)
 
 In the stock problem at true, compute the score of selling, the score of waiting and the backed up value.
 
-Checked inline · 4. The action value of waiting · PDF code p. 33 · EPUB c4.xhtml · [C37.bpWait](C37.lean#L384)
+Checked inline · 4. The action value of waiting · PDF code p. 34 · EPUB c4.xhtml · [C37.bpWait](C37.lean#L384)
 
 ```lean
 theorem bpWait :
@@ -197,7 +197,7 @@ theorem bpWait :
 
 Suppose u(t) ≤ v(t)+c at every state t. Then Q(u,s,a) ≤ Q(v,s,a)+c for every s and a.
 
-Checked inline · 4. The action value of waiting · PDF code p. 34 · EPUB c4.xhtml · [C37.bpQBound](C37.lean#L403)
+Checked inline · 4. The action value of waiting · PDF code p. 35 · EPUB c4.xhtml · [C37.bpQBound](C37.lean#L403)
 
 ```lean
 theorem bpQBound (M : bpWorld S A) (u v : S → Rat)
@@ -211,7 +211,7 @@ theorem bpQBound (M : bpWorld S A) (u v : S → Rat)
 
 Show that u ≤ v at every state implies Q(u,s,a) ≤ Q(v,s,a) at every input.
 
-Checked inline · 4. The action value of waiting · PDF code p. 34 · EPUB c4.xhtml · [C37.bpQMono](C37.lean#L418)
+Checked inline · 4. The action value of waiting · PDF code p. 35 · EPUB c4.xhtml · [C37.bpQMono](C37.lean#L418)
 
 ```lean
 theorem bpQMono (M : bpWorld S A) (u v : S → Rat)
@@ -225,7 +225,7 @@ theorem bpQMono (M : bpWorld S A) (u v : S → Rat)
 
 If f(t) ≤ g(t)+c at every terminal state, the n-step return with terminal f is at most the n-step return with terminal g plus c, at every state and under the same policy.
 
-Checked inline · 5. Evaluating a policy by its clock · PDF code p. 37 · EPUB c5.xhtml · [C37.bpRunBound](C37.lean#L454)
+Checked inline · 5. Evaluating a policy by its clock · PDF code p. 38 · EPUB c5.xhtml · [C37.bpRunBound](C37.lean#L454)
 
 ```lean
 theorem bpRunBound (M : bpWorld S A) (π : bpPolicy M)
@@ -239,7 +239,7 @@ theorem bpRunBound (M : bpWorld S A) (π : bpPolicy M)
 
 Prove that increasing every terminal value by the same c increases the return by exactly c for every horizon and policy.
 
-Checked inline · 5. Evaluating a policy by its clock · PDF code p. 38 · EPUB c5.xhtml · [C37.bpBonus](C37.lean#L470)
+Checked inline · 5. Evaluating a policy by its clock · PDF code p. 39 · EPUB c5.xhtml · [C37.bpBonus](C37.lean#L470)
 
 ```lean
 theorem bpBonus (M : bpWorld S A) (π : bpPolicy M)
@@ -255,7 +255,7 @@ theorem bpBonus (M : bpWorld S A) (π : bpPolicy M)
 
 At any horizon j ≤ n the combined policy with switch n earns exactly the return of the second policy ρ with the same terminal bill.
 
-Checked inline · 5. Evaluating a policy by its clock · PDF code p. 39 · EPUB c5.xhtml · [C37.bpFinal](C37.lean#L506)
+Checked inline · 5. Evaluating a policy by its clock · PDF code p. 40 · EPUB c5.xhtml · [C37.bpFinal](C37.lean#L506)
 
 ```lean
 theorem bpFinal (M : bpWorld S A) (π ρ : bpPolicy M)
@@ -268,7 +268,7 @@ theorem bpFinal (M : bpWorld S A) (π ρ : bpPolicy M)
 
 Prove that the combined run of m+n steps equals the m-step run of π with terminal payment J(ρ,g,n), as functions of the starting state.
 
-Checked inline · 5. Evaluating a policy by its clock · PDF code p. 40 · EPUB c5.xhtml · [C37.bpSplit](C37.lean#L521)
+Checked inline · 5. Evaluating a policy by its clock · PDF code p. 41 · EPUB c5.xhtml · [C37.bpSplit](C37.lean#L521)
 
 ```lean
 theorem bpSplit (M : bpWorld S A) (π ρ : bpPolicy M)
@@ -282,7 +282,7 @@ theorem bpSplit (M : bpWorld S A) (π ρ : bpPolicy M)
 
 For all horizons n and states s, J(π,g,n,s) ≤ V(n,s) for every deterministic Markov policy π.
 
-Checked inline · 6. Constructing an optimal policy · PDF code p. 43 · EPUB c6.xhtml · [C37.bpDominates](C37.lean#L565)
+Checked inline · 6. Constructing an optimal policy · PDF code p. 44 · EPUB c6.xhtml · [C37.bpDominates](C37.lean#L565)
 
 ```lean
 theorem bpDominates (M : bpWorld S A) (g : S → Rat)
@@ -295,7 +295,7 @@ theorem bpDominates (M : bpWorld S A) (g : S → Rat)
 
 Suppose a policy π attains the score V(k+1,s) when tested with continuation V(k) at each index k and state s. Show that the entire n-step return function of π equals V(n).
 
-Checked inline · 6. Constructing an optimal policy · PDF code p. 44 · EPUB c6.xhtml · [C37.bpAttains](C37.lean#L581)
+Checked inline · 6. Constructing an optimal policy · PDF code p. 45 · EPUB c6.xhtml · [C37.bpAttains](C37.lean#L581)
 
 ```lean
 theorem bpAttains (M : bpWorld S A) (g : S → Rat)
@@ -310,7 +310,7 @@ theorem bpAttains (M : bpWorld S A) (g : S → Rat)
 
 The specific greedy policy earns V(n) at every horizon n. At every n and state s its return is at least that of every deterministic Markov policy with the same bill.
 
-Checked inline · 6. Constructing an optimal policy · PDF code p. 45 · EPUB c6.xhtml · [C37.bpOptimal](C37.lean#L602)
+Checked inline · 6. Constructing an optimal policy · PDF code p. 46 · EPUB c6.xhtml · [C37.bpOptimal](C37.lean#L602)
 
 ```lean
 theorem bpOptimal (M : bpWorld S A) (g : S → Rat) :
@@ -325,7 +325,7 @@ theorem bpOptimal (M : bpWorld S A) (g : S → Rat) :
 
 If U(0) = g and U(k+1) = B(U(k)) for all k, show U(n) = V(n) at every horizon.
 
-Checked inline · 6. Constructing an optimal policy · PDF code p. 46 · EPUB c6.xhtml · [C37.bpUnique](C37.lean#L621)
+Checked inline · 6. Constructing an optimal policy · PDF code p. 47 · EPUB c6.xhtml · [C37.bpUnique](C37.lean#L621)
 
 ```lean
 theorem bpUnique (M : bpWorld S A) (g : S → Rat)
@@ -339,7 +339,7 @@ theorem bpUnique (M : bpWorld S A) (g : S → Rat)
 
 Let d be an action lottery with every leaf in m. If f(a) ≤ z for each available a, the mean of f under d is at most z.
 
-Checked inline · 7. Can extra memory improve a decision? · PDF code p. 49 · EPUB c7.xhtml · [C37.bpRandomCeiling](C37.lean#L663)
+Checked inline · 7. Can extra memory improve a decision? · PDF code p. 50 · EPUB c7.xhtml · [C37.bpRandomCeiling](C37.lean#L663)
 
 ```lean
 theorem bpRandomCeiling (d : bpLaw A) (m : bpMenu A)
@@ -356,7 +356,7 @@ theorem bpRandomCeiling (d : bpLaw A) (m : bpMenu A)
 
 Show that the return function from the sole memory under this embedding equals the original policy evaluation at every horizon.
 
-Checked inline · 7. Can extra memory improve a decision? · PDF code p. 51 · EPUB c7.xhtml · [C37.bpEmbedded](C37.lean#L694)
+Checked inline · 7. Can extra memory improve a decision? · PDF code p. 52 · EPUB c7.xhtml · [C37.bpEmbedded](C37.lean#L694)
 
 ```lean
 theorem bpEmbedded (M : bpWorld S A) (π : bpPolicy M)
@@ -369,7 +369,7 @@ theorem bpEmbedded (M : bpWorld S A) (π : bpPolicy M)
 
 The return under any such controller at any initial memory, state and finite horizon is at most V at that state and horizon.
 
-Checked inline · 7. Can extra memory improve a decision? · PDF code p. 52 · EPUB c7.xhtml · [C37.bpHistBound](C37.lean#L716)
+Checked inline · 7. Can extra memory improve a decision? · PDF code p. 53 · EPUB c7.xhtml · [C37.bpHistBound](C37.lean#L716)
 
 ```lean
 theorem bpHistBound (M : bpWorld S A) (p : bpMemory M H)
@@ -383,7 +383,7 @@ theorem bpHistBound (M : bpWorld S A) (p : bpMemory M H)
 
 At fixed n and s, prove that a rational z bounds the return for every memory type, controller and starting memory exactly when V(n,s) ≤ z.
 
-Checked inline · 7. Can extra memory improve a decision? · PDF code p. 53 · EPUB c7.xhtml · [C37.bpLeast](C37.lean#L744)
+Checked inline · 7. Can extra memory improve a decision? · PDF code p. 54 · EPUB c7.xhtml · [C37.bpLeast](C37.lean#L744)
 
 ```lean
 theorem bpLeast (M : bpWorld S A) (g : S → Rat)
@@ -398,7 +398,7 @@ theorem bpLeast (M : bpWorld S A) (g : S → Rat)
 
 At a continuation with full-speed value x and low-speed value y, the full-speed backup is 4+x. The low-speed backup is 1+y if x−y ≤ 2 and (x+y)/2 otherwise.
 
-Checked inline · 8. A machine worth repairing · PDF code p. 56 · EPUB c8.xhtml · [C37.bpThreshold](C37.lean#L786)
+Checked inline · 8. A machine worth repairing · PDF code p. 57 · EPUB c8.xhtml · [C37.bpThreshold](C37.lean#L786)
 
 ```lean
 theorem bpThreshold (v : Bool → Rat) :
@@ -413,22 +413,27 @@ theorem bpThreshold (v : Bool → Rat) :
 
 Compute both values at horizons one and two. Which comparison changes at the second decision horizon?
 
-Checked inline · 8. A machine worth repairing · PDF code p. 57 · EPUB c8.xhtml · [C37.bpTwoShifts](C37.lean#L801)
+Checked inline · 8. A machine worth repairing · PDF code p. 58 · EPUB c8.xhtml · [C37.bpTwoShifts](C37.lean#L801)
 
 ```lean
 theorem bpTwoShifts :
     bpMachine 1 true = 4 ∧ bpMachine 1 false = 1 ∧
-    bpMachine 2 true = 8 ∧ bpMachine 2 false = 5/2
+    bpMachine 2 true = 8 ∧ bpMachine 2 false = 5/2 ∧
+    (bpGreedy bpPlant (fun _ => 0)).act 0 false = false ∧
+    (bpGreedy bpPlant (fun _ => 0)).act 1 false = true
 ```
 
-- Checked inside [C37.bpTwoShifts / a](C37.lean#L804) · `:= bpThreshold (fun _ => 0)`
-- Checked inside [C37.bpTwoShifts / b](C37.lean#L805) · `:= bpThreshold (bpMachine 1)`
+- Checked inside [C37.bpTwoShifts / a](C37.lean#L806) · `:= bpThreshold (fun _ => 0)`
+- Checked inside [C37.bpTwoShifts / b](C37.lean#L807) · `:= bpThreshold (bpMachine 1)`
+- Checked inside [C37.bpTwoShifts / pick](C37.lean#L813) · `(v : Bool → Rat) : bpPick (bpQ bpPlant v false) (bpPlant.menu false) = (if v true-v false ≤ 2 then false else true)`
+- Checked inside [C37.bpTwoShifts / first](C37.lean#L819) · `:= pick (bpMachine 0)`
+- Checked inside [C37.bpTwoShifts / second](C37.lean#L820) · `:= pick (bpMachine 1)`
 
 ## Theorem 8.3 · The persistent incentive.
 
 For every k the difference G(k+1)−L(k+1) lies between 3 and 8 inclusive. At the following horizon k+2 the low-speed value is (G(k+1)+L(k+1))/2.
 
-Checked inline · 8. A machine worth repairing · PDF code p. 58 · EPUB c8.xhtml · [C37.bpIncentive](C37.lean#L823)
+Checked inline · 8. A machine worth repairing · PDF code p. 60 · EPUB c8.xhtml · [C37.bpIncentive](C37.lean#L840)
 
 ```lean
 theorem bpIncentive (k : Nat) :
@@ -437,16 +442,16 @@ theorem bpIncentive (k : Nat) :
       (bpMachine (k+1) true+bpMachine (k+1) false)/2
 ```
 
-- Checked inside [C37.bpIncentive / step](C37.lean#L827) · `(j : Nat) : bpMachine (j+1) true = 4+bpMachine j true ∧ bpMachine (j+1) false = (if bpMachine j true-bpMachine j false ≤ 2 then 1+bpMachine j false else (bpMachine j true+bpMachine j false)/2)`
-- Checked inside [C37.bpIncentive / a](C37.lean#L836) · `:= bpTwoShifts`
-- Checked inside [C37.bpIncentive / a](C37.lean#L839) · `:= step (k+1)`
-- Checked inside [C37.bpIncentive / b](C37.lean#L840) · `:= step (k+2)`
+- Checked inside [C37.bpIncentive / step](C37.lean#L844) · `(j : Nat) : bpMachine (j+1) true = 4+bpMachine j true ∧ bpMachine (j+1) false = (if bpMachine j true-bpMachine j false ≤ 2 then 1+bpMachine j false else (bpMachine j true+bpMachine j false)/2)`
+- Checked inside [C37.bpIncentive / a](C37.lean#L853) · `:= bpTwoShifts`
+- Checked inside [C37.bpIncentive / a](C37.lean#L856) · `:= step (k+1)`
+- Checked inside [C37.bpIncentive / b](C37.lean#L857) · `:= step (k+2)`
 
 ## Exercise 8.4 · The cost of ignoring the clock.
 
 Suppose a deterministic policy takes the same low-speed action at indices 0 and 1. Show that it cannot attain both low-speed optima at horizons one and two.
 
-Checked inline · 8. A machine worth repairing · PDF code p. 60 · EPUB c8.xhtml · [C37.bpClock](C37.lean#L851)
+Checked inline · 8. A machine worth repairing · PDF code p. 62 · EPUB c8.xhtml · [C37.bpClock](C37.lean#L868)
 
 ```lean
 theorem bpClock (π : bpPolicy bpPlant)
@@ -456,13 +461,13 @@ theorem bpClock (π : bpPolicy bpPlant)
       J 2 false = bpMachine 2 false)
 ```
 
-- Checked inside [C37.bpClock / a](C37.lean#L857) · `:= bpTwoShifts`
+- Checked inside [C37.bpClock / a](C37.lean#L874) · `:= bpTwoShifts`
 
 ## Lemma 9.1 · Cancel the immediate reward.
 
 For any u,v and fixed s,a, the difference Q(u,s,a)−Q(v,s,a) is the mean of u(t)−v(t) under the draw at (s,a).
 
-Checked inline · 9. Performance gaps along a trajectory · PDF code p. 63 · EPUB c9.xhtml · [C37.bpCancel](C37.lean#L904)
+Checked inline · 9. Performance gaps along a trajectory · PDF code p. 65 · EPUB c9.xhtml · [C37.bpCancel](C37.lean#L921)
 
 ```lean
 theorem bpCancel (M : bpWorld S A) (u v : S → Rat)
@@ -476,7 +481,7 @@ theorem bpCancel (M : bpWorld S A) (u v : S → Rat)
 
 Prove that nonnegative charges at every index and state give a nonnegative account at any horizon and starting state.
 
-Checked inline · 9. Performance gaps along a trajectory · PDF code p. 64 · EPUB c9.xhtml · [C37.bpAccountPos](C37.lean#L920)
+Checked inline · 9. Performance gaps along a trajectory · PDF code p. 66 · EPUB c9.xhtml · [C37.bpAccountPos](C37.lean#L937)
 
 ```lean
 theorem bpAccountPos (M : bpWorld S A) (π : bpPolicy M)
@@ -484,14 +489,14 @@ theorem bpAccountPos (M : bpWorld S A) (π : bpPolicy M)
     (n : Nat) : ∀ s, 0 ≤ bpAccount M π c n s
 ```
 
-- Checked inside [C37.bpAccountPos / a](C37.lean#L927) · `:= bpUniform (M.draw s (π.act n s)) (fun _ => 0) (fun z => bpAccount M π c n z.2) 0 (fun z => by have := u z.2; grind)`
-- Checked inside [C37.bpAccountPos / b](C37.lean#L931) · `:= h n s`
+- Checked inside [C37.bpAccountPos / a](C37.lean#L944) · `:= bpUniform (M.draw s (π.act n s)) (fun _ => 0) (fun z => bpAccount M π c n z.2) 0 (fun z => by have := u z.2; grind)`
+- Checked inside [C37.bpAccountPos / b](C37.lean#L948) · `:= h n s`
 
 ## Theorem 9.3 · Account for the entire discrepancy.
 
 If U(0) = g, the expected sum of the debits of U along π is U(n,s)−J(π,g,n,s) for every n and s.
 
-Checked inline · 9. Performance gaps along a trajectory · PDF code p. 65 · EPUB c9.xhtml · [C37.bpTelescope](C37.lean#L945)
+Checked inline · 9. Performance gaps along a trajectory · PDF code p. 67 · EPUB c9.xhtml · [C37.bpTelescope](C37.lean#L962)
 
 ```lean
 theorem bpTelescope (M : bpWorld S A) (π : bpPolicy M)
@@ -506,7 +511,7 @@ theorem bpTelescope (M : bpWorld S A) (π : bpPolicy M)
 
 Using the return table of ρ for U, prove that the account of its debits along π equals the return of ρ minus the return of π.
 
-Checked inline · 9. Performance gaps along a trajectory · PDF code p. 66 · EPUB c9.xhtml · [C37.bpPerformance](C37.lean#L971)
+Checked inline · 9. Performance gaps along a trajectory · PDF code p. 68 · EPUB c9.xhtml · [C37.bpPerformance](C37.lean#L988)
 
 ```lean
 theorem bpPerformance (M : bpWorld S A) (π ρ : bpPolicy M)
@@ -521,7 +526,7 @@ theorem bpPerformance (M : bpWorld S A) (π ρ : bpPolicy M)
 
 Reading f on the outputs of a lottery transformed by F gives the same mean as reading x mapped to f(F(x)) on the original lottery.
 
-Checked inline · 10. Potential shaping and the terminal bill · PDF code p. 69 · EPUB c10.xhtml · [C37.bpRead](C37.lean#L1008)
+Checked inline · 10. Potential shaping and the terminal bill · PDF code p. 71 · EPUB c10.xhtml · [C37.bpRead](C37.lean#L1025)
 
 ```lean
 theorem bpRead (F : X → Y) (f : Y → Rat) (d : bpLaw X) :
@@ -533,7 +538,7 @@ theorem bpRead (F : X → Y) (f : Y → Rat) (d : bpLaw X) :
 
 Compute the transformed action score at continuation v−Φ. Show it is the original score at v minus Φ(s).
 
-Checked inline · 10. Potential shaping and the terminal bill · PDF code p. 70 · EPUB c10.xhtml · [C37.bpShapeQ](C37.lean#L1022)
+Checked inline · 10. Potential shaping and the terminal bill · PDF code p. 72 · EPUB c10.xhtml · [C37.bpShapeQ](C37.lean#L1039)
 
 ```lean
 theorem bpShapeQ (M : bpWorld S A) (v φ : S → Rat)
@@ -542,13 +547,13 @@ theorem bpShapeQ (M : bpWorld S A) (v φ : S → Rat)
       bpQ M v s a - φ s
 ```
 
-- Checked inside [C37.bpShapeQ / e](C37.lean#L1028) · `: (fun z : Rat × S => z.1+φ z.2-φ s+(v z.2-φ z.2)) = (fun z => z.1+v z.2-φ s)`
+- Checked inside [C37.bpShapeQ / e](C37.lean#L1045) · `: (fun z : Rat × S => z.1+φ z.2-φ s+(v z.2-φ z.2)) = (fun z => z.1+v z.2-φ s)`
 
 ## Theorem 10.3 · Potential shaping with a boundary correction.
 
 For any deterministic policy, the transformed return with terminal g−Φ is its original return minus Φ of the starting state. In particular the difference between the returns of two copied policies at the same starting state equals the original difference.
 
-Checked inline · 10. Potential shaping and the terminal bill · PDF code p. 71 · EPUB c10.xhtml · [C37.bpBoundary](C37.lean#L1053)
+Checked inline · 10. Potential shaping and the terminal bill · PDF code p. 73 · EPUB c10.xhtml · [C37.bpBoundary](C37.lean#L1070)
 
 ```lean
 theorem bpBoundary (M : bpWorld S A) (g φ : S → Rat)
@@ -560,13 +565,13 @@ theorem bpBoundary (M : bpWorld S A) (g φ : S → Rat)
       bpRun M π g n s - bpRun M ρ g n s)
 ```
 
-- Checked inside [C37.bpBoundary / h](C37.lean#L1061) · `(π : bpPolicy M) : T π = bpLess (bpRun M π g n) φ`
+- Checked inside [C37.bpBoundary / h](C37.lean#L1078) · `(π : bpPolicy M) : T π = bpLess (bpRun M π g n) φ`
 
 ## Exercise 10.4 · Reversing the preference.
 
 Prove that selling strictly beats waiting at the original zero bill, while waiting strictly beats selling under the specified shaping if the terminal bill is left at zero.
 
-Checked inline · 10. Potential shaping and the terminal bill · PDF code p. 73 · EPUB c10.xhtml · [C37.bpOmit](C37.lean#L1084)
+Checked inline · 10. Potential shaping and the terminal bill · PDF code p. 75 · EPUB c10.xhtml · [C37.bpOmit](C37.lean#L1101)
 
 ```lean
 theorem bpOmit :
@@ -577,14 +582,14 @@ theorem bpOmit :
       bpQ (bpShape bpStock φ) f true false
 ```
 
-- Checked inside [C37.bpOmit / e](C37.lean#L1095) · `: f = bpLess φ φ`
-- Checked inside [C37.bpOmit / h](C37.lean#L1100) · `:= bpWait`
+- Checked inside [C37.bpOmit / e](C37.lean#L1112) · `: f = bpLess φ φ`
+- Checked inside [C37.bpOmit / h](C37.lean#L1117) · `:= bpWait`
 
 ## Theorem 11.1 · Compare maxima with an allowance.
 
 Suppose that whenever a occurs in menu m it also occurs in menu r and f(a) ≤ g(a)+c. Then Top(m,f) ≤ Top(r,g)+c.
 
-Checked inline · 11. Envelopes for the Bellman operator · PDF code p. 75 · EPUB c11.xhtml · [C37.bpMenuBound](C37.lean#L1120)
+Checked inline · 11. Envelopes for the Bellman operator · PDF code p. 77 · EPUB c11.xhtml · [C37.bpMenuBound](C37.lean#L1137)
 
 ```lean
 theorem bpMenuBound (m r : bpMenu A) (f g : A → Rat)
@@ -593,13 +598,13 @@ theorem bpMenuBound (m r : bpMenu A) (f g : A → Rat)
     bpTop m f ≤ bpTop r g+c
 ```
 
-- Checked inside [C37.bpMenuBound / t](C37.lean#L1125) · `:= bpMax r g _ a`
+- Checked inside [C37.bpMenuBound / t](C37.lean#L1142) · `:= bpMax r g _ a`
 
 ## Exercise 11.2 · One Bellman step.
 
 Given u(t) ≤ v(t)+c for all states, show that B(u)(s) ≤ B(v)(s)+c in the same world for all s.
 
-Checked inline · 11. Envelopes for the Bellman operator · PDF code p. 76 · EPUB c11.xhtml · [C37.bpBStep](C37.lean#L1135)
+Checked inline · 11. Envelopes for the Bellman operator · PDF code p. 78 · EPUB c11.xhtml · [C37.bpBStep](C37.lean#L1152)
 
 ```lean
 theorem bpBStep (M : bpWorld S A) (u v : S → Rat)
@@ -612,7 +617,7 @@ theorem bpBStep (M : bpWorld S A) (u v : S → Rat)
 
 Suppose l ≤ f(t)−g(t) ≤ u for all t. At every n and s the value with terminal f minus the value with terminal g lies in the same interval.
 
-Checked inline · 11. Envelopes for the Bellman operator · PDF code p. 78 · EPUB c11.xhtml · [C37.bpEnvelope](C37.lean#L1153)
+Checked inline · 11. Envelopes for the Bellman operator · PDF code p. 80 · EPUB c11.xhtml · [C37.bpEnvelope](C37.lean#L1170)
 
 ```lean
 theorem bpEnvelope (M : bpWorld S A) (f g : S → Rat)
@@ -622,15 +627,15 @@ theorem bpEnvelope (M : bpWorld S A) (f g : S → Rat)
       bpV M f n s-bpV M g n s ≤ u
 ```
 
-- Checked inside [C37.bpEnvelope / step](C37.lean#L1158) · `(v w : S → Rat) (c : Rat) (e : ∀ t, v t ≤ w t+c) (k : Nat) : ∀ t, bpV M v k t ≤ bpV M w k t+c`
-- Checked inside [C37.bpEnvelope / a](C37.lean#L1164) · `:= step f g u (fun t => by have := h t grind) n s`
-- Checked inside [C37.bpEnvelope / b](C37.lean#L1167) · `:= step g f (-l) (fun t => by have := h t grind) n s`
+- Checked inside [C37.bpEnvelope / step](C37.lean#L1175) · `(v w : S → Rat) (c : Rat) (e : ∀ t, v t ≤ w t+c) (k : Nat) : ∀ t, bpV M v k t ≤ bpV M w k t+c`
+- Checked inside [C37.bpEnvelope / a](C37.lean#L1181) · `:= step f g u (fun t => by have := h t grind) n s`
+- Checked inside [C37.bpEnvelope / b](C37.lean#L1184) · `:= step g f (-l) (fun t => by have := h t grind) n s`
 
 ## Exercise 11.4 · A bound on relative values.
 
 At arbitrary states s and t, compare the value difference from s to t under terminal f with the same difference under terminal g. Under the preceding hypotheses show that the first difference exceeds the second by at most u−l.
 
-Checked inline · 11. Envelopes for the Bellman operator · PDF code p. 79 · EPUB c11.xhtml · [C37.bpWidth](C37.lean#L1180)
+Checked inline · 11. Envelopes for the Bellman operator · PDF code p. 81 · EPUB c11.xhtml · [C37.bpWidth](C37.lean#L1197)
 
 ```lean
 theorem bpWidth (M : bpWorld S A) (f g : S → Rat)
@@ -640,14 +645,14 @@ theorem bpWidth (M : bpWorld S A) (f g : S → Rat)
       bpV M g n s-bpV M g n t + (u-l)
 ```
 
-- Checked inside [C37.bpWidth / a](C37.lean#L1185) · `:= (bpEnvelope M f g l u h n s).2`
-- Checked inside [C37.bpWidth / b](C37.lean#L1186) · `:= (bpEnvelope M f g l u h n t).1`
+- Checked inside [C37.bpWidth / a](C37.lean#L1202) · `:= (bpEnvelope M f g l u h n s).2`
+- Checked inside [C37.bpWidth / b](C37.lean#L1203) · `:= (bpEnvelope M f g l u h n t).1`
 
 ## Lemma 12.1 · Combine two accounts.
 
 For sequences x and y, the budget for their pointwise sum at n equals the sum of the two budgets at n.
 
-Checked inline · 12. Certifying a table of guesses · PDF code p. 82 · EPUB c12.xhtml · [C37.bpBudgetAdd](C37.lean#L1213)
+Checked inline · 12. Certifying a table of guesses · PDF code p. 84 · EPUB c12.xhtml · [C37.bpBudgetAdd](C37.lean#L1230)
 
 ```lean
 theorem bpBudgetAdd (x y : Nat → Rat) (n : Nat) :
@@ -660,7 +665,7 @@ theorem bpBudgetAdd (x y : Nat → Rat) (n : Nat) :
 
 If U(k+1) ≤ B(U(k))+x(k) and B(W(k)) ≤ W(k+1)+y(k) throughout, with the stated boundary comparison, then U(n) ≤ W(n)+b+S(x,n)+S(y,n) everywhere.
 
-Checked inline · 12. Certifying a table of guesses · PDF code p. 83 · EPUB c12.xhtml · [C37.bpAccum](C37.lean#L1228)
+Checked inline · 12. Certifying a table of guesses · PDF code p. 85 · EPUB c12.xhtml · [C37.bpAccum](C37.lean#L1245)
 
 ```lean
 theorem bpAccum (M : bpWorld S A)
@@ -672,15 +677,15 @@ theorem bpAccum (M : bpWorld S A)
       bpBudget x n+bpBudget y n
 ```
 
-- Checked inside [C37.bpAccum / p](C37.lean#L1243) · `:= bpBStep M (U n) (W n) (b+bpBudget x n+bpBudget y n) (fun t => by have := h t grind) s`
-- Checked inside [C37.bpAccum / q](C37.lean#L1247) · `:= a n s`
-- Checked inside [C37.bpAccum / r](C37.lean#L1248) · `:= d n s`
+- Checked inside [C37.bpAccum / p](C37.lean#L1260) · `:= bpBStep M (U n) (W n) (b+bpBudget x n+bpBudget y n) (fun t => by have := h t grind) s`
+- Checked inside [C37.bpAccum / q](C37.lean#L1264) · `:= a n s`
+- Checked inside [C37.bpAccum / r](C37.lean#L1265) · `:= d n s`
 
 ## Exercise 12.3 · Separate the signs.
 
 Let U(0) = g. Suppose U(k+1) ≤ B(U(k))+x(k) and B(U(k)) ≤ U(k+1)+y(k) everywhere. Prove U(n) ≤ V(n)+S(x,n) and V(n) ≤ U(n)+S(y,n) at every state.
 
-Checked inline · 12. Certifying a table of guesses · PDF code p. 85 · EPUB c12.xhtml · [C37.bpCheck](C37.lean#L1262)
+Checked inline · 12. Certifying a table of guesses · PDF code p. 87 · EPUB c12.xhtml · [C37.bpCheck](C37.lean#L1279)
 
 ```lean
 theorem bpCheck (M : bpWorld S A) (U : Nat → S → Rat)
@@ -692,16 +697,16 @@ theorem bpCheck (M : bpWorld S A) (U : Nat → S → Rat)
     bpV M g n s ≤ U n s+bpBudget y n
 ```
 
-- Checked inside [C37.bpCheck / e](C37.lean#L1270) · `: bpBudget o n = 0`
-- Checked inside [C37.bpCheck / t](C37.lean#L1274) · `(k : Nat) (i : S) : bpV M g (k+1) i = bpB M (bpV M g k) i`
-- Checked inside [C37.bpCheck / u](C37.lean#L1276) · `:= bpAccum M U (bpV M g) x o 0 (by intro i; rw [z, bpV]; grind) a (by intro k i; rw [t]; unfold o; grind) n s`
-- Checked inside [C37.bpCheck / v](C37.lean#L1279) · `:= bpAccum M (bpV M g) U o y 0 (by intro i; rw [z, bpV]; grind) (by intro k i; rw [t]; unfold o; grind) d n s`
+- Checked inside [C37.bpCheck / e](C37.lean#L1287) · `: bpBudget o n = 0`
+- Checked inside [C37.bpCheck / t](C37.lean#L1291) · `(k : Nat) (i : S) : bpV M g (k+1) i = bpB M (bpV M g k) i`
+- Checked inside [C37.bpCheck / u](C37.lean#L1293) · `:= bpAccum M U (bpV M g) x o 0 (by intro i; rw [z, bpV]; grind) a (by intro k i; rw [t]; unfold o; grind) n s`
+- Checked inside [C37.bpCheck / v](C37.lean#L1296) · `:= bpAccum M (bpV M g) U o y 0 (by intro i; rw [z, bpV]; grind) (by intro k i; rw [t]; unfold o; grind) d n s`
 
 ## Exercise 12.4 · No loss in the cumulative bound.
 
 Fix e and put U(k,s) = V(k,s)+S(e,k). Show that the residual at every state and index k is exactly e(k).
 
-Checked inline · 12. Certifying a table of guesses · PDF code p. 86 · EPUB c12.xhtml · [C37.bpTight](C37.lean#L1292)
+Checked inline · 12. Certifying a table of guesses · PDF code p. 88 · EPUB c12.xhtml · [C37.bpTight](C37.lean#L1309)
 
 ```lean
 theorem bpTight (M : bpWorld S A) (g : S → Rat)
@@ -710,13 +715,13 @@ theorem bpTight (M : bpWorld S A) (g : S → Rat)
     U (k+1) s - bpB M (U k) s = e k
 ```
 
-- Checked inside [C37.bpTight / a](C37.lean#L1297) · `:= bpEnvelope M (U k) (bpV M g k) (bpBudget e k) (bpBudget e k) (by intro t; unfold U; grind) 1 s`
+- Checked inside [C37.bpTight / a](C37.lean#L1314) · `:= bpEnvelope M (U k) (bpV M g k) (bpBudget e k) (bpBudget e k) (by intro t; unfold U; grind) 1 s`
 
 ## Lemma 13.1 · The cost of a noisy choice.
 
 For the two score tables just described, Top(m,f) ≤ f(b)+x+y where b is the winner chosen by Pick under w.
 
-Checked inline · 13. Choosing with approximate scores · PDF code p. 88 · EPUB c13.xhtml · [C37.bpNoisy](C37.lean#L1321)
+Checked inline · 13. Choosing with approximate scores · PDF code p. 90 · EPUB c13.xhtml · [C37.bpNoisy](C37.lean#L1338)
 
 ```lean
 theorem bpNoisy (m : bpMenu A) (f w : A → Rat)
@@ -725,14 +730,14 @@ theorem bpNoisy (m : bpMenu A) (f w : A → Rat)
     bpTop m f ≤ f (bpPick w m)+x+y
 ```
 
-- Checked inside [C37.bpNoisy / p](C37.lean#L1325) · `:= bpMenuBound m m f w x (fun a ha => ⟨ha, (h a ha).1⟩)`
-- Checked inside [C37.bpNoisy / q](C37.lean#L1327) · `:= (h _ (bpMember m w)).2`
+- Checked inside [C37.bpNoisy / p](C37.lean#L1342) · `:= bpMenuBound m m f w x (fun a ha => ⟨ha, (h a ha).1⟩)`
+- Checked inside [C37.bpNoisy / q](C37.lean#L1344) · `:= (h _ (bpMember m w)).2`
 
 ## Exercise 13.2 · A strict margin.
 
 Let a be available and suppose that for every other available b we have f(b)+x+y < f(a). Under the two estimates above show that Pick under w returns a.
 
-Checked inline · 13. Choosing with approximate scores · PDF code p. 89 · EPUB c13.xhtml · [C37.bpMargin](C37.lean#L1339)
+Checked inline · 13. Choosing with approximate scores · PDF code p. 91 · EPUB c13.xhtml · [C37.bpMargin](C37.lean#L1356)
 
 ```lean
 theorem bpMargin (m : bpMenu A) (f w : A → Rat)
@@ -743,15 +748,15 @@ theorem bpMargin (m : bpMenu A) (f w : A → Rat)
     bpPick w m = a
 ```
 
-- Checked inside [C37.bpMargin / p](C37.lean#L1345) · `:= bpNoisy m f w x y h`
-- Checked inside [C37.bpMargin / q](C37.lean#L1346) · `:= bpMax m f a ha`
-- Checked inside [C37.bpMargin / r](C37.lean#L1347) · `:= d _ (bpMember m w)`
+- Checked inside [C37.bpMargin / p](C37.lean#L1362) · `:= bpNoisy m f w x y h`
+- Checked inside [C37.bpMargin / q](C37.lean#L1363) · `:= bpMax m f a ha`
+- Checked inside [C37.bpMargin / r](C37.lean#L1364) · `:= d _ (bpMember m w)`
 
 ## Theorem 13.3 · A budget for acting on estimates.
 
 Suppose the scores w(k,s) have allowances x(k), y(k) against Q with continuation V(k) for every available action. At horizon n the optimal return exceeds the return of this estimated policy by at most S(x,n)+S(y,n) in every state.
 
-Checked inline · 13. Choosing with approximate scores · PDF code p. 91 · EPUB c13.xhtml · [C37.bpPlanBound](C37.lean#L1367)
+Checked inline · 13. Choosing with approximate scores · PDF code p. 93 · EPUB c13.xhtml · [C37.bpPlanBound](C37.lean#L1384)
 
 ```lean
 theorem bpPlanBound (M : bpWorld S A) (g : S → Rat)
@@ -764,14 +769,14 @@ theorem bpPlanBound (M : bpWorld S A) (g : S → Rat)
       (bpBudget x n + bpBudget y n)
 ```
 
-- Checked inside [C37.bpPlanBound / b](C37.lean#L1383) · `: bpV M g (n+1) s ≤ bpQ M (bpV M g n) s a+x n+y n`
-- Checked inside [C37.bpPlanBound / c](C37.lean#L1386) · `:= bpQBound M _ _ (bpBudget x n+bpBudget y n) u s a`
+- Checked inside [C37.bpPlanBound / b](C37.lean#L1400) · `: bpV M g (n+1) s ≤ bpQ M (bpV M g n) s a+x n+y n`
+- Checked inside [C37.bpPlanBound / c](C37.lean#L1403) · `:= bpQBound M _ _ (bpBudget x n+bpBudget y n) u s a`
 
 ## Exercise 13.4 · Simultaneous extremes.
 
 For every rational e ≥ 0 find scores on two actions with both estimation errors bounded by e for which the true optimum minus the true score of the estimated winner is exactly 2e.
 
-Checked inline · 13. Choosing with approximate scores · PDF code p. 93 · EPUB c13.xhtml · [C37.bpTwice](C37.lean#L1401)
+Checked inline · 13. Choosing with approximate scores · PDF code p. 95 · EPUB c13.xhtml · [C37.bpTwice](C37.lean#L1418)
 
 ```lean
 theorem bpTwice (e : Rat) (h : 0 ≤ e) :
@@ -781,15 +786,15 @@ theorem bpTwice (e : Rat) (h : 0 ≤ e) :
       bpTop m f - f (bpPick w m) = 2*e
 ```
 
-- Checked inside [C37.bpTwice / p](C37.lean#L1413) · `:= bpMax m f true (Or.inr rfl)`
-- Checked inside [C37.bpTwice / b](C37.lean#L1414) · `: bpTop m f ≤ e`
-- Checked inside [C37.bpTwice / t](C37.lean#L1419) · `: bpPick w m = false`
+- Checked inside [C37.bpTwice / p](C37.lean#L1430) · `:= bpMax m f true (Or.inr rfl)`
+- Checked inside [C37.bpTwice / b](C37.lean#L1431) · `: bpTop m f ≤ e`
+- Checked inside [C37.bpTwice / t](C37.lean#L1436) · `: bpPick w m = false`
 
 ## Lemma 14.1 · The range of a return.
 
 Under the mean reward assumption, the zero-bill return of any deterministic policy with k steps lies between 0 and L(k) at every state.
 
-Checked inline · 14. Moving between two models · PDF code p. 96 · EPUB c14.xhtml · [C37.bpRunRange](C37.lean#L1456)
+Checked inline · 14. Moving between two models · PDF code p. 98 · EPUB c14.xhtml · [C37.bpRunRange](C37.lean#L1473)
 
 ```lean
 theorem bpRunRange (M : bpWorld S A) (b : bpUnit M)
@@ -797,15 +802,15 @@ theorem bpRunRange (M : bpWorld S A) (b : bpUnit M)
     bpRange k (bpRun M π bpZ k)
 ```
 
-- Checked inside [C37.bpRunRange / a](C37.lean#L1465) · `:= b s _ (π.ok k s)`
-- Checked inside [C37.bpRunRange / p](C37.lean#L1466) · `:= bpQMono M bpZ (bpRun M π bpZ k) (fun t => (u t).1) s (π.act k s)`
-- Checked inside [C37.bpRunRange / q](C37.lean#L1468) · `:= bpQBound M (bpRun M π bpZ k) bpZ (bpLength k) (fun t => by have := (u t).2 change bpRun M π bpZ k t ≤ 0+bpLength k grind) s (π.act k s)`
+- Checked inside [C37.bpRunRange / a](C37.lean#L1482) · `:= b s _ (π.ok k s)`
+- Checked inside [C37.bpRunRange / p](C37.lean#L1483) · `:= bpQMono M bpZ (bpRun M π bpZ k) (fun t => (u t).1) s (π.act k s)`
+- Checked inside [C37.bpRunRange / q](C37.lean#L1485) · `:= bpQBound M (bpRun M π bpZ k) bpZ (bpLength k) (fun t => by have := (u t).2 change bpRun M π bpZ k t ≤ 0+bpLength k grind) s (π.act k s)`
 
 ## Exercise 14.2 · Replay the same policy.
 
 Assume both mean reward bounds and the relation from M to N under e. For policies with identical instructions show that the return in M is at most the return in N plus e(n) at every horizon n and state.
 
-Checked inline · 14. Moving between two models · PDF code p. 99 · EPUB c14.xhtml · [C37.bpReplay](C37.lean#L1499)
+Checked inline · 14. Moving between two models · PDF code p. 101 · EPUB c14.xhtml · [C37.bpReplay](C37.lean#L1516)
 
 ```lean
 theorem bpReplay (M N : bpWorld S A)
@@ -815,13 +820,13 @@ theorem bpReplay (M N : bpWorld S A)
     ∀ s, bpRun M π bpZ n s ≤ bpRun N ρ bpZ n s + e n
 ```
 
-- Checked inside [C37.bpReplay / p](C37.lean#L1512) · `:= (d.2 n _ _ (bpRunRange M b π n) (bpRunRange N c ρ n) u s _ (π.ok n s)).2`
+- Checked inside [C37.bpReplay / p](C37.lean#L1529) · `:= (d.2 n _ _ (bpRunRange M b π n) (bpRunRange N c ρ n) u s _ (π.ok n s)).2`
 
 ## Proposition 14.3 · Compare the optimal values.
 
 Under the same model assumptions, the optimal return in M is at most the optimal return in N plus e(n) at every horizon and state.
 
-Checked inline · 14. Moving between two models · PDF code p. 100 · EPUB c14.xhtml · [C37.bpModel](C37.lean#L1525)
+Checked inline · 14. Moving between two models · PDF code p. 102 · EPUB c14.xhtml · [C37.bpModel](C37.lean#L1542)
 
 ```lean
 theorem bpModel (M N : bpWorld S A)
@@ -830,13 +835,13 @@ theorem bpModel (M N : bpWorld S A)
     ∀ s, bpV M bpZ n s ≤ bpV N bpZ n s + e n
 ```
 
-- Checked inside [C37.bpModel / r](C37.lean#L1529) · `(W : bpWorld S A) (w : bpUnit W) (k : Nat) : bpRange k (bpV W bpZ k)`
+- Checked inside [C37.bpModel / r](C37.lean#L1546) · `(W : bpWorld S A) (w : bpUnit W) (k : Nat) : bpRange k (bpV W bpZ k)`
 
 ## Exercise 14.4 · The cost of deployment.
 
 Let M relate to N under e and N to M under f, with both mean reward bounds. Suppose the policy π in M has the instructions of the greedy policy in N for bill zero. Prove that at horizon n the optimum in M exceeds the return of π by at most e(n)+f(n) in any state.
 
-Checked inline · 14. Moving between two models · PDF code p. 101 · EPUB c14.xhtml · [C37.bpDeploy](C37.lean#L1554)
+Checked inline · 14. Moving between two models · PDF code p. 103 · EPUB c14.xhtml · [C37.bpDeploy](C37.lean#L1571)
 
 ```lean
 theorem bpDeploy (M N : bpWorld S A)
@@ -847,14 +852,14 @@ theorem bpDeploy (M N : bpWorld S A)
     bpV M bpZ n s - bpRun M π bpZ n s ≤ e n + f n
 ```
 
-- Checked inside [C37.bpDeploy / a](C37.lean#L1560) · `:= bpModel M N b c e d n s`
-- Checked inside [C37.bpDeploy / q](C37.lean#L1561) · `:= bpReplay N M c b f r _ π h.symm n s`
+- Checked inside [C37.bpDeploy / a](C37.lean#L1577) · `:= bpModel M N b c e d n s`
+- Checked inside [C37.bpDeploy / q](C37.lean#L1578) · `:= bpReplay N M c b f r _ π h.symm n s`
 
 ## Lemma 15.1 · One shared step.
 
 Let u and v take values from zero to L(k), with u ≤ v+c everywhere. Under the shared component assumption and for any available action, Q in M at u is at most Q in N at v plus p L(k)+(1−p)c.
 
-Checked inline · 15. The price of an incorrect transition · PDF code p. 105 · EPUB c15.xhtml · [C37.bpSharedStep](C37.lean#L1600)
+Checked inline · 15. The price of an incorrect transition · PDF code p. 107 · EPUB c15.xhtml · [C37.bpSharedStep](C37.lean#L1617)
 
 ```lean
 theorem bpSharedStep (M N : bpWorld S A) (p : Rat)
@@ -867,18 +872,18 @@ theorem bpSharedStep (M N : bpWorld S A) (p : Rat)
       (p * bpLength k + (1-p)*c)
 ```
 
-- Checked inside [C37.bpSharedStep / f](C37.lean#L1609) · `:= bpUniform x (bpReadout u) (bpReadout bpZ) (bpLength k) (fun w => by have := (a w.2).2 unfold bpReadout bpZ grind)`
-- Checked inside [C37.bpSharedStep / g](C37.lean#L1614) · `:= bpUniform y (bpReadout bpZ) (bpReadout v) 0 (fun w => by have := (b w.2).1 unfold bpReadout bpZ grind)`
-- Checked inside [C37.bpSharedStep / q](C37.lean#L1619) · `:= bpUniform z (bpReadout u) (bpReadout v) c (fun w => by have := e w.2 unfold bpReadout grind)`
-- Checked inside [C37.bpSharedStep / r](C37.lean#L1624) · `: bpMean (bpReadout u) x ≤ bpMean (bpReadout v) y + bpLength k`
-- Checked inside [C37.bpSharedStep / t](C37.lean#L1626) · `:= Rat.mul_le_mul_of_nonneg_left r l`
-- Checked inside [C37.bpSharedStep / j](C37.lean#L1627) · `:= Rat.mul_le_mul_of_nonneg_left q (show 0 ≤ 1-p by grind)`
+- Checked inside [C37.bpSharedStep / f](C37.lean#L1626) · `:= bpUniform x (bpReadout u) (bpReadout bpZ) (bpLength k) (fun w => by have := (a w.2).2 unfold bpReadout bpZ grind)`
+- Checked inside [C37.bpSharedStep / g](C37.lean#L1631) · `:= bpUniform y (bpReadout bpZ) (bpReadout v) 0 (fun w => by have := (b w.2).1 unfold bpReadout bpZ grind)`
+- Checked inside [C37.bpSharedStep / q](C37.lean#L1636) · `:= bpUniform z (bpReadout u) (bpReadout v) c (fun w => by have := e w.2 unfold bpReadout grind)`
+- Checked inside [C37.bpSharedStep / r](C37.lean#L1641) · `: bpMean (bpReadout u) x ≤ bpMean (bpReadout v) y + bpLength k`
+- Checked inside [C37.bpSharedStep / t](C37.lean#L1643) · `:= Rat.mul_le_mul_of_nonneg_left r l`
+- Checked inside [C37.bpSharedStep / j](C37.lean#L1644) · `:= Rat.mul_le_mul_of_nonneg_left q (show 0 ≤ 1-p by grind)`
 
 ## Exercise 15.2 · A bound with no unknown continuation.
 
 Assume both mean reward bounds and the shared component condition. Show M relates to N under H and that the optimal zero-bill return in M is at most the corresponding optimum in N plus H(n) for every state and horizon.
 
-Checked inline · 15. The price of an incorrect transition · PDF code p. 107 · EPUB c15.xhtml · [C37.bpSimulation](C37.lean#L1640)
+Checked inline · 15. The price of an incorrect transition · PDF code p. 109 · EPUB c15.xhtml · [C37.bpSimulation](C37.lean#L1657)
 
 ```lean
 theorem bpSimulation (M N : bpWorld S A) (p : Rat)
@@ -889,13 +894,13 @@ theorem bpSimulation (M N : bpWorld S A) (p : Rat)
       bpV N bpZ n s + bpRisk p n
 ```
 
-- Checked inside [C37.bpSimulation / r](C37.lean#L1646) · `: bpRelated M N (bpRisk p)`
+- Checked inside [C37.bpSimulation / r](C37.lean#L1663) · `: bpRelated M N (bpRisk p)`
 
 ## Proposition 15.3 · Check the witness.
 
 For any rational p in the unit interval, the start-enabled and start-disabled models both satisfy the mean reward bounds and have the required shared component.
 
-Checked inline · 15. The price of an incorrect transition · PDF code p. 108 · EPUB c15.xhtml · [C37.bpWitness](C37.lean#L1674)
+Checked inline · 15. The price of an incorrect transition · PDF code p. 110 · EPUB c15.xhtml · [C37.bpWitness](C37.lean#L1691)
 
 ```lean
 theorem bpWitness (p : Rat) (l : 0 ≤ p) (h : p ≤ 1) :
@@ -904,13 +909,13 @@ theorem bpWitness (p : Rat) (l : 0 ≤ p) (h : p ≤ 1) :
       bpShare (J true) (J false) p l h
 ```
 
-- Checked inside [C37.bpWitness / u](C37.lean#L1679) · `(a : Bool) : bpUnit (J a)`
+- Checked inside [C37.bpWitness / u](C37.lean#L1696) · `(a : Bool) : bpUnit (J a)`
 
 ## Exercise 15.4 · Exact sharpness at every horizon.
 
 In the pair just constructed, prove that the optimal return from idle in the start-enabled model minus the corresponding return in the start-disabled model equals H(n) for every n.
 
-Checked inline · 15. The price of an incorrect transition · PDF code p. 110 · EPUB c15.xhtml · [C37.bpSharp](C37.lean#L1697)
+Checked inline · 15. The price of an incorrect transition · PDF code p. 112 · EPUB c15.xhtml · [C37.bpSharp](C37.lean#L1714)
 
 ```lean
 theorem bpSharp (p : Rat) (l : 0 ≤ p) (h : p ≤ 1)
@@ -919,17 +924,17 @@ theorem bpSharp (p : Rat) (l : 0 ≤ p) (h : p ≤ 1)
       bpV (bpJump p l h false) bpZ n false = bpRisk p n
 ```
 
-- Checked inside [C37.bpSharp / step](C37.lean#L1702) · `(a s : Bool) (k : Nat) : let r : Rat`
-- Checked inside [C37.bpSharp / t](C37.lean#L1706) · `: V true n true = bpLength n ∧ V true n false = bpRisk p n ∧ V false n false = 0`
-- Checked inside [C37.bpSharp / a](C37.lean#L1711) · `:= step true true n`
-- Checked inside [C37.bpSharp / b](C37.lean#L1712) · `:= step true false n`
-- Checked inside [C37.bpSharp / c](C37.lean#L1713) · `:= step false false n`
+- Checked inside [C37.bpSharp / step](C37.lean#L1719) · `(a s : Bool) (k : Nat) : let r : Rat`
+- Checked inside [C37.bpSharp / t](C37.lean#L1723) · `: V true n true = bpLength n ∧ V true n false = bpRisk p n ∧ V false n false = 0`
+- Checked inside [C37.bpSharp / a](C37.lean#L1728) · `:= step true true n`
+- Checked inside [C37.bpSharp / b](C37.lean#L1729) · `:= step true false n`
+- Checked inside [C37.bpSharp / c](C37.lean#L1730) · `:= step false false n`
 
 ## Exercise 16.1 · A known destination.
 
 Show that reading the entry at u is a law.
 
-Checked inline · 16. Discounting a transition · PDF code p. 113 · EPUB c16.xhtml · [C37.dpPointLaw](C37.lean#L1760)
+Checked inline · 16. Discounting a transition · PDF code p. 115 · EPUB c16.xhtml · [C37.dpPointLaw](C37.lean#L1777)
 
 ```lean
 theorem dpPointLaw (u : S) : DpLaw (dpPoint u) :=
@@ -945,7 +950,7 @@ def dpBlend (t : Rat) (L R : DpRead S) : DpRead S :=
 
 Let L and R be laws and let 0 ≤ t ≤ 1. The reader (1 − t)L + tR is a law.
 
-Checked inline · 16. Discounting a transition · PDF code p. 114 · EPUB c16.xhtml · [C37.dpBlendLaw](C37.lean#L1775)
+Checked inline · 16. Discounting a transition · PDF code p. 116 · EPUB c16.xhtml · [C37.dpBlendLaw](C37.lean#L1792)
 
 ```lean
 theorem dpBlendLaw {L R : DpRead S} (l : DpLaw L)
@@ -953,14 +958,14 @@ theorem dpBlendLaw {L R : DpRead S} (l : DpLaw L)
     DpLaw (dpBlend t L R)
 ```
 
-- Checked inside [C37.dpBlendLaw / x](C37.lean#L1789) · `:= Rat.mul_le_mul_of_nonneg_left (l.mono f g h) (show 0 ≤ 1 - t by grind)`
-- Checked inside [C37.dpBlendLaw / y](C37.lean#L1791) · `:= Rat.mul_le_mul_of_nonneg_left (r.mono f g h) a`
+- Checked inside [C37.dpBlendLaw / x](C37.lean#L1806) · `:= Rat.mul_le_mul_of_nonneg_left (l.mono f g h) (show 0 ≤ 1 - t by grind)`
+- Checked inside [C37.dpBlendLaw / y](C37.lean#L1808) · `:= Rat.mul_le_mul_of_nonneg_left (r.mono f g h) a`
 
 ## Exercise 16.3 · Signed differences.
 
 Prove that a law applied to f − g gives Lf − Lg.
 
-Checked inline · 16. Discounting a transition · PDF code p. 116 · EPUB c16.xhtml · [C37.dpDiff](C37.lean#L1805)
+Checked inline · 16. Discounting a transition · PDF code p. 117 · EPUB c16.xhtml · [C37.dpDiff](C37.lean#L1822)
 
 ```lean
 theorem dpDiff {L : DpRead S} (l : DpLaw L)
@@ -968,14 +973,14 @@ theorem dpDiff {L : DpRead S} (l : DpLaw L)
     L (fun s => f s - g s) = L f - L g
 ```
 
-- Checked inside [C37.dpDiff / k](C37.lean#L1808) · `:= l.add f (fun s => -1 * g s)`
-- Checked inside [C37.dpDiff / h](C37.lean#L1810) · `(x : Rat) : -1 * x = -x`
+- Checked inside [C37.dpDiff / k](C37.lean#L1825) · `:= l.add f (fun s => -1 * g s)`
+- Checked inside [C37.dpDiff / h](C37.lean#L1827) · `(x : Rat) : -1 * x = -x`
 
 ## Lemma 16.4 · Passing a ceiling through a law.
 
 If f(s) ≤ g(s) + b at every state, then Lf ≤ Lg + b for any law L and any rational b.
 
-Checked inline · 16. Discounting a transition · PDF code p. 116 · EPUB c16.xhtml · [C37.dpShift](C37.lean#L1819)
+Checked inline · 16. Discounting a transition · PDF code p. 118 · EPUB c16.xhtml · [C37.dpShift](C37.lean#L1836)
 
 ```lean
 theorem dpShift {L : DpRead S} (l : DpLaw L)
@@ -983,13 +988,13 @@ theorem dpShift {L : DpRead S} (l : DpLaw L)
     (h : ∀ s, f s ≤ g s + b) : L f ≤ L g + b
 ```
 
-- Checked inside [C37.dpShift / k](C37.lean#L1822) · `:= l.mono f (fun s => g s + b) h`
+- Checked inside [C37.dpShift / k](C37.lean#L1839) · `:= l.mono f (fun s => g s + b) h`
 
 ## Lemma 17.1 · Search with an incumbent.
 
 For any table f, incumbent x and list J of states, there is a state among x and J whose value dominates the values of x and every member of J.
 
-Checked inline · 17. The largest discrepancy · PDF code p. 118 · EPUB c17.xhtml · [C37.dpSearch](C37.lean#L1846)
+Checked inline · 17. The largest discrepancy · PDF code p. 121 · EPUB c17.xhtml · [C37.dpSearch](C37.lean#L1875)
 
 ```lean
 theorem dpSearch (f : DpTable S) (x : S) (J : List S) :
@@ -1002,7 +1007,7 @@ theorem dpSearch (f : DpTable S) (x : S) (J : List S) :
 
 Show that a state x and a list covering every state suffice for Peak(S), even if names are repeated.
 
-Checked inline · 17. The largest discrepancy · PDF code p. 119 · EPUB c17.xhtml · [C37.dpCover](C37.lean#L1873)
+Checked inline · 17. The largest discrepancy · PDF code p. 122 · EPUB c17.xhtml · [C37.dpCover](C37.lean#L1902)
 
 ```lean
 theorem dpCover (x : S) (J : List S)
@@ -1014,7 +1019,7 @@ theorem dpCover (x : S) (J : List S)
 
 Suppose d < 1, z ≤ dz + e and e ≤ (1 − d)b. Prove z ≤ b.
 
-Checked inline · 17. The largest discrepancy · PDF code p. 120 · EPUB c17.xhtml · [C37.dpPrice](C37.lean#L1889)
+Checked inline · 17. The largest discrepancy · PDF code p. 123 · EPUB c17.xhtml · [C37.dpPrice](C37.lean#L1918)
 
 ```lean
 theorem dpPrice {d z e b : Rat} (a : d < 1)
@@ -1027,7 +1032,7 @@ theorem dpPrice {d z e b : Rat} (a : d < 1)
 
 Assume Peak(S), laws Lₛ and 0 ≤ d < 1. Suppose x(s) − y(s) ≤ d times the difference Lₛx − Lₛy, plus e, at every s. If e ≤ (1 − d)b, then x(s) ≤ y(s) + b everywhere.
 
-Checked inline · 17. The largest discrepancy · PDF code p. 121 · EPUB c17.xhtml · [C37.dpMaximum](C37.lean#L1903)
+Checked inline · 17. The largest discrepancy · PDF code p. 124 · EPUB c17.xhtml · [C37.dpMaximum](C37.lean#L1932)
 
 ```lean
 theorem dpMaximum (peak : DpPeak S) (L : S → DpRead S)
@@ -1037,19 +1042,19 @@ theorem dpMaximum (peak : DpPeak S) (L : S → DpRead S)
     (p : e ≤ (1 - d)*b) (s : S) : x s ≤ y s + b
 ```
 
-- Checked inside [C37.dpMaximum / k](C37.lean#L1910) · `: L u x ≤ L u y + z`
-- Checked inside [C37.dpMaximum / m](C37.lean#L1913) · `: x i - y i ≤ z`
-- Checked inside [C37.dpMaximum / n](C37.lean#L1915) · `:= Rat.mul_le_mul_of_nonneg_left (show L u x - L u y ≤ z by grind) a`
-- Checked inside [C37.dpMaximum / m](C37.lean#L1917) · `: z ≤ d*z + e`
-- Checked inside [C37.dpMaximum / j](C37.lean#L1918) · `:= h u`
-- Checked inside [C37.dpMaximum / r](C37.lean#L1921) · `:= dpPrice c m p`
-- Checked inside [C37.dpMaximum / t](C37.lean#L1922) · `: x s - y s ≤ z`
+- Checked inside [C37.dpMaximum / k](C37.lean#L1939) · `: L u x ≤ L u y + z`
+- Checked inside [C37.dpMaximum / m](C37.lean#L1942) · `: x i - y i ≤ z`
+- Checked inside [C37.dpMaximum / n](C37.lean#L1944) · `:= Rat.mul_le_mul_of_nonneg_left (show L u x - L u y ≤ z by grind) a`
+- Checked inside [C37.dpMaximum / m](C37.lean#L1946) · `: z ≤ d*z + e`
+- Checked inside [C37.dpMaximum / j](C37.lean#L1947) · `:= h u`
+- Checked inside [C37.dpMaximum / r](C37.lean#L1950) · `:= dpPrice c m p`
+- Checked inside [C37.dpMaximum / t](C37.lean#L1951) · `: x s - y s ≤ z`
 
 ## Exercise 18.1 · Keeping the same decision.
 
 Show that Q(x,s,a) − Q(y,s,a) equals d times the difference P(s,a)x − P(s,a)y.
 
-Checked inline · 18. A value as an equation · PDF code p. 125 · EPUB c18.xhtml · [C37.dpCancel](C37.lean#L1968)
+Checked inline · 18. A value as an equation · PDF code p. 128 · EPUB c18.xhtml · [C37.dpCancel](C37.lean#L1997)
 
 ```lean
 theorem dpCancel (M : DpModel S A) (x y : DpTable S)
@@ -1063,20 +1068,20 @@ theorem dpCancel (M : DpModel S A) (x y : DpTable S)
 
 Given x ≤ y pointwise, prove Q(x,s,a) ≤ Q(y,s,a) for every state and action.
 
-Checked inline · 18. A value as an equation · PDF code p. 125 · EPUB c18.xhtml · [C37.dpMono](C37.lean#L1981)
+Checked inline · 18. A value as an equation · PDF code p. 128 · EPUB c18.xhtml · [C37.dpMono](C37.lean#L2010)
 
 ```lean
 theorem dpMono (M : DpModel S A) (h : ∀ s, x s ≤ y s)
     (s : S) (a : A) : dpQ M x s a ≤ dpQ M y s a
 ```
 
-- Checked inside [C37.dpMono / j](C37.lean#L1983) · `:= (M.law s a).mono x y h`
+- Checked inside [C37.dpMono / j](C37.lean#L2012) · `:= (M.law s a).mono x y h`
 
 ## Theorem 18.3 · Comparison for a fixed policy.
 
 Under Peak(S), if x(s) ≤ Q(x,s,p(s)) and Q(y,s,p(s)) ≤ y(s) at every state, then x ≤ y.
 
-Checked inline · 18. A value as an equation · PDF code p. 126 · EPUB c18.xhtml · [C37.dpCompare](C37.lean#L1997)
+Checked inline · 18. A value as an equation · PDF code p. 129 · EPUB c18.xhtml · [C37.dpCompare](C37.lean#L2026)
 
 ```lean
 theorem dpCompare (peak : DpPeak S)
@@ -1085,29 +1090,29 @@ theorem dpCompare (peak : DpPeak S)
     (s : S) : x s ≤ y s
 ```
 
-- Checked inside [C37.dpCompare / h](C37.lean#L2001) · `(i : S) : x i - y i ≤ M.d * (M.P i (p i) x - M.P i (p i) y) + 0`
-- Checked inside [C37.dpCompare / a](C37.lean#L2004) · `:= lo i`
-- Checked inside [C37.dpCompare / b](C37.lean#L2005) · `:= hi i`
-- Checked inside [C37.dpCompare / t](C37.lean#L2007) · `:= dpMaximum peak (fun i => M.P i (p i)) (fun i => M.law i (p i)) M.low M.high h (b := 0) (by grind only) s`
+- Checked inside [C37.dpCompare / h](C37.lean#L2030) · `(i : S) : x i - y i ≤ M.d * (M.P i (p i) x - M.P i (p i) y) + 0`
+- Checked inside [C37.dpCompare / a](C37.lean#L2033) · `:= lo i`
+- Checked inside [C37.dpCompare / b](C37.lean#L2034) · `:= hi i`
+- Checked inside [C37.dpCompare / t](C37.lean#L2036) · `:= dpMaximum peak (fun i => M.P i (p i)) (fun i => M.law i (p i)) M.low M.high h (b := 0) (by grind only) s`
 
 ## Corollary 18.4 · Uniqueness.
 
 Under Peak(S), two evaluations of the same policy are equal.
 
-Checked inline · 18. A value as an equation · PDF code p. 127 · EPUB c18.xhtml · [C37.dpUnique](C37.lean#L2018)
+Checked inline · 18. A value as an equation · PDF code p. 130 · EPUB c18.xhtml · [C37.dpUnique](C37.lean#L2047)
 
 ```lean
 theorem dpUnique (peak : DpPeak S)
     (a : DpEval M p x) (b : DpEval M p y) : x = y
 ```
 
-- Checked inside [C37.dpUnique / k](C37.lean#L2021) · `(v w : DpTable S) (e : DpEval M p v) (f : DpEval M p w) : v s ≤ w s`
+- Checked inside [C37.dpUnique / k](C37.lean#L2050) · `(v w : DpTable S) (e : DpEval M p v) (f : DpEval M p w) : v s ≤ w s`
 
 ## Theorem 19.1 · Policy improvement.
 
 Assume Peak(S). Let q have evaluation w. For any v, if q has nonnegative advantage relative to v at every state, then v(s) ≤ Q(v,s,q(s)) ≤ w(s) for every s.
 
-Checked inline · 19. Which action should change? · PDF code p. 130 · EPUB c19.xhtml · [C37.dpImprove](C37.lean#L2058)
+Checked inline · 19. Which action should change? · PDF code p. 133 · EPUB c19.xhtml · [C37.dpImprove](C37.lean#L2087)
 
 ```lean
 theorem dpImprove (peak : DpPeak S) (b : DpEval M q w)
@@ -1115,16 +1120,16 @@ theorem dpImprove (peak : DpPeak S) (b : DpEval M q w)
     v s ≤ dpQ M v s (q s) ∧ dpQ M v s (q s) ≤ w s
 ```
 
-- Checked inside [C37.dpImprove / lo](C37.lean#L2061) · `(i : S) : v i ≤ dpQ M v i (q i)`
-- Checked inside [C37.dpImprove / k](C37.lean#L2062) · `:= h i`
-- Checked inside [C37.dpImprove / hi](C37.lean#L2065) · `(i : S) : dpQ M w i (q i) ≤ w i`
-- Checked inside [C37.dpImprove / r](C37.lean#L2068) · `:= dpMono M (dpCompare peak lo hi) s (q s)`
+- Checked inside [C37.dpImprove / lo](C37.lean#L2090) · `(i : S) : v i ≤ dpQ M v i (q i)`
+- Checked inside [C37.dpImprove / k](C37.lean#L2091) · `:= h i`
+- Checked inside [C37.dpImprove / hi](C37.lean#L2094) · `(i : S) : dpQ M w i (q i) ≤ w i`
+- Checked inside [C37.dpImprove / r](C37.lean#L2097) · `:= dpMono M (dpCompare peak lo hi) s (q s)`
 
 ## Exercise 19.2 · Strictness at a changed state.
 
 Under the hypotheses of Theorem 19.1, suppose q has strictly positive advantage at u. Show v(u) < w(u).
 
-Checked inline · 19. Which action should change? · PDF code p. 131 · EPUB c19.xhtml · [C37.dpStrict](C37.lean#L2080)
+Checked inline · 19. Which action should change? · PDF code p. 134 · EPUB c19.xhtml · [C37.dpStrict](C37.lean#L2109)
 
 ```lean
 theorem dpStrict (peak : DpPeak S) (b : DpEval M q w)
@@ -1132,13 +1137,13 @@ theorem dpStrict (peak : DpPeak S) (b : DpEval M q w)
     (a : 0 < dpAdv M v u (q u)) : v u < w u
 ```
 
-- Checked inside [C37.dpStrict / k](C37.lean#L2083) · `:= (dpImprove peak b h u).2`
+- Checked inside [C37.dpStrict / k](C37.lean#L2112) · `:= (dpImprove peak b h u).2`
 
 ## Proposition 19.3 · Greedy selection.
 
 If Peak(A) holds for the action type, each v admits a greedy policy.
 
-Checked inline · 19. Which action should change? · PDF code p. 132 · EPUB c19.xhtml · [C37.dpSelect](C37.lean#L2097)
+Checked inline · 19. Which action should change? · PDF code p. 134 · EPUB c19.xhtml · [C37.dpSelect](C37.lean#L2126)
 
 ```lean
 theorem dpSelect (M : DpModel S A) (v : DpTable S)
@@ -1150,7 +1155,7 @@ theorem dpSelect (M : DpModel S A) (v : DpTable S)
 
 Let v evaluate p and let q be greedy for v. Show that the advantage of q is nonnegative everywhere, even when several actions tie for the largest score.
 
-Checked inline · 19. Which action should change? · PDF code p. 133 · EPUB c19.xhtml · [C37.dpNonneg](C37.lean#L2111)
+Checked inline · 19. Which action should change? · PDF code p. 135 · EPUB c19.xhtml · [C37.dpNonneg](C37.lean#L2140)
 
 ```lean
 theorem dpNonneg (a : DpEval M p v)
@@ -1158,26 +1163,26 @@ theorem dpNonneg (a : DpEval M p v)
     0 ≤ dpAdv M v s (q s)
 ```
 
-- Checked inside [C37.dpNonneg / h](C37.lean#L2114) · `:= g s (p s)`
+- Checked inside [C37.dpNonneg / h](C37.lean#L2143) · `:= g s (p s)`
 
 ## Lemma 20.1 · All actions test below the table.
 
 A certified policy and table satisfy Q(v,s,a) ≤ v(s) for every action a at every state s.
 
-Checked inline · 20. A certificate for every policy · PDF code p. 135 · EPUB c20.xhtml · [C37.dpCeiling](C37.lean#L2143)
+Checked inline · 20. A certificate for every policy · PDF code p. 137 · EPUB c20.xhtml · [C37.dpCeiling](C37.lean#L2172)
 
 ```lean
 theorem dpCeiling (c : DpCert M p v) (s : S) (a : A) :
     dpQ M v s a ≤ v s
 ```
 
-- Checked inside [C37.dpCeiling / h](C37.lean#L2145) · `:= c.2 s a`
+- Checked inside [C37.dpCeiling / h](C37.lean#L2174) · `:= c.2 s a`
 
 ## Theorem 20.2 · Verification.
 
 Under Peak(S) a certified table dominates every evaluated competitor.
 
-Checked inline · 20. A certificate for every policy · PDF code p. 136 · EPUB c20.xhtml · [C37.dpOptimal](C37.lean#L2155)
+Checked inline · 20. A certificate for every policy · PDF code p. 138 · EPUB c20.xhtml · [C37.dpOptimal](C37.lean#L2184)
 
 ```lean
 theorem dpOptimal (peak : DpPeak S) (c : DpCert M p v) :
@@ -1189,7 +1194,7 @@ theorem dpOptimal (peak : DpPeak S) (c : DpCert M p v) :
 
 Assume Peak(S), Peak(A) and existence of an evaluation for every policy. If v evaluates p and dominates every evaluated competitor, prove that p and v are certified.
 
-Checked inline · 20. A certificate for every policy · PDF code p. 138 · EPUB c20.xhtml · [C37.dpConverse](C37.lean#L2176)
+Checked inline · 20. A certificate for every policy · PDF code p. 139 · EPUB c20.xhtml · [C37.dpConverse](C37.lean#L2205)
 
 ```lean
 theorem dpConverse (peak : DpPeak S) (menu : DpPeak A)
@@ -1197,13 +1202,13 @@ theorem dpConverse (peak : DpPeak S) (menu : DpPeak A)
     (h : DpTop M v) : DpCert M p v
 ```
 
-- Checked inside [C37.dpConverse / k](C37.lean#L2183) · `:= (dpImprove peak a (dpNonneg e g) s).2`
+- Checked inside [C37.dpConverse / k](C37.lean#L2212) · `:= (dpImprove peak a (dpNonneg e g) s).2`
 
 ## Exercise 20.4 · The entire set of optimal evaluations.
 
 Assume Peak(S). Let p and v be certified. For a policy q with evaluation w, prove that w equals v if and only if Q(v,s,q(s)) = v(s) at every state.
 
-Checked inline · 20. A certificate for every policy · PDF code p. 139 · EPUB c20.xhtml · [C37.dpTies](C37.lean#L2197)
+Checked inline · 20. A certificate for every policy · PDF code p. 140 · EPUB c20.xhtml · [C37.dpTies](C37.lean#L2226)
 
 ```lean
 theorem dpTies (peak : DpPeak S) (_c : DpCert M p v)
@@ -1216,7 +1221,7 @@ theorem dpTies (peak : DpPeak S) (_c : DpCert M p v)
 
 Assume Peak(S) and a legal record. For i ≤ j prove vᵢ(s) ≤ vⱼ(s) at every state s.
 
-Checked inline · 21. Exact policy iteration · PDF code p. 142 · EPUB c21.xhtml · [C37.dpAscent](C37.lean#L2231)
+Checked inline · 21. Exact policy iteration · PDF code p. 143 · EPUB c21.xhtml · [C37.dpAscent](C37.lean#L2260)
 
 ```lean
 theorem dpAscent {p : Nat → S → A} {v : Nat → DpTable S}
@@ -1224,15 +1229,15 @@ theorem dpAscent {p : Nat → S → A} {v : Nat → DpTable S}
     (h : i ≤ j) (s : S) : v i s ≤ v j s
 ```
 
-- Checked inside [C37.dpAscent / a](C37.lean#L2236) · `: i = 0`
-- Checked inside [C37.dpAscent / e](C37.lean#L2243) · `:= dpNonneg (r j).1 (r j).2`
-- Checked inside [C37.dpAscent / k](C37.lean#L2244) · `:= dpImprove peak (r (j+1)).1 e s`
+- Checked inside [C37.dpAscent / a](C37.lean#L2265) · `: i = 0`
+- Checked inside [C37.dpAscent / e](C37.lean#L2272) · `:= dpNonneg (r j).1 (r j).2`
+- Checked inside [C37.dpAscent / k](C37.lean#L2273) · `:= dpImprove peak (r (j+1)).1 e s`
 
 ## Theorem 21.2 · A repeated policy certifies the earlier visit.
 
 Assume Peak(S) and a legal record. If pᵢ = pⱼ for i < j then pᵢ and vᵢ are certified.
 
-Checked inline · 21. Exact policy iteration · PDF code p. 143 · EPUB c21.xhtml · [C37.dpAgain](C37.lean#L2254)
+Checked inline · 21. Exact policy iteration · PDF code p. 144 · EPUB c21.xhtml · [C37.dpAgain](C37.lean#L2283)
 
 ```lean
 theorem dpAgain {p : Nat → S → A} {v : Nat → DpTable S}
@@ -1240,18 +1245,18 @@ theorem dpAgain {p : Nat → S → A} {v : Nat → DpTable S}
     (h : i < j) (k : p i = p j) : DpCert M (p i) (v i)
 ```
 
-- Checked inside [C37.dpAgain / e](C37.lean#L2257) · `:= (r j).1`
-- Checked inside [C37.dpAgain / a](C37.lean#L2259) · `:= dpUnique peak e (r i).1`
-- Checked inside [C37.dpAgain / g](C37.lean#L2262) · `:= (r i).2`
-- Checked inside [C37.dpAgain / t](C37.lean#L2263) · `:= dpNonneg (r i).1 g`
-- Checked inside [C37.dpAgain / m](C37.lean#L2264) · `:= (dpImprove peak (r (i+1)).1 t s).2`
-- Checked inside [C37.dpAgain / n](C37.lean#L2265) · `:= dpAscent peak r (i+1) j h s`
+- Checked inside [C37.dpAgain / e](C37.lean#L2286) · `:= (r j).1`
+- Checked inside [C37.dpAgain / a](C37.lean#L2288) · `:= dpUnique peak e (r i).1`
+- Checked inside [C37.dpAgain / g](C37.lean#L2291) · `:= (r i).2`
+- Checked inside [C37.dpAgain / t](C37.lean#L2292) · `:= dpNonneg (r i).1 g`
+- Checked inside [C37.dpAgain / m](C37.lean#L2293) · `:= (dpImprove peak (r (i+1)).1 t s).2`
+- Checked inside [C37.dpAgain / n](C37.lean#L2294) · `:= dpAscent peak r (i+1) j h s`
 
 ## Exercise 21.3 · One more entry than names.
 
 Suppose a sequence has its entries from index 0 through n in a list of length n. Find indices i < j ≤ n with equal entries.
 
-Checked inline · 21. Exact policy iteration · PDF code p. 144 · EPUB c21.xhtml · [C37.dpRepeat](C37.lean#L2280)
+Checked inline · 21. Exact policy iteration · PDF code p. 145 · EPUB c21.xhtml · [C37.dpRepeat](C37.lean#L2309)
 
 ```lean
 theorem dpRepeat {B : Type} (n : Nat) (J : List B)
@@ -1260,16 +1265,16 @@ theorem dpRepeat {B : Type} (n : Nat) (J : List B)
     ∃ i j, i < j ∧ j ≤ n ∧ f i = f j
 ```
 
-- Checked inside [C37.dpRepeat / q](C37.lean#L2287) · `:= h 0 (by omega)`
-- Checked inside [C37.dpRepeat / e](C37.lean#L2293) · `: (J.erase (f 0)).length = n`
-- Checked inside [C37.dpRepeat / g](C37.lean#L2296) · `(j : Nat) (b : j ≤ n) : f (j+1) ∈ J.erase (f 0)`
-- Checked inside [C37.dpRepeat / z](C37.lean#L2298) · `: f (j+1) ≠ f 0`
+- Checked inside [C37.dpRepeat / q](C37.lean#L2316) · `:= h 0 (by omega)`
+- Checked inside [C37.dpRepeat / e](C37.lean#L2322) · `: (J.erase (f 0)).length = n`
+- Checked inside [C37.dpRepeat / g](C37.lean#L2325) · `(j : Nat) (b : j ≤ n) : f (j+1) ∈ J.erase (f 0)`
+- Checked inside [C37.dpRepeat / z](C37.lean#L2327) · `: f (j+1) ≠ f 0`
 
 ## Theorem 21.4 · Finite search bound.
 
 Under Peak(S) let a list J cover all policies in a legal record. At some index i strictly less than the length of J, the policy and its evaluation are certified.
 
-Checked inline · 21. Exact policy iteration · PDF code p. 145 · EPUB c21.xhtml · [C37.dpStop](C37.lean#L2310)
+Checked inline · 21. Exact policy iteration · PDF code p. 146 · EPUB c21.xhtml · [C37.dpStop](C37.lean#L2339)
 
 ```lean
 theorem dpStop {p : Nat → S → A} {v : Nat → DpTable S}
@@ -1283,7 +1288,7 @@ theorem dpStop {p : Nat → S → A} {v : Nat → DpTable S}
 
 Assume Peak(S). If the residual of y minus the residual of x for p is at most e everywhere and e ≤ (1 − d)b, then x ≤ y + b pointwise.
 
-Checked inline · 22. A residual and its price · PDF code p. 147 · EPUB c22.xhtml · [C37.dpBudget](C37.lean#L2341)
+Checked inline · 22. A residual and its price · PDF code p. 148 · EPUB c22.xhtml · [C37.dpBudget](C37.lean#L2370)
 
 ```lean
 theorem dpBudget (peak : DpPeak S) {e b : Rat}
@@ -1291,13 +1296,13 @@ theorem dpBudget (peak : DpPeak S) {e b : Rat}
     (k : e ≤ (1 - M.d)*b) : ∀ s, x s ≤ y s + b
 ```
 
-- Checked inside [C37.dpBudget / m](C37.lean#L2347) · `:= h s`
+- Checked inside [C37.dpBudget / m](C37.lean#L2376) · `:= h s`
 
 ## Exercise 22.2 · A lower check for a chosen policy.
 
 Assume Peak(S) and let w evaluate q. If the residual of x for q is at least −e everywhere and e ≤ (1 − d)b, prove x ≤ w + b pointwise.
 
-Checked inline · 22. A residual and its price · PDF code p. 148 · EPUB c22.xhtml · [C37.dpLower](C37.lean#L2358)
+Checked inline · 22. A residual and its price · PDF code p. 149 · EPUB c22.xhtml · [C37.dpLower](C37.lean#L2387)
 
 ```lean
 theorem dpLower (peak : DpPeak S) (ev : DpEval M q w)
@@ -1305,13 +1310,13 @@ theorem dpLower (peak : DpPeak S) (ev : DpEval M q w)
     (k : e ≤ (1 - M.d)*b) : ∀ s, x s ≤ w s + b
 ```
 
-- Checked inside [C37.dpLower / t](C37.lean#L2363) · `:= h s`
+- Checked inside [C37.dpLower / t](C37.lean#L2392) · `:= h s`
 
 ## Theorem 22.3 · Loss against any evaluated policy.
 
 Assume Peak(S). Let w evaluate q, and let v evaluate any competitor p. Suppose every action has advantage at most f relative to x, and q has advantage at least −e everywhere relative to x. If e ≤ (1 − d)b and f ≤ (1 − d)c then v ≤ w + b + c pointwise.
 
-Checked inline · 22. A residual and its price · PDF code p. 150 · EPUB c22.xhtml · [C37.dpReport](C37.lean#L2378)
+Checked inline · 22. A residual and its price · PDF code p. 150 · EPUB c22.xhtml · [C37.dpReport](C37.lean#L2407)
 
 ```lean
 theorem dpReport (peak : DpPeak S) (a : DpEval M p v)
@@ -1322,16 +1327,16 @@ theorem dpReport (peak : DpPeak S) (a : DpEval M p v)
     (s : S) : v s ≤ w s + b + c
 ```
 
-- Checked inside [C37.dpReport / j](C37.lean#L2384) · `(i : S) : dpRes M p x i - dpRes M p v i ≤ f`
-- Checked inside [C37.dpReport / t](C37.lean#L2385) · `:= hi i (p i)`
-- Checked inside [C37.dpReport / r](C37.lean#L2389) · `:= dpBudget peak j l s`
-- Checked inside [C37.dpReport / t](C37.lean#L2390) · `:= dpLower peak m lo k s`
+- Checked inside [C37.dpReport / j](C37.lean#L2413) · `(i : S) : dpRes M p x i - dpRes M p v i ≤ f`
+- Checked inside [C37.dpReport / t](C37.lean#L2414) · `:= hi i (p i)`
+- Checked inside [C37.dpReport / r](C37.lean#L2418) · `:= dpBudget peak j l s`
+- Checked inside [C37.dpReport / t](C37.lean#L2419) · `:= dpLower peak m lo k s`
 
 ## Exercise 22.4 · Both charges can be necessary.
 
 In the single depot problem with b,c ≥ 0, show that the two constant policies have values c and −b respectively. At the zero table verify the upper allowance (1 − d)c for every action and the exact lower residual −(1 − d)b for the second policy. Show that the value gap is b + c.
 
-Checked inline · 22. A residual and its price · PDF code p. 152 · EPUB c22.xhtml · [C37.dpSharp](C37.lean#L2414)
+Checked inline · 22. A residual and its price · PDF code p. 152 · EPUB c22.xhtml · [C37.dpSharp](C37.lean#L2443)
 
 ```lean
 theorem dpSharp (d b c : Rat) (a : 0 ≤ d) (h : d < 1)
@@ -1344,15 +1349,15 @@ theorem dpSharp (d b c : Rat) (a : 0 ≤ d) (h : d < 1)
     c - (-b) = b + c
 ```
 
-- Checked inside [C37.dpSharp / z](C37.lean#L2422) · `: 0 ≤ 1 - d`
-- Checked inside [C37.dpSharp / k](C37.lean#L2423) · `:= Rat.mul_nonneg z l`
-- Checked inside [C37.dpSharp / m](C37.lean#L2424) · `:= Rat.mul_nonneg z r`
+- Checked inside [C37.dpSharp / z](C37.lean#L2451) · `: 0 ≤ 1 - d`
+- Checked inside [C37.dpSharp / k](C37.lean#L2452) · `:= Rat.mul_nonneg z l`
+- Checked inside [C37.dpSharp / m](C37.lean#L2453) · `:= Rat.mul_nonneg z r`
 
 ## Exercise 23.1 · A one-sided score estimate.
 
 If x ≤ y + e everywhere, show Q(x,s,a) ≤ Q(y,s,a) + de for each state and action.
 
-Checked inline · 23. An approximate greedy step · PDF code p. 155 · EPUB c23.xhtml · [C37.dpQBound](C37.lean#L2460)
+Checked inline · 23. An approximate greedy step · PDF code p. 155 · EPUB c23.xhtml · [C37.dpQBound](C37.lean#L2489)
 
 ```lean
 theorem dpQBound (M : DpModel S A) {e : Rat}
@@ -1360,13 +1365,13 @@ theorem dpQBound (M : DpModel S A) {e : Rat}
     dpQ M x s a ≤ dpQ M y s a + M.d*e
 ```
 
-- Checked inside [C37.dpQBound / k](C37.lean#L2463) · `:= Rat.mul_le_mul_of_nonneg_left (dpShift (M.law s a) h) M.low`
+- Checked inside [C37.dpQBound / k](C37.lean#L2492) · `:= Rat.mul_le_mul_of_nonneg_left (dpShift (M.law s a) h) M.low`
 
 ## Proposition 23.2 · Transfer of approximate greediness.
 
 Suppose x is in a band of width e around v and q is within η of greedy for x. Then q is within η + 2de of greedy for v.
 
-Checked inline · 23. An approximate greedy step · PDF code p. 155 · EPUB c23.xhtml · [C37.dpTransfer](C37.lean#L2474)
+Checked inline · 23. An approximate greedy step · PDF code p. 155 · EPUB c23.xhtml · [C37.dpTransfer](C37.lean#L2503)
 
 ```lean
 theorem dpTransfer {e η : Rat} (h : DpBand x v e)
@@ -1374,15 +1379,15 @@ theorem dpTransfer {e η : Rat} (h : DpBand x v e)
     DpNear M q v (η + 2*M.d*e)
 ```
 
-- Checked inside [C37.dpTransfer / j](C37.lean#L2478) · `:= dpQBound M h.2 s a`
-- Checked inside [C37.dpTransfer / k](C37.lean#L2479) · `:= g s a`
-- Checked inside [C37.dpTransfer / t](C37.lean#L2480) · `:= dpQBound M h.1 s (q s)`
+- Checked inside [C37.dpTransfer / j](C37.lean#L2507) · `:= dpQBound M h.2 s a`
+- Checked inside [C37.dpTransfer / k](C37.lean#L2508) · `:= g s a`
+- Checked inside [C37.dpTransfer / t](C37.lean#L2509) · `:= dpQBound M h.1 s (q s)`
 
 ## Exercise 23.3 · Limiting a backward step.
 
 Assume Peak(S). Suppose v evaluates p and w evaluates q. If q is within δ of greedy for v and δ ≤ (1 − d)b, prove v ≤ w + b everywhere.
 
-Checked inline · 23. An approximate greedy step · PDF code p. 157 · EPUB c23.xhtml · [C37.dpDrop](C37.lean#L2493)
+Checked inline · 23. An approximate greedy step · PDF code p. 157 · EPUB c23.xhtml · [C37.dpDrop](C37.lean#L2522)
 
 ```lean
 theorem dpDrop (peak : DpPeak S)
@@ -1391,13 +1396,13 @@ theorem dpDrop (peak : DpPeak S)
     (h : δ ≤ (1-M.d)*b) : ∀ s, v s ≤ w s + b
 ```
 
-- Checked inside [C37.dpDrop / k](C37.lean#L2499) · `:= g s (p s)`
+- Checked inside [C37.dpDrop / k](C37.lean#L2528) · `:= g s (p s)`
 
 ## Theorem 23.4 · Contraction with an allowance.
 
 Under the hypotheses of Exercise 23.3 let u evaluate j and assume u ≤ v + D pointwise. Then u ≤ w + dD + b pointwise.
 
-Checked inline · 23. An approximate greedy step · PDF code p. 158 · EPUB c23.xhtml · [C37.dpStep](C37.lean#L2516)
+Checked inline · 23. An approximate greedy step · PDF code p. 158 · EPUB c23.xhtml · [C37.dpStep](C37.lean#L2545)
 
 ```lean
 theorem dpStep (peak : DpPeak S) {j : S → A}
@@ -1408,15 +1413,15 @@ theorem dpStep (peak : DpPeak S) {j : S → A}
     u s ≤ w s + M.d*D + b
 ```
 
-- Checked inside [C37.dpStep / i](C37.lean#L2522) · `:= dpQBound M z s (j s)`
-- Checked inside [C37.dpStep / l](C37.lean#L2524) · `:= g s (j s)`
-- Checked inside [C37.dpStep / k](C37.lean#L2525) · `:= dpQBound M (dpDrop peak a c g h) s (q s)`
+- Checked inside [C37.dpStep / i](C37.lean#L2551) · `:= dpQBound M z s (j s)`
+- Checked inside [C37.dpStep / l](C37.lean#L2553) · `:= g s (j s)`
+- Checked inside [C37.dpStep / k](C37.lean#L2554) · `:= dpQBound M (dpDrop peak a c g h) s (q s)`
 
 ## Theorem 24.1 · A schedule of errors.
 
 Assume Peak(S) and evaluations vᵢ of policies pᵢ. Suppose p at i + 1 is within δᵢ of greedy for vᵢ, with δᵢ ≤ (1 − d)bᵢ. If u evaluates a benchmark and u ≤ v₀ + D everywhere, then u ≤ vₙ + Rₙ everywhere, where R₀ = D and R at i + 1 equals dRᵢ + bᵢ.
 
-Checked inline · 24. Error across several improvements · PDF code p. 160 · EPUB c24.xhtml · [C37.dpSchedule](C37.lean#L2552)
+Checked inline · 24. Error across several improvements · PDF code p. 160 · EPUB c24.xhtml · [C37.dpSchedule](C37.lean#L2581)
 
 ```lean
 theorem dpSchedule (peak : DpPeak S) {j : S → A}
@@ -1429,13 +1434,13 @@ theorem dpSchedule (peak : DpPeak S) {j : S → A}
     ∀ s, u s ≤ v n s + dpRoll M.d D b n
 ```
 
-- Checked inside [C37.dpSchedule / k](C37.lean#L2564) · `:= dpStep peak (a i) (a (i+1)) t (g i) (h i) ih s`
+- Checked inside [C37.dpSchedule / k](C37.lean#L2593) · `:= dpStep peak (a i) (a (i+1)) t (g i) (h i) ih s`
 
 ## Exercise 24.2 · A constant charge.
 
 For a charge (1 − d)W at every step, show that the budget after n steps is W + dⁿ(D − W).
 
-Checked inline · 24. Error across several improvements · PDF code p. 162 · EPUB c24.xhtml · [C37.dpFlat](C37.lean#L2579)
+Checked inline · 24. Error across several improvements · PDF code p. 162 · EPUB c24.xhtml · [C37.dpFlat](C37.lean#L2608)
 
 ```lean
 theorem dpFlat (d D W : Rat) (n : Nat) :
@@ -1448,7 +1453,7 @@ theorem dpFlat (d D W : Rat) (n : Nat) :
 
 For two initial bounds D and E followed by the same sequence of charges, prove that the difference of the budgets after n steps is dⁿ(D − E).
 
-Checked inline · 24. Error across several improvements · PDF code p. 163 · EPUB c24.xhtml · [C37.dpForget](C37.lean#L2598)
+Checked inline · 24. Error across several improvements · PDF code p. 163 · EPUB c24.xhtml · [C37.dpForget](C37.lean#L2627)
 
 ```lean
 theorem dpForget (d D E : Rat) (b : Nat → Rat) (n : Nat) :
@@ -1460,7 +1465,7 @@ theorem dpForget (d D E : Rat) (b : Nat → Rat) (n : Nat) :
 
 Assume Peak(S), evaluations as in Theorem 24.1 and the same initial bound. Suppose each search uses a table xᵢ in a band of width e around vᵢ and returns a policy within η of greedy for xᵢ. If η + 2de ≤ (1 − d)²W, then u(s) ≤ vₙ(s) + W + dⁿ(D − W) at every state.
 
-Checked inline · 24. Error across several improvements · PDF code p. 164 · EPUB c24.xhtml · [C37.dpUniform](C37.lean#L2620)
+Checked inline · 24. Error across several improvements · PDF code p. 164 · EPUB c24.xhtml · [C37.dpUniform](C37.lean#L2649)
 
 ```lean
 theorem dpUniform (peak : DpPeak S) {j : S → A}
@@ -1473,14 +1478,14 @@ theorem dpUniform (peak : DpPeak S) {j : S → A}
     u s ≤ v n s + W + M.d^n*(D-W)
 ```
 
-- Checked inside [C37.dpUniform / k](C37.lean#L2628) · `(i : Nat) : η + 2*M.d*e ≤ (1-M.d)*((1-M.d)*W)`
-- Checked inside [C37.dpUniform / m](C37.lean#L2631) · `:= dpSchedule (b := fun _ => (1-M.d)*W) peak a t (fun i => dpTransfer (l i) (g i)) k z n s`
+- Checked inside [C37.dpUniform / k](C37.lean#L2657) · `(i : Nat) : η + 2*M.d*e ≤ (1-M.d)*((1-M.d)*W)`
+- Checked inside [C37.dpUniform / m](C37.lean#L2660) · `:= dpSchedule (b := fun _ => (1-M.d)*W) peak a t (fun i => dpTransfer (l i) (g i)) k z n s`
 
 ## Proposition 25.1 · Excluding an action.
 
 Under these two error bounds, suppose action a at state s scores strictly more at v than the score of action b plus η + 2de. Then q(s) cannot equal b.
 
-Checked inline · 25. When the action is stable · PDF code p. 167 · EPUB c25.xhtml · [C37.dpExclude](C37.lean#L2653)
+Checked inline · 25. When the action is stable · PDF code p. 167 · EPUB c25.xhtml · [C37.dpExclude](C37.lean#L2682)
 
 ```lean
 theorem dpExclude {e η : Rat} (l : DpBand x v e)
@@ -1489,13 +1494,13 @@ theorem dpExclude {e η : Rat} (l : DpBand x v e)
     q s ≠ b
 ```
 
-- Checked inside [C37.dpExclude / m](C37.lean#L2658) · `:= dpTransfer l g s a`
+- Checked inside [C37.dpExclude / m](C37.lean#L2687) · `:= dpTransfer l g s a`
 
 ## Exercise 25.2 · Exact recovery.
 
 Let p and v be certified. Suppose x is in a band of width e around v and q is within η of greedy for x. At every state require each action different from p(s) to have score at v strictly below v(s) − (η + 2de). Prove q = p.
 
-Checked inline · 25. When the action is stable · PDF code p. 168 · EPUB c25.xhtml · [C37.dpRecover](C37.lean#L2672)
+Checked inline · 25. When the action is stable · PDF code p. 168 · EPUB c25.xhtml · [C37.dpRecover](C37.lean#L2701)
 
 ```lean
 theorem dpRecover (c : DpCert M p v)
@@ -1505,14 +1510,14 @@ theorem dpRecover (c : DpCert M p v)
       dpQ M v s a < v s - (η + 2*M.d*e)) : q = p
 ```
 
-- Checked inside [C37.dpRecover / j](C37.lean#L2680) · `:= h s (q s) k`
-- Checked inside [C37.dpRecover / t](C37.lean#L2681) · `: dpQ M v s (q s) + (η + 2*M.d*e) < dpQ M v s (p s)`
+- Checked inside [C37.dpRecover / j](C37.lean#L2709) · `:= h s (q s) k`
+- Checked inside [C37.dpRecover / t](C37.lean#L2710) · `: dpQ M v s (q s) + (η + 2*M.d*e) < dpQ M v s (p s)`
 
 ## Exercise 25.3 · The reference gap.
 
 Prove that always taking false with the zero table is certified in the two-state problem. Compute the score of true at the zero table and verify that the estimated table lies in a band of width one around zero.
 
-Checked inline · 25. When the action is stable · PDF code p. 170 · EPUB c25.xhtml · [C37.dpForkGap](C37.lean#L2711)
+Checked inline · 25. When the action is stable · PDF code p. 170 · EPUB c25.xhtml · [C37.dpForkGap](C37.lean#L2740)
 
 ```lean
 theorem dpForkGap :
@@ -1526,7 +1531,7 @@ theorem dpForkGap :
 
 At the estimated table both scores equal −1/2. Always taking true is greedy for that table and has true evaluation −2 everywhere.
 
-Checked inline · 25. When the action is stable · PDF code p. 171 · EPUB c25.xhtml · [C37.dpForkTie](C37.lean#L2736)
+Checked inline · 25. When the action is stable · PDF code p. 171 · EPUB c25.xhtml · [C37.dpForkTie](C37.lean#L2765)
 
 ```lean
 theorem dpForkTie :
@@ -1540,7 +1545,7 @@ theorem dpForkTie :
 
 For any states i and j and nonnegative weights a and b, prove that the reader f ↦ af(i) + bf(j) satisfies the three load properties of additivity, homogeneity and order preservation.
 
-Checked inline · 26. Discounted occupancy · PDF code p. 175 · EPUB c26.xhtml · [C37.dpWeights](C37.lean#L2789)
+Checked inline · 26. Discounted occupancy · PDF code p. 174 · EPUB c26.xhtml · [C37.dpWeights](C37.lean#L2818)
 
 ```lean
 theorem dpWeights (i j : S) {a b : Rat}
@@ -1548,28 +1553,28 @@ theorem dpWeights (i j : S) {a b : Rat}
     DpLoad (fun f => a*f i + b*f j)
 ```
 
-- Checked inside [C37.dpWeights / u](C37.lean#L2798) · `:= Rat.mul_le_mul_of_nonneg_left (h i) l`
-- Checked inside [C37.dpWeights / v](C37.lean#L2799) · `:= Rat.mul_le_mul_of_nonneg_left (h j) r`
+- Checked inside [C37.dpWeights / u](C37.lean#L2827) · `:= Rat.mul_le_mul_of_nonneg_left (h i) l`
+- Checked inside [C37.dpWeights / v](C37.lean#L2828) · `:= Rat.mul_le_mul_of_nonneg_left (h j) r`
 
 ## Proposition 26.2 · The cost of a constant.
 
 For an occupancy D and any constant c, the reading of the constant table multiplied by 1 − d is c.
 
-Checked inline · 26. Discounted occupancy · PDF code p. 176 · EPUB c26.xhtml · [C37.dpMass](C37.lean#L2812)
+Checked inline · 26. Discounted occupancy · PDF code p. 176 · EPUB c26.xhtml · [C37.dpMass](C37.lean#L2841)
 
 ```lean
 theorem dpMass (o : DpOcc M p μ D) (c : Rat) :
     (1-M.d)*D (fun _ => c) = c
 ```
 
-- Checked inside [C37.dpMass / h](C37.lean#L2814) · `: dpNext M p (fun _ => c) = (fun _ => c)`
-- Checked inside [C37.dpMass / k](C37.lean#L2817) · `:= o.flow (fun _ => c)`
+- Checked inside [C37.dpMass / h](C37.lean#L2843) · `: dpNext M p (fun _ => c) = (fun _ => c)`
+- Checked inside [C37.dpMass / k](C37.lean#L2846) · `:= o.flow (fun _ => c)`
 
 ## Exercise 26.3 · A uniform occupancy bound.
 
 If f ≤ e everywhere and e ≤ (1 − d)b, prove D f ≤ b for an occupancy D.
 
-Checked inline · 26. Discounted occupancy · PDF code p. 177 · EPUB c26.xhtml · [C37.dpLoadBound](C37.lean#L2827)
+Checked inline · 26. Discounted occupancy · PDF code p. 176 · EPUB c26.xhtml · [C37.dpLoadBound](C37.lean#L2856)
 
 ```lean
 theorem dpLoadBound (o : DpOcc M p μ D)
@@ -1577,42 +1582,42 @@ theorem dpLoadBound (o : DpOcc M p μ D)
     (h : ∀ s, f s ≤ e) (k : e ≤ (1-M.d)*b) : D f ≤ b
 ```
 
-- Checked inside [C37.dpLoadBound / t](C37.lean#L2831) · `:= M.high`
+- Checked inside [C37.dpLoadBound / t](C37.lean#L2860) · `:= M.high`
 
 ## Theorem 26.4 · Two measurements of a return.
 
 Let v evaluate p and D be its occupancy from μ. Then the initial reading μ v equals D applied to the table of immediate rewards of p.
 
-Checked inline · 26. Discounted occupancy · PDF code p. 178 · EPUB c26.xhtml · [C37.dpReturn](C37.lean#L2847)
+Checked inline · 26. Discounted occupancy · PDF code p. 177 · EPUB c26.xhtml · [C37.dpReturn](C37.lean#L2876)
 
 ```lean
 theorem dpReturn (a : DpEval M p v) (o : DpOcc M p μ D) :
     μ v = D (fun s => M.r s (p s))
 ```
 
-- Checked inside [C37.dpReturn / k](C37.lean#L2850) · `: (fun s => r s + M.d*dpNext M p v s) = v`
-- Checked inside [C37.dpReturn / j](C37.lean#L2852) · `:= o.add r (fun s => M.d*dpNext M p v s)`
+- Checked inside [C37.dpReturn / k](C37.lean#L2879) · `: (fun s => r s + M.d*dpNext M p v s) = v`
+- Checked inside [C37.dpReturn / j](C37.lean#L2881) · `:= o.add r (fun s => M.d*dpNext M p v s)`
 
 ## Theorem 27.1 · Exact residual accounting.
 
 Suppose v evaluates p and D is its occupancy from μ. For any x, the reading under D of the residual of x for p equals μ v − μ x.
 
-Checked inline · 27. The performance difference · PDF code p. 181 · EPUB c27.xhtml · [C37.dpAccount](C37.lean#L2874)
+Checked inline · 27. The performance difference · PDF code p. 180 · EPUB c27.xhtml · [C37.dpAccount](C37.lean#L2903)
 
 ```lean
 theorem dpAccount (a : DpEval M p v) (o : DpOcc M p μ D)
     (x : DpTable S) : D (dpRes M p x) = μ v - μ x
 ```
 
-- Checked inside [C37.dpAccount / k](C37.lean#L2877) · `: (fun s => dpRes M p x s + x s) = (fun s => r s + M.d * dpNext M p x s)`
-- Checked inside [C37.dpAccount / h](C37.lean#L2882) · `:= o.add (dpRes M p x) x`
-- Checked inside [C37.dpAccount / t](C37.lean#L2885) · `: μ v = D r`
+- Checked inside [C37.dpAccount / k](C37.lean#L2906) · `: (fun s => dpRes M p x s + x s) = (fun s => r s + M.d * dpNext M p x s)`
+- Checked inside [C37.dpAccount / h](C37.lean#L2911) · `:= o.add (dpRes M p x) x`
+- Checked inside [C37.dpAccount / t](C37.lean#L2914) · `: μ v = D r`
 
 ## Theorem 27.2 · Performance difference.
 
 If v evaluates p, w evaluates q and E is the occupancy of q from μ, then the change μ w − μ v equals E applied to the advantages of q relative to v.
 
-Checked inline · 27. The performance difference · PDF code p. 182 · EPUB c27.xhtml · [C37.dpPerformance](C37.lean#L2898)
+Checked inline · 27. The performance difference · PDF code p. 181 · EPUB c27.xhtml · [C37.dpPerformance](C37.lean#L2927)
 
 ```lean
 theorem dpPerformance (_a : DpEval M p v)
@@ -1626,7 +1631,7 @@ theorem dpPerformance (_a : DpEval M p v)
 
 Suppose v and w evaluate p and q, whose occupancies from μ are D and E. For every x, show that the reading of its candidate residual under E minus the reading of its incumbent residual under D equals μ w − μ v.
 
-Checked inline · 27. The performance difference · PDF code p. 183 · EPUB c27.xhtml · [C37.dpCommon](C37.lean#L2913)
+Checked inline · 27. The performance difference · PDF code p. 182 · EPUB c27.xhtml · [C37.dpCommon](C37.lean#L2942)
 
 ```lean
 theorem dpCommon (a : DpEval M p v) (b : DpEval M q w)
@@ -1640,7 +1645,7 @@ theorem dpCommon (a : DpEval M p v) (b : DpEval M q w)
 
 Under the hypotheses of Theorem 27.2, let f be a pointwise lower bound on the candidate advantages. Show that any number c with c ≤ E f satisfies μ v + c ≤ μ w.
 
-Checked inline · 27. The performance difference · PDF code p. 184 · EPUB c27.xhtml · [C37.dpSigned](C37.lean#L2930)
+Checked inline · 27. The performance difference · PDF code p. 183 · EPUB c27.xhtml · [C37.dpSigned](C37.lean#L2959)
 
 ```lean
 theorem dpSigned (a : DpEval M p v) (b : DpEval M q w)
@@ -1649,13 +1654,13 @@ theorem dpSigned (a : DpEval M p v) (b : DpEval M q w)
     μ v + c ≤ μ w
 ```
 
-- Checked inside [C37.dpSigned / j](C37.lean#L2934) · `:= o.mono f (fun s => dpAdv M v s (q s)) h`
+- Checked inside [C37.dpSigned / j](C37.lean#L2963) · `:= o.mono f (fun s => dpAdv M v s (q s)) h`
 
 ## Exercise 28.1 · One step of the change.
 
 If w evaluates q, show that Δ = A + dRΔ for every v.
 
-Checked inline · 28. Moving the sampling law · PDF code p. 186 · EPUB c28.xhtml · [C37.dpLocal](C37.lean#L2959)
+Checked inline · 28. Moving the sampling law · PDF code p. 185 · EPUB c28.xhtml · [C37.dpLocal](C37.lean#L2988)
 
 ```lean
 theorem dpLocal (b : DpEval M q w) (v : DpTable S) :
@@ -1663,13 +1668,13 @@ theorem dpLocal (b : DpEval M q w) (v : DpTable S) :
       dpRes M q v s + M.d * dpNext M q (dpDelta w v) s
 ```
 
-- Checked inside [C37.dpLocal / h](C37.lean#L2963) · `:= b s`
+- Checked inside [C37.dpLocal / h](C37.lean#L2992) · `:= b s`
 
 ## Theorem 28.2 · The exact correction.
 
 Suppose v and w evaluate p and q and D is the occupancy of p from μ. Then μ w − μ v equals D A plus d times the difference D(RΔ) − D(PΔ).
 
-Checked inline · 28. Moving the sampling law · PDF code p. 187 · EPUB c28.xhtml · [C37.dpCorrect](C37.lean#L2979)
+Checked inline · 28. Moving the sampling law · PDF code p. 186 · EPUB c28.xhtml · [C37.dpCorrect](C37.lean#L3008)
 
 ```lean
 theorem dpCorrect (_a : DpEval M p v)
@@ -1679,14 +1684,14 @@ theorem dpCorrect (_a : DpEval M p v)
        D (dpNext M p (dpDelta w v)))
 ```
 
-- Checked inside [C37.dpCorrect / k](C37.lean#L2985) · `:= o.add (dpRes M q v) (fun s => M.d * dpNext M q z s)`
-- Checked inside [C37.dpCorrect / m](C37.lean#L2988) · `: μ z = μ w - μ v`
+- Checked inside [C37.dpCorrect / k](C37.lean#L3014) · `:= o.add (dpRes M q v) (fun s => M.d * dpNext M q z s)`
+- Checked inside [C37.dpCorrect / m](C37.lean#L3017) · `: μ z = μ w - μ v`
 
 ## Exercise 28.3 · An envelope from advantages.
 
 Assume Peak(S). Let v and w evaluate p and q. If the candidate advantages lie in the interval from −e to e and e ≤ (1 − d)B, prove w − v lies between −B and B everywhere.
 
-Checked inline · 28. Moving the sampling law · PDF code p. 188 · EPUB c28.xhtml · [C37.dpEnvelope](C37.lean#L3002)
+Checked inline · 28. Moving the sampling law · PDF code p. 187 · EPUB c28.xhtml · [C37.dpEnvelope](C37.lean#L3031)
 
 ```lean
 theorem dpEnvelope (peak : DpPeak S) (_a : DpEval M p v)
@@ -1696,16 +1701,16 @@ theorem dpEnvelope (peak : DpPeak S) (_a : DpEval M p v)
     -B ≤ dpDelta w v s ∧ dpDelta w v s ≤ B
 ```
 
-- Checked inside [C37.dpEnvelope / k](C37.lean#L3007) · `(i : S) : dpRes M q v i - dpRes M q w i ≤ e`
-- Checked inside [C37.dpEnvelope / j](C37.lean#L3008) · `:= (h i).2`
-- Checked inside [C37.dpEnvelope / j](C37.lean#L3012) · `:= dpBudget peak k l s`
-- Checked inside [C37.dpEnvelope / m](C37.lean#L3013) · `:= dpLower peak b (fun i => (h i).1) l s`
+- Checked inside [C37.dpEnvelope / k](C37.lean#L3036) · `(i : S) : dpRes M q v i - dpRes M q w i ≤ e`
+- Checked inside [C37.dpEnvelope / j](C37.lean#L3037) · `:= (h i).2`
+- Checked inside [C37.dpEnvelope / j](C37.lean#L3041) · `:= dpBudget peak k l s`
+- Checked inside [C37.dpEnvelope / m](C37.lean#L3042) · `:= dpLower peak b (fun i => (h i).1) l s`
 
 ## Theorem 28.4 · A sufficient margin.
 
 Under the hypotheses of Exercise 28.3 suppose P f ≤ R f + τ at every state for every table between −B and B. If τ ≤ (1 − d)T, then μ v + D A ≤ μ w + dT for the occupancy D of p from μ.
 
-Checked inline · 28. Moving the sampling law · PDF code p. 190 · EPUB c28.xhtml · [C37.dpMargin](C37.lean#L3027)
+Checked inline · 28. Moving the sampling law · PDF code p. 189 · EPUB c28.xhtml · [C37.dpMargin](C37.lean#L3056)
 
 ```lean
 theorem dpMargin (peak : DpPeak S) (a : DpEval M p v)
@@ -1718,16 +1723,16 @@ theorem dpMargin (peak : DpPeak S) (a : DpEval M p v)
     μ v + D (dpRes M q v) ≤ μ w + M.d*T
 ```
 
-- Checked inside [C37.dpMargin / j](C37.lean#L3036) · `:= o.mono (dpNext M p z) (fun s => dpNext M q z s + τ) (r z (dpEnvelope peak a b h l))`
-- Checked inside [C37.dpMargin / c](C37.lean#L3040) · `:= dpLoadBound o (f := fun _ => τ) (fun _ => Rat.le_refl) t`
-- Checked inside [C37.dpMargin / m](C37.lean#L3042) · `:= Rat.mul_le_mul_of_nonneg_left (show D (dpNext M p z) ≤ D (dpNext M q z) + T by grind only) M.low`
-- Checked inside [C37.dpMargin / k](C37.lean#L3045) · `:= dpCorrect a b o`
+- Checked inside [C37.dpMargin / j](C37.lean#L3065) · `:= o.mono (dpNext M p z) (fun s => dpNext M q z s + τ) (r z (dpEnvelope peak a b h l))`
+- Checked inside [C37.dpMargin / c](C37.lean#L3069) · `:= dpLoadBound o (f := fun _ => τ) (fun _ => Rat.le_refl) t`
+- Checked inside [C37.dpMargin / m](C37.lean#L3071) · `:= Rat.mul_le_mul_of_nonneg_left (show D (dpNext M p z) ≤ D (dpNext M q z) + T by grind only) M.low`
+- Checked inside [C37.dpMargin / k](C37.lean#L3074) · `:= dpCorrect a b o`
 
 ## Exercise 29.1 · Admissible destinations.
 
 Check that the destination reader for every state and action is a law whenever 0 ≤ t ≤ 1.
 
-Checked inline · 29. A two-state deployment test · PDF code p. 193 · EPUB c29.xhtml · [C37.dpRouteLaw](C37.lean#L3076)
+Checked inline · 29. A two-state deployment test · PDF code p. 192 · EPUB c29.xhtml · [C37.dpRouteLaw](C37.lean#L3105)
 
 ```lean
 theorem dpRouteLaw {t : Rat} (l : 0 ≤ t) (h : t ≤ 1)
@@ -1739,7 +1744,7 @@ theorem dpRouteLaw {t : Rat} (l : 0 ≤ t) (h : t ≤ 1)
 
 Verify that the zero table evaluates the old policy and that the reader D f = 2f(H) is its occupancy from H.
 
-Checked inline · 29. A two-state deployment test · PDF code p. 195 · EPUB c29.xhtml · [C37.dpIncumbent](C37.lean#L3108)
+Checked inline · 29. A two-state deployment test · PDF code p. 193 · EPUB c29.xhtml · [C37.dpIncumbent](C37.lean#L3137)
 
 ```lean
 theorem dpIncumbent (t L : Rat) (l : 0 ≤ t) (h : t ≤ 1) :
@@ -1747,13 +1752,13 @@ theorem dpIncumbent (t L : Rat) (l : 0 ≤ t) (h : t ≤ 1) :
     DpOcc (dpDepot t L l h) dpOld dpHome dpPast
 ```
 
-- Checked inside [C37.dpIncumbent / k](C37.lean#L3115) · `: dpPast = fun f => 2*f false + 0*f true`
+- Checked inside [C37.dpIncumbent / k](C37.lean#L3144) · `: dpPast = fun f => 2*f false + 0*f true`
 
 ## Proposition 29.3 · Candidate occupancy weights.
 
 The new policy has occupancy E f = zf(H) + tzf(T) from H. The weights satisfy (1 + t)z = 2 and z > 0.
 
-Checked inline · 29. A two-state deployment test · PDF code p. 197 · EPUB c29.xhtml · [C37.dpCandidate](C37.lean#L3144)
+Checked inline · 29. A two-state deployment test · PDF code p. 195 · EPUB c29.xhtml · [C37.dpCandidate](C37.lean#L3173)
 
 ```lean
 theorem dpCandidate (t L : Rat) (l : 0 ≤ t) (h : t ≤ 1) :
@@ -1761,30 +1766,30 @@ theorem dpCandidate (t L : Rat) (l : 0 ≤ t) (h : t ≤ 1) :
     (1+t)*dpVisits t = 2 ∧ 0 < dpVisits t
 ```
 
-- Checked inside [C37.dpCandidate / a](C37.lean#L3147) · `: 0 < 1+t`
-- Checked inside [C37.dpCandidate / k](C37.lean#L3148) · `: (1+t)*dpVisits t = 2`
-- Checked inside [C37.dpCandidate / z](C37.lean#L3151) · `: 0 ≤ dpVisits t`
-- Checked inside [C37.dpCandidate / b](C37.lean#L3154) · `: 0 < dpVisits t`
-- Checked inside [C37.dpCandidate / m](C37.lean#L3163) · `: (1+t)*x*f false = 2*f false`
+- Checked inside [C37.dpCandidate / a](C37.lean#L3176) · `: 0 < 1+t`
+- Checked inside [C37.dpCandidate / k](C37.lean#L3177) · `: (1+t)*dpVisits t = 2`
+- Checked inside [C37.dpCandidate / z](C37.lean#L3180) · `: 0 ≤ dpVisits t`
+- Checked inside [C37.dpCandidate / b](C37.lean#L3183) · `: 0 < dpVisits t`
+- Checked inside [C37.dpCandidate / m](C37.lean#L3192) · `: (1+t)*x*f false = 2*f false`
 
 ## Theorem 29.4 · The candidate value.
 
 The new policy has evaluation −2L at T and z(1 − tL) at H.
 
-Checked inline · 29. A two-state deployment test · PDF code p. 198 · EPUB c29.xhtml · [C37.dpDeployed](C37.lean#L3181)
+Checked inline · 29. A two-state deployment test · PDF code p. 196 · EPUB c29.xhtml · [C37.dpDeployed](C37.lean#L3210)
 
 ```lean
 theorem dpDeployed (t L : Rat) (l : 0 ≤ t) (h : t ≤ 1) :
     DpEval (dpDepot t L l h) dpNew (dpDeployment t L)
 ```
 
-- Checked inside [C37.dpDeployed / k](C37.lean#L3186) · `: (1+t)*y = 2*(1-t*L)`
+- Checked inside [C37.dpDeployed / k](C37.lean#L3215) · `: (1+t)*y = 2*(1-t*L)`
 
 ## Proposition 30.1 · The missing charge.
 
 In the two-depot model, U = 2 and G = z(1 − tL). Reading the very same advantage under the candidate occupancy gives G.
 
-Checked inline · 30. The price of a rare move · PDF code p. 200 · EPUB c30.xhtml · [C37.dpAudit](C37.lean#L3217)
+Checked inline · 30. The price of a rare move · PDF code p. 198 · EPUB c30.xhtml · [C37.dpAudit](C37.lean#L3246)
 
 ```lean
 theorem dpAudit (t L : Rat) (l : 0 ≤ t) (h : t ≤ 1) :
@@ -1799,7 +1804,7 @@ theorem dpAudit (t L : Rat) (l : 0 ≤ t) (h : t ≤ 1) :
 
 Prove that G is positive when tL < 1, zero when tL = 1 and negative when tL > 1.
 
-Checked inline · 30. The price of a rare move · PDF code p. 202 · EPUB c30.xhtml · [C37.dpRegimes](C37.lean#L3240)
+Checked inline · 30. The price of a rare move · PDF code p. 199 · EPUB c30.xhtml · [C37.dpRegimes](C37.lean#L3269)
 
 ```lean
 theorem dpRegimes (t L : Rat) (l : 0 ≤ t) (h : t ≤ 1) :
@@ -1808,14 +1813,14 @@ theorem dpRegimes (t L : Rat) (l : 0 ≤ t) (h : t ≤ 1) :
     (1 < t*L → dpGain t L < 0)
 ```
 
-- Checked inside [C37.dpRegimes / z](C37.lean#L3245) · `:= (dpCandidate t L l h).2.2`
-- Checked inside [C37.dpRegimes / k](C37.lean#L3253) · `:= Rat.mul_lt_mul_of_pos_left (show 1 - t*L < 0 by grind) z`
+- Checked inside [C37.dpRegimes / z](C37.lean#L3274) · `:= (dpCandidate t L l h).2.2`
+- Checked inside [C37.dpRegimes / k](C37.lean#L3282) · `:= Rat.mul_lt_mul_of_pos_left (show 1 - t*L < 0 by grind) z`
 
 ## Exercise 30.3 · One chance in eight.
 
 For t = 1/8 and L = 16, compute the two candidate occupancy weights, the surrogate and the true gain. Compute also the overstatement U − G.
 
-Checked inline · 30. The price of a rare move · PDF code p. 203 · EPUB c30.xhtml · [C37.dpEighth](C37.lean#L3267)
+Checked inline · 30. The price of a rare move · PDF code p. 201 · EPUB c30.xhtml · [C37.dpEighth](C37.lean#L3296)
 
 ```lean
 theorem dpEighth :
@@ -1826,17 +1831,17 @@ theorem dpEighth :
     dpProxy N - dpGain t 16 = 34/9
 ```
 
-- Checked inside [C37.dpEighth / l](C37.lean#L3274) · `: 0 ≤ t`
-- Checked inside [C37.dpEighth / h](C37.lean#L3275) · `: t ≤ 1`
-- Checked inside [C37.dpEighth / k](C37.lean#L3276) · `:= (dpCandidate t 16 l h).2.1`
-- Checked inside [C37.dpEighth / a](C37.lean#L3277) · `:= (dpAudit t 16 l h).1`
-- Checked inside [C37.dpEighth / b](C37.lean#L3278) · `:= (dpAudit t 16 l h).2.1`
+- Checked inside [C37.dpEighth / l](C37.lean#L3303) · `: 0 ≤ t`
+- Checked inside [C37.dpEighth / h](C37.lean#L3304) · `: t ≤ 1`
+- Checked inside [C37.dpEighth / k](C37.lean#L3305) · `:= (dpCandidate t 16 l h).2.1`
+- Checked inside [C37.dpEighth / a](C37.lean#L3306) · `:= (dpAudit t 16 l h).1`
+- Checked inside [C37.dpEighth / b](C37.lean#L3307) · `:= (dpAudit t 16 l h).2.1`
 
 ## Theorem 30.4 · Any prescribed shortfall.
 
 Fix a rational probability 0 < t ≤ 1. For every rational B ≥ 0 there exists a nonnegative rational charge L for which the old-occupancy surrogate equals 2 while the true gain is exactly −B.
 
-Checked inline · 30. The price of a rare move · PDF code p. 206 · EPUB c30.xhtml · [C37.dpShortfall](C37.lean#L3296)
+Checked inline · 30. The price of a rare move · PDF code p. 203 · EPUB c30.xhtml · [C37.dpShortfall](C37.lean#L3325)
 
 ```lean
 theorem dpShortfall (t B : Rat) (a : 0 < t) (h : t ≤ 1)
@@ -1846,18 +1851,18 @@ theorem dpShortfall (t B : Rat) (a : 0 < t) (h : t ≤ 1)
       dpGain t L = -B
 ```
 
-- Checked inside [C37.dpShortfall / l](C37.lean#L3302) · `: 0 ≤ t`
-- Checked inside [C37.dpShortfall / k](C37.lean#L3303) · `: t*L = 1 + (1+t)*B/2`
-- Checked inside [C37.dpShortfall / c](C37.lean#L3306) · `: 0 ≤ L`
-- Checked inside [C37.dpShortfall / m](C37.lean#L3308) · `:= Rat.mul_nonneg (show 0 ≤ 1+t by grind) b`
-- Checked inside [C37.dpShortfall / j](C37.lean#L3310) · `:= dpAudit t L l h`
-- Checked inside [C37.dpShortfall / m](C37.lean#L3313) · `: (1+t)*dpVisits t*B = 2*B`
+- Checked inside [C37.dpShortfall / l](C37.lean#L3331) · `: 0 ≤ t`
+- Checked inside [C37.dpShortfall / k](C37.lean#L3332) · `: t*L = 1 + (1+t)*B/2`
+- Checked inside [C37.dpShortfall / c](C37.lean#L3335) · `: 0 ≤ L`
+- Checked inside [C37.dpShortfall / m](C37.lean#L3337) · `:= Rat.mul_nonneg (show 0 ≤ 1+t by grind) b`
+- Checked inside [C37.dpShortfall / j](C37.lean#L3339) · `:= dpAudit t L l h`
+- Checked inside [C37.dpShortfall / m](C37.lean#L3342) · `: (1+t)*dpVisits t*B = 2*B`
 
 ## Theorem 31.1 · Joining recordings.
 
 The return of a prefix followed by a suffix equals the return of the prefix with continuation equal to the return of the suffix, using the same discount throughout.
 
-Checked inline · 31. Returns with an unfinished tail · PDF code p. 210 · EPUB c31.xhtml · [C37.tdSplice](C37.lean#L3350)
+Checked inline · 31. Returns with an unfinished tail · PDF code p. 207 · EPUB c31.xhtml · [C37.tdSplice](C37.lean#L3379)
 
 ```lean
 theorem tdSplice (g t : Rat) (p s : List TdRow) :
@@ -1870,7 +1875,7 @@ theorem tdSplice (g t : Rat) (p s : List TdRow) :
 
 For continuations a and b the difference of the returns on a recording of length n is g to the power n times a minus b in parentheses.
 
-Checked inline · 31. Returns with an unfinished tail · PDF code p. 211 · EPUB c31.xhtml · [C37.tdBoundary](C37.lean#L3368)
+Checked inline · 31. Returns with an unfinished tail · PDF code p. 208 · EPUB c31.xhtml · [C37.tdBoundary](C37.lean#L3397)
 
 ```lean
 theorem tdBoundary (g a b : Rat) (xs : List TdRow) :
@@ -1883,7 +1888,7 @@ theorem tdBoundary (g a b : Rat) (xs : List TdRow) :
 
 Suppose g is positive and two returns on the same list agree. Prove that the continuations agree, even for an empty list.
 
-Checked inline · 31. Returns with an unfinished tail · PDF code p. 212 · EPUB c31.xhtml · [C37.tdRecover](C37.lean#L3387)
+Checked inline · 31. Returns with an unfinished tail · PDF code p. 209 · EPUB c31.xhtml · [C37.tdRecover](C37.lean#L3416)
 
 ```lean
 theorem tdRecover (g a b : Rat) (xs : List TdRow)
@@ -1892,17 +1897,17 @@ theorem tdRecover (g a b : Rat) (xs : List TdRow)
     a = b
 ```
 
-- Checked inside [C37.tdRecover / pos](C37.lean#L3391) · `(n : Nat) : 0 < g ^ n`
-- Checked inside [C37.tdRecover / e](C37.lean#L3397) · `:= tdBoundary g a b xs`
-- Checked inside [C37.tdRecover / z](C37.lean#L3398) · `: g ^ xs.length * (a-b) = 0`
-- Checked inside [C37.tdRecover / l](C37.lean#L3399) · `: a-b ≤ 0`
-- Checked inside [C37.tdRecover / r](C37.lean#L3402) · `: 0 ≤ a-b`
+- Checked inside [C37.tdRecover / pos](C37.lean#L3420) · `(n : Nat) : 0 < g ^ n`
+- Checked inside [C37.tdRecover / e](C37.lean#L3426) · `:= tdBoundary g a b xs`
+- Checked inside [C37.tdRecover / z](C37.lean#L3427) · `: g ^ xs.length * (a-b) = 0`
+- Checked inside [C37.tdRecover / l](C37.lean#L3428) · `: a-b ≤ 0`
+- Checked inside [C37.tdRecover / r](C37.lean#L3431) · `: 0 ≤ a-b`
 
 ## Exercise 31.4 · A false exit.
 
 Evaluate the return of the passage at discount one half, first closing the record with zero and then continuing at eight. Verify that the difference agrees with two discount factors.
 
-Checked inline · 31. Returns with an unfinished tail · PDF code p. 213 · EPUB c31.xhtml · [C37.tdDoor](C37.lean#L3421)
+Checked inline · 31. Returns with an unfinished tail · PDF code p. 210 · EPUB c31.xhtml · [C37.tdDoor](C37.lean#L3450)
 
 ```lean
 theorem tdDoor :
@@ -1916,7 +1921,7 @@ theorem tdDoor :
 
 Prove that the endpoint after two consecutive lists is obtained by using the endpoint after the first as the starting prediction for the second.
 
-Checked inline · 32. Telescoping the prediction errors · PDF code p. 215 · EPUB c32.xhtml · [C37.tdEndAppend](C37.lean#L3457)
+Checked inline · 32. Telescoping the prediction errors · PDF code p. 213 · EPUB c32.xhtml · [C37.tdEndAppend](C37.lean#L3486)
 
 ```lean
 theorem tdEndAppend (u : Rat) (p s : List TdRow) :
@@ -1928,7 +1933,7 @@ theorem tdEndAppend (u : Rat) (p s : List TdRow) :
 
 Discounting the TD errors by the same g used for rewards gives the return continued at the endpoint minus the initial prediction.
 
-Checked inline · 32. Telescoping the prediction errors · PDF code p. 216 · EPUB c32.xhtml · [C37.tdTelescope](C37.lean#L3469)
+Checked inline · 32. Telescoping the prediction errors · PDF code p. 214 · EPUB c32.xhtml · [C37.tdTelescope](C37.lean#L3498)
 
 ```lean
 theorem tdTelescope (g u : Rat) (xs : List TdRow) :
@@ -1941,7 +1946,7 @@ theorem tdTelescope (g u : Rat) (xs : List TdRow) :
 
 For any error discount d, a prefix of length n contributes its own error total plus d to the power n times the suffix total started at the prefix endpoint.
 
-Checked inline · 32. Telescoping the prediction errors · PDF code p. 217 · EPUB c32.xhtml · [C37.tdSplit](C37.lean#L3489)
+Checked inline · 32. Telescoping the prediction errors · PDF code p. 215 · EPUB c32.xhtml · [C37.tdSplit](C37.lean#L3518)
 
 ```lean
 theorem tdSplit (g d u : Rat) (p s : List TdRow) :
@@ -1954,7 +1959,7 @@ theorem tdSplit (g d u : Rat) (p s : List TdRow) :
 
 Start the passage at prediction two and discount one half. Verify that the successive errors are one and minus two, and their discounted sum vanishes.
 
-Checked inline · 32. Telescoping the prediction errors · PDF code p. 218 · EPUB c32.xhtml · [C37.tdCancel](C37.lean#L3509)
+Checked inline · 32. Telescoping the prediction errors · PDF code p. 216 · EPUB c32.xhtml · [C37.tdCancel](C37.lean#L3538)
 
 ```lean
 theorem tdCancel :
@@ -1968,7 +1973,7 @@ theorem tdCancel :
 
 Show that the total for a constant payoff c is c on every recording, including the empty recording.
 
-Checked inline · 33. A mixture of stopping horizons · PDF code p. 221 · EPUB c33.xhtml · [C37.tdMass](C37.lean#L3545)
+Checked inline · 33. A mixture of stopping horizons · PDF code p. 219 · EPUB c33.xhtml · [C37.tdMass](C37.lean#L3574)
 
 ```lean
 theorem tdMass (g l u c : Rat) (xs : List TdRow) :
@@ -1980,7 +1985,7 @@ theorem tdMass (g l u c : Rat) (xs : List TdRow) :
 
 Applying the affine map z ↦ a + b z to a payoff f before taking its total gives a plus b times the original total.
 
-Checked inline · 33. A mixture of stopping horizons · PDF code p. 222 · EPUB c33.xhtml · [C37.tdAffine](C37.lean#L3559)
+Checked inline · 33. A mixture of stopping horizons · PDF code p. 220 · EPUB c33.xhtml · [C37.tdAffine](C37.lean#L3588)
 
 ```lean
 theorem tdAffine (g l u a b : Rat) (xs : List TdRow)
@@ -1994,20 +1999,20 @@ theorem tdAffine (g l u a b : Rat) (xs : List TdRow)
 
 Subtracting the starting prediction from the lambda target gives the sum of TD errors calculated with reward discount g and error discount g l.
 
-Checked inline · 33. A mixture of stopping horizons · PDF code p. 223 · EPUB c33.xhtml · [C37.tdLambdaErrors](C37.lean#L3580)
+Checked inline · 33. A mixture of stopping horizons · PDF code p. 221 · EPUB c33.xhtml · [C37.tdLambdaErrors](C37.lean#L3609)
 
 ```lean
 theorem tdLambdaErrors (g l u : Rat) (xs : List TdRow) :
     tdLambda g l u xs - u = tdErrors g (g*l) u xs
 ```
 
-- Checked inside [C37.tdLambdaErrors / e](C37.lean#L3587) · `:= tdAffine g l x.v x.r g xs (fun z => z)`
+- Checked inside [C37.tdLambdaErrors / e](C37.lean#L3616) · `:= tdAffine g l x.v x.r g xs (fun z => z)`
 
 ## Exercise 33.4 · Endpoints of the mixture.
 
 On a nonempty recording show that l equal to zero gives the one-step target and l equal to one gives the longest target.
 
-Checked inline · 33. A mixture of stopping horizons · PDF code p. 224 · EPUB c33.xhtml · [C37.tdEndpoints](C37.lean#L3599)
+Checked inline · 33. A mixture of stopping horizons · PDF code p. 222 · EPUB c33.xhtml · [C37.tdEndpoints](C37.lean#L3628)
 
 ```lean
 theorem tdEndpoints (g u : Rat) (x : TdRow)
@@ -2017,13 +2022,13 @@ theorem tdEndpoints (g u : Rat) (x : TdRow)
       tdReturn g (tdEnd u (x::xs)) (x::xs)
 ```
 
-- Checked inside [C37.tdEndpoints / e](C37.lean#L3607) · `:= tdLambdaErrors g 1 u (x::xs)`
+- Checked inside [C37.tdEndpoints / e](C37.lean#L3636) · `:= tdLambdaErrors g 1 u (x::xs)`
 
 ## Theorem 34.1 · The incoming trace.
 
 The backward total from trace z equals the forward total plus g l z times the discounted error sum with error discount g l.
 
-Checked inline · 34. Eligibility and the backward view · PDF code p. 227 · EPUB c34.xhtml · [C37.tdIncoming](C37.lean#L3643)
+Checked inline · 34. Eligibility and the backward view · PDF code p. 225 · EPUB c34.xhtml · [C37.tdIncoming](C37.lean#L3672)
 
 ```lean
 theorem tdIncoming (g l z u : Rat) (xs : List TdRow) :
@@ -2036,7 +2041,7 @@ theorem tdIncoming (g l z u : Rat) (xs : List TdRow) :
 
 The backward total with initial trace zero equals the forward total on every recording.
 
-Checked inline · 34. Eligibility and the backward view · PDF code p. 228 · EPUB c34.xhtml · [C37.tdForwardBackward](C37.lean#L3658)
+Checked inline · 34. Eligibility and the backward view · PDF code p. 226 · EPUB c34.xhtml · [C37.tdForwardBackward](C37.lean#L3687)
 
 ```lean
 theorem tdForwardBackward (g l u : Rat)
@@ -2049,7 +2054,7 @@ theorem tdForwardBackward (g l u : Rat)
 
 On the passage, start at prediction two and set g and l to one half. Compute the lambda target at the entrance and both total corrections starting with zero trace. Verify that the target is five halves and both totals are minus three halves.
 
-Checked inline · 34. Eligibility and the backward view · PDF code p. 229 · EPUB c34.xhtml · [C37.tdVisits](C37.lean#L3674)
+Checked inline · 34. Eligibility and the backward view · PDF code p. 227 · EPUB c34.xhtml · [C37.tdVisits](C37.lean#L3703)
 
 ```lean
 theorem tdVisits :
@@ -2063,7 +2068,7 @@ theorem tdVisits :
 
 Compare backward totals with incoming traces p and q, all other inputs fixed. Show that their difference is g l times p minus q in parentheses times the discounted error sum on the available recording.
 
-Checked inline · 34. Eligibility and the backward view · PDF code p. 230 · EPUB c34.xhtml · [C37.tdRestart](C37.lean#L3690)
+Checked inline · 34. Eligibility and the backward view · PDF code p. 228 · EPUB c34.xhtml · [C37.tdRestart](C37.lean#L3719)
 
 ```lean
 theorem tdRestart (g l p q u : Rat)
@@ -2077,7 +2082,7 @@ theorem tdRestart (g l p q u : Rat)
 
 For a list of n rewards the moving learner started at p ends above the one started at q by the signed amount k to the power n times the initial difference p minus q.
 
-Checked inline · 35. When the table moves · PDF code p. 233 · EPUB c35.xhtml · [C37.tdCellMemory](C37.lean#L3727)
+Checked inline · 35. When the table moves · PDF code p. 231 · EPUB c35.xhtml · [C37.tdCellMemory](C37.lean#L3756)
 
 ```lean
 theorem tdCellMemory (g a p q : Rat) (rs : List Rat) :
@@ -2090,7 +2095,7 @@ theorem tdCellMemory (g a p q : Rat) (rs : List Rat) :
 
 On two rewards r and s the moving result less the frozen result equals a²(g − 1) times the first TD error.
 
-Checked inline · 35. When the table moves · PDF code p. 234 · EPUB c35.xhtml · [C37.tdSecondOrder](C37.lean#L3748)
+Checked inline · 35. When the table moves · PDF code p. 232 · EPUB c35.xhtml · [C37.tdSecondOrder](C37.lean#L3777)
 
 ```lean
 theorem tdSecondOrder (g a q r s : Rat) :
@@ -2103,7 +2108,7 @@ theorem tdSecondOrder (g a q r s : Rat) :
 
 Prove that the frozen predictions agree under this reversal. Show that the moving result in order r,s less the moving result in order s,r equals a²(g − 1)(r − s).
 
-Checked inline · 35. When the table moves · PDF code p. 235 · EPUB c35.xhtml · [C37.tdSwap](C37.lean#L3762)
+Checked inline · 35. When the table moves · PDF code p. 233 · EPUB c35.xhtml · [C37.tdSwap](C37.lean#L3791)
 
 ```lean
 theorem tdSwap (g a q r s : Rat) :
@@ -2112,15 +2117,15 @@ theorem tdSwap (g a q r s : Rat) :
       a^2 * (g-1) * (r-s)
 ```
 
-- Checked inside [C37.tdSwap / h](C37.lean#L3766) · `: tdFixed g a q [r,s] = tdFixed g a q [s,r]`
-- Checked inside [C37.tdSwap / f](C37.lean#L3769) · `:= tdSecondOrder g a q r s`
-- Checked inside [C37.tdSwap / b](C37.lean#L3770) · `:= tdSecondOrder g a q s r`
+- Checked inside [C37.tdSwap / h](C37.lean#L3795) · `: tdFixed g a q [r,s] = tdFixed g a q [s,r]`
+- Checked inside [C37.tdSwap / f](C37.lean#L3798) · `:= tdSecondOrder g a q r s`
+- Checked inside [C37.tdSwap / b](C37.lean#L3799) · `:= tdSecondOrder g a q s r`
 
 ## Exercise 35.4 · Oscillation with growth.
 
 Start at one. Set a to three and g to zero. For every n prove that n successive zero rewards produce the prediction minus two raised to n.
 
-Checked inline · 35. When the table moves · PDF code p. 236 · EPUB c35.xhtml · [C37.tdUnstable](C37.lean#L3783)
+Checked inline · 35. When the table moves · PDF code p. 234 · EPUB c35.xhtml · [C37.tdUnstable](C37.lean#L3812)
 
 ```lean
 theorem tdUnstable (n : Nat) :
@@ -2128,14 +2133,14 @@ theorem tdUnstable (n : Nat) :
       (-2 : Rat) ^ n
 ```
 
-- Checked inside [C37.tdUnstable / h](C37.lean#L3786) · `: tdMoving 0 3 0 (List.replicate n 0) = 0`
-- Checked inside [C37.tdUnstable / e](C37.lean#L3793) · `:= tdCellMemory 0 3 1 0 (List.replicate n 0)`
+- Checked inside [C37.tdUnstable / h](C37.lean#L3815) · `: tdMoving 0 3 0 (List.replicate n 0) = 0`
+- Checked inside [C37.tdUnstable / e](C37.lean#L3822) · `:= tdCellMemory 0 3 1 0 (List.replicate n 0)`
 
 ## Theorem 36.1 · Exact attribution.
 
 The final estimate from q equals P times q plus W applied to the identity function.
 
-Checked inline · 36. The memory of a step size · PDF code p. 239 · EPUB c36.xhtml · [C37.tdAttribution](C37.lean#L3832)
+Checked inline · 36. The memory of a step size · PDF code p. 237 · EPUB c36.xhtml · [C37.tdAttribution](C37.lean#L3861)
 
 ```lean
 theorem tdAttribution (q : Rat) (zs : TdLog) :
@@ -2148,7 +2153,7 @@ theorem tdAttribution (q : Rat) (zs : TdLog) :
 
 Replace each target in the payment rule by one. Show that the resulting payments sum to 1 − P, where P is the retention.
 
-Checked inline · 36. The memory of a step size · PDF code p. 240 · EPUB c36.xhtml · [C37.tdPayments](C37.lean#L3848)
+Checked inline · 36. The memory of a step size · PDF code p. 238 · EPUB c36.xhtml · [C37.tdPayments](C37.lean#L3877)
 
 ```lean
 theorem tdPayments (zs : TdLog) :
@@ -2160,7 +2165,7 @@ theorem tdPayments (zs : TdLog) :
 
 For rational n and gain a satisfying the accounting identity, the new count n + 1 times M(a,q,y) equals n q plus y. In particular the formula includes the first update from an arbitrary estimate.
 
-Checked inline · 36. The memory of a step size · PDF code p. 241 · EPUB c36.xhtml · [C37.tdMeanStep](C37.lean#L3866)
+Checked inline · 36. The memory of a step size · PDF code p. 239 · EPUB c36.xhtml · [C37.tdMeanStep](C37.lean#L3895)
 
 ```lean
 theorem tdMeanStep (n a q y : Rat) (h : (n+1)*a = 1) :
@@ -2172,7 +2177,7 @@ theorem tdMeanStep (n a q y : Rat) (h : (n+1)*a = 1) :
 
 For a log passing the schedule test from count n, prove that the final count times the final estimate equals n q plus the total of the targets.
 
-Checked inline · 36. The memory of a step size · PDF code p. 242 · EPUB c36.xhtml · [C37.tdMean](C37.lean#L3894)
+Checked inline · 36. The memory of a step size · PDF code p. 240 · EPUB c36.xhtml · [C37.tdMean](C37.lean#L3923)
 
 ```lean
 theorem tdMean (n q : Rat) (zs : TdLog)
@@ -2186,7 +2191,7 @@ theorem tdMean (n q : Rat) (zs : TdLog)
 
 Averaging the square of the shifted signed sum gives the square of d plus the energy of the weights.
 
-Checked inline · 37. Monte Carlo targets and noise · PDF code p. 245 · EPUB c37.xhtml · [C37.tdMoment](C37.lean#L3933)
+Checked inline · 37. Monte Carlo targets and noise · PDF code p. 243 · EPUB c37.xhtml · [C37.tdMoment](C37.lean#L3962)
 
 ```lean
 theorem tdMoment (d : Rat) (ws : List Rat) :
@@ -2198,7 +2203,7 @@ theorem tdMoment (d : Rat) (ws : List Rat) :
 
 Let n be a natural number and w a rational number such that n w equals one. For the signed sum with n copies of w and no shift, prove that its mean square equals w.
 
-Checked inline · 37. Monte Carlo targets and noise · PDF code p. 245 · EPUB c37.xhtml · [C37.tdEqualWeights](C37.lean#L3947)
+Checked inline · 37. Monte Carlo targets and noise · PDF code p. 243 · EPUB c37.xhtml · [C37.tdEqualWeights](C37.lean#L3976)
 
 ```lean
 theorem tdEqualWeights (n : Nat) (w : Rat)
@@ -2206,30 +2211,33 @@ theorem tdEqualWeights (n : Nat) (w : Rat)
     tdSigns 0 (List.replicate n w) (fun z => z*z) = w
 ```
 
-- Checked inside [C37.tdEqualWeights / u](C37.lean#L3950) · `(k : Nat) : tdEnergy (List.replicate k w) = k*w*w`
+- Checked inside [C37.tdEqualWeights / u](C37.lean#L3979) · `(k : Nat) : tdEnergy (List.replicate k w) = k*w*w`
 
 ## Theorem 37.3 · A finite tail bound.
 
 The alarm probability multiplied by the threshold is at most d squared plus the energy. The bound holds for every rational threshold and gives an upper bound on probability by division when the threshold is positive.
 
-Checked inline · 37. Monte Carlo targets and noise · PDF code p. 247 · EPUB c37.xhtml · [C37.tdTail](C37.lean#L3975)
+Checked inline · 37. Monte Carlo targets and noise · PDF code p. 245 · EPUB c37.xhtml · [C37.tdTail](C37.lean#L4004)
 
 ```lean
 theorem tdTail (d t : Rat) (ws : List Rat) :
-    t * tdSigns d ws (tdAlarm t) ≤ d*d + tdEnergy ws
+    t * tdSigns d ws (tdAlarm t) ≤ d*d + tdEnergy ws ∧
+    (0 < t → tdSigns d ws (tdAlarm t) ≤
+      (d*d + tdEnergy ws)/t)
 ```
 
-- Checked inside [C37.tdTail / u](C37.lean#L3980) · `: 0 ≤ d*d`
-- Checked inside [C37.tdTail / k](C37.lean#L3983) · `: 0 ≤ -d`
-- Checked inside [C37.tdTail / r](C37.lean#L3984) · `:= Rat.mul_nonneg k k`
-- Checked inside [C37.tdTail / p](C37.lean#L3989) · `:= ih (d+w)`
-- Checked inside [C37.tdTail / q](C37.lean#L3990) · `:= ih (d-w)`
+- Checked inside [C37.tdTail / prod](C37.lean#L4008) · `: t * tdSigns d ws (tdAlarm t) ≤ d*d + tdEnergy ws`
+- Checked inside [C37.tdTail / u](C37.lean#L4013) · `: 0 ≤ d*d`
+- Checked inside [C37.tdTail / k](C37.lean#L4016) · `: 0 ≤ -d`
+- Checked inside [C37.tdTail / r](C37.lean#L4017) · `:= Rat.mul_nonneg k k`
+- Checked inside [C37.tdTail / p](C37.lean#L4022) · `:= ih (d+w)`
+- Checked inside [C37.tdTail / q](C37.lean#L4023) · `:= ih (d-w)`
 
 ## Exercise 37.4 · Two resolutions.
 
 With shift zero and three weights of one third, calculate the alarm probability at thresholds one and one ninth. Verify that the first probability is strictly smaller than the energy.
 
-Checked inline · 37. Monte Carlo targets and noise · PDF code p. 248 · EPUB c37.xhtml · [C37.tdThreeSigns](C37.lean#L4003)
+Checked inline · 37. Monte Carlo targets and noise · PDF code p. 246 · EPUB c37.xhtml · [C37.tdThreeSigns](C37.lean#L4042)
 
 ```lean
 theorem tdThreeSigns :
@@ -2244,7 +2252,7 @@ theorem tdThreeSigns :
 
 For any two scores prove that the selected score dominates the score of either action. Also prove that it cannot exceed a common upper bound for the scores.
 
-Checked inline · 38. The price of taking a maximum · PDF code p. 251 · EPUB c38.xhtml · [C37.tdDominates](C37.lean#L4037)
+Checked inline · 38. The price of taking a maximum · PDF code p. 249 · EPUB c38.xhtml · [C37.tdDominates](C37.lean#L4076)
 
 ```lean
 theorem tdDominates (u v : Rat) :
@@ -2257,7 +2265,7 @@ theorem tdDominates (u v : Rat) :
 
 The larger of the two mean scores is at most the mean of the two selected scores.
 
-Checked inline · 38. The price of taking a maximum · PDF code p. 252 · EPUB c38.xhtml · [C37.tdJensen](C37.lean#L4061)
+Checked inline · 38. The price of taking a maximum · PDF code p. 250 · EPUB c38.xhtml · [C37.tdJensen](C37.lean#L4100)
 
 ```lean
 theorem tdJensen (u v p q : Rat) :
@@ -2265,16 +2273,16 @@ theorem tdJensen (u v p q : Rat) :
       (tdBest u v + tdBest p q)/2
 ```
 
-- Checked inside [C37.tdJensen / f](C37.lean#L4064) · `: u ≤ tdBest u v`
-- Checked inside [C37.tdJensen / t](C37.lean#L4065) · `: v ≤ tdBest u v`
-- Checked inside [C37.tdJensen / i](C37.lean#L4066) · `: p ≤ tdBest p q`
-- Checked inside [C37.tdJensen / j](C37.lean#L4067) · `: q ≤ tdBest p q`
+- Checked inside [C37.tdJensen / f](C37.lean#L4103) · `: u ≤ tdBest u v`
+- Checked inside [C37.tdJensen / t](C37.lean#L4104) · `: v ≤ tdBest u v`
+- Checked inside [C37.tdJensen / i](C37.lean#L4105) · `: p ≤ tdBest p q`
+- Checked inside [C37.tdJensen / j](C37.lean#L4106) · `: q ≤ tdBest p q`
 
 ## Proposition 38.3 · Exact selection bias.
 
 Given a common value m and amplitude h at least zero, the pairs (m+h,m−h) and (m−h,m+h) have action means m and m. The average of their maxima is m+h.
 
-Checked inline · 38. The price of taking a maximum · PDF code p. 253 · EPUB c38.xhtml · [C37.tdOptimism](C37.lean#L4078)
+Checked inline · 38. The price of taking a maximum · PDF code p. 251 · EPUB c38.xhtml · [C37.tdOptimism](C37.lean#L4117)
 
 ```lean
 theorem tdOptimism (m h : Rat) (p : 0 ≤ h) :
@@ -2288,7 +2296,7 @@ theorem tdOptimism (m h : Rat) (p : 0 ≤ h) :
 
 Allow arbitrary selecting scores u,v. Read the selected action on each of the evaluation pairs (m+h,m−h) and (m−h,m+h). Show that the mean evaluation is m for any rational h.
 
-Checked inline · 38. The price of taking a maximum · PDF code p. 254 · EPUB c38.xhtml · [C37.tdIndependent](C37.lean#L4095)
+Checked inline · 38. The price of taking a maximum · PDF code p. 252 · EPUB c38.xhtml · [C37.tdIndependent](C37.lean#L4134)
 
 ```lean
 theorem tdIndependent (u v m h : Rat) :
@@ -2301,7 +2309,7 @@ theorem tdIndependent (u v m h : Rat) :
 
 If Q lies in the E box around T, then the maximum at any state s in Q lies within E of the maximum there in T.
 
-Checked inline · 39. Sampled control targets · PDF code p. 257 · EPUB c39.xhtml · [C37.tdHighNear](C37.lean#L4129)
+Checked inline · 39. Sampled control targets · PDF code p. 255 · EPUB c39.xhtml · [C37.tdHighNear](C37.lean#L4168)
 
 ```lean
 theorem tdHighNear {S : Type} (e : Rat) (Q T : TdQ S)
@@ -2309,17 +2317,17 @@ theorem tdHighNear {S : Type} (e : Rat) (Q T : TdQ S)
     tdNear e (tdHigh Q s) (tdHigh T s)
 ```
 
-- Checked inside [C37.tdHighNear / f](C37.lean#L4132) · `:= h (s,false)`
-- Checked inside [C37.tdHighNear / t](C37.lean#L4133) · `:= h (s,true)`
-- Checked inside [C37.tdHighNear / dom](C37.lean#L4134) · `(A : TdQ S) : A (s,false) ≤ tdHigh A s ∧ A (s,true) ≤ tdHigh A s`
-- Checked inside [C37.tdHighNear / d](C37.lean#L4138) · `:= dom T`
-- Checked inside [C37.tdHighNear / b](C37.lean#L4139) · `:= dom Q`
+- Checked inside [C37.tdHighNear / f](C37.lean#L4171) · `:= h (s,false)`
+- Checked inside [C37.tdHighNear / t](C37.lean#L4172) · `:= h (s,true)`
+- Checked inside [C37.tdHighNear / dom](C37.lean#L4173) · `(A : TdQ S) : A (s,false) ≤ tdHigh A s ∧ A (s,true) ≤ tdHigh A s`
+- Checked inside [C37.tdHighNear / d](C37.lean#L4177) · `:= dom T`
+- Checked inside [C37.tdHighNear / b](C37.lean#L4178) · `:= dom Q`
 
 ## Theorem 39.2 · Accuracy of a sampled target.
 
 Suppose the discount g is nonnegative, the row is valid for tolerance h at T, and Q lies in the E box around T. Then the Q target lies within g E + h of T at the sampled cell.
 
-Checked inline · 39. Sampled control targets · PDF code p. 259 · EPUB c39.xhtml · [C37.tdTargetNear](C37.lean#L4170)
+Checked inline · 39. Sampled control targets · PDF code p. 257 · EPUB c39.xhtml · [C37.tdTargetNear](C37.lean#L4209)
 
 ```lean
 theorem tdTargetNear {S : Type} (g h e : Rat) (Q T : TdQ S)
@@ -2328,16 +2336,16 @@ theorem tdTargetNear {S : Type} (g h e : Rat) (Q T : TdQ S)
     tdNear (g*e+h) (tdTarget g Q x) (T x.i)
 ```
 
-- Checked inside [C37.tdTargetNear / z](C37.lean#L4174) · `:= tdHighNear e Q T b x.s`
-- Checked inside [C37.tdTargetNear / l](C37.lean#L4175) · `:= Rat.mul_le_mul_of_nonneg_left z.1 p`
-- Checked inside [C37.tdTargetNear / r](C37.lean#L4176) · `:= Rat.mul_le_mul_of_nonneg_left z.2 p`
-- Checked inside [C37.tdTargetNear / w](C37.lean#L4177) · `:= v.2.2`
+- Checked inside [C37.tdTargetNear / z](C37.lean#L4213) · `:= tdHighNear e Q T b x.s`
+- Checked inside [C37.tdTargetNear / l](C37.lean#L4214) · `:= Rat.mul_le_mul_of_nonneg_left z.1 p`
+- Checked inside [C37.tdTargetNear / r](C37.lean#L4215) · `:= Rat.mul_le_mul_of_nonneg_left z.2 p`
+- Checked inside [C37.tdTargetNear / w](C37.lean#L4216) · `:= v.2.2`
 
 ## Exercise 39.3 · Following an action.
 
 At nonnegative discount prove that using the recorded next action b gives a target no larger than the greedy target for the same table.
 
-Checked inline · 39. Sampled control targets · PDF code p. 259 · EPUB c39.xhtml · [C37.tdFollow](C37.lean#L4187)
+Checked inline · 39. Sampled control targets · PDF code p. 257 · EPUB c39.xhtml · [C37.tdFollow](C37.lean#L4226)
 
 ```lean
 theorem tdFollow {S : Type} (g : Rat) (p : 0 ≤ g)
@@ -2345,13 +2353,13 @@ theorem tdFollow {S : Type} (g : Rat) (p : 0 ≤ g)
     x.r + g * Q (x.s,b) ≤ tdTarget g Q x
 ```
 
-- Checked inside [C37.tdFollow / e](C37.lean#L4190) · `: Q (x.s,b) ≤ tdHigh Q x.s`
+- Checked inside [C37.tdFollow / e](C37.lean#L4229) · `: Q (x.s,b) ≤ tdHigh Q x.s`
 
 ## Exercise 39.4 · Exact on average.
 
 In a single state with a zero table, take equiprobable rewards five and minus five at the same cell. Set g to one half and the gain to one. Check that the mean target is zero while neither row is valid at tolerance four.
 
-Checked inline · 39. Sampled control targets · PDF code p. 260 · EPUB c39.xhtml · [C37.tdMeanOnly](C37.lean#L4203)
+Checked inline · 39. Sampled control targets · PDF code p. 258 · EPUB c39.xhtml · [C37.tdMeanOnly](C37.lean#L4242)
 
 ```lean
 theorem tdMeanOnly :
@@ -2367,7 +2375,7 @@ theorem tdMeanOnly :
 
 Suppose q is within F of t and y is within H of t. For zero ≤ a ≤ one, the blend M(a,q,y) lies within M(a,F,H) of t.
 
-Checked inline · 40. A box for the table · PDF code p. 262 · EPUB c40.xhtml · [C37.tdBlendNear](C37.lean#L4228)
+Checked inline · 40. A box for the table · PDF code p. 260 · EPUB c40.xhtml · [C37.tdBlendNear](C37.lean#L4267)
 
 ```lean
 theorem tdBlendNear (a f h q y t : Rat)
@@ -2376,17 +2384,17 @@ theorem tdBlendNear (a f h q y t : Rat)
     tdNear (tdMix a f h) (tdMix a q y) t
 ```
 
-- Checked inside [C37.tdBlendNear / n](C37.lean#L4232) · `: 0 ≤ 1-a`
-- Checked inside [C37.tdBlendNear / i](C37.lean#L4233) · `:= Rat.mul_le_mul_of_nonneg_left u.1 n`
-- Checked inside [C37.tdBlendNear / j](C37.lean#L4234) · `:= Rat.mul_le_mul_of_nonneg_left u.2 n`
-- Checked inside [C37.tdBlendNear / k](C37.lean#L4235) · `:= Rat.mul_le_mul_of_nonneg_left v.1 p`
-- Checked inside [C37.tdBlendNear / l](C37.lean#L4236) · `:= Rat.mul_le_mul_of_nonneg_left v.2 p`
+- Checked inside [C37.tdBlendNear / n](C37.lean#L4271) · `: 0 ≤ 1-a`
+- Checked inside [C37.tdBlendNear / i](C37.lean#L4272) · `:= Rat.mul_le_mul_of_nonneg_left u.1 n`
+- Checked inside [C37.tdBlendNear / j](C37.lean#L4273) · `:= Rat.mul_le_mul_of_nonneg_left u.2 n`
+- Checked inside [C37.tdBlendNear / k](C37.lean#L4274) · `:= Rat.mul_le_mul_of_nonneg_left v.1 p`
+- Checked inside [C37.tdBlendNear / l](C37.lean#L4275) · `:= Rat.mul_le_mul_of_nonneg_left v.2 p`
 
 ## Exercise 40.2 · An untouched cell.
 
 For any index unequal to the sampled index, prove that a lookup after the write returns the old score, without a bound on the gain.
 
-Checked inline · 40. A box for the table · PDF code p. 264 · EPUB c40.xhtml · [C37.tdUntouched](C37.lean#L4257)
+Checked inline · 40. A box for the table · PDF code p. 262 · EPUB c40.xhtml · [C37.tdUntouched](C37.lean#L4296)
 
 ```lean
 theorem tdUntouched {S : Type} [DecidableEq S]
@@ -2400,7 +2408,7 @@ theorem tdUntouched {S : Type} [DecidableEq S]
 
 Suppose g is nonnegative, g E + h ≤ E, Q lies in the E box around T and the sampled row is valid at tolerance h. Then the updated table lies in that same box.
 
-Checked inline · 40. A box for the table · PDF code p. 265 · EPUB c40.xhtml · [C37.tdKeep](C37.lean#L4273)
+Checked inline · 40. A box for the table · PDF code p. 263 · EPUB c40.xhtml · [C37.tdKeep](C37.lean#L4312)
 
 ```lean
 theorem tdKeep {S : Type} [DecidableEq S] (g h e : Rat)
@@ -2410,15 +2418,15 @@ theorem tdKeep {S : Type} [DecidableEq S] (g h e : Rat)
     tdBox e (tdWrite g Q x) T
 ```
 
-- Checked inside [C37.tdKeep / k](C37.lean#L4281) · `:= tdTargetNear g h e Q T x p b v`
-- Checked inside [C37.tdKeep / l](C37.lean#L4282) · `: tdNear e (tdTarget g Q x) (T x.i)`
-- Checked inside [C37.tdKeep / m](C37.lean#L4285) · `:= tdBlendNear _ _ _ _ _ _ v.1 v.2.1 (b x.i) l`
+- Checked inside [C37.tdKeep / k](C37.lean#L4320) · `:= tdTargetNear g h e Q T x p b v`
+- Checked inside [C37.tdKeep / l](C37.lean#L4321) · `: tdNear e (tdTarget g Q x) (T x.i)`
+- Checked inside [C37.tdKeep / m](C37.lean#L4324) · `:= tdBlendNear _ _ _ _ _ _ v.1 v.2.1 (b x.i) l`
 
 ## Exercise 40.4 · The outer endpoint.
 
 For nonnegative F and H take q = t + F and y = t + H. Verify the two interval hypotheses. Prove that any radius B containing their blend around t has B at least M(a,F,H).
 
-Checked inline · 40. A box for the table · PDF code p. 266 · EPUB c40.xhtml · [C37.tdBlendSharp](C37.lean#L4302)
+Checked inline · 40. A box for the table · PDF code p. 264 · EPUB c40.xhtml · [C37.tdBlendSharp](C37.lean#L4341)
 
 ```lean
 theorem tdBlendSharp (a f h b t : Rat)
@@ -2433,7 +2441,7 @@ theorem tdBlendSharp (a f h b t : Rat)
 
 Show that running the scan on a concatenation gives the table obtained by first scanning the prefix and then scanning the suffix on the resulting table.
 
-Checked inline · 41. What a sweep has to cover · PDF code p. 268 · EPUB c41.xhtml · [C37.tdScanAppend](C37.lean#L4337)
+Checked inline · 41. What a sweep has to cover · PDF code p. 266 · EPUB c41.xhtml · [C37.tdScanAppend](C37.lean#L4376)
 
 ```lean
 theorem tdScanAppend {S : Type} [DecidableEq S]
@@ -2446,7 +2454,7 @@ theorem tdScanAppend {S : Type} [DecidableEq S]
 
 If g is nonnegative and H = g E + h ≤ E, scanning any list of valid rows at tolerance h preserves membership in the E box around T.
 
-Checked inline · 41. What a sweep has to cover · PDF code p. 269 · EPUB c41.xhtml · [C37.tdScanBox](C37.lean#L4350)
+Checked inline · 41. What a sweep has to cover · PDF code p. 267 · EPUB c41.xhtml · [C37.tdScanBox](C37.lean#L4389)
 
 ```lean
 theorem tdScanBox {S : Type} [DecidableEq S]
@@ -2461,7 +2469,7 @@ theorem tdScanBox {S : Type} [DecidableEq S]
 
 Under the assumptions of the sound-log lemma, suppose all gains are one. Fix a cell i. If it already has radius H or appears as a sampled cell in the list, then its final radius is at most H. In particular the estimate applies to every cell in a complete sweep.
 
-Checked inline · 41. What a sweep has to cover · PDF code p. 270 · EPUB c41.xhtml · [C37.tdFull](C37.lean#L4371)
+Checked inline · 41. What a sweep has to cover · PDF code p. 268 · EPUB c41.xhtml · [C37.tdFull](C37.lean#L4410)
 
 ```lean
 theorem tdFull {S : Type} [DecidableEq S]
@@ -2474,15 +2482,15 @@ theorem tdFull {S : Type} [DecidableEq S]
     tdNear (g*e+h) (tdScan g Q xs i) (T i)
 ```
 
-- Checked inside [C37.tdFull / w](C37.lean#L4382) · `:= v x (by simp)`
-- Checked inside [C37.tdFull / t](C37.lean#L4389) · `:= tdTargetNear g h e Q T x p b w`
-- Checked inside [C37.tdFull / o](C37.lean#L4391) · `(q y : Rat) : tdMix 1 q y = y`
+- Checked inside [C37.tdFull / w](C37.lean#L4421) · `:= v x (by simp)`
+- Checked inside [C37.tdFull / t](C37.lean#L4428) · `:= tdTargetNear g h e Q T x p b w`
+- Checked inside [C37.tdFull / o](C37.lean#L4430) · `(q y : Rat) : tdMix 1 q y = y`
 
 ## Exercise 41.4 · A lookup without a write.
 
 Run the indicated row with gain one. Check that the first score becomes two while the second remains four, even though the maximum read during the update was four.
 
-Checked inline · 41. What a sweep has to cover · PDF code p. 272 · EPUB c41.xhtml · [C37.tdMissing](C37.lean#L4414)
+Checked inline · 41. What a sweep has to cover · PDF code p. 270 · EPUB c41.xhtml · [C37.tdMissing](C37.lean#L4453)
 
 ```lean
 theorem tdMissing :
@@ -2498,7 +2506,7 @@ theorem tdMissing :
 
 Show that for a sound list the retained fraction at every cell lies between zero and one.
 
-Checked inline · 42. Step sizes inside a sweep · PDF code p. 274 · EPUB c42.xhtml · [C37.tdLeftBounds](C37.lean#L4444)
+Checked inline · 42. Step sizes inside a sweep · PDF code p. 272 · EPUB c42.xhtml · [C37.tdLeftBounds](C37.lean#L4483)
 
 ```lean
 theorem tdLeftBounds {S : Type} [DecidableEq S]
@@ -2507,16 +2515,16 @@ theorem tdLeftBounds {S : Type} [DecidableEq S]
     0 ≤ tdLeft i xs ∧ tdLeft i xs ≤ 1
 ```
 
-- Checked inside [C37.tdLeftBounds / u](C37.lean#L4451) · `:= ih (fun y r => v y (List.mem_cons_of_mem x r))`
-- Checked inside [C37.tdLeftBounds / a](C37.lean#L4454) · `:= (v x (by simp)).1`
-- Checked inside [C37.tdLeftBounds / b](C37.lean#L4455) · `:= (v x (by simp)).2.1`
-- Checked inside [C37.tdLeftBounds / z](C37.lean#L4456) · `:= Rat.mul_nonneg a u.1`
+- Checked inside [C37.tdLeftBounds / u](C37.lean#L4490) · `:= ih (fun y r => v y (List.mem_cons_of_mem x r))`
+- Checked inside [C37.tdLeftBounds / a](C37.lean#L4493) · `:= (v x (by simp)).1`
+- Checked inside [C37.tdLeftBounds / b](C37.lean#L4494) · `:= (v x (by simp)).2.1`
+- Checked inside [C37.tdLeftBounds / z](C37.lean#L4495) · `:= Rat.mul_nonneg a u.1`
 
 ## Theorem 42.2 · Cellwise error after replay.
 
 Suppose g is nonnegative, H ≤ E, the initial table lies in the E box around T and the log is sound. If the initial score at i is within F of T(i), its final score is within R(i) F + (1 − R(i)) H of T(i).
 
-Checked inline · 42. Step sizes inside a sweep · PDF code p. 276 · EPUB c42.xhtml · [C37.tdLocal](C37.lean#L4470)
+Checked inline · 42. Step sizes inside a sweep · PDF code p. 274 · EPUB c42.xhtml · [C37.tdLocal](C37.lean#L4509)
 
 ```lean
 theorem tdLocal {S : Type} [DecidableEq S]
@@ -2528,18 +2536,18 @@ theorem tdLocal {S : Type} [DecidableEq S]
       (tdScan g Q xs i) (T i)
 ```
 
-- Checked inside [C37.tdLocal / w](C37.lean#L4483) · `:= v x (by simp)`
-- Checked inside [C37.tdLocal / k](C37.lean#L4484) · `:= tdKeep g h e Q T x p c b w`
-- Checked inside [C37.tdLocal / l](C37.lean#L4485) · `: tdSound g h T xs`
-- Checked inside [C37.tdLocal / y](C37.lean#L4491) · `:= tdTargetNear g h e Q T x p b w`
-- Checked inside [C37.tdLocal / j](C37.lean#L4492) · `:= tdBlendNear _ _ _ _ _ _ w.1 w.2.1 u y`
-- Checked inside [C37.tdLocal / t](C37.lean#L4493) · `:= ih (tdMix x.a f (g*e+h)) _ k l (by simpa [tdWrite] using j)`
+- Checked inside [C37.tdLocal / w](C37.lean#L4522) · `:= v x (by simp)`
+- Checked inside [C37.tdLocal / k](C37.lean#L4523) · `:= tdKeep g h e Q T x p c b w`
+- Checked inside [C37.tdLocal / l](C37.lean#L4524) · `: tdSound g h T xs`
+- Checked inside [C37.tdLocal / y](C37.lean#L4530) · `:= tdTargetNear g h e Q T x p b w`
+- Checked inside [C37.tdLocal / j](C37.lean#L4531) · `:= tdBlendNear _ _ _ _ _ _ w.1 w.2.1 u y`
+- Checked inside [C37.tdLocal / t](C37.lean#L4532) · `:= ih (tdMix x.a f (g*e+h)) _ k l (by simpa [tdWrite] using j)`
 
 ## Corollary 42.3 · Effective step size.
 
 Under the global assumptions of the local theorem, a block covering its cells at level a sends the E box into the box of radius M(a,E,H).
 
-Checked inline · 42. Step sizes inside a sweep · PDF code p. 278 · EPUB c42.xhtml · [C37.tdSweep](C37.lean#L4518)
+Checked inline · 42. Step sizes inside a sweep · PDF code p. 276 · EPUB c42.xhtml · [C37.tdSweep](C37.lean#L4557)
 
 ```lean
 theorem tdSweep {S : Type} [DecidableEq S]
@@ -2550,15 +2558,15 @@ theorem tdSweep {S : Type} [DecidableEq S]
     tdBox (tdMix a e (g*e+h)) (tdScan g Q xs) T
 ```
 
-- Checked inside [C37.tdSweep / t](C37.lean#L4525) · `:= tdLocal g h e e Q T i xs p c b v (b i)`
-- Checked inside [C37.tdSweep / n](C37.lean#L4526) · `: 0 ≤ e-(g*e+h)`
-- Checked inside [C37.tdSweep / k](C37.lean#L4527) · `:= Rat.mul_le_mul_of_nonneg_right (u i) n`
+- Checked inside [C37.tdSweep / t](C37.lean#L4564) · `:= tdLocal g h e e Q T i xs p c b v (b i)`
+- Checked inside [C37.tdSweep / n](C37.lean#L4565) · `: 0 ≤ e-(g*e+h)`
+- Checked inside [C37.tdSweep / k](C37.lean#L4566) · `:= Rat.mul_le_mul_of_nonneg_right (u i) n`
 
 ## Exercise 42.4 · Two visits each.
 
 With one state, make four writes in alternating action order, all with gain one half. Verify coverage at level three quarters independently of the four rewards.
 
-Checked inline · 42. Step sizes inside a sweep · PDF code p. 279 · EPUB c42.xhtml · [C37.tdAlternating](C37.lean#L4538)
+Checked inline · 42. Step sizes inside a sweep · PDF code p. 277 · EPUB c42.xhtml · [C37.tdAlternating](C37.lean#L4577)
 
 ```lean
 theorem tdAlternating (r s t u : Rat) :
@@ -2572,7 +2580,7 @@ theorem tdAlternating (r s t u : Rat) :
 
 Substitute E = B + D and h = (1 − g)B into M(a,E,g E + h). Show that the result is B + k D for arbitrary rational inputs.
 
-Checked inline · 43. Many sweeps and a noise floor · PDF code p. 281 · EPUB c43.xhtml · [C37.tdExcess](C37.lean#L4565)
+Checked inline · 43. Many sweeps and a noise floor · PDF code p. 279 · EPUB c43.xhtml · [C37.tdExcess](C37.lean#L4604)
 
 ```lean
 theorem tdExcess (g a b d : Rat) :
@@ -2585,7 +2593,7 @@ theorem tdExcess (g a b d : Rat) :
 
 Suppose g and a lie in the unit interval and D is nonnegative. Then k lies in the unit interval, k D is nonnegative and the target budget g(B + D) + (1 − g)B is at most B + D.
 
-Checked inline · 43. Many sweeps and a noise floor · PDF code p. 282 · EPUB c43.xhtml · [C37.tdRateBounds](C37.lean#L4577)
+Checked inline · 43. Many sweeps and a noise floor · PDF code p. 280 · EPUB c43.xhtml · [C37.tdRateBounds](C37.lean#L4616)
 
 ```lean
 theorem tdRateBounds (g a b d : Rat)
@@ -2596,17 +2604,17 @@ theorem tdRateBounds (g a b d : Rat)
     g*(b+d)+(1-g)*b ≤ b+d
 ```
 
-- Checked inside [C37.tdRateBounds / l](C37.lean#L4583) · `: 0 ≤ 1-g`
-- Checked inside [C37.tdRateBounds / f](C37.lean#L4584) · `:= Rat.mul_nonneg r l`
-- Checked inside [C37.tdRateBounds / j](C37.lean#L4585) · `:= Rat.mul_le_mul_of_nonneg_right s l`
-- Checked inside [C37.tdRateBounds / w](C37.lean#L4586) · `:= Rat.mul_nonneg l u`
-- Checked inside [C37.tdRateBounds / c](C37.lean#L4587) · `: 0 ≤ tdRate g a`
+- Checked inside [C37.tdRateBounds / l](C37.lean#L4622) · `: 0 ≤ 1-g`
+- Checked inside [C37.tdRateBounds / f](C37.lean#L4623) · `:= Rat.mul_nonneg r l`
+- Checked inside [C37.tdRateBounds / j](C37.lean#L4624) · `:= Rat.mul_le_mul_of_nonneg_right s l`
+- Checked inside [C37.tdRateBounds / w](C37.lean#L4625) · `:= Rat.mul_nonneg l u`
+- Checked inside [C37.tdRateBounds / c](C37.lean#L4626) · `: 0 ≤ tdRate g a`
 
 ## Theorem 43.3 · A finite replay bound.
 
 Let g and a lie in the unit interval and let B and D be nonnegative. If Q starts in the box of radius B + D about T and n blocks pass the common tests, their concatenated scan ends in the box of radius B + k to the power n times D.
 
-Checked inline · 43. Many sweeps and a noise floor · PDF code p. 284 · EPUB c43.xhtml · [C37.tdMany](C37.lean#L4609)
+Checked inline · 43. Many sweeps and a noise floor · PDF code p. 282 · EPUB c43.xhtml · [C37.tdMany](C37.lean#L4648)
 
 ```lean
 theorem tdMany {S : Type} [DecidableEq S]
@@ -2619,15 +2627,15 @@ theorem tdMany {S : Type} [DecidableEq S]
       (tdScan g Q bs.flatten) T
 ```
 
-- Checked inside [C37.tdMany / w](C37.lean#L4620) · `:= v xs (by simp)`
-- Checked inside [C37.tdMany / l](C37.lean#L4621) · `:= tdRateBounds g a b d p q r s u`
-- Checked inside [C37.tdMany / o](C37.lean#L4622) · `:= tdSweep g _ _ a Q T xs p l.2.2 m w.1 w.2`
+- Checked inside [C37.tdMany / w](C37.lean#L4659) · `:= v xs (by simp)`
+- Checked inside [C37.tdMany / l](C37.lean#L4660) · `:= tdRateBounds g a b d p q r s u`
+- Checked inside [C37.tdMany / o](C37.lean#L4661) · `:= tdSweep g _ _ a Q T xs p l.2.2 m w.1 w.2`
 
 ## Exercise 43.4 · Budget for two blocks.
 
 Set g and a to one half, B to two and D to four. Verify that the certified radius starts at six, equals five after one block and falls below nine halves after two blocks. Compute the radius at that crossing exactly.
 
-Checked inline · 43. Many sweeps and a noise floor · PDF code p. 285 · EPUB c43.xhtml · [C37.tdBudget](C37.lean#L4639)
+Checked inline · 43. Many sweeps and a noise floor · PDF code p. 283 · EPUB c43.xhtml · [C37.tdBudget](C37.lean#L4678)
 
 ```lean
 theorem tdBudget :
@@ -2641,7 +2649,7 @@ theorem tdBudget :
 
 For the zero reference, verify soundness of this block at tolerance one and coverage at level one half.
 
-Checked inline · 44. A sharp deterministic example · PDF code p. 288 · EPUB c44.xhtml · [C37.tdPairValid](C37.lean#L4671)
+Checked inline · 44. A sharp deterministic example · PDF code p. 286 · EPUB c44.xhtml · [C37.tdPairValid](C37.lean#L4710)
 
 ```lean
 theorem tdPairValid :
@@ -2654,7 +2662,7 @@ theorem tdPairValid :
 
 For any nonnegative rational D the block sends the constant table 2 + D to the constant table 2 + (3/4)D.
 
-Checked inline · 44. A sharp deterministic example · PDF code p. 289 · EPUB c44.xhtml · [C37.tdPairStep](C37.lean#L4693)
+Checked inline · 44. A sharp deterministic example · PDF code p. 287 · EPUB c44.xhtml · [C37.tdPairStep](C37.lean#L4732)
 
 ```lean
 theorem tdPairStep (d : Rat) (u : 0 ≤ d) :
@@ -2662,17 +2670,17 @@ theorem tdPairStep (d : Rat) (u : 0 ≤ d) :
       tdFlat (2+(3/4)*d)
 ```
 
-- Checked inside [C37.tdPairStep / q](C37.lean#L4698) · `: tdHigh Q () = 2+d`
-- Checked inside [C37.tdPairStep / l](C37.lean#L4700) · `: P ((),false) = 2+(3/4)*d`
-- Checked inside [C37.tdPairStep / r](C37.lean#L4704) · `: P ((),true) = 2+d`
-- Checked inside [C37.tdPairStep / p](C37.lean#L4706) · `: tdHigh P () = 2+d`
-- Checked inside [C37.tdPairStep / z](C37.lean#L4707) · `: 2+(3/4)*d ≤ 2+d`
+- Checked inside [C37.tdPairStep / q](C37.lean#L4737) · `: tdHigh Q () = 2+d`
+- Checked inside [C37.tdPairStep / l](C37.lean#L4739) · `: P ((),false) = 2+(3/4)*d`
+- Checked inside [C37.tdPairStep / r](C37.lean#L4743) · `: P ((),true) = 2+d`
+- Checked inside [C37.tdPairStep / p](C37.lean#L4745) · `: tdHigh P () = 2+d`
+- Checked inside [C37.tdPairStep / z](C37.lean#L4746) · `: 2+(3/4)*d ≤ 2+d`
 
 ## Theorem 44.3 · Simultaneous attainment.
 
 For every natural n and nonnegative D, scanning n copies of the block from the constant table 2 + D gives the constant table with value 2 + (3/4)ⁿD.
 
-Checked inline · 44. A sharp deterministic example · PDF code p. 291 · EPUB c44.xhtml · [C37.tdPairExact](C37.lean#L4727)
+Checked inline · 44. A sharp deterministic example · PDF code p. 289 · EPUB c44.xhtml · [C37.tdPairExact](C37.lean#L4766)
 
 ```lean
 theorem tdPairExact (n : Nat) (d : Rat) (u : 0 ≤ d) :
@@ -2686,7 +2694,7 @@ theorem tdPairExact (n : Nat) (d : Rat) (u : 0 ≤ d) :
 
 With n and D as before, suppose the output of the repeated scan lies in a box of radius E around the zero table. Prove that E is at least the value 2 + (3/4)ⁿD.
 
-Checked inline · 44. A sharp deterministic example · PDF code p. 292 · EPUB c44.xhtml · [C37.tdNecessary](C37.lean#L4748)
+Checked inline · 44. A sharp deterministic example · PDF code p. 290 · EPUB c44.xhtml · [C37.tdNecessary](C37.lean#L4787)
 
 ```lean
 theorem tdNecessary (n : Nat) (d e : Rat) (u : 0 ≤ d)
@@ -2695,13 +2703,13 @@ theorem tdNecessary (n : Nat) (d e : Rat) (u : 0 ≤ d)
     2 + (3/4)^n * d ≤ e
 ```
 
-- Checked inside [C37.tdNecessary / h](C37.lean#L4753) · `:= (b ((),false)).1`
+- Checked inside [C37.tdNecessary / h](C37.lean#L4792) · `:= (b ((),false)).1`
 
 ## Exercise 45.1 · The score of the chosen action.
 
 Show that the Q score of its own greedy action at s is the maximum Q score at that state.
 
-Checked inline · 45. When does the greedy action settle? · PDF code p. 295 · EPUB c45.xhtml · [C37.tdOwn](C37.lean#L4777)
+Checked inline · 45. When does the greedy action settle? · PDF code p. 293 · EPUB c45.xhtml · [C37.tdOwn](C37.lean#L4816)
 
 ```lean
 theorem tdOwn {S : Type} (Q : TdQ S) (s : S) :
@@ -2713,7 +2721,7 @@ theorem tdOwn {S : Type} (Q : TdQ S) (s : S) :
 
 If Q lies in the E box around T, then at every state the T score of the action chosen by Q is at most 2 E below the maximum T score.
 
-Checked inline · 45. When does the greedy action settle? · PDF code p. 295 · EPUB c45.xhtml · [C37.tdLoss](C37.lean#L4788)
+Checked inline · 45. When does the greedy action settle? · PDF code p. 293 · EPUB c45.xhtml · [C37.tdLoss](C37.lean#L4827)
 
 ```lean
 theorem tdLoss {S : Type} (e : Rat) (Q T : TdQ S)
@@ -2721,14 +2729,14 @@ theorem tdLoss {S : Type} (e : Rat) (Q T : TdQ S)
     tdHigh T s - T (s,tdAct Q s) ≤ 2*e
 ```
 
-- Checked inside [C37.tdLoss / u](C37.lean#L4791) · `:= (tdHighNear e Q T m s).2`
-- Checked inside [C37.tdLoss / v](C37.lean#L4792) · `:= (m (s,tdAct Q s)).1`
+- Checked inside [C37.tdLoss / u](C37.lean#L4830) · `:= (tdHighNear e Q T m s).2`
+- Checked inside [C37.tdLoss / v](C37.lean#L4831) · `:= (m (s,tdAct Q s)).1`
 
 ## Exercise 45.3 · Equality at the threshold.
 
 For any positive E take a single state with reference scores 2 E and zero in false,true order. Give both learned actions score E. Show that the learned table is in the E box and the loss of its greedy action on the reference is exactly 2 E.
 
-Checked inline · 45. When does the greedy action settle? · PDF code p. 297 · EPUB c45.xhtml · [C37.tdTie](C37.lean#L4806)
+Checked inline · 45. When does the greedy action settle? · PDF code p. 295 · EPUB c45.xhtml · [C37.tdTie](C37.lean#L4845)
 
 ```lean
 theorem tdTie (e : Rat) (p : 0 < e) :
@@ -2737,13 +2745,13 @@ theorem tdTie (e : Rat) (p : 0 < e) :
     tdBox e Q T ∧ tdHigh T () - T ((),tdAct Q ()) = 2*e
 ```
 
-- Checked inside [C37.tdTie / z](C37.lean#L4814) · `: ¬ 2*e ≤ 0`
+- Checked inside [C37.tdTie / z](C37.lean#L4853) · `: ¬ 2*e ≤ 0`
 
 ## Theorem 45.4 · Stable greedy instruction.
 
 Under the assumptions of the finite replay bound, write E = B + kⁿD for its certified radius after n blocks. Fix a state s where every action other than the reference choice loses strictly more than 2 E in reference score. After scanning the blocks followed by any list sound at tolerance (1 − g)B, the learned greedy action at s equals the reference choice there.
 
-Checked inline · 45. When does the greedy action settle? · PDF code p. 299 · EPUB c45.xhtml · [C37.tdStable](C37.lean#L4830)
+Checked inline · 45. When does the greedy action settle? · PDF code p. 297 · EPUB c45.xhtml · [C37.tdStable](C37.lean#L4869)
 
 ```lean
 theorem tdStable {S : Type} [DecidableEq S]
@@ -2759,18 +2767,18 @@ theorem tdStable {S : Type} [DecidableEq S]
     tdAct (tdScan g Q (bs.flatten ++ xs)) s = tdAct T s
 ```
 
-- Checked inside [C37.tdStable / l](C37.lean#L4842) · `:= tdMany g a b d Q T bs p q r t f u m v`
-- Checked inside [C37.tdStable / k](C37.lean#L4843) · `:= (tdRateBounds g a b d p q r t u).1.1`
-- Checked inside [C37.tdStable / n](C37.lean#L4844) · `: 0 ≤ tdRate g a ^ bs.length * d`
-- Checked inside [C37.tdStable / c](C37.lean#L4846) · `:= (tdRateBounds g a b _ p q r t n).2.2`
-- Checked inside [C37.tdStable / z](C37.lean#L4847) · `:= tdScanBox g _ _ _ T xs p c l w`
-- Checked inside [C37.tdStable / y](C37.lean#L4848) · `:= tdLoss _ _ T z s`
+- Checked inside [C37.tdStable / l](C37.lean#L4881) · `:= tdMany g a b d Q T bs p q r t f u m v`
+- Checked inside [C37.tdStable / k](C37.lean#L4882) · `:= (tdRateBounds g a b d p q r t u).1.1`
+- Checked inside [C37.tdStable / n](C37.lean#L4883) · `: 0 ≤ tdRate g a ^ bs.length * d`
+- Checked inside [C37.tdStable / c](C37.lean#L4885) · `:= (tdRateBounds g a b _ p q r t n).2.2`
+- Checked inside [C37.tdStable / z](C37.lean#L4886) · `:= tdScanBox g _ _ _ T xs p c l w`
+- Checked inside [C37.tdStable / y](C37.lean#L4887) · `:= tdLoss _ _ T z s`
 
 ## Lemma 46.1 · Same readings on the list.
 
 If functions f and g agree on every index in the list, their sums agree even when they differ elsewhere.
 
-Checked inline · 46. What a log can identify · PDF code p. 301 · EPUB c46.xhtml · [C37.offEq](C37.lean#L4878)
+Checked inline · 46. What a log can identify · PDF code p. 299 · EPUB c46.xhtml · [C37.offEq](C37.lean#L4917)
 
 ```lean
 theorem offEq (xs : List I) (f g : I → Rat)
@@ -2783,7 +2791,7 @@ theorem offEq (xs : List I) (f g : I → Rat)
 
 Prove the analogous order statement with weak inequalities in place of equalities.
 
-Checked inline · 46. What a log can identify · PDF code p. 302 · EPUB c46.xhtml · [C37.offLe](C37.lean#L4893)
+Checked inline · 46. What a log can identify · PDF code p. 300 · EPUB c46.xhtml · [C37.offLe](C37.lean#L4932)
 
 ```lean
 theorem offLe (xs : List I) (f g : I → Rat)
@@ -2796,7 +2804,7 @@ theorem offLe (xs : List I) (f g : I → Rat)
 
 The difference of the values of p and q on y equals the value of their pointwise difference on y.
 
-Checked inline · 46. What a log can identify · PDF code p. 303 · EPUB c46.xhtml · [C37.offDiff](C37.lean#L4914)
+Checked inline · 46. What a log can identify · PDF code p. 301 · EPUB c46.xhtml · [C37.offDiff](C37.lean#L4953)
 
 ```lean
 theorem offDiff (xs : List I) (p q y : I → Rat) :
@@ -2809,7 +2817,7 @@ theorem offDiff (xs : List I) (p q y : I → Rat) :
 
 Calculate the reading on two copies of i. Determine when duplicating a recorded atom doubles its contribution.
 
-Checked inline · 46. What a log can identify · PDF code p. 303 · EPUB c46.xhtml · [C37.offTwice](C37.lean#L4926)
+Checked inline · 46. What a log can identify · PDF code p. 301 · EPUB c46.xhtml · [C37.offTwice](C37.lean#L4965)
 
 ```lean
 theorem offTwice (i : I) (p y : I → Rat) :
@@ -2821,7 +2829,7 @@ theorem offTwice (i : I) (p y : I → Rat) :
 
 The product of behavior mass and importance weight equals the masked target mass at every cell.
 
-Checked inline · 47. Importance weights at zero mass · PDF code p. 305 · EPUB c47.xhtml · [C37.offReweight](C37.lean#L4956)
+Checked inline · 47. Importance weights at zero mass · PDF code p. 303 · EPUB c47.xhtml · [C37.offReweight](C37.lean#L4995)
 
 ```lean
 theorem offReweight (b p : I → Rat) (i : I) :
@@ -2833,7 +2841,7 @@ theorem offReweight (b p : I → Rat) (i : I) :
 
 Express the population reading with importance weights as a value under a masked law.
 
-Checked inline · 47. Importance weights at zero mass · PDF code p. 306 · EPUB c47.xhtml · [C37.offObserved](C37.lean#L4967)
+Checked inline · 47. Importance weights at zero mass · PDF code p. 304 · EPUB c47.xhtml · [C37.offObserved](C37.lean#L5006)
 
 ```lean
 theorem offObserved (xs : List I) (b p y : I → Rat) :
@@ -2846,7 +2854,7 @@ theorem offObserved (xs : List I) (b p y : I → Rat) :
 
 Suppose that on the list every zero of b is a zero of p. For every payoff y the weighted population value is the target value.
 
-Checked inline · 47. Importance weights at zero mass · PDF code p. 307 · EPUB c47.xhtml · [C37.offCover](C37.lean#L4985)
+Checked inline · 47. Importance weights at zero mass · PDF code p. 305 · EPUB c47.xhtml · [C37.offCover](C37.lean#L5024)
 
 ```lean
 theorem offCover (xs : List I) (b p y : I → Rat)
@@ -2859,7 +2867,7 @@ theorem offCover (xs : List I) (b p y : I → Rat)
 
 Show that a behavior null cell cannot be made to have a nonzero weighted mass by changing its weight.
 
-Checked inline · 47. Importance weights at zero mass · PDF code p. 307 · EPUB c47.xhtml · [C37.offNull](C37.lean#L5002)
+Checked inline · 47. Importance weights at zero mass · PDF code p. 305 · EPUB c47.xhtml · [C37.offNull](C37.lean#L5041)
 
 ```lean
 theorem offNull (b w : I → Rat) (i : I) (h : b i = 0) :
@@ -2871,7 +2879,7 @@ theorem offNull (b w : I → Rat) (i : I) (h : b i = 0) :
 
 At a step with nonzero behavior action factor, multiplying the old joint factor by the local ratio gives the new joint factor.
 
-Checked inline · 48. A trajectory ratio from local decisions · PDF code p. 310 · EPUB c48.xhtml · [C37.offStepEq](C37.lean#L5034)
+Checked inline · 48. A trajectory ratio from local decisions · PDF code p. 308 · EPUB c48.xhtml · [C37.offStepEq](C37.lean#L5073)
 
 ```lean
 theorem offStepEq (a : OffStep) (h : a.old ≠ 0) :
@@ -2883,7 +2891,7 @@ theorem offStepEq (a : OffStep) (h : a.old ≠ 0) :
 
 Show that the product reading on a concatenation is the product of the two readings.
 
-Checked inline · 48. A trajectory ratio from local decisions · PDF code p. 310 · EPUB c48.xhtml · [C37.offConcat](C37.lean#L5046)
+Checked inline · 48. A trajectory ratio from local decisions · PDF code p. 308 · EPUB c48.xhtml · [C37.offConcat](C37.lean#L5085)
 
 ```lean
 theorem offConcat (s t : List OffStep)
@@ -2896,7 +2904,7 @@ theorem offConcat (s t : List OffStep)
 
 If every old action factor on the path is nonzero, the old path mass times the product of local ratios equals the new path mass.
 
-Checked inline · 48. A trajectory ratio from local decisions · PDF code p. 311 · EPUB c48.xhtml · [C37.offPath](C37.lean#L5061)
+Checked inline · 48. A trajectory ratio from local decisions · PDF code p. 309 · EPUB c48.xhtml · [C37.offPath](C37.lean#L5100)
 
 ```lean
 theorem offPath (s : List OffStep)
@@ -2905,14 +2913,14 @@ theorem offPath (s : List OffStep)
       offProd offNew s
 ```
 
-- Checked inside [C37.offPath / u](C37.lean#L5069) · `:= offStepEq a h.1`
-- Checked inside [C37.offPath / v](C37.lean#L5070) · `:= ih h.2`
+- Checked inside [C37.offPath / u](C37.lean#L5108) · `:= offStepEq a h.1`
+- Checked inside [C37.offPath / v](C37.lean#L5109) · `:= ih h.2`
 
 ## Exercise 48.4 · A long sequence of fair choices.
 
 A deterministic target insists on the same choice at n binary decisions that behavior makes fairly. With unit environment factors, show that the importance product on the specified path is two to the n.
 
-Checked inline · 48. A trajectory ratio from local decisions · PDF code p. 312 · EPUB c48.xhtml · [C37.offFair](C37.lean#L5080)
+Checked inline · 48. A trajectory ratio from local decisions · PDF code p. 310 · EPUB c48.xhtml · [C37.offFair](C37.lean#L5119)
 
 ```lean
 theorem offFair (n : Nat) :
@@ -2920,13 +2928,13 @@ theorem offFair (n : Nat) :
       (List.replicate n ⟨1/2,1,1⟩) = (2 : Rat)^n
 ```
 
-- Checked inside [C37.offFair / u](C37.lean#L5083) · `: offRatio ⟨1/2,1,1⟩ = 2`
+- Checked inside [C37.offFair / u](C37.lean#L5122) · `: offRatio ⟨1/2,1,1⟩ = 2`
 
 ## Lemma 49.1 · An exact remainder.
 
 Subtract the population importance reading from the target value. The remainder equals the value on the missing part of the target.
 
-Checked inline · 49. The mass left behind · PDF code p. 314 · EPUB c49.xhtml · [C37.offGap](C37.lean#L5113)
+Checked inline · 49. The mass left behind · PDF code p. 312 · EPUB c49.xhtml · [C37.offGap](C37.lean#L5152)
 
 ```lean
 theorem offGap (xs : List I) (b p y : I → Rat) :
@@ -2939,7 +2947,7 @@ theorem offGap (xs : List I) (b p y : I → Rat) :
 
 Prove that summing a constant zero function on any list gives zero.
 
-Checked inline · 49. The mass left behind · PDF code p. 315 · EPUB c49.xhtml · [C37.offZero](C37.lean#L5128)
+Checked inline · 49. The mass left behind · PDF code p. 313 · EPUB c49.xhtml · [C37.offZero](C37.lean#L5167)
 
 ```lean
 theorem offZero (xs : List I) :
@@ -2951,7 +2959,7 @@ theorem offZero (xs : List I) :
 
 For any nonnegative mass q on the list and any unit payoff, its value lies between zero and the total mass q. This includes q equal to the hole of a nonnegative target.
 
-Checked inline · 49. The mass left behind · PDF code p. 315 · EPUB c49.xhtml · [C37.offUnitBound](C37.lean#L5138)
+Checked inline · 49. The mass left behind · PDF code p. 313 · EPUB c49.xhtml · [C37.offUnitBound](C37.lean#L5177)
 
 ```lean
 theorem offUnitBound (xs : List I) (q y : I → Rat)
@@ -2964,7 +2972,7 @@ theorem offUnitBound (xs : List I) (q y : I → Rat)
 
 Keep the original payoff wherever behavior is nonzero and assign one elsewhere. Show that the importance reading is unchanged and the missing contribution equals the entire missing mass.
 
-Checked inline · 49. The mass left behind · PDF code p. 316 · EPUB c49.xhtml · [C37.offFull](C37.lean#L5164)
+Checked inline · 49. The mass left behind · PDF code p. 314 · EPUB c49.xhtml · [C37.offFull](C37.lean#L5203)
 
 ```lean
 theorem offFull (xs : List I) (b p y : I → Rat) :
@@ -2977,9 +2985,9 @@ theorem offFull (xs : List I) (b p y : I → Rat) :
 
 ## Lemma 50.1 · A ceiling and its slack.
 
-A capped weight is at most both the original weight and the ceiling. The discarded mass is nonnegative at each cell of nonnegative behavior mass.
+At each cell of nonnegative behavior mass, a capped weight is at most both the original weight and the ceiling, and the discarded mass is nonnegative.
 
-Checked inline · 50. Capping a weight · PDF code p. 318 · EPUB c50.xhtml · [C37.offCeiling](C37.lean#L5198)
+Checked inline · 50. Capping a weight · PDF code p. 317 · EPUB c50.xhtml · [C37.offCeiling](C37.lean#L5237)
 
 ```lean
 theorem offCeiling (b w : I → Rat) (c : Rat) (i : I)
@@ -2993,7 +3001,7 @@ theorem offCeiling (b w : I → Rat) (c : Rat) (i : I)
 
 Show that weighting the payoff by w gives the same value as weighting each behavior mass by w.
 
-Checked inline · 50. Capping a weight · PDF code p. 319 · EPUB c50.xhtml · [C37.offLaw](C37.lean#L5212)
+Checked inline · 50. Capping a weight · PDF code p. 317 · EPUB c50.xhtml · [C37.offLaw](C37.lean#L5251)
 
 ```lean
 theorem offLaw (xs : List I) (b w y : I → Rat) :
@@ -3006,7 +3014,7 @@ theorem offLaw (xs : List I) (b w y : I → Rat) :
 
 The uncapped population reading minus the capped reading equals the value of the discarded mass against the payoff.
 
-Checked inline · 50. Capping a weight · PDF code p. 320 · EPUB c50.xhtml · [C37.offClip](C37.lean#L5225)
+Checked inline · 50. Capping a weight · PDF code p. 318 · EPUB c50.xhtml · [C37.offClip](C37.lean#L5264)
 
 ```lean
 theorem offClip (xs : List I) (b w y : I → Rat)
@@ -3020,7 +3028,7 @@ theorem offClip (xs : List I) (b w y : I → Rat)
 
 For nonnegative behavior masses and unit payoffs prove that capping decreases the population reading by a quantity between zero and the sum of discarded masses.
 
-Checked inline · 50. Capping a weight · PDF code p. 320 · EPUB c50.xhtml · [C37.offClipBound](C37.lean#L5241)
+Checked inline · 50. Capping a weight · PDF code p. 318 · EPUB c50.xhtml · [C37.offClipBound](C37.lean#L5280)
 
 ```lean
 theorem offClipBound (xs : List I) (b w y : I → Rat)
@@ -3034,7 +3042,7 @@ theorem offClipBound (xs : List I) (b w y : I → Rat)
 
 For success probability p and payment c the mean squared error is the squared bias plus p(1 − p)c².
 
-Checked inline · 51. One rare success · PDF code p. 322 · EPUB c51.xhtml · [C37.offSplit](C37.lean#L5267)
+Checked inline · 51. One rare success · PDF code p. 320 · EPUB c51.xhtml · [C37.offSplit](C37.lean#L5306)
 
 ```lean
 theorem offSplit (p c : Rat) :
@@ -3046,33 +3054,33 @@ theorem offSplit (p c : Rat) :
 
 At positive p show that paying one over p has mean one and risk one over p minus one.
 
-Checked inline · 51. One rare success · PDF code p. 323 · EPUB c51.xhtml · [C37.offUnbiased](C37.lean#L5278)
+Checked inline · 51. One rare success · PDF code p. 321 · EPUB c51.xhtml · [C37.offUnbiased](C37.lean#L5317)
 
 ```lean
 theorem offUnbiased (p : Rat) (hp : 0 < p) :
     p * (1/p) = 1 ∧ offRisk p (1/p) = 1/p - 1
 ```
 
-- Checked inside [C37.offUnbiased / h](C37.lean#L5281) · `: p * (1/p) = 1`
+- Checked inside [C37.offUnbiased / h](C37.lean#L5320) · `: p * (1/p) = 1`
 
 ## Theorem 51.3 · The best triggered payment.
 
 For every nonnegative p, the risk at payment one is at most the risk at any rational payment c.
 
-Checked inline · 51. One rare success · PDF code p. 324 · EPUB c51.xhtml · [C37.offBestPay](C37.lean#L5297)
+Checked inline · 51. One rare success · PDF code p. 322 · EPUB c51.xhtml · [C37.offBestPay](C37.lean#L5336)
 
 ```lean
 theorem offBestPay (p c : Rat) (h : 0 ≤ p) :
     offRisk p 1 ≤ offRisk p c
 ```
 
-- Checked inside [C37.offBestPay / s](C37.lean#L5299) · `: 0 ≤ (c-1)*(c-1)`
+- Checked inside [C37.offBestPay / s](C37.lean#L5338) · `: 0 ≤ (c-1)*(c-1)`
 
 ## Exercise 51.4 · Three fair decisions.
 
 Evaluate the risks at success probability one eighth with payments eight, two and one. Order the three choices by risk.
 
-Checked inline · 51. One rare success · PDF code p. 324 · EPUB c51.xhtml · [C37.offThree](C37.lean#L5315)
+Checked inline · 51. One rare success · PDF code p. 322 · EPUB c51.xhtml · [C37.offThree](C37.lean#L5354)
 
 ```lean
 theorem offThree :
@@ -3086,7 +3094,7 @@ theorem offThree :
 
 At a cell with masses b and p, weight w, prediction m and reward y, the error of the corrected contribution factors as the mass error times the residual.
 
-Checked inline · 52. Two chances to get a value right · PDF code p. 326 · EPUB c52.xhtml · [C37.offRow](C37.lean#L5341)
+Checked inline · 52. Two chances to get a value right · PDF code p. 324 · EPUB c52.xhtml · [C37.offRow](C37.lean#L5380)
 
 ```lean
 theorem offRow (b p w m y : Rat) :
@@ -3098,7 +3106,7 @@ theorem offRow (b p w m y : Rat) :
 
 Derive the exact error of the corrected population reading as a signed value on the residuals with masses equal to reweighted behavior minus target.
 
-Checked inline · 52. Two chances to get a value right · PDF code p. 327 · EPUB c52.xhtml · [C37.offProduct](C37.lean#L5351)
+Checked inline · 52. Two chances to get a value right · PDF code p. 325 · EPUB c52.xhtml · [C37.offProduct](C37.lean#L5390)
 
 ```lean
 theorem offProduct (xs : List I) (b p w m y : I → Rat) :
@@ -3112,7 +3120,7 @@ theorem offProduct (xs : List I) (b p w m y : I → Rat) :
 
 Suppose at each listed cell that either the weighted mass is right or the prediction is right. Then the corrected value is exact.
 
-Checked inline · 52. Two chances to get a value right · PDF code p. 327 · EPUB c52.xhtml · [C37.offEither](C37.lean#L5369)
+Checked inline · 52. Two chances to get a value right · PDF code p. 325 · EPUB c52.xhtml · [C37.offEither](C37.lean#L5408)
 
 ```lean
 theorem offEither (xs : List I) (b p w m y : I → Rat)
@@ -3120,14 +3128,14 @@ theorem offEither (xs : List I) (b p w m y : I → Rat)
     offDR xs b p w m y = offVal xs p y
 ```
 
-- Checked inside [C37.offEither / t](C37.lean#L5372) · `:= offProduct xs b p w m y`
-- Checked inside [C37.offEither / z](C37.lean#L5373) · `: offVal xs (fun i => b i * w i - p i) (fun i => y i - m i) = 0`
+- Checked inside [C37.offEither / t](C37.lean#L5411) · `:= offProduct xs b p w m y`
+- Checked inside [C37.offEither / z](C37.lean#L5412) · `: offVal xs (fun i => b i * w i - p i) (fun i => y i - m i) = 0`
 
 ## Exercise 52.4 · Where must the simulator be right?
 
 For the exact importance weight, prove that it suffices for m to equal y on all behavior null cells in the list.
 
-Checked inline · 52. Two chances to get a value right · PDF code p. 328 · EPUB c52.xhtml · [C37.offRepair](C37.lean#L5388)
+Checked inline · 52. Two chances to get a value right · PDF code p. 326 · EPUB c52.xhtml · [C37.offRepair](C37.lean#L5427)
 
 ```lean
 theorem offRepair (xs : List I) (b p m y : I → Rat)
@@ -3140,20 +3148,20 @@ theorem offRepair (xs : List I) (b p m y : I → Rat)
 
 The self-pairing of any rational table on the list is nonnegative.
 
-Checked inline · 53. Two errors measured together · PDF code p. 330 · EPUB c53.xhtml · [C37.offPos](C37.lean#L5416)
+Checked inline · 53. Two errors measured together · PDF code p. 328 · EPUB c53.xhtml · [C37.offPos](C37.lean#L5455)
 
 ```lean
 theorem offPos (xs : List I) (f : I → Rat) :
     0 ≤ offSq xs f
 ```
 
-- Checked inside [C37.offPos / g](C37.lean#L5423) · `: 0 ≤ -f i`
+- Checked inside [C37.offPos / g](C37.lean#L5462) · `: 0 ≤ -f i`
 
 ## Exercise 53.2 · Exchange the teams.
 
 Prove that the cross reading is invariant under exchanging the mass and payoff functions. Explain why the operation requires signed weights in general.
 
-Checked inline · 53. Two errors measured together · PDF code p. 331 · EPUB c53.xhtml · [C37.offSym](C37.lean#L5433)
+Checked inline · 53. Two errors measured together · PDF code p. 329 · EPUB c53.xhtml · [C37.offSym](C37.lean#L5472)
 
 ```lean
 theorem offSym (xs : List I) (f g : I → Rat) :
@@ -3165,7 +3173,7 @@ theorem offSym (xs : List I) (f g : I → Rat) :
 
 The energy of a times f minus b times g is a squared times the energy of f plus b squared times the energy of g minus twice ab times the cross reading.
 
-Checked inline · 53. Two errors measured together · PDF code p. 332 · EPUB c53.xhtml · [C37.offExpand](C37.lean#L5449)
+Checked inline · 53. Two errors measured together · PDF code p. 330 · EPUB c53.xhtml · [C37.offExpand](C37.lean#L5488)
 
 ```lean
 theorem offExpand (xs : List I) (f g : I → Rat)
@@ -3180,7 +3188,7 @@ theorem offExpand (xs : List I) (f g : I → Rat)
 
 Deduce that twice the cross reading lies between the negative and positive sums of the two energies.
 
-Checked inline · 53. Two errors measured together · PDF code p. 332 · EPUB c53.xhtml · [C37.offEnergy](C37.lean#L5463)
+Checked inline · 53. Two errors measured together · PDF code p. 330 · EPUB c53.xhtml · [C37.offEnergy](C37.lean#L5502)
 
 ```lean
 theorem offEnergy (xs : List I) (f g : I → Rat) :
@@ -3188,34 +3196,34 @@ theorem offEnergy (xs : List I) (f g : I → Rat) :
     2 * offVal xs f g ≤ offSq xs f + offSq xs g
 ```
 
-- Checked inside [C37.offEnergy / h](C37.lean#L5466) · `(b : Rat)`
-- Checked inside [C37.offEnergy / u](C37.lean#L5467) · `:= h 1`
-- Checked inside [C37.offEnergy / v](C37.lean#L5468) · `:= h (-1)`
+- Checked inside [C37.offEnergy / h](C37.lean#L5505) · `(b : Rat)`
+- Checked inside [C37.offEnergy / u](C37.lean#L5506) · `:= h 1`
+- Checked inside [C37.offEnergy / v](C37.lean#L5507) · `:= h (-1)`
 
 ## Lemma 54.1 · A null fit has zero cross reading.
 
 If the first energy on the list vanishes, then its cross reading with any table vanishes.
 
-Checked inline · 54. A sharp product budget · PDF code p. 334 · EPUB c54.xhtml · [C37.offAnnihilate](C37.lean#L5484)
+Checked inline · 54. A sharp product budget · PDF code p. 332 · EPUB c54.xhtml · [C37.offAnnihilate](C37.lean#L5523)
 
 ```lean
 theorem offAnnihilate (xs : List I) (f g : I → Rat)
     (h : offSq xs f = 0) : offVal xs f g = 0
 ```
 
-- Checked inside [C37.offAnnihilate / u](C37.lean#L5490) · `:= offPos xs f`
-- Checked inside [C37.offAnnihilate / v](C37.lean#L5491) · `: 0 ≤ f i * f i`
-- Checked inside [C37.offAnnihilate / k](C37.lean#L5492) · `:= offPos [i] f`
-- Checked inside [C37.offAnnihilate / z](C37.lean#L5495) · `:= ih (by grind)`
-- Checked inside [C37.offAnnihilate / k](C37.lean#L5496) · `: f i = 0`
-- Checked inside [C37.offAnnihilate / d](C37.lean#L5499) · `: f i * f i = 0`
-- Checked inside [C37.offAnnihilate / e](C37.lean#L5501) · `:= Rat.mul_div_cancel (a := f i) s`
+- Checked inside [C37.offAnnihilate / u](C37.lean#L5529) · `:= offPos xs f`
+- Checked inside [C37.offAnnihilate / v](C37.lean#L5530) · `: 0 ≤ f i * f i`
+- Checked inside [C37.offAnnihilate / k](C37.lean#L5531) · `:= offPos [i] f`
+- Checked inside [C37.offAnnihilate / z](C37.lean#L5534) · `:= ih (by grind)`
+- Checked inside [C37.offAnnihilate / k](C37.lean#L5535) · `: f i = 0`
+- Checked inside [C37.offAnnihilate / d](C37.lean#L5538) · `: f i * f i = 0`
+- Checked inside [C37.offAnnihilate / e](C37.lean#L5540) · `:= Rat.mul_div_cancel (a := f i) s`
 
 ## Exercise 54.2 · The cost of projecting.
 
 Compute the energy of D times f minus A times g. Express it as A times the difference between AB and D squared.
 
-Checked inline · 54. A sharp product budget · PDF code p. 335 · EPUB c54.xhtml · [C37.offProj](C37.lean#L5513)
+Checked inline · 54. A sharp product budget · PDF code p. 333 · EPUB c54.xhtml · [C37.offProj](C37.lean#L5552)
 
 ```lean
 theorem offProj (xs : List I) (f g : I → Rat) :
@@ -3230,22 +3238,22 @@ theorem offProj (xs : List I) (f g : I → Rat) :
 
 The square of the cross reading is bounded by the product of the energies.
 
-Checked inline · 54. A sharp product budget · PDF code p. 335 · EPUB c54.xhtml · [C37.offCS](C37.lean#L5528)
+Checked inline · 54. A sharp product budget · PDF code p. 333 · EPUB c54.xhtml · [C37.offCS](C37.lean#L5567)
 
 ```lean
 theorem offCS (xs : List I) (f g : I → Rat) :
     (offVal xs f g)^2 ≤ offSq xs f * offSq xs g
 ```
 
-- Checked inside [C37.offCS / hp](C37.lean#L5533) · `:= offPos xs f`
-- Checked inside [C37.offCS / u](C37.lean#L5534) · `:= offProj xs f g`
-- Checked inside [C37.offCS / h](C37.lean#L5536) · `:= offPos xs (fun i => offVal xs f g*f i - offSq xs f*g i)`
+- Checked inside [C37.offCS / hp](C37.lean#L5572) · `:= offPos xs f`
+- Checked inside [C37.offCS / u](C37.lean#L5573) · `:= offProj xs f g`
+- Checked inside [C37.offCS / h](C37.lean#L5575) · `:= offPos xs (fun i => offVal xs f g*f i - offSq xs f*g i)`
 
 ## Exercise 54.4 · A sharp error guarantee.
 
 Bound the squared error in the corrected population reading by the product of the mass-error and residual energies. Show that the underlying product inequality is attained by equal error tables.
 
-Checked inline · 54. A sharp product budget · PDF code p. 336 · EPUB c54.xhtml · [C37.offDRBound](C37.lean#L5549)
+Checked inline · 54. A sharp product budget · PDF code p. 334 · EPUB c54.xhtml · [C37.offDRBound](C37.lean#L5588)
 
 ```lean
 theorem offDRBound (xs : List I) (b p w m y : I → Rat) :
@@ -3261,7 +3269,7 @@ theorem offDRBound (xs : List I) (b p w m y : I → Rat) :
 
 The tables of lower and upper endpoints both fit the box.
 
-Checked inline · 55. A box of possible returns · PDF code p. 338 · EPUB c55.xhtml · [C37.offEnds](C37.lean#L5584)
+Checked inline · 55. A box of possible returns · PDF code p. 336 · EPUB c55.xhtml · [C37.offEnds](C37.lean#L5623)
 
 ```lean
 theorem offEnds (r : OffBox I) :
@@ -3275,7 +3283,7 @@ theorem offEnds (r : OffBox I) :
 
 If the bounds coincide at an index, prove that any two admissible worlds agree there.
 
-Checked inline · 55. A box of possible returns · PDF code p. 338 · EPUB c55.xhtml · [C37.offFixed](C37.lean#L5595)
+Checked inline · 55. A box of possible returns · PDF code p. 336 · EPUB c55.xhtml · [C37.offFixed](C37.lean#L5634)
 
 ```lean
 theorem offFixed (r : OffBox I) (x y : I → Rat)
@@ -3288,7 +3296,7 @@ theorem offFixed (r : OffBox I) (x y : I → Rat)
 
 A mixture of two admissible worlds, with rational fraction a between zero and one, fits the box.
 
-Checked inline · 55. A box of possible returns · PDF code p. 340 · EPUB c55.xhtml · [C37.offFitsMix](C37.lean#L5612)
+Checked inline · 55. A box of possible returns · PDF code p. 338 · EPUB c55.xhtml · [C37.offFitsMix](C37.lean#L5651)
 
 ```lean
 theorem offFitsMix (r : OffBox I) (x y : I → Rat)
@@ -3297,17 +3305,17 @@ theorem offFitsMix (r : OffBox I) (x y : I → Rat)
     OffFits r (offMix a x y)
 ```
 
-- Checked inside [C37.offFitsMix / l](C37.lean#L5617) · `: 0 ≤ 1-a`
-- Checked inside [C37.offFitsMix / p](C37.lean#L5618) · `:= Rat.mul_le_mul_of_nonneg_left (hx i).1 l`
-- Checked inside [C37.offFitsMix / q](C37.lean#L5619) · `:= Rat.mul_le_mul_of_nonneg_left (hx i).2 l`
-- Checked inside [C37.offFitsMix / u](C37.lean#L5620) · `:= Rat.mul_le_mul_of_nonneg_left (hy i).1 h`
-- Checked inside [C37.offFitsMix / v](C37.lean#L5621) · `:= Rat.mul_le_mul_of_nonneg_left (hy i).2 h`
+- Checked inside [C37.offFitsMix / l](C37.lean#L5656) · `: 0 ≤ 1-a`
+- Checked inside [C37.offFitsMix / p](C37.lean#L5657) · `:= Rat.mul_le_mul_of_nonneg_left (hx i).1 l`
+- Checked inside [C37.offFitsMix / q](C37.lean#L5658) · `:= Rat.mul_le_mul_of_nonneg_left (hx i).2 l`
+- Checked inside [C37.offFitsMix / u](C37.lean#L5659) · `:= Rat.mul_le_mul_of_nonneg_left (hy i).1 h`
+- Checked inside [C37.offFitsMix / v](C37.lean#L5660) · `:= Rat.mul_le_mul_of_nonneg_left (hy i).2 h`
 
 ## Exercise 55.4 · Interpolate the readings.
 
 Show that the value of the mixed world equals the corresponding mixture of the two values. Allow a signed law and any rational fraction.
 
-Checked inline · 55. A box of possible returns · PDF code p. 340 · EPUB c55.xhtml · [C37.offAffine](C37.lean#L5631)
+Checked inline · 55. A box of possible returns · PDF code p. 338 · EPUB c55.xhtml · [C37.offAffine](C37.lean#L5670)
 
 ```lean
 theorem offAffine (xs : List I) (p x y : I → Rat)
@@ -3321,7 +3329,7 @@ theorem offAffine (xs : List I) (p x y : I → Rat)
 
 For every coefficient table d, both corners selected by its signs fit the original box.
 
-Checked inline · 56. The least favorable completion · PDF code p. 342 · EPUB c56.xhtml · [C37.offCorners](C37.lean#L5660)
+Checked inline · 56. The least favorable completion · PDF code p. 340 · EPUB c56.xhtml · [C37.offCorners](C37.lean#L5699)
 
 ```lean
 theorem offCorners (r : OffBox I) (d : I → Rat) :
@@ -3333,7 +3341,7 @@ theorem offCorners (r : OffBox I) (d : I → Rat) :
 
 Given x between l and h and a nonpositive coefficient t, bound tx from below by th and from above by tl.
 
-Checked inline · 56. The least favorable completion · PDF code p. 343 · EPUB c56.xhtml · [C37.offReverse](C37.lean#L5674)
+Checked inline · 56. The least favorable completion · PDF code p. 341 · EPUB c56.xhtml · [C37.offReverse](C37.lean#L5713)
 
 ```lean
 theorem offReverse (l x h t : Rat)
@@ -3341,13 +3349,13 @@ theorem offReverse (l x h t : Rat)
     t*h ≤ t*x ∧ t*x ≤ t*l
 ```
 
-- Checked inside [C37.offReverse / u](C37.lean#L5677) · `: 0 ≤ -t`
+- Checked inside [C37.offReverse / u](C37.lean#L5716) · `: 0 ≤ -t`
 
 ## Theorem 56.3 · The cell interval.
 
 In every admissible world the signed contribution of any cell lies between the contributions of the bad and good corners in that order.
 
-Checked inline · 56. The least favorable completion · PDF code p. 344 · EPUB c56.xhtml · [C37.offCell](C37.lean#L5688)
+Checked inline · 56. The least favorable completion · PDF code p. 342 · EPUB c56.xhtml · [C37.offCell](C37.lean#L5727)
 
 ```lean
 theorem offCell (r : OffBox I) (d y : I → Rat)
@@ -3361,7 +3369,7 @@ theorem offCell (r : OffBox I) (d y : I → Rat)
 
 Prove the corresponding pair of inequalities for the signed values summed over the list.
 
-Checked inline · 56. The least favorable completion · PDF code p. 344 · EPUB c56.xhtml · [C37.offBracket](C37.lean#L5705)
+Checked inline · 56. The least favorable completion · PDF code p. 342 · EPUB c56.xhtml · [C37.offBracket](C37.lean#L5744)
 
 ```lean
 theorem offBracket (xs : List I) (r : OffBox I)
@@ -3377,7 +3385,7 @@ theorem offBracket (xs : List I) (r : OffBox I)
 
 Every admissible gain is nonnegative if and only if the lower endpoint is nonnegative.
 
-Checked inline · 57. Identification without individual values · PDF code p. 346 · EPUB c57.xhtml · [C37.offSafe](C37.lean#L5732)
+Checked inline · 57. Identification without individual values · PDF code p. 344 · EPUB c57.xhtml · [C37.offSafe](C37.lean#L5771)
 
 ```lean
 theorem offSafe (xs : List I) (r : OffBox I)
@@ -3391,7 +3399,7 @@ theorem offSafe (xs : List I) (r : OffBox I)
 
 For rational numbers l strictly below u and z in their closed interval, prove that a equal to the ratio of z minus l to u minus l lies in the unit interval and interpolates z.
 
-Checked inline · 57. Identification without individual values · PDF code p. 347 · EPUB c57.xhtml · [C37.offFraction](C37.lean#L5747)
+Checked inline · 57. Identification without individual values · PDF code p. 345 · EPUB c57.xhtml · [C37.offFraction](C37.lean#L5786)
 
 ```lean
 theorem offFraction (l u z : Rat)
@@ -3400,14 +3408,14 @@ theorem offFraction (l u z : Rat)
     0 ≤ a ∧ a ≤ 1 ∧ (1-a)*l + a*u = z
 ```
 
-- Checked inside [C37.offFraction / p](C37.lean#L5751) · `: 0 < u-l`
-- Checked inside [C37.offFraction / t](C37.lean#L5752) · `:= Rat.div_mul_cancel (a := z-l) (show u-l ≠ 0 by grind)`
+- Checked inside [C37.offFraction / p](C37.lean#L5790) · `: 0 < u-l`
+- Checked inside [C37.offFraction / t](C37.lean#L5791) · `:= Rat.div_mul_cancel (a := z-l) (show u-l ≠ 0 by grind)`
 
 ## Theorem 57.3 · The exact identified set.
 
 A rational gain z is attained in an admissible world if and only if it lies between L and U, including the endpoints.
 
-Checked inline · 57. Identification without individual values · PDF code p. 348 · EPUB c57.xhtml · [C37.offSet](C37.lean#L5764)
+Checked inline · 57. Identification without individual values · PDF code p. 345 · EPUB c57.xhtml · [C37.offSet](C37.lean#L5803)
 
 ```lean
 theorem offSet (xs : List I) (r : OffBox I)
@@ -3416,13 +3424,13 @@ theorem offSet (xs : List I) (r : OffBox I)
       offLow xs r d ≤ z ∧ z ≤ offHigh xs r d
 ```
 
-- Checked inside [C37.offSet / t](C37.lean#L5775) · `:= offFraction _ _ z (by show offLow xs r d < offHigh xs r d grind) l u`
+- Checked inside [C37.offSet / t](C37.lean#L5814) · `:= offFraction _ _ z (by show offLow xs r d < offHigh xs r d grind) l u`
 
 ## Exercise 57.4 · When uncertainty cancels.
 
 Suppose each listed cell has either zero contrast or coincident bounds. Show that every two admissible worlds give the same contrast reading.
 
-Checked inline · 57. Identification without individual values · PDF code p. 349 · EPUB c57.xhtml · [C37.offCancel](C37.lean#L5788)
+Checked inline · 57. Identification without individual values · PDF code p. 346 · EPUB c57.xhtml · [C37.offCancel](C37.lean#L5827)
 
 ```lean
 theorem offCancel (xs : List I) (r : OffBox I)
@@ -3436,7 +3444,7 @@ theorem offCancel (xs : List I) (r : OffBox I)
 
 For any rational river return z, the old value is z divided by two and the new value is z divided by two plus one half.
 
-Checked inline · 58. A shared source of uncertainty · PDF code p. 352 · EPUB c58.xhtml · [C37.offRoutes](C37.lean#L5833)
+Checked inline · 58. A shared source of uncertainty · PDF code p. 349 · EPUB c58.xhtml · [C37.offRoutes](C37.lean#L5872)
 
 ```lean
 theorem offRoutes (z : Rat) :
@@ -3449,7 +3457,7 @@ theorem offRoutes (z : Rat) :
 
 Show that changing z from zero to one increases the value of each rule by exactly one half.
 
-Checked inline · 58. A shared source of uncertainty · PDF code p. 352 · EPUB c58.xhtml · [C37.offMove](C37.lean#L5845)
+Checked inline · 58. A shared source of uncertainty · PDF code p. 349 · EPUB c58.xhtml · [C37.offMove](C37.lean#L5884)
 
 ```lean
 theorem offMove :
@@ -3464,7 +3472,7 @@ theorem offMove :
 
 The gain in the same world is exactly one half for every rational z.
 
-Checked inline · 58. A shared source of uncertainty · PDF code p. 353 · EPUB c58.xhtml · [C37.offOneWorld](C37.lean#L5860)
+Checked inline · 58. A shared source of uncertainty · PDF code p. 350 · EPUB c58.xhtml · [C37.offOneWorld](C37.lean#L5899)
 
 ```lean
 theorem offOneWorld (z : Rat) :
@@ -3477,7 +3485,7 @@ theorem offOneWorld (z : Rat) :
 
 Show that comparing the new rule at z equal to zero with the old at z equal to one gives a difference of zero. Can a common z give that difference?
 
-Checked inline · 58. A shared source of uncertainty · PDF code p. 353 · EPUB c58.xhtml · [C37.offSeparate](C37.lean#L5872)
+Checked inline · 58. A shared source of uncertainty · PDF code p. 350 · EPUB c58.xhtml · [C37.offSeparate](C37.lean#L5911)
 
 ```lean
 theorem offSeparate :
@@ -3492,7 +3500,7 @@ theorem offSeparate :
 
 Giving the episode law of the new policy weight a and the old law weight one minus a yields the same mixture of their values against any common return table.
 
-Checked inline · 59. Randomize before the episode · PDF code p. 355 · EPUB c59.xhtml · [C37.offDeploy](C37.lean#L5897)
+Checked inline · 59. Randomize before the episode · PDF code p. 352 · EPUB c59.xhtml · [C37.offDeploy](C37.lean#L5936)
 
 ```lean
 theorem offDeploy (xs : List I) (q p y : I → Rat)
@@ -3506,7 +3514,7 @@ theorem offDeploy (xs : List I) (q p y : I → Rat)
 
 Express the old value minus the mixed value as minus a times the gain z. Express the new value minus the mixed value as (1 − a)z.
 
-Checked inline · 59. Randomize before the episode · PDF code p. 355 · EPUB c59.xhtml · [C37.offOpportunities](C37.lean#L5909)
+Checked inline · 59. Randomize before the episode · PDF code p. 352 · EPUB c59.xhtml · [C37.offOpportunities](C37.lean#L5948)
 
 ```lean
 theorem offOpportunities (v z a : Rat) :
@@ -3519,7 +3527,7 @@ theorem offOpportunities (v z a : Rat) :
 
 For an ordered interval and a valid probability a, the budget certificate holds if and only if minus a times l and (1 − a)u are each at most the budget.
 
-Checked inline · 59. Randomize before the episode · PDF code p. 357 · EPUB c59.xhtml · [C37.offTests](C37.lean#L5930)
+Checked inline · 59. Randomize before the episode · PDF code p. 354 · EPUB c59.xhtml · [C37.offTests](C37.lean#L5969)
 
 ```lean
 theorem offTests (l u a e : Rat) (h : l ≤ u)
@@ -3532,7 +3540,7 @@ theorem offTests (l u a e : Rat) (h : l ≤ u)
 
 If every gain is nonnegative, verify zero regret by always choosing the new rule. If every gain is nonpositive, verify zero regret by keeping the old one.
 
-Checked inline · 59. Randomize before the episode · PDF code p. 357 · EPUB c59.xhtml · [C37.offDominant](C37.lean#L5948)
+Checked inline · 59. Randomize before the episode · PDF code p. 354 · EPUB c59.xhtml · [C37.offDominant](C37.lean#L5987)
 
 ```lean
 theorem offDominant (l u : Rat) :
@@ -3545,7 +3553,7 @@ theorem offDominant (l u : Rat) :
 
 If d and u are nonnegative and their sum is positive, the coin u/(d + u) belongs to the unit interval.
 
-Checked inline · 60. Balancing the worst losses · PDF code p. 359 · EPUB c60.xhtml · [C37.offLegal](C37.lean#L5973)
+Checked inline · 60. Balancing the worst losses · PDF code p. 357 · EPUB c60.xhtml · [C37.offLegal](C37.lean#L6012)
 
 ```lean
 theorem offLegal (d u : Rat) (hd : 0 ≤ d) (hu : 0 ≤ u)
@@ -3553,15 +3561,15 @@ theorem offLegal (d u : Rat) (hd : 0 ≤ d) (hu : 0 ≤ u)
     0 ≤ offCoin d u ∧ offCoin d u ≤ 1
 ```
 
-- Checked inside [C37.offLegal / t](C37.lean#L5976) · `:= offFraction 0 (d+u) u h hu (by grind)`
-- Checked inside [C37.offLegal / v](C37.lean#L5978) · `: u-0 = u`
-- Checked inside [C37.offLegal / w](C37.lean#L5979) · `: d+u-0 = d+u`
+- Checked inside [C37.offLegal / t](C37.lean#L6015) · `:= offFraction 0 (d+u) u h hu (by grind)`
+- Checked inside [C37.offLegal / v](C37.lean#L6017) · `: u-0 = u`
+- Checked inside [C37.offLegal / w](C37.lean#L6018) · `: d+u-0 = d+u`
 
 ## Exercise 60.2 · Equalize and clear.
 
 Prove that the two endpoint losses of the balancing coin are equal to its price, and that multiplying this price by the spread gives du.
 
-Checked inline · 60. Balancing the worst losses · PDF code p. 360 · EPUB c60.xhtml · [C37.offBalance](C37.lean#L5990)
+Checked inline · 60. Balancing the worst losses · PDF code p. 357 · EPUB c60.xhtml · [C37.offBalance](C37.lean#L6029)
 
 ```lean
 theorem offBalance (d u : Rat) (h : 0 < d+u) :
@@ -3569,13 +3577,13 @@ theorem offBalance (d u : Rat) (h : 0 < d+u) :
     (d+u)*offPrice d u = d*u
 ```
 
-- Checked inside [C37.offBalance / t](C37.lean#L5993) · `: offCoin d u * (d+u) = u`
+- Checked inside [C37.offBalance / t](C37.lean#L6032) · `: offCoin d u * (d+u) = u`
 
 ## Proposition 60.3 · A feasible price.
 
 Under the same sign and positive spread conditions, the balancing coin satisfies the all-world certificate at its price.
 
-Checked inline · 60. Balancing the worst losses · PDF code p. 361 · EPUB c60.xhtml · [C37.offUpper](C37.lean#L6004)
+Checked inline · 60. Balancing the worst losses · PDF code p. 358 · EPUB c60.xhtml · [C37.offUpper](C37.lean#L6043)
 
 ```lean
 theorem offUpper (d u : Rat) (hd : 0 ≤ d) (hu : 0 ≤ u)
@@ -3588,19 +3596,31 @@ theorem offUpper (d u : Rat) (hd : 0 ≤ d) (hu : 0 ≤ u)
 
 Show that u times the loss at the negative endpoint plus d times the loss at the positive endpoint is du, for any coin a. Interpret the coefficients when both endpoints have positive magnitude.
 
-Checked inline · 60. Balancing the worst losses · PDF code p. 361 · EPUB c60.xhtml · [C37.offAdversary](C37.lean#L6018)
+Checked inline · 60. Balancing the worst losses · PDF code p. 359 · EPUB c60.xhtml · [C37.offAdversary](C37.lean#L6057)
 
 ```lean
 theorem offAdversary (d u a : Rat) :
-    u*(-a*(-d)) + d*((1-a)*u) = d*u
+    u*(-a*(-d)) + d*((1-a)*u) = d*u ∧
+    (0 < d → 0 < u →
+      0 < u/(d+u) ∧ 0 < d/(d+u) ∧
+      u/(d+u) + d/(d+u) = 1 ∧
+      (d < u ↔ d/(d+u) < u/(d+u)) ∧
+      u/(d+u)*(-a*(-d)) + d/(d+u)*((1-a)*u) = offPrice d u)
 ```
 
+- Checked inside [C37.offAdversary / h](C37.lean#L6066) · `: 0 < d+u`
+- Checked inside [C37.offAdversary / p](C37.lean#L6067) · `: u/(d+u)*(d+u) = u`
+- Checked inside [C37.offAdversary / q](C37.lean#L6068) · `: d/(d+u)*(d+u) = d`
+- Checked inside [C37.offAdversary / r](C37.lean#L6069) · `:= (offBalance d u h).2`
+- Checked inside [C37.offAdversary / clear](C37.lean#L6070) · `(x y : Rat) (e : x*(d+u) = y*(d+u)) : x = y`
+- Checked inside [C37.offAdversary / f](C37.lean#L6071) · `:= Rat.le_of_mul_le_mul_right (a := x) (b := y) (by rw [e]; exact Rat.le_refl) h`
+- Checked inside [C37.offAdversary / g](C37.lean#L6073) · `:= Rat.le_of_mul_le_mul_right (a := y) (b := x) (by rw [e]; exact Rat.le_refl) h`
 
 ## Theorem 61.1 · The unavoidable price.
 
 If d and u are nonnegative with positive sum and any proposed fraction a passes both regret tests throughout the interval from minus d to u at budget e, then the price of the balancing coin is at most e.
 
-Checked inline · 61. A minimax theorem for switching · PDF code p. 363 · EPUB c61.xhtml · [C37.offLower](C37.lean#L6034)
+Checked inline · 61. A minimax theorem for switching · PDF code p. 361 · EPUB c61.xhtml · [C37.offLower](C37.lean#L6093)
 
 ```lean
 theorem offLower (d u a e : Rat)
@@ -3609,18 +3629,18 @@ theorem offLower (d u a e : Rat)
     offPrice d u ≤ e
 ```
 
-- Checked inside [C37.offLower / p](C37.lean#L6038) · `:= (t (-d) Rat.le_refl (by grind)).1`
-- Checked inside [C37.offLower / q](C37.lean#L6039) · `:= (t u (by grind) Rat.le_refl).2`
-- Checked inside [C37.offLower / f](C37.lean#L6040) · `:= Rat.mul_le_mul_of_nonneg_left p hu`
-- Checked inside [C37.offLower / g](C37.lean#L6041) · `:= Rat.mul_le_mul_of_nonneg_left q hd`
-- Checked inside [C37.offLower / v](C37.lean#L6042) · `:= offAdversary d u a`
-- Checked inside [C37.offLower / w](C37.lean#L6043) · `:= (offBalance d u h).2`
+- Checked inside [C37.offLower / p](C37.lean#L6097) · `:= (t (-d) Rat.le_refl (by grind)).1`
+- Checked inside [C37.offLower / q](C37.lean#L6098) · `:= (t u (by grind) Rat.le_refl).2`
+- Checked inside [C37.offLower / f](C37.lean#L6099) · `:= Rat.mul_le_mul_of_nonneg_left p hu`
+- Checked inside [C37.offLower / g](C37.lean#L6100) · `:= Rat.mul_le_mul_of_nonneg_left q hd`
+- Checked inside [C37.offLower / v](C37.lean#L6101) · `:= (offAdversary d u a).1`
+- Checked inside [C37.offLower / w](C37.lean#L6102) · `:= (offBalance d u h).2`
 
 ## Exercise 61.2 · Uniqueness in the interior.
 
 When d and u are both positive show that any fraction attaining the balancing price must equal the balancing coin.
 
-Checked inline · 61. A minimax theorem for switching · PDF code p. 364 · EPUB c61.xhtml · [C37.offUnique](C37.lean#L6053)
+Checked inline · 61. A minimax theorem for switching · PDF code p. 362 · EPUB c61.xhtml · [C37.offUnique](C37.lean#L6112)
 
 ```lean
 theorem offUnique (d u a : Rat) (hd : 0 < d) (hu : 0 < u)
@@ -3628,17 +3648,17 @@ theorem offUnique (d u a : Rat) (hd : 0 < d) (hu : 0 < u)
     a = offCoin d u
 ```
 
-- Checked inside [C37.offUnique / p](C37.lean#L6056) · `:= (t (-d) Rat.le_refl (by grind)).1`
-- Checked inside [C37.offUnique / q](C37.lean#L6057) · `:= (t u (by grind) Rat.le_refl).2`
-- Checked inside [C37.offUnique / z](C37.lean#L6058) · `:= (offBalance d u (by grind)).1`
-- Checked inside [C37.offUnique / k](C37.lean#L6059) · `: a ≤ offCoin d u`
-- Checked inside [C37.offUnique / j](C37.lean#L6063) · `: 1-a ≤ 1-offCoin d u`
+- Checked inside [C37.offUnique / p](C37.lean#L6115) · `:= (t (-d) Rat.le_refl (by grind)).1`
+- Checked inside [C37.offUnique / q](C37.lean#L6116) · `:= (t u (by grind) Rat.le_refl).2`
+- Checked inside [C37.offUnique / z](C37.lean#L6117) · `:= (offBalance d u (by grind)).1`
+- Checked inside [C37.offUnique / k](C37.lean#L6118) · `: a ≤ offCoin d u`
+- Checked inside [C37.offUnique / j](C37.lean#L6122) · `: 1-a ≤ 1-offCoin d u`
 
 ## Theorem 61.3 · Exact reduction of the game.
 
 The world certificate holds if and only if the interval certificate holds with the two sign-corner endpoints, for any rational fraction and budget.
 
-Checked inline · 61. A minimax theorem for switching · PDF code p. 365 · EPUB c61.xhtml · [C37.offGame](C37.lean#L6085)
+Checked inline · 61. A minimax theorem for switching · PDF code p. 363 · EPUB c61.xhtml · [C37.offGame](C37.lean#L6144)
 
 ```lean
 theorem offGame (xs : List I) (r : OffBox I)
@@ -3647,26 +3667,26 @@ theorem offGame (xs : List I) (r : OffBox I)
       OffCert (offLow xs r d) (offHigh xs r d) a e
 ```
 
-- Checked inside [C37.offGame / t](C37.lean#L6094) · `:= offBracket xs r d y hy`
+- Checked inside [C37.offGame / t](C37.lean#L6153) · `:= offBracket xs r d y hy`
 
 ## Exercise 61.4 · The collapsed game.
 
 If the gain interval contains only zero, characterize all feasible budgets at any fraction. Why omit this case from the quotient formula?
 
-Checked inline · 61. A minimax theorem for switching · PDF code p. 366 · EPUB c61.xhtml · [C37.offCollapsed](C37.lean#L6103)
+Checked inline · 61. A minimax theorem for switching · PDF code p. 364 · EPUB c61.xhtml · [C37.offCollapsed](C37.lean#L6162)
 
 ```lean
 theorem offCollapsed (a e : Rat) :
     OffCert 0 0 a e ↔ 0 ≤ e
 ```
 
-- Checked inside [C37.offCollapsed / k](C37.lean#L6110) · `: z = 0`
+- Checked inside [C37.offCollapsed / k](C37.lean#L6169) · `: z = 0`
 
 ## Lemma 62.1 · Feasibility on actual episodes.
 
 If the lower and upper corner readings are minus d and u with d and u positive, the balancing coin gives a world certificate at its price.
 
-Checked inline · 62. The best deployment against an entire box · PDF code p. 368 · EPUB c62.xhtml · [C37.offPossible](C37.lean#L6126)
+Checked inline · 62. The best deployment against an entire box · PDF code p. 366 · EPUB c62.xhtml · [C37.offPossible](C37.lean#L6185)
 
 ```lean
 theorem offPossible (xs : List I) (r : OffBox I)
@@ -3681,7 +3701,7 @@ theorem offPossible (xs : List I) (r : OffBox I)
 
 Under the same assumptions prove that every world certificate, for any proposed coin, has budget at least the balancing price.
 
-Checked inline · 62. The best deployment against an entire box · PDF code p. 369 · EPUB c62.xhtml · [C37.offNecessary](C37.lean#L6140)
+Checked inline · 62. The best deployment against an entire box · PDF code p. 367 · EPUB c62.xhtml · [C37.offNecessary](C37.lean#L6199)
 
 ```lean
 theorem offNecessary (xs : List I) (r : OffBox I)
@@ -3696,7 +3716,7 @@ theorem offNecessary (xs : List I) (r : OffBox I)
 
 For an arbitrary box and legal coin prove that a valid world certificate has nonnegative budget.
 
-Checked inline · 62. The best deployment against an entire box · PDF code p. 369 · EPUB c62.xhtml · [C37.offPositiveBudget](C37.lean#L6154)
+Checked inline · 62. The best deployment against an entire box · PDF code p. 367 · EPUB c62.xhtml · [C37.offPositiveBudget](C37.lean#L6213)
 
 ```lean
 theorem offPositiveBudget (xs : List I) (r : OffBox I)
@@ -3709,7 +3729,7 @@ theorem offPositiveBudget (xs : List I) (r : OffBox I)
 
 For every list, box and contrast the returned probability is legal and its budget is valid in every admissible world. Every other legal probability with a valid budget pays at least this budget.
 
-Checked inline · 62. The best deployment against an entire box · PDF code p. 371 · EPUB c62.xhtml · [C37.offMinimax](C37.lean#L6182)
+Checked inline · 62. The best deployment against an entire box · PDF code p. 369 · EPUB c62.xhtml · [C37.offMinimax](C37.lean#L6241)
 
 ```lean
 theorem offMinimax (xs : List I) (r : OffBox I)
@@ -3720,46 +3740,46 @@ theorem offMinimax (xs : List I) (r : OffBox I)
         OffWorlds xs r d a e → m.2 ≤ e
 ```
 
-- Checked inside [C37.offMinimax / p](C37.lean#L6188) · `:= offDominant (offLow xs r d) (offHigh xs r d)`
-- Checked inside [C37.offMinimax / k](C37.lean#L6189) · `:= offPositiveBudget xs r d`
-- Checked inside [C37.offMinimax / hb](C37.lean#L6199) · `: 0 < b`
-- Checked inside [C37.offMinimax / hu](C37.lean#L6200) · `: 0 < u`
-- Checked inside [C37.offMinimax / eq](C37.lean#L6201) · `: offLow xs r d = -b`
-- Checked inside [C37.offMinimax / j](C37.lean#L6202) · `:= offLegal b u (by grind) (by grind) (by grind)`
+- Checked inside [C37.offMinimax / p](C37.lean#L6247) · `:= offDominant (offLow xs r d) (offHigh xs r d)`
+- Checked inside [C37.offMinimax / k](C37.lean#L6248) · `:= offPositiveBudget xs r d`
+- Checked inside [C37.offMinimax / hb](C37.lean#L6258) · `: 0 < b`
+- Checked inside [C37.offMinimax / hu](C37.lean#L6259) · `: 0 < u`
+- Checked inside [C37.offMinimax / eq](C37.lean#L6260) · `: offLow xs r d = -b`
+- Checked inside [C37.offMinimax / j](C37.lean#L6261) · `:= offLegal b u (by grind) (by grind) (by grind)`
 
 ## Lemma 63.1 · A product bounded by a square.
 
 For every rational c, its square is nonnegative and the product of t minus c with t plus c is at most t squared for any rational t.
 
-Checked inline · 63. How much can one measurement buy? · PDF code p. 373 · EPUB c63.xhtml · [C37.offSquare](C37.lean#L6223)
+Checked inline · 63. How much can one measurement buy? · PDF code p. 371 · EPUB c63.xhtml · [C37.offSquare](C37.lean#L6282)
 
 ```lean
 theorem offSquare (c t : Rat) :
     0 ≤ c^2 ∧ (t-c)*(t+c) ≤ t^2
 ```
 
-- Checked inside [C37.offSquare / h](C37.lean#L6225) · `:= offPos [c] (fun i => i)`
+- Checked inside [C37.offSquare / h](C37.lean#L6284) · `:= offPos [c] (fun i => i)`
 
 ## Exercise 63.2 · A crossing window.
 
 When the lower endpoint is strictly negative and the upper strictly positive, show that the balancing price is at most half the radius.
 
-Checked inline · 63. How much can one measurement buy? · PDF code p. 374 · EPUB c63.xhtml · [C37.offHalf](C37.lean#L6235)
+Checked inline · 63. How much can one measurement buy? · PDF code p. 371 · EPUB c63.xhtml · [C37.offHalf](C37.lean#L6294)
 
 ```lean
 theorem offHalf (c t : Rat) (l : c-t < 0) (u : 0 < c+t) :
     offPrice (-(c-t)) (c+t) ≤ t/2
 ```
 
-- Checked inside [C37.offHalf / h](C37.lean#L6237) · `: 0 < -(c-t)+(c+t)`
-- Checked inside [C37.offHalf / p](C37.lean#L6238) · `:= (offBalance _ _ h).2`
-- Checked inside [C37.offHalf / q](C37.lean#L6239) · `:= (offSquare c t).2`
+- Checked inside [C37.offHalf / h](C37.lean#L6296) · `: 0 < -(c-t)+(c+t)`
+- Checked inside [C37.offHalf / p](C37.lean#L6297) · `:= (offBalance _ _ h).2`
+- Checked inside [C37.offHalf / q](C37.lean#L6298) · `:= (offSquare c t).2`
 
 ## Theorem 63.3 · A budget for every center.
 
 For every c and nonnegative t, the probability selected by the window rule is legal, gives a certificate at the returned price and has price at most t divided by two.
 
-Checked inline · 63. How much can one measurement buy? · PDF code p. 375 · EPUB c63.xhtml · [C37.offRadius](C37.lean#L6253)
+Checked inline · 63. How much can one measurement buy? · PDF code p. 372 · EPUB c63.xhtml · [C37.offRadius](C37.lean#L6312)
 
 ```lean
 theorem offRadius (c t : Rat) (ht : 0 ≤ t) :
@@ -3768,31 +3788,31 @@ theorem offRadius (c t : Rat) (ht : 0 ≤ t) :
       m.2 ≤ t/2
 ```
 
-- Checked inside [C37.offRadius / p](C37.lean#L6257) · `:= offDominant (c-t) (c+t)`
-- Checked inside [C37.offRadius / l](C37.lean#L6263) · `: c-t < 0`
-- Checked inside [C37.offRadius / u](C37.lean#L6264) · `: 0 < c+t`
-- Checked inside [C37.offRadius / h](C37.lean#L6265) · `: 0 < -(c-t)+(c+t)`
-- Checked inside [C37.offRadius / k](C37.lean#L6267) · `:= offUpper _ _ (by grind) (by grind) h`
+- Checked inside [C37.offRadius / p](C37.lean#L6316) · `:= offDominant (c-t) (c+t)`
+- Checked inside [C37.offRadius / l](C37.lean#L6322) · `: c-t < 0`
+- Checked inside [C37.offRadius / u](C37.lean#L6323) · `: 0 < c+t`
+- Checked inside [C37.offRadius / h](C37.lean#L6324) · `: 0 < -(c-t)+(c+t)`
+- Checked inside [C37.offRadius / k](C37.lean#L6326) · `:= offUpper _ _ (by grind) (by grind) h`
 
 ## Exercise 63.4 · The most difficult center.
 
 Show that any certificate on the symmetric interval from minus t to t, for nonnegative t, requires budget at least t divided by two. Include zero radius.
 
-Checked inline · 63. How much can one measurement buy? · PDF code p. 376 · EPUB c63.xhtml · [C37.offSymmetric](C37.lean#L6277)
+Checked inline · 63. How much can one measurement buy? · PDF code p. 373 · EPUB c63.xhtml · [C37.offSymmetric](C37.lean#L6336)
 
 ```lean
 theorem offSymmetric (t a e : Rat) (ht : 0 ≤ t)
     (k : OffCert (-t) t a e) : t/2 ≤ e
 ```
 
-- Checked inside [C37.offSymmetric / x](C37.lean#L6279) · `:= (k (-t) Rat.le_refl (by grind)).1`
-- Checked inside [C37.offSymmetric / y](C37.lean#L6280) · `:= (k t (by grind) Rat.le_refl).2`
+- Checked inside [C37.offSymmetric / x](C37.lean#L6338) · `:= (k (-t) Rat.le_refl (by grind)).1`
+- Checked inside [C37.offSymmetric / y](C37.lean#L6339) · `:= (k t (by grind) Rat.le_refl).2`
 
 ## Lemma 64.1 · The remaining window.
 
 For any observed x and unmeasured y in the unit signed interval, with t nonnegative, the gain is between sx minus t and sx plus t.
 
-Checked inline · 64. Inspect a route and then choose · PDF code p. 379 · EPUB c64.xhtml · [C37.offRemaining](C37.lean#L6308)
+Checked inline · 64. Inspect a route and then choose · PDF code p. 376 · EPUB c64.xhtml · [C37.offRemaining](C37.lean#L6367)
 
 ```lean
 theorem offRemaining (s t x y : Rat) (ht : 0 ≤ t)
@@ -3805,7 +3825,7 @@ theorem offRemaining (s t x y : Rat) (ht : 0 ≤ t)
 
 For t nonnegative prove that choosing the window probability after observing x guarantees a common budget t divided by two.
 
-Checked inline · 64. Inspect a route and then choose · PDF code p. 379 · EPUB c64.xhtml · [C37.offAfter](C37.lean#L6321)
+Checked inline · 64. Inspect a route and then choose · PDF code p. 376 · EPUB c64.xhtml · [C37.offAfter](C37.lean#L6380)
 
 ```lean
 theorem offAfter (s t : Rat) (ht : 0 ≤ t) :
@@ -3817,22 +3837,22 @@ theorem offAfter (s t : Rat) (ht : 0 ≤ t) :
 
 Every valid first-coordinate audit has budget at least t divided by two.
 
-Checked inline · 64. Inspect a route and then choose · PDF code p. 380 · EPUB c64.xhtml · [C37.offBefore](C37.lean#L6341)
+Checked inline · 64. Inspect a route and then choose · PDF code p. 377 · EPUB c64.xhtml · [C37.offBefore](C37.lean#L6400)
 
 ```lean
 theorem offBefore (s t : Rat) (rule : Rat → Rat) (e : Rat)
     (h : OffAudit s t rule e) : t/2 ≤ e
 ```
 
-- Checked inside [C37.offBefore / k](C37.lean#L6343) · `:= (h 0 (by grind) (by grind)).2.2`
-- Checked inside [C37.offBefore / p](C37.lean#L6344) · `:= (k (-1) (by grind) (by grind)).1`
-- Checked inside [C37.offBefore / q](C37.lean#L6345) · `:= (k 1 (by grind) (by grind)).2`
+- Checked inside [C37.offBefore / k](C37.lean#L6402) · `:= (h 0 (by grind) (by grind)).2.2`
+- Checked inside [C37.offBefore / p](C37.lean#L6403) · `:= (k (-1) (by grind) (by grind)).1`
+- Checked inside [C37.offBefore / q](C37.lean#L6404) · `:= (k 1 (by grind) (by grind)).2`
 
 ## Exercise 64.4 · What is forced at a neutral observation?
 
 For positive t show that every strategy with budget t divided by two must switch with probability one half after observing zero.
 
-Checked inline · 64. Inspect a route and then choose · PDF code p. 381 · EPUB c64.xhtml · [C37.offNeutral](C37.lean#L6354)
+Checked inline · 64. Inspect a route and then choose · PDF code p. 378 · EPUB c64.xhtml · [C37.offNeutral](C37.lean#L6413)
 
 ```lean
 theorem offNeutral (s t : Rat) (rule : Rat → Rat)
@@ -3840,17 +3860,17 @@ theorem offNeutral (s t : Rat) (rule : Rat → Rat)
     rule 0 = 1/2
 ```
 
-- Checked inside [C37.offNeutral / k](C37.lean#L6357) · `:= (h 0 (by grind) (by grind)).2.2`
-- Checked inside [C37.offNeutral / p](C37.lean#L6358) · `:= (k (-1) (by grind) (by grind)).1`
-- Checked inside [C37.offNeutral / q](C37.lean#L6359) · `:= (k 1 (by grind) (by grind)).2`
-- Checked inside [C37.offNeutral / l](C37.lean#L6360) · `: 1/2 ≤ rule 0`
-- Checked inside [C37.offNeutral / u](C37.lean#L6363) · `: rule 0 ≤ 1/2`
+- Checked inside [C37.offNeutral / k](C37.lean#L6416) · `:= (h 0 (by grind) (by grind)).2.2`
+- Checked inside [C37.offNeutral / p](C37.lean#L6417) · `:= (k (-1) (by grind) (by grind)).1`
+- Checked inside [C37.offNeutral / q](C37.lean#L6418) · `:= (k 1 (by grind) (by grind)).2`
+- Checked inside [C37.offNeutral / l](C37.lean#L6419) · `: 1/2 ≤ rule 0`
+- Checked inside [C37.offNeutral / u](C37.lean#L6422) · `: rule 0 ≤ 1/2`
 
 ## Theorem 65.1 · The optimal single measurement.
 
 For nonnegative s and t the test price is attainable and is at most every budget achievable with one test. It equals half the smaller exposure and is achieved by inspecting a route with larger exposure.
 
-Checked inline · 65. Which uncertainty deserves a measurement? · PDF code p. 384 · EPUB c65.xhtml · [C37.offChoose](C37.lean#L6391)
+Checked inline · 65. Which uncertainty deserves a measurement? · PDF code p. 381 · EPUB c65.xhtml · [C37.offChoose](C37.lean#L6450)
 
 ```lean
 theorem offChoose (s t : Rat) (hs : 0 ≤ s) (ht : 0 ≤ t) :
@@ -3863,7 +3883,7 @@ theorem offChoose (s t : Rat) (hs : 0 ≤ s) (ht : 0 ≤ t) :
 
 Show that a fair coin guarantees half the sum of the two nonnegative exposures as a budget without observing either payoff.
 
-Checked inline · 65. Which uncertainty deserves a measurement? · PDF code p. 385 · EPUB c65.xhtml · [C37.offFairBlind](C37.lean#L6423)
+Checked inline · 65. Which uncertainty deserves a measurement? · PDF code p. 382 · EPUB c65.xhtml · [C37.offFairBlind](C37.lean#L6482)
 
 ```lean
 theorem offFairBlind (s t : Rat) (hs : 0 ≤ s)
@@ -3875,22 +3895,22 @@ theorem offFairBlind (s t : Rat) (hs : 0 ≤ s)
 
 Prove that any blind certificate requires budget at least half the sum of the exposures.
 
-Checked inline · 65. Which uncertainty deserves a measurement? · PDF code p. 386 · EPUB c65.xhtml · [C37.offBlindCost](C37.lean#L6438)
+Checked inline · 65. Which uncertainty deserves a measurement? · PDF code p. 383 · EPUB c65.xhtml · [C37.offBlindCost](C37.lean#L6497)
 
 ```lean
 theorem offBlindCost (s t a e : Rat)
     (h : OffBlind s t a e) : (s+t)/2 ≤ e
 ```
 
-- Checked inside [C37.offBlindCost / k](C37.lean#L6440) · `:= h.2.2`
-- Checked inside [C37.offBlindCost / p](C37.lean#L6441) · `:= (k (-1) (-1) (by grind) (by grind) (by grind) (by grind)).1`
-- Checked inside [C37.offBlindCost / q](C37.lean#L6443) · `:= (k 1 1 (by grind) (by grind) (by grind) (by grind)).2`
+- Checked inside [C37.offBlindCost / k](C37.lean#L6499) · `:= h.2.2`
+- Checked inside [C37.offBlindCost / p](C37.lean#L6500) · `:= (k (-1) (-1) (by grind) (by grind) (by grind) (by grind)).1`
+- Checked inside [C37.offBlindCost / q](C37.lean#L6502) · `:= (k 1 1 (by grind) (by grind) (by grind) (by grind)).2`
 
 ## Corollary 65.4 · The dispatch budget.
 
 At exposures one half and one quarter, a blind fair coin attains the optimal budget three eighths. Measuring the river attains the optimal one-test budget one eighth. Any rule measuring the ring road requires at least one quarter and this is attainable.
 
-Checked inline · 65. Which uncertainty deserves a measurement? · PDF code p. 388 · EPUB c65.xhtml · [C37.offDispatch](C37.lean#L6457)
+Checked inline · 65. Which uncertainty deserves a measurement? · PDF code p. 385 · EPUB c65.xhtml · [C37.offDispatch](C37.lean#L6516)
 
 ```lean
 theorem offDispatch :
@@ -3902,12 +3922,12 @@ theorem offDispatch :
     ∀ f e, OffAudit (1/4) (1/2) f e → 1/4 ≤ e
 ```
 
-- Checked inside [C37.offDispatch / hs](C37.lean#L6464) · `: (0:Rat) ≤ 1/2`
-- Checked inside [C37.offDispatch / ht](C37.lean#L6465) · `: (0:Rat) ≤ 1/4`
-- Checked inside [C37.offDispatch / a](C37.lean#L6466) · `:= offFairBlind _ _ hs ht`
-- Checked inside [C37.offDispatch / b](C37.lean#L6467) · `:= offAfter (1/2) _ ht`
-- Checked inside [C37.offDispatch / c](C37.lean#L6468) · `:= offAfter (1/4) _ hs`
-- Checked inside [C37.offDispatch / z](C37.lean#L6469) · `: ((1:Rat)/2 + 1/4)/2 = 3/8`
-- Checked inside [C37.offDispatch / u](C37.lean#L6470) · `: ((1:Rat)/4)/2 = 1/8`
-- Checked inside [C37.offDispatch / v](C37.lean#L6471) · `: ((1:Rat)/2)/2 = 1/4`
-- Checked inside [C37.offDispatch / j](C37.lean#L6480) · `:= (offChoose _ _ hs ht).2 e h`
+- Checked inside [C37.offDispatch / hs](C37.lean#L6523) · `: (0:Rat) ≤ 1/2`
+- Checked inside [C37.offDispatch / ht](C37.lean#L6524) · `: (0:Rat) ≤ 1/4`
+- Checked inside [C37.offDispatch / a](C37.lean#L6525) · `:= offFairBlind _ _ hs ht`
+- Checked inside [C37.offDispatch / b](C37.lean#L6526) · `:= offAfter (1/2) _ ht`
+- Checked inside [C37.offDispatch / c](C37.lean#L6527) · `:= offAfter (1/4) _ hs`
+- Checked inside [C37.offDispatch / z](C37.lean#L6528) · `: ((1:Rat)/2 + 1/4)/2 = 3/8`
+- Checked inside [C37.offDispatch / u](C37.lean#L6529) · `: ((1:Rat)/4)/2 = 1/8`
+- Checked inside [C37.offDispatch / v](C37.lean#L6530) · `: ((1:Rat)/2)/2 = 1/4`
+- Checked inside [C37.offDispatch / j](C37.lean#L6539) · `:= (offChoose _ _ hs ht).2 e h`

@@ -5,7 +5,7 @@
     "Learning",
     "Policy choice from models, trajectories and incomplete logs"
   ],
-  "type": [18.0, 27.9, 11.3, 19.0],
+  "type": [17.9, 27.3, 11.3, 18.9],
   "drawing": {
     "paths": [
       [
@@ -742,7 +742,7 @@
       ]
     },
     "15": {
-      "caption": "**Figure 15 · A shared branch.** The two models use a common continuation on one branch. On the exceptional branch the successor states can differ.",
+      "caption": "**Figure 15 · A shared branch.** The two models share a reward and successor lottery on one branch. On the exceptional branch the successor states can differ.",
       "labels": [
         [60, 109, "different"],
         [222, 26, "lottery"],
@@ -818,7 +818,7 @@
       ]
     },
     "27": {
-      "caption": "**Figure 27 · Which law reads the advantage?.** The new occupancy weights the advantage of the new policy relative to the old value. The scalar output measures performance change.",
+      "caption": "**Figure 27 · The law that reads the advantage.** The new occupancy weights the advantage of the new policy relative to the old value. The scalar output measures performance change.",
       "labels": [
         [75, 34, "advantage"],
         [75, 108, "occupancy"],

@@ -1,0 +1,75 @@
+C37 • Lean 4.36.0
+Book SHA256 6de2293a0dce1ec6cf6964c5cdf2f9cb51c0c89fcaadf6466fd1b75106433cd6
+Readings.lean  9  90d35598422b75603fb0071142389e6a74a9989b9bb4879abf51f4678a6c8e4a
+Paths.lean  21  019a35f70ebf0f2c9182d8ebc9799e549fa25c2c5e6b97d61f02d20662712410
+Coins.lean  18  969e82ef6e833862b53b5c2878481558d7706c768390d7ccf778402b12a0e328
+Census.lean  20  bdecbce14d505cb674e18dc6b532a1a74420042a54653c69268fff29db4ae596
+
+'C37.Readings.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Readings.addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Readings.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Readings.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Readings.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Readings.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Readings.contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Readings.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Readings.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.overstatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.cap_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.unreachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.price_at_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.four_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.zero_rewards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.two_features' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.passage_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.missing_feature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.revised_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.tickets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.alarm_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.zero_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.one_visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.first_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.replay_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Paths.both_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.score_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.interval_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.two_worlds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.menu_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.nonnegative_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.largest_permitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.positive_shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.crossing_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.grid_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.grid_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.grid_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.grid_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.grid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.grid_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.grid_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Coins.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Census.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Census.no_duplicates' does not depend on any axioms
+'C37.Census.coin_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Census.coin_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Census.intervals' does not depend on any axioms
+'C37.Census.world_tests' does not depend on any axioms
+'C37.Census.crossing' does not depend on any axioms
+'C37.Census.attainable' does not depend on any axioms
+'C37.Census.strict' does not depend on any axioms
+'C37.Census.both_pure' does not depend on any axioms
+'C37.Census.matches_total' does not depend on any axioms
+'C37.Census.tied' does not depend on any axioms
+'C37.Census.largest' does not depend on any axioms
+'C37.Census.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Census.scaled_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Census.scan' depends on axioms: [propext, Quot.sound]
+'C37.Census.best_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Census.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C37.Census.gap_bound' depends on axioms: [propext, Quot.sound]
+'C37.Census.excess_price' depends on axioms: [propext, Classical.choice, Quot.sound]

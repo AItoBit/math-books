@@ -795,12 +795,14 @@ theorem bpThreshold (v : Bool → Rat) :
 /-!
 **Exercise 8.2 · A short maintenance contract.** Compute both values at horizons one and two. Which comparison changes at the second decision horizon?
 
-**Solution.** With continuation zero, production gives the two values 4 and 1. Their difference is 3. Now the test at a slow machine favors repair. The next full-speed value is 8 and the new low-speed value is (4+1)/2 = 5/2. The formal statement records the four entries.
+**Solution.** With continuation zero, production gives the two values 4 and 1. Their difference is 3. Now the test at a slow machine favors repair. The next full-speed value is 8 and the new low-speed value is (4+1)/2 = 5/2. The last shift calls for production. With two shifts left the planner orders a repair. The formal statement checks both instructions as well as all four entries.
 -/
 
 theorem bpTwoShifts :
     bpMachine 1 true = 4 ∧ bpMachine 1 false = 1 ∧
-    bpMachine 2 true = 8 ∧ bpMachine 2 false = 5/2 := by
+    bpMachine 2 true = 8 ∧ bpMachine 2 false = 5/2 ∧
+    (bpGreedy bpPlant (fun _ => 0)).act 0 false = false ∧
+    (bpGreedy bpPlant (fun _ => 0)).act 1 false = true := by
   have a := bpThreshold (fun _ => 0)
   have b := bpThreshold (bpMachine 1)
   change bpMachine 1 true = 4+0 ∧
@@ -808,6 +810,21 @@ theorem bpTwoShifts :
       (if (0:Rat)-0 ≤ 2 then 1+0 else (0+0)/2) at a
   change bpMachine 2 true = 4+bpMachine 1 true ∧
     bpMachine 2 false = _ at b
+  have pick (v : Bool → Rat) :
+      bpPick (bpQ bpPlant v false) (bpPlant.menu false) =
+        (if v true-v false ≤ 2 then false else true) := by
+    simp only [bpPick, bpQ, bpPlant, bpMean,
+      Bool.false_eq_true, ↓reduceIte]
+    grind [bpMean]
+  have first := pick (bpMachine 0)
+  have second := pick (bpMachine 1)
+  change _ = (if (0 : Rat)-0 ≤ 2 then false else true) at first
+  change _ ∧ _ ∧ _ ∧ _ ∧
+    bpPick (bpQ bpPlant (bpMachine 0) false)
+      (bpPlant.menu false) = false ∧
+    bpPick (bpQ bpPlant (bpMachine 1) false)
+      (bpPlant.menu false) = true
+  rw [first, second]
   grind
 
 /-!
@@ -1567,7 +1584,7 @@ theorem bpDeploy (M N : bpWorld S A)
 
 The simulator and the plant agree on mean immediate rewards. Each offers the same menu. There is a probability p at each decision of using a part of the transition law on which their next states may differ. A tempting error estimate charges for every possible mismatch separately, even after the two trajectories have already parted company. Can we give a sharp bound that keeps the common part of the draw in the calculation?
 
-**Figure 15 · A shared branch.** The two models use a common continuation on one branch. On the exceptional branch the successor states can differ.
+**Figure 15 · A shared branch.** The two models share a reward and successor lottery on one branch. On the exceptional branch the successor states can differ.
 
 ## A shared component of the transition
 
@@ -1825,6 +1842,18 @@ theorem dpShift {L : DpRead S} (l : DpLaw L)
 
 
 /-!
+## Recovering the probabilities from a reader
+
+Suppose the transition law is hidden inside a program. We may submit any rational table and ask for its reading. Is there a probability vector that would give exactly the same answers? Assume we have a list J containing every state exactly once. A reader obeys the four rules of a law if and only if there are nonnegative rational weights w(i) with sum one over J such that every table f has reading
+
+L(f) = ∑ over i in J of w(i)f(i).
+
+To recover the weights, submit the table that pays one at i and zero everywhere else. Call this table hᵢ and set w(i) = L(hᵢ). The zero table lies below hᵢ, so monotonicity and the constant rule give w(i) ≥ 0.
+
+Now hide the entries of f outside a sublist by setting them to zero. An empty list leaves the zero table, whose reading is zero. When a new state i is added to the list, the table gains exactly f(i)hᵢ. The absence of repetitions matters here. A second copy of i would charge for an entry already restored. By additivity and scaling the reading changes by the signed amount f(i)w(i). Induction gives the weighted sum on the sublist. On the entire list no entry is hidden. This proves the formula. Applying it to the table of ones shows that the recovered weights sum to one.
+
+Conversely, form the indicated sum with any such weights. A constant comes out unchanged because the weights sum to one. Distributing over addition and pulling out a rational multiplier give both linearity rules. Finally, multiplying each pointwise comparison by its nonnegative weight and adding proves order preservation.
+
 # 17. The largest discrepancy
 
 Suppose two engineers submit incompatible value tables. At each state the first engineer can justify the discrepancy by pointing to the discrepancies expected one trip later, discounted by d. Could both tables pass this test in both directions? Following the successive destinations one at a time can be frustrating. Some trips form cycles. A peak argument lets us examine the state where the defense is hardest to sustain.
@@ -2860,7 +2889,7 @@ theorem dpReturn (a : DpEval M p v) (o : DpOcc M p μ D) :
 
 Suppose a candidate policy q moves work toward depots where it appears especially effective. A report summarizes the gain by reading the candidate advantages under the old visitation frequencies. The report uses a sensible baseline. Has it used the right occupancy?
 
-**Figure 27 · Which law reads the advantage?.** The new occupancy weights the advantage of the new policy relative to the old value. The scalar output measures performance change.
+**Figure 27 · The law that reads the advantage.** The new occupancy weights the advantage of the new policy relative to the old value. The scalar output measures performance change.
 
 ## The cost of an arbitrary reference table
 
@@ -3969,26 +3998,36 @@ def tdAlarm (t z : Rat) : Rat :=
 /-!
 **Theorem 37.3 · A finite tail bound.** The alarm probability multiplied by the threshold is at most d squared plus the energy. The bound holds for every rational threshold and gives an upper bound on probability by division when the threshold is positive.
 
-**Proof.** At a leaf the alarm costs either t, which the square covers by definition, or zero, which every square covers. The latter nonnegativity follows by multiplying two copies of the magnitude. Each internal node averages its two branch bounds. The cross terms between the shift and the current weight cancel as in the moment calculation. Induct back to the root.
+**Proof.** At a leaf the alarm costs either t, which the square covers by definition, or zero, which every square covers. The latter nonnegativity follows by multiplying two copies of the magnitude. Each internal node averages its two branch bounds. The cross terms between the shift and the current weight cancel as in the moment calculation. Induct back to the root. For a positive threshold, dividing both sides by it preserves the order.
 -/
 
 theorem tdTail (d t : Rat) (ws : List Rat) :
-    t * tdSigns d ws (tdAlarm t) ≤ d*d + tdEnergy ws := by
-  induction ws generalizing d with
-  | nil =>
-    rw [tdSigns,tdEnergy,tdAlarm]
-    have u : 0 ≤ d*d := by
-      rcases (Rat.le_total : 0 ≤ d ∨ d ≤ 0) with h|h
-      · exact Rat.mul_nonneg h h
-      · have k : 0 ≤ -d := by grind
-        have r := Rat.mul_nonneg k k
-        grind
-    split <;> grind
-  | cons w ws ih =>
-    rw [tdSigns,tdEnergy]
-    have p := ih (d+w)
-    have q := ih (d-w)
-    grind
+    t * tdSigns d ws (tdAlarm t) ≤ d*d + tdEnergy ws ∧
+    (0 < t → tdSigns d ws (tdAlarm t) ≤
+      (d*d + tdEnergy ws)/t) := by
+  have prod : t * tdSigns d ws (tdAlarm t) ≤
+      d*d + tdEnergy ws := by
+    induction ws generalizing d with
+    | nil =>
+      rw [tdSigns,tdEnergy,tdAlarm]
+      have u : 0 ≤ d*d := by
+        rcases (Rat.le_total : 0 ≤ d ∨ d ≤ 0) with h|h
+        · exact Rat.mul_nonneg h h
+        · have k : 0 ≤ -d := by grind
+          have r := Rat.mul_nonneg k k
+          grind
+      split <;> grind
+    | cons w ws ih =>
+      rw [tdSigns,tdEnergy]
+      have p := ih (d+w)
+      have q := ih (d-w)
+      grind
+  refine ⟨prod, ?_⟩
+  intro ht
+  apply Rat.le_of_mul_le_mul_left _ ht
+  rw [Rat.mul_comm t ((d*d + tdEnergy ws)/t),
+    Rat.div_mul_cancel (show t ≠ 0 by grind)]
+  exact prod
 
 /-!
 ## Checking the boundary by enumeration
@@ -5190,7 +5229,7 @@ def offLost (b w : I → Rat) (c : Rat) (i : I) :=
   b i * (w i - offCap w c i)
 
 /-!
-**Lemma 50.1 · A ceiling and its slack.** A capped weight is at most both the original weight and the ceiling. The discarded mass is nonnegative at each cell of nonnegative behavior mass.
+**Lemma 50.1 · A ceiling and its slack.** At each cell of nonnegative behavior mass, a capped weight is at most both the original weight and the ceiling, and the discarded mass is nonnegative.
 
 **Proof.** Check the two branches of the cap. In either branch subtracting the capped weight from the original gives a nonnegative slack. Multiply by the behavior mass.
 -/
@@ -6016,8 +6055,28 @@ theorem offUpper (d u : Rat) (hd : 0 ≤ d) (hu : 0 ≤ u)
 -/
 
 theorem offAdversary (d u a : Rat) :
-    u*(-a*(-d)) + d*((1-a)*u) = d*u := by
-  grind
+    u*(-a*(-d)) + d*((1-a)*u) = d*u ∧
+    (0 < d → 0 < u →
+      0 < u/(d+u) ∧ 0 < d/(d+u) ∧
+      u/(d+u) + d/(d+u) = 1 ∧
+      (d < u ↔ d/(d+u) < u/(d+u)) ∧
+      u/(d+u)*(-a*(-d)) + d/(d+u)*((1-a)*u) = offPrice d u) := by
+  refine ⟨by grind, ?_⟩
+  intro hd hu
+  have h : 0 < d+u := by grind
+  have p : u/(d+u)*(d+u) = u := Rat.div_mul_cancel (by grind)
+  have q : d/(d+u)*(d+u) = d := Rat.div_mul_cancel (by grind)
+  have r := (offBalance d u h).2
+  have clear (x y : Rat) (e : x*(d+u) = y*(d+u)) : x = y := by
+    have f := Rat.le_of_mul_le_mul_right (a := x) (b := y)
+      (by rw [e]; exact Rat.le_refl) h
+    have g := Rat.le_of_mul_le_mul_right (a := y) (b := x)
+      (by rw [e]; exact Rat.le_refl) h
+    grind
+  refine ⟨(Rat.lt_div_iff h).2 (by grind),
+    (Rat.lt_div_iff h).2 (by grind), clear _ _ (by grind),
+    ?_, clear _ _ (by grind)⟩
+  rw [← Rat.mul_lt_mul_right h (a := d/(d+u)) (b := u/(d+u)), q, p]
 
 /-!
 # 61. A minimax theorem for switching
@@ -6039,7 +6098,7 @@ theorem offLower (d u a e : Rat)
   have q := (t u (by grind) Rat.le_refl).2
   have f := Rat.mul_le_mul_of_nonneg_left p hu
   have g := Rat.mul_le_mul_of_nonneg_left q hd
-  have v := offAdversary d u a
+  have v := (offAdversary d u a).1
   have w := (offBalance d u h).2
   apply Rat.le_of_mul_le_mul_left _ h
   grind
@@ -6513,9 +6572,33 @@ Separate the 64 intervals whose lower endpoint is negative and upper endpoint po
 
 The measurement experiment tests the last dispatch example on the same signed grid. It reports a worst budget of three eighths with no observation, one eighth after observing the river and one quarter after observing the ring road. Inspect the neutral observation where a lower bound is witnessed. What happens if the uncertainty set excludes that observation? Compare excluding a narrow strip around zero with imposing a linear relation between the two returns. Both constraints change the possible witnesses.
 
+## A certificate for a restricted coin
+
+The interval calculation suggests a practical question. A deployment service may expose only a short menu of probabilities. Its smallest probability might be positive and its largest below one. A dispatcher who can try only those settings would like a recommendation and an explanation that remains valid even for gains between the values in the test file.
+
+Let l and u be the least and greatest possible gains, each attained in some world. For any permitted probability a write the two bills
+
+−al,       (1−a)u.
+
+Retain the larger of the two. To justify this rule, take an arbitrary feasible gain z. The loss against continuing the old policy is −az. It is largest at l. The loss against adopting the new policy is (1−a)z. It is largest at u. Each bill can be collected in its corresponding world, so their maximum is the exact cost against the better policy. Those same two worlds test every setting in the menu.
+
+Start at the right end of the menu. Scan toward the left, replacing the incumbent whenever the new maximum is no larger. After the first entry the incumbent belongs to the inspected list and costs at most every entry in it. At the next entry either the old incumbent retains these properties or the new one inherits them by transitivity. At termination the chosen setting and the two endpoint worlds give a certificate. The reviewer needs only the menu and evidence that the two bounds are valid and attained. No list of interior worlds is needed.
+
+If l is positive, the second bill dominates. The largest permitted probability minimizes it. Its cost can be strictly positive even though the new policy improves on the old one everywhere. Here uncertainty about the sign has disappeared. The restriction on the deployment service is what prevents the operator from taking the entire gain.
+
+## Why the grid misses the balancing coin
+
+Return to the interval from −1 to 7/8. The two bills are a and (1−a)7/8. Equality gives a = 7/15. On the menu of sixteenths every entry is either at most 7/16 or at least 8/16. In the first group the second bill is at least 63/128. In the second group the first bill is at least 1/2. At 7/16 the first bill is 56/128 and the second is 63/128. This proves optimality among all seventeen settings and gives the excess 63/128−7/15 = 49/1920.
+
+The exact census avoids a tolerance for comparing fractions. Number the gain grid from zero through sixteen. A pair i ≤ j stands for the interval with endpoints (i−8)/8 and (j−8)/8. Let d be the positive part of 8−i and u the positive part of j−8. At setting k/16, measure loss in units of 1/128. The larger bill in these units is the maximum of dk and u(16−k). Clipping negative bills to zero leaves this maximum unchanged since one bill is always nonnegative.
+
+When d+u is positive, the unrestricted price in those units is 16du/(d+u). This also handles one-sided intervals because one factor in the numerator vanishes. For each setting multiply its integer score by d+u and compare with 16du. On the singleton interval at zero every setting is optimal and both sides vanish. Enumerating the endpoint pairs by increasing right endpoint and then increasing left endpoint counts each interval once. The Lean companion checks the counts and the largest excess by integer arithmetic. The Python experiment takes the longer route through every intermediate gain as a separate check.
+
+A useful stress test changes the grid of gains but leaves the menu fixed. Which of the two verification procedures still has a running time independent of the number of possible worlds inside each interval? What extra work appears if one can bound an endpoint without knowing whether a feasible world attains it?
+
 ## Questions for a research project
 
-**A restricted coin.** Suppose a regulator permits a finite set of deployment probabilities. Design a procedure that returns the best permitted coin and a pair of return tables proving optimality. Allow the permitted set to omit both zero and one. State what happens if the entire gain interval is positive. How would you make the loss certificate independent of the number of grid worlds in the experiment?
+**Designing the menu.** Suppose the regulator may offer only three settings. The menu must be chosen before the unknown interval is announced. Which menu minimizes the largest excess over the unrestricted price on the signed grid? Try to prove a lower bound using a small selection of intervals, then compare your menu with one chosen for a continuous family of intervals.
 
 **A shared parameter.** Let each route return be affine in the same vector of unknown weather parameters. The rules may still be compared on a common world. Which part of the sign-corner construction fails, and what optimization problem should replace it? Design a witness small enough to send to an independent verifier. Compare the size of that witness with the number of routes.
 
@@ -6527,11 +6610,11 @@ The measurement experiment tests the last dispatch example on the same signed gr
 
 The readings below concern wider or different models. Treat each as a request to compare assumptions. None of their external results is a hidden premise of a checked declaration.
 
-For the finite clock and the discounted equation, begin with Richard Bellman's [A Markovian Decision Process](https://iumj.org/article/1116/). Write a translation dictionary from a transition law to a reader of tables. Separate the existence of a policy evaluation from an inequality that holds whenever an evaluation is supplied.
+For the finite clock and the discounted equation, begin with Richard Bellman's [A Markovian Decision Process](https://doi.org/10.1512/iumj.1957.6.56038). Write a translation dictionary from a transition law to a reader of tables. Separate the existence of a policy evaluation from an inequality that holds whenever an evaluation is supplied.
 
 After Chapter 28 read Schulman and collaborators on [trust region policy optimization](https://proceedings.mlr.press/v37/schulman15.html). Distinguish the change of occupancy in the performance identity from a local comparison used to select a step. In the trap model calculate which states receive weight under each reading before attempting to tune the size of an update.
 
-For temporal differences consult Sutton's [Learning to Predict by the Methods of Temporal Differences](https://doi.org/10.1007/BF00115009) and Watkins and Dayan's [Q-learning](https://www.gatsby.ucl.ac.uk/~dayan/papers/wd92.html). Mark the places where a convergence argument needs assumptions about sampling across time. Compare those with the explicit finite records in Chapters 39–45. The deterministic residual tolerance in this volume may be large even when a stochastic approximation method is effective.
+For temporal differences consult Sutton's [Learning to Predict by the Methods of Temporal Differences](https://jmvidal.cse.sc.edu/library/sutton88a.pdf) and Watkins and Dayan's [Q-learning](https://www.gatsby.ucl.ac.uk/~dayan/papers/wd92.html). Mark the places where a convergence argument needs assumptions about sampling across time. Compare those with the explicit finite records in Chapters 39–45. The deterministic residual tolerance in this volume may be large even when a stochastic approximation method is effective.
 
 Compare the payment example with Wang, Agarwal and Dudík on [off-policy evaluation in contextual bandits](https://proceedings.mlr.press/v70/wang17a.html). Which properties of the logging law are given to an estimator? Then read Jiang and Li on [doubly robust evaluation in reinforcement learning](https://proceedings.mlr.press/v48/jiang16.html). Compare a correction at each step with one correction paid at the end of an episode. Identify what must be estimated to use the method when a target population average cannot be read directly.
 

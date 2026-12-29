@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import guide
+import companion
 
 
 def require(test, why):
@@ -82,3 +84,7 @@ else:
     require(report == json.loads((here/"coverage.json").read_text(encoding="utf-8")),
             "Proof map changed")
 print("C37: 260 statements, 260 arguments, 260 audited declarations, 130 solved exercises.")
+
+supplement = companion.audit()
+guide.render(rows, supplement)
+print("Verified guide for", len(rows) + len(supplement), "declarations.")

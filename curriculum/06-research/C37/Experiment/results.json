@@ -1,0 +1,631 @@
+{
+  "repair": [
+    {
+      "shifts": 0,
+      "fast": "0",
+      "slow": "0",
+      "slow_action": null
+    },
+    {
+      "shifts": 1,
+      "fast": "4",
+      "slow": "1",
+      "slow_action": "produce",
+      "production_score": "1",
+      "repair_score": "0"
+    },
+    {
+      "shifts": 2,
+      "fast": "8",
+      "slow": "5/2",
+      "slow_action": "repair",
+      "production_score": "2",
+      "repair_score": "5/2"
+    },
+    {
+      "shifts": 3,
+      "fast": "12",
+      "slow": "21/4",
+      "slow_action": "repair",
+      "production_score": "7/2",
+      "repair_score": "21/4"
+    },
+    {
+      "shifts": 4,
+      "fast": "16",
+      "slow": "69/8",
+      "slow_action": "repair",
+      "production_score": "25/4",
+      "repair_score": "69/8"
+    },
+    {
+      "shifts": 5,
+      "fast": "20",
+      "slow": "197/16",
+      "slow_action": "repair",
+      "production_score": "77/8",
+      "repair_score": "197/16"
+    },
+    {
+      "shifts": 6,
+      "fast": "24",
+      "slow": "517/32",
+      "slow_action": "repair",
+      "production_score": "213/16",
+      "repair_score": "517/32"
+    },
+    {
+      "shifts": 7,
+      "fast": "28",
+      "slow": "1285/64",
+      "slow_action": "repair",
+      "production_score": "549/32",
+      "repair_score": "1285/64"
+    },
+    {
+      "shifts": 8,
+      "fast": "32",
+      "slow": "3077/128",
+      "slow_action": "repair",
+      "production_score": "1349/64",
+      "repair_score": "3077/128"
+    },
+    {
+      "shifts": 9,
+      "fast": "36",
+      "slow": "7173/256",
+      "slow_action": "repair",
+      "production_score": "3205/128",
+      "repair_score": "7173/256"
+    },
+    {
+      "shifts": 10,
+      "fast": "40",
+      "slow": "16389/512",
+      "slow_action": "repair",
+      "production_score": "7429/256",
+      "repair_score": "16389/512"
+    }
+  ],
+  "trap": [
+    {
+      "trap_chance": "0",
+      "charge": "16",
+      "incumbent_value": "0",
+      "past_weighted_advantage": "2",
+      "visits_H": "2",
+      "surrogate_excess": "0",
+      "visits_T": "0",
+      "deployed_H": "2",
+      "deployed_T": "-32"
+    },
+    {
+      "trap_chance": "1/8",
+      "charge": "16",
+      "incumbent_value": "0",
+      "past_weighted_advantage": "2",
+      "visits_H": "16/9",
+      "surrogate_excess": "34/9",
+      "visits_T": "2/9",
+      "deployed_H": "-16/9",
+      "deployed_T": "-32"
+    },
+    {
+      "trap_chance": "1/4",
+      "charge": "16",
+      "incumbent_value": "0",
+      "past_weighted_advantage": "2",
+      "visits_H": "8/5",
+      "surrogate_excess": "34/5",
+      "visits_T": "2/5",
+      "deployed_H": "-24/5",
+      "deployed_T": "-32"
+    },
+    {
+      "trap_chance": "3/8",
+      "charge": "16",
+      "incumbent_value": "0",
+      "past_weighted_advantage": "2",
+      "visits_H": "16/11",
+      "surrogate_excess": "102/11",
+      "visits_T": "6/11",
+      "deployed_H": "-80/11",
+      "deployed_T": "-32"
+    },
+    {
+      "trap_chance": "1/2",
+      "charge": "16",
+      "incumbent_value": "0",
+      "past_weighted_advantage": "2",
+      "visits_H": "4/3",
+      "surrogate_excess": "34/3",
+      "visits_T": "2/3",
+      "deployed_H": "-28/3",
+      "deployed_T": "-32"
+    },
+    {
+      "trap_chance": "5/8",
+      "charge": "16",
+      "incumbent_value": "0",
+      "past_weighted_advantage": "2",
+      "visits_H": "16/13",
+      "surrogate_excess": "170/13",
+      "visits_T": "10/13",
+      "deployed_H": "-144/13",
+      "deployed_T": "-32"
+    },
+    {
+      "trap_chance": "3/4",
+      "charge": "16",
+      "incumbent_value": "0",
+      "past_weighted_advantage": "2",
+      "visits_H": "8/7",
+      "surrogate_excess": "102/7",
+      "visits_T": "6/7",
+      "deployed_H": "-88/7",
+      "deployed_T": "-32"
+    },
+    {
+      "trap_chance": "7/8",
+      "charge": "16",
+      "incumbent_value": "0",
+      "past_weighted_advantage": "2",
+      "visits_H": "16/15",
+      "surrogate_excess": "238/15",
+      "visits_T": "14/15",
+      "deployed_H": "-208/15",
+      "deployed_T": "-32"
+    },
+    {
+      "trap_chance": "1",
+      "charge": "16",
+      "incumbent_value": "0",
+      "past_weighted_advantage": "2",
+      "visits_H": "1",
+      "surrogate_excess": "17",
+      "visits_T": "1",
+      "deployed_H": "-15",
+      "deployed_T": "-32"
+    }
+  ],
+  "scaled_traps": [
+    {
+      "budget": "0",
+      "trap_chance": "1/8",
+      "charge": "8",
+      "incumbent_value": "0",
+      "past_weighted_advantage": "2",
+      "visits_H": "16/9",
+      "surrogate_excess": "2",
+      "visits_T": "2/9",
+      "deployed_H": "0",
+      "deployed_T": "-16"
+    },
+    {
+      "budget": "1",
+      "trap_chance": "1/8",
+      "charge": "25/2",
+      "incumbent_value": "0",
+      "past_weighted_advantage": "2",
+      "visits_H": "16/9",
+      "surrogate_excess": "3",
+      "visits_T": "2/9",
+      "deployed_H": "-1",
+      "deployed_T": "-25"
+    },
+    {
+      "budget": "16/9",
+      "trap_chance": "1/8",
+      "charge": "16",
+      "incumbent_value": "0",
+      "past_weighted_advantage": "2",
+      "visits_H": "16/9",
+      "surrogate_excess": "34/9",
+      "visits_T": "2/9",
+      "deployed_H": "-16/9",
+      "deployed_T": "-32"
+    },
+    {
+      "budget": "50",
+      "trap_chance": "1/8",
+      "charge": "233",
+      "incumbent_value": "0",
+      "past_weighted_advantage": "2",
+      "visits_H": "16/9",
+      "surrogate_excess": "52",
+      "visits_T": "2/9",
+      "deployed_H": "-50",
+      "deployed_T": "-466"
+    }
+  ],
+  "passage": {
+    "predictions": [
+      "2",
+      "4",
+      "8"
+    ],
+    "rewards": [
+      "1",
+      "-2"
+    ],
+    "targets": [
+      "5/2",
+      "2"
+    ],
+    "errors": [
+      "1",
+      "-2"
+    ],
+    "traces": [
+      "1",
+      "5/4"
+    ],
+    "forward": "-3/2",
+    "backward": "-3/2"
+  },
+  "selection": {
+    "tickets": [
+      [
+        "5",
+        "1"
+      ],
+      [
+        "1",
+        "5"
+      ]
+    ],
+    "action_means": [
+      "3",
+      "3"
+    ],
+    "chosen": [
+      0,
+      1
+    ],
+    "same_ticket_mean": "5",
+    "fresh_ticket_mean": "3"
+  },
+  "replay": [
+    {
+      "blocks": 0,
+      "scores": [
+        "6",
+        "6"
+      ],
+      "radius": "6"
+    },
+    {
+      "blocks": 1,
+      "scores": [
+        "5",
+        "5"
+      ],
+      "radius": "5"
+    },
+    {
+      "blocks": 2,
+      "scores": [
+        "17/4",
+        "17/4"
+      ],
+      "radius": "17/4"
+    },
+    {
+      "blocks": 3,
+      "scores": [
+        "59/16",
+        "59/16"
+      ],
+      "radius": "59/16"
+    },
+    {
+      "blocks": 4,
+      "scores": [
+        "209/64",
+        "209/64"
+      ],
+      "radius": "209/64"
+    },
+    {
+      "blocks": 5,
+      "scores": [
+        "755/256",
+        "755/256"
+      ],
+      "radius": "755/256"
+    },
+    {
+      "blocks": 6,
+      "scores": [
+        "2777/1024",
+        "2777/1024"
+      ],
+      "radius": "2777/1024"
+    },
+    {
+      "blocks": 7,
+      "scores": [
+        "10379/4096",
+        "10379/4096"
+      ],
+      "radius": "10379/4096"
+    },
+    {
+      "blocks": 8,
+      "scores": [
+        "39329/16384",
+        "39329/16384"
+      ],
+      "radius": "39329/16384"
+    },
+    {
+      "blocks": 9,
+      "scores": [
+        "150755/65536",
+        "150755/65536"
+      ],
+      "radius": "150755/65536"
+    },
+    {
+      "blocks": 10,
+      "scores": [
+        "583337/262144",
+        "583337/262144"
+      ],
+      "radius": "583337/262144"
+    }
+  ],
+  "tie": {
+    "radius": "1/2",
+    "reference": [
+      "1",
+      "0"
+    ],
+    "learned": [
+      "1/2",
+      "1/2"
+    ],
+    "action": 1,
+    "loss": "1"
+  },
+  "rare": [
+    {
+      "success_payment": 1,
+      "mean": "1/8",
+      "squared_error_risk": "7/8"
+    },
+    {
+      "success_payment": 2,
+      "mean": "1/4",
+      "squared_error_risk": "1"
+    },
+    {
+      "success_payment": 8,
+      "mean": "1",
+      "squared_error_risk": "7"
+    }
+  ],
+  "river": {
+    "worlds": [
+      {
+        "river": "0",
+        "old": "0",
+        "new": "1/2",
+        "gain": "1/2"
+      },
+      {
+        "river": "1",
+        "old": "1/2",
+        "new": "1",
+        "gain": "1/2"
+      }
+    ],
+    "comparing_different_worlds": "0"
+  },
+  "coin_grid": {
+    "intervals": 153,
+    "grid_coin_tests": 2601,
+    "grid_coin_world_tests": 16473,
+    "crossing_intervals": 64,
+    "exact_matches_by_grid_coins": 121,
+    "crossings_with_optimal_grid_coin": 16,
+    "intervals_with_multiple_best_grid_coins": 1,
+    "improvements_over_both_pure_rules": 64,
+    "improvements_over_best_grid_coin": 48,
+    "largest_grid_gap": {
+      "lower": "-1",
+      "upper": "7/8",
+      "coin": "7/15",
+      "price": "7/15",
+      "best_grid_price": "63/128",
+      "gap": "49/1920"
+    }
+  },
+  "audits": {
+    "no_audit": "3/8",
+    "inspect_x": {
+      "observed_coefficient": "1/2",
+      "hidden_coefficient": "1/4",
+      "peak": "1/8",
+      "decisions": [
+        {
+          "observed": "-1",
+          "coin": "0",
+          "worst_loss": "0"
+        },
+        {
+          "observed": "-7/8",
+          "coin": "0",
+          "worst_loss": "0"
+        },
+        {
+          "observed": "-3/4",
+          "coin": "0",
+          "worst_loss": "0"
+        },
+        {
+          "observed": "-5/8",
+          "coin": "0",
+          "worst_loss": "0"
+        },
+        {
+          "observed": "-1/2",
+          "coin": "0",
+          "worst_loss": "0"
+        },
+        {
+          "observed": "-3/8",
+          "coin": "1/8",
+          "worst_loss": "7/128"
+        },
+        {
+          "observed": "-1/4",
+          "coin": "1/4",
+          "worst_loss": "3/32"
+        },
+        {
+          "observed": "-1/8",
+          "coin": "3/8",
+          "worst_loss": "15/128"
+        },
+        {
+          "observed": "0",
+          "coin": "1/2",
+          "worst_loss": "1/8"
+        },
+        {
+          "observed": "1/8",
+          "coin": "5/8",
+          "worst_loss": "15/128"
+        },
+        {
+          "observed": "1/4",
+          "coin": "3/4",
+          "worst_loss": "3/32"
+        },
+        {
+          "observed": "3/8",
+          "coin": "7/8",
+          "worst_loss": "7/128"
+        },
+        {
+          "observed": "1/2",
+          "coin": "1",
+          "worst_loss": "0"
+        },
+        {
+          "observed": "5/8",
+          "coin": "1",
+          "worst_loss": "0"
+        },
+        {
+          "observed": "3/4",
+          "coin": "1",
+          "worst_loss": "0"
+        },
+        {
+          "observed": "7/8",
+          "coin": "1",
+          "worst_loss": "0"
+        },
+        {
+          "observed": "1",
+          "coin": "1",
+          "worst_loss": "0"
+        }
+      ]
+    },
+    "inspect_y": {
+      "observed_coefficient": "1/4",
+      "hidden_coefficient": "1/2",
+      "peak": "1/4",
+      "decisions": [
+        {
+          "observed": "-1",
+          "coin": "1/4",
+          "worst_loss": "3/16"
+        },
+        {
+          "observed": "-7/8",
+          "coin": "9/32",
+          "worst_loss": "207/1024"
+        },
+        {
+          "observed": "-3/4",
+          "coin": "5/16",
+          "worst_loss": "55/256"
+        },
+        {
+          "observed": "-5/8",
+          "coin": "11/32",
+          "worst_loss": "231/1024"
+        },
+        {
+          "observed": "-1/2",
+          "coin": "3/8",
+          "worst_loss": "15/64"
+        },
+        {
+          "observed": "-3/8",
+          "coin": "13/32",
+          "worst_loss": "247/1024"
+        },
+        {
+          "observed": "-1/4",
+          "coin": "7/16",
+          "worst_loss": "63/256"
+        },
+        {
+          "observed": "-1/8",
+          "coin": "15/32",
+          "worst_loss": "255/1024"
+        },
+        {
+          "observed": "0",
+          "coin": "1/2",
+          "worst_loss": "1/4"
+        },
+        {
+          "observed": "1/8",
+          "coin": "17/32",
+          "worst_loss": "255/1024"
+        },
+        {
+          "observed": "1/4",
+          "coin": "9/16",
+          "worst_loss": "63/256"
+        },
+        {
+          "observed": "3/8",
+          "coin": "19/32",
+          "worst_loss": "247/1024"
+        },
+        {
+          "observed": "1/2",
+          "coin": "5/8",
+          "worst_loss": "15/64"
+        },
+        {
+          "observed": "5/8",
+          "coin": "21/32",
+          "worst_loss": "231/1024"
+        },
+        {
+          "observed": "3/4",
+          "coin": "11/16",
+          "worst_loss": "55/256"
+        },
+        {
+          "observed": "7/8",
+          "coin": "23/32",
+          "worst_loss": "207/1024"
+        },
+        {
+          "observed": "1",
+          "coin": "3/4",
+          "worst_loss": "3/16"
+        }
+      ]
+    }
+  }
+}

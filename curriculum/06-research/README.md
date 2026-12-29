@@ -6,7 +6,7 @@
 
 [A22–A26 · drafts and proof coverage](A22-A26-progress.md)
 
-The catalogue lists 137 subjects in reading order. 17 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. English working copies are linked below as they become available. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -126,7 +126,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C34 | Mechanism Design | 400 | — | — | — | — | — |
 | C35 | Model Uncertainty and Rough Volatility | 400 | — | — | — | — | — |
 | C36 | Mathematics of Evolution | 400 | — | — | — | — | — |
-| C37 | Reinforcement Learning | 400 | — | — | — | — | — |
+| C37 | [Reinforcement Learning](C37/) | 400 | 400 | [PDF](C37/C37.pdf) | [EPUB](C37/C37.epub) | [Lean 4](C37/C37.lean) | [260](C37/axioms.txt) |
 | C38 | Quantum Computation | 450 | — | — | — | — | — |
 | C39 | Quantum Many-Body Systems | 450 | — | — | — | — | — |
 | C40 | Black Hole Stability | 450 | — | — | — | — | — |

@@ -1,0 +1,3894 @@
+{
+  "source_sha256": "1af00f60e6e9f917815b375c80a9eb37cb3048b336e18909a2b04a4d08c2880c",
+  "lean": "4.36.0",
+  "results": [
+    {
+      "result": "1.1",
+      "kind": "Lemma",
+      "title": "The price of a sure payment.",
+      "statement": "A constant observation c has mean c under every lottery.",
+      "statement_line": 84,
+      "argument_line": 86,
+      "theorem_line": 89,
+      "declaration": "C37.bpConst",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "1.2",
+      "kind": "Exercise",
+      "title": "The order of the draws.",
+      "statement": "Offer 9 with probability one third. On the remaining branch toss a fair coin for 3 or −6. Calculate the mean payment, using the identity function to read the payment at each leaf.",
+      "statement_line": 98,
+      "argument_line": 100,
+      "theorem_line": 103,
+      "declaration": "C37.bpNested",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "1.3",
+      "kind": "Proposition",
+      "title": "Order of means.",
+      "statement": "If f(x) ≤ g(x) at all leaves of a lottery, the mean of f is at most the mean of g.",
+      "statement_line": 116,
+      "argument_line": 118,
+      "theorem_line": 121,
+      "declaration": "C37.bpMeanLe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "1.4",
+      "kind": "Exercise",
+      "title": "An invisible branch.",
+      "statement": "Find a rational lottery with mean zero for the identity observation in which the test that every leaf equals zero fails.",
+      "statement_line": 135,
+      "argument_line": 137,
+      "theorem_line": 140,
+      "declaration": "C37.bpInvisible",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "2.1",
+      "kind": "Theorem",
+      "title": "Two accounts.",
+      "statement": "For any f and g on a common output type, rational a and b and lottery d, the mean of af+bg is a times the mean of f plus b times the mean of g.",
+      "statement_line": 158,
+      "argument_line": 160,
+      "theorem_line": 163,
+      "declaration": "C37.bpLinear",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "2.2",
+      "kind": "Exercise",
+      "title": "A difference on one draw.",
+      "statement": "Express the mean of f−g as a difference of two means. Explain where the use of a common draw occurs in this identity.",
+      "statement_line": 174,
+      "argument_line": 176,
+      "theorem_line": 179,
+      "declaration": "C37.bpMinus",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "2.3",
+      "kind": "Lemma",
+      "title": "A uniform allowance.",
+      "statement": "If f(x) ≤ g(x)+c at each leaf of d then E(f) ≤ E(g)+c. The allowance c can have either sign.",
+      "statement_line": 193,
+      "argument_line": 195,
+      "theorem_line": 198,
+      "declaration": "C37.bpAllowance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "2.4",
+      "kind": "Exercise",
+      "title": "An estimate valid everywhere.",
+      "statement": "Suppose f(x) ≤ g(x)+c for every x. Show that the mean comparison with allowance c holds for any d on this type.",
+      "statement_line": 212,
+      "argument_line": 214,
+      "theorem_line": 217,
+      "declaration": "C37.bpUniform",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "3.1",
+      "kind": "Lemma",
+      "title": "The winner is available.",
+      "statement": "The action returned by Pick occurs in the menu.",
+      "statement_line": 256,
+      "argument_line": 258,
+      "theorem_line": 261,
+      "declaration": "C37.bpMember",
+      "axioms": []
+    },
+    {
+      "result": "3.2",
+      "kind": "Exercise",
+      "title": "A tie in the last match.",
+      "statement": "Let a and b have equal scores under f. Show that the two-tip menu with a on the left and b on the right selects a.",
+      "statement_line": 272,
+      "argument_line": 274,
+      "theorem_line": 277,
+      "declaration": "C37.bpTie",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "3.3",
+      "kind": "Theorem",
+      "title": "Maximum over the menu.",
+      "statement": "Every available a has score f(a) at most Top for the given menu and f.",
+      "statement_line": 288,
+      "argument_line": 290,
+      "theorem_line": 293,
+      "declaration": "C37.bpMax",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "3.4",
+      "kind": "Exercise",
+      "title": "An audit without running the tournament.",
+      "statement": "For any proposed ceiling z prove that Top is at most z exactly when every available action has score at most z.",
+      "statement_line": 311,
+      "argument_line": 313,
+      "theorem_line": 316,
+      "declaration": "C37.bpCeiling",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "4.1",
+      "kind": "Proposition",
+      "title": "The value of a sure transition.",
+      "statement": "If the model draws the pair (r,t) with a single leaf at (s,a), then Q(v,s,a) = r+v(t) for any v.",
+      "statement_line": 352,
+      "argument_line": 354,
+      "theorem_line": 357,
+      "declaration": "C37.bpSure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "4.2",
+      "kind": "Exercise",
+      "title": "Pay to wait.",
+      "statement": "In the stock problem at true, compute the score of selling, the score of waiting and the backed up value.",
+      "statement_line": 379,
+      "argument_line": 381,
+      "theorem_line": 384,
+      "declaration": "C37.bpWait",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "4.3",
+      "kind": "Lemma",
+      "title": "Propagate one allowance.",
+      "statement": "Suppose u(t) ≤ v(t)+c at every state t. Then Q(u,s,a) ≤ Q(v,s,a)+c for every s and a.",
+      "statement_line": 398,
+      "argument_line": 400,
+      "theorem_line": 403,
+      "declaration": "C37.bpQBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "4.4",
+      "kind": "Exercise",
+      "title": "Ordered continuations.",
+      "statement": "Show that u ≤ v at every state implies Q(u,s,a) ≤ Q(v,s,a) at every input.",
+      "statement_line": 413,
+      "argument_line": 415,
+      "theorem_line": 418,
+      "declaration": "C37.bpQMono",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "5.1",
+      "kind": "Theorem",
+      "title": "The terminal bill is paid once.",
+      "statement": "If f(t) ≤ g(t)+c at every terminal state, the n-step return with terminal f is at most the n-step return with terminal g plus c, at every state and under the same policy.",
+      "statement_line": 449,
+      "argument_line": 451,
+      "theorem_line": 454,
+      "declaration": "C37.bpRunBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "5.2",
+      "kind": "Exercise",
+      "title": "A fixed bonus.",
+      "statement": "Prove that increasing every terminal value by the same c increases the return by exactly c for every horizon and policy.",
+      "statement_line": 465,
+      "argument_line": 467,
+      "theorem_line": 470,
+      "declaration": "C37.bpBonus",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "5.3",
+      "kind": "Lemma",
+      "title": "The final contract.",
+      "statement": "At any horizon j ≤ n the combined policy with switch n earns exactly the return of the second policy ρ with the same terminal bill.",
+      "statement_line": 501,
+      "argument_line": 503,
+      "theorem_line": 506,
+      "declaration": "C37.bpFinal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "5.4",
+      "kind": "Exercise",
+      "title": "The handover value.",
+      "statement": "Prove that the combined run of m+n steps equals the m-step run of π with terminal payment J(ρ,g,n), as functions of the starting state.",
+      "statement_line": 516,
+      "argument_line": 518,
+      "theorem_line": 521,
+      "declaration": "C37.bpSplit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "6.1",
+      "kind": "Theorem",
+      "title": "Upper bound on every policy.",
+      "statement": "For all horizons n and states s, J(π,g,n,s) ≤ V(n,s) for every deterministic Markov policy π.",
+      "statement_line": 560,
+      "argument_line": 562,
+      "theorem_line": 565,
+      "declaration": "C37.bpDominates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "6.2",
+      "kind": "Exercise",
+      "title": "Verify an arbitrary tie rule.",
+      "statement": "Suppose a policy π attains the score V(k+1,s) when tested with continuation V(k) at each index k and state s. Show that the entire n-step return function of π equals V(n).",
+      "statement_line": 576,
+      "argument_line": 578,
+      "theorem_line": 581,
+      "declaration": "C37.bpAttains",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "6.3",
+      "kind": "Theorem",
+      "title": "Finite-horizon optimality.",
+      "statement": "The specific greedy policy earns V(n) at every horizon n. At every n and state s its return is at least that of every deterministic Markov policy with the same bill.",
+      "statement_line": 597,
+      "argument_line": 599,
+      "theorem_line": 602,
+      "declaration": "C37.bpOptimal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "6.4",
+      "kind": "Exercise",
+      "title": "A unique value table.",
+      "statement": "If U(0) = g and U(k+1) = B(U(k)) for all k, show U(n) = V(n) at every horizon.",
+      "statement_line": 616,
+      "argument_line": 618,
+      "theorem_line": 621,
+      "declaration": "C37.bpUnique",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "7.1",
+      "kind": "Lemma",
+      "title": "A ceiling on a randomized score.",
+      "statement": "Let d be an action lottery with every leaf in m. If f(a) ≤ z for each available a, the mean of f under d is at most z.",
+      "statement_line": 658,
+      "argument_line": 660,
+      "theorem_line": 663,
+      "declaration": "C37.bpRandomCeiling",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "7.2",
+      "kind": "Exercise",
+      "title": "Include the old controller.",
+      "statement": "Show that the return function from the sole memory under this embedding equals the original policy evaluation at every horizon.",
+      "statement_line": 689,
+      "argument_line": 691,
+      "theorem_line": 694,
+      "declaration": "C37.bpEmbedded",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "7.3",
+      "kind": "Theorem",
+      "title": "Memory and randomization.",
+      "statement": "The return under any such controller at any initial memory, state and finite horizon is at most V at that state and horizon.",
+      "statement_line": 711,
+      "argument_line": 713,
+      "theorem_line": 716,
+      "declaration": "C37.bpHistBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "7.4",
+      "kind": "Exercise",
+      "title": "The least universal ceiling.",
+      "statement": "At fixed n and s, prove that a rational z bounds the return for every memory type, controller and starting memory exactly when V(n,s) ≤ z.",
+      "statement_line": 739,
+      "argument_line": 741,
+      "theorem_line": 744,
+      "declaration": "C37.bpLeast",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "8.1",
+      "kind": "Lemma",
+      "title": "A repair threshold.",
+      "statement": "At a continuation with full-speed value x and low-speed value y, the full-speed backup is 4+x. The low-speed backup is 1+y if x−y ≤ 2 and (x+y)/2 otherwise.",
+      "statement_line": 781,
+      "argument_line": 783,
+      "theorem_line": 786,
+      "declaration": "C37.bpThreshold",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "8.2",
+      "kind": "Exercise",
+      "title": "A short maintenance contract.",
+      "statement": "Compute both values at horizons one and two. Which comparison changes at the second decision horizon?",
+      "statement_line": 796,
+      "argument_line": 798,
+      "theorem_line": 801,
+      "declaration": "C37.bpTwoShifts",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "8.3",
+      "kind": "Theorem",
+      "title": "The persistent incentive.",
+      "statement": "For every k the difference G(k+1)−L(k+1) lies between 3 and 8 inclusive. At the following horizon k+2 the low-speed value is (G(k+1)+L(k+1))/2.",
+      "statement_line": 818,
+      "argument_line": 820,
+      "theorem_line": 823,
+      "declaration": "C37.bpIncentive",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "8.4",
+      "kind": "Exercise",
+      "title": "The cost of ignoring the clock.",
+      "statement": "Suppose a deterministic policy takes the same low-speed action at indices 0 and 1. Show that it cannot attain both low-speed optima at horizons one and two.",
+      "statement_line": 846,
+      "argument_line": 848,
+      "theorem_line": 851,
+      "declaration": "C37.bpClock",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "9.1",
+      "kind": "Lemma",
+      "title": "Cancel the immediate reward.",
+      "statement": "For any u,v and fixed s,a, the difference Q(u,s,a)−Q(v,s,a) is the mean of u(t)−v(t) under the draw at (s,a).",
+      "statement_line": 899,
+      "argument_line": 901,
+      "theorem_line": 904,
+      "declaration": "C37.bpCancel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "9.2",
+      "kind": "Exercise",
+      "title": "Nonnegative charges.",
+      "statement": "Prove that nonnegative charges at every index and state give a nonnegative account at any horizon and starting state.",
+      "statement_line": 915,
+      "argument_line": 917,
+      "theorem_line": 920,
+      "declaration": "C37.bpAccountPos",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "9.3",
+      "kind": "Theorem",
+      "title": "Account for the entire discrepancy.",
+      "statement": "If U(0) = g, the expected sum of the debits of U along π is U(n,s)−J(π,g,n,s) for every n and s.",
+      "statement_line": 940,
+      "argument_line": 942,
+      "theorem_line": 945,
+      "declaration": "C37.bpTelescope",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "9.4",
+      "kind": "Exercise",
+      "title": "A performance difference formula.",
+      "statement": "Using the return table of ρ for U, prove that the account of its debits along π equals the return of ρ minus the return of π.",
+      "statement_line": 966,
+      "argument_line": 968,
+      "theorem_line": 971,
+      "declaration": "C37.bpPerformance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "10.1",
+      "kind": "Lemma",
+      "title": "A transformed lottery.",
+      "statement": "Reading f on the outputs of a lottery transformed by F gives the same mean as reading x mapped to f(F(x)) on the original lottery.",
+      "statement_line": 1003,
+      "argument_line": 1005,
+      "theorem_line": 1008,
+      "declaration": "C37.bpRead",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "10.2",
+      "kind": "Exercise",
+      "title": "What remains after one step?",
+      "statement": "Compute the transformed action score at continuation v−Φ. Show it is the original score at v minus Φ(s).",
+      "statement_line": 1017,
+      "argument_line": 1019,
+      "theorem_line": 1022,
+      "declaration": "C37.bpShapeQ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "10.3",
+      "kind": "Theorem",
+      "title": "Potential shaping with a boundary correction.",
+      "statement": "For any deterministic policy, the transformed return with terminal g−Φ is its original return minus Φ of the starting state. In particular the difference between the returns of two copied policies at the same starting state equals the original difference.",
+      "statement_line": 1048,
+      "argument_line": 1050,
+      "theorem_line": 1053,
+      "declaration": "C37.bpBoundary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "10.4",
+      "kind": "Exercise",
+      "title": "Reversing the preference.",
+      "statement": "Prove that selling strictly beats waiting at the original zero bill, while waiting strictly beats selling under the specified shaping if the terminal bill is left at zero.",
+      "statement_line": 1079,
+      "argument_line": 1081,
+      "theorem_line": 1084,
+      "declaration": "C37.bpOmit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "11.1",
+      "kind": "Theorem",
+      "title": "Compare maxima with an allowance.",
+      "statement": "Suppose that whenever a occurs in menu m it also occurs in menu r and f(a) ≤ g(a)+c. Then Top(m,f) ≤ Top(r,g)+c.",
+      "statement_line": 1115,
+      "argument_line": 1117,
+      "theorem_line": 1120,
+      "declaration": "C37.bpMenuBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "11.2",
+      "kind": "Exercise",
+      "title": "One Bellman step.",
+      "statement": "Given u(t) ≤ v(t)+c for all states, show that B(u)(s) ≤ B(v)(s)+c in the same world for all s.",
+      "statement_line": 1130,
+      "argument_line": 1132,
+      "theorem_line": 1135,
+      "declaration": "C37.bpBStep",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "11.3",
+      "kind": "Theorem",
+      "title": "A terminal envelope at every horizon.",
+      "statement": "Suppose l ≤ f(t)−g(t) ≤ u for all t. At every n and s the value with terminal f minus the value with terminal g lies in the same interval.",
+      "statement_line": 1148,
+      "argument_line": 1150,
+      "theorem_line": 1153,
+      "declaration": "C37.bpEnvelope",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "11.4",
+      "kind": "Exercise",
+      "title": "A bound on relative values.",
+      "statement": "At arbitrary states s and t, compare the value difference from s to t under terminal f with the same difference under terminal g. Under the preceding hypotheses show that the first difference exceeds the second by at most u−l.",
+      "statement_line": 1175,
+      "argument_line": 1177,
+      "theorem_line": 1180,
+      "declaration": "C37.bpWidth",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "12.1",
+      "kind": "Lemma",
+      "title": "Combine two accounts.",
+      "statement": "For sequences x and y, the budget for their pointwise sum at n equals the sum of the two budgets at n.",
+      "statement_line": 1208,
+      "argument_line": 1210,
+      "theorem_line": 1213,
+      "declaration": "C37.bpBudgetAdd",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "12.2",
+      "kind": "Proposition",
+      "title": "Compare submitted tables.",
+      "statement": "If U(k+1) ≤ B(U(k))+x(k) and B(W(k)) ≤ W(k+1)+y(k) throughout, with the stated boundary comparison, then U(n) ≤ W(n)+b+S(x,n)+S(y,n) everywhere.",
+      "statement_line": 1223,
+      "argument_line": 1225,
+      "theorem_line": 1228,
+      "declaration": "C37.bpAccum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "12.3",
+      "kind": "Exercise",
+      "title": "Separate the signs.",
+      "statement": "Let U(0) = g. Suppose U(k+1) ≤ B(U(k))+x(k) and B(U(k)) ≤ U(k+1)+y(k) everywhere. Prove U(n) ≤ V(n)+S(x,n) and V(n) ≤ U(n)+S(y,n) at every state.",
+      "statement_line": 1257,
+      "argument_line": 1259,
+      "theorem_line": 1262,
+      "declaration": "C37.bpCheck",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "12.4",
+      "kind": "Exercise",
+      "title": "No loss in the cumulative bound.",
+      "statement": "Fix e and put U(k,s) = V(k,s)+S(e,k). Show that the residual at every state and index k is exactly e(k).",
+      "statement_line": 1287,
+      "argument_line": 1289,
+      "theorem_line": 1292,
+      "declaration": "C37.bpTight",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "13.1",
+      "kind": "Lemma",
+      "title": "The cost of a noisy choice.",
+      "statement": "For the two score tables just described, Top(m,f) ≤ f(b)+x+y where b is the winner chosen by Pick under w.",
+      "statement_line": 1316,
+      "argument_line": 1318,
+      "theorem_line": 1321,
+      "declaration": "C37.bpNoisy",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "13.2",
+      "kind": "Exercise",
+      "title": "A strict margin.",
+      "statement": "Let a be available and suppose that for every other available b we have f(b)+x+y < f(a). Under the two estimates above show that Pick under w returns a.",
+      "statement_line": 1334,
+      "argument_line": 1336,
+      "theorem_line": 1339,
+      "declaration": "C37.bpMargin",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "13.3",
+      "kind": "Theorem",
+      "title": "A budget for acting on estimates.",
+      "statement": "Suppose the scores w(k,s) have allowances x(k), y(k) against Q with continuation V(k) for every available action. At horizon n the optimal return exceeds the return of this estimated policy by at most S(x,n)+S(y,n) in every state.",
+      "statement_line": 1362,
+      "argument_line": 1364,
+      "theorem_line": 1367,
+      "declaration": "C37.bpPlanBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "13.4",
+      "kind": "Exercise",
+      "title": "Simultaneous extremes.",
+      "statement": "For every rational e ≥ 0 find scores on two actions with both estimation errors bounded by e for which the true optimum minus the true score of the estimated winner is exactly 2e.",
+      "statement_line": 1396,
+      "argument_line": 1398,
+      "theorem_line": 1401,
+      "declaration": "C37.bpTwice",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "14.1",
+      "kind": "Lemma",
+      "title": "The range of a return.",
+      "statement": "Under the mean reward assumption, the zero-bill return of any deterministic policy with k steps lies between 0 and L(k) at every state.",
+      "statement_line": 1451,
+      "argument_line": 1453,
+      "theorem_line": 1456,
+      "declaration": "C37.bpRunRange",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "14.2",
+      "kind": "Exercise",
+      "title": "Replay the same policy.",
+      "statement": "Assume both mean reward bounds and the relation from M to N under e. For policies with identical instructions show that the return in M is at most the return in N plus e(n) at every horizon n and state.",
+      "statement_line": 1494,
+      "argument_line": 1496,
+      "theorem_line": 1499,
+      "declaration": "C37.bpReplay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "14.3",
+      "kind": "Proposition",
+      "title": "Compare the optimal values.",
+      "statement": "Under the same model assumptions, the optimal return in M is at most the optimal return in N plus e(n) at every horizon and state.",
+      "statement_line": 1520,
+      "argument_line": 1522,
+      "theorem_line": 1525,
+      "declaration": "C37.bpModel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "14.4",
+      "kind": "Exercise",
+      "title": "The cost of deployment.",
+      "statement": "Let M relate to N under e and N to M under f, with both mean reward bounds. Suppose the policy π in M has the instructions of the greedy policy in N for bill zero. Prove that at horizon n the optimum in M exceeds the return of π by at most e(n)+f(n) in any state.",
+      "statement_line": 1549,
+      "argument_line": 1551,
+      "theorem_line": 1554,
+      "declaration": "C37.bpDeploy",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "15.1",
+      "kind": "Lemma",
+      "title": "One shared step.",
+      "statement": "Let u and v take values from zero to L(k), with u ≤ v+c everywhere. Under the shared component assumption and for any available action, Q in M at u is at most Q in N at v plus p L(k)+(1−p)c.",
+      "statement_line": 1595,
+      "argument_line": 1597,
+      "theorem_line": 1600,
+      "declaration": "C37.bpSharedStep",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "15.2",
+      "kind": "Exercise",
+      "title": "A bound with no unknown continuation.",
+      "statement": "Assume both mean reward bounds and the shared component condition. Show M relates to N under H and that the optimal zero-bill return in M is at most the corresponding optimum in N plus H(n) for every state and horizon.",
+      "statement_line": 1635,
+      "argument_line": 1637,
+      "theorem_line": 1640,
+      "declaration": "C37.bpSimulation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "15.3",
+      "kind": "Proposition",
+      "title": "Check the witness.",
+      "statement": "For any rational p in the unit interval, the start-enabled and start-disabled models both satisfy the mean reward bounds and have the required shared component.",
+      "statement_line": 1669,
+      "argument_line": 1671,
+      "theorem_line": 1674,
+      "declaration": "C37.bpWitness",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "15.4",
+      "kind": "Exercise",
+      "title": "Exact sharpness at every horizon.",
+      "statement": "In the pair just constructed, prove that the optimal return from idle in the start-enabled model minus the corresponding return in the start-disabled model equals H(n) for every n.",
+      "statement_line": 1692,
+      "argument_line": 1694,
+      "theorem_line": 1697,
+      "declaration": "C37.bpSharp",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "16.1",
+      "kind": "Exercise",
+      "title": "A known destination.",
+      "statement": "Show that reading the entry at u is a law.",
+      "statement_line": 1755,
+      "argument_line": 1757,
+      "theorem_line": 1760,
+      "declaration": "C37.dpPointLaw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "16.2",
+      "kind": "Proposition",
+      "title": "A binary mixture.",
+      "statement": "Let L and R be laws and let 0 ≤ t ≤ 1. The reader (1 − t)L + tR is a law.",
+      "statement_line": 1770,
+      "argument_line": 1772,
+      "theorem_line": 1775,
+      "declaration": "C37.dpBlendLaw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "16.3",
+      "kind": "Exercise",
+      "title": "Signed differences.",
+      "statement": "Prove that a law applied to f − g gives Lf − Lg.",
+      "statement_line": 1800,
+      "argument_line": 1802,
+      "theorem_line": 1805,
+      "declaration": "C37.dpDiff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "16.4",
+      "kind": "Lemma",
+      "title": "Passing a ceiling through a law.",
+      "statement": "If f(s) ≤ g(s) + b at every state, then Lf ≤ Lg + b for any law L and any rational b.",
+      "statement_line": 1814,
+      "argument_line": 1816,
+      "theorem_line": 1819,
+      "declaration": "C37.dpShift",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "17.1",
+      "kind": "Lemma",
+      "title": "Search with an incumbent.",
+      "statement": "For any table f, incumbent x and list J of states, there is a state among x and J whose value dominates the values of x and every member of J.",
+      "statement_line": 1841,
+      "argument_line": 1843,
+      "theorem_line": 1846,
+      "declaration": "C37.dpSearch",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "17.2",
+      "kind": "Exercise",
+      "title": "Certifying attainment.",
+      "statement": "Show that a state x and a list covering every state suffice for Peak(S), even if names are repeated.",
+      "statement_line": 1868,
+      "argument_line": 1870,
+      "theorem_line": 1873,
+      "declaration": "C37.dpCover",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "17.3",
+      "kind": "Exercise",
+      "title": "The price of one step.",
+      "statement": "Suppose d < 1, z ≤ dz + e and e ≤ (1 − d)b. Prove z ≤ b.",
+      "statement_line": 1884,
+      "argument_line": 1886,
+      "theorem_line": 1889,
+      "declaration": "C37.dpPrice",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "17.4",
+      "kind": "Theorem",
+      "title": "Discounted maximum principle.",
+      "statement": "Assume Peak(S), laws Lₛ and 0 ≤ d < 1. Suppose x(s) − y(s) ≤ d times the difference Lₛx − Lₛy, plus e, at every s. If e ≤ (1 − d)b, then x(s) ≤ y(s) + b everywhere.",
+      "statement_line": 1898,
+      "argument_line": 1900,
+      "theorem_line": 1903,
+      "declaration": "C37.dpMaximum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "18.1",
+      "kind": "Exercise",
+      "title": "Keeping the same decision.",
+      "statement": "Show that Q(x,s,a) − Q(y,s,a) equals d times the difference P(s,a)x − P(s,a)y.",
+      "statement_line": 1963,
+      "argument_line": 1965,
+      "theorem_line": 1968,
+      "declaration": "C37.dpCancel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "18.2",
+      "kind": "Exercise",
+      "title": "The direction of an update.",
+      "statement": "Given x ≤ y pointwise, prove Q(x,s,a) ≤ Q(y,s,a) for every state and action.",
+      "statement_line": 1976,
+      "argument_line": 1978,
+      "theorem_line": 1981,
+      "declaration": "C37.dpMono",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "18.3",
+      "kind": "Theorem",
+      "title": "Comparison for a fixed policy.",
+      "statement": "Under Peak(S), if x(s) ≤ Q(x,s,p(s)) and Q(y,s,p(s)) ≤ y(s) at every state, then x ≤ y.",
+      "statement_line": 1992,
+      "argument_line": 1994,
+      "theorem_line": 1997,
+      "declaration": "C37.dpCompare",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "18.4",
+      "kind": "Corollary",
+      "title": "Uniqueness.",
+      "statement": "Under Peak(S), two evaluations of the same policy are equal.",
+      "statement_line": 2013,
+      "argument_line": 2015,
+      "theorem_line": 2018,
+      "declaration": "C37.dpUnique",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "19.1",
+      "kind": "Theorem",
+      "title": "Policy improvement.",
+      "statement": "Assume Peak(S). Let q have evaluation w. For any v, if q has nonnegative advantage relative to v at every state, then v(s) ≤ Q(v,s,q(s)) ≤ w(s) for every s.",
+      "statement_line": 2053,
+      "argument_line": 2055,
+      "theorem_line": 2058,
+      "declaration": "C37.dpImprove",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "19.2",
+      "kind": "Exercise",
+      "title": "Strictness at a changed state.",
+      "statement": "Under the hypotheses of Theorem 19.1, suppose q has strictly positive advantage at u. Show v(u) < w(u).",
+      "statement_line": 2075,
+      "argument_line": 2077,
+      "theorem_line": 2080,
+      "declaration": "C37.dpStrict",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "19.3",
+      "kind": "Proposition",
+      "title": "Greedy selection.",
+      "statement": "If Peak(A) holds for the action type, each v admits a greedy policy.",
+      "statement_line": 2092,
+      "argument_line": 2094,
+      "theorem_line": 2097,
+      "declaration": "C37.dpSelect",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "19.4",
+      "kind": "Exercise",
+      "title": "No hidden loss in a greedy step.",
+      "statement": "Let v evaluate p and let q be greedy for v. Show that the advantage of q is nonnegative everywhere, even when several actions tie for the largest score.",
+      "statement_line": 2106,
+      "argument_line": 2108,
+      "theorem_line": 2111,
+      "declaration": "C37.dpNonneg",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "20.1",
+      "kind": "Lemma",
+      "title": "All actions test below the table.",
+      "statement": "A certified policy and table satisfy Q(v,s,a) ≤ v(s) for every action a at every state s.",
+      "statement_line": 2138,
+      "argument_line": 2140,
+      "theorem_line": 2143,
+      "declaration": "C37.dpCeiling",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "20.2",
+      "kind": "Theorem",
+      "title": "Verification.",
+      "statement": "Under Peak(S) a certified table dominates every evaluated competitor.",
+      "statement_line": 2150,
+      "argument_line": 2152,
+      "theorem_line": 2155,
+      "declaration": "C37.dpOptimal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "20.3",
+      "kind": "Exercise",
+      "title": "A converse with evaluation access.",
+      "statement": "Assume Peak(S), Peak(A) and existence of an evaluation for every policy. If v evaluates p and dominates every evaluated competitor, prove that p and v are certified.",
+      "statement_line": 2171,
+      "argument_line": 2173,
+      "theorem_line": 2176,
+      "declaration": "C37.dpConverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "20.4",
+      "kind": "Exercise",
+      "title": "The entire set of optimal evaluations.",
+      "statement": "Assume Peak(S). Let p and v be certified. For a policy q with evaluation w, prove that w equals v if and only if Q(v,s,q(s)) = v(s) at every state.",
+      "statement_line": 2192,
+      "argument_line": 2194,
+      "theorem_line": 2197,
+      "declaration": "C37.dpTies",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "21.1",
+      "kind": "Exercise",
+      "title": "No return to a smaller value.",
+      "statement": "Assume Peak(S) and a legal record. For i ≤ j prove vᵢ(s) ≤ vⱼ(s) at every state s.",
+      "statement_line": 2226,
+      "argument_line": 2228,
+      "theorem_line": 2231,
+      "declaration": "C37.dpAscent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "21.2",
+      "kind": "Theorem",
+      "title": "A repeated policy certifies the earlier visit.",
+      "statement": "Assume Peak(S) and a legal record. If pᵢ = pⱼ for i < j then pᵢ and vᵢ are certified.",
+      "statement_line": 2249,
+      "argument_line": 2251,
+      "theorem_line": 2254,
+      "declaration": "C37.dpAgain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "21.3",
+      "kind": "Exercise",
+      "title": "One more entry than names.",
+      "statement": "Suppose a sequence has its entries from index 0 through n in a list of length n. Find indices i < j ≤ n with equal entries.",
+      "statement_line": 2275,
+      "argument_line": 2277,
+      "theorem_line": 2280,
+      "declaration": "C37.dpRepeat",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "21.4",
+      "kind": "Theorem",
+      "title": "Finite search bound.",
+      "statement": "Under Peak(S) let a list J cover all policies in a legal record. At some index i strictly less than the length of J, the policy and its evaluation are certified.",
+      "statement_line": 2305,
+      "argument_line": 2307,
+      "theorem_line": 2310,
+      "declaration": "C37.dpStop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "22.1",
+      "kind": "Lemma",
+      "title": "An ordered residual budget.",
+      "statement": "Assume Peak(S). If the residual of y minus the residual of x for p is at most e everywhere and e ≤ (1 − d)b, then x ≤ y + b pointwise.",
+      "statement_line": 2336,
+      "argument_line": 2338,
+      "theorem_line": 2341,
+      "declaration": "C37.dpBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "22.2",
+      "kind": "Exercise",
+      "title": "A lower check for a chosen policy.",
+      "statement": "Assume Peak(S) and let w evaluate q. If the residual of x for q is at least −e everywhere and e ≤ (1 − d)b, prove x ≤ w + b pointwise.",
+      "statement_line": 2353,
+      "argument_line": 2355,
+      "theorem_line": 2358,
+      "declaration": "C37.dpLower",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "22.3",
+      "kind": "Theorem",
+      "title": "Loss against any evaluated policy.",
+      "statement": "Assume Peak(S). Let w evaluate q, and let v evaluate any competitor p. Suppose every action has advantage at most f relative to x, and q has advantage at least −e everywhere relative to x. If e ≤ (1 − d)b and f ≤ (1 − d)c then v ≤ w + b + c pointwise.",
+      "statement_line": 2373,
+      "argument_line": 2375,
+      "theorem_line": 2378,
+      "declaration": "C37.dpReport",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "22.4",
+      "kind": "Exercise",
+      "title": "Both charges can be necessary.",
+      "statement": "In the single depot problem with b,c ≥ 0, show that the two constant policies have values c and −b respectively. At the zero table verify the upper allowance (1 − d)c for every action and the exact lower residual −(1 − d)b for the second policy. Show that the value gap is b + c.",
+      "statement_line": 2409,
+      "argument_line": 2411,
+      "theorem_line": 2414,
+      "declaration": "C37.dpSharp",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "23.1",
+      "kind": "Exercise",
+      "title": "A one-sided score estimate.",
+      "statement": "If x ≤ y + e everywhere, show Q(x,s,a) ≤ Q(y,s,a) + de for each state and action.",
+      "statement_line": 2455,
+      "argument_line": 2457,
+      "theorem_line": 2460,
+      "declaration": "C37.dpQBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "23.2",
+      "kind": "Proposition",
+      "title": "Transfer of approximate greediness.",
+      "statement": "Suppose x is in a band of width e around v and q is within η of greedy for x. Then q is within η + 2de of greedy for v.",
+      "statement_line": 2469,
+      "argument_line": 2471,
+      "theorem_line": 2474,
+      "declaration": "C37.dpTransfer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "23.3",
+      "kind": "Exercise",
+      "title": "Limiting a backward step.",
+      "statement": "Assume Peak(S). Suppose v evaluates p and w evaluates q. If q is within δ of greedy for v and δ ≤ (1 − d)b, prove v ≤ w + b everywhere.",
+      "statement_line": 2488,
+      "argument_line": 2490,
+      "theorem_line": 2493,
+      "declaration": "C37.dpDrop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "23.4",
+      "kind": "Theorem",
+      "title": "Contraction with an allowance.",
+      "statement": "Under the hypotheses of Exercise 23.3 let u evaluate j and assume u ≤ v + D pointwise. Then u ≤ w + dD + b pointwise.",
+      "statement_line": 2511,
+      "argument_line": 2513,
+      "theorem_line": 2516,
+      "declaration": "C37.dpStep",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "24.1",
+      "kind": "Theorem",
+      "title": "A schedule of errors.",
+      "statement": "Assume Peak(S) and evaluations vᵢ of policies pᵢ. Suppose p at i + 1 is within δᵢ of greedy for vᵢ, with δᵢ ≤ (1 − d)bᵢ. If u evaluates a benchmark and u ≤ v₀ + D everywhere, then u ≤ vₙ + Rₙ everywhere, where R₀ = D and R at i + 1 equals dRᵢ + bᵢ.",
+      "statement_line": 2547,
+      "argument_line": 2549,
+      "theorem_line": 2552,
+      "declaration": "C37.dpSchedule",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "24.2",
+      "kind": "Exercise",
+      "title": "A constant charge.",
+      "statement": "For a charge (1 − d)W at every step, show that the budget after n steps is W + dⁿ(D − W).",
+      "statement_line": 2574,
+      "argument_line": 2576,
+      "theorem_line": 2579,
+      "declaration": "C37.dpFlat",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "24.3",
+      "kind": "Exercise",
+      "title": "Forgetting an early charge.",
+      "statement": "For two initial bounds D and E followed by the same sequence of charges, prove that the difference of the budgets after n steps is dⁿ(D − E).",
+      "statement_line": 2593,
+      "argument_line": 2595,
+      "theorem_line": 2598,
+      "declaration": "C37.dpForget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "24.4",
+      "kind": "Corollary",
+      "title": "The uniform error bound.",
+      "statement": "Assume Peak(S), evaluations as in Theorem 24.1 and the same initial bound. Suppose each search uses a table xᵢ in a band of width e around vᵢ and returns a policy within η of greedy for xᵢ. If η + 2de ≤ (1 − d)²W, then u(s) ≤ vₙ(s) + W + dⁿ(D − W) at every state.",
+      "statement_line": 2615,
+      "argument_line": 2617,
+      "theorem_line": 2620,
+      "declaration": "C37.dpUniform",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "25.1",
+      "kind": "Proposition",
+      "title": "Excluding an action.",
+      "statement": "Under these two error bounds, suppose action a at state s scores strictly more at v than the score of action b plus η + 2de. Then q(s) cannot equal b.",
+      "statement_line": 2648,
+      "argument_line": 2650,
+      "theorem_line": 2653,
+      "declaration": "C37.dpExclude",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "25.2",
+      "kind": "Exercise",
+      "title": "Exact recovery.",
+      "statement": "Let p and v be certified. Suppose x is in a band of width e around v and q is within η of greedy for x. At every state require each action different from p(s) to have score at v strictly below v(s) − (η + 2de). Prove q = p.",
+      "statement_line": 2667,
+      "argument_line": 2669,
+      "theorem_line": 2672,
+      "declaration": "C37.dpRecover",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "25.3",
+      "kind": "Exercise",
+      "title": "The reference gap.",
+      "statement": "Prove that always taking false with the zero table is certified in the two-state problem. Compute the score of true at the zero table and verify that the estimated table lies in a band of width one around zero.",
+      "statement_line": 2706,
+      "argument_line": 2708,
+      "theorem_line": 2711,
+      "declaration": "C37.dpForkGap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "25.4",
+      "kind": "Counterexample",
+      "title": "Equality at the threshold.",
+      "statement": "At the estimated table both scores equal −1/2. Always taking true is greedy for that table and has true evaluation −2 everywhere.",
+      "statement_line": 2731,
+      "argument_line": 2733,
+      "theorem_line": 2736,
+      "declaration": "C37.dpForkTie",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "26.1",
+      "kind": "Exercise",
+      "title": "A pair of weights.",
+      "statement": "For any states i and j and nonnegative weights a and b, prove that the reader f ↦ af(i) + bf(j) satisfies the three load properties of additivity, homogeneity and order preservation.",
+      "statement_line": 2784,
+      "argument_line": 2786,
+      "theorem_line": 2789,
+      "declaration": "C37.dpWeights",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "26.2",
+      "kind": "Proposition",
+      "title": "The cost of a constant.",
+      "statement": "For an occupancy D and any constant c, the reading of the constant table multiplied by 1 − d is c.",
+      "statement_line": 2807,
+      "argument_line": 2809,
+      "theorem_line": 2812,
+      "declaration": "C37.dpMass",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "26.3",
+      "kind": "Exercise",
+      "title": "A uniform occupancy bound.",
+      "statement": "If f ≤ e everywhere and e ≤ (1 − d)b, prove D f ≤ b for an occupancy D.",
+      "statement_line": 2822,
+      "argument_line": 2824,
+      "theorem_line": 2827,
+      "declaration": "C37.dpLoadBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "26.4",
+      "kind": "Theorem",
+      "title": "Two measurements of a return.",
+      "statement": "Let v evaluate p and D be its occupancy from μ. Then the initial reading μ v equals D applied to the table of immediate rewards of p.",
+      "statement_line": 2842,
+      "argument_line": 2844,
+      "theorem_line": 2847,
+      "declaration": "C37.dpReturn",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "27.1",
+      "kind": "Theorem",
+      "title": "Exact residual accounting.",
+      "statement": "Suppose v evaluates p and D is its occupancy from μ. For any x, the reading under D of the residual of x for p equals μ v − μ x.",
+      "statement_line": 2869,
+      "argument_line": 2871,
+      "theorem_line": 2874,
+      "declaration": "C37.dpAccount",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "27.2",
+      "kind": "Theorem",
+      "title": "Performance difference.",
+      "statement": "If v evaluates p, w evaluates q and E is the occupancy of q from μ, then the change μ w − μ v equals E applied to the advantages of q relative to v.",
+      "statement_line": 2893,
+      "argument_line": 2895,
+      "theorem_line": 2898,
+      "declaration": "C37.dpPerformance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "27.3",
+      "kind": "Exercise",
+      "title": "A common reference.",
+      "statement": "Suppose v and w evaluate p and q, whose occupancies from μ are D and E. For every x, show that the reading of its candidate residual under E minus the reading of its incumbent residual under D equals μ w − μ v.",
+      "statement_line": 2908,
+      "argument_line": 2910,
+      "theorem_line": 2913,
+      "declaration": "C37.dpCommon",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "27.4",
+      "kind": "Exercise",
+      "title": "A signed lower certificate.",
+      "statement": "Under the hypotheses of Theorem 27.2, let f be a pointwise lower bound on the candidate advantages. Show that any number c with c ≤ E f satisfies μ v + c ≤ μ w.",
+      "statement_line": 2925,
+      "argument_line": 2927,
+      "theorem_line": 2930,
+      "declaration": "C37.dpSigned",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "28.1",
+      "kind": "Exercise",
+      "title": "One step of the change.",
+      "statement": "If w evaluates q, show that Δ = A + dRΔ for every v.",
+      "statement_line": 2954,
+      "argument_line": 2956,
+      "theorem_line": 2959,
+      "declaration": "C37.dpLocal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "28.2",
+      "kind": "Theorem",
+      "title": "The exact correction.",
+      "statement": "Suppose v and w evaluate p and q and D is the occupancy of p from μ. Then μ w − μ v equals D A plus d times the difference D(RΔ) − D(PΔ).",
+      "statement_line": 2974,
+      "argument_line": 2976,
+      "theorem_line": 2979,
+      "declaration": "C37.dpCorrect",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "28.3",
+      "kind": "Exercise",
+      "title": "An envelope from advantages.",
+      "statement": "Assume Peak(S). Let v and w evaluate p and q. If the candidate advantages lie in the interval from −e to e and e ≤ (1 − d)B, prove w − v lies between −B and B everywhere.",
+      "statement_line": 2997,
+      "argument_line": 2999,
+      "theorem_line": 3002,
+      "declaration": "C37.dpEnvelope",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "28.4",
+      "kind": "Theorem",
+      "title": "A sufficient margin.",
+      "statement": "Under the hypotheses of Exercise 28.3 suppose P f ≤ R f + τ at every state for every table between −B and B. If τ ≤ (1 − d)T, then μ v + D A ≤ μ w + dT for the occupancy D of p from μ.",
+      "statement_line": 3022,
+      "argument_line": 3024,
+      "theorem_line": 3027,
+      "declaration": "C37.dpMargin",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "29.1",
+      "kind": "Exercise",
+      "title": "Admissible destinations.",
+      "statement": "Check that the destination reader for every state and action is a law whenever 0 ≤ t ≤ 1.",
+      "statement_line": 3071,
+      "argument_line": 3073,
+      "theorem_line": 3076,
+      "declaration": "C37.dpRouteLaw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "29.2",
+      "kind": "Exercise",
+      "title": "The incumbent witnesses.",
+      "statement": "Verify that the zero table evaluates the old policy and that the reader D f = 2f(H) is its occupancy from H.",
+      "statement_line": 3103,
+      "argument_line": 3105,
+      "theorem_line": 3108,
+      "declaration": "C37.dpIncumbent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "29.3",
+      "kind": "Proposition",
+      "title": "Candidate occupancy weights.",
+      "statement": "The new policy has occupancy E f = zf(H) + tzf(T) from H. The weights satisfy (1 + t)z = 2 and z > 0.",
+      "statement_line": 3139,
+      "argument_line": 3141,
+      "theorem_line": 3144,
+      "declaration": "C37.dpCandidate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "29.4",
+      "kind": "Theorem",
+      "title": "The candidate value.",
+      "statement": "The new policy has evaluation −2L at T and z(1 − tL) at H.",
+      "statement_line": 3176,
+      "argument_line": 3178,
+      "theorem_line": 3181,
+      "declaration": "C37.dpDeployed",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "30.1",
+      "kind": "Proposition",
+      "title": "The missing charge.",
+      "statement": "In the two-depot model, U = 2 and G = z(1 − tL). Reading the very same advantage under the candidate occupancy gives G.",
+      "statement_line": 3212,
+      "argument_line": 3214,
+      "theorem_line": 3217,
+      "declaration": "C37.dpAudit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "30.2",
+      "kind": "Exercise",
+      "title": "Three regimes.",
+      "statement": "Prove that G is positive when tL < 1, zero when tL = 1 and negative when tL > 1.",
+      "statement_line": 3235,
+      "argument_line": 3237,
+      "theorem_line": 3240,
+      "declaration": "C37.dpRegimes",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "30.3",
+      "kind": "Exercise",
+      "title": "One chance in eight.",
+      "statement": "For t = 1/8 and L = 16, compute the two candidate occupancy weights, the surrogate and the true gain. Compute also the overstatement U − G.",
+      "statement_line": 3262,
+      "argument_line": 3264,
+      "theorem_line": 3267,
+      "declaration": "C37.dpEighth",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "30.4",
+      "kind": "Theorem",
+      "title": "Any prescribed shortfall.",
+      "statement": "Fix a rational probability 0 < t ≤ 1. For every rational B ≥ 0 there exists a nonnegative rational charge L for which the old-occupancy surrogate equals 2 while the true gain is exactly −B.",
+      "statement_line": 3291,
+      "argument_line": 3293,
+      "theorem_line": 3296,
+      "declaration": "C37.dpShortfall",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "31.1",
+      "kind": "Theorem",
+      "title": "Joining recordings.",
+      "statement": "The return of a prefix followed by a suffix equals the return of the prefix with continuation equal to the return of the suffix, using the same discount throughout.",
+      "statement_line": 3345,
+      "argument_line": 3347,
+      "theorem_line": 3350,
+      "declaration": "C37.tdSplice",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "31.2",
+      "kind": "Proposition",
+      "title": "Boundary error.",
+      "statement": "For continuations a and b the difference of the returns on a recording of length n is g to the power n times a minus b in parentheses.",
+      "statement_line": 3363,
+      "argument_line": 3365,
+      "theorem_line": 3368,
+      "declaration": "C37.tdBoundary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "31.3",
+      "kind": "Exercise",
+      "title": "Recover the continuation.",
+      "statement": "Suppose g is positive and two returns on the same list agree. Prove that the continuations agree, even for an empty list.",
+      "statement_line": 3382,
+      "argument_line": 3384,
+      "theorem_line": 3387,
+      "declaration": "C37.tdRecover",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "31.4",
+      "kind": "Exercise",
+      "title": "A false exit.",
+      "statement": "Evaluate the return of the passage at discount one half, first closing the record with zero and then continuing at eight. Verify that the difference agrees with two discount factors.",
+      "statement_line": 3416,
+      "argument_line": 3418,
+      "theorem_line": 3421,
+      "declaration": "C37.tdDoor",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "32.1",
+      "kind": "Exercise",
+      "title": "Carrying the endpoint.",
+      "statement": "Prove that the endpoint after two consecutive lists is obtained by using the endpoint after the first as the starting prediction for the second.",
+      "statement_line": 3452,
+      "argument_line": 3454,
+      "theorem_line": 3457,
+      "declaration": "C37.tdEndAppend",
+      "axioms": []
+    },
+    {
+      "result": "32.2",
+      "kind": "Theorem",
+      "title": "The path identity.",
+      "statement": "Discounting the TD errors by the same g used for rewards gives the return continued at the endpoint minus the initial prediction.",
+      "statement_line": 3464,
+      "argument_line": 3466,
+      "theorem_line": 3469,
+      "declaration": "C37.tdTelescope",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "32.3",
+      "kind": "Proposition",
+      "title": "Splitting a total.",
+      "statement": "For any error discount d, a prefix of length n contributes its own error total plus d to the power n times the suffix total started at the prefix endpoint.",
+      "statement_line": 3484,
+      "argument_line": 3486,
+      "theorem_line": 3489,
+      "declaration": "C37.tdSplit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "32.4",
+      "kind": "Exercise",
+      "title": "The entrance prediction.",
+      "statement": "Start the passage at prediction two and discount one half. Verify that the successive errors are one and minus two, and their discounted sum vanishes.",
+      "statement_line": 3504,
+      "argument_line": 3506,
+      "theorem_line": 3509,
+      "declaration": "C37.tdCancel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "33.1",
+      "kind": "Exercise",
+      "title": "All the mass.",
+      "statement": "Show that the total for a constant payoff c is c on every recording, including the empty recording.",
+      "statement_line": 3540,
+      "argument_line": 3542,
+      "theorem_line": 3545,
+      "declaration": "C37.tdMass",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "33.2",
+      "kind": "Lemma",
+      "title": "Affine payoffs.",
+      "statement": "Applying the affine map z ↦ a + b z to a payoff f before taking its total gives a plus b times the original total.",
+      "statement_line": 3554,
+      "argument_line": 3556,
+      "theorem_line": 3559,
+      "declaration": "C37.tdAffine",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "33.3",
+      "kind": "Theorem",
+      "title": "Lambda correction.",
+      "statement": "Subtracting the starting prediction from the lambda target gives the sum of TD errors calculated with reward discount g and error discount g l.",
+      "statement_line": 3575,
+      "argument_line": 3577,
+      "theorem_line": 3580,
+      "declaration": "C37.tdLambdaErrors",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "33.4",
+      "kind": "Exercise",
+      "title": "Endpoints of the mixture.",
+      "statement": "On a nonempty recording show that l equal to zero gives the one-step target and l equal to one gives the longest target.",
+      "statement_line": 3594,
+      "argument_line": 3596,
+      "theorem_line": 3599,
+      "declaration": "C37.tdEndpoints",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "34.1",
+      "kind": "Theorem",
+      "title": "The incoming trace.",
+      "statement": "The backward total from trace z equals the forward total plus g l z times the discounted error sum with error discount g l.",
+      "statement_line": 3638,
+      "argument_line": 3640,
+      "theorem_line": 3643,
+      "declaration": "C37.tdIncoming",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "34.2",
+      "kind": "Corollary",
+      "title": "A single scan.",
+      "statement": "The backward total with initial trace zero equals the forward total on every recording.",
+      "statement_line": 3653,
+      "argument_line": 3655,
+      "theorem_line": 3658,
+      "declaration": "C37.tdForwardBackward",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "34.3",
+      "kind": "Exercise",
+      "title": "Two visits.",
+      "statement": "On the passage, start at prediction two and set g and l to one half. Compute the lambda target at the entrance and both total corrections starting with zero trace. Verify that the target is five halves and both totals are minus three halves.",
+      "statement_line": 3669,
+      "argument_line": 3671,
+      "theorem_line": 3674,
+      "declaration": "C37.tdVisits",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "34.4",
+      "kind": "Exercise",
+      "title": "A restart audit.",
+      "statement": "Compare backward totals with incoming traces p and q, all other inputs fixed. Show that their difference is g l times p minus q in parentheses times the discounted error sum on the available recording.",
+      "statement_line": 3685,
+      "argument_line": 3687,
+      "theorem_line": 3690,
+      "declaration": "C37.tdRestart",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "35.1",
+      "kind": "Theorem",
+      "title": "Dependence on initialization.",
+      "statement": "For a list of n rewards the moving learner started at p ends above the one started at q by the signed amount k to the power n times the initial difference p minus q.",
+      "statement_line": 3722,
+      "argument_line": 3724,
+      "theorem_line": 3727,
+      "declaration": "C37.tdCellMemory",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "35.2",
+      "kind": "Proposition",
+      "title": "The first correction to freezing.",
+      "statement": "On two rewards r and s the moving result less the frozen result equals a²(g − 1) times the first TD error.",
+      "statement_line": 3743,
+      "argument_line": 3745,
+      "theorem_line": 3748,
+      "declaration": "C37.tdSecondOrder",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "35.3",
+      "kind": "Exercise",
+      "title": "An order effect.",
+      "statement": "Prove that the frozen predictions agree under this reversal. Show that the moving result in order r,s less the moving result in order s,r equals a²(g − 1)(r − s).",
+      "statement_line": 3757,
+      "argument_line": 3759,
+      "theorem_line": 3762,
+      "declaration": "C37.tdSwap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "35.4",
+      "kind": "Exercise",
+      "title": "Oscillation with growth.",
+      "statement": "Start at one. Set a to three and g to zero. For every n prove that n successive zero rewards produce the prediction minus two raised to n.",
+      "statement_line": 3778,
+      "argument_line": 3780,
+      "theorem_line": 3783,
+      "declaration": "C37.tdUnstable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "36.1",
+      "kind": "Theorem",
+      "title": "Exact attribution.",
+      "statement": "The final estimate from q equals P times q plus W applied to the identity function.",
+      "statement_line": 3827,
+      "argument_line": 3829,
+      "theorem_line": 3832,
+      "declaration": "C37.tdAttribution",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "36.2",
+      "kind": "Exercise",
+      "title": "The missing mass.",
+      "statement": "Replace each target in the payment rule by one. Show that the resulting payments sum to 1 − P, where P is the retention.",
+      "statement_line": 3843,
+      "argument_line": 3845,
+      "theorem_line": 3848,
+      "declaration": "C37.tdPayments",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "36.3",
+      "kind": "Proposition",
+      "title": "One more observation.",
+      "statement": "For rational n and gain a satisfying the accounting identity, the new count n + 1 times M(a,q,y) equals n q plus y. In particular the formula includes the first update from an arbitrary estimate.",
+      "statement_line": 3861,
+      "argument_line": 3863,
+      "theorem_line": 3866,
+      "declaration": "C37.tdMeanStep",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "36.4",
+      "kind": "Exercise",
+      "title": "The full schedule.",
+      "statement": "For a log passing the schedule test from count n, prove that the final count times the final estimate equals n q plus the total of the targets.",
+      "statement_line": 3889,
+      "argument_line": 3891,
+      "theorem_line": 3894,
+      "declaration": "C37.tdMean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "37.1",
+      "kind": "Theorem",
+      "title": "Exact squared error.",
+      "statement": "Averaging the square of the shifted signed sum gives the square of d plus the energy of the weights.",
+      "statement_line": 3928,
+      "argument_line": 3930,
+      "theorem_line": 3933,
+      "declaration": "C37.tdMoment",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "37.2",
+      "kind": "Exercise",
+      "title": "Equally weighted noise.",
+      "statement": "Let n be a natural number and w a rational number such that n w equals one. For the signed sum with n copies of w and no shift, prove that its mean square equals w.",
+      "statement_line": 3942,
+      "argument_line": 3944,
+      "theorem_line": 3947,
+      "declaration": "C37.tdEqualWeights",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "37.3",
+      "kind": "Theorem",
+      "title": "A finite tail bound.",
+      "statement": "The alarm probability multiplied by the threshold is at most d squared plus the energy. The bound holds for every rational threshold and gives an upper bound on probability by division when the threshold is positive.",
+      "statement_line": 3970,
+      "argument_line": 3972,
+      "theorem_line": 3975,
+      "declaration": "C37.tdTail",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "37.4",
+      "kind": "Exercise",
+      "title": "Two resolutions.",
+      "statement": "With shift zero and three weights of one third, calculate the alarm probability at thresholds one and one ninth. Verify that the first probability is strictly smaller than the energy.",
+      "statement_line": 3998,
+      "argument_line": 4000,
+      "theorem_line": 4003,
+      "declaration": "C37.tdThreeSigns",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "38.1",
+      "kind": "Exercise",
+      "title": "Dominance.",
+      "statement": "For any two scores prove that the selected score dominates the score of either action. Also prove that it cannot exceed a common upper bound for the scores.",
+      "statement_line": 4032,
+      "argument_line": 4034,
+      "theorem_line": 4037,
+      "declaration": "C37.tdDominates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "38.2",
+      "kind": "Theorem",
+      "title": "A two-ticket selection inequality.",
+      "statement": "The larger of the two mean scores is at most the mean of the two selected scores.",
+      "statement_line": 4056,
+      "argument_line": 4058,
+      "theorem_line": 4061,
+      "declaration": "C37.tdJensen",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "38.3",
+      "kind": "Proposition",
+      "title": "Exact selection bias.",
+      "statement": "Given a common value m and amplitude h at least zero, the pairs (m+h,m−h) and (m−h,m+h) have action means m and m. The average of their maxima is m+h.",
+      "statement_line": 4073,
+      "argument_line": 4075,
+      "theorem_line": 4078,
+      "declaration": "C37.tdOptimism",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "38.4",
+      "kind": "Exercise",
+      "title": "Splitting selection and evaluation.",
+      "statement": "Allow arbitrary selecting scores u,v. Read the selected action on each of the evaluation pairs (m+h,m−h) and (m−h,m+h). Show that the mean evaluation is m for any rational h.",
+      "statement_line": 4090,
+      "argument_line": 4092,
+      "theorem_line": 4095,
+      "declaration": "C37.tdIndependent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "39.1",
+      "kind": "Lemma",
+      "title": "Comparing two maxima.",
+      "statement": "If Q lies in the E box around T, then the maximum at any state s in Q lies within E of the maximum there in T.",
+      "statement_line": 4124,
+      "argument_line": 4126,
+      "theorem_line": 4129,
+      "declaration": "C37.tdHighNear",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "39.2",
+      "kind": "Theorem",
+      "title": "Accuracy of a sampled target.",
+      "statement": "Suppose the discount g is nonnegative, the row is valid for tolerance h at T, and Q lies in the E box around T. Then the Q target lies within g E + h of T at the sampled cell.",
+      "statement_line": 4165,
+      "argument_line": 4167,
+      "theorem_line": 4170,
+      "declaration": "C37.tdTargetNear",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "39.3",
+      "kind": "Exercise",
+      "title": "Following an action.",
+      "statement": "At nonnegative discount prove that using the recorded next action b gives a target no larger than the greedy target for the same table.",
+      "statement_line": 4182,
+      "argument_line": 4184,
+      "theorem_line": 4187,
+      "declaration": "C37.tdFollow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "39.4",
+      "kind": "Exercise",
+      "title": "Exact on average.",
+      "statement": "In a single state with a zero table, take equiprobable rewards five and minus five at the same cell. Set g to one half and the gain to one. Check that the mean target is zero while neither row is valid at tolerance four.",
+      "statement_line": 4198,
+      "argument_line": 4200,
+      "theorem_line": 4203,
+      "declaration": "C37.tdMeanOnly",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "40.1",
+      "kind": "Lemma",
+      "title": "Blending two intervals.",
+      "statement": "Suppose q is within F of t and y is within H of t. For zero ≤ a ≤ one, the blend M(a,q,y) lies within M(a,F,H) of t.",
+      "statement_line": 4223,
+      "argument_line": 4225,
+      "theorem_line": 4228,
+      "declaration": "C37.tdBlendNear",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "40.2",
+      "kind": "Exercise",
+      "title": "An untouched cell.",
+      "statement": "For any index unequal to the sampled index, prove that a lookup after the write returns the old score, without a bound on the gain.",
+      "statement_line": 4252,
+      "argument_line": 4254,
+      "theorem_line": 4257,
+      "declaration": "C37.tdUntouched",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "40.3",
+      "kind": "Theorem",
+      "title": "Box invariance.",
+      "statement": "Suppose g is nonnegative, g E + h ≤ E, Q lies in the E box around T and the sampled row is valid at tolerance h. Then the updated table lies in that same box.",
+      "statement_line": 4268,
+      "argument_line": 4270,
+      "theorem_line": 4273,
+      "declaration": "C37.tdKeep",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "40.4",
+      "kind": "Exercise",
+      "title": "The outer endpoint.",
+      "statement": "For nonnegative F and H take q = t + F and y = t + H. Verify the two interval hypotheses. Prove that any radius B containing their blend around t has B at least M(a,F,H).",
+      "statement_line": 4297,
+      "argument_line": 4299,
+      "theorem_line": 4302,
+      "declaration": "C37.tdBlendSharp",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "41.1",
+      "kind": "Exercise",
+      "title": "A split scan.",
+      "statement": "Show that running the scan on a concatenation gives the table obtained by first scanning the prefix and then scanning the suffix on the resulting table.",
+      "statement_line": 4332,
+      "argument_line": 4334,
+      "theorem_line": 4337,
+      "declaration": "C37.tdScanAppend",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "41.2",
+      "kind": "Lemma",
+      "title": "A sound log.",
+      "statement": "If g is nonnegative and H = g E + h ≤ E, scanning any list of valid rows at tolerance h preserves membership in the E box around T.",
+      "statement_line": 4345,
+      "argument_line": 4347,
+      "theorem_line": 4350,
+      "declaration": "C37.tdScanBox",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "41.3",
+      "kind": "Theorem",
+      "title": "Full replacement.",
+      "statement": "Under the assumptions of the sound-log lemma, suppose all gains are one. Fix a cell i. If it already has radius H or appears as a sampled cell in the list, then its final radius is at most H. In particular the estimate applies to every cell in a complete sweep.",
+      "statement_line": 4366,
+      "argument_line": 4368,
+      "theorem_line": 4371,
+      "declaration": "C37.tdFull",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "41.4",
+      "kind": "Exercise",
+      "title": "A lookup without a write.",
+      "statement": "Run the indicated row with gain one. Check that the first score becomes two while the second remains four, even though the maximum read during the update was four.",
+      "statement_line": 4409,
+      "argument_line": 4411,
+      "theorem_line": 4414,
+      "declaration": "C37.tdMissing",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "42.1",
+      "kind": "Exercise",
+      "title": "Range of the product.",
+      "statement": "Show that for a sound list the retained fraction at every cell lies between zero and one.",
+      "statement_line": 4439,
+      "argument_line": 4441,
+      "theorem_line": 4444,
+      "declaration": "C37.tdLeftBounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "42.2",
+      "kind": "Theorem",
+      "title": "Cellwise error after replay.",
+      "statement": "Suppose g is nonnegative, H ≤ E, the initial table lies in the E box around T and the log is sound. If the initial score at i is within F of T(i), its final score is within R(i) F + (1 − R(i)) H of T(i).",
+      "statement_line": 4465,
+      "argument_line": 4467,
+      "theorem_line": 4470,
+      "declaration": "C37.tdLocal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "42.3",
+      "kind": "Corollary",
+      "title": "Effective step size.",
+      "statement": "Under the global assumptions of the local theorem, a block covering its cells at level a sends the E box into the box of radius M(a,E,H).",
+      "statement_line": 4513,
+      "argument_line": 4515,
+      "theorem_line": 4518,
+      "declaration": "C37.tdSweep",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "42.4",
+      "kind": "Exercise",
+      "title": "Two visits each.",
+      "statement": "With one state, make four writes in alternating action order, all with gain one half. Verify coverage at level three quarters independently of the four rewards.",
+      "statement_line": 4533,
+      "argument_line": 4535,
+      "theorem_line": 4538,
+      "declaration": "C37.tdAlternating",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "43.1",
+      "kind": "Exercise",
+      "title": "Isolating the excess.",
+      "statement": "Substitute E = B + D and h = (1 − g)B into M(a,E,g E + h). Show that the result is B + k D for arbitrary rational inputs.",
+      "statement_line": 4560,
+      "argument_line": 4562,
+      "theorem_line": 4565,
+      "declaration": "C37.tdExcess",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "43.2",
+      "kind": "Lemma",
+      "title": "A permissible rate.",
+      "statement": "Suppose g and a lie in the unit interval and D is nonnegative. Then k lies in the unit interval, k D is nonnegative and the target budget g(B + D) + (1 − g)B is at most B + D.",
+      "statement_line": 4572,
+      "argument_line": 4574,
+      "theorem_line": 4577,
+      "declaration": "C37.tdRateBounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "43.3",
+      "kind": "Theorem",
+      "title": "A finite replay bound.",
+      "statement": "Let g and a lie in the unit interval and let B and D be nonnegative. If Q starts in the box of radius B + D about T and n blocks pass the common tests, their concatenated scan ends in the box of radius B + k to the power n times D.",
+      "statement_line": 4604,
+      "argument_line": 4606,
+      "theorem_line": 4609,
+      "declaration": "C37.tdMany",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "43.4",
+      "kind": "Exercise",
+      "title": "Budget for two blocks.",
+      "statement": "Set g and a to one half, B to two and D to four. Verify that the certified radius starts at six, equals five after one block and falls below nine halves after two blocks. Compute the radius at that crossing exactly.",
+      "statement_line": 4634,
+      "argument_line": 4636,
+      "theorem_line": 4639,
+      "declaration": "C37.tdBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "44.1",
+      "kind": "Exercise",
+      "title": "Admission to the bound.",
+      "statement": "For the zero reference, verify soundness of this block at tolerance one and coverage at level one half.",
+      "statement_line": 4666,
+      "argument_line": 4668,
+      "theorem_line": 4671,
+      "declaration": "C37.tdPairValid",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "44.2",
+      "kind": "Proposition",
+      "title": "One exact block.",
+      "statement": "For any nonnegative rational D the block sends the constant table 2 + D to the constant table 2 + (3/4)D.",
+      "statement_line": 4688,
+      "argument_line": 4690,
+      "theorem_line": 4693,
+      "declaration": "C37.tdPairStep",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "44.3",
+      "kind": "Theorem",
+      "title": "Simultaneous attainment.",
+      "statement": "For every natural n and nonnegative D, scanning n copies of the block from the constant table 2 + D gives the constant table with value 2 + (3/4)ⁿD.",
+      "statement_line": 4722,
+      "argument_line": 4724,
+      "theorem_line": 4727,
+      "declaration": "C37.tdPairExact",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "44.4",
+      "kind": "Exercise",
+      "title": "A necessary radius.",
+      "statement": "With n and D as before, suppose the output of the repeated scan lies in a box of radius E around the zero table. Prove that E is at least the value 2 + (3/4)ⁿD.",
+      "statement_line": 4743,
+      "argument_line": 4745,
+      "theorem_line": 4748,
+      "declaration": "C37.tdNecessary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "45.1",
+      "kind": "Exercise",
+      "title": "The score of the chosen action.",
+      "statement": "Show that the Q score of its own greedy action at s is the maximum Q score at that state.",
+      "statement_line": 4772,
+      "argument_line": 4774,
+      "theorem_line": 4777,
+      "declaration": "C37.tdOwn",
+      "axioms": []
+    },
+    {
+      "result": "45.2",
+      "kind": "Theorem",
+      "title": "The cost of acting on Q.",
+      "statement": "If Q lies in the E box around T, then at every state the T score of the action chosen by Q is at most 2 E below the maximum T score.",
+      "statement_line": 4783,
+      "argument_line": 4785,
+      "theorem_line": 4788,
+      "declaration": "C37.tdLoss",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "45.3",
+      "kind": "Exercise",
+      "title": "Equality at the threshold.",
+      "statement": "For any positive E take a single state with reference scores 2 E and zero in false,true order. Give both learned actions score E. Show that the learned table is in the E box and the loss of its greedy action on the reference is exactly 2 E.",
+      "statement_line": 4801,
+      "argument_line": 4803,
+      "theorem_line": 4806,
+      "declaration": "C37.tdTie",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "45.4",
+      "kind": "Theorem",
+      "title": "Stable greedy instruction.",
+      "statement": "Under the assumptions of the finite replay bound, write E = B + kⁿD for its certified radius after n blocks. Fix a state s where every action other than the reference choice loses strictly more than 2 E in reference score. After scanning the blocks followed by any list sound at tolerance (1 − g)B, the learned greedy action at s equals the reference choice there.",
+      "statement_line": 4825,
+      "argument_line": 4827,
+      "theorem_line": 4830,
+      "declaration": "C37.tdStable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "46.1",
+      "kind": "Lemma",
+      "title": "Same readings on the list.",
+      "statement": "If functions f and g agree on every index in the list, their sums agree even when they differ elsewhere.",
+      "statement_line": 4873,
+      "argument_line": 4875,
+      "theorem_line": 4878,
+      "declaration": "C37.offEq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "46.2",
+      "kind": "Exercise",
+      "title": "Comparing two totals.",
+      "statement": "Prove the analogous order statement with weak inequalities in place of equalities.",
+      "statement_line": 4888,
+      "argument_line": 4890,
+      "theorem_line": 4893,
+      "declaration": "C37.offLe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "46.3",
+      "kind": "Proposition",
+      "title": "The signed contrast.",
+      "statement": "The difference of the values of p and q on y equals the value of their pointwise difference on y.",
+      "statement_line": 4909,
+      "argument_line": 4911,
+      "theorem_line": 4914,
+      "declaration": "C37.offDiff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "46.4",
+      "kind": "Exercise",
+      "title": "How much does duplication matter?",
+      "statement": "Calculate the reading on two copies of i. Determine when duplicating a recorded atom doubles its contribution.",
+      "statement_line": 4921,
+      "argument_line": 4923,
+      "theorem_line": 4926,
+      "declaration": "C37.offTwice",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "47.1",
+      "kind": "Lemma",
+      "title": "Mass after weighting.",
+      "statement": "The product of behavior mass and importance weight equals the masked target mass at every cell.",
+      "statement_line": 4951,
+      "argument_line": 4953,
+      "theorem_line": 4956,
+      "declaration": "C37.offReweight",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "47.2",
+      "kind": "Exercise",
+      "title": "What does the weighted reading estimate?",
+      "statement": "Express the population reading with importance weights as a value under a masked law.",
+      "statement_line": 4962,
+      "argument_line": 4964,
+      "theorem_line": 4967,
+      "declaration": "C37.offObserved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "47.3",
+      "kind": "Theorem",
+      "title": "Exact recovery under coverage.",
+      "statement": "Suppose that on the list every zero of b is a zero of p. For every payoff y the weighted population value is the target value.",
+      "statement_line": 4980,
+      "argument_line": 4982,
+      "theorem_line": 4985,
+      "declaration": "C37.offCover",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "47.4",
+      "kind": "Exercise",
+      "title": "Can a different finite weight help?",
+      "statement": "Show that a behavior null cell cannot be made to have a nonzero weighted mass by changing its weight.",
+      "statement_line": 4997,
+      "argument_line": 4999,
+      "theorem_line": 5002,
+      "declaration": "C37.offNull",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "48.1",
+      "kind": "Proposition",
+      "title": "One decision.",
+      "statement": "At a step with nonzero behavior action factor, multiplying the old joint factor by the local ratio gives the new joint factor.",
+      "statement_line": 5029,
+      "argument_line": 5031,
+      "theorem_line": 5034,
+      "declaration": "C37.offStepEq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "48.2",
+      "kind": "Exercise",
+      "title": "Prefix and continuation.",
+      "statement": "Show that the product reading on a concatenation is the product of the two readings.",
+      "statement_line": 5041,
+      "argument_line": 5043,
+      "theorem_line": 5046,
+      "declaration": "C37.offConcat",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "48.3",
+      "kind": "Theorem",
+      "title": "Pathwise cancellation.",
+      "statement": "If every old action factor on the path is nonzero, the old path mass times the product of local ratios equals the new path mass.",
+      "statement_line": 5056,
+      "argument_line": 5058,
+      "theorem_line": 5061,
+      "declaration": "C37.offPath",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "48.4",
+      "kind": "Exercise",
+      "title": "A long sequence of fair choices.",
+      "statement": "A deterministic target insists on the same choice at n binary decisions that behavior makes fairly. With unit environment factors, show that the importance product on the specified path is two to the n.",
+      "statement_line": 5075,
+      "argument_line": 5077,
+      "theorem_line": 5080,
+      "declaration": "C37.offFair",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "49.1",
+      "kind": "Lemma",
+      "title": "An exact remainder.",
+      "statement": "Subtract the population importance reading from the target value. The remainder equals the value on the missing part of the target.",
+      "statement_line": 5108,
+      "argument_line": 5110,
+      "theorem_line": 5113,
+      "declaration": "C37.offGap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "49.2",
+      "kind": "Exercise",
+      "title": "A total with no signal.",
+      "statement": "Prove that summing a constant zero function on any list gives zero.",
+      "statement_line": 5123,
+      "argument_line": 5125,
+      "theorem_line": 5128,
+      "declaration": "C37.offZero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "49.3",
+      "kind": "Theorem",
+      "title": "The missing mass bound.",
+      "statement": "For any nonnegative mass q on the list and any unit payoff, its value lies between zero and the total mass q. This includes q equal to the hole of a nonnegative target.",
+      "statement_line": 5133,
+      "argument_line": 5135,
+      "theorem_line": 5138,
+      "declaration": "C37.offUnitBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "49.4",
+      "kind": "Exercise",
+      "title": "A completion that reaches the ceiling.",
+      "statement": "Keep the original payoff wherever behavior is nonzero and assign one elsewhere. Show that the importance reading is unchanged and the missing contribution equals the entire missing mass.",
+      "statement_line": 5159,
+      "argument_line": 5161,
+      "theorem_line": 5164,
+      "declaration": "C37.offFull",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "50.1",
+      "kind": "Lemma",
+      "title": "A ceiling and its slack.",
+      "statement": "A capped weight is at most both the original weight and the ceiling. The discarded mass is nonnegative at each cell of nonnegative behavior mass.",
+      "statement_line": 5193,
+      "argument_line": 5195,
+      "theorem_line": 5198,
+      "declaration": "C37.offCeiling",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "50.2",
+      "kind": "Exercise",
+      "title": "Move a factor to the law.",
+      "statement": "Show that weighting the payoff by w gives the same value as weighting each behavior mass by w.",
+      "statement_line": 5207,
+      "argument_line": 5209,
+      "theorem_line": 5212,
+      "declaration": "C37.offLaw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "50.3",
+      "kind": "Proposition",
+      "title": "The price of clipping.",
+      "statement": "The uncapped population reading minus the capped reading equals the value of the discarded mass against the payoff.",
+      "statement_line": 5220,
+      "argument_line": 5222,
+      "theorem_line": 5225,
+      "declaration": "C37.offClip",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "50.4",
+      "kind": "Exercise",
+      "title": "A guarantee without tail smoothness.",
+      "statement": "For nonnegative behavior masses and unit payoffs prove that capping decreases the population reading by a quantity between zero and the sum of discarded masses.",
+      "statement_line": 5236,
+      "argument_line": 5238,
+      "theorem_line": 5241,
+      "declaration": "C37.offClipBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "51.1",
+      "kind": "Proposition",
+      "title": "Splitting the risk.",
+      "statement": "For success probability p and payment c the mean squared error is the squared bias plus p(1 − p)c².",
+      "statement_line": 5262,
+      "argument_line": 5264,
+      "theorem_line": 5267,
+      "declaration": "C37.offSplit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "51.2",
+      "kind": "Exercise",
+      "title": "Enforce unbiasedness.",
+      "statement": "At positive p show that paying one over p has mean one and risk one over p minus one.",
+      "statement_line": 5273,
+      "argument_line": 5275,
+      "theorem_line": 5278,
+      "declaration": "C37.offUnbiased",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "51.3",
+      "kind": "Theorem",
+      "title": "The best triggered payment.",
+      "statement": "For every nonnegative p, the risk at payment one is at most the risk at any rational payment c.",
+      "statement_line": 5292,
+      "argument_line": 5294,
+      "theorem_line": 5297,
+      "declaration": "C37.offBestPay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "51.4",
+      "kind": "Exercise",
+      "title": "Three fair decisions.",
+      "statement": "Evaluate the risks at success probability one eighth with payments eight, two and one. Order the three choices by risk.",
+      "statement_line": 5310,
+      "argument_line": 5312,
+      "theorem_line": 5315,
+      "declaration": "C37.offThree",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "52.1",
+      "kind": "Lemma",
+      "title": "A row of the correction.",
+      "statement": "At a cell with masses b and p, weight w, prediction m and reward y, the error of the corrected contribution factors as the mass error times the residual.",
+      "statement_line": 5336,
+      "argument_line": 5338,
+      "theorem_line": 5341,
+      "declaration": "C37.offRow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "52.2",
+      "kind": "Exercise",
+      "title": "A product error over the log.",
+      "statement": "Derive the exact error of the corrected population reading as a signed value on the residuals with masses equal to reweighted behavior minus target.",
+      "statement_line": 5346,
+      "argument_line": 5348,
+      "theorem_line": 5351,
+      "declaration": "C37.offProduct",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "52.3",
+      "kind": "Theorem",
+      "title": "Local double robustness.",
+      "statement": "Suppose at each listed cell that either the weighted mass is right or the prediction is right. Then the corrected value is exact.",
+      "statement_line": 5364,
+      "argument_line": 5366,
+      "theorem_line": 5369,
+      "declaration": "C37.offEither",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "52.4",
+      "kind": "Exercise",
+      "title": "Where must the simulator be right?",
+      "statement": "For the exact importance weight, prove that it suffices for m to equal y on all behavior null cells in the list.",
+      "statement_line": 5383,
+      "argument_line": 5385,
+      "theorem_line": 5388,
+      "declaration": "C37.offRepair",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "53.1",
+      "kind": "Lemma",
+      "title": "Energy has a sign.",
+      "statement": "The self-pairing of any rational table on the list is nonnegative.",
+      "statement_line": 5411,
+      "argument_line": 5413,
+      "theorem_line": 5416,
+      "declaration": "C37.offPos",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "53.2",
+      "kind": "Exercise",
+      "title": "Exchange the teams.",
+      "statement": "Prove that the cross reading is invariant under exchanging the mass and payoff functions. Explain why the operation requires signed weights in general.",
+      "statement_line": 5428,
+      "argument_line": 5430,
+      "theorem_line": 5433,
+      "declaration": "C37.offSym",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "53.3",
+      "kind": "Proposition",
+      "title": "A quadratic experiment.",
+      "statement": "The energy of a times f minus b times g is a squared times the energy of f plus b squared times the energy of g minus twice ab times the cross reading.",
+      "statement_line": 5444,
+      "argument_line": 5446,
+      "theorem_line": 5449,
+      "declaration": "C37.offExpand",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "53.4",
+      "kind": "Exercise",
+      "title": "A certificate requiring no division.",
+      "statement": "Deduce that twice the cross reading lies between the negative and positive sums of the two energies.",
+      "statement_line": 5458,
+      "argument_line": 5460,
+      "theorem_line": 5463,
+      "declaration": "C37.offEnergy",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "54.1",
+      "kind": "Lemma",
+      "title": "A null fit has zero cross reading.",
+      "statement": "If the first energy on the list vanishes, then its cross reading with any table vanishes.",
+      "statement_line": 5479,
+      "argument_line": 5481,
+      "theorem_line": 5484,
+      "declaration": "C37.offAnnihilate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "54.2",
+      "kind": "Exercise",
+      "title": "The cost of projecting.",
+      "statement": "Compute the energy of D times f minus A times g. Express it as A times the difference between AB and D squared.",
+      "statement_line": 5508,
+      "argument_line": 5510,
+      "theorem_line": 5513,
+      "declaration": "C37.offProj",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "54.3",
+      "kind": "Theorem",
+      "title": "Cauchy and Schwarz on the log.",
+      "statement": "The square of the cross reading is bounded by the product of the energies.",
+      "statement_line": 5523,
+      "argument_line": 5525,
+      "theorem_line": 5528,
+      "declaration": "C37.offCS",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "54.4",
+      "kind": "Exercise",
+      "title": "A sharp error guarantee.",
+      "statement": "Bound the squared error in the corrected population reading by the product of the mass-error and residual energies. Show that the underlying product inequality is attained by equal error tables.",
+      "statement_line": 5544,
+      "argument_line": 5546,
+      "theorem_line": 5549,
+      "declaration": "C37.offDRBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "55.1",
+      "kind": "Lemma",
+      "title": "Two admissible worlds.",
+      "statement": "The tables of lower and upper endpoints both fit the box.",
+      "statement_line": 5579,
+      "argument_line": 5581,
+      "theorem_line": 5584,
+      "declaration": "C37.offEnds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "55.2",
+      "kind": "Exercise",
+      "title": "A fixed cell.",
+      "statement": "If the bounds coincide at an index, prove that any two admissible worlds agree there.",
+      "statement_line": 5590,
+      "argument_line": 5592,
+      "theorem_line": 5595,
+      "declaration": "C37.offFixed",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "55.3",
+      "kind": "Proposition",
+      "title": "Convexity of the uncertainty set.",
+      "statement": "A mixture of two admissible worlds, with rational fraction a between zero and one, fits the box.",
+      "statement_line": 5607,
+      "argument_line": 5609,
+      "theorem_line": 5612,
+      "declaration": "C37.offFitsMix",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "55.4",
+      "kind": "Exercise",
+      "title": "Interpolate the readings.",
+      "statement": "Show that the value of the mixed world equals the corresponding mixture of the two values. Allow a signed law and any rational fraction.",
+      "statement_line": 5626,
+      "argument_line": 5628,
+      "theorem_line": 5631,
+      "declaration": "C37.offAffine",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "56.1",
+      "kind": "Lemma",
+      "title": "The two adversaries are feasible.",
+      "statement": "For every coefficient table d, both corners selected by its signs fit the original box.",
+      "statement_line": 5655,
+      "argument_line": 5657,
+      "theorem_line": 5660,
+      "declaration": "C37.offCorners",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "56.2",
+      "kind": "Exercise",
+      "title": "A negative coefficient.",
+      "statement": "Given x between l and h and a nonpositive coefficient t, bound tx from below by th and from above by tl.",
+      "statement_line": 5669,
+      "argument_line": 5671,
+      "theorem_line": 5674,
+      "declaration": "C37.offReverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "56.3",
+      "kind": "Theorem",
+      "title": "The cell interval.",
+      "statement": "In every admissible world the signed contribution of any cell lies between the contributions of the bad and good corners in that order.",
+      "statement_line": 5683,
+      "argument_line": 5685,
+      "theorem_line": 5688,
+      "declaration": "C37.offCell",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "56.4",
+      "kind": "Exercise",
+      "title": "One corner for the entire log.",
+      "statement": "Prove the corresponding pair of inequalities for the signed values summed over the list.",
+      "statement_line": 5700,
+      "argument_line": 5702,
+      "theorem_line": 5705,
+      "declaration": "C37.offBracket",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "57.1",
+      "kind": "Proposition",
+      "title": "A test for safe replacement.",
+      "statement": "Every admissible gain is nonnegative if and only if the lower endpoint is nonnegative.",
+      "statement_line": 5727,
+      "argument_line": 5729,
+      "theorem_line": 5732,
+      "declaration": "C37.offSafe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "57.2",
+      "kind": "Exercise",
+      "title": "A mixing fraction.",
+      "statement": "For rational numbers l strictly below u and z in their closed interval, prove that a equal to the ratio of z minus l to u minus l lies in the unit interval and interpolates z.",
+      "statement_line": 5742,
+      "argument_line": 5744,
+      "theorem_line": 5747,
+      "declaration": "C37.offFraction",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "57.3",
+      "kind": "Theorem",
+      "title": "The exact identified set.",
+      "statement": "A rational gain z is attained in an admissible world if and only if it lies between L and U, including the endpoints.",
+      "statement_line": 5759,
+      "argument_line": 5761,
+      "theorem_line": 5764,
+      "declaration": "C37.offSet",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "57.4",
+      "kind": "Exercise",
+      "title": "When uncertainty cancels.",
+      "statement": "Suppose each listed cell has either zero contrast or coincident bounds. Show that every two admissible worlds give the same contrast reading.",
+      "statement_line": 5783,
+      "argument_line": 5785,
+      "theorem_line": 5788,
+      "declaration": "C37.offCancel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "58.1",
+      "kind": "Lemma",
+      "title": "Two policy values.",
+      "statement": "For any rational river return z, the old value is z divided by two and the new value is z divided by two plus one half.",
+      "statement_line": 5828,
+      "argument_line": 5830,
+      "theorem_line": 5833,
+      "declaration": "C37.offRoutes",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "58.2",
+      "kind": "Exercise",
+      "title": "Two worlds for each policy.",
+      "statement": "Show that changing z from zero to one increases the value of each rule by exactly one half.",
+      "statement_line": 5840,
+      "argument_line": 5842,
+      "theorem_line": 5845,
+      "declaration": "C37.offMove",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "58.3",
+      "kind": "Proposition",
+      "title": "A point-identified gain.",
+      "statement": "The gain in the same world is exactly one half for every rational z.",
+      "statement_line": 5855,
+      "argument_line": 5857,
+      "theorem_line": 5860,
+      "declaration": "C37.offOneWorld",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "58.4",
+      "kind": "Exercise",
+      "title": "What separate pessimism misses.",
+      "statement": "Show that comparing the new rule at z equal to zero with the old at z equal to one gives a difference of zero. Can a common z give that difference?",
+      "statement_line": 5867,
+      "argument_line": 5869,
+      "theorem_line": 5872,
+      "declaration": "C37.offSeparate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "59.1",
+      "kind": "Lemma",
+      "title": "Episode-level mixing.",
+      "statement": "Giving the episode law of the new policy weight a and the old law weight one minus a yields the same mixture of their values against any common return table.",
+      "statement_line": 5892,
+      "argument_line": 5894,
+      "theorem_line": 5897,
+      "declaration": "C37.offDeploy",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "59.2",
+      "kind": "Exercise",
+      "title": "The two lost opportunities.",
+      "statement": "Express the old value minus the mixed value as minus a times the gain z. Express the new value minus the mixed value as (1 − a)z.",
+      "statement_line": 5904,
+      "argument_line": 5906,
+      "theorem_line": 5909,
+      "declaration": "C37.offOpportunities",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "59.3",
+      "kind": "Theorem",
+      "title": "Two endpoint checks suffice.",
+      "statement": "For an ordered interval and a valid probability a, the budget certificate holds if and only if minus a times l and (1 − a)u are each at most the budget.",
+      "statement_line": 5925,
+      "argument_line": 5927,
+      "theorem_line": 5930,
+      "declaration": "C37.offTests",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "59.4",
+      "kind": "Exercise",
+      "title": "Budget zero under dominance.",
+      "statement": "If every gain is nonnegative, verify zero regret by always choosing the new rule. If every gain is nonpositive, verify zero regret by keeping the old one.",
+      "statement_line": 5943,
+      "argument_line": 5945,
+      "theorem_line": 5948,
+      "declaration": "C37.offDominant",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "60.1",
+      "kind": "Lemma",
+      "title": "The balancing coin is legal.",
+      "statement": "If d and u are nonnegative and their sum is positive, the coin u/(d + u) belongs to the unit interval.",
+      "statement_line": 5968,
+      "argument_line": 5970,
+      "theorem_line": 5973,
+      "declaration": "C37.offLegal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "60.2",
+      "kind": "Exercise",
+      "title": "Equalize and clear.",
+      "statement": "Prove that the two endpoint losses of the balancing coin are equal to its price, and that multiplying this price by the spread gives du.",
+      "statement_line": 5985,
+      "argument_line": 5987,
+      "theorem_line": 5990,
+      "declaration": "C37.offBalance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "60.3",
+      "kind": "Proposition",
+      "title": "A feasible price.",
+      "statement": "Under the same sign and positive spread conditions, the balancing coin satisfies the all-world certificate at its price.",
+      "statement_line": 5999,
+      "argument_line": 6001,
+      "theorem_line": 6004,
+      "declaration": "C37.offUpper",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "60.4",
+      "kind": "Exercise",
+      "title": "The adversary's weights.",
+      "statement": "Show that u times the loss at the negative endpoint plus d times the loss at the positive endpoint is du, for any coin a. Interpret the coefficients when both endpoints have positive magnitude.",
+      "statement_line": 6013,
+      "argument_line": 6015,
+      "theorem_line": 6018,
+      "declaration": "C37.offAdversary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "61.1",
+      "kind": "Theorem",
+      "title": "The unavoidable price.",
+      "statement": "If d and u are nonnegative with positive sum and any proposed fraction a passes both regret tests throughout the interval from minus d to u at budget e, then the price of the balancing coin is at most e.",
+      "statement_line": 6029,
+      "argument_line": 6031,
+      "theorem_line": 6034,
+      "declaration": "C37.offLower",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "61.2",
+      "kind": "Exercise",
+      "title": "Uniqueness in the interior.",
+      "statement": "When d and u are both positive show that any fraction attaining the balancing price must equal the balancing coin.",
+      "statement_line": 6048,
+      "argument_line": 6050,
+      "theorem_line": 6053,
+      "declaration": "C37.offUnique",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "61.3",
+      "kind": "Theorem",
+      "title": "Exact reduction of the game.",
+      "statement": "The world certificate holds if and only if the interval certificate holds with the two sign-corner endpoints, for any rational fraction and budget.",
+      "statement_line": 6080,
+      "argument_line": 6082,
+      "theorem_line": 6085,
+      "declaration": "C37.offGame",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "61.4",
+      "kind": "Exercise",
+      "title": "The collapsed game.",
+      "statement": "If the gain interval contains only zero, characterize all feasible budgets at any fraction. Why omit this case from the quotient formula?",
+      "statement_line": 6098,
+      "argument_line": 6100,
+      "theorem_line": 6103,
+      "declaration": "C37.offCollapsed",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "62.1",
+      "kind": "Lemma",
+      "title": "Feasibility on actual episodes.",
+      "statement": "If the lower and upper corner readings are minus d and u with d and u positive, the balancing coin gives a world certificate at its price.",
+      "statement_line": 6121,
+      "argument_line": 6123,
+      "theorem_line": 6126,
+      "declaration": "C37.offPossible",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "62.2",
+      "kind": "Exercise",
+      "title": "No cheaper budget in the box.",
+      "statement": "Under the same assumptions prove that every world certificate, for any proposed coin, has budget at least the balancing price.",
+      "statement_line": 6135,
+      "argument_line": 6137,
+      "theorem_line": 6140,
+      "declaration": "C37.offNecessary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "62.3",
+      "kind": "Exercise",
+      "title": "A budget cannot be negative.",
+      "statement": "For an arbitrary box and legal coin prove that a valid world certificate has nonnegative budget.",
+      "statement_line": 6149,
+      "argument_line": 6151,
+      "theorem_line": 6154,
+      "declaration": "C37.offPositiveBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "62.4",
+      "kind": "Theorem",
+      "title": "Minimax deployment.",
+      "statement": "For every list, box and contrast the returned probability is legal and its budget is valid in every admissible world. Every other legal probability with a valid budget pays at least this budget.",
+      "statement_line": 6177,
+      "argument_line": 6179,
+      "theorem_line": 6182,
+      "declaration": "C37.offMinimax",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "63.1",
+      "kind": "Lemma",
+      "title": "A product bounded by a square.",
+      "statement": "For every rational c, its square is nonnegative and the product of t minus c with t plus c is at most t squared for any rational t.",
+      "statement_line": 6218,
+      "argument_line": 6220,
+      "theorem_line": 6223,
+      "declaration": "C37.offSquare",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "63.2",
+      "kind": "Exercise",
+      "title": "A crossing window.",
+      "statement": "When the lower endpoint is strictly negative and the upper strictly positive, show that the balancing price is at most half the radius.",
+      "statement_line": 6230,
+      "argument_line": 6232,
+      "theorem_line": 6235,
+      "declaration": "C37.offHalf",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "63.3",
+      "kind": "Theorem",
+      "title": "A budget for every center.",
+      "statement": "For every c and nonnegative t, the probability selected by the window rule is legal, gives a certificate at the returned price and has price at most t divided by two.",
+      "statement_line": 6248,
+      "argument_line": 6250,
+      "theorem_line": 6253,
+      "declaration": "C37.offRadius",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "63.4",
+      "kind": "Exercise",
+      "title": "The most difficult center.",
+      "statement": "Show that any certificate on the symmetric interval from minus t to t, for nonnegative t, requires budget at least t divided by two. Include zero radius.",
+      "statement_line": 6272,
+      "argument_line": 6274,
+      "theorem_line": 6277,
+      "declaration": "C37.offSymmetric",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "64.1",
+      "kind": "Lemma",
+      "title": "The remaining window.",
+      "statement": "For any observed x and unmeasured y in the unit signed interval, with t nonnegative, the gain is between sx minus t and sx plus t.",
+      "statement_line": 6303,
+      "argument_line": 6305,
+      "theorem_line": 6308,
+      "declaration": "C37.offRemaining",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "64.2",
+      "kind": "Exercise",
+      "title": "Build the contingent policy.",
+      "statement": "For t nonnegative prove that choosing the window probability after observing x guarantees a common budget t divided by two.",
+      "statement_line": 6316,
+      "argument_line": 6318,
+      "theorem_line": 6321,
+      "declaration": "C37.offAfter",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "64.3",
+      "kind": "Theorem",
+      "title": "A lower bound against every strategy.",
+      "statement": "Every valid first-coordinate audit has budget at least t divided by two.",
+      "statement_line": 6336,
+      "argument_line": 6338,
+      "theorem_line": 6341,
+      "declaration": "C37.offBefore",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "64.4",
+      "kind": "Exercise",
+      "title": "What is forced at a neutral observation?",
+      "statement": "For positive t show that every strategy with budget t divided by two must switch with probability one half after observing zero.",
+      "statement_line": 6349,
+      "argument_line": 6351,
+      "theorem_line": 6354,
+      "declaration": "C37.offNeutral",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "65.1",
+      "kind": "Theorem",
+      "title": "The optimal single measurement.",
+      "statement": "For nonnegative s and t the test price is attainable and is at most every budget achievable with one test. It equals half the smaller exposure and is achieved by inspecting a route with larger exposure.",
+      "statement_line": 6386,
+      "argument_line": 6388,
+      "theorem_line": 6391,
+      "declaration": "C37.offChoose",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "65.2",
+      "kind": "Exercise",
+      "title": "A fair coin with no test.",
+      "statement": "Show that a fair coin guarantees half the sum of the two nonnegative exposures as a budget without observing either payoff.",
+      "statement_line": 6418,
+      "argument_line": 6420,
+      "theorem_line": 6423,
+      "declaration": "C37.offFairBlind",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "65.3",
+      "kind": "Exercise",
+      "title": "Two indistinguishable extremes.",
+      "statement": "Prove that any blind certificate requires budget at least half the sum of the exposures.",
+      "statement_line": 6433,
+      "argument_line": 6435,
+      "theorem_line": 6438,
+      "declaration": "C37.offBlindCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "65.4",
+      "kind": "Corollary",
+      "title": "The dispatch budget.",
+      "statement": "At exposures one half and one quarter, a blind fair coin attains the optimal budget three eighths. Measuring the river attains the optimal one-test budget one eighth. Any rule measuring the ring road requires at least one quarter and this is attainable.",
+      "statement_line": 6452,
+      "argument_line": 6454,
+      "theorem_line": 6457,
+      "declaration": "C37.offDispatch",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

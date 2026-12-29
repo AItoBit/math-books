@@ -1,0 +1,1295 @@
+{
+  "source_sha256": "1af00f60e6e9f917815b375c80a9eb37cb3048b336e18909a2b04a4d08c2880c",
+  "lean": "4.36.0",
+  "theorems": 260,
+  "dependencies": {
+    "C37.bpConst": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpNested": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpMeanLe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpInvisible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpLinear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpMinus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpAllowance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpUniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpMember": [],
+    "C37.bpTie": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpMax": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpCeiling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpSure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpWait": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpQBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpQMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpRunBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpBonus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpFinal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpSplit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpDominates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpAttains": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpOptimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpRandomCeiling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpEmbedded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpHistBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpLeast": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpThreshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpTwoShifts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpIncentive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpClock": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpCancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpAccountPos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpTelescope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpPerformance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpShapeQ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpBoundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpOmit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpMenuBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpBStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpEnvelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpWidth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpBudgetAdd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpAccum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpCheck": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpTight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpNoisy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpMargin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpPlanBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpTwice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpRunRange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpReplay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpModel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpDeploy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpSharedStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpSimulation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpWitness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.bpSharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpPointLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpBlendLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpDiff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpShift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpSearch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpPrice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpMaximum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpCancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpCompare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpImprove": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpStrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpSelect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpNonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpCeiling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpOptimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpConverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpTies": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpAscent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpAgain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpRepeat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpStop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpReport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpSharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpQBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpTransfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpDrop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpSchedule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpFlat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpForget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpUniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpExclude": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpRecover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpForkGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpForkTie": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpWeights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpMass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpLoadBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpReturn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpAccount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpPerformance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpCommon": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpSigned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpCorrect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpEnvelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpMargin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpRouteLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpIncumbent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpCandidate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpDeployed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpAudit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpRegimes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpEighth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.dpShortfall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdSplice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdBoundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdRecover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdDoor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdEndAppend": [],
+    "C37.tdTelescope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdSplit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdCancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdMass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdAffine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdLambdaErrors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdEndpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdIncoming": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdForwardBackward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdVisits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdRestart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdCellMemory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdSecondOrder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdSwap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdUnstable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdAttribution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdPayments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdMeanStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdMean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdMoment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdEqualWeights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdTail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdThreeSigns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdDominates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdJensen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdOptimism": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdIndependent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdHighNear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdTargetNear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdFollow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdMeanOnly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdBlendNear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdUntouched": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdKeep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdBlendSharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdScanAppend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdScanBox": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdMissing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdLeftBounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdSweep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdAlternating": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdExcess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdRateBounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdMany": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdPairValid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdPairStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdPairExact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdNecessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdOwn": [],
+    "C37.tdLoss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdTie": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.tdStable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offLe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offDiff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offTwice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offReweight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offObserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offNull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offStepEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offConcat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offPath": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offFair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offZero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offUnitBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offCeiling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offClip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offClipBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offSplit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offUnbiased": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offBestPay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offThree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offProduct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offEither": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offRepair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offPos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offSym": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offExpand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offEnergy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offAnnihilate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offProj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offCS": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offDRBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offEnds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offFixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offFitsMix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offAffine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offCorners": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offReverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offBracket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offSafe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offFraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offSet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offCancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offRoutes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offMove": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offOneWorld": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offSeparate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offDeploy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offOpportunities": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offTests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offDominant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offLegal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offBalance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offUpper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offAdversary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offGame": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offCollapsed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offPossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offNecessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offPositiveBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offMinimax": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offHalf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offRadius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offSymmetric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offRemaining": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offAfter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offBefore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offNeutral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offChoose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offFairBlind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offBlindCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C37.offDispatch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

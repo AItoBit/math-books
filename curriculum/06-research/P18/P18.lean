@@ -1,3 +1,5 @@
+import Mathlib.Tactic.NormNum
+
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Finset.Max
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -848,6 +850,184 @@ theorem risk_control (p : Ω → ℝ) (hp : ∀ w, 0 ≤ p w)
 A proposed detector must specify a nested rule or another reason for antitonicity. It must produce tuning parameters satisfying the budget and exhibit symmetry of the resulting held-out losses. These are three different tasks. In particular, a fit that treats one row specially can obstruct the final step even if every calibration inequality is feasible.
 
 The method takes its motivation from Angelopoulos, Bates, Fisch, Lei and Schuster, *Conformal Risk Control*. We have proved a finite certificate for selected tuning parameters. We have left out existence questions for optimization over a continuum and convergence questions for repeated use on a dependent time series. A precise research direction is to quantify how the expected bound changes if fitted loss curves only approximately respect the same transformations used to compare worlds. The earlier surplus argument controls the change in atom masses. Variation of the loss values would need its own estimate.
+
+# 9. From a probability guarantee to a deployment audit
+
+## Which boundary cases matter?
+
+The counting proof can be checked against two operational decisions. The first is whether to round scores. The second is whether to keep a duplicate record of the observed statistic in a randomization list. We can state precisely where each decision enters the acceptance rule.
+-/
+
+theorem rounding_switch :
+    () ∉ region (fun _ : Unit => fun b : Bool => if b then 7 else (2 : ℕ)) 1 true ∧
+    () ∈ region (fun _ : Unit => fun _ : Bool => (7 : ℕ)) 1 true := by
+  change ¬ (1 < upper (fun b : Bool => if b then 7 else (2 : ℕ)) true) ∧
+    1 < upper (fun _ : Bool => (7 : ℕ)) true
+  rw [tied_pair.1, tied_pair.2]
+  decide
+
+/-!
+The first calculation proves strict enlargement for a single candidate. Its original rank is one and its rounded rank is two, so the cutoff one separates the two decisions.
+
+**Removing a position.** Let the tail be the set of all indices scoring at least as high as position $`i`. The cardinality after erasing $`i`, plus one, is its original rank. The self-comparison is reflexive, so the erased element was in the set. Apply the finite deletion formula. In the group experiment choose $`i` to be the identity. The adjustment applies to the identity position itself, even if other transformations give exactly the same statistic.
+-/
+
+theorem erase_correction [DecidableEq I] (x : I → S) (i : I) :
+    ((univ.filter fun j => x i ≤ x j).erase i).card + 1 = upper x i := by
+  exact card_erase_add_one (mem_filter.mpr ⟨mem_univ _, le_rfl⟩)
+
+/-!
+## An actual conditional probability
+
+**Conditional error theorem.** Under the stratum-preserving witnesses from Chapter 4, suppose the stratum mass $`M_A` is positive. Then $`E_t(p_A)/M_A\le k/n`.
+
+**Proof.** The designated index supplies positivity of $`n`. Multiply both sides by the two positive denominators. After commuting the factors the result is precisely the stratified bound. Requiring positive mass here excludes a formally defined quotient that would have no interpretation as a conditional probability.
+-/
+
+theorem conditional_error {p : Ω → ℝ} {s : Ω → I → S} {t : I}
+    (hp : ∀ w, 0 ≤ p w) (A : Ω → Prop) [DecidablePred A]
+    (hA : 0 < ∑ w, restrictMass p A w)
+    (H : ∀ i : I, ∃ (e : Equiv.Perm Ω) (r : Equiv.Perm I),
+      r t = i ∧ (∀ w, p (e w) = p w) ∧ (∀ w, s (e w) = s w ∘ r) ∧
+      (∀ w, A (e w) ↔ A w)) (k : ℕ) :
+    errorMass (restrictMass p A) s k t / (∑ w, restrictMass p A w) ≤
+      (k : ℝ) / Fintype.card I := by
+  have hn : (0 : ℝ) < Fintype.card I :=
+    Nat.cast_pos.mpr (Fintype.card_pos_iff.mpr ⟨t⟩)
+  rw [div_le_div_iff₀ hA hn, mul_comm, mul_comm (k : ℝ)]
+  exact stratified hp A H k
+
+/-!
+**Solved exercise.** Suppose the subgroup label is computed from the score array alone by a predicate $`B` invariant under all permutations. Do we need to find new symmetry witnesses?
+
+**Solution.** Use the original witnesses. Their score equation replaces the transformed array by the old one composed with the witness permutation. Invariance of $`B` then preserves subgroup membership. This proves the extra premise of the preceding theorem. Positivity of the selected stratum must still be checked on its own.
+-/
+
+omit [Fintype I] [LinearOrder S] [Fintype Ω] in
+theorem symmetric_subgroup {p : Ω → ℝ} {s : Ω → I → S} {t : I}
+    (h : Symmetry p s t) (B : (I → S) → Prop)
+    (hb : ∀ x (r : Equiv.Perm I), B (x ∘ r) ↔ B x) (i : I) :
+    ∃ (e : Equiv.Perm Ω) (r : Equiv.Perm I),
+      r t = i ∧ (∀ w, p (e w) = p w) ∧ (∀ w, s (e w) = s w ∘ r) ∧
+      (∀ w, B (s (e w)) ↔ B (s w)) := by
+  obtain ⟨e, r, ht, hp, hs⟩ := h i
+  refine ⟨e, r, ht, hp, hs, ?_⟩
+  intro w
+  rw [hs]
+  exact hb _ _
+
+/-!
+## Instability of a fitted rule
+
+Chapter 6 compared the masses of worlds while transporting the scores exactly. Suppose now that retraining changes the ordering. We will charge explicitly for additional losses. Let $`L(w,i)` be a real loss between zero and a common upper bound $`B`. Write $`Q_i` for its expectation. For any bijection $`e` on worlds, let $`d(w)` bound the positive change in the loose sense $`L(e(w),t)\le L(w,i)+d(w)`. One can choose $`d` nonnegative, though the algebra does not require it.
+-/
+
+noncomputable def expectedLoss (p : Ω → ℝ) (L : Ω → I → ℝ) (i : I) : ℝ :=
+  ∑ w, p w * L w i
+
+/-!
+**Transport with refitting.** For nonnegative masses,
+
+$$`Q_t\le Q_i+B D(p\circ e,p)+\sum_w p(w)d(w).`
+
+**Proof.** Reindex the left side by $`e`. Split each transformed mass into its original mass and a signed change. On the original mass use the loss comparison. On the change first replace the coefficient by its positive part, using nonnegativity of the transformed loss. Next use the bound $`B`. Summing gives a distributional correction and a separate refitting correction. In particular, preserving the law alone cannot remove the second term.
+-/
+
+omit [Fintype I] in
+theorem refit_transport (p : Ω → ℝ) (hp : ∀ w, 0 ≤ p w)
+    (L : Ω → I → ℝ) (B : ℝ) (hb : ∀ w j, 0 ≤ L w j ∧ L w j ≤ B)
+    (t i : I) (e : Equiv.Perm Ω) (d : Ω → ℝ)
+    (hd : ∀ w, L (e w) t ≤ L w i + d w) :
+    expectedLoss p L t ≤ expectedLoss p L i + B * surplus (p ∘ e) p +
+      ∑ w, p w * d w := by
+  unfold expectedLoss surplus
+  rw [← Equiv.sum_comp e (fun w => p w * L w t), mul_sum,
+    ← sum_add_distrib, ← sum_add_distrib]
+  apply sum_le_sum
+  intro w _
+  simp only [Function.comp_apply]
+  have h₁ := mul_le_mul_of_nonneg_left (hd w) (hp w)
+  have h₂ := mul_le_mul_of_nonneg_left (le_max_left (p (e w) - p w) 0) (hb (e w) t).1
+  have h₃ := mul_le_mul_of_nonneg_right (hb (e w) t).2 (le_max_right (p (e w) - p w) 0)
+  linarith
+
+/-!
+**Robust risk theorem.** Suppose in each world $`\sum_iL(w,i)\le c`. Choose one bijection and one loss comparison for each position. Then $`nQ_t` is at most $`c` plus the sum of the two corrections over positions.
+
+**Proof.** Sum the previous theorem in the index $`i`. The left side is constant. Exchange sums in the uncorrected term and apply the within-world budget, followed by normalization of the masses. The budget can come from the diagonal lemma for antitone loss curves or from the rank capacity for indicator losses.
+-/
+
+theorem robust_risk (p : Ω → ℝ) (hp : ∀ w, 0 ≤ p w) (h1 : ∑ w, p w = 1)
+    (L : Ω → I → ℝ) (B c : ℝ) (hb : ∀ w j, 0 ≤ L w j ∧ L w j ≤ B)
+    (hc : ∀ w, ∑ i, L w i ≤ c) (t : I)
+    (e : I → Equiv.Perm Ω) (d : I → Ω → ℝ)
+    (hd : ∀ i w, L (e i w) t ≤ L w i + d i w) :
+    Fintype.card I * expectedLoss p L t ≤
+      c + ∑ i, (B * surplus (p ∘ e i) p + ∑ w, p w * d i w) := by
+  have hsum : ∑ i, expectedLoss p L i ≤ c := by
+    unfold expectedLoss
+    rw [sum_comm]
+    simp only [← mul_sum]
+    calc
+      _ ≤ ∑ w, p w * c := sum_le_sum fun w _ =>
+        mul_le_mul_of_nonneg_left (hc w) (hp w)
+      _ = _ := by rw [← sum_mul, h1, one_mul]
+  calc
+    _ = ∑ _i : I, expectedLoss p L t := by
+      rw [sum_const, card_univ, nsmul_eq_mul]
+    _ ≤ ∑ i, (expectedLoss p L i +
+        (B * surplus (p ∘ e i) p + ∑ w, p w * d i w)) := by
+      apply sum_le_sum
+      intro i _
+      rw [← add_assoc]
+      exact refit_transport p hp L B hb t i (e i) (d i) (hd i)
+    _ ≤ _ := by rw [sum_add_distrib]; exact add_le_add hsum le_rfl
+
+/-!
+**Solved problem.** Which discrepancy should be logged for a binary loss if a refit changes many scores but only sometimes changes rejection?
+
+**Solution.** Take the positive part of the difference between the transformed test loss and the comparison loss. It dominates the difference itself. For two binary values the only positive possibility is a transformed rejection paired with acceptance at the comparison position. This choice leaves a change between two accepted scores uncharged.
+-/
+
+theorem binary_charge (a b : ℝ) (ha : a = 0 ∨ a = 1) (hb : b = 0 ∨ b = 1) :
+    a ≤ b + max (a - b) 0 ∧
+      max (a - b) 0 = (if a = 1 ∧ b = 0 then 1 else 0) := by
+  rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> norm_num
+
+/-!
+## A different comparison for each position
+
+The research design problem of Chapter 6 asked whether two proposed relabeling families can be mixed. Here is the corresponding guarantee with the smaller surplus at each position.
+
+**Theorem.** For each position $`i` suppose both bijections $`e_i` and $`f_i` transport the entire score array according to the relabeling condition of Chapter 6, with permutations sending $`t` to $`i`. Then
+
+$$`n E_t\le k+\sum_i\min(D(p\circ e_i,p),D(p\circ f_i,p)).`
+
+**Proof.** Apply the transport bound twice at each position, with the binary loss bounded by one. The discrepancy vanishes for either relabeling by the rank permutation law. Both inequalities bound the same difference, hence the minimum does too. Finally sum over positions and invoke the rank budget. The two bijections can be compared after reindexing the full world sum. Choosing a separate transformation within each world would change that step.
+-/
+
+theorem smaller_surplus {p : Ω → ℝ} (hp : ∀ w, 0 ≤ p w) (h1 : ∑ w, p w = 1)
+    (s : Ω → I → S) (t : I) (k : ℕ) (e f : I → Equiv.Perm Ω)
+    (r u : I → Equiv.Perm I)
+    (hr : ∀ i, r i t = i) (hu : ∀ i, u i t = i)
+    (he : ∀ i w, s (e i w) = s w ∘ r i) (hf : ∀ i w, s (f i w) = s w ∘ u i) :
+    Fintype.card I * errorMass p s k t ≤ (k : ℝ) +
+      ∑ i, min (surplus (p ∘ e i) p) (surplus (p ∘ f i) p) := by
+  have hsum := error_budget hp s k
+  rw [h1, one_mul] at hsum
+  calc
+    _ = ∑ _i : I, errorMass p s k t := by
+      rw [sum_const, card_univ, nsmul_eq_mul]
+    _ ≤ ∑ i, (errorMass p s k i +
+        min (surplus (p ∘ e i) p) (surplus (p ∘ f i) p)) := by
+      apply sum_le_sum
+      intro i _
+      rw [add_min]
+      exact le_min (transport_error p s k t i (e i) (r i) (hr i) (he i))
+        (transport_error p s k t i (f i) (u i) (hu i) (hf i))
+    _ ≤ _ := by rw [sum_add_distrib]; exact add_le_add hsum le_rfl
+
+/-!
 
 ## Research seminar and further reading
 

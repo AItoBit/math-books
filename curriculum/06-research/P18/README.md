@@ -4,7 +4,7 @@
 
 [PDF](P18.pdf) · [EPUB](P18.epub) · [Standalone HTML](P18.html) · [Verso source](P18.lean) · [Proof index](proofs.md) · [Axiom audit](axioms.txt) · [Checksums](edition.json)
 
-English research draft with 8 chapters, 32 PDF pages against a target of 350, and 35 checked theorems and lemmas. Prerequisites in the curriculum are P7.
+English research draft with 9 chapters, 38 PDF pages against a target of 350, and 43 checked theorems and lemmas. Prerequisites in the curriculum are P7.
 
 The order of a row among its peers can be more useful than its measured value. Start with a counting argument that survives ties. Track exactly which transformations of a finite experiment turn that count into a probability guarantee.
 
@@ -21,6 +21,7 @@ The Lean declarations specify the scope of verification. The surrounding interpr
 - [06 · Measuring the failure of symmetry](P18.pdf#page=21)
 - [07 · Weighted tails and a random anchor](P18.pdf#page=24)
 - [08 · Controlling a loss beyond miscoverage](P18.pdf#page=28)
+- [09 · From a probability guarantee to a deployment audit](P18.pdf#page=32)
 
 ## Verification
 

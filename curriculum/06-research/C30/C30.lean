@@ -1,3 +1,5 @@
+import Mathlib.Data.Fintype.Prod
+
 import Mathlib.Basic.Real.Basic
 import Mathlib.Logic.Relation
 import Mathlib.Data.Fintype.Card
@@ -897,6 +899,212 @@ theorem sample_bound (J : Type*) [Fintype J] [Nonempty J]
 **Solution.** Retain the tolerance of the actual matching and the displacement from the requested time to the stored time used. Their sum is the bound justified by the sampling theorem. If one quantity is missing, a bound on the other does not evaluate the full certificate. The theorem works for any selected grid node. It requires no claim that a nearest node was found.
 
 Bubenik's *Statistical Topological Data Analysis using Persistence Landscapes* develops the statistical motivation for these summaries. The present argument bounds a deterministic error for a supplied matching. To turn it into an uncertainty statement about a sampled population one would need a probability model for the sample and a separate guarantee that a matching with the proposed tolerance exists. This distinction also separates the two substantial results of this development. The component interleaving starts from a relation between data sets, while the landscape bound starts from matched endpoints.
+
+# 9. Comparing observations without fixing representatives
+
+## Transporting a pair of annotated sites
+
+A correspondence may record several plausible matches for each site. The selection theorem chooses just one. Suppose the analyst has annotated two particular pairs $`(x,y)` and $`(x',y')` in the correspondence. Can connectivity of the original sites tell us about those specific annotated partners even when the computer chose different representatives?
+
+**Endpoint lemma.** Suppose both diagonals vanish and the correspondence has distortion bounded by $`\delta`. For $`r\ge0` a path at scale $`r` from $`x` to $`x'` gives a path at scale $`r+\delta` from $`y` to $`y'`.
+
+**Proof.** Select a forward map whose graph is contained in the relation. The distortion estimate applied to two selected pairs gives its expansion bound. Mapping the path gives a chain from $`f(x)` to $`f(x')`. Compare the annotated and selected matches at each endpoint. The first coordinates coincide, so the cost of the connecting edge is bounded by $`0+\delta`. Both short edges fit at scale $`r+\delta`. Concatenate all three paths. Only the source diagonal and the forward coverage condition were needed.
+-/
+
+theorem annotated_path {d : X → X → ℝ} {e : Y → Y → ℝ}
+    {R : X → Y → Prop} {δ r : ℝ} (hr : 0 ≤ r)
+    (h : distortion d e R δ) (hd : ∀ x, d x x = 0)
+    (left : ∀ x, ∃ y, R x y) {x x' : X} {y y' : Y}
+    (ha : R x y) (hb : R x' y') (hp : linked d r x x') :
+    linked e (r + δ) y y' := by
+  choose f hf using left
+  have hmap : expands d e f δ := fun a b => (h _ _ _ _ (hf a) (hf b)).1
+  have hi := (h _ _ _ _ ha (hf x)).1
+  have ho := (h _ _ _ _ (hf x') hb).1
+  rw [hd] at hi ho
+  exact join_paths (direct (hi.trans (add_le_add hr le_rfl)))
+    (join_paths (path_stability hmap hp) (direct (ho.trans (add_le_add hr le_rfl))))
+
+/-!
+**Reverse direction.** The transposed relation has the same distortion bound. Swapping the coordinates exchanges the two inequalities. We can therefore apply the endpoint lemma with the two data sets interchanged.
+-/
+
+theorem transpose_distortion {d : X → X → ℝ} {e : Y → Y → ℝ}
+    {R : X → Y → Prop} {δ : ℝ} (h : distortion d e R δ) :
+    distortion e d (fun y x => R x y) δ := by
+  intro y x y' x' ha hb
+  exact (h x y x' y' ha hb).symm
+
+/-!
+## A bound on the merger scale
+
+Assume the annotated sites in each data set have a first scale of connectivity. We record attainment separately from minimality by requiring that the pair is connected at the given scale and that every nonnegative scale connecting the pair is at least as large. This definition can be used with an independently certified output of a clustering program.
+-/
+
+def firstLink (d : X → X → ℝ) (x x' : X) (r : ℝ) : Prop :=
+  0 ≤ r ∧ linked d r x x' ∧ ∀ t, 0 ≤ t → linked d t x x' → r ≤ t
+
+/-!
+**Stability of first links.** With nonnegative distortion bound $`\delta`, the first scales of two corresponding pairs differ by at most $`\delta`.
+
+**Proof.** Transport a witnessing path at the first scale of the source. Minimality on the target bounds its first scale by the source scale plus the distortion. Transpose the relation and repeat. Combine the two inequalities in an absolute value. The hypotheses supply the first scales, so this statement requires no assumption that a general infimum over paths is attained.
+-/
+
+theorem first_link_stable {d : X → X → ℝ} {e : Y → Y → ℝ}
+    {R : X → Y → Prop} {δ r s : ℝ} (hδ : 0 ≤ δ)
+    (h : distortion d e R δ) (hd : ∀ x, d x x = 0) (he : ∀ y, e y y = 0)
+    (left : ∀ x, ∃ y, R x y) (right : ∀ y, ∃ x, R x y)
+    {x x' : X} {y y' : Y} (ha : R x y) (hb : R x' y')
+    (hx : firstLink d x x' r) (hy : firstLink e y y' s) : |r - s| ≤ δ := by
+  have hf := hy.2.2 _ (add_nonneg hx.1 hδ)
+    (annotated_path hx.1 h hd left ha hb hx.2.1)
+  have hg := hx.2.2 _ (add_nonneg hy.1 hδ)
+    (annotated_path hy.1 (transpose_distortion h) he right ha hb hy.2.1)
+  rw [abs_le]
+  constructor <;> linarith
+
+/-!
+**Solved exercise.** Suppose three sites come with certified first scales for all three pairs. Prove the strong triangle inequality for those scales.
+
+**Solution.** Concatenate the witness paths at the maximum of the first two scales by the bottleneck lemma. That maximum is nonnegative. The first scale for the third pair is at most the scale of the concatenated path, by minimality. The argument uses the graph construction alone, without a triangle inequality for the observations.
+-/
+
+theorem first_link_triangle {d : X → X → ℝ} {x y z : X} {r s u : ℝ}
+    (hxy : firstLink d x y r) (hyz : firstLink d y z s)
+    (hxz : firstLink d x z u) : u ≤ max r s :=
+  hxz.2.2 _ (hxy.1.trans (le_max_left _ _)) (bottleneck hxy.2.1 hyz.2.1)
+
+/-!
+**A concrete merger certificate.** The sites zero and two on the real line were linked at scale one using the middle site. To claim that one is the first scale we must specify which sites are present. Use the three vertices with labels zero, one and two. For scales strictly less than one, every allowed comparison has identical endpoints. Taking the identity coloring in the cut lemma would then force zero and two to coincide. At scale one the two unit steps certify connectivity. The proof below uses a dissimilarity table that assigns one to neighboring labels, two to the endpoints and zero on the diagonal.
+-/
+
+def threeSites (a b : Fin 3) : ℕ :=
+  if a = b then 0 else if (a = 0 ∧ b = 2) ∨ (a = 2 ∧ b = 0) then 2 else 1
+
+theorem three_site_merger :
+    firstLink (fun a b => (threeSites a b : ℝ)) 0 2 1 := by
+  refine ⟨zero_le_one, ?_, ?_⟩
+  · exact join_paths (y := (1 : Fin 3))
+      (direct (by norm_num [threeSites])) (direct (by norm_num [threeSites]))
+  · intro t _ ht
+    by_contra! h
+    have hc : ∀ a b, (threeSites a b : ℝ) ≤ t → id a = id b := by
+      intro a b hab
+      change a = b
+      by_contra hne
+      simp only [threeSites, ite_eq_right hne] at hab
+      split at hab <;> norm_num at hab <;> linarith
+    have he : (0 : Fin 3) = 2 := cut_certificate id hc ht
+    exact (by decide : (0 : Fin 3) ≠ 2) he
+
+/-!
+-/
+
+/-!
+## Attainment on a finite data set
+
+The first-link theorem asks for a minimum. On a finite set this minimum can be computed by examining zero and the finitely many entries in the dissimilarity table. To justify that reduction one must first rule out a hidden change of connectivity between entries.
+
+**Critical scale lemma.** If a nonnegative scale $`r` admits a path, some scale $`s` between zero and $`r` admits the same connection and is either zero or a table entry.
+
+**Proof.** Induct on the path. For the stationary path take zero. For the final edge, the induction hypothesis provides a scale $`s` at which the prefix works. If the last comparison is already bounded by $`s`, append its edge at that scale. Otherwise use its actual value. This larger value is nonnegative, is at most $`r`, and permits both the prefix and the final edge. The two possible orientations of the comparison are handled separately.
+-/
+
+theorem critical_scale {d : X → X → ℝ} {x y : X} {r : ℝ}
+    (hr : 0 ≤ r) (h : linked d r x y) :
+    ∃ s : ℝ, 0 ≤ s ∧ s ≤ r ∧ linked d s x y ∧
+      (s = 0 ∨ ∃ a b, d a b = s) := by
+  induction h with
+  | refl => exact ⟨0, le_rfl, hr, stay _ _ _, Or.inl rfl⟩
+  | @tail b c _ hedge ih =>
+    obtain ⟨s, hs, hsr, hp, hcrit⟩ := ih
+    rcases hedge with hbc | hcb
+    · rcases le_total (d b c) s with hle | hle
+      · exact ⟨s, hs, hsr, join_paths hp (direct hle), hcrit⟩
+      · exact ⟨d b c, hs.trans hle, hbc, join_paths (later hle hp)
+          (direct le_rfl), Or.inr ⟨b,c,rfl⟩⟩
+    · rcases le_total (d c b) s with hle | hle
+      · exact ⟨s, hs, hsr, join_paths hp (reverse (direct hle)), hcrit⟩
+      · exact ⟨d c b, hs.trans hle, hcb, join_paths (later hle hp)
+          (reverse (direct le_rfl)), Or.inr ⟨c,b,rfl⟩⟩
+
+/-!
+**Existence theorem.** Every pair in a finite real dissimilarity table has a first nonnegative link scale. Neither symmetry nor positivity of the table is required for the undirected edge convention used here.
+
+**Proof.** Filter the finite candidate set to retain nonnegative scales connecting the two vertices. The direct edge at the maximum of zero and the corresponding table entry supplies a path. The critical scale lemma therefore gives a member of the filtered set. Choose a least member. For any competing nonnegative connection, the same lemma provides a candidate no larger than that competitor. Minimality among candidates proves minimality among all scales.
+-/
+
+theorem finite_first_link [Fintype X] (d : X → X → ℝ) (x y : X) :
+    ∃ r, firstLink d x y r := by
+  classical
+  let C := insert (0 : ℝ) (univ.image (fun p : X × X => d p.1 p.2))
+  let A := C.filter (fun r => 0 ≤ r ∧ linked d r x y)
+  have lower : ∀ r, 0 ≤ r → linked d r x y → ∃ s ∈ A, s ≤ r := by
+    intro r hr hp
+    obtain ⟨s, hs, hsr, hpath, hc⟩ := critical_scale hr hp
+    refine ⟨s, mem_filter.mpr ⟨?_, hs, hpath⟩, hsr⟩
+    rcases hc with hzero | ⟨a,b,hab⟩
+    · exact mem_insert.mpr (Or.inl hzero)
+    · exact mem_insert.mpr (Or.inr (mem_image.mpr ⟨(a,b), mem_univ _, hab⟩))
+  obtain ⟨s, hs, _⟩ := lower (max 0 (d x y)) (le_max_left _ _) (direct (le_max_right _ _))
+  obtain ⟨r, hr, hmin⟩ := exists_min_image A id ⟨s, hs⟩
+  obtain ⟨hr₀, hp⟩ := (mem_filter.mp hr).2
+  refine ⟨r, hr₀, hp, ?_⟩
+  intro t ht hpt
+  obtain ⟨u, hu, hut⟩ := lower t ht hpt
+  exact le_trans (hmin u hu) hut
+
+/-!
+**Uniqueness.** Two first scales are equal because each is bounded above by every feasible scale, in particular the other first scale.
+-/
+
+theorem first_link_unique {d : X → X → ℝ} {x y : X} {r s : ℝ}
+    (hr : firstLink d x y r) (hs : firstLink d x y s) : r = s :=
+  le_antisymm (hr.2.2 s hs.1 hs.2.1) (hs.2.2 r hr.1 hr.2.1)
+
+/-!
+## Order statistics and boundary values
+
+The maximum over injections in Chapter 8 lets one read a landscape level as an existence statement. This interpretation makes it possible to audit a reported height by presenting actual indices of supporting bars.
+
+**Layer criterion.** For $`h>0` the landscape at time $`t` reaches height $`h` exactly when there is a selection of distinct positions whose births are at most $`t-h` and whose deaths are at least $`t+h`.
+
+**Proof.** A lower bound for a maximum over a nonempty finite family holds precisely when some member meets that bound. The selected member is a minimum over positions, so all of them must meet the bound. Apply the tent-height criterion to each position. Every implication is reversible, including at exact equality with the death endpoint.
+-/
+
+theorem landscape_witness (J : Type*) [Fintype J] [Nonempty J]
+    [Fintype (J ↪ I)] [Nonempty (J ↪ I)] (B : I → ℝ × ℝ)
+    {t h : ℝ} (hh : 0 < h) :
+    h ≤ landscape J B t ↔ ∃ f : J ↪ I, ∀ j,
+      (B (f j)).1 ≤ t - h ∧ t + h ≤ (B (f j)).2 := by
+  simp only [landscape, le_sup'_iff, floorHeight, le_inf'_iff,
+    mem_univ, true_and, forall_const, tent_height hh]
+
+/-!
+**Solved exercise.** Can a diagonal placeholder support a positive landscape height? Its tent vanishes identically. For a placeholder $`(m,m)`, either $`t\le m` and the rising branch is nonpositive, or $`m\le t` and the falling branch is nonpositive. In both cases the outer maximum is zero. Thus the placeholder fails every positive-height test.
+-/
+
+theorem diagonal_tent (m t : ℝ) : tent (m,m) t = 0 := by
+  apply le_antisymm _ (tent_above _ _)
+  apply max_le le_rfl
+  rcases le_total t m with h | h
+  · exact (min_le_left _ _).trans (sub_nonpos.mpr h)
+  · exact (min_le_right _ _).trans (sub_nonpos.mpr h)
+
+/-!
+**Time regularity.** Every admissible landscape layer is one-Lipschitz. Transfer the tent time bound through the landscape in both time directions, use symmetry of absolute differences and combine. In particular, the continuity assertion for individual tent functions does not require differentiability at an endpoint or at the peak.
+-/
+
+theorem landscape_lipschitz (J : Type*) [Fintype J] [Nonempty J]
+    [Fintype (J ↪ I)] [Nonempty (J ↪ I)] (B : I → ℝ × ℝ) (t u : ℝ) :
+    |landscape J B t - landscape J B u| ≤ |t - u| := by
+  have h := landscape_transfer J B B (fun i => tent_time (B i) t u)
+  have k := landscape_transfer J B B (fun i => tent_time (B i) u t)
+  rw [abs_sub_comm u t] at k
+  rw [abs_le]
+  constructor <;> linarith
+
+/-!
 
 ## Research seminar and further reading
 

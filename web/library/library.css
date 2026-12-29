@@ -152,6 +152,11 @@ footer a:last-child { margin-left: auto }
 .references, .preface > summary { color: var(--teal); font-size: .92rem }
 .preface { margin-top: 1.4rem }
 .preface > summary { font-weight: 570 }
+.proof-directory ul { list-style:none; padding:0; margin:.8rem 0 }
+.proof-directory li { display:flex; align-items:baseline; gap:.4rem 1rem; flex-wrap:wrap;
+  border-top:1px solid var(--rule); padding:.65rem 0; font-size:.86rem; color:var(--teal) }
+.proof-directory li a:first-child { flex:1 1 15rem; overflow-wrap:anywhere; color:var(--ink) }
+.proof-directory li a:hover { text-decoration:underline }
 .book-main h2 { margin: 2.55rem 0 .9rem }
 .chapters a { display: flex; align-items: baseline; gap: 1.2rem; padding: 1rem .1em; border-top: 1px solid var(--rule);
   font: 500 1.25rem/1.35 var(--serif) }

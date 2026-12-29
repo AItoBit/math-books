@@ -4,7 +4,7 @@
 
 [PDF](C30.pdf) · [EPUB](C30.epub) · [Standalone HTML](C30.html) · [Verso source](C30.lean) · [Proof index](proofs.md) · [Axiom audit](axioms.txt) · [Checksums](edition.json)
 
-English research draft with 8 chapters, 31 PDF pages against a target of 400, and 46 checked theorems and lemmas. Prerequisites in the curriculum are G5, C5, P3.
+English research draft with 9 chapters, 39 PDF pages against a target of 400, and 57 checked theorems and lemmas. Prerequisites in the curriculum are G5, C5, P3.
 
 When distances move a little, an edge may enter a graph earlier or later. A single changed edge can merge two large clusters. We follow features through the scale parameter to ask what a perturbation actually preserves.
 
@@ -21,6 +21,7 @@ The Lean declarations specify the scope of verification. The surrounding interpr
 - [06 · Correspondences and interleaving](C30.pdf#page=19)
 - [07 · A calculus of matched intervals](C30.pdf#page=22)
 - [08 · Landscapes and sampling error](C30.pdf#page=26)
+- [09 · Comparing observations without fixing representatives](C30.pdf#page=32)
 
 ## Verification
 

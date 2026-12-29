@@ -197,6 +197,40 @@ def paragraphs(source):
     return ["\n".join(part) for part in parts]
 
 
+def proof_directory(source, book):
+    """Show the detailed proof map produced by research_finite on book pages."""
+    code = book["module"]
+    index = source / "proofs.md"
+    if not index.is_file():
+        return ""
+    text = index.read_text(encoding="utf-8")
+    if "| Chapter | Declaration | Kind | PDF |" not in text:
+        return ""
+    html = (source / f"{code}.html").read_text(encoding="utf-8")
+    lines = (source / f"{code}.lean").read_text(encoding="utf-8").splitlines()
+    rows = re.findall(
+        rf"^\| \d+ \| \[([\w'.]+)\]\({code}\.lean#L(\d+)\) \| (\w+) \| "
+        rf"\[p\. (\d+)\]\({code}\.pdf#page=\4\) \|$", text, re.M)
+    ids = re.findall(r'<pre id="d(\d+)">', html)
+    if ids != [str(i) for i in range(len(rows))]:
+        raise ValueError(f"Standalone edition and proof index disagree in {code}")
+    items = []
+    for i, (name, line, kind, page) in enumerate(rows):
+        if kind not in ("theorem", "lemma"):
+            continue
+        if (lines[int(line)-1].split()[:2] != [kind, name]
+                or not 1 <= int(page) <= book["length"]):
+            raise ValueError(f"Stale proof link for {code}.{name}")
+        items.append((name, f'<li><a href="{code}.html#d{i}"><code>{escape(name)}</code></a>'
+                      f'<a href="{code}.pdf#page={page}">PDF p. {page}</a>'
+                      f'<a href="{SOURCE}{code}/{code}.lean#L{line}">Lean ↗</a></li>'))
+    if len(items) != book["proofs"]:
+        raise ValueError(f"Missing proofs in {code}")
+    rows = "".join(row for _, row in sorted(items, key=lambda x: x[0].casefold()))
+    return (f'<details class="preface proof-directory"><summary>Browse {len(items)} proofs by name</summary>'
+            f'<ul>{rows}</ul></details>')
+
+
 def stage(root, out, books):
     from library import LinkCheck, edition_link, jacket, page, research_cards, write
     from reader_art import cover
@@ -264,6 +298,7 @@ def stage(root, out, books):
 <div class="links actions"><a class="primary" href="1/">Start reading →</a></div>
 <nav class="links references" aria-label="Editions">{formats("../../")}</nav>
 <details class="preface"><summary>Introduction and notation</summary><div class="prose">{intro}</div></details>
+{proof_directory(source, book)}
 <h2>{heading}</h2>{toc()}</div></div>'''
         write(dest / "index.html", page(book["title"], stats, body, "guide", trail("../../"), 2,
                                         math='class="math ' in intro))

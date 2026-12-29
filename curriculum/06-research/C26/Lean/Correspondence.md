@@ -2,7 +2,7 @@
 
 For each entry, open the numbered argument in [the book](../C26.lean). The second column names the inline theorem. In the third column, `Fit.plane` means `C26.Fit.plane` in [Fit.lean](C26Lab/Fit.lean). Names follow the same convention in every companion module.
 
-These 212 entries are a first comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The other 56 numbered arguments have inline proofs of specific statements and await this comparison. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
+These 228 entries are a first comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The other 56 numbered arguments have inline proofs of specific statements and await this comparison. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
 
 The scalar results use Lean's standard algebraic interfaces. For instance a statement quantified over an ordered field applies to real arithmetic given those instances. This project does not construct the real numbers. Running [verify.py](verify.py) checks both sets of names, the order of statements and arguments, and axiom dependencies. Mathematical correspondence requires reading the hypotheses and the conclusion.
 
@@ -79,7 +79,7 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 13.1 | `cfCosh` | `Binary.even`, `Binary.coefficients` | The product of even factors equals two to the power k times the factorial of k. This proves the denominator comparison. The convergent series comparison and product bound appear in 13.7. |
 | 13.2 | `cfLowerTilt` | `Binary.optimum`, `Binary.quadratic_steps`, `Binary.quadratic`, `Binary.remainder`, `Binary.one_row`, `Binary.many_rows`, `Binary.lower_tail` | The minimum and equality case hold over an ordered field. For an Archimedean field with the four exponential laws, the proof also derives the one-sided probability bound for a finite rectangular array of independent fair signs. |
 | 13.3 | `cfMomentLoss` | `Binary.single`, `Binary.exact_rows`, `Binary.axis_tail`, `Binary.losses`, `Binary.pair_law`, `Binary.twelve`, `Binary.cutoff`, `Binary.shifted_law`, `Binary.shifted_twelve` | An axis can have any number of zeros on either side. The lower event is impossible, both analytic losses are strict at positive tilt, and the independent two-coordinate calculations give exact twelve-row threshold masses. |
-| 13.4 | `cfSignRows` | `Binary.sign_budget` | The fixed list and one-point bound imply the risk target at 3316 rows. The list size and two-sided estimate are hypotheses. The sign upper tail is proved in 13.11. The companion budget still takes a two-sided estimate as an input. |
+| 13.4 | `cfSignRows` | `Binary.sign_budget` | The fixed list and one-point bound imply the risk target at 3316 rows. The list size and two-sided estimate are hypotheses. The sign upper tail is proved in 13.11. The companion budget takes a two-sided estimate as an input. Corollary 13.27 now proves the probability claim in the actual sign model. |
 | 13.5 | `cfFairSignMGF` | Inline only | Exact. Integration against the two-atom fair-sign law gives the hyperbolic cosine. |
 | 13.6 | `cfSignLinearMGF` | Inline only | Exact. Finite independence gives the product of moments and integrability for every real tilt. |
 | 13.7 | `cfSignCoshProduct` | Inline only | Exact. Mathlib proves the termwise comparison of the convergent even series. A nonnegative product comparison gives the weighted result. |
@@ -87,6 +87,22 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 13.9 | `cfSquareFromLinear` | Inline only | Exact given a measurable linear variable with integrable subgaussian tilts. Tonelli swaps the order. The resulting finite Gaussian moment proves integrability of the square tilt. |
 | 13.10 | `cfSquareSumUpper` | Inline only | Exact for independent row readings with the stated moment bounds. The Markov optimization uses the real logarithmic estimate from 10.7. |
 | 13.11 | `cfFairSignUpper` | Inline only | Exact for unit input, independent fair entries within each row and independent rows. The row moment hypotheses are supplied by 13.6 and 13.7. |
+| 13.12 | `cfWeightedSignLaw` | Inline only | Exact. The pushforward of the fair two-atom law gives the weighted law, including coincident atoms. |
+| 13.13 | `cfSignSumLaw` | Inline only | Exact. Independence gives the convolution law and the average of the two translations. |
+| 13.14 | `cfSignExpectation` | Inline only | Exact. Under integrability of both translates, integration gives their semisum and integrability for the mixed law. |
+| 13.15 | `cfPartialRowMeas` | Inline only | Exact. Finite sums of measurable weighted entries are measurable. |
+| 13.16 | `cfPartialRowIntegral` | Inline only | Exact. For any measurable real function, insertion and the two translates yield integrability by finite induction. |
+| 13.17 | `cfSignRowMoments` | Inline only | Exact. The second and fourth moments follow from the two-branch polynomial expansions and induction. |
+| 13.18 | `cfNegativeExpQuadratic` | Inline only | Exact. Multiply the positive exponential series estimate by the nonnegative negative-tilt polynomial. |
+| 13.19 | `cfNegativeSquareTilt` | Inline only | Exact under the displayed real moments and integrability hypotheses. Unit input provides those moments through 13.17. |
+| 13.20 | `cfIndependentSignLower` | Inline only | Exact. Independent row integrals multiply and the negative tilt is optimized at one third of the tolerance. |
+| 13.21 | `cfFairSignLower` | Inline only | Exact. The weighted two-atom law and unscaled unit row give the moment hypotheses on the same probability space as 13.11. |
+| 13.22 | `cfFairSignTails` | Inline only | Exact for the inclusive relative error event. It uses the union of the two inclusive tails and the rate comparison. |
+| 13.23 | `cfQuarterNetTransfer` | Inline only | Exact given a strict failure bound for every fixed ambient unit vector at half tolerance. The net is fixed before the draw. |
+| 13.24 | `cfSignUnitVector` | Inline only | Exact. Coordinate expansion identifies the energy with the average of squared sign readings. The strict event is contained in the inclusive event. |
+| 13.25 | `cfSignEmbedding` | Inline only | Exact for the sign matrix law and fixed subspace. Applying the transfer at half tolerance gives the full dimension-dependent bound. |
+| 13.26 | `cfSignEmbeddingBudget` | Inline only | Exact. The logarithmic row threshold implies the requested probability budget. |
+| 13.27 | `cfSign3316` | Inline only | Exact. The real exponential series certifies the logarithmic bound and the sign model gives the actual failure probability. |
 | 14.1 | `cfPairStage` | `Walsh.butterfly`, `Walsh.balanced`, `Walsh.linear`, `Walsh.isometry`, `Walsh.inverse` | All binary depths. The normalized transform uses a scalar h with 2h² equal to one. The algebra works for either sign of h. |
 | 14.2 | `cfStageCost` | `Walsh.width`, `Walsh.all_wires`, `Walsh.operations` | Binary words enumerate every wire once. The recursive sum and difference count omits normalization and data movement. |
 | 14.3 | `cfMixedRow` | `Walsh.signed_law`, `Walsh.entry_sum`, `Walsh.simultaneous`, `Walsh.row_cap`, `Walsh.mass` | The same simultaneous entry event bounds all rows. Sign relabeling gives equality under every scalar test for a fixed output index. The tail estimate is external. The deterministic cap and sum assume orthonormal columns. |

@@ -1,6 +1,6 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-38a06d28042284b77b586ec34996c1eda3148acf827ab8a5ad6d3ef94d3713c3
-Checked declarations: 268
+1c759f72a458958820e79601d03b255bd8383cc9f7cecd29468d564b5e11d90b
+Checked declarations: 284
 'C26.cfLossPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBudget' depends on axioms: [propext, Quot.sound]
 'C26.cfFifteen' does not depend on any axioms
@@ -80,6 +80,22 @@ Checked declarations: 268
 'C26.cfSquareFromLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfSquareSumUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfFairSignUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfWeightedSignLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSignSumLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSignExpectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfPartialRowMeas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfPartialRowIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSignRowMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfNegativeExpQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfNegativeSquareTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfIndependentSignLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfFairSignLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfFairSignTails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfQuarterNetTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSignUnitVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSignEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSignEmbeddingBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.cfSign3316' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfPairStage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfStageCost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfMixedRow' depends on axioms: [propext, Quot.sound]

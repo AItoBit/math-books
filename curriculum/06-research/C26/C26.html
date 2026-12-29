@@ -1491,29 +1491,20 @@ def cfFact : Nat → Nat
     exact Nat.le_trans ih (Nat.le_mul_of_pos_left _ (by omega))</code></pre>
 <h2>A Gaussian assistant for the upper tail</h2>
 <p>A linear moment bound describes exp(tZ), while the energy in a sketch uses Z². Theorem 13.9 passes between them by integrating the linear exponential against a Gaussian variable. The resulting upper-tail proof uses a positive tilt. For the lower tail we instead exploit the fourth moment of the sign model.</p>
-<h2>A real lower-tail argument</h2>
-<p>For u nonnegative we have exp(−u) ≤ 1−u+u²/2. Indeed the difference has zero value and zero derivative at zero and nonnegative second derivative on that half-line. Substituting u = λZ², using E Z² = 1 and E Z⁴ ≤ 3, gives</p>
-<p>E exp(−λZ²) ≤ 1−λ+3λ²/2 ≤ exp(−λ+3λ²/2).</p>
-<p>For m independent rows the lower event has probability at most exp of m times the expression −λε+3λ²/2. Set λ = ε/3. This yields exp(−mε²/6). Combining the two tails gives the same common bound 2 exp(−mε²/8) as for the Gaussian construction, although the more precise individual tails differ.</p>
-<h2>Why the lower estimate needs so few analytic facts</h2>
-<p>The lower-tail estimate admits a proof using only addition in the exponent, positivity, the value at zero and the tangent inequality. It works over an ordered field in which repeated additions of any fixed positive increment eventually exceed any prescribed budget. This last Archimedean property enters at one specific step.</p>
-<p>For x nonnegative and n a nonnegative integer, keep the first three terms in the product of n copies of 1+x. They give the bound</p>
-<p>exp(nx) ≥ 1 + nx + n(n−1)x²/2.</p>
-<p>One can prove the inequality directly by induction. Multiply the lower estimate by 1+x and use exp(x) ≥ 1+x. The new constant, linear and quadratic terms have the required coefficients. The extra cubic term is nonnegative. For u nonnegative put x=u/n with n positive. The right side becomes 1+u+u²/2−u²/(2n). If exp(u) fell short of 1+u+u²/2 by a positive gap, choose n so that n times the gap exceeds u²/2. The finite estimate contradicts that choice.</p>
-<p>Now multiply by 1−u+u²/2. This factor is positive because twice it equals 1+(1−u)². The product of the two quadratic polynomials is 1+u⁴/4. Dividing by exp(u) gives the desired upper bound for exp(−u), with strict inequality at every positive u.</p>
-<p>The proof in the companion module Binary averages this inequality over a row using the exact fourth moment from Chapter 8. It then builds the experiment one independent row at a time. To see where the exponential estimate becomes a probability statement, let S be the total squared output and b=m(1−ε). For λ positive the indicator of S ≤ b is at most exp(λb) exp(−λS). On the event the product is at least one. Elsewhere the indicator is zero. Averaging and inserting λ=ε/3 gives the lower-tail estimate for the entire finite array of signs.</p>
+<h2>Choosing a negative tilt</h2>
+<p>A negative tilt makes unusually small energies expensive in an exponential average. The fourth moment gives a quadratic bound on the exponent. The next identity chooses the tilt. The full proof with independent real sign readings appears below. The companion module Binary gives an alternative scalar argument over an ordered field with the Archimedean property.</p>
 <p><strong>Proposition 13.2 · Choose the lower tilt.</strong> Six times the expression −λε+3λ²/2 is (3λ−ε)²−ε². The minimum at λ equal to ε/3 is therefore minus ε²/6 for positive ε.</p>
 <p><strong>Proof.</strong> Expand the square and cancel ε². The minimizing choice is feasible and makes the nonnegative square vanish. After clearing denominators the identity applies directly to integer coordinates representing λ and ε in the same units.</p>
 <pre><code>theorem cfLowerTilt (l e : Int) :
     -6*l*e+9*l^2 = (3*l-e)^2-e^2 := by
   grind</code></pre>
-<p><strong>Exercise 13.3 · The sparse input test.</strong> For x a coordinate vector, compare the true lower-tail probability with the one just proved. Which step in the derivation loses information even about a single row?</p>
+<p><strong>Exercise 13.3 · The sparse input test.</strong> For x a coordinate vector, compare the true lower-tail probability with the exponential estimate proved below. Which step in the derivation loses information even about a single row?</p>
 <p><strong>Solution.</strong> Every row has Z² equal to one and the true probability is zero for positive ε. Replacing the exact fourth moment one by three enlarges the bound by λ² before exponentiation. The second-order exponential inequality also loses information for positive λ. The check isolates the moment loss in doubled units.</p>
 <pre><code>theorem cfMomentLoss (l : Int) :
     (2-2*l+3*l^2)-(2-2*l+l^2) = 2*l^2 := by
   grind</code></pre>
 <p><strong>Exercise 13.4 · Buy a subspace guarantee.</strong> Use the net radius one quarter for a rank-eight design and no additional response direction. With ε equal to one half and δ equal to one sixteenth, certify a sufficient row count using 9 &lt; 16 and log 2 &lt; 7/10.</p>
-<p><strong>Solution.</strong> The proof of Chapter 12 applies because the sign estimate has the same fixed-direction tail. The exponent must dominate log of 32 times 9⁸, which is below 37 log 2. It suffices to take the ceiling of 128 times 37 times 7/10, giving 3316. This uses only the stated bounds and leaves room for a tighter analysis.</p>
+<p><strong>Solution.</strong> The uniform sign estimate proved below has the same row threshold as the Gaussian estimate in Chapter 12. The exponent must dominate log of 32 times 9⁸, which is below 37 log 2. It suffices to take the ceiling of 128 times 37 times 7/10, giving 3316. Corollary 13.27 gives the corresponding probability statement for the sign model.</p>
 <pre><code>theorem cfSignRows :
     32*9^8 &lt; 2^37 ∧
     3315*10 &lt; 128*37*7 ∧ 128*37*7 ≤ 3316*10 := by
@@ -1785,6 +1776,642 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}</code></pre>
       (coord j) (law j) x t).1]
     simpa [unit] using cfSignCoshProduct x t
   exact cfSquareSumUpper z zMeas zInd zInt zBound e he hlt
+
+end</code></pre>
+<h2>The lower tail on the same probability space</h2>
+<p>The fair-sign law used for the upper tail also determines the quadratic and fourth moments that we need for a negative tilt. We will work directly with the row readings on that probability space. The two-point law and independence give an expectation recurrence without changing the random experiment.</p>
+<pre><code>section
+
+open scoped ENNReal NNReal
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+
+set_option maxHeartbeats 600000</code></pre>
+<p><strong>Proposition 13.12 · The law of one weighted sign.</strong> If a real random variable S is a fair sign, then aS takes each of the values a and −a with mass one half, with both masses at the same point when a=0.</p>
+<p><strong>Proof.</strong> Apply the measurable map s ↦ as to the sign law. Its image sends the atom at 1 to the atom at a and the atom at −1 to the atom at −a. The map preserves the weights, including when two atoms coincide. □</p>
+<pre><code>theorem cfWeightedSignLaw (S : Ω → ℝ)
+    (hs : HasLaw S (bernoulliMeasure 1 (-1) cfFairHalf) μ) (a : ℝ) :
+    HasLaw (fun ω =&gt; a*S ω)
+      (bernoulliMeasure a (-a) cfFairHalf) μ := by
+  have scaleMeas : Measurable (fun x : ℝ =&gt; a*x) := by fun_prop
+  have ht : (bernoulliMeasure (1:ℝ) (-1) cfFairHalf).map
+      (fun x =&gt; a*x) =
+      bernoulliMeasure a (-a) cfFairHalf := by
+    rw [map_bernoulliMeasure&#x27; _ _ scaleMeas]
+    simp
+  refine ⟨scaleMeas.aemeasurable.comp_aemeasurable hs.aemeasurable, ?_⟩
+  calc
+    μ.map (fun ω =&gt; a*S ω) =
+        (μ.map S).map (fun x =&gt; a*x) :=
+      (scaleMeas.aemeasurable.map_map_of_aemeasurable
+        hs.aemeasurable).symm
+    _ = _ := by rw [hs.map_eq, ht]</code></pre>
+<p><strong>Proposition 13.13 · Adding an independent weighted sign.</strong> Let U and V be independent measurable real variables on a probability space and suppose U has the fair law at a and −a. The law of U+V is the average of the laws of a+V and −a+V.</p>
+<p><strong>Proof.</strong> Independence gives the product of the two laws as their joint law. Take its image under addition. This operation is called convolution. It distributes over the two weighted atoms of U. For the atom at a, addition translates the law of V by a, and the other atom translates it by −a. □</p>
+<pre><code>theorem cfSignSumLaw [IsProbabilityMeasure μ] (U V : Ω → ℝ) (a : ℝ)
+    (hs : HasLaw U (bernoulliMeasure a (-a) cfFairHalf) μ)
+    (uMeas : Measurable U) (vMeas : Measurable V)
+    (ind : IndepFun U V μ) :
+    μ.map (fun ω =&gt; U ω + V ω) =
+      (1/2:ℝ≥0) • μ.map (fun ω =&gt; a+V ω) +
+        (1/2:ℝ≥0) • μ.map (fun ω =&gt; -a+V ω) := by
+  change μ.map (U+V) = _
+  rw [ind.map_add_eq_map_conv_map uMeas vMeas, hs.map_eq,
+    bernoulliMeasure_def, Measure.add_conv]
+  have hp : unitInterval.toNNReal cfFairHalf = (1/2:ℝ≥0) := by
+    ext
+    change (1/2:ℝ) = ((1/2:ℝ≥0):ℝ)
+    norm_num
+  have hn : unitInterval.toNNReal (unitInterval.symm cfFairHalf) =
+      (1/2:ℝ≥0) := by
+    ext
+    change (1-(1/2:ℝ)) = ((1/2:ℝ≥0):ℝ)
+    norm_num
+  rw [hp, hn]
+  let w : ENNReal := ((1/2:ℝ≥0):ENNReal)
+  change (w • Measure.dirac a) ∗ (μ.map V) +
+      (w • Measure.dirac (-a)) ∗ (μ.map V) =
+    w • μ.map (fun ω =&gt; a+V ω) + w • μ.map (fun ω =&gt; -a+V ω)
+  have plus : Measurable (fun t : ℝ =&gt; a+t) := by fun_prop
+  have minus : Measurable (fun t : ℝ =&gt; -a+t) := by fun_prop
+  rw [Measure.conv_smul_left, Measure.conv_smul_left,
+    Measure.dirac_conv, Measure.dirac_conv, Measure.map_map plus vMeas,
+    Measure.map_map minus vMeas]
+  rfl</code></pre>
+<p><strong>Corollary 13.14 · The expectation recurrence.</strong> Under the preceding hypotheses, suppose f is measurable and both f(a+V) and f(−a+V) are integrable. Then f(U+V) is integrable and its expectation is the average of the two translated expectations.</p>
+<p><strong>Proof.</strong> Push each translated variable forward to obtain its law. The two integrability hypotheses mean that f is integrable under each law. By the convolution identity it is integrable under their average. Linearity of integration in the measure gives the stated average. □</p>
+<pre><code>theorem cfSignExpectation [IsProbabilityMeasure μ]
+    (U V : Ω → ℝ) (a : ℝ)
+    (hs : HasLaw U (bernoulliMeasure a (-a) cfFairHalf) μ)
+    (uMeas : Measurable U) (vMeas : Measurable V)
+    (ind : IndepFun U V μ)
+    (f : ℝ → ℝ) (fMeas : Measurable f)
+    (plus : Integrable (fun ω =&gt; f (a+V ω)) μ)
+    (minus : Integrable (fun ω =&gt; f (-a+V ω)) μ) :
+    Integrable (fun ω =&gt; f (U ω+V ω)) μ ∧
+    (∫ ω, f (U ω+V ω) ∂μ) =
+      ((∫ ω, f (a+V ω) ∂μ)+(∫ ω, f (-a+V ω) ∂μ))/2 := by
+  let P := fun ω =&gt; a+V ω
+  let N := fun ω =&gt; -a+V ω
+  let T := fun ω =&gt; U ω+V ω
+  have pMeas : Measurable P := measurable_const.add vMeas
+  have nMeas : Measurable N := measurable_const.add vMeas
+  have tMeas : Measurable T := uMeas.add vMeas
+  have pInt : Integrable f (μ.map P) :=
+    (integrable_map_measure fMeas.aestronglyMeasurable
+      pMeas.aemeasurable).2 plus
+  have nInt : Integrable f (μ.map N) :=
+    (integrable_map_measure fMeas.aestronglyMeasurable
+      nMeas.aemeasurable).2 minus
+  have ht : μ.map T = (1/2:ℝ≥0) • μ.map P + (1/2:ℝ≥0) • μ.map N :=
+    cfSignSumLaw U V a hs uMeas vMeas ind
+  constructor
+  · apply (integrable_map_measure fMeas.aestronglyMeasurable
+      tMeas.aemeasurable).1
+    rw [ht]
+    exact pInt.smul_measure_nnreal.add_measure nInt.smul_measure_nnreal
+  · change ∫ ω, f (T ω) ∂μ = _
+    rw [← integral_map tMeas.aemeasurable
+      fMeas.aestronglyMeasurable, ht,
+      integral_add_measure pInt.smul_measure_nnreal
+        nInt.smul_measure_nnreal,
+      integral_smul_nnreal_measure, integral_smul_nnreal_measure,
+      integral_map pMeas.aemeasurable fMeas.aestronglyMeasurable,
+      integral_map nMeas.aemeasurable fMeas.aestronglyMeasurable]
+    change (1/2:ℝ≥0) • (∫ ω, f (a+V ω) ∂μ) +
+      (1/2:ℝ≥0) • (∫ ω, f (-a+V ω) ∂μ) = _
+    simp [NNReal.smul_def]
+    ring</code></pre>
+<p>For the next three results, a partial row sum uses the coordinates in a given finite set. Each coordinate already carries its fixed scalar weight.</p>
+<pre><code>section
+
+variable {n : ℕ} (U : Fin n → Ω → ℝ) (x : Fin n → ℝ)
+    (meas : ∀ i, Measurable (U i)) (ind : iIndepFun U μ)
+    (law : ∀ i, HasLaw (U i)
+      (bernoulliMeasure (x i) (-x i) cfFairHalf) μ)
+
+noncomputable def cfPartialRow (s : Finset (Fin n)) : Ω → ℝ :=
+  ∑ i ∈ s, U i
+
+include meas</code></pre>
+<p><strong>Lemma 13.15 · A partial row is measurable.</strong> A finite sum of measurable weighted entries on the same probability space is measurable.</p>
+<p><strong>Proof.</strong> Addition is measurable on the product of two real lines. A finite sum is formed by repeatedly adding measurable functions, beginning with the measurable zero function. □</p>
+<pre><code>theorem cfPartialRowMeas (s : Finset (Fin n)) :
+    Measurable (cfPartialRow U s) := by
+  have pointwise (ω : Ω) : cfPartialRow U s ω = ∑ i ∈ s, U i ω :=
+    Finset.sum_apply ω s U
+  rw [funext pointwise]
+  exact Finset.measurable_sum _ fun i _ =&gt; meas i
+
+include ind law</code></pre>
+<p><strong>Lemma 13.16 · Integrability on a finite row.</strong> Let Uᵢ be independent measurable weighted signs with the fair laws at xᵢ and −xᵢ. If V is their sum over a finite set and f is measurable and real-valued, then f(V) is integrable.</p>
+<p><strong>Proof.</strong> Induct on the finite set. The empty sum is zero, so f(V) is constant on a probability space. At an insertion the new entry is independent of the previous sum, since that sum uses only the other entries. The induction hypothesis applies to the two functions t ↦ f(xᵢ+t) and t ↦ f(−xᵢ+t). The expectation recurrence now gives integrability. □</p>
+<pre><code>theorem cfPartialRowIntegral (s : Finset (Fin n))
+    (f : ℝ → ℝ) (hf : Measurable f) :
+    Integrable (fun ω =&gt; f (cfPartialRow U s ω)) μ := by
+  classical
+  have prob : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  induction s using Finset.induction_on generalizing f with
+  | empty =&gt;
+    simp [cfPartialRow]
+  | insert i s hi ih =&gt;
+    have hmeas := cfPartialRowMeas U meas s
+    have hiDep : IndepFun (U i) (cfPartialRow U s) μ :=
+      (ind.indepFun_finsetSum_of_notMem meas hi).symm
+    have p := ih (fun t =&gt; f (x i+t))
+      (hf.comp (measurable_const.add measurable_id))
+    have q := ih (fun t =&gt; f (-x i+t))
+      (hf.comp (measurable_const.add measurable_id))
+    have h := (cfSignExpectation (U i) (cfPartialRow U s) (x i) (law i)
+      (meas i) hmeas hiDep f hf p q).1
+    simpa only [cfPartialRow, Finset.sum_insert hi, Pi.add_apply]
+      using h</code></pre>
+<p><strong>Theorem 13.17 · Second and fourth moments of a sign row.</strong> Under the preceding hypotheses, put H=∑ xᵢ² and K=∑ xᵢ⁴ over the partial row. Its sum V satisfies E V²=H and E V⁴=3H²−2K.</p>
+<p><strong>Proof.</strong> Both identities hold for the zero sum. For an insertion of weight a, average the two polynomial branches. The average of (a+V)² and (−a+V)² is V²+a². The average of the fourth powers is V⁴+6a²V²+a⁴. The preceding lemma justifies integrating every term. Using the old moments, the second moment becomes H+a². The fourth becomes 3H²−2K+6a²H+a⁴, which is 3(H+a²)²−2(K+a⁴), as required. □</p>
+<pre><code>theorem cfSignRowMoments (s : Finset (Fin n)) :
+    (∫ ω, (cfPartialRow U s ω)^2 ∂μ) = ∑ i ∈ s, (x i)^2 ∧
+    (∫ ω, (cfPartialRow U s ω)^4 ∂μ) =
+      3*(∑ i ∈ s, (x i)^2)^2 - 2*(∑ i ∈ s, (x i)^4) := by
+  classical
+  have prob : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  induction s using Finset.induction_on with
+  | empty =&gt; simp [cfPartialRow]
+  | insert i s hi ih =&gt;
+    let V := cfPartialRow U s
+    let a := x i
+    have hV := cfPartialRowMeas U meas s
+    have hInd : IndepFun (U i) V μ :=
+      (ind.indepFun_finsetSum_of_notMem meas hi).symm
+    have ea (k : ℕ) :
+        (∫ ω, (U i ω+V ω)^k ∂μ) =
+          ∫ ω, ((a+V ω)^k + (-a+V ω)^k)/2 ∂μ := by
+      have fp : Measurable (fun t : ℝ =&gt; t^k) := by fun_prop
+      have hplus : Integrable (fun ω =&gt; (a+V ω)^k) μ :=
+        cfPartialRowIntegral U x meas ind law s _
+          (fp.comp (measurable_const.add measurable_id))
+      have hminus : Integrable (fun ω =&gt; (-a+V ω)^k) μ :=
+        cfPartialRowIntegral U x meas ind law s _
+          (fp.comp (measurable_const.add measurable_id))
+      rw [integral_div, integral_add hplus hminus]
+      exact (cfSignExpectation (U i) V a (law i) (meas i) hV hInd
+        (fun t =&gt; t^k) fp hplus hminus).2
+    have p2 (ω : Ω) :
+        ((a+V ω)^2 + (-a+V ω)^2)/2 = (V ω)^2+a^2 := by ring
+    have p4 (ω : Ω) : ((a+V ω)^4 + (-a+V ω)^4)/2 =
+        (V ω)^4 + 6*a^2*(V ω)^2 + a^4 := by ring
+    have e2 : Integrable (fun ω =&gt; (V ω)^2) μ :=
+      cfPartialRowIntegral U x meas ind law s
+        (fun t =&gt; t^2) (by fun_prop)
+    have e4 : Integrable (fun ω =&gt; (V ω)^4) μ :=
+      cfPartialRowIntegral U x meas ind law s
+        (fun t =&gt; t^4) (by fun_prop)
+    have one : μ.real Set.univ = 1 := by simp
+    simp only [cfPartialRow, Finset.sum_insert hi, Pi.add_apply]
+    constructor
+    · change (∫ ω, (U i ω+V ω)^2 ∂μ) = _
+      simp_rw [ea 2, p2]
+      rw [integral_add e2 (integrable_const _), integral_const, one,
+        one_smul, show (∫ ω, (V ω)^2 ∂μ) = _ from ih.1]
+      exact add_comm _ _
+    · change (∫ ω, (U i ω+V ω)^4 ∂μ) = _
+      simp_rw [ea 4, p4]
+      have mid : Integrable (fun ω =&gt; 6*a^2*(V ω)^2) μ :=
+        e2.const_mul (6*a^2)
+      have upper : Integrable (fun ω =&gt; (V ω)^4 + 6*a^2*(V ω)^2) μ :=
+        e4.add mid
+      rw [integral_add upper (integrable_const (a^4)),
+        integral_add e4 mid,
+        integral_const_mul, integral_const,
+        one, one_smul, show (∫ ω, (V ω)^4 ∂μ) = _ from ih.2,
+        show (∫ ω, (V ω)^2 ∂μ) = _ from ih.1]
+      dsimp [a]
+      ring
+
+end</code></pre>
+<h2>Negative tilts and two-sided concentration</h2>
+<p><strong>Lemma 13.18 · A quadratic bound for a negative exponential.</strong> For u≥0, exp(−u)≤1−u+u²/2.</p>
+<p><strong>Proof.</strong> The first three nonnegative terms of the exponential series give 1+u+u²/2≤exp(u). The factor 1−u+u²/2 is nonnegative since twice that factor equals 1+(1−u)². Multiply by this factor. The product of the two polynomials is 1+u⁴/4, which is at least one. Division by exp(u)&gt;0 and the reciprocal identity for the exponential give the claim. □</p>
+<pre><code>theorem cfNegativeExpQuadratic (u : ℝ) (hu : 0 ≤ u) :
+    Real.exp (-u) ≤ 1-u+u^2/2 := by
+  have hp : 0 ≤ 1-u+u^2/2 := by nlinarith [sq_nonneg (u-1)]
+  have h := mul_le_mul_of_nonneg_left
+    (Real.quadratic_le_exp_of_nonneg hu) hp
+  have hprod : (1-u+u^2/2)*(1+u+u^2/2) = 1+u^4/4 := by ring
+  rw [hprod] at h
+  rw [Real.exp_neg, ← one_div]
+  exact (div_le_iff₀ (Real.exp_pos _)).2
+    (by nlinarith [sq_nonneg (u^2)])</code></pre>
+<p><strong>Proposition 13.19 · The negative square tilt.</strong> Let Z be measurable on a probability space, with integrable second and fourth powers, E Z²=1 and E Z⁴≤3. For λ≥0, exp(−λZ²) is integrable and has expectation at most exp(−λ+3λ²/2).</p>
+<p><strong>Proof.</strong> The exponential is bounded by one, so it is integrable. Apply the quadratic bound with u=λZ² and integrate the resulting polynomial. The given moments bound its integral by 1−λ+3λ²/2. The tangent inequality exp(w)≥1+w at w=−λ+3λ²/2 gives the exponential form. □</p>
+<pre><code>theorem cfNegativeSquareTilt [IsProbabilityMeasure μ] (Z : Ω → ℝ)
+    (meas : Measurable Z) (moment2 : ∫ ω, (Z ω)^2 ∂μ = 1)
+    (moment4 : ∫ ω, (Z ω)^4 ∂μ ≤ 3)
+    (int2 : Integrable (fun ω =&gt; (Z ω)^2) μ)
+    (int4 : Integrable (fun ω =&gt; (Z ω)^4) μ)
+    (l : ℝ) (hl : 0 ≤ l) :
+    Integrable (fun ω =&gt; Real.exp (-(l*(Z ω)^2))) μ ∧
+      mgf (fun ω =&gt; (Z ω)^2) μ (-l) ≤ Real.exp (-l+3*l^2/2) := by
+  let F := fun ω =&gt; Real.exp (-(l*(Z ω)^2))
+  let G := fun ω =&gt; 1 - l*(Z ω)^2 + (l^2/2)*(Z ω)^4
+  have bnd (ω) : F ω ≤ 1 := by
+    dsimp [F]
+    exact Real.exp_le_one_iff.mpr
+      (neg_nonpos.mpr (mul_nonneg hl (sq_nonneg _)))
+  have fInt : Integrable F μ := (integrable_const (1:ℝ)).mono&#x27;
+    (by dsimp [F]; fun_prop) (ae_of_all _ (fun ω =&gt; by
+      rw [Real.norm_of_nonneg (Real.exp_pos _).le]
+      exact bnd ω))
+  refine ⟨fInt, ?_⟩
+  have gInt : Integrable G μ :=
+    ((integrable_const (1:ℝ)).sub (int2.const_mul l)).add
+      (int4.const_mul (l^2/2))
+  have tangent (ω) : F ω ≤ G ω := by
+    have z := cfNegativeExpQuadratic (l*(Z ω)^2) (by positivity)
+    dsimp [F,G]
+    convert z using 1
+    ring
+  simp only [mgf, neg_mul]
+  calc
+    _ ≤ ∫ ω, G ω ∂μ := integral_mono fInt gInt tangent
+    _ = 1-l+(l^2/2)*(∫ ω, (Z ω)^4 ∂μ) := by
+      dsimp [G]
+      have one : μ.real Set.univ = 1 := by simp
+      have p2 : Integrable (fun ω =&gt; l*(Z ω)^2) μ := int2.const_mul l
+      have p4 : Integrable (fun ω =&gt; (l^2/2)*(Z ω)^4) μ :=
+        int4.const_mul _
+      have p : Integrable (fun ω =&gt; 1-l*(Z ω)^2) μ :=
+        (integrable_const (1:ℝ)).sub p2
+      rw [integral_add p p4, integral_sub (integrable_const (1:ℝ)) p2,
+        integral_const_mul, integral_const_mul, integral_const,
+        one, one_smul, moment2, mul_one]
+    _ ≤ 1-l+3*l^2/2 := by
+      nlinarith [mul_le_mul_of_nonneg_left moment4
+        (show 0 ≤ l^2/2 by positivity)]
+    _ ≤ _ := by
+      have h := Real.add_one_le_exp (-l+3*l^2/2)
+      linarith</code></pre>
+<p><strong>Theorem 13.20 · Independent readings with a negative tilt.</strong> Suppose m independent measurable readings each satisfy the moment and integrability hypotheses of the preceding proposition. If Y is the sum of their squares and ε&gt;0, then P(Y≤m(1−ε))≤exp(−mε²/6).</p>
+<p><strong>Proof.</strong> The squared readings remain independent. For λ≥0, their product of integrable tilted factors has expectation at most exp(m(−λ+3λ²/2)). On the event Y≤m(1−ε), the exponential exp(−λY) is at least exp(−λm(1−ε)). Apply exponential Markov and simplify to get exp(m(−λε+3λ²/2)). Choose λ=ε/3 and evaluate the exponent. □</p>
+<pre><code>theorem cfIndependentSignLower {m : ℕ} (Z : Fin m → Ω → ℝ)
+    (meas : ∀ i, Measurable (Z i)) (ind : iIndepFun Z μ)
+    (moment2 : ∀ i, ∫ ω, (Z i ω)^2 ∂μ = 1)
+    (moment4 : ∀ i, ∫ ω, (Z i ω)^4 ∂μ ≤ 3)
+    (int2 : ∀ i, Integrable (fun ω =&gt; (Z i ω)^2) μ)
+    (int4 : ∀ i, Integrable (fun ω =&gt; (Z i ω)^4) μ)
+    (e : ℝ) (he : 0 &lt; e) :
+    μ.real {ω | (∑ i, (Z i ω)^2) ≤ (m:ℝ)*(1-e)} ≤
+      Real.exp (-(m:ℝ)*e^2/6) := by
+  let X := fun (i : Fin m) ω =&gt; (Z i ω)^2
+  let Y := ∑ i, X i
+  let l : ℝ := e/3
+  let b : ℝ := -l+3*l^2/2
+  have hl : 0 ≤ l := by dsimp [l]; positivity
+  have prob : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  have hX (i) : Measurable (X i) := (meas i).pow_const 2
+  have iX : iIndepFun X μ :=
+    ind.comp _ (fun _ =&gt; measurable_id.pow_const 2)
+  have tilted (i : Fin m) :=
+    cfNegativeSquareTilt (Z i) (meas i) (moment2 i)
+    (moment4 i) (int2 i) (int4 i) l hl
+  have eInt (i : Fin m) :
+      Integrable (fun ω =&gt; Real.exp (-l*X i ω)) μ := by
+    simpa only [X, neg_mul] using (tilted i).1
+  have total : Integrable (fun ω =&gt; Real.exp (-l*Y ω)) μ :=
+    iX.integrable_exp_mul_sum hX (fun i _ =&gt; eInt i)
+  have eachNonneg (i : Fin m) : 0 ≤ mgf (X i) μ (-l) :=
+    integral_nonneg fun _ =&gt; (Real.exp_pos _).le
+  have prod (s : Finset (Fin m)) :
+      (∏ i ∈ s, mgf (X i) μ (-l)) ≤ ∏ _ ∈ s, Real.exp b := by
+    classical
+    induction s using Finset.induction_on with
+    | empty =&gt; simp
+    | insert i s hi ih =&gt;
+      rw [Finset.prod_insert hi, Finset.prod_insert hi]
+      exact mul_le_mul (tilted i).2 ih
+        (Finset.prod_nonneg fun j _ =&gt; eachNonneg j)
+        (Real.exp_pos _).le
+  have mgfLe : mgf Y μ (-l) ≤ Real.exp ((m:ℝ)*b) := by
+    change mgf (∑ i, X i) μ (-l) ≤ _
+    rw [iX.mgf_sum hX, Real.exp_nat_mul]
+    simpa using prod Finset.univ
+  have evalY (ω : Ω) : Y ω = ∑ i, (Z i ω)^2 :=
+    Finset.sum_apply ω Finset.univ X
+  simp_rw [← evalY]
+  have bound := measure_le_le_exp_mul_mgf ((m:ℝ)*(1-e))
+    (neg_nonpos.mpr hl) total
+  apply bound.trans
+  calc
+    _ ≤ Real.exp (l*((m:ℝ)*(1-e)))*Real.exp ((m:ℝ)*b) := by
+      rw [neg_neg]
+      exact mul_le_mul_of_nonneg_left mgfLe (Real.exp_pos _).le
+    _ = _ := by
+      rw [← Real.exp_add]
+      congr 1
+      dsimp [b,l]
+      ring</code></pre>
+<p><strong>Corollary 13.21 · The lower tail for fair-sign rows.</strong> Fix a unit coefficient vector x. Let signs be independent within each row, with fair marginal laws, and suppose the row vectors are independent of one another. If Y is the sum of the squared row readings and ε&gt;0, then P(Y≤m(1−ε))≤exp(−mε²/6).</p>
+<p><strong>Proof.</strong> A row reading is a measurable function of its own row, so the readings are independent. Applying the weighted-sign recurrence to each row gives integrable powers and the second and fourth moments of Theorem 13.17. For a unit vector these are one and at most three. Apply Theorem 13.20. □</p>
+<pre><code>theorem cfFairSignLower {m n : ℕ} (S : Fin m → Ω → Fin n → ℝ)
+    (meas : ∀ j i, Measurable (fun ω =&gt; S j ω i))
+    (coord : ∀ j, iIndepFun (fun i ω =&gt; S j ω i) μ)
+    (rows : iIndepFun S μ)
+    (law : ∀ j i, HasLaw (fun ω =&gt; S j ω i)
+      (bernoulliMeasure 1 (-1) cfFairHalf) μ)
+    (x : Fin n → ℝ) (unit : ∑ i, (x i)^2 = 1)
+    (e : ℝ) (he : 0 &lt; e) :
+    μ.real {ω | (∑ j, (∑ i, x i*S j ω i)^2) ≤ (m:ℝ)*(1-e)} ≤
+      Real.exp (-(m:ℝ)*e^2/6) := by
+  let W := fun j i ω =&gt; x i*S j ω i
+  let Z := fun j =&gt; cfPartialRow (W j) Finset.univ
+  have wMeas (j i) : Measurable (W j i) := (meas j i).const_mul (x i)
+  have wInd (j) : iIndepFun (W j) μ := (coord j).comp
+    (fun i z =&gt; x i*z) (fun i =&gt; measurable_const.mul measurable_id)
+  have wLaw (j i) :
+      HasLaw (W j i) (bernoulliMeasure (x i) (-x i) cfFairHalf) μ :=
+    cfWeightedSignLaw _ (law j i) (x i)
+  have eZ (j ω) : Z j ω = ∑ i, x i*S j ω i :=
+    Finset.sum_apply ω Finset.univ (W j)
+  have zMeas (j) : Measurable (Z j) :=
+    cfPartialRowMeas (W j) (wMeas j) _
+  have zInd : iIndepFun Z μ := by
+    have eq : Z = (fun j ω =&gt; ∑ i, x i*S j ω i) := by
+      funext j ω; exact eZ j ω
+    rw [eq]
+    exact rows.comp (fun _ v =&gt; ∑ i, x i*v i) (fun _ =&gt; by fun_prop)
+  have zInt (j) (k : ℕ) : Integrable (fun ω =&gt; (Z j ω)^k) μ :=
+    cfPartialRowIntegral (W j) x (wMeas j) (wInd j) (wLaw j) _
+      (fun t =&gt; t^k) (by fun_prop)
+  have zMom (j) :=
+    cfSignRowMoments (W j) x (wMeas j) (wInd j) (wLaw j) Finset.univ
+  have zTwo (j) : (∫ ω, (Z j ω)^2 ∂μ) = 1 :=
+    (zMom j).1.trans unit
+  have zFour (j) : (∫ ω, (Z j ω)^4 ∂μ) ≤ 3 := by
+    change ∫ ω, (cfPartialRow (W j) Finset.univ ω)^4 ∂μ ≤ 3
+    rw [(zMom j).2, unit]
+    have p : 0 ≤ ∑ i, (x i)^4 :=
+      Finset.sum_nonneg fun i _ =&gt; by positivity
+    linarith
+  simpa only [eZ] using cfIndependentSignLower Z zMeas zInd zTwo zFour
+    (fun j =&gt; zInt j 2) (fun j =&gt; zInt j 4) e he</code></pre>
+<p><strong>Corollary 13.22 · The inclusive two-sided estimate.</strong> In the fair-sign row model, for m&gt;0 and 0&lt;ε&lt;1, the event ε≤|Y/m−1| has probability at most 2 exp(−mε²/8).</p>
+<p><strong>Proof.</strong> The inclusive error event is the union of Y≥m(1+ε) and Y≤m(1−ε), by multiplying by the positive row count. The upper and lower estimates give probabilities at most exp(−mε²/8) and exp(−mε²/6). The latter is at most the former. Apply the union bound. A strict error event is contained in this inclusive event. □</p>
+<pre><code>theorem cfFairSignTails {m n : ℕ} (hm : 0 &lt; m)
+    (S : Fin m → Ω → Fin n → ℝ)
+    (meas : ∀ j i, Measurable (fun ω =&gt; S j ω i))
+    (coord : ∀ j, iIndepFun (fun i ω =&gt; S j ω i) μ)
+    (rows : iIndepFun S μ)
+    (law : ∀ j i, HasLaw (fun ω =&gt; S j ω i)
+      (bernoulliMeasure 1 (-1) cfFairHalf) μ)
+    (x : Fin n → ℝ) (unit : ∑ i, (x i)^2 = 1)
+    (e : ℝ) (he : 0 &lt; e) (hlt : e &lt; 1) :
+    let Y := fun ω =&gt; ∑ j, (∑ i, x i*S j ω i)^2
+    μ.real {ω | e ≤ |Y ω/(m:ℝ)-1|} ≤
+      2*Real.exp (-(m:ℝ)*e^2/8) := by
+  let Y := fun ω =&gt; ∑ j, (∑ i, x i*S j ω i)^2
+  have prob : IsProbabilityMeasure μ := rows.isProbabilityMeasure
+  have mass : 0 &lt; (m:ℝ) := by exact_mod_cast hm
+  have upper := cfFairSignUpper S meas coord rows law x unit e he hlt
+  have lower := cfFairSignLower S meas coord rows law x unit e he
+  have lo : Real.exp (-(m:ℝ)*e^2/6) ≤ Real.exp (-(m:ℝ)*e^2/8) := by
+    apply Real.exp_le_exp.mpr
+    nlinarith [mul_nonneg mass.le (sq_nonneg e)]
+  have event : {ω | e ≤ |Y ω/(m:ℝ)-1|} =
+      {ω | (m:ℝ)*(1+e) ≤ Y ω} ∪ {ω | Y ω ≤ (m:ℝ)*(1-e)} := by
+    ext ω
+    simp only [Set.mem_ofPred_eq, Set.mem_union,
+      abs_eq_max_neg, le_max_iff]
+    constructor
+    · rintro (h | h)
+      · left; rw [mul_comm]; exact (le_div_iff₀ mass).1 (by linarith)
+      · right; rw [mul_comm]; exact (div_le_iff₀ mass).1 (by linarith)
+    · rintro (h | h)
+      · left; rw [mul_comm] at h; linarith [(le_div_iff₀ mass).2 h]
+      · right; rw [mul_comm] at h; linarith [(div_le_iff₀ mass).2 h]
+  change μ.real {ω | e ≤ |Y ω/(m:ℝ)-1|} ≤ _
+  rw [event]
+  exact (measureReal_union_le _ _).trans
+    ((add_le_add upper (lower.trans lo)).trans (by rw [two_mul]))</code></pre>
+<h2>A uniform guarantee for the sign sketch</h2>
+<pre><code>section
+
+open Set Module
+open scoped InnerProductSpace
+
+variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ F]
+
+set_option maxHeartbeats 600000</code></pre>
+<p><strong>Theorem 13.23 · The quarter-net transfer.</strong> Fix a linear isometry Q from a real r-dimensional inner-product space F into the ambient space. If a fixed ambient unit vector fails the strict energy test at tolerance ε/2 with measure at most p, then the event that some vector in F fails the strict relative energy test at tolerance ε has measure at most 9ʳp.</p>
+<p><strong>Proof.</strong> Choose a quarter-net of F before the draw. The zero space has no failure because its energy error is zero. For positive dimension, if no net point fails, the quadratic form of the error operator is bounded by ε/2 on the net. Chapter 12 captures its norm by ε. Cauchy–Schwarz then bounds its quadratic form at v by ε‖v‖². Thus any failure is in the union of the net failures. Each is covered by the fixed-unit-vector bound because Q preserves norm. Add their measures and use the bound 9ʳ on the size of the net. □</p>
+<pre><code>theorem cfQuarterNetTransfer {m n : ℕ}
+    (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin n))
+    (e : ℝ) (p : ENNReal)
+    (cut : ∀ u : EuclideanSpace ℝ (Fin n), ‖u‖ = 1 →
+      μ {ω | e/2 &lt; |cfSketchEnergy row u ω - 1|} ≤ p) :
+    μ {ω | ∃ v : F, e*‖v‖^2 &lt;
+      |cfSketchEnergy row (Q v) ω - ‖v‖^2|} ≤
+        (↑(9 ^ finrank ℝ F : ℕ) : ENNReal)*p := by
+  classical
+  rcases subsingleton_or_nontrivial F with small | large
+  · have empty :
+        {ω | ∃ v : F, e*‖v‖^2 &lt; |cfSketchEnergy row (Q v) ω - ‖v‖^2|} =
+          (∅ : Set Ω) := by
+      ext ω
+      simp [Subsingleton.elim (_ : F) 0, cfSketchEnergy]
+    rw [empty, measure_empty]
+    exact zero_le
+  obtain ⟨s, card, unit, cover⟩ := (cfQuarterNet (E := F))
+  let bad : F → Set Ω := fun y =&gt; {ω | (e/2)*‖Q y‖^2 &lt;
+    |cfSketchEnergy row (Q y) ω - ‖Q y‖^2|}
+  have containment : {ω | ∃ v : F, e*‖v‖^2 &lt;
+      |cfSketchEnergy row (Q v) ω - ‖v‖^2|} ⊆
+        ⋃ y ∈ s, bad y := by
+    intro ω hω
+    by_contra absent
+    have good (y) (hy : y ∈ s) :
+        |cfSketchEnergy row (Q y) ω - ‖Q y‖^2| ≤ (e/2)*‖Q y‖^2 := by
+      apply le_of_not_gt
+      intro failure
+      exact absent (mem_iUnion₂.mpr ⟨y, hy, failure⟩)
+    let T := cfSubspaceError Q row ω
+    have tested (y) (hy : y ∈ s) : |⟪T y, y⟫_ℝ| ≤ e/2 := by
+      rw [show T = cfSubspaceError Q row ω from rfl, cfSubspaceEnergy]
+      simpa [unit y hy] using good y hy
+    have normLe := cfQuarterCapture T (cfSubspaceSelfAdjoint Q row ω)
+      s unit cover (e/2) tested
+    have normLe&#x27; : ‖T‖ ≤ e := by linarith
+    obtain ⟨v,hv⟩ := hω
+    have check :
+        |cfSketchEnergy row (Q v) ω - ‖v‖^2| ≤ e*‖v‖^2 := calc
+      _ = |⟪T v,v⟫_ℝ| := by
+        rw [show T = cfSubspaceError Q row ω from rfl,
+          cfSubspaceEnergy]
+      _ ≤ ‖T v‖*‖v‖ :=
+        abs_real_inner_le_norm (T v) v
+      _ ≤ (‖T‖*‖v‖)*‖v‖ :=
+        mul_le_mul_of_nonneg_right (T.le_opNorm _) (norm_nonneg _)
+      _ ≤ e*‖v‖^2 := by
+        rw [mul_assoc, ← sq]
+        exact mul_le_mul_of_nonneg_right normLe&#x27; (sq_nonneg _)
+    exact (not_lt_of_ge check) hv
+  have eventBound (y : F) (hy : y ∈ s) : μ (bad y) ≤ p := by
+    have one : ‖Q y‖ = 1 := by simpa using unit y hy
+    simpa [bad, unit y hy] using cut (Q y) one
+  apply (measure_mono containment).trans
+  calc
+    μ (⋃ y ∈ s, bad y) ≤ ∑ y ∈ s, μ (bad y) :=
+      measure_biUnion_finset_le _ _
+    _ ≤ ∑ _ ∈ s, p := Finset.sum_le_sum eventBound
+    _ = (s.card : ENNReal)*p := by simp
+    _ ≤ (↑(9 ^ finrank ℝ F : ℕ) : ENNReal)*p :=
+      mul_le_mul_of_nonneg_right (by exact_mod_cast card) zero_le</code></pre>
+<p><strong>Lemma 13.24 · A single direction in Euclidean coordinates.</strong> In the fair-sign row model, for a fixed Euclidean unit vector u, the measure of the strict energy error event ε&lt;|E(u)−1| is at most 2 exp(−mε²/8), when m&gt;0 and 0&lt;ε&lt;1.</p>
+<p><strong>Proof.</strong> The Euclidean inner product with a sign row equals the sum of the coordinate products. The norm identity gives unit coefficient sum of squares. Thus E(u) is Y/m in the inclusive estimate, which contains the strict event. The probability measure is finite, so the bound for the real value of the measure also bounds its extended nonnegative value. □</p>
+<pre><code>theorem cfSignUnitVector {m n : ℕ} (hm : 0 &lt; m)
+    (S : Fin m → Ω → Fin n → ℝ)
+    (meas : ∀ j i, Measurable (fun ω =&gt; S j ω i))
+    (coord : ∀ j, iIndepFun (fun i ω =&gt; S j ω i) μ)
+    (rows : iIndepFun S μ)
+    (law : ∀ j i,
+      HasLaw (fun ω =&gt; S j ω i) (bernoulliMeasure 1 (-1) cfFairHalf) μ)
+    (u : EuclideanSpace ℝ (Fin n)) (hu : ‖u‖ = 1)
+    (e : ℝ) (he : 0 &lt; e) (hlt : e &lt; 1) :
+    μ {ω | e &lt; |cfSketchEnergy
+        (fun j ω =&gt; WithLp.toLp 2 (S j ω)) u ω - 1|} ≤
+      2*ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/8)) := by
+  have prob : IsProbabilityMeasure μ := rows.isProbabilityMeasure
+  have unit : ∑ i, (u i)^2 = 1 := by
+    rw [← EuclideanSpace.real_norm_sq_eq, hu, one_pow]
+  have energy (ω : Ω) :
+      cfSketchEnergy (fun j ω =&gt; WithLp.toLp 2 (S j ω)) u ω =
+        (∑ j, (∑ i, u i * S j ω i)^2)/(m:ℝ) := by
+    unfold cfSketchEnergy
+    congr 1
+    apply Finset.sum_congr rfl
+    intro j _
+    congr 1
+    simp only [innerSL_apply_apply,
+      EuclideanSpace.inner_eq_star_dotProduct,
+      dotProduct, Pi.star_apply, star_trivial]
+    exact Finset.sum_congr rfl fun i _ =&gt; mul_comm _ _
+  let B : Set Ω := {ω | e &lt; |cfSketchEnergy
+        (fun j ω =&gt; WithLp.toLp 2 (S j ω)) u ω - 1|}
+  let D : Set Ω := {ω | e ≤ |(∑ j, (∑ i, u i * S j ω i)^2)/(m:ℝ)-1|}
+  have subset : B ⊆ D := by
+    intro ω hω
+    exact (show e &lt; |cfSketchEnergy
+      (fun j ω =&gt; WithLp.toLp 2 (S j ω)) u ω - 1| from hω).le.trans_eq
+        (by rw [energy])
+  have tail : μ.real D ≤ 2*Real.exp (-(m:ℝ)*e^2/8) :=
+    cfFairSignTails hm S meas coord rows law
+      (fun i =&gt; u i) unit e he hlt
+  refine (measure_mono subset).trans ?_
+  rw [← ENNReal.ofReal_ofNat (n := 2),
+    ← ENNReal.ofReal_mul (by norm_num)]
+  exact (ENNReal.le_ofReal_iff_toReal_le (measure_ne_top _ _)
+    (by positivity)).2 tail</code></pre>
+<p><strong>Theorem 13.25 · A fair-sign embedding of a fixed subspace.</strong> In the preceding fair-sign model, fix an r-dimensional subspace before the draw. For m&gt;0 and 0&lt;ε&lt;1, the chance that some vector violates the closed relative energy band at tolerance ε is at most 2·9ʳ exp(−mε²/32).</p>
+<p><strong>Proof.</strong> Take a linear isometry Q from an r-dimensional inner-product space onto the chosen subspace. Apply the fixed-direction lemma with ε/2 to each ambient direction used by the quarter-net transfer. Its rate becomes mε²/32. The transfer multiplies the fixed-vector bound by 9ʳ. The uniform event is measurable by Lemma 12.10, since the finite tuple of sign entries in each row is measurable. □</p>
+<pre><code>theorem cfSignEmbedding {m n : ℕ} (hm : 0 &lt; m)
+    (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
+    (S : Fin m → Ω → Fin n → ℝ)
+    (meas : ∀ j i, Measurable (fun ω =&gt; S j ω i))
+    (coord : ∀ j, iIndepFun (fun i ω =&gt; S j ω i) μ)
+    (rows : iIndepFun S μ)
+    (law : ∀ j i,
+      HasLaw (fun ω =&gt; S j ω i) (bernoulliMeasure 1 (-1) cfFairHalf) μ)
+    (e : ℝ) (he : 0 &lt; e) (hlt : e &lt; 1) :
+    μ {ω | ∃ v : F, e*‖v‖^2 &lt; |cfSketchEnergy
+        (fun j ω =&gt; WithLp.toLp 2 (S j ω)) (Q v) ω - ‖v‖^2|} ≤
+      2 * (↑(9 ^ finrank ℝ F : ℕ) : ENNReal) *
+        ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/32)) := by
+  let p : ENNReal := 2*ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/32))
+  have cut (u : EuclideanSpace ℝ (Fin n)) (hu : ‖u‖ = 1) :
+      μ {ω | e/2 &lt; |cfSketchEnergy
+        (fun j ω =&gt; WithLp.toLp 2 (S j ω)) u ω - 1|} ≤ p := by
+    have h := cfSignUnitVector hm S meas coord rows law u hu (e/2)
+      (by positivity) (by linarith)
+    have rate : -(m:ℝ)*(e/2)^2/8 = -(m:ℝ)*e^2/32 := by ring
+    rw [rate] at h
+    exact h
+  refine (cfQuarterNetTransfer Q _ e p cut).trans_eq ?_
+  dsimp [p]
+  ac_rfl</code></pre>
+<p><strong>Corollary 13.26 · A logarithmic row count.</strong> With the preceding hypotheses and δ&gt;0, if mε²/32≥r log 9+log(2/δ), the relative energy band fails with probability at most δ.</p>
+<p><strong>Proof.</strong> Set t=mε²/32 and exponentiate the row condition. It gives 9ʳ(2/δ)≤exp(t). Multiplying by δ exp(−t) and cancelling the exponentials bounds the probability estimate by δ. □</p>
+<pre><code>theorem cfSignEmbeddingBudget {m n : ℕ} (hm : 0 &lt; m)
+    (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
+    (S : Fin m → Ω → Fin n → ℝ)
+    (meas : ∀ j i, Measurable (fun ω =&gt; S j ω i))
+    (coord : ∀ j, iIndepFun (fun i ω =&gt; S j ω i) μ)
+    (rows : iIndepFun S μ)
+    (law : ∀ j i,
+      HasLaw (fun ω =&gt; S j ω i) (bernoulliMeasure 1 (-1) cfFairHalf) μ)
+    (e : ℝ) (he : 0 &lt; e) (hlt : e &lt; 1) (δ : ℝ) (hδ : 0 &lt; δ)
+    (budget : (finrank ℝ F : ℝ)*Real.log 9 + Real.log (2/δ) ≤
+      (m:ℝ)*e^2/32) :
+    μ {ω | ∃ v : F, e*‖v‖^2 &lt; |cfSketchEnergy
+        (fun j ω =&gt; WithLp.toLp 2 (S j ω)) (Q v) ω - ‖v‖^2|} ≤
+      ENNReal.ofReal δ := by
+  refine (cfSignEmbedding hm Q S meas coord rows law e he hlt).trans ?_
+  rw [← ENNReal.ofReal_ofNat (n := 2), ← ENNReal.ofReal_natCast,
+    ← ENNReal.ofReal_mul (by positivity),
+    ← ENNReal.ofReal_mul (by positivity)]
+  apply ENNReal.ofReal_le_ofReal
+  let k := finrank ℝ F
+  let t := (m:ℝ)*e^2/32
+  have ratio : (9:ℝ)^k*(2/δ) ≤ Real.exp t := by
+    have expBudget := Real.exp_le_exp.mpr budget
+    rw [Real.exp_add, Real.exp_nat_mul,
+      Real.exp_log (by norm_num : (0:ℝ)&lt;9),
+      Real.exp_log (div_pos (by norm_num) hδ)] at expBudget
+    exact expBudget
+  have opp : -(m:ℝ)*e^2/32 = -t := by dsimp [t]; ring
+  push_cast
+  rw [opp]
+  calc
+    2*9^k*Real.exp (-t) = (9^k*(2/δ))*Real.exp (-t)*δ := by
+      field_simp [hδ.ne&#x27;]
+    _ ≤ Real.exp t * Real.exp (-t) * δ :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right ratio (Real.exp_pos _).le) hδ.le
+    _ = δ := by
+      rw [← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]</code></pre>
+<p><strong>Corollary 13.27 · The eight-dimensional budget.</strong> For a fixed eight-dimensional subspace, 3316 independent fair-sign rows suffice for tolerance one half and failure probability at most one sixteenth.</p>
+<p><strong>Proof.</strong> Here the logarithmic requirement is 8 log 9+log 32. Because 9&lt;2⁴ and 32=2⁵, it is at most 37 log 2. The first four terms of the exponential series at 7/10 sum to more than 2. The other terms are nonnegative, so log 2&lt;7/10. The sufficient number of rows is at most 128·37·7/10=3315.2 before rounding. Hence 3316 satisfies the bound, and the preceding corollary gives the probability claim. □</p>
+<pre><code>theorem cfSign3316 {n : ℕ} (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
+    (dimension : finrank ℝ F = 8)
+    (S : Fin 3316 → Ω → Fin n → ℝ)
+    (meas : ∀ j i, Measurable (fun ω =&gt; S j ω i))
+    (coord : ∀ j, iIndepFun (fun i ω =&gt; S j ω i) μ)
+    (rows : iIndepFun S μ)
+    (law : ∀ j i,
+      HasLaw (fun ω =&gt; S j ω i)
+        (bernoulliMeasure 1 (-1) cfFairHalf) μ) :
+    μ {ω | ∃ v : F, (1/2:ℝ)*‖v‖^2 &lt; |cfSketchEnergy
+      (fun j ω =&gt; WithLp.toLp 2 (S j ω)) (Q v) ω - ‖v‖^2|} ≤
+      ENNReal.ofReal (1/16) := by
+  apply cfSignEmbeddingBudget (by norm_num) Q S meas coord rows law
+    (1/2) (by norm_num) (by norm_num) (1/16) (by norm_num)
+  have expGt : (2:ℝ) &lt; Real.exp (7/10) := calc
+    _ &lt; ∑ i ∈ Finset.range 4, (7/10:ℝ)^i / (i.factorial : ℝ) := by
+      norm_num [Finset.sum_range_succ, Nat.factorial]
+    _ ≤ _ := Real.sum_le_exp_of_nonneg (by norm_num) 4
+  have logTwo : Real.log 2 &lt; (7/10:ℝ) :=
+    (Real.log_lt_iff_lt_exp (by norm_num)).2 expGt
+  have logNine : Real.log 9 ≤ 4*Real.log 2 := by
+    have h : Real.log 9 ≤ Real.log ((2:ℝ)^4) :=
+      Real.log_le_log (by norm_num) (by norm_num)
+    simpa [Real.log_pow] using h
+  have log32 : Real.log ((2:ℝ)/(1/16)) = 5*Real.log 2 := by
+    rw [show (2:ℝ)/(1/16) = 2^5 by norm_num, Real.log_pow]
+    norm_num
+  rw [dimension, log32]
+  norm_num
+  linarith
+
+end
 
 end</code></pre>
 <h2>A tie that changes the risk by a factor of nearly four</h2>

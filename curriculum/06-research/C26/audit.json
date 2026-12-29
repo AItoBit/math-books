@@ -1,7 +1,7 @@
 {
-  "source_sha256": "38a06d28042284b77b586ec34996c1eda3148acf827ab8a5ad6d3ef94d3713c3",
+  "source_sha256": "1c759f72a458958820e79601d03b255bd8383cc9f7cecd29468d564b5e11d90b",
   "lean": "4.36.0",
-  "theorems": 268,
+  "theorems": 284,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -341,6 +341,86 @@
       "propext"
     ],
     "C26.cfFairSignUpper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfWeightedSignLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfSignSumLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfSignExpectation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfPartialRowMeas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfPartialRowIntegral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfSignRowMoments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfNegativeExpQuadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfNegativeSquareTilt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfIndependentSignLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfFairSignLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfFairSignTails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfQuarterNetTransfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfSignUnitVector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfSignEmbedding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfSignEmbeddingBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfSign3316": [
       "Classical.choice",
       "Quot.sound",
       "propext"

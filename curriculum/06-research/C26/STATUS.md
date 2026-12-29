@@ -6,11 +6,11 @@
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 212 numbered arguments with the formal statements in Chapters 1–46. Several of these proofs take mathematical facts as inputs. There are 56 further numbered arguments in Chapters 47–60 awaiting comparison. The unnumbered arguments also need review.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 228 numbered arguments with the formal statements in Chapters 1–46. Several of these proofs take mathematical facts as inputs. There are 56 further numbered arguments in Chapters 47–60 awaiting comparison. The unnumbered arguments also need review.
 
-The library includes a proof of the lower-tail estimate for a finite array of independent fair signs. It uses an ordered field with an explicit Archimedean property and four laws of the exponential. It never samples a continuous random variable. The upper-tail argument using an auxiliary normal variable still depends on the Gaussian integral and a change of averaging order.
+The book proves the real fair-sign upper tail by Gaussian averaging and the lower tail by a recurrence for exact real moments. Both estimates hold on the same probability space. The companion also keeps a finite-average proof using an ordered field, an Archimedean property and the exponential laws.
 
-## Chapters 10–12
+## Chapters 10–13
 
 The inline declarations 10.5–10.9 start with the normal density and prove the
 tilted moment and integrability, multiply moments of independent rows,
@@ -39,6 +39,9 @@ earlier numerical certificates. The inline results 11.8–11.11 extend the estim
 | 12.5–12.6 | Haar scaling and finite extension give the cardinality and cover. | Finite-dimensional real normed space and positive separation. |
 | 12.7–12.9 | The quadratic form captures the operator norm and exactly equals the sketch energy error. | Real finite-dimensional inner-product space. Norm capture uses the nonzero case. |
 | 12.10–12.12 | Measurability, simultaneous preservation and the logarithmic row budget. | The isometry is fixed before sampling. Gaussian rows are independent, and net events share the same draw. |
+| 13.12–13.17 | Weighted sign laws, expectation recurrence and exact second and fourth moments. | Independent fair entries on a common real probability space. |
+| 13.18–13.22 | Negative tilt, lower tail and inclusive two-sided bound. | Unit input, independent rows, positive row count for the normalized two-sided event. |
+| 13.23–13.27 | Transfer of fixed-vector bounds to a subspace, sign row specialization and the 3316-row exercise. | The subspace is fixed before sampling. The net events share the same draw. |
 
 ## Applications in Chapters 23–45
 
@@ -66,7 +69,8 @@ The codes below preserve the earlier review labels. Each description distinguish
 | 12-B | Capturing a norm | Lemma 12.7 obtains a maximizing direction and proves the two cross-term estimates. |
 | 12-C | Gaussian embedding | Lemmas 12.8–12.10 identify the operator and prove measurability. Theorem 12.11 and Corollary 12.12 give the end-to-end probability and row budget. |
 | 13-A | Linear forms and the upper tail | Theorems 13.5–13.11 check the series bound, finite independence, Gaussian averaging by Tonelli, the row-product step and upper-tail optimization. |
-| 13-B | Lower tail | Binary.quadratic_steps, remainder and one_row give a finite route to the tilted moment. Binary.many_rows and lower_tail compose the independent rows. The exponential laws and ordered-field assumptions are explicit. |
+| 13-B | Lower tail | Theorems 13.12–13.22 connect the real moment recurrence to the same fair row law and give both tails. The finite companion alternative uses explicit exponential laws and an Archimedean ordered field. |
+| 13-D | Uniform sign embedding | Theorems 13.23–13.27 use a quarter-net and prove the 3316-row guarantee in the actual sign model. |
 | 13-C | Atomic thresholds | Binary.pair_law and twelve derive the exact masses at two adjacent integer thresholds. Binary.shifted_law and shifted_twelve handle the second input. The [histogram experiment](Experiment/lower_tail.py) provides an independent check. |
 | 14-A | Mixing | Walsh proves the recursion, energy, row action and sign law. The global tail allocation for the random diagonal still needs the linear concentration estimate. |
 | 15-A | Conditional sampling | Walsh proves the near-pair constant and conditional counts. Deviation proves the chord, rates, independent tails and fixed-direction row application. The simultaneous subspace event still needs the net construction and a union argument. |
@@ -79,10 +83,10 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 268 inline and 1277 public companion declarations.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 284 inline and 1277 public companion declarations.
 - The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
-- The print profile uses a 15.1 point body with 20.99 point leading and 11.1 point code with 15.9 point leading. The page target is unchanged.
+- The print profile preserves the existing type sizes. It uses the line spacing recorded in the C26 renderer profile to fit the full proofs into the 350-page edition.
 - The manifest records SHA-256 hashes of the primary editions. The companion audit includes a separate hash for each module.
 
 ## Chapter 12 proof dependencies
@@ -95,7 +99,8 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 - The hyperbolic cosine comparison uses the pinned [Mathlib series proof](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/SpecialFunctions/Trigonometric/Series.lean), which establishes convergence and the factorial comparison.
 - The auxiliary integral uses [Mathlib's real Gaussian linear moment](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Probability/Distributions/Gaussian/Real.lean), changes the order by Tonelli, and invokes the checked square moment of Proposition 10.5.
+- The lower-tail recurrence uses the pinned [Bernoulli law and its integral formula](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Probability/Distributions/Bernoulli.lean) and the [convolution law for independent real sums](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Probability/Independence/Basic.lean). It uses exact second and fourth moments before applying the exponential bound and transferring it to a fixed subspace.
 
 ## Outstanding work
 
-Review the other 56 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Connect the lower-tail proof to the fair-sign row measure of Theorem 13.11 and audit the two-sided sign embedding and remaining analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.
+Review the other 56 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Connect the linear sign bound of Corollary 13.8 to the mixing step in Chapter 14, then review the conditional sampling argument in Chapter 15 and the remaining analytical obligations. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.

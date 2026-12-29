@@ -99,7 +99,7 @@ assert s.count('**Exercise.**')==s.count('**Solution.**')==chaps
 assert s.count('**Theorem.**')==s.count('**Proof.**')==len(names)-chaps
 save('proofs.md','\n'.join(table)+'\n')
 save('proofs.json',json.dumps(registry,indent=2,ensure_ascii=False)+'\n')
-data=dict(book=b,language='en',status='working research edition',chapters=chaps,
+data=dict(code=b,language='en',status='draft',target_pdf_pages=npages,chapters=chaps,
  mathematical_proofs=len(names)-chaps,exercise_solutions=chaps,checked_lean_theorems=len(names),
  scope='All numbered proofs and solutions. Excludes research context, references, and interpretations.',
  pdf_pages=len(doc),mathml_expressions=web.count('<math '),pdf_bookmarks=len(doc.get_toc()),axioms=used,

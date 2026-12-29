@@ -1,7 +1,8 @@
 {
-  "book": "C29",
+  "code": "C29",
   "language": "en",
-  "status": "working research edition",
+  "status": "draft",
+  "target_pdf_pages": 450,
   "chapters": 40,
   "mathematical_proofs": 160,
   "exercise_solutions": 40,
@@ -22,7 +23,7 @@
   },
   "sha256": {
     "Audit.lean": "e1fe21939473fceb47ed5636b9728658ada42f733f54f2f5e61bdb04ef160901",
-    "audit.py": "a1ad8339114d0c4a5f8ff42c5410a5635428f7c436959e9e227250f68fe92792",
+    "audit.py": "c46d057efde22ee2f522c024bf602d6727990a4fec85e20825051704b6b45f5f",
     "axioms.txt": "76f158159cc7836eac2e71a4fb7a517856125fa59501037f726afd3447935ed5",
     "book.py": "90d34630dec2c2af6f805b91527b0d5c767f1987bdbd8a4114149a356954e71c",
     "C29.epub": "ef84d25e5d5cffe57bd2bd2270e9d41553d0e03e5c646f6713707872254519a5",

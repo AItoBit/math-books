@@ -1,0 +1,9 @@
+name = "c31-formalization"
+defaultTargets = ["C31Lab"]
+
+[[lean_lib]]
+name = "C31"
+srcDir = ".."
+
+[[lean_lib]]
+name = "C31Lab"

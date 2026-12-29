@@ -6,7 +6,7 @@
 
 [A22–A26 · drafts and proof coverage](A22-A26-progress.md)
 
-The catalogue lists 137 subjects in reading order. 17 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. English working copies are linked below as they become available. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -120,7 +120,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C28 | Scientific Machine Learning | 400 | — | — | — | — | — |
 | C29 | Theory of Deep Learning | 450 | — | — | — | — | — |
 | C30 | Topological Data Analysis | 400 | — | — | — | — | — |
-| C31 | First-Order Methods | 400 | — | — | — | — | — |
+| C31 | [First-Order Methods](C31/) | 400 | 400 | [PDF](C31/C31.pdf) | [EPUB](C31/C31.epub) | [Lean 4](C31/C31.lean) | [272](C31/axioms.txt) |
 | C32 | Semidefinite Programming and Sums of Squares | 400 | — | — | — | — | — |
 | C33 | Integer Programming | 400 | — | — | — | — | — |
 | C34 | Mechanism Design | 400 | — | — | — | — | — |

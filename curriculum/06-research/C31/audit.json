@@ -1,0 +1,984 @@
+{
+  "source_sha256": "da22bc5d1a862e49bc952b7d6404e4258e18416b02e84a09edbc77c6083c09d7",
+  "lean": "4.36.0",
+  "theorems": 272,
+  "dependencies": {
+    "C31.ofmFirstQuery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmThreeSteps": [],
+    "C31.ofmCalls": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmUnits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmBarycenter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmCorner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmMonotone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmAverage": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmQuadraticModel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmDoublings": [],
+    "C31.ofmNoiseModel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmNoisyStep": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmCurvature": [],
+    "C31.ofmBowl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmGapInterval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmLinearShift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmWindow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmOscillation": [],
+    "C31.ofmStationary": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmTwoBudgets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmDistance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmTelescoping": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmLastBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmQuadraticGaps": [
+      "propext"
+    ],
+    "C31.ofmTwoPoint": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmGradientDecay": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmDescentPair": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmImpossible": [],
+    "C31.ofmTriangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmEndpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmExactBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmHuber": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmLinearGap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmSector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmContract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmBalance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmInterior": [],
+    "C31.ofmLineOrthogonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmSlowPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmReuse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmMidpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmFirm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmHalfspace": [],
+    "C31.ofmOpenRay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmRegretStep": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmBalanced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmNegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmCornerOrbit": [],
+    "C31.ofmPrice": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmRootCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmSpike": [],
+    "C31.ofmEnergyUnits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmHistory": [],
+    "C31.ofmVariance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmFiniteBatch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmAfterDraw": [],
+    "C31.ofmConfidence": [],
+    "C31.ofmWeightMatch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmAccumulator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmTwoTargets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmSignal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmClip": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmNoiseFloor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmAverageNoise": [],
+    "C31.ofmRayStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmProjected": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmThreePoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.ofmProjectModel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmDistances": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmSoftZone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmSoftAdd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmKink": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmFirm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmEnvelope": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmBias": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmEnvelopeStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmCancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmLast": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmActive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmStepSigns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmNearby": [
+      "propext"
+    ],
+    "C31.spmClip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmSmall": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmMaximum": [
+      "propext"
+    ],
+    "C31.spmModel": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmCoord": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmMiss": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmParallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmUnequal": [],
+    "C31.spmLaw": [],
+    "C31.spmComposite": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmUnseen": [],
+    "C31.spmAffine": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmThree": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmOrder": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmPay": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmRefund": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmTelescope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmBalance": [
+      "propext"
+    ],
+    "C31.spmWrongWeights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmEntropy": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmNormalize": [
+      "propext"
+    ],
+    "C31.spmRegret": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmOdds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmRelativeBand": [],
+    "C31.spmRelativeRate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmUnitGrowth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmUnique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmTurn": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmCoco": [
+      "propext"
+    ],
+    "C31.spmDamping": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmCommon": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmResidual": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmImplicit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmImplicitBudget": [],
+    "C31.spmReflect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmShadow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmAffineShadow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmRelax": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmADMM": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmEnergy": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmFirstSweep": [],
+    "C31.spmJoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmCorner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmOpponents": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmSwitch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmCycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmExtra": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmCallCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmBestTurn": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmBadAnchor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmPairBlocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmMetricRange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmBilinear": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.spmTwoSweeps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmAppend": [
+      "propext"
+    ],
+    "C31.acmMode": [],
+    "C31.acmTwoModes": [],
+    "C31.acmInterior": [],
+    "C31.acmEnds": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmReciprocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmDegreeTwo": [],
+    "C31.acmAlternate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmOptimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmLinearFactor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmTransient": [],
+    "C31.acmOneStep": [],
+    "C31.acmCycle": [],
+    "C31.acmEntered": [],
+    "C31.acmMargins": [],
+    "C31.acmAllLater": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmComplete": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmCertificate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmBareModel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmValueShift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmBlend": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmSchedule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmCalls": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmRecover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmMidpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmDecay": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmBadCurvature": [],
+    "C31.acmThirteen": [],
+    "C31.acmEliminate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmQuery": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmVariable": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmExactBoundary": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmThreeBounds": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmIntercept": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmOutside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmFixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmDisplacement": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmPotentialStep": [
+      "propext"
+    ],
+    "C31.acmSlack": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmStepLength": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmHalf": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmLowerTest": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmRestartWork": [],
+    "C31.acmResetExample": [],
+    "C31.acmCurvature": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmCommonSlope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmRamp": [],
+    "C31.acmChainScale": [
+      "propext"
+    ],
+    "C31.acmRoom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmOutputMatters": [],
+    "C31.acmQuantifiers": [],
+    "C31.acmLongTail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmGeomRow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmBoundary": [],
+    "C31.acmTailCorrection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmFiveLinks": [],
+    "C31.acmRootBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmAccumulated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmAccuracy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmBias": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmCorner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmInnerExpansion": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmInnerRoot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmInfeasible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmSingle": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmOppositeCenters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.acmIntegralPair": [],
+    "C31.acmFirstExact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrNoise": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrFinite": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrShuffled": [],
+    "C31.vrBatches": [],
+    "C31.vrCenter": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrPaired": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrMoment": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrStale": [],
+    "C31.vrChain": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrHalve": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrBill": [],
+    "C31.vrMarkov": [],
+    "C31.vrReplace": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrPotStep": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrGapCoefficient": [],
+    "C31.vrUnused": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrMartingale": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrConditional": [],
+    "C31.vrPrefixBound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrPath": [],
+    "C31.vrPolar": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrUniform": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrMaximum": [],
+    "C31.vrWinner": [],
+    "C31.vrCharge": [
+      "propext"
+    ],
+    "C31.vrClose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrEpochCost": [],
+    "C31.vrStepTest": [],
+    "C31.vrOracle": [],
+    "C31.vrCube": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.vrRare": [
+      "propext"
+    ],
+    "C31.vrThreeTrials": [],
+    "C31.peDual": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peImpossible": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peRepeat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peQuadratic": [],
+    "C31.pePairs": [],
+    "C31.peThree": [],
+    "C31.peWitness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peIndefinite": [],
+    "C31.peMixed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peExtremizers": [],
+    "C31.peHalfGrid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peScale": [],
+    "C31.peOuter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peUnitFactor": [],
+    "C31.peOrder": [],
+    "C31.pePermutation": [
+      "propext"
+    ],
+    "C31.peSecondGradient": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peSeparate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peAsymSteps": [],
+    "C31.peSpike": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.pePower": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peInvert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peSeven": [],
+    "C31.peExponent": [],
+    "C31.peInterruption": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.pePadding": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peBetween": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peRatio": [],
+    "C31.peRecords": [],
+    "C31.peOrderSymmetric": [],
+    "C31.peStrata": [],
+    "C31.pePairEight": [],
+    "C31.peRadius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peOffDiagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peRepair": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C31.peSeparation": [
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

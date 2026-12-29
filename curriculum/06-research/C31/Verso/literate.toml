@@ -1,0 +1,8 @@
+landing_page = "MathBooks.Research.C31"
+docstrings_as_text = true
+show_imports = false
+hide_commands = ["namespace", "end", "open"]
+[metadata]
+title = "C31 · First-Order Methods"
+[modules."MathBooks.Research.C31"]
+title = "First-Order Methods"

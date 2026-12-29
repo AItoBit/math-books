@@ -110,7 +110,7 @@ def publish_draft():
         "EPUB/nav.xhtml":xhtml(title,navigation()),"EPUB/book.css":css}
     items=['<item id="contents" href="nav.xhtml" properties="nav" media-type="application/xhtml+xml"/>',
            '<item id="css" href="book.css" media-type="text/css"/>']
-    if code in {"F24", "F25"}:
+    if printbook.long_book:
         with fitz.open(code+".pdf") as pdf:
             files['EPUB/cover.png']=pdf[0].get_pixmap(matrix=fitz.Matrix(2,2)).tobytes("png")
         items.append('<item id="cover" href="cover.png" properties="cover-image" media-type="image/png"/>')

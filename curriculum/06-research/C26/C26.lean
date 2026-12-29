@@ -886,6 +886,12 @@ theorem cfSimplex :
   decide
 
 /-!
+## Counting pairs of failures together
+
+The union estimate spends a full unit of risk on each failing direction at an outcome where several fail together. Suppose we arrange the test directions in pairs before drawing the map. Within each pair let the failure events be F and G. If each event has probability at most a and their intersection has probability at least b, their union has probability at most 2a−b. Indeed the sum of the indicators of the union and intersection equals the sum of the two original indicators. Summing over k pairs now costs at most k(2a−b). A lone unpaired direction can be charged separately. No independence between different pairs enters this calculation.
+
+The statistical difficulty is to justify a useful lower bound on a joint failure probability. For a Gaussian sketch, Bernstein, Dunton and Priest [analyze a pair of errors using a bivariate gamma distribution](https://arxiv.org/abs/2305.17123). As a seminar problem, take the origin and three points on a line, then move one point off the line. Which tests are initially identical after normalization? Which pairs would you group after the perturbation? The companion proof checks the indicator calculation given the marginal and joint estimates. The bivariate distribution is an external reading.
+
 ## A selection guarantee
 
 Include a fixed query y and a fixed collection of candidates among the locations. Let x be an original nearest neighbor, and let z be a nearest neighbor in the sketch. When all query distances are preserved,
@@ -916,7 +922,7 @@ Consider the origin and all coordinate vectors in a space of dimension d at leas
 
 **Exercise 11.4 · Clear the projection.** Let d=k+3 for a natural number k. Multiply the projector by d to obtain the matrix dI−J, where J has every entry one. Write its first two columns as lists u and v. Compute their squared lengths, the squared length of u−v and the sum of each row. By permuting indices this suffices for any one column, any two distinct columns and any row. **Hint.** Set a=d−1. The remaining k+1 coordinates of both columns equal −1. Compare their tails before squaring.
 
-**Solution.** The two lists begin (a,−1) and (−1,a) and have the same remaining k+1 entries. Squaring either list entrywise gives sum a²+1+(k+1)=d(d−1). Subtracting gives the entries d and −d first, followed by k+1 zeroes. Hence the squared difference has sum 2d². Each row is a permutation of the first column because the matrix is symmetric and the diagonal entry merely moves. Its sum is a−1−(k+1)=0. Dividing the column lengths by d² gives squared length 1−1/d. Dividing the difference length by d² gives 2. The row sum explains why the all-ones vector is sent to zero. □
+**Solution.** The two lists begin (a,−1) and (−1,a) and have the same remaining k+1 entries. Squaring either list entrywise gives sum a²+1+(k+1)=d(d−1). Subtracting gives the entries d and −d first, followed by k+1 zeroes. Hence the squared difference has sum 2d². Each row is a permutation of the first column because the matrix is symmetric and the diagonal entry merely moves. Its sum is a−1−(k+1)=0. Dividing the squared column lengths by d² gives squared length 1−1/d. Dividing the squared difference length by d² gives 2. The row sum explains why the all-ones vector is sent to zero. □
 -/
 
 theorem cfLostDirection (k : Nat) :
@@ -931,6 +937,16 @@ theorem cfLostDirection (k : Nat) :
   grind
 
 /-!
+## What the test file leaves out
+
+The centering example has two different uses. It separates a finite metric guarantee from a subspace guarantee, and it gives us an inexpensive diagnostic for a proposed test set. Write down the vector of all ones. Which of the tested differences has a large component in that direction?
+
+For two distinct coordinate vectors the answer is immediate. Their difference has coordinate sum zero. Subtracting its average changes nothing. Only the pairs involving the origin see the discarded direction. A coordinate vector has average 1/d, so the component removed from it has d coordinates equal to 1/d. Its squared length is 1/d. The surviving squared length is 1−1/d. The entire list of pairwise tests can therefore pass at distortion 1/d even though centering erases the vector of all ones.
+
+Here is a way to check the calculation without guessing which terms cancel. First clear the denominator. The matrix C = dI−J is symmetric. Acting on a vector x gives the vector whose i-th entry is d times the i-th entry of x less the sum of all entries. This output has sum zero, so applying C again just multiplies by d. Consequently the Gram matrix of its columns is dC. The diagonal gives d(d−1) and every off-diagonal entry is −d. Subtracting twice that off-diagonal entry from the sum of two diagonal entries gives 2d², the squared length of a column difference. Dividing by d² now recovers both distance statements at once.
+
+To expose the lost direction, change the test file. Add the vector of all ones to the observations, keeping the origin. Their separation vanishes after centering. That single extra test rules out this map. Finding such a test after inspecting a proposed map is a different task from designing a small fixed suite that certifies every map. The next chapter shows how much a suite must cover before it can control an unobserved direction.
+
 # 12. From a finite net to an entire sphere
 
 The coordinate example of Chapter 11 leaves open an efficient strategy. Test a finite set that is deliberately spread over the sphere, then prove that small errors on this set compel small errors everywhere. We must cover the unit sphere of a fixed r-dimensional space. Its ambient dimension n will drop out of the covering count.
@@ -988,6 +1004,14 @@ theorem cfAbsorb {K : Type} [Lean.Grind.CommRing K]
     exact False.elim ((Std.not_lt_of_ge combined) other)
 
 /-!
+## Who chooses the point?
+
+There are three choices in the net proof. The choice of a net comes first. The random sketch comes second. The worst direction can come last. A proof which asks for a Gaussian tail estimate at the third step is trying to use the estimate outside its hypotheses. It is the deterministic statement about a successful net that allows the last choice to depend on the matrix.
+
+Try the following thought experiment. Give one person the list of test points and the sketch, and let that person certify the net inequalities. Give a second person complete access to the matrix and allow any unit direction as a challenge. If the first person has succeeded, the second cannot find a violation at the larger tolerance. All randomness has already been spent. The remaining argument bounds two cross terms separately and moves their common contribution to the left. Even the rule that selects a nearby representative need not have been fixed in advance.
+
+A second subtlety concerns the word “maximal.” We do not have to solve a largest packing problem. A partial list with room to grow has two possibilities. Either it covers the sphere, or an uncovered point can be prepended while preserving separation. Suppose every separated list has at most N entries. Assign an empty list N+1 opportunities to extend. Each extension consumes one opportunity, so the sum of the length and the opportunities remaining stays strictly greater than N. Running out of opportunities would leave a separated list with more than N entries. The process must therefore end by covering. No choice of a largest packing occurs anywhere in the proof.
+
 ## An explicit Gaussian embedding
 
 Each net point y corresponds to a fixed unit vector Qy. Apply Chapter 10 at ε/2 to every such vector and take a union bound over the fixed net. For the Gaussian sketch the total failure probability is at most
@@ -1071,6 +1095,20 @@ E exp(−λZ²) ≤ 1−λ+3λ²/2 ≤ exp(−λ+3λ²/2).
 
 For m independent rows the lower event has probability at most exp of m times the expression −λε+3λ²/2. Set λ = ε/3. This yields exp(−mε²/6). Combining the two tails gives the same common bound 2 exp(−mε²/8) as for the Gaussian construction, although the more precise individual tails differ.
 
+## Why the lower estimate needs so few analytic facts
+
+The lower-tail estimate admits a proof using only addition in the exponent, positivity, the value at zero and the tangent inequality. It works over an ordered field in which repeated additions of any fixed positive increment eventually exceed any prescribed budget. This last Archimedean property enters at one specific step.
+
+For x nonnegative and n a nonnegative integer, keep the first three terms in the product of n copies of 1+x. They give the bound
+
+exp(nx) ≥ 1 + nx + n(n−1)x²/2.
+
+One can prove the inequality directly by induction. Multiply the lower estimate by 1+x and use exp(x) ≥ 1+x. The new constant, linear and quadratic terms have the required coefficients. The extra cubic term is nonnegative. For u nonnegative put x=u/n with n positive. The right side becomes 1+u+u²/2−u²/(2n). If exp(u) fell short of 1+u+u²/2 by a positive gap, choose n so that n times the gap exceeds u²/2. The finite estimate contradicts that choice.
+
+Now multiply by 1−u+u²/2. This factor is positive because twice it equals 1+(1−u)². The product of the two quadratic polynomials is 1+u⁴/4. Dividing by exp(u) gives the desired upper bound for exp(−u), with strict inequality at every positive u.
+
+The proof in the companion module Binary averages this inequality over a row using the exact fourth moment from Chapter 8. It then builds the experiment one independent row at a time. To see where the exponential estimate becomes a probability statement, let S be the total squared output and b=m(1−ε). For λ positive the indicator of S ≤ b is at most exp(λb) exp(−λS). On the event the product is at least one. Elsewhere the indicator is zero. Averaging and inserting λ=ε/3 gives the lower-tail estimate for the entire finite array of signs.
+
 **Proposition 13.2 · Choose the lower tilt.** Six times the expression −λε+3λ²/2 is (3λ−ε)²−ε². The minimum at λ equal to ε/3 is therefore minus ε²/6 for positive ε.
 
 **Proof.** Expand the square and cancel ε². The minimizing choice is feasible and makes the nonnegative square vanish. After clearing denominators the identity applies directly to integer coordinates representing λ and ε in the same units.
@@ -1104,6 +1142,16 @@ theorem cfSignRows :
   decide
 
 /-!
+## A tie that changes the risk by a factor of nearly four
+
+Consider the unnormalized vector (1,1) and twelve independent sign rows. The expected energy of a row is two. Its actual energy is four if the signs agree and zero otherwise. Among the four possible rows, two lead to each value. The mean energy is at most one exactly when there are at most three matching rows.
+
+There are two ways to record an adverse outcome. If equality counts, the first four binomial counts are 1, 12, 66 and 220. Their sum gives probability 299/4096. With a strict inequality the last term disappears. The probability falls to 79/4096. The difference is larger than the second probability itself. A change of inequality that costs nothing for a continuous random variable can dominate the error report for a finite sketch.
+
+The computation in Binary.twelve starts with all four row choices. It combines outcomes of the same energy before recursing on the number of rows left. The experiment distributed with the book instead carries the full histogram of partial energies forward. The two calculations agree, down to the mass on the boundary.
+
+Try one more input, (3,4). The two energies are one and forty-nine. If k of the twelve rows agree, the total is 12+48k. Half the expected total is 150. The inequality permits k at most two and there is no tie. What feature of a proposed input makes an equality event possible at a given sample count?
+
 # 14. Spread the mass before taking samples
 
 Applying a dense sign matrix to n entries for one right-hand side takes mn signed additions up to lower order terms. Suppose instead that n is a power of two. We can mix the entries by an orthogonal transform with about n log₂ n additions and sample some of the resulting coordinates. The output distribution is different. In particular the mixed entries are linked by an exact energy identity. The independent-row proof of Chapter 13 cannot be reused for the entire transform.
@@ -1218,6 +1266,16 @@ theorem cfLinearNet (u v : Nat) (h : 2*u ≤ 2*v+u) :
   exact k
 
 /-!
+## A closer look at the unit sphere
+
+A half-radius net on the sphere actually gives a better constant. The estimate by displacement uses the length of the error vector and forgets where its endpoints lie. Write the nonzero row as w = ax with a positive and x a unit vector. Choose a unit net point y within distance one half of x. Expanding the squared distance gives
+
+2−2⟨x,y⟩ ≤ 1/4.
+
+Thus ⟨w,y⟩ is at least 7a/8. If every tested direction satisfies n⟨w,y⟩² ≤ T, we obtain 49na² ≤ 64T. With the same test count and failure allocation as before, the coefficient eight in the second bound for B can be replaced by 128/49.
+
+How much more can one learn from just these two unit vectors? In five dimensions take x to be the first coordinate vector and y equal to (7,3,2,1,1)/8. The numerator has squared length 64. Subtracting eight times x changes that squared length to sixteen. This pair attains the distance cutoff and has inner product exactly seven eighths. It shows sharpness for one pair. The other points of a particular net might give a stronger reading.
+
 ## The conditional sampling argument
 
 Fix the entire mixed matrix W. For a unit vector z, draw a uniform index I and let Y be n times the square of the inner product of wᵢ with z at i equal to I. Then 0 ≤ Y ≤ B by Cauchy–Schwarz and E Y = ‖Wz‖² = 1. The average of m independent copies of Y is exactly ‖SQz‖². The scale √(n/m) is responsible for this normalization.
@@ -1235,6 +1293,20 @@ using s = log(1+a). For the lower tail take s = log(1−a) and the positive expr
 (1−a) log(1−a) + a.
 
 The first expression has derivative log(1+a), which dominates a/2 by integrating 1/(1+t) from zero to a. The derivative of the second is −log(1−a), which dominates a. Both expressions vanish at zero. Integrating the derivative bounds gives at least a²/4 in either case. Thus either tail is at most exp(−ma²/(4B)). Independence was needed here only for the row draws conditional on W.
+
+## An algebraic route to the same exponent
+
+There is a way to check the constants without differentiating a logarithm. Write d for either a or −a. We shall use the tilt s = d/2 for both tails. The tangent bound for the exponential at −d/6 gives
+
+exp(−d/2) ≥ (1−d/6)³.
+
+Multiply the right side by 1+d/2+d²/4 and subtract one. The difference equals
+
+d²(11+47u+13u²+u³)/864, where u = 1−d.
+
+Every term is nonnegative. Thus exp(d/2) ≤ 1+d/2+d²/4. It follows that s(1+d)−(exp(s)−1) ≥ d²/4 at the chosen tilt. To check the logarithmic choice as well, place a tangent to the exponential at the point t where exp(t) = 1+d. Evaluating that tangent at s gives exp(s) ≥ (1+d)(1+s−t). Rearranging shows that t gives at least the same exponent.
+
+For the direct proof, multiply the one-draw exponential estimate by exp(−s(1+d)/B). The resulting expectation for the centered draw Y−(1+d) is at most exp(−d²/(4B)). Independent repetitions multiply this bound. On the corresponding bad side of the threshold the tilted exponential of the centered sum is at least one. Adding the two bounds gives the stated two-sided estimate.
 
 **Exercise 15.2 · Catch a missing factor.** Let W have one column of length one with all four entries equal to one half. Draw any m positive rows with replacement. Compare the true sketch energy to the result of using the normalization 1/√m without the numerator √n.
 
@@ -1278,6 +1350,10 @@ theorem cfTwoFailures :
   decide
 
 /-!
+## When the conditional budget is attained
+
+The saving of one part in ten thousand can be checked on a square table. Label both stages from zero to ninety-nine. Let the first stage fail at zero, so that the entire top row is lost. In each remaining row let the continuation fail exactly when its label matches the row label. The diagonal already meets the top row at its first position. The union contains one hundred entries on the top row and ninety-nine more below it. This realizes the sharper bound while letting the failed continuation vary with the outcome of the mixing. A calculation using a single fixed set of bad continuation labels would miss that freedom.
+
 # 16. A row seen from the column space
 
 Consider a table with one observation in a small region and a thousand observations elsewhere. For a fit with a separate mean in each region, the solitary row determines an entire fitted value. Multiplying its column by a tiny number makes that row tiny in the design matrix. Yet losing it still makes one of the two means unidentifiable. We want a score that survives such a change of units.
@@ -1413,6 +1489,22 @@ theorem rsWithout (s n : Nat) (h : s ≤ n) :
   omega
 
 /-!
+## Recovering a logarithm without an integral
+
+There is a second way to price the missing row. It uses the same exponential inequality as the Gaussian budget in Chapter 10. Write L for log(n/(n−1)), with n greater than one. The defining equations are
+
+n exp(−L) = n−1,     (n−1) exp(L) = n.
+
+Apply the tangent inequality exp(t) ≥ 1+t to the first equation at −L and to the second at L. Multiplication by the positive denominators gives nL ≥ 1 and (n−1)L ≤ 1.
+
+The first comparison is actually strict. If 1−L is nonpositive this follows from positivity of the exponential. Otherwise use the tangent inequality halfway to the target. Both sides of exp(−L/2) ≥ 1−L/2 are then positive, so squaring gives
+
+exp(−L) ≥ 1−L+L²/4 > 1−L.
+
+Here L cannot vanish because the two sides of n exp(−L) = n−1 would differ by one. The extra square matters when a row count lands exactly on the edge of a sufficient budget.
+
+Write D for log(1/δ), where 0 < δ < 1. A single designated row is missed with probability exp(−sL). The exact feasibility test for this event is sL ≥ D. The upper bound on L forces s ≥ (n−1)D, while s ≥ nD even gives sL > D. Both comparisons concern the chosen row. On the four-row table, counting only its absence would omit the word consisting entirely of that row. This is why the rank calculation keeps the extra one in the numerator.
+
 ## Flattening the scores
 
 A normalized Hadamard rotation applied after random sign changes can first spread a concentrated range over the rows. For the single coordinate direction, every rotated entry has magnitude one over the square root of n, even without random signs. But for a fixed orthogonal rotation H known in advance, a hostile direction Hᵀe₁ rotates to a single coordinate. A calculation on one convenient vector gives no uniform guarantee for data chosen after seeing the map.
@@ -1726,6 +1818,16 @@ theorem rsSixLabels :
   decide
 
 /-!
+## What a missing direction costs
+
+The six-letter example lets us check the second moment argument against an exact answer. Count words before forming probabilities. Let S be the number of words, A the total number of missing letters across all words and Z the number of words with at least one missing letter. A letter missing from a word contributes one to A. A word missing three letters contributes three to A and just one to Z.
+
+For six independent draws on six labels there are 46656 words. Each letter is absent from 15625 words. Thus A equals 93750. The union estimate cannot improve on probability one here. The lower estimate gives failure probability at least 93750/140406, about 0.668. The exact answer is 45936/46656, about 0.985. The large gap has a simple cause. We are trying to detect a rare success by estimating a common failure.
+
+Consider instead the success event directly. At this sample length every successful word uses each letter once. Group the words by their first letter. A successful continuation must avoid that letter and cover all the others. Repeat the argument until only one possible continuation remains. This counts the successful words by the product of the remaining alphabet sizes.
+
+There is a stronger statement hiding in that count. Generate all words in a fixed dictionary order and delete the failures. Now start again, deleting each letter from the alphabet as soon as you use it. The two procedures give exactly the same ordered list. Consequently conditioning independent sampling on coverage at the critical length produces the law of sampling without replacement. The sample length matters. With seven draws on six labels, success requires a repetition, and deleting every chosen letter would make the seventh draw impossible.
+
 # 22. Estimating leverage before sampling
 
 Computing a full thin QR factorization to decide which rows to keep can consume the work we hoped to save. There is a less direct route. First find any useful change of column coordinates. Then estimate the squared lengths of the transformed rows all at once. This is the principle behind the fast leverage algorithms of Drineas, Magdon-Ismail, Mahoney and Woodruff.

@@ -1,74 +1,61 @@
 # C26 · Draft review
 
-The priority list and research catalogue agree on *Randomized Numerical Linear
-Algebra*, 350 PDF pages and prerequisites C3 and P8. The 120 priority rows
-were checked against the catalogue for order, title, page target and
-prerequisites. The editorial requirements are in the 35-section
-*World-Class Mathematics Textbook* specification. The Atlas lists C26
-under computation and connects its subject to editorial proposal E24.
+[Randomized Numerical Linear Algebra](README.md) is a 350-page working edition for readers of C3 and P8. The local priority list and the research catalogue agree on all 120 listed codes, titles, prerequisites and page targets.
 
-Continue [PR #89](https://github.com/AItoBit/math-books/pull/89). It already has
-a comparison of the English statements and the formal declarations. The
-alternative [PR #88](https://github.com/AItoBit/math-books/pull/88) uses
-the same paths and remains separate. This revision adds no new catalogue
-or reader changes.
+[PR #89](https://github.com/AItoBit/math-books/pull/89) continues the sign-census edition. [PR #88](https://github.com/AItoBit/math-books/pull/88) is a separate alternative for the same catalogue paths. Review their differences before choosing a single edition.
 
-## Chapters 11 and 12 review
+## What the audit establishes
 
-The [proof index](proofs.md) maps numbered arguments to exact source and
-edition locations. The [correspondence table](Lean/Correspondence.md)
-contains 53 reviewed numbered arguments out of 240. That figure measures
-inspection, including cases with discrepancies. It cannot serve as a
-coverage denominator for the whole book.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 92 numbered arguments with the formal statements in Chapters 1–22 and 46. Several of these proofs take mathematical facts as inputs. There are 148 further numbered arguments in Chapters 23–45 and 47–60 awaiting comparison. The unnumbered arguments also need review.
 
-| Obligation | Statement | Argument | Review |
-| --- | --- | --- | --- |
-| 11.1 pair enumeration and count | Exact | Exact | The successor list has the strict second-index bound, counts each eligible pair once and appends no duplicate. The empty list is checked. |
-| 11.2 simplex budget | Partial | Partial | The arithmetic is compiled. The monotonic logarithm comparison and its use with the Gaussian guarantee are still open in Lean. |
-| 11.3 strict ranking under a margin | Exact | Exact | The ordered-ring interface supports the real argument. Three inequalities give the stated strict comparison without rounding or truncating subtraction. |
-| 11.4 cleared projector | Partial | Partial | The coordinate-list proof checks the first two columns and first row. The permutation, rescaling and all-ones kernel statements still need a checked bridge. |
-| 12.2 absorb the unknown norm | Exact | Exact | The proof uses subtraction and a strictly positive multiplier over an ordered ring. It uses no assumption on the conclusion. The radius-one-half interpretation is discussed below. |
+The library includes a proof of the lower-tail estimate for a finite array of independent fair signs. It uses an ordered field with an explicit Archimedean property and four laws of the exponential. It never samples a continuous random variable. The upper-tail argument using an auxiliary normal variable still depends on the Gaussian integral and a change of averaging order.
 
-Three of these five numbered comparisons meet both correspondence criteria.
-The other 187 numbered arguments outside the correspondence table have yet to receive a
-statement-by-statement review. Some earlier table entries are also partial.
+## Chapters 11 and 12
 
-The following adjacent unnumbered arguments belong in the proof inventory.
-The labels are stable for this draft and refer to headings in
-[the source](C26.lean).
-
-| Obligation | Location | Evidence and remaining work |
+| Item | What was checked | Assumptions and scope |
 | --- | --- | --- |
-| 11-A · Distances reduce to normalized differences | Count the directions before the draw | Formalize scaling, zero differences and the invariance under reversing a pair. Proposition 11.1 supplies the pair enumeration. |
-| 11-B · A union of failures has probability at most the sum | Count the directions before the draw | Formalize the pointwise indicator inequality and its passage to expectations with a common probability space. |
-| 11-C · Gaussian pairwise guarantee | Count the directions before the draw | Combine 11-A, 11-B and the fixed-direction Gaussian tail estimate. Verify the logarithmic row threshold and the cases with fewer than two locations. |
-| 11-D · Approximate nearest-neighbor guarantee | A selection guarantee | Formalize the comparison under an all-query-distances event and separate the guarantee for a fixed query from the guarantee for choosing among the original locations. |
-| 11-E · Projection onto the all-ones orthogonal complement | An obstruction to extending the conclusion | Build the normalized linear map, verify its projector laws, and turn Exercise 11.4 into a counterexample on the full span. |
-| 12-A · Existence and size of a spherical net | A packing argument | The numbered constant check does not prove disjointness, the volume estimate, or termination of the packing construction. |
-| 12-B · Quadratic-form bound on the sphere | Capture the worst quadratic form | Formalize the eigenvector witness, bilinear expansion, and both Cauchy–Schwarz bounds. Lemma 12.2 handles the final scalar step. At radius one half the resulting inequality imposes no bound on the unknown norm. |
-| 12-C · Uniform Gaussian embedding | An explicit Gaussian embedding | Compose the fixed-net argument and the Gaussian tail bound. Exercises 12.3 and 12.4 still need analytic links to their integer certificates. |
+| 11.1 | The inline enumeration includes each eligible pair once. The companion uses this same list. | Distinct labels may hold identical vectors. |
+| 11.2 | The exponential comparison and a shared-draw bound imply risk at most 1/100 at 448 rows for 101 labels. | The one-direction Gaussian bound and the exponential laws are supplied. The direct exponential comparison bypasses logarithm evaluation. |
+| 11.3 | The strict ranking argument holds in an ordered ring. A simultaneous distance event gives the nearest-neighbor comparison. | The sketch distance bands are inputs. |
+| 11.4 | The explicit lists are supplemented by a proof for arbitrary indices. This checks row sums, both squared lengths, rescaling and the lost direction. | Normalization takes an inverse dimension. The strict obstruction uses positive dimension and distortion less than one. |
+| 12.1 | The integer comparison and finite termination of the extension argument are checked. | A volume comparison on every finite separated list remains an input. |
+| 12.2 | The actual quadratic-form expansion, the cover argument and positive-factor absorption are checked. | Attainment and local bilinear estimates are inputs. |
+| 12.3 | The union estimate and exponential comparison imply risk at most 1/64 at 5287 rows. | The thirteen-dimensional net size and fixed-direction Gaussian estimate are inputs. |
+| 12.4 | The coefficient and confidence comparisons are checked. | The logarithm is increasing and has the power law on positive integers. |
 
-## Checks of this revision
+## Unnumbered arguments
 
-- Lean 4.36.0 built the C26 book and companion targets with strict warnings.
-  The audit checked 240 inline and 329 companion declarations and allowed
-  only the standard axiom dependencies.
-- The rendered PDF has 352 pages against the 350-page target. The edition
-  builder compared the PDF, EPUB and HTML text and code with the canonical
-  Lean source. It checked 425 internal PDF links. EPUBCheck 5.4.0 reported
-  no errors or warnings. The revised proof pages were inspected visually.
-- The edition manifest records SHA-256 digests of the regenerated source and
-  reading files.
+The codes below preserve the earlier review labels. Each description distinguishes the current reduction from the remaining inputs. See the corresponding module in the [Lean library](Lean/C26Lab/).
 
-## Publication gates
+| Label | Text or model | Proof and remaining work |
+| --- | --- | --- |
+| 11-A | Normalizing differences | Locations.same_ray proves invariance under positive scaling of the squared lengths. Connect an arbitrary linear sketch to the normalized representative, including zero and reversed differences. |
+| 11-B | Union of failures | Locations.union takes pointwise indicator bounds through one probability functional. Locations.matched permits a separate joint lower bound within each pair. The bivariate gamma distribution is a research reading. |
+| 11-C | Pairwise guarantee | Locations.shared_draw, no_pairs and pair_threshold handle the list, the degenerate sizes and the threshold via an exponential identity. Supply the one-vector law and the inverse logarithm identity. |
+| 11-D | Query selection | Locations.neighbor allows an arbitrary query under a simultaneous event. For a single fixed query one can restrict the event to its candidates. A probability statement for query selection outside the file would require different assumptions. |
+| 11-E | Projection | Locations.linear, range_iff and orthogonal give a linear idempotent with the required perpendicular residual. The generators sum to the all-ones vector. The normalized map kills it. |
+| 12-A | Sphere packing | Nets.extend constructs a covering list under a uniform finite cap. The comparison by disjoint-ball volumes remains external. |
+| 12-B | Capturing a norm | Nets.capture accepts a witnessing point and local bounds. Prove the spectral and Cauchy–Schwarz inputs for the operator model. |
+| 12-C | Gaussian embedding | Nets.response handles the net failure budget. Compose the continuous probability model and the operator estimates for the full subspace guarantee. |
+| 13-A | Linear forms and the upper tail | Binary.coefficients verifies the even-factor estimate. The series limit, the linear exponential moment comparison, the Gaussian auxiliary integral and the upper-tail optimization remain separate. |
+| 13-B | Lower tail | Binary.quadratic_steps, remainder and one_row give a finite route to the tilted moment. Binary.many_rows and lower_tail compose the independent rows. The exponential laws and ordered-field assumptions are explicit. |
+| 13-C | Atomic thresholds | Binary.pair_law and twelve derive the exact masses at two adjacent integer thresholds. Binary.shifted_law and shifted_twelve handle the second input. The [histogram experiment](Experiment/lower_tail.py) provides an independent check. |
+| 14-A | Mixing | Walsh proves the recursion, energy, row action and sign law. The global tail allocation for the random diagonal still needs the linear concentration estimate. |
+| 15-A | Conditional sampling | Walsh proves the near-pair constant and conditional counts. Deviation proves the chord, rates, independent tails and fixed-direction row application. The simultaneous subspace event still needs the net construction and a union argument. |
+| 16-A | Sensitivity | The basis and its orthonormality are supplied. Sensitivity proves sharp coordinate bounds, monotonicity for nested ranges and the deletion criterion. |
+| 17-A | Two sampling laws | Sensitivity counts misses with and without replacement and derives the logarithmic sandwich from exponential laws with supplied log parameters. |
+| 18-A | Grouping and minimax sampling | Sensitivity supplies the Gram grouping law and the optimal finite distribution. The square roots used to rescale rows are inputs. |
+| 19-A | Variance | Sampling treats independent finite draws and matrix entry sums. An operator-norm comparison still needs the norm theory behind the Frobenius estimate. |
+| 20-A | Matrix concentration | The matrix Chernoff inequality and the analytic rate comparisons used there are external. Sampling checks the supported probability ratios, conditional budget and numerical application. |
+| 21-A | Missing directions | Coverage enumerates independent words, relates counts to block energies and gives a risk sandwich and the exact critical-length law. The independent-clock interpretation remains external. |
 
-- Extend the unnumbered obligation inventory to the other chapters.
-- Formalize the open analytic and geometric steps with the repository's
-  pinned dependencies and place their checked arguments next to the prose.
-  The current C26 project builds against Lean's standard library.
-- The PDF and EPUB use the existing shared renderer. The reproducible LaTeX
-  manuscript requested for the final edition is outstanding.
-- Recheck typography and references after closing mathematical gaps. Keep the
-  page target at 350 and record the actual draft count in the edition manifest.
-- Review the remaining exercises and solutions independently of their inline
-  declaration counts. Merge and deployment remain gated on final verification.
+## Reproduction and checks
+
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 240 inline and 620 public companion declarations.
+- The rendered PDF has 350 pages and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
+- The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
+- The manifest records SHA-256 hashes of the primary editions. The companion audit includes a separate hash for each module.
+
+## Outstanding work
+
+Review the other 148 numbered arguments and extend the inventory of unnumbered reasoning beyond these chapters. Supply missing geometric, analytical and probabilistic inputs. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. No merge has been requested.

@@ -15,6 +15,14 @@ import C26Lab.Dimension
 import C26Lab.Leverage
 import C26Lab.Probes
 import C26Lab.Trace
+import C26Lab.Locations
+import C26Lab.Nets
+import C26Lab.Binary
+import C26Lab.Walsh
+import C26Lab.Deviation
+import C26Lab.Sensitivity
+import C26Lab.Sampling
+import C26Lab.Coverage
 
 set_option warningAsError true
 

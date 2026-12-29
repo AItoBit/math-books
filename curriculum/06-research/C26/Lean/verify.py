@@ -102,11 +102,12 @@ for mod in mods:
 check(len(set(inline + supp)) == len(inline + supp), "Duplicate name")
 index = (here / "Correspondence.md").read_text(encoding="utf-8")
 rows = re.findall(r"^\| (\d+\.\d+) \| ([^|]+) \| ([^|]+) \|", index, re.M)
-expected = [f"{ch}.{n}" for ch in [*range(1, 12), 22, 46] for n in range(1, 5)]
-expected.insert(44, "12.2")
+expected = [f"{ch}.{n}" for ch in [*range(1, 23), 46] for n in range(1, 5)]
 check([r[0] for r in rows] == expected, "Review set or order changed")
 for num, name, extras in rows:
     check(numbered[num] == name.strip(chr(96)), "Inline link at " + num)
+    check(extras == "Inline only" or re.fullmatch(r"`[\w.]+`(?:, `[\w.]+`)*", extras),
+          "Unparsed companion reference at " + num)
     for extra in re.findall(chr(96) + r"([\w.]+)" + chr(96), extras):
         check(prefix + extra in supp, "Unknown companion theorem " + extra)
 print(run("lake", "build").strip(), flush=True)

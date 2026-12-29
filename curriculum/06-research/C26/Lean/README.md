@@ -1,6 +1,6 @@
 # C26 · Lean 4 formalization
 
-The project checks 240 [book declarations](../C26.lean) and 329 public companion theorems with Lean 4.36.0 and the standard library. The [correspondence table](Correspondence.md) explains where to look for 53 of the numbered arguments. For the remaining 187, the combination of English and inline Lean needs a separate review before claiming full formal coverage.
+The project checks 240 [book declarations](../C26.lean) and 620 public companion theorems with Lean 4.36.0 and the standard library. The [correspondence table](Correspondence.md) explains where to look for 92 of the numbered arguments. For the remaining 148, the combination of English and inline Lean needs a separate review before claiming full formal coverage.
 
 | Chapters | Modules | Main question |
 | --- | --- | --- |
@@ -8,6 +8,11 @@ The project checks 240 [book declarations](../C26.lean) and 329 public companion
 | 2–5 | [Fit](C26Lab/Fit.lean), [Scale](C26Lab/Scale.lean), [Energy](C26Lab/Energy.lean), [Angles](C26Lab/Angles.lean) | Which error does a squared residual control? |
 | 6–7 | [Transfer](C26Lab/Transfer.lean) | What improves a first-order comparison to a sharp second-order guarantee? |
 | 8–10 | [Fourth](C26Lab/Fourth.lean), [Median](C26Lab/Median.lean), [Tilt](C26Lab/Tilt.lean) | Which moments and tail estimates are needed for a confidence guarantee? |
+| 11–12 | [Locations](C26Lab/Locations.lean), [Nets](C26Lab/Nets.lean) | How do distance tests differ from a guarantee on every direction? |
+| 13 | [Binary](C26Lab/Binary.lean) | How do finite sign averages yield an exponential lower-tail bound? |
+| 14–15 | [Walsh](C26Lab/Walsh.lean), [Deviation](C26Lab/Deviation.lean) | Which conditioning is needed after the randomized orthogonal transform? |
+| 16–18 | [Sensitivity](C26Lab/Sensitivity.lean) | Which rows carry information that cannot be recovered after deletion? |
+| 19–21 | [Sampling](C26Lab/Sampling.lean), [Coverage](C26Lab/Coverage.lean) | When does a sample cover every direction yet distort some of them? |
 | 22 | [Dimension](C26Lab/Dimension.lean), [Leverage](C26Lab/Leverage.lean) | When is a right map safe to use on estimated scores? |
 | 46–48, 58 | [Trace](C26Lab/Trace.lean), [Probes](C26Lab/Probes.lean), [Formalization](C26Lab/Formalization.lean) | What is identifiable from quadratic measurements and how variable is a sign estimate? |
 

@@ -1,5 +1,5 @@
-Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-a911c433eae8916d79977151569a03852a4088fbda7b459c404d851bb56ec9ee
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+7c3508bde592b5a2b69821c5f4ef60919e06c0a0255d3088e15eb28a3b9d150e
 Checked declarations: 240
 'C26.cfLossPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBudget' depends on axioms: [propext, Quot.sound]

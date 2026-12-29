@@ -66,10 +66,6 @@ class ResearchTests(unittest.TestCase):
             for source in ("literate.toml", "MathBooks.lean"):
                 shutil.copyfile(ROOT / source, root / source)
             shutil.copytree(ROOT / "MathBooks/Research", root / "MathBooks/Research")
-            # verso_sources also stages the historical manuscript.
-            cantor = Path("editorial/historical/cantor1891/Diagonal.lean")
-            (root / cantor).parent.mkdir(parents=True)
-            shutil.copyfile(ROOT / cantor, root / cantor)
             (root / "curriculum").mkdir()
             try:
                 (root / research.FOLDER).symlink_to(ROOT / research.FOLDER, target_is_directory=True)
@@ -77,6 +73,9 @@ class ResearchTests(unittest.TestCase):
                 if getattr(exc, "winerror", None) != 1314:
                     raise
                 shutil.copytree(ROOT / research.FOLDER, root / research.FOLDER)
+            history = Path("editorial/historical/cantor1891/Diagonal.lean")
+            (root / history).parent.mkdir(parents=True)
+            shutil.copyfile(ROOT / history, root / history)
 
             def snapshot():
                 return {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}

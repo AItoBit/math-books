@@ -1,6 +1,6 @@
-# Forcing · Review through Section 15.26
+# Forcing · Review through Section 16.27
 
-This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 473 pages against a 510-page target. Its 454 sections run from pages 19 to 472. Page 1 introduces the problem and its diagram, pages 2–18 give the contents and page 473 supplies conventions, reading routes and references.
+This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 510 pages against a 510-page target. Its 481 numbered sections run from pages 20 to 500. Page 1 introduces the problem and its diagram, pages 2–19 give the contents, pages 501–509 give study guides and indexes, and page 510 supplies conventions, reading routes and references.
 
 ## What the counts mean
 
@@ -23,9 +23,10 @@ The [ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) 
 | 13. Closed forcing | 63 | 63 | 50 | 9 |
 | 14. Products and iterations | 76 | 76 | 63 | 11 |
 | 15. Boolean completions | 69 | 69 | 58 | 9 |
-| Total | 1041 | 1041 | 983 | 139 |
+| 16. Relative consistency | 76 | 76 | 62 | 9 |
+| Total | 1117 | 1117 | 1045 | 148 |
 
-The mapping covers 1041/1041 (100%) of the tasks currently identified. This measures traceability only. For example, 10.93 has three ledger rows for one declaration, while the combined search assignment and test in 10.98 refer to several declarations. The draft has 657 theorem declarations and 326 definitions, abbreviations or inductive types. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a transitive model, internal definability of the forcing relation or the preservation of all axioms by a generic extension.
+The mapping covers 1117/1117 (100%) of the tasks currently identified. This measures traceability only. For example, 10.93 has three ledger rows for one declaration, while the combined search assignment and test in 10.98 refer to several declarations. The draft has 701 theorem declarations and 344 definitions, abbreviations or inductive types. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a transitive model, internal definability of the forcing relation or the preservation of all axioms by a generic extension.
 
 ## Twelve review passes
 
@@ -35,7 +36,7 @@ The mapping covers 1041/1041 (100%) of the tasks currently identified. This meas
 | Logical architecture | The proof of the coordinate test uses a completion on either tail, before splitting is introduced. Genericity in 2.10 uses 2.6. Reconstruction uses the length hypotheses only from 3.2 onward. The [dependency plan](STATUS.md) identifies later prerequisites. |
 | Pedagogy | The opening two-bit window recurs in 1.4 and 2.2. The diagonal example in 4.12 separates allowed sequences from outside sequences. Further exercises on this distinction are needed before the treatment of models. |
 | Proof quality | Section 2.5 checks both possible temporal orders. Section 3.10 transfers an imported ideal theorem. Section 4.8 also gives a direct indexed transfer under the stronger all-dense hypothesis. The two routes have different hypotheses. |
-| Exercises | All 139 questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
+| Exercises | All 148 questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
 | Solutions | The comparability problem can be solved by comparing lengths. In 2.2 distinct prefixes give the two hits. In 4.9 use the reversed order, where a successor is stronger. Section 4.10 supplies the final obstruction. Solutions are inline, with explicit links from each problem in the reader, PDF and EPUB. An independent solve-through is outstanding. |
 | Lean | The driver queries dependencies for every recorded declaration. An unused preorder assumption in the roster proof was removed by giving the interpretation its own unconstrained type. Verify the pinned imports and each dependency list with the commands below. The source follows the repository’s literate file convention, which can produce a module-system advisory for the Mathlib import. |
 | Counterexamples | Section 2.3 exhibits loss of a hit after padding. Section 3.4 deletes the empty list but retains both unboundedness and directedness. Section 3.5 retains weakening but loses unboundedness. Sections 4.9–4.10 show why coverage alone fails for the reverse implication. |
@@ -105,15 +106,19 @@ Sections 6.18–6.20 isolate the extra premise needed for membership to persist 
 - Sections 15.1–15.12 use downward closure exactly when propagating membership. Regularization alone need not contain an arbitrary input. The singleton of one shows the two separate failures concerning extensivity and regularity of avoidance. Empty families are included in both bound calculations.
 - Sections 15.13–15.19 recover compatibility for all preorders. Reflection needs separativity. The ordinary natural order and the three Boolean cells test the two potential errors of assuming order reflection and treating a Boolean join as ordinary union.
 - Sections 15.20–15.26 derive the operations for the forcing sets. Witness names in 15.22 can depend on the challenge. The empty-family calculation concerns the recursion before any admissibility assumption. The filter statement for a join in 15.25 needs specific local escape tests. Uniform supply and the assignment hypothesis return in 15.26.
+- Sections 16.1–16.9 distinguish a domain realizing a theory from an assignment satisfying a local context. Check the two freshness requirements in witness elimination separately. One restores the hypotheses, the other restores the target. Soundness is proved by induction for the displayed rules.
+- Sections 16.10–16.14 use nonemptiness when passing from names to a domain. A single filter and its truth equivalence work for all assignments. Sections 16.15–16.23 use two actual readings, then test the limits of the example by adding pairing. The finite completeness argument takes its witnesses from these two readings and does not provide a general model existence theorem.
+- Sections 16.24–16.27 require one enumeration for both halves of the target theory. In particular, closing a collection under the operations for one enumeration and then enlarging it would change the inputs to those operations. The chapter assumes a construction and explicitly leaves its existence open. The example of independence over the three base axioms does not have this dependency.
+- In the print proof, the last footer on the second solution index initially spilled onto a separate page. Reduced line spacing within the three index tables and checked that all problem labels remain present. Reflowed the proof in 16.8 so its prose cannot be mistaken for an inductive declaration by the catalogue scanner.
 
-## Provisional editorial assessment for Chapters 1–15
+## Provisional editorial assessment for Chapters 1–16
 
-These scores apply only to the opening chapters. They document editorial judgment, not a release grade.
+These provisional author scores cover the working manuscript. Independent review is pending. The editorial target is 98 points.
 
 | Criterion | Points | Main reason for the deduction |
 | --- | ---: | --- |
 | Correctness | 17/20 | The quantifier checks above cover the main results. The semantic inventory still needs a second reader. |
-| Proof rigor | 13/15 | Direct and imported arguments are distinguished. The transfer to models remains to be established. |
+| Proof rigor | 13/15 | Direct and imported arguments are distinguished. The final transfer still needs a construction discharging its model hypotheses. |
 | Pedagogy | 9/12 | The repeated window example gives continuity. The jump to arbitrary preorders needs more practice. |
 | Progression | 9/10 | Prerequisites and the dependency map are present. Chapter-level entry diagnostics are still sparse. |
 | Lean | 8/10 | The ledger tracks visible declarations and dependencies. A separate review of incidental claims is outstanding. |
@@ -123,7 +128,7 @@ These scores apply only to the opening chapters. They document editorial judgmen
 | Typography | 3/4 | Listings fit the print layout. More device testing is needed. |
 | Bibliography | 2/3 | The annotated sources now cover W types, pre-sets and ZFSet. Broader reading remains to be added. |
 | Originality and coherence | 2/2 | The same observation problem drives the argument from coordinate tests through reconstruction. |
-| Total | **82/100** | The opening chapters remain below the editorial target. |
+| Total | **82/100** | The draft remains below the editorial target. |
 
 ## Reproduction and next step
 
@@ -131,12 +136,15 @@ From the repository root, install the versions in [the authoring record](../../.
 
 ```sh
 lake exe cache get Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
+lake build MathBooks.Forcing
+lake env lean library/05-graduate/foundations/F9/draft/proofs/Audit.lean
 python3 library/05-graduate/foundations/F9/draft/print/build.py
 java -jar "$EPUBCHECK_JAR" curriculum/05-graduate/F9-forcing/Forcing.epub
 python3 tools/book_folders.py --check
 python3 tools/test_curriculum.py
 python3 tools/test_school_editions.py
+python3 tools/test_research_reader.py
 python3 tools/build.py
 ```
 
-Continue at 16.1 with satisfiability, soundness and the scope of relative consistency. Internal definitions, further preservation results and independent review remain outstanding.
+Review the simultaneous closure assumptions of Sections 16.24–16.27 and the limits of the transfer theorem. Check the completeness of the prose inventory and the entire exercise set independently. The 510-page print allocation is filled. Further revisions should replace or refine material within that budget.

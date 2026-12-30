@@ -1040,3 +1040,79 @@ section	kind	statement	declarations
 15.25	solution	A filter generic for those tests hits the regularized union exactly when it hits a member of the regular family.	hit_join_all
 15.26	theorem	Under uniform supply and an on-domain assignment, Boolean containment tests truth in all admissible readings through a base.	boolean_semantics
 15.26	theorem	Under the stated supply hypothesis the top Boolean value characterizes truth in every admissible reading.	boolean_validity
+16.1	definition	A theory holds at an assignment when every member evaluates to true there.	HoldsAll
+16.1	definition	Realization requires a nonempty domain and truth at every ranging assignment.	Realizes
+16.1	definition	A reading is witnessed by a domain realizing the given theory.	HasReading
+16.1	lemma	Restriction along theory inclusion preserves realization in the same domain.	realized_smaller
+16.2	definition	The chosen contradiction denies reflexive equality at register zero.	crashF
+16.2	definition	Semantic consequence preserves truth at each ranging assignment satisfying the assumptions.	SemEntails
+16.2	lemma	The chosen contradiction evaluates to false in every domain and assignment.	crash_false
+16.2	proposition	A reading supplies a constant assignment refuting entailment of contradiction.	no_false_reading
+16.3	definition	A proof system is a relation between contexts and conclusions in this language.	ProofSystem
+16.3	definition	Soundness requires semantic consequence for each derivation.	SoundRules
+16.3	definition	Syntactic consistency rules out a proof of the selected contradiction.	ConsistentFor
+16.3	exercise	Identify the role of soundness in passing from a reading to consistency.	model_consistent unsound_example
+16.3	solution	Realizability excludes proofs of contradiction for every sound relation.	model_consistent
+16.3	counterexample	The system deriving all formulas is inconsistent even on the realizable empty theory.	unsound_example
+16.4	lemma	Truth after inserting a formula is equivalent to its truth and satisfaction of the old context.	context_insert
+16.4	lemma	Contradiction after assuming a denial entails the positive conclusion classically.	discharge_denial
+16.5	exercise	Track assignment membership and truth when changing an unused variable.	update_range unused_register
+16.5	solution	Updating a ranging assignment by an element of the domain preserves its range constraint.	update_range
+16.5	solution	Updating a nonfree register preserves evaluation without restricting the new value.	unused_register
+16.6	lemma	Reassigning the current entry to its own index leaves the assignment unchanged.	witness_here
+16.6	lemma	Existential introduction at the current entry preserves semantic consequence.	witness_here
+16.6	lemma	Existential elimination is sound when the witness register is fresh in context and conclusion.	witness_cases
+16.7	definition	The finite proof trees comprise assumption, equality, conjunction, contradiction, classical discharge and the two witness rules.	ReadingProof
+16.8	theorem	All proof trees in the displayed calculus preserve truth at ranging assignments.	reading_sound
+16.8	proof	The conjunction and projection rules use the same domain, context and assignment.	reading_sound
+16.8	proof	The two induction results in witness elimination have distinct contexts and use both freshness constraints.	reading_sound
+16.9	exercise	Check an existential derivation, inconsistency from opposite assumptions and empty-context consistency.	proof_example proof_contradiction empty_consistent
+16.9	solution	Pairing reflexivities and introducing a witness proves the existential example even at coinciding indices.	proof_example
+16.9	solution	Citing a formula and its denial in one context gives a derivation of contradiction.	proof_contradiction
+16.9	solution	The empty theory is consistent in the displayed calculus by its singleton reading.	empty_consistent
+16.10	lemma	Each evaluation of an admissible assignment ranges in the value domain.	values_in_range
+16.10	lemma	Testing all ranging assignments in a value domain is equivalent to testing all the evaluated name assignments.	read_all_iff
+16.11	definition	A fixed condition forces a theory for every admissible assignment and every member formula.	ForcesTheory
+16.11	theorem	Acceptance and uniform truth at one condition forcing a theory give a reading when the name domain is inhabited.	realized_at
+16.12	exercise	Characterize forcing a theory by all prepared readings through a condition and derive consistency.	theory_criterion theory_consistent
+16.12	solution	Uniform supply and a nonempty name collection give the theory realization criterion at each condition.	theory_criterion
+16.12	solution	One supplied reading of a forced theory excludes a contradiction in a sound system.	theory_consistent
+16.13	proposition	A soundly derivable consequence inherits the forcing bound of the assumptions.	consequence_transfer
+16.13	corollary	An inhabited encodable enumeration of closed names and encodable conditions supply the needed consistency implication.	encoded_consistency
+16.14	definition	The core contains exactly extensionality, the empty set and foundation.	CoreTheory
+16.14	proposition	Closure under children and uniform supply force all three core sentences at each base.	core_forced
+16.14	corollary	A nonempty closed name domain with supply gives a transitive reading of the core through any condition.	core_realized
+16.15	exercise	Construct a closed sentence testing existence of a membership edge inside the domain.	edgeF edge_read edge_closed
+16.15	definition	The edge sentence binds two registers around their membership atom.	edgeF
+16.15	solution	The edge sentence expresses existence of two domain elements related by membership.	edge_read
+16.15	solution	The two bound indices exclude every candidate free index of the edge sentence.	edge_closed
+16.16	lemma	The values of the two-name family are exactly the empty set and the gate value, allowing coincidence.	gate_range
+16.17	exercise	Relate the edge sentence to acceptance of the single gate label.	edge_gate
+16.17	solution	The receiving object must be the gate value, and an accepted guard supplies the edge from the empty set.	edge_gate
+16.18	theorem	Two incompatible conditions in an encodable order force opposite extensions of the core on the same name family.	gate_extension
+16.19	construction	Uniform supply through the two incompatible bases gives a reading of each extension.	gate_readings
+16.19	definition	The equality preorder on Boolean conditions uses equality for comparison and its asymmetric part for strict comparison.	separatedBits
+16.19	example	The two distinct Boolean values are incompatible in the equality preorder.	two_readings
+16.19	theorem	The core with the edge and the core with its denial both have readings.	two_readings
+16.20	exercise	Use the opposite readings to rule out both candidate semantic consequences.	blocks_proof blocks_denial
+16.20	solution	A reading with the denial precludes entailment of the positive sentence in the original context.	blocks_proof
+16.20	solution	A reading with the positive sentence precludes entailment of its denial in the original context.	blocks_denial
+16.21	theorem	For any sound relation the three-sentence core proves neither edge alternative.	core_independence
+16.21	corollary	Each edge alternative is separately consistent with the core for every sound proof system.	core_independence
+16.21	example	The explicit proof calculus cannot derive either edge alternative over the core.	core_undecided
+16.22	exercise	Determine whether the negative reading can persist after adding pairing.	pairs_give_edge edge_required negative_obstruction
+16.22	lemma	Internal pairing in any nonempty domain produces a membership edge by repeating one input.	pairs_give_edge
+16.22	solution	Every theory containing pairing semantically entails the edge sentence.	edge_required
+16.22	counterexample	The extension of the core with pairing and the negative edge sentence has no reading.	negative_obstruction
+16.23	definition	The small fragment allows only core assumptions and either of the two edge formulas.	SmallFragment
+16.23	theorem	Within this five-formula bound consistency in the displayed calculus is equivalent to existence of a reading.	finite_completeness
+16.24	definition	The fixed sentences add pairing, union, relative power set, infinity and disjoint-family choice to the core.	FixedPart
+16.24	definition	The joint closure assumption lists the required child, pair, union, power, ordinal and search operations.	FixedClosure
+16.24	theorem	Under the joint closure assumption and encodable conditions every base forces all fixed sentences.	fixed_transfer
+16.25	definition	The scheme family uses exactly the fresh-index separation and replacement instances already interpreted.	SchemaPart
+16.25	exercise	Transfer both schemes and establish the theory union rule at a shared condition.	schema_transfer theory_union
+16.25	solution	Closure under children, cuts and outputs with uniform supply forces both instance families.	schema_transfer
+16.25	solution	Forcing a union of theories is equivalent to forcing both parts at the same condition.	theory_union
+16.26	theorem	Under the displayed closure and encoding hypotheses a single atomically generic filter yields a transitive reading of the fixed sentences and both schemes.	combined_transfer
+16.27	definition	The construction hypothesis asks each source reading to supply a closed enumeration for the specified order.	SuppliesConstruction
+16.27	theorem	With an explicit source model implication, the construction hypothesis, a starting point and sound target rules, source consistency implies consistency of the combined theory.	relative_transfer

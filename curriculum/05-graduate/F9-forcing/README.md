@@ -1,10 +1,10 @@
 # F9 · Forcing
 
-**Chapter draft** · Graduate foundations · 473 of 510 target pages
+**Chapter draft** · Graduate foundations · 510 of 510 target pages
 
 [PDF](Forcing.pdf) · [LaTeX](Forcing.tex) · [EPUB](Forcing.epub) · [Web reader source](index.html) · [Literate Lean 4 for Verso](../../../MathBooks/Forcing.lean) · [Declaration map and axioms](audit.json) · [Scope and roadmap](STATUS.md) · [Review record](REVIEW.md)
 
-These fifteen chapters lead from finite binary strings to the forcing theorem, Cohen reals, countable closure, two-stage constructions and Boolean values. They start from the bits fixed by a finite observation, construct a branch meeting countably many dense sets and turn the branch into a filter. The examples distinguish a decision from failure to decide, and a filter meeting each set from a condition in their intersection.
+These sixteen chapters lead from finite binary strings to the forcing theorem, Cohen reals, countable closure, two-stage constructions, Boolean values and relative consistency. They start from the bits fixed by a finite observation, construct a branch meeting countably many dense sets and turn the branch into a filter. The examples distinguish a decision from failure to decide, and a filter meeting each set from a condition in their intersection.
 
 1. **Finite information** covers cylinders, persistence, the coordinate test, splitting and compatibility.
 2. **Meeting countably many requests** covers successive extensions, the limit branch, avoidance and genericity relative to a prescribed list.
@@ -21,5 +21,8 @@ These fifteen chapters lead from finite binary strings to the forcing theorem, C
 13. **Closed forcing** separates meeting a schedule from belonging to an intersection, obtains a common decision below a given point and uses a binary tree to prove density of atoms under countable closure and the countable chain condition. It gives a countable family of readings across the whole specified domain of names.
 14. **Products and iterations** recovers a filter from its two traces, proves a genericity criterion using sections, exhibits failure for two copies of one Cohen filter and factors evaluation of names. A restricted two-step construction lets the first filter determine which second conditions become available under a fixed comparison relation.
 15. **Boolean completions** constructs the regular open algebra directly from local density. It checks all bounds, complements, distributivity and the dense cone map. It then identifies the Boolean values for connectives and quantifiers and characterizes the top value under the uniform supply hypothesis.
+16. **Relative consistency** proves soundness for a concrete calculus and builds two readings of a small theory using incompatible conditions. A sentence expressing the existence of a membership edge is independent of the three base axioms. Pairing rules out the negative reading. The last argument transfers consistency under explicit hypotheses on source models and name constructions.
 
-The [authoring directory](../../../library/05-graduate/foundations/F9/draft/) gives build instructions. The bounded interpretation in Chapter 5 and the calculations in Chapters 6–10 take place in the external universe. The fixed-condition criteria require a closed collection of names with enough generic filters. Section 9.14 uses formula-specific preparation. The simultaneous construction in Section 9.37 assumes an externally indexed closed family with a default index and encodings of both index and condition types. The internal hierarchy and the preservation of the remaining axioms remain open. Deployment follows integration into the main branch.
+Pages 501–509 give three reading guides, a subject index and a directory of all 148 worked solutions. Page 510 collects notation and sources.
+
+The [authoring directory](../../../library/05-graduate/foundations/F9/draft/) gives build instructions. The bounded interpretation in Chapter 5 and the calculations in Chapters 6–10 take place in the external universe. The fixed-condition criteria require a closed collection of names with enough generic filters. Section 9.14 uses formula-specific preparation. The simultaneous construction in Section 9.37 assumes an externally indexed closed family with a default index and encodings of both index and condition types. Section 16.27 leaves the construction of a family satisfying all the closure conditions open. No unrestricted preservation or consistency theorem for ZFC is claimed. Deployment follows integration into the main branch.

@@ -19,7 +19,7 @@ MODULE = ROOT / "MathBooks/Forcing.lean"
 SOURCE = MODULE.read_text(encoding="utf-8")
 AUDIT = DRAFT / "proofs/Audit.lean"
 BOOK = "Forcing"
-SUBTITLE = "From finite observations to Boolean values"
+SUBTITLE = "Names, generic filters and relative consistency"
 PATTERN = r"^(?:noncomputable )?(abbrev|def|inductive|theorem) (\w+)"
 
 
@@ -79,8 +79,40 @@ viewBox="0 0 370 132" role="img" aria-label="Evaluate in the source or lift the 
     return "\n".join(body), "\n".join(toc)
 
 
+def study_guide():
+    """Read the editorial appendix after the last mathematical declaration."""
+    tail = SOURCE.split("end MathBooks.Forcing\n", 1)[1]
+    prefix = "/-!\n## Study guide and indexes\n\n"
+    if not tail.strip().startswith(prefix) or not tail.strip().endswith("-/"):
+        raise ValueError("Missing study guide")
+    text = tail.strip()[len(prefix):-2].strip()
+    pages = []
+    for block in re.split(r"^### ", text, flags=re.M)[1:]:
+        title, paragraphs = block.strip().split("\n\n", 1)
+        pages.append((title, paragraphs.split("\n\n")))
+    return pages
+
+
+def guide_html():
+    body, toc = ["<h2>Study guide and indexes</h2>"], []
+    for i, (title, entries) in enumerate(study_guide(), 1):
+        toc.append(f'<a href="#guide-{i}">{escape(title)}</a>')
+        body.append(f'<section id="guide-{i}"><h3>{escape(title)}</h3>')
+        for para in entries:
+            rendered = re.sub(r"Section (\d+\.\d+[a-z]?)",
+                              r'<a href="#s\1">Section \1</a>', marked(para))
+            rendered = re.sub(r"^Solution (\d+\.\d+[a-z]?)",
+                              r'<a href="#solution-\1">Solution \1</a>', rendered)
+            body.append(f"<p>{rendered}</p>")
+        body.append("</section>")
+    return "\n".join(body), "\n".join(toc)
+
+
 def digital(items):
     body, toc = markup(items)
+    extra, links = guide_html()
+    body += extra
+    toc += "<strong>Study guide and indexes</strong>" + links
     body += """<h2>Further reading</h2>
 <p>Chapter 6 uses <a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/W/Basic.lean">W types</a> for structural recursion and <a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/PSet.lean">pre-sets</a> to interpret membership up to extensional equivalence.</p>
 <p><a href="https://karagila.org/files/Forcing-2023.pdf">Asaf Karagila,
@@ -90,7 +122,7 @@ for names and generic models, and 3.1 for Cohen forcing.</p>
 Mathlib.Order.Ideal</a>. Compare the cofinal ideal construction with the duality argument in 3.10.</p>
 <p><a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/Basic.lean">Mathlib, Mathlib.SetTheory.ZFC.Basic</a>. See the quotient and membership lemmas used in 6.22 and 7.1.</p>"""
     opening = ("<h1>Forcing</h1><p>" + SUBTITLE + "</p>"
-               "<p>F9 · Graduate foundations · Chapters 1 to 15 · Working draft</p>"
+               "<p>F9 · Graduate foundations · Chapters 1 to 16 · Working draft</p>"
                "<p>Background includes logic and elementary topology. Read the English proof first. "
                "The Lean 4 listings form a single module in reading order. "
                "Begin with <code>import Std</code>, <code>import Mathlib.Order.Ideal</code>, <code>import Mathlib.Data.W.Basic</code>, <code>import Mathlib.SetTheory.ZFC.PSet</code>, <code>import Mathlib.SetTheory.ZFC.Basic</code> and <code>namespace MathBooks.Forcing</code>, "
@@ -187,7 +219,7 @@ def typeset(items):
 \usepackage[paperwidth=204mm,paperheight=269mm,inner=19mm,outer=17mm,top=15mm,bottom=14mm]{geometry}
 \usepackage{fontspec,xcolor,fancyvrb}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Forcing — From finite observations to Boolean values},pdfauthor={AItoBit}}
+\hypersetup{pdftitle={Forcing — Names, generic filters and relative consistency},pdfauthor={AItoBit}}
 \setmainfont{DejaVu Serif}
 \setsansfont{DejaVu Sans}
 \setmonofont[Ligatures=NoCommon]{DejaVu Sans Mono}
@@ -208,8 +240,8 @@ Working draft\quad / \quad Graduate foundations\hfill\thepage}\clearpage}
 \topline{GRADUATE FOUNDATIONS}
 \vspace{7mm}
 {\fontsize{44}{52}\selectfont\bfseries Forcing\par}
-{\Large\color{sea} From finite observations to Boolean values\par}
-{\sffamily Chapters 1–15 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
+{\Large\color{sea} Names, generic filters and relative consistency\par}
+{\sffamily Chapters 1–16 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
 \vspace{4mm}
 {\Large\bfseries How much can a finite record tell us?\par}
 The first two bits of a sequence are 0 and 1. The next bit can still go either way. By keeping track of which decisions survive further observations, we can build a single infinite object that answers an entire list of requests.
@@ -227,7 +259,7 @@ The first two bits of a sequence are 0 and 1. The next bit can still go either w
 Sections 1.2 and 1.7 verify the example and the general splitting rule.}
 \end{center}
 {\large\bfseries Reading paths\par}
-This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves tests between orders. Chapters 6 and 7 evaluate names. Chapter 8 proves atomic truth. Chapter 9 proves the forcing theorem. Chapter 10 tests axioms. Chapters 11–15 cover Cohen reals, chain conditions, closure, iteration and Boolean values.\par
+This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves tests between orders. Chapters 6 and 7 evaluate names. Chapter 8 proves atomic truth. Chapter 9 proves the forcing theorem. Chapter 10 tests axioms. Chapters 11–15 study examples and Boolean values. Chapter 16 tests relative consistency.\par
 For each exercise, pause at the question before trying the hints. Compare your proof with the solution and then trace how the Lean proof uses each hypothesis. The stars indicate increasing difficulty on a six-point scale.\par
 {\large\bfseries Replaying the proofs\par}
 Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import Std}, \texttt{import Mathlib.Order.Ideal}, \texttt{import Mathlib.Data.W.Basic}, \texttt{import Mathlib.SetTheory.ZFC.PSet} and \texttt{import Mathlib.SetTheory.ZFC.Basic}, then open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
@@ -239,7 +271,7 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 """
     index, pages = [], []
     prev = ""
-    breaks = {"4.1", "5.19", "7.1", "8.12", "9.1", "9.25", "10.1", "10.23", "10.44", "10.70", "10.90", "11.1", "12.1", "13.1", "14.1", "15.1"}
+    breaks = {"4.1", "5.19", "7.1", "8.12", "9.1", "9.25", "10.1", "10.23", "10.44", "10.70", "10.90", "11.1", "12.1", "13.1", "14.1", "15.1", "16.1"}
     first = 3 + sum(d["number"] in breaks for d in items)
     for n, d in enumerate(items, first):
         if d["number"] in breaks:
@@ -284,6 +316,24 @@ Figure 2. Both paths give the same set z.
         pages += [r"\begin{Verbatim}[fontsize=" + size + r",frame=leftline,framesep=7pt,"
                   r"rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]",
                   d["code"], r"\end{Verbatim}", r"\bottomline"]
+    index.append(r"\vspace{5pt}{\sffamily\bfseries\color{sea}Study guide and indexes}\par\vspace{3pt}")
+    for i, (title, entries) in enumerate(study_guide(), 1):
+        page = first + len(items) + i - 1
+        index.append(rf"\hyperlink{{guide{i}}}{{{tex(title)}\hfill {page}}}\par")
+        pages.append(rf"\hypertarget{{guide{i}}}{{}}\pdfbookmark[1]{{{tex(title)}}}{{g{i}}}")
+        pages.append(r"\topline{STUDY GUIDE AND INDEXES}")
+        pages.append(r"{\Large\bfseries " + tex(title) + r"\par}\begingroup")
+        if title.startswith(("D.", "E.", "F.")):
+            pages.append(r"\fontsize{10.2pt}{13pt}\selectfont\setlength\parskip{3.5pt}")
+        if title.startswith(("G.", "H.", "I.")):
+            pages.append(r"\fontsize{9.2pt}{11.1pt}\selectfont\setlength\parskip{0.4pt}")
+        for para in entries:
+            rendered = re.sub(r"Section (\d+\.\d+[a-z]?)",
+                              r"\\hyperlink{sec\1}{Section \1}", tex(para))
+            rendered = re.sub(r"^Solution (\d+\.\d+[a-z]?)",
+                              r"\\hyperlink{sol\1}{\\textcolor{sea}{Solution \1}}", rendered)
+            pages.append(rendered + r"\par")
+        pages.append(r"\endgroup\bottomline")
     appendix = r"""\topline{REFERENCES AND NOTATION}
 {\Large\bfseries Reading the formal arguments\par}
 {\large\bfseries Conventions\par}
@@ -298,7 +348,7 @@ The order points toward weaker information. In \texttt{Extends q p}, the stronge
 \textbf{Names.} Follow the display in 6.4 to its quotient in 6.22. Read the branch in 7.13. Use 8.31 for truth in a fixed filter and 8.35–8.36 to test a fixed condition.\par
 {\large\bfseries Further reading\par}
 \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/W/Basic.lean}{\textbf{Mathlib, W types.}} The tree eliminator used in Section 6.4 recurses on children. \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/PSet.lean}{\textbf{Mathlib, pre-sets.}} Compare the equivalence test with membership and extensionality in Sections 6.2 and 6.6.\par
-\href{https://karagila.org/files/Forcing-2023.pdf}{\textbf{Asaf Karagila, \emph{Lecture Notes: Forcing \& Symmetric Extensions}.}} Sections 2.1–2.2 address names and generic models. Section 3.1 places Cohen forcing in that setting. Our coordinate test does not yet interpret arbitrary formulas.\par
+\href{https://karagila.org/files/Forcing-2023.pdf}{\textbf{Asaf Karagila, \emph{Lecture Notes: Forcing \& Symmetric Extensions}.}} Sections 2.1–2.2 address names and generic models. Section 3.1 places Cohen forcing in that setting. Compare the external test families in Chapters 8 and 9.\par
 \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/Ideal.lean}{\textbf{Mathlib, \texttt{Mathlib.Order.Ideal}.}} The section on cofinal families supplies the ideal construction and the two membership results used in Section 3.10. \par
 \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/Basic.lean}{\textbf{Mathlib, \texttt{Mathlib.SetTheory.ZFC.Basic}.}} See 6.22 for quotient membership and 7.1 for the presentation of a family.
 \bottomline
@@ -320,7 +370,7 @@ The order points toward weaker information. In \texttt{Extends q p}, the stronge
         from pypdf import PdfReader
         pdf = Path(work) / "Forcing.pdf"
         reader = PdfReader(str(pdf))
-        if len(reader.pages) != len(items) + first:
+        if len(reader.pages) != len(items) + first + len(study_guide()):
             raise ValueError(f"Unexpected print pagination: {len(reader.pages)}")
         for page, d in zip(reader.pages[first - 1:], items):
             if "".join(d["code"].split()) not in "".join(page.extract_text().split()):
@@ -392,7 +442,7 @@ def check_links(items):
             raise ValueError(f"Unresolved reader anchor {target}")
     pdf = PdfReader(OUT / "Forcing.pdf")
     dest = pdf.named_destinations
-    for index, row in enumerate(items, len(pdf.pages) - len(items) - 1):
+    for index, row in enumerate(items, len(pdf.pages) - len(items) - 1 - len(study_guide())):
         number = row["number"]
         keys = ["sec" + number]
         if row["title"].startswith("Exercise."):
@@ -400,6 +450,10 @@ def check_links(items):
         for key in keys:
             if pdf.get_destination_page_number(dest[key]) != index:
                 raise ValueError(f"Wrong PDF target for {key}")
+    for i, _ in enumerate(study_guide(), 1):
+        expected = len(pdf.pages) - len(study_guide()) - 2 + i
+        if pdf.get_destination_page_number(dest[f"guide{i}"]) != expected:
+            raise ValueError(f"Wrong guide destination {i}")
     links = [annotation.get_object()["/A"] for page in pdf.pages
              for annotation in (page["/Annots"] if "/Annots" in page else [])]
     if any(link["/D"] not in dest for link in links if link["/S"] == "/GoTo"):
@@ -427,7 +481,7 @@ def export(items, deps):
                  sections=[dict(number=d["number"], title=d["title"], page=i,
                                 declarations={n: dict(kind=kinds[n], axioms=deps[n])
                                               for n in d["names"]})
-                           for i, d in enumerate(items, page_count - len(items))])
+                           for i, d in enumerate(items, page_count - len(items) - len(study_guide()))])
     (OUT / "audit.json").write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\n",
                                     encoding="utf-8")
     print(f"{audit['pages']} pages, {len(kinds)} declarations, "

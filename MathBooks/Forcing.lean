@@ -18660,4 +18660,1710 @@ theorem boolean_validity (supply : UniformSupply T)
     exact (uniform_semantics supply hv f p).mpr
       (fun B gen truth _ => valid B gen truth)
 
+/-!
+## 16. Relative consistency
+
+### 16.1  What exactly would count as a model?
+
+A condition can force many formulas. Turning this fact
+into a statement about consistency requires a language,
+a class of interpretations and a choice of proof rules.
+We will keep these three ingredients separate.
+
+Use the formulas of Chapter 9. A *theory* is a set of
+formulas. We allow free indices. An assignment ranges
+in M when every entry belongs to M, as in Section 10.29.
+A theory holds at an assignment if each member evaluates
+to true there. A *reading* of a theory is a nonempty
+domain M of sets realizing it at every assignment ranging
+in M. Equality and membership have their actual meanings
+on M. Transitivity is a further property when specified.
+
+**Lemma 16.1.** A reading of a theory also realizes
+every subtheory.
+
+**Proof.** Keep the same domain and nonemptiness witness.
+Given an assignment and a required formula of the smaller
+theory, transport membership along the inclusion and
+apply the original realization. □
+
+The restriction to domains of actual sets matters.
+Satisfiability here is an existence claim in the
+mathematics in which we carry out the construction.
+-/
+
+def HoldsAll (M : Domain) (a : Nat → ZFSet.{0}) (Γ : Set Formula) : Prop :=
+  ∀ f ∈ Γ, evaluateFormula M f a
+
+def Realizes (M : Domain) (Γ : Set Formula) : Prop :=
+  M.Nonempty ∧ ∀ a, ParametersIn M a → HoldsAll M a Γ
+
+def HasReading (Γ : Set Formula) : Prop := ∃ M, Realizes M Γ
+
+theorem realized_smaller {M : Domain} {Γ Δ : Set Formula}
+    (model : Realizes M Γ) (sub : Δ ⊆ Γ) : Realizes M Δ :=
+  ⟨model.1, fun a ha f hf => model.2 a ha f (sub hf)⟩
+
+/-!
+### 16.2  An impossible conclusion
+
+Take as a contradiction the formula denying equality
+of register zero with itself. Say that a theory
+*semantically entails* f when in every domain and at
+every assignment ranging there, truth of the theory
+at that assignment implies truth of f there.
+
+In testing entailment we fix one assignment at a time.
+In testing realization we ask that a domain satisfy
+its theory under all its assignments.
+
+**Lemma 16.2.** A theory with a reading cannot
+semantically entail the chosen contradiction.
+
+**Proof.** The contradiction evaluates to the denial
+of a reflexive equality and hence fails at any assignment.
+Choose x from the nonempty reading and use the constant
+assignment with value x. It ranges in the domain, so
+every hypothesis holds there by realization. An entailment
+of the contradiction would now give the impossible
+denial at that very assignment. □
+
+The constant assignment is the place to look for the
+use of nonemptiness. Merely quantifying over all
+assignments would not supply one for the final test.
+-/
+
+def crashF : Formula := .neg (.equal 0 0)
+
+def SemEntails (Γ : Set Formula) (f : Formula) : Prop :=
+  ∀ M a, ParametersIn M a → HoldsAll M a Γ → evaluateFormula M f a
+
+theorem crash_false (M : Domain) (a : Nat → ZFSet.{0}) :
+    ¬ evaluateFormula M crashF a := fun h => h rfl
+
+theorem no_false_reading {Γ : Set Formula} (h : HasReading Γ) :
+    ¬ SemEntails Γ crashF := by
+  obtain ⟨M,ne,all⟩ := h
+  obtain ⟨x,hx⟩ := ne
+  let a := fun _ : Nat => x
+  have ha : ParametersIn M a := fun _ => hx
+  exact fun bad => crash_false M a (bad M a ha (all a ha))
+
+/-!
+### 16.3  Exercise. Soundness is a hypothesis
+
+**Problem.** A proof system relates theories to formulas.
+Call it sound for these readings if each derivable
+formula is semantically entailed. Define consistency
+as absence of a derivation of the contradiction.
+Prove consistency from a reading under soundness, and
+test what happens if every formula is declared derivable.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Use the constant assignment of
+Section 16.2 through its conclusion.
+
+**Strategy.** For the negative test keep the theory
+empty. Use one object as the entire domain.
+
+**Solution.** A derivation of contradiction in a sound
+system would give semantic entailment, excluded by
+Section 16.2. For the other system the singleton of
+the empty set realizes the empty theory, since there
+are no hypotheses to test. Nonetheless contradiction
+is derivable by the definition of this system. □
+-/
+
+abbrev ProofSystem := Set Formula → Formula → Prop
+
+def SoundRules (R : ProofSystem) : Prop :=
+  ∀ Γ f, R Γ f → SemEntails Γ f
+
+def ConsistentFor (R : ProofSystem) (Γ : Set Formula) : Prop :=
+  ¬ R Γ crashF
+
+theorem model_consistent {R : ProofSystem} (sound : SoundRules R)
+    {Γ : Set Formula} (h : HasReading Γ) : ConsistentFor R Γ :=
+  fun proof => no_false_reading h (sound Γ crashF proof)
+
+theorem unsound_example :
+    HasReading ∅ ∧ ¬ ConsistentFor (fun _ _ => True) ∅ := by
+  refine ⟨⟨{∅}, ⟨∅,rfl⟩, ?_⟩, fun h => h trivial⟩
+  intro a ha f hf
+  exact False.elim hf
+
+/-!
+### 16.4  Discharging a denial
+
+Before applying the general result we build a concrete
+sound calculus. We will use contexts that are sets of
+hypotheses and record the semantic facts required by
+its rules.
+
+**Lemma 16.4.** Truth of a context with f inserted
+amounts to truth of f together with truth of the old
+context. If adding the denial of f semantically entails
+contradiction, the original context entails f.
+
+**Proof.** Apply truth of the enlarged context to its
+new member, then separately to every old member. In
+reverse, handle a given member by the two alternatives
+for belonging to an insertion.
+
+Now fix a domain and a ranging assignment satisfying
+the old context. If f failed, the insertion criterion
+would give truth of the enlarged context. Its supposed
+consequence contradicts Section 16.2. Conclude f by
+classical contradiction. □
+-/
+
+theorem context_insert (M : Domain) (a : Nat → ZFSet.{0})
+    (Γ : Set Formula) (f : Formula) :
+    HoldsAll M a (insert f Γ) ↔ evaluateFormula M f a ∧ HoldsAll M a Γ := by
+  constructor
+  · intro h
+    exact ⟨h f (Or.inl rfl), fun g hg => h g (Or.inr hg)⟩
+  · rintro ⟨h,all⟩ g (rfl | hg)
+    · exact h
+    · exact all g hg
+
+theorem discharge_denial {Γ : Set Formula} {f : Formula}
+    (d : SemEntails (insert (.neg f) Γ) crashF) : SemEntails Γ f := by
+  intro M a ha all
+  by_contra miss
+  exact crash_false M a
+    (d M a ha ((context_insert _ _ _ _).mpr ⟨miss,all⟩))
+
+/-!
+### 16.5  Exercise. Changing an unused register
+
+**Problem.** Show that reassigning a register to an
+element of M preserves the range condition. Show also
+that evaluation of a formula is unchanged if the
+register is not free in it.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** The first result concerns every
+entry. The second requires agreement only on free ones.
+
+**Strategy.** Apply Section 9.2 at each lookup and
+Section 9.25 to the formula.
+
+**Solution.** At the updated index the value is the
+chosen member of M. Every different index retains its
+previous value in M. For evaluation, each free index
+differs from the updated index, since equality would
+contradict the freshness assumption. Thus all required
+lookups agree and locality gives the equivalence.
+The evaluation argument itself uses no range assumption
+on the new value. □
+-/
+
+theorem update_range {M : Domain} {a : Nat → ZFSet.{0}}
+    (ha : ParametersIn M a) {x : ZFSet.{0}} (hx : x ∈ M) (i : Nat) :
+    ParametersIn M (assign a i x) := by
+  intro j
+  by_cases e : j = i
+  · subst j
+    rw [assigned]
+    exact hx
+  · rw [unassigned _ _ e]
+    exact ha j
+
+theorem unused_register (M : Domain) (a : Nat → ZFSet.{0})
+    {i : Nat} {f : Formula} (fresh : ¬ Free i f) (x : ZFSet.{0}) :
+    evaluateFormula M f (assign a i x) ↔ evaluateFormula M f a := by
+  apply evaluation_agrees
+  intro k hk
+  apply unassigned
+  rintro rfl
+  exact fresh hk
+
+/-!
+### 16.6  A witness and a local assumption
+
+**Lemma 16.6.** From entailment of f infer its
+existential binding at i. To use an existential, suppose
+its body as an extra hypothesis and derive g, requiring
+i to be free in neither g nor any original hypothesis.
+
+**Proof.** For introduction choose the current entry.
+Updating it to itself preserves every lookup by
+Section 9.2. For elimination, evaluate the existential
+to obtain a witness x. Assign it at i. Section 16.5
+keeps the assignment in range and preserves each old
+hypothesis. Use the body at this assignment, add it
+by Section 16.4 and infer g. Freshness transports the
+result back to the original assignment. □
+-/
+
+theorem witness_here {Γ : Set Formula} {f : Formula}
+    (i : Nat) (d : SemEntails Γ f) : SemEntails Γ (.someAt i f) := by
+  intro M a ha h
+  refine ⟨a i, ha i, ?_⟩
+  have e : assign a i (a i) = a := by
+    funext j
+    by_cases b : j = i
+    · subst j
+      exact assigned _ _ _
+    · exact unassigned _ _ b
+  rw [e]
+  exact d M a ha h
+
+theorem witness_cases {Γ : Set Formula} {i : Nat} {f g : Formula}
+    (side : ∀ t ∈ Γ, ¬ Free i t) (fresh : ¬ Free i g)
+    (d : SemEntails Γ (.someAt i f)) (branch : SemEntails (insert f Γ) g) :
+    SemEntails Γ g := by
+  intro M a ha h
+  obtain ⟨x,hx,body⟩ := d M a ha h
+  apply (unused_register M a fresh x).mp
+  apply branch M _ (update_range ha hx i)
+  apply (context_insert _ _ _ _).mpr
+  exact ⟨body, fun t ht => (unused_register M a (side t ht) x).mpr (h t ht)⟩
+
+/-!
+### 16.7  The proof rules as finite trees
+
+**Definition 16.7.** A derivation is built by the
+following constructors. A hypothesis may be cited,
+and equality of a register to itself needs no premises.
+We can pair two derivations in one context and project
+either component of a conjunction. A formula and its
+denial give the chosen contradiction. We can conclude
+a formula by deriving contradiction after inserting
+its denial.
+
+The final two rules are the witness rules of
+Section 16.6. Introduction binds the register as it
+stands. Elimination has two premises, one proving
+existence and one using the body. The restrictions on
+free registers are part of the rule itself.
+
+This small calculus is useful for checking the passage
+from a semantic calculation to a claim about actual
+derivations. We do not assume completeness of the
+calculus for arbitrary theories.
+-/
+
+inductive ReadingProof : ProofSystem where
+  | given {Γ f} : f ∈ Γ → ReadingProof Γ f
+  | same {Γ} (i : Nat) : ReadingProof Γ (.equal i i)
+  | pair {Γ f g} : ReadingProof Γ f → ReadingProof Γ g →
+      ReadingProof Γ (.both f g)
+  | takeL {Γ f g} : ReadingProof Γ (.both f g) → ReadingProof Γ f
+  | takeR {Γ f g} : ReadingProof Γ (.both f g) → ReadingProof Γ g
+  | clash {Γ f} : ReadingProof Γ f → ReadingProof Γ (.neg f) →
+      ReadingProof Γ crashF
+  | classicalStep {Γ f} : ReadingProof (insert (.neg f) Γ) crashF →
+      ReadingProof Γ f
+  | introduce {Γ f} (i : Nat) : ReadingProof Γ f →
+      ReadingProof Γ (.someAt i f)
+  | useWitness {Γ i f g} : (∀ t ∈ Γ, ¬ Free i t) → (¬ Free i g) →
+      ReadingProof Γ (.someAt i f) → ReadingProof (insert f Γ) g →
+      ReadingProof Γ g
+
+/-!
+### 16.8  Soundness by induction on a derivation
+
+**Theorem 16.8.** Every derivation in Section 16.7
+gives semantic entailment.
+
+**Proof.** Induct on the final rule. A hypothesis
+is true by the context assumption. Register equality
+uses reflexivity. For a conjunction combine the
+two inductive conclusions at the same domain and assignment.
+For either projection select the requested component
+of the conjunction obtained by induction.
+
+In a clash, the two inductive conclusions give an
+assertion and its denial at the same assignment.
+Eliminate the contradiction. For the classical rule
+use Section 16.4 on the induction result for the
+enlarged context.
+
+Introduction applies the first argument of Section 16.6.
+For elimination, the two induction results have different
+contexts. Pass both, together with the freshness proofs,
+to the second argument of Section 16.6. This exhausts
+the constructors. □
+-/
+
+theorem reading_sound : SoundRules ReadingProof := by
+  intro Γ f d
+  induction d with
+  | given h => exact fun _ _ _ all => all _ h
+  | same _ => exact fun _ _ _ _ => rfl
+  | pair _ _ l r => exact fun M a h t => ⟨l M a h t,r M a h t⟩
+  | takeL _ ih => exact fun M a h t => (ih M a h t).1
+  | takeR _ ih => exact fun M a h t => (ih M a h t).2
+  | clash _ _ yes no =>
+    exact fun M a h t => False.elim (no M a h t (yes M a h t))
+  | classicalStep _ ih => exact discharge_denial ih
+  | introduce i _ ih => exact witness_here i ih
+  | useWitness side fresh _ _ existsIH branchIH =>
+    exact witness_cases side fresh existsIH branchIH
+
+/-!
+### 16.9  Exercise. Test the calculus
+
+**Problem.** Derive an existential binding at i of the
+conjunction of two reflexive equalities at i and j
+from no assumptions. Show that a context containing
+a formula and its denial is inconsistent. Finally,
+prove consistency of the empty context.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** The first two questions ask for
+proof objects. The last asks for an obstruction to one.
+
+**Strategy.** Build from the constructors for equality
+and hypotheses. For consistency use the model already
+constructed in Section 16.3.
+
+**Solution.** Pair the two reflexivity derivations,
+then introduce the existential at i. No index
+inequality is needed. Given opposite hypotheses, cite
+each by the assumption rule and apply the clash rule.
+The resulting proof contradicts consistency. Finally
+the singleton domain in Section 16.3 realizes the empty
+context. Apply its soundness criterion using Section 16.8. □
+-/
+
+theorem proof_example (i j : Nat) :
+    ReadingProof ∅ (.someAt i (.both (.equal i i) (.equal j j))) :=
+  .introduce i (.pair (.same i) (.same j))
+
+theorem proof_contradiction {Γ : Set Formula} {f : Formula}
+    (yes : f ∈ Γ) (no : Formula.neg f ∈ Γ) :
+    ¬ ConsistentFor ReadingProof Γ :=
+  fun consistent => consistent (.clash (.given yes) (.given no))
+
+theorem empty_consistent : ConsistentFor ReadingProof ∅ :=
+  model_consistent reading_sound unsound_example.1
+
+/-!
+### 16.10  Two ways to quantify over assignments
+
+For a selector B and collection T, we want to test
+all assignments with entries in the value domain.
+Forcing takes assignments of names instead.
+
+**Lemma 16.10.** A theory holds at all assignments
+ranging in the value domain exactly when, for all
+assignments of names in T, every member is true after
+evaluation under B.
+
+**Proof.** Each evaluated assignment ranges in the
+value domain. At index i the original name at i and
+its membership in T supply the witnesses. Thus a test
+on all value assignments applies in particular to
+these assignments.
+
+Conversely, given an assignment of values, use the
+parameter lifting lemma of Section 10.29 to obtain
+a name in T for each entry. The evaluated assignment
+equals the given one. Apply the test on name assignments
+to the chosen representatives. □
+
+We require neither uniqueness of representatives nor
+a selector meeting a particular dense set in this step.
+-/
+
+omit [Preorder P] in
+theorem values_in_range {v : Nat → NameTree P} (hv : OnDomain T v)
+    (B : P → Prop) : ParametersIn (valueDomain B T) (value B ∘ v) :=
+  fun i => ⟨v i,hv i,rfl⟩
+
+omit [Preorder P] in
+theorem read_all_iff (B : P → Prop) (Γ : Set Formula) :
+    (∀ a, ParametersIn (valueDomain B T) a →
+      HoldsAll (valueDomain B T) a Γ) ↔
+    ∀ v, OnDomain T v → ∀ f ∈ Γ, TrueAt T B f v := by
+  constructor
+  · exact fun h _ hv => h _ (values_in_range hv B)
+  · intro h a ha
+    obtain ⟨v,hv,rfl⟩ := lift_parameters ha
+    exact h v hv
+
+/-!
+### 16.11  A reading from a single accepted condition
+
+Say that p *forces a theory* over T when it forces
+each member for every assignment of names in T.
+This definition requires the same p throughout.
+
+**Theorem 16.11.** Suppose T is nonempty, p forces the
+theory, and a selector A accepts p and satisfies uniform
+truth for T. Then the value domain realizes the theory.
+
+**Proof.** A name in T gives a value in the domain,
+proving nonemptiness. Apply Section 16.10. Fix a name
+assignment in T and a formula in the theory. The
+condition p forces that formula at this assignment
+and A accepts p. Together these data witness the
+forcing side of the uniform truth equivalence. Its
+forward implication proves the required evaluation. □
+
+The filter and genericity requirements in earlier
+constructions explain how to obtain selectors with
+the necessary truth property. The present implication
+uses only the property and acceptance of p.
+-/
+
+def ForcesTheory (T : Set (NameTree P)) (p : P) (Γ : Set Formula) : Prop :=
+  ∀ f ∈ Γ, ∀ v, OnDomain T v → forcesFormula T f v p
+
+theorem realized_at {Γ : Set Formula} (ne : T.Nonempty)
+    (d : ForcesTheory T p Γ) (truth : UniformTruth T A) (hp : A p) :
+    Realizes (valueDomain A T) Γ := by
+  obtain ⟨t,ht⟩ := ne
+  refine ⟨⟨value A t,t,ht,rfl⟩, (read_all_iff A Γ).mpr ?_⟩
+  intro v hv f hf
+  exact (truth f v hv).mp ⟨p,hp,d f hf v hv⟩
+
+/-!
+### 16.12  Exercise. One reading or all readings
+
+**Problem.** Assume T is nonempty and has uniform
+supply. Characterize forcing a theory at p by realization
+in all the prepared readings through p. Deduce consistency
+for any sound proof system.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Uniform supply includes a filter
+through p. Keep it fixed for the consistency step.
+
+**Strategy.** Use Section 16.11 forward. To reverse
+the implication apply Section 9.38 formula by formula.
+
+**Solution.** In any indicated reading, acceptance of p
+and uniform truth give realization. Conversely fix a
+member and a name assignment. Its evaluated assignment
+ranges in each reading by Section 16.10. Realization
+gives truth there, so Section 9.38 gives forcing.
+For consistency select one filter through p by supply,
+obtain its reading and use Section 16.3. □
+-/
+
+theorem theory_criterion {Γ : Set Formula} (ne : T.Nonempty)
+    (supply : UniformSupply T) :
+    ForcesTheory T p Γ ↔
+      ∀ B, RelativeGeneric B (AtomicTests T) → UniformTruth T B →
+        B p → Realizes (valueDomain B T) Γ := by
+  constructor
+  · exact fun d _ _ truth hp => realized_at ne d truth hp
+  · intro models f hf v hv
+    apply (uniform_semantics supply hv f p).mpr
+    intro B gen truth hp
+    exact (models B gen truth hp).2 _ (values_in_range hv B) f hf
+
+theorem theory_consistent {R : ProofSystem} (sound : SoundRules R)
+    {Γ : Set Formula} (ne : T.Nonempty) (supply : UniformSupply T)
+    (d : ForcesTheory T p Γ) : ConsistentFor R Γ := by
+  obtain ⟨B,_,truth,hp⟩ := supply p
+  exact model_consistent sound ⟨_,realized_at ne d truth hp⟩
+
+/-!
+### 16.13  Proofs inherit the forcing bound
+
+**Proposition 16.13.** If p forces a theory in the
+setting of Section 16.12 then it forces every consequence
+derivable in a sound system at every assignment in T.
+For a closed range of names with encodable indices, an
+index in hand and encodable conditions, forcing the
+theory already yields consistency for such a system.
+
+**Proof.** Fix a prepared filter accepting p. Its value
+domain realizes the theory by Section 16.11. Apply
+soundness of the derivation to the evaluated assignment
+and use realization to discharge all hypotheses at once.
+Section 9.38 now gives the claimed forcing.
+
+For the second assertion the supplied index witnesses
+nonemptiness of the range. Closure and both encodings give
+uniform supply by Section 9.37. Apply Section 16.12. □
+
+This accounts separately for the logical input, the
+supply of readings and the mathematical work needed
+to force the hypotheses.
+-/
+
+theorem consequence_transfer {R : ProofSystem} (sound : SoundRules R)
+    {Γ : Set Formula} {f : Formula} (ne : T.Nonempty)
+    (supply : UniformSupply T) (d : ForcesTheory T p Γ)
+    (proof : R Γ f) {v : Nat → NameTree P} (hv : OnDomain T v) :
+    forcesFormula T f v p := by
+  apply (uniform_semantics supply hv f p).mpr
+  intro B _ truth hp
+  have model := realized_at ne d truth hp
+  have h := values_in_range hv B
+  exact sound Γ f proof _ _ h (model.2 _ h)
+
+theorem encoded_consistency [Encodable I] [Encodable P]
+    {R : ProofSystem} (sound : SoundRules R) (L : I → NameTree P)
+    (d : I) (closed : ClosedNames (Set.range L)) {Γ : Set Formula}
+    (h : ForcesTheory (Set.range L) p Γ) : ConsistentFor R Γ :=
+  theory_consistent (T := Set.range L) sound ⟨L d,d,rfl⟩
+    (uniform_supply L d closed) h
+
+/-!
+### 16.14  A theory small enough to test
+
+Let the *core theory* consist of extensionality, the
+empty set sentence and foundation in the language
+of Chapter 10. We will examine what this limited choice
+of assumptions leaves undecided.
+
+**Proposition 16.14.** For T closed under children with
+uniform supply, every p forces the core. If T is nonempty
+one obtains a transitive reading through any p.
+
+**Proof.** Split a member of the theory into the three
+alternatives. At any assignment in T apply Section 10.6
+to extensionality, Section 10.9 to the empty set and
+Section 10.12 to foundation. The hypotheses on T and
+the assignment are the same in all three applications.
+
+Take a supplied filter through p. Closure under children
+makes the value domain transitive. Section 16.11
+applied to the three conclusions gives realization in
+that same domain. □
+-/
+
+def CoreTheory : Set Formula :=
+  {f | f = extensionalityF ∨ f = emptyF ∨ f = foundationF}
+
+theorem core_forced (closed : ClosedNames T)
+    (supply : UniformSupply T) (p : P) : ForcesTheory T p CoreTheory := by
+  rintro f (rfl | rfl | rfl) v hv
+  · exact forced_extensionality closed supply hv p
+  · exact forced_empty_set closed supply hv p
+  · exact forced_foundation closed supply hv p
+
+theorem core_realized (closed : ClosedNames T) (ne : T.Nonempty)
+    (supply : UniformSupply T) (p : P) :
+    ∃ B, B p ∧ TransitiveDomain (valueDomain B T) ∧
+      Realizes (valueDomain B T) CoreTheory := by
+  obtain ⟨B,_,truth,hp⟩ := supply p
+  exact ⟨B,hp,domain_transitive closed B,
+    realized_at ne (core_forced closed supply p) truth hp⟩
+
+/-!
+### 16.15  Exercise. Asking for an edge
+
+**Problem.** Write a closed sentence asking whether
+there are x and y in the domain with x a member of y.
+Verify its interpretation and absence of free variables.
+
+**Difficulty.** ★★
+
+**Conceptual hint.** Use different registers for the
+two witnesses. Both quantifiers range over the domain.
+
+**Strategy.** Expand the two existential clauses.
+For the free-index test compare a candidate with
+both bound indices.
+
+**Solution.** Bind register zero to x and then one
+to y. The second update leaves zero unchanged. Reading
+the membership atom therefore returns exactly membership
+of x in y. Conversely any such witnesses supply both
+updates. A free index would have to differ from zero
+and from one while equalling one of the two indices
+mentioned by the atom. Each alternative contradicts
+one of those inequalities. □
+
+The sentence asks for a membership edge between
+objects of the domain. No parameter for a particular
+object is required.
+-/
+
+def edgeF : Formula := .someAt 0 (.someAt 1 (.member 0 1))
+
+theorem edge_read (M : Domain) (a : Nat → ZFSet.{0}) :
+    evaluateFormula M edgeF a ↔ ∃ x ∈ M, ∃ y ∈ M, x ∈ y := by
+  simp only [edgeF, evaluateFormula, unassigned _ _ (by decide : 0 ≠ 1),
+    assigned]
+
+theorem edge_closed (i : Nat) : ¬ Free i edgeF := by
+  rintro ⟨h0,h1,e | e⟩
+  · exact h0 e
+  · exact h1 e
+
+/-!
+### 16.16  The range of two names
+
+Take the two names from Section 8.40, a leaf and a
+single gate labelled a with the leaf as child.
+
+**Lemma 16.16.** For any selector B the value domain
+of this family consists exactly of the empty set and
+the evaluated gate, allowing these values to coincide.
+
+**Proof.** Membership gives a name in the range of
+the Boolean indexing function. In the false case
+the chosen name is the leaf, whose value is empty.
+In the true case the chosen name is the gate itself.
+This gives the disjunction of equalities.
+
+In the reverse direction, for the empty set supply
+the leaf, the false index and the calculation of
+its value. For the gate value supply the gate and
+the true index. The equality of values is reflexive. □
+
+This use of two indices does not require the evaluation
+map to be injective. The distinction between indices
+and values will decide the sentence.
+-/
+
+omit [Preorder P] in
+theorem gate_range (B : P → Prop) (a : P) (z : ZFSet.{0}) :
+    z ∈ valueDomain B (Set.range (twoNames a)) ↔
+      z = ∅ ∨ z = value B (gate a (leaf P)) := by
+  constructor
+  · rintro ⟨_,⟨b,rfl⟩,rfl⟩
+    cases b
+    · exact Or.inl (blank_value B)
+    · exact Or.inr rfl
+  · rintro (rfl | rfl)
+    · exact ⟨leaf P, ⟨false,rfl⟩, blank_value B⟩
+    · exact ⟨gate a (leaf P), ⟨true,rfl⟩, rfl⟩
+
+/-!
+### 16.17  Exercise. The gate controls the sentence
+
+**Problem.** In the domain of Section 16.16 show
+that the edge sentence holds exactly when B accepts a.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** In a membership edge the receiving
+object cannot be empty.
+
+**Strategy.** Use the range description on the second
+witness and the gate membership calculation on the
+resulting value. For the converse use the leaf value.
+
+**Solution.** If x belongs to y, the empty alternative
+for y contradicts absence of members of the empty set.
+Thus y is the gate value. The gate membership criterion
+gives acceptance of a. Conversely take x empty and y the
+gate value. Both are in the domain by Section 16.16.
+Acceptance of a and the equality of the leaf value
+with the empty set give the required membership. □
+-/
+
+omit [Preorder P] in
+theorem edge_gate (B : P → Prop) (a : P) (v : Nat → NameTree P) :
+    TrueAt (Set.range (twoNames a)) B edgeF v ↔ B a := by
+  unfold TrueAt
+  rw [edge_read]
+  constructor
+  · rintro ⟨x,_,y,hy,hxy⟩
+    rcases (gate_range B a y).mp hy with e | e
+    · rw [e] at hxy
+      exact False.elim (ZFSet.notMem_empty _ hxy)
+    · rw [e] at hxy
+      exact ((gate_mem B a _ x).mp hxy).1
+  · intro h
+    let y := value B (gate a (leaf P))
+    exact ⟨∅, (gate_range B a _).mpr (Or.inl rfl),
+      y, (gate_range B a _).mpr (Or.inr rfl),
+      (gate_mem B a _ _).mpr ⟨h,blank_value B⟩⟩
+
+/-!
+### 16.18  Opposite answers from incompatible conditions
+
+**Theorem 16.18.** In an encodable order let a and b
+be incompatible. In the two-name family with guard a,
+condition a forces the core with the edge sentence.
+Condition b forces the core with its denial.
+
+**Proof.** The Boolean index has an encoding and
+the family is closed by Section 8.40. Section 9.37
+therefore supplies the readings needed in Section 9.38.
+The core follows at either base from Section 16.14.
+
+For a, every prepared filter through it accepts the
+guard. Apply Section 16.17. For b, if the sentence
+held in a prepared reading through b, Section 16.17
+would give acceptance of a. Directedness would then
+give a joint strengthening, contrary to incompatibility.
+Thus the denial holds in each such reading. Apply
+Section 9.38 in each case. □
+-/
+
+theorem gate_extension [Encodable P] (a b : P) (apart : ¬ Joint a b) :
+    let U := Set.range (twoNames a)
+    ForcesTheory U a (insert edgeF CoreTheory) ∧
+    ForcesTheory U b (insert (.neg edgeF) CoreTheory) := by
+  let supply := uniform_supply (twoNames a) false (two_closed a)
+  have base := core_forced (two_closed a) supply
+  constructor
+  · rintro f (rfl | hf) v hv
+    · apply (uniform_semantics supply hv _ a).mpr
+      exact fun B _ _ ha => (edge_gate B a v).mpr ha
+    · exact base a f hf v hv
+  · rintro f (rfl | hf) v hv
+    · apply (uniform_semantics supply hv _ b).mpr
+      intro B gen _ hb yes
+      have ha := (edge_gate B a v).mp yes
+      exact apart (filter_joint gen.1 ha hb)
+    · exact base b f hf v hv
+
+/-!
+### 16.19  Realizing both alternatives
+
+**Construction 16.19.** In the setting of Section 16.18,
+select one supplied filter through a and another through
+b. The leaf supplies a name in the range. Apply
+Section 16.11 separately at each condition to realize
+the corresponding extended theory.
+
+For an unconditional example take Boolean conditions
+ordered by equality. Reflexivity and transitivity are
+the corresponding properties of equality. Define strict
+comparison from comparison and failure of the reverse
+comparison. This installs the intended preorder locally.
+
+A joint strengthening of false and true would be
+equal to both. Reversing the first equality and
+composing it with the second would identify the two
+distinct bits. They are therefore incompatible.
+Apply the construction with false as guard and true
+as the other base. □
+-/
+
+theorem gate_readings [Encodable P] (a b : P) (apart : ¬ Joint a b) :
+    HasReading (insert edgeF CoreTheory) ∧
+      HasReading (insert (.neg edgeF) CoreTheory) := by
+  have supply := uniform_supply (twoNames a) false (two_closed a)
+  have ne : (Set.range (twoNames a)).Nonempty :=
+    ⟨leaf P,false,rfl⟩
+  obtain ⟨yes,no⟩ := gate_extension a b apart
+  obtain ⟨B,_,tb,ha⟩ := supply a
+  obtain ⟨C,_,tc,hb⟩ := supply b
+  exact ⟨⟨_, realized_at ne yes tb ha⟩, ⟨_, realized_at ne no tc hb⟩⟩
+
+abbrev separatedBits : Preorder Bool where
+  le := Eq
+  lt := fun a b => a = b ∧ ¬ b = a
+  lt_iff_le_not_ge := fun _ _ => Iff.rfl
+  le_refl := fun _ => rfl
+  le_trans := fun _ _ _ a b => a.trans b
+
+theorem two_readings :
+    HasReading (insert edgeF CoreTheory) ∧
+      HasReading (insert (.neg edgeF) CoreTheory) := by
+  let ord := separatedBits
+  apply gate_readings false true
+  rintro ⟨r,h,k⟩
+  exact Bool.false_ne_true ((show r = false from h).symm.trans k)
+
+/-!
+### 16.20  Exercise. Refuting semantic entailment
+
+**Problem.** If the theory with the denial of f has
+a reading, show that the original theory fails to
+entail f. Prove the corresponding claim with the
+two alternatives interchanged.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** An entailment must work at one
+particular assignment of your choosing.
+
+**Strategy.** Choose a point of the reading, repeat
+it at every index and split the enlarged context
+using Section 16.4.
+
+**Solution.** In the first reading the constant
+assignment satisfies the original theory and the
+denial. An entailment of f would yield f there,
+contradicting the denial. In the second reading the
+same choice supplies truth of f and of the old theory.
+An entailment of the denial would contradict that truth.
+Both arguments use a member of the given domain and
+require no translation between the two readings. □
+-/
+
+theorem blocks_proof {Γ : Set Formula} {f : Formula}
+    (model : HasReading (insert (.neg f) Γ)) : ¬ SemEntails Γ f := by
+  obtain ⟨M,⟨x,hx⟩,valid⟩ := model
+  let a := fun _ : Nat => x
+  have ha : ParametersIn M a := fun _ => hx
+  obtain ⟨no,all⟩ := (context_insert _ _ _ _).mp (valid a ha)
+  exact fun proof => no (proof M a ha all)
+
+theorem blocks_denial {Γ : Set Formula} {f : Formula}
+    (model : HasReading (insert f Γ)) : ¬ SemEntails Γ (.neg f) := by
+  obtain ⟨M,⟨x,hx⟩,valid⟩ := model
+  let a := fun _ : Nat => x
+  have ha : ParametersIn M a := fun _ => hx
+  obtain ⟨yes,all⟩ := (context_insert _ _ _ _).mp (valid a ha)
+  exact fun proof => proof M a ha all yes
+
+/-!
+### 16.21  An independence result with its exact base
+
+**Theorem 16.21.** In any system sound for the readings
+of Section 16.1, the core proves neither the edge
+sentence nor its denial. Adding either alternative gives
+a consistent theory for that system.
+
+**Proof.** Section 16.19 supplies the two readings.
+By Section 16.20 the reading with the denial excludes
+semantic entailment of the sentence, and the reading
+with the sentence excludes entailment of its denial.
+Any derivation on either side would give precisely
+the excluded entailment by soundness.
+
+Apply Section 16.3 to each enlarged theory using
+its own reading. This gives both consistency claims.
+Finally instantiate the nonderivability assertions
+with the proved soundness of Section 16.8. □
+
+The three formulas of Section 16.14 are the entire
+base theory. Changing that base changes the question.
+The next exercise tests a single additional principle.
+-/
+
+theorem core_independence {R : ProofSystem} (sound : SoundRules R) :
+    (¬ R CoreTheory edgeF) ∧ (¬ R CoreTheory (.neg edgeF)) ∧
+    ConsistentFor R (insert edgeF CoreTheory) ∧
+    ConsistentFor R (insert (.neg edgeF) CoreTheory) := by
+  obtain ⟨yes,no⟩ := two_readings
+  exact ⟨fun d => blocks_proof no (sound _ _ d),
+    fun d => blocks_denial yes (sound _ _ d),
+    model_consistent sound yes, model_consistent sound no⟩
+
+theorem core_undecided :
+    ¬ ReadingProof CoreTheory edgeF ∧
+      ¬ ReadingProof CoreTheory (.neg edgeF) := by
+  obtain ⟨h,k,_⟩ := core_independence reading_sound
+  exact ⟨h,k⟩
+
+/-!
+### 16.22  Exercise. What pairing changes
+
+**Problem.** Add pairing to the core. Does the extended
+theory with the denial of the edge sentence still have
+a reading? Give the obstruction for any theory including
+pairing.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Pairing allows its two inputs
+to coincide.
+
+**Strategy.** Use any x in a nonempty domain, and
+test the resulting pair at x itself.
+
+**Solution.** The internal pair of x and x gives z
+in the domain. Its defining equivalence at x has
+a true right side by reflexivity. Hence x belongs
+to z and the edge sentence follows by Section 16.15.
+At a ranging assignment the entry at zero supplies x.
+The pairing formula supplies internal pairing, so this
+argument proves semantic entailment from any context
+containing pairing. Section 16.20 excludes the proposed
+reading with the denial. □
+-/
+
+theorem pairs_give_edge {M : Domain} (ne : M.Nonempty)
+    (pairs : PairsInside M) (a : Nat → ZFSet.{0}) :
+    evaluateFormula M edgeF a := by
+  obtain ⟨x,hx⟩ := ne
+  obtain ⟨z,hz,h⟩ := pairs x hx x hx
+  exact (edge_read _ _).mpr ⟨x,hx,z,hz,(h x hx).mpr (Or.inl rfl)⟩
+
+theorem edge_required {Γ : Set Formula} (pair : pairingF ∈ Γ) :
+    SemEntails Γ edgeF := by
+  intro M a ha all
+  exact pairs_give_edge ⟨a 0,ha 0⟩
+    ((pairing_read M a).mp (all _ pair)) a
+
+theorem negative_obstruction :
+    ¬ HasReading (insert (.neg edgeF) (insert pairingF CoreTheory)) :=
+  fun h => blocks_proof h (edge_required (Or.inl rfl))
+
+/-!
+### 16.23  A small completeness result
+
+Consider only theories contained in the core together
+with the two opposite edge formulas.
+
+**Theorem 16.23.** For these theories consistency in
+the calculus of Section 16.7 is equivalent to having
+a reading.
+
+**Proof.** A reading gives consistency by Section 16.8
+and Section 16.3. Conversely assume consistency. If the
+edge sentence belongs to the theory, its denial cannot
+belong as well by Section 16.9. Every member is then
+either in the core or the edge sentence. Restrict the
+positive reading of Section 16.19 using Section 16.1.
+
+If the edge sentence is absent, each member is in the
+core or is its negative alternative. Restrict the
+negative reading. This case also covers contexts with
+neither extra formula. □
+
+The finite list of possible assumptions makes this
+argument work. It would be a different theorem to infer
+a transitive set model from syntactic consistency of an
+arbitrary theory.
+-/
+
+def SmallFragment (Γ : Set Formula) : Prop :=
+  ∀ f ∈ Γ, f ∈ CoreTheory ∨ f = edgeF ∨ f = .neg edgeF
+
+theorem finite_completeness {Γ : Set Formula} (bound : SmallFragment Γ) :
+    ConsistentFor ReadingProof Γ ↔ HasReading Γ := by
+  refine ⟨?_,model_consistent reading_sound⟩
+  intro consistent
+  by_cases yes : edgeF ∈ Γ
+  · obtain ⟨M,model⟩ := two_readings.1
+    refine ⟨M, realized_smaller model ?_⟩
+    intro f hf
+    rcases bound f hf with base | rfl | rfl
+    · exact Or.inr base
+    · exact Or.inl rfl
+    · exact False.elim (proof_contradiction yes hf consistent)
+  · obtain ⟨M,model⟩ := two_readings.2
+    refine ⟨M, realized_smaller model ?_⟩
+    intro f hf
+    rcases bound f hf with base | rfl | rfl
+    · exact Or.inr base
+    · exact False.elim (yes hf)
+    · exact Or.inl rfl
+
+/-!
+### 16.24  Reassembling the fixed sentences
+
+Let L enumerate names by natural numbers. The fixed
+part consists of the core, pairing, union, relative
+power set, infinity and the disjoint-family form of
+Choice. Require closure under children, pair trees,
+union trees, the power construction using L, the name
+collecting the finite ordinals at every guard and the
+search construction using L.
+
+**Theorem 16.24.** If the conditions are encodable and
+these closure requirements hold, every condition forces
+the fixed part over the range of L.
+
+**Proof.** Index zero and closure under children give
+uniform supply. Use Section 16.14 for the core. For
+each remaining case pass the corresponding closure
+proof to the result for that sentence in Chapter 10.
+The last case uses the same enumeration for search.
+All cases have the same assignment and base. □
+-/
+
+def FixedPart : Set Formula := {f | f ∈ CoreTheory ∨
+  f = pairingF ∨ f = unionF ∨ f = powerF ∨ f = infinityF ∨ f = choiceF}
+
+def FixedClosure (L : Nat → NameTree P) : Prop :=
+  ClosedNames (Set.range L) ∧ PairClosed (Set.range L) ∧
+  (∀ t ∈ Set.range L, unionTree t ∈ Set.range L) ∧ PowerClosed L ∧
+  (∀ b, collectOrd b ∈ Set.range L) ∧ SearchClosed L
+
+theorem fixed_transfer [Encodable P] {L : Nat → NameTree P}
+    (build : FixedClosure L) (p : P) :
+    ForcesTheory (Set.range L) p FixedPart := by
+  obtain ⟨closed,pairs,unions,powers,ordinals,search⟩ := build
+  have supply := uniform_supply L 0 closed
+  rintro f (base | rfl | rfl | rfl | rfl | rfl) v hv
+  · exact core_forced closed supply p f base v hv
+  · exact forced_pairing pairs supply hv p
+  · exact forced_union closed unions supply hv p
+  · exact forced_power L closed powers supply hv p
+  · exact forces_infinity closed ordinals supply hv p
+  · exact forced_choice closed search hv p
+
+/-!
+### 16.25  Exercise. Joining two schemes to a theory
+
+**Problem.** Collect the separation and replacement
+instances of Chapter 10 with their chosen fresh indices.
+Under closure under children, cuts and outputs, and
+uniform supply, force all these instances. Prove a
+union rule for theories.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Membership in a scheme gives the
+formula from which the instance was constructed.
+
+**Strategy.** Unpack the two alternatives and retain
+the same assignment. For union, split on membership.
+
+**Solution.** In separation use the supplied index i and
+formula with Section 10.35. In replacement use the formula
+with Section 10.88, whose output register is one.
+Both statements use the same fresh-index choices as
+the scheme. A proof for the union restricts along both
+inclusions. Conversely each member comes from one side,
+so use its corresponding forcing hypothesis. □
+-/
+
+def SchemaPart : Set Formula := {g |
+  (∃ i f, g = separationF i (firstFresh f i) (firstFresh f i + 1) f) ∨
+  ∃ f, g = replaceF (firstFresh f 1) (firstFresh f 1 + 1) f}
+
+theorem schema_transfer (closed : ClosedNames T) (supply : UniformSupply T)
+    (cuts : CutClosed T) (outputs : OutputClosed T) (p : P) :
+    ForcesTheory T p SchemaPart := by
+  rintro g (⟨i,f,rfl⟩ | ⟨f,rfl⟩) v hv
+  · exact forced_separation closed cuts supply hv p i f
+  · exact forced_replacement closed outputs supply hv p f
+
+theorem theory_union (Γ Δ : Set Formula) (p : P) :
+    ForcesTheory T p (Γ ∪ Δ) ↔ ForcesTheory T p Γ ∧ ForcesTheory T p Δ := by
+  constructor
+  · intro h
+    exact ⟨fun f hf => h f (Or.inl hf),fun f hf => h f (Or.inr hf)⟩
+  · rintro ⟨h,k⟩ f (hf | hf)
+    · exact h f hf
+    · exact k f hf
+
+/-!
+### 16.26  One domain for all the instances
+
+**Theorem 16.26.** In the setting of Section 16.24 add
+closure of the range under cuts and output trees.
+Through every p there is an atomically generic filter
+whose value domain is transitive and realizes the union
+of the fixed part and both schemes.
+
+**Proof.** Use the enumeration, its index zero and
+closure under children to obtain uniform supply. Choose
+a filter through p with the supplied genericity and
+truth. Section 16.24 and Section 16.25 give forcing
+of the two parts at that same p. Apply the union rule.
+
+Closure under children gives transitivity of the
+value domain. Index zero exhibits a name. Section 16.11
+now gives realization of the union. Neither the filter
+nor the domain has been chosen anew for an individual
+instance. □
+
+This conditional theorem has yet to supply the
+enumeration with all the stated closure properties.
+Those properties are about names before evaluation.
+-/
+
+theorem combined_transfer [Encodable P] {L : Nat → NameTree P}
+    (build : FixedClosure L) (cuts : CutClosed (Set.range L))
+    (outputs : OutputClosed (Set.range L)) (p : P) :
+    ∃ B, RelativeGeneric B (AtomicTests (Set.range L)) ∧ B p ∧
+      TransitiveDomain (valueDomain B (Set.range L)) ∧
+      Realizes (valueDomain B (Set.range L)) (FixedPart ∪ SchemaPart) := by
+  have supply := uniform_supply L 0 build.1
+  obtain ⟨B,gen,truth,hp⟩ := supply p
+  have d : ForcesTheory (Set.range L) p (FixedPart ∪ SchemaPart) :=
+    (theory_union _ _ _).mpr ⟨fixed_transfer build p,
+      schema_transfer build.1 supply cuts outputs p⟩
+  exact ⟨B,gen,hp,domain_transitive build.1 B,
+    realized_at ⟨L 0,0,rfl⟩ d truth hp⟩
+
+/-!
+### 16.27  The exact relative consistency implication
+
+Fix an encodable preorder with a starting condition.
+Suppose consistency of a source theory in a specified
+system yields a reading in the sense of Section 16.1.
+Suppose further that from each such reading we can
+supply an enumeration with all the closure properties
+of Section 16.26. Use a sound target system.
+
+**Theorem 16.27.** Under these hypotheses source
+consistency implies target consistency for the fixed
+sentences and both schemes.
+
+**Proof.** Obtain a source domain from consistency.
+Apply the construction hypothesis to that domain to
+get the enumeration and its closure proofs. Section 16.26
+produces a reading of the target. Apply Section 16.3. □
+
+The two source hypotheses remain obligations in any
+application. Section 16.23 supplies the first only in
+its stated small fragment. We have neither constructed
+the required enumeration from an arbitrary model of
+set theory nor proved an independence result for ZFC.
+-/
+
+def SuppliesConstruction (Γ : Set Formula) (P : Type) [Preorder P] : Prop :=
+  ∀ M, Realizes M Γ →
+    ∃ L : Nat → NameTree P, FixedClosure L ∧
+      CutClosed (Set.range L) ∧ OutputClosed (Set.range L)
+
+theorem relative_transfer [Encodable P] {Γ : Set Formula}
+    {R S : ProofSystem} (p : P) (sound : SoundRules S)
+    (source : ConsistentFor R Γ → HasReading Γ)
+    (construction : SuppliesConstruction Γ P) :
+    ConsistentFor R Γ → ConsistentFor S (FixedPart ∪ SchemaPart) := by
+  intro consistent
+  obtain ⟨M,model⟩ := source consistent
+  obtain ⟨L,build,cuts,outputs⟩ := construction M model
+  obtain ⟨B,_,_,_,target⟩ := combined_transfer build cuts outputs p
+  exact model_consistent sound ⟨_,target⟩
+
 end MathBooks.Forcing
+
+/-!
+## Study guide and indexes
+
+### A. Which forcing theorem fits the problem?
+
+**A fixed name and a fixed filter.** First identify the names whose values appear in the assertion. Track their children as well. In Section 8.24 compare the equality tests with the escape sets for matching a membership edge. Use Section 8.31 when the desired statement is the truth equivalence for atomic comparisons in that filter.
+
+**One formula.** Trace the formula from its outer operation to its atomic tests. Section 9.9 specifies the extra preparation at a denial or a binder. Read Section 9.14 in both directions. In one direction the input contains an accepted condition. In the other, finding that condition is the task. Section 9.19 is the place to check the indexing hypothesis for existence.
+
+**A fixed condition.** When the condition is prescribed before the filter, turn to Section 9.22. Compare its use of a supply of filters with the use of one filter in Section 9.14. For a test uniform in formulas and assignments use Section 9.37 and Section 9.38. The conversion of infinitely many registers to finite data occupies Section 9.28 through Section 9.35.
+
+**A whole theory.** Follow the change in quantifiers in Section 16.10 and Section 16.11. The source of a ranging assignment is a sequence of values. The proof needs representatives of all entries before applying the forcing hypothesis. The direction back to forcing occurs in Section 16.12.
+
+**A disputed implication.** Use Section 8.42 to locate the test missed by the filter at zero. Use Section 9.46 to test a proposed inference from a disjunction to one forced side. For the corresponding Boolean calculation compare Section 15.19 and Section 15.21. When the problem involves a whole family of alternatives, examine the additional catalogue entries in Section 15.25.
+
+**Proof check.** At the end of the argument label each of the names, conditions, assignments and filters as fixed or selected. Compare that list with the order of the arguments of the Lean declaration. In particular distinguish a name selected after a challenge in Section 15.22 from a reading selected for an entire theory in Section 16.26.
+
+### B. Tracking the hypotheses in a model argument
+
+**The domain.** Begin with Section 6.22 to identify the quotient set denoted by one tree. Section 9.4 assembles a domain from the values of a specified collection. Check the transitivity argument of Section 10.1 before interpreting formulas about all members of an object. Section 16.1 treats nonemptiness separately.
+
+**Closure by operations.** For the fixed sentences, compare the inputs in Section 16.24 with the individual constructions. The pair uses two names and a label. The union construction uses two successive edges. To examine which filter laws enter the union calculation, work through Section 10.23a and Section 10.23f. For power sets, keep the index family visible throughout Section 10.43.
+
+**Witnesses and parameters.** The object being cut is supplied to separation. Lookup of a parameter must survive every change of bound index. Use Section 10.29 for representatives and Section 10.35 for the fresh indices. For replacement, follow the proof of uniqueness separately from the step constructing a name. The resulting formula is used in Section 10.88.
+
+**Enumeration.** In Section 10.58 compare an available guard for the ordinal collection with a prescribed greatest guard. For the choice argument follow the earlier failures in Section 10.97 and the first hit in Section 10.100 before returning to the final assumption in Section 10.109. Record which enumeration is being used when naming a transversal.
+
+**Application.** Compare Section 16.18 with Section 16.26. The first uses a closed collection of two names. The second asks for simultaneous closure under several specified operations. Section 16.22 detects the change of assumptions by testing the pairing sentence. Refer to Section 16.27 for the additional step needed to get a relative consistency implication from the second construction.
+
+**Scope.** The external enumeration in these arguments is part of the mathematical data. A derivation for the calculus in Section 16.7 is a different kind of object. Inspect Section 16.23 for the limited class of contexts in which the book constructs a reading from the absence of a contradiction proof.
+
+### C. Reading routes and source notes
+
+**A first pass through forcing.** Work through the prefix calculations in Section 1.4 and Section 1.7. Construct the branch in Section 2.6. Then read Section 3.10, Section 5.2 and Section 5.6. These proofs establish the order conventions used in all later routes.
+
+**A seminar on new reals.** Start with the diagonal argument in Section 2.8 and the external catalogue in Section 4.13. Compare the two name calculations in Section 7.14 and Section 11.23. Follow the avoidance argument in Section 11.26. Finish with the difference between selecting digits and selecting a condition that settles them in Section 13.13 and Section 13.14.
+
+**An order-theory route.** Compare maximality in Section 12.2 with thinning in Section 12.10. Proceed to the splitting argument in Section 13.21, the diagonal test in Section 14.15 and the separation criterion in Section 15.16. Use Section 15.17 to check the limit of order reflection.
+
+**A formalization route.** Study the two levels of name interpretation in Section 6.5 and Section 6.22. Follow the paired recursion in Section 8.3, the update lemma of Section 9.2, the formula decoder in Section 9.34 and the soundness induction in Section 16.8. Compare which induction hypotheses change the assignment and which change the context.
+
+**Background reading.** Asaf Karagila’s Lecture Notes on Forcing and Symmetric Extensions give a set-theoretic treatment of names and generic extensions in sections 2.1 and 2.2, with Cohen forcing in section 3.1. Compare the model assumptions there with the explicit domains and tests in this volume.
+
+**Lean sources.** Use the pinned Mathlib revision. For dual order and generic filters, compare Mathlib.Order.Ideal with Section 3.10. For names, consult Mathlib.Data.W.Basic and Mathlib.SetTheory.ZFC.PSet before Mathlib.SetTheory.ZFC.Basic. For antichain extension, compare Mathlib.Order.Zorn with Section 12.9. The final reference page gives links to the main background texts.
+
+### D. Subject index, A to C
+
+**Acceptance and weakening.** Section 3.10, Section 5.3, Section 14.4.
+
+**Active guards.** Section 6.24, Section 7.3, Section 8.14.
+
+**Admissible assignments.** Section 9.4, Section 10.29, Section 16.10.
+
+**Antichain, maximal.** Section 12.1, Section 12.2, Section 12.4.
+
+**Antichain, size.** Section 12.7, Section 12.13, Section 13.21.
+
+**Antichain, thinning.** Section 12.9, Section 12.10, Section 13.22.
+
+**Assignments, agreement.** Section 9.25, Section 9.26, Section 9.27.
+
+**Atomic forcing.** Section 8.5, Section 8.6, Section 8.31.
+
+**Atoms and splitting.** Section 13.15, Section 13.16, Section 13.22.
+
+**Avoidance of a branch.** Section 2.7, Section 7.15, Section 11.24.
+
+**Avoidance of an open set.** Section 15.5, Section 15.6, Section 15.9.
+
+**Binding two filters.** Section 14.22, Section 14.23, Section 14.26.
+
+**Boolean cells.** Section 9.46, Section 12.6, Section 14.29.
+
+**Boolean values.** Section 15.20, Section 15.21, Section 15.26.
+
+**Bound, common.** Section 13.1, Section 13.6, Section 13.20.
+
+**Bounded interpretation.** Section 5.25, Section 5.26, Section 5.29.
+
+**Branches, comparison.** Section 1.7, Section 2.8, Section 12.19.
+
+**Branches, recovery.** Section 3.3, Section 3.6, Section 11.21.
+
+**Chain condition.** Section 12.13, Section 12.17, Section 13.21.
+
+**Check names.** Section 7.3, Section 7.4, Section 12.23.
+
+**Choice, disjoint families.** Section 10.102, Section 10.108, Section 10.109.
+
+**Closure under children.** Section 8.20, Section 8.40, Section 10.1.
+
+**Cofinal families.** Section 3.8, Section 3.10, Section 12.30.
+
+**Cohen forcing.** Section 11.1, Section 11.22, Section 11.26.
+
+**Compatibility.** Section 1.7, Section 5.1, Section 15.15.
+
+**Completeness, small fragment.** Section 16.23.
+
+**Condition, Boolean image.** Section 15.13, Section 15.14.
+
+**Conjunction.** Section 9.10, Section 15.7, Section 15.21.
+
+**Consistency.** Section 16.3, Section 16.12, Section 16.27.
+
+**Counterexample, crossed pair.** Section 14.30.
+
+**Countable closure.** Section 13.1, Section 13.6, Section 13.13.
+
+**Counting values.** Section 12.23, Section 12.25, Section 12.28.
+
+**Cylinders.** Section 1.7, Section 11.3, Section 14.6.
+
+### E. Subject index, D to H
+
+**Decisions.** Section 1.6, Section 9.8, Section 13.9.
+
+**Decoding a real.** Section 7.14, Section 11.23, Section 13.12.
+
+**Dense maps.** Section 5.9, Section 5.11, Section 12.17.
+
+**Density, local.** Section 5.1, Section 5.2, Section 8.10.
+
+**Density, open sets.** Section 13.3, Section 13.6, Section 15.1.
+
+**Derivation trees.** Section 16.7, Section 16.8, Section 16.9.
+
+**Diagonal obstruction.** Section 2.8, Section 14.16, Section 14.17.
+
+**Directedness.** Section 3.1, Section 5.10, Section 14.23.
+
+**Disjointness.** Section 10.105, Section 10.106.
+
+**Disjunction.** Section 9.44, Section 9.46, Section 15.21.
+
+**Displays and sets.** Section 6.5, Section 6.22.
+
+**Distributivity.** Section 15.10.
+
+**Dual order.** Section 3.8, Section 13.2, Section 13.8.
+
+**Empty family.** Section 4.6, Section 15.12, Section 15.23.
+
+**Empty set.** Section 6.3, Section 10.9, Section 16.14.
+
+**Encodings.** Section 4.7, Section 7.11, Section 9.37.
+
+**Entailment.** Section 16.2, Section 16.13, Section 16.20.
+
+**Equality, forcing.** Section 8.6, Section 8.11, Section 8.36.
+
+**Escape sets.** Section 5.2, Section 5.3, Section 14.24.
+
+**Existential formulas.** Section 9.12, Section 9.13, Section 15.22.
+
+**Extensionality.** Section 6.6, Section 10.6.
+
+**Filters, principal.** Section 13.7, Section 13.8.
+
+**Filters, projection.** Section 14.2, Section 14.3, Section 14.7.
+
+**Finite ordinals.** Section 10.58, Section 13.10.
+
+**Forcing theorem.** Section 9.14, Section 9.22, Section 9.38.
+
+**Foundation.** Section 10.12, Section 16.14.
+
+**Free variables.** Section 9.23, Section 9.25, Section 16.5.
+
+**Gates.** Section 6.24, Section 8.16, Section 16.17.
+
+**Generic name.** Section 7.7, Section 7.9.
+
+**Genericity, relative.** Section 4.1, Section 5.24, Section 14.13.
+
+**Guards, changing labels.** Section 6.15, Section 6.17, Section 14.20.
+
+**Hits and sections.** Section 14.8, Section 14.25, Section 15.25.
+
+**Hypothesis discharge.** Section 16.4, Section 16.7.
+
+### F. Subject index, I to Z
+
+**Implication.** Section 9.40, Section 9.42.
+
+**Independence, limited base.** Section 16.21, Section 16.22.
+
+**Infinity.** Section 10.57, Section 10.58.
+
+**Intersection, dense open.** Section 13.6, Section 15.7.
+
+**Iteration, variable availability.** Section 14.21, Section 14.28.
+
+**Joins.** Section 15.8, Section 15.12, Section 15.19.
+
+**Leaf.** Section 6.3, Section 10.110, Section 16.16.
+
+**Live order.** Section 14.21, Section 14.25, Section 14.27.
+
+**Maximality and size.** Section 12.5, Section 12.7.
+
+**Meets.** Section 15.7, Section 15.11, Section 15.24.
+
+**Membership, forcing.** Section 8.5, Section 8.10, Section 8.35.
+
+**Name induction.** Section 6.10, Section 8.3, Section 14.19.
+
+**Negation.** Section 9.11, Section 9.41, Section 15.21.
+
+**Order reflection.** Section 5.9, Section 11.5, Section 15.16.
+
+**Pairing.** Section 10.13, Section 16.22.
+
+**Partial functions.** Section 11.1, Section 11.9, Section 11.15.
+
+**Power set, relative.** Section 10.43, Section 16.24.
+
+**Predensity.** Section 5.6, Section 12.3, Section 12.11.
+
+**Prefixes.** Section 1.3, Section 1.7, Section 3.3.
+
+**Product order.** Section 14.1, Section 14.4, Section 14.13.
+
+**Quantifiers.** Section 9.6, Section 15.22, Section 15.23.
+
+**Rasiowa–Sikorski lemma.** Section 3.10, Section 5.4.
+
+**Regular open sets.** Section 15.1, Section 15.3, Section 15.18.
+
+**Replacement.** Section 10.88, Section 16.25.
+
+**Separation, scheme.** Section 10.35, Section 16.25.
+
+**Separative order.** Section 15.16, Section 15.17.
+
+**Soundness.** Section 16.3, Section 16.8, Section 16.13.
+
+**Thinning.** Section 12.10, Section 12.11.
+
+**Truth, uniform.** Section 9.37, Section 9.38, Section 15.26.
+
+**Union, two gates.** Section 10.23a, Section 10.23f.
+
+**Universal formula.** Section 9.43, Section 15.23.
+
+**Witnesses, changing registers.** Section 9.2, Section 16.6.
+
+**Zorn’s lemma.** Section 12.8, Section 12.9.
+
+### G. Worked solutions, 1.8 to 9.38
+
+Solution 1.8 · ★★★ · When do cylinders intersect?
+
+Solution 1.9 · ★★ · Does failure force the opposite?
+
+Solution 2.2 · ★★ · Two dense sets with empty intersection
+
+Solution 2.8 · ★★★★ · Escaping an entire catalogue
+
+Solution 2.10 · ★★★ · A generic filter for a given list
+
+Solution 3.5 · ★★★ · A filter that stops
+
+Solution 3.7 · ★★★★ · What counts as a generic branch?
+
+Solution 4.5 · ★★★ · When does the converse hold?
+
+Solution 4.9 · ★★★★ · The cost of an extra entry
+
+Solution 4.12 · ★★★ · A collection with an outside list
+
+Solution 5.5 · ★★★ · Outside is too large
+
+Solution 5.8 · ★★ · The difference between the two tests
+
+Solution 5.13 · ★★★ · Failure of the direct inverse image
+
+Solution 5.16 · ★★★ · A dense image can miss the filter
+
+Solution 5.23 · ★★ · How much exactness is enough?
+
+Solution 5.28 · ★★★ · A missing starting point
+
+Solution 6.8 · ★★ · Reconstruct the predicate
+
+Solution 6.9 · ★★ · A disjunction with two edges
+
+Solution 6.13 · ★★ · A hidden difference
+
+Solution 6.20 · ★★★ · Can a member disappear?
+
+Solution 6.28 · ★★★★ · Enlarging the filter
+
+Solution 7.4 · ★★ · A missing guard
+
+Solution 7.8 · ★★★ · Losing the identity of a condition
+
+Solution 7.14 · ★★★ · A left inverse
+
+Solution 7.15 · ★★★★ · Avoiding an arbitrary list of sets
+
+Solution 8.4 · ★★★ · What must decrease?
+
+Solution 8.8 · ★★ · Symmetry before reflexivity
+
+Solution 8.10 · ★★★ · Is dense membership enough?
+
+Solution 8.13 · ★★★ · When is a name forced empty?
+
+Solution 8.15 · ★★★★ · Cancel two active gates
+
+Solution 8.17 · ★★★★ · A filter that reads the wrong answer
+
+Solution 8.22 · ★★★ · An obstruction to equality
+
+Solution 8.26 · ★★★★ · Recover a membership witness
+
+Solution 8.29 · ★★★★ · Find an equality witness
+
+Solution 8.34 · ★★★★ · From many filters to local density
+
+Solution 8.36 · ★★★★ · Equality at the base
+
+Solution 8.39 · ★★★ · Rule out short membership cycles
+
+Solution 8.42 · ★★★★★ · Exhibit the missing request
+
+Solution 9.3 · ★★ · Read the bound variable
+
+Solution 9.5 · ★★★ · Pull a witness back to a name
+
+Solution 9.8 · ★★★ · A dense decision
+
+Solution 9.11 · ★★★★ · Where negation uses a hit
+
+Solution 9.17 · ★★★★ · Unpack a binder schedule
+
+Solution 9.20 · ★★★ · Two calculations with local density
+
+Solution 9.24 · ★★ · Agreement below a binder
+
+Solution 9.28 · ★★★ · An invisible and a visible change
+
+Solution 9.31 · ★★★ · A finite representative
+
+Solution 9.34 · ★★★ · Two ways to read the same result
+
+Solution 9.38 · ★★★★★ · Keeping the class of filters fixed
+
+### H. Worked solutions, 9.40 to 12.2
+
+Solution 9.40 · ★★★ · Reading implication and universality
+
+Solution 9.44 · ★★★★ · What a forced alternative supplies
+
+Solution 9.46 · ★★★★★ · Three conditions suffice
+
+Solution 10.3 · ★★★ · A missing test object
+
+Solution 10.9 · ★★★★ · Where is the starting object?
+
+Solution 10.12 · ★★★★ · Force the foundation sentence
+
+Solution 10.15 · ★★★ · How much selection is needed?
+
+Solution 10.21 · ★★★★ · Keep the two witnesses separate
+
+Solution 10.23 · ★★ · When the inner gate closes
+
+Solution 10.23a · ★★ · Is upward closure enough?
+
+Solution 10.23d · ★★ · A failed union equation
+
+Solution 10.28 · ★★★★★ · An instance of separation
+
+Solution 10.31 · ★★★ · Reserve two indices
+
+Solution 10.34 · ★★★★ · Read the full instance
+
+Solution 10.36 · ★★★ · Capture changes the answer
+
+Solution 10.38 · ★★★★ · Trim a candidate
+
+Solution 10.41 · ★★★★★ · Put the witness in the domain
+
+Solution 10.46 · ★★★ · Recover the order
+
+Solution 10.48 · ★★★★ · Every stage and no witness
+
+Solution 10.51 · ★★★ · The common label fails
+
+Solution 10.54 · ★★★★ · Where is the successor?
+
+Solution 10.57 · ★★★★ · Refute the sentence itself
+
+Solution 10.60 · ★★ · Two elementary checks on an image
+
+Solution 10.64 · ★★★★ · Exclude unwanted outputs
+
+Solution 10.66 · ★★★★★ · The choice need not be your witness
+
+Solution 10.69 · ★★★★ · The identity after arbitrary choices
+
+Solution 10.72 · ★★★ · An alternative proof of exactness
+
+Solution 10.74 · ★★★★ · A collection without an image
+
+Solution 10.77 · ★★★ · Reserve two registers
+
+Solution 10.79 · ★★★★ · Save by quantifying
+
+Solution 10.84 · ★★★ · Recover a preimage
+
+Solution 10.86 · ★★★★ · Rule out invisible members
+
+Solution 10.89 · ★★★★ · Remove the supply hypothesis
+
+Solution 10.91 · ★★ · Two ways to see an empty set
+
+Solution 10.93 · ★★★ · Why disjointness matters
+
+Solution 10.96 · ★★ · Every entry is the same
+
+Solution 10.98 · ★★★ · Reading a search query
+
+Solution 10.101 · ★★★★ · Two uses of transitivity
+
+Solution 10.103 · ★★ · Search over a leaf
+
+Solution 10.106 · ★★★ · One witness and all competitors
+
+Solution 10.110 · ★★★★ · A domain too small for pairs
+
+Solution 11.2 · ★★ · Order and completion
+
+Solution 11.5 · ★★★ · Reflecting the order
+
+Solution 11.10 · ★★★ · A local compatibility test
+
+Solution 11.11 · ★★★ · Does priority matter?
+
+Solution 11.14 · ★★★ · The wrong translation
+
+Solution 11.19 · ★★★ · A finite collection of answers
+
+Solution 11.21 · ★★★★ · Unique representation
+
+Solution 11.23 · ★★★ · Equality of the two real names
+
+Solution 12.2 · ★★★ · Inserting a missed condition
+
+### I. Worked solutions, 12.5 to 16.25
+
+Solution 12.5 · ★★★ · Missing a maximal antichain
+
+Solution 12.7 · ★★ · Maximality and size
+
+Solution 12.10 · ★★★ · Thinning a dense family
+
+Solution 12.12 · ★★★★ · One alternative below a base
+
+Solution 12.16 · ★★★★ · Countability back to the source
+
+Solution 12.18 · ★★★★ · Countable alternatives for Cohen forcing
+
+Solution 12.20 · ★★★ · No countable dense list
+
+Solution 12.22 · ★★★★ · Start with the conditions instead
+
+Solution 12.24 · ★★★ · Which values are being counted?
+
+Solution 12.27 · ★★★ · Forgetting the index
+
+Solution 12.29 · ★★★★ · A point missed in every filter
+
+Solution 13.3 · ★★ · A sequence of shrinking tails
+
+Solution 13.8 · ★★★ · Where the chain condition falls short
+
+Solution 13.9 · ★★★ · A whole sequence of yes or no answers
+
+Solution 13.12 · ★★★★ · Reading an entire sequence
+
+Solution 13.14 · ★★★ · The filter has already been chosen
+
+Solution 13.18 · ★★ · Recover one bit
+
+Solution 13.20 · ★★★★ · Counting distinct bounds
+
+Solution 13.22 · ★★★★ · Finding enough atoms
+
+Solution 13.23 · ★★★★ · A filter meeting every dense set
+
+Solution 14.3 · ★★ · The other projection
+
+Solution 14.5 · ★★★ · Uniqueness of the factors
+
+Solution 14.7 · ★★★ · Projecting genericity
+
+Solution 14.10 · ★★★★ · When the section is empty
+
+Solution 14.14 · ★★★★★ · Building both factors
+
+Solution 14.16 · ★★★★ · Reusing the first filter
+
+Solution 14.20 · ★★★★ · Values and a fixed companion
+
+Solution 14.23 · ★★★★ · The missing comparison
+
+Solution 14.25 · ★★★★ · Density in the live order
+
+Solution 14.28 · ★★★★★ · A full two-step construction
+
+Solution 14.30 · ★★★★ · Which pairs can be forced together?
+
+Solution 15.3 · ★★★ · A least regular extension
+
+Solution 15.6 · ★★★ · Avoiding avoidance
+
+Solution 15.8 · ★★★ · Finding the right join
+
+Solution 15.11 · ★★★ · Infima without a size restriction
+
+Solution 15.14 · ★★★★ · Density of the cone values
+
+Solution 15.16 · ★★★★ · When is the order reflected?
+
+Solution 15.21 · ★★★ · Three connective laws
+
+Solution 15.23 · ★★★ · The universal and the empty family
+
+Solution 15.25 · ★★★★★ · Reading an arbitrary join
+
+Solution 16.3 · ★★★ · Soundness is a hypothesis
+
+Solution 16.5 · ★★★ · Changing an unused register
+
+Solution 16.9 · ★★★ · Test the calculus
+
+Solution 16.12 · ★★★★ · One reading or all readings
+
+Solution 16.15 · ★★ · Asking for an edge
+
+Solution 16.17 · ★★★ · The gate controls the sentence
+
+Solution 16.20 · ★★★ · Refuting semantic entailment
+
+Solution 16.22 · ★★★ · What pairing changes
+
+Solution 16.25 · ★★★★ · Joining two schemes to a theory
+-/

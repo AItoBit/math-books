@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 15.26. Questions of relative consistency remain open in the manuscript. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.27. The transfer in that section is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
 
 ## Proposed allocation
 
@@ -10,7 +10,7 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 | Part | Prerequisites | Outcome | Target pages |
 | --- | --- | --- | ---: |
-| Front matter | F2, G1 | Notation and reading routes | 18 |
+| Front matter | F2, G1 | Notation and reading routes | 19 |
 | 1. Finite information | Front matter | Identify exactly which bits are decided | 9 |
 | 2. Meeting countably many requests | 1 | Construct a branch and its filter | 10 |
 | 3. Recovering a branch from a filter | 1–2 | Prove representation and dualize the order | 10 |
@@ -27,30 +27,31 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 | 14. Products and iterations | 4–6, 9, 13 | Factor product evaluation and construct a restricted two-step iteration | 30 |
 | 15. Boolean completions | 5, 8–9, 13 | Compare Boolean values and conditions | 26 |
 | 16. Relative consistency | 10–15 | State the metatheory and prove scoped applications | 27 |
-| Appendices and indexes | All | Audit, references and dependency maps | 11 |
+| Appendices and indexes | All | Reading guides, indexes and references | 10 |
 | **Total** | | | **510** |
 
 ## Actual print allocation
 
-This draft has 473 rendered pages. Pages 1–18 give the opening guide and contents, pages 19–472 contain the following sections, and page 473 gives conventions and sources. Chapters 9–15 currently use 46, 116, 26, 30, 24, 30 and 26 pages. The plan reserves 38 pages for Chapter 16 and the back matter, including the current page of references.
+This draft has 510 rendered pages. Pages 1–19 give the opening guide and contents. Pages 20–500 contain the following numbered sections. The three reading guides occupy pages 501–503. The 99 subject entries occupy pages 504–506 and the 148 worked solution entries occupy pages 507–509. Page 510 gives conventions and sources.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
-| 1 | 19–27 | 9 | 2 |
-| 2 | 28–37 | 10 | 3 |
-| 3 | 38–47 | 10 | 2 |
-| 4 | 48–60 | 13 | 3 |
-| 5 | 61–89 | 29 | 6 |
-| 6 | 90–117 | 28 | 5 |
-| 7 | 118–132 | 15 | 4 |
-| 8 | 133–174 | 42 | 13 |
-| 9 | 175–220 | 46 | 14 |
-| 10 | 221–336 | 116 | 38 |
-| 11 | 337–362 | 26 | 8 |
-| 12 | 363–392 | 30 | 12 |
-| 13 | 393–416 | 24 | 9 |
-| 14 | 417–446 | 30 | 11 |
-| 15 | 447–472 | 26 | 9 |
+| 1 | 20–28 | 9 | 2 |
+| 2 | 29–38 | 10 | 3 |
+| 3 | 39–48 | 10 | 2 |
+| 4 | 49–61 | 13 | 3 |
+| 5 | 62–90 | 29 | 6 |
+| 6 | 91–118 | 28 | 5 |
+| 7 | 119–133 | 15 | 4 |
+| 8 | 134–175 | 42 | 13 |
+| 9 | 176–221 | 46 | 14 |
+| 10 | 222–337 | 116 | 38 |
+| 11 | 338–363 | 26 | 8 |
+| 12 | 364–393 | 30 | 12 |
+| 13 | 394–417 | 24 | 9 |
+| 14 | 418–447 | 30 | 11 |
+| 15 | 448–473 | 26 | 9 |
+| 16 | 474–500 | 27 | 9 |
 
 ## Current proof map
 
@@ -155,8 +156,13 @@ This draft has 473 rendered pages. Pages 1–18 give the opening guide and conte
 | 15.13–15.19 | Map conditions to cone values, test compatibility, prove the separative criterion and calculate two strict examples | coneValue, cone_test, cone_basic, cone_le_iff, cone_mono, cone_dense, cone_compatible, SeparativeOrder, cone_reflects, natural_collapse, natural_not_separative, regular_generated, join_all_regular, cell_cone, union_gap |
 | 15.20–15.23 | Identify forcing with Boolean containment and compute the operations for connectives and quantifiers | truthOpen, truth_regular, boolean_test, truth_connectives, instanceFamily, truth_existential, truth_universal, empty_quantifiers |
 | 15.24–15.26 | Read meets, complements and arbitrary joins via filter tests and compare the top value with uniform truth | hit_inter, hit_avoid, hit_join_all, boolean_semantics, boolean_validity |
+| 16.1–16.9 | Define realizability and a deduction calculus, check the witness side conditions and prove soundness | HoldsAll, Realizes, HasReading, realized_smaller, crashF, SemEntails, crash_false, no_false_reading, ProofSystem, SoundRules, ConsistentFor, model_consistent, unsound_example, context_insert, discharge_denial, update_range, unused_register, witness_here, witness_cases, ReadingProof, reading_sound, proof_example, proof_contradiction, empty_consistent |
+| 16.10–16.14 | Transfer a theory and its consequences across assignments and realize the three base axioms | values_in_range, read_all_iff, ForcesTheory, realized_at, theory_criterion, theory_consistent, consequence_transfer, encoded_consistency, CoreTheory, core_forced, core_realized |
+| 16.15–16.19 | Interpret a closed sentence and construct readings with opposite answers from incompatible conditions | edgeF, edge_read, edge_closed, gate_range, edge_gate, gate_extension, gate_readings, separatedBits, two_readings |
+| 16.20–16.23 | Prove independence, examine the effect of pairing and establish completeness for a finite fragment | blocks_proof, blocks_denial, core_independence, core_undecided, pairs_give_edge, edge_required, negative_obstruction, SmallFragment, finite_completeness |
+| 16.24–16.27 | Combine the fixed and schematic formulas in one domain and isolate both hypotheses of the consistency transfer | FixedPart, FixedClosure, fixed_transfer, SchemaPart, schema_transfer, theory_union, combined_transfer, SuppliesConstruction, relative_transfer |
 
-The 139 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27, 12.29, 13.3, 13.8, 13.9, 13.12, 13.14, 13.18, 13.20, 13.22, 13.23, 14.3, 14.5, 14.7, 14.10, 14.14, 14.16, 14.20, 14.23, 14.25, 14.28, 14.30, 15.3, 15.6, 15.8, 15.11, 15.14, 15.16, 15.21, 15.23 and 15.25 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 1041 tasks in the current text. The 983 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
+The 148 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27, 12.29, 13.3, 13.8, 13.9, 13.12, 13.14, 13.18, 13.20, 13.22, 13.23, 14.3, 14.5, 14.7, 14.10, 14.14, 14.16, 14.20, 14.23, 14.25, 14.28, 14.30, 15.3, 15.6, 15.8, 15.11, 15.14, 15.16, 15.21, 15.23, 15.25, 16.3, 16.5, 16.9, 16.12, 16.15, 16.17, 16.20, 16.22 and 16.25 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 1117 tasks in the current text. The 1045 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
 
 Chapter 5 uses explicit order arguments. Sections 5.1–5.8 only require a preorder. The counterexamples use the natural numbers with both order conventions. The existence result in 5.18 assumes an encoding for target conditions. It gives no enumeration of the power set of the preorder.
 
@@ -188,7 +194,9 @@ Sections 14.1–14.17 use coordinatewise comparison. The exact equivalence in 14
 
 Sections 15.1–15.12 establish the laws on subsets under inclusion. They do not install a global algebra instance. Sections 15.13–15.19 separate density and compatibility from order reflection. Section 15.26 assumes uniform supply and an on-domain assignment. Boolean values are defined by the forcing predicates, with their connective and quantifier laws proved afterward.
 
-Next formulate a semantic transfer theorem for theories, distinguish semantic satisfiability from formal consistency, and work out applications and limitations of the preceding constructions.
+Sections 16.1–16.9 prove soundness for the stated rules. The two opposite readings in Sections 16.15–16.21 concern extensionality, the empty set and foundation. The completeness statement in 16.23 applies only within the indicated five formulas. In Sections 16.24–16.27 the closure assumptions concern the very same enumeration. No construction of such an enumeration follows from the countability argument.
+
+Next review the joint closure premise in Sections 16.24–16.27. Check which operations depend on the whole enumeration, especially the power and search names. A construction using a transitive ground model would also need internal definitions and a proof that the required outputs belong to the model. Audit the unnumbered prose and solve the exercises independently before release.
 
 ## Sources
 

@@ -1,0 +1,54 @@
+<section aria-label="Try the water tank" class="water-lab" hidden>
+  <h2>Can you get back to ten liters?</h2>
+  <p>Change the top tap. Watch which amount the bottom tap uses. To try different numbers, untick the box.</p>
+  <div class="glass-row" aria-hidden="true">
+    <div>Start<div class="glass"><div></div></div><span></span></div>
+    <div>After filling<div class="glass"><div></div></div><span></span></div>
+    <div>After draining<div class="glass"><div></div></div><span></span></div>
+  </div>
+  <label>Top tap <b data-first></b><input aria-label="Percent to add" type="range" min="0" max="100" step="1" value="20"></label>
+  <label>Bottom tap <b data-second></b><input aria-label="Percent to remove" type="range" min="0" max="100" step="1" value="20" disabled></label>
+  <label class="tie"><input type="checkbox" checked> Use the same percent on both taps</label>
+  <output aria-atomic="true" aria-live="polite"></output>
+  <div class="samples">
+    <button type="button" data-example="20">Start again</button>
+    <button type="button" data-example="7">Try 7%</button>
+    <button type="button" data-example="25">Add 25%, take 20%</button>
+  </div>
+</section>
+<script>
+(()=>{
+ const lab=document.currentScript.previousElementSibling;
+ const [top,bottom,lock]=lab.querySelectorAll('input');
+ const glasses=lab.querySelectorAll('.glass');
+ const output=lab.querySelector('output');
+ const fmt=n=>n.toLocaleString('en-US');
+ function show(){
+   bottom.disabled=lock.checked;
+   if(lock.checked)bottom.value=top.value;
+   const p=Number(top.value),q=Number(bottom.value);
+   const fill=10000+100*p, take=(100+p)*q;
+   const finish=fill-take, diff=finish-10000;
+   lab.querySelector('[data-first]').textContent='+'+p+'%';
+   lab.querySelector('[data-second]').textContent='−'+q+'%';
+   top.setAttribute('aria-valuetext',p+' percent');
+   bottom.setAttribute('aria-valuetext',q+' percent');
+   [10000,fill,finish].forEach((ml,i)=>{
+      glasses[i].firstElementChild.style.height=(ml/200)+'%';
+      glasses[i].nextElementSibling.textContent=String(ml/1000)+' L';
+   });
+   const line=diff===0?'Back to the starting line.':fmt(Math.abs(diff))+' mL '+(diff<0?'below':'above')+' the starting line.';
+   const square=p===q?' '+p+' × '+p+' = '+fmt(p*p)+' mL lost.':'';
+   output.textContent='Add '+fmt(p*100)+' mL to 10,000 mL. Take '+fmt(take)+' mL from '+fmt(fill)+' mL. '+line+square;
+ }
+ for(const el of [top,bottom,lock])el.addEventListener('input',show);
+ for(const btn of lab.querySelectorAll('button'))btn.addEventListener('click',()=>{
+   const p=Number(btn.dataset.example);
+   lock.checked=p!==25;
+   top.value=p;
+   bottom.value=p===25?20:p;
+   show();
+ });
+ show();lab.hidden=false;
+})();
+</script>

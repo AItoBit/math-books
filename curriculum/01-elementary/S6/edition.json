@@ -1,0 +1,42 @@
+{
+  "publisher": "school-v1",
+  "code": "S6",
+  "title": "Decimals and Percent",
+  "status": "draft",
+  "language": "en",
+  "prerequisites": [
+    "S5"
+  ],
+  "target_pdf_pages": 200,
+  "pdf_pages": 200,
+  "chapters": 20,
+  "exercises": 80,
+  "solutions": 80,
+  "arguments": 164,
+  "figures": 20,
+  "checked_declarations": 179,
+  "references": 0,
+  "epub_mathml": 223,
+  "epub_links": 430,
+  "sha256": {
+    "S6.lean": "8f541cfc06e06ceb388c48e6630b3984fc06131ab63852230ce172548e9a9836",
+    "S6.pdf": "faab9861d75131ca2ae967a702e8fc42692f065e512f8c290f11e12bac3a61a6",
+    "S6.epub": "33de25ea364ac405d05a27b35748af677b59e37ce1f08ec8806369e97a6eb42f",
+    "S6.html": "dd3b6c92b0d57273a2bd8b9fdc8fff2e203858e295423cf50afddaf6902ca0df",
+    "proofs.md": "a9f21a92f63e9a694e749aa83cc9990f8683ba5c001d996ffd730157a65fe0fe",
+    "axioms.txt": "6c719070e81be0490408f78073719cea8bca3790f5455d3f9ef8adb54546e555",
+    "coverage.md": "1c1998349cc2961345c6df01daf56dcc6fdb2495b60b371e1648c669128ceb6e",
+    "audit.py": "8159114355e4b171b5988fc9069b1d9070111d9ac8a76cf659234a9974fbb14a",
+    "layout.tex": "75e287ddb4be73fcc21f44b25d8cdb31002f79941c8c7b3d5c750c775f65fbc9",
+    "figures.py": "7eda6c67ad17b6e24b2baa9758f7a10ea9b7f6b5b67a2782b64ad0605081443f",
+    "artA.py": "7ca2e03077a75f229c92f36d85a6f3f66a3a97a237f74e48293e5224ce96cafd",
+    "artB.py": "b4b8c75da895dd5eb0621ae8ecd316d9271b0ea17ee1baf705facca699c0bffa",
+    "artC.py": "8d6459b68cedb173638b8922da4b1549b8de04227a8506ea3c35a8a2b65c76aa",
+    "artD.py": "d60de259d430e5f5c027c1cbd6dcdcf0cb595d781a0a423b1716d5f67fe725b8",
+    "reader.css": "34b423c9437124c4c2228a8f544da4276266bd7553986067a3935bc6a9715fc1",
+    "reading.py": "96aad885ac86cdbbc9a1f40ff4a7c6461a96adfcd764e24a16ed2077aa28aa3e",
+    "tank.html": "63bbb793db09f09b47946b2a1fe094791de3c6ae5e2d0a0a4bf9538bfc208f10",
+    "publish.py": "4e91a79911b64953a324e755d1ac8d62ebf73161d396b1ffac6858013943816d",
+    "jacket.py": "c4007080c6b28ee4b1c022a15231167b9c0872704dda3586fce01e6da2881cef"
+  }
+}

@@ -57,7 +57,7 @@ def markup(items):
         body.append(f'<section id="s{num}"><h3>{escape(label)}</h3>')
         toc.append(f'<a href="#s{num}">{escape(label)}</a>')
         for para in row["paragraphs"]:
-            text = re.sub(r"Section (\d+\.\d+)",
+            text = re.sub(r"Section (\d+\.\d+[a-z]?)",
                           r'<a href="#s\1">Section \1</a>', marked(para))
             anchor = ""
             if para.startswith("**Problem.**"):
@@ -92,7 +92,7 @@ for names and generic models, and 3.1 for Cohen forcing.</p>
 Mathlib.Order.Ideal</a>. Compare the cofinal ideal construction with the duality argument in 3.10.</p>
 <p><a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/Basic.lean">Mathlib, Mathlib.SetTheory.ZFC.Basic</a>. See the quotient and membership lemmas used in 6.22 and 7.1.</p>"""
     opening = ("<h1>Forcing</h1><p>" + SUBTITLE + "</p>"
-               f"<p>F9 · Graduate foundations · Chapters 1 to 10 · {state}</p>"
+               f"<p>F9 · Graduate foundations · Chapters 1 to {11 if preview else 10} · {state}</p>"
                "<p>Background includes logic and elementary topology. Read the English proof first. "
                "The Lean 4 listings form a single module in reading order. "
                "Begin with <code>import Std</code>, <code>import Mathlib.Order.Ideal</code>, <code>import Mathlib.Data.W.Basic</code>, <code>import Mathlib.SetTheory.ZFC.PSet</code>, <code>import Mathlib.SetTheory.ZFC.Basic</code> and <code>namespace MathBooks.Forcing</code>, "
@@ -234,7 +234,7 @@ The first two bits of a sequence are 0 and 1. The next bit can still go either w
 Sections 1.2 and 1.7 verify the example and the general splitting rule.}
 \end{center}
 {\large\bfseries Reading paths\par}
-This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves tests between orders. Chapters 6 and 7 evaluate names. Chapter 8 proves atomic truth. Chapter 9 treats all10.\par
+This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves tests between orders. Chapters 6 and 7 evaluate names. Chapter 8 proves atomic truth. Chapter 9 proves the forcing theorem. Chapter 10 tests axioms.\par
 For each exercise, pause at the question before trying the hints. Compare your proof with the solution and then trace how the Lean proof uses each hypothesis. The stars indicate increasing difficulty on a six-point scale.\par
 {\large\bfseries Replaying the proofs\par}
 Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import Std}, \texttt{import Mathlib.Order.Ideal}, \texttt{import Mathlib.Data.W.Basic}, \texttt{import Mathlib.SetTheory.ZFC.PSet} and \texttt{import Mathlib.SetTheory.ZFC.Basic}, then open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
@@ -246,11 +246,15 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 """
     if preview:
         head = head.replace("Working draft", "Unverified continuation")
+        head = head.replace("Chapters 1–10", "Chapters 1–11")
+        head = head.replace("From finite observations to axioms in a value domain", SUBTITLE)
+        head = head.replace("Chapter 10 tests axioms.",
+                            "Chapter 10 tests axioms. Chapter 11 compares two descriptions of a Cohen real.")
     index, pages = [], []
     prev = ""
     breaks = {"4.1", "5.19", "7.1", "8.12", "9.1", "9.25", "10.1", "10.23", "10.44"}
     if preview:
-        breaks.add("10.70")
+        breaks.update({"10.70", "10.90", "11.1"})
     first = 3 + sum(d["number"] in breaks for d in items)
     for n, d in enumerate(items, first):
         if d["number"] in breaks:
@@ -264,7 +268,7 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
         pages.append(rf"\topline{{{chapter}}}")
         pages.append(r"{\Large\bfseries{\sffamily\color{sea} " + num + r"}\quad " + title + r"\par}")
         for para in d["paragraphs"]:
-            text = re.sub(r"Section (\d+\.\d+)",
+            text = re.sub(r"Section (\d+\.\d+[a-z]?)",
                           r"\\hyperlink{sec\1}{Section \1}", tex(para))
             if para.startswith("**Problem.**"):
                 text += rf" {{\small\color{{sea}}\hyperlink{{sol{num}}}{{See solution}}}}"
@@ -369,6 +373,10 @@ def inventory(items, deps, *, preview=False):
     with (DRAFT / "obligations.tsv").open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     if preview:
+        insert = (DRAFT / "proofs/UnionCriterion.lean").read_text(encoding="utf-8")
+        table = insert[insert.index("section\tkind\tstatement\tdeclarations"):insert.index("-/")]
+        at = next(i for i, row in enumerate(rows) if row["section"] == "10.24")
+        rows[at:at] = list(csv.DictReader(table.splitlines(), delimiter="\t"))
         with (DRAFT / "pending.tsv").open(encoding="utf-8", newline="") as stream:
             rows.extend(csv.DictReader(stream, delimiter="\t"))
     scope = {item["number"]: set(item["names"]) for item in items}
@@ -453,11 +461,17 @@ def preview_chapters():
     global OUT, SUBTITLE
     OUT = ROOT / ".lake/build/Forcing-preview"
     OUT.mkdir(exist_ok=True, parents=True)
-    SUBTITLE = "From finite observations to axioms in a value domain"
+    SUBTITLE = "From finite observations to a Cohen real"
     draft = (DRAFT / "proofs/Continuation.lean").read_text(encoding="utf-8")
     stem, end, rest = SOURCE.rpartition("end MathBooks.Forcing")
     if not end or rest.strip() or "/-!" not in draft:
         raise ValueError("Check the boundary between the two manuscripts")
+    insert = (DRAFT / "proofs/UnionCriterion.lean").read_text(encoding="utf-8")
+    passage = insert[insert.index("/-!\n### 10.23a "):insert.index("end MathBooks.Forcing")]
+    marker = "/-!\n### 10.24 "
+    if stem.count(marker) != 1:
+        raise ValueError("Check the union insertion point")
+    stem = stem.replace(marker, passage.rstrip() + "\n\n" + marker)
     combined = stem.rstrip() + "\n\n" + draft[draft.index("/-!\n### 10.70 "):]
     units = list(sections(combined))
     names = [name for unit in units for name in unit["names"]]

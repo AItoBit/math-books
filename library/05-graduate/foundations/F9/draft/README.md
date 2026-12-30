@@ -28,31 +28,33 @@ Sections 10.1–10.28 transfer extensionality, the empty set, foundation, pairin
 
 See the [dependency map](../../../../../curriculum/05-graduate/F9-forcing/STATUS.md) and [author review](../../../../../curriculum/05-graduate/F9-forcing/REVIEW.md). Keep the edition in draft until its full mathematics, external review, formats and site are ready.
 
-## Continuation through 10.89
+## Continuation through 11.26
 
-The [pending text and code](proofs/Continuation.lean) continue from the last integrated proof. The material appears exactly once. The [pending tasks](pending.tsv) are outside the registered audit. The preview has 304 real pages, with its own status on every print page. It does not update the shelf. The draft already registered in this branch still has 283 pages. The [public checkpoint](https://aitobit.github.io/math-books/books/Forcing/) was at 8.42 when this continuation was prepared.
+The [new text and proofs](proofs/Continuation.lean) cover 10.70–10.110 and 11.1–11.26. The [ledger](pending.tsv) has 171 corresponding mathematical obligations. The [union criterion](proofs/UnionCriterion.lean) contributes six earlier sections, 10.23a–f, with ten further rows in its header. The preview places the insertion and its ledger rows at the original point in the chapter. The registered site draft stays at 283 pages. Do not copy the staging files into a second edition.
 
-| Preview scope | Pages | Sections | Exercises | Inventoried obligations | Declaration names | Theorem statements |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1–8 | 13–168 | 156 | 38 | 320 | 353 | 233 |
-| 9 | 169–214 | 46 | 14 | 104 | 91 | 54 |
-| 10.1–10.69 | 215–283 | 69 | 21 | 161 | 159 | 99 |
-| 10.70–10.89 | 284–303 | 20 | 7 | 43 | 36 | 25 |
-| Total including opening pages and references | 304 | 291 | 80 | 628 | 639 | 411 |
+| Scope | Sections | Exercises | Obligations | Declaration names | Theorem statements |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Integrated through 10.69, before the insertion | 271 | 73 | 585 | 603 | 386 |
+| Union criterion | 6 | 2 | 10 | 8 | 7 |
+| Collection and Replacement formula | 20 | 7 | 43 | 36 | 25 |
+| Choice for disjoint families | 21 | 8 | 54 | 45 | 27 |
+| Cohen forcing | 26 | 8 | 74 | 66 | 45 |
+| Combined proof copy | 344 | 98 | 766 | 758 | 490 |
 
-The current dependency reports cover 585 of the 628 identified tasks (93.2%). The other 43 are mapped to source, pending verification. The denominator does not measure work still to be written. The full-volume percentage remains unknown.
+Only the 585 earlier tasks have integrated Lean evidence, or 76.4% of this provisional ledger. The other 181 tasks await joint replay. This denominator excludes all future chapters. No independent review has been recorded.
 
 ### Reading route and author checks
 
-- In 10.70–10.75 a collection supplies at least one valid output per successful input and contains no unrelated objects. Single-valuedness converts it to the exact image by a different proof. For the input reflexivity formula on the finite ordinals an exact image of the first successor would have to contain itself. A collection still exists.
-- In 10.76–10.82 reserve two positions distinct from the argument registers. The first output must belong to the domain for the saving binder to specialize at that object. The stored source must be invisible to the parameter test. Transitivity supplies every source member as a legal input.
-- In 10.83–10.89 the input and output updates occur in reverse order. Transitivity on the source makes preimages visible, while transitivity on the proposed image makes every actual member visible. The final calculation uses the external scheduling hypotheses from Section 9.37. Output closure remains an additional premise.
-- Problems 10.72, 10.74, 10.77, 10.79, 10.84, 10.86 and 10.89 have two hints and inline solutions. The new material needs a separate semantic review. These notes are an author assessment.
-- For the extended budget allow twelve opening pages and 89 pages for Chapter 10. Reserve 14 pages for Chapter 4, 28 for Chapter 6, 16 for Chapter 7, 26 for Chapter 11, 33 for Chapter 14, 29 for Chapter 15 and 25 for the appendices. The other allocations stay as in the integrated plan. Total target remains 510.
+- Sections 10.23a–f recover the filter laws from a test of the union construction on two nested gates. The empty selector passes the tests. Nonemptiness remains necessary.
+- Sections 10.70–10.75 factor the image proof through collection. An unrestricted relation on the finite ordinals has a collection on a singleton but no image in that domain. Sections 10.76–10.89 isolate capture under a second output binder, save the first value in a spare register and derive the forcing criterion for Replacement under output closure.
+- Sections 10.90–10.110 use a finite test for the first hit in a block. Separate blocks convert the range of first hits into a transversal. A name for the range is built before choosing the filter. Its admission requires search closure. The separate leaf example gives Choice even in a domain where pairing fails.
+- Sections 11.1–11.14 compare two presentations of Cohen forcing. A requirement specifying a blank at zero detects the failure of direct inverse image to preserve a hit. Sections 11.15–11.26 recover a branch from a total filter and prove equality of the two evaluated real names by testing arbitrary elements. The final theorem retains earlier hits while excluding a given sequence of sets. Both lists are external.
+
+The 359-page proof copy has opening material on pages 1–14, Chapters 1–8 on 15–170, Chapter 9 on 171–216, Chapter 10 on 217–332, Chapter 11 on 333–358 and reading notes on 359. The provisional budget is 14 opening pages, then 9, 10, 10, 13, 29, 28, 15, 42, 46, 116 and 26 pages for Chapters 1–11. Reserve 30, 24, 30, 26 and 27 for Chapters 12–16, with 15 for appendices, reading notes and indexes. Total 510.
 
 ### Reproduce the preview
 
-From the repository root with the pinned toolchain and the print dependencies above, run
+Run from the root after installing the tools above. The combined document is generated under the build directory, including a complete source file with all dependency queries. The preview does not write evidence or alter any registered artifact.
 
 ```sh
 D=library/05-graduate/foundations/F9/draft
@@ -60,21 +62,13 @@ OUT=.lake/build/Forcing-preview
 python3 "$D/print/build.py" --preview
 java -jar "$EPUBCHECK_JAR" "$OUT/Forcing.epub"
 lake build MathBooks.Forcing
+lake env lean -Ddoc.verso=true "$D/proofs/UnionCriterion.lean"
 lake env lean -Ddoc.verso=true "$D/proofs/Continuation.lean"
 lake env lean -Ddoc.verso=true "$OUT/Check.lean"
 ```
 
-The preview verified 1,747 reader anchors, 1,155 PDF links, 847 EPUB references and 291 listings in each of the reader, PDF and EPUB. EPUBCheck 5.4.0 gave zero warnings and errors. The last three commands are for checking the proofs. The preview alone cannot do this. The ordinary site workflow builds only the integrated material.
+Reproduced the 359-page preview, compared the generated combined Lean and audit driver with the assembled manuscript and checked 344 listings in HTML, PDF and EPUB. Checked 2,095 reader anchors, 1,394 PDF links and 1,025 EPUB references. EPUBCheck 5.4.0 gave zero errors and warnings. Inspected the rendered contents, new sections and a selection of exercise and proof pages. Only the integrated source is used by the normal site workflow.
 
 ### Next obligation
 
-Replay the continuation with the pinned toolchain, address every diagnostic and compare the combined dependency queries. Integrate the checked sections once, remove the interim source boundary, regenerate the book and run the complete workflow including the native Verso comparison. Next address the assumptions for transferring Choice. Distinguish external choices of names from a choice function in the domain, and state which order or name construction must belong to the ground model. The remaining chapters, final reviews and deployment are outstanding.
-
-### Concurrent insertion
-
-Keep [the union criterion](proofs/UnionCriterion.lean) with this branch.
-It supplies a second direction to the union law and two solved problems
-in Sections 10.23a–f. The 304-page run excludes that separate insertion.
-Preserve the letter suffixes in the print parser and references, integrate
-its ten ledger rows in order and replay all eight declarations with the
-full chapter before counting them.
+Complete combined Lean verification. Correct any errors before merging the staging files into the single literate module. Rebuild the declaration map and native Verso, compare the listings, and run all checks. Next develop antichains and countability in Chapter 12. Internal definability, the model construction, final reviews and deployment are outstanding.

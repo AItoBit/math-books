@@ -42,3 +42,131 @@ section	kind	statement	declarations
 10.88	theorem	Under output and child closure and uniform supply every condition forces each Replacement instance at admissible assignments.	forced_replacement
 10.89	exercise	Derive the forcing statement for externally indexed families without assuming uniform supply separately.	forced_replacement_encoded
 10.89	solution	The scheduling theorem supplies uniform truth through each condition given a default index and the two encodings.	forced_replacement_encoded
+10.90	definition	Each block in the given family contains an element.	InhabitedBlocks
+10.90	definition	Blocks of a family sharing any element must coincide.	SeparateBlocks
+10.90	definition	A transversal has exactly one member in each block.	Transversal
+10.90	definition	Every disjoint family of inhabited blocks in the domain has a transversal in the domain.	BlockChoice
+10.91	exercise	Test both empty cases and the domain with a single object.	empty_blocks singleton_choice
+10.91	solution	Every set works for the empty family and none works for the family containing just the empty block.	empty_blocks
+10.91	example	The domain consisting of the empty set satisfies the disjoint-family form of Choice.	singleton_choice
+10.92	definition	Build a family from two singletons and their unordered pair.	overlapFamily
+10.92	lemma	The three displayed blocks are inhabited even if their generators coincide.	overlap_blocks
+10.92	lemma	The unique element of a singleton block must appear in every transversal.	singleton_forced_in
+10.93	exercise	Test the family of three blocks on two distinct inputs.	overlap_obstruction
+10.93	counterexample	Two blocks share an element even though they are distinct.	overlap_obstruction
+10.93	solution	The singleton blocks require two different elements in the pair block.	overlap_obstruction
+10.94	definition	The first successful entry hits a given set after all earlier entries miss it.	FirstIn
+10.94	lemma	Strong induction turns any successful index into existence of a first hit.	first_in_exists
+10.94	lemma	Two first hits of the same block have the same index.	first_in_unique
+10.95	definition	The range of first hits consists exactly of entries selected by some block of the family.	FirstRange
+10.95	proposition	If the sequence hits each of the separate blocks the range of first hits is a transversal.	first_range_transversal
+10.96	exercise	Calculate the index and range of first hits for a constant sequence against a singleton.	repeat_first constant_range
+10.96	solution	Only index zero passes the first-hit test against the singleton of the constant value.	repeat_first
+10.96	calculation	The singleton of the common value is the required first-hit range.	constant_range
+10.97	definition	Code the finite list of earlier nonmembership requirements by recursion.	missBefore
+10.97	lemma	The finite conjunction checks exactly the preceding indices.	miss_read
+10.98	exercise	Code and interpret a test combining block membership and minimality of the entry.	firstTest searchEnv first_test_read
+10.98	definition	Put the family and block in the first two registers followed by the enumerated candidates.	searchEnv
+10.98	definition	Combine the two positive tests with all earlier failures.	firstTest
+10.98	lemma	The search assignment is admissible whenever the family name occurs on the list.	search_on
+10.98	solution	The formula says precisely that the proposed block belongs to the family and its first hit has the indicated index.	first_test_read
+10.99	definition	Index search slots by block, candidate and condition forcing the test.	SearchSlot
+10.99	definition	Build the transversal name from the tested candidates with the forcing conditions as labels.	selectTree
+10.99	lemma	An accepted slot identifies a block and its first successful entry under uniform truth.	select_forward
+10.100	lemma	Every object of an enumerated value domain has an index for a representative.	value_index
+10.100	theorem	Under child closure and uniform truth the search tree evaluates exactly to the first-hit range.	select_value
+10.101	exercise	Descend twice to find a successful entry for each inhabited block and infer transversality.	blocks_covered select_transversal
+10.101	solution	Each witness in a block of an admitted family occurs on the list of values.	blocks_covered
+10.101	corollary	For a disjoint family of inhabited blocks the evaluated search tree is a transversal.	select_transversal
+10.102	definition	The range of names contains the search tree for each admitted input name.	SearchClosed
+10.102	theorem	Child closure and search closure transfer disjoint-family Choice under uniform truth.	domain_choice
+10.103	exercise	Evaluate the search tree at the leaf using only admissibility and uniform truth.	blank_select
+10.103	solution	An accepted search slot would yield a member of the empty family.	blank_select
+10.104	definition	Express inhabitedness of every block with a guarded universal quantifier.	inhabitedF
+10.104	lemma	The internal inhabitedness test is exact for an admitted family in a transitive domain.	inhabited_read
+10.105	definition	Express disjointness by guarding equality of blocks with membership in their intersection.	disjointF
+10.105	lemma	Internal and ambient disjointness agree for an admitted family in a transitive domain.	disjoint_read
+10.106	exercise	Bind one witness before testing every other element in the intersection.	oneHitF one_hit_read
+10.106	definition	The intersection is internally a singleton exactly when the one-hit formula holds.	oneHitF
+10.106	solution	Admission of the block suffices to admit all potential witnesses and competitors by transitivity.	one_hit_read
+10.107	definition	Guard the one-hit test by block membership with the same transversal register throughout.	transversalF
+10.107	lemma	The guarded formula reads as an ambient transversal test in a transitive domain containing the family.	transversal_read
+10.108	definition	Quantify the family and its proposed transversal in the disjoint-family Choice sentence.	choiceF
+10.108	theorem	Evaluation of the sentence throughout a transitive domain is equivalent to its block Choice property.	choice_read
+10.109	theorem	An enumerated family closed under children and search over encodable conditions forces the Choice sentence.	forced_choice
+10.110	exercise	Establish forcing of the Choice sentence independently of search closure for just the leaf.	leaf_forces_choice
+10.110	solution	A constant enumeration supplies enough filters and the singleton domain verifies the sentence.	leaf_forces_choice
+11.1	definition	Represent bits that need not be specified at every coordinate.	PartialBits
+11.1	definition	A record with bounded support has no entry from some index onward.	BoundedBits
+11.1	definition	Refinement retains every positive lookup.	RefinesBits
+11.1	definition	A reading is a branch satisfying all recorded answers.	ReadsBits
+11.1	lemma	Refinement of partial records is transitive.	refines_trans
+11.1	lemma	A branch reading a stronger record reads every weaker record.	read_weaker
+11.2	exercise	Show reflexivity and antisymmetry and construct an unrestricted reading.	refines_order resolve_reads
+11.2	solution	Mutual refinement implies equality by inspecting the optional answers.	refines_order
+11.2	definition	Replace missing answers by the selected Boolean default.	resolveBits
+11.2	solution	Default completion reads all prescribed coordinates.	resolve_reads
+11.3	lemma	The answers common to every reading of a record are exactly its explicit entries.	bits_test
+11.3	corollary	Refinement of partial records is equivalent to reverse inclusion of their cylinders.	bits_cylinder
+11.4	definition	Convert lists to records using optional lookup.	asBits
+11.4	bound	The length of a list bounds the support of its associated record.	as_bits_bounded
+11.4	lemma	Reading a list record is equivalent to fitting the original list.	as_bits_read
+11.5	exercise	Prove that the list representation preserves and reflects the order.	as_bits_reflect
+11.5	solution	Lookup at the first missing index proves the length comparison and the common completion gives the prefix.	as_bits_reflect
+11.6	definition	Make a record with one answer at a chosen coordinate.	loneBit
+11.6	bound	The successor of that coordinate bounds the singleton record.	lone_bound
+11.6	counterexample	No list represents the singleton record at position one.	gap_at_zero
+11.7	theorem	Given a reading of a bounded record a list on that very branch refines the record.	initial_refinement
+11.7	corollary	The image of lists is dense among bounded records.	as_bits_dense
+11.8	definition	Compatibility of records requires a common bounded refinement.	JointBits
+11.8	theorem	Two bounded records are compatible precisely when they have a common reading.	joint_bits_iff
+11.8	corollary	Lists are compatible precisely when their records have a common bounded refinement.	joint_initial
+11.9	definition	Agreement is required only where both records have entries.	sameBits
+11.9	definition	Merge by taking the left answer when available.	preferLeft
+11.9	lemma	When the records agree on their overlap the merge refines each one.	merge_bits
+11.10	exercise	Find a local test for compatibility and apply it to opposite singleton answers.	joint_bit_test opposite_lone
+11.10	bound	The larger support bound works for the merge.	merge_bound
+11.10	alternative	Compatibility of bounded records is equivalent to agreement on their overlap.	joint_bit_test
+11.10	solution	The two opposite singleton records at the same coordinate are incompatible.	opposite_lone
+11.11	exercise	Determine whether giving priority to the left input changes the merge of compatible records.	merge_least merge_symmetric
+11.11	lemma	Every common refinement refines the merge.	merge_least
+11.11	solution	Overlap agreement makes the left and right merges equal by antisymmetry.	merge_symmetric
+11.12	definition	A dense family of records has a bounded refinement for each bounded input.	BitsDense
+11.12	definition	A branch hits a family of records through a bounded member.	BitsHit
+11.12	definition	A translated requirement remembers a bounded witness refined by a list.	toStems
+11.12	lemma	The translation carries density from records to lists.	to_stems_dense
+11.13	theorem	The translation preserves and reflects hits on a fixed branch without requiring density.	to_stems_hit
+11.13	existence	Every countable sequence of dense requirements on records has a simultaneous reading over any prescribed bounded input.	bits_meet
+11.14	definition	Require a blank first coordinate and a true second coordinate.	freeZero
+11.14	exercise	Decide whether taking the direct inverse image always preserves a hit.	direct_pull_fails
+11.14	solution	The singleton record at one supplies a hit that disappears in the direct inverse image.	direct_pull_fails
+11.15	definition	A record filter consists of bounded records and satisfies existence, weakening and directedness.	RecordFilter
+11.15	lemma	A bound for a stronger record also bounds every weaker record.	bounded_weaker
+11.16	definition	The family of a branch consists of all bounded records read by it.	recordsOf
+11.16	theorem	The records read by a fixed branch form a filter using their priority merge for directedness.	records_filter
+11.17	definition	A record decides an index when its optional lookup there succeeds.	recordsDecide
+11.17	lemma	Requiring an answer at a prescribed coordinate is dense among bounded records.	records_decide_dense
+11.17	definition	A total family supplies a deciding record at each coordinate.	TotalRecords
+11.17	example	The records of any branch form a total family.	records_total
+11.18	lemma	Any two members of a record filter agree on their overlap.	records_agree
+11.18	lemma	At a fixed coordinate of a total filter one bit agrees with every recorded answer.	realized_coordinate
+11.18	proposition	A single branch reads every member of a total record filter.	records_realized
+11.19	exercise	Pass from one deciding record per coordinate to a member covering the whole prescribed finite interval.	covers_initial
+11.19	solution	Induct on interval length and use directedness at the successor.	covers_initial
+11.20	theorem	All bounded records read by a realization of a total filter belong to it.	record_recovery
+11.21	exercise	Characterize total record filters by unique representation.	records_injective records_representation
+11.21	lemma	A branch is uniquely determined by the family of bounded records it reads.	records_injective
+11.21	solution	A family is a total filter exactly when it is the family of one unique branch.	records_representation
+11.22	lemma	Admission of a singleton record in the family of a branch is its bit equation.	lone_read
+11.22	definition	Use singleton records as labels in a name for the set of on positions.	cohenName
+11.22	lemma	Membership in the evaluated name is witnessed by an on position and equality to its numeral.	cohen_mem
+11.23	exercise	Compare the two names for the real as sets and decode the result.	cohen_eq_ones cohen_decode
+11.23	solution	The partial record name and the list name have equal values on the same branch.	cohen_eq_ones
+11.23	corollary	Decoding the value of the partial record name recovers the branch.	cohen_decode
+11.24	definition	A partial record excludes the branch that fails to read it.	excludesBranch
+11.24	lemma	Excluding one specified branch is dense on bounded records.	excludes_dense
+11.24	lemma	A branch hits the exclusion requirement for another exactly when the branches differ.	excludes_hit
+11.25	definition	Retain a weaker witness in a given family while excluding a particular branch.	precededBy
+11.25	lemma	The combined requirement is dense whenever the original family is dense.	preceded_dense
+11.25	lemma	A hit on the combined requirement gives an original hit and a distinct branch.	preceded_hit
+11.26	theorem	Through any bounded record obtain a total filter hitting a prescribed dense sequence whose evaluated real misses a prescribed sequence of sets.	cohen_escape

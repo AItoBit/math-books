@@ -92,11 +92,13 @@ const $ = id => document.getElementById(id);
 const {volumes, books, projects, paths, levels, shelves, research} = JSON.parse($("data").textContent);
 const labels = ["Elementary", "Middle school", "High school", "Undergraduate", "Graduate / master's", "Research"];
 const label = level => labels[levels.indexOf(level)];
-for (const [code, book] of Object.entries(research)) {
-  books[code] = book;
-  volumes[code].books.push(code);
+for (const [key, book] of Object.entries(research)) {
+  books[key] = book;
+  // Independent companions such as ATG have no numbered curriculum topic.
+  if (volumes[book.code]) volumes[book.code].books.push(key);
 }
-const draftLabel = book => "Research draft · " + book.pages + " / " + book.target + " pages";
+const draftLabel = book => (book.companion ? "Companion draft" : "Research draft") +
+  " · " + book.pages + (book.target ? " / " + book.target : "") + " pages";
 const topics = Object.values(volumes);
 for (const level of levels) $("level").add(new Option(label(level), level));
 for (const n of [1, 2, 3, 4]) $("year").add(new Option("Year "+n, n));
@@ -226,6 +228,7 @@ function show() {
   } else if (view === "books") {
     for (const [key, book] of Object.entries(books)) {
       const codes = topics.filter(v => v.books.includes(key) && selected(v)).map(v => v.code);
+      if (research[key] && !volumes[book.code] && (!l || l === "research") && !s) codes.push(book.code);
       if (!codes.length || !matches(book.title, codes)) continue;
       const [, side] = row(codes[0], book.title, research[key] ? draftLabel(book) : "Related topics: "+codes.join(", "));
       formats(side, book);

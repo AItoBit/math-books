@@ -17,14 +17,18 @@ CHAPTER = re.compile(r"^#{1,2} (\d+)\. (.+)$", re.M)
 FORMULA = re.compile(r"(\${1,2})\x60([^\x60]+)\x60")
 
 
-
-MATHML_BOOKS = {"X4", "A28", "P15"}
+MATHML_BOOKS = {"X4", "A28", "P15", "C26Sketches", "X13LearningTheory"}
+# Native Verso module → source folder, original file stem, shelf title.
 COMPANIONS = {
-    "C26": ("C26-sketches", "Sketches, solvers and spectral estimates"),
-    "X13": ("X13-learning-theory", "Learning theory and graph expressivity"),
+    "ATG": ("ATG", "ATG", "Arithmetic Tensor Geometry"),
+    "C26Sketches": ("C26-sketches", "C26", "Sketches, Solvers and Spectral Estimates"),
+    "X13LearningTheory": ("X13-learning-theory", "X13", "Learning Theory and Graph Expressivity"),
 }
 
 QUESTIONS = {
+    "ATG": "How much does it cost to share an index across a tensor network? Start with three lamps and compare the costs on a line and a triangle.",
+    "C26Sketches": "A simulation is about to overwrite its data. Which regression and spectral estimates can we preserve in a single pass?",
+    "X13LearningTheory": "Can a graph network distinguish a six-cycle from two triangles? Find out what a learning rule can guarantee from the information it sees.",
     "X4": "What does a change at one point tell us about a whole bundle? Follow a simple pole through the Hecke correspondence to multiplicity one.",
     "P15": "What happens to a confidence interval when we choose the most extreme result first? Explore sparse estimation, signal detection and valid inference after selection.",
     "A28": "How many pure products does a tensor need? Compare flattenings, slice rank and polynomial degenerations on finite examples with checked proofs.",
@@ -51,7 +55,7 @@ QUESTIONS = {
 
 
 def catalogue(root):
-    """Discover real editions in CSV order. Ignore planning rows and empty folders."""
+    """Keep numbered subjects in CSV order, then list the independent manuscripts."""
     directory = root / FOLDER
     index = (directory / "README.md").read_text(encoding="utf-8")
     records = {}
@@ -62,56 +66,76 @@ def catalogue(root):
                 records[cells[0]] = int(cells[3])
     result = []
     with (directory / "volumes.csv").open(encoding="utf-8") as stream:
-        for row in csv.DictReader(stream):
-            code = row["code"]
-            if code not in records:
-                continue
-            if not re.fullmatch(r"[A-Z][1-9][0-9]*", code):
-                raise ValueError(f"Invalid research code {code}")
-            folder = directory / code
-            source = (folder / f"{code}.lean").read_bytes()
-            audit = (folder / "axioms.txt").read_text(encoding="utf-8")
-            count = re.search(r"Checked declarations: (\d+)", audit)
-            if (not count or not int(count[1]) or hashlib.sha256(source).hexdigest() not in audit
-                    or not (folder / "proofs.md").is_file()):
-                raise ValueError(f"Missing or stale research proof record for {code}")
-            with (folder / f"{code}.pdf").open("rb") as pdf:
-                if pdf.read(5) != b"%PDF-" or records[code] < 1:
-                    raise ValueError(f"Invalid PDF for {code}")
-            with ZipFile(folder / f"{code}.epub") as epub:
-                if epub.testzip() or epub.read("mimetype") != b"application/epub+zip":
-                    raise ValueError(f"Invalid EPUB for {code}")
-            if (folder / "edition.json").is_file():
-                info = json.loads((folder / "edition.json").read_text(encoding="utf-8"))
-                if (info["code"] != code or info["status"] != "draft" or info["pdf_pages"] != records[code]
-                        or info["target_pdf_pages"] != int(row["pages"])):
-                    raise ValueError(f"Stale research metadata for {code}")
-                for suffix in ("html", "lean", "epub", "pdf"):
-                    name = f"{code}.{suffix}"
-                    if hashlib.sha256((folder / name).read_bytes()).hexdigest() != info["sha256"][name]:
-                        raise ValueError(f"Stale research edition: {name}")
-                if code in {"F18", "F21"}:
-                    extra = ("reading.md", "studies.md") if code == "F18" else ("seminar.md", "scope.tsv", "EXERCISES.md")
-                    for name in (*extra, "guide.tsv", "glossary.tsv", "layout.tex",
-                                 "figures.py", "publish.py", "check.py", "examples.py",
-                                 "registry.json", "axioms.txt"):
-                        if hashlib.sha256((folder/name).read_bytes()).hexdigest() != info["sha256"][name]:
-                            raise ValueError(f"Stale {code} dependency: {name}")
-            headings = CHAPTER.findall(source.decode("utf-8"))
-            if not headings or [int(n) for n, _ in headings] != list(range(1, len(headings)+1)):
-                raise ValueError(f"Check the chapter sequence in {code}")
-            result.append(dict(module=code, title=row["title"], short=row["title"],
-                               length=records[code], target=int(row["pages"]),
-                               proofs=int(count[1]), chapters=[title for _, title in headings]))
+        topics = {row["code"]: row for row in csv.DictReader(stream)}
+    for code, row in topics.items():
+        if code not in records:
+            continue
+        if not re.fullmatch(r"[A-Z][1-9][0-9]*", code):
+            raise ValueError(f"Invalid research code {code}")
+        result.append(read_edition(directory / code, code, code, row["title"],
+                                   records[code], int(row["pages"])))
+    for module, (folder, code, title) in COMPANIONS.items():
+        topic = topics.get(code)
+        target = int(topic["pages"]) if topic else None
+        book = read_edition(directory / folder, module, code, title, None, target)
+        book["companion"] = True
+        book["subject"] = topic["title"] if topic else ""
+        result.append(book)
     return result
 
 
+def read_edition(folder, module, code, title, pages, target):
+    """A companion shares the file stem of its topic, but has its own Verso module."""
+    manifest = folder / "edition.json"
+    info = json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else None
+    if pages is None:
+        if not info:
+            raise ValueError(f"Missing research metadata for {module}")
+        pages = info["pdf_pages"]
+    source = (folder / f"{code}.lean").read_bytes()
+    audit = (folder / "axioms.txt").read_text(encoding="utf-8")
+    count = re.search(r"Checked declarations: (\d+)", audit)
+    if (not count or not int(count[1]) or hashlib.sha256(source).hexdigest() not in audit
+            or not (folder / "proofs.md").is_file()):
+        raise ValueError(f"Missing or stale research proof record for {code}")
+    with (folder / f"{code}.pdf").open("rb") as pdf:
+        if pdf.read(5) != b"%PDF-" or pages < 1:
+            raise ValueError(f"Invalid PDF for {code}")
+    with ZipFile(folder / f"{code}.epub") as epub:
+        if epub.testzip() or epub.read("mimetype") != b"application/epub+zip":
+            raise ValueError(f"Invalid EPUB for {code}")
+    if info is not None:
+        if (info["code"] != code or info["status"] != "draft" or info["pdf_pages"] != pages
+                or info["target_pdf_pages"] != target):
+            raise ValueError(f"Stale research metadata for {code}")
+        for suffix in ("html", "lean", "epub", "pdf"):
+            name = f"{code}.{suffix}"
+            if hashlib.sha256((folder / name).read_bytes()).hexdigest() != info["sha256"][name]:
+                raise ValueError(f"Stale research edition: {name}")
+        if code in {"F18", "F21"}:
+            extra = ("reading.md", "studies.md") if code == "F18" else ("seminar.md", "scope.tsv", "EXERCISES.md")
+            for name in (*extra, "guide.tsv", "glossary.tsv", "layout.tex",
+                         "figures.py", "publish.py", "check.py", "examples.py",
+                         "registry.json", "axioms.txt"):
+                if hashlib.sha256((folder/name).read_bytes()).hexdigest() != info["sha256"][name]:
+                    raise ValueError(f"Stale {code} dependency: {name}")
+    headings = CHAPTER.findall(source.decode("utf-8"))
+    if not headings or [int(n) for n, _ in headings] != list(range(1, len(headings)+1)):
+        raise ValueError(f"Check the chapter sequence in {code}")
+    if module in COMPANIONS and (info["chapters"] != len(headings)
+            or info.get("checked_declarations", info.get("lean_theorems")) != int(count[1])):
+        raise ValueError(f"Stale companion totals for {module}")
+    return dict(module=module, code=code, folder=folder.name, title=title, short=title,
+                length=pages, target=target, proofs=int(count[1]),
+                chapters=[name for _, name in headings])
+
+
 def editions(book, base):
-    code = book["module"]
-    guide = f"{base}research/{code.lower()}/"
+    code = book["code"]
+    guide = f"{base}research/{book['folder'].lower()}/"
     root = base.removesuffix("read/") if base.endswith("/read/") else base + "../"
     return {"Read": guide, "PDF": f"{guide}{code}.pdf",
-            "EPUB": f"{guide}{code}.epub", "Verso": f"{root}MathBooks/Research/{code}/"}
+            "EPUB": f"{guide}{code}.epub", "Verso": f"{root}MathBooks/Research/{book['module']}/"}
 
 
 @contextmanager
@@ -124,7 +148,7 @@ def verso_sources(root):
     generated = {}
     imports, entries, titles = [], [], []
     modules = [(f"MathBooks.Research.{b['module']}", b["title"]+" · Draft",
-                root / FOLDER / b["module"] / (b["module"]+".lean")) for b in books]
+                root / FOLDER / b["folder"] / (b["code"]+".lean")) for b in books]
     import school_editions
     modules.extend(school_editions.modules(root))
     # Keep the canonical historical text beside its witnesses and print edition.
@@ -227,7 +251,7 @@ def mathml_chapters(standalone, manuscript):
 
 def proof_directory(source, book):
     """Show the detailed proof map produced by research_finite on book pages."""
-    code = book["module"]
+    code = book["code"]
     index = source / "proofs.md"
     if not index.is_file():
         return ""
@@ -251,7 +275,7 @@ def proof_directory(source, book):
             raise ValueError(f"Stale proof link for {code}.{name}")
         items.append((name, f'<li><a href="{code}.html#d{i}"><code>{escape(name)}</code></a>'
                       f'<a href="{code}.pdf#page={page}">PDF p. {page}</a>'
-                      f'<a href="{SOURCE}{code}/{code}.lean#L{line}">Lean ↗</a></li>'))
+                      f'<a href="{SOURCE}{book["folder"]}/{code}.lean#L{line}">Lean ↗</a></li>'))
     if len(items) != book["proofs"]:
         raise ValueError(f"Missing proofs in {code}")
     rows = "".join(row for _, row in sorted(items, key=lambda x: x[0].casefold()))
@@ -262,15 +286,18 @@ def proof_directory(source, book):
 def stage(root, out, books):
     from library import LinkCheck, edition_link, jacket, page, research_cards, write
     from reader_art import cover
+    guides = []
     for i, book in enumerate(books):
-        code = book["module"]
-        source = root / FOLDER / code
-        dest = out / "read/research" / code.lower()
+        module, code = book["module"], book["code"]
+        source = root / FOLDER / book["folder"]
+        guide = editions(book, "")["Read"]
+        dest = out / "read" / guide
+        guides.append(dest / "index.html")
         title = escape(book["title"])
-        origin = out / "MathBooks/Research" / code / "index.html"
+        origin = out / "MathBooks/Research" / module / "index.html"
         if not origin.is_file():
-            raise FileNotFoundError(f"Missing native Verso edition for {code}")
-        edition_link(origin, f"read/research/{code.lower()}/", "Read the working edition by chapter")
+            raise FileNotFoundError(f"Missing native Verso edition for {module}")
+        edition_link(origin, "read/" + guide, "Read the working edition by chapter")
         write(dest / "cover.svg", cover(book, i+1))
         for suffix in ("epub", "lean", "pdf"):
             name = f"{code}.{suffix}"
@@ -281,15 +308,27 @@ def stage(root, out, books):
             shutil.copyfile(standalone, dest / standalone.name)
             LinkCheck(dest / standalone.name)
         manuscript = (source / (code+".lean")).read_text(encoding="utf-8")
-        intro, *chapters = (mathml_chapters(standalone, manuscript) if code in MATHML_BOOKS
+        intro, *chapters = (mathml_chapters(standalone, manuscript) if module in MATHML_BOOKS
                             else paragraphs(manuscript))
-        if code in COMPANIONS:
-            directory, subtitle = COMPANIONS[code]
-            intro += f'<p>Companion manuscript: <a href="{SOURCE.replace("/blob/", "/tree/")}{directory}/">{escape(subtitle)}</a></p>'
+        if module == "ATG":
+            # The illustrated edition numbers each figure by its chapter.
+            art = standalone.read_text(encoding="utf-8")
+            for svg, number in re.findall(r'(<svg\b.*?</svg>)<p><strong>Figure (\d+) ·', art, re.S):
+                marker = f"<p><strong>Figure {number} ·"
+                j = int(number) - 1
+                if chapters[j].count(marker) != 1:
+                    raise ValueError(f"Missing ATG caption for figure {number}")
+                chapters[j] = chapters[j].replace(marker, svg + marker)
+        related = ""
+        for other in books:
+            if other["code"] == code and other["module"] != module:
+                label = "Companion" if other.get("companion") else "Main volume"
+                href = editions(other, "../../")["Read"]
+                related += f'<p class="links">{label} · <a href="{href}">{escape(other["title"])}</a></p>'
         names = book["chapters"]
         if len(chapters) != len(names) or not all(chapters):
             raise ValueError(f"Missing chapter body in {code}")
-        note = escape(QUESTIONS.get(code, "Open the introduction for the starting problem and notation."))
+        note = escape(QUESTIONS.get(module, "Open the introduction for the starting problem and notation."))
         if code == "F15":
             note = "Read all 33 Lean laboratories here. The PDF and EPUB also include the historical readings and essays."
         if code == "F16":
@@ -314,25 +353,31 @@ def stage(root, out, books):
             if code == "F22" and standalone.is_file():
                 anchor = f"#ch{chapter}" if chapter else ""
                 study = f'<a href="{targets["Read"]}F22.html{anchor}">Illustrated reader</a>'
+            if book.get("companion"):
+                anchor = f"#part{chapter}" if code == "ATG" and chapter else section
+                study = f'<a href="{targets["Read"]}{code}.html{anchor}">Illustrated reader</a>'
             return (f'<a href="{targets["PDF"]}">PDF</a>'
                     f'<a href="{targets["EPUB"]}" download>EPUB</a>'
                     f'<a href="{targets["Verso"]}">Verso</a>'
                     f'<a href="{targets["Read"]}{code}.lean" download>Lean 4 source</a>'
-                    f'<a href="{SOURCE}{code}/proofs.md">Proof index ↗</a>{study}')
+                    f'<a href="{SOURCE}{book["folder"]}/proofs.md">Proof index ↗</a>{study}')
 
         def trail(prefix):
-            return (f'<nav class="crumbs" aria-label="Breadcrumb">'
+            return (f'<nav class="crumbs research-trail" aria-label="Breadcrumb">'
                     f'<a href="{prefix}?level=research">Research</a>'
-                    f'<a href="{prefix}research/{code.lower()}/">{code}</a></nav>')
+                    f'<a href="{prefix}{guide}">{code}</a></nav>')
 
         heading = "Laboratories" if code == "F15" else "Chapters"
-        stats = f'{len(names)} {heading.lower()} · {book["length"]} of {book["target"]} pages · {book["proofs"]} checked declarations'
-        body = f'''<div class="book-info" data-book="{code}">
+        pages = f'{book["length"]} of {book["target"]}' if book["target"] else str(book["length"])
+        stats = f'{len(names)} {heading.lower()} · {pages} pages · {book["proofs"]} checked declarations'
+        kind = "Companion draft" if book.get("companion") else "Working draft"
+        body = f'''<div class="book-info" data-book="{module}">
 <div class="large">{jacket(book)}</div><div class="book-main">
-<div class="byline">Research · {code} · Working draft</div>
+<div class="byline">Research · {code} · {kind}</div>
 <h1>{title}</h1><p class="count">{stats}</p><p class="blurb">{note}</p>
 <div class="links actions"><a class="primary" href="1/">Start reading →</a></div>
 <nav class="links references" aria-label="Editions">{formats("../../")}</nav>
+{related}
 <details class="preface"><summary>Introduction and notation</summary><div class="prose">{intro}</div></details>
 {proof_directory(source, book)}
 <h2>{heading}</h2>{toc()}</div></div>'''
@@ -345,21 +390,25 @@ def stage(root, out, books):
             heading = "Laboratory" if code == "F15" else "Chapter"
             body = f'''<div class="chapter-layout"><aside><a class="book-name" href="../">{title}</a>
 <details class="toc" open><summary>Contents</summary><nav aria-label="Chapters">{toc(j)}</nav></details></aside>
-<article data-book="{code}" data-number="{j}">
+<article data-book="{module}" data-number="{j}">
 <div class="byline">Research draft · {heading} {j} of {len(names)}</div>
 <h1>{escape(name)}</h1><nav class="links chapter-tools" aria-label="Editions">{formats("../../../", j)}</nav>
 <div class="prose">{fragment}</div><nav class="pager">{prev}{nxt}</nav></article></div>'''
             write(dest / str(j) / "index.html", page(name, stats, body, "reading", trail("../../../"), 3,
                                                      math='class="math ' in fragment))
-        for path in [dest / "index.html", *(dest / str(j) / "index.html" for j in range(1, len(names)+1))]:
-            LinkCheck(path)
+        for j in range(1, len(names)+1):
+            LinkCheck(dest / str(j) / "index.html")
 
+    # A primary volume can link to a companion staged later in the build.
+    for path in guides:
+        LinkCheck(path)
     index = out / "read/research/index.html"
     body = f'''<div class="shelf-heading"><div>
 <h1>Research drafts</h1>
-<p>{len(books)} working editions · Page counts show current length and target.</p>
+<p>{len(books)} working editions · Page counts show current length and target where applicable.</p>
 <nav class="catalogue-links" aria-label="Research navigation">
 <a href="../?level=research">Search books and chapters</a>
+<a href="../?level=research&amp;q=companion">Research companions</a>
 <a href="../curriculum/?level=research">All research topics</a></nav></div></div>
 <ul class="shelf">{"".join(research_cards(books, "../"))}</ul>'''
     write(index, page("Research drafts", "Working editions from the research mathematics catalogue.",

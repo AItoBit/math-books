@@ -223,8 +223,9 @@ def render(root, books, slug, base="../"):
     data["research"] = {}
     for book in research_reader.catalogue(root):
         links = research_reader.editions(book, base)
-        data["research"][book["module"]] = dict(title=book["title"], href=links["Read"],
-                                                 editions=links, pages=book["length"], target=book["target"])
+        data["research"][book["module"]] = dict(
+            code=book["code"], title=book["title"], href=links["Read"], editions=links,
+            pages=book["length"], target=book["target"], companion=book.get("companion", False))
     site_root = base.removesuffix("read/") if base.endswith("/read/") else base + "../"
     import school_editions
     school_editions.add_links(root, data, site_root)

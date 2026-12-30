@@ -114,13 +114,19 @@ class ResearchTests(unittest.TestCase):
             self.assertIn('href="research/"', home)
             shelf = (out / "read/research/index.html").read_text()
             self.assertEqual(re.findall(r'data-book="([^"]+)"', shelf), codes)
+            self.assertIn('href="?level=research&amp;q=companion"', home)
+            self.assertNotIn("None pages", home + shelf)
+            for primary, companion in (("c26", "c26-sketches"), ("x13", "x13-learning-theory")):
+                for src, dst in ((primary, companion), (companion, primary)):
+                    guide = (out / "read/research" / src / "index.html").read_text()
+                    self.assertIn(f'href="../../research/{dst}/"', guide)
             for book in self.books:
-                code = book["module"]
-                guide = out / "read/research" / code.lower()
+                code = book["code"]
+                guide = out / "read/research" / book["folder"].lower()
                 ElementTree.parse(guide / "cover.svg")
                 for ext in ("pdf", "epub", "lean"):
                     name = f"{code}.{ext}"
-                    self.assertEqual((guide / name).read_bytes(), (ROOT / research.FOLDER / code / name).read_bytes())
+                    self.assertEqual((guide / name).read_bytes(), (ROOT / research.FOLDER / book["folder"] / name).read_bytes())
                 full = (guide / f"{code}.lean").read_text()
                 if code in "N21 P16 P18 P17 C30 C27 C35 N35 C34".split():
                     guide_html = (guide / "index.html").read_text(encoding="utf-8")
@@ -136,6 +142,19 @@ class ResearchTests(unittest.TestCase):
                                                    key=str.casefold))
                 expected = [s.strip("\n") for s in re.split(r"/-!.*?-/", full, flags=re.S) if s.strip()]
                 pages = [guide] + [guide / str(i+1) for i in range(len(book["chapters"]))]
+                if book.get("companion"):
+                    standalone = (guide / f"{code}.html").read_text(encoding="utf-8")
+                    for j, page in enumerate(pages):
+                        rendered = (page / "index.html").read_text(encoding="utf-8")
+                        self.assertIn(f'data-book="{book["module"]}"', rendered)
+                        self.assertIn(f'/{book["folder"]}/proofs.md"', rendered)
+                        if j:
+                            anchor = ("part" if code == "ATG" else "r") + str(j)
+                            self.assertIn(f'/{code}.html#{anchor}"', rendered)
+                            self.assertIn(f'id="{anchor}"', standalone)
+                    if code == "ATG":
+                        self.assertEqual(sum((page / "index.html").read_text().count('<svg xmlns=')
+                                             for page in pages), 19)
                 listings = [html.unescape(raw) for page in pages
                             for raw in re.findall(r'<pre><code>(.*?)</code></pre>', (page / "index.html").read_text(), re.S)]
                 self.assertEqual(expected, listings, code)
@@ -149,12 +168,24 @@ class ResearchTests(unittest.TestCase):
                     if equations:
                         self.assertIn("katex/math.js", rendered)
                     found.extend((mode, html.unescape(tex)) for mode, tex in equations)
-                if code in research.MATHML_BOOKS:
+                if book["module"] in research.MATHML_BOOKS:
                     math_count = sum(page.joinpath("index.html").read_text(encoding="utf-8").count("<math ")
                                      for page in pages)
                     self.assertEqual(math_count, len(expected_math), code)
                 else:
                     self.assertEqual(found, expected_math, code)
+
+    def test_distinct_companion_editions(self):
+        editions = [research.editions(b, "") for b in self.books]
+        for label in ("Read", "PDF", "EPUB", "Verso"):
+            self.assertEqual(len({entry[label] for entry in editions}), len(self.books), label)
+        companions = {b["folder"]: b for b in self.books if b.get("companion")}
+        self.assertTrue({"ATG", "C26-sketches", "X13-learning-theory"} <= companions.keys())
+        self.assertIsNone(companions["ATG"]["target"])
+        for folder in ("C26-sketches", "X13-learning-theory"):
+            book = companions[folder]
+            self.assertEqual(book["code"], folder.split("-")[0])
+            self.assertNotEqual(book["module"], book["code"])
 
     def test_math_stays_separate_from_prose_and_lean(self):
         source = "/-!\n# 1. Test\n\n**Bound.** $\x60x < y\x60\n\n$$\x60a**b**c\x60\n-/"
@@ -194,7 +225,7 @@ class ResearchTests(unittest.TestCase):
                         self.assertIn(module, config["modules"])
                         self.assertEqual(config["order_children"]["MathBooks"].count(module), 1)
                         self.assertEqual((root / "MathBooks/Research" / f"{code}.lean").read_bytes(),
-                                         (root / research.FOLDER / code / f"{code}.lean").read_bytes())
+                                         (root / research.FOLDER / book["folder"] / (book["code"]+".lean")).read_bytes())
                     raise RuntimeError("interrupted")
             self.assertEqual(before, snapshot())
 

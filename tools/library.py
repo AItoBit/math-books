@@ -162,17 +162,20 @@ def staged_graduate_editions(out):
 def research_cards(research, base=""):
     cards = []
     for book in research:
-        code = book["module"]
+        code = book["code"]
         urls = research_reader.editions(book, base)
         to = urls["Read"]
         title = escape(book["title"])
+        kind = "Companion draft" if book.get("companion") else "Draft"
+        pages = f"{book['length']} / {book['target']}" if book["target"] else str(book["length"])
+        aliases = escape("companion " + book["subject"]) if book.get("companion") else ""
         results = "".join(f'<li><a href="{to}{i}/">{i}. {escape(name)}</a></li>'
                           for i, name in enumerate(book["chapters"], 1))
-        cards.append(f'''<li class="volume" data-year="research" data-book="{code}">
+        cards.append(f'''<li class="volume" data-year="research" data-book="{book['module']}" data-code="{code}" data-aliases="{aliases}">
 <a class="front" href="{to}" aria-hidden="true" tabindex="-1">{jacket(book, to)}</a>
-<div class="byline">Research <span>·</span> {code} <span>·</span> Draft</div>
+<div class="byline">Research <span>·</span> {code} <span>·</span> {kind}</div>
 <h2><a href="{to}">{title}</a></h2>
-<p class="count">{book['length']} / {book['target']} pages · {book['proofs']} checks</p>
+<p class="count">{pages} pages · {book['proofs']} checks</p>
 <div class="links"><a class="read" href="{to}">Read{ARROW}</a>
 <a href="{urls['PDF']}">PDF</a><a href="{urls['EPUB']}" download>EPUB</a>
 <a href="{urls['Verso']}">Verso</a></div>
@@ -238,6 +241,7 @@ def shelf(books, graduate, research=(), elementary=""):
 {'<a href="#graduate">Graduate books</a>' if graduate else ''}
 <a href="curriculum/">Subjects and reading paths</a>
 <a href="research/">Research drafts</a>
+{'<a href="?level=research&amp;q=companion">Research companions</a>' if any(b.get("companion") for b in research) else ''}
 <a href="{REPO}/tree/main/library">Book folders ↗</a></nav></div>
 <a id="resume" hidden>Continue reading</a></div>
 <div class="filters" hidden>

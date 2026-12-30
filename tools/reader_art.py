@@ -265,6 +265,33 @@ def illustration(module, research=False):
             for point in points:
                 dot(point, 7, FOIL if i%2 == 0 else CREAM)
             last = points
+    elif module == "ATG":
+        # A triangular network of stations, with its three boundary edges in gold.
+        vertices = [polar(2*pi*j/3-pi/2, 164, 200, 185) for j in range(3)]
+        for i, a in enumerate(vertices):
+            b, c = vertices[i-1], vertices[(i+1) % 3]
+            for j in range(1, 10):
+                t = j/10
+                line([(a[0]+t*(p[0]-a[0]), a[1]+t*(p[1]-a[1])) for p in (b, c)],
+                     width=1.6, opacity=.72)
+        line(vertices + vertices[:1], FOIL, 3)
+        for point in vertices:
+            dot(point, 8)
+    elif module == "C26Sketches":
+        for j in range(13):
+            angle = pi*j/13
+            curve(lambda t: (200+146*cos(2*pi*t)*cos(angle)-46*sin(2*pi*t)*sin(angle),
+                             160+146*cos(2*pi*t)*sin(angle)+46*sin(2*pi*t)*cos(angle)),
+                  color=FOIL if j == 10 else CREAM, width=3 if j == 10 else 1.5)
+        line([polar(-3*pi/13, r) for r in (-163, 163)], FOIL, 2.5)
+        dot((200, 160), 6)
+    elif module == "X13LearningTheory":
+        # Compare the same six vertices joined as a cycle and as two triangles.
+        for radius, color, step in ((143, CREAM, 1), (102, FOIL, 2)):
+            points = [polar(pi*i/3-pi/2, radius) for i in range(6)]
+            for i, point in enumerate(points):
+                line([point, points[i-step]], color, 3)
+                dot(point, 8, color)
     elif research:
         lobes = rng.randint(3, 8)
         for i in range(10):
@@ -279,7 +306,7 @@ def cover(book, position):
     """Make a standalone, resizable front cover for both HTML and EPUB."""
     title = book["short"]
     research = "target" in book
-    badge = escape(book["module"]) if research else f"{position:02}"
+    badge = escape(book.get("code", book["module"])) if research else f"{position:02}"
     caption = "RESEARCH   /   WORKING DRAFT" if research else f"YEAR {book['year']}   /   SEMESTER {book['semester']}"
     color = "#" + COLORS[(position-1) % len(COLORS)]
     lines = []

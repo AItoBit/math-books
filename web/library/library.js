@@ -99,8 +99,8 @@
     for (const card of cards) {
       card.hidden = !!year && card.dataset.year !== year;
       if (card.hidden) continue;
-      const title = normal(card.querySelector("h2").textContent);
-      const code = normal(card.dataset.book);
+      const title = normal(card.querySelector("h2").textContent + " " + (card.dataset.aliases || ""));
+      const code = normal(card.dataset.code || card.dataset.book);
       const terms = words.filter(word => word !== code && !title.includes(word));
       const matches = card.querySelector(".matches");
       let hits = 0;

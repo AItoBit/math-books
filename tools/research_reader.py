@@ -173,7 +173,7 @@ def paragraphs(source):
 
     def equation(match):
         kind = "display" if match[1] == "$$" else "inline"
-        return f'<code class="math {kind}">{escape(match[2])}</code>'
+        return f'<code class="math {kind}">{escape(match[2].strip())}</code>'
 
     def prose(text):
         # Keep TeX separate so that multiplication and brackets cannot be

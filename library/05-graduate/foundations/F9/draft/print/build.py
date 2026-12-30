@@ -157,6 +157,11 @@ for (const pre of document.querySelectorAll('pre')) {
 }
 </script></body></html>
 """
+    if preview:
+        public = "https://aitobit.github.io/math-books/"
+        html = html.replace('href="../../read/"', f'href="{public}read/"')
+        html = html.replace('href="../../MathBooks/Forcing/">Verso</a>',
+                            f'href="{public}MathBooks/Forcing/">Verso through Chapter 8</a>')
     (OUT / "index.html").write_text(html, encoding="utf-8")
     with tempfile.TemporaryDirectory() as temp:
         css = Path(temp) / "reader.css"
@@ -248,7 +253,7 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
                          "Chapter 8 proves atomic truth. Chapter 9 treats formulas. Chapter 10 tests axioms."))
     index, pages = [], []
     prev = ""
-    breaks = {"4.1", "5.19", "7.1", "8.12", "9.1", "9.25", "10.1", "10.23"}
+    breaks = {"4.1", "5.19", "7.1", "8.12", "9.1", "9.25", "10.1", "10.23", "10.44"}
     first = 3 + sum(d["number"] in breaks for d in items)
     for n, d in enumerate(items, first):
         if d["number"] in breaks:
@@ -465,10 +470,15 @@ def preview_chapters():
         raise ValueError("Unexpected proof dependency")
     rows = inventory(units, names, preview=True)
     checks = "".join(f"#print axioms MathBooks.Forcing.{name}\n" for name in names)
+    (OUT / "Forcing.lean").write_text(combined, encoding="utf-8")
     (OUT / "Check.lean").write_text(combined + "\n" + checks, encoding="utf-8")
     digital(units, preview=True)
     pages = typeset(units, preview=True)
     check_links(units)
+    html = (OUT / "index.html").read_text(encoding="utf-8")
+    for href in re.findall(r'href="([^"]+)"', html):
+        if not href.startswith(("#", "https://")) and not (OUT / href).is_file():
+            raise ValueError(f"Missing preview download {href}")
     print(f"Preview only. {pages} pages, {len(units)} sections, {len(rows)} ledger entries, "
           f"{len(names)} declaration names. No Lean verification is implied.")
 

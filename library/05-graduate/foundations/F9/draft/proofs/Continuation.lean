@@ -3719,4 +3719,609 @@ theorem forced_power (L : I → NameTree P)
   intro B gen good _
   exact (power_read _ _).mpr (domain_powers L gen.1 good closed build)
 
+/-!
+### 10.44  A name for each number
+
+Suppose we can name zero. Whenever we have named x, suppose
+we can also name its successor, the set obtained by adding x
+itself to its members. Starting with the empty set and
+performing this operation any prescribed finite number of
+times gives the *finite ordinals*. Write F(n) for the result
+after n steps. Does this already give an object satisfying
+infinity in the value domain?
+
+The question distinguishes two uses of a natural number.
+The index n belongs to our language of construction. The
+object F(n) is a set. Our first goal is to determine every
+member of that set without using any theory of infinite
+ordinals.
+
+By the definition of insertion, F(n) is a member of its
+successor. This also distinguishes the two sets. If they
+were equal, replacing the successor by F(n) in this
+membership statement would contradict irreflexivity of
+membership. This proves growth between neighbors. Comparing
+distant stages will require more information.
+-/
+
+def finiteOrd : Nat → ZFSet.{0}
+  | 0 => ∅
+  | n + 1 => insert (finiteOrd n) (finiteOrd n)
+
+theorem finiteOrd_step (n : Nat) :
+    finiteOrd n ∈ finiteOrd (n + 1) ∧
+      finiteOrd n ≠ finiteOrd (n + 1) := by
+  have h : finiteOrd n ∈ finiteOrd (n + 1) :=
+    ZFSet.mem_insert _ _
+  refine ⟨h, fun e => ?_⟩
+  rw [← e] at h
+  exact ZFSet.mem_irrefl _ h
+
+/-!
+### 10.45  The contents of a finite stage
+
+**Proposition.** A set x belongs to F(n) precisely when x is
+F(k) for some k strictly below n.
+
+**Proof.** Induct on the stage. At zero, membership in the
+empty set and the existence of an earlier natural number
+are both impossible. For the successor, insertion allows two
+cases. Equality to F(n) supplies index n. Membership in F(n)
+supplies an earlier index by induction, still below the new
+bound.
+
+Conversely, an index strictly below the successor of n is
+at most n. In case of strict inequality the induction
+hypothesis gives membership in the old set, which persists
+under insertion. Equality gives exactly the added point.
+The orientation of equality in the witness is from F(k)
+to x. The test for insertion reads it in reverse.
+-/
+
+theorem finiteOrd_mem (x : ZFSet.{0}) (n : Nat) :
+    x ∈ finiteOrd n ↔ ∃ k < n, finiteOrd k = x := by
+  induction n with
+  | zero =>
+    exact ⟨fun h => False.elim (ZFSet.notMem_empty _ h),
+      fun ⟨k, hk, _⟩ => False.elim (Nat.not_lt_zero k hk)⟩
+  | succ n ih =>
+    rw [finiteOrd, ZFSet.mem_insert_iff, ih]
+    constructor
+    · rintro (e | ⟨k, hk, e⟩)
+      · exact ⟨n, Nat.lt_succ_self _, e.symm⟩
+      · exact ⟨k, Nat.lt_succ_of_lt hk, e⟩
+    · rintro ⟨k, hk, e⟩
+      rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hk) with h | rfl
+      · exact Or.inr ⟨k, h, e⟩
+      · exact Or.inl e.symm
+
+/-!
+### 10.46  Exercise. Recover the order
+
+**Problem.** Prove that F is injective and that membership
+of F(i) in F(j) is equivalent to strict inequality of indices.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Use irreflexivity before trying to
+identify the witness in Section 10.45.
+
+**Strategy.** Split a proposed equality by trichotomy of
+the indices. Then return to the membership test.
+
+**Solution.** If i is smaller, F(i) belongs to F(j) by
+Section 10.45. Equality gives self-membership of F(j).
+If j is smaller the reversed membership gives the same
+contradiction. Thus the indices coincide. Now membership
+supplies a k below j with F(k) equal to F(i), so injectivity
+gives k equal to i. Conversely i itself is a witness when
+i is smaller than j.
+-/
+
+theorem finiteOrd_injective : Function.Injective finiteOrd := by
+  intro i j e
+  rcases Nat.lt_trichotomy i j with h | h | h
+  · have u := (finiteOrd_mem (finiteOrd i) j).mpr ⟨i, h, rfl⟩
+    rw [e] at u
+    exact False.elim (ZFSet.mem_irrefl _ u)
+  · exact h
+  · have u := (finiteOrd_mem (finiteOrd j) i).mpr ⟨j, h, rfl⟩
+    rw [e] at u
+    exact False.elim (ZFSet.mem_irrefl _ u)
+
+theorem finiteOrd_order (i j : Nat) :
+    finiteOrd i ∈ finiteOrd j ↔ i < j := by
+  rw [finiteOrd_mem]
+  constructor
+  · rintro ⟨k, h, e⟩
+    rwa [← finiteOrd_injective e]
+  · exact fun h => ⟨i, h, rfl⟩
+
+/-!
+### 10.47  A transitive domain made of numbers
+
+Take as domain just the range of F. It is transitive.
+Indeed, write an object in the range as F(n). Each member
+is F(k) for an earlier k by Section 10.45 and so is in the
+range again. This supplies every finite stage without
+adding anything beyond them.
+
+Is this example relevant to names? Fix an active label b
+and consider the range of the function sending n to the
+check name of F(n) at b. Every object in its value domain
+comes from one of those names. Section 7.3 evaluates the
+name to F(n), which proves one inclusion. For the other,
+a witness n for membership in the range of F gives the
+required name at that same index.
+
+These are two different transitivity questions. We have
+proved transitivity for the sets obtained by evaluation.
+This calculation makes no closure claim about the chosen
+presentations of the check names.
+-/
+
+def finitePart : Domain := Set.range finiteOrd
+
+theorem finitePart_transitive : TransitiveDomain finitePart := by
+  rintro _ ⟨n, rfl⟩ y hy
+  obtain ⟨k, _, e⟩ := (finiteOrd_mem y n).mp hy
+  exact ⟨k, e⟩
+
+theorem finitePart_values {B : X → Prop} {b : X} (hb : B b) :
+    valueDomain B (Set.range fun n => checkName b (finiteOrd n)) =
+      finitePart := by
+  ext z
+  constructor
+  · rintro ⟨_, ⟨n, rfl⟩, rfl⟩
+    exact ⟨n, (check_eval hb _).symm⟩
+  · rintro ⟨n, rfl⟩
+    exact ⟨_, ⟨n, rfl⟩, check_eval hb _⟩
+
+/-!
+### 10.48  Exercise. Every stage and no witness
+
+**Problem.** Call a set *inductive* if it contains the empty
+set and, with each member z, also contains the result of
+inserting z into itself. Show that every inductive set
+contains every finite ordinal. Deduce that the domain of
+Section 10.47 has no inductive object.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Distinguish being in the domain from
+being a member of an object in that domain.
+
+**Strategy.** Induct on an external index. If a candidate
+is F(n), specialize the resulting statement at n itself.
+
+**Solution.** Stage zero belongs to the candidate by its
+first property. Given membership of a stage, the second
+property gives membership of its successor. Thus F(n)
+belongs to any inductive set, for each n. If the set itself
+were F(n), it would belong to itself, which is impossible.
+The domain contains every stage individually, yet none of
+its objects can serve as the required collection.
+-/
+
+def InductiveObject (x : ZFSet.{0}) : Prop :=
+  ∅ ∈ x ∧ ∀ z ∈ x, insert z z ∈ x
+
+theorem contains_ordinals (h : InductiveObject x) (n : Nat) :
+    finiteOrd n ∈ x := by
+  induction n with
+  | zero => exact h.1
+  | succ n ih => exact h.2 _ ih
+
+theorem finitePart_fails : ¬ ∃ x ∈ finitePart, InductiveObject x := by
+  rintro ⟨_, ⟨n, rfl⟩, h⟩
+  exact ZFSet.mem_irrefl _ (contains_ordinals h n)
+
+/-!
+### 10.49  One root for all stages
+
+The previous construction supplied a family from outside
+the domain. To turn the family into one object, add a new
+root with one slot for each natural number. Its child at n
+is the check name of F(n), and each edge has the same
+label b as the child presentation. Call the resulting name
+the collector at b.
+
+**Membership test.** If b is selected, the members of the
+collector's value are exactly the objects of the finite
+domain. To see the forward inclusion, a membership witness
+chooses an index n and identifies the observed object with
+the value of the child. Check evaluation at b identifies
+that value with F(n).
+
+For the converse, begin with a witness n for the given
+finite ordinal. Use n as the slot, selection of b as the
+edge test and check evaluation followed by the witnessing
+equality as the value test. At this stage we need only
+one selected label. We have not assumed that the ambient
+family of names contains this new tree.
+-/
+
+noncomputable def collectOrd (b : X) : NameTree X :=
+  guarded (fun _ : Nat => b) (fun n => checkName b (finiteOrd n))
+
+theorem collectOrd_mem {B : X → Prop} {b : X} (hb : B b)
+    (z : ZFSet.{0}) : z ∈ value B (collectOrd b) ↔ z ∈ finitePart := by
+  rw [value_mem]
+  constructor
+  · rintro ⟨n, _, e⟩
+    change Nat at n
+    change value B (checkName b (finiteOrd n)) = z at e
+    rw [check_eval hb] at e
+    exact ⟨n, e⟩
+  · rintro ⟨n, e⟩
+    exact ⟨n, hb, (check_eval hb (finiteOrd n)).trans e⟩
+
+/-!
+### 10.50  The least inductive object
+
+**Theorem.** Under an active label the collector evaluates
+to an inductive set contained in every inductive set.
+
+**Proof.** The empty set occurs at slot zero by
+Section 10.49. For a member z, that same test writes z
+as F(n). The successor of z occurs at slot n plus one.
+These two observations give the two clauses of
+inductiveness. Only the existence of a slot matters.
+Its uniqueness is unnecessary for this argument.
+
+Now let x be an arbitrary inductive set. A member of
+the value has a finite index n. By the induction of
+Section 10.48, F(n) lies in x. This proves containment
+for every choice of x.
+
+Notice how the two inductions have been separated.
+Selection of the next slot proves closure of one
+particular set. Induction on an index proves that any
+competitor must include the element at that slot.
+-/
+
+theorem collectOrd_inductive {B : X → Prop} {b : X} (hb : B b) :
+    InductiveObject (value B (collectOrd b)) := by
+  refine ⟨(collectOrd_mem hb _).mpr ⟨0, rfl⟩, ?_⟩
+  intro z hz
+  obtain ⟨n, rfl⟩ := (collectOrd_mem hb z).mp hz
+  exact (collectOrd_mem hb _).mpr ⟨n + 1, rfl⟩
+
+theorem collectOrd_least {B : X → Prop} {b : X} (hb : B b)
+    (h : InductiveObject x) : value B (collectOrd b) ⊆ x := by
+  rw [ZFSet.subset_def]
+  intro z hz
+  obtain ⟨n, rfl⟩ := (collectOrd_mem hb z).mp hz
+  exact contains_ordinals h n
+
+/-!
+### 10.51  Exercise. The common label fails
+
+**Problem.** Evaluate the collector when its common label
+is rejected. Determine precisely when its value
+is inductive for an arbitrary selector.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Look at the first edge, before
+attempting to evaluate any check name.
+
+**Strategy.** Prove emptiness by extensionality. For the
+reverse implication about selection, use only the zero
+clause of inductiveness.
+
+**Solution.** Any purported member of the value supplies
+a selected slot. Its label must be b, contradicting
+rejection. Conversely, membership in the empty set is
+impossible. The two sets therefore have the same members.
+If the value is inductive, the empty set belongs to it,
+so the corresponding slot exhibits selection of b.
+When b is selected, Section 10.50 already proves
+inductiveness. No assumption about directedness enters
+either implication.
+-/
+
+theorem collectOrd_off {B : X → Prop} {b : X} (hb : ¬ B b) :
+    value B (collectOrd b) = ∅ := by
+  apply ZFSet.ext
+  intro z
+  rw [value_mem]
+  exact ⟨fun ⟨_, h, _⟩ => False.elim (hb h),
+    fun h => False.elim (ZFSet.notMem_empty _ h)⟩
+
+theorem collectOrd_iff {B : X → Prop} {b : X} :
+    InductiveObject (value B (collectOrd b)) ↔ B b := by
+  refine ⟨?_, fun hb => collectOrd_inductive hb⟩
+  intro h
+  obtain ⟨_, hb, _⟩ := (value_mem B _ _).mp h.1
+  exact hb
+
+/-!
+### 10.52  Recognizing a successor from inside
+
+To express infinity in the language of Chapter 9, we
+must replace insertion by membership and equality. For
+x and y in M, test every z in M. Ask whether membership
+in y is equivalent to equality with x or membership in x.
+Call this relation the internal successor test.
+
+**Lemma.** In a transitive domain this test is equivalent
+to equality of y with the successor of x. For a member of
+y, transitivity places the member in M, where the test
+applies. Conversely, the newly inserted element x is
+already in M and every old member of x lies in M by
+transitivity. The test puts either kind of object into y.
+Extensionality proves the equality.
+
+For the other implication, substitute the successor
+for y. The membership rule for insertion is precisely
+the desired test at each point. That direction needs
+no appeal to transitivity.
+-/
+
+def IsNext (M : Domain) (x y : ZFSet.{0}) : Prop :=
+  ∀ z ∈ M, z ∈ y ↔ z = x ∨ z ∈ x
+
+theorem next_iff (tr : TransitiveDomain M) (hx : x ∈ M)
+    (hy : y ∈ M) : IsNext M x y ↔ y = insert x x := by
+  constructor
+  · intro test
+    apply ZFSet.ext
+    intro z
+    rw [ZFSet.mem_insert_iff]
+    constructor
+    · exact fun hz => (test z (tr y hy z hz)).mp hz
+    · rintro (rfl | hz)
+      · exact (test x hx).mpr (Or.inl rfl)
+      · exact (test z (tr x hx z hz)).mpr (Or.inr hz)
+  · rintro rfl z _
+    exact ZFSet.mem_insert_iff
+
+/-!
+### 10.53  Recognizing the starting point
+
+For a proposed inductive set w in M, split the internal
+test into two parts. The zero clause asks for a member
+of w in M with no members visible in M. The step clause
+asks, for each member in M, for a successor in M that
+is again in w. Use Section 10.52 to specify a successor.
+
+**Zero clause.** In a transitive domain this first test
+means exactly that the empty set belongs to w. Indeed,
+a witness y has no visible members. Every actual member
+of y would be visible by transitivity, so y has none.
+Extensionality gives equality with the empty set and
+we can substitute into the witnessed membership.
+
+Conversely, if w contains the empty set, transitivity
+puts the empty set in M. Choose it. There are no members
+to test, even in the ambient universe.
+-/
+
+def HasZero (M : Domain) (w : ZFSet.{0}) : Prop :=
+  ∃ x ∈ M, x ∈ w ∧ ∀ z ∈ M, z ∉ x
+
+def HasSteps (M : Domain) (w : ZFSet.{0}) : Prop :=
+  ∀ x ∈ M, x ∈ w → ∃ y ∈ M, y ∈ w ∧ IsNext M x y
+
+theorem zero_iff (tr : TransitiveDomain M) (hx : x ∈ M) :
+    HasZero M x ↔ ∅ ∈ x := by
+  constructor
+  · rintro ⟨y, hy, h, test⟩
+    have e : y = ∅ := by
+      apply ZFSet.ext
+      intro z
+      exact ⟨fun hz => False.elim (test z (tr y hy z hz) hz),
+        fun hz => False.elim (ZFSet.notMem_empty _ hz)⟩
+    rwa [← e]
+  · exact fun h => ⟨∅, tr x hx _ h, h,
+      fun z _ => ZFSet.notMem_empty z⟩
+
+/-!
+### 10.54  Exercise. Where is the successor?
+
+**Problem.** Show that in a transitive domain the internal
+step test for an object w is equivalent to actual closure
+of w under successors. Combine this with the zero clause.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** The successor supplied by the test
+has a specification. It must still be identified.
+
+**Strategy.** Use transitivity on w twice, first on the
+input and then, in the converse, on its successor.
+
+**Solution.** Each member z of w is in the domain.
+Apply the test to obtain y in the domain and in w.
+By Section 10.52 this y is the actual successor of z,
+so that successor belongs to w. Conversely, actual closure
+puts the successor in w and hence in the domain. Choose it
+and use the reverse direction of the same lemma. Taking
+the conjunction with Section 10.53 gives exactly
+inductiveness.
+-/
+
+theorem steps_iff (tr : TransitiveDomain M) (hx : x ∈ M) :
+    HasSteps M x ↔ ∀ z ∈ x, insert z z ∈ x := by
+  constructor
+  · intro test z hz
+    have h := tr x hx z hz
+    obtain ⟨y, hy, member, spec⟩ := test z h hz
+    rwa [← (next_iff tr h hy).mp spec]
+  · intro step z h hz
+    have m := step z hz
+    exact ⟨_, tr x hx _ m, m, (next_iff tr h (tr x hx _ m)).mpr rfl⟩
+
+theorem internal_inductive (tr : TransitiveDomain M) (hx : x ∈ M) :
+    HasZero M x ∧ HasSteps M x ↔ InductiveObject x :=
+  and_congr (zero_iff tr hx) (steps_iff tr hx)
+
+/-!
+### 10.55  A register for each role
+
+Use position zero for the proposed inductive set, one for
+a member, two for its proposed successor and three for a
+test object. The first subformula chooses an object in
+position one and tests its membership in position zero.
+It then quantifies over three, denying membership of the
+test object in one.
+
+**Calculation.** The first binder ranges over M and leaves
+position zero intact. The inner binder changes neither
+zero nor one. Evaluation therefore gives exactly the
+internal zero clause of Section 10.53.
+
+For the successor comparison bind only three. The two
+sides of the biconditional read as membership in position
+two and the disjunction of equality with position one
+and membership in position one. Evaluation of the
+biconditional and disjunction gives the internal successor
+test with the specified arguments. There is no insertion
+symbol in either formula.
+-/
+
+def zeroInF : Formula :=
+  .someAt 1 (.both (.member 1 0) (everyF 3 (.neg (.member 3 1))))
+
+def nextF : Formula :=
+  everyF 3 (iffF (.member 3 2) (eitherF (.equal 3 1) (.member 3 1)))
+
+theorem zero_in_read (M : Domain) (a : Nat → ZFSet.{0}) :
+    evaluateFormula M zeroInF a ↔ HasZero M (a 0) := by
+  rw [zeroInF, evaluateFormula]
+  simp only [evaluateFormula, every_read]
+  simp [assign, HasZero]
+
+theorem next_read (M : Domain) (a : Nat → ZFSet.{0}) :
+    evaluateFormula M nextF a ↔ IsNext M (a 1) (a 2) := by
+  simp only [nextF, every_read, iff_read, either_read]
+  simp [evaluateFormula, assign, IsNext]
+
+/-!
+### 10.56  Binding the collection
+
+Quantify universally over position one. Only when this
+object belongs to the proposed collection do we demand
+a witness at position two. The witness must belong to
+that same collection and pass the comparison in
+Section 10.55. The choice at position two is inside the
+universal quantifier. It may depend on the input.
+
+**Calculation.** The implication is evaluated at the
+updated input. The existential update preserves both
+the input and the collection. By the successor
+calculation the consequent says precisely that some
+successor in the domain belongs to the collection.
+This yields the step clause, in both directions.
+
+Finally choose the collection at position zero and
+require both tests there. Reassignment in the zero test
+has scope only in that conjunct. Both tests read the
+same collection, giving one witness in the domain
+satisfying both clauses. This calculation holds even
+when the domain is empty.
+-/
+
+def stepsF : Formula :=
+  everyF 1 (arrowF (.member 1 0) (.someAt 2 (.both (.member 2 0) nextF)))
+
+def infinityF : Formula := .someAt 0 (.both zeroInF stepsF)
+
+theorem steps_read (M : Domain) (a : Nat → ZFSet.{0}) :
+    evaluateFormula M stepsF a ↔ HasSteps M (a 0) := by
+  simp only [stepsF, every_read, arrow_read]
+  simp [evaluateFormula, next_read, assign, HasSteps]
+
+theorem infinity_read (M : Domain) (a : Nat → ZFSet.{0}) :
+    evaluateFormula M infinityF a ↔ ∃ w ∈ M, HasZero M w ∧ HasSteps M w := by
+  rw [infinityF, evaluateFormula]
+  simp [evaluateFormula, zero_in_read, steps_read, assign]
+
+/-!
+### 10.57  Exercise. Refute the sentence itself
+
+**Problem.** Translate the calculation of Section 10.56
+to the ambient notion of inductiveness for transitive
+domains. Show that the domain consisting of the finite
+ordinals refutes the infinity sentence at every assignment.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** The two clauses must be transferred
+for the very same object.
+
+**Strategy.** Keep the outer witness fixed and use
+Section 10.54 in both directions. Then apply the earlier
+counterexample.
+
+**Solution.** From truth choose w in the domain satisfying
+both tests. Their conjunction gives inductiveness by
+transitivity. In reverse, keep the given inductive object
+as witness. The same equivalence supplies the tests.
+The finite domain is transitive by Section 10.47 but has
+no inductive object by Section 10.48. Hence evaluation
+fails there regardless of the initial assignment.
+This last conclusion concerns the sentence with its
+actual binders.
+-/
+
+theorem infinity_iff (tr : TransitiveDomain M) (a : Nat → ZFSet.{0}) :
+    evaluateFormula M infinityF a ↔ ∃ w ∈ M, InductiveObject w := by
+  rw [infinity_read]
+  constructor
+  · rintro ⟨w, hw, hw'⟩
+    exact ⟨w, hw, (internal_inductive tr hw).mp hw'⟩
+  · rintro ⟨w, hw, hw'⟩
+    exact ⟨w, hw, (internal_inductive tr hw).mpr hw'⟩
+
+theorem finitePart_refutes (a : Nat → ZFSet.{0}) :
+    ¬ evaluateFormula finitePart infinityF a :=
+  fun h => finitePart_fails ((infinity_iff finitePart_transitive a).mp h)
+
+/-!
+### 10.58  Two ways to force infinity
+
+Assume closure under children, uniform supply and an
+admissible assignment. If the family contains the
+collector at every label, every condition forces infinity.
+Indeed, test any filter required by Section 9.38. Select
+one of its labels. The collector at that label belongs
+to the family and has inductive value by Section 10.50.
+The value domain is transitive by Section 10.1, so
+Section 10.57 proves truth there.
+
+**Alternative with a greatest condition.** It suffices to
+include just the collector at a greatest condition p. In
+each test filter pick any q. Since q extends p, weakening
+puts p in the filter. Now the one admitted collector has inductive
+value in every such filter, and the same truth
+criterion applies at any starting condition r.
+
+The second argument uses an order hypothesis to reduce
+the number of names required. Neither argument derives
+admission of the collector from admission of its children.
+-/
+
+theorem forces_infinity (closed : ClosedNames T)
+    (build : ∀ b : P, collectOrd b ∈ T)
+    (supply : UniformSupply T) (hv : OnDomain T v) (p : P) :
+    forcesFormula T infinityF v p := by
+  apply (uniform_semantics supply hv _ p).mpr
+  intro B gen _ _
+  obtain ⟨b, hb⟩ := gen.1.1
+  apply (infinity_iff (domain_transitive closed B) _).mpr
+  exact ⟨_, ⟨collectOrd b, build b, rfl⟩, collectOrd_inductive hb⟩
+
+theorem infinity_from_top (closed : ClosedNames T)
+    (build : collectOrd p ∈ T) (top : ∀ q, q ≤ p)
+    (supply : UniformSupply T) (hv : OnDomain T v) (r : P) :
+    forcesFormula T infinityF v r := by
+  apply (uniform_semantics supply hv _ r).mpr
+  intro B gen _ _
+  obtain ⟨q, hq⟩ := gen.1.1
+  have hp := gen.1.2.1 p q hq (top q)
+  apply (infinity_iff (domain_transitive closed B) _).mpr
+  exact ⟨_, ⟨collectOrd p, build, rfl⟩, collectOrd_inductive hp⟩
+
 end MathBooks.Forcing

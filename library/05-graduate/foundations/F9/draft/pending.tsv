@@ -201,3 +201,42 @@ section	kind	statement	declarations
 10.42	calculation	The biconditional at all candidate objects expresses the inner power comparison.	power_spec_read
 10.43	proposition	The two outer binders recover the power property of the domain.	power_read
 10.43	theorem	With child closure, power construction closure and uniform supply, every condition forces the internal power sentence at admissible assignments.	forced_power
+10.44	definition	The finite ordinals start at the empty set and grow by self-insertion.	finiteOrd
+10.44	example	Every finite ordinal belongs to its successor and differs from it.	finiteOrd_step
+10.45	proposition	The members at stage n are exactly the sets at earlier stages.	finiteOrd_mem
+10.46	exercise	Recover strict order on indices from membership and prove injectivity.	finiteOrd_injective finiteOrd_order
+10.46	solution	Equality across strictly ordered indices would yield self-membership.	finiteOrd_injective
+10.46	corollary	Membership between the coded ordinals reflects and preserves strict inequality.	finiteOrd_order
+10.47	definition	The domain of finite ordinals is the external range of the stage function.	finitePart
+10.47	lemma	The domain consisting of the finite ordinals is transitive.	finitePart_transitive
+10.47	example	For an active label the range of the corresponding check names has exactly this value domain.	finitePart_values
+10.48	definition	An inductive object contains the empty set and is closed under self-insertion.	InductiveObject
+10.48	exercise	Show that the domain of finite ordinals has no inductive object although each ordinal is present.	contains_ordinals finitePart_fails
+10.48	solution	Induction puts every finite ordinal in any inductive set.	contains_ordinals
+10.48	counterexample	An inductive object in the finite ordinal domain would have to contain itself.	finitePart_fails
+10.49	construction	A single name has a slot for each finite ordinal and the same guard at every slot.	collectOrd
+10.49	calculation	Selection of the common guard gives exactly the finite ordinals as members of the value.	collectOrd_mem
+10.50	theorem	With its guard selected the collected value is inductive.	collectOrd_inductive
+10.50	inclusion	The collected value under a selected guard is contained in any inductive object.	collectOrd_least
+10.51	exercise	Determine exactly which selectors make the collected value inductive.	collectOrd_off collectOrd_iff
+10.51	counterexample	Rejecting the common guard gives the empty value.	collectOrd_off
+10.51	solution	Inductiveness is equivalent to selection of the common guard.	collectOrd_iff
+10.52	definition	The internal successor relation compares members visible to the domain.	IsNext
+10.52	lemma	On two elements of a transitive domain the internal successor test is exact.	next_iff
+10.53	definition	The internal zero test asks for a member with no visible members.	HasZero
+10.53	definition	The internal step test requires a successor in the collection for every visible member.	HasSteps
+10.53	lemma	The zero clause for an object of a transitive domain is equivalent to membership of the empty set.	zero_iff
+10.54	exercise	Transfer the internal step clause and combine it with the zero clause.	steps_iff internal_inductive
+10.54	solution	In a transitive domain testing successors internally detects actual successor closure of each domain object.	steps_iff
+10.54	corollary	On an object of a transitive domain the two clauses together characterize inductiveness.	internal_inductive
+10.55	definition	The language expresses the zero and successor tests with distinct register roles.	zeroInF nextF
+10.55	calculation	The zero formula tests the collection in position zero.	zero_in_read
+10.55	calculation	The successor formula tests the objects in positions one and two.	next_read
+10.56	definition	The step formula chooses a successor after the input and infinity binds one common collection.	stepsF infinityF
+10.56	calculation	The step formula evaluates to the internal step property.	steps_read
+10.56	calculation	Infinity expresses existence of one object in the domain passing both tests.	infinity_read
+10.57	exercise	Identify the sentence on a transitive domain and refute it on the range of the finite stages.	infinity_iff finitePart_refutes
+10.57	solution	In a transitive domain the sentence holds exactly when an inductive object exists in the domain.	infinity_iff
+10.57	counterexample	The domain of finite ordinals refutes the infinity sentence for every assignment.	finitePart_refutes
+10.58	theorem	Child closure, availability of the collecting names and uniform supply force infinity at all admissible assignments.	forces_infinity
+10.58	alternative	With a greatest condition the same transfer needs only the one collecting name at that condition.	infinity_from_top

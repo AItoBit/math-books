@@ -1,6 +1,6 @@
-# Forcing · Review through Section 8.42
+# Forcing · Review through Section 10.69
 
-This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 163 pages against a 510-page target. Its 156 sections run from pages 7 to 162. Page 1 introduces the problem and its diagram, pages 2–6 give the contents and page 163 supplies conventions, reading routes and references.
+This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 283 pages against a 510-page target. Its 271 sections run from pages 12 to 282. Page 1 introduces the problem and its diagram, pages 2–11 give the contents and page 283 supplies conventions, reading routes and references.
 
 ## What the counts mean
 
@@ -16,9 +16,11 @@ The [ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) 
 | 6. Names and well-founded recursion | 51 | 51 | 54 | 5 |
 | 7. Check names and the generic object | 42 | 42 | 37 | 4 |
 | 8. Atomic forcing | 86 | 86 | 76 | 13 |
-| Total | 320 | 320 | 353 | 38 |
+| 9. Formulas and the forcing theorem | 104 | 104 | 91 | 14 |
+| 10. Preservation of axioms | 161 | 161 | 159 | 21 |
+| Total | 585 | 585 | 603 | 73 |
 
-The mapping covers 320/320 (100%) of the tasks currently identified. This measures traceability only. The draft has 233 theorem declarations and 120 definitions or abbreviations. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a transitive model, the forcing theorem or the preservation of any set-theoretic axiom.
+The mapping covers 585/585 (100%) of the tasks currently identified. This measures traceability only. The draft has 386 theorem declarations and 217 definitions, abbreviations or inductive types. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a transitive model, internal definability of the forcing relation or the preservation of all axioms by a generic extension.
 
 ## Twelve review passes
 
@@ -28,7 +30,7 @@ The mapping covers 320/320 (100%) of the tasks currently identified. This measur
 | Logical architecture | The proof of the coordinate test uses a completion on either tail, before splitting is introduced. Genericity in 2.10 uses 2.6. Reconstruction uses the length hypotheses only from 3.2 onward. The [dependency plan](STATUS.md) identifies later prerequisites. |
 | Pedagogy | The opening two-bit window recurs in 1.4 and 2.2. The diagonal example in 4.12 separates allowed sequences from outside sequences. Further exercises on this distinction are needed before the treatment of models. |
 | Proof quality | Section 2.5 checks both possible temporal orders. Section 3.10 transfers an imported ideal theorem. Section 4.8 also gives a direct indexed transfer under the stronger all-dense hypothesis. The two routes have different hypotheses. |
-| Exercises | Thirty-eight questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
+| Exercises | Seventy-three questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
 | Solutions | The comparability problem can be solved by comparing lengths. In 2.2 distinct prefixes give the two hits. In 4.9 use the reversed order, where a successor is stronger. Section 4.10 supplies the final obstruction. Solutions are inline, with explicit links from each problem in the reader, PDF and EPUB. An independent solve-through is outstanding. |
 | Lean | The driver queries dependencies for every recorded declaration. An unused preorder assumption in the roster proof was removed by giving the interpretation its own unconstrained type. Verify the pinned imports and each dependency list with the commands below. The source follows the repository’s literate file convention, which can produce a module-system advisory for the Mathlib import. |
 | Counterexamples | Section 2.3 exhibits loss of a hit after padding. Section 3.4 deletes the empty list but retains both unboundedness and directedness. Section 3.5 retains weakening but loses unboundedness. Sections 4.9–4.10 show why coverage alone fails for the reverse implication. |
@@ -63,7 +65,22 @@ Sections 6.18–6.20 isolate the extra premise needed for membership to persist 
 - In 8.25–8.31 membership soundness and the equality converse use genericity. Membership recovery and equality soundness only use the filter laws and smaller equivalences. The three recursive applications use a right step, a left step and an exchanged right step, respectively.
 - In 8.32–8.39 the extra supply of generic filters is used through each stronger condition. The proofs of substitution and transitivity use one common collection. The final example in 8.42 gives an explicit failure of the relative genericity assumption in 8.17.
 
-## Provisional editorial assessment for Chapters 1–8
+- In 9.1–9.5 the two occurrences of the bound variable use one witness. A repeated assignment shadows the old one. Quantification over set values permits multiple names for one object. No representative is required to be unique.
+- In 9.6–9.14 refusal is universal over refinements. Preparation supplies the choice between forcing an assertion and persistently refusing it. The existential argument uses a dense escape test for soundness and a single name for the converse.
+- In 9.15–9.22 the assignment is held fixed when constructing a schedule. The body schedule at a binder is required for every inserted name. The semantic criterion uses a filter through each stronger condition. It leaves the construction of an internal forcing relation open.
+- Sections 9.23–9.31 transfer truth to an assignment that agrees on free indices. The proof never infers equality of two schedules or applies a countable enumeration to an entire function space. The old value at a bound entry has no effect, while the free target in 9.28 changes the answer.
+- In 9.32–9.38 the stack invariant allows an arbitrary suffix. The converse to the decoder identity fails in 9.34. The filter of 9.37 works simultaneously for every formula and assignment in the indexed range. The default index is an explicit assumption. Uniform supply in 9.38 is obtained by the construction of 9.37 under its stated hypotheses.
+- Sections 9.39–9.46 separate classical evaluation from forcing an alternative. Double negation uses density closure and implication is tested on all refinements. The example uses nonempty Boolean subsets, so a purported common strengthening of the singletons would supply an actual contradictory answer.
+- In 10.1–10.12 transitivity is used separately for each direction of membership comparison. The starting object for the empty set calculation comes from admissibility. Foundation calls ambient regularity on the object, then restricts the witness to the domain.
+- In 10.13–10.23 the family containing only the leaf tests the pairing hypothesis. Pairing needs an active guard and pair closure. The forward union inclusion needs weakening. The reverse needs directedness. The intermediate set in the interpreted formula can depend on the tested member.
+- In 10.24–10.28 the witness order in the cut proof is essential. After choosing a slot for a passing element, combine its selected label with the forcing witness. The assumption of closure under this cut is not derived from transitivity. Internal definability remains open.
+- Sections 10.29–10.36 use external choice for the lifted sequence. The two fresh indices avoid all free indices of the test as well as each other and the candidate position. Overwriting a free parameter reverses the equality example in 10.36.
+- For 10.37–10.43 the forward implication is ambient inclusion. In the converse the candidate must be in the value domain before one may choose its index. The resulting formula therefore describes a relative power set.
+- In 10.44–10.51 the external range of the finite ordinals and the set with those members play different roles. Requiring all finite ordinals individually cannot give the latter as an object in the domain. The common guard is necessary and sufficient for inductiveness of the collector's value.
+- In 10.52–10.58 the successor test is internal. The two uses of transitivity are visible in 10.52. The existential over a successor lies inside the universal over inputs in 10.56. The second proof at 10.58 weakens a selected condition to a greatest condition, which requires an extra hypothesis on the order.
+- In 10.59–10.69 the multi-valued case still has a unique image if an image exists. Single-valuedness is used only to compare an output with the value at a selected position. Section 10.69 tests the calculation without the additional output closure of 10.68. The construction uses external choice and does not establish a bound in a ground model.
+
+## Provisional editorial assessment for Chapters 1–10
 
 These scores apply only to the opening chapters. They document editorial judgment, not a release grade.
 
@@ -96,4 +113,4 @@ python3 tools/test_school_editions.py
 python3 tools/build.py
 ```
 
-Continue with the connective clauses in Chapter 9. Ensure that decisions for negation have their own dense requests before applying an induction hypothesis to an evaluated formula.
+Continue at 10.70 with the distinction between collecting witnesses and recovering the exact image of a relation that can have multiple outputs. The object-language Replacement formula and its forcing criterion are still due. Keep internal definability and the actual construction of an internal hierarchy open.

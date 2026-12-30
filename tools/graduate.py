@@ -123,7 +123,7 @@ def stage(root: Path, out: Path):
                 or audit["target"] != int(entry["pages"])):
             raise ValueError(f"Graduate catalogue mismatch for {module}")
         manuscript = source.read_text(encoding="utf-8")
-        names = re.findall(r"^(?:noncomputable )?(?:theorem|abbrev|def) (\w+)", manuscript, re.M)
+        names = re.findall(r"^(?:noncomputable )?(?:theorem|abbrev|def|inductive) (\w+)", manuscript, re.M)
         recorded = [n for s in audit["sections"] for n in s["declarations"]]
         if not names or names != recorded:
             raise ValueError(f"Stale declaration map for {module}")

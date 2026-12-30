@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 8.42. Questions of relative consistency remain open in the manuscript. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 10.69. Questions of relative consistency remain open in the manuscript. The separate F8 study edition is unchanged.
 
 ## Proposed allocation
 
@@ -10,17 +10,17 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 | Part | Prerequisites | Outcome | Target pages |
 | --- | --- | --- | ---: |
-| Front matter | F2, G1 | Notation and reading routes | 8 |
-| 1. Finite information | Front matter | Identify exactly which bits are decided | 14 |
-| 2. Meeting countably many requests | 1 | Construct a branch and its filter | 18 |
-| 3. Recovering a branch from a filter | 1–2 | Prove representation and dualize the order | 19 |
-| 4. External enumerations | 3 | Separate the ambient count from the model's count | 24 |
+| Front matter | F2, G1 | Notation and reading routes | 11 |
+| 1. Finite information | Front matter | Identify exactly which bits are decided | 10 |
+| 2. Meeting countably many requests | 1 | Construct a branch and its filter | 12 |
+| 3. Recovering a branch from a filter | 1–2 | Prove representation and dualize the order | 13 |
+| 4. External enumerations | 3 | Separate the ambient count from the model's count | 16 |
 | 5. Local density and dense embeddings | 3–4 | Transport filters and interpret bounded searches | 29 |
-| 6. Names and well-founded recursion | 4–5 | Build the hierarchy and evaluate names | 34 |
-| 7. Check names and the generic object | 6 | Recover check values and the tagged generic filter | 24 |
+| 6. Names and well-founded recursion | 4–5 | Build the hierarchy and evaluate names | 30 |
+| 7. Check names and the generic object | 6 | Recover check values and the tagged generic filter | 18 |
 | 8. Atomic forcing | 5–7 | Prove atomic truth and the fixed-condition criteria | 42 |
-| 9. Formulas and the forcing theorem | 8 | Relate truth and forcing with precise hypotheses | 42 |
-| 10. Preservation of axioms | 9 | Verify the extension axiom by axiom | 42 |
+| 9. Formulas and the forcing theorem | 8 | Relate truth and forcing with precise hypotheses | 46 |
+| 10. Preservation of axioms | 9 | Verify the extension axiom by axiom | 69 |
 | 11. Cohen forcing | 5, 9–10 | Connect strings, finite maps and new reals | 28 |
 | 12. Chain conditions | 9–11 | Bound antichains and prove preservation | 30 |
 | 13. Closed forcing | 9–10 | Build lower bounds and control sequences | 26 |
@@ -32,18 +32,20 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 ## Actual print allocation
 
-This draft has 163 rendered pages. Pages 1–6 give the opening guide and contents, pages 7–162 contain the following sections, and page 163 gives conventions and sources. Chapters 5 and 8 now need 29 and 42 pages, respectively. Their increased budgets come from Chapters 1–3. This leaves the overall target unchanged.
+This draft has 283 rendered pages. Pages 1–11 give the opening guide and contents, pages 12–282 contain the following sections, and page 283 gives conventions and sources. Chapters 9 and 10 currently use 46 and 69 pages. The budget moves spare capacity in Chapters 1–4, 6 and 7 to the expanded contents and axiom calculations. This leaves the overall target unchanged.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
-| 1 | 7–15 | 9 | 2 |
-| 2 | 16–25 | 10 | 3 |
-| 3 | 26–35 | 10 | 2 |
-| 4 | 36–48 | 13 | 3 |
-| 5 | 49–77 | 29 | 6 |
-| 6 | 78–105 | 28 | 5 |
-| 7 | 106–120 | 15 | 4 |
-| 8 | 121–162 | 42 | 13 |
+| 1 | 12–20 | 9 | 2 |
+| 2 | 21–30 | 10 | 3 |
+| 3 | 31–40 | 10 | 2 |
+| 4 | 41–53 | 13 | 3 |
+| 5 | 54–82 | 29 | 6 |
+| 6 | 83–110 | 28 | 5 |
+| 7 | 111–125 | 15 | 4 |
+| 8 | 126–167 | 42 | 13 |
+| 9 | 168–213 | 46 | 14 |
+| 10 | 214–282 | 69 | 21 |
 
 ## Current proof map
 
@@ -89,8 +91,32 @@ This draft has 163 rendered pages. Pages 1–6 give the opening guide and conten
 | 8.32–8.36 | Index the requests and characterize forcing at a fixed condition | roster_tests, encoded_filters, semantic_density, mem_semantics, eq_semantics |
 | 8.37–8.39 | Apply the criteria to substitution and transitivity, and rule out short cycles | forced_trans, replace_member, replace_container, no_self_forcing, no_cycle |
 | 8.40–8.42 | Locate the exact failed request for the filter at zero | two_closed, reach_semantics, missed_request |
+| 9.1–9.5 | Evaluate formulas on a specified domain and pull back an existential witness | Formula, shadow, example_read, value_assign, exists_read |
+| 9.6–9.9 | Define forcing for connectives and binders, record decision and witness requests | forcesFormula, formula_persistent, decide_dense, Prepared |
+| 9.10–9.14 | Induct on the formula at an arbitrary admissible assignment | both_truth, neg_truth, existential_sound, existential_truth, formula_truth |
+| 9.15–9.19 | Build a countable schedule for the additional hits at this assignment | visits_numbered, formulaRoster, binder_prepared, visits_prepare, supply_prepared |
+| 9.20–9.22 | Prove closure under local density and the semantic criterion | local_compose, refutation_closed, formula_closure, formula_semantics |
+| 9.23–9.28 | Identify the variables read in evaluation and forcing, then transport a truth equivalence | Free, agree_under, evaluation_agrees, forcing_agrees, truth_agrees, shadow_forcing, free_matters |
+| 9.29–9.34 | Bound the free indices, approximate an assignment and encode syntax as finite instructions | free_lt, cover_prefix, represent_assignment, script_stack, parse_script, script_injective |
+| 9.35–9.38 | Use finite representatives to put a single choice of filter before all formula and assignment quantifiers | all_prepared, uniform_of_visits, uniform_supply, uniform_semantics |
+| 9.39–9.44 | Derive the clauses for classical connectives and universal forcing | either_read, arrow_read, every_read, force_double_neg, force_arrow, force_every, force_either |
+| 9.45–9.46 | Separate a forced disjunction from forced disjuncts over the nonempty Boolean subsets | excluded_middle_forced, split_gate, point_apart, undecided_either |
+| 10.1–10.6 | Transfer extensionality by transitivity and contrast a missing test object | domain_transitive, internal_ext, hidden_members, same_read, extensionality_read, forced_extensionality, forced_ext_encoded |
+| 10.7–10.9 | Get a starting object from admissibility, distinguish an empty family from a named empty set | empty_in_transitive, no_names, empty_iff, forced_empty_set, empty_not_valid |
+| 10.10–10.12 | Relate internal membership to ambient regularity and transfer foundation | internal_foundation, has_entry_read, minimal_read, foundation_read, forced_foundation |
+| 10.13–10.17 | Test pairing on a leaf, then construct pairs under an active label | singleton_domain, only_leaf, pair_value, domain_pairs, diagonal_pair, pairing_read, forced_pairing, leaf_fails_pairing |
+| 10.18–10.23 | Flatten two successive guards using all their common refinements | union_forward, union_reverse, union_value, domain_unions, union_read, forced_union, two_gates_union, missing_inner |
+| 10.24–10.28 | Prove separation for a fixed formula, assignment and variable under cut closure | CutSlot, cutTree, cut_forward, cut_reverse, cut_value, domain_separation |
+| 10.29–10.36 | Lift parameters externally, avoid variable capture and force every fresh separation instance | lift_parameters, separation_scheme, fresh_pair, fresh_updates, cut_spec_read, separation_read, forced_separation, capture_changes_test |
+| 10.37–10.43 | Identify internal subsets and collect their trimmed representatives | contained_iff, trim_value, trim_subset, power_forward, power_reverse, domain_powers, subset_read, power_spec_read, power_read, forced_power |
+| 10.44–10.48 | Recover strict order on finite stages and rule out any inductive object in their range | finiteOrd_step, finiteOrd_mem, finiteOrd_injective, finiteOrd_order, finitePart_transitive, finitePart_values, contains_ordinals, finitePart_fails |
+| 10.49–10.51 | Build the least inductive object under a selected guard and test rejection | collectOrd_mem, collectOrd_inductive, collectOrd_least, collectOrd_off, collectOrd_iff |
+| 10.52–10.58 | Express infinity, refute it in the finite ordinal domain and force it under two supplies of names | next_iff, zero_iff, steps_iff, internal_inductive, zero_in_read, next_read, steps_read, infinity_read, infinity_iff, finitePart_refutes, forces_infinity, infinity_from_top |
+| 10.59–10.61 | Test the image specification on empty input and the identity | Relates, SingleOn, IsImage, image_unique, image_empty, diagonal_read, diagonal_image |
+| 10.62–10.66 | Choose an output at each eligible position and isolate the use of functionality | OutputSlot, pickOutput, picked, outputTree, selected_output, output_forward, output_slot, output_reverse |
+| 10.67–10.69 | Transfer Replacement under output closure and test independence of presentation | output_image, OutputClosed, ReplacementScheme, replacement_scheme, output_identity |
 
-The thirty-eight exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39 and 8.42 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 320 tasks in the current text. The 353 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
+The seventy-three exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66 and 10.69 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 585 tasks in the current text. The 603 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
 
 Chapter 5 uses explicit order arguments. Sections 5.1–5.8 only require a preorder. The counterexamples use the natural numbers with both order conventions. The existence result in 5.18 assumes an encoding for target conditions. It gives no enumeration of the power set of the preorder.
 
@@ -98,9 +124,21 @@ Chapter 5 uses explicit order arguments. Sections 5.1–5.8 only require a preor
 
 The value in 6.22 is the equivalence class of the display in 6.4. The trees have small slot types. The equations for these external sets leave the internal hierarchy of names open. Section 7.15 concerns an external list. Section 8.31 proves both directions of atomic truth in a fixed generic filter. Sections 8.35–8.38 use the additional hypothesis of enough filters through every condition. In 8.33 an externally indexed range of names and external encodings of the indices and conditions suffice. These hypotheses do not imply that the entire universe of names admits such an encoding.
 
-Next define formula syntax and semantics for a specified domain of names. Begin with conjunction and negation. Prove persistence and the dense decision lemma before attempting quantifiers. State all additional genericity requirements and keep the distinction between an external domain and a model of set theory.
+Chapter 9 defines an external language with numbered variables and binding by reassignment. Its quantifiers range over the value domain of T. In 9.14 preparation is a hypothesis, established for one formula and assignment at a time by 9.19 when encodings are available. Section 9.22 needs filters through each condition. There is no assumption of a simultaneous enumeration of all functions assigning names to variables.
+
+Sections 9.23–9.37 replace each assignment by finite data for each formula. The scheduling argument supplies a single filter through any given condition for all formulas, with a default index and external encodings of the index and condition types. Section 9.38 applies to this supply. Sections 9.39–9.46 derive the connective laws independently of this countability hypothesis.
+
+Chapter 10 computes in the value domain of an externally specified family. The hypotheses on construction closure are visible in 10.15, 10.20 and 10.28. They have not been established for the hierarchy of a ground model. The fixed-parameter separation result uses forcing to define the tree, and consequently needs a separate definability argument in an internal application.
+
+Sections 10.29–10.36 separate external choice of names and avoidance of variable capture. Sections 10.37–10.43 quantify only over subsets present in the domain. The proposed power name uses an external indexing type. Sections 10.44–10.58 need one set collecting the finite ordinals. Transitivity alone cannot supply such a set. No existence of a transitive model follows from any of these calculations.
+
+Sections 10.59–10.69 use positions indexed by an input slot and a refining condition. The existential specifying an output stays in the eligibility proof. The external choice of representatives and admission of the output tree in T are distinct. Neither gives a ground model the required internal definitions or bounds.
+
+Next analyze the loss of exactness for relations with multiple outputs. Express the Replacement instance in the object language with fresh variables and prove its forcing criterion.
 
 ## Sources
+
+- [Mathlib, list encodings](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Logic/Equiv/List.lean) supplies the list instance in Section 9.37. The stack decoder and finite-assignment argument are proved in Sections 9.29–9.35.
 
 - [Mathlib, ZFSet](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/Basic.lean) supplies the quotient, membership and singleton lemmas for 6.22–7.15.
 

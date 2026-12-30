@@ -11,7 +11,7 @@ Step 1 starts from undergraduate prerequisites. Each later step depends on an ea
 | Topic | Direct prerequisites | Related reading |
 | --- | --- | --- |
 | [F8 · Model Theory](../../../library/05-graduate/foundations/F8/) | [F2](../../../library/04-undergraduate/foundations/F2/) · [F3](../../../library/04-undergraduate/foundations/F3/) · [A5](../../../library/04-undergraduate/algebra/A5/) | [Study edition in development](https://aitobit.github.io/math-books/books/ModelTheory/) |
-| [F9 · Forcing](../../../library/05-graduate/foundations/F9/) | [F2](../../../library/04-undergraduate/foundations/F2/) · [G1](../../../library/04-undergraduate/geometry-and-topology/G1/) | [Chapter draft · 163 PDF pages](https://aitobit.github.io/math-books/books/Forcing/) |
+| [F9 · Forcing](../../../library/05-graduate/foundations/F9/) | [F2](../../../library/04-undergraduate/foundations/F2/) · [G1](../../../library/04-undergraduate/geometry-and-topology/G1/) | [Chapter draft · 283 PDF pages](https://aitobit.github.io/math-books/books/Forcing/) |
 | [F10 · Topos Theory](../../../library/05-graduate/foundations/F10/) | [F2](../../../library/04-undergraduate/foundations/F2/) · [F6](../../../library/04-undergraduate/foundations/F6/) | — |
 | [F11 · Homotopy Type Theory](../../../library/05-graduate/foundations/F11/) | [F7](../../../library/04-undergraduate/foundations/F7/) · [G5](../../../library/04-undergraduate/geometry-and-topology/G5/) | — |
 | [F12 · History of Mathematics](../../../library/05-graduate/foundations/F12/) | [A5](../../../library/04-undergraduate/algebra/A5/) · [N5](../../../library/04-undergraduate/analysis/N5/) · [G2](../../../library/04-undergraduate/geometry-and-topology/G2/) | — |

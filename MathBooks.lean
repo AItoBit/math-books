@@ -1,3 +1,4 @@
+import MathBooks.Elementary.S1
 import MathBooks.UndergraduateLogic
 import MathBooks.ModelTheory
 import MathBooks.ModelTheoryCourse
@@ -65,6 +66,10 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 
  * Proofs (F1), chapter 1 · [Verso](MathBooks/Proofs/) · [EPUB](previews/F1/Proofs-Chapter-1.epub) · [PDF](previews/F1/Proofs-Chapter-1.pdf)
  * Logic (F2), chapter 1 · [Verso](MathBooks/UndergraduateLogic/) · [EPUB](previews/F2/Logic.epub) · [PDF](previews/F2/Logic.pdf)
+
+## Elementary curriculum previews
+
+ * [Numbers to 100](MathBooks/Elementary/S1/) — [PDF draft](books/S1/NumbersTo100.pdf) and [EPUB draft](books/S1/NumbersTo100.epub)
 
 ## Graduate curriculum previews
 

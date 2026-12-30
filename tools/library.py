@@ -172,7 +172,22 @@ def research_cards(research, base=""):
     return cards
 
 
-def shelf(books, graduate, research=()):
+def elementary_drafts(out):
+    verso = "MathBooks/Elementary/S1/"
+    folder = "books/S1/NumbersTo100"
+    targets = (verso + "index.html", *(folder + ext for ext in (".pdf", ".epub", ".lean")))
+    if not all((out / path).is_file() for path in targets):
+        return ""
+    return f'''<section id="elementary" aria-labelledby="elementary-heading">
+<h2 id="elementary-heading">Elementary books</h2>
+<article><h3>S1 · Numbers to 100</h3>
+<p class="count">Working draft</p>
+<div class="links"><a href="../{verso}">Read in Verso</a>
+<a href="../{folder}.pdf">PDF</a><a href="../{folder}.epub">EPUB</a>
+<a href="../{folder}.lean">Lean source</a></div></article></section>'''
+
+
+def shelf(books, graduate, research=(), elementary=""):
     cards = []
     total = sum(len(b["chapters"]) for b in books)
     years = sorted({b['year'] for b in books})
@@ -223,6 +238,7 @@ def shelf(books, graduate, research=()):
 </div>
 <p class="empty" hidden>No matches in this selection. <button type="button">Show all books</button></p>
 <ul class="shelf">{"".join(cards)}</ul>
+{elementary}
 {graduate_shelf(graduate)}
 {undergraduate_previews()}''', "library")
 
@@ -491,7 +507,7 @@ def stage_shelf(out, volumes):
     plan = shelf_dir / "curriculum" / "index.html"
     write(plan, curriculum.render(ROOT, volumes, slug))
     research = research_reader.catalogue(ROOT)
-    write(shelf_dir / "index.html", shelf(volumes, curriculum.graduate_editions(ROOT), research))
+    write(shelf_dir / "index.html", shelf(volumes, curriculum.graduate_editions(ROOT), research, elementary_drafts(out)))
     research_reader.stage(ROOT, out, research)
     LinkCheck(plan)
 

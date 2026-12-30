@@ -2,7 +2,7 @@
 
 For each entry, open the numbered argument in [the book](../C26.lean). The second column names the inline theorem. In the third column, `Fit.plane` means `C26.Fit.plane` in [Fit.lean](C26Lab/Fit.lean). Names follow the same convention in every companion module.
 
-These 821 draft entries connect mathematical claims with the inline statements checked by Lean 4.36.0. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. The scope column records inputs and limitations. The links do not certify all surrounding prose. Unnumbered arguments require separate review. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
+These 900 draft entries connect mathematical claims with the inline statements checked by Lean 4.36.0. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. The scope column records inputs and limitations. The links do not certify all surrounding prose. Unnumbered arguments require separate review. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
 
 The scalar results use Lean's standard algebraic interfaces. For instance a statement quantified over an ordered field applies to real arithmetic given those instances. This project does not construct the real numbers. Running [verify.py](verify.py) checks both sets of names, the order of statements and arguments, and axiom dependencies. Mathematical correspondence requires reading the hypotheses and the conclusion.
 
@@ -566,18 +566,97 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 33.43 | `rfDensityMoment` | Inline only | The density proof tests the reciprocal by its distribution. Zero degrees would give a point mass outside this gamma family. |
 | 33.44 | `rfNormalColumns` | Inline only | The inverse Gram matrix requires independent rows. The minimum column lies in the span and its squared norm is a diagonal entry. |
 | 33.45 | `rfNormalEntries` | Inline only | The row coordinates are real. Compute the matrix product entry by entry on the full row rank locus. |
-| 34.1 | `rfSaved` | `Tails.stable_range`, `Tails.geometric`, `Tails.flat_rank`, `Tails.average_error`, `Tails.savings` | Checks the stable rank range, the finite geometric estimate and the flat case. The spectral comparison uses the supplied pointwise estimate and the same expectation hypotheses as in Chapter 33. The saving holds for arbitrary field valued energies. |
+| 34.1 | `rfSaved` | `Tails.stable_range`, `Tails.geometric`, `Tails.flat_rank`, `Tails.average_error`, `Tails.savings` | Checks the stable rank range, the finite geometric estimate and the flat case. Sections 34.5–9 derive the spectral estimate for the actual Gaussian sample. The saving holds for arbitrary field valued energies. |
 | 34.2 | `rfTiltLimit` | `Tails.sign_length`, `Tails.fold_sign`, `Tails.trial_form`, `Tails.least_trial`, `Tails.projected_line`, `Tails.deficit`, `Tails.exact_tilt`, `Tails.approach` | For every realized sign vector the least squares fit gives the projected loss. A sum of squares proves the sharp squared norm, exhibits a maximizing input and checks the perpendicular directions. An explicit threshold controls the distance from the limiting ratio. |
 | 34.3 | `rfTwoDiagnostics` | `Tails.diagnostics` | The squared error and squared correlation identities imply both strict comparisons for nonnegative lengths. The normalized leading coordinate is specified by its squared ratio. |
 | 34.4 | `rfTailSplit` | `Tails.split_frame`, `Tails.flat_spectral`, `Tails.flat_frobenius` | In tail coordinates with an arbitrary orthonormal retained frame, a nonzero kernel vector attains the spectral bound and summing the coordinate losses gives the Frobenius identity. The leading block is assumed captured. |
-| 35.1 | `rfJensenPair` | `Powers.pair`, `Powers.averaged`, `Powers.moment`, `Powers.directions`, `Powers.reading`, `Powers.residual`, `Powers.rayleigh`, `Powers.spectral` | The variance identity and finite weighted power inequality include missing mass at zero. The spectral comparison takes a singular system, an orthonormal projector basis, a maximizing unit vector and a uniform powered bound as data. |
-| 35.2 | `rfMomentBudget` | `Powers.tangent`, `Powers.power_order`, `Powers.rooted`, `Powers.decreasing` | The root test bounds a finite probability mean for every positive integer exponent and nonnegative numerator. Tail ratios decrease under powering. The moment estimate is an input. Continuous Gaussian integration is outside this calculation. |
+| 34.5 | `rfColumnsToNorm` | Inline only | Measurability of a fixed finite set of basis readings gives measurability of the operator norm. |
+| 34.6 | `rfSplitOperator` | Inline only | A split orthonormal basis separates the leading column energy from the squared operator bound on the trailing subspace. |
+| 34.7 | `rfShiftedTail` | Inline only | The tail probability is bounded by the mean excess divided by the positive threshold increment, using an almost sure comparison. |
+| 34.8 | `rfPointwiseWorst` | Inline only | Orthogonal trailing images and the leakage comparison bound the residual for a single successful sample. |
+| 34.9 | `rfGaussianSpectral` | Inline only | Gaussian columns give an integrated squared spectral bound and a shifted tail test under the stated split and width assumptions. |
+| 34.10 | `rfExampleThreshold` | Inline only | The shifted test reaches a tenth at the stated width. Failure of the direct certificate is a limitation of that test. |
+| 34.11 | `rfTwoPointExcess` | Inline only | The two weights and two losses give equality for the closed event. The strict event on these same atoms has mass zero. |
+| 34.12 | `rfPlaneDot` | Inline only | Orthonormal synthesis preserves the two-coordinate dot product and the quarter turn gives a perpendicular vector. |
+| 34.13 | `rfPlaneProject` | Inline only | The complement projection formula is evaluated on plane inputs with positive leading parameter. |
+| 34.14 | `rfPlaneGain` | Inline only | A sharp squared norm for the plane row is attained using its representing vector. |
+| 34.15 | `rfRowSingular` | Inline only | A rank-one map with two nonzero factors has one-dimensional range and the stated squared singular gain. |
+| 34.16 | `rfSignAxes` | Inline only | Coordinatewise multiplication by real signs preserves inner products and is an involution. |
+| 34.17 | `rfMoveLine` | Inline only | Transport of a line through a sign change commutes with the diagonal action and yields the conjugated residual. |
+| 34.18 | `rfSignSpectral` | Inline only | Conjugation by the sign isometry preserves the worst residual norm. |
+| 34.19 | `rfSignFrobenius` | Inline only | The sum of squared residuals on the standard basis survives the sign change term by term. |
+| 34.20 | `rfTailCoordinates` | Inline only | A nonempty unit tail gives two orthonormal coordinate vectors after normalization. |
+| 34.21 | `rfActualPlane` | Inline only | The all-positive sampled line reduces the diagonal residual to a plane action and identity on the orthogonal complement. |
+| 34.22 | `rfAddComplement` | Inline only | A plane gain of at least one dominates the fixed complement in the full operator norm. |
+| 34.23 | `rfSignLoss` | Inline only | For every realized sign vector, positive tail size and leading entry at least one, the full residual has the claimed squared norm. |
+| 35.1 | `rfJensenPair` | `Powers.pair`, `Powers.averaged`, `Powers.moment`, `Powers.directions`, `Powers.reading`, `Powers.residual`, `Powers.rayleigh`, `Powers.spectral` | The variance identity and finite weighted power inequality include missing mass at zero. The spectral comparison takes a singular system, an orthonormal projector basis, a maximizing unit vector and a uniform powered bound as data. Section 35.7 removes the attainment hypothesis. |
+| 35.2 | `rfMomentBudget` | `Powers.tangent`, `Powers.power_order`, `Powers.rooted`, `Powers.decreasing` | The root test bounds a finite probability mean for every positive integer exponent and nonnegative numerator. Tail ratios decrease under powering. The moment estimate is an input. Sections 35.27–32 derive that input for Gaussian draws. |
 | 35.3 | `rfSixProducts` | `Powers.through`, `Powers.next`, `Powers.passes_count`, `Powers.products`, `Powers.minimum_work` | Equal ranges survive each exact basis change. The count includes extraction and proves that q at least two is necessary and sufficient for this test. No numerical stability of orthogonalization is assumed. |
 | 35.4 | `rfUnbroken` | `Powers.scale_warning` | The exponent is nineteen. The exact denominator is sixteen times the comparison denominator. The warning concerns scale only and predicts no specific rounding error. |
-| 36.1 | `rfAtOne` | `Powers.endpoint`, `Powers.parity`, `Powers.odd`, `Powers.invariant`, `Powers.bounded`, `Powers.history` | The polynomial recurrence yields the endpoint, parity, the odd factorization, the interval bound and membership of each filtered sample combination in the actual block history. Trigonometric representations are unnecessary. |
-| 36.2 | `rfLeakRoot` | `Powers.increasing`, `Powers.ratio`, `Powers.small`, `Powers.growth`, `Powers.ratio_bound`, `Powers.cancellation`, `Powers.projected`, `Powers.root`, `Powers.fraction` | The squared projection bound holds for every unit input under the stated exponential laws, a singular system, a padded right inverse on all leading rows, a tail operator bound and a basis containing the history. The rational root comparison is exact. Rank truncation is separate. |
+| 35.5 | `rfGainStep` | Inline only | The adjoint identity and the inner product inequality give the next gain estimate, including a zero input. |
+| 35.6 | `rfOddGain` | Inline only | Alternating a bounded map with its adjoint propagates a gain to each odd power. |
+| 35.7 | `rfPowerComparison` | Inline only | One output contraction is used for both sides of the odd-power norm comparison. Attainment is unnecessary. |
+| 35.8 | `rfIntegralPower` | Inline only | A positive integer moment bound controls the mean of a measurable nonnegative loss on a probability space. |
+| 35.9 | `rfFilterLeft` | Inline only | Reassociating the operator compositions identifies the right and left Gram recurrences on every vector. |
+| 35.10 | `rfSampleMoment` | Inline only | The pointwise contraction comparison passes to an integral for the same random contraction under the given regularity assumptions. |
+| 35.11 | `rfAddZeroWeight` | Inline only | The squared coordinates of a subunit vector become probability weights by adding the missing mass at zero. |
+| 35.12 | `rfLeftLength` | Inline only | An eigenbasis for the left Gram operator evaluates the squared adjoint norm as a weighted sum. |
+| 35.13 | `rfRayleighPair` | Inline only | A common basis and the given powered eigenvalue relation yield the two Rayleigh quotient comparison. |
+| 35.14 | `rfEigenCycle` | Inline only | The left Gram eigenvalue follows the odd exponent for each step of the right-hand recurrence. |
+| 35.15 | `rfRayleighFromCycle` | Inline only | The common basis comparison applies to the actual powered map obtained from that recurrence. |
+| 35.16 | `rfLongInput` | Inline only | A scalar identity operator with an input longer than one violates the unrestricted inequality. |
+| 35.17 | `rfNormalizeMoment` | Inline only | Factoring the positive scale out of the even powers gives an exact equality for every natural order. |
+| 35.18 | `rfTailContracts` | Inline only | Each normalized entry lies in the unit interval, so increasing the order cannot increase its contribution. |
+| 35.19 | `rfFlatTail` | Inline only | A flat positive tail contributes its full cardinality even after raising the order. |
+| 35.20 | `rfTwoTail` | Inline only | The two entries at full and half scale give an exact factor of sixteen in the decay of the excess. |
+| 35.21 | `rfTransportBasis` | Inline only | A linear image takes two sets with equal spans to two sets with equal spans. |
+| 35.22 | `rfAllBasisChanges` | Inline only | Repeated exact span replacement preserves the range at every iteration. No rounding model is used. |
+| 35.23 | `rfCountableTest` | Inline only | The lengths on a fixed dense sequence suffice to check the norm bound. |
+| 35.24 | `rfMeasuredNorm` | Inline only | Measurability on countably many test points gives measurability of the norm without a maximizing selection. |
+| 35.25 | `rfMeasuredProduct` | Inline only | For a fixed operator and measurable tests, the contraction hypothesis dominates both scalar readings. |
+| 35.26 | `rfMeasuredMoment` | Inline only | The measurable test formulation applies the moment estimate to a separable source. |
+| 35.27 | `rfPoweredData` | Inline only | The trailing orthogonality data and the powers of the trailing lengths are transported to the iterated map. |
+| 35.28 | `rfComplementTests` | Inline only | Testing projection away from sampled images gives measurable lengths for fixed input vectors. |
+| 35.29 | `rfGaussianPower` | Inline only | The integral of the original residual raised to the specified even power is controlled using the powered Gaussian sample. |
+| 35.30 | `rfNoMoment` | Inline only | Vanishing of the positive moment forces almost sure vanishing of the nonnegative reading. |
+| 35.31 | `rfGaussianCapture` | Inline only | The zero tail scale yields almost sure capture for the Gaussian construction without division by the scale. |
+| 35.32 | `rfGaussianScaled` | Inline only | A positive tail bound gives the normalized moment and mean estimate for the actual draw. |
+| 36.1 | `rfAtOne` | `Powers.endpoint`, `Powers.parity`, `Powers.odd`, `Powers.invariant`, `Powers.bounded`, `Powers.history` | The polynomial recurrence yields the endpoint, parity, the odd factorization, the interval bound and membership of each filtered sample combination in the actual block history. Sections 36.5–10 also prove the trigonometric formula and exact degree. |
+| 36.2 | `rfLeakRoot` | `Powers.increasing`, `Powers.ratio`, `Powers.small`, `Powers.growth`, `Powers.ratio_bound`, `Powers.cancellation`, `Powers.projected`, `Powers.root`, `Powers.fraction` | The squared projection bound holds for every unit input under the stated exponential laws, a singular system, a padded right inverse on all leading rows, a tail operator bound and a basis containing the history. The rational root comparison is exact. Section 36.34 derives the bound for the full history in singular coordinates. Rank truncation is separate. |
 | 36.3 | `rfFilter` | `Powers.five`, `Powers.quotient_example` | The six recurrence values, fifth power, endpoint and worked comparison of the two normalized leakage ratios are exact in an ordered field. |
 | 36.4 | `rfHistory` | `Powers.storage_cost`, `Powers.capacity` | Summing one full width for each retained block gives the candidate count. Width twenty-four fits exactly through round seven. This calculation excludes temporary memory and rank reduction. |
+| 36.5 | `rfChebZones` | Inline only | The first-kind polynomial has exact degree and the two real interval representations used in the filter. |
+| 36.6 | `rfCoshSmall` | Inline only | The small-argument hyperbolic cosine estimate retains the comparison with the value at one. |
+| 36.7 | `rfEdgeGrowth` | Inline only | The inverse hyperbolic cosine lower bound supplies a quantitative exponential response beyond the cutoff. |
+| 36.8 | `rfSkipEven` | Inline only | Two applications of the Chebyshev step eliminate the intervening parity. |
+| 36.9 | `rfOddFactor` | Inline only | An identity of polynomials factors out one variable and expresses the remainder in its square. |
+| 36.10 | `rfOddDegree` | Inline only | The quotient polynomial has exact degree q, and evaluation requires no division by a possibly zero argument. |
+| 36.11 | `rfOddOrdered` | Inline only | A coupled induction compares recurrence values and forward differences for two parameters above one. |
+| 36.12 | `rfOddRatio` | Inline only | The normalized inverse response decreases in the weak sense beyond the edge. |
+| 36.13 | `rfOddCutoff` | Inline only | At a positive cutoff the largest admissible ratio obeys the exponential estimate. |
+| 36.14 | `rfCompareFifth` | Inline only | The two fifth-order filters are evaluated with identical edge normalization and the original target in the numerator. |
+| 36.15 | `rfTanhSign` | Inline only | The hyperbolic tangent subtraction law supplies the derivative sign on the nonnegative half-line. |
+| 36.16 | `rfLogFilter` | Inline only | The two log cosh terms have the asserted derivative with positive arguments for the logarithms. |
+| 36.17 | `rfContinuousOrder` | Inline only | For real orders at least one the response quotient is monotone, independently of any polynomial representation. |
+| 36.18 | `rfHistoryFilter` | Inline only | Linear combinations of retained stages realize a polynomial of bounded degree for every column. |
+| 36.19 | `rfHistoryCheb` | Inline only | The odd Chebyshev column belongs to the retained history up to the stated integer round. |
+| 36.20 | `rfHistoryCoordinates` | Inline only | Linear synthesis transports this membership into the chosen output coordinates. |
+| 36.21 | `rfChebReflect` | Inline only | Reflection of the polynomial argument gives the parity factor at all natural orders, including zero. |
+| 36.22 | `rfSumErrors` | Inline only | The two scalar error contributions obey the sharp Euclidean two-coordinate inequality. |
+| 36.23 | `rfBlockOutput` | Inline only | Orthogonal input splitting and separate output bounds give an operator norm estimate. |
+| 36.24 | `rfExpBlocks` | Inline only | The exponential coefficient yields the squared correction under the root after the split estimate. |
+| 36.25 | `rfTrialBound` | Inline only | Approximation by a trial vector in the retained space controls the projection error on the high subspace. |
+| 36.26 | `rfOnRowsPerp` | Inline only | Orthogonality to a coordinate subspace forces the corresponding coordinates to vanish. |
+| 36.27 | `rfRowsNorm` | Inline only | Coordinatewise absolute bounds yield a norm bound by summing the squares. |
+| 36.28 | `rfColumnMix` | Inline only | A coefficient vector synthesizes an element of the space containing the given filtered columns. |
+| 36.29 | `rfTailThroughBound` | Inline only | A filter bounded by one on the trailing coordinates cannot increase the padded coupling norm. |
+| 36.30 | `rfPriceHigh` | Inline only | Scaling the high input by the target-to-response ratios bounds its norm and preserves support. |
+| 36.31 | `rfMatchHigh` | Inline only | A right inverse on the full leading block matches the high target and cancels all intervening rows. |
+| 36.32 | `rfLowRows` | Inline only | Outside the high support the diagonal bound controls the image of the entire orthogonal input component. |
+| 36.33 | `rfFilterTests` | Inline only | The same odd polynomial gives the high-row ratio estimate and the trailing response bound. |
+| 36.34 | `rfHistorySpectral` | Inline only | The projected diagonal map is controlled on the full history with the given leading inverse. No subsequent rank truncation is asserted. |
+| 36.35 | `rfMiddleExample` | Inline only | A three-coordinate example distinguishes solving the high row alone from imposing both leading constraints. |
+| 36.36 | `rfCheckDegree` | Inline only | A sufficient degree budget bounds the dimensionless leakage multiplier using the exponential test. |
 | 37.1 | `rfCompare` | `Truncation.right_split`, `Truncation.rank_iff`, `Truncation.short`, `Truncation.extremal`, `Truncation.compare`, `Truncation.projected_trial`, `Truncation.leading_bound`, `Truncation.sample_bound` | The proof derives the two matrix trial bounds, the exact error split, and optimality from a supplied spectral basis of the compressed matrix. Competitors supply a right frame of width k with zero coefficients allowed. Frame completion and Gaussian integration are external. |
 | 37.2 | `rfSeparateMax` | `Truncation.upper`, `Truncation.lower`, `Truncation.interlace`, `Truncation.spectral`, `Truncation.displayed_gram`, `Truncation.displayed_best`, `Truncation.exhibit`, `Truncation.separate_maxima` | A dimension argument transfers any rank factorization error bound to the compressed tail using supplied spectral coordinates. The example verifies the small optimum, squared losses on every input and unit witnesses attaining the separate maxima. |
 | 37.3 | `rfScore` | `Truncation.exact_tail`, `Truncation.score`, `Truncation.budget` | The exact matrix energy identity and both directions of the budget comparison hold for any orthonormal frames. A selected spectral frame identifies the score with the leading energy. No floating point tolerance is modeled. |

@@ -37,6 +37,27 @@ public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.Convex.Mul
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.RingTheory.Polynomial.Chebyshev
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Topology.DenseEmbedding
 public import MathBooks.Research.C26Support.GoldenThompsonInequality
 
 set_option doc.verso true
@@ -18321,7 +18342,7 @@ How can singular values far below the desired cutoff affect a spectral norm guar
 
 ## Two simple estimates
 
-Write σ for σₖ₊₁ and assume σ is positive. Set s = T/σ², where T is the sum of the squared singular values after k. This is the stable rank of the tail. It lies between one and ρ−k because the largest summand is σ². The spectral estimate in Chapter 32 and the inequality between spectral and Frobenius norms give an expected squared spectral error at most
+Write σ for σₖ₊₁ and assume σ is positive. We take k positive, p ≥ 2 and k+p independent standard Gaussian columns. Set s = T/σ², where T is the sum of the squared singular values after k. This is the stable rank of the tail. It lies between one and ρ−k because the largest summand is σ². The pointwise comparison of Chapter 32 and the average leakage from Chapter 33 give the following upper bound on the expected squared spectral error. Theorem 34.9 below justifies passing to the mean.
 
 σ² + kT/(p−1) = σ²(1 + ks/(p−1)).
 
@@ -18416,6 +18437,877 @@ theorem rfTailSplit (m b a : Nat) (h : b ≤ m) :
   rw [← Nat.add_mul, Nat.add_sub_of_le h]
 
 /-!
+The spectral norm takes a supremum after the columns have been drawn. To pass to its expectation, first show that this operation produces a measurable quantity.
+-/
+
+section
+
+open MeasureTheory
+open scoped InnerProductSpace
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    [MeasurableSpace Y] [BorelSpace Y]
+
+/-!
+
+## A measurable worst direction value
+
+A sample need not identify a unique worst direction. For a mean error estimate we need only its value. Instead of making a basis depend on the draw, we keep one frame throughout the experiment.
+
+**Lemma 34.5 · Measurable columns and the worst error.** Let M be a random linear operator between finite-dimensional real inner product spaces. Suppose the image of each vector of a fixed orthonormal basis is measurable and that every realization has operator norm at most a fixed constant. Then M itself is measurable and its squared operator norm is integrable for every probability law on the draws.
+
+**Proof.** Multiply each observed column by its fixed coordinate functional to obtain an operator of rank at most one. Its dependence on the column is continuous. The finite sum of these measurable operators agrees with M by expansion in the fixed basis. Taking the squared norm is continuous, and the square of the bound is integrable on a probability space. □
+-/
+
+theorem rfColumnsToNorm {Ω ι : Type} [MeasurableSpace Ω] [Fintype ι]
+    (M : Ω → X →L[ℝ] Y) (b : OrthonormalBasis ι ℝ X)
+    (col : ∀ i, Measurable (fun ω => M ω (b i)))
+    (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {C : ℝ} (bound : ∀ ω, ‖M ω‖ ≤ C) :
+    Measurable M ∧ Integrable (fun ω => ‖M ω‖^2) μ := by
+  let L := fun i =>
+    ContinuousLinearMap.smulRightL ℝ X Y (innerSL ℝ (b i))
+  have measurable : Measurable M := by
+    have eq : M = fun ω => ∑ i, L i (M ω (b i)) := by
+      funext ω
+      apply ContinuousLinearMap.ext
+      intro x
+      have e := congrArg (M ω) (b.sum_repr x)
+      simp only [map_sum,map_smul,b.repr_apply_apply] at e
+      rw [sum_apply]
+      exact e.symm
+    rw [eq]
+    exact Finset.measurable_sum _ fun i _ =>
+      (L i).continuous.measurable.comp (col i)
+  refine ⟨measurable,?_⟩
+  apply (integrable_const (C^2)).mono'
+    (measurable.norm.pow_const 2).aestronglyMeasurable
+  exact ae_of_all _ fun ω =>
+    (Real.norm_of_nonneg (sq_nonneg _)).le.trans
+      (pow_le_pow_left₀ (norm_nonneg _) (bound ω) 2)
+
+end
+
+section
+
+open scoped InnerProductSpace
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    {n m : Nat}
+
+/-!
+
+**Theorem 34.6 · Pay for the head and the tail differently.** Let M be a linear operator on a domain with a fixed orthonormal basis split into two blocks. Suppose the sum of the squared lengths of its leading columns is at most L. Suppose every combination of its trailing columns has squared length at most R times the sum of the squared coefficients, with R nonnegative. Then the squared operator norm is at most L+R.
+
+**Proof.** Denote the two sums of squared input coordinates by u and v. By Parseval their sum is the squared input length. For the leading part use the triangle inequality and then Cauchy–Schwarz on the absolute coefficients and column lengths. Its squared length is at most Lu. The remaining squared length is at most Rv by hypothesis. Thus the full length is bounded by √L√u + √R√v. Squaring gives at most (L+R)(u+v), since the difference is (√L√v−√R√u)². Take the operator bound. No orthogonality of the two output parts was used. □
+-/
+
+theorem rfSplitOperator (M : X →L[ℝ] Y)
+    (b : OrthonormalBasis (Fin (n+1) ⊕ Fin m) ℝ X)
+    {L R : ℝ} (pos : 0 ≤ R)
+    (head : (∑ j, ‖M (b (Sum.inl j))‖^2) ≤ L)
+    (tail : ∀ c : Fin m → ℝ,
+      ‖∑ i, c i • M (b (Sum.inr i))‖^2 ≤ R * ∑ i, (c i)^2) :
+    ‖M‖^2 ≤ L + R := by
+  have lp : 0 ≤ L := (Finset.sum_nonneg fun _ _ => sq_nonneg _).trans head
+  have p := add_nonneg lp pos
+  suffices h : ‖M‖ ≤ Real.sqrt (L+R) by
+    exact (pow_le_pow_left₀ (norm_nonneg _) h 2).trans_eq (Real.sq_sqrt p)
+  apply ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _)
+  intro x
+  let a := fun j => b.repr x (Sum.inl j)
+  let c := fun i => b.repr x (Sum.inr i)
+  let u := ∑ j, (a j)^2
+  let v := ∑ i, (c i)^2
+  have pu : 0 ≤ u := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have pv : 0 ≤ v := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have uv : u+v = ‖x‖^2 := by
+    have d := b.sum_sq_inner_right x
+    rw [Fintype.sum_sum_type] at d
+    simpa only [u,v,a,c,b.repr_apply_apply] using d
+  let H := fun j => M (b (Sum.inl j))
+  let w := ∑ j, a j • H j
+  let z := ∑ i, c i • M (b (Sum.inr i))
+  have eq : M x = w + z := by
+    have e := congrArg M (b.sum_repr x)
+    simp only [map_sum,map_smul] at e
+    rw [Fintype.sum_sum_type] at e
+    exact e.symm
+  have hw : ‖w‖^2 ≤ L*u := by
+    have tri : ‖w‖ ≤ ∑ j, ‖H j‖*|a j| := by
+      exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ =>
+        by rw [norm_smul,Real.norm_eq_abs,mul_comm])
+    apply (pow_le_pow_left₀ (norm_nonneg _) tri 2).trans
+    have d := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
+      (fun j => ‖H j‖) (fun j => |a j|)
+    simp only [sq_abs] at d
+    exact d.trans (mul_le_mul_of_nonneg_right head pu)
+  have hz : ‖z‖^2 ≤ R*v := tail c
+  have e : ‖M x‖ ≤ Real.sqrt L * Real.sqrt u +
+      Real.sqrt R * Real.sqrt v := by
+    rw [eq,← Real.sqrt_mul lp,← Real.sqrt_mul pos]
+    exact (norm_add_le _ _).trans (add_le_add
+      (Real.le_sqrt_of_sq_le hw) (Real.le_sqrt_of_sq_le hz))
+  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg
+    (Real.sqrt_nonneg _) (norm_nonneg _))).mp
+  apply (pow_le_pow_left₀ (norm_nonneg _) e 2).trans
+  rw [mul_pow,Real.sq_sqrt p,← uv]
+  have ident (a b c d : ℝ) :
+      (a^2+b^2)*(c^2+d^2) - (a*c+b*d)^2 = (a*d-b*c)^2 := by ring
+  have gap := ident (Real.sqrt L) (Real.sqrt R)
+    (Real.sqrt u) (Real.sqrt v)
+  rw [Real.sq_sqrt lp,Real.sq_sqrt pos,Real.sq_sqrt pu,
+    Real.sq_sqrt pv] at gap
+  exact sub_nonneg.mp ((sq_nonneg _).trans_eq gap.symm)
+
+end
+
+section
+
+open MeasureTheory
+
+/-!
+
+**Lemma 34.7 · Charge only the excess.** On a probability space let the integrable readings F and D satisfy D ≥ 0 and F ≤ R+D almost surely for a constant R. The mean of the positive part of F−R is at most the mean of D. The mean of F is at most R plus the mean of D. For any t positive the probability of F ≥ R+t is at most the mean of D divided by t, provided the event is measurable.
+
+**Proof.** Subtract R and take the maximum with zero. Both arguments of the maximum are bounded above by D off one null set. The maximum is integrable because F−R is integrable. Integrating the two pointwise inequalities gives both mean bounds. On the stated event the maximum is at least t. Apply Markov to this nonnegative excess. It is important that only the random allowance is divided by t. □
+-/
+
+theorem rfShiftedTail {Ω : Type} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {F D : Ω → ℝ} (fi : Integrable F μ) (di : Integrable D μ)
+    (dn : ∀ᵐ ω ∂μ, 0 ≤ D ω)
+    {R : ℝ} (cmp : ∀ᵐ ω ∂μ, F ω ≤ R + D ω) :
+    (∫ ω, max (F ω-R) 0 ∂μ) ≤ (∫ ω, D ω ∂μ) ∧
+    (∫ ω, F ω ∂μ) ≤ R + (∫ ω, D ω ∂μ) ∧
+    ∀ t : ℝ, 0 < t →
+      μ.real {ω | R+t ≤ F ω} ≤ (∫ ω, D ω ∂μ)/t := by
+  let G := fun ω => max (F ω-R) 0
+  have ci : Integrable (fun _ : Ω => R) μ := integrable_const _
+  have gi : Integrable G μ := (fi.sub ci).pos_part
+  have gd : ∀ᵐ ω ∂μ, G ω ≤ D ω :=
+    (cmp.and dn).mono fun ω h =>
+      max_le (sub_le_iff_le_add'.mpr h.1) h.2
+  have eg := integral_mono_ae gi di gd
+  refine ⟨eg,?_,?_⟩
+  · have e := integral_mono_ae fi (ci.add di) cmp
+    change (∫ ω, F ω ∂μ) ≤ ∫ ω, R + D ω ∂μ at e
+    simpa only [integral_add ci di,integral_const,probReal_univ,
+      one_smul] using e
+  intro t ht
+  have inc : {ω | R+t ≤ F ω} ⊆ {ω | t ≤ G ω} := by
+    intro ω h
+    exact (le_sub_iff_add_le'.mpr h).trans (le_max_left _ _)
+  have mark := mul_meas_ge_le_integral_of_nonneg
+    (ae_of_all μ fun ω => show 0 ≤ G ω from le_max_right _ _) gi t
+  rw [mul_comm] at mark
+  exact (measureReal_mono inc).trans ((le_div_iff₀ ht).mpr (mark.trans eg))
+
+end
+
+section
+
+open scoped InnerProductSpace
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    {n m l : Nat}
+
+/-!
+
+## A single experiment for both bounds
+
+Let M be the operator sending x to the part of Ax perpendicular to the span of the sampled images. We write its dependence on the sample explicitly. Use the same split basis, rows W and Z, and leakage D as in Chapter 33. The letter R now denotes an upper bound on the squared lengths of all trailing images.
+-/
+
+noncomputable def rfMiss (A : X →ₗ[ℝ] Y) (Ω : Fin l → X) : X →L[ℝ] Y :=
+  let S := Submodule.span ℝ (Set.range fun t => A (Ω t))
+  S.orthogonal.starProjection.comp A.toContinuousLinearMap
+
+/-!
+
+**Theorem 34.8 · A pointwise spectral comparison.** Suppose the trailing images of the basis under A are pairwise orthogonal with squared lengths sᵢ² ≤ R, where R is nonnegative. If H is a right inverse of W for this sample, the squared operator norm of M is at most R+D, using that very H.
+
+**Proof.** By Proposition 33.32 the sample span contains a vector differing from the j-th leading image by a combination of trailing images. By Lemma 33.33 the squared length of that difference is the sum of sᵢ² times the squared pairing of column j of H with row i of Z. The nearest point is at least as good. Summing these leading costs and exchanging the sums gives D. For a combination of trailing inputs, applying A gives squared length at most R times the squared coefficient length by orthogonality. Projection onto the complement cannot increase that length. Apply Theorem 34.6. □
+-/
+
+theorem rfPointwiseWorst
+    (A : X →ₗ[ℝ] Y)
+    (b : OrthonormalBasis (Fin (n+1) ⊕ Fin m) ℝ X)
+    (s : Fin m → ℝ)
+    (orth : ∀ i j, i ≠ j →
+      ⟪A (b (Sum.inr i)),A (b (Sum.inr j))⟫_ℝ = 0)
+    (size : ∀ i, ‖A (b (Sum.inr i))‖^2 = (s i)^2)
+    {R : ℝ} (pos : 0 ≤ R) (cap : ∀ i, (s i)^2 ≤ R)
+    (Ω : Fin l → X)
+    (H : Fin (n+1) → EuclideanSpace ℝ (Fin l))
+    (right : rfIsRight (rfBlocks b Ω).1 H) :
+    ‖rfMiss A Ω‖^2 ≤ R + rfLeak s H (rfBlocks b Ω).2 := by
+  let S := Submodule.span ℝ (Set.range fun t => A (Ω t))
+  let P := S.orthogonal.starProjection
+  let Z := (rfBlocks b Ω).2
+  let y := fun i => A (b (Sum.inr i))
+  rw [add_comm R]
+  refine rfSplitOperator (rfMiss A Ω) b pos ?_ ?_
+  · have one (j) : ‖rfMiss A Ω (b (Sum.inl j))‖^2 ≤
+        ∑ i, (s i)^2 * ⟪H j,Z i⟫_ℝ^2 := by
+      let x := A (b (Sum.inl j))
+      let c := fun i => ⟪H j,Z i⟫_ℝ
+      let v := ∑ i, c i • y i
+      have mem : x + v ∈ S := rfCancel A b Ω H right j
+      change ‖S.orthogonal.starProjection x‖^2 ≤ _
+      rw [Submodule.norm_starProjection_eq_infDist,
+        Submodule.orthogonal_orthogonal]
+      have h := Metric.infDist_le_dist_of_mem (x := x)
+        (show x + v ∈ (S : Set Y) from mem)
+      rw [dist_eq_norm, show x - (x+v) = -v by abel,norm_neg] at h
+      exact (pow_le_pow_left₀ Metric.infDist_nonneg h 2).trans_eq
+        (rfOrthogonalSum y s c orth size)
+    apply (Finset.sum_le_sum fun j _ => one j).trans_eq
+    rw [Finset.sum_comm]
+    unfold rfLeak
+    refine Finset.sum_congr rfl fun i _ => ?_
+    exact (Finset.mul_sum _ _ _).symm
+  · intro c
+    change ‖∑ i, c i • P (y i)‖^2 ≤ _
+    have eq : (∑ i, c i • P (y i)) = P (∑ i, c i • y i) := by
+      simp only [map_sum,map_smul]
+    rw [eq]
+    apply (pow_le_pow_left₀ (norm_nonneg _)
+      (S.orthogonal.norm_starProjection_apply_le _) 2).trans
+    rw [rfOrthogonalSum y s c orth size,Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ =>
+      mul_le_mul_of_nonneg_right (cap i) (sq_nonneg _)
+
+variable [MeasurableSpace X] [BorelSpace X]
+    [MeasurableSpace Y] [BorelSpace Y]
+
+
+section
+set_option maxHeartbeats 800000
+
+/-!
+**Theorem 34.9 · Spectral error from Gaussian columns.** Keep the trailing-image hypotheses of Theorem 34.8. For k = n+1 and p greater than one take k+p independent standard Gaussian input columns. Put T = Σsᵢ² and B = Tk/(p−1). Then M is measurable, its squared norm is integrable, the mean excess above R is at most B and the mean squared norm is at most R+B. For every t positive the probability of squared norm at least R+t is at most B/t.
+
+**Proof.** For any fixed basis input the residual is measurable by Lemma 33.21. Projection gives the original operator norm as a uniform bound. Lemma 34.5 now applies even at samples of deficient rank. By Theorem 33.30 the leading and trailing rows have a product law. The inverse constructed in Chapter 33 is a right inverse almost surely by Theorem 33.23. Use this inverse in Theorem 34.8 on that event. The leakage is nonnegative and has mean B by Theorem 33.26, pulled back to the original sample through the same block map. Lemma 34.7 gives all three bounds. The bad event is measurable by continuity of the squared norm. In a singular basis we can take R equal to the first squared tail singular value. □
+-/
+
+theorem rfGaussianSpectral
+    (A : X →ₗ[ℝ] Y)
+    (b : OrthonormalBasis (Fin (n+1) ⊕ Fin m) ℝ X)
+    (s : Fin m → ℝ)
+    (orth : ∀ i j, i ≠ j →
+      ⟪A (b (Sum.inr i)),A (b (Sum.inr j))⟫_ℝ = 0)
+    (size : ∀ i, ‖A (b (Sum.inr i))‖^2 = (s i)^2)
+    {R : ℝ} (pos : 0 ≤ R) (cap : ∀ i, (s i)^2 ≤ R)
+    (p : Nat) (hp : 1 < p) :
+    let μ := Measure.pi fun _ : Fin (n+1+p) => stdGaussian X
+    let B := (∑ i, (s i)^2) * (((n : ℝ)+1)/(p-1 : ℝ))
+    let F := fun Ω : Fin (n+1+p) → X => ‖rfMiss A Ω‖^2
+    Measurable (rfMiss A (l := n+1+p)) ∧ Integrable F μ ∧
+    (∫ Ω, max (F Ω-R) 0 ∂μ) ≤ B ∧
+    (∫ Ω, F Ω ∂μ) ≤ R + B ∧
+    ∀ t : ℝ, 0 < t → μ.real {Ω | R+t ≤ F Ω} ≤ B/t := by
+  intro μ B F
+  have mg : Measurable (fun Ω : Fin (n+1+p) → X =>
+      fun t => A (Ω t)) :=
+    measurable_pi_iff.mpr fun t =>
+      A.continuous_of_finiteDimensional.measurable.comp
+        (measurable_pi_apply t)
+  have col (i : Fin (n+1) ⊕ Fin m) : Measurable (fun Ω : Fin (n+1+p) → X =>
+      rfMiss A Ω (b i)) := by
+    change Measurable (fun Ω : Fin (n+1+p) → X =>
+      rfPerp (fun t => A (Ω t)) (A (b i)))
+    have pair : Measurable (fun Ω : Fin (n+1+p) → X =>
+          ((fun t => A (Ω t)),A (b i))) := mg.prodMk measurable_const
+    have readout := (rfPerpMeasurable (E := Y) (n := n+1+p)).2.1
+    have combined := readout.comp pair
+    simpa only [Function.comp_def] using combined
+  have bd (Ω : Fin (n+1+p) → X) :
+      ‖rfMiss A Ω‖ ≤ ‖A.toContinuousLinearMap‖ := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    intro x
+    let S := Submodule.span ℝ (Set.range fun t => A (Ω t))
+    exact (S.orthogonal.norm_starProjection_apply_le (A x)).trans
+      (A.toContinuousLinearMap.le_opNorm x)
+  obtain ⟨meas,fi⟩ := rfColumnsToNorm
+    (Ω := Fin (n+1+p) → X) (rfMiss A (l := n+1+p)) b col μ bd
+  refine ⟨meas,fi,?_⟩
+  let E := EuclideanSpace ℝ (Fin (n+1+p))
+  let γ := stdGaussian E
+  let ν := Measure.pi fun _ : Fin (n+1) => γ
+  let ξ := Measure.pi fun _ : Fin m => γ
+  let U := rfBlocks b (l := n+1+p)
+  let D := fun q : (Fin (n+1) → E) × (Fin m → E) =>
+    rfLeak s (rfInverse q.1) q.2
+  have dim : Module.finrank ℝ E = n+1+p := finrank_euclideanSpace_fin
+  have joint : MeasurePreserving U μ (ν.prod ξ) :=
+    rfBlocksLaw b (n+1+p)
+  have leading : MeasurePreserving (fun Ω => (U Ω).1) μ ν :=
+    measurePreserving_fst.comp joint
+  have right : ∀ᵐ Ω ∂μ,
+      rfIsRight (U Ω).1 (rfInverse (U Ω).1) :=
+    leading.quasiMeasurePreserving.tendsto_ae.eventually
+      ((rfInverseLaw n p dim).2.1.mono fun _ h => h.1)
+  have law := rfLeakLaw s n p dim
+  have hd : Integrable D (ν.prod ξ) := law.1.mpr (Or.inr hp)
+  have pull : Integrable (D ∘ U) μ := joint.integrable_comp_of_integrable hd
+  have dn : ∀ᵐ Ω ∂μ, 0 ≤ (D ∘ U) Ω := by
+    apply ae_of_all
+    intro Ω
+    change 0 ≤ rfLeak s (rfInverse (U Ω).1) (U Ω).2
+    unfold rfLeak
+    exact Finset.sum_nonneg fun _ _ =>
+      mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+  have cmp : ∀ᵐ Ω ∂μ, F Ω ≤ R + (D ∘ U) Ω :=
+    right.mono fun Ω h =>
+      rfPointwiseWorst A b s orth size pos cap Ω (rfInverse (U Ω).1) h
+  have mean : (∫ Ω, (D ∘ U) Ω ∂μ) = B := by
+    rw [joint.hasLaw.integral_comp hd.aestronglyMeasurable]
+    exact law.2 hp
+  have res := rfShiftedTail (μ := μ) (F := F) (D := D ∘ U) (R := R)
+    fi pull dn cmp
+  rw [mean] at res
+  exact res
+
+end
+
+end
+
+section
+
+/-!
+
+**Example 34.10 · A target missed by the unshifted test.** Take six leading columns and tail energy five times the positive squared tail scale R. Ask for a probability at most one tenth that the residual norm is at least twice the square root of R. The excess test certifies this for every p ≥ 101. The direct Markov test using the displayed upper bound on the mean squared norm cannot certify it for any p.
+
+**Proof.** The squared threshold is 4R. The random allowance B is 30R/(p−1), so the test on the excess gives B/(3R) = 10/(p−1). For integer p greater than one this is at most one tenth precisely from 101 onward. The direct comparison gives (R+B)/(4R), which exceeds one quarter. These are thresholds for the certificates. They do not determine the actual failure probability. □
+-/
+
+theorem rfExampleThreshold {R : ℝ} (h : 0 < R)
+    (p : ℕ) (hp : 1 < p) :
+    let B := (5*R)*(6/((p : ℝ)-1))
+    (2*Real.sqrt R)^2 = R+3*R ∧
+    (B/(3*R) ≤ 1/10 ↔ 101 ≤ p) ∧
+    1/4 < (R+B)/(4*R) := by
+  intro B
+  have pos : 0 < (p : ℝ)-1 := sub_pos.mpr (by exact_mod_cast hp)
+  have cut : B/(3*R) = 10/((p : ℝ)-1) := by
+    unfold B
+    field_simp
+    ring
+  refine ⟨?_,?_,?_⟩
+  · rw [mul_pow,Real.sq_sqrt h.le]
+    ring
+  · rw [cut,div_le_iff₀ pos]
+    have eq : (10:ℝ) ≤ 1/10*((p : ℝ)-1) ↔ 101 ≤ (p : ℝ) := by
+      constructor <;> intro t <;> linarith
+    rw [eq]
+    exact_mod_cast Iff.rfl
+  · have hb : 0 < B := by unfold B; positivity
+    rw [lt_div_iff₀ (by positivity)]
+    linarith
+
+/-!
+
+**Exercise 34.11 · Can a smaller factor follow from the mean alone? ★★★** Take 0 ≤ B ≤ t with t positive. On a two-point space construct nonnegative excess D of mean B and loss F = R+D with R nonnegative. Make the probability of F ≥ R+t exactly B/t. What changes if the event uses a strict inequality?
+
+**First hint.** Place the high reading directly at the threshold. **Second hint.** The smaller reading should consume none of the mean budget. Test the same pair against both events.
+
+**Solution.** Give the high point mass B/t and the other point mass 1−B/t. Use excess t at the first and zero at the second. The mean is B and precisely the high point meets the weak threshold. Neither exceeds it strictly. This proves sharpness over all such two-point experiments for the weak event. It asserts no sharpness for the narrower Gaussian family. □
+-/
+
+theorem rfTwoPointExcess {R B t : ℝ} (h : 0 ≤ R) (b : 0 ≤ B)
+    (cap : B ≤ t) (p : 0 < t) :
+    ∃ q : ℝ, 0 ≤ q ∧ 0 ≤ 1-q ∧ q+(1-q) = 1 ∧
+      0 ≤ R+t ∧ q*t + (1-q)*0 = B ∧
+      (if R+t ≤ R+t then q else 0) +
+        (if R+t ≤ R then 1-q else 0) = B/t ∧
+      (if R+t < R+t then q else 0) +
+        (if R+t < R then 1-q else 0) = 0 := by
+  have lt : R < R+t := lt_add_of_pos_right _ p
+  refine ⟨B/t,div_nonneg b p.le,
+    sub_nonneg.mpr ((div_le_iff₀ p).mpr (by simpa using cap)),
+    by ring,add_nonneg h p.le,?_,?_,?_⟩
+  · rw [div_mul_cancel₀ _ p.ne',mul_zero,add_zero]
+  · simp [not_le.mpr lt]
+  · simp [not_lt.mpr lt.le]
+
+end
+
+section
+
+open InnerProductSpace ContinuousLinearMap
+open scoped InnerProductSpace
+
+variable {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    {e u : X} (he : ‖e‖ = 1) (hu : ‖u‖ = 1) (perp : ⟪e,u⟫_ℝ = 0)
+
+
+section
+include he hu perp
+
+/-!
+## A second route to the exact loss of a sign column
+
+The direct minimization in the main text lets the input depend on the signs. Here we construct the two singular directions in the exceptional plane. Let e point along the leading axis and u along the normalized tail. Write r for the length of the unnormalized tail, so r² = m in the example. Work first with an arbitrary pair of orthonormal vectors in a real inner product space.
+
+**Lemma 34.12 · Reading the plane.** In these coordinates inner products are ordinary dot products. The sampled direction Le+ru and its quarter turn −re+Lu are orthogonal and both have squared length L²+r².
+
+**Proof.** Expand the two sums in the inner product. The off-diagonal terms vanish by symmetry and orthogonality. Each diagonal product multiplies one. Substitute the two coordinate pairs. Their dot product is −Lr+rL and each squared length is L²+r². □
+-/
+
+theorem rfPlaneDot (L r : ℝ) :
+    (∀ a b c d : ℝ, ⟪a • e + b • u,c • e + d • u⟫_ℝ = a*c+b*d) ∧
+    ⟪L • e + r • u,(-r) • e + L • u⟫_ℝ = 0 ∧
+    ‖L • e + r • u‖^2 = L^2+r^2 ∧ ‖(-r) • e + L • u‖^2 = L^2+r^2 := by
+  have dot (a b c d : ℝ) :
+      ⟪a • e + b • u,c • e + d • u⟫_ℝ = a*c+b*d := by
+    have rev : ⟪u,e⟫_ℝ = 0 := (real_inner_comm _ _).trans perp
+    simp [inner_add_left,inner_add_right,real_inner_smul_left,
+      real_inner_smul_right,perp,rev,he,hu]
+    ring
+  refine ⟨dot,?_,?_,?_⟩
+  · rw [dot]; ring
+  · rw [← real_inner_self_eq_norm_sq,dot]; ring
+  · rw [← real_inner_self_eq_norm_sq,dot]; ring
+
+end
+
+
+section
+include he hu perp
+
+/-!
+**Proposition 34.13 · Projecting on the complementary line.** Put d = L²+r² and suppose L is positive. For plane input ae+bu the diagonal map gives Lae+bu. Its orthogonal projection off the sampled direction equals the rank-one map with output vector −re+Lu and row vector (−Lr/d)e+(L/d)u applied to the original input.
+
+**Proof.** Subtract the projection on the sampled line. By Lemma 34.12 the coefficient to subtract is (L²a+rb)/d. The remaining leading component is −rL(b−ra)/d, and the remaining tail component is L²(b−ra)/d. Factor out L(b−ra)/d. This factor is the inner product of the stated row with the original input. Multiplying the row pairing by the output vector is the definition of the rank-one map. □
+-/
+
+theorem rfPlaneProject (L r a b : ℝ) (pos : 0 < L) :
+    let d := L^2+r^2
+    let v := L • e + r • u
+    let w := (-r) • e + L • u
+    let z := (-L*r/d) • e + (L/d) • u
+    (Submodule.span ℝ ({v} : Set X)).orthogonal.starProjection
+        ((L*a) • e + b • u) = rankOne ℝ w z (a • e + b • u) := by
+  dsimp only
+  obtain ⟨dot,_,size,_⟩ := rfPlaneDot he hu perp L r
+  have hd : 0 < L^2+r^2 := by positivity
+  rw [Submodule.starProjection_orthogonal_val,Submodule.starProjection_singleton,
+    rankOne_apply,dot,dot,size]
+  simp only [RCLike.ofReal_real_eq_id, id_eq, smul_add,smul_smul,add_sub_add_comm,
+    ← sub_smul]
+  congr 2 <;> field_simp <;> ring
+
+end
+
+
+section
+include he hu perp
+
+/-!
+**Theorem 34.14 · The nonzero gain.** For L positive the squared norm of this rank-one operator is L²(1+r²)/(L²+r²). The perpendicular direction becomes a unit vector on division by √(L²+r²). If L > 1 and r is positive, the squared norm strictly exceeds one.
+
+**Proof.** The squared length of the output vector is d. The row has squared length L²(r²+1)/d² by the coordinate formula. Cauchy–Schwarz bounds the operator norm by the product of the two lengths, with equality on the normalized row direction. The row is nonzero since L/d is positive. Multiply and cancel d. Normalizing the output uses the first length calculation. Finally the numerator minus the denominator is (L²−1)r², strictly positive under the extra hypotheses. □
+-/
+
+theorem rfPlaneGain (L r : ℝ) (pos : 0 < L) :
+    let d := L^2+r^2
+    let w := (-r) • e + L • u
+    let z := (-L*r/d) • e + (L/d) • u
+    ‖rankOne ℝ w z‖^2 = L^2*(1+r^2)/d ∧
+    ‖(Real.sqrt d)⁻¹ • w‖ = 1 ∧
+    (1 < L → 0 < r → 1 < ‖rankOne ℝ w z‖^2) := by
+  intro d w z
+  have hd : 0 < d := by unfold d; positivity
+  obtain ⟨dot,_,_,nw⟩ := rfPlaneDot he hu perp L r
+  have hw : ‖w‖^2 = d := nw
+  have nz : ‖z‖^2 = L^2*(1+r^2)/d^2 := by
+    unfold z
+    rw [← real_inner_self_eq_norm_sq,dot]
+    field_simp
+    ring
+  have gain : ‖rankOne ℝ w z‖^2 = L^2*(1+r^2)/d := by
+    rw [norm_rankOne,mul_pow,hw,nz]
+    field_simp
+  refine ⟨gain,?_,?_⟩
+  · rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by positivity)]
+    have h : ‖w‖ = Real.sqrt d := by rw [← hw,Real.sqrt_sq (norm_nonneg _)]
+    rw [h,inv_mul_cancel₀ (Real.sqrt_pos.mpr hd).ne']
+  · intro l t
+    rw [gain,lt_div_iff₀ hd]
+    unfold d
+    nlinarith only [mul_pos (sub_pos.mpr (one_lt_pow₀ l (by decide : (2:Nat) ≠ 0)))
+      (sq_pos_of_pos t)]
+
+end
+
+/-!
+
+**Lemma 34.15 · Why only one singular value survives.** Let w and z be nonzero. The map sending x to its inner product with z times w has range exactly the line through w. Its Gram operator sends z to the product of the two squared lengths times z and kills every vector orthogonal to z. This identifies the single nonzero squared singular value.
+
+**Proof.** Every output belongs to the line. The input z divided by its squared length gives w, so linearity gives every multiple of w. The adjoint interchanges the two vectors by symmetry of the real inner product. Applying the original map and then the adjoint to z supplies the two squared lengths. A vector perpendicular to z is already killed at the first step. □
+-/
+
+theorem rfRowSingular [CompleteSpace X] (w z : X) (hw : w ≠ 0) (hz : z ≠ 0) :
+    let M := rankOne ℝ w z
+    LinearMap.range M.toLinearMap = Submodule.span ℝ ({w} : Set X) ∧
+    0 < ‖w‖^2 * ‖z‖^2 ∧ adjoint M (M z) = (‖w‖^2 * ‖z‖^2) • z ∧
+    ∀ x, ⟪z,x⟫_ℝ = 0 → adjoint M (M x) = 0 := by
+  have n := norm_pos_iff.mpr hz
+  have m := norm_pos_iff.mpr hw
+  dsimp only
+  refine ⟨?_,by positivity,?_,?_⟩
+  · apply le_antisymm
+    · rintro _ ⟨x,rfl⟩
+      exact Submodule.mem_span_singleton.mpr ⟨⟪z,x⟫_ℝ,rfl⟩
+    · apply Submodule.span_le.mpr
+      intro y hy
+      have eq : y = w := hy
+      subst y
+      refine ⟨(‖z‖^2)⁻¹ • z,?_⟩
+      change rankOne ℝ w z _ = w
+      rw [map_smul,rankOne_apply,real_inner_self_eq_norm_sq,inv_smul_smul₀ (by positivity)]
+  · rw [adjoint_rankOne,rankOne_apply,rankOne_apply,real_inner_smul_right,
+      real_inner_self_eq_norm_sq,real_inner_self_eq_norm_sq,mul_comm]
+  · intro x h
+    rw [rankOne_apply,h,zero_smul,map_zero]
+
+end
+
+section
+
+open scoped InnerProductSpace
+open WithLp
+
+variable {I : Type} [Fintype I]
+
+
+noncomputable def rfScaleAxes (a : I → ℝ) :
+    EuclideanSpace ℝ I →L[ℝ] EuclideanSpace ℝ I :=
+  LinearMap.toContinuousLinearMap
+    (show EuclideanSpace ℝ I →ₗ[ℝ] EuclideanSpace ℝ I from
+      { toFun := fun x => toLp 2 (fun i => a i * x i)
+        map_add' := by
+          intro x y
+          ext i
+          exact mul_add _ _ _
+        map_smul' := by
+          intro c x
+          ext i
+          exact mul_left_comm (a i) c (x i) })
+
+/-!
+## Why every sign pattern has the same two residual norms
+
+**Lemma 34.16 · A change of signs in the coordinates.** On a finite real coordinate space let D multiply coordinate i by sᵢ with sᵢ² = 1. Then D is its own inverse and preserves both inner products and norms. It commutes with every diagonal map A.
+
+**Proof.** In each coordinate the second application introduces a factor of one. In a dot product each summand has one factor sᵢ from each vector. Cancel their product and sum. Apply this equality to a vector paired with itself and take the nonnegative square root. In each coordinate the two diagonal factors commute in the real field. □
+-/
+
+theorem rfSignAxes (s : I → ℝ) (hs : ∀ i, s i ^ 2 = 1) :
+    let D := rfScaleAxes s
+    (∀ x, D (D x) = x) ∧ (∀ x y, ⟪D x,D y⟫_ℝ = ⟪x,y⟫_ℝ) ∧
+    (∀ x, ‖D x‖ = ‖x‖) ∧ (∀ a x, rfScaleAxes a (D x) = D (rfScaleAxes a x)) := by
+  intro D
+  have inv (x) : D (D x) = x := by
+    ext i
+    change s i * (s i * x i) = x i
+    rw [← mul_assoc,← sq,hs,one_mul]
+  have dot (x y) : ⟪D x,D y⟫_ℝ = ⟪x,y⟫_ℝ := by
+    rw [PiLp.inner_apply,PiLp.inner_apply]
+    apply Finset.sum_congr rfl
+    intro i _
+    change ⟪s i * x i,s i * y i⟫_ℝ = ⟪x i,y i⟫_ℝ
+    rw [Real.inner_apply,Real.inner_apply,
+      mul_mul_mul_comm,← sq,hs,one_mul]
+  refine ⟨inv,dot,?_,?_⟩
+  · intro x
+    apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    rw [← real_inner_self_eq_norm_sq,← real_inner_self_eq_norm_sq,dot]
+  · intro a x
+    ext i
+    exact mul_left_comm (a i) (s i) (x i)
+
+
+noncomputable def rfLineMiss (a : I → ℝ) (v : EuclideanSpace ℝ I) :=
+  (Submodule.span ℝ ({v} : Set (EuclideanSpace ℝ I))).orthogonal.starProjection.comp
+    (rfScaleAxes a)
+
+/-!
+**Proposition 34.17 · Projection after a change of signs.** For a diagonal A write Eᵥ for A followed by projection onto the orthogonal complement of the line spanned by v. Then E at Dv applied to Dx equals D applied to Eᵥx. No assumption that v is nonzero is required.
+
+**Proof.** The residual subtracts the component along v. Its scalar coefficient is the pairing of v with Ax divided by the squared length of v. Moving D through A and applying Lemma 34.16 to both the pairing and the length preserves the coefficient. The direction being subtracted becomes Dv. When v is zero the component subtracted on either side is zero. □
+-/
+
+theorem rfMoveLine (s : I → ℝ) (hs : ∀ i, s i ^ 2 = 1)
+    (a : I → ℝ) (v x : EuclideanSpace ℝ I) :
+    let D := rfScaleAxes s
+    rfLineMiss a (D v) (D x) = D (rfLineMiss a v x) := by
+  obtain ⟨_,dot,norm,comm⟩ := rfSignAxes s hs
+  dsimp only [rfLineMiss,ContinuousLinearMap.comp_apply]
+  rw [Submodule.starProjection_orthogonal_val,Submodule.starProjection_orthogonal_val,
+    Submodule.starProjection_singleton,Submodule.starProjection_singleton,comm,
+    dot,norm,map_sub,map_smul]
+
+/-!
+
+**Theorem 34.18 · Spectral error is unchanged.** With this notation the residual operators for Dv and v have equal operator norm. In particular take v to be the image of the all-ones vector under A. The sampled image of the signs is Dv, so every realized sign column has the same spectral loss.
+
+**Proof.** To bound a residual at an arbitrary input x, express it as the residual at D applied to Dx, using the involution in Lemma 34.16. Proposition 34.17 and length preservation then bound its length by the other operator norm times ‖x‖. Apply this argument again with the two directions exchanged, since applying D twice restores v. □
+-/
+
+theorem rfSignSpectral (s : I → ℝ) (hs : ∀ i, s i ^ 2 = 1)
+    (a : I → ℝ) (v : EuclideanSpace ℝ I) :
+    ‖rfLineMiss a (rfScaleAxes s v)‖ = ‖rfLineMiss a v‖ ∧
+    rfScaleAxes a (toLp 2 s) = rfScaleAxes s (rfScaleAxes a (toLp 2 fun _ => 1)) := by
+  let D := rfScaleAxes s
+  obtain ⟨inv,_,iso,_⟩ := rfSignAxes s hs
+  have le (w) : ‖rfLineMiss a (D w)‖ ≤ ‖rfLineMiss a w‖ := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+    intro x
+    have e : rfLineMiss a (D w) x = D (rfLineMiss a w (D x)) := by
+      have h := rfMoveLine s hs a w (D x)
+      change rfLineMiss a (D w) (D (D x)) = D (rfLineMiss a w (D x)) at h
+      rw [inv] at h
+      exact h
+    rw [e,iso]
+    exact ((rfLineMiss a w).le_opNorm (D x)).trans_eq (by rw [iso])
+  refine ⟨le_antisymm (le v) ?_,?_⟩
+  · have h := le (D v)
+    rw [inv] at h
+    exact h
+  · ext i
+    change a i * s i = s i * (a i * 1)
+    rw [mul_one,mul_comm]
+
+/-!
+
+**Exercise 34.19 · Frobenius error. ★★** Show that the sum of squared residual lengths over all standard basis vectors is unchanged when v becomes Dv.
+
+**First hint.** Determine the image of the i-th basis vector under D. **Second hint.** Compare the residuals at that vector using Proposition 34.17. Extract the sign by linearity.
+
+**Solution.** In the i-th coordinate the change of signs multiplies the basis vector by sᵢ. In all other coordinates the entry stays zero. The squared length of the resulting residual therefore picks up a factor |sᵢ|² = 1. On the other side of Proposition 34.17, D preserves length. Sum the resulting identity over all i. □
+-/
+
+theorem rfSignFrobenius [DecidableEq I] (s : I → ℝ) (hs : ∀ i, s i ^ 2 = 1)
+    (a : I → ℝ) (v : EuclideanSpace ℝ I) :
+    (∑ i, ‖rfLineMiss a (rfScaleAxes s v) (EuclideanSpace.single i 1)‖^2) =
+    ∑ i, ‖rfLineMiss a v (EuclideanSpace.single i 1)‖^2 := by
+  apply Finset.sum_congr rfl
+  intro i _
+  let b := EuclideanSpace.single i (1:ℝ)
+  have e : rfScaleAxes s b = s i • b := by
+    ext j
+    change s j * b j = s i * b j
+    by_cases h : j = i
+    · rw [h]
+    · simp [b,h]
+  have h := congrArg (fun w => ‖w‖^2) (rfMoveLine s hs a v b)
+  rw [e,map_smul,norm_smul,mul_pow,Real.norm_eq_abs,sq_abs,hs,one_mul,
+    (rfSignAxes s hs).2.2.1] at h
+  exact h
+
+end
+
+section
+
+open scoped InnerProductSpace
+open WithLp
+variable {m : Nat}
+
+
+noncomputable def rfLeadingAxis (m : Nat) : EuclideanSpace ℝ (Fin (m+1)) :=
+  EuclideanSpace.single 0 1
+
+noncomputable def rfTailAxis (m : Nat) : EuclideanSpace ℝ (Fin (m+1)) :=
+  (Real.sqrt m)⁻¹ • toLp 2 (fun i => if i = 0 then (0:ℝ) else 1)
+
+noncomputable def rfTiltScale (m : Nat) (L : ℝ) (i : Fin (m+1)) :=
+  if i = 0 then L else (1:ℝ)
+
+/-!
+## Back to the diagonal matrix
+
+**Lemma 34.20 · A unit vector along the tail.** Let m be positive. In dimension m+1 let e be the first standard basis vector. Let t have zero leading entry and m ones after it. Then t has length √m. Dividing it by √m gives a unit vector u orthogonal to e. Multiplying the all-ones input by the diagonal with entries L,1,…,1 gives Le+√m u.
+
+**Proof.** The leading entry contributes zero to the squared norm of t. The remaining m entries contribute one each. The positive square root is nonzero, so normalization and rescaling cancel. Orthogonality follows from the leading entry. The final identity now holds coordinate by coordinate. □
+-/
+
+theorem rfTailCoordinates (hm : 0 < m) (L : ℝ) :
+    let e := rfLeadingAxis m
+    let u := rfTailAxis m
+    let r := Real.sqrt m
+    ‖e‖ = 1 ∧ ‖u‖ = 1 ∧ ⟪e,u⟫_ℝ = 0 ∧ r^2 = (m:ℝ) ∧
+    rfScaleAxes (rfTiltScale m L) (toLp 2 fun _ => 1) = L • e + r • u := by
+  intro e u r
+  let t : EuclideanSpace ℝ (Fin (m+1)) := toLp 2 (fun i => if i = 0 then 0 else 1)
+  have hr : 0 < r := by unfold r; positivity
+  have length : ‖t‖^2 = (m:ℝ) := by
+    rw [EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_succ]
+    simp [t]
+  have lt : ‖t‖ = r := by unfold r; rw [← length,Real.sqrt_sq (norm_nonneg _)]
+  refine ⟨?_,?_,?_,Real.sq_sqrt (Nat.cast_nonneg _),?_⟩
+  · exact EuclideanSpace.orthonormal_single.1 0
+  · change ‖r⁻¹ • t‖ = 1
+    rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hr),lt,inv_mul_cancel₀ hr.ne']
+  · unfold e rfLeadingAxis
+    rw [EuclideanSpace.inner_single_left]
+    simp [u,rfTailAxis]
+  · have et : r • u = t := smul_inv_smul₀ hr.ne' t
+    rw [et]
+    ext i
+    change rfTiltScale m L i * 1 = L * e i + t i
+    by_cases h : i = 0 <;> simp [e,t,rfLeadingAxis,rfTiltScale,h]
+
+/-!
+
+**Theorem 34.21 · The exceptional plane and its complement.** Keep m positive and take L positive. Put r = √m and d = L²+r². For the all-ones sample the residual restricted to the plane of e and u is the rank-one map in Proposition 34.13. Its squared gain is L²(1+m)/(L²+m). Every vector perpendicular to both e and u is fixed by the residual.
+
+**Proof.** The diagonal scales e by L and fixes u, as is seen from their coordinates. Lemma 34.20 identifies the sampled direction, so Proposition 34.13 computes the error on every input in the plane. The row and the output vector both lie in that plane. The operator therefore attains its norm on a plane vector, and Theorem 34.14 evaluates the square. For any vector in the complementary space, orthogonality to e forces its first coordinate to vanish. The diagonal leaves it unchanged. Its inner product with Le+ru is zero, so subtracting the projection changes nothing. □
+-/
+
+theorem rfActualPlane (hm : 0 < m) (L : ℝ) (hL : 0 < L) :
+    let e := rfLeadingAxis m
+    let u := rfTailAxis m
+    let r := Real.sqrt m
+    let d := L^2+r^2
+    let w := (-r) • e + L • u
+    let z := (-L*r/d) • e + (L/d) • u
+    let a := rfTiltScale m L
+    let M := rfLineMiss a (rfScaleAxes a (toLp 2 fun _ => 1))
+    (∀ x y : ℝ, M (x • e + y • u) = InnerProductSpace.rankOne ℝ w z (x • e + y • u)) ∧
+    ‖InnerProductSpace.rankOne ℝ w z‖^2 = L^2*(1+(m:ℝ))/(L^2+(m:ℝ)) ∧
+    ∀ x, ⟪e,x⟫_ℝ = 0 → ⟪u,x⟫_ℝ = 0 → M x = x := by
+  intro e u r d w z a M
+  obtain ⟨he,hu,perp,sqR,image⟩ := rfTailCoordinates hm L
+  have fix (x : EuclideanSpace ℝ (Fin (m+1))) (hx : ⟪e,x⟫_ℝ = 0) :
+      rfScaleAxes a x = x := by
+    have zero : x 0 = 0 := by
+      unfold e rfLeadingAxis at hx
+      rw [EuclideanSpace.inner_single_left] at hx
+      simpa using hx
+    ext i
+    change rfTiltScale m L i * x i = x i
+    by_cases h : i = 0 <;> simp [rfTiltScale,h,zero]
+  have first : rfScaleAxes a e = L • e := by
+    ext i
+    change rfTiltScale m L i * e i = L * e i
+    by_cases h : i = 0 <;> simp [e,rfLeadingAxis,rfTiltScale,h]
+  unfold M rfLineMiss a
+  rw [image]
+  refine ⟨?_,?_,?_⟩
+  · intro x y
+    rw [ContinuousLinearMap.comp_apply,map_add,map_smul,map_smul,
+      first,fix u perp,smul_smul,mul_comm x L]
+    exact rfPlaneProject he hu perp L r x y hL
+  · have eq := (rfPlaneGain he hu perp L r hL).1
+    exact eq.trans (by rw [show r^2 = (m:ℝ) from sqR])
+  · intro x hx hy
+    rw [ContinuousLinearMap.comp_apply,fix x hx,Submodule.starProjection_orthogonal_val,
+      Submodule.starProjection_singleton,inner_add_left,real_inner_smul_left,
+      real_inner_smul_left,hx,hy]
+    simp
+
+end
+
+section
+
+open InnerProductSpace WithLp
+open scoped InnerProductSpace
+
+/-!
+
+**Lemma 34.22 · Attaching a fixed complement.** Let E and M be bounded operators on a real inner product space with ‖M‖² at least one. Suppose each input can be split as an orthogonal sum a+b. On a the operators agree. On b the first acts by the identity and the second by zero. If Ma is perpendicular to b in each such split, the two operators have the same norm.
+
+**Proof.** The outputs are Ma+b and Ma. By Pythagoras the squared length of the first is ‖Ma‖²+‖b‖². This dominates the squared length of the second, so ‖M‖ ≤ ‖E‖. In the opposite direction bound the first term by ‖M‖²‖a‖². Since ‖M‖² ≥ 1 we can also bound the second term by ‖M‖²‖b‖². Factor out ‖M‖² and use Pythagoras again on the input. This proves ‖E‖ ≤ ‖M‖. □
+-/
+
+theorem rfAddComplement {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    (E M : X →L[ℝ] X) (h : 1 ≤ ‖M‖^2)
+    (parts : ∀ x, ∃ a b, x = a+b ∧ ⟪a,b⟫_ℝ = 0 ∧ M b = 0 ∧
+        E a = M a ∧ E b = b ∧ ⟪M a,b⟫_ℝ = 0) : ‖E‖ = ‖M‖ := by
+  have py (x y : X) (orth : ⟪x,y⟫_ℝ = 0) :
+      ‖x+y‖^2 = ‖x‖^2 + ‖y‖^2 := by
+    simp only [sq]
+    exact norm_add_sq_eq_norm_sq_add_norm_sq_real orth
+  apply le_antisymm
+  · apply E.opNorm_le_bound (norm_nonneg _)
+    intro x
+    obtain ⟨a,b,rfl,orth,_,ea,eb,ma⟩ := parts x
+    rw [map_add,ea,eb]
+    apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
+    rw [py _ _ ma,mul_pow,py _ _ orth,mul_add]
+    exact add_le_add ((pow_le_pow_left₀ (norm_nonneg _) (M.le_opNorm a) 2).trans_eq
+      (mul_pow _ _ 2)) (le_mul_of_one_le_left (sq_nonneg _) h)
+  · apply M.opNorm_le_bound (norm_nonneg _)
+    intro x
+    refine le_trans ?_ (E.le_opNorm x)
+    obtain ⟨a,b,rfl,_,mb,ea,eb,ma⟩ := parts x
+    rw [map_add,map_add,mb,add_zero,ea,eb]
+    apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    rw [py _ _ ma]
+    exact le_add_of_nonneg_right (sq_nonneg _)
+
+/-!
+
+**Theorem 34.23 · Exact spectral error for every sign pattern.** For a diagonal with leading entry L ≥ 1 and m positive unit tail entries, sample one column with every component equal to −1 or 1. After projection off its image, the squared operator norm of the residual is L²(1+m)/(L²+m). The formula includes ties at L = 1.
+
+**Proof.** By Theorem 34.18 we may replace all signs by ones. On the exceptional plane use the rank-one map from Theorem 34.21. Its squared norm is at least one since the numerator minus the denominator is m(L²−1). For each input take its two orthonormal coordinates from Lemma 34.20 and subtract their contribution. The remainder is orthogonal to both axes. It is killed by the row, fixed by the residual and orthogonal to the output direction. Lemma 34.22 now identifies the two norms, and Theorem 34.21 gives the value. □
+-/
+
+theorem rfSignLoss {m : Nat} (hm : 0 < m) (L : ℝ) (hL : 1 ≤ L)
+    (s : Fin (m+1) → ℝ) (hs : ∀ i, s i ^ 2 = 1) :
+    let a := rfTiltScale m L
+    ‖rfLineMiss a (rfScaleAxes a (toLp 2 s))‖^2 =
+      L^2*(1+(m:ℝ))/(L^2+(m:ℝ)) := by
+  intro a
+  let e := rfLeadingAxis m
+  let u := rfTailAxis m
+  let r := Real.sqrt m
+  let d := L^2+r^2
+  let w := (-r) • e + L • u
+  let z := (-L*r/d) • e + (L/d) • u
+  let E := rfLineMiss a (rfScaleAxes a (toLp 2 fun _ => 1))
+  let M := rankOne ℝ w z
+  have pos : 0 < L := zero_lt_one.trans_le hL
+  obtain ⟨he,hu,perp,_,_⟩ := rfTailCoordinates hm L
+  obtain ⟨agree,value,fix⟩ := rfActualPlane hm L pos
+  have capacity : 1 ≤ ‖M‖^2 := by
+    refine le_trans ?_ value.symm.le
+    rw [le_div_iff₀ (by positivity)]
+    nlinarith only [mul_nonneg (sub_nonneg.mpr (one_le_pow₀ hL (n := 2)))
+      (Nat.cast_nonneg (α := ℝ) m)]
+  have same := rfSignSpectral s hs a (rfScaleAxes a (toLp 2 fun _ => 1))
+  rw [same.2,same.1]
+  suffices eq : ‖E‖ = ‖M‖ from (congrArg (fun t : ℝ => t^2) eq).trans value
+  apply rfAddComplement E M capacity
+  intro x
+  let p := ⟪e,x⟫_ℝ • e + ⟪u,x⟫_ℝ • u
+  let b := x-p
+  have rev : ⟪u,e⟫_ℝ = 0 := (real_inner_comm _ _).trans perp
+  have pe : ⟪e,b⟫_ℝ = 0 := by
+    simp [b,p,inner_sub_right,inner_add_right,real_inner_smul_right,
+      e,u,he,perp]
+  have pu : ⟪u,b⟫_ℝ = 0 := by
+    simp [b,p,inner_sub_right,inner_add_right,real_inner_smul_right,
+      show ‖u‖ = 1 from hu,rev]
+  refine ⟨p,b,(show x = p+b by unfold b; rw [add_comm p,sub_add_cancel]),
+    ?_,?_,agree _ _,fix b pe pu,?_⟩
+  · simp [p,inner_add_left,real_inner_smul_left,pe,pu]
+  · simp [M,rankOne_apply,z,pe,pu]
+  · simp [M,rankOne_apply,w,inner_add_left,real_inner_smul_left,pe,pu]
+
+end
+
+/-!
 # 35. Power iteration without forming a large power
 
 Replace A in the sampling step by B = (AAᵀ) raised to q times A, where q is a nonnegative integer. A singular value x of A becomes x raised to h = 2q+1, while the active singular vectors stay fixed. The orthogonal projector P now comes from the range of BΩ. The approximation is still PA, computed from the original A. We need a reason that finding a good range for B gives a good range for A.
@@ -18426,7 +19318,7 @@ Replace A in the sampling step by B = (AAᵀ) raised to q times A, where q is a 
 
 Let R = I−P. For any unit vector u the Rayleigh quotient of RAAᵀR is a weighted sum of squared singular values of A. The weights are the squared components of Ru in the left singular basis. Their sum is at most one since R is a contraction. Complete them to probability weights by assigning the remaining mass to zero. By convexity of the h-th power on the nonnegative axis, the h-th power of this quotient is bounded by the corresponding weighted sum of singular values raised to 2h. That sum is the Rayleigh quotient of RBBᵀR.
 
-Taking suprema and square roots proves ‖RA‖ raised to h is at most ‖RB‖ in spectral norm. This does not assume that the projector commutes with AAᵀ. In fact a projector obtained from one sample will usually fail to commute. The following two-point calculation gives the variance identity underlying the convexity argument when the power is two.
+Taking suprema and square roots proves that the h-th power of ‖RA‖ is at most ‖RB‖ in spectral norm. The projector need not commute with AAᵀ. Theorem 35.7 proves the comparison even without a maximizing input. The following two-point calculation gives the variance identity underlying the convexity argument when the power is two.
 -/
 
 def rfMomentGap (x y : Int) := (x-y)*(x-y)
@@ -18447,11 +19339,11 @@ theorem rfJensenPair (x y : Int) :
 /-!
 ## Combine with the Gaussian estimate
 
-Assume σ = σₖ₊₁ is positive and p ≥ 2. The spectral bound of Chapter 34 applied to B gives
+Take k positive and sample k+p independent standard Gaussian columns. Assume σ = σₖ₊₁ is positive and p ≥ 2. First apply the pointwise comparison to every draw. Now take expectations and use the spectral bound of Chapter 34 on B. The resulting estimate is
 
-expected ‖RA‖ raised to 2h ≤ σ raised to 2h times (1 + k sₕ/(p−1)),
+E(‖RA‖²ʰ) ≤ σ²ʰ (1 + k sₕ/(p−1)),
 
-where sₕ is the sum over tail values of their ratios to σ raised to 2h. This quantity is nonincreasing in h and at most ρ−k. Taking the power 1/(2h) of the entire right side bounds the expected norm by the power mean inequality. Even if all tail values equal σ, the inflation factor is now under a large root. If σ is zero, full row rank on the active directions yields exact recovery.
+where sₕ is the sum over trailing values of their ratios to σ raised to 2h. Proposition 35.18 shows that it is nonincreasing in h. Omitting zero summands leaves at most ρ−k terms, each at most one. Taking the power 1/(2h) of the entire right side bounds the expected norm by the power mean inequality. Theorem 35.29 proves this for the actual sample. Even when all the positive trailing values equal σ the inflation factor is now under a large root. If σ is zero, Corollary 35.31 gives exact recovery.
 
 **Proposition 35.2 · A root budget.** Suppose an upper bound for the dimensionless moment factor is F ≥ 1. A proposed norm factor a/b with positive b suffices for this estimate if b raised to 2h times F is at most a raised to 2h. Prove the corresponding implication after clearing the scale σ.
 
@@ -18494,6 +19386,830 @@ theorem rfSixProducts :
 
 theorem rfUnbroken : 2^53 < (8 : Nat)^(2*9+1) := by
   decide
+
+/-!
+We now justify the power comparison and its probabilistic use. The argument will keep the same random projection throughout. In real Hilbert spaces a superscript T denotes the adjoint, extending the notation for matrix transpose.
+-/
+
+section
+
+open scoped InnerProductSpace InnerProduct
+open ContinuousLinearMap
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y]
+
+/-!
+
+## A second proof by alternating directions
+
+This proof works in real Hilbert spaces, even when no vector attains the operator norm. We use Aᵀ for the adjoint, so that the matrix of Aᵀ in orthonormal coordinates is the transpose of the matrix of A.
+
+**Lemma 35.5 · A gain survives reversal.** Let T be a bounded operator. If t‖x‖ ≤ ‖Tx‖, then t‖Tx‖ ≤ ‖TᵀTx‖.
+
+**Proof.** If x vanishes, both sides vanish. Otherwise multiply the hypothesis by ‖Tx‖. The resulting upper bound ‖Tx‖² equals the inner product of x with TᵀTx. By the Cauchy–Schwarz inequality this is at most ‖x‖‖TᵀTx‖. Cancel the strictly positive norm of x. We never divide by the image norm. □
+-/
+
+theorem rfGainStep (T : X →L[ℝ] Y) (x : X) {t : ℝ}
+    (gain : t * ‖x‖ ≤ ‖T x‖) :
+    t * ‖T x‖ ≤ ‖adjoint T (T x)‖ := by
+  by_cases z : x = 0
+  · simp [z]
+  apply le_of_mul_le_mul_left _ (norm_pos_iff.mpr z)
+  calc
+    ‖x‖ * (t * ‖T x‖) = t * ‖x‖ * ‖T x‖ := by ring
+    _ ≤ ‖T x‖ * ‖T x‖ := mul_le_mul_of_nonneg_right gain (norm_nonneg _)
+    _ = ⟪x,adjoint T (T x)⟫_ℝ := by
+      rw [adjoint_inner_right,real_inner_self_eq_norm_sq,sq]
+    _ ≤ _ := real_inner_le_norm _ _
+
+noncomputable def rfFiltered (A : X →L[ℝ] Y) : Nat → X →L[ℝ] Y
+  | 0 => A
+  | q+1 => (rfFiltered A q).comp ((adjoint A).comp A)
+
+/-!
+
+**Theorem 35.6 · An odd power without singular coordinates.** Define B₀ = A and form each next B by composing the preceding B on the right with AᵀA. For any z of norm at most one put t = ‖Aᵀz‖. Then the norm of the q-th adjoint output at z is at least t raised to 2q+1.
+
+**Proof.** We will maintain the additional assertion that applying A to the q-th adjoint output at z multiplies its length by at least t, expressed as an inequality of lengths. At q = 0 the initial bound is equality. The additional assertion follows by applying Lemma 35.5 to Aᵀ at z, since t‖z‖ ≤ t. Given both assertions, let w be the current adjoint output at z. The next adjoint output is AᵀAw. The additional assertion gives ‖Aw‖ ≥ t‖w‖. Reversing once gives ‖AᵀAw‖ ≥ t‖Aw‖ and reversing again gives the additional assertion for the new output. The two consecutive gains increase the exponent by two. This induction works also at t = 0. □
+-/
+
+theorem rfOddGain (A : X →L[ℝ] Y) (z : Y) (hz : ‖z‖ ≤ 1) (q : Nat) :
+    let t := ‖adjoint A z‖
+    let w := adjoint (rfFiltered A q) z
+    t^(2*q+1) ≤ ‖w‖ ∧ t * ‖w‖ ≤ ‖A w‖ := by
+  induction q with
+  | zero =>
+    have step := rfGainStep (adjoint A) z (t := ‖adjoint A z‖)
+      (mul_le_of_le_one_right (norm_nonneg _) hz)
+    rw [adjoint_adjoint] at step
+    exact ⟨le_of_eq (pow_one _),step⟩
+  | succ q ih =>
+    let t := ‖adjoint A z‖
+    let w := adjoint (rfFiltered A q) z
+    have d : t * ‖A w‖ ≤ ‖adjoint A (A w)‖ := rfGainStep A w ih.2
+    have e := rfGainStep (adjoint A) (A w) d
+    rw [adjoint_adjoint] at e
+    have hi : t^(2*(q+1)+1) ≤ ‖adjoint A (A w)‖ := by
+      rw [show 2*(q+1)+1 = (2*q+1)+1+1 by omega,pow_succ,pow_succ]
+      have ht : 0 ≤ t := norm_nonneg _
+      exact (mul_le_mul_of_nonneg_right
+        ((mul_le_mul_of_nonneg_right ih.1 ht).trans
+          ((mul_comm ‖w‖ t).le.trans ih.2)) ht).trans
+        ((mul_comm ‖A w‖ t).le.trans d)
+    simp only [rfFiltered,adjoint_comp,adjoint_adjoint,comp_apply]
+    exact ⟨hi,e⟩
+
+/-!
+
+**Theorem 35.7 · The same contraction on both sides.** Let R be any bounded linear map on the output space with operator norm at most one. For B obtained after q rounds as in Theorem 35.6, the operator norm of RA raised to 2q+1 is at most that of RB. The map R may depend on B.
+
+**Proof.** Write h = 2q+1. For a unit vector u put z = Rᵀu. Since taking adjoints preserves operator norm, ‖z‖ ≤ 1. The preceding theorem bounds ‖AᵀRᵀu‖ raised to h by ‖BᵀRᵀu‖, hence by ‖RB‖. Taking nonnegative h-th roots bounds the image of every unit vector under the adjoint of RA by the same number. That also bounds its operator norm. Raise to the h-th power and use the adjoint isometry again. The argument needs neither a maximizing vector nor a commutation relation. □
+-/
+
+theorem rfPowerComparison (A : X →L[ℝ] Y) (R : Y →L[ℝ] Y)
+    (small : ‖R‖ ≤ 1) (q : Nat) :
+    ‖R.comp A‖^(2*q+1) ≤ ‖R.comp (rfFiltered A q)‖ := by
+  let B := rfFiltered A q
+  let h := 2*q+1
+  let d := ‖R.comp B‖ ^ ((h : ℝ)⁻¹)
+  have dn : 0 ≤ d := Real.rpow_nonneg (norm_nonneg _) _
+  have dh : d^h = ‖R.comp B‖ :=
+    Real.rpow_inv_natCast_pow (norm_nonneg _) (Nat.succ_ne_zero _)
+  have test (u : Y) (hu : ‖u‖ = 1) :
+      ‖adjoint (R.comp A) u‖ ≤ d := by
+    have hz : ‖adjoint R u‖ ≤ 1 := by
+      apply ((adjoint R).le_opNorm u).trans
+      rw [hu,mul_one,LinearIsometryEquiv.norm_map]
+      exact small
+    apply le_of_pow_le_pow_left₀ (n := h) (Nat.succ_ne_zero _) dn
+    rw [dh,adjoint_comp,comp_apply]
+    apply (rfOddGain A _ hz q).1.trans
+    have bound := (adjoint (R.comp B)).le_opNorm u
+    rw [hu,mul_one,LinearIsometryEquiv.norm_map,adjoint_comp,comp_apply] at bound
+    exact bound
+  have finalBound := opNorm_le_of_unit_norm dn test
+  rw [LinearIsometryEquiv.norm_map] at finalBound
+  exact (pow_le_pow_left₀ (norm_nonneg _) finalBound h).trans_eq dh
+
+end
+
+section
+
+open MeasureTheory
+
+/-!
+
+## A moment estimate on the actual probability space
+
+**Theorem 35.8 · A root after integration.** On a probability space let X be a measurable nonnegative loss. Suppose its n-th power is bounded almost surely by an integrable function U, with n a positive integer. Then X and its n-th power are integrable. The n-th power of the mean of X is bounded by the mean of its n-th power. If the mean of U is at most C, the mean of X is at most the nonnegative n-th root of C.
+
+**Proof.** The n-th power is measurable and dominated by U. For X itself use the bound 1+U. Below one the constant term suffices. Above one, the n-th power dominates X. Both domination arguments allow an exceptional null set. The function taking a nonnegative number to its n-th power is continuous and convex, so Jensen's inequality puts the power of the mean below the mean of the power. Integrate the assumed comparison and take the increasing nonnegative root. Nonnegativity of C follows from the comparisons. □
+-/
+
+theorem rfIntegralPower {Ω : Type} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {X U : Ω → ℝ}
+    (xm : Measurable X) (xn : ∀ ω, 0 ≤ X ω)
+    {n : Nat} (hn : 0 < n) (ui : Integrable U μ)
+    (bound : ∀ᵐ ω ∂μ, X ω ^ n ≤ U ω)
+    {C : ℝ} (mean : (∫ ω, U ω ∂μ) ≤ C) :
+    Integrable X μ ∧ Integrable (fun ω => X ω ^ n) μ ∧
+    (∫ ω, X ω ∂μ)^n ≤ (∫ ω, X ω ^ n ∂μ) ∧
+    (∫ ω, X ω ^ n ∂μ) ≤ C ∧
+    (∫ ω, X ω ∂μ) ≤ C ^ ((n : ℝ)⁻¹) := by
+  have pi : Integrable (fun ω => X ω^n) μ := by
+    refine ui.mono' (xm.pow_const n).aestronglyMeasurable ?_
+    exact bound.mono fun ω h => by
+      rw [Real.norm_eq_abs,abs_of_nonneg (pow_nonneg (xn ω) _)]
+      exact h
+  have xi : Integrable X μ := by
+    refine ((integrable_const (1 : ℝ)).add ui).mono'
+      xm.aestronglyMeasurable ?_
+    apply bound.mono
+    intro ω h
+    change ‖X ω‖ ≤ 1 + U ω
+    rw [Real.norm_eq_abs,abs_of_nonneg (xn ω)]
+    rcases le_total (X ω) 1 with l | l
+    · exact l.trans (le_add_of_nonneg_right ((pow_nonneg (xn ω) n).trans h))
+    · have step : X ω ≤ X ω^n := by
+        simpa only [pow_one] using pow_le_pow_right₀ l (show 1 ≤ n from hn)
+      exact (step.trans h).trans (le_add_of_nonneg_left zero_le_one)
+  have convex : ConvexOn ℝ (Set.Ici (0:ℝ)) (fun t => t^n) :=
+    convexOn_pow n
+  have j : (∫ ω, X ω ∂μ)^n ≤ ∫ ω, X ω^n ∂μ :=
+    convex.map_integral_le (continuous_id.pow n).continuousOn
+      isClosed_Ici (ae_of_all _ xn) xi pi
+  have m := (integral_mono_ae pi ui bound).trans mean
+  have hc : 0 ≤ C :=
+    (integral_nonneg (fun ω => pow_nonneg (xn ω) n)).trans m
+  refine ⟨xi,pi,j,m,?_⟩
+  apply le_of_pow_le_pow_left₀ hn.ne' (Real.rpow_nonneg hc _)
+  rw [Real.rpow_inv_natCast_pow hc hn.ne']
+  exact j.trans m
+
+end
+
+section
+
+open scoped InnerProductSpace InnerProduct
+open ContinuousLinearMap
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y]
+
+open MeasureTheory
+
+/-!
+
+**Proposition 35.9 · Which side holds the power?** Applying q rounds of the right-hand recurrence to x produces the same vector as applying A once followed by q pairs Aᵀ, A. In particular, if AᵀAx = s²x then Bx = s raised to 2q times Ax. If also ‖Ax‖ = s, the length becomes s raised to 2q+1.
+
+**Proof.** Write C = AAᵀ and D = AᵀA. The identity AD = CA follows by associativity. Suppose the q-th map equals C raised to q followed on the right by A. The next map applied to x is the preceding one at Dx. Replace ADx by CAx and combine the powers of C. For the eigenvector statement, each right multiplication by D scales x by s². Induct starting with Ax, using linearity and combining powers. Taking the norm gives the final identity since s is nonnegative. □
+-/
+
+theorem rfFilterLeft (A : X →L[ℝ] Y) (q : Nat) (x : X) :
+    rfFiltered A q x = (A.comp (adjoint A) ^ q) (A x) ∧
+    ∀ s : ℝ, adjoint A (A x) = s^2 • x →
+      rfFiltered A q x = s^(2*q) • A x ∧
+        (‖A x‖ = s → ‖rfFiltered A q x‖ = s^(2*q+1)) := by
+  have move (n : Nat) (u : X) :
+      rfFiltered A n u = (A.comp (adjoint A) ^ n) (A u) := by
+    induction n generalizing u with
+    | zero => rfl
+    | succ n ih =>
+      rw [rfFiltered,comp_apply,ih,pow_succ]
+      rfl
+  refine ⟨move q x,?_⟩
+  intro s eig
+  have act (n : Nat) : rfFiltered A n x = s^(2*n) • A x := by
+    induction n with
+    | zero => simp [rfFiltered]
+    | succ n ih =>
+      rw [rfFiltered,comp_apply,comp_apply,eig,map_smul,ih,
+        smul_smul,← pow_add,show 2+2*n = 2*(n+1) by omega]
+  refine ⟨act q,fun h => ?_⟩
+  rw [act,norm_smul,Real.norm_eq_abs,
+    abs_of_nonneg (pow_nonneg (h ▸ norm_nonneg (A x) : 0 ≤ s) _),h,pow_succ]
+
+/-!
+
+**Theorem 35.10 · A single random contraction.** Suppose each outcome determines a contraction R, the norm of RA is measurable and the squared norm of RB is integrable with mean at most C. Set h = 2q+1. The ordinary residual norm and its power of order 2h are integrable. The latter has mean at most C, and the mean of the ordinary residual norm is at most the nonnegative root of order 2h of C.
+
+**Proof.** Fix the outcome before using Theorem 35.7. It compares the two norms for exactly that contraction. Square the inequality between nonnegative numbers to bound the power of order 2h by the squared filtered norm. Use Theorem 35.8 with this majorant. In particular we need no independence between R and the sample that produced the filtered subspace. □
+-/
+
+theorem rfSampleMoment {Ω : Type} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ]
+    (A : X →L[ℝ] Y) (q : Nat) (R : Ω → Y →L[ℝ] Y)
+    (small : ∀ ω, ‖R ω‖ ≤ 1)
+    (ordinary : Measurable (fun ω => ‖(R ω).comp A‖))
+    (powered : Integrable (fun ω => ‖(R ω).comp (rfFiltered A q)‖^2) μ)
+    {C : ℝ}
+    (avg : (∫ ω, ‖(R ω).comp (rfFiltered A q)‖^2 ∂μ) ≤ C) :
+    let F := fun ω => ‖(R ω).comp A‖
+    let n := 2*(2*q+1)
+    Integrable F μ ∧ Integrable (fun ω => F ω^n) μ ∧
+      (∫ ω, F ω^n ∂μ) ≤ C ∧
+      (∫ ω, F ω ∂μ) ≤ C ^ ((n : ℝ)⁻¹) := by
+  intro F n
+  have cmp (ω) : F ω^n ≤ ‖(R ω).comp (rfFiltered A q)‖^2 := by
+    rw [show n = (2*q+1)*2 by unfold n; omega,pow_mul]
+    exact pow_le_pow_left₀ (pow_nonneg (norm_nonneg _) _)
+      (rfPowerComparison A (R ω) (small ω) q) 2
+  obtain ⟨hi,hp,_,hm,hb⟩ := rfIntegralPower ordinary (fun _ => norm_nonneg _)
+    (show 0 < n by unfold n; omega) powered (ae_of_all _ cmp) avg
+  exact ⟨hi,hp,hm,hb⟩
+
+end
+
+section
+
+open scoped InnerProductSpace InnerProduct
+open ContinuousLinearMap
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y]
+
+variable {ι : Type} [Fintype ι]
+
+/-!
+
+## Verifying the original argument in singular coordinates
+
+**Lemma 35.11 · The missing weight.** Let b be an orthonormal basis in the output space, and z a vector of norm at most one. Give index i weight equal to the square of its coordinate in z. For nonnegative numbers aᵢ and any positive integer h, the weighted sum of the aᵢ, raised to h, is at most the weighted sum of their h-th powers.
+
+**Proof.** By Parseval the total weight is ‖z‖². Adjoin one more point with value zero and weight 1−‖z‖². All weights are nonnegative and their sum is one. Apply convexity of the h-th power to these probability weights. The new point contributes zero on both sides, since the exponent is positive. There is no need to divide by the length of z. □
+-/
+
+omit [CompleteSpace Y] in
+theorem rfAddZeroWeight (b : OrthonormalBasis ι ℝ Y) (z : Y)
+    (hz : ‖z‖ ≤ 1) (a : ι → ℝ) (ha : ∀ i, 0 ≤ a i)
+    (h : Nat) (hh : 0 < h) :
+    (∑ i, ⟪b i,z⟫_ℝ^2 * a i)^h ≤
+      ∑ i, ⟪b i,z⟫_ℝ^2 * (a i)^h := by
+  let w := fun i => ⟪b i,z⟫_ℝ^2
+  have mass : (1-‖z‖^2) + ∑ i, w i = 1 := by
+    rw [show (∑ i, w i) = ‖z‖^2 from b.sum_sq_inner_right z,sub_add_cancel]
+  have rest : 0 ≤ 1-‖z‖^2 := sub_nonneg.mpr (by
+    simpa using pow_le_pow_left₀ (norm_nonneg _) hz 2)
+  have convex : ConvexOn ℝ (Set.Ici (0:ℝ)) (fun t => t^h) :=
+    convexOn_pow h
+  have j := convex.map_add_sum_le (w := w) (p := a) (q := 0)
+    (fun i _ => sq_nonneg _) mass (fun i _ => ha i) rest le_rfl
+  simpa only [smul_eq_mul,mul_zero,zero_add,zero_pow hh.ne',w] using j
+
+/-!
+
+**Lemma 35.12 · Reading a squared length from the left.** Suppose TTᵀ acts on an orthonormal basis b by scalar multipliers aᵢ. The squared length of Tᵀz is the sum of aᵢ times the squared coordinates of z.
+
+**Proof.** Expand z in the basis in the first position of the inner product of Tᵀz with itself. For the summand arising from bᵢ move the adjoint to the other side. The pairing becomes that of TTᵀbᵢ with z. Replacing the first vector by aᵢbᵢ and multiplying by the initial coordinate gives the claimed square. □
+-/
+
+theorem rfLeftLength (T : X →L[ℝ] Y) (b : OrthonormalBasis ι ℝ Y)
+    (a : ι → ℝ) (eig : ∀ i, T (adjoint T (b i)) = a i • b i)
+    (z : Y) :
+    ‖adjoint T z‖^2 = ∑ i, ⟪b i,z⟫_ℝ^2 * a i := by
+  calc
+    _ = ⟪adjoint T (∑ i, ⟪b i,z⟫_ℝ • b i),adjoint T z⟫_ℝ := by
+      rw [b.sum_repr',real_inner_self_eq_norm_sq]
+    _ = _ := by
+      rw [map_sum,sum_inner]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [map_smul,real_inner_smul_left,adjoint_inner_right,eig,
+        real_inner_smul_left]
+      ring
+
+/-!
+
+**Theorem 35.13 · Two Rayleigh quotients.** Suppose AAᵀ and BBᵀ act on the same orthonormal basis by nonnegative multipliers aᵢ and their h-th powers, where h is a positive integer. For any z of norm at most one the h-th power of ‖Aᵀz‖² is at most ‖Bᵀz‖².
+
+**Proof.** Use Lemma 35.12 first with A and then with B. Both sums have the same weights because we used the same vector z and the same basis. Apply Lemma 35.11. With an orthogonal projection R and a unit vector u, put z = Ru to recover the comparison of the two Rayleigh quotients from the beginning of the chapter. □
+-/
+
+theorem rfRayleighPair (A B : X →L[ℝ] Y) (b : OrthonormalBasis ι ℝ Y)
+    (a : ι → ℝ) (ha : ∀ i, 0 ≤ a i) (h : Nat) (hh : 0 < h)
+    (ea : ∀ i, A (adjoint A (b i)) = a i • b i)
+    (eb : ∀ i, B (adjoint B (b i)) = (a i)^h • b i)
+    (z : Y) (hz : ‖z‖ ≤ 1) :
+    (‖adjoint A z‖^2)^h ≤ ‖adjoint B z‖^2 := by
+  rw [rfLeftLength A b a ea,rfLeftLength B b (fun i => (a i)^h) eb]
+  exact rfAddZeroWeight b z hz a ha h hh
+
+/-!
+
+**Exercise 35.14 · Identifying the powered axes. ★★★** Let B start at A and append AᵀA on the right at every step. Assume AAᵀy = ay. Prove that the q-th output map composed with its adjoint acts on y by a raised to 2q+1. Use this to check the second basis assumption in Theorem 35.13.
+
+**First hint.** Track the adjoint of the output map on y and the output map on Aᵀy as two separate quantities. **Second hint.** AᵀA acts on Aᵀy by a, even if Aᵀy = 0. Do not normalize this vector.
+
+**Solution.** At zero the two quantities are Aᵀy and ay. The recurrence for the adjoint multiplies its old output on the left by AᵀA. The recurrence for the forward map applies AᵀA to its argument first. Thus at step q the quantities are a raised to q times Aᵀy and a raised to q+1 times y. By linearity their combination has exponent q+(q+1). Apply the result to each basis vector separately. The proof also covers zero singular values. □
+-/
+
+theorem rfEigenCycle (A : X →L[ℝ] Y) (B : Nat → X →L[ℝ] Y)
+    (start : B 0 = A) (step : ∀ q, B (q+1) = (B q).comp ((adjoint A).comp A))
+    (y : Y) (a : ℝ) (eig : A (adjoint A y) = a • y) (q : Nat) :
+    B q (adjoint (B q) y) = a^(2*q+1) • y := by
+  have pair (n : Nat) :
+      adjoint (B n) y = a^n • adjoint A y ∧
+      B n (adjoint A y) = a^(n+1) • y := by
+    induction n with
+    | zero => simp [start,eig]
+    | succ n ih =>
+      rw [step,adjoint_comp,adjoint_comp,adjoint_adjoint]
+      constructor
+      · rw [comp_apply,ih.1,map_smul,comp_apply,eig,map_smul,
+          smul_smul,pow_succ]
+      · rw [comp_apply,comp_apply,eig,map_smul,map_smul,ih.2,
+          smul_smul,pow_succ _ (n+1),mul_comm]
+  rw [(pair q).1,map_smul,(pair q).2,smul_smul,← pow_add,
+    show q+(q+1)=2*q+1 by omega]
+
+/-!
+
+**Corollary 35.15 · The powered comparison in the given basis.** If AAᵀ is diagonal with nonnegative entries in the given orthonormal basis, and B follows the recurrence of Exercise 35.14, then for every z of norm at most one the squared norm of Aᵀz raised to 2q+1 is at most the squared norm of the q-th adjoint output at z.
+
+**Proof.** Apply Exercise 35.14 to each vector in the basis for AAᵀ. The resulting data meet the hypotheses of Theorem 35.13 with h = 2q+1. □
+-/
+
+theorem rfRayleighFromCycle (A : X →L[ℝ] Y) (B : Nat → X →L[ℝ] Y)
+    (start : B 0 = A) (step : ∀ q, B (q+1) = (B q).comp ((adjoint A).comp A))
+    (b : OrthonormalBasis ι ℝ Y) (a : ι → ℝ) (ha : ∀ i, 0 ≤ a i)
+    (eig : ∀ i, A (adjoint A (b i)) = a i • b i)
+    (z : Y) (hz : ‖z‖ ≤ 1) (q : Nat) :
+    (‖adjoint A z‖^2)^(2*q+1) ≤ ‖adjoint (B q) z‖^2 :=
+  rfRayleighPair A (B q) b a ha _ (Nat.succ_pos _) eig
+    (fun i => rfEigenCycle A B start step (b i) (a i) (eig i) q) z hz
+
+/-!
+
+**Counterexample 35.16 · A vector too long.** The conclusion can fail if we drop the length restriction on z, even when both operators are identities on the real line.
+
+**Proof.** Choose z = 2 and q = 1. Both squared lengths are 4. The left side is 4 cubed, or 64, whereas the right side is 4. In Lemma 35.11 the missing weight would be minus three. □
+-/
+
+theorem rfLongInput :
+    let T := ContinuousLinearMap.id ℝ ℝ
+    (‖adjoint T (2 : ℝ)‖^2)^3 = 64 ∧ ‖adjoint T (2 : ℝ)‖^2 = 4 ∧
+      (1 : ℝ) - ‖(2 : ℝ)‖^2 = -3 := by
+  intro T
+  have eq : adjoint T = T := ContinuousLinearMap.adjoint_id
+  rw [eq]
+  norm_num [T,Real.norm_eq_abs]
+
+end
+
+section
+
+variable {I : Type} [Fintype I]
+
+
+noncomputable def rfNormalizedTail (s : I → ℝ) (σ : ℝ) (h : Nat) :=
+  ∑ i, (s i / σ)^(2*h)
+
+/-!
+## What survives normalization?
+
+Let I index the trailing singular values sᵢ. Choose a positive scale σ bounding them above. Define the normalized tail at order h as the sum of the powers (sᵢ/σ)²ʰ. This sum is dimensionless. In particular duplicating a direction and rescaling all directions have different effects.
+
+**Lemma 35.17 · An exact normalization.** For any natural h and any real weight w, the sum of σ²ʰ and w times the sum of the squares of the powered singular values equals σ²ʰ times one plus the weighted normalized tail in parentheses.
+
+**Proof.** Multiply each normalized summand by σ²ʰ. The powers combine and σ cancels because it is positive. The result is the square of the h-th power. Pull the common factor out of the finite sum and distribute the weight. No positivity assumption on w is needed for this identity. □
+-/
+
+theorem rfNormalizeMoment (s : I → ℝ) (σ : ℝ) (h : Nat)
+    (w : ℝ) (positive : 0 < σ) :
+    σ^(2*h) + (∑ i, (s i ^ h)^2) * w =
+      σ^(2*h) * (1 + rfNormalizedTail s σ h * w) := by
+  have e : σ^(2*h) * rfNormalizedTail s σ h = ∑ i, (s i ^ h)^2 := by
+    unfold rfNormalizedTail
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [← mul_pow,mul_div_cancel₀ _ positive.ne',Nat.mul_comm,pow_mul]
+  rw [mul_add,mul_one,← mul_assoc,e]
+
+/-!
+
+**Proposition 35.18 · How the tail contracts.** Suppose each sᵢ lies between zero and σ. For any two natural orders h ≤ g, the normalized tail at g lies between zero and the tail at h. Both are bounded by the number of trailing indices.
+
+**Proof.** Each ratio lies in the closed unit interval. Every extra factor therefore preserves nonnegativity and can only decrease the product. Sum this comparison over the indices. For the upper bound replace every summand by one, including at order zero. The same proof covers an empty index set. □
+-/
+
+theorem rfTailContracts (s : I → ℝ) (σ : ℝ) (positive : 0 < σ)
+    (lo : ∀ i, 0 ≤ s i) (hi : ∀ i, s i ≤ σ)
+    {h g : Nat} (order : h ≤ g) :
+    0 ≤ rfNormalizedTail s σ g ∧
+    rfNormalizedTail s σ g ≤ rfNormalizedTail s σ h ∧
+    rfNormalizedTail s σ h ≤ Fintype.card I := by
+  have a (i) := div_nonneg (lo i) positive.le
+  have b (i) := (div_le_one positive).mpr (hi i)
+  unfold rfNormalizedTail
+  refine ⟨Finset.sum_nonneg (fun i _ => pow_nonneg (a i) _),
+    Finset.sum_le_sum (fun i _ => pow_le_pow_of_le_one (a i) (b i)
+      (Nat.mul_le_mul_left 2 order)),?_⟩
+  calc
+    _ ≤ ∑ _i : I, (1:ℝ) := Finset.sum_le_sum
+      (fun i _ => pow_le_one₀ (a i) (b i))
+    _ = _ := by simp
+
+/-!
+
+**Example 35.19 · A completely flat tail.** When every trailing singular value equals σ, the normalized tail is exactly its cardinality for every order. Thus the bound in Proposition 35.18 cannot be improved without further data.
+
+**Proof.** Each quotient is one. All its powers are one, so the sum counts the trailing directions. □
+-/
+
+theorem rfFlatTail (σ : ℝ) (pos : 0 < σ) (h : Nat) :
+    rfNormalizedTail (fun _ : I => σ) σ h = Fintype.card I := by
+  simp [rfNormalizedTail,div_self pos.ne']
+
+/-!
+
+**Exercise 35.20 · One direction at half strength. ★★** There are two trailing directions with values σ and σ/2 where σ is positive. Compare the normalized tails for h equal to one and three. How much does the excess over one shrink?
+
+**First hint.** The first summand stays equal to one. **Second hint.** Compare the second and sixth powers of one half.
+
+**Solution.** The two sums are 5/4 and 65/64. Their excesses are 1/4 and 1/64 respectively. The second excess is one sixteenth of the first, despite the unchanged contribution at the endpoint. □
+-/
+
+theorem rfTwoTail (σ : ℝ) (pos : 0 < σ) :
+    let s := fun b : Bool => if b then σ else σ/2
+    rfNormalizedTail s σ 1 = 5/4 ∧ rfNormalizedTail s σ 3 = 65/64 ∧
+      16*(rfNormalizedTail s σ 3-1) = rfNormalizedTail s σ 1-1 := by
+  have half : σ/2/σ = 1/2 := by
+    rw [div_right_comm,div_self pos.ne']
+  norm_num [rfNormalizedTail,Fintype.sum_bool,div_self pos.ne',half]
+
+end
+
+section
+
+variable {X Y : Type} [AddCommGroup X] [Module ℝ X]
+    [AddCommGroup Y] [Module ℝ Y]
+
+/-!
+
+## Basis changes during power iteration
+
+**Lemma 35.21 · Sending an entire span through a map.** If two sets span the same subspace, their images under any linear map span the same subspace in the target.
+
+**Proof.** The span of each image is the image of the original span. In one direction every linear combination of images comes from the same combination of preimages. In the other direction distribute the map over a representation of a vector as a finite linear combination. Apply the map to the given equality. □
+-/
+
+theorem rfTransportBasis (A : X →ₗ[ℝ] Y) {S T : Set X}
+    (eq : Submodule.span ℝ S = Submodule.span ℝ T) :
+    Submodule.span ℝ (A '' S) = Submodule.span ℝ (A '' T) := by
+  rw [← Submodule.map_span,← Submodule.map_span,eq]
+
+/-!
+
+**Theorem 35.22 · All intermediate changes of basis.** Begin with test vectors S. Suppose the first stored block spans the image of S under A. In each round take a spanning set for the image of the stored block under B, then one for the image of that intermediate set under A. After q rounds the stored span equals that obtained by applying the q-th power of AB to the original image of S.
+
+**Proof.** At round zero the zeroth power is the identity. At the next round replace the outer image span by the image of the intermediate span. Substitute the corresponding equality for B and then the induction hypothesis. Mapping a subspace first by B and then by A maps it by AB. The new product is the previous power with AB on its left. Neither the number nor independence of stored vectors enters the induction. In the application B is the adjoint of A. □
+-/
+
+theorem rfAllBasisChanges (A : X →ₗ[ℝ] Y) (B : Y →ₗ[ℝ] X)
+    (S : Set X) (U : Nat → Set Y) (V : Nat → Set X)
+    (initial : Submodule.span ℝ (U 0) = Submodule.span ℝ (A '' S))
+    (back : ∀ r, Submodule.span ℝ (V r) = Submodule.span ℝ (B '' U r))
+    (forth : ∀ r, Submodule.span ℝ (U (r+1)) = Submodule.span ℝ (A '' V r))
+    (q : Nat) :
+    Submodule.span ℝ (U q) =
+      (Submodule.span ℝ (A '' S)).map ((A.comp B : Module.End ℝ Y)^q) := by
+  induction q with
+  | zero => rw [pow_zero,Module.End.one_eq_id,Submodule.map_id,initial]
+  | succ q ih =>
+    rw [forth,← Submodule.map_span,back,← Submodule.map_span,ih,
+      pow_succ',Module.End.mul_eq_comp,Submodule.map_comp _ (A.comp B),
+      Submodule.map_comp B A]
+
+end
+
+section
+
+open MeasureTheory TopologicalSpace
+
+variable {X Y Ω : Type} [MeasurableSpace Ω]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+
+/-!
+
+## Measuring a random operator one vector at a time
+
+**Lemma 35.23 · A countable norm test.** Let T be a bounded operator between real normed spaces, and let d be a sequence with dense range in the source space. For a nonnegative c the operator norm is at most c if and only if ‖T(dⱼ)‖ ≤ c‖dⱼ‖ holds at every index.
+
+**Proof.** The norm bound implies the stated inequalities directly. Conversely the set of points x satisfying ‖Tx‖ ≤ c‖x‖ is closed, since both sides are continuous. It contains the dense range and therefore the entire space. This is precisely the uniform inequality defining an operator norm bound. The formulation does not divide by a length, so it includes the zero space. □
+-/
+
+theorem rfCountableTest (T : X →L[ℝ] Y) (d : Nat → X) (dense : DenseRange d)
+    {c : ℝ} (hc : 0 ≤ c) :
+    ‖T‖ ≤ c ↔ ∀ j, ‖T (d j)‖ ≤ c*‖d j‖ := by
+  constructor
+  · intro h j
+    exact (T.le_opNorm _).trans (mul_le_mul_of_nonneg_right h (norm_nonneg _))
+  · intro h
+    apply T.opNorm_le_bound hc
+    intro x
+    exact dense.induction_on (p := fun v => ‖T v‖ ≤ c * ‖v‖) x
+      (isClosed_le T.continuous.norm (continuous_const.mul continuous_norm)) h
+
+/-!
+
+**Theorem 35.24 · Measurable norms from a single sequence.** Let T vary with the outcome. Suppose the length of its output at each point of a fixed dense sequence is a measurable function of the outcome. Then the operator norm is measurable.
+
+**Proof.** For a nonnegative threshold the sublevel set of the norm is the intersection of the sublevel sets in Lemma 35.23. This is a countable intersection of measurable sets. At a negative threshold the sublevel set is empty. The closed lower rays generate the Borel sets of the real line. □
+-/
+
+theorem rfMeasuredNorm (T : Ω → X →L[ℝ] Y) (d : Nat → X) (dense : DenseRange d)
+    (test : ∀ j, Measurable (fun ω => ‖T ω (d j)‖)) :
+    Measurable (fun ω => ‖T ω‖) := by
+  apply measurable_of_Iic
+  intro c
+  by_cases hc : 0 ≤ c
+  · have eq : (fun ω => ‖T ω‖) ⁻¹' Set.Iic c =
+        ⋂ j, {ω | ‖T ω (d j)‖ ≤ c * ‖d j‖} := by
+      ext ω
+      rw [Set.mem_preimage,Set.mem_Iic,Set.mem_iInter]
+      exact rfCountableTest (T ω) d dense hc
+    rw [eq]
+    exact MeasurableSet.iInter fun j => measurableSet_le (test j) measurable_const
+  · have empty : (fun ω => ‖T ω‖) ⁻¹' Set.Iic c = ∅ := by
+      exact Set.eq_empty_of_forall_notMem fun ω h =>
+        hc ((norm_nonneg (T ω)).trans h)
+    rw [empty]
+    exact MeasurableSet.empty
+
+/-!
+
+**Proposition 35.25 · Two integrability checks at once.** Let A be fixed with separable source. Let R be an outcome-dependent contraction of its target. Assume the length ‖R y‖ is measurable for each fixed y. On a probability space the norm of RA is measurable, and its square is integrable.
+
+**Proof.** Take a dense sequence in the source and test R on the images of its terms under A. Theorem 35.24 gives measurability. By submultiplicativity the norm of RA is bounded by the fixed norm of A. Squaring yields a measurable nonnegative function dominated by an integrable constant. □
+-/
+
+theorem rfMeasuredProduct [SeparableSpace X]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] (A : X →L[ℝ] Y)
+    (R : Ω → Y →L[ℝ] Y) (small : ∀ ω, ‖R ω‖ ≤ 1)
+    (test : ∀ y, Measurable (fun ω => ‖R ω y‖)) :
+    Measurable (fun ω => ‖(R ω).comp A‖) ∧
+    Integrable (fun ω => ‖(R ω).comp A‖^2) μ := by
+  have meas := rfMeasuredNorm (fun ω => (R ω).comp A)
+    (denseSeq X) (denseRange_denseSeq X) (fun j => test (A (denseSeq X j)))
+  refine ⟨meas,Integrable.mono' (integrable_const (‖A‖^2))
+    (meas.pow_const 2).aestronglyMeasurable (ae_of_all _ ?_)⟩
+  intro ω
+  rw [Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)]
+  exact pow_le_pow_left₀ (norm_nonneg _) (((R ω).opNorm_comp_le A).trans
+    (mul_le_of_le_one_left (norm_nonneg _) (small ω))) _
+
+end
+
+section
+
+open MeasureTheory TopologicalSpace
+
+/-!
+
+**Theorem 35.26 · From pointwise tests to a mean bound.** In the Hilbert space setting of Theorem 35.10 suppose the source is separable. It suffices to check measurability of the length ‖R y‖ for each fixed y, contraction of R, and the upper bound C for the squared filtered mean. These imply the ordinary moment estimate of order 2(2q+1) and the corresponding mean bound.
+
+**Proof.** Apply Proposition 35.25 once at A to get the ordinary measurability assertion and once at the powered operator to get squared integrability. Both applications use precisely the same random R and the same probability measure. Substitute the two conclusions into Theorem 35.10. This leaves the numerical estimate on the filtered mean as a separate task for the chosen law. □
+-/
+
+theorem rfMeasuredMoment {X Y Ω : Type} [MeasurableSpace Ω]
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y]
+    [SeparableSpace X] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    (A : X →L[ℝ] Y) (q : Nat) (R : Ω → Y →L[ℝ] Y)
+    (small : ∀ ω, ‖R ω‖ ≤ 1) (test : ∀ y, Measurable (fun ω => ‖R ω y‖))
+    {C : ℝ} (avg : (∫ ω, ‖(R ω).comp (rfFiltered A q)‖^2 ∂μ) ≤ C) :
+    let F := fun ω => ‖(R ω).comp A‖
+    let n := 2*(2*q+1)
+    Integrable F μ ∧ Integrable (fun ω => F ω^n) μ ∧
+      (∫ ω, F ω^n ∂μ) ≤ C ∧
+      (∫ ω, F ω ∂μ) ≤ C ^ ((n : ℝ)⁻¹) :=
+  rfSampleMoment A q R small (rfMeasuredProduct (μ := μ) A R small test).1
+    (rfMeasuredProduct (rfFiltered A q) R small test).2 avg
+
+end
+
+section
+
+open ContinuousLinearMap
+open scoped InnerProductSpace
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    {n m l : Nat}
+
+/-!
+
+## A Gaussian experiment for the powered sample
+
+**Lemma 35.27 · Carrying the trailing data through the power.** Use a split orthonormal basis with k = n+1 leading vectors and m trailing vectors. Suppose each trailing vector is an eigenvector of AᵀA with eigenvalue sᵢ² and its image has length sᵢ. Assume the trailing images under A are pairwise orthogonal. Under the powered map of order h = 2q+1 they remain pairwise orthogonal, with lengths sᵢʰ. If sᵢ ≤ σ then their squared lengths are at most σ²ʰ.
+
+**Proof.** Proposition 35.9 expresses each new image as the original image times the scalar sᵢ raised to 2q. Extract the two real scalars in the corresponding inner product. The remaining pairing vanishes at distinct indices. The norm calculation in that same proposition gives the new lengths. Both endpoints in the original comparison are nonnegative, so taking powers gives the squared comparison. □
+-/
+
+theorem rfPoweredData (A : X →L[ℝ] Y) (q : Nat)
+    (b : OrthonormalBasis (Fin (n+1) ⊕ Fin m) ℝ X) (s : Fin m → ℝ)
+    (eig : ∀ i, adjoint A (A (b (Sum.inr i))) = (s i)^2 • b (Sum.inr i))
+    (orth : ∀ i j, i ≠ j → ⟪A (b (Sum.inr i)),A (b (Sum.inr j))⟫_ℝ = 0)
+    (size : ∀ i, ‖A (b (Sum.inr i))‖ = s i)
+    {σ : ℝ} (hi : ∀ i, s i ≤ σ) :
+    let B := rfFiltered A q
+    let h := 2*q+1
+    (∀ i j, i ≠ j → ⟪B (b (Sum.inr i)),B (b (Sum.inr j))⟫_ℝ = 0) ∧
+    (∀ i, ‖B (b (Sum.inr i))‖^2 = (s i ^ h)^2) ∧
+    (∀ i, (s i ^ h)^2 ≤ σ^(2*h)) := by
+  intro B h
+  have data (i) := (rfFilterLeft A q (b (Sum.inr i))).2 (s i) (eig i)
+  refine ⟨?_,fun i => congrArg (fun r : ℝ => r^2) ((data i).2 (size i)),?_⟩
+  · intro i j ne
+    unfold B
+    rw [(data i).1,(data j).1,real_inner_smul_left,real_inner_smul_right,
+      orth i j ne,mul_zero,mul_zero]
+  · intro i
+    have low : 0 ≤ s i := (size i) ▸ norm_nonneg _
+    rw [Nat.mul_comm 2 h,pow_mul]
+    exact pow_le_pow_left₀ (pow_nonneg low _) (pow_le_pow_left₀ low (hi i) _) _
+
+variable [MeasurableSpace X] [BorelSpace X]
+    [MeasurableSpace Y] [BorelSpace Y]
+
+
+noncomputable def rfSampleComplement (B : X →L[ℝ] Y) (Ω : Fin l → X) : Y →L[ℝ] Y :=
+  (Submodule.span ℝ (Set.range fun j => B (Ω j))).orthogonal.starProjection
+
+/-!
+**Lemma 35.28 · Testing the random complement.** Fix a map B and sample a block of l inputs. Write R for orthogonal projection onto the complement of the span of their B-images. For every sample R is a contraction. For every fixed y the length ‖Ry‖ is measurable as a function of the input block.
+
+**Proof.** Orthogonal projection cannot increase length, which implies the operator norm bound. The map sending a block of inputs to its block of images is measurable coordinate by coordinate. Pair it with the fixed vector y. The perpendicular component in Lemma 33.21 is measurable on that product space, including where the sampled block loses rank. Compose and take the norm. □
+-/
+
+omit [FiniteDimensional ℝ X] in
+theorem rfComplementTests (B : X →L[ℝ] Y) (l : Nat) :
+    (∀ Ω : Fin l → X, ‖rfSampleComplement B Ω‖ ≤ 1) ∧
+    ∀ y, Measurable (fun Ω : Fin l → X => ‖rfSampleComplement B Ω y‖) := by
+  constructor
+  · intro Ω
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro x
+    rw [one_mul]
+    let S := Submodule.span ℝ (Set.range fun j => B (Ω j))
+    exact S.orthogonal.norm_starProjection_apply_le x
+  · intro y
+    have mg : Measurable (fun Ω : Fin l → X => fun j => B (Ω j)) :=
+      measurable_pi_iff.mpr fun j => B.continuous.measurable.comp (measurable_pi_apply j)
+    have pair : Measurable (fun Ω : Fin l → X => ((fun t => B (Ω t)),y)) :=
+      mg.prodMk measurable_const
+    have readout := (rfPerpMeasurable (E := Y) (n := l)).2.1
+    have combined := (readout.comp pair).norm
+    change Measurable (fun Ω : Fin l → X => ‖rfPerp (fun t => B (Ω t)) y‖)
+    simpa only [Function.comp_def] using combined
+
+
+section
+set_option maxHeartbeats 850000
+
+/-!
+**Theorem 35.29 · A moment of the original residual.** Under the hypotheses of Lemma 35.27 take σ nonnegative and p greater than one. Draw k+p independent standard Gaussian input columns. Build R using the powered map B on those columns and let F = ‖RA‖. Write C for σ²ʰ plus k/(p−1) times the sum of sᵢ²ʰ. The mean of F²ʰ is at most C and the mean of F is at most its nonnegative root of order 2h. Both integrands are integrable.
+
+**Proof.** Lemma 35.27 supplies the trailing data for B. Apply Theorem 34.9 to B with squared threshold σ²ʰ. Its residual operator on each block is exactly RB for the R just defined. The squared filtered mean therefore has upper bound C. Lemma 35.28 supplies the same operator R for the contraction and measurability tests of Theorem 35.26. That theorem transfers the estimate to F. In particular no second Gaussian draw is used. □
+-/
+
+theorem rfGaussianPower (A : X →L[ℝ] Y) (q : Nat)
+    (b : OrthonormalBasis (Fin (n+1) ⊕ Fin m) ℝ X) (s : Fin m → ℝ)
+    (eig : ∀ i, adjoint A (A (b (Sum.inr i))) = (s i)^2 • b (Sum.inr i))
+    (orth : ∀ i j, i ≠ j → ⟪A (b (Sum.inr i)),A (b (Sum.inr j))⟫_ℝ = 0)
+    (size : ∀ i, ‖A (b (Sum.inr i))‖ = s i)
+    {σ : ℝ} (pos : 0 ≤ σ) (hi : ∀ i, s i ≤ σ) (p : Nat) (hp : 1 < p) :
+    let h := 2*q+1
+    let μ := Measure.pi fun _ : Fin (n+1+p) => stdGaussian X
+    let C := σ^(2*h) + (∑ i, (s i ^ h)^2) * (((n:ℝ)+1)/(p-1:ℝ))
+    let F := fun Ω : Fin (n+1+p) → X => ‖(rfSampleComplement (rfFiltered A q) Ω).comp A‖
+    Integrable F μ ∧ Integrable (fun Ω => F Ω^(2*h)) μ ∧
+    (∫ Ω, F Ω^(2*h) ∂μ) ≤ C ∧ (∫ Ω, F Ω ∂μ) ≤ C ^ (((2*h:Nat):ℝ)⁻¹) := by
+  intro h μ C F
+  let B := rfFiltered A q
+  obtain ⟨o,w,cap⟩ := rfPoweredData A q b s eig orth size hi
+  have bound : (∫ Ω, ‖rfMiss B.toLinearMap Ω‖^2 ∂μ) ≤ C := by
+    exact (rfGaussianSpectral B.toLinearMap b (fun i => s i ^ h)
+      o w (pow_nonneg pos (2*h)) cap p hp).2.2.2.1
+  obtain ⟨small,test⟩ := rfComplementTests B (n+1+p)
+  have equal (Ω : Fin (n+1+p) → X) :
+      rfMiss B.toLinearMap Ω = (rfSampleComplement B Ω).comp B := by
+    ext x
+    rfl
+  simp_rw [equal] at bound
+  exact rfMeasuredMoment A q (rfSampleComplement B) small test bound
+
+end
+
+/-!
+
+**Corollary 35.30 · No residual at zero scale.** If the nonnegative length of a random residual has an integrable strictly positive integer power with mean at most zero, then the residual length vanishes almost surely. This applies to Theorem 35.29 at σ = 0.
+
+**Proof.** The power is nonnegative, so its integral equals zero. Integrability makes the power vanish almost everywhere. A positive integer power of a nonzero number cannot vanish. At scale zero each trailing length lies between zero and zero. Thus both terms of the bound C vanish, including when there are no trailing indices. □
+-/
+
+theorem rfNoMoment {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω}
+    {F : Ω → ℝ} (pos : ∀ ω, 0 ≤ F ω) {d : Nat} (hd : 0 < d)
+    (fi : Integrable (fun ω => F ω^d) μ)
+    (mean : (∫ ω, F ω^d ∂μ) ≤ 0) : ∀ᵐ ω ∂μ, F ω = 0 := by
+  have nn : 0 ≤ (fun ω => F ω^d) := fun ω => pow_nonneg (pos ω) _
+  have eq := le_antisymm mean (integral_nonneg nn)
+  filter_upwards [(integral_eq_zero_iff_of_nonneg nn fi).mp eq] with ω hw
+  change F ω ^ d = 0 at hw
+  apply (pow_eq_zero_iff (Nat.ne_of_gt hd)).mp hw
+
+end
+
+section
+
+open ContinuousLinearMap
+open scoped InnerProductSpace
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    [MeasurableSpace X] [BorelSpace X]
+    [MeasurableSpace Y] [BorelSpace Y]
+    {n m : Nat}
+
+/-!
+
+**Corollary 35.31 · Exact capture at zero scale.** Under the hypotheses of Theorem 35.29, suppose every trailing length is bounded by zero. With probability one the single sampled space obtained after q rounds contains every image of the original map. Equivalently, on that event the entire residual operator vanishes.
+
+**Proof.** Each length is nonnegative, so all of them are zero. Both exponents h and 2h are positive, making every term of the moment bound vanish. Apply Corollary 35.30 to the operator norm using the integrability in Theorem 35.29. On the resulting event, norm zero gives the zero operator. The orthogonal projection off a subspace kills precisely the vectors in that subspace, which is closed here by finite dimensionality. The event thus works for every input at once. □
+-/
+
+theorem rfGaussianCapture (A : X →L[ℝ] Y) (q : Nat)
+    (b : OrthonormalBasis (Fin (n+1) ⊕ Fin m) ℝ X) (s : Fin m → ℝ)
+    (eig : ∀ i, adjoint A (A (b (Sum.inr i))) = (s i)^2 • b (Sum.inr i))
+    (orth : ∀ i j, i ≠ j → ⟪A (b (Sum.inr i)),A (b (Sum.inr j))⟫_ℝ = 0)
+    (size : ∀ i, ‖A (b (Sum.inr i))‖ = s i)
+    (hi : ∀ i, s i ≤ 0) (p : Nat) (hp : 1 < p) :
+    let μ := Measure.pi fun _ : Fin (n+1+p) => stdGaussian X
+    ∀ᵐ Ω ∂μ, (rfSampleComplement (rfFiltered A q) Ω).comp A = 0 ∧
+      ∀ x, A x ∈ Submodule.span ℝ (Set.range fun j => rfFiltered A q (Ω j)) := by
+  intro μ
+  let F := fun Ω : Fin (n+1+p) → X => ‖(rfSampleComplement (rfFiltered A q) Ω).comp A‖
+  let h := 2*q+1
+  have hh : 0 < h := Nat.succ_pos _
+  have hd : 0 < 2*h := by positivity
+  have vanish (i) : s i = 0 :=
+    le_antisymm (hi i) ((norm_nonneg _).trans_eq (size i))
+  obtain ⟨_,fi,mean,_⟩ := rfGaussianPower A q b s eig orth size le_rfl hi p hp
+  have upper : (∫ Ω, F Ω^(2*h) ∂μ) ≤ 0 := by
+    refine mean.trans ?_
+    change (0:ℝ)^(2*h) + (∑ i, (s i ^ h)^2) * (((n:ℝ)+1)/(p-1:ℝ)) ≤ 0
+    simp [vanish,zero_pow hh.ne',zero_pow hd.ne']
+  filter_upwards [rfNoMoment (F := F) (fun _ => norm_nonneg _) hd fi upper] with Ω hw
+  have z : (rfSampleComplement (rfFiltered A q) Ω).comp A = 0 := norm_eq_zero.mp hw
+  refine ⟨z,fun x => ?_⟩
+  let S := Submodule.span ℝ (Set.range fun j => rfFiltered A q (Ω j))
+  have miss : S.orthogonal.starProjection (A x) = 0 :=
+    DFunLike.congr_fun z x
+  rw [Submodule.starProjection_orthogonal_val,sub_eq_zero] at miss
+  exact (show A x ∈ S from (congrArg (fun y => y ∈ S) miss).mpr
+    (S.starProjection_apply_mem (A x)))
+
+/-!
+
+**Corollary 35.32 · Factoring out a positive scale.** Now let σ be a positive upper bound on the same lengths. Write Tₕ for their normalized tail sum from Lemma 35.17 and w = k/(p−1). The expected spectral error on the original map is at most σ times the root of order 2h of 1+wTₕ.
+
+**Proof.** Lemma 35.17 factors the bound in Theorem 35.29 as σ²ʰ times 1+wTₕ. Proposition 35.18 gives a nonnegative tail sum, and p exceeds one. Both factors are therefore nonnegative, so their real power distributes over the product. The positive integer power on σ cancels its reciprocal exponent. □
+-/
+
+theorem rfGaussianScaled (A : X →L[ℝ] Y) (q : Nat)
+    (b : OrthonormalBasis (Fin (n+1) ⊕ Fin m) ℝ X) (s : Fin m → ℝ)
+    (eig : ∀ i, adjoint A (A (b (Sum.inr i))) = (s i)^2 • b (Sum.inr i))
+    (orth : ∀ i j, i ≠ j → ⟪A (b (Sum.inr i)),A (b (Sum.inr j))⟫_ℝ = 0)
+    (size : ∀ i, ‖A (b (Sum.inr i))‖ = s i)
+    {σ : ℝ} (pos : 0 < σ) (hi : ∀ i, s i ≤ σ) (p : Nat) (hp : 1 < p) :
+    let h := 2*q+1
+    let μ := Measure.pi fun _ : Fin (n+1+p) => stdGaussian X
+    let w := ((n:ℝ)+1)/(p-1:ℝ)
+    let F := fun Ω : Fin (n+1+p) → X => ‖(rfSampleComplement (rfFiltered A q) Ω).comp A‖
+    (∫ Ω, F Ω ∂μ) ≤ σ * (1 + rfNormalizedTail s σ h * w)^(((2*h:Nat):ℝ)⁻¹) := by
+  intro h μ w F
+  have lo (i) : 0 ≤ s i := (norm_nonneg _).trans_eq (size i)
+  have tail := (rfTailContracts s σ pos lo hi (h := h) (g := h) le_rfl).1
+  have hp' : (1:ℝ) < p := by exact_mod_cast hp
+  have hw : 0 ≤ w := div_nonneg (by positivity) (sub_nonneg.mpr hp'.le)
+  have hi' : 0 ≤ 1 + rfNormalizedTail s σ h * w := by positivity
+  have hd : 0 < 2*h := by unfold h; positivity
+  refine (rfGaussianPower A q b s eig orth size pos.le hi p hp).2.2.2.trans_eq ?_
+  change (σ^(2*h) + (∑ i, (s i ^ h)^2) * w)^(((2*h:Nat):ℝ)⁻¹) = _
+  rw [rfNormalizeMoment s σ h w pos,Real.mul_rpow (pow_nonneg pos.le _) hi',
+    Real.pow_rpow_inv_natCast pos.le hd.ne']
+
+end
 
 /-!
 # 36. Keeping the Krylov history
@@ -18549,7 +20265,7 @@ The same recurrence has a second use. A multiplication by s in singular coordina
 
 ## A deterministic comparison with no required singular gap
 
-Assume σ = σₖ₊₁ > 0 and 0 < δ ≤ 1. Take as leading indices only those with singular values strictly larger than (1+δ)σ. Let their number be j. If j is zero the spectral error is already bounded by this threshold. Otherwise a right inverse on only those j rows would match the large coordinates but would leave a middle band uncontrolled. Rows with tail singular values between σ and (1+δ)σ require care, since the filter can amplify them too.
+Assume σ = σₖ₊₁ > 0 and 0 < δ ≤ 1. Among the first k indices mark only those with singular values strictly larger than (1+δ)σ. Let their number be j. If j is zero the spectral error is already bounded by this threshold. Otherwise a right inverse on just those j rows can leave the middle band uncontrolled. The singular values in this band lie between σ and (1+δ)σ among the first k rows. Exercise 36.35 shows why these rows matter.
 
 One way to avoid that difficulty is to use all k leading rows in the cancellation, while requesting a match only for the j large directions. Take W and Z as in Chapter 32 with k rows in W and require WH = I on those k rows. Apply the filtered sample to H times a k-vector supported on the first j indices. On those indices enter the desired output coordinate divided by its filter value. The next k−j coordinates of this trial output vanish. The remaining tail leakage has norm at most ‖ZH‖ times the largest ratio x/Tₕ(x/σ) over the j large values, for unit input.
 
@@ -18557,7 +20273,7 @@ This ratio is nonincreasing for x ≥ σ. Indeed cosh(hu)/cosh u has logarithmic
 
 1 + 4 exp(−2h√δ) ‖ZH‖².
 
-This bounds projection onto the whole Krylov space. Musco and Musco obtain stronger rank k and component guarantees. Their extraction analysis is additional to the range argument here.
+Theorem 36.34 gives the projection bound for the whole Krylov space in singular coordinates. Musco and Musco also study rank k extraction and guarantees on individual components. Their extraction analysis is additional to the range argument here.
 
 **Proposition 36.2 · A leakage target.** Suppose the squared correction under the square root is at most δ. Then the root is at most 1+δ for nonnegative δ. Verify the comparison after writing δ = a/b with a and b nonnegative and b positive.
 
@@ -18594,6 +20310,935 @@ theorem rfFilter :
 theorem rfHistory (q : Nat) :
     (q+1)*24 ≤ 192 ↔ q ≤ 7 := by
   omega
+
+/-!
+We now prove the comparison for the retained space. Follow the same polynomial through three steps. Bound its response, express each filtered column as a combination of saved columns and solve for a trial vector in their span.
+-/
+
+section
+
+open Polynomial.Chebyshev
+
+/-!
+
+## Quantifying the transition at the edge
+
+**Proposition 36.5 · The same polynomial on two intervals.** For any nonnegative integer n, the first-kind Chebyshev polynomial has degree n. Its absolute value is at most one between minus one and one. At x ≥ 1 it equals the hyperbolic cosine of n times the inverse hyperbolic cosine of x.
+
+**Proof.** The recurrence starts with 1 and x. In every subsequent step multiplication of the current polynomial by 2x raises its degree by one and the term being subtracted has lower degree. This gives exact degree by induction. The sequences cos(nθ) and cosh(nu) each satisfy that same recurrence in n with arguments cos θ and cosh u respectively, by the addition formulas. Their initial pairs are also the required ones. Substitute θ = arccos x on the first interval and u = arcosh x on the second. The cosine has absolute value at most one. At x = 1 both formulas give one. □
+-/
+
+theorem rfChebZones (n : Nat) :
+    (T ℝ n).degree = n ∧
+    (∀ x : ℝ, -1 ≤ x → x ≤ 1 → |(T ℝ n).eval x| ≤ 1) ∧
+    (∀ x : ℝ, 1 ≤ x →
+      (T ℝ n).eval x = Real.cosh ((n:ℝ) * Real.arcosh x)) := by
+  refine ⟨?_,?_,?_⟩
+  · simpa only [Int.natAbs_natCast] using degree_T ℝ (n : ℤ)
+  · intro x l u
+    have e := T_real_cos (Real.arccos x) (n : ℤ)
+    rw [Real.cos_arccos l u] at e
+    rw [e]
+    exact Real.abs_cos_le_one _
+  · intro x l
+    have e := T_real_cosh (Real.arcosh x) (n : ℤ)
+    rw [Real.cosh_arcosh l,Int.cast_natCast] at e
+    exact e
+
+/-!
+
+**Lemma 36.6 · A series estimate with its constant.** For 0 ≤ v ≤ 1, we have cosh v − 1 ≤ v²(cosh 1 − 1). Consequently cosh v ≤ 1+v².
+
+**Proof.** Delete the constant term from the series for cosh. For each positive index j we have v raised to 2j at most v². Divide by the positive factorial of 2j, then sum the inequalities. The sum of the reciprocal factorials at these even positive indices is cosh 1 − 1. To bound it by one, use exp 1 < 3 and exp(−1) ≤ 1 in the exponential formula for cosh 1. □
+-/
+
+theorem rfCoshSmall (v : ℝ) (hv : 0 ≤ v) (one : v ≤ 1) :
+    Real.cosh v - 1 ≤ v^2 * (Real.cosh 1 - 1) ∧
+      Real.cosh v ≤ 1 + v^2 := by
+  have tail (x : ℝ) :
+      HasSum (fun j : Nat => x^(2*(j+1)) / (Nat.factorial (2*(j+1)) : ℝ))
+        (Real.cosh x - 1) := by
+    simpa using (hasSum_nat_add_iff' 1).mpr (Real.hasSum_cosh x)
+  have cmp : Real.cosh v - 1 ≤ v^2 * (Real.cosh 1 - 1) := by
+    apply hasSum_le _ (tail v) ((tail 1).mul_left (v^2))
+    intro j
+    rw [← mul_div_assoc,one_pow,mul_one]
+    exact div_le_div_of_nonneg_right
+      (pow_le_pow_of_le_one hv one (by omega)) (by positivity)
+  have small : Real.cosh 1 - 1 ≤ 1 := by
+    rw [Real.cosh_eq]
+    linarith [Real.exp_one_lt_three,Real.exp_le_one_iff.mpr (show (-1:ℝ) ≤ 0 by norm_num)]
+  have h := cmp.trans (mul_le_of_le_one_right (sq_nonneg v) small)
+  exact ⟨cmp,by linarith⟩
+
+/-!
+
+**Theorem 36.7 · Growth past a prescribed threshold.** For 0 ≤ δ ≤ 1 and x ≥ 1+δ, the inverse hyperbolic cosine of x is at least √δ. At such x the filter of degree n has value at least half the exponential of n√δ.
+
+**Proof.** Apply Lemma 36.6 at √δ to get cosh(√δ) ≤ 1+δ. The inverse hyperbolic cosine is increasing on the interval from one onwards. Applying it gives the first comparison. Multiply this by n and take exponentials. Proposition 36.5 writes the desired value as a sum of two positive exponentials divided by two. Keep the larger term. □
+-/
+
+theorem rfEdgeGrowth (n : Nat) (δ x : ℝ)
+    (low : 0 ≤ δ) (high : δ ≤ 1) (past : 1+δ ≤ x) :
+    Real.sqrt δ ≤ Real.arcosh x ∧
+      Real.exp ((n:ℝ)*Real.sqrt δ)/2 ≤ (T ℝ n).eval x := by
+  have hh : 1 ≤ x := (le_add_of_nonneg_right low).trans past
+  have small := (rfCoshSmall _ (Real.sqrt_nonneg δ)
+    (Real.sqrt_le_one.mpr high)).2
+  rw [Real.sq_sqrt low] at small
+  have base := (Real.arcosh_le_arcosh (Real.cosh_pos _)
+    (zero_lt_one.trans_le hh)).mpr (small.trans past)
+  rw [Real.arcosh_cosh (Real.sqrt_nonneg δ)] at base
+  refine ⟨base,?_⟩
+  rw [(rfChebZones n).2.2 x hh,Real.cosh_eq]
+  exact div_le_div_of_nonneg_right
+    ((Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left base
+      (Nat.cast_nonneg n))).trans (le_add_of_nonneg_right
+        (Real.exp_pos _).le)) (by norm_num)
+
+end
+
+section
+
+open Polynomial Polynomial.Chebyshev
+
+/-!
+
+## A lower degree polynomial hidden inside the filter
+
+**Lemma 36.8 · Skipping the even steps.** For any integer n the polynomial with index n+4 equals the polynomial with index n+2 multiplied by 4X²−2, less the one with index n.
+
+**Proof.** Multiply twice the polynomial with index n+2 by the polynomial with index two. The product identity gives the sum at indices n+4 and n. This identity follows by evaluating at cos θ and applying the product formula for cosines. The polynomials agree at infinitely many points and therefore everywhere. Substitute 2X²−1 for the second factor and subtract the term with index n. □
+-/
+
+theorem rfSkipEven (n : ℤ) :
+    T ℝ (n+4) = (4*X^2-2) * T ℝ (n+2) - T ℝ n := by
+  have h := T_mul_T ℝ (n+2) 2
+  rw [show n+2+2 = n+4 by ring,add_sub_cancel_right,T_two] at h
+  rw [eq_sub_iff_add_eq.mpr h.symm]
+  ring
+
+
+noncomputable def rfOddPoly : Nat → Polynomial ℝ
+  | 0 => 1
+  | 1 => 4*X - 3
+  | q+2 => (4*X-2)*rfOddPoly (q+1) - rfOddPoly q
+
+/-!
+**Theorem 36.9 · Factor first, then evaluate.** Let D₀ = 1, D₁ = 4X−3 and D at the next step be 4X−2 times the current polynomial less the preceding polynomial. Then the filter of index 2q+1 equals X times D at index q composed with X². In particular the identity still holds at zero.
+
+**Proof.** At indices one and three the filters are X and 4X³−3X. These give the required pair of initial identities. Assume two adjacent identities and apply Lemma 36.8 to the earlier index. Factoring X out of the last two terms leaves exactly the recurrence for D with X² substituted for its variable. Induction on the pair finishes the proof without cancelling X. □
+-/
+
+theorem rfOddFactor (q : Nat) :
+    T ℝ ((2*q+1:Nat) : ℤ) = X * (rfOddPoly q).comp (X^2) := by
+  let E := fun k : Nat =>
+    T ℝ ((2*k+1:Nat) : ℤ) = X * (rfOddPoly k).comp (X^2)
+  suffices ∀ j, E j ∧ E (j+1) from (this q).1
+  intro j
+  induction j with
+  | zero =>
+    constructor
+    · change T ℝ 1 = X * (rfOddPoly 0).comp (X^2)
+      rw [rfOddPoly,one_comp,mul_one,T_one]
+    · change T ℝ (1+2) = X * (rfOddPoly 1).comp (X^2)
+      rw [T_add_two,show (1:ℤ)+1 = 2 by rfl,T_two,T_one,rfOddPoly]
+      simp only [sub_comp,mul_comp,ofNat_comp,X_comp]
+      ring
+  | succ j ih =>
+    refine ⟨ih.2,?_⟩
+    change T ℝ ((2*(j+2)+1:Nat) : ℤ) = X * (rfOddPoly (j+2)).comp (X^2)
+    rw [show ((2*(j+2)+1:Nat):ℤ) = ((2*j+1:Nat):ℤ) + 4 by omega,rfSkipEven,
+      show ((2*j+1:Nat):ℤ)+2 = ((2*(j+1)+1:Nat):ℤ) by omega]
+    unfold E at ih
+    rw [ih.2,ih.1,rfOddPoly]
+    simp only [sub_comp,mul_comp,ofNat_comp,X_comp]
+    ring
+
+/-!
+
+**Corollary 36.10 · Counting applications of the Gram operator.** The polynomial D at index q has degree exactly q. For each real t, the odd filter at t equals t times D evaluated at t².
+
+**Proof.** The filter has degree 2q+1. Therefore the composed factor cannot be zero. Degrees add in a product of nonzero polynomials and multiply under composition here. Hence 2q+1 equals one plus twice the degree in question. Finally evaluate the identity in Theorem 36.9 at t. □
+-/
+
+theorem rfOddDegree (q : Nat) :
+    (rfOddPoly q).natDegree = q ∧
+    ∀ t : ℝ, (T ℝ ((2*q+1:Nat):ℤ)).eval t = t * (rfOddPoly q).eval (t^2) := by
+  constructor
+  · have h := natDegree_T ℝ ((2*q+1:Nat):ℤ)
+    rw [rfOddFactor,Int.natAbs_natCast] at h
+    have ne : (rfOddPoly q).comp (X^2) ≠ 0 := by
+      intro e
+      rw [e,mul_zero,natDegree_zero] at h
+      omega
+    rw [natDegree_mul X_ne_zero ne,natDegree_X,natDegree_comp,natDegree_X_pow] at h
+    omega
+  · intro t
+    rw [rfOddFactor,eval_mul,eval_comp,eval_pow,eval_X]
+
+/-!
+
+**Lemma 36.11 · Comparing two runs of a recurrence.** Suppose 1 ≤ s ≤ u. The values of D at step q are at least one at s and at least as large at u. The forward differences at s and u are nonnegative and ordered too.
+
+**Proof.** The initial values are one. The initial differences are four times the excess of each argument over one. Add a difference to its value to obtain the next value. Subtracting successive values in the defining recurrence shows that the new difference is the previous difference plus four times that same excess times the new value. All factors are ordered and nonnegative. The four inequalities therefore propagate together. □
+-/
+
+theorem rfOddOrdered (q : Nat) (s u : ℝ) (hs : 1 ≤ s) (hu : s ≤ u) :
+    let d := fun j x => (rfOddPoly j).eval x
+    1 ≤ d q s ∧ d q s ≤ d q u ∧ 0 ≤ d (q+1) s - d q s ∧
+    d (q+1) s - d q s ≤ d (q+1) u - d q u := by
+  intro d
+  have step (j : Nat) (x : ℝ) :
+      d (j+2) x - d (j+1) x =
+      d (j+1) x - d j x + 4*(x-1)*d (j+1) x := by
+    unfold d
+    rw [rfOddPoly]
+    simp only [eval_sub,eval_mul,eval_ofNat,eval_X]
+    ring
+  induction q with
+  | zero =>
+    simp [d,rfOddPoly]
+    constructor <;> linarith
+  | succ q ih =>
+    obtain ⟨a,b,c,e⟩ := ih
+    have low : 1 ≤ d (q+1) s := by linarith
+    have cmp : d (q+1) s ≤ d (q+1) u := by linarith
+    refine ⟨low,cmp,?_,?_⟩
+    · rw [step]
+      exact add_nonneg c (mul_nonneg (mul_nonneg (by norm_num)
+        (sub_nonneg.mpr hs)) (zero_le_one.trans low))
+    · rw [step,step q u]
+      exact add_le_add e (mul_le_mul
+        (mul_le_mul_of_nonneg_left (sub_le_sub_right hu 1) (by norm_num))
+        cmp (zero_le_one.trans low)
+        (mul_nonneg (by norm_num) (sub_nonneg.mpr (hs.trans hu))))
+
+/-!
+
+**Proposition 36.12 · A coefficient decreases beyond the edge.** Normalize the singular value by writing x = σt with σ positive and t ≥ 1. The filter is positive. The coefficient σt divided by the odd filter at t equals σ divided by D at t². As t increases, the coefficient cannot increase.
+
+**Proof.** Apply Lemma 36.11 to the squares of the two arguments. Both denominators in the second expression are at least one. Corollary 36.10 gives positivity of the filter and permits cancellation of t. Increasing the positive denominator with fixed positive numerator gives the stated order. □
+-/
+
+theorem rfOddRatio (q : Nat) (σ t u : ℝ)
+    (hσ : 0 < σ) (ht : 1 ≤ t) (hu : t ≤ u) :
+    let f := fun x => (T ℝ ((2*q+1:Nat):ℤ)).eval x
+    0 < f t ∧ σ*t / f t = σ / (rfOddPoly q).eval (t^2) ∧
+    σ*u / f u ≤ σ*t / f t := by
+  intro f
+  have pos := zero_lt_one.trans_le ht
+  have pp := pos.trans_le hu
+  obtain ⟨a,b,_⟩ := rfOddOrdered q (t^2) (u^2)
+    (one_le_pow₀ ht) (pow_le_pow_left₀ pos.le hu _)
+  have reduce (y : ℝ) (hy : 0 < y) : σ*y / f y = σ / (rfOddPoly q).eval (y^2) := by
+    unfold f
+    rw [(rfOddDegree q).2, mul_comm σ, mul_div_mul_left _ _ hy.ne']
+  refine ⟨?_,reduce t pos,?_⟩
+  · unfold f
+    rw [(rfOddDegree q).2]
+    exact mul_pos pos (zero_lt_one.trans_le a)
+  · rw [reduce u pp,reduce t pos]
+    exact div_le_div_of_nonneg_left hσ.le (zero_lt_one.trans_le a) b
+
+/-!
+
+**Theorem 36.13 · The largest correction above a cutoff.** For σ positive, 0 ≤ δ ≤ 1 and x ≥ σ(1+δ), the coefficient x divided by the filter at x/σ is at most 2σ(1+δ) times the exponential of −(2q+1)√δ.
+
+**Proof.** Use Proposition 36.12 with the smaller normalized argument 1+δ. At this argument Theorem 36.7 bounds the positive denominator below by half the exponential of (2q+1)√δ. Taking its reciprocal accounts for both the factor two and the minus sign. At δ = 0 the growth estimate loses a factor of two but remains valid. □
+-/
+
+theorem rfOddCutoff (q : Nat) (σ δ x : ℝ) (hσ : 0 < σ)
+    (lo : 0 ≤ δ) (hi : δ ≤ 1) (large : σ*(1+δ) ≤ x) :
+    x / (T ℝ ((2*q+1:Nat):ℤ)).eval (x/σ) ≤
+      2*σ*(1+δ)*Real.exp (-(((2*q+1:Nat):ℝ)*Real.sqrt δ)) := by
+  have past := (le_div_iff₀ hσ).mpr ((mul_comm (1+δ) σ).le.trans large)
+  have cmp := (rfOddRatio q σ (1+δ) (x/σ) hσ (le_add_of_nonneg_right lo) past).2.2
+  rw [mul_div_cancel₀ _ hσ.ne'] at cmp
+  have growth := (rfEdgeGrowth (2*q+1) δ (1+δ) lo hi le_rfl).2
+  refine cmp.trans ((div_le_div_of_nonneg_left (by positivity)
+    (by positivity) growth).trans ?_)
+  rw [Real.exp_neg,div_div_eq_mul_div,div_eq_mul_inv]
+  exact le_of_eq (by ring)
+
+/-!
+
+**Exercise 36.14 · Two filters at the same endpoint. ★★** Compute the coefficients for degree five at x = 2 and σ = 1 for the Chebyshev and power filters. Which is smaller?
+
+**First hint.** Evaluate D at four. **Second hint.** The first two values are one and thirteen. Use the recurrence once more before taking reciprocals.
+
+**Solution.** The next value is 14 times 13 minus one, or 181. The filter gives 362 and the ordinary fifth power gives 32. Dividing two by each yields 1/181 and 1/16. The first coefficient is strictly smaller. □
+-/
+
+theorem rfCompareFifth :
+    2 / (T ℝ 5).eval 2 = 1/181 ∧ (2:ℝ) / 2^5 = 1/16 ∧
+    (1:ℝ)/181 < 1/16 := by
+  have e := (rfOddDegree 2).2 2
+  norm_num [rfOddPoly] at e
+  rw [e]
+  norm_num
+
+end
+
+section
+
+open Real
+
+/-!
+
+## A second proof and a real parameter
+
+**Lemma 36.15 · A sign from a subtraction formula.** The hyperbolic tangent is increasing in the weak sense on the entire real line. If h ≥ 1 and u ≥ 0, the quantity h tanh(hu) − tanh u is nonnegative.
+
+**Proof.** Write both tangents as ratios with positive denominators. The cross product difference at arguments y and x is sinh(y−x), nonnegative for x ≤ y. Now take x = u and y = hu. The tangent at hu is nonnegative because its numerator is nonnegative. Multiplication by h can only increase it. □
+-/
+
+theorem rfTanhSign (h u : ℝ) (hh : 1 ≤ h) (hu : 0 ≤ u) :
+    Monotone Real.tanh ∧ 0 ≤ h * tanh (h*u) - tanh u := by
+  have cmp : Monotone Real.tanh := by
+    intro x y le
+    rw [tanh_eq_sinh_div_cosh,tanh_eq_sinh_div_cosh,
+      div_le_div_iff₀ (cosh_pos _) (cosh_pos _)]
+    have d := sinh_nonneg_iff.mpr (sub_nonneg.mpr le)
+    rw [sinh_sub,mul_comm (cosh y)] at d
+    exact sub_nonneg.mp d
+  have order := le_mul_of_one_le_left hu hh
+  have nn : 0 ≤ tanh (h*u) := by
+    rw [tanh_eq_sinh_div_cosh]
+    exact div_nonneg (sinh_nonneg_iff.mpr (hu.trans order)) (cosh_pos _).le
+  exact ⟨cmp,sub_nonneg.mpr ((cmp order).trans (le_mul_of_one_le_left nn hh))⟩
+
+/-!
+
+**Proposition 36.16 · A logarithmic derivative.** For any real h, the derivative of log cosh(hu) minus log cosh u is h tanh(hu) minus tanh u. The derivative is nonnegative on the positive half-line, including zero, when h ≥ 1.
+
+**Proof.** Both hyperbolic cosines are strictly positive, so their logarithms may be differentiated. The inner affine arguments have derivatives h and one. Multiplying by the derivatives of the outer functions gives the difference of the two ratios of hyperbolic functions, with a factor h on the first. Apply Lemma 36.15. □
+-/
+
+theorem rfLogFilter (h u : ℝ) :
+    HasDerivAt (fun z => log (cosh (h*z)) - log (cosh z))
+      (h*tanh (h*u) - tanh u) u ∧
+    (1 ≤ h → 0 ≤ u → 0 ≤ h*tanh (h*u) - tanh u) := by
+  refine ⟨?_,fun a b => (rfTanhSign h u a b).2⟩
+  have a : HasDerivAt (fun z => h*z) h u := by
+    simpa using (hasDerivAt_id' u).const_mul h
+  have b := (a.cosh.log (cosh_pos _).ne').sub
+    ((hasDerivAt_cosh u).log (cosh_pos _).ne')
+  rw [tanh_eq_sinh_div_cosh,tanh_eq_sinh_div_cosh,← mul_div_assoc,
+    mul_comm h (sinh _)]
+  exact b
+
+/-!
+
+**Theorem 36.17 · Growth without a polynomial.** For any real h ≥ 1 the response ratio cosh(hu)/cosh u is nondecreasing for u ≥ 0. No integrality assumption on h is needed for this comparison.
+
+**Proof.** Proposition 36.16 gives a differentiable difference of logarithms on the entire real line. Its derivative is nonnegative in the interior of the closed positive half-line. The mean value theorem gives monotonicity there, including the endpoint by continuity. Combine the logarithms using positivity of the hyperbolic cosines. Since the logarithm is strictly increasing on positive numbers, the same comparison holds for the ratios. For positive odd integer h and t = cosh u this is the reciprocal form of the coefficient estimate in Proposition 36.12. □
+-/
+
+theorem rfContinuousOrder (h : ℝ) (hh : 1 ≤ h) :
+    MonotoneOn (fun u => cosh (h*u) / cosh u) (Set.Ici (0:ℝ)) := by
+  let f := fun z => log (cosh (h*z)) - log (cosh z)
+  have diff : Differentiable ℝ f := fun z => (rfLogFilter h z).1.differentiableAt
+  have m : MonotoneOn f (Set.Ici (0:ℝ)) := by
+    apply monotoneOn_of_deriv_nonneg (convex_Ici _)
+      diff.continuous.continuousOn diff.differentiableOn
+    intro u hu
+    have d := rfLogFilter h u
+    rw [d.1.deriv]
+    exact d.2 hh (interior_subset hu)
+  intro x hx y hy le
+  apply (Real.log_le_log_iff (div_pos (cosh_pos _) (cosh_pos _))
+    (div_pos (cosh_pos _) (cosh_pos _))).mp
+  rw [Real.log_div (cosh_pos _).ne' (cosh_pos _).ne',
+    Real.log_div (cosh_pos _).ne' (cosh_pos _).ne']
+  exact m hx hy le
+
+end
+
+section
+
+open Polynomial Polynomial.Chebyshev
+variable {I J : Type}
+
+
+noncomputable def rfColumnHistory (q : Nat) (s : I → ℝ)
+    (W : J → I → ℝ) : Submodule ℝ (I → ℝ) :=
+  Submodule.span ℝ (Set.range fun c : Fin (q+1) × J =>
+    fun i => s i * W c.2 i * (s i ^ 2)^c.1.val)
+
+/-!
+## Recovering a filtered block from stored columns
+
+Work in singular coordinates. Write s for the singular values, W for the test block with columns indexed by J, and i for a row. Column j at stage r has entry sᵢWⱼᵢ times the r-th power of sᵢ². Define the history as the span of these columns for r from zero through q. Using a finite type for r makes the last available stage explicit.
+
+**Proposition 36.18 · One polynomial for every column.** Take any polynomial p of degree at most q and any real numbers a and b. The history contains the column whose i-th coordinate is a times sᵢWⱼᵢ times p evaluated at b times sᵢ².
+
+**Proof.** Expand p into its q+1 coefficients, appending zeros if necessary. Multiply column j at stage r by the coefficient at r times a times b to the r-th power. Summing gives a vector in the history. Inspect a single row. Distributing the scalar and using the product rule for powers gives exactly the desired evaluation. The coefficients of this linear combination do not depend on the row or on the column. □
+-/
+
+theorem rfHistoryFilter (q : Nat) (s : I → ℝ) (W : J → I → ℝ) (j : J)
+    (p : Polynomial ℝ) (hp : p.natDegree ≤ q) (a b : ℝ) :
+    (fun i => a * (s i * W j i) * p.eval (b * s i ^ 2)) ∈
+      rfColumnHistory q s W := by
+  let V := fun r : Nat => fun i => s i * W j i * (s i ^ 2)^r
+  have eq : (fun i => a * (s i * W j i) * p.eval (b * s i ^ 2)) =
+      ∑ r ∈ Finset.range (q+1), (a * p.coeff r * b^r) • V r := by
+    funext i
+    rw [Finset.sum_apply, eval_eq_sum_range' (Nat.lt_succ_of_le hp), Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro r _
+    simp only [V,Pi.smul_apply,smul_eq_mul,mul_pow]
+    ring
+  rw [eq]
+  apply Submodule.sum_mem
+  intro r hr
+  apply Submodule.smul_mem
+  exact Submodule.subset_span ⟨(⟨r,Finset.mem_range.mp hr⟩,j),rfl⟩
+
+/-!
+
+**Theorem 36.19 · The odd filter needs no extra stored stage.** For σ positive, replace every singular value sᵢ by the Chebyshev filter of degree 2q+1 evaluated at sᵢ/σ. The entire column span of this new sample lies in the history through stage q.
+
+**Proof.** It suffices to check a generating column. Corollary 36.10 writes its new multiplier as sᵢ/σ times D evaluated at sᵢ²/σ². Apply Proposition 36.18 with the degree q polynomial D, taking a to be the reciprocal of σ and b the reciprocal of σ². Multiplying out gives the new column. In particular we need no inverse of a singular value, and zero rows cause no exception. □
+-/
+
+theorem rfHistoryCheb (q : Nat) (s : I → ℝ) (W : J → I → ℝ)
+    (σ : ℝ) (pos : 0 < σ) :
+    Submodule.span ℝ (Set.range fun j => fun i =>
+      (T ℝ ((2*q+1:Nat):ℤ)).eval (s i / σ) * W j i) ≤
+      rfColumnHistory q s W := by
+  apply Submodule.span_le.mpr
+  rintro _ ⟨j,rfl⟩
+  have eq : (fun i => (T ℝ ((2*q+1:Nat):ℤ)).eval (s i / σ) * W j i) =
+      fun i => σ⁻¹ * (s i * W j i) * (rfOddPoly q).eval ((σ^2)⁻¹ * s i ^ 2) := by
+    funext i
+    rw [(rfOddDegree q).2,div_pow,div_eq_inv_mul (s i ^ 2)]
+    field_simp
+  change (fun i => (T ℝ ((2*q+1:Nat):ℤ)).eval (s i / σ) * W j i) ∈ rfColumnHistory q s W
+  rw [eq]
+  exact rfHistoryFilter q s W j _ (rfOddDegree q).1.le _ _
+
+/-!
+
+**Exercise 36.20 · Changing coordinates. ★★** Suppose the columns are mapped to a real vector space by a linear synthesis map U. Prove the inclusion of the synthesized filtered span in the synthesized history. Must the synthesis map be injective?
+
+**First hint.** A generating set and its image determine the image of its span. **Second hint.** Rewrite the left side as a mapped submodule and apply monotonicity of the image operation.
+
+**Solution.** The span of the images is the image of the span, since linear maps preserve all finite linear combinations. Apply U to the inclusion in Theorem 36.19. If two vectors have the same image, the result still holds, since each preimage from the smaller space already belongs to the larger one. No injectivity is used. □
+-/
+
+theorem rfHistoryCoordinates {Y : Type} [AddCommGroup Y] [Module ℝ Y]
+    (q : Nat) (s : I → ℝ) (W : J → I → ℝ) (σ : ℝ) (pos : 0 < σ)
+    (U : (I → ℝ) →ₗ[ℝ] Y) :
+    Submodule.span ℝ (U '' Set.range fun j => fun i =>
+      (T ℝ ((2*q+1:Nat):ℤ)).eval (s i / σ) * W j i) ≤
+        (rfColumnHistory q s W).map U := by
+  rw [← Submodule.map_span]
+  exact Submodule.map_mono (rfHistoryCheb q s W σ pos)
+
+end
+
+section
+
+open Polynomial.Chebyshev
+open scoped InnerProductSpace
+
+/-!
+
+## Checking symmetry and combining the error terms
+
+**Exercise 36.21 · Reflect the input. ★★** How does replacing t by −t change the Chebyshev response at any natural order n? Include n = 0.
+
+**First hint.** Compare consecutive responses at the two arguments. **Second hint.** In the recurrence multiplication by the reflected variable reverses the sign once. The subtracted term is two indices behind the next term.
+
+**Solution.** The multiplier is (−1)ⁿ. This gives one at order zero and minus one at order one. In the recurrence the sign on the term multiplied by twice the argument changes to the sign at the next order. The subtracted term already carries that sign. Induction on two consecutive indices proves the identity. □
+-/
+
+theorem rfChebReflect (n : Nat) (t : ℝ) :
+    (T ℝ n).eval (-t) = (-1:ℝ)^n * (T ℝ n).eval t := by
+  rw [T_eval_neg,Int.cast_negOnePow_natCast]
+
+/-!
+
+**Lemma 36.22 · The price of adding two errors.** For nonnegative a, b and r, the sum ra+b is at most the square root of 1+r² times the square root of a²+b².
+
+**Proof.** Square both sides. The square of the proposed upper bound less the square of the sum equals (a−rb)². Since both sides of the original comparison are nonnegative, the squared inequality suffices. □
+-/
+
+theorem rfSumErrors (a b r : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hr : 0 ≤ r) :
+    r*a + b ≤ Real.sqrt (1+r^2) * Real.sqrt (a^2+b^2) := by
+  have pos : 0 ≤ r*a + b := by positivity
+  apply (sq_le_sq₀ pos (by positivity)).mp
+  rw [mul_pow,Real.sq_sqrt (by positivity),Real.sq_sqrt (by positivity)]
+  nlinarith only [sq_nonneg (a-r*b)]
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+
+/-!
+
+**Theorem 36.23 · A spectral estimate from two blocks.** Let E be the residual map. For each input z suppose there is an orthogonal decomposition z = x+y such that ‖Ex‖ ≤ Lr‖x‖ and ‖Ey‖ ≤ L‖y‖, with L and r nonnegative. Then ‖E‖ ≤ L√(1+r²). The two output vectors need not be orthogonal.
+
+**Proof.** Use linearity and the triangle inequality to obtain L times r‖x‖+‖y‖, with the entire sum inside the product. Lemma 36.22 separates the constants from the lengths. The square root of the sum of squared input lengths equals ‖z‖ by Pythagoras. The resulting uniform bound is an operator norm estimate. □
+-/
+
+theorem rfBlockOutput (E : X →L[ℝ] Y) (L r : ℝ) (hL : 0 ≤ L) (hr : 0 ≤ r)
+    (blocks : ∀ z, ∃ x y, z = x + y ∧ ⟪x,y⟫_ℝ = 0 ∧
+      ‖E x‖ ≤ L*r*‖x‖ ∧ ‖E y‖ ≤ L*‖y‖) :
+    ‖E‖ ≤ L * Real.sqrt (1+r^2) := by
+  apply E.opNorm_le_bound (by positivity)
+  intro z
+  obtain ⟨x,y,rfl,orth,a,b⟩ := blocks z
+  have e : Real.sqrt (‖x‖^2+‖y‖^2) = ‖x+y‖ := by
+    rw [sq,sq,← norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero x y orth,
+      ← sq,Real.sqrt_sq (norm_nonneg _)]
+  rw [map_add]
+  calc
+    _ ≤ ‖E x‖ + ‖E y‖ := norm_add_le _ _
+    _ ≤ L*r*‖x‖ + L*‖y‖ := add_le_add a b
+    _ = L * (r*‖x‖ + ‖y‖) := by ring
+    _ ≤ L * (Real.sqrt (1+r^2) * Real.sqrt (‖x‖^2+‖y‖^2)) :=
+      mul_le_mul_of_nonneg_left (rfSumErrors _ _ _ (norm_nonneg _) (norm_nonneg _) hr) hL
+    _ = _ := by rw [e,mul_assoc]
+
+/-!
+
+**Corollary 36.24 · The exponential correction.** Let d be the exponent in the decay bound and M a nonnegative upper bound on the coupling norm. If the leading block has factor L times 2 exp(−d) M and the other block has factor L as in Theorem 36.23, then the operator norm is at most L√(1+4 exp(−2d) M²).
+
+**Proof.** Substitute 2 exp(−d) M for r. It is nonnegative. Squaring the exponential doubles its argument by the product rule for exponentials. This gives the claimed expression. In the application L is the cutoff and d is the degree times √δ. Establishing the two block estimates for the chosen projection remains necessary before this corollary can be used. □
+-/
+
+theorem rfExpBlocks (E : X →L[ℝ] Y) (L M d : ℝ) (hL : 0 ≤ L) (hM : 0 ≤ M)
+    (blocks : ∀ z, ∃ x y, z = x + y ∧ ⟪x,y⟫_ℝ = 0 ∧
+      ‖E x‖ ≤ L*(2*Real.exp (-d)*M)*‖x‖ ∧ ‖E y‖ ≤ L*‖y‖) :
+    ‖E‖ ≤ L * Real.sqrt (1 + 4*Real.exp (-2*d)*M^2) := by
+  have eq : (2*Real.exp (-d)*M)^2 = 4*Real.exp (-2*d)*M^2 := by
+    rw [show -2*d = -d + -d by ring,Real.exp_add]
+    ring
+  exact eq ▸ rfBlockOutput E L (2*Real.exp (-d)*M) hL (by positivity) blocks
+
+end
+
+section
+
+open scoped InnerProductSpace
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+
+/-!
+
+**Theorem 36.25 · Trial vectors in the retained space.** Let A act between finite-dimensional real inner product spaces. Choose an input subspace H and a retained output subspace K. Suppose the norm of A on the orthogonal complement of H is bounded by L. For every x in H suppose some vector in K approximates Ax within Lr times the length of x. For nonnegative L and r, projection off K after applying A has operator norm at most L√(1+r²).
+
+**Proof.** Split each input using the orthogonal projection onto H. On the first component subtract its trial vector before projecting the output. The projection kills this vector and contracts the difference. On the second component contraction alone suffices. Theorem 36.23 combines the two bounds. The choice of a trial vector can depend on the input without any linearity assumption. □
+-/
+
+theorem rfTrialBound (A : X →L[ℝ] Y) (H : Submodule ℝ X) (K : Submodule ℝ Y)
+    (L r : ℝ) (hL : 0 ≤ L) (hr : 0 ≤ r)
+    (low : ∀ y ∈ H.orthogonal, ‖A y‖ ≤ L*‖y‖)
+    (trial : ∀ x ∈ H, ∃ t ∈ K, ‖A x-t‖ ≤ L*r*‖x‖) :
+    ‖K.orthogonal.starProjection.comp A‖ ≤ L * Real.sqrt (1+r^2) := by
+  apply rfBlockOutput _ L r hL hr
+  intro z
+  let x := H.starProjection z
+  have hx : x ∈ H := H.starProjection_apply_mem z
+  have hy : z-x ∈ H.orthogonal := H.sub_starProjection_mem_orthogonal z
+  refine ⟨x,z-x,by rw [add_comm x,sub_add_cancel],hy x hx,?_,?_⟩
+  · obtain ⟨t,ht,dist⟩ := trial x hx
+    have comp := K.orthogonal.norm_starProjection_apply_le (A x-t)
+    rw [map_sub,Submodule.starProjection_orthogonal_apply_eq_zero ht,sub_zero] at comp
+    exact comp.trans dist
+  · exact (K.orthogonal.norm_starProjection_apply_le _).trans (low _ hy)
+
+end
+
+section
+
+open WithLp
+open scoped InnerProductSpace
+
+variable {I J : Type} [Fintype I] [Fintype J]
+
+
+def rfOnRows (D : Set I) : Submodule ℝ (EuclideanSpace ℝ I) where
+  carrier := {x | ∀ i, i ∉ D → x i = 0}
+  zero_mem' := by intro i _; rfl
+  add_mem' := by
+    intro x y hx hy i hi
+    change x i + y i = 0
+    rw [hx i hi,hy i hi,add_zero]
+  smul_mem' := by
+    intro a x hx i hi
+    change a * x i = 0
+    rw [hx i hi,mul_zero]
+
+/-!
+## A trial vector that cancels every leading row
+
+In singular coordinates write I for the coordinate labels and J for the column labels. Let D be a subset of I. The coordinate subspace on D consists of vectors vanishing outside D. We shall use two such sets. The leading set B has the k rows for which we have an inverse. Its subset D contains the directions that exceed the target.
+
+**Lemma 36.26 · A coordinate test for the complement.** If a vector is perpendicular to the coordinate subspace on D then it vanishes at every index in D.
+
+**Proof.** Fix an index in D. Its unit coordinate vector vanishes outside D, so its inner product with the given vector is zero. This inner product reads the selected coordinate. □
+-/
+
+theorem rfOnRowsPerp (D : Set I) (y : EuclideanSpace ℝ I)
+    (hy : y ∈ (rfOnRows D).orthogonal) (i : I) (hi : i ∈ D) :
+    y i = 0 := by
+  classical
+  have inside : EuclideanSpace.single i (1:ℝ) ∈ rfOnRows D := by
+    intro j hj
+    have ne : j ≠ i := fun e => hj (e.symm ▸ hi)
+    simp [ne]
+  have orth := hy _ inside
+  rw [EuclideanSpace.inner_single_left] at orth
+  simpa using orth
+
+/-!
+
+**Lemma 36.27 · A coordinate bound gives a norm bound.** Suppose that, for each coordinate i, the absolute value of yᵢ is at most c times the absolute value of xᵢ. If c is nonnegative then ‖y‖ ≤ c‖x‖.
+
+**Proof.** Both sides are nonnegative. Square each coordinate inequality, sum and factor out c². The resulting sums are precisely the squared Euclidean norms. Taking nonnegative square roots gives the claim. □
+-/
+
+theorem rfRowsNorm (x y : EuclideanSpace ℝ I) {c : ℝ} (hc : 0 ≤ c)
+    (bound : ∀ i, |y i| ≤ c * |x i|) : ‖y‖ ≤ c * ‖x‖ := by
+  apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
+  rw [mul_pow,EuclideanSpace.real_norm_sq_eq,EuclideanSpace.real_norm_sq_eq,
+    Finset.mul_sum]
+  exact Finset.sum_le_sum fun i _ => by
+    simpa only [mul_pow,sq_abs] using pow_le_pow_left₀ (abs_nonneg _) (bound i) 2
+
+/-!
+
+**Lemma 36.28 · Building a column combination.** Let K contain the columns with entries fᵢWᵢⱼ. For a coefficient vector a, the vector with entries fᵢ times the sum over j of aⱼWᵢⱼ belongs to K.
+
+**Proof.** Sum the generating columns with coefficients aⱼ. Membership follows by closure under scalar multiples and finite sums. In each coordinate move fᵢ through the coefficient and factor it out of the sum. □
+-/
+
+omit [Fintype I] in
+theorem rfColumnMix (K : Submodule ℝ (EuclideanSpace ℝ I))
+    (W : J → I → ℝ) (f : I → ℝ)
+    (mem : ∀ j, toLp 2 (fun i => f i * W j i) ∈ K)
+    (a : EuclideanSpace ℝ J) :
+    toLp 2 (fun i => f i * ∑ j, a j * W j i) ∈ K := by
+  have e : toLp 2 (fun i => f i * ∑ j, a j * W j i) =
+      ∑ j, a j • (toLp 2 (fun i => f i * W j i) : EuclideanSpace ℝ I) := by
+    ext i
+    change f i * (∑ j, a j * W j i) = (EuclideanSpace.projₗ i : EuclideanSpace ℝ I →ₗ[ℝ] ℝ)
+      (∑ j, a j • (toLp 2 (fun k => f k * W j k) : EuclideanSpace ℝ I))
+    rw [map_sum,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    exact mul_left_comm (f i) (a j) (W j i)
+  rw [e]
+  exact Submodule.sum_mem _ (fun j _ => K.smul_mem _ (mem j))
+
+end
+
+section
+
+open WithLp
+open scoped InnerProductSpace
+
+variable {I J : Type} [Fintype I] [Fintype J]
+
+
+noncomputable def rfTailThrough (B : Set I) (W : J → I → ℝ)
+    (H : EuclideanSpace ℝ I →L[ℝ] EuclideanSpace ℝ J) :
+    EuclideanSpace ℝ I →L[ℝ] EuclideanSpace ℝ I := by
+  classical
+  exact LinearMap.toContinuousLinearMap
+    (show EuclideanSpace ℝ I →ₗ[ℝ] EuclideanSpace ℝ I from
+      { toFun := fun x => toLp 2 (fun i =>
+          if i ∈ B then 0 else ∑ j, H x j * W j i)
+        map_add' := by
+          intro x y
+          ext i
+          by_cases hi : i ∈ B <;>
+            simp [hi,map_add,add_mul,Finset.sum_add_distrib]
+        map_smul' := by
+          intro c x
+          ext i
+          by_cases hi : i ∈ B <;>
+            simp [hi,map_smul,mul_assoc,Finset.mul_sum] })
+
+/-!
+**Definition.** For a set B of leading rows, let H take an input to a vector of column coefficients. Apply the sample W to Hx and erase the leading rows. We call this map C. It is the usual coupling ZH with zeros inserted in the leading positions. Those zeros make the input and output of C live in the same coordinate space.
+
+**Lemma 36.29 · The filtered tail.** If the absolute filter response is at most one outside B, multiplying the entries of Cx by their filter responses gives a vector of length at most ‖C‖‖x‖. No restriction is needed on the response in the middle band inside B.
+
+**Proof.** Each leading output coordinate is zero before and after filtering. Elsewhere multiplication by a number of absolute value at most one does not increase absolute value. Apply Lemma 36.27 with c = 1, then the operator norm bound for C. □
+-/
+
+theorem rfTailThroughBound (B : Set I) (W : J → I → ℝ)
+    (H : EuclideanSpace ℝ I →L[ℝ] EuclideanSpace ℝ J)
+    (f : I → ℝ) (small : ∀ i, i ∉ B → |f i| ≤ 1) (x : EuclideanSpace ℝ I) :
+    let C := rfTailThrough B W H
+    ‖(toLp 2 (fun i => f i * C x i) : EuclideanSpace ℝ I)‖ ≤ ‖C‖ * ‖x‖ := by
+  classical
+  intro C
+  refine le_trans ?_ (C.le_opNorm x)
+  conv_rhs => rw [← one_mul ‖C x‖]
+  apply rfRowsNorm _ _ zero_le_one
+  intro i
+  change |f i * C x i| ≤ 1 * |C x i|
+  by_cases hi : i ∈ B
+  · have e : C x i = 0 := by
+      change (if i ∈ B then 0 else ∑ j, H x j * W j i) = 0
+      simp [hi]
+    simp [e]
+  · rw [abs_mul]
+    exact mul_le_mul_of_nonneg_right (small i hi) (abs_nonneg _)
+
+end
+
+section
+
+open WithLp
+
+variable {I J : Type} [Fintype I] [Fintype J]
+
+/-!
+
+**Proposition 36.30 · The price of matching just the high rows.** Take D inside B. On D suppose fᵢ is nonzero and the absolute ratio |sᵢ/fᵢ| is at most c, with c nonnegative. For an input x supported on D, put dᵢ = (sᵢ/fᵢ)xᵢ. Then d is supported on B, its length is at most c‖x‖, and fᵢdᵢ equals sᵢxᵢ everywhere.
+
+**Proof.** Outside D the input coordinate is zero. We define d there to be zero, even when fᵢ vanishes. This agrees with division as defined on all reals in Lean. Inside D cancel the nonzero fᵢ. Multiplication by the ratio costs at most c on these coordinates. Apply Lemma 36.27 and use the inclusion of D in B for the support claim. □
+-/
+
+theorem rfPriceHigh (D B : Set I) (sub : D ⊆ B)
+    (s f : I → ℝ) {c : ℝ} (hc : 0 ≤ c)
+    (ratio : ∀ i ∈ D, f i ≠ 0 ∧ |s i / f i| ≤ c)
+    (x : EuclideanSpace ℝ I) (hx : x ∈ rfOnRows D) :
+    ∃ d ∈ rfOnRows B, ‖d‖ ≤ c * ‖x‖ ∧
+      ∀ i, f i * d i = s i * x i := by
+  let d : EuclideanSpace ℝ I := toLp 2 (fun i => (s i / f i) * x i)
+  have off (i) (hi : i ∉ D) : d i = 0 := by
+    change (s i / f i) * x i = 0
+    rw [hx i hi,mul_zero]
+  refine ⟨d,fun i hi => off i (fun he => hi (sub he)),?_,?_⟩
+  · apply rfRowsNorm _ _ hc
+    intro i
+    by_cases h : i ∈ D
+    · change |s i / f i * x i| ≤ _
+      rw [abs_mul]
+      exact mul_le_mul_of_nonneg_right (ratio i h).2 (abs_nonneg _)
+    · simp [off i h,hx i h]
+  · intro i
+    by_cases h : i ∈ D
+    · change f i * (s i / f i * x i) = _
+      rw [← mul_assoc,mul_div_cancel₀ _ (ratio i h).1]
+    · simp [off i h,hx i h]
+
+/-!
+
+**Theorem 36.31 · No contribution from the middle rows.** Take D, B and the ratio bound of Proposition 36.30. Let A be diagonal with entries sᵢ. Assume WHd equals d on every row in B for every d supported on B. Outside B assume |fᵢ| ≤ 1. If K contains the filtered sample columns, each input x supported on D admits t in K with ‖Ax−t‖ at most c‖C‖‖x‖. Here C is the coupling in Lemma 36.29.
+
+**Proof.** Choose d as in Proposition 36.30. Combine the filtered columns with coefficients Hd using Lemma 36.28. On B the resulting vector has coordinate fᵢdᵢ = sᵢxᵢ. In particular the matched value in B outside D is zero, regardless of how large the response there may be. Off B the target vanishes. The trial minus the target is therefore the coordinatewise product of f and Cd. Apply Lemma 36.29 and the length bound for d. □
+-/
+
+theorem rfMatchHigh (D B : Set I) (sub : D ⊆ B)
+    (s f : I → ℝ) {c : ℝ} (hc : 0 ≤ c)
+    (ratio : ∀ i ∈ D, f i ≠ 0 ∧ |s i / f i| ≤ c)
+    (small : ∀ i, i ∉ B → |f i| ≤ 1)
+    (A : EuclideanSpace ℝ I →L[ℝ] EuclideanSpace ℝ I)
+    (diag : ∀ x i, A x i = s i * x i)
+    (W : J → I → ℝ) (H : EuclideanSpace ℝ I →L[ℝ] EuclideanSpace ℝ J)
+    (right : ∀ d ∈ rfOnRows B, ∀ i ∈ B, (∑ j, H d j * W j i) = d i)
+    (K : Submodule ℝ (EuclideanSpace ℝ I))
+    (mem : ∀ j, toLp 2 (fun i => f i * W j i) ∈ K)
+    (x : EuclideanSpace ℝ I) (hx : x ∈ rfOnRows D) :
+    ∃ t ∈ K, ‖A x-t‖ ≤ c * ‖rfTailThrough B W H‖ * ‖x‖ := by
+  classical
+  obtain ⟨d,hd,price,matchRows⟩ := rfPriceHigh D B sub s f hc ratio x hx
+  let t : EuclideanSpace ℝ I := toLp 2 (fun i => f i * ∑ j, H d j * W j i)
+  let C := rfTailThrough B W H
+  refine ⟨t,rfColumnMix K W f mem (H d),?_⟩
+  have residual : t - A x = toLp 2 (fun i => f i * C d i) := by
+    ext i
+    change f i * (∑ j, H d j * W j i) - A x i =
+      f i * (if i ∈ B then 0 else ∑ j, H d j * W j i)
+    rw [diag]
+    by_cases h : i ∈ B
+    · simp [h,right d hd i h,matchRows]
+    · simp [h,hx i (fun hi => h (sub hi))]
+  rw [norm_sub_rev,residual]
+  refine (rfTailThroughBound B W H f small d).trans ?_
+  exact (mul_le_mul_of_nonneg_left price (norm_nonneg C)).trans_eq (by unfold C; ring)
+
+end
+
+section
+
+open WithLp Polynomial.Chebyshev
+
+variable {I J : Type} [Fintype I] [Fintype J]
+
+/-!
+
+## From row estimates to the retained history
+
+**Lemma 36.32 · Unmatched directions.** Suppose A multiplies coordinate i by sᵢ. If |sᵢ| ≤ L outside D, with L nonnegative, the norm of A on the orthogonal complement of the coordinate space on D is at most L.
+
+**Proof.** Lemma 36.26 makes every input coordinate in D zero. At each remaining coordinate the assumed bound applies. Lemma 36.27 gives the result. □
+-/
+
+theorem rfLowRows (D : Set I) (s : I → ℝ)
+    (A : EuclideanSpace ℝ I →L[ℝ] EuclideanSpace ℝ I)
+    (diag : ∀ x i, A x i = s i * x i)
+    {L : ℝ} (pos : 0 ≤ L) (low : ∀ i, i ∉ D → |s i| ≤ L) :
+    ∀ x ∈ (rfOnRows D).orthogonal, ‖A x‖ ≤ L * ‖x‖ := by
+  intro x hx
+  apply rfRowsNorm _ _ pos
+  intro i
+  rw [diag,abs_mul]
+  by_cases h : i ∈ D
+  · simp [rfOnRowsPerp D x hx i h]
+  · exact mul_le_mul_of_nonneg_right (low i h) (abs_nonneg _)
+
+/-!
+
+**Proposition 36.33 · The two tests for one polynomial.** Let sᵢ be nonnegative and at most σ outside B. Assume σ is positive and 0 ≤ δ ≤ 1. Put L = σ(1+δ), h = 2q+1, and D equal to the indices where sᵢ exceeds L. Then D lies inside B. On D the degree h Chebyshev response at sᵢ/σ is positive and the absolute correction ratio is at most 2L exp(−h√δ). Outside B the response has absolute value at most one.
+
+**Proof.** Since L ≥ σ, no index outside B can lie in D. For i in D divide by σ. The normalized argument exceeds 1+δ, so Theorem 36.7 gives strict positivity. We can therefore drop the absolute value from the nonnegative ratio. Apply Theorem 36.13 and group the factors. For i outside B the normalized argument lies between zero and one. Proposition 36.5 supplies the other bound. □
+-/
+
+omit [Fintype I] in
+theorem rfFilterTests (q : Nat) (B : Set I) (s : I → ℝ)
+    (nn : ∀ i, 0 ≤ s i) {σ δ : ℝ} (pos : 0 < σ)
+    (lo : 0 ≤ δ) (hi : δ ≤ 1) (tail : ∀ i, i ∉ B → s i ≤ σ) :
+    let L := σ*(1+δ)
+    let h := 2*q+1
+    let D := {i | L < s i}
+    let f := fun i => (T ℝ (h:ℤ)).eval (s i / σ)
+    D ⊆ B ∧ (∀ i ∈ D, 0 < f i ∧
+        |s i / f i| ≤ L * (2 * Real.exp (-((h:ℝ)*Real.sqrt δ)))) ∧
+      ∀ i, i ∉ B → |f i| ≤ 1 := by
+  intro L h D f
+  refine ⟨?_,?_,?_⟩
+  · intro i large
+    by_contra off
+    have low : σ ≤ L := le_mul_of_one_le_right pos.le (le_add_of_nonneg_right lo)
+    exact (not_lt_of_ge ((tail i off).trans low)) large
+  · intro i large
+    have past : 1+δ ≤ s i / σ :=
+      (le_div_iff₀ pos).mpr ((mul_comm (1+δ) σ).le.trans (le_of_lt large))
+    have strong : 0 < f i :=
+      lt_of_lt_of_le (by positivity) (rfEdgeGrowth h δ (s i / σ) lo hi past).2
+    refine ⟨strong,?_⟩
+    rw [abs_of_nonneg (div_nonneg (nn i) strong.le)]
+    exact (rfOddCutoff q σ δ (s i) pos lo hi (le_of_lt large)).trans_eq
+      (by unfold L h; ring)
+  · intro i off
+    exact (rfChebZones h).2.1 _
+      ((neg_nonpos.mpr zero_le_one).trans (div_nonneg (nn i) pos.le))
+      ((div_le_one pos).mpr (tail i off))
+
+
+noncomputable def rfKept (q : Nat) (s : I → ℝ) (W : J → I → ℝ) :=
+  (rfColumnHistory q s W).map (WithLp.linearEquiv 2 ℝ (I → ℝ)).symm.toLinearMap
+
+/-!
+**Theorem 36.34 · Spectral error of the whole history.** Take the assumptions of Proposition 36.33. Suppose H solves all the leading rows as in Theorem 36.31. Write C for the coupling there, and K for the stored span through round q in Euclidean coordinates. Then the operator obtained by applying A and projecting off K has norm at most
+
+L √(1 + 4 exp(−2h√δ) ‖C‖²).
+
+**Proof.** Theorem 36.19 puts each filtered column in the history. Passing from coordinate functions to Euclidean vectors preserves membership by the linear change of coordinates. Apply Theorem 36.31 with the correction bound and the outside bound in Proposition 36.33. This gives the trial required by Theorem 36.25 with r equal to 2 exp(−h√δ) ‖C‖. On the other subspace Lemma 36.32 applies by the definition of D. Theorem 36.25 now gives the bound after squaring r. This also covers D empty. No choice of k output vectors from K is made here. □
+-/
+
+theorem rfHistorySpectral (q : Nat) (B : Set I) (s : I → ℝ)
+    (nn : ∀ i, 0 ≤ s i) {σ δ : ℝ} (pos : 0 < σ)
+    (lo : 0 ≤ δ) (hi : δ ≤ 1) (tail : ∀ i, i ∉ B → s i ≤ σ)
+    (A : EuclideanSpace ℝ I →L[ℝ] EuclideanSpace ℝ I)
+    (diag : ∀ x i, A x i = s i * x i)
+    (W : J → I → ℝ) (H : EuclideanSpace ℝ I →L[ℝ] EuclideanSpace ℝ J)
+    (right : ∀ d ∈ rfOnRows B, ∀ i ∈ B, (∑ j, H d j * W j i) = d i) :
+    let h := 2*q+1
+    let C := rfTailThrough B W H
+    let K := rfKept q s W
+    ‖K.orthogonal.starProjection.comp A‖ ≤
+      σ*(1+δ) * Real.sqrt (1 + 4*Real.exp (-2*((h:ℝ)*Real.sqrt δ))*‖C‖^2) := by
+  intro h C K
+  let L := σ*(1+δ)
+  let D := {i | L < s i}
+  let f := fun i => (T ℝ (h:ℤ)).eval (s i / σ)
+  let d := (h:ℝ)*Real.sqrt δ
+  obtain ⟨sub,ratio,small⟩ := rfFilterTests q B s nn pos lo hi tail
+  have cols (j : J) : toLp 2 (fun i => f i * W j i) ∈ K := by
+    refine ⟨fun i => f i * W j i,?_,rfl⟩
+    exact rfHistoryCheb q s W σ pos (Submodule.subset_span ⟨j,rfl⟩)
+  have nonneg : 0 ≤ L := by unfold L; positivity
+  have low := rfLowRows D s A diag nonneg (by
+    intro i off
+    rw [abs_of_nonneg (nn i)]
+    exact le_of_not_gt off)
+  let r := 2 * Real.exp (-d) * ‖C‖
+  have eq : r^2 = 4*Real.exp (-2*d)*‖C‖^2 := by
+    unfold r
+    rw [show -2*d = -d + -d by ring,Real.exp_add]
+    ring
+  change _ ≤ L * Real.sqrt (1+4*Real.exp (-2*d)*‖C‖^2)
+  rw [← eq]
+  apply rfTrialBound A (rfOnRows D) K L r nonneg (by unfold r; positivity) low
+  intro x hx
+  obtain ⟨t,tK,e⟩ := rfMatchHigh D B sub s f
+    (c := L * (2 * Real.exp (-d))) (by positivity)
+    (fun i hi => ⟨(ratio i hi).1.ne',(ratio i hi).2⟩) small A diag W H right K cols x hx
+  exact ⟨t,tK,e.trans_eq (by unfold r C; ring)⟩
+
+end
+
+section
+
+open Polynomial.Chebyshev
+
+/-!
+
+**Exercise 36.35 · One uncontrolled row. ★★★** Let σ = 1 and δ = 1. Take singular values 3, 2, 1 and two test columns with coordinates (1,1,0) and (0,1,0). Use the cubic Chebyshev filter. Reproduce (3,0,0) first by matching only its high row using the first column and then by solving both leading rows. Compare the trial errors when the coupling vanishes.
+
+**First hint.** At degree three the filter is 4t³−3t. **Second hint.** With coefficients a and b the middle component is multiplied by a+b. The trailing component is zero for both columns.
+
+**Solution.** The responses at three and two are 99 and 26. Matching the first row forces a = 1/33. Setting b = 0 leaves a middle error 26/33, even though no error can leak into the last row. Taking b = −1/33 kills this component as well. This example tests a particular trial vector. The full span contains the exact target in both descriptions of the experiment. □
+-/
+
+theorem rfMiddleExample :
+    let a : ℝ := 1/33
+    let trial := fun b : ℝ =>
+      ((T ℝ 3).eval 3 * a, (T ℝ 3).eval 2 * (a+b), (T ℝ 3).eval 1 * 0)
+    trial 0 = (3,26/33,0) ∧ (0:ℝ) < 26/33 ∧ trial (-a) = (3,0,0) := by
+  have high := (rfOddDegree 1).2 3
+  have mid := (rfOddDegree 1).2 2
+  norm_num [rfOddPoly] at high mid
+  dsimp only
+  rw [high,mid]
+  norm_num
+
+/-!
+
+**Corollary 36.36 · Checking a degree budget.** Write d = h√δ and M for the nonnegative coupling norm. If 2M ≤ √δ exp(d), then the multiplier of σ in Theorem 36.34 is at most (1+δ)². This permits testing a proposed degree without dividing by the coupling.
+
+**Proof.** Multiply the budget inequality by exp(−d). The exponentials cancel on the right. Square both nonnegative sides to bound the correction by δ. Since 1+δ ≤ (1+δ)², the square root in Theorem 36.34 is at most 1+δ. Multiply by the factor already present outside the root. The test allows d = δ = M = 0. □
+-/
+
+theorem rfCheckDegree (δ M d : ℝ) (lo : 0 ≤ δ) (pos : 0 ≤ M)
+    (budget : 2*M ≤ Real.sqrt δ * Real.exp d) :
+    (1+δ) * Real.sqrt (1 + 4*Real.exp (-2*d)*M^2) ≤ (1+δ)^2 := by
+  have step : 2*M * Real.exp (-d) ≤ Real.sqrt δ := by
+    refine (mul_le_mul_of_nonneg_right budget (Real.exp_pos _).le).trans_eq ?_
+    rw [mul_assoc,← Real.exp_add,add_neg_cancel,Real.exp_zero,mul_one]
+  have corr := pow_le_pow_left₀ (by positivity) step 2
+  rw [Real.sq_sqrt lo] at corr
+  have bound : 1 + 4*Real.exp (-2*d)*M^2 ≤ (1+δ)^2 := by
+    rw [show -2*d = -d + -d by ring,Real.exp_add]
+    nlinarith only [lo,sq_nonneg δ,corr]
+  rw [sq (1+δ)]
+  exact mul_le_mul_of_nonneg_left (Real.sqrt_le_iff.mpr ⟨by positivity,bound⟩)
+    (by positivity)
+
+end
 
 /-!
 # 37. Return exactly k directions
@@ -26216,7 +28861,7 @@ Compare Hallman's [two variations on XTrace](https://arxiv.org/abs/2512.02316) w
 
 ## Subject index by chapter
 
-**A–D.** Adaptive stopping 45, 57, 60. Angle bound 7. Block Krylov space 36, 42. Chernoff inequality 20, 29. Coherence 14–17, 22. Compression 31, 49, 54. Confidence amplification 9, 48, 50. Control variate 59. Covariance 19, 51, 59. Cross term 7, 23. Deflation 49–51, 58. Determinant 55–57. Distortion 5–15.
+**A–D.** Adaptive stopping 45, 57, 60. Angle bound 7. Block Krylov space 36. Chernoff inequality 20, 29. Coherence 14–17, 22. Compression 31, 49, 54. Confidence amplification 9, 48, 50. Control variate 59. Covariance 19, 51, 59. Cross term 7, 23. Deflation 49–51, 58. Determinant 55–57. Distortion 5–15.
 
 **E–L.** Effective dimension 28–29, 41. Embedding 5–15, 20. Exchangeability 51. Failure event 1, 9–13, 21, 44–45, 48. Frobenius norm 4, 19, 32–33, 47–50. Gaussian test 10–12, 33–34, 44. Gram matrix 18–20. Hadamard transform 14–15. Hutch++ 50, 52. Importance sampling 18–19. Isotropy 8, 46, 53. Lanczos 54–57. Least squares 1–7, 23–27. Leverage 16–22, 28–29. Logarithm 55–57.
 

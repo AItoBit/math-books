@@ -1,5 +1,5 @@
 {
-  "source_sha256": "e54d733973782986a0c9928313ebcd8555520dcbe4ec0ef47fcebca847ce25b2",
+  "source_sha256": "805f990868bc5928fb4ef56da06ac71ba29e69758668e2e1698338821cbfecb2",
   "dependencies": {
     "C26.cfLoss": [
       "propext"
@@ -365,8 +365,78 @@
     "C26.rfFlat": [],
     "C26.rfTiltNum": [],
     "C26.rfTiltDen": [],
+    "C26.rfMiss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rfScaleAxes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rfLineMiss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rfLeadingAxis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rfTailAxis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rfTiltScale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.rfMomentGap": [],
+    "C26.rfFiltered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rfNormalizedTail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rfSampleComplement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.rfCheb": [],
+    "C26.rfOddPoly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rfColumnHistory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rfOnRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rfTailThrough": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rfKept": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.rfExtract": [],
     "C26.rfMassGap": [],
     "C26.rfSymForm": [],

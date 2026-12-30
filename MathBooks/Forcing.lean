@@ -19814,6 +19814,345 @@ theorem relative_transfer [Encodable P] {Γ : Set Formula}
   obtain ⟨B,_,_,_,target⟩ := combined_transfer build cuts outputs p
   exact model_consistent sound ⟨_,target⟩
 
+/-!
+### 16.28  A second route to simultaneous truth
+
+The previous argument builds filters by scheduling
+requests. When no countable schedule is available,
+can the order itself supply a filter? Section 13.23
+suggests looking for an atom below each condition.
+
+**Lemma 16.28.** A filter meeting all dense sets is
+prepared for every assignment and formula. If forcing
+atoms are dense, every collection of names closed
+under children admits a uniform supply of filters.
+
+**Proof.** Induct on the formula using Section 9.9.
+Atomic formulas make no requests. Combine the two
+preparations for a conjunction. At a negation add
+the decision test, dense by Section 9.8. For a binder
+apply induction separately after each update. Every
+dense escape test is met by hypothesis.
+
+Given p choose an atom a below p. The filter of
+conditions compatible with a accepts p, with witness a.
+Apply Section 13.23 to the family of all sets of
+conditions. Restrict its guarantee to the atomic tests,
+then use the first assertion and Section 9.14. The
+filter was fixed before choosing any formula. □
+-/
+
+theorem full_preparation (all : RelativeGeneric A Set.univ)
+    (T : Set (NameTree P)) (f : Formula) (v : Nat → NameTree P) :
+    Prepared T A f v := by
+  induction f generalizing v with
+  | member => trivial
+  | equal => trivial
+  | both _ _ ih jh => exact ⟨ih v, jh v⟩
+  | neg _ ih => exact ⟨ih v, all.2 _ trivial (decide_dense _)⟩
+  | someAt _ _ ih =>
+    exact ⟨fun _ _ => ih _, fun _ d => all.2 _ trivial d⟩
+
+theorem supply_of_atoms (dense : DenseBelow {a : P | IsForcingAtom a})
+    (closed : ClosedNames T) : UniformSupply T := by
+  intro p
+  obtain ⟨a, atom, ap⟩ := dense p
+  have all := (atom_generic atom Set.univ).1
+  have gen := shrink_family all (Set.subset_univ (AtomicTests T))
+  refine ⟨Joint a, gen, ?_, a, le_rfl, ap⟩
+  exact fun f v hv => formula_truth closed gen hv (full_preparation all T f v)
+
+/-!
+### 16.29  Exercise. Which subsets are visible?
+
+**Problem.** Allow every name tree over the order.
+Assume the selection predicate accepts p. Identify
+the value domain and prove the power set property
+of Section 10.40 there.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Try a check name for an arbitrary
+set. The accepted label need not be a greatest condition.
+
+**Strategy.** Use Section 7.3 first. Then apply the
+comparison between relative and ordinary inclusion.
+
+**Solution.** The domain is the whole type of sets at
+the chosen universe level. For any x the check name
+labelled by p is available and evaluates to x. The
+reverse inclusion is automatic by the type of evaluation.
+
+The whole domain is transitive since it admits every
+set. Given x use its ordinary power set as witness.
+For every y, membership in this witness means that y
+is a subset of x by the power set lemma of Mathlib.
+The containment test of Chapter 10 agrees with that
+inclusion by transitivity and admission of y. □
+
+The domain here is a predicate on the type of sets.
+We have made no claim that a set contains all sets.
+-/
+
+omit [Preorder P] in
+theorem ambient_domain (hp : A p) :
+    valueDomain A Set.univ = Set.univ := by
+  apply Set.eq_univ_of_forall
+  intro x
+  exact ⟨checkName p x, trivial, check_eval hp x⟩
+
+theorem ambient_powers : PowersInside Set.univ := by
+  have tr : TransitiveDomain Set.univ := fun _ _ _ _ => trivial
+  intro x _
+  refine ⟨x.powerset, trivial, ?_⟩
+  intro y hy
+  exact ZFSet.mem_powerset.trans (contained_iff tr hy).symm
+
+/-!
+### 16.30  Choosing in the ambient universe
+
+An enumeration of all names would be a poor way
+to look for a representative in each block. We can
+work directly with the sets in the preceding exercise.
+
+**Proposition 16.30.** The whole domain satisfies
+the disjoint-family form of choice.
+
+**Proof.** Let x be a family of pairwise disjoint
+inhabited blocks. For each b in x use classical choice
+in Lean to pick a member. Mark z precisely when z
+is the pick of some block in x. Separate the marked
+members from the union of x to obtain a set u.
+
+The pick of b is in that union through b and is
+marked by b. If w in b belongs to u, the mark
+supplies a block c of which w is the pick. Now w
+belongs to both blocks. Disjointness gives c equal
+to b, hence w is the pick of b. This proves uniqueness. □
+
+In the final step the two membership proofs for b in x
+agree by proof irrelevance. The choice operation here
+is external. The search in Section 10.109 addressed
+the different problem of admitting a particular name.
+-/
+
+theorem ambient_choice : BlockChoice Set.univ := by
+  intro x _ inhabited separate
+  let pick (b : ZFSet.{0}) (h : b ∈ x) := Classical.choose (inhabited b h)
+  have hits (b) (h : b ∈ x) : pick b h ∈ b :=
+    Classical.choose_spec (inhabited b h)
+  let marked (z : ZFSet.{0}) := ∃ b, ∃ h : b ∈ x, z = pick b h
+  refine ⟨ZFSet.sep marked (ZFSet.sUnion x), trivial, ?_⟩
+  intro b hb
+  refine ⟨pick b hb, hits b hb, ?_, ?_⟩
+  · exact ZFSet.mem_sep.mpr
+      ⟨ZFSet.mem_sUnion_of_mem (hits b hb) hb, b, hb, rfl⟩
+  · intro w hw hu
+    obtain ⟨c, hc, e⟩ := (ZFSet.mem_sep.mp hu).2
+    have wc : w ∈ c := e.symm ▸ hits c hc
+    have same := separate c hc b hb w wc hw
+    subst c
+    exact e
+
+/-!
+### 16.31  The fixed sentences without a roster
+
+**Theorem 16.31.** Assume uniform supply for the
+collection of all names. Every condition forces every
+formula in the fixed part over this collection.
+
+**Proof.** Split the cases as in Section 16.24. Children,
+pairs, unions and the tree collecting the finite ordinals
+are all names. Consequently the closure requirements in
+the core, pairing, union and infinity arguments hold
+by membership in the whole collection.
+
+For power sets use the fixed-condition criterion in
+Section 9.38. Take any qualifying filter accepting the
+condition. Its value domain is the whole domain by
+Section 16.29. The reading of the power set sentence in
+Section 10.43 now follows from the power set property
+proved in Section 16.29.
+
+For choice make the same reduction, then interpret the
+sentence by Section 10.108. Transitivity holds since
+every set is admitted. Apply Section 16.30. □
+-/
+
+theorem ambient_fixed (supply : UniformSupply (Set.univ : Set (NameTree P)))
+    (p : P) : ForcesTheory Set.univ p FixedPart := by
+  have closed : ClosedNames (Set.univ : Set (NameTree P)) :=
+    fun _ _ _ => trivial
+  rintro f (base | rfl | rfl | rfl | rfl | rfl) v hv
+  · exact core_forced closed supply p f base v hv
+  · exact forced_pairing (fun _ _ _ _ _ => trivial) supply hv p
+  · exact forced_union closed (fun _ _ => trivial) supply hv p
+  · apply (uniform_semantics supply hv _ p).mpr
+    intro B _ _ hp
+    unfold TrueAt
+    rw [ambient_domain hp, power_read]
+    exact ambient_powers
+  · exact forces_infinity closed (fun _ => trivial) supply hv p
+  · apply (uniform_semantics supply hv _ p).mpr
+    intro B _ _ hp
+    unfold TrueAt
+    rw [ambient_domain hp]
+    exact (choice_read (fun _ _ _ _ => trivial) _).mpr ambient_choice
+
+/-!
+### 16.32  A consistency calculation inside Lean
+
+**Theorem 16.32.** If the atoms are dense, every
+condition forces the combined theory over all names.
+The whole domain realizes this theory, so the calculus
+of Section 16.7 cannot derive a contradiction from it.
+
+**Proof.** Use Section 16.28 for uniform supply.
+Combine Section 16.31 with Section 16.25. Every cut and
+every output tree belongs to the collection of all names.
+
+For an actual reading take the natural numbers in their
+usual order. Zero lies below every condition and is
+an atom since zero refines every pair. Take the filter
+supplied at zero. A check name witnesses nonemptiness.
+Apply Section 16.11 and identify its value domain by
+Section 16.29. Soundness gives the last assertion. □
+
+This uses Lean's own universe of sets and classical
+choice. The conclusion concerns our precise formulas
+and deduction rules. It supplies no small ground model
+and proves no independence statement about ZFC.
+-/
+
+theorem ambient_transfer (dense : DenseBelow {a : P | IsForcingAtom a})
+    (p : P) : ForcesTheory Set.univ p (FixedPart ∪ SchemaPart) := by
+  have closed : ClosedNames (Set.univ : Set (NameTree P)) :=
+    fun _ _ _ => trivial
+  have supply := supply_of_atoms dense closed
+  apply (theory_union _ _ _).mpr
+  exact ⟨ambient_fixed supply p,
+    schema_transfer closed supply (fun _ _ _ _ _ _ => trivial)
+      (fun _ _ _ _ _ => trivial) p⟩
+
+theorem ambient_reading : Realizes Set.univ (FixedPart ∪ SchemaPart) := by
+  have dense : DenseBelow {a : Nat | IsForcingAtom a} := by
+    intro p
+    refine ⟨0, ?_, Nat.zero_le _⟩
+    exact fun q _ r _ => ⟨0, Nat.zero_le q, Nat.zero_le r⟩
+  have supply := supply_of_atoms dense
+    (T := Set.univ) (fun _ _ _ => trivial)
+  obtain ⟨B, _, truth, hp⟩ := supply 0
+  have model := realized_at ⟨checkName 0 ∅, trivial⟩
+    (ambient_transfer dense 0) truth hp
+  rwa [ambient_domain hp] at model
+
+theorem reading_consistency :
+    ConsistentFor ReadingProof (FixedPart ∪ SchemaPart) :=
+  model_consistent reading_sound ⟨Set.univ, ambient_reading⟩
+
+/-!
+### 16.33  Exercise. No countable dense list
+
+**Problem.** Find an order without a countable dense
+list in which every condition forces both parts of the
+theory over all names. Establish both assertions for
+the same order.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** Atoms can give access to every
+dense request even when there are too many incompatible
+atoms for a countable list to visit each one.
+
+**Strategy.** Return to the nonempty sets of branches
+in Section 12.19. Compare a condition below a singleton
+with the singleton itself.
+
+**Solution.** Order these sets by inclusion. Inside
+a nonempty condition choose a branch x. Its singleton
+refines the condition. Every stronger condition contains
+some branch y. Containment in the singleton forces y to
+equal x, so the singleton in turn refines that condition.
+It is therefore a common refinement of any two stronger
+conditions, proving atomicity.
+
+This proves density of the atoms. Section 16.32 gives
+the forcing assertion. Any proposed dense sequence
+would contradict Section 12.20. □
+-/
+
+theorem branch_atoms : DenseBelow {a : BranchCell | IsForcingAtom a} := by
+  intro p
+  obtain ⟨x, hx⟩ := p.property
+  have below : branchPoint x ≤ p := by
+    intro y hy
+    have e : y = x := hy
+    exact e.symm ▸ hx
+  refine ⟨branchPoint x, ?_, below⟩
+  have refinePoint (q : BranchCell) (h : q ≤ branchPoint x) :
+      branchPoint x ≤ q := by
+    obtain ⟨y, hy⟩ := q.property
+    have e : y = x := h hy
+    intro z hz
+    have eq : z = x := hz
+    exact (e.trans eq.symm) ▸ hy
+  exact fun q h r k => ⟨branchPoint x, refinePoint q h, refinePoint r k⟩
+
+theorem unlisted_forcing :
+    (¬ ∃ s : Nat → BranchCell, ∀ p, ∃ i, s i ≤ p) ∧
+    ∀ p : BranchCell, ForcesTheory Set.univ p (FixedPart ∪ SchemaPart) :=
+  ⟨fun ⟨s, hs⟩ => no_dense_list s hs, ambient_transfer branch_atoms⟩
+
+/-!
+### 16.34  Exercise. Why all names cannot be listed
+
+**Problem.** Here a *small* index type belongs to
+the universe of the slot types. Let L be a family
+of names with such an index type. For any selection
+predicate B, find a set missing from the values of L.
+If there is a condition p, deduce that L misses a name.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** The range of the evaluation map
+on this family can itself be presented as one set.
+
+**Strategy.** Use the range construction for a small
+family of sets in Mathlib. Test whether that very
+range can occur among its entries.
+
+**Solution.** Form x whose members are the values of
+the entries of L under B. If x occurs as the value at
+index i, that index witnesses membership of x in x,
+contrary to irreflexivity. This argument requires
+neither a filter nor any closure of the family.
+
+Now let B accept every condition. If L lists every
+name, Section 16.29 applied at p puts every set in
+the value domain, contradicting the missing set. □
+
+This separates the two routes through the chapter.
+Section 16.27 asks for a suitable family of names.
+Section 16.32 uses the whole collection, which cannot
+itself provide the requested small enumeration.
+-/
+
+omit [Preorder P] in
+theorem misses_value (L : I → NameTree P) (B : P → Prop) :
+    ∃ x : ZFSet.{0}, x ∉ valueDomain B (Set.range L) := by
+  let x := ZFSet.range (value B ∘ L)
+  refine ⟨x, ?_⟩
+  rintro ⟨_, ⟨i, rfl⟩, e⟩
+  exact ZFSet.mem_irrefl x (ZFSet.mem_range.mpr ⟨i, e⟩)
+
+omit [Preorder P] in
+theorem no_small_roster (p : P) (L : I → NameTree P) :
+    Set.range L ≠ Set.univ := by
+  obtain ⟨x, hx⟩ := misses_value L (fun _ => True)
+  intro e
+  rw [e, ambient_domain (A := fun _ => True) (p := p) trivial] at hx
+  exact hx trivial
+
 end MathBooks.Forcing
 
 /-!
@@ -19879,7 +20218,7 @@ end MathBooks.Forcing
 
 **Atomic forcing.** Section 8.5, Section 8.6, Section 8.31.
 
-**Atoms and splitting.** Section 13.15, Section 13.16, Section 13.22.
+**Atoms and splitting.** Section 13.15, Section 13.16, Section 13.22, Section 16.28.
 
 **Avoidance of a branch.** Section 2.7, Section 7.15, Section 11.24.
 
@@ -19895,7 +20234,7 @@ end MathBooks.Forcing
 
 **Bounded interpretation.** Section 5.25, Section 5.26, Section 5.29.
 
-**Branches, comparison.** Section 1.7, Section 2.8, Section 12.19.
+**Branches, comparison.** Section 1.7, Section 2.8, Section 12.19, Section 16.33.
 
 **Branches, recovery.** Section 3.3, Section 3.6, Section 11.21.
 
@@ -19903,7 +20242,7 @@ end MathBooks.Forcing
 
 **Check names.** Section 7.3, Section 7.4, Section 12.23.
 
-**Choice, disjoint families.** Section 10.102, Section 10.108, Section 10.109.
+**Choice, disjoint families.** Section 10.102, Section 10.108, Section 10.109, Section 16.30.
 
 **Closure under children.** Section 8.20, Section 8.40, Section 10.1.
 
@@ -19919,7 +20258,7 @@ end MathBooks.Forcing
 
 **Conjunction.** Section 9.10, Section 15.7, Section 15.21.
 
-**Consistency.** Section 16.3, Section 16.12, Section 16.27.
+**Consistency.** Section 16.3, Section 16.12, Section 16.27, Section 16.32.
 
 **Counterexample, crossed pair.** Section 14.30.
 
@@ -19943,7 +20282,7 @@ end MathBooks.Forcing
 
 **Derivation trees.** Section 16.7, Section 16.8, Section 16.9.
 
-**Diagonal obstruction.** Section 2.8, Section 14.16, Section 14.17.
+**Diagonal obstruction.** Section 2.8, Section 14.16, Section 14.17, Section 16.34.
 
 **Directedness.** Section 3.1, Section 5.10, Section 14.23.
 
@@ -20031,7 +20370,7 @@ end MathBooks.Forcing
 
 **Partial functions.** Section 11.1, Section 11.9, Section 11.15.
 
-**Power set, relative.** Section 10.43, Section 16.24.
+**Power set, relative.** Section 10.43, Section 16.24, Section 16.29.
 
 **Predensity.** Section 5.6, Section 12.3, Section 12.11.
 
@@ -20055,7 +20394,7 @@ end MathBooks.Forcing
 
 **Thinning.** Section 12.10, Section 12.11.
 
-**Truth, uniform.** Section 9.37, Section 9.38, Section 15.26.
+**Truth, uniform.** Section 9.37, Section 9.38, Section 15.26, Section 16.28.
 
 **Union, two gates.** Section 10.23a, Section 10.23f.
 
@@ -20065,7 +20404,7 @@ end MathBooks.Forcing
 
 **Zorn’s lemma.** Section 12.8, Section 12.9.
 
-### G. Worked solutions, 1.8 to 9.38
+### G. Worked solutions, 1.8 to 9.40
 
 Solution 1.8 · ★★★ · When do cylinders intersect?
 
@@ -20165,9 +20504,9 @@ Solution 9.34 · ★★★ · Two ways to read the same result
 
 Solution 9.38 · ★★★★★ · Keeping the class of filters fixed
 
-### H. Worked solutions, 9.40 to 12.2
-
 Solution 9.40 · ★★★ · Reading implication and universality
+
+### H. Worked solutions, 9.44 to 12.5
 
 Solution 9.44 · ★★★★ · What a forced alternative supplies
 
@@ -20267,9 +20606,9 @@ Solution 11.23 · ★★★ · Equality of the two real names
 
 Solution 12.2 · ★★★ · Inserting a missed condition
 
-### I. Worked solutions, 12.5 to 16.25
-
 Solution 12.5 · ★★★ · Missing a maximal antichain
+
+### I. Worked solutions, 12.7 to 16.34
 
 Solution 12.7 · ★★ · Maximality and size
 
@@ -20366,4 +20705,10 @@ Solution 16.20 · ★★★ · Refuting semantic entailment
 Solution 16.22 · ★★★ · What pairing changes
 
 Solution 16.25 · ★★★★ · Joining two schemes to a theory
+
+Solution 16.29 · ★★★★ · Which subsets are visible?
+
+Solution 16.33 · ★★★★★ · No countable dense list
+
+Solution 16.34 · ★★★★★ · Why all names cannot be listed
 -/

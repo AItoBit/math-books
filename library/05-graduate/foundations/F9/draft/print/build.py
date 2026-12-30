@@ -1,4 +1,5 @@
 """Typeset the F9 working edition from the literate Lean module."""
+from collections import Counter
 from pathlib import Path
 from hashlib import sha256
 from html import escape
@@ -108,7 +109,41 @@ def guide_html():
     return "\n".join(body), "\n".join(toc)
 
 
-def digital(items):
+def result_index(obligations, deps):
+    """Keep mathematical tasks distinct from the declaration lookup."""
+    exercises = {row["section"] for row in obligations if row["kind"] == "exercise"}
+    kinds = sorted({row["kind"] for row in obligations})
+    options = "".join(f'<option value="{escape(k)}">{escape(k.capitalize())}</option>'
+                      for k in kinds)
+    entries = []
+    for row in obligations:
+        section = row["section"]
+        worked = row["kind"] == "solution" and section in exercises
+        target = "solution-" if worked else "s"
+        axioms = sorted({dep for name in row["declarations"] for dep in deps[name]})
+        names = ", ".join(row["declarations"])
+        requirements = ", ".join(axioms) or "None"
+        entries.append(
+            f'<li data-kind="{escape(row["kind"])}" id="{row["id"]}">'
+            f'<a href="#{target}{section}">{section} · {escape(row["kind"].capitalize())}</a> '
+            f'{escape(row["statement"])}'
+            f'<small>Lean · {escape(names)}</small>'
+            f'<small>Axioms · {escape(requirements)}</small></li>')
+    return (
+        '<details id="results"><summary>Results, examples and worked solutions</summary>'
+        '<p>Search the mathematical statements or choose a category. Each entry leads to '
+        'the argument and its Lean code. The listed axioms are the combined dependencies '
+        'of its declarations. This index covers the current inventory. '
+        '<a href="audit.json">Download the audit</a>.</p>'
+        '<label for="result-query">Statement, section or declaration</label>'
+        '<input type="search" id="result-query" placeholder="Try dense atoms">'
+        '<label for="result-kind">Category</label>'
+        f'<select id="result-kind"><option value="">All categories</option>{options}</select>'
+        f'<output id="result-count" aria-live="polite">{len(entries)} entries</output>'
+        '<ol>' + "".join(entries) + '</ol></details>')
+
+
+def digital(items, obligations, deps):
     body, toc = markup(items)
     extra, links = guide_html()
     body += extra
@@ -141,6 +176,7 @@ viewBox="0 0 300 115" role="img" aria-label="Prefix 01 splits into 010 and 011">
     registry = ('<details><summary>Lean declaration index</summary>'
                 '<input type="search" aria-label="Filter declarations" placeholder="Find a declaration" />'
                 '<nav id="registry" aria-label="Lean declarations">' + "".join(entries) + '</nav></details>')
+    registry += result_index(obligations, deps)
     html = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -162,6 +198,16 @@ font:.95rem/1.55 monospace}code{font-size:.92em}
  body{background:#10222d;color:#eef6fa}h3,a{color:#7ee6d7}pre,input,button{background:#173340;color:#eef6fa}}
 button,input{font:inherit;border:1px solid #599086;padding:.4em .65em;border-radius:.2em}
 button{cursor:pointer}input{width:100%;box-sizing:border-box}
+summary{cursor:pointer;color:inherit;font-weight:bold}
+details{margin:1rem 0;padding:.8rem 0;border-block:1px solid #8eaaa9}
+#registry,#results ol{max-height:55vh;overflow:auto;overflow-wrap:anywhere}
+#results li{padding:.75rem .4rem;border-block-end:1px solid #8eaaa9}
+#results small{display:block;font:normal .85rem/1.5 system-ui}
+#result-kind{font:inherit;max-width:100%;margin:.5rem}
+#result-count{display:block;font:600 1rem/1.5 system-ui}
+#results ol{padding-inline-start:2rem}
+main,header{overflow-wrap:anywhere}
+figure{margin-inline:0}figure svg{max-width:100%;height:auto}
 section{padding:.3rem 0 1.2rem}
 </style></head><body><header>""" + opening + """
 <aside><a href="../../read/">Library</a><a href="../../MathBooks/Forcing/">Verso</a>
@@ -170,11 +216,29 @@ section{padding:.3rem 0 1.2rem}
 <nav aria-label="Contents" id="contents">""" + toc + "</nav>" + registry + body.replace(
         "</section>", '<a href="#contents">Back to contents</a></section>')
     html += """</main><script>
-document.querySelector('input').addEventListener('input', event => {
+document.querySelector('input[aria-label="Filter declarations"]').addEventListener('input', event => {
   const term = event.target.value.toLowerCase();
   for (const link of document.querySelectorAll('#registry a'))
     link.hidden = !link.textContent.toLowerCase().includes(term);
 });
+const query = document.getElementById('result-query');
+const kind = document.getElementById('result-kind');
+const results = Array.from(document.querySelectorAll('#results li'), item =>
+  ({ item, text: item.textContent.toLowerCase() }));
+function filterResults() {
+  const words = query.value.toLowerCase().trim().split(/\\s+/);
+  let count = 0;
+  for (const { item, text } of results) {
+    item.hidden = (kind.value !== '' && item.dataset.kind !== kind.value)
+      || !words.every(word => text.includes(word));
+    if (!item.hidden) count++;
+  }
+  document.getElementById('result-count').textContent =
+    count === 0 ? 'No matching entries' : count + (count === 1 ? ' entry' : ' entries');
+}
+query.addEventListener('input', filterResults);
+kind.addEventListener('change', filterResults);
+filterResults();
 for (const pre of document.querySelectorAll('pre')) {
   const copy = document.createElement('button');
   copy.textContent = 'Copy Lean 4';
@@ -271,7 +335,7 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 """
     index, pages = [], []
     prev = ""
-    breaks = {"4.1", "5.19", "7.1", "8.12", "9.1", "9.25", "10.1", "10.23", "10.44", "10.70", "10.90", "11.1", "12.1", "13.1", "14.1", "15.1", "16.1"}
+    breaks = {"5.1", "6.17", "8.19", "9.22", "10.22", "10.62", "10.108", "12.17", "14.8", "15.23"}
     first = 3 + sum(d["number"] in breaks for d in items)
     for n, d in enumerate(items, first):
         if d["number"] in breaks:
@@ -326,7 +390,7 @@ Figure 2. Both paths give the same set z.
         if title.startswith(("D.", "E.", "F.")):
             pages.append(r"\fontsize{10.2pt}{13pt}\selectfont\setlength\parskip{3.5pt}")
         if title.startswith(("G.", "H.", "I.")):
-            pages.append(r"\fontsize{9.2pt}{11.1pt}\selectfont\setlength\parskip{0.4pt}")
+            pages.append(r"\fontsize{9.2pt}{10.8pt}\selectfont\setlength\parskip{0.4pt}")
         for para in entries:
             rendered = re.sub(r"Section (\d+\.\d+[a-z]?)",
                               r"\\hyperlink{sec\1}{Section \1}", tex(para))
@@ -437,9 +501,15 @@ def check_links(items):
 
     html = (OUT / "index.html").read_text(encoding="utf-8")
     targets = re.findall(r'href="#([^"]+)"', html)
+    ids = Counter(re.findall(r'\bid="([^"]+)"', html))
     for target in targets:
-        if html.count(f'id="{target}"') != 1:
+        if ids[target] != 1:
             raise ValueError(f"Unresolved reader anchor {target}")
+    expected = [entry["number"] for entry in items if entry["title"].startswith("Exercise.")]
+    indexed = [para.split()[1] for _, paras in study_guide()
+               for para in paras if para.startswith("Solution ")]
+    if indexed != expected:
+        raise ValueError("Check solution index order and coverage")
     pdf = PdfReader(OUT / "Forcing.pdf")
     dest = pdf.named_destinations
     for index, row in enumerate(items, len(pdf.pages) - len(items) - 1 - len(study_guide())):
@@ -463,10 +533,10 @@ def check_links(items):
 
 def export(items, deps):
     OUT.mkdir(exist_ok=True)
-    digital(items)
+    obligations = inventory(items, deps)
+    digital(items, obligations, deps)
     page_count = typeset(items)
     check_links(items)
-    obligations = inventory(items, deps)
     files = [MODULE, OUT / "Forcing.pdf", OUT / "Forcing.epub", OUT / "index.html", OUT / "Forcing.tex"]
     kinds = {n: k for k, n in re.findall(PATTERN, SOURCE, re.M)}
     audit = dict(code="F9", title=BOOK, status="Chapter draft", pages=page_count,
@@ -488,6 +558,65 @@ def export(items, deps):
           f"{list(kinds.values()).count('theorem')} theorems")
 
 
+def check_existing(items):
+    """Check the stored editions. A fresh Lean replay is a separate build step."""
+    from html import unescape
+    from pypdf import PdfReader
+
+    audit = json.loads((OUT / "audit.json").read_text(encoding="utf-8"))
+    editions = [MODULE, *(OUT / name for name in
+                ("Forcing.pdf", "Forcing.epub", "Forcing.tex", "index.html"))]
+    if audit["sha256"] != {f.name: sha256(f.read_bytes()).hexdigest() for f in editions}:
+        raise ValueError("An edition differs from its recorded digest")
+
+    deps = {name: data["axioms"] for section in audit["sections"]
+            for name, data in section["declarations"].items()}
+    if list(deps) != [name for item in items for name in item["names"]]:
+        raise ValueError("Check declaration order and coverage")
+    if inventory(items, deps) != audit["obligations"]:
+        raise ValueError("The audit does not match the obligation ledger")
+    if any(set(used) - {"propext", "Classical.choice", "Quot.sound"} for used in deps.values()):
+        raise ValueError("Unexpected recorded axiom")
+
+    check_links(items)
+    web = (OUT / "index.html").read_text(encoding="utf-8")
+    if result_index(audit["obligations"], deps) not in web:
+        raise ValueError("The mathematical index differs from the ledger")
+    expected = [item["code"] for item in items]
+    blocks = re.findall(r"<pre><code>(.*?)</code></pre>", web, re.S)
+    if [unescape(block) for block in blocks] != expected:
+        raise ValueError("A reader listing differs from the manuscript")
+    with zipfile.ZipFile(OUT / "Forcing.epub") as book:
+        blocks = ["".join(el.itertext()).strip() for f in sorted(book.namelist())
+                  if f.endswith(".xhtml") for el in ET.fromstring(book.read(f)).iter()
+                  if el.tag.endswith("}pre")]
+        if blocks != expected:
+            raise ValueError("An EPUB listing differs from the manuscript")
+
+    pdf = PdfReader(OUT / "Forcing.pdf")
+    if len(pdf.pages) != audit["pages"] or len(items) != len(audit["sections"]):
+        raise ValueError("Pagination or section count differs from the audit")
+    first = len(pdf.pages) - len(items) - len(study_guide())
+    for i, (row, item) in enumerate(zip(audit["sections"], items), first):
+        if row["page"] != i or row["number"] != item["number"] or row["title"] != item["title"]:
+            raise ValueError(f"Incorrect section metadata on page {i}")
+        page = "".join(pdf.pages[i - 1].extract_text().split())
+        if "".join(item["code"].split()) not in page:
+            raise ValueError(f"Check the printed proof on page {i}")
+    print(f"Checked {len(items)} listings in HTML, EPUB and PDF, "
+          f"{len(audit['obligations'])} links to the mathematical inventory "
+          f"and {len(deps)} recorded declarations. Run the full build to replay Lean.")
+
+
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true",
+                        help="Verify existing artifacts without overwriting them or running Lean")
+    args = parser.parse_args()
     lessons = list(sections())
-    export(lessons, evidence(lessons))
+    if args.check:
+        check_existing(lessons)
+    else:
+        export(lessons, evidence(lessons))

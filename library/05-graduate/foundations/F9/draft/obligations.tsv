@@ -1116,3 +1116,22 @@ section	kind	statement	declarations
 16.26	theorem	Under the displayed closure and encoding hypotheses a single atomically generic filter yields a transitive reading of the fixed sentences and both schemes.	combined_transfer
 16.27	definition	The construction hypothesis asks each source reading to supply a closed enumeration for the specified order.	SuppliesConstruction
 16.27	theorem	With an explicit source model implication, the construction hypothesis, a starting point and sound target rules, source consistency implies consistency of the combined theory.	relative_transfer
+16.28	lemma	Meeting all dense tests gives preparation by structural induction for every formula and assignment.	full_preparation
+16.28	theorem	Dense forcing atoms give uniform supply for every child-closed name collection, with no counting hypothesis.	supply_of_atoms
+16.29	exercise	Identify the value domain of all names under an active selection and test its power sets.	ambient_domain ambient_powers
+16.29	solution	A single accepted condition supplies a check name for each set, even for a selection that need not be a filter.	ambient_domain
+16.29	solution	The whole domain is transitive and ordinary power sets pass the relative subset test there.	ambient_powers
+16.30	construction	Separate the externally chosen members from the union of a family of inhabited blocks.	ambient_choice
+16.30	proposition	Disjointness makes each marked member in a block its own chosen representative, proving uniqueness.	ambient_choice
+16.31	theorem	With uniform supply over all names, the elementary constructions and the ambient power and transversal arguments force the fixed part.	ambient_fixed
+16.32	theorem	Dense atoms suffice to force the fixed sentences and the two schemes over all names, including the required cut and output trees.	ambient_transfer
+16.32	example	In the ordinary natural number order zero is an atom below every condition.	ambient_reading
+16.32	corollary	A filter through zero and the check names give a reading of the combined theory on the entire type of sets.	ambient_reading
+16.32	corollary	The displayed rules cannot derive the designated contradiction from the combined assumptions.	reading_consistency
+16.33	exercise	Find a single order with no countable dense sequence where every condition forces the combined theory over all names.	branch_atoms unlisted_forcing
+16.33	solution	A singleton of branches refines every nonempty condition contained in it, and every condition contains a singleton.	branch_atoms
+16.33	counterexample	The order of nonempty sets of branches refutes the necessity of a dense sequence for the all-name forcing assertion.	unlisted_forcing
+16.33	solution	Combine the obstruction from Section 12.20 and the transfer for dense atoms, using the same order in both arguments.	unlisted_forcing
+16.34	exercise	Produce a missing value for every small family of names and rule out a small enumeration over a nonempty order.	misses_value no_small_roster
+16.34	solution	The set of the listed values would belong to itself if it occurred as one of them.	misses_value
+16.34	solution	Selecting every label on a nonempty type realizes all sets from all names, contradicting the missing-value test for a small enumeration.	no_small_roster

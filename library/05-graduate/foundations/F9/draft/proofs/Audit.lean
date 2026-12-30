@@ -1047,3 +1047,16 @@ open MathBooks.Forcing
 #print axioms MathBooks.Forcing.combined_transfer
 #print axioms MathBooks.Forcing.SuppliesConstruction
 #print axioms MathBooks.Forcing.relative_transfer
+#print axioms MathBooks.Forcing.full_preparation
+#print axioms MathBooks.Forcing.supply_of_atoms
+#print axioms MathBooks.Forcing.ambient_domain
+#print axioms MathBooks.Forcing.ambient_powers
+#print axioms MathBooks.Forcing.ambient_choice
+#print axioms MathBooks.Forcing.ambient_fixed
+#print axioms MathBooks.Forcing.ambient_transfer
+#print axioms MathBooks.Forcing.ambient_reading
+#print axioms MathBooks.Forcing.reading_consistency
+#print axioms MathBooks.Forcing.branch_atoms
+#print axioms MathBooks.Forcing.unlisted_forcing
+#print axioms MathBooks.Forcing.misses_value
+#print axioms MathBooks.Forcing.no_small_roster

@@ -9,7 +9,35 @@ def check(src):
     assert f"version {expected}," in ver, ver
     code = re.sub(r"(?s)/-!.*?-/", "", src)
     assert not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|opaque|native_decide|extern)\b", code)
-    assert re.findall(r"^import (.*)$", code, re.M) == ["Std"]
+    imports = ["Std"]
+    if book == "C26":
+        imports += [
+            "Mathlib.MeasureTheory.Measure.Basic",
+            "Mathlib.Analysis.Normed.Module.Normalize",
+            "Mathlib.Probability.Distributions.Gaussian.Multivariate",
+            "Mathlib.Probability.StrongLaw",
+            "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+            "Mathlib.Tactic.Linarith",
+            "Mathlib.Tactic.Ring",
+            "Mathlib.Tactic.FieldSimp",
+            "Mathlib.Tactic.Positivity",
+            "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+            "Mathlib.Analysis.InnerProductSpace.Rayleigh",
+            "Mathlib.Analysis.InnerProductSpace.Positive",
+            "Mathlib.Tactic.FunProp",
+            "Mathlib.Analysis.SpecialFunctions.Trigonometric.Series",
+            "Mathlib.Probability.Distributions.Bernoulli",
+            "Mathlib.Analysis.CStarAlgebra.Matrix",
+            "Mathlib.Probability.Moments.Variance",
+            "Mathlib.Algebra.Order.Star.Real",
+            "Mathlib.Analysis.SpecialFunctions.Exponential",
+            "Mathlib.Analysis.Matrix.PosDef",
+            "Mathlib.Analysis.Normed.Algebra.MatrixExponential",
+            "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+            "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+            "MathBooks.Research.C26Support.GoldenThompsonInequality",
+        ]
+    assert re.findall(r"^(?:public )?import (.*)$", code, re.M) == imports
     stack, names = [], []
     for op, identifier in re.findall(r"^(namespace|end|theorem|lemma) ([\w.]+)", code, re.M):
         if op == "namespace":

@@ -1,0 +1,179 @@
+{
+  "fixed": [
+    {
+      "rows": 1,
+      "words": 2,
+      "first_row_probability": "1/2",
+      "mean_curvature": "1",
+      "mean_slope": "0",
+      "mean_local_fit": "0",
+      "mean_pooled_fit": "0",
+      "mean_squared_displacement": "1",
+      "within_half": "0"
+    },
+    {
+      "rows": 2,
+      "words": 4,
+      "first_row_probability": "1/2",
+      "mean_curvature": "1",
+      "mean_slope": "0",
+      "mean_local_fit": "0",
+      "mean_pooled_fit": "0",
+      "mean_squared_displacement": "1/2",
+      "within_half": "1/2"
+    },
+    {
+      "rows": 3,
+      "words": 8,
+      "first_row_probability": "1/2",
+      "mean_curvature": "1",
+      "mean_slope": "0",
+      "mean_local_fit": "0",
+      "mean_pooled_fit": "0",
+      "mean_squared_displacement": "1/3",
+      "within_half": "3/4"
+    },
+    {
+      "rows": 4,
+      "words": 16,
+      "first_row_probability": "1/2",
+      "mean_curvature": "1",
+      "mean_slope": "0",
+      "mean_local_fit": "0",
+      "mean_pooled_fit": "0",
+      "mean_squared_displacement": "1/4",
+      "within_half": "7/8"
+    },
+    {
+      "rows": 8,
+      "words": 256,
+      "first_row_probability": "1/2",
+      "mean_curvature": "1",
+      "mean_slope": "0",
+      "mean_local_fit": "0",
+      "mean_pooled_fit": "0",
+      "mean_squared_displacement": "1/8",
+      "within_half": "119/128"
+    },
+    {
+      "rows": 10,
+      "words": 1024,
+      "first_row_probability": "1/2",
+      "mean_curvature": "1",
+      "mean_slope": "0",
+      "mean_local_fit": "0",
+      "mean_pooled_fit": "0",
+      "mean_squared_displacement": "1/10",
+      "within_half": "57/64"
+    },
+    {
+      "rows": 1,
+      "words": 2,
+      "first_row_probability": "3/4",
+      "mean_curvature": "1",
+      "mean_slope": "0",
+      "mean_local_fit": "1/2",
+      "mean_pooled_fit": "1/2",
+      "mean_squared_displacement": "1",
+      "within_half": "0"
+    },
+    {
+      "rows": 2,
+      "words": 4,
+      "first_row_probability": "3/4",
+      "mean_curvature": "1",
+      "mean_slope": "0",
+      "mean_local_fit": "1/2",
+      "mean_pooled_fit": "5/16",
+      "mean_squared_displacement": "23/32",
+      "within_half": "3/8"
+    },
+    {
+      "rows": 3,
+      "words": 8,
+      "first_row_probability": "3/4",
+      "mean_curvature": "1",
+      "mean_slope": "0",
+      "mean_local_fit": "1/2",
+      "mean_pooled_fit": "31/140",
+      "mean_squared_displacement": "1289/2450",
+      "within_half": "27/64"
+    },
+    {
+      "rows": 4,
+      "words": 16,
+      "first_row_probability": "3/4",
+      "mean_curvature": "1",
+      "mean_slope": "0",
+      "mean_local_fit": "1/2",
+      "mean_pooled_fit": "217/1280",
+      "mean_squared_displacement": "5159/12800",
+      "within_half": "81/128"
+    },
+    {
+      "rows": 8,
+      "words": 256,
+      "first_row_probability": "3/4",
+      "mean_curvature": "1",
+      "mean_slope": "0",
+      "mean_local_fit": "1/2",
+      "mean_pooled_fit": "308219/3604480",
+      "mean_squared_displacement": "539658929/2775449600",
+      "within_half": "28593/32768"
+    },
+    {
+      "rows": 10,
+      "words": 1024,
+      "first_row_probability": "3/4",
+      "mean_curvature": "1",
+      "mean_slope": "0",
+      "mean_local_fit": "1/2",
+      "mean_pooled_fit": "10233475/149946368",
+      "mean_squared_displacement": "1280390689577/8405393604608",
+      "within_half": "968841/1048576"
+    }
+  ],
+  "adaptive": {
+    "original": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        -1
+      ]
+    ],
+    "chosen": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "mean_fit": "1/2",
+    "mean_square": "1/2",
+    "left_positive": 3,
+    "right_positive": 3,
+    "both_positive": 2
+  }
+}

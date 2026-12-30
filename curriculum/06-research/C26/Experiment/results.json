@@ -1,0 +1,135 @@
+{
+  "allocation": {
+    "1": {
+      "plain": "196"
+    },
+    "2": {
+      "axis": "16",
+      "plain": "98"
+    },
+    "3": {
+      "axis": "8",
+      "leading": "1",
+      "plain": "196/3"
+    },
+    "4": {
+      "axis": "16/3",
+      "leading": "1/2",
+      "plain": "49"
+    },
+    "5": {
+      "axis": "4",
+      "leading": "1/3",
+      "plain": "196/5"
+    },
+    "6": {
+      "axis": "16/5",
+      "leading": "1/4",
+      "plain": "98/3"
+    }
+  },
+  "diagonal": {
+    "axis": {
+      "count": 16,
+      "histogram": {
+        "5": 16
+      },
+      "mean": "5",
+      "variance": "0"
+    },
+    "control": {
+      "count": 16,
+      "histogram": {
+        "5": 16
+      },
+      "mean": "5",
+      "variance": "0"
+    },
+    "coordinate": {
+      "count": 4,
+      "histogram": {
+        "4": 3,
+        "8": 1
+      },
+      "mean": "5",
+      "variance": "3"
+    },
+    "leading": {
+      "count": 16,
+      "histogram": {
+        "5": 16
+      },
+      "mean": "5",
+      "variance": "0"
+    },
+    "sign": {
+      "count": 16,
+      "histogram": {
+        "5": 16
+      },
+      "mean": "5",
+      "variance": "0"
+    }
+  },
+  "leave_one_out": {
+    "count": 16,
+    "histogram": {
+      "1": 8,
+      "3": 8
+    },
+    "mean": "2",
+    "variance": "1"
+  },
+  "mixed": {
+    "axis": {
+      "count": 16,
+      "histogram": {
+        "14": 8,
+        "22": 8
+      },
+      "mean": "18",
+      "variance": "16"
+    },
+    "control": {
+      "count": 16,
+      "histogram": {
+        "18": 16
+      },
+      "mean": "18",
+      "variance": "0"
+    },
+    "coordinate": {
+      "count": 4,
+      "histogram": {
+        "20": 1,
+        "4": 1,
+        "40": 1,
+        "8": 1
+      },
+      "mean": "18",
+      "variance": "196"
+    },
+    "leading": {
+      "count": 16,
+      "histogram": {
+        "115/7": 4,
+        "125/7": 4,
+        "131/7": 4,
+        "19": 4
+      },
+      "mean": "18",
+      "variance": "1"
+    },
+    "sign": {
+      "count": 16,
+      "histogram": {
+        "20": 4,
+        "4": 4,
+        "40": 4,
+        "8": 4
+      },
+      "mean": "18",
+      "variance": "196"
+    }
+  }
+}

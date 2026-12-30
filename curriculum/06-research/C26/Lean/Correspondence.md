@@ -2,7 +2,7 @@
 
 For each entry, open the numbered argument in [the book](../C26.lean). The second column names the inline theorem. In the third column, `Fit.plane` means `C26.Fit.plane` in [Fit.lean](C26Lab/Fit.lean). Names follow the same convention in every companion module.
 
-These 454 entries record an initial comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. Several entries explicitly record partial correspondence, and unnumbered obligations still require a complete inventory. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
+These 501 entries record an initial comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. Several entries explicitly record partial correspondence, and unnumbered obligations still require a complete inventory. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
 
 The scalar results use Lean's standard algebraic interfaces. For instance a statement quantified over an ordered field applies to real arithmetic given those instances. This project does not construct the real numbers. Running [verify.py](verify.py) checks both sets of names, the order of statements and arguments, and axiom dependencies. Mathematical correspondence requires reading the hypotheses and the conclusion.
 
@@ -305,6 +305,39 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 21.2 | `rsMissPair` | `Coverage.restrict`, `Coverage.one_missing`, `Coverage.two_missing`, `Coverage.negative`, `Coverage.moments`, `Coverage.support_square`, `Coverage.sandwich` | Enumerating independent words gives exact marginal and joint miss counts. The second-moment and support inequalities yield both risk bounds after clearing the outcome count. |
 | 21.3 | `rsMissBudget` | `Coverage.rational_risk`, `Coverage.necessary` | Invert the fraction over an ordered field, then deduce the integer requirement from the actual missing-word count. The later logarithmic interpretation is separate. |
 | 21.4 | `rsSixLabels` | `Coverage.critical`, `Coverage.exactly`, `Coverage.six`, `Coverage.full_deal`, `Coverage.calibration`, `Coverage.repetition` | At the critical length the successful words are exactly the list generated without replacement. The full deal preserves every squared reading. Six letters give 720 successes and 45936 failures among 46656 words. |
+| 21.5 | `uniformFiniteBlock` | Inline only | Let every draw have the uniform law on a finite alphabet and let the draws be mutually independent. For a finite set of draw indices T and a set of labels A, the probability that all those draws land in A is (card(A)/r) raised to card(T). |
+| 21.6 | `uniformFiniteBlockReal` | Inline only | In the same model the real-valued probability of the block event is (card(A)/r) raised to card(T). |
+| 21.7 | `uniformBlockAfterHistory` | Inline only | Let P and T be disjoint finite sets of indices. The probability of a specified measurable history on P and of all the T draws landing in A is the probability of the history times (card(A)/r) raised to card(T). |
+| 21.8 | `uniformWindowAfterPrefix` | Inline only | For a prefix of length n, the probability of a measurable history and of remaining in A for the next k draws is the mass of the history times (card(A)/r) raised to k. |
+| 21.9 | `necessaryLogarithmicRows` | Inline only | Let r>1 and 0<δ<1. If r(1−1/r) raised to s is at most δ/(1−δ), then s is at least log(r(1−δ)/δ) divided by log(r/(r−1)). It is also at least (r−1) log(r(1−δ)/δ). |
+| 21.10 | `geometricWaiting_find` | Inline only | If the first draw outside A after a prefix of length n occurs at offset q, the sum of the indicators of staying in A for the next k draws is q+1. |
+| 21.11 | `geometricWaiting_never` | Inline only | If all subsequent draws belong to A, the waiting variable equals infinity. |
+| 21.12 | `geometricWaiting_average` | Inline only | For any measurable history of the first n draws, the integral of the waiting variable over that history is its probability times the reciprocal of 1−card(A)/r, with the extended nonnegative convention at zero. |
+| 21.13 | `geometricWaiting_measurable` | Inline only | If the draws are measurable and label singletons are measurable, the waiting variable is measurable. |
+| 21.14 | `geometricWaiting_eventual` | Inline only | If A has uniform mass strictly below one, almost surely a later draw lies outside A. |
+| 21.15 | `uniformCoverage_eventual` | Inline only | With independent uniform draws from a finite alphabet, almost surely some finite prefix contains every label. |
+| 21.16 | `geometricWaiting_factor` | Inline only | If j<r, the real value of the geometric factor 1/(1−j/r) is r/(r−j). |
+| 21.17 | `clockMeans_sum` | Inline only | Summing r/(r−j) over j from zero through r−1 gives r times the rth harmonic number. |
+| 21.18 | `clockMeans_bounds` | Inline only | For r≥1 the sum of the stage means lies between r log(r+1) and r(1+log r). At r=0 the sum and the scaled bounds are defined to be zero. |
+| 21.19 | `seenLabels_mono` | Inline only | The set of labels in a prefix is monotone in the prefix length. |
+| 21.20 | `seenLabels_step` | Inline only | Appending draw n to the prefix of length n inserts its label in the seen set. |
+| 21.21 | `clockHit_unique` | Inline only | Two prefix lengths that both satisfy the first-hit condition for j must be equal. |
+| 21.22 | `clockHit_card` | Inline only | At the first prefix length reaching j labels, the seen set has cardinality j. |
+| 21.23 | `clockTime_hit` | Inline only | If a prefix containing at least j labels exists, the defined clock time satisfies the first-hit condition. |
+| 21.24 | `clockTime_zero` | Inline only | The first prefix reaching zero distinct labels has length zero. |
+| 21.25 | `clockWait_eq` | Inline only | If n is the first hit of j and m is the first hit of j+1, the waiting variable starting at n with the labels already seen equals m−n. |
+| 21.26 | `seenLabels_prefix` | Inline only | If two paths agree at every index less than n, their seen sets agree at every prefix length m≤n. |
+| 21.27 | `clockHistory_prefix` | Inline only | For a length n and a set A of size j, the event of first reaching j at n with seen set A is the inverse image of a subset of the prefix tuple space. |
+| 21.28 | `clockHistory_disjoint` | Inline only | At a fixed stage j, different pairs of first-hit length and seen set have disjoint histories. |
+| 21.29 | `clockStage_on` | Inline only | On a specified history the stage variable equals the waiting variable for that history's prefix and seen set. |
+| 21.30 | `covered_hit` | Inline only | On any path with a finite covering prefix, each threshold j≤r is reached by some prefix. |
+| 21.31 | `clockHistory_measurable` | Inline only | With measurable draws on a finite alphabet with measurable singletons, each first-hit history is measurable. |
+| 21.32 | `clockStage_measurable` | Inline only | With measurable draws, the stage waiting variable is measurable. |
+| 21.33 | `clockStage_average` | Inline only | For stage j≤r, the nonnegative integral of the stage variable is the reciprocal of 1−j/r. We use the finite values for j<r. |
+| 21.34 | `clockStage_telescope` | Inline only | On a path with a finite covering prefix, summing the first j stage waits for j≤r yields the time of the first j-label hit. |
+| 21.35 | `coverageClock_aemeasurable` | Inline only | Under the stated measurable independent uniform draws, the first covering time is almost everywhere measurable as a nonnegative extended variable. |
+| 21.36 | `coverageClock_mean` | Inline only | For independent uniform draws from a finite alphabet with r labels, the expected first covering time is r times the rth harmonic number. |
+| 21.37 | `coverageClock_bounds` | Inline only | The mean time to cover r labels is at least r log(r+1) and at most r(1+log r). |
 | 22.1 | `rsTwoMaps` | `Leverage.columnBounds`, `Leverage.rowBounds`, `Leverage.safeWeight` | Use the given factorization, orthonormal basis, onto change of coordinates, pilot embedding and isometric transformed columns. Right compression has its own row event. |
 | 22.2 | `rsNormalize` | `Leverage.weightTotal`, `Leverage.zeroBudget`, `Leverage.probabilityLaw`, `Leverage.ratioBounds`, `Leverage.sampling` | Positive total score makes normalization legal. Zero weights cannot hide a positive score. The bound holds on the support. |
 | 22.3 | `rsNullRow` | `Dimension.kernel`, `Dimension.hiddenRow`, `Dimension.perpendicular`, `Dimension.adaptiveFailure`, `Dimension.noUniformSketch` | For fewer outputs than inputs elimination produces a nonzero kernel vector. Its positive energy contradicts a uniform relative error below one. The two-coordinate case has a direct witness. |
@@ -406,10 +439,13 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 46.2 | `trTrade` | `Probes.samples`, `Probes.equal_polynomials`, `Probes.spectrum` | Keep both antipodal signs in the census. The two spectra agree even though the exact sampler changes. |
 | 46.3 | `trBlind` | `Probes.blind`, `Probes.complement` | Evaluate all four signs and identify the complementary direction. |
 | 46.4 | `trSkew` | `Trace.decompose`, `Trace.skew_vanishes`, `Trace.trace_sym`, `Trace.recover_entry`, `Trace.visible_iff`, `Trace.isotropic_trace`, `Trace.sign_trace` | For a commutative ring with a half, equality on every quadratic probe is equivalent to equality of symmetric parts. Unbiasedness needs only linear averaging and the identity second moment. |
-| 47.1 | `trThree` | Inline only | Partial. Proves that the four integer-form errors sum to zero. The statement and proof also assert that reduction by the first sign produces two preimages per reduced pair. Formalize the normalization map and its uniform law for three original signs. |
-| 47.2 | `trFourth` | Inline only | Partial. Both squared-error sums are correct. Fourth.uniform_triples and Fourth.product_rule prove the constrained four-sign law and its low-order marginals. Fourth.dependent_moments instead concerns the square of the sum of all four signs. Use the two-character error directly to connect the enumerations and prove both means and variances. |
+| 47.1 | `trThree` | Inline only | Completed by 47.5. Two preimages per output, with all three pair products checked. |
+| 47.2 | `trFourth` | Inline only | Completed by 47.6. The original fair cubes give zero first sums and second sums equal to eight and sixteen times their respective sizes. |
 | 47.3 | `trPositive` | Inline only | Exact. The sum-of-squares recursion is on natural units. The proof expands the square of the total by induction and applies one nonnegative cross-term comparison. The nearby paragraph about nonnegative real eigenvalues is a separate obligation. |
-| 47.4 | `trZeroMean` | Inline only | Partial. The code gives the two representatives for integer k. It does not establish the trace and both cases for arbitrary signs. Clarify the nonzero-k condition for impossibility of a relative guarantee and show the zero-k exception. |
+| 47.4 | `trZeroMean` | Inline only | Completed by 47.7. Arbitrary real k, both sign cases, trace and the exact zero exception. |
+| 47.5 | `trReduction` | Inline only | Two preimages per output, with all three pair products checked. |
+| 47.6 | `trPairVariance` | Inline only | The original fair cubes give zero first sums and second sums equal to eight and sixteen times their respective sizes. |
+| 47.7 | `trZeroRelative` | Inline only | Arbitrary real k, both sign cases, trace and the exact zero exception. |
 | 48.1 | `trAmplify` | Inline only | Exact for the integer identity behind the fourfold slack. The probabilistic result still needs the majoritarian subset bound under independence and group failure probabilities. Median.reciprocal gives the same denominator factorization. |
 | 48.2 | `trBudget` | Inline only | Exact for the stated natural-number budget and reciprocal comparison. The group-level probability depends on the separate amplification argument and on the preceding sign variance estimate. |
 | 48.3 | `trMedian` | Inline only | Exact for the three-point integer interval lemma. Its disjunction encodes the endpoint constraints for each possible good pair. Median.robustness supplies a general deterministic proof for a sorted split at the middle element. |
@@ -420,28 +456,37 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 49.4 | `trCost` | Inline only | Partial. The code proves the numerical upper bound once the cost h+r+s is supplied. It does not describe which queries can be chosen together or why their results yield both terms of the estimator. |
 | 50.1 | `trTailBound` | Inline only | Exact for natural-valued units. The induction first bounds the weighted square sum by the trace budget times the sum of tail values, then invokes the sum bound. The ordered real eigenvalue estimate above the lemma is distinct. |
 | 50.2 | `trHutch` | Inline only | Exact for the denominator comparison and integer product count. It does not establish the analytic residual estimate or the Chebyshev bound used to derive the budget. |
-| 50.3 | `trBreakEven` | Inline only | Partial. The cutoff at u ≥ 2 is proved in one direction. The value at u = 1 and the resulting equivalence for positive integers should be checked in the same declaration or adjacent separate proofs. |
-| 50.4 | `trBalance` | Inline only | Partial. Proves the upper bound at fixed cost over integers. The proof text gives a square identity and the exercise asks for a maximizer. State and prove the identity and the feasible attaining pair (k₀,4k₀), including positivity if required. |
+| 50.3 | `trBreakEven` | Inline only | Completed by 50.5. Positive integer equivalence and both boundary comparisons. |
+| 50.4 | `trBalance` | Inline only | Completed by 50.6. Signed square gap, feasibility, positivity, maximum and uniqueness over counts. |
+| 50.5 | `trCrossover` | Inline only | Positive integer equivalence and both boundary comparisons. |
+| 50.6 | `trOptimalSplit` | Inline only | Signed square gap, feasibility, positivity, maximum and uniqueness over counts. |
 | 51.1 | `trSymmetry` | Inline only | Exact for the pair and cleared denominators. The full finite/probability symmetrization needs the general variance identity and measurable leave-one-out construction. |
 | 51.2 | `trPaired` | Inline only | Exact for the two values encoded by trLeave. The preceding geometric argument still needs to connect the parallel/perpendicular sign probes to those values and check their equal probabilities. |
 | 51.3 | `trShare` | Inline only | Exact for the accounting inequality conditional on r ≤ m. The claims about reconstructing a leave-one-out projector and the corresponding readings from stored products are separate. |
 | 51.4 | `trRankLoss` | Inline only | Partial. The displayed determinants are correct. Identify the actual three indexed columns and check all three deletion ranks, including the two symmetric cases, against a precise finite-matrix rank definition. |
-| 52.1 | `trOuterEntry` | Inline only | Partial. Proves one crossed entry before division. The statement claims the matrix identity. Prove all entries uniformly, and separate the nonzero-core recovery corollary. |
-| 52.2 | `trCoreFailure` | Inline only | Partial. Checks the four sign sums and the bad-pair count numerically, with no model of the joint sample or scalar pseudoinverse. Prove the exact probability 3/4 and that a zero core produces the zero matrix. |
+| 52.1 | `trOuterEntry` | Inline only | Completed by 52.5. Full outer product at arbitrary indices with division restricted to nonzero core. |
+| 52.2 | `trCoreFailure` | Inline only | Completed by 52.6. Exact product-space probability and entrywise zero approximation with scalar pseudoinverse. |
 | 52.3 | `trRegimes` | Inline only | Exact for nonnegative integer u and v. The exposition's asymptotic scaling with real parameters is a separate comparison. |
 | 52.4 | `trQueryScales` | Inline only | Exact for the integer arithmetic. The qualitative statement about run time is an interpretation of the asymptotic estimate, with no runtime comparison claimed. |
+| 52.5 | `trCrossedMatrix` | Inline only | Full outer product at arbitrary indices with division restricted to nonzero core. |
+| 52.6 | `trCoreLaw` | Inline only | Exact product-space probability and entrywise zero approximation with scalar pseudoinverse. |
 | 53.1 | `trEqualMass` | Inline only | Partial. Proves the repeated-eigenvalue identity for integer inputs. trMoment encodes the general expression. Provide a statement identifying it with the diagonal quadratic form, plus an invariant repeated-eigenspace version for the surrounding argument. |
 | 53.2 | `trBiased` | Inline only | Partial. The three exact arithmetic checks do not formalize the measure, the balanced signed vectors, isotropy, or the normalized expected value. Construct the promised twelve-ticket law with real vectors. |
 | 53.3 | `trTwoNodes` | Inline only | Exact over the integer domain. Uses the total to factor the first-moment difference, and the nonzero node difference forces equality of the weights. |
 | 53.4 | `trMomentTrap` | Inline only | Partial. The common first sum and unequal squared sums are correct. Express the two probability measures or the normalized means and prove the asserted one-node quadrature obstruction. |
 | 54.1 | `trSplitIndex` | Inline only | Exact. The degree and upper bounds are natural numbers, and the stated split is verified. The vector recurrence and the last odd degree of Lanczos exactness are separate. |
 | 54.2 | `trTwoErrors` | Inline only | Exact in the cleared integer model. The prose allows general real approximations. State the ordered-real triangle comparison where it is used for the two probability integrals. |
-| 54.3 | `trOneStep` | Inline only | Partial. Checks the cleared variance numerator and the exact second-moment sum. Check the common mean, the actual one-node quadrature, and the identity with the squared norm of the first Lanczos residual. |
-| 54.4 | `trBadRule` | Inline only | Partial. Checks endpoint, mass and first-moment arithmetic after clearing denominators. Define the one-point rule, prove its positivity and verify failure of first-degree integration against the stated two-point measure. |
-| 55.1 | `trPolyTest` | Inline only | Partial. Proves invariance of the integer inequality under multiplication by positive q. It does not prove the equivalence with the displayed rational tail estimate. Specify positive scale and formalize all divisions. |
-| 55.2 | `trLogEight` | Inline only | Partial through 55.1. The integer threshold checks at 1024 and 1025 and the scaling identity are right. Complete the equivalence with the real error bound, including the factor 2n. |
+| 54.3 | `trOneStep` | Inline only | Completed by 54.5. Real spectral mean, square, one-node value, variance, and residual norm squared. |
+| 54.4 | `trBadRule` | Inline only | Completed by 54.6. Positivity for all nonnegative functions, mass one, node membership and unequal first moments. |
+| 54.5 | `trResidual` | Inline only | Real spectral mean, square, one-node value, variance, and residual norm squared. |
+| 54.6 | `trFalsePositive` | Inline only | Positivity for all nonnegative functions, mass one, node membership and unequal first moments. |
+| 55.1 | `trPolyTest` | Inline only | Completed by 55.5. Both directions of the real inequality with positivity, cancellation and natural subtraction. |
+| 55.2 | `trLogEight` | Inline only | Completed by 55.6. Real scalar tail and two-sided dimension factor. |
 | 55.3 | `trCombine` | Inline only | Exact in the integer error units. The log-determinant application also needs the real-valued triangle inequality instantiated with the conditional sample quantities. |
-| 55.4 | `trLogBias` | Inline only | Partial. Checks determinant and numerator arithmetic. Show with real logarithms that the true trace is zero, each exact sign measurement is zero, and the one-node estimate is strictly positive. |
+| 55.4 | `trLogBias` | Inline only | Completed by 55.7. Logarithm of the reciprocal, both squared weights, quotient and strict sign of the estimate. |
+| 55.5 | `trBoundIff` | Inline only | Both directions of the real inequality with positivity, cancellation and natural subtraction. |
+| 55.6 | `trEightAllowance` | Inline only | Real scalar tail and two-sided dimension factor. |
+| 55.7 | `trSignedLog` | Inline only | Logarithm of the reciprocal, both squared weights, quotient and strict sign of the estimate. |
 | 56.1 | `trCongruence` | Inline only | Exact in the integer case, with an elementary commutative-ring generalization needed for the real matrix statement as read in context. It does not establish the preceding arbitrary-dimensional scalar log-det identity. |
 | 56.2 | `trNoCommute` | Inline only | Partial. Checks one separating entry, both determinants and a cleared numerical relation. Provide both entire products, the ratio, and the rank-one and trace claims about the preconditioned residual. |
 | 56.3 | `trMixedNorm` | Inline only | Exact over the finite list of nonnegative integer units. The surrounding eigenvalue application uses a corresponding real-valued inequality and real spectral/trace bounds. |
@@ -460,5 +505,7 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 59.4 | `trConstant` | Inline only | Partial. The pointwise correction and the zero-parameter score are correct. Prove zero covariance from almost sure constancy and integrability. The current score simply supplies both zero arguments. |
 | 60.1 | `trOrdering` | Inline only | Exact for the available integer menu and its cleared risk inequalities. The law of the sample-mean variance and the translation to the real risks are separate dependencies. |
 | 60.2 | `trLate` | Inline only | Exact for the cleared predicate, including both availability constraints. A real risk statement follows once division by the positive sample counts is connected to the predicate. |
-| 60.3 | `trAllocation` | Inline only | Partial. Proves the integer cleared identity and vanishing at two and six. Formalize the positive-real criterion with sample counts fixed or expected cost held constant and derive optimality at ratio three. |
-| 60.4 | `trHardCap` | Inline only | Partial. The general hard-cap implication is exact. Also formalize the average and maximum of the two concrete allocations under equal outcome probabilities. |
+| 60.3 | `trAllocation` | Inline only | Completed by 60.5. Fixed expected cost, real risk gap, unique optimum and values at the two feasible allocations. |
+| 60.4 | `trHardCap` | Inline only | Completed by 60.6. Equal-probability means and both maxima checked. |
+| 60.5 | `trRealAllocation` | Inline only | Fixed expected cost, real risk gap, unique optimum and values at the two feasible allocations. |
+| 60.6 | `trCaps` | Inline only | Equal-probability means and both maxima checked. |

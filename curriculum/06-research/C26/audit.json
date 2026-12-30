@@ -1,7 +1,7 @@
 {
-  "source_sha256": "d3c1958aa9e4ddb5595c2321ad656779b1f1d133dd6e0134c1a6758235cde48a",
+  "source_sha256": "ca73ac3e5249f0c95172554e5c48ce9afc4a9c531d9bd92dacd4828c5422358a",
   "lean": "4.36.0",
-  "theorems": 454,
+  "theorems": 501,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -1416,6 +1416,171 @@
     "C26.rsSixLabels": [
       "propext"
     ],
+    "C26.uniformFiniteBlock": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.uniformFiniteBlockReal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.uniformBlockAfterHistory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.uniformWindowAfterPrefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.necessaryLogarithmicRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.geometricWaiting_find": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.geometricWaiting_never": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.geometricWaiting_average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.geometricWaiting_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.geometricWaiting_eventual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.uniformCoverage_eventual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.geometricWaiting_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockMeans_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockMeans_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.seenLabels_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.seenLabels_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockHit_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockHit_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockTime_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockTime_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockWait_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.seenLabels_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockHistory_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockHistory_disjoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockStage_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.covered_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockHistory_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockStage_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockStage_average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockStage_telescope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.coverageClock_aemeasurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.coverageClock_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.coverageClock_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.rsTwoMaps": [
       "Classical.choice",
       "Quot.sound",
@@ -1785,6 +1950,21 @@
       "Quot.sound",
       "propext"
     ],
+    "C26.trReduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trPairVariance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trZeroRelative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.trAmplify": [
       "Quot.sound",
       "propext"
@@ -1828,6 +2008,15 @@
       "Quot.sound",
       "propext"
     ],
+    "C26.trCrossover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trOptimalSplit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.trSymmetry": [
       "Quot.sound",
       "propext"
@@ -1849,6 +2038,16 @@
       "propext"
     ],
     "C26.trQueryScales": [],
+    "C26.trCrossedMatrix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trCoreLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.trEqualMass": [
       "propext"
     ],
@@ -1875,6 +2074,16 @@
       "propext"
     ],
     "C26.trBadRule": [],
+    "C26.trResidual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trFalsePositive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.trPolyTest": [
       "Quot.sound",
       "propext"
@@ -1888,6 +2097,21 @@
       "propext"
     ],
     "C26.trLogBias": [
+      "propext"
+    ],
+    "C26.trBoundIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trEightAllowance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trSignedLog": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "C26.trCongruence": [
@@ -1947,6 +2171,16 @@
       "propext"
     ],
     "C26.trHardCap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trRealAllocation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trCaps": [
       "Classical.choice",
       "Quot.sound",
       "propext"

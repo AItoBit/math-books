@@ -18,6 +18,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 public import Mathlib.Probability.Distributions.Bernoulli
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Probability.Moments.Variance
+public import Mathlib.NumberTheory.Harmonic.Bounds
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.Matrix.PosDef
@@ -9579,7 +9580,7 @@ theorem rsMissBudget (a b d : Nat) (h : 0 < d) :
 /-!
 ## An independent clock calculation
 
-There is a second proof of the logarithmic scale for the average time to full rank. Stop when j different labels have appeared. The next draw succeeds in increasing the count with probability (r−j)/r. As the unsuccessful draws leave the set unchanged, the waiting time from that stage has a geometric distribution with this success probability. Its mean is r/(r−j), found by summing the probabilities of waiting longer than zero, one, two and so on. Adding over j gives r times the harmonic sum through r. Integrating the decreasing function 1/t on successive unit intervals puts that sum between log(r+1) and 1+log r.
+The logarithmic scale also appears in the mean time to full rank. Once j labels have appeared, a fresh draw reaches a new direction with probability (r−j)/r. The proof later in this chapter makes this step precise at the random prefix where the jth label first appears.
 
 This argument concerns a random stopping time. It does not give the same kind of information as a probability guarantee at a prescribed s. Markov's inequality applied to the stopping time would introduce the reciprocal risk in the count. The indicator calculation instead spends a logarithm on risk. The choice of random variable to concentrate can matter as much as the tail inequality.
 
@@ -9602,6 +9603,1061 @@ For six independent draws on six labels there are 46656 words. Each letter is ab
 Consider instead the success event directly. At this sample length every successful word uses each letter once. Group the words by their first letter. A successful continuation must avoid that letter and cover all the others. Repeat the argument until only one possible continuation remains. This counts the successful words by the product of the remaining alphabet sizes.
 
 There is a stronger statement hiding in that count. Generate all words in a fixed dictionary order and delete the failures. Now start again, deleting each letter from the alphabet as soon as you use it. The two procedures give exactly the same ordered list. Consequently conditioning independent sampling on coverage at the critical length produces the law of sampling without replacement. The sample length matters. With seven draws on six labels, success requires a repetition, and deleting every chosen letter would make the seventh draw impossible.
+
+
+## The coverage time under the sampling law
+
+When the block frame has full rank exactly after all directions are seen, the number of samples to reach full rank is the coverage clock. We now prove its mean on the space of the draws themselves. First compute how long a fixed history waits for a new label. Then identify that wait on each possible first-hit history and sum the stage means.
+
+-/
+
+open scoped ENNReal
+
+/-!
+
+## The sampling law and finite histories
+
+Take independent uniform draws from a finite alphabet with r labels. A prefix of length n uses indices from zero through n−1. The remaining draws start at index n. We will multiply probabilities only for functions of disjoint sets of independent draw indices.
+
+**Theorem 21.5 · The probability of a finite block.** Let every draw have the uniform law on a finite alphabet and let the draws be mutually independent. For a finite set of draw indices T and a set of labels A, the probability that all those draws land in A is (card(A)/r) raised to card(T).
+
+**Proof.** A single draw has mass card(A)/r on A by counting the labels in A and dividing by the alphabet size r. The event is the intersection of the membership events at the selected indices. Those events depend on independent coordinates, so multiply their masses. For an empty set of indices the empty product is one.
+
+-/
+
+theorem uniformFiniteBlock {α ι Ω : Type*} [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] [MeasurableSpace
+      Ω]
+    {μ : Measure Ω} (I : ι → Ω → α) (ind : iIndepFun I μ)
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ)
+    (T : Finset ι) (A : Finset α) :
+    μ {ω | ∀ j ∈ T, I j ω ∈ A} =
+      ((A.card : ℝ≥0∞) / (Fintype.card α : ℝ≥0∞)) ^ T.card := by
+  classical
+  let E (j : ι) := (I j) ⁻¹' (A : Set α)
+  have marginal (j : ι) : μ (E j) =
+      (A.card : ℝ≥0∞) / (Fintype.card α : ℝ≥0∞) := by
+    change μ {ω | I j ω ∈ A} = _
+    rw [(law j).measure_eq (p := fun a => a ∈ A) A.measurableSet]
+    change uniformOn (Set.univ : Set α) (A : Set α) = _
+    simpa only [Finset.coe_univ, Finset.univ_inter, Finset.card_univ]
+      using
+      (uniformOn_apply_finset (s := (Finset.univ : Finset α)) (t := A))
+  have intersection := ind.meas_biInter (S := T) (s := E) (fun j _ =>
+    ⟨(A : Set α), A.measurableSet, rfl⟩)
+  have sets : {ω | ∀ j ∈ T, I j ω ∈ A} = ⋂ j ∈ T, E j := by
+    ext ω
+    simp [E]
+  rw [sets, intersection]
+  simp_rw [marginal, Finset.prod_const]
+
+/-!
+
+**Theorem 21.6 · Read the block probability as a real number.** In the same model the real-valued probability of the block event is (card(A)/r) raised to card(T).
+
+**Proof.** Take the real value of the nonnegative extended probability. Conversion preserves powers and the quotient of the two finite counts, so the expression has the claimed real value.
+
+-/
+
+theorem uniformFiniteBlockReal {α ι Ω : Type*} [Fintype α] [DecidableEq
+  α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] [MeasurableSpace
+      Ω]
+    {μ : Measure Ω} (I : ι → Ω → α) (ind : iIndepFun I μ)
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ)
+    (T : Finset ι) (A : Finset α) :
+    μ.real {ω | ∀ j ∈ T, I j ω ∈ A} =
+      ((A.card : ℝ) / (Fintype.card α : ℝ)) ^ T.card := by
+  rw [measureReal_def, uniformFiniteBlock I ind law T A,
+      ENNReal.toReal_pow, ENNReal.toReal_div]
+  simp
+
+/-!
+
+**Theorem 21.7 · A fresh block after a history.** Let P and T be disjoint finite sets of indices. The probability of a specified measurable history on P and of all the T draws landing in A is the probability of the history times (card(A)/r) raised to card(T).
+
+**Proof.** Separate the random tuples on the two sets of indices. Independence of the draws makes these tuples independent. The history selects a measurable subset of the first tuple space. For the second, intersect the measurable coordinate membership conditions. Multiply the probabilities of the two inverse images and use the finite-block formula for the second factor.
+
+-/
+
+theorem uniformBlockAfterHistory {α ι Ω : Type*} [Fintype α]
+  [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] [MeasurableSpace
+      Ω]
+    {μ : Measure Ω} (I : ι → Ω → α) (ind : iIndepFun I μ) (im : ∀ j,
+      Measurable (I j))
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ)
+    (P T : Finset ι) (disjoint : Disjoint P T) (A : Finset α)
+    (H : Set (↥P → α)) (hm : MeasurableSet H) :
+    μ ((fun ω (j : P) => I j ω) ⁻¹' H ∩ {ω | ∀ j ∈ T, I j ω ∈ A}) =
+      μ ((fun ω (j : P) => I j ω) ⁻¹' H) *
+        ((A.card : ℝ≥0∞) / (Fintype.card α : ℝ≥0∞)) ^ T.card := by
+  let K : Set (↥T → α) := {x | ∀ j : T, x j ∈ A}
+  have km : MeasurableSet K := by
+    simp only [K, Set.ofPred_forall]
+    exact MeasurableSet.iInter (fun j => A.measurableSet.preimage
+      (measurable_pi_apply j))
+  have pullback : (fun ω (j : T) => I j ω) ⁻¹' K = {ω | ∀ j ∈ T, I j ω
+    ∈ A} := by
+    ext ω
+    change (∀ j : T, I j ω ∈ A) ↔ ∀ j ∈ T, I j ω ∈ A
+    exact ⟨fun h j hj => h ⟨j,hj⟩, fun h j => h j j.2⟩
+  rw [← pullback, (ind.indepFun_finset P T disjoint
+    im).measure_inter_preimage_eq_mul H K hm km,
+    pullback, uniformFiniteBlock I ind law T A]
+
+/-!
+
+**Theorem 21.8 · The next k draws.** For a prefix of length n, the probability of a measurable history and of remaining in A for the next k draws is the mass of the history times (card(A)/r) raised to k.
+
+**Proof.** The past indices are smaller than n. The window starts at n and ends just before n+k. Its k indices are disjoint from the prefix, so the previous result applies.
+
+-/
+
+theorem uniformWindowAfterPrefix {α Ω : Type*} [Fintype α] [DecidableEq
+  α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] [MeasurableSpace
+      Ω]
+    {μ : Measure Ω} (I : ℕ → Ω → α) (ind : iIndepFun I μ) (im : ∀ j,
+      Measurable (I j))
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ)
+    (n k : ℕ) (A : Finset α) (H : Set (↥(Finset.range n) → α)) (hm :
+      MeasurableSet H) :
+    μ ((fun ω (j : Finset.range n) => I j ω) ⁻¹' H ∩
+      {ω | ∀ j ∈ Finset.Ico n (n+k), I j ω ∈ A}) =
+      μ ((fun ω (j : Finset.range n) => I j ω) ⁻¹' H) *
+        ((A.card : ℝ≥0∞) / (Fintype.card α : ℝ≥0∞)) ^ k := by
+  have apart : Disjoint (Finset.range n) (Finset.Ico n (n+k)) := by
+    refine Finset.disjoint_left.mpr (fun x h₁ h₂ => ?_)
+    have a := Finset.mem_range.mp h₁
+    have b := (Finset.mem_Ico.mp h₂).1
+    omega
+  simpa only [Nat.card_Ico, Nat.add_sub_cancel_left] using
+    uniformBlockAfterHistory I ind im law (Finset.range n) (Finset.Ico
+      n (n+k)) apart A H hm
+
+/-!
+
+**Theorem 21.9 · The real draw-count inequality.** Let r>1 and 0<δ<1. If r(1−1/r) raised to s is at most δ/(1−δ), then s is at least log(r(1−δ)/δ) divided by log(r/(r−1)). It is also at least (r−1) log(r(1−δ)/δ).
+
+**Proof.** Divide by r and take logarithms of the positive expressions. The base 1−1/r is the reciprocal of r/(r−1), so negating the inequality yields log(r(1−δ)/δ) ≤ s log(r/(r−1)). Divide by the positive logarithm to obtain the first bound. The inequality log x ≤ x−1 bounds log(r/(r−1)) by 1/(r−1). Multiply the resulting inequality by r−1.
+
+-/
+
+theorem necessaryLogarithmicRows (r δ : ℝ) (s : ℕ) (hr : 1 < r)
+    (hδ : 0 < δ) (hδ1 : δ < 1)
+    (miss : r * (1-1/r)^s ≤ δ/(1-δ)) :
+    Real.log (r*(1-δ)/δ)/Real.log (r/(r-1)) ≤ (s:ℝ) ∧
+      (r-1)*Real.log (r*(1-δ)/δ) ≤ (s:ℝ) := by
+  have r0 : 0 < r := by linarith
+  have rm : 0 < r - 1 := by linarith
+  have dm : 0 < 1 - δ := by linarith
+  have hq : 0 < 1 - 1/r := sub_pos.mpr ((div_lt_iff₀ r0).2 (by
+    linarith))
+  have rr : 1 < r/(r-1) := (lt_div_iff₀ rm).2 (by linarith)
+  have diff : 1-1/r = (r/(r-1))⁻¹ := by
+    rw [inv_div]
+    field_simp
+  have cleaned : (1-1/r)^s ≤ δ/(r*(1-δ)) := by
+    apply (le_div_iff₀ (mul_pos r0 dm)).2
+    apply (le_div_iff₀ dm).1 at miss
+    nlinarith only [miss]
+  have logged := Real.log_le_log (pow_pos hq s) cleaned
+  have inverse : δ/(r*(1-δ)) = (r*(1-δ)/δ)⁻¹ := by rw [inv_div]
+  rw [Real.log_pow, diff, Real.log_inv] at logged
+  rw [inverse, Real.log_inv] at logged
+  have rearranged : Real.log (r*(1-δ)/δ) ≤ (s:ℝ)*Real.log (r/(r-1)) :=
+    by
+    linarith
+  constructor
+  · exact (div_le_iff₀ (Real.log_pos rr)).2 rearranged
+  · have cap : Real.log (r/(r-1)) ≤ 1/(r-1) := by
+      have h := Real.log_le_sub_one_of_pos (div_pos r0 rm)
+      convert h using 1
+      field_simp
+      ring
+    have product := mul_le_mul_of_nonneg_left cap (Nat.cast_nonneg s)
+    have result := (le_div_iff₀ rm).1 (show Real.log (r*(1-δ)/δ) ≤
+      (s:ℝ)/(r-1) from
+      rearranged.trans (by simpa [div_eq_mul_inv] using product))
+    simpa only [mul_comm] using result
+
+/-!
+
+## The waiting time after a fixed history
+
+Fix a set A of labels already seen. A new label arrives on the first draw outside A. The count of initial windows that stay in A gives the number of draws to that arrival.
+
+Define the window wait as a sum of indicators. The summand at k is one when each of the next k labels belongs to the seen set A. This definition counts the successful draw by including the empty window.
+
+-/
+
+noncomputable def geometricWaiting {α Ω : Type*} (I : ℕ → Ω → α)
+    (n : ℕ) (A : Finset α) (ω : Ω) : ℝ≥0∞ :=
+  ∑' k : ℕ, ({x | ∀ j ∈ Finset.Ico n (n+k), I j x ∈ A} : Set
+    Ω).indicator 1 ω
+
+/-!
+
+**Theorem 21.10 · The number of failed windows plus the first success.** If the first draw outside A after a prefix of length n occurs at offset q, the sum of the indicators of staying in A for the next k draws is q+1.
+
+**Proof.** A window of length k stays in A exactly when k≤q. For a longer window the first outside draw belongs to the window. In a shorter window every offset is smaller than q and belongs to A by minimality. There are precisely q+1 qualifying windows starting with the empty window.
+
+-/
+
+theorem geometricWaiting_find {α Ω : Type*} [DecidableEq α] (I : ℕ → Ω
+  → α)
+    (n : ℕ) (A : Finset α) (ω : Ω) (eventual : ∃ k, I (n+k) ω ∉ A) :
+    geometricWaiting I n A ω = (Nat.find eventual + 1 : ℕ) := by
+  classical
+  let q := Nat.find eventual
+  have eq (k : ℕ) : (∀ j ∈ Finset.Ico n (n+k), I j ω ∈ A) ↔ k ≤ q := by
+    constructor
+    · intro keep
+      by_contra! less
+      exact Nat.find_spec eventual (keep (n+q) (Finset.mem_Ico.mpr
+        ⟨Nat.le_add_right n q, Nat.add_lt_add_left less n⟩))
+    · intro h j hj
+      have h₁ := (Finset.mem_Ico.mp hj).1
+      have h₂ := (Finset.mem_Ico.mp hj).2
+      have smaller : j-n < q := by omega
+      have a : I (n+(j-n)) ω ∈ A := by
+        by_contra hn
+        exact Nat.find_min eventual smaller hn
+      rwa [Nat.add_sub_of_le h₁] at a
+  unfold geometricWaiting
+  conv_lhs =>
+    congr
+    ext k
+    simp only [Set.indicator, Set.mem_ofPred_eq, eq, Pi.one_apply]
+  rw [tsum_eq_sum (s := Finset.range (q+1)) (fun k hk => by
+    simp only [Finset.mem_range, Nat.lt_succ_iff, not_le] at hk
+    exact ite_eq_right (Nat.not_le_of_lt hk))]
+  calc
+    _ = ∑ _ ∈ Finset.range (q+1), (1 : ℝ≥0∞) :=
+      Finset.sum_congr rfl (fun k hk => ite_eq_left (Nat.lt_succ_iff.mp
+        (Finset.mem_range.mp hk)))
+    _ = _ := by simp [q]
+
+/-!
+
+**Theorem 21.11 · A path that stays in A forever.** If all subsequent draws belong to A, the waiting variable equals infinity.
+
+**Proof.** Every finite window stays in A. All summands of the defining series are one, so its partial sums are unbounded.
+
+-/
+
+theorem geometricWaiting_never {α Ω : Type*} (I : ℕ → Ω → α)
+    (n : ℕ) (A : Finset α) (ω : Ω) (never : ∀ k, I (n+k) ω ∈ A) :
+    geometricWaiting I n A ω = ∞ := by
+  classical
+  unfold geometricWaiting
+  have keep k : ∀ j ∈ Finset.Ico n (n+k), I j ω ∈ A := by
+    intro j hj
+    simpa only [Nat.add_sub_of_le (Finset.mem_Ico.mp hj).1] using never
+      (j-n)
+  calc
+    _ = ∑' _ : ℕ, (1 : ℝ≥0∞) := by
+      apply tsum_congr
+      intro k
+      exact Set.indicator_of_mem (keep k) (1 : Ω → ℝ≥0∞)
+    _ = ∞ := ENNReal.tsum_const_eq_top_of_ne_zero one_ne_zero
+
+/-!
+
+**Theorem 21.12 · Integrate the wait over a prefix history.** For any measurable history of the first n draws, the integral of the waiting variable over that history is its probability times the reciprocal of 1−card(A)/r, with the extended nonnegative convention at zero.
+
+**Proof.** Integrate the nonnegative series term by term. The integral of a window indicator over the history is the probability of the history intersected with that window event. By the disjoint-window calculation, the term is the history mass times (card(A)/r) raised to the window length. Factor out the history mass and sum the geometric series.
+
+-/
+
+theorem geometricWaiting_average {α Ω : Type*} [Fintype α] [DecidableEq
+  α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] [MeasurableSpace
+      Ω]
+    {μ : Measure Ω} (I : ℕ → Ω → α) (ind : iIndepFun I μ) (im : ∀ j,
+      Measurable (I j))
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ)
+    (n : ℕ) (A : Finset α) (H : Set (↥(Finset.range n) → α)) (hm :
+      MeasurableSet H) :
+    (∫⁻ ω in (fun x (j : Finset.range n) => I j x) ⁻¹' H,
+      geometricWaiting I n A ω ∂μ) =
+       μ ((fun x (j : Finset.range n) => I j x) ⁻¹' H) *
+         (1 - ((A.card : ℝ≥0∞) / (Fintype.card α : ℝ≥0∞)))⁻¹ := by
+  let past := (fun x (j : Finset.range n) => I j x) ⁻¹' H
+  let E (k : ℕ) : Set Ω := {ω | ∀ j ∈ Finset.Ico n (n+k), I j ω ∈ A}
+  have em (k : ℕ) : MeasurableSet (E k) := by
+    simp only [E, Set.ofPred_forall]
+    exact MeasurableSet.iInter (fun j => MeasurableSet.iInter (fun _ =>
+      A.measurableSet.preimage (im j)))
+  change (∫⁻ ω in past, ∑' k : ℕ, (E k).indicator 1 ω ∂μ) = _
+  have hf (k : ℕ) : AEMeasurable ((E k).indicator (1 : Ω → ℝ≥0∞))
+    (μ.restrict past) :=
+    ((measurable_const : Measurable (fun _ : Ω => (1 :
+      ℝ≥0∞))).indicator (em k)).aemeasurable
+  rw [lintegral_tsum hf]
+  calc
+    _ = ∑' k : ℕ, μ past * ((A.card : ℝ≥0∞) / (Fintype.card α :
+      ℝ≥0∞))^k := by
+      apply tsum_congr
+      intro k
+      rw [lintegral_indicator_one (em k), Measure.restrict_apply (em
+        k), Set.inter_comm]
+      exact uniformWindowAfterPrefix I ind im law n k A H hm
+    _ = _ := by rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric]
+
+/-!
+
+**Theorem 21.13 · Measurability of a wait.** If the draws are measurable and label singletons are measurable, the waiting variable is measurable.
+
+**Proof.** Each window event is a finite intersection of measurable coordinate tests. Its indicator is measurable. The countable sum of these nonnegative functions is measurable.
+
+-/
+
+theorem geometricWaiting_measurable {α Ω : Type*} [MeasurableSpace α]
+    [MeasurableSingletonClass α] [MeasurableSpace Ω] (I : ℕ → Ω → α)
+    (im : ∀ j, Measurable (I j)) (n : ℕ) (A : Finset α) :
+    Measurable (geometricWaiting I n A) := by
+  apply Measurable.tsum
+  intro k
+  apply (measurable_const : Measurable (fun _ : Ω =>
+    (1:ℝ≥0∞))).indicator
+  simp only [Set.ofPred_forall]
+  exact MeasurableSet.iInter (fun j => MeasurableSet.iInter (fun _ =>
+    A.measurableSet.preimage (im j)))
+
+/-!
+
+**Theorem 21.14 · Every proper seen set is left almost surely.** If A has uniform mass strictly below one, almost surely a later draw lies outside A.
+
+**Proof.** Integrate over the entire history space. The geometric sum is finite when card(A)/r<1. A nonnegative function of finite integral is finite almost surely, and a path that never leaves A would have an infinite wait.
+
+-/
+
+theorem geometricWaiting_eventual {α Ω : Type*} [Fintype α]
+  [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] [MeasurableSpace
+      Ω]
+    {μ : Measure Ω} (I : ℕ → Ω → α) (ind : iIndepFun I μ) (im : ∀ j,
+      Measurable (I j))
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ) (n : ℕ) (A :
+      Finset α)
+    (hA : (A.card : ℝ≥0∞) / (Fintype.card α : ℝ≥0∞) < 1) :
+    ∀ᵐ ω ∂μ, ∃ k, I (n+k) ω ∉ A := by
+  let probability : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  have ave := geometricWaiting_average I ind im law n A Set.univ
+    MeasurableSet.univ
+  simp only [Set.preimage_univ, Measure.restrict_univ, measure_univ,
+    one_mul] at ave
+  have finite : (∫⁻ ω, geometricWaiting I n A ω ∂μ) ≠ ∞ := by
+    rw [ave]
+    exact ENNReal.inv_ne_top.2 (ne_of_gt (tsub_pos_iff_lt.2 hA))
+  filter_upwards [ae_lt_top (geometricWaiting_measurable I im n A)
+    finite] with ω good
+  by_contra absent
+  have never (k) : I (n+k) ω ∈ A := by
+    by_contra hk
+    exact absent ⟨k,hk⟩
+  exact good.ne (geometricWaiting_never I n A ω never)
+
+/-!
+
+**Theorem 21.15 · A finite prefix covers the alphabet almost surely.** With independent uniform draws from a finite alphabet, almost surely some finite prefix contains every label.
+
+**Proof.** For each label use the preceding result with A its complement. The probability-one statements for all labels hold together because the alphabet is finite. On that event choose one occurrence of each label. The sum of one plus the selected indices is a prefix length strictly greater than every selected index.
+
+-/
+
+theorem uniformCoverage_eventual {α Ω : Type*} [Fintype α] [DecidableEq
+  α]
+    [MeasurableSpace α] [MeasurableSingletonClass α] [MeasurableSpace
+      Ω]
+    {μ : Measure Ω} (I : ℕ → Ω → α) (ind : iIndepFun I μ) (im : ∀ j,
+      Measurable (I j))
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ) :
+    ∀ᵐ ω ∂μ, ∃ n : ℕ, ∀ a, ∃ j < n, I j ω = a := by
+  classical
+  have hitEach (a : α) : ∀ᵐ ω ∂μ, ∃ k, I k ω = a := by
+    let A := Finset.univ.erase a
+    have card0 : 0 < Fintype.card α := Fintype.card_pos_iff.mpr ⟨a⟩
+    have hcard : A.card < Fintype.card α := by
+      simpa only [A, Finset.card_univ] using
+        Finset.card_erase_lt_of_mem (Finset.mem_univ a)
+    have hA : (A.card : ℝ≥0∞) / (Fintype.card α : ℝ≥0∞) < 1 := by
+      have ne : (Fintype.card α : ℝ≥0∞) ≠ 0 := by exact_mod_cast
+        card0.ne'
+      rw [ENNReal.div_lt_iff (.inl ne) (.inl (ENNReal.natCast_ne_top
+        (Fintype.card α))), one_mul]
+      exact_mod_cast hcard
+    filter_upwards [geometricWaiting_eventual I ind im law 0 A hA] with
+      ω h
+    simpa [A] using h
+  filter_upwards [ae_all_iff.2 hitEach] with ω h
+  choose j hj using h
+  refine ⟨∑ a : α, (j a+1), fun a => ⟨j a, ?_, hj a⟩⟩
+  exact (Nat.lt_succ_self _).trans_le (Finset.single_le_sum
+    (fun i (_ : i ∈ (Finset.univ : Finset α)) => Nat.zero_le (j i+1))
+      (Finset.mem_univ a))
+
+/-!
+
+**Theorem 21.16 · Express the wait by the number seen.** If j<r, the real value of the geometric factor 1/(1−j/r) is r/(r−j).
+
+**Proof.** Since j<r, the nonnegative difference 1−j/r is positive and the truncation in extended nonnegative subtraction is inactive. Convert to the reals, write the difference as (r−j)/r and take the reciprocal.
+
+-/
+
+theorem geometricWaiting_factor {j r : ℕ} (hj : j < r) :
+    ((1 - ((j : ℝ≥0∞) / (r : ℝ≥0∞)))⁻¹).toReal = (r : ℝ) / ((r : ℝ) -
+      j) := by
+  have rn : r ≠ 0 := by omega
+  have r0 : (r : ℝ≥0∞) ≠ 0 := by exact_mod_cast rn
+  have hq : (j : ℝ≥0∞) / (r : ℝ≥0∞) ≤ 1 := by
+    apply le_of_lt
+    rw [ENNReal.div_lt_iff (.inl r0) (.inl (ENNReal.natCast_ne_top r)),
+      one_mul]
+    exact_mod_cast hj
+  rw [ENNReal.toReal_inv, ENNReal.toReal_sub_of_le hq (by simp),
+    ENNReal.toReal_div]
+  simp only [ENNReal.toReal_one, ENNReal.toReal_natCast]
+  have hr : (r : ℝ) ≠ 0 := by exact_mod_cast rn
+  have identity : 1-(j : ℝ)/(r : ℝ) = ((r : ℝ)-j)/(r : ℝ) := by
+    field_simp
+  rw [identity, inv_div]
+
+/-!
+
+**Theorem 21.17 · Sum the stage means.** Summing r/(r−j) over j from zero through r−1 gives r times the rth harmonic number.
+
+**Proof.** Reverse the order of summation. The denominator r−j visits each of 1 through r exactly once. Pull out the common factor r.
+
+-/
+
+theorem clockMeans_sum (r : ℕ) :
+    (∑ j ∈ Finset.range r, (r:ℝ)/((r:ℝ)-j)) = (r:ℝ)*(harmonic r : ℝ) :=
+      by
+  let f (j : ℕ) := (r:ℝ)*(((j+1:ℕ):ℝ)⁻¹)
+  calc
+    _ = ∑ j ∈ Finset.range r, f (r-1-j) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      have bound := Finset.mem_range.mp hj
+      have reverse : r-1-j+1 = r-j := by omega
+      simp only [f, reverse, Nat.cast_sub (Nat.le_of_lt bound),
+        div_eq_mul_inv]
+    _ = ∑ j ∈ Finset.range r, f j := Finset.sum_range_reflect f r
+    _ = _ := by
+      simp only [f, harmonic, Rat.cast_sum, Rat.cast_inv,
+        Rat.cast_natCast, Finset.mul_sum]
+
+/-!
+
+**Theorem 21.18 · Compare the sum with logarithms.** For r≥1 the sum of the stage means lies between r log(r+1) and r(1+log r). At r=0 the sum and the scaled bounds are defined to be zero.
+
+**Proof.** The integral of 1/t from 1 to r+1 is a lower bound for the harmonic sum because the integral on each interval from d to d+1 is bounded above by 1/d. For r≥1 retain the first term 1 and bound each later reciprocal 1/d by the integral from d−1 to d. Multiply the resulting bounds by r. At r=0 both scaled bounds are zero.
+
+-/
+
+theorem clockMeans_bounds (r : ℕ) :
+    (r:ℝ)*Real.log ((r+1:ℕ):ℝ) ≤ (∑ j ∈ Finset.range r,
+      (r:ℝ)/((r:ℝ)-j)) ∧
+    (∑ j ∈ Finset.range r, (r:ℝ)/((r:ℝ)-j)) ≤ (r:ℝ)*(1+Real.log r) :=
+      by
+  rw [clockMeans_sum]
+  exact ⟨mul_le_mul_of_nonneg_left (log_add_one_le_harmonic r)
+    (Nat.cast_nonneg r),
+    mul_le_mul_of_nonneg_left (harmonic_le_one_add_log r)
+      (Nat.cast_nonneg r)⟩
+
+/-!
+
+-/
+
+section
+
+/-!
+
+-/
+
+variable {α Ω : Type*} [DecidableEq α]
+
+/-!
+
+## From a fixed prefix to a random first hit
+
+The start of a stage is the first prefix reaching j distinct labels. Its length and its seen set are random. Partition paths by these two pieces of information to use the fixed-history computation.
+
+Write the seen set of a prefix of length n as the set of labels observed at indices smaller than n.
+
+-/
+
+def seenLabels (I : ℕ → Ω → α) (ω : Ω) (n : ℕ) : Finset α :=
+  (Finset.range n).image (fun i => I i ω)
+
+/-!
+
+**Theorem 21.19 · Longer prefixes retain labels.** The set of labels in a prefix is monotone in the prefix length.
+
+**Proof.** An index smaller than the shorter length is also smaller than the longer length. Taking the image under the draw sequence preserves this inclusion.
+
+-/
+
+theorem seenLabels_mono (I : ℕ → Ω → α) (ω : Ω) :
+    Monotone (seenLabels I ω) := by
+  intro m n h
+  exact Finset.image_subset_image (Finset.range_mono h)
+
+/-!
+
+**Theorem 21.20 · Append a single draw.** Appending draw n to the prefix of length n inserts its label in the seen set.
+
+**Proof.** The indices less than n+1 are the indices less than n together with n. Take their image under the draw sequence.
+
+-/
+
+theorem seenLabels_step (I : ℕ → Ω → α) (ω : Ω) (n : ℕ) :
+    seenLabels I ω (n+1) = insert (I n ω) (seenLabels I ω n) := by
+  simp only [seenLabels, Finset.range_add_one, Finset.image_insert]
+
+/-!
+
+A prefix is the first hit of j when it reaches at least j labels and each shorter prefix has fewer than j.
+
+-/
+
+def ClockHit (I : ℕ → Ω → α) (ω : Ω) (j n : ℕ) : Prop :=
+  j ≤ (seenLabels I ω n).card ∧ ∀ m < n, (seenLabels I ω m).card < j
+
+/-!
+
+**Theorem 21.21 · A first hit is unique.** Two prefix lengths that both satisfy the first-hit condition for j must be equal.
+
+**Proof.** If one length were earlier, it would already have at least j labels and violate the requirement that every prefix before the later length has fewer than j.
+
+-/
+
+theorem clockHit_unique {I : ℕ → Ω → α} {ω : Ω} {j m n : ℕ}
+    (hm : ClockHit I ω j m) (hn : ClockHit I ω j n) : m = n := by
+  exact le_antisymm
+    (le_of_not_gt (fun h => (not_lt_of_ge hn.1) (hm.2 n h)))
+    (le_of_not_gt (fun h => (not_lt_of_ge hm.1) (hn.2 m h)))
+
+/-!
+
+**Theorem 21.22 · A first hit sees exactly j labels.** At the first prefix length reaching j labels, the seen set has cardinality j.
+
+**Proof.** The set has at least j labels by the first-hit condition. A prefix of length zero sees no labels. At a positive first hit the previous prefix has fewer than j and the next draw inserts at most one new label. This gives the other inequality.
+
+-/
+
+theorem clockHit_card {I : ℕ → Ω → α} {ω : Ω} {j n : ℕ}
+    (h : ClockHit I ω j n) : (seenLabels I ω n).card = j := by
+  apply le_antisymm _ h.1
+  cases n with
+  | zero => simp [seenLabels]
+  | succ n =>
+    rw [seenLabels_step]
+    have lower := h.2 n (Nat.lt_succ_self n)
+    have upper := Finset.card_insert_le (a := I n ω) (s := seenLabels I
+      ω n)
+    omega
+
+/-!
+
+Use the least prefix reaching j labels whenever it exists. For a path with no eligible prefix the Lean definition uses zero. The almost sure coverage result ensures that this convention has no effect on the expectation for stages up to r.
+
+-/
+
+noncomputable def clockTime (I : ℕ → Ω → α) (ω : Ω) (j : ℕ) : ℕ := by
+  classical
+  exact if h : ∃ n, j ≤ (seenLabels I ω n).card then Nat.find h else 0
+
+/-!
+
+**Theorem 21.23 · The least eligible prefix realizes the first hit.** If a prefix containing at least j labels exists, the defined clock time satisfies the first-hit condition.
+
+**Proof.** Choose the least eligible length by well-ordering the natural numbers. It reaches the threshold, and every smaller length fails the threshold by minimality.
+
+-/
+
+theorem clockTime_hit {I : ℕ → Ω → α} {ω : Ω} {j : ℕ}
+    (h : ∃ n, j ≤ (seenLabels I ω n).card) :
+    ClockHit I ω j (clockTime I ω j) := by
+  rw [clockTime, dite_eq_left h]
+  exact ⟨Nat.find_spec h, fun m hm => Nat.lt_of_not_ge (Nat.find_min h
+    hm)⟩
+
+/-!
+
+**Theorem 21.24 · The clock starts at zero.** The first prefix reaching zero distinct labels has length zero.
+
+**Proof.** The empty prefix reaches the threshold and has no earlier prefix. Apply uniqueness of the first hit.
+
+-/
+
+theorem clockTime_zero (I : ℕ → Ω → α) (ω : Ω) :
+    clockTime I ω 0 = 0 :=
+  clockHit_unique (clockTime_hit ⟨0, Nat.zero_le _⟩) ⟨Nat.zero_le _, by
+    simp⟩
+
+/-!
+
+**Theorem 21.25 · A stage wait equals the difference of two hit times.** If n is the first hit of j and m is the first hit of j+1, the waiting variable starting at n with the labels already seen equals m−n.
+
+**Proof.** Monotonicity of label sets and the first-hit conditions give n<m. Between n and m−1 the seen sets contain the set at n and have at most j labels. They therefore coincide with that set. The draw at m−1 must leave the set to reach j+1, so the first successful offset after n is m−1−n. The waiting-time formula includes this successful draw.
+
+-/
+
+theorem clockWait_eq {I : ℕ → Ω → α} {ω : Ω} {j n m : ℕ}
+    (hn : ClockHit I ω j n) (hm : ClockHit I ω (j+1) m) :
+    geometricWaiting I n (seenLabels I ω n) ω = (m-n : ℕ) := by
+  have lt : n < m := by
+    by_contra! c
+    have sub := Finset.card_le_card (seenLabels_mono I ω c)
+    have card := clockHit_card hn
+    have upper := hm.1
+    omega
+  obtain ⟨t, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt
+    (Nat.zero_lt_of_lt lt))
+  have hnt : n ≤ t := by omega
+  have same (q : ℕ) (hq : n ≤ q) (ht : q ≤ t) :
+      seenLabels I ω q = seenLabels I ω n := by
+    symm
+    apply Finset.eq_of_subset_of_card_le (seenLabels_mono I ω hq)
+    have u := Finset.card_le_card (seenLabels_mono I ω ht)
+    have v := hm.2 t (Nat.lt_succ_self t)
+    have w := clockHit_card hn
+    omega
+  have fresh : I t ω ∉ seenLabels I ω n := by
+    intro mem
+    have eq := clockHit_card hm
+    rw [seenLabels_step, same t hnt le_rfl, Finset.insert_eq_of_mem
+      mem, clockHit_card hn] at eq
+    omega
+  have exit : ∃ k, I (n+k) ω ∉ seenLabels I ω n :=
+    ⟨t-n, by simpa only [Nat.add_sub_of_le hnt] using fresh⟩
+  have exactFind : Nat.find exit = t-n := by
+    apply le_antisymm (Nat.find_min' exit (show I (n+(t-n)) ω ∉
+      seenLabels I ω n by
+      simpa only [Nat.add_sub_of_le hnt] using fresh))
+    apply le_of_not_gt
+    intro earlier
+    have iq : n + Nat.find exit + 1 ≤ t := by omega
+    have eq := same (n + Nat.find exit + 1) (by omega) iq
+    apply Nat.find_spec exit
+    have member : I (n + Nat.find exit) ω ∈ seenLabels I ω (n +
+      Nat.find exit + 1) := by
+      rw [seenLabels_step]
+      exact Finset.mem_insert_self _ _
+    exact (congrArg (fun S : Finset α => I (n + Nat.find exit) ω ∈ S)
+      eq).mp member
+  rw [geometricWaiting_find I n _ ω exit, exactFind, show t-n+1 = t+1-n
+    by omega]
+
+/-!
+
+-/
+
+end
+
+/-!
+
+-/
+
+section
+
+/-!
+
+-/
+
+variable {α Ω : Type*} [DecidableEq α]
+
+/-!
+
+**Theorem 21.26 · Prefix agreement determines every earlier seen set.** If two paths agree at every index less than n, their seen sets agree at every prefix length m≤n.
+
+**Proof.** Each index less than m is less than n, so the two maps agree on the finite index range used to form the image. Their images are equal.
+
+-/
+
+theorem seenLabels_prefix {I : ℕ → Ω → α} {ω η : Ω} {n m : ℕ}
+    (agree : ∀ k < n, I k ω = I k η) (hm : m ≤ n) :
+    seenLabels I ω m = seenLabels I η m := by
+  apply Finset.image_congr
+  intro k hk
+  exact agree k ((Finset.mem_range.mp hk).trans_le hm)
+
+/-!
+
+At stage j, index histories by a prefix length and a set of exactly j labels.
+
+-/
+
+abbrev ClockIndex (α : Type*) (j : ℕ) := ℕ × {A : Finset α // A.card =
+  j}
+
+/-!
+
+On the history indexed by n and A, the first hit of j occurs at n and A is the seen set at that time.
+
+-/
+
+def clockHistory (I : ℕ → Ω → α) (j : ℕ) (p : ClockIndex α j) : Set Ω
+  :=
+  {ω | ClockHit I ω j p.1 ∧ seenLabels I ω p.1 = p.2.val}
+
+/-!
+
+**Theorem 21.27 · A first-hit history depends on its finite prefix.** For a length n and a set A of size j, the event of first reaching j at n with seen set A is the inverse image of a subset of the prefix tuple space.
+
+**Proof.** Take the image of that event under the prefix map. Every member of the event maps into the image. If a path has the same prefix as a member, their seen sets agree at n and at each earlier length. The path therefore has the same first-hit status and seen set, giving the reverse inclusion.
+
+-/
+
+theorem clockHistory_prefix (I : ℕ → Ω → α) (j : ℕ) (p : ClockIndex α
+  j) :
+    ∃ H : Set (↥(Finset.range p.1) → α),
+      clockHistory I j p = (fun ω (k : Finset.range p.1) => I k ω) ⁻¹'
+        H := by
+  refine ⟨(fun ω (k : Finset.range p.1) => I k ω) '' clockHistory I j
+    p, ?_⟩
+  ext ω
+  constructor
+  · intro h
+    exact ⟨ω,h,rfl⟩
+  · rintro ⟨η, hη, eq⟩
+    have agree (m : ℕ) (hm : m ≤ p.1) : seenLabels I η m = seenLabels I
+      ω m :=
+      seenLabels_prefix (fun k hk => congrFun eq ⟨k,
+        Finset.mem_range.mpr hk⟩) hm
+    have h := agree p.1 le_rfl
+    change ClockHit I η j p.1 ∧ seenLabels I η p.1 = p.2.val at hη
+    exact ⟨⟨by rw [← h]; exact hη.1.1, fun m hm => by
+      rw [← agree m hm.le]; exact hη.1.2 m hm⟩, h.symm.trans hη.2⟩
+
+/-!
+
+**Theorem 21.28 · Histories at a given stage form disjoint events.** At a fixed stage j, different pairs of first-hit length and seen set have disjoint histories.
+
+**Proof.** A path in both events would force the lengths to agree by first-hit uniqueness. The seen sets at the common length would also agree, so the pairs would be equal.
+
+-/
+
+theorem clockHistory_disjoint (I : ℕ → Ω → α) (j : ℕ) :
+    Pairwise (fun p q => Disjoint (clockHistory I j p) (clockHistory I
+      j q)) := by
+  intro p q ne
+  apply Set.disjoint_left.mpr
+  intro ω hp hq
+  apply ne
+  have hn := clockHit_unique hp.1 hq.1
+  apply Prod.ext hn
+  apply Subtype.ext
+  rw [← hp.2, ← hq.2, hn]
+
+/-!
+
+Define the stage variable as a sum over histories. Each history contributes the wait starting at its own prefix length and seen set, multiplied by the indicator of that history.
+
+-/
+
+noncomputable def clockStage [Fintype α] (I : ℕ → Ω → α) (j : ℕ) (ω :
+  Ω) : ℝ≥0∞ :=
+  ∑' p : ClockIndex α j, (clockHistory I j p).indicator
+    (geometricWaiting I p.1 p.2.val) ω
+
+/-!
+
+**Theorem 21.29 · The stage variable on its own history.** On a specified history the stage variable equals the waiting variable for that history's prefix and seen set.
+
+**Proof.** The stage is a sum over histories. The specified history contributes its wait. Every other indicator vanishes by disjointness, leaving a single summand.
+
+-/
+
+theorem clockStage_on [Fintype α] {I : ℕ → Ω → α} {j : ℕ} {ω : Ω}
+    {p : ClockIndex α j} (h : ω ∈ clockHistory I j p) :
+    clockStage I j ω = geometricWaiting I p.1 p.2.val ω := by
+  classical
+  unfold clockStage
+  rw [tsum_eq_single p (fun q ne =>
+    Set.indicator_of_notMem (fun hq => Set.disjoint_left.mp
+      (clockHistory_disjoint I j ne) hq h) _), Set.indicator_of_mem h]
+
+/-!
+
+**Theorem 21.30 · Coverage supplies all earlier hits.** On any path with a finite covering prefix, each threshold j≤r is reached by some prefix.
+
+**Proof.** At the covering length every label occurs, so the seen set equals the alphabet and has size r. This same length is eligible for each smaller threshold.
+
+-/
+
+theorem covered_hit [Fintype α] {I : ℕ → Ω → α} {ω : Ω}
+    (covers : ∃ n : ℕ, ∀ a, ∃ k < n, I k ω = a) {j : ℕ} (hj : j ≤
+      Fintype.card α) :
+    ∃ n, j ≤ (seenLabels I ω n).card := by
+  obtain ⟨n,h⟩ := covers
+  refine ⟨n,?_⟩
+  have eq : seenLabels I ω n = Finset.univ := by
+    ext a
+    simp only [Finset.mem_univ, iff_true, seenLabels, Finset.mem_image,
+      Finset.mem_range]
+    exact h a
+  simpa only [eq, Finset.card_univ] using hj
+
+/-!
+
+-/
+
+variable [Fintype α] [MeasurableSpace α] [MeasurableSingletonClass α]
+  [MeasurableSpace Ω]
+
+/-!
+
+**Theorem 21.31 · First-hit histories are measurable.** With measurable draws on a finite alphabet with measurable singletons, each first-hit history is measurable.
+
+**Proof.** The event is a prefix inverse image. Every subset of the finite tuple space is measurable, since it is a finite union of measurable singletons. The prefix map is measurable coordinate by coordinate.
+
+-/
+
+theorem clockHistory_measurable (I : ℕ → Ω → α) (im : ∀ k, Measurable
+  (I k))
+    (j : ℕ) (p : ClockIndex α j) : MeasurableSet (clockHistory I j p)
+      := by
+  obtain ⟨H,h⟩ := clockHistory_prefix I j p
+  rw [h]
+  exact H.toFinite.measurableSet.preimage (measurable_pi_iff.mpr (fun k
+    => im k))
+
+/-!
+
+**Theorem 21.32 · The stage variable is measurable.** With measurable draws, the stage waiting variable is measurable.
+
+**Proof.** Each history piece is the product of an indicator and a measurable wait on that history's window. The pairs indexing the histories form a countable set. Sum the nonnegative measurable functions indexed by the pairs.
+
+-/
+
+theorem clockStage_measurable (I : ℕ → Ω → α) (im : ∀ k, Measurable (I
+  k)) (j : ℕ) :
+    Measurable (clockStage I j) := by
+  exact Measurable.tsum (fun p => (geometricWaiting_measurable I im p.1
+    p.2.val).indicator
+    (clockHistory_measurable I im j p))
+
+/-!
+
+-/
+
+section
+set_option maxHeartbeats 800000
+
+/-!
+
+**Theorem 21.33 · Average over the actual hit history.** For stage j≤r, the nonnegative integral of the stage variable is the reciprocal of 1−j/r. We use the finite values for j<r.
+
+**Proof.** Almost sure coverage gives an eligible prefix for j and hence a first hit. Its length and seen set identify a history in the partition. The history masses sum to one by disjoint countable additivity. Integrate the stage sum term by term. Each restricted wait has integral equal to its history mass times the geometric factor, and the factor is common because every indexed history has j labels. Sum the masses.
+
+-/
+
+theorem clockStage_average {μ : Measure Ω} (I : ℕ → Ω → α)
+    (ind : iIndepFun I μ) (im : ∀ k, Measurable (I k))
+    (law : ∀ k, HasLaw (I k) (uniformOn Set.univ) μ)
+    (j : ℕ) (hj : j ≤ Fintype.card α) :
+    (∫⁻ ω, clockStage I j ω ∂μ) =
+      (1 - ((j : ℝ≥0∞) / (Fintype.card α : ℝ≥0∞)))⁻¹ := by
+  let inst : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  have all : ∀ᵐ ω ∂μ, ω ∈ ⋃ p, clockHistory I j p := by
+    filter_upwards [uniformCoverage_eventual I ind im law] with ω h
+    let n := clockTime I ω j
+    have hit : ClockHit I ω j n := clockTime_hit (covered_hit h hj)
+    exact Set.mem_iUnion.mpr ⟨(n,⟨seenLabels I ω n, clockHit_card
+      hit⟩),hit,rfl⟩
+  have mass : (∑' p, μ (clockHistory I j p)) = 1 := by
+    rw [← measure_iUnion (clockHistory_disjoint I j)
+      (clockHistory_measurable I im j)]
+    have ae : (⋃ p, clockHistory I j p) =ᵐ[μ] (Set.univ : Set Ω) :=
+      all.mono (fun x hx => iff_of_true hx (Set.mem_univ x))
+    exact (measure_congr ae).trans measure_univ
+  let f (p : ClockIndex α j) :=
+    (clockHistory I j p).indicator (geometricWaiting I p.1 p.2.val)
+  have mf (p : ClockIndex α j) : AEMeasurable (f p) μ :=
+    ((geometricWaiting_measurable I im p.1 p.2.val).indicator
+      (clockHistory_measurable I im j p)).aemeasurable
+  change (∫⁻ ω, ∑' p, f p ω ∂μ) = _
+  rw [lintegral_tsum mf]
+  calc
+    _ = ∑' p : ClockIndex α j, μ (clockHistory I j p) *
+      (1 - ((j : ℝ≥0∞) / (Fintype.card α : ℝ≥0∞)))⁻¹ := by
+      apply tsum_congr
+      intro p
+      dsimp only [f]
+      rw [lintegral_indicator (clockHistory_measurable I im j p)]
+      obtain ⟨H, h⟩ := clockHistory_prefix I j p
+      rw [h, geometricWaiting_average I ind im law p.1 p.2.val H
+        H.toFinite.measurableSet,
+        p.2.property]
+    _ = _ := by rw [ENNReal.tsum_mul_right, mass, one_mul]
+
+/-!
+
+-/
+
+end
+
+/-!
+
+-/
+
+end
+
+/-!
+
+-/
+
+section
+
+/-!
+
+-/
+
+variable {α Ω : Type*} [DecidableEq α] [Fintype α]
+
+/-!
+
+**Theorem 21.34 · Add the actual waits along a path.** On a path with a finite covering prefix, summing the first j stage waits for j≤r yields the time of the first j-label hit.
+
+**Proof.** At every stage the actual hit length and seen set select the corresponding history piece. Its wait is the next hit time minus the present hit time. The present time is at most the next time, since reaching the larger threshold reaches the smaller one. The finite sum telescopes from the zero hit.
+
+-/
+
+theorem clockStage_telescope {I : ℕ → Ω → α} {ω : Ω}
+    (h : ∃ n : ℕ, ∀ a, ∃ k < n, I k ω = a) (j : ℕ) (hj : j ≤
+      Fintype.card α) :
+    (∑ k ∈ Finset.range j, clockStage I k ω) = (clockTime I ω j : ℝ≥0∞)
+      := by
+  induction j with
+  | zero => rw [Finset.range_zero, Finset.sum_empty, clockTime_zero,
+    Nat.cast_zero]
+  | succ j ih =>
+    let n := clockTime I ω j
+    let m := clockTime I ω (j+1)
+    have hn : ClockHit I ω j n := clockTime_hit (covered_hit h (by
+      omega))
+    have hm : ClockHit I ω (j+1) m := clockTime_hit (covered_hit h hj)
+    let p : ClockIndex α j := (n, ⟨seenLabels I ω n, clockHit_card hn⟩)
+    have onPart : ω ∈ clockHistory I j p := ⟨hn,rfl⟩
+    have waiting := clockStage_on onPart
+    change clockStage I j ω = geometricWaiting I n (seenLabels I ω n) ω
+      at waiting
+    have le : n ≤ m := by
+      by_contra! early
+      exact Nat.not_lt_of_ge (Nat.le_of_succ_le hm.1) (hn.2 m early)
+    rw [Finset.sum_range_succ, ih (by omega), waiting, clockWait_eq hn
+      hm]
+    change (n : ℝ≥0∞) + ((m-n : ℕ) : ℝ≥0∞) = (m : ℝ≥0∞)
+    rw [← Nat.cast_add, Nat.add_sub_of_le le]
+
+/-!
+
+-/
+
+variable [MeasurableSpace α] [MeasurableSingletonClass α]
+  [MeasurableSpace Ω]
+
+/-!
+
+**Theorem 21.35 · The full clock is measurable up to a null set.** Under the stated measurable independent uniform draws, the first covering time is almost everywhere measurable as a nonnegative extended variable.
+
+**Proof.** The finite sum of measurable stage variables is measurable. Almost sure coverage and the pathwise telescope identify this sum with the clock outside a null set.
+
+-/
+
+theorem coverageClock_aemeasurable {μ : Measure Ω} (I : ℕ → Ω → α)
+    (ind : iIndepFun I μ) (im : ∀ k, Measurable (I k))
+    (law : ∀ k, HasLaw (I k) (uniformOn Set.univ) μ) :
+    AEMeasurable (fun ω => (clockTime I ω (Fintype.card α) : ℝ≥0∞)) μ
+      := by
+  have sumMeas : Measurable (fun ω => ∑ j ∈ Finset.range (Fintype.card
+    α), clockStage I j ω) :=
+    Finset.measurable_fun_sum _ (fun j _ => clockStage_measurable I im
+      j)
+  exact sumMeas.aemeasurable.congr ((uniformCoverage_eventual I ind im
+    law).mono
+    (fun _ h => clockStage_telescope h _ le_rfl))
+
+/-!
+
+## The mean time to coverage
+
+The preceding results give the mean by integrating one actual waiting stage at a time. Only stages below r enter the sum. No independence assumption between stage lengths is needed for linearity of the integral.
+
+**Theorem 21.36 · The full coverage clock has mean r times the harmonic number.** For independent uniform draws from a finite alphabet with r labels, the expected first covering time is r times the rth harmonic number.
+
+**Proof.** Coverage occurs almost surely, so the pathwise telescope holds up to a null set with j=r. Integrate that finite sum of measurable stage variables. The stage integrals are the geometric factors, and all are finite because j<r in the sum. Convert the finite sum to real values, substitute r/(r−j) at each stage, and reverse the sum as above.
+
+-/
+
+theorem coverageClock_mean {μ : Measure Ω} (I : ℕ → Ω → α)
+    (ind : iIndepFun I μ) (im : ∀ k, Measurable (I k))
+    (law : ∀ k, HasLaw (I k) (uniformOn Set.univ) μ) :
+    let r := Fintype.card α
+    (∫⁻ ω, (clockTime I ω r : ℝ≥0∞) ∂μ).toReal = (r:ℝ)*(harmonic r : ℝ)
+      := by
+  let r := Fintype.card α
+  have formula : (∫⁻ ω, (clockTime I ω r : ℝ≥0∞) ∂μ) =
+      ∑ j ∈ Finset.range r, (1 - ((j : ℝ≥0∞)/(r : ℝ≥0∞)))⁻¹ := by
+    calc
+      _ = ∫⁻ ω, ∑ j ∈ Finset.range r, clockStage I j ω ∂μ :=
+        lintegral_congr_ae ((uniformCoverage_eventual I ind im
+          law).mono
+          (fun _ h => (clockStage_telescope h r le_rfl).symm))
+      _ = _ := by
+        rw [lintegral_finsetSum _ (fun j _ => clockStage_measurable I
+          im j)]
+        apply Finset.sum_congr rfl
+        intro j hj
+        exact clockStage_average I ind im law j (Finset.mem_range.mp
+          hj).le
+  change (∫⁻ ω, (clockTime I ω r : ℝ≥0∞) ∂μ).toReal = _
+  rw [formula, ENNReal.toReal_sum]
+  · rw [← clockMeans_sum r]
+    apply Finset.sum_congr rfl
+    exact fun j hj => geometricWaiting_factor (Finset.mem_range.mp hj)
+  · intro j hj
+    have lt : j < r := Finset.mem_range.mp hj
+    have r0 : (r : ℝ≥0∞) ≠ 0 := by exact_mod_cast (show r ≠ 0 by omega)
+    have q : (j : ℝ≥0∞)/(r : ℝ≥0∞) < 1 := by
+      rw [ENNReal.div_lt_iff (.inl r0) (.inl (ENNReal.natCast_ne_top
+        r)), one_mul]
+      exact_mod_cast lt
+    exact ENNReal.inv_ne_top.2 (ne_of_gt (tsub_pos_iff_lt.2 q))
+
+/-!
+
+**Theorem 21.37 · Logarithmic bounds for the actual clock.** The mean time to cover r labels is at least r log(r+1) and at most r(1+log r).
+
+**Proof.** Substitute the proved expression for the clock mean and apply the lower and upper harmonic bounds. These are expectation bounds for the stopping time.
+
+-/
+
+theorem coverageClock_bounds {μ : Measure Ω} (I : ℕ → Ω → α)
+    (ind : iIndepFun I μ) (im : ∀ k, Measurable (I k))
+    (law : ∀ k, HasLaw (I k) (uniformOn Set.univ) μ) :
+    let r := Fintype.card α
+    (r:ℝ)*Real.log ((r+1:ℕ):ℝ) ≤ (∫⁻ ω, (clockTime I ω r : ℝ≥0∞)
+      ∂μ).toReal ∧
+    (∫⁻ ω, (clockTime I ω r : ℝ≥0∞) ∂μ).toReal ≤ (r:ℝ)*(1+Real.log r)
+      := by
+  dsimp only
+  rw [coverageClock_mean I ind im law, ← clockMeans_sum]
+  exact clockMeans_bounds _
+
+/-!
+
+-/
+
+end
+
+/-!
 
 # 22. Estimating leverage before sampling
 
@@ -11931,12 +12987,74 @@ theorem trPositive (xs : List Nat) : trMass xs ≤ xs.sum*xs.sum := by
 
 **Exercise 47.4 · An ill-conditioned question.** For a symmetric matrix with zero diagonal and off-diagonal k, compare the trace and the error of a single sign measurement. Can a fixed relative tolerance express the typical uncertainty?
 
-**Solution.** The trace is zero, yet every probe gives either 2k or −2k. A relative error requirement would force exact zero. One can instead specify an absolute tolerance scaled by a known norm. Even a tiny nonzero trace near cancellation can make a relative guarantee expensive.
+**Solution.** The trace is zero, yet every probe gives either 2k or −2k. A relative error requirement would force exact zero. This happens for every probe when k is zero and for none when k is nonzero. One can instead specify an absolute tolerance scaled by a known norm. Even a tiny nonzero trace near cancellation can make a relative guarantee expensive.
 -/
 
 theorem trZeroMean (k : Int) :
     trProbe 0 k 0 1 1 = 2*k ∧ trProbe 0 k 0 1 (-1) = -2*k := by
   simp [trProbe]; omega
+
+def trSign (b : Bool) : ℤ := if b then -1 else 1
+
+def trReduce (z : Bool × Bool × Bool) : Bool × Bool :=
+  (z.1 ^^ z.2.1, z.1 ^^ z.2.2)
+
+/-!
+
+**Lemma 47.5 · Counting the fibres.** Under the uniform law on triples of signs, reduction by the first sign gives each pair probability one quarter. Its two coordinates and their product give the three original pair products.
+
+**Proof.** Encode plus one by false and minus one by true. Multiplication of signs becomes exclusive or. Given a reduced pair, choose the first bit freely. Taking its exclusive or with each output bit then forces the remaining bits uniquely. There are two preimages among eight equiprobable triples. Multiplying the two reduced signs cancels the square of the first sign. The finite check below counts each fibre and tests all three identities on every triple.
+-/
+
+theorem trReduction :
+    (∀ p : Bool × Bool,
+      (Finset.univ.filter fun z => trReduce z = p).card = 2) ∧
+    ∀ z : Bool × Bool × Bool,
+      let p := trReduce z
+      trSign p.1 = trSign z.1 * trSign z.2.1 ∧
+      trSign p.2 = trSign z.1 * trSign z.2.2 ∧
+      trSign p.1 * trSign p.2 =
+        trSign z.2.1 * trSign z.2.2 := by
+  decide
+
+def trPairNoise (a b c d : Bool) : ℤ :=
+  2 * (trSign a * trSign b + trSign c * trSign d)
+
+/-!
+
+**Proposition 47.6 · The two noise laws.** On the uniform cube of four signs the two-edge error in Exercise 47.2 has mean zero and variance eight. On the uniform cube of three signs with the fourth set to their product it has mean zero and variance sixteen.
+
+**Proof.** Write the error as twice the sum of the first and last pair products. In the full cube each of the four possible pairs of products occurs four times. The linear sum cancels and the squared sum is eight times sixteen. In the constrained cube the two products agree. Four errors are four and four are minus four. Their squares sum to eight times sixteen again, now on eight outcomes. Division by each sample count gives the two variances because both means vanish. Lean sums the error functions on the original cubes before dividing.
+-/
+
+theorem trPairVariance :
+    let full := (Finset.univ : Finset (Bool × Bool × Bool × Bool))
+    let dep := (Finset.univ : Finset (Bool × Bool × Bool))
+    let f := fun z : Bool × Bool × Bool × Bool =>
+      trPairNoise z.1 z.2.1 z.2.2.1 z.2.2.2
+    let g := fun z : Bool × Bool × Bool =>
+      trPairNoise z.1 z.2.1 z.2.2 (z.1 ^^ z.2.1 ^^ z.2.2)
+    full.card = 16 ∧ dep.card = 8 ∧
+    (∑ z ∈ full, f z) = 0 ∧ (∑ z ∈ dep, g z) = 0 ∧
+    (∑ z ∈ full, (f z)^2) = 16*8 ∧
+    (∑ z ∈ dep, (g z)^2) = 8*16 := by
+  decide
+
+/-!
+
+**Corollary 47.7 · A vanishing target.** For the real two by two matrix of Exercise 47.4 every sign probe meets a relative tolerance exactly when k is zero.
+
+**Proof.** Its diagonal sums to zero. Expanding the quadratic form gives twice k times the product of the signs. The product has magnitude one. Multiplying any tolerance by the absolute trace gives zero, so the error must vanish. The proof splits the two independent sign choices explicitly. No probability assumption is needed for this pointwise argument.
+-/
+
+theorem trZeroRelative (k x y ε : ℝ)
+    (hx : x = 1 ∨ x = -1) (hy : y = 1 ∨ y = -1) :
+    let t : ℝ := 0 + 0
+    let q := x * (0*x + k*y) + y * (k*x + 0*y)
+    t = 0 ∧ (q = 2*k ∨ q = -2*k) ∧
+      (|q-t| ≤ ε * |t| ↔ k = 0) := by
+  rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;>
+    norm_num [abs_nonpos_iff] <;> ring_nf <;> simp
 
 /-!
 # 48. Confidence is a separate resource
@@ -12167,6 +13285,54 @@ theorem trBalance (k s u : Int) (h : 4*k+s = 8*u) :
   omega
 
 /-!
+
+**Corollary 50.5 · The complete crossover test.** For positive integer u, the linear count is no larger exactly for u at least two.
+
+**Proof.** The forward direction only has to exclude one. At one the proposed cost exceeds the competing count by sixteen. The reverse implication is the inequality proved in Exercise 50.3. The four evaluated budgets certify both sides of the transition.
+-/
+
+theorem trCrossover (u : ℕ) (hu : 0 < u) :
+    (30*u+2 ≤ 16*(u*u) ↔ 2 ≤ u) ∧
+    30*1+2 = 32 ∧ 16*(1*1) = 16 ∧
+    30*2+2 = 62 ∧ 16*(2*2) = 64 := by
+  refine ⟨⟨?_, trBreakEven u⟩, by decide⟩
+  intro h
+  by_contra hn
+  have he : u = 1 := by omega
+  subst u
+  omega
+
+/-!
+
+**Proposition 50.6 · When the maximum is attained.** For a positive integer u and nonnegative integer counts satisfying 4k+s = 8u, the unique maximizer of ks is k = u and s = 4u. This pair also has strictly positive counts.
+
+**Proof.** Substitute 8u−4k for s in 4u²−ks. Completing the square gives 4(k−u)². Compute this difference over the integers so subtraction is exact. The previous inequality proves the bound, and equality forces the square to vanish. The constraint then determines s. Conversely the displayed pair uses 8u units and attains 4u². In Lean the cast back to natural numbers is safe because the products contain no subtractions.
+-/
+
+theorem trOptimalSplit (k s u : ℕ) (hu : 0 < u)
+    (h : 4*k+s = 8*u) :
+    4*(u:ℤ)^2 - (k:ℤ)*s = 4*((k:ℤ)-u)^2 ∧
+    0 < 4*u ∧ 4*u+4*u = 8*u ∧ u*(4*u) = 4*u^2 ∧
+    k*s ≤ 4*u^2 ∧ (k*s = 4*u^2 ↔ k = u ∧ s = 4*u) := by
+  have he : (s:ℤ) = 8*u - 4*k := by omega
+  have gap : 4*(u:ℤ)^2 - (k:ℤ)*s = 4*((k:ℤ)-u)^2 := by
+    rw [he]
+    ring
+  refine ⟨gap, by omega, by omega, by ring, ?_, ?_⟩
+  · have hb := trBalance k s u (by omega)
+    rw [pow_two]
+    exact_mod_cast hb
+  · constructor
+    · intro heq
+      have hz : (k:ℤ)*s = 4*(u:ℤ)^2 := by exact_mod_cast heq
+      rw [hz, sub_self] at gap
+      have hz' : ((k:ℤ)-u)^2 = 0 := by omega
+      have hk := sub_eq_zero.mp (sq_eq_zero_iff.mp hz')
+      omega
+    · rintro ⟨rfl, rfl⟩
+      ring
+
+/-!
 # 51. Exchange the pilot and the test
 
 The first h columns in an independent sample played the role of pilot, and later columns were reserved for correction. These columns may have been identically distributed. Does the arbitrary order of exchangeable observations have to influence the estimate?
@@ -12328,6 +13494,47 @@ theorem trQueryScales :
   decide
 
 /-!
+
+**Corollary 52.5 · Recovery at every coordinate.** For a real vector w and scalar test readings x and y, the outer product of xw and yw is xy times the outer product of w with itself. Division by a nonzero core recovers this last matrix.
+
+**Proof.** Fix any row i and column j. The entry is the product of wᵢx and wⱼy. Commuting the scalar factors gives xy times wᵢwⱼ. Equality of functions of the two indices now gives matrix equality, including zero coordinates. Only the recovery step uses cancellation. This is the role of the nonzero hypothesis in the second conjunct.
+-/
+
+theorem trCrossedMatrix {ι : Type*} (w : ι → ℝ) (x y : ℝ) :
+    (fun i j => w i*x*(w j*y)) =
+      (fun i j => x*y*(w i*w j)) ∧
+    (x*y ≠ 0 → (fun i j => (w i*x*(w j*y))/(x*y)) =
+      (fun i j => w i*w j)) := by
+  have h (i j : ι) : w i*x*(w j*y) = x*y*(w i*w j) := by
+    ring
+  refine ⟨funext fun i => funext (h i), ?_⟩
+  intro hn
+  funext i j
+  rw [h, mul_div_cancel_left₀ _ hn]
+
+def trTestSum (p : Bool × Bool) : ℤ := trSign p.1 + trSign p.2
+
+/-!
+
+**Example 52.6 · The singular core event.** For the independent plane tests of Exercise 52.2, the chance of a zero core is three quarters. Every entry of the resulting rank one approximation vanishes on this event.
+
+**Proof.** Each of the sixteen ordered pairs of sign pairs has equal weight. Exactly twelve have a vanishing product of sums. The scalar pseudoinverse is the reciprocal away from zero and zero at zero, precisely the total inverse on real numbers in Lean. In the all-ones matrix both entries of each response equal its test sum. Thus the product of the two responses with the intervening inverse has zero in every position when the core vanishes.
+-/
+
+theorem trCoreLaw :
+    let Ω := (Finset.univ : Finset ((Bool × Bool) × Bool × Bool))
+    let bad := Ω.filter fun z => trTestSum z.1 * trTestSum z.2 = 0
+    (bad.card : ℚ) / Ω.card = 3/4 ∧
+    ∀ x y : ℝ, x*y = 0 →
+      (fun _ _ : Fin 2 => x * (x*y)⁻¹ * y) =
+      (fun _ _ : Fin 2 => (0 : ℝ)) := by
+  constructor
+  · change ((12:ℕ) : ℚ) / ((16:ℕ) : ℚ) = 3/4
+    norm_num
+  · intro x y he
+    simp [he]
+
+/-!
 # 53. The measure seen by a vector
 
 For a real symmetric matrix A with eigenpairs (λᵢ,uᵢ), put a unit point mass at each eigenvalue and divide the sum by n. Integration of a function f against this empirical spectral measure gives tr f(A) divided by n. The method of Chapter 46 extends to this measurement as soon as we can evaluate a quadratic form involving f(A). Often the only available operation still multiplies by A.
@@ -12473,6 +13680,43 @@ theorem trOneStep :
 theorem trBadRule :
     (1 : Nat) ≤ 3 ∧ 1+0 = 1 ∧ 2*1 ≠ 1+3 := by
   decide
+noncomputable def trTwoNode (f : ℝ → ℝ) : ℝ :=
+  (f 1 + f 3) / 2
+
+noncomputable def trSingleNode (a : ℝ) (f : ℝ → ℝ) : ℝ := f a
+
+/-!
+
+**Lemma 54.5 · The first residual.** In Exercise 54.3 the one-node error on the square function equals both the spectral variance and the squared norm of the first Lanczos residual.
+
+**Proof.** The spectral average assigns weight one half to each endpoint. Its mean m is two. Evaluation at m gives four on the square function, one below the exact average five. Each endpoint has squared distance one from m. For a starting vector with coordinates x and y of equal squared weight, subtracting m times this vector from its image gives coordinates minus x and y. Their squared sum is one. The code defines both quadrature functionals before comparing them.
+-/
+
+theorem trResidual (x y : ℝ) (hx : x^2 = 1/2) (hy : y^2 = 1/2) :
+    let m := trTwoNode id
+    let f := fun t : ℝ => t^2
+    m = 2 ∧ trTwoNode f = 5 ∧ trSingleNode m f = 4 ∧
+    trTwoNode f - trSingleNode m f =
+      trTwoNode (fun t => (t-m)^2) ∧
+    (x-m*x)^2 + (3*y-m*y)^2 = trTwoNode f - trSingleNode m f := by
+  norm_num [trTwoNode, trSingleNode]
+  nlinarith
+
+/-!
+
+**Counterexample 54.6 · A positive rule with the wrong mean.** Evaluation at one is positive, normalized and supported in the allowed interval of Exercise 54.4. It fails on the identity function.
+
+**Proof.** Evaluation sends every pointwise nonnegative function to its nonnegative value at one. The constant one is preserved and one belongs to the closed interval from one to three. The identity function has quadrature value one and spectral average two. These unequal numbers refute degree-one exactness.
+-/
+
+theorem trFalsePositive :
+    trSingleNode 1 (fun _ => 1) = 1 ∧
+    (1:ℝ) ∈ Set.Icc (1:ℝ) 3 ∧
+    (∀ f : ℝ → ℝ, (∀ t, 0 ≤ f t) → 0 ≤ trSingleNode 1 f) ∧
+    trSingleNode 1 id ≠ trTwoNode id := by
+  refine ⟨rfl, ⟨le_rfl, by norm_num⟩, fun _ h => h 1, ?_⟩
+  norm_num [trSingleNode, trTwoNode]
+
 /-!
 # 55. The logarithm has two error budgets
 
@@ -12548,6 +13792,63 @@ theorem trCombine (x y t q s : Int)
 
 theorem trLogBias : 16*1 = 4^2 ∧ 16+1 = 17 ∧ 17 > 8 := by
   decide
+
+noncomputable def trLogTailMajorant (ρ : ℝ) (d : ℕ) :=
+  ρ^(d+1) / (((d:ℝ)+1) * (1-ρ))
+
+/-!
+
+**Theorem 55.5 · Passing from a tolerance to an integer test.** Let p, q and d be natural numbers with p smaller than q and s a positive integer. At ratio p/q the real tail estimate is at most 1/s exactly when the test of Proposition 55.1 succeeds.
+
+**Proof.** The ratio is below one and the denominator of the bound is positive. Multiply the inequality by this denominator and by s. Clear the power of q to obtain s times p to the power d+1 on the left. On the right the product of one minus p/q with q to the power d+1 is (q−p) times q to the power d. All multipliers are positive, so each step is reversible. The last cast uses p ≤ q to justify natural subtraction, also when p is zero.
+-/
+
+theorem trBoundIff (p q d s : ℕ) (hp : p < q) (hs : 0 < s) :
+    trLogTailMajorant ((p:ℝ)/q) d ≤ 1/(s:ℝ) ↔ trTailTest p q d s := by
+  have hq : (0:ℝ) < q := by exact_mod_cast (show 0 < q by omega)
+  have hlt : (p:ℝ) < q := by exact_mod_cast hp
+  have hpos : 0 < 1 - (p:ℝ)/q :=
+    sub_pos.mpr ((div_lt_one hq).mpr hlt)
+  have hs' : (0:ℝ) < s := by exact_mod_cast hs
+  unfold trLogTailMajorant trTailTest
+  rw [div_le_div_iff₀ (by positivity) hs', one_mul, div_pow,
+    div_mul_eq_mul_div, div_le_iff₀ (by positivity),
+    pow_succ (q:ℝ)]
+  have he : ((d:ℝ)+1) * (1-(p:ℝ)/q) * ((q:ℝ)^d*q) =
+      ((d:ℝ)+1) * ((q:ℝ)-p) * (q:ℝ)^d := by
+    field_simp
+  rw [he, mul_comm _ (s:ℝ), ← Nat.cast_sub hp.le]
+  norm_cast
+
+/-!
+
+**Example 55.6 · Restoring the scale.** For the half ratio in Exercise 55.2 the real degree-seven formula equals 1/1024. The full allowance for dimension 64 is 1/8.
+
+**Proof.** The numerator is 1/256 and the denominator is eight times one half, or four. Multiply the quotient by 128 to include both approximations and the dimension. The formula bounds the error. It need not equal the actual error of the algorithm.
+-/
+
+theorem trEightAllowance :
+    trLogTailMajorant (1/2) 7 = 1/1024 ∧
+    2*64*trLogTailMajorant (1/2) 7 = 1/8 := by
+  norm_num [trLogTailMajorant]
+
+/-!
+
+**Proposition 55.7 · Bias on every sign vector.** In Exercise 55.4 every sign vector has zero exact logarithmic measurement and Rayleigh quotient 17/8 for the original matrix. The one-node answer is strictly positive.
+
+**Proof.** The diagonal logarithms cancel because the logarithm of a reciprocal is the negative of the logarithm. Both weights in the unnormalized quadratic form are one. Dividing the sum of four and one quarter by the squared length two gives the Rayleigh quotient. This quotient exceeds one, so twice its logarithm is positive. These identities hold before averaging any probes.
+-/
+
+theorem trSignedLog (x y : ℝ) (hx : x^2 = 1) (hy : y^2 = 1) :
+    Real.log 4 + Real.log (1/4) = 0 ∧
+    x^2*Real.log 4 + y^2*Real.log (1/4) = 0 ∧
+    (4*x^2 + (1/4)*y^2)/(x^2+y^2) = 17/8 ∧
+    0 < 2 * Real.log (17/8) := by
+  have hz : Real.log 4 + Real.log (1/4) = 0 := by
+    rw [one_div, Real.log_inv, add_neg_cancel]
+  rw [hx, hy, one_mul, one_mul]
+  exact ⟨hz, hz, by norm_num, mul_pos (by norm_num)
+    (Real.log_pos (by norm_num))⟩
 
 /-!
 # 56. A preconditioner with a known determinant
@@ -12935,6 +14236,52 @@ theorem trAllocation (x y : Int) :
 theorem trHardCap (x y : Nat) (a : x ≤ 4) (b : y ≤ 4)
     (h : x+y = 8) : x = 4 ∧ y = 4 := by
   omega
+
+noncomputable def trRisk (x y : ℝ) := (1/x + 9/y)/2
+
+/-!
+
+**Theorem 60.5 · Exact optimal risk.** On the positive real line, fix x+y = 8. The average risk of the two pilot outcomes is at least one, with equality only at (2,6). Equal allocation gives 5/4.
+
+**Proof.** Write the average risk R as half of 1/x plus half of 9/y. Clear its excess over one with the strictly positive multiplier 16xy. This gives 8(y+9x)−16xy. Replace the first eight by x+y and expand to get (y−3x)². The square is nonnegative, and equality means y = 3x. Solving with the budget yields x = 2 and y = 6. Direct substitution evaluates the optimum and the equal split. The proof uses positivity both to clear the fractions and to transfer the lower bound.
+-/
+
+theorem trRealAllocation (x y : ℝ) (hx : 0 < x) (hy : 0 < y)
+    (cost : x+y = 8) :
+    (trRisk x y-1)*(16*x*y) = (y-3*x)^2 ∧
+    1 ≤ trRisk x y ∧
+    (trRisk x y = 1 ↔ x = 2 ∧ y = 6) ∧
+    trRisk 4 4 = 5/4 ∧ trRisk 2 6 = 1 := by
+  have h : (trRisk x y - 1)*(16*x*y) = (y-3*x)^2 := by
+    unfold trRisk
+    field_simp
+    nlinarith [congrArg (fun z => z * (y+9*x)) cost]
+  have hp : 0 < 16*x*y := by positivity
+  have hmin : 1 ≤ trRisk x y := by
+    apply sub_nonneg.mp
+    apply nonneg_of_mul_nonneg_left _ hp
+    rw [h]
+    exact sq_nonneg _
+  refine ⟨h, hmin, ?_, by norm_num [trRisk], by norm_num [trRisk]⟩
+  constructor
+  · intro he
+    rw [he, sub_self, zero_mul] at h
+    have e := sub_eq_zero.mp (sq_eq_zero_iff.mp h.symm)
+    exact ⟨by linarith, by linarith⟩
+  · rintro ⟨rfl, rfl⟩
+    norm_num [trRisk]
+
+/-!
+
+**Example 60.6 · The mean conceals a peak.** Both allocations in Exercise 60.4 use four probes on average. Only the equal allocation meets the cap of four.
+
+**Proof.** Average the two equally weighted counts in each case. The larger of four and four is four, whereas the larger of two and six is six. An average budget therefore permits a choice that a per-run bound excludes.
+-/
+
+theorem trCaps :
+    ((4:ℝ)+4)/2 = 4 ∧ ((2:ℝ)+6)/2 = 4 ∧
+    max (4:ℕ) 4 ≤ 4 ∧ max (2:ℕ) 6 = 6 ∧ ¬ max (2:ℕ) 6 ≤ 4 := by
+  norm_num
 
 /-!
 ## A seminar on adaptive evidence
